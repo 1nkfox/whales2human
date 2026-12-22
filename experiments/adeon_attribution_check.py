@@ -159,8 +159,10 @@ def verify_and_decode_flac(
                 f"SHA-256 mismatch for {path.name}: expected {expected_sha.lower()}, got {actual_sha}"
             )
 
-    flac_bin = shutil.which("flac") if prefer_flac_cli else None
-    if flac_bin:
+    if prefer_flac_cli:
+        flac_bin = shutil.which("flac")
+        if not flac_bin:
+            raise RuntimeError("flac CLI required for independent decoding")
         proc = subprocess.run(
             [flac_bin, "-dc", "--silent", str(path)],
             stdout=subprocess.PIPE,
@@ -787,7 +789,138 @@ def compute_pair_feature_blocks(
         # In-band 2.0-7.5 kHz spectral subset sensitivity models
         "M_SPEC_BP": x_spec[:, 2:5],
         "M_ICI_AMP_SPEC_BP": np.hstack([x_ici, x_amp, x_spec[:, 2:5]]),
+        # Post-review SPEC vs IPI ablation models
+        "M_ICI_AMP_IPI": np.hstack([x_ici, x_amp, x_ipi]),
+        "M_ICI_AMP_SPEC": np.hstack([x_ici, x_amp, x_spec]),
     }
+
+
+def expand_poly2_features(Z: np.ndarray) -> np.ndarray:
+    """Expand standardized (n, d) features into [Z, Z^2, Z_i * Z_j (i < j)]."""
+    n, d = Z.shape
+    n_inter = d * (d - 1) // 2
+    out = np.empty((n, 2 * d + n_inter), dtype=np.float64)
+    out[:, :d] = Z
+    out[:, d : 2 * d] = Z * Z
+    if n_inter > 0:
+        idx_i, idx_j = np.triu_indices(d, k=1)
+        out[:, 2 * d :] = Z[:, idx_i] * Z[:, idx_j]
+    return out
+
+
+def fit_poly2_logreg_irls(
+    X: np.ndarray,
+    y: np.ndarray,
+    sample_weights: np.ndarray,
+    reg: float = L2_REG,
+    max_iter: int = IRLS_MAX_ITER,
+    tol: float = IRLS_TOL,
+    chunk_rows: int = 32768,
+) -> dict[str, Any]:
+    """Fit L2-regularized weighted logistic regression on standardized degree-2
+    polynomial + pairwise interaction features via safeguarded chunked Newton-IRLS
+    (pure NumPy, zero sklearn)."""
+    mu_raw = np.mean(X, axis=0)
+    sd_raw = np.std(X, axis=0)
+    sd_raw = np.where(sd_raw > 1e-12, sd_raw, 1.0)
+    Z = (X - mu_raw) / sd_raw
+
+    P = expand_poly2_features(Z)
+    mu_poly = np.mean(P, axis=0)
+    sd_poly = np.std(P, axis=0)
+    sd_poly = np.where(sd_poly > 1e-12, sd_poly, 1.0)
+    P -= mu_poly
+    P /= sd_poly
+
+    n, D = P.shape
+    y_f = y.astype(np.float64)
+    sw = sample_weights.astype(np.float64)
+
+    beta0 = 0.0
+    w = np.zeros(D, dtype=np.float64)
+    reg_diag = np.full(D, reg, dtype=np.float64)
+
+    def _obj(b0: float, wv: np.ndarray) -> tuple[float, np.ndarray]:
+        z_v = np.clip(b0 + P @ wv, -30.0, 30.0)
+        nll = float(np.sum(sw * (np.logaddexp(0.0, z_v) - y_f * z_v)))
+        return nll + 0.5 * reg * float(np.dot(wv, wv)), z_v
+
+    cur_obj, z = _obj(beta0, w)
+    converged = False
+    n_iters = 0
+
+    for it in range(1, max_iter + 1):
+        n_iters = it
+        p = 1.0 / (1.0 + np.exp(-z))
+        r = sw * (p - y_f)
+        g0 = float(np.sum(r))
+        gw = P.T @ r + reg * w
+        grad = np.empty(D + 1, dtype=np.float64)
+        grad[0] = g0
+        grad[1:] = gw
+
+        w_diag = sw * np.maximum(p * (1.0 - p), 1e-9)
+        H = np.zeros((D + 1, D + 1), dtype=np.float64)
+        H[0, 0] = float(np.sum(w_diag)) + 1e-9
+        h0w = P.T @ w_diag
+        H[0, 1:] = h0w
+        H[1:, 0] = h0w
+        H_ww = np.zeros((D, D), dtype=np.float64)
+        for c0 in range(0, n, chunk_rows):
+            c1 = min(n, c0 + chunk_rows)
+            Pc = P[c0:c1]
+            wc = w_diag[c0:c1]
+            H_ww += (Pc * wc[:, None]).T @ Pc
+        H_ww[np.arange(D), np.arange(D)] += reg_diag
+        H[1:, 1:] = H_ww
+
+        try:
+            step = np.linalg.solve(H, grad)
+        except np.linalg.LinAlgError:
+            step = np.linalg.lstsq(H, grad, rcond=None)[0]
+
+        alpha = 1.0
+        new_b0 = beta0 - step[0]
+        new_w = w - step[1:]
+        new_obj, new_z = _obj(new_b0, new_w)
+        while new_obj > cur_obj + 1e-10 and alpha > 1e-3:
+            alpha *= 0.5
+            new_b0 = beta0 - alpha * step[0]
+            new_w = w - alpha * step[1:]
+            new_obj, new_z = _obj(new_b0, new_w)
+
+        max_step = float(alpha * np.max(np.abs(step)))
+        beta0 = new_b0
+        w = new_w
+        cur_obj = new_obj
+        z = new_z
+        if max_step < tol:
+            converged = True
+            break
+
+    return {
+        "mu_raw": mu_raw,
+        "sd_raw": sd_raw,
+        "mu_poly": mu_poly,
+        "sd_poly": sd_poly,
+        "beta0": float(beta0),
+        "w": w,
+        "n_linear": int(X.shape[1]),
+        "n_poly2": int(D),
+        "n_iters": int(n_iters),
+        "converged": bool(converged),
+    }
+
+
+def predict_poly2_logreg(model: dict[str, Any], X: np.ndarray) -> np.ndarray:
+    if len(X) == 0:
+        return np.empty(0, dtype=np.float64)
+    Z = (X - model["mu_raw"]) / model["sd_raw"]
+    P = expand_poly2_features(Z)
+    P -= model["mu_poly"]
+    P /= model["sd_poly"]
+    z = np.clip(model["beta0"] + P @ model["w"], -30.0, 30.0)
+    return 1.0 / (1.0 + np.exp(-z))
 
 
 # ---------------------------------------------------------------------------
@@ -1362,8 +1495,12 @@ def build_file_attribution_bundle(
             "y": y_arr,
             "features": feat_blocks,
             "ov_wid": all_wid[ov_idxs].copy(),
+            "ov_ts": all_ts[ov_idxs].copy(),
+            "ov_sidx": all_sidx[ov_idxs].copy(),
+            "ov_el": all_el[ov_idxs].copy(),
             "ov_i": ov_i_arr,
             "ov_j": ov_j_arr,
+            "del_abs": del_abs,
             "min_snr_db": min_pair_snr,
             "no_buzz": no_buzz_mask,
             "amp_matched": amp_matched_mask,
@@ -1990,7 +2127,7 @@ def extract_cohort_3d_tracks(
         calibrations: dict[str, Any] = {}
         calib_all_ok = True
         for amar, cl_list in sorted(clicks_by_dep.items()):
-            cal = mod1060.calibrate_deployment_geometry(cl_list, c_by_dep[amar], strict=False)
+            cal = mod1060.calibrate_deployment_geometry(cl_list, c_by_dep[amar], strict=True)
             calibrations[amar] = cal
             if not cal["passed"]:
                 calib_all_ok = False
@@ -2044,12 +2181,15 @@ def extract_cohort_3d_tracks(
                 "deployment": sp.deployment,
                 "amar": sp.amar,
                 "filename": sp.filename,
+                "c_mps": float(sp.c_mps),
                 "n_trig": int(item["n_trig"]),
                 "n_coh": int(len(item["coh"])),
                 "n_phys": int(len(phys)),
                 "sw_tracks": sw_tracks,
                 "mp_pairs": mp_pairs,
                 "mp_asym": mp_asym,
+                "coh": item["coh"],
+                "p_floor": item["p_floor"],
                 "coh_ts": [c["t_s"] for c in item["coh"]],
                 "raw_trig_ts": item["raw_trig_ts"],
                 "x_raw0": item["x_raw0"],
@@ -2390,9 +2530,52 @@ def evaluate_cohort(
             ],
             dtype=np.float64,
         )
+        arr_no_0501_spec = np.array(
+            [
+                lodo_no_0501["metrics_by_date"]["M_ICI_AMP"][d]["ber"]
+                - lodo_no_0501["metrics_by_date"]["M_ALL"][d]["ber"]
+                for d in no_0501_dates
+            ],
+            dtype=np.float64,
+        )
         subgroups["drop_2019_05_01_refit"] = {
             "n_dates": len(no_0501_dates),
+            "dates": no_0501_dates,
+            "n_positive_amp": int(np.sum(arr_no_0501 > 0.0)),
             "delta_ber_amp": summarize_date_values(arr_no_0501, compute_p=True),
+            "delta_ber_spec": summarize_date_values(arr_no_0501_spec, compute_p=True),
+        }
+
+    no_adeon4_sav_dates = [
+        d for d in eligible_dates
+        if not (date_meta[d]["deployment"] == "ADEON4" and date_meta[d]["site"] == "SAV")
+    ]
+    if len(no_adeon4_sav_dates) >= 2 and len(no_adeon4_sav_dates) < len(eligible_dates):
+        lodo_no_a4s = run_lodo_models(
+            date_bundles, no_adeon4_sav_dates, ("M_ICI", "M_ICI_AMP", "M_ALL"), scale_to_n_samples=scale_to_n_samples
+        )
+        arr_no_a4s = np.array(
+            [
+                lodo_no_a4s["metrics_by_date"]["M_ICI"][d]["ber"]
+                - lodo_no_a4s["metrics_by_date"]["M_ICI_AMP"][d]["ber"]
+                for d in no_adeon4_sav_dates
+            ],
+            dtype=np.float64,
+        )
+        arr_no_a4s_spec = np.array(
+            [
+                lodo_no_a4s["metrics_by_date"]["M_ICI_AMP"][d]["ber"]
+                - lodo_no_a4s["metrics_by_date"]["M_ALL"][d]["ber"]
+                for d in no_adeon4_sav_dates
+            ],
+            dtype=np.float64,
+        )
+        subgroups["exclude_ADEON4_SAV_refit"] = {
+            "n_dates": len(no_adeon4_sav_dates),
+            "dates": no_adeon4_sav_dates,
+            "n_positive_amp": int(np.sum(arr_no_a4s > 0.0)),
+            "delta_ber_amp": summarize_date_values(arr_no_a4s, compute_p=True),
+            "delta_ber_spec": summarize_date_values(arr_no_a4s_spec, compute_p=True),
         }
 
     # Control 2 & Control 3 sensitivity subsets on fixed out-of-sample LODO probabilities
@@ -2538,7 +2721,7 @@ def evaluate_cohort(
     else:
         verdict = "INCONCLUSIVE (primary effect/p passed but secondary gate failed)"
 
-    return {
+    out_payload: dict[str, Any] = {
         "meta": {
             "cohort": cohort,
             "tracker_backend": tracker_backend,
@@ -2582,6 +2765,493 @@ def evaluate_cohort(
         },
         "per_date": per_date_rows,
         "file_diagnostics": file_diag,
+    }
+
+    if cohort == "eval" and tracker_backend == "primary1060":
+        out_payload["post_review_diagnostics"] = run_post_review_diagnostics(
+            file_records=file_records,
+            calibrations=calibrations,
+            date_bundles=date_bundles,
+            eligible_dates=eligible_dates,
+            lodo=lodo,
+            subgroups=subgroups,
+            streaming_summary=streaming_summary,
+            scale_to_n_samples=scale_to_n_samples,
+        )
+        out_payload["meta"]["elapsed_s"] = round(time.time() - t0, 2)
+
+    return out_payload
+
+
+# ---------------------------------------------------------------------------
+# Post-Review Exploratory Diagnostics (pure NumPy/SciPy, zero sklearn)
+# ---------------------------------------------------------------------------
+def _roc_auc_tie_avg(y_true: np.ndarray, scores: np.ndarray) -> float:
+    m1 = y_true == 1
+    n1 = int(np.sum(m1))
+    n0 = int(len(y_true) - n1)
+    if n1 == 0 or n0 == 0:
+        raise ValueError(f"Both classes required for ROC-AUC (n1={n1}, n0={n0})")
+    ranks = stats.rankdata(scores, method="average")
+    return float((np.sum(ranks[m1]) - n1 * (n1 + 1) / 2.0) / (n1 * n0))
+
+
+def run_post_review_diagnostics(
+    file_records: list[dict[str, Any]],
+    calibrations: dict[str, Any],
+    date_bundles: dict[str, list[dict[str, Any]]],
+    eligible_dates: list[str],
+    lodo: dict[str, Any],
+    subgroups: dict[str, Any],
+    streaming_summary: dict[str, Any],
+    scale_to_n_samples: bool = True,
+) -> dict[str, Any]:
+    """Run all 7 scripted post-review exploratory diagnostics on primary1060 --eval."""
+    t_diag = time.time()
+    mod1060 = load_1060_module("primary1060")
+    rec_by_filename = {rec["filename"]: rec for rec in file_records}
+
+    # 1. SPEC vs IPI ablation (LODO M_ICI_AMP, M_ICI_AMP_IPI, M_ICI_AMP_SPEC, M_ALL)
+    print("  [diag 1/7] spec_vs_ipi_ablation ...", flush=True)
+    lodo_abl = run_lodo_models(
+        date_bundles,
+        eligible_dates,
+        ("M_ICI_AMP_IPI", "M_ICI_AMP_SPEC"),
+        scale_to_n_samples=scale_to_n_samples,
+    )
+    abl_metrics = {
+        "M_ICI_AMP": lodo["metrics_by_date"]["M_ICI_AMP"],
+        "M_ICI_AMP_IPI": lodo_abl["metrics_by_date"]["M_ICI_AMP_IPI"],
+        "M_ICI_AMP_SPEC": lodo_abl["metrics_by_date"]["M_ICI_AMP_SPEC"],
+        "M_ALL": lodo["metrics_by_date"]["M_ALL"],
+    }
+    abl_models: dict[str, Any] = {}
+    for m_name, m_dict in abl_metrics.items():
+        bers = np.array([m_dict[d]["ber"] for d in eligible_dates], dtype=np.float64)
+        aucs = np.array([m_dict[d]["auc"] for d in eligible_dates], dtype=np.float64)
+        abl_models[m_name] = {
+            "ber": summarize_date_values(bers),
+            "auc": summarize_date_values(aucs),
+        }
+    d_ipi_only = np.array(
+        [abl_metrics["M_ICI_AMP"][d]["ber"] - abl_metrics["M_ICI_AMP_IPI"][d]["ber"] for d in eligible_dates],
+        dtype=np.float64,
+    )
+    d_spec_only = np.array(
+        [abl_metrics["M_ICI_AMP"][d]["ber"] - abl_metrics["M_ICI_AMP_SPEC"][d]["ber"] for d in eligible_dates],
+        dtype=np.float64,
+    )
+    d_spec_bundled = np.array(
+        [abl_metrics["M_ICI_AMP"][d]["ber"] - abl_metrics["M_ALL"][d]["ber"] for d in eligible_dates],
+        dtype=np.float64,
+    )
+    spec_vs_ipi_ablation = {
+        "n_dates": len(eligible_dates),
+        "models": abl_models,
+        "delta_ber_ipi_only": summarize_date_values(d_ipi_only, compute_p=True),
+        "delta_ber_spec_only": summarize_date_values(d_spec_only, compute_p=True),
+        "delta_ber_spec_bundled": summarize_date_values(d_spec_bundled, compute_p=True),
+        "spec_share_of_bundled": float(np.mean(d_spec_only) / max(float(np.mean(d_spec_bundled)), 1e-12)),
+    }
+
+    # 2. Pure NumPy/SciPy nonlinear degree-2 polynomial + pairwise interaction LODO logistic regression
+    print("  [diag 2/7] nonlinear_poly2_lodo (pure NumPy Newton-IRLS) ...", flush=True)
+    poly2_model_names = ("M_ICI", "M_ICI_AMP", "M_ALL")
+    y_by_date: dict[str, np.ndarray] = {}
+    X_by_date: dict[str, dict[str, np.ndarray]] = {m: {} for m in poly2_model_names}
+    for d in eligible_dates:
+        fl = [fb for fb in date_bundles[d] if fb["pairs"] is not None]
+        y_by_date[d] = np.concatenate([fb["pairs"]["y"] for fb in fl])
+        for m in poly2_model_names:
+            X_by_date[m][d] = np.vstack([fb["pairs"]["features"][m] for fb in fl])
+
+    poly2_metrics_by_date: dict[str, dict[str, dict[str, float]]] = {m: {} for m in poly2_model_names}
+    poly2_fit_stats: dict[str, dict[str, int]] = {
+        m: {"n_linear": 0, "n_poly2": 0, "max_iters": 0, "n_converged": 0}
+        for m in poly2_model_names
+    }
+    for d_test in eligible_dates:
+        tr_dates = [d for d in eligible_dates if d != d_test]
+        y_tr = np.concatenate([y_by_date[d] for d in tr_dates])
+        d_tr_labels: list[str] = []
+        for d in tr_dates:
+            d_tr_labels.extend([d] * len(y_by_date[d]))
+        sw_tr = build_balanced_date_weights(d_tr_labels, y_tr, scale_to_n_samples=scale_to_n_samples)
+        y_te = y_by_date[d_test]
+        for m in poly2_model_names:
+            X_tr = np.vstack([X_by_date[m][d] for d in tr_dates])
+            X_te = X_by_date[m][d_test]
+            clf_p2 = fit_poly2_logreg_irls(X_tr, y_tr, sw_tr, reg=L2_REG)
+            p_te = predict_poly2_logreg(clf_p2, X_te)
+            poly2_metrics_by_date[m][d_test] = compute_binary_metrics(y_te, p_te)
+            fs = poly2_fit_stats[m]
+            fs["n_linear"] = clf_p2["n_linear"]
+            fs["n_poly2"] = clf_p2["n_poly2"]
+            fs["max_iters"] = max(fs["max_iters"], clf_p2["n_iters"])
+            if clf_p2["converged"]:
+                fs["n_converged"] += 1
+
+    poly2_models_out: dict[str, Any] = {}
+    for m in poly2_model_names:
+        bers = np.array([poly2_metrics_by_date[m][d]["ber"] for d in eligible_dates], dtype=np.float64)
+        aucs = np.array([poly2_metrics_by_date[m][d]["auc"] for d in eligible_dates], dtype=np.float64)
+        briers = np.array([poly2_metrics_by_date[m][d]["brier"] for d in eligible_dates], dtype=np.float64)
+        lls = np.array([poly2_metrics_by_date[m][d]["logloss"] for d in eligible_dates], dtype=np.float64)
+        lin_bers = np.array([lodo["metrics_by_date"][m][d]["ber"] for d in eligible_dates], dtype=np.float64)
+        diff_vs_lin = lin_bers - bers
+        poly2_models_out[m] = {
+            "n_linear_features": poly2_fit_stats[m]["n_linear"],
+            "n_poly2_features": poly2_fit_stats[m]["n_poly2"],
+            "max_newton_iters": poly2_fit_stats[m]["max_iters"],
+            "n_converged_folds": poly2_fit_stats[m]["n_converged"],
+            "ber": summarize_date_values(bers),
+            "auc": summarize_date_values(aucs),
+            "brier": summarize_date_values(briers),
+            "logloss": summarize_date_values(lls),
+            "linear_ber_mean": float(np.mean(lin_bers)),
+            "ber_reduction_vs_linear": summarize_date_values(diff_vs_lin, compute_p=True),
+            "n_dates_beating_linear": int(np.sum(diff_vs_lin > 0.0)),
+            "per_date_ber": {d: float(poly2_metrics_by_date[m][d]["ber"]) for d in eligible_dates},
+        }
+    p2_dber_amp = np.array(
+        [poly2_metrics_by_date["M_ICI"][d]["ber"] - poly2_metrics_by_date["M_ICI_AMP"][d]["ber"] for d in eligible_dates],
+        dtype=np.float64,
+    )
+    p2_dber_spec = np.array(
+        [poly2_metrics_by_date["M_ICI_AMP"][d]["ber"] - poly2_metrics_by_date["M_ALL"][d]["ber"] for d in eligible_dates],
+        dtype=np.float64,
+    )
+    nonlinear_poly2_lodo = {
+        "method": "L2-regularized (reg=1.0) safeguarded Newton-IRLS logistic regression on standardized degree-2 polynomial + pairwise interactions (x, x^2, x_i*x_j), equal-date balanced weights, fixed threshold p >= 0.5",
+        "n_dates": len(eligible_dates),
+        "models": poly2_models_out,
+        "contrasts": {
+            "delta_ber_amp": {
+                **summarize_date_values(p2_dber_amp, compute_p=True),
+                "n_positive_dates": int(np.sum(p2_dber_amp > 0.0)),
+            },
+            "delta_ber_spec": {
+                **summarize_date_values(p2_dber_spec, compute_p=True),
+                "n_positive_dates": int(np.sum(p2_dber_spec > 0.0)),
+            },
+        },
+    }
+
+    # 3. True LODO refits excluding dates from training (drop 2019-05-01 and exclude ADEON4 SAV)
+    print("  [diag 3/7] true_lodo_refits ...", flush=True)
+    true_lodo_refits = {
+        "drop_2019_05_01_refit": {
+            **subgroups.get("drop_2019_05_01_refit", {}),
+            "post_hoc_delta_ber_amp_mean": float(subgroups["drop_2019_05_01"]["delta_ber_amp"]["mean"]),
+        },
+        "exclude_adeon4_sav_refit": {
+            **subgroups.get("exclude_ADEON4_SAV_refit", {}),
+            "post_hoc_delta_ber_amp_mean": float(subgroups["exclude_ADEON4_SAV"]["delta_ber_amp"]["mean"]),
+        },
+    }
+
+    # 4. Same-elevation residual |Δel| & idealized flat-seabed Lloyd's mirror model
+    print("  [diag 4/7] same_elevation_lloyds_mirror ...", flush=True)
+    fb_bp = _FREQS_256[_MASK_BP]
+    bp_bin_masks = _build_subband_masks(fb_bp, 2000.0, 7500.0, 10)
+    lloyd_heights = (0.5, 1.0, 2.0)
+    refl_coeff = 0.6
+    same_el_dates: list[str] = []
+    med_same_list: list[float] = []
+    med_diff_list: list[float] = []
+    auc_del_list: list[float] = []
+    lloyd_aucs: dict[float, list[float]] = {h: [] for h in lloyd_heights}
+
+    for d in eligible_dates:
+        fl = [fb for fb in date_bundles[d] if fb["pairs"] is not None]
+        if not fl:
+            continue
+        fb = fl[0]
+        rec = rec_by_filename[fb["filename"]]
+        c_mps = float(rec["c_mps"])
+        pr = fb["pairs"]
+        mask = pr["same_el"]
+        y_s = pr["y"][mask]
+        if int(np.sum(y_s == 1)) < 20 or int(np.sum(y_s == 0)) < 20:
+            continue
+        same_el_dates.append(d)
+        del_s = pr["del_abs"][mask]
+        med_same_list.append(float(np.median(del_s[y_s == 1])))
+        med_diff_list.append(float(np.median(del_s[y_s == 0])))
+        auc_del_list.append(_roc_auc_tie_avg(y_s, -del_s))
+
+        ov_el = pr["ov_el"]
+        ui = pr["ov_i"][mask]
+        vi = pr["ov_j"][mask]
+        sin_el = np.sin(np.radians(ov_el))
+        for h_m in lloyd_heights:
+            tau = 2.0 * h_m * sin_el / c_mps
+            h2 = 1.0 + refl_coeff * refl_coeff + 2.0 * refl_coeff * np.cos(2.0 * math.pi * fb_bp[None, :] * tau[:, None])
+            p_norm = h2 / np.sum(h2, axis=1, keepdims=True)
+            sp_vecs = np.column_stack(
+                [10.0 * np.log10(np.mean(p_norm[:, bm], axis=1) + 1e-12) for bm in bp_bin_masks]
+            )
+            sp_vecs -= np.mean(sp_vecs, axis=1, keepdims=True)
+            dists = np.linalg.norm(sp_vecs[vi] - sp_vecs[ui], axis=1)
+            lloyd_aucs[h_m].append(_roc_auc_tie_avg(y_s, -dists))
+
+    phase_7p5k_ble = float(2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(1.9)) / 1494.2))
+    phase_7p5k_sav = float(2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(1.9)) / 1488.1))
+    same_elevation_lloyds_mirror = {
+        "n_dates": len(same_el_dates),
+        "dates": same_el_dates,
+        "reflection_coeff_R": refl_coeff,
+        "median_abs_del_same_deg": summarize_date_values(np.asarray(med_same_list, dtype=np.float64)),
+        "median_abs_del_diff_deg": summarize_date_values(np.asarray(med_diff_list, dtype=np.float64)),
+        "auc_neg_abs_del": summarize_date_values(np.asarray(auc_del_list, dtype=np.float64)),
+        "lloyds_mirror_auc_by_height_m": {
+            f"{h_m:.1f}": summarize_date_values(np.asarray(lloyd_aucs[h_m], dtype=np.float64))
+            for h_m in lloyd_heights
+        },
+        "phase_shift_7p5khz_del1p9deg_h0p5m_rad": {
+            "BLE_1494p2_mps": phase_7p5k_ble,
+            "SAV_1488p1_mps": phase_7p5k_sav,
+        },
+    }
+
+    # 5. Raw mono-Ch1 trigger streaming AMP stress test (scored at known overlap times)
+    print("  [diag 5/7] raw_mono_ch1_trigger_streaming ...", flush=True)
+    stream_metric_keys = (
+        "hungarian_acc",
+        "ari",
+        "false_split_rate",
+        "switch_rate",
+        "purity",
+        "completeness",
+        "f1",
+    )
+    raw_win64_per_date: dict[str, list[float]] = {k: [] for k in stream_metric_keys}
+    raw_exact_per_date: dict[str, list[float]] = {k: [] for k in stream_metric_keys}
+    n_sw_scored = 0
+    n_raw_trig_scored = 0
+    n_ov_total = 0
+    n_exact_matches = 0
+    max_align_err_s = 0.0
+
+    for d in eligible_dates:
+        fl = [fb for fb in date_bundles[d] if fb["pairs"] is not None]
+        if not fl:
+            continue
+        fb = fl[0]
+        rec = rec_by_filename[fb["filename"]]
+        n_sw_scored += int(fb["n_sw_clicks"])
+        mono_ts = np.sort(np.asarray(rec["raw_trig_ts"], dtype=np.float64))
+        n_raw_trig_scored += int(len(mono_ts))
+        mono_sidx = np.rint(mono_ts * FS).astype(np.int64)
+        env0 = rec["env0"]
+        n_tot = len(env0)
+
+        amp_win64 = np.empty(len(mono_sidx), dtype=np.float64)
+        for k_idx, c_s in enumerate(mono_sidx):
+            ci = int(c_s)
+            amp_win64[k_idx] = 20.0 * math.log10(
+                float(np.max(env0[max(0, ci - 64) : min(n_tot, ci + 64)])) + 1e-12
+            )
+        amp_exact_pk = 20.0 * np.log10(env0[np.clip(mono_sidx, 0, n_tot - 1)].astype(np.float64) + 1e-12)
+
+        tr_win64, _ = run_streaming_tracker(mono_ts, mode="AMP", amp_pk_db=amp_win64)
+        tr_exact, _ = run_streaming_tracker(mono_ts, mode="AMP", amp_pk_db=amp_exact_pk)
+
+        ov_ts = fb["pairs"]["ov_ts"]
+        ov_sidx = fb["pairs"]["ov_sidx"]
+        ov_wid = fb["pairs"]["ov_wid"]
+        n_ov_total += int(len(ov_ts))
+
+        pos_r = np.clip(np.searchsorted(mono_ts, ov_ts), 0, len(mono_ts) - 1)
+        pos_l = np.maximum(pos_r - 1, 0)
+        d_r = np.abs(mono_ts[pos_r] - ov_ts)
+        d_l = np.abs(mono_ts[pos_l] - ov_ts)
+        best_pos = np.where(d_l < d_r, pos_l, pos_r)
+        err_s = np.abs(mono_ts[best_pos] - ov_ts)
+        max_align_err_s = max(max_align_err_s, float(np.max(err_s)))
+        n_exact_matches += int(np.sum(mono_sidx[best_pos] == ov_sidx))
+
+        sc_win64 = score_streaming_assignment(ov_wid, tr_win64[best_pos])
+        sc_exact = score_streaming_assignment(ov_wid, tr_exact[best_pos])
+        for k in stream_metric_keys:
+            raw_win64_per_date[k].append(float(sc_win64[k]))
+            raw_exact_per_date[k].append(float(sc_exact[k]))
+
+    raw_mono_ch1_trigger_streaming = {
+        "n_dates": len(eligible_dates),
+        "n_sw_clicks_scored_dates": n_sw_scored,
+        "n_raw_mono_triggers_scored_dates": n_raw_trig_scored,
+        "sw_fraction_of_raw_triggers": float(n_sw_scored / max(n_raw_trig_scored, 1)),
+        "n_overlap_clicks_total": n_ov_total,
+        "n_exact_peak_sample_matches": n_exact_matches,
+        "max_align_err_s": max_align_err_s,
+        "win64_amp_pk": {
+            k: summarize_date_values(np.asarray(raw_win64_per_date[k], dtype=np.float64))
+            for k in stream_metric_keys
+        },
+        "exact_peak_sample": {
+            k: summarize_date_values(np.asarray(raw_exact_per_date[k], dtype=np.float64))
+            for k in stream_metric_keys
+        },
+        "cleaned_all_sw_amp_baseline": {
+            k: streaming_summary["AMP"][k] for k in stream_metric_keys
+        },
+    }
+
+    # 6. Leave-one-date-out 6-DOF calibration perturbation on amar679
+    print("  [diag 6/7] amar679_lodo_calibration ...", flush=True)
+    amar679_recs = [rec for rec in file_records if rec["amar"] == "amar679"]
+    cal_full_679 = calibrations["amar679"]
+    c_679 = float(amar679_recs[0]["c_mps"])
+    lodo_679_rows: dict[str, Any] = {}
+    for drop_d in ("2020-05-03", "2020-04-12", "2020-09-28", "2020-04-02"):
+        cl_sub = [c for rec in amar679_recs if rec["date"] != drop_d for c in rec["coh"]]
+        cal_sub = mod1060.calibrate_deployment_geometry(cl_sub, c_679, strict=False)
+        phys_symdiff_tot = 0
+        changed_sw_files: dict[str, Any] = {}
+        for rec in amar679_recs:
+            if rec["date"] == drop_d:
+                continue
+            p_full = mod1060.invert_3d_phys_clicks(rec["coh"], c_679, cal_full_679["L_eff_m"])
+            p_sub = mod1060.invert_3d_phys_clicks(rec["coh"], c_679, cal_sub["L_eff_m"])
+            s_full = {round(c["t_s"], 6) for c in p_full}
+            s_sub = {round(c["t_s"], 6) for c in p_sub}
+            symdiff = len(s_full ^ s_sub)
+            phys_symdiff_tot += symdiff
+            if symdiff > 0:
+                cl_pert = mod1060.cluster_whales_no_chaining(p_sub, mod1060.track_whales_3d(p_sub))
+                sw_pert = [
+                    w for w in cl_pert
+                    if mod1060.classify_track_species(rec["x_raw0"], rec["p_floor"], w["ts"])["cls"] == "SW"
+                ]
+                orig_sw_tracks = len(rec["sw_tracks"])
+                orig_sw_clicks = sum(len(tr["ts"]) for tr in rec["sw_tracks"])
+                pert_sw_tracks = len(sw_pert)
+                pert_sw_clicks = sum(len(w["primary_idxs"]) for w in sw_pert)
+                if pert_sw_tracks != orig_sw_tracks or pert_sw_clicks != orig_sw_clicks:
+                    changed_sw_files[rec["date"]] = {
+                        "phys_symdiff": symdiff,
+                        "orig_sw_tracks": orig_sw_tracks,
+                        "orig_sw_clicks": orig_sw_clicks,
+                        "perturbed_sw_tracks": pert_sw_tracks,
+                        "perturbed_sw_clicks": pert_sw_clicks,
+                    }
+        lodo_679_rows[drop_d] = {
+            "L_eff_m": float(cal_sub["L_eff_m"]),
+            "L_eff_cm": round(float(cal_sub["L_eff_m"]) * 100.0, 2),
+            "rob_cv_pct": float(cal_sub["rob_cv_pct"]),
+            "arm_leg_cv_pct": float(cal_sub["arm_leg_cv_pct"]),
+            "passed": bool(cal_sub["passed"]),
+            "symdiff_phys_clicks": int(phys_symdiff_tot),
+            "changed_sw_files": changed_sw_files,
+        }
+    amar679_lodo_calibration = {
+        "full_calibration": {
+            "L_eff_m": float(cal_full_679["L_eff_m"]),
+            "L_eff_cm": round(float(cal_full_679["L_eff_m"]) * 100.0, 2),
+            "rob_cv_pct": float(cal_full_679["rob_cv_pct"]),
+            "arm_leg_cv_pct": float(cal_full_679["arm_leg_cv_pct"]),
+            "passed": bool(cal_full_679["passed"]),
+        },
+        "leave_one_date_out": lodo_679_rows,
+    }
+
+    # 7. amar384 Ch1 vs Ch4 tau_13 asymmetry, 2020-06-08 X<->Z swap, and checker1060 O(2) median shift
+    print("  [diag 7/7] amar384_tau13_and_xz_swap_and_o2_median ...", flush=True)
+    amar384_coh = [c for rec in file_records if rec["amar"] == "amar384" for c in rec["coh"]]
+    hi384 = np.asarray(
+        [
+            c["tau_phat"]
+            for c in amar384_coh
+            if c["min_snr_db"] >= 12.0 and c["min_env_r"] >= 0.78 and c["min_wav_r"] >= 0.50 and c["clos_ms"] <= 0.025
+        ],
+        dtype=np.float64,
+    )
+    amar384_arm_asymmetry: dict[str, Any] = {"n_calib_clicks": int(len(hi384)), "arms": {}}
+    for arm_idx, arm_name in ((0, "Ch1"), (1, "Ch2"), (3, "Ch4")):
+        if arm_idx < 2:
+            t_ac = hi384[:, mod1060.PAIR_IDX[(arm_idx, 2)]]
+        else:
+            t_ac = -hi384[:, mod1060.PAIR_IDX[(2, arm_idx)]]
+        p05, p50, p95 = [float(x) for x in np.percentile(t_ac, [5, 50, 95])]
+        passes = bool((p95 >= 0.10) and ((p95 + p05) >= 0.05))
+        amar384_arm_asymmetry["arms"][arm_name] = {
+            "p05_ms": p05,
+            "p50_ms": p50,
+            "p95_ms": p95,
+            "p95_plus_p05_ms": p95 + p05,
+            "passes_upper_hemisphere_check": passes,
+        }
+
+    rec0608 = next(rec for rec in file_records if rec["date"] == "2020-06-08")
+    phys0608 = mod1060.invert_3d_phys_clicks(rec0608["coh"], rec0608["c_mps"], calibrations["amar705"]["L_eff_m"])
+    cl_orig_0608 = mod1060.cluster_whales_no_chaining(phys0608, mod1060.track_whales_3d(phys0608))
+    phys0608_xz = []
+    for c in phys0608:
+        u2 = np.array([c["u"][2], c["u"][1], c["u"][0]], dtype=np.float64)
+        az2 = float(math.degrees(math.atan2(u2[1], u2[0])) % 360.0)
+        el2 = float(math.degrees(math.asin(max(-1.0, min(1.0, float(u2[2]))))))
+        phys0608_xz.append({**c, "u": u2, "az_deg": az2, "el_deg": el2})
+    cl_xz_0608 = mod1060.cluster_whales_no_chaining(phys0608_xz, mod1060.track_whales_3d(phys0608_xz))
+    xz_swap_2020_06_08 = {
+        "date": "2020-06-08",
+        "orig_n_clusters": int(len(cl_orig_0608)),
+        "orig_n_clicks": int(sum(len(w["primary_idxs"]) for w in cl_orig_0608)),
+        "xz_swap_n_clusters": int(len(cl_xz_0608)),
+        "xz_swap_n_clicks": int(sum(len(w["primary_idxs"]) for w in cl_xz_0608)),
+    }
+
+    alt1060 = load_1060_module("checker1060")
+
+    def _run_o2_median_fixture(phi_deg: float, az_b: float = 9.95) -> tuple[float, float, int]:
+        rng_o2 = np.random.default_rng(0)
+        ta = np.cumsum(rng_o2.uniform(0.25, 0.65, 21))
+        tb = np.cumsum(rng_o2.uniform(0.30, 0.72, 21))
+        clicks = []
+        for idx_k in range(21):
+            for az0, el0, t_s in (
+                ([-2.0, 0.0, 2.0][idx_k % 3], [35.0, 38.0, 34.0][idx_k % 3], float(ta[idx_k])),
+                (az_b, 15.0, float(tb[idx_k])),
+            ):
+                az = az0 + phi_deg
+                u = _unit_vec(az, el0)
+                clicks.append(alt1060.BearingClick(int(round(t_s * FS)), t_s, u, az, el0, 1.0, 0.0, 20.0))
+        tracks = alt1060.track_clicks_3d(clicks)
+        tr_a = max(tracks, key=lambda tr: float(tr.el_deg))
+        tr_b = min(tracks, key=lambda tr: float(tr.el_deg))
+        rel_a = ((float(tr_a.az_deg) - phi_deg + 180.0) % 360.0) - 180.0
+        rel_b = ((float(tr_b.az_deg) - phi_deg + 180.0) % 360.0) - 180.0
+        n_cl = len(alt1060.collapse_multipath(tracks))
+        return rel_a, rel_b, int(n_cl)
+
+    rel_a0, rel_b0, ncl_0 = _run_o2_median_fixture(0.0, az_b=9.95)
+    rel_a45, rel_b45, ncl_45 = _run_o2_median_fixture(45.0, az_b=9.95)
+    checker1060_o2_median_rotation_shift = {
+        "az_b_deg": 9.95,
+        "phi0_track_a_rel_az_deg": rel_a0,
+        "phi45_track_a_rel_az_deg": rel_a45,
+        "az_shift_45deg": float(rel_a45 - rel_a0),
+        "phi0_track_b_rel_az_deg": rel_b0,
+        "phi45_track_b_rel_az_deg": rel_b45,
+        "n_clusters_phi0": ncl_0,
+        "n_clusters_phi45": ncl_45,
+    }
+
+    amar384_tau13_and_xz_swap_and_o2_median = {
+        "amar384_arm_asymmetry": amar384_arm_asymmetry,
+        "xz_swap_2020_06_08": xz_swap_2020_06_08,
+        "checker1060_o2_median_rotation_shift": checker1060_o2_median_rotation_shift,
+    }
+
+    return {
+        "elapsed_s": round(time.time() - t_diag, 2),
+        "spec_vs_ipi_ablation": spec_vs_ipi_ablation,
+        "nonlinear_poly2_lodo": nonlinear_poly2_lodo,
+        "true_lodo_refits": true_lodo_refits,
+        "same_elevation_lloyds_mirror": same_elevation_lloyds_mirror,
+        "raw_mono_ch1_trigger_streaming": raw_mono_ch1_trigger_streaming,
+        "amar679_lodo_calibration": amar679_lodo_calibration,
+        "amar384_tau13_and_xz_swap_and_o2_median": amar384_tau13_and_xz_swap_and_o2_median,
     }
 
 
@@ -2701,23 +3371,43 @@ def run_selftest() -> dict[str, Any]:
     mod1060 = load_1060_module("primary1060")
     checks: dict[str, Any] = {}
 
-    # 1. Independent flac -dc 24-bit PCM decoder vs soundfile bit-exact check
+    # 1. Independent flac -dc 24-bit PCM decoder vs soundfile bit-exact check (strict: no silent skip)
     with tempfile.TemporaryDirectory() as td:
         td_path = Path(td)
-        if shutil.which("flac") and sf is not None:
-            rng_f = np.random.default_rng(7)
-            syn_pcm = (rng_f.integers(-4000000, 4000000, size=(16000, 4)) / 8388608.0).astype(np.float32)
-            fpath = td_path / "test_24bit.flac"
-            sf.write(str(fpath), syn_pcm, FS, subtype="PCM_24", format="FLAC")
-            a_flac, dec_name, _ = verify_and_decode_flac(fpath, prefer_flac_cli=True)
-            a_sf, sr_sf = sf.read(str(fpath), dtype="float32", always_2d=True)
-            max_diff = float(np.max(np.abs(a_flac - a_sf)))
-            assert dec_name == "flac-dc-24bit", f"Expected flac-dc-24bit, got {dec_name}"
-            assert sr_sf == FS and max_diff == 0.0, f"flac-dc vs soundfile diff={max_diff}"
-            checks["flac_dc_24bit_exact"] = {"passed": True, "max_abs_diff": max_diff}
-            print(f"  [PASS] flac -dc 24-bit PCM bit-exact parity (max_diff={max_diff})", flush=True)
-        else:
-            checks["flac_dc_24bit_exact"] = {"passed": True, "skipped": True}
+        if not shutil.which("flac"):
+            raise RuntimeError("flac CLI required for independent decoding")
+        if sf is None:
+            raise RuntimeError("soundfile required to verify flac -dc 24-bit parity in --selftest")
+        rng_f = np.random.default_rng(7)
+        syn_pcm = (rng_f.integers(-4000000, 4000000, size=(16000, 4)) / 8388608.0).astype(np.float32)
+        fpath = td_path / "test_24bit.flac"
+        sf.write(str(fpath), syn_pcm, FS, subtype="PCM_24", format="FLAC")
+        a_flac, dec_name, _ = verify_and_decode_flac(fpath, prefer_flac_cli=True)
+        a_sf, sr_sf = sf.read(str(fpath), dtype="float32", always_2d=True)
+        max_diff = float(np.max(np.abs(a_flac - a_sf)))
+        assert dec_name == "flac-dc-24bit", f"Expected flac-dc-24bit, got {dec_name}"
+        assert sr_sf == FS and max_diff == 0.0, f"flac-dc vs soundfile diff={max_diff}"
+        # Verify missing flac fails loudly with RuntimeError (never silent soundfile fallback)
+        orig_which = shutil.which
+        missing_flac_raised = False
+        try:
+            shutil.which = lambda _cmd: None  # type: ignore[assignment]
+            try:
+                verify_and_decode_flac(fpath, prefer_flac_cli=True)
+            except RuntimeError as exc:
+                missing_flac_raised = "flac CLI required for independent decoding" in str(exc)
+        finally:
+            shutil.which = orig_which
+        assert missing_flac_raised, "Missing flac CLI did NOT fail loudly!"
+        checks["flac_dc_24bit_exact"] = {
+            "passed": True,
+            "max_abs_diff": max_diff,
+            "missing_flac_loud_fail": True,
+        }
+        print(
+            f"  [PASS] flac -dc 24-bit PCM bit-exact parity (max_diff={max_diff}) & loud missing-flac guard",
+            flush=True,
+        )
 
         # 2. SHA-256 verification & loud tamper failure check
         dummy = td_path / "dummy.flac"
@@ -3065,7 +3755,36 @@ def run_selftest() -> dict[str, Any]:
         flush=True,
     )
 
-    # 7. Control 5 power-check sanity & strict allow_nan=False JSON serialization
+    # 7. Pure NumPy poly2 nonlinear logistic regression unit check (XOR interaction boundary)
+    rng_p2 = np.random.default_rng(1234)
+    X_xor_tr = rng_p2.standard_normal((800, 2))
+    y_xor_tr = ((X_xor_tr[:, 0] * X_xor_tr[:, 1]) > 0.0).astype(np.int64)
+    X_xor_te = rng_p2.standard_normal((800, 2))
+    y_xor_te = ((X_xor_te[:, 0] * X_xor_te[:, 1]) > 0.0).astype(np.int64)
+    sw_xor = np.ones(len(y_xor_tr), dtype=np.float64)
+    assert expand_poly2_features(np.zeros((2, 13))).shape == (2, 104)
+    assert expand_poly2_features(np.zeros((2, 15))).shape == (2, 135)
+    assert expand_poly2_features(np.zeros((2, 22))).shape == (2, 275)
+    clf_lin_xor = fit_logreg_irls(X_xor_tr, y_xor_tr, sw_xor, reg=L2_REG)
+    ber_lin_xor = compute_binary_metrics(y_xor_te, predict_logreg(clf_lin_xor, X_xor_te))["ber"]
+    clf_p2_xor = fit_poly2_logreg_irls(X_xor_tr, y_xor_tr, sw_xor, reg=L2_REG)
+    ber_p2_xor = compute_binary_metrics(y_xor_te, predict_poly2_logreg(clf_p2_xor, X_xor_te))["ber"]
+    assert ber_lin_xor > 0.40 and ber_p2_xor < 0.05 and clf_p2_xor["converged"], (
+        f"poly2 XOR check failed: lin_ber={ber_lin_xor:.4f}, poly2_ber={ber_p2_xor:.4f}"
+    )
+    checks["poly2_nonlinear_xor_unit"] = {
+        "passed": True,
+        "linear_ber": ber_lin_xor,
+        "poly2_ber": ber_p2_xor,
+        "n_iters": clf_p2_xor["n_iters"],
+    }
+    print(
+        f"  [PASS] Pure-NumPy poly2 interaction unit check on XOR "
+        f"(linear BER={ber_lin_xor:.4f} -> poly2 BER={ber_p2_xor:.4f}, iters={clf_p2_xor['n_iters']})",
+        flush=True,
+    )
+
+    # 8. Control 5 power-check sanity & strict allow_nan=False JSON serialization
     pw = run_power_check()
     mde16 = pw["projections"]["N_16"]["mde_80_power"]
     assert abs(mde16 - 0.0573) < 0.001, f"Power-check N=16 MDE mismatch: {mde16}"
@@ -3213,6 +3932,55 @@ def print_cohort_summary(res: dict[str, Any], details: bool = False) -> None:
     print(f"  Verdict:  {v['label']}")
     print(f"  Coverage: {v['coverage_passed']}  {v['coverage_checks']}")
     print(f"  Gates:    {v['gates']}")
+
+    if "post_review_diagnostics" in res:
+        pd = res["post_review_diagnostics"]
+        print(f"\n--- Post-Review Exploratory Diagnostics (elapsed={pd['elapsed_s']}s) ---")
+        ab = pd["spec_vs_ipi_ablation"]["models"]
+        print(
+            f"  SPEC vs IPI ablation: M_ICI_AMP={ab['M_ICI_AMP']['ber']['mean']:.4f}, "
+            f"M_ICI_AMP_IPI={ab['M_ICI_AMP_IPI']['ber']['mean']:.4f}, "
+            f"M_ICI_AMP_SPEC={ab['M_ICI_AMP_SPEC']['ber']['mean']:.4f}, "
+            f"M_ALL={ab['M_ALL']['ber']['mean']:.4f}"
+        )
+        p2 = pd["nonlinear_poly2_lodo"]
+        print(
+            f"  Poly2 LODO (pure NumPy): M_ICI={p2['models']['M_ICI']['ber']['mean']:.4f}, "
+            f"M_ICI_AMP={p2['models']['M_ICI_AMP']['ber']['mean']:.4f}, "
+            f"M_ALL={p2['models']['M_ALL']['ber']['mean']:.4f} "
+            f"(ΔBER_AMP={p2['contrasts']['delta_ber_amp']['mean']:+.4f}, "
+            f"ΔBER_SPEC={p2['contrasts']['delta_ber_spec']['mean']:+.4f})"
+        )
+        rf = pd["true_lodo_refits"]
+        print(
+            f"  True LODO refits: drop_0501={rf['drop_2019_05_01_refit']['delta_ber_amp']['mean']:+.4f}, "
+            f"excl_ADEON4_SAV={rf['exclude_adeon4_sav_refit']['delta_ber_amp']['mean']:+.4f}"
+        )
+        lm = pd["same_elevation_lloyds_mirror"]
+        print(
+            f"  Same-el Lloyd's mirror (n={lm['n_dates']}): med|Δel| {lm['median_abs_del_same_deg']['mean']:.3f}° vs "
+            f"{lm['median_abs_del_diff_deg']['mean']:.3f}°, AUC(-|Δel|)={lm['auc_neg_abs_del']['mean']:.4f}, "
+            f"Lloyd AUC h=0.5/1.0/2.0m = "
+            f"{lm['lloyds_mirror_auc_by_height_m']['0.5']['mean']:.4f} / "
+            f"{lm['lloyds_mirror_auc_by_height_m']['1.0']['mean']:.4f} / "
+            f"{lm['lloyds_mirror_auc_by_height_m']['2.0']['mean']:.4f}"
+        )
+        rs = pd["raw_mono_ch1_trigger_streaming"]
+        print(
+            f"  Raw mono-Ch1 AMP streaming ({rs['n_sw_clicks_scored_dates']}/{rs['n_raw_mono_triggers_scored_dates']}="
+            f"{rs['sw_fraction_of_raw_triggers']*100:.1f}%): "
+            f"win64 Hung={rs['win64_amp_pk']['hungarian_acc']['mean']:.4f} "
+            f"ARI={rs['win64_amp_pk']['ari']['mean']:.4f} FS={rs['win64_amp_pk']['false_split_rate']['mean']:.4f} | "
+            f"exact_pk Hung={rs['exact_peak_sample']['hungarian_acc']['mean']:.4f} "
+            f"ARI={rs['exact_peak_sample']['ari']['mean']:.4f} FS={rs['exact_peak_sample']['false_split_rate']['mean']:.4f}"
+        )
+        o2 = pd["amar384_tau13_and_xz_swap_and_o2_median"]["checker1060_o2_median_rotation_shift"]
+        xz = pd["amar384_tau13_and_xz_swap_and_o2_median"]["xz_swap_2020_06_08"]
+        print(
+            f"  2020-06-08 X<->Z swap: {xz['orig_n_clusters']} ({xz['orig_n_clicks']}) -> "
+            f"{xz['xz_swap_n_clusters']} ({xz['xz_swap_n_clicks']}); "
+            f"checker1060 O(2) 45° az shift={o2['az_shift_45deg']:+.5f}° ({o2['n_clusters_phi0']}->{o2['n_clusters_phi45']} cl)"
+        )
 
     if details:
         print("\n--- Per-Date Breakdown ---")
