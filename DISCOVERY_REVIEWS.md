@@ -1762,6 +1762,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1125](https://github.com/DenisSergeevitch/whales2human/pull/1125). No discovery changed. [T-1125](theories/current/coda-1125.md) replaced only the matched quarter of distinctive occurrences. The post-score check expanded coverage to 6,203 of 6,214. Both change archive labels without independent clan assignment, signal reception or behavioral evidence.
 
+2026-12-22 · @SeiOkami · [#1504](https://github.com/DenisSergeevitch/whales2human/pull/1504). No discovery changed. The [T-1125 opening rhythm follow-up](experiments/clan-openings/README.md) recovered reused catalogue labels more accurately with full donors, with coverage below the planned threshold after masking whole donor dates. Independent clan membership and listener behavior are unavailable.
+
 *Reviewed 2026-12-21 in [#621](https://github.com/DenisSergeevitch/whales2human/pull/621). No discovery changed. The [Azores order test](theories/failed/azores-buzz-order.md) lost on later recordings and concerns the same wearer.*
 
 2026-12-22 · @weals-theater · [#1124](https://github.com/DenisSergeevitch/whales2human/pull/1124). No discovery changed. [T-1124](theories/failed/coda-1124.md) The corrected distance advantage changes sign after omitting one clan. No stable temporal interpretation follows.
