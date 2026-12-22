@@ -1233,6 +1233,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#910](https://github.com/DenisSergeevitch/whales2human/pull/910). No discovery changed. [T-910](theories/current/other-role.md) tests conditional timing in annotated local roles and establishes no listener result.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #265](https://github.com/DenisSergeevitch/whales2human/pull/265). No discovery changed and the progress bar is unchanged. [When a whale speeds up a repeated coda, does another reply sooner?](theories/failed/speedup-invites.md) is retired: corrected gain −0.00024 on 4/7 dates (frozen −0.00026 on 4/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#911](https://github.com/DenisSergeevitch/whales2human/pull/911). No discovery changed. [T-911](theories/failed/pulse-check.md) retires three forecasts of measured pulse spacing on reused dates. The paired pulse discrepancy stands.*
 
 *Reviewed 2026-12-21 in [#912](https://github.com/DenisSergeevitch/whales2human/pull/912). No discovery changed. [T-912](theories/current/arrival-bank.md) found five waveform matches during an ongoing ascent. None qualified for the bank test and direct paths remain unverified.*
@@ -1302,6 +1304,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#965](https://github.com/DenisSergeevitch/whales2human/pull/965). No discovery changed. [T-965](theories/current/linked-answers.md) constrains achievable scores on reused cases. Conditional bounds and synthetic changes provide no new observations.*
 
 *Reviewed 2026-12-21 in [#966](https://github.com/DenisSergeevitch/whales2human/pull/966). No discovery changed. [Paired movement forecasts](theories/failed/motion-links.md) lose to the training median on previously used dates.*
+
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #267](https://github.com/DenisSergeevitch/whales2human/pull/267). No discovery changed and the progress bar is unchanged. [Does a run of identical codas silence the others?](theories/failed/stereotyped-run.md) is retired: corrected gain −0.00127 on 2/7 dates (frozen −0.00122 on 2/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
 
 *Reviewed 2026-12-21 in [#968](https://github.com/DenisSergeevitch/whales2human/pull/968). No discovery changed. [Hiding one click](theories/failed/hidden-beats.md) failed to forecast the next three gaps' best residual balance reliably and supplies no evidence of an actual missing click or a recipient.*
 
