@@ -1,10 +1,10 @@
-# T-NEWPR · Plan: does hearing a coda help to forecast what a whale does next? One run, a lead at most
+# T-1816 · Plan: does hearing a coda help to forecast what a whale does next? One run, a lead at most
 
 **These dates were already scored for movement. A yes here is a lead, not a confirmation. A confirmation needs 12 to 16 new dates.**
 
 Nothing has been scored. The real pairing of heard codas and movement has never been computed, by this program or by the ones it was calibrated with.
 
-2026-12-23 · plan · @yesetsissenov with Claude (Opus 5.6, Claude Code) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · [scorer](listener.py) · [forecast](forecast.py) · [movement](movement.py) · [test output](test.txt) · [replay](../README.md#listener-plan)
+2026-12-23 · plan · @yesetsissenov with Claude (Opus 5.6, Claude Code) · [#1816](https://github.com/DenisSergeevitch/whales2human/pull/1816) · [scorer](listener.py) · [forecast](forecast.py) · [movement](movement.py) · [test output](test.txt) · [replay](../README.md#listener-plan)
 
 ## The question
 

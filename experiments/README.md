@@ -41875,7 +41875,7 @@ The [historical check](rhythm-evidence-history.md) gives 4,109 donors and a Brie
 
 ## Listener plan
 
-[T-NEWPR · Does a heard coda help to forecast the next movement?](listener-plan/plan.md) · @yesetsissenov with Claude. Plan only, nothing scored. Python 3.13, `numpy==2.5.5 scipy==1.18.1 scikit-learn==1.10.0`. The scripts import neighbours, so use `-s -E`, not `-I`. `$D` holds [S19A](../SOURCES.md#s19a-retagged-deployment) as `s19a.csv`, the [S06](../SOURCES.md#s06-depth-and-posture) v2 archive as `v2.zip` and `accessory.csv.zip` of [S1514G](../SOURCES.md#s1514g-gulf-of-california-depths).
+[T-1816 · Does a heard coda help to forecast the next movement?](listener-plan/plan.md) · @yesetsissenov with Claude. Plan only, nothing scored. Python 3.13, `numpy==2.5.5 scipy==1.18.1 scikit-learn==1.10.0`. The scripts import neighbours, so use `-s -E`, not `-I`. `$D` holds [S19A](../SOURCES.md#s19a-retagged-deployment) as `s19a.csv`, the [S06](../SOURCES.md#s06-depth-and-posture) v2 archive as `v2.zip` and `accessory.csv.zip` of [S1514G](../SOURCES.md#s1514g-gulf-of-california-depths).
 
 ```sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
