@@ -1634,6 +1634,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1151](https://github.com/DenisSergeevitch/whales2human/pull/1151). No discovery changed. [T-1151](theories/failed/coda-1151.md) The known mixture proportions were recovered worse than the fixed midpoint. Catalogue unit labels do not establish callers.
 
+*Reviewed 2026-12-22 by @SeiOkami in [#1154](https://github.com/DenisSergeevitch/whales2human/pull/1154). No discovery changed. The [T-515 transfer](theories/failed/buzz-maneuver.md) lost to the second whale's own movement and buzz history on all three deployments. No listener check passed.*
+
 2026-12-22 · @weals-theater · [#1117](https://github.com/DenisSergeevitch/whales2human/pull/1117). No discovery changed. [T-1117](theories/failed/coda-1117.md) The first comparison tests a particular rolling energy score around marks. The other supplies the trigger, delay grid and idealized signals. Neither changes the interpretation of a recorded dialogue.
 
 *Reviewed 2026-12-20 in [#223](https://github.com/DenisSergeevitch/whales2human/pull/223). The [W01 advance-warning check](theories/failed/advance-warning.md) qualifies advance warning, not the original inclusive zero-to-two result: one- or two-click alerts gave 63 in S01 and 73 in S02 (equal-date yields 49.45% and 19.58%); 195 of 285 S02 triggers occurred at the final click. The advance-warning advantage did not transfer to S02. See the [replay and breakdown](experiments/runs/2026-12-20-w01-advance-warning/README.md).*
