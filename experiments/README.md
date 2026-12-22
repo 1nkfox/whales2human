@@ -14166,6 +14166,20 @@ Expect +30.185185 and +0.772808 in the first two positions, with Brier
 losses 0.260730 and 0.318858. The last command adds a sensitivity
 check outside the plan. Only training changes (clock −3.724554 points).
 
+## A tide instead of whales
+
+[Page](../theories/failed/tide-carries-whales.md), [plan](adeon/tide-plan.md). Without the audio, ten minutes with Python 3.11, numpy and numba:
+
+```sh
+cd experiments/adeon
+python3 tide.py score heading-windows.csv season-windows.csv
+python3 tide.py lags heading-windows.csv season-windows.csv
+python3 tide.py careful tide-development.csv heading-windows.csv season-windows.csv
+python3 tide.py power tide-development.csv
+```
+
+Expect for M2 -0.0121 in 2019-2020 and +0.0166 in 2017-2018, tides excluded from 0.01 and 0.12 up, and with the careful rule from 0.04 and 0.12. The difference between 12.4 and 6.2 hours is -0.012 (-0.153 to 0.079). No step needs a manual decision.
+
 ## Overlap and the wearer's tempo
 
 [T-435](../theories/failed/overlap-tempo.md) · @Takexito · [#435](https://github.com/DenisSergeevitch/whales2human/pull/435) · [Plan](overlap-tempo-plan.md)

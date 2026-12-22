@@ -39,3 +39,10 @@ Shown without a vote: S2, N2, K1 and O1. S2 and K1 follow the sun, so habits of 
 ## What it cannot settle
 
 Tides inside the ocean can lose their phase within days. Rule 1 does not see them, and rule 2 cannot tell them from whales that circle. Winds make currents that turn in about 24.6 hours here, and the ocean model covers those.
+
+## Outcome, 22 December 2026, 23:27 UTC
+
+1. **The regular tide is ruled out as the main cause.** Excluded from 0.01 up in 2019-2020 and from 0.12 up in 2017-2018, both below half of the shared velocity ([scores](tide-score.txt)). With negative values counted as 0, a rule added after the score, 0.04 and 0.12.
+2. **The rhythm within a visit did not repeat.** -0.012 (-0.153 to 0.079) from 12 runs of days ([output](tide-lags.txt)).
+
+[Page](../../theories/failed/tide-carries-whales.md)

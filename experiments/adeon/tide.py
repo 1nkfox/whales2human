@@ -4,6 +4,7 @@ A tide returns to the same current every 12.42 hours, for months. If it carries 
 is at the same phase and opposite ways half a period later. Hunting habits can follow the sun, but not this period.
 
     python3 tide.py score heading-windows.csv [season-windows.csv]     one season per file, a few minutes
+    python3 tide.py careful heading-windows.csv [season-windows.csv]   the limit for M2, with negative values counted as 0. Added after the score
     python3 tide.py lags heading-windows.csv [season-windows.csv]      common course against the hours between two whales
     python3 tide.py power WINDOWS                                      plant tides of known strength
     python3 tide.py windows TRACKS.pkl OUT.csv                         a table like heading-windows.csv from the tracks of scan.py
@@ -91,14 +92,15 @@ def planted(q, period, strength, rng):
     return q.x["v"] - np.sin(q.x["b"]) * x + np.cos(q.x["b"]) * y, hour
 
 
-def limit(parts, name, reps=400, seed=1):
-    """observed S, its spread without a tide, and the weakest tide that gives a value as low as the observed one in fewer than 5% of draws"""
+def limit(parts, name, reps=400, seed=1, least=-1.0):
+    """observed S, its spread without a tide, and the weakest tide that gives a value as low as the observed one in fewer than 5% of draws.
+    With least=0 a value below 0 counts as 0. Chance can push it below, and a limit should not gain from that."""
     period, rng = PERIOD[name], np.random.default_rng(seed)
     draw = lambda s, n=reps: np.array([fit(parts, period, [planted(q, period, s, rng) for q in parts]) for _ in range(n)])
     s, null, lo, hi = fit(parts, period), draw(0), 0, 60
     while hi - lo > 1:
         m = (lo + hi) // 2
-        lo, hi = (lo, m) if (draw(m / 100) <= s).mean() < 0.05 else (m, hi)
+        lo, hi = (lo, m) if (draw(m / 100) <= max(s, least)).mean() < 0.05 else (m, hi)
     return s, null, hi / 100
 
 
@@ -167,6 +169,9 @@ def main():
             lags(rows)
             rhythm(rows)
             everything.append(rows)
+        elif what == "careful":
+            s, _, top = limit(parts, "M2", 1000, 2, 0.0)
+            print(f"  M2 {s:+.4f}. Counted as {max(s, 0):.4f}, it excludes a tide from {top:.2f} up")
         elif what == "power":
             rng = np.random.default_rng(0)
             for s in (0, 0.03, 0.06, 0.09, 0.12, 0.17, 0.25):

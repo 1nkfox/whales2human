@@ -1739,6 +1739,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#616](https://github.com/DenisSergeevitch/whales2human/pull/616). No discovery changed. On 104 selected [T-244](theories/current/receiver-sample.md) cases the two lag rules differed on just two sensor samples. Neither the assigned direction nor the spectral category established a recipient response.*
 
+*Reviewed 2026-12-22 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/adeon-regular-tide). No discovery changed. A rival of the [shared course](discoveries/shared-course.md) falls: [a regular tide](theories/failed/tide-carries-whales.md) of 12.42 hours is excluded as its main cause at BLE in two seasons. Whales of different days do not swim alike at the same phase of the tide. The progress bar is unchanged.*
+
 *Reviewed 2026-12-21 in [#622](https://github.com/DenisSergeevitch/whales2human/pull/622). No discovery changed. [T-622](theories/failed/peak-carry.md) asks about the next pursuit by the same wearer. A 0.30% gain missed the 1% threshold and the peak slope was negative. No listener evidence or stage change.*
 
 *Reviewed 2026-12-21 in [#630](https://github.com/DenisSergeevitch/whales2human/pull/630). No discovery changed. [T-630 Azores order](theories/failed/azores-order.md) cannot resolve response order from nearby marks.*
