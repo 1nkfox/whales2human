@@ -73,6 +73,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-541 · Companion clocks](companion-links.md) | Two independent caller assignments with the companion level across both wearer states. All seven original pairings crossed dates. |
 | [T-493 · Joining at the onset, May 2018](may-join.md) | On independent 2018 tags, non-wearer onsets in the first second after a wearer onset were 1.40× the rotation expectation (45 vs 32.1, p 0.021; first published 1.37×), but 23 May went the other way (0.76×). Needs a third set of voice-separated encounters. |
 | [T-889 · Content of a heard onset](content-match.md) | A much larger tag collection. No difference detected between matching and non-matching heard onsets; inconclusive (1.10, 0.53–2.27). |
+| [T-1239 · Ten-second totals](ten-second-total.md) | On new, continuously labelled days, does an early entry predict extra codas after ten seconds? The estimate reversed without four sparse dates and in the [past-only check](ten-second-total.md#final-check-with-earlier-controls). |
 | [T-737 · Wearer joining](wearer-join.md) | The tag wearer starts into other voices' just-begun codas 2.5× as often as its own cycle predicts (supported, exploratory), much of it within 0.2 s. Freeze it with #548 on new, audio-checked recordings, and separate onsets the wearer could and could not have heard. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
@@ -290,6 +291,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-705 · Return and reversal](onset-race.md) | Inconclusive, exploratory. Brier rose from .028675 to .029107. Of 46 exposed returns, 45 came from 061b. Only two dates had both exposures. Seek independent pairs with both exposures on six dates. |
 | [T-709 · Seconds of low vertical change](still-time.md) | Adding the gap gave .903 s error versus .703 for persistence. Test new paired recordings against persistence. |
 | [T-726 · Can arrival times exclude both wearers?](third-path.md) | Inconclusive. Before scoring, require independently timed references that force travel time above the error allowance. |
+| [T-1237 · Could the 5 ms stability filter have passed?](coda-1237.md) | Check the range of possible gains before scoring independent judgments on new recordings. |
 | [T-745 · Masked spectral label](bridgesound.md) | Test new dates with click labels assigned independently of the rest of the call. |
 | [T-769 · First labels on the same tagged whale and date](dayvoice.md) | Repeat with a local reference fixed on different recording days and separately classified clicks. |
 | [T-772 · Two protocols on the same clock](ipiclock.md) | Keep the dependence check. Audit time origins and processing against original recordings. |
