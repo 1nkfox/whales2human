@@ -48,9 +48,9 @@ def load(path):
 
 
 def busy(cue, codas):
-    """Another role starts in [cue start, cue end], or starts before cue end and ends after it."""
+    """Another role's coda overlaps the cue at any point (corrected after review: earlier starts count too)."""
     for o in codas:
-        if o.role != cue.role and (cue.start <= o.start <= cue.end or o.start < cue.end < o.end):
+        if o.role != cue.role and o.start <= cue.end and o.end > cue.start:
             return True
     return False
 
