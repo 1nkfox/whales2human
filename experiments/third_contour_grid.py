@@ -171,6 +171,11 @@ def sweep(rows,m):
         max_e, max_f = max(max_e,e), max(max_f,f)
         adds += added[2]
         bins[breaks[q]] -= 1
+    # Exact comparisons to all displayed table bounds.
+    rms, frac = {(170,1):(7938,40222), (170,2):(3962,15218),
+                 (176,1):(7705,37540), (176,2):(4003,15169)}[len(rows),m]
+    assert Q(F(2*rms+1, 2000000)**2) > max_e > Q(F(2*rms-1, 2000000)**2)
+    assert Q(F(2*frac+1, 20000000)) > max_f > Q(F(2*frac-1, 20000000))
     print('intervals',len(breaks),'C adds',adds,'max RMS %.9f, max fraction %.9f' % (float(max_e)**.5,float(max_f)))
 
 
