@@ -412,6 +412,20 @@ Add `--birth-labels` to repeat the [overlap reconstruction](#check-the-birth-lab
 
 All 5,731 full-record labels match. With marks available at forecast time, B's label changes in 16/490 pairs and A and B have the same label in 9/490. Treat S05 as a retrospective check of annotated intervals. These labels cannot identify individual whales.
 
+## Overdue click
+
+Use the S01 download at the top of this page and the bundled W03 pairs.
+
+```sh
+python3 -I experiments/overdue.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect [13 pairs](../theories/current/overdue.md), 2/3 opening-max hits,
+2/7 first-gap hits and 1/2 whole-coda hits. Slack is B's lag minus the
+timer in milliseconds. An alarm also requires A's second click still pending.
+The separate repeat check prints four negative updated B1 margins and
+one negative frozen B1 margin. A negative A2 margin also vetoes an alarm.
+
 ## Recipient pace
 
 [T02 · next marked opening](../theories/failed/recipient-pace.md) tests the

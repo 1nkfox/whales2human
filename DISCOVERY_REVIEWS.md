@@ -70,6 +70,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#114](https://github.com/DenisSergeevitch/whales2human/pull/114). No discovery changed. Adding other voices increased the error when reconstructing a [missing coda](theories/failed/masked.md) on each of three transfer dates.*
 
+*Reviewed 2026-12-20 in [#36](https://github.com/DenisSergeevitch/whales2human/pull/36). No discovery changed. The [overdue-click audit](https://github.com/Bzunami/whales2human/blob/d6dc458ab6ea848bd5fa825e5218e4fe6f04c3a8/theories/current/overdue.md#two-races-against-the-clock) gives conditional upper bounds of 16.80 and 71.33 ms for extra travel plus reaction under direct paths and correct source assignments. The timer also produced a false alarm at S01 row 1297. Both hits came from one date.*
+
 *Reviewed 2026-12-20 in [#167](https://github.com/DenisSergeevitch/whales2human/pull/167). No discovery changed. The [moved-boundary sensitivity replay](experiments/moved-boundary-results.md#review-comparison) reproduces the score-rule survival in both implementations, but literal trigger-gap cuts abstain in 74/74 and 84/84 forecasts, so the plan-compliant verdict is `no verdict`. S05 `SegmentWhale` is treated as an overlap index, not caller continuity; the next step is blind annotation on new encounters with continuous post-ending coverage.*
 
 *Reviewed 2026-12-20 in [#169](https://github.com/DenisSergeevitch/whales2human/pull/169). No discovery changed. The [listener audit](theories/failed/listener-clock.md) found an extra forecast built on a 0.3 µs interval. Counting close marks once left the result of [#1](https://github.com/DenisSergeevitch/whales2human/pull/1) unchanged.*
