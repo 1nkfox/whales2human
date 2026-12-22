@@ -575,6 +575,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#780](https://github.com/DenisSergeevitch/whales2human/pull/780) | [T-780](theories/failed/splice-slot.md) | Reuse [Sharma et al. S01](#s01-dominica-dialogues) for 2005–12 historical dates and intervals. [Assayag et al. S19A](#s19a-retagged-deployment) for 2014–16 role, date, click count and interval evaluation. No source data redistributed. |
 | 2026-12-21 | @alitsvin · [#781](https://github.com/DenisSergeevitch/whales2human/pull/781) | [T-781](theories/failed/even-opening.md) | Reuse [S01](#s01-dominica-dialogues) first two gaps and [S19A](#s19a-retagged-deployment) role checks and sw103a, [S04](#s04-may-recordings) first-sheet returns and [S06](#s06-depth-and-posture) release flags via recipient_turn.py. Compare observed positions to an even reference and [previous same-role openings](experiments/rhythm-specificity.md) on S01, checking all five prefixes against competing marks. |
 | 2026-12-21 | @apodgaiko · [#786](https://github.com/DenisSergeevitch/whales2human/pull/786) | [T03 missed tenth click](theories/failed/w01-missed-tenth.md) | Reused [S02](#s02-pacific-codas) v2 as in [W01](discoveries/closing.md). Used dates and intervals, masked mark ten and compared original suffix counts. No recordings or rows bundled. |
+| 2026-12-21 | @Waland2 · [#787](https://github.com/DenisSergeevitch/whales2human/pull/787) | [T-787](theories/failed/focal-band.md) | [S04](#s04-may-recordings) 27 launch sheets and FLACs plus [sw140b 19, 21, 26](experiments/sensor-shape.sha256) worksheets for cross-tag timing checks only, [S07](#s07-wham-clips) a2e5d6d WAVs 1204–1422, [S19A](#s19a-retagged-deployment) aab40e2 lines 2–219 plus all durations for sensitivity. Match by length, measure first-click level and frequency balance and later stereo delays, compare focal flags and forecast opening intervals. [Checksums and replay](experiments/README.md#t-787-first-click-frequency-balance). [S787M](#s787m-foraging-click-method) for motivation. No source data redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3688,6 +3689,24 @@ overlap. Credit the Dominica Sperm Whale Project for field collection,
 [Assayag et al.](#s19a-retagged-deployment) for the retagged table and
 [Jacobs et al.](#s06-depth-and-posture) for the sensor archive.
 Original terms remain with each entry.
+
+## S787M Foraging click method
+
+**Tiago A. Marques, Carolina S. Marques and Kalliopi C. Gkikopoulou**
+(2023). [A sperm whale cautionary tale about estimating acoustic cue
+rates for deep divers](https://doi.org/10.1121/10.0020910), *JASA*
+154, 1577–1584. [Accepted manuscript](https://research-repository.st-andrews.ac.uk/bitstream/10023/29221/1/Marques_2023_JASA_Sperm-whale-cautionary_AAM.pdf#page=7),
+§2B, [CC BY per the authors' institution](https://research-portal.st-andrews.ac.uk/en/publications/a-sperm-whale-cautionary-tale-about-estimating-acoustic-cue-rates/).
+[T-787](theories/failed/focal-band.md) uses their description of low-frequency energy and direction
+to motivate a coda test. The ratio, bands, delay comparison and scores
+are ours. No text, recordings or code taken from the study.
+
+For the March linkage we checked the clip order reported by **@egbred**
+in [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)
+([caller audio audit](https://github.com/egbred/whales2human/blob/983818ff1e9a5097435eab7be1cbb9964cf8d806/theories/current/caller-audio.md), 2026).
+**@weals-theater**'s [#589](https://github.com/DenisSergeevitch/whales2human/pull/589)
+motivated the first-click level comparison. We read their reports and
+implemented the tests separately.
 
 ## Adding credit
 

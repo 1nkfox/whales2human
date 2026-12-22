@@ -978,3 +978,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#786](https://github.com/DenisSergeevitch/whales2human/pull/786). No discovery changed. [T03](theories/failed/w01-missed-tenth.md) exceeded its false-alarm tolerance after a synthetic omission. [W01](discoveries/closing.md) concerns intact annotations. No evidence of actual omissions or a listener response.*
 
+*Reviewed 2026-12-21 in [#787](https://github.com/DenisSergeevitch/whales2human/pull/787). No discovery changed. [T-787](theories/failed/focal-band.md) missed its caller and pace targets on reused recordings. The cross-tag audit found no double votes. Stereo delay gave no independent confirmation of the proposed cue. No progress check changed.*
+
