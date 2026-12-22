@@ -42,7 +42,7 @@ earlier clicks only. **The gain falls to 4.8%, and its interval touches zero. By
 +0.20 (0.09 to 0.32) in 2018-2019. The smoothing made most of the difference, the range almost none. The shared velocity is not a forecast and does not change.
 
 **Is it only the course of the day?** We gave each recording the neighbours of another recording from the same day. The partial r fell from +0.22 to +0.04 (sd 0.05, p = 0.0005), and from +0.20 to +0.06 in 2018-2019 (p = 0.0015).
-So it matters who is there now. Both checks were made after the main test.
+So the course of the moment counts, not just the course of the day. Both checks were made after the main test.
 
 ## A second place and a second method
 
