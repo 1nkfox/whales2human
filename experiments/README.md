@@ -12,6 +12,10 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-781 · Compare with the previous opening](rhythm-specificity.md#replay)
 
+[T-1041 · Previous dates and spectral category](voice-stability.md)
+
+[T-1043 · First-click receiver calibration](sensor-bias.md)
+
 ## Start with one file
 
 This reproduces the Dominica part of [W01](../discoveries/closing.md) and [F03](../theories/failed/one-click-left.md) from [Sharma et al.](../SOURCES.md#s01-dominica-dialogues). It needs no model, account or third-party Python package.
@@ -21582,4 +21586,66 @@ To audit the fixed EC2 names, read Vachon et al.
 Use exact `FVUnit` matches for single units. S3 lists P, H, K, X and Y.
 Only K, H and X occur under those names after 2012. The program uses
 these labels directly. No manual assignment of individual calls.
+
+## Fifth click error and roll
+
+[T-1044 report](../theories/failed/fifth-rank.md) ·
+[original prediction and later checks](fifth-rank-plan.md) ·
+[scorer](fifth_rank.py). From the repository root, use Python 3.12
+(tested on 3.12.16), NumPy 2.5.5 and SciPy 1.18.1. No hand labels.
+The scorer checks [both CSV hashes](inputs.sha256) and
+[all 13 sensor hashes](translator/sensors.sha256) before using each file.
+Keep originals outside the checkout. The two tables come from
+[Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) and
+[Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment).
+The tag files (588 MB) are from
+[Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture).
+
+```sh
+set -eu
+D="$HOME/fifth-rank-inputs"
+mkdir -p "$D/S01" "$D/S06"
+python3 -m venv "$D/env"
+. "$D/env/bin/activate"
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+raw=https://raw.githubusercontent.com
+curl -fsSL --retry 2 "$raw/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 2 "$raw/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv" -o "$D/retag.csv"
+api=https://data.mendeley.com/public-api/datasets/msvscjgtfp/files
+curl -fsSL --retry 2 "$api?folder_id=root&version=2" -o "$D/files.json"
+for tag in 14_106a 14_114b 14_119a 15_061b 15_078a 15_085a 15_090a 15_091b 15_097a 15_100b 16_103a 16_115b 16_134a
+do
+  f="sw${tag}prh10.mat"
+  if [ "$tag" = 16_134a ]; then f=sw16_134aprh13.mat; fi
+  id=$(python3 -I -c 'import json,sys; print(next(x["id"] for x in json.load(open(sys.argv[1], encoding="utf8")) if x["filename"] == sys.argv[2]))' "$D/files.json" "$f")
+  url=$(curl -fsS --retry 2 "$api/$id/file_downloaded?version=2" | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["url"])')
+  curl -fsSL --retry 2 "$url" -o "$D/S06/$f"
+done
+python3 -I experiments/fifth_rank.py "$D" --details > "$D/report.txt"
+grep -v '^case ' "$D/report.txt"
+```
+
+If already downloaded, run just the final two commands in the environment
+with `D` pointing to the same layout. Use `--early-only` to leave out
+later sensor files and scoring. The library check should print
+`4374 80 0 0`. Expect 419 early cases on six dates, .62360682 → .61645057,
+and 68 later on five dates, .91782118 → .95522486. Both panels fail.
+The two small later dates together account for the sign reversal in the
+post hoc omission check. See the report for the unchanged decision.
+
+Each `case` line lists tag, S19A line (header = 1), alternate-tag match
+flag, rank, width, absolute log gap miss, observed Y, repeated prior Y,
+history H, H + rank, rotated forecast, residual rank, reduction in squared
+error, then earlier Y, earlier H and earlier H + rank. Use `expm1` on
+Y and its predictions for degrees. To inspect the four examples run
+`awk '$1=="case" && $3~/^(2781|3119|3906|3909)$/' "$D/report.txt"`.
+
+Codex also checked the calculation locally without importing the scorer.
+A second implementation used rational click times, a five-mark window
+count, scalar distances and inclusive deciles, circular sums, and
+least squares with appended penalty rows. All 487 locators agreed and
+all numeric case fields matched within 1e−8. Directly averaging every
+within-segment substitution gave .623781 and .937810. This checks
+arithmetic on the same observations. The commands above reproduce
+the main analysis and diagnostics.
 
