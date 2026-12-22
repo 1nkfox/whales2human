@@ -64,3 +64,25 @@ other types descriptively. No significance or discovery claim.
 Reconstruct the main roster, predictions and score independently.
 Run `python3 -I experiments/caller-by-type/run.py "$D/DominicaCodas.csv" --details`
 for coverage, decisions, controls and exclusions.
+
+## Challenges after the first run
+
+The fixed template gave 2.36% vs 9.09% for 1+1+3 and 27.98% vs
+12.50% for 5R1. On the six shared names with matched dates the
+former picked 0/131. Keep those results. Reconstruct all primary
+predictions from scratch and challenge two possible artifacts on
+these previously inspected data.
+
+1. Different amounts of training per name could help or hurt.
+   Give each name exactly one other reference date, chosen uniformly
+   and independently. Compute expected wins over all such choices
+   for the full and matched rosters, splitting ties. Score by name
+   and date as before. This also checks reliance on averaging days.
+2. Check chronological use. At each date consider all names of that
+   type with at least one earlier date among the full eligible roster.
+   Score only represented names in contests of two or more. Average
+   the corresponding 1/K at each decision the same way. Also compare
+   a fixed roster of names present in at least three dates, and within
+   the same unit and historical age class using #27's cohort labels.
+   Report support and the strongest confusions. These are diagnostics,
+   no new claim or threshold change.
