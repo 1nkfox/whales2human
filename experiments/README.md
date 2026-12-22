@@ -2,31 +2,6 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
-## Which pulse confirmed the alarm
-
-[T02 report](../theories/failed/pulse-origin.md) · [Plan and file list](pulse-origin/plan.md)
-· [Additional checks](pulse-origin/challenge.md). From [S04](../SOURCES.md#s04-may-recordings)
-place the 17 original FLAC/XLS pairs plus sw140b 19 and 21 in DATA/S04
-outside the checkout. Use the original names, e.g. sw140a_Coda_15.flac.
-The first command below installs the tested packages in an active
-Python 3.14 environment. The independent check also needs ffmpeg
-(tested with 9.1). Set DATA to the external directory.
-
-```sh
-python3 -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
-python3 -I experiments/pulse-origin/audit.py "$DATA" > "$DATA/alarms.txt"
-python3 -I experiments/pulse-origin/check.py "$DATA" "$DATA/alarms.txt"
-```
-
-All 38 files are checked against the three manifests before scoring.
-Expect 2,648 and 2,108 ticks, late prefix counts [0,1,4,4,5] and
-[0,0,0,0,2] at −10, −2, 0, +2, +10 ms. Times t, j, k in the alarm
-log are zero-based 10 ms indices. Paired comparisons give 4 raw,
-2 robust and 0 slip-resistant wins on a15/b19, no comparisons on
-a16/b21. The checker uses only the exported tick and candidate indices
-to recompute each late case, then compares it to the report (verified 12).
-No manual peak selection.
-
 ## Dive floor
 
 [T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).
@@ -407,6 +382,54 @@ python3 -I -B experiments/seven_wearer.py "$D" --decoder "$DECODER"
 Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 orders able to reach it using two disjoint cut positions, and measured delay rank 1 with 513 earlier substitute sets. The geometry run checks a stationary equal-rate minimum of 91/3 samples. At six ticks it verifies a two-emitter trajectory and a six-site single-emitter alternative. None establishes a response.
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
+
+## Level-invariant physical wearer-vs-other attribution
+
+[T-1418 retired report](../theories/failed/wearer-physics.md) · [Frozen plan](wearer-physics-plan.md) · [SHA-256 manifest](wearer-physics-archives.sha256)
+
+Offline replay (~30 s with 1,000 permutations and 2,000 recording-grouped bootstraps on both panels; zero audio downloads required) and independent zero-shared-code check (pure-NumPy Newton-Raphson solver, exact pairwise Mann-Whitney U AUC, <1 s):
+
+```sh
+python3 -I experiments/wearer_physics_replay_table.py --tsv experiments/wearer-physics-rows.tsv --sha experiments/wearer-physics-archives.sha256
+python3 -I experiments/wearer_physics_check.py --tsv experiments/wearer-physics-rows.tsv --raw-sample 0
+```
+
+Expect `642` SHA-256 entries and `1,427` derived rows (`710` all primary eligible; `595` clean excluding disputed `sw140b_Coda_27` and `sw143a_Coda_8`, `115` rows). On the **clean `595`-coda panel**: `M2_phys6` equal-date AUC `0.8469` (rec-grouped 95% CI `[0.7968, 0.9016]`), `M1_rel` `0.9705`, `M3` `0.9740` (LL `0.3182` vs `0.3056`), unclipped refit (`n = 424`) `M3` loses to `M1_rel` (`0.3812` vs `0.3404` bits, CI `[-0.1378, +0.0632]`, AUC `0.9648` vs `0.9701`; all-row on unclipped `0.3466` vs `0.3338`), `+-3 dB` peak-matched `22/38` vs `26/38`, boat 2-date folds `58, 65, 35 / 344` at `0.5` and `12, 18, 0 / 344` at `0.8` (full `47/344`, `1/344`), `fail_rule_line89=True -> VERDICT=FAILED`. On **all `710` codas** (frozen primary): `M2_phys6` AUC `0.8605`, unclipped refit `M3 dLL = +0.0091` (CI `[-0.0920, +0.0876]`, feature-shuf `p = 0.0410`, label-shuf `p = 0.0190`), `+-3 dB` `34/53` vs `43/53`, boat 2-date folds `42, 64, 29 / 344` at `0.5` and `5, 15, 0 / 344` at `0.8` (full `39/344`, `0/344`), `VERDICT=INCONCLUSIVE`. On `S04` dual-tag single-credit pairs (`n = 11`), `M2` picks the credited tag `11/11` and the credited tag is also louder in `11/11` (`peak_dbfs`, `rel_level_db`, `snr_db`).
+
+To re-stream raw audio with the untouched frozen scorer (requires `numpy`, `scipy`, `ffmpeg`, and an external directory `$D` outside the checkout; deletes each file immediately after hashing/extraction, peak disk `< 25 MB`):
+
+```sh
+python3 -I experiments/wearer_physics.py --work-dir "$D" --ffmpeg "$(command -v ffmpeg)" --out-tsv "$D/rows.tsv" --out-sha "$D/archives.sha256"
+python3 -I experiments/wearer_physics_check.py --tsv experiments/wearer-physics-rows.tsv --s19a "$D/dswp-2014-2016-retagged-maor-2025.csv" --work-dir "$D" --raw-sample 12
+python3 -I experiments/wearer_physics_stereo_diag.py --tsv experiments/wearer-physics-rows.tsv --s19a "$D/dswp-2014-2016-retagged-maor-2025.csv" --work-dir "$D"
+```
+
+## T-1429 · Vertical-stereo click-rate coupling (PASCAL 2016 + CCES 2018)
+
+[Failed theory](../theories/failed/california-rate-coupling.md) · [Frozen plan](california-rate-coupling-plan.md) · [Manifest](california-rate-coupling-manifest.tsv) · [Derived pairs](california-rate-coupling-pairs.jsonl) · [Derived table](california-rate-coupling-rows.tsv) · [File counts](california-rate-coupling-files.tsv) · [Archive SHA-256](california-rate-coupling-archives.sha256)
+
+Exact offline click-shift replay (`~12.3 s`, zero downloads; reads the committed derived click times and 1-s noise bins in `california-rate-coupling-pairs.jsonl`, cross-checks `california-rate-coupling-rows.tsv`, and verifies the 64 archive hashes):
+
+```sh
+python3 -I experiments/california_rate_coupling_replay_table.py
+```
+
+Expect `64` SHA-256 entries, `148` ordered pairs, `4,008` derived rows:
+- `P1_UNTOUCHED`: `4` d, `490` win, `r_obs −0.073948`, `Δ_r −0.061946` (`p_shift 0.4910`, `p_date 0.1573`), `LODO gain +0.007942`, `burst −0.1065`
+- `P2_DISJOINT_DENSE`: `7` d, `3,518` win, `r_obs −0.024965`, `Δ_r −0.023050` (`p_shift 0.7000`, `p_date 0.5776`), `LODO gain −0.000497`, `burst −0.1611`
+- `P2_WITHOUT_2018_08_01`: `6` d, `3,440` win, `r_obs −0.005973`, `Δ_r +0.001460` (`p_shift 0.9780`, `p_date 0.9774`), `LODO gain −0.000513`, `burst −0.0775`
+- `ALL_POOLED_DESCRIPTIVE`: `11` d, `4,008` win, `r_obs −0.042777`, `Δ_r −0.035585` (`p_shift 0.4930`), `LODO gain −0.000586`
+- `ALL_WITHOUT_2018_08_01`: `10` d, `3,930` win, `r_obs −0.033163`, `Δ_r −0.025862` (`p_shift 0.6300`), `LODO gain −0.000679`
+
+To rerun from the public NOAA/NCEI GCS FLACs (streams one file at a time, peak disk `< 65 MB`, deletes each FLAC immediately; requires `numpy`, `scipy`, and `ffmpeg`):
+
+```sh
+python3 -I experiments/california_rate_coupling.py --selftest
+python3 -I experiments/california_rate_coupling.py --manifest experiments/california-rate-coupling-manifest.tsv --out-dir "$D/run1"
+python3 -I experiments/california_rate_coupling_check.py --selftest
+python3 -I experiments/california_rate_coupling_check.py --verify-stats experiments/california-rate-coupling-pairs.jsonl --compare-summary "$D/run1/summary.json"
+python3 -I experiments/california_rate_coupling_check.py --check-raw experiments/california-rate-coupling-manifest.tsv --ref-stats experiments/california-rate-coupling-files.tsv --max-files 6
+```
 
 ## Non-wearer pulse-interval clusters before descent (T-1416)
 
@@ -4653,6 +4676,34 @@ reuse count. Strongest lines give peak indices, aligned lag, filtered
 cosine, raw and filtered correlations. With --plant only, expect
 150/150 recovered and 19 scored cases in the first minute. No manual
 assignments. No measurements from injected signals enter the field test.
+
+## Sparring pace
+
+[T-614](../theories/failed/sparring-pull.md) · [Plan and later checks](sparring-pull-plan.md)
+· [S130](../SOURCES.md#s130-mauritius-sparring). Run from the repository
+root with Python 3.14 (tested on 3.14.6). Use an external directory.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS https://arxiv.org/pdf/2609.12593v1 -o "$D/paper.pdf"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
+"$P" -I experiments/sparring_pull.py "$D/paper.pdf" --rows
+```
+
+The [T-137 reader](sparring_tempo.py) checks the PDF digest and stem
+counts. No manual scoring. Each case lists scene, recipient, one-based
+recipient and partner endpoints within color, own and partner mean gaps,
+target, quarter-step forecast and both absolute errors in ms. Omit
+`--rows` for summaries. On the plotted columns expect 117 + 35 primary forecasts, equal-scene
+MAE 19.646025 → 27.525481 ms, 5,162 of 383,496 shifts as good or better.
+Scenes 4 and 9 give 61 + 64 forecasts, 40.300772 → 41.119810 ms.
+Radius 0 optimizes the weight on plotted spans. Radius 2 relaxes each
+difference of spans by two columns. The separate shared quarter upper
+bound in scene 8 is −2.063596 ms. It applies to the saving against the
+recipient's pace. The [timestamp review](../theories/failed/sparring-pull.md#what-the-timestamp-review-changed)
+leaves the 95% rotation comparison unresolved.
 
 ## Sparring level
 
@@ -24263,6 +24314,31 @@ absolute error of substitution over base and own.
 [T02 study](../theories/failed/audible-start.md) · [Inputs, commands and checks](audible-start/README.md) · [#864](https://github.com/DenisSergeevitch/whales2human/pull/864)
 
 Rebuild the May #737 association and check alternate views. Then compare a detector using only sound up to each frame against prior wearer marks and background activity on 4,756 clocks. The detector missed its target.
+
+## Which pulse confirmed the alarm
+
+[T02 report](../theories/failed/pulse-origin.md) · [Plan and file list](pulse-origin/plan.md)
+· [Additional checks](pulse-origin/challenge.md). From [S04](../SOURCES.md#s04-may-recordings)
+place the 17 original FLAC/XLS pairs plus sw140b 19 and 21 in DATA/S04
+outside the checkout. Use the original names, e.g. sw140a_Coda_15.flac.
+The first command below installs the tested packages in an active
+Python 3.14 environment. The independent check also needs ffmpeg
+(tested with 9.1). Set DATA to the external directory.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+python3 -I experiments/pulse-origin/audit.py "$DATA" > "$DATA/alarms.txt"
+python3 -I experiments/pulse-origin/check.py "$DATA" "$DATA/alarms.txt"
+```
+
+All 38 files are checked against the three manifests before scoring.
+Expect 2,648 and 2,108 ticks, late prefix counts [0,1,4,4,5] and
+[0,0,0,0,2] at −10, −2, 0, +2, +10 ms. Times t, j, k in the alarm
+log are zero-based 10 ms indices. Paired comparisons give 4 raw,
+2 robust and 0 slip-resistant wins on a15/b19, no comparisons on
+a16/b21. The checker uses only the exported tick and candidate indices
+to recompute each late case, then compares it to the report (verified 12).
+No manual peak selection.
 
 ## Pacific five of six
 
