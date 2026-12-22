@@ -18145,3 +18145,26 @@ groups, specific groups and minimum and maximum fractions after
 one omission. Expect 15, 15, 15, 1, 10 and 9 before omissions
 in the full panel. The old group contributes only to the checks.
 
+## Rounding neighboring gaps
+
+[T-790 report](../theories/current/tempoalias.md) · [Plan after initial screening](tempoalias-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+ and NumPy (tested on 3.14.6 and 2.5.5). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for 2005–12 historical dates and intervals. Place DominicaCodas.csv in `$D/S01/`.
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for 2014–16 role, date, click count and interval evaluation. Place retag.csv in `$D/S19A/`.
+- [Hersh et al. S02](../SOURCES.md#s02-pacific-codas) for version 2 intervals, dates and grouping keys. Place pacific_coda_data.csv in `$D/S02/`.
+- [Beguš S03](../SOURCES.md#s03-galapagos-codas) for Galápagos 2023 dates and intervals. Place codasp.galapagos.20260423.csv in `$D/S03/`.
+
+Rename the retagged release to retag.csv. Supply the full source files. Use the first command with `--details` for day rows. The second uses rational inputs and sorted integer sums to independently reproduce E and D.
+
+```sh
+python3 -IB experiments/tempoalias.py "$D" "$D"
+python3 -IB experiments/tempoalias_check.py "$D" "$D"
+```
+
+At 1 ms the neighboring excess was 1.210 and .939 percentage points. Matching opening duration reduced it to .093 and .293.
+
