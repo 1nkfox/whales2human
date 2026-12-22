@@ -1061,8 +1061,11 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#972](https://github.com/DenisSergeevitch/whales2human/pull/972) | [T-972](theories/current/sound-grid.md) | Use 27 [Gubnitsky et al. S04](#s04-may-recordings) first sheets and mono FLACs to time waveform peaks, test shifted trains and compare interval rounding with click rounding. No source rows or audio distributed. |
 | 2026-12-21 | @weals-theater · [#975](https://github.com/DenisSergeevitch/whales2human/pull/975) | [T-975](theories/current/round-order.md) | Use dates, counts and first six gaps from [Sharma et al. S01 DominicaCodas](#s01-dominica-dialogues) and [Hersh et al. S02 v2](#s02-pacific-codas). Compare exact ranks and timing summaries to two rounding procedures. After review, compare all reported gaps on same-date Dominica calls of equal length to check possible repeats. No source rows included. |
 | 2026-12-21 | @weals-theater · [#977](https://github.com/DenisSergeevitch/whales2human/pull/977) | [T-977](theories/failed/online-pace.md) | Use [Assayag et al. S19A](#s19a-retagged-deployment) and [Gubnitsky et al. S04](#s04-may-recordings) starts, intervals and role labels for within-call running log deviations on [#967](https://github.com/DenisSergeevitch/whales2human/pull/967) triples. Compare one alternate score from the [#974](https://github.com/DenisSergeevitch/whales2human/pull/974) marks audit. No input files included. |
+| 2026-12-22 | @weals-theater · [#1549](https://github.com/DenisSergeevitch/whales2human/pull/1549) | [T-1549](theories/failed/coda-1549.md) | Reuse [S01](#s01-dominica-dialogues) from Sharma et al., DSWP and CETI and [S04](#s04-may-recordings) from Gubnitsky et al., DSWP and CETI. Test two changes in median interval before the returning role starts, with disputed cross-tag rows removed. |
 | 2026-12-21 | @weals-theater · [#981](https://github.com/DenisSergeevitch/whales2human/pull/981) | [T-981](theories/current/peak-returns.md) | [Assayag et al. S19A](#s19a-retagged-deployment) role, timing and history for threshold training. [Gubnitsky et al. S04](#s04-may-recordings) focal flags, first sheets and original FLACs for testing on retimed May returns. Checked missing [S58B](#s58b-spectral-labels) linkage fields. No audio, labels or source tables distributed. |
+| 2026-12-22 | @weals-theater · [#1548](https://github.com/DenisSergeevitch/whales2human/pull/1548) | [T-1548](theories/failed/coda-1548.md) | Reuse [S299R](#s299r-regular-search-trains) by Isojunno et al. with 3S and [S429C](#s429c-click-times-of-tagged-sperm-whales) from the Marques supplement and field teams. Hide one boundary in consecutive closed-window matches on 15 deployments. Test added simulated quartiles after [#1517](https://github.com/DenisSergeevitch/whales2human/pull/1517). |
 | 2026-12-21 | @weals-theater · [#982](https://github.com/DenisSergeevitch/whales2human/pull/982) | [T-982](theories/failed/peak-choice.md) | Reuse 27 [Gubnitsky et al. S04](#s04-may-recordings) first worksheets and 60 kHz recordings, applying T-972 shifts and comparing physical pulse measurements. No audio or worksheet rows included. |
+| 2026-12-22 | @weals-theater · [#1547](https://github.com/DenisSergeevitch/whales2human/pull/1547) | [T-1547](theories/failed/coda-1547.md) | Reuse [S06](#s06-depth-and-posture) v2 pitch and heading, [S429C](#s429c-click-times-of-tagged-sperm-whales) detections and [S19A](#s19a-retagged-deployment) labels for the three paired dates of [#1219](https://github.com/DenisSergeevitch/whales2human/pull/1219) to forecast departures from B’s previous turning plane. |
 | 2026-12-21 | @weals-theater · [#983](https://github.com/DenisSergeevitch/whales2human/pull/983) | [T-983](theories/current/remote-endings.md) | Reuse [Sharma et al. S01](#s01-dominica-dialogues) and [Hersh et al. S02](#s02-pacific-codas) for training. Test [Haifa, DSWP and CETI S62R](#s62r-remote-codas) marks with date-only [Mevorach et al. S120](#s120-dominica-pulse-intervals) join and [Gubnitsky et al. S04](#s04-may-recordings) May sheets. Check rounding also on [Hersh et al. S782M](#s782m-mediterranean-dialects), [Beguš S03](#s03-galapagos-codas) and [Vachon et al. S28V](#s28v-caribbean-repertoires). Six gaps and calendar dates. No original tables shared. |
 | 2026-12-21 | @weals-theater · [#984](https://github.com/DenisSergeevitch/whales2human/pull/984) | [T-984](theories/failed/older-call.md) | [Assayag et al. S19A](#s19a-retagged-deployment) and [Gubnitsky et al. S04](#s04-may-recordings) role flags, starts and gaps to compare each return with two earlier wearer calls. Reuse [#977](https://github.com/DenisSergeevitch/whales2human/pull/977) dates. No original rows distributed. |
 | 2026-12-21 | @weals-theater · [#990](https://github.com/DenisSergeevitch/whales2human/pull/990) | [T-990](theories/failed/phase-landing.md) | [Assayag et al. S19A](#s19a-retagged-deployment) and [Gubnitsky et al. S04](#s04-may-recordings) roles, starts and gaps to project two grids from earlier calls. Reuse [#977](https://github.com/DenisSergeevitch/whales2human/pull/977) dates. No original rows distributed. |
@@ -1400,6 +1403,10 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Danikanik · [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526) | [Who waits?](theories/failed/who-waits.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 13 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b, 133a/b), hashes in [inputs.sha256](experiments/who-waits/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), 133b from shared codas of [S19A](#s19a-retagged-deployment) (#1452), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). `output.txt` lists single gaps and rests, credit to Jacobs et al., CC BY 4.0. No traces included. |
 | 2026-12-22 | @loglapa · [#1542](https://github.com/DenisSergeevitch/whales2human/pull/1542) | [T-1542](theories/failed/pace-bracket.md) | Reuse [S19A](#s19a-retagged-deployment) as in [#1443](theories/failed/wearer-heard-type.md). Select one tag per date and reconstruct first gaps by REC and Focal from TsTo and ICI1. Link only. |
 | 2026-12-22 | @Danikanik · [#1546](https://github.com/DenisSergeevitch/whales2human/pull/1546) | [Joint departures after tagging](theories/current/after-tagging.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 13 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b, 133a/b), hashes in [inputs.sha256](experiments/after-tagging/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md) and #1452. `output.txt` lists the hours of joint departures, credit to Jacobs et al., CC BY 4.0. No traces included. |
+| 2026-12-20 | @TeaOwl [#170](https://github.com/DenisSergeevitch/whales2human/pull/170) | [T-170](theories/current/stroke-restart.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160). Match baseline minutes in experiments 1, 3, 8 and 9, forecast stroke detection following zero strokes and rotate donor buzz flags. |
+| 2026-12-20 | @TeaOwl [#175](https://github.com/DenisSergeevitch/whales2human/pull/175) | [T-175](theories/current/paired-lull.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160) and [#170](https://github.com/DenisSergeevitch/whales2human/pull/170). Predict two-minute gaps after marked starts. Rotate flags and refit after deleting time blocks. |
+| 2026-12-20 | @TeaOwl [#181](https://github.com/DenisSergeevitch/whales2human/pull/181) | [T-181](theories/current/buzz-bin.md) | Reuse [S23](#s23-norway-sonar-states) flags and depths and [S95T](#s95t-norway-deployment-clocks) relative offsets from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Compare [S101B](#s101b-buzz-tables) starts and durations from [#123](https://github.com/DenisSergeevitch/whales2human/pull/123). Transfer from [S160W](#s160w-norway-2019-paired-tags) histories in [#175](https://github.com/DenisSergeevitch/whales2human/pull/175). |
+| 2026-12-20 | @TeaOwl [#181](https://github.com/DenisSergeevitch/whales2human/pull/181) | [T-181 correction](theories/current/buzz-bin.md#why-can-start-records-disagree) | Reuse [S23](#s23-norway-sonar-states) minute flags and [S101B](#s101b-buzz-tables) starts, durations and rate bins across all 12 shared tags. Check internal fast runs in carry-only minutes. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2433,6 +2440,16 @@ align these starts with [S148M](#s148m-norwegian-minute-records).
 The two archives share observations. The check compares counts at
 one-minute resolution.
 
+T-181 reads sw05_199a/b/c, elapsed starts and durations in
+IsojunnoMiller_2018_btab.csv for transfer. The follow-up reads both
+that CSV and IsojunnoMiller_2018_ltab.csv on the 12 tags shared with
+S23. Credit the 2018 team for rate detection and time binning. Only
+the CSVs enter the analysis. Archive inventory also checked table
+names and dimensions in the bundled Rd using a passive data reader.
+Used binned-rate and timing definitions. The S23
+[methods on p. 79](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1890/15-0040#page=4)
+specify scoring by start time.
+
 ## S243C Individual buzz clicks
 
 **Saana Isojunno and Patrick J. O. Miller**,
@@ -2962,6 +2979,23 @@ proposed splitting the saving and checking the full minute.
 independently recounted both panels and suggested simpler comparisons.
 We recomputed those checks from S160W and S148M. The [forecasts, time shifts and bound](experiments/buzz-layer/README.md)
 are our reanalysis. No input rows, locations or third-party code included.
+
+For [#170](https://github.com/DenisSergeevitch/whales2human/pull/170), credit the original team for stroke detection and baseline selection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
+  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Also checked the GMT setting in Supplementary_code.R.
+
+Credit the separate [verification by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/170#issuecomment-7891018648) for the S160W replay at 9e7f254.
+
+For [#175](https://github.com/DenisSergeevitch/whales2human/pull/175), credit the original team for stroke detection and baseline selection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
+  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Also checked the GMT setting in Supplementary_code.R.
+
+For [#181](https://github.com/DenisSergeevitch/whales2human/pull/181), credit the original team for stroke detection and baseline selection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
+  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Also checked the GMT setting in Supplementary_code.R.
 
 ## S368P Buzz direction comparison
 
