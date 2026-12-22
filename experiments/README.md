@@ -17534,3 +17534,22 @@ python3 -IB experiments/splice-slot_check.py "$D"
 
 After removing shared dates the library located 137/184 deletions and flagged 16/817 unedited fives.
 
+## W01 with the tenth click missing
+
+Use the unchanged [S02 v2](../SOURCES.md#s02-pacific-codas) CSV from
+[Other recordings](#other-recordings) and the standard library.
+
+```sh
+python3 -I experiments/w01_missed_tenth.py "$D/S02/pacific_coda_data.csv" > "$D/tenth.json"
+python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])); print(r["total"],r["full"],r["verdict"])' "$D/tenth.json"
+```
+
+Expect 126 cases, 28 masked versus 10 intact false alarms, 4349/27132
+added per opportunity with equal date weights, REFUTED. Each policy
+reports hits, false alarms and abstentions in order. Cases give original
+trigger positions (null if none) and outcomes by CSV row including header.
+`ordinary` means both flanking gaps were under 100 ms. `new` counts new
+false alarms in those rows. The JSON includes excluded row IDs, dates,
+odd/even splits and all date omissions. [Plan](w01-missed-tenth-plan.md)
+and [interpretation](../theories/failed/w01-missed-tenth.md).
+

@@ -342,5 +342,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-779 · Keeping the nearest depth neighbour](triad-rank.md) | Giving every nearer animal the same retention bonus beat choosing by recent feeding marks in both trios. | Test a separately calibrated forecast with real event times on another trio. |
 | [T-780 · Locating a missing click](splice-slot.md) | After removing shared dates the library located 137/184 deletions and flagged 16/817 unedited fives. | Test blind against independent audible marks and unaltered controls at a measured omission rate. |
 | [T-781 · The intervening voice selects a returning rhythm](even-opening.md) | A constant scored .002300 vs .002353 across 256 returns. | Compare selectors on independently localized calls where they disagree. |
+| [T03 · Missing click ten](w01-missed-tenth.md) | Masking one interior click added 16.03 percentage points of false alarms against a five-point tolerance. | Validate click recovery before applying W01 to detector output. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

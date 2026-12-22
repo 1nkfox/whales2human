@@ -976,3 +976,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#781](https://github.com/DenisSergeevitch/whales2human/pull/781). No discovery changed. [T-781](theories/failed/even-opening.md) tested the next marked return, a different outcome from paired starts. An even reference matched the apparent gain. The [follow-up](experiments/rhythm-specificity.md) had only four contrasts against prior openings.*
 
+*Reviewed 2026-12-21 in [#786](https://github.com/DenisSergeevitch/whales2human/pull/786). No discovery changed. [T03](theories/failed/w01-missed-tenth.md) exceeded its false-alarm tolerance after a synthetic omission. [W01](discoveries/closing.md) concerns intact annotations. No evidence of actual omissions or a listener response.*
+
