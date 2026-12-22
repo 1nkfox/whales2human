@@ -42,6 +42,77 @@ train matches, and independent endpoint contrasts with envelope peaks
 at +1191 and −18275 ms. Expect recovery of 8/9 and 13/13 annotated
 sequences, falling to 0/9 and 1/13 when shifted.
 
+## Opening mismatch and count change
+
+[T-1741](../theories/current/count-surprise.md) · [Plan](count-surprise/plan.md)
+· [S01](../SOURCES.md#s01-dominica-dialogues) and [S06 v2](../SOURCES.md#s06-depth-and-posture).
+Use Python 3.14 with NumPy 2.5.5 and SciPy 1.18.1 in a virtual environment.
+These Bash commands obtain the original dialogue file and the first
+seven 10 Hz sensor files in [motion.tsv](lead-runs/motion.tsv) outside
+the checkout. Both programs verify [the hashes](inputs.sha256).
+
+```bash
+set -e
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S06"
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+head -n 7 experiments/lead-runs/motion.tsv | tr -d '\r' | while IFS=$'\t' read -r name sha bytes first last url; do
+  curl -fLsS "${url/data.mendeley.com/elsevier.digitalcommonsdata.com}" -o "$D/S06/$name"
+done
+python3 -I experiments/count-surprise/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+python3 -I experiments/count-surprise/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06"
+```
+
+Expect 16 changes in 116 returns and equal-date Brier gain .001155
+(.080822 to .079667), below .005. No manual matching. Each case lists
+the date or tag, B/A/return CSV lines (header 1), change indicator and
+forecast probabilities. The last two columns in both runs are separate
+gaps and plus mismatch. Primary loss columns start with always repeat,
+training prevalence and context alone. The check also runs the post hoc
+nonnegative fits (zero slope in every fold).
+
+### Count repetition on later recordings
+
+[Result](../theories/current/count-repeat-transfer.md) · [Plan](count-surprise/transfer-plan.md).
+Keep D, S01 and the seven training files from the commands above.
+Use [S06](../SOURCES.md#s06-depth-and-posture), the pinned
+[S19A reannotation](../SOURCES.md#s19a-retagged-deployment) and
+[S04](../SOURCES.md#s04-may-recordings). The loops use existing
+[archive links](frame-qc/files.tsv) and [public Drive IDs](audio-caller-check-files.tsv).
+For a manual download keep the same names under D/S04 (30 worksheets,
+nine FLACs for the last command). No manual scoring or alignment.
+
+```bash
+set -e
+mkdir -p "$D/S04"
+python3 -m pip install xlrd==2.0.2 soundfile==0.14.0
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A.csv"
+tr -d '\r' < experiments/frame-qc/files.tsv | grep -E '^sw(15_(091a|091b|097a|100a|100b)|16_(103a|115b|133a|134a))prh' |
+while IFS=$'\t' read -r name sha bytes first last url; do
+  curl -fLsS --retry 2 "${url/data.mendeley.com/elsevier.digitalcommonsdata.com}" -o "$D/S06/$name"
+done
+tr -d '\r' < experiments/audio-caller-check-files.tsv |
+while IFS=$'\t' read -r path id; do
+  if [[ $path == S04/*.xls || $path =~ ^S04/sw(140b_Coda_(11|12|13|25)|143a_Coda_(2|3|4|5|7))\.flac$ ]]; then
+    curl -fLsS --retry 2 "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" -o "$D/$path"
+  fi
+done
+csv="$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/count-surprise/transfer.py "$csv" "$D/S06" "$D/S19A.csv" "$D/S04"
+python3 -I experiments/count-surprise/transfer_check.py "$csv" "$D/S06" "$D/S19A.csv" "$D/S04"
+python3 -I experiments/count-surprise/transfer_audio.py "$csv" "$D/S06" "$D/S04"
+```
+
+The [transfer](count-surprise/transfer.py) and [independent check](count-surprise/transfer_check.py)
+print recording, B/A/return lines (header 1), repeat indicator and both
+probabilities. Expect 38/41 and 31/42 repeats with gains .002118 and
+.014950 respectively. The [audio check](count-surprise/transfer_audio.py)
+also recounts the 632/1944 placements and gives −.002640 on 20 returns
+with waveform support. Inputs are checked against [launch](inputs.sha256),
+[later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
+and [audio](may-audio.sha256) hashes.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
