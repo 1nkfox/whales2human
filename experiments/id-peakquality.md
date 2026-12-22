@@ -103,3 +103,37 @@ done
 python3 -IB experiments/id_peakquality.py "$src" "$mono" ../inputs
 python3 -IB experiments/id_peakquality_rank.py "$src" "$mono" ../inputs
 ```
+
+## Earlier receiver template
+
+[Additional plan](id-peakquality-plan.md#source-conditioned-ranking-after-both-failures)
+at ee13fc9ce · [Results and omissions](id-peakquality-template.txt).
+Using the same variables, run
+
+```sh
+python3 -IB experiments/id_peakquality_template.py "$src" "$mono" ../inputs
+```
+
+Use the earlier matched peaks on the receiving channel, with no
+reference labels, to form the median spectrum. Compare each late peak
+to this template. The same timing fit used both intervals. AUC is
+the chance a hit outranks a miss within the same query, averaging
+only the 24 forward and 26 reverse queries containing both.
+Keep three quarters of each query's picks, rounded down with a
+minimum of four, for the secondary fixed-budget comparisons.
+
+| Score | AUC forward / reverse | Hits / 273 forward | Hits / 310 reverse | Recovered / 64 forward and reverse |
+|---|---:|---:|---:|---:|
+| Earlier spectrum |.559 / .545|234|262|34 and 39|
+| Earlier relative level |.554 / .553|234|262|35 and 39|
+| SAV full |.497 / .579|230|264|31 and 37|
+| SAV level |.431 / .514|229|263|32 and 39|
+| Within-query delay consistency |.632 / .661|236|269|34 and 41|
+| Next query's spectrum |.479 / .452|230|261|32 and 39|
+
+The template missed the .65 goal in both directions. The timing
+comparison ranked hits better than any acoustic score in the pooled
+query averages, but it gave only 236/273 and 269/310 precision.
+On the eight screen queries every method recovered two. Cycling to
+the next template can retain a source and is even identical when only
+one query is present. The screen had only two mixed queries.
