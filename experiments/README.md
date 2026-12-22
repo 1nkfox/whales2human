@@ -24992,6 +24992,27 @@ python -B experiments/coda_822_revise.py /path/to/IPI_dataset.xlsx
 
 Expect 109 and 242 unchanged forward/reverse matrices. The one-class gains over the marginal are .009418 and .011010. Doubling the score and threshold together preserves the decisions.
 
+## T-823 Locating a hidden third mark
+
+[Report](../theories/current/coda-823.md) · [Plan](pulsegap-plan.md) · [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber & Diamant (2025), with fieldwork by DSWP and CETI. Obtain `S04` (2018 May launch inventory) from the ledger. 27 paired launch FLAC and XLS files on 20 and 23 May 2018, first worksheets and mono samples. Both dates reused. Place matching stems from the linked folders directly in the S04 directory. Use the S04 entries in launch-files.txt with inputs.sha256 and may-audio.sha256. No separate data license established. Use the original links and keep inputs outside the repository.
+
+From repository root with Python 3.14, NumPy 2.5.5, xlrd 2.0.2 and soundfile 0.14.0 run
+
+```sh
+python -B experiments/coda_823.py /path/to/S04
+python -B experiments/coda_823_check.py /path/to/S04
+```
+
+Expect 485 and 128 gaps. Only H1 passes. In H4 the strongest single bilateral score selects better than the gap between the two best. An independent script uses integer-scaled bin scores, a suppression mask and zero-padded sliding dot products. Both implementations agree on all primary and control means to seven decimals.
+
+After review, use the same inputs to compare each candidate list with all its circular shifts.
+
+```sh
+python -B experiments/coda_823_revise.py /path/to/S04
+```
+
+Expect 40,842 and 10,879 candidates across the scored gaps. Coverage gains over the identical-count control are 18.55 and 18.43 percentage points. Two methods check the shift count in each gap.
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
