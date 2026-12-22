@@ -208,5 +208,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-324 · Age and rhythm](age-direction.md) | Follow age-known pairs across dates, separating a pace change from a change of rhythm. |
 | [T-350 Search endings](search-stop.md) | Compare buzz and regular starts after the same previous activity on A with verified arrival times on B. |
 | [T-396 Sustained buzzing](buzz-five.md) | Test five seconds of buzzing against shorter buzzes on pairs with measured arrivals and enough matched short cases. |
+| [T-498 · Reply tempo](reply-tempo.md) | Only three eligible turns on one date. Seek more independently attributed regular calls across dates. See the [full audit](../../experiments/ten-forecasts.md). |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

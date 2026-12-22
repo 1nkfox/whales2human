@@ -1295,3 +1295,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #470](https://github.com/DenisSergeevitch/whales2human/pull/470). No discovery changed. The [Monterey mixtures](theories/current/monterey-overlap.md) missed the ten-point requirement. Detection losses in recordings from different dates cannot demonstrate a response. No progress check passed.*
 
+*Reviewed 2026-12-20 in [#498](https://github.com/DenisSergeevitch/whales2human/pull/498). No discovery changed. In [T-498](experiments/ten-forecasts.md), eight forecasts failed their comparisons and two lacked support. Moving the opening gap beat the onset forecast, and a single excerpt supplied every favorable third-rhythm case. No listener check passed.*
+

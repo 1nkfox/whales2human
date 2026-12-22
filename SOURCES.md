@@ -737,6 +737,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @vezmenov · [PR #450](https://github.com/DenisSergeevitch/whales2human/pull/450) | [T02 / #450](theories/failed/repay-phase.md) | [S424M](#s424m-martinique) · 36 ICI blocks and IPI means in supplement 11 for two-gap forecasts and phase bounds. [#421](https://github.com/DenisSergeevitch/whales2human/pull/421) supplied the median endpoint comparison and bound. No BOMBYX audio used. |
 | 2026-12-21 | @vezmenov · [PR #459](https://github.com/DenisSergeevitch/whales2human/pull/459) | [T02 / #459](theories/current/paired-cut.md) | [S63W](#s63w-watkins-database). Read the catalog, nine pairs from 83019, 84014 and 87011 and 38 groups of four from [#456](https://github.com/DenisSergeevitch/whales2human/pull/456). Derive waveform delays and next-gap errors. [File list](experiments/paired-cut.sha256). No source files included. |
 | 2026-12-21 | @vezmenov · [PR #470](https://github.com/DenisSergeevitch/whales2human/pull/470) | [T02 / #470](theories/current/monterey-overlap.md) | [S470M](#s470m-monterey-recordings), [S470O](#s470o-monterey-catalogue). Rank UTC minutes from Oestreich et al., extract MBARI ranges and compare recovery of the same original marks after mixing consecutive months. No source files included. |
+| 2026-12-20 | @Oyshoboy · [#498](https://github.com/DenisSergeevitch/whales2human/pull/498) | [T-498](experiments/ten-forecasts.md) · Ten forecasts | Reuse [S01](#s01-dominica-dialogues) starts and gaps, [S19A](#s19a-retagged-deployment) focal assignments and intervals, [S06](#s06-depth-and-posture) movement for studies 1–5 and 10. Studies 6–9 use [S299R](#s299r-regular-search-trains) regular trains and buzzes, [S148M](#s148m-norwegian-minute-records) minute activity and movement, [S160W](#s160w-norway-2019-paired-tags) held-out stroke totals and buzzes, [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S101C](#s101c-clock-comparison) groups, coverage and clock offsets. [S12](#s12-autoresearch) workflow. No data bundled. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2997,6 +2998,24 @@ track reconstruction. Article copyright remains with its rightsholders.
   `@vezmenov`'s review check) for model-reconstructed `Lat_whale`/`Lon_whale`
   at `RC`/`BUZZ` onsets on `sw17_182a/b` and `sw17_186a/b` and endpoint
   parity against [S101T](#s101t-paired-tag-times) Table 3.7.
+
+Saana Isojunno, Alexander von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller. [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+*Marine Mammal Science* (online 2021). The 3S teams collected the
+recordings. The authors detected and reviewed trains and processed
+movement. Isojunno maintains [MaskingIndicators](https://github.com/Saana-I/MaskingIndicators/tree/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a).
+Reuse the ID from [#299](https://github.com/DenisSergeevitch/whales2human/pull/299)
+and [#360](https://github.com/DenisSergeevitch/whales2human/pull/360).
+
+[Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv)
+has SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+No clear separate CSV license. Link only. [T-498](experiments/ten-forecasts.md)
+uses regular and buzz labels, onsets, durations, starting depths and counts
+on sw17_182a/b and sw17_186a/b to derive [restart windows](experiments/search-pause/README.md)
+and [joint search transitions](experiments/forage-start/README.md).
 
 ## S441A ADRIFT encounters
 

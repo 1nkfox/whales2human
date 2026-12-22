@@ -34,6 +34,12 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
+## Ten forecasts of another whale's next action
+
+[T-498](ten-forecasts.md) links each frozen plan, scorer, exact replay,
+group results and independent check. Eight rules retired and two lacked
+enough evidence. The studies share recordings and use different scores.
+
 ## Start with one file
 
 This reproduces the Dominica part of [W01](../discoveries/closing.md) and [F03](../theories/failed/one-click-left.md) from [Sharma et al.](../SOURCES.md#s01-dominica-dialogues). It needs no model, account or third-party Python package.
