@@ -1959,7 +1959,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1241](https://github.com/DenisSergeevitch/whales2human/pull/1241) · No discovery changed. [T-1241 Brief stroke peaks](theories/failed/buzz-pulse.md) failed both forecast comparisons on reused pairs. No listener check passed and the bar stays unchanged.
 
-2026-12-22 · [#1320](https://github.com/DenisSergeevitch/whales2human/pull/1320) · No discovery changed. The [T-1320 transfer](theories/failed/peak-transfer.md) increased stroke peak forecast error on all three test deployments. No listener check passed.
+2026-12-22 · [#1320](https://github.com/DenisSergeevitch/whales2human/pull/1320) · No discovery changed. The [T-1320 transfer](theories/failed/peak-transfer.md) increased stroke peak forecast error on all three test deployments. The test had little sensitivity to a modest effect. No listener check passed.
 
 *Reviewed 2026-12-21 (updated 2026-12-22) in [#643](https://github.com/DenisSergeevitch/whales2human/pull/643). No discovery changed. In [T-643 overlap phase reset](theories/failed/overlap-phase-reset.md), adding whether another whale overlapped the wearer's coda vs answered cleanly within 0.5 s worsened held-out $\log_{10}$-wait MSE across seven S01 dates (0.051364 → 0.051644, gain −0.000281, permutation $p = 0.4810$) and on `sw103a` transfer (13 turns, gain −0.000153); no sensitivity met pass criteria. Translation progress bar unchanged.*
 

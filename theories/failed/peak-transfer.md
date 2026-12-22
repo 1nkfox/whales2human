@@ -1,6 +1,7 @@
 # The stroke peak contrast reversed on three other deployments
 
-**Retire the forecast.** A feeding buzz is a rapid series of clicks
+**The forecast did not transfer here; a modest effect is not excluded.**
+A feeding buzz is a rapid series of clicks
 associated with a possible prey capture attempt. When whale A started
 one in the later of two minutes, whale B showed a brief peak in tail
 strokes in **8/157** cases (5.1%). After a start in the earlier minute
@@ -52,6 +53,72 @@ helping 159 individual forecasts and hurting 163. For 182b row 21938 →
 199c row 4700 → 199a row 2533 the earlier mark cut .348 to .292 despite
 a peak. These are original R row names for A's second minute and B's
 target, respectively. The external CSV lists each decision and loss.
+
+## How much could this test detect?
+
+**Calculated after scoring**, following [review](https://github.com/DenisSergeevitch/whales2human/pull/1320#pullrequestreview-6460035585). The original plan, .001 margin and scores stand.
+Even if F gave the true probability in every test window, its expected
+Brier saving over C would be only **.000324**. Under independent Bernoulli
+outcomes the standard deviation of that saving is **.000755**. In
+**81,534 of 100,000** simulations a correct F missed the .001 margin
+against C alone. Clearing that margin would still not guarantee passing
+the other checks. This is a sensitivity calculation, not an estimate of
+power for new deployments.
+
+For each window let w be its original equal-deployment weight and
+δ = F − C. If the event probability is F, the mean saving is the sum of
+wδ², even without independence. Independence gives the variance as the
+sum of 4w²δ²F(1−F). The simulation fixes the windows and predictions;
+it does not regenerate the overlapping stroke histories.
+
+On the observed outcomes, the estimated **odds ratio was 0.70** for a
+later versus earlier mark at fixed C and q (approximate **95% interval
+0.32–1.49**). We fitted only the timing coefficient in logit(C) +
+b × (recent − q), with one likelihood term per window and no new intercept.
+This is a descriptive fit, not a replacement forecast. Its Wald interval
+also treats overlapping windows as independent and ignores training
+uncertainty. With just three deployments it is not a reliable population
+interval. The hindsight bound below concerns only these observed outcomes;
+it does not improve the test's sensitivity.
+
+<details>
+<summary>Reproduce the post-scoring calculations from the original CSV</summary>
+
+Use P and D from the replay above.
+
+```sh
+"$P" -I -c '
+import sys
+import numpy as np
+import pandas as pd
+from scipy.optimize import brentq
+from scipy.special import expit, logit
+
+d = pd.read_csv(sys.argv[1])
+c, f, y, x, q = (d[k].to_numpy() for k in ("C", "F", "peak", "recent", "q"))
+w = 1 / (3 * d.groupby("group").peak.transform("size").to_numpy())
+z = 2 * w * (f - c)
+mu = w @ ((f - c)**2)
+sd = np.sqrt((z**2) @ (f * (1 - f)))
+rng = np.random.default_rng(1320)
+miss = 0
+for _ in range(100):
+    draws = rng.random((1000, len(f))) < f
+    miss += np.count_nonzero(mu + (draws - f) @ z < .001)
+print(mu, sd, miss, miss / 100000)
+
+r = x - q
+def prob(b):
+    return expit(logit(c) + b*r)
+
+b = brentq(lambda t: r @ (y - prob(t)), -20, 20)
+p = prob(b)
+se = 1 / np.sqrt((r**2) @ (p*(1-p)))
+print(b, se, np.exp([b, b-1.96*se, b+1.96*se]))
+' "$D/peak-transfer.csv"
+```
+
+</details>
 
 ## Could a smaller adjustment have worked?
 
