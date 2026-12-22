@@ -47,7 +47,7 @@ Time of day and getting used to the tag would both do this, and we did not separ
 
 ## What this does not say
 
-- **Nothing about communication.** T-1369 found no sign that a whale uses the depth at which it heard another one.
+- **Nothing about communication.** T-1369 could not show that a whale uses the depth at which it heard another one.
 - **Distance, sex and place are mixed.** The pairs known to be far apart are males off Norway. Most near pairs are from warm water. For the other pairs apart nobody measured the distance.
 - **Sonar.** Distant whales off Norway may have heard the same sonar. Leaving out hunts after the first active sonar of 2017 changes nothing (+.09). For 2019 we had no exposure times.
 - [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) finds similar depths in the same minute on seafloor recordings, between whales near one lander. It has no far pairs either.

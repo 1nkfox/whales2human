@@ -66,3 +66,19 @@ shared drift with SD 10 m per hour, nobody listens: mean slope +0.302, p <= .05 
 shared drift with SD 20 m per hour, nobody listens: mean slope +0.426, p <= .05 in 67%
 shared drift with SD 30 m per hour, nobody listens: mean slope +0.517, p <= .05 in 89%
 
+== rest
+a later hunt of the companion                         cases  90, dates 10  latest -0.009  rotated -0.008  p1 0.4926
+a later hunt of the companion, a trend for each date  cases  90, dates 10  latest +0.064  rotated +0.066  p1 0.5136
+no later hunt                                         cases  47, dates 10  latest +0.542  rotated +0.203  p1 0.0026
+no later hunt, a trend for each date                  cases  47, dates 10  latest +0.475  rotated +0.281  p1 0.0678
+  no later hunt, without 2002-09-11: latest +0.558
+  no later hunt, without 2010-08-10: latest +0.524
+  no later hunt, without 2010-08-16: latest +0.566
+  no later hunt, without 2014-04-29: latest +0.530
+  no later hunt, without 2015-03-02: latest +0.431
+  no later hunt, without 2015-03-19: latest +0.483
+  no later hunt, without 2015-03-31: latest +0.553
+  no later hunt, without 2015-04-01: latest +0.537
+  no later hunt, without 2018-05-20: latest +0.489
+  no later hunt, without 2021-08-03: latest +0.880
+the two groups differ by +0.551. Random splits into 47 and 90 differ as much in 6.4%
