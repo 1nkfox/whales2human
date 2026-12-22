@@ -394,6 +394,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1071 · Repeat speed after a gap](slower-retries.md)
 
+[T-1544 · Two adult labels within one coda type](id-cepstrum.md)
+
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
@@ -29265,6 +29267,49 @@ Expect a corrected equal-date gain of **+0.01282** (7/7 dates), p = 0.0070 (shuf
 
 For the [transfer](../theories/current/tempo-following.md#transfer-to-three-new-dates), put the S19A table in `$D/S88A` and the 27 May worksheets in `$D/S04` as listed above, install `xlrd==2.0.2` and add `--transfer "$D"`. Expect `transfer equal-date gain +0.00204; positive on 3/3 dates; p against no-effect simulations = 0.0030 (threshold 0.0125); verdict: SUPPORT`. Add `--rec-start` to let the baseline know when the marks began. The p-value, verdict and power lines are not calibrated and support nothing. The independent recount is `python3 -I experiments/transfer_check.py "$D"` (needs xlrd).
 
+## Coda 1598
+
+[Does B repeat the bend in its rhythm?](../theories/failed/coda-1598.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/99d0f3bbac4e5a85458dfce5e3e99c88a30424d2/experiments/interval-bend-sign-plan.md)
+
+From the repository root use Python 3.12+ in a clean environment, tested with 3.14.6. Set `CLICKS` to a local [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from T. A. Marques and original field crews, supplement revision f35af43. SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2` checked before use. No separate license identified. Keep data and case logs outside Git. Set `D` to an existing output directory.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1598.py "$CLICKS" > "$D/main.log"
+python3 -IB experiments/coda_1598_check.py experiments/coda_1598.py "$CLICKS" > "$D/check.log"
+grep -v '^flow ' "$D/main.log" | sed '/^train range/,$d' | diff -u "$D/check.log" -
+grep -E '^(train|day nominal|mean|omit) ' "$D/main.log"
+```
+
+Expect an empty diff and 15,105 nominal cases with equal-date Brier .71032129 against .71324075 shared and .71275870 B only. The second program scans the input by bisection, classifies using pair sums, checks all distances and scores with integer numerators over 6,800. Both share the input loader, date assignments, flag rotation, support logic and printing.
+
+* Input gives tag, raw count, distinct count and first and last ns. Flow gives second-clock shift in seconds, date, B and successive exclusions for observation extent, B, A, copies, nonfinite features, then kept. Train lists counts in code order. The fourth outcome still receives a pseudovote even on the comparable-range subset.
+* Case gives B, zero-based B and A indices in the sorted distinct lists, trigger and older flag, observed class, class after swapping positions 2↔3 and 4↔5, classes after right and left rotation of positions 2–5, previous and next flags within this B, four B votes and four shared votes. Codes 0–3 are same sign, opposite or zero, out of range and irregular.
+* Day gives scenario, date, eligible and trigger counts, four class counts on triggers, support, losses for updated, shared and B, shared minus updated for each permuted outcome and older, previous and next control loss minus updated on each union. Mean averages those nine values over supported dates. Omit gives mean gain over shared after each date omission. Numeric scenarios shift the second test recorder by that many seconds. The other scenarios are defined in the report.
+
+Count the 2,450 triggers without the target and check the fixed sonar cutoffs. Set TRAIN to [S299R](../SOURCES.md#s299r-regular-search-trains) Supplement_data.csv at e454459 and FFI to [S164F](../SOURCES.md#s164f-double-deployments), using the elapsed seconds from Table 3.4 manually (16:43 UTC is 60,180 seconds). Initial first-tag origins are 30,764, 60,953 and 61,431 s for 241, 182 and 186. The script uses these published constants.
+
+```sh
+awk '$1=="case" && $5==1 && $7!=0' "$D/main.log" | wc -l
+python3 -IB - "$TRAIN" "$FFI" <<'PY'
+import csv,sys,hashlib,datetime as dt
+for name,digest in zip(sys.argv[1:],[
+    '6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d',
+    '204ab773f3a29f212563e7c801afc54b4640a433c03f39f147d762a3b3a0ec07']):
+    with open(name,'rb') as f:
+        assert hashlib.file_digest(f,'sha256').hexdigest()==digest
+with open(sys.argv[1]) as f:
+    rows=list(csv.DictReader(f))
+for day,expected in [('182',[80562,89693]),('186',[101679,117172])]:
+    start=dt.datetime.strptime('2017'+day,'%Y%j')
+    def bound(codes):
+        return min((dt.datetime.fromisoformat(r['GMTtime'])-start).total_seconds()
+                   for r in rows if r['ind'] in ('sw17_'+day+'a','sw17_'+day+'b')
+                   and r['ExposureType'] in codes)
+    assert [bound(['CAS','HPS','MPS','NS']),bound(['CAS','HPS','MPS'])]==expected
+PY
+```
+
 ## Orienting the fifth waveform
 
 [T-1023 plan](wave-arrow-plan.md)
@@ -29675,6 +29720,38 @@ can still pass. The checker separated its no-wrap fixture from its
 ideal energy test. When adding the one-sided diagnostic we corrected
 the checker's accounting to keep it out of the 52-pair sum. No scoring
 rule changed. All picks and original case outputs remained identical.
+
+## Coda 1547
+
+[Does B leave its recent turning plane?](../theories/failed/coda-1547.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/f93bbed797a614d1b949fbc14171b2b2937b28a0/experiments/turning-plane-plan.md)
+
+Use Python 3.12+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1547.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1547_check.py experiments/coda_1547.py experiments "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep -v '^flow ' "$D/main.log" | diff -u "$D/check.log" -
+grep -E '^(input|flow|direction|day|mean) ' "$D/main.log"
+```
+
+
+Expect an empty diff with 11,559 case lines across five settings. The two calculations use the same [T-1219](coda_1219.py) input checks, fold assembly and printing. The second scans every second, applies [alternate binning and copy checks](coda_1219_check.py), fits planes by the smallest eigenvector, counts consecutive bins, matches neighbors with a tree and uses integer votes to compute losses.
+
+* Each setting starts with second-tag shift in seconds, orientation bins per second and minimum angular span in degrees. Flow gives B and successive counts of candidate times with recent marks, regular A, sampled, possible copies excluded, valid motion, stable plane, sufficient span and latest angle within 8°. Then missing and retained counts, each for triggers and other times.
+* Case gives B, q, trigger, sign of past five-step depth change, departure, rotated flag, shared and B votes out of 26 and updated, shared and B losses. Apply losses to their respective trigger sets.
+* Direction gives B, triggers and departures on them. Day gives date, windows, triggers, departures on triggers and on the rest, overlap with rotated triggers, three losses and rotated gain. Mean averages dates equally. Expect .24991155 versus .24929552 shared and .24415112 B only.
+
+List the 90 triggers without departures at nominal settings using
+
+```sh
+awk '$1=="case" && $2==0 && $3==1 && $4==5 && $7==1 && $9==0' "$D/main.log"
+```
 
 ## Predictive distributions of three further gaps
 
@@ -37775,3 +37852,30 @@ python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.
 
 About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
 
+
+## Pace bracket
+
+[T-1542](../theories/failed/pace-bracket.md) · [plan](pace-bracket-plan.md). Download the linked [S19A](../SOURCES.md#s19a-retagged-deployment) CSV outside the checkout as retagged.csv. Set D to that directory. Standard library only.
+
+```sh
+python3 -I experiments/pace_bracket.py "$D/retagged.csv"
+python3 -I experiments/pace_bracket_check.py "$D/retagged.csv"
+python3 -I experiments/pace_bracket_check.py "$D/retagged.csv" --unique
+```
+
+Run in order for checksum verification. Views give annotated start ranges in microseconds. Cases give tag, A and X CSV lines including header, lead in microseconds and absolute errors in ms (midpoint, latest, cue). Expect 173 starts, 14 dates, 46.81 / 35.98 / 46.11 ms before the stricter guard. Independent recount agrees. Excluding records with tied starts leaves 113.
+
+## After tagging
+
+[Result](../theories/current/after-tagging.md) · [Plan](after-tagging/plan.md) · [Expected output](after-tagging/output.txt).
+Needs the 13 files named in [inputs.sha256](after-tagging/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/after-tagging
+"$P" $E/after_tagging.py "$D/S06" --plan
+"$P" $E/after_tagging.py "$D/S06"
+"$P" $E/checks.py "$D/S06"
+"$P" $E/recount.py "$D/S06"
+```
+
+Expect 6 joint departures from hour 3 on, p .0009.
