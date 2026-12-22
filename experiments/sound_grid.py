@@ -15,28 +15,43 @@ import xlrd
 
 
 HERE = Path(__file__).resolve().parent
-MANIFESTS = {
-    'inputs': '1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b',
-    'may-audio': '79b905ad4ea01a7eb9f2bc1d3777592b3ef12242848f2f08089458058c8f8a86',
-}
 SHIFTS = (0, -1020, 1020)
 FLANK = np.array([s*i*60 for i in range(5, 13) for s in (-1, 1)])
 
 
+def may_rows(manifest, suffix='xls'):
+    # Only these 27 named recordings belong to the study.
+    clips = {
+        'sw140a': (2, 3, 15, 16),
+        'sw140b': (7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38),
+        'sw143a': range(1, 10),
+    }
+    wanted = {f'S04/{tag}_Coda_{i}.{suffix}' for tag in clips for i in clips[tag]}
+    expected = {
+        'xls': '95773d4471f83667d20babb1b9ce86c4fd0092492261ef60872dd8bbdd0ee47c',
+        'flac': '79b905ad4ea01a7eb9f2bc1d3777592b3ef12242848f2f08089458058c8f8a86',
+    }[suffix]
+    rows = []
+    for line in manifest.read_text(encoding='utf-8').splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1] in wanted:
+            rows.append((parts[1], parts[0]))
+    rows.sort()
+    canonical = ''.join(f'{h}  {path}\n' for path, h in rows)
+    if sha256(canonical.encode()).hexdigest() != expected:
+        raise ValueError(f'Changed or missing entries in {manifest.name}')
+    return [(h, path) for path, h in rows]
+
+
 def files(root, manifests):
     groups = []
-    for name, pin in MANIFESTS.items():
-        file = manifests/(name+'.sha256')
-        if sha256(file.read_bytes()).hexdigest()!=pin:
-            raise ValueError('Check manifest version for '+name)
+    for name, suffix in [('inputs.sha256', 'xls'), ('may-audio.sha256', 'flac')]:
         paths = {}
-        for line in file.read_text().splitlines():
-            digest, filename = line.split()
+        for digest, filename in may_rows(manifests/name, suffix):
             path = root/filename
-            if filename.startswith('S04/'):
-                if sha256(path.read_bytes()).hexdigest()!=digest:
-                    raise ValueError('Check '+filename)
-                paths[path.stem] = path
+            if sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError('Check '+filename)
+            paths[path.stem] = path
         groups.append(paths)
     sheets, sounds = groups
     assert len(sheets)==27 and sheets.keys()==sounds.keys()
