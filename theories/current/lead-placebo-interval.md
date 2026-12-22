@@ -2,7 +2,9 @@
 
 @vikzh with Claude Code (Opus 5.6) · [#1705](https://github.com/DenisSergeevitch/whales2human/pull/1705) · 22 December 2026 · audit of [T-865](lead-placebo.md), reused recordings · [Plan, committed before scoring](../../experiments/lead-placebo-interval-plan.md) · [Replay](../../experiments/README.md#range-of-the-lead-placebo)
 
-**T-865's verdict *directional* does not hold up firmly.** Codas a tagged whale had already heard went with its next start more strongly than codas it had not heard yet, by a ratio of 1.57. The published 95% range was 1.12–2.19. By the rule fixed in the plan it becomes **1.02–2.39**. It still excludes 1, but only just, and chance alone reaches a lead this clear in **3 to 6%** of planted worlds where dates or whales differ. The plan allowed at most 2.5%.
+**T-865's verdict *directional* does not hold up firmly.** Codas a tagged whale had already heard went with its next start more strongly than codas it had not heard yet, by a ratio of 1.57. The published 95% range was 1.12–2.19. By the rule fixed in the plan it widens to **1.02–2.39**. That is a **sensitivity range and not a calibrated 95% range**. It excludes 1 only just, and does not when starts that share a date or a whale are kept together (0.98–2.51). Chance alone reaches a lead this clear in **3 to 6%** of planted worlds where dates or whales differ. The plan allowed at most 2.5%.
+
+*Changed after review.* The first version called 1.02–2.39 a 95% range. The same rule turned out [not to be calibrated for T-737](wearer-join-interval.md#does-the-replacement-do-better), and the planted worlds below show it for this ratio too. The checks by linked groups and by the unnamed whale come from [@abarsegov and the maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/1705). The verdict *fragile* and all programs and outputs are unchanged.
 
 A **coda** is a short pattern of clicks. The **wearer** is the whale that carries the tag. A **planted world** redraws the starts in the real recordings so that the answer is known.
 
@@ -12,7 +14,7 @@ A coda that begins just after the wearer starts cannot have caused that start. I
 
 ## The range
 
-| Range for the same ratio | Standard error | 95% range |
+| Range for the same ratio | Standard error | Range, meant as 95% |
 | --- | ---: | ---: |
 | Published: leave out one date, ±1.96 | 0.171 | 1.12–2.19 |
 | T-865's own check: leave out one whale, ±1.96 | 0.198 | 1.06–2.31 |
@@ -33,6 +35,8 @@ Both cues were set equally strong, and which silence ended was redrawn 2,000 tim
 | Dates differ | **6.1% (5.1–7.2)** | 2.9% | 5.0% |
 | Whales differ | **7.7% (6.6–8.9)** | 4.4% | 5.6% |
 
+The new range is not safe either. Used as the rule, 1.02–2.39 says *directional* in 3.2% (2.5–4.0) of studies when all is alike, 5.7% (4.7–6.8) when dates differ and 6.5% (5.5–7.6) when whales differ.
+
 How much dates and whales differ was not assumed. We took the spread, 0.3, whose planted errors match the published one.
 
 ## Trying to break this
@@ -41,6 +45,9 @@ How much dates and whales differ was not assumed. We took the spread, 0.3, whose
 - **A smaller or larger spread**, 0.2 or 0.4, gives 2.9 to 5.2%. The verdict does not hang on 0.3.
 - **Without the penalty** the range is 1.04–2.38.
 - **Without 2 March 2015**, which holds 378 of 959 starts, the ratio falls to 1.38 and the range to **0.75–2.53**. T-865 had already found 0.94–2.01 without that tag.
+
+- **Dates and whales together,** added after review: leaving out all starts linked by a shared date or whale (nine groups) gives **0.98–2.51**, which includes 1. This was not one of the four planned ranges, so it does not change the verdict.
+- **Disputed labels.** @abarsegov [reassigned nine disputed calls](https://github.com/DenisSergeevitch/whales2human/pull/1705) on tag sw106a in all 512 ways. The ratio stays between 1.53 and 1.57, and 272 of the 512 ranges include 1. We did not rerun this.
 
 ## What this changes
 
@@ -54,7 +61,7 @@ How much dates and whales differ was not assumed. We took the spread, 0.3, whose
 - **No new whale and no new date.** One audit cannot decide the question on the same 14 dates.
 - **Missed marks are not in the planted worlds.** T-865 reports that late clicks are harder to find after a start. That would favour *heard* and weaken the lead further.
 - **The silences at risk stay fixed**, so a redrawn start does not change what comes later.
-- **One wearer is listed as unidentified** (sw103a) and could be one of the other fourteen.
+- **The lower end depends on one unnamed whale** (sw103a, 40 starts). If it is whale 5151, the range starts at 0.9997. With any of the other thirteen it starts at 1.01 to 1.02. Without its starts it begins at 0.996.
 
 ## Next test
 
