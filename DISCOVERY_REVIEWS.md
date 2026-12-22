@@ -362,3 +362,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#309](https://github.com/DenisSergeevitch/whales2human/pull/309). No discovery changed. The [signed turn forecast](theories/failed/turn-sign.md) missed by 9.305° against 7.771° for holding course.*
 
+*Reviewed 2026-12-21 in [#1082](https://github.com/DenisSergeevitch/whales2human/pull/1082). No discovery changed. Source ledger update cataloging planned low-frequency (`<150 Hz`) baleen/SOFAR reference [S1082B](SOURCES.md#s1082b-iwc-sorp-acoustic-trends-bluefin-library) (IWC-SORP/AADC `AcousticTrends_BlueFinLibrary`, Miller et al. 2021, and derived BioDCASE 2025 Task 2 Zenodo splits); no recordings were reanalyzed.*
+
