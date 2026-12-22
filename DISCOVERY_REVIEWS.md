@@ -624,3 +624,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #344](https://github.com/DenisSergeevitch/whales2human/pull/344). No discovery changed. The [measured-distance check](theories/failed/measured-companion.md) changes the companion order in a reused trio but does not rescue the prediction.*
 
+*2026-12-20 · @tsodus · [PR #347](https://github.com/DenisSergeevitch/whales2human/pull/347). No discovery changed. The [turn-back forecast](theories/failed/buzz-turnback.md) failed its fixed predictive test; these reused 2019 pairs do not change any existing replicated finding.*
+
