@@ -117,3 +117,40 @@ Replay `python3 -I experiments/layer_entries.py "$D/S160W/Supplementary_data.Rda
 Check joins, run membership and scores independently. Report the
 original clock results intact. Only new observations with measured
 arrivals and a separately observed layer could test receipt.
+
+## Follow-up after the split · 2026-12-23
+
+At `1770b8640` we saw 61 entries among 130 first forecasts on the
+original pairs. Seven of the 12 first forecasts on 255b/d were
+entries. Their gain was +.045140, negative in eight of the 24 clock
+and pressure settings. Both stays came after marked starts on d
+(b rows 41923 and 42006), giving individual gains +.237662 and
++.147927. We know the ascent described in T-481 and the last steps
+and errors from our split. We have not checked a continuous sequence
+of approach steps back through the start of each cue minute.
+
+**Prediction.** On the archive clocks **both** of these stays will
+show B already approaching the eventual center before the marked
+minute began. One exception fails this follow-up. This checks when
+the approach was first visible. The question of why B subsequently
+stayed is separate.
+
+For each entry at the first forecast of a run, take the last B
+boundary **strictly before** A's minute began at u−60 s. Start one
+B step earlier still. With lag [60,120) s this means t−240 through
+t on every row, including exact ties. Use the same present center
+L throughout. Require the four signed offsets B−L at t−240, −180,
+−120 and −60 s to have one sign and strictly decreasing magnitudes
+all above 75 m. At t the absolute offset is ≤75 m by selection.
+This intentionally strict diagnostic does not establish movement
+between samples. Failure does not date the onset of an approach.
+Since L uses both edges of A's minute, it is a retrospective reference.
+
+At archive time report the split and scores with those approaches
+set aside on all six pairs separately. Also give the equal average
+of the first-entry gains on the original four pairs and the four
+one-group omissions, before and after setting them aside. Keep fits
+fixed. If a pair has no cases, omit it from the mean and identify
+it. On b/d also remove just the two known stays and report the
+remaining gain. Do not select timing or pressure settings from the
+outcome. Use `--approach` with the entry replay above.
