@@ -66,6 +66,10 @@ def main():
     listeners["D-other"] = [s for s in listeners["D-all"] if lr.share(s) < F(1, 2)]
     shown = ("B", "B within bouts", "B on D's clusters", "D-wearer", "D-other", "D-all")
     prep = {k: lr.prepared(oc, wj, listeners[k], flagged, flagged_j) for k in shown}
+    sizes = [len(m) for group in codas.values() for _, _, m in oc.clusters([c["row"] for c in group])]
+    print(f"activity clusters: {len(sizes)}, median {statistics.median(sizes)} codas, maximum {max(sizes)}")
+    dates = {k: len({date for date, _, _ in p["D"]}) for k, p in prep.items()}
+    print("recording dates with events: " + ", ".join(f"{k} {n}" for k, n in dates.items()))
     print("== Post hoc rows (counts)")
     for name in ("B within bouts", "D-other"):
         lr.describe(oc, name, listeners[name], prep[name])
