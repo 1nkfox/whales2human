@@ -19936,3 +19936,11 @@ line one. Omit `--details` for summaries or `--nulls` to skip 199
 refits. No manual labels required. The detailed output includes
 date deletions in the order of the date table, then separate refits.
 
+## A smooth cut in the W01 comparison
+
+[T-926](../discoveries/smooth-cut.md) · Use [S01](../SOURCES.md#s01-dominica-dialogues) and Python 3.11+ without extra packages. Run `python3 -I experiments/smooth_cut.py /path/to/sperm-whale-dialogues.csv`. Expect 70/70 and 16/16 exact cuts, with 68 and 15 W01 hits. Each method prints its hit fraction and then its exact cut fraction. Use `--details` for individual outcomes. No manual choices.
+
+For the [Pacific extension](../discoveries/smooth-cut.md#do-the-two-perfect-rules-separate-on-pacific-dates) run `python3 -I experiments/pacific_cut.py /path/to/pacific_coda_data.csv` with the original [S02 v2](../SOURCES.md#s02-pacific-codas). The script checks the full checksum. Expect 31/31 exact cuts for three rules on 18 dates. Among 27 calls without a trigger the two leading rules disagree on two dates. CSV line numbers include the header.
+
+For the [scale check](../discoveries/smooth-cut.md#does-ordering-alone-guarantee-the-cut), run `python3 -IB experiments/cut_scale.py /path/to/sperm-whale-dialogues.csv /path/to/pacific_coda_data.csv`. The two S01 indices count eligible rapid calls from one in each panel. S02 uses CSV lines. Best rotations start at zero. Expect 35 smooth and 52 drop cuts invariant to all increasing scales across the three panels and zero reversals for either rule up to a twofold slope ratio.
+

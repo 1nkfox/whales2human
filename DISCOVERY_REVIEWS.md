@@ -1113,3 +1113,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#925](https://github.com/DenisSergeevitch/whales2human/pull/925). No discovery changed. [Using earlier clicks](theories/failed/clicks-so-far.md) missed the timing threshold and lost to onset age on reused dates. The forecast conditions on a later wearer start.*
 
+*Reviewed 2026-12-21 in [#926](https://github.com/DenisSergeevitch/whales2human/pull/926). No discovery changed. [T-926 · A smooth cut in the W01 comparison](discoveries/smooth-cut.md) qualifies the offline rotation comparison in #306. The online W01 rule and its transfer evidence are unchanged. The Pacific follow-up recovers all 31 recorded cuts with three different rules, leaving the mechanism unresolved. Stretching the measurement scale by a slope ratio up to two preserves all 117 exact cuts for smooth and drop.*
+
