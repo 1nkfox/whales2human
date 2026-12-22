@@ -575,6 +575,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#398](https://github.com/DenisSergeevitch/whales2human/pull/398). No discovery changed. The [first-click forecast](theories/current/first-beat.md) uses previously studied recordings. The timing comparison is exploratory and the acoustic features did not reliably improve forecasts. [W03](discoveries/paired-starts.md) concerns the order of arrivals.*
 
+*Reviewed 2026-12-21 on [#1255](https://github.com/DenisSergeevitch/whales2human/pull/1255). No discovery changed. [Neighbour clicks](theories/failed/neighbour-clicks.md) saw no reaction to a neighbour's clicks, pace or pauses in 1,668 pairs of hunting whales. The run is inconclusive under its plan: effects planted in the raw clicks show that it would miss a small reaction. Three of the planned controls stay inside their bands, and a stray click of a third whale could hide a copied pause unless more than 5 to 10% are copied.*
+
 *Reviewed 2026-12-21 in [#399](https://github.com/DenisSergeevitch/whales2human/pull/399). No discovery changed. [T-399](theories/failed/return-shape.md) lost against repetition on three transfer dates.*
 
 *Reviewed 2026-12-21 in [#404](https://github.com/DenisSergeevitch/whales2human/pull/404). No discovery changed. [T-404](theories/failed/reply-gap-marks.md) found no loud unmarked wearer codas 0–2 s after another whale's coda in the S04 audio, so missing wearer marks do not explain [T-124](https://github.com/DenisSergeevitch/whales2human/pull/124)'s 2018 shortage. The verdict rests on a click-by-click check added after scoring; unmarked faint codas from other whales are not tested here; open PRs #997 and #888 (Arm A) test them.*
@@ -2527,5 +2529,3 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#784](https://github.com/DenisSergeevitch/whales2human/pull/784). No discovery changed. [T-784 Depth surprise](theories/failed/depth-surprise.md) missed its forecast target despite three small gains on four dates.*
 
 *Reviewed 2026-12-21 in [#792](https://github.com/DenisSergeevitch/whales2human/pull/792). No discovery changed. [T-792 Depth peer](theories/failed/depth-peer.md) is inconclusive after the March clock correction. Only 28 blocks remain, below 50.*
-
-*Reviewed 2026-12-21 on [#1255](https://github.com/DenisSergeevitch/whales2human/pull/1255). No discovery changed. [Neighbour clicks](theories/failed/neighbour-clicks.md) saw no reaction to a neighbour's clicks, pace or pauses in 1,668 pairs of hunting whales. The run is inconclusive under its plan: effects planted in the raw clicks show that it would miss a small reaction. Three of the planned controls stay inside their bands, and a stray click of a third whale could hide a copied pause unless more than 5 to 10% are copied.*
