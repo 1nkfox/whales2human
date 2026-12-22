@@ -33,7 +33,7 @@ def load(root, archive, min_calls=5):
                 clan, typ, n, date = r["clan_name"], r["coda_type"], int(r["nclicks"]), r["date"]
             else:
                 clan, typ, n, date = r["Clan"], r["CodaType"], int(r["nClicks"]), r["Date"]
-            if clan.strip() in UNKNOWN or typ.strip() in UNKNOWN or n < 3 or n > 31:
+            if clan.strip() in UNKNOWN or typ.strip() in UNKNOWN or n < 2 or n > 31:
                 continue
             try:
                 gaps = tuple(float(r[f"ICI{i}"]) for i in range(1, n))
@@ -45,9 +45,15 @@ def load(root, archive, min_calls=5):
             grouped[key].append(gaps)
             dates[key].add(date.strip())
     templates = {}
+    mixed = []
     for key, rows in grouped.items():
+        if len({len(x) for x in rows}) != 1:
+            mixed.append(key)
+            continue
         if len(rows) >= min_calls and len(dates[key]) >= 2:
             templates[key] = tuple(statistics.median(x) for x in zip(*rows))
+    if mixed:
+        print(f"{archive}: excluded {len(mixed)} mixed-click-count groups: {mixed}")
     return templates
 
 
@@ -64,7 +70,8 @@ def pairs(templates, omit=None):
 
 def collision(a, b, tolerance=.10):
     m = len(a)
-    scale = statistics.median(b[i] / a[i] for i in range(m))
+    ratios = sorted(b[i] / a[i] for i in range(m))
+    scale = ratios[m // 2]  # frozen upper median, including even m
     if not .5 <= scale <= 2:
         return None
     if all(abs(b[i] - scale * a[i]) <= tolerance * scale * a[i] + 1e-12 for i in range(m)):
@@ -74,7 +81,8 @@ def collision(a, b, tolerance=.10):
 
 def count(templates, pairset, tolerance=.10):
     hits = []
-    for ka, a, kb, b in pairset:
+    for ka, _, kb, _ in pairset:
+        a, b = templates[ka], templates[kb]
         scale = collision(a, b, tolerance)
         if scale is not None:
             hits.append((ka, kb, len(a), len(b), scale))
@@ -122,24 +130,19 @@ def run(templates, label, details=False):
         for h in real_hits:
             print("  collision", h)
     clans = sorted({k[0] for k in templates})
+    for clan in clans:
+        sub = [(ka, a, kb, b) for ka, a, kb, b in ps if ka[0] == clan]
+        if sub:
+            print(f"  clan {clan}: pairs {len(sub)}, real collisions {len(count(templates, sub))}, "
+                  f"rate {len(count(templates, sub)) / len(sub):.9f}")
     omission = []
     for clan in clans:
-        sub = pairs(templates, clan)
+        subtemplates = {k: v for k, v in templates.items() if k[0] != clan}
+        sub = pairs(subtemplates)
         if not sub:
             continue
-        r = len(count(templates, sub)) / len(sub)
-        # Reuse the same random decoy repertoires by regenerating and filtering pairs.
-        rng = random.Random(SEED)
-        keys = sorted(templates)
-        vals = []
-        for _ in range(REPS):
-            shuffled = {}
-            for key in keys:
-                gaps = list(templates[key])
-                rng.shuffle(gaps)
-                shuffled[key] = tuple(gaps)
-            vals.append(len(count(shuffled, sub)) / len(sub))
-        vals.sort()
+        r = len(count(subtemplates, sub)) / len(sub)
+        vals = decoys(subtemplates, sub)
         p5 = vals[max(0, int(.05 * len(vals)) - 1)]
         omission.append((clan, r, p5))
         print(f"  omit {clan}: pairs {len(sub)}, real {r:.9f}, decoy p5 {p5:.9f}")

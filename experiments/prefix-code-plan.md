@@ -1,6 +1,6 @@
 # Plan · Are coda types prefix-free within a clan?
 
-T-NEW · Owner @siriusfreak · exploratory structural test on reused catalogues
+T-1815 · Owner @siriusfreak · exploratory structural test on reused catalogues
 
 ## Strange hypothesis
 
@@ -55,7 +55,9 @@ If coverage passes but the real collision rate equals or exceeds the decoy media
 
 ## Sensitivity, not gates
 
-Report 5% and 15% tolerances and a version using individual call templates only from types with at least ten calls. No threshold is selected because it looks favourable.
+Report 5% and 15% tolerances and a version using type templates only from types with at least ten calls. No threshold is selected because it looks favourable.
+
+*Post-scoring wording correction: the original phrase “individual call templates” was imprecise. The implemented sensitivity uses clan-type median templates from groups with at least ten calls, not every call as a separate template. This sensitivity enters no gate; the correction changes no score.*
 
 ## Verification and limits
 
