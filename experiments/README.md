@@ -29563,6 +29563,21 @@ and aggregation separately. The file lines identify the largest
 excess error and the sheet rows losing to copying. No raw input
 is distributed.
 
+## Coda 1549
+
+[Report](../theories/failed/coda-1549.md) · [Plan](https://github.com/weals-theater/whales2human/blob/9565c27838aa753e163ad18727341194e6cf5d54/experiments/opposed-medians-plan.md)
+
+Use Python 3.11+ with xlrd 2.0.2. From the repository root set DIALOG to [S01](../SOURCES.md#s01-dominica-dialogues) sperm-whale-dialogues.csv at 7228c8e and MAY to the directory containing the 27 [S04](../SOURCES.md#s04-may-recordings) launch XLS files. Set D to a scratch directory. Both scripts verify [SHA-256 pins](inputs.sha256). Separate data terms unclear. Keep inputs and case logs outside Git.
+
+```sh
+python3 -IB experiments/coda_1549.py "$DIALOG" "$MAY" > "$D/signs"
+python3 -IB experiments/coda_1549_check.py "$DIALOG" "$MAY" > "$D/forward"
+grep -E '^(case|day) ' "$D/signs" | diff -u - "$D/forward"
+grep -E '^(counts|means|omit) ' "$D/signs"
+```
+
+Expect 563 matching lines. The check scans forward with a role history, reads decimal times and computes fractions exactly. Case gives source, restricted B opening flag, date code, record, older A and B row numbers, latest B, A and returning B rows (header included), median rise flags B, A and rotated A, longer B opening, tied opening, then probabilities for history, history with A, history with rotated A and always reversing B. Day gives n and four Brier losses. Counts includes disagreements per date. Omit gives the range of mean gains over history (0) or rotation (2) on dropping a date score. The full-panel means with A are .25825862 for 238 S01 returns and .26139384 for 57 S04 returns.
+
 ## Projected beats
 
 [T-990](../theories/failed/phase-landing.md) uses Python 3.11+, NumPy
