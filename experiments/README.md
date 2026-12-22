@@ -20766,3 +20766,32 @@ The separate check reports 274 windows counting history, 2,192 main
 and 1,696 thinned observations across the 16 outcomes, and 49,536
 and 29,760 substitutions within 1e−8.
 
+## Hiding one click
+
+[T-968 plan](hidden-beats-plan.md) · [Report](../theories/failed/hidden-beats.md)
+
+Use D for [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues)
+and P for [S02 Pacific v2](../SOURCES.md#s02-pacific-codas). Use original
+files outside the repository. SHA-256 checked. Tested with Python 3.14
+and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/hidden_beats.py "$D" "$P"
+python3 -IB experiments/hidden_beats_check.py "$D" "$P"
+```
+
+Day and summary rows identify the test archive and key. False marks
+the full, unthinned sample. Error columns follow history, with cue,
+constant, repeat and shift, then the standardized cue slope. Summaries
+also show counts, days beating history, minimum lower bound, minimum
+omission gain and verdict. Bounds list four lower, four upper, four
+omission minima and four maxima in control order, skipping the augmented
+column. Miss rows report largest deterioration against history, date,
+line counting the header, target and two predictions. Support rows
+show both panels and the earlier test-only reading. The checker's
+binary counts give positive calls and dates with variation.
+
+Expect best .155164 against .155151 shifted on S02 and .142641
+against .127233 constant on S01. Fifteen failures, two unsupported
+questions. Check 126,072 comparisons across the same 17 tasks.
+
