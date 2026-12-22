@@ -18216,3 +18216,46 @@ Expect 3,413 training and 82 test pairs, corrected losses .105938
 and .105510, and mean DSWP gain −.0000812. Local TSV fields are dive,
 order, target, history, added cue and rotation. Keep a fresh path.
 
+## Fixed clock for wearer marks
+
+[T02 / #794](../theories/failed/marked-grid.md) · [plan and follow-ups](marked-grid-plan.md)
+· [Assayag et al.](../SOURCES.md#s19a-retagged-deployment)
+· [Gubnitsky et al.](../SOURCES.md#s04-may-recordings)
+· [Jacobs et al.](../SOURCES.md#s06-depth-and-posture)
+
+Keep these originals outside the checkout under D. The program checks
+each SHA-256 and reads the first worksheet. No manual timing choices.
+
+- S19A/dswp-2014-2016-retagged-maor-2025.csv at aab40e2.
+- S06 files in [the sensor list](translator/sensors.sha256) for
+  106a 114b 119a 061b 078a 085a 090b 091a 097a 100a 103a 115b 133a 134a.
+- S04 workbooks in [inputs](inputs.sha256) plus sw140b numbers 19,
+  21 and 26 in [sensor-shape](sensor-shape.sha256). Add [FLAC files](may-audio.sha256)
+  for sw140a numbers 2, 3, 15, 16, sw140b 11–14 and 25, sw143a 1–7 and 9.
+
+Tested with Python 3.14.6. From the repository root, with D set as above,
+
+```sh
+python3 -m venv /path/to/venv
+. /path/to/venv/bin/activate
+python3 -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2 soundfile==0.13.1
+python3 -I experiments/marked_grid.py "$D"
+```
+
+Expect 16,789 training clocks and 4,235 later with 152 positives and
+22/169 flagged. Lower loss is better. Later equal-date gain +.001131285
+nats per clock, May 20 +.001892332, May 23 −.000246899. The withheld
+column counts flags lost under a third-click delay. The mixed column
+counts clocks with both flag values in the same recording and click
+count group. Read the printed losses on the same dates.
+
+Add `--details` for one local row per evaluation clock. Fields after
+`row` are panel, tag, recording, previous focal line, time in microseconds,
+next focal line (0 if absent), target, opening, delayed flag, earlier
+flag, bracket, return within six seconds, recent focal click, baseline
+and full logits, and loss reduction. Header is line 1. Keep rows local.
+The alternate-tag and May panels compare timing only. The first export
+also printed an auxiliary movement score with missing traces for both
+alternate tags. The program now omits that score. No timing or primary
+movement score changed.
+

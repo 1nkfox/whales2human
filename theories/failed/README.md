@@ -346,5 +346,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-787 · Frequency balance identifies the wearer and helps forecast its next opening](focal-band.md) | 19/66 close-level pairs favored the proposed direction. Moving toward the other gap cost 12.10 ms on 81 returns. | Separate caller labels from physical checks and compare with repeating the wearer's own gap. |
 | [T-788 · Nearest earlier recording site](shoreline.md) | The nearest site raised mean absolute error from .036388 to .037943 on 52 dates. The historical median scored .029544. | Keep the historical median and test on independent regions with matched survey effort. |
 | [T-793 · Sustained regularity](longest-run.md) | External gain .40% with uncertainty crossing zero, negative average across held-out DSWP animals. | Condition run length on its pass count and test on additional tags. |
+| [T02 · A recent opening beats ordinary clicks on both May dates](marked-grid.md) | It lost on May 23. Waiting for three clicks hurt on both dates with the frozen fit. | Keep terminal clocks and require detection times available before the target. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

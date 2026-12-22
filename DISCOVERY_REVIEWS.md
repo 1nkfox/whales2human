@@ -990,3 +990,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#793](https://github.com/DenisSergeevitch/whales2human/pull/793). [Sustained regularity](theories/failed/longest-run.md) concerns consecutive buzzes on one tag at a time and missed the individual test. No discovery changed.*
 
+*Reviewed 2026-12-21 in [#794](https://github.com/DenisSergeevitch/whales2human/pull/794). No discovery changed. The [fixed-clock forecast](theories/failed/marked-grid.md) improved on six later dates but lost on May 23. A marked start does not identify a listener or a response.*
+
