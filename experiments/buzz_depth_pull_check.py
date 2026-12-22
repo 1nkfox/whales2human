@@ -1,6 +1,9 @@
 """T-1088. Reconstruct the cases from both releases and check a --details log."""
 import argparse
 import hashlib
+from collections import defaultdict
+from itertools import product
+from math import prod
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -93,6 +96,33 @@ def solve(x, y, train):
     return z @ coef
 
 
+def check_timing(table, keys, x, y, context, u):
+    """Independently enumerate 186b's nominal offsets using only cross terms."""
+    m = pyreadr.read_r(str(table), use_objects=["mtab"])["mtab"]
+    m.index = np.arange(1, len(m) + 1)
+    b = m[m.Tag_ID == "sw17_186b"].sort_values("Start_UTC")
+    # reconstruct() already checked the one-minute grid. Each shallow or
+    # missing start separates the deep minutes on its two sides.
+    run = (~(np.isfinite(b.depth_first) & (b.depth_first >= 100))).cumsum()
+    for strict in (False, True):
+        groups = defaultdict(list)
+        for i, (tag, row, _, _) in enumerate(keys):
+            if tag == "sw17_186b":
+                sign = x[i, 12]
+                toward = strict and sign * x[i, 3] > 0
+                groups[run.at[row], x[i, 9] // 250, toward].append((sign * (y[i] - context[i]), u[i]))
+        # Square terms cancel on rotation. Each list holds the change in
+        # total squared loss for every cut of one chronological sequence.
+        offsets = []
+        for group in groups.values():
+            errors, rates = zip(*group)
+            offsets.append([sum(e * (a - b) for e, a, b in zip(errors, rates, rates[k:] + rates[:k]))
+                            for k in range(len(group))])
+        n = sum(map(len, offsets))
+        hits = sum(sum(values) <= n * 1e-8 for values in product(*offsets))
+        print("186b prior motion matched", strict, "tail", f"{hits}/{prod(map(len, offsets))}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("table", "archive", "log"):
@@ -126,6 +156,13 @@ def main():
         errors = np.column_stack((x[:, 3], own, context, cue)) - y[:, None]
         loss = np.mean([np.mean(errors[tag == k]**2, axis=0) for k in np.unique(tag[ix])], axis=0)
         print(group, ix.sum(), "repeat own context rate", loss)
+
+    def direction(change):
+        return change[~train] * x[~train, 12] > 0
+
+    print("test direction hits", *(np.sum(direction(v) == direction(y)) for v in (context, cue)),
+          "changes", np.sum(direction(context) != direction(cue)))
+    check_timing(args.table, keys, x, y, context, u)
 
 
 if __name__ == "__main__":

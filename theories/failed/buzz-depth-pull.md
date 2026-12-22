@@ -5,8 +5,10 @@ than expected, we shifted the other whale's predicted movement toward
 the depth of that buzz. We shifted it away for slower openings. Across
 169 one-minute forecasts, the adjustment **raised** root mean squared
 error from **27.56 to 28.35 m**. Simply repeating the second whale's
-last minute of vertical travel scored **26.38 m**. The two test
-encounters disagreed. Only one of four wearers benefited.
+last minute of vertical travel scored **26.38 m**. Only one of four
+wearers benefited. At the recorded times the adjustment changed
+**none of the 169 predictions** of whether the second whale would
+move toward the buzz depth.
 
 @SeiOkami with OpenAI Codex · [PR #1088](https://github.com/DenisSergeevitch/whales2human/pull/1088)
 · [Plan](https://github.com/SeiOkami/whales2human/commit/a06de28b15399199c0f027dbcfc78d2c4e92c796)
@@ -89,7 +91,9 @@ missed the direction.
   direction of A's layer in the last complete minute before the buzz
   in 21/30 fast and 5/9 other cases. Those counts were 18/30 and 4/9
   just before the forecast, then 16/30 and 4/9 during it. On July 5
-  the counts were 27/69 and 43/61, 34/69 and 38/61, then 34/69 and 38/61.
+  the counts were 27/69 and 43/61, 34/69 and **40/61**, then 34/69 and
+  38/61. The first report copied 38/61 into the preceding minute too.
+  Recounting the rows corrected that description. No score changed.
   Direction uses the layer relative to B at the decision throughout.
   Restrict to B not already moving that way in the last minute and error
   rose 831.26 → 901.04 (73). Require the same before the buzz too and
@@ -113,6 +117,63 @@ missed the direction.
   exactly one ending it rose 622.86 → 662.83. Stopping before even
   the first scheduled no-sonar vessel approach gave 665.55 → 714.88
   (122). These subsets overlap.
+
+## Did the right buzz matter in the right minute?
+
+In [review](https://github.com/DenisSergeevitch/whales2human/pull/1088#issuecomment-7937275777),
+@abarsegov found that the extra information never changed which way
+we predicted B would swim. We reproduced that result. At the recorded
+times, context and rate both got **126/169** directions right and
+missed the same 43. Repeating the last move got 121 right. Direction
+here means moving toward A's fixed depth versus all other changes.
+It says nothing about whether the whales drew closer horizontally.
+
+The one improvement, on 186b, could reflect conditions lasting many
+minutes. Our [post hoc test](https://github.com/SeiOkami/whales2human/commit/d8718d5b9c8bc4366e0aa013101237545e00c649)
+kept every forecast and changed which rates could trade places.
+We grouped B's consecutive minute starts at least 100 m deep, including
+minutes without forecasts. Within each stretch and each 250 m band of
+A's buzz depth, we cycled the differences between actual and expected
+opening rate. Each forecast kept its original direction to A's layer.
+We then allowed a swap only if the two minutes also agreed on
+whether B had been moving toward that layer in the previous minute.
+
+The last two columns give **mean squared error after cycling minus
+mean squared error with the actual timing**, in m². Positive values
+favor the actual timing.
+Movable counts show how many minutes could receive a different value
+under each comparison. The rest stay in the denominator.
+
+| B | Minutes | Stretches | Movable, then with prior movement matched | Within stretch | Also match prior movement |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 182a | 20 | 6 | 19 → 17 | −25.28 | −28.16 |
+| 182b | 19 | 9 | 12 → 7 | −24.13 | −13.07 |
+| 186a | 95 | 10 | 86 → 84 | +7.07 | +5.33 |
+| 186b | 35 | 8 | 23 → 19 | +25.28 | +8.78 |
+| **Equal test days** | **169** | **33** | **140 → 127** | **−4.26** | **−6.78** |
+
+For **186b**, the error of 1118.35 m² beat the within-stretch average
+of 1143.63. But **954 of 5,832** possible combinations of offsets
+(16.4%) did at least as well. The plan required below 5%. Matching
+previous movement gave **834 of 2,592** (32.2%). Removing any one
+stretch still left a saving of 41.23–63.81 m² against context and
+9.11–38.27 m² against the mean rotation. The smallest timing margin
+came from removing the six forecasts in the stretch starting at row
+23670, including the large miss at 23699.
+
+Moving A's clock −15 s and reselecting the buzzes gave 186b a timing
+margin of +18.48 m² (2,233/10,584 as good). At +15 s it was +49.34
+(165/6,048), the only shift below 5%. Matching prior movement at +15 s
+raised that fraction to 265/3,456. Across all wearers, the −15 s shift
+changed one direction, spoiling row 20915. The +15 s shift corrected
+two, rows 20921 and 22982. None of these changes occurred on 186b.
+
+**The timing advantage on 186b remains uncertain.** The original
+forecast still failed. These fractions describe rearrangements of the
+same minutes, including the actual order. They can use later rates,
+and dive phase and prey conditions can change within a stretch. The
+33 stretches come from only two deployments. No new encounters entered
+this check.
 
 ## Coverage and clocks
 
@@ -166,7 +227,10 @@ selected by buzz start, leaving only 12 fit rows. It stopped before
 scoring. Rebuilding the clock from mtab and selecting by **end** recovered
 all 117 fit and 169 test keys. Augmented least squares reproduced every
 primary prediction within 10⁻⁸. The original scorer and scores stand.
-This checks the calculation on the same data.
+The [checker](../../experiments/buzz_depth_pull_check.py) also rebuilt
+186b's stretches by counting shallower or missing minutes. Enumerating
+offsets from the changes in the cross term reproduced both fractions
+(954/5,832 and 834/2,592). This checks the calculation on the same data.
 
 Retire the fixed rate adjustment. On new simultaneous tags, verify
 arrival on B independently, measure prey depth and score the same

@@ -7152,6 +7152,7 @@ curl -fsSL --retry 2 https://public-pages-files-2025.frontiersin.org/articles/41
 "$P" -I experiments/buzz_clock.py "$D/mtab.Rd" "$D/buzz.zip"
 "$P" -I experiments/buzz_depth_pull.py "$D/mtab.Rd" "$D/buzz.zip" --test --details > "$D/score.txt"
 "$P" -I experiments/buzz_depth_pull_check.py "$D/mtab.Rd" "$D/buzz.zip" "$D/score.txt"
+"$P" -I experiments/buzz_depth_runs.py "$D/mtab.Rd" "$D/buzz.zip"
 ```
 
 On Windows use the environment's `Scripts/python.exe` and save the log
@@ -7165,9 +7166,28 @@ The `shift` lines list lost, added, reassigned and sign-reversed rows.
 The checker derives origins from UTC minus elapsed seconds, joins in
 elapsed time, solves augmented least squares and compares keys, signed
 changes, clipped rate discrepancies and forecasts against the log.
-Expect `matched 286` and a maximum difference below 10⁻⁸. This verifies
-the primary comparison. It does not re-audit the audio or recompute the
-shift controls.
+Expect `matched 286` and a maximum difference below 10⁻⁸. The checker
+also recounts the nominal direction hits and both 186b fractions below
+from the reconstructed cases. It does not re-audit the audio or
+recompute the ±15 s controls.
+
+The [within-stretch check](buzz_depth_runs.py) rebuilds the same forecasts.
+Read `shift 0` first. Expect 126/169 correct directions for both context
+and rate, with zero changes. In each `omit` line the first number is
+the one-based mtab row starting the removed stretch on 186b. The last
+numbers identify every removed forecast. `saved` compares with context.
+`timing_margin` compares with the mean over all cyclic offsets including
+zero. Both are MSE differences in m², positive when rate wins.
+
+For 186b expect +25.279980 and 954/5832 combinations at least as good
+as recorded, then +8.780909 and 834/2592 when matching prior movement.
+Count each offset separately even when values repeat. To check the mean
+without enumerating offsets, subtract each group's mean clipped rate
+discrepancy from its individual discrepancies. Multiply by the gap sign
+and the observed change minus context, then average. The half-metre
+factor cancels the factor of two in the cross term, and cycling
+preserves the sum of squared discrepancies. The script checks this
+identity for each wearer and omission.
 
 ## Next buzz opening
 
