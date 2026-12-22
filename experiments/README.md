@@ -28388,3 +28388,7 @@ The checker reconstructs 70 and 61 blocks, with mean squared errors
 .027060 to .027098 and .025248 to .025093. The CSV lists every
 test prediction, outcome and last history row on both tags.
 
+## T02 · Would another close pair be detectable?
+
+[Results and replay](recurrence-power.md) · [Plan](recurrence-plan.md). Even the best disjoint schedule on the screened [#980](https://github.com/DenisSergeevitch/whales2human/pull/980) histories falls below 32% power to detect the specified recurrence effect at fixed timing distributions. This is a fixed-history calculation. No observed association was scored.
+
