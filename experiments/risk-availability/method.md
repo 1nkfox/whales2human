@@ -18,6 +18,24 @@ Other studies use overlapping material or related forecasts. [#44](../../discove
 
 Dimitriadis, Gneiting and Jordan use isotonic regression in evaluating probability calibration. The calibration controls below use monotone least squares. They do not estimate the full CORP decomposition. See [S1301M](../../SOURCES.md#s1301m-probability-calibration) and [the earlier monotone regression references](../../SOURCES.md#s804m-monotone-regression).
 
+## Later overlap check with #1305
+
+[@mansurkadimov's #1305](https://github.com/DenisSergeevitch/whales2human/pull/1305) also scores a
+warning at B2 with a .005 Brier target. It uses a factor of at least
+1.25 between the two opening gaps to predict a factor of at least 1.20
+between B's opening and next gap, in either direction. Here the event
+is an error above 30 ms against an other-date prediction.
+
+We saw its [S01 results](https://github.com/mansurkadimov/whales2human/blob/8f5506990fdbe4005a85dfed8a6ef713a7d3096a/theories/failed/mismatch-risk.md)
+after this study's first public plan and before counting shared rows.
+All seven development dates coincide. The 29 April 2014 views differ
+(sw119a here, sw119b there). For a descriptive overlap check, reconstruct
+their 261 scored S01 turns and match our 509 by exact B row. Check P
+and A as well. Count both events, each alone and neither. Count any
+other tag on the same date as a shared date even without a row match.
+Do not pool forecasts, train on the different tag or change either event.
+The separate sw103a transfer in #1305 is outside this comparison.
+
 ## One risk per decision
 
 Keep the same local A, B and previous B-role coda P, [eligibility and matching scales](../third-click-plan.md) as #88. B has already begun. Match B's first gap, P's first two gaps, A's first gap, two start lags and activity. Choose 15 nearest eligible neighbours from other dates. Break ties by original CSV row. With gap measured from click two to three, use the same neighbours to calculate
