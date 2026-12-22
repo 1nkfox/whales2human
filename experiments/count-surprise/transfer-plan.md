@@ -134,3 +134,26 @@ on getting the association with the particular return right.
   Also remove each scored REC in turn with forecasts fixed. Report the
   gain range over remaining dates, flag a date lost altogether and
   show one specific counterexample per sample. No new rule or refit.
+
+## Post hoc acoustic challenge
+
+The S04 gain stays positive across every within-count rearrangement.
+Rows 24–26 of sw143a clip 7 include a 37.20 opening ratio and a missed
+change. Do unusually short or weakly supported openings carry the
+apparent benefit? No model changes. Check the two-date S04 sample only.
+
+1. Drop a case if either opening used in the ratio is below 30 ms,
+   adapting the [earlier May screen](../../theories/failed/approach-three.md).
+   This is a sensitivity cutoff, not a physiological minimum.
+2. Separately require waveform support at all four opening marks
+   (B1,B2,A1,A2) and the first return mark. Use the corresponding
+   [S04 mono FLACs](../may-audio.sha256) for all nine scoring clips.
+   Convert original worksheet seconds to nearest sample at 60 kHz.
+   Require a maximum absolute sample in ±1 ms (inclusive) at least
+   five times RMS from −20 to −5 ms (left inclusive, right exclusive),
+   maximum nonzero and both windows in bounds. Count near-limit peaks
+   (>=0.99 full scale) separately. As a decoy move all five times 30 ms
+   later and reapply the screen including background. Screen is post hoc
+   and cannot identify the emitter, resolve an echo or validate all
+   remaining click counts. Report the two guards separately and together
+   with fixed probabilities and dates, and no new scoring rule.
