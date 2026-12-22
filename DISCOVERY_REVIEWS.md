@@ -827,3 +827,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#677](https://github.com/DenisSergeevitch/whales2human/pull/677). No discovery changed. [Stereo delay and level](theories/current/stereo-lead.md) had four usable changes on one recorder and cannot establish a relation across encounters.*
 
+*Reviewed 2026-12-21 in [#679](https://github.com/DenisSergeevitch/whales2human/pull/679). No discovery changed. The [spectral runs](theories/current/streak.md) test concerns retrospective code changes. It missed the bootstrap and shuffle criteria and cannot establish a real-time forecast.*
+
