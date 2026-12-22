@@ -506,5 +506,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-796 · Predicting near full scale](crest-limit.md) | Against two earlier peaks, log crest gave .10048 and .17079 Brier loss. Adding just a flag for a near-full-scale second peak gave .08055 and .14728. | Test the flag on a different recording chain with acquisition settings and a physical saturation reference. |
 | [T-869 · Timing bounds](edge-tolerance.md) | ±0.5 ms allowed only a 56.48% guaranteed lower bound in Dominica, below 60%. | Obtain blind timing replicates before assuming an error scale. |
 | [T-403 follow-up](obs403.md) | Missing quality and review masks leave 0/162 negatives certified. Five hypothetical missed starts suffice to change the sign. | Verify recorder continuity, assignment and complete review. |
+| [T-948 · Exact interval repeats](repeat-grid.md) | On 5,587 Caribbean calls, rounding to milliseconds raised the count of later matches from one to 446 after correcting workbook precision. The cue failed transfer. | Use matched native sample times and comparable recording precision. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
