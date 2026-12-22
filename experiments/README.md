@@ -83,6 +83,19 @@ Expect 137 verified forecasts from five scored S01 dates (37.208871 vs
 39.008303 ms) and 13 on sw103a (13.751115 vs 14.135731 ms). The SQL
 check compares every scored key and error. No manual row selection.
 
+For the [joint shortening follow-up](onset-order/shape.md) use the
+[same pairs and frozen comparisons](onset-order/shape-plan.md) with the
+inputs and detailed scores above.
+
+```sh
+python3 -I experiments/onset-order/shape.py "$D/S01.csv" "$D/S19A.csv" --details
+python3 -I experiments/onset-order/check.py "$D/S01.csv" "$D/S19A.csv" "$D/details.txt" --shape
+```
+
+Expect 32/40 joint decreases vs 28.34 from opening classes, 17/40
+at ≥20% vs 19.32. SQL should recover 15 strong split-five pairs and
+18 early cues. On 103a expect 1/5, 0/5 and zero early cues.
+
 ## Ten forecasts of another whale's next action
 
 [T-498](ten-forecasts.md) links each frozen plan, scorer, exact replay,

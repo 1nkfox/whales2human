@@ -130,6 +130,11 @@ gain there was zero. This subset selects on both continuations.
 A shared call shape with two long then two short gaps can produce
 joint shortening. These counts establish no coupling or avoidance.
 
+[Follow-up on these same pairs](../../experiments/onset-order/shape.md)
+found that at least 29 overlaps were forced by the individual counts.
+Opening classes predicted large drops better on S01 but missed on
+sw103a. The early fourth-click test lacked enough contrasting cues.
+
 ## What remains open
 
 The planned support floors passed. Both panels missed the required

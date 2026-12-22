@@ -5,7 +5,7 @@ from collections import Counter
 from itertools import pairwise
 from math import comb
 from pathlib import Path
-from statistics import fmean
+from statistics import fmean, median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from score import DEV, MS, contested, groups, read, trials
@@ -193,10 +193,36 @@ def directed(records, issued, refs, future=False, omit=None, details=False):
     evaluate(f"future={future} omit={omit}", scores, omit is None)
 
 
+def diagnose(records, pairs, details):
+    # Descriptions chosen after seeing the primary scores.
+    blocks = groups(pairs, lambda p: p[0].rec)
+    for rec, block in sorted(blocks.items()):
+        k = sum(map(joint, block))
+        print("REC", rec, k, len(block))
+        if len(block) == max(map(len, blocks.values())):
+            print("without", rec, sum(map(joint, pairs))-k, len(pairs)-len(block))
+    for key, block in groups(pairs, lambda p: shape(p).count('L')).items():
+        smaller = [min(1-x.actual/x.base for x in p) for p in block]
+        print("long openings", key, len(block), "median smaller decrease", median(smaller))
+    counts = Counter()
+    for pair in pairs:
+        if not joint(pair):
+            continue
+        a, b = [records[x.rec][x.b][1] for x in pair]
+        ahead = max(a[2]-b[3], b[2]-a[3])/MS
+        both = split(a) and split(b)
+        counts[both, joint(pair, True), ahead >= 50] += 1
+        if details:
+            print("joint", pair[0].b, pair[1].b, "both split", both,
+                  "strong", joint(pair, True), "best lead ms", ahead)
+    print("joint by both split, strong, mark early enough", counts)
+
+
 def panel(records, refs, dev, details):
     issued = trials(records)
     pairs = reciprocal(issued)
     assert len({x.b for pair in pairs for x in pair}) == 2*len(pairs)
+    diagnose(records, pairs, details)
     for strong in (False, True):
         print("strong", strong, "margins", [sum(short(x.first, x.last, x.actual, strong)
               for x in col) for col in zip(*pairs)], "joint", sum(joint(p, strong) for p in pairs))
@@ -215,6 +241,7 @@ def panel(records, refs, dev, details):
     if dev:
         for tag in DEV:
             independent(pairs, refs, omit=tag)
+            independent(pairs, refs, strong=True, omit=tag)
             directed(records, issued, refs, omit=tag)
     for shift in (-2, 2):
         changed = reciprocal(trials(records, shift=shift))
@@ -231,5 +258,11 @@ if __name__ == '__main__':
     refs = list(donors(dev))
     print("references by tag, long opening, shortening")
     print(Counter((rec[2:6], long(p, q), short(p, q, r)) for rec, _, p, q, r in refs))
+    print("reference counts by long opening, shortening, strong")
+    print(Counter((long(p, q), short(p, q, r), short(p, q, r, True))
+                  for _, _, p, q, r in refs))
+    if args.details:
+        for rec, i, p, q, r in refs:
+            print("reference", rec, i, long(p, q), short(p, q, r), short(p, q, r, True))
     panel(dev, refs, True, args.details)
     panel(read(args.s19a, ['103a']), refs, False, args.details)

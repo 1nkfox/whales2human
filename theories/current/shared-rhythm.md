@@ -8,8 +8,9 @@ Once both voices were already clicking, [moving the next forecast away from a cl
 
 [Start order at click four](../failed/onset-order.md) also lost to B's
 own rhythm. In 32 of 40 pairs scored in both directions, both series
-shortened their intervals. Check the expected change within each rhythm
-type on new localized pairs before inferring that one follows the other.
+shortened their intervals. [Holding dates and opening classes fixed](../../experiments/onset-order/shape.md)
+gave 30.73 expected. Both series followed the W03 split five in 15 of 17
+large joint changes. Seek multiple cue directions within localized exchanges.
 
 [A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
 
