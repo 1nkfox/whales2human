@@ -33228,6 +33228,31 @@ tables and `OK: 150 cells, 35 links, all 649 pages reachable from the index`.
 The codes are reading judgments and cannot be recomputed. `pages` and `sheet`
 rebuild what the reader saw. Run them with `theories/failed/` at `c663921778`,
 because a later version adds pages that have no code.
+
+## Fair chance
+
+[Result](../theories/current/fair-chance.md) · [Plan](fair-chance/plan.md) ·
+[Sheet](fair-chance/sheet.md) · [Sample](fair-chance/sample.csv) ·
+[First codes](fair-chance/first.csv) · [Second codes](fair-chance/second.csv) ·
+[Codes after opening reports](fair-chance/opened.csv). No external material.
+Python 3.11+ with SciPy for `mde.py` only. The rest is standard library.
+
+```sh
+cd experiments/fair-chance
+python3 -B score.py first.csv second.csv
+python3 -B after.py first.csv
+(cat first.csv; tail -n +2 opened.csv) > "$TMPDIR/opened-all.csv"
+python3 -B score.py "$TMPDIR/opened-all.csv"
+```
+
+Set `TMPDIR` to a folder outside the clone. The first command gives 17, 5,
+17, 2 and 8 pages for the five verdicts, `not settled`, and `agree verdict
+75% kappa 0.70` with six disagreements. The second gives 17 could, 12 could
+not, 2 out of reach and 18 not computable. The last gives 18, 7, 18, 2 and 4.
+The codes are reading judgments and cannot be recomputed. Read the pages at
+`cca2fb071353bf94356cc130a207cbd7e9b71d2f`. `mde.py` recalculates any size
+from the values on a page.
+
 ## One-second coda warning
 
 [T02 report](../theories/failed/own-start.md) · [Plan](own-start-plan.md)
