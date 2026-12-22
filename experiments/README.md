@@ -23155,6 +23155,18 @@ Recording offsets from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 are built in. The recording lead line gives date code, n, number below
 30 seconds, number below zero and minimum with cue and target IDs.
 
+## Listener ceiling
+
+Counts the vocal listener opportunities the S01 annotations contain, before any forecast, and reports what that count could ever detect. Needs the [quick-start file](#start-with-one-file) and no third-party package.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/listener_ceiling.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/listener_ceiling_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The second command was written after review: it finds **14 pairs** of recordings that are two views of one exchange and recounts **3,242 to 3,300** pairs with one view each, pooled MDRR still **1.13×**. After the maintainer's review it also prints the corrected deployment-to-date map and all **13 dates** (3,821 pairs, 358 on the six already scored dates), the development-only composition (**1,813** distinct cue onsets, **75** recordings, the largest supplying **55%**, exclusions 2,575 / 630 / 465 / 272) and the date-level tests (sign test 6 of 7 p 0.0625; signed-rank with one opposing date at rank 1, 2 or 3 p 0.0156, 0.0234, 0.0391). From the first, expect **3,463** cue-listener pairs on the seven development dates at m = 2, H = 10 s; **2,018** distinct cue codas and one recording supplying **51%**, both counted over every date its map knows and not over the development dates; a pooled MDRR of **1.13×**; and **7 of 7** dates required by the unweighted sign test to reach p < 0.05. Its counts are unchanged; its printed sentences about the date unit were reworded after review. See the [argument](listener-ceiling.md) and the [frozen plan](listener-ceiling-plan.md).
+
 ## Two return clocks
 
 The [T02 clock check](phase-clock.md) uses S19A to bound power for a
