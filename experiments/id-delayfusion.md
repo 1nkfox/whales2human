@@ -182,3 +182,34 @@ miss versus a false suggestion. All outputs require human review.
 python3 -IB experiments/id_delayfusion_confirm.py ../research-id-oneanchor/experiments "$src" ../research-id-twoarrays/experiments ../research-id-lagtag/experiments ../research-id-crossmono/experiments ../inputs "$data" ../inputs/receiver1648.npy > ../inputs/confirm1648.txt
 cmp ../inputs/confirm1648.txt experiments/id-delayfusion-confirm.txt
 ```
+
+## Review without audio
+
+[Candidate table](id-delayfusion-slots.csv.gz) · [Newton scorer](id_delayfusion_check.py) · [Output](id-delayfusion-check.txt)
+
+This table covers all multi-seed queries, including masked trials.
+It contains model inputs derived from the NOAA ADEON files above.
+Group by query in row order. Block numbers start at zero and seconds
+are relative to the 20 s block. Track is the original local mark label.
+Truth becomes outside when absent from the offered seeds. Each seed
+has its original SAV logit, delay availability, aligned and shifted
+hit flags, absolute residual in ms and the three waveform and three
+background features from the receiver comparison. Masking removes
+the true candidate before normalization. Track, truth, block and
+seconds never enter the fit.
+
+Only Python, NumPy and SciPy are needed for this check. It recomputes
+the calibration, file quotas, masked thresholds and fixed-cutoff
+confirmation. All 165 aggregate and daily rows match the corresponding
+original outputs. This does not verify extraction from audio, the
+SAV logit fit, the first-receiver waveform extension or singleton cases.
+
+```sh
+python3 -IB experiments/id_delayfusion_check.py
+```
+
+To rebuild the table after the recording-based replay above, run
+
+```sh
+python3 -IB experiments/id_delayfusion_export.py ../inputs ../research-id-twoarrays/experiments ../research-id-lagtag/experiments "$data" ../inputs/receiver1648.npy experiments/id-delayfusion-slots.csv.gz
+```
