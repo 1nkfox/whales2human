@@ -1173,3 +1173,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#987](https://github.com/DenisSergeevitch/whales2human/pull/987). No discovery changed. The [last bearing projection](theories/failed/bearing-to-sighting.md) lost to the tracking receiver at the next fluke fix. No confirmed source or listener.*
 
+*Reviewed 2026-12-21 in [#989](https://github.com/DenisSergeevitch/whales2human/pull/989). No discovery changed. The [pinger test](theories/failed/within-station-depth.md) lacked enough readable pressure values. An exploratory reconstruction lost to a constant within each stop. No animals were scored.*
+

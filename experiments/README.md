@@ -21012,3 +21012,20 @@ python3 -I experiments/fluke.py "$D"
 
 [The scorer](fluke.py) verifies all eight hashes and prints one line per pair with dates and ordinal numbers, coverage, errors and clipping flags. Expect 8 pairs, 4 dates, date-mean errors of 1484.500 m for the projected point and 551.012 m for the receiver. The angular check gives 38.486° and 38.525° with 105 of 359 rotations as good. Both robustness decisions are false. No source coordinates are printed.
 
+## Pinger depth within a station
+
+[T-989](../theories/failed/within-station-depth.md) uses [S989P](../SOURCES.md#s989p-crete-pinger-test), Figure 14B from Skarsoulis et al. (2022). All three stops are from the same 2021 test. Use Python 3.14 in an isolated environment. Tested on 3.14.6. Run from the repository root.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 pypdfium2==5.15.2 Pillow==13.0.0
+curl -fLsS https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2022.873888/pdf -o "$D/paper.pdf"
+curl -fLsS https://www.frontiersin.org/files/Articles/873888/xml-images/fmars-09-873888-g014.webp -o "$D/figure.webp"
+"$D/env/bin/python" -I experiments/pinger.py "$D/paper.pdf" --webp "$D/figure.webp"
+```
+
+[The scorer](pinger.py) checks both hashes. Omit the WebP download and argument for PDF only. It assembles the eight image tiles at 300 dpi. X and Y are zero-based from the top left. Red marker components are adjacent pixels exceeding green and blue by more than 160, including diagonals, at least four pixels. Two horizontal pixels group estimates at a time. Color reads use the printed minimum contrast of green and blue over red, red below 200 and blue at least green minus ten. Intensity reads use the printed red-channel ceiling and require a connected component spanning three columns with at least four pixels. Gaps over two missing native pixels split a trace.
+
+Expect 13 groups. PDF blue 10 retains 2/2/4 with an inconclusive decision. PDF ink 175 gives 5/4/4 with a failed comparison. Lines headed 123 weight all stations equally, 23 omits the first and so on. The five errors use readable pairs only. The three ranges give best-constant error minus matched error in metres for all plotted times with 0/2/4 pixels of tolerance. Joined-core uncertainty applies even at zero. A missing reference is allowed anywhere on the depth axis. Point lines give station, x, acoustic y, inferred recorder y and bracket or reason for abstention, then three bar readings.
+
