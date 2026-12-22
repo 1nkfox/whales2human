@@ -30,7 +30,12 @@ sources [S19A](../../SOURCES.md#s19a-retagged-deployment),
 
 It is one of the few published statements that ties a kind of coda exchange
 to what a whale does next. The preprint's main text does not define an
-exchange and names no baseline from the whale's own earlier movement. A
+exchange and names no baseline from the whale's own earlier movement. Its
+supplement, read on 2026-12-22, calls an exchange a period in which codas
+are made by more than one whale and gives no gap rule. It also tests one
+baseline: the next behaviour most common after the whale's current state,
+with that state predicted from the calls and not measured. Our bouts take
+codas from any whale the tag recorded and do not require two callers. A
 whale that has been at the surface for a while may be about to dive
 whatever it hears. [F04](../failed/dive-state.md) and [W02](../../discoveries/dive.md)
 here already found that coda type follows dive state and that earlier
@@ -220,8 +225,8 @@ does not move.
 
 ## What would settle it
 
-- The preprint's own exchange table or definition, to score the same
-  units.
+- The preprint's own exchange table or gap rule, to score the same
+  units. Its glossary only says that an exchange has more than one caller.
 - More tags with coda types and depth. About 60 all-`1+1+3` shallow bouts
   across at least 10 dates would let the own-state baseline be fitted
   properly.
@@ -263,11 +268,16 @@ which recomputed the planned result with separate code.
   so, the [difference in label](#the-label-is-wider-than-the-preprints) is
   stated and a long-only line is printed, post hoc.
 - **Corrected on 2026-12-22: the odds ratio.** The plan and the source
-  entry attached "Fisher odds ratio 8.94, p = 8.2e−7" to the two
-  percentages. In the preprint that test stands in the next sentence, on
-  pre-dive call sequences that mostly contain a repeated `1+1+3/5` coda.
-  The two percentages give an odds ratio of 8.46 whatever the counts
-  behind them, so the test is on a table the text does not give.
+  entry printed "Fisher odds ratio 8.94, p = 8.2e−7" beside the two
+  percentages. In the bioRxiv text that test stands in the next sentence,
+  on pre-dive call sequences that mostly contain a repeated `1+1+3/5`
+  coda. A later version on OpenReview attaches it to the percentages. It
+  does not follow from them: they give an odds ratio of 8.46 whatever the
+  counts, and no counts that round to them give that p. The preprint gives
+  no counts. The size compared here is the gap between the percentages.
+- **Added on 2026-12-22: the supplement.** Two passages were read, the
+  glossary and the baseline in section 2.2. They are reported under
+  [Why this test](#why-this-test).
 - **Corrected on 2026-12-22: the source records.** The preprint's entry
   now states its licence, and the plan's source label is corrected in its
   amendment.
