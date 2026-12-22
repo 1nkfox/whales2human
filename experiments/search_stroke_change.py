@@ -196,8 +196,8 @@ def audit(g, cases):
         run_check(v)
         print("lag", v.lag.unique())
         for r in (v if cases else v.nsmallest(1, "gain")).itertuples():
-            print("case", name, r.Brow, r.Arow, r.lag, *(f"{x:.9f}" for x in
-                  (r.D, r.pre, r.y, r.H, r.C, r.u, r.cue, (r.C-r.y)**2, (r.cue-r.y)**2, r.gain)))
+            print("case", name, r.Brow, r.Arow, r.lag, r.D, *(f"{x:.9f}" for x in
+                  (r.pre, r.y, r.H, r.C, r.u, r.cue, (r.C-r.y)**2, (r.cue-r.y)**2, r.gain)))
 
 
 def main():
