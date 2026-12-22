@@ -4028,6 +4028,21 @@ python3 -B -m unittest discover -s experiments -p 'test_alternating_voices.py'
 
 Both file hashes and the 144 scored row tuples from [#24](https://github.com/DenisSergeevitch/whales2human/pull/24) are checked. No other branch, network or manual assignments are required. Expect 75 matched, 17 supporting the recorded grouping, 36 disagreements and 22 unresolved. Neither control grouping passes in any window. The callers remain unidentified. With `--details` each line starting with `cue` gives the S01 data row of the third call, link status, then grouping and classification for full and early medians. A dash indicates no usable measurement.
 
+## T-355 · Returning to an earlier opening
+
+[T-355](../theories/current/dialogue-return.md) · [Plan](dialogue-return/plan.md) · [Analysis](dialogue-return/return.py) · [Check](dialogue-return/check.py)
+
+Set `S19` to the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged `dswp-2014-2016-retagged-maor-2025.csv` and `S05` to the [S05](../SOURCES.md#s05-birth-encounter) original `Haifa_annotations.csv`, both outside the tree. Python 3.14.7 standard library.
+
+```sh
+F=experiments/dialogue-return
+python3 -I "$F/return.py" "$S19" --birth "$S05"
+python3 -I "$F/return.py" "$S19" --birth "$S05" --details |
+  python3 -I "$F/check.py" "$S19" "$S05"
+```
+
+On ten development disagreements, relative spacing got 3 right, tempo 7 and repeating the latest opening 8. Only 21 cases on three dates qualified against a minimum of 30 on four dates. The check covers 407 cases including later dates and a single birth.
+
 ## Same or different caller
 
 [T-158](../theories/current/partner-switch.md) · [Plan](partner-switch-plan.md) ·
@@ -7011,6 +7026,29 @@ for [T-346](../theories/failed/forecast-limits.md). Run
 `python3 -IB experiments/forecast-limits/audit.py "$D"` with S01 alone.
 Expect best gains of 0.954 and 1.949 ms against context. The optional
 transfer separates 106 other cases from the 644 birth rows.
+
+## Pace stability
+
+[T02 · #349](../theories/failed/pace-stability.md) · [Plan](pace-stability-plan.md)
+
+Follow [One more mark](#one-more-mark) for Python 3.11+, xlrd 2.0.2,
+the 29 files outside the repository and the variables D, P and O.
+The two parent readers check all files. Only S01 development decisions
+enter the following calculations. From the repository root run
+
+```sh
+"$P" -I experiments/pace_stability.py "$D" > "$O/stability.txt" 2> "$O/stability.log"
+"$P" -I experiments/pace_stability_check.py "$D" > "$O/alternate.txt" 2> "$O/alternate.log"
+"$P" -I experiments/verify_pace_stability.py "$O/stability.txt" "$O/alternate.txt"
+```
+
+Expect 51 matching scenarios and 38 deletions preserving every date,
+none with nonpositive gain. Two other deletions remove a date and one
+reverses the gain. Both logs identify excluded lines 3227 and 3228.
+The first log gives all eight original decisions on 16 April.
+The score files list counts and four losses for the parent, fixed fits,
+refit, zero margin, seven screened dates and 40 refitted omissions.
+No manual matching is required.
 
 
 ## Buzzes during vertical travel
