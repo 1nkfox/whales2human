@@ -19100,3 +19100,35 @@ sample, rotates each ending and compares every binary flag and
 fraction. Augmented least squares in original units verifies every
 held-out prediction and final standardized coefficient to 1e−10.
 
+## Own cycle 2018 robustness
+
+[T-888](../theories/current/own-cycle-2018-robust.md) · [Plan](own-cycle-2018-robust-plan.md) · [Counts before scoring](own-cycle-2018-robust-checks.md) · [#888](https://github.com/DenisSergeevitch/whales2human/pull/888).
+
+Put the S04 worksheets from [Other recordings](#other-recordings), the overlapping views sw140b 19, 21 and 26 ([sensor-shape.sha256](sensor-shape.sha256)) and the [matching FLAC files](may-audio.sha256) together under `$D/S04`. The analysis imports T-465's `own_cycle.py` at commit `82356744` and T-738's `own_cycle_2018.py` at commit `b9d73c0a` unchanged, and checks both by SHA-256. T-738's module reads its two worksheet manifests from its own folder. The recount needs neither script. From the repository root, with `D` set to an absolute path, run
+
+```sh
+mkdir -p "$D/t465" "$D/t738"
+git fetch https://github.com/DenisSergeevitch/whales2human pull/465/head pull/738/head
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own_cycle.py > "$D/t465/own_cycle.py"
+git show b9d73c0ab9e337f28db918db73f612f02e9b163f:experiments/own_cycle_2018.py > "$D/t738/own_cycle_2018.py"
+cp experiments/inputs.sha256 experiments/sensor-shape.sha256 "$D/t738/"
+python3 -m venv "$D/robust-env"
+P="$D/robust-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.16.3 soundfile==0.13.1 xlrd==2.0.2
+"$P" -I experiments/own_cycle_2018_robust.py --test
+"$P" -I experiments/own_cycle_2018_robust.py "$D" --gate
+"$P" -I experiments/own_cycle_2018_robust.py "$D"
+"$P" -I experiments/own_cycle_2018_robust.py "$D" --posthoc
+"$P" -I experiments/own_cycle_2018_robust_check.py --test
+"$P" -I experiments/own_cycle_2018_robust_check.py "$D" --gate
+"$P" -I experiments/own_cycle_2018_robust_check.py "$D"
+```
+
+If #465 or #738 has moved on, fetch the commits by hash from the owners' forks (`https://github.com/Takexito/whales2human` and `https://github.com/lemonleks/whales2human`). Tested with Python 3.13.3. The gate takes about 22 s and peaks at about 2.6 GB of memory; the scored run takes about 2 min and the recount about 1 min.
+
+- **`--gate`.** Expect 3,376 picks, 551 unmarked picks and 42 groups: 3 loud and 39 faint, 0 echoes and 8 validated. It also prints 215 of 241 annotated other-voice codas coda-like and 1 an echo, previous-gap cuts of 3.100333 and 4.334194 s, and Arm A at 244 intervals, 234 events and E_rot 57.679359.
+- **Scored run.** The primary reproduces T-738 (HR 0.676369). Arm A gives O 32, E_own 40.633420 and HR 0.676390 (clip jackknife 0.434752 to 1.052331), with p_lower 0.0080. Arm B gives HR 0.590942 (0.331687 to 1.052836) with p_lower 0.0060, and A + B gives HR 0.589107. Every verdict is "supported (waiting)", and the last line reads "OVERALL: the 2018 residual survives both explanations". The scored run also lists the 8 validated faint codas with their times.
+- **`--posthoc`** (added after scoring, following review; not in the plan). Fits the primary dataset under strata tag, tag × previous-gap level, tag × activity cluster and tag × cluster × level: HR 0.676369, 0.726383, 0.565838 and 0.590942, with 220, 176, 141 and 81 starts keeping a cue contrast. It takes about 1 min. Output in [the checks file](own-cycle-2018-robust-checks.md#post-hoc-strata-verbatim).
+
+The recount prints the same numbers for the frozen modes; it has no post hoc mode. No manual steps.
+
