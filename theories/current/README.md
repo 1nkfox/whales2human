@@ -277,6 +277,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-844 · Risk of low type coverage](coverage-risk.md) | Compare matched recording effort on new days with frozen labels. |
 | [T-870 · One five per comparison](edge-budget.md) | Match effort, segmentation and reference composition on new dates. |
 | [T-873 · Order of shared gaps](shared-order.md) | Test the first shared interval on independently segmented matched references. |
+| [T-1162 · Does a deep buzz predict revisiting B’s older feeding layer?](coda-1162.md) | Use new pairs with verified arrivals, observed returns and no-cue controls at comparable depths. |
 | [T-920 · Prefix and timing type](prefix-order.md) | Independently localized revisits with personal transition histories before changes of type. |
 | [T-947 · Third-gap thresholds](threshold-transfer.md) | Median crossing helped earlier pooled forecasts. The 58 additions were inconclusive. Test on independent dates with competing voices assigned. |
 | [T-972 · Rounding May sound](sound-grid.md) | Zero to 20 later matches on 491 waveform-linked calls. Test independently identified direct arrivals on fresh dates. |

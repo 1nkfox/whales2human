@@ -27620,6 +27620,43 @@ print date, file count, observed rate and exact reference.
 The second command checks the exact means independently. The
 additional diagnostic follows the prespecified panels.
 
+## Coda 1162
+
+[Returning to the older feeding layer](../theories/current/coda-1162.md) · [Plan](https://github.com/weals-theater/whales2human/blob/ec663e0d631287950f783f195b2c956baba7d277/experiments/feeding-layer-plan.md)
+
+Set D to an existing directory outside the checkout and obtain these 3S materials. Keep source records and case logs local. Both programs check all three SHA-256 digests.
+
+- [S299R](../SOURCES.md#s299r-regular-search-trains) · Isojunno et al. 2021 · Supplement_data.csv at e454459 · `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`. Separate data terms unclear.
+- [S101B](../SOURCES.md#s101b-buzz-tables) · Isojunno and Miller 2018, Data Sheet 1 · save as S101B.zip · `2b11e1a81e552916a49a3a494ad588dddaa992a8d728b25bd2f1cdc9897b7be5`. Article CC BY. No separate supplement license assumed.
+- [S148M](../SOURCES.md#s148m-norwegian-minute-records) · Isojunno 2020 and the field teams · Manuscript_mtab_etab.Rd · `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`. CC BY 4.0.
+- [S101C](../SOURCES.md#s101c-clock-comparison), [S101T](../SOURCES.md#s101t-paired-tag-times) and [S385P](../SOURCES.md#s385p-paired-search-comparisons) inform fixed clocks, schedules and delays. No PDF parsing or manual case selections. Approximate propagation as in [#440](https://github.com/DenisSergeevitch/whales2human/pull/440).
+
+Tested with Python 3.14.6. In an isolated environment run from the checkout. The R reader may warn about POSIXct and POSIXt. Use the numeric Unix seconds and verify 60 s spacing.
+
+```sh
+python3 -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+python3 -IB experiments/coda_1162.py "$D/Supplement_data.csv" "$D/S101B.zip" "$D/Manuscript_mtab_etab.Rd" --cases > "$D/main.log"
+python3 -IB experiments/coda_1162_check.py "$D/Supplement_data.csv" "$D/S101B.zip" "$D/Manuscript_mtab_etab.Rd" --cases > "$D/check.log"
+grep -vE '^(input|flow)' "$D/main.log" | diff -u - "$D/check.log"
+grep -E '^(pooled base|match base .* deep 25|pair-mean base)' "$D/main.log"
+```
+
+Expect no diff and the following summaries.
+
+```text
+pooled base 182 0 8 13 22 0
+match base 182 deep 25 0 0 0 - -
+pooled base 186 0 18 49 22 0
+match base 186 deep 25 1 0 0 - -
+pair-mean base -0.00500000 -0.00592593
+```
+
+Outcome codes 0 through 4 mean older, latest, elsewhere, no start and missing depth. Forecast order is updated, shared, B alone and reverse. Input gives cleaned events, buzz count, joins and minute count. Flow gives pair, shift, extra delay and eligibility counts. Screen gives preliminary known-mark histories, deep count, later unknowns, five outcomes and missing B first depth, first pitch and last end depth counts. The last three can overlap.
+
+Support gives training, test, known cues, controls and unknown cues. Controls and pooled give five outcome counts. Travel gives total, estimated transit within lead and unavailable. Match gives B tolerance, qualifying on B alone, qualifying with A too, unique controls and differences in old and false layer frequency. Dashes mark no match. Loss gives N, then for nonempty subsets the outcome counts, four errors and shared minus updated. Pair-mean gives equal-pair gain for deep and any known cue. Minus and plus shift b by two seconds. Late adds 30 s to both delays.
+
+Omit --cases for summaries. Case gives mode, pair, B, ms since first midnight UTC, source keys for older buzz, latest buzz, B restart, A buzz and next B buzz, cue, outcome code, false-layer flag, lead and estimated transit in seconds, strict control restart key and four five-class forecasts. Missing source keys are zero.
+
 ## Third whale and depth gap
 
 [T-641](../theories/failed/third-depth.md) · [Plan and SHA-256 pins](third-depth-plan.md).
