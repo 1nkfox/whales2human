@@ -105,18 +105,19 @@ def measure(data):
     with contextlib.redirect_stdout(io.StringIO()):
         sample, clip_of, *_ = sound.cohort(data)
         found = sound.audio(data / "S04", sample, clip_of)
-    print("tag\tclip\trow\tfocal\taudio_ipi_ms")
+    print("tag\tclip\trow\taudio_ipi_ms")
     for r in sample:
         ipi = found[r["line"]]
-        print(*clip_of[r["line"]], r["line"], r["focal"], "-" if ipi is None else f"{float(ipi):.4f}", sep="\t")
+        print(*clip_of[r["line"]], r["line"], "-" if ipi is None else f"{float(ipi):.4f}", sep="\t")
 
 
-def from_audio(data):
-    """The S04 tags with near and far decided by the audio intervals; a coda without one counts as near."""
+def from_audio(data, unknown):
+    """The S04 tags with near and far decided by the audio intervals. unknown: whether a coda of another whale without
+    one counts as far. In the plan's rule it counts as near."""
     import catch_up as cu
 
     table = [x.split("\t") for x in Path(__file__).with_name("miscredit-audio-ipi.tsv").read_text().splitlines()[1:]]
-    ipi = {int(row): None if v == "-" else float(v) for _, _, row, _, v in table}
+    ipi = {int(row): None if v == "-" else float(v) for _, _, row, v in table}
     m, oc = cu.load(data)
     cohorts, _, clip_of = cu.cohorts(m, oc, data)
     _, flagged, _, _, ctx = cohorts["S04"]
@@ -124,32 +125,37 @@ def from_audio(data):
         for r in c["group"]:
             r["ipi"] = ipi[r["line"]]
     known = cu.signatures({"S04": cohorts["S04"]}, clip_of)
-    return [
-        mc.Tag(oc.U, c["group"], c["clusters"], c["blocks"], flagged, mc.distant("S04", t, c, known, clip_of))
-        for t, c in sorted(ctx.items())
-    ]
+    out = []
+    for t, c in sorted(ctx.items()):
+        far = {r["line"]: unknown for r in c["group"]} | mc.distant("S04", t, c, known, clip_of)
+        out.append(mc.Tag(oc.U, c["group"], c["clusters"], c["blocks"], flagged, far))
+    return out
 
 
 def audio(data, procs):
-    cohorts = {"S04": from_audio(data)}
-    tags, seen = cohorts["S04"], mc.measure(cohorts["S04"])
-    made = mc.worlds(cohorts, procs)
-    print("== S04 with pulse intervals measured from the audio (#1059)")
-    print(
-        f"  {sum((~t.far).sum() for t in tags)} near or not measurable and {sum(t.far.sum() for t in tags)} far codas; {sum(t.own_far.sum() for t in tags)} of the wearer's {sum(len(t.start) for t in tags)} look far"
-    )
-    print("  real: " + "; ".join(f"{n} {np.exp(x):.2f}" for n, x in zip(mc.NAMES, seen, strict=True)))
-    p = mc.verdict(made, "S04", seen)
-    print(f"  p of wrong labels {p[0]:.4f}, p of holding back after every coda alike {p[1]:.4f}: {mc.reading(p)}")
-    for kinds, column, words in (
-        (("mistakes",), mc.FAR, "far codas, wrong labels"),
-        (mc.ANSWERS, mc.CLOSE, "near codas, holding back"),
-    ):
-        mid, low, high = expected(made, "S04", kinds, seen, column)
-        print(f"  after {words}: {mid:.2f} ({low:.2f}-{high:.2f}); real {np.exp(seen[column]):.2f}")
-    print(f"  how often each reading comes out: {'; '.join(mc.READINGS.values())}")
-    for kind, level in (("mistakes", 0.1), ("mistakes", 0.2), ("lost", 0.7), ("lost", 0.6)):
-        print(f"    {kind} {level}, 15% joins: {rates(made, 'S04', made['S04', kind, level, 0.15][: mc.WORLDS // 2])}")
+    for unknown in (False, True):
+        cohorts = {"S04": from_audio(data, unknown)}
+        tags, seen = cohorts["S04"], mc.measure(cohorts["S04"])
+        made = mc.worlds(cohorts, procs)
+        words = "far" if unknown else "near, as in the plan"
+        print(f"== S04 with pulse intervals measured from the audio (#1059). Codas without one count as {words}")
+        print(
+            f"  {sum((~t.far).sum() for t in tags)} near and {sum(t.far.sum() for t in tags)} far codas; {sum(t.own_far.sum() for t in tags)} of the wearer's {sum(len(t.start) for t in tags)} look far"
+        )
+        print("  real: " + "; ".join(f"{n} {np.exp(x):.2f}" for n, x in zip(mc.NAMES, seen, strict=True)))
+        p = mc.verdict(made, "S04", seen)
+        print(f"  p of wrong labels {p[0]:.4f}, p of holding back after every coda alike {p[1]:.4f}: {mc.reading(p)}")
+        for kinds, column, words in (
+            (("mistakes",), mc.FAR, "far codas, wrong labels"),
+            (mc.ANSWERS, mc.CLOSE, "near codas, holding back"),
+        ):
+            mid, low, high = expected(made, "S04", kinds, seen, column)
+            print(f"  after {words}: {mid:.2f} ({low:.2f}-{high:.2f}); real {np.exp(seen[column]):.2f}")
+        print(f"  how often each reading comes out: {'; '.join(mc.READINGS.values())}")
+        for kind, level in (("mistakes", 0.1), ("mistakes", 0.2), ("lost", 0.7), ("lost", 0.6)):
+            print(
+                f"    {kind} {level}, 15% joins: {rates(made, 'S04', made['S04', kind, level, 0.15][: mc.WORLDS // 2])}"
+            )
 
 
 def main():
