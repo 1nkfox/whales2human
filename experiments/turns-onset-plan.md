@@ -36,3 +36,17 @@ We replayed both original scripts. All dates are spent. No fit or test split.
   report only actual annotation times and leave continuous endpoints unknown.
   Reproduce with python3 -I experiments/turns_onset.py "$D" (external S19A
   retagged.csv and six S06 MAT files). Keep row-level exports local.
+
+## Selection diagnostic added after the row audit, before pressure scoring
+
+We now know all eight have one switch and one already positive wearer.
+The 33 opportunities with at least one nonpositive wearer give 8/14 vs
+0/19 by one vs more switches. Tabulate this post-hoc contrast within 2+2
+vs 3+1 mixes and among exactly one positive wearer. Do not select on it.
+Requiring a future acoustic match can select for continued activity.
+Removing BOTH future requirements gives 129 histories with a usable fourth
+match (19,87,23), including the original 82. Compare the same fixed endpoint
+in the extra 47 as a selection diagnostic, not validation. Also show the
+same comparison one window earlier in time (both +3 m from -20 to zero,
+both level from -25 to -20) on each pair of traces, preserving shared activity.
+The match still uses offline catalogue uniqueness. No new recordings.
