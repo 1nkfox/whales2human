@@ -270,10 +270,12 @@ def evaluate_transfer(
     test_dive_key: str,
     test_order_key: str = "k",
     target_key: str = "pause",
+    train_target_key: str | None = None,
     seed: int = SEED,
 ) -> dict:
-    fit_b = fit_ridge(train_rows, base_feats, train_group_key, target_key=target_key)
-    fit_f = fit_ridge(train_rows, base_feats + (rate_feat,), train_group_key, target_key=target_key)
+    tr_y = target_key if train_target_key is None else train_target_key
+    fit_b = fit_ridge(train_rows, base_feats, train_group_key, target_key=tr_y)
+    fit_f = fit_ridge(train_rows, base_feats + (rate_feat,), train_group_key, target_key=tr_y)
     pb = fit_b.predict(test_rows)
     pf = fit_f.predict(test_rows)
     res = summarize_losses(test_rows, pb, pf, test_group_key, target_key=target_key, seed=seed)
@@ -1359,7 +1361,15 @@ def run_all(data_dir: Path, run_norway: bool, run_online: bool, run_azores: bool
 
         no_s2 = _eligible(no_all, BASE_HARM + ("log_rate_bin05",), target_key="rc_pause")
         res_s2 = evaluate_transfer(
-            tr_dswp_b05, no_s2, BASE_HARM, "log_rate_bin05", "group", "ind", "dive", target_key="rc_pause"
+            tr_dswp_b05,
+            no_s2,
+            BASE_HARM,
+            "log_rate_bin05",
+            "group",
+            "ind",
+            "dive",
+            target_key="rc_pause",
+            train_target_key="pause",
         )
         print_block("S2: Norway true next valid RC delay from S299R (15 tags)", res_s2)
 
@@ -1471,7 +1481,15 @@ def run_all(data_dir: Path, run_norway: bool, run_online: bool, run_azores: bool
 
         az_on_ann = _eligible(az_on, BASE_HARM + ("log_rate_on",), target_key="rem_reg_ann")
         res_az_on_ann = evaluate_transfer(
-            on_dswp_h, az_on_ann, BASE_HARM, "log_rate_on", "group", "dive", "dive", target_key="rem_reg_ann"
+            on_dswp_h,
+            az_on_ann,
+            BASE_HARM,
+            "log_rate_on",
+            "group",
+            "dive",
+            "dive",
+            target_key="rem_reg_ann",
+            train_target_key="pause",
         )
         print_block("Azores 3f: Zero-shot Blind Online DSWP -> Azores (audit target=annotated CLreg)", res_az_on_ann)
 

@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1400 · Cross-ocean buzz-tempo transfer and online causal detector](buzz-tempo-transfer.md) | Zero-shot DSWP → Norway (`S101B`, 28 tags) failed (`-0.02%`, `rot p = 0.9795`) and Azores (`S744A`, 1 whale) failed (`-11.03%` retro, `-192.48%` blind online), while a strictly real-time `tau = 0.50 s` online detector held on pre-segmented Dominica DSWP (`+6.40%`, `rot p = 0.0005`). Test a rate-gated (`g_buzz <= 0.10 s`) online detector on unsegmented continuous Dominica 2024+ raw click streams and check within-individual rate centering. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |

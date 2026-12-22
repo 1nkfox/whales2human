@@ -34379,3 +34379,17 @@ python3 -I experiments/check_prefix_opportunity_calibration.py "$D" "$D/coalesce
 ```
 
 Expect 83/5 issued/positives strict (inconclusive support, .053484→.053587), 645/87 coalesced (failure of positive direction/gain, .103395→.102955 vs .005 floor). Independent checker matches both gate/feature sets and probabilities within 3e-6. No source or detail files in Git.
+
+## Cross-ocean buzz-tempo transfer and online causal detector
+
+[T-1400](../theories/current/buzz-tempo-transfer.md) · [Frozen plan](buzz-tempo-transfer-plan.md) · [Verification log](buzz-tempo-transfer-checks.md) · [Checksums](buzz-tempo-transfer.sha256) · [Primary scorer](buzz_tempo_transfer.py) · [Blind independent verifier](buzz_tempo_transfer_check.py).
+
+Requires the 8 SHA-256-pinned external inputs in a directory `$D` outside the repository: [S590Z](../SOURCES.md#s590z-dominica-feeding-buzzes) (`data/manifest.csv`, `data/dswp/buzz_events.csv`, `data/dswp/buzz_clicks.csv`, `data/ceti2024/buzz_features.csv` under `$D/S590Z/data/`), [S101B](../SOURCES.md#s101b-buzz-tables) (`$D/S101B/Data_Sheet_1.ZIP`), [S299R](../SOURCES.md#s299r-regular-search-trains) (`$D/S299R/Supplement_data.csv`), and [S744A / S-AZORES-ECHO](../SOURCES.md#s744a-azores-click-trains) (`$D/S744A/sw17_196a_data.mat`, `$D/S744A/sw17_196a_echo.mat`). Tested with Python 3.14.2, NumPy 2.5.5, and SciPy 1.18.1.
+
+```sh
+python3 -I experiments/buzz_tempo_transfer.py --test
+python3 -I experiments/buzz_tempo_transfer.py "$D" --all
+python3 -I experiments/buzz_tempo_transfer_check.py "$D"
+```
+
+Expect all 5 synthetic self-tests and 8/8 SHA-256 checks to pass, the T-590 guard to reproduce `0.330244 → 0.319247` (`+3.33%`, `227` events / `10` tags), Primary Test 1 (`DSWP → Norway S101B`, `3,144` buzzes / `28` tags) to give `1.710888 → 1.711176` (`-0.02%`, 95% rel CI `[-0.48%, +0.54%]`, rotation `p = 0.9795`, verdict `Fails transfer`), Primary Test 2 (`DSWP Online tau = 0.50 s`, `3,140` triggers / `20` whales) to give `0.344203 → 0.322181` (`+6.40%`, 95% rel CI `[+3.83%, +9.41%]`, rotation `p = 0.0005`, verdict `Online forecast holds`), and the Azores single-whale check (`105` annotated / `154` blind online triggers) to give `-11.03%` retrospective and `-192.48%` (`-192.57%` verifier) blind online. No source rows or raw files are stored in Git.
