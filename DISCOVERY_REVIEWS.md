@@ -2857,3 +2857,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
+
+2026-12-23 · [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800) · No discovery changed. [T-426 · Stroke replay](theories/failed/stroke-replay.md) found both signals weakened in four of eight stable cases. Two dates supplied those cases and neither signal independently records the fluke.
