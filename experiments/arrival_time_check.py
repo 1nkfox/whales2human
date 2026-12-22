@@ -223,6 +223,12 @@ def sharp(links,r,late):
         assert margin==4-late-4*world
         print('confirmed',world,'marks',len(errors),'worst',float(max(errors)),
               'forward margin',float(margin))
+        if r==15 and late==Q(5,2):
+            # Reception 12 m beyond B, with emission 15 m beyond it.
+            site = (15+Q(15,2)+12)/Q(3,2)
+            observed = schedules[SHORT[1]][0]-schedules[SHORT[0]][0]-4*world-site
+            assert e==Q('4.85') and observed==Q(7,2)-4*world
+            print('separate reception margin',float(observed))
         if r==15:
             print('relative clock',float(clock-(times[u][0]-times[x][0])),
                   'first corrections A/B in X/Y order',
@@ -256,3 +262,4 @@ if __name__=='__main__':
     for r in (5,10,Q('12.9'),15):
         for late in (0,Q(1,2)):
             sharp(narrow_links(),r,late)
+    sharp(narrow_links(),15,Q(5,2))

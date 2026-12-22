@@ -33,6 +33,8 @@ In this geometry the gap at B overstates the available time by 20 ms. X's sound 
 
 The [post hoc construction](../../experiments/arrival-time-fixed.md) first needed 4.4272 ms. [Freeing the baseline schedule](../../experiments/arrival-time-boundary.md) attains both lower limits exactly, with one clock offset across **260 recorded marks** from 26 single-credit matched trains in two excerpts. No source overlaps itself even adding nine other credited trains at their nominal local times. The construction covers selected trains.
 
+**Move the reception point 3 m toward B.** The sound reaches it 2 ms sooner. Both fits above now allow arrival before Y calls. A [further check](../../experiments/arrival-time-boundary.md#separate-sound-production-and-reception) finds two new fits at ±4.85 ms per mark. The margins at Y's source are +1.5 and −2.5 ms, giving +3.5 and −0.5 ms at the new point 12 m from B. Every path to the tags stays fixed. These positions illustrate the geometry only.
+
 If marks may be **only 0–5 ms late**, the local difference can change by at most 5 ms. Even the moving 15 m model then gives a positive lower bound of 0.537 ms for the shortest pair. The direction of timing error matters.
 
 ## Checks beyond these three cases
