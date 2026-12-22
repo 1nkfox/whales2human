@@ -1223,7 +1223,7 @@ Written by five agents and revised by a sixth on 2026-12-22, before any code or 
 
 **Closest earlier work.** next-click.md#078c-skips-too-and-that-touched-this-test (9-15 s by fits, 10-17 s by recount; five 19 March pairs partly on a wrong clock). First direct measurement from shared sound.
 
-**Eligible counts.** 2015-03-19, one date. 078c before the skip: 11,699 clicks, 10,586 run vectors, span about 2.4 h up to 16,316 s (the start of the span, a click time, withheld on 22 December 2026 after the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/429#pullrequestreview-6453440371); the frozen wording stays in this file's history). 078a 30,035 run vectors; 078b 11,117; 078d 89,744. Overlap with 078d under the model: R1 8,706 s, R2 about 25,950 s, R3 9,051 s.
+**Eligible counts.** 2015-03-19, one date. 078c before the skip: 11,699 clicks, 10,586 run vectors, span about 2.4 h up to 16,316 s (the start of the span, a click time, withheld on 22 December 2026 after the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/429#pullrequestreview-6453440371); the frozen wording stays in this file's history). 078a 30,035 run vectors; 078b 11,117; 078d 89,744. Overlap with 078d under the model: R1 about 2.4 h, R2 about 7.2 h, R3 about 2.5 h (rounded on 22 December 2026, since R1 and the skip time gave the withheld start).
 
 ## E4 · Do shared clicks confirm the Norway deployment clocks used by earlier tests?
 

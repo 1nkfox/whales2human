@@ -31674,8 +31674,9 @@ the longest, and E3, E4 and E6 read its decoys. The scores were run once from co
 `--score` output is its `RESULT` line, and [scores](thirty/scores/) holds all thirty outputs.
 S429C has no license, so the copies there withhold every value that locates its clicks. Those
 are where E2 and E4 found shared stretches, B5's buzz onsets with their depths and click gaps,
-B4's delays after a listed coda, B2's latencies to the next buzz, and D2's and D3's partner
-onsets and bout ends with the intervals from them. The scripts print those values. Scores,
+B4's delays after a listed coda, B2's latencies to the next buzz, D2's and D3's partner
+onsets and bout ends with the intervals from them, and E3's exact overlap lengths, which
+with the 078c skip time give the start of its click list. The scripts print those values. Scores,
 counts and `RESULT` lines are unchanged.
 `decide.py` should report that no test passes Holm. The random draws are seeded. No step needs
 a manual decision.
