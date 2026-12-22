@@ -36363,6 +36363,22 @@ python -I experiments/longer_faster_check.py "$D/DominicaCodas.csv" "$D/pacific_
 
 Expect **−0.269**, then **6 faster, 1 slower, 10 groups -> unresolved**, and the same slopes from the third line. Each takes seconds.
 
+## Do associated units grow alike
+
+T-NEWPR · [Page](../theories/current/unit-drift.md) · [association by pair and year](unit-drift/association.csv) · outputs: [association](unit-drift/association.txt), [dates by unit](unit-drift/coverage.txt), [one unit's rhythm after a decade](unit-drift/power.txt), [convergence](unit-drift/convergence_power.txt). Feasibility only.
+
+Needs Python 3.11 or later with NumPy 2.3.5 and openpyxl. Put in `$D`, outside the repository: `rsos211737_si_002.xlsx` ([S28V](../SOURCES.md#s28v-caribbean-repertoires)), `DominicaCodas.csv` ([S01](../SOURCES.md#s01-dominica-dialogues)), the sighting records ([SNEWPRB](../SOURCES.md#snewprb-dominica-sighting-records)) and the list of units `rsos180914_si_002.xlsx`. Each program checks the SHA-256 of its source tables. Run from the repository root.
+
+```sh
+U=experiments/unit-drift
+python -s -E $U/association.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx" "$D/rsos180914_si_002.xlsx" "$D/association.csv"
+python -s -E $U/coverage.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv"
+python -s -E $U/power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv"
+python -s -E $U/convergence_power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv" $U/association.csv
+```
+
+Expect eight yearly values for F and U equal to the published ones, a table identical to `association.csv`, and outputs identical to the saved ones. The last two take up to a minute each. No coda gap after 2010 is printed or compared.
+
 <a id="longer-faster-transfer"></a>
 
 ## T-1489 · Longer codas off three Caribbean islands
