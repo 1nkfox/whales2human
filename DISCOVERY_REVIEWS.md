@@ -1586,3 +1586,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1052](https://github.com/DenisSergeevitch/whales2human/pull/1052). No discovery changed. The [paired comparison](experiments/ornament-time.md) favors later changes on the pooled annotations but leaves a listener's response untested.*
 
+*Reviewed 2026-12-22 by @aklto (PR pending). No discovery changed. The [last-buzz forecast](theories/failed/last-buzz.md) failed its frozen test on 2024 CETI tags (log-loss gain −0.038, 6 of 10 tags improved). A feeding buzz is a biosonar sound, not a coda, so no CALLER check moves and `assets/progress.json` is unchanged.*
+

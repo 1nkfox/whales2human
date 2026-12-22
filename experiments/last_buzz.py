@@ -178,6 +178,32 @@ def main():
             L = x[x["last"] == 1][c].iloc[0]
             ups.append(L > x[x["last"] == 0][c].median())
         print(f"  dives with >=3 buzzes where last {c} > median of others: {sum(ups)}/{len(ups)}")
+    if len(sys.argv) > 3 and sys.argv[3] == "posthoc":
+        posthoc(devc, testc, u, pb, pf)
+
+
+def posthoc(devc, testc, u, pb, pf):
+    """Post hoc sensitivities, added after the frozen verdict was printed."""
+    print("POST HOC (not part of the frozen verdict)")
+    y = testc["last"].to_numpy(float)
+    print(f"  event-weighted log loss base {logloss(y, pb).mean():.6f} full {logloss(y, pf).mean():.6f}"
+          f" gain {(logloss(y, pb) - logloss(y, pf)).mean():+.6f}")
+    keep = u[u["n"] >= 3]
+    report(keep, "  tags with >=3 complete buzzes")
+    multi = testc.groupby("key")["order"].transform("size") >= 2
+    t2 = testc[multi.to_numpy()]
+    u2 = per_unit(t2, pb[multi.to_numpy()], pf[multi.to_numpy()])
+    report(u2, "  dives with >=2 complete buzzes")
+    for c in SOUND:
+        cols = BASE + [c]
+        pc = predict(fit(devc, cols), testc, cols)
+        uc = per_unit(testc, pb, pc)
+        print(f"  base+{c} only: tag-mean gain {uc['gain'].mean():+.6f}, positive {(uc['gain'] > 0).sum()}/{len(uc)},"
+              f" without U006 {uc.drop(index='U006', errors='ignore')['gain'].mean():+.6f}")
+    r = testc[testc["unit"] == "U006"]
+    print("  U006 rows:", r[["dive", "order", "depth", "depth_rel", "pre_vz", "dir_before", "dur", "rate", "last"]]
+          .round(3).to_string(index=False))
+    print(f"  U006 predictions base {pb[(testc['unit'] == 'U006').to_numpy()]} full {pf[(testc['unit'] == 'U006').to_numpy()]}")
 
 
 if __name__ == "__main__":

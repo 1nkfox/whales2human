@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-22 | @aklto · PR pending | [T-NEW last buzz](theories/failed/last-buzz.md) | Reuse [S590Z](#s590z-dominica-feeding-buzzes), Zaffina et al. release 8ae26d8, CC BY 4.0: `data/dswp/buzz_events.csv` and `data/ceti2024/buzz_features.csv`, SHA-256 verified against the release manifest (`d261f8e6…f17d`) before reading. Used unit, dive and buzz-order keys, buzz duration, median click rate, mean depth, pre-buzz vertical velocity and direction. Derived "last listed buzz of the dive", depth relative to earlier buzzes, and logistic forecasts fitted on DSWP and scored on CETI 2024. Credit the Dominica Sperm Whale Project, Project CETI, the field and annotation teams and Zaffina et al. Feasibility checks (no scoring) of S04 worksheets, the S148M field definitions and the release manifest. No source rows redistributed. |
 | 2026-12-21 | @Serouce · [PR #193](https://github.com/DenisSergeevitch/whales2human/pull/193) | [T-193](discoveries/closing-clan-ceiling.md) | Reuse [S02](#s02-pacific-codas) Pacific v2 intervals and clan labels (all eligible rows). Decompose each clan's W01 matched advantage by forecast length (≤11 vs ≥12 clicks) with the unchanged rule and launch same-clan, same-date matching; reproduce the #46 per-clan totals and the #184 pooled decomposition as guards. SHA-256 checked; no new data, no source rows republished. |
 | 2026-12-21 | @Serouce · [PR #221](https://github.com/DenisSergeevitch/whales2human/pull/221) | [T-221](discoveries/paired-starts-robustness.md) | Reuse the published derived table `experiments/paired-starts.csv` from [W03](discoveries/paired-starts.md), originally [S01](#s01-dominica-dialogues) and [S04](#s04-may-recordings). Replay the 19 coded opportunities across close-pair cutoffs. No new data, no source rows republished. |
 | 2026-12-21 | @Serouce · [PR #197](https://github.com/DenisSergeevitch/whales2human/pull/197) | [T-197](discoveries/fourth-click-birth-robust.md) | Reuse the published W04 derived table `experiments/fourth-by-day.csv` and regenerate birth sharp/mild counts from raw [S05](#s05-birth-encounter) Haifa annotations under the strict W04 boundaries. SHA-256 checked; no new data, no source rows republished. |
@@ -5205,6 +5206,8 @@ duration. No attempt to match identities between collections.
 The [endpoint definition](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/docs/dswp_pipeline.md#pauses-and-comeback)
 and [CETI column mapping](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/src/validation/ceti2024.py#L112-L135)
 distinguish the pause from time to another buzz.
+
+[T-NEW last buzz](theories/failed/last-buzz.md) (@aklto, PR pending) reuses `dswp/buzz_events.csv` and `ceti2024/buzz_features.csv` at the same revision and digests. Its outcome is the last listed buzz of each dive. It fits on DSWP and scores on CETI 2024. See the [plan](experiments/last-buzz-plan.md). No rows redistributed.
 
 ## S600Z Dominica movement
 
