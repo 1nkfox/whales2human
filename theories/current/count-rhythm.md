@@ -1,4 +1,4 @@
-# T-NEWPR · Do codas of five and six clicks share a rhythm?
+# T-1650 · Do codas of five and six clicks share a rhythm?
 
 **Yes, in this table, beyond what the clan explains. Exploratory: every row was already read by many earlier pages.** When the five-click codas of an encounter end on a longer gap than is usual for their clan, its six-click codas tend to do so too. The link is +.62 (95% +.40 to +.77) over 62 Pacific encounters, p .0001. So click count and rhythm are not independent choices.
 
