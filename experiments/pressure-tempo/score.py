@@ -19,12 +19,38 @@ SHA = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
 MONTH = {"מרץ": "03", "מאי": "05"}
 
 
+def disputed(rows):
+    """Rows of one coda credited to the wearers of two tags on one date. Both copies go.
+
+    Copies have the same clicks within 2 ms and one clock offset per pair of tags.
+    """
+    own, pairs = collections.defaultdict(list), collections.defaultdict(list)
+    for i, r in enumerate(rows):
+        if r["Tag"] != "sw133b" and r["Focal"] and float(r["Focal"]) == 1:
+            gaps = np.array([float(r[f"ICI{k}"] or 0) for k in range(1, 41)])
+            own[r["Tag"][:-1]].append((r["Tag"], i, r["nClicks"], gaps))
+    for calls in own.values():
+        for n, (tag, i, count, gaps) in enumerate(calls):
+            for other, j, size, more in calls[n + 1:]:
+                if tag != other and count == size and np.abs(gaps - more).max() < .002:
+                    pairs[tag, other].append((float(rows[i]["TsTo"]) - float(rows[j]["TsTo"]), i, j))
+    skip = set()
+    for found in pairs.values():
+        clock = np.median([p[0] for p in found])
+        skip |= {k for p in found if abs(p[0] - clock) < 1 for k in p[1:]}
+    return skip
+
+
 def read(path, folder):
     raw = pathlib.Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA:
         sys.exit("unexpected S19A version")
     depth, out = {}, collections.defaultdict(list)
-    for r in csv.DictReader(raw.decode("utf-8-sig").splitlines()):
+    rows = list(csv.DictReader(raw.decode("utf-8-sig").splitlines()))
+    skip = disputed(rows)
+    for i, r in enumerate(rows):
+        if i in skip:
+            continue
         kind = r["guy_coda_type"]
         if r["Tag"] == "sw133b" or not r["Focal"] or kind.endswith("i"):
             continue

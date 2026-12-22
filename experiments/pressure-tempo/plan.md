@@ -34,6 +34,10 @@ A slope of 0.047 is a 5% change in length between the surface and 100 m. We call
 
 `IDN` is 0 on every row of another voice, so P3 cannot use it. P3 strata are tag and rhythm with all other voices pooled. A mixture of voices adds noise, so a difference in P3 is harder to read than planned.
 
+## Added after the first result
+
+Codas credited to the wearers of two tags are left out, both copies, as the repository's data rules require. The plan had missed this.
+
 ## Checks
 
 A second program uses no regression: Kendall's rank correlation of length and depth within strata, averaged by date in the same way. It must agree with P1 in sign and in verdict at p < .05. We also leave out the date with the most calls and repeat P1 without calls above 5 m, where the depth sensor and waves matter most.

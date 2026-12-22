@@ -9,4 +9,4 @@ python3 -I experiments/pressure-tempo/score.py "$D/retagged/codas.csv" "$D/S06"
 python3 -I experiments/pressure-tempo/check.py "$D/retagged/codas.csv" "$D/S06"
 ```
 
-Expect 1,103 calls in 27 strata, a mean slope of +0.0204 with p 0.6489 on 13 dates, and a squared error change of +1.64%. The second program prints a mean tau of +0.0127 and p 0.8901. Each takes a few seconds.
+Expect 973 calls in 23 strata, a mean slope of +0.0253 with p 0.6025 on 12 dates, and a squared error change of +1.95%. The second program removes 102 rows, both copies of 51 codas credited to two wearers, and prints a mean tau of -0.0125 and p 0.8958. Each takes a few seconds.

@@ -8,7 +8,17 @@ from scipy.io import loadmat
 from scipy.stats import kendalltau
 
 d = pd.read_csv(sys.argv[1])
-d = d[(d.Tag != "sw133b") & (d.Focal == 1) & ~d.guy_coda_type.str.endswith("i")].copy()
+d = d[(d.Tag != "sw133b") & (d.Focal == 1)].reset_index(drop=True)
+clicks = d[[f"ICI{k}" for k in range(1, 41)]].fillna(0).values
+twice = set()
+for (first, one), (second, two) in [(x, y) for x in d.groupby("Tag") for y in d.groupby("Tag") if x[0] < y[0]]:
+    if first[:-1] == second[:-1]:
+        same = [(i, j) for i in one.index for j in two.index if np.abs(clicks[i] - clicks[j]).max() < .002]
+        lag = {p: d.TsTo[p[0]] - d.TsTo[p[1]] for p in same}
+        twice |= {k for p in same if abs(lag[p] - np.median(list(lag.values()))) < 1 for k in p}
+print("codas credited to two wearers, rows removed", len(twice))
+d = d.drop(index=list(twice))
+d = d[~d.guy_coda_type.str.endswith("i")].copy()
 d["day"] = d.Date.str.replace("מרץ", "03").str.replace("מאי", "05")
 d["rhythm"] = d.guy_coda_type.str.replace(r"R\d$", "R", regex=True)
 d["depth"] = np.nan
