@@ -24426,16 +24426,18 @@ python3 -I experiments/phase_response.py "$D" --sample dev --details
 python3 -I experiments/phase_response.py "$D" --sample confirm
 python3 -I experiments/phase_response.py "$D" --sample dev --contrast
 python3 -I experiments/phase_response_check.py "$D"
+python3 -I experiments/phase_response_check.py "$D" --sample confirm
 ```
 
 Expect development: 47 recordings, 433 late cues, Δ_late −.0356 [−.0844, −.0250], "not a candidate".
 Confirmation: 40 recordings, 180 late cues, Δ_late −.0774 [−.1321, −.0267], "failed". The
-recount prints 433 cues and −.0356. `--placebo` and `--contrast` are post hoc. No manual steps.
+recount hashes its inputs, then prints 433 cues and −.0356, or 180 and −.0774, with every date. `--placebo` and `--contrast` are post hoc. No manual steps.
 
 Without the two May sheets whose roles are disputed ([#108](https://github.com/DenisSergeevitch/whales2human/pull/108)), added after review:
 
 ```sh
 python3 -I experiments/phase_response.py "$D" --sample confirm --skip sw140b_Coda_27 sw143a_Coda_8
+python3 -I experiments/phase_response_check.py "$D" --sample confirm --skip sw140b_Coda_27 sw143a_Coda_8
 ```
 
 Expect 38 recordings, 168 late cues, Δ_late −.0678 [−.1327, −.0148], "failed". `--sample birth` is an annotation control only ([#159](https://github.com/DenisSergeevitch/whales2human/pull/159)). Its printed verdict line applies the date rule to a single date and has no meaning.

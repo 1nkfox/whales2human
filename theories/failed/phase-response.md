@@ -44,7 +44,19 @@ The future cue also came with shorter cycles. That is **consistent with** shared
 
 ## Verdict
 
-**The coupling prediction failed.** Cues late in a local voice's cycle did not come with a longer cycle, on development or on confirmation dates. That is the whole claim. Why cycles were shorter than the null is open. The independent recount (own parser, linear scans) reproduced the development counts and means exactly: 433 late cues, Δ_late −0.0356, and 270 early cues, Δ_early −0.0908. It does not cover the confirmation sample.
+**The coupling prediction failed.** Cues late in a local voice's cycle did not come with a longer cycle, on development or on confirmation dates. That is the whole claim. Why cycles were shorter than the null is open. The [independent recount](#independent-recount) reproduces both samples.
+
+## Independent recount
+
+**Update, 22 December 2026.** At first the recount covered the development dates only and did not check its input files. @RenatBogdanov pointed this out in [review](https://github.com/DenisSergeevitch/whales2human/pull/178). It now covers the confirmation sample too, with and without the two disputed sheets, and checks the SHA-256 of every file it reads. It has its own parsers and linear scans and shares no code with the analysis. The original scores are unchanged.
+
+| Sample | Late cues | Observed vs null | Δ_late | Early cues, Δ_early | 95% over dates, analysis | 95%, recount over all resamples |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Development, 7 dates | 433 | +0.1397 vs +0.1753 | −0.0356 | 270, −0.0908 | [−0.0844, −0.0250] | [−0.0856, −0.0253] |
+| Confirmation, 9 dates | 180 | +0.0795 vs +0.1568 | −0.0774 | 123, −0.0798 | [−0.1321, −0.0267] | [−0.1304, −0.0280] |
+| Without the two disputed sheets | 168 | +0.0834 vs +0.1512 | −0.0678 | 107, −0.1011 | [−0.1327, −0.0148] | [−0.1320, −0.0152] |
+
+Counts, means, every per-date row and every leave-one-date-out value agree to the printed digits. The last column uses every possible resample of the dates with its exact probability instead of 2,000 random draws, so it differs slightly. With the planned seed the recount gives the analysis intervals exactly. The recount checks the arithmetic on the same annotations. It is not new evidence, and it does not cover the post hoc future-cue control or S05.
 
 ## Limits
 
@@ -69,7 +81,8 @@ python3 -I experiments/phase_response.py "$D" --sample birth       # annotation 
 python3 -I experiments/phase_response.py "$D" --sample dev --power
 python3 -I experiments/phase_response.py "$D" --sample dev --placebo     # post hoc
 python3 -I experiments/phase_response.py "$D" --sample dev --contrast    # post hoc
-python3 -I experiments/phase_response_check.py "$D"
+python3 -I experiments/phase_response_check.py "$D"                    # development
+python3 -I experiments/phase_response_check.py "$D" --sample confirm   # also with --skip as above
 ```
 
 `--details` prints one `cue` line per observed cue: date, recording, B row (one-based with header), role, P and T in seconds, phase and r. Python 3.12.10, standard library plus xlrd for S04.
