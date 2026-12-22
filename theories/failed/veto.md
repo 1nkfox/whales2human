@@ -1,6 +1,6 @@
 # T02 · Does disagreement tell a voice when to hold its pace?
 
-@admitricks with OpenAI Codex · Exploratory · 2026-12-22 · PR unassigned
+@admitricks with OpenAI Codex · Exploratory · 2026-12-22 · [#1089](https://github.com/DenisSergeevitch/whales2human/pull/1089)
 
 **Retire this rule.** In 276 turns, letting an intervening voice cancel
 a predicted change made the next click harder to time. The rule improved
