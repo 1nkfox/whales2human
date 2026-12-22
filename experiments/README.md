@@ -19351,7 +19351,7 @@ accepted click pairs, 29 and 39 trains, drift `+19.3 ppm` (bootstrap
 window (inconclusive); S2 `1/4` and `0/2` loud trains on the other side
 (frozen, superseded by the levels stage);
 S3 tool balanced accuracy `0.333` abstaining and `0.533` forced
-(provisional on open #748); K1
+(`--views` from #748, merged 2026-12-22); K1
 decoys keep 56–117 of 921 and 0–20 of 414 pairs; K3 sides `0/27` and
 `21/0`; then the per-view listing with row locators and the offset-free
 contrasts. Its full output has SHA-256 `ae2d7def6917503c…` (prefix).
@@ -19380,8 +19380,8 @@ table IPI, tool probability) from the `views.csv` written by
 `caller_audio.py --out "$O"` in
 [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)
 (SHA-256 `947bf8b203377adc1b340175297827ab43ca4e42fabef5574c9541db2c27dd9a` at that PR's head).
-#748 is still open, so S3 and the pulse intervals on the page are
-provisional on it. That is the only input from another analysis: the S3 level-only model
+That PR was merged on 2026-12-22, and its [replay](#caller-from-tag-audio) writes the same `views.csv`.
+That is the only input from another analysis: the S3 level-only model
 uses `fit_logistic` and `predict` copied into this script. Without
 `--views` the score stage runs everything else unchanged and prints that
 these two tables were skipped.
@@ -31490,3 +31490,93 @@ P="$D/env/bin/python"
 Expect RETIRE, 65/638 peaks, H/C/F .089251/.094643/.094793, rotation
 tail .180. The independent checker should exit successfully with 41
 older and 39 recent earlier peaks, then the same primary scores.
+
+## Side by side
+
+[Plan](beat-pace-plan.md) · [scorer](beat_pace.py) · [followed tracks as text](beat-pace-trains.txt) and their [reader](beat_trains.py) · [independent recount](beat_pace_check.py) · [control and post hoc checks](beat_pace_posthoc.py) · [click tables](beat_clicks.py) · [recorded outputs](beat-pace-checks.md) · [result](../theories/current/side-by-side.md).
+
+**The scored run, from this repository alone.** The text holds the click times and directions of every track that the scorer follows. With `D` an absolute path outside the repository:
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3
+"$D/env/bin/python" -I experiments/beat_pace.py --test
+"$D/env/bin/python" -I experiments/beat_trains.py
+"$D/env/bin/python" -I experiments/beat_trains.py --moves 999 --procs 8
+```
+
+The first run of `beat_trains.py` takes a minute and prints the three pooled values. The second repeats the comparison with 999 moves, about eight minutes with eight processes.
+
+**From the click tables.** These hold all clicks, before the tracker: 3 MB for the four encounters ([hashes](beat-pace.sha256)) and 14 MB for the control ([hashes](beat-pace-mix.sha256)). We made them from NOAA's audio ([S08](../SOURCES.md#s08-hawaiian-array)).
+
+```sh
+(
+set -euo pipefail
+mkdir -p "$D/S08K/mix"
+cat experiments/beat-pace.sha256 experiments/beat-pace-mix.sha256 > "$D/S08K/all.sha256"
+R=https://raw.githubusercontent.com/lemonleks/whales2human/bbb15e18a30b6ff0f12c9bf8a09591b56aaf7f24/S08K
+while read -r _ f; do curl -fsSL --retry 2 "$R/$f" -o "$D/S08K/$f"; done < "$D/S08K/all.sha256"
+(cd "$D/S08K" && shasum -a 256 -c --quiet all.sha256)
+P="$D/env/bin/python"
+"$P" -I experiments/beat_pace.py "$D" --procs 8
+"$P" -I experiments/beat_pace_check.py "$D" --moves 999 --procs 4
+"$P" -I experiments/beat_pace_check.py "$D" --moves 999 --procs 4 --strict-ends
+"$P" -I experiments/beat_pace_posthoc.py "$D" --moves 499 --procs 8
+"$P" -I experiments/beat_pace_posthoc.py "$D" --control --moves 499 --procs 8
+"$P" -I experiments/beat_pace_posthoc.py "$D" --limit --procs 8
+)
+```
+
+Tested with Python 3.13.3 on macOS and 3.13.18 on Linux ([text run, post hoc checks and control](https://github.com/lemonleks/whales2human/actions/runs/51030452504)). The processes need `fork` (Linux or macOS). With 11 processes the scored run takes 8 minutes and the largest push left about 20. On the four cores of GitHub's machine the other three took 19 to 32 minutes each. `--moves 99` is enough for a first look.
+
+**From NOAA's audio.** To check the tables, which needs the `flac` command, rebuild the first minutes of an encounter with the [detector](array_codas.py) of [Groups kilometres apart](#groups-kilometres-apart) (under 200 MB per minute):
+
+```sh
+mkdir -p "$D/t1090" "$D/S08C"
+git show 87f14241:experiments/array_codas.py > "$D/t1090/array_codas.py"
+"$D/env/bin/python" -I experiments/beat_clicks.py "$D" --only 2017-07-16 --minutes 3 --fetch
+"$D/env/bin/python" -I experiments/beat_clicks.py "$D" --only 2017-07-16 --minutes 3
+```
+
+Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB for all four encounters).
+
+**Expected output.**
+- **Gate.** 705, 837 and 2,020 tracks; 560, 523 and 1,167 whale-minutes; at most 11, 10 and 16 whales at once.
+- **Scored run.** Beat +9.1166 against +4.2527 (2.0639), p 0.0100. Follow +0.0153 against +0.0008 (0.0108), p 0.1850. Converge −0.0026 against +0.0063 (0.0060), p 0.1500. "READING, beat: found", "READING, follow: too small to forecast", "READING, converge: too small to forecast".
+- **Recount.** Beat p 0.008, the same three readings. With `--strict-ends` beat p 0.083 and follow p 0.031, "undetermined".
+- **Control.** With at most 10% foreign clicks beat z -0.73, p 0.7580, follow z +2.45, p 0.0220. With at most 30% beat p 0.7100, follow p 0.1420. Each half alone: follow -0.0037.
+- **Post hoc.** Without the largest pair-minute p 0.0140. Excess at matched differences of pace +5.37 (2.13), p 0.0060.
+- **Largest push left.** Data sets with a beat no larger than the real one: 20.5% at 3.00 ms, 13.5% at 3.25 ms, 10.5% at 3.50 ms, 6.0% at 3.75 ms, 2.5% at 4.00 ms.
+- **Audio.** 111 clicks in the first three minutes of 16 July, identical to the table.
+
+## Fourth click outside the launch comparison
+
+[T-28](../discoveries/fourth-click-new-encounters.md) scores the W04 rule, frozen in [w04-transfer-plan.md](w04-transfer-plan.md), on Caribbean recordings outside the published W04 launch comparison. It also counts why the Mediterranean collection cannot test W01 or W04. Put each download in its own folder under `$D/downloads/`.
+
+| Option | Source | File | SHA-256 |
+| --- | --- | --- | --- |
+| `--vachon` | [S28V](../SOURCES.md#s28v-caribbean-repertoires), figshare doi:10.6084/m9.figshare.19732274 | `rsos211737_si_002.xlsx` (sheet `FULL`) | `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8` |
+| `--med` | [S28M](../SOURCES.md#s28m-mediterranean-dialects), OSF `w39rm` | `data_MedSpermWhales_RawCodas.csv` | `6e8ddf2e64ec3082e7075de11d49690a6c6d62af62cdb3d1e6dac6ecd94437b7` |
+| `--dominica` | [S01](../SOURCES.md#s01-dominica-dialogues) | `DominicaCodas.csv` | `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45` |
+
+```sh
+python3 -I experiments/w04_transfer.py \
+  --med "$D/downloads/hersh2026-med/data_MedSpermWhales_RawCodas.csv" \
+  --dominica "$D/S01/DominicaCodas.csv" \
+  --vachon "$D/downloads/vachon2022-figshare/rsos211737_si_002.xlsx" \
+  --cases experiments/w04-transfer-cases.csv --by-date experiments/w04-transfer-by-date.csv \
+  --followups --units
+```
+
+Standard library only; we used Python 3.14.10 and it takes about six seconds with all options (`--units` reads the workbook once more). The spreadsheet is read as zipped XML; nothing from the sources is executed. Expect:
+
+* Mediterranean: Balearic 2,752 codas, 5 with ≥ 9 clicks, 4 W01 openings, 1 mild W04 opening; Hellenic 2,539, 108, 5, 0. Clicks range 3–10.
+* Implementation check on older Dominica 2005–2012: **4/11** sharp, **6/271** mild, **4/7 vs 1.00** matched, as published.
+* S28V: 18,063 rows; 8,625 dropped (2005–2016); 3 bad interval counts; 11 duplicate views; 9,424 kept; 712 mild and 24 sharp openings. Sharp 8/24, mild 11/712. **Matched 7/19 vs 0.33** on 9 date keys (5 up, 0 down), bootstrap 95% interval for O − E [2.67, 11.00], **VERDICT: TRANSFER HOLDS**.
+* The Poisson-binomial line prints 0.0000 and says it is degenerate (only 1 of 19 cases has a nonzero peer fraction). Peer slots: 45 five-click, 7 six-click, 1 seven-click.
+* Follow-ups (exploratory): day-only grouping 7/19 vs 0.33; all same-date codas with ≥ 4 clicks as the null, 8/24 vs 1.40; equal weight per date key 28.7% vs 1.2%; by recording source, 1981–1995 numeric files 4/10 vs 0.33, DSWP18 files 3/5 vs 0, other 2018–2020 sources 0/4 vs 0 (matched).
+* Unit labels (`--units`, descriptive, added in review after the outcome was known): 9 matched date keys, 5 with a hit. `SGUnit` and `FVUnit` are printed as recorded, blank as `(blank)`. The four 1981–1990 keys are blank / `UNK`; 2018-03-21 blank / `R-S`; 2018-05-13 `A1` / `A`; 2018-05-16 blank / `A`; 2020-01-17 blank / `10-13`; 2020-02-21 blank / `19-L`. The labels do not enter the score and do not count independent groups.
+
+Three implementation choices are not spelled out in the plan: gaps are rounded to 7 decimals before the cut-offs, a duplicate view needs every gap within strictly < 2 ms, and the S01 implementation check applies no row checks. An independent second implementation written from the plan tested each alternative (≤ 2 ms, 2.1 ms, 5 ms; no rounding; row checks on) and every count stayed the same. It also reproduced every number above and both CSV checksums. A second analyst, @siriusfreak, [replayed this script and a separately written reader](https://github.com/DenisSergeevitch/whales2human/pull/28#issuecomment-7888222569) and matched all 24 sharp cases and both checksums.
+
+The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` for cases, `00b83d9c…e195` for the per-date table). They are derived from S28V and carry its CC BY 4.0 licence; credit Vachon et al. 2022. The Mediterranean counts are derived from S28M and carry CC BY-SA 4.0. The `expected_sixths` column works as in [fourth-by-day.csv](fourth-by-day.csv): divide its sum by six. The `unit` column of the cases table shows `SGUnit`, or `FVUnit` where `SGUnit` is blank; it is descriptive and left unchanged so the checksum holds. Use `--units` for both columns as recorded.
