@@ -150,5 +150,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-795 · Regular clicks around one buzz](split-budget.md) | Check the forced minimum on both sides against independently annotated regular intervals on another tag. |
 | [T-797 · Same-site opening tempo](footprint.md) | Separate same-site recordings by actual session, recorder and independently identified caller. |
 | [T-805 · Holding out recording files](file-split.md) | Test whole sessions with animal IDs and type labels fitted on other dates. |
+| [T-828 · Ten reference codas](type-budget.md) | Compare pooling and splitting on new dates at equal recording effort. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

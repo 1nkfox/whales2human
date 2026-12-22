@@ -1008,3 +1008,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#810](https://github.com/DenisSergeevitch/whales2human/pull/810). No discovery changed. The [restart adjustment](theories/failed/restart-repeat.md) improved two of four pair forecasts. No common positive weight satisfies both performance thresholds. No listener check passed.*
 
+2026-12-21 · @weals-theater · [#828](https://github.com/DenisSergeevitch/whales2human/pull/828). No discovery changed. [Reference coverage](theories/current/type-budget.md) compares sampling of archived labels without testing a new acoustic or listener forecast.
+

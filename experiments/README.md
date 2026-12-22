@@ -18477,3 +18477,19 @@ updated probability and gain are the established-run control only.
 A negative gain is a worse log score. The check independently rebuilds
 eligibility and refits the test forecasts. No manual matching.
 
+## Ten reference codas
+
+[T-828](../theories/current/type-budget.md) · [Plan](type-budget-plan.md).
+Use Python 3.12 (tested on 3.12.16), standard library only. Set F to the
+original [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) with
+its published checksum. Set D to a private output directory. No manual steps.
+
+```sh
+python3 -IB experiments/type_budget.py "$F" > "$D/budget.txt"
+python3 -IB experiments/type_budget_check.py "$F" "$D/budget.txt"
+```
+
+Read the per-unit dates, donors, target counts, four coverage probabilities
+and expected distinct types for the split and latest. Expect primary gain
+0.06280038. The separate sequential-draw check prints verified 66, 56, 60.
+
