@@ -11605,3 +11605,790 @@ positive returns only in the error columns. For dates with none, only
 forecast, missing and scored counts appear. The agreement block reuses
 the flagged cases. Keep any detailed output local.
 
+## Buzzes during vertical travel
+
+[T-300 results](../theories/failed/buzz-level.md) · [Plan and revisions](buzz-level-plan.md)
+· [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+Run from the checkout with Python 3.13 and an empty external directory.
+The first script checks each file's SHA-256 before decoding it.
+The R time-class warnings from rdata are expected. It returns numeric
+epoch seconds. The second script reads the same inputs with pyreadr.
+
+```sh
+D="$HOME/whales2human-inputs/T300"
+mkdir -p "$D"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0 pyreadr==0.5.9 scipy==1.18.1
+"$P" -I experiments/buzz_level.py "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata" --cases > "$D/results.txt"
+grep '^all cases' "$D/results.txt"
+"$P" -I experiments/buzz_level_check.py "$D" "$D/results.txt"
+```
+
+Expect 621 development and 1,726 transfer forecasts, with 33 and 81
+events. On transfer, mean log losses for B alone, both histories and
+the buzz update are **.19312598, .19916268 and .19941080**. The check
+rebuilds the matches, solves the penalized score equations separately,
+compares each row to the saved output and prints an additional check
+on the initial baseline periods. No manual case selection.
+
+Keep the detailed output outside the repo. In each CSV section
+`b_row` is B's decision row and `cue_row` A's completed buzz bin,
+one-based positions in the original mtab. The next B row supplies the
+endpoint. `lag` is seconds since the cue bin ended. `prev`, `last` and
+`delta` are signed depth changes in metres, positive downward. `y` marks
+a small net change, `z` a buzz start, and `q` its predicted probability.
+Filter `y=1` for all transfer misses at a 0.5 cutoff. Omit `--cases`
+for summaries or omit the second file to reproduce development alone.
+
+### Receiver and continuous depth check
+
+[T-300 follow-up](../theories/failed/buzz-level.md#what-the-continuous-records-show)
+· [Plan and recount](buzz-arrival-plan.md) ·
+[Sources](../SOURCES.md#s300r-receiver-search). Use Python 3.13
+and a fresh external directory. The four sensor files total about
+151 MB. If the archive returns a gateway page, the checksum check
+will stop. Retry or use the same named files from
+[Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2).
+
+```sh
+D="$HOME/whales2human-inputs/T300-arrival"
+mkdir -p "$D"
+curl -fsSL --retry 3 https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf -o "$D/calves.pdf"
+curl -fsSL --retry 3 https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/s19.csv"
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+curl -fsSL --retry 3 "$base/5b2b1a48-48b8-428a-967f-c36a6641ec60/file_downloaded" -o "$D/sw16_115aprh10.mat"
+curl -fsSL --retry 3 "$base/92ff96cd-594c-4ec4-a3cd-61081fb17c0f/file_downloaded" -o "$D/sw16_115bprh10.mat"
+curl -fsSL --retry 3 "$base/d0af1f15-e019-4f98-baca-01ae7c4bf321/file_downloaded" -o "$D/sw16_133aprh10.mat"
+curl -fsSL --retry 3 "$base/b844b5a5-d3e9-494b-a6b0-780dfed8e99d/file_downloaded" -o "$D/sw16_133bprh13.mat"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3
+"$P" -I experiments/buzz_arrival.py "$D"
+```
+
+Verify Table 1, Fig. 1a,c,d and Fig. 3i–p in Tønnesen et al. for the
+wearers, colours and axes. The pinned scorer reads the paths directly.
+Expect six April receiver clusters, four eligible movements and zero
+small changes. May has 119 adult symbols, 79 in calf coverage after
+correction and one overlap with a loud adult strip. Of nine eligible
+proxy decisions, two end within 10 m and zero stay there. Times are
+seconds on the recipient file clock. The phase totals reuse events.
+
+### Reversals during vertical travel
+
+[T-300 reversal results](../theories/failed/buzz-level.md#does-the-other-whale-reverse-direction)
+· [Plan](buzz-turn-plan.md) · [Gulf credits](../SOURCES.md#s300l-gulf-depth-series).
+From the root, use Python 3.13 and the files downloaded in
+[Buzzes during vertical travel](#buzzes-during-vertical-travel) and
+[Receiver and continuous depth check](#receiver-and-continuous-depth-check).
+Those blocks use different values of `D`. Set `N` and `D` as below
+for their default locations. Keep inputs and output outside the repo.
+
+```sh
+N="$HOME/whales2human-inputs/T300"
+D="$HOME/whales2human-inputs/T300-arrival"
+G="$HOME/whales2human-inputs/T300-gulf"
+mkdir -p "$G"
+curl -fsSL --retry 3 'https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7720/A_description_of_LATTE_outputs_with_appendices_V2.pdf?isAllowed=y&sequence=3' -o "$G/latte.pdf"
+curl -fsSL --retry 3 'https://espis.boem.gov/final%20reports/3041.pdf' -o "$G/swss.pdf"
+python3 -m venv "$G/env"
+P="$G/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3 pypdf==7.4.2 pillow==13.0.0 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0 pyreadr==0.5.9
+"$P" -m experiments.buzz_turn "$G" "$D" "$N/Manuscript_mtab_etab.Rd" "$N/Supplementary_data.Rdata" --cases > "$G/turns.txt"
+grep -E '^(primary |separated |difference,|slowing |all cases)' "$G/turns.txt"
+"$P" -m experiments.buzz_turn_check "$G" "$G/turns.txt"
+"$P" -I experiments/buzz_level_check.py "$N" "$G/turns.txt" --turns
+```
+
+Expect 237 Gulf decisions, 49 matches and four marked vs one control
+turn. April and May retain 55 and 14 decisions. Norway gives 41/621
+and 112/1,726 net reversals. The final command uses an
+independent reader and solver for Norway. Ignore the same
+R time-class warnings as above. No manual case selection.
+
+- `gulf` and `calf` give source panels or flag, recipient, minute
+  (local since midnight or calf file), turn flag, depth, two prior
+  one-minute changes, prior 15 s change, net travel along the old
+  direction, distance back from the extreme, final 15 s movement
+  against the old direction (metres) and seconds to the first extreme.
+  Positive raw depth change means deeper. Use the last sample at or
+  before each boundary, including the half-sample offset at 12.5 Hz.
+- `match` gives panel, marked and control minutes, their outcomes
+  and matching cost. The two CSV sections use the earlier Norwegian
+  row locators with `y=1` now meaning at least 10 m net the other way.
+- Check Fig. 5.7.6 in SWSS against Fig. 1 on LATTE PDF page 379.
+  The mapping, triangle interpretation and April and May assignments
+  are research assumptions. The code checks hashes, counts and
+  calibration. These cannot confirm who heard a buzz.
+
+### Virginia deployment check
+
+[Virginia pair](../theories/failed/buzz-level.md#a-virginia-pair-with-audio-on-both-tags)
+· [S300E](../SOURCES.md#s300e-virginia-pair). Use the preceding
+environment. Compare May 7 starts and estimated release times in
+Tables 5–6 with fleet Table 5. The CATS interval encloses both
+proposed DTAG intervals. The two readers below check the native
+image widths, including axes and margins.
+
+```sh
+curl -fsSL --retry 3 'https://navymarinespeciesmonitoring.us/application/files/7517/8040/9897/Engelhaupt_et_al._2026_-_OCS_VACAPES_2025_-_Final.pdf' -o "$G/virginia.pdf"
+"$P" - "$G/virginia.pdf" <<'PYTHON'
+import hashlib, sys, pymupdf, pypdf
+from pathlib import Path
+p = Path(sys.argv[1])
+assert hashlib.sha256(p.read_bytes()).hexdigest() == 'c12227f870d471f8c4b451d2d6700fb8a5dcec73f0ea5f8a3fc3f8fea47613b8'
+r = pypdf.PdfReader(p)
+with pymupdf.open(p) as doc:
+    for i, minutes in [(29, 24*60+8*60+54-19*60-15), (30, 48*60+7*60+43-16*60-58)]:
+        image, = doc[i].get_images()
+        assert image[2] == r.pages[i].images[0].image.width
+        print(minutes, image[2], round(60*minutes/image[2], 2))
+PYTHON
+```
+
+Expect 819, 1446, 33.98 and 2325, 1473, 94.70 for minutes, pixels
+and seconds per column. Do not infer original sampling rates from
+image resolution.
+
+### One-second Gulf clock check
+
+[Result](../theories/failed/buzz-level.md#a-one-second-record-failed-the-gulf-clock-check)
+· [Plan](https://github.com/lazarevtill/whales2human/commit/f5b51a80516753fba993a7dc480a3a4ec2e68760)
+· [Later correction test](https://github.com/lazarevtill/whales2human/commit/904c3a3827e575f34569396bea439aa61edcc9d0).
+Use the environment and two PDFs from [Reversals during vertical travel](#reversals-during-vertical-travel).
+
+```sh
+curl -fsSL --retry 3 'https://raw.githubusercontent.com/TiagoAMarques/DeepDiverCueRates/9b41514eee37fac4e6d271cb870746800523cd35/data_article_cue_rate_depth_profile_sw02_254c.rda' -o "$G/254c.rda"
+"$P" -m experiments.buzz_second "$G" "$G/254c.rda"
+```
+
+A sample index adjustment of −32 s means an origin 32 s later.
+Expect three false acceptance flags and late median errors of
+18.90, 15.94 and 5.24 m in the second readers' output (pypdf and
+rdata, after PyMuPDF and pyreadr).
+
+### Buzzes beyond prior slowing
+
+[Report](../theories/failed/buzz-level.md#does-the-buzz-add-anything-beyond-prior-slowing)
+· [Plan and independent checks](buzz-slowing-plan.md)
+· [Source search](../SOURCES.md#s300a-buzz-arrival-audit).
+Keep `G`, `D` and the Python 3.13 environment `P` from
+[the reversal replay](#reversals-during-vertical-travel). No Norwegian
+minute files needed for this step. Only the two CSV members of the ZIP
+are opened. Keep all downloads and output outside the checkout.
+
+```sh
+U="$HOME/whales2human-inputs/T300-slowing"
+mkdir -p "$U"
+curl -fsSL --retry 3 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$U/masking.csv"
+curl -fsSL --retry 3 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$U/sheets.zip"
+"$P" -m experiments.buzz_slowing "$U" "$G" "$D" > "$U/slowing.txt"
+grep -E '^sw17_|^pairs,|^metres to tie|^shifts,|^depth perturbation' "$U/slowing.txt"
+```
+
+Expect 694 same-tag containments, longest depth run 80 s. The
+Gulf blocks use nominal time, −30 s, +30 s, then the two depth
+perturbations. April and May follow. The nominal dates have 18, 0
+and 3 pairs. Each `pair` gives recipient, marked and control minutes,
+two pre-window and two final fractions, then the two turn flags.
+An `edge` is an allowable disagreement, with the side that turned
+and the one preferred by slowing. The four upper bounds keep all
+rules, drop fraction limits, drop separation, then drop both.
+They use outcomes only to count possible comparisons.
+Verify the nonfocal asterisks against Isojunno et al. Table 3.
+No manual case choices. The archive search is time dependent.
+
+### Moving the minute boundary
+
+[Report and 30 passes](../theories/failed/buzz-origins.md)
+· [Plan and checks](buzz-origins-plan.md)
+· [Source screen](../SOURCES.md#s300p-paired-recording-search).
+Use the same `G`, `D`, Python 3.13 and pinned environment `P` as
+[the reversal replay](#reversals-during-vertical-travel).
+Run from the root. Only the two Gulf PDFs and the Dominica inputs
+are needed to score. Keep data and logs outside the checkout.
+
+```sh
+V="$HOME/whales2human-inputs/T300-origins"
+mkdir -p "$V"
+"$P" -m experiments.buzz_origins "$G" "$D" --pairs > "$V/turns.log"
+grep -E '^(origins|opposed|gain vs shift|both dates|May omit)' "$V/turns.log"
+grep '^locator ' "$V/turns.log" | awk '{print $3,$5,$6,$7}' | sort | uniq -c
+"$P" -m experiments.buzz_search "$V" --titles > "$V/search.log"
+```
+
+Use `--pass-number 22` to replay just origins 21 and 51. Without
+that switch expect 30 passes and 1,260 scores including undefined
+ones. Gulf gains at 27 origins and May at 26. After omitting the
+two known examples and rematching, May gains at 11. The locator
+summary gives 13 and 7 views of the 2727.52 s maximum assigned to
+two different marks, 4 at 2731.2 s and 35 comparison turns at 16251.76 s.
+
+- `score` gives origin in seconds, date, shift in minutes, total
+  decision ticks across recipients including edges, travel passes,
+  retained after the pre-cue check and any omission, one and two
+  marked companions, pairs, informative pairs, maximum possible
+  informative pairs, slowing and combined losses and sign of saving.
+  Unmarked count is retained minus both marked counts. The first two
+  counts precede any omission. Suffixes name the omitted panel or
+  known May examples. A negative shift advances the marks.
+- `pair` gives origin, date, shift, recipient, marked and comparison
+  minutes, their turn flags and final pace fractions. Multiply each
+  minute by 60 and add the origin for local Gulf or calf-file seconds.
+  `locator` gives origin, those two minutes, turning minute, time of
+  extreme and adult proxy time(s) in calf-file seconds after rematching.
+- The separate metadata search caches responses. Use an empty external
+  folder to refresh. Each query gives hits and new DOIs followed by
+  first-seen titles. Inspect the descriptions and original inventories
+  for both tags, timing and coverage as in the source screen. That
+  judgement is manual. The live catalog and PR list can change.
+
+### Slowing as the forecast time
+
+[T-300 results](../theories/failed/buzz-braking.md)
+· [Decisions](buzz-braking-plan.md)
+· [Source checks](../SOURCES.md#s300b-slowing-and-buzz-timing).
+From the root reuse the two PDFs in `G`, the files in `D` and
+Python 3.13 environment `P` from [the reversal replay](#reversals-during-vertical-travel).
+No manual event selection or new data download. Keep logs outside the repo.
+
+```sh
+"$P" -m experiments.buzz_braking "$G" "$D" > "$G/braking.log"
+grep -E '^(setting|score [^ ]+ 0 |shift comparison|equal date|rank |May rank|stable |clock (literal|short|long))' "$G/braking.log"
+awk '/^setting 300/{exit} /^alarm / && ($5!="-" || $6==1)' "$G/braking.log"
+```
+
+Expect 101 retained alarms, 97 scored and 22 marked in the first
+setting. Mean gain .008837, then .005151 and .001211. The May
+rank counts are 6/3/0 and 6/1/2 (wins/ties/losses).
+
+- `setting` gives spacing in seconds and whether the earlier
+  minute is required. `screen` counts stages before sound labels.
+  `alarm` gives record, recipient, seconds (Gulf from local midnight
+  or calf file), source panel(s) or adult mark, turn, base risk,
+  depth, last minute change in metres, final fraction, median
+  pitch in radians and seconds to first extreme from the last
+  sampled tick. Missing Gulf pitch is expected. Two sources exclude
+  a test alarm from scoring. Donor selection is blind to marks.
+- `score` gives cue shift in seconds and exclusions. For all, marked
+  and blank groups the four numbers are count, turns, base loss
+  and updated loss. Negative shifts move marks earlier. Circular
+  shifts wrap from the end to the start of the observed chart.
+  `stable` counts identical single-source labels and turns through
+  all integer shifts within the given radius without wraparound.
+  `margin` lists proxy time and distances from the cue edges.
+- `tied risk` gives record, recipient, marked then blank times,
+  outcome on the marked side and common base risk. `rank` reports
+  both winning counts and a bound on disjoint pairs. `extreme`
+  shows previous and subsequent peak times, their heights relative
+  to the alarm in the original travel direction, difference and
+  last 3 s travel. The [report](../theories/failed/buzz-braking.md)
+  explains the alternative scores and the timing caveats.
+
+### Thirty tests of reversals
+
+[T-300 results](../theories/failed/buzz-grid.md)
+· [Plan and independent calculation](buzz-grid-plan.md)
+· [Catalog and PR checks](../SOURCES.md#s300g-search-for-paired-recordings).
+Use the same Python, Gulf and Dominica inputs as in
+[the reversal replay](#reversals-during-vertical-travel).
+No new inputs for scoring. From the repository root run
+
+```sh
+"$P" -m experiments.buzz_grid "$G" "$D" --cases > "$G/grid.log"
+grep '^pass ' "$G/grid.log"
+awk '$1=="case" && $2==29 && $9 && ($7 || $8)' "$G/grid.log"
+"$P" - "$G/grid.log" <<'PY'
+import collections, json, sys
+lines = open(sys.argv[1]).readlines()
+rows = [json.loads(x[5:]) for x in lines if x.startswith("pass ")]
+cases = [x.split() for x in lines if x.startswith("case ")]
+used = [x for x in cases if x[8]=="1"]
+print(len(cases), len(used), len({tuple(x[3:5]) for x in used}),
+      len({tuple(x[3:5]) for x in used if x[6]=="1"}))
+print(collections.Counter(x["result"] for x in rows))
+print(sum(x["drop"][-1] < 0 for x in rows))
+print(collections.Counter((s["all"] > s["gain"], s["all"] == s["gain"])
+                          for x in rows for s in x["dates"] if s["day"]=="May"))
+PY
+```
+
+Expect 3694, 3323, 372, 26. One failure, 29 inconclusive,
+30 losses omitting May, 25 universal wins and five ties in May.
+The case columns after the prefix are pass, date, recipient, alarm
+second (Gulf chart or calf file), direction (+1 down), turn, number
+of marked companions, scored flag, motion and updated probabilities,
+future count on common coverage or a dash, and seconds to the extreme.
+A missing donor gives NaN and the row is excluded. The screen gives
+counts before and after the guards. Each pass prints date errors,
+savings, gains on date omission in date order, influence checks,
+rank triples (pairs, original wins, updated wins), timing tails
+(at least as good, total shifts), and future triples (common count,
+real saving, future saving). The all field gives universal saving.
+
+Optional live inventory, independent of scoring. Use a fresh cache
+directory outside Git to refresh. Inspect titles and promising file
+lists manually. Search counts and records can change.
+
+```sh
+"$P" -m experiments.buzz_inventory "$G/grid-search" --profiles > "$G/search.log"
+grep '^shared date' "$G/search.log"
+```
+
+### Choosing between two moments
+
+[T-300 results](../theories/failed/buzz-choice.md)
+· [Frozen choices](buzz-choice-plan.md)
+· [Tag and archive checks](../SOURCES.md#s300c-which-tags-overlapped).
+Reuse P, G and D from [the reversal replay](#reversals-during-vertical-travel).
+Keep logs and all external data outside the checkout.
+
+```sh
+"$P" -m experiments.buzz_choice "$G" "$D" --cases > "$G/choice.log"
+"$P" -m experiments.buzz_choice_check < "$G/choice.log"
+awk '$1=="case" && ($7 || $14==1 || $15==1 || $16==1)' "$G/choice.log"
+grep '^pass ' "$G/choice.log"
+```
+
+Expect 30 passes on 219 alarms. The common Gulf lines give 149
+alarms, 150 pairs and [32, 52, 2] then [0, 25, 0] (wins with unequal
+marks, unequal pairs, distinct winning turns). Case fields after the
+prefix are date, whale, second, direction (+1 descending), excursion
+entry sample, Turn, Cross, five pressure scores in plan order and
+Earlier, Later and Stable assignments. Dash means excluded. The
+pass JSON lists each date and its pair counts and losses before and
+after the mark in triples. Other restricts to opposite labels.
+Tail gives shifts at least as good, shifts with pairs and shifts
+tried. Null means no estimate. To locate the symbol behind both
+opposite decisions in the report, use the existing chart reader.
+
+```sh
+"$P" - "$G" "$D" <<'PY'
+from pathlib import Path
+import sys
+from experiments.buzz_grid import inputs
+marks, _, _ = inputs(*map(Path, sys.argv[1:]))
+for k, x in marks["Gulf"][0].items():
+    print(k, x[(x >= 42789) & (x < 42849)])
+PY
+```
+
+### Disjoint five-minute windows
+
+[T-300 results](../theories/failed/buzz-blocks.md)
+· [Plan and independent check](buzz-blocks-plan.md)
+· [Recording audit](../SOURCES.md#s300d-atlantic-archives-and-azores-tags).
+From the root reuse P, G and D from [the reversal replay](#reversals-during-vertical-travel).
+No new downloads for scoring. Save all logs outside the checkout.
+
+```sh
+"$P" -m experiments.buzz_blocks "$G" "$D" --cases > "$G/blocks.log"
+"$P" -m experiments.buzz_blocks_check < "$G/blocks.log" > "$G/blocks.csv"
+cmp "$G/blocks.csv" experiments/buzz-blocks.csv
+grep '^aggregate' "$G/blocks.log"
+awk '$1=="case" && ($6 || $9)' "$G/blocks.log" > "$G/turns-and-marks.txt"
+"$P" - "$G/blocks.csv" <<'PY'
+import csv, sys
+from collections import Counter
+with open(sys.argv[1]) as f:
+    a = list(csv.DictReader(f))
+print(len(a), Counter(x["verdict"] for x in a))
+for k in ("saving", "strict", "omit_2728"):
+    print(k, sum(float(x[k]) > 0 for x in a), sum(float(x[k]) >= .01 for x in a))
+PY
+```
+
+Expect 300 inconclusive rows. Positive and ≥.01 counts are 148 and
+15, 63 and 9, 121 and 30 in that order. The recount gives Gulf,
+April and May extremes 21, 2, 6 and support on 17,017 of 1,000,000
+independently combined clock settings. The latter check uses no
+fitted probabilities.
+
+- Screen counts include all native ticks for Gulf and whole seconds
+  for the calves before selecting the common 3 s grid. The case
+  columns after the prefix are pass, date, recipient, decision
+  second, turn, stricter turn, extreme second, marked companions,
+  baseline and updated probabilities and future mark count. A dash
+  indicates abstention or no common future coverage.
+- Pass JSON gives date counts, donors and training turns, both
+  Brier scores and savings, rotations at least as good / valid /
+  attempted, common future count and real and future savings,
+  omissions and verdict. The aggregate lines give pooled saving
+  within each date and its lowest and highest cut savings. The
+  final three numbers weight those summaries equally across dates.
+- The [ledger](buzz-blocks.csv) gives pass, offset, model and
+  counts across dates. The next columns are equal-date Brier
+  errors and saving, three date savings, strict outcome saving,
+  saving after omitting one May neighborhood, universal saving
+  and the date omission range. The final fields give support
+  and verdict. Use unrounded JSON to audit decisions.
+
+### Checking every clock
+
+[T-300 bound](../theories/failed/buzz-blocks.md#why-no-clock-choice-can-pass)
+· [Plan and independent calculation](buzz-bound-plan.md)
+· [Source audit](../SOURCES.md#s300v-what-can-be-verified).
+Run after [Disjoint five-minute windows](#disjoint-five-minute-windows)
+with the same P, D and G. Use the complete case log. No additional
+download or fitted probability is required.
+
+```sh
+"$P" -m experiments.buzz_bound "$D" < "$G/blocks.log"
+```
+
+Expect 639 April opportunities, ten turning windows and 11 marked
+windows with no intersection. Across 100 offsets, 227–261 of 279
+rotations leave every window blank. At 10 Hz, expect 19,171 eligible
+ticks and 291 overlapping turning windows in two runs. Each of the
+3,000 offsets gives 3–9 decisions. The nearest cluster misses a cue
+window by about 851 s. The count alone guarantees at least 225 empty
+shifts. The verifier checks the original 300 April case sets and
+compares that bound to the recorded control counts.
+
+### Retreats inside a minute
+
+[T-300 report](../theories/failed/buzz-mean.md)
+· [Plan and decisions](buzz-mean-plan.md)
+· [S300M](../SOURCES.md#s300m-deep-dive-and-minute-means).
+From the root, use the same Python 3.13 environment P, directories
+N, D and G as in [Reversals during vertical travel](#reversals-during-vertical-travel),
+U from [Buzzes beyond prior slowing](#buzzes-beyond-prior-slowing)
+and the full blocks.log from [Disjoint five-minute windows](#disjoint-five-minute-windows).
+Keep the PDF and logs outside the repo.
+
+```sh
+"$P" -m experiments.buzz_mean "$N/Manuscript_mtab_etab.Rd" "$G" "$D" "$G/blocks.log" --cases > "$G/mean.log"
+grep -E '^(mean,|witness|matched|abstain|all cases|first cases|movable)' "$G/mean.log"
+"$P" -m experiments.buzz_mean_check "$N/Manuscript_mtab_etab.Rd" "$U" "$G/mean.log"
+curl -fsSL --retry 3 'https://findresearcher.sdu.dk/ws/files/124271291/Sperm_whale_predator_prey_interactions_involve_chasing_and_buzzing_but_no_acoustic_stunning.pdf' -o "$G/fais.pdf"
+"$P" -m experiments.buzz_profile "$G/fais.pdf" "$N/Manuscript_mtab_etab.Rd"
+```
+
+Expect 27 detections among 173 continuous turning windows, two
+Norwegian positives on 186b and 245 abstentions on that date.
+The independent join recovers 621 decisions and checks 376 forecasts.
+The 12 unequal pairs have conditional errors .2550 and .3623.
+The chart fails identification, with 199c at 6749 s giving mean
+absolute errors of 27.901 and 311.330 m. Inspect Figure 1B, article
+page 3. The reader fixes the ticks and masks for this PDF only.
+
+The lines starting with `matched` give B, decisions, marked,
+positives, marked positives, all pairs, unequal pairs, distinct
+positive minutes, maximum pairs without reused endpoints and the
+mean outcome on the marked side followed by the two Brier errors.
+Each `edge` lists B, marked and zero-start rows, marked outcome and
+both probabilities. The CSV after CASES includes every fitted test
+decision. The separate witness lines include positive cases even if
+no fit was possible. Row numbers count from one in S148M.
+
+### Short depth bins and Azores clocks
+
+[T-300 results](../theories/failed/buzz-mean.md#twelve-retreats-and-two-repeated-events)
+· [Plan](buzz-azores-plan.md) · [Sources](../SOURCES.md#s300z-azores-overlap-and-short-depth-bins).
+Use Python 3.13 and the pinned environment P from
+[Reversals during vertical travel](#reversals-during-vertical-travel).
+Run from the repository root. No Gulf inputs or earlier output needed.
+
+```sh
+Q="$HOME/whales2human-inputs/T300-overlap"
+mkdir -p "$Q"
+S="https://repositorio.uac.pt/server/api/core/bitstreams"
+curl -fsSL --retry 3 "$S/b366b2b2-319f-4bde-b4c5-8b9baf2b7972/content" -o "$Q/oliveira.pdf"
+curl -fsSL --retry 3 "$S/b2df2f81-3d08-4acd-9002-11a39def1ef4/content" -o "$Q/kather.pdf"
+curl -fsSL --retry 3 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$Q/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 3 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$Q/masking.csv"
+curl -fsSL --retry 3 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$Q/sheets.zip"
+"$P" -I experiments/buzz_azores.py "$Q" > "$Q/azores.log"
+"$P" -m experiments.buzz_bins "$Q/Manuscript_mtab_etab.Rd" "$Q/sheets.zip" > "$Q/bins.log"
+"$P" -m experiments.buzz_bins_check "$Q/Manuscript_mtab_etab.Rd" "$Q" "$Q/bins.log" > "$Q/check.log"
+cat "$Q/azores.log"
+grep -E '^added 0|^all cases|^first cases|^movable' "$Q/bins.log"
+head -13 "$Q/check.log"
+```
+
+Expect 358, 870 and 0 nominal minutes, no 300 s depth span,
+621 decisions, 12 documented retreats and 99 rotations at least as
+good. The first script checks pinned figure strokes. The second
+prints each added case, the two coverage checks with and without
+edge trimming, then the held-out forecast and its full CSV.
+The last script rebuilds the joins, reads the half-second file
+with the standard CSV reader using integer milliseconds, solves
+the score equations independently, checks all probabilities and
+individual losses to 1e−8, and recounts the controls and comparisons.
+Follow the [source locators](buzz-azores-plan.md#checking-the-figures)
+to check the time scales by eye.
+
+Use the same Q and bins.log to check which emission starts count.
+The [time-window test](../theories/failed/buzz-mean.md#could-the-time-window-change-the-answer)
+needs the half-open interval on B's clock, so an A start exactly
+120 s earlier is excluded.
+
+```sh
+"$P" -m experiments.buzz_boundary "$Q" > "$Q/boundary.log"
+grep -E '^(shift|minus|zero|plus|2017 presence)' "$Q/boundary.log"
+```
+
+Expect 47, 57 and 75 flags changed from the selected A minute.
+Each date line gives unequal comparisons, distinct retreats and
+conditional squared errors before and after the update.
+
+To check [the depth bounds](../theories/failed/buzz-mean.md#even-choosing-which-updates-to-keep-cannot-beat-b-alone)
+reuse the same Q, minute file and bins.log.
+
+```sh
+"$P" -m experiments.buzz_layer_bound "$Q"
+```
+
+Expect midpoint loss .13158361 and best possible row-by-row loss
+.13018715. The second calculation reads the R file with rdata,
+joins on absolute timestamps, reconstructs probabilities via odds
+and enumerates every distinct threshold. To check the broader
+bound directly, take the smaller of history_loss and cue_loss in
+each CSV row, average within B, then average the six means.
+
+### Depth at click times
+
+[T-300 results](../theories/failed/buzz-mean.md#a-turn-before-the-companion-record)
+· [Decisions](buzz-click-plan.md) · [S300T](../SOURCES.md#s300t-time-and-depth-at-clicks).
+Use Python 3.13, NumPy 2.5.5, pandas 3.1.2 and SciPy 1.18.1
+(P above) and a C++17 compiler. Run from the root. Save clall.txt
+from the [author's link](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+under Q outside Git. The commands below use that same public link
+with direct download selected. No R code is run.
+
+```sh
+Q="$HOME/whales2human-inputs/T300-overlap"
+mkdir -p "$Q"
+repo=https://raw.githubusercontent.com/TiagoAMarques/SpermWhaleCueRates/f35af43d1978877a95bf832dc5c2b2725512b377
+curl -fsSL "$repo/SpermWhaleCueRatesSuppPub1.Rmd" -o "$Q/source.Rmd"
+url=$(sed -n '69p' "$Q/source.Rmd" | tr -d '"\r' | sed 's/dl=0/dl=1/')
+curl -fsSL --retry 2 --max-filesize 420000000 "$url" -o "$Q/clall.txt"
+"$P" -I experiments/buzz_click_table.py "$Q/clall.txt" > "$Q/depth.log"
+grep -v '^tag ' "$Q/depth.log"
+c++ -std=c++17 -O3 experiments/buzz_click_runs.cpp -o "$Q/runs"
+"$Q/runs" "$Q/clall.txt" > "$Q/runs.log"
+"$P" - "$Q/runs.log" <<'PY'
+import re, sys
+from collections import defaultdict
+rows = defaultdict(list)
+for line in open(sys.argv[1]):
+    rows[line.split()[1]].append(list(map(int, re.findall(r'\d+', line[line.index('('):]))))
+for gap, group in rows.items():
+    print(gap, len(group), [sum(v) for v in zip(*group)],
+          [sum(n > 0 for n in v) for v in zip(*group)])
+PY
+```
+
+Run the Python checksum check first. The compiled scan takes several
+minutes. Each pair line gives gap limit, tags, maximal run counts,
+then four pairs of counts for 10 forward, 10 reversed, 20 forward
+and 20 reversed clicks. Within parentheses read matching gaps, then
+also fitting a constant offset. The Python script prints all-offset
+counts for the four target pairs with runs on both sides and clock
+checks separately. The compiled scan includes all qualifying pairs.
+The last two arrays are summed run pairs and combinations with at
+least one match. At 100 ms expect 18 combinations with runs on both
+sides and 209460 vs 206735 compatible run pairs for 20 clicks.
+
+The depth lines give tag, span seconds, decisions with a five-minute
+bracket, sustained travel, final movement eligibility and retreats.
+Ordinary clock lines give forward then reversed matches, greedy
+disjoint count, outer offset corrections in seconds and count
+entirely outside ±60 s. Empty searches report two zeros.
+
+### Third Norwegian tag
+
+[T-300 results](../theories/failed/buzz-level.md#a-third-whale-on-12-september)
+· [Initial plan](https://github.com/lazarevtill/whales2human/commit/484c137cd930fa97afac1201f454402fe9b7bdc5)
+· [Timing check](buzz-third-plan.md#after-the-shared-minute-comparison).
+Reuse the two downloads and Python environment from
+[Buzzes during vertical travel](#buzzes-during-vertical-travel).
+
+```sh
+D="$HOME/whales2human-inputs/T300"
+P="$D/env/bin/python"
+"$P" -m experiments.buzz_third "$D" --cases > "$D/third.txt"
+"$P" -m experiments.buzz_third_check "$D"
+```
+
+Read the six sections in order. The three pairs b/c, b/d, c/d give
+18/582, 14/261 and 16/253 net reversals. The next three use the same
+8/306 outcomes on b and c with the peer flag, d flag and mean flag.
+The pressure-free comparison for d excludes 678 minutes for recipient
+history or depth, 216 for travel and 351 for cue coverage out of 1,551.
+No further loss for follow-up. One-based mtab positions `cue_row` and
+`d_row` locate the two cue bins in these sections. Use `b_row` for the
+decision and compare `cue >= .5` with `y` for each miss. The check reads
+both files with pyreadr, joins forward from cue times, refits by solving
+the score equations and compares row keys, flags, labels, probabilities
+and losses (absolute tolerance 1e-8). No manual selection.
+
+### Norwegian turns between minute readings
+
+[T-300 results](../theories/failed/buzz-ffi.md) ·
+[Plan and decisions](buzz-ffi-plan.md) · [S300F](../SOURCES.md#s300f-norwegian-depth-plots).
+Use Python 3.13 and the two external inputs in
+[Buzzes during vertical travel](#buzzes-during-vertical-travel).
+The third input is the 344-page Appendix B (~126 MiB).
+
+```sh
+D="$HOME/whales2human-inputs/T300"
+P="$D/env/bin/python"
+"$P" -m pip install pymupdf==2.3 pypdf==7.4.2 pillow==13.0.0
+curl -fsSL --retry 3 'https://www.ffi.no/en/documents/FFI%2021_00688%20Appendix%20B%20(1)-copy.pdf' -o "$D/plots.pdf"
+"$P" -m experiments.buzz_ffi "$D/plots.pdf" "$D" --cases > "$D/ffi.txt"
+grep -E '^(check |all |score cases|pairs, discordant|activity all)' "$D/ffi.txt"
+"$P" -m experiments.buzz_ffi_check "$D/plots.pdf" "$D" > "$D/check.txt"
+grep -E '^(differences|independent|scores)' "$D/check.txt"
+```
+
+The first pass checks UTC against 151–480 first depths per 2019
+panel. Median absolute errors are below .6 m and 90th percentiles
+below 2.5 m. Swapping wearers gives median errors above 11 m where
+covered. For 2017 use the printed hours before first exposure and
+the original S101T cutoffs. Both halves of every curve pass the
+[clock checks](buzz-ffi-plan.md#after-scoring-the-four-dates).
+Use the first vertex for coincident horizontal coordinates, black
+before magenta. Never bridge a gap by interpolation.
+
+Expect 499/31 and 137/14 decisions/turns, then 816/33 and 237/13
+with the coarser black trace. In case lines the page, cue row,
+flag and minute net change precede the trial fields from
+[buzz_turn.py](buzz_turn.py). Here trial time is one-based recipient
+row, one row per minute. Pair lines list recipient and marked then
+control rows, two earlier and two recent pace fractions and outcomes.
+CSV sections give forecasts and losses. Compare `cue >= .5` to `y`
+to recover errors. Activity lines give prior four-bin, expected
+rotated and hourly-mean losses. Check lines give sample size,
+pre-cue requirement, own-only fit and losses for B, history, update,
+best possible binary update and (where applicable) prior activity.
+
+The verifier reads raw PDF operators with pypdf using separately
+transcribed tick scales. It rechecks vertices, membership, turns,
+flag histories and fitted probabilities. See the report for
+rounding differences. The exposure and date assignments are shared.
+
+For the [within-dive control](../theories/failed/buzz-ffi.md#does-timing-matter-within-a-dive)
+run the following after the same downloads.
+[Plan](https://github.com/lazarevtill/whales2human/commit/5a44bfa5b6bdd377f87ded16c516f1d08e8c6ecd).
+
+```sh
+"$P" -m experiments.buzz_within "$D/plots.pdf" "$D" > "$D/within.txt"
+grep -E '^original|^movable|^omit' "$D/within.txt"
+```
+
+Expect 86, 261 and 665 ties or better among 1,999 rotations on the
+first 499 rows. Each block checks mean rotated loss by enumerating
+all cyclic shifts per group and by weighting the two possible losses
+by flag proportions. Omission lines give mean rotated minus actual
+loss on retained dates without refitting.
+
+The same commands run the [five-minute comparison](../theories/failed/buzz-ffi.md#does-the-most-recent-minute-matter)
+([plan](https://github.com/lazarevtill/whales2human/commit/ec9128566516f42f882edeac0a021f8a1579bc4e)).
+
+```sh
+grep -E '^varying|^lags |^lag choices|^omit fraction' "$D/within.txt"
+grep '^lags check' "$D/check.txt"
+```
+
+Read the cue first, then one to four minutes earlier, then the
+five-minute fraction. The checker slices the original rows, updates
+odds and averages first by recipient, then by date. Expect .31552
+for the cue and .31160 three minutes earlier on 499 decisions.
+There are 188 varying histories with 16 turns and 269 of 625
+date combinations score as well as the cue or better. Omission
+lines compare fraction and cue in printed date order without refitting.
+
+### Pulse checks before plotted turns
+
+[T-300 results](../theories/failed/buzz-ffi.md#did-the-train-reach-the-other-tag)
+· [Initial plan](https://github.com/lazarevtill/whales2human/commit/70141a63a366e4b65b72413edca3fa31f7909536)
+· [Clock challenges](buzz-ffi-arrival-plan.md#clock-failures).
+Reuse the Python environment, plots and two R files from
+[Norwegian turns](#norwegian-turns-between-minute-readings)
+and clall.txt from [Depth at click times](#depth-at-click-times).
+
+```sh
+D="$HOME/whales2human-inputs/T300"
+Q="$HOME/whales2human-inputs/T300-overlap"
+P="$D/env/bin/python"
+curl -fsSL --retry 3 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/sheets.zip"
+"$P" -m experiments.buzz_ffi_arrival "$D/plots.pdf" "$D" "$Q/clall.txt" > "$D/hits.txt"
+grep -A11 '^fit 2 ' "$D/hits.txt"
+"$P" -m experiments.buzz_ffi_overlap "$D" "$Q/clall.txt" "$D/plots.pdf"
+```
+
+The first script checks SHA-256, clocks and all cue bins. Fits 0–3
+mean attachment, fitted, alternative recording origins passing the
+checks, then alternatives including the failed 241b. Rows group
+by flag and turn. Counts are bins with any rapid segment on A, then
+with matches at 5 and 60 s offset limits forward and in reverse.
+Suffix p widens bin edges by 5 s. Expect 0/7 and 1/1 forward hits
+at 5 s before marked turns on passing alternative clocks.
+
+The independent recount starts at the marked turn locators in the
+previous CSV sections. It reads times with pyreadr and raw text,
+intersects offset intervals, and prints counts of overlapping windows
+in order 5 s forward, reversed, 60 s forward, reversed. For row
+19661 expect 26, 30, 5404 and 4874. Local shifts use the nearest
+plotted depth and show raw and centered errors. Annotation rows
+refer to the original buzz table excluding its header. The recount
+shares the selected movement rows and the stated origin choices.
+
+The same recount prints [candidate availability](../theories/failed/buzz-ffi.md#four-of-seven-misses-had-no-nearby-rapid-candidate)
+([plan](https://github.com/lazarevtill/whales2human/commit/17ca24929f4c92f70f1bba85d265ee695f7a80d1)).
+Candidate columns are recipient row, width, any detection and
+any rapid start near an A rapid start. Expect 6/7 and 3/7 at 5 s.
+The same-whale calendar check requires two previous valid rows on
+248a and one on b. The first join without that rule gave 560 rows
+and stopped. Restoring it gives 558. Both depth checks pass
+(286 and 343 comparisons within 1 s, median errors under 1.4 m).
+Feeding control counts a, b, both, b only and b only widening a.
+Expect 16, 229, 16, 213, 212. For the separate overlap control,
+trim 60 s at each end of the common span, keep full minutes from
+the left boundary and assign windows by first pulse. Expect 15, 14,
+11 on a and 237, 14, 12 on b (eligible, forward, reversed).
+
+### Travel time on the July overlap
+
+[T-300 results](../theories/failed/buzz-ffi.md#could-these-pulses-travel-between-the-whales-in-time)
+· [Initial plan](https://github.com/lazarevtill/whales2human/commit/6e2e431042282263eacb955b436369925f811513)
+· [Wider search](buzz-range-plan.md#the-5-s-screen-was-too-narrow).
+After the [pulse check](#pulse-checks-before-plotted-turns), keep
+the same environment, D and Q and add the [position table](../SOURCES.md#s300a-buzz-arrival-audit).
+
+```sh
+curl -fsSL --retry 3 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$D/masking.csv"
+"$P" -m experiments.buzz_range "$D/masking.csv" "$D/plots.pdf" "$Q/clall.txt" > "$D/travel.txt"
+grep -E '^(distance|horizontal|direct subtraction|least clock|recount|longest compatible)' "$D/travel.txt"
+```
+
+Expect 5,404 overlapping forward windows. Independent recount lines
+give endpoint allowance (km), lower clock correction (s) and number
+compatible. Expect 0, 20, 23. For the main enumeration each block
+indicates full minute vs annotated interval and reversal of B's
+gaps. Clock label −2 means the full ±2 s span. Last column gives
+the subset inside B's own buzz. Only aggregate distances leave
+the calculation. See the plan for assumptions and shared inputs.
+
+For [motion between fixes](../theories/failed/buzz-ffi.md#motion-between-position-estimates)
+append the S148M table. See the [initial bound](https://github.com/lazarevtill/whales2human/commit/9f85dfe34ea91fa87407a88961e93627aa359ff0)
+and [bin check](https://github.com/lazarevtill/whales2human/commit/c548c06b170e62bda95c812273c06d07993bd0a9).
+
+```sh
+"$P" -m experiments.buzz_range "$D/masking.csv" "$D/plots.pdf" "$Q/clall.txt" "$D/Manuscript_mtab_etab.Rd" > "$D/motion.txt"
+grep -E '^(motion|survivor)' "$D/motion.txt"
+```
+
+Read position rule, reversed gaps, fixes on each tag, windows, fits
+and minimum speed allowance in m/s. Expect 0, 1, 0, 0 fits forward
+and none reversed. The survivor line gives first and last times on
+A and B and the common delay interval across all 20 pulses. Compare
+the spans with S101B rows 2629 and 2485. The script checks direct
+subtraction against summed gaps, Cartesian against spherical distances
+and first-pulse counts against direct interval intersections.
+
