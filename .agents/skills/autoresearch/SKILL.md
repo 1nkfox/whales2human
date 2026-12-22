@@ -14,8 +14,6 @@ Run the [research loop](references/commands/classic.md) from the repository root
 
 Read [AGENTS.md](../../../AGENTS.md), the [log](../../../LOG.md), [source ledger](../../../SOURCES.md), [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) and relevant [failures](../../../theories/failed/). Check for a draft on your own branch before starting another. Resume from its last recorded decision if present.
 
-Check proposed views against the [encounter register](../../../tools/encounter-register.md) and open drafts before reserving a test. Treat unlisted views as unresolved until checked.
-
 Prioritize situations where two plausible explanations predict different outcomes. Look first for a recipient whose prior behavior you can observe. Choose the most informative test the available evidence permits.
 
 - **[Dive intentions](../../../theories/current/dive-intention.md)**. Can a call predict another whale's departure when the listener is still at the surface? Compare with the listener's movement before the call. The [caller benchmark](../../../discoveries/dive.md) alone cannot answer this.
@@ -23,6 +21,10 @@ Prioritize situations where two plausible explanations predict different outcome
 - **[Call endings](../../../theories/current/endings.md)**. If identities are uncertain, independent boundaries can still test what a listener could predict before the final click. Check whether the annotation method creates the effect.
 
 A stronger new question or a counterexample is welcome. When a track lacks the necessary recordings, look for a usable independent source or switch to another discriminating test. Do not have the contributor pick a track or referee a result.
+
+## Before using a recording
+
+Use [whale-data-audit](../whale-data-audit/SKILL.md) to check reused encounters and prior outcomes. For claims about two voices or an identifiable listener, apply [whale-acoustic-validation](../whale-acoustic-validation/SKILL.md) before scoring. Include unresolved cases and any narrower timing claim in the report.
 
 ## Run and submit
 

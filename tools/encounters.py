@@ -60,7 +60,27 @@ def check(views, train, test, owner, confirm):
                 raise ValueError(f"Previously viewed group {group}")
 
 
+def check_sensor_keys():
+    manifest = DEFAULT.parents[1] / "experiments" / "inputs.sha256"
+    files = re.findall(r"^\w+\s+S06/(\S+)", manifest.read_text(), re.MULTILINE)
+    expected = set()
+    for name in files:
+        tag = re.fullmatch(r"sw\d{2}_(\d{3}[a-z])prh\d+\.mat", name)
+        if not tag:
+            raise AssertionError(f"Unrecognized sensor file: {name}")
+        expected.add("S06:" + tag[1])
+    with DEFAULT.open(newline="") as stream:
+        views = index(csv.DictReader(stream, strict=True))
+    actual = {key for key in views if key.startswith("S06:")}
+    if actual != expected:
+        raise AssertionError(f"S06 inventory mismatch: {sorted(actual ^ expected)}")
+    for tag in ("091a", "091b", "133a", "133b"):
+        if views["S06:" + tag][1:3] != ("dm" + tag[:3], "spent"):
+            raise AssertionError(f"Check T-244 group and state for {tag}")
+
+
 def self_test():
+    check_sensor_keys()
     sample = {
         "date": "2000-01-01",
         "encounter": "one",
