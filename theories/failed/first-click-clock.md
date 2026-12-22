@@ -83,6 +83,16 @@ produce local timing structure. The rotation is not a test of hearing.
   (1917 → 1918), the wearer started first. It cannot be the predicted
   second voice under this rule.
 
+These orders use the original S01 marks. In a separate
+[assignment check](inside-opening.md#could-a-different-assignment-reverse-the-order)
+the earliest arrival stays with the first series. Of the four ways
+to group the ten arrivals into two split fives at 1784/1785, two put
+the second start **after click two** of the first series. At 1917/1918
+none of four do. This checks the timing of click two, leaving the
+first-click scores above conditional on the published assignments.
+The [pulse-interval check](../../discoveries/paired-starts.md#voice-check)
+distinguished the first pair and left the second unresolved.
+
 ## What was observable?
 
 Use the first other-role start immediately following a B start in the
@@ -112,7 +122,10 @@ returns and errors of 483.23 and 690.71 ms. The separate Assayag et al.
 103a table gave only five cases, below the ten required for transfer.
 One improved. Four came from a single recording. That test is inconclusive.
 
-Both tables have been studied before. Local labels can be wrong, roles
+Both tables have been studied before. The separate 103a check reuses
+the deployment in [#6](https://github.com/DenisSergeevitch/whales2human/pull/6).
+“Wearer” means the role assigned in the table; I have no independent
+attachment log for these intervals. Local labels can be wrong, roles
 can pool animals and arrival times can include reflections or different
 travel times. Missing marks do not show silence. A different forecast
 needs new, synchronized pairs with independent caller assignments and

@@ -14,7 +14,7 @@ A [five-click forecast](../failed/recipient-pace.md) on the Dominica development
 
 The [two-tag check](../failed/recipient-pace.md#can-we-check-who-made-all-three-calls) found five candidate turns within 22 seconds on 2015-04-01. The two animals were already descending. A new test needs multiple encounters and motion history for both animals.
 
-Moving the decision to the [first click](../failed/first-click-clock.md) allowed a forecast before the second start. Repeating the wearer's last interval between calls beat adjusting it for the other voice's change on six of seven dates. Only one of the two published Dominica joint switches had the wearer second.
+Moving the decision to the [first click](../failed/first-click-clock.md) allowed a forecast before the second marked start. Repeating the wearer's last interval between calls beat adjusting it for the other voice's change on six of seven dates. Only one of the two Dominica joint switches placed the wearer second under the published assignments.
 
 A [related forecast on development dates](../failed/quarter-step.md) moved the next opening toward another voice after its second click. That raised error by 5.90 ms. It leaves the earlier joint switch question open.
 
