@@ -2,7 +2,7 @@
 
 Post hoc measurement check on the same [S04](../SOURCES.md#s04-may-recordings) links. [Original opening test](cross-phase-plan.md) · [fourth-click test](cross-phase-tail.md) · [level audit](cross-phase-level.md). @ZabelinK with OpenAI Codex. The original prediction failed. This extension cannot rescue it.
 
-**Timing alone recovers all 22 reference links**, even with additional fourth marks and no supplied clock offset. The best-looking acoustic comparison recovered all 22 in closed groups, 20 in both directions with other fourth marks and only one in both directions against every eligible click. It is unsafe to call the later sound background. These tests give no evidence of improved event linkage over timing, listener identity or reception.
+**Timing alone recovers all 22 reference links**, even against all eligible clicks in the same excerpt with no supplied clock offset. The best-looking acoustic comparison recovered all 22 in closed groups, 20 in both directions with other fourth marks and only one in both directions against every eligible click. It is unsafe to call the later sound background. These tests give no evidence of improved event linkage over timing, listener identity or reception.
 
 ## What was already known
 
@@ -97,6 +97,8 @@ Phase invariance applies to multiplying each **already cut** frequency coefficie
 ## Further timing control
 
 After observing the fourth-mark timing result, use the same unknown-offset ordered timing match against every eligible annotated click within the excerpt. Keep the 22 fourth marks as queries in each direction. This changes only the distractors, giving the timing benchmark the identical task where phase recovered just one reference link in both directions. Use dynamic programming alone for these larger sets. Report bounds over ties.
+
+The time-only match again recovered **22/22 in each direction**. Across all optimal ordered matches it gave the same links, offsets and absolute errors. Both methods have a timing-selected query group and a guaranteed partner among the candidates. The comparison cannot estimate how well either method rejects absent partners.
 
 ## Replay
 

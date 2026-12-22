@@ -407,7 +407,7 @@ def phase_checks(clips):
     return wins
 
 
-def timing(loc,truth,options,marks):
+def timing(loc,truth,options,marks,scope):
     """Minimum absolute timing error with an unknown common shift, ordered matches."""
     def tick(v):
         return int(marks[v[0]][v[1]])
@@ -436,15 +436,16 @@ def timing(loc,truth,options,marks):
     result=[solve(d) for d in shifts]
     cost,low,high=merge(result)
     opt=[d for d,t in zip(shifts,result) if t[0]==cost]
-    # Verify the optimum independently by a full search over ordered assignments.
-    costs=[]
-    for selection in combinations(y,len(loc)):
-        delta=sorted(tick(b)-tick(loc[i]) for i,b in zip(x,selection))
-        shift=delta[len(delta)//2]
-        hits=sum(b==truth[i] for i,b in zip(x,selection))
-        costs.append((sum(abs(t-shift) for t in delta),hits,hits))
-    assert merge(costs)==(cost,low,high)
-    print('clock-only cost ticks, low/high hits and optimal offset range ticks',
+    # On the smaller fourth-mark sets, verify by full enumeration.
+    if scope=='fourth':
+        costs=[]
+        for selection in combinations(y,len(loc)):
+            delta=sorted(tick(b)-tick(loc[i]) for i,b in zip(x,selection))
+            shift=delta[len(delta)//2]
+            hits=sum(b==truth[i] for i,b in zip(x,selection))
+            costs.append((sum(abs(t-shift) for t in delta),hits,hits))
+        assert merge(costs)==(cost,low,high)
+    print('clock-only',scope,'cost ticks, low/high hits and optimal offset range ticks',
           cost,low,high,min(opt),max(opt))
 
 
@@ -519,8 +520,8 @@ def larger(keys,pairs,marks,files):
                 if scope=='given':
                     options=truth
                 target=np.array([options.index(v) for v in truth])
-                if scope=='fourth' and not clear:
-                    timing(loc,truth,options,marks)
+                if scope in ('fourth','all') and not clear:
+                    timing(loc,truth,options,marks,scope)
                 def build(labels):
                     cuts=np.array([catalog[v][1680:] for v in labels],float).reshape(-1,5,240)
                     power=abs(np.fft.rfft(cuts*np.hanning(240),256)[...,BINS]).reshape(len(labels),-1)
