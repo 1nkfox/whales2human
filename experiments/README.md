@@ -24020,3 +24020,30 @@ date-weighted losses and three omission minima. For example, the
 first Pacific-trained Mediterranean compression test gives .084978
 with cue against .080606 without.
 
+## Two clocks at mark four
+
+[T-928 plan](clock-choice-plan.md) · [Report](../theories/failed/clock-choice.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas).
+F and H must be two new private TSV paths outside Git.
+Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/clock_choice.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/clock_choice_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/clock_choice.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/clock_choice_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+Expect 12,664 and 12,601 comparison rows. The six scores are
+initial and with cue, boundary and with cue, shifted and empirical.
+Gain rows compare each stronger control with boundary plus cue,
+giving mean, central 95% date limits, omission range and dates won.
+Miss codes 2, 4 and 5 identify boundary, shift and empirical.
+Use --dates for each test date. The independent checker uses
+integer timing, exact fraction counts and QR in original units.
+It checks every outcome and all six predictions within 1e−10.
+

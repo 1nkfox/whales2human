@@ -785,6 +785,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#913](https://github.com/DenisSergeevitch/whales2human/pull/913) | [T-913](theories/failed/pair-tests.md) | First six positive gaps and dates of calls with at least seven marks from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Compare four forecasts against real endings from separate training dates. No source data included. |
 | 2026-12-21 | @weals-theater · [#915](https://github.com/DenisSergeevitch/whales2human/pull/915) | [T-915](theories/failed/trio-majority.md) | First seven positive intervals and dates of series with at least eight marks from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Reapply the opening threshold to triples from 25 training dates. No source data included. |
 | 2026-12-21 | @weals-theater · [#923](https://github.com/DenisSergeevitch/whales2human/pull/923) | [T-923](theories/failed/trio-shape.md) | Reuse dates, counts where available and the first seven positive gaps from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Compare four early timing cues with polynomial rhythm controls and shifted cues. No source rows included. |
+| 2026-12-21 | @weals-theater · [#928](https://github.com/DenisSergeevitch/whales2human/pull/928) | [T-928](theories/failed/clock-choice.md) | Use dates, counts and first five intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas) for a comparison with the distribution of training endings. No source rows distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4540,6 +4541,12 @@ No raw rows or coordinates are distributed.
 
 [T-923](theories/failed/trio-shape.md) tests four timing forecasts using
 the first seven gaps and dates. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
+
+[T-928](theories/failed/clock-choice.md) tests two competing forecasts using
+the first five gaps and dates. Reuses the source ID in
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 No raw rows or coordinates are distributed.
