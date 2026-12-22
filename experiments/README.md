@@ -6709,6 +6709,17 @@ Expect 182a offset −282 s, 141/141 versus 21/141, and 186b
 classes and returns numeric seconds. The script checks the implied
 origin on every minute against the reported offsets.
 
+## T-253
+
+[Does the reply copy the caller's final slowdown?](../theories/failed/ending-following.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/ending_following.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/ending_following_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **+0.00091** (5/7 dates), p = 0.8262 (shuffle) and 0.9481 (rotation), verdict `INCONCLUSIVE`, and −0.00730 on the later dates. The [report](../theories/failed/ending-following.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## May waveform audit
 
 For [T03](../theories/current/may-boundaries.md) put the 27 May worksheets from [Other recordings](#other-recordings) and the [matching FLAC files](may-audio.sha256) from [S04](../SOURCES.md#s04-may-recordings) together under `$D/S04`. Use the same stems and skip the three duplicate excerpts. The script checks SHA-256. From the root with Python 3.14.8 run
@@ -6721,17 +6732,6 @@ python3 -m venv "$D/pulse-env"
 ```
 
 The [plan](boundary-plan.md) fixes the windows and thresholds. Expect 12 eligible calls, eight abstentions, four annotation hits. At .70 expect zero triples in the four forecast windows, recovery of 2/3 marked triples in the matched set and 5/6 in the broader set. The sets overlap. Read each line as time in ms from the anchor and second-highest absolute normalized waveform match. An asterisk means a mark from another row within 2 ms. Row numbers include the header. Search uses the same two-pass fourth-order Butterworth bandpass on templates and candidates, no hand corrections. A separate computation with explicit sample windows and dot products matched all 19 searches and 19 shifted windows.
-
-## T-253
-
-[Does the reply copy the caller's final slowdown?](../theories/failed/ending-following.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
-
-```sh
-python3 -I experiments/ending_following.py "$D/S01/sperm-whale-dialogues.csv"
-python3 -I experiments/ending_following_check.py "$D/S01/sperm-whale-dialogues.csv"
-```
-
-Expect a corrected equal-date gain of **+0.00091** (5/7 dates), p = 0.8262 (shuffle) and 0.9481 (rotation), verdict `INCONCLUSIVE`, and −0.00730 on the later dates. The [report](../theories/failed/ending-following.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## The other voice's own timing
 
@@ -32587,6 +32587,25 @@ and 58 forecasts respectively at the original grid origin. Audit
 locators are R rows in Norway and zero-based bins per section for
 codas. The half-step rerun uses its own grid.
 
+## Failure map
+
+[Result](../theories/failure-map.md) · [Plan](failure-map-plan.md) ·
+[First codes](failure-map-codes.csv) · [Second codes](failure-map-second.csv) ·
+[Page fields](failure-map-pages.csv) · [Script](failure_map.py) ·
+[Recount](failure_map_check.py). No external material. Standard library only,
+run from the repository root.
+
+```sh
+python3 -I experiments/failure_map.py agree
+python3 -I experiments/failure_map.py draw
+python3 -I experiments/failure_map_check.py
+```
+
+Expect 62/65 matching questions, 53/65 matching reasons, the two published
+tables and `OK: 150 cells, 35 links, all 649 pages reachable from the index`.
+The codes are reading judgments and cannot be recomputed. `pages` and `sheet`
+rebuild what the reader saw. Run them with `theories/failed/` at `c663921778`,
+because a later version adds pages that have no code.
 ## One-second coda warning
 
 [T02 report](../theories/failed/own-start.md) · [Plan](own-start-plan.md)
