@@ -77,3 +77,16 @@ Report failures, counterexamples and the effect of unknown returns.
 A loss retires this update. Insufficient coverage leaves inference open.
 Independently recount the transitions from source. Run
 `python3 -I experiments/onset-order/phrase.py S01.csv S19A.csv --details`.
+
+## After the primary score
+
+The time gain was .008959 but removing March 19 reversed it. On the
+alternate view the reader stopped before any aggregate score because
+row 396 declares 54 clicks and the table only has 40 gap fields. In
+that sensitivity cap the gap list at 40, keep the planned zero collapse
+and also remove all REC excerpts with fewer positive gaps across the
+40 columns than declared (396, 1637, 1802). Never infer silence from
+the missing marks. See [the audit](../../theories/current/audience-identity.md).
+Print actual time bins by flag, median delay conditional on an observed
+break and descriptive per-window scores. Compare to the unstratified
+training distribution as a post-score check on the context baseline.
