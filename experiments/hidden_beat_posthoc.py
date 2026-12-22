@@ -1,0 +1,207 @@
+"""Usage: python3 -I experiments/hidden_beat_posthoc.py DATA_DIR [--companions [--procs N] | --figure]
+
+Descriptions added to T-1315 after its plan was frozen: near codas on the beat by tag, by date and for other windows;
+whether the silence remains without them. DATA_DIR is the one of miscredit.py. --figure draws hidden-beat.svg: where
+hidden codas of the wearer, far codas and near codas lie between two codas of the wearer. --companions implements the
+plan's amendment: how often the readings mislead if other whales fall onto the wearer's beat more often than by chance.
+"""
+
+import argparse
+import copy
+import multiprocessing
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hidden_beat as hb
+import miscredit as mc
+
+COMPANIONS = (0, 0.1, 0.2, 0.3, 0.45)  # share of the wearer's double gaps with a coda of another whale on the beat
+_JOB = {}
+
+
+def accompany(tag, rng, share):
+    """In this share of the wearer's double gaps, the closest coda of another whale, near or far, moves onto the beat."""
+    t = copy.copy(tag)
+    s, b, o, (low, high) = t.start, t.bout, t.others.copy(), hb.BEAT
+    if len(s) < 2 or not len(o):
+        return t
+    beat, long = hb.usual(s, b), np.diff(s)
+    double = np.flatnonzero((b[1:] == b[:-1]) & (long > 2 * low * beat) & (long < 2 * high * beat))
+    for i in double[rng.random(len(double)) < share]:
+        first, last = max(low * beat[i], long[i] - high * beat[i]), min(high * beat[i], long[i] - low * beat[i])
+        at = s[i] + rng.uniform(first, last)
+        k = np.abs(o[:, 0] - at).argmin()
+        o[k] += at - o[k, 0]
+    t.others = o
+    return t
+
+
+def one(job):
+    name, share, kind, kept, joins, number = job
+    rng = np.random.default_rng(
+        (mc.SEED, 5, number, *(round(1000 * x) for x in (share, kept, joins)), *kind.encode(), *name.encode())
+    )
+    tags = [accompany(t, rng, share) for t in mc.world(_JOB[name], rng, joins=joins)[0]]
+    tags = [hb.hold(t, rng, kept, kind == "returns") for t in tags]
+    n, hit = hb.share(tags, True)
+    return *hb.statistics(tags), hit / max(n, 1)
+
+
+def companions(cohorts, procs):
+    made = hb.worlds(cohorts, procs)
+    _JOB.update(cohorts)
+    print(
+        f"== The wearer holds back after near codas, others sit on its beat. Far and near codas on the beat; {'; '.join(mc.READINGS.values())}"
+    )
+    for name in cohorts:
+        for kept in (0.65, 0.5, 0.35):
+            for share in COMPANIONS:
+                jobs = [
+                    (name, share, kind, kept, j, i) for kind in mc.ANSWERS for j in (0.31, 0.39) for i in range(100)
+                ]
+                with multiprocessing.get_context("fork").Pool(procs) as pool:
+                    w = np.array(pool.map(one, jobs, chunksize=10))
+                got = [mc.reading(hb.verdict(made, name, x)) for x in w]
+                rate = "; ".join(f"{got.count(x) / len(got):.2f}" for x in mc.READINGS.values())
+                print(
+                    f"  {name}, makes {kept}, {100 * share:2.0f}% of the double gaps filled: far {100 * w[:, 3].mean():.1f}%, near {100 * w[:, 0].mean():.1f}%; {rate}"
+                )
+
+
+def places(tag):
+    """Every clear coda with a known beat: far or not, time since the wearer's last start and to its next, in usual
+    intervals, and its number among the codas labelled another whale."""
+    s, e, b, o = tag.start, tag.end, tag.bout, tag.others
+    if len(s) < 2 or not len(o):
+        return np.empty((0, 4))
+    i = np.searchsorted(s, o[:, 0], "right") - 1
+    k = np.flatnonzero((i >= 0) & (i < len(s) - 1))
+    i = i[k]
+    beat = hb.usual(s, b)[i]
+    clear = (b[i] == b[i + 1]) & (e[i] < o[k, 0]) & (o[k, 1] < s[i + 1]) & ~np.isnan(beat)
+    i, k, beat = i[clear], k[clear], beat[clear]
+    return np.column_stack((tag.far[k], (o[k, 0] - s[i]) / beat, (s[i + 1] - o[k, 0]) / beat, k))
+
+
+def own_places(tag):
+    """The same for the wearer's own codas, each hidden in turn."""
+    s, b, out = tag.start, tag.bout, []
+    for i in range(1, len(s) - 1):
+        if b[i - 1] == b[i] == b[i + 1]:
+            keep = np.arange(len(s)) != i
+            beat = hb.usual(s[keep], b[keep])[i - 1]
+            if not np.isnan(beat):
+                out.append(((s[i] - s[i - 1]) / beat, (s[i + 1] - s[i]) / beat))
+    return np.array(out).reshape(-1, 2)
+
+
+def on(x, window=hb.BEAT):
+    return (x.min(1) > window[0]) & (x.max(1) < window[1]) if len(x) else np.zeros(0, bool)
+
+
+def without(tag, drop):
+    """The tag with some codas labelled another whale taken out."""
+    t, keep = copy.copy(tag), np.ones(len(tag.others), bool)
+    keep[drop] = False
+    t.others, t.far, t.their_bout = tag.others[keep], tag.far[keep], tag.their_bout[keep]
+    return t
+
+
+def describe(cohorts):
+    for name, tags in cohorts.items():
+        near = [p[p[:, 0] == 0] for p in map(places, tags)]
+        far = np.concatenate([p[p[:, 0] == 1, 1:3] for p in map(places, tags)])
+        own = np.concatenate([own_places(t) for t in tags])
+        every = np.concatenate([p[:, 1:3] for p in near])
+        print(f"== {name}: on the beat, for other windows: hidden codas of the wearer; far codas; near codas")
+        for w in ((0.8, 1.25), hb.BEAT, (2 / 3, 1.5)):
+            shares = "; ".join(
+                f"{on(x, w).sum()} of {len(x)} ({100 * on(x, w).mean():.1f}%)" for x in (own, far, every)
+            )
+            print(f"  {w[0]:.2f} to {w[1]:.2f}: {shares}")
+        print(
+            "  the whole silence around the coda, in usual intervals, quartiles: "
+            + "; ".join(
+                "{:.2f} {:.2f} {:.2f}".format(*np.percentile(x.sum(1), (25, 50, 75))) for x in (own, far, every)
+            )
+        )
+        print(
+            "  by tag, near codas on the beat (tags with 5 or more): "
+            + ", ".join(f"{on(p[:, 1:3]).sum()} of {len(p)}" for p in near if len(p) >= 5)
+        )
+        alone = [without(t, p[on(p[:, 1:3]), 3].astype(int)) for t, p in zip(tags, near, strict=True)]
+        a, b = mc.measure(tags), mc.measure(alone)
+        print(
+            f"  starts after near codas {np.exp(a[mc.CLOSE]):.2f}; without the near codas on the beat {np.exp(b[mc.CLOSE]):.2f} (this drops codas by what follows them, so it is no test)"
+        )
+
+
+def figure(tags):
+    side, gap, left, top, most = 250, 34, 62, 34, 2.6
+    at = lambda v: min(v, most) / most * side
+    sets = (
+        ("the wearer's own, hidden in turn", np.concatenate([own_places(t) for t in tags]), "#8a8a8a"),
+        (
+            "another whale, unlike the wearer",
+            np.concatenate([p[p[:, 0] == 1, 1:3] for p in map(places, tags)]),
+            "#1f5f8b",
+        ),
+        (
+            "another whale, like the wearer",
+            np.concatenate([p[p[:, 0] == 0, 1:3] for p in map(places, tags)]),
+            "#c0392b",
+        ),
+    )
+    wide = left + 3 * side + 2 * gap + 14
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {wide} {top + side + 58}" font-family="sans-serif" font-size="14">',
+        f'<rect width="{wide}" height="{top + side + 58}" fill="#fff"/>',
+    ]
+    for c, (words, x, color) in enumerate(sets):
+        x0, y0 = left + c * (side + gap), top + side
+        out.append(
+            f'<text x="{x0 + side / 2}" y="20" text-anchor="middle" fill="{color}" font-weight="bold">{words}</text>'
+        )
+        out.append(f'<rect x="{x0}" y="{top}" width="{side}" height="{side}" fill="none" stroke="#ccc"/>')
+        a, b = at(hb.BEAT[0]), at(hb.BEAT[1])
+        out.append(
+            f'<rect x="{x0 + a:.1f}" y="{y0 - b:.1f}" width="{b - a:.1f}" height="{b - a:.1f}" fill="#f4c430" opacity="0.35"/>'
+        )
+        for v in (0, 1, 2):
+            out.append(f'<text x="{x0 + at(v):.1f}" y="{y0 + 18}" text-anchor="middle" fill="#555">{v}</text>')
+            if not c:
+                out.append(f'<text x="{x0 - 8}" y="{y0 - at(v) + 5:.1f}" text-anchor="end" fill="#555">{v}</text>')
+        dots = "".join(f'<circle cx="{x0 + at(p):.1f}" cy="{y0 - at(q):.1f}" r="2.4"/>' for p, q in x)
+        out.append(f'<g fill="{color}" opacity="0.5">{dots}</g>')
+        out.append(
+            f'<text x="{x0 + side - 6}" y="{top + 18}" text-anchor="end" fill="#222">{100 * on(x).mean():.0f}% on the beat</text>'
+        )
+    out.append(
+        f'<text x="{left + (3 * side + 2 * gap) / 2}" y="{top + side + 42}" text-anchor="middle" fill="#555">beats since the wearer\'s last coda</text>'
+    )
+    out.append(
+        f'<text transform="translate(20 {top + side / 2}) rotate(-90)" text-anchor="middle" fill="#555">beats to its next coda</text></svg>'
+    )
+    Path(__file__).with_name("hidden-beat.svg").write_text("\n".join(out) + "\n")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("data", type=Path)
+    ap.add_argument("--figure", action="store_true")
+    ap.add_argument("--companions", action="store_true")
+    ap.add_argument("--procs", type=int, default=1)
+    args = ap.parse_args()
+    cohorts = mc.load(args.data)
+    if args.figure:
+        return figure(cohorts["S19A"])
+    if args.companions:
+        return companions(cohorts, args.procs)
+    describe(cohorts)
+
+
+if __name__ == "__main__":
+    main()
