@@ -38029,7 +38029,7 @@ Seconds for the first two, about two minutes for the planted worlds. Expect 1,96
 
 ## Joint switch
 
-[Plan](joint-switch-plan.md) · [analysis](joint_switch.py) · [separate check](joint_switch_check.py) · [result](../theories/current/joint-switch.md).
+[Plan](joint-switch-plan.md) · [analysis](joint_switch.py) · [separate check](joint_switch_check.py) · [sample size](joint_switch_size.py) · [result](../theories/current/joint-switch.md).
 
 Uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV, whose SHA-256 the analysis checks, and the loader of [agreement_scale.py](agreement_scale.py). The check shares no code with either. NumPy for both. Tested on Python 3.11.0 and NumPy 2.4.6.
 
@@ -38037,6 +38037,8 @@ Uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV, whose SHA-256
 python3 -I experiments/joint_switch.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 python3 -I experiments/joint_switch_check.py "$D/S01/sperm-whale-dialogues.csv"
 python3 -I experiments/joint_switch.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --simulate 40
+python3 -I experiments/joint_switch.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --two-voices
+python3 -I experiments/joint_switch_size.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 ```
 
 The first two take seconds, the planted worlds a few minutes. `--world TEXT` runs only the worlds whose name contains TEXT. Expect 3,164 pairs, correlation −0.023 (p .75), and from the check +0.089 (p .003) without 2 March 2015. `--kinds count` and `--kinds fine` give the other definitions.

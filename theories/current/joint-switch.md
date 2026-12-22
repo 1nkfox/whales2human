@@ -38,10 +38,25 @@ All of this was looked at after the result, on the seven other dates unless stat
 
 ## What to do next
 
-**Frozen for the next set:** episodes with exactly two voices, four calls or more each, the same steps, kinds, model and rotation, one-sided p with limit .05. It needs dates outside S01 with a caller for every call. [S19A](../../SOURCES.md#s19a-retagged-deployment) covers the same recordings and cannot serve as a new sample.
+**Frozen for the next set:** episodes with exactly two voices, four calls or more each, the same steps, kinds, model and rotation, one-sided p with limit .05. It needs dates outside S01 with a caller for every call.
+
+The table above counts voices with four calls or more, so some of its episodes hold a third voice with fewer. **Exactly two voices** is stricter. On the spent dates it gives +.185 on the seven other dates (43 episodes, 385 pairs, p .003), +.006 on 2 March (8 episodes, 122 pairs, p .48) and +.138 on all dates (507 pairs, p .008). These are the dates that suggested the rule, so they cannot confirm it.
+
+**How much is enough?** We drew whole two-voice episodes of the seven dates again, 60 samples per size, and weakened the link in some by starting one voice's kinds elsewhere.
+
+| New pairs of steps | 60 | 150 | 300 | 600 | 1,200 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Found, link as strong as seen | 47% | 53% | 82% | 98% | 100% |
+| Found, link half as strong | 23% | 22% | 33% | 50% | 67% |
+| Found, no link | 5% | 12% | 10% | 3% | 2% |
+
+A lead picked after the result is usually weaker than it looks. **Plan for 600 pairs or more**, about 70 episodes like these. A miss on 150 pairs would say little.
+
+**We found no open set that is large enough.** `sw103a` in [S19A](../../SOURCES.md#s19a-retagged-deployment) is one date outside S01, with 134 calls. The rest of S19A repeats the dates of S01. The [S04](../../SOURCES.md#s04-may-recordings) sheets of May 2018 mark only the tagged whale and all others together, so two voices cannot be told from three. We downloaded and scored neither.
 
 ## Limits
 
+- The strict two-voice values and the sample sizes were added on 22 December 2026, after the first version of this page. The planned verdict is unchanged.
 - The lead was one of about 30 numbers looked at. Its p-values are not corrected.
 - Other definitions of kind give the same planned verdict: click count only −.033 (p .84), a finer limit for a long gap −.023 (p .74).
 - Callers are retrospective labels inside an episode. No evidence that a call was heard, and nothing about intent.
