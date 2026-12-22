@@ -12,5 +12,6 @@ Python 3.11 or newer with NumPy, SciPy and pandas. Tested on 3.14.11, 2.5.5, 1.1
 | `python3 -I experiments/asleep/stir.py "$D/S06" --planted` and `--real` | second plan: stirring and waking | +2.1 points, p 0.4393. 29 s against 135 s |
 | `python3 -I experiments/asleep/stir_check.py "$D/S06"` | second program for stirring | +0.081, and p 0.2857 without slow change |
 | `python3 -I experiments/asleep/more.py "$D/S06" "$D/S19A.csv"` | after the scores: other dives and listed calls | deep dives in step 4 of 6 and 0 of 2 |
+| `python3 -I experiments/asleep/recheck.py "$D/S06" "$D/S19A.csv"` | asked for in review: waking pair by pair, the clock of 10 April an hour off, the dropped fifth rest | 3% and 25% of orders, 2 and 1 matches an hour off |
 
 Each takes a few seconds, the planted sets half a minute. `results/first/` holds the output with the wrong clock of 078b. `rest.py` holds the definition of a rest dive.

@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-1621 · Rest in step](asleep.md) | On two dates two whales began upright rests within 12 s of each other, 18 of 20 in step. A third pair did not, and the planned third whale did not rest. Listen to the seconds before the common starts. |
+| [T-1621 · Rest in step](asleep.md) | On two dates two whales began upright rests within 12 s of each other, 18 of 20 in step. The clock of the second date is not verified. A third pair did not, and the planned third whale did not rest. Listen to the seconds before the common starts. |
 | [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
 | [T-1546 · Joint departures after tagging](after-tagging.md) | From hour 3 after tagging, companions left the surface within a minute of each other 6 times against 0.8 by chance (p = .0009), as often as in the first three hours. | Test a day after tagging, or with a log of the boat. |
 | [T02 · Crop boundaries](margin-count.md) | Test counting without crop information on a fresh continuous recording. |
