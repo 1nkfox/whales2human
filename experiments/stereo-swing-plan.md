@@ -42,3 +42,17 @@ outcomes and errors. Check displaced audio windows, later truncation
 and independently reconstruct key scores. Run python3 -I
 experiments/stereo_swing.py D D/cases.csv. Next seek independent
 calibrated paired tags with verified direct arrivals.
+
+## Further checks after scoring
+
+The 2° addition worsened error from 2.940454 to 3.077418°.
+The +25 ms detector accepted 825/1310 windows versus 1272 aligned.
+Before interpreting these as localized pulses, require a stronger
+local check. Reconstruct delay via time-domain correlation with
+parabolic interpolation. Count codas with ≥3 valid clicks whose
+two-channel summed peak is at least twice the larger of the ±25 ms
+window peaks. Recheck both members and compare on common cases.
+Independently recalculate turns and savings. Check 061b S429C
+pressure at click times against S06 at zero and ±1 and ±10 s to
+look for gross disagreement. This cannot establish the S19A origin.
+Keep the original score and verdict.
