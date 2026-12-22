@@ -464,6 +464,28 @@ def neutral_distance(panel, bank, matched, marks):
     return result
 
 
+def direct_errors(matched, marks):
+    """Compare predictions of the gap itself on the same rows, without clipping."""
+    by_id = {r.loc: r for r in marks}
+    daily = {}
+    for day, group in days(matched).items():
+        pairs = []
+        for row in group:
+            q = row["decision"]
+            projections = (q.previous, by_id[row["old_id"]])
+            pairs.append(
+                [1000 * abs(q.b.raw[1] - q.b.raw[0] * t.raw[1] / t.raw[0]) for t in projections]
+            )
+        daily[day] = tuple(map(mean, zip(*pairs, strict=True)))
+    recent, older = map(mean, zip(*daily.values(), strict=True))
+    return dict(
+        recent_ms=float(recent),
+        older_ms=float(older),
+        recent_wins=sum(x < y for x, y in daily.values()),
+        daily_ms={day: list(map(float, g)) for day, g in daily.items()},
+    )
+
+
 def run(path, show=False):
     marks = list(s01(path))
     allq, bad = collect(marks)
@@ -495,6 +517,8 @@ def run(path, show=False):
     )
     age, matched = compare_age(main, marks)
     result["age"] = age
+    result["direct"] = direct_errors(matched, marks)
+    print("Direct gap errors", result["direct"])
     result["neutral"] = neutral_distance(main, bank, matched, marks)
     for mode in ("age", "neutral"):
         common = result[mode]["common"]

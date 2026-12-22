@@ -5,7 +5,7 @@ import io
 import re
 import sqlite3
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from contextlib import redirect_stdout
 from decimal import Decimal
 from fractions import Fraction as F
@@ -117,6 +117,44 @@ def age_check(bank, main, valid, gaps, expected, remove):
     return medians
 
 
+def direct_check(main, valid, gaps, expected):
+    by = defaultdict(list)
+    for q in main:
+        i = q.b.row
+        if i not in valid:
+            continue
+        p, _, o = valid[i]
+        b, y = gaps[i]
+        errors = [F(abs(y * gaps[r][0] - b * gaps[r][1]), gaps[r][0] * 10000) for r in (p, o)]
+        by[q.day].append((i, *errors))
+    daily = {}
+    for d, v in by.items():
+        x, y = map(mean, zip(*(t[1:] for t in v), strict=True))
+        assert [float(x), float(y)] == expected["daily_ms"][d]
+        daily[d] = y - x
+    drops = [mean(v for d, v in daily.items() if d != day) for day in daily]
+    diffs = [(b - a, loc) for v in by.values() for loc, a, b in v]
+    without = [
+        mean(daily.values()) + (daily[d] - (b - a)) / (len(daily) * (len(g) - 1))
+        for d, g in by.items()
+        for _, a, b in g
+    ]
+    print(
+        "Direct comparison in ms, older minus recent",
+        "row wins / ties / losses",
+        sum(v > 0 for v, _ in diffs),
+        sum(v == 0 for v, _ in diffs),
+        sum(v < 0 for v, _ in diffs),
+        "median paired difference",
+        float(median(v for v, _ in diffs)),
+        "omit one day",
+        float(min(drops)),
+        float(max(drops)),
+        "lowest single-deletion mean",
+        float(min(without)),
+    )
+
+
 def lean_inputs(result):
     path = Path(__file__).with_name("SixDates.lean")
     nums = re.findall(r"⟨(\d+), (\d+), (-?\d+), (\d+)⟩", path.read_text())
@@ -126,6 +164,31 @@ def lean_inputs(result):
         a, b, c, scale = map(int, vs)
         assert scale > 0 and (F(a, scale), F(b, scale), F(c, scale)) == tuple(
             F(coef[t]) for t in ("a", "b", "constant")
+        )
+
+
+def overlap(quick, score, path, bank, main, late):
+    """Count identical source triples. An alternate tag does not create a new encounter."""
+    key = "S01/sperm-whale-dialogues.csv"
+    with redirect_stdout(io.StringIO()):
+        training = score.turns(score.read(path, score.DEV, key), 100, False)
+        transfer = score.turns(
+            score.read(path, "091a 097a 100b 115b 133a 134a".split(), key), 100, False
+        )
+    for name, rows, refs in (
+        ("development", bank, training),
+        ("primary", main, transfer),
+        ("including alternate identifiers", late, transfer),
+    ):
+        target = {t.lines: int(t.event) for t in refs}
+        tally = Counter()
+        for q, (_, _, y, _, _, _) in zip(rows, quick.issue(bank, rows), strict=True):
+            triple = (q.p.row, q.a.row, q.b.row)
+            if triple not in target:
+                continue
+            tally[y, target[triple]] += 1
+        print(
+            "#1305", name, "shared / source", tally.total(), len(refs), "miss, break", dict(tally)
         )
 
 
@@ -149,6 +212,8 @@ def check(path):
         assert (k, y, x) == (15 * r["p"], r["Y"], r["x"])
     values, valid = earlier(path)
     main = [q for q in late if q.b.rec[:6] in run.LATE]
+    overlap(quick, score, path, bank, main, late)
+    direct_check(main, valid, values, result["direct"])
     first = age_check(bank, main, valid, values, result["age"], False)
     second = age_check(bank, main, valid, values, result["neutral"], True)
     both = set(first) & set(valid)
