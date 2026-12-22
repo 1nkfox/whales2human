@@ -35571,6 +35571,64 @@ tags recording without a break, the time shared by three is the shortest of
 their three pair overlaps: 665 minutes for sw05_199a/b/c, and 366 for
 sw19_254a with 255b and 255c (418, 366 and 492).
 
+## Fair chance replay
+
+[Result](../theories/current/fair-chance-replay.md) ·
+[Script](fair-chance-replay/replay.py) · [Values](fair-chance-replay/replay.csv) ·
+[Rule for the largest reachable gain](fair-chance-replay/reach.md) ·
+[Its script](fair-chance-replay/reach.py) · [Its values](fair-chance-replay/reach.csv).
+Runs the unchanged scorers of six pages, then `mde.py` and `score.py` of
+[Fair chance](#fair-chance). Python 3.11+ with numpy 2.3.5, pandas 2.3.3,
+scipy 1.17.1, xlrd 2.0.2 and openpyxl 3.1.5. Set `D` to a folder outside
+the clone that holds:
+
+- `S01/sperm-whale-dialogues.csv` ([S01](../SOURCES.md#s01-dominica-dialogues))
+- `Assayag/roles.csv`, the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV under this name
+- `S04/`, the 27 [S04](../SOURCES.md#s04-may-recordings) sheets
+- `S06/`, the ten [S06](../SOURCES.md#s06-depth-and-posture) v2 files named in [coda_807.py](coda_807.py)
+- `S82R/Results.xlsx` ([S82R](../SOURCES.md#s82r-recording-identifiers))
+
+```sh
+python3 -B experiments/fair-chance-replay/replay.py "$D" --out "$D/replay.csv"
+```
+
+About 20 seconds. The scorers check SHA-256. Expect `headline same` six
+times and a table identical to `replay.csv`. The script stops if a replayed
+headline or the coded comparison differs. Columns: `base` is the rival's level,
+`found_80` the smallest gain found 80% of the time, `most_possible` the
+largest gain any cue could reach where it was worked out, `before` the
+T-1467 verdict. The columns from `encounters` on repeat the row with dates at
+most three days apart joined, dated by [tools/encounters.csv](../tools/encounters.csv).
+The page's table uses them. The shuffle line gives 23,625 placements, expected lead .1593,
+*p* = .05 from +.0388 and a largest lead of +.1099. The last lines give the
+T-1467 shares with these six rows, first `not settled` with 6.3% and 18.1%,
+then `uncommon` with 6.3% and 12.7% after adding its opened reports.
+
+For the baseline errors per date run the
+[T-80](#recipient-latency-t-80) command and `reverse_pace.py "$D"`. The
+checks outside the sheet are printed by `replay.py`: phase-forecast -116.8
+(-211.3 to -22.34) on 12 dates and -118.3 (-230.1 to -6.487) on 9 encounters,
+coda-807 found 80% of the time .2192 on 10 dates and .2448 on 7 encounters.
+
+**Largest reachable gain.** Add to the same folder `S01/DominicaCodas.csv`,
+`S02/pacific_coda_data.csv` ([S02](../SOURCES.md#s02-pacific-codas) under this
+name) and eight more S06 v2 files in `S06/`: `sw14_106aprh10.mat`,
+`sw14_114aprh10.mat`, `sw14_119aprh10.mat`, `sw15_061bprh10.mat`,
+`sw15_090aprh10.mat`, `sw15_100aprh10.mat`, `sw16_103aprh10.mat` and
+`sw16_115bprh10.mat`. The script needs all 18 files.
+
+```sh
+python3 -B experiments/fair-chance-replay/reach.py "$D" --out "$D/reach.csv"
+```
+
+About 25 seconds. The script stops if one of the 13 pages it runs does not give
+its published headline. Expect a table identical to `reach.csv`, then `keeps`
+12, `no room` 2 and `cannot tell` 3 for any cue, and 9, 4 and 4 for the page's
+own cue, both `not settled`. Columns: `any_cue` and `this_cue` are the largest
+gains of the two readings, `share` is the plausible size divided by `any_cue`.
+The four pages without inputs are echo-pace, buzz-clustering, gap-shrink and
+gulf-ascent. Their bounds use only numbers printed on the page.
+
 ## One-second coda warning
 
 [T02 report](../theories/failed/own-start.md) · [Plan](own-start-plan.md)
@@ -40663,4 +40721,19 @@ python3 -I -B experiments/arrival_time_body.py "$T" "$D"
 ```
 
 Expect a 23.4196 m necessary sum for the two offsets, +0.5656 ms in the final 15° check with offsets differing by at most 5 m in the adverse direction, and a 46.3591–47.0° bracket for the fixed 15 m case with opposing half-millisecond margins. The study distinguishes acoustic fits, the moving envelope, and the static geometry of just the two shortest-gap trains.
+
+## An opening and the listener's swim cycle
+
+T02 · [Plan](listener-cycle-plan.md) · [Result](../theories/failed/listener-cycle.md) · [Detection limits](listener-cycle-power.md) · [Changing opportunities](listener-cycle-feedback.md)
+
+Use CPython 3.13 with NumPy 2.5.5. From the project root set `D` to the local data directory. Place the [Assayag et al. retagging](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/retagged.csv` (separate terms unclear) and the [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) numeric tag files in `$D/S06/` (CC BY 4.0). Both reuse Dominica Sperm Whale Project deployments. No data included. Validate the CSV and the 16 selected pressure and pitch files against pinned hashes, including [this manifest](translator/sensors.sha256), in each run.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3 -I -B experiments/listener_cycle.py "$D"
+python3 -I -B experiments/listener_cycle_limits.py "$D"
+python3 -I -B experiments/listener_cycle_stop.py "$D"
+```
+
+Expect the original 1.131285 gain per 1,000 forecasts, then a slope of −.069462 and gain .008021 on the full marks. Removing disputed credits gives −.049024 and .006308. Under doubling, look for a screened 55-clock power bracket near .1331 and the screened next-start limit .25487. Roundoff can change trailing digits. Two independent implementations checked the grid, fitted phase and forecast. Small exact tests check the power calculations. No manual outcome decisions.
 
