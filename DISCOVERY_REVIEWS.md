@@ -256,4 +256,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #180](https://github.com/DenisSergeevitch/whales2human/pull/180). No discovery changed. The [Gulf stopping forecast](theories/failed/gulf-click-clock.md) lost on the only pair passing the clock check.*
 
-*Reviewed 2026-12-22 in [proposed branch](https://github.com/Grisha-Pochuev/whales2human/tree/research/dot-adult-coda-approach). No discovery changed. The [adult approach check](theories/current/adult-coda-approach.md) retained a sound-before-contact example but did not identify when the named partner began moving. The matched effect remains unscored.*
+*Reviewed 2026-12-20 in [#183](https://github.com/DenisSergeevitch/whales2human/pull/183). Withholding birth rows that share click times leaves 74/79 ending forecasts correct there, against 79/84 originally. The [interruption test](theories/failed/overlap-audit.md) still fails.*
+
+*Reviewed 2026-12-22 in [#1080](https://github.com/DenisSergeevitch/whales2human/pull/1080). No discovery changed. The [adult approach check](theories/current/adult-coda-approach.md) retained a sound-before-contact example but did not identify when the named partner began moving. The matched effect remains unscored.*
