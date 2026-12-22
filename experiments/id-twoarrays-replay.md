@@ -62,3 +62,11 @@ For each shift the full link search runs again. The shifts are related
 comparators and are not independent replicates. Omission rows show
 equal-date hit rates across all eligible test anchors for aligned and
 mean shifted windows, followed by their difference.
+
+The separate header audit found a maximum duration of 538.996 s
+across 2889 BLE files, supporting the 540 s candidate prefilter.
+For the aligned specificity diagnostics, repeat both scoring commands
+using id_twoarrays_specificity.py. Collision exclusion removes all
+links to a multiply selected track in that window. Adjacent changes
+use identical track indices on each side in two successive windows
+of the same file pair.
