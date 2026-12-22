@@ -40140,6 +40140,21 @@ P="$D/env/bin/python"; E=experiments/who-waits
 
 Expect 19 cases, .49 and .44, both `not shown`. `after.py` and the end of `checks.py` were chosen after the score.
 
+## Zipf brevity
+
+[Plan](zipf-brevity-plan.md) · [analysis](zipf_brevity.py) · [separate check](zipf_brevity_check.py) · [result](../theories/failed/zipf-brevity.md).
+
+Uses the [S02](../SOURCES.md#s02-pacific-codas) Pacific table, whose SHA-256 the analysis and the check each verify on their own. Both refuse any other file. NumPy for the analysis, standard library for the check. Tested on Python 3.11.0 and NumPy 2.4.6.
+
+```sh
+python3 -I experiments/zipf_brevity.py --pacific "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/zipf_brevity.py --pacific "$D/S02/pacific_coda_data.csv" --even
+python3 -I experiments/zipf_brevity_check.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/zipf_brevity.py --pacific "$D/S02/pacific_coda_data.csv" --simulate 100
+```
+
+Each takes under two minutes. Expect 22,829 codas, 95 types, tau −.031 (p .44) over all types and +.023 (p .66) at equal click count.
+
 ## Call memory
 
 [Plan](call-memory-plan.md) · [analysis](call_memory.py) · [separate check](call_memory_check.py) · [result](../theories/failed/call-memory.md).
