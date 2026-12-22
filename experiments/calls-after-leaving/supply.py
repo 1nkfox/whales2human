@@ -1,7 +1,7 @@
 """Can "listed codas come just after leaving the surface" be tested on new dates, and would the test mean what it says?
 
 supply.py count S06 retag.csv ENCOUNTERS.csv   dives per tag; coda times are used only for the first and last coda of a tag
-supply.py plant                                planted worlds; reads no recording
+supply.py plant                                planted worlds; reads no recording. Also runs without arguments
 
 Counts only. No coda is compared with a dive. Result and reading: theories/failed/calls-after-leaving.md
 """
@@ -120,4 +120,4 @@ def plant():
 
 
 if __name__ == "__main__":
-    count(*sys.argv[2:]) if sys.argv[1] == "count" else plant()
+    count(*sys.argv[2:]) if sys.argv[1:2] == ["count"] else plant()

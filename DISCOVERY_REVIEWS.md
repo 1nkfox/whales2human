@@ -2501,7 +2501,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#312](https://github.com/DenisSergeevitch/whales2human/pull/312). No discovery changed. [T-312](theories/failed/zero-pause.md) lost on both dates with documented regular trains.*
 
-*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Calls after leaving, on new dates](theories/failed/calls-after-leaving.md) scores nothing. No unused dive has codas and pressure, and with the calls missing at the surface (#1487) the test of #1442 passes in 80% of planted worlds with equal calling before and after. This limits how T-1442 can be confirmed. No progress check moves.*
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Calls after leaving, on new dates](theories/failed/calls-after-leaving.md) scores no new dive. We know of no unused dive with codas and pressure. If a tag at the surface shows 25% of windows with calls, the sign test of #1442 passes in 80% of planted worlds with equal calling before and after (47% at 50%). This limits how T-1442 can be confirmed. No progress check moves.*
 
 *Reviewed 2026-12-21 in [#360](https://github.com/DenisSergeevitch/whales2human/pull/360). No discovery changed. [T-360](theories/failed/joint-search.md) failed the positive prediction on July 1.*
 

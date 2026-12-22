@@ -37836,17 +37836,18 @@ Look for 152 later slots, 13 opportunities and 96 admissible paths. None changes
 ## Calls after leaving
 
 [Result](../theories/failed/calls-after-leaving.md) · [Expected output](calls-after-leaving/output.txt).
-`count` needs the 27 files named in [inputs.sha256](calls-after-leaving/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/retag.csv`, checked by hash. The other two commands read no recording. Python 3 with numpy 2.3.5, scipy 1.16.3.
+`count` needs the 27 files named in [inputs.sha256](calls-after-leaving/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/retag.csv`, checked by hash. `cover.py` needs the same files. The other two commands read no recording. Python 3 with numpy 2.3.5, scipy 1.16.3.
 
 ```sh
 P="$D/env/bin/python"; E=experiments/calls-after-leaving
 (cd "$D" && sha256sum -c) < $E/inputs.sha256
 "$P" -I $E/supply.py count "$D/S06" "$D/retag.csv" tools/encounters.csv
+"$P" -I $E/cover.py "$D/S06" "$D/retag.csv"
 "$P" -I $E/supply.py plant
 "$P" -I $E/recount.py
 ```
 
-Expect 60 dives on dates already scored and 0 on the others, and 80% for equal calling at .25 with 32 dives. Under a minute.
+Expect 60 dives on dates already scored and 0 on the others, 6 of 20 windows shown at the surface, and 80% for equal calling at .25 with 32 dives. Under a minute.
 
 ## Leaving or hearing
 
