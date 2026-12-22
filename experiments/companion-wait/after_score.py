@@ -22,7 +22,8 @@ def listed(t, z):
 
 
 def recorded(p, fs):
-    """The same from pressure, around dives of 10 min or more below 200 m: first and last second above 5 m. And the stays between two such dives."""
+    """The same from pressure, around dives of 10 min or more below 200 m: first and last second above 5 m. And the stays between two such dives.
+    The last coming up can be that of a loose tag."""
     edge = np.flatnonzero(np.diff(np.r_[False, p > 200, False]))
     dive = edge[1::2] - edge[::2] >= 600 * fs
     came, left, table = [], [], []
@@ -38,8 +39,9 @@ def recorded(p, fs):
 
 
 def cue(lists, records, date, i, when, shift):
-    """The plan's cue. A companion in no clear state is settled by pressure, as long as it dives again later and so still wears the tag:
-    it counts as clicking below 200 m unless it is climbing, and as silent above 20 m. A climbing one stays unclear."""
+    """The plan's cue. A companion in no clear state is settled by pressure, as long as its record is below 200 m at some later second:
+    it counts as clicking below 200 m unless it is climbing, and as silent above 20 m. A climbing one stays unclear.
+    A loose tag that drifts up after the last hunt counts as clicking until it passes 200 m."""
     own, found = CLOCKS[date], []
     for j in own:
         if j != i:
@@ -110,15 +112,19 @@ def report(name, data, rng):
     real, other = ([(date, i, up[:, part], y[:, part]) for date, i, up, y in turns] for part in (slice(1), slice(1, None)))
     worlds = [list(days(data, *how)) for how in ((real, true_clock), (other, true_clock), (real, lambda date, i: moves(rng, DRAWS)))]
     print(f"{'which stay is the longer?':58s} pairs whales weight share  chance p, turned / clock  minutes added")
-    for label, rule, alike in (("more companions clicking, as in the plan", lambda on, gap: on, False),
-                               ("  the same, no stay in step", lambda on, gap: np.where(abs(gap) >= 5, on, np.nan), False),
-                               ("  the same, timing alike", lambda on, gap: on, True),
-                               ("  the same, only stays 5 to 15 min from one, either side", lambda on, gap: np.where((abs(gap) >= 5) & (abs(gap) < 15), on, np.nan), False),
-                               ("one in step", lambda on, gap: abs(gap) < 5, False),
-                               *((f"one within {m} min, all stays beside silent companions", lambda on, gap, m=m: np.where(on == 0, abs(gap) < m, np.nan), False) for m in (3, 5, 10))):
-        rows, *others = ([(date, y, np.where(np.isnan(on), np.nan, rule(on, gap)), gap if alike else None) for date, y, on, gap in world] for world in worlds)
-        found = [sums(x) for x in (rows, *others)]
+    for label, rule, alike in (("more companions clicking, as in the plan", lambda on, gap, date: on, False),
+                               ("  the same, no stay in step", lambda on, gap, date: np.where(abs(gap) >= 5, on, np.nan), False),
+                               ("  the same, timing alike", lambda on, gap, date: on, True),
+                               ("    2015-03-19 alone", lambda on, gap, date: on if date == "sw15_078" else on * np.nan, True),
+                               ("    the other dates", lambda on, gap, date: on if date != "sw15_078" else on * np.nan, True),
+                               ("  the same, only stays 5 to 15 min from one, either side", lambda on, gap, date: np.where((abs(gap) >= 5) & (abs(gap) < 15), on, np.nan), False),
+                               ("one in step", lambda on, gap, date: abs(gap) < 5, False),
+                               *((f"one within {m} min, all stays beside silent companions", lambda on, gap, date, m=m: np.where(on == 0, abs(gap) < m, np.nan), False) for m in (3, 5, 10))):
+        rows, *others = ([(date, y, np.where(np.isnan(on), np.nan, rule(on, gap, date)), gap if alike else None) for date, y, on, gap in world] for world in worlds)
         pairs = np.array([share(y, on, gap)[1, 0] * np.isfinite(on).sum() for _, y, on, gap in rows]).round()
+        if not pairs.any():
+            continue
+        found = [sums(x) for x in (rows, *others)]
         print("{:58s} {:5.0f} {:6d} {:6.1f}   {:.2f}   {:.2f}   {:.3f}   {:.3f}        {:+.1f} ({:+.1f} to {:+.1f})".format(
             label, pairs.sum(), (pairs > 0).sum(), sum(found[0].values())[1, 0], *verdict(found), *minutes(rows, found)))
     band = (far >= 5) & (far < 15)
@@ -128,7 +134,7 @@ def report(name, data, rng):
 def waiting(lists, ends, whales, rng):
     """Does a stay begun beside clicking companions last until one of them stops, or until one comes up?"""
     stop, came = {tag: hunts(*rows)[1] for tag, rows in lists.items()}, {tag: e[0] for tag, e in ends.items()}
-    count, total, more = np.zeros((2, DRAWS + 1)), np.zeros(DRAWS + 1), []
+    count, total, more = np.zeros((2, 2, DRAWS + 1)), np.zeros((2, DRAWS + 1)), []
     for date, i, up, y in turned(whales, rng):
         own, until = CLOCKS[date], np.full((2, *up.shape), np.inf)
         for j in own:
@@ -139,11 +145,15 @@ def waiting(lists, ends, whales, rng):
                 until = np.minimum(until, wait)
                 more.extend(wait[0][clicking[:, 0], 0] / 60)
         on = planned(lists, date, i, up, 0) == 1
-        count, total = count + (on & (60 * y > until)).sum(1), total + on.sum(0)
-    print(f"a clicking companion hunts on for {np.median(more):.1f} min (middle of {len(more)})")
-    for n, what in zip(count, ("stopped clicking", "came up")):
-        print("still up when a clicking companion {}: {:.0f} of {:.0f} stays, {:.0%}, by chance {:.0%} ({:.0%} to {:.0%})".format(
-            what, n[0], total[0], n[0] / total[0], np.mean(n[1:] / total[1:]), *np.percentile(n[1:] / total[1:], [2.5, 97.5])))
+        for k, chosen in enumerate((on, on & (until[0] > 0))):
+            count[k] += (chosen & (60 * y > until)).sum(1)
+            total[k] += chosen.sum(0)
+    more = np.array(more)
+    print(f"a clicking companion hunts on for {np.median(more):.1f} min (middle of {len(more)}), or {np.median(more[more > 0]):.1f} without the {(more <= 0).sum()} that had just stopped")
+    for what, *numbers in zip(("stopped clicking", "came up"), *count):
+        for name, n, of in zip((f"still up when a clicking companion {what}", "  without stays begun just after one had stopped"), numbers, total):
+            print("{}: {:.0f} of {:.0f} stays, {:.0%}, by chance {:.0%} ({:.0%} to {:.0%})".format(
+                name, n[0], of[0], n[0] / of[0], np.mean(n[1:] / of[1:]), *np.percentile(n[1:] / of[1:], [2.5, 97.5])))
 
 
 def long_rests(data, rng):
@@ -162,10 +172,12 @@ def limits(lists, data, records, rng):
     """Shared clicks, the longest stay, silences left out, the error of the estimate, one clock."""
     whales, clock = list(stays(lists)), CLOCKS["sw15_078"]
     rows, same = list(each(data)), np.concatenate([t[6] for *_, t in whales]) > 0
-    _, _, _, away, on, up, down = (np.array(x)[same] for x in zip(*rows))
+    tag, hour, _, away, on, up, down = (np.array(x)[same] for x in zip(*rows))
     k = on == 0
+    rests = 1 + (np.diff(np.sort(hour[k] + 1000 * np.unique([x[:-1] for x in tag[k]], return_inverse=True)[1])) > 1 / 12).sum()
     print(f"stays that begin or end on clicks two lists share: {same.sum()}, with all companions clicking {(on == 1).sum()}, silent {k.sum()}, unclear {np.isnan(on).sum()}\n"
-          f"  of the silent ones {(np.abs(up[k]) < 5).sum()} began within 5 min of a companion's and {(np.abs(down[k]) < 5).sum()} ended within 5 min of one; middle {np.median(away[k]):+.1f} min against the whale's own")
+          f"  of the silent ones {(np.abs(up[k]) < 5).sum()} began within 5 min of a companion's and {(np.abs(down[k]) < 5).sum()} ended within 5 min of one; middle {np.median(away[k]):+.1f} min against the whale's own\n"
+          f"  they are {rests} rests, if those that begin within 5 min of each other on one date count once")
 
     (a, deep), (b, other), own = lists["sw21_215a"], lists["sw21_215b"], CLOCKS["sw21_215"]
     n = np.searchsorted(a, next(up[np.argmax(y)] for date, i, (up, y, *_) in whales if date + i == "sw21_215a"))
