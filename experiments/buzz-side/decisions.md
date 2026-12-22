@@ -17,3 +17,18 @@
   [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) outcomes.
   The checker uses the same digest-checked decoder but separate
   matching, feature assembly, least squares and four-outcome arithmetic.
+
+## 2019 result and follow-up
+
+- Frozen code [904911cb7](https://github.com/storozhukkk/whales2human/commit/904911cb7b2ea3f27a415f2ae2cdf1114c8bd4d1)
+  gave 510 singles among 1,121 windows. F saved .000631 against C
+  on average and lost to H. Two pairs improved. **Retire** under the
+  original rule. No support exclusions or tuning. A separate fit matched
+  all probabilities within 1e−9. The direct D comparison looked better
+  than H overall but lost on two pairs.
+- Post hoc, use these same data only to diagnose the failure. Check
+  whether even the optimal common nonnegative coefficient can beat H
+  in the side comparison. Verify the algebraic equivalence to changing
+  the weight on the recipient's own flag. The pre and target comparisons
+  can reuse the very same transitions two rows apart. Recount using
+  source time indices. These checks cannot promote the result.
