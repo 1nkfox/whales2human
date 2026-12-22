@@ -121,6 +121,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-540 · Next opening order](coda-order.md) | Test the previous order beyond recent pace and repetition on new dates with independent caller assignments. |
 | [T-546 · Variety in four calls](variety-next.md) | Only four changes, all fixed under the timing control. Seek recordings in which the control can move the cue on actual changes. |
 | [T-547 · Within-dive buzz timing](buzz-within.md) | The planned forecast lost to B alone on four pairs. Test the alternative update with measured arrivals on new pairs hunting in the same layer. |
+| [T-1180 · Order of feeding buzzes](buzz-order.md) | The gain over count reversed with a 15 s shift. Test on synchronized tags with measured arrivals and independent prey observations. |
 | [T-549 · Search time and pitch](search-pitch.md) | Test sustained level posture on new paired tags with measured arrivals. B’s history beat the click adjustment on all three deployments. |
 | [T-550 · Contact by sex](contact-split.md) | Localize callers and follow several age-matched males and females. Two frame choices reversed the small gain at one birth. |
 | [T-340 Azores controls](azores-decoys.md) | Test actual timing against local activity and other deployments in the same region on new pairs. |
@@ -260,6 +261,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-823 · Locating a hidden third mark](coda-823.md) | On fresh clips compare lists matched for spacing, count and tolerance, then test a single choice against the stronger flank. |
 | [T-1095 · Which opening matches the return after an overlap?](coda-1095.md) | Collect new synchronized views with independently localized callers, confirmed breaks in production and follow-up beyond the mark. Keep the same opposition and return rules. |
 | [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
+| [T-1021 · Neighbouring turns](role-neighbours.md) | With units held out, exchange lowers mean Delay loss from .501226 to .478823 over six local pairs and from .500024 to .477621 on two greedy matches. Need new dates with local cue and outcome variation. |
 | [T-808 · Older unit histories at five clicks](coda-808.md) | Freeze a vocabulary on earlier recordings and compare older and latest leaders on new seasons with independently identified callers. |
 | [T-506 · Opening pace after a return](rhythm-return.md) | Seek independently attributed returns and audio coverage. Only three control pairs qualified. A single interval reversed the forecast comparison on six shared histories. [Workbook match, unresolved waveform](rhythm-return.md#where-is-the-disputed-mark). |
 | [T-1118 · Two common types in one recording file](coda-1118.md) | Repeat in independent continuous recordings split into equal durations before assigning types or dialects. |
@@ -316,5 +318,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1080 · Adult approach timing](adult-coda-approach.md) | Match coda-positive and coda-negative periods with both adults continuously tracked, before any approach has begun. |
 | [T-474 · Chorus before a dive](chorus-dive.md) | The preprint's own exchange units, or about 60 all-`1+1+3` shallow bouts on at least 10 dates. On reused dates the wearer dived after 6/15 such bouts vs 19/70 others, tail 0.18. Too few bouts to decide: the date interval runs from −0.10 to +0.57. |
 | [T-477 · Ship noise and two callers](ship-noise.md) | The same comparison within depth strata, then a received noise level per bout and more ship passes with a quiet stretch on the same tag. On reused dates the turn deficit and overlap excess were both smaller in noise, tails 0.15 and 0.18, so neither reached the planned bar of 0.025. |
+| [T02 · Five-click tempo across recorder views](tempo-view-agreement.md) | 221/225 frozen linked views agree within 5%; 222/227 with post-score four-flank residuals. Opening timestamp entered frozen match. Blind re-annotation and independently identified recipients are needed; only four #9 cases have complete second views. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
