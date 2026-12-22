@@ -1,8 +1,13 @@
 # T-1271 - Three steady clicks can hide a disagreement on the fourth
 
-**The warning missed 33 of 53 disagreements.** A reviewer checking
-unsteady openings found 20 disagreements in 45 checks. Giving each
-recording date equal weight, the hit rate was **35.26% versus 30.75%**
+**The warning missed 33 of 53 disagreements, versus 37.78 expected
+for random checks within the same groups.** Checking 45 unsteady
+openings caught 20 disagreements. Even a perfect choice of 45 calls
+would miss at least eight. Keeping the number of checks fixed in
+each group raises that minimum to 28 (at most 25 hits).
+
+Giving each recording date equal weight, the hit rate was
+**35.26% versus 30.75%**
 for the same number of checks in similar calls. The gain of 4.51
 percentage points missed the [planned](../../experiments/fourth-pulse-screen-plan.md)
 10 points. It became **-0.50 points** without 31 March 2015. Retire
