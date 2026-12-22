@@ -1,4 +1,4 @@
-# Does the second whale stop hunting because the first fell silent, or because they come up together?
+# T-1328 · Does the second whale stop hunting because the first fell silent, or because they come up together?
 
 **Unclear.** [T-1229](companion-stop.md) found that a whale which begins its dive 3 to 15 minutes after a companion tends to stop clicking
 early once the companion has stopped. We looked at the minutes **before** the companion stopped as well. A whale that reacts to silence
@@ -13,7 +13,7 @@ Our rule, like T-1229's, checked only how a dive ends. Dropping those dives, a c
 - **The new date.** Off Norway 3 dives ended after the stop where 4.0 were expected. Only two of its seven later starts are free of shared clicks, so that date says next to nothing.
 - **Whales that began under 3 minutes later.** They heard the same silence and seemed not to respond, 8 ends against 10.3. Without doubtful starts it is 4 against 3.2.
 
-@Danikanik · [#PR](PRURL). Plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/silence-or-schedule/plan.md)
+@Danikanik · [#1328](https://github.com/DenisSergeevitch/whales2human/pull/1328). Plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/silence-or-schedule/plan.md)
 · [full output](../../experiments/silence-or-schedule/output.txt) · [replay](../../experiments/README.md#silence-or-schedule).
 Exploratory on eight reused dates. The ninth was new to this question, though other tests here have used it.
 
