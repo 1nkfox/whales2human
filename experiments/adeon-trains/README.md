@@ -70,7 +70,7 @@ So expect about one in five `echo = no` rows to hold clicks of a second source, 
 | `recorder` | Site and deployment: BLE3, BLE4 (868 and 900 m deep), SAV3, SAV4 (790 and 814 m) |
 | `file`, `train` | Recording and number of the train in it. The file name holds the start in UTC |
 | `start_s`, `end_s` | First and last click, seconds from the start of the recording. The program skips the first 5 s |
-| `clicks` | Clicks found, at least 18 |
+| `clicks` | Clicks found. A train needs 18, and then repeats within 30 ms are dropped, so 9 rows have 16 or 17 |
 | `interval_s` | Median of the regular intervals. An interval is regular if it is within 25% of the median of its neighbours, which must be 0.3 to 2 s |
 | `regular` | Share of regular intervals. Low values mean missed or foreign clicks |
 | `azimuth_deg` | Median direction in the plane of the recorder's two horizontal arms, from the arm of channel 2 towards the arm of channel 4. Not a compass bearing |

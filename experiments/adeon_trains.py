@@ -210,7 +210,7 @@ def self_test():
     n = {}
     for r in table:
         n[r["file"]] = n.get(r["file"], 0) + 1
-        assert r["train"] == str(n[r["file"]]) and float(r["start_s"]) < float(r["end_s"]) and int(r["clicks"]) >= bp.LEAST
+        assert r["train"] == str(n[r["file"]]) and float(r["start_s"]) < float(r["end_s"]) and int(r["clicks"]) >= bp.LEAST // 2  # repeats within 30 ms are gone
     assert {Path(r["path"]).stem: int(r["trains"]) for r in files if r["trains"] != "0"} == n
     for line in (HERE / "SHA256SUMS").read_text().splitlines():
         want, name = line.split()
