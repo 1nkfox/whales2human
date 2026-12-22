@@ -2115,3 +2115,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *2026-12-22 · [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283). No discovery changed. [Latest observed gap](theories/failed/observed-tail-opening.md) saved .001209 log MAE against history on 42 marked returns from reused dates, below .02 required and worse than own repeat. Post-score review kept only two dates at ≥5 turns and added a latest-gap baseline; it did not resolve the support or persistence failure. No progress check moved.*
+
+*Reviewed 2026-12-22 in [#1366](https://github.com/DenisSergeevitch/whales2human/pull/1366). No discovery changed. The [coherent donor-history control](theories/failed/buzz-coherent-shifts.md) failed: 1,542 reused decisions, joint 36.998080 → 37.072676 m with latest flag, 188/200 displaced histories at least actual. No progress check moved.*
