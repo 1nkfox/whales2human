@@ -79,6 +79,26 @@ def main():
     print(
         f"the plan needs 20 dives called off on five tags, and 10 descents with a coda: {'go on' if every[2] >= 20 and whales >= 5 and every[3] >= 10 else 'STOP, no score'}"
     )
+    print("== Counted afterwards, asked for in review: the slow starts that the gate leaves out")
+    slow, turned = [], []
+    for k, d in tags.items():
+        x = codas.get(k, np.zeros(0))
+        for v, (left, _, far, deep) in zip(speed[k], d, strict=True):
+            if v < limit:
+                coda = np.searchsorted(x, far) > np.searchsorted(x, left)
+                slow.append((deep < TURN, coda, len(x) > 0))
+                if deep < TURN:
+                    turned.append(k)
+                    print(
+                        f"  {k}: left 10 m at {left:.0f} s, {v:.2f} m/s, turned at {deep:.0f} m"
+                        + (", another whale's coda on the way" if coda else "")
+                    )
+    back, coda, marked = np.array(slow).T
+    print(f"  {len(back)} slow starts, {back.sum()} turned back before {TURN} m, on {len(set(turned))} tags")
+    print(
+        f"  on tags with codas of others marked, {marked.sum()}: with such a coda on the way {coda.sum()}, turned back {(back & coda).sum()}; without {(marked & ~coda).sum()}, turned back {(back & marked & ~coda).sum()}"
+    )
+    print(f"  fast and slow together: {every[0]} descents, {every[2] + back.sum()} turned back; the plan needs 20")
 
 
 if __name__ == "__main__":

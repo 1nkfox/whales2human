@@ -79,6 +79,13 @@ def gate(days):
             f"{date}: {len(chains)} joined tracks, {long} followed for five minutes, {inside} of them end in time; clear stops {silent}, or {strict} if a direction could be foretold to within {APART} ms"
         )
     print(f"clear stops in all: {total}; the plan needs 30")
+    print(
+        "seconds between the starts of two tracks, on average: "
+        + ", ".join(
+            f"{date} {BIN * (max(x.first for x in v) - min(x.first for x in v)) / (len(v) - 1):.1f}"
+            for date, v in days.items()
+        )
+    )
     return every
 
 

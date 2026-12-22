@@ -4,7 +4,7 @@
 
 **These public recordings cannot answer either question.** We wrote down how many cases each test needs, and pushed that before counting. Both fell far short, so neither was scored.
 
-**The count of dives still tells something.** Once a whale starts down as fast as for a hunt, it goes. Of 159 such starts on 27 tags, 158 went on below 150 m. During 25 of them another whale's coda was heard on the way down. None of those turned back.
+**The count of dives still tells something.** Once a whale starts down as fast as for a hunt, it goes. Of 159 such starts on 27 tags, 158 went on below 150 m. During 25 of them another whale's coda was heard on the way down, and none of those turned back. Slow starts are different: 9 of 22 turned back.
 
 ## Breaking off a dive
 
@@ -17,9 +17,12 @@ A **coda** is a short pattern of clicks. We asked whether a whale that has start
 | **Turned back before 150 m** | **1** | **20, on five tags** |
 | Fast descents with another whale's coda on the way down | 25 | 10 |
 | Of these, turned back | 0 | |
+| *Counted afterwards:* slow starts | 22 | |
+| *Counted afterwards:* of these, turned back before 150 m, on five tags | 9 | |
 
-- **There is almost nothing to predict.** At most about 3% of such starts turn back (95% limit). After a coda it could still be up to 14%, because 25 cases are few.
-- **The decision falls earlier,** at the surface or in the first metres. A test has to start there.
+- **After a fast start there is almost nothing to predict.** At most about 3% of them turn back (95% limit). After a coda it could still be up to 14%, because 25 cases are few.
+- **The slow starts are the open part.** Our count left them out, and @DenisSergeevitch asked for them in review. His own code finds the same nine. On tags where other whales' codas are marked, 1 of 6 turned back after such a coda and 5 of 6 without one. Twelve cases are too few to compare, and a slow start could itself be part of a response.
+- **The stop holds either way.** Fast and slow together give 10 dives broken off, and the plan needs 20.
 - **A trap for others.** Jumps in the depth record look like dives that were broken off. All ten "cases" of our first count, on 17 tags, were such jumps.
 - **Limits.** Six tags have no marks of other whales' codas, and marks may be missing on the rest. Most whales supply several descents.
 
@@ -36,7 +39,7 @@ A hunting whale clicks about twice a second, and its neighbours can probably hea
 
 A **clear stop** means: the whale was followed for five minutes, then nothing came from its direction for five minutes, while at least two others were still heard. Tracks with short gaps were joined first.
 
-- **Why so few.** The array gives a direction, not a distance. All directions span about 50 ms. A minute after a whale was last heard, one forecast in ten misses its direction by more than 1.6 to 4.4 ms, depending on the day. A new track starts every 8 to 19 seconds. So a whale that fell silent looks the same as one that was lost.
+- **Why so few.** The array gives a direction, not a distance. All directions span about 50 ms. A minute after a whale was last heard, one forecast in ten misses its direction by more than 1.6 to 4.4 ms, depending on the day. A new track starts every 7 to 17 seconds. So a whale that fell silent looks the same as one that was lost.
 - **What would be enough.** If a direction could be foretold to within 0.5 ms, these recordings would hold 53 clear stops.
 
 ## Independent recount
@@ -46,4 +49,4 @@ GPT-6.2 counted again from the two plans without seeing our scripts. It finds 18
 ## Next test
 
 - **Hunts:** pairs of tags whose shared clicks are checked in the audio, as [T-1328](../current/silence-or-schedule.md) proposes, or an array that gives positions.
-- **Dives:** the last minute before a whale leaves the surface, on recordings where every coda is marked, so that moments without a coda exist.
+- **Dives:** from the last minute at the surface on, slow starts included, on recordings where every coda is marked, so that moments without a coda exist.
