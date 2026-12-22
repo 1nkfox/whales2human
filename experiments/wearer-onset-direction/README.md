@@ -21,7 +21,7 @@ From 1,002 silence intervals, 959 wearer starts entered the parent reconstructio
 | Primary, excluding shared clicks and wearer-like IPIs from both cues | 930 | 1.70 | 1.27 | 1.34 |
 | Primary, ignoring onsets within 0.2 s on either side | 930 | 2.42 | 1.39 | 1.74 |
 
-All primary deletion fits give a lag/lead ratio above one (range 1.37–1.70). Omitting 2015-03-02, which contributes 370 starts, gives 1.37. Same-cluster control eligibility leaves 880 informative sets with more than one risk member, compared with 920 in the primary. The source screen reduces both associations and only three starts retain both cues.
+All primary deletion fits give a lag/lead ratio above one (range 1.37–1.70). Omitting 2015-03-02, which contributes 370 starts, gives 1.37. Same-cluster control eligibility leaves 880 sets with more than one risk member, compared with 920 in the primary. The source screen reduces both associations and only three starts retain both cues.
 
 | Date | Lag only | Lead only | Both | Neither |
 | --- | ---: | ---: | ---: | ---: |
