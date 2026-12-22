@@ -1,10 +1,6 @@
 # Does adding depth help distinguish calls on the same day?
 
-**Lower error can come from less variable predictions.** On manual labels,
-adding depth to the simple model reduced the within-day error by .005345.
-Prediction variance fell by .006491, enough to explain that gain even
-though the covariance contribution was negative. The automated covariance
-contribution was positive. Neither sign survived every date omission.
+**Mixed evidence.** Matching forecast spread recovers .002106 of the .005345 centered manual gain. Ranking improved on four of five mixed-label dates. The two accounting terms change together under scaling. Their separate signs cannot establish why the score changed.
 
 This is an exploratory diagnostic of [#1065](README.md) on recordings
 shared with [#345](../../theories/current/ship-noise-vowel-audit.md).
@@ -44,6 +40,31 @@ refitting. Both simple covariance terms were positive on just two dates.
 Their omission ranges were −.007817 to .004093 and −.001031 to .004796.
 Only the manual full covariance term stayed negative throughout.
 The panels overlap. Do not treat calls or label sets as independent.
+
+## Post hoc review check
+
+For each date rescale the simple depth-free predictions about their mean
+by SD(q)/SD(p) to match the depth model. This expands 061b by 1.065.
+No clipping. This uses held-out forecast distributions and is a diagnostic
+of centered error only. AUC counts ties as half a win for i versus a.
+Both checks were suggested in review after the first decomposition.
+
+| Tag | Calls | i | Total | Offset | Centered | Spread | 2 Cov | Matched gain | AUC before → after |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 061b | 358 | 151 | 0.015557 | -0.001192 | 0.016749 | -0.015455 | 0.032204 | 0.003599 | 0.955 → 0.985 |
+| 078a | 69 | 37 | 0.006177 | 0.003007 | 0.003170 | 0.014829 | -0.011660 | -0.000659 | 0.886 → 0.903 |
+| 085a | 191 | 64 | -0.009297 | -0.008310 | -0.000987 | 0.011630 | -0.012617 | -0.000327 | 0.850 → 0.931 |
+| 090a | 132 | 62 | 0.013961 | 0.001221 | 0.012740 | 0.000205 | 0.012535 | 0.000031 | 0.812 → 0.900 |
+| 106a | 22 | 2 | -0.011790 | -0.001913 | -0.009876 | 0.017466 | -0.027342 | -0.000281 | 0.850 → 0.575 |
+| 114b | 28 | 0 | 0.029853 | 0.019580 | 0.010273 | 0.010273 | 0.000000 | 0.010273 | undefined |
+
+Manual simple comparison above. Without the single-label 114b, the
+matched gain is .000473 versus .004359 with depth. On 061b spread
+increased and the covariance contribution was +.032204. Excluding
+106a, which has only two i labels, changes mean 2 Cov to +.004093.
+On 085a ranking improved while centered loss worsened. More variable
+probabilities can give better ranking without lower squared error.
+The script also prints diagnostics for the other three panels.
 
 ## Replay
 

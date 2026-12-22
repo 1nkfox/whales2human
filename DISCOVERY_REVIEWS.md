@@ -1710,7 +1710,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1017](https://github.com/DenisSergeevitch/whales2human/pull/1017). No discovery changed. [T-1017](theories/current/spectral-imitation.md) is inconclusive under the two-date rule. One exchange cannot resolve imitation across dates or change the paired-start finding.*
 
-*Reviewed 2026-12-22 in [#1172](https://github.com/DenisSergeevitch/whales2human/pull/1172). No discovery changed. The [day decomposition](experiments/depth-context/residuals.md) of [T-1065](theories/current/spectrum-depth.md) found no stable covariance gain from depth.*
+*Reviewed 2026-12-22 in [#1172](https://github.com/DenisSergeevitch/whales2human/pull/1172). No discovery changed. The [day decomposition](experiments/depth-context/residuals.md) of [T-1065](theories/current/spectrum-depth.md) found better manual ranking on 4/5 mixed dates and only partial recovery by matching spread.*
 
 *Reviewed 2026-12-21 in [#1065](https://github.com/DenisSergeevitch/whales2human/pull/1065). No discovery changed. [T-1065](theories/current/spectrum-depth.md) — The [context check](experiments/depth-context/README.md) reverses the depth gain across dates with recent labels. Within-tag improvement cannot isolate pressure or establish a recipient response.*
 

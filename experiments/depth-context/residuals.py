@@ -18,7 +18,18 @@ def parts(rows, before, after):
     alignment = 2 * mean((z-x)*(t-rate) for x, z, t in zip(a, b, y))
     assert abs(gain - offset - centered) < 1e-12
     assert abs(centered - spread - alignment) < 1e-12
-    return gain, offset, centered, spread, alignment
+    # Post hoc review diagnostic. Match each spread, allowing expansion.
+    scale = (pvariance(b)/pvariance(a))**0.5 if pvariance(a) else 1.
+    center = mean(a)
+    shrunk = [center + scale*(v-center) for v in a]
+    matched = pvariance(ea) - pvariance(v-t for v,t in zip(shrunk, y))
+
+    def auc(pred):
+        return mean((x > z) + .5*(x == z) for x,t in zip(pred, y) if t
+                    for z,u in zip(pred, y) if not u) if len(set(y)) == 2 else None
+
+    print('diagnostic', rows[0]['tag'], len(y), sum(y), scale, matched, auc(a), auc(b))
+    return gain, offset, centered, spread, alignment, matched
 
 
 groups = defaultdict(list)
@@ -26,7 +37,7 @@ with (Path(sys.argv[1]) / 'predictions.csv').open() as f:
     for row in csv.DictReader(f):
         if row['split'] == 'day':
             groups[row['panel'], row['tag']].append(row)
-print('panel baseline tag n gain offset centered spread alignment')
+print('panel baseline tag n gain offset centered spread alignment matched')
 for panel, n in [('manual_history', 800), ('auto_history', 693)]:
     days = sorted((t, g) for (p, t), g in groups.items() if p == panel)
     assert len(days) == 6 and sum(len(g) for _, g in days) == n
