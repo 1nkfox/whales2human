@@ -6386,6 +6386,8 @@ forecast slots and apply all audio screens after scoring.
 
 [Result](../theories/failed/individual-sound.md) · [Plan](individual-sound-plan.md) · [Follow-up](individual-followup.md) · [Input hashes](individual-sound.sha256)
 
+For the [simple forecasts and companion-test status](individual-bridge.md), run `python3 -I experiments/individual-check/benchmarks.py` using the included date counts. For the planned cross-deployment test, see `previous instruments latest` in the replay's `followup.txt`. The same whale, other whales and everyone give 4.322, 5.132 and 4.099 dB across three dates before balancing. The separate equal-size comparison is in `balance.txt`.
+
 Set `D` to an external input folder and `O` to an empty output folder. Use the 19 [S06](../SOURCES.md#s06-depth-and-posture) v2 sensor files under `$D/S06` named in the manifest. Put [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv`, [S58B](../SOURCES.md#s58b-spectral-labels) `codamd.csv` and [S182C](../SOURCES.md#s182c-click-spectra) `clickspec.csv` in `$D`. Use the original release bytes. Tested with Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0 and pandas 2.2.3.
 
 ```sh

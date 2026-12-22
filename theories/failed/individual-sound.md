@@ -20,7 +20,22 @@ The comparison uses the five most recent eligible calls without matching context
 | Seven development dates | 756 | 3.239 | 3.019 | 3.396 |
 | Five later dates | 140 | 2.797 | 2.525 | 2.774 |
 
-**Does that expectation follow a whale to a different deployment?** In a [follow-up](../../experiments/individual-followup.md) we could predict 251 of the same calls from strictly earlier dates for Fork, TBB, Jocasta and Laius. Using the same whale gave 4.502 dB error against 3.465 dB from all previous whales. An equal-size [mixed-history control](../../experiments/individual-check/balance-plan.md) scored 3.816 dB and beat the individual on all six test dates. Restricting references to that whale's most recent earlier date where both histories had support left three comparisons by date. The equal-size mixed history again won all three, 4.028 versus 4.394 dB. The [draw averages](../../experiments/individual-check/balanced.csv) reuse the observations. They provide no independent replications. Equipment, tag position, changing behavior and individual differences remain confounded.
+## Does that expectation follow a whale to a different deployment?
+
+In the [planned follow-up](../../experiments/individual-followup.md) we could predict 251 calls from strictly earlier dates for Fork, TBB, Jocasta and Laius. Using the same whale gave 4.502 dB error against 3.479 for other whales and 3.465 for everyone. Lower error is better. Each date has equal weight.
+
+Restricting references to the whale's most recent earlier date left 183 calls on three test dates with at least five eligible references in each group. We selected the five nearest matches in each library at its original size.
+
+| Test date and wearer | Calls | Same whale (dB) | Other whales (dB) | Everyone (dB) |
+|---|---:|---:|---:|---:|
+| 2015 day 085 · Fork | 170 | 3.290 | 5.490 | 3.322 |
+| 2015 day 097 · TBB | 6 | 5.368 | 5.865 | 5.414 |
+| 2016 day 134 · Laius | 7 | 4.307 | 4.039 | 3.560 |
+| Mean across dates | | 4.322 | 5.132 | 4.099 |
+
+The same whale beat both alternatives on days 085 and 097. Its larger loss to the pooled library on day 134 outweighed both wins. The plan required an advantage over both alternatives on average and on a majority of dates, so the prediction failed.
+
+The later [equal-size control](../../experiments/individual-check/balance-plan.md) asked how library size affected the comparison. With all earlier dates available, a mixed library beat the same whale on all six dates (3.816 dB). On the most recent earlier date, the same whale still beat other whales on 085 and 097 after balancing. A mixed library of the same size beat the individual on all three dates, 4.028 versus 4.394 dB. The [averages over 500 draws](../../experiments/individual-check/balanced.csv) reuse the observations. Equipment, tag position, behavior and individual differences remain confounded.
 
 ## Then predict the next marked role
 
@@ -38,6 +53,10 @@ Mean squared probability error (Brier score), lower is better. Score each date e
 - Rotating departures within tag and timing type and refitting gave upper tails .890 and .230 respectively (199 draws, add one). Refitting without 2 March 2015 increased error with the added term by .002836 early and .000593 later.
 - Requiring at least a second to the next start gave savings −.001764 early and +.001933 later. A 60-second history gap gave −.028091 and −.001751. We retained both failed checks.
 - A [further comparison](../../experiments/individual-followup.md) used the direction of change across each of the four gaps in five-click calls. Adding unexpected changes to raw changes raised development error from .223346 to .233840 on 247 cases and reduced later error from .297969 to .291045 on 71. It failed the joint requirement. These follow-ups reuse the same outcomes.
+
+## Companion movement and simple forecasts
+
+The companion-motion comparison in the [cross-outcome plan](../../experiments/individual-bridge.md) was not run in this study. We withdraw the unsupported statement about a previous failure. For the next-role part, forecasting the pooled training fraction gave .181634 early and .307909 later. The constant 50% forecast gave .250 in both periods. Neither comparison requires refitting the models.
 
 ## Limits
 
