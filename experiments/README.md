@@ -4264,7 +4264,7 @@ Expect three whales at 1.03, 1.02 and 0.96 m/s, mean cos +0.986 with p 0.0038, a
 ```sh
 cd experiments/adeon
 D="$HOME/whales2human-inputs/adeon"
-python3 vertical.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+python3 vertical.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
 ```
 
-Expect 1,813 pair-minutes with a correlation of +0.3549, 654 forecasts with a gain of 0.0165, partial r +0.1229 for the neighbours' depth and +0.1483 given earlier depth.
+Expect 1,818 pair-minutes with a correlation of +0.3567, 656 forecasts with a gain of 0.0167, partial r +0.1303 for the neighbours' depth and +0.1483 given earlier depth.

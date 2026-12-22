@@ -56,3 +56,14 @@ In development +0.090 (-0.013 to 0.157). My first version also looked at later r
 
 **Frozen for HAT AMAR378, JAX AMAR495, VAC AMAR510 and CHB AMAR706**, for which no track exists at this commit: the partial correlation of part 3b, given earlier depth, is above 0. It fails if the 95% interval includes 0.
 Fewer than 100 forecasts or 10 station-days is no verdict.
+
+## Outcome, 2026-12-22
+
+Of the four deployments only CHB AMAR706 entered ([table](heading-plan.md#outcome-2026-12-22)), with five pair-minutes and two forecasts. The frozen question above gets **no verdict**. All entering deployments pooled:
+
+| Part | Result | Verdict |
+| --- | --- | --- |
+| 1 | +0.357 (0.152 to 0.794), 1,818 pair-minutes on 30 station-days. Range removed +0.187 (0.042 to 0.544) | met |
+| 2 | 2-4 h +0.044, 4-12 h +0.017 | met |
+| 3a | +0.084 (-0.082 to 0.301) | **not met** |
+| 3b | +0.130 (0.056 to 0.263), 656 forecasts on 17 station-days. Frozen forecast gains 1.7% (0.8 to 3.0) | met |
