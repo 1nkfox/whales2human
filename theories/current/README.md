@@ -37,6 +37,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-124 · Reply gap](reply-gap.md) | The direction split of reply timing, frozen, on tags outside S19A, with caller–listener distance. |
 | [T-165 · Same caller, different companion](companion-addressee.md) | An expanded identity-verified archive with recording-level companion rosters clearing ≥20 informative whole-date permutations and ≥50% power, or synchronized two-recipient (`P` vs `Q`) encounters clearing the arrival-gap separation floor. |
 | [T-187 · Energy within a click](third-pulse.md) | Independent seven-click codas recorded from multiple directions with caller orientation. |
+| [T-12 · Following a heard coda](heard-coda.md) | Tagged encounters outside S01 where the listener wears the tag. An inconclusive time-mirror test is already scored. |
 | [T-295 - S01/S06 audit and NTP rangefinder](ntp-rangefinder-controls.md) | Apply the clock-free 4-timestamp NTP rangefinder (`2d/c`) on `>= 100 m` synchronized pairs to test causal emission limits; verify sensor clocks (`sw133a`) and sampling rates (`12.5 Hz`) before pairing. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
