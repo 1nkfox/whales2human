@@ -82,3 +82,36 @@ runner=$(mktemp experiments/replay1395.XXXXXX)
 git show c9ee6374f7b2403bd139ad3f46ed9d5989c07e68:experiments/id_waveform.py > "$runner"
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_pulse.py ../inputs "$runner"
 ```
+
+## Exploratory follow-ups after the primary report
+
+Two agents recorded local plans after seeing the primary scores.
+Replaying both checks reproduced the counts. Use the same command
+above with id_pulse_checks.py in place of id_pulse.py.
+
+**Specificity failed.** Shift the 30 bins within the same 441 samples.
+Require the original window to beat both alternatives overall and after
+each date removal with refitting. Mean accuracy was 50.87% at 0.1–3.1 ms,
+72.12% at 2–5 ms and 72.49% at 5–8 ms. Original minus late ranged from
+−2.79 to +7.95 points across nine refits. Early bins overlap the original.
+Late bins have shorter overlap and could capture multiples of earlier
+delays. These data do not isolate one physical mechanism.
+
+**Agreement failed.** Keep timing and the full training model fixed.
+Predict separately from odd and even matched clicks and issue their
+common label only if they agree. Compare the same number per date of
+full predictions ranked by maximum model probability, breaking ties by
+lower clip number. Require higher equal-date precision even after each
+date score deletion. Precision was 74.40% versus 73.77%, but dropping
+Feb 17 changed the difference to −1.05 points. At 162/190 decisions
+there were 39 errors versus 38. Both tests retain the closed gallery.
+See #1407 for missing identities.
+
+| Date | Early errors | Late errors | Agreements | Agreement errors | Ranked errors |
+|---|---:|---:|---:|---:|---:|
+| Jan 23 |35|17|67|13|13|
+| Jan 26 |1|1|8|0|0|
+| Feb 3 |22|21|38|15|13|
+| Feb 7 |6|6|12|7|7|
+| Feb 17 |9|6|11|4|5|
+| Feb 18 |24|0|26|0|0|
