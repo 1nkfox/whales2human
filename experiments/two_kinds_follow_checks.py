@@ -101,3 +101,67 @@ for w, (xx, h, o, bt) in data.items():
     c = np.histogram(u, [-9, -.1, .3, .7, 1.1, 1.5, 9])[0]
     sd = [u[h == v].std() for v in "ia"]
     print(f"   {w}: {len(set(o[h == 'i']))} i and {len(set(o[h == 'a']))} a codas; below -.1, to .3, to .7, to 1.1, to 1.5, above: {c}; middle {K.middle(u).mean():.3f}; sd i {sd[0]:.2f}, a {sd[1]:.2f}")
+
+print("added after the independent check")
+files = {w: v for w, v in F.NEW.items()}
+date = {"sw15_091a": "1 April 2015", "sw15_091b": "1 April 2015", "sw15_100a": "10 April 2015", "sw15_100b": "10 April 2015"}
+few = [r for r in new if not (r["whale"] == "JOCASTA" and r["z"] < 30)]
+print("  a codas above 30 m:", dict(collections.Counter(r["whale"] for r in new if r["z"] < 30)), "of", len(new) - sum(r["whale"] == "LADYO" for r in new))
+B1, T1, lo1, hi1 = F.report("  without the JOCASTA codas above 30 m", few)
+print("   rule says", F.verdict(B1, T1, lo1, hi1), "|", [(r["k"], round(r["z"]), round(r["t"])) for r in new if r["whale"] == "JOCASTA" and r["z"] < 30])
+meta = {int(float(r["codaNUM2018"])): float(r["Duration"]) for r in K.table(root, "S19A/retag.csv") if r["Focal"] == "1.0"}
+every, run = collections.defaultdict(list), {}
+for r in K.table(root, "S19A/retag.csv"):
+    if r["Focal"] == "1.0":
+        every[r["Tag"]].append((float(r["TsTo"]), float(r["TsTo"]) + float(r["Duration"]), int(float(r["codaNUM2018"]))))
+for tag, v in every.items():
+    n, end = 0, -1e9
+    for a, e, k in sorted(v):
+        n += a - end >= 10
+        end, run[k] = e, (tag, n)
+qual = [r for r in new if r["whale"] in names]
+bouts = sorted({run[r["k"]] for r in qual})
+lost = []
+for bt in bouts:
+    keep = [r for r in new if run[r["k"]] != bt]
+    _, b2, s2 = F.slopes(keep)
+    T2 = F.pooled(b2, s2)
+    if F.verdict(b2, *T2) != "repeats":
+        lost.append((bt, [r["k"] for r in new if run[r["k"]] == bt], "T %+.4f [%+.4f, %+.4f]" % T2))
+print(f"  {len(bouts)} bouts; the verdict changes without any one of {len(lost)}:", lost)
+pairs = {"TBB": "TBB and SAM", "SAM": "TBB and SAM", "LAIUS": "LAIUS and SOPH", "SOPH": "LAIUS and SOPH"}
+F.report("  whales with a shared date as one group", [dict(r, whale=pairs.get(r["whale"], r["whale"])) for r in new])
+
+from scipy import io
+press = {}
+for w, v in F.NEW.items():
+    for f in v:
+        m = io.loadmat(root + f"/S06/{f}prh{13 if f == 'sw16_134a' else 10}.mat", variable_names=["p", "fs"])
+        press[f] = m["p"].ravel(), float(m["fs"].ravel()[0])
+
+
+def at(r, shift=0.):
+    p, fs = press[r["cell"][0]]
+    return float(p[min(max(int(fs * (r["t"] + shift)), 0), len(p) - 1)])
+
+
+out = []
+for f in F.NEW["JOCASTA"]:
+    for s in range(-60, 61, 10):
+        moved = [dict(r, x=np.log(1 + max(at(r, s), 0) / 10)) if r["cell"][0] == f else r for r in new]
+        _, b2, s2 = F.slopes(moved)
+        out.append(F.pooled(b2, s2)[:2])
+print("  clock of one JOCASTA tag moved by up to 60 s: T %+.4f to %+.4f, lowest lower end %+.4f" % (min(o[0] for o in out), max(o[0] for o in out), min(o[1] for o in out)))
+new = [dict(r, speed=(at(r, 2.5) - at(r, -2.5)) / 5) for r in new]
+x, y, c = (F.centred(new, k) for k in ("x", "y", "speed"))
+got = []
+for w in names:
+    m = who == w
+    left = x[m] - c[m] * (c[m] @ x[m]) / (c[m] @ c[m])
+    got.append((left @ y[m] / (left @ left), left @ left))
+got = np.array([g for g in got if g[1] >= F.MIN_SXX])
+print(f"  vertical speed held fixed ({len(got)} whales): T %+.4f [%+.4f, %+.4f]" % F.pooled(got[:, 0], got[:, 1]))
+F.report("  descending", [r for r in new if r["speed"] > 0])
+F.report("  ascending", [r for r in new if r["speed"] < 0])
+F.report("  all whales, known and new", old + new)
+F.report("  all whales, 30 m and deeper", [r for r in old + new if r["z"] >= 30])

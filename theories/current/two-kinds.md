@@ -1,6 +1,6 @@
 # T-NNNN · Do coda "vowels" jump or slide with depth?
 
-**The `a` sound itself rises with depth.** We saw this in three tagged whales and then tested it on six others with a rule fixed beforehand. It repeated. From 10 to 100 m the loudest frequency of an `a` coda rises by about 9% (3 to 16%). Below 30 m the rise is weaker and not certain. **Whether clicks jump or slide between `i` and `a` stays undetermined.**
+**The `a` sound itself seems to rise with depth.** We saw this in three tagged whales and then tested six others with a rule fixed beforehand. It repeated, but narrowly: without three shallow codas of one whale the same rule says undetermined. The fitted slope equals about 9% from 10 to 100 m (3 to 16%). Only 16 of the 192 codas in that test were above 30 m, and from 30 m down the six whales alone do not settle it. **Whether clicks jump or slide between `i` and `a` stays undetermined.**
 
 2026-12-22 · exploratory, on reused recordings of nine whales · @solucas1 with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [First plan](../../experiments/two-kinds-plan.md) (4e09c530f) and [follow-up plan](../../experiments/two-kinds-follow-plan.md) (480f83fec), each committed before its score · [Output](../../experiments/two-kinds-output.txt) · [Replay](../../experiments/README.md#t-NNNN-two-kinds)
 
@@ -22,22 +22,26 @@ The index K, 0 for two kinds and 1 for a slide, is **0.94 (95% 0.54 to 1.23)**. 
 
 FORK and PINCHY look like a slide. But the clicks in the middle are nearly all labelled `a`: 97 of 100 by hand, none `i`, 3 without a label. They do not lie between `i` and `a`. They are `a` clicks that differ from the deep `a`. Our line mixed two things, the class and the depth.
 
-## Follow-up: the `a` sound rises with depth
+## Follow-up: does the `a` sound rise with depth?
 
-In the three whales the loudest frequency of `a` codas rose with depth inside each coda type. We fixed a test for the wearers not used so far and scored it once. The slope is the change in ln(frequency) for one unit of ln(1 + depth / 10 m), with one level for each tag and coda type.
+In the three whales the loudest frequency of `a` codas rose with depth inside each coda type. We fixed a test for the wearers not used so far and scored it once. The slope is the change in ln(frequency) for one unit of ln(1 + depth / 10 m), with one level for each tag and coda type. `a` here is the label a person gave (`handv`), not the peak count.
 
-| Whale | `a` codas | Slope |
-| --- | ---: | ---: |
-| JOCASTA | 47 | +0.072 |
-| TBB | 47 | +0.021 |
-| SAM | 38 | +0.078 |
-| FRUIT | 26 | +0.069 |
-| LAIUS | 20 | +0.023 |
-| SOPH | 14 | +0.007 |
-| **Weighted mean** | **192** | **+0.053 (95% +0.017 to +0.089)** |
-| Known whales: ATWOOD, FORK, PINCHY | 401 | +0.040, +0.090, +0.085 |
+| Whale | Days | `a` codas | Their depth | Slope |
+| --- | --- | ---: | --- | ---: |
+| JOCASTA | 24 April 2014, 12 May 2016 | 47 | 8 to 328 m | +0.072 |
+| TBB | 29 April 2014, 1 and 7 April 2015 | 47 | 8 to 268 m | +0.021 |
+| SAM | 1 April 2015 | 38 | 42 to 208 m | +0.078 |
+| FRUIT | 16 April 2014 | 26 | 65 to 455 m | +0.069 |
+| LAIUS | 10 April 2015, 13 May 2016 | 20 | 2 to 107 m | +0.023 |
+| SOPH | 10 April 2015 | 14 | 58 to 222 m | +0.007 |
+| **Weighted mean** | | **192** | | **+0.053 (95% +0.017 to +0.089)** |
+| Known whales: ATWOOD, FORK, PINCHY | 2, 26 and 31 March 2015 | 401 | 0 m and deeper | +0.040, +0.090, +0.085 |
 
-The rule asked for an interval above 0, a mean of at least 0.036 and at most one whale below 0. All held: **repeats**. On made-up sound this rule passed in 0.7 to 1.8% of tables with no rise. It passed in 62 to 79% with a rise of 0.072. LADYO was in the plan, but its seven codas span too little depth to count.
+The rule asked for an interval above 0, a mean of at least 0.036 and at most one whale below 0. All held: **repeats**. On made-up sound this rule passed in 0.7 to 1.8% of tables with no rise. It passed in 62 to 79% with a rise of 0.072. LADYO was in the plan, but its seven codas span too little depth to count. The interval leaves out one whale at a time: with n slopes, the mean without whale j is Tj, the variance (n − 1)/n · Σ(Tj − their mean)², and the limits T ± t(.975, n − 1) · its root. The weights are set anew each time.
+
+**The verdict depends on few codas (after the score, found by the independent check).** JOCASTA has the most depth range and a third of the weight. Three of her codas lie above 30 m, all from one ascent within 10 s. Without them her slope falls from +0.072 to +0.021 and the mean to +0.036 (+0.002 to +0.070). That is just under the planned 0.036, so the rule says undetermined. Of 41 bouts, leaving out either of two changes the verdict: that one gives +0.029 (−0.016 to +0.074), one of TBB +0.048 (−0.007 to +0.102).
+
+**All nine whales together (after the score)** give +0.065 (+0.039 to +0.092), and +0.033 (+0.013 to +0.054) at 30 m and deeper. This holds the three whales that gave the idea, so it is no second test.
 
 The medians show the same over all nine whales and LADYO (after the score):
 
@@ -54,20 +58,23 @@ The medians show the same over all nine whales and LADYO (after the score):
 
 `i` does not rise with `a` down to 30 m. There its slope is negative in all three whales with enough codas. An `i` click has two peaks, and which of them is louder can switch, so read this column with care. This was not planned.
 
-The authors report one correlation of depth with the spectral peak over both classes (r = .59) and expect it from an air sac that shrinks under pressure. More `a` at depth would give such a correlation alone. Our test holds the class and the coda type fixed.
+The authors report one correlation of depth with the spectral peak over both classes (r = .59) and expect it from an air sac that shrinks under pressure. More `a` at depth would give such a correlation alone. Our test holds the class and the coda type fixed. They also cite Thode et al. 2002, who saw peaks that shift with depth in the echolocation clicks of diving sperm whales. We did not read that paper.
 
 ## What we tried against it
 
-- **Depth range.** At 30 m and deeper the mean is +0.033 (−0.004 to +0.071). The rise is clearest where shallow codas take part. On `5R1` alone, all of them deep, it is +0.027 (−0.030 to +0.084). `1+1+3` alone leaves two whales, too few for an interval that says anything.
-- **Uneven whales.** TBB, LAIUS and SOPH show little. Equal weights give +0.045. Without any one whale the mean stays between +0.043 and +0.060 and its interval above 0. JOCASTA has the most depth range and a third of the weight.
+- **Depth range.** At 30 m and deeper the mean of the six is +0.033 (−0.004 to +0.071). The rise is clearest where shallow codas take part. On `5R1` alone (after the score), all of them deep, it is +0.027 (−0.030 to +0.084). `1+1+3` alone leaves two whales, too few for an interval that says anything.
+- **Uneven whales.** TBB, LAIUS and SOPH show little. Equal weights give +0.045. Without any one whale the mean stays between +0.043 and +0.060 and its interval above 0.
 - **Another measure.** The frequency centroid gives +0.042 (+0.013 to +0.072). SOPH is then below 0.
+- **Shared days (after the score).** TBB and SAM carried tags on 1 April 2015, LAIUS and SOPH on 10 April 2015. With each pair as one group the mean is +0.052 (+0.009 to +0.096).
+- **JOCASTA's clock (after the score).** The authors left her out of their depth correlation because her codas were partly misaligned in time. They do not say on which tag. With the clock of either tag moved by up to 60 s the mean stays between +0.043 and +0.056 and its interval above 0.
+- **Dive direction (after the score).** With vertical speed held fixed: +0.049 (+0.020 to +0.078), five whales. In descents alone: +0.024 (−0.023 to +0.071). Nearly all ascending codas are from JOCASTA. So depth and direction are not well separated.
 - **Runs of alike codas (after the score).** With the sounds rotated and flipped inside each tag and type, so that their order is kept, p = .0004.
 - **Time and loudness (after the score).** With time in the record held fixed inside each cell: +0.064 (+0.016 to +0.112), five whales. With loudness held fixed: +0.054 (+0.009 to +0.100), five whales.
 - **Labels (after the score).** Where the automatic label is `a` too: +0.060 (+0.017 to +0.102), five whales.
 - **FORK on two other days:** +0.126 on 52 codas.
 - **The first test.** Middle limits of .25 to .75 or .35 to .65, ends at 3 and 40 m, one value per coda and codas without first clicks all stay undetermined. A wider range (chance .1 to .9) or leaving out ATWOOD gives "slide". An axis borrowed from the other whales fails: the ends then overlap and only two whales remain. Only 60 of the 212 range clicks belong to codas with no other coda over them. Of those, 28, 72 and 70% are in the middle.
 - **Blurred clicks.** In FORK, 90% of the clicks in the middle lie further from both end sounds than most end clicks do. They are not a mix of the two ends. In ATWOOD and PINCHY it is 0 and 14%.
-- **Second program.** Written separately with pandas. It returns K = 0.938 and all slopes to four decimals. By other methods, the range clicks fit the local mean better than a mix of the two ends (1.4 log units a click, 0.6 to 2.2, driven by FORK and PINCHY), and the mean slope is +0.056 (+0.027 to +0.086).
+- **Second program.** Written separately with pandas. It returns K = 0.938 and all slopes to four decimals. By other methods, the range clicks fit the local mean better than a mix of the two ends (1.4 log units a click, 0.6 to 2.2, driven by FORK and PINCHY), and the mean slope is +0.056 (+0.027 to +0.086). The second mean is a method chosen after the score.
 
 ## Are there two kinds after all?
 
@@ -75,22 +82,26 @@ Perhaps. From 5 to 20 m both classes occur. On an axis taken from other whales, 
 
 ## What it does not show
 
-- **It names no cause.** Depth, time in the dive and state change together. Pressure on an air sac is one reading. If the sac kept its shape and only its volume followed pressure, frequency would grow with the cube root of pressure, a slope of about 0.33. That is our own rough estimate. We see a fifth of it or less.
+- **It names no cause.** Depth, time in the dive and state change together. Pressure on an air sac is one reading. If the sac kept its shape and only its volume followed pressure, frequency would grow with the cube root of pressure, a slope of about 0.33. That is our own rough estimate. Our mean is about a sixth of it, single whales 2 to 38%.
 - **It does not show that whales control the sound, or that they do not.** It says nothing about meaning or a listener.
 - The tag sits on the caller. A distant whale may hear something else.
 - Nine whales off Dominica, one team's spectra and labels, and recordings already used for other questions.
 
-**Why it matters here.** Pages that compare `a` codas across depths, or forecast a spectral peak, should hold depth fixed. A change in the sound of `a` can be a change in depth.
+**Why it matters here.** Pages that compare `a` codas across depths, or forecast a spectral peak, should hold depth fixed. A change in the sound of `a` may be a change in depth.
 
 ## What would decide it
 
-For jump or slide: clicks of both classes at one steady depth, on new tags, with an axis fixed on other whales. For the rise: tags with `a` codas of one type from the surface to 200 m in the same dive.
+For jump or slide: clicks of both classes at one steady depth, on new tags, with an axis fixed on other whales. For the rise: new whales with many `a` codas of one type above 30 m and below, on the way down and up.
 
 ## Rules settled on the way
 
 - The first plan says that checks 5 and 6 use "only" some codas. The program rebuilt the ends from them too, which left too few clicks for two of the three. We added the shares with the planned ends kept.
 - In check 6 depth 60 s earlier replaces depth everywhere, ends included. Hardly any click then lies in the middle, and K says nothing.
 - The four extra tags of check 8 went into the follow-up instead (all but sw103a, which has no labels).
+
+## Revisions
+
+2026-12-22, before publication. An independent check by a third agent recomputed the follow-up and found that its verdict rests on few shallow codas, that two pairs of whales share a day, and that the authors had set JOCASTA aside. The first draft said plainly that the sound rises. That was too strong. The planned programs and verdicts are unchanged.
 
 ## How this came about
 
