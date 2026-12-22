@@ -2095,6 +2095,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1013](https://github.com/DenisSergeevitch/whales2human/pull/1013). No discovery changed. The [coverage audit](experiments/age-spectrum.md) found most preceding callers could not be checked. Even perfect attribution would leave at most four disjoint pairs and one date per class.*
 
+*Reviewed 2026-12-22 in [#1600](https://github.com/DenisSergeevitch/whales2human/pull/1600). No discovery changed. [T-1600](theories/current/id-twoarrays.md) Both arrays are at BLE. Clock screening reused all six dates and species labels are inferred.*
+
 *Reviewed 2026-12-22 in [#1017](https://github.com/DenisSergeevitch/whales2human/pull/1017). No discovery changed. [T-1017](theories/current/spectral-imitation.md) is inconclusive under the two-date rule. One exchange cannot resolve imitation across dates or change the paired-start finding.*
 
 *Reviewed 2026-12-22 in [#1172](https://github.com/DenisSergeevitch/whales2human/pull/1172). No discovery changed. The [day decomposition](experiments/depth-context/residuals.md) of [T-1065](theories/current/spectrum-depth.md) found better manual ranking on 4/5 mixed dates and only partial recovery by matching spread.*
