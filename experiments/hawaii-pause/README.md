@@ -14,7 +14,10 @@ python3 -I experiments/hawaii-pause/score.py "$D" --tags     # 0.74, p .002
 python3 -I experiments/hawaii-pause/score.py "$D" --power    # the plan's table
 python3 -I experiments/hawaii-pause/score.py "$D" --score    # output.txt
 python3 -I experiments/hawaii-pause/checks.py "$D"           # after the score
+python3 -I experiments/hawaii-pause/risk_sets.py "$D"        # added in review: each start is compared with silences still running
 ```
+
+`risk_sets.py` compares every row of the score with a plain double loop written from the plan. Expect 152,458 comparisons, none already over, and without the call on the 1.5 ms line a raw HR of 0.894151 against 0.894152 in `recount.py`.
 
 The recount by a second agent reads its three tables from a folder `in/` beside the program, so copy it out of the checkout first:
 
