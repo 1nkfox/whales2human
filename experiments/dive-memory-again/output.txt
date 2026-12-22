@@ -92,3 +92,15 @@ $ recount.py D
 pause   9 whales, neighbours +0.033, random order -0.110, p 0.002
 depth   9 whales, neighbours +0.106, random order -0.111, p 0.001
 length  9 whales, neighbours +0.144, random order -0.109, p 0.001
+
+$ six.py GOC   (after the review)
+nine ['4400829', '4400837', '4405841', '4405843', '4405883', '4405910', '4405963', '4700837', '4810843'] added {'4405922'} {'4400829': 3, '4400837': 15, '4405841': 15, '4405843': 4, '4405883': 80, '4405910': 35, '4405922': 1, '4405963': 42, '4700837': 43, '4810843': 108}
+pause all with six 10 -0.183 against -0.199 p 0.3798
+pause the nine 9 -0.127 against -0.199 p 0.0334
+   4405922 pause [-0.7]
+depth all with six 10 -0.128 against -0.201 p 0.0854
+depth the nine 9 -0.050 against -0.200 p 0.0002
+   4405922 depth [-0.84]
+length all with six 10 -0.040 against -0.199 p 0.0004
+length the nine 9 -0.054 against -0.200 p 0.0002
+   4405922 length [0.09]

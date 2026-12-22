@@ -8,7 +8,7 @@
 
 ## The test
 
-[Movebank archive](https://doi.org/10.5441/001/1.rj857167) by Irvine, Mate, Palacios and Follett (2019), CC0: depth once a second for up to 27 days. Dives below 200 m. Ranks are taken within stretches of ten dives, 206 stretches in all, so that a slow drift over days does not count. Whales have equal weight. Chance deals out the ten dives of each stretch in random order.
+[Movebank archive](https://doi.org/10.5441/001/1.rj857167) ([S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags)) by Irvine, Mate, Palacios and Follett (2019), CC0: depth once a second for up to 27 days. Dives below 200 m. Ranks are taken within stretches of ten dives, 206 stretches in all, so that a slow drift over days does not count. Whales have equal weight. Chance deals out the ten dives of each stretch in random order.
 
 | | Neighbours | Random order | p | Rule (p ≤ .025) |
 | --- | ---: | ---: | ---: | --- |
@@ -20,7 +20,7 @@
 
 - A straight line taken out of each stretch: p ≤ .002 for all three. So it is more than a trend.
 - Without the first day of each record p = .0005. Dives from 100 m p ≤ .001. Stretches of 20 dives p = .0005.
-- **Stretches of six dives: not shown** for pause (p = .39) and depth (p = .09). Six dives hold little information, and short tags are in just that position.
+- **Stretches of six dives** (corrected after review). On the same nine whales depth is again alike (p = .0002), and pause p = .033 (.019 in the review), short of the .025 rule. We first reported p = .39 and .09, and blamed the few dives. That was wrong: a tenth whale, 4405922, has only ten dives and enters here alone, with one stretch (−.70 for pause, −.84 for depth) and a tenth of the weight ([six.py](../../experiments/dive-memory-again/six.py)).
 - One by one, depth is beyond chance (p ≤ .05) in six of nine whales, pause in six, length in eight. The whales with few dives are the unclear ones.
 - **How far back.** In stretches of 40 dives a dive still tells something about the next three (p ≤ .004). Five dives on, only length does (p = .02).
 - A second program sharing no code, with ties shared instead of broken at random, gives the same scores and p ≤ .002.
@@ -31,4 +31,4 @@ Swapping a whale's dives at random makes chance look narrower than it is. Slidin
 
 ## Limits
 
-Seven of the nine whales come from two groups of one spring. The paper already reports that the greatest depth of V-shaped dives goes with that of the dive before, over whole records, so the yes for depth is no surprise. This is about single whales. It says nothing about communication.
+Seven of the nine whales come from two groups of one spring. [The paper](https://doi.org/10.1002/ece3.3322) already reports that the greatest depth of V-shaped dives goes with that of the dive before, over whole records, so the yes for depth is no surprise. This is about single whales. It says nothing about communication.
