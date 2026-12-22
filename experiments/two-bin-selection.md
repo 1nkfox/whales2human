@@ -26,7 +26,7 @@ Both informative cases have exactly the same masked features. B starts 50 ms bef
 
 Fix a masked history with an A continuation. Write π for the model's probability of early X=1. Write p for B's nine probabilities including missing, a for total nonmissing probability and q for the eight conditional probabilities given measurement. For bin k let u_k be the conditional probability of a slower bin minus that of a faster one, with u=0 for missing. Pairwise cancellation gives Σ p_k u_k=0.
 
-The registered update multiplies p_k by 1+.5(X−π)u_k. Instead draw a fair sign S describing a common activity state. Given S, draw X with probability π+Sπ(1−π) and independently draw B's outcome with probabilities p_k(1+.5 S u_k). These are valid distributions. Marginalizing gives P(X=1)=π and E[S given X]=X−π. Thus **the entire forecast law is identical**. There is no direct effect of X on B in the construction. This statement concerns a decision at a specified history, without asserting a coherent joint sequence of all overlapping decisions.
+The planned update multiplies p_k by 1+.5(X−π)u_k. Instead draw a fair sign S describing a common activity state. Given S, draw X with probability π+Sπ(1−π) and independently draw B's outcome with probabilities p_k(1+.5 S u_k). These are valid distributions. Marginalizing gives P(X=1)=π and E[S given X]=X−π. Thus **the entire forecast law is identical**. There is no direct effect of X on B in the construction. This statement concerns a decision at a specified history, without asserting a coherent joint sequence of all overlapping decisions.
 
 ## A sharper question about observation alone
 
@@ -40,13 +40,13 @@ A latent gap distribution r independent of X must supply at least the larger mas
 
 For strength λ in [0,1] the two measured masses are a q_k[1+λ(x−π)u_k]. Let H=Σ q_k |u_k|. Because the positive and negative contributions balance, the required total is a(1+λH/2). At λ=.5 the minimum missing fraction for this exact explanation is H/(4+H).
 
-There is a sharp universal bound. On a partition of [0,1] with lengths q_k, u_k is 1−2t evaluated at the midpoint of interval k. The midpoint sum of the convex function |1−2t| is at most its integral of 1/2. Equality holds when 1/2 is a bin boundary. Thus at least **one ninth missing** always suffices for the registered strength. Some profiles need less. This is a sufficient amount of selective observation under the specified model, with no assertion that missing observations actually arose this way.
+There is a sharp universal bound. On a partition of [0,1] with lengths q_k, u_k is 1−2t evaluated at the midpoint of interval k. The midpoint sum of the convex function |1−2t| is at most its integral of 1/2. Equality holds when 1/2 is a bin boundary. Thus at least **one ninth missing** always suffices for the planned strength. Some profiles need less. This is a sufficient amount of selective observation under the specified model, with no assertion that missing observations actually arose this way.
 
 ## What the fitted probabilities allow
 
 Exact rational checks over the 202 later and 87 May nominations with a reveal allow selection alone at strength .5 in **126/202** and **59/87** respective histories. The common-state construction works at all of them. These are counts of fitted distributions, not counts of known artifacts.
 
-Require one fixed strength to admit the selection-only explanation in **every** later history. Then the greatest permitted strength is 1/22, attained as a constraint at B line 2639, rank two. For gain G at strength λ, log(1+λr) ≤ λr in each record. Hence the best such weighted later gain is at most
+Require one fixed strength to admit the selection-only explanation in **every** later history. Then the greatest permitted strength is 1/22, attained as a constraint at B line 2639, rank two. Write r=(X−π)u_k at the observed bin k when A continued and B was measured, and r=0 otherwise. For gain G at strength λ, log(1+λr) ≤ λr in each record. Hence the best such weighted later gain is at most
 
     G′(0)/22 = .0009398161 nats per decision (rounded),
 
