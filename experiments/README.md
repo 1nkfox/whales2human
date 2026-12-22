@@ -2,6 +2,18 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## A dip and recovery in acceleration after an incoming opening
+
+[T01 result](../theories/failed/acceleration-lull.md) · [Plan](acceleration-lull-plan.md) · [Calibration](acceleration-lull-checks.md) · [Vector and sample checks](acceleration-lull-artifacts.md)
+
+Use CPython 3.11+ on a little-endian host, standard library only. Put Assayag et al.'s [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV at `DATA/S19A/retagged.csv`. Put the 10 Hz [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files from Jacobs et al. for 106a, 114b, 119a, 061b, 078a, 085a, 090a, 091a, 097a, 100b, 103a and 115b in `DATA/S06` with the [original names and digests](translator/sensors.sha256).
+
+```sh
+python3 -I -B experiments/acceleration_lull.py DATA
+```
+
+The program verifies its inputs and reports cases before and after the wider wearer-click exclusion. Expect 179 earlier cases and 58 later ones after that exclusion, with nine and five post-event detections. Five-point Brier savings should be −.003413 and −.004033. The single-wave **magnitude** grid gives 0/4,100 positives. With constant-amplitude vector components at vertical amplitude .0002 the magnitude detector gives 419 positives and the dot-product version gives zero. Indices in perturbation examples start at zero on the 50-sample window. Sizes are fractions of its median.
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
