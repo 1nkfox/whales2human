@@ -890,3 +890,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#718](https://github.com/DenisSergeevitch/whales2human/pull/718). No discovery changed. [T-718](theories/failed/double-order.md) fails to beat repetition even with the best development fraction at the preselected margin.*
 
+*Reviewed 2026-12-21 in [#719](https://github.com/DenisSergeevitch/whales2human/pull/719). No discovery changed. [Scale the closing gap](theories/failed/tempo-scale.md) failed its own T03 test. Extreme pairing can induce regression to the mean. This cannot establish a production law or change W04.*
+
