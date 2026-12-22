@@ -340,3 +340,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#182](https://github.com/DenisSergeevitch/whales2human/pull/182). No discovery changed. The [caller classifier](theories/failed/acoustic-id.md) issued 21 names on later dates and all were wrong.*
 
+*Reviewed 2026-12-20 in [#190](https://github.com/DenisSergeevitch/whales2human/pull/190). No discovery changed. [Early renewal](theories/current/renew.md) occurred in 33 buzzes, none among 40 forecast targets.*
+
