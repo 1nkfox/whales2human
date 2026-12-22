@@ -161,7 +161,10 @@ def evaluate(label, groups, audit, training=None):
         print(label, name, len(test), sum(t.y for t in test), movable, rounded(losses[-1]))
         if audit:
             for t, errors in zip(test, loss.T):
-                print(json.dumps(dict(**vars(t), run=label, loss=errors.tolist())), file=audit)
+                print(
+                    json.dumps(dict(**vars(t), run=label, loss=errors.tolist()), default=int),
+                    file=audit,
+                )
     if not losses:
         return
     rates = []
