@@ -25,6 +25,60 @@ def test_edges():
     assert anchor()['file_end'] and not anchor()['full']
 
 
+def integer_check(meta, crops, decimal_rows):
+    """Rebuild eight flags from the pinned crops in integer microseconds."""
+    from bisect import bisect_left, bisect_right
+
+    def us(seconds):
+        value = seconds * 1_000_000
+        assert value == int(value)
+        return int(value)
+
+    def times(key):
+        return sorted(us(w['t0_s']) + us(d) for w in crops for d in w[key])
+
+    raw = times('truth_starts_s')
+    ref = []
+    i = 0
+    while i < len(raw):
+        j = bisect_right(raw, raw[i] + 300)
+        total = raw[i] + raw[j-1]
+        assert total % 2 == 0
+        ref.append(total // 2)
+        i = j
+    assert len(ref) == meta['n_codas'] == len(decimal_rows)
+
+    hits = times('pred_starts_s')
+    starts = [us(w['t0_s']) for w in crops]
+    ends = [s + 3_000_000 for s in starts]
+    flags = ('cue', 'reference', 'predicted', 'proxy', 'file_end', 'full',
+             'contradicted', 'strict')
+
+    def count(series, left, right):
+        return bisect_right(series, right) - bisect_right(series, left)
+
+    def matched(t):
+        return bisect_right(hits, t+45_000) > bisect_left(hits, t-45_000)
+
+    for t, row in zip(ref, decimal_rows, strict=True):
+        assert us(row['t']) == t and meta['stem'] == row['stem']
+        left, right = t + 45_000, t + 3_000_000
+        cue = matched(t)
+        actual = bool(count(ref, left, right))
+        found = bool(count(hits, left, right))
+        later = bool(count(hits, right, right + 30_000_000))
+        proxy = later and not found
+        ended = us(meta['duration_s']) <= right
+        # Coverage can drop only at a right edge of a half-open crop.
+        probes = [left, right] + [e for e in ends if left < e < right]
+        full = not ended and all(any(s <= q < e for s, e in zip(starts, ends))
+                                 for q in probes)
+        strict = proxy and any(left + 45_000 < r < right - 45_000 and
+                               not matched(r) for r in ref)
+        result = (cue, actual, found, proxy, ended, full, proxy and actual, strict)
+        assert tuple(row[k] for k in flags) == result, (meta['stem'], t)
+
+
 def check(folder):
     data = audit.checked(folder,audit.PRIMARY)
     source = {x['win_id']:x for x in data}
@@ -42,12 +96,18 @@ def check(folder):
     assert t+D('.090') < s < t+3-D('.045')
     for name,expected in [(audit.PRIMARY,(145,87,6,34,8,1)),(audit.CONTROL,(63,38,6,8,2,0))]:
         windows = audit.checked(folder,name)
+        total = 0
         stats = audit.checked(folder,audit.MANIFEST)['s04_files']
         rows = []
         for m in stats:
             group = [w for w in windows if w['stem']==m['stem']]
             if group:
-                rows.extend(r for r in audit.targets(m,group) if r['cue'])
+                source_rows = list(audit.targets(m, group))
+                integer_check(m, group, source_rows)
+                total += len(source_rows)
+                rows.extend(r for r in source_rows if r['cue'])
+        assert total == (172 if name == audit.PRIMARY else 88)
+        print('Eight source indicators agreed on', total, 'anchors in', name)
         full = [r for r in rows if r['full']]
         totals = (len(rows),sum(x['proxy'] for x in rows),sum(x['contradicted'] for x in rows),
                   len(full),sum(x['proxy'] for x in full),sum(x['strict'] for x in full))
