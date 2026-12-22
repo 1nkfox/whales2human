@@ -227,7 +227,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-962 · Rounding click times](click-rounding.md) | New matches depend on grid offset. Compare both rounding methods using independent sample-level click picks. |
 | [T-963 · All training endings](foreign-endings.md) | On new dates compare against endings from training calls matched by opening pace and shape. |
 | [T-973 · Matched endings](matched-endings.md) | Opening separation beat matched endings in four comparisons and lost twice in the Caribbean. Test on new sample-level dates. |
-| [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
 | [T-808 · Older unit histories at five clicks](coda-808.md) | Freeze a vocabulary on earlier recordings and compare older and latest leaders on new seasons with independently identified callers. |
+| [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
