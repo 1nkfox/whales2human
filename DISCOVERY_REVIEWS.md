@@ -2667,6 +2667,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1514](https://github.com/DenisSergeevitch/whales2human/pull/1514). No discovery changed. [Two tags on one whale](theories/current/two-tags-one-lag.md) measures the error of lags between tags: 2.5 s on one whale and 5.2 s on another, the second mostly from the method. Lags of a few seconds between two tagged whales need a caveat, lags of a minute or more do not. Whether the error alone could explain the Dominica medians of about 4 s depends on its assumed size: possible at 5 s, unlikely at 2.5 to 3.65 s. No listener check passed.*
 
+*Reviewed 2026-12-22 in [#1744](https://github.com/DenisSergeevitch/whales2human/pull/1744). No discovery changed and the progress bar is unchanged. [Two tags on one whale](theories/current/two-tags-one-lag.md) now says that its four Dominica dates may be three encounters. No number changes.*
+
 *Reviewed 2026-12-22 in [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402). No discovery changed. [The pause after another whale's coda](theories/current/pause-summary.md) puts 18 pages on one: what held, what fell and what is open. It has no new result.*
 *Reviewed 2026-12-22 in [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408). No discovery changed. [Whales start codas together](theories/current/joining-summary.md) puts 18 pages on one: what held, what did not hold up and what is open. It has no new result.*
 
