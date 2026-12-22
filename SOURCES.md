@@ -19,6 +19,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @zom-2018 · [PR #802](https://github.com/DenisSergeevitch/whales2human/pull/802) | [W02 equal-date sensitivity](discoveries/dive-equal-date.md) | Reuse [S01](#s01-dominica-dialogues) (Sharma et al. 2024; versioned repository `7228c8eed2cc27ddd23b74c51aeccec9d762389e`; dialogue CSV SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`) and [S06](#s06-depth-and-posture) (Jacobs et al. 2024; Mendeley Data version 2, 6 February 2024, CC BY 4.0) only through the 45 derived events in `experiments/dive-events.csv`; no raw audio, annotations or sensor traces redistributed; no new external material. |
 | 2026-12-21 | @weals-theater · [#964](https://github.com/DenisSergeevitch/whales2human/pull/964) | [T-964](theories/current/opening-effort.md) | Reuse [S01](#s01-dominica-dialogues) for seven development views, role and click screens, history fits, date/REC variation and simulated feature profiles. Use [S19A](#s19a-retagged-deployment) only for Unit and focal repetition on those dates. Check [S06](#s06-depth-and-posture) stop flags through W02 on six tags. No new archive. |
 | 2026-12-21 | @Grisha-Pochuev [#444](https://github.com/DenisSergeevitch/whales2human/pull/444) | [Social rhythm versus foraging timing](theories/failed/sonar-prefix.md) | Reuse [S82R](#s82r-recording-identifiers) historic labels and add [S-AZORES-ECHO](#s-azores-echo-foraging-clicks-and-potential-prey-traces) for one independent focal-whale deployment. Compare the original relative rule from [T-204](theories/failed/regional-rhythm.md) without retuning. No original files redistributed. |
+| 2026-12-21 | @aklto · [#877](https://github.com/DenisSergeevitch/whales2human/pull/877) | [Depth-bound credits](theories/current/depth-credit.md) | Reuse [S19A](#s19a-retagged-deployment) at `aab40e2` (SHA-256 `17b37605…9856`): `Tag`, `TsTo`, `nClicks`, `ICI1`–`ICI9` and `Focal` for 119a/b, 078a/c, 090a/b and 091a/b, to match codas between same-day tags and fit clock lines. After review, `REC` for the same rows, to give each tag's annotated files and to group calibration views by cue. Reuse [S06](#s06-depth-and-posture) v2 pressure `p` and `fs` for the same eight tags, as recorded for [T-297](#s06-depth-and-posture), to bound travel time between the two wearers. All hashes are in `experiments/depth-credit.sha256` and match `experiments/inputs.sha256`. No new external material. No rows, traces or audio redistributed. |
 | 2026-12-20 | @YuryFilipovich · [PR #306](https://github.com/DenisSergeevitch/whales2human/pull/306) | [W01 order-preserving sensitivity](discoveries/closing-gap-order.md) | Reuse [S01](#s01-dominica-dialogues), [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) as pinned by W01. Preserve first eight gaps and rotate the annotated suffix for comparison; no new audio, annotations or source files redistributed. |
 | 2026-12-21 | @weals-theater · [#998](https://github.com/DenisSergeevitch/whales2human/pull/998) | [T-998](theories/current/closing-support.md) | Reuse [S01](#s01-dominica-dialogues) for alarm, peer, ongoing-call and next-start clocks, [S19A](#s19a-retagged-deployment) for agreement and unit checks, [S06](#s06-depth-and-posture) only through W02 suspected release flags. No new recordings. Synthetic effort scenarios. |
 | 2026-12-20 | @DenisSergeevitch · launch | [W01](discoveries/closing.md), [F03](theories/failed/one-click-left.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter) · Inter-click intervals for the ending rules |
@@ -773,6 +774,11 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#856](https://github.com/DenisSergeevitch/whales2human/pull/856) | [T-856](theories/failed/hellenic-substitute.md) | Reuse [S782M](#s782m-mediterranean-dialects) Hellenic codes, dates, type labels, coda numbers, file keys, intervals and counts. Compare earlier references with other probable units that year. |
 | 2026-12-21 | @weals-theater · [#858](https://github.com/DenisSergeevitch/whales2human/pull/858) | [T-858](theories/failed/yield-diversity.md) | Reuse [S01](#s01-dominica-dialogues) historical types, [S82R](#s82r-recording-identifiers) REC and blank URN/AIS_Data check, [S782M](#s782m-mediterranean-dialects) file and coda keys, counts, gap validity, types, dates, areas and probable units. Compare diversity at fixed draw sizes. |
 | 2026-12-21 | @weals-theater · [#859](https://github.com/DenisSergeevitch/whales2human/pull/859) | [T-859](theories/failed/six-edges.md) | Reuse [S01](#s01-dominica-dialogues) historical key, Unit, dates, counts and intervals and [S782M](#s782m-mediterranean-dialects) via #845 including area, unit and clean flags for earlier-date edge alignment. No original rows redistributed. |
+| 2026-12-21 | @weals-theater · [#862](https://github.com/DenisSergeevitch/whales2human/pull/862) | [T-862](theories/failed/nearby-units.md) | Reuse [S782M](#s782m-mediterranean-dialects) as in [#845](https://github.com/DenisSergeevitch/whales2human/pull/845). Hellenic types, dates, probable units, length and gaps, contamination and position for distance ranks. No locations or raw rows published. |
+| 2026-12-21 | @weals-theater · [#867](https://github.com/DenisSergeevitch/whales2human/pull/867) | [T-867](theories/current/six-deletions.md) | Reuse [S01](#s01-dominica-dialogues) historical keys 1–4930 and [S782M](#s782m-mediterranean-dialects) analyzed codas. Dates, Unit or area, click counts, intervals, reference permutations and deletion comparisons. No source rows or positions shared. |
+| 2026-12-21 | @weals-theater · [#871](https://github.com/DenisSergeevitch/whales2human/pull/871) | [T-871](theories/failed/crossed-fives.md) | Reuse [S01](#s01-dominica-dialogues) historical keys and [S782M](#s782m-mediterranean-dialects) as in [#859](https://github.com/DenisSergeevitch/whales2human/pull/859). Date, area, length and gaps of fives and sixes for crossed reference draws. No coordinates or rows distributed. |
+| 2026-12-21 | @weals-theater · [#881](https://github.com/DenisSergeevitch/whales2human/pull/881) | [T-881](theories/failed/skew-sign.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) and [S02 v2](#s02-pacific-codas) four-click intervals, type, date, region and file or group to reconstruct which of the first two intervals was longer using their sum and the last interval. No raw calls included. |
+| 2026-12-21 | @weals-theater · [#882](https://github.com/DenisSergeevitch/whales2human/pull/882) | [T-882](theories/failed/file-vote.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) four-click intervals, type, date, region and file or group to compare pooled, date, file and reassigned file medians in log interval space. No raw calls included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4431,6 +4437,36 @@ and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 [T-859](theories/failed/six-edges.md) uses dates, area, probable unit codes, clean flags and intervals to compare first and last five clicks. No source rows or coordinates distributed.
+
+[Dictionary](https://osf.io/download/tnj3z/) SHA-256
+`223a9fe3e72b798cb7e76712496b27c2f77634a38ff8452f5ba0a69f523c7ce2`.
+Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+[T-862](theories/failed/nearby-units.md) reuses survey positions for ranking earlier sources within the Hellenic archive. No coordinates or data rows shared.
+
+[Dictionary](https://osf.io/download/tnj3z/) SHA-256
+`223a9fe3e72b798cb7e76712496b27c2f77634a38ff8452f5ba0a69f523c7ce2`.
+Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+[T-867](theories/current/six-deletions.md) compares deletion candidates against earlier five-click rhythms. No original rows or coordinates redistributed.
+
+[Dictionary](https://osf.io/download/tnj3z/) SHA-256
+`223a9fe3e72b798cb7e76712496b27c2f77634a38ff8452f5ba0a69f523c7ce2`.
+Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+[T-871](theories/failed/crossed-fives.md) compares dated fives and sixes across reference areas. No original rows or coordinates distributed.
+
+[T-881](theories/failed/skew-sign.md) compares two ways of recovering
+the order of the two opening intervals. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
+
+[T-882](theories/failed/file-vote.md) compares original and reassigned
+file membership when estimating type medians. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
 
 ## S892R Individual clocks
 

@@ -450,5 +450,9 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-856 · Older Hellenic references](hellenic-substitute.md) | Same unit gained 1.57 points vs required three. | Record independent groups in the same survey period. |
 | [T-858 · Larger recordings give more variety](yield-diversity.md) | A two-coda draw gave +2.41 points in Dominica and −10.95 in the Mediterranean. | Measure recorder duration and participants independently. |
 | [T-859 · First five of six](six-edges.md) | Earlier fives favored the opening in Dominica but neither Mediterranean area. | Check independent boundaries with matched reference banks. |
+| [T-862 · Proximity as a sampling rule](nearby-units.md) | Nearest 39.79%, latest 36.58%, uniform 40.33% across 35 dates. Nearest missed the three-point rule. | Check independent identities with matched effort at multiple sites. |
+| [T-871 · Crossed references](crossed-fives.md) | The target-area contrast reversed when reference areas changed. | Balance source area and survey years before interpreting either edge. |
+| [T-881 · Hidden opening order](skew-sign.md) | Inferred type vs direct vote 51.02% vs 54.46% in Mediterranean calls and 57.40% vs 58.43% in Pacific calls. | Retire the type step. Test direct recovery on new recordings with independently set types. |
+| [T-882 · File membership](file-vote.md) | Actual files gave 61.47% agreement vs 61.56% after regrouping and 59.92% pooled. | Retire the file effect. Seek independent labels and balanced files on new dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
