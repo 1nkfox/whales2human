@@ -3253,6 +3253,32 @@ backward search and exact fractions reproduced every selection, role
 and probability within .000000051. A whole-signal direct-form filter,
 separate window selection and rank statistic matched all three results.
 
+## Entry timing
+
+[T02-10](../theories/failed/entry-density.md) tests early versus later marked returns. The [plan](entry-plan.md) records the stages. For the main result, use the [S01 download above](#start-with-one-file) and Python 3.12. We tested on 3.12.14.
+
+```sh
+python3 -m venv "$D/entry-env"
+P="$D/entry-env/bin/python"
+"$P" -m pip install numpy==2.4.6 scipy==1.15.3 xlrd==2.0.2
+"$P" -I experiments/entry.py "$D" --details
+```
+
+Expect 95 scored entries, 9/20 early after dense openings and 32/75 after sparse ones. Mean date Brier loss is **0.24900034** from history and **0.26950607** with density. Smaller is better. The rotation tail is 2/24. Removing the busiest day and refitting gives 0.24724012 and 0.25858596.
+
+Each optional switch adds one check. For a full replay prepare all three.
+
+- `--transfer` uses the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV downloaded below. The one 2016 forecast lacks a marked return in range.
+- `--sensors` uses the [Jacobs et al. S06 version 2 archive](https://data.mendeley.com/datasets/msvscjgtfp/2). In `$D/S06` place the seven files with suffix `prh10.mat` and stems `sw14_106a`, `sw14_114b`, `sw14_119a`, `sw15_061b`, `sw15_078a`, `sw15_085a`, `sw15_090a`. With `--transfer` also include `sw16_103a`. All 95 development histories have movement data. Loss rises from 0.26566379 to 0.29025078.
+- `--may` uses the [27 original S04 worksheets](#other-recordings) in `$D/S04`. Expect 28 returns, loss 0.18112011 and 0.17294205, rotation tail 8/8. The replay compares onsets within a sheet, never across sheets.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/01abf1bbd6724ede58e8ae8c6710c88385349aa2/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged.csv"
+"$P" -I experiments/entry.py "$D" --details --transfer --sensors --may
+```
+
+The [shared checksums](inputs.sha256) cover the launch and transfer files. The replay verifies the local file `retagged.csv` against the `retag.csv` digest and checks `S06/sw16_103aprh10.mat` when transfer and sensors are both enabled. The S19A CSV and the extra S06 tag cover the same sw103a deployment used in [#37](#entry-and-movement). No manual relabelling is needed. The first six counts per tag are marks across views, selected marks, recording segments, clicks, disputed wearer marks and wearer starts. The May count starts after unlabelled and disputed sheets are removed. `--details` prints source rows (header = 1) for the previous wearer call, incoming cue and return, plus both probabilities. H and A mark errors at 0.5 for history and the added cue, respectively. F flags at most 200 ms of lead, C a competing start by forecast, E a possible echo, I an intervening start through return and X a competing click within 2 ms. See [the report](../theories/failed/entry-density.md) for all exclusions and the interpretation of the checks.
+
 ## Pulse repeat
 
 [T-192](../theories/failed/pulse-repeat.md) tests a warning on two
