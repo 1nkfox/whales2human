@@ -169,3 +169,14 @@ plausibly explain the failure. Also check the fixed scores on dates
 containing both cues, and grouping repeated named wearers. These are
 post-score arithmetic diagnostics on stored predictions. No re-fit,
 new cutoff or new prediction. Keep all results and the planned decision.
+
+### Can changing just the weight satisfy both conditions?
+
+The later main optimum without 103a was only .00000484. The plan
+requires a **positive** deletion gain, not .005 after deletion. As a
+post-score falsification, intersect the common-weight intervals giving
+at least .005 overall and strictly positive gain under each single
+deletion. A disjoint pair suffices to rule out every common weight,
+without assuming that the rotation requirement also holds. Check by
+direct loss evaluation at a separating weight. Use the same stored
+probabilities and complete panels, without fitting another model.
