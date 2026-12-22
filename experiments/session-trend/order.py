@@ -34,7 +34,7 @@ def main():
     parts = [pd.DataFrame(dict(set="S02 Pacific", day=a["loc"] + a.date, order=a.coda_number.astype(str).str.extract(r"(\d+)$")[0].astype(float), n=a.nclicks)).dropna(),
              pd.DataFrame(dict(set="S782M Mediterranean", day=b["loc"] + b.date, order=b.codanum, n=b.nclicks)),
              pd.DataFrame(dict(set="S01 catalogue " + pd.Series(span(year), index=c.index), day=c.Date.str.replace("-", "/"), order=c.codaNUM2018, n=c.nClicks)),
-             pd.DataFrame(dict(set="S28V " + pd.Series(vyear, index=v.index), day=v.LocName.astype(str) + v.Year.astype(str) + "-" + v.Month.astype(str) + "-" + v.Day.astype(str), order=np.arange(len(v)), n=v.NumClicks)),
+             pd.DataFrame(dict(set="S28V " + pd.Series(vyear, index=v.index), day=v.LocName.fillna("no place").astype(str) + v.Year.astype(str) + "-" + v.Month.astype(str) + "-" + v.Day.astype(str), order=np.arange(len(v)), n=v.NumClicks)),
              pd.DataFrame(dict(set="S19A, 21 tags by tag time", day=r.Tag, order=r.TsTo, n=r.nClicks))]
     t = pd.concat([days(p) for p in parts], ignore_index=True)
     for name, g in t.groupby("set", sort=False):

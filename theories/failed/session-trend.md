@@ -15,8 +15,8 @@ Calls in time order go to a call with fewer clicks about as often as shuffled ca
 | S782M Mediterranean | 64 | 0.76 | 6 |
 | **S01 `DominicaCodas` 2005 to 2010** | 57 | **0.14** | **55** |
 | S01 `DominicaCodas` 2011 to 2016 | 17 | 0.59 to 0.81 | 3 |
-| **S28V `FULL` 2005 to 2010**, the same recordings | 51 | **0.15** | **49** |
-| S28V `FULL`, other years | 90 | 0.56 to 0.80 | 13 |
+| **S28V `FULL` 2005 to 2010**, the same recordings | 52 | **0.17** | **49** |
+| S28V `FULL`, other years | 97 | 0.56 to 0.80 | 13 |
 
 One day of 2010 begins 5, 5, 5, 7, 7, 8, 8, 8, 8, 9, 9 and then starts again at 4, 5, 5. So **the order across different numbers of clicks is not time** in 2005 to 2010, and "early or late in the day" cannot be read from it. Counts, shapes and dates are not affected.
 
@@ -25,8 +25,8 @@ One day of 2010 begins 5, 5, 5, 7, 7, 8, 8, 8, 8, 9, 9 and then starts again at 
 Three readers took this further in [#1459](https://github.com/DenisSergeevitch/whales2human/pull/1459), with programs we have not run:
 
 - **Within one number of clicks the rows are largely grouped by caller.** @egbred finds that neighbors with the same known caller differ by 44.8 ms, against 58.7 ms when that caller's rows are shuffled, and neighbors with different callers by 146 ms either way. @yesetsissenov counts 106 changes of caller in the five-click lists, where 62 is the least possible and 576 is chance.
-- **Calls of different callers are not in time order.** In clips that share sound, the key agrees with the time in 40 of 63 such pairs of 2005 (@egbred). @abarsegov shows one pair of 18 February 2005, keys 956 and 957, where the later key starts 1.08 s earlier.
-- Order within one caller is untested in these years. In S19A, 2014 to 2016, the key follows time within one whale but not across the whales of a tag (@egbred).
+- **Calls of different callers are not in time order.** In clips that share sound, the key agrees with the time in 40 of 63 such pairs of 2005 (@egbred).
+- **Within one caller the order can fail too.** @abarsegov shows a pair of 18 February 2005, keys 956 and 957, both of caller 5703, where the later key starts 1.08 s earlier. How often that happens is not known. In S19A, 2014 to 2016, the key follows time within one whale but not across the whales of a tag (@egbred).
 
 Two merged studies score neighboring keys of these years. Both say that the key is no clock.
 
@@ -54,7 +54,7 @@ People slow down when they tire. If whales did, the place of a call in an encoun
 
 T1 failed and the pooled interval lies within ±5%, so by the plan there is *no trend worth knowing* in the length of calls. That rests on the pooled interval. The Mediterranean interval reaches beyond 5%. A second program compares the last third of a day with the first and agrees (Pacific p = .41, Mediterranean p = .09, Dominica p = .97).
 
-**Two corrections after the first scores.** `DominicaCodas.csv` spells some dates in two ways, such as `02/03/2015` and `02-03-2015`. Two of our programs took four such dates for eight days. @DenisSergeevitch found this. While fixing it we found that 3,077 Pacific calls on 33 days had been lost, because their numbers start with letters (`TON0001`). They are back in every table here. The [first output](../../experiments/session-trend/results/first/) is kept: Pacific −1.1% on 132 days, all three seas +0.4% on 253. No verdict changes.
+**Two corrections after the first scores.** `DominicaCodas.csv` spells some dates in two ways, such as `02/03/2015` and `02-03-2015`. Two of our programs took four such dates for eight days. @DenisSergeevitch found this. While fixing it we found that 3,077 Pacific calls on 55 days had been lost, because their numbers start with letters (`TON0001`). With them 33 more days reach 20 calls. `order.py` had also dropped 666 rows of S28V without a place name. They are back. They are back in every table here. The [first output](../../experiments/session-trend/results/first/) is kept: Pacific −1.1% on 132 days, all three seas +0.4% on 253. No verdict changes.
 
 ## What to preserve
 
