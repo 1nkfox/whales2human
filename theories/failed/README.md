@@ -254,5 +254,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-594 · Extra peaks before noise mixing](extra-peaks.md) | The fixed detector matched 814 of 820 annotated clicks within 3 ms. It added 3,386 unmatched peaks and recovered zero of 149 isolated trains exactly. | Validate a revised detector on independently marked new recordings before mixing noise. |
 | [T-596 Earlier clocks](early-clocks.md) | Earlier marks gave no clock for 28/206. All 178 available offsets stayed within 89.8 ms of the full estimate. The category helped on two of four dates under both clocks. | Fix clock offsets independently before scoring. |
 | [T-126 · Finer crop timing](fractional-crops.md) | No new clock in eleven names. The best weaker half reached 5/11 over all constant shifts. | Get the extraction indices before matching individual peaks. |
+| [T-599 Vertical speed matching](pace-adjustment.md) | Moving toward the other speed after fast openings gave .07277 m/s error vs .07269 after moving tempo labels. | Check both tempos within the same diving state on new pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

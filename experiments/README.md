@@ -14155,3 +14155,30 @@ and 5/11, only 225 reaching both halves. On 225 the twelve passing
 grid points retain all 56 peak links at 19,999–20,001 ms only. The
 `extra` field lists surviving reference rows from #582.
 
+## T-599 Vertical speed matching
+
+[Plan](pace-adjustment-plan.md) · [Post-score checks](pace-adjustment-check.md)
+· [Result](../theories/failed/pace-adjustment.md). Use the S01 dialogue
+file and six S06 pressure files listed under [Paired descent](#paired-descent).
+The reader checks [input hashes](inputs.sha256). Tested on Python 3.14.
+
+```sh
+python -m venv "$D/pace-env"
+"$D/pace-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/pace-env/bin/python" -I experiments/pace_adjustment.py "$D" --rows
+```
+
+Expect 97 cases, 25 fast and 392 of 696 unstratified rotations at
+least as good. Each case line gives sample shift, S01 rows A and B,
+tags, zero-based outcome start, fast flag, prior speeds A and B,
+B target and three absolute errors (B, always, fast only) in m/s.
+Rotation True preserves prior descent state. Bound True limits the
+adjustment to fast calls. Omit --rows for summaries. No manual steps.
+
+Review checks print per-link errors in the same order, the March 31
+speed trigger (.08057 m/s), and speed bands with lower bound, upper
+bound, fast flag, n, saving and wins. The March 19 opening supplies
+83.3% of the equal-date saving over B alone. Starting overlap checks
+at the first sample used by the outcome median retains 64 links if
+touching is allowed and 63 if no target sample can recur.
+

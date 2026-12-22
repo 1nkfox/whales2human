@@ -717,3 +717,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#598](https://github.com/DenisSergeevitch/whales2human/pull/598). No discovery changed. [T-126](theories/failed/fractional-crops.md) recovered no additional clock in eleven clips. Even the best constant offset fell short of half on one side. This limits a timing comparison on used recordings.*
 
+*Reviewed 2026-12-21 in [#599](https://github.com/DenisSergeevitch/whales2human/pull/599). No discovery changed. [T-599 Vertical speed matching](theories/failed/pace-adjustment.md) lost to the mean rotation within directed pairs.*
+
