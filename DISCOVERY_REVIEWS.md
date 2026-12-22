@@ -371,3 +371,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#322](https://github.com/DenisSergeevitch/whales2human/pull/322). No discovery changed. [T-322](theories/failed/contact-clock.md) qualifies the T-237 clock grid without changing its verdict.*
 
+*Reviewed 2026-12-20 in [#323](https://github.com/DenisSergeevitch/whales2human/pull/323). No discovery changed. The [T-58 selection audit](theories/current/spectral-selection.md) quantifies what one unknown tagged reply can change and rules out an apparent second data source.*
+
