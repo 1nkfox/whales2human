@@ -264,5 +264,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-613 · A more recent feeding buzz predicts a new start](buzz-order.md) | Order helped on one of four pairs over context. Updating B directly after scoring reduced error from .161133 to .160350 but lost on average without 259. | Count each received buzz once and measure prey and prior movement. |
 | [T-615 · Four clicks recover the worksheet IPI](raw-ipi.md) | 66.25% and 62.94% within 0.10 ms, below 90% on both dates. | Verify the individual pulse picks even when odd and even clicks agree. |
 | [T-617 Vertical rate gap](gap-shrink.md) | One buzz flag raised error on all four pairs. | Separate the two contributions to narrowing. |
+| [T-618 Leveling](level-pitch.md) | Reducing predicted tilt after shrinking gaps raised error on three dates and tied on one. | Verify caller identity and local arrivals with paired waveforms. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

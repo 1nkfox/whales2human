@@ -739,3 +739,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#617](https://github.com/DenisSergeevitch/whales2human/pull/617). No discovery changed. [T-617 Vertical rate gap](theories/failed/gap-shrink.md) lost to movement and buzz history on all four pairs.*
 
+*Reviewed 2026-12-21 in [#618](https://github.com/DenisSergeevitch/whales2human/pull/618). No discovery changed. [T-618](theories/failed/level-pitch.md) worsened posture forecasts in development and on a separate spent date. No listener check passed.*
+

@@ -14591,3 +14591,46 @@ gives contribution counts in both tag orders. For two-zero windows
 the first tag gives 555 positive contributions directly or 559 by
 subtraction, both 549 above 1e-9 m/min. No manual selection.
 
+## Leveling after three clicks
+
+[T-618](../theories/failed/level-pitch.md) · [plan](level-pitch-plan.md)
+· [primary](level_pitch.py) · [recount](level_pitch_check.py).
+From the root with Python 3.14.0. Reuse [#210](recipient-sex-plan.md)
+with [S01](../SOURCES.md#s01-dominica-dialogues),
+[S19A](../SOURCES.md#s19a-retagged-deployment), [S06](../SOURCES.md#s06-depth-and-posture)
+and the [S196T](../SOURCES.md#s196t-tag-inventory) roster. Input hashes
+are checked by [recipient_sex.py](recipient_sex.py). No manual selection.
+
+```sh
+D=$(mktemp -d)
+mkdir "$D/S01" "$D/S06" "$D/Assayag"
+raw=https://raw.githubusercontent.com
+curl -fsSL --retry 2 "$raw/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv" -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fsSL --retry 2 "$raw/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv" -o "$D/Assayag/roles.csv"
+tags=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+curl -fsSL --retry 2 "$tags/db0de7b4-56c8-41eb-826a-b4d0aa7cbc72/file_downloaded" -o "$D/S06/sw14_119aprh10.mat"
+curl -fsSL --retry 2 "$tags/aee25f53-1201-420d-abaf-8125b012f5c8/file_downloaded" -o "$D/S06/sw14_119bprh10.mat"
+curl -fsSL --retry 2 "$tags/db5224fd-a9de-4309-a43d-734e19d1a3d3/file_downloaded" -o "$D/S06/sw15_078aprh10.mat"
+curl -fsSL --retry 2 "$tags/ada762ea-9210-4f48-af5c-1316204ad967/file_downloaded" -o "$D/S06/sw15_078cprh10.mat"
+curl -fsSL --retry 2 "$tags/b3458fd3-b4bd-416a-ac1f-814f1c34def1/file_downloaded" -o "$D/S06/sw15_090aprh10.mat"
+curl -fsSL --retry 2 "$tags/47108743-c5e1-4ebc-a4c4-f35ef2bf8df0/file_downloaded" -o "$D/S06/sw15_090bprh10.mat"
+curl -fsSL --retry 2 "$tags/f002e98a-51bc-4a7e-adf4-414984bdb90b/file_downloaded" -o "$D/S06/sw15_091aprh10.mat"
+curl -fsSL --retry 2 "$tags/d93e9108-2c46-4301-b5cc-4563c22951cf/file_downloaded" -o "$D/S06/sw15_091bprh10.mat"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/level_pitch.py "$D" > "$D/dev"
+"$P" -I experiments/level_pitch.py "$D" --spent > "$D/april"
+for panel in dev april; do
+  tail -15 "$D/$panel"
+  "$P" -I experiments/level_pitch_check.py "$D" "$D/$panel"
+done
+```
+
+Expect mean absolute errors 6.194661 → 6.400805° and 2.847401 →
+4.808379°. The checker verifies both forecasts and outcomes and
+prints best assignment gains +0.141557° and −1.728958°. Each trial
+line gives both tags, S01 rows, B onset index, two pulse checks,
+current tilt, history, cue update, unconditional reduction, measured
+tilt, contraction and prior flattening flags. Exclusions list both rows.
+
