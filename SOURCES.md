@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-22 | @yesetsissenov · [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507) | [T-1507 Codas off California](theories/current/california-codas.md) | NOAA SWFSC audio of PASCAL 2016 [S285P](#s285p-pascal-recordings) and CCES 2018 [S279A](#s279a-california-current-audio): 1,618 two-minute files streamed, 621 for development and 997 held out, none redistributed. Rankin et al. [S285A](#s285a-adrift-markers) for species, time, drift and position to choose encounters, no position published. Click intervals and clan labels of Hersh et al. [S02](#s02-pacific-codas) for the rhythm rule, the planted codas and the clan check. |
 | 2026-12-22 | @boris-timofeenko · [#1427](https://github.com/DenisSergeevitch/whales2human/pull/1427) | [T-1427 Weber's law in call timing](theories/current/weber.md) | Reuse dates, places, clan and type labels and click intervals of even calls from Hersh et al. [S02](#s02-pacific-codas) and `DominicaCodas.csv` of Sharma et al. [S01](#s01-dominica-dialogues). The marking error comes from T-1374 and rests on Assayag et al. [S19A](#s19a-retagged-deployment). No new source and no source rows published. |
 | 2026-12-22 | @cheack · [#1443](https://github.com/DenisSergeevitch/whales2human/pull/1443) | [T-1443 The type a wearer just heard](theories/failed/wearer-heard-type.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) (`Tag`, `TsTo`, `Duration`, `guy_coda_type`, `Focal`, `IDN`, `Date`; SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856` verified in code), all tags except sw133b and sw114a. All dates spent. No new source and no source rows published. |
 | 2026-12-22 | @SeiOkami with OpenAI Codex · [#1463](https://github.com/DenisSergeevitch/whales2human/pull/1463) | [T03 · W04 with a missing first click](theories/failed/w04-first-mark.md) | Reuse dates, years and ordered intervals from Hersh et al. and the Pacific field and archive teams [S02 v2](#s02-pacific-codas), pinned SHA-256, as in the [W04 launch comparison](discoveries/fourth-click.md). Delete either marked endpoint and assess mild peer availability. No source rows redistributed. |
@@ -6347,6 +6348,11 @@ stereo recordings, disjoint in file from
 [#415](https://github.com/DenisSergeevitch/whales2human/pull/415).
 The roster pins generation, size and SHA-256.
 
+[Files with size and MD5](experiments/california-codas-files.csv) and
+[SHA-256 of the held-out ones](experiments/california-codas-held-out-files.sha256) for the
+[search for codas](theories/current/california-codas.md), same terms. File names, times and
+click intervals of leads are published. No audio redistributed.
+
 ## S285A Adrift markers
 
 **S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
@@ -6380,6 +6386,10 @@ In [#443](https://github.com/DenisSergeevitch/whales2human/pull/443)
 reuse UTC, DriftName and species for both surveys. Require 25 Pm
 marks in the first nominal minute. No locations or raw data included.
 
+In [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507)
+use UTC, species, DriftName and position of the Pm rows of both surveys
+to group detections into encounters. No table or locations included.
+
 ## S279A California Current audio
 
 **NOAA Southwest Fisheries Science Center** (2025).
@@ -6407,6 +6417,11 @@ and [#423](https://github.com/DenisSergeevitch/whales2human/pull/423),
 disjoint in file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
 [Shared drift](theories/current/shared-drift.md) measures stereo
 delays and internal waveform peaks. No audio redistributed.
+
+[Files with size and MD5](experiments/california-codas-files.csv) and
+[SHA-256 of the held-out ones](experiments/california-codas-held-out-files.sha256) for the
+[search for codas](theories/current/california-codas.md), same terms. File names, times and
+click intervals of leads are published. No audio redistributed.
 
 ## S279R California Current field methods
 
