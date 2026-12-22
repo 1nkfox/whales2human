@@ -148,7 +148,7 @@ Its choices where the plan left room:
 
 ## Post hoc
 
-[`in_step_posthoc.py`](in_step_posthoc.py) `"$D" --procs 6`, written after scoring:
+[`in_step_posthoc.py`](in_step_posthoc.py) `"$D" --procs 6`, written after scoring. Parts 4 and 5 were extended after an internal review:
 
 ```text
 == 1. Joint starts by lag, only pairs told apart by pulse interval, given everything about the last rounds
@@ -192,7 +192,12 @@ Its choices where the plan left room:
   S04 wearer: HR 0-0.15 s 1.018 (0.835 to 1.241), 4 starts against 4.8; 0.15-1 s 2.743 (2.047 to 3.675), 46 against 21.5
   S19A others: HR 0-0.15 s 1.576 (0.661 to 3.761), 23 starts against 15.6; 0.15-1 s 1.302 (1.015 to 1.671), 94 against 78.6
   without 2015-03-02: HR 0-0.15 s 1.627 (1.004 to 2.637), 34 starts against 23.6; 0.15-1 s 1.835 (1.290 to 2.611), 142 against 91.8
-== 4. A richer past, all pairs
-  step 4: HR 0-1 s 1.656 (1.293 to 2.121), log likelihood -8734.08, 172 terms
-  also the end of the others' last coda, and who led by how much: HR 0-1 s 1.675 (1.347 to 2.082), log likelihood -8713.37, 195 terms
+== 4. Other descriptions of the past, all pairs, HR 0-1 s
+  step 4: 1.656 (1.293 to 2.121)
+  also the end of the others' last coda, and who led by how much: 1.675 (1.347 to 2.082)
+  also how often both sides called in the 30 s before: 1.652 (1.277 to 2.137)
+  only silences of the same bout, step 1: 1.732 (1.374 to 2.182)
+  only silences of the same bout, step 4: 1.694 (1.288 to 2.229)
+== 5. Pull without stopping at the others' start: +0.119 (+0.051 to +0.188)
+Median time between two starts of a listener (below 12 s): 4.34 s
 ```

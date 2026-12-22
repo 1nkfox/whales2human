@@ -4,11 +4,11 @@
 
 **No. Whales do not time their next coda by how the last round went, and the last rounds explain only about 15% of the effect (−8% to 38%).** Something in the current round matters.
 
-**Hearing the other whale start is not enough either, at least in 2014–2016.** There, joint starts are as over-represented within 0.15 s as later. Trained dolphins need longer than that to answer a sound. On two days in 2018 the fastest starts are not over-represented, and a reaction would fit.
+**At least in 2014–2016, starts within 0.15 s are as over-represented as later ones, sooner than any measured dolphin reply.** That rests mainly on one date, 2 March 2015. On two days in 2018 the fastest starts are not over-represented (4 against 4.8 expected), but so few cases could not show an excess of this size.
 
 ## Why this test
 
-Near a tag, whales start codas within a second of each other about twice as often as their own rhythm predicts ([#548](https://github.com/DenisSergeevitch/whales2human/pull/548), [#737](https://github.com/DenisSergeevitch/whales2human/pull/737)). It looks like joining in. But whales call in rounds about 4.4 s apart. If each times its next coda by its own last start *and* the other's, both arrive together without reacting to anything new. [Schulz's thesis](https://hdl.handle.net/10222/84825) suggested this, since many overlapping codas start under 150 ms apart (we could read it only through a search service's summary). Two simulated whales that only correct for each other already show a "joining" of 1.6.
+Near a tag, whales start codas within a second of each other about twice as often as their own rhythm predicts ([#548](https://github.com/DenisSergeevitch/whales2human/pull/548), [#737](https://github.com/DenisSergeevitch/whales2human/pull/737)). It looks like joining in. But whales call in rounds, about 4.3 s apart (median here). If each times its next coda by its own last start *and* the other's, both arrive together without reacting to anything new. [Schulz's thesis](https://hdl.handle.net/10222/84825) suggested this, since many overlapping codas start under 150 ms apart (we could read it only through a search service's summary). Two simulated whales that only correct for each other already show a "joining" of 1.6.
 
 ## Data and definitions
 
@@ -22,6 +22,8 @@ If the other whale started 1 s *after* the listener in the last round, does the 
 
 **It moves by −0.04 s (−0.11 to +0.02), p = 0.60.** The offsets do not improve forecasts on held-out dates (gain on 6 of 16). In simulations the method finds a pull of 0.25 as 0.24 ± 0.05.
 
+Here a silence is followed only until the *other* whale starts again, because after that the listener may join in. Without that stop, joining would pass for a pull of +0.12 (+0.05 to +0.19; post hoc).
+
 ## Test 2: joining survives when the last rounds are known
 
 How much likelier is a start in the first second after another whale's start? Each row adds more of the past.
@@ -33,9 +35,11 @@ How much likelier is a start in the first second after another whale's start? Ea
 | + the pull | 1.71 (1.43–2.05) | 0.82 (0.61–1.10) | 0.64 (0.50–0.82) |
 | **+ everything about the others' last rounds** | **1.66 (1.29–2.13)** | 0.84 (0.66–1.08) | 0.66 (0.48–0.90) |
 
-Hazard ratios, with intervals that leave out one date at a time. Simulated listeners without any effect of the current round end at 1.04–1.07 in the last row. So the frozen reading is **"the current round matters"**. Adding the end of the others' last coda, and who led by how much, changes nothing (1.68, post hoc).
+Hazard ratios, with intervals that leave out one date at a time. Simulated listeners without any effect of the current round end at 1.04–1.07 in the last row. So the frozen reading is **"the current round matters"**.
 
-## Test 3: many joint starts come too soon for an answer
+Other descriptions of the past change little (post hoc): 1.68 with the end of the others' last coda and who led by how much, 1.65 with how often both sides called in the 30 s before, and 1.69 if only silences of the same bout are compared.
+
+## Test 3: many joint starts come sooner than a reply should
 
 Here only pairs count that must be two whales, because their pulse intervals differ.
 
@@ -51,11 +55,13 @@ Here only pairs count that must be two whales, because their pulse intervals dif
 | 0.5–0.75 s | 66 | 44.1 | 1.64 (0.97–2.79) |
 | 0.75–1 s | 50 | 39.3 | 1.34 (0.96–1.87) |
 
-The frozen reading is **"starts coincide faster than a reaction"**. The finer rows are post hoc. A reaction would leave the top of the table empty of extra starts, and it is not. The fastest of three trained dolphins needed 175 to 213 ms on average to answer a tone with a sound ([Ridgway 2011](https://doi.org/10.1121/1.3523431)). Nobody has measured a sperm whale's.
+The frozen reading is **"starts coincide faster than a reaction"**. It rests on 2 March 2015 (tag sw061b), which holds 28 of the 62 fastest starts. Without that date the interval is 1.00–2.64 and the reading would be "undetermined". On that tag, [#914](https://github.com/DenisSergeevitch/whales2human/pull/914) (@egbred) found two directions for all 13 pairs within 0.2 s that it could measure, so those are two whales (not recomputed).
+
+The finer rows are post hoc. A reaction would leave the top of the table without extra starts. According to the abstract of [Ridgway 2011](https://doi.org/10.1121/1.3523431), the fastest of three trained dolphins needed 175 to 213 ms on average to answer a tone with a sound. Nobody has measured a sperm whale's.
 
 **A third whale is not the trigger** (post hoc). In 56 of the 62 fastest cases no other whale had started in the 2 s before. Their ratio is 1.77 (1.34–2.34).
 
-**The two collections disagree** (post hoc):
+**The collections may differ, but 2018 is too small to tell** (post hoc):
 
 | Sure pairs only | Within 0.15 s | 0.15–1 s |
 | --- | ---: | ---: |
@@ -63,17 +69,19 @@ The frozen reading is **"starts coincide faster than a reaction"**. The finer ro
 | 2014–2016, others listen | 23, 15.6 expected | 94, 78.6 expected |
 | **May 2018, wearer listens** | **4, 4.8 expected** | **46, 21.5 expected** |
 
+With the excess of 2014–2016, about 8 starts would be expected in the last row, and 4 or fewer would still come up in 9% of cases. A third collection, the remote recordings of [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068), shows no joining at all: 6 against 7.2 expected within 0.2 s, 20 against 18.3 later.
+
 ## What this leaves
 
-- **For "joining is an answer":** the 2018 days fit. The 2014–2016 tags do not, unless sperm whales react within a few hundredths of a second.
+- **For "joining is an answer":** it fits the 2018 days. In 2014–2016 the listener would have to react within a few hundredths of a second, or to something before the first marked click.
 - **For "the whales keep a beat":** not by correcting for the last round. A tempo that both whales change at the same moment, with no trace in the rounds before, would still look like this.
 - **For "something sets off both":** possible, and not identified. It could be a sound without a mark, a movement or a touch. Our marks hold codas only.
 
-[#737](https://github.com/DenisSergeevitch/whales2human/pull/737) already saw starts within 0.2 s in 2014–2016 and none in 2018, and @aklto found no peak and no gap around zero. New here: the last rounds do not explain them.
+**Others saw parts of this before.** [#737](https://github.com/DenisSergeevitch/whales2human/pull/737) (@Takexito) found 2.1 times the expected starts within 0.2 s in 2014–2016 and no excess in 2018 (7 against 6.9), and @aklto, in that PR, no peak and no gap around zero. #737 withdrew its own "too soon for a reply" after review, because no reaction time of a sperm whale is known. We say it again only for pairs told apart by pulse interval, and as a statement about timing, not as proof that nothing was heard. In [#902](https://github.com/DenisSergeevitch/whales2human/pull/902) (@maxoon-netizen) the wearer does not usually come second. In [#865](https://github.com/DenisSergeevitch/whales2human/pull/865) (@YevgeniyMovsesov) a start the wearer had not heard yet keeps most of the effect. In [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002) (@sergey-nechaev) joint starts do not build up during an exchange, as learning each other's beat would predict. New here: the size of the pull, and that joining survives once everything about the last rounds is known.
 
 ## Limits
 
-- 2014–2016 labels were made without a documented audio check. On two hours of one tag, all 13 measured pairs within 0.2 s came from two directions ([#914](https://github.com/DenisSergeevitch/whales2human/pull/914), not recomputed).
+- 2014–2016 labels were made without a documented audio check. A missed first click would make a real reaction look too fast, and we did not test for that.
 - The 2018 part is two days and three tags. 2 March 2015 holds 42% of all starts. Without it, step 4 gives 1.87 (1.51–2.33) and the fastest starts 1.63 (1.00–2.64).
 - No new recordings. Tags are not independent whales.
 

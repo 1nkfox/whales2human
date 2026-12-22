@@ -4,7 +4,9 @@ Checks for T-1099 added after its scored run; none enters a reading. Imports in_
 1. Joint starts by finer lags: observed, expected from the last rounds alone, hazard ratio.
 2. Could both whales have reacted to a third one? The same ratios with and without a third start in the 2 s before.
 3. The fastest starts by listening direction, by cohort and without the date with the most starts.
-4. A richer past: also the time since the end of the others' last coda, and which whale led the last round and by how much.
+4. Other descriptions of the past: also the time since the end of the others' last coda and which whale led the last
+   round by how much; also how much both sides called in the 30 s before; only silences of the same bout.
+5. The pull if silences are followed beyond the others' first start of the current round, where joining can fake one.
 """
 
 import argparse
@@ -19,6 +21,7 @@ import in_step as m
 
 FINE = (0, 0.05, 0.1, 0.15, 0.3, 0.5, 0.75, 1, 2, 3, np.inf)
 BEFORE = 2.0  # s in which a third whale's start could have set off both
+BOUT = 30.0  # s; recent calling, and the pause that ends a bout
 
 
 def past(s, r, use=None):
@@ -81,6 +84,23 @@ def left_out(ce, s, r, columns, P, numbers):
     return np.array(out)
 
 
+def recent(s):
+    """Per silence: logarithms of the listener's and of the others' starts in the BOUT seconds before its last round."""
+    out = np.empty((len(s.begin), 2))
+    for i, t in enumerate(s.begin):
+        for k, x in enumerate((s.own[s.who[i]], s.d.start[s.d.of(i, "slice")])):
+            out[i, k] = np.log1p(np.searchsorted(x, t - m.ROUND) - np.searchsorted(x, t - BOUT))
+    return out
+
+
+def bouts(s):
+    """A number per silence, the same for silences of one listener without a pause of BOUT seconds between them."""
+    pauses = {w: np.append(0, np.cumsum(np.diff(x) >= BOUT)) for w, x in s.own.items()}
+    names = [(w, pauses[w][k]) for w, k in zip(s.who, s.at, strict=True)]
+    number = {x: i for i, x in enumerate(sorted(set(names)))}
+    return np.array([number[x] for x in names])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
@@ -124,14 +144,31 @@ def main():
         print(f"  {name}: HR 0-0.15 s {m.ratio(b[0], se[0])}, {O[0]:.0f} starts against {E[0]:.1f}; 0.15-1 s "
               f"{m.ratio(b[1], se[1])}, {O[1]:.0f} against {E[1]:.1f}")  # fmt: skip
 
-    print("== 4. A richer past, all pairs")
+    print("== 4. Other descriptions of the past, all pairs, HR 0-1 s")
     r = m.risk_rows(s)
-    P, now = past(s, r), m.current(r)
-    more = np.column_stack([P, richer(s, r)])
-    for name, X in (("step 4", P), ("also the end of the others' last coda, and who led by how much", more)):
-        fitted, ll = m.fit(ce, np.column_stack([now, X]), r)
-        se = m.spread(left_out(ce, s, r, now, X, lambda beta: beta[:1]))
-        print(f"  {name}: HR 0-1 s {m.ratio(fitted[0], se[0])}, log likelihood {ll.sum():.2f}, {X.any(0).sum()} terms")
+    whole, P, bout = np.ones(len(r["t"]), bool), past(s, r), bouts(s)
+    same = bout[r["silence"]] == bout[r["silence"][r["is_start"]]][r["start"]]
+    ended, called = np.column_stack([P, richer(s, r)]), np.column_stack([P, recent(s)[r["silence"]]])
+    for name, X, keep in (
+        ("step 4", P, whole),
+        ("also the end of the others' last coda, and who led by how much", ended, whole),
+        ("also how often both sides called in the 30 s before", called, whole),
+        ("only silences of the same bout, step 1", P[:, :0], same),
+        ("only silences of the same bout, step 4", P, same),
+    ):
+        q = {k: x[keep] for k, x in r.items()}
+        now, X = m.current(q), X[keep]
+        b = m.fit(ce, np.column_stack([now, X]), q)[0][0]
+        print(f"  {name}: {m.ratio(b, m.spread(left_out(ce, s, q, now, X, lambda beta: beta[:1]))[0])}")
+
+    s.first = np.full(len(s.first), np.inf)
+    pulls = [m.Clock(s, s.date != x, s.offsets).pull for x in ("", *np.unique(s.date))]
+    half = 1.96 * m.spread(np.array(pulls[1:]))
+    print(
+        f"== 5. Pull without stopping at the others' start: {pulls[0]:+.3f} ({pulls[0] - half:+.3f} to {pulls[0] + half:+.3f})"
+    )
+    rhythm = s.whole[s.d.event & (s.whole < m.FAR)]
+    print(f"Median time between two starts of a listener (below {m.FAR:.0f} s): {np.median(rhythm):.2f} s")
 
 
 if __name__ == "__main__":

@@ -24257,5 +24257,5 @@ Tested with Python 3.13.3 on macOS. The scored run takes about 5 minutes with 8 
 - **Gate.** The three anchors pass (hazard ratios 0.775679, 0.676369 and 0.729940). 275 rows left out, 3,407 remain, 2,571 of them clear. 2,999 silences and 2,800 starts.
 - **Scored run.** Pull −0.040 (−0.105 to +0.024), p 0.6020. Hazard ratio 0–1 s from 1.806 (1.568 to 2.080) to 1.656 (1.289 to 2.128). Clear pairs 1.719 (1.322 to 2.237) at 0–0.15 s and 1.486 (0.969 to 2.281) at 0.15–1 s. "READING 1: no pull shown", "READING 2: the current round matters", "READING 3: starts coincide faster than a reaction".
 - **Recount.** The same counts and readings, 1.635927 (1.302519 to 2.054677) in the last step.
-- **Post hoc.** 22, 19 and 21 clear starts in the first three steps of 0.05 s, against 15.2, 13.5 and 12.1 expected.
+- **Post hoc.** 22, 19 and 21 clear starts in the first three steps of 0.05 s, against 15.2, 13.5 and 12.1 expected. Other descriptions of the past give 1.652 to 1.694. Without the stop at the others' start, the pull is +0.119.
 
