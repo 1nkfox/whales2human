@@ -10991,3 +10991,59 @@ gaps these are 0.555556, 0.472222, 0.524155 and 0.525463. Both tails
 include the original. The ratio summaries and hypothetical independent-pair
 calculation have no part in selection or scoring.
 
+## Pulse spacing before joining
+
+[T-552](../theories/failed/before-joining.md) · [First plan](before-joining-plan.md)
+· [Voice comparison](join-voice-plan.md) · [Stereo](join-stereo-plan.md)
+· [Phase](join-phase-plan.md).
+
+From the repository root, use Python 3.14 (tested on 3.14.6).
+Manually obtain the original files under `$D`, outside this tree.
+Keep original line endings. Both scripts verify SHA-256.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) at 7228c8e,
+  `S01/DominicaCodas.csv` for dates.
+- [S19A](../SOURCES.md#s19a-retagged-deployment) at aab40e2,
+  `S19A/dswp-2014-2016-retagged-maor-2025.csv` (or `S19A/roles.csv`).
+- For stereo only, [S07](../SOURCES.md#s07-wham-clips) at
+  [WhAM a2e5d6d](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be).
+  Place the 47 files in `S07/` under the names in
+  [recipient/wham.csv](recipient/wham.csv) with tag 061b.
+  [Checksums](lead-runs/clips.sha256). Print the exact list with
+  `awk -F, '$3=="061b"{print $2}' experiments/recipient/wham.csv`.
+
+~~~sh
+python3 -I experiments/before_joining.py "$D"
+python3 -m venv "$D/venv552"
+"$D/venv552/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/venv552/bin/python" -I experiments/join_stereo.py "$D" --phase
+~~~
+
+The first script uses only the standard library. Add `--cases`
+to print all 1,774 intervals by S19A line (header = 1), prior end,
+follow-up in seconds, return line and cue indicator. Compare with
+`--cases` from [#548 at 36fade3c](https://github.com/Takexito/whales2human/blob/36fade3cb71c2c0f436b6e0739323cee3e2998b8/experiments/join_cycle.py)
+by origin line. Neither that program nor its output is required.
+
+The S01 Date field mixes day/month/year and day-month-year.
+For 2 March 2015, 902 rows use slashes and 303 use hyphens.
+The existing reader normalizes both before assigning dates.
+
+Expect 1,617 returns, 275 cued. N/F/? mean near, far or unknown.
+The review section at the end of the first script prints the four
+transition counts NN, NF, FN and FF before the wait filter, with
+and without prior overlap. With overlap retained expect 94, 26,
+31, 119 versus 335, 107, 106, 748. Applying uncued transition
+rates to cued prior counts gives 109.56849 expected near returns.
+The conditional paired reference uses the nine discordant pairs.
+No stereo files are needed for this added comparison.
+The 38 matched pairs give −.045238 across nine dates and 320/512
+sign flips. Expect 319 cross-tag links, none for the 275 cue-return
+pairs. Expect 156.3488 cued at equal elapsed time on the tag,
+183.5428 for local voice, 195.8610 for voice and prior. Excluding
+intersecting spans leaves 247 vs 149.392 on 1,429 and 55 vs 43.359
+on the 892 separate-prior returns with controls. Stereo gives
+32 groups, three covered pairs, two abstentions and no integer
+delay difference for 79/80. Phase gives rank 2/126 (.153870 vs
+.157914 best). Keep the original source labels.
+

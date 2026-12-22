@@ -584,3 +584,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#551](https://github.com/DenisSergeevitch/whales2human/pull/551). No discovery changed. [T-551](theories/failed/turn-timing.md) found no support for the timing prediction in this sample (12/31). The review interval highlights uncertainty on six reused dates. The listener stage stays open.*
 
+*Reviewed 2026-12-21 in [#552](https://github.com/DenisSergeevitch/whales2human/pull/552). No discovery changed. [T-552](theories/failed/before-joining.md) missed its frozen criterion in 38 pairs. The [review](https://github.com/DenisSergeevitch/whales2human/pull/552#pullrequestreview-6438825768) prompted an uncued comparison and an explicit uncertainty qualification. A ten-point shift remains unresolved. The nine-click stereo example does not establish two callers or change the existing timing findings.*
+

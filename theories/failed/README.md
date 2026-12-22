@@ -199,5 +199,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-542 · Level and duration](level-duration.md) | A signed change in received voltage made the wearer duration forecast worse on both dates. | Check direct arrivals, range and orientation on new tags. |
 | [T02 · Another onset times the next wearer return](onset.md) | A 100 ms forecast improved on two of three later dates but lost on average on seven earlier dates. Raising the 200 ms probability hurt 91 of 96 later forecasts. | [Five more dates improved](onset.md#six-additional-recording-dates), but three of six fell short of ten returns. Seek new independently assigned pairs. |
 | [T-551 · Lower net rotation after the other voice](turn-timing.md) | Unsupported here. The later window won 12/31 comparisons with the wearer's own ending on six dates. Reassigning delays worked at least as well on dates with multiple pairs. | Keep both clocks and verify long pauses on new localized pairs. |
+| [T-552 · Pulse spacing shifts toward the wearer at a return](before-joining.md) | −4.52 points across nine dates vs +10 required. Pooled +7.89. Effect size unresolved. | Verify source continuity before interpreting an apparent join. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
