@@ -72,6 +72,27 @@ def summarize(groups):
     return total,better,mixed
 
 
+def within_day(runs):
+    # Post hoc. Hold B totals by run but fix the number responding
+    # positively at any eligible cue only across the day. Score range
+    # before knowing that total, by convolution of possible allocations.
+    cur = {0:(0,0)}
+    for g in runs:
+        n,p = len(g),sum(x.bit for x in g)
+        a,b = (sum(x.cue==u for x in g) for u in (1,-1))
+        nxt = {}
+        for k in range(max(0,p-(n-a-b)),min(a+b,p)+1):
+            # Agreements = b-k+2j with j positives at positive cues.
+            lo,hi = b-k+2*max(k-b,0),b-k+2*min(k,a)
+            for before,(left,right) in cur.items():
+                key = before+k
+                pair = left+lo,right+hi
+                u,v = nxt.get(key,pair)
+                nxt[key] = min(u,pair[0]),max(v,pair[1])
+        cur = nxt
+    return max(hi-lo for lo,hi in cur.values())
+
+
 def sensitivities(root):
     data = api['records'](root)
     late,alt = api['LATE'],api['ALT']
@@ -81,6 +102,7 @@ def sensitivities(root):
         tables = {t:groupings(data,t,mode) for t in sorted(set(chain.from_iterable(views)))}
         for tags in views:
             print(mode,tags[0],tags[2])
+            print('run totals with daily cue margin',sum(within_day(tables[t][0]) for t in tags))
             for i,key in enumerate(('run','REC','date')):
                 stats = [summarize(tables[t][i]) for t in tags]
                 total = sum(v for v,_,_ in stats)
