@@ -8,6 +8,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
 | [T-1144 · Staying away from an earlier stroke count](stroke-break.md) | Buzz update lost on three of four pairs. | Verify pre-cue pace and arrivals. |
 | [T-1153 · Uneven clicks predict a bend in depth](click-brake.md) | Missed 1% on both later dates. Shifted cues did better. | Use pressure on a fixed grid. |
+| [T-1173 · Later buzz, later slowdown](buzz-travel-order.md) | The order update lost to B’s history on all four pairs and to both histories on three. | Compare two future depth changes after verified arrivals. |
 | [T02 · Disagreement cancels a change of pace](veto.md) | Third-click error rose from 16.74 to 17.30 ms. | Measure arrivals and prior movement independently. |
 | [T02 · Disagreement predicts reversal](reversal.md) | No common cue weight met both motion-adjusted criteria on 48 later turns. | Test the gain over B's recent reversal rate on localized pairs. |
 | [T-1042 · Partner switches and spectrum](voice-context.md) | Of 121 eligible replies, only two of 65 groups had both transitions (three manual switches). Neither showed a change. No verified change of partner qualified. | Seek independently localized trios with repeated turns. |

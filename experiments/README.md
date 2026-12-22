@@ -16021,6 +16021,36 @@ and none had an unknown outcome left. Dates denote deployment groups.
 | 2019 Sep 12 · 255 | 1551 | 245 | 358 | 220 | 476 | 173 | 0 | 79 |
 | 2019 Sep 16 · 259 | 1715 | 379 | 313 | 637 | 124 | 137 | 0 | 125 |
 
+## T-1173 Buzz order and vertical travel
+
+[Plan](buzz-travel-order-plan.md) · [result](../theories/failed/buzz-travel-order.md)
+· [overlap check](buzz-travel-order-audit.md) · [PR #1173](https://github.com/DenisSergeevitch/whales2human/pull/1173)
+
+From the repository root, put the two original releases in an external
+directory. Use [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+`Manuscript_mtab_etab.Rd` and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+`Supplementary_data.Rdata` at 0a36e4c7. The [#613 download commands](#feeding-buzz-order)
+use these same files. Both scripts verify their SHA-256 digests before
+parsing. No manual scoring or supplied R code. Tested on Python 3.11.9.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -m venv "$D/travel-env"
+P="$D/travel-env/bin/python"
+"$P" -m pip install numpy==1.26.4 pandas==2.2.3 scipy==1.16.2 rdata==1.0.0 xarray==2024.11.0
+"$P" -I experiments/buzz_travel_order.py "$D" --cases "$D/travel.csv"
+"$P" -I experiments/buzz_travel_check.py "$D" "$D/travel.csv"
+```
+
+Expect 372 fit and 634 test decisions (329, 101, 79, 125), mean
+log losses .684801 / .693719 / .702224 for B / both / both plus order,
+1,874 of 1,999 rotations at least as good, and `RETIRE`. The scorer
+prints coverage, exclusions, shifts, disjoint results and counts for
+shared marks. Keep the CSV private. It gives each pair of R row names
+(ra starts A's second minute, rb starts B's forecast), lag in seconds,
+step magnitudes, flags, probabilities and losses. The checker rebuilds
+the case set and refits the models independently.
+
 ## Four-click IPI
 
 [T-615](../theories/failed/raw-ipi.md) · [Plan](raw-ipi-plan.md) · [Code](raw_ipi.py).
