@@ -13991,3 +13991,45 @@ assignments. The cue block uses hand labels. Case lines give fit,
 S19A row, caller, recipient, zero-based recipient sample and both
 squared errors (baseline then added category). No manual scoring.
 
+## First handoff
+
+[T-589](../theories/failed/first-handoff.md) · [Plan](first-handoff-plan.md) · [Later checks](first-handoff-checks.md) · [S04](../SOURCES.md#s04-may-recordings)
+
+From the linked team folders put the 27 original launch .xls files
+in [inputs.sha256](inputs.sha256) and 27 corresponding .flac files in
+[may-audio.sha256](may-audio.sha256) under `$D/S04/`. Keep the names.
+The program verifies both lists. Tested with Python 3.12.16,
+NumPy 2.3.5, xlrd 2.0.1 and FFmpeg 7.1.6 on PATH.
+
+```sh
+python3 -I experiments/first_handoff.py "$D" --details
+```
+
+Expect 758 starts, 303 tested, shape vs level balanced accuracy
+0.73319 vs 0.79731 and 0.71047 vs 0.97222. No manual scoring.
+Detailed rows identify target, prior Focal 0 and 1 rows, switch truth
+and decisions (1 means switch), clean and close flags, absolute target
+class, worksheet intensity, log peak deviation in PCM units and whether
+another mark occurs within 3 ms. The offline intensity output uses
+index 12 for the supplied field and 13 for the measured log peak.
+The fixed `EARLIER` exclusion lists are the two row numbers in each
+of 99 retained pairs printed by the [#587 frozen scorer](https://github.com/weals-theater/whales2human/blob/9327747f0670449b8c65640a44d8601ef8bf3061/experiments/pulse_partition.py)
+on the same inputs. Used only for the last two subset checks.
+
+The [review checks](first-handoff-review.md) additionally use SciPy.
+Tested again with Python 3.14.6 and FFmpeg 9.0.2 on PATH.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2
+.venv/bin/python -I experiments/first_handoff.py "$D" --details
+.venv/bin/python -I experiments/first_handoff_review.py "$D"
+```
+
+Expect 303 original, 371 intensity-only and 256 coverage-matched
+decisions. Shape scores 66.92% and 67.07% on all numeric intensities,
+69.22% and 67.07% with binary coverage. The separate shape exchange
+gives 62.52% and 67.25%. The script reports file resampling ranges,
+invalid draws, repeat uncertainty, displaced slots and all restrictions.
+No manual thresholds or label changes are needed.
+

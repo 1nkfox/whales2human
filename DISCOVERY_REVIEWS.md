@@ -705,3 +705,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#588](https://github.com/DenisSergeevitch/whales2human/pull/588). No discovery changed. [T-588 April training](theories/failed/april-training.md) failed the date omission check on reused pitch targets.*
 
+*Reviewed 2026-12-21 in [#589](https://github.com/DenisSergeevitch/whales2human/pull/589). No discovery changed. [T-589](theories/failed/first-handoff.md) found that first-click level outperformed shape for existing role labels on both May dates. The review control recovered 66.92% and 67.07% shape accuracy on labels made entirely from intensity. Neither method independently identifies a caller.*
+
