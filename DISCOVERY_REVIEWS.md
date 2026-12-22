@@ -1694,6 +1694,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#981](https://github.com/DenisSergeevitch/whales2human/pull/981). No discovery changed. [Fourth click on May peaks](theories/current/peak-returns.md) tests marked returns after they begin. Only two median crossings and no maximum events among 51 shared answers.*
 *Reviewed 2026-12-21 in [#982](https://github.com/DenisSergeevitch/whales2human/pull/982). No discovery changed. [Peak selection](theories/failed/peak-choice.md) predicts annotation choice among nearby trains on reused recordings. It cannot identify a direct arrival or settle a source.*
 *Reviewed 2026-12-21 in [#983](https://github.com/DenisSergeevitch/whales2human/pull/983). No discovery changed. [Remote endings](theories/current/remote-endings.md) challenges a measurement threshold in #975. Neither annotation source supplies the independent coverage for a listener test.*
+
+2026-12-22 · @weals-theater · [#1231](https://github.com/DenisSergeevitch/whales2human/pull/1231). No discovery changed. [T-1231](theories/failed/coda-1231.md) Weights can magnify the influence of an end seen in just 100 of 15,000 phases. These are repeated views of two dates.
+
 *Reviewed 2026-12-21 in [#984](https://github.com/DenisSergeevitch/whales2human/pull/984). No discovery changed. [Older wearer call](theories/failed/older-call.md) did not predict a reliable return to earlier rhythms across May dates.*
 
 2026-12-22 · @weals-theater · [#1223](https://github.com/DenisSergeevitch/whales2human/pull/1223). No discovery changed. [T-1223](theories/failed/coda-1223.md) A 100 ms mark shift changes trigger membership sharply. No new encounter, reception time or response.
