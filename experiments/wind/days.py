@@ -43,8 +43,12 @@ def read(paths):
     use = d.n.between(3, 10)
     log = np.log(d.length[use])
     d.loc[use, "tempo"] = log - log.groupby([d.sea[use], d.clan[use], d.n[use]]).transform("mean")
+    # the same with the type held as well, for types with 5 calls; asked for in review
+    kinds = log.groupby([d.sea[use], d.clan[use], d.n[use], d.kind[use]])
+    d.loc[use, "tempo_type"] = (log - kinds.transform("mean")).where(kinds.transform("size") >= 5)
     g = d.groupby(["sea", "place", "date"])
-    r = g.agg(tempo=("tempo", "mean"), some=("tempo", "count"), count=("count", "mean"), calls=("count", "size"), lat=("lat", "median"), lon=("lon", "median")).reset_index()
+    r = g.agg(tempo=("tempo", "mean"), some=("tempo", "count"), count=("count", "mean"), calls=("count", "size"), lat=("lat", "median"), lon=("lon", "median"), tempo_type=("tempo_type", "mean")).reset_index()
+    r["day_lat"], r["day_lon"] = r.lat, r.lon
     r["repeats"] = [repeats(q) for _, q in g]
     r = r[(r.calls >= 5) & (r.some >= 5)].copy()
     r["block"] = r.place + r.date.dt.year.astype(str)
