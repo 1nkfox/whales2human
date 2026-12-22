@@ -466,3 +466,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#442](https://github.com/DenisSergeevitch/whales2human/pull/442). No discovery changed. The [depth-weighted buzz forecast](theories/failed/buzz-layer.md) recovered only part of the paired model’s error increase. [Review checks](experiments/buzz-layer/README.md#review-checks) on the same pairs found no reliable gain over B alone. No listener check passed.*
 
+*Reviewed 2026-12-21 in [PR #448](https://github.com/DenisSergeevitch/whales2human/pull/448). No discovery changed. The [interleaved forecast](theories/failed/interleaved-start.md) lost on both May dates and on eight of nine later S19A openings. The early advantage over Last was uncertain. No progress check passed.*
+
