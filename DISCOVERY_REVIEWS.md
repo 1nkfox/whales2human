@@ -797,3 +797,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#659](https://github.com/DenisSergeevitch/whales2human/pull/659). No discovery changed. [Within-type timing](theories/current/clan-pairs.md) favored keeping clan labels over swapping in an already classified archive. It tests no launch endpoint, supplies no independent labels and adds no stage check.*
 
+*Reviewed 2026-12-21 in [#660](https://github.com/DenisSergeevitch/whales2human/pull/660). No discovery changed. [T-660](theories/failed/lag-window.md) found that extrapolating prior timing offsets missed the planned coverage on reused dates. It does not identify a recipient or a direct path.*
+
