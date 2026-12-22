@@ -33164,3 +33164,7 @@ joins boundaries by time and solves augmented least squares. Expect
 1,899 matching decisions, H/C/F errors .179207/.179847/.179157.
 No manual labels or source redistribution.
 
+## Feeding-buzz issue-time coverage (T01 / #1296)
+
+[Plan](buzz-issue-gates-plan.md) · [Report and exact replay](../theories/failed/buzz-issue-gates.md#exact-replay-and-credits) · [Scorer](buzz_issue_gates.py) · [Independent check](buzz_issue_gates_check.py). Reuse pinned S160W and #1038 parent/reader. From root run `python3 experiments/buzz_issue_gates.py "$D/Supplementary_data.Rdata" --details "$D/issue-gates.csv"`, then `python3 experiments/buzz_issue_gates_check.py "$D/Supplementary_data.Rdata" --details "$D/issue-gates.csv"`. Expect 1,767 issued, 1,766 measurable, 1,738 exact parent and 28 new (1.59%); 1,759 target-baseline sensitivity. Enlarged joint 37.112835 → past 37.173030 m vs own 36.562568 m; relative gain −0.1622%, parent −0.1571%. Both screens fail. Independent forward walk and augmented least squares check all issued cases and 29,854 predictions. No source data distributed.
+

@@ -655,5 +655,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T01 · Rise after a slow click](slow-ascent.md) | Predicting a shallower recipient depth raised error by 2.77 m, by 7.62 m with a timing margin. | Seek exact slow-click times and measured arrivals before recipients start to turn. |
 | [T02 · Paired drifters](paired-drifters.md) | No forecast possible. Twenty matches on four channels could be a single train. | Test clock alignment separately and reject drifting echoes. |
 | [T02 · Late arrivals](late-arrivals.md) | After a late click, adding 20 ms made forecasts worse on all nine supported 2018 dates. | Resolve earlier competing returns and identify callers independently. |
+| [T01 / #1296 · Issue-time buzz eligibility](buzz-issue-gates.md) | 28/1,766 targets added (1.59%); past cue raises RMSE 37.113 → 37.173 m, own 36.563 m. Future-gate selection does not materially change the #1038 result. | Keep future data out of issuance; test on new independently synchronized close pairs with measured arrivals. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
