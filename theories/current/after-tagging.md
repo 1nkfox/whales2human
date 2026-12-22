@@ -1,9 +1,9 @@
-# T-NEW · Companions still left the surface together after the first three hours of tagging
+# T-1546 · Companions still left the surface together after the first three hours of tagging
 
 **Joint departures outlast the first hours.** From the third hour after tagging on, two companions left the surface within a minute of each other 6 times, against 0.8 by chance (p = .0009). In the first three hours it was also 6, against 0.6.
 So the joint departures of [T-1384](https://github.com/DenisSergeevitch/whales2human/pull/1384), T-1405, T-1428 and T-1526 are **not just a first shock from the tags.** This does not say how the whales do it, and a boat that stayed near them is not ruled out.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/after-tagging/plan.md)
+@Danikanik · [#1546](https://github.com/DenisSergeevitch/whales2human/pull/1546). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/after-tagging/plan.md)
 · [output](../../experiments/after-tagging/output.txt) · [replay](../../experiments/README.md#after-tagging)
 
 ## Why we asked
