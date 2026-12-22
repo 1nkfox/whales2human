@@ -89,6 +89,55 @@ def fixed(panels,mode,which):
             print('fixed clocks, multiplier, power bracket',len(ix),m,'%.8f %.8f'%(lo,hi))
 
 
+def coverage(root,panels,mode):
+    """Retrospective labelling stress. Change targets, never rebuild histories."""
+    from csv import DictReader
+    from collections import defaultdict
+    from bisect import bisect_left
+    rows,bad,_ = api['inputs'](root)
+    raw = api['checked'](root/'S19A/retagged.csv',api['TABLE'])
+    rec = {i:r['REC'] for i,r in enumerate(DictReader(raw.decode().splitlines()),2)}
+    s,step = api['S'],api['STEP']
+    edge, ongoing = [],[]
+    for tag in api['TEST']:
+        by_rec = defaultdict(list)
+        previous = {}
+        for t,line,wearer,marks in sorted(rows[tag]):
+            if mode=='clean' and line in bad:
+                continue
+            by_rec[rec[line]].append(t)
+            if wearer:
+                assert t not in previous
+                previous[t] = rec[line]
+        for tick,*_ in panels[tag,mode]:
+            series = by_rec[previous[tick.previous]]
+            j = bisect_left(series,tick.now+step)
+            edge.append(j==len(series) or series[j]>tick.now+10*s)
+            ongoing.append(tick.history[20]>0)
+    x,y,a = make(panels,api['TRAIN'],mode)
+    u,v,(day,bout,c,e,d,_) = make(panels,api['TEST'],mode)
+    beta = train(x,y)
+    slope = train(a[4,:,None],y,x@beta,False)[0]
+    z = u@beta
+    delta = api['loss'](z,v)-api['loss'](z+slope*d,v)
+    active = c*e>0
+    edge = np.array(edge)
+    free = edge & (v==0)
+    if mode=='main':
+        assert sum(edge)==948 and sum(free)==926 and sum(ongoing)==186
+    print(mode,'edge rows, active, active hits, recent own click rows, active with recent click',
+          sum(edge),sum(edge & active),sum(v[edge & active]),sum(ongoing),sum(ongoing & active))
+    change = np.where(free,slope*d,0.)
+    def gain(x):
+        return round(float(1000*api['means'](x,day).mean()),9)
+    print('fixed-prediction range per 1000',gain(delta+np.minimum(change,0.)),
+          gain(delta+np.maximum(change,0.)))
+    for subset in (~edge,~np.array(ongoing)):
+        print('in subset, active, hits, equal-date gain on represented clocks',
+              sum(subset),sum(subset & active),sum(v[subset & active]),
+              round(float(1000*api['means'](delta[subset],day[subset]).mean()),9))
+
+
 def prospective():
     normal = NormalDist()
     c = sqrt(2*pi)/4
@@ -115,5 +164,6 @@ if __name__=='__main__':
     prospective()
     data = api['prepare'](Path(sys.argv[1]))
     for mode in ('clean','main'):
+        coverage(Path(sys.argv[1]),data,mode)
         for panel in ('TEST','OTHER'):
             fixed(data,mode,panel)
