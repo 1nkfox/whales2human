@@ -119,6 +119,14 @@ def num(x):
     return "-" if x is None else f"{x:.5f}"
 
 
+def censor(marks, i, t, end):
+    return {
+        j: [m for m in train if m[0] < end]
+        for j, train in marks.items()
+        if j != i + 2 and train[0][0] < min(t, end)
+    }
+
+
 def events(rows, marks):
     for shift, wait in [(0, 10), (-1, 10), (1, 10), (0, 50)]:
         print("deadline shift, wait (ms)", shift, wait)
@@ -127,17 +135,27 @@ def events(rows, marks):
             t = marks[i + 2][0][0]
             assert [D(rows[j]["Focal"]) for j in range(i, i + 3)] == [0, 0, 1]
             end = t + shift * MS
-            seen = {
-                j: [m for m in train if m[0] < end]
-                for j, train in marks.items()
-                if j != i + 2 and train[0][0] < min(t, end)
-            }
+            seen = censor(marks, i, t, end)
             d = decide(i, rows, seen, end, wait * MS)
+            # Delete every future click, mask unfinished measurements and
+            # remove the target labels and all full-row summary fields.
             stripped = {
-                j: [(u, p if u + wait * MS < end else None) for u, p in train]
-                for j, train in seen.items()
+                j: [
+                    (u, p if u + wait * MS < end else None) for u, p in train if u < end
+                ]
+                for j, train in marks.items()
+                if train[0][0] < end
             }
-            assert d == decide(i, rows, stripped, end, wait * MS)
+            blind = {
+                j: {
+                    key: rows[j][key]
+                    for key in (
+                        ("REC",) if j in (i, i + 1) else ("REC", "Focal", "Whale")
+                    )
+                }
+                for j in seen
+            }
+            assert d == decide(i, blind, censor(stripped, i, t, end), end, wait * MS)
             labels = (rows[i]["Whale"], rows[i + 1]["Whale"])
             valid = (
                 rows[i]["REC"] == rows[i + 1]["REC"]
@@ -188,6 +206,10 @@ def events(rows, marks):
                 )
                 if i == 1166:
                     n, m = d["size"]
+                    print(
+                        "1167 IPI offsets from earlier B (ms)",
+                        [p - d["refs"]["B"] for _, p in seen[1167][:m]],
+                    )
                     delta = abs(d["trio"][0] - d["trio"][1])
         print(count)
     return n, m, delta
@@ -303,7 +325,8 @@ def contrast(series, i, j, n, m, picker, tail=False):
     else:
         a, b = a[:n], b[n if i == j else 0 :][:m]
     x, y = [[d[picker] for d in z if d[picker] is not None] for z in (a, b)]
-    if (len(x) >= 3 and len(y) >= 3) if tail else (len(x) == n and len(y) == m):
+    enough = min(len(x), len(y)) >= 3 if tail else (len(x), len(y)) == (n, m)
+    if enough:
         return median(x) - median(y)
 
 
@@ -318,6 +341,8 @@ def stereo(rows, marks, clips, n, m):
             for t, _ in marks[i]
         ]
     print("quality", quality)
+    for i in (22, 42, 43, 140, 141, 178, 204, 205):
+        print("first five delay pairs", i, delays[i][:5])
     groups = defaultdict(list)
     for i, j in combinations(sorted(clips, key=lambda j: marks[j][0][0]), 2):
         if (
