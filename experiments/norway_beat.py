@@ -324,6 +324,8 @@ def collect_terms(encounters, moves, skip=(), echoes=False):
 def run_posthoc(data, dates, procs):
     """Run all #1171 sensitivity and diagnostic checks."""
     bind_3d()
+    orig_nearest = bp.nearest
+    bp.nearest = lambda beat: beat if not len(beat) else orig_nearest(beat)
     encounters = prepare(data, dates)
     skip = [{(A.name, B.name) for A, B in bp.pairs(t, 0) if bp.copy(A, B)} for t, _ in encounters]
     bp._JOB["encounters"] = encounters
@@ -398,7 +400,21 @@ def run_posthoc(data, dates, procs):
             p = (1 + worse.sum()) / (1 + len(y))
             print(f"  {nm}: {x:+.4f}; null {y.mean():+.4f} ({y.std():.4f}); z {(x - y.mean()) / y.std():+.2f}, p {p:.4f}", flush=True)
     bp.COINCIDE = 0.015
+    bp.nearest = orig_nearest
     bind_3d()
+
+
+def run_limit(data, dates, procs, sims=100):
+    """Empirical 95% upper bound via planted pushes (matching beat_pace_posthoc.py --limit)."""
+    bind_3d()
+    encounters = prepare(data, dates)
+    bp._JOB["encounters"] = encounters
+    skip = [{(A.name, B.name) for A, B in bp.pairs(t, 0) if bp.copy(A, B)} for t, _ in encounters]
+    seen = bp.measure(encounters, [0] * len(encounters), skip=skip)[1][0, 0]
+    print(f"== Empirical planted-push upper bound ({sims} datasets/size): share <= real beat ({seen:+.4f} ms^2)", flush=True)
+    for i, size in enumerate((1.5, 1.75, 2.0, 2.25, 2.5, 3.0)):
+        got = bp.pool(bp.planted, [(10**6 * (30 + i) + s, "beat", size) for s in range(sims)], procs)[:, 0]
+        print(f"  {size:.2f} ms: {100 * (got <= seen).mean():.1f}% <= real (median {np.median(got):+.2f}, p5={np.percentile(got, 5):+.2f})", flush=True)
 
 
 def test():
@@ -443,6 +459,7 @@ def main():
     mode.add_argument("--power", type=int, metavar="SIMS")
     mode.add_argument("--control", action="store_true")
     mode.add_argument("--posthoc", action="store_true")
+    mode.add_argument("--limit", action="store_true")
     mode.add_argument("--test", action="store_true")
     ap.add_argument("--only", nargs="+", default=list(HELD_OUT), metavar="DATE")
     ap.add_argument("--moves", type=int, default=999)
@@ -461,6 +478,9 @@ def main():
         return
     if args.posthoc:
         run_posthoc(args.data, args.only, args.procs)
+        return
+    if args.limit:
+        run_limit(args.data, args.only, args.procs)
         return
     encounters = prepare(args.data, args.only, verify=not args.no_verify)
     if args.gate:

@@ -33559,6 +33559,36 @@ Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB
 - **Largest push left.** Data sets with a beat no larger than the real one: 20.5% at 3.00 ms, 13.5% at 3.25 ms, 10.5% at 3.50 ms, 6.0% at 3.75 ms, 2.5% at 4.00 ms.
 - **Audio.** 111 clicks in the first three minutes of 16 July, identical to the table.
 
+## Norway click beat
+
+[Plan, frozen before scoring](norway-beat-plan.md) · [click extractor](norway_beat_clicks.py) · [primary scorer](norway_beat.py) · [independent zero-shared-code verifier](norway_beat_check.py) · [click-table SHA-256 manifest](norway-beat.sha256) · [recorded outputs](norway-beat-checks.md) · [result](../theories/failed/norway-click-beat.md).
+
+Independent replication of [Side by side](#side-by-side) (`#1171`) on six Arctic foraging encounters from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (`Rec-B`, 4-channel 100 kHz 3D tetrahedral drifting buoys, 2023–2024, CC BY 4.0; `2023-12-15` used for development only). With `D` an absolute path outside the repository:
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy scipy soundfile h5py
+"$D/env/bin/python" -I experiments/norway_beat.py --test
+"$D/env/bin/python" -I experiments/norway_beat_check.py --selftest
+"$D/env/bin/python" -I experiments/norway_beat_clicks.py "$D" --mix --workers 10 --procs 8
+"$D/env/bin/python" -I experiments/norway_beat.py "$D" --power 100 --procs 8
+"$D/env/bin/python" -I experiments/norway_beat.py "$D" --procs 8
+"$D/env/bin/python" -I experiments/norway_beat_check.py "$D" --procs 6
+"$D/env/bin/python" -I experiments/norway_beat_check.py "$D" --strict-ends --procs 6
+"$D/env/bin/python" -I experiments/norway_beat.py "$D" --control --moves 499 --procs 6
+"$D/env/bin/python" -I experiments/norway_beat.py "$D" --limit --procs 6
+"$D/env/bin/python" -I experiments/norway_beat.py "$D" --posthoc --procs 6
+```
+
+`norway_beat_clicks.py` streams `Rec-B` 4-channel HDF5 chunks directly over HTTP byte ranges from ETH Zurich (`libdrive.ethz.ch`) without downloading full 67 GB archives, writing 35 click and added-recording mix tables under `$D/S09K/` checked against [`norway-beat.sha256`](norway-beat.sha256).
+
+**Expected output (6 held-out encounters: 2023-12-01, 2023-12-19, 2023-12-24, 2023-12-29, 2024-01-01, 2024-01-11):**
+- **Gate.** 461,185 coherent clicks, 5,153 tracks, 2,564 whale-minutes (up to 10 whales at once).
+- **Power (`--power 100`).** Beat 59% at 2.0 ms, 89% at 2.5 ms, 99% at 3.0 ms, 100% at 4.0 ms; follow 67% / 98% at 0.04 / 0.06; converge 77% / 99% at 0.02 / 0.03.
+- **Scored run.** 2,601 pair-minutes (61,380 changes), 4,774 pace rows, 62 echo copies dropped. Beat `+5.8261` vs `+6.6616 (1.9948)`, z `−0.42`, p `0.6540` (95% bound `1.75 ms`). Follow `+0.0124` vs `+0.0027 (0.0114)`, z `+0.85`, p `0.3700` (bound `0.0322`). Converge `+0.0035` vs `+0.0047 (0.0065)`, z `−0.17`, p `0.8620` (bound `0.0138`). All three read `too small to forecast`.
+- **Independent verifier.** Matches every primary count, estimate, null mean/SD, z-score, p-value, and 95% bound to 4 decimal places; with `--strict-ends` (1,516 pair-minutes), beat p `0.6090`, follow p `0.6490`, converge p `0.0470`.
+- **Control & limit.** Added-recording control (`<= 10%` foreign clicks, 6,059 pair-minutes): beat z `+0.45`, p `0.3180`; follow z `−1.20`, p `0.2180`; converge z `−0.18`, p `0.8720`. Empirical planted-push upper bound: 4.0% `<=` real at 1.50 ms, 2.0% at 1.75 ms, 0.0% at `>= 2.00 ms`. No manual steps.
+
 ## Fourth click outside the launch comparison
 
 [T-28](../discoveries/fourth-click-new-encounters.md) scores the W04 rule, frozen in [w04-transfer-plan.md](w04-transfer-plan.md), on Caribbean recordings outside the published W04 launch comparison. It also counts why the Mediterranean collection cannot test W01 or W04. Put each download in its own folder under `$D/downloads/`.

@@ -295,21 +295,29 @@ def score_encounter(records, rho, move, skip_set):
     return b_arr, p_arr
 
 
+def svd_fit(X, y):
+    """Minimum-norm least squares via explicit SVD (handles sparse rank-deficient encounters)."""
+    if not len(X):
+        return np.zeros(X.shape[1], dtype=np.float64)
+    U, s, Vt = np.linalg.svd(X, full_matrices=False)
+    cut = 1e-12 * (s[0] if len(s) else 1.0)
+    inv_s = np.where(s > cut, 1.0 / np.where(s > cut, s, 1.0), 0.0)
+    return Vt.T @ (inv_s * (U.T @ y))
+
+
 def ols_slope(p_arr, col_j):
     valid = p_arr[~np.isnan(p_arr[:, col_j])]
     X = valid[:, [1, 2, col_j]]
     y = valid[:, 0]
-    # Normal equations via explicit Cholesky / solve (independent of lstsq)
-    beta = np.linalg.solve(X.T @ X, X.T @ y)
+    beta = svd_fit(X, y)
     return float(beta[2])
 
 
 def ols_gain(train_p, test_p):
-    if not len(train_p):
+    if not len(train_p) or not len(test_p):
         return 0.0
     def sse(cols):
-        Xt, yt = train_p[:, cols], train_p[:, 0]
-        b = np.linalg.solve(Xt.T @ Xt, Xt.T @ yt)
+        b = svd_fit(train_p[:, cols], train_p[:, 0])
         r = test_p[:, 0] - test_p[:, cols] @ b
         return float(np.dot(r, r))
     return 1.0 - sse([1, 2, 3, 4]) / sse([1, 2])

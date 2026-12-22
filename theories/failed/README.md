@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1171 replication · Arctic foraging whales do not show the 2 ms click-beat lead](norway-click-beat.md) | Across six held-out Arctic 3D tetrahedral buoy encounters (2,601 pair-minutes, 61,380 changes, 4,774 pace steps), beat excess was −0.84 ± 1.99 ms² (p = 0.6540; empirical planted-push 95% bound < 1.50 ms; 0/100 planted 2.0 ms sets ≤ real), follow +0.0097 (p = 0.3700) and converge −0.0012 (p = 0.8620). | Rules out a general ~2 ms foraging-click beat push in winter Arctic males (3D tetrahedral control clean: beat p = 0.318). Range-stratified nearest-neighbour tests on multi-buoy 3D tracks or new tropical social-group arrays remain open. |
 | [T-1365 · Calls change with the moon](moon.md) | On 206 Pacific dates length changed by −2.5% (p .58) and clicks by −3.4% (p .46) from new to full moon. | A planted 15% change is found in 75% of sets. Smaller ones need a fixed recorder. |
 | [T-1349 · Two whales dive in step only when close](range-and-step.md) | From 0.2 to 2.4 km, distance did not predict it: Spearman −.12, p = .30, on 27 blocks of one day. A 30-minute window leans towards a link, p = .04 to .09. | The pair's separation changed by at least 2.0 km. Test on pairs with GPS or a shared clock. |
 | [T-1367 · Shared sonar](received-run.md) | After quickening, predicting quieter movement raised error averaged over both possible listeners. | Identify the source independently of timing. |
