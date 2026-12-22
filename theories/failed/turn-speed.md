@@ -7,7 +7,7 @@ turn-taking. We kept each whale's own rhythm, destroyed any replies, and got **2
 **The ratio could not have shown ordinary replies anyway.** When we planted replies about a second after another whale's
 coda, the ratio did not grow. It grows when whales click almost together.
 
-PR number pending · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, reused recordings ·
+[#1288](https://github.com/DenisSergeevitch/whales2human/pull/1288) · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, reused recordings ·
 [plan, committed before the real score](../../experiments/turn-speed-plan.md) ·
 [scorer](../../experiments/turn_speed.py) · [second program](../../experiments/turn_speed_check.py) ·
 [how to repeat](../../experiments/README.md#turn-speed)
