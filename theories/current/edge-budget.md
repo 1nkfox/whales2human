@@ -2,7 +2,8 @@
 
 @weals-theater · [#870](https://github.com/DenisSergeevitch/whales2human/pull/870) · [Plan](https://github.com/weals-theater/whales2human/blob/3494652f22ed00ad0ed0f2b0b1dc12bfc807c08e/experiments/edge-budget-plan.md) · [Parent #859](https://github.com/DenisSergeevitch/whales2human/pull/859)
 
-**The contrast survived giving every target just one comparison.**
+**The planned contrast held in this exploratory sensitivity check.**
+We reused the recordings from #859 after seeing its scores.
 With a single random five-click reference, the first five clicks of a six
 won 69.84% of the time in Dominica, 33.01% in the Hellenic Trench
 and 34.04% in the Balearic sample. These are expected scores over all
@@ -39,7 +40,8 @@ by more than ten points under both single-draw rules. Omitting one
 year touching targets or references without reselecting donors leaves
 65.84–72.54% (Dominica), 31.15–34.81% (Hellenic), 22.41–40.29%
 (Balearic) for uniform calls. File-balanced ranges are 66.54–73.11%,
-30.12–33.84%, 21.75–37.66%. Even the smallest Dominica score exceeds
+30.12–33.84%, 21.75–38.69%. The Balearic maximum comes from
+omitting 2019. Even the smallest Dominica score exceeds
 both other maxima. These are sensitivity ranges on shared data.
 
 ## Reducing the bank also changes who qualifies
