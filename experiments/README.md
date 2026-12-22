@@ -700,6 +700,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1622 · Peak filtering across recording stations](id-peakquality.md)
 
+[T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
+
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
 [T-1201 · Two known names across days](id-verification.md)
