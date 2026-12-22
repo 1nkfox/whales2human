@@ -1,8 +1,8 @@
-# T-NNNN · Do sleeping sperm whales face each other, or north?
+# T-1784 · Do sleeping sperm whales face each other, or north?
 
 **Neither is shown.** Sperm whales rest upright, and we asked where their backs point. They turn slowly like logs, and may go once around or more in a rest. Two that rest side by side at the same time do not keep one position to each other: the angle between their backs is no more alike over their nine common rests than over mismatched ones (.46 against .62, p = .94). Over eight tags the backs lean to magnetic north (350 degrees, p = .045), but the limit was .025, and the eight tags are five whales.
 
-2026-12-23 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Plan](../../experiments/sleepers-face/plan.md) in [c28da10](https://github.com/boris-timofeenko/whales2human/commit/c28da1015f038897c1c53f92a08b819c092e95aa) before any direction in a rest was computed · [Output](../../experiments/sleepers-face/results/)
+2026-12-23 · exploratory · @boris-timofeenko · [#1784](https://github.com/DenisSergeevitch/whales2human/pull/1784) · follows [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Plan](../../experiments/sleepers-face/plan.md) in [c28da10](https://github.com/boris-timofeenko/whales2human/commit/c28da1015f038897c1c53f92a08b819c092e95aa) before any direction in a rest was computed · [Output](../../experiments/sleepers-face/results/)
 
 ## Why ask
 
