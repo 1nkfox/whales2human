@@ -7181,6 +7181,10 @@ The [replay](individual-check/replay.sh) runs the [primary scorer](individual_so
 
 `selection.csv` counts exclusions in order. `acoustics.csv` lists all targets and their five historical coda IDs. `calls.csv` gives probabilities and per-case Brier savings. `by-date.csv` gives test counts and coefficients. `report.txt` includes date omission, rotations and sensitivities. The other script writes `trajectory.csv`, `exchange.csv` and `followup.txt`. Use the first three digits of each abbreviated tag as the local deployment day. Development dates are the seven S01 development dates, subsequent tests on 091, 097 and 100 in 2015 and 133 and 134 in 2016. Read each sensor file's sample rate, floor at tag-local `TsTo`, and check the documented role and release exclusions. No raw spectra are exported.
 
+## Near-minimal a/i pairs
+
+[T02 · #1312](../theories/current/minimal-vowels.md) · [Plan](minimal-vowel-plan.md) · [Data and replay](minimal-vowel-replay.md). Two disjoint pairs passed timing and posture on one date. Neither allowed a next-role comparison. [Three follow-ups and replay](vowel-pairs/README.md) test onset spectra, local and cross-date neighbors, and 1,440 settings.
+
 ## Spectral entry test
 
 [Plan](spectral-entry-plan.md) · [analysis](spectral_entry.py) · [results](../theories/current/spectral-entry.md).
