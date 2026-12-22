@@ -4204,6 +4204,27 @@ Expect 6,032 lines, including `S19A shared fraction 48 / 51` for both
 linking rules. Keep details local. The [optional case list](w01-overlap.md#interpretation-and-replay)
 checks all 70 retagged forecasts after scoring.
 
+## Stereo after a closing gap
+
+[T03](../theories/current/endings.md#whose-clicks-follow-the-gap) ·
+[#1450](https://github.com/DenisSergeevitch/whales2human/pull/1450) ·
+[Search](closing-audio-plan.md) · [Contrast](closing-audio-contrast.md) ·
+[Reversal](closing-audio-reversal.md) · [Inputs and checksums](closing-audio-results.md#reproduce).
+Python 3.11+, standard library. Set `D` to the external directory with
+S01, S19A and the S07 inventory. The last three commands also use 12 WAVs.
+
+```sh
+python3 -I experiments/closing_audio.py "$D"
+python3 -I experiments/closing_audio.py "$D" --audio
+python3 -I experiments/closing_audio.py "$D" --contrast
+python3 -I experiments/closing_audio.py "$D" --reversal
+```
+
+Expect 114, 154, 345 and 2,590 lines. Of 71 events, 16 had a length
+match. The control matched even at +25 ms, ruling out all seven
+provisional links under the planned rule. One of two reversed
+four-click patterns reused all four peaks on both channels.
+
 ## Birth layers
 
 [Plan](birth-layer-plan.md) · [Results](../theories/current/birth-layers.md) ·
