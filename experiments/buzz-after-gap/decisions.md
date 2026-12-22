@@ -1,0 +1,32 @@
+# T-1273 · Decisions and checks
+
+@karasunokami with OpenAI Codex · 22 December 2026 ·
+[PR #1273](https://github.com/DenisSergeevitch/whales2human/pull/1273)
+
+1. [Plan c9cf68d15](https://github.com/karasunokami/whales2human/blob/c9cf68d150be73262c529cf3c870776bc138f123/experiments/buzz-after-gap/plan.md)
+   and draft before scoring. Reverse the archives in
+   [T-1226](../../theories/failed/buzz-weights.md) to challenge its
+   two-zero observation. All dates previously used.
+2. [Implementation 189f4132c](https://github.com/karasunokami/whales2human/commit/189f4132c448cd1740890dad100ebbd02227510e).
+   Two synthetic tests passed. First run gave 196 starts in 1,583
+   B minutes. Saving over count −.000220316 nats, one group improved,
+   best among 81 clock settings +.000556188. Retire. No change to
+   forecasts or criteria. The future-mark perturbation issued an
+   arithmetic warning on missing R values. Restrict flips to observed
+   flags and verify identical predictions.
+3. **Post hoc, before calculating the additional checks.** The biggest
+   loss on 182 and biggest gain on 186 each look comparable to the net
+   result of that whole group. Delete each B minute, then each contiguous
+   deep stretch of B, counting both donors together. Recheck only windows
+   entirely before the 2017 exposure cutoffs from
+   [T-878](../../theories/failed/buzz-second.md), since baseline labels
+   alone need not exclude an approach.
+4. The lag is constant per ordered pair. The original 81 shifts skip
+   exact 30-second ties where both directions can take the newer minute
+   at once. Following [T-1092](../../theories/failed/reciprocal-clocks.md)
+   and [T-1230](../../theories/current/buzz-history.md), check whether
+   *any* fixed clock displacements within the same ±15 s per free
+   instrument could reach .001 with the original coefficient. Include
+   discontinuities explicitly and bound between them. Hold targets
+   fixed. A successful hindsight choice would show fragility only.
+   Check all saved rows and the original verdict by a separate calculation.
