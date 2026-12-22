@@ -1105,3 +1105,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#919](https://github.com/DenisSergeevitch/whales2human/pull/919). No discovery changed. [First-mark recovery](theories/current/first-mark-history.md) worked on isolated worksheet labels. Even at 0.10 ms error, 10/16 searches admitted two parallel peak sequences with conflicting first times. No direct arrival or caller was verified.*
 
+*Reviewed 2026-12-21 in [#921](https://github.com/DenisSergeevitch/whales2human/pull/921). No discovery changed. [Alternate tags and acceleration](theories/current/motion-context.md) leave the first-gap gain below 1% and retire three transfer claims. No independent recipient response established.*
+
