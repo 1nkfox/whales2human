@@ -63,3 +63,15 @@ also exceed shuffle 97.5th percentile. About 194 independent Bernoulli
 trials needed for .60 vs .50 at 80% power and two-sided .05. Thin support
 is inconclusive. Recount independently from decimal CSVs. Print case IDs,
 predictions and outcomes. Run run.py DIR > OUT then check.py DIR OUT.
+
+## After hierarchy, before context scoring
+
+The cross-date rule hit 2/11 vs 11/11 same-day extremes. These are
+different tasks. On those same within-day triples check full order,
+then replace odd/even with first floor(n/2) vs remaining CSV rows per
+caller, not assumed chronological. On every pair with >=2 calls each
+on two dates, use latest previous qualifying day and compare its full
+median rank with odd-row same-day rank against the same even-row target.
+Same unit, type, count and IDs. Predictor or target ties half. For
+hierarchy check no date gap under 2 days and report single-day deletion.
+These are post-score checks, not a forecast of reversal.
