@@ -1,0 +1,188 @@
+# Plan: after two whales overlap, who calls next?
+
+@venglov with Claude Code (Claude Opus 5.6) · 23 December 2026 · parent
+[T-1272](../../theories/failed/overlap-turn.md), its open lead `T36` · track
+[T02](../../theories/current/shared-rhythm.md). Written before any outcome was
+computed in this work. **Exploratory:** every date was used before, and the raw
+contrast below was already published.
+
+## The question in one paragraph
+
+A tag wearer starts a coda. Within a second a companion joins in. Who starts the
+next coda? [#1272](https://github.com/DenisSergeevitch/whales2human/pull/1272)
+ran 65 tests and one survived correction for all of them: after such an overlap
+the companion was next in 39 of 116 cases, against 175 of 294 without one. That
+could be turn-taking: joining in hands the next turn back. It could also be a
+stopwatch: a companion that called a moment ago is not due yet, whoever it
+overlapped. #1272 named the second reading "an untested hypothesis that needs a
+matched refractory control" and left the lead open. This is that control.
+
+**Closest result.** `T36` itself. It shares all 13 encounters with this test
+([register](../../tools/encounters.csv): the seven development dates and six
+later ones). **What separates the explanations:** cases where both whales have
+*just* called and only the order differs. A stopwatch hardly cares who joined
+whom. A turn rule does.
+
+Not repeated here: whether overlap reverses direction at the next coda
+([T-569](../../theories/failed/reciprocal.md)), whether the last round sets
+joint starts ([T-1099](../../theories/failed/last-round.md)), whether a repeat
+changes what a pause predicts ([T-1262](../../theories/current/role-recovery.md)).
+None of them scores `T36`'s outcome against each whale's own clock.
+
+## Two explanations, two predictions
+
+| | Two stopwatches | Turn rule |
+| --- | --- | --- |
+| Raw contrast (overlap vs none) | Strong, companion less often next | Strong, companion less often next |
+| After each whale's own time since its last start is known | Nothing left | Companion still less often next |
+| Both just called: companion joined wearer vs wearer joined companion | Nearly equal, as the clocks say | The joiner, whoever it is, is next less often than the clocks say |
+
+## Data
+
+- [S19A](../../SOURCES.md#s19a-retagged-deployment), one view per date, the views
+  of `T36`: sw106a, 114b, 119a, 061b, 078a, 085a, 090a (development) and 091b,
+  097a, 100b, 103a, 115b, 134a (later). sw133b has no wearer label.
+- [S04](../../SOURCES.md#s04-may-recordings), 20 and 23 May 2018, never scored
+  for this question: the 27 launch worksheets minus those with a blank role
+  column (sw140b 7, 8, 28, 30, 31, 33, 36, 38) and the two source-uncertain ones
+  (sw140b 27, sw143a 8). Too small to decide anything. Descriptive.
+- No sensor data. Hashes in [inputs.sha256](inputs.sha256).
+
+**Valid coda.** At least three clicks, finite start, every listed gap (up to 40)
+finite and positive. Clicks are start plus cumulative gaps. Decimal arithmetic
+for every threshold. Order by start, then CSV line. Work inside one `REC`.
+
+**Voices.** The wearer is `Focal` = 1. Each non-wearer `Whale` number in a `REC`
+is a voice. These are annotators' labels, local to a recording, not proof of
+identity or of hearing.
+
+**Disputed wearer codas** (credited to both wearers on two tags of one date) are
+found as in `T36`: equal click count, all gaps within 2 ms, start difference
+within 1.5 s of the commonest whole-second offset when that offset has at least
+five matches. They cannot be anchors.
+
+## Cases, copied from `T36`
+
+Anchor: an undisputed valid wearer coda starting at `t`. Prediction time `t + 1 s`.
+
+- At least one valid non-wearer start in `[t − 15, t − 0.010]`.
+- **Joined (cue 1):** a non-wearer start in `[t + 0.010, t + 1.000]` that is not
+  a copy. A copy shares two or more clicks within 2 ms with the wearer's clicks up
+  to `t + 1`, or has the same number (three or more) of clicks by then with all
+  gaps within 2 ms.
+- **Not joined (cue 0):** no non-wearer start there. Only copies there: drop.
+- Drop if a non-wearer or unlabelled start lies within 10 ms of `t`, or an
+  unlabelled one in the joining window.
+- **Outcome:** the first valid coda starting after `t + 1` and at most 15 s later.
+  Non-wearer = 1, wearer = 0. None, or unlabelled: no outcome, counted and left out.
+
+`T36` also needed sensor coverage and kept anchors 5 s apart, because it measured
+turns. Different anchors here always have different next starts, so the main
+sample drops both conditions. The exact `T36` sample (first anchor kept greedily,
+≥ 5 s apart; sw106a only when `t + 6 s` ≤ 30,625 s, its published tag release
+minus 30 s; `t` ≥ 6 s) is scored next to it and must reproduce 39/116 and 175/294
+or the difference is explained first.
+
+## Clocks learnt away from overlaps
+
+For every valid coda of a voice take the time to the same voice's next valid start
+in the `REC`. Follow up to 30 s, or to the last valid start of any voice in the
+`REC` if that is earlier (censored).
+
+- **Clean intervals only.** Leave out an interval if another voice started within
+  1.000 s before or after the coda that opens it, or if that coda is disputed. The
+  clocks therefore never see what follows an overlap.
+- **Own pace.** Split by the voice's previous own gap: up to the training median,
+  above it up to 15 s, or none/longer. Medians per class (wearer, non-wearer),
+  over clean intervals whose previous gap is at most 15 s.
+- **Hazard** per 0.25 s bin to 30 s, per class and pace: `(events + 10·h) /
+  (at risk + 10)`, with `h` the class hazard in the bin, `events / at risk`, zero
+  if nobody is at risk. At risk counts intervals that reach the bin start, minus
+  half of those censored in the bin. Within a bin the rate is constant,
+  `−ln(1 − hazard)/0.25`, hazards capped at 0.99. After 30 s the rate is zero.
+- **Newcomers.** A non-wearer voice silent for more than 30 s, or new, may also
+  call. Constant rate: next starts by such voices divided by total waiting time
+  (to the next start or 15 s) over training anchors with cue 0.
+
+**Race.** At `t + 1` every voice with a valid start in the last 30 s runs on its
+own clock from its own last start. The clocks are independent and know nothing of
+overlap. `p` is the chance that a non-wearer is first, given that someone calls
+within 15 s, integrated exactly between bin edges. Clocks for a date come only
+from the other 12 dates.
+
+## Test 1: is anything left of `T36`?
+
+Logistic regression of the outcome with `logit(p)` (clipped to 0.01–0.99) as a
+fixed offset, an intercept and the cue. **β** is what overlap adds beyond the
+clocks. Also report the raw log odds ratio, without the offset.
+
+Interval: the wider of (a) 2,000 bootstrap draws of `REC`s within dates, seed
+1223, 2.5–97.5%, and (b) a delete-one-date jackknife with refitted clocks,
+t on 12 degrees of freedom.
+
+## Test 2: who joined whom
+
+Pairs of starts by the wearer and a non-wearer, 0.010 to 1.000 s apart. The first
+opens the pair: no valid start in the second before it. The joiner's class (wearer
+or non-wearer) called at least once in the 15 s ending 10 ms before the opener.
+Same copy, tie and dispute rules, applied to the wearer and non-wearer coda. If
+several codas join, the first of the other class counts. Predict from one second
+after the opener, with the same outcome and the same clocks.
+
+**ρ** is the coefficient of +½ (companion joined) or −½ (wearer joined) with the
+same offset and an intercept. Negative ρ: joining costs the joiner its next turn
+beyond the clocks. Same intervals.
+
+## Decision, fixed now
+
+The published `T36` coefficient is −1.04. Half of it is −0.52.
+
+1. **Clocks are enough. Close the lead** if β's 95% interval contains 0 and its
+   one-sided 95% lower limit (5% bootstrap quantile, or jackknife t, whichever is
+   lower) is above −0.52.
+2. **Something is left. Keep the lead** if β's 95% interval lies below 0. It
+   counts as support for a turn rule only if ρ's interval also lies below 0.
+   Otherwise a misfit of the clocks is as good a reading.
+3. **Wrong way round** if β's interval lies above 0: close `T36` in its published
+   direction and report the reversal as exploratory.
+4. **Undecided** otherwise.
+
+If the raw log odds ratio is not below 0 with an interval excluding 0, there is no
+effect to explain here: say so and stop.
+
+**Forecast.** Leave-one-date-out Brier error, dates weighted equally, for: the
+training rate; training rates by cue (what `T36` uses); the clocks alone, with
+nothing fitted to outcomes; clocks plus intercept and cue fitted on training dates.
+
+## Before scoring
+
+`score.py --synthetic` builds 13 dates with the real numbers of recordings and
+codas, but invented times. Whales have independent clocks (log-normal gaps, median
+4.3 s as published in T-1099, log SD 0.35, one in eight codas followed by a pause
+of 30 s on average). Three worlds, 200 data sets each: independent; the joiner's
+next start is held back (rate × 0.35, the size of `T36`); the same at half size
+(× 0.59). It reports the raw contrast, how often `T36`'s own rotation test (cue
+rotated within a tag, here 199 rotations) calls the independent world
+significant, and how often each verdict comes out. If the independent world gets
+verdict 2 or 3 in more than 7.5% of data sets, or the method cannot tell the
+worlds apart, fix it in a dated note before touching real outcomes.
+
+## Checks named in advance
+
+Each reports β: exact `T36` sample · clocks without pace · only one non-wearer
+voice in the last 30 s · without 2 March 2015 · overlaps only when the median
+pulse intervals differ by at least 0.15 ms · clocks that also learn from overlaps
+· all non-wearers on one clock · slope of `logit(p)` free · the second tag views
+(sw106b, 119b, 078c, 090b, 091a, 100a, 133a where they replace the first).
+On S04: non-wearers on one clock, trained on all S19A dates; counts, observed
+against expected, β and ρ if at least 15 anchors were joined.
+
+A second program, written separately and sharing no code, must return the same
+cases, counts, `p` and coefficients.
+
+## What this cannot show
+
+Labels can be wrong, most of all when codas overlap. A missing mark is not
+silence. The order of starts is measured at the wearer's tag, not where the
+companion is. If the clocks explain the contrast, whales may still take turns in
+ways that this contrast does not measure. No cause, intent or meaning follows.
