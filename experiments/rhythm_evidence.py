@@ -21,7 +21,7 @@ END = dict(zip(TAGS, (306250, 233600, 334400, 268000, 355700, 342300, 397958,
 PINS = {'S01/sperm-whale-dialogues.csv':'1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2',
         'S19A/retagged.csv':'17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856',
         'recognition_donors.py':'ea276c466c0a7eac9458a04a1a34658388a8f12f07753d868b5d3771cab3f3ee',
-        'rhythm_evidence_power.py':'8de5e4daa1fcd8e8e6eca85fd21ffd46dfc44d53326daf6b4bc1289839606ac2'}
+        'rhythm_evidence_power.py':'ae8e87dbdbb9f82a64045eaaf4a5d776b6e49722f8698f7749aa09fec9ed0706'}
 
 
 def checked(root, f):
@@ -174,6 +174,12 @@ def diagnostics(paths):
         for sign in (-1,1):
             values = [(t,j,z) for t,v in sample for j,z in enumerate(v[key]) if z*sign>0]
             print('Sign',sign,'nonzero',len(values),'share',float(sum(z*z for t,j,z in values)/total))
+        for level in (3,4,5):
+            # Current rank at the causal information cut, pooled ranks 1 to 3.
+            stage = [z for t,v in sample for j,z in enumerate(v[key])
+                     if max(3,1+sum(a<=j-2 for a in t.ticks))==level]
+            print('Rank',level,'bins, changed, share',len(stage),sum(bool(z) for z in stage),
+                  float(sum(z*z for z in stage)/total))
         # An empty bin itself can change the evidence. Partition by whether
         # any of ranks 2 to 5 arrived in the eight ticks of new evidence.
         absent = sum(z*z for t,v in sample for j,z in enumerate(v[key])

@@ -43,3 +43,17 @@ Rounding r away from one enlarges the enclosure. Above the diagonal, round each 
 Use G=2048 posterior intervals and 32 probability subdivisions, or G=512 and 16 for seven donors. Taylor terms 0–15 for exp(x) and a geometric remainder from term 16 with ratio x/17 verify 0.693147180 < ln 2 < 0.693147181 and enclose 2^z for |z|≤2 by reciprocation as needed. Store values in units of 1/U, U=2²⁹, rounding up. Use denominator M=2⁶²/(GU) for vertex coordinates. The two weighted interpolation numerators together are at most GMU=2⁶². The code checks that rounding and posterior indexing also fit signed 64-bit arithmetic. Minimize the final bound over positive grid points.
 
 For the other direction, try null risks at the subdivision points. Each branch selects a feasible child policy near its posterior. Store size rounded up and power rounded down using the adverse endpoint of the interval for q. An observed random choice, independent of the hypothesis, between two policies whose upper sizes bracket 5% achieves at least the interpolated lower power. This only witnesses what is possible under the generous mathematical assumptions.
+
+
+## Why the sign matters even with two ticks
+
+As an independent synthetic test take two ticks in a single episode, both with z=1 or both with z=−1. For a test of size x, the two optimal powers are
+
+    plus     1 − [sqrt(1−x) / (2−sqrt(1−x))]²
+    minus    4x / (1+sqrt(x))².
+
+At x=.05 these are .096341644609 and .133581474681. The checker has to enclose both. Reversing the sign changes which paths survive to another informative decision.
+
+To see this, condition on the auxiliary random seeds. Let u and v be the two null survival probabilities on the no-event path. For a doubled odds alternative the first-event likelihood ratios are 2/(2−u) and 2/[(2−u)(2−v)], followed by 1/[(2−u)(2−v)] for no event. The most informative rejection regions at the vertices use an event by a particular tick. To reject either event at size x take uv=1−x. The alternative survival uv/[(2−u)(2−v)] is smallest for u=v. A single tick is covered by v=1.
+
+For halved odds the ordering reverses. Rejecting survival through both ticks has null size uv=x and alternative probability 4uv/[(1+u)(1+v)], again maximized at equality. The other nontrivial vertex uses survival of the first tick. Both displayed curves are concave by differentiation. Randomized tests and mixing with common random seeds cannot exceed them.

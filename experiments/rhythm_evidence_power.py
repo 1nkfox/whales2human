@@ -163,6 +163,10 @@ def synthetic():
     for sign in (-1, 1):
         lo, hi = bracket(((F(sign),),), 512, 16)
         assert lo <= F(2, 21) <= hi < F(1, 10)
+    # Exact stopped two-tick optima for each sign, rounded outwards.
+    for sign, floor in ((1,96341644),(-1,133581474)):
+        lo, hi = bracket(((F(sign), F(sign)),), 512, 16)
+        assert lo < F(floor,10**9) < F(floor+1,10**9) < hi
     mixed = ((F(1), F(-1))*4,)*8
     for episodes in (mixed, ((F(1),),)*32):
         lo, hi = bracket(episodes, 512, 16)
