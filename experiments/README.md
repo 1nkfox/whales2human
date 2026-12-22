@@ -39392,3 +39392,10 @@ Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
 The second implementation selects by timestamps and enumerates six patterns
 instead of indexing by clock offset and testing the gap.
 
+## Pulse octave audit
+
+The [T-748 paired-tag result](../theories/current/audio-ipi.md#can-doubling-explain-a-disputed-transition)
+tests a half-interval correction on held even clicks against an
+additive receiver offset. The pinned S19A replay uses
+`python3 -I experiments/pulse_octave.py "$S19A_CSV"`. Expect one
+primary case on one date and insufficient support.

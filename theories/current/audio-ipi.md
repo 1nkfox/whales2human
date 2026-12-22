@@ -192,6 +192,82 @@ The perturbation applies the measured error shapes in the table-to-truth
 direction, tied to the table value as measured on one tag. It bounds
 sensitivity and does not reconstruct the truth.
 
+## Can doubling explain a disputed transition?
+
+[Plan](../../experiments/pulse-octave-plan.md) · [#1717](https://github.com/DenisSergeevitch/whales2human/pull/1717) · 22 December 2026 · @SeiOkami.
+
+**Inconclusive.** One transition outside the known 29 April 2014 example
+met the frozen scoring rule, below the required six on two dates. On
+that case, doubling the interval made the two tags disagree slightly
+more, while the additive offset reduced their disagreement. Both
+estimates were tested on even clicks held out from choosing the coda,
+the receiver and the offset. The values describe agreement between
+measurements of the same annotated clicks.
+
+| Date | Stable | One tag changed | Both changed | Missing paired IPI | Half candidate among one-tag changes | Scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 29 April 2014 (known) | 44 | 5 | 2 | 0 | 2 | 2 |
+| 19 March 2015 | 3 | 0 | 0 | 1 | 0 | 0 |
+| 31 March 2015 | 74 | 12 | 6 | 0 | 1 | 1 |
+| 1 April 2015 | 11 | 5 | 2 | 0 | 1 | 0 |
+| 12 May 2016 | 6 | 0 | 0 | 0 | 0 | 0 |
+
+The other three potential paired dates had no eligible transitions.
+At 2 ms, 308 reciprocal links became 305 after the local clock check.
+Among the 299 successive link pairs within tag pairs, 86 failed full
+timeline adjacency, 16 crossed a REC boundary and 26 failed the gap or
+nonoverlap screen. This left 171 transitions, including one missing
+paired IPI coverage. The reversed-gap control gave zero links.
+Outside 29 April, 2/17 one-tag changes and 0/94 stable transitions
+showed the predeclared half/near-unity pattern on odd clicks. The 1 April
+candidate (2674/2744 → 2675/2745) had its lower IPI on the tag that did
+not change, so it was excluded from the primary score. The scorer
+lists every one-tag change, including missed half candidates.
+
+| Timing match | S19A rows, earlier pair → later pair | Unchanged error | Doubled error | Additive error |
+| --- | --- | ---: | ---: | ---: |
+| 2 ms | 2147/2435 → 2148/2436 (31 March) | 1.181 ms | 1.214 ms | 0.661 ms |
+| 1 ms sensitivity | 2687/2757 → 2688/2758 (1 April) | 0.842 ms | 1.483 ms | 0.858 ms |
+| Both, known day | 3553/3647 → 3554/3648 and 3554/3648 → 3555/3649 | 1.450 ms | 0.242 ms | 0.050 ms |
+
+On 31 March, doubling removed the one-tag change on even clicks while
+increasing their mean absolute error. On the known day, doubling
+reduced the error but left the change on even clicks. The additive
+offset removed it. Those two known-day transitions share the same
+corrected coda and the same error. The stricter match increased the
+cohort to 190 transitions because fewer rhythm matches competed for
+unique partners. It replaced the sole primary case with a different
+date, where neither adjustment removed the change. Omitting the sole
+scored date empties each comparison, and the disjoint check leaves each
+primary count unchanged. An independent recount rebuilt both cohorts
+and matched every scored row and error.
+
+**Method record, 22 December 2026.** Scored the frozen rules after the
+draft opened. Printed the row locators for the planned 1 ms sensitivity
+alongside those for 2 ms. Eligibility, corrections and verdict rules
+were unchanged. The offset can fit a measurement discrepancy while
+echo, orientation, pulse choice and a mistaken timing match remain
+possible. No independent source reference is available for these
+transitions. The next test needs waveform IPI on synchronized
+recordings plus source tracks assigned without those pulse intervals.
+
+### Replay
+
+Use Python 3.11+ with no external packages, the pinned
+[S19A table](../../SOURCES.md#s19a-retagged-deployment) outside the
+checkout, and no manual scoring. The script verifies the SHA-256.
+
+```sh
+python3 -I experiments/pulse_octave.py "$S19A_CSV"
+```
+
+Expect 171 transitions at 2 ms and 190 at 1 ms. Each primary line
+reports one case, one date and insufficient coverage. The error order
+is unchanged, doubled, additive. Replay dates print year and day of
+year. For each scored row, the three two-bit strings mark absolute
+even-click changes of at least 0.20 ms on tags A and B under the three
+methods in that order.
+
 ## Next test
 
 Read the S19A non-wearer IPI from both tags' audio for the 2015
