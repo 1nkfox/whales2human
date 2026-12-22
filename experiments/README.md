@@ -38211,6 +38211,22 @@ Expect **7,455** codas shared by S01 history and S28V and **0** left in S19 at t
 
 <a id="longer-faster-transfer"></a>
 
+## Do associated units grow alike
+
+T-1645 · [Page](../theories/current/unit-drift.md) · [association by pair and year](unit-drift/association.csv) · outputs: [association](unit-drift/association.txt), [dates by unit](unit-drift/coverage.txt), [one unit's rhythm after a decade](unit-drift/power.txt), [convergence](unit-drift/convergence_power.txt). As first published, with every date counted: [rhythm](unit-drift/power-dates.txt), [convergence](unit-drift/convergence_power-dates.txt). Feasibility only.
+
+Needs Python 3.11 or later with NumPy 2.3.5 and openpyxl. Put in `$D`, outside the repository: `rsos211737_si_002.xlsx` ([S28V](../SOURCES.md#s28v-caribbean-repertoires)), `DominicaCodas.csv` ([S01](../SOURCES.md#s01-dominica-dialogues)), the sighting records ([S1645B](../SOURCES.md#s1645b-dominica-sighting-records)) and the list of units `rsos180914_si_002.xlsx`. Each program checks the SHA-256 of its source tables. Run from the repository root.
+
+```sh
+U=experiments/unit-drift
+python -s -E $U/association.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx" "$D/rsos180914_si_002.xlsx" "$D/association.csv"
+python -s -E $U/coverage.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv"
+python -s -E $U/power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv"
+python -s -E $U/convergence_power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv" $U/association.csv
+```
+
+Expect eight yearly values for F and U equal to the published ones, a table identical to `association.csv`, and outputs identical to the saved ones. Dates of one unit up to 3 days apart are one encounter; add `0` at the end of the last two commands to count every date and get the two `-dates` files. The last two take a few minutes at most. No coda gap after 2010 is printed or compared.
+
 ## T-1489 · Longer codas off three Caribbean islands
 
 [Finding](../theories/current/longer-faster-caribbean.md) · [plan](longer-faster-transfer-plan.md) · [output](longer-faster-transfer-results.txt). Needs Python 3.10 or later with NumPy, SciPy and openpyxl,
