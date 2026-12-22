@@ -353,5 +353,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Shared drift](shared-drift.md) | Measure receiver rotation. A common tilt mimics an improvement when predicting the delay of one train from another. |
 | [T02 · Past-context paired-view links](past-context-links.md) | Past-only onset features recover 174/227 retrospective links, below 80% (184/227 eligible; 182/184 needed); five #9 cases have complete alternate inputs. Aligned margins do not independently establish forecast-time availability. Calibrate clocks and assign independent recipients using only actually available samples. |
 | [T-1262 · Repetition and the next voice](role-recovery.md) | Both tests were inconclusive with shifted labels. Locate both callers and test the 250 ms forecast on new dates with complete follow-up. |
+| [Do clans avoid a neighbour's identity codas where they meet?](identity-near.md) | Unresolved: 1.4% near and 2.0% far, p = .22. One clan with and without a neighbour in the same years, or playback. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
