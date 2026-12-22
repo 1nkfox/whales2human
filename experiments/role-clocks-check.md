@@ -33,3 +33,17 @@ in switch fractions (mixed minus same) in each cell, then average cells
 equally within a date and dates equally. Show the retained support and
 date directions. This contrast conditions on available histories across a
 whole segment and is not a forecast. It cannot change the primary verdict.
+
+## Past-only control after seeing the rotation and #1262
+
+Our original rotation wraps the last value to the first in 112 groups.
+That control can use later data. This post hoc diagnostic keeps only the
+second and later eligible starts in each segment and B=C stratum. On
+identical rows, refit U, V, V+I and a version of V with v from the most
+recent **earlier** eligible start in that group. Do not wrap. Keep the
+original model, scaling, date and consistency rules. Compare real V to
+the lagged version and to U. Report V to V+I separately on those same
+rows. This tests the second pause, not the repeat-label rotation in
+[#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262).
+Changing the sample can also change the result. No new confirmation or
+replacement for the primary test.
