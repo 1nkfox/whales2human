@@ -382,4 +382,4 @@ No rule, threshold or unit above was changed to rescue a result.
    writes the same `views.csv` (SHA-256 prefix `947bf8b2`) that S3 and the
    pulse intervals read, so they are no longer provisional. Item 7 is kept
    as written; no rule, unit or number changed
-   ([#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)).
+   ([#1238](https://github.com/DenisSergeevitch/whales2human/pull/1238)).
