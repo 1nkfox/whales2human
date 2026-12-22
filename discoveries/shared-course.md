@@ -3,7 +3,7 @@
 Sperm whales search for food hundreds of metres down, often a kilometre apart, each making its own clicks. **We found that they keep a common course while they do it.
 The movement of the others improves the forecast of where a whale goes in the next two minutes.**
 
-Owner @abarsegov, with a Claude Code agent. Branch `claude/adeon-shared-heading`, pull request pending. **Scored as planned.** Four of the seven test deployments met the entry rule. Nearly all data come from one of them.
+Owner @abarsegov, with a Claude Code agent. [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254). **Scored as planned.** Four of the seven test deployments met the entry rule. Nearly all data come from one of them.
 
 ## How a single lander can see it
 

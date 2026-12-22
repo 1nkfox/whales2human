@@ -2,7 +2,7 @@
 
 Sperm whales in a group keep [one course](shared-course.md) while they hunt. **They also hunt at similar depths for an hour or two, and a whale drifts slightly towards the depth of its neighbours.**
 
-Owner @abarsegov, with a Claude Code agent. Branch `claude/adeon-shared-depth`, pull request pending, builds on the shared course. **Scored as planned.** Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
+Owner @abarsegov, with a Claude Code agent. [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257), builds on the shared course. **Scored as planned.** Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
 
 ![Depths of two whales correlate at 0.35 to 0.4 in the same minute and not at all after two hours. A whale moves down slightly more when its neighbours are deeper.](../experiments/adeon/depth.png)
 
