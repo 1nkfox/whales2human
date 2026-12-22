@@ -54,18 +54,36 @@ def evaluate(a, targets, streams, feature):
         yield name+'_seeds',False,len(a),len(m),0
 
 
-def run(src,root):
+def receiver(row,root,offset):
+    from hashlib import sha256
+    import soundfile as sf
+    import id_crossmono_peaks as peaks
+    import adeon_listener
+    path = root/'dual-interior'/row['second']
+    assert sha256(path.read_bytes()).hexdigest() == row['second_sha256']
+    raw,fs = sf.read(path,dtype='float32')
+    assert fs == 16000 and raw.shape[1] == 4
+    return peaks.extract(raw[:,1].copy(),adeon_listener)[1]-offset
+
+
+def run(src,root,extra=False):
     seen = set()
-    with (src/'id-twoarrays.csv').open() as f:
+    manifest = lag/'id-lagtag-interior.csv' if extra else src/'id-twoarrays.csv'
+    folder = root/('twoarrays-interior' if extra else 'twoarrays')
+    with manifest.open() as f:
         for r in csv.DictReader(f):
             stamp = r['first'].split('.')[1]
             day = stamp[:8]
             split = 'transfer' if day in seen else 'screen'
             seen.add(day)
             offset = int(r['offset'])-51
-            x = replay.series(root/'twoarrays',r['first'],0)
-            y = replay.series(root/'twoarrays',r['second'],offset)
-            _,sparse = tag.pools(root,r['second'],offset)
+            x = replay.series(folder,r['first'],0)
+            y = replay.series(folder,r['second'],offset)
+            if extra:
+                split = 'interior'
+                sparse = receiver(r,root,offset)
+            else:
+                _,sparse = tag.pools(root,r['second'],offset)
             for i,(a,b) in enumerate(zip(x,y)):
                 seeds = {j:v[(v>=2)&(v<7)] for j,v in a.items()}
                 seeds = {j:v for j,v in seeds.items() if len(v)>=5}
@@ -96,7 +114,7 @@ def run(src,root):
 def summarize(rows):
     cols = 'known outside calls correct outsider_calls masked'.split()
     print('sample group day method files windows known outside calls correct outsider_calls masked')
-    for split in ('transfer','screen'):
+    for split in ('transfer','screen','interior'):
         for group in ('multi','single'):
             part = [r for r in rows if r[:2] == (split,group)]
             days = sorted({r[2] for r in part})
@@ -112,11 +130,14 @@ def summarize(rows):
 
 
 if __name__ == '__main__':
-    source,relink,lag,mono,folder = map(Path,sys.argv[1:])
+    source,relink,lag,mono,folder = map(Path,sys.argv[1:6])
     sys.path[:0] = [str(x.resolve()) for x in (source,relink,lag,mono)]
     import id_relink as replay
     import id_lagtag as tag
     import id_lagtag_gate as gate
     import id_crossmono_repeat as repeat
     gate.folder = folder
-    summarize(list(run(source,folder)))
+    extra = '--extra' in sys.argv
+    if extra:
+        gate.audio_dir = 'dual-interior'
+    summarize(list(run(source,folder,extra)))

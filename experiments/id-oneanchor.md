@@ -69,3 +69,34 @@ SoundFile, run from the repository root
 python3 -IB experiments/id_oneanchor.py ../research-id-twoarrays/experiments ../research-id-relink/experiments ../research-id-lagtag/experiments ../research-id-crossmono/experiments ../inputs > ../inputs/oneanchor.txt
 cmp ../inputs/oneanchor.txt experiments/id-oneanchor-counts.txt
 ```
+
+## Automatic-only replication
+
+[Pre-score extension](id-oneanchor-repeat-plan.md) e0d70562b ·
+[Counts](id-oneanchor-repeat.txt). All 46 interior pairs from the
+#1631 extension. None of the four dates supplied the clock correction.
+The first receiver had multiple seeds in 77 windows from 16 files.
+There were 1,267 represented and 118 outside marks. Only 79 of 193
+seeds obtained a sparse delay. No independent species confirmation.
+
+| November 2019 | Correct / calls | Known | Outside accepted / available | Masked accepted |
+|---|---:|---:|---:|---:|
+| 1 | 121/132 | 787 | 4/85 | 27 |
+| 4 | 7/7 | 27 | 0/0 | 1 |
+| 6 | 50/50 | 385 | 0/25 | 4 |
+| 11 | 17/17 | 68 | 0/8 | 0 |
+| Total | 195/206 | 1267 | 4/118 | 32 |
+
+The original sparse rule retained 94.7% precision, 15.4% recall,
+3.4% outsider acceptance and 2.5% masked acceptance. The recall
+failure repeated. All eleven errors fell on November 1.
+The local rule got 714/1,098, sparse delay alone 371/459, agreement
+alone 249/264, shifted 48/65 and both checks with pooled marks
+133/136. Singleton sparse results were 242/247 with 815 known and
+213 outside. Independent scoring reproduced the multi-seed counts.
+
+Use the [#1631 extension](https://github.com/alitsvin/whales2human/blob/d5f0bd10167a504e05db3e42fb3eec90f8ce1c2f/experiments/id-lagtag.md#automatic-only-dates)
+revision for the lag sibling. Run its fetch, first and second steps.
+Append --extra after ../inputs to the original Python command and
+compare with id-oneanchor-repeat.txt. The raw peaks are extracted
+directly from the FLACs in this mode.
