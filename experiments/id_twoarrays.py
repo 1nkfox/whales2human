@@ -78,16 +78,25 @@ def evaluate(a, b, test_start):
     return total
 
 
-def pairs(folder, test_start):
+def selection(transfer):
+    seen = set()
     with (HERE/'id-twoarrays.csv').open() as f:
         for r in csv.DictReader(f):
-            offset = int(r['offset'])
-            assert 0 < offset < 540 and float(r['seconds']) >= 150
-            a = windows(folder, r['first'], 0)
-            b = windows(folder, r['second'], offset)
-            scores = np.stack([sum(evaluate(a[i], b[(i+s) % 10], test_start) for i in range(10))
-                               for s in range(10)])
-            yield r['first'].split('.')[1], scores
+            day = r['first'].split('.')[1][:8]
+            if transfer and day not in seen:
+                seen.add(day)
+                continue
+            yield r, int(r['offset']) - (51 if transfer else 0)
+
+
+def pairs(folder, test_start, transfer=False):
+    for r, offset in selection(transfer):
+        assert 0 < offset < 540 and float(r['seconds']) >= 150
+        a = windows(folder, r['first'], 0)
+        b = windows(folder, r['second'], offset)
+        scores = np.stack([sum(evaluate(a[i], b[(i+s) % 10], test_start) for i in range(10))
+                           for s in range(10)])
+        yield r['first'].split('.')[1], scores
 
 
 def report(rows):
@@ -118,4 +127,4 @@ def report(rows):
 
 
 if __name__ == '__main__':
-    report(pairs(Path(sys.argv[1]), 11.02 if '--guard' in sys.argv else 8))
+    report(pairs(Path(sys.argv[1]), 11.02 if '--guard' in sys.argv else 8, '--transfer' in sys.argv))
