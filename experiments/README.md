@@ -380,6 +380,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1077 · Expanding the adult rhythm reference](rhythm-stability.md)
 
+[T-1508 · Transferring waveform search to one stereo tag](id-transfer.md)
+
 [T-1155 · Spectrum at matched depths](matched-phase.md)
 
 [T-1183 · Within-day rhythm dispersion](juvenile-support.md)
