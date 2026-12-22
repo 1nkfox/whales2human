@@ -1,8 +1,8 @@
-# Proportional final-gap scaling fails across 59 Pacific coda-type panels (`0.217461` vs `0.196515` fixed and `0.187252` square-root)
+# T-1377 · Proportional final-gap scaling fails across 59 Pacific coda-type panels (`0.217461` vs `0.196515` fixed and `0.187252` square-root)
 
 **Retire proportional scaling (`beta = 1.0`).** Modeling the **raw final gap `log(ICI_last)`** directly (zero shared gaps and no ratio denominator) across 59 supported `(clan, coda_type)` panels (`12,098` deduplicated `nClicks >= 5` codas in [S02](../../SOURCES.md#s02-pacific-codas)), proportional scaling (`M1`, `0.217461` equal-panel LOYO MAE) performed worse than both fixed-duration (`M0`, `0.196515`, loss `−0.020946`) and square-root scaling (`M0.5`, `0.187252`, loss `−0.030209`), beating `M0.5` on only `19/59` panels (`32.2%`) and losing under every leave-one-clan-out omission. Fitting a per-panel LOYO slope (`Mfit`, `0.164284`, gain `+0.032231` over `M0`, 499 within-`(clan, type, date)` shuffles `p95 = +0.013958`, `upper_tail = 0.0020`) outperforms every fixed exponent because clans differ sharply in within-type scaling: `REG` (`+0.782`) and `PO` (`+0.714`) scale steeply, `RI`/`SH`/`SI` scale sub-linearly (`+0.340` to `+0.442`), and `FP` (`−0.063`) and `PALI` (`−0.058`) hold their raw final gap nearly fixed.
 
-`@lebedevilya` with Antigravity · [Frozen plan](../../experiments/raw-final-gap-within-type/plan.md) (commit `04a6c5d25`) · [Scorer](../../experiments/raw-final-gap-within-type/score.py) · [Independent check](../../experiments/raw-final-gap-within-type/check.py) · Exploratory retrospective within-type analysis of [S02](../../SOURCES.md#s02-pacific-codas).
+T-1377 · [#1377](https://github.com/DenisSergeevitch/whales2human/pull/1377) · @lebedevilya with Antigravity · [Frozen plan](../../experiments/raw-final-gap-within-type/plan.md) (commit `04a6c5d25`) · [Scorer](../../experiments/raw-final-gap-within-type/score.py) · [Independent check](../../experiments/raw-final-gap-within-type/check.py) · Exploratory retrospective within-type analysis of [S02](../../SOURCES.md#s02-pacific-codas).
 
 ## Motivation and design
 
