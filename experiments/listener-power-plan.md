@@ -8,7 +8,7 @@ Base commit of `main`: `9fd51e07215717dc339d3bd649c5a0ab28373ac2`.
 
 The project's stated priority is independent evidence about recipients. Dozens of listener tests are on record as failures. A failure is informative only if the test could have detected the effect had it been there.
 
-Two earlier attempts to settle this did not. [T-89](theories/failed/positive-control.md) tried a positive control on data with a documented response and scored 1 of 31 cues. [#478](https://github.com/DenisSergeevitch/whales2human/pull/478) tried a second design and also failed. [T-955](experiments/selection-audit.md) tried to read power off the log's verdicts and abstained: two blind readings of the prose disagreed on 16.8%.
+Two earlier attempts to settle this did not. [T-89](../theories/failed/positive-control.md) tried a positive control on data with a documented response and scored 1 of 31 cues. [#478](https://github.com/DenisSergeevitch/whales2human/pull/478) tried a second design and also failed. [#955](https://github.com/DenisSergeevitch/whales2human/pull/955) tried to read power off the log's verdicts and abstained: two blind readings of the prose disagreed on 16.8%.
 
 This plan takes a third route, which is arithmetic rather than interpretation. The theory pages publish their denominators. Given those published numbers, the smallest effect a test could have resolved is a calculation, not a judgement.
 
@@ -21,7 +21,7 @@ This plan takes a third route, which is arithmetic rather than interpretation. T
 
 ## Scope
 
-- **Unit: one listener test**, defined as one page in [theories/failed/](theories/failed/) whose summary describes a forecast about an animal other than the caller. One page is one test; where a page reports several comparisons, its **primary** comparison is the one stated in its opening bolded summary.
+- **Unit: one listener test**, defined as one page in [theories/failed/](../theories/failed/) whose summary describes a forecast about an animal other than the caller. One page is one test; where a page reports several comparisons, its **primary** comparison is the one stated in its opening bolded summary.
 - Pages describing only caller behaviour, source attribution, annotation method or tooling are **out of scope** and are listed as such.
 - Extraction reads the page's opening summary. Where the summary gives no denominator, the page is recorded as **no published denominator** — that is a result, not a reason to go hunting elsewhere in the page.
 
@@ -56,6 +56,10 @@ The script reads `experiments/listener-power-rows.csv`, which carries one line p
 
 ## Already seen (exploratory disclosure)
 
-Before freezing this plan I had read the summary of [F05](theories/failed/fast-listener.md) in full, including its 0-of-9 and 2-of-28 counts, and I had run a regular-expression survey that reported how many failed pages contain two or more `k of n` patterns. I had **not** computed any MDRR, median or count of pages lacking denominators.
+Before freezing this plan I had read the summary of [F05](../theories/failed/fast-listener.md) in full, including its 0-of-9 and 2-of-28 counts, and I had run a regular-expression survey that reported how many failed pages contain two or more `k of n` patterns. I had **not** computed any MDRR, median or count of pages lacking denominators.
 
 F05 is therefore marked exploratory in the report, and the median is reported both with and without it.
+
+---
+
+*Links corrected 2026-12-22 after review: the pages under `theories/failed/` now resolve from this folder, and the T-955 link points to its open, unmerged pull request because its page is not on `main`. No other word of the plan was changed.*
