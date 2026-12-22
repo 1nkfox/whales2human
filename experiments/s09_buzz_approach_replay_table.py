@@ -183,6 +183,29 @@ def main():
         else:
             print("REPLAY VERDICT: INCONCLUSIVE")
 
+    # Verify per-date summary, 17 buzz candidates, and 15 rejected pairs if present alongside rows TSV
+    base_dir = args.tsv.parent
+    dates_path = base_dir / "s09-buzz-approach-dates.tsv"
+    cands_path = base_dir / "s09-buzz-candidates.tsv"
+    pairs_path = base_dir / "s09-buzz-rejected-pairs.tsv"
+    if dates_path.exists() and cands_path.exists() and pairs_path.exists():
+        d_rows = [r for r in csv.DictReader(dates_path.open(), delimiter="\t") if r["split"] == "heldout"]
+        c_rows = list(csv.DictReader(cands_path.open(), delimiter="\t"))
+        p_rows = list(csv.DictReader(pairs_path.open(), delimiter="\t"))
+        tot_min = sum((float(r["s_end"]) - float(r["s_start"])) / 60.0 for r in d_rows)
+        tot_tracks = sum(int(r["n_tracks"]) for r in d_rows)
+        tot_buzz = sum(int(r["n_buzz_raw"]) for r in d_rows)
+        tot_4of4 = sum(int(r["n_buzz_4of4"]) for r in d_rows)
+        assert len(c_rows) == tot_buzz, f"Candidate count {len(c_rows)} != dates sum {tot_buzz}"
+        assert sum(int(r["is_4of4"]) for r in c_rows) == tot_4of4, "4/4 buzz count mismatch"
+        assert sum(int(r["n_overlapping_b"]) for r in c_rows) == len(p_rows), "Overlapping pair count mismatch"
+        for pr in p_rows:
+            assert pr["primary_reject_stage"] != "ok" and pr["all_failed_gates"] not in ("", "none"), f"Unrejected pair {pr['pair_id']}"
+        print(
+            f"Auxiliary tables verified: heldout_dates={len(d_rows)} ({tot_min:.1f} min, {tot_tracks} tracks) | "
+            f"buzz_candidates={len(c_rows)} (4/4={tot_4of4}) | rejected_pairs={len(p_rows)} (0 passing)"
+        )
+
 
 if __name__ == "__main__":
     main()
