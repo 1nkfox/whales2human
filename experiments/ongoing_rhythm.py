@@ -13,6 +13,7 @@ from statistics import mean, median
 import sys
 
 import numpy as np
+from openpyxl import load_workbook
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import butter, correlate, find_peaks, sosfiltfilt
 import soundfile as sf
@@ -86,30 +87,48 @@ def sheets(files, may):
     return marks, paths
 
 
-def read_tables(dialogues, retagged):
+def annotation_rows(path):
+    if path.suffix == ".csv":
+        with path.open(encoding="utf-8-sig", newline="") as src:
+            yield from enumerate(csv.DictReader(src), 2)
+        return
+    with path.open("rb") as src:
+        assert file_digest(src, "sha256").hexdigest() == (
+            "88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d"
+        )
+    book = load_workbook(path, read_only=True, data_only=True)
+    records = iter(book["AllCodas"].values)
+    header = next(records)
+    for i, record in enumerate(records, 2):
+        row = dict(zip(header, record))
+        if row["REC"]:
+            yield i, row
+    book.close()
+
+
+def read_tables(dialogues, retagged, workbook):
     result = {}
     # Use the S01 crosswalk of #1028 only for the collapsed sw061b00 section.
-    for source, path in [("S01", dialogues), ("S19A", retagged)]:
+    for source, path in [("S01", dialogues), ("S19A", retagged), ("S81A", workbook)]:
         rows = []
-        with path.open(encoding="utf-8-sig", newline="") as src:
-            for i, r in enumerate(csv.DictReader(src), 2):
-                start, rec = float(r["TsTo"]), r["REC"]
-                if rec == "sw061b00":
-                    (part,) = {
-                        z.section[6:9]
-                        for z in result["S01"]
-                        if z.section.startswith("sw061b") and abs(z.start - start) <= 0.0001
-                    }
-                    rec += "-" + part
-                role = str(int(r["Whale"] == "1"))
-                if source == "S19A":
-                    assert rec.startswith(r["Tag"])
-                    if r["Focal"] == "":
-                        role = "?"
-                    else:
-                        assert int(role) == float(r["Focal"])
-                gaps = tuple(float(r.get(f"ICI{k}") or 0) for k in range(1, int(r["nClicks"])))
-                rows.append(Mark(rec, i, role, start, start + float(r["Duration"]), gaps))
+        for i, r in annotation_rows(path):
+            start, rec = float(r["TsTo"]), r["REC"]
+            if rec == "sw061b00":
+                (part,) = {
+                    z.section[6:9]
+                    for z in result["S01"]
+                    if z.section.startswith("sw061b") and abs(z.start - start) <= 0.0001
+                }
+                rec += "-" + part
+            role = str(int(int(r["Whale"]) == 1))
+            if source != "S01":
+                assert rec.startswith(r["Tag"])
+                if r["Focal"] in ("", None):
+                    role = "?"
+                else:
+                    assert int(role) == float(r["Focal"])
+            gaps = tuple(float(r.get(f"ICI{k}") or 0) for k in range(1, int(r["nClicks"])))
+            rows.append(Mark(rec, i, role, start, start + float(r["Duration"]), gaps))
         result[source] = rows
     return result
 
@@ -297,7 +316,7 @@ def sources(root):
         "at least 6 s",
         sum(t >= 6 for t in durations),
     )
-    tables = read_tables(d, r)
+    tables = read_tables(d, r, root / "S81A" / "Shane_Annotations.xlsx")
     audio = {"S04": sheets(may, True), "S62R": sheets(remote, False)}
     tables["S04"] = [m for group in audio["S04"][0].values() for m in group]
     for name, (marks, paths) in audio.items():
@@ -521,6 +540,9 @@ def main():
     for name, rows in tables.items():
         for masked in (True, False):
             phrases(name, rows, args.audit, masked)
+    # Post hoc, remove the two assignment caveats in #33.
+    uncertain = {"sw140b_Coda_27", "sw143a_Coda_8"}
+    phrases("S04-trim", [m for m in tables["S04"] if m.section not in uncertain], args.audit)
     waveforms(args.root, audio, args.audit)
 
 
