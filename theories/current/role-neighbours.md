@@ -9,7 +9,7 @@ T-1021 · [#1021](https://github.com/DenisSergeevitch/whales2human/pull/1021)
 
 **With social units held out, exchanging cues gives a lower log-wait error than keeping them in place.** Giving each date equal weight across six local Delay pairs (one on one date, five on the other), the losses are .582750 for history, .501226 with the original cues and .478823 after exchange. The exchange improves the mean on the first date alone and ties on the other. Greedy matching leaves two pairs with losses of .581241, .500024 and .477621 respectively.
 
-Before this plan, [#961](https://github.com/DenisSergeevitch/whales2human/pull/961) exchanged cues on the nearest separate pair per date. For Delay these were the same two pairs selected here by greedy matching. With earlier dates for training, exchange already lowered loss from .791237 to .722731. A constant forecast using the training median did better than either (.237176). Those losses belong to the earlier evaluation.
+Before this plan, [#961](https://github.com/DenisSergeevitch/whales2human/pull/961) exchanged cues on the nearest separate pair per date. For Delay these were the same two pairs selected here by greedy matching. With all other S19A dates used for training, including later dates, exchange already lowered loss from .791237 to .722731. A constant forecast using the training median did better than either (.237176). Those losses belong to the earlier evaluation.
 
 Only holding out whole social units and scoring all eligible local pairs are new here. The observations, the Delay and Median coverage counts, the seven counts of varying dates and the failure to reach five informative dates were already known from #961. Median had 79 same-day pairs, two with the same wearer and recording, and one local pair without shared calls. Delay had 343, 14 and six. The varying dates were two for Delay, four for Centre, one for Median and zero for the other four tests. Intermediate pair counts need not match. For example, the one-minute limit here leaves 12 separate Centre pairs compared with 13 in #961.
 
@@ -157,12 +157,17 @@ C .657396 and S .753986. Restricting to one REC and wearer gives
 exceeds one minute. Removing shared calls leaves six pairs. Greedy
 selection leaves two with H .581241, C .500024 and S .477621.
 
-On March 26 rows (1539,1541,1542) and (1543,1546,1547)
-have log waits .883926 and .896550. With original cues the
-predictions are .404885 and 1.170631. Exchanging cues gives
-.380692 and 1.113201. The second improvement outweighs the
-first error increase. On April 7 the mean absolute loss is
-unchanged by exchange.
+The March 26 pair gives the only improvement from exchange.
+
+| Rows | Log wait | History | Original cue | Exchanged cue |
+|---|---:|---:|---:|---:|
+| 1539/1541/1542 | .883926 | .404885 | .380692 | 1.113201 |
+| 1543/1546/1547 | .896550 | .460955 | 1.170631 | .438122 |
+
+Exchanging cues cuts the first absolute error from .503234 to
+.229275. This improvement outweighs the increase in the second
+error from .274081 to .458428. On April 7 the mean absolute loss
+is unchanged by exchange.
 
 Support required five dates with different answers in a local
 pair, positive average slope and both gains positive through
