@@ -1289,3 +1289,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#409](https://github.com/DenisSergeevitch/whales2human/pull/409). No discovery changed. [Quarter-cycle rounding](theories/failed/phase-forecast.md) worsened conditional forecasts and showed no clear advantage over randomly shifted grids. This does not test phase locking.*
 
+*Reviewed 2026-12-21 in [PR #450](https://github.com/DenisSergeevitch/whales2human/pull/450). No discovery changed. The [two-gap phase rule](theories/failed/repay-phase.md) missed on every scoring date in Martinique. No progress check passed.*
+

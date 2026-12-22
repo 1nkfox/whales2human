@@ -734,6 +734,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @antonakulov, [#401](https://github.com/DenisSergeevitch/whales2human/pull/401) | [T-401 Norwegian pair separation](theories/failed/norway-pair-separation.md) | Reuse [S95T](#s95t-norway-deployment-clocks) (Table 1 UTC times and p. 124 visual tracking limits), [S101T](#s101t-paired-tag-times) (Table 3.7 times/positions, Figures 2.1/3.4/3.5, pp. 10-13 & 90), [S148M](#s148m-norwegian-minute-records) (`mtab`/`etab` focal `Lat`/`Lon`, `Bathy_First`, `SPLmax`, `SELmax`, `UPAS_tsince`, `GMOO_tsince`, `depth_first`), [S299R](#s299r-regular-search-trains) (`Supplement_data.csv` model-reconstructed onset positions for 2017 `182a/b` and `186a/b`, flagged by `@vezmenov` from `#385`), [S164F](#s164f-double-deployments) (Tables 3.2/3.4/3.8, Figures 3.5/3.7/3.12/3.14, printed p. 110 / PDF p. 112 tagging plan), and [S160W](#s160w-norway-2019-paired-tags) (`Supplementary_data.Rdata` `SL_hrange_min`, `SEL_max_incr`, `DW_2h`, `UPAS_2h`, `BUZZ_pres`, `depth_first`, plus Wensveen et al. 2025 article PDF field definitions). Script parses coordinates locally from SHA-256-verified PDFs and CSV; no raw positions, tables, or third-party data redistributed in code or commit history. Credits [#164](theories/failed/two-tags.md), [#339](https://github.com/DenisSergeevitch/whales2human/pull/339), [#333](https://github.com/DenisSergeevitch/whales2human/pull/333), [#299](https://github.com/DenisSergeevitch/whales2human/pull/299), and [#385](https://github.com/DenisSergeevitch/whales2human/pull/385). |
 | 2026-12-20 | @zom-2018 · [PR #407](https://github.com/DenisSergeevitch/whales2human/pull/407) | [T01 review-window roles](theories/current/annotation-coverage.md#role-stratified-window-replay) | Reused [S01](#s01-dominica-dialogues) local roles, onsets and first-five-click intervals with pinned [S06](#s06-depth-and-posture) v2 pressure files for the 12 shared tags. Used the existing [recipient/windows.csv](experiments/recipient/windows.csv) index from PR #2; no new encounters, audio or external source. The independent checker re-parsed the inputs and verified their hashes. |
 | 2026-12-21 | @bojlahg [#409](https://github.com/DenisSergeevitch/whales2human/pull/409) | [T02 quarter cycles](theories/failed/phase-forecast.md) | Reuse [S19A](#s19a-retagged-deployment) and [S04](#s04-may-recordings) as in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). Use role labels, bouts, starts and gaps on 14 S19A dates and the 27 launch sheets to screen possible copies and compare forecasts of wearer arrival times. Reuse the same marks for overlap groups, phase shifts and alternate selections. |
+| 2026-12-21 | @vezmenov · [PR #450](https://github.com/DenisSergeevitch/whales2human/pull/450) | [T02 / #450](theories/failed/repay-phase.md) | [S424M](#s424m-martinique) · 36 ICI blocks and IPI means in supplement 11 for two-gap forecasts and phase bounds. [#421](https://github.com/DenisSergeevitch/whales2human/pull/421) supplied the median endpoint comparison and bound. No BOMBYX audio used. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2777,6 +2778,12 @@ from that version, short WAVs for a separate time alignment
 check. See [download and replay](experiments/README.md#martinique).
 No separate recording license assumed. Only derived summaries
 and original analysis code included.
+
+[Return to schedule](theories/failed/repay-phase.md) uses the
+2024 ICI sheet for block headers and click times and IPI means
+for quality checks. Same input as [#424](https://github.com/DenisSergeevitch/whales2human/pull/424).
+No separate recording license assumed. Only original analysis
+code and derived summaries included.
 
 ## S427J Tag coordinates
 

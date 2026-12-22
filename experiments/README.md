@@ -4717,6 +4717,46 @@ and saving. SciPy may warn about non-audio WAV chunks. Sample counts
 must agree. Expect 116 early scores, 213 later, savings −24.904 and
 −30.532 ms and 404 plus 917 verified decisions.
 
+## Return to schedule
+
+[Result](../theories/failed/repay-phase.md) · [Plan and decisions](repay-phase-plan.md)
+· [Scorer](repay_phase.py) · [Independent XML check](repay_check.py)
+· [Monotone response bound](phase_limit.py).
+
+From the repository root with Python 3.14.8 and D set to a new
+external directory. The [S424M](../SOURCES.md#s424m-martinique)
+workbook is downloaded and checked against its SHA-256. Run in Bash.
+
+```sh
+mkdir -p "$D"
+base=https://pmc-oa-opendata.s3.amazonaws.com/PMC12269786.1
+n=peerj-13-19614-s011.xlsx
+curl -fsSL --retry 3 "$base/$n" -o "$D/$n"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install openpyxl==3.1.5 numpy==2.5.5
+"$P" -I experiments/repay_phase.py "$D" > "$D/early.log"
+"$P" -I experiments/repay_check.py "$D" "$D/early.log"
+"$P" -I experiments/repay_phase.py "$D" --april > "$D/april.log"
+"$P" -I experiments/repay_check.py "$D" "$D/april.log" --april
+grep -E '^(flow|average|miss|advantage|rotation|omit|score [0-9]+ )' "$D"/{early,april}.log
+"$P" -I experiments/phase_limit.py "$D/early.log" "$D/april.log"
+```
+
+Trial rows give date, A and B headers, ten row numbers
+(−1 for missing), status, P, L, Q, lead and two targets in µs,
+strict and spaced flags. Score rows give issues, scored, distinct
+target rows, wins, losses, then gap errors in ms for L, primary,
+P, shifted P, reverse, sustained, B alone, L and P floors (each
+free then capped), first L and primary, second L and primary.
+Average gives number of dates then the same errors. Bounds give
+worst and best saving vs L, then optimistic capped savings for
+the L and P families. Independent gives scores, forced ties,
+first four errors, four floors and best directed shift error.
+Expect 605 and 1435 issues, 561 and 1335 scores. Profile gives
+strengths, grid sizes, initial derivative, upper bound and exact
+saving in ms (.03120 and .01289).
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
