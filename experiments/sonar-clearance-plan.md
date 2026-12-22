@@ -76,3 +76,8 @@ earlier minute. Allow reuse and report it. Repeat at these times
 with no assumption of silence. Report the competing motion-only
 forecast even if it eliminates the apparent effect. Use a new
 date to decide any stronger claim.
+
+The pressure table for 241b ends before its click list. The first
+swapped control included four late stretches after the last 241b
+pressure minute. Enforce freshness (<60 s) for A on both grids
+and preserve the stale control as superseded.
