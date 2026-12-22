@@ -302,5 +302,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-688 · A smaller turn after another whale calls](incoming-rotation.md) | The caller label raised error on incoming calls in both panels. Only wearer calls accounted for the later overall gain. | Separate listener and caller scores and compare with movement before the opening. |
 | [T-689 Last other role](last-voice.md) | Adding the final gap ratio raised Brier error on all six dates for the return of the most recent other role. | Test latency with independent caller tracks. |
 | [T-693 · Vertical backtracking after openings](depth-retrace.md) | Mean error was 0.020795 from history, 0.020852 with acceleration and 0.014172 predicting zero. | Compare independently located calls during active vertical reversals using calibrated depth noise on separate dates. |
+| [T-695 · Early stroke share](stroke-share.md) | Adding four points after a feeding mark raised error on all four pairs. | Calibrate stroke measurements on independent pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

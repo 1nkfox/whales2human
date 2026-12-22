@@ -16159,3 +16159,21 @@ Expect 2,925 and 43 pairs. Mean date accuracy for median vs third
 is .640437 vs .661615 and .459864 vs .619558 respectively.
 The checker verifies 5,936 pairings including the rounded replay.
 
+## Early stroke share
+
+[T-695 plan](stroke-share-plan.md) · [Report](../theories/failed/stroke-share.md).
+Retrieve [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+`Supplementary_data.Rdata` outside the checkout. Each script
+checks SHA-256. Tested with Python 3.14.6, NumPy 2.5.5, SciPy
+1.18.1, pandas 3.1.2 and rdata 1.1.0. POSIXct warnings leave
+numeric timestamps.
+
+```sh
+python3 -IB experiments/stroke_share.py "$D/Supplementary_data.Rdata" --details
+python3 -IB experiments/stroke_share_check.py "$D/Supplementary_data.Rdata"
+```
+
+Expect 915, 290, 455 and 341 decisions. Equal-pair mean absolute
+errors for base, cue, always adding and older mark are .0902625,
+.0938012, .0973035 and .0940012.
+

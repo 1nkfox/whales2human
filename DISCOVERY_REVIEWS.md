@@ -850,3 +850,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#694](https://github.com/DenisSergeevitch/whales2human/pull/694). No discovery changed. The [masked continuation matching](theories/current/spliced.md) test compares synthetic assignments. Its uncertainty limits cross zero and completeness of real boundaries remains open.*
 
+*Reviewed 2026-12-21 in [#695](https://github.com/DenisSergeevitch/whales2human/pull/695). No discovery changed. The [early-share update](theories/failed/stroke-share.md) lost on every pair.*
+
