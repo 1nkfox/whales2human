@@ -1770,6 +1770,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#823](https://github.com/DenisSergeevitch/whales2human/pull/823). No discovery changed. [T-823](theories/current/coda-823.md) The list has denser sampling than its control and every prediction needs the future flank. No listener claim changes.
 
+2026-12-22 · @weals-theater · [#1548](https://github.com/DenisSergeevitch/whales2human/pull/1548). No discovery changed. [T-1548](theories/failed/coda-1548.md) The pooled rescue rate concealed six failures by date. Spans alone sufficed on these selected pairs at their observed spacing. No actual annotation error inferred.
+
 *Reviewed 2026-12-22 in [#1093](https://github.com/DenisSergeevitch/whales2human/pull/1093). No discovery changed. A pre-registered [forecast](theories/failed/unit-arrival.md) of another unit's next-day presence from identity-coda share failed on 40 reserved dates (−0.0052 nats per date, p = 0.363). The progress bar is unchanged and the listener stage stays at 0/4. Updated 2026-12-22: a transfer check on the 2019–20 catalogue was not scorable (at most 8 qualifying dates against a minimum of 25), so nothing was scored.*
 
 2026-12-22 · @weals-theater · [#1095](https://github.com/DenisSergeevitch/whales2human/pull/1095). No discovery changed. [T-1095](theories/current/coda-1095.md) The later panel had one usable conflict and the proposed predictor lost to all three controls on the early panel.
@@ -1825,6 +1827,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#645](https://github.com/DenisSergeevitch/whales2human/pull/645). No discovery changed. The [conditional count bound](theories/failed/minute-count.md) limits interpretation of binary flags on one whale with two devices.*
 
 2026-12-22 · @weals-theater · [#1122](https://github.com/DenisSergeevitch/whales2human/pull/1122). No discovery changed. [T-1122](theories/failed/coda-1122.md) Transfer lost to the other-type majority and the advantage over chance reversed under unit omissions.
+
+2026-12-22 · @weals-theater · [#1490](https://github.com/DenisSergeevitch/whales2human/pull/1490). No discovery changed. [T-1490](theories/failed/coda-1490.md) The leading rule lost on 12 dates. A high replacement outscored an actual following gap. The median's provenance is unresolved.
 
 *Reviewed 2026-12-21 in [#651](https://github.com/DenisSergeevitch/whales2human/pull/651). No discovery changed. [T-651](theories/failed/finish-order.md) concerns the order of two annotated endings. Five clicks showed no reliable advantage over click two. Removing one pair reverses the later ranking. The annotations do not identify a listener.*
 
@@ -2235,6 +2239,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1307](https://github.com/DenisSergeevitch/whales2human/pull/1307). No discovery changed. [T-1307](theories/failed/turn-excess.md) missed the 1% gain for turning after three clicks. Its small later gain disappeared without one date. The reused recordings and uncertain attribution leave the listener stage unchanged.*
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1353](https://github.com/DenisSergeevitch/whales2human/pull/1353). No discovery changed. [Turning direction](theories/failed/turn-allocation.md) prediction error rose on both reused date panels after adding opening unevenness. Source credit remains provisional.*
+
+*Reviewed 2026-12-22 by @SeiOkami in [#1494](https://github.com/DenisSergeevitch/whales2human/pull/1494). No discovery changed. [Vertical braking](theories/failed/vertical-braking.md) prediction error increased after adding opening speed to movement and episode history on both reused date panels.*
 *Reviewed 2026-12-21 by @ZabelinK in [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031). No discovery changed. The [timing comparison](experiments/margin-timing.md) separates a first-entry gain from a necessary change to either role's own timing forecast at one decision. The construction does not extend to reissuing those rules after every mark.*
 
 *Reviewed 2026-12-22 in [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262). No discovery changed. [T-1262](theories/current/role-recovery.md) reproduced the pause result on reused recordings. Shifting the repeat labels often matched the additional gain at both prediction times. No progress check changed.*
@@ -2394,4 +2400,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442). No discovery changed. [Hush, then call](theories/current/hush-then-call.md) is a retrospective check of a lead of #1405 on seven tags that did not suggest it, two of its five dates already spent. A listed coda only in the two minutes after leaving the surface in 7 of 22 dives, only before in 1 (one-sided p .035). Held narrowly. Without the spent dates 4 to 0 of 14, p .0625. The calls after hold (7, luck 1.8), a silence before does not (1, luck 1.8). Codas at the start of descents were already described by Tyack in 2005. Order of events only. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1445](https://github.com/DenisSergeevitch/whales2human/pull/1445). No discovery changed. [A companion's good feeding](theories/failed/stay-for-food.md) did not predict a longer stay: +0.33 min per extra buzz, p .19, on 46 reused hunts, and buzzes not yet heard did as well. No progress check moved.*
+
+*Reviewed 2026-12-22 in [#1492](https://github.com/DenisSergeevitch/whales2human/pull/1492). No discovery changed. [A whale's own feeding](theories/failed/feed-and-stay.md) did not tell how much longer it stays down: +0.24 min per buzz, p .085, on 185 reused hunts, and +0.03 with depth and the first buzz held. No progress check moved.*
 
