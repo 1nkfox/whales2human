@@ -258,7 +258,9 @@ def analysis(groups):
     prev = [r for r in full if not r.refresh]
     options = [r for n, r in pool if n >= 2]
     choices = [r for r in options if r.reason == "scored"]
-    print("Tags, groups, marks", len({g[0] for g in groups}), len(groups), sum(map(len, groups.values())))
+    count = sum(map(len, groups.values()))
+    kept = sum(len(v) for g in groups.values() for v in runs(g, False))
+    print("Tags, groups, marks, ties removed", len({g[0] for g in groups}), len(groups), count, count-kept)
     print("A flow", dict(flow_a), "unconditional", p(flow_a["unconditional"]))
     table("A mixed", full, "A", False)
     table("A no refresh", prev, "A")
@@ -282,10 +284,104 @@ def analysis(groups):
     clean = [r for r in choices if all(u.dur > 0 and 100_000 <= w.t-u.t-u.dur <= 4*S
                                        for u, w in [(r.x, r.f), (r.a, r.y)])]
     table("B additionally require X to F and A to Y end gaps 0.1 to 4 s", clean, "B", False)
+    table("B development", [r for r in choices if r.day in DEV], "B", False)
     print("B same plus F ends before A", summary([r for r in clean if r.f.dur > 0 and r.gap > 0], "B"))
+    print("B strict non-overlap across X,F,A,Y",
+          summary([r for r in choices if all(l.t+l.dur < h.t for l, h in pairwise(r.marks))], "B"))
+    for title, v in [("A", full), ("B", choices)]:
+        keys = {m.line: key for key, g in groups.items() for m in g}
+        print(title, "Tag/REC/Bout groups", len({keys[r.a.line] for r in v}))
     print("B order disagreements by date", dict(Counter(r.day for r in choices if r.order != r.f.role)))
     print("A and B common line quartets", len({r.marks for r in prev} & {r.marks for r in choices}))
     return full, choices
+
+
+def bucket(r):
+    return sum(r.age >= t*S for t in (1, 2, 4, 8))
+
+
+def get_matches(groups, scored):
+    edges = []
+    controls = 0
+    by_line = {r.a.line: r for r in scored}
+    for g in groups.values():
+        for v in runs(g, False):
+            exposed = [by_line[m.line] for m in v if m.line in by_line]
+            for j in range(2, len(v)-1):
+                a, y = v[j:j+2]
+                if a.role == y.role or not 100_000 <= y.t-a.t <= 4*S:
+                    continue
+                if len({m.role for m in v[:j]}-{a.role}) < 2:
+                    continue
+                interior = set()
+                for i in reversed(range(1, j)):
+                    x, f = v[i-1:i+1]
+                    if f.role == a.role:
+                        break
+                    if (f.role not in interior and x.role not in (a.role, f.role)
+                            and 100_000 <= f.t-x.t <= 4*S):
+                        d = Case(x, f, a, y, j-i-1, False)
+                        controls += 1
+                        for r in exposed:
+                            delta = abs(d.age-r.age)
+                            if (r.a.role == a.role and r.f.role == f.role and r.k == d.k
+                                    and bucket(d) == bucket(r) and delta <= S//2):
+                                edges.append((delta, r.a.line, a.line, r, d))
+                    interior.add(f.role)
+    print("C possible decoy quartets, edges, matchable B rows", controls, len(edges),
+          len({e[1] for e in edges}))
+    return sorted(edges, key=lambda e: e[:3])
+
+
+def pair_controls(edges, strict=True):
+    used = set()
+    for _, _, _, r, d in edges:
+        ids = ({m.line for m in r.marks+d.marks} if strict else {r.a.line, d.a.line})
+        if len(ids) == (8 if strict else 2) and used.isdisjoint(ids):
+            yield r, d
+            used.update(ids)
+
+
+def control_report(groups, rows):
+    edges = get_matches(groups, rows)
+    for strict in (True, False):
+        pairs = list(pair_controls(edges, strict))
+        print("  strict", strict, "pairs, real hits, decoy hits")
+        for tag in ["all"]+sorted({r.day for r, d in pairs}):
+            v = [(r, d) for r, d in pairs if tag == "all" or r.day == tag]
+            print("  ", tag, len(v), sum(r.hit for r, d in v), sum(d.hit for r, d in v))
+        print("  joint outcomes (true, decoy)", dict(Counter((r.hit, d.hit) for r, d in pairs)))
+        for b in range(5):
+            v = [(r, d) for r, d in pairs if bucket(r) == b]
+            print("  bin", b, len(v), sum(r.hit for r, d in v), sum(d.hit for r, d in v))
+        for label, fn in [
+            ("k=0", lambda r: r.k == 0),
+            ("k=1", lambda r: r.k == 1),
+            ("F over", lambda r: r.gap > 0),
+            ("F overlapping", lambda r: r.gap <= 0),
+            ("all transitions clear", lambda r: all(l.t+l.dur < h.t for l, h in pairwise(r.marks))),
+        ]:
+            v = [(r, d) for r, d in pairs if fn(r) and fn(d)]
+            print("  post hoc", label, len(v), sum(r.hit for r, d in v), sum(d.hit for r, d in v))
+        for r, d in pairs:
+            print("  pair", [m.line for m in r.marks+d.marks], "delta us",
+                  abs(r.age-d.age), "hits", r.hit, d.hit)
+
+
+def id_audit(path, rows):
+    ids, by_day = {}, defaultdict(set)
+    with path.open(encoding="utf-8-sig", newline="") as src:
+        for i, d in enumerate(csv.DictReader(src), 2):
+            if d["IDN"] not in ("", "0", "9999"):
+                ids[i] = d["IDN"]
+                date = d["Date"].replace("מרץ", "03").replace("מאי", "05")
+                by_day[date].add(d["IDN"])
+    print("Non-sentinel dates", len(by_day))
+    dyads = Counter(pair for day in by_day.values() for pair in combinations(sorted(day), 2))
+    print("B both A and F with distinct valid IDs",
+          sum(r.a.line in ids and r.f.line in ids and ids[r.a.line] != ids[r.f.line] for r in rows))
+    print("Across full CSV distinct named pairs on same dates", len(dyads),
+          "on multiple dates", sum(n > 1 for n in dyads.values()))
 
 
 def main():
@@ -293,7 +389,10 @@ def main():
     parser.add_argument("csv", type=Path)
     parser.add_argument("--cases", action="store_true", help="append TSV of all scored comparisons")
     args = parser.parse_args()
-    a, b = analysis(read(args.csv))
+    groups = read(args.csv)
+    a, b = analysis(groups)
+    control_report(groups, b)
+    id_audit(args.csv, b)
     if args.cases:
         print("panel\tx\tf\ta\ty\tage_us\tk\thit\trefresh\tbaseline")
         for panel, rows in [("A", a), ("B", b)]:
