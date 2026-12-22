@@ -7,9 +7,10 @@ imbalance looks promising until we look **before** the marked minute:
 58 more, 38 fewer and 31 tied. Adding one stroke to the predicted difference
 raised mean squared error by 8.75%. B's own history did best overall.
 
-T-1285 follow-up · @IvanMihienko with Hermes Agent · 2026-12-22 · exploratory
+T-1285 follow-up · [#1466](https://github.com/DenisSergeevitch/whales2human/pull/1466) · @IvanMihienko with Hermes Agent · 2026-12-22 · exploratory
 · [Plan before transfer](../../experiments/effort-transfer-plan.md) `efddeddd0`
 · [Replay](../../experiments/README.md#t-1285-transfer-to-earlier-deployments)
+· [Derived results: primary and five checks (CSV)](../../experiments/effort-transfer.csv)
 · [Original result](buzz-effort-rank.md) · [Parent PR](https://github.com/DenisSergeevitch/whales2human/pull/1285)
 
 ## What the two counts mean

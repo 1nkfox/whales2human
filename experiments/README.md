@@ -13380,6 +13380,7 @@ rows and bound savings near .002652. Omit --cases for summaries only.
 ## T-1285 Transfer to earlier deployments
 
 [Plan](effort-transfer-plan.md) · [Results and sample flow](../theories/failed/effort-transfer.md)
+· [Six scenario summaries (CSV)](effort-transfer.csv)
 · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) for training only
 · [S148M](../SOURCES.md#s148m-norwegian-minute-records) for transfer only.
 Tested with Python 3.14.9 on Linux. Run from the repository root. No manual
@@ -13411,6 +13412,15 @@ earlier and B one minute earlier. F adds one to C; it loses if the observed
 difference minus C is below 0.5. The checker independently reconstructs the
 primary contrasts, not the sensitivity runs. The 2019 five-minute diagnostic
 uses the original four held-out folds, not the transfer split.
+
+The CSV contains derived results, not new recordings. Each row uses the
+three test groups, rematched for that scenario. Do not add rows together.
+Sum the group match counts and read `C`, `F`, `H`, `gain` (C minus F),
+`wins`, the number of groups and `pre`, `last`, `target` from the scenario's
+`equal` summary. Negative savings mean worse predictions. MSE is in squared
+strokes. The last three columns are mean marked-minus-zero stroke counts
+in minutes starting at t−5, t−1 and t. Only t−5 precedes the whole cue bin.
+Means weight groups equally. The CSV rounds to nine decimal places.
 
 ## T-1285 Within-dive strokes
 
