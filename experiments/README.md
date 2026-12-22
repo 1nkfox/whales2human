@@ -37111,6 +37111,16 @@ python3 -s -E experiments/adeon_codas_check.py "$D"
 
 [adeon-codas-held.csv](adeon-codas-held.csv) and [adeon-codas-dev.csv](adeon-codas-dev.csv) list every run: file, start in seconds, clicks, azimuth and elevation in the recorder's own frame, level over the noise, delay if it is an echo, gaps and, in the held-out list, whether the encounter is scored (`held`) or `shared`. Rows from VAC and JAX are mostly false alarms. [adeon-codas-look.csv](adeon-codas-look.csv) holds the verdicts by eye, one manual step.
 
+**Directions in the recordings of 2017 to 2018**, about 1 GB, a few minutes with three processes:
+
+```sh
+python3 -s -E experiments/adeon_early_directions.py "$D" --run
+python3 -s -E experiments/adeon_early_directions.py "$D" --report
+python3 -s -E experiments/adeon_early_directions.py "$D" --rule
+```
+
+Expect [this output](adeon-early-directions.txt). `--choose` draws the files again and rewrites [adeon-early-files.csv](adeon-early-files.csv), names, sizes and MD5 sums. Use a new empty folder. No codas are searched for in these recordings.
+
 ## ADEON single-hydrophone click attribution
 
 [T-1435](https://github.com/DenisSergeevitch/whales2human/pull/1435) · [Report](../theories/current/adeon-click-attribution.md) · [Frozen plan](adeon-attribution-plan.md) · [Primary scorer](adeon_attribution.py) · [Blind checker](adeon_attribution_check.py) · [Shared 3D-DOA extractor](adeon_listener.py) · [Checksums](adeon-listener.sha256).

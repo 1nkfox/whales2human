@@ -63,7 +63,24 @@ A separate agent of the same model wrote [a second program](../../experiments/ad
 It needs encounters without development dates, and every such date we marked at Blake Spur is now used. We see three sources.
 
 - **Unopened dates of the same recorders.** 253 recorded dates between November 2018 and December 2020, in 44 groups, lie at least three days from every date we marked. Neither an analyst nor the archive's detector reported sperm whales in the hours sheets we used, so there may be few. A test there needs its own public plan, with the rule unchanged.
-- **The earlier recordings, from 2017 on.** They have separate 8 kHz channels, so they need a rule that works without directions.
+- **The earlier recordings, November 2017 to November 2018.** They do give directions. We first wrote here, without checking, that they need a rule that works without directions. That was wrong ([check](#directions-in-the-earlier-recordings)). They hold 24 encounters marked for sperm whales. If runs are as rare there as in our 52, the planned test would succeed in 2% of cases, and in 9% if we add the development encounters, on which the rule was chosen. The rule also has to be fitted anew to 8 kHz.
 - **New recordings of social groups**, best without pauses.
 
 For [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) this is a list of places to listen, with file and second ([held out](../../experiments/adeon-codas-held.csv), [development](../../experiments/adeon-codas-dev.csv)). It is not a checked coda corpus and not a source of exchanges.
+
+### Directions in the earlier recordings
+
+Added 22 December 2026. These recordings keep each of the four hydrophones in its own 8 kHz file. The archive's [deployment guide](https://adeon.unh.edu/sites/default/files/user-uploads/Calibration%20Deployment%20Guide_FINAL_submission.pdf#page=33) gives the array as four hydrophones 50 cm apart at right angles, and its hardware specification says the channels are sampled together. Its earlier design drawing shows another shape, so we measured. We opened 12 start times from four encounters (24 March, 7 May, 14 June, 8 to 10 September 2018), all in hours in which an analyst confirmed sperm whales and more than two months before our first held-out date. We used single clicks only and did not search for codas.
+
+| | Early recordings | 2018 to 2020, thinned to 8 kHz | The same at 16 kHz |
+| --- | ---: | ---: | ---: |
+| Clicks whose delays fit the published array | 98% of 17,530 | 98% of 59,098 | 99.8% of 64,238 |
+| The same with one channel 0.125 ms late | 3% | 33% | |
+| Median change of direction from click to click | 1.3° | 1.3° | 0.7° |
+
+- **The channels run together.** With the published array held fixed, the fitted offsets between channels are at most 2 µs in the first recorder and 19 µs (SD 17) in the second. A delay of 125 µs that we added came back as 125 µs in both.
+- **Our planned check failed, so the table is post hoc.** We had planned to use the limits of [T-1152](adeon-onsets.md), made for 16 kHz. Their control with a shifted channel also rejects the later recordings once these are thinned to 8 kHz. The early recordings miss a second limit too: the fitted vertical arm is 56 and 58 cm, where at most 55 is allowed. Two encounters per recorder cover few directions, which makes that fit loose. We cannot exclude a somewhat longer arm.
+- **The coda rule does not carry over as it is.** On the 12 development files with most runs it finds 47 runs at 16 kHz. Thinned to 8 kHz it finds 22, of which 17 are the same.
+- **Others were there first.** [#1302](https://github.com/DenisSergeevitch/whales2human/pull/1302) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522), both open, took bearings of hunting whales from these recorders.
+
+[Script](../../experiments/adeon_early_directions.py) · [Output](../../experiments/adeon-early-directions.txt) · [Files opened](../../experiments/adeon-early-files.csv)
