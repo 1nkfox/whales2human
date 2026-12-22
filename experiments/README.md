@@ -13070,6 +13070,18 @@ The first program uses `wearer_join.py` to build the silences and stops unless i
 
 The coverage program ends with `LABEL of the replacement range: SENSITIVITY RANGE, NOT CALIBRATED` and `1.8481 to 3.4858`. Both programs stop if an input file does not have the SHA-256 in [wearer-join.sha256](wearer-join.sha256). The second one prints what it found, and `--selftest` shows that a changed byte or a missing entry stops it.
 
+## Range of the lead placebo
+
+[Result](../theories/current/lead-placebo-interval.md) · [plan](lead-placebo-interval-plan.md) · [first program](lead_placebo_interval.py), [output](lead-placebo-interval.txt) · [second program](lead_placebo_interval_check.py), [output](lead-placebo-interval-check.txt). Inputs as in [T-865](#t-865-lead-placebo-for-wearer-joining). Python 3.11+ with numpy 2.3.5.
+
+```sh
+python3 -s -E experiments/lead_placebo_interval.py "$D" --procs 12               # about 4 min
+python3 -s -E experiments/lead_placebo_interval_check.py "$D" --ranges           # 1 s
+python3 -s -E experiments/lead_placebo_interval_check.py "$D" --tau 0.3 --procs 4   # about 2 min
+```
+
+The first program uses `lead_placebo.py` to build the silences and stops unless it finds the published 1.57, 1.12 to 2.19 and 1.06 to 2.31. Expect `replacement range: whale jackknife, t, 1.0243 to 2.3937`, `spread used: 0.3` and `VERDICT on directional: FRAGILE (largest calibrated p 0.0555)`. Seeds are fixed. No manual steps.
+
 ## May wearer joining
 
 [T-737](../theories/current/may-wearer-join.md) · [plan](may-wearer-join-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256); sw140b 19, 21 and 26 are not used). The date check also needs [S01](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv` and [S19A](../SOURCES.md#s19a-retagged-deployment) `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`. Both are hash-checked in the scripts and used only for the day-of-year date check. Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.

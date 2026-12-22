@@ -2901,3 +2901,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
 
+2026-12-22 · [#1705](https://github.com/DenisSergeevitch/whales2human/pull/1705) · No discovery changed and the progress bar is unchanged. The lead of the heard coda in [T-865](theories/current/lead-placebo.md), an exploratory result outside the discovery table, is [fragile](theories/current/lead-placebo-interval.md): its range widens from 1.12–2.19 to a sensitivity range of 1.02–2.39, which is not calibrated to 95%. The frozen verdict is kept as scored.
+
