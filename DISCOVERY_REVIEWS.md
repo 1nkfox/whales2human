@@ -348,3 +348,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#283](https://github.com/DenisSergeevitch/whales2human/pull/283). No discovery changed. The [overlap search](theories/failed/overlap-pulse.md) missed seven of 15 marked continuations on May 20. An empty single-channel search cannot establish a true ending.*
 
+*Reviewed 2026-12-20 in [#287](https://github.com/DenisSergeevitch/whales2human/pull/287). No discovery changed. [Click speed and tilt](theories/current/young-tilt.md) increased error on both young recipients. Only two juvenile calls cleared the source checks.*
+
