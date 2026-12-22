@@ -39157,3 +39157,40 @@ P="$D/env/bin/python"; E=experiments/dive-in-turns
 
 Expect +1.23, p .0008, `together`. `after.py` was chosen after the score. `table.py --check` needs no download: it recomputes the score from the committed `dives.csv` and gives the same +1.23, p .0008, and +.50, two-sided p .17 without the first six hours.
 
+## W01 on Watkins audio
+
+[Evidence gap](w01-watkins-gap/README.md) · [Gate rule](w01-watkins-gap/GATE.md) · [Inputs](w01-watkins-gap/inputs.sha256) · [Replay script](w01-watkins-gap/replay.sh) · [Second implementation](w01-watkins-gap/check.py)
+
+Asks whether the public four-channel [S63W](../SOURCES.md#s63w-watkins-database) audio from Dominica can test [W01](../discoveries/closing.md) against counting and annotator cuts, and checks the time base of those cuts. The S63W terms allow personal and academic use only: keep `$D` outside the checkout and do not repost the audio or the catalogue. [inputs.sha256](w01-watkins-gap/inputs.sha256) gives SHA-256 and URL for 159 files, about 853 MB:
+
+- the catalogue `raw-source.csv` and 157 FLACs of the Internet Archive item `wmmsdb`: the 148 channel cuts of the 37 four-channel groups in [groups.txt](w01-watkins-gap/groups.txt), and 9 Kay-rate cuts for the clock check;
+- the [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv` at `7228c8e`.
+
+Tested with Python 3.10.4, NumPy 2.2.6, SciPy 1.15.3 and soundfile 0.14.0 only, not on Python 3.11 or newer. `replay.sh` runs every step with at most 3 processes: about 25 min on a 2019 laptop, plus about 30 min of network time for `--all-headers`. `headers.py` needs the network: it reads the first kilobyte of each FLAC by range request, 682 for Dominica and 15,245 for the whole item. Nothing else is fetched and there are no manual steps. Use a new output folder `$O`.
+
+```sh
+E=experiments/w01-watkins-gap
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.2.6 scipy==1.15.3 soundfile==0.14.0
+"$D/env/bin/python" -I $E/fetch.py $E/inputs.sha256 "$D"   # every file SHA-256 checked
+PY="$D/env/bin/python" bash $E/replay.sh "$D" "$O" --all-headers
+```
+
+**Input versions.** `fetch.py` keeps a download only if its SHA-256 matches the manifest, and `replay.sh` starts with `fetch.py --check-only`, which stops on a missing or changed file. `headers.py` and `s01_ratio.py` check the catalogue and S01 hashes again. The catalogue has the same SHA-256 as in [#456](four-channel.sha256) and [#459](paired-cut.sha256), and 150 of the 157 FLACs are the same bytes as their pins; the SHA-1 of every archive file matches the item's own listing. The S01 table has the hash in the [shared checksums](inputs.sha256). `wmmsdb` has no versions. If a file there changes, record its new hash separately and keep these.
+
+Expected output in `$O`:
+
+- `fetch.py`: `verified 159/159 (downloaded 0, copied from seed 0, failed 0)`.
+- `selftest.txt`: `self-test rule cases ok | agreement with sep.opening on 20000 random openings: 20000`.
+- `s01_ratio.txt`: 115 eligible openings on 5 dates; 71 forecasts issued at click 12 or later, 51 of them matched, 49 matched and within two against 30.00; ratio 51/115 = 0.4435.
+- `by_date.csv` and `aggregate.txt`: the table on the result page. `aggregate.txt` ends with `SCORING DATES: clean eligible 1 any-overlap eligible 18 strict 1 dates>=5 0 dates>=1 1 proj matched (clean) 0.4 upper bound if all minutes had four channels 20.8`. `aggregate_k12.txt`: 2 April 1990 gives 32 eligible and 11 clean at K = 12.
+- `inject.txt`: of 118 injected trains, 58 fully detected; v4 separator 36 intact and 29 clean, first tracker 12 and 9.
+- `hum_groups.csv`: the hum table on the result page.
+- `humcheck.txt`: 87011001, 87011002 and 93591002 at 60.04–60.05 Hz at their header rates, 10.8–18.0 dB at 60 Hz against 1.0–3.8 dB at 80 Hz; 90039002 at 68.85 Hz at its 43,900 Hz header.
+- `headers.txt`: 683 Dominica rows, 682 FLACs read, 0 fetch errors; `HEADER_RATE_WRONG` 90039001 and 90039002; `CAT_DUR_x4/3` 116 of the 122 Kay-rate cuts, 2 more within 15 ms; 12 other length errors, 3 aggregate rates.
+- `headers_all.txt`: 15,254 catalogue rows, 15,245 FLACs read, 0 fetch errors; 2,206 of the 2,476 FLACs at Kay header rates have a catalogue length of 4/3 of the file (51 more within 15 ms); besides 90039001 and 90039002, only 5802100M, 5802100R and 5802100S have a header rate that differs from the catalogue.
+- `check.txt` ends with `agreement with the main scripts: 8 of 8 dates`.
+
+SHA-256 prefixes of the outputs: `by_date.csv` cc66ae0d (byte-identical to the gate's), `by_date_k12.csv` c3b6e185, `aggregate.txt` a07ee7da, `inject.txt` daf16f89, `hum_groups.csv` 603cf728, `humcheck.txt` 76f36118, `check.txt` 52e83c48, `s01_ratio.txt` c6b5005d, `selftest.txt` 5f36ca93; `headers.txt` 466ca8c3 and `headers_all.txt` bc976cc1 read the live archive. `$O/SHA256SUMS` lists every output. The per-group files in `runs/` can differ between runs in a last digit or by one detection; we did not trace why, most likely the order of floating-point sums. No count moved: `by_date.csv` was byte-identical in the gate run, a replay from the original copies and two replays from fresh downloads.
+
+**Rebuilt from source files.** Every Watkins number is recomputed from the original FLACs and catalogue in `$D`, and the S01 ratio from the S01 table; nothing is read from a published summary or from an earlier output. The gate's counts came from the same separator, runner, aggregate and injection code before packaging, which changed only how input files are found, usage lines and comments; the replays from files downloaded anew gave the gate's `by_date.csv` byte for byte and its injection totals. The hum table and header classes on the result page come from the packaged `hum.py` and `headers.py` in this replay. `check.py` takes only the separator's click labels from `sep.py` and recomputes trains, the W01 opening rule from the text of [closing.md](../discoveries/closing.md), cleanness and the per-date sums by its own code.
