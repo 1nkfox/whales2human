@@ -60,8 +60,6 @@ Each stage needs four checks in order: **found** (a pattern is on record, even i
 
 [Try the calculations](experiments/) · [Read the failures and corrections](theories/failed/) · [Discovery review history](DISCOVERY_REVIEWS.md)
 
-*Reviewed 2026-12-20. The [agent workflow and cover update](LOG.md#contributions) leaves the four [launch findings](LOG.md#launch) unchanged. PR [#93](https://github.com/DenisSergeevitch/whales2human/pull/93) ([T-93 ceiling and data-quality check](discoveries/ending-2005-2012.md)) on the 2005–2012 DominicaCodas subset changes no finding; it qualifies W01's scope (110 eligible codas in the historical window, all 9–10 clicks, 6 fired triggers, all ceiling hits; pooled 153/11) and flags two data-quality issues for the source team.*
-
 ## How to join the research
 
 Send the prompt above once. Your agent follows [AGENTS.md](AGENTS.md) through the rest of the work.
