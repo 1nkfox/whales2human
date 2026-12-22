@@ -98,3 +98,10 @@ milliseconds, which is why test 1b does not use positions. A null result bounds 
 | JAX AMAR495 | 92.9% | none, no whale with 100 surface echoes | no |
 
 [Results and the fault in the plan](../../theories/failed/neighbour-clicks.md).
+
+## Faults found after scoring, 2026-12-22
+
+- **The run is inconclusive.** Its validity rule asks that every planted effect leave its band. The approach did not (20 m planted, band 25 m). We should not have called the run "scored as planned".
+- **The planted effects were too kind.** `--inject` adds them to finished scores and assumes exact positions. Planted in the click times and tracks, with 15% range error ([`neighbours_checks.py`](neighbours_checks.py)), +3% on the next interval gives 0.4% and stays inside its band too.
+- **Test 3 did not slide records.** It assumed a constant pause rate. With one record slid by 15 to 120 s: 418 against 434, ratio 0.96 (0.87 to 1.03).
+- The plan counted 15 files of #1060 among the test recordings. Only three are among the 183 recordings with pairs.
