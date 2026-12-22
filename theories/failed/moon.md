@@ -1,6 +1,6 @@
 # T-1365 · Do sperm whale calls change with the moon?
 
-**Not supported.** Calls were neither longer nor shorter, and had neither more nor fewer clicks, on brighter nights by any reliable amount. That holds for 206 dates in the Pacific, and nothing clearer appeared on 177 dates in the Mediterranean and off Dominica. A change smaller than about 15% could be missed.
+**Not supported.** On 206 dates in the Pacific, neither the length of calls nor the number of clicks followed the brightness of the moon. The Mediterranean and Dominica, with 177 dates, gave nothing clearer. An average change smaller than about 15% could be missed.
 
 Many squid move up and down with moonlight, and sperm whales hunt squid. If a bright night changed how a group feeds, it might change how it calls. Two whales could then sound alike because they share a night, and tests of matching would mistake that for attention to each other.
 
@@ -25,8 +25,8 @@ A second program uses a more exact lunar phase, a regression and shifted dates. 
 
 We gave each expedition a wrong moon and added a known change. The Pacific test finds a change of 20% from new to full moon in about 94% of sets, 15% in 75%, 10% in 39% and 5% in 8%. With no change it passes 3%.
 
-- A strong shared effect of the moon on call length or click count is unlikely, so tests of matching need no correction for the moon at that scale.
-- Pooled over the three seas, brighter nights making calls more than 6% longer or adding more than 2% clicks is unlikely. Shorter or simpler calls by up to 14% and 8% remain possible.
+- An average change of 20% or more in length or click count over the Pacific expeditions would very likely have shown. A single group, place or season may still differ. The moon stays open as a small shared influence in tests of matching.
+- Pooled over the three seas, the average change lies between −14% and +6% for length and between −8% and +2% for click count, with 95% confidence.
 - All six separate estimates are slightly negative. The two measures use the same calls, no estimate is reliable alone, and we noticed this afterwards. It is a lead at most.
 
 ## Limits

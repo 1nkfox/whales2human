@@ -3,6 +3,8 @@
 Usage: python3 -I experiments/moon/score.py S02.csv S782M.csv S01.csv --planted | --real
 Needs NumPy and pandas. --planted never uses the true phase of the moon.
 """
+import hashlib
+import pathlib
 import sys
 
 import numpy as np
@@ -10,10 +12,16 @@ import pandas as pd
 
 MONTH, NEW = 29.530588853, pd.Timestamp("2000-01-06 18:14")
 NAMES = ["Pacific", "Mediterranean", "Dominica"]
+SHA = ["96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
+       "67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71",
+       "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"]
 
 
 def read(paths):
     """One row per location and date with its two values, its block and the age of the moon."""
+    for path, digest in zip(paths, SHA):
+        if hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest() != digest:
+            sys.exit(f"unexpected version of {path}")
     a, b, c = (pd.read_csv(p, low_memory=False, encoding_errors="replace") for p in paths)
     parts = [pd.DataFrame(dict(sea="Pacific", place=a["loc"], clan=a.clan_name, n=a.nclicks, length=a.duration,
                                date=pd.to_datetime(a.date, format="%Y-%m-%d", errors="coerce"))),
