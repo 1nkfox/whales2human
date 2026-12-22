@@ -15363,3 +15363,22 @@ Worksheet row 1 is the header. The stratum key is focal status and
 gap count. Class counts show (hits, queries), class 0 then 1. Omit
 `--details` for summaries.
 
+## Unit transfer
+
+[T-656](../theories/failed/unit-transfer.md) · [plan](unit-transfer-plan.md).
+Use [Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues)
+`$D/S01/DominicaCodas.csv`. Standard library only, automatic hash
+check and no manual decisions.
+
+```sh
+python3 -I experiments/unit_transfer.py "$D"
+python3 -I experiments/unit_transfer.py "$D" --rows
+```
+
+Expect 350 assigned 1+1+3, 161 assigned 5R1 and 581 forecasts selected
+without target type. The last comparison gives 16.186739, 17.242624
+and 14.325717 ms for same unit, other unit and repetition. The second
+command also prints each date and scored CSV line (header 1), date,
+target unit and ID, both comma-separated donor line lists and the three
+absolute errors in ms.
+

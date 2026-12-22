@@ -280,5 +280,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-653 · Pitch continuity](pitch-continuity.md) | An off-center second click improved no development date and changed no later forecast. | Verify arrivals on new tags at similar prior pitch and opening span. |
 | [T-654 · Hidden fourth click](hidden-time.md) | Pacific timing error was 11.97 ms with all four gaps vs 9.47 ms with the nearest two. | Test known misses on paired channels. |
 | [T-655 · Receiver class predicts fewer second annotations](mark-visibility.md) | A one-hit lower bound in 82 contrasts misses ten points. None within an excerpt. | Separate absent starts from differences between marked patterns. |
+| [T-656 · Timing from another unit member](unit-transfer.md) | Without a target type, same-unit error was 16.19 ms vs 14.33 ms repeating the latest gap. | Test new individuals with comparable histories from several units. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
