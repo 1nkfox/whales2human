@@ -254,5 +254,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-844 · Risk of low type coverage](coverage-risk.md) | Compare matched recording effort on new days with frozen labels. |
 | [T-870 · One five per comparison](edge-budget.md) | Match effort, segmentation and reference composition on new dates. |
 | [T-873 · Order of shared gaps](shared-order.md) | Test the first shared interval on independently segmented matched references. |
+| [T-920 · Prefix and timing type](prefix-order.md) | Independently localized revisits with personal transition histories before changes of type. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

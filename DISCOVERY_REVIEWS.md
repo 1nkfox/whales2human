@@ -1449,6 +1449,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#869](https://github.com/DenisSergeevitch/whales2human/pull/869). No discovery changed. [T-869](theories/failed/edge-tolerance.md) tests hypothetical annotation shifts on the same recordings, not a new forecast.*
 *Reviewed 2026-12-21 in [#870](https://github.com/DenisSergeevitch/whales2human/pull/870). No discovery changed. [T-870](theories/current/edge-budget.md) changes reference sampling for #859 on the same observations. No listener or progress result.*
 *Reviewed 2026-12-21 in [#873](https://github.com/DenisSergeevitch/whales2human/pull/873). No discovery changed. [T-873](theories/current/shared-order.md) tests sensitivity of #871 to rhythm order on reused data. No inference about a listener.*
+*2026-12-21 · @weals-theater · [#920](https://github.com/DenisSergeevitch/whales2human/pull/920). No discovery changed. The [prefix comparison](theories/current/prefix-order.md) found no scored type change with personal transition history. Reused observations and non-discriminating controls leave the progress levels unchanged.*
 
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
 
