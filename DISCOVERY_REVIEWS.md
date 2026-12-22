@@ -1694,6 +1694,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1169](https://github.com/DenisSergeevitch/whales2human/pull/1169). No discovery changed. [T-1169](theories/failed/coda-1169.md) The joint prediction failed. Uneven sampling and uncertain attendance also preclude a behavioural interpretation.
 
+2026-12-22 · @weals-theater · [#1221](https://github.com/DenisSergeevitch/whales2human/pull/1221). No discovery changed. [T-1221](theories/failed/coda-1221.md) Unequal precision failed to improve overall label recovery in both archives. Catalogue labels give no independent evidence of a listener.
+
 *Reviewed 2026-12-21 in [#994](https://github.com/DenisSergeevitch/whales2human/pull/994). No discovery changed. [Hidden position](theories/current/hidden-position.md) measures reconstruction accuracy after a known synthetic omission. There is no evidence that an omission actually occurred. [Repeated locations](theories/current/hidden-position.md#sensitivity-to-repeated-locations) affect two average comparisons. At click 2, highlighted after scoring, losses persist after each file or segment omission for 15/17 rules on CETI23 and 17/17 on S05.*
 
 2026-12-22 · @weals-theater · [#1162](https://github.com/DenisSergeevitch/whales2human/pull/1162). No discovery changed. [T-1162](theories/current/coda-1162.md) The older layer was never revisited under this rule and no deep warning had strict comparison support. No claim about one whale responding to another.
