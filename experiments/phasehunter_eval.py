@@ -32,7 +32,7 @@ MATCHING_SPEC: dict[str, Any] = {
     "click_min_sep_ms": 15,
     "coda_min_sep_ms": 120,
     "phasehunter_click_thr": 0.45,
-    "phasehunter_coda_thr": 0.20,
+    "phasehunter_coda_thr": 0.50,
     "phasehunter_coda_presence_thr": 0.50,
     "bermant_click_thr": 0.65,
     "bermant_coda_thr": 0.70,
