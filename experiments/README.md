@@ -12422,3 +12422,31 @@ the spans with S101B rows 2629 and 2485. The script checks direct
 subtraction against summed gaps, Cartesian against spherical distances
 and first-pulse counts against direct interval intersections.
 
+## T-318 Depth forecast errors
+
+[Plan](depth-spread-plan.md) · [Results](../theories/failed/depth-spread.md)
+
+Download [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+Supplementary_data.Rdata outside the checkout. No manual steps
+after download. Tested with Python 3.14.7 in a virtual environment.
+
+```sh
+python -m pip install rdata==1.0.0 numpy==2.5.5
+python -I experiments/depth_spread.py ../Supplementary_data.Rdata --rows
+```
+
+The reader verifies the file hash. POSIXct and POSIXt warnings are
+expected. Use the returned numeric times in tenths of seconds after
+multiplication by ten. Expect 2,833 trials and equal-experiment losses
+7.9281791, 7.9965628, 8.0994626 and 7.9819306. Trial lines list
+experiment, B tag, B and A table rows (one-based), lead in seconds,
+flag, previous and current projection errors, and original allowance.
+Score lines give trials, marked starts, marked misses before and
+after widening, unmarked misses, four losses in report order,
+rotation hits and total, then the right slope on marked trials.
+A separate local calculation reconstructed all trials from the
+archive, sorted training distances independently and checked
+allowances and losses including later calibration. Its first clock
+grid missed fractional lags. Searching actual timestamps recovered
+all eight directions.
+

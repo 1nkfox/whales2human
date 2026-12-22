@@ -612,3 +612,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #313](https://github.com/DenisSergeevitch/whales2human/pull/313). No discovery changed. The [Hawaiian runs](theories/failed/hawaii-witness.md) were 6.73 s apart. The four interleaved arrivals lack the source evidence needed for a listener test.*
 
+*Reviewed 2026-12-20 in [#318](https://github.com/DenisSergeevitch/whales2human/pull/318). No discovery changed. [T-318](theories/failed/depth-spread.md) found that wider allowances after buzzes raised loss in three experiments.*
+
