@@ -213,11 +213,49 @@ def rotate_heard(pts, cover, heard, rng):
     return out
 
 
+def posthoc(pts, rf, common, heard):
+    """Post hoc (written after the frozen result).
+
+    P1. Sign of the placebo coefficient per date and surfacing rate by F.
+    P2. A past placebo: heard start in (t-40, t-30] (inside the bout), replacing H.
+    P3. Reverse reading: does a surfacing in (t, t+30] go with more heard codas in
+        (t+30, t+40]? Shares of F=1 by outcome, per date (descriptive only).
+    """
+    print("\n## POST HOC P1: placebo coefficient sign (standardized) per primary scored date")
+    for d in common:
+        q = [p for p in pts if p["date"] == d and p["F"] >= 0]
+        f1 = [p["y"] for p in q if p["F"] == 1]
+        f0 = [p["y"] for p in q if p["F"] == 0]
+        print(f"{d}: F coef {rf[d]['coef']:+.3f}  surfacing F=1 {sum(f1)}/{len(f1)}  F=0 {sum(f0)}/{len(f0)}")
+    print("\n## POST HOC P2: past placebo, heard start in (t-40, t-30] inside the bout")
+    for p in pts:
+        ok = p["t"] - 40 >= p["bout"][0]
+        p["P"] = int(count_in(heard[p["tag"]], p["t"] - 40, p["t"] - 30) > 0) if ok else -1
+    keep = lambda p: p["P"] >= 0
+    rp, rh = lodo(pts, "P", keep=keep), lodo(pts, "H", keep=keep)
+    cm = [d for d in common if d in rp]
+    for d in cm:
+        print(f"{d}: n={rp[d]['n']} P+={rp[d]['cue']} gainP={rp[d]['bb'] - rp[d]['bc']:+.6f} "
+              f"gainH={rh[d]['bb'] - rh[d]['bc']:+.6f}")
+    if cm:
+        print(f"mean over these dates: past placebo {np.mean([rp[d]['bb'] - rp[d]['bc'] for d in cm]):+.6f}, "
+              f"cue {np.mean([rh[d]['bb'] - rh[d]['bc'] for d in cm]):+.6f}")
+    print("\n## POST HOC P3: share of points with a heard start in (t+30, t+40], by outcome")
+    for d in common:
+        q = [p for p in pts if p["date"] == d and p["F"] >= 0]
+        a1 = [p["F"] for p in q if p["y"] == 1]
+        a0 = [p["F"] for p in q if p["y"] == 0]
+        print(f"{d}: after surfacing {sum(a1)}/{len(a1)}  without {sum(a0)}/{len(a0)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--retag", required=True)
     ap.add_argument("--tags", required=True)
     ap.add_argument("--draws", type=int, default=499)
+    ap.add_argument("--posthoc", action="store_true",
+                    help="post hoc, added after the frozen NOT SUPPORTED result: placebo direction, "
+                         "a past-window placebo and the surfacing-to-later-coda reading")
     a = ap.parse_args()
     codas = load_retag(a.retag)
     pts, cover, heard, ownt = [], {}, {}, {}
@@ -297,6 +335,9 @@ def main():
     ri = lodo(pts, "Hi")
     gi, pi, ni = summary(ri)
     print(f"gain {gi:+.6f}; positive on {pi}/{ni} scored dates")
+
+    if a.posthoc:
+        posthoc(pts, rf, common, heard)
 
     print("\n## Verdict (plan rule)")
     if nd < 3:
