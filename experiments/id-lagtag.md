@@ -93,3 +93,40 @@ reused recordings. The singleton task cannot test choice among rivals.
 For [masked](id-lagtag-mask.txt) and [singleton](id-lagtag-single.txt)
 counts append mask or single respectively after the data path in
 the gate command. The first column identifies the mode.
+
+## Automatic-only dates
+
+[Extension plan](id-lagtag-extension.md) at 67cc9a22d · [46 pairs](id-lagtag-interior.csv) · [Results](id-lagtag-interior.txt)
+
+Of 414 blocks, 328 had no eligible link, 78 had one and eight had
+several. Those eight came from five file pairs. For pooled times
+alone, 75/78 calls agreed, with two calls on 25 outsiders, missing
+the 5% goal. With the frozen spectral veto 39/39 agreed, covering
+39/99 represented marks and accepting zero of 25 outsiders.
+The most populous seed got 25/39 right on the same calls.
+Its deficit stayed positive on omitting each day. There were
+34/34, 2/2 and 3/3 correct on November 1, 4 and 11. November 6
+had no competition. Only November 1 and 11 had outside marks.
+Thus the aggregate veto meets the numerical goals, with very
+limited support for rejection. The answers represent eight local
+file-track combinations. In an additional mask check the wrong
+seed was accepted 4/99 times with veto and 6/99 without.
+Singleton veto results were 311/324 with 501 represented and
+460 outside. An independent calculation reproduced the multi-seed
+results and checked file hashes and eligibility. No positive
+human species flag is available for this extension. Neither
+perfect agreement on 39 calls nor zero errors on 25 outsiders
+establishes reliable identification.
+
+Use the original #1600 pinned sibling and its automatic-only
+selection. Keep all eligible pairs except the first and last of
+each date. This is equivalent to taking pairs[1:-1] in the sorted
+daily lists in id_twoarrays_hours.py. The new manifest includes
+worksheet lines, offsets and SHA-256 digests. With the same sibling
+paths and environment, use the fixed extra geometry without fitting
+
+```sh
+for mode in fetch first second score; do
+  python3 -IB experiments/id_lagtag_extension.py ../research-id-twoarrays/experiments ../research-id-relink/experiments ../inputs "$mode"
+done
+```

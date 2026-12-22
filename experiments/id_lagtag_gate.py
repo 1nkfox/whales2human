@@ -5,11 +5,12 @@ import sys
 import hashlib
 import numpy as np
 import soundfile as sf
+audio_dir = 'dual-audio'
 
 
 @lru_cache(maxsize=1)
 def audio(name, digest):
-    path = folder/'dual-audio'/name
+    path = folder/audio_dir/name
     assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
     x, fs = sf.read(path, frames=181*16000, dtype='float32')
     assert fs == 16000
