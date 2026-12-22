@@ -56,7 +56,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00027, 95th percentile +0.00019. p = 0.8691.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.00024, 95th percentile +0.00016. p = 0.9640.
 - **Pooled coefficient** −0.0096 (expected positive).
-- **Later dates** (reuse check): −0.00023, positive on 1/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: −0.00028, 0/5. With dates at most three days apart joined, three encounters remain: −0.00022, 0/3. The verdict comes from the development dates and stays.
+- **Later dates** (reuse check): −0.00023, positive on 1/6. *Corrected 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: −0.00028, 0/5. With dates at most three days apart joined, three encounters remain: −0.00022, 0/3. The verdict comes from the development dates and stays.
 
 **Reading.** The rarity of the cue's click count did not improve the forecast of an annotated start within 2 s.
 

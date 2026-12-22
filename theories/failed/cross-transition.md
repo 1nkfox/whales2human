@@ -51,7 +51,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Equal-date gain** −0.00066, positive on 4/7 development dates. Dropping each date gives −0.00354 to +0.00219.
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00609, 95th percentile +0.00222. p = 0.1419.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.00325, 95th percentile +0.00563. p = 0.3167.
-- **Later dates** (reuse check): +0.00654, positive on 3/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00719, 2/5. With dates at most three days apart joined, three encounters remain: +0.00254, 2/3. The verdict comes from the development dates and stays.
+- **Later dates** (reuse check): +0.00654, positive on 3/6. *Corrected 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00719, 2/5. With dates at most three days apart joined, three encounters remain: +0.00254, 2/3. The verdict comes from the development dates and stays.
 
 **Reading.** A table that also knew the caller's type did not forecast the reply type better than the recipient's own transitions on the development dates. The loss is small once short replies are kept and overlaps removed, and the later-date gain comes from a failed rule.
 

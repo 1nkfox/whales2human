@@ -52,7 +52,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.01057, 95th percentile +0.01050. p = 0.9570.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.01914, 95th percentile −0.00765. p = 0.9041.
 - **Pooled coefficient** +0.1351 (expected positive).
-- **Later dates** (reuse check): +0.01313, positive on 3/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.01329, 2/5. With dates at most three days apart joined, three encounters remain: −0.01702, 1/3. The sign depends on this choice. The verdict comes from the development dates and stays.
+- **Later dates** (reuse check): +0.01313, positive on 3/6. *Corrected 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.01329, 2/5. With dates at most three days apart joined, three encounters remain: −0.01702, 1/3. The sign depends on this choice. The verdict comes from the development dates and stays.
 
 **Reading.** The frozen lead does not survive. Either correction alone turns the gain negative, and `sw061b` (−0.170) and `sw114b` (−0.135, nine cases) carry the loss.
 

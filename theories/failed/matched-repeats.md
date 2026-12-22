@@ -53,7 +53,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00017, 95th percentile +0.00124. p = 0.9021.
 - **Rotated cue** (1,000 rotations within recording and caller): median +0.00004, 95th percentile +0.00156. p = 0.8092.
 - **Pooled coefficient** +0.3669 (expected positive).
-- **Later dates** (reuse check): +0.00019, positive on 4/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00005, 3/5. With dates at most three days apart joined, three encounters remain: +0.00060, 2/3. The verdict comes from the development dates and stays.
+- **Later dates** (reuse check): +0.00019, positive on 4/6. *Corrected 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00005, 3/5. With dates at most three days apart joined, three encounters remain: +0.00060, 2/3. The verdict comes from the development dates and stays.
 
 **Reading.** Knowing that the caller matched the recipient's last click count did not improve the forecast of a repeat. A nonpositive gain on reused dates cannot show that matching has no effect on the recipient.
 

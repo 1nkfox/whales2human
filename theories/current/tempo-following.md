@@ -51,7 +51,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median +0.00412, 95th percentile +0.00950. p = 0.0070.
 - **Rotated cue** (1,000 rotations within recording and caller): median +0.00831, 95th percentile +0.01230. p = 0.0310.
 - **Pooled coefficient** +0.1386 (expected positive).
-- **Later dates** (reuse check): +0.00670, positive on 4/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00214, 3/5. With dates at most three days apart joined, three encounters remain: +0.00605, 2/3. The verdict comes from the development dates and stays.
+- **Later dates** (reuse check): +0.00670, positive on 4/6. *Corrected 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00214, 3/5. With dates at most three days apart joined, three encounters remain: +0.00605, 2/3. The verdict comes from the development dates and stays.
 
 **Reading.** The frozen rule passed on S01, but the corrected one does not: p = 0.0070 for the shuffle and 0.0310 for the rotation, against 0.0024. The rival checks below also account for the gain. The mean tempo of all codas in the previous 30 s removes it, and the caller's previous coda does as well as the cue.
 

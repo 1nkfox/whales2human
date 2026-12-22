@@ -51,7 +51,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median +0.00306, 95th percentile +0.00783. p = 0.8262.
 - **Rotated cue** (1,000 rotations within recording and caller): median +0.00308, 95th percentile +0.00532. p = 0.9481.
 - **Pooled coefficient** +0.1582 (expected positive).
-- **Later dates** (reuse check): −0.00730, positive on 3/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: −0.00960, 2/5. With dates at most three days apart joined, three encounters remain: −0.00645, 1/3. The verdict comes from the development dates and stays.
+- **Later dates** (reuse check): −0.00730, positive on 3/6. *Corrected 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: −0.00960, 2/5. With dates at most three days apart joined, three encounters remain: −0.00645, 1/3. The verdict comes from the development dates and stays.
 
 **Reading.** The gain is smaller than the median gain from a shuffled cue (+0.00306) or a rotated one (+0.00308). Whatever the model picks up belongs to the date or recording, not to the paired coda. Later dates lost.
 
