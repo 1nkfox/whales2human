@@ -1,6 +1,6 @@
 # Longer codas are faster in six groups of whales out of ten
 
-**The rule is real in places and not general.** In human languages longer words tend to be built of shorter parts
+**The slope differs between groups. Whether the rule is general is unresolved.** In human languages longer words tend to be built of shorter parts
 (Menzerath's law). A 2026 preprint reported the same for sperm whales from pooled Dominica codas and called it a linguistic universal.
 We compared codas **within one day of one group**, in ten groups from the Caribbean, the Pacific and the Mediterranean.
 
@@ -20,25 +20,29 @@ Slope of ln(mean gap) on ln(clicks − 1). 0 means length does not matter. −1 
 
 | Group | Dates | Slope | Adjusted *p* | Dates that agree |
 | --- | ---: | ---: | ---: | ---: |
-| EC1, Dominica | 61 | **−1.04** | .0005 | 89% |
-| PALI, Pacific | 15 | **−.89** | .001 | 100% |
+| EC1, Dominica | 58 | **−1.03** | .0005 | 88% |
+| PALI, Pacific | 15 | **−.89** | .002 | 100% |
 | PO, Pacific | 15 | **−.67** | .0008 | 100% |
 | RI, Pacific | 19 | **−.49** | .007 | 89% |
 | SH, Pacific | 47 | **−.36** | .0005 | 91% |
-| SI, Pacific | 16 | **−.22** | .007 | 81% |
+| SI, Pacific | 16 | **−.22** | .006 | 81% |
 | BAL, Balearic | 23 | −.24 | .41 | 52% |
 | FP, Pacific | 26 | −.11 | .41 | 65% |
 | REG, Pacific | 50 | +.05 | .41 | 60% |
-| HEL, Greece | 37 | **+.24** | .037 | 73% |
+| HEL, Greece | 37 | **+.24** | .035 | 73% |
 
 The published pooled correlation comes out exactly, −.269. Pooled values for single groups run from −.82 (PALI) to +.27 (HEL).
 Before the score, the test found no law in 40 worlds without one, and found a planted slope of −.2 as a general rule in 40 of 40.
-A slope of −.1 passed as general in only 9 of 40, so a weak rule in REG, FP or BAL is not excluded.
+A slope of −.1 passed as general in only 10 of 40, so a weak rule in REG, FP or BAL is not excluded.
+
+**Corrected after the score.** `DominicaCodas.csv` writes four days in two ways, such as 02-03-2015 and 02/03/2015, and both programs counted each spelling as a separate date.
+@DenisSergeevitch found this in review. With one spelling per date EC1 has 58 dates instead of 61 and its slope is −1.034 instead of −1.037. The other slopes, the count of six faster and one slower, and the verdict are the same.
+All numbers here come from the corrected run. The plan is as it was committed.
 
 ## Trying to break it
 
 - **Other measures.** Rank correlation, dropping five-click codas and dropping the last gap all give six groups faster and one slower.
-  Without five-click codas REG turns to −.16 (adjusted *p* = .055), so its flat result depends partly on its many fives.
+  Without five-click codas REG turns to −.16 (adjusted *p* = .053), so its flat result depends partly on its many fives.
 - **Greece, checked after the score.** Four-click codas there have a median gap of 91 ms, and those of 3 and 5 to 10 clicks 112 to 145 ms. From
   five clicks on, the medians fall with length as elsewhere. With 17 units weighted equally the slope is +.20 (*p* = .08), and 11 of 17 are above zero.
 - **Do the groups differ at all?** Yes. Dates dealt out to groups at random never differed as much in 2,000 tries. Also checked after the score.

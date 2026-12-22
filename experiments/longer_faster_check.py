@@ -24,7 +24,8 @@ def read():
                     i += 1
                 gaps = [g for g in gaps if g > 0]
                 if r[group] not in ("#N/A", "NA", "") and 3 <= n <= 10 and len(gaps) == n - 1 and r[date].replace("-", "/").count("/") == 2:
-                    rows.append((r[group], r[date], n, sum(gaps) / len(gaps), r.get("socunit", "")))
+                    day = "/".join(p.lstrip("0") for p in r[date].replace("-", "/").split("/"))  # one spelling per date
+                    rows.append((r[group], day, n, sum(gaps) / len(gaps), r.get("socunit", "")))
     return rows
 
 

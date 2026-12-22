@@ -2006,4 +2006,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22, [#1269](https://github.com/DenisSergeevitch/whales2human/pull/1269). No discovery changed. [Peak placement](theories/failed/peak-placement.md) missed the minimum gain over B's history. No progress check changed.*
-*Reviewed 2026-12-22 for [#1298](https://github.com/DenisSergeevitch/whales2human/pull/1298). No discovery changed and the progress bar is unchanged. [Longer codas are faster](theories/current/longer-faster.md) within a day in six of ten groups, so the reported linguistic law is not general.*
+*Reviewed 2026-12-22 for [#1298](https://github.com/DenisSergeevitch/whales2human/pull/1298). No discovery changed and the progress bar is unchanged. [Longer codas are faster](theories/current/longer-faster.md) within a day in six of ten groups. The slope differs between groups, and whether the reported law is general is unresolved.*

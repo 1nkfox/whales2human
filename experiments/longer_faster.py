@@ -28,7 +28,7 @@ def load(paths):
                 if r[group] in ("#N/A", "NA", "") or len(re.findall(r"\d+", r[date])) != 3:
                     continue
                 if 3 <= n <= 10 and len(gaps) == n - 1:
-                    out.append((r[group], r[place] if place else None, r[date], gaps))
+                    out.append((r[group], r[place] if place else None, tuple(map(int, re.findall(r"\d+", r[date]))), gaps))
     return out, dominica
 
 
