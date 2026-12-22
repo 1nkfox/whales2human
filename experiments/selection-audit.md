@@ -2,7 +2,9 @@
 
 **The audit abstains under its own rule.** Two independent classifications of the same 143 log rows disagreed on **24 of them, 16.8%**, above the 10% bar fixed in the [plan](selection-audit-plan.md) before any count was made. The plan says that when that happens the audit reports the disagreement and does not claim a verdict. It does not claim one.
 
-What can be reported is narrower, and it is the same under both passes: across ~110 scored tests the log holds **one positive verdict**, against about **5.5 expected** from the working threshold. Both passes put the ratio near 0.18. The disagreement sits almost entirely elsewhere — on whether a given null was a refutation or an abstention.
+What can be reported is narrower. Across ~110 scored tests the first pass finds **one positive verdict**. The second pass finds **one or two**, depending on which of two rows of one pull request is counted. Beside an illustrative 5.5 (0.05 times the number of tests) that is a ratio of 0.18, or 0.36 for the second pass with its second positive. Most of the disagreement sits elsewhere, on whether a given null was a refutation or an abstention.
+
+**Corrected after review.** The [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/955#pullrequestreview-6453512832) found that the first version overstated the agreement between the passes, misclassified two rows, wrongly said no row states a threshold, and reported two things a reader could not check. See [Corrections after review](#corrections-after-review).
 
 This is an audit of the repository's own records. It uses no whale data and can refute no finding.
 
@@ -35,47 +37,55 @@ The second pass was made from the row text alone, by an analyst with no sight of
 
 - **12 of the 24** are the **negative / abstained** boundary — whether a row that says "failed" had enough opportunities to fail. This is the distinction the whole secondary quantity rests on, and it is the one that did not survive two readings.
 - **9 more** are **correction / unscorable / reproduction** — bookkeeping classes that do not enter the primary quantity.
-- **1** is row 109, where the second pass read a passed sensitivity check as a positive and the first read it as a reproduction. Its PR already contributes a scored row, so it changes no total.
+- **1** is row 109, where the second pass read a passed sensitivity check as a positive and the first read it as a reproduction. The first version said this "changes no total". That was wrong: the script keeps the first scored row of a pull request, and [#149](https://github.com/DenisSergeevitch/whales2human/pull/149) has an abstained row (107) before this one. Keep its last scored row and the second pass has two positives.
 - **2** are singletons at other boundaries.
 
 The rows themselves are the reason. A single table cell routinely carries verdict, caveat and next step at once — *"Failed here, below the 30-pair floor"*, *"Failed here (corrected below: inconclusive)"*, *"Inconclusive. Both gains below 0.5°"*. Two careful readers will not sort those the same way, and nothing in the log's format requires them to.
 
-## What both passes agree on
+## What the two passes give
 
-Reported as an observation after the plan's criterion failed, not as a rescue of it:
+Reported as an observation after the plan's criterion failed, not as a rescue of it. "Keep first" and "keep last" are the two ways to choose one scored row for a pull request that has several; the frozen script keeps the first.
 
 | | First pass | Second pass |
 | --- | ---: | ---: |
 | scored tests (PRs) | 112 | 110 |
-| P, positive verdicts | **1** | **1** |
-| E, expected at the working threshold | 5.60 | 5.50 |
-| P / E | **0.18** | **0.18** |
-| abstention rate | 37.5% | 28.2% |
+| P, positive verdicts, keep first | **1** | **1** |
+| P, positive verdicts, keep last | **1** | **2** |
+| E, illustrative: 0.05 × scored tests | 5.60 | 5.50 |
+| P / E, keep first | **0.18** | **0.18** |
+| P / E, keep last | **0.18** | **0.36** |
+| abstention rate, as first run | 37.5% | 28.2% |
+| abstention rate, rows 78 and 115 counted as abstentions | **39.3%** | **30.0%** |
 
-The primary quantity is nearly identical because it depends only on recognising *positives*, the least ambiguous class: a row either keeps its claim or it does not. The one positive is [T-176](https://github.com/DenisSergeevitch/whales2human/pull/176), @Doma-Sapiens — *"The grouping has support. Caller identities remain open."* — a partial verdict whose own next step asks for localized sources.
+The first version said the primary quantity is nearly identical between the passes because positives are the least ambiguous class. That overstated it. The passes agree on one positive and disagree on a second (row 109), and whether that second one counts depends on a collapsing rule the plan did not fix. The positive both passes share is [T-176](https://github.com/DenisSergeevitch/whales2human/pull/176), @Doma-Sapiens — *"The grouping has support. Caller identities remain open."* — a partial verdict whose own next step asks for localized sources.
 
-The secondary quantity is where the disagreement bites: the abstention rate moves 9 points between passes, so **"roughly a third of scored tests did not resolve" is the most that should be said**, not a figure.
+The secondary quantity moves 9 points between passes, so **"roughly a third of scored tests did not resolve" is the most that should be said**, not a figure. Rows 78 ([#39](https://github.com/DenisSergeevitch/whales2human/pull/39)) and 115 ([#50](https://github.com/DenisSergeevitch/whales2human/pull/50)) have verdicts that begin "Inconclusive", and both passes called them negative. The plan counts an explicit inconclusive verdict as an abstention, so they are reclassified in the last row of the table. No other row whose verdict begins "Inconclusive" is called negative by either pass, and the disagreement between the passes stays at 24 of 143.
 
-No scored row states its own significance threshold, so every αᵢ takes the plan's declared 0.05 default. Computing E from stated thresholds only, as the plan also requires, gives **E = 0**: the comparison cannot be made that way at all. That is a property of the records rather than a choice made after seeing the result, and it is the single weakest link in both columns above.
+**E is illustrative, not a count expected by chance.** The first version said no scored row states its own threshold. That was wrong. One scored row states a p value ([#244](https://github.com/DenisSergeevitch/whales2human/pull/244)), and at least 16 state a pass bar in the outcome's own units: #88 needed 2 ms, #133 needed 20 points, #237 needed 0.02, #381 needed 50% of the gap. A pass bar is not a significance level, so 0.05 is not the chance of passing it, and the chance of passing each bar under no effect is not known. E is 0.05 times the number of scored tests and shows scale only. Computing E from stated significance levels alone, as the plan also requires, gives **E = 0**: the comparison the plan wanted cannot be made from these records.
 
 ### How fragile the ratio is
 
-Under the first pass, **two** further rows reclassified as positive would lift P above 0.5 × E; **eleven** would lift it to 2 × E. A quantity that turns on a count of one is fragile by construction, and the 16.8% disagreement is a direct measurement of how much classification noise these records carry.
+Under the first pass, **two** further rows reclassified as positive would lift P above 0.5 × E; **eleven** would lift it to 2 × E. Under the second pass with its second positive, **one** more would. A quantity that turns on a count of one is fragile by construction, and the 16.8% disagreement is a direct measurement of how much classification noise these records carry.
 
-## Exploratory: what the next-step column asks for
+## Exploratory: what the "Decision and next step" cell mentions
 
-Not in the frozen plan, a coarse keyword tally over one column, and subject to the same reading problem as everything above. Reported because the convergence is easy for a reader to check.
+Not in the frozen plan. A count of substrings in one cell of each row, not a classification. The first version gave these percentages without the keywords or the code; both are now in the [review script](selection_audit_review.py), which reproduces them.
 
-| Share of 143 rows whose next step asks for | |
-| --- | ---: |
-| independently assigned or localized sources | 36% |
-| new paired or synchronized tags | 34% |
-| measured arrival times or direct paths | 17% |
-| blind or second annotation | 7% |
-| documented coverage | 5% |
-| **data not already in hand (any of the above)** | **64%** |
+| Rows of 143 whose "Decision and next step" cell contains a keyword for | | |
+| --- | ---: | ---: |
+| independently assigned or localized sources | 52 | 36% |
+| new paired or synchronized tags | 48 | 34% |
+| measured arrival times or direct paths | 24 | 17% |
+| blind or second annotation | 10 | 7% |
+| documented coverage | 7 | 5% |
+| any of the five lists above | 104 | 73% |
+| a separate list of request words (`new`, `fresh`, `seek`, `obtain`, `require`, `locate`, `measure`) | 92 | 64% |
 
-Roughly two thirds of contributions end by asking for the same missing thing: recordings in which the recipient is independently identified and the arrival time of the cue is measured.
+The first version labelled the 64% "any of the above". It is not: it comes from the separate list in the last row, and any of the five is 73%. A sixth list, the listener's own prior movement (9 rows, 6%), was computed and left off the page. The lists are crude: `annotation` counts any mention of annotation and `clock` counts as an arrival-time request. What the tally supports is that most rows end by naming data that is not in hand. It does not measure how many ask for the same thing.
+
+## The plan's second abstention share
+
+The plan asked for the share of scored rows "whose own text reports that eligibility rules removed most candidate cues". The first version did not report it and did not say so. The log mostly cannot answer it. A search for eligibility words finds 14 of 112 scored rows, and read by hand only four of them give both a candidate count and a retained count: [#89](https://github.com/DenisSergeevitch/whales2human/pull/89) kept 1 of 31 exposures, [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) kept 206 of 832 candidates, [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) kept 351 of 595 and [#381](https://github.com/DenisSergeevitch/whales2human/pull/381) kept 1,136 of 1,384. So **2 of 112** scored tests say in their own row that eligibility removed most candidate cues. That is a lower bound, not a rate: the other 108 rows do not give both counts. As a looser proxy, 17 of 112 (15%) have a row that says the sample fell short of what the test needed (a floor not met, one date, too few cases), 15 of them classified abstained and 2 negative. That is a keyword count with its list in the review script.
 
 ## What this cannot show
 
@@ -83,8 +93,22 @@ Roughly two thirds of contributions end by asking for the same missing thing: re
 - It **cannot refute any finding**, and a finding that survives a multiplicity correction is not thereby confirmed.
 - It **cannot measure the power** of any individual test. P/E is a property of the collection.
 - Launch rows `W01`–`W04` and `F01`–`F04` sit outside the contributions table and are not counted.
-- The 0.05 default is doing all the work in E.
+- E is an assumed 0.05 per test. The rows state pass bars, not significance levels, so E is not a chance expectation and P / E is not a test.
 - The classification is judgement applied to free text, and the audit now has a number for how unreliable that is: 16.8%.
+
+## Corrections after review
+
+From the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/955#pullrequestreview-6453512832). The frozen script's counts and the classification file are unchanged; the corrections are computed in [selection_audit_review.py](selection_audit_review.py).
+
+| First version | Now |
+| --- | --- |
+| "It is the same under both passes: one positive verdict... Both passes put the ratio near 0.18." | The second pass has two positive rows, 38 and 109. Keeping the first scored row of #149 gives P = 1 and 0.18; keeping the last gives P = 2 and 0.36. |
+| Row 109 "changes no total". | It changes the second pass's P under keep-last. |
+| Abstention rate 37.5% and 28.2%. | Rows 78 and 115 begin "Inconclusive" and were called negative. Counted as abstentions: 39.3% and 30.0%. |
+| "No scored row states its own significance threshold." | One states a p value and at least 16 state a pass bar. E is illustrative. |
+| "E, expected by chance" in the script's output and the records. | Relabelled illustrative. No count changed. |
+| Next-step percentages without keywords or code. | Keywords and code published; the 64% was mislabelled. |
+| The plan's second abstention share, silently missing. | Reported as far as the log allows: 2 of 112, a lower bound, because only four rows give both counts. A keyword proxy is beside it. |
 
 ## Next test
 
@@ -98,8 +122,9 @@ Until then, the honest reading of a null result in this repository requires open
 L="${TMPDIR:-/tmp}/LOG-9fd51e07.md"
 git show 9fd51e07:LOG.md > "$L"
 python3 -I experiments/selection_audit.py --log "$L"
+python3 -I experiments/selection_audit_review.py --log "$L"
 ```
 
-Reads `LOG.md` and `experiments/selection-audit-rows.csv` only. No external material, no network, no third-party package. Prints both passes, the disagreement list in full, and every row marked uncertain. The replay reads the log as it stood at `9fd51e07`, the revision that was classified. Run against the current `LOG.md` the script stops and lists the rows it has no classification for; the log has grown several times over since, and this audit says nothing about the newer rows.
+The second command, written after review, prints the corrections: both collapsing rules, the reclassified abstention rates, the rows that state a pass bar, the keyword tally with its lists and the proxy for the second abstention share. Both read `LOG.md` and `experiments/selection-audit-rows.csv` only. No external material, no network, no third-party package. Prints both passes, the disagreement list in full, and every row marked uncertain. The replay reads the log as it stood at `9fd51e07`, the revision that was classified. Run against the current `LOG.md` the script stops and lists the rows it has no classification for; the log has grown several times over since, and this audit says nothing about the newer rows.
 
 [Plan](selection-audit-plan.md) · [Row classification with both passes](selection-audit-rows.csv) · [Log](../LOG.md) · [T-89](../theories/failed/positive-control.md)

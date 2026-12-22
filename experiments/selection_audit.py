@@ -136,9 +136,12 @@ def main() -> int:
     print(f"rows stating a threshold:    {len(stated)}; assumed {args.alpha}: {len(assumed)}")
     print()
     print(f"P, positive verdicts:        {p}")
-    print(f"E, expected by chance:       {e:.2f}")
+    print(f"E, illustrative (see note):  {e:.2f}")
     print(f"P / E:                       {p / e:.3f}" if e else "P / E: undefined")
     print(f"E using stated thresholds only: {expected_stated_only:.2f}")
+    print("note, after review: E is the assumed 0.05 times the number of scored tests. The rows")
+    print("state pass bars in their own units, not significance levels, so E is an illustration")
+    print("of scale and not a count expected by chance. See selection_audit_review.py.")
     print()
     if e and p >= 2 * e:
         reading = "H-signal: not explained by the number of attempts"

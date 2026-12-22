@@ -6,7 +6,7 @@ Base commit of `main`: `9fd51e07215717dc339d3bd649c5a0ab28373ac2`.
 
 ## The question
 
-Every PR in this repository is asked to compare its result with a null that preserves relevant structure. No record compares results *across* PRs. Most of them score the same recordings: the seven [S01 development dates](README.md) carry the large majority of the use log. When many tests share a dataset, the best of them is not the best evidence. It is an order statistic.
+Every PR in this repository is asked to compare its result with a null that preserves relevant structure. No record compares results *across* PRs. Most of them score the same recordings: the seven [S01 development dates](../README.md) carry the large majority of the use log. When many tests share a dataset, the best of them is not the best evidence. It is an order statistic.
 
 This audit asks what the number of tests already run implies for the claims that survived.
 
@@ -21,11 +21,11 @@ A third outcome is possible and is **not** a draw between them:
 
 | **H-abstention** · the tests mostly cannot decide | The count of positives falls well **below** (threshold × number of tests), because eligibility rules, exclusions and coverage gaps leave too few scorable opportunities. Then the repository's null results carry little evidential weight, and so do its positives. |
 
-H-abstention is what [T-89](theories/failed/positive-control.md) found inside one test (1 of 31 cues scorable) and what [#76](https://github.com/DenisSergeevitch/whales2human/pull/76) found (5 of 34). This audit asks whether it is the repository's general condition.
+H-abstention is what [T-89](../theories/failed/positive-control.md) found inside one test (1 of 31 cues scorable) and what [#76](https://github.com/DenisSergeevitch/whales2human/pull/76) found (5 of 34). This audit asks whether it is the repository's general condition.
 
 ## Scope
 
-- **Unit of comparison: one scored test**, defined as one row in the [LOG.md](LOG.md) contributions table that reports an outcome against a stated comparison. One PR may contribute at most one row to the count; a PR logging several tracks is counted once and noted.
+- **Unit of comparison: one scored test**, defined as one row in the [LOG.md](../LOG.md) contributions table that reports an outcome against a stated comparison. One PR may contribute at most one row to the count; a PR logging several tracks is counted once and noted.
 - **Included:** every contributions row present at the pinned `main` SHA.
 - **Classified separately, not dropped:** reproductions and recounts of an earlier result; corrections to an earlier record; documentation, source-ledger and tooling changes; rows that state no outcome.
 - Launch rows (`W01`–`W04`, `F01`–`F04`) are recorded separately from contributor rows, because they were not drawn from the same contributor pool.
@@ -64,6 +64,10 @@ Numerator and denominator are stated for every reported share. The table of rows
 
 ## Already seen (exploratory disclosure)
 
-Before freezing this plan I had read: the five rows of the README discovery table, the titles of all 124 theory files, the full text of [T-89](theories/failed/positive-control.md), the source use-log frequencies, and roughly 60 open PR titles. I had **not** computed or seen any count of tests, thresholds, verdict classes or abstention rates. Those are the quantities this plan scores.
+Before freezing this plan I had read: the five rows of the README discovery table, the titles of all 124 theory files, the full text of [T-89](../theories/failed/positive-control.md), the source use-log frequencies, and roughly 60 open PR titles. I had **not** computed or seen any count of tests, thresholds, verdict classes or abstention rates. Those are the quantities this plan scores.
 
 Anything in the final report that depends on the material listed above is marked exploratory where it appears.
+
+---
+
+*Links corrected 2026-12-22 after review: links to `README.md`, `LOG.md` and `theories/failed/` now resolve from this folder. No other word of the plan was changed.*
