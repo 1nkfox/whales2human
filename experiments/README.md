@@ -29275,6 +29275,22 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## W02 held test on unreleased tags
+
+[Package and holder instructions](w02-steward/README.md) · [plan](w02-steward/plan.md) · @egbred · [#PR](https://github.com/DenisSergeevitch/whales2human/pulls)
+
+A data holder runs the frozen [later-date W02 rule](#w02-on-the-later-dates) on unreleased tags with `w02-steward/w02_steward.py`, which prints only counts per date and the verdict. The self-test converts that check's public inputs into the holder's input schema and must reproduce its counts. Set `D` as for the later-date check (a folder with the files of `w02-later.sha256`) and `W` to an empty folder outside the checkout. We used Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3.
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/w02-later.sha256
+python3 -I experiments/w02-steward/power.py
+python3 -I experiments/w02-steward/self_test.py --dialogues "$D/S01/sperm-whale-dialogues.csv" \
+    --retag "$D/S01/retag.csv" --tags "$D/S06" --work "$W"
+python3 -I experiments/w02-steward/power_dates.py "$W"
+~~~
+
+`self_test.py` ends with `ALL PASS` (60 checks). It reproduces the development count (45 trips, fast 19/20 away, slower 2/25, sound 42/45, movement 43/45, within-tag expectation 26.24, 44 of 45 manifest rows with 1550 for 1553), the later dates (14 trips, 9/9 and 2/5, p 0.02747, HELD) and the later dates with sw103a (18 trips, 9/9 and 4/9, sound 14/18, movement 16/18, p 0.01471, WEAKENED, plus #876's printed readouts). The trips are identical, one by one, to those of `w02_later.py`. The new shared-descent guard (G1) is exploratory on these spent dates: it keeps 40 development trips (15/16 against 2/24, HELD), 10 later trips (5/5 against 2/5, WEAKENED) and 14 with sw103a (5/5 against 4/9, WEAKENED). `power.py` (design calculation 1) gives, at 20 trips, held 0.99 with the development effect, 0.93 pooled, 0.40–0.50 with the later-date effect and 0.005 with none. `power_dates.py` (design calculation 2, whole dates resampled) gives held 0.99–1.00 on development dates and 0.87–0.96 on all 13 dates once a run has 20 G1 trips. The self-test takes about 90 s. No manual steps.
+
 ## Turn displacement
 
 [T-1024 plan](turn-displacement-plan.md) · [Results](../theories/failed/turn-displacement.md)

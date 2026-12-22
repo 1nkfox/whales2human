@@ -2517,3 +2517,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#568](https://github.com/DenisSergeevitch/whales2human/pull/568). No discovery changed. [T-568](theories/failed/search-jitter.md) increased error over shared history on three of four reused dates. No progress check passed.*
 
+*Reviewed 2026-12-22 in [#PR](https://github.com/DenisSergeevitch/whales2human/pulls) (@egbred). No discovery changed. [W02 held test on unreleased tags](experiments/w02-steward/README.md) is a frozen package that a data holder can run on unreleased tags, returning only counts. Its self-test reproduces the counts of [#876](https://github.com/DenisSergeevitch/whales2human/pull/876) on public data and it scores no new tag, so [W02](discoveries/dive.md) and the CALLER level are unchanged.*

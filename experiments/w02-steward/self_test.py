@@ -213,10 +213,36 @@ def main():
                   (c["trips"], c["fast"], c["slower"], c["sound"], c["movement"], f"{p:.4f}", c["verdict"]),
                   (16, "7/7", "4/9", 12, 14, "0.0288", "WEAKENED"))
 
+    print("\n== a clock shift (t0_s) changes nothing")
+    import shutil
+    sh = Path(a.work) / "a1-shifted"
+    if sh.exists():
+        shutil.rmtree(sh)
+    shutil.copytree(folders["a1"], sh)
+    for name, col in (("tags.csv", "t0_s"), ("codas.csv", "start_s")):
+        with open(folders["a1"] / name, newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        for r in rows:
+            r[col] = repr(3600.0 if col == "t0_s" else float(r[col]) + 3600.0)
+        with open(sh / name, "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    k = [sorted((e["row"], e["fast"], e["descending"], e["away"]) for e in R.run(f, allow_spent=True)["events"])
+         for f in (folders["a1"], sh)]
+    check("a1 with every clock shifted by 3600 s and t0_s = 3600: same trips and decisions", k[0] == k[1], True)
+
     print("\n== privacy and refusals")
     for mode in ("--score", "--inventory"):
         code, out = run_cli(mode, str(folders["a1"]), "--allow-spent")
         check(f"{mode} exit code", code, 0)
+        if mode == "--score":  # readouts published in #876 (dive.md, review 2)
+            for txt in ("Clopper-Pearson 95% 52.4% to 93.6%; always 'away' 13/18",
+                        "disagreements 6, sound right 2, movement right 4",
+                        "not descending: fast 2/2 away, slower 0/5 away",
+                        "  descending: fast 7/7 away, slower 4/4 away",
+                        "without D1 (2015): FAILED", "largest date 7/18 trips"):
+                check(f"a1 printed readout '{txt.strip()}'", txt in out, True)
         res = R.run(folders["a1"], allow_spent=True)
         check(f"{mode} output holds no keys, clock times, depths or dates", leaks(out, res), [])
     code, out = run_cli("--inventory", str(folders["a1"]))

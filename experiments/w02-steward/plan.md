@@ -117,7 +117,7 @@ All public W02 outcomes: the development trips, the later dates, sw103a and the 
 
 Nothing above is edited. No holder data exist, so nothing here could have been chosen on them.
 
-**Self-test.** Every published count was reproduced exactly (`self_test.py`, 53 checks). On all three public sets the runner selects the same trips as `w02_later.py`, with the same source rows, spans, depths, speeds and decisions. The development tags without a release flag (sw078b, sw078c, sw090a) get the 60 s rule in the runner, where `w02_later.py --dev` used the whole record; no trip or decision changed.
+**Self-test.** Every published count was reproduced exactly (`self_test.py`, every check passes). On all three public sets the runner selects the same trips as `w02_later.py`, with the same source rows, spans, depths, speeds and decisions. The development tags without a release flag (sw078b, sw078c, sw090a) get the 60 s rule in the runner, where `w02_later.py --dev` used the whole record; no trip or decision changed.
 
 **Amendment 1 (how G1 is carried out; no threshold changes).** In the first version a tag already dropped by the unaligned-pair rule still competed in its other unaligned pairs. On 19 March 2015 this removed sw078c as well as sw078b, although sw078c is aligned with sw078a through shared codas. Now a dropped tag no longer competes. The rule's wording ("only the tag with more trips is kept") meant this.
 
