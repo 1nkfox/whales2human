@@ -45,7 +45,10 @@ training split or reserved encounter. The prior findings were known.
 The local plan preceded scoring. Public release follows analysis.
 
 Of 2,930 source marks from the four tags, remove 43 empty intervals and
-11 duplicates. Keep regular search trains (2,182 before time cuts), exclude
+11 duplicates. The 43 intervals had no clicks. Seven durations were zero
+and the other 36 were below 8 × 10⁻¹² s, consistent with floating-point
+roundoff. All 43 round to zero milliseconds.
+Keep regular search trains (2,182 before time cuts), exclude
 694 buzzes. Cut 150 s at either edge once, before shifting. This leaves
 at least 28 s for the most extreme shifted clock. The resulting 1,716 RC
 starts include those with incomplete positions. Those still block adjacency.
@@ -117,8 +120,12 @@ shifts overlap and are dependent. Their ranks are not population p-values.
   therefore retains a miss. No inference about avoidance follows.
 
 **What did skipping buy?** The adjacent-only maxima were 1 and 2, equal
-to their control medians. Allowing skipped starts necessarily weakens the
-constraint. As a post hoc comparison, subtract the adjacent maximum from
+to their control medians. On 186 the correction closest to zero that
+gave two adjacent chains was −1.400001 s on tag b. The primary search
+allowed intervening starts and chose +0.084315 s. These corrections
+maximize different counts and give no independent clock calibration.
+Allowing skipped starts necessarily weakens the constraint.
+As a post hoc comparison, subtract the adjacent maximum from
 the unrestricted maximum separately at every shift, letting each use its
 own best correction. The actual increases of 1 and 14 compare with median
 increases of 2 and 16. In 192 and 153 shifts respectively the increase
