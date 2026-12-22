@@ -2520,4 +2520,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#610](https://github.com/DenisSergeevitch/whales2human/pull/610). No discovery changed. [Matching search clicks](theories/current/shared-search.md) left the caller uncertain. With one caller per bout the turn forecast lost to holding direction on all four contributing dates. No listener check passed.*
 
+
+*Reviewed 2026-12-21 in [#735](https://github.com/DenisSergeevitch/whales2human/pull/735). No discovery changed. [T-735 Restart wait](theories/current/restart-wait.md) had only one date with usable two-way matches.*
+
 *Reviewed 2026-12-22 in [#1623](https://github.com/DenisSergeevitch/whales2human/pull/1623). No discovery changed. [Sonar wait](theories/failed/sonar-wait.md) asks whether another whale's coda delays the start of a diving listener's sonar. It did not (+3 s, −30 to +40, p = .44). An earlier start after the whale's own coda is a lead that depends on how depth is matched. No progress check moves.*
