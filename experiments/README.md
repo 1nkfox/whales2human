@@ -38827,4 +38827,4 @@ P="$D/env/bin/python"; E=experiments/next-move-again
 for f in power again checks why recount; do "$P" $E/$f.py "$D/S06" "$D/retag.csv"; done
 ```
 
-Expect +0.0002, p .196, `not repeated`, and 0 departures after a coda against 0.2 expected. `--freeze` rewrites `frozen.json` with the same numbers. `why` was chosen after the score. `held.py` (after the review, same two arguments) writes the corrected `frozen-held.json`: x0.28, +0.0046, p .2298. The p of `again.py` moves between about .196 and .21 from run to run.
+Expect +0.0002, p .196, `not repeated`, and 0 departures after a coda against 0.2 expected. `--freeze` rewrites `frozen.json` with the same numbers. `why` was chosen after the score. `held.py` (after the review, same two arguments) writes the corrected `frozen-held.json`: x0.28, +0.0046, p .2298. The p of `again.py` moves between about .196 and .21 from run to run. `rests.py` (after the review) counts scored moments and codas per rest.

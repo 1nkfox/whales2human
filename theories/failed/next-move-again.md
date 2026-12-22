@@ -22,6 +22,8 @@ Depth is S06 (Jacobs et al., CC BY 4.0), codas are S19A (link only). Ten tags we
 
 41 departures, seven dates.
 
+**What is scored, which the plan does not say.** Only the moments from 1 to 40 minutes into a rest. Seven of the 48 rests are longer, and their departures are not scored. Whole rests would hold 7,174 moments, 175 of them right after a coda. @YevgeniyMovsesov [noticed this](https://github.com/DenisSergeevitch/whales2human/pull/1593#pullrequestreview-6466607393) in a recount from the plan text.
+
 **With the corrected weights,** chosen after the score: any coda x0.28 instead of x0.18, +.0046 bits, p = .23. Another whale's x0.53 instead of x0.45, −.0018 bits, p = .47. No verdict changes. The other checks below use the frozen weights and were not run again. The planned scorer draws its slides in an order that Python changes from run to run, so its p-value moves a little (.196 as published, .20 to .21 in four more runs). The correction script does not have this fault.
 
 ## Why these tags cannot answer
@@ -33,6 +35,7 @@ Depth is S06 (Jacobs et al., CC BY 4.0), codas are S19A (link only). Ten tags we
 | Moments right after a coda | 397 | 88 |
 | Departures expected there | 6.3 | 0.2 |
 
+**The codas sit in a few rests.** Three rests, two of 085a and one of 100b, hold 291 of the 353 codas. Of the 88 scored moments 83 come from one rest each of 085a, 106b and 100b. So this is a test on about three whales.
 On the new tags the few codas also fall at moments when the whale's own forecast already expects it to stay. So the cue has nothing left to say.
 
 ## Checks

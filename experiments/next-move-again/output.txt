@@ -59,3 +59,10 @@ $ held.py S06 retag.csv
 a coda in the last minute: weight x0.28, adds +0.0046 bits per departure, p 0.2298
 another whale's, the wearer silent for five minutes: weight x0.53, adds -0.0018 bits per departure, p 0.4676
 expected after a coda from rests of the same date and age: 0.63 (one-minute steps), 0.57 (two minutes)
+
+$ rests.py S06 retag.csv   (after the review by @YevgeniyMovsesov)
+48 rests of 9 tags, 7 longer than 40 minutes
+whole rests: 7174 moments, 175 with a coda in the last minute; scored, 1 to 40 minutes into a rest: 4110 and 88
+without 106b and 100a: 39 rests, whole 5434 and 141, scored 3028 and 60
+7 rests with codas, 353 codas; the three fullest hold 291, rests of sw15_085a, sw15_100b, sw15_085a
+scored moments with the cue, by rest: sw15_085a 38, sw14_106b 26, sw15_100b 19, sw15_100a 2, sw16_103a 2, sw14_114b 1 ; 6 whales
