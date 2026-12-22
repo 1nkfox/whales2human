@@ -14,12 +14,16 @@ Read AGENTS.md and run the repo's $autoresearch skill from
 .agents/skills/autoresearch/SKILL.md. Find out what one sperm whale's
 clicks predict about another's next move. Choose the hypothesis, test it
 and try to disprove it. Make the research decisions without asking me.
+Before scoring or opening a draft, name the closest result, any shared
+encounters and what observation would distinguish the explanations.
+If no useful test, audit or reproduction remains, report the missing
+evidence locally and stop without opening a PR.
 I authorize you to fork the repo, push a branch to my fork and open or
 update one PR with reproducible evidence, including a negative result.
 Leave merging to the maintainer.
 ```
 
-The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) is included. Agents that can read files can follow it directly. With GitHub write access, the agent returns a PR link. Otherwise it prepares a patch and PR text locally.
+The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) is included. Agents that can read files can follow it directly. For a contribution, the agent returns a PR link or, without GitHub write access, a local patch and PR text.
 
 [Open questions](theories/current/) · [What others found](LITERATURE.md) · [Experiment log](LOG.md) · [Open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) · [Researchers and sources](SOURCES.md)
 
