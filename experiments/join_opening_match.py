@@ -983,10 +983,19 @@ def score_heldout(design, beta_full, beta_base):
     return ll_f - ll_b
 
 
-def cv_and_jackknife(design, group_key="date"):
+def cv_and_jackknife(ivs, timelines, g1_list, lg_list, design, group_key="date",
+                     strata_mode="tag", latest_c2_mode=False,
+                     match_num=MATCH_NUM, match_den=MATCH_DEN, continuous=False):
     groups = sorted(set(d[group_key] for d in design))
     beta_full_all = fit_cox(design, FULL_IDX)
     beta_oracle_all = fit_cox(design, ORACLE_IDX)
+
+    # Check if group_key ever splits a stratum (e.g. S04 clip `stem` inside `tag`)
+    stratum_groups = defaultdict(set)
+    for v in ivs:
+        skey = v["tag"] if strata_mode == "tag" else v["cluster_id"]
+        stratum_groups[skey].add(v[group_key])
+    splits_stratum = any(len(gs) > 1 for gs in stratum_groups.values())
 
     b_loo_post = []
     b_loo_pre = []
@@ -996,8 +1005,20 @@ def cv_and_jackknife(design, group_key="date"):
     total_n = 0
 
     for g in groups:
-        tr = [d for d in design if d[group_key] != g]
-        te = [d for d in design if d[group_key] == g]
+        if splits_stratum:
+            tr_idx = [idx for idx, v in enumerate(ivs) if v[group_key] != g]
+            te_idx = [idx for idx, v in enumerate(ivs) if v[group_key] == g]
+            tr_ivs = [ivs[idx] for idx in tr_idx]
+            te_ivs = [ivs[idx] for idx in te_idx]
+            tr_rs = build_risk_templates(tr_ivs, timelines, strata_mode=strata_mode, latest_c2_mode=latest_c2_mode)
+            te_rs = build_risk_templates(te_ivs, timelines, strata_mode=strata_mode, latest_c2_mode=latest_c2_mode)
+            tr, _, _ = materialize_design(tr_rs, [g1_list[i] for i in tr_idx], [lg_list[i] for i in tr_idx],
+                                          match_num=match_num, match_den=match_den, continuous=continuous)
+            te, _, _ = materialize_design(te_rs, [g1_list[i] for i in te_idx], [lg_list[i] for i in te_idx],
+                                          match_num=match_num, match_den=match_den, continuous=continuous)
+        else:
+            tr = [d for d in design if d[group_key] != g]
+            te = [d for d in design if d[group_key] == g]
         if not tr or not te:
             continue
         bf = fit_cox(tr, FULL_IDX)
@@ -1024,7 +1045,14 @@ def cv_and_jackknife(design, group_key="date"):
 
     # Dominant group omission
     dom_g = max(groups, key=lambda g: sum(1 for d in design if d[group_key] == g))
-    no_dom = [d for d in design if d[group_key] != dom_g]
+    if splits_stratum:
+        nd_idx = [idx for idx, v in enumerate(ivs) if v[group_key] != dom_g]
+        nd_ivs = [ivs[idx] for idx in nd_idx]
+        nd_rs = build_risk_templates(nd_ivs, timelines, strata_mode=strata_mode, latest_c2_mode=latest_c2_mode)
+        no_dom, _, _ = materialize_design(nd_rs, [g1_list[i] for i in nd_idx], [lg_list[i] for i in nd_idx],
+                                          match_num=match_num, match_den=match_den, continuous=continuous)
+    else:
+        no_dom = [d for d in design if d[group_key] != dom_g]
     bf_nodom = fit_cox(no_dom, FULL_IDX) if no_dom else [float("nan")] * len(FULL_IDX)
     bo_nodom = fit_cox(no_dom, ORACLE_IDX) if no_dom else [float("nan")] * len(ORACLE_IDX)
 
@@ -1317,7 +1345,7 @@ def analyze_cohort(name, ivs, why, ctx, unit, n_flagged, flag_cens,
     print(f"  Pre-click-2  MATCH     : O = {desc['O_pre_match']:3d}, E_own = {e_own['E_pre_match']:7.3f}, O/E = {desc['O_pre_match']/max(e_own['E_pre_match'],1e-9):.3f}")
     print(f"  Pre-click-2  MISMATCH  : O = {desc['O_pre_mis']:3d}, E_own = {e_own['E_pre_mis']:7.3f}, O/E = {desc['O_pre_mis']/max(e_own['E_pre_mis'],1e-9):.3f}")
 
-    cv = cv_and_jackknife(design, group_key=group_key)
+    cv = cv_and_jackknife(ivs, tl, g1_list, lg_list, design, group_key=group_key)
     bf = cv["beta_full"]
     bo = cv["beta_oracle"]
     b_post = bf[0]
@@ -1448,11 +1476,12 @@ def analyze_cohort(name, ivs, why, ctx, unit, n_flagged, flag_cens,
         des_s, ds, _ = materialize_design(rss, g1_list, lg_list, match_num=mnum, match_den=mden, continuous=cont)
         bfs = fit_cox(des_s, FULL_IDX)
         bos = fit_cox(des_s, ORACLE_IDX)
-        cvs = cv_and_jackknife(des_s, group_key=group_key)
+        cvs = cv_and_jackknife(ivs, tls, g1_list, lg_list, des_s, group_key=group_key,
+                               latest_c2_mode=lcm, match_num=mnum, match_den=mden, continuous=cont)
         print(f"  {label:38s}: beta_post={bfs[0]:+.4f} (HR {math.exp(bfs[0]):.3f}, CI {math.exp(bfs[0]-1.96*cvs['se_post']):.3f}-{math.exp(bfs[0]+1.96*cvs['se_post']):.3f}), beta_pre={bos[12]:+.4f}, Delta={bos[0]-bos[12]:+.4f}, gain={cvs['gain_total']:+.5f}, O_pm={ds['O_post_match']}/{ds['O_post_match']+ds['O_post_mis']}")
 
     if group_key == "date" and len(set(d["idn"] for d in design)) > 2:
-        cv_idn = cv_and_jackknife(design, group_key="idn")
+        cv_idn = cv_and_jackknife(ivs, tl, g1_list, lg_list, design, group_key="idn")
         print(f"  {'Leave-one-wearer-IDN-out':38s}: SE={cv_idn['se_post']:.4f} (HR CI {math.exp(b_post-1.96*cv_idn['se_post']):.3f}-{math.exp(b_post+1.96*cv_idn['se_post']):.3f}), gain={cv_idn['gain_total']:+.5f} ({len(cv_idn['per_group_gain'])} wearer groups)")
 
     # Secondary diagnostic: Schulz (2008) content-matching audit
@@ -1682,7 +1711,7 @@ def run_self_tests():
         g1s = [v["g1_W"] for v in ivs]
         lgs = [math.log(v["g1_W_sec"]) - MU_G for v in ivs]
         des, desc, _ = materialize_design(rsets, g1s, lgs)
-        cv = cv_and_jackknife(des, group_key="date")
+        cv = cv_and_jackknife(ivs, tl, g1s, lgs, des, group_key="date")
         perms = run_permutations(ivs, rsets, n_perms=39, procs=4)
         # W_old subset
         old_ivs = [v for v in ivs if v["g1_old"] is not None]
@@ -1746,7 +1775,8 @@ def main():
         des_rel, d_rel, _ = materialize_design(
             rs_rel, [v["g1_W"] for v in ivs_rel], [math.log(v["g1_W_sec"]) - MU_G for v in ivs_rel]
         )
-        cv_rel = cv_and_jackknife(des_rel, group_key="date")
+        cv_rel = cv_and_jackknife(ivs_rel, tl_rel, [v["g1_W"] for v in ivs_rel],
+                                  [math.log(v["g1_W_sec"]) - MU_G for v in ivs_rel], des_rel, group_key="date")
         print("\nPre-registered sensitivity 6 — S19A with suspected tag-release trim (-30 s):")
         print(
             f"  Retained: {len(ivs_rel)} intervals, {len(des_rel)} events | "
