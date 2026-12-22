@@ -4,7 +4,6 @@ import hashlib
 import sys
 from collections import Counter, defaultdict
 from decimal import Decimal as D
-from itertools import accumulate
 from math import log, dist
 from pathlib import Path
 from statistics import mean
