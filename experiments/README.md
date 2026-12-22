@@ -9961,6 +9961,20 @@ python3 -m venv "$D/stay-env"
 "$D/stay-env/bin/python" -m pip install numpy==2.2.2 scipy==1.15.2
 "$D/stay-env/bin/python" -I experiments/paired_stay.py "$D"
 "$D/stay-env/bin/python" -I experiments/paired_stay_check.py "$D"
+```
+
+Expected output:
+
+- 109 flagged duplicate rows.
+- Offsets −1870.161 (119), −2466.838 (078a→c), −1449.714 (090) and −2000.202 s (091). 106, 078a→b, 078b→c and 100 have no anchor.
+- 665 caller candidates, 31 caller events and 9 blocked. Of the excluded candidates, 152 are at ≤10 m at the fifth click and 71 have a conflicting click among clicks 1–5.
+- 38 recipient candidates, 12 scored.
+- Primary: fast 8/8 away and slower 0/4 away. Sound 12, descent 10. Within-tag p 0.1000000000, stratified p 0.2500000000.
+- Later-tag caller control: 9/10 against 6.3333, p 0.1111111111. Its movement baseline is the caller's own descent (also 9/10), not a recipient's.
+
+`EVENT` lines give caller tag, S01 row (header is row 1), date, fast, descending and away. `CASE` lines give caller tag, row, recipient tag, fast, recipient descending, caller descending and recipient away. The check also prints the 10 duplicate-blocked cases (`blocked duplicate`) and exact fractions for each p value. `--test` runs only the built-in checks: samples after the cutoff cannot change depth or the descent flag, and a collision on click 6 cannot change which opening is selected (synthetic tag).
+
+Earlier version (post hoc correction after review): add `--full-row-eligibility` to either script to check gaps and conflicting clicks on every click of a row, as first published. It gives 150 shallow and 73 conflicting-click exclusions. Every other number is unchanged. Add `--cue-window-only` to reproduce the first duplicate block, which missed a flagged cue row starting before its excursion start. It changes nothing on these data. With both flags, the output matches the first published run.
 
 ## Wearer joining beyond its own cycle
 
@@ -10032,6 +10046,7 @@ Per-date values are on the [result page](../theories/current/wearer-join.md#by-d
 | [2, 3) s | 61 | 89.4743 |
 
 The checker prints the same numbers (coefficients to 10 decimals). It counts 455 flagged rows (wearer 280) instead of 457, because it also compares the padding columns beyond a coda's own gaps (sw119b line 3608 has a stray `ICI40`). Every case and score is unchanged. Its `--rotations 0` run prints `p unknown` and `VERDICT: inconclusive`. No manual steps.
+
 ## May wearer joining
 
 [T-737](../theories/current/may-wearer-join.md) · [plan](may-wearer-join-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256); sw140b 19, 21 and 26 are not used). The date check also needs [S01](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv` and [S19A](../SOURCES.md#s19a-retagged-deployment) `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`. Both are hash-checked in the scripts and used only for the day-of-year date check. Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.
@@ -10046,16 +10061,20 @@ The checker prints the same numbers (coefficients to 10 decimals). It counts 455
 
 Expected output:
 
-- 109 flagged duplicate rows.
-- Offsets −1870.161 (119), −2466.838 (078a→c), −1449.714 (090) and −2000.202 s (091). 106, 078a→b, 078b→c and 100 have no anchor.
-- 665 caller candidates, 31 caller events and 9 blocked. Of the excluded candidates, 152 are at ≤10 m at the fifth click and 71 have a conflicting click among clicks 1–5.
-- 38 recipient candidates, 12 scored.
-- Primary: fast 8/8 away and slower 0/4 away. Sound 12, descent 10. Within-tag p 0.1000000000, stratified p 0.2500000000.
-- Later-tag caller control: 9/10 against 6.3333, p 0.1111111111. Its movement baseline is the caller's own descent (also 9/10), not a recipient's.
+- **Input and rows.** 27 sheets, 8 without roles (243 rows). 758 rows, 0 unknown-end rows. 2 flagged rows (sw140a_Coda_16:21, sw140b_Coda_27:58). All 241 non-wearer rows are unscreened (0 shared, 0 echo).
+- **Candidates.** Focal unknown 243, unknown end 0, duplicate flag 1, own overlap 1, origin blocked 0, no follow-up 14, retained 258. Total 517 = 274 + 243. The duplicate rule excluded 1 case and censored 1.
+- **Counts.** Intervals 258, events 248, O 53, E_own 28.14111010.
+  - By date: 20 May 152, 143, 37, 18.50343517; 23 May 106, 105, 16, 9.63767493.
+  - By tag: sw140a 36, 33, 8, 3.96851484; sw140b 116, 110, 29, 14.53492032.
+  - Lag bins: 7 / 6.88416764, 19 / 8.79570941, 27 / 12.46123305.
+- **Fit.** Full β (z_on, z_end, a, b, w) = 0.74290652, −0.54838536, −0.20892992, 0.48709659, −0.41863451 (HR 2.10203625).
+  - Held-out gain 0.02745914 (20 May 0.04455627, 23 May 0.00417448).
+  - β_on on 20 May alone 0.87107280, on 23 May alone 0.48343807. Without sw140b 0.59209483, with gain 0.00652730.
+  - Profile HR 1.50828610–2.88805578. Approximate power 0.99453911.
+- **Rotations.** E_rot 32.05811623, O/E_rot 1.65324748, p_upper 0.002, p_lower 1.000.
+- **Verdict.** Supported (transferred, exploratory).
 
-`EVENT` lines give caller tag, S01 row (header is row 1), date, fast, descending and away. `CASE` lines give caller tag, row, recipient tag, fast, recipient descending, caller descending and recipient away. The check also prints the 10 duplicate-blocked cases (`blocked duplicate`) and exact fractions for each p value. `--test` runs only the built-in checks: samples after the cutoff cannot change depth or the descent flag, and a collision on click 6 cannot change which opening is selected (synthetic tag).
-
-Earlier version (post hoc correction after review): add `--full-row-eligibility` to either script to check gaps and conflicting clicks on every click of a row, as first published. It gives 150 shallow and 73 conflicting-click exclusions. Every other number is unchanged. Add `--cue-window-only` to reproduce the first duplicate block, which missed a flagged cue row starting before its excursion start. It changes nothing on these data. With both flags, the output matches the first published run.
+The checker prints the same values. No manual steps.
 
 ## Sudden movement after a coda
 
@@ -24737,17 +24756,3 @@ also reads `experiments/dive-events.csv`. It prints, in order:
    than 5 s are ignored; pooled counts unchanged; other tags move by at most 2 s.
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
-- **Input and rows.** 27 sheets, 8 without roles (243 rows). 758 rows, 0 unknown-end rows. 2 flagged rows (sw140a_Coda_16:21, sw140b_Coda_27:58). All 241 non-wearer rows are unscreened (0 shared, 0 echo).
-- **Candidates.** Focal unknown 243, unknown end 0, duplicate flag 1, own overlap 1, origin blocked 0, no follow-up 14, retained 258. Total 517 = 274 + 243. The duplicate rule excluded 1 case and censored 1.
-- **Counts.** Intervals 258, events 248, O 53, E_own 28.14111010.
-  - By date: 20 May 152, 143, 37, 18.50343517; 23 May 106, 105, 16, 9.63767493.
-  - By tag: sw140a 36, 33, 8, 3.96851484; sw140b 116, 110, 29, 14.53492032.
-  - Lag bins: 7 / 6.88416764, 19 / 8.79570941, 27 / 12.46123305.
-- **Fit.** Full β (z_on, z_end, a, b, w) = 0.74290652, −0.54838536, −0.20892992, 0.48709659, −0.41863451 (HR 2.10203625).
-  - Held-out gain 0.02745914 (20 May 0.04455627, 23 May 0.00417448).
-  - β_on on 20 May alone 0.87107280, on 23 May alone 0.48343807. Without sw140b 0.59209483, with gain 0.00652730.
-  - Profile HR 1.50828610–2.88805578. Approximate power 0.99453911.
-- **Rotations.** E_rot 32.05811623, O/E_rot 1.65324748, p_upper 0.002, p_lower 1.000.
-- **Verdict.** Supported (transferred, exploratory).
-
-The checker prints the same values. No manual steps.
