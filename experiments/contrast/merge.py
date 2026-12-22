@@ -34,7 +34,7 @@ for limit in (0, .1, .15, .2, .25, .3, .4):
     real, null = {n: np.array(s.rivals(*v)) for n, v in small.items()}, s.draws(small, rng, 2000)
     r, z = s.mean(list(real.values())), s.mean(list(null.values()))
     half, d = np.quantile(np.abs(z - z.mean()), .95), r - z.mean()
-    print(f"joined below {limit:.2f}: types {types:3}, pairs {int(sum(v[1].sum() for v in real.values())):3}  x{np.exp(d):.2f} ({np.exp(d - half):.2f} to {np.exp(d + half):.2f})  p {(1 + np.sum(np.abs(z - z.mean()) >= abs(d))) / (1 + len(z)):.4f}")
+    print(f"joined below {limit:.2f}: types {types:3}, pairs {int(sum(v[1].sum() for v in real.values())):3}  x{np.exp(d):.2f} (shuffle band {np.exp(d - half):.2f} to {np.exp(d + half):.2f})  p {(1 + np.sum(np.abs(z - z.mean()) >= abs(d))) / (1 + len(z)):.4f}")
 print("without one clan:")
 for i, c in enumerate(clans):
     t = {n: (np.delete(use, i, 0), far) for n, (use, far) in table.items()}

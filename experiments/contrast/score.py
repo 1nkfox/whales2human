@@ -103,7 +103,7 @@ def main():
             half = np.quantile(np.abs(z - z.mean()), .95)
             d = r - z.mean()
             pairs = int(sum(real[n][1].sum() for n in t if n in keep))
-            print(f"{label}, {name:14} pairs {pairs:3}  distance to the nearest rival x{np.exp(d):.2f} of chance ({np.exp(d - half):.2f} to {np.exp(d + half):.2f})  p {(1 + np.sum(np.abs(z - z.mean()) >= abs(d))) / (1 + len(z)):.4f}")
+            print(f"{label}, {name:14} pairs {pairs:3}  distance to the nearest rival x{np.exp(d):.2f} of chance (shuffle band {np.exp(d - half):.2f} to {np.exp(d + half):.2f}, no confidence interval)  p {(1 + np.sum(np.abs(z - z.mean()) >= abs(d))) / (1 + len(z)):.4f}")
         s, k = sum(real.values())
         zs = sum(v[:, 0].mean(0) for v in null.values()) / sum(v[:, 1].mean(0) for v in null.values())
         print("   by clan:", ", ".join(f"{c} x{np.exp(a / b - m):.2f}" for c, a, b, m in zip(clans, s, k, zs) if b))
