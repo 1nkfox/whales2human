@@ -1,6 +1,6 @@
 # Unified offline repository check runner
 
-`@lebedevilya` with Antigravity · 2026-12-22
+T-1557 · [#1557](https://github.com/DenisSergeevitch/whales2human/pull/1557) · @lebedevilya with Antigravity · 2026-12-22
 
 ## Purpose
 
