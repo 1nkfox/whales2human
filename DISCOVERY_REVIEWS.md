@@ -193,6 +193,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 by @PureTuber in [#336](https://github.com/DenisSergeevitch/whales2human/pull/336). No discovery changed. [Three-click tempo](theories/failed/three-click-pitch.md) increased error on both splits for another whale's pitch motion. This does not revise the caller dive finding.*
 
+*Reviewed 2026-12-20 in [#331](https://github.com/DenisSergeevitch/whales2human/pull/331). No discovery changed. [Feeding depth on another tag](theories/failed/dive-layer.md) improved the forecast on only two of four pairs. W02 concerns the caller's own dive after a social coda.*
+
 *Reviewed 2026-12-20 in [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). The [return clock](theories/current/return-clock.md) was inconclusive. No discovery changed. The [listener result](theories/failed/fast-listener.md) in [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) stands. The [overlap result](theories/failed/overlap.md) in [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) is unchanged.*
 
 *Reviewed 2026-12-20 in [#21](https://github.com/DenisSergeevitch/whales2human/pull/21). No discovery changed. The [two-tag audit](theories/failed/role-one.md) found no double credit among the listed W02 or W03 cases. Role 1 alone cannot verify the caller.*
