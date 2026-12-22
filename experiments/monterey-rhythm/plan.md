@@ -2,8 +2,8 @@
 
 @yesetsissenov with Claude (Opus 5.6, Claude Code) · 2026-12-22 · track `[NEW]`
 **Not confirmed. Everything below comes from 2015 to 10 December 2018. No table from 2019 to 2022 was opened.**
-Changed before scoring: see the [two](#changes-before-scoring--22-december-2026)
-[last sections](#second-change-before-scoring--22-december-2026). Where they differ, the later one wins.
+Changed before scoring: see the last three sections, from [here](#changes-before-scoring--22-december-2026) on.
+Where they differ, the later one wins.
 
 In the hours when whales are heard, a slow pace is less common by night: 14 points less, averaged over 65 visits (95% range 6 to
 21, p = .0004). Fast-clicking whales keep their pace. We want to know whether this holds in the later years.
@@ -119,7 +119,7 @@ Put the daily tables (`data/BLED`) into `DATA_DIR/raw`. With numpy 2.3.5 and num
 for step in trains noise count power slow score; do python3 -s -E experiments/monterey-rhythm/rhythm.py $step DATA_DIR; done
 ```
 
-Expected: [development.txt](development.txt). The estimate of 54 also needs `visits.csv`, the visits by dates of the released table.
+Expected: [development-3.txt](development-3.txt); before the changes at the end, [development.txt](development.txt). The estimate of 54 also needs `visits.csv`, the visits by dates of the released table.
 `trains`, `noise` and `score` with `--held-out` are run once, after this plan is public and its reviews are read.
 
 ## Changes before scoring · 22 December 2026
@@ -181,3 +181,66 @@ score. As in #1651, `trains` now stops unless all 1,197 development or 1,443 hel
 without sound, which would have weakened the noise guard unseen. It now tries five times and then stops. Only a file that does not
 exist, or ends early, counts as no sound. `rhythm.py test DATA_DIR` checks the refusal of tables. Run again on the
 development data, every step prints the same as [development-2.txt](development-2.txt), except "160 reserved visits" in place of 164.
+
+## Changes before scoring: Steps the text left open, now stated · 22 December 2026
+
+**Why:** a second scorer, written only from the words above and those of #1651, did not get our digits on the development tables: −0.129
+in 66 visits with its own trains and −0.134 in 67 with ours, against −0.141 in 65. Nothing was scored and no held-out table was opened.
+Here are the steps as the program already took them. **One line of the program changed**, the comparison with 0.8 s (step 7). Where the text
+above can be read otherwise, this section wins.
+
+### How marks become trains
+
+*This rule stands on its own and is the same in [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651). Logs are natural.*
+
+1. **Marks.** From one daily table take `Begin Time (s)` of the rows whose `View` starts with "Spectrogram", sorted, each time
+   once. Each table is treated alone.
+2. **Links.** Any earlier mark i and later mark j with 0.35 s ≤ gap ≤ 2.5 s form a link. Marks between them do not matter.
+3. **Chains.** Link (h, i) may be followed by link (i, j) if d = (ln gap(i, j) − ln gap(h, i)) / 0.15 lies strictly between −1 and 1.
+   A chain scores 1 for its first link and 1 − d² for each further one. For every link keep the best chain that ends in it. If
+   two are equal, keep the one whose mark h is earlier.
+4. **From chains to trains.** Sort all links whose best chain scores 6 or more by that score, highest first. Equal scores: the
+   earlier last mark first, then the earlier mark before it. Go down this list once. Skip a link whose last mark is already in a
+   train. Otherwise follow its best chain backwards and stop before the first mark that is already in a train. If 12 or more marks
+   were collected, they are a train and are used up. If fewer, they stay free. Scores are not worked out again.
+5. **Trains that count.** All four must hold:
+   - 20 or more marks;
+   - the median of |ln gap − ln previous gap| is under 0.05;
+   - the marks between its first and last that are not its own, divided by the time from first to last, are under 1 per second;
+   - under 40% of its gaps have a mark halfway: any mark of the table less than 7.5% of the gap away from its middle.
+6. **Pace** of a train is its median gap.
+7. **Machines.** Fit a straight line (least squares) to the times of a train against 0, 1, 2 and so on. If the SD of what is left
+   (divided by n) is under 5 ms, a train that counts is a machine's. It is left out with every train of the same date whose
+   |ln(pace / its pace)| is under 0.01.
+
+The two programs link marks with the same code. Our finder is a copy.
+
+### From trains to the result
+
+| Step | As the program does it |
+| --- | --- |
+| 1. Order | Trains that count (rule 5), then machines out (rule 7), then hours, then visits. |
+| 2. Hour and date of a train | The UTC clock hour and date in which its first mark falls. |
+| 3. Pace of an hour | The median of the logs of its trains' paces, taken back from the log. With an even number of trains the two middle logs are averaged. |
+| 4. Visit | Dates with a train that is left, at most two days from one to the next. In the later years visits are made from the held-out tables alone. Then those whose first hour with a train is before 1 January 2019 are dropped. |
+| 5. Night and day | Height of the centre of the sun at half past the hour, without refraction, at 36.7125° N, 122.187° W. Night: under −12°. Day: over 0°. |
+| 6. Usable visit | A night hour is used if at least one day hour of the visit lies at most 14 clock hours from it, before or after. A visit is usable with two or more such night hours and two or more day hours that serve at least one of them. |
+| 7. Slow | **An hour whose pace is 0.8 s or more is slow. Pace is rounded to whole microseconds before the comparison.** The borders at 0.7 and 0.9 s work the same way. |
+| 8. Result of a visit | For each night hour used: 1 if slow, else 0, minus the share of slow hours among its day hours. The plain mean over these night hours. The result is the plain mean over usable visits. |
+| 9. p | (1 + number of 20,000 random sign draws whose sum is at least as far from 0 as the real one) / 20,001. Signs: `default_rng(1222).choice([-1, 1], (20000, n))`. |
+| 10. 95% range | 2.5 and 97.5 percentiles of the mean of n visits drawn with replacement, 20,000 times: `default_rng(1222).choice(d, (20000, n))`. |
+| 11. Noise of an hour | 10 s of sound from minutes 10, 30 and 50. Power in 1.4 to 4 kHz (bins 45 to 128) of 512-sample frames with a Hanning window. The quietest fifth (20th percentile) in dB, then the median of the three. |
+| 12. Noise check | As the main test, but a day hour serves a night hour only if their levels are at most 2 dB apart. Hours without sound serve none. Step 6 then counts what is left. |
+| 13. 1% check | Trains whose median change of log gap (rule 5) is under 0.01 are left out **first**. Machines, hours and visits are then worked out from the rest. The other order would give −0.139 on the development tables, not −0.133. |
+| 14. Reading table | "Usable visits" are those of the main line. A guard passes if its mean is negative and at least half the size of the main mean of the same years. |
+
+**Step 7 was a fault.** Three development hours have a pace of exactly 0.8 s. The program compared logs as floats and called one of them
+fast, because its gap came out as 0.79999999999745. It now compares whole microseconds, and `rhythm.py test DATA_DIR` checks paces on
+and beside the border. That hour becomes slow. It has no part in the main test, whose line is unchanged to the last digit: 65 visits,
+−0.141 (−0.215 to −0.067), p = .0002. The noise, 1%, 0.7 s and 0.9 s lines are unchanged too. In the whole
+[development output](development-3.txt) two described lines move: hours with a slow pace, of all hours, −0.059 to −0.060, and the p of the
+fast ones, .2853 to .2796. Simulated power moves by 0.01 at most: with 54 visits a drop of 0.14 is seen in 83%, 0.12 in 70%, 0.10 in 52%.
+
+With these steps the second scorer, its finder rewritten, gives the same 8,798 trains, 94 machines, 65 visits and −0.141, and no visit
+differs, also with four planted shifts. Its author had read the program by then, so this checks the program and not these words. A new
+scorer, written from the words alone, has to give the same digits before the held-out test is run.

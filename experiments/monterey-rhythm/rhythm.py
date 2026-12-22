@@ -10,7 +10,7 @@ count    usable visits; no pace is read. With DATA_DIR/visits.csv also the numbe
 power    sun labels turned at random, a shift planted; then marks lost by night, on real tables
 slow     are there steady runs of marks 3.5 to 9 s apart, as in slow clicks?
 score    the readings of the plan
-test     checks that a partial or changed folder of tables is refused
+test     checks the border at 0.8 s, and that a partial or changed folder of tables is refused
 
 trains stops unless every table of tables.txt on its side of the border is there and unchanged.
 
@@ -126,10 +126,26 @@ def shifts(H, s=None, noise=None):
     return out
 
 
+def is_slow(pace, edge=SLOW):
+    """Log pace at or over the border, both in whole microseconds: float rounding cannot move a pace of exactly 0.8 s."""
+    return np.rint(np.exp(pace)*1e6) >= round(edge*1e6)
+
+
+def self_test():
+    """Paces on and beside the border, one hour of two trains, and marks whose gap of 0.8 s is not 0.8 as a float."""
+    for edge in (.7, .8, .9):
+        for x, want in ((edge, 1), (edge-3e-12, 1), (edge+3e-12, 1), (edge-1.5e-5, 0), (edge+1.5e-5, 1)):
+            assert is_slow(np.log(x), edge) == want, (edge, x)
+    t = np.arange(0, 86400, 97.)+.59034375
+    assert ((t+.8)-t < .8).any() and is_slow(np.log((t+.8)-t)).all()
+    assert is_slow(np.median(np.log([.64, 1.]))) and not is_slow(np.median(np.log([.64, .9999])))
+    print('border self-test passed')
+
+
 def share(H, edge=SLOW):
     """The same hours with 1 for a slow pace and 0 for a fast one."""
     G = H.copy()
-    G[:, 2] = H[:, 2] >= np.log(edge)
+    G[:, 2] = is_slow(H[:, 2], edge)
     return G
 
 
@@ -172,8 +188,8 @@ def score(H):
     for edge in (.7, .9):
         show(f'slow from {edge} s', shifts(share(H, edge)))
     show('log pace, all hours', shifts(H))
-    show('log pace, fast hours only', shifts(H[H[:, 2] < np.log(SLOW)]))
-    show('log pace, slow hours only', shifts(H[H[:, 2] >= np.log(SLOW)]))
+    show('log pace, fast hours only', shifts(H[~is_slow(H[:, 2])]))
+    show('log pace, slow hours only', shifts(H[is_slow(H[:, 2])]))
     # Are slow ones heard less by night, or fast ones more? Clock hours of each visit from its first to its last train
     for name, k in (('slow', G[:, 2] == 1), ('fast', G[:, 2] == 0)):
         out = {}
@@ -279,7 +295,7 @@ def power(data):
             r = np.concatenate(p.map(thin_day, [(f, q) for f in days], chunksize=4))
         G = mp.hours(r, [(h, 1) for h in np.unique(r[:, 0]//3600)])[0]
         at = {h: v for v, h in H[:, :2]}
-        G = np.array([(at[h], h, m >= np.log(SLOW), side(h), 0) for h, m in G[:, 1:3] if h in at])
+        G = np.array([(at[h], h, is_slow(m), side(h), 0) for h, m in G[:, 1:3] if h in at])
         d = shifts(G)
         both = [v for v in d if v in base]
         print(f'{q:.0%} of marks lost by night: {(G[:, 3] == 1).sum()} night hours left, {len(both)} visits, '
@@ -293,6 +309,7 @@ if __name__ == '__main__':
     p.add_argument('--held-out', action='store_true')
     a = p.parse_args()
     if a.step == 'test':
+        self_test()
         raise SystemExit(mp.self_test())
     tail = '-held' * a.held_out
     if a.step == 'trains':
@@ -313,7 +330,7 @@ if __name__ == '__main__':
         show('machines left in', shifts(share(rows(a.data, a.held_out, guard=False))))
         r = np.load(a.data/f'trains{tail}.npz')['real']
         m = r[mp.good(r) & mp.machines(r)]
-        print(f'{len(m)} trains left out as machines, {(m[:, 3] >= SLOW).sum()} of them slow, '
+        print(f'{len(m)} trains left out as machines, {is_slow(np.log(m[:, 3])).sum()} of them slow, '
               f'on {len(set(m[:, 0]//86400))} dates')
         if not a.held_out:
             first = np.array([H[H[:, 0] == v, 1].min() for v in H[:, 0]])
