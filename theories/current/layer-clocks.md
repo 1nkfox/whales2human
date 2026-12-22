@@ -211,3 +211,135 @@ matter. A new test needs more deployments, measured arrival times,
 prey and continuous depth. Define the target independently of
 clock alignment, for example from a measured prey layer, so a clock
 check can change the cue while leaving the question fixed.
+
+## Did B enter the band, or did the band move?
+
+**In 69 of 130 first forecasts B was already in the new band a
+minute earlier.** And on both additional pairs in T-481, every
+first forecast that did mark an entry showed movement toward that
+depth before the cue minute began. This dates part of the movement.
+Whether hearing a buzz changed the later decision to stay is open.
+
+2026-12-23 · Exploratory follow-up to [T-481's episode comparison](https://github.com/DenisSergeevitch/whales2human/blob/a751ee4ba9a4f6e01d175b1af58c34693fa6f0f3/theories/current/layer-stay.md#equal-weight-per-episode)
+· [Plan](../../experiments/layer-entry-plan.md) `a5d38d187` after
+the results above · [calculation](../../experiments/layer_entries.py)
+`1770b8640` · prior movement check planned later at `72a3cc736`.
+
+Take the first minute of each uninterrupted run of scored minutes
+on the same B in a pair. **Entry** means that B was more than 75 m
+from **this forecast's center** one minute earlier. A new forecast
+can have a new center because A moved. Check the two changes separately
+by moving only B or only the center from the previous minute.
+
+| Pair | Runs | Entries | Already inside | Entries later in runs | Marked starts at first entries | Stays at first entries | Gain at first entries |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 241a/b | 67 | 28 | 39 | 23 | 19 | 16 | +.022764 |
+| 244a/245a | 19 | 11 | 8 | 1 | 0 | 2 | +.004577 |
+| 255b/c | 22 | 14 | 8 | 1 | 4 | 1 | +.010234 |
+| 259a/b | 22 | 8 | 14 | 17 | 5 | 3 | −.011569 |
+| Extra 255b/d | 12 | 7 | 5 | 7 | 5 | 2 | +.045140 |
+| Extra 255c/d | 11 | 6 | 5 | 3 | 3 | 0 | −.007317 |
+
+Of the original 130 runs, 123 began after B was outside the old
+band. Moving only the center would have sufficed in 35, moving
+only B in 31, either change alone in 28, and both were needed in
+29. In seven more the previous minute had failed the 100 m depth
+screen despite passing the distance check. Six of those seven were
+already inside the new band. Conversely, **42** later forecasts
+in the same runs also marked entries when measured against their
+own centers. These counts describe sampled depths, with no tracking
+of a physical prey layer between samples.
+
+### A gain on seven entries changes sign at a minute boundary
+
+We checked the two extra pairs on 2019-09-12 after reading the
+merged version of T-481. Fit on the 336 original forecasts outside
+group 8. Keep predictions fixed when subsetting. Use the same
+[S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) minute data,
+with T-481's reading of [the field report](../../SOURCES.md#s164f-double-deployments):
+255b/c/d are three wearers, 255a shares b's wearer, 254a belongs
+to another experiment. [T-401](https://github.com/DenisSergeevitch/whales2human/pull/401)
+found no measurement establishing proximity for these extra pairs.
+Both reuse the same date as b/c. Even the entry at c row 42936
+appears against two callers. Keep the extra pairs separate.
+
+We reproduced T-481's per-minute, equal-run and first-only gains:
++.009451, −.010249, +.014009 on b/d, and −.016251, −.015276,
+−.016510 on c/d. Of 1,319 starting minutes on b/d, the screens
+above removed 255, 604, 163, 268 and zero in order. On c/d these
+were 54, 238, 169, 275 and zero out of 752.
+
+We expected a positive gain on the first forecasts that marked
+entries on b/d. **It held on the archive clocks but failed the
+stability check.** Across seven entries, mean loss fell from .946470
+to .901330. Omitting any one left gains from +.013053 to +.069419.
+Six were forecasts for b (+.069419). The single forecast for d lost
+(.100532). The other five run starts were already inside and lost
+on average (.029576). At d row 43398, d's previous depth missed the
+old center by 85.7 m but lay just 6.7 m from the new one. The zero
+on b lowered the probability of a stay that happened.
+
+| Shift on 255d only | First entries on b/d | Lost / new B rows vs archive | Gain |
+| --- | ---: | ---: | ---: |
+| −16.9 s | 9 | 6 / 8 | −.002422 |
+| −16.8 s (aligned) | 6 | 5 / 4 | +.000692 |
+| −16.7 s | 7 | 0 / 0 | +.045684 |
+| 0 s | 7 | 0 / 0 | +.045140 |
+
+Wensveen et al. report a pressure failure on d. Of 235 consecutive
+baseline minutes we also tried withholding the last 30 or 60,
+including history and follow-up. At zero shift this left five or
+four b/d entries (+.019802, +.018677). Crossing the three masks with
+eight shifts, b/d gained in 16 of 24 settings (−.056915 to +.045684).
+On c/d only five gained, all with the last hour removed and no stays
+among the retained first entries. The counts give sensitivity to
+specific choices, without estimating their likelihood.
+
+### The approach began earlier in every extra-pair example
+
+After seeing the split we predicted that **both** b/d stays at first
+entries would show an approach already under way. In fact all seven
+entries on b/d and all six on c/d passed this strict check. Use the
+forecast center retrospectively. B was outside on one side at four
+consecutive boundaries, moving closer each time. The first two were
+strictly before the start of A's marked or zero minute.
+
+| B row, both on b after a start on d | Four minutes before → forecast, signed distance to center (m) | Gain |
+| --- | --- | ---: |
+| 41923 | −483, −384, −300, −196, −71 | +.237662 |
+| 42006 | +367, +306, +265, +160, +54 | +.147927 |
+
+Removing those two known stays leaves −.013921 on the other five
+entries. This is an outcome-selected diagnostic. At 42007 the
+previous sample was now 86 m from the new center: another entry
+in the same ascent. At 42008 that distance was 57 m.
+
+On the original four pairs, first entries gave +.006501 with equal
+pair weights, +.001081 to +.012525 omitting one pair. Prior approach
+accounted for 15/28, 8/11, 13/14 and 4/8 respectively. Setting those
+aside leaves 21 forecasts and +.004860, falling to −.000418 without
+241a/b. Only one forecast remains on 255b/c. On 244a/245a all 11
+entries had zero flags, so a gain there can come entirely from
+lowering the forecast. **No pair except 241a/b meets all four
+minima on first entries.** The original result stays inconclusive.
+A failure of the strict approach check cannot establish a fresh
+movement or time its onset.
+
+### Reproduce the entry counts
+
+```sh
+python3 -I experiments/layer_entries.py "$D/S160W/Supplementary_data.Rdata" --details --approach
+```
+
+`flow` gives pair, minutes withheld, shift in ms, training size,
+five exclusions and kept. `runs` gives run count, equal-run gain
+and first entries lost and added against zero shift at that mask.
+`part` gives subset, count, marks, stays, losses, gain and the range
+after omitting one row. `row` locates B and A, flag, outcome, run,
+reason, entry, previous and current offsets against each center
+(old then new), and losses. `path` gives B, row, prior movement
+indicator and five offsets. `approach` summarizes counts and gains.
+`equal` gives omitted group (0 for none), retained groups and gain.
+An independent caller-first join, run reconstruction and separate
+optimizer matched all 1,736 lines to within 1e−8. The original
+4,379-line replay is byte-identical.
