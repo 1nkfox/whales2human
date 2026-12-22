@@ -75,3 +75,15 @@ median rank with odd-row same-day rank against the same even-row target.
 Same unit, type, count and IDs. Predictor or target ties half. For
 hierarchy check no date gap under 2 days and report single-day deletion.
 These are post-score checks, not a forecast of reversal.
+
+## After primary context contrasts
+
+Only six switches, and dropping overlaps left two return cases. Test a
+stricter baseline. In each primary definition before capping, require at
+least two earlier F of that type and effective count within the same REC
+ending strictly before the first F starts. Take their ordinary median pace
+(all such prior rows). For FXFF and FFF retain the 5% first-to-middle
+condition and require the middle also differs from that baseline by >=1.05.
+Score proximity of final to baseline vs middle. For XFYF compare absolute
+log deviation of last F from baseline. Cap three per condition as before.
+This tests local history and cannot determine whether the partner left.
