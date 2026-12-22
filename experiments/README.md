@@ -25141,6 +25141,34 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Third-gap thresholds
+
+[T-947 plan](threshold-transfer-plan.md) · [Report](../theories/current/threshold-transfer.md)
+
+Set R to [S19A retag.csv](../SOURCES.md#s19a-retagged-deployment).
+Under external D place the 27 [May S04 spreadsheets](../SOURCES.md#s04-may-recordings)
+with names given in [inputs.sha256](inputs.sha256). Both scripts
+verify the source hashes. Use Python 3.14, NumPy 2.5.5 and xlrd.
+
+```sh
+python3 -IB experiments/threshold_transfer.py "$R" "$D"
+python3 -IB experiments/threshold_transfer_check.py "$R" "$D"
+```
+
+An optional third argument points to a copy of inputs.sha256.
+Panel labels give the gate, disjoint flag and outcome. Coverage rows
+show the May flag, recordings, distinct rows and overlaps. Day rows
+show retained cases, additions, events, positive flags, changeable
+flags, six date losses and standardized flag slope. Losses in order
+are history, history plus flag, smooth, both, prevalence and donor.
+Miss rows give the worst increase over smooth, recording, three
+source lines, addition, outcome, flag, changeability and losses.
+Added rows give cases, events and losses. Earlier summaries give
+dates and totals. Gains show wins, mean, central 95% limits and
+omission range. Expect 13 crossings in 130 earlier returns under
+the opening gate, .065733 to .058742. The separate reconstruction
+checks 992 cases counting reused panels.
+
 ## Order of shared gaps
 
 [T-873 method and results](../theories/current/shared-order.md) · Run `python3 -I experiments/shared_order.py "$D/DominicaCodas.csv" "$D/hvj6k"` and `python3 -I experiments/shared_check.py "$D/DominicaCodas.csv" "$D/hvj6k"`. D contains S01 and S782M. Expect 43.52 points of attenuation, 16.28 and 14.79 on restricted targets.
