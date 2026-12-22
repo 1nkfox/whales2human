@@ -34557,6 +34557,32 @@ python3 -I experiments/w04_recount_scout.py --vachon "$D/S28V/rsos211737_si_002.
 
 The frozen lines print unchanged. Then come `SENSITIVITY (post-freeze, not the frozen rule; after @egbred, #1011)`, the kept rows (`--s07-keep`, default `44.1k mono,120k`) at **43/69** found (`120k: 19/20`, `44.1k mono: 24/49`), and the other rows at 101/1131 (`44.1k stereo: 0/2`, `48k: 9/92`, `96k: 1/2`, `no S07 clip: 91/1035`). Without `--s07-classes`, the output is byte-identical to the previous version (checked with `cmp`).
 
+## Moving whole call sequences
+
+[T-1268 result](../theories/failed/pause-phase.md) · [Plan](pause-phase-plan.md).
+Use the same [S19A download and D](#who-calls-next-after-a-pause-t-1268)
+as the parent. Python 3.11+ with the standard library. The full run
+took about ten minutes on four CPU cores.
+
+```sh
+python3 -IB experiments/test_pause_phase.py
+python3 -IB experiments/pause_phase.py "$D" --details
+```
+
+Expect four tests to pass. Each of 999 tables per comparison gets fresh
+training limits and two fits per scored date. For the main comparison
+expect `hits 884 insufficient 0 tail 0.885` and `primary prediction failed`.
+One tag per date gives 879 hits and freeing the last start gives 682.
+
+`--details` adds each scored start's date, tag, S19A line, observed
+change, pause in seconds and predicted probabilities without and with
+that pause. Each `draw` row gives the variant, zero-based index, short
+switch count, mean gain and gains by date. `None` means unscored.
+`fixed` and `single` use the same placements. `free` keeps only the
+first start fixed. The seed is 20261222 plus the index. Visit date,
+tag and REC in sorted order, runs by time and movable labels in string
+order. Reject an illegal set of shifts together within that run.
+
 ## How many short pauses are forced?
 
 [T-1268 follow-up](../theories/current/pause-floor.md) · [Plan](pause-floor-plan.md).
