@@ -1387,3 +1387,17 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#900](https://github.com/DenisSergeevitch/whales2human/pull/900). No discovery changed. [Following a change in feeding clicks](theories/failed/within-pursuit.md) lost to the wearer's own trend on all three deployments. The modeled timing check left no eligible 2017 case. These reused records do not establish a listener response.*
 
+*Reviewed 2026-12-21 in [#913](https://github.com/DenisSergeevitch/whales2human/pull/913). No discovery changed. [Four endings tests](theories/failed/pair-tests.md) condition on seven marks and provide no evidence of a listener response.*
+
+*Reviewed 2026-12-21 in [#915](https://github.com/DenisSergeevitch/whales2human/pull/915). No discovery changed. [Majority above the first gap](theories/failed/trio-majority.md) conditions on eight marked clicks and has no assigned recipient.*
+
+*Reviewed 2026-12-21 in [#923](https://github.com/DenisSergeevitch/whales2human/pull/923). No discovery changed. [Four timing patterns](theories/failed/trio-shape.md) fail broad transfer on calls already known to reach eight clicks. There is no assigned recipient.*
+
+*Reviewed 2026-12-21 in [#928](https://github.com/DenisSergeevitch/whales2human/pull/928). No discovery changed. [Two clocks](theories/failed/clock-choice.md) share a fifth-mark forecast and the cue loses to a simpler control in Dominica. No identified listener.*
+
+*Reviewed 2026-12-21 in [#938](https://github.com/DenisSergeevitch/whales2human/pull/938). No discovery changed. [Choosing two marks](theories/failed/choice-pairs.md) fails to transfer consistently across archives. No inference about recipients.
+
+*Reviewed 2026-12-21 in [#942](https://github.com/DenisSergeevitch/whales2human/pull/942). No discovery changed. [Another record gap](theories/failed/escape-window.md) fails three of four external transfers after controlling for order. This is a within-call comparison.*
+
+*Reviewed 2026-12-21 in [#952](https://github.com/DenisSergeevitch/whales2human/pull/952). No discovery changed. [Three gap assignments](theories/current/order-cost.md) shows that uniqueness is insensitive to order and the model loses to unrelated endings on Caribbean dates. This within-call test identifies no listener.*
+

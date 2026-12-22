@@ -23953,3 +23953,214 @@ B, shifted A and shifts within B trend. Expect 41, 8 and 16 scored,
 65 total, with 21, 4 and 7 improvements and no modeled reach on 24
 scored 2017 rows. The optional run also checks 8 and 15 depth forecasts.
 
+## Four endings tests
+
+[T-913 plan](pair-tests-plan.md) · [Report](../theories/failed/pair-tests.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas). F and H
+must be two new private TSV paths outside Git. Tested with Python
+3.14 and NumPy 2.5.5. Both scripts check source SHA-256.
+
+```sh
+python3 -IB experiments/pair_tests.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/pair_tests_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/pair_tests.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/pair_tests_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+Expect 961, 6,485, 464 and 132 series in the main run. Each score
+row after the support flag gives initial base and cue, stronger
+base and cue, constant, all endings, matched endings and the event
+count for interlace. Each gain row gives mean rival minus stronger
+cue loss, 95% bootstrap limits, date omission extrema and number
+of positive dates. Add `--dates` with a new output path for all
+date losses. The checker verifies each chosen donor line, target
+and prediction. The stronger cue loses to matched endings on
+three questions in Dominica and the fourth in the Mediterranean
+when both are tested from Pacific training.
+
+## Majority above the first gap
+
+[T-915 plan](trio-majority-plan.md) · [Report](../theories/failed/trio-majority.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas). F and H
+must be two new private TSV paths outside Git. Tested with Python
+3.14 and NumPy 2.5.5. Both scripts check source SHA-256.
+
+```sh
+python3 -IB experiments/trio_majority.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/trio_majority_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/trio_majority.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/trio_majority_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+Expect 559, 4,108, 253 and 84 eligible series respectively. On
+each line after the support flag read the initial base and cue
+Brier scores, stronger base and cue, count, donors, stronger base
+and cue against substituted outcomes, then events and opportunities.
+Each gain line gives mean, 95% date bootstrap limits, date omission
+extrema and number of positive dates. Use `--dates` with a new file
+for individual dates. The checker compares every selected donor
+line, outcome and probability. For both runs, count or donors
+beat the stronger cue in every transfer.
+
+## Four timing patterns across regions
+
+[T-923 plan](trio-shape-plan.md) · [Report](../theories/failed/trio-shape.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas).
+F and H must be two new private TSV paths outside Git.
+Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/trio_shape.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/trio_shape_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/trio_shape.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/trio_shape_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+The first run keeps 559, 4,108, 253 and 84 calls. The second keeps
+554, 4,075, 253 and 84. Each panel row after the support flag gives
+the standardized cue slope and six losses, in order, quadratic base,
+added cue, training constant, rotated cue, linear base and linear with
+cue. Gain lines give mean, 95% resampling limits, omission extrema
+and dates won. Misses give line, date, target and the losses with
+cue and constant. Use `--dates` on the first script with a fresh
+private path for date scores.
+
+The TSV files hold 21,364 and 21,212 prediction rows. The check
+uses column offsets, exact fractions, a QR fit in original units
+and explicit within-day reassignment. It compares row identifiers,
+target and first four forecasts, and prints slopes, all six
+date-weighted losses and three omission minima. For example, the
+first Pacific-trained Mediterranean compression test gives .084978
+with cue against .080606 without.
+
+## Two clocks at mark four
+
+[T-928 plan](clock-choice-plan.md) · [Report](../theories/failed/clock-choice.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas).
+F and H must be two new private TSV paths outside Git.
+Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/clock_choice.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/clock_choice_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/clock_choice.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/clock_choice_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+Expect 12,664 and 12,601 comparison rows. The six scores are
+initial and with cue, boundary and with cue, shifted and empirical.
+Gain rows compare each stronger control with boundary plus cue,
+giving mean, central 95% date limits, omission range and dates won.
+Miss codes 2, 4 and 5 identify boundary, shift and empirical.
+Use --dates for each test date. The independent checker uses
+integer timing, exact fraction counts and QR in original units.
+It checks every outcome and all six predictions within 1e−10.
+
+## Choosing two future marks
+
+[T-938 plan](choice-pairs-plan.md) · [Report](../theories/failed/choice-pairs.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas).
+F and H must be two new private TSV paths outside Git.
+Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/choice_pairs.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/choice_pairs_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/choice_pairs.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/choice_pairs_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+Expect 50,287 main and 50,056 floor rows across four successive blocks
+(repeat, ramp, equal, low). Each private row stores train and test ID,
+source line including header, binary outcome and seven predictions.
+Panel lines give cases, dates, strict wins, ties, support, slope and
+equal-date losses for simple history, simple with cue, stronger
+history, stronger with cue, rotated cue, date templates and prevalence.
+Gain lines compare the final cue model with each stronger control,
+reporting mean improvement, central 95% date limits, omission range
+and dates won. Miss codes 2, 4, 5 and 6 denote stronger history,
+rotation, templates and prevalence. Add --dates to print each date.
+The checker prints the number of rows and maximum absolute discrepancy
+per transfer. Use unoptimized Python so all assertions execute.
+
+## Another record gap
+
+[T-942 plan](escape-window-plan.md) · [Report](../theories/failed/escape-window.md)
+
+Use [S01 DominicaCodas](../SOURCES.md#s01-dominica-dialogues) for D,
+[S02 Pacific v2](../SOURCES.md#s02-pacific-codas) for P, the
+[S782M Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+for M and [S03 Galápagos](../SOURCES.md#s03-galapagos-codas) for G.
+Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/escape_window.py "$D" "$P" "$M" "$G"
+python3 -IB experiments/escape_window_check.py "$D" "$P" "$M" "$G"
+```
+
+Mean rows give mode, outcome, train and test, cases, dates, sum of
+targets, number of active binary cues if applicable, support, stronger
+model slope and losses. Losses are original history and with cue,
+stronger history and with cue, training constant, rotation and, for
+record forecasts, rank. Add --dates for daily losses. Gain rows compare
+each control with stronger history plus cue, giving mean, central 95%
+limits, omission extremes and winning dates. Miss rows show date, CSV
+line counting the header, target and forecasts in the same order.
+Expect tail record .111177 to .107329 from Pacific to Mediterranean
+and .179913 to .180967 from Pacific to Galápagos. The second command
+uses independent selection, integer boundaries and raw-unit QR to check
+153,941 case comparisons across 36 transfers.
+
+## Three gap assignments
+
+[T-952 plan](order-cost-plan.md) · [Caribbean plan](order-cost-extra-plan.md)
+· [Report](../theories/current/order-cost.md)
+
+Use [S01 DominicaCodas](../SOURCES.md#s01-dominica-dialogues) for D,
+[S02 Pacific v2](../SOURCES.md#s02-pacific-codas) for P,
+[S782M Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+for M, [S03 Galápagos](../SOURCES.md#s03-galapagos-codas) for G
+and [S28V rsos211737_si_002.xlsx](../SOURCES.md#s28v-caribbean-repertoires)
+for V. Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/order_cost.py "$D" "$P" "$M" "$G" --workbook "$V"
+python3 -IB experiments/order_cost_check.py "$D" "$P" "$M" "$G" --workbook "$V"
+```
+
+Omit --workbook and its path to reproduce just the first plan.
+Event and change counts follow middle, single, direct, right. Mean
+rows give task, train, test, cases, dates, events, support, standardized
+cue slope and Brier scores. Scores follow initial history, with cue,
+shifted cue, stronger history, with cue, prevalence, shifted cue, one
+template per date and, on S28V, all training endings. Add --dates
+for daily losses. Gains give control minus augmented loss, resampling
+limits, omission extremes and number of winning dates. Misses give
+date, line counting the header, target, augmented and control forecasts.
+
+Expect single open, the other three retired and the Caribbean extension
+retired. In the Pacific fit, Caribbean loss .218960 exceeds .212774
+using all training endings. The second command checks 24 original
+transfers and four additional ones, including the 2019–20 subset,
+using separate readers, exact comparisons and QR.
+
