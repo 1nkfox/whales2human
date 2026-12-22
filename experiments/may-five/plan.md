@@ -132,3 +132,13 @@ issues. Permit either class within 10 ms of zero margin in the linear
 expression above. Also report the zero-error reconstruction and check
 the audio counts with a separate scalar implementation. Count pairs
 and brackets before linking any outcomes. No rescue by shifting a mark.
+
+## 2026-12-23 · After the backward recount
+
+On the separate 140a design check the shortest C exceeds the longest
+issued O by 2630 µs (clip 3 rows 16 and 8). Test sharpness of the
+fixed-row bound by moving both endpoints of row 16 inward and both
+of row 8 outward by 657.5 µs each on the rounded clock. Recheck order,
+classes and zero-slack issuance. This constructed timing example cannot
+enter scoring. Print how many original peaks pass for each of those
+two rows and 140b clip 25 row 49, which accounts for all 20 inversions.
