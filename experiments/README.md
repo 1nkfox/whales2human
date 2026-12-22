@@ -19539,3 +19539,46 @@ from A forward and rebuilds labels and losses from saved log odds,
 sharing the file parser and fits. Expect 1955, .070316261 and
 .070162579. Do not publish the CSV.
 
+## Paired pulse recovery
+
+[T02 report](../theories/failed/pulse-recovery.md) · [Frozen plan](pulse-recovery/plan.md)
+· [Correction and later checks](pulse-recovery/checks.md)
+
+Download the original [S04](../SOURCES.md#s04-may-recordings) files
+from the researchers' two folders. Under `$D/S04` put the 27 May
+[launch workbooks and corresponding mono FLACs](#other-recordings),
+plus `sw140b_Coda_19.xls`, `sw140b_Coda_21.xls` and
+`sw140b_Coda_26.xls` to check assignments. The
+[57 checksums](pulse-recovery/files.sha256) give exact filenames.
+Use the original bytes, first worksheets only. No manual matching.
+Both programs check these inputs independently.
+
+From the repository root in a Python 3.12 environment (tested with
+3.12.14 and libsndfile 1.2.2), set `D` to the parent of `S04`.
+
+```sh
+python -m pip install numpy==2.3.5 soundfile==0.14.0 xlrd==2.0.2
+python -IB experiments/pulse-recovery/test.py
+python -IB experiments/pulse-recovery/score.py "$D" --details
+python -IB experiments/pulse-recovery/audit.py "$D"
+```
+
+The synthetic tests check collisions, saturation, time boundaries,
+terminal bins and tied outcomes. Expect 11 clips. In the score output
+`full` has 28,927 vs 21,675 recoveries of 33,568 pairs on May 20 and
+11,407 vs 9,670 of 13,728 on May 23. The first gain in each date's
+`primary` line is +.03792615 and −.01046468 nats per return. Omit
+`--details` to skip the per-row examples, false flags and misses.
+The row numbers include the header. A wait is identified by its B
+anchor and the step in units of 200 ms. `probe` gives B row, marked
+before and after counts, corresponding recoveries, trials per side
+and calibrated before count.
+
+The separate audit reconstructs whole windows and enumerates tied
+subsets using integer weights. Expect the same counts and gains in
+`sw140` and `sw143`. In that output `NY` counts paired placements
+with a B click within 25 ms only on the later side and `NN` means
+neither side. `inner`, `unclipped` and `two` give the narrower search,
+the paired clipping exclusion and at least two detections in a planted
+three-click sequence.
+
