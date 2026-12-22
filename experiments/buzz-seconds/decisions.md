@@ -20,3 +20,16 @@
    on common B rows alone, and bound the weight result independently
    on a fine grid. These are descriptive checks of the same forecasts.
    No changed cutoff, fit or new prediction.
+4. The first draft checker failed its locator comparison. It counted
+   physical rows from one instead of using the archive's R row names
+   (which start at 31) and mishandled the clock units. Rebuilt the check
+   with an interval join in milliseconds, preserving the R index and
+   normalizing integer widths for the CSV comparison. An augmented
+   least-squares fit then matched all 1,819 evaluation rows across
+   three settings within 1e−9. No changes to the scored rule.
+5. [Diagnostics](diagnose.py) found 278 of 299 wins on zero outcomes.
+   For A minutes with buzz time the contribution was +.08656 on
+   July 1 and −.04653 on July 5. On the original 314 July 1 targets
+   the +15 s saving was −.03033. The grid check also ruled out 1%
+   on both dates. Stop with the failed rule. Further tuning on these
+   same two pairs would not provide an independent test.
