@@ -108,7 +108,62 @@ Tested with Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3. The self-test takes abo
 <details><summary>Example printout (public later dates with sw103a, a replay)</summary>
 
 ```text
-EXAMPLE
+W02 holder run · SCORE (run once) · rule experiments/w02_later.py at the #876 merge (26405685)
+runner sha256 7d551ce199bf9d658d7a46b1f194d264fb4fa579083c98d9f351cc16127c4181 · Python 3.10.4, NumPy 2.2.6, SciPy 1.15.3
+inputs: 10 tags on 7 dates; years 2015, 2016
+  tags.csv  927246ee1a8c615e361a4b6efe47b36a4859fc5caa120bba5fa449b1669f887b
+  codas.csv 0370e0b35347a5458f68723dd3de4b77b19472870be88dc669d982f484aa6ecf
+  depth file 1: 018dd4ef4cae772d8cef81dfeff71c3804d064bd709ccd4dbd535a56148c534a
+  depth file 2: 199a778e472ff4b3695ca0cda401b6450dc68cf408abe5559f37abeb77156aca
+  depth file 3: 5c12836e4dc173c456f7d7a368006a7092c0fa5e9dfff364d99bb83ddac319fa
+  depth file 4: 88a9355f9b34e4466162ac896c6b22578c405c0fb3403b5809cbfc75ed631f85
+  depth file 5: 9ee1fe3c0eaca5157921c1f6ec5e985fab00fe76c872a7c412fa7557f26d5731
+  depth file 6: ac81c2966948f91cb79dc99e93b80c544bb20ab0150f2fc96f54bbbb672b1ec8
+  depth file 7: b783f80255b10cc456cfe2032ba3f898dabc8cf5bccf6a709fe7dec8a01f76fd
+  depth file 8: bfa2f2e660979a8a2e196fed3ac4739a4e3d07aa89798208a829998b0c94c21e
+  depth file 9: d398848a493d3a4944b6085da78bb03617cccb928f4e8c3fcc9b6d9ecbdbcef0
+  depth file 10: d551ab4fa90fe8fec3fee99dbb1ab4c0d9babe0c7f828e450d9c15dd112584e6
+  inputs digest e9f02b5d0c5bdd0eb9ae4101c359296694c5ab6dd1bffa187b05974c391adedf
+SPENT DATES: 10 tag(s) are on already-scored dates. This is a replay, NOT a held test.
+codas: 308 wearer rows, 636 other or unattributed rows; 56 rows excluded by the duplicate and click-conflict screens
+selection: eligible call excluded (duplicate or conflict) 2
+clock offsets: 3 same-date tag pairs; 2 aligned by shared codas, 0 by holder offsets only; holder offsets disagree with the coda estimate (> 2 s, coda estimate used) on 0; pairs with trips and no offset 1
+  WARNING: 4 trips are on tags of one date with no common clock, so shared descents there cannot be found. The plan asks for clock_offset_s on every such tag.
+missing depth: 0 of 18 trips have a missing sample in their 1,205 s window; 0 have no descent speed (scored not descending)
+
+per date: trips · fast away/fast · slower away/slower · sound correct · movement correct
+  D1 (2015): 7 · 5/5 · 0/2 · 7 · 6
+  D2 (2015): 1 · 1/1 · 0/0 · 1 · 1
+  D3 (2015): 4 · 2/2 · 1/2 · 3 · 4
+  D4 (2016): 4 · 0/0 · 2/4 · 2 · 4
+  D5 (2016): 0 trips
+  D6 (2016): 1 · 1/1 · 0/0 · 1 · 0
+  D7 (2016): 1 · 0/0 · 1/1 · 0 · 1
+
+FROZEN RULE, all trips: 18 trips on 6 dates; fast 9/9 away, slower 4/9 away; difference +0.556; sound 14/18; movement 16/18; Fisher one-sided p 0.01471; WEAKENED
+VERDICT: WEAKENED
+plan request (20 trips with shared descents counted once, on 3 or more dates): 16 trips on 6 dates, NOT met (below the planned size)
+  (spent dates: a replay, not a held test)
+undetermined (missing depth in the window, no surfacing seen; excluded): 0
+
+reported beside the verdict, not deciding it:
+  shared descents counted once: 16 trips on 6 dates; fast 7/7 away, slower 4/9 away; difference +0.556; sound 12/16; movement 14/16; Fisher one-sided p 0.02885; WEAKENED
+  (2 linked trip pairs; 1 other trip pairs on aligned tags with overlapping 20-min windows; 4 trips on tags without a common clock)
+  sound 14/18, Clopper-Pearson 95% 52.4% to 93.6%; always 'away' 13/18
+  largest date 7/18 trips
+  without D1 (2015): FAILED
+  without D2 (2015): WEAKENED
+  without D3 (2015): WEAKENED
+  without D4 (2016): HELD
+  without D6 (2016): WEAKENED
+  without D7 (2016): HELD
+  window ends 30 min or more before the attachment end: 18 trips on 6 dates; fast 9/9 away, slower 4/9 away; difference +0.556; sound 14/18; movement 16/18; Fisher one-sided p 0.01471; WEAKENED
+  within-tag exchange: expected correct 11.17; assignments reaching 14: 1/12
+  movement (descending >= 0.9 m/s): correct 16/18; disagreements 6, sound right 2, movement right 4
+  not descending: fast 2/2 away, slower 0/5 away
+  descending: fast 7/7 away, slower 4/4 away
+
+trip-table commitment sha256 5e59fd90396f79fc8f403c41d4912314103c576f05f82b6ea7befce6e236f027
 ```
 
 </details>
