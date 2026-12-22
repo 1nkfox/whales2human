@@ -12,6 +12,7 @@ are printed; per-click tables go to --out (keep outside the repository).
     python -I experiments/two_tag_labels.py --s04 "$D/S04" --stage inventory
     python -I experiments/two_tag_labels.py --s04 "$D/S04" --stage clock
     python -I experiments/two_tag_labels.py --s04 "$D/S04" --stage score [--views "$O/views.csv"]
+    python -I experiments/two_tag_labels.py --s04 "$D/S04" --stage levels   # post hoc, after review
     python -I experiments/two_tag_labels.py --self-test
 """
 import argparse
@@ -960,6 +961,74 @@ def recheck(folder, top=16):
               f"K1 shifts {', '.join(f'{sh:+.2f} s {k}' for sh, k in zip(DECOY_SHIFTS, dec))}")
 
 
+# ---------------------------------------------------------------- levels (post hoc, after review)
+
+def credited_codas(res, folder, tag):
+    """Codas credited to this tag's wearer (Focal = 1) on this tag: median detected level per coda (dBFS),
+    clipped flag and first-mark time (s, own clip). Marks matched to a detected click within 3 ms, as in
+    label_pair."""
+    f, c = (res["fa"], res["ca"]) if tag == "a" else (res["fb"], res["cb"])
+    out = []
+    for row in read_rows(Path(folder) / (f.stem + ".xls")):
+        if row["focal"] != 1:
+            continue
+        js = []
+        for t in row["toa"]:
+            j = int(np.argmin(np.abs(c["onset"] - t)))
+            if abs(c["onset"][j] - t) <= 0.003:
+                js.append(j)
+        if js:
+            out.append((float(np.median(c["level"][js])), bool(c["clip"][js].any()), row["toa"][0]))
+    return out
+
+
+def levels(results, folder):
+    """Post hoc (maintainer review of #749, 2026-12-22). The score stage's level reference is the median of the
+    top quartile of matched-train levels on each tag (label_pair), not the plan's 75th percentile of all clicks,
+    and neither is the level of the wearer. Prints three references per tag, the train levels relative to the
+    codas credited to that tag's wearer, and S2 rescored under each reference. Does not change the score stage."""
+    print("\n## Levels (post hoc, after review): what 0 dB meant and S2 under three references")
+    print("  run     = median of the top quartile of matched-train levels (what the score stage used)")
+    print("  planned = 75th percentile of all detected clicks in the clip (the plan's wording)")
+    print("  credited = median level of the codas credited to this tag's wearer (Focal = 1) on this tag")
+    alltr = {"run": [], "planned": [], "credited": []}
+    for res in results:
+        if "clock" not in res:
+            continue
+        pr = f"{res['fa'].stem}/{res['fb'].stem}"
+        _, trs = label_pair(res, folder)
+        acc = res["acc"]
+        refs = {}
+        print(f"\n### {pr}")
+        for tag in ("a", "b"):
+            c = res["ca"] if tag == "a" else res["cb"]
+            cc = credited_codas(res, folder, tag)
+            lv = np.array([x[0] for x in cc])
+            ts = [x[2] if tag == "a" else x[2] - res["tau0"] for x in cc]
+            refs[tag] = dict(run=res["ref_l" + tag], planned=float(np.percentile(c["level"], 75)),
+                             credited=float(np.median(lv)))
+            print(f"  tag {tag}: reference run {refs[tag]['run']:+.2f} dBFS, planned {refs[tag]['planned']:+.2f} dBFS, "
+                  f"credited {refs[tag]['credited']:+.2f} dBFS")
+            print(f"    credited codas {len(cc)}: level range {lv.min():+.2f}..{lv.max():+.2f} dBFS, "
+                  f"with a clipped click {sum(x[1] for x in cc)}; first to last credited mark "
+                  f"{min(ts):.1f}..{max(ts):.1f} s on the a clock")
+        print("  trains (t on the a clock; levels in dBFS and relative to the credited codas on the same tag):")
+        for t in sorted(trs, key=lambda t: t["t"]):
+            T = res["trains"][t["n"]]
+            span = (acc[T[0]][2], acc[T[-1]][2])
+            print(f"    train {t['n']:2d} t {span[0]:6.1f}..{span[1]:6.1f} s n {t['size']:3d} u {1000 * t['u']:+6.2f} ms "
+                  f"side {t['side'] or '-'} | a {t['la']:+6.1f} ({t['la'] - refs['a']['credited']:+6.1f}) "
+                  f"b {t['lb']:+6.1f} ({t['lb'] - refs['b']['credited']:+6.1f}) | run f1a {t['f1a']:+6.1f} "
+                  f"f1b {t['f1b']:+6.1f} | clip {t['clip']}")
+        for name in alltr:
+            for t in trs:
+                alltr[name].append(dict(t, f1a=t["la"] - refs["a"][name], f1b=t["lb"] - refs["b"][name]))
+    s2_trains(alltr["run"], "(reference as run; same as the frozen score)")
+    s2_trains(alltr["planned"], "(post hoc: reference as worded in the plan, all clicks)")
+    s2_trains(alltr["credited"], "(post hoc: reference = codas credited to the tag's wearer)", listing=True)
+    s2_trains([t for t in alltr["credited"] if not t["clip"]], "(post hoc: credited reference, no clipped clicks)")
+
+
 # ---------------------------------------------------------------- self-test
 
 def self_test(seed=3, verbose=False):
@@ -1027,7 +1096,7 @@ def self_test(seed=3, verbose=False):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--s04")
-    ap.add_argument("--stage", choices=("inventory", "clock", "score", "recheck"), default="clock")
+    ap.add_argument("--stage", choices=("inventory", "clock", "score", "recheck", "levels"), default="clock")
     ap.add_argument("--views", help="views.csv written by caller_audio.py --out (#748); "
                     "needed only for S2 on annotated views and S3")
     ap.add_argument("--out", help="folder for per-click tables (outside the repository)")
@@ -1064,6 +1133,8 @@ def main():
                 b = r["clock"]["boot"][:, 0]
                 print(f"  {r['fa'].stem}/{r['fb'].stem}: {1e6 * r['clock']['slope']:+.1f} ppm "
                       f"(boot sd {1e6 * np.std(b):.1f})")
+    if a.stage == "levels":
+        levels(results, a.s04)
     if a.stage == "score":
         found_ab = [(x, y, t) for x, y, t in found if x.name.startswith("sw140a") and y.name.startswith("sw140b")]
         views, trs = score(results, a.s04, a.views)
