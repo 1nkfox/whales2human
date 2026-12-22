@@ -448,5 +448,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · Turn and call](section-support.md) | The prediction lost on four of five later dates. Even spacing the decisions left a loss of .0327 nats per case. | Check for both starts and non-starts under both cues within recording sections. |
 | [T-851 · Third-click minimum](tick-lock.md) | Click three varied more than click two in the Mediterranean and Pacific archives. | Preserve separate neighbor comparisons and the exact interval re-pairing control. |
 | [T-856 · Older Hellenic references](hellenic-substitute.md) | Same unit gained 1.57 points vs required three. | Record independent groups in the same survey period. |
+| [T-858 · Larger recordings give more variety](yield-diversity.md) | A two-coda draw gave +2.41 points in Dominica and −10.95 in the Mediterranean. | Measure recorder duration and participants independently. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
