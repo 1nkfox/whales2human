@@ -1,6 +1,6 @@
 # T-1773 · The heart of a sperm whale at rest and gliding, seen in its tag
 
-**Every sleeping whale we could look at carries a beat of 11 to 16 a minute, and it behaves like a heart.** It is there in all 28 rests of seven tags that were kept apart, by a method built on an eighth tag. Each beat pushes the body by about a thousandth of g, in a shape that repeats. Two whales that sleep side by side at the same moment beat at different rates. The beat is not in the water pressure, not in the compass of the tag, and it does not run on at that rate when the whale is awake. A paper of 2026 calls the heart rate of diving sperm whales unknown. We found no earlier measurement. **The same tags show no beat once they have come off the whale** (2 of 89 windows). It is there again in 22 of 27 silent glides up from 130 to 520 m, about 11 a minute at depth and 14 to 15 near the surface. **This is indirect.** It is a push on the skin and no electrocardiogram, on eight whales, by one method on one kind of tag.
+**Every sleeping whale we could look at carries a beat of 11 to 16 a minute, and it behaves like a heart.** It is there in all 28 rests of seven tags that were kept apart, by a method built on an eighth tag. Each beat pushes the body by about a thousandth of g, in a shape that repeats. Two whales that sleep side by side at the same moment beat at different rates. The beat is not in the water pressure, not in the compass of the tag, and it does not run on at that rate when the whale is awake. A paper of 2026 calls the heart rate of diving sperm whales unknown. We found no earlier measurement. Once a tag has come off the whale the beat is not found (0 of 89 windows, in a band chosen afterwards, because [the planned one was blind](#the-same-tags-without-a-whale)). In silent glides up from 130 to 520 m a rhythm of 11 a minute at depth and 14 to 15 near the surface is found, which is weaker evidence. **This is indirect.** It is a push on the skin and no electrocardiogram, on eight whales, by one method on one kind of tag.
 
 ![Push on the body in 40 s of a rest, and the rate of every rest by tag](../../experiments/sleeping-heart/results/heart.png)
 
@@ -36,7 +36,7 @@ The plan asked for 1, 3 and 4 and one of 2 and 5 to speak of a heartbeat. That i
 | 090a, 31 March 2015 | PINCHY | 5 | 13.9 to 14.9 |
 | 100a, 10 April 2015 | LAIUS | 6 | 14.5 to 16.3 |
 
-**These eight tags are five whales.** Four of them are new against the first tag. The rate of one whale changes from day to day: FORK has 11, 12 and 13.
+**These eight tags are five whales.** Four of them are new against the first tag. FORK wore 085a and 090b as well, so 9 of the 28 held-out rests are from the whale on which the method was built. The first plan named only 090b. The rate of one whale changes from day to day: FORK has 11, 12 and 13.
 
 ## Trying to break it
 
@@ -44,7 +44,7 @@ The plan asked for 1, 3 and 4 and one of 2 and 5 to speak of a heartbeat. That i
 - **The electronics of the tag.** A pulse of the tag would go on when the whale wakes. Looked at afterwards in windows of 4 minutes: asleep a beat is found in 60 to 100% of windows, and 67 to 100% of these lie within 10% of the usual rate. Awake something periodic is found in about half of the windows, strokes for the most part, and only 7 to 33% of these lie there. The compass of the same tag shows nothing while the whale sleeps.
 - **Slow movements of the tail.** The push has the same shape over three axes, within a tenth of a second, for a quarter of an hour. Across tags the beat does not follow the stroke rate of the same whale while it swims (rank correlation −.24 asleep and −.31 in glides). But strokes in dives can take 4.5 to 6.3 s, the same range as the beat. A faint, regular fanning of the tail is **the main rival left**. *(An earlier version also counted it as evidence that mean shapes are alike between rests of one tag. An independent check showed that a nearly blank tag gives such likeness too, .87. That argument is withdrawn.)*
 - **A stricter chance level.** Copies with random phases keep the spectra of the axes and the ringing of the filter. All 28 held-out rests stand above 99% of 200 such copies, and the same 22 of 27 glides.
-- **The method.** A second program without a filter or autocorrelation agrees within one beat in 24 of 28 rests, as the plan asked. But by its own test it finds a beat in only 19. It misses all five of 090b and all but one of 100b, where the push is weakest. So on two tags we depend on the first method.
+- **The method.** A second program without a filter or autocorrelation agrees within one beat in 24 of 28 rests, as the plan asked. But by its own test it finds a beat in only 19, and one of these is at a wrong rate (4.6 against 13.9 on 100b). So it confirms 18. It misses all of 090b and 100b, where the push is weakest. So on two tags we depend on the first method.
 
 ## An independent check from the raw data
 
@@ -63,21 +63,23 @@ It is the same kind of AI as ours and not a human referee.
 
 ## The same tags without a whale
 
-At the end of most records the tag has come off and floats up for 13 to 43 minutes, upright and nearly still. That is the same electronics in the same sea with no whale. A second plan asked for a beat in at most 15% of such windows of 4 minutes.
+At the end of most records the tag has come off and floats up for 13 to 43 minutes, upright and nearly still. That is the same electronics in the same sea with no whale. A second plan asked for a beat in at most 15% of such windows of 4 minutes, and found 2 of 89.
 
-| | With a beat |
-| --- | ---: |
-| Asleep, rests of the first plan | 28 of 28 |
-| **Off the whale, 13 tags** | **2 of 89 windows** |
-| Off the whale, second program | 2 of 68 windows |
+**That planned test was nearly blind, and we first read too much into it.** Between 1 and 2 Hz a floating tag shakes twice as much as a sleeping whale. When the movement of a sleeping whale is added to these records, the planned band finds its beat in only 2 of 89 windows. So it could not have seen a heart. This came up while the result was written out as a paper. In a narrower band, chosen afterwards, the control works:
 
-On the three tags that recorded a sleep and a rise without the whale, none of 25 windows keeps the rate of the sleep. **So the beat belongs to the whale.** Both exceptions are on one tag, 106b. The plan says 12 tags, the program found 13.
+| Band | Asleep, windows of 4 minutes, usual rate found | Off the whale, any beat | Sleep added to the record off the whale |
+| --- | ---: | ---: | ---: |
+| 1 to 4.6 Hz, planned | 72% | 4% | **2%, blind** |
+| **1.5 to 4.6 Hz, afterwards** | 65% | **0 of 89** | **47%** |
+| 2 to 4.6 Hz, afterwards | 61% | 1 of 89 | 40% |
+
+About half of the hearts would have been seen and none was. That speaks against the electronics of the tag, with a band that was not planned. The independent check above came to the same with bands of its own. The comparison in the first version of this page, 28 of 28 against 2 of 89, set whole rests beside short windows and is withdrawn.
 
 ## Gliding up from the deep
 
 Whales sometimes rise for minutes without a stroke and without a click. We found 27 such glides on seven tags, at 1.2 to 1.6 m/s.
 
-- **The beat is there in 22 of 27** (the plan asked for half). It is not only a thing of sleep.
+- **A rhythm is there in 22 of 27** (the plan asked for half). That is weak evidence by itself: some rhythm is also found in 49 to 74% of all waking windows below 200 m, where whales stroke and click. Glides were chosen to be without either.
 - **Is it the same push?** On FORK's three tags the push in glides is more like that of the same tag asleep (r .48) than like those of other tags (.35), but p = .066 misses the limit of .05. Not shown.
 
 Looked at afterwards, in pieces of a minute: **the heart is slower at depth.**
@@ -90,7 +92,7 @@ Looked at afterwards, in pieces of a minute: **the heart is slower at depth.**
 | 100 to 200 m | 13.7 | 5 |
 | above 100 m | 15.4 | 3 |
 
-In all 14 glides that are long enough, the upper third is faster than the lower, 13.8 against 10.9 on average. The rate falls by 7% for each 100 m deeper, in 6 of 7 tags (p = .047 by sign flips over tags). Many divers speed up their heart before they reach the surface. That a sperm whale does so was to be expected and is one more sign that this is a heart. It is an exploration on the same glides.
+These 14 glides come from three whales, nine of them from FORK. In all that are long enough, the upper third is faster than the lower, 13.8 against 10.9 on average. The rate falls by 7% for each 100 m deeper, in 6 of 7 tags (p = .047 by sign flips over tags). Many divers speed up their heart before they reach the surface. That a sperm whale does so was to be expected and is one more sign that this is a heart. It is an exploration on the same glides.
 
 Seven tags are four whales here: FORK, TBB, SALLY and SAM. With the sleepers that makes eight.
 
@@ -106,7 +108,7 @@ The sixth is SOURSOP, a ninth whale, with 15.1. A caution: this tag, 106b, is al
 
 ## What it means
 
-- A female or young sperm whale asleep at 10 to 20 m, holding its breath, beats at 11 to 16 a minute, and one that glides up from below 400 m at about 11. The lowest minute was 9. The guess of 6 for dives is not reached here. Our whales are smaller than males, and the bottom of the dive itself cannot be read, because the whale strokes and clicks there.
+- A female or young sperm whale asleep at 7 to 19 m, holding its breath, beats at 11 to 16 a minute, and one that glides up from below 400 m at about 11. The lowest minute was 9. The guess of 6 for dives is not reached here. Our whales are smaller than males, and the bottom of the dive itself cannot be read, because the whale strokes and clicks there.
 - **It can be measured from tags that exist.** Old records of resting whales may hold more hearts. Faster sampling than 10 a second should show them better.
 - For this project: the movement of a resting whale is not silence. Small regular pushes of 1 mg are its own body. Tests that look for a reaction in the accelerometer must reckon with them.
 
@@ -120,6 +122,7 @@ The sixth is SOURSOP, a ninth whale, with 15.1. A caution: this tag, 106b, is al
 ## Limits
 
 - Indirect, eight whales, one place, one kind of tag, 10 samples a second. What the heart does faster than 4.6 times a second is lost.
+- The clock of 100a and 100b comes from written times and is not verified. Of the nine common rests in test 4b only the five of 31 March have a good clock.
 - The rests were chosen by posture. Whether the whales sleep is not measured.
 - The rule of the peak and the test of shape were changed on the first tag, before the others were opened. The plan says so.
 - In glides a stroke or a swing of the body could make a rhythm too. Glides were chosen by a small sway, not by eye.

@@ -34,3 +34,5 @@ Expect 2 beats in 89 windows off the whale (2 of 68 in the second program) and 2
 [results/beat_times.csv](results/beat_times.csv) lists the pushes of the clearest two minutes of a rest on five tags, in seconds since tag on, for anyone who has the original sound. They come from the envelope of `score.py` (peaks at least 60% of the period apart). Single times can be off by some tenths of a second.
 
 [Fourth plan](plan-4.md): `new.py` on a folder with 14_106b, 15_085a and 15_090a, output in `results/short.txt`. A beat in 6 of 6 short rests.
+
+`python3 -I experiments/sleeping-heart/blind.py "$D/S06"` shows that the planned band could not have seen a beat in a floating tag (sleep added to it is found in 2 of 89 windows) and that 1.5 to 4.6 Hz can (47%, with none found off the whale).
