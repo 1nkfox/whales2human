@@ -44,3 +44,17 @@ a two-sided 5% test at 80% power needs about 194 independent trials for
 60% vs 50% by normal approximation. Clustered windows are less informative.
 Treat thin samples as inconclusive. Verify primary cases independently
 from decimal inputs. Replay with run.py DIR > OUT and check.py DIR OUT.
+
+## After first scores
+
+The same-type comparator gave 71/73 rank agreements but its error gain
+fell from 70% to 9% after shifting the pairing by one row. Pool both
+alignments ordered by onset, first three per REC per stratum, plus a
+greedy disjoint pass. Restrict further to identical named type and count
+across all four calls. Compare current difference to extrapolating earlier
+within-role median normalized pace (at least two completed marks per role
+before opening), to retaining the order in time instead of role identity,
+and to the same forecast after delaying one role one pair in a three-pair
+run (preserves serial pace, breaks contemporaneous alignment). Report
+offset-specific ranks and the number of mutable cases. Keep this diagnostic
+exploratory. No further threshold selection.
