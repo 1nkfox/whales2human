@@ -1,6 +1,6 @@
 # T-268 · When one whale changes coda type, does the next whale change too?
 
-**Retire this cue.** Corrected after review: equal-date gain **−0.00114** on seven development dates (positive on 1/7), p = 0.6054 for a shuffled cue and 0.6993 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00049 (5/6).
+**Retire this cue.** Corrected after review: equal-date gain **−0.00114** on seven development dates (positive on 1/7), p = 0.6054 for a shuffled cue and 0.6993 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00049 (5/6), or +0.00058 (4/5) without 1 April 2015, the day after the last development date.
 
 **This is a second analysis of the same recordings, not a new or independent result.** [T-135](type-switch.md) ([PR #135](https://github.com/DenisSergeevitch/whales2human/pull/135)) had already retired this question on the same seven development dates.
 
@@ -68,7 +68,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00082, 95th percentile +0.00323. p = 0.6054.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.00071, 95th percentile +0.00137. p = 0.6993.
 - **Pooled coefficient** +0.0660 (expected positive).
-- **Later dates** (reuse check): +0.00049, positive on 5/6.
+- **Later dates** (reuse check): +0.00049, positive on 5/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00058, 4/5. With dates at most three days apart joined, three encounters remain: +0.00085, 3/3. The verdict comes from the development dates and stays.
 
 **Reading.** Knowing that the caller changed click count did not improve the forecast of a change by the recipient. This is a statement about the forecast, not about cause. The cue and outcome are the exact complements of #266 (`steady-caller`), which was closed for that reason. It repeats the negative answer of [T-135](type-switch.md) on the same recordings and adds no independent evidence.
 

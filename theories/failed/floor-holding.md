@@ -1,6 +1,6 @@
 # T-255 · Does a whale that keeps calling silence the others?
 
-**Retire this lead. It disappears once the baseline knows when the recording's marks began.** Corrected after review: equal-date gain **+0.00124** on seven development dates (positive on 4/7), p = 0.0010 for a shuffled cue and 0.0060 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00950 (4/6).
+**Retire this lead. It disappears once the baseline knows when the recording's marks began.** Corrected after review: equal-date gain **+0.00124** on seven development dates (positive on 4/7), p = 0.0010 for a shuffled cue and 0.0060 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00950 (4/6), or +0.01061 (3/5) without 1 April 2015, the day after the last development date.
 
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #255](https://github.com/DenisSergeevitch/whales2human/pull/255) · [Frozen plan](../../experiments/floor-holding-plan.md) · [Replay](../../experiments/README.md#t-255) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
@@ -55,7 +55,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00024, 95th percentile +0.00031. p = 0.0010.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.00023, 95th percentile +0.00043. p = 0.0060.
 - **Pooled coefficient** +0.1104 (expected positive).
-- **Later dates** (reuse check): +0.00950, positive on 4/6.
+- **Later dates** (reuse check): +0.00950, positive on 4/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.01061, 3/5. With dates at most three days apart joined, three encounters remain: +0.00417, 2/3. The verdict comes from the development dates and stays.
 
 **Reading.** The frozen lead does not survive. When no other role has been marked yet, the frozen baseline assumes 60 s of quiet even if the marks began seconds ago, and the caller's own 30 s count then also measures how long the recording has been marked. Once the baseline knows when the marks began, the gain turns negative (−0.00049 on 2/7 dates, shuffle p = 0.72). [@lemonleks](https://github.com/lemonleks) found this in an [audit posted on this PR](https://github.com/DenisSergeevitch/whales2human/pull/255), made for [#343](https://github.com/DenisSergeevitch/whales2human/pull/343), and this independent rerun agrees.
 
@@ -92,7 +92,7 @@ Same dates and same decision rule, with the corrections above. These outcomes ha
 
 ### Frozen score, 2026-12-20
 
-[Transfer plan](../../experiments/floor-holding-transfer-plan.md), frozen and pushed before scoring. Fitted on the seven development dates and scored once on 12 April 2016 ([S19A](../../SOURCES.md#s19a-retagged-deployment) `sw103a`) and on 20 and 23 May 2018 ([S04](../../SOURCES.md#s04-may-recordings) `sw140b`, `sw143a`, focal against pooled others). Counts: `{'May files set aside (disputed or alternate view)': 6, 'May files without focal labels': 8, 'calls': 445, 'eligible': 281, 'no annotation coverage': 65, 'other voice already calling': 99}`.
+[Transfer plan](../../experiments/floor-holding-transfer-plan.md), frozen and pushed before scoring. Fitted on the seven development dates and scored once on 12 April 2016 ([S19A](../../SOURCES.md#s19a-retagged-deployment) `sw103a`) and on 20 and 23 May 2018 ([S04](../../SOURCES.md#s04-may-recordings) `sw140b`, `sw143a`, focal against pooled others). Counts: `{'May files set aside (disputed or alternate view)': 6, 'May files without focal labels': 8, 'calls': 445, 'eligible': 281, 'no annotation coverage': 65, 'other voice already calling': 99}`. *Added 2026-12-22:* 20 and 23 May are three days apart. By the rule we use now they are one encounter, so this is a test on two encounters, not three.
 
 | Tag | Date | Cases | Outcome | Baseline error | With cue | Gain |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

@@ -1,6 +1,6 @@
 # T-253 · Does the reply copy the caller's final slowdown?
 
-**Retire this lead. The formal verdict stays inconclusive.** Corrected after review: equal-date gain **+0.00091** on seven development dates (positive on 5/7), p = 0.8262 for a shuffled cue and 0.9481 for a rotated one, against the series threshold 0.0024. Six later dates: −0.00730 (3/6).
+**Retire this lead. The formal verdict stays inconclusive.** Corrected after review: equal-date gain **+0.00091** on seven development dates (positive on 5/7), p = 0.8262 for a shuffled cue and 0.9481 for a rotated one, against the series threshold 0.0024. Six later dates: −0.00730 (3/6), or −0.00960 (2/5) without 1 April 2015, the day after the last development date.
 
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #253](https://github.com/DenisSergeevitch/whales2human/pull/253) · [Frozen plan](../../experiments/ending-following-plan.md) · [Replay](../../experiments/README.md#t-253) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
@@ -51,7 +51,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median +0.00306, 95th percentile +0.00783. p = 0.8262.
 - **Rotated cue** (1,000 rotations within recording and caller): median +0.00308, 95th percentile +0.00532. p = 0.9481.
 - **Pooled coefficient** +0.1582 (expected positive).
-- **Later dates** (reuse check): −0.00730, positive on 3/6.
+- **Later dates** (reuse check): −0.00730, positive on 3/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: −0.00960, 2/5. With dates at most three days apart joined, three encounters remain: −0.00645, 1/3. The verdict comes from the development dates and stays.
 
 **Reading.** The gain is smaller than the median gain from a shuffled cue (+0.00306) or a rotated one (+0.00308). Whatever the model picks up belongs to the date or recording, not to the paired coda. Later dates lost.
 

@@ -1790,6 +1790,16 @@ python3 -I experiments/change_following_check.py "$D/S01/sperm-whale-dialogues.c
 
 Expect a corrected equal-date gain of **−0.00001** (5/7 dates), p = 0.2268 (shuffle) and 0.3746 (rotation), verdict `FAIL`, and −0.00006 on the later dates. The [report](../theories/failed/change-following.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
+## NEWPR S01 later dates
+
+One line for each of [T-240](../theories/failed/final-slowdown.md) and the 20 kept tests from [T-250](../theories/failed/change-following.md) to [T-274](../theories/failed/long-coda-long-pause.md), without 1 April 2015. Same [S01 file](#start-with-one-file) and NumPy, about ten seconds. It imports the 21 scorers, so leave out `-I`.
+
+```sh
+python3 -s experiments/s01_later_dates.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect the published value of each page in the first column, then five dates, then three encounters. For T-250: −0.00006 (2/6), −0.00005 (2/5), −0.00007 (1/3).
+
 ## Noise and immediate repeats
 
 [T02 / #1084](../theories/current/noise-repeats.md) compares C with the

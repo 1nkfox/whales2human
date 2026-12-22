@@ -1,6 +1,6 @@
 # T-260 · When a whale answers quickly, does the other answer back quickly?
 
-**Retire this cue.** Corrected after review: equal-date gain **+0.00054** on seven development dates (positive on 4/7), p = 0.2258 for a shuffled cue and 0.1299 for a rotated one, against the series threshold 0.0024. Six later dates: −0.00003 (3/6).
+**Retire this cue.** Corrected after review: equal-date gain **+0.00054** on seven development dates (positive on 4/7), p = 0.2258 for a shuffled cue and 0.1299 for a rotated one, against the series threshold 0.0024. Six later dates: −0.00003 (3/6), or +0.00200 (3/5) without 1 April 2015, the day after the last development date.
 
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #260](https://github.com/DenisSergeevitch/whales2human/pull/260) · [Frozen plan](../../experiments/quick-answer-quick-return-plan.md) · [Replay](../../experiments/README.md#t-260) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
@@ -55,7 +55,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00030, 95th percentile +0.00243. p = 0.2258.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.00053, 95th percentile +0.00151. p = 0.1299.
 - **Pooled coefficient** −0.4116 (expected positive).
-- **Later dates** (reuse check): −0.00003, positive on 3/6.
+- **Later dates** (reuse check): −0.00003, positive on 3/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00200, 3/5. With dates at most three days apart joined, three encounters remain: +0.00391, 2/3. The sign depends on this choice. The verdict comes from the development dates and stays.
 
 **Reading.** The prespecified direction fails, because the fitted association is negative. The reversed association that the frozen score hinted at also fades: the gain drops from +0.00222 to +0.00054, with p = 0.23 (shuffle) and 0.13 (rotation). There is no lead left in either direction.
 
@@ -92,7 +92,7 @@ Same dates and same decision rule, with the corrections above. These outcomes ha
 
 ### Frozen score, 2026-12-20
 
-[Transfer plan](../../experiments/quick-answer-quick-return-transfer-plan.md), frozen and pushed before scoring. Fitted on the seven development dates and scored once on 12 April 2016 ([S19A](../../SOURCES.md#s19a-retagged-deployment) `sw103a`) and on 20 and 23 May 2018 ([S04](../../SOURCES.md#s04-may-recordings) `sw140b`, `sw143a`, focal against pooled others). Counts: `{'May files set aside (disputed or alternate view)': 6, 'May files without focal labels': 8, 'calls': 445, 'cue undefined': 181, 'eligible': 137, 'no annotation coverage': 28, 'other voice already calling': 99}`.
+[Transfer plan](../../experiments/quick-answer-quick-return-transfer-plan.md), frozen and pushed before scoring. Fitted on the seven development dates and scored once on 12 April 2016 ([S19A](../../SOURCES.md#s19a-retagged-deployment) `sw103a`) and on 20 and 23 May 2018 ([S04](../../SOURCES.md#s04-may-recordings) `sw140b`, `sw143a`, focal against pooled others). Counts: `{'May files set aside (disputed or alternate view)': 6, 'May files without focal labels': 8, 'calls': 445, 'cue undefined': 181, 'eligible': 137, 'no annotation coverage': 28, 'other voice already calling': 99}`. *Added 2026-12-22:* 20 and 23 May are three days apart. By the rule we use now they are one encounter, so this is a test on two encounters, not three.
 
 | Tag | Date | Cases | Outcome | Baseline error | With cue | Gain |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |

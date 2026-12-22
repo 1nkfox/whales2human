@@ -1,6 +1,6 @@
 # T-254 · Does a faster coda invite a quicker reply?
 
-**Retire this cue.** Corrected after review: equal-date gain **−0.00074** on seven development dates (positive on 5/7), p = 0.9091 for a shuffled cue and 0.5524 for a rotated one, against the series threshold 0.0024. Six later dates: −0.00078 (3/6).
+**Retire this cue.** Corrected after review: equal-date gain **−0.00074** on seven development dates (positive on 5/7), p = 0.9091 for a shuffled cue and 0.5524 for a rotated one, against the series threshold 0.0024. Six later dates: −0.00078 (3/6), or −0.00123 (2/5) without 1 April 2015, the day after the last development date.
 
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #254](https://github.com/DenisSergeevitch/whales2human/pull/254) · [Frozen plan](../../experiments/fast-invites-plan.md) · [Replay](../../experiments/README.md#t-254) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
@@ -55,7 +55,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00019, 95th percentile +0.00059. p = 0.9091.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.00070, 95th percentile −0.00024. p = 0.5524.
 - **Pooled coefficient** +0.2295 (expected positive).
-- **Later dates** (reuse check): −0.00078, positive on 3/6.
+- **Later dates** (reuse check): −0.00078, positive on 3/6. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: −0.00123, 2/5. With dates at most three days apart joined, three encounters remain: −0.00230, 0/3. The verdict comes from the development dates and stays.
 
 **Reading.** Knowing the tempo of the cue coda did not improve the forecast of an annotated start within 2 s. The pooled coefficient is positive, but it did not transfer between dates.
 

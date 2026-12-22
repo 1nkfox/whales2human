@@ -1,6 +1,6 @@
 # T-240 · Does a slower last click invite another whale to start?
 
-**Retire this cue.** This is a retrospective comparison at annotated coda endings. Adding the caller's final slowdown to a forecast of whether *another* voice has an annotated start within 2 s made the forecast slightly **worse**: Brier error rose by 0.00118 on average, and fell on only 2 of 7 development dates. Shuffling the slowdown between codas of the same date and length did better than the real values in 198 of 200 tries. A frozen rule on six later dates also lost (2 of 6 dates improved).
+**Retire this cue.** This is a retrospective comparison at annotated coda endings. Adding the caller's final slowdown to a forecast of whether *another* voice has an annotated start within 2 s made the forecast slightly **worse**: Brier error rose by 0.00118 on average, and fell on only 2 of 7 development dates. Shuffling the slowdown between codas of the same date and length did better than the real values in 198 of 200 tries. A frozen rule on six later dates also lost (2 of 6 dates improved, 1 of 5 without 1 April 2015, the day after the last development date).
 
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #240](https://github.com/DenisSergeevitch/whales2human/pull/240) · [Frozen plan](../../experiments/final-slowdown-plan.md) · [Replay](../../experiments/README.md#final-slowdown)
 
@@ -37,7 +37,7 @@ Of 2,491 calls on the development tags, **1,646** qualified. 692 were excluded b
 - **No single date drives it.** Dropping each date in turn leaves the average gain between −0.00146 and −0.00070.
 - **Shuffled cue.** Permuting `s` within date and click count 200 times gave a median gain of −0.00015 and a 95th percentile of +0.00010. The real cue fell below 198 of them. Its pattern on six dates does not carry to the seventh.
 - **Pooled fit.** Fitted on all seven dates at once, the coefficient is positive (+0.43 per unit of `s`, an odds ratio of about 1.26 per standard deviation). That in-sample tendency is what failed to forecast a held-out date.
-- **Later dates, frozen rule.** 406 cases, gain −0.00113, positive on 2 of 6 dates. These dates were already scored by [F04](dive-state.md) and other studies, so this is a reuse check, not a new test.
+- **Later dates, frozen rule.** 406 cases, gain −0.00113, positive on 2 of 6 dates. *Corrected 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: −0.00141, 1/5. With dates at most three days apart joined, three encounters remain: −0.00079, 1/3. The verdict comes from the development dates and stays. These dates were already scored by [F04](dive-state.md) and other studies, so this is a reuse check, not a new test.
 - **Other horizons (prespecified).** Within 1 s: gain −0.00044, 4/7 dates, verdict fail. Within 4 s: −0.00020, 3/7 dates, and the pooled coefficient turns negative.
 
 ## Individual cases
