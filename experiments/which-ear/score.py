@@ -24,6 +24,7 @@ class Tag:
         at = at[:len(at) // 10 * 10]
         pitch, roll, head = (m[k].ravel()[at] for k in ("pitch", "roll", "head"))
         self.name, self.day, self.calls = name, day, calls
+        self.raw = roll, pitch
         side = np.sin(roll) * np.cos(pitch)
         good = np.isfinite(side + head).reshape(-1, 10).all(1)
         side = np.where(np.isfinite(side), side, 0).reshape(-1, 10).mean(1)
@@ -31,6 +32,7 @@ class Tag:
         h = np.where(np.isfinite(head), head, 0)[::10]
         step = np.degrees(np.angle(np.exp(1j * np.diff(h, append=h[-1]))))
         self.up = np.sin(np.where(np.isfinite(pitch), pitch, 0)[::10])
+        self.step = step
         self.sums = {"Roll": np.r_[0, np.cumsum(side)], "Turn": np.r_[0, np.cumsum(step)]}
         n = len(side)
         t = np.arange(2 * W, n - W - 3)
@@ -44,10 +46,32 @@ class Tag:
         self.near = near[:n] > 0
         self.n, self.fit = n, {}
         for k in self.sums:
-            i = np.flatnonzero(self.near & self.fine[k])
-            i = i[::3]
-            x = self.before(k, i)
-            self.fit[k] = np.linalg.lstsq(x, self.after(k, i + 1), rcond=None)[0] if len(i) > 50 else None
+            self.refit(k)
+
+    def refit(self, k):
+        i = np.flatnonzero(self.near & self.fine[k])[::3]
+        self.fit[k] = np.linalg.lstsq(self.before(k, i), self.after(k, i + 1), rcond=None)[0] if len(i) > 50 else None
+
+    def planted(self, k, who, offset, degrees):
+        """Score after a lean or turn is written into the record for the 10 s after every moved call."""
+        old = self.sums[k], self.fit[k]
+        c = self.calls[who]
+        moved = np.zeros(self.n, bool)  # overlapping windows count once
+        for a, b in c[:, :2] + offset:
+            a, b = int(np.floor(a)), int(np.ceil(b))
+            b = min(b, a + 3)
+            if 0 <= a and b + W <= self.n:
+                moved[b:b + W] = True
+        if k == "Roll":
+            roll, pitch = self.raw
+            side = np.sin(roll + np.radians(degrees) * np.repeat(moved, 10)) * np.cos(pitch)
+            self.sums[k] = np.r_[0, np.cumsum(np.where(np.isfinite(side), side, 0).reshape(-1, 10).mean(1))]
+        else:
+            self.sums[k] = np.r_[0, np.cumsum(self.step + moved * degrees / W)]
+        self.refit(k)
+        out = self.score(k, who, offset)
+        self.sums[k], self.fit[k] = old
+        return out
 
     def window(self, k, a, b):
         v = self.sums[k][b] - self.sums[k][a]
@@ -59,7 +83,7 @@ class Tag:
     def before(self, k, first):
         return np.c_[np.ones(len(first)), self.window(k, first - W, first), self.window(k, first - 2 * W, first - W), self.up[first]]
 
-    def score(self, k, who, offset, extra=0.):
+    def score(self, k, who, offset):
         """Mean of what is left at the calls after one shift; NaN with fewer than 10 calls."""
         c = self.calls[who]
         if not len(c) or self.fit[k] is None:
@@ -70,7 +94,7 @@ class Tag:
         ok = self.fine[k][first]
         if ok.sum() < 10:
             return np.nan
-        return (self.after(k, last[ok]) - self.before(k, first[ok]) @ self.fit[k]).mean() + extra
+        return (self.after(k, last[ok]) - self.before(k, first[ok]) @ self.fit[k]).mean()
 
 
 def read(table, folder):
@@ -111,14 +135,28 @@ def two_sided(real, fake):
 
 
 def planted(tags):
+    """Movements are written into the record before any window is computed, and the regression is fitted again."""
     rng = np.random.default_rng(1)
-    for k, unit in (("Roll", np.pi / 180), ("Turn", 1.)):
+    for k in ("Roll", "Turn"):
         rows = table(tags, k, "others", rng)
-        days = [r[1] for r in rows]
-        null = mean_by_day(days, draws(rows, rng))
-        for size in (0, 2, 5, 10):
-            fake = mean_by_day(days, draws(rows, rng, 200)) + size * unit
-            print(f"{k}: {size:2} degrees found in {np.mean([two_sided(f, null) < .0167 for f in fake]):.3f} of sets")
+        use = {r[0]: r for r in rows}
+        named = [t for t in tags if t.name in use]
+        days = [t.day for t in named]
+        null = mean_by_day(days, draws([use[t.name] for t in named], rng))
+        unit = 180 / np.pi if k == "Roll" else 1
+        for size in (0, 2, 5, 10, 15):
+            hits, back = [], []
+            for _ in range(150):
+                v = []
+                for t in named:
+                    x = np.nan
+                    while not np.isfinite(x):
+                        x = t.planted(k, "others", rng.uniform(60, 600) * rng.choice([-1, 1]), size)
+                    v.append(x)
+                f = mean_by_day(days, np.array(v)[:, None])[0]
+                hits.append(two_sided(f, null) < .0167)
+                back.append(unit * (f - null.mean()))
+            print(f"{k}: {size:2} degrees come back as {np.mean(back):+.1f}, found in {np.mean(hits):.2f} of sets", flush=True)
 
 
 def real(tags):
