@@ -8440,6 +8440,10 @@ Follow the [plan](opening-voice/plan.md) and [replay](../theories/failed/length-
 Expect 7/94 joint hits against 8/94 using opening twice. On separate
 tag data, mean absolute error rose from 1.2122 to 1.2162 seconds.
 
+## Three-role timing
+
+[Plan](three-cadence/plan.md) and [replay](../theories/failed/three-cadence.md#replay). Expect 66 bin pairs and 124 matched forecasts. [Queue extension](three-cadence/queue-plan.md) uses the same replay and checks 108/182 against 58.2% under adjacent gap shuffling and 21/45 vs 65/97 on consecutive forecasts.
+
 ## Duration and shape
 
 The [T02 follow-up](../theories/failed/duration-shape.md#replay) to #1275
