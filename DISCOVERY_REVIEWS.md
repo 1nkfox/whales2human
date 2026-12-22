@@ -1654,6 +1654,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1013](https://github.com/DenisSergeevitch/whales2human/pull/1013). No discovery changed. The [coverage audit](experiments/age-spectrum.md) found most preceding callers could not be checked. Even perfect attribution would leave at most four disjoint pairs and one date per class.*
 
+*Reviewed 2026-12-22 in [#1017](https://github.com/DenisSergeevitch/whales2human/pull/1017). No discovery changed. [T-1017](theories/current/spectral-imitation.md) is inconclusive under the two-date rule. One exchange cannot resolve imitation across dates or change the paired-start finding.*
+
 *Reviewed 2026-12-21 by @ZabelinK in [#879](https://github.com/DenisSergeevitch/whales2human/pull/879). No discovery changed. The [gap check](experiments/burst-timing.md) limits what a timing forecast can distinguish on seven later dates. May 20 failed the planned agreement margin.*
 
 *Reviewed 2026-12-21 by @ZabelinK in [#909](https://github.com/DenisSergeevitch/whales2human/pull/909). No discovery changed. The [timing check](experiments/lead-window-bounds.md) constrains the interpretation of a retrospective split on reused annotations.*
