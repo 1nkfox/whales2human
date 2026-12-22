@@ -729,3 +729,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#609](https://github.com/DenisSergeevitch/whales2human/pull/609). No discovery changed. [T-609](theories/failed/pulse-passport.md) tied median spacing at 5/6 at S19A resolution. The rejection ceiling varied between zero and one hit under [half-step perturbations](experiments/pulse-grid-plan.md). Attribution remains open.*
 
+*Reviewed 2026-12-21 in [#611](https://github.com/DenisSergeevitch/whales2human/pull/611). No discovery changed. The [regional ending estimate](theories/failed/dialect-clock.md) helped predict the caller's remaining time, but using it for the other whale's next start raised error on 10 of 12 scored EC1 dates. The one EC2 return cannot establish a clan difference.*
+

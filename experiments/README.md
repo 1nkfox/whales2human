@@ -14388,3 +14388,62 @@ retained hit are 894 and 106 for the three terms, 875 and 125 for the
 median. No other count occurs. Resolution and full sensor checks
 replayed on Python 3.14.6 with SciPy 1.18.1.
 
+## T-611 Regional endings and returns
+
+[Result and exclusions](../theories/failed/dialect-clock.md) ·
+[plan and decisions](dialect-clock-plan.md) ·
+[scorer](dialect_clock.py) · [independent check](dialect_clock_check.py)
+
+From the repository root, use Python 3.12 and curl. The optional
+[downloader](dialect_clock_inputs.py) retrieves just the 18 public files
+(about 640 MB) and checks SHA-256 before saving. Choose an external
+directory. Rerunning with the same directory reuses verified files.
+
+```sh
+D="$(mktemp -d)"
+python3.12 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.2.6 scipy==1.15.3
+"$P" -I experiments/dialect_clock.py "$D" --synthetic
+"$P" -I experiments/dialect_clock_inputs.py "$D"
+"$P" -I experiments/dialect_clock.py "$D" --details --replay > "$D/returns.txt"
+"$P" -I experiments/dialect_clock_check.py "$D" "$D/returns.txt" --replay
+```
+
+The first test uses no downloads beyond the packages. Expect planted
+error 200 → 0 ms and constant waits 0 → 200 ms. The listing is UTF-8
+(in Windows PowerShell use `| Set-Content -Encoding utf8 "$D/returns.txt"`).
+Omit `--replay` from **both** commands for development alone. The later
+dates have already been used. No hand selection.
+
+For manual retrieval, follow the linked sources and match [these hashes](inputs.sha256)
+and [additional pins](recipient/inputs.sha256). Both analysis scripts
+check their inputs. Preserve the original bytes under `$D`.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) revision `7228c8e`, both
+  `S01/DominicaCodas.csv` and `S01/sperm-whale-dialogues.csv`.
+- [S02](../SOURCES.md#s02-pacific-codas) OSF v2, `S02/pacific_coda_data.csv`.
+- [S19A](../SOURCES.md#s19a-retagged-deployment) revision `aab40e2`,
+  `dswp-2014-2016-retagged-maor-2025.csv` saved as `retag.csv`.
+- [S06](../SOURCES.md#s06-depth-and-posture) Mendeley v2, in `S06/`.
+  Use `swYY_TAGprh10.mat` for 14 (106a, 114b, 119b), 15 (061b, 078a,
+  085a, 090b, 091b, 097a, 100b) and 16 (103a, 115b). Also retrieve
+  `sw16_133bprh13.mat` and `sw16_134aprh13.mat`. If the archive changes
+  its ZIP layout or refuses a partial request, get these files from
+  [the archive page](https://data.mendeley.com/datasets/msvscjgtfp/2).
+
+Expect 4,109 EC1, 814 EC2 and 20,698 Pacific reference calls.
+The `equal` lines give date-averaged errors in ms. For B, history → EC1
+gives 1,341.36 → 1,351.23 on 147 development returns and 1,322.05 →
+1,337.30 on 38 later returns. The separate EC2 date contributes one.
+Each `exclude` gives the S19A anchor line and first rejection. Each
+`case` gives the three line numbers (header = 1), observed wait, four
+predicted waits, error saved, observed and three estimated A remainders
+(all ms), then flags for immediate next onset and a matching focal view.
+Expect `Verified 186 returns` and differences under 0.000001 ms. The
+checker also prints prior cycles for paired examples, pulse comparisons,
+catalogue and length checks and ranges after dropping one date at a time.
+With three catalogue matches the EC1 savings are +2.33 and −15.96 ms.
+On triples with agreement between S01 dialogue and S19A annotations,
+expect 141 and 38 returns with savings of −9.68 and −15.25 ms.
+
