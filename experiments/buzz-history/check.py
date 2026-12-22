@@ -1,10 +1,11 @@
-"""T-1230. Rejoin nominal minutes and marginalize whole stretches.
+"""T-1230. Rejoin minutes and marginalize whole stretches.
 
 Share the T-368 reader and T-547 regression solver only.
 """
 
 import argparse
-from itertools import permutations
+from dataclasses import replace
+from itertools import permutations, product
 from pathlib import Path
 import runpy
 
@@ -45,7 +46,7 @@ def join(tags, members):
     return rows, stretches
 
 
-def check(train, test, stretches, fit, details):
+def marginalize(train, test, stretches, fit):
     x, y = np.array([(v[1], v[2]) for v in test.values()]).T
     h, c = (fit(train, test, n, 2) for n in (8, 17))
     update = np.log(1.5) * (x - 1/(1 + np.exp(-fit(train, test, 17, 1))))
@@ -61,18 +62,64 @@ def check(train, test, stretches, fit, details):
         loss -= np.log(marginal[-1])
         ratio = marginal / np.vstack([np.ones(4), marginal[:-1]])
         pred[run] = np.where(y[run, None], ratio, 1-ratio)
+    return loss/len(y), pred
+
+
+def check(train, test, stretches, fit, details):
+    loss, pred = marginalize(train, test, stretches, fit)
+    x, y = np.array([(v[1], v[2]) for v in test.values()]).T
     if details:
         for ((b, rb, a), (_, cue, target, ra)), probs in zip(test.items(), pred):
             print(a, ra, b, rb, int(cue), int(target), *probs)
     print('minutes, stretches, A and B starts', len(y), len(stretches),
           int(x.sum()), int(y.sum()), 'misses', ((pred >= .5) != y[:, None]).sum(axis=0))
-    return loss/len(y)
+    return loss
+
+
+def clock_grid(train, tags, names, fit):
+    """Post hoc. Shift the second device itself, in tenths of seconds."""
+    second = names[1]
+    boundary = {'241b': 50, '259b': 60}.get(second)
+    offsets = [-150, 0, 150]
+    if boundary:
+        offsets.extend([boundary-1, boundary, boundary+1])
+    views = {}
+    for k in offsets:
+        tag = tags[second]
+        moved = {**tags, second: replace(tag, t=tag.t+k)}
+        test, runs = join(moved, names)
+        _, pred = marginalize(train, test, runs, fit)
+        views[k] = {}
+        for (key, (_, x, y, ar)), probs in zip(test.items(), pred):
+            logp = np.log(probs if y else 1-probs)
+            views[k][key] = (logp[1::2] - logp[::2], ar, x, y, probs[1])
+    common = sorted(views[0].keys() & views[-150].keys() & views[150].keys())
+    means = {}
+    for k, view in views.items():
+        means[k] = np.mean([view[key][0] for key in common], axis=0)
+        n = sum(view[key][1] != views[0][key][1] for key in common)
+        print(second, k/10, 'rows / A changed / H-D / C-F', len(common), n, *means[k])
+        if boundary and k in (0, boundary, boundary+1):
+            b, rb, a = ('241a', 28350, '241b') if second == '241b' else ('259b', 43964, '259a')
+            print('example B row / A row / X Y D', b, rb, a, *view[b, rb, a][1:])
+    return means
+
+
+def compare_clocks(grids):
+    combos = np.array([np.mean([g[k] for g, k in zip(grids, keys)], axis=0)
+                       for keys in product([-150, 0, 150], repeat=4)])
+    print('81 min/max/positive', combos.min(axis=0), combos.max(axis=0), (combos > 0).sum(axis=0))
+    print('common nominal', np.mean([g[0] for g in grids], axis=0))
+    for i, j in product([49, 50, 51], [59, 60, 61]):
+        print('241b,259b', i/10, j/10,
+              np.mean([grids[0][i], grids[1][0], grids[2][0], grids[3][j]], axis=0))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('--details', action='store_true')
+    parser.add_argument('--clocks', action='store_true', help='post hoc clock boundary check')
     args = parser.parse_args()
     ref = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'buzz-within/score.py'))
     tags = ref['source']['read'](args.folder, False)
@@ -81,12 +128,18 @@ def main():
         train.update(join(tags, names)[0])
     print('training rows, targets', len(train), len({k[:2] for k in train}))
     losses = []
+    grids = []
     for group, names in ref['LATE'].items():
         scores = check(train, *join(tags, names), ref['fit'], args.details)
         print(group, 'adaptive H D C C+cue', *scores)
         losses.append(scores)
+        if args.clocks:
+            grids.append(clock_grid(train, tags, names, ref['fit']))
     means = np.mean(losses, axis=0)
     print('equal pairs', *means, 'saving', means[0]-means[1])
+    if args.clocks:
+        print('omit 259, C-F', np.mean([v[2]-v[3] for v in losses[:3]]))
+        compare_clocks(grids)
 
 
 if __name__ == '__main__':
