@@ -818,6 +818,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#672](https://github.com/DenisSergeevitch/whales2human/pull/672) | [T-672](theories/current/midpoint.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. [Sharma et al. S01](#s01-dominica-dialogues) for exact REC, onset and role checks. No source data redistributed. |
 | 2026-12-21 | @weals-theater · [#691](https://github.com/DenisSergeevitch/whales2human/pull/691) | [T-691](theories/current/pivot-stress.md) | Reuse [Hersh et al. S02 v2](#s02-pacific-codas) dates and click intervals. Perturb one interior click, then rebuild W01 eligibility, issuance and peer comparisons. No data redistributed. |
 | 2026-12-21 | @weals-theater · [#704](https://github.com/DenisSergeevitch/whales2human/pull/704) | [T-704](theories/current/sensor-loss.md) | Reuse [Zaffina et al. S704C](#s704c-ceti-coverage) for the unit coverage audit. No source files included. |
+| 2026-12-22 | @crimeacs · [#1111](https://github.com/DenisSergeevitch/whales2human/pull/1111) | [T-1111](theories/failed/coda-context.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) `Tag`, `REC`, `TsTo`, `Duration`, `nClicks`, `guy_coda_type`, `Whale` and `Focal` on one tag per date to forecast the next coda from own and partner history. Read the bioRxiv main text of [WhaleLM S945W](#s945w-whalelm) for its claims. No rows redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4829,6 +4830,9 @@ and [bioRxiv preprint](https://doi.org/10.1101/2024.10.31.621071)
 [T-945](theories/failed/wearer-transfer.md) compares the reported
 sample size with S81A to investigate overlap. No WhaleLM sensor
 data, code or model weights obtained. Separate data terms unknown.
+[T-1111](theories/failed/coda-context.md) examines the claims in the
+bioRxiv main text (version 1, 1 November 2024, CC BY-NC-ND 4.0). Its
+supplement was not read.
 
 ## T-958 use of S300Z
 

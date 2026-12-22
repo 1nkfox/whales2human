@@ -107,7 +107,9 @@ def say(name, c): print(f"  {name:<34} {c[0]:+.4f} bits  [{c[1]:+.4f}, {c[2]:+.4
 
 
 def main(path):
-    rows, bad, best = load(path); T = targets(rows); A = [True] * len(T); B = [t["B"] for t in T]
+    rows, bad, best = load(path); T = targets(rows); NEAR = defaultdict(list)
+    for k, r in enumerate(rows): NEAR[r["tag"], r["rec"]].append(k)
+    A = [True] * len(T); B = [t["B"] for t in T]
     print("excluded", dict(bad), "| tags", list(best.values())); print("codas", len(rows), "| sample A", len(T), "| sample B", sum(B), "| B by date", dict(Counter(t["day"] for t in T if t["B"])))
     own = ("base", "anyone", "own1", "bag", "own8", "own8+order"); par = ("own8", "own8+partner", "own8+future")
     def level(loss, day, ns):
@@ -126,6 +128,23 @@ def main(path):
     print("\nPlanted copying, sample B"); idx = [i for i, u in enumerate(B) if u]
     for share in (.05, .1, .2):
         pick = np.random.default_rng(7).choice(idx, int(share * len(idx)), replace=False); l, d, _ = run(rows, T, par, B, swap={int(i): True for i in pick}); say(f"{share:.0%}: partner added", compare(l, d, "own8", "own8+partner")); say("     partner vs unheard future", compare(l, d, "own8+future", "own8+partner"))
+
+    print("\nAdded after review: partner without needing a later partner coda"); P = [bool(t["par"]) for t in T]
+    for t in T: t["B"] = bool(t["par"]); t["fut"] = t["fut"] or [t["own"][-1]]                      # the future model is not run here
+    l, d, _ = run(rows, T, ("own8", "own8+partner"), P); print("  targets", sum(P)); say("partner added", compare(l, d, "own8", "own8+partner")); T = targets(rows)
+    lap = sum(any(rows[j]["who"] != rows[t["k"]]["who"] and rows[j]["t"] < rows[t["k"]]["end"] and rows[j]["end"] > rows[t["k"]]["t"] for j in near) for t, near in ((t, NEAR[rows[t["k"]]["tag"], rows[t["k"]]["rec"]]) for t in T if t["B"]))
+    print("  sample B targets overlapped by another role", lap, "of", sum(B))
+    print("\nAdded after review: copies that carry on into later codas (mean of 5 seeds: gain, lowest gain, seeds passing 0.05 bits + interval + 70% of dates; then partner minus future)")
+    order = sorted(range(len(rows)), key=lambda k: (rows[k]["tag"], rows[k]["rec"], rows[k]["t"], rows[k]["row"])); last = {t["k"]: t["par"][-1] for t in T if t["par"]}
+    for who in ("both", "one"):
+        for share in (.05, .1, .2):
+            res = []
+            for seed in range(5):
+                rng = np.random.default_rng(seed); sim = [dict(r) for r in rows]
+                for k in order:
+                    if k in last and rng.random() < share and (who == "both" or rows[k]["who"] == "1"): sim[k]["kind"], sim[k]["d"] = sim[last[k]]["kind"], sim[last[k]]["d"]
+                l, d, _ = run(sim, T, par, B); res.append((compare(l, d, "own8", "own8+partner"), compare(l, d, "own8+future", "own8+partner")[0]))
+            g = [r[0][0] for r in res]; ok = sum(r[0][0] >= .05 and r[0][1] > 0 and r[0][3] >= .7 * r[0][4] for r in res); print(f"  {who:<5}{share:.0%}: {np.mean(g):+.3f}, {min(g):+.3f}, {ok}/5; {np.mean([r[1] for r in res]):+.3f}")
 
 
 if __name__ == "__main__": main(sys.argv[1])

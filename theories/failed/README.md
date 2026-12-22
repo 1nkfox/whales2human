@@ -480,5 +480,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-645 · One buzz start per positive minute](minute-count.md) | Exact shared labels on 250 would require ≥383 starts. | Positive minutes alone cannot count starts. Only 14 of the minimum 33 repeated bins can be identified individually. |
 | [T-651 · Which overlapping call ends first?](finish-order.md) | Five clicks showed no reliable advantage over click two. Removing one pair reverses the later ranking. | Forecast both remaining counts on new localized pairs. |
 | [T-670 · Order of two angular paths](axis-order.md) | On 11 dates error rose from 0.370516 to 0.370955 s. | Retire the added cue. Check independent sources and calibrated axes. |
+| [T-1111 · The partner's coda shapes the next one](coda-context.md) | It saved 0.033 of the 0.05 bits required, on 9/14 dates. Copying on one coda in twenty could be missed. | Use the caller's own last coda as the baseline. Test partners on new, localized pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
