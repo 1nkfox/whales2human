@@ -2,6 +2,8 @@
 
 T-1570 · @alitsvin with Codex · [Plan](id-adeonline-plan.md) at db213d8f5 · [Inputs and replay](id-adeonline-replay.md)
 
+[Additional BLE dates](id-adeonline-ble.md) · 79.00% to 86.13% on four qualifying days out of twelve.
+
 **Conditional result.** With two correctly grouped histories, adding
 channel-one spectral distances to timing and level raised balanced
 accuracy from 85.05% to 91.80%. All 16 supported dates improved.
