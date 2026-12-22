@@ -13181,6 +13181,19 @@ python3 same_range.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb70
 
 Expect +0.3503 for real pairs, +0.2144 for strangers and +0.1358 (-0.1251 to 0.5451) for the difference, -0.0136 without 15 June 2020. `first` reads the tables of the exploratory season 2018-2019: +0.4124, -0.0037 and +0.4160 (0.2046 to 0.6482). The forecast falls from +0.1311 to +0.0742 and +0.0436.
 
+## T-1692 Opposite depth cues
+
+When the current neighbours and the older layer straddled a whale,
+which way should we shift its forecast? [Plan](depth-disagreement/plan.md)
+· [Inputs and commands](depth-disagreement/README.md)
+· [Dates and misses](depth-disagreement/dates.md)
+· [Failed prediction](../theories/failed/depth-disagreement.md)
+
+Expect 95 wins in 155 disagreements in 2019–20 and 69 in 150 in
+2017–18. The correction toward current neighbours reduced error in
+the first sample and increased it in the second. The all-row check
+also compares with moving the forecast away from the older layer.
+
 ## T-379 Vertical speed
 
 [Plan](buzz-bend-plan.md) · [Results](../theories/failed/buzz-bend.md)

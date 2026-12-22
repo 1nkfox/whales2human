@@ -63,3 +63,14 @@ rows and dates. Require a positive saving over this control as well.
 This uses outcomes only to score. The rotations are retrospective
 controls, not deployable forecasts or a randomization p-value.
 Neither diagnostic supersedes the first verdict.
+
+## Which cases really predict opposite movements?
+
+2026-12-22 UTC, after scoring. An audit for readers, with no change to
+the decision. Several of the largest error differences involve two
+predicted ascents or two descents. List every miss by CSV line on the
+original comparison. Also list every row where (p + sa)(p − sa) < 0
+and count correct movement signs there. Separate a zero forecast or
+zero observed rate. Use the first such opposing pair of forecasts in
+file order in each season as an illustration if any exist. These rows
+are already in the original totals and cannot rescue the rule.

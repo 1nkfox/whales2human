@@ -54,7 +54,8 @@ def sensitivity(label, rows):
     days = score["groups"](rows, "day")
     print(label)
     score["summary"]("no singleton dates", [r for r in rows if len(days[r["day"]]) > 1])
-    score["summary"]("equal rows", [dict(r, day="all") for r in rows])
+    base, current, older = score["losses"](rows)
+    print(f"equal rows n={len(rows)} dates={len(days)} gains {older-current:+.9f} {base-current:+.9f}")
     blocks = {}
     prev, block = None, 0
     for day in sorted(days):
@@ -123,6 +124,9 @@ def replay(folder, series, minutes, column, validate):
         if max(errors) > .11:
             raise ValueError("Reconstruction outside rounding tolerance")
     revised = [dict(x, previous=str(strict.get(x["recording"], ""))) for x in table]
+    print("inventory by UTC date, rows, recording count")
+    for day, rr in sorted(score["groups"](table, "station_day").items()):
+        print(day, len(rr), len({r["recording"] for r in rr}))
     groups = []
     for inputs, field in ((table, column), (revised, "previous")):
         rows, _ = score["cases"](inputs, field)
@@ -134,6 +138,10 @@ def replay(folder, series, minutes, column, validate):
             r["rec_day"] = r["day"]
         groups.append({r["line"]: r for r in rows})
     before, after = groups
+    for side in (-1, 1):
+        chosen = [r for r in before.values() if r["side"] == side]
+        print("original side", side, "wins/n", score["wins"](chosen), len(chosen))
+    print("original wins over own", sum(r["current"] < r["own"] for r in before.values()))
     same = sorted(before.keys() & after.keys())
     print("lost, retained, new", len(before)-len(same), len(same), len(after)-len(same))
     for k, pool in [("original", before), ("strict", after)]:
