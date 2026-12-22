@@ -11667,6 +11667,37 @@ listener's other dives. `checks.py` takes about a minute on a laptop, the others
 [recount.py](companion-stop/recount.py) is the independent recount written from the plan alone. It needs pandas and gives
 the same cases, −1.26 minutes and p = .0395.
 
+## Waiting for a companion
+
+[T-1326](../theories/failed/companion-wait.md) · [plan and definitions](companion-wait/plan.md) · expected output:
+[score](companion-wait/output.txt), [depth check](companion-wait/surface_time.txt), [second program](companion-wait/recount.txt),
+[after the score](companion-wait/after_score.txt). Inputs: `clall.txt` of
+[S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as in the section above, and 23 `prh` files of
+[S06](../SOURCES.md#s06-depth-and-posture) v2, named in [pressure.sha256](companion-wait/pressure.sha256). The scripts read every tag in the depth folder
+and the archive holds more, so the second and third lines below give these 23 a folder of their own. No manual steps.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S06-23" && while read -r _ f; do ln -sf "$D/S06/$f" "$D/S06-23/$f"; done < experiments/companion-wait/pressure.sha256
+(cd "$D/S06-23" && shasum -a 256 -c -) < experiments/companion-wait/pressure.sha256
+P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 python -B)
+"${P[@]}" experiments/companion-wait/companion_wait.py "$D/S429C/clall.txt" --plan
+"${P[@]}" experiments/companion-wait/companion_wait.py "$D/S429C/clall.txt"
+"${P[@]}" experiments/companion-wait/surface_time.py "$D/S429C/clall.txt" "$D/S06-23"
+"${P[@]}" experiments/companion-wait/surface_time.py "$D/S429C/clall.txt" "$D/S06-23" --score
+"${P[@]}" experiments/companion-wait/recount.py "$D/S429C/clall.txt" --score
+"${P[@]}" experiments/companion-wait/after_score.py "$D/S429C/clall.txt" "$D/S06-23"
+```
+
+`--plan` prints the counts and the planted waits, never scores the right clock and takes about five minutes. The others take about a minute each.
+Expect 165 stays, a share of 0.35 against 0.52 by chance, p = .009 and .018, and −1.2 minutes (−2.0 to −0.3). Stays read from depth give 54 stays, 0.35 and
+p = .054 and .172. [recount.py](companion-wait/recount.py) was written from the plan alone and gives 0.3476, p = .0089 and .0176.
+[after_score.py](companion-wait/after_score.py) was written after the score. It draws again, so its p for the same score differs in the third digit.
+Its `--stays` lists single stays from an unlicensed table: keep that output local.
+
+The plan overlooked a depth record of the same archive, `sw15_061cprh10.mat` (SHA-256 `be609b63d2a8ba9a4d7e23b41a7eacd070009fd6d3e4eaf0a24536f62df9caa2`).
+Linked into the same folder it makes `surface_time.py --score` give 59 stays, 0.35 and p = .053 and .166.
+
 ## A companion's last hunt
 
 [T-1369](../theories/failed/companion-depth.md) · [plan and definitions](companion-depth/plan.md) · expected output:
