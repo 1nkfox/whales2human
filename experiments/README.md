@@ -4910,6 +4910,11 @@ draws each. See `removed` for the CSV lines behind each exclusion.
 [T02 · #1753](https://github.com/DenisSergeevitch/whales2human/pull/1753) · @ERuban · [Plan](reunion/plan.md) · [Post-score audit](reunion/destination-note.md) · [Report and commands](reunion/README.md#reproduce).
 Use the [two pinned CSVs](reunion/inputs.tsv) outside the checkout. Run `test_reunion.py`, `reunion.py`, `check.py` and `destinations.py` as shown in the report. Expect eight meetings, a Brier gain of −0.0013732, and a minimum of eight matches holding local transitions and initial types fixed.
 
+## Pulse spacing at a shared mark
+
+[T02 · #1766](https://github.com/DenisSergeevitch/whales2human/pull/1766) · @ERuban · [Timing plan](click-bend/plan.md) · [Report and replay](click-bend/README.md#replay).
+From `experiments/click-bend/`, run `bend.py`, `fingerprint.py`, `views.py`, `position.py` and `recount.py` as in the report. Expect +0.04185 ms on 271 next-click scores, no clean split in 64 masked attempts, and a selected 2.4 ms disagreement at two positions vs at most 0.075 ms elsewhere in the same calls.
+
 ## Two returns on one clock
 
 [T02 · #1604](https://github.com/DenisSergeevitch/whales2human/pull/1604) · @ERuban · [Report and replay](duet/README.md#replay) · [Original plan](duet/plan.md) · [Lag correction](duet/challenge.md).
