@@ -40873,6 +40873,9 @@ for a in 10 180; do
   python $E/checks.py "$D/clall.txt" warm $a
 done
 python $E/recount.py "$D/clall.txt"
+for k in "nomemory 10" "gap 20" "gap 40" "gap 65" "gap 100" "power 25" "power 50"; do
+  python $E/checks.py "$D/clall.txt" ${=k}   # zsh; in bash write $k
+done
 python $E/replay_1351.py "$D/clall.txt"
 python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 in after-tagging/inputs.sha256
 ```
