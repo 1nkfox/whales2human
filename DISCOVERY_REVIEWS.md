@@ -420,3 +420,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#392](https://github.com/DenisSergeevitch/whales2human/pull/392). No discovery changed. The [extra-click forecast](theories/current/extra-click.md) lost after removing the busiest date and on the later recordings. It tests a different event from the [paired starts](discoveries/paired-starts.md).*
 
+*Reviewed 2026-12-21 in [#393](https://github.com/DenisSergeevitch/whales2human/pull/393). No discovery changed. [T-393](theories/failed/bridge.md) missed all three minimum gains at re-entry.*
+
