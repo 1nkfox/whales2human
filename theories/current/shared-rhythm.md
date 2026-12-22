@@ -25,6 +25,12 @@ first matches came once on return one, twice on two and never on
 three. Only five of 17 changes had complete follow-up. Seek localized
 pairs where the first role does not repeat before the match.
 
+[At the next marked start](../failed/older-rhythm.md), adding the
+other label's earlier opening at the returning label's tempo raised
+error from 25.58 to 26.17 ms. The small gain for unscaled gaps after
+a change and return vanished without March 2. Seek independent
+exchanges with both sources localized through the entire change.
+
 [A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
 
 In [#1089](../failed/reversal.md), the cue improved on B's recent reversal

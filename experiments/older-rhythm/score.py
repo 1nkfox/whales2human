@@ -120,7 +120,7 @@ class Case:
     def changed(self):
         return different(self.old, self.latest)
 
-    def loss(self, kind='', cue=None):
+    def loss(self, kind='', cue=None, shape=False):
         x = self.own
         def scale(t):
             return [g*sum(x)/sum(t) for g in t]
@@ -134,6 +134,9 @@ class Case:
             if kind == 'R':
                 h = scale(h)[::-1]
             guess = [(8*b+a+c)/10 for b, a, c in zip(x, z, h)]
+        if shape:
+            return 100*fmean(abs(g/sum(guess)-v/sum(self.target))
+                             for g, v in zip(guess, self.target))
         return fmean(abs(g-v) for g, v in zip(guess, self.target))/MS
 
 
@@ -171,24 +174,29 @@ def sample(data, n=3, shift=0, details=False):
     return cases
 
 
-def report(label, rows):
+def report(label, rows, shape=False, strict=False):
     blocks = defaultdict(list)
     for w in rows:
         blocks[w.rec, w.roles].append(w)
     movable = sum(len(g) for g in blocks.values() if len(g) > 1)
     dates, wins = defaultdict(list), {k: Counter() for k in TYPES}
     for group in blocks.values():
+        if strict and len(group) < 2:
+            continue
         for w in group:
-            c = w.loss('C')
-            result = [w.loss(), c]
+            c = w.loss('C', shape=shape)
+            result = [w.loss(shape=shape), c]
             for k in TYPES:
-                m = w.loss(k, w.old)
+                m = w.loss(k, w.old, shape)
                 wins[k]['win' if m < c-1e-9 else 'loss' if m > c+1e-9 else 'tie'] += 1
                 # For each row the complete set of rotations visits each old cue once.
-                result.extend((m, w.loss(k, w.latest), fmean(w.loss(k, z.old) for z in group)))
+                result.extend((m, w.loss(k, w.latest, shape),
+                               fmean(w.loss(k, z.old, shape) for z in group
+                                     if not strict or w is not z)))
             dates[w.day].append(result)
     means = [[fmean(col) for col in zip(*day)] for day in dates.values()]
-    print(label, len(rows), len(dates), len({w.rec for w in rows}), movable,
+    print(label, sum(map(len, dates.values())), len(dates),
+          len({k[0] for k, g in blocks.items() if not strict or len(g) > 1}), movable,
           *(f'{fmean(c):.6f}' for c in zip(*means)))
     print('M vs C', *(dict(wins[k]) for k in TYPES))
 
@@ -200,7 +208,17 @@ def panel(name, data, details):
     for day in sorted({rec[2:5] for rec in data}):
         report(day, [w for w in rows if w.day == day])
     report('changed', [w for w in rows if w.changed])
-    report('return', [w for w in rows if w.back])
+    back = [w for w in rows if w.back]
+    report('return', back)
+    print('post-score diagnostics')
+    report('shape', rows, shape=True)
+    report('strict', rows, strict=True)
+    report('strict-return', back, strict=True)
+    report('two-label', [w for w in rows if len({r for r, _ in data[w.rec].values()}) == 2])
+    print('unique old overall and on return',
+          *(len({(w.rec, w.ids[1]) for w in g}) for g in (rows, back)))
+    for day in sorted({w.day for w in back}):
+        report('return-minus-'+day, [w for w in back if w.day != day])
     if name != 'S01':
         return
     for day in sorted({w.day for w in rows}):
