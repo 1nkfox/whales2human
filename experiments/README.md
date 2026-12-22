@@ -24983,6 +24983,26 @@ Expect 12,154 moves on 28 dates. Equal-date gain .155271, minimum
 .119557 for one move overall and .112885 for up to one per date.
 Twenty moves affect another row, with a maximum of six rows.
 
+## Coda 1122
+
+[Tempo rank across named types](../theories/failed/coda-1122.md) · [Plan](https://github.com/weals-theater/whales2human/blob/5de91e1bebc3769ca7a5b8bb21b2d205a83832e9/experiments/tempo-hierarchy-plan.md)
+
+Python 3.11+ standard library. Use [S01](../SOURCES.md#s01-dominica-dialogues), DominicaCodas.csv at 7228c8e.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_1122.py "$DOMINICA"
+python3 -IB experiments/coda_1122_check.py "$DOMINICA"
+```
+
+Compare the two means rows. In order they give comparisons,
+pairs, units, target types and accuracy for earlier A, random
+swaps and the alternative majority. Expect .513621795 vs .500000000
+and .534500916. Add --dates to the primary command for actual
+calendar dates. The first variant keeps one call per unit-type-day.
+
 ## Double interval midpoints
 
 The frozen plan records the original script name. Use the renamed script below for this test.
