@@ -6,7 +6,7 @@
 
 ## The question
 
-[Beguš et al. 2025](https://doi.org/10.1162/OPMI.a.252) sort coda clicks into two classes. A click is `i` if a peak finder returns two or more spectral peaks between 1 and 10 kHz, otherwise `a`. They call the two patterns "recurrent and discrete". A count of peaks is discrete whatever the sound does. `a` is common at depth and `i` near the surface ([T-345](ship-noise-vowel-audit.md)). So the two classes could be one sound that slides as the whale sinks, cut in two by the count.
+[Beguš et al. 2025](https://doi.org/10.1162/OPMI.a.252) sort coda clicks into two classes. A click is `i` if a peak finder returns two or more spectral peaks between 1 and 10 kHz, otherwise `a`. They call the two patterns "recurrent and discrete". A count of peaks is discrete whatever the sound does. `a` is common at depth and `i` near the surface ([T-345](ship-noise-vowel-audit.md)). [T-1065](spectrum-depth.md) and [T-1572](caller-depth.md) also show that the label follows depth. All three use the labels as given. So the two classes could be one sound that slides as the whale sinks, cut in two by the count.
 
 ## First test: undetermined
 
