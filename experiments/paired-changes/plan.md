@@ -46,3 +46,17 @@ with informative variation, >=5 percentage points in predicted
 direction (also >=5% error reduction for compensation), positive
 on most informative dates and on dropping each date. No strong
 claim if controls fail. Verify main counts separately from CSV.
+
+## After initial outcomes
+
+5 joint vs 5.104 expected, 0 transfers in 9 oriented opportunities,
+66 opposite changes vs 68.86. Verify with separate decimal histories
+and explicit rotations. Check all three earlier windows for prior
+role overlap and inspect the actual joint rows. In response to small
+support, add descriptive relaxed handoff after one round. Contrast
+a stricter non-overlap panel where A starts after B's prior end.
+Check whether opposite changes preserve the arithmetic mean rate
+instead of the geometric mean interval. Check timing of call starts
+with three linked calls per side (two successive inter-onset periods).
+Remove each date from primary comparisons, inspect dominant date
+and the 0/17 result under rotations by role within section.
