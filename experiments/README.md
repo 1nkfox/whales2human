@@ -10055,3 +10055,27 @@ filter changes. Expect 3,952 marks, 34 exposed targets on May 20, seven
 failures there and three changes to pass vs 329/26,520 for equal-length
 deletions. May 23 has zero exposures. The original ranking stays fixed.
 
+## Matching vertical speed
+
+[T-518](../theories/failed/buzz-velocity.md) · [plan](buzz-velocity-plan.md)
+· [analysis](buzz_velocity.py) · [check](buzz_velocity_check.py).
+From the root with Python 3.14.0 and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+Both scripts verify the digest. POSIX warnings accompany numeric Unix times.
+No manual decisions.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+"$P" -I experiments/buzz_velocity.py "$D" --details > "$D/out"
+head -19 "$D/out"
+"$P" -I experiments/buzz_velocity_check.py "$D" "$D/out"
+```
+
+Expect 832 forecasts, equal-pair MSE 1495.31 → 1596.73 and 947/999
+shifts at least as good. The checker reports 216, 36, 144 and 93
+worse predictions. In the CSV after the summary, filter negative
+`gain` for every miss. `row` and `repeat_row` are B and A R row names.
+

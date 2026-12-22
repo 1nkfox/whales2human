@@ -533,3 +533,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#517](https://github.com/DenisSergeevitch/whales2human/pull/517). No discovery changed. [Fifth spectrum](theories/failed/fifth-spectrum.md) failed to rank matches on previously examined audio. One alternative failed a background check affected by another pulse. On 23 other clips the background correction missed its target.*
 
+*Reviewed 2026-12-21 in [#518](https://github.com/DenisSergeevitch/whales2human/pull/518). No discovery changed. [T-518](theories/failed/buzz-velocity.md) raised vertical speed forecast error on all four reused pairs. No listener check passed.*
+
