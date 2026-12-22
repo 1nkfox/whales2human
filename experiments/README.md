@@ -24780,6 +24780,26 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+## Coda 1128
+
+[Rare forms and the next week’s yield](../theories/current/coda-1128.md) · [Plan](https://github.com/weals-theater/whales2human/blob/fc22bb0c801b4772f656db3eb480b820930cc640/experiments/sample-saturation-plan.md)
+
+Python 3.11+ standard library. Use [S02](../SOURCES.md#s02-pacific-codas), pacific_coda_data.csv v2.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_1128.py "$PACIFIC"
+python3 -IB experiments/coda_1128_check.py "$PACIFIC"
+```
+
+Compare the thirteen lines containing means in both outputs.
+They give omitted year, last-row and two-date flags, numbers of
+years and areas, then errors for rare counts, zero and peer years.
+First expect 2.03267635829, 7.85714285714 and 2.50000000000.
+The final three summaries retain near-copies.
+
 ## W02 on the later dates
 
 The [later-date check of W02](../discoveries/dive.md#later-dates-sensitivity-check) applies the
@@ -24859,6 +24879,37 @@ also reads `experiments/dive-events.csv`. It prints, in order:
    than 5 s are ignored; pooled counts unchanged; other tags move by at most 2 s.
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
+
+## May deadline
+
+[T-558](../theories/failed/may-deadline.md) searches the waveform for
+the May W03 arrivals. Download the original `sw140b_Coda_27.xls` and
+[`sw140b_Coda_27.flac`](https://drive.google.com/file/d/100uy-rz8kU4stwzJn_4RIP_8gvtn1qgp/view)
+from Gubnitsky et al. [S04](../SOURCES.md#s04-may-recordings) into
+`$D/S04` outside the repository. Set `D` to the parent of that folder.
+The script checks [worksheet](inputs.sha256) and [audio](may-audio.sha256)
+hashes and reads the six May rows in [paired-starts.csv](paired-starts.csv).
+Tested on Python 3.12.16 with FFmpeg 7.1.6 on PATH and these packages
+in an isolated environment.
+
+```sh
+python3 -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.1
+python3 -I experiments/may_deadline.py "$D" --details
+python3 -I experiments/may_deadline.py "$D" --raw
+```
+
+Expect 84 rows, 464 marks and 29,038,675 samples. For A6/b6 at shift
+0, expect 0 worksheet matches and 2 audio locations, 0 unclipped
+at ±2 ms. With the .01 full-scale floor the centered scan gives
+1,337 peaks, no linked chains and
+0 / 0 / 20 triples at ±0.5 / 2 / 5 ms. After grouping peaks expect
+5 viable blocks and 7 partitions. Two partitions in block 53
+match at 5 ms with lags of 11,525 samples, versus none at the
+displaced targets. Times and block indices start at zero. NA means
+the strict ordering already fails. The second command runs the abandoned
+raw detector without attempting completions. Its counts differed on
+review and are not replay targets. No manual scoring. Original
+W03 track assignments remain unverified.
 
 ## Timing a hidden click
 
@@ -25389,3 +25440,124 @@ The checker prints the same counts (its last two blocks give the same local
 expectations and near-start split to six decimals) and its case table is
 byte-identical. No
 manual steps.
+
+## May onset join
+
+[T-493](../theories/current/may-join.md) · [plan](may-join-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256)), plus sw140b 19, 21 and 26 read **for the cross-view wearer-credit screen only** (checked against [sensor-shape.sha256](sensor-shape.sha256); never scored) and the [S19A](../SOURCES.md#s19a-retagged-deployment) table in `$D/S19A/` (`Tag` and `Date` only, to check the day-of-year date convention). Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.
+
+```sh
+python3 -m venv "$D/s04-env"
+"$D/s04-env/bin/python" -m pip install xlrd==2.0.2
+"$D/s04-env/bin/python" -I experiments/may_join.py --selftest
+"$D/s04-env/bin/python" -I experiments/may_join.py "$D"             # frozen score, about 15 s
+"$D/s04-env/bin/python" -I experiments/may_join.py "$D" --posthoc   # adds the post hoc block
+"$D/s04-env/bin/python" -I experiments/may_join.py "$D" --details   # every row, screen and window flag
+"$D/s04-env/bin/python" -I experiments/may_join_check.py "$D"       # independent check
+```
+
+Expected (after the review corrections; earlier values in brackets): 27 sheets, 8 without role labels (243 rows), 0 size mismatches, 3 screening-only views with 55 wearer rows, 274 wearer rows (9 flagged by the cross-view rule, all via the screening-only views, so 265 cases used) [0 flagged, 274 used], 241 non-wearer rows (0 shared, 0 echo, 241 kept), reconciled. Pooled O 45, E 32.1324, R 1.400, p_upper 0.020905, p_lower 0.985681 [E 32.7437, R 1.374, p_upper 0.026965, p_lower 0.981250], 15 informative clips. 20 May O 38, E 22.9706, R 1.654, p 0.0032 [23.5819, 1.611, 0.0046]. 23 May O 7, E 9.1618, R 0.764, p 0.7962. By tag: sw140a 13 vs 3.9466 (3.294) [4.5579 (2.852)], sw140b 25 vs 19.0240 (1.314), sw143a 7 vs 9.1618 (0.764). Dominant tag sw140b (137 of 241 non-wearer rows); without it 20 vs 13.1084 (1.526, p 0.0572) [13.7197 (1.458, p 0.0782)]. Placebo counts [46, 31, 19, 22, 17, 51, 42, 26] for shifts −5, −4, −3, −2, +2, +3, +4, +5 s, E_local 31.750, R_local 1.417 (first scored run, before the edge fix: [44, 31, 18, 21, 17, 51, 42, 26], 31.250, 1.440). Power at 1.78× 0.987 [0.991]. Inside-coda secondary 39 vs 33.0605 (1.180, p 0.1788) [33.5168 (1.164, p 0.1999)]. IPI secondary 28 vs 18.4727 (1.516, p 0.0217) [18.8944 (1.482, p 0.0278)]. `VERDICT inconclusive`. Post hoc: 2 of 8 placebo shifts (−5 s, +3 s) ≥ 45. Closest cross-view equal-count wearer pair: max gap difference 2.167 ms. Planted 1.78× mean T 57.40, share of draws with T ≤ 45 0.0335 [58.35, 0.0290]. Per-date power at 1.78× 0.954 (20 May) and 0.650 (23 May), p_lower 0.9981 and 0.3142 [first 0.946 and 0.579, p_lower 0.9972; after the credit fix, before the per-draw null 0.956 and 0.579]. Power now recomputes the rotation null for every planted draw; the scorer takes about 30 s with `--posthoc` and the checker about 80 s. Post hoc matched-coverage placebo: 220 fully covered cues, real O 40 (rotation E 28.8437, R 1.387), placebo [42, 31, 17, 20, 17, 49, 36, 22], E_local 29.250, R_local 1.368. Post hoc sensitivity without sw140b_Coda_27 and sw143a_Coda_8: 219 cases, N 171, O 37, E 26.6881, R 1.386, p_upper 0.0330, 20 May 1.616, 23 May 0.726, without sw140b 1.662 (p 0.0397), placebo [41, 27, 14, 19, 16, 48, 29, 19], R_local 1.390, gates would give `inconclusive`. The checker (about 80 s) prints the same accounting, per-clip table, pooled O 45, E 32.132422, R 1.400455, p_upper 0.020905, p_lower 0.985681 [32.743674, 1.374311, 0.026965, 0.981250], placebo, power 0.9865 [0.9910], secondaries, `INCONCLUSIVE`, the same matched placebo and the same disputed-sheet sensitivity.
+
+## Last ascent
+
+[T-531](../theories/current/last-ascent.md) checks a possible coverage
+problem in [#509](https://github.com/DenisSergeevitch/whales2human/pull/509).
+Use Python 3.12+ (tested with 3.14.6) and a data directory outside the
+checkout. Save the 14 [S06 v2](../SOURCES.md#s06-depth-and-posture)
+files in `DATA/S06` with the exact names in [last-ascent.sha256](last-ascent.sha256).
+For the grid script also save `clall.txt` from Related Files in
+[S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as
+`DATA/S429C/clall.txt`. The scripts verify the original files.
+For the optional `--extra` challenge also include the six 10 Hz
+[recipient files](recipient/inputs.sha256) for 097a, 100a, 100b,
+103a, 115b and 133a. No manual reading of the traces is required.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/env/bin/python" -I experiments/last_ascent.py DATA
+"$D/env/bin/python" -I experiments/ascent_grid.py DATA
+"$D/env/bin/python" -IB experiments/ascent_steps.py DATA --details
+"$D/env/bin/python" -I experiments/ascent_transfer.py DATA --extra
+```
+
+The [plan](last-ascent-plan.md) records the comparisons in order. Expect
+26/89 and 15/93 flat first warnings for 30 m and 100 m. Three W02
+tags qualify. The 061c terminal ranks in order of acceleration,
+pressure, pitch and shorter acceleration are 1, 0, 1, 1. The original
+grid script checks the published 68 and 66 minutes and prints affected
+crossings. The [step replay](ascent-steps.md) expects 70 and 66 minutes
+at every correction, with three entries and one exit. Details give tag,
+native 10 Hz tick, flat flag and crossing index (zero for no crossing).
+The original grid reports file seconds on the indicated recipient tag.
+The flat rule removes four positive warnings in each sample, including
+every warning for one crossing per sample.
+
+The transfer script drops the shallow motion selection for a separate
+retrospective comparison. Expect 8/9 W02 proxies and 0/94 controls
+flagged by each measure at both durations. The disputed case is
+flagged. Acceleration ties pitch and fails its advantage criterion.
+With `--extra`, expect 0/26 further controls flagged on four dates.
+
+To check the heading reported in #509, use the same 20 MAT files
+as the extended transfer check. Run
+`python3 -I experiments/ascent_turns.py DATA` in the same environment.
+The script uses the same anchors, verifies the hashes and prints
+measurements and exclusions by date. Expect 14.85386 absolute magnetic
+turns vs 14.85309 from heading on 061c. Only 106b also passes among
+the nine W02 proxies. The measurable controls number 2/94 and 1/26.
+Gate reasons are shown in order of first failure.
+
+### Recount 061c without the MAT file
+
+[Minute summaries](ascent-061-minutes.csv) and [ascent summaries](ascent-061c-motion.csv)
+are adaptations by @weals-theater of Ellen Jacobs, Shane Gero, Chloe
+Malinka, Pernille Tønnesen, Kristian Beedholm, Stacy DeRuiter and
+Peter Teglberg Madsen, [S06 v2](https://doi.org/10.17632/msvscjgtfp.2),
+2024. Both CSVs retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+We selected windows, calculated the statistics below and rounded
+to ten decimal places. [Original hashes](last-ascent.sha256).
+No search marks are included.
+
+```sh
+python3 -IB experiments/ascent_061c.py
+```
+
+The [recount](ascent_061c.py) uses the standard library. Expect
+91 eligible minutes, 16 warnings, six crossings, zero flat first
+warnings at 30 m. At 100 m expect 85, 50, six and one. All six
+tests spare all six controls and flag the disputed ascent. Expect
+−14.85386 field turns and +14.85309 heading turns.
+
+- The minute table keeps every whole minute from 600 s to the cut
+  with a 30 s maximum depth ≤10 m on 061b and 061c. Times are local
+  file seconds. Ticks are zero-based tenths of a second. `room_s`
+  counts seconds to the cut. Require more than the horizon plus
+  10 s. Use `high_m` minus `low_m` for the flat screen. At the two
+  times in the original selection, take the lower mean pitch and
+  greater five-second depth increase. `next30_tick` and
+  `next100_tick` give the first qualifying crossing after that
+  minute up to the cut, zero if absent. The replay applies the
+  180 and 600 s horizons and groups warnings by crossing.
+- `other_m` is the paired tag's one-second median depth at the
+  five-second cutoff with #509's offset, blank outside coverage.
+  To apply the acoustic filters, run
+  `python3 -IB experiments/ascent_061c.py --grid DATA` with only
+  `DATA/S429C/clall.txt` and the original Python dependencies.
+  Expect 3/11 flat with 061b as recipient and 6/7 with 061c.
+- For 061c the motion table gives cycle start at 100 m, last tick
+  deeper than 30 m (`end_tick`), surface at 10 m, next 100 m tick
+  and minimum over the following 10 s where available. The six
+  measures are the 300 and 60 s acceleration spread (tag units),
+  pitch SD (degrees) and vertical speed SD (m/s). The eight W02
+  proxies outside 061 supply the maxima. For the disputed ascent
+  we include minimum projection fraction, tilt violation fraction,
+  largest step and signed turns in each minute for both channels,
+  plus the magnetic total at 1 Hz.
+
+With all 14 original S06 files run
+`python3 -IB experiments/ascent_061c.py --verify DATA` to rederive
+and compare the 203 minute rows and 15 motion rows. The tables
+allow a recount from selected windows. Checking sample selection,
+the 10 Hz inputs or the magnetic projection itself requires the originals.
+

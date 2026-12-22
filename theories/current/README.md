@@ -60,6 +60,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-495 · Stroke highs](stroke-high.md) | The [minute rule failed transfer](../failed/stroke-transfer.md). Can confirmed arrivals predict individual strokes on new synchronized tags? |
 | [T-513 · Fifth arrival](fifth-arrival.md) | Four-mark pairing preserved 310/321 fifth arrivals within 1 ms. Check direct paths and independent annotations on a new pair. |
 | [T-541 · Companion clocks](companion-links.md) | Two independent caller assignments with the companion level across both wearer states. All seven original pairings crossed dates. |
+| [T-493 · Joining at the onset, May 2018](may-join.md) | On independent 2018 tags, non-wearer onsets in the first second after a wearer onset were 1.40× the rotation expectation (45 vs 32.1, p 0.021; first published 1.37×), but 23 May went the other way (0.76×). Needs a third set of voice-separated encounters. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
 | [T-362 · Deep rise](deep-rise.md) | Coda marks from continuous tag audio while the wearer is level at depth. On the 13 frozen tags, annotated codas at 50 m or deeper fell only in descents and ascents, so 0/384 cases rose. Post hoc, 061b adds 40 cued level times and 12 rises in three 40 s runs on one tag and one date, with no uncued comparison. On all 19 tags (755 retained, 12/346 vs 0/409, 1 scorable date) still an evidence gap. |
@@ -220,6 +221,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-840 · Two model flags](type-flags.md) | Confidence tracked type agreement within files. Removing flagged training calls lost to a count-matched control. Test with independent labels. |
 | [T-845 · Hellenic samples](hellenic-budget.md) | Compare equal-time sampling on new groups with a frozen type dictionary. |
 | [T-854 · Spacing reference dates](week-apart.md) | Match field effort and independently identify participants across days. |
+| [T-1128 · Rare forms and the next week’s yield](coda-1128.md) | Use new surveys with multiple days in each week and sample independently timed recording blocks in more areas. |
 | [T-855 · Two Hellenic recordings](hellenic-files.md) | Obtain multiple equal-duration recordings per date with independently assigned callers. |
 | [T-867 · Six deletions](six-deletions.md) | Check whether endpoint matches persist with independent blind annotation of continuous recordings. |
 | [T-877 · Depth-bound credits](depth-credit.md) | On the current annotation coverage, depth cannot check a credit: all 333 shared views had the wearers within 8.7 m, and all 31 far credited codas fall outside the other tag's annotated span. Confirm with the Dominica Sperm Whale Project that audio exists at the 26 usable predicted times, then annotate it blind and score it with a clock reference that does not come from the credited codas. |
@@ -234,5 +236,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-691 · Timing error in Pacific ending controls](pivot-stress.md) | One interior 1 ms shift per matched date leaves 11.29 points. Estimate joint timing and segmentation errors from independent annotations. |
 | [T-704 · Motion coverage and rate](sensor-loss.md) | Available units ranked higher in 26 of 30 pairs. Upper tail 11/286. Check selection on independent instruments and dates. |
 | [T-1008 · Hidden time](hidden-time.md) | Three of five timing candidates beat all controls in mean error on all nine transfers. None clears every lower bound. Test natural omissions. |
+| [T-531 · Flat pressure before a dive](last-ascent.md) | Independent attachment or release times for shallow recipients. Flat pressure preceded 26 of 89 crossings at the first eligible minute. The 061c magnetic signal turns 14.85 times. Both complete warning losses survive the clock correction. Attachment remains unknown. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
