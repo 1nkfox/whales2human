@@ -31580,3 +31580,25 @@ Standard library only; we used Python 3.14.10 and it takes about six seconds wit
 Three implementation choices are not spelled out in the plan: gaps are rounded to 7 decimals before the cut-offs, a duplicate view needs every gap within strictly < 2 ms, and the S01 implementation check applies no row checks. An independent second implementation written from the plan tested each alternative (≤ 2 ms, 2.1 ms, 5 ms; no rounding; row checks on) and every count stayed the same. It also reproduced every number above and both CSV checksums. A second analyst, @siriusfreak, [replayed this script and a separately written reader](https://github.com/DenisSergeevitch/whales2human/pull/28#issuecomment-7888222569) and matched all 24 sharp cases and both checksums.
 
 The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` for cases, `00b83d9c…e195` for the per-date table). They are derived from S28V and carry its CC BY 4.0 licence; credit Vachon et al. 2022. The Mediterranean counts are derived from S28M and carry CC BY-SA 4.0. The `expected_sixths` column works as in [fourth-by-day.csv](fourth-by-day.csv): divide its sum by six. The `unit` column of the cases table shows `SGUnit`, or `FVUnit` where `SGUnit` is blank; it is descriptive and left unchanged so the checksum holds. Use `--units` for both columns as recorded.
+
+## Peak placement
+
+[T01 plan](peak-placement-plan.md) · [Results and limits](../theories/failed/peak-placement.md)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). From the root with
+Python 3.12.16, keep the input and all individual errors outside the clone.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/input.Rdata"
+python3.12 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.3.5 pandas==2.2.3 rdata==1.0.0 xarray==2024.11.0
+"$P" -I experiments/peak_placement.py "$D/input.Rdata" "$D/errors.csv"
+"$P" -I experiments/peak_placement_check.py "$D/input.Rdata" "$D/errors.csv"
+```
+
+Both verify the release SHA. Numeric UTC seconds produce expected POSIX
+warnings. The scorer uses the T-570 loader. The checker independently
+joins boundaries by time and solves augmented least squares. Expect
+1,899 matching decisions, H/C/F errors .179207/.179847/.179157.
+No manual labels or source redistribution.
