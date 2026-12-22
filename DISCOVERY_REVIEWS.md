@@ -547,3 +547,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#524](https://github.com/DenisSergeevitch/whales2human/pull/524). No discovery changed. The [position forecast](theories/failed/gap-position.md) lost to wearer history and context on six dates. Adding prior depth and pitch also left a loss. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#525](https://github.com/DenisSergeevitch/whales2human/pull/525). No discovery changed. [T-525](theories/current/side-roll.md) had eight development banks below the ten required and no shortening gap in either separate-date forecast.*
+
