@@ -6,7 +6,7 @@ Our idea was that many rare sperm whale coda types are common types with one cli
 
 The error rate of this Pacific table is unknown. Even with errors in 30% of codas, as many as an automatic detector leaves incomplete, about half of the rows would remain.
 
-T-NEWPR · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · @yesetsissenov, prepared with Claude Code (Claude Opus 5.6) · 2026-12-22 · parent [T-1554](../current/missed-click-slope.md) ·
+T-1682 · [#1682](https://github.com/DenisSergeevitch/whales2human/pull/1682) · @yesetsissenov, prepared with Claude Code (Claude Opus 5.6) · 2026-12-22 · parent [T-1554](../current/missed-click-slope.md) ·
 [plan, committed before the score but not public](../../experiments/rare-types-plan.md) · [program](../../experiments/rare_types.py) · [output](../../experiments/rare-types-results.txt) · [error counts](../../experiments/rare-types-supply.txt) · [second program](../../experiments/rare_types_check.py) · [how to repeat](../../experiments/README.md#rare-types)
 
 ## How many rare rows can errors make?

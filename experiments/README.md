@@ -36828,7 +36828,7 @@ Expect **27, 13 and 12 dates**, then **−1.034** for S01, then slopes **−0.37
 
 <a id="rare-types"></a>
 
-## T-NEWPR · Are rare coda types marking errors?
+## T-1682 · Are rare coda types marking errors?
 
 [Finding](../theories/failed/rare-types.md) · [plan](rare-types-plan.md) · [planted worlds, compared within clans](rare-types-development.txt) · [error counts](rare-types-supply.txt) · [output](rare-types-results.txt) · [second program](rare-types-check.txt). Needs Python 3.10 or later with NumPy and SciPy, and `pacific_coda_data.csv` version 2 from [S02](../SOURCES.md#s02-pacific-codas), whose checksum is verified. Run from the repository root with the table in `$D`.
 
