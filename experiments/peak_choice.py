@@ -16,29 +16,42 @@ import xlrd
 # Reuse T-972 eligibility and integer energy detection.
 HERE = Path(__file__).resolve().parent
 MANIFESTS = {
-    'inputs': '1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b',
     'may-audio': '79b905ad4ea01a7eb9f2bc1d3777592b3ef12242848f2f08089458058c8f8a86',
 }
 
 FLANK = np.array([s*i*60 for i in range(5, 13) for s in (-1, 1)])
 
 
+def worksheet_rows(path):
+    """Pin only S04 worksheet digests and names, independent of row order."""
+    rows = []
+    for line in path.read_text(encoding='utf-8').splitlines():
+        fields = line.split(maxsplit=1)
+        if len(fields) == 2 and fields[1].startswith('S04/') and fields[1].endswith('.xls'):
+            rows.append(tuple(fields))
+    payload = ''.join(f'{digest} {name}\n' for digest, name in sorted(rows))
+    if sha256(payload.encode()).hexdigest() != 'cf634e3466f079769b46773121ed27d02d9109a48bef70333670b24839554ad1':
+        raise ValueError('Check the 27 S04 worksheet entries')
+    return rows
+
+
 def files(root, manifests):
-    groups = []
-    for name, pin in MANIFESTS.items():
-        file = manifests/(name+'.sha256')
-        if sha256(file.read_bytes()).hexdigest()!=pin:
-            raise ValueError('Check manifest version for '+name)
+    audio = manifests / 'may-audio.sha256'
+    if sha256(audio.read_bytes()).hexdigest() != MANIFESTS['may-audio']:
+        raise ValueError('Check manifest version for may-audio')
+
+    def checked(rows):
         paths = {}
-        for line in file.read_text().splitlines():
-            digest, filename = line.split()
-            path = root/filename
+        for digest, filename in rows:
             if filename.startswith('S04/'):
-                if sha256(path.read_bytes()).hexdigest()!=digest:
+                path = root / filename
+                if sha256(path.read_bytes()).hexdigest() != digest:
                     raise ValueError('Check '+filename)
                 paths[path.stem] = path
-        groups.append(paths)
-    sheets, sounds = groups
+        return paths
+
+    sheets = checked(worksheet_rows(manifests / 'inputs.sha256'))
+    sounds = checked(line.split() for line in audio.read_text().splitlines())
     assert len(sheets)==27 and sheets.keys()==sounds.keys()
     for stem in sorted(sheets):
         yield sheets[stem], sounds[stem]
