@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-1409 · Calls differ at the weekend](weekend.md) | −4.7% clicks off Dominica (p .019), but +1.2% on 57 new dates and −4.6% in the open Pacific. | Compare the effect with the control's effect, not their p values. |
+| [T-1409 · Calls differ at the weekend](weekend.md) | −4.7% clicks off Dominica (p .019), but +1.2% on 62 new dates and −4.6% in the open Pacific. | Compare the effect with the control's effect, not their p values. |
 | [T-1365 · Calls change with the moon](moon.md) | On 206 Pacific dates length changed by −2.5% (p .58) and clicks by −3.4% (p .46) from new to full moon. | A planted 15% change is found in 75% of sets. Smaller ones need a fixed recorder. |
 | [T-1398 · Stop a hunt, or break off a dive, after another whale](stop-or-turn-back.md) | Too few cases, by rules written before counting: 3 clear stops of 30 needed, and 1 dive broken off of 20 needed. | Once a whale starts down at hunting speed it goes (158 of 159, also in 25 of 25 after a coda). Slow starts often turn back (9 of 22). Jumps of the depth sensor look like broken-off dives. |
 | [T-1349 · Two whales dive in step only when close](range-and-step.md) | From 0.2 to 2.4 km, distance did not predict it: Spearman −.12, p = .30, on 27 blocks of one day. A 30-minute window leans towards a link, p = .04 to .09. | The pair's separation changed by at least 2.0 km. Test on pairs with GPS or a shared clock. |
