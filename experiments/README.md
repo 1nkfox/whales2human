@@ -541,6 +541,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1427 · Weber's law in call timing](weber/README.md)
 
+[T-1671 · The pulse interval of one whale, depth and the last dive](cold-head/README.md)
+
 [T-1616 · Loudness in company](louder/README.md)
 
 [T-1512 · When silence in a tag table means silence](covered/README.md)
@@ -41634,6 +41636,19 @@ review, about 30 seconds in all.
 Reproduces the unified 65-test Stage 4 (Listener) overlap suite in [`theories/failed/overlap-turn.md`](../theories/failed/overlap-turn.md) and [`experiments/overlap-suite/SUMMARY.md`](overlap-suite/SUMMARY.md) (pure Python 3.12 standard library, no third-party packages). Place the verified external inputs outside the checkout (`retagged/dswp-2014-2016-retagged-maor-2025.csv`, `S01/sperm-whale-dialogues.csv`, and the 21 `S06` v2 `.mat` files under `S06/` matching [`overlap-turn.sha256`](overlap-turn.sha256)).
 
 ```sh
+
+## Days between dates
+
+T-1663 · [Page](../theories/current/encounter-gap.md) · [shares by days](encounter-gap/curve.csv) · [pages and their dates](encounter-gap/pages.csv) · [output](encounter-gap/output.txt)
+
+Needs Python 3.11 or later with NumPy and openpyxl. From the repository root:
+
+```sh
+python -s -E experiments/encounter-gap/encounter_gap.py
+```
+
+It downloads four public tables (about 9 MB) to `data/encounter-gap`, checks their SHA-256 and takes under a minute. Expect output identical to `output.txt`: 630, 96 and 371 dates, and for the 13 dates of S01 4 groups by recorded unit and 1 by field log or photographed whale.
+
 # 1. Verify hashes and run Iteration 1 self-tests, primary scorer, and zero-shared-code checker
 (cd /path/to/inputs && sha256sum -c /path/to/whales2human/experiments/overlap-turn.sha256)
 python3 -I experiments/overlap_turn.py --selftest
@@ -41711,4 +41726,30 @@ P="$D/env/bin/python"; E=experiments/far-depth
 ```
 
 Expect +0.0137, p .908 and +0.0014, p .545, both `weaker than for close companions`.
+
+## Distinguishing three openings
+
+[T02 · A change on the third opening](../theories/current/third-contour.md) · [Plan](third-contour-plan.md) · @ZabelinK with OpenAI Codex. The movement test stopped at the acoustic check. Only two hash-pinned local tables under `$D` are needed. Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment) aab40e2 at `S19A/retagged.csv` and Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) 7228c8e at `S01/sperm-whale-dialogues.csv`. Use the same duration limits as #1371. No sensor files. Tested on CPython 3.13 with NumPy 2.5.5 and SciPy 1.18.1 in an isolated environment. The last two scripts use the standard library only.
+
+```sh
+python3 -I -B experiments/third_contour.py "$D"
+python3 -I -B experiments/third_contour_bounds.py "$D"
+python3 -I -B experiments/third_contour_grid.py "$D"
+python3 -I -B experiments/third_contour_trade.py
+```
+
+Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
+
+## Evidence for a split opening
+
+[T02 · Can a response to an emerging split be detected?](../theories/current/rhythm-evidence.md) · [Plan](rhythm-evidence-plan.md) · @ZabelinK with OpenAI Codex. CPython 3.13, NumPy 2.5.5 for the optional power check. Run with assertions enabled in an isolated environment. No movement or wearer responses used. Under `$D` provide [S01](../SOURCES.md#s01-dominica-dialogues) `S01/DominicaCodas.csv`, `S01/sperm-whale-dialogues.csv` (Sharma et al.) and [S19A](../SOURCES.md#s19a-retagged-deployment) `S19A/retagged.csv` (Assayag et al.). Reuse #1371 end limits. The two archives share recordings.
+
+```sh
+python3 -I -B experiments/recognition_tests.py
+python3 -I -B experiments/recognition_history.py "$D"
+python3 -I -B experiments/rhythm_evidence_power.py
+python3 -I -B experiments/rhythm_evidence.py "$D" --power --detail
+```
+
+The [historical check](rhythm-evidence-history.md) gives 4,109 donors and a Brier advantage of .001655 over the 50 ms timing control. Expect 1,471 earlier and 269 later episodes, plus 87 on the EC2 date. The earlier concentration limit fails. Without flags the last script prints exposure, divergence and classification diagnostics. Add `--power` for the [optimal power calculation](rhythm-evidence-power.md). Primary intervals in hundred-millionths are 21075502 to 21119275 and 15041956 to 15074319. Add `--detail` for concentration, sign and mark-free windows examined after the gate failed.
 
