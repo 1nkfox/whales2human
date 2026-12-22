@@ -17453,3 +17453,35 @@ excesses in ms would reject an endpoint. Negative infinity means no
 comparison. The deletion lines hold membership fixed. A skipped refit
 there means the original maximum remains attainable by restriction.
 
+## Signed pitch lead
+
+[Plan](sweep-lag-plan.md) · [Report](../theories/failed/sweep-lag.md) ·
+[Assayag et al.](../SOURCES.md#s19a-retagged-deployment) and
+[Jacobs et al.](../SOURCES.md#s06-depth-and-posture).
+
+Run from the repository root in Python 3.11+ with NumPy and SciPy
+(tested on 3.14.6, 2.5.5 and 1.18.1). Reuse a private input folder
+or download the table and twelve files from the 3 GB archive.
+The script checks SHA-256 against the table pin and translator manifest.
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fsSL https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/v2.zip"
+for t in 14_106a 14_114a 14_119a 15_061b 15_078a 15_085a 15_090a 15_091a 15_097a 15_100a 16_103a 16_115b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+python3 -IB experiments/sweep_lag.py "$D" "$D/forecasts.tsv"
+python3 -IB experiments/sweep_lag_check.py "$D" "$D/forecasts.tsv"
+```
+
+Use a new output path each time. Forecasts include tag times and stay private.
+For each panel read history, added rhythm, half-rotation and
+zero MAE, gain, fractional gain, average slope, smallest and largest
+gain after deleting a scored date and number of winning dates.
+Expect 595 rows and .036663159 versus .036782821 on the signed
+panel. A separate program checks 2,602 targets across five panels.
+

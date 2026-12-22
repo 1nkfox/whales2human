@@ -338,5 +338,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-761 · Recover a masked length class](date-transfer.md) | Pacific ending-emphasis error fell from .13683 to .08124 and dispersion error from .21945 to .18780. Both rose in Dominica. None of four transfers passed all controls. | Test the Pacific patterns on new field seasons with independent assignment and matched sampling effort. |
 | [T-766 · Click order across receivers](audio-index.md) | Shape, energy and delayed windows each recovered 10/22 exact orders on two receivers. | Use synchronized unclipped receivers on another day and blinded marks, with the same energy and late controls. |
 | [T-770 · Which features carry into a wearer reply?](repeat-transfer.md) | Matching counts, opening range and a stretched ending all increased wearer error. After count changes the turn update saved .03095 Brier points on 25 but lost .01194 without March 19. | Test new localized exchanges with changed and unchanged counts matched on prior activity. |
+| [T-777 · Signed pitch lead](sweep-lag.md) | On ten dates signed error rose from .036663 to .036783. Zero gave .021192. | Count both transitions, calibrate motion timing and require independent source attribution. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

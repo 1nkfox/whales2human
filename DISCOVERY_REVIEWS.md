@@ -968,3 +968,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#774](https://github.com/DenisSergeevitch/whales2human/pull/774). No discovery changed. [T-606 One-sided range](theories/current/one-sided-range.md) found that either wearer remains compatible with the 15 candidate returns under the primary timing and depth assumptions. Adding 49 other links did not narrow the distance limits. No recipient behavior was forecast.*
 
+*Reviewed 2026-12-21 in [#777](https://github.com/DenisSergeevitch/whales2human/pull/777). No discovery changed. [Signed pitch lead](theories/failed/sweep-lag.md) used overlapping data. On ten dates signed error rose from .036663 to .036783. Zero gave .021192.*
+
