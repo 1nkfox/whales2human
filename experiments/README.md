@@ -24904,6 +24904,31 @@ python3 -IB experiments/coda_816.py "$RETAG" --dates
 python3 -IB experiments/coda_816_check.py "$RETAG"
 ```
 
+## Coda 819
+
+[Do two roles share a running click budget?](../theories/failed/coda-819.md) · [Plan](https://github.com/weals-theater/whales2human/blob/168f0e9a759da0ddc3d9e17805c118790d09ae78/experiments/voicerun-plan.md)
+
+Python 3.11+. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment) outside the checkout. S19A at aab40e2, dswp-2014-2016-retagged-maor-2025.csv. The repository has an Apache 2.0 license. Separate dataset terms are unclear. Set the shell variables to the paths in the stated order. Both programs check SHA-256. Original terms apply. Keep inputs outside Git.
+
+```sh
+python3 -IB experiments/coda_819.py "$RETAG"
+python3 -IB experiments/coda_819_check.py "$RETAG"
+```
+
+Expect file 3933 14 and later main2 23 7 12.5359975 11.5971585. Flow lines give selected calls and REC counts. Day and panel lines report observed then comparison values. Apart excludes near coincidences. Worst identifies the least favorable excerpt. The minimum and maximum refer to single-date omission gains.
+
+### After review
+
+Run the additional [review checks](https://github.com/DenisSergeevitch/whales2human/pull/819#pullrequestreview-6453496380) with the same source paths and both original scripts present.
+
+```sh
+python3 -IB experiments/coda_819_revise.py "$RETAG"
+```
+
+The support lines show period, date, REC, mixed flag, possible double credit and number of distinct H1 and H2 losses. Case lines list test number, observed, comparison and gain. Date and omit lines report the underlying means and every date deletion. All, clear, aligned, mixed, variable and variableClear follow the report. H1 additionally prints count-only and attainable minimum differences. H2 additionally prints its attainable minimum. Expect 51 aligned dual-credit links in the source, four broad flags among eligible excerpts and later clear 3 19 7 0.9977952 0.6686603.
+
+The same review command also prints the full-sample H2 date bootstrap. Expect 46,656 and 823,543 ordered resamples. The central 95% ranges for observed minus rotated are [−1.1764, 0.1911] and [0.0719, 2.0209] clicks.
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
