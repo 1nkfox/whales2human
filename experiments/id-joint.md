@@ -100,6 +100,36 @@ cannot establish which whale called, heard a signal or responded.
 A transfer test needs independently localized sources on new days,
 unregistered individuals and continuous audio.
 
+## Changing the training source after scoring
+
+Keep all decisions and thresholds fixed except the grouping fit.
+Replace the S04 training set with 2,564 annotated windows from 33
+[S62R](../SOURCES.md#s62r-remote-codas) Remote files shared by
+Gubnitsky et al., Project CETI, DSWP and Haifa. Also concatenate the
+training sets without reweighting. The 2005 test set is unchanged.
+These results cannot validate a choice between training sources.
+
+| Training | Correct / grouped | Correct / named | Row pairs | Recall | Masked all | Masked after grouping |
+|---|---:|---:|---:|---:|---:|---:|
+| S04 |15/15|9/10|6|11.69%|7/154|7/30|
+| Remote |23/24|14/15|8|18.18%|8/154|8/46|
+| Both |20/21|12/13|7|15.58%|7/154|7/40|
+
+With Remote alone, dropping each date's decisions left 14.81–21.88%
+recall. No fit reached 20% overall. The conditional false acceptance
+rate exceeded 10% for all three fits. The primary comparison and
+its failure stand. A separate FFT-based implementation verified
+the original joint counts and the prototype reproduced the same 15
+grouping decisions.
+
+As an additional control, take all complete labelled clips having no
+exact PCM link to any other crop. Pool the same eligible windows
+within each single row. Among 220 windows from 73 clips on eight
+dates, S04 proposed a split once and gave it two names. Neither
+alternative proposed a split. One annotated row cannot exclude
+additional unmarked callers. This control does not measure continuous
+false alarms.
+
 ## Replay
 
 Follow #1399 for S01 and S07 inputs and #1472 for the 27 S04 launch
@@ -116,6 +146,9 @@ bootstrap=$(mktemp experiments/bootstrap.XXXXXX)
 git show cb5466deb0b5217f1fb488a4be9c5afc86b308c1:experiments/id_bootstrap.py > "$bootstrap"
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_joint.py export ../inputs |
   ../inputs/env/bin/python -IB experiments/id_joint.py score ../inputs "$bootstrap"
+# Optional post hoc comparison with the #1472 Remote files present.
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_joint.py export ../inputs |
+  ../inputs/env/bin/python -IB experiments/id_joint.py transport ../inputs "$bootstrap"
 rm "$bootstrap"
 ```
 

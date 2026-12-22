@@ -237,6 +237,41 @@ def report(tag, data):
           ratio(total("masked"), 2*total("on_pos")))
 
 
+def transport(root, info, h, train, test):
+    """Post hoc training-source comparison and single-row control."""
+    audio = recordings(root)
+    linked = {u for a, b, _ in exact_links(audio) for u in (a, b)}
+    controls = []
+    for i, (day, name, n, ticks, _) in info.items():
+        if i in linked or len(ticks) != n:
+            continue
+        refs = defaultdict(list)
+        for date, label, _, _, peak in info.values():
+            if date != day:
+                refs[label].append(peak)
+        gallery = {k: np.median(v) for k, v in refs.items()}
+        for k in range(n-3):
+            t = ticks[k:k+4]
+            if t[-1]-t[0] > 26460 or min(np.diff(t)) <= 264.6:
+                continue
+            controls.append(dict(pair=(i, i), day=day, strict=True, y=0,
+                                 names=(name, name), x=native(audio[i], t, h),
+                                 gallery=gallery, curves=[curve(audio[i], q) for q in t]))
+    print("single rows", len(controls), len({r["pair"] for r in controls}),
+          Counter(r["day"] for r in controls))
+    remote = h["load"](root, True)[0]
+    assert len(remote) == 2564 and len(controls) == 220
+    samples = test + controls
+    assert all(r["x"] is not None for r in samples)
+    for label, rows in [("S04", train), ("Remote", remote), ("both", train+remote)]:
+        pred = h["predict"](rows, samples)[:, 2]
+        data = [outcome(r, int(q)) for r, q in zip(samples, pred)]
+        for scope, sub in [("main", data[:len(test)]), ("single", data[len(test):])]:
+            report(label+scope, sub)
+            for day in sorted({v["day"] for v in sub}):
+                report(label+scope+" omit "+day, [v for v in sub if v["day"] != day])
+
+
 def score(root, bootstrap):
     h = pinned(bootstrap, "7efdfd5c51ec6dbacb2924e787ae886c41458bb83b144f6ea6e6fa97eaaf89e9")
     raw = sys.stdin.buffer.read()
@@ -247,6 +282,8 @@ def score(root, bootstrap):
     assert Counter(r["y"] for r in test if r["strict"]) == {0: 63, 1: 57, 2: 15}
     train = h["load"](root, False)[0]
     assert len(train) == 2062
+    if sys.argv[1] == "transport":
+        return transport(root, info, h, train, test)
     valid = np.array([r["x"] is not None for r in test])
     print("missing features", sum(~valid))
     pred = np.zeros((len(test), 2), int)
@@ -264,6 +301,6 @@ def score(root, bootstrap):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[1] != "score":
-        raise SystemExit("Use export INPUTS or score INPUTS BOOTSTRAP")
+    if len(sys.argv) != 4 or sys.argv[1] not in ("score", "transport"):
+        raise SystemExit("Use export INPUTS or {score,transport} INPUTS BOOTSTRAP")
     score(Path(sys.argv[2]), Path(sys.argv[3]))
