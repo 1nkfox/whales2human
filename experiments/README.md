@@ -876,6 +876,23 @@ Expected: with the published offsets (119a/b −1870.161, 078a/c −2466.838, 09
 Check the best possible evidence from masked absolute waits and visit counts. Reproduce finite power bounds and repeated-group limits.
 
 
+### W02 at the end of a tag record
+
+[Plan](w02-right-edge-plan.md) · [Result](../discoveries/dive-right-edge.md) · [#1499](https://github.com/DenisSergeevitch/whales2human/pull/1499).
+Use the original S01 dialogue CSV and all 12 launch S06 v2 files,
+verified against [inputs.sha256](inputs.sha256). Requires NumPy and SciPy.
+
+```sh
+python3 -IB experiments/w02_right_edge.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
+python3 -IB experiments/w02_right_edge_check.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
+```
+
+Expect identical outputs, with 56 annotated prefixes at the edge, zero
+credited to the wearer, zero added excursions, sound 42/45 versus descent
+43/45, and combined risk-gap bounds both 87/100. The coverage-gated
+selector recovers 44/45 published locators (1550 in place of 1553).
+Both readers keep all 45 published rows as the fully covered cohort.
+
 ### W02 measurement check
 
 [Five March disagreements](../discoveries/dive-measurement.md) ·
@@ -1270,6 +1287,28 @@ python -IB experiments/w03_delayed_pick.py /path/to/sperm-whale-dialogues.csv --
 ```
 
 Expect two scored pairs and agreement in all 5,298 candidate comparisons. With free groupings, 2/4 direct fits allow B1 at or after A2 for rows 1784/1785. The original grouping takes a 44.65160 ms correction of A2 to tie. For 1917/1918, 0/4 direct fits and 0/1,260 candidates in each of the single late-pick families allow the order. Add the `--details` option to list all rejected assignments.
+
+## W03 partially shared marks
+
+[Plan](w03-shared-marks-plan.md) · [Result](../theories/current/w03-shared-marks.md).
+
+Use Python 3.11+ and the two pinned CSVs in [inputs.sha256](inputs.sha256).
+The first input is the [S01 dialogue table](../SOURCES.md#s01-dominica-dialogues).
+The second is the [S19A retagged table](../SOURCES.md#s19a-retagged-deployment).
+Keep the inputs and output files outside the checkout.
+
+```sh
+python3 -IB experiments/w03_shared_marks.py "$D/S01.csv" "$D/S19A.csv" --output "$D/w03-score.json"
+python3 -IB experiments/w03_shared_marks_check.py "$D/S01.csv" "$D/S19A.csv" --output "$D/w03-check.json"
+```
+
+Expect identical JSON outputs. S01 has **166** close pairs, **3** flags at
+2 ms and a mean **0.7** flags over ten displacements. Equal-date excess is
+**0.8627 percentage points**, below the **5-point** threshold. At 1 and
+5 ms the excesses are **+1.0886** and **−0.4105** points. In the 13 tagged
+W03 pairs, the before and after comparison is **2/3 near vs 0/10 far**.
+S19A has **0/4** flags and none at displaced offsets. The output includes
+every pair, shift count, date deletion and gate count.
 
 ## W03 robustness
 
@@ -6396,6 +6435,23 @@ ID, calls, dates and rates. Keep these local details outside Git.
 The second program prints calls, names, days, full accuracy, chance,
 single-reference accuracy and most frequent error. Pair lines give
 IDs, calls, unit accuracy, unit chance and cohort-restricted accuracy.
+
+## Caller variability
+
+[T02 · #1501](../theories/failed/caller-variability.md) · [Frozen plan](caller-variability/plan.md).
+Use Python 3.11+ and the pinned [historical S01 CSV](../SOURCES.md#s01-dominica-dialogues)
+from the preceding section. Keep local files in the scratch directory.
+
+```sh
+python3 -IB experiments/caller-variability/score.py "$D/DominicaCodas.csv" --out "$D/caller-variability.json"
+python3 -IB experiments/caller-variability/check.py "$D/DominicaCodas.csv" "$D/caller-variability.json"
+```
+
+Expect 640 unique calls and 1,039 decisions on 17 dates. Shared vs
+individual spread scores are 0.615091 vs 0.641754. The independent
+check matches all decisions and date refits. The audit JSON retains
+each pair of candidate IDs, source line (header = 1), annotated ID,
+predicted IDs and credit for both models.
 
 ## Caller identification across dates
 
