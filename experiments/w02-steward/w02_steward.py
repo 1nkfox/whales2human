@@ -47,6 +47,7 @@ REQUEST_TRIPS, REQUEST_DATES = 20, 3
 SHARED_S = 120.0
 OFFSET_TOL_S = 2.0  # a holder offset further than this from the coda estimate is a disagreement
 SALT_TAG = b"W02 trip-table salt\n"
+LOOSE = "trips on tags lacking a common clock with another tag of their date that has trips"
 
 
 # ------------------------------------------------------------------ input reading (new)
@@ -363,15 +364,16 @@ def pair_offsets(calls, tags, dates):
 
 
 def clocks(meta, offs, trips):
-    """A common clock per date. For each same-date tag pair the offset is the coda estimate of the
+    """Common clocks per date. For each same-date tag pair the offset is the coda estimate of the
     duplicate screen if there is one, otherwise the holder's offsets (common = tag clock + offset,
-    so t_y - t_x = offset_x - offset_y). Tags are visited in sorted key order, never file order."""
+    so t_y - t_x = offset_x - offset_y). Tags joined by offsets, directly or through other tags of
+    the date, form one clock group. Tags are visited in sorted key order, never file order."""
     hold = {m["tag"]: m["offset"] for m in meta}
     has = Counter(e["tag"] for e in trips)
     bydate = defaultdict(list)
     for m in meta:
         bydate[m["date"]].append(m["tag"])
-    pair, info, loose = {}, Counter(), set()
+    pair, info = {}, Counter()
     for tl in bydate.values():
         tl = sorted(tl)
         for i, x in enumerate(tl):
@@ -387,15 +389,12 @@ def clocks(meta, offs, trips):
                 elif hol is not None:
                     pair[(x, y)] = hol
                     info["by holder offsets only"] += 1
-                elif has[x] and has[y]:
-                    info["with trips and no offset"] += 1
-                    loose |= {x, y}
-    shift = {}  # common time of a tag-clock time t on tag y = t - shift[y]
+    shift, group = {}, {}  # common time of a tag-clock time t on tag y = t - shift[y]
     for tl in bydate.values():
         for s in sorted(tl):
             if s in shift:
                 continue
-            shift[s], todo = 0.0, [s]
+            shift[s], group[s], todo = 0.0, s, [s]
             while todo:
                 x = todo.pop(0)
                 for y in sorted(tl):
@@ -407,16 +406,26 @@ def clocks(meta, offs, trips):
                         shift[y] = shift[x] - pair[(y, x)]
                     else:
                         continue
+                    group[y] = s
                     todo.append(y)
-    info["trips on tags without a common clock"] = sum(has[t] for t in loose)
-    return {"pair": pair, "shift": shift, "info": info}
+    loose = set()
+    for tl in bydate.values():
+        tl = sorted(t for t in tl if has[t])
+        for i, x in enumerate(tl):
+            for y in tl[i + 1:]:
+                if group[x] != group[y]:
+                    info["pairs with trips and no common clock"] += 1
+                    loose |= {x, y}
+    info[LOOSE] = sum(has[t] for t in loose)
+    return {"pair": pair, "shift": shift, "group": group, "info": info}
 
 
 def shared_once(trips, clock):
-    """One trip per shared descent. Trips on two tags of one date whose fifth clicks lie within
-    120 s on the common clock are linked, chains are joined, and the earliest trip of each chain on
-    the common clock is kept (on an exact tie, the smaller SHA-256 of the coda key). Tags without
-    a common clock are never linked and never dropped. Independent of the order of input rows."""
+    """One trip per shared descent. Trips on two tags of one clock group whose fifth clicks lie within
+    120 s on the common clock are linked (offset of the pair if it has one, else through the group),
+    chains are joined, and the earliest trip of each chain on the common clock is kept (on an exact
+    tie, the smaller SHA-256 of the coda key). Tags in different clock groups are never linked and
+    never dropped. Independent of the order of input rows."""
     parent = list(range(len(trips)))
 
     def find(i):
@@ -428,23 +437,29 @@ def shared_once(trips, clock):
     by_tag = defaultdict(list)
     for i, e in enumerate(trips):
         by_tag[e["tag"]].append(i)
+    group, shift, pair = clock["group"], clock["shift"], clock["pair"]
     links = overlap = 0
-    for (x, y), off in sorted(clock["pair"].items()):
-        for i in by_tag.get(x, []):
-            for j in by_tag.get(y, []):
-                sep = abs((trips[j]["t5"] - off) - trips[i]["t5"])
-                if sep <= SHARED_S:
-                    links += 1
-                    parent[find(j)] = find(i)
-                elif sep < 1200:
-                    overlap += 1
+    tags = sorted(by_tag)
+    for a, x in enumerate(tags):
+        for y in tags[a + 1:]:
+            if group.get(x) is None or group.get(x) != group.get(y):
+                continue
+            off = pair.get((x, y), shift[y] - shift[x])  # t_y - t_x for one instant
+            for i in by_tag[x]:
+                for j in by_tag[y]:
+                    sep = abs((trips[j]["t5"] - off) - trips[i]["t5"])
+                    if sep <= SHARED_S:
+                        links += 1
+                        parent[find(j)] = find(i)
+                    elif sep < 1200:
+                        overlap += 1
     groups = defaultdict(list)
     for i in range(len(trips)):
         groups[find(i)].append(i)
 
     def key(i):
         e = trips[i]
-        return e["t5"] - clock["shift"][e["tag"]], hashlib.sha256(e["row"].encode()).hexdigest()
+        return e["t5"] - shift[e["tag"]], hashlib.sha256(e["row"].encode()).hexdigest()
 
     keep = sorted(min(g, key=key) for g in groups.values())
     return [trips[i] for i in keep], {"linked trip pairs": links, "other pairs with overlapping windows": overlap}
@@ -525,10 +540,10 @@ def header(res, mode):
     print(f"clock offsets: {c['same-date tag pairs']} same-date tag pairs; {c['by shared codas']} aligned by shared "
           f"codas, {c['by holder offsets only']} by holder offsets only; holder offsets disagree with the coda "
           f"estimate (> {OFFSET_TOL_S:g} s, coda estimate used) on {c['holder offsets disagree']}; "
-          f"pairs with trips and no offset {c['with trips and no offset']}")
-    if c["with trips and no offset"]:
-        print(f"  WARNING: {c['trips on tags without a common clock']} trips are on tags of one date with no common "
-              "clock, so shared descents there cannot be found. The plan asks for clock_offset_s on every such tag.")
+          f"same-date pairs of tags with trips and no common clock {c['pairs with trips and no common clock']}")
+    if c["pairs with trips and no common clock"]:
+        print(f"  WARNING: {c[LOOSE]} trips are on tags lacking a common clock with another tag of their date that "
+              "has trips, so shared descents there cannot be found. The plan asks for clock_offset_s on every such tag.")
     if c["holder offsets disagree"]:
         print("  WARNING: check clock_offset_s; tag-on wall-clock times can be off by an hour.")
     tr = res["trips"]
@@ -584,17 +599,21 @@ def score(res):
     print(request(res))
     if res["spent"]:
         print("  (spent dates: a replay, not a held test)")
-    print(f"undetermined (missing depth in the window, no surfacing seen; excluded): {len(und)}")
+    gaps = sum(e["gap"] for e in res["trips"])
+    print(f"undetermined (missing depth in the window, no surfacing seen; excluded): {len(und)} "
+          f"of {gaps} trips with a gap in their window")
     if und:
         print(f"  with them away: {line(ev + [dict(e, away=1) for e in und])}")
         print(f"  with them back: {line(ev + [dict(e, away=0) for e in und])}")
+    if gaps:
+        print(f"  without every trip with a gap (outcome-blind): {line([e for e in ev if not e['gap']])}")
     print("\nreported beside the verdict, not deciding it:")
     once = [e for e in res["once"] if e["away"] is not None]
     lk = res["links"]
     print(f"  shared descents counted once: {line(once)}")
     print(f"  ({lk['linked trip pairs']} linked trip pairs; {lk['other pairs with overlapping windows']} other trip "
-          f"pairs on aligned tags with overlapping 20-min windows; "
-          f"{res['clock']['info']['trips on tags without a common clock']} trips on tags without a common clock)")
+          f"pairs on tags with a common clock whose 20-min windows overlap; "
+          f"{res['clock']['info'][LOOSE]} {LOOSE})")
     if ev:
         ok = sum(e["fast"] == e["away"] for e in ev)
         lo = beta.ppf(0.025, ok, len(ev) - ok + 1) if ok else 0.0

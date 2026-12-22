@@ -107,11 +107,13 @@ def rewrite(src, dst, edit_tags=None, edit_codas=None, reverse=False):
     return dst
 
 
-def synthetic(work, name="synthetic", gap=False, extra=False, t2_offset=100.0):
+def synthetic(work, name="synthetic", gap=False, extra=False, chain=False, t2_offset=100.0):
     """A fresh-looking data set: 4 tags on 3 dates in 2019. Tags t1 and t2 ride two whales of one
     group (t2's clock runs 100 s behind; the holder gives the offsets). Each tag hears both whales.
     gap: the surfacing after t3's second excursion is missing from its depth file.
-    extra: a tag t5 on t3's date, with its own codas and no clock offset."""
+    extra: a tag t5 on t3's date, with its own codas and no clock offset.
+    chain: also a tag t6 on that date with no wearer codas; it hears the whales of t3 and t5, so t3
+    and t5 share a common clock only through t6."""
     import numpy as np
     root = Path(work) / name
     if root.exists():
@@ -131,6 +133,8 @@ def synthetic(work, name="synthetic", gap=False, extra=False, t2_offset=100.0):
             "t4": ("2019-06-09", None)}
     if extra:
         plan["t5"] = ("2019-06-04", None)
+    if chain:
+        plan["t6"] = ("2019-06-04", None)
     tags, codas, cid = [], [], 0
     for tag, (date, off) in plan.items():
         lag = 100.0 if tag == "t2" else 0.0  # tag time = common time - lag
@@ -143,6 +147,12 @@ def synthetic(work, name="synthetic", gap=False, extra=False, t2_offset=100.0):
             fh.write("depth_m\n" + "".join(v + "\n" for v in zz))
         tags.append([tag, date, f"depth/{tag}.csv", repr(fs), "0", "", "" if off is None else repr(off)])
         for start, long in starts:
+            if tag == "t6":  # hears whales A and B (as t3 does) and t5's whale, makes no coda itself
+                for t, g in ((start + 40.0, 0.1), (start + 43.0, 0.1), (start + 40.0, 0.11)):
+                    cid += 1
+                    gaps = " ".join(map(repr, [g if long else g + 0.1] * 4))
+                    codas.append([tag, f"c{cid}", "0", repr(t), gaps, ""])
+                continue
             if tag == "t5":  # its own whale, with gaps no other tag shares
                 cid += 1
                 gaps = " ".join(map(repr, [0.11] * 4 if long else [0.21] * 4))
@@ -256,7 +266,7 @@ def main():
                   (44, 44, [1553], [1550]))
             info = res["clock"]["info"]
             check("dev same-date pairs without a common clock (106a/b, 078a/b, 078b/c), trips on them",
-                  (info["with trips and no offset"], info["trips on tags without a common clock"]), (3, 9))
+                  (info["pairs with trips and no common clock"], info[R.LOOSE]), (3, 9))
         if which == "a1":
             sw103 = sorted(int(e["row"][1:]) for e in ev if e["tag"] == "sw103a")
             check("a1 sw103a S19A lines", sw103, [3092, 3120, 3173, 3189])
@@ -350,6 +360,8 @@ def main():
     res = R.run(gp)
     check("gap: one trip undetermined and excluded, never scored away",
           (len(res["undetermined"]), len(res["events"]), res["undetermined"][0]["fast"]), (1, 26, 0))
+    check("gap: outcome-blind line without every trip with a gap",
+          "without every trip with a gap (outcome-blind): 26 trips" in out, True)
     check("gap: bounds printed (undetermined set away and back)",
           ("with them away: 27 trips" in out and "slower 1/12 away" in out and "with them back: 27 trips" in out), True)
     check("gap: output holds no keys, clock times, depths or dates", leaks(out, res), [])
@@ -358,10 +370,16 @@ def main():
     res = R.run(un)
     info = res["clock"]["info"]
     check("unaligned: t3 and t5 share a day with no offset; both kept, not linked",
-          (len(res["events"]), info["with trips and no offset"], info["trips on tags without a common clock"],
+          (len(res["events"]), info["pairs with trips and no common clock"], info[R.LOOSE],
            len(res["once"])), (35, 1, 14, 28))
     code, out = run_cli("--inventory", str(un))
-    check("unaligned: inventory warns", "WARNING: 14 trips are on tags of one date with no common clock" in out, True)
+    check("unaligned: inventory warns", "WARNING: 14 trips are on tags lacking a common clock" in out, True)
+    ch = synthetic(work, "synthetic-chain", extra=True, chain=True)
+    res = R.run(ch)
+    info = res["clock"]["info"]
+    check("chain: t3 and t5 share a common clock only through t6; their shared descents are linked",
+          (len(res["events"]), info["pairs with trips and no common clock"], info[R.LOOSE], res["links"]["linked trip pairs"],
+           len(res["once"])), (35, 0, 0, 14, 21))
 
     print("\n== bad inputs: a message, no traceback, no path")
     bad = rewrite(syn, work / "synthetic-bad", lambda r: dict(r, depth_file="depth/none.csv") if r["tag"] == "t3" else r)

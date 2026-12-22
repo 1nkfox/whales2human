@@ -42,7 +42,7 @@
 | `release_s` | Optional. When the tag came off the animal, on the tag clock, from tag records; not the recovery time. The script stops 30 s before it, and in any case 60 s after the last sample deeper than 10 m. Leave blank if unknown |
 | `clock_offset_s` | Required when two tags share a date: seconds to add to this tag's clock to reach a clock common to that date. Do not take it from tag-on wall-clock times without checking it against shared codas: in the public 2015 data those are off by one hour for two pairs. Where the script can estimate an offset from shared codas it uses its own estimate and prints how many of yours disagree |
 
-Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, positive downwards. Leave a line blank for a missing sample. A trip whose 20-minute window contains a gap and no observed surfacing is excluded as undetermined, and the score prints the verdict with such trips counted as away and as back; the script never treats a gap as time at depth. Any regular rate works; W02 used 10 Hz. At 2 Hz or below the median smoothing has no effect; at 2.5–6 Hz it spans 0.6–1.2 s (plan, "Which rule is frozen" and amendment 2).
+Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, positive downwards. Leave a line blank for a missing sample. A trip whose 20-minute window contains a gap and no observed surfacing is excluded as undetermined, and the score prints the verdict with such trips counted as away and as back, and without every trip that has a gap. A gap is never scored as time at depth, but a gap over a surfacing still joins the excursions on either side of it, which can only lose trips. Any regular rate works; W02 used 10 Hz. At 2 Hz or below the median smoothing has no effect; at 2.5–6 Hz it spans 0.6–1.2 s (plan, "Which rule is frozen" and amendment 2).
 
 `codas.csv`, one row per coda:
 
@@ -64,13 +64,13 @@ Depth file: a header line `depth_m`, then one value per sample at `fs_hz`, posit
 
 ## For the maintainer
 
-**What is frozen.** The rule and the verdict are the ones #876 tested ([`w02-later-plan.md`](../w02-later-plan.md), implemented by [`w02_later.py`](../w02_later.py) at the #876 merge), on all trips. The runner copies its selection and scoring code. Beside the verdict it prints the count with each descent shared by two tagged whales counted once, which #876's second review asked to see, using the 120 s link of #876's post hoc review script, and how many trips are on tags of one day without a common clock. The [plan](plan.md) also fixes the order of a run: an outcome-blind inventory as often as needed, posted publicly, then a single score run on the same input hashes. Its amendment 2 lists every change made after two reviews, before any holder data, and every difference between the plan text and the code.
+**What is frozen.** The rule and the verdict are the ones #876 tested ([`w02-later-plan.md`](../w02-later-plan.md), implemented by [`w02_later.py`](../w02_later.py) at the #876 merge), on all trips. The runner copies its selection and scoring code. Beside the verdict it prints the count with each descent shared by two tagged whales counted once, which #876's second review asked to see, using the 120 s link of #876's post hoc review script, and how many trips are on tags lacking a common clock with another tag of their date that has trips. The [plan](plan.md) also fixes the order of a run: an outcome-blind inventory as often as needed, posted publicly, then a single score run on the same input hashes. Its amendment 2 lists every change made after two internal reviews (separate Claude sessions for the same owner, not public), before any holder data, and every difference between the plan text and the code.
 
-**Self-test.** `self_test.py` converts #876's public inputs and runs the runner on them. It reproduces every published count: development 19/20 against 2/25, sound 42/45, movement 43/45, within-tag expectation 26.24, and 44 of 45 manifest rows (1550 for 1553); later dates 14 trips, 9/9 against 2/5, p 0.02747, HELD; with sw103a 18 trips, 9/9 against 4/9, 14/18, movement 16/18, p 0.01471, WEAKENED. It also reproduces #876's readouts: Clopper–Pearson 52.4–93.6 %, always "away" 13/18, the 6 disagreements, without 1 April FAILED, the two shared 1 April descents, one trip per shared descent (16 trips, p 0.0288), and the 30-minute sensitivity on step 1 (14 trips, HELD). The runner's trips are identical to `w02_later.py`'s, trip by trip. Without `--allow-spent` it refuses these dates. 86 checks, all pass; those marked "regression pin" pin the runner's own new numbers.
+**Self-test.** `self_test.py` converts #876's public inputs and runs the runner on them. It reproduces every published count: development 19/20 against 2/25, sound 42/45, movement 43/45, within-tag expectation 26.24, and 44 of 45 manifest rows (1550 for 1553); later dates 14 trips, 9/9 against 2/5, p 0.02747, HELD; with sw103a 18 trips, 9/9 against 4/9, 14/18, movement 16/18, p 0.01471, WEAKENED. It also reproduces #876's readouts: Clopper–Pearson 52.4–93.6 %, always "away" 13/18, the 6 disagreements, without 1 April FAILED, the two shared 1 April descents, one trip per shared descent (16 trips, p 0.0288), and the 30-minute sensitivity on step 1 (14 trips, HELD). The runner's trips are identical to `w02_later.py`'s, trip by trip. Without `--allow-spent` it refuses these dates. 88 checks, all pass; those marked "regression pin" pin the runner's own new numbers.
 
 **A latent issue in the merged code.** `w02_later.py` counts a missing depth sample as deeper than 10 m, so a surfacing inside a gap would be scored as a 20-minute stay. None of the 22 public depth files has a missing sample, so this never acted on #876's numbers. The runner treats such a trip as undetermined (plan, amendment 2); `w02_later.py` is not edited here.
 
-**How a result would be recorded.** We would put the holder's printouts, unedited, into a new PR under `experiments/w02-steward/`, with a LOG row, a DISCOVERY_REVIEWS entry and a "held test on new tags" section in [dive.md](../../discoveries/dive.md). The runner hash in the printout must equal the committed file's, and the score printout must show the same input hashes as the inventory posted before it. We would propose moving CALLER from *found* to *held* only if the verdict is HELD, the plan's request is met, the inventory was posted before the score run, and a second analyst named by the maintainer re-ran the package on the inputs under the holder's terms and reproduced every hash and count. Otherwise we would record the result without proposing a bar change. The decision would stay with the maintainer.
+**How a result would be recorded.** We would put the holder's printouts, unedited, into a new PR under `experiments/w02-steward/`, with a LOG row, a DISCOVERY_REVIEWS entry and a "held test on new tags" section in [dive.md](../../discoveries/dive.md). The runner hash in the printout must equal the committed file's, and the score printout must show the same input hashes as the inventory posted before it. We would propose moving CALLER from *found* to *held* only if the verdict is HELD, the count with shared descents counted once is HELD too, the plan's request is met, the inventory was posted before the score run, and a second analyst named by the maintainer re-ran the package on the inputs under the holder's terms and reproduced every hash and count. If the verdict is HELD but the shared-descents count is not, we would report it as held on the frozen rule with that qualification. Otherwise we would record the result without proposing a bar change. The decision would stay with the maintainer.
 
 **What it can show.** That the opening forecast held, or did not, on recordings that were not used to choose the rule, under the same thresholds as #876.
 
@@ -98,18 +98,18 @@ Set `D` to a folder that holds `S01/sperm-whale-dialogues.csv`, `S01/retag.csv` 
 (cd "$D" && shasum -a 256 -c -) < experiments/w02-later.sha256
 python3 -I experiments/w02-steward/power.py                     # design calculation 1
 python3 -I experiments/w02-steward/self_test.py --dialogues "$D/S01/sperm-whale-dialogues.csv" \
-    --retag "$D/S01/retag.csv" --tags "$D/S06" --work "$W"      # ends with ALL PASS (86 checks)
+    --retag "$D/S01/retag.csv" --tags "$D/S06" --work "$W"      # ends with ALL PASS (88 checks)
 python3 -I experiments/w02-steward/power_dates.py "$W"          # design calculation 2, version 2
 python3 -I experiments/w02-steward/w02_steward.py --score "$W/a1" --allow-spent
 ```
 
-Tested with Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3. The self-test takes about 150 s, `power.py` 15 s and `power_dates.py` 55 s. The last command prints the example block below, marked as a replay on spent dates.
+Tested with Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3; the self-test also passes with Python 3.9.19, NumPy 1.26.4 and SciPy 1.13.1, with the same printout apart from the version line. The self-test takes about 150 s, `power.py` 15 s and `power_dates.py` 55 s. The last command prints the example block below, marked as a replay on spent dates.
 
 <details><summary>Example printout (public later dates with sw103a, a replay)</summary>
 
 ```text
 W02 holder run · SCORE (run once) · rule experiments/w02_later.py at the #876 merge (26405685)
-runner sha256 7d551ce199bf9d658d7a46b1f194d264fb4fa579083c98d9f351cc16127c4181 · Python 3.10.4, NumPy 2.2.6, SciPy 1.15.3
+runner sha256 bc759acec7e363221d981a18562deff32b5a61e910d90f6f8b1c629da6060b0f · Python 3.10.4, NumPy 2.2.6, SciPy 1.15.3
 inputs: 10 tags on 7 dates; years 2015, 2016
   tags.csv  927246ee1a8c615e361a4b6efe47b36a4859fc5caa120bba5fa449b1669f887b
   codas.csv 0370e0b35347a5458f68723dd3de4b77b19472870be88dc669d982f484aa6ecf
@@ -127,8 +127,8 @@ inputs: 10 tags on 7 dates; years 2015, 2016
 SPENT DATES: 10 tag(s) are on already-scored dates. This is a replay, NOT a held test.
 codas: 308 wearer rows, 636 other or unattributed rows; 56 rows excluded by the duplicate and click-conflict screens
 selection: eligible call excluded (duplicate or conflict) 2
-clock offsets: 3 same-date tag pairs; 2 aligned by shared codas, 0 by holder offsets only; holder offsets disagree with the coda estimate (> 2 s, coda estimate used) on 0; pairs with trips and no offset 1
-  WARNING: 4 trips are on tags of one date with no common clock, so shared descents there cannot be found. The plan asks for clock_offset_s on every such tag.
+clock offsets: 3 same-date tag pairs; 2 aligned by shared codas, 0 by holder offsets only; holder offsets disagree with the coda estimate (> 2 s, coda estimate used) on 0; same-date pairs of tags with trips and no common clock 1
+  WARNING: 4 trips are on tags lacking a common clock with another tag of their date that has trips, so shared descents there cannot be found. The plan asks for clock_offset_s on every such tag.
 missing depth: 0 of 18 trips have a missing sample in their 1,205 s window; 0 have no descent speed (scored not descending)
 
 per date: trips · fast away/fast · slower away/slower · sound correct · movement correct
@@ -144,11 +144,11 @@ FROZEN RULE, all trips: 18 trips on 6 dates; fast 9/9 away, slower 4/9 away; dif
 VERDICT: WEAKENED
 plan request (20 trips with shared descents counted once, on 3 or more dates): 16 trips on 6 dates, NOT met (below the planned size)
   (spent dates: a replay, not a held test)
-undetermined (missing depth in the window, no surfacing seen; excluded): 0
+undetermined (missing depth in the window, no surfacing seen; excluded): 0 of 0 trips with a gap in their window
 
 reported beside the verdict, not deciding it:
   shared descents counted once: 16 trips on 6 dates; fast 7/7 away, slower 4/9 away; difference +0.556; sound 12/16; movement 14/16; Fisher one-sided p 0.02885; WEAKENED
-  (2 linked trip pairs; 1 other trip pairs on aligned tags with overlapping 20-min windows; 4 trips on tags without a common clock)
+  (2 linked trip pairs; 1 other trip pairs on tags with a common clock whose 20-min windows overlap; 4 trips on tags lacking a common clock with another tag of their date that has trips)
   sound 14/18, Clopper-Pearson 95% 52.4% to 93.6%; always 'away' 13/18
   largest date 7/18 trips
   without D1 (2015): FAILED
