@@ -94,3 +94,13 @@ ID could mimic transfer. If any binary comparison falls to chance
 or lower, do not claim a pattern general to all three individuals.
 Score the two similarly aged peers separately. Earlier-only and
 year checks with fewer than three test IDs remain descriptive.
+
+## Final diagnostic after the three-name test
+
+Other-year training scored 62.5% from 7i and 12.5% from 9i,
+both with only two true test names. Compare both sources using
+only the common test rows from those year folds, with the original
+other-date predictions on that subset. On all 23 common targets,
+compare centered openings from each source to the corresponding
+closings. The question is whether the closing carries anything
+beyond an arbitrary aligned window. No new gate or validation.
