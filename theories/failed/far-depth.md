@@ -1,7 +1,7 @@
 # T-1603 · In April whales kilometres apart did not share the depth of a dive, which weakens a wide food layer as the reason why close companions did in March
 
 **No sharing at a distance.** When two whales 3 to 20 km apart were under water at the same time, their hunting depths were no nearer to each other than to the other whale's dives before and after (166 cases, +.014 log units, p = .91). Over 20 km apart it was the same (143 cases, +.001, p = .55).
-**Close companions did share it** in the same sea a few days earlier (−.048, p = .0001, [T-1566](https://github.com/DenisSergeevitch/whales2human/pull/1566), still open). By the rule fixed beforehand, the effect at a distance is weaker than that.
+**Close companions did share it** in the same sea a few days earlier (−.048, p = .0001, [T-1566](https://github.com/DenisSergeevitch/whales2human/pull/1566)). By the rule fixed beforehand, the effect at a distance is weaker than that.
 **What this says is narrow:** in April we found no layer of food that rises and sinks over many kilometres from one dive to the next. In March, when the close companions were tagged, there may have been one. A small patch of food, the local slope of the sea floor, or whales attending to each other all remain.
 
 @Danikanik · [#1603](https://github.com/DenisSergeevitch/whales2human/pull/1603). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/far-depth/plan.md)
