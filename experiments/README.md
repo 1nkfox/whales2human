@@ -19351,7 +19351,7 @@ accepted click pairs, 29 and 39 trains, drift `+19.3 ppm` (bootstrap
 window (inconclusive); S2 `1/4` and `0/2` loud trains on the other side
 (frozen, superseded by the levels stage);
 S3 tool balanced accuracy `0.333` abstaining and `0.533` forced
-(provisional on open #748); K1
+(`--views` from #748, merged 2026-12-22); K1
 decoys keep 56–117 of 921 and 0–20 of 414 pairs; K3 sides `0/27` and
 `21/0`; then the per-view listing with row locators and the offset-free
 contrasts. Its full output has SHA-256 `ae2d7def6917503c…` (prefix).
@@ -19380,8 +19380,8 @@ table IPI, tool probability) from the `views.csv` written by
 `caller_audio.py --out "$O"` in
 [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)
 (SHA-256 `947bf8b203377adc1b340175297827ab43ca4e42fabef5574c9541db2c27dd9a` at that PR's head).
-#748 is still open, so S3 and the pulse intervals on the page are
-provisional on it. That is the only input from another analysis: the S3 level-only model
+That PR was merged on 2026-12-22, and its [replay](#caller-from-tag-audio) writes the same `views.csv`.
+That is the only input from another analysis: the S3 level-only model
 uses `fit_logistic` and `predict` copied into this script. Without
 `--views` the score stage runs everything else unchanged and prints that
 these two tables were skipped.
