@@ -1341,3 +1341,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#775](https://github.com/DenisSergeevitch/whales2human/pull/775). No discovery changed. [T-775 Pace transfer](theories/failed/pace-transfer.md) found no gain for the fixed update on eight reused dates.*
 
+*Reviewed 2026-12-21 in [#801](https://github.com/DenisSergeevitch/whales2human/pull/801). No discovery changed. [T-801 Gap and activity](theories/failed/gap-activity.md) found no consistent increase in activity growth after long marked intervals.*
+
