@@ -1,8 +1,8 @@
 1. TIME BUDGET, valid hours only
 valid hours 143.6, 24 tags, 18 whales; with two valid hours or more: 18 whales, 143.6 h
 upright rest       4.2% (1.2 to 7.7), whales 0.0 to 22.8, SD 7.4, n=18
-level at surface   24.5% (19.8 to 30.5), whales 13.9 to 61.5, SD 12.1, n=18
-surface, no label  3.9% (2.6 to 5.7), whales 1.4 to 16.9, SD 3.5, n=18
+level at surface   24.4% (19.8 to 30.1), whales 13.9 to 59.7, SD 11.8, n=18
+surface, no label  4.0% (2.6 to 6.0), whales 1.4 to 18.7, SD 3.9, n=18
 shallow, no label  6.6% (2.7 to 12.7), whales 0.0 to 50.9, SD 11.7, n=18
 descent            13.2% (10.8 to 15.2), whales 0.0 to 19.3, SD 5.0, n=18
 bottom             37.3% (29.8 to 43.8), whales 0.0 to 58.2, SD 15.8, n=18
@@ -21,30 +21,30 @@ sw15_061a            3.7    1      0.0     22.1      1.4      0.0     15.6     4
 sw15_061c            6.0    1      0.0     19.7      2.9      1.5     15.2     47.9     12.8
 SALLY                8.5    1      0.0     19.1      1.7      7.6     17.9     40.9     12.8
 TBB                 20.3    3      0.9     20.0      2.3      5.7     17.6     39.3     14.1
-ATWOOD               6.2    1      0.0     20.9      6.0      9.2     12.6     38.4     12.9
+ATWOOD               6.2    1      0.0     20.9      6.1      9.2     12.6     38.4     12.9
 FORK                14.7    2      6.6     24.5      2.2      6.6     13.3     35.7     11.0
 PINCHY              10.2    1     13.0     20.0      3.4      4.9     12.2     36.6      9.8
 SOURSOP              8.5    1      0.5     35.2      4.8      4.2     10.0     37.2      8.1
 LAIUS                8.7    2     22.8     17.3      2.5      2.2     13.0     32.7      9.4
 SOPH                13.7    2     12.9     24.6      3.3      4.1     11.0     34.0     10.1
-NALGENE              4.4    1     18.6     29.3      5.7      8.9      6.9     24.9      5.7
-JONAH                3.7    1      0.0     61.5     16.9     12.3      6.1      0.0      3.3
-sw15_090c            2.1    1      0.0     45.8      3.2     50.9      0.0      0.0      0.0
+NALGENE              4.4    1     18.6     29.2      5.7      8.9      6.9     24.9      5.7
+JONAH                3.7    1      0.0     59.7     18.7     12.3      6.1      0.0      3.3
+sw15_090c            2.1    1      0.0     45.6      3.5     50.9      0.0      0.0      0.0
 left out, under two valid hours: {'sw16_115a': 0.0, 'LADYO': 0.0}
 same, dates as the unit: {'rest': '4.4% (1.0 to 8.9), whales 0.0 to 26.4, SD 7.7, n=13', 'deep dives': '65.9% (58.8 to 72.6), whales 45.4 to 82.0, SD 13.3, n=13'}
 named whales only: rest 5.0% (1.4 to 9.1), whales 0.0 to 22.8, SD 7.9, n=15 | deep dives 62.9% (52.3 to 71.7), whales 9.3 to 84.0, SD 19.9, n=15
-without the young whale: rest 4.4% (1.2 to 8.2), whales 0.0 to 22.8, SD 7.5, n=17 | level 22.4% (19.0 to 26.5), whales 13.9 to 45.8, SD 8.1, n=17 | deep dives 63.9% (53.1 to 72.5), whales 0.0 to 84.0, SD 20.9, n=17
+without the young whale: rest 4.4% (1.2 to 8.2), whales 0.0 to 22.8, SD 7.5, n=17 | level 22.3% (19.0 to 26.4), whales 13.9 to 45.6, SD 8.1, n=17 | deep dives 63.9% (53.1 to 72.5), whales 0.0 to 84.0, SD 20.9, n=17
 without the first hour on the whale: rest 4.9% (1.2 to 9.3), whales 0.0 to 29.5, SD 9.2, n=18 | deep dives 61.9% (50.2 to 72.1), whales 0.0 to 85.9, SD 24.7, n=18
 by the second method: {'upright rest': 4.1, 'level at surface': 21.8, 'surface, no label': 6.3, 'shallow, no label': 7.0, 'descent': 13.7, 'bottom': 35.9, 'ascent': 11.2}
-all seconds pooled: {'upright rest': 4.9, 'level at surface': 22.4, 'surface, no label': 3.3, 'shallow, no label': 4.8, 'descent': 14.0, 'bottom': 39.3, 'ascent': 11.2}
+all seconds pooled: {'upright rest': 4.9, 'level at surface': 22.4, 'surface, no label': 3.4, 'shallow, no label': 4.8, 'descent': 14.0, 'bottom': 39.3, 'ascent': 11.2}
 
 2. WHAT THE FLAGS CHANGE, mean over the same 18 whales in %
                      hours upright  level at  surface  shallow  descent   bottom   ascent
-valid hours only     143.6      4.2     24.5      3.9      6.6     13.2     37.3     10.4 
-+ position unknown   155.1      3.9     23.0      3.7      6.3     13.9     39.3     10.0 | most changed whale NALGENE, 8 points
-+ tag moved          182.0      4.0     21.4      3.8      4.5     14.4     41.4     10.5 | most changed whale sw15_090c, 43 points
-+ before attachment  188.6      5.1     22.4      5.0      4.3     13.7     39.5     10.0 | most changed whale sw15_090c, 40 points
-+ after release      240.1      4.5     21.0     17.2      3.7     11.0     34.2      8.3 | most changed whale UNID, 49 points
+valid hours only     143.6      4.2     24.4      4.0      6.6     13.2     37.3     10.4 
++ position unknown   155.1      3.9     22.9      3.8      6.3     13.9     39.3     10.0 | most changed whale NALGENE, 8 points
++ tag moved          182.0      4.0     21.3      4.0      4.5     14.4     41.4     10.5 | most changed whale sw15_090c, 43 points
++ before attachment  188.6      5.1     22.3      5.2      4.3     13.7     39.5     10.0 | most changed whale sw15_090c, 40 points
++ after release      240.1      4.5     21.0     17.3      3.7     11.0     34.2      8.3 | most changed whale UNID, 49 points
 labels the rules give while before the whale, h: {'upright rest': 1.7, 'level at surface': 2.9, 'surface, no label': 2.0, 'shallow, no label': 0.0, 'descent': 0.0, 'bottom': 0.0, 'ascent': 0.0}
 labels the rules give while after the whale, h: {'upright rest': 0.8, 'level at surface': 8.2, 'surface, no label': 41.5, 'shallow, no label': 0.4, 'descent': 0.5, 'bottom': 6.3, 'ascent': 1.3}
 upright rest by tag, valid % -> with the hours before attachment %
@@ -80,8 +80,8 @@ shallow dives with upright rest: 37 on 6 whales, 16.5 (12.6 to 19.9), whales 8.1
 
 4. BOUT LENGTH, min, valid seconds, bouts cut by a flag or the end of the record left out; mean of whale medians
 upright rest       8.5 (5.3 to 11.6), whales 2.4 to 15.5, SD 4.6, n=7 | bouts 51, longest 24.4
-level at surface   6.5 (5.3 to 7.6), whales 1.0 to 11.8, SD 2.6, n=18 | bouts 330, longest 29.4
-surface, no label  0.4 (0.4 to 0.4), whales 0.3 to 0.5, SD 0.0, n=18 | bouts 468, longest 4.5
+level at surface   6.7 (5.6 to 7.8), whales 1.9 to 11.8, SD 2.4, n=18 | bouts 305, longest 29.4
+surface, no label  0.4 (0.4 to 0.5), whales 0.3 to 0.7, SD 0.1, n=18 | bouts 444, longest 4.5
 shallow, no label  5.2 (2.8 to 7.8), whales 0.4 to 12.6, SD 4.7, n=12 | bouts 105, longest 19.9
 descent            9.4 (8.7 to 10.2), whales 6.1 to 12.1, SD 1.7, n=17 | bouts 121, longest 15.6
 bottom             28.9 (27.2 to 30.6), whales 22.1 to 35.2, SD 3.5, n=16 | bouts 119, longest 42.0
@@ -115,8 +115,8 @@ whole shallow dives that hold upright rest: 4.3% (1.4 to 7.8), whales 0.0 to 22.
 
 SECOND COUNT (recount.py)
 rest   4.2% of valid time, 18 whales
-level  24.5% of valid time, 18 whales
-other  10.4% of valid time, 18 whales
+level  24.4% of valid time, 18 whales
+other  10.6% of valid time, 18 whales
 deep   60.9% of valid time, 18 whales
 surface  26.3% of all time on the whale, 19 whales
 shallow  8.1% of all time on the whale, 19 whales

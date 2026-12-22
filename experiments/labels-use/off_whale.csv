@@ -1,6 +1,6 @@
 tag,part,phase,behaviour,seconds
-sw14_106a,before,surface,unlabelled,2559
-sw14_106a,before,surface,level_at_surface,1465
+sw14_106a,before,surface,unlabelled,2623
+sw14_106a,before,surface,level_at_surface,1401
 sw14_106a,before,surface,drift_rest,5901
 sw14_106a,after,surface,unlabelled,1426
 sw14_106a,after,bottom,unlabelled,732
@@ -81,10 +81,10 @@ sw16_133a,after,surface,level_at_surface,2104
 sw16_133a,after,surface,drift_rest,1080
 sw16_133a,after,bottom,unlabelled,1374
 sw16_133a,after,ascent,unlabelled,170
-sw16_133b,before,surface,unlabelled,497
-sw16_133b,before,surface,level_at_surface,1846
-sw16_133b,after,surface,unlabelled,5175
-sw16_133b,after,surface,level_at_surface,10902
+sw16_133b,before,surface,unlabelled,532
+sw16_133b,before,surface,level_at_surface,1811
+sw16_133b,after,surface,unlabelled,5179
+sw16_133b,after,surface,level_at_surface,10898
 sw16_133b,after,shallow,unlabelled,546
 sw16_134a,after,surface,unlabelled,2738
 sw16_134a,after,surface,level_at_surface,9603

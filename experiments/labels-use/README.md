@@ -23,8 +23,8 @@ The whale is the unit. A whale's tags are pooled and every whale weighs the same
 | Bottom | 37.3% | 30 to 44 | 0 to 58 |
 | Ascent | 10.4% | 9 to 12 | 0 to 14 |
 | Upright rest | 4.2% | 1 to 8 | 0 to 23 |
-| Level at the surface | 24.5% | 20 to 31 | 14 to 62 |
-| Surface or shallow, no label | 10.5% | | |
+| Level at the surface | 24.4% | 20 to 30 | 14 to 60 |
+| Surface or shallow, no label | 10.6% | | |
 
 "Valid" means on the whale and `tag_position` = `ok`. A whale needs two such hours. The second method of the table gives 4.1% rest and 60.8% deep dives, against 4.2% and 60.9%. Upright rest is the least a whale rests: the card counts 3.5 more hours of equal stillness without a label.
 
@@ -42,7 +42,7 @@ The whale is the unit. A whale's tags are pooled and every whale weighs the same
 
 Most whales go down again after ten minutes. In 15 of 142 cases the pause was over half an hour. The mean of this pause describes no typical pause.
 
-**Bouts.** An upright rest lasts 8.5 minutes (typical bout, mean of 7 whales), at most 24. Lying level lasts 6.5 minutes.
+**Bouts.** An upright rest lasts 8.5 minutes (typical bout, mean of 7 whales), at most 24. Lying level lasts 6.7 minutes.
 
 ## How much whales differ
 
@@ -66,13 +66,13 @@ Most whales go down again after ten minutes. In 15 of 142 cases the pause was ov
 | Surface after it | 11.0 min (3.4) | 9 (3.0), Watwood 2006 |
 | Deep dives with the surface stay after them | 78.7% (24) | 72% (33) Atlantic and Gulf, 97% (6) Ligurian Sea, Watwood 2006 |
 | At the surface | 26.3% (14) | 28% (18), Watwood 2006 |
-| Resting dives | 4.3% (7.5) | 7.1% of recording time, Miller 2008. 3.8% for males off Norway, Isojunno 2015 |
+| Resting dives | 4.3% (7.5) | 7.1% of recording time, Miller 2008 **(as quoted, not opened)**. 3.8% for males off Norway, Isojunno 2015 |
 
 Our column follows the rules of Watwood et al. here: dives over 300 m, without a first dive in the first 30 minutes. They counted the surface to 10 m, we to 5 m with dips to 10 m. The bracket is the SD between whales. "Resting dives" are whole shallow dives that hold upright rest. Whether Miller et al. counted the pauses between them we could not check.
 
-**Night differs from the literature, or is too thin here.** Miller et al. are quoted with least rest from 6 to 12 h and most from 18 to 24 h, the reverse of ours. Aoki et al. found shallower dives at night off Ogasawara (469 against 853 m) and none of this off Kumano.
+**Night differs from the literature, or is too thin here.** Miller et al. (as quoted, not opened) report least rest from 6 to 12 h and most from 18 to 24 h, the reverse of ours. Aoki et al. found shallower dives at night off Ogasawara (469 against 853 m) and none of this off Kumano.
 
-**What was read.** The parts on dives and time in the full text of [Watwood et al. 2006](https://www.marinebioacoustics.com/files/2006/Watwood_et_al_2006.pdf) and [Isojunno and Miller 2015](https://doi.org/10.1890/ES14-00130.1). Abstract only: [Aoki et al. 2007](https://int-res.com/abstracts/meps/v349/p277-287). Only as quoted by a search engine from its abstract: [Miller et al. 2008](https://doi.org/10.1016/j.cub.2007.11.003). We found no published budget for Dominica.
+**What was read.** The parts on dives and time in the full text of [Watwood et al. 2006](https://www.marinebioacoustics.com/files/2006/Watwood_et_al_2006.pdf) and [Isojunno and Miller 2015](https://doi.org/10.1890/ES14-00130.1). Abstract only: [Aoki et al. 2007](https://int-res.com/abstracts/meps/v349/p277-287). As quoted, not opened: the abstract, through a search engine, of [Miller et al. 2008](https://doi.org/10.1016/j.cub.2007.11.003). We found no published budget for Dominica.
 
 ## What the flags are worth
 
@@ -80,11 +80,11 @@ Share of time, mean over the same 18 whales, if hours the card warns about are l
 
 | | Hours | Rest | Level at surface | Surface, no label | Deep dives |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Valid hours | 143.6 | 4.2% | 24.5% | 3.9% | 60.9% |
-| + position unknown | 155.1 | 3.9% | 23.0% | 3.7% | 63.2% |
-| + tag moved | 182.0 | 4.0% | 21.4% | 3.8% | 66.3% |
-| + before attachment | 188.6 | 5.1% | 22.4% | 5.0% | 63.2% |
-| + after release (whole files) | 240.1 | 4.5% | 21.0% | **17.2%** | **53.5%** |
+| Valid hours | 143.6 | 4.2% | 24.4% | 4.0% | 60.9% |
+| + position unknown | 155.1 | 3.9% | 22.9% | 3.8% | 63.2% |
+| + tag moved | 182.0 | 4.0% | 21.3% | 4.0% | 66.3% |
+| + before attachment | 188.6 | 5.1% | 22.3% | 5.2% | 63.2% |
+| + after release (whole files) | 240.1 | 4.5% | 21.0% | **17.3%** | **53.5%** |
 
 - **A mean hides it, a single whale does not.** Before 106a was on a whale, the rules see 1.6 hours of "upright rest" in a recorder standing upright on the boat or pole. FRUIT would go from no rest to 19%.
 - **After release** 59 hours of floating tags look like whales at the surface. The table of #1632 already leaves out these and the hours before attachment. Files from the archive hold both.
@@ -108,7 +108,7 @@ The obvious next step is calls per hour in each state. **With the public tag tab
 - **Tags go on at the surface by day**, and records end when they fall off. The first hour changes little: without it 4.9% rest, 61.9% deep.
 - **Clock.** Sunset uses the tag-on time of S19A as local time. On 31 March 2015 it is off by 12 minutes between two tags.
 - **Labels are candidates.** No video or sound. `bottom` is not feeding.
-- **The table of #1632 may still change.** Its review asked for a stricter minimum length of `level_at_surface`. With that change level time goes from 24.5 to 24.4% and its typical bout from 6.5 to 6.7 minutes. Nothing else moves by more than 0.1 points on average.
+- **Table version.** Labels as corrected in the review of #1632 (4,099 rows), made again from the 27 tag files after their hashes matched. With the first version lying level was 24.5% instead of 24.4%, its bouts 6.5 instead of 6.7 minutes.
 - One agent wrote the budget and a [second count](recount.py) with other code. The main shares, 150 dives, 44.9 min and 754 m agree.
 
 ## Credit

@@ -1733,7 +1733,7 @@ No detection records or positions are included.
 Published numbers for comparison only, no data reused. [T-NEWPR](experiments/labels-use/README.md) ([#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR)) sets its time budget beside them.
 
 - Stephanie L. Watwood, Patrick J. O. Miller, Mark Johnson, Peter T. Madsen and Peter L. Tyack (2006), [Deep-diving foraging behaviour of sperm whales](https://www.marinebioacoustics.com/files/2006/Watwood_et_al_2006.pdf), *Journal of Animal Ecology* 75, 814–825. Full text opened. Methods, Table 1 and the shares of time read.
-- Saana Isojunno and Patrick J. O. Miller (2015), [Sperm whale response to tag boat presence](https://doi.org/10.1890/ES14-00130.1), *Ecosphere* 6(1), article 6. Full text opened. Read: share of time in the resting state.
+- Saana Isojunno and Patrick J. O. Miller (2015), [Sperm whale response to tag boat presence](https://doi.org/10.1890/ES14-00130.1), *Ecosphere* 6(1), article 6. Full text opened. Read: share of time in the resting state. Its rules are credited in [S1632L](#s1632l-dive-phase-and-vertical-rest-rules).
 - Kagari Aoki et al. (2007), [abstract](https://int-res.com/abstracts/meps/v349/p277-287), *Marine Ecology Progress Series* 349, 277–287. Abstract only: depth by day and night.
 - Patrick J. O. Miller, Kagari Aoki, Luke Rendell and Masao Amano (2008), [Stereotypical resting behavior of the sperm whale](https://doi.org/10.1016/j.cub.2007.11.003), *Current Biology* 18, R21–R23. Not opened. Its abstract as quoted by a search engine.
 
