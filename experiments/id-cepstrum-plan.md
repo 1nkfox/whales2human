@@ -56,3 +56,28 @@ chronological and 2007 controls separately. No new threshold or selection.
 Issue a name only if the two frozen #1538 versions independently issue
 that same name. Require the original gates on the masked and earlier-only
 trials separately and at most one error on the 13 outsiders. No tuning.
+
+## Conditional rejection on a third recording setup
+
+After the agreement results, freeze both verifiers and their intersection.
+Score the #914 join of the 218 sw061b March stereo clips. #1508 examined
+detection on this material. The catalogue check is new. IDN 5586 is
+absent from the 231-clip 2005 library. Do not equate tag and caller.
+Use only complete 5–10 click rows with that explicit IDN and Focal=1.
+Report IDN=0 separately as unscored proposals. Do not transfer caller
+labels to them.
+
+Resample 120 kHz to 44.1 kHz by 147/400. Take maximum absolute sample
+within 88 samples of each projected mark (0.5 s leading margin), remove
+marks within 10 ms inclusive of another row on the #914 clock, omit
+clipped windows (absolute magnitude >=0.999 of full scale within the
+original 10 ms analysis window on native audio). Require >=4 marks.
+Rebuild gap, lag and profile features from those anchors. First channel
+primary, second separately. Group by connected crop time intervals
+with 0.5 s margins on the tag clock across all 218. Also use #914
+30 s activity clusters. Report proposed names, equal component means
+and leave-cluster-out range. Require at least 30 eligible IDN 5586
+clips and three clusters, <=10% agreement assignments by clip and
+component on each channel and after each cluster omission by clip.
+These constraints test catalogue consistency on one new setup only.
+No known positives. Rejecting everything would pass here.
