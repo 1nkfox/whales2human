@@ -1297,3 +1297,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#498](https://github.com/DenisSergeevitch/whales2human/pull/498). No discovery changed. In [T-498](experiments/ten-forecasts.md), eight forecasts failed their comparisons and two lacked support. Moving the opening gap beat the onset forecast, and a single excerpt supplied every favorable third-rhythm case. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#502](https://github.com/DenisSergeevitch/whales2human/pull/502). No discovery changed. [T01 · surface-pairs](theories/current/surface-pairs.md) — 154 directed links, six eligible windows, no crossings. One false alarm vs zero for both controls. All 57 later links began below 44 m. W02 is about the caller. Here the other tag must still be near the surface.*
+

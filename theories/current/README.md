@@ -209,5 +209,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-350 Search endings](search-stop.md) | Compare buzz and regular starts after the same previous activity on A with verified arrival times on B. |
 | [T-396 Sustained buzzing](buzz-five.md) | Test five seconds of buzzing against shorter buzzes on pairs with measured arrivals and enough matched short cases. |
 | [T-498 · Reply tempo](reply-tempo.md) | Only three eligible turns on one date. Seek more independently attributed regular calls across dates. See the [full audit](../../experiments/ten-forecasts.md). |
+| [T01 · All 57 later tag links were already deep at the first click](surface-pairs.md) | 154 directed links, six eligible windows, no crossings. One false alarm vs zero for both controls. All 57 later links began below 44 m. Inconclusive. Seek both tempos before verified departures on new paired tags. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
