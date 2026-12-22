@@ -34,3 +34,24 @@ on AT and AF and 264 of 272 decisions overall. Hence these rivals.
 All outcomes are descriptive. These recordings have been used. A useful
 follow-up would be a prospective evaluation of duration-matched calls
 from new years with balanced recording conditions and caller composition.
+
+## Retrospective scale check on 22 December 2026
+
+The maintainer supplied the comparison and outcomes in
+[review](https://github.com/DenisSergeevitch/whales2human/pull/1016)
+before this replay. Keep the 24 eligible pairs, all matched folds and
+original day weights. Compare assigned labels, including a tie as its
+own category, separately from accuracy. Count agreements with timing
+for count alone, duration with count and normalized gaps with count.
+Repeat the last two counts where count and timing disagree. This
+subset depends on the original decisions and cannot assess accuracy
+on a new sample.
+
+Change only the normalized-gap scale in the full timing kernel from
+0.10 to 0.05. Keep duration at 0.20 s. Report correct classifications,
+changes from the original timing decision and agreement with duration
+for each pair. Describe each kernel component by its median similarity
+over unordered pairs of distinct typed rows with equal click count,
+including pairs within the same day. This inventory uses all 3,845
+typed rows once each before pairing. No new model selection, screen,
+significance test or primary result.

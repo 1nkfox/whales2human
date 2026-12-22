@@ -131,13 +131,14 @@ def design(calls):
     return plans, list(bags)
 
 
-def gram(calls, bags):
+def gram(calls, bags, review=False):
     """Mean embedding inner products. Compute once for every distinct day bag."""
     rows = [j for j, bag in enumerate(bags) for _ in bag]
     cols = list(chain.from_iterable(bags))
     weights = np.repeat([1/len(bag) for bag in bags], list(map(len, bags)))
     W = csr_matrix((weights, (rows, cols)), shape=(len(bags), len(calls)))
     result = defaultdict(lambda: np.zeros((len(bags), len(bags))))
+    similarities = defaultdict(list)
     for n in sorted({c.n for c in calls}):
         ix = [i for i, c in enumerate(calls) if c.n == n]
         w = W[:, ix]
@@ -159,6 +160,18 @@ def gram(calls, bags):
         add("duration", np.exp(-t/2))
         for name, scale in (("timing", 1), ("narrow", 0.5), ("wide", 2)):
             add(name, np.exp(-(s+t)/(2*scale**2)))
+        if review:
+            # Post hoc. Only shape changes, from 0.10 to 0.05.
+            add("timing_005", np.exp(-(4*s+t)/2))
+            upper = np.triu_indices(len(ix), 1)
+            for label, distances in (("shape", s), ("duration", t)):
+                similarities[label].append(distances[upper])
+    if review:
+        for key, parts in similarities.items():
+            d = np.concatenate(parts)
+            print(key, "same-count pairs", len(d), "median similarity", np.median(np.exp(-d/2)))
+            if key == "shape":
+                print("shape 0.05 median similarity", np.median(np.exp(-2*d)))
     return dict(result)
 
 
@@ -199,9 +212,32 @@ def record_predictions(out, stage, pair, days, folds, ids, bags, calls, decision
         out.append(row)
 
 
+def agreement(pair, pred, variant):
+    """Label agreement and hits on identical folds, after review.
+
+    With two fixed alternatives, equal credits (0, 1/2 or 1) on one
+    held sample mean equal predicted labels, including the tie category.
+    """
+    timing = pred["timing"]
+    duration, shape = pred["duration"], pred["shape"]
+    changed = pred["count"] != timing
+    assert all(not np.any(x == 0.5) for x in (pred["count"], timing, duration, shape, variant))
+    return dict(pair=pair, decisions=len(timing),
+                count_agree=np.count_nonzero(~changed),
+                duration_agree=np.count_nonzero(duration == timing),
+                shape_agree=np.count_nonzero(shape == timing),
+                count_diff=np.count_nonzero(changed),
+                duration_on_diff=np.count_nonzero(changed & (duration == timing)),
+                shape_on_diff=np.count_nonzero(changed & (shape == timing)),
+                timing_correct=int(timing.sum()), duration_correct=int(duration.sum()),
+                timing_005_correct=int(variant.sum()),
+                timing_005_duration_agree=np.count_nonzero(variant == duration),
+                timing_005_changed=np.count_nonzero(variant != timing))
+
+
 def analyze(calls, tables):
     plans, bags = design(calls)
-    G = gram(calls, bags)
+    G = gram(calls, bags, review=True)
     for p, (days, ids, selected) in plans.items():
         folds = [d for u, d in days]
         y = [int(u == p[1]) for u, d in days]
@@ -249,6 +285,9 @@ def analyze(calls, tables):
             tables["sensitivity"].append(info)
         record_predictions(tables["predictions"], "matched", p, [r[0] for r in selected],
                            np.repeat(np.arange(1, B+1), 2), primary, bags, calls, pred)
+        if B >= 4:
+            _, variant = matched(G["timing_005"], primary)
+            tables["agreement"].append(agreement(p, pred, variant))
         challenge(row, tables, selected, primary, G)
     adjust(tables)
 

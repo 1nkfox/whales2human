@@ -2,10 +2,16 @@
 
 T-1016 · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016) · @weals-theater with OpenAI Codex · exploratory · 2026-12-21
 
-**In six of 24 pairs meeting the four-block minimum, type and timing both
-cleared a fixed improvement over click count.** Within count, duration
-alone gave the same decision as full timing on 264 of 272 held unit-day
-classifications across the 24 comparisons. That includes every decision for A–T and A–F,
+**At the fixed scales, duration with click count matched 264/272 full
+timing decisions. Count alone already matched 209/272.** On the 63
+decisions where count and timing disagreed, duration with count matched
+timing on 58 and relative spacing with count on 29. Halving only the
+spacing scale in a post hoc check reduced duration agreement to 246/272.
+These are agreements between classifiers on the same held unit-days.
+
+In six of 24 pairs meeting the four-block minimum, type and timing both
+cleared the planned improvement over click count. At the original scales,
+duration with count and timing agreed on every decision for A–T and A–F,
 the two candidates left by the unadjusted block challenge. Neither is
 confirmed. The question left open is whether relative spacing helps on
 new days at a fixed count and similar duration.
@@ -152,6 +158,46 @@ tail ≤0.05 and positive deletion criterion. All 72 Holm-adjusted
 values are 1. With at most ten blocks even 1/1,024 exceeds 0.05/72.
 No pair could meet that family threshold in this design. The low
 resolution is a limitation of the evidence, not evidence of equivalence.
+
+## How much agreement comes from count and the chosen scales?
+
+[Post hoc check](../../experiments/unit-pairs-challenge.md#retrospective-scale-check-on-22-december-2026)
+· [Counts for each pair](../../experiments/unit-pairs/agreement.csv).
+The maintainer proposed the comparison and supplied the headline numbers
+before our rerun. Count each of the 272 held classifications once here.
+The same 71 unit-days recur. None of the decisions below tied.
+
+| Representation | Same label as original timing | Same label where count and timing differed | Correct unit |
+|---|---:|---:|---:|
+| Click count | 209/272 | 0/63 | 186/272 |
+| Count and normalized spacing | 233/272 | 29/63 | 200/272 |
+| Count and duration | 264/272 | 58/63 | 215/272 |
+| Full timing at the fixed scales | 272/272 | 63/63 | 219/272 |
+
+The middle column selects disagreements with count by construction.
+It describes which simpler view follows timing. Even at the original
+scales, agreement can hide errors. Of the eight timing and duration
+disagreements, timing was correct six times and duration twice. For F–N,
+timing got all eight decisions right. Duration repeated both errors
+made by count alone.
+
+The timing kernel multiplies two similarities within each click count.
+Across 3,619,795 unordered pairs of distinct typed rows of the same
+length, median similarity was **0.710 for spacing and 0.160 for duration**.
+This descriptive calculation includes within-day pairs and repeated
+sequences. Common lengths contribute many more pairs. The two medians
+describe the chosen scales and cannot apportion biological information.
+
+Keep the duration scale at 0.20 s and change only normalized spacing from
+0.10 to 0.05. The earlier `narrow` check halved both. The median spacing
+similarity falls to 0.254. The revised timing rule agrees with duration
+on **246/272** and gets **223/272** correct. Of 20 changed decisions, 12
+become correct and eight become wrong. A–F drops from 13/16 to 12/16
+while A–T stays at 12/12. A separate calculation using the archived
+folds, unordered coda pairs and explicit centroid distances reproduced
+all 24 rows of counts. These results depend on how strongly the kernel
+penalizes spacing differences. This post hoc alternative leaves the
+original screen in force.
 
 ## Additional checks after seeing the primary result
 

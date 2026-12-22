@@ -100,6 +100,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-514 · Surface calls and departure](surface-chorus.md) | Surface audio with known annotation coverage, so that a wearer calling alone can be observed. In the annotated tags, 186 of 193 shallow wearer calls already had another whale's coda within 30 s. |
 | [T-516 · Own-cycle shortage, May 2018](may-own-cycle.md) | On independent 2018 tags, the wearer started a coda within 2 s after a non-wearer coda ended at HR 0.68 at equal own elapsed time (O 31 vs E_own 39.8, E_rot 58.2; rotation p 0.006; earlier version before the duplicate-screen correction 0.64). Weak: the test was underpowered, one tag dominates, and without two uncertain-assignment sheets the interval includes 1 (HR 0.70). Needs a third collection with separated other voices. |
 | [T-526 · Changes in spacing](spacing-change.md) | Compare changes in opening CV on fresh localized pairs with motion history. |
+| [T02 · Paired tag SNR](paired-snr.md) | Two codas favored the same tag. Test which wearer starts next when the clearer side changes and the sources are known. |
 | [T02 · Arrival clarity](arrival-level.md) | Test whether clear openings deserve more weight on new paired tags with several contrasts per bout. |
 | [T-532 · Prolonging an entered coda](prolong.md) | Inconclusive on reused tags: another voice's entry barely changed the wearer's per-click stop odds (0.93, 0.71–1.23). Freeze the same model on new tags with overlapping clicks assigned from audio. |
 | [T-534 · Switch transfer](switch-transfer.md) | Resolve ambiguous links before scoring switches on independent paired dates. |
@@ -224,8 +225,11 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-877 · Depth-bound credits](depth-credit.md) | On the current annotation coverage, depth cannot check a credit: all 333 shared views had the wearers within 8.7 m, and all 31 far credited codas fall outside the other tag's annotated span. Confirm with the Dominica Sperm Whale Project that audio exists at the 26 usable predicted times, then annotate it blind and score it with a clock reference that does not come from the credited codas. |
 | [T-952 · Three gap assignments](order-cost.md) | Minimum spacing helped against history but lost to unrelated training endings in the Caribbean. Check that comparison on new Galápagos dates. |
 | [T-962 · Rounding click times](click-rounding.md) | New matches depend on grid offset. Compare both rounding methods using independent sample-level click picks. |
-| [T-1016 · Unit pairs](unit-pairs.md) | Can relative timing improve on duration within click count across new seasons for A–T and A–F? |
 | [T-963 · All training endings](foreign-endings.md) | On new dates compare against endings from training calls matched by opening pace and shape. |
 | [T-973 · Matched endings](matched-endings.md) | Opening separation beat matched endings in four comparisons and lost twice in the Caribbean. Test on new sample-level dates. |
+| [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
+| [T-506 · Opening pace after a return](rhythm-return.md) | Seek independently attributed returns and audio coverage. Only three control pairs qualified. A single interval reversed the forecast comparison on six shared histories. [Workbook match, unresolved waveform](rhythm-return.md#where-is-the-disputed-mark). |
+| [T-672 · Double interval midpoints](midpoint.md) | Obtain at least 20 doubles on six paired dates with synchronized recordings and blind independent click assignments. |
+| [T-1016 · Unit pairs](unit-pairs.md) | Can relative timing improve on duration within click count across new seasons for A–T and A–F? |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
