@@ -39999,3 +39999,19 @@ share the type in 41 forecasts (excess +0.0268) and not in 238
 105.17 with the template at 113.17 on the same 129" was listed
 without the caveat.*
 
+## After a coda, an approach
+
+[Page](../theories/current/next-approach.md) · [Plan](next-approach/plan.md) · [What the rule says on made-up logs](next-approach/simulation.txt).
+No data are needed for these commands. They use made-up logs. Python 3.11 or newer and numpy.
+
+```sh
+E=experiments/next-approach
+python3 -I $E/next_approach.py --self-test
+python3 -I $E/next_approach.py --example "$D/example"
+python3 -I $E/next_approach.py --log "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
+python3 -I $E/recount.py "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
+python3 -I $E/next_approach.py --simulate
+```
+
+Expect `self-test passed: 600 films counted twice`. For the example, expect 2,981 seconds with 111 starts after a fresh coda, 2,974 seconds with 63 starts after an older one, the results 1.82 and 3.02, and `verdict: yes`. The example has a tripling built in. The recount gives the same counts, 1.8183 and 3.0192. The last command takes about 15 minutes. Add `--runs 50` for a quick look, or `--scale 5` for the [larger logs](next-approach/simulation-5x.txt). With a real log, `--log` is run once.
+

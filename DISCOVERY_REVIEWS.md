@@ -2661,3 +2661,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1596](https://github.com/DenisSergeevitch/whales2human/pull/1596) · No discovery changed. [T-1596 · Depth band exit](theories/failed/buzz-band-exit.md) lost to movement and buzz history on three of four transfer dates.
 
+*Reviewed 2026-12-22 in [#1711](https://github.com/DenisSergeevitch/whales2human/pull/1711). No discovery changed. [T-1711](theories/current/next-approach.md) fixes a test for film logs that nobody here has seen, and shows how the rule did on made-up logs. It has no result yet and changes no progress check.*
+

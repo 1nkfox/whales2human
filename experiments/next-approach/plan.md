@@ -1,0 +1,104 @@
+# Plan: does a whale set off towards another one sooner just after a coda than a little later?
+
+Fixed on 22 December 2026, before anyone in this project had opened a film log. @lemonleks with omp (Claude Opus 5.6). Program: [next_approach.py](next_approach.py). Parent tracks: [T01](../../theories/current/dive-intention.md) and [T-1080](../../theories/current/adult-coda-approach.md).
+
+## Question
+
+No whale in view is approaching or touching another. A coda sounds. Does an **approach** begin more often in the first 10 seconds after it than in the 10 seconds after that? We expect more. An approach is a change of course by which a whale closes in on another, as [Berkenbaum's thesis](https://matheo.uliege.be/handle/2268.2/12623) defines it.
+
+If a coda leads to the next move, the effect should be fresh. If whales are simply in a lively mood, a coda 15 seconds old goes with an approach almost as often as one 5 seconds old.
+
+The idea that codas may be calls for contact is not ours. [Adam and colleagues](https://doi.org/10.48465/fa.2020.1088) suggested it in 2020 from the number of codas per behaviour.
+
+## Which logs
+
+Films with their own sound, on which approaches, touches and codas are noted with start times:
+
+- **Mauritius, 2017 to 2019** ([S147M](../../SOURCES.md#s147m-mauritius)). The thesis covers 224 films on 72 days, 5 h 20 min, with 464 codas. Adam and colleagues took 1,810 behaviours and 1,324 codas from a collection of 25 h 33 min of 2017 and 2018. They do not say how much of it was coded. A [poster of 2018](https://www.longitude181.org/pdf/Poster_preliminary_etho-acoustic_study_DCLDE_2018.pdf) by the same team had coded 6 hours. We asked for a log on 22 December ([#26](https://github.com/DenisSergeevitch/whales2human/pull/26#issuecomment-7963319074)).
+- **Galápagos, 2023**, drone films of the Dalhousie team, the season listed in [#1575](https://github.com/DenisSergeevitch/whales2human/pull/1575). We asked for start times on 22 December. This would be a second, independent test with the same rule.
+
+**A log counts only if codas were noted through whole films.** The 2020 paper took its codas "during these behaviours". If nobody listened in between, those stretches belong in `blind.csv`. If they cannot be told apart, that log is not scored. If we get two logs of the same films, the larger one that meets this condition is scored and the other is not.
+
+**Seen beforehand.** The totals above, the number of codas per kind of behaviour, the usual order in the 2020 paper (two whales approach, touch, then swim together or part), the thesis table of coda types against the behaviour at the same moment, and the poster's shares: 12% of codas while the distance between whales was shrinking, 47% during contact, 3% while it grew, 38% without contact. No times, and nothing on what follows a coda. For one recording of 26 March 2019, [T-1133](../../theories/failed/long-partner.md) read the order of its codas. That day is left out if it can be told apart.
+
+## What is counted
+
+Time runs in whole seconds from the start of the film, rounded down.
+
+- **Move.** An approach or a touch, from its start up to, but not including, its stop, and at least one second. Without a stop it lasts one second. A move that begins while another is under way is not a new one, but time counts as under way until the last of them stops. If both kinds begin in the same second, that is an approach, and it lasts until the later stop.
+- **Start.** What is a new approach is decided from the noted times. The count is then made twice. In the main count, every start is placed 3 seconds earlier, because a log may note it late, but not before the last move stopped. Those seconds then count as under way. In the second count, starts stay as noted. Touches always stay as noted.
+- **Used second.** No move is under way, unless an approach starts right then. The last move stopped at least 3 seconds earlier, counted back from this second. The second is at least 20 s into the film. Sound and picture were clear in it and in the 20 seconds before. Both end seconds of an unclear stretch belong to it.
+- **Fresh coda.** A coda started 1 to 10 seconds earlier, and none 11 to 20 seconds earlier, whoever made it.
+- **Older coda.** The other way round. Seconds with both or with neither are not compared.
+- **Classes.** Seconds are compared only within the same class of time since the last move stopped: none yet in this film, 3 to 15 s, 16 to 45 s, more than 45 s. All films are taken together.
+- **Result.** In each class, T1 and T0 are the seconds with a fresh and an older coda, and a and b are the starts in them. The result is Σ a·T0/(T1+T0) divided by Σ b·T1/(T1+T0), with 0.25 added to each sum.
+- **Range.** As many filming days as there are, with or without starts, are drawn with replacement, 2,000 times. The middle 95% of the results is the range. The day is the unit, because films of one day show the same whales.
+- **Enough to compare.** In each class, share out all starts a+b in proportion to T1 and T0, and add up over the classes. Both sums must reach 15, and at least 8 days must hold a start in the compared seconds. This is checked for each of the two counts.
+
+A film listed twice, an unknown film, or a time outside its film stops the program. All years are scored together, because nothing is tuned on them. Each year is also run alone, on its own rows, for information only.
+
+## Verdict
+
+- **Yes:** in the main count there is enough to compare, and the whole range is above 1.3. A yes counts only after the check below.
+- **No:** otherwise, if in both counts there is enough to compare and the whole range is below 1.5. A response within 3 seconds shows mainly in the second count, so it is hardly ever called no by mistake.
+- **Cannot tell:** anything else.
+
+**Check of a yes.** Someone who does not hear the sound looks at 30 approaches, drawn at random from the compared ones, and notes when the change of course began. If more than 3 of the 30 began over 4 seconds before the noted start, the yes becomes "cannot tell".
+
+## What the rule says on made-up logs
+
+500 made-up logs per case ([output](simulation.txt)). Each cell covers logs in which approaches begin in 5% or in 10% of 10-second windows. All logs of a size hold about as many codas as the real one. These are the situations we thought of, not all that can happen.
+
+| | Thesis log | 2020 log, if all film was coded | 2020 log, if about 8 h were coded |
+| --- | ---: | ---: | ---: |
+| **Codas have no effect, and the rule says yes** | | | |
+| Nothing links codas and moves | 0% | 0% | 0% |
+| Lively half minutes: codas and moves 3 or 5 times commoner | 0% | 0–2% | 1–3% |
+| Lively half minutes: codas 10 times, moves 3 times commoner | 0% | 1–3% | 0–2% |
+| The same in quarter minutes | 0–1% | 3% | 2–6% |
+| Codas 4 times commoner during touch, or codas and moves 3 times commoner for 15 s after a move | 0% | 0–1% | 0% |
+| Codas 4 times commoner on approach, noted up to 4 s late, whales try again | 0% | 0% | 0–1% |
+| The same, in lively half minutes with codas and moves 3 times commoner | 0% | 1–2% | 2–3% |
+| Codas 4 times commoner on approach, noted up to 10 s late | 0–7% | 15–20% | 7–18% |
+| Something else draws a coda and, 6 to 9 s later, an approach | 7–9% | 48–93% | 3–11% |
+| **A coda raises the rate of new approaches for 10 s, and the rule says yes** | | | |
+| Doubles it | 1–13% | 17–27% | 9–12% |
+| Doubles it, and codas are commoner on approach or in lively spells | 0–24% | 39–61% | 21–37% |
+| Triples it | 16–41% | 75–92% | 38–52% |
+| Triples it, but only for 3 s | 0% | 0% | 0–1% |
+
+**Two cases fake a yes.** Late notes are what the check of a yes is for. An outside prompt cannot be told apart from an effect on these films. It is the first limit below.
+
+**Small logs stay open.** The thesis log alone will most likely end in "cannot tell". The 2020 log can settle a tripling if all its film was coded. With five times that film, a plain doubling is found in 69 to 81% (100 logs per case, [output](simulation-5x.txt)). More film does not help against the two cases above. They then fake a yes in 48 to 100%. A real doubling shows up as a result of about 1.5 to 1.6 in the main count, because placing starts earlier blurs the line between fresh and older codas.
+
+**A no is seldom wrong in these logs.** A real effect is called "no" in at most 1% of them. The third limit below is a way to get a wrong one. If nothing links codas and moves, the rule says no in 0 to 50% of logs, more often in larger ones, and otherwise "cannot tell".
+
+Real logs will do worse, because the made-up ones assume that every coda was heard. The thesis could not tell the sounds apart during 30% of the time in which whales interacted. Those stretches belong in `blind.csv`.
+
+## What was changed before any log was seen
+
+The first version, at [commit a57ed10](https://github.com/DenisSergeevitch/whales2human/blob/a57ed102b9a615d080b42ef9fe624d55f03e076d/experiments/next-touch/plan.md), asked whether a **touch** begins sooner after a coda. Made-up logs showed that it could not answer the question ([program and output](https://github.com/DenisSergeevitch/whales2human/tree/fa766d6587cc7725a40a42c7353665965895e398/experiments/next-touch)):
+
+- Whales may call more while they close in. The touch then follows a coda although no coda does anything. With calls four times commoner on approach, the first version said yes in 100% of such logs.
+- If a coda really doubles new approaches, the touch comes too late for the 10 seconds. The first version then said no in 55 to 99% of logs.
+
+So the event is now the start of the approach. Shorter trial runs on made-up logs, not kept here, settled the rest: starts are placed 3 seconds earlier, and fresh codas are compared with older ones. The first version compared the log with copies of itself in which codas were moved in time. That hid real effects whenever calls and moves were livelier just after a touch.
+
+Another model (GPT-6.2 in omp) then tried to break the new rule. A log without any older coda had come out as "no", and so had responses within 3 seconds. That led to the second count and to the present form of "enough to compare". It also showed that late notes and an outside prompt can fake a yes. That led to the check of a yes and to the first limit below.
+
+## Independent recount
+
+Another model (GPT-6.2 in omp) wrote [recount.py](recount.py) from this plan up to the verdict, without opening the program. Both counted three made-up logs. The answer is yes in one and no in another. The third has decimals, missing stops, overlapping and touching moves, unclear stretches, very short films and moves that end with the film. All counts and verdicts agree, and both results agree to four decimals.
+
+## What a holder would send back
+
+Holders can run the program themselves. It prints counts per day, two results with their ranges, and the verdict. The day can be any label, so it need not be a date. It prints no times and no film names.
+
+## Limits and stop rule
+
+- **Something that draws both a coda and an approach fakes a yes**, for example a whale coming into view. The coda then still forecasts the approach, but it changes nothing.
+- The films do not show who called. The approaching whale may have called itself.
+- A no does not rule out approaches that the log records only as touches.
+- Divers were in the water, and cameras follow the action.
+- Without start times of approaches there is no test. A log with touches alone gives "cannot tell".
+- Each log is scored once. After a no or a "cannot tell" the same films are not cut again.

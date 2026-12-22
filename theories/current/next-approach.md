@@ -1,0 +1,59 @@
+# T-1711 · After a coda, does a whale set off towards another one?
+
+@lemonleks with omp (Claude Opus 5.6) · [#1711](https://github.com/DenisSergeevitch/whales2human/pull/1711) · 22 December 2026 · [Plan](../../experiments/next-approach/plan.md) · A test fixed before the data. No result yet
+
+**This page answers nothing yet.** It fixes the question and the rule before anyone in this project has seen the data, and shows how the rule did on made-up logs. The data are film logs that other teams hold.
+
+A **coda** is a short pattern of clicks. An **approach** is a change of course by which a whale closes in on another.
+
+## Why films
+
+We want to know what one whale's clicks tell us about another whale's next move. Tags show how deep a whale is and how it turns. They rarely show what it does with the whale beside it. A film with its own sound shows both, the call and the next move.
+
+Off Mauritius, teams noted codas and moves of identified whales on the same films. [Adam and colleagues](https://doi.org/10.48465/fa.2020.1088) suggested in 2020 that codas act as calls for contact. They and [Berkenbaum](https://matheo.uliege.be/handle/2268.2/12623) compared codas with what the whales did at the same moment. We ask what comes next.
+
+## The test
+
+Take the moments when no whale in view is approaching or touching another. After a coda, count how often an approach begins in the first 10 seconds, and how often in the 10 seconds after that.
+
+- If a call leads to a move, the first 10 seconds have more.
+- If the whales are just in a lively mood, both have about the same.
+
+The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it is clearly below 1.5, and otherwise **cannot tell**. If both hold, it is yes. A yes counts only after someone has checked 30 noted starts against the picture, without hearing the sound.
+
+## What made-up logs taught us
+
+**Counting touches does not work.** Our first version asked whether a touch begins sooner after a coda. But whales may simply call more while they close in, and the touch follows from the approach. The first version said yes in 100% of made-up logs of that kind, although no coda had any effect. This is not far-fetched. In a [poster of 2018](https://www.longitude181.org/pdf/Poster_preliminary_etho-acoustic_study_DCLDE_2018.pdf) the Mauritius team counted 12% of codas while the distance between whales was shrinking and 3% while it grew. [T-1080](adult-coda-approach.md) had pointed to this before us.
+
+**The new version stays quiet in such logs.** In all ordinary cases we tried, it says yes wrongly in at most 6% of logs.
+
+**Two things can still fake a yes.** One is approaches that were noted much too late. The check against the picture is there for that. The other is anything that draws both a coda and an approach, such as a whale coming into view. These films cannot rule that out.
+
+**Small logs cannot settle it.** Chance of a yes if a coda really
+
+| Log | doubles new approaches | triples them |
+| --- | ---: | ---: |
+| Thesis, 464 codas | 1–13% | 16–41% |
+| 2020 paper, 1,324 codas, if all film was coded | 17–27% | 75–92% |
+| The same codas, if about 8 hours were coded | 9–12% | 38–52% |
+
+With five times the film of the 2020 paper, a doubling was found in 69 to 81% of made-up logs.
+
+## What would move this forward
+
+1. **A log with start times** of approaches, touches and codas, with codas noted through whole films. We wrote to the authors of the Mauritius log on 22 December ([#26](https://github.com/DenisSergeevitch/whales2human/pull/26#issuecomment-7963319074)), and on the same day to the Dalhousie team that filmed off the Galápagos in 2023. Delivery is not confirmed, and there is no reply yet.
+2. **If the answer is yes, films that show who called.** Three hydrophones and a camera can match clicks to whales ([S130](../../SOURCES.md#s130-mauritius-sparring)). Only that can show that one whale's call goes before *another* whale's move.
+3. **Then an experiment:** play a call and watch. Only that can show that the call itself matters. It needs a team with permits.
+
+## Limits
+
+- A yes would be a forecast, not a cause and not a meaning.
+- The films of 2017 to 2019 do not show who called. The approaching whale may have called itself.
+- The start of an approach is judged by eye. In the main count we place it 3 seconds earlier, in case it was noted late.
+- Divers were in the water, and cameras follow the action.
+
+## Related
+
+- [T-1080](adult-coda-approach.md) by @Grisha-Pochuev asks the same about single pairs with a known caller, and needs matched pairs with both whales in view. This test needs no known caller, but many films.
+- [#1575](https://github.com/DenisSergeevitch/whales2human/pull/1575) by @hey-dmitri lists the Galápagos season among possible sources.
+- Parent: [T01](dive-intention.md).
