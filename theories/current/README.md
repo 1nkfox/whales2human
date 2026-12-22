@@ -35,6 +35,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-392 · Extra clicks](extra-click.md) | Test whether adding one click to a repeated rhythm predicts the tagged whale switching between prompt and later starts on new dates. |
 | [T-126 · Codas and first clicks](coda-sonar.md) | Uncut audio with time origins and separately identified whales. |
 | [T-319 · Interior click spacing](interference.md) | Check near-coincident clicks on synchronized audio with blind labels before testing for spacing on new dates. |
+| [T-129 · Overlap boundaries](overlap-boundaries.md) | Check which directed starts persist with independent localization and blind segmentation. |
 | [T-129 · Overlap without roles](role-free.md) | Independent assignment before comparing observed and rotated starts. |
 | [T-310 · Moving closer or farther in rhythm](reciprocity.md) | Test the next move on new, independently localized and nonoverlapping calls. The original three scores were unchanged when we reversed the order. |
 | [T-212 · Five clicks on two tags](stretch.md) | Check timing against measured separation, then predict the recipient's turn on new dates. |

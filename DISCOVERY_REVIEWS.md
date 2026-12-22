@@ -1073,3 +1073,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#894](https://github.com/DenisSergeevitch/whales2human/pull/894). No discovery changed. [The prior range](theories/current/return-bounds.md) failed on May 23. A strictly longest third interval was too rare to decide.*
 
+*Reviewed 2026-12-21 in [#895](https://github.com/DenisSergeevitch/whales2human/pull/895). No discovery changed. [Overlap boundaries](theories/current/overlap-boundaries.md) shows how segmentation can reverse an ordered pair. The measured outer click differences in the closest triple leave all 82 overlaps intact. In [hypothetical extensions](theories/current/overlap-boundaries.md#what-happens-at-85-and-86-overlaps), only one edge crosses above one at 85 events and none at 86. This adds no evidence for a listener response.*
+

@@ -2588,6 +2588,164 @@ python3 -I "$F/check.py" "$CSV" "$D/S04" "$D/overlap.txt"
 
 66 cases on five dates. Mean-history MAE 25.12 → 25.90 ms. After checking possible tag release, 19.34 → 20.31 ms on 64. The apparent gain against the most recent gap disappears when two cases after a possible tag release are removed.
 
+## Overlap boundaries
+
+[T-129 follow-up](../theories/current/overlap-boundaries.md) · [Analysis history](overlap-boundaries-plan.md).
+Use Python 3.11+ and an external directory D containing
+[Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) at
+`S01/sperm-whale-dialogues.csv` and [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment)
+at `S19A/dswp-2014-2016-retagged-maor-2025.csv`. Both hashes are checked.
+
+```sh
+python3 -I experiments/overlap_boundaries.py "$D"
+python3 -I experiments/overlap_boundaries.py "$D" --labels
+python3 -I experiments/overlap_boundaries.py "$D" --groups
+python3 -I experiments/overlap_boundaries.py "$D" --interactions
+python3 -I experiments/overlap_boundaries.py "$D" --higher
+python3 -I experiments/overlap_boundaries.py "$D" --third
+python3 -I experiments/overlap_boundaries.py "$D" --edges
+python3 -I experiments/overlap_boundaries.py "$D" --triple-edges
+python3 -I experiments/overlap_boundaries.py "$D" --edge-events
+```
+
+Expect 324 pairs and 126 interior starts per table, then 128 and 129
+in the joint diagnostic. Add `--json` for source locators and all crossed
+layouts. Per-record events use S01 start IDs. Variant gains and losses
+are relative to all separate rows at S01 times. The event ledger uses
+each table's own IDs.
+
+The `--labels` CSV compares the 324 pairs (`paired`), those pairs plus the four
+complete groups (`plus4`), then both plus the flagged timing case
+(`joint`). Each table uses its own boundaries. Read `record` for one
+REC, `total` for all five and `omit` for the other four. O and E count
+different labels, `same_*` gives the increment for equal labels and
+`all_*` includes both. Expect zero added overlaps and 44.81 / 44.51
+added to E in the joint totals. The JSON includes the same rows in `labels`.
+
+Use `--groups` for the [sw061b deletion](../theories/current/overlap-boundaries.md#which-groups-put-the-ratio-below-one)
+without the flagged 23 clicks. Each table supplies 81 rows, also in
+`groups_without_061` in JSON. Columns g1340 through g1753 use S19A
+row IDs. Fix the table and the other three groups. Compare `absent`
+to `split` for added series, then `split` to `joined` for boundaries
+alone. Read `all_O`, `all_E` and `all_ratio` for the all-start result.
+Expect 80 / 77.918 with all absent and 82 / 83.892 with all joined.
+
+To [check the 1.00007 case](../theories/current/overlap-boundaries.md#how-close-is-100007),
+filter for `absent` in both g1340 and g1347. Compare `split` and `joined` for
+g1376 and g1753 on each table. All four combinations give `all_O` = 81.
+Only the row with both groups joined has `all_E` below 81. Compare before rounding.
+
+For [1340 and 1376](../theories/current/overlap-boundaries.md#why-do-1340-and-1376-differ),
+hold g1347 and g1753 at `absent`. In sw078a the 60 paired rows plus
+four pieces give summed durations of 61.7829327 s on S01 times and
+61.7829386 s on S19A times. In S01 subtract the last click of 1354
+from the start of 1355, and the last click of 1392 from the start
+of 1394. In S19A read ICI8 of 1340 and ICI5 of 1376. For a single
+join, subtract D/L from the split `all_E` and add 62 times the gap
+divided by L, using seconds throughout. Compare with the corresponding
+`joined` row. The remaining three recordings contribute the same E.
+
+To check [join order](../theories/current/overlap-boundaries.md#does-join-order-matter),
+use the same four CSV rows per table. Let 0 denote both split,
+A only 1340 joined, B only 1376 joined and AB both joined. For E
+(`all_E`) or R (`all_ratio`), the interaction is the difference
+between the effect of a join made second and the effect of making
+it first. Compute (E_AB − E_A) − (E_B − E_0) before rounding, then
+repeat with R in place of E.
+For the ratio, compare R_A + R_B − R_0, 81 / (E_A + E_B − E_0)
+and R_AB. Expect successive increases of about 0.00001026 and 0.00010645.
+
+The [six-pair comparison](../theories/current/overlap-boundaries.md#does-interaction-explain-any-crossing)
+is in `--interactions` and the JSON field `interactions`. Each row
+keeps A and B present, the other two absent and sw061b omitted.
+`I_E` is E_AB − E_A − E_B + E_0, computed within RECs before pooling.
+`R_add` adds the separate ratio changes to R_0. `R_from_add_E` divides
+O by E_AB − I_E. The increments from R_add to R_from_add_E and on to
+R_AB are `nonlinear` and `via_E`. Their sum is `I_R`. In each table
+four pairs go from below one to above (`crosses`). No pair changes
+side between R_add and R_AB (`changes_side`).
+
+Use `--higher` or JSON `higher_order` for [triples and all four](../theories/current/overlap-boundaries.md#do-pairs-suffice-for-three-or-four-groups)
+under the same deletion. Within each fixed set, start with every group
+split. Subtract all proper subset effects from each direct score to
+obtain its interaction. `R_pairs` sums the baseline, single and pair
+terms of the ratio. `R_from_pair_E` divides O by the corresponding
+reconstruction of E. The increments to that ratio and then to `R_direct`
+are `nonlinear` and `via_E`. The same remainder is `third` plus `fourth`.
+Scores refer to all included groups joined. The last three columns
+count layouts, direct ratios above one and changes of side from the
+pair fit across all layouts. Expect 48, 0 and 0 per table.
+
+Use `--third` or JSON `third_group` for the [12 additions per table](../theories/current/overlap-boundaries.md#why-do-ten-of-twelve-additions-cross-one).
+Keep all included groups joined, still omitting sw061b and the flagged
+23 clicks. `gained_S19A_ids` lists new A → B events by S19A row number
+on either clock. `lost` counts events removed. Read `margin0` and
+`margin1` as O − E before and after.
+`R_O_only` holds E fixed, `R_E_only` holds O fixed and `R1` uses both
+new values. `delta_E_new_start` and `delta_E_new_interval` sum to
+`delta_E`. Compare O1 to E0 plus either component. Expect ten downward
+crossings, six with O unchanged and four with O up by one.
+
+For [the two contributions](../theories/current/overlap-boundaries.md#why-does-duration-alone-suffice),
+filter to `crosses_down` first. At the actual O1, `gap_to_equality` is
+O1 − E0. Subtract it from each component to get `start_surplus` and
+`interval_surplus`. Positive means that component alone takes O/E
+below one. Expect four and ten positive values per table. Sort the
+positive values in ascending order to find the tightest crossings.
+`interval_surplus_ms` rescales the latter surplus by REC span in ms
+divided by its old row count. `duration_over_mean` compares the added
+duration with the old mean in that REC.
+
+Use `--edges` or JSON `edges_1340` to [check the 1340 boundaries](../theories/current/overlap-boundaries.md#can-the-observed-boundaries-change-the-result).
+The two rows hold 1347 and 1376 joined on each clock. First clicks
+are checked for equality. Pair maxima use absolute last-click differences.
+Group end deltas are S19A minus joined S01. The two `cut_ms` columns
+give the shortening needed for equality with O fixed. Compare them
+with the first and last gaps. In the opposite direction, `earlier_ms`
+and `later_ms` measure outward travel to contact with the neighbors
+in S19A row IDs. Only a move strictly beyond contact adds an event.
+For the ratio just past contact at distance h, divide O + 1 by
+E0 + n(d + h)/L for duration alone, or by E1 + nh/L for the full
+ratio. Use d and L in ms and E1 from the corresponding `--third` row.
+
+Use `--triple-edges` or JSON `triple_edges` for [all three groups](../theories/current/overlap-boundaries.md#what-changes-first-for-1347-and-1376).
+Expect one row per table, group and outer click. For shortening,
+`cut_reachable` checks whether duration-only equality precedes collision
+with the next click inward. It does not test eligibility for matching.
+For extension, `contact_ms` is the distance to the first event boundary.
+Compare `O_contact` at equality to `O_beyond` just past it. The event lists
+`before` and `beyond` use S19A row IDs and show only pairs involving the
+moving group. Ratios use the limit just past contact. Where the full ratio
+rises above one, `full_return_ms` is the total extension to equality and
+`window_ms` is the distance from contact to that point.
+
+For [the first net gain to 83](../theories/current/overlap-boundaries.md#when-is-one-more-overlap-enough),
+use `gain_contact_ms` and `gain_event`. These skip the earlier reversal
+at the start of 1347. `E_initial` plus `delta_E_at_gain` gives
+`E_at_gain`. A positive `margin_83` means 83 exceeds that expectation.
+`equality_83_ms` solves E = 83 on every path. Subtract the contact
+distance to get `to_equality_ms`. A negative value means E already
+passed 83 before the gain. Verify the next boundary with
+`next_after_gain_ms`. Expect three positive margins per table.
+
+For [the net gain to 84](../theories/current/overlap-boundaries.md#does-the-84th-overlap-take-the-ratio-back-above-one)
+use the same `--triple-edges` rows. `contact_84_ms` is the total extension
+to contact. `event_84` enters just beyond it. `E_at_84`, `margin_84`
+and `R_after_84` give E, 84 − E and 84/E in that limit. Expect three
+positive margins per table. Compare `E84_ms` (where E reaches 84)
+with `contact_85_ms` and check the actual count `O_at_E84`.
+`ties_84_ms` lists isolated dips to 83 before the 85th event.
+
+Use `--edge-events` or JSON `edge_events` to [follow the actual count](../theories/current/overlap-boundaries.md#what-happens-at-85-and-86-overlaps)
+through the original span. For each table, group and edge, select the
+first row with `O_before = O_at = 84` and `O_after = 85`, then repeat
+for 85 to 86. `shift_ms` measures total outward movement. `lost_at` and
+`gained_after` use S19A row IDs. A reversal has both, with no net gain.
+`R_at` is the full ratio at contact and `R_after` its limit just beyond.
+`equality_until_next_ms` gives any equality strictly before the next
+contact. `span_end` marks the original extent. Compare `summed_ms`
+(sum of durations in the affected REC) with `span_ms` there.
+
 ## Overlap without roles
 
 [T-129](../theories/current/role-free.md) · [Plan and checks](role-free-plan.md).
