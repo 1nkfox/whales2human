@@ -324,3 +324,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 for [PR #91](https://github.com/DenisSergeevitch/whales2human/pull/91). No discovery changed. The [midpoint forecast](theories/failed/midpoint.md) increased error on six of seven dates. The [audio check](theories/failed/midpoint.md#searching-for-the-48-continuations) left all 48 missing continuations unresolved.*
 
+*Reviewed 2026-12-21 in [#103](https://github.com/DenisSergeevitch/whales2human/pull/103). No discovery changed. The [turn-reversal rule](theories/failed/turn-reversal.md) saved 0.76% against a 2% target. The separate recording had no reversals in three trials.*
+
