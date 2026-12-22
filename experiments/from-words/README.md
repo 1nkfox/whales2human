@@ -76,7 +76,7 @@ python3 -I experiments/from-words/trace.py "$D/S01/sperm-whale-dialogues.csv"
 
 Expect copies on another tag for all six extra excursions and for rows 2259 and 2547.
 
-**Two tag views in W04** ([#1745](https://github.com/DenisSergeevitch/whales2human/pull/1745)). [two_views.py](two_views.py) counts the Dominica part on [S19A](../../SOURCES.md#s19a-retagged-deployment), a later annotation of the same tags, in under a second:
+**Two tag views in W04** ([#1745](https://github.com/DenisSergeevitch/whales2human/pull/1745)). [two_views.py](two_views.py) counts the Dominica part on [S19A](../../SOURCES.md#s19a-retagged-deployment), a later annotation of the same tags, in under a second. It prints the SHA-256 of the file and stops before counting if it is not the pinned release:
 
 ```sh
 python3 -I experiments/from-words/two_views.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
