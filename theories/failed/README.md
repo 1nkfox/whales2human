@@ -327,5 +327,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-733 · Partial depth return](depthsign.md) | Only 8/398 and 2/157 partial returns. Brier loss rose 0.31% then 1.01%. | Collect more independent excursions with returns and marked source times. |
 | [T-734 · Pressure timing](depthband.md) | 159/525 then 78/188. Date means 30.94% then 46.81% vs 40% required twice. Only 18 later hits survived both 0.2 s shifts. | Check synchronized clocks and independent sensor channels in new encounters. |
 | [T-739 Donor switch](donor-switch.md) | Motion alone beat both simultaneous feeding buzz sources at both lags on 562 fixed minutes. | Match dive phase and independently measure arrivals. |
+| [T-742 · One start per positive minute](buzz-cap.md) | A shared interpretation on the staggered clocks requires 33 positive bins with multiple starts or at least 33 flag changes to enforce one each. | The lower bound reached 282/952 multiple bins on synthetic clocks. Check separate device annotations. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

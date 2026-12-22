@@ -16842,3 +16842,62 @@ on the same 812 starts with the first fit, +.06334 and −.01227 with
 the second. The stricter 673 give +.02465 and +.00396, then +.03322
 and +.01169. All scores use dates already studied.
 
+## One start per positive minute
+
+[T-742 plan](buzz-cap-plan.md) · [Report](../theories/failed/buzz-cap.md).
+Download the [S160W table](../SOURCES.md#s160w-norway-2019-paired-tags)
+outside the checkout. [S164F](../SOURCES.md#s164f-double-deployments)
+documents tag assignment. Both scripts verify SHA-256. Tested with
+Python 3.14.6, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2 and rdata
+1.1.0. POSIXct warnings leave numeric timestamps.
+
+```sh
+python3 -IB experiments/buzz_cap.py "$D/Supplementary_data.Rdata" --details
+python3 -IB experiments/buzz_cap_check.py "$D/Supplementary_data.Rdata"
+```
+
+Expect zero required double bins and zero flips on 248, 33 required
+double bins and 33 flips on 250. The latter has 166 positive runs,
+33 odd. The independent program checks both optima and the 383
+minimum common starts under the exact-label assumption.
+
+For the [simulated-clock calibration](buzz-cap-transfer-plan.md)
+download [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables) as
+`$D/buzz.zip`. Both programs verify the ZIP digest and read only
+the event CSV. No extraction or R code is needed. Python 3.14.6
+standard library tested.
+
+```sh
+python3 -IB experiments/buzz_cap_replay.py "$D/buzz.zip" --details
+python3 -IB experiments/buzz_cap_replay_check.py "$D/buzz.zip"
+```
+
+Expect 282 required of 952 multiple bins at 35.2 s, with 9/27 tags
+reaching half. For the optional source overlap check use the same
+environment as the two-tag calculation plus [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+
+```sh
+python3 -IB experiments/buzz_cap_inventory.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rdata"
+```
+
+Expect 28 S101B tag IDs also in S148M, zero in S160W and no S160W
+rows for 253a or 255a.
+
+### Post hoc phase check on the Azores tag
+
+Use Tønnesen's [Dryad release](https://doi.org/10.5061/dryad.tqjq2bvwg),
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/), mirrored
+on [Zenodo](https://zenodo.org/records/3981161). This is the same
+[S744A record](https://github.com/weals-theater/whales2human/blob/f7f3fa6690376b043b9e5a75760b8270ba009753/SOURCES.md#s744a-azores-click-trains)
+as in #744. Use the NumPy and SciPy environment above. The script
+checks SHA-256 and imports the two replay methods from this directory.
+
+```sh
+curl -fLsS 'https://zenodo.org/records/3981161/files/sw17_196a_data.mat?download=1' -o "$D/sw17_196a_data.mat"
+python3 -IB experiments/buzz_cap_azores.py "$D/sw17_196a_data.mat"
+```
+
+Expect 108 starts in 26 of 27 dives, 10 forced multiple bins out
+of 17 at 35.2 s, and fractions from 4/19 to 13/16 over 60 shifts
+of the common origin. Both methods must agree on every shift.
+
