@@ -17470,6 +17470,45 @@ shared marks. Keep the CSV private. It gives each pair of R row names
 step magnitudes, flags, probabilities and losses. The checker rebuilds
 the case set and refits the models independently.
 
+## T01 1396 Feeding buzzes and vertical speed
+
+[Plan](speed-swing-plan.md) · [result](../theories/failed/speed-swing.md)
+· [PR #1396](https://github.com/DenisSergeevitch/whales2human/pull/1396)
+
+From the repository root, use Python 3.11 (tested with 3.11.1) and a
+POSIX shell. Both implementations check the SHA-256 digests before
+reading [Isojunno's S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [Wensveen et al.'s S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+No manual scoring or external R code. Keep the inputs and case file
+outside the checkout.
+
+~~~sh
+D=$(mktemp -d)
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.2.6 pandas==2.3.3 scipy==1.15.3 rdata==1.1.0 xarray==2026.9.0
+"$P" -I experiments/test_speed_swing.py
+"$P" -I experiments/speed_swing.py "$D" "$D/cases.csv"
+"$P" -I experiments/speed_swing_check.py "$D" "$D/cases.csv"
+~~~
+
+Expect three synthetic tests to pass. The [scorer](speed_swing.py)
+uses the [T-179 reader](repeated_buzz.py). POSIXct and POSIXt
+warnings are expected. Times remain numeric Unix seconds on a
+checked 60 s grid. Expect 2,284 fit rows, 949 marked out of 2,846
+scored, mean squared errors 426.744733 / 430.031124 / 430.651560
+(B / both histories / with buzz), 1,212 of 1,999 rotations at least
+as good and `retire`. The private CSV gives every test forecast
+including R row names for B at prediction (`row`), A's cue and later
+decoy, lag, flags, outcomes, predictions and squared errors.
+The [checker](speed_swing_check.py) repeats selection, clock joins
+and fits from the source files without importing the scorer. Expect
+agreement on all 2,846 rows and a post hoc ceiling of 0.194328 for
+separate nonnegative weights. The additional bias and decoy checks
+use the same scored windows.
+
 ## Four-click IPI
 
 [T-615](../theories/failed/raw-ipi.md) · [Plan](raw-ipi-plan.md) · [Code](raw_ipi.py).
