@@ -4,6 +4,8 @@
 
 **The cue did not improve this forecast.** Across seven reused dates, the average Brier loss rose from **0.374125 to 0.378872** on **38** marked exchanges. The plan required 60 exchanges and at least three dates with three examples of each outcome. Only one date met that balance criterion. This leaves the broader prediction inconclusive.
 
+This count outcome differs from [#52's uneven-spacing forecast](regularity.md), which asked whether the order-free coefficient of variation of A's opening gaps predicted B's next opening unevenness. Here the same kind of order-free unevenness in A's opening gaps was tested against whether B's next marked coda repeated or changed its click count, using B's recent counts and timing as context. The endpoint therefore adds a discrete count-repeat question; it does not show that A's gap pattern predicts B's detailed rhythm. The count forecast gained nothing on these reused dates, and its sparse outcome balance leaves the broader question open.
+
 We assigned A and B in advance to local roles 2 and 1. When A's completed mark ended, more unequal spacing in A's first three gaps was expected to predict that the next B coda would change its click count. The comparison already knew B's two latest counts and timings, B's 60 s repeat history, A's count and opening pace, and recent marked activity. Both models used the same events and fit their coefficients on other dates. A purely historical probability (training-date prevalence) had lower error than either fit, at **0.298125**. Always forecasting a repeat scored **0.372024**.
 
 | Date | Scored | Repeats | History and context | Plus unevenness |
@@ -26,6 +28,8 @@ From 1,033 A marks, 472 overlapped another mark, 247 lacked two recent B codas, 
 The already completed B0–B1 repeat had a mixed relationship with A's subsequent unevenness. On the two dates with both forward outcomes, repeat-minus-change mean unevenness was +.0074 and −.0673 for the forward outcome and +.0110 and −.1132 for the earlier outcome. These differences allow shared context, such as uneven annotation coverage and changing activity.
 
 The analysis uses Sharma et al.'s [S01 dialogue annotations](../../SOURCES.md#s01-dominica-dialogues), curated with the Dominica Sperm Whale Project and Project CETI. All analysed dates have prior work on the same recordings, including [#1354](gap-reordering.md). Cross-view screening flags plausible competing credits. The tag clock preserves the marked sequence and supplies a minimum margin between marks. The table cannot independently resolve direct paths, echoes, actual hearing or movement before the cue. A new test needs synchronized paired tags, persistently adjudicated callers, documented coverage through B's next coda, enough count changes on several dates, and a predeclared comparison against B's own recent counts.
+
+There is also a type ambiguity: **25 of the 38 scored A codas have five clicks**, and the available context does not include coda type or rhythm class. Unevenness may therefore label a coda type associated with the following count outcome. This replay cannot separate that possibility from a predictive contribution of unevenness itself.
 
 ## Reproduce
 
