@@ -320,5 +320,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-719 · Scale the closing gap](tempo-scale.md) | With Pacific type held fixed, scaling the last gap by the opening ratio scored .25740 error versus .22725 unchanged and .20663 using the square root. | Retest on independent bouts grouped without ending information. |
 | [T-721 · Does the next handoff preserve the pause from the last click?](pause-anchor.md) | On 43 disagreements the ending forecast missed by 847 ms versus 837 ms from onset. On ten later cases the errors were 1,228 and 1,168 ms. | Preselect large duration changes on new source-resolved exchanges. |
 | [T-722 · Switch after five seconds](stale-gap.md) | The switch raised first-gap error against the latest gap by 2.50 ms on seven development dates and 2.05 ms on six previously scored dates. | Check a fixed switch on fresh, continuously covered and independently assigned returns. |
+| [T-723 · Do rejected rhythms recur beyond date and duration?](rejected-rhythm.md) | Shape retrieves 26/71 rejected neighbours vs 15/71 for span. Exact conditional tail 0.8001. | Test blind classifications on dates with both outcomes throughout the span range. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

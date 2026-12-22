@@ -16594,3 +16594,20 @@ python3 -I experiments/stale_gap.py "$CSV" --rows
 
 Expect 1,747 early cases and 276 later cases. Switch and latest errors are 27.518150 and 25.017002 ms early. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
 
+## Study T-723 rejected rhythm
+
+[T-723](../theories/failed/rejected-rhythm.md) · [Plan](rejected-rhythm-plan.md)
+
+Python 3.11+, openpyxl 3.1.5. Set `D` to a directory outside the repository.
+Save the linked inputs ([S82R](../SOURCES.md#s82r-recording-identifiers)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/rejected_rhythm.py "$D/newCoverage/S82R/Results.xlsx" --details
+```
+
+Expect 71 matches on 20 target dates. Shape gets 26 rejected
+neighbours vs 15 by duration. Shuffle p = 0.8095. Exact count
+18,903/23,625. Detail lines list date, target key, shape and duration
+keys, then their rejection flags. None means no candidate in range.
+

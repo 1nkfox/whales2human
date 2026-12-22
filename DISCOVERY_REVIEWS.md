@@ -896,3 +896,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#722](https://github.com/DenisSergeevitch/whales2human/pull/722). No discovery changed. [Switch after five seconds](theories/failed/stale-gap.md) failed its own T02 test. The forecast assumes local role at onset and only assesses returns already marked. W02 and W04 retain their original endpoints.*
 
+*Reviewed 2026-12-21 in [#723](https://github.com/DenisSergeevitch/whales2human/pull/723). No discovery changed. [T-723](theories/failed/rejected-rhythm.md) found that the proposed advantage is common under label reassignment within date and duration groups.*
+
