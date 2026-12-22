@@ -406,3 +406,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #370](https://github.com/DenisSergeevitch/whales2human/pull/370). No discovery changed. [Both correct rate warnings](theories/failed/deep-cadence.md) preceded the same turn on one date. The small gain reversed with a one-second margin.*
 
+*Reviewed 2026-12-21 in [#377](https://github.com/DenisSergeevitch/whales2human/pull/377). No discovery changed. [T-377](theories/failed/rate-direction.md) raised heading forecast error on both dates.*
+

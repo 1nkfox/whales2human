@@ -7225,3 +7225,33 @@ and one transfer case. Primary mean errors (repeat/baseline/full):
 .034541/.037825/.035491. The direct Decimal recount matches every
 primary row set. No manual labels or unscored cases treated as silence.
 
+## T-377 Rate direction
+
+[Plan](rate-direction-plan.md) · [Results](../theories/failed/rate-direction.md)
+
+Save [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables) one level
+above the checkout as feed1.zip. Use a fresh Python 3.14 environment
+and run from the root.
+
+```sh
+python -m pip install numpy==2.5.5
+python -I experiments/rate_direction.py ../feed1.zip --details
+```
+
+Reuses the local buzz_peaks.py reader, corrected clocks, screening
+and features. No manual labels. The reader verifies the ZIP before
+reading CSVs. Expect 294 training cases and 75 and 127 test cases.
+Score lines give cases, distinct cues, MSE for baseline, positive,
+reversed and repeat forecasts and fractional gain over baseline.
+Expect positive-rule losses .054524 and .031905 and rotation counts
+40/238 and 49/532. Direction counts are slower, equal and faster
+endings. Trial lines give B, P and A keys, first and last full ltab
+CSV lines (header line 1), target, D and the four predictions.
+
+A separate local pass used integer milliseconds from decimal fields,
+per-tag predecessor lists, direct interval containment and an augmented
+least-squares solve. It reproduced the 202 test assignments, bin
+endpoints, primary forecasts and sign rotation counts. The initial
+diagnostic subtracted ltab identifiers, which are nonconsecutive.
+Counting actual bins corrected the inventory without changing scores.
+
