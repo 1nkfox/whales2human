@@ -9,8 +9,19 @@ from none: HR 1.49 (0.89–2.50) per tag and 1.38 (0.82–2.30) per voice. This 
 question, not a discovery. (Earlier versions of this status line: "supported on reused
 recordings (exploratory)", then the same status without the per-voice numbers.)
 
-**Other voices (annotated non-wearer roles) start a coda in the first second after a tag
-wearer's coda onset about twice as often as their own calling rhythm predicts.** Earlier work found that other voices start inside
+**Matched to each voice's own silences (post hoc), other voices (annotated non-wearer roles)
+start a coda in the first second after a tag wearer's coda onset about 1.5 times as often as
+their own calling rhythm predicts: 275 against 183.5 expected, hazard ratio 1.92 (date
+jackknife 1.03–3.60). Without the 827 other-voice codas whose pulse interval is near the
+wearer's, the per-voice hazard ratio is 1.38 (0.82–2.30), not distinguishable from none.**
+The frozen model, which pools all voices of a tag in one baseline, gives 1.76× and HR 2.04,
+but that baseline does not control a voice's own rhythm (see the
+[counterexample](#post-hoc-check-each-voices-own-clock-code-review)). (Earlier version of
+this sentence, from the pooled-by-tag baseline: "Other voices … start a coda in the first
+second after a tag wearer's coda onset about twice as often as their own calling rhythm
+predicts.")
+
+Earlier work found that other voices start inside
 an ongoing coda more often than rotated trains predict
 ([#104](https://github.com/DenisSergeevitch/whales2human/pull/104): 1.77×, about 1.4× within
 bouts). One explanation needs no reaction at all. Each other voice could simply call on its
@@ -22,8 +33,9 @@ comparison pools all voices of a tag. Matching each voice only against its own s
 (post hoc, code review) gives **183.5** expected (1.50×). So the voices' own pauses explain
 about a quarter of the rotation excess, not "almost none" as an earlier version of this page
 said ([details](#post-hoc-check-each-voices-own-clock-code-review)). With the wearer's recent calling and
-ending, and other voices' activity, in the model, the start rate in that second is
-**2.04×** the rate at other moments of the same own cycle. The date jackknife 95% interval
+ending, and other voices' activity, in the model, the frozen baseline pooled by tag gives a
+start rate in that second **2.04×** the rate at other moments of the same own cycle (1.92×
+per voice, above). The date jackknife 95% interval
 is 1.18–3.50. None of 499 rotations gave a coefficient as high (p 0.002).
 
 The pattern is **consistent with** other whales joining a coda that has just begun. Timing
