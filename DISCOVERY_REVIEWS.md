@@ -1703,3 +1703,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046). No discovery changed. [Guarded wearer-start prior-label screen](theories/failed/noise-wearer-join.md) missed the frozen effect and date criteria (D +.01163 vs +.05; 2/7 dates). Reused marks, uncertain source assignment and prior-label proxy, not actual received sound; no progress check changed.*
 
+*Reviewed 2026-12-22 in [#1175](https://github.com/DenisSergeevitch/whales2human/pull/1175). No discovery changed. [T02 onset-only paired-view tempo audit](theories/current/tempo-view-agreement.md) finds 221/225 candidate views agree within 5%, but 22 have double wearer credits and only four of 54 #9 cases have complete alternate views on one date. No listener check or progress change.*
+

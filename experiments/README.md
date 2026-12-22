@@ -28396,3 +28396,7 @@ test prediction, outcome and last history row on both tags.
 
 [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) · [plan](noise-wearer-join-plan.md) · [report and exact replay](../theories/failed/noise-wearer-join.md). Pinned S82R Results.xlsx, run `python3 experiments/noise_wearer_join.py "$D/Results.xlsx" --events "$D/events.csv"` then `python3 experiments/noise_wearer_join_verify.py "$D/Results.xlsx" "$D/events.csv"`. Expect 630 eligible, 491 matched cases, 4,752 control uses, prior-label difference +.0116253 vs .05 floor, earlier-window difference −.0808290, descriptive sign-flip 62/128. No actual received-noise inference or biological replication.
 
+## Five-click tempo across recorder views (T02 / #1175)
+
+[Exact replay and source credit](../theories/current/tempo-view-agreement.md#reproduction-and-credits) · [Frozen plan](tempo-view-agreement-plan.md) · [scorer](tempo_view_agreement.py) · [independent Decimal/matrix check](tempo_view_agreement_check.py). Expect 225 matched candidate views, 0 cross-date candidates, 221 agreement, 2 numerical and 2 prefix-availability disagreements, and 4/54 complete alternate #9 case views. Optional post-score one-mark deletion diagnostic does not change the result. Private detail CSV only.
+
