@@ -10,7 +10,8 @@ from pathlib import Path
 
 import numpy as np
 
-# Frozen joint candidates, ordered by file and first sample. Verify all their picks below.
+# IDs 1–13 are the joint matches. IDs 14–25 are the other C3 groups.
+# File and first sample order within each family. Verify all picks below.
 ONSETS = (
     3753202,
     2673208,
@@ -26,10 +27,22 @@ ONSETS = (
     8571820,
     3157012,
 )
-KEYS = "ae3fa762fd32726178ffb911bfc07440f68929ab8a31a932f149c5fdef279144"
+KEYS = "dd2a012dc0543afdabcff7c75d9c52a64c779facb742f2a3fe7868868ebffb7c"
+JOINT = (1 << 13) - 1
 # Contributing recordings only. All other recordings are still read and checked.
 BLOCKS = ("027", "037", "109", "157 164", "184", "203 203b 205 213 222 223 224 225", "232 239")
-EXAMPLES = (0, 80, 84, 4956, 4957, 8191)
+EXAMPLES = (0, 80, 84, 4956, 4957, JOINT, 16383, 434175, 2015231, 33554431)
+
+
+def families():
+    primary = range(JOINT + 1)
+    stress = [JOINT | (extra << 13) for extra in range(1 << 12)]
+    assert set(primary).intersection(stress) == {JOINT}
+    return primary, stress
+
+
+def selected(mask):
+    return [i + 1 for i in range(25) if mask & (1 << i)]
 
 
 def verify_searches(data, candidates, joint):
@@ -71,18 +84,23 @@ def observations(data, exhaustive):
     assert [n[7:] for n in names] == " ".join(BLOCKS).split()
     candidates = list(ph.listener_like(data, recs, names))
     assert len(candidates) == 25
-    joint = [c for n, c, _, _ in candidates if round(c["times"][0] * 96000) in ONSETS]
-    keys = [[c["name"], [round(t * 96000) for t in c["times"]]] for c in joint]
+    ordered = sorted(
+        (c for _, c, _, _ in candidates),
+        key=lambda c: (round(c["times"][0] * 96000) not in ONSETS, c["name"], c["times"][0]),
+    )
+    keys = [[c["name"], [round(t * 96000) for t in c["times"]]] for c in ordered]
     assert hashlib.sha256(json.dumps(keys).encode()).hexdigest() == KEYS
     if exhaustive:
-        verify_searches(data, candidates, joint)
-    bits = {n: sum(1 << j for j, c in enumerate(joint) if c["name"] == n) for n in names}
+        verify_searches(data, candidates, ordered[:13])
+        for i, (name, samples) in enumerate(keys, 1):
+            print(f"ID {i:2}  {name}  {samples[0] / 96000:.6f} s")
+    bits = {n: sum(1 << j for j, c in enumerate(ordered) if c["name"] == n) for n in names}
     marks = {c["line"]: f"row-{c['row']}" for n in names for c in recs[n]}
-    marks.update({c["line"]: f"add-{j}" for j, c in enumerate(joint, 1)})
+    marks.update({c["line"]: f"add-{j}" for j, c in enumerate(ordered, 1)})
 
     @cache
     def local(n, mask):
-        extra = [c for j, c in enumerate(joint) if mask & (1 << j)]
+        extra = [c for j, c in enumerate(ordered) if mask & (1 << j)]
         rows, dates, unknown, _ = ph.timelines(oc, {n: recs[n]}, ph.never, {n: extra})
         iv, _, ctx, _ = ph.rs.silences(oc, rows, dates, unknown)
         risk = oc.risk_sets(iv)
@@ -142,7 +160,10 @@ def models(rows, labels):
 
 def grid(data, exhaustive):
     oc, grouped, build = observations(data, exhaustive)
-    for mask in range(8192) if exhaustive else EXAMPLES:
+    primary, stress = families()
+    # Fit the common endpoint once, then include it in both summaries.
+    masks = [*primary, *stress[1:]] if exhaustive else EXAMPLES
+    for mask in masks:
         keys, d = zip(*build(mask))
         assert len(set(keys)) == len(keys)
         if mask == 0:
@@ -174,32 +195,43 @@ def grid(data, exhaustive):
         yield line
 
 
+def summarize(title, rows, fixed):
+    print(title, len(rows), "choices")
+    for col in ("original", "blocked", "original_equal", "blocked_equal"):
+        low = min(rows, key=lambda r: r[col])
+        bad = [r["mask"] & ~fixed for r in rows if r[col] <= 0]
+        print(col, "losses", len(bad), "minimum", low[col], "at mask", low["mask"])
+        if bad:
+            size = min(map(int.bit_count, bad))
+            print("smallest additions", [selected(m) for m in bad if m.bit_count() == size])
+            print("common additions", selected(reduce(int.__and__, bad)))
+    print("losses on both", sum(r["original"] <= 0 and r["blocked"] <= 0 for r in rows))
+    print("nonnegative coefficients", sum(r["beta"] >= 0 for r in rows))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
-    parser.add_argument("--all", action="store_true", help="enumerate every combination")
+    parser.add_argument(
+        "--all", action="store_true", help="verify both detectors and enumerate both planned families"
+    )
     parser.add_argument("--csv", type=Path, help="write per-choice results to a fresh external file")
     args = parser.parse_args()
-    print("mask   returns    original     blocked   equal blocks", flush=True)
+    print("mask       returns    original     blocked   equal blocks", flush=True)
     results = []
     for r in grid(args.data, args.all):
         if r["mask"] in EXAMPLES:
             print(
-                f"{r['mask']:4}   {r['returns']:7}   {r['original']:+.8f}  {r['blocked']:+.8f}  {r['blocked_equal']:+.8f}",
+                f"{r['mask']:8}   {r['returns']:7}   {r['original']:+.8f}  {r['blocked']:+.8f}  {r['blocked_equal']:+.8f}",
                 flush=True,
             )
         results.append(r)
     if args.all:
-        assert len(results) == 8192
-        for col in ("original", "blocked", "original_equal", "blocked_equal"):
-            low = min(results, key=lambda r: r[col])
-            bad = [r["mask"] for r in results if r[col] <= 0]
-            print(col, "losses", len(bad), "minimum", low[col], "at", low["mask"])
-            if bad:
-                size = min(map(int.bit_count, bad))
-                print("smallest", [m for m in bad if m.bit_count() == size])
-                print("bits common to every loss", reduce(int.__and__, bad))
-        print("losses on both", sum(r["original"] <= 0 and r["blocked"] <= 0 for r in results))
+        primary, stress = families()
+        by_mask = {r["mask"]: r for r in results}
+        assert len(results) == len(by_mask) == 12287
+        summarize("Primary, joint subsets", [by_mask[m] for m in primary], 0)
+        summarize("Stress, all 13 plus extras", [by_mask[m] for m in stress], JOINT)
     if args.csv:
         with args.csv.open("x", newline="") as stream:
             writer = csv.DictWriter(stream, list(results[0]))
