@@ -867,6 +867,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @alitsvin · [#1066](https://github.com/DenisSergeevitch/whales2human/pull/1066) | [T-1066](theories/failed/spectrum-posture.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Beguš et al. [S58B](#s58b-spectral-labels), Jacobs et al. [S06](#s06-depth-and-posture). Join signed onset pitch and depth to labels for cross-date forecasts. |
 | 2026-12-22 | @alitsvin · [#1441](https://github.com/DenisSergeevitch/whales2human/pull/1441) | [T-1441](theories/failed/id-candidates.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Beguš et al. [S58B](#s58b-spectral-labels), Sharma et al. [S01](#s01-dominica-dialogues) and Paradise et al. [S07](#s07-wham-clips). Compare unranked candidate lists with frequency and random lists of equal size. |
 | 2026-12-22 | @alitsvin · [#1184](https://github.com/DenisSergeevitch/whales2human/pull/1184) | [T-1184](theories/failed/depth-shrink.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Beguš et al. [S58B](#s58b-spectral-labels) and Jacobs et al. [S06](#s06-depth-and-posture). Tune probability shrinkage on inner dates of the #1065 history panels. |
+| 2026-12-22 | @alitsvin · [#1543](https://github.com/DenisSergeevitch/whales2human/pull/1543) | [T-1543](theories/failed/id-cabrera.md) | Reuse Jankauskaite et al. [S1543C](#s1543c-cabrera-glider). Compare 24 clips from six dates on one recorder. |
 | 2026-12-22 | @alitsvin · [#1423](https://github.com/DenisSergeevitch/whales2human/pull/1423) | [T-1423](theories/failed/id-presence.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) with adult groups from [Gero](#s27g-gero-thesis) and [Konrad](#s27k-konrad-thesis). Check catalogue representation across successive shared dates. |
 | 2026-12-21 | @alitsvin · [#1067](https://github.com/DenisSergeevitch/whales2human/pull/1067) | [T-1067](theories/failed/spectrum-phase.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment), Beguš et al. [S58B](#s58b-spectral-labels), Jacobs et al. [S06](#s06-depth-and-posture). Use the last ten seconds of pressure-derived depth to classify recent vertical motion before each onset. |
 | 2026-12-21 | @lemonleks · [#1068](https://github.com/DenisSergeevitch/whales2human/pull/1068) | [T-1068 Remote join](theories/current/remote-join.md) | Reuse the 33 [S62R](#s62r-remote-codas) remote worksheets (click times) and WAV files through T-1056's pulse-interval listeners (`remote_shortage.py` at `8dc0d7c4`, which imports T-465's `own_cycle.py` from #465 at `82356744`), checked against `experiments/paired-opening.sha256`, to score T-737's onset cue with T-737's model (`wearer_join.py` and `may_wearer_join.py` at `28335894`), each fetched and checked by SHA-256. No source files redistributed. |
@@ -4525,6 +4526,17 @@ include unrelated publications. They are not counts of whales.
   datasets for `"sperm whale"` (32 and 3). GitHub repository and
   Hugging Face dataset searches added no eligible pair. This
   search cannot exclude other archives or unindexed files.
+
+## S1543C Cabrera glider
+
+Greta Jankauskaite, Simone Antichi, Pierre Cauchy, Marga Cerdà, Marissa Garcia,
+Holger Klinck, Pierre Mercure-Boissonnault, Albert Miralles, Joaquín Tintoré,
+Thomas Webber, Nikolaos Zarokanellos, Juan Antonio Raga and David March.
+[Data from: Ocean gliders for passive acoustic monitoring of cetaceans and underwater noise in a large marine protected area](https://doi.org/10.5281/zenodo.20702261).
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), accessed 2026-12-22.
+Use 2_CESCAB-annotation-table.txt and members of 3_CESCAB-clips-flac.zip.
+[Selection and checks](experiments/id-cabrera-data.md). T-1543 filters
+and summarizes five-second excerpts. No audio redistributed. Bout labels only.
 
 ## S300G Search for paired recordings
 
