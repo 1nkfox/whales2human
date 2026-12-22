@@ -2,6 +2,16 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## W02 before crossing
+
+[Result](../theories/current/w02-before-crossing.md) · [Plan](w02-before-crossing/plan.md). Use Python 3.11+, NumPy and SciPy. Put the pinned S19A CSV in DATA as retag.csv next to the eleven named S06 v2 MAT files. The script limits BLAS and OpenMP to one thread. Optional case output stays outside Git.
+
+```sh
+python3 -I experiments/w02-before-crossing/score.py DATA --cases CASES
+```
+
+Expect 15 cases, four exits, four fast openings and four dates, only two of which have both cues and outcomes. Date-mean Brier is 0.154642134 for motion, 0.175763470 for cycle and 0.225023565 for cycle plus fast. Excluding possible double credits gives 14 cases and a gain of −0.044626140. The support rule leaves the result inconclusive.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
