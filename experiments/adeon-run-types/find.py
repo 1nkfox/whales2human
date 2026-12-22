@@ -18,6 +18,9 @@ import adeon_codas as A  # noqa: E402,E702
 
 NEED, SEED = 300, 1524
 files = [l.split() for l in open(HERE / "files.txt")]  # site split stem
+MD5 = {r["file"][:-5]: r["md5"] for r in csv.DictReader(open(HERE.parent / A.PINNED))}
+if gaps := [f[2] for f in files if not A.intact(Path(sys.argv[1]), {"path": f[2] + ".flac", "md5": MD5[f[2]]})]:
+    raise SystemExit(f"{len(gaps)} of {len(files)} files are not scanned (first: {gaps[0]}); run adeon_codas.py --scan dev and --scan held")
 
 
 def caribbean(book):

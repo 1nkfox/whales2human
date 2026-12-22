@@ -10,6 +10,7 @@ import csv
 import os
 from collections import Counter, defaultdict
 from datetime import date
+from zipfile import BadZipFile
 
 import numpy as np
 
@@ -89,6 +90,15 @@ def sign_flip(diff):
     return sum(w for s, w in ways.items() if s >= sum(diff)) / 2 ** len(diff)
 
 
+def scanned(work, r):
+    stem = os.path.splitext(os.path.basename(r["path"]))[0]
+    try:
+        with np.load(os.path.join(work, "clicks", stem + ".npz")) as z:
+            return str(z["md5"]) == r["md5"]
+    except (OSError, EOFError, KeyError, ValueError, BadZipFile):
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("work")
@@ -101,6 +111,15 @@ def main():
         every = list(csv.DictReader(f))
     listing = [r for r in every if r["site"] != "VAC" and (r["split"] == "dev") == (args.split == "dev")
                and r["split"] != "buffer"]
+    # every published file needs a click table made from that recording, or nothing is counted
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "adeon-codas-files.csv")) as f:
+        published = {r["file"]: r["md5"] for r in csv.DictReader(f)
+                     if r["site"] != "VAC" and (r["split"] == "dev") == (args.split == "dev")}
+    if {os.path.basename(r["path"]): r["md5"] for r in listing} != published:
+        raise SystemExit("files.csv differs from adeon-codas-files.csv")
+    gaps = [r["path"] for r in listing if not scanned(args.work, r)]
+    if gaps:
+        raise SystemExit(f"{len(gaps)} of {len(listing)} files are not scanned (first: {os.path.basename(gaps[0])})")
     # dates of a site at most two days apart are one encounter, buffer dates included
     label, spoiled = {}, set()
     for site in {r["site"] for r in every}:

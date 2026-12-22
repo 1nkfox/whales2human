@@ -94,6 +94,37 @@ def fetch(r):
     return sf.read(io.BytesIO(raw), dtype="float32", always_2d=True)
 
 
+def planned():
+    """The channels of each start time, as listed."""
+    with FILES.open(newline="") as f:
+        groups = {}
+        for r in csv.DictReader(f):
+            groups.setdefault((r["set"], Path(r["path"]).name.split(".")[-2]), []).append(r)
+    return list(groups.values())
+
+
+def table(work, rows):
+    return work / f"{rows[0]['set'].replace(' ', '')}_{Path(rows[0]['path']).stem.replace('.1.', '.')}.npz"
+
+
+def tables(work):
+    """The click tables of every start time, only if none is missing and each was made from the listed recordings."""
+    out, gaps = {}, []
+    for rows in planned():
+        path = table(work, rows)
+        try:
+            with np.load(path) as z:
+                out[path.name] = dict(z)
+            whole = out[path.name]["md5"].tolist() == [r["md5"] for r in rows]
+        except (OSError, EOFError, KeyError, ValueError, zipfile.BadZipFile):
+            whole = False
+        if not whole:
+            gaps.append(path.name)
+    if gaps:
+        raise SystemExit(f"{len(gaps)} of {len(planned())} start times are missing (first: {gaps[0]}); use --run again")
+    return out
+
+
 def job(q):
     work, rows = q
     got = [fetch(r) for r in rows]
@@ -112,7 +143,7 @@ def job(q):
     y = x.copy()
     y[2:, 3], y[:2, 3] = x[:-2, 3], 0
     out["late"] = acoustic.detect(y)
-    np.savez(work / f"{rows[0]['set'].replace(' ', '')}_{stem}.npz", seconds=len(x) / acoustic.FS, **out)
+    np.savez(table(work, rows), seconds=len(x) / acoustic.FS, md5=[r["md5"] for r in rows], **out)
     return stem, rate, size, {k: len(v) for k, v in out.items()}
 
 
@@ -147,9 +178,9 @@ def step(a):
 
 
 def report(work):
-    pick = calibration.select
+    pick, got = calibration.select, tables(work)
     for name in ("early1", "early2", "known"):
-        z = [dict(np.load(f)) for f in sorted(work.glob(f"{name}*.npz"))]
+        z = [got[f] for f in sorted(got) if f.startswith(name)]
         print(f"\n{name}: {len(z)} start times, {sum(q['seconds'] for q in z) / 60:.0f} min")
         for k in ("0", "full") if name == "known" else ("0",):
             a = np.vstack([q[k] for q in z])
@@ -223,12 +254,8 @@ if __name__ == "__main__":
     if "--choose" in sys.argv:
         choose()
     if "--run" in sys.argv:
-        with FILES.open(newline="") as f:
-            rows, groups = list(csv.DictReader(f)), {}
-        for r in rows:
-            groups.setdefault((r["set"], Path(r["path"]).name.split(".")[-2]), []).append(r)
         with ProcessPoolExecutor(3) as pool:
-            for x in pool.map(job, [(work, g) for g in groups.values()]):
+            for x in pool.map(job, [(work, g) for g in planned()]):
                 print(*x, flush=True)
     if "--report" in sys.argv:
         report(work)

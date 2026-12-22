@@ -6,6 +6,7 @@ are no longer scored ("shared"), and a run needs its quiet time inside the searc
 
 --frame picks the hours from the public presence worksheets (SADEONP), splits the weeks and writes hours.csv,
 files.csv and adeon-codas-files.csv (names, sizes and MD5 of the files we open). --scan streams the files of one split, checks their MD5 and keeps clicks and short clips, never the audio.
+If a file fails, --scan ends with an error and --report refuses the split until every listed file is there. Scan again to fill the gaps.
 --plant hides codas in development files of Blake Escarpment and looks for them, --report counts codas, voices and pairs,
 --power simulates the timing question, --test runs self-tests on made-up clicks.
 Clicks and directions: adeon-onsets/acoustic.py (T-1152). Generic runs of clicks: array_codas.py (T-1090).
@@ -19,6 +20,7 @@ import hashlib
 import io
 import json
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -27,6 +29,7 @@ from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 import soundfile as sf
@@ -358,10 +361,19 @@ def audio(r):
     return x
 
 
+def intact(work, r):
+    """Whether the click table of a file is there and was made from the recording in our list."""
+    try:
+        with np.load(work / "clicks" / (Path(r["path"]).stem + ".npz")) as z:
+            return str(z["md5"]) == r["md5"]
+    except (OSError, EOFError, KeyError, ValueError, zipfile.BadZipFile):
+        return False
+
+
 def scan_one(job):
     work, r = job
     out = work / "clicks" / (Path(r["path"]).stem + ".npz")
-    if out.exists():
+    if intact(work, r):
         return Path(r["path"]).name, None
     x = audio(r)
     c = clicks(x)
@@ -370,7 +382,9 @@ def scan_one(job):
         a, b = max(0, int((q["t0"] - 2) * FS)), int((q["t1"] + 2) * FS)
         name = f"{out.stem}_{q['t0']:07.2f}.flac"
         sf.write(work / "clips" / name, x[a:b, 0], FS, subtype="PCM_24")
-    np.savez_compressed(out, c=c.astype("f8"), seconds=len(x) / FS)
+    part = out.with_suffix(".part.npz")  # a scan cut off while writing leaves no table
+    np.savez_compressed(part, c=c.astype("f8"), seconds=len(x) / FS, md5=r["md5"])
+    part.replace(out)
     return Path(r["path"]).name, (len(c), len(found))
 
 
@@ -384,6 +398,15 @@ def rows(work, split):
     if ours != {Path(r["path"]).name: (r["split"], r["size"], r["md5"]) for r in out}:
         raise SystemExit(f"files.csv differs from {PINNED}")
     return out
+
+
+def scanned(work, split):
+    """The files of a split, only if every one has its click table: a number from some of them is not the result."""
+    jobs = [(work, r) for r in rows(work, split)]
+    bad = [Path(r["path"]).name for _, r in jobs if not intact(work, r)]
+    if bad:
+        raise SystemExit(f"{len(bad)} of {len(jobs)} {split} files are not scanned (first: {bad[0]}); run --scan {split} again")
+    return jobs
 
 
 def scan(work, split, procs):
@@ -401,7 +424,8 @@ def scan(work, split, procs):
             except Exception as e:
                 failed += 1
                 print("FAILED", repr(e)[:200], flush=True)
-    print("done", len(jobs), "failed", failed)
+    print("done", len(jobs), "failed", failed, flush=True)
+    scanned(work, split)
 
 
 # ---------------------------------------------------------------- planted codas
@@ -488,13 +512,11 @@ def report_one(job):
 
 def report(work, split, procs, out):
     """Counts per recorder, one line per coda in OUT/adeon-codas-SPLIT.csv, and every pair of two directions."""
+    jobs = scanned(work, split)
     with (work / "hours.csv").open(newline="") as f:
         if any(mixed(v) for v in by_site(csv.DictReader(f)).values()):
             raise SystemExit("an encounter has development and held-out dates")
-    jobs = [(work, r) for r in rows(work, split)]
-    missing = [r["path"] for _, r in jobs if not (work / "clicks" / (Path(r["path"]).stem + ".npz")).exists()]
-    print(f"{split}: {len(jobs)} files, {len(missing)} not scanned")
-    jobs = [j for j in jobs if j[1]["path"] not in missing]
+    print(f"{split}: {len(jobs)} files, 0 not scanned")
     with ProcessPoolExecutor(procs) as pool:
         got = list(pool.map(report_one, jobs, chunksize=4))
     print("recorder split files hours clicks generic-runs codas copies reversed-codas pairs<10s pairs<60s reversed-pairs<60s")
@@ -642,6 +664,36 @@ def power(sims=2000, moves=199):
         print(k, *shown)
 
 
+def refusal(step, *args):
+    try:
+        step(*args)
+    except SystemExit as e:
+        return str(e.code)
+    raise AssertionError(f"{step.__name__} accepted a partial scan")
+
+
+def broken_download_test():
+    """One of two listed recordings is missing at the source, a local folder: neither scan nor report may go on."""
+    with tempfile.TemporaryDirectory() as folder:
+        work = Path(folder)
+        sf.write(work / "there.flac", np.random.default_rng(2).normal(0, 1e-3, (10 * FS, 4)), FS)
+        md5 = base64.b64encode(hashlib.md5((work / "there.flac").read_bytes()).digest()).decode()
+        listed = [{"path": p, "md5": md5} for p in ("there.flac", "gone.flac")]
+        fake = {"BUCKET": work.as_uri() + "/", "rows": lambda *_: listed}
+        with mock.patch.dict(globals(), fake), mock.patch.object(time, "sleep"):
+            for step in ((scan, work, "dev", 1), (report, work, "dev", 1, work)):
+                assert refusal(*step).startswith("1 of 2 dev files are not scanned (first: gone.flac)")
+            listed.pop()
+            scan(work, "dev", 1)  # with every file there it ends without an error
+            listed[0]["md5"] = "another recording"
+            assert refusal(report, work, "dev", 1, work).startswith("1 of 1")
+            listed[0]["md5"] = md5
+            table = work / "clicks" / "there.npz"
+            table.write_bytes(table.read_bytes()[:-100])
+            assert refusal(report, work, "dev", 1, work).startswith("1 of 1")
+        assert not list(work.glob("*.csv"))
+
+
 def self_test():
     def row(t, u, level=20):
         return [t, level, 20, 0, *u]
@@ -685,6 +737,7 @@ def self_test():
         add(x, 7e-4, t, u, 30)
     q = codas(clicks(x), searched(20))
     assert len(q) == 1 and q[0]["n"] == 9 and angle(q[0]["u"], u) < 3
+    broken_download_test()
     print("self-tests passed")
 
 
