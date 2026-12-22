@@ -383,6 +383,27 @@ Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 o
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## Level-invariant physical wearer-vs-other attribution
+
+[T-1418 retired report](../theories/failed/wearer-physics.md) · [Frozen plan](wearer-physics-plan.md) · [SHA-256 manifest](wearer-physics-archives.sha256)
+
+Offline replay (~30 s with 1,000 permutations and 2,000 recording-grouped bootstraps on both panels; zero audio downloads required) and independent zero-shared-code check (pure-NumPy Newton-Raphson solver, exact pairwise Mann-Whitney U AUC, <1 s):
+
+```sh
+python3 -I experiments/wearer_physics_replay_table.py --tsv experiments/wearer-physics-rows.tsv --sha experiments/wearer-physics-archives.sha256
+python3 -I experiments/wearer_physics_check.py --tsv experiments/wearer-physics-rows.tsv --raw-sample 0
+```
+
+Expect `642` SHA-256 entries and `1,427` derived rows (`710` all primary eligible; `595` clean excluding disputed `sw140b_Coda_27` and `sw143a_Coda_8`, `115` rows). On the **clean `595`-coda panel**: `M2_phys6` equal-date AUC `0.8469` (rec-grouped 95% CI `[0.7968, 0.9016]`), `M1_rel` `0.9705`, `M3` `0.9740` (LL `0.3182` vs `0.3056`), unclipped refit (`n = 424`) `M3` loses to `M1_rel` (`0.3812` vs `0.3404` bits, CI `[-0.1378, +0.0632]`, AUC `0.9648` vs `0.9701`; all-row on unclipped `0.3466` vs `0.3338`), `+-3 dB` peak-matched `22/38` vs `26/38`, boat 2-date folds `58, 65, 35 / 344` at `0.5` and `12, 18, 0 / 344` at `0.8` (full `47/344`, `1/344`), `fail_rule_line89=True -> VERDICT=FAILED`. On **all `710` codas** (frozen primary): `M2_phys6` AUC `0.8605`, unclipped refit `M3 dLL = +0.0091` (CI `[-0.0920, +0.0876]`, feature-shuf `p = 0.0410`, label-shuf `p = 0.0190`), `+-3 dB` `34/53` vs `43/53`, boat 2-date folds `42, 64, 29 / 344` at `0.5` and `5, 15, 0 / 344` at `0.8` (full `39/344`, `0/344`), `VERDICT=INCONCLUSIVE`. On `S04` dual-tag single-credit pairs (`n = 11`), `M2` picks the credited tag `11/11` and the credited tag is also louder in `11/11` (`peak_dbfs`, `rel_level_db`, `snr_db`).
+
+To re-stream raw audio with the untouched frozen scorer (requires `numpy`, `scipy`, `ffmpeg`, and an external directory `$D` outside the checkout; deletes each file immediately after hashing/extraction, peak disk `< 25 MB`):
+
+```sh
+python3 -I experiments/wearer_physics.py --work-dir "$D" --ffmpeg "$(command -v ffmpeg)" --out-tsv "$D/rows.tsv" --out-sha "$D/archives.sha256"
+python3 -I experiments/wearer_physics_check.py --tsv experiments/wearer-physics-rows.tsv --s19a "$D/dswp-2014-2016-retagged-maor-2025.csv" --work-dir "$D" --raw-sample 12
+python3 -I experiments/wearer_physics_stereo_diag.py --tsv experiments/wearer-physics-rows.tsv --s19a "$D/dswp-2014-2016-retagged-maor-2025.csv" --work-dir "$D"
+```
+
 ## Non-wearer pulse-interval clusters before descent (T-1416)
 
 [Report](../theories/current/quorum-descent.md) · [Frozen plan (unchanged)](quorum-descent-plan.md) · [Primary scorer (unchanged)](quorum_descent.py) · [Zero-shared-code checker](quorum_descent_check.py) · [Post-hoc check](quorum_descent_posthoc.py) · [Offline replay](quorum_descent_replay_table.py) · [Derived table](quorum-descent-rows.tsv) · [SHA-256 manifest](quorum-descent-archives.sha256)
