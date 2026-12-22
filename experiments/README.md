@@ -10344,7 +10344,7 @@ Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log l
 
 ## A companion falls silent
 
-[NEW](../theories/current/companion-stop.md) · [plan and definitions](companion-stop/plan.md) ·
+[T-1229](../theories/current/companion-stop.md) · [plan and definitions](companion-stop/plan.md) ·
 [expected output](companion-stop/output.txt). Input: `clall.txt` of
 [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) (417 MB), linked under Related Files in the
 supplement and saved as `$D/S429C/clall.txt`. Every script checks its SHA-256. No manual steps.

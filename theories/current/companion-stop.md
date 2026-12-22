@@ -1,4 +1,4 @@
-# [NEW] · When one whale falls silent, does the other stop hunting sooner?
+# T-1229 · When one whale falls silent, does the other stop hunting sooner?
 
 **Perhaps by about a minute, and we do not count it as shown.** Two sperm whales hunt at depth
 and one stops clicking. On seven dates the other then ended its own clicking 1.3 minutes sooner
