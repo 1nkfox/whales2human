@@ -145,5 +145,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-337 · Extra quieting in young recipients](stage-lull.md) | Predicting less movement after a fourth-click speed-up raised error on both a juvenile and a calf. | Compare ages during the same calls and check a simple motion forecast before interpreting a gain. |
 | [T-343 · An identified wearer goes quiet while another whale keeps calling](identified-floor.md) | Both calling directions lost to baseline on development dates and improved on confirmation dates. A post-hoc audit traces the later-date gains, and T-255's, to a baseline that treated unseen listener history as 60 s of silence. | Seek new encounters with recording on/off logs and two tags per date so each wearer serves as an identified caller and listener. |
 | [T-346 · Repairing cue assignments](forecast-limits.md) | Even with hindsight, the best gains against context were 0.954 and 1.949 ms on 509 cases. | Keep the two prediction rules separate. The 2 ms ceiling fails to transfer to three other dates. |
+| [Opening contour](opening-contour.md) | Direction gained only .002334, lost to repeating B, and reversed under two challenges. | Use independent arrival clocks and new encounters. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
