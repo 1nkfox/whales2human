@@ -1181,3 +1181,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#998](https://github.com/DenisSergeevitch/whales2human/pull/998). No discovery changed. [T-998](theories/current/closing-support.md) bounds allocations of old waits and compares simulated effort. It does not update W01 or add recipient observations.*
 
+*Reviewed 2026-12-21 in [#999](https://github.com/DenisSergeevitch/whales2human/pull/999). No discovery changed. [T-999](theories/failed/alert-limits.md) bounds a previously failed prediction under daily totals, without new recordings or a change to W03.*
+

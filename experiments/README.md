@@ -536,6 +536,12 @@ timer in milliseconds. An alarm also requires A's second click still pending.
 The separate repeat check prints four negative updated B1 margins and
 one negative frozen B1 margin. A negative A2 margin also vetoes an alarm.
 
+## T-999 Can any common step rescue the opening-change forecast?
+
+[Plan](alert-limits/plan.md) · [Reproduction](alert-limits/) · [Results](../theories/failed/alert-limits.md)
+
+Repeat the S01 opening-change forecast, enumerate the decisive omission with exact rational scores and check conditional gain limits for related alert rules.
+
 ## Recipient pace
 
 [T02 · next marked opening](../theories/failed/recipient-pace.md) tests the
