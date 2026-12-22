@@ -6,7 +6,7 @@
 
 ## The two March examples
 
-Both pairs contract the question to the one recorder and ten annotated arrivals. A and B name the first and second putative sources in each reconstructed example. Negative B1 − A2 excludes a start caused by A2 if the relevant arrivals are direct: the sound going via B cannot beat A2 on its direct path to the recorder. Positive values remove that timing veto. They cannot establish a response. The setup allows ±2 ms at each mark, as in [#233](../failed/inside-opening.md#could-a-different-assignment-reverse-the-order).
+For each pair the analysis uses ten annotated arrivals on one recorder. A and B name the first and second putative sources in each reconstructed example. Negative B1 − A2 excludes a start caused by A2 if the relevant arrivals are direct: the sound going via B cannot beat A2 on its direct path to the recorder. Positive values remove that timing veto. They cannot establish a response. The setup allows ±2 ms at each mark, as in [#233](../failed/inside-opening.md#could-a-different-assignment-reverse-the-order).
 
 | S01 pair | B1 − A2, published groups, ms | All direct, free groupings | Restore one earlier A2 | Restore one earlier A1 |
 | --- | ---: | --- | --- | --- |
