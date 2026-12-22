@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from pause_phase import sample, shifted, space
+from pause_phase import consistent, sample, shifted, space
 from test_pause_floor import marks
 
 
@@ -32,6 +32,11 @@ class TestPausePhase(unittest.TestCase):
         self.assertEqual(first["p"] + last["p"], 2)
         self.assertEqual(repeat["x"][-1], math.log1p(first["p"]))
         self.assertEqual(rows[1]["x"][-1], math.log1p(1))
+
+    def test_two_thirds_wins_still_need_positive_deletions(self):
+        self.assertTrue(consistent(dict(enumerate([1, 1, 1, 1, -1, -1]))))
+        self.assertFalse(consistent(dict(enumerate([1, 1, 1, 1, -2, -1]))))
+        self.assertFalse(consistent(dict(enumerate([3, 3, 3, 0, 0, 0]))))
 
 
 if __name__ == "__main__":

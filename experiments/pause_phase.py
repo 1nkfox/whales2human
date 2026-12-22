@@ -93,6 +93,11 @@ def interval(values):
     return [parent.quantile(values, q) for q in (.025, .5, .975)]
 
 
+def consistent(gains):
+    wins = sum(g > 0 for g in gains.values())
+    return 3 * wins >= 2 * len(gains) and all(average(gains, d) > 0 for d in gains)
+
+
 def report(label, observed, draws, details):
     gains, short = observed
     if len(gains) < 6:
@@ -113,6 +118,10 @@ def report(label, observed, draws, details):
         if missing > .05 * len(draws):
             verdict = "inconclusive"
         print("primary prediction", verdict)
+        same = [g for g in good if g.keys() == gains.keys()]
+        print("same dates", len(same), "hits", sum(average(g) >= actual for g in same))
+        print("hits passing both date checks",
+              sum(average(g) >= actual and consistent(g) for g in good))
     print("short p025 median p975", *interval([s for _, s in draws]))
     dates = sorted(set(gains).union(*(g for g, _ in draws)))
     for date in dates:
