@@ -71,6 +71,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @ildarshidullin-png · [#202](https://github.com/DenisSergeevitch/whales2human/pull/202) | [T-202](theories/failed/sensor-shape.md) | Reuse [S04](#s04-may-recordings) from W03 and [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) plus three overlapping b views. Match annotated gaps and compare normalized spectra across tags. Reuse [S09](#s09-whalesonic) and [#70](https://github.com/DenisSergeevitch/whales2human/pull/70) paths for a separate three-receiver test. Follow [#182](https://github.com/DenisSergeevitch/whales2human/pull/182) with waveform data. |
 | 2026-12-20 | @vezmenov · [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) | [T-82](theories/failed/later-repertoire.md) | Reuse [S01](#s01-dominica-dialogues) from W04 with [S82R](#s82r-recording-identifiers) to identify companions and forecast the next observed date, keys 1–4930. |
 | 2026-12-21 | @weals-theater · [#556](https://github.com/DenisSergeevitch/whales2human/pull/556) | [T-556](theories/failed/noise-brackets.md) | Reuse [S82R](#s82r-recording-identifiers) tagged marks. Match gap sequences across tags, align local onsets and compare focal URN classes to labels bracketing the nonfocal mark. |
+| 2026-12-21 | @weals-theater · [#585](https://github.com/DenisSergeevitch/whales2human/pull/585) | [T-585](theories/failed/noise-weight.md) | Reuse [S82R](#s82r-recording-identifiers) allcodas tagged marks. Use prior focal URN class to weight a nonfocal opening, check other tags for disputed focal marks and score next focal openings. |
 | 2026-12-20 | @khakhulin · [#85](https://github.com/DenisSergeevitch/whales2human/pull/85) | T-85 · [Turn forecast](theories/failed/pulse-turn-5s.md) and [two-tag check](discoveries/pulse-views.md) | Reused [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) for pulse contrasts, role marks and timing matches across tags. Reused [S01](#s01-dominica-dialogues) for annotation checks, [S06](#s06-depth-and-posture) for turns and a separate array test, [S07](#s07-wham-clips) for a timing search, [S09](#s09-whalesonic) from F01 for a [sound-path test](experiments/pulse-path.md) and [S12](#s12-autoresearch) for the workflow. |
 | 2026-12-20 | @vezmenov · [#87](https://github.com/DenisSergeevitch/whales2human/pull/87) | [T02](theories/current/close-lead.md) | Reuse [S09](#s09-whalesonic) from F01 for synchronized peaks, station tracks and local lags. Match [S87M](#s87m-norway-annotations) WAV and human boxes to the original December file. |
 | 2026-12-20 | @vezmenov · [PR #272](https://github.com/DenisSergeevitch/whales2human/pull/272) | [T02](theories/failed/duet-history.md) | [S272S](#s272s-duet-transitions), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings), [S01](#s01-dominica-dialogues), [S02](#s02-pacific-codas) · Bound the historical duet comparison, check calendar overlap with both catalogues and score recent rhythms. Reuse S19A and S04 roles, times and pulses, plus two May FLACs. |
@@ -1056,6 +1057,13 @@ missing class at a nonfocal mark. We use `allcodas` codaNUM2018,
 REC, Date, Tag, Focal, TsTo, nClicks and inter-click intervals to
 link local views and locate surrounding marks. No noise magnitude
 or exposure is inferred. Same workbook, terms and field credit as above.
+
+
+For [T-585](theories/failed/noise-weight.md), use the same workbook
+and terms. Read Date, Tag, REC, TsTo, Focal, nClicks and inter-click
+intervals in `allcodas`, plus binary URN on prior focal marks as a
+forecast input. This class does not measure receiver exposure at
+the later call. The weighting test is our reanalysis.
 
 ## S131S Coda matching study
 

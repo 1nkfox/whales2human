@@ -697,3 +697,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#584](https://github.com/DenisSergeevitch/whales2human/pull/584). No discovery changed. [T-584](theories/failed/reused-gap.md) found only 0.123 ms advantage for keeping examples that reused the answer. Repeating the prior gap beat the full forecast on 12/14 dates.*
 
+*Reviewed 2026-12-21 in [#585](https://github.com/DenisSergeevitch/whales2human/pull/585). No discovery changed. [T-585](theories/failed/noise-weight.md) found that using the prior focal noise class to weight another opening failed to improve the next gap forecast. The test leaves shared starts and actual noise exposure unresolved.*
+
