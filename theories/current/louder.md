@@ -1,6 +1,6 @@
 # T-1616 · Does a whale call louder in company?
 
-**Undecided, and a rise of more than about 3 dB is unlikely.** People raise their voices when others talk. We measured how loud four tagged whales called, on their own tags, with and without other whales calling in the 5 s before. In company they were 1.2 dB louder on average (−0.8 to +3.2, p = .24). One whale of the four carries that. On recordings kept apart for a second look the difference was +0.6 dB (−3.4 to +4.6) and does not confirm it. A whale does not match its level to the call just before, and its last call before a silence does not fade.
+**Not shown, and the more we look the smaller it gets.** People raise their voices when others talk. We measured how loud four tagged whales called, on their own tags, with and without other whales calling in the 5 s before. In company they were 1.2 dB louder on average (−0.8 to +3.2, p = .24). One whale of the four carries that. On recordings kept apart for a second look the difference was +0.6 dB (−3.4 to +4.6). Off Hawaii, among other whales, it was +0.1 dB (−2.0 to +2.2). By the letter of our plans all three are undecided, since a rise of 1 dB would fit them too. A rise of more than about 3 dB is unlikely. A whale does not match its level to the call just before, and its last call before a silence does not fade.
 
 2026-12-22 · pilot, three dates · @boris-timofeenko · [#1616](https://github.com/DenisSergeevitch/whales2human/pull/1616) · [Plan](../../experiments/louder/plan.md) frozen in [642e6b4](https://github.com/boris-timofeenko/whales2human/commit/642e6b43a09d477e4b34604303110cc2e23d88aa) before any level was compared with company, [second plan](../../experiments/louder/plan-2.md) in [6945d18](https://github.com/boris-timofeenko/whales2human/commit/6945d183310b527baf1a414651db774e41074b3d) before the new files were measured · [Output](../../experiments/louder/results/)
 
@@ -24,6 +24,20 @@ By whale, in company: sw061b +0.2 dB (70 calls), sw140a +1.0 (9), sw140b +0.3 (1
 A second program counts signs against the nearest call alone. In company 128 calls are louder and 98 fainter (p = .17).
 
 The comparison turns the labels *company* and *alone* along the calls of each recording. Before looking, a rise of 3 dB was found in 76% of tries, of 2 dB in 28%.
+
+## Off Hawaii
+
+A [third plan](../../experiments/louder/plan-3.md), frozen in [985fe71](https://github.com/boris-timofeenko/whales2human/commit/985fe71dc5e5e11bccd273acb5f9922d3247af28), uses the [table of codas](../../experiments/hawaii-codas-card.md) that @yesetsissenov made from NOAA's towed arrays ([#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539)). It has time, direction and level. Codas from one direction within a minute come most likely from one whale at one distance.
+
+It adds a mirror. A detector lists fewer faint codas when many whales click, which would make company look loud. But a busy moment lies on both sides of a coda, and a whale can raise its voice only *after* it has heard another.
+
+| Against the codas alone from the same direction within 60 s | `likely` 0.5 or more, planned | 0.3 or more |
+| --- | --- | --- |
+| **Just after another whale's coda** | **+0.1 dB (−2.0 to +2.2), one-sided p = .46**, 51 codas | −1.2 dB (−3.0 to +0.7), 84 codas |
+| Just before another's coda, the mirror | −1.6 dB (−4.2 to +1.0), 17 codas | −1.1 dB (−2.9 to +0.6), 35 codas |
+| After minus before | +1.7 dB (−0.3 to +3.7), one-sided p = .045 | −0.0 dB, p = .52 |
+
+The plan asked for both the first and the last line. The first fails. A second program by signs has 24 codas louder and 25 fainter just after another (p = .59). A rise of 3 dB would have passed both rules in 80% of tries, of 2 dB in 36%. **46 of the 51 codas come from one encounter, 19 July 2017,** so this speaks for that group of whales only.
 
 ## How the level was measured
 

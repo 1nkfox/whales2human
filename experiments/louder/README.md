@@ -1,6 +1,6 @@
 # T-1616 · Loudness of a whale's own calls
 
-[Result](../../theories/current/louder.md) · [Plan](plan.md) · [Second plan](plan-2.md) · [Saved output](results/)
+[Result](../../theories/current/louder.md) · [Plan](plan.md) · [Second plan](plan-2.md) · [Third plan](plan-3.md) · [Saved output](results/)
 
 Python 3.11 or newer with NumPy, SciPy, pandas, xlrd and soundfile. `check.py` needs only the standard library. Inputs, all outside the checkout:
 
@@ -18,6 +18,16 @@ python3 -I experiments/louder/check.py "$D/pilot.csv"
 python3 -I experiments/louder/measure.py "$D/S19A.csv" - "$D/NEW" "$D/new.csv"
 python3 -I experiments/louder/score.py "$D/new.csv" --real
 ```
+
+The third plan needs only the table of codas off Hawaii, which is in this repository:
+
+```sh
+python3 -I experiments/louder/hawaii.py experiments/hawaii-codas.csv --planted
+python3 -I experiments/louder/hawaii.py experiments/hawaii-codas.csv --real
+python3 -I experiments/louder/hawaii_check.py experiments/hawaii-codas.csv
+```
+
+It gives +0.11 dB with one-sided p 0.4574, in less than a minute.
 
 For all together join the two tables under one header. The tables of levels are not published, because they hold call times of S04, whose terms are not stated. Ours have SHA-256 `3193ffca7a79c1dca62e92f7ca0e624d3f2aee05b884a8489c5276bdbb25f21f` (pilot) and `602be13b942f60ea5fe6722cb4173532c41e64a43e16f5338a56691c519020c6` (new).
 
