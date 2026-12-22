@@ -118,6 +118,8 @@ def rival_check(lib, reader, release, file, predicted):
             stats["spectrum"] += success(choices[4], a, b, c)
             stats["height"] += success(controls[2], a, b, c)
             stats["same_label"] += bool(found[0])
+        stats["both_same_label"] += bool(target and found[0])
+        stats["both_wearer"] += wearer
         if both:
             stats["both"] += 1
             stats["both_wave"] += won

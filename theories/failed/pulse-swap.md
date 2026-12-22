@@ -12,7 +12,7 @@ Use [S04](../../SOURCES.md#s04-may-recordings), Gubnitsky, Mevorach, Gero, Grube
 
 From two clean nonwearer rows in one file, take the first three received sounds of each. Give the detector the two pairs of endpoints. Place the outer endpoints at 0 and 440 ms and the inner ones at 40 and 400 ms. Both tracks have a midpoint at 220 ms. Place one real middle pulse at 210 and the other at 230 ms. Now exchange them on the same recorded background.
 
-For example, the outer opening has gaps of 210 then 230 ms in one version and 230 then 210 in the other. Any deterministic answer using only the times and endpoints must be wrong at least once. Equal energy in each added pulse leaves differences in the summed signal. The artificial scene carries no constraint that real whales would call in this order.
+For example, the outer opening has gaps of 210 then 230 ms in one version and 230 then 210 in the other. Any deterministic answer using only those nominal insertion times and paired endpoints must be wrong at least once. Detected peaks, their times and the list of candidates can change when a different pulse is inserted. Equal energy in each added pulse leaves differences in the summed signal. The artificial scene carries no constraint that real whales would call in this order.
 
 Search for eight peaks without the two middle times. Score each permissible assignment by how similar each peak sounds to both its own anchors. Require positions within 2 ms and both directions correct **in both versions**. A pair is one test, even when both answers follow from just one distinctive track.
 
@@ -48,15 +48,15 @@ The strict contrast protects the sign under simultaneous ±2 ms errors in each o
 
 ## Could a loud rival make this easy?
 
-After seeing those scores we counted strict cases with another row's annotated mark on the opposite side, also >8 ms in gap contrast, at least 6 ms from the target and inside the search window. The two dates had 16 and four. A peak within 2 ms on that rival's side appeared in 15 and four. The waveform search won **9/15 and 4/4**. All six losses lacked a detectable target.
+After seeing those scores we counted strict cases with another row's annotated mark on the opposite side, also >8 ms in gap contrast, at least 6 ms from the target and inside the search window. The two dates had 16 and four. A peak within 2 ms on that rival's side appeared in 15 and four. The waveform search won **9/15 and 4/4**. In all six losses the eight-peak list missed the labeled target.
 
 When both were detectable the free search won 9/9 and 4/4. **Twelve of these 13 had a wearer-labeled rival.** Let the labels narrow the list to the highest peak near the target and the highest near a wearer rival. Simply choose the quieter of these two. That wins 8/8 and 4/4. This shortcut requires the labels, so it cannot explain the entire search.
 
-A different control keeps the full candidate list. Replace the two real anchors with the first and third clicks of the latest preceding, disjoint nonwearer opening from the same file. On clear contrasts with a substitute, real versus earlier anchors scored **40 versus 26 of 54** and **29 versus 17 of 30**. The nearby sounds help. That benefit could reflect a shared path, body orientation, background, or a repeated source. It even appears possible to distinguish constructed tracks attributed to the same wearer.
+A different control keeps the full candidate list. Replace the two real anchors with the first and third clicks of the latest preceding, disjoint nonwearer opening from the same file. On clear contrasts with a substitute, real versus earlier anchors scored **40 versus 26 of 54** and **29 versus 17 of 30**. Within the subset with both the target and a wearer rival detected, the scores were **8 versus 4 of 8** and **4 versus 2 of 4**. The nearby sounds help. That benefit could reflect a shared path, body orientation, background, or a repeated source. It even appears possible to distinguish constructed tracks attributed to the same wearer.
 
 ## What this adds
 
-[#823](../current/coda-823.md) by @weals-theater hid a third mark between two neighbors. #716 compared a continuation to another nearby peak. #982 found strong level guidance. #1023 substituted a different history. #1484 by @alitsvin mixed whole clips and tested interleavings. #1508 tested transfer of interleaving detection and #1511 ordered supplied names. Here the **same six times** and **same energy per added cut** support opposite answers. The field check asks how often a comparable choice is present at all. The exchange and field scores share recordings and cannot be pooled as replications.
+[#823](../current/coda-823.md) by @weals-theater hid a third mark between two neighbors. #716 compared a continuation to another nearby peak. #982 found strong level guidance. #1023 substituted a different history. #1484 by @alitsvin mixed whole clips and tested interleavings. #1508 tested transfer of interleaving detection and #1511 ordered supplied names. Here the **same six nominal insertion times** and **same energy per added cut** support opposite answers. The field check asks how often a comparable choice is present at all. The exchange and field scores share recordings and cannot be pooled as replications.
 
 [Additional controls and corrections](../../experiments/pulse-swap-checks.md) · [Replay](../../experiments/README.md#which-middle-click-belongs-to-which-opening)
 
