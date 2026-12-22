@@ -20,6 +20,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
 | [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
 | [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. Seek synchronized recordings where the quieter side switches between two known wearers. |
+| [T02 · Intervening train](paired-cut.md) | Check a delay forecast on two verified tracks. All nine comparisons on the 1987 recording lost. |
+| [T02 · Monterey overlap](monterey-overlap.md) | Can a second receiver distinguish missed detections from pauses? Aligned mixtures missed 2.62 points more, below ten. |
 | [T02 · Two tags, one start](two-tag-order.md) | One conditional April example. No eligible pair in the [May replay](two-tag-order.md#replay-on-20-may-2018). Check direct arrivals and forecast with known callers. |
 | [T02 · Noise and immediate repeats](noise-repeats.md) | The apparent advantage grew after shifting ship labels. Seek equal-count disagreements on new localized pairs with noise measured before the intervening call. |
 | [T03 · Endings](endings.md) | [All 77 birth successors](birth-layers.md) can be recovered from timing. Check caller identity independently. Independent boundaries for a call, preferably from another recording team. First checks on existing annotations: [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). |
@@ -205,5 +207,14 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1083 · Other whales after the wearer's coda](other-shortage.md) | Inconclusive, narrowly (HR 0.63, 0.39–1.02). Recordings with labelled voices on dates that nobody has scored. |
 | [T-324 · Age and rhythm](age-direction.md) | Follow age-known pairs across dates, separating a pace change from a change of rhythm. |
 | [T-350 Search endings](search-stop.md) | Compare buzz and regular starts after the same previous activity on A with verified arrival times on B. |
+| [T-396 Sustained buzzing](buzz-five.md) | Test five seconds of buzzing against shorter buzzes on pairs with measured arrivals and enough matched short cases. |
+| [T-498 · Reply tempo](reply-tempo.md) | Only three eligible turns on one date. Seek more independently attributed regular calls across dates. See the [full audit](../../experiments/ten-forecasts.md). |
+| [T01 · All 57 later tag links were already deep at the first click](surface-pairs.md) | 154 directed links, six eligible windows, no crossings. One false alarm vs zero for both controls. All 57 later links began below 44 m. Inconclusive. Seek both tempos before verified departures on new paired tags. |
+| [T-505 · Norwegian pressure time](pressure-time.md) | Does the depth-table alignment predict independent clock marks on another pair? |
+| [T-590 · Tempo and the next pause](tempo-pause.md) | Can a detector that closes a feeding buzz in real time retain the small gain in pause prediction on unseen deployments? |
+| [T-244 · Locating the receiver sample](receiver-sample.md) | Two different sample predictions in 104 cases. Seek independently timed and localized switches. |
+| [T-639 Opening order and spectral change](spectral-step.md) | Test new dates with independently assigned click spectra and blinded timing labels. |
+| [T-678 · Sparring clock resolution](sparring-clock.md) | Both plots are too coarse for a robust switch within 50 ms. Test the next track and delayed long gaps on validated times. |
+| [T02 · Two return clocks](phase-clock.md) | Check power on new, independently assigned pairs with divergent periods before scoring starts. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
