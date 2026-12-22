@@ -343,7 +343,7 @@ def report(name, pred, detail=False, rows=False):
         shifted = (1-r)*(.9*p-t.y)**2 + r*(.9*p+.1-t.y)**2
         stats.append([(p-t.y)**2, (q-t.y)**2, shifted, (t.d-p)*(t.y-p), (t.d-p)**2])
         if rows:
-            print("case", t.a.tag, *t.lines, t.d, t.y, p, q, shifted, pulses(t))
+            print("case" if name == "main" else "local-case", t.a.tag, *t.lines, t.d, t.y, p, q, shifted, pulses(t))
     weights = np.array([1/(len(tags)*tags[t.a.tag]) for t in pred])
     z = np.array(stats)
     base, cue, shift, _, _ = weights @ z
@@ -366,6 +366,12 @@ def report(name, pred, detail=False, rows=False):
     report("movable", {t:pred[t] for t in displaced})
 
 
+def local_rate(t, records):
+    before = [c.sign for c in records[t.a.rec] if c.role == 1 and not c.disputed
+              and c.ok and c.sign and c.third < t.a.t][-10:]
+    return (1 + sum(i != j for i, j in zip(before, before[1:]))) / (1+len(before))
+
+
 def challenge(pred, all_turns, ids, records):
     groups = defaultdict(list)
     dates = Counter(t.a.tag for t in pred)
@@ -386,9 +392,7 @@ def challenge(pred, all_turns, ids, records):
         null += np.array(losses)[draw] * len(ts) / dates[ts[0].a.tag] / len(dates)
     summary = []
     for t, p in pred.items():
-        before = [c.sign for c in records[t.a.rec] if c.role == 1 and not c.disputed
-                  and c.ok and c.sign and c.third < t.a.t][-10:]
-        local = (1 + sum(i != j for i, j in zip(before, before[1:]))) / (1+len(before))
+        local = local_rate(t, records)
         rate = mean(mean(u.y for u in all_turns if u.a.tag == tag)
                     for tag in sorted({u.a.tag for u in all_turns if u.a.tag in DEV})
                     if ids[tag] != ids[t.a.tag])
@@ -414,11 +418,13 @@ def main():
     scores = {"main": crossfit(turns, ids), "unit": crossfit(turns, units),
               "no-March2": crossfit([t for t in turns if t.a.tag != "061b"], ids),
               "early-state": crossfit(earlier, ids), "no-state": crossfit(turns, ids, 10)}
+    scores["local"] = {t:local_rate(t, records) for t in turns}
     for panel in ([DEV, LATER] if args.later else [DEV]):
         for name, score in scores.items():
             pred = {t:p for t, p in score.items() if t.a.tag in panel}
-            report(name, pred, name == "main", name == "main" and args.rows)
-            if name == "main":
+            detail = name in ("main", "local")
+            report(name, pred, detail, detail and args.rows)
+            if detail:
                 challenge(pred, turns, ids, records)
                 flags = screens(pred, records, labels)
                 for k in ("disjoint", "2ms", "250ms", "clear", "S01", "no_dual", "pulses"):
