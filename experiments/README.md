@@ -38720,7 +38720,7 @@ About a minute each at most. Expect 0 of 10, 1.5 by luck, `a coda is not the usu
 
 ## Silence before leaving
 
-[Result](../theories/failed/silence-before-leaving.md) · [Plan](deaf-minute/plan.md) · [Expected output](deaf-minute/output.txt) · [Checks](deaf-minute/checks-output.txt) · [Recount](deaf-minute/recount-output.txt).
+[Result](../theories/failed/silence-before-leaving.md) · [Plan](deaf-minute/plan.md) · [Expected output](deaf-minute/output.txt) · [Checks](deaf-minute/checks-output.txt) · [Recount](deaf-minute/recount-output.txt) · [After review](deaf-minute/after-review-output.txt), `after_review.py` with the same two arguments.
 Needs the 22 files named in [inputs.sha256](deaf-minute/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, with nothing else there, and `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv`. The first two programs check the hashes. Python 3.13, numpy 2.5.5, scipy 1.18.1. Under a minute in all.
 
 ```sh

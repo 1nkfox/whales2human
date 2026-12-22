@@ -44,6 +44,14 @@ Everything here was chosen after the score.
 - **The wearer's own codas** (14 rests): 0 against 3.4 and 3 against 5.4, p = .015 and .097. By our rule that would be "only the last minute". It is no evidence for a listener, and too small to call a difference.
 - **Separate recount.** A second program that shares no code tries 5,000 even steps of turn in place of random ones: 0 against 4.97 (p = .001) and 3 against 8.00 (p = .005).
 
+## Corrected after review
+
+@YevgeniyMovsesov [recounted this from the plan alone](https://github.com/DenisSergeevitch/whales2human/pull/1606) on 17 of the 19 rests, found the same 0 and 3, and named two weak places. Both hold ([check](../../experiments/deaf-minute/after-review-output.txt)).
+
+- **The 19 rests are not 19 separate events.** 090a and 090b were at the surface together on 31 March 2015. The review names one shared rest, and we find three, each ending within seconds on both tags. With each counted once, 16 rests give 0 against 4.2 (p = .004) and 3 against 7.0 (p = .02).
+- **One of the 3 hits was certain.** The rest of 134a is so short that every turn fills the earlier window. Without it: 0 against 4.4 and 2 against 7.0 (p = .005).
+- **Both together,** 15 rests: 0 against 3.7 (p = .007) and 2 against 6.0 (p = .02). The verdict stays, on less evidence than the first table suggests.
+
 ## A lead: the dive comes five to ten minutes after the last coda
 
 12 of 19 rests, on six dates, ended 5 to 10 minutes after another whale's last coda, against 5.4 by chance (p = .0002). **We picked this window after seeing the numbers,** so the p-value is too good.
