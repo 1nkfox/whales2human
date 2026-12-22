@@ -7,7 +7,7 @@ Owner @abarsegov, with a Claude Code agent. The question came from @yesetsisseno
 
 ## Result
 
-Shared velocity in m²/s² per component. A tide that carries all whales would give the same value in both columns of numbers.
+Shared velocity in m²/s² per component. A tide that carries all whales would give the same value in the second and third column.
 
 | Season | Whales at the same time | Whales of different days, by phase of the tide | Strongest tide still allowed | Half of the shared velocity, the planned limit |
 | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Both test seasons pass, with 44 and 40 station-days. The limits leave a tide wro
 
 **The method can see a tide.** We gave every day of the development season a random shift in time and planted a tide of 0.09, half of the shared velocity there. It came back as +0.03 to +0.16 in 90% of draws. Without a tide 90% lie between -0.01 and +0.02.
 
-Four weaker tides show nothing in both seasons. The largest value is +0.10 for the daily tide K1 in 2017-2018 (p .01, one of ten looks), and -0.01 in 2019-2020. That period cannot be told from habits that follow the sun.
+Of four weaker tides none stands out in both seasons. The largest value is +0.10 for the daily tide K1 in 2017-2018 (p .01, one of ten looks), and -0.01 in 2019-2020. That period cannot be told from habits that follow the sun.
 
 ## A second prediction failed
 
