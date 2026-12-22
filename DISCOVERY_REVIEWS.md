@@ -1309,3 +1309,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #580](https://github.com/DenisSergeevitch/whales2human/pull/580). No discovery changed. The [T02 two-coda test](theories/failed/paired-span.md) failed on disjoint cases and worsened prediction. Moving one timeline also breaks shared activity. Reused annotations do not establish a listener response or change W03.*
 
+*Reviewed 2026-12-21 in [#590](https://github.com/DenisSergeevitch/whales2human/pull/590). No discovery changed. [T-590](theories/current/tempo-pause.md) improves a retrospective same-wearer pause forecast on published feeding records. The detector boundary is supplied and the source paper already studied these pauses. This neither tests a new coda exchange nor verifies a listener response. No stage change requested.*
+

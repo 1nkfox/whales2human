@@ -744,6 +744,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#507](https://github.com/DenisSergeevitch/whales2human/pull/507) | [T-507](theories/failed/shared-span.md) | Match [S429C](#s429c-click-times-of-tagged-sperm-whales) tag and sss across sw19_241a/b and the 248a/b same-animal control. Use [S164F](#s164f-double-deployments) Table 3.8 for wearers, tag-on differences and hour bins. Recheck signed contrasts on five selected 241 runs after review. Check the range inference in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429). |
 | 2026-12-21 | @AlexVolkov31 · [#511](https://github.com/DenisSergeevitch/whales2human/pull/511) | [T03 · pause-lead](theories/failed/pause-lead.md) | [S01](#s01-dominica-dialogues) · [S02](#s02-pacific-codas) · [S04](#s04-may-recordings) · [S05](#s05-birth-encounter) · Reconstruct W01 prefixes, simulate elapsed silence and completed gaps, fit a count rule on other dates, score time to last mark and refit after each date deletion. |
 | 2026-12-21 | @eugeneasib · [PR #580](https://github.com/DenisSergeevitch/whales2human/pull/580) | [T02 paired span](theories/failed/paired-span.md) | Reuse [S01](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md), seven development dates, one view per date with other tags for duplicate credit only. Separately reuse [S19A](#s19a-retagged-deployment) sw103a from [T-37](theories/current/entry-motion.md). Rebuild starts and ends from REC, Whale, TsTo, nClicks and active ICIs, checking Tag, Date and Focal on sw103a. Compare two-coda spans, rotations and onset forecasts. No source tables or audio distributed. |
+| 2026-12-21 | @weals-theater · [#590](https://github.com/DenisSergeevitch/whales2human/pull/590) | [T-590](theories/current/tempo-pause.md) | [S590Z](#s590z-dominica-feeding-buzzes). Zaffina et al. v1.0.0. Use DSWP and Project CETI event summaries for a same-wearer pause forecast, DSWP detector intervals for a tempo and boundary audit. See [replay](experiments/README.md#tempo-and-the-next-pause). No source tables distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4543,6 +4544,41 @@ SHA-256 `323a3a9731fb1e4b5b35eafd8b5f6342d12f7e4aee646a7c897f9a7e6c081d13`.
 Check reported 254a times against [S174G](#s174g-gulf-trio).
 Same SWSS encounter. Publisher terms apply. No separate data
 license identified. Link only.
+
+## S590Z Dominica feeding buzzes
+
+**Lorenzo Zaffina, Corrado Monti, Simone Poetto, Maxime Lucas,
+Henrique João Machado Borges, Raj Deshpande, Pernille Tønnesen,
+David F. Gruber, Shane Gero, Andrea Santoro and Giovanni Petri**
+(2026). [Sperm whale foraging combines persistent search with
+flexible prey-capture tactics](https://doi.org/10.64898/2026.07.29.741536),
+bioRxiv preprint, and [analysis code and derived data, v1.0.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e).
+Credit the Dominica Sperm Whale Project for 2014–18 deployments,
+Project CETI for the 2024 validation records, the field and annotation
+teams and Zaffina et al. for processing and release. Derived tables
+[CC BY 4.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/LICENSE-DATA).
+Raw records and identity crosswalks are outside that licence.
+Consulted the authors' MIT code and documentation. Independent
+analysis, no raw audio or source rows redistributed.
+
+[T-590](theories/current/tempo-pause.md) uses these files under
+`data/` at the revision above, verified against the release manifest.
+
+| File | SHA-256 |
+|---|---|
+| dswp/buzz_events.csv | `69c6d1d6d615d947f16f199446d461ea818a8e12ec5cb0d04243f8f450e9bf2a` |
+| dswp/buzz_clicks.csv | `1b5244e499b29724b8c09d80d9061bd679816ea4fe9249227715401bb5c26b75` |
+| ceti2024/buzz_features.csv | `1092f1b5675224e77d856a7d792e79bb1123b18736805dc034972a4c23945d27` |
+
+Use within-release group, dive, order and event keys, pause,
+duration, click count, median rate, depth, earlier vertical
+velocity, ramp and speed estimates. Derive previous pauses,
+mean rates, regression forecasts and timing controls. Check the
+DSWP within-event click indices and relative times for gaps and
+duration. No attempt to match identities between collections.
+The [endpoint definition](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/docs/dswp_pipeline.md#pauses-and-comeback)
+and [CETI column mapping](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/src/validation/ceti2024.py#L112-L135)
+distinguish the pause from time to another buzz.
 
 ## Adding credit
 

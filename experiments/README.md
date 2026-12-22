@@ -22997,3 +22997,53 @@ Expect 13 tests, 290 S01 forecasts (43.69 ms own vs 59.46 adjusted),
 cases (period gain +81.47 ms) and 447 reselected cases (span gain
 +320.44 ms). On sw103a expect 16 forecasts (121.64 vs 122.33 ms).
 
+## Tempo and the next pause
+
+[T-590](../theories/current/tempo-pause.md) · [Original plan](tempo-pause-plan.md)
+· [Further checks](tempo-pause-checks.md) · [Forecast](tempo_pause.py)
+· [Detector audit](tempo_pause_rate.py)
+
+Use the [S590Z](../SOURCES.md#s590z-dominica-feeding-buzzes)
+derived tables, CC BY 4.0, from Zaffina et al., DSWP and Project
+CETI. Keep them outside this repository. In an isolated environment
+(tested with Python 3.14.6), from the repository root, start with
+a new data directory and an unused details filename.
+
+```sh
+python3 -m pip install numpy==2.5.5
+D="$(mktemp -d)"
+url=https://raw.githubusercontent.com/nplresearch/sperm-whale-foraging-tactics/8ae26d84773c1748a65d23e0a3a6799161f6f79e
+mkdir -p "$D/data/dswp" "$D/data/ceti2024"
+for file in dswp/buzz_events.csv ceti2024/buzz_features.csv dswp/buzz_clicks.csv
+do
+    curl -fsSL "$url/data/$file" -o "$D/data/$file" || exit 1
+done
+python3 -I experiments/tempo_pause.py "$D" --clicks --details "$D/pauses.tsv"
+```
+
+Each input is checked by SHA-256. The primary and other table-only
+tests need just the two event tables if you omit `--clicks`. The full
+run also recomputes the median and repeats training without events
+containing any internal gap ≥0.2785 s. To run that measurement
+audit alone use the following command.
+
+```sh
+python3 -IS experiments/tempo_pause_rate.py "$D/data/dswp/buzz_events.csv" "$D/data/dswp/buzz_clicks.csv"
+```
+
+Expect 3649 complete training rows and 227 complete test rows.
+The first four model lines give equal-tag and pooled error in the
+order log MSE, seconds MAE and Brier for a pause strictly over 6 s.
+The full model's equal-tag log MSE is .3192474684 against .3302438766
+without rate. Positive gain means less error. Sort cycles by tag and
+dive strings, then by numeric order in a dive. The 16/10000 alignment
+count includes the observed run. No hand-assigned events.
+
+The local TSV contains 1446 predictions across six variants reusing
+CETI events. `row` counts the CSV header as row 1. `pause` is seconds.
+`constant`, `rate`, `base` and `full` predict ln(1 + seconds). Use
+expm1 for seconds. The four columns ending in 6 give probabilities.
+The last six give losses per case. Group rows by variant and unit
+before averaging. The speed and reverse-time diagnostics are printed
+separately. Do not interpret a missing field as a zero or a new whale.
+
