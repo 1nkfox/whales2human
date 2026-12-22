@@ -143,5 +143,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-767 · Does a unit repertoire persist between dates or concentrate inside excerpts?](unit-memory.md) | Test new units with independent membership and equal recording windows. |
 | [T-768 · Can the relative pulse cue travel between tags?](pulse-portability.md) | Only three cells can change their hit total. Seek independent pulse picks and mixed decisions. |
 | [T-771 · Which competing voice matters as the wearer starts?](competing-voices.md) | Collect three localized tracks with competing projected clicks and restarts on more dates. |
+| [T-606 · Missing caller credits](one-sided-range.md) | Seek independent positions at both arrivals. Another 49 linked sounds did not tighten the distance limits. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
