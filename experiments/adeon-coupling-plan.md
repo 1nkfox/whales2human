@@ -45,7 +45,7 @@ ADEON raw recordings of the sites BLE and SAV, 2018 to 2020 ([SADEON](../SOURCES
 
 - **Split.** ISO weeks were drawn over all recorders, seed 20261222, a third for development, before any coupling was computed. Dates of one site at most two days apart are one **encounter**, whichever recorder heard them. A held-out encounter that also has a development date is `shared` (177 files). One with a date in a week next to a week with development files is `near` (303 files). Neither is scored. `--test` fails if a development and a held-out file share an encounter, and it does fail on the first split.
 - **Empty weeks.** Five of the 36 development weeks hold no file of these two sites, so no whale can be shared with them and their neighbours stay. Leaving those out too would keep 3,755 pair-minutes.
-- **Other lists.** A register of every list of ADEON dates that we have opened or set aside finds no other plan that keeps these held-out dates closed, and no encounter with both development and held-out dates (`RESULT: clear by the register`). For 165 development files it names one more list, `echo/two-recorders`, which has been withdrawn.
+- **Other lists.** A register of every list of ADEON dates that we have opened or set aside finds no other plan that keeps these held-out dates closed, and no encounter with both development and held-out dates (`RESULT: clear by the register`). It also names 165 of our development files, from 28 October to 4 November 2019. Another of our plans, on comparing two recorders by echoes, had set these dates aside and was withdrawn. They are development files here and were used as such.
 - **Left out:** VAC, 212 m deep. Its trains need their own controls. The other stations have almost no pairs.
 - **Duty cycle:** three files an hour, one of 5 and two of 9 minutes, so 38% of the time.
 
@@ -75,9 +75,9 @@ ADEON raw recordings of the sites BLE and SAV, 2018 to 2020 ([SADEON](../SOURCES
 
 | Reading | Condition |
 | --- | --- |
-| **found** | p ≤ 0.05, **and** p ≤ 0.05 without any one encounter, **and** p ≤ 0.10 at like pace |
+| **found** | p ≤ 0.05, **and** p ≤ 0.05 without any one encounter, **and** p ≤ 0.05 at like pace |
 | **undetermined: one encounter carries it** | p ≤ 0.05, but over 0.05 without some encounter |
-| **undetermined: shared pace** | p ≤ 0.05 also without any one encounter, but over 0.10 at like pace |
+| **undetermined: shared pace** | p ≤ 0.05 also without any one encounter, but over 0.05 at like pace |
 | **not found** | p > 0.05, **and** at most 5% of data sets with a planted push of 2.2 ms give a beat as small |
 | **undetermined** | anything else, or an SD of the turned data sets above 1.95 ms² (too few cases) |
 
@@ -87,7 +87,7 @@ ADEON raw recordings of the sites BLE and SAV, 2018 to 2020 ([SADEON](../SOURCES
 
 **The score is run only if both held-out tables were made from 549 of 549 files.** If a file cannot be read, nothing is scored until the cause is public. A score from an incomplete folder would be a first look. The programs refuse a missing file, a held-out table that was not made from the audio with the listed MD5, and any score of held-out pairs without `--open-held-out`.
 
-The three result pages, with every sentence for every reading, were written before the score. SHA-256 of the wording: `411291e3f9b990a0784f10107fec9fe0f2081f26e95bd51075676f5b7857fecf`, and of the program that fills it from the scorer's output: `fec7a2a599b5a7c55ab3eddf4dbce7679af932456ec152bdceee566bfdd8fedf`. They fit this form of the test. A new form gets new ones, frozen before its score.
+The three result pages, with every sentence for every reading, were written before the score. SHA-256 of the wording: `a27ea6e3d8fd8fe25c077ab997a91719ef62dfc0a0e1d34ece82715ace42c7a6`, and of the program that fills it from the scorer's output: `b3e51d1a0e7d9144e17e20bc78cf4282901812d8b388a0c526d12a9ea5faeee1`. They fit this form of the test. A new form gets new ones, frozen before its score.
 
 ## Why this is not scored yet
 
@@ -156,7 +156,8 @@ The second BLE recorder drops out: all dates that both recorders heard are now `
 
 ## Known limits
 
-- **Whales whose pace swings together** would look like a push. Planted swings of 15% shared by all whales gave p ≤ 0.05 and "found" in 10 to 16% of worlds. Development shows none: 10 s changes of pace correlate by −0.002 at the same moment and by +0.001 ± 0.005 in turned pairs.
+- **Whales that pause together** look like a push, and like pace does not help. In worlds where both whales fall silent for 1 to 3 s twice a minute, p ≤ 0.05 came up in 23%. Development has some of this: silences of 1 to 3 s overlap in two whales 1.49 times a pair-minute at the same moment and 0.94 times after turning (excess 0.51 to 0.59, 95% by dates). So the excess is about a quarter of the rate in those worlds. We have no guard yet. A masking noise or missed clicks would do this too.
+- **Whales whose pace swings together** would look like a push. Planted swings of 15% shared by all whales gave p ≤ 0.05 and "found" in 10 to 16% of worlds. The like-pace check brings slow shared drift from 13% to 3%, so its limit is now 0.05 (was 0.10). Development shows no shared swings: 10 s changes of pace correlate by −0.002 at the same moment and by +0.001 ± 0.005 in turned pairs.
 - **Whales from neighbouring files that look coupled**, [above](#why-this-is-not-scored-yet). A "found" is a lead until it repeats on other encounters.
 - One of the four secondary settings of the limits gives p ≤ 0.033 without any push in 3% of data sets, and in 8% of those whose main p is near 0.2.
 - **The detour of the sound**, [above](#what-the-test-can-detect). One recorder also cannot tell "avoid each other's clicks" from "click together", so no test of the shape of the push is made.

@@ -20,7 +20,7 @@ from adeon_clicks import encounters
 
 FLOOR, CAP = 8.0, 6.0  # ms, and roots of the information: no pair-minute may count for more
 PACE = (0.03, 0.1, 0.3)  # limits of four classes of |log(T_A/T_B)|
-ALPHA, SHARED, CLAIM, DRAWS, SEED = 0.05, 0.10, 2.2, 9999, 20261224
+ALPHA, SHARED, CLAIM, DRAWS, SEED = 0.05, 0.05, 2.2, 9999, 20261224
 SHARP = 1.95  # ms2, the largest SD of the turned data sets that finds CLAIM four times in five (CLAIM ** 2 / 2.49)
 COPIES, HALF = 20, 3.0  # copies of the design; ms of a push on only (CLAIM / HALF) ** 2 = 54% of the encounters
 
@@ -281,8 +281,8 @@ def self_test():
     null[..., 1], null[:, 0, 0, 0] = 1, 8 + rng.normal(size=999)
     real = np.array([[[32.0, 4], [0, 0], [0, 0], [0, 0]]])
     assert p_value(beat(real.sum((0, 1))), beat(null.sum((1, 2)))) < 0.01 and p_value(8, same_pace(real, null)) > 0.3
-    ok = {"sd": 1, "p": 0.04, "left": [(0, 0.05)], "smaller": 0.5, "pace": 0.1}
-    assert reading(ok) == "found" and reading({**ok, "pace": 0.11}).endswith("pace")
+    ok = {"sd": 1, "p": 0.04, "left": [(0, 0.05)], "smaller": 0.5, "pace": 0.05}
+    assert reading(ok) == "found" and reading({**ok, "pace": 0.06}).endswith("pace")
     assert reading({**ok, "left": [(0, 0.06)]}).endswith("carries it") and reading({**ok, "sd": 2}).endswith("cases")
     assert reading({**ok, "p": 0.3, "smaller": 0.01}) == "not found" and reading({**ok, "p": 0.06}).endswith("excluded")
     print("self-tests passed")
