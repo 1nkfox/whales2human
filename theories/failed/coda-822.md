@@ -42,3 +42,18 @@ The main script reads spreadsheet XML. A separate openpyxl script rebuilds the g
 Selection on P, common signal processing, missed marks and changing source mixtures can affect these contrasts. A gap between retained rows need not mean silence. No raw waveform, independent recordings, caller assignment, hearing, response, identity or meaning was tested. A two-band description of training measurements can fit fluctuations or changes in sampling. Failure here cannot establish the number of sources.
 
 **Next test.** Require an independent source assignment and new files before revisiting a stream model.
+
+## 22 December 2026 · Post-score marginal comparison
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/822#pullrequestreview-6453497984) considered the plan. We had already run it locally when we processed the request. The original two-rival gate stays above. The added comparison tests predictive persistence against the training marginal alone.
+
+**The .40 ms separation is a filter.** It accepts 645 of 652 sets. By choosing a split it can produce separated means even for a single diffuse distribution. Only H1 tests whether this model improves prediction of the measured density on later marks. It failed against both rivals in both periods. H2–H4 describe thresholded labels conditional on a selected fit.
+
+| Period | Complete / retained sets | Files / dates | Scored marks | Forward Brier | Marginal Brier | Reduction | Omit-date range |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2015–16 | 206 / 203 | 68 / 17 | 12,992 | .221135 | .230553 | .009418 | .007219–.011074 |
+| 2022–23 | 446 / 442 | 120 / 33 | 28,288 | .218836 | .229846 | .011010 | .009700–.011630 |
+
+Use the mean squared difference between the predicted probability of the **high** label and its 0/1 outcome, one class, as in both original scripts. Adding the complementary class doubles both losses and the equivalent .01 threshold to .02. The corresponding gains are .018837 and .022020. The 64 targets within each set share a fit and history. Average sets within file, files within date and dates equally. Each omission keeps a positive lead. The .01 margin is met only in 2022–23. Persistence shows a small advantage in both periods, short of the stated two-period criterion.
+
+The reversed chain remains a diagnostic of direction. Rebuilding training transition counts confirms identical matrices on 109/203 and 242/442 paths. Across both conditioning states the largest probability changes are .05556 and .05357. A small lead over reversal says little about persistence. The count-based rerun agrees with the earlier two implementations and checks both Brier conventions for every held mark.
