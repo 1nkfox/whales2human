@@ -2,10 +2,21 @@
 from collections import Counter
 import csv
 from hashlib import sha256
+from functools import lru_cache
 from pathlib import Path
 import sys
 import numpy as np
 import soundfile as sf
+
+
+@lru_cache(maxsize=1)
+def audio(name,digest):
+    # The reciprocal 705 blocks start beyond the earlier 181-second crop.
+    path = root/'dual-asymmetric'/name
+    assert sha256(path.read_bytes()).hexdigest()==digest
+    x,fs = sf.read(path,dtype='float32')
+    assert x.shape[1]==4 and fs==16000
+    return x[:,1].copy()
 
 
 def examples(row):
@@ -156,7 +167,7 @@ if __name__ == '__main__':
     import id_lagtag_gate as gate
     import id_longgap as model
     one.repeat = id_crossmono_repeat
-    gate.folder,gate.audio_dir = root,'dual-asymmetric'
+    gate.audio = audio
     with Path(__file__).with_name('id-asymmetric.csv').open() as f:
         rows = list(csv.DictReader(f))
     windows,queries = collect()
