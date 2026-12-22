@@ -370,6 +370,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1069 · Which end has the unusual gap?](late-surprise.md)
 
+[T-1465 · Overlapping endings on May recordings](id-overlap.md)
+
 [T-1071 · Repeat speed after a gap](slower-retries.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
@@ -6862,6 +6864,59 @@ python3 -I "$F/check.py" "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rda
 ```
 
 58 dives in seven field experiments. Equal-experiment MAE 210.72 m from B history, 223.37 m using A’s time at depth and 237.46 m using buzzes. On the 29 dives where the layer choices differed, errors were 243.94 m with buzzes and 214.08 m with time at depth.
+
+## Next coda spectrum
+
+[T-56](../theories/failed/next-vowel.md) joins [Assayag et al. (S19A)](../SOURCES.md#s19a-retagged-deployment)
+to [Beguš et al. (S58B)](../SOURCES.md#s58b-spectral-labels) on the same recordings.
+From the repository root, download the pinned CSVs outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/vowel" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/vowel/dswp-2014-2016-retagged-maor-2025.csv"
+for name in codamd codasp; do
+  curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$name.csv" -o "$D/vowel/$name.csv"
+done
+```
+
+In the [Jacobs et al. v2 archive](https://data.mendeley.com/datasets/msvscjgtfp/2),
+download these individual files to `$D/S06`. This is the only manual data
+step. The [script](vowel.py) verifies 11 files for the full replay. It uses
+[the shared input checker](check_inputs.py) to select the [44 launch paths](launch-files.txt)
+from [inputs.sha256](inputs.sha256). Seven of those paths supply the development tags.
+The [four additional checksums](vowel.sha256) cover the three CSVs and the
+transfer tag `sw16_103aprh10.mat`. The [shared list](#check-the-shared-input-list)
+also contains that tag. Its two checksums must agree. All paths are relative to `$D`.
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_085aprh10.mat  sw15_090aprh10.mat
+sw16_103aprh10.mat
+```
+
+Tested with Python 3.13.14. Use a fresh environment.
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install numpy==2.4.6 scipy==1.15.3
+.venv/bin/python -I experiments/vowel.py "$D" --events --transfer
+.venv/bin/python -I experiments/vowel.py "$D" --events --transfer --automated
+```
+
+Expect `all 104 5 0.026433 0.026861 -0.000428` for manual labels and
+`all 90 6 0.015631 0.018813 -0.003182` for the automated sensitivity check.
+Columns give cases, dates, baseline and augmented Brier scores, then gain.
+The manual run also rescores the same predictions against 91 unambiguous
+automatic targets. The separate automated run changes both labels and training.
+Both print `sw103a no scored forecast`. That date has been examined. Omit
+`--transfer` for development only.
+
+Each `event` gives tag, three coda IDs (prior, cue, target), long-gap flag,
+prior and target labels, automated target, delay from cutoff in ms, overlap,
+two probabilities of *i* and gain. Negative gain means the gap increased
+error. A `miss` marks an incorrect category from persistence or either model.
+The [plan](vowel-plan.md) distinguishes original tests from later checks.
 
 ## Shared foraging
 
@@ -13665,6 +13720,51 @@ table lists the A and B row names (ar and br), lag in seconds, start
 indicator, earlier high, non-increasing last stroke count flag, target,
 probabilities, cue propensity q and gain. The checker should match 1,494
 rows and bound savings near .002652. Omit --cases for summaries only.
+
+## T-1285 Transfer to earlier deployments
+
+[Plan](effort-transfer-plan.md) · [Results and sample flow](../theories/failed/effort-transfer.md)
+· [Six scenario summaries (CSV)](effort-transfer.csv)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) for training only
+· [S148M](../SOURCES.md#s148m-norwegian-minute-records) for transfer only.
+Tested with Python 3.14.9 on Linux. Run from the repository root. No manual
+joins or R execution. Both readers check source hashes. `rdata` uses numeric
+UTC seconds and prints two expected POSIX class warnings per release.
+
+```sh
+set -eu
+D="$(mktemp -d)"
+TRAIN="$D/Supplementary_data.Rdata"
+TEST="$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$TRAIN"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$TEST"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 pandas==3.1.2 numpy==2.5.5 xarray==2026.12.0
+"$P" -I experiments/test_effort_transfer.py
+"$P" -I experiments/effort_transfer.py "$TRAIN" "$TEST" --details > "$D/matches.txt"
+"$P" -I experiments/check_effort_transfer.py "$TRAIN" "$TEST" < "$D/matches.txt"
+"$P" -I -c 'from pathlib import Path; import sys; print("\n".join(s for s in Path(sys.argv[1]).read_text().splitlines() if not s.startswith("match ")))' "$D/matches.txt"
+```
+
+Expect 13 tests, 2,375 training minutes, 1,354 test minutes, 127 verified
+contrasts and `transfer verdict RETIRE`. Matched MSE C/F/H = 4.682661 /
+5.092525 / 3.894224. Keep `$D/matches.txt` private. Each `match` line gives
+B tag, marked B/A and zero B/A positions (one-based `mtab` order), followed
+by marked-minus-zero differences for actual strokes, C, H, B five minutes
+earlier and B one minute earlier. F adds one to C; it loses if the observed
+difference minus C is below 0.5. The checker independently reconstructs the
+primary contrasts, not the sensitivity runs. The 2019 five-minute diagnostic
+uses the original four held-out folds, not the transfer split.
+
+The CSV contains derived results, not new recordings. Each row uses the
+three test groups, rematched for that scenario. Do not add rows together.
+Sum the group match counts and read `C`, `F`, `H`, `gain` (C minus F),
+`wins`, the number of groups and `pre`, `last`, `target` from the scenario's
+`equal` summary. Negative savings mean worse predictions. MSE is in squared
+strokes. The last three columns are mean marked-minus-zero stroke counts
+in minutes starting at t−5, t−1 and t. Only t−5 precedes the whole cue bin.
+Means weight groups equally. The CSV rounds to nine decimal places.
 
 ## T-1285 Within-dive strokes
 
@@ -29457,6 +29557,21 @@ on 23 May the median Brier loss rises .014887 to .021743. In loss
 order the columns are history, flag, smooth, combined, prevalence
 and replacement. Bounds use all controls in order except combined.
 
+## Coda 1521
+
+[Report](../theories/failed/coda-1521.md) · [Plan](https://github.com/weals-theater/whales2human/blob/9fb729d9e38d4d6b885fa45a625f6edb40b9eca3/experiments/second-short-interval-plan.md)
+
+Use Python 3.11+ with NumPy. Set CLICKS to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from f35af43. Both paths check SHA-256 266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2. Terms unclear, keep source and case logs in a scratch directory D outside Git. From the root run
+
+```sh
+python3 -IB experiments/coda_1521.py "$CLICKS" > "$D/recovery.log"
+python3 -IB experiments/coda_1521_check.py "$CLICKS" > "$D/scan.log"
+grep '^case ' "$D/recovery.log" | diff -u "$D/scan.log" -
+grep -E '^(outcomes 0 0|risk 0 0|mean|omissions|rotate)' "$D/recovery.log"
+```
+
+Expect 7,622 matching case lines. A second calculation uses clock strings, a forward scan and augmented least squares. Cases give A shift, copy veto, date, A and B suffixes, nominal ns, outcome, number of regular intervals and losses for constant, B, context, gap and rotation. Flow counts candidates, span, depth, sparse A, copy exclusions and kept. Outcomes counts decisions, immediate, later short, long and timeout. Rotate gives cases, blocks, singleton blocks and unchanged values. Mean gives supported dates and five losses, nominal gap .07486626. Omissions gives minimum and maximum gap minus each alternative in the same order.
+
 ## Deviations from running pace
 
 [T-977 plan](online-pace-plan.md) · [Report](../theories/failed/online-pace.md)
@@ -30110,6 +30225,19 @@ grep -E '^(read|primary|close|shuffle|skip|target)' "$D/frozen.log"
 ```
 
 Expect an empty diff on 31 lines. Dates lists each date used after filtering. Form reports length, template, count, days and fractions along learned, single, timing and adjacent directions. Primary, close, omit and drop give form count, total calls and four fractions in that order, equal forms first then weighted by calls. Omit removes the indicated date or year, drop one template. S19 gives 13 forms and .51628929 vs .41495114. S28V gives 16 and .41930873 vs .42645474. Shuffle reports supported draws and matches to both learned-minus-single gains. Both archives give 199 and 0. Tested on Python 3.14.6 and NumPy 2.5.5.
+
+## T-274
+
+[Is a longer coda followed by a longer pause before the reply?](../theories/failed/long-coda-long-pause.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/long_coda_long_pause.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/long_coda_long_pause_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.02901** (5/7 dates), p = 0.9570 (shuffle) and 0.9041 (rotation), verdict `FAIL`, and +0.01313 on the later dates. The [report](../theories/failed/long-coda-long-pause.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions. `--parts` prints the post hoc breakdown: expect gains of −0.01011 with the overlap correction alone and −0.01033 with the baseline clock alone.
+
+For the [transfer](../theories/failed/long-coda-long-pause.md#transfer-to-three-new-dates), put the S19A table in `$D/S88A` and the 27 May worksheets in `$D/S04` as listed above, install `xlrd==2.0.2` and add `--transfer "$D"`. Expect `transfer equal-date gain +0.00124; positive on 2/3 dates; p against no-effect simulations = 0.3766 (threshold 0.0125); verdict: INCONCLUSIVE`. Add `--rec-start` to let the baseline know when the marks began. The p-value, verdict and power lines are not calibrated and support nothing. The independent recount is `python3 -I experiments/transfer_check.py "$D"` (needs xlrd).
 
 ## Change code
 

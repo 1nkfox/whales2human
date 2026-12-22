@@ -133,6 +133,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20. The [paired-depth forecast](theories/current/convergence.md) in [#49](https://github.com/DenisSergeevitch/whales2human/pull/49) was inconclusive and leaves the four [launch findings](LOG.md#launch) unchanged.*
 
+*Reviewed 2026-12-20 in [PR #56](https://github.com/DenisSergeevitch/whales2human/pull/56). No discovery changed. Adding the [other voice's first gap](theories/failed/next-vowel.md) increased forecast error on the five scored dates. Both transfer scores remain undefined.*
+
 *Reviewed 2026-12-20 in [#90](https://github.com/DenisSergeevitch/whales2human/pull/90). No discovery changed. The [paired orientation forecast](theories/failed/alignment.md) increased error on all three dates. A smaller angle alone cannot establish a listener turn.*
 
 *Reviewed 2026-12-20 in [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151). No discovery changed. [An early opening](theories/failed/duration-before-entry.md) lost to repeating the recipient’s last duration on transfer.*
@@ -1454,6 +1456,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1069](https://github.com/DenisSergeevitch/whales2human/pull/1069). No discovery changed. [T-1069](theories/failed/late-surprise.md) tested conditional re-entry after isolated calls, outside the paired-start and ending forecasts.*
 
+*Reviewed 2026-12-22 in [#1465](https://github.com/DenisSergeevitch/whales2human/pull/1465). No discovery changed. [T-1465](theories/current/id-overlap.md) Transfer remains inconclusive.*
+
 *Reviewed 2026-12-22 in [#1071](https://github.com/DenisSergeevitch/whales2human/pull/1071). No discovery changed. [T-1071](theories/current/slower-retries.md) lacked enough matched repeats to assess slowing after an unfilled gap.*
 
 *Reviewed 2026-12-22 in [#1072](https://github.com/DenisSergeevitch/whales2human/pull/1072). No discovery changed. [T-1072](theories/current/head-hold.md) found no matched posture comparison and cannot establish a timing effect.*
@@ -1597,6 +1601,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1197](https://github.com/DenisSergeevitch/whales2human/pull/1197). No discovery changed. [T-1197](theories/failed/buzz-slowdown.md) lost to the recipient's own history on all four reused pairs. Its small gain over paired context for both events together reversed without one pair. Hearing remains unverified.*
 
 *Reviewed 2026-12-21 in [#851](https://github.com/DenisSergeevitch/whales2human/pull/851). No discovery changed. The [third-click minimum](theories/failed/tick-lock.md) fails in four-click catalogues and does not test the existing fourth-click forecast or any listener response. The revised checker allows missing types when pooling. No eligible type was missing in either archive.*
+
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #274](https://github.com/DenisSergeevitch/whales2human/pull/274). No discovery changed and the progress bar is unchanged. [Is a longer coda followed by a longer pause before the reply?](theories/failed/long-coda-long-pause.md) is retired: corrected gain −0.02901 on 5/7 dates (frozen +0.00513 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
 
 *Reviewed 2026-12-21 in [#854](https://github.com/DenisSergeevitch/whales2human/pull/854). No discovery changed. [T-854](theories/current/week-apart.md) compares archive schedules. The direction changes with the spacing rule.*
 
@@ -1759,6 +1765,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · @weals-theater · [#1100](https://github.com/DenisSergeevitch/whales2human/pull/1100). No discovery changed. [T-1100](theories/failed/coda-1100.md) The fractional transfer failed in both archives. An alternative winning on selected slowdowns does not establish a production rule.
 
 2026-12-22 · @weals-theater · [#1101](https://github.com/DenisSergeevitch/whales2human/pull/1101). No discovery changed. [T-1101](theories/failed/coda-1101.md) Whole local sevens won after every date, year and clan omission. Archive reconstruction cannot establish how a rhythm originated.
+
+2026-12-22 · @weals-theater · [#1521](https://github.com/DenisSergeevitch/whales2human/pull/1521). No discovery changed. [T-1521](theories/failed/coda-1521.md) A’s longest recent interval slightly increased error on a second short B interval. These detection times cannot identify a listener.
 
 *Reviewed 2026-12-21 in [#778](https://github.com/DenisSergeevitch/whales2human/pull/778), the W03 lag check. No discovery changed. On the same 19 [paired-start opportunities](experiments/paired-starts.csv), shorter lags still rank joint changes to split fives first without the 250 ms cutoff (AUC 0.958; within-recording exact p 0.016 by row and 0.042 over call-connected components after review, both descriptive; worst leave-one-recording-out 0.900). The negative margins in the W03 table add nothing beyond lag: three non-change pairs would also be negative if the earlier call had opened with a split five's long first gap. This reuses the examples that shaped the rule, so no progress check moves. [Evidence](discoveries/paired-starts.md#does-the-short-lag-pattern-survive-without-the-cutoff).*
 
@@ -1926,6 +1934,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 by @SeiOkami in [#1114](https://github.com/DenisSergeevitch/whales2human/pull/1114). No discovery changed. The [two-minute stroke forecast](theories/failed/sustained-strokes.md) lost to the second whale's history on four reused deployments averaged equally. Hearing remains unverified, so no listener check changes.*
 
 *Reviewed 2026-12-22 by @IvanMihienko in [#1285](https://github.com/DenisSergeevitch/whales2human/pull/1285). No discovery changed. The [within-dive stroke forecast](theories/failed/buzz-effort-rank.md) lost on three of four reused pairs. No listener check passed.*
+
+*Reviewed 2026-12-22 by @IvanMihienko in [#1466](https://github.com/DenisSergeevitch/whales2human/pull/1466). No discovery changed. The [extra-stroke forecast](theories/failed/effort-transfer.md) lost on two of three earlier deployments and did not verify hearing. No listener check passed.*
 
 2026-12-22 · @weals-theater · [#1151](https://github.com/DenisSergeevitch/whales2human/pull/1151). No discovery changed. [T-1151](theories/failed/coda-1151.md) The known mixture proportions were recovered worse than the fixed midpoint. Catalogue unit labels do not establish callers.
 
