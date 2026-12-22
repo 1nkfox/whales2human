@@ -38824,7 +38824,7 @@ right slope of 1/3. Keep the original inputs outside the repository.
 
 ## Days between dates
 
-T-NEWPR · [Page](../theories/current/encounter-gap.md) · [shares by days](encounter-gap/curve.csv) · [pages and their dates](encounter-gap/pages.csv) · [output](encounter-gap/output.txt)
+T-1663 · [Page](../theories/current/encounter-gap.md) · [shares by days](encounter-gap/curve.csv) · [pages and their dates](encounter-gap/pages.csv) · [output](encounter-gap/output.txt)
 
 Needs Python 3.11 or later with NumPy and openpyxl. From the repository root:
 

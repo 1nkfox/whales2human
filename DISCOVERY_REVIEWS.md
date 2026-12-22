@@ -2558,7 +2558,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
 
-*Reviewed 2026-12-22 for [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). No discovery changed and the progress bar is unchanged. [Days between dates](theories/current/encounter-gap.md): the later Dominica dates behind W01 and W02 hold units that the development dates already had, except 12 April 2016. They remain later recordings, not new whales.*
+*Reviewed 2026-12-22 for [#1663](https://github.com/DenisSergeevitch/whales2human/pull/1663). No discovery changed and the progress bar is unchanged. [Days between dates](theories/current/encounter-gap.md): the later Dominica dates behind W01 and W02 hold units that the development dates already had, except 12 April 2016. They remain later recordings, not new whales.*
 
 
 *Reviewed 2026-12-22 in [#1405](https://github.com/DenisSergeevitch/whales2human/pull/1405). No discovery changed. [Last minute before leaving together](theories/failed/last-minute.md) finds no listed coda in the last 60 s before any of 10 joint departures from the surface (1.5 by luck, p .19). Codas follow within two minutes in 9 of 10, against 0 of 15 when the whales leave apart, or 3 of 15 counted from each whale's own departure. Exploratory, on reused dates. #1384 reported both results first (6e93ffd), which we read only after our score. Added here are random minutes, the two-minute window and each whale's own departure. No progress check moves.*

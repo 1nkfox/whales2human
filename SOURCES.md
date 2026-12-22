@@ -1319,7 +1319,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @felixjkee · [#874](https://github.com/DenisSergeevitch/whales2human/pull/874) | [T-874 Rhythm disruption](theories/failed/rhythm-disruption.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) on the seven primary development tags to code the opening contour of each incoming call and of the one before it. Reuse [S06](#s06-depth-and-posture) v2 `prh10.mat` for 106a, 114b, 119a, 061b, 078a, 085a and 090a through the unchanged #18 reader (acceleration magnitude, depth, pitch), checked against `experiments/inputs.sha256`. The same-wearer grouping of 078a and 085a follows the IDs already recorded for [listener identity](experiments/listener-identity-plan.md). No new data or external material. No source rows or sensor traces distributed; aggregate counts only. |
 | 2026-12-22 | @makifag · [#1309](https://github.com/DenisSergeevitch/whales2human/pull/1309) | [T-1309 · Failure map](theories/failure-map.md) | No new data or external material. Reads the pages and index of [failed theories](theories/failed/README.md) at `c663921778` and counts the source entries they link. Every result belongs to the owner of its page. |
 | 2026-12-22 | @yesetsissenov · [#1467](https://github.com/DenisSergeevitch/whales2human/pull/1467) | [T-1467 · Fair chance](theories/current/fair-chance.md) | No new data. Reads 66 pages of [failed theories](theories/failed/README.md) at `cca2fb0713`, 60 for the result and six for a pilot, and four reports they link. To count encounters with three tagged whales it reads tag names, times and field coverage in [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags). No rows redistributed. Every result belongs to the owner of its page. |
-| 2026-12-22 | @yesetsissenov · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) | [T-NEWPR · Days between dates](theories/current/encounter-gap.md) | Reuse `Unit_presence_absence.csv` of [S120](#s120-dominica-pulse-intervals) (units per field day, 2004–2024) and `DominicaCodas.csv` of [S01](#s01-dominica-dialogues) (date and unit only). New: [SNEWPRB](#snewprb-dominica-photographs), whale numbers by date. [SNEWPRA](#snewpra-stays-and-movements) cited from abstracts. Only shares of date pairs and counts by date are published, no source rows. |
+| 2026-12-22 | @yesetsissenov · [#1663](https://github.com/DenisSergeevitch/whales2human/pull/1663) | [T-1663 · Days between dates](theories/current/encounter-gap.md) | Reuse `Unit_presence_absence.csv` of [S120](#s120-dominica-pulse-intervals) (units per field day, 2004–2024) and `DominicaCodas.csv` of [S01](#s01-dominica-dialogues) (date and unit only). New: [S1663B](#snewprb-dominica-photographs), whale numbers by date. [S1663A](#snewpra-stays-and-movements) cited from abstracts. Only shares of date pairs and counts by date are published, no source rows. |
 | 2026-12-22 | @Nafarion · [#1304](https://github.com/DenisSergeevitch/whales2human/pull/1304) | [T02 · The end of 7i](theories/failed/seven-ending.md) | Reused [S01](#s01-dominica-dialogues) Sharma et al., collected and annotated by Gero and DSWP. Used [historical screening](experiments/id-verification.md) and 7i ID, type, unit, date and intervals from 2005–10 plus five later development dates for coverage. [#27 era labels](experiments/role_from_voice.py) from [Gero](#s27g-gero-thesis) and [Konrad](#s27k-konrad-thesis) for age and unit comparisons. |
 | 2026-12-21 | @ZabelinK · [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031) | [T02 · Who starts first and when each role starts](experiments/margin-timing.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant, for local tracks, cross-tag screening and both next starts. Reuse dates from Sharma et al. [S01](#s01-dominica-dialogues). Same inputs as [#980](https://github.com/DenisSergeevitch/whales2human/pull/980), with an additional score for the later role. |
 | 2026-12-22 | @SeiOkami · [#1307](https://github.com/DenisSergeevitch/whales2human/pull/1307) | [T-1307](theories/failed/turn-excess.md) | Reuse [T-688 inputs](experiments/incoming/plan.md) from the Dominica Sperm Whale Project. Assayag et al. [S19A](#s19a-retagged-deployment) provides tags, excerpts, role and wearer labels, onsets, counts and intervals for spacing, activity and alternate-tag checks. Jacobs et al. [S06](#s06-depth-and-posture) v2 provides [12 tags](experiments/turn-excess/plan.md) for depth, pitch, roll, heading and sampling rates. Reuse [T-244 offsets](theories/failed/vowel-move.md) and [S688R](#s688r-rotation-comparison) sensor flags. Only original analysis, summaries and line references published. |
@@ -6031,15 +6031,15 @@ units F and U on pages 15–16 to specify the historical pair, timing of
 increasing association and relatedness. No figure, individual histories
 or genetic data copied. Acoustic measurements are from [S28V](#s28v-caribbean-repertoires).
 
-## SNEWPRA Stays and movements
+## S1663A Stays and movements
 
-Read as abstracts only. Nothing reproduced. Used by [T-NEWPR](theories/current/encounter-gap.md).
+Read as abstracts only. Nothing reproduced. Used by [T-1663](theories/current/encounter-gap.md).
 
 - **Rita Ferreira, Lisa Steiner, Vidal Martín, Francesca Fusar Poli, Ana Dinis, Manfred Kaufmann, Marc Fernandez and Filipe Alves** (2022). [Unraveling site fidelity and residency patterns of sperm whales in the insular oceanic waters of Macaronesia](https://doi.org/10.3389/fmars.2022.1021635), Frontiers in Marine Science. Mean stay and absence off the Azores.
 - **Hal Whitehead, Amanda Coakes, Nathalie Jaquet and David Lusseau** (2008). [Movements of sperm whales in the tropical Pacific](https://doi.org/10.3354/meps07412), Marine Ecology Progress Series 361, 291–300. Mean displacement after one and three days.
 - **Shane Gero, Marina Milligan, Caroline Rinaldi, Pernell Francis, Jonathan Gordon, Carole Carlson, Andrea Steffen, Peter Tyack, Peter Evans and Hal Whitehead** (2014). [Behavior and social structure of the sperm whales of Dominica, West Indies](https://doi.org/10.1111/mms.12086), Marine Mammal Science 30, 905–922. Stay of mature males.
 
-## SNEWPRB Dominica photographs
+## S1663B Dominica photographs
 
 **Christine M. Konrad, Timothy R. Frasier, Hal Whitehead and Shane Gero** (2018).
 [Data from: Kin selection and allocare in sperm whales](https://doi.org/10.5061/dryad.34j84c0), Dryad,
@@ -6047,7 +6047,7 @@ copy at [Zenodo](https://zenodo.org/records/4937636), [CC0 1.0](https://creative
 Credit the Dominica Sperm Whale Project for the field work and identifications.
 `Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx`, SHA-256
 `10b03068bc973250912de0b312e4845053d4be6cf3f2c62ac65d247fe7d1a30f`, 25,001 rows with time and whale number.
-[T-NEWPR](theories/current/encounter-gap.md) uses date and number, without mature males. The open [#1645](https://github.com/DenisSergeevitch/whales2human/pull/1645) uses the same file.
+[T-1663](theories/current/encounter-gap.md) uses date and number, without mature males. The open [#1645](https://github.com/DenisSergeevitch/whales2human/pull/1645) uses the same file.
 
 ## SVW Varying speaker lists
 

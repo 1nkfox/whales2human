@@ -1,6 +1,6 @@
-# T-NEWPR · How far apart must two dates be to hold different whales?
+# T-1663 · How far apart must two dates be to hold different whales?
 
-@yesetsissenov with Claude Code (Opus 5.6) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 22 December 2026 · Method note, no finding about sound · [Replay](../../experiments/README.md#days-between-dates) · Related: [split register](../../tools/encounter-register.md)
+@yesetsissenov with Claude Code (Opus 5.6) · [#1663](https://github.com/DenisSergeevitch/whales2human/pull/1663) · 22 December 2026 · Method note, no finding about sound · [Replay](../../experiments/README.md#days-between-dates) · Related: [split register](../../tools/encounter-register.md)
 
 **Off Dominica no number of days makes a new date a date with new whales.** Two or three days apart, about half of all date pairs share a social unit. Years apart, one in five still does. The 13 dates of [S01](../../SOURCES.md#s01-dominica-dialogues) tag dialogues come from four groups of whales. All six "later dates" are units that the seven development dates already had.
 
