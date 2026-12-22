@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1365](https://github.com/DenisSergeevitch/whales2human/pull/1365). No discovery changed and the progress bar is unchanged. Call length and click count [did not follow the moon](theories/failed/moon.md) in the Pacific, and the Mediterranean and Dominica gave nothing clearer.*
+
 *Reviewed 2026-12-22 in [#1331](https://github.com/DenisSergeevitch/whales2human/pull/1331). No discovery changed and the progress bar is unchanged. A [design calculation](experiments/listener-days/README.md) estimates how many recording days a listener test needs. It plants reactions in the movement record around shifted calls and scores no real response. The first version was corrected after review.*
 
 *Reviewed 2026-12-22 in [#1339](https://github.com/DenisSergeevitch/whales2human/pull/1339). No discovery changed and the progress bar is unchanged. A [test of call length against the caller's depth](theories/current/pressure-tempo.md) is inconclusive: no effect in the average across dates, with wide differences between single groups. W02 keeps its status.*
@@ -330,6 +332,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#230](https://github.com/DenisSergeevitch/whales2human/pull/230). No discovery changed. Both [three-click forecasts](theories/failed/approach-three.md) missed the development target and lost on both May dates.*
 
 *Reviewed 2026-12-20 in [PR #332](https://github.com/DenisSergeevitch/whales2human/pull/332). No discovery changed. The [recipient check](theories/current/calf-stay.md) ties the opening with prior movement and depth. W02 measures the caller.*
+
+*Reviewed 2026-12-22 in [PR #1364](https://github.com/DenisSergeevitch/whales2human/pull/1364). No discovery changed. [Movement on other dates](experiments/stay-witness.md) matched the opening on 12 reused recipient trips. One training date decided a vote. Neither speed error has a confirmed arrival. W02 concerns the caller.*
 
 *Reviewed 2026-12-20 in [#381](https://github.com/DenisSergeevitch/whales2human/pull/381). No discovery changed. The [return deadline](theories/failed/return-deadline.md) changed which role forecasts were scored. The shift missed the planned threshold and local roles do not identify listeners.*
 
@@ -2203,3 +2207,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1366](https://github.com/DenisSergeevitch/whales2human/pull/1366). No discovery changed. The [coherent donor-history control](theories/failed/buzz-coherent-shifts.md) failed: 1,542 reused decisions, joint 36.998080 → 37.072676 m with latest flag, 188/200 displaced histories at least actual. No progress check moved.*
 
+*Reviewed 2026-12-22 in [#1367](https://github.com/DenisSergeevitch/whales2human/pull/1367). No discovery changed. [Shared sonar](theories/failed/received-run.md) worsened error across possible listeners. The source remains unresolved. Progress unchanged.*
