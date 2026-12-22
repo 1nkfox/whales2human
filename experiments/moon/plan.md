@@ -37,6 +37,12 @@ Seen so far: columns, dates and how each block covers the lunar month. No call p
 
 Give every block a wrong phase, add a change of 0, 2, 5 or 10% from new to full moon to the date values, and run the Pacific test 400 times each. At 0 the test must pass in 1 to 5% of sets.
 
+## Noted before the real score
+
+- S02 has 36 rows with a year and no day, and calls without 5 usable lengths do not count. That leaves 206 Pacific, 87 Mediterranean and 90 Dominica dates, in 24, 16 and 7 blocks.
+- The Dominica file writes dates with slashes or dashes, day first in both. Its second field never exceeds 6 and its first reaches 31.
+- The planted test finds a 10% change in the Pacific in only 38% of sets, so a failure of P1 leaves room for changes of that size. Changes of 15 and 20% were added to it.
+
 ## Checks
 
 A second program with its own reading, a lunar phase that includes the main orbital corrections, and a regression with one constant per block. It must agree on P1 and P2, with correlations within 0.05. We also leave out the block with the most dates.
