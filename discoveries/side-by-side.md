@@ -50,4 +50,4 @@ way for a group to search fresh water without crossing each other's path. The ne
 
 Surface ranks: H. Whitehead (1989), *Canadian Journal of Zoology* 67. We know this paper from later citations and have not read it. In a short search we found no earlier measurement of ranks at depth.
 
-[Commands](../experiments/README.md#side-by-side) · [Sources](../SOURCES.md#sadeon-adeon-four-channel-landers)
+[Commands](../experiments/README.md#side-by-side) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
