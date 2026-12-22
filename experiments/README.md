@@ -20379,3 +20379,34 @@ over donor levels. Swap values are signed predictions. Missing donor
 or observer values appear as nan. The mode rows average over deployments
 that include that mode.
 
+## Holding out wearers
+
+[T-945 plan](wearer-transfer-plan.md) · [Report](../theories/failed/wearer-transfer.md)
+
+Set D to a private directory containing [S19A](../SOURCES.md#s19a-retagged-deployment)
+at S19A/retag.csv and [S06 v2](../SOURCES.md#s06-depth-and-posture)
+under S06 with the exact names from [the sensor list](translator/sensors.sha256).
+G is the [S01 dialogues CSV](../SOURCES.md#s01-dominica-dialogues),
+C the S01 DominicaCodas CSV and W the [S81A workbook](../SOURCES.md#s81a-april-annotations).
+Keep all files outside Git. Scripts validate SHA-256. The final script
+reads cached values from Open XML without executing formulas. Tested
+with Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -IB experiments/wearer_transfer.py "$D" "$G"
+python3 -IB experiments/wearer_transfer_check.py "$D" "$G"
+python3 -IB experiments/wearer_transfer_sources.py "$D/S19A/retag.csv" "$W" "$C" "$G"
+```
+
+Expect 137, 46 and 12 full windows. Date rows give the test count,
+training counts before and after ID exclusion, and held wearer IDs.
+Mean rows instead give windows, dates, distinct P rows and IDs. Both
+continue with date-only history and first-gap losses, date-plus-ID
+history, first gap, order average, training median, substitution
+and standardized first-gap slope. Worst rows list excess over
+history, date, tag, P and A source lines, target and four predictions
+(first, history, order and median). Gain rows give mean improvement
+against each control, central 95% date resampling limits, omission
+extremes and wins. The checker confirms 68 date rows. The coverage
+audit should show 3,933 shared IDs and zero additional four-mark calls.
+

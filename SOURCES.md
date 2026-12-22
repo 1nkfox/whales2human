@@ -655,6 +655,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @ZabelinK · [#939](https://github.com/DenisSergeevitch/whales2human/pull/939) | [T02 · Training weights in #469](experiments/paired-wait.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant, for same-date matches, roles, marks and waits. Reuse 10 Hz pressure from eight [S06](#s06-depth-and-posture) v2 tags by Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen for levels and five-second changes in the [training comparison](experiments/paired-wait.md). |
 | 2026-12-21 | @weals-theater · [#940](https://github.com/DenisSergeevitch/whales2human/pull/940) | [T-940](theories/failed/tilt-side.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) dates, recording keys, roles, wearer IDs, starts and gaps. Use [Jacobs et al. S06 v2](#s06-depth-and-posture) pressure and angles for 22 tags with acceleration coverage as in [#936](https://github.com/DenisSergeevitch/whales2human/pull/936). Score joint changes of pressure step and absolute mean sine of pitch. No raw data included. |
 | 2026-12-21 | @weals-theater · [#941](https://github.com/DenisSergeevitch/whales2human/pull/941) | [T-941](theories/failed/sound-at-the-tag.md) | Reuse [S148M](#s148m-norwegian-minute-records) exposure periods, tag measurements and minute histories. Train on 2016, forecast signed depth changes in 2017 and swap receivers. |
+| 2026-12-21 | @weals-theater · [#945](https://github.com/DenisSergeevitch/whales2human/pull/945) | [T-945](theories/failed/wearer-transfer.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) roles, onset times, IDs and intervals with [Jacobs et al. S06 v2](#s06-depth-and-posture) pressure, angles and acceleration for 22 tags. Check clocks and counts in [Sharma et al. S01](#s01-dominica-dialogues) and compare ID, REC, Tag, onset and count against [Gero and DSWP S81A](#s81a-april-annotations) after a [WhaleLM](#s945w-whalelm) source search. No data redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3932,6 +3933,17 @@ for transfer. Check all 27 pairs of files and keep 17 first worksheets
 for labels and click times with matching FLAC frame counts for right
 boundaries. Original data terms apply separately. No recordings or
 worksheets distributed.
+
+## S945W WhaleLM
+
+**Pratyusha Sharma, Shane Gero, Daniela Rus, Antonio Torralba and
+Jacob Andreas**, [WhaleLM, Appendix B.3](https://openreview.net/attachment?id=dTVvUfy2fp&name=pdf#page=14)
+(2025), [version with numbered references](https://openreview.net/pdf/936e6d2df1dc29a10db7c7a387c0f1f19a809034.pdf#page=14)
+and [bioRxiv preprint](https://doi.org/10.1101/2024.10.31.621071)
+(2024). Field work by the Dominica Sperm Whale Project.
+[T-945](theories/failed/wearer-transfer.md) compares the reported
+sample size with S81A to investigate overlap. No WhaleLM sensor
+data, code or model weights obtained. Separate data terms unknown.
 
 ## Adding credit
 

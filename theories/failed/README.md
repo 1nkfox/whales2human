@@ -385,5 +385,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-866 · Retaining long pauses](retained-pauses.md) | Onset age lost by .02417 bits per window across two dates. Two early returns exposed an unbounded intercept. | Test continuously reviewed encounters with known callers and support for rapid returns. |
 | [T-940 · Timing and tilt-pressure agreement](tilt-side.md) | A 1.11% gain became a 5.72% loss on alternate tags. | Five of seven 134a outcomes depend on resampling. Check native-rate agreement. |
 | [T-941 · Sound at the tag](sound-at-the-tag.md) | Exposure saved 1.1 cm against schedule over seven deployments. Repeating the last depth change beat it by 1.20 m. | Align individual transmissions with local measurements and movement before the sound. |
+| [T-945 · Holding out wearers](wearer-transfer.md) | At fixed model weights the order average edged the first gap on 46 alternate windows. | The ranking reverses with one example per earlier wearer call. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -1139,3 +1139,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#941](https://github.com/DenisSergeevitch/whales2human/pull/941). No discovery changed. [Sound at the tag](theories/failed/sound-at-the-tag.md) missed the depth threshold and lost to persistence. The emitter was an experimental sonar.*
 
+*Reviewed 2026-12-21 in [#945](https://github.com/DenisSergeevitch/whales2human/pull/945). No discovery changed. [Holding out wearers](theories/failed/wearer-transfer.md) gave a small unstable loss to an order control on alternate tags. No new encounter identified.*
+
