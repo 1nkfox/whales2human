@@ -24890,6 +24890,38 @@ relative loss to midpoint, CSV line or workbook row including
 header, true fraction and the four estimates. Add --dates to the
 first or third command for separate date scores.
 
+## Coda 1126
+
+[Can the released bottom depth distinguish two ways of gaining clearance?](../theories/failed/coda-1126.md) · [Plan](https://github.com/weals-theater/whales2human/blob/e867f78488596e4d745d2f1d0b2275134563db27/experiments/bottom-clearance-plan.md)
+
+Set D to a directory outside the checkout. Manually obtain the following files under D. Both programs verify SHA-256 before decoding the R tables. Original terms apply.
+
+- [S148M](../SOURCES.md#s148m-norwegian-minute-records) · Isojunno 2020 and field teams · CC BY 4.0 · `S148M/Manuscript_mtab_etab.Rd` · `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
+- [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) · Wensveen et al. 2025 and 3S-2019-OPS · revision 0a36e4c · `S160W/Supplementary_data.Rdata` · `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`. Article CC BY 4.0. No separate data license assumed. Link only.
+- The [S101T](../SOURCES.md#s101t-paired-tag-times) and [S164F](../SOURCES.md#s164f-double-deployments) cruise reports informed the fixed cutoffs and track list in both programs. No PDF input needed. Their original terms apply.
+
+Tested with Python 3.14.6 in an isolated environment. Use the following commands from the checkout. The R reader may warn that POSIXct and POSIXt lack constructors. We use the underlying numeric Unix seconds and verify consecutive minute grids.
+
+```sh
+python3 -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+python3 -IB experiments/coda_1126.py "$D" --cases > "$D/main.log"
+python3 -IB experiments/coda_1126_check.py "$D" --cases > "$D/check.log"
+grep -vE '^(flow)' "$D/main.log" | diff -u - "$D/check.log"
+grep -E '^(support total all|test total all 5|boundaries total)' "$D/main.log"
+```
+
+Expect no diff and these totals.
+
+```text
+boundaries total 1525 357 345
+support total all 1600 1534 397 1203 0 2.27373675443e-13
+test total all 5 299 1185 222 222 0 911 0
+```
+
+Omit --cases for summaries. Track gives tag, rows, finite H rows, number of distinct H values, finite clearances, negatives, below −10 m, and row of most negative clearance. Flow shows initial ordered counts and exclusions. Case gives group, A tag and boundary row, B tag, current and next B row, cue, lag in tenths of seconds, H status, the two clearances, Δz and ΔC. Row names refer to the original tables. Boundaries counts distinct finite B endpoints, negative and below −10 m.
+
+Support gives group and cue, windows, distinct B decisions, missing, fixed and changed H counts and maximum residual. Test gives group, cue and post-decision threshold. Its first two counts are ascents and descents across all windows including those missing H. The remaining five restrict to available H and give apparent gains, ascents, disagreements, descents and gains during descent.
+
 ## Time within a feeding minute
 
 The frozen plan records the original script name. Use the renamed script below for this test.
@@ -25335,3 +25367,57 @@ To trace every original row, add `--audit-rows "$O/$s-audit.csv"` to the checker
 ## T02 · Whole-track designations
 
 [Method, inputs and commands](track-roles.md) · [Plan](track-plan.md) · [Retraining extension](track-refit-plan.md). On the original 100 ms grid, giving one complete track in each eligible section its own category leaves at least +.002916 nats per occupied cell for one change of penalty. Some refits permit losses under adverse evaluation choices.
+## Shared-click overlap
+
+[T-457](../theories/failed/shared-overlap.md) follows the
+[frozen plan](shared-overlap-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
+`Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)
+`DominicaCodas.csv`, both checked against
+[shared-overlap.sha256](shared-overlap.sha256) with paths relative to `$D`.
+It needs Python 3.11+ and the standard library only.
+
+~~~sh
+python3 -I experiments/shared_overlap.py --test
+python3 -I experiments/shared_overlap.py "$D" --posthoc --cases scorer.tsv
+python3 -I experiments/shared_overlap_check.py "$D" --cases check.tsv
+cmp scorer.tsv check.tsv
+~~~
+
+The self-tests take about 5 s and end `Self-tests: all passed`. The
+data run takes about 15 s. It reports 2,510 non-wearer rows: 157 focal
+unknown, 167 duplicate flag, 18 short cluster, 439 with no wearer coda
+in the cluster, 23 with an onset in blocked time and **1,706 retained**
+(reconciles: True). Of the 1,423 wearer rows, 1,140 are retained, 2 have
+an unknown end and 281 are duplicate-flagged. The cross-view rule flags
+457 rows and removes 167 other-voice rows as cases. Retained cases split
+into 24 shared, 0 echo-only and 1,682 screened. Then come the tables by date
+and by tag, followed by `O_all 313  E_all 179.210096  R_all 1.746553`,
+`O_scr 304  E_scr 176.497968  R_scr 1.722399` and `F 0.046998`. The date
+bootstrap gives R_all [1.4936, 2.2533], R_scr [1.4746, 2.2169] and
+F [0.0096, 0.1148]. Dropping 2015-03-02 (843 of 1,706 cases) gives R_all
+2.078083, R_scr 2.047493 and F 0.049258. The run ends
+`Verdict: annotation does not explain`, followed by seven sensitivity
+lines and three post hoc lines: 8 lagged copies, screened minus lagged
+1.718742 (F 0.052931), and single coincidences 62/313 = 0.198, followed
+by the shifted rate for three populations: all cases 15/492 = 0.030,
+inside cases 1/87 = 0.011 and coinciding cases 1/18 = 0.056 (the earlier
+version printed only the first, as `15/492 = 0.030`), then 53/304
+screened onsets inside wearer codas that still have a click within 1 ms
+of a wearer click. A fourth post hoc block (added after review of #457)
+prints the local time scale for the screened cases, O 304 against local
+expectations 271.205, 235.835, 170.194 and 163.618 for w = 0.5, 1, 2 and
+4 s (dates with O > E 11, 11, 13 and 13 of 14), and for the 1-click
+screen, O 251 against 225.303, 197.426, 146.120 and 143.370 (12, 11, 12
+and 13 of 14). A fifth post hoc block (added after review of #457, after T-124) splits
+inside onsets into the first 0.5 s of a wearer coda and later: all cases
+217/87.952 = 2.467 and 96/91.258 = 1.052 (share of excess near the start
+0.965), screened 210/86.431 and 94/90.066 (0.969), 1-click screen
+171/79.055 and 80/81.828 (1.020), without 2015-03-02 132/46.132 and
+63/47.705 (0.849); dates with O > E 13/14 near the start and 6/14 later.
+The self-tests include two exact checks of the local window and one
+invariant check of the near-start split.
+The checker prints the same counts (its last two blocks give the same local
+expectations and near-start split to six decimals) and its case table is
+byte-identical. No
+manual steps.
