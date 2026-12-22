@@ -1,14 +1,14 @@
 # Plan · How many listener opportunities does S01 actually contain?
 
-**Frozen before any count was computed.** Base commit of `main`: `9fd51e07215717dc339d3bd649c5a0ab28373ac2`. Input: [S01](SOURCES.md#s01-dominica-dialogues), SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`, verified against [inputs.sha256](inputs.sha256).
+**Frozen before any count was computed.** Base commit of `main`: `9fd51e07215717dc339d3bd649c5a0ab28373ac2`. Input: [S01](../SOURCES.md#s01-dominica-dialogues), SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`, verified against [inputs.sha256](inputs.sha256).
 
 ## The question
 
-[T-89](theories/failed/positive-control.md) found 1 of 31 cues scorable inside one listener test. [T-955](experiments/selection-audit.md) could not read sensitivity off the log. [T-970](experiments/listener-power.md) measured four listener nulls at 1.3×–1.9× but could assess only six of 49 pages.
+[T-89](../theories/failed/positive-control.md) found 1 of 31 cues scorable inside one listener test. [#955](https://github.com/DenisSergeevitch/whales2human/pull/955) could not read sensitivity off the log. [#970](https://github.com/DenisSergeevitch/whales2human/pull/970) measured four listener nulls at 1.3×–1.9× but could assess only six of 49 pages.
 
 All three asked about *tests*. This asks about the *recordings*: before any design, how many listener opportunities does the project's main dataset contain at all? If the answer is small, no design can rescue it, and the right next move is data rather than another hypothesis.
 
-Scope is deliberately narrow: **vocal responses only.** S01 records codas, not movement. A whale's depth and heading need [S06](SOURCES.md#s06-depth-and-posture); nothing here speaks to those.
+Scope is deliberately narrow: **vocal responses only.** S01 records codas, not movement. A whale's depth and heading need [S06](../SOURCES.md#s06-depth-and-posture); nothing here speaks to those.
 
 ## Definitions, fixed here
 
@@ -21,7 +21,7 @@ A **listener opportunity** is a coda by local role A, at onset `t`, inside one `
 
 The **outcome** is whether B starts a coda in `(t, t + H]`.
 
-Primary settings: **m = 2, H = 10 s**. The census is reported over m ∈ {1, 2, 3} and H ∈ {5, 10, 20} s so the reader can see how fast opportunities vanish with strictness, which is the quantity [T-89](theories/failed/positive-control.md) identified as the killer.
+Primary settings: **m = 2, H = 10 s**. The census is reported over m ∈ {1, 2, 3} and H ∈ {5, 10, 20} s so the reader can see how fast opportunities vanish with strictness, which is the quantity [T-89](../theories/failed/positive-control.md) identified as the killer.
 
 **Unit of comparison is the recording date**, not the coda and not the `REC`. A role number is local to a deployment, so roles are never matched across `REC`s. Counts are reported per date, and the dominant date is reported separately.
 
@@ -29,7 +29,7 @@ Primary settings: **m = 2, H = 10 s**. The census is reported over m ∈ {1, 2, 
 
 Primary: **N, the number of listener opportunities**, per date and in total, on the seven development dates. Reported separately for all 13 dates.
 
-Secondary, a best case: the **minimum detectable risk ratio** reachable at that N, by the same method as [T-970](experiments/listener-power.md) — holding a comparison group of equal size at the baseline rate, the smallest cue-group rate reaching p < 0.05 by two-sided Fisher exact. The baseline rate is B's start rate in all non-overlapping H-windows of that `REC` in which no other role began a coda during the preceding H seconds.
+Secondary, a best case: the **minimum detectable risk ratio** reachable at that N, by the same method as [#970](https://github.com/DenisSergeevitch/whales2human/pull/970) — holding a comparison group of equal size at the baseline rate, the smallest cue-group rate reaching p < 0.05 by two-sided Fisher exact. The baseline rate is B's start rate in all non-overlapping H-windows of that `REC` in which no other role began a coda during the preceding H seconds.
 
 | Reading | Fixed in advance |
 | --- | --- |
@@ -59,3 +59,7 @@ The script checks the input's SHA-256 before reading, prints the census per date
 ## Already seen (exploratory disclosure)
 
 Before freezing this plan I had inspected the file's **structure only**: its column names, that it holds 3,839 codas in 219 `REC`s across 22 deployments, that 131 `REC`s contain two or more local roles, the distribution of role numbers, and one printed `REC` showing eight consecutive codas by role 1. I had computed **no opportunity count, no baseline rate and no MDRR**.
+
+---
+
+*Links corrected 2026-12-22 after review: links to `SOURCES.md` and `theories/failed/` now resolve from this folder, and the T-955 and T-970 links point to their open, unmerged pull requests because those pages are not on `main`. No other word of the plan was changed.*

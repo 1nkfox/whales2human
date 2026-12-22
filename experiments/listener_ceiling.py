@@ -26,7 +26,11 @@ from math import comb, exp, lgamma
 EXPECTED_SHA256 = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
 ALPHA = 0.05
 
-# Deployment to recording date, as pinned by W01 (experiments/closing.py).
+# Deployment to recording date. Kept as first run so the first report replays.
+# Corrected after review: the entries for the seven development dates are right,
+# the rest are not (four deployments are not in S01, four S01 deployments are
+# missing, three are misdated), and W01 is not their source. The corrected map
+# and the counts for all 13 dates are in listener_ceiling_review.py.
 DATES = {
     "sw106a": "2014-04-16", "sw106b": "2014-04-16",
     "sw114a": "2014-04-24", "sw114b": "2014-04-24",
@@ -269,14 +273,20 @@ def main() -> int:
 
     # The same opportunities counted at the unit this project actually requires.
     print()
-    print("the same data with the recording date as the unit, as the evidence rules require")
+    print("the same data with the recording date as the unit: the unweighted sign test")
     print(f"  dates carrying any opportunity: {len(per)}")
     for k in range(len(per) // 2 + 1, len(per) + 1):
         tail = sum(comb(len(per), i) for i in range(k, len(per) + 1)) / 2 ** len(per)
         mark = "  reaches p < 0.05" if tail < ALPHA else ""
         print(f"  {k}/{len(per)} dates in the predicted direction -> one-sided p = {tail:.4f}{mark}")
-    print("  a sign test over dates is the cheapest date-level test; anything richer needs")
-    print("  more dates, not more codas.")
+    print("  This is a limit of the sign test, not of the date unit (corrected after review):")
+    print("  a signed-rank test over the same seven dates reaches p < 0.05 with one opposing")
+    print("  date if its difference is among the three smallest. See listener_ceiling_review.py.")
+    print()
+    print("NOTE, after review: counts on the seven development dates are as first reported.")
+    print("The other dates above use a wrong deployment-to-date map and omit four deployments;")
+    print("the composition figures cover every mapped date, not the development dates alone.")
+    print("listener_ceiling_review.py prints the corrected figures.")
 
     # How far MDRR moves if the baseline is wrong, since the baseline is the
     # weakest input and is diluted by silent stretches of each recording.
