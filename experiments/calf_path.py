@@ -107,10 +107,12 @@ def geometry(pairs, adult, calf):
 def search(root, pairs, control):
     read = checked(root,'lead-runs/clips.sha256')
     targets = [r for pair in pairs for r in pair]+[control]
-    hits = defaultdict(set)
+    hits, fifth, clipped = defaultdict(set), defaultdict(set), set()
     for num in range(1204,1423):
         fs,x = wavfile.read(read(f'S07/{num}.wav'))
         assert fs==120000 and x.shape[1]==2
+        if x.min() == -32768 or x.max() == 32767:
+            clipped.add(num)
         band = butter(4,(2000,18000),btype='bandpass',fs=fs,output='sos')
         z = abs(sosfiltfilt(band,x[:,0].astype(float)))
         peaks = find_peaks(z,height=8*np.median(z))[0]
@@ -126,8 +128,17 @@ def search(root, pairs, control):
                         break
                 if len(choices):
                     hits[r.row,swap].add(num)
+                    if len(r.gaps)>=4:
+                        u = choices+sum(r.gaps[:4])*fs/S
+                        if np.any(peaks.searchsorted(u-24)<peaks.searchsorted(u+24,'right')):
+                            fifth[r.row,swap].add(num)
     for r in targets:
-        print('clips',r.row,sorted(hits[r.row,False]),sorted(hits[r.row,True]))
+        print('clips',r.row,*(len(m[r.row,k]) for m in (hits,fifth) for k in (False,True)),
+              'fifth files',sorted(fifth[r.row,False]), 'clipped',len(clipped & fifth[r.row,False]))
+    print('control 1258',1258 in hits[control.row,False],1258 in fifth[control.row,False])
+    for m in (hits,fifth):
+        print('target and decoy file counts',*(sum(len(m[r.row,k]) for r in targets[:-1])
+                                                for k in (False,True)))
 
 
 def run(root):
@@ -145,7 +156,7 @@ def run(root):
     pairs,n = links(rows,roles)
     trimmed = [r._replace(clicks=r.clicks[:4]) for r in rows]
     other,_ = links(trimmed,roles)
-    print('full vs truncated competitor lists',len(pairs),len(other))
+    assert [(a.row,b.row) for a,b in pairs] == [(a.row,b.row) for a,b in other]
     print('decoy candidates',sum(links(rows,roles,k)[1] for k in range(-10,11) if k))
     adult = pressure(read('sw16_133aprh10.mat'),10)
     calf = pressure(read('sw16_133bprh13.mat'),12.5)
@@ -154,6 +165,14 @@ def run(root):
               'adult prior rise',adult(x.clicks[0]-6*S)-adult(x.clicks[0]))
         for ms in (0,-500,500):
             print('check',y.row,ms,*(brake(calf,y,ms*MS-k*S) for k in (0,15,30)))
+        # Every floor(t/80 ms) is constant between these breakpoints.
+        shifts = {-500*MS,500*MS}
+        for anchor in (y.clicks[0], y.clicks[3]):
+            for sec in range(-6,5):
+                t = anchor+sec*S
+                first = (t-500*MS+80*MS-1)//(80*MS)
+                shifts.update(range(first*80*MS-t,500*MS+1,80*MS))
+        print('sweep',y.row,len(shifts),sorted({brake(calf,y,s)[0] for s in shifts}))
     if pairs:
         geometry(pairs,adult,calf)
     search(root,pairs,control)

@@ -1519,3 +1519,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-21 · [#890](https://github.com/DenisSergeevitch/whales2human/pull/890) · @weals-theater. No discovery changed. [T-403 follow-up](theories/failed/obs403.md) reproduces the annotation score. Missing quality and review masks leave 0/162 negatives certified. A separate May 23 check found six cases with clicks detected, coda start not labelled. One appeared among eight negatives with full crop support and a later detection. No new recipient claim or progress check.*
 
+
+*Reviewed 2026-12-22 in [#1136](https://github.com/DenisSergeevitch/whales2human/pull/1136). No discovery changed. [T-1136](theories/current/calf-path.md) could not verify direct arrivals on one reused pair. No braking in five comparable windows or their controls.*
