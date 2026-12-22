@@ -13,10 +13,15 @@ controlled for the other voices' own calling cycle, found 1.78× in the first
 second after a wearer onset. Every one of those estimates comes from the
 same 2014–2016 deployments, and one tag dominates them.
 
-Here the **same rule, unchanged**, is applied to different whales on
-different days, annotated by a different team. These are the May 2018
+Here the **same rule, unchanged**, is applied to different dates and
+encounters, annotated by a different team. These are the May 2018
 worksheets of Gubnitsky et al. ([S04](../../SOURCES.md#s04-may-recordings)):
-sw140a and sw140b on 20 May 2018, and sw143a on 23 May 2018.
+sw140a and sw140b on 20 May 2018, and sw143a on 23 May 2018. The
+worksheets give a wearer role per tag (`Focal`) but no whale identities,
+so the animals' identities are unknown, and so is any overlap with the
+whales recorded in 2014–2016. (Earlier version of this paragraph, and the
+frozen plan's question, said "different whales"; that is not shown by
+these data. Corrected after review of #493.)
 
 ## What was counted
 
