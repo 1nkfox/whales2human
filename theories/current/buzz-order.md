@@ -28,6 +28,25 @@ probabilities over all 120 orders of the same five flags. We recomputed
 how surprising A's latest flag would be in each order, keeping both
 whales' measured movements fixed. This comparison uses only past data.
 
+## What the earlier order test found
+
+@ormeilu's [T-613](../failed/buzz-order.md) ([#613](https://github.com/DenisSergeevitch/whales2human/pull/613))
+already asked whether the order of A's buzz starts predicts B's next
+start. We share the three training deployments, four 2019 test pairs
+and 30-second gap. T-613 compared early and late starts in 643 windows
+where exactly one of A's last two minutes had a start. Its post hoc
+addition of order to B's own forecast reduced mean Brier loss from
+.161133 to .160350. Omitting pair 259 reversed that gain. In a separate
+clock check, moving the second tag ten seconds later made the planned
+order update lose to context on all four pairs.
+
+Here we retain all 2,874 eligible minutes and compare the observed
+five-minute order with the average forecast at the same count. Only
+1,319 histories contain both zeros and ones. We score log loss and
+also check 81 combinations of relative clock offsets across pairs.
+This extends the comparison on the same recordings. We had
+[already seen the earlier scores](../../experiments/buzz-order/decisions.md#prior-results-on-these-pairs).
+
 ## What happened on the reported clocks?
 
 Each score is mean log loss in nats, lower is better. Each deployment

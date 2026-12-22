@@ -33,3 +33,16 @@ which B minutes qualify. To diagnose this result on the **same** data:
 3. Compare D against H within each pair as well as M. Inspect whether
    the pre-cue activity contrast already resembles the next-minute
    contrast. No fresh prediction or change in verdict.
+
+## Prior results on these pairs
+
+**2026-12-22 · Correction after [review](https://github.com/DenisSergeevitch/whales2human/pull/1180#pullrequestreview-6456417513).**
+We had seen @ormeilu's [T-613 scores](../../theories/failed/buzz-order.md)
+on the same four 2019 pairs before planning T-1180. They were already
+in the [published log](https://github.com/DenisSergeevitch/whales2human/blob/27ed3f90869259396215d59ce60ff0cca2be45ae/LOG.md#L816).
+Our [T-1173 plan](https://github.com/DenisSergeevitch/whales2human/blob/a8e7b8dcfe7b2aa367303460a24a9539e6e98922/experiments/buzz-travel-order-plan.md#L12-L16)
+explicitly recorded that prior reading. We omitted it from the
+[T-1180 plan](plan.md). The five-minute order versus count comparison
+was unscored at that point, but the two-minute order results were
+known. This is an exploratory reanalysis. The original plan, scores
+and inconclusive verdict are unchanged.
