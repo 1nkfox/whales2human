@@ -98,3 +98,34 @@ provided the underlying material. No recordings are distributed here.
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_stitch.py ../inputs ../research-id-bootstrap/experiments/id_bootstrap.py
 ```
+
+## Automatic times after scoring
+
+Without supplied timestamps the best of these four arms recovered only
+44/449 positives (9.80% recall). Its 44/130 precision was 33.85%.
+Of 86 unmatched proposals, 84 lacked six consecutive aligned reference
+marks with both outer windows eligible. The remaining two had eligible
+times but the proposed partition did not match. These comparisons concern
+worksheet agreement. Unmatched peaks need not be noise.
+
+| Detector | Six-mark cases | Issued | No alignment | Positive intact | Representable intact | Hits | Distinct pairs | Groups with hits |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Raw |40137|864|852|38|30|12|7|3|
+| Learned |2753|130|84|134|110|44|26|6|
+| Amplitude |3533|167|130|136|103|36|23|5|
+| Peak to noise |3162|157|118|128|100|37|22|5|
+
+Follow #1477 for greedy one-to-one matching within 2 ms and #1480
+for filtering with each recording group held out. The simple rankings
+use the learned filter's file counts. Match only after assigning the
+detected marks. The two retained windows must align to eligible original
+windows starting two marks apart. The six-mark association rule never
+sees reference marks. This is post hoc on the same recordings.
+
+In addition to the parent above, use
+[detector 797dab7da](https://github.com/alitsvin/whales2human/blob/797dab7da90b3709b89bd627d4c9ff4d1470a339/experiments/id_detector.py)
+and [filter e66bc83da](https://github.com/alitsvin/whales2human/blob/e66bc83da04b74573f01e04f21d197ee2414f05b/experiments/id_clutter.py).
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_stitch_auto.py ../inputs ../research-id-bootstrap/experiments/id_bootstrap.py ../research-id-detector/experiments/id_detector.py ../research-id-clutter/experiments/id_clutter.py
+```
