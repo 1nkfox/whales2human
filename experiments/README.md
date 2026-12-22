@@ -11160,6 +11160,22 @@ Expect a corrected equal-date gain of **+0.00124** (4/7 dates), p = 0.0010 (shuf
 
 For the [transfer](../theories/failed/floor-holding.md#transfer-to-three-new-dates), put the S19A table in `$D/S88A` and the 27 May worksheets in `$D/S04` as listed above, install `xlrd==2.0.2` and add `--transfer "$D"`. Expect `transfer equal-date gain +0.00282; positive on 2/3 dates; p against no-effect simulations = 0.0200 (threshold 0.0125); verdict: INCONCLUSIVE`. Add `--rec-start` to let the baseline know when the marks began. The p-value, verdict and power lines are not calibrated and support nothing. The independent recount is `python3 -I experiments/transfer_check.py "$D"` (needs xlrd).
 
+For the [false passes](../theories/failed/floor-holding.md#how-often-the-rule-passes-when-no-whale-answers-another) ([#1761](https://github.com/DenisSergeevitch/whales2human/pull/1761)), set `D` and run without arguments. It takes about 20 minutes on four processes. `--worlds 10` gives a quick look.
+
+```sh
+python3 -I experiments/floor_holding_null.py
+```
+
+Expect support in 67 and 22 of 200 tables as published, and in 0 and 0 with the baseline that knows when the marks began.
+
+The power notes on [T-256](../theories/failed/interrupted-yields.md#what-this-cannot-settle) and [T-268](../theories/failed/switch-contagion.md#what-this-cannot-settle) come from a second script, also without arguments (about 15 minutes):
+
+```sh
+python3 -I experiments/series_missing_codas.py
+```
+
+Expect support in 94, 64 and 42 of 100 tables for T-256, and in 85, 63 and 53 for T-268.
+
 ## Shared sound in WhAM clips
 
 [T-83](waveforms-report.md) checks all 1,501 [S07](../SOURCES.md#s07-wham-clips) WAVs. After following the [input instructions](waveforms-report.md#reproduction-and-credit), run from the checkout.
