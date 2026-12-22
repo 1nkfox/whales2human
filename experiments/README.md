@@ -356,6 +356,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1200 · Agreement and absent caller names](name-or-abstain.md)
 
+[T-1657 · When only one hourly detector fires](id-asymmetric.md)
+
 [T-1519 · Grouping four marks and naming both tracks](id-joint.md)
 
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
