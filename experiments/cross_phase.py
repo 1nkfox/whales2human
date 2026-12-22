@@ -82,17 +82,127 @@ def decode(root,decoder,name,pins):
     return np.frombuffer(pcm,dtype='<i2')
 
 
+def unit(z):
+    amp = np.abs(z)
+    # A bin with no energy carries no phase. Its contribution is zero.
+    return np.divide(z,amp,out=np.zeros_like(z),where=amp>0)
+
+
+def peak(z):
+    # A common frequency translation only changes the phase after a delay.
+    return np.max(np.abs(np.fft.fft(z,n=2048,axis=-1)),axis=-1)/z.shape[-1]
+
+
+def phase(x,y):
+    # Inputs have shape (series, 3, frequency).
+    q = unit(x)[:, :, None, :]*unit(y)[:, None, :, :].conj()
+    direct = peak(q)
+    joint = []
+    for order in ORDERS:
+        assigned = q[:,range(3),order,:]
+        dif = np.stack([assigned[:,i]*assigned[:,j].conj() for i,j in PAIR],axis=1)
+        joint.append(peak(dif).mean(axis=1))
+    return np.array(joint).T,by_order(direct)
+
+
+def by_order(matrix):
+    return np.stack([matrix[:,range(3),order].mean(axis=-1) for order in ORDERS],axis=1)
+
+
+def rivals(x,y):
+    a,b = abs(x)**2,abs(y)**2
+    unit_a = a/np.linalg.norm(a,axis=-1,keepdims=True)
+    unit_b = b/np.linalg.norm(b,axis=-1,keepdims=True)
+    shape = by_order(unit_a@unit_b.transpose(0,2,1))
+    rank = [np.argsort(np.argsort(z.sum(axis=-1),axis=1),axis=1) for z in (a,b)]
+    energy = by_order(-(rank[0][:,:,None]-rank[1][:,None,:])**2)
+    return shape,energy
+
+
+def summary(scores,keep=None):
+    s = scores if keep is None else scores[keep]
+    if not len(s):
+        return 0.,0.,0.
+    weights = s>=s.max(axis=1,keepdims=True)-1e-12
+    prob = weights/weights.sum(axis=1,keepdims=True)
+    right = (np.array(ORDERS)==np.arange(3)).sum(axis=1)
+    return prob[:,0].sum(),(prob@right).sum(),np.mean(s[:,0]-s[:,1:].max(axis=1))
+
+
+def snippets(audio,group,shift):
+    return np.array([[[audio[name][t+shift:t+shift+240] for t in ts[:3]]
+                          for name,_,ts in pair] for pair in group])
+
+
+def spectrum(pcm,low=9,high=69):
+    x = np.fft.rfft(pcm,n=256,axis=-1)[...,low:high]
+    return x[:,0],x[:,1]
+
+
+def test():
+    rng = np.random.default_rng(140)
+    x = rng.normal(size=(8,3,60))+1j*rng.normal(size=(8,3,60))
+    a,b = np.exp(1j*rng.uniform(-np.pi,np.pi,(2,8,1,60)))
+    k = rng.integers(-80,80,(8,3,1))
+    y = x*b*np.exp(2j*np.pi*k*np.arange(60)/2048)
+    clean = phase(x*a,y)[0]
+    assert np.allclose(clean[:,0],1) and summary(clean)[0]==len(x)
+    w = rng.permutation(y.reshape(-1,60)).reshape(y.shape)
+    base = phase(x,w)[0]
+    assert np.allclose(phase(x*a,w*b)[0],base)
+    assert (base[:,0]<.95).all()
+    # Direct dot products at each shift for one trial.
+    q = unit(x[0])*unit(w[0]).conj()
+    kernel = np.exp(2j*np.pi*np.arange(60)[:,None]*np.arange(2048)/2048)
+    val = np.mean([max(abs((q[i]*q[j].conj())@kernel))/60 for i,j in PAIR])
+    assert abs(val-base[0,0])<1e-12
+
+
+def run(audio,group,rows):
+    pcm = snippets(audio,group,0)
+    x,y = spectrum(pcm)
+    full = np.any((pcm<=-32768)|(pcm>=32767),axis=(1,2,3))
+    nearby = np.array([any(abs(u-v)<=300 for name,i,t in pair
+                    for other,k,ts in rows if other==name and k!=i
+                    for u in t[:3] for v in ts) for pair in group])
+    joint,direct = phase(x,y)
+    shape,energy = rivals(x,y)
+    results = {'joint':joint,'direct':direct,'shape':shape,'energy':energy}
+    for shift in (-30,30,720,1440):
+        xx,yy = spectrum(snippets(audio,group,shift))
+        results['shift'+str(shift)] = phase(xx,yy)[0]
+        if shift==720:
+            results['late shape'] = rivals(xx,yy)[0]
+    for lo,hi in [(9,39),(39,69)]:
+        results['band'+str(lo)] = phase(*spectrum(pcm,lo,hi))[0]
+    print('full scale / competing',int(sum(full)),int(sum(nearby)))
+    for key,scores in results.items():
+        print(key,'all',*[round(float(x),6) for x in summary(scores)],
+              'clean exact',summary(scores,~full)[0],'no nearby',summary(scores,~nearby)[0])
+    controls = [phase(x,np.roll(y,d,axis=0))[0] for d in range(1,len(x))]
+    print('wrong-series exact',*[summary(s)[0] for s in controls])
+    for key in ('direct','shape','energy','shift720'):
+        v = np.array([summary(joint,keep)[0]-summary(results[key],keep)[0]
+                      for keep in np.arange(len(x))!=np.arange(len(x))[:,None]])
+        print('drop one vs',key,min(v),max(v))
+    for j,(aa,bb) in enumerate(group):
+        order = [''.join(str(k+1) for k in ORDERS[v[j].argmax()]) for v in results.values()]
+        print('rows',aa[1],bb[1],int(full[j]),*order,round(joint[j,0]-max(joint[j,1:]),7))
+
+
 def main():
     parser = ArgumentParser()
     parser.add_argument('data',type=Path)
     parser.add_argument('--decoder',type=Path,required=True)
     opt = parser.parse_args()
+    test()
     selected,rows,pins = roster(opt)
     for files,group in selected.items():
         audio = {name:decode(opt.data,opt.decoder,name,pins) for name in files}
         for xy in group:
             assert all(x[2][0]>=30 and x[2][2]+1680<=len(audio[x[0]]) for x in xy)
         print('complete windows',len(group))
+        run(audio,group,rows)
 
 
 if __name__=='__main__':
