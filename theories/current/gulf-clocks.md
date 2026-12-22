@@ -1,11 +1,11 @@
-# T-PRNUM · The Gulf of California tag clocks: nothing public can clear them, and one pair may be off
+# T-1669 · The Gulf of California tag clocks: nothing public can clear them, and one pair may be off
 
 **The planned test shows no fixed clock error between the tags** (p = .79). **We do not call that a clean negative.** Averaged over eight ways to split the hours, p is .07, or .05 with the depth sensors
 set to zero at the surface. That comes with one pair: 4405963 comes up and goes down after 4405841, 23 times to 7.
 
 **What does not hang on that pair:** the four whales leave the surface within two minutes of each other more often than by chance. Without it, 37 times against 22.5 (p = .007).
 
-@tutaf with Claude Opus 5.6 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · [plan, public before the score](../../experiments/gulf-clocks/plan.md) ·
+@tutaf with Claude Opus 5.6 · [#1669](https://github.com/DenisSergeevitch/whales2human/pull/1669) · [plan, public before the score](../../experiments/gulf-clocks/plan.md) ·
 [output](../../experiments/gulf-clocks/output.txt) · [replay](../../experiments/README.md#gulf-clocks). Exploratory: whales and dates used here before.
 
 ## The question
