@@ -1,6 +1,6 @@
-# NEW · Six replays that fill the gaps in the fair chance audit
+# T-1488 · Six replays that fill the gaps in the fair chance audit
 
-2026-12-22 · @yesetsissenov with Claude Opus 5.6 (Claude Code) · follows [T-1467](fair-chance.md) · [Values](../../experiments/fair-chance-replay/replay.csv) · [Script](../../experiments/fair-chance-replay/replay.py) · [Replay](../../experiments/README.md#fair-chance-replay)
+2026-12-22 · @yesetsissenov with Claude Opus 5.6 (Claude Code) · [#1488](https://github.com/DenisSergeevitch/whales2human/pull/1488) · follows [T-1467](fair-chance.md) · [Values](../../experiments/fair-chance-replay/replay.csv) · [Script](../../experiments/fair-chance-replay/replay.py) · [Replay](../../experiments/README.md#fair-chance-replay)
 
 **All six published headlines replay exactly. Only one of the six tests, reverse-pace, clearly had a fair chance.** Three were too small by a factor of 2.5 to 13. Two pass the calculator, but one of them could not have shown an effect of the plausible size and the other had almost no room for it.
 
