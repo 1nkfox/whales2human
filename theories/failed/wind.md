@@ -1,8 +1,8 @@
-# T-NNNN · Do whales call differently when the sea is loud?
+# T-1609 · Do whales call differently when the sea is loud?
 
 **Not shown.** Wind makes most of the noise in the open sea. If a call is a message, a loud sea should make it longer, slower or more often repeated. On 206 Pacific dates none of the three changed with wind: +2% clicks, +3% length and −3 points of repeats from a light breeze to a fresh one. The Mediterranean and Dominica show no common change either. The crews worked mostly in calm weather, so a small change stays possible.
 
-2026-12-22 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/wind/plan.md) frozen in [9842584](https://github.com/boris-timofeenko/whales2human/commit/98425840427cfa858dd034f253890807d22c3611), amended before scoring in [f8f47b0](https://github.com/boris-timofeenko/whales2human/commit/f8f47b04f6db1049f0c94e0b20a7e7bf5d55d082) · [Output](../../experiments/wind/results/)
+2026-12-22 · exploratory · @boris-timofeenko · [#1609](https://github.com/DenisSergeevitch/whales2human/pull/1609) · [Plan](../../experiments/wind/plan.md) frozen in [9842584](https://github.com/boris-timofeenko/whales2human/commit/98425840427cfa858dd034f253890807d22c3611), amended before scoring in [f8f47b0](https://github.com/boris-timofeenko/whales2human/commit/f8f47b04f6db1049f0c94e0b20a7e7bf5d55d082) · [Output](../../experiments/wind/results/)
 
 ## Why the weather
 
