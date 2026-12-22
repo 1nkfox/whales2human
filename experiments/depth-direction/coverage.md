@@ -6,7 +6,7 @@ before reading the pressure series. [Original plan](plan.md) at
 
 The fixed rule lost on five dates. Date-mean squared error was
 5.872748 against 5.796230 in 716 cases. The shift tail was .813.
-The click lists lost 123 potential follow-ups, 93 on the first
+The click lists lost 124 potential follow-ups, 93 on the first
 three dates. A turn could take B's clicks off the list. Use a
 fixed time grid to see if those exclusions hid a gain. This
 sensitivity check cannot change the primary verdict.
@@ -29,3 +29,7 @@ Report any reversal. These traces may supply the depths in S429C.
 Pass the S06 directory as the last argument to check.py. The independent
 calculation must also reproduce the original locators, predictions and
 both scores without using score.py.
+
+Correction before the pressure calculation. The first note said 123
+lost. Summing the scorer's exclusions gives 63 + 61 = 124. The first
+three dates still have 93. No selection rule changed.
