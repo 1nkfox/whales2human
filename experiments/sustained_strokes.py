@@ -3,6 +3,7 @@
 import argparse
 import sys
 from collections import Counter
+from contextlib import redirect_stdout
 from copy import copy
 from pathlib import Path
 
@@ -82,7 +83,7 @@ def select(table, offset=0):
                     continue
                 counts["scored"] += 1
                 first, second = b.s[i:i+2]
-                case.update(A=src, B=dst, pair=pair[0][:3], first=first, second=second,
+                case.update(A=src, B=dst, pair=pair[0][:3], minute=i, first=first, second=second,
                             pre=prior(b, a.t[j-1] + shift),
                             rise=int(first > case["median"]),
                             y=int(min(first, second) > case["median"]))
@@ -116,13 +117,28 @@ def ceiling(d):
     print("best weight, saving, upper bound", lo, gain, gain - derivative(lo) * (hi - lo))
 
 
+def diagnostics(d):
+    print("Post hoc: earlier and later on the same decisions, by cue")
+    print(pd.crosstab([d.cue, d.pre], d.y))
+    keep = []
+    for _, g in d.groupby("B"):
+        earliest = 0
+        for row in g.sort_values("minute").itertuples():
+            if row.minute >= earliest:
+                keep.append(row.Index)
+                earliest = row.minute + 9
+    sparse = d.loc[keep]
+    print("Post hoc: nine-minute spacing, fixed predictions")
+    print(sparse.groupby("pair").agg(n=("y", "size"), starts=("cue", "sum"),
+                                     events=("y", "sum"), gain=("gain", "mean")))
+    print(sparse.groupby("pair")[["loss_H", "loss_C", "loss_F", "gain"]].mean().mean())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--cases", action="store_true", help="write CSV to stdout, summaries to stderr")
     args = parser.parse_args()
-    from contextlib import redirect_stdout
-
     with redirect_stdout(sys.stderr if args.cases else sys.stdout):
         table = parent.read(args.file)
         raw = select(table)
@@ -137,6 +153,7 @@ def main():
         print("Per B, positive outcomes and mean saving")
         print(d.groupby("B").agg(n=("y", "size"), starts=("cue", "sum"),
                                  events=("y", "sum"), gain=("gain", "mean")))
+        diagnostics(d)
         for offset in (-20, 20):
             print("Offset on first device (s)", offset)
             shifted = select(table, offset)
