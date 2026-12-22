@@ -1927,3 +1927,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#995](https://github.com/DenisSergeevitch/whales2human/pull/995). No discovery changed. The [sampling check](experiments/category-return.md) rules out the desired sensitivity under the stated controls. The association with a return was never scored.*
 
+*Reviewed 2026-12-22 in [#1271](https://github.com/DenisSergeevitch/whales2human/pull/1271). No discovery changed. The [first-three screen](theories/failed/fourth-pulse-screen.md) missed the planned gain and the [April disagreement](discoveries/pulse-views.md) on both tags. No progress check passed or was withdrawn.*

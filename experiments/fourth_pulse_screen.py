@@ -39,7 +39,7 @@ def load(path: Path):
     if sha256(path.read_bytes()).hexdigest() != PIN:
         raise ValueError("Expected S19A at aab40e2 (see SOURCES.md)")
     tags, flags, fourth = defaultdict(list), {}, {}
-    counts = Counter()
+    counts, coverage = Counter(), Counter()
     with path.open(encoding="utf-8", newline="") as src:
         for i, r in enumerate(csv.DictReader(src), 2):
             n = int(r["nClicks"])
@@ -52,9 +52,11 @@ def load(path: Path):
             day = datetime.strptime(r["Date"][-4:] + tag[2:5], "%Y%j").date().isoformat()
             gaps = tuple(ticks(r[f"ICI{j}"]) for j in range(1, min(n, 41)))
             good = len(gaps) == n - 1 and all(g > 0 for g in gaps)
+            coverage.update(clicks=n, short_of_four=int(n < 4),
+                            broken_gaps=int(n >= 4 and not good))
             tags[tag].append(Row(i, day, tag, ticks(r["TsTo"]), gaps if good else (),
                                  r["REC"], r["Focal"]))
-    print("prefixes", len(flags), dict(counts), "tags", len(tags))
+    print("prefixes", len(flags), dict(counts), "tags", len(tags), dict(coverage))
     return tags, flags, fourth
 
 
@@ -95,12 +97,15 @@ def links(tags):
     assert len({r.line for a, b, _ in kept for r in (a, b)}) == 2 * len(kept)
     print("candidate edges", sum(degree.values()) // 2, "reciprocal", sum(map(len, edges)),
           "excluded", dict(counts), "links", len(kept))
+    print("links by date", dict(sorted(Counter(a.day for a, b, _ in kept).items())))
     return kept
 
 
 def trials(pairs, flags, fourth, swap=False, prior=False, early=False, details=False):
     cells = defaultdict(list)
     excluded = Counter()
+    audit = Counter()
+    scopes = set()
     for a, b, before in pairs:
         if (prior and not before) or (early and a.day >= "2015-04-01"):
             excluded["sensitivity"] += 1
@@ -124,9 +129,15 @@ def trials(pairs, flags, fourth, swap=False, prior=False, early=False, details=F
         disagree = abs(x - y) > D("0.10")
         key = (a.day, a.tag, b.tag, a.rec, b.rec, b.credit, flag.band)
         cells[key].append((flag.warn, disagree))
+        # Descriptive audit added after scoring. Neither flag nor eligibility changes.
+        both = not flag.warn and flags[b.line] is not None and not flags[b.line].warn
+        audit.update(calls=1, clicks=1+len(a.gaps), both_steady=int(both),
+                     missed_on_both=int(both and disagree), boundary=int(abs(x-y) == D("0.10")))
+        scopes.add(key[1:5])
         if details:
             print("pair", a.line, b.line, int(flag.warn), int(disagree), flag.band)
     print("exclusions", dict(excluded))
+    print("scored", dict(audit), "ordered tag/REC pairs", len(scopes))
     return cells
 
 

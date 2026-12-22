@@ -56,3 +56,15 @@ class Checks(unittest.TestCase):
                 else:
                     self.assertIsNone(full[i])
         self.assertEqual(len(full), 3933)
+
+    @unittest.skipUnless(os.getenv("S19A_CSV"), "provide S19A_CSV for the paired replay")
+    def test_published_miss_and_daily_counts(self):
+        tags, flags, fourth = screen.load(Path(os.environ["S19A_CSV"]))
+        pairs = screen.links(tags)
+        self.assertIn((3554, 3648), [(x.line, y.line) for x, y, _ in pairs])
+        self.assertFalse(flags[3554].warn or flags[3648].warn)
+        self.assertEqual(fourth[3554] - fourth[3648], D("1.4333334"))
+        daily = screen.summarize(screen.trials(pairs, flags, fourth))
+        self.assertEqual([(v["hits"], v["false"], v["misses"], v["clear"])
+                          for _, v in sorted(daily.items())],
+                         [(5, 4, 10, 17), (0, 3, 1, 7), (12, 13, 20, 119), (3, 5, 2, 26)])
