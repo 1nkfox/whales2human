@@ -16764,3 +16764,28 @@ Expect 30.94% on development and 46.81% later. The date rows give numbers of win
 
 Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). Time zero is sample zero. Use left-closed, right-open intervals at 10 Hz or 12.5 Hz on 134a. Skip sample zero, the last minute and time from 30 seconds before possible release on the five development tags. The precision of the annotation is no measure of clock accuracy. No manual scoring.
 
+## Own cycle 2018
+
+[T-738](../theories/current/own-cycle-2018.md) · [Plan](own-cycle-2018-plan.md) · [Counts before scoring](own-cycle-2018-checks.md) · [#738](https://github.com/DenisSergeevitch/whales2human/pull/738).
+
+Put the S04 worksheets from [Other recordings](#other-recordings) under `$D/S04`, together with the overlapping views sw140b 19, 21 and 26 ([sensor-shape.sha256](sensor-shape.sha256)). No audio is needed. The analysis imports T-465's `own_cycle.py` at commit `82356744` unchanged and checks its SHA-256; the recount needs neither script. From the repository root, with `D` set to an absolute path, run
+
+```sh
+mkdir -p "$D/t465"
+git fetch https://github.com/DenisSergeevitch/whales2human pull/465/head
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own_cycle.py > "$D/t465/own_cycle.py"
+python3 -m venv "$D/cycle-env"
+P="$D/cycle-env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+"$P" -I experiments/own_cycle_2018.py "$D" --test
+"$P" -I experiments/own_cycle_2018.py "$D" --gate
+"$P" -I experiments/own_cycle_2018.py "$D"
+"$P" -I experiments/own_cycle_2018_check.py "$D" --gate
+"$P" -I experiments/own_cycle_2018_check.py "$D"
+"$P" -I experiments/own_cycle_2018_rotation.py "$D"
+```
+
+If #465 has moved on, fetch the commit by its hash from @Takexito's fork (`git fetch https://github.com/Takexito/whales2human 82356744f9dd2a83442171f62051976493ed624e`). Tested with Python 3.13.3 and xlrd 2.0.2. `--test` also runs T-465's self-tests (about 30 s); the scored run takes about 35 s and the recount about 20 s. Expect 244 intervals, 234 wearer starts and E_rot 58.635271 from `--gate`. The scored run gives O 31, E_own 39.769790, own-clock share 0.682660 and Δ 10.095690, with a clip bootstrap interval of −17.019954 to 40.985274 and the reading "share undetermined". It also gives a hazard ratio of 0.676369 (clip jackknife 0.430143 to 1.063541), held-out gain 0.007197, p_lower 0.0060 and the verdict "supported (waiting)". The recount prints the same numbers, plus one line per event. No manual steps.
+
+Added after scoring, following review (post hoc): `own_cycle_2018_rotation.py` recomputes the rotation null with duplicate-flagged other rows held, with wrapping decided by the rotated end, and in #516's draw order (about 4 min). Its first row reproduces E_rot 58.635271; the full expected output is in [own-cycle-2018-posthoc.md](own-cycle-2018-posthoc.md).
+
