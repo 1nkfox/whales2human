@@ -141,3 +141,41 @@ Earlier-only agreement rejected 12/12 missing trials but recovered
 Removing Feb 18 leaves just 3/104 correct. The 2007 check named 802 and
 808 as 5727 (2/13, maximum one). Both were linked to 5981. No threshold
 was changed. Use the same optional replay above for both versions.
+
+## Conditional rejection on March stereo
+
+The frozen agreement rule passed the rejection-only check specified in
+939582c91. Compare the 231 mono library clips with sw061b on 2 March
+2015. The tag is a different recording setup. On all 141 candidate rows,
+IDN 5586 coincides exactly with Focal=1 and IDN 0 with Focal=0.
+This is agreement with a table field, **not an independent caller test**.
+A rule that always abstains would pass. The two channels share events.
+
+| Channel | Eligible 5586 | Original named | Cepstrum named | Both same | Equal crop components | Omit one 30 s cluster |
+|---|---:|---:|---:|---:|---:|---:|
+| First |88|28|4|2 (2.27%)|2.33% over 86|1.45–2.86%|
+| Second |89|29|6|4 (4.49%)|4.60% over 87|1.49–5.63%|
+
+Both channels had five eligible clusters. Every consensus assignment
+was 5130. Clips 1295 and 1403 triggered on channel one, 1291, 1401,
+1402 and 1403 on channel two. An independent implementation reproduced
+the totals. This does not resolve the failures on 2007 and earlier-only
+coverage. The different nominal ID, recording setup and year coincide.
+
+Use the [#914 join](stereo_caller_label.py) and half-second margins.
+Of 94 nominal 5586 rows and 47 unspecified rows with 5–10 clicks, one
+each had incomplete times (lines 182 and 156). **Control deviation.**
+The first extraction encountered repeated anchors. Exclude intervals
+at most 6 ms on the four affected unspecified rows (106, 161, 169, 166),
+all with gaps under 6 microseconds. No 5586 row changed. After collision,
+clipping and mark-count checks, 40 unspecified clips remained per
+channel. Agreement proposed three names on the first and one on the
+second. Neither correctness nor absence is known for these proposals.
+
+Add the [#914 manifest](stereo-caller-label.sha256) for S19A
+(Assayag et al.) and S07 stereo to the replay above. The loader
+verifies the manifest before measuring marks. See [code](id_cepstrum_march.py).
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_cepstrum_march.py ../inputs ../research-id-verifier/experiments/id_verifier.py
+```
