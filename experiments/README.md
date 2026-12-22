@@ -25015,6 +25015,31 @@ python3 -IB experiments/coda_824_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
 
 Expect S02 main H1 n 2966 dates 143 and means 0.117434 0.138037 0.131318 0.144172 0.222094. Add --dates to the first command for date scores and omitted years. Compare H1–H4 in order within each archive for main, strict, noscreen and 5ms. The second command prints the corresponding 48 summaries in that order.
 
+## Coda 814
+
+[Can tag movement distinguish two opposing source labels?](../theories/failed/coda-814.md) · [Plan](https://github.com/weals-theater/whales2human/blob/316a0491fcc651df85063b7e9c82cf5c3e81b308/experiments/motionpair-plan.md)
+
+Python 3.11+ with SciPy and NumPy. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment), [S06](../SOURCES.md#s06-depth-and-posture) outside the checkout. S19A at aab40e2, dswp-2014-2016-retagged-maor-2025.csv. The repository has an Apache 2.0 license. Separate dataset terms are unclear. S06 v2 under CC BY 4.0. Point SENSORS to the directory of ten PRH MAT files for the tags listed below in the report. The scripts derive activity measures from the published sensor streams. Set the shell variables to the paths in the stated order. Both programs check SHA-256. Original terms apply. Keep inputs outside Git.
+
+```sh
+python3 -IB experiments/coda_814.py "$RETAG" "$SENSORS"
+python3 -IB experiments/coda_814_check.py "$RETAG" "$SENSORS"
+```
+
+The flow lines give tag, total, disputed and eligible train counts. Day lines give panel, test, tag, count and date means. Panel summaries give cases, dates, means, date wins and the range of paired differences on dropping any date. Compare the two outputs in the same order. Expect later main4 to start 95 5 0.83669340 0.60421272 0.89447663. The first and second labels separate wearer order. The unplanned 4rec sensitivity uses only the same REC for pulse history.
+
+### After review
+
+Run the additional [review checks](https://github.com/DenisSergeevitch/whales2human/pull/814#pullrequestreview-6453494357) with the same source paths and both original scripts present.
+
+```sh
+python3 -IB experiments/coda_814_revise.py "$RETAG" "$SENSORS"
+```
+
+The preparation lines count overlaps between members of the pair. Ceiling gives H4 opportunities, overrides, correctable pulse errors, and maximum gains on all pairs and on overrides. Expect limits dev to begin 37 68 8.5 with gains 0.015179 and 0.044737. All and clear summaries follow the report’s original comparator order with the always-earlier accuracy appended, followed by positive dates and omission range against order. Rise reverses H2 and the absolute production rule.
+
+The post hoc H1 rows `actual1` screen only the two unshifted windows on both candidates. `intrusion1` selects pairs where the earlier call reaches the later preparation window. Read the first two scores as H1 and preparation level, then order. Expect dev actual1 34 4 and later actual1 24 5, with 37 and 6 pairs in intrusion1.
+
 ## Coda 1094
 
 [A two-thirds ratio between separated gaps](../theories/failed/coda-1094.md) · [Plan](https://github.com/weals-theater/whales2human/blob/c71e53e5deb2cc2f321663d9e24afb19a88de183/experiments/gap-fraction-plan.md)
@@ -27583,4 +27608,12 @@ See [S01](../SOURCES.md#s01-dominica-dialogues),
 ## T02 · Chorus changes around an ornament
 
 [Result and replay](ornament-time.md) · [Exploratory plan](ornament-time-plan.md). On 13 reused S01 dates, 31 ornamented codas have a change only afterwards and 24 only beforehand. The adjusted contrast stays positive across every maximum pairing on the pooled recordings, but 1,376 of 8,192 whole-date orientations give at least as large an absolute contrast. Selecting one recorder per date can remove the sign guarantee.
+
+## Gap timing and opening labels
+
+For [T02](../theories/failed/burst-timing.md), the [replay](burst-timing.md)
+tests whether a pause can reproduce an annotated opening flag. On the
+seven later S19A dates, expect no changed cue flags among 4,235
+forecasts, but 15 changes in the longer history. On May 20 expect
+12 lost flags and a failed agreement test.
 
