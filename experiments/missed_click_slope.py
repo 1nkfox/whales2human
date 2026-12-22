@@ -1,12 +1,13 @@
 """Do T-1298's six negative slopes survive missed and extra clicks? See missed-click-slope-plan.md.
 
-  python -s -E missed_click_slope.py DominicaCodas.csv pacific_coda_data.csv data_MedSpermWhales_RawCodas.csv --count | --errors | --screen | --power | --score
+  python -s -E missed_click_slope.py DominicaCodas.csv pacific_coda_data.csv data_MedSpermWhales_RawCodas.csv --count | --control [processes] | --score
   python -s -E missed_click_slope.py --rates sperm-whale-dialogues.csv dswp-2014-2016-retagged-maor-2025.csv DominicaCodas.csv
 
 Rows, date rule, slope and sign-flip test come unchanged from longer_faster.py (T-1298). Needs NumPy.
-Only --score computes a slope with real tempo that T-1298 has not published. --errors, --screen and --power shuffle tempo within every date first.
+Only --score computes a slope with real tempo that T-1298 has not published. --control shuffles tempo within every date first.
 """
 import collections
+import concurrent.futures
 import csv
 import hashlib
 import pathlib
@@ -226,58 +227,71 @@ def links(source, a, b):
     return {(a[i], b[j]) for i, j in pairs}
 
 
-def errors(rows, rng):
-    print("slope made by one marking error when tempo is shuffled (100 worlds)")
-    for rate in RATES:
-        table = error_slope(rows, rate, rng)
-        for kind, t in table.items():
-            print(f"  {rate:4.0%} {kind:16s} {line(t, '{:+.2f}')}", flush=True)
-        if rate == LIMIT:
-            bias = worst(table)
-    print("taken off in the rule:", line(bias), flush=True)
+SCENARIOS = [(None, 0, 0), ("miss_inner", LIMIT, 0), ("miss_inner_long", LIMIT, 0), ("extra_inner", LIMIT, 0), ("overlapped", LIMIT, 0),
+             ("miss_inner", .1, 0), ("miss_inner", DETECTOR, 0)] + [("miss_inner", LIMIT, s) for s in (-.1, -.2, -.3, -.4, -.6, -1)]
 
 
-def screen_check(rows, rng):
-    b = slopes(rows)
-    print("screen on shuffled tempo without errors (100 worlds): share removed, slope before, after, after random removal")
+def errors_at(rows, rate, rng):
+    table = error_slope(rows, rate, rng)
+    text = [f"  {rate:4.0%} {kind:16s} {line(t, '{:+.2f}')}" for kind, t in table.items()]
+    return "\n".join(text + [f"  {rate:4.0%} most negative    {line(worst(table))}"])
+
+
+def screen_check(rows, name, rng):
+    """Shuffled tempo without errors: share removed, mean slope before, after the screen and after random removal, dates passing."""
     seen = collections.defaultdict(list)
     for _ in range(100):
         world = shuffled(rows, rng)
-        flag = suspects(world)
-        base = slopes(world)
-        for name in flag:
-            kept, random = slopes(without(world, flag[name])), slopes(without(world, placebo(world, flag[name], rng)))
-            for k in b:
-                share = np.mean([f for r, f in zip(world, flag[name]) if r[0] == k])
-                if k in kept and k in random:
-                    seen[name, k].append((share, base[k].mean(), kept[k].mean(), random[k].mean()))
-    for (name, k), v in seen.items():
-        print(f"  {name:7s} {k:5s} " + "{:.1%}  {:+.3f}  {:+.3f}  {:+.3f}".format(*np.mean(v, 0)) + f"  ({len(v)} worlds)", flush=True)
+        flag = suspects(world)[name]
+        before, kept, random = slopes(world), slopes(without(world, flag)), slopes(without(world, placebo(world, flag, rng)))
+        for k in before:
+            if k in kept and k in random:
+                share = np.mean([f for r, f in zip(world, flag) if r[0] == k])
+                seen[k].append((share, before[k].mean(), kept[k].mean(), random[k].mean()))
+    return "\n".join(f"  {name:7s} {k:5s} " + "{:.1%}  {:+.3f}  {:+.3f}  {:+.3f}".format(*np.mean(v, 0)) + f"  ({len(v)} worlds)" for k, v in seen.items())
 
-    print("\nreal codas, errors planted in 5%, counts only: share of the planted ones that a screen finds")
+
+def found(rows, rng):
+    """Real codas, errors planted in 5%, counts only: share of the planted ones that a screen finds."""
+    text = []
     for kind, name in (("miss_inner", "missed"), ("extra_inner", "extra"), ("joined", "joined")):
         world, hit = damage(rows, kind, LIMIT, rng)
         flag = suspects(world)[name]
-        print(f"  {kind:12s} " + line({k: np.mean([f for r, f, h in zip(world, flag, hit) if h and r[0] == k] or [np.nan]) for k in b}, "{:.0%}"), flush=True)
+        text.append(f"  {kind:12s} " + line({k: np.mean([f for r, f, h in zip(world, flag, hit) if h and r[0] == k]) for k in SIX}, "{:.0%}"))
+    return "\n".join(text)
 
 
-def power(rows, rng):
+def power(rows, scenario, rng, worlds=100):
+    kind, rate, slope = scenario
     spread = {k: v - v.mean() for k, v in slopes(rows).items()}
-    bias = worst(error_slope(rows, LIMIT, rng))
-    print("share of 100 worlds in which each group passes. Dates vary as in T-1298")
-    for kind, rate, slope in [(None, 0, 0), ("miss_inner", LIMIT, 0), ("miss_inner_long", LIMIT, 0), ("extra_inner", LIMIT, 0),
-                              ("overlapped", LIMIT, 0), ("miss_inner", .1, 0), ("miss_inner", DETECTOR, 0)] + \
-                             [("miss_inner", LIMIT, s) for s in (-.1, -.2, -.3, -.4, -.6, -1)]:
-        seen = [collections.Counter() for _ in range(4)]
-        for _ in range(100):
-            world = shuffled(rows, rng, slope, spread)
-            if kind:
-                world, _ = damage(world, kind, rate, rng)
-            for c, s in zip(seen, survivors(world, bias, rng, 2000)):
-                c.update(s)
-        print(f"  planted {slope:+.1f}, {kind or 'no error'} {rate:.0%}")
-        for title, c in zip(("survives", "T-1298", "screen", "offset"), seen):
-            print(f"    {title:9s}" + line({k: c[k] / 100 for k in SIX}, "{:.2f}"), flush=True)
+    bias = worst(error_slope(rows, LIMIT, np.random.default_rng(lf.SEED)))
+    seen = [collections.Counter() for _ in range(4)]
+    for _ in range(worlds):
+        world = shuffled(rows, rng, slope, spread)
+        if kind:
+            world, _ = damage(world, kind, rate, rng)
+        for c, s in zip(seen, survivors(world, bias, rng, 2000)):
+            c.update(s)
+    text = [f"  planted {slope:+.1f}, {kind or 'no error'} {rate:.0%}"]
+    return "\n".join(text + [f"    {t:9s}" + line({k: c[k] / worlds for k in SIX}, "{:.2f}") for t, c in zip(("survives", "T-1298", "screen", "offset"), seen)])
+
+
+def control(rows, processes):
+    """Everything here has tempo shuffled, or only counts. Each part has its own seed, so the number of processes does not matter."""
+    parts = [(errors_at, (rate,)) for rate in RATES] + [(screen_check, (n,)) for n in ("missed", "extra", "joined")] + [(found, ())]
+    parts += [(power, (s,)) for s in SCENARIOS]
+    titles = {errors_at: "slope made by marking errors in a share of codas when tempo is shuffled (100 worlds)",
+              screen_check: "screens on shuffled tempo without errors: share removed, slope before, after, after random removal of as many",
+              found: "share of errors planted in 5% of real codas that a screen finds (counts, no slope)",
+              power: "share of 100 worlds in which each group passes. Dates vary as in T-1298"}
+    with concurrent.futures.ProcessPoolExecutor(processes) as pool:
+        jobs = [(f, pool.submit(f, rows, *args, np.random.default_rng([lf.SEED, i]))) for i, (f, args) in enumerate(parts)]
+        last = None
+        for f, job in jobs:
+            if f is not last:
+                print("\n" + titles[f])
+            last = f
+            print(job.result(), flush=True)
 
 
 def count(rows):
@@ -290,17 +304,19 @@ def count(rows):
 
 def score(rows, rng):
     b = slopes(rows)
-    table = {rate: error_slope(rows, rate, rng) for rate in RATES}
+    table = {rate: error_slope(rows, rate, np.random.default_rng([lf.SEED, i])) for i, rate in enumerate(RATES)}  # as in --control
     bias = worst(table[LIMIT])
-    lf.show("T-1298 again", tested(b, rng))
     flag = suspects(rows)
-    lf.show("MAIN 1, without codas that look like another one with a missed click", tested(slopes(without(rows, flag["missed"])), rng))
-    print("\nslope that errors alone make at the limit:", line(bias))
-    lf.show("MAIN 2, that slope taken off", tested({k: v - bias[k] for k, v in b.items()}, rng))
-    both, raw, screen, offset = survivors(rows, bias, rng)
+    steps = {"T-1298 again": tested(b, rng),
+             "SCREEN, without codas that look like another one with a missed click": tested(slopes(without(rows, flag["missed"])), rng),
+             "OFFSET, slope that errors alone make at the limit taken off": tested({k: v - bias[k] for k, v in b.items()}, rng)}
+    for title, result in steps.items():
+        lf.show(title, result)
+    print("\ntaken off:", line(bias))
     for k in SIX:
-        print(f"  {k:5s} " + ("SURVIVES" if k in both else "falls: " + ", ".join(t for t, s in (("T-1298", raw), ("screen", screen), ("offset", offset)) if k not in s)))
-    print(f"READING: {len(both)} of 6 survive")
+        failed = [title.split(",")[0] for title, result in steps.items() if k not in passes(result)]
+        print(f"  {k:5s} " + ("falls: " + ", ".join(failed) if failed else "SURVIVES"))
+    print(f"READING: {len(set.intersection(*map(passes, steps.values())))} of 6 survive")
     for rate in RATES:
         w = worst(table[rate])
         print(f"errors in {rate:.0%}: pass with the slope taken off", sorted(passes(tested({k: v - w[k] for k, v in b.items()}, rng))), " taken off", line(w))
@@ -322,9 +338,10 @@ def main():
     rng = np.random.default_rng(lf.SEED)
     if "--count" in sys.argv:
         count(rows)
-    for name, step in (("--errors", errors), ("--screen", screen_check), ("--power", power), ("--score", score)):
-        if name in sys.argv:
-            step(rows, rng)
+    if "--control" in sys.argv:
+        control(rows, int(sys.argv[-1]) if sys.argv[-1].isdigit() else 1)
+    if "--score" in sys.argv:
+        score(rows, rng)
 
 
 if __name__ == "__main__":
