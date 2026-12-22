@@ -9,8 +9,8 @@ development dates the fitted cue pointed the **opposite way** to the prediction 
 Turning it the predicted way afterwards added nothing either (−0.0002 nats versus ignoring the cue).
 
 @prokopchukalexan · PR `NEW` (number not yet assigned) · 2026-12-22 ·
-[frozen plan](../../experiments/unit-arrival-plan.md) at commit `d3384b0d`, scorer frozen at
-`43324c5d` before the reserved score · [replay](../../experiments/README.md#unit-presence-and-identity-codas).
+[frozen plan](../../experiments/unit-arrival-plan.md) at commit `44f78c93`, scorer frozen at
+`1737eb78` before the reserved score · [replay](../../experiments/README.md#unit-presence-and-identity-codas).
 Analysis by Claude Opus 5.5 for the owner.
 
 ## The idea and its rival

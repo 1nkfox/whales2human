@@ -1,6 +1,6 @@
 """T-NEW: do a unit's identity codas forecast another unit on the next field day?
 
-Implements the frozen plan in experiments/unit-arrival-plan.md (plan commit d3384b0d).
+Implements the frozen plan in experiments/unit-arrival-plan.md (plan commit 44f78c93).
 Standard library only. Inputs are passed as paths and checked against pinned SHA-256:
 
   S120 Unit_presence_absence.csv  e51b2361abfebf0857cee7e579634df2d68068fe67d6e52c778bc6ec3283a664
@@ -330,7 +330,7 @@ def main():
     def spent(d, kind):
         return d >= SPENT_FROM
 
-    print(f"\n== Frozen rule (plan d3384b0d). N={N_DAYS} days, min {MIN_CODAS} classified codas ==")
+    print(f"\n== Frozen rule (plan 44f78c93). N={N_DAYS} days, min {MIN_CODAS} classified codas ==")
     print(f"coda dates {len(codas)}; EC1-only dates "
           f"{sum(all(clan[u] in IDENTITY for u in codas[d]) for d in codas)}")
     print("exclusions by split: dates / EC2 unit / no EC1 unit qualifies / no presence row / "
