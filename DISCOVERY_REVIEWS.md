@@ -8,6 +8,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1685](https://github.com/DenisSergeevitch/whales2human/pull/1685), revised after a review by @RenatBogdanov: shuffle bands are no longer called intervals, the mixing of the shuffle is checked, and the claim is limited to these seven clans. No discovery changed and the progress bar is unchanged. [Calls of one clan](theories/current/contrast.md) resemble each other more than chance in the Pacific. Exploratory, one ocean.*
 
+*Reviewed 2026-12-22 in [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699). No discovery changed and the progress bar is unchanged. [A map of dialects inside clans](theories/failed/dialect-map.md) shows no clear change with distance.*
+
 *Reviewed 2026-12-22 in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487). No discovery changed and the progress bar is unchanged. [At the surface, whole exchanges are missing from the tag tables](theories/current/deaf-surface.md), most likely because they were not annotated. A silence there is not evidence of silence, and comparisons of calls with random moments need to leave the surface out.*
 
 *Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 34 starts.*
@@ -2335,6 +2337,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1344](https://github.com/DenisSergeevitch/whales2human/pull/1344). No discovery changed. [T02 · Entrance timing](theories/failed/entry-half.md) lost to rotation on reused dates and does not identify a listener. Progress unchanged.*
 
 *Reviewed 2026-12-22 in [#1532](https://github.com/DenisSergeevitch/whales2human/pull/1532). No discovery changed. [T02 · Recovery by click four](theories/failed/gap-payback.md) lost to resuming on every date. The matched forecast does not test W03 arrival order or identify a listener.*
+
+*Reviewed 2026-12-22 in [#1703](https://github.com/DenisSergeevitch/whales2human/pull/1703) (@Dmitlaw). No discovery changed. The [T02 second-click adjustment](theories/failed/second-click-delay.md) raised timing error in all three samples. It tests a click after both starts and leaves the W03 start order and progress bar unchanged.*
 
 *Reviewed 2026-12-22 in [#491](https://github.com/DenisSergeevitch/whales2human/pull/491). No discovery changed. [Deadline test](theories/failed/regular-deadline.md) · The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. The only voice-separated pair fits.*
 

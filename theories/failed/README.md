@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1699 · Inside a clan calls differ more the farther apart the whales are](dialect-map.md) | Choice of types +10% from 500 to 10,000 km (p .032, limit .025, a second program misses it but would find it in only 34% of tries), form +29% (p .16). | Deal out the positions of sites and not of pairs. Two sites of one clan share only 28% of their mix of types. |
 | [T-1605 · Common calls wear down like common words](worn-words.md) | One type is not shorter in the clan that uses it more: +6.1% in the Pacific (p .90), −4.3% off Dominica (p .16). | Compare one type with itself between groups, with the group as the unit. |
 | [T-1607 · The last call of an exchange announces the end](last-word.md) | The last call is as long as other late calls of the same whale and type (+0.1%, −3.1 to +3.4). No switch of type (p .97) and no last word for the opener (p .24). | Ask for a listed call after the end, or the end may belong to the annotator. |
 | [T-1609 · Calls change when wind makes the sea loud](wind.md) | From 3 to 10 m/s Pacific calls had +2.2% clicks (p .67), +3.1% length (p .49) and −2.1 points of repeats (p .41). | Take the wind at the place of each day. A small influence stays open. |
@@ -77,6 +78,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Entrance timing](entry-half.md) | 0.077 ms gain missed 1 ms and lost to rotation. | Check arrival order on new tags. |
 | [T02 · First or continuing click](entry-context.md) | Absolute change averaged 21.97 vs 24.72 ms. | Measure pace before localized arrivals. |
 | [T02 · Recovery by click four](gap-payback.md) | Full correction raised error by 24.39 ms after entry. | Match prior beat and delay on new localized pairs. |
+| [T02 · Second click after an entrance](second-click-delay.md) | Adding 10 ms hurt 61 of 100 forecasts. It lost 0.44 ms against a 0.34 ms gain in matched controls. | Match elapsed time and check whether the beat was already due. |
 | [T02 · Start order at click four](onset-order.md) | Shortening the later starter's gap and lengthening the earlier one's raised error from 37.21 to 39.01 ms in 137 forecasts. | [Opening classes](../../experiments/onset-order/shape.md) helped for ≥20% drops on S01 only. Test new localized pairs. |
 | [T02 · Timing gain across uncertain starts](remote-reply-gap.md) | Among 8,192 joint subsets, 578 lose gain on conservative blocks and none on T-1056’s split. | The stress test adds weaker candidates. Of 4,096 choices, 695 lose on both splits. Check disputed starts independently. [Omitting one joint group](../../experiments/remote-reply-gap/priority.md) gives 17 shared losses without ID 19, all involving 21. |
 | [T02 · Older rhythm](older-rhythm.md) | At B onset, adding an older A at B’s pace raised error from 25.58 to 26.17 ms. Reversing it gave 31.10. | Seek localized detours with multiple controls per pair. |
