@@ -31,6 +31,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
 | [T-297 · Pair distance](pair-range.md) | Credits verified independently of timing on two-tag codas, or three synchronized tags. No bout was scored closing during calling (0 of 12), but opposite credits gave nearly equal delays. If one whale made those codas, real closing would be fitted as clock drift. |
 | [T-338 · Within a Caribbean rhythm](within-rhythm.md) | Compare the latest caller with the recipient’s own pace on new paired tags in two dialects. |
+| [T-355 · Returning to an earlier opening](dialogue-return.md) | On ten development disagreements, relative spacing got 3 right, tempo 7 and repeating the latest opening 8. Inconclusive. Seek consecutive exchanges with independently located callers and opposing cues on new dates. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
@@ -48,6 +49,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-105 · Entries between clicks](entry-phase.md) | Inconclusive. Test whether missed overlaps affect the timing with independently tracked voices. |
 | [T-150 · When click rate peaks](peak-position.md) | Distinguish an effect of the latest buzz from ordinary peak timing with new pairs, known range and a fixed rule for ties. |
 | [T-190 Early renewal](renew.md) | Does a within-buzz return to rapid clicks predict one on another tag? The paired sample lost all 33 positives. |
+| [T-345 - S58B vowel depth and S82R URN audit](ship-noise-vowel-audit.md) | Control for continuous depth (`log(1 + depth/10)`) and exclude `BOTH_1` duplicates on spectral vowel tracks; test ship noise on depth/speed-matched multi-tag or stationary sensors after fixing 1-hour `TagOnTime` offsets. |
 | [T-597 - Adjacent-coda vowel coarticulation in S58B](coarticulation-depth-audit.md) | New multi-whale deployments with balanced depth-matched switches and full click-by-click spectra (`clicks 1..k`). Leaving out `PINCHY` alone (`n = 644`, all flags kept) drops pooled `beta` to `+0.317` (`p = 0.545`, `+Depth -0.068`), depth (`P < 20 m` / `+Depth`) halves the pooled effect (`+0.763` / `+0.729`), and clean-subset power is low (`95%` CIs still contain the published size), leaving coarticulation and switch-concentrated `handvsubtype` flags (`9/44` vs `5/716`, `p = 5.15e-9`) unresolved. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
