@@ -1,11 +1,11 @@
-# T-NEW · Listed codas are not shown to belong to leaving the surface
+# T-1502 · Listed codas are not shown to belong to leaving the surface
 
 **No difference shown.** A coda is listed in the first two minutes under water in 15 of 38 dives, and in the last two minutes before coming up in 11 of 38. Only on the way down 9, only on the way up 5 (two-sided p = .42).
 So "whales call just after leaving" may be no more than "the tag lists calls once it is under water and shallow". Codas come at both ends of a dive.
 
 This limits our own [T-1405](https://github.com/DenisSergeevitch/whales2human/pull/1405) and [T-1442](https://github.com/DenisSergeevitch/whales2human/pull/1442), which compared the minutes after leaving with the minutes at the surface before it.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/leaving-or-hearing/plan.md)
+@Danikanik · [#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/leaving-or-hearing/plan.md)
 · [output](../../experiments/leaving-or-hearing/output.txt) · [replay](../../experiments/README.md#leaving-or-hearing)
 
 ## Why we asked
