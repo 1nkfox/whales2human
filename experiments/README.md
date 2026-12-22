@@ -32794,4 +32794,4 @@ python3 -I experiments/final-gap-latency/score.py "$D/S19A/dswp-2014-2016-retagg
 python3 -I experiments/final-gap-latency/check.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 ```
 
-Expect 268 DEV, 112 LATER and 11 sw103a retained non-overlapping B returns, DEV slope −0.044842, LATER equal-date MAE 0.952551 → 0.948961 (gain +0.003590; 999 circular shifts upper tail 0.3270), and sw103a gain −0.017055. `check.py` must print `Independent check passed`.
+Expect 109 disputed role-1 rows (day-number screen), 266 DEV, 112 LATER and 11 sw103a retained non-overlapping B returns, DEV slope −0.058447, LATER equal-date MAE 0.960756 → 0.956290 (gain +0.004466; 999 circular shifts p95 +0.005750, upper tail 0.3270), and sw103a gain −0.024398. `check.py` must print `Independent check passed`.

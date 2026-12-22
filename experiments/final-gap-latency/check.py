@@ -25,28 +25,28 @@ DEV = ("sw106a", "sw114b", "sw119b", "sw061b", "sw078a", "sw085a", "sw090b")
 LATER = ("sw091b", "sw097a", "sw100b", "sw115b", "sw133b", "sw134a")
 SEP = ("sw103a",)
 
-EXPECTED_COUNTS = {"dev": 268, "later": 112, "sep": 11, "disputed": 93}
+EXPECTED_COUNTS = {"dev": 266, "later": 112, "sep": 11, "disputed": 109}
 EXPECTED_PER_TAG = {
-    "sw091b": (29, -0.003113),
-    "sw097a": (10, +0.001755),
-    "sw100b": (28, +0.000670),
-    "sw115b": (13, +0.012530),
-    "sw133b": (21, +0.000248),
-    "sw134a": (11, +0.009448),
+    "sw091b": (29, -0.004333),
+    "sw097a": (10, +0.001714),
+    "sw100b": (28, +0.000778),
+    "sw115b": (13, +0.016286),
+    "sw133b": (21, +0.000356),
+    "sw134a": (11, +0.011997),
 }
-EXPECTED_SLOPE = -0.044842
-EXPECTED_BIN_SLOPE = -0.091169
-EXPECTED_EQ_H = 0.952551
-EXPECTED_EQ_A = 0.948961
-EXPECTED_EQ_GAIN = 0.003590
-EXPECTED_BIN_GAIN = 0.002779
-EXPECTED_LODO_MIN = 0.001802
-EXPECTED_LODO_MAX = 0.004930
+EXPECTED_SLOPE = -0.058447
+EXPECTED_BIN_SLOPE = -0.093775
+EXPECTED_EQ_H = 0.960756
+EXPECTED_EQ_A = 0.956290
+EXPECTED_EQ_GAIN = 0.004466
+EXPECTED_BIN_GAIN = 0.002938
+EXPECTED_LODO_MIN = 0.002102
+EXPECTED_LODO_MAX = 0.006226
 EXPECTED_FOCAL_N = 32
-EXPECTED_FOCAL_GAIN = 0.003837
-EXPECTED_SEP_GAIN = -0.017055
-EXPECTED_SEP_BIN_GAIN = -0.008253
-EXPECTED_SHIFT_P95 = 0.004577
+EXPECTED_FOCAL_GAIN = 0.004687
+EXPECTED_SEP_GAIN = -0.024398
+EXPECTED_SEP_BIN_GAIN = -0.008342
+EXPECTED_SHIFT_P95 = 0.005750
 EXPECTED_SHIFT_TAIL = 0.3270
 
 
@@ -182,8 +182,8 @@ def main() -> None:
 
     buckets = defaultdict(list)
     for rec in records:
-        if rec["ok"] and rec["role"] == 1 and rec["date"]:
-            buckets[(rec["date"], rec["k"])].append(rec)
+        if rec["ok"] and rec["role"] == 1 and len(rec["tag"]) >= 2:
+            buckets[(rec["tag"][:-1], rec["k"])].append(rec)
     for grp in buckets.values():
         for i in range(len(grp)):
             for j in range(i + 1, len(grp)):

@@ -116,12 +116,12 @@ def load_s19a(path: Path) -> list[Row]:
 
 
 def flag_cross_tag_duplicates(rows: list[Row]) -> int:
-    """Flag role-1 marks that match another tag on the same date within 2 ms on every ICI."""
-    by_date_k: dict[tuple[str, int], list[Row]] = defaultdict(list)
+    """Flag role-1 marks that match another tag on the same tag day number (tag[:-1]) within 2 ms on every ICI."""
+    by_day_k: dict[tuple[str, int], list[Row]] = defaultdict(list)
     for r in rows:
-        if r.valid and r.role == 1 and r.date:
-            by_date_k[(r.date, r.nclicks)].append(r)
-    for group in by_date_k.values():
+        if r.valid and r.role == 1 and len(r.tag) >= 2:
+            by_day_k[(r.tag[:-1], r.nclicks)].append(r)
+    for group in by_day_k.values():
         n = len(group)
         for i in range(n):
             ri = group[i]
