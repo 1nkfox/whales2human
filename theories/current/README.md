@@ -17,6 +17,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-27 · Life stage from a whale's own codas](role-from-voice.md) | Young whales from units other than F, J and U, or later years, each compared with adults of its own unit and year. The pooled test on 14 whales was inconclusive. |
 | [T-37 · Entry and movement](entry-motion.md) | Independent clocks, movement and background noise at the start of a wearer series. |
 | [T-39 · Fourth click and turns](fourth-turn.md) | New paired tags with strong and weak accelerations at similar opening durations. |
+| [T-225 · Count repetition after overlap](overlap-repeat.md) | The [matching audit](repeat-bounds.md) shows why new dates are needed. Test disjoint windows with validated caller labels on independent encounters. |
 | [T-58 · Spectrum and the next voice](spectral-entry.md) | A new pair with both roles measured and independently assigned spectral categories. |
 | [T-126 · Codas and first clicks](coda-sonar.md) | Uncut audio with time origins and separately identified whales. |
 | [T-129 · Overlap without roles](role-free.md) | Independent assignment before comparing observed and rotated starts. |
