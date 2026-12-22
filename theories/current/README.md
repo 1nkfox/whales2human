@@ -205,5 +205,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1083 · Other whales after the wearer's coda](other-shortage.md) | Inconclusive, narrowly (HR 0.63, 0.39–1.02). Recordings with labelled voices on dates that nobody has scored. |
 | [T-324 · Age and rhythm](age-direction.md) | Follow age-known pairs across dates, separating a pace change from a change of rhythm. |
 | [T-350 Search endings](search-stop.md) | Compare buzz and regular starts after the same previous activity on A with verified arrival times on B. |
+| [T-396 Sustained buzzing](buzz-five.md) | Test five seconds of buzzing against shorter buzzes on pairs with measured arrivals and enough matched short cases. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

@@ -728,6 +728,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Waland2 · [#324](https://github.com/DenisSergeevitch/whales2human/pull/324) | [T-324](theories/current/age-direction.md) | Reuse [T-82](theories/failed/later-repertoire.md) keys 1–4930 in [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers). Match recording names, dates, units and IDs, derive split fives from both sets of gaps and check S01 CodaType separately. [S27G](#s27g-gero-thesis) and [S27K](#s27k-konrad-thesis) for field age groups. [S19A](#s19a-retagged-deployment) tag overlap and [S-T18](#s-t18-tag-wearers) calf coverage screened only. No added encounters. |
 | 2026-12-21 | @TeaOwl [#350](https://github.com/DenisSergeevitch/whales2human/pull/350) | [T-350 Search endings](theories/current/search-stop.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison). Reuse [#299](https://github.com/DenisSergeevitch/whales2human/pull/299) clocks and train boundaries on the two July 2017 pairs. Check previous activity and onset labels on eleven other tags. |
 | 2026-12-21 | @9yocat-rgb · [#385](https://github.com/DenisSergeevitch/whales2human/pull/385) | [T-385](theories/failed/buzz-arrival.md) | [S299R](#s299r-regular-search-trains) for search histories, endings and path estimates. Reuse [S101T](#s101t-paired-tag-times) for field checks and [T-119](theories/failed/buzz-peaks.md) offsets from [S148M](#s148m-norwegian-minute-records) and [S101C](#s101c-clock-comparison). [S-LR](#s-lr-coverage-search) for nominal travel. [S101B](#s101b-buzz-tables) and [S243C](#s243c-individual-buzz-clicks) for opening rates. [S385P](#s385p-paired-search-comparisons) for earlier comparisons and fixed lags. |
+| 2026-12-21 | @TeaOwl [#396](https://github.com/DenisSergeevitch/whales2human/pull/396) | [T-396 Sustained buzzing](theories/current/buzz-five.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison). Reuse [#350](https://github.com/DenisSergeevitch/whales2human/pull/350) train reader and clocks for two July 2017 pairs. Compare durations after regular search and bound matched counts. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2894,6 +2895,19 @@ Use estimated horizontal positions only for retrospective checks.
 For a detection check use the release's [visualization filter](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/1_visualization.R)
 of more than five regular detections at ≤5 per second. The paper
 allows five. No source rows, positions or third-party code included.
+
+- [Methods](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1),
+  lines 140-175 and 223-228, Table 2. Society for Marine Mammalogy
+  copyright. SHA-256
+  `24bd2ac99250df46ee44fd18dab0e268e7facf01eed902b00e1148b1f25c269f`.
+- [Isojunno, MaskingIndicators, Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+  SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+  Located via [#292](https://github.com/DenisSergeevitch/whales2human/pull/292).
+  Same release as [#299](https://github.com/DenisSergeevitch/whales2human/pull/299).
+  [T-396](theories/current/buzz-five.md) reuses elapsed starts, durations,
+  labels, initial depths and detection counts on sw17_182a/b and
+  sw17_186a/b. No separate data license identified. No tables,
+  locations, upstream code or PDF redistributed.
 
 ## S441A ADRIFT encounters
 

@@ -1278,3 +1278,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#385](https://github.com/DenisSergeevitch/whales2human/pull/385). No discovery changed. [T-385](theories/failed/buzz-arrival.md) found short leads incompatible with estimated travel on two reused pairs. The delayed warning lost on both.*
 
+*Reviewed 2026-12-21 in [#396](https://github.com/DenisSergeevitch/whales2human/pull/396). No discovery changed. [T-396](theories/current/buzz-five.md) lacked enough short buzzes on both dates.*
+
