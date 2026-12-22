@@ -61,6 +61,26 @@ def double_credit(a, b):
         all(abs(x - y) <= 0.010 for x, y in zip(a["ici"], b["ici"]))
 
 
+def mark_disputed(recs):
+    """Post hoc (after review): flag wearer codas also credited Focal = 1 on another tag of
+    the same date, with equal length and every gap within 2 ms (the W01 matching rule)."""
+    wear = {}
+    for (tag, _), cs in recs.items():
+        for c in cs:
+            c["disputed"] = False
+            if c["focal"]:
+                wear.setdefault(c["date"], []).append((tag, c))
+    for d, lst in wear.items():
+        for i, (ta, a) in enumerate(lst):
+            for tb, b in lst[i + 1:]:
+                if ta != tb and a["n"] == b["n"] and len(a["ici"]) == len(b["ici"]) and \
+                        all(abs(x - y) < 0.002 for x, y in zip(a["ici"], b["ici"])):
+                    a["disputed"] = b["disputed"] = True
+
+
+DROP_DISPUTED = False
+
+
 def opportunities(recs, tags, sensitive=False):
     """Static wearer history for each eligible opportunity (no other-voice info)."""
     opps, excl = [], dict(nonpos=0, toolong=0)
@@ -76,6 +96,9 @@ def opportunities(recs, tags, sensitive=False):
                 continue
             if g > MAXGAP:
                 excl["toolong"] += 1
+                continue
+            if DROP_DISPUTED and q["disputed"]:
+                excl["disputed"] = excl.get("disputed", 0) + 1
                 continue
             p2 = b[k - 2] if k >= 2 else None
             opps.append(dict(key=key, date=p["date"], prev=p, cur=q, prev2=p2, gap=g, y=cls(q["n"]),
@@ -214,7 +237,8 @@ def run(recs, nulls, seed, details, sensitive=False):
     print(f"\n== {label}: development dates ==")
     ncue = sum(c is not None for c in cues)
     print(f"opportunities {len(opps)} (with heard cue {ncue}, without {len(opps) - ncue}); "
-          f"excluded overlapping/zero {excl['nonpos']}, > {MAXGAP:.0f} s {excl['toolong']}")
+          f"excluded overlapping/zero {excl['nonpos']}, > {MAXGAP:.0f} s {excl['toolong']}"
+          + (f", disputed credit {excl['disputed']}" if "disputed" in excl else ""))
     print("target classes " + ", ".join(f"{LABELS[i]} {int((y == i).sum())}" for i in range(K)))
     g = {"primary M2-M1": ll["M2"] - ll["M1"], "omnibus M2-M0": ll["M2"] - ll["M0"],
          "placebo P-M1": ll["P"] - ll["M1"], "slow M1-M0": ll["M1"] - ll["M0"]}
@@ -289,7 +313,8 @@ def reused(recs):
     dr = np.array([o["date"] for o in orr])
     ll = {m: ll_bits(fit(Xd[m], yd), Xr[m], yr) for m in ("M0", "M1", "M2", "P")}
     print("\n== secondary: fitted on all development dates, scored once on reused dates (not confirmation) ==")
-    print(f"opportunities {len(orr)}; excluded overlapping/zero {excl['nonpos']}, > {MAXGAP:.0f} s {excl['toolong']}")
+    print(f"opportunities {len(orr)}; excluded overlapping/zero {excl['nonpos']}, > {MAXGAP:.0f} s {excl['toolong']}"
+          + (f", disputed credit {excl['disputed']}" if "disputed" in excl else ""))
     for k, a, b in (("primary M2-M1", "M2", "M1"), ("omnibus M2-M0", "M2", "M0"), ("placebo P-M1", "P", "M1")):
         dg = per_date(ll[a] - ll[b], dr)
         v = np.array(list(dg.values()))
@@ -306,11 +331,17 @@ def main():
     ap.add_argument("--sensitivity", action="store_true")
     ap.add_argument("--reused", action="store_true")
     ap.add_argument("--lam", type=float, default=LAM, help="post hoc only; the frozen plan fixes 1")
+    ap.add_argument("--drop-disputed", action="store_true",
+                    help="post hoc only: drop targets credited Focal = 1 on two tags of one date")
     a = ap.parse_args()
     globals()["LAM"] = a.lam
+    globals()["DROP_DISPUTED"] = a.drop_disputed
     if a.lam != 1.0:
         print(f"POST HOC: L2 penalty {a.lam} (frozen value 1)")
     recs = read(a.retag)
+    mark_disputed(recs)
+    if a.drop_disputed:
+        print("POST HOC: targets with a disputed wearer credit removed")
     run(recs, a.nulls, a.seed, a.details)
     if a.sensitivity:
         run(recs, 0, a.seed, False, sensitive=True)

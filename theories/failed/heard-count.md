@@ -5,12 +5,12 @@
 **No. The heard coda made the forecast of the wearer's next click count worse. Once the overfitting was reduced, a coda the wearer had not yet heard did better.**
 
 - Adding the latest complete coda from another voice to the wearer's own history changed the held-out score by **−0.140 bits per wearer coda**. It was positive on 2 of 7 dates, and the planned minimum was +0.02. 188 of 200 within-recording circular shifts of the other voices did at least as well (share 0.940). The frozen verdict is **fails**.
-- The **placebo**, the next other-voice coda that starts *after* the wearer's coda and so cannot have been heard, scored −0.167. At the frozen penalty it scored slightly worse than the heard coda. At every stronger penalty in the post hoc check below, it scored better. What little the other voices share with the wearer's choice comes from shared repertoire or bout state, not from something just heard.
+- The **placebo**, the next other-voice coda that starts *after* the wearer's coda and so cannot have been heard, scored −0.167. At the frozen penalty it scored slightly worse than the heard coda. At every stronger penalty in the post hoc check below, it scored better. So what little the other voices share with the wearer's choice is not specific to something just heard. It may come from shared repertoire or bout state, or from the other whale responding to the wearer's coda, since the placebo coda starts after it (wording corrected 2026-12-22 after review; it first named only shared repertoire or bout state).
 - The reused later dates agree: −0.031, positive on 2 of 7.
 
 ## For someone new to whales
 
-Sperm whale codas come in types, and the simplest label is the number of clicks. Here 807 of the 991 wearer codas had five clicks. A tag on one whale (the "wearer") records its own codas and those of nearby whales. If whales answer or echo each other, the coda the wearer just heard should help predict which type it makes next. Earlier tests checked fixed rules such as "copy the count" ([T-15](count-copy.md)) or "switch when the other switched" ([T-135](type-switch.md)). This test let a model learn **any** relationship between the heard coda and the wearer's next coda, including copying, avoiding or a regular transition. The question was whether that adds anything to the wearer's own history.
+Sperm whale codas come in types, and the simplest label is the number of clicks. Here 807 of the 991 wearer codas had five clicks. A tag on one whale (the "wearer") records its own codas and those of nearby whales. If whales answer or echo each other, the coda the wearer just heard should help predict which type it makes next. Earlier tests checked fixed rules such as "copy the count" ([T-15](count-copy.md)) or "switch when the other switched" ([T-135](type-switch.md)). This test let one model family learn a broad relationship between the heard coda and the wearer's next coda, including copying, avoiding or a regular transition. The question was whether that adds anything to the wearer's own history.
 
 ## Design (frozen before scoring)
 
@@ -36,6 +36,8 @@ Sperm whale codas come in types, and the simplest label is the number of clicks.
 
 Without 2015-03-02 the heard-coda gain is −0.121. The wearer-only forecast M0 scores between −0.33 and −2.68 bits per coda by date.
 
+**Post hoc, after review (2026-12-22): disputed wearer credits.** On 2014-04-29 and 2015-03-31 some codas are marked `Focal = 1` on both tags of the day with matching intervals (for example S19A rows 3495 on sw119a and 3590 on sw119b), so at least one credit is wrong. The rules in [Which recordings count](../../experiments/README.md#which-recordings-count) say wearer studies must exclude them; the frozen plan did not. They supplied **76 of the 991 targets** (64 of 98 on 2014-04-29, 12 of 157 on 2015-03-31). Matching rule: equal click count and every gap within 2 ms on another tag of the same date. Dropping those targets (`--drop-disputed`) leaves 915 opportunities (398 with a heard cue). Heard coda M2−M1 **−0.135** (2/7 dates; 200 shifts, 95th percentile −0.020, share 0.945), placebo −0.152, sensitivity −0.081. On the reused dates 16 targets were dropped (240 left) and the heard-coda gain is −0.010 (2/7). The verdict still **fails**. The table above keeps the original 991-target scores.
+
 **Planned sensitivity.** Possible double credits and cues that started within 0.5 s of the wearer's previous start were removed, leaving 260 cues. The gain was −0.073, positive on 3 of 7 dates. It still fails.
 
 **Post hoc: is the loss just overfitting?** Rare classes make the one-hot features easy to overfit, so we reran with stronger penalties. These runs are not part of the frozen rule.
@@ -60,7 +62,7 @@ The wearer repeated itself far more often than it copied. Persistence explains m
 
 ## What this rules out, and what it does not
 
-- **Ruled out on these annotations:** any learnable relationship between the last coda a wearer could have heard and the click count of its next coda, beyond its own history. Together with T-15, T-135 and T-317, this closes click-count copying as a forecast on the Dominica development dates.
+- **Found on these annotations:** this model family found no gain of 0.02 bits per coda from the last coda a wearer could have heard, beyond its own history, for the click count of its next coda. That is a failed threshold, not evidence that no relationship exists: one overfitted model family with 406 cues and no detectable-effect estimate cannot exclude smaller or differently shaped effects. (Corrected 2026-12-22 after review. This bullet first said "ruled out: any learnable relationship" and that, with T-15, T-135 and T-317, it "closes" click-count copying.)
 - **Not tested:** rhythm or tempo within a click count, later codas in a bout, identified callers, or movement.
 
 ## Limits
