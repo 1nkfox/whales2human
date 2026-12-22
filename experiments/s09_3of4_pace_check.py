@@ -1,14 +1,20 @@
 """Independent zero-shared-code verifier for S09 multi-hour 3-of-4 continuation pace coupling.
 
 Re-implements every stage independently of experiments/s09_3of4_pace.py:
-  - 5-second block float64 Butterworth envelope extraction
+  - keep-alive HTTPS byte-range HDF5 reader (or --local-dir) + 5-second block float64
+    Butterworth envelope extraction (extract_env_indep, writing *_c.npz)
   - custom greedy local-peak detection (no scipy.signal.find_peaks)
   - FFT-based Pearson cross-correlation (no np.correlate)
   - pure-NumPy analytical damped Gauss-Newton + scipy L-BFGS-B 3D TDOA solver (no least_squares)
   - augmented SVD capped-date-weighted ridge regression (no normal equations)
-  - independent dual-decoy controls (C+3/D+7 and B+5), circular shifts, and future-A placebo
+  - independent decoy controls (C+3/D+7, B+5, and alternate non-ref A+5 when ref == B),
+    within-date circular-shift permutation (999 draws), and reverse-time future-A placebo
+  - fast offline --replay-tsv mode verifying experiments/s09-3of4-pace-check-rows.tsv (212 rows)
+    and experiments/s09-3of4-pace-rows.tsv (202 primary rows) without downloading audio
 """
 import argparse
+import csv
+import hashlib
 import http.client
 import io
 import json
@@ -62,6 +68,111 @@ WAVE2_LIST = [
 ]
 
 
+class IndepHTTPSConn:
+    """Single keep-alive HTTPS byte-range transport for independent envelope extraction."""
+
+    def __init__(self, host=HOST):
+        self.host = host
+        self._conn = None
+        self.bytes_rx = 0
+
+    def close(self):
+        if self._conn is not None:
+            try:
+                self._conn.close()
+            except Exception:
+                pass
+            self._conn = None
+
+    def get_range(self, url_path, start, length):
+        stop = start + length - 1
+        err = None
+        for attempt in range(8):
+            try:
+                if self._conn is None:
+                    self._conn = http.client.HTTPSConnection(self.host, timeout=120)
+                self._conn.request(
+                    "GET", url_path,
+                    headers={"Range": f"bytes={start}-{stop}", "Connection": "keep-alive"},
+                )
+                resp = self._conn.getresponse()
+                blob = resp.read()
+                if resp.status != 206 or len(blob) != length:
+                    raise OSError(f"HTTP {resp.status}, got {len(blob)} bytes (want {length})")
+                cr = resp.getheader("Content-Range") or ""
+                pfx = f"bytes {start}-{stop}/"
+                if not cr.startswith(pfx):
+                    raise OSError(f"Unexpected Content-Range: {cr}")
+                total = int(cr[len(pfx):])
+                self.bytes_rx += len(blob)
+                if (resp.getheader("Connection") or "").lower() == "close":
+                    self.close()
+                return blob, total
+            except Exception as exc:
+                err = exc
+                self.close()
+                time.sleep(min(30.0, 2.0 * (attempt + 1)))
+        raise OSError(f"Range read {start}-{stop} failed: {err}")
+
+
+class IndepRangeHDF5(io.RawIOBase):
+    """Minimal seekable file-like adapter over IndepHTTPSConn for h5py."""
+
+    def __init__(self, transport, filename):
+        self.tr = transport
+        self.url = BASE + filename
+        self.cursor = 0
+        self.pages = {}
+        self.spans = []
+        first, total = self.tr.get_range(self.url, 0, BLK_BYTES)
+        self.size = total
+        self.pages[0] = first
+
+    def tell(self):
+        return self.cursor
+
+    def seek(self, offset, whence=0):
+        self.cursor = (0, self.cursor, self.size)[whence] + offset
+        return self.cursor
+
+    def readinto(self, buf):
+        lo = self.cursor
+        hi = min(lo + len(buf), self.size)
+        if lo >= hi:
+            return 0
+        for off, data in self.spans:
+            if off <= lo and hi <= off + len(data):
+                buf[:hi - lo] = data[lo - off:hi - off]
+                self.cursor = hi
+                return hi - lo
+        while self.cursor < hi:
+            page = (self.cursor // BLK_BYTES) * BLK_BYTES
+            if page not in self.pages:
+                blob, _ = self.tr.get_range(self.url, page, min(BLK_BYTES, self.size - page))
+                self.pages[page] = blob
+            chunk = self.pages[page][self.cursor - page:hi - page]
+            k = self.cursor - lo
+            buf[k:k + len(chunk)] = chunk
+            self.cursor += len(chunk)
+        return hi - lo
+
+    def read_window(self, dset, start_s, dur_s):
+        raw_spans = []
+        for sec in range(start_s, start_s + dur_s):
+            ci = dset.id.get_chunk_info_by_coord((sec * FS,))
+            raw_spans.append((ci.byte_offset, ci.byte_offset + ci.size))
+        merged = []
+        for a, b in sorted(raw_spans):
+            if merged and a - merged[-1][1] <= 100000 and b - merged[-1][0] <= 32000000:
+                merged[-1][1] = b
+            else:
+                merged.append([a, b])
+        self.spans = [(a, self.tr.get_range(self.url, a, b - a)[0]) for a, b in merged]
+        arr = dset[start_s * FS:(start_s + dur_s) * FS]
+        self.spans.clear()
+        return arr
+
+
 def bandpass_env_indep(sig, f_lo, f_hi, zi=None):
     sos = signal.butter(4, [f_lo, f_hi], btype="bandpass", fs=FS, output="sos")
     if zi is None:
@@ -73,6 +184,52 @@ def bandpass_env_indep(sig, f_lo, f_hi, zi=None):
         y, zi = signal.sosfilt(sos, seg, zi=zi)
         out[i // HOP:(i + len(y)) // HOP] = np.sqrt(np.mean(y.reshape(-1, HOP) ** 2, axis=1))
     return out, zi
+
+
+def extract_env_indep(transport, spec, out_npz, local_dir=None, chunk_sec=120):
+    """Extract independent 5 s block float64 envelopes and save to *_c.npz."""
+    _, fn, st, du = spec
+    local_h5 = (local_dir / fn) if (local_dir is not None and (local_dir / fn).exists()) else None
+    src = local_h5 if local_h5 is not None else IndepRangeHDF5(transport, fn)
+    save = {}
+    t_beg = time.time()
+    rx0 = transport.bytes_rx if transport is not None else 0
+    with h5py.File(src, "r") as hf:
+        for b in B_NAMES:
+            rk = f"recorders/Rec-{b}"
+            if rk not in hf or "channels/Tetra-Top" not in hf[rk] or "track" not in hf[rk]:
+                return None, f"missing_{b}"
+            grp = hf[rk]
+            ch = grp["channels/Tetra-Top"]
+            if ch.shape[0] < (st + du) * FS:
+                return None, f"too_short_{b}"
+            pos = np.column_stack([grp["track"][ax][st:st + du] for ax in "xyz"]).astype("<f8")
+            if pos.shape != (du, 3) or not np.all(np.isfinite(pos)):
+                return None, f"bad_track_{b}"
+            save[f"pos_{b}"] = pos
+            esw = np.empty(du * FE, dtype="<f4")
+            evh = np.empty(du * FE, dtype="<f4")
+            zi_sw = None
+            zi_vh = None
+            for off in range(0, du, chunk_sec):
+                d = min(chunk_sec, du - off)
+                raw = (ch[(st + off) * FS:(st + off + d) * FS]
+                       if local_h5 is not None else src.read_window(ch, st + off, d))
+                arr = np.asarray(raw, dtype="<f4")
+                if not np.all(np.isfinite(arr)):
+                    return None, f"nonfinite_{b}"
+                sw_c, zi_sw = bandpass_env_indep(arr, 1500, 12000, zi=zi_sw)
+                vh_c, zi_vh = bandpass_env_indep(arr, 15000, 35000, zi=zi_vh)
+                esw[off * FE:(off + d) * FE] = sw_c.astype("<f4")
+                evh[off * FE:(off + d) * FE] = vh_c.astype("<f4")
+            save[f"sw_{b}"] = esw
+            save[f"vh_{b}"] = evh
+    out_npz.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(out_npz, **save)
+    dt = time.time() - t_beg
+    rx_mb = ((transport.bytes_rx - rx0) / 1e6) if transport is not None else 0.0
+    print(f"  extracted {out_npz.name} in {dt:.1f}s ({rx_mb:.1f} MB)", flush=True)
+    return out_npz, "ok"
 
 
 def find_peaks_greedy(arr, height, min_dist):
@@ -188,6 +345,7 @@ def solve_fast_check(taus_ms, pts, pinv, mean_p):
         H = J.T @ J
         g = J.T @ err
         ok = False
+        delta = 0.0
         for _ in range(4):
             try:
                 dx = -np.linalg.solve(H + mu * eye, g)
@@ -473,11 +631,19 @@ def check_env(npz_path, spec, decoy_shifts=None):
             b3 = median_log_gap(rb, t0 + 4, t0 + 14)
             if b3 is None or f4_ratio(rb, t0 + 4, t0 + 14)[0] < MIN_F4:
                 continue
+            da_fut = None
+            af1 = median_log_gap(ra_s, t0 + 14, t0 + 24)
+            af2 = median_log_gap(ra_s, t0 + 24, t0 + 34)
+            if (af1 is not None and af2 is not None
+                    and f4_ratio(ra_s, t0 + 14, t0 + 24)[0] >= MIN_F4
+                    and f4_ratio(ra_s, t0 + 24, t0 + 34)[0] >= MIN_F4):
+                da_fut = float(np.clip(af2[0] - af1[0], -DA_MAX, DA_MAX))
             dc_lb = float((np.linalg.norm(xa - xb) + np.linalg.norm(xb - rr) - np.linalg.norm(xa - rr)) / V_SOUND)
             rows.append({
                 "date": date_s, "file": fn, "t0_abs": int(st + t0), "tid_a": int(tid_a_s), "tid_b": int(tid_b),
                 "b1": b1[0], "b2": b2[0], "b3": b3[0], "db_prev": b2[0] - b1[0],
                 "a1": a1v, "a2": a2v, "da": float(np.clip(a2v - a1v, -DA_MAX, DA_MAX)),
+                "da_fut": da_fut,
                 "y": b3[0] - b2[0], "dc_lbfgs": dc_lb,
             })
     rows.sort(key=lambda r: (r["t0_abs"], r["tid_b"]))
@@ -517,81 +683,288 @@ def lodo_svd(rows, keys):
         te = dates == d
         mu, sd, beta = fit_svd_ridge(x[~te], y[~te], dates[~te])
         pred = beta[0] + ((x[te] - mu) / sd) @ beta[1:]
-        per_d[d] = (int(te.sum()), float(np.mean((y[te] - pred) ** 2)))
+        slope_last = float(beta[-1] / sd[-1])
+        per_d[d] = (int(te.sum()), float(np.mean((y[te] - pred) ** 2)), slope_last)
     ws = np.array([min(per_d[d][0], CAP_W) for d in uniq], dtype=np.float64)
     vs = np.array([per_d[d][1] for d in uniq], dtype=np.float64)
     return float(np.sum(ws * vs) / np.sum(ws)), per_d
 
 
+def persistence_mse(rows):
+    dates = np.array([r["date"] for r in rows])
+    y = np.array([r["y"] for r in rows], dtype=np.float64)
+    uniq = sorted(set(dates))
+    ws = np.array([min(int(np.sum(dates == d)), CAP_W) for d in uniq], dtype=np.float64)
+    vs = np.array([float(np.mean(y[dates == d] ** 2)) for d in uniq], dtype=np.float64)
+    return float(np.sum(ws * vs) / np.sum(ws))
+
+
+def shift_perm_svd(rows, n_perm=999, seed=20261221):
+    """Independent within-date circular-shift permutation test using augmented SVD."""
+    dates = np.array([r["date"] for r in rows])
+    da = np.array([r["da"] for r in rows], dtype=np.float64)
+    uniq = sorted(set(dates))
+    if len(uniq) < 2:
+        return None
+    m0, _ = lodo_svd(rows, ["b2", "db_prev"])
+    m1, _ = lodo_svd(rows, ["b2", "db_prev", "da"])
+    obs = m0 - m1
+    by_d = {d: np.flatnonzero(dates == d) for d in uniq}
+    rng = np.random.default_rng(seed)
+    ge = 0
+    for _ in range(n_perm):
+        perm = [dict(r) for r in rows]
+        for inds in by_d.values():
+            shifted = np.roll(da[inds], int(rng.integers(0, len(inds))))
+            for ii, val in zip(inds, shifted):
+                perm[ii]["da"] = float(val)
+        pm1, _ = lodo_svd(perm, ["b2", "db_prev", "da"])
+        if (m0 - pm1) >= obs:
+            ge += 1
+    return (1 + ge) / (n_perm + 1.0)
+
+
+def placebo_future_svd(rows):
+    """Independent reverse-time future-A placebo using augmented SVD."""
+    fut = [r for r in rows if r.get("da_fut") is not None]
+    ds = sorted({r["date"] for r in fut})
+    if len(ds) < 2:
+        return None
+    f0, _ = lodo_svd(fut, ["b2", "db_prev"])
+    fp, _ = lodo_svd(fut, ["b2", "db_prev", "da"])
+    ff, _ = lodo_svd(fut, ["b2", "db_prev", "da_fut"])
+    return {"n_dates": len(ds), "n_rows": len(fut), "saving_past": f0 - fp, "saving_future": f0 - ff}
+
+
+def load_tsv_rows(tsv_path, is_primary=False):
+    rows = []
+    with tsv_path.open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            row = {
+                "wave": r.get("wave", ""),
+                "date": r["date"],
+                "file": r["file"],
+                "t0_abs": int(r["t0_abs"]),
+                "tid_a": int(r["tid_a"]),
+                "tid_b": int(r["tid_b"]),
+                "b1": float(r["b1"]),
+                "b2": float(r["b2"]),
+                "b3": float(r["b3"]),
+                "db_prev": float(r["db_prev"]),
+                "a1": float(r["a1"]),
+                "a2": float(r["a2"]),
+                "da": float(r["da"]),
+                "y": float(r["y"]),
+            }
+            if is_primary:
+                row["dcausal_lbfgs_s"] = float(r["dcausal_lbfgs_s"])
+                row["causal_verified"] = int(r["causal_verified"])
+                dfut = r.get("da_fut", "").strip()
+                row["da_fut"] = None if not dfut else float(dfut)
+            else:
+                row["dc_lbfgs"] = float(r["dc_lbfgs"])
+                dfut = r.get("da_fut", "").strip()
+                row["da_fut"] = None if not dfut else float(dfut)
+            rows.append(row)
+    return rows
+
+
+def verify_row_arith(rows):
+    seen = set()
+    max_err = 0.0
+    for r in rows:
+        key = (r["date"], r["file"], r["t0_abs"], r["tid_b"])
+        if key in seen:
+            raise ValueError(f"Duplicate row key: {key}")
+        seen.add(key)
+        max_err = max(
+            max_err,
+            abs((r["b2"] - r["b1"]) - r["db_prev"]),
+            abs((r["b3"] - r["b2"]) - r["y"]),
+            abs(max(-DA_MAX, min(DA_MAX, r["a2"] - r["a1"])) - r["da"]),
+        )
+    if max_err > 1e-12:
+        raise ValueError(f"Row arithmetic mismatch: max_err={max_err}")
+    return max_err
+
+
+def match_against_primary(checker_rows, primary_rows):
+    p_by_t = {}
+    for r in primary_rows:
+        p_by_t.setdefault((r["date"], r["file"], r["t0_abs"]), []).append(r)
+    matched = 0
+    max_dy = max_dda = max_ddc = 0.0
+    for r in checker_rows:
+        cands = p_by_t.get((r["date"], r["file"], r["t0_abs"]), [])
+        if cands:
+            best = min(cands, key=lambda q: abs(q["b2"] - r["b2"]) + abs(q["a2"] - r["a2"]))
+            if abs(best["b2"] - r["b2"]) < 1e-3 and abs(best["a2"] - r["a2"]) < 1e-3:
+                matched += 1
+                max_dy = max(max_dy, abs(best["y"] - r["y"]))
+                max_dda = max(max_dda, abs(best["da"] - r["da"]))
+                max_ddc = max(max_ddc, abs(best["dcausal_lbfgs_s"] - r["dc_lbfgs"]))
+    return {"matched": matched, "n_checker": len(checker_rows), "n_primary": len(primary_rows),
+            "max_dy": max_dy, "max_dda": max_dda, "max_ddc_lb": max_ddc}
+
+
+def summarize_svd_subset(rows, label, run_perm=True):
+    ds = sorted({r["date"] for r in rows})
+    if len(ds) < 2:
+        return {"label": label, "n_rows": len(rows), "n_dates": len(ds)}
+    m0, pd0 = lodo_svd(rows, ["b2", "db_prev"])
+    m1, pd1 = lodo_svd(rows, ["b2", "db_prev", "da"])
+    slopes = [pd1[d][2] for d in ds]
+    out = {
+        "label": label,
+        "n_rows": len(rows),
+        "n_dates": len(ds),
+        "mse_pers": persistence_mse(rows),
+        "mse0_svd": m0,
+        "mse1_svd": m1,
+        "saving_svd": m0 - m1,
+        "pos_folds": sum(s > 0 for s in slopes),
+        "median_slope": float(np.median(slopes)),
+        "p_shift_svd": shift_perm_svd(rows) if run_perm else None,
+        "placebo_future_svd": placebo_future_svd(rows),
+        "per_date": {d: {"n": pd0[d][0], "mse0": pd0[d][1], "mse1": pd1[d][1],
+                         "saving": pd0[d][1] - pd1[d][1], "slope": pd1[d][2]} for d in ds},
+    }
+    return out
+
+
+def run_offline_replay(checker_tsv, primary_tsv, json_out=None):
+    c_sha = hashlib.sha256(checker_tsv.read_bytes()).hexdigest()
+    crows = load_tsv_rows(checker_tsv, is_primary=False)
+    c_err = verify_row_arith(crows)
+    c148 = [r for r in crows if r["dc_lbfgs"] <= DC_LIMIT]
+
+    print(f"Checker table: {checker_tsv.name} | SHA-256: {c_sha}")
+    print(f"Checker rows: {len(crows)} eligible, {len(c148)} with dc_lbfgs <= {DC_LIMIT:.1f} s "
+          f"across {len({r['date'] for r in c148})} dates | max_arith_err={c_err:.2e}")
+
+    res_c148 = summarize_svd_subset(c148, "checker_dc_le4", run_perm=True)
+    res_call = summarize_svd_subset(crows, "checker_all_elig", run_perm=True)
+    print(f"CHECKER SVD (dc<=4, n={res_c148['n_rows']}): M0={res_c148['mse0_svd']:.6f} "
+          f"M1={res_c148['mse1_svd']:.6f} saving={res_c148['saving_svd']:+.6f} "
+          f"pers={res_c148['mse_pers']:.6f} pos_folds={res_c148['pos_folds']}/{res_c148['n_dates']} "
+          f"p_shift={res_c148['p_shift_svd']:.3f}")
+    print(f"CHECKER SVD (all,   n={res_call['n_rows']}): M0={res_call['mse0_svd']:.6f} "
+          f"M1={res_call['mse1_svd']:.6f} saving={res_call['saving_svd']:+.6f} "
+          f"p_shift={res_call['p_shift_svd']:.3f}")
+
+    out = {"checker_tsv_sha256": c_sha, "checker_dc_le4": res_c148, "checker_all_elig": res_call}
+    if primary_tsv is not None and primary_tsv.exists():
+        p_sha = hashlib.sha256(primary_tsv.read_bytes()).hexdigest()
+        prows = load_tsv_rows(primary_tsv, is_primary=True)
+        verify_row_arith(prows)
+        ms = match_against_primary(crows, prows)
+        print(f"MATCH vs primary ({primary_tsv.name}, SHA-256 {p_sha[:12]}...): "
+              f"{ms['matched']}/{ms['n_checker']} checker, {ms['n_primary']} primary, "
+              f"max|dy|={ms['max_dy']:.3f} max|dda|={ms['max_dda']:.3f} max|ddc_lb|={ms['max_ddc_lb']:.3f}")
+        pcausal = [r for r in prows if r["causal_verified"] == 1]
+        res_pc = summarize_svd_subset(pcausal, "primary_causal_svd", run_perm=True)
+        plc = res_pc["placebo_future_svd"]
+        print(f"SVD ON PRIMARY CAUSAL (n={res_pc['n_rows']}): M0={res_pc['mse0_svd']:.9f} "
+              f"M1={res_pc['mse1_svd']:.9f} saving={res_pc['saving_svd']:+.9f} "
+              f"p_shift={res_pc['p_shift_svd']:.3f} "
+              f"placebo_past={plc['saving_past']:+.6f} placebo_fut={plc['saving_future']:+.6f} (n={plc['n_rows']})")
+        out["match_summary"] = ms
+        out["svd_on_primary_causal"] = res_pc
+    if json_out:
+        json_out.write_text(json.dumps(out, indent=2), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("env_dir", type=Path, help="Folder containing *_c.npz independent envelopes")
+    ap.add_argument("env_dir", nargs="?", type=Path, default=None,
+                    help="External folder for temporary *_c.npz independent envelopes (live mode)")
     ap.add_argument("--wave", choices=("calib", "wave1", "wave2", "both"), default="wave1")
-    ap.add_argument("--compare-json", type=Path, default=None, help="Primary JSON to compare against")
+    ap.add_argument("--local-dir", type=Path, default=None,
+                    help="Optional folder with full local HDF5 files (otherwise streams via HTTPS)")
+    ap.add_argument("--keep-env", action="store_true",
+                    help="Keep newly extracted *_c.npz envelope files")
+    ap.add_argument("--no-score", action="store_true",
+                    help="Live mode: print tracking and decoy counts only without coupling scores")
+    ap.add_argument("--replay-tsv", type=Path, nargs="?",
+                    const=Path(__file__).with_name("s09-3of4-pace-check-rows.tsv"), default=None,
+                    help="Offline mode: verify committed checker TSV (default s09-3of4-pace-check-rows.tsv)")
+    ap.add_argument("--primary-tsv", type=Path,
+                    default=Path(__file__).with_name("s09-3of4-pace-rows.tsv"),
+                    help="Primary TSV for row-match and SVD replay in --replay-tsv mode")
+    ap.add_argument("--compare-json", type=Path, default=None, help="Primary JSON to compare against (live mode)")
     ap.add_argument("--json-out", type=Path, default=None)
     opts = ap.parse_args()
+
+    if opts.replay_tsv is not None:
+        run_offline_replay(opts.replay_tsv, opts.primary_tsv, json_out=opts.json_out)
+        return
+
+    if opts.env_dir is None:
+        ap.error("Provide env_dir for live extraction/verification, or --replay-tsv for offline replay.")
 
     specs = (CALIB_LIST if opts.wave == "calib"
              else WAVE1_LIST if opts.wave == "wave1"
              else WAVE2_LIST if opts.wave == "wave2"
              else WAVE1_LIST + WAVE2_LIST)
 
+    transport = None if opts.local_dir is not None else IndepHTTPSConn()
     all_rows = []
     reps = []
-    for spec in specs:
-        tag = f"{spec[0]}_{spec[1][:20]}_{spec[2]}_{spec[3]}"
-        ep = opts.env_dir / f"{tag}_c.npz"
-        if not ep.exists():
-            print(f"MISSING {ep.name}", flush=True)
-            continue
-        r = check_env(ep, spec, decoy_shifts=None)
-        d_cd = check_env(ep, spec, decoy_shifts={"C": 3, "D": 7})
-        d_b1 = check_env(ep, spec, decoy_shifts={"B": 5})
-        print(f"CHECK {spec[0]} ({spec[1][:20]}): pks={r['n_peaks']} qt={r['qual_tracks']} "
-              f"elig={len(r['rows'])} dCD={len(d_cd['rows'])} dB5={len(d_b1['rows'])}", flush=True)
-        reps.append({"date": spec[0], "file": spec[1], "n_peaks": r["n_peaks"], "elig": len(r["rows"]),
-                     "decoy_cd": len(d_cd["rows"]), "decoy_b5": len(d_b1["rows"])})
-        all_rows.extend(r["rows"])
+    try:
+        for spec in specs:
+            tag = f"{spec[0]}_{spec[1][:20]}_{spec[2]}_{spec[3]}"
+            ep = opts.env_dir / f"{tag}_c.npz"
+            created_here = False
+            if not ep.exists():
+                ep_res, status = extract_env_indep(transport, spec, ep, local_dir=opts.local_dir)
+                if ep_res is None:
+                    print(f"SKIP {tag}: {status}", flush=True)
+                    reps.append({"date": spec[0], "file": spec[1], "status": status})
+                    continue
+                created_here = True
+            r = check_env(ep, spec, decoy_shifts=None)
+            d_cd = check_env(ep, spec, decoy_shifts={"C": 3, "D": 7})
+            d_b1 = check_env(ep, spec, decoy_shifts={"B": 5})
+            alt_b = "A" if r["ref"] == "B" else "B"
+            d_alt = check_env(ep, spec, decoy_shifts={alt_b: 5}) if alt_b != "B" else d_b1
+            print(f"CHECK {spec[0]} ({spec[1][:20]}): ref={r['ref']} pks={r['n_peaks']} qt={r['qual_tracks']} "
+                  f"elig={len(r['rows'])} dCD={len(d_cd['rows'])} dB5={len(d_b1['rows'])} "
+                  f"dNonRef({alt_b}+5)={len(d_alt['rows'])}", flush=True)
+            reps.append({
+                "date": spec[0], "file": spec[1], "ref": r["ref"], "status": "ok",
+                "n_peaks": r["n_peaks"], "elig": len(r["rows"]),
+                "decoy_cd": len(d_cd["rows"]), "decoy_b5": len(d_b1["rows"]),
+                "decoy_nonref_buoy": alt_b, "decoy_nonref": len(d_alt["rows"]),
+            })
+            all_rows.extend(r["rows"])
+            if created_here and not opts.keep_env and ep.exists():
+                ep.unlink()
+    finally:
+        if transport is not None:
+            transport.close()
 
     out = {"dates": reps, "rows": all_rows}
+    if not opts.no_score and len({r["date"] for r in all_rows}) >= 2:
+        c148 = [r for r in all_rows if r["dc_lbfgs"] <= DC_LIMIT]
+        out["checker_dc_le4"] = summarize_svd_subset(c148, "checker_dc_le4", run_perm=True)
+        out["checker_all_elig"] = summarize_svd_subset(all_rows, "checker_all_elig", run_perm=True)
+        print("CHECKER SVD (dc<=4):", json.dumps(out["checker_dc_le4"], indent=2))
     if opts.compare_json and opts.compare_json.exists():
         prim = json.loads(opts.compare_json.read_text(encoding="utf-8"))
-        prows = {(r["date"], r["t0_abs"], r["tid_b"]): r for r in prim.get("rows", [])}
-        crows = {(r["date"], r["t0_abs"], r["tid_b"]): r for r in all_rows}
-        # Match by (date, t0_abs, y-close) if track IDs shifted slightly at closure boundary
-        p_by_t = {}
-        for r in prim.get("rows", []):
-            p_by_t.setdefault((r["date"], r["t0_abs"]), []).append(r)
-        matched = 0
-        max_dy = 0.0
-        max_dda = 0.0
-        max_ddc = 0.0
-        for r in all_rows:
-            cands = p_by_t.get((r["date"], r["t0_abs"]), [])
-            if cands:
-                best = min(cands, key=lambda q: abs(q["b2"] - r["b2"]) + abs(q["a2"] - r["a2"]))
-                if abs(best["b2"] - r["b2"]) < 1e-3 and abs(best["a2"] - r["a2"]) < 1e-3:
-                    matched += 1
-                    max_dy = max(max_dy, abs(best["y"] - r["y"]))
-                    max_dda = max(max_dda, abs(best["da"] - r["da"]))
-                    max_ddc = max(max_ddc, abs(best["dcausal_lbfgs_s"] - r["dc_lbfgs"]))
-        print(f"MATCH vs primary: {matched}/{len(all_rows)} checker, {len(prim.get('rows', []))} primary, "
-              f"max|dy|={max_dy:.2e} max|dda|={max_dda:.2e} max|ddc_lb|={max_ddc:.2e}")
-        # Recompute SVD LODO on primary's exact causal_verified rows!
+        ms = match_against_primary(all_rows, prim.get("rows", []))
+        print(f"MATCH vs primary: {ms['matched']}/{ms['n_checker']} checker, {ms['n_primary']} primary, "
+              f"max|dy|={ms['max_dy']:.2e} max|dda|={ms['max_dda']:.2e} max|ddc_lb|={ms['max_ddc_lb']:.2e}")
+        out["match_summary"] = ms
         pcausal = [r for r in prim.get("rows", []) if r["causal_verified"] == 1]
-        if len({r["date"] for r in pcausal}) >= 2:
-            m0, _ = lodo_svd(pcausal, ["b2", "db_prev"])
-            m1, _ = lodo_svd(pcausal, ["b2", "db_prev", "da"])
+        if not opts.no_score and len({r["date"] for r in pcausal}) >= 2:
+            res_pc = summarize_svd_subset(pcausal, "primary_causal_svd", run_perm=True)
             pm0 = prim["eval_causal"]["mse0"]
             pm1 = prim["eval_causal"]["mse1"]
             print(f"SVD LODO on primary causal ({len(pcausal)} rows): "
-                  f"M0={m0:.9f} (diff={abs(m0-pm0):.2e}) M1={m1:.9f} (diff={abs(m1-pm1):.2e}) "
-                  f"saving={m0-m1:.9f}")
-            out["svd_on_primary_causal"] = {"m0": m0, "m1": m1, "saving": m0 - m1,
-                                            "diff_m0": abs(m0 - pm0), "diff_m1": abs(m1 - pm1)}
-        out["match_summary"] = {"matched": matched, "n_checker": len(all_rows),
-                                "n_primary": len(prim.get("rows", [])),
-                                "max_dy": max_dy, "max_dda": max_dda, "max_ddc_lb": max_ddc}
+                  f"M0={res_pc['mse0_svd']:.9f} (diff={abs(res_pc['mse0_svd']-pm0):.2e}) "
+                  f"M1={res_pc['mse1_svd']:.9f} (diff={abs(res_pc['mse1_svd']-pm1):.2e}) "
+                  f"saving={res_pc['saving_svd']:.9f} p_shift={res_pc['p_shift_svd']:.3f}")
+            out["svd_on_primary_causal"] = res_pc
     if opts.json_out:
         opts.json_out.write_text(json.dumps(out, indent=2), encoding="utf-8")
 
