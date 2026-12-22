@@ -1927,4 +1927,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#995](https://github.com/DenisSergeevitch/whales2human/pull/995). No discovery changed. The [sampling check](experiments/category-return.md) rules out the desired sensitivity under the stated controls. The association with a return was never scored.*
 
-*Reviewed 2026-12-22 for the partner silence PR (number pending). No discovery changed. A whale's [silence did not predict](theories/failed/partner-silence.md) the end of another's clicking bout beyond the listener's own elapsed time (42/110 vs 40.42). The progress bar stays where it is.*
+*Reviewed 2026-12-22 for [#1274](https://github.com/DenisSergeevitch/whales2human/pull/1274). No discovery changed. A whale's [silence did not predict](theories/failed/partner-silence.md) the end of another's clicking bout beyond the listener's own elapsed time (42/110 vs 40.42). The progress bar stays where it is.*
