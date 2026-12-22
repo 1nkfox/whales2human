@@ -138,3 +138,14 @@ For comparison, apply the [voice-marker](../current/voice-marker.md) clock check
 The broader exclusion leaves the direction of both H1 and H2 contrasts unchanged and takes H3 below its floor in the later period. The variableClear rows combine the broad exclusion and actual loss variation. The additional script rechecks each excerpt against the second implementation. It prints every individual score and miss and each excluded date’s paired gain, including the narrower aligned-link exclusion.
 
 [Additional calculations](../../experiments/coda_819_revise.py) use the original input versions. The original plan and scores are preserved.
+
+### Uncertainty across dates
+
+After the [follow-up review](https://github.com/DenisSergeevitch/whales2human/pull/819#pullrequestreview-6453661019), we added a paired date bootstrap for H2 using the original 33 and 23 excerpts. Subtract the rotated mean from the observed mean within each recording date. Resample those paired differences with replacement, keeping the initial number of dates and weighting dates equally. Here positive means a **larger** running difference than under rotation, the reverse of the improvement column.
+
+| Period | Dates | Ordered draws | Observed minus rotated (clicks) | Central 95% bootstrap interval |
+| --- | ---: | ---: | ---: | ---: |
+| Early | 6 | 46,656 | −0.414 | −1.176 to +0.191 |
+| Later | 7 | 823,543 | +0.939 | +0.072 to +2.021 |
+
+We enumerate all draws and use the first value reaching each percentile. A separate sum over combinations with multinomial weights reproduces both endpoints from the printed date rows. Six and seven dates give coarse estimates. Repeat visits can share animals and conditions. The later excess remains descriptive. The early reduction of 5.1% on the 18 mixed excerpts is sensitive to eligibility and does not meet the support floor.

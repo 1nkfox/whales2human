@@ -131,3 +131,14 @@ for (panel,mode,j),days in sorted(groups.items()):
             print('omit',panel,mode,j,d,fmt([diff]))
     print(panel,mode,j,sum(map(len,days.values())),len(days),fmt(scores),'range',
           fmt([min(omitted),max(omitted)]) if omitted else 'NA')
+
+# Paired date bootstrap for H2, added after the second review.
+# Use observed minus rotated, opposite to the improvement column above.
+for panel in ('dev', 'later'):
+    days = groups[panel, 'all', 2]
+    differences = [mean(float(row[0] - row[1]) for row in rows)
+                   for day, rows in sorted(days.items())]
+    n = len(differences)
+    distribution = sorted(sum(draw) / n for draw in product(differences, repeat=n))
+    lo, hi = [distribution[math.ceil(p * len(distribution)) - 1] for p in (.025, .975)]
+    print('H2 date bootstrap', panel, n, len(distribution), fmt([mean(differences), lo, hi]))
