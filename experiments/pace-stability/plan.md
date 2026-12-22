@@ -77,3 +77,15 @@ and TsTo within tag only. No propagation adjustment. Work at coda end.
   inconclusive. About 194 independent binary trials for .60 vs .50 at 80%
   power and two-sided .05, clustered data less informative. Independently
   verify primary cases. Run run.py DIR > OUT then check.py DIR OUT.
+
+## 2026-12-22 implementation note before clock and ID scores
+
+Use tag code in tools/encounters.csv for day (some Date month tokens
+are localized). Require unit and ID formatting from the first section.
+S19A uses the first n−1 gap fields. Nearest prior start ties prefer larger
+CSV row. Daily medians use all retained old rows. ID training day means
+are per name across all units unless unit filter specified. S01 same-day
+roster is drawn from retained old rows. In all comparisons score each
+query, average within target day then across days. Permutation tail tests
+are inclusive. Random-split perfect agreement can involve fewer eligible
+triples after ranking ties, so count perfect results on all 11 too.
