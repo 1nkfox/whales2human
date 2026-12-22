@@ -9,7 +9,7 @@ Hersh and colleagues (2022) report that Pacific clans sharing more space use eac
 - **"Identity codas yes, other codas no" is not shown.** The difference between the two links has one-sided *p* = .09.
 - **Our place test is weak.** It finds a drop of three quarters every time, a halving in about half of the worlds.
 
-PR number pending · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, public data ·
+[#1334](https://github.com/DenisSergeevitch/whales2human/pull/1334) · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, public data ·
 [plan, committed before the real scores](../../experiments/identity-near-plan.md) · [scorer](../../experiments/identity_near.py) ·
 [second program and later checks](../../experiments/identity_near_check.py) · [how to repeat](../../experiments/README.md#identity-near)
 
