@@ -14,7 +14,7 @@ Run without arguments for the self-tests."""
 import math
 import numpy as np
 
-BREAK, LONGEST, LEAST, DRAWS, NEAR = 1.2, 25.0, 8, 9999, .2
+BREAK, LONGEST, LEAST, DRAWS, NEAR, FEW = 1.2, 25.0, 8, 9999, .2, 12
 TICK = 80000          # per second: whole for the samples of S09 (1/16,000 s) and the four decimals of the AEON list
 
 
@@ -89,14 +89,16 @@ def test(encounters, seed=20261222, draws=DRAWS, score=same):
                 without_best=float(np.sort(d)[:-1].mean()) if len(d) > 1 else math.nan, d=d)
 
 
-def main(a): return a["n"] > 0 and a["p"] <= .05 and 5 * a["positive"] >= 3 * a["n"] and a["without_best"] > 0
+def main(a):
+    """The rule over dates: enough dates, p, 60% of dates above 0, and a mean above 0 without the best date."""
+    return a["n"] >= FEW and a["p"] <= .05 and 5 * a["positive"] >= 3 * a["n"] and a["without_best"] > 0
 
 
 def verdict(a, b):
-    """a: all breaks. b: only breaks that no missed click of an even series can make (sure)."""
-    if a["n"] < 12: return "too few cases",
-    if not main(a): return "not shown",
-    return ("one preferred size",) if b["n"] >= 6 and b["p"] <= .05 else ("equal sizes, but regular fading is not excluded",)
+    """a: all breaks. b: only breaks that no missed click of an even series can make (sure). Both must meet the same rule over dates."""
+    if a["n"] < FEW: return "too few cases"
+    if not main(a): return "not shown"
+    return "one preferred size" if main(b) else "equal sizes, but fading or a few dates may make them"
 
 
 if __name__ == "__main__":
@@ -120,4 +122,9 @@ if __name__ == "__main__":
     s = [tuple(q) for q in (np.diff(np.r_[0, np.sort(rng.choice(np.arange(1, 8), 2, replace=False)), 8]) for _ in range(30000)) if min(q) > 1]
     assert abs(np.mean([len(set(q)) == 1 for q in s]) - np.mean(same(a) == 3)) < .02
     assert same(np.array([[3, 3, 3, 2, 2, 5]]))[0] == 4 and threes(np.array([[3, 3, 2]]))[0] == 2
+    # one date alone never earns the strongest reading, though it can carry p; the same groups on most dates do
+    rng = np.random.default_rng(0); chance = [[[deal([3, 3, 4, 5], 1, rng)[0].tolist()] for _ in range(4)] for _ in range(20)]; strong = [[[3, 3, 3, 3, 3, 2, 5]]] * 24
+    one, most = test([strong] + chance[1:], draws=999), test([strong] * 14 + chance[14:], draws=999)
+    assert one["p"] <= .05 and one["n"] == 20 and verdict(most, one) != "one preferred size" == verdict(most, most)
+    assert verdict(most, test([strong] * 11, draws=999)) != "one preferred size"          # agreeing, but under 12 dates
     print("self-tests pass")

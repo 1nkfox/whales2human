@@ -33,7 +33,7 @@ for a, b in zip([None] + dates, dates): block[b] = block[a] if a and (datetime.d
 main, E = score(); sure, _ = score(sure=True)
 print(part, "files", len(names), "dates", len(dates), "| voices that vary", sum(map(len, E.values())), "on", len(E), "dates")
 print("group sizes from two clicks up:", sorted(Counter(x for v in E.values() for r in v for g in r for x in g).items()))
-show("MAIN, all breaks, by date", main); show("SURE, no break that could hide a click", sure); print("VERDICT:", G.verdict(main, sure)[0])
+show("MAIN, all breaks, by date", main); show("SURE, no break that could hide a click", sure); print("VERDICT:", G.verdict(main, sure))
 show("runs of neighbouring dates", score(unit=block.get)[0]); show("groups of three only", score(stat=G.threes)[0])
 show("voices of 12 dB or more", score(keep=lambda v: v[3] >= 12)[0])
 for c in "AB": show("recorders " + c, score(keep=lambda v: v[1] == c)[0])
