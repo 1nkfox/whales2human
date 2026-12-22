@@ -776,6 +776,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#862](https://github.com/DenisSergeevitch/whales2human/pull/862) | [T-862](theories/failed/nearby-units.md) | Reuse [S782M](#s782m-mediterranean-dialects) as in [#845](https://github.com/DenisSergeevitch/whales2human/pull/845). Hellenic types, dates, probable units, length and gaps, contamination and position for distance ranks. No locations or raw rows published. |
 | 2026-12-21 | @weals-theater · [#867](https://github.com/DenisSergeevitch/whales2human/pull/867) | [T-867](theories/current/six-deletions.md) | Reuse [S01](#s01-dominica-dialogues) historical keys 1–4930 and [S782M](#s782m-mediterranean-dialects) analyzed codas. Dates, Unit or area, click counts, intervals, reference permutations and deletion comparisons. No source rows or positions shared. |
 | 2026-12-21 | @weals-theater · [#871](https://github.com/DenisSergeevitch/whales2human/pull/871) | [T-871](theories/failed/crossed-fives.md) | Reuse [S01](#s01-dominica-dialogues) historical keys and [S782M](#s782m-mediterranean-dialects) as in [#859](https://github.com/DenisSergeevitch/whales2human/pull/859). Date, area, length and gaps of fives and sixes for crossed reference draws. No coordinates or rows distributed. |
+| 2026-12-21 | @weals-theater · [#881](https://github.com/DenisSergeevitch/whales2human/pull/881) | [T-881](theories/failed/skew-sign.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) and [S02 v2](#s02-pacific-codas) four-click intervals, type, date, region and file or group to reconstruct which of the first two intervals was longer using their sum and the last interval. No raw calls included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4452,6 +4453,12 @@ and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 [T-871](theories/failed/crossed-fives.md) compares dated fives and sixes across reference areas. No original rows or coordinates distributed.
+
+[T-881](theories/failed/skew-sign.md) compares two ways of recovering
+the order of the two opening intervals. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
 
 ## S892R Individual clocks
 
