@@ -70,3 +70,29 @@ on later dates with at least ten opportunities. Sparse tests remain
 inconclusive. Retire rules missing gates. No search for cutoffs.
 Independently recount and compare scores. Replay from original
 hash-checked tables with `python3 -I experiments/typical-pace/run.py "$D" --details`.
+
+## Challenges after primary scoring
+
+H1 yielded 77.77% closer vs 76.86% shuffled. H2 within series
+gave 29.20 vs 39.47 ms, H3 gave 39.93 vs 32.13 ms. No change
+to the gates. On the same S01 data only, before checking further:
+
+* Require an actual change outwards, from a less extreme preceding
+  period. Compare the next with all eligible run positions except
+  the two defining the change. Show acceleration and slowdown.
+* H2 might just match recording conditions. Compare self with one
+  peer from the very same reference date and type, averaging absolute
+  errors of matched comparisons within target then over dates. Also
+  restrict to past and other-year reference dates separately. Check
+  whether one unit dominates by removing it in turn.
+* H3 may favor the outside pool just because it has more donors.
+  Compare one same-unit peer date against one outside peer date,
+  averaging losses equally over possible dates per donor, donors
+  per unit and units. Also compare H2 with this one-reference rule.
+  As a further control, permute caller labels by date within unit
+  and type where at least two callers were recorded. Check whether
+  the H2 gain survives random reference assignment (999 seeded draws,
+  fixed true targets and donor eligibility). Treat this as a diagnostic
+  of swap coverage and sensitivity, without an inferential p-value.
+
+These are exploratory checks with no claim of independent confirmation.
