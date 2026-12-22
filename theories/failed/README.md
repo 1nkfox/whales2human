@@ -363,6 +363,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-800 · A rhythm change after the wearer joins in](intervening.md) | Five-second turn error increased on both later dates. Only one block offered paired evidence for both A openings. | Separate recent participation from long-term familiarity with independent caller locations and association histories. |
 | [T-804 · Reassign cues before the third click](cue-timing.md) | A 2 ms saving required 15.89 s of lead. Held-date misses rose from 22.95 to 26.26 ms. | Check available cues before matching. |
 | [T-810 · Extra weight after a restart](restart-repeat.md) | Two of four pairs improved. No common positive increment can meet both the 1% and three-pair thresholds. | Check direct arrivals and individual repeats on new pairs. |
+| [T-1092 · One clock per tag](reciprocal-clocks.md) | T-810’s mean gain turned negative at an exact six-second boundary and barely negative without ties. | Freeze the buffer independently of outcomes. |
 | [T02 · Two transients after a pause](pulse-reset.md) | Adding the pause raised log loss on both May dates and after every single test clip deletion. | Localize direct arrivals and check for wearer activity. |
 | [T-830 · Prefer recent years](year-decay.md) | At click four, Brier loss for reaching six was .12814 vs .12273 with equal votes and .11962 favoring older years. | Separate donor influence from target influence on new balanced dates. |
 | [T-831 · Stretch and reset](duration-cycle.md) | 58.76% by date vs 50%, but 12/128 date reversals reached that score. | Keep the count fixed and segment localized calls blindly. |
@@ -466,5 +467,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-938 · Choosing two future marks](choice-pairs.md) | Four rule choices each lost at least one external transfer. | Check calibration against simple date templates on new recordings. |
 | [T-942 · Another record gap](escape-window.md) | A record third gap helped only Pacific to Mediterranean under stronger controls. | Fix one opportunity and compare with training frequencies by rank. |
 | [T02 · Travel time for an overdue click](overdue-travel.md) | Arrival excluded in 50/60 and 69/74 flagged windows, below the 90% target on the first date. | The two later returns on 182a require source clock advances of at least 1.923 and 1.457 s. Measure relative timing independently. |
+| [T02 · Earlier change in click count](early-count.md) | Repeating the previous count beat the early cue on both deployments. | Separate direct arrivals from changes already underway. |
+| [T-996 · Gulf tag clocks](gulf-tag-depth-clock.md) | The best match missed a 25 m limit on b in both spans. Shifting time alone saved only 0.37 m over shifting depth late. | Separate a match between products from physical clock synchronization. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -1407,3 +1407,13 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#963](https://github.com/DenisSergeevitch/whales2human/pull/963). No discovery changed. [All training endings](theories/current/foreign-endings.md) leaves unique gap assignments open on reused dates and makes no inference about the listener.*
 
+*Reviewed 2026-12-21 in [#969](https://github.com/DenisSergeevitch/whales2human/pull/969). No discovery changed. In the [two-second count test](theories/failed/early-count.md), repeating the target tag beat the earlier cue on both deployments. The repeated block on 186b is later than the test. Direct reception remains unverified.*
+
+*Reviewed 2026-12-21 in [#973](https://github.com/DenisSergeevitch/whales2human/pull/973). No discovery changed. [Matched endings](theories/current/matched-endings.md) shows a regional reversal in a within-call timing forecast and insufficient coverage of hypothetical deletion outcomes.*
+
+*Reviewed 2026-12-21 in [#996](https://github.com/DenisSergeevitch/whales2human/pull/996). No discovery changed. [T-996](theories/failed/gulf-tag-depth-clock.md) found the best of twelve profile matches on one reused day, but one tag missed the depth limit twice. Fitted offsets cannot establish arrival order.*
+
+*Reviewed 2026-12-21 in [#1005](https://github.com/DenisSergeevitch/whales2human/pull/1005). No discovery changed. [Simulated omissions](theories/current/held-marks.md) show position-specific errors. The retagged comparison has no independent S01-free dates.*
+
+*Reviewed 2026-12-22 in [#1092](https://github.com/DenisSergeevitch/whales2human/pull/1092). No discovery changed. The [clock sensitivity check](theories/failed/reciprocal-clocks.md) found that T-810’s small gain can reverse on the same targets. The original prediction remains retired. No listener check passed.*
+

@@ -81,3 +81,31 @@ offset with an exactly 90 s selected lag in either direction. This
 tests whether the sign can change away from all grid ties. Show
 whether the common lead control still reverses at 23.9 s. This
 does not replace the inclusive grid or estimate actual offsets.
+
+## Tag inventory
+
+Minute starts in archive UTC to minute precision below
+(truncated, inclusive first and last starts). Computation retains
+tenths of seconds. Each row inherits its release, annotations and
+digest from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+or [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). The baseline
+column counts flagged rows before motion and acoustic exclusions.
+All rows reuse T-810. No additional tags, excerpts or reannotations.
+
+| Source | Tag | First UTC | Last UTC | Baseline / total | Group and split |
+| --- | --- | --- | --- | ---: | --- |
+| S148M | 199a | 2005-07-18 11:35 | 07-19 13:13 | 1539/1539 | 199 train |
+| S148M | 199b | 2005-07-18 13:13 | 07-19 02:31 | 799/799 | 199 train |
+| S148M | 199c | 2005-07-18 15:27 | 07-19 04:18 | 772/772 | 199 train |
+| S148M | 182a | 2017-07-01 17:36 | 07-02 13:43 | 437/1208 | 182 train |
+| S148M | 182b | 2017-07-01 17:36 | 07-02 05:58 | 281/743 | 182 train |
+| S148M | 186a | 2017-07-05 19:00 | 07-06 11:43 | 811/1004 | 186 train |
+| S148M | 186b | 2017-07-05 23:40 | 07-06 13:29 | 271/830 | 186 train |
+| S160W | 241a | 2019-08-29 08:33 | 08-30 07:58 | 1074/1406 | 241 test |
+| S160W | 241b | 2019-08-29 09:43 | 08-30 06:36 | 998/1254 | 241 test |
+| S160W | 244a | 2019-09-01 19:20 | 09-03 05:54 | 1749/2075 | 245 test |
+| S160W | 245a | 2019-09-02 19:23 | 09-03 08:15 | 601/773 | 245 test |
+| S160W | 255b | 2019-09-12 07:11 | 09-13 00:49 | 854/1059 | 255 test |
+| S160W | 255c | 2019-09-12 08:04 | 09-12 16:15 | 473/492 | 255 test |
+| S160W | 259a | 2019-09-16 09:25 | 09-16 15:27 | 241/363 | 259 test |
+| S160W | 259b | 2019-09-16 10:28 | 09-17 08:59 | 1115/1352 | 259 test |
