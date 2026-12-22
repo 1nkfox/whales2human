@@ -42,5 +42,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-64 · Turns after a coda bout at the 2023 birth](birth-listeners.md) | Recorder start times for the birth audio from Project CETI, aligned to the drone clock and checked independently, plus the guestbook-gated drone tracks. The test is fixed and unscored. |
 | [T-105 · Entries between clicks](entry-phase.md) | Inconclusive. Test whether missed overlaps affect the timing with independently tracked voices. |
 | [T-150 · When click rate peaks](peak-position.md) | Distinguish an effect of the latest buzz from ordinary peak timing with new pairs, known range and a fixed rule for ties. |
+| [T-190 Early renewal](renew.md) | Does a within-buzz return to rapid clicks predict one on another tag? The paired sample lost all 33 positives. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

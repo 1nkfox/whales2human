@@ -785,6 +785,28 @@ python3 -I experiments/recipient_latency.py --self-check
 
 The default preserves the original **127 unique recipient starts**, 24 fast and 103 slow cues, 63 starts within two seconds, gain 0.046205 log² and pooled coefficient -0.669878. The `--exclude-disputed` sensitivity excludes 41 cross-tag disputed wearer cues before pairing (only one reaches the candidate set), giving **126 unique starts**, 23/103 fast/slow, 62/126 short starts, gain 0.039539 log² and coefficient -0.601574. Both results are inconclusive; see the result page for exclusions, uncertainty and counterexamples.
 
+## Galapagos clan mixture
+
+[Plan](galapagos-clan-mixture-plan.md) · [analysis](galapagos_clan_mixture.py) · [independent check](galapagos_clan_mixture_check.py) · [result](../discoveries/galapagos-clan-mixture.md).
+[T-203](https://github.com/DenisSergeevitch/whales2human/pull/203) fits a
+non-negative mixture of the seven [S02](../SOURCES.md#s02-pacific-codas) GAL clan
+length distributions to [S03](../SOURCES.md#s03-galapagos-codas). SHA-256 checked.
+Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/galapagos_clan_mixture.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" \
+    --csv experiments/galapagos-clan-mixture.csv --pboot 300 --dboot 300 --seed 202
+python3 -I experiments/galapagos_clan_mixture_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect N=687, TV at the likelihood fit 0.14076, chi-square 67.73, parametric
+p=0.0033 and date-bootstrap TV 95% CI [0.083, 0.217]. The p-value treats calls as
+independent; the date interval keeps S02 fixed. The first command also
+prints `Direct TV minimum = 0.11334`. The check prints TV 0.14071. No
+source rows republished.
+
 ## Fourth click and turns
 
 [T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
@@ -2945,6 +2967,38 @@ on 21 early targets and −.00390470 on 41 later ones. Rotation tails
 target fraction, five forecasts, saving, companion counts and number
 of unknown calls in shared recordings. No manual matching.
 
+## Caller identification across dates
+
+[T-182](../theories/failed/acoustic-id.md) · [Plan](acoustic-id-plan.md)
+· [Scorer](acoustic_id.py). Requires Python and NumPy ≥1.22
+(tested with Python 3.14.7 and NumPy 2.5.3).
+Read the [S19A](../SOURCES.md#s19a-retagged-deployment),
+[S58B](../SOURCES.md#s58b-spectral-labels) and
+[S182C](../SOURCES.md#s182c-click-spectra) terms first.
+Run from the repository root and keep originals outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs/T182"
+mkdir -p "$D"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
+curl -fLsS https://osf.io/download/eqvt5/ -o "$D/clickspec.csv"
+python3 -I experiments/acoustic_id.py "$D"
+python3 -I experiments/acoustic_id.py "$D" --later
+python3 -I experiments/acoustic_id.py "$D" --complete
+python3 -I experiments/acoustic_id.py "$D" --complete --later
+```
+
+The script verifies three SHA-256 digests. No manual matching.
+Expect full model PTS hits 26/297 and outsider names 22/657,
+then 0/87 and 21/137. Scores .5253 and .4011 vs pulse alone
+.4876 and .5150. The optional complete-index sensitivity scores
+.5253 and .3789. Add `--details` to print each eligible S19A
+row (header is 1), coda number, credited name, enrollment and
+all guesses. A dash means unknown. PTR shifts spectra within
+tags. Read `remove` on enrolled queries only. A missing rate
+or score (`nan`) means a group has no eligible cases.
+
 ## Close lead
 
 [Plan](close-lead-plan.md) · [analysis](close_lead.py) · [result](../theories/current/close-lead.md).
@@ -4473,6 +4527,43 @@ and 35 transfer returns (−0.166185 bits). Case lines show group, prior
 B, A and next B source rows (header = 1), period and delay in ms, two
 densities per ms, gain in bits, potential copy and third-click accuracy.
 A negative gain is a miss. No manual reassignment. Tested on Python 3.13.14.
+
+## Buzz pauses
+
+[T-153](../theories/failed/buzz-pause.md) uses
+[Isojunno and Miller](../SOURCES.md#s101b-buzz-tables), Data Sheet 1.
+Use the recording starts from [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+The [plan](buzz-pause-plan.md#clock-correction-after-review-2026-12-21)
+records the changes to [Teloni et al.](../SOURCES.md#s95t-norway-deployment-clocks)
+and [Lam et al.](../SOURCES.md#s101t-paired-tag-times) attachment times.
+The script includes the corrected values. To verify the seven starts,
+run the [T-119 clock check](#buzz-peaks-and-pitch) through the
+`buzz_clock_check.py` command. No manual matching is needed.
+Use a new external directory
+from the repository root. Tested with Python 3.14.7 and NumPy 2.5.5.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed.zip"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5
+"$D/env/bin/python" -I experiments/buzz_pause.py "$D/feed.zip" --details
+"$D/env/bin/python" -I experiments/buzz_pause.py "$D/feed.zip" --test --details
+```
+
+[buzz_pause.py](buzz_pause.py) checks the ZIP hash and reads only
+the buzz CSV. The first run fits on 199. The second repeats that fit
+and scores 182 and 186. At zero clock shift expect 251, 50 and 72 cases.
+Context minus updated Brier error is −.00412847, −.01125835 and
++.01819654. Rotation counts are 121/143 and 139/240. The fixed increase
+gives .47356672 and .51195704 on the test dates. At .50 neither
+date changes any decisions. Check that `sw17_182a_31` uses
+`sw17_182b_28` and `sw17_182a_32` uses `sw17_182b_29`. H uses B history,
+C adds context and F adds A's rate change. Each `case` line gives
+the four source keys, change sign, short pause flag, H, C, F and the
+two squared errors. Each `skip` gives the first reason for exclusion.
+Omit `--details` for totals only. No raw audio check is possible from
+this file.
 
 ## Contributions
 
@@ -6096,6 +6187,23 @@ python3 -I experiments/buzz_clock_check.py "$D/feed1.zip" "$D/minute.Rd"
 
 In tag order 182a, 182b, 186a, 186b expect offsets of −282, 0, 0,
 +5 seconds and 141, 87, 182, 278 covered starts matched respectively.
+
+## T-190 Early renewal
+
+Download the unmodified [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+outside the checkout as sheet.zip. Python 3.10+ standard library only.
+
+```sh
+python -I experiments/renew.py ../sheet.zip --rows
+```
+
+See the [plan](renew-plan.md) and [result](../theories/current/renew.md).
+Expect 8, 12, 9 and 11 cases. Each detail line gives tag, target, prior,
+donor, their flags in that order, baseline and adjusted probabilities,
+and reduction in squared error. Recipient counts use (donor, target).
+Date rows show day, donor shift in seconds, first-use restriction, count,
+baseline Brier loss, gain and mean rotated gain. Both dates have zero
+baseline loss and gain about -0.000451. No manual labels required.
 
 ## Alike codas, alike moves
 
