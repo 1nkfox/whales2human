@@ -63,3 +63,12 @@ reconstruct opportunities and hits. Run python3 -I experiments/buzz_pulse.py
 on the external Supplementary_data.Rdata path with an external CSV
 output for locators, probabilities and errors. Seek new synchronized
 pairs with prey and received sound measurements before interpreting gains.
+
+## Timing correction after scoring
+
+Primary H/C/F .089251/.094643/.094793, retire. The planned prior peak
+(27/319 recent vs 39/319 older) ends at t−180 s. A's window may
+start at t−205 s, leaving up to 25 s overlap. Keep it and additionally
+check t−5 as center with flanks −6 and −4, requiring that sixth minute
+baseline with finite strokes. This diagnostic ends at t−240 s. No refit
+or change of verdict. Implement separately in the independent recount.
