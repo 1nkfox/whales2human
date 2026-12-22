@@ -12,9 +12,11 @@ Can it survive on continuous audio where the boundaries are unknown?
 [WhAM clips](../../SOURCES.md#s07-wham-clips) from one tag on 2 March
 2015 have two simultaneous channels. [#748](caller-audio.md) identified
 a correspondence with coda annotations. [#1011](../../experiments/s07-join-audit/README.md)
-showed how crop placement varies across formats. We ask how many apparent
-extra clicks can be removed using that information in the 120 kHz stereo
-subset. An annotation-linked sample may favor well-centered calls.
+found that the 48 kHz and 44.1 kHz stereo clips it tested did not match
+their paired codas. Our subset comes from the 120 kHz stereo block
+where the audit found support for the pairing. We ask how many apparent
+extra clicks we can remove by using the known crop margins in this subset.
+An annotation-linked sample may favor well-centered calls.
 
 ## A paired comparison on identical peaks
 
@@ -58,3 +60,19 @@ Next test on a new dated deployment with continuous coverage. Hide
 crop boundaries and event labels during detection. Compare a detector
 given just the signal with the same detector given the target interval.
 Keep all simultaneous views on one side of the split.
+
+## Post-scoring sensitivity check
+
+In [the review of #1318](https://github.com/DenisSergeevitch/whales2human/pull/1318#pullrequestreview-6460033728),
+@DenisSergeevitch independently recounted the same 20 clips at three
+additional energy thresholds. The planned comparison above remains at 1%.
+
+| Energy threshold | Whole file | Known margins |
+| --- | ---: | ---: |
+| 0.5% | 9/20 | 14/20 |
+| 2% | 14/20 | 17/20 |
+| 5% | 16/20 | 18/20 |
+
+Knowing the margins improved counts at every threshold tested. At stricter
+thresholds, the whole-file detector already avoided more counting errors,
+so knowing the margins helped less.
