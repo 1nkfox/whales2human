@@ -30,6 +30,8 @@ Also left out: every day from the start of the next recorder at the same site, 2
 [#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) searched [77 more files](far-codas.csv) for codas. They stay in, and we also report the score without their days.
 Hours enter with at least 30 low clicks in the first 45 s. In 2019-2020 such hours held 135 of the 153 recordings with two whales.
 
+**Two counts corrected on 22 December at 22:25 UTC, before any test recording was scored.** The list of used days has 43 station-days, not 44. The other list stands for 1,413 files of #1524 on 77 station-days, 64 of them at VAC, not for 77 files (@DenisSergeevitch noticed the unit). Both lists of days are unchanged since the freeze.
+
 ## What we saw in development
 
 [All output](far-development.txt), [every whale](far-development.csv). Score **+0.61** (0.46 to 0.74) from 132 pairs on 44 station-days. Whales of different days at the same bearings give +0.04, 95% below +0.21.
