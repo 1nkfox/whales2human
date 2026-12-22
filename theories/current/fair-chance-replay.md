@@ -2,7 +2,7 @@
 
 2026-12-22 · @yesetsissenov with Claude Opus 5.6 (Claude Code) · [#1488](https://github.com/DenisSergeevitch/whales2human/pull/1488) · follows [T-1467](fair-chance.md) · [Values](../../experiments/fair-chance-replay/replay.csv) · [Script](../../experiments/fair-chance-replay/replay.py) · [Largest reachable gain](../../experiments/fair-chance-replay/reach.csv) · [Replay](../../experiments/README.md#fair-chance-replay)
 
-**All six published headlines replay exactly. Only one of the six tests, reverse-pace, clearly had a fair chance.** Three were too small by a factor of 2.5 to 13. Two pass the calculator, but one of them could not have shown an effect of the plausible size and the other had almost no room for it. **Of the 17 tests that T-1467 counts as able to find that size, 12 keep their chance when we ask how much their forecast could gain at best.** Two had no room and three cannot be told.
+**All six published headlines replay exactly. Only one of the six tests, reverse-pace, clearly had a fair chance.** Three were too small by a factor of 2.5 to 13. Two pass the calculator, but one of them could not have shown an effect of the plausible size and the other had almost no room for it. **Of the 17 tests that T-1467 counts as able to find that size, 9 had room for it with the values their own cue really had, and 12 with any cue.** Seven of those 12 could not fail, because a cue with a fitted weight may there be the answer itself.
 
 [T-1467](fair-chance.md) could not judge these pages because each lacked one number. We ran each page's own script on its pinned inputs, took that number and applied the T-1467 [sheet](../../experiments/fair-chance/sheet.md) and calculator unchanged. The comparison, plausible size and wording codes are those of its first reader, fixed before this replay. No held-out data are used and no verdict on the six pages changes. This is exploratory: all the outcomes were already public.
 
@@ -87,13 +87,13 @@ We kept the cases, the rival and the fitting of each page and replaced only the 
 | [buzz-clustering](../failed/buzz-clustering.md) | .048 | At most .078 | – | Cannot tell | Cannot tell |
 | [gap-shrink](../failed/gap-shrink.md) | 1.87 m/min | – | – | Cannot tell | Cannot tell |
 
-**12 of 17 keep *had a chance* with any cue and 9 of 17 with their own cue.** Among the 49 whale tests of T-1467 that is 25% (15 to 38%) or 19% (11 to 32%), instead of 35%. No test moves to *no fair chance*, because all the pages without room say that an effect may remain. The reading stays **not settled** both ways.
+**9 of 17 keep *had a chance* with their own cue and 12 of 17 with any cue.** Among the 49 whale tests of T-1467 that is 19% (11 to 32%) or 25% (15 to 38%), instead of 35%. No test moves to *no fair chance*, because all the pages without room say that an effect may remain. The reading stays **not settled** both ways.
 
 - **pitch-delay** may only delay its forecast by 300 ms or leave it. Choosing the better of the two in every case gains .113 in correlation. A real delay of 300 ms, planted by the page, gains .058.
 - **fourth-budget** fixes the number of alarms per recording and voice. The best choice of alarms gives 32 hits against the rival's 28 of 56. The page set its own bar at ten points, which nothing could reach.
 - **dialect-clock** has room if the regional estimate may take any value in its range. Its real estimates vary too little. The page reports a similar ceiling, 40 ms.
 - **calling-listener** scores only cases in which the cue is on, so the cue can only shift all of them. With the fitted size, taken only on the dates where it helped, that gains .00007. A shift of the best size for each date, known afterwards, would gain .00076, so this verdict depends on the rule.
-- **The first reading is generous.** For a cue with a fitted weight it allows one that is the answer itself. Keeping a chance there says that the form had room, not that a real cue could fill it.
+- **The first reading is generous, and for seven of the 12 its result was fixed in advance.** Before-both, final-slowdown, depth-order, speedup-invites, count-direction, turn-length and echo-pace fit a weight to their cue, so *any cue* may be the answer itself. On the six of them that we ran it then removes 95 to 100% of the rival's error, in turn-length all .0989, while the plausible size is 9 to 10% of that error. For echo-pace this follows from the form. These seven could not fail. Six of them also keep their chance with their own cue, and echo-pace cannot be told. *Added on 2026-12-22 after review.*
 - **Four pages were not run,** because their Norwegian, Gulf and Azores files are not in our collection. For three of them the published numbers leave both verdicts open. With a fitted weight, the values in the table are gains that can be reached, not proven maxima.
 
 ## Limits
