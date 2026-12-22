@@ -1,11 +1,21 @@
-"""Independent zero-shared-code verifier for T-1439 male slow-click study.
+"""Independent zero-shared-code verifier for T-1439 frozen primary scores.
 
-Imports nothing from experiments/male_slow_clicks.py. Re-derives slow-click
-classification, slow bouts, regular burst onsets, causal active-B recipients,
-cooldown, SVD-based leave-one-date-out ridge regression, nearest-neighbor
-matched controls, future placebo, regular-onset control, sensitivities, and
-verdict from raw extracted events.json, then cross-checks male-slow-clicks-rows.tsv
-and the primary report JSON.
+Imports nothing from experiments/male_slow_clicks.py.
+
+What this checker recomputes from raw extracted events.json:
+- Slow-click classification, slow bouts, and +1.37 s decoy bouts (optionally
+  cross-checked row-for-row against experiments/male-slow-clicks-bouts.tsv)
+- Regular burst onsets, active-B recipients, and per-B cooldown
+- SVD-based leave-one-date-out ridge regression and 5-nearest matched-control
+  Delta_rate and Delta_MSE across all 6 subsets (primary, future_placebo,
+  reg_onset_control, cue_t0_sensitivity, four_buoy_only, ge3_slow_clicks)
+- Holdout row count against experiments/male-slow-clicks-rows.tsv
+
+What this checker does NOT recompute:
+- The 999-shift circular time-shift p_shift (see male_slow_clicks_posthoc.py
+  for corrected like-for-like matched-control and all-control p_shift checks)
+- The synthetic planted-effect power calibration (independently replayed in
+  male_slow_clicks_replay_table.py)
 """
 
 from __future__ import annotations
@@ -211,6 +221,7 @@ def main() -> None:
     ap.add_argument("events", type=Path)
     ap.add_argument("tsv", type=Path)
     ap.add_argument("report", type=Path)
+    ap.add_argument("--bouts-tsv", type=Path, default=None)
     args = ap.parse_args()
 
     bundle = json.loads(args.events.read_text(encoding="utf-8"))
@@ -320,8 +331,16 @@ def main() -> None:
 
     assert total_bouts == ref["decoy"]["holdout_slow_bouts"], f"slow bouts mismatch: {total_bouts} vs {ref['decoy']['holdout_slow_bouts']}"
     assert total_decoy == ref["decoy"]["holdout_decoy_bouts"], f"decoy bouts mismatch: {total_decoy} vs {ref['decoy']['holdout_decoy_bouts']}"
+    if args.bouts_tsv is not None:
+        with args.bouts_tsv.open("r", encoding="utf-8", newline="") as fh:
+            brows = [r for r in csv.DictReader(fh, delimiter="\t") if r["role"] == "holdout"]
+        b_real = sum(1 for r in brows if r["stream"] == "real")
+        b_dec = sum(1 for r in brows if r["stream"] == "decoy")
+        assert b_real == total_bouts, f"bouts TSV real mismatch: {b_real} vs {total_bouts}"
+        assert b_dec == total_decoy, f"bouts TSV decoy mismatch: {b_dec} vs {total_decoy}"
+        print(f"CHECK OK bouts_tsv         : real={b_real} decoy={b_dec}")
     print(f"CHECK OK decoy             : bouts={total_bouts} decoy={total_decoy}")
-    print(f"ALL INDEPENDENT CHECKS PASSED (verdict={ref['verdict']})")
+    print(f"ALL INDEPENDENT CHECKS PASSED (verdict={ref['verdict']}; note: p_shift and power not recomputed here)")
 
 
 if __name__ == "__main__":
