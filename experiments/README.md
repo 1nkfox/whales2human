@@ -32186,3 +32186,13 @@ The output includes per-date and omission counts, bounds by rank, adverse missin
 [Independent check and stronger examples](arrival_time_check.py). Rebuild the overlap matches by consecutive lag differences. Expect 11 exactly-one-click cases at 10 m and ±1 ms. The script also checks the three static thresholds using the observed first lags. The additional two-world test uses opposite 15 m offsets for both source points. For a clock offset θ, subtract the path times and clocks from a mark on both tags. If the two resulting emission estimates are a and b, the baseline emission must be within e of both. It must also be within e of a−s and b−s, where s is the second world's shift. Intersect the resulting clock ranges across all ranks and both excerpts. Choose their midpoint. For the 3.85 ms test θ is 0.4382 ms below the recorded B−A lag on the first X click. On tag B set the first X and Y arrivals 1.85 ms later and earlier, respectively. All other baseline emissions take the midpoint of the four constraints. Verify both complete schedules by forward travel to both tags. The two margins are +3.5 and −0.5 ms. No audio, movement, learned parameters or manual labeling required.
 
 For the final separate-reception check leave Y's source 15 m beyond B, but reduce the distance from X to Y's reception point to 34.5 m. The two emission gaps are 26.5 and 22.5 ms. Expect +3.5 and −0.5 ms at that point with ±4.85 ms per mark.
+
+[Depth and posture follow-up](arrival-time-body.md) · [Plan and amendments](arrival-time-body-plan.md) · [Calculation](arrival_time_body.py)
+
+Also set `D` to the external directory with [Jacobs et al., S06](../SOURCES.md#s06-depth-and-posture) Mendeley v2 files `sw15_091aprh10.mat` and `sw15_091bprh10.mat`, CC BY 4.0, [checksums](depth-credit.sha256). The third program reads only the pinned layouts, extracting `p`, `pitch` and `fs`. It also uses S19A Duration for coverage.
+
+```sh
+python3 -I -B experiments/arrival_time_body.py "$T" "$D"
+```
+
+Expect a 23.4196 m necessary sum for the two offsets, +0.5656 ms in the final 15° check with offsets differing by at most 5 m in the adverse direction, and a 46.3591–47.0° bracket for the fixed 15 m case with opposing half-millisecond margins. The study distinguishes acoustic fits, the moving envelope, and the static geometry of just the two shortest-gap trains.

@@ -149,6 +149,9 @@ def boundary(test):
 
 
 def moving():
+    total = .0172*R/(1+RATE)-.4
+    print('necessary b+f, b if b=f, b if b=f+3', total, total/2, (total+3)/2)
+    print('11 m cap margin ms', 1000*(total-22)/R)
     print('moving: minimum a or b-a cap, f, margins ms 0:5:25 deg, last positive deg')
     elapsed = (phases+.010)/(1-RATE)
     for label, params in [

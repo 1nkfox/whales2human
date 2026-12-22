@@ -2,9 +2,9 @@
 
 [T02 · Shared rhythm](../current/shared-rhythm.md) · @ZabelinK with OpenAI Codex · exploratory · [Plan](../../experiments/arrival-time-plan.md) · [Replay](../../experiments/README.md#which-clicks-could-have-arrived)
 
-**One pair admits opposite answers with the same two clocks, sound paths and click intervals.** Under one fit the first sound reaches the second source 3.5 ms before it calls. Under another it reaches that point 0.5 ms too late. In both fits we place each source 15 m from its recorder and allow 3.85 ms error on a mark. At a 10 m limit even ±5 ms per mark leaves the first sound time to arrive.
+**With the production and reception points of the later caller both within 11 m of its pressure sensor, the first sound has time to arrive in all three close cases.** Even the closest leaves over 1 ms if the hydrophone is within 0.2 m of that sensor. This assumes direct paths, marks accurate to ±5 ms and the credited callers. The next closest allows only the first click through before the second caller starts, too little for one complete interclick interval.
 
-These are alternative descriptions of a recording, conditional on two point sources and corresponding direct arrivals. The distances and error allowances are sensitivity settings. Neither sensor placement, first arrivals, identities nor perception are independently known.
+The acoustic marks alone left room for a reversal under the original 15 m test. Depth and pitch narrow the possibilities. The examples below use assumed distances. They establish neither individual body dimensions nor perception.
 
 ## Three close pairs
 
@@ -20,7 +20,7 @@ These are alternative descriptions of a recording, conditional on two point sour
 
 For each X click take Y's start minus that click's arrival on one recorder. Correct the gap for independent mark errors and a clock rate within 100 ppm. If the potential listener stays within r of that recorder, its arrival can differ by at most d = r/(1400−15) seconds, with r in metres. The initial separation is at most r when sound reaches one point. During the remaining travel the other point can move at most 15 m/s against a wave moving at least 1400 m/s. Y's own emission takes zero to d seconds to reach the tag. Subtract 2d from the low gap and add d to the high gap. Take the wider envelope over either tag being nearby. No clock synchronization or placement of X is required for these bounds.
 
-## Why the shortest case changes
+## Why the shortest case can change on acoustic evidence alone
 
 On tag B (rows 2745, 2746) the starts are 27.2 ms apart. Tag A gives 27.8 ms. Place A and B 7.5 m apart. Put X 15 m outside A and Y 15 m beyond B on that line, with each source also the reception point. Sound at 1500 m/s crosses the 37.5 m in 25 ms. All positions are fixed.
 
@@ -36,6 +36,13 @@ The [post hoc construction](../../experiments/arrival-time-fixed.md) first neede
 **Move the reception point 3 m toward B.** The sound reaches it 2 ms sooner. Both fits above now allow arrival before Y calls. A [further check](../../experiments/arrival-time-boundary.md#separate-sound-production-and-reception) finds two new fits at ±4.85 ms per mark. The margins at Y's source are +1.5 and −2.5 ms, giving +3.5 and −0.5 ms at the new point 12 m from B. Every path to the tags stays fixed. These positions illustrate the geometry only.
 
 If marks may be **only 0–5 ms late**, the local difference can change by at most 5 ms. Even the moving 15 m model then gives a positive lower bound of 0.537 ms for the shortest pair. The direction of timing error matters.
+
+## Do the tags support that geometry?
+
+**Both tags were descending.** Their changing depths rule out a literal stationary reconstruction across both excerpts. At the closest pair the [S06](../../SOURCES.md#s06-depth-and-posture) pitch samples put the recorded axes about 2.7° and 14.8° from downward. They cannot establish where sound was produced or received. [The follow-up](../../experiments/arrival-time-body.md) distinguishes two conditional results.
+
+- Allow motion, ±0.5 m per depth, ±0.1 s per trace and 0.2 m from pressure sensor to hydrophone. A reversal requires Y's two offsets from its sensor to sum to at least 23.4196 m. The 11 m cap is a size sensitivity motivated by [breeding-area measurements](../../discoveries/published.md). Even at offsets up to 15 m we retain at least 0.56 ms if Y's production offset exceeds X's by at most 5 m and the actual directions to the X source and Y reception point are within 15° of the downward inclinations allowed by nearby samples. This guarantee lapses at 18.54°. Those tolerances are uncalibrated.
+- In a separate static snapshot, fix both production offsets at 15 m, use nominal depths and allow ±5 ms per mark. To get both orders by at least 0.5 ms while preserving click intervals requires over 46.35° angular disagreement for at least one source direction. A fit works at 47°. Moving the reception point 3 m back raises that bracket to 67.15–67.3°. These examples cover only the two closest trains.
 
 ## Checks beyond these three cases
 
