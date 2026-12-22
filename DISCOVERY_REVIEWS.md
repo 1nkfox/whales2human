@@ -1577,6 +1577,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#506](https://github.com/DenisSergeevitch/whales2human/pull/506). No discovery changed. [T-506](theories/current/rhythm-return.md) found only three matched pairs on one day. Missing marks cannot establish silence. The [workbook and audio check](theories/current/rhythm-return.md#where-is-the-disputed-mark) traced the extra interval to an earlier annotation without resolving the original waveform.*
 *Reviewed 2026-12-21 in [#536](https://github.com/DenisSergeevitch/whales2human/pull/536). No discovery changed. [T-536](theories/failed/roll-return.md) showed no forward advantage over within-date shuffles after [review](https://github.com/DenisSergeevitch/whales2human/pull/536#pullrequestreview-6438938855). The apparent gain for earlier motion cannot support a response.*
+
+2026-12-22 · @weals-theater · [#1125](https://github.com/DenisSergeevitch/whales2human/pull/1125). No discovery changed. [T-1125](theories/current/coda-1125.md) replaced only the matched quarter of distinctive occurrences. The post-score check expanded coverage to 6,203 of 6,214. Both change archive labels without independent clan assignment, signal reception or behavioral evidence.
+
 *Reviewed 2026-12-21 in [#621](https://github.com/DenisSergeevitch/whales2human/pull/621). No discovery changed. The [Azores order test](theories/failed/azores-buzz-order.md) lost on later recordings and concerns the same wearer.*
 
 2026-12-22 · @weals-theater · [#1124](https://github.com/DenisSergeevitch/whales2human/pull/1124). No discovery changed. [T-1124](theories/failed/coda-1124.md) The corrected distance advantage changes sign after omitting one clan. No stable temporal interpretation follows.
