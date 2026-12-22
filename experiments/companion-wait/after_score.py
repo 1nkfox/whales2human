@@ -9,7 +9,7 @@ import sys
 import numpy as np
 from companion_wait import CLOCKS, DRAWS, SPEED, both, hunts, moved, moves, pool, read, state, stays, sums, true_clock, verdict
 from companion_wait import cue as planned
-from surface_time import pressure
+from surface_time import at_surface, pressure
 
 
 def listed(t, z):
@@ -101,6 +101,7 @@ def report(name, data, rng):
     print(f"{'which stay is the longer?':46s} weight share  chance p, turned / clock  minutes added")
     for label, rule in (("more companions clicking, as in the plan", lambda on, gap: on),
                         ("  among stays 5 min or more from a companion's", lambda on, gap: np.where(gap >= 5, on, np.nan)),
+                        ("  among stays 5 to 15 min from a companion's", lambda on, gap: np.where((gap >= 5) & (gap < 15), on, np.nan)),
                         ("a companion came up within 3 min", lambda on, gap: gap < 3),
                         ("a companion came up within 5 min", lambda on, gap: gap < 5),
                         ("a companion came up within 10 min", lambda on, gap: gap < 10)):
@@ -110,8 +111,8 @@ def report(name, data, rng):
             label, sum(found[0].values())[1, 0], *verdict(found), *minutes(cases(rule, data, true_clock), found)))
 
 
-def limits(lists, data, rng):
-    """Questions from the review of the score."""
+def limits(lists, data, records, rng):
+    """Shared clicks, the longest stay, silences left out, the error of the estimate, one clock."""
     whales, clock = list(stays(lists)), CLOCKS["sw15_078"]
     rows, same = list(each(data)), np.concatenate([t[6] for *_, t in whales]) > 0
     _, _, _, away, on, up, down = (np.array(x)[same] for x in zip(*rows))
@@ -125,6 +126,17 @@ def limits(lists, data, rng):
     near, k = late.argmin(1), late.min(1) < .01
     print(f"the stay of 54 min, sw21_215a: {k.sum()} of the last 20 clicks before it are also in the list of b, within 10 ms, and there the two whales' own depths differ by "
           f"{np.abs(deep[n - 20:n] - other[near])[k].max():.1f} m at most\n  last click at {deep[n - 1]:.0f} m, next click {(a[n] - a[n - 1]) / 60:.0f} min later at {deep[n]:.0f} m")
+
+    left = [(date + i in records, planned(lists, date, i, t[0, t[4] >= 60, None], 0)[:, 0]) for date, i, t in stays(lists, limit=np.inf)]
+    print(f"silences of an hour or more beside clicking companions: {sum((on == 1).sum() for _, on in left)}, on tags with pressure {sum((on == 1).sum() for known, on in left if known)}")
+    error = {1: [], 0: []}
+    for date, i, t in whales:
+        for w, y, on in zip(*t[:2], planned(lists, date, i, t[0, :, None], 0)[:, 0]) if date + i in records else ():
+            if on in error:
+                a, b = at_surface(*records[date + i], w - 300, w + 60 * y + 300)
+                error[on].append(y - (b - a) / 60)
+    print("stay from clicks minus the same stay from pressure, middle: " + ", ".join(f"{np.median(error[on]):+.1f} min beside {name} companions ({len(error[on])})"
+                                                                                     for on, name in ((1, "clicking"), (0, "silent"))) + "\n")
 
     def line(name, chosen=whales):
         print("{:46s} {:.2f}   {:.2f}   {:.3f}   {:.3f}".format(name, *verdict(both(lists, chosen, true_clock, rng))))
@@ -148,14 +160,14 @@ if __name__ == "__main__":
     full = [(date, i, recorded(*deep[date + i])[1] if date + i in deep else table) for date, i, table in short]
     completed = clicks, deep, ends | {tag: recorded(*record)[0] for tag, record in deep.items()}, full
     mute = {tag: (np.empty(0), np.empty(0)) for tag in clicks}
-    limits(clicks, scored, draw)
+    limits(clicks, scored, deep, draw)
     report("CLICK LISTS, as scored", scored, draw)
     report(f"LISTS COMPLETED with pressure on {len(deep.keys() & {date + i for date, i, _ in short})} tags", completed, draw)
     report("PRESSURE ALONE for both whales", (mute, deep, completed[2], [w for w in full if w[0] + w[1] in deep]), draw)
     rows = list(each(completed))
     long = [(tag[:8], hour, up < 5) for tag, hour, y, _, _, up, _ in rows if y > 15]
     near = sorted((date, hour) for date, hour, close in long if close)
-    print(f"\nLists completed: {len(long)} stays over 15 min, {len(near)} of them begun within 5 min of a companion's, "
+    print(f"\nLists completed: {sum(row[5] < 5 for row in rows)} of {len(rows)} stays began within 5 min of a companion's. Of {len(long)} stays over 15 min {len(near)} did, "
           f"on {1 + sum(a[0] != b[0] or b[1] - a[1] > 1 / 12 for a, b in zip(near, near[1:]))} occasions and {len({date for date, _ in near})} dates")
     if "--stays" in sys.argv:
         print("\nStays over 15 min or more than 5 min from the whale's own middle, lists completed: hour, minutes, against own middle, companions clicking,"
