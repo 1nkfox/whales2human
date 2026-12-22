@@ -103,3 +103,14 @@ No identified recipient claim. Roles, echoes and boundaries are provisional.
 Run `python3 -I experiments/count-surprise/score.py S01.csv S06_directory`
 with NumPy and SciPy. Print counts, predictions and locators for every
 scored case. Use the same input paths for the independent check.
+
+## Direction check after scoring, 2026-12-22
+
+All seven fitted mismatch slopes were negative and mean gain was
+0.001155. Keep the original inconclusive verdict. To isolate the
+hypothesized warning, constrain only the standardized mismatch slope
+to be nonnegative and refit with the same objective and data in each
+primary fold. Check the derivative of the training loss in that direction
+at the separate-gap optimum. If nonnegative, convexity gives an optimum
+at zero, exactly the separate-gap forecast. Verify by bound-constrained
+optimization. No search for a different cutoff or an inverse effect.
