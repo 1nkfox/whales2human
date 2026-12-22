@@ -930,3 +930,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#751](https://github.com/DenisSergeevitch/whales2human/pull/751). No discovery changed. [T-751](theories/failed/tag-order.md) lost to repeating delay order on reused tag clips. No caller or recipient path was established.*
 
+*Reviewed 2026-12-21 in [#752](https://github.com/DenisSergeevitch/whales2human/pull/752). No discovery changed. [T-752](theories/current/clip-provenance.md) measures recording context on reused material. No progress change.*
+

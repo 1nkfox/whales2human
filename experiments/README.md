@@ -17053,3 +17053,25 @@ The independent script reads integer waveforms at the fixed linked
 rows. The follow-up prints a/b rows, target contrast to reference,
 two hits and full-link membership. Expect loudness 8/10 and 12/12.
 
+## Clip provenance
+
+[T-752](../theories/current/clip-provenance.md) ·
+[Plan](clip-provenance-plan.md) · [Challenge](clip-provenance-checks.md)
+
+Place the 27 launch workbooks in [inputs.sha256](inputs.sha256) and matching
+mono FLACs in [may-audio.sha256](may-audio.sha256) under `$D/S04` with
+original file names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/clip_provenance.py "$D" --details
+~~~
+
+Expect `day 1 sw140 10 325 0.74502 0.59162 0.60602 0.63708` and `groupings
+210 observed 0.62988873 0.59996676 tie or beat 31 34`. Day and tag rows give
+hypothesis, group, file and query counts, then scores for pulse, earlier
+sound, level and roughness. Each query line gives hypothesis, file, sheet
+row and Focal, then the four scores. Omit `--details` for summaries. Omit
+lines remove one query file from the average only.
+
