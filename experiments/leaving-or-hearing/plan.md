@@ -8,7 +8,7 @@ A fair comparison needs two moments when the tag can hear. The way up offers one
 
 **Data.** Pressure from S06 and codas from S19A, on 12 tags that have both. Everything on one tag, so no clock between tags is needed.
 
-**Cases.** Dives below 200 m, ten minutes or longer, whose start and end both lie within ten minutes of the hours with listed codas: 40 dives, 9 tags, 5 dates.
+**Cases.** Dives below 200 m, ten minutes or longer, whose start and end both lie within ten minutes of the hours with listed codas: 38 dives, 9 tags, 5 dates.
 
 **Windows.** The first two minutes below 5 m on the way down, and the last two minutes below 5 m on the way up. Codas of any whale count.
 
@@ -17,7 +17,7 @@ A fair comparison needs two moments when the tag can hear. The way up offers one
 - "Tied to coming up" if p ≤ .05 and there are more on the way up.
 - Otherwise "no difference shown".
 
-**Power.** With a coda in 60% of descents and 20% of ascents the test says "tied to leaving" nearly always, see the output of `--plan`.
+**Power.** With a coda in 60% of descents and 20% of ascents the test says "tied to leaving" in 92% of tries, with 30% of ascents in 67%.
 
 **Also planned.** Codas of the wearer and of others. Windows of one and three minutes. The line at 2 and 10 m. Without any one date. Dates as units. Dives of the pairs that left together against the rest is not tested, too few.
 
