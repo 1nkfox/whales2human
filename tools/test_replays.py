@@ -8,6 +8,7 @@ from pathlib import Path
 
 checker = runpy.run_path(str(Path(__file__).with_name("check_replays.py")))
 guide_errors = checker["guide_errors"]
+source_errors = checker["source_errors"]
 GUIDE = """## Spectral entry test
 ```sh
 python3 -I experiments/spectral_entry.py
@@ -28,28 +29,34 @@ class TestSources(unittest.TestCase):
     ledger = "## S-AZORES-ECHO Surface returns\n## S-AZORES-ECHO Foraging clicks\n"
 
     def test_strict_reports_duplicate_with_multiple_hyphens(self):
-        with self.assertRaisesRegex(SystemExit, "S-AZORES-ECHO"):
-            checker["check_sources"](self.ledger)
+        self.assertIn("S-AZORES-ECHO", " ".join(source_errors(self.ledger)))
 
     def test_base_allows_existing_count_but_not_another_copy(self):
         with redirect_stdout(StringIO()) as output:
-            checker["check_sources"](self.ledger, self.ledger)
+            self.assertFalse(source_errors(self.ledger, self.ledger))
         self.assertIn("S-AZORES-ECHO", output.getvalue())
-        with self.assertRaisesRegex(SystemExit, "S-AZORES-ECHO"):
-            checker["check_sources"](self.ledger + "## S-AZORES-ECHO\n", self.ledger)
-        checker["check_sources"]("## S-AZORES-ECHO\n", self.ledger)
+        errors = source_errors(self.ledger + "## S-AZORES-ECHO\n", self.ledger)
+        self.assertIn("S-AZORES-ECHO", " ".join(errors))
+        self.assertFalse(source_errors("## S-AZORES-ECHO\n", self.ledger))
 
     def test_fixing_one_duplicate_cannot_hide_a_different_one(self):
         for key in ("S01", "SP1", "S-LR", "S-Schulz-2008"):
-            with self.subTest(key=key), self.assertRaisesRegex(SystemExit, key):
-                checker["check_sources"](f"## {key} First\n## {key}\n", self.ledger)
+            with self.subTest(key=key):
+                errors = source_errors(f"## {key} First\n## {key}\n", self.ledger)
+                self.assertIn(key, " ".join(errors))
 
     def test_missing_ids_fail_even_with_base(self):
-        with self.assertRaisesRegex(SystemExit, "Missing"):
-            checker["check_sources"]("## Use log\n## Adding credit\n", self.ledger)
+        errors = source_errors("## Use log\n## Adding credit\n", self.ledger)
+        self.assertIn("Missing", " ".join(errors))
 
 
 class TestGuide(unittest.TestCase):
+    def test_section_inserted_in_shell_example(self):
+        text = GUIDE + "```sh\n## Human control\n```sh\n```\n"
+        self.assertIn(
+            "Heading inside shell block: Human control", guide_errors(text, FILES)
+        )
+
     def test_inline_paths(self):
         text = (
             GUIDE + "For details use `python3 -I experiments/waveforms.py --details`."

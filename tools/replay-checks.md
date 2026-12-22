@@ -64,7 +64,11 @@ across unmerged branches.
 After #136 merged, the guide at 9fd51e0 still had bare commands in
 Positive control and Voice marker audit. This PR puts both command
 sequences in shell blocks. The T-1278 command also needs a closing fence
-before the heading for T-1264. The checker verifies the script path in an inline
+before the heading for T-1264. The T-1419 section had landed inside
+the Python input for T-472. Moving it before T-472 restores the original
+example. The checker reports guide and source errors together.
+
+The checker verifies the script path in an inline
 example such as the WhAM details command without treating that example
 as an unfenced shell block. This includes commands wrapped across two lines. Inline examples cannot satisfy the two
 required section checks.

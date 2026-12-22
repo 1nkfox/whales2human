@@ -99,22 +99,21 @@ def source_counts(text):
     )
 
 
-def check_sources(text, baseline=""):
+def source_errors(text, baseline=""):
     current = source_counts(text)
     if not current:
-        raise SystemExit("Missing source IDs in SOURCES.md")
+        return {"Missing source IDs in SOURCES.md"}
     previous = source_counts(baseline)
-    errors = []
+    errors = set()
     for key, count in sorted(current.items()):
         if count < 2:
             continue
         message = f"Repeated source ID {key} in SOURCES.md ({count} headings)"
         if count > previous[key]:
-            errors.append(message)
+            errors.add(message)
         else:
             print("Already present on base:", message)
-    if errors:
-        raise SystemExit("\n".join(errors))
+    return errors
 
 
 def check(guide, base):
@@ -141,15 +140,16 @@ def check(guide, base):
         for problem in sorted(existing & problems):
             print("Already present on base:", problem)
         problems -= existing
-    if problems:
-        raise SystemExit("\n".join(sorted(problems)))
-    print("No new guide errors" if base else "Guide OK")
+    if not problems:
+        print("No new guide errors" if base else "Guide OK")
     baseline = ""
     if base:
         baseline = subprocess.check_output(
             ["git", "show", f"{base}:SOURCES.md"], cwd=ROOT, text=True
         )
-    check_sources((ROOT / "SOURCES.md").read_text(), baseline)
+    problems.update(source_errors((ROOT / "SOURCES.md").read_text(), baseline))
+    if problems:
+        raise SystemExit("\n".join(sorted(problems)))
 
 
 if __name__ == "__main__":
