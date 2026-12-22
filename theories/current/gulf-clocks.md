@@ -74,7 +74,7 @@ Share of planted clock errors that the planned test finds, in runs with 50 to 60
 
 ## Mostly in the first hours
 
-Added after the merge. @DenisSergeevitch [pointed this out](https://github.com/DenisSergeevitch/whales2human/pull/1669) in review, and our own count agrees ([early.py](../../experiments/gulf-clocks/early.py)). Without the pair 4405841 and 4405963, within 120 s, sensor zeros corrected:
+Added after the merge, in [#1795](https://github.com/DenisSergeevitch/whales2human/pull/1795). @DenisSergeevitch [pointed this out](https://github.com/DenisSergeevitch/whales2human/pull/1669) in review, and our own count agrees ([early.py](../../experiments/gulf-clocks/early.py)). Without the pair 4405841 and 4405963, within 120 s, sensor zeros corrected:
 
 | Hours of the window, which starts 3 h after the last tagging | Departures | By chance | p | Arrivals | By chance | p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
