@@ -42,6 +42,14 @@ SECRET_PATTERNS = [
 ]
 
 DEFAULT_MAX_BYTES = 1_048_576  # 1 MiB
+SIZE_EXEMPT_LEDGERS = frozenset({
+    "DISCOVERY_REVIEWS.md",
+    "LOG.md",
+    "SOURCES.md",
+    "experiments/README.md",
+    "theories/current/README.md",
+    "theories/failed/README.md",
+})
 
 
 def run_git(root: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
@@ -108,7 +116,7 @@ def scan_diff(root: Path, base: str, head: str, max_bytes: int) -> list[str]:
             findings.append(f"{rel_path}: could not read blob at {head}")
             continue
         data = blob.stdout
-        if len(data) > max_bytes:
+        if rel_path not in SIZE_EXEMPT_LEDGERS and len(data) > max_bytes:
             findings.append(f"{rel_path}: file size {len(data):,} bytes exceeds {max_bytes:,}-byte limit")
 
         digest = hashlib.sha256(data).hexdigest().lower()

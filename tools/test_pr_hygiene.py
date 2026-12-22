@@ -37,12 +37,13 @@ def main() -> None:
         repo = Path(tmp)
         init_repo(repo, dataset_sha)
 
-        # 1. Clean branch passes
+        # 1. Clean branch passes (even when shared LOG.md exceeds --max-bytes)
         run(["git", "checkout", "-b", "clean-pr", "main"], cwd=repo)
         (repo / "analysis.py").write_text("print('clean')\n", encoding="utf-8")
-        run(["git", "add", "analysis.py"], cwd=repo)
+        (repo / "LOG.md").write_text("row\n" * 600, encoding="utf-8")
+        run(["git", "add", "analysis.py", "LOG.md"], cwd=repo)
         run(["git", "commit", "-m", "Clean PR"], cwd=repo)
-        ok = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "--base", "main", "--head", "clean-pr"])
+        ok = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "--base", "main", "--head", "clean-pr", "--max-bytes", "1024"])
         assert ok.returncode == 0 and "HYGIENE PASS" in ok.stdout, f"{ok.stdout} {ok.stderr}"
 
         # 2. Dirty branch catches extension, size, dataset SHA, local path, and secret
