@@ -67,11 +67,11 @@ print(f"  second reading without 078c after its skip: {len(f)} dives, {((lag < 0
 
 # After the review of #1362: was a third tagged whale of the group already clicking in the minute before an early departure?
 tags["sw15_078c"] = whole
-clock = {t: o for g in m.cs.SHARED_CLICKS["sw15_078"] for t, o in g.items()}        # the only date with more than two tags
+clock = {t: o for g in m.cs.SHARED_CLICKS["sw15_078"] for t, o in g.items()}        # the only date with more than two tags on one clock; 061a and 090c have none
 third = 0
 rows = [q for q in m.joint(clicks) if q[3] in tags]
 for q, early in zip(rows, m.gone(rows, tags)):
     if early and q[0] == "sw15_078":
         at = m.left(*tags[q[3]], q[5] - q[4]) + q[4]
         third += any(((clicks[t][0] + o >= at - 60) & (clicks[t][0] + o < at)).any() for t, o in clock.items() if t not in q[1])
-print(f"  gone before the first click of any tag on that date: {int(m.gone(rows, tags).sum()) - third} of {len(rows)}")
+print(f"  gone with no tag on a known clock clicking in the minute before: {int(m.gone(rows, tags).sum()) - third} of {len(rows)}")

@@ -27,7 +27,8 @@ Same joint starts, by the same rule. A whale leaves when it is last above 10 m.
 
 - **Counts flatter this.** Moved days also have fewer joint starts, 8.1 instead of 14. The fairer comparison is the share, added after the score: 71% against 33%, p = .034.
 - **The 2 m/s estimate was good.** It finds 9 of these 10 and is never wrong the other way. Pressure settles the five it left open: one had left, four had not.
-- **A third whale was clicking in one of the ten**, 078a on 19 March 2015. No tag of the date was clicking in the minute before the other nine. That is 9 of 14, still mixed.
+- **A third whale was clicking in one of the ten**, 078a on 19 March 2015. That leaves 9 of 14, still mixed. Tags 061a and 090c
+  also list clicks, but no clock ties them to the others, so on 2 and 31 March 2015 (7 of the ten) a third whale is not excluded.
 - **Without shared clicks** @yesetsissenov [finds](https://github.com/DenisSergeevitch/whales2human/pull/1384) 7 of 11 gone. In 5 of the 14 the second whale's first click is on both lists.
 - **The four that left after the click are what luck gives** (5.4, p = .78).
 - **The seven starts beside shared clicks lean the result.** They were picked by both whales being under water. Among the others it is 3 of 7.
