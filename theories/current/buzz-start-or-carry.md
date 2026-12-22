@@ -41,6 +41,11 @@ direct arrival at B are unknown.
 | 186a/b · 5–6 Jul 2017 | 75 / 7 | 19 | 9 | 1 | 1 | 0 / 0 | 1 / 0 |
 | Total | 483 / 48 | 123 | 52 | 4 | 3 | 1 / 1 | 2 / 2 |
 
+Even before context matching, group 182 had only eight carryover windows
+and group 186 had seven. Each match needs a distinct carryover target.
+Only group 199 could possibly reach ten matches, so this archive could
+never meet the two-group requirement, whatever the size of the effect.
+
 The counts of potential comparisons precede unique assignment. On 182,
 the two admissible comparisons shared a target. The post-score tally
 of the matching gates leaves the rule and the selected rows unchanged.
