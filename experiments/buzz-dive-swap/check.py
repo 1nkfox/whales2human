@@ -15,7 +15,7 @@ def complete(tag, end):
             and np.isfinite([tag.z[span], tag.x[span], tag.s[span]]).all())
 
 
-def rebuild(a, b):
+def rebuild(a, b, shift):
     pool = []
     last_shallow = -1
     for j, t in enumerate(a.t):
@@ -24,7 +24,7 @@ def rebuild(a, b):
         if not complete(a, j) or a.z[j] < 20:
             continue
         pool.append(j)
-        i = reader["first"](b, t+90)
+        i = reader["first"](b, t+shift+90)
         if i >= len(b.t) or not complete(b, i-1) or not b.u[i]:
             continue
         if not (b.z[i] >= 20 and np.isfinite(b.x[i])):
@@ -39,9 +39,9 @@ def rebuild(a, b):
         choices = [k for k in pool if k < last_shallow and k+5 <= j and a.x[k-1] == a.x[j-1]]
         if choices:
             k = min(choices, key=cost)
-            h = max(u for u in range(i-5, i) if b.t[u]+60 <= t)
+            h = max(u for u in range(i-5, i) if b.t[u]+60 <= t+shift)
             yield (int(b.row[i]), int(a.row[j]), int(a.row[k]), a.x[j], a.x[k], b.x[i],
-                   b.x[h], cost(k)[0], round(b.t[i]-t-60, 1), last_shallow, not any(b.x[i-2:i]))
+                   b.x[h], cost(k)[0], round(b.t[i]-t-shift-60, 1), last_shallow, not any(b.x[i-2:i]))
 
 
 def verify(df):
@@ -60,7 +60,31 @@ def verify(df):
     return np.mean(costs, axis=0)
 
 
-folder, report = map(Path, sys.argv[1:])
+def reconstruct(pair, offset):
+    rows = []
+    for a, b in itertools.permutations(pair):
+        shift = offset if a == pair[0] else -offset
+        out = pd.DataFrame(rebuild(tags[a], tags[b], shift), columns=columns)
+        rows.append(out.assign(A=a, B=b, shift=shift))
+    df = pd.concat(rows, ignore_index=True)
+    keys = ["shift", "A", "B", "cue", "target", "X", "Y", "lag"]
+    joined = df.merge(parent, on=keys, validate="one_to_one")
+    assert len(joined) == len(df)
+    return joined.set_index("target").sort_index()
+
+
+def savings(df, scale):
+    base = np.log(df.H/(1-df.H)).to_numpy()
+    sign = (1-2*df.Y).to_numpy()
+
+    def cost(flags):
+        step = np.log(1.5)*(flags-df.q).to_numpy()
+        return np.logaddexp(0, sign*(base + scale*step)).mean(axis=-1)
+
+    return cost(df.Z) - cost(df.X)
+
+
+folder, report, placement = map(Path, sys.argv[1:])
 root = Path(__file__).resolve().parents[1] / "buzz-direction"
 for name, digest in runpy.run_path(str(root / "score.py"))["FILES"]:
     if hashlib.sha256((folder / name).read_bytes()).hexdigest() != digest:
@@ -68,16 +92,24 @@ for name, digest in runpy.run_path(str(root / "score.py"))["FILES"]:
 reader = runpy.run_path(str(root / "check.py"))
 tags = reader["records"](folder)
 data = pd.read_csv(report)
-results = []
+parent = pd.read_csv(placement).rename(columns={"b_row": "target", "a_row": "cue"})
+parent = parent["shift A B cue target X Y lag H C D F q".split()]
+results, curves, clocks = [], [], []
+grid = np.linspace(0, 1, 1001)[:, None]
 columns = "target cue earlier X Z Y before distance lag run quiet".split()
 for pair in reader["SAMPLES"][3:]:
-    for a, b in itertools.permutations(pair.split()):
-        actual = data[(data.A == a) & (data.B == b)].sort_values("target")
-        expected = list(rebuild(tags[a], tags[b]))
-        np.testing.assert_allclose(actual[columns].to_numpy(float), expected, rtol=0, atol=1e-10)
     group = int(pair.split()[1][:3])
     df = data[data.group == group].sort_values("target")
-    assert set(df.B) == set(pair.split()) == set(df.A)
+    arms = [reconstruct(pair.split(), offset) for offset in (-15, 0, 15)]
+    expected = arms[1].reset_index()
+    assert df[["A", "B"]].reset_index(drop=True).equals(expected[["A", "B"]])
+    fields = columns + ["H", "C", "D", "F", "q"]
+    np.testing.assert_allclose(df[fields].to_numpy(float), expected[fields].to_numpy(float),
+                               rtol=0, atol=1e-10)
+    common = sorted(set.intersection(*(set(arm.index) for arm in arms)))
+    clocks.append([savings(arm.loc[common], 1.) for arm in arms])
+    curves.append(savings(arms[0].loc[common], grid))
+    print("common", len(common), clocks[-1])
     print(group, len(df), "different flags", (df.X != df.Z).sum())
     scores = verify(df)
     first = df.drop_duplicates(["A", "earlier"])
@@ -89,3 +121,8 @@ for pair in reader["SAMPLES"][3:]:
     results.append([*scores, first.saving.mean(), trimmed.saving.mean()])
 assert len(data) == data.target.nunique() and set(data.group) == {241, 245, 255, 259}
 print("verified", len(data), "equal groups H C D R F G / first / trimmed", np.mean(results, axis=0))
+settings = np.mean(list(itertools.product(*clocks)), axis=1)
+print("clock range and losses", settings.min(), settings.max(), (settings <= 0).sum())
+curve = np.mean(curves, axis=0)
+print("all -15 full / grid max / upper bound", curve[-1], curve.max(),
+      curve.max() + math.log(1.5)/(2*(len(grid)-1)))
