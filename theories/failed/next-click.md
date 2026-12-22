@@ -84,7 +84,7 @@ We cannot repair them, so we left them out. We kept 078a with b all day, both wi
 
 No verdict changes. **An earlier version had a column called "corrected" here. It was not a correction.** We had put back 11.23 s, a length borrowed from 091a (*p* .29 for the next gap, .16 for position). That *p* hardly moved for other guesses shows only that the verdict does not depend on the guess. Clicks of 078c and 078d should not be joined with those of 078a and b outside the stretches named above.
 
-Some clocks stay unchecked. We have no sensor file for 078d and the tags of 2018, 2019 and 2021. On 061 and 090 shared clicks hours apart give the same clock to about a tenth of a second, after a steady drift of about 20 ms per hour. In Norway they agree to a second or two only, because the offsets wander while the whales were hundreds of metres apart in depth ([correction](thirty-checks.md#the-sources)). An error that size costs under a tenth of the signal. The pairs of 2018, the Azores and 078c with 078d have them at one time of day only, so a skip elsewhere would go unseen and hide a response.
+Some clocks stay unchecked. We have no sensor file for 078d and the tags of 2018, 2019 and 2021. On 061 and 090 the delay of shared clicks moves steadily by about 20 ms per hour, from clock drift, changing range or both, so hours apart it stays within about a tenth of a second. In Norway they agree to a second or two only, because the offsets wander while the whales were hundreds of metres apart in depth ([correction](thirty-checks.md#the-sources)). An error that size costs under a tenth of the signal. The pairs of 2018, the Azores and 078c with 078d have them at one time of day only, so a skip elsewhere would go unseen and hide a response.
 
 ## Trying to break the null
 
