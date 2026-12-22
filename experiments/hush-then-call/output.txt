@@ -44,3 +44,4 @@ $ review.py clall.txt retag.csv
 without 085a: 19 dives, a coda in the 2 min before 1, in the 2 min after 5; only after 5, only before 1, one-sided p 0.1094
 no listed coda in either window: 14 of 22
 first click at any depth: 23 dives, a coda in the 2 min before 1, in the 2 min after 7; only after 7, only before 1, one-sided p 0.0352
+without the spent dates 100 and 103: 14 dives, a coda in the 2 min before 0, in the 2 min after 4; only after 4, only before 0, one-sided p 0.0625

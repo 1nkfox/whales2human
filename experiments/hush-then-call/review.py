@@ -23,3 +23,7 @@ def dives(tag, v):
 h.dives = dives
 print("first click at any depth: ", end="")
 h.show(h.rows(clicks, codas))
+
+# Asked for by the maintainer: without the two dates that tools/encounters.csv lists as spent, 10 April 2015 and 12 April 2016.
+print("without the spent dates 100 and 103: ", end="")
+h.show([x for x in r if x[0][:8] not in ("sw15_100", "sw16_103")])
