@@ -1804,6 +1804,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1097](https://github.com/DenisSergeevitch/whales2human/pull/1097). No discovery changed. [T-1097](theories/failed/coda-1097.md) Reconstructing the first two intervals from the last two is conditional on the supplied label. The offset has the wrong sign and gives no evidence of listener behavior.
 
+2026-12-22 · @weals-theater · [#1536](https://github.com/DenisSergeevitch/whales2human/pull/1536). No discovery changed. [T-1536](theories/failed/coda-1536.md) Keeping decisions without a complete roll excursion exposed a loss against shared history. The timing of alternating detections gave no reliable advantage.
+
 2026-12-22 · @weals-theater · [#1100](https://github.com/DenisSergeevitch/whales2human/pull/1100). No discovery changed. [T-1100](theories/failed/coda-1100.md) The fractional transfer failed in both archives. An alternative winning on selected slowdowns does not establish a production rule.
 
 2026-12-22 · @weals-theater · [#1525](https://github.com/DenisSergeevitch/whales2human/pull/1525). No discovery changed. [T-1525](theories/failed/coda-1525.md) On five further dates the mean gain reversed with earlier training. Reassigning the gaps still gave slightly lower loss. No recipient inference.
@@ -2478,5 +2480,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526). No discovery changed. [Who waits?](theories/failed/who-waits.md) asks whether the first of two companions to come up waits or the second hurries. In 19 cases on six reused dates neither is shown (place among its own rests .49, p .55, and .44, p .18). Five pairs left within a minute, where the first had stayed longer and the second had not cut its rest, a lead after the score. No progress check moves.*
 
+*Reviewed 2026-12-22 in [#1542](https://github.com/DenisSergeevitch/whales2human/pull/1542). No discovery changed. [T-1542](theories/failed/pace-bracket.md) failed to beat persistence on reused anonymous streams. No listener check passed.*
 
 2026-12-22 · [#1596](https://github.com/DenisSergeevitch/whales2human/pull/1596) · No discovery changed. [T-1596 · Depth band exit](theories/failed/buzz-band-exit.md) lost to movement and buzz history on three of four transfer dates.
