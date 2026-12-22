@@ -30,7 +30,7 @@ A positive gain favours the page's idea. *Found 80%* is the smallest true gain t
 | even-opening | 7 | −.00005 (−.00015 to .00004) | .00013 | .00021 | Had a chance, *but see below* |
 | coda-807 | 3 (5) | .007 (−.345 to .359) | .439 | .047 | **No fair chance** |
 
-**Dates and encounters** (*corrected 2026-12-22*). We first counted each date as separate. Dates at most three days apart are now one encounter, with the mean of its dates. That changes two rows and no verdict. By date they read −2.0 (−7.7 to 3.8), 8.1 for rejected-rhythm and −.019 (−.287 to .249), .359 for coda-807. The other four pages have no dates that close.
+**Dates and encounters** (*corrected 2026-12-22*). We first counted each date as separate. Dates at most three days apart are now counted as one encounter, with the mean of its dates. This is a cautious rule on the calendar, not a record of who was met: on 31 March 2015 the catalogue names units F and U, on 1 April unit S. That changes two rows and no verdict. By date they read −2.0 (−7.7 to 3.8), 8.1 for rejected-rhythm and −.019 (−.287 to .249), .359 for coda-807. The other four pages have no dates that close.
 
 Dropping any one encounter changes no verdict on five pages. **In rejected-rhythm it does in 7 of 10 cases**, from *had a chance* to *excluded by result*: the size found 80% of the time then passes 10 points, though the interval still leaves out a gain of 10. By date nothing changed, so counting dates made this row look firmer than it is.
 
