@@ -18307,3 +18307,38 @@ on 14 dates (.037897) in the original outside-GAL screen. Both scripts
 give 252 triples on 13 dates (.033793, 11 wins) after checking all three
 calls. Use a fresh details path for each run.
 
+## T-798 · Earlier depth
+
+[Result](../theories/failed/depth-trail.md) · [plan](depth-trail-plan.md)
+· [diagnostics](depth-trail-audit.md). Follow [#210 input setup](#recipient-sex)
+for D, including all eight MAT files, both CSVs and the fixed Table 1
+roster. No new manual labels. The selector checks [hashes](inputs.sha256)
+and [additional pins](recipient_sex.py). Tested with Python 3.14,
+NumPy 2.5.5 and SciPy 1.18.1. From repository root
+
+```sh
+R=$(mktemp -d)
+python3 -I experiments/depth_trail.py "$D" > "$R/dev"
+python3 -I experiments/depth_trail.py "$D" --spent > "$R/april"
+python3 -I experiments/depth_trail_check.py "$D" "$R/dev" "$R/april" > "$R/check"
+grep -h '^hindsight' "$R/dev" "$R/april"
+grep -E '^(verified|bound)' "$R/check"
+python3 -I experiments/depth_trail_weight.py "$R/dev" "$R/april"
+```
+
+Expect 13, 1, 48 and 22 verified rows. Development error 0.351 to
+0.516 m, separate 1.004 to 1.649 m. The secondary fitted weight
+0.005516 gives 1.030 m separately. Trial lines list tags, S01 lines,
+onset indices, pulse support, even, prior approach and five-click
+flags, target, onset depth, history, hold, linear and actual depths.
+Summary columns give count, updates, wins, losses then errors in
+report order. The check prints both absolute misses by source lines.
+
+The last two equal-date and omission columns give the minimum error
+at the observed daily update counts and at unrestricted counts.
+Compare each hindsight line to the corresponding independent bound
+line (the latter includes the date). Fields are update count, minimum
+error at that count, minimum over all counts and largest count beating
+history. Expect same-count minima .545, .027, .771 and 1.286 m and
+largest winning counts 8, none, 28 and 6.
+
