@@ -64,6 +64,7 @@ Chosen after the score, and not shown. The lag shrinks from 4.3 s at the bend to
 - Joint means within 60 s by definition, so longer waits are not in here.
 - **Two pairs are left out by a filter the plan does not state.** The scorer needs an earlier time below 50 m, to know when the stay began, and a shared stay of a minute. With every pair last above 10 m within 60 s there are 12, median 4.7 s, 3 within 3 s and 9 within 10 s.
 - **We can vouch for the clocks to about a second**, since the clicks that set them travelled between the whales. @yesetsissenov finds them better than that on 119 and 090, and could not check travel time on 061 and 091. Half of the gaps are of that size or a few seconds more.
+- **Gaps of a few seconds are within the error between two tags.** @yesetsissenov measured the lag between two tags on one whale, where the truth is zero ([#1514](https://github.com/DenisSergeevitch/whales2human/pull/1514)): 2.5 s on one whale and 5.2 s on another, most of the second from the reading of minute depths. Our median of 4.3 s is no larger. A tag farther back also leaves the surface later. We have not repeated this.
 - On a slipped tag a constant shift is only a rough correction once the whale turns steeply down.
 - A follower and two whales with the same habit after the same last breath would look alike. Nothing here separates sight, touch, sound or habit.
 - We had seen the times below 10 m before the plan (8 of 10 within 10 s), though not the bends.
