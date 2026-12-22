@@ -149,7 +149,7 @@ def controls(d):
         tail += loss(BETA, shuffled) <= observed
     print(
         "mixed rows, at least as good, tail",
-        sum(len(i) for i in blocks if np.ptp(x)),
+        sum(len(i) for i in blocks if np.ptp(x[i])),
         tail,
         (tail + 1) / 2000,
     )

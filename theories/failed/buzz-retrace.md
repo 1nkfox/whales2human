@@ -73,9 +73,11 @@ this family of updates.
 - Without backtracking in the previous three minutes, 477 windows
   remained and F lost .000820 to C.
 - Rotating the cue within direction and UTC half hour matched or beat
-  F in 691/1,999 draws (add-one tail .346). All windows belonged to
-  mixed blocks. This preserves local counts but can disrupt relationships
-  with motion. The fitted forecasts and q stayed fixed.
+  F in 691/1,999 draws (add-one tail .346). Of 634 windows, 624 were
+  in blocks with both earlier and later marks. Rotation could not change
+  the other 10 windows in nine single-class blocks. It preserves local
+  counts but can disrupt relationships with motion. The fitted forecasts
+  and q stayed fixed.
 - Moving A's clock by −20 and +20 s and refitting gave 635 and 637
   windows, saving .001316 and .002228 over C. Of 506 and 490 shared B
   decisions, 130 and 131 changed class. These are stresses, not measured
