@@ -36548,7 +36548,7 @@ python -s -E experiments/missed_click_slope.py $T --score
 python -I experiments/missed_click_slope_check.py $T
 ```
 
-Expect **11 of 402**, then **907** EC1 codas removed by the screen, then **READING: 6 of 6 survive**. The last line needs no packages and gives the same slopes after the screen. `--control 6` takes about 45 minutes on six processes, `--score` about 35 minutes and the last line two. The first two take seconds.
+Expect **11 of 402**, then **907** EC1 codas removed by the screen, then **BY DATE: 6 of 6 survive** (the first version's test) and, with dates up to 3 days apart joined, **READING: 2 of 6 survive, ['EC1', 'SH']**. The last line needs no packages, gives the same slopes after the screen and the same groups by encounter. `--control 6` takes about 45 minutes on six processes, `--score` about 35 minutes and the last line two. The first two take seconds.
 
 ## T-1290 · Final-gap slowdown and turn latency
 
