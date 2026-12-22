@@ -28,6 +28,7 @@ LO, HI, TOL, NMIN = 0.35, 2.5, 0.15, 20
 STEP, BUSY, HALF = 0.05, 1.0, 0.4  # median change of log gap; other marks per second; gaps with a mark halfway
 LAST = 20181210  # later tables are held out; the visit from 17 December 2018 runs into 2019
 NEAR, FAR = (2, 6), (18, 30)  # hours; two clock hours apart leaves at least one hour between trains
+EVEN = 0.005  # s; clicks this close to an even beat over a whole train are a machine's
 SEED = 1218
 
 
@@ -115,7 +116,7 @@ def trains(t, nmin=12):
 
 def table(t, runs):
     """start, end, clicks, median gap, spread of log gap, median step of log gap, other marks per s, gaps with a mark
-    halfway (a train of every second click has them where the skipped clicks survive)."""
+    halfway (a train of every second click has them where the skipped clicks survive), s off an even beat."""
     rows = []
     for x in runs:
         g = np.diff(t[x])
@@ -123,10 +124,12 @@ def table(t, runs):
         span = t[x[-1]]-t[x[0]]
         mid = t[x[:-1]]+g/2
         k = np.clip(np.searchsorted(t, mid), 1, len(t)-1)
+        beat = np.arange(len(x))
+        off = t[x]-np.polyval(np.polyfit(beat, t[x]-t[x[0]], 1), beat)-t[x[0]]
         half = np.minimum(abs(t[k]-mid), abs(t[k-1]-mid)) < .075*g
         rows.append((t[x[0]], t[x[-1]], len(x), np.median(g), l.std(), np.median(abs(np.diff(l))),
-                     (x[-1]-x[0]+1-len(x))/span, half.mean()))
-    return np.array(rows).reshape(-1, 8)
+                     (x[-1]-x[0]+1-len(x))/span, half.mean(), off.std()))
+    return np.array(rows).reshape(-1, 9)
 
 
 def redraw(t, rng, block=10.):
@@ -138,6 +141,23 @@ def redraw(t, rng, block=10.):
 
 def good(r):
     return (r[:, 2] >= NMIN) & (r[:, 5] < STEP) & (r[:, 6] < BUSY) & (r[:, 7] < HALF)
+
+
+def machines(r):
+    """Trains on an even beat, and trains of the same date within 1% of that beat."""
+    even = good(r) & (r[:, 8] < EVEN)
+    out = even.copy()
+    day = r[:, 0]//86400
+    for d, g in r[even][:, [0, 3]]:
+        out |= (day == d//86400) & (abs(np.log(r[:, 3]/g)) < .01)
+    return out
+
+
+def stepped(t, rng, block=600.):
+    """Every 10 min the clock may be off by whole seconds, -3 to 6, as often as the check of the click table found."""
+    n = int(t[-1]//block)+1 if len(t) else 0
+    off = np.where(rng.random(n) < 60/236, rng.choice([-3, -2, -1, 1, 2, 3, 4, 5, 6], n), 0)
+    return np.unique(t+off[(t//block).astype(int)]) if n else t
 
 
 def date(path):
@@ -163,7 +183,8 @@ def files(data, held):
                 whole = False
             (out if whole else bad).append(f or data/'raw'/name)
     if bad:
-        raise SystemExit(f'{len(bad)} of {len(out)+len(bad)} tables are missing or changed (first: {bad[0].name}); fetch them again')
+        raise SystemExit(f'{len(bad)} of {len(out)+len(bad)} tables are missing or changed (first: {bad[0].name}); '
+                         'fetch them again')
     return out
 
 
@@ -181,6 +202,9 @@ def self_test():
                     assert str(e).startswith(f'{n} of {n} tables'), e
                 else:
                     raise AssertionError('a partial folder was accepted')
+    t = np.sort(np.r_[np.arange(40)*.504, 100+np.cumsum(.504*(1+.02*np.random.default_rng(1).standard_normal(40)))])
+    r = table(np.round(t/.008)*.008, trains(np.round(t/.008)*.008))
+    assert machines(r[:1]).all() and r[1, 8] > EVEN, r
     print('self-test passed')
 
 
@@ -190,19 +214,25 @@ def one_day(f):
     q = redraw(t, np.random.default_rng(d))
     r = table(t, trains(t))
     r[:, :2] += t0
+    moved = stepped(t, np.random.default_rng(d))
+    s = table(moved, trains(moved))
+    s[:, :2] += t0
     own = np.zeros(24)
     for a, b, n in r[good(r)][:, :3]:
         own[min(23, int((a-t0)//3600))] += n
     rate = np.bincount(np.minimum(t//3600, 23).astype(int), minlength=24)-own
-    return r, table(q, trains(q)), np.c_[t0/3600+np.arange(24), rate]
+    return r, table(q, trains(q)), np.c_[t0/3600+np.arange(24), rate], s
 
 
-def hours(r, rate):
+def hours(r, rate, guard=True, since=0):
     """One row per clock hour with a train: visit, hour, median log pace, month, hour of day, log other marks."""
-    r = r[good(r)]
+    r = r[good(r) & ~(guard & machines(r))]
     r = r[np.argsort(r[:, 0])]
     day = r[:, 0]//86400
     visit = np.cumsum(np.r_[True, np.diff(day) > 2])
+    first = {v: day[visit == v][0] for v in np.unique(visit)}
+    keep = np.array([first[v] >= since for v in visit])  # whole visits that began earlier are left out
+    r, visit = r[keep], visit[keep]
     h = r[:, 0]//3600
     marks = dict(rate)
     out = []
@@ -277,7 +307,7 @@ def returns(H, apart=.2):
     return np.array(out).reshape(-1, 2)
 
 
-def score(H, steady):
+def score(H, steady, unguarded, moved):
     print(f'{len(H)} hours with a train, {len(set(H[:, 0]))} visits')
     show('main, 2 to 6 h', pairs(H, NEAR))
     for a in ((1, 1), (7, 12), FAR, (42, 54)):
@@ -287,6 +317,8 @@ def score(H, steady):
           f'p {flip(d):.5f}')
     show('others with like noise', pairs(H, NEAR, marks=True))
     show('without trains steadier than 1%', pairs(steady, NEAR))
+    show('machines left in', pairs(unguarded, NEAR))
+    show('clock steps added', pairs(moved, NEAR))
     show('factor two ignored', pairs(H, NEAR, fold=True))
     show('only 0.45 to 0.75 s', pairs(H, NEAR, band=(.45, .75)))
     show('only 0.75 to 1.15 s', pairs(H, NEAR, band=(.75, 1.15)))
@@ -375,7 +407,7 @@ def planted(args):
     G[:, 2] = mu+np.sqrt(1-share)*(G[:, 2]-mu)+np.sqrt(share)*sd*rng.standard_normal(b.max()+1)[b]
     d = list(by_visit(pairs(G, NEAR)).values())
     e = decay(G)
-    return len(d), flip(d, 2000) < .01, len(e), flip(e, 2000) < .05
+    return len(d), flip(d, 2000) < .01, len(e), flip(e, 2000) < .025
 
 
 def power(H, seeds=100):
@@ -401,16 +433,20 @@ if __name__ == '__main__':
         with Pool(3) as pool:
             z = pool.map(one_day, files(a.data, a.held_out), chunksize=5)
         np.savez(store, real=np.concatenate([x[0] for x in z]), null=np.concatenate([x[1] for x in z]),
-                 rate=np.concatenate([x[2] for x in z]))
+                 rate=np.concatenate([x[2] for x in z]), steps=np.concatenate([x[3] for x in z]))
     if a.step == 'gaps':
         gaps(a.data)
     if a.step in ('score', 'power'):
         z = np.load(store)
-        H, r, visit = hours(z['real'], z['rate'])
+        since = dt.date(2019, 1, 1).toordinal() if a.held_out else 0
+        H, r, visit = hours(z['real'], z['rate'], since=since)
         if a.step == 'score':
             print(f"{len(r)} trains kept; {good(z['null']).sum()} from marks at random times")
             neighbours(r)
             keep = z['real'][z['real'][:, 5] >= .01]
-            score(H, hours(keep, z['rate'])[0])
+            m = z['real'][machines(z['real'])]
+            print(f'{good(m).sum()} trains left out as machines, on {len(set(m[good(m), 0]//86400))} dates')
+            score(H, hours(keep, z['rate'], since=since)[0], hours(z['real'], z['rate'], False, since)[0],
+                  hours(z['steps'], z['rate'], since=since)[0])
         else:
             power(H)

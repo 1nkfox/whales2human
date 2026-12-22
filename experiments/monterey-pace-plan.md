@@ -2,6 +2,8 @@
 
 @yesetsissenov with Claude (Opus 5.6, Claude Code) · 2026-12-22 · plan, frozen before any table after 10 December 2018 was opened
 
+**Read with the [changes before scoring](#changes-before-scoring--22-december-2026) at the end.**
+
 We wanted to know whether a sperm whale keeps its own click pace for hours, so that pace marks the animal.
 **One hydrophone cannot show that.** It hears trains of clicks, and nothing tells us that two trains an hour apart come from
 one whale. What it can show is narrower: whether the pace heard now says something about the pace heard hours later in the
@@ -137,3 +139,49 @@ incomplete download could have spent the one held-out score. `trains` and `gaps`
 1,443 held-out tables are there with the content of commit `3b83f194` ([names and git hashes](monterey-pace-tables.txt),
 read from the listing of the archive alone). `monterey_pace.py test DATA_DIR` checks the refusal. No rule, number or
 threshold of the plan changed.
+
+## Changes before scoring · 22 December 2026
+
+Made on tables up to 10 December 2018. No later table was opened. Where this section differs from the plan above, it wins.
+Output of the changed program: [monterey-pace-development-2.txt](monterey-pace-development-2.txt).
+
+**1. One reservation, two plans.** The [164 visits](https://github.com/DenisSergeevitch/whales2human/pull/1670) from
+17 December 2018 on are shared with [#1673](https://github.com/DenisSergeevitch/whales2human/pull/1673), which asks whether
+slow clicking is heard less by night. Each plan opens them once. This one prints nothing by night and day, #1673 nothing about
+how alike hours are. The two p values are one family, .05 in all, .025 for each plan. #1673 already uses .025. Here the main
+test and its noise check keep the stricter .01, and decay moves from .05 to .025. Whoever scores second says so.
+
+**2. Visits that began before 2019 are left out**, because our train finder had already run on 11 to 31 December 2018. At most 160
+of the 164 visits remain.
+
+**3. The condition for opening is not met as written.** We wanted the check of the click table to find that most listed clicks are
+sperm whale clicks. [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) could not say: its judging failed its own
+control twice. It did find a real pulse at 93% of listed clicks. We therefore narrow the claim. Every outcome in the table above
+is about **trains of clicks at a sperm whale's pace**, not about whales, until a person who knows the sound has checked a sample.
+
+**4. What #1670 found, and whether it reaches this test**
+
+| Finding | Here |
+| --- | --- |
+| The released table keeps 98% of steady trains near 0.5 s and 46% near 0.62 s | Avoided. We build trains from the daily detections, with one limit on the change between gaps (15%) at every pace. |
+| A machine repeats every 0.500 s on nine dates | **Reached us.** 58 of its trains on three July 2016 dates had passed. New guard below. |
+| The daily files and the originals differ by whole seconds, -3 to +6, in 60 of 236 half-minutes | Harmless. We put such steps into every development table, drawn anew every 10 minutes, off in a quarter of them. The gain stays 0.179. |
+
+**5. Guard against machines.** Marks are timed in steps of 8 ms, so the 0.500 s machine jitters by 1.6% per gap and our earlier
+check (trains steadier than 1%) missed it. But a machine keeps to an even beat over a whole train and a whale drifts off it.
+Of 8,798 trains, 85 stay within 5 ms (SD) of an even beat, 14 lie between 5 and 10 ms and the rest further. So a train under
+5 ms is left out, with all trains of that date within 1% of its gap. This removes 94 trains on 7 dates, among them unknown
+machines at 0.40, 0.86, 1.06 and 2.0 s. The limit was chosen on these counts. An uneven machine would still pass.
+
+| Development, 2 to 6 h | Visits | Closer in the same visit | Gain | Correlation |
+| --- | --- | --- | --- | --- |
+| plan above | 111 | 99 | 0.181 | 0.58 |
+| **with the guard, now the main test** | **111** | **99** | **0.179** | **0.58** |
+| with the guard and clock steps | 111 | 99 | 0.179 | 0.58 |
+| with the guard, others with like noise | 108 | 92 | 0.144 | 0.57 |
+
+Decay with the guard: larger at 2 to 6 h than a day later in 46 of 67 visits, mean 0.109.
+
+**6. Power** with the guard and the new limit for decay, 110 visits (84 usable), 100 tries each: a shared part of 40% of the
+variance passes the main test in 88% and both tests in 49%; 50% passes in 98% and 74%. With nothing shared the main test passed
+in 2%. So the claim that pace fades by the next day may well stay open even if the main test passes.
