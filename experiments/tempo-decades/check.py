@@ -34,7 +34,7 @@ for r in csv.DictReader(open(sys.argv[2], encoding="utf-8-sig", newline="")):
 pacific = defaultdict(list)
 for r in csv.DictReader(open(sys.argv[3], encoding="utf-8-sig", newline="")):
     n = int(float(r["nclicks"]))
-    if len(r["date"]) == 10 and 3 <= n <= 10 and float(r["duration"]) > 0:
+    if r["clan_name"] != "#N/A" and len(r["date"]) == 10 and 3 <= n <= 10 and float(r["duration"]) > 0:
         pacific[r["clan_name"], n].append((int(r["year"]), r["loc"] + r["date"], log(float(r["duration"]))))
 for (clan, _), v in pacific.items():
     mid = st.median(x for *_, x in v)
