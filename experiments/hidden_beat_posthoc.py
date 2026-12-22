@@ -220,6 +220,28 @@ def coverage(tags):
     return out
 
 
+def edges(tags):
+    """At the edges of the wearer's bouts, a hidden coda has the wearer on one side only. For every bout with a known
+    beat at that edge: is the first coda of this kind beyond it one usual interval away? Counts for the wearer's own
+    outermost codas, hidden in turn, and for far and near codas: bouts with such a coda, and how many fit."""
+    out = np.zeros((3, 2), int)
+    for t in tags:
+        for bout in np.unique(t.bout):
+            s = t.start[t.bout == bout]
+            for way in (1, -1):  # after the last coda, before the first
+                x = np.sort(way * s)
+                if len(x) > hb.LEAST + 1:
+                    out[0] += 1, hb.BEAT[0] < (x[-1] - x[-2]) / np.median(np.diff(x[:-1])[-hb.AROUND :]) < hb.BEAT[1]
+                if len(x) > hb.LEAST:
+                    beat = np.median(np.diff(x)[-hb.AROUND :])
+                    for row, far in ((1, True), (2, False)):
+                        y = way * t.others[(t.far == far) & (t.their_bout == bout), 0]
+                        y = y[y > x[-1] + 1]
+                        if len(y):
+                            out[row] += 1, hb.BEAT[0] < (y.min() - x[-1]) / beat < hb.BEAT[1]
+    return out
+
+
 def describe(cohorts):
     for name, tags in cohorts.items():
         near = [p[p[:, 0] == 0] for p in map(places, tags)]
@@ -238,6 +260,8 @@ def describe(cohorts):
                 "{:.2f} {:.2f} {:.2f}".format(*np.percentile(x.sum(1), (25, 50, 75))) for x in (own, far, every)
             )
         )
+        ends = "; ".join(f"{hit} of {n} ({100 * hit / max(n, 1):.0f}%)" for n, hit in edges(tags))
+        print(f"  one beat beyond the wearer's bout: its own outermost codas, hidden; far codas; near codas: {ends}")
         where = coverage(tags)
         print(
             f"  near codas: {where[0]} overlap the wearer; between two of its codas {where[1]} with a known beat, {where[2]} without; {where[3]} before its first or after its last coda of a bout; {where[4]} in bouts without it"
