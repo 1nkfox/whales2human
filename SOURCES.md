@@ -1450,6 +1450,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Danikanik · [#1428](https://github.com/DenisSergeevitch/whales2human/pull/1428) | [Who bends first?](theories/current/who-bends-first.md) | Reuse [S06](#s06-depth-and-posture) p, pitch, head and fs of 11 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b), hashes in [inputs.sha256](experiments/who-bends-first/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). At the maintainer's request [departures-061.csv](experiments/who-bends-first/departures-061.csv) includes p and pitch of 061b and 061c for about two minutes around three departures (Jacobs et al., CC BY 4.0). |
 | 2026-12-22 | @Danikanik · [#1528](https://github.com/DenisSergeevitch/whales2human/pull/1528) | [One depth in one dive?](theories/failed/same-depth.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 13 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b, 133a/b), hashes in [inputs.sha256](experiments/same-depth/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), 133b from shared codas of [S19A](#s19a-retagged-deployment) (#1452), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). No traces included. |
 | 2026-12-22 | @ZabelinK · [#1531](https://github.com/DenisSergeevitch/whales2human/pull/1531) | [T02 · Exchanging two middle pulses](theories/failed/pulse-swap.md) | Reuse Gubnitsky, Mevorach, Gero, Gruber and Diamant, Project CETI and DSWP [S04](#s04-may-recordings). Pinned 27 launch worksheets and 19 role-assigned recordings. Decode 14 mono files on two reused May 2018 dates including one disputed-file sensitivity. No audio or annotations distributed. |
+| 2026-12-22 | @Danikanik · [#1540](https://github.com/DenisSergeevitch/whales2human/pull/1540) | [Taking turns at the surface](theories/failed/dive-in-turns.md) | First use of [S-GOC](#s-goc-gulf-of-california-depth-tags), depth of eight whales tagged 27 March and 2 April 2007, GPS for distances. Both dates now count as development. Hashes in [inputs.sha256](experiments/dive-in-turns/inputs.sha256). CC0. Included: starts and ends of 252 dives, no depth traces. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -7365,4 +7366,16 @@ pitch, p and fs using [#429](https://github.com/DenisSergeevitch/whales2human/pu
 offsets. Add 1870.17, 3833.84, 2466.84 and 1449.72 seconds to second
 tags of 119ab, 061bc, 078ac and 090ab respectively.
 [File pins](experiments/gap-sweep/files.sha256).
+
+## S-GOC Gulf of California depth tags
+
+**Ladd M. Irvine, Bruce R. Mate, Daniel M. Palacios and Tomas M. Follett** (2019), [Data from: Sperm whale dive behavior characteristics derived from intermediate-duration archival tag data](https://doi.org/10.5441/001/1.rj857167), Movebank Data Repository, CC0 1.0.
+Paper: Ladd Irvine, Daniel M. Palacios, Jorge Urbán and Bruce Mate (2017), [Ecology and Evolution 7, 7822–7837](https://doi.org/10.1002/ece3.3322).
+Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2human/pull/1540).
+
+- Depth once a second in steps of 1 m and Fastloc GPS, times in UTC. No sound, no acceleration.
+- Ten recovered tags. Tagged 27 March 2007: 4405963, 4405841, 4405843, 4400837, mostly within about 2 km of each other while their records overlap in the first two days. Tagged 2 April 2007: 4400829, 4405883, 4405910, 4405922, mostly kilometres apart. The two tags of 2008 do not overlap.
+- The table `accessory` of 4405963 has 4 breaks, the longest 50 s. The other nine have none.
+- Used by the project so far: both dates of 2007 in [T-1540](theories/failed/dive-in-turns.md).
+- Depth file: [`accessory.csv.zip`](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content) (46,329,250 bytes, SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`). Derived and kept here: the 252 deep dives of four whales in [dives.csv](experiments/dive-in-turns/dives.csv).
 
