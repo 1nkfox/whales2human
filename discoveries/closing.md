@@ -57,4 +57,6 @@ A [timing stress test](../theories/current/pivot-stress.md) moved at most one in
 
 [Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md) · [Clan length-split qualification](closing-clan-ceiling.md)
 
+A [learned counting and duration clock](../theories/failed/w01-count-clock.md) tracks click number, elapsed time and recent tempo. Adding the 100 ms trigger to it did not give stable held-out gains. With Dominica training the change on Pacific dates was −0.050 bits per coda. With Pacific leave-one-year-out training it was +0.026, with an interval including zero. The sign flips with regularisation.
+
 On the narrower question of warning **before** the last marked click (one or two clicks still to come), the slowdown beat two controls on the Dominica development dates but not in the main Pacific collection. See the [advance-warning comparison](../theories/failed/advance-warning.md).

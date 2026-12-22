@@ -27498,3 +27498,30 @@ See [S01](../SOURCES.md#s01-dominica-dialogues),
 
 [Result and replay](ornament-time.md) · [Exploratory plan](ornament-time-plan.md). On 13 reused S01 dates, 31 ornamented codas have a change only afterwards and 24 only beforehand. The adjusted contrast stays positive across every maximum pairing on the pooled recordings, but 1,376 of 8,192 whole-date orientations give at least as large an absolute contrast. Selecting one recorder per date can remove the sign guarantee.
 
+## W01 against a counting and duration clock
+
+[Result](../theories/failed/w01-count-clock.md) · [Plan](w01-count-hazard-plan.md).
+Inputs: [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv`,
+[S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv` v2 and
+[S03](../SOURCES.md#s03-galapagos-codas), checked against `inputs.sha256`
+by the scripts. The coverage note also uses [S782M](../SOURCES.md#s782m-mediterranean-dialects)
+(https://osf.io/download/hvj6k/, SHA-256 `67148f6e…2d71`) and
+[S28V](../SOURCES.md#s28v-caribbean-repertoires) `rsos211737_si_002.xlsx`
+(SHA-256 `0fbb7f49…3c8`). Python 3.10+ with NumPy. The checker also needs
+SciPy and the coverage note needs pandas. No manual steps.
+
+```sh
+python3 -I experiments/w01_count_hazard.py --dominica "$S01" --pacific "$S02" --galapagos "$S03" --dates
+python3 -I experiments/w01_count_hazard_check.py "$S01" "$S02" "$S03"
+python3 -I experiments/w01_count_hazard_diag.py "$S01" "$S02"          # post hoc
+python3 -I experiments/w01_count_hazard_coverage.py "$S782M" "$S28V"
+```
+
+Expect 115 Dominica and 354 Pacific eligible codas and 970 Pacific
+opportunities. Gains R2−W are −0.04967 for S01→S02 and +0.02615 for
+Pacific leave-one-year-out, with 95% date intervals −0.20568 to
++0.09799 and −0.04634 to +0.10322. The S03 gain is −0.04393, and the last
+line reads `VERDICT: FAIL`. The checker prints the same losses and
+`recount verdict: FAIL`. Coverage gives 9 eligible codas with 0 misses
+for S782M and 161 eligible with 12 triggered and 0 misses for S28V.
+
