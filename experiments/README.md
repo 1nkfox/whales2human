@@ -37775,3 +37775,14 @@ python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.
 
 About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
 
+## The Dominica catalogue on later tags
+
+[Hear · held re-check](hear-catalogue/README.md) ([plan](hear-catalogue/plan.md)). Rhythm-and-tempo templates frozen on 2005–2012 [S01](../SOURCES.md#s01-dominica-dialogues) catalogue codas are scored against the 2014–2016 [S19A](../SOURCES.md#s19a-retagged-deployment) `guy_coda_type` labels. An exploratory split by year on [S02](../SOURCES.md#s02-pacific-codas) follows. Set `D` to the folder holding `S01/` and `pacific_coda_data.csv`.
+
+```sh
+python3 -I experiments/hear_catalogue.py --dominica $D/S01/DominicaCodas.csv --retag $D/S01/retag.csv --pacific $D/pacific_coda_data.csv
+python3 -I experiments/hear_catalogue_check.py $D/S01/DominicaCodas.csv $D/S01/retag.csv
+```
+
+Expect 3,874 test codas on 14 dates: accuracy 0.9128 (0.8968–0.9374), count only 0.6267, tempo families 0.9674 vs 0.7472, lowest date 0.8324, `VERDICT (Hear . held re-check): CONFIRMED`. The Pacific line gives 0.7376 on 10,544 codas. The recount prints `RECOUNT VERDICT: CONFIRMED`.
+
