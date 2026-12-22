@@ -164,7 +164,7 @@ def main():
     if args.cases:
         fields = ("pair A B ar br lag cue pre flat median last first second rise y "
                   "p_H p_C q p_F gain").split()
-        d[fields].to_csv(sys.stdout, index=False, float_format="%.12g")
+        d[fields].to_csv(sys.stdout, index=False, float_format="%.12g", lineterminator="\n")
 
 
 if __name__ == "__main__":
