@@ -103,10 +103,11 @@ def credit(z):
     return .5 if abs(z) <= 1e-10 else float(z > 0)
 
 
-def unrestricted(scores, names, ids):
+def unrestricted(scores, names, ids, distinct=True):
     # Post hoc. Enforce different names, with no supplied pair.
     z = scores[0, :, None] + scores[1, None, :]
-    np.fill_diagonal(z, -np.inf)
+    if distinct:
+        np.fill_diagonal(z, -np.inf)
     best = z >= z.max()-1e-10
     return float(best[ids.index(names[0]), ids.index(names[1])])/best.sum()
 
@@ -138,6 +139,8 @@ def score(d, examples):
         ids = sorted(set(y))
         refs = [np.median(p["peak"][train][y == name]) for name in ids]
         joint.append(unrestricted(-abs(lag[:, None]-refs), names, ids))
+        joint.append(unrestricted(-abs(lag[:, None]-refs), names, ids, False))
+        joint.append(credit((lag[0]-lag[1])*(centers[0]-centers[1])))
         print(d, i, j, *names, len(a), len(b), *outcomes, *hits, *joint)
         yield set(names) == {"5560", "5561"}, outcomes + hits + joint
 

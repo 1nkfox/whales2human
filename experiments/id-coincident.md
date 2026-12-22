@@ -66,6 +66,15 @@ and peak 20 (19 outright wins and two half credits). Peak credits
 by date were 5, 7, 2, 5.5, 0.5 and 0, averaging 67.36% across dates.
 The last two dates together yield just half a credit in three pairs.
 
+Allowing both tracks to take the same name reduces peak credit to
+16.5/24 (57.36% across dates). All 3.5 credits gained by requiring
+distinct names come from 5560/5561. Simply putting the two supplied
+names in the order of their training medians and the tracks in the
+order of their delays also gives 23/24 credits (83.33% across dates).
+Relative order can work without resolving absolute identity. Five of
+six dates each have a single observed unordered name pair. A separate
+FFT calculation verified the peak comparisons.
+
 The cropped tracks, coda type and click assignments are given. Several
 pairs share the same two labels, and catalogue assignment itself used
 acoustic cues including pulse spacing. Neither the supplied-name score
@@ -87,5 +96,6 @@ OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_coincident.py ../inputs
 
 Each pair line prints the date, two clip numbers, labels, anchor counts,
 four order credits, three independent joint hits and four post hoc
-credits. Model order follows the table. Peak has no independent hit
+credits, followed by peak allowing repeats and supplied-name rank.
+Model order follows the table. Peak has no independent hit
 column. The second pass retains close anchors.
