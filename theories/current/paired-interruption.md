@@ -35,9 +35,25 @@ An independently written Decimal computation with a separate reader
 and prefix match reproduced the five date funnels through near
 entry. A post hoc check using all 216 stable focal prefixes before
 clock and linkage exclusions also found zero near onsets on their
-own views. Thus relaxing those gates alone cannot uncover a native
-near onset among these prefixes. A near entry visible only on an
-unmatched companion view remains unresolved.
+own views.
+
+### Companion-view check after review
+
+@abarsegov's follow-up tested whether the clock and uniqueness
+requirements hid a near onset on the companion tag. We independently
+recounted all 216 stable focal prefixes against every nonfocal prefix
+on the opposite tag with both opening gaps within 1 ms, allowing all
+clock offsets and all candidate matches. There were 91 focal prefixes
+with at least one possible companion (4, 6, 33, 48 and 0 by date in
+table order). With each view anchored on its own third mark and the
+focal period carried to both, zero first starts in the same REC fell
+5–25 ms before the projected fourth click on either view. [Review comment](https://github.com/DenisSergeevitch/whales2human/pull/1701#issuecomment-7966492916) · [Audit](https://github.com/abarsegov/whales2human/blob/020d6555ffd98bc17fa3bb0b58600b0f8a253df1/experiments/paired-entry-ceiling.md)
+
+The reviewer's broader audit also dropped caller labels, REC boundaries
+and the first-start restriction. It reports 189 candidate edges, 132
+disjoint pairs and zero near starts. These counts bound marked onsets
+under the audit's rules. Later clicks from an already active caller
+would require a different exposure test. [Audit](https://github.com/abarsegov/whales2human/blob/020d6555ffd98bc17fa3bb0b58600b0f8a253df1/experiments/paired-entry-ceiling.md)
 
 The rule uses the preceding two within-coda gaps and fixes the
 projected beat before looking at suffixes. Simultaneous coda views

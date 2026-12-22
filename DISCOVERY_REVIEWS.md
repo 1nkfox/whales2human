@@ -2631,7 +2631,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
-2026-12-22 · @SeiOkami · [#1701](https://github.com/DenisSergeevitch/whales2human/pull/1701) · No discovery changed. The [T-451 paired interruption audit](theories/current/paired-interruption.md) found no qualifying near onset among 64 paired prefixes, leaving the attribution comparison without exposed cases.
+2026-12-22 · @SeiOkami · [#1701](https://github.com/DenisSergeevitch/whales2human/pull/1701) · No discovery changed. The [T-451 paired interruption audit](theories/current/paired-interruption.md) found no qualifying near onset among 64 paired prefixes or among 91 with any gap-compatible companion after removing alignment and uniqueness requirements, following @abarsegov's review. The attribution comparison still has zero exposed cases.
 
 *Reviewed 2026-12-22 in [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452). No discovery changed. [Last minute, new pair](theories/failed/last-minute-new-pair.md) tried to test the two leads of #1405 on 133a and 133b, a pair not used there but on an already scored date, by a plan pushed before the download. The pair never left the surface together after a shared stay (0 of 4), so there is no verdict. No progress check moves.*
 
