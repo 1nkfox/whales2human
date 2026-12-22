@@ -30297,9 +30297,9 @@ agreement 83 versus 84. Its drop-one-date fits use type means from all
 the scorer's (0.3000), which refits type means on the subset. No manual
 steps.
 
-## T-PRNUM · Crowd pause
+## T-1276 · Crowd pause
 
-[T-PRNUM](../theories/failed/crowd-pause.md) follows its [frozen plan](crowd-pause-plan.md). Input: Assayag et al.'s
+[T-1276](../theories/failed/crowd-pause.md) follows its [frozen plan](crowd-pause-plan.md). Input: Assayag et al.'s
 table ([S19A](../SOURCES.md#s19a-retagged-deployment)) at `$D/S14/`; the scorer checks its SHA-256. It uses the
 standard library and `exchange_core.py`. The recount needs NumPy (tested with Python 3.13.18, NumPy 2.5.3).
 

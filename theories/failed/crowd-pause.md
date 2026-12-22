@@ -1,7 +1,7 @@
-# T-PRNUM · Do whales pause longer when several others are calling?
+# T-1276 · Do whales pause longer when several others are calling?
 
-[PR #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @fatalbazuka with Claude (Anthropic, Opus 5.6)
-· [Plan, frozen before scoring](../../experiments/crowd-pause-plan.md) · [Replay](../../experiments/README.md#t-PRNUM--crowd-pause)
+[PR #1276](https://github.com/DenisSergeevitch/whales2human/pull/1276) · @fatalbazuka with Claude (Anthropic, Opus 5.6)
+· [Plan, frozen before scoring](../../experiments/crowd-pause-plan.md) · [Replay](../../experiments/README.md#t-1276--crowd-pause)
 · parent [T02](../current/shared-rhythm.md) · **exploratory, reused recordings**
 
 **No sign of it.** After hearing two or more other voices, a whale's next pause was if anything
