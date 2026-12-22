@@ -75,6 +75,7 @@ The model cannot see eddies smaller than about 9 km. We also withdraw one [earli
 - **Whales close together in direction** were the weak point of the [first result](shared-course.md#weak-points). With pairs at least 15 degrees apart the new season gives a shared velocity of +0.39 (0.27 to 0.49), and +0.27 (0.15 to 0.48) for the forecast given own movement. For this season that doubt is answered.
 - **A turning lander** would move all whales the same way round. Whales on opposite sides moved opposite ways round, product -0.59 (-0.95 to -0.43) on six days.
 - **One heavy day.** 10 September 2018 holds 47% of the weight. Without it +0.46 (0.31 to 0.55), without the next day too +0.43 (0.25 to 0.59). Of 26 station-days 20 are above 0.
+- **Is the shared depth only a matter of range?** No, not in this season. Strangers from two other days at the same ranges from the recorder correlate +0.01, which leaves +0.23 (0.16 to 0.57) for real pairs. In 2019-2020 such strangers reach +0.21, so there [range may explain it](shared-depth.md#is-it-only-the-range). Made after scoring.
 - **How long it lasts.** Whales in different recordings, which may be the same whale again, swim alike up to 1.5 hours apart (+0.31, 0.17 to 0.34), weakly at 1.5 to 4 hours (+0.11, 0.00 to 0.15), and not at 4 to 12 hours, where the value is even slightly negative (-0.16, -0.17 to 0.00).
 
 ## Weak points

@@ -1,6 +1,6 @@
-# Whales that hunt together hunt at similar depths
+# Whales that hunt together hunt at similar depths, at one site
 
-Sperm whales in a group keep [one course](shared-course.md) while they hunt. **At any one minute they also hunt at similar depths.** A drift towards the depth of its neighbours [failed](group-keeps-course.md) in a third season.
+Sperm whales in a group keep [one course](shared-course.md) while they hunt. **At any one minute they also hunt at similar depths.** This held in the season we had set aside for the test, but [there it may be a matter of range alone](#is-it-only-the-range). In the two seasons before, it is not. A drift towards the depth of its neighbours [failed](group-keeps-course.md) in a third season.
 
 Owner @abarsegov, with a Claude Code agent. [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257), builds on the shared course. The plan came first, but its forecast [looked ahead](#the-forecast-does-not-settle-it), so read that part as exploratory. Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
 
@@ -16,6 +16,7 @@ Before scoring we knew one number about test depths: the median depth difference
 | Correlation of depths, same minute | +0.40 (0.18 to 0.64) | **+0.36 (0.15 to 0.79)**, 1,818 pair-minutes on 30 station-days |
 | Same, without the heaviest day, 15 June 2020 | | +0.21 (0.13 to 0.34) |
 | Same minute, after removing what range explains | +0.37 (0.16 to 0.60) | +0.19 (0.04 to 0.54) |
+| **Beyond strangers at [the same range](#is-it-only-the-range)** | **+0.42 (0.20 to 0.65)** | **+0.14 (-0.13 to 0.55)**, without 15 June 2020 -0.01 (-0.16 to 0.10) |
 | Whales in recordings 2 to 4 hours apart | -0.02 | +0.04 (-0.09 to 0.24) |
 | Neighbours' depth and a whale's next two minutes, given its own depth and movement, as planned | +0.08 (-0.01 to 0.15) | +0.13 (0.06 to 0.26), 656 forecasts on 17 station-days |
 | Same, with nothing from the future | +0.03 (-0.08 to 0.13) | +0.13 (0.06 to 0.25), 629 forecasts on 16 station-days |
@@ -27,6 +28,20 @@ Intervals are 95% and resample station-days. **One day, 15 June 2020, supplies a
 **How long it lasts we cannot say.** Depths in recordings less than an hour apart are alike too (+0.37), and at one to two hours still a little (+0.21), but those can be the same whale heard again. Only within one recording do we know that there are two.
 
 **One prediction failed.** We expected the neighbours' vertical speed to be useless within ±0.2. The interval reaches 0.30, so that question is open.
+
+## Is it only the range?
+
+Whales of a group are often about equally far from the lander. If depth goes with range, for example because deep whales are heard further away, then any two whales at those ranges share a depth. We had removed a parabola in range. @yesetsissenov asked for more: compare with whales from **other days at the same ranges**.
+[`same_range.py`](../experiments/adeon/same_range.py) puts two such strangers, from two different days and within 10% of the ranges, in the place of each real pair.
+
+| Season | Real pairs | Strangers at the same ranges | Real minus strangers |
+| --- | --- | --- | --- |
+| 2017-2018, scored later under [its own plan](group-keeps-course.md) | +0.24 | +0.01 | **+0.23 (0.16 to 0.57)** |
+| 2018-2019, exploratory | +0.41 | 0.00 | **+0.42 (0.20 to 0.65)** |
+| 2019-2020, the planned test | +0.35 | **+0.21** | +0.14 (-0.13 to 0.55) |
+| 2019-2020 without 15 June 2020 | +0.20 | **+0.21** | -0.01 (-0.16 to 0.10) |
+
+**So the planned test does not show a shared depth beyond range.** Without its heaviest day nothing is left. The two other seasons do show one, and there range explains nothing. We do not know why depth goes with range in 2019-2020 only. These comparisons were made after all three scores.
 
 ## The forecast does not settle it
 
@@ -45,6 +60,7 @@ So we compare with neighbours borrowed from another recording of the same day. T
 | 2018-2019, range as a line | +0.04 | -0.02 | 0.23 |
 
 **This does not reach the usual bar.** The depth of whales in recordings up to 1.5 hours earlier does not explain the effect in 2019-2020 (+0.19, 0.10 to 0.33), but in @palsol's simulation that control leaves +0.03 to +0.06 by itself.
+**With the ranges of both whales in the forecast** the effect shrinks from +0.13 to +0.07 (0.00 to 0.20), and with their squares to +0.04 (-0.04 to 0.18). @yesetsissenov found the same.
 By phase of the dive nothing is clear: sinking whales +0.12 (-0.02 to 0.27), level +0.09 (-0.04 to 0.23), rising +0.01 (-0.13 to 0.24). All of these checks were made after the main test.
 
 The simplest reading is one food layer. **This is not evidence that a whale listens.** **The recordings of 2017-2018 then failed to show the drift**: +0.04 (-0.03 to 0.26), p = 0.26 against the same day. The shared depth itself [held there](group-keeps-course.md).
