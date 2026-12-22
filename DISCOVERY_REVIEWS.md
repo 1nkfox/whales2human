@@ -546,6 +546,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1246](https://github.com/DenisSergeevitch/whales2human/pull/1246). No discovery changed. [Pause and role](theories/current/pause-and-role.md) uses spent observations. Conditional association. No new check on the progress bar.*
 
 *Reviewed 2026-12-22 in [#1294](https://github.com/DenisSergeevitch/whales2human/pull/1294). No discovery changed. [T02 · Both roles’ pauses](theories/current/role-clocks.md) measures local labels at known starts. The timing gain shrank on refitting with past controls and no listener was identified.*
+
+*Reviewed 2026-12-22 in [#1316](https://github.com/DenisSergeevitch/whales2human/pull/1316). No discovery changed. [The two recorders](theories/current/pause-across-tags.md) agree on all 250 gap decisions but disagree on 13 local role changes. Overlaps contribute to the gain on reused annotations. No independent caller or listener check moved.*
 *Reviewed 2026-12-21 in [#516](https://github.com/DenisSergeevitch/whales2human/pull/516). No discovery changed. [T-516](theories/current/may-own-cycle.md) applied the unchanged [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) own-cycle model to the independent May 2018 S04 tags. At equal time since the wearer's own last coda, wearer starts within 2 s after a non-wearer coda end had HR 0.68 (31 vs E_own 39.8; rotation p 0.006), and HR was below 1 on both dates. Review correction 1 reads the omitted overlapping sw140b views for the duplicate screen and excludes 16 more sw140a wearer rows as disputed credits (14 fewer cases); earlier version HR 0.64 (31 vs E_own 42.2; p 0.002). A post hoc sensitivity without the two uncertain-assignment sheets gives HR 0.70 with an interval including 1. Removing IPI-near cues (#71 band) gives HR 0.55, within matched random removals, unlike #465. Review correction 4 stops the rotation null from moving duplicate-flagged rows, which the observed rules never let act as cues: E_rot 58.48 → 58.21, rotation p unchanged at 0.006, verdict unchanged; a post hoc null that also wraps rotated last clicks into the cluster gives E_rot 58.23, p 0.006. It is supported as an exploratory transfer of a timing residual, with 35% approximate power and sw140b dominant. A timing association on reused recordings with an unmerged parent moves no progress-bar check.*
 *Reviewed 2026-12-21 in [#532](https://github.com/DenisSergeevitch/whales2human/pull/532). No discovery changed. In [prolonging an entered coda](theories/current/prolong.md), another voice starting during the tag wearer's coda barely changed the wearer's per-click stop odds once its own click count, gaps and previous coda length were held fixed (odds ratio 0.93, date jackknife 0.71–1.23, rotation p 0.41, held-out gain −0.0001 nats per click). The result is inconclusive on reused recordings, so the progress bar is unchanged. Revised after the recount by @siriusfreak (post hoc, exploratory): the near-null depends on the gap covariate (1.32 without it); most entries are near-simultaneous starts (median 0.32 s after the wearer's onset); a late-entry split (0.43) is not read as an effect because it disappears without the gap covariates and within 1+1+3 codas; the refutation rule would fire only about half the time under no effect; and the comparison with [#42](https://github.com/DenisSergeevitch/whales2human/pull/42) is a reanalysis of the same recordings, not an independent check. Verdict unchanged; no discovery changed.*
 
@@ -1492,6 +1494,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#856](https://github.com/DenisSergeevitch/whales2human/pull/856). No discovery changed. [T-856](theories/failed/hellenic-substitute.md) missed its coverage threshold on reused archive labels and cannot identify a listener.*
 
+*Reviewed 2026-12-22 by @venglov ([#1321](https://github.com/DenisSergeevitch/whales2human/pull/1321)). No discovery changed. [Gap order](theories/failed/depth-order.md) failed to improve listener depth forecasts on both panels. W02 concerns the caller. No progress check changed.*
+
 *Reviewed 2026-12-21 in [#858](https://github.com/DenisSergeevitch/whales2human/pull/858). No discovery changed. [T-858](theories/failed/yield-diversity.md) tests archival sample selection and finds no transferable advantage for larger recordings.*
 
 *Reviewed 2026-12-21 in [#859](https://github.com/DenisSergeevitch/whales2human/pull/859). No discovery changed. [T-859](theories/failed/six-edges.md) compares edges after six clicks and leaves the W04 prediction untouched.*
@@ -2003,6 +2007,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1279](https://github.com/DenisSergeevitch/whales2human/pull/1279). No discovery changed. The [T-515 audit](theories/failed/buzz-ceiling.md) bounds one adjustment on reused pairs. It supplies no independent listener evidence.*
 
+*Reviewed 2026-12-22 in [#1312](https://github.com/DenisSergeevitch/whales2human/pull/1312). No discovery changed. The [two within-wearer pairs](theories/current/minimal-vowels.md) come from one recording and allow no comparison of subsequent roles at the primary limits. The [additional tests](experiments/vowel-pairs/README.md) concern spectral labels and at most one discordance.*
+
 *Reviewed 2026-12-20 in [PR #321](https://github.com/DenisSergeevitch/whales2human/pull/321). No discovery changed. The [glider example](theories/current/glider.md) had one projected collision and no independent source identities. Moving one centre a pixel changed the outcome.*
 
 *Reviewed 2026-12-22 ([#1289](https://github.com/DenisSergeevitch/whales2human/pull/1289)). No discovery changed. In Dominica, the late gaps of [W04](discoveries/fourth-click.md)’s sharp sevens [repeat across bouts](discoveries/fourth-click-tails.md) (.085 against .225 for real neighboring calls merged). Accidental merging is an unlikely main source. Selective merging and a longer coda type remain open, and the recordings are reused.*
@@ -2042,6 +2048,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22, [#1269](https://github.com/DenisSergeevitch/whales2human/pull/1269). No discovery changed. [Peak placement](theories/failed/peak-placement.md) missed the minimum gain over B's history. No progress check changed.*
+
+*Reviewed 2026-12-22 in [#1325](https://github.com/DenisSergeevitch/whales2human/pull/1325). No discovery changed. [Before the final click](theories/failed/before-final.md) had only one later start just after the ending. The overlap checks do not establish preparation or revise the paired changes in [W03](discoveries/paired-starts.md).*
+
 *Reviewed 2026-12-22 in [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). No discovery changed. The [blind recount of the W04 transfer hits](theories/current/w04-recount.md) located none of the 7 hits in the public audio checked under its frozen rule, so it neither confirms nor weakens [W04](discoveries/fourth-click.md). It stays open for audio or click times.*
 
 
@@ -2058,3 +2067,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 · [#1306](https://github.com/DenisSergeevitch/whales2human/pull/1306) · @apodgaiko.* No discovery changed. [T02 late click load](theories/failed/late-click-load.md) raised held-date error on reused annotations. No listener check passed.
 
+*Reviewed 2026-12-22 in [#1313](https://github.com/DenisSergeevitch/whales2human/pull/1313). No discovery changed; progress unchanged. [External gap-end calibration](theories/failed/burst-end-calibration.md) uses Kogia sima, not Physeter, and rejects an 80% timing-eligibility floor (214/383 retrospective pairs still future at earliest gap confirmation, 191/383 with 100 ms more latency). No validated listener or movement outcome, no claim of biological replication or contradiction of the source coordination study.*
+
+
+
+
+*Reviewed 2026-12-22 in [#1278](https://github.com/DenisSergeevitch/whales2human/pull/1278). No discovery changed and the bar stays. [Planted following](theories/failed/listener-power.md) in four retired listener tests: all pass at w = 0.5. At the authors' step quarter step and third gap miss one condition each, so they were blind there, and third gap would still have been retired with a 0.25 pull present.*
