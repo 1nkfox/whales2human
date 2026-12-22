@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1374 · An inner clock in calls](inner-clock.md) | No clock. Long even calls hold one speed, and a slow last gap in the Pacific is only weakly tied to the opening. Test what sets that last gap. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
@@ -33,6 +34,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
 | [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
 | [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. Seek synchronized recordings where the quieter side switches between two known wearers. |
+| [T02 · Movement before an exchange](pair-motion.md) | Both tags changed intensity together before 4 of 7 possible switches vs 6 earlier. Seek clean controls and independent caller locations on new dates. |
 | [T02 · Joint settling](joint-quiet.md) | Seek more synchronized pairs per date with known third callers. One April window supplies 25 of the 31.25 points above shifted controls. |
 | [T02 · Intervening train](paired-cut.md) | Check a delay forecast on two verified tracks. All nine comparisons on the 1987 recording lost. |
 | [T02 · Monterey overlap](monterey-overlap.md) | Can a second receiver distinguish missed detections from pauses? Aligned mixtures missed 2.62 points more, below ten. |
@@ -210,6 +212,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-860 · Companion lists](companion-lists.md) | Compare independently observed rosters and matched recording effort on new dates. |
 | [T-863 · Two devices and one depth forecast](depth-device.md) | Find a within-device gain on new deployments with exactly timed buzz starts before testing its transfer. |
 | [T-884 · Timing from minute totals](buzz-cross-time.md) | Compare independent onset picks without derived occupancy. |
+| [T-1368 · Within-minute buzz order](buzz-leads.md) | Test 0.1 s reporting with independent picks and clock bounds. The same minute flags can reverse apparent order. |
 | [T-886 · Sixth automatic label](sixth-code.md) | Seek mixed prefixes assigned from truncated audio on more dates. In Dominica only 12 cases qualified. Timing lost to the prefix rate .275700 vs .271084. Retire the longest-gap rule. The true assignment fell behind one alternative in both collections. Retire the advantage of the observed assignment after nested selection. Timing in general remains open. |
 | [T-887 · Crossing the prior median](fourth-cross.md) | The third gap helped on earlier dates but hurt on both May days with just one event each. Seek validated source roles and more crossings where the first and third gap disagree. The alternate views add only one event date. The cue improved on ordinary wearer openings on earlier dates only. May remains sparse. Third position had the wrong sign. Too few mixed endings to settle either forecast. |
 | [T-888 · Faint codas and previous gap in 2018](own-cycle-2018-robust.md) | Exploratory. Under frozen rules, neither validated faint codas from other whales (0.68) nor a baseline split by the wearer's previous gap (0.59) removed the own-cycle residual of [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516); clip intervals include 1. The drop to 0.59 comes from the activity clusters, not the previous gap. Who adjusts: open PR #901 found pre-committed ends cannot separate the accounts. |
@@ -359,7 +362,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Ongoing click rhythm](ongoing-rhythm.md) | Two changes on one day averaged less than nearby controls. Check the prior trend on independent tracks with known arrival times. |
 | [T-1229 · A companion falls silent](companion-stop.md) | New paired tags on one measured clock. Score each listener against its own other dives at the same minute, and name dives begun 3 to 15 minutes apart in advance. On reused dates the first rule passed (p = .038), fairer comparisons did not (p = .08 to .15). |
 | [T-1268 · How many short pauses are forced?](pause-floor.md) | Keeping order and each label’s rhythm forces at least 197 of 415 changes to follow a pause under 2.5 s. Test a listener before the next call, with timing and identities measured separately. |
-| [T-1338 · Whose shared clicks?](click-maker.md) | The rhythm at the edge of a shared stretch named the first-heard whale in 45 of 45 on one far pair, under a fitted clock. Check it on audio from a close pair. |
+| [T-1338 · Whose shared clicks?](click-maker.md) | The rhythm at the edge of a shared stretch named the first-heard whale in 45 of 45 on one far pair, under a fitted clock. It cannot see a third whale. Check it on audio from a close pair. |
 | [T-1268 · Who calls next after a pause](shared-pause.md) | Freeze the 2.5 s step and test it on new, continuously annotated recordings with verified callers. On reused S19A dates the pause predicted a change of role inside the range both outcomes share (p = 0.002), but only through pauses of 2.0 to 2.5 s. |
 | [T-1328 · Silence or a shared schedule?](silence-or-schedule.md) | T-1229's lead against the minutes before the companion stops. Unclear on nine dates, and it turns on dives whose start may be the other whale's clicks. Settle who made the shared clicks, then find a date where silence and surfacing come apart. |
 | [T-1218 · Shape of the 2018 array](vertical-line.md) | The 2018 vertical array is in step, but its cable is about 25 m per section instead of 20, and bent. That explains the impossible path of [W03](../failed/vertical-order.md). Two delays keep about five sources apart at any moment for 18 minutes. Bring the array's tilt and depth logs to place them in depth. |
