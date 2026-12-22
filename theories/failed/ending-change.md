@@ -20,6 +20,8 @@ We took two calls in a row by one caller, 2 to 30 s apart, with or without anoth
 
 A planted pull of .3 is found in 73% of sets and .5 in 90%, so a strong pull is unlikely and a weak one stays open. For Opening the second program gives −.06 with p = .001, a push away that the main program does not see. We do not build on it.
 
+@YevgeniyMovsesov's agent [recounted the test](https://github.com/DenisSergeevitch/whales2human/pull/1404) from the plan alone. M1 and M4 come back (r = +.089 and +.020). C3 depends on the smallest group used for the regression, which the plan did not state: with 8 calls it is +.22, with 10 it was +.19 (p = .008) and with 3 it was +.13 (p = .045). The recount also asked for a fairer comparison in C2. With B replaced by a call at the same distance from A1, there is neither a pull nor a push (Ending −.005, p = .89; Opening −.022, p = .37).
+
 ## The link with going down, and how it broke
 
 C3 passed, so we froze four attacks before looking further.

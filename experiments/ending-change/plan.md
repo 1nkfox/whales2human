@@ -34,6 +34,10 @@ The planted test of C2 found a pull of one half in only 17% of sets. Seven dates
 - C2 now takes the replacement for B from another caller anywhere on the same tag, at the time of B moved by one random offset of 30 to 600 s per tag. This keeps how endings follow each other. Dates are weighted by the square root of their pairs.
 - C2 passes with p < .0167 against 2,000 such offsets and the same sign on more than half of the dates. It then speaks about these dates and not about dates in general.
 
+## Stated after a comment
+
+The regression for Ending uses groups of one tag, type and click count with at least 8 calls, as in #1388. This plan had not repeated the number.
+
 ## Checks
 
 A second program with its own reader, ranks in place of standardized values and medians by date for C1 and C2.

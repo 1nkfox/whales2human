@@ -8,6 +8,7 @@ Python 3.11 or newer with NumPy, SciPy and pandas. Tested on 3.14.11, 2.5.5, 1.1
 python3 -I experiments/ending-change/score.py "$D/retagged/codas.csv" "$D/S06" --planted
 python3 -I experiments/ending-change/score.py "$D/retagged/codas.csv" "$D/S06" --real
 python3 -I experiments/ending-change/check.py "$D/retagged/codas.csv"
+python3 -I experiments/ending-change/same_distance.py "$D/retagged/codas.csv"
 python3 -I experiments/ending-change/move.py "$D/retagged/codas.csv" "$D/S06"
 python3 -I experiments/ending-change/interval.py "$D/retagged/codas.csv" "$D/S06"
 python3 -I experiments/ending-change/move_check.py "$D/retagged/codas.csv" "$D/S06"
