@@ -2,6 +2,8 @@
 
 A failed prediction rules out a particular explanation under particular conditions. A new sensor, a new population or a different prediction time may open a better test. Record how it differs.
 
+Looking for a question to test? The [map of the failed theories](../failure-map.md) groups these pages by what they asked and what stopped them.
+
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-1241 Recent buzz and a brief stroke peak](buzz-pulse.md) | 37/319 vs 28/319 but Brier loss rose from .094643 to .094793. | Check actual arrivals and ongoing effort. |

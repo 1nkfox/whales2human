@@ -116,7 +116,7 @@ def draw():
         for s in r["sources"].split():
             by_source[c["question"], s] += 1
             sources[s] += 1
-    print(len(info), "pages,", sum(r["indexed"] == "0" for r in info), "without an index row,",
+    print(len(info), "pages,", sum(r["indexed"] == "0" for r in info), "not the first link of an index row,",
           sum(not r["sources"] for r in info), "without a linked source\n")
     table(["Question", "Pages", *DEFEATS],
           [[q, sum(both[q, d] for d in DEFEATS), *(both[q, d] for d in DEFEATS)] for q in QUESTIONS]
@@ -124,7 +124,7 @@ def draw():
     top = [s for s, _ in sources.most_common(12)]
     table(["Source", "Pages", *QUESTIONS],
           [[s, sources[s], *(by_source[q, s] for q in QUESTIONS)] for s in top])
-    print("Without an index row:", " ".join(r["page"] for r in info if r["indexed"] == "0"))
+    print("Not the first link of an index row:", " ".join(r["page"] for r in info if r["indexed"] == "0"))
 
 
 def main():
