@@ -29117,6 +29117,52 @@ test prediction, outcome and last history row on both tags.
 [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) · [plan](noise-wearer-join-plan.md) · [report and exact replay](../theories/failed/noise-wearer-join.md). Pinned S82R Results.xlsx, run `python3 experiments/noise_wearer_join.py "$D/Results.xlsx" --events "$D/events.csv"` then `python3 experiments/noise_wearer_join_verify.py "$D/Results.xlsx" "$D/events.csv"`. Expect 630 eligible, 491 matched cases, 4,752 control uses, prior-label difference +.0116253 vs .05 floor, earlier-window difference −.0808290, descriptive sign-flip 62/128. No actual received-noise inference or biological replication.
 
 
+## W01 threshold against a continuous gap
+[Result](../theories/failed/w01-count-clock.md) (T-1177) · [Plan](w01-count-hazard-plan.md).
+The plan and the frozen scorer call the rival R2 a counting and duration
+clock. Post hoc, after independent review: R2 holds log elapsed time to
+clicks j−1 and j, which fixes the current gap, so it already sees that
+gap's length continuously.
+Inputs: [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv`,
+[S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv` v2 and
+[S03](../SOURCES.md#s03-galapagos-codas), checked against `inputs.sha256`
+by the scripts. The coverage note also uses [S782M](../SOURCES.md#s782m-mediterranean-dialects)
+(https://osf.io/download/hvj6k/, SHA-256 `67148f6e…2d71`) and
+[S28V](../SOURCES.md#s28v-caribbean-repertoires) `rsos211737_si_002.xlsx`
+(SHA-256 `0fbb7f49…3c8`). Python 3.10+ with NumPy. The checker also needs
+SciPy. The coverage note and the optional S28V count in the second review
+script need pandas. No manual steps.
+```sh
+python3 -I experiments/w01_count_hazard.py --dominica "$S01" --pacific "$S02" --galapagos "$S03" --dates
+python3 -I experiments/w01_count_hazard_check.py "$S01" "$S02" "$S03"
+python3 -I experiments/w01_count_hazard_diag.py "$S01" "$S02"          # post hoc
+python3 -I experiments/w01_count_hazard_coverage.py "$S782M" "$S28V"
+python3 -I experiments/w01_count_hazard_review.py "$S01" "$S02"        # post hoc, after review
+python3 -I experiments/w01_count_hazard_review2.py "$S01" "$S02" "$S28V"   # post hoc, after second review
+```
+The review script builds only on the checker. It reprints every safeguard
+and diagnostic, along with `71/74` Dominica training hits. Whole-year 95%
+intervals are −0.17779 to +0.07021 (A) and −0.04259 to +0.09272 (B).
+Coda-weighted gains are −0.04519 and +0.00773.
+The second review script also builds only on the checker. It splits each
+gain into trigger clicks and other opportunities: A −0.04386 and −0.00581,
+B −0.00941 and +0.03556. On the 17 trigger misses W loses 102.71 bits and R2
+68.53 in A (75.79 and 64.29 in B). It refits R2 as R1 plus log(elapsed to j /
+elapsed to j−1), called R2r, and W the same way (Wr). At ridge 10⁻⁶ R2r and R2
+agree (3.44578 and 3.44580 in A, 2.62416 in B). At ridge 1 R2r scores 3.31249
+(A) and 2.56045 (B), and the gains R2r−Wr are +0.01011 and −0.00546.
+R2's gap term separates trigger clicks only partly: 80 of 359 (S01 and S02
+pooled) lie above every other opportunity. With the optional S28V workbook it prints eligible codas by length
+`{9: 113, 10: 39, 11: 4, 12: 5}`: only the five 12-click codas could miss,
+and none triggered.
+Expect 115 Dominica and 354 Pacific eligible codas and 970 Pacific
+opportunities. Gains R2−W are −0.04967 for S01→S02 and +0.02615 for
+Pacific leave-one-year-out, with 95% date intervals −0.20568 to
++0.09799 and −0.04634 to +0.10322. The S03 gain is −0.04393, and the last
+line reads `VERDICT: FAIL`. The checker prints the same losses and
+`recount verdict: FAIL`. Coverage gives 9 eligible codas with 0 misses
+for S782M and 161 eligible with 12 triggered and 0 misses for S28V.
+
 ## Last buzz of the dive
 [Result](../theories/failed/last-buzz.md) · [Frozen plan](last-buzz-plan.md). Place `buzz_events.csv` (from `data/dswp/`) and `buzz_features.csv` (from `data/ceti2024/`) of the [Zaffina et al. release 8ae26d8](../SOURCES.md#s590z-dominica-feeding-buzzes) in an external directory `D`. Both scripts check the SHA-256 digests before reading. Tested with Python 3.14, NumPy, SciPy and pandas.
 ```sh
