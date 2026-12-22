@@ -14,11 +14,84 @@ import argparse
 import sys
 from collections import Counter
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
+
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import blind_audio_w01_replay_table as rt  # noqa: E402
+
+
+def count_within_horizon(gaps: list[float], k: int, horizon: float = 1.00) -> int:
+    """Count clicks arriving within `horizon` s after click k+1 along gap sequence `gaps`."""
+    tot = 0.0
+    c = 0
+    for g in gaps[k:]:
+        tot += g
+        if tot <= horizon + 1e-12:
+            c += 1
+        else:
+            break
+    return c
+
+
+def suffix_perm_null_h10(
+    rows: list[dict],
+    thresh: float = rt.THRESH_DEFAULT,
+    min_len: int = 12,
+    horizon: float = 1.00,
+):
+    """Post hoc h10 suffix permutation null: fix g[:8], shuffle g[8:] within each train independently."""
+    sub = [r for r in rows if r["n_clicks"] >= min_len and len(r["gaps"]) >= 9]
+    if not sub:
+        return None
+    obs_hits = obs_iss = hz_mismatches = 0
+    by_cluster = Counter()
+    for r in sub:
+        g = r["gaps"]
+        k = next((i + 1 for i in range(7, len(g)) if g[i] >= thresh), None)
+        if k is not None:
+            j_clk = k + 1
+            if j_clk not in r["hz"]:
+                continue
+            obs_iss += 1
+            by_cluster[r["cluster"]] += 1
+            hit_hz = int(r["hz"][j_clk][1] <= 2)
+            hit_gap = int(count_within_horizon(g, k, horizon) <= 2)
+            if hit_hz != hit_gap:
+                hz_mismatches += 1
+            obs_hits += hit_hz
+    obs_rate = obs_hits / obs_iss if obs_iss else float("nan")
+    rng = np.random.default_rng(rt.SEED)
+    perm_rates = []
+    for _ in range(rt.N_PERM):
+        ph = pi = 0
+        for r in sub:
+            g = r["gaps"]
+            suf = list(g[8:])
+            rng.shuffle(suf)
+            pg = g[:8] + suf
+            k = next((i + 1 for i in range(7, len(pg)) if pg[i] >= thresh), None)
+            if k is not None:
+                pi += 1
+                ph += int(count_within_horizon(pg, k, horizon) <= 2)
+        if pi > 0:
+            perm_rates.append(ph / pi)
+    p_val = (
+        (1 + sum(1 for pr in perm_rates if pr >= obs_rate - 1e-12)) / (1 + len(perm_rates))
+        if perm_rates
+        else 1.0
+    )
+    return {
+        "obs_hits": obs_hits,
+        "obs_issued": obs_iss,
+        "obs_rate": obs_rate,
+        "perm_mean": mean(perm_rates) if perm_rates else float("nan"),
+        "p_perm": p_val,
+        "hz_mismatches": hz_mismatches,
+        "by_cluster": dict(sorted(by_cluster.items())),
+    }
 
 
 def print_train_detail(label: str, rows: list[dict], thresh: float = rt.THRESH_DEFAULT):
@@ -150,6 +223,21 @@ def main():
     # Pooled S08 6ch (DEV + R2, 2 dates)
     s08_6ch_pool = dev + sel(r2, "S08_R2", "6ch", "primary")
     rt.summarize_collection("POST HOC S08 6ch pooled (S08_DEV + S08_R2, 2 dates)", s08_6ch_pool)
+
+    # Post hoc h10 (fixed 1.00 s horizon) suffix permutation check (treats trains within a date as independent)
+    print("\n--- Post hoc h10 suffix permutation null (>=12; treats trains within a date as independent) ---")
+    for lbl, grp in (
+        ("S08_DEV (array_codas.py, 2017-07-19)", dev),
+        ("S08_R2-6ch (2017-07-31)", sel(r2, "S08_R2", "6ch", "primary")),
+        ("S08 6ch pooled (DEV+R2, 2 dates)", s08_6ch_pool),
+    ):
+        ph = suffix_perm_null_h10(grp, min_len=12)
+        if ph:
+            print(
+                f"  {lbl}: obs={ph['obs_hits']}/{ph['obs_issued']} ({ph['obs_rate']:.3f}) "
+                f"vs perm_mean={ph['perm_mean']:.3f} (p={ph['p_perm']:.4g}) "
+                f"hz_gap_mismatches={ph['hz_mismatches']} by_date={ph['by_cluster']}"
+            )
 
     # Pooled Caribbean thr=10, T_end=1.0 (S62R R1 primary + S62R_R2 thr10 + S04_R2 thr10)
     carib_10 = (

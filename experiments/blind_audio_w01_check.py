@@ -325,7 +325,60 @@ def perm_check(label, rows, seed=20261222, n_perm=1000):
         if pi > 0:
             rates.append(ph / pi)
     pval = (1 + sum(1 for x in rates if x >= obs_r - 1e-12)) / (1 + len(rates)) if rates else 1.0
-    print(f"  [check PERM {label}] obs={obs_h}/{obs_i} ({obs_r:.3f}) perm_mean={(mean(rates) if rates else float('nan')):.3f} p={pval:.4g}")
+    print(f"  [check PERM end {label}] obs={obs_h}/{obs_i} ({obs_r:.3f}) perm_mean={(mean(rates) if rates else float('nan')):.3f} p={pval:.4g}")
+
+
+def perm_h10_check(label, rows, seed=20261222, n_perm=1000, horizon=1.00):
+    sub = [r for r in rows if r["n"] >= 12 and len(r["gaps"]) >= 9]
+    if not sub:
+        return
+
+    def n_within(gaps, k):
+        s = 0.0
+        cnt = 0
+        for g in gaps[k:]:
+            s += g
+            if s <= horizon + 1e-12:
+                cnt += 1
+            else:
+                break
+        return cnt
+
+    obs_h = obs_i = mismatches = 0
+    by_cl = defaultdict(int)
+    for r in sub:
+        g = r["gaps"]
+        k = next((i + 1 for i in range(7, len(g)) if g[i] >= CUT), None)
+        if k is not None and (k + 1) in r["horiz"]:
+            obs_i += 1
+            by_cl[r["cl"]] += 1
+            hz_hit = int(r["horiz"][k + 1][1] <= 2)
+            gap_hit = int(n_within(g, k) <= 2)
+            if hz_hit != gap_hit:
+                mismatches += 1
+            obs_h += hz_hit
+    obs_r = obs_h / obs_i if obs_i else float("nan")
+    rng = np.random.default_rng(seed)
+    rates = []
+    for _ in range(n_perm):
+        ph = pi = 0
+        for r in sub:
+            g = r["gaps"]
+            tail = list(g[8:])
+            rng.shuffle(tail)
+            pg = g[:8] + tail
+            k = next((i + 1 for i in range(7, len(pg)) if pg[i] >= CUT), None)
+            if k is not None:
+                pi += 1
+                ph += int(n_within(pg, k) <= 2)
+        if pi > 0:
+            rates.append(ph / pi)
+    pval = (1 + sum(1 for x in rates if x >= obs_r - 1e-12)) / (1 + len(rates)) if rates else 1.0
+    print(
+        f"  [check PERM h10 {label}] obs={obs_h}/{obs_i} ({obs_r:.3f}) "
+        f"perm_mean={(mean(rates) if rates else float('nan')):.3f} p={pval:.4g} "
+        f"hz_gap_mismatches={mismatches} by_cl={dict(sorted(by_cl.items()))}"
+    )
 
 
 def audit_rows(tag, recs):
@@ -353,6 +406,7 @@ def run_group(label, sub):
     loco_check(label, sub, "h10")
     rev_check(label, sub)
     perm_check(label, sub)
+    perm_h10_check(label, sub)
 
 
 def main():
