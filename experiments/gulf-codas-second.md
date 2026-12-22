@@ -14,7 +14,7 @@
 2. **Runs of test 3.** Every run that qualifies for the frozen W01 rule, with or without a clear spacing, at any level.
 3. **Controls.** 40 codas of 7 July hidden in other hours, half at 16 dB and half at 20 dB, and 40 sham groups of four clicks or more.
 
-All are shuffled into sheets of twelve. Three new agents judge by the same written rule, two of them on every sheet. They are not told the kinds, the numbers or the first result. A call is **confirmed** when both say yes and **rejected** when both say no.
+All are shuffled into sheets of twelve. Three new agents judge by the same written rule, two of them on every sheet. They are not told the kinds, the numbers or the first result. One line was added to the rule after we saw the first sheet and before any judge did: clicks that show only in the upper half of the spectrogram, above about 12 kHz, are a dolphin's and get a no. A call is **confirmed** when both say yes and **rejected** when both say no.
 
 ## What is counted
 
