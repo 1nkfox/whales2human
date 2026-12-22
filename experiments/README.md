@@ -12107,6 +12107,43 @@ Expect 1,482 cases, 120 starts, losses 3.58438528 and 3.58858036,
 and source row, recipient and source row, cue, steady flag, observed
 range, both predictions and signed errors (prediction minus observation).
 
+## T-1203 steady strokes
+
+[Plan and later bias check](steady-strokes-plan.md) · [Report](../theories/failed/steady-strokes.md)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) · [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+From the repository root with Python 3.11, uv, curl and a POSIX shell.
+Keep the downloads and case CSV outside the repository.
+
+```sh
+set -eu
+D=$(mktemp -d)
+uv venv --python 3.11 "$D/env"
+P="$D/env/bin/python"
+uv pip install --python "$P" numpy==2.2.6 pandas==2.3.3 rdata==1.1.0 xarray==2026.9.0
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/steady_strokes.py "$D" --details > "$D/run.txt"
+sed -n '/^group,a,ar,/,$p' "$D/run.txt" > "$D/cases.csv"
+sed '/^group,a,ar,/,$d' "$D/run.txt"
+"$P" -I experiments/steady_strokes_check.py "$D" --cases "$D/cases.csv"
+"$P" -I experiments/steady_strokes_bias.py "$D/cases.csv"
+```
+
+Both readers check the SHA-256 digests before parsing. The POSIXct and
+POSIXt warnings from rdata leave numeric seconds intact. No manual
+matching. Expect 120/1,482 marked fit windows and 92/1,371 on transfer.
+Equal-group squared errors for H, C and F are 2.420346, 2.530568 and
+2.531094. Expect 430/1,999 shifts tying or beating F, decision
+`retire`, agreement on every scored test row within 1e-8, and 2.440531
+for the post-score always-start control.
+
+The CSV gives group, A and B tags and original R row names, start flag,
+lag in seconds, prior steadiness, pre-cue and observed ranges, forecasts,
+signed errors (prediction minus observed), C minus F squared error and
+table-clock hour. The checker uses separate joins and augmented least
+squares on the same files. The bias check reads the exported predictions.
+
 ## Contact calls
 
 See [the question and limits](../theories/current/contact-calls.md). Tested on Python 3.12.14 with NumPy 2.3.5, pandas 2.2.3 and SciPy 1.17.0. Use the exact files in [contact.sha256](contact.sha256). Outside the repository put [S01 DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv), [the S19A retagged CSV](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv) and [S58B codamd.csv](https://osf.io/9t6qu/) in `../contact-inputs`. Place the 19 [S06 v2](https://doi.org/10.17632/msvscjgtfp.2) MAT files directly in its `S06` subdirectory. S06 is CC BY 4.0. Keep the original data under their respective terms. Source credits and known licensing limits appear in the [ledger](../SOURCES.md).
