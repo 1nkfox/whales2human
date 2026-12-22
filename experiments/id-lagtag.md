@@ -46,3 +46,30 @@ is needed. From the repository root with Python 3.11 and NumPy 2.3.5 run
 python3 -IB experiments/id_lagtag.py ../research-id-twoarrays/experiments ../research-id-relink/experiments ../inputs > ../inputs/lagtag.txt
 cmp ../inputs/lagtag.txt experiments/id-lagtag-counts.txt
 ```
+
+## Spectral veto after the original test
+
+[Follow-up plan](id-lagtag-gate.md) at 0c270d42b. For each supplied
+384 time, use 128 samples centered on the rounded sample, demean,
+take a Hann-windowed 256-point power spectrum and center 12 log bands
+from 500 to 7800 Hz. Compare the nearest median template with the lag
+winner and reject distances over twice the median distance from that
+template among its own anchors. The level control uses the absolute
+peak in dB after demeaning. No thresholds fitted across dates.
+
+| Input | Correct / calls | Correct / 286 | Outsiders / 122 |
+|---|---:|---:|---:|
+| Spectrum and radius alone | 156/216 | 54.5% | 41 |
+| Pooled and spectrum agreement only | 189/200 | 66.1% | 10 |
+| Pooled and level agreement with radius | 77/81 | 26.9% | 3 |
+| Pooled and spectrum agreement with radius | 120/122 | 42.0% | 2 |
+| Dense and spectrum agreement with radius | 51/66 | 17.8% | 15 |
+| Sparse and spectrum agreement with radius | 102/107 | 35.7% | 5 |
+
+The pooled spectral veto gave 20/21, 45/46 and 55/55 versus 15,
+28 and 34 popular hits on those calls. Sparse precision dropped to
+9/12 on October 30. The pooled result cost 96 previously correct
+answers. These post-score results reuse the same 408 marks and
+cannot change the primary failure. See [daily counts](id-lagtag-veto.txt).
+With SoundFile installed repeat the replay command replacing
+id_lagtag.py with id_lagtag_gate.py and compare to id-lagtag-veto.txt.

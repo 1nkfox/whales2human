@@ -34,7 +34,7 @@ def choose(t, keys, delays, stream):
     return matches[0] if len(matches) == 1 else None
 
 
-def run(src, root):
+def run(src, root, extra=None):
     seen = set()
     with (src/'id-twoarrays.csv').open() as f:
         for r in csv.DictReader(f):
@@ -59,6 +59,9 @@ def run(src, root):
                 for t,k in sorted((t,k) for k,v in a.items() for t in v if 12.02 <= t < 16):
                     for name,p in streams.items():
                         call = choose(t,keys,lags,p)
+                        if extra:
+                            yield from extra(r,i,a,t,k,keys,name,call)
+                            continue
                         cycle = choose(t,keys,lags[1:]+lags[:1],p)
                         shift = choose(t+.5,keys,lags,p)
                         assert (call is None) == (cycle is None)
