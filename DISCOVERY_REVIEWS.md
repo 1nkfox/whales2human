@@ -1408,6 +1408,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1407](https://github.com/DenisSergeevitch/whales2human/pull/1407). No discovery changed. [T-1407](theories/failed/id-unknown.md) The false naming rate exceeded 10%.*
 
+*Reviewed 2026-12-22 in [#1510](https://github.com/DenisSergeevitch/whales2human/pull/1510). No discovery changed. [T-1510](theories/failed/id-response.md) The 10% stability requirement failed.*
+
 *Reviewed 2026-12-22 in [#1395](https://github.com/DenisSergeevitch/whales2human/pull/1395). No discovery changed. [T-1395](theories/failed/id-waveform.md) No reliable gain for these features.*
 
 *Reviewed 2026-12-22 in [#1486](https://github.com/DenisSergeevitch/whales2human/pull/1486). No discovery changed. [T-1486](theories/failed/id-window.md) Both precision and recall missed the planned targets.*
