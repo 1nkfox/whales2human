@@ -68,6 +68,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Bzunami · [#162](https://github.com/DenisSergeevitch/whales2human/pull/162) | [T02](theories/failed/sustained-lead.md) | [S19A](#s19a-retagged-deployment) timing and sources, [S01](#s01-dominica-dialogues) alternate calls and catalogue, [S04](#s04-may-recordings) transfer and unlabelled check, [S05](#s05-birth-encounter) attribution limit, [S06](#s06-depth-and-posture) motion, [S07](#s07-wham-clips) crop links, [S-T18](#s-t18-tag-wearers) wearers, [S-B25](#s-b25-dialogue-locators) earlier dialogue, [S-LR](#s-lr-coverage-search) source search and scale. |
 | 2026-12-20 | @ildarshidullin-png · [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) | [T-158](theories/current/partner-switch.md) | Reuse [S19A](#s19a-retagged-deployment) and [S58B](#s58b-spectral-labels) from [T-58](theories/current/spectral-entry.md) for role, focal and pulse checks on seven development dates plus sw103a. Compare earlier matched replies and audit simultaneous tag views. Use [S05](#s05-birth-encounter) from [#62](theories/current/paired-opening.md) as one local-role stress test. Check historical time-field availability only in [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md). No source data distributed. |
 | 2026-12-20 | @Doma-Sapiens · [#176](https://github.com/DenisSergeevitch/whales2human/pull/176) | [T-176](theories/current/alternating-voices.md) | Reuse [S01](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md) and [S19A](#s19a-retagged-deployment) from [T-58](theories/current/spectral-entry.md). Check the grouping of four codas in [#24](https://github.com/DenisSergeevitch/whales2human/pull/24) using within-click pulse intervals. |
+| 2026-12-20 | @abarsegov · [#91](https://github.com/DenisSergeevitch/whales2human/pull/91) | [T-91](theories/failed/midpoint.md) | Reused the [S01 dialogues](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md). Reconstructed click arrivals from start times and gaps, screened tag credits and compared next-click errors by date on the seven development dates. No source rows redistributed. |
+| 2026-12-20 | @abarsegov · [#91](https://github.com/DenisSergeevitch/whales2human/pull/91) | [T-91 recovery](theories/failed/midpoint.md#searching-for-the-48-continuations) | Matched 48 [S01](#s01-dominica-dialogues) prefixes to [S19A](#s19a-retagged-deployment) and [S91B](#s91b-dswp-source-workbook). Checked the [S06](#s06-depth-and-posture) audio inventory and searched all 1,501 [S07](#s07-wham-clips) clips. Tested a call boundary separately. |
 | 2026-12-20 | @vezmenov · [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) | [T-95](theories/failed/shared-foraging.md) | Reuse [S23](#s23-norway-sonar-states) from [#89](https://github.com/DenisSergeevitch/whales2human/pull/89), fit on nine other tags, align three simultaneous tags with [S95T](#s95t-norway-deployment-clocks) and forecast terminal buzz indicators. |
 | 2026-12-20 | @GusevV1987 · [#159](https://github.com/DenisSergeevitch/whales2human/pull/159) | [T-88 correction](theories/failed/third-click.md#why-we-withdrew-the-birth-encounter-as-a-listener-test) | Reuse the [#88](https://github.com/DenisSergeevitch/whales2human/pull/88) inputs [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) and [S05](#s05-birth-encounter). After [#104](https://github.com/DenisSergeevitch/whales2human/pull/104), rebuild S05 numbers from timing and order, check labels and repeat prior scores. No new animal observations. |
 | 2026-12-20 | @vezmenov · [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) | [T02 / #5](theories/failed/latest-gap.md) | Reuse [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first worksheets from [W03](discoveries/paired-starts.md) sources. Score successive first gaps by local focal role, including alternate views and a disputed-sheet check. [Correction](theories/failed/latest-gap.md#checking-both-tags) checks complete gap vectors on both tags before choosing a view. May unchanged. No new external data. |
@@ -529,6 +531,15 @@ T-58 uses focal assignment, local roles, REC, start times and click intervals fo
 
 [T-176](theories/current/alternating-voices.md) uses the same Assayag et al. table for sw106a, sw114a, sw119a, sw061b, sw078a, sw085a and sw090a. Match to S01 by REC, start, count and all inter-click intervals, then compare within-click IPI1-40 medians. No individual names, source audio or data files are redistributed. The two tables reuse recordings and may share attribution evidence.
 
+[T-91](theories/failed/midpoint.md#searching-for-the-48-continuations) reuses
+the table from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19)
+for 48 [S01](#s01-dominica-dialogues) calls with no marked continuation.
+The six tags are `sw106a`, `sw114b`, `sw061b`, `sw078a`, `sw085a` and
+`sw090a`. We matched `Tag` and `TsTo` (within 2 ms), then compared
+`nClicks` and the `ICI` columns through the end of each call with S01
+and the [S91B workbook](#s91b-dswp-source-workbook). These annotations
+share recordings and cannot independently establish a call boundary.
+
 [T-49](https://github.com/DenisSergeevitch/whales2human/pull/49) also uses sw119a, sw119b, sw078a, sw078c, sw090a and sw090b. Check both focal flags by tag, onset and four gaps at S01 precision. Of 254 views, 250 agree and four have no match. The primary comparison is undirected. These labels describe the same S01 recordings and add no independent encounters. The repository README mentions MIT, its LICENSE specifies Apache 2.0 and separate terms for the CSV are unclear. No source data are redistributed.
 [T-248](theories/failed/hidden-turns.md) uses sw103a REC, Focal, onset, click count and gaps as in T-117. For a separate duration check compare sw119b line 3608 to S01 line 3514 by recording, onset, Duration, nClicks and first five intervals. Both tables cover that same observation. No relabeling or new sample.
 
@@ -770,6 +781,19 @@ phase, RL and the team's binary buzz annotations. Hold out all
 three sw05_199 deployments. No estimated behavior states used.
 
 [T-89](theories/failed/positive-control.md) ([#89](https://github.com/DenisSergeevitch/whales2human/pull/89)) uses `tagid`, `sfromtot`, `buzz`, `state` and `experiment` from the same file as a positive control for the repository's listener-response design. Counts only, no rows redistributed. No sperm whale coda data are involved.
+
+## S91B DSWP source workbook
+
+This is the same workbook as [S81A](#s81a-april-annotations). T-91 uses the six tags listed under [S19A](#s19a-retagged-deployment).
+
+**Shane Gero and the Dominica Sperm Whale Project**, 2014–16 tag
+annotations in the [public DSWP folder](https://drive.google.com/drive/folders/1eEm_6zgBSoBSdwH_q1H4RH_prN5t6eAp)
+of the [SpermWhales archive](https://drive.google.com/drive/folders/1HkGZcpYbrft3pGtqdt45bUZXVcrJVrdm).
+See [Gubnitsky et al. (2025)](#s04-may-recordings) for the annotation
+project. [Shane_Annotations.xlsx](https://drive.google.com/file/d/1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f/view),
+sheet `AllCodas`, SHA-256 `88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d`.
+Used tag, start, count and gaps to check the two CSVs. No separate
+workbook license identified. Retrieve from the original archive.
 
 ## S95T Norway deployment clocks
 

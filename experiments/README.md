@@ -3028,6 +3028,97 @@ gain is C loss minus F loss. Matched row is the other B case in
 the local comparison. The summary's bound gives the slope of loss at
 zero, best nonnegative coefficient and resulting saving.
 
+## Midpoint forecast
+
+[T-91](../theories/failed/midpoint.md) reuses only the [S01 dialogues](../SOURCES.md#s01-dominica-dialogues).
+Follow [Start with one file](#start-with-one-file) above for the pinned download.
+With Python 3.11+ and the standard library, run from the checkout root.
+
+```sh
+python3 -I experiments/midpoint.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Omit `--cases` for a summary. The script checks the original bytes, then
+rebuilds each forecast from the annotations without manual selections.
+The final CSV section lists the date, B and A row numbers (header = 1),
+B click number, previous gap p, A lag x, observed next gap y, forecasts,
+absolute misses and echo flag. All time columns there are in microseconds.
+Blanks mean unavailable, including a rotated forecast for a singleton.
+
+Of 3,030 rows on seven dates, the chosen tags contain 966 role-1 calls.
+The cross-tag screen removes 125. Among the remaining 841 calls, check
+4,081 clicks after the first. Exclude 1,544 for pace, 434 for a return
+already marked and 43 for conflicts. Another 1,636 have no incoming mark
+in the window, 57 have multiple, 103 arrive too early and 72 qualify after
+an earlier opportunity in the same call. The pool for matching has 1,330
+examples before leaving each date out.
+
+Expect 192 opportunities, 48 missing next marks and four more with too
+few matches. On **140** scores, date-mean absolute errors in milliseconds
+are **20.8105 history, 24.7140 midpoint, 23.3133 reverse, 17.2516 repeat**.
+The midpoint rule helped 62, tied 3 and hurt 75.
+
+The [original plan](midpoint-plan.md) was committed at
+[`91013c1`](https://github.com/abarsegov/whales2human/commit/91013c15acd499b35e24b94b1362ab7934dace20).
+OpenAI Codex chose the test, implemented the replay and prepared the report
+for @abarsegov. A second agent implemented the plan from the CSV without
+seeing the primary code. All 140 scored row pairs, click positions, gaps,
+lags, predictions and echo flags agreed. This checks the calculation on
+the same recordings. It cannot verify the source labels.
+
+The [later checks](midpoint-checks.md) were fixed at
+[`8e8ba83`](https://github.com/abarsegov/whales2human/commit/8e8ba83abb4e2b80ebefbf4482ed8da0da1418dc).
+To reproduce them independently from the case table, average absolute
+errors for `(3p + 2x) / 4` over the same scored calls within each date,
+then average dates (23.6088 ms). For the 46 missing y values with both
+predictions, set y first to history and then to midpoint. Combine with the
+140 observed cases in each run. The two date-mean gains are −4.5820 and
++1.7054 ms. These are limits under assumed continuation.
+
+### Recovering missing clicks
+
+For the [audio audit](../theories/failed/midpoint.md#searching-for-the-48-continuations),
+keep the S01 input above. Add the [S19A table](../SOURCES.md#s19a-retagged-deployment),
+[S91B workbook](../SOURCES.md#s91b-dswp-source-workbook) and all 1,501 WAVs
+from [S07](../SOURCES.md#s07-wham-clips) outside the checkout. The commands
+below use curl and a shell with `seq`. Allow about 585 MB for the audio.
+
+```sh
+mkdir -p "$D/S07"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/assayag.csv"
+curl -fLsS 'https://drive.google.com/uc?export=download&id=1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f' -o "$D/Shane_Annotations.xlsx"
+release=a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+for i in $(seq 1 1501); do
+  curl --retry 3 -fLsS "https://huggingface.co/datasets/orrp/DSWP/resolve/$release/$i.wav" -o "$D/S07/$i.wav" || break
+done
+python3 -m venv "$D/venv"
+"$D/venv/bin/python" -m pip install numpy==2.3.5
+"$D/venv/bin/python" -I experiments/midpoint_recovery.py "$D/S01/sperm-whale-dialogues.csv" "$D/assayag.csv" "$D/Shane_Annotations.xlsx" "$D/S07"
+```
+
+Tested with Python 3.12.14. The [script](midpoint_recovery.py) checks the
+input hashes, including the SHA-256 of the concatenated lowercase SHA-256
+strings of WAVs 1 through 1501 in numeric order. It reads the workbook's
+XML directly. The [first search plan](midpoint-recovery-plan.md) and
+[additional checks](midpoint-link-check.md) preserve the order of decisions.
+
+Each missing case lists the original B row, the Assayag row, the boundary
+check and the workbook row, length and comparison. Then come the count of
+four-mark hits, the clips with at least two other-role marks and the number
+of such decoy alignments. Each clip entry gives the file number, anchor
+in seconds, supporting marks, remaining milliseconds, earlier-prefix and
+cue checks (1 = pass), and number of similar waveforms out of three.
+Only a candidate passing all gates would need individual stereo review.
+
+Expect 12 supported rows, nine with 500 ms of follow-up vs four reversed,
+and **zero verified additions**. The 140-case scores stay fixed. The
+separate 141-case boundary comparison gives history 21.2300 ms and
+midpoint 25.1698 ms. To locate the missing excerpts, append
+`--windows "$D/windows.csv"` to the last command with a new output path.
+This writes all 48 row pairs across 21 REC groups in seconds on the S01
+clock, with 100 ms of padding around the required history and follow-up.
+The recording team would need to confirm the mapping to raw sample times.
+
 ## Shared foraging
 
 [Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).

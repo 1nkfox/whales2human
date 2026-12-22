@@ -322,3 +322,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#73](https://github.com/DenisSergeevitch/whales2human/pull/73). No discovery changed. The [opening-change forecast](theories/failed/opening-instability.md) gained 0.000371 against a planned minimum of 0.005. The only joint change occurred during overlapping calls.*
 
+*Reviewed 2026-12-20 for [PR #91](https://github.com/DenisSergeevitch/whales2human/pull/91). No discovery changed. The [midpoint forecast](theories/failed/midpoint.md) increased error on six of seven dates. The [audio check](theories/failed/midpoint.md#searching-for-the-48-continuations) left all 48 missing continuations unresolved.*
+
