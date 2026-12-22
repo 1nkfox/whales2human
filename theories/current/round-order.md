@@ -7,11 +7,15 @@ T-975 · [#975](https://github.com/DenisSergeevitch/whales2human/pull/975)
 · [Replay](../../experiments/README.md#rounding-and-order)
 · [Recount](../../experiments/round_order_check.py)
 
-**Nine of 17 descriptions changed on more than 1% of calls under
+**On the mixed-precision panel, nine of 17 descriptions changed
+on more than 1% of calls under
 both rounding procedures in both archives, including all lower
 limits and date omissions.** The primary question, the set of
 longest positions, is unresolved. Six predictions of change fall
-below the threshold on at least one comparison. These are properties
+below the threshold on at least one comparison. These decisions
+apply to the mixed-precision panel. Restricting the analysis to
+calls with fractional milliseconds raises the supported count to 11,
+including the longest positions and local maxima. These are properties
 of annotated intervals. They establish no perceptual threshold.
 
 ## Why order can change
@@ -48,7 +52,14 @@ or roles, and no inference about missing clicks or later behavior.
 | [Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues) | 8,719 | 7,747 | 2 | 3 | 9 | 30 | 928 | 61 |
 | [Hersh et al. S02](../../SOURCES.md#s02-pacific-codas) | 24,237 | 17,704 | 36 | 0 | 12 | 0 | 6,485 | 206 |
 
-Use DominicaCodas (2005–2012) and the Pacific v2 table. Preserve
+The retained DominicaCodas dates span 23 January 2005 to 13 May
+2016. The earlier 2005–2012 description missed 272 calls on 13 dates
+in 2014–16. Of these, 79 fall on the six [already scored dialogue
+dates](../../experiments/README.md#which-recordings-count) in April
+2015 (1, 7, 10) and April–May 2016 (24 April, 12 and 13 May).
+This corrects the description. All rows were in the original scores.
+
+Use DominicaCodas and the Pacific v2 table. Preserve
 original decimals and all tied indices. Sign includes zero. For
 each call round the six gaps independently to the nearest millisecond
 with exact halfway cases rounded up. For the second reading add
@@ -59,7 +70,7 @@ crossing and summing the widths where the statistic changes.
 An offset fraction is a sensitivity measure. The true offset is
 unknown.
 
-## Which descriptions move?
+## Which descriptions move on the mixed-precision panel?
 
 Each pair gives **gap / click** rounding in percent. Average calls
 within each date then weight dates equally. L is the lower end of
@@ -101,7 +112,7 @@ sums. Paired counts how often gap i+3 exceeds gap i for i from 1
 through 3. Curvature selects all largest absolute second differences.
 Trend uses the sign of the fitted slope on positions 1 through 6.
 
-## What happens to the longest position?
+## Longest positions on the mixed-precision panel
 
 On Dominica 17 of 928 change under gap rounding. Under click rounding
 55 change for some offsets and none for every offset (24.058 expected).
@@ -135,6 +146,47 @@ contrast and a shifted floor clock evaluated at Decimal midpoints.
 Exact changed widths agreed. Repeating the date analysis via direct
 draws agreed within 5 × 10⁻¹⁷ in rate units. The two checks reuse
 calls, sheet conventions and potentially shared animals across dates.
+
+## Stored precision and repeated views after review
+
+**Stored precision.** The first six gaps are already whole milliseconds
+in 260/928 Dominica and 3,854/6,485 Pacific calls. Either procedure
+returns those gaps unchanged for every offset. Every eligible call
+has that property on 26/61 and 102/206 dates, respectively. Each
+such date enters the original average with a zero change rate.
+
+Keep a call if any of its first six gaps has a fractional millisecond
+part. Keep dates with at least two such calls, dropping seven Pacific
+singletons. Repeating the same 17 tests leaves 668 calls on 35 dates
+and 2,624 on 97. The original nine pass again. For the other eight,
+entries below are gap / click percentages in this post hoc subset.
+
+| Description | Dominica | Pacific | Decision |
+|---|---:|---:|---|
+| longest | 3.867 / 5.042 | 2.402 / 2.718 | supported |
+| maxima | 5.801 / 7.730 | 3.775 / 4.694 | supported |
+| half-time | 1.619 / 1.696 | 0.423 / 0.318 | fail |
+| half-median | 1.400 / 1.922 | 1.545 / 1.609 | open |
+| half-range | 1.959 / 1.863 | 1.373 / 1.814 | open |
+| parity | 1.539 / 1.918 | 1.065 / 1.336 | open |
+| paired | 1.130 / 3.602 | 1.633 / 1.921 | open |
+| trend | 0.309 / 0.760 | 0.525 / 0.324 | fail |
+
+All four lower limits and all omitted-date means now exceed 1% for
+longest and maxima. For longest, the lower limits are 1.670 / 3.190%
+and 1.483 / 1.787%. The original 9 supported, 2 open and 6 failed
+become 11, 4 and 2. The panels differ in date composition as well
+as stored precision. More decimal places do not establish more
+accurate acoustic measurements.
+
+**Possible repeated views.** Separately, start from the original
+928 Dominica calls. For each same-date pair of equal length, compare
+every declared gap, including those after the sixth. In 25 pairs
+all differences are below 2 ms, including CSV lines 8379/8473 and
+7101/7382. These are possible repeats. Similar rhythm alone cannot
+prove a shared event. Keep the earlier CSV line in each pair, leaving
+903 calls across all 61 dates. With the original Pacific panel, all
+17 decisions hold. Dominica longest rates are now 2.403 / 2.726%.
 
 **Next test.** Retain native sample times on independently picked
 calls from new dates. Distinguish tied ranks from strict reversals

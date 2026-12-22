@@ -171,13 +171,63 @@ def summarize(key,rows,details):
     return status
 
 
+def review(path, selected, original, details):
+    """After review. Repeat the existing date checks on two separately restricted panels."""
+    fine = []
+    for key, rows in selected:
+        total = Counter(d for d, _, _ in rows)
+        sub = [(d,n,g) for d,n,g in rows if any(v.denominator != 1 for v in g)]
+        counts = Counter(d for d, _, _ in sub)
+        kept = [r for r in sub if counts[r[0]] >= 2]
+        print(key, 'whole calls, whole dates, singleton residuals',
+              len(rows)-len(sub), len(total)-len(counts), len(sub)-len(kept))
+        fine.append(summarize(key+'-fractional', kept, details))
+    decisions(fine, 'fractional')
+
+    dom = selected[0][1]
+    recent = Counter(d for d, _, _ in dom if d.year >= 2014)
+    spent = {'2015-04-01','2015-04-07','2015-04-10','2016-04-24','2016-05-12','2016-05-13'}
+    print('S01 range and recent dates', min(d for d,_,_ in dom), max(recent),
+          len(recent), sum(recent.values()), 'previously scored',
+          sum(n for d,n in recent.items() if str(d) in spent))
+    # Re-read every declared interval, not just the six scored ones.
+    by_line = {n:d for d,n,_ in dom}
+    groups = {}
+    removed = set()
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        for line,r in enumerate(csv.DictReader(f), 2):
+            if line not in by_line:
+                continue
+            n = int(r['nClicks'])
+            g = tuple(Fraction(r[f'ICI{i}'])*1000 for i in range(1,n))
+            matches = groups.setdefault((by_line[line], n), [])
+            for other,h in matches:
+                if all(abs(x-y) < 2 for x,y in zip(g,h)):
+                    print('possible repeat',other,line)
+                    removed.add(line)
+            matches.append((line,g))
+    retained = [r for r in dom if r[1] not in removed]
+    assert min(Counter(d for d,_,_ in retained).values()) >= 2
+    single = summarize('S01-first', retained, details)
+    decisions([single, original[1]], 'first')
+
+
+def decisions(results, label):
+    for name,pair in zip(KEYS,zip(*results)):
+        verdict = ('fail' if 'fail' in pair else 'open' if 'open' in pair else 'supported')
+        print(label,name,*pair,verdict)
+
+
 if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('dominica',type=Path)
     ap.add_argument('pacific',type=Path)
     ap.add_argument('--dates',action='store_true')
+    ap.add_argument('--review', action='store_true',
+                    help='also check stored precision and possible repeated views')
     args = ap.parse_args()
-    results = [summarize(k,rows,args.dates) for k,rows in panels(args.dominica,args.pacific)]
-    for name,pair in zip(KEYS,zip(*results)):
-        verdict = ('fail' if 'fail' in pair else 'open' if 'open' in pair else 'supported')
-        print('decision',name,*pair,verdict)
+    selected = list(panels(args.dominica,args.pacific))
+    results = [summarize(k,rows,args.dates) for k,rows in selected]
+    decisions(results, 'decision')
+    if args.review:
+        review(args.dominica, selected, results, args.dates)
