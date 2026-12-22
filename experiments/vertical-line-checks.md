@@ -24,13 +24,15 @@
   52 sounds from the top end reach 1, 5, 3 and 4 in turn; from 1 to 4 they take 61.3 ms (median), 94 m instead of 80
 == Least bend between the sections 5-3 and 3-4 that a distant source needs, median and 90th percentile
   min 0-2: 3 and 8, min 2-4: 12 and 21, min 4-6: 26 and 30, min 6-8: 28 and 31, min 8-10: 26 and 29, min 10-12: 26 and 30, min 12-14: 25 and 29, min 14-16: 24 and 28, min 16-18: 24 and 31 degrees
-== Sources told apart by the delays to 4 and 5 alone, chains of 25 or more clicks
-  at the same moment and at least 1 ms apart: median 5, mostly 3 to 6, at most 7
-  gaps between their clicks: 1% under 0.4 s, 11% to 0.8, 44% to 1.2, 45% longer
+== Sources told apart by the delays to 4 and 5 alone, tracks of 25 or more clicks
+  at the same moment and at least 1 ms apart: median 5, mostly 3 to 6, at most 6
+  gaps between the clicks of a track: 4% under 0.4 s, 75% to 0.8, 12% to 1.2, 9% longer
+  31 of 791 gaps of 0.8 to 1.2 s have a click with the same delays in their middle half
 ```
 
 - **Exploratory.** The script was written after we had looked at the delays. There was no plan to freeze, because no whale's response is tested.
 - **Independent of our detector.** The delays of one click agree with those of [#43](../theories/failed/vertical-order.md), which come from two other detectors.
 - **Channel 5.** In one of the 30 files its pulse does not stand out from the noise.
-- **The count of sources** is not a count of whales. Two whales less than 1 ms apart in both delays count as one. One whale whose chain broke can count twice.
+- **The count of sources** is not a count of whales. Two whales less than 1 ms apart in both delays count as one. One whale whose track broke can count twice.
+- **Corrected after review.** When two tracks fitted a click, the first version of the tracker favoured the one that had waited longer. So two tracks shared one click train. @DenisSergeevitch [counted](https://github.com/DenisSergeevitch/whales2human/pull/1218#pullrequestreview-6457633016) a click in the middle of 81% of the gaps of 0.8 to 1.2 s. The last line of the output now counts such gaps.
 - **The end is left out.** From minute 18 on a sound ticks every few hundredths of a second next to channel 3 and reaches both neighbours later. Its match on another channel can land on the wrong tick. An internal review found that it had raised the limit between channels 3 and 4 to 16.85 ms in an earlier version of this output.

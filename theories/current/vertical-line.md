@@ -4,15 +4,15 @@
 
 **The cable is longer than published, and it bends. The clocks are fine.** Sound needs up to 16.3 and 16.1 ms from one hydrophone to the next. That takes about 25 m of cable, not 20.
 
-**So the recording can still tell whales apart.** Two delays alone keep about five sources apart at any moment, for 18 minutes. No labels, loudness or pulse intervals are needed.
+**So two delays can still follow single sources.** They keep about five apart at any moment, for 18 minutes. No labels, loudness or pulse intervals are needed.
 
 ![Two panels of delays against time over 18 minutes. The clicks form smooth lines. Several lines run beyond the dashed limit that a 20 m spacing allows.](../../experiments/vertical-line.svg)
 
-Each dot is a click. Most lines are single whales. In the upper panel the band near −15 ms, and in the lower panel the band near +15 ms, are sounds from the top end of the cable. When all lines move together, as in minute 17, the cable probably swings.
+Each dot is a click. Each smooth line is one source, probably a single whale. In the upper panel the band near −15 ms, and in the lower panel the band near +15 ms, are sounds from the top end of the cable. When all lines move together, as in minute 17, the cable probably swings.
 
 ## Why this was open
 
-The [array](../../SOURCES.md#s06-depth-and-posture) hung off Dominica on 13 April 2018. It is described as five hydrophones 20 m apart. In [#43](../failed/vertical-order.md) one click took 59.7 ms along it, more than 80 m allow. [#361](https://github.com/DenisSergeevitch/whales2human/pull/361) and [#960](../failed/array-chord.md) then varied the speed of sound. #43 and #750 varied the order of the channels, and #750 also tried constant clock offsets. All computed with 20 m. #43 and #960 named a bent array as a possible reason, and #750 a wider spacing and a channel off the line. This page measures them.
+The [array](../../SOURCES.md#s06-depth-and-posture) hung off Dominica on 13 April 2018. It is described as five hydrophones 20 m apart. In [#43](../failed/vertical-order.md) one click took 59.7 ms along it, more than 80 m allow. [#361](https://github.com/DenisSergeevitch/whales2human/pull/361) and [#960](../failed/array-chord.md) then varied the speed of sound. #43 and #750 varied the order of the channels, and #750 also tried constant clock offsets. All computed with 20 m. #960 named a bent array as a possible reason, and #750 a wider spacing and a channel off the line. This page measures them.
 
 ## What the recording says
 
@@ -28,9 +28,10 @@ Our detector finds the click of #43 with the same delays, to 0.01 ms.
 
 ## How to use the array
 
-- **Tell sources apart by their delays.** Follow each one, because its delays drift slowly. #750 proposed this. It needs no shape of the array.
+- **Tell sources apart by their delays.** Follow each one, because its delays drift slowly. #750 proposed this. It needs no shape of the array. Channel 1, which the tracks do not use, agrees. It fits the same track in 1,378 of 1,429 links and another track in only 165 ([check by @abarsegov](https://github.com/abarsegov/whales2human/blob/6ad599f28c5dc9e2df1bb7c2d0c6228b6af1dc85/experiments/array-witness.md)).
+- **Leave close approaches open.** Where two tracks could both take a click, channel 1 mostly fits both and does not settle it ([second check](https://github.com/abarsegov/whales2human/blob/e0a7130c36bee82b0d03aaeac8a561f7fba6fb95/experiments/array-rival.md)). Both checks used our first tracker.
 - **Do not turn delays into distance or depth.** With a bent cable, three delays leave three unknowns and nothing to check them against. The tilt and depth logs of the array would solve it. They are not in the release.
-- **Do not count on codas.** The sources we follow click regularly, mostly 0.8 to 1.2 s apart, as sperm whales do when foraging. Only 1% of their gaps are under 0.4 s, as within codas. The method keeps regular clickers and misses many clicks, so it cannot rule codas out.
+- **Codas are untested.** A track can merge whales that are close together, and it misses clicks. So its gaps can neither show nor exclude codas. Three of four gaps are 0.4 to 0.8 s.
 - **Leave out the end.** From minute 18 on a fast ticking sound next to channel 3 fills the recording.
 
 ## Limits
@@ -41,6 +42,10 @@ Our detector finds the click of #43 with the same delays, to 0.01 ms.
 - **The bend is rough.** It assumes distant sources and gives the least angle.
 - **Sources are not whales.** Two whales less than 1 ms apart count as one. One whale can count twice if its line breaks.
 
+## Corrected after review
+
+When two tracks fitted a click, our first tracker favoured the one that had waited longer. So it dealt single click trains out to two tracks, and we wrote that the sources click every 0.8 to 1.2 s, without coda-like gaps. @DenisSergeevitch [found this](https://github.com/DenisSergeevitch/whales2human/pull/1218#pullrequestreview-6457633016). Now the track heard last gets the click. The cable's length and shape and the five sources did not change.
+
 ## Next step
 
-**Ask the authors for the spacing, tilt and depth logs of deployment 1.** With them these whales get depths and distances.
+**Ask the authors for the spacing, tilt and depth logs of deployment 1.** With them these sources get depths and distances.
