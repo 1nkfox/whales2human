@@ -39,3 +39,24 @@ repeat the gate with #1399's 30 ms earlier profiles and their own training
 cutoffs, holding predictions fixed. Comparable performance would weaken
 a pulse-specific interpretation. Seek independently localized unfamiliar
 whales on new receivers before claiming source identification.
+
+## Post-review comparison with a single delay
+
+Exploratory after all results above and @yesetsissenov's
+[closed-gallery comparison](https://github.com/DenisSergeevitch/whales2human/pull/1399#issuecomment-7955268312).
+On exactly #1407's omitted-ID folds, replace both classifier and gate.
+Take each available ID's median #1399 strongest delay over all its
+training clips. Rank by absolute sample distance to the test peak,
+breaking ties by ascending ID. Keep half samples in even medians.
+Report forced nearest, distance at most 0.10 ms, and the same distance
+requiring the two nearest medians to differ from one another by more
+than 0.20 ms. At 44.1 kHz these are 4.41 and 8.82 samples.
+[#615](../theories/failed/raw-ipi.md) and
+[#71](../theories/current/voice-marker.md) motivate these scales on
+other recordings. Neither threshold is calibrated here.
+
+Test the combined rule against the original four requirements including
+each date deletion. Tabulate the other rules descriptively. Report
+false names by missing ID and correct, wrong and withheld known trials.
+A missing ID may have resembled the remaining winner even when the
+two surviving candidates are far apart.
