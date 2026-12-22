@@ -91,8 +91,8 @@ def unit(z):
 
 
 def peak(z):
-    # A common frequency translation only changes the phase after a delay.
-    return np.max(np.abs(np.fft.fft(z,n=2048,axis=-1)),axis=-1)/z.shape[-1]
+    # The unpadded control has 57 bins. In each case use 8 delays per sample.
+    return np.max(np.abs(np.fft.fft(z,n=(1920 if z.shape[-1]==57 else 2048),axis=-1)),axis=-1)/z.shape[-1]
 
 
 def phase(x,y):
@@ -403,13 +403,127 @@ def edges(audio,group):
             print('wins per link',flag.sum(axis=1).tolist())
 
 
+PREP = ('raw','center','file','hann','center hann','native')
+
+
+def transform(v,kind,offset):
+    n,lo,hi = (240,8,65) if kind=='native' else (256,9,69)
+    if kind=='file':
+        v = v-offset
+    if 'center' in kind:
+        v = v-v.mean(axis=-1,keepdims=True)
+    if 'hann' in kind:
+        v = v*np.hanning(240)
+    return np.fft.rfft(v,n=n,axis=-1)[...,lo:hi]
+
+
+def best_two(m):
+    # For each possible subset of columns, retain the two best assignments
+    # to the first popcount(subset) rows. Remaining rows see only the subset.
+    n = len(m)
+    state = [[(0.,())]]
+    for mask in range(1,1<<n):
+        i = mask.bit_count()-1
+        candidates = [(score+m[i,j],path+(j,)) for j in range(n) if mask&(1<<j)
+                      for score,path in state[mask^(1<<j)]]
+        state.append(sorted(candidates,reverse=True)[:2])
+    return state[-1]
+
+
+def verify_two():
+    for m in (np.zeros((4,4)),np.random.default_rng(26).normal(size=(6,6))):
+        brute = sorted([(sum(m[i,j] for i,j in enumerate(path)),path)
+                        for path in permutations(range(len(m)))],reverse=True)[:2]
+        assert best_two(m)==brute
+    # Strictly prefer every true pair over its swap. Lose the whole order.
+    m = np.array([[.5,.9,0.],[0.,.5,.9],[.9,0.,.5]])
+    assert all(m[i,i]+m[j,j]>m[i,j]+m[j,i] for i,j in PAIR)
+    assert best_two(m)[0][1]==(1,2,0)
+
+
+def scores_open(pcm,late,kind,offset):
+    x,y = transform(pcm,kind,offset).transpose(1,0,2,3)
+    a,b = transform(late,kind,offset).transpose(1,0,2,3)
+    return np.stack((phase(x,y)[0],*rivals(x,y),rivals(a,b)[0]))
+
+
+def levels(audio,group):
+    def cuts(z):
+        return snippets(audio,group,z).astype(float)
+    pcm,late = cuts(0),cuts(720)
+    pre = np.array([[audio[name][t[3]-1440:t[3]-240] for name,i,t in pair] for pair in group])
+    offset = np.median(pre.reshape(len(group),2,5,240).mean(axis=-1),axis=(0,2))[None,:,None,None]
+    print('offset',offset.ravel().tolist())
+    original = scores_open(pcm,late,'raw',offset)
+    raw = transform(pcm,'raw',offset)
+    centered = transform(pcm,'file',offset)
+    q = np.exp(-2j*np.pi*np.arange(9,69)/256)
+    leakage = offset*(1-q**240)/(1-q)
+    assert np.allclose(raw-centered,leakage,atol=1e-7,rtol=0)
+    ratio = np.linalg.norm(leakage,axis=-1)/np.linalg.norm(centered,axis=-1)
+    print('offset norm relative to residual per tag',
+          np.quantile(ratio,[0,.5,1],axis=(0,2)).round(5).tolist())
+    assert np.min(np.abs(transform(pcm,'native',offset)))>1e-7
+    assert np.min(np.abs(transform(pcm,'center',offset)))>1e-7
+    def changes(label,arr):
+        top = arr>=arr.max(axis=-1,keepdims=True)-1e-12
+        assert np.all(top.sum(axis=-1)==1)
+        win = top[...,0]
+        ref = original.argmax(axis=-1)==0
+        print(label,'correct',win.sum(axis=1).tolist(),'lost',(ref&~win).sum(axis=1).tolist(),
+              'gained',(win&~ref).sum(axis=1).tolist())
+    for name in PREP:
+        out = scores_open(pcm,late,name,offset)
+        changes(name,out)
+        for ia in (-1,0,1):
+            for ib in (-1,0,1):
+                if ia==ib==0:
+                    continue
+                add = offset*np.array([ia,ib])[None,:,None,None]
+                if name in ('raw','center','native'):
+                    alt = scores_open(pcm+add,late+add,name,offset)
+                    if name=='raw':
+                        changes(str((ia,ib)),alt)
+                    else:
+                        assert np.allclose(out,alt,rtol=0,atol=1e-9)
+    return offset
+
+
+def link_test(audio,group,offset):
+    waves = np.array([[audio[name][t[3]-1440:t[3]+1440] for name,i,t in pair]
+                      for pair in group]).reshape(len(group),2,12,240).astype(float)
+    n = len(group)
+    def summarize(m):
+        v = m.diagonal()
+        dif = (v[:,None]+v[None,:]-m-m.T)[np.triu_indices(len(v),1)]
+        (first,order),(second,_) = best_two(m)
+        assert first-second>1e-10
+        return [int(sum(dif>1e-12)),int(sum(abs(dif)<=1e-12)),
+                sum(i==j for i,j in enumerate(order)),round(float(first-second),8)]
+    def match(a,b):
+        return peak(unit(a)[:,None]*unit(b)[None].conj()).mean(axis=-1)
+    for name in PREP:
+        a,b = transform(waves,name,offset).transpose(1,0,2,3)
+        rev = transform(waves[...,::-1],name,offset)[:,1]
+        power = np.abs(np.stack((a,b))[:,:,7:])**2
+        power /= np.linalg.norm(power,axis=-1,keepdims=True)
+        for label,m in [('early',match(a[:,:5],b[:,:5])),('at',match(a[:,6:7],b[:,6:7])),
+                        ('late',match(a[:,7:],b[:,7:])),
+                        ('rotated',match(a[:,7:],np.roll(b[:,7:],-1,axis=1))),
+                        ('reversed',match(a[:,7:],rev[:,7:])),
+                        ('power',np.einsum('ijk,ljk->il',*power)/5)]:
+            print('match',name,label,*summarize(m))
+
+
 def main():
     parser = ArgumentParser()
     parser.add_argument('data',type=Path)
     parser.add_argument('--decoder',type=Path,required=True)
-    parser.add_argument('--grid',action='store_true')
-    parser.add_argument('--tail',action='store_true')
-    parser.add_argument('--edges',action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--grid',action='store_true')
+    mode.add_argument('--tail',action='store_true')
+    mode.add_argument('--edges',action='store_true')
+    mode.add_argument('--levels',action='store_true')
     opt = parser.parse_args()
     test()
     selected,rows,pins,roles = roster(opt)
@@ -418,7 +532,14 @@ def main():
         for xy in group:
             assert all(x[2][0]>=30 and x[2][2]+1680<=len(audio[x[0]]) for x in xy)
         print('complete windows',len(group))
-        if opt.edges:
+        if opt.levels:
+            verify_two()
+            assert all(t[3]>=1440 and t[3]+1440<=len(audio[name]) and
+                       not any(abs(v-t[3])<=1560 for other,k,ts in rows if other==name
+                               for j,v in enumerate(ts) if k!=i or j!=3)
+                       for xy in group for name,i,t in xy)
+            link_test(audio,group,levels(audio,group))
+        elif opt.edges:
             edges(audio,group)
         elif opt.tail:
             for rank in (4,5):
