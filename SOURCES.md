@@ -402,6 +402,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @tsodus · [PR #347](https://github.com/DenisSergeevitch/whales2human/pull/347) | [T01 · turn back](theories/failed/buzz-turnback.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) and [S164F](#s164f-double-deployments) via [#164](https://github.com/DenisSergeevitch/whales2human/pull/164): original one-minute depth, wearer buzz flags, timestamps and baseline masks for four distinct pairs; no data or upstream code redistributed. |
 | 2026-12-21 | @Waland2 · [#371](https://github.com/DenisSergeevitch/whales2human/pull/371) | [T-371](theories/failed/calf-gap.md) | Reuse [S-T18](#s-t18-tag-wearers), Table 1 and Fig. 3, calf A. Match within-click pulse spacing to arrival angles and levels, forecast the next calf-like mark, check surface delays against depth. |
 | 2026-12-21 | @ildarshidullin-png · [#373](https://github.com/DenisSergeevitch/whales2human/pull/373) | [T-373](theories/current/dive-phase.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) as in [#339](https://github.com/DenisSergeevitch/whales2human/pull/339). First depth of each minute and baseline labels for 16 tags on seven dates with separately tagged whales, to find dive starts and cycle lengths. Regular-click time from S148M only to check that clicking is under way at a dive start. Every other tag in each file serves as an unrelated comparison series. Revised at review: Tables 3.1 and 3.8 of [S164F](#s164f-double-deployments) give the experiment, time and place of tagging for sw19_254a, sw19_255b and sw19_255c. Only the distances between tagging sites are reported. Credit @vezmenov for that pointer and for the count of repeated cycles, and @siriusfreak for an independent recount from the source files. No positions, rows or source code redistributed. No new external material. |
+| 2026-12-21 | @vezmenov · [PR #456](https://github.com/DenisSergeevitch/whales2human/pull/456) | [T02 / #456](theories/failed/four-channel-pace.md) | [S63W](#s63w-watkins-database). Reuse the archive from [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). Select all 39 four-channel coda groups on nine dates. Test paths, clocks, timing forecasts and single-channel displacement. [File list](experiments/four-channel.sha256). No archive material bundled. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1961,6 +1962,29 @@ this archive in [#28](https://github.com/DenisSergeevitch/whales2human/pull/28).
 that overlap S01. This selection uses year regardless of survey.
 We used dates, click counts and the first four intervals to compute
 daily scores. We did not assign clans or redistribute the workbook.
+
+## S63W Watkins database
+
+**William A. Watkins and colleagues** made the field recordings.
+Woods Hole Oceanographic Institution and the New Bedford Whaling
+Museum curate the [Watkins Marine Mammal Sound Database](https://www.whoi.edu/press-room/news-release/historic-marine-mammal-sound-archive-now-available-online/).
+**Laela Sayigh, Mary Ann Daher, Julie Allen, Helen Gordon, Katherine
+Joyce, Claire Stuhlmann and Peter Tyack** described it in
+[The Watkins Marine Mammal Sound Database: an online, freely accessible resource](https://doi.org/10.1121/2.0000358)
+(2016). Personal and academic use only. No commercial use or
+reposting of audio or associated metadata.
+
+Use the [Internet Archive wmmsdb copy](https://archive.org/details/wmmsdb)
+uploaded in January 2026. SoundWave provides the catalog conversion.
+No separate license identified there. Reuse S63W introduced by
+@vsem-azamat in [#63](https://github.com/DenisSergeevitch/whales2human/pull/63).
+For [#456](theories/failed/four-channel-pace.md) we read the CSV
+inventory, 156 single-channel FLACs in 39 groups (1972, 1984, 1990
+and 1995) and two multiplexed checks. [SHA-256 identifiers](experiments/four-channel.sha256)
+pin the exact files. We derived peak counts, channel delays,
+interval forecasts and displacement checks. No audio or catalog
+rows are included. Some recordings may also underlie
+[S28V](#s28v-caribbean-repertoires).
 
 ## S358G Unit labels
 

@@ -4095,6 +4095,68 @@ issued, scored, B tracks, time blocks, Extra B, Paired, gains
 against Extra B and H, then upper gain against Extra B. Expect
 zero wins against Extra B in each group of 15 origins.
 
+## Four-channel pace
+
+[Result](../theories/failed/four-channel-pace.md) · [Plan and decisions](four-channel-plan.md)
+· [Scorer](four_channel.py) · [Recount](four_channel_check.py)
+
+Run from the root with Python 3.14.8 and D set to a new external
+directory. For personal or academic use only under the
+[S63W terms](../SOURCES.md#s63w-watkins-database). Do not repost
+the audio or catalog. Allow about 900 MB for the inputs. The
+[manifest](four-channel.sha256) begins with the CSV and two
+multiplexed checks, then groups of four in microphone order.
+Skip downloads by putting the matching files directly in D.
+
+```sh
+mkdir -p "$D"
+while read -r hash file; do
+  item="$file"
+  if [ "$file" = raw-source.csv ]; then item="data/$file"; fi
+  if ! test -s "$D/$file"; then
+    curl -fsSL --retry 4 "https://archive.org/download/wmmsdb/$item" -o "$D/$file.part" || exit 1
+    mv "$D/$file.part" "$D/$file"
+  fi
+  printf '%s  %s\n' "$hash" "$D/$file" | shasum -a 256 -c - || exit 1
+done < experiments/four-channel.sha256
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+"$P" -I experiments/four_channel.py "$D" > "$D/dev.log"
+"$P" -I experiments/four_channel.py "$D" --quiet > "$D/dev3.log"
+"$P" -I experiments/four_channel.py "$D" --later > "$D/all.log"
+"$P" -I experiments/four_channel.py "$D" --later --quiet > "$D/all3.log"
+"$P" -I experiments/four_channel_check.py "$D" "$D/all.log" "$D/all3.log" --shifts > "$D/audit.log"
+grep -E '^(mode|fit|date|summary|omit|rotate)' "$D/all.log" "$D/all3.log"
+grep -E '^(duration|metadata_rate|cut_overlap|multiplex|recount|log|screen|held|shift)' "$D/audit.log"
+awk '$1 == "period" && 2*$5 > $4' "$D/audit.log"
+```
+
+Mode 0 uses overlap, 1 prior. Flow gives mode, date, cut,
+four peak counts, actual and displaced counts. Reference shifts
+only channel one. Case gives mode, date, cut, three A, three B
+and target sample indices, three delays each for A and B in
+samples and eight flags (far, different gaps, order, disjoint
+reference peaks, future on all channels, no weaker match,
+2 and 8 ms after every deletion). Clock is a separate sensitivity.
+
+Fit prints n, development median and selected column. Date gives
+n, wins, losses, six errors in ms (B, quarter, last, trend,
+reverse, development shrinkage), primary saving and flag counts.
+Summary gives date and case counts, the errors, saving and
+one-sided date flip tail. Omit drops each date in file order.
+Rotate gives singleton cuts, null mean and upper tail.
+
+Recount gives threshold, mode, date, n, distinct A triples,
+two errors and 8 ms survivors. Screen reports equal-date errors
+on the surviving subset of dates originally meeting support.
+Shift gives counts for −3043, −2021, −1007, +1007, +2021 and
++3043 ms. Period gives successive peak pairs and how many lie
+within .5 ms of 1/60 s. Expect 32 strong overlaps (31 on dates
+with ≥3 scores) and 144 prior cases on the seven reserved dates.
+Mean savings −31.479 and −5.821 ms. At 3× expect 74 and 363
+on qualifying dates. All 39 groups must print verified.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

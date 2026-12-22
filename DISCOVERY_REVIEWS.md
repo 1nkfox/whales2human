@@ -644,3 +644,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #432](https://github.com/DenisSergeevitch/whales2human/pull/432). No discovery changed. The [Spanish survey](theories/failed/spanish-bearing.md) gave only eight targets on one pair and favored the equal-weight own correction. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #456](https://github.com/DenisSergeevitch/whales2human/pull/456). No discovery changed. The [four-channel forecast](theories/failed/four-channel-pace.md) lacked overlapping trains on enough dates and lost across prior turns. Shifting one channel alone retained many 1995 matches. No progress check passed.*
+
