@@ -128,15 +128,13 @@ def features(w, advance, model):
     timing = [math.log1p(a.start - q.end), math.log(a.last_gap)]
     if not advance:
         timing.insert(0, math.log1p(at - a.end))
-    if model == "history":
-        return base, []
     if model == "pause":
-        return base + timing[:1], []
+        return base, timing[:1]
     base.extend(timing)
     if not advance and model in ("curve", "both"):
         base.append(math.exp(a.end - at))
     if model == "both":
-        base.extend([b is not None, b.role == 1, math.log1p(at - b.end),
+        base.extend([True, b.role == 1, math.log1p(at - b.end),
                      math.exp(b.end - at)] if b else [0.] * 4)
     return base, timing
 
@@ -160,9 +158,9 @@ def predict(x, y, day):
     return prob.clip(0, 1)
 
 
-def score(rows, name, model="both", advance=False, full=False, details=False):
+def score(rows, name, model="both", *, advance=False, return_b=False, full=False, details=False):
     dates, day, n = np.unique([w.day for w in rows], return_inverse=True, return_counts=True)
-    y = np.array([w.x.role == w.b.role if advance else w.switch for w in rows], float)
+    y = np.array([w.x.role == w.b.role if advance or return_b else w.switch for w in rows], float)
     repeat = np.array([w.repeat for w in rows], float)
     base, timing = map(np.array, zip(*(features(w, advance, model) for w in rows)))
 
@@ -173,7 +171,8 @@ def score(rows, name, model="both", advance=False, full=False, details=False):
         return np.bincount(day, weights=loss) / n
 
     p0 = predict(base, y, day)
-    p1 = expanded(repeat) if timing.shape[1] else p0
+    # The reference contrast adds the pause alone, without multiplication.
+    p1 = expanded(np.ones_like(repeat) if model == "pause" else repeat)
     err0, err1 = (p0 - y) ** 2, (p1 - y) ** 2
     gain = daily(err0 - err1)
     print(name, "n yes repeat days", len(y), int(y.sum()), int(repeat.sum()), len(n),
@@ -181,6 +180,12 @@ def score(rows, name, model="both", advance=False, full=False, details=False):
           f"{gain.mean():+.8f}", sum(gain > 0), f"{(err0 - err1).mean():+.8f}")
     if not full:
         return
+    # Post hoc diagnostic. Repeating the timing columns with no modifier
+    # halves their effective ridge penalty without adding information.
+    duplicate = expanded(np.ones_like(repeat))
+    dup_gain = daily(err0 - (duplicate - y) ** 2)
+    print("diagnostic", name, "duplicate timing only, loss gain wins",
+          f"{daily((duplicate - y) ** 2).mean():.8f} {dup_gain.mean():+.8f}", sum(dup_gain > 0))
     for i, d in enumerate(dates):
         keep = day != i
         subday = np.unique(day[keep], return_inverse=True)[1]
@@ -197,7 +202,7 @@ def score(rows, name, model="both", advance=False, full=False, details=False):
         if details:
             print("case", name, w.day, w.tag, w.rec, w.p.row, w.q.row, w.a.row,
                   w.b.row if w.b else "-", w.x.row, int(w.repeat), int(y[i]),
-                  f"{p0[i]:.10f} {p1[i]:.10f} {err0[i]-err1[i]:+.10f}")
+                  f"{p0[i]:.15f} {p1[i]:.15f} {err0[i]-err1[i]:+.12f}")
     movable = [g for g in groups.values() if np.ptp(repeat[g])]
     rng = random.Random(1246)
     shifts = []
@@ -206,24 +211,34 @@ def score(rows, name, model="both", advance=False, full=False, details=False):
         for g in movable:
             other[g] = np.roll(repeat[g], rng.randrange(len(g)))
         shifts.append(daily(err0 - (expanded(other) - y) ** 2).mean())
-    print("rotate", name, "groups movable_rows", len(movable), sum(map(len, movable)),
+    print("rotate", name, "groups movable_groups movable_rows",
+          len(groups), len(movable), sum(map(len, movable)),
           "mean gain", f"{np.mean(shifts):+.8f}", "tail",
           f"{1 + sum(s >= gain.mean() for s in shifts)}/200")
 
 
 def main(path, details):
     rows, first = windows(path, details)
-    for model in ("history", "pause", "additive", "curve"):
+    for model in ("pause", "additive", "curve"):
         score(rows, model, model)
     known = [w for w in rows if w.b]
     later = [w for w in known if w.x.start > w.a.end + .25]
-    print("B known, already started or tied, third roles later",
-          len(known), len(known) - len(later), sum(w.x.role not in (w.a.role, w.b.role) for w in later))
+    for repeated in (False, True):
+        subset = [w for w in rows if w.repeat == repeated]
+        named = [w for w in known if w.repeat == repeated]
+        waiting = [w for w in later if w.repeat == repeated]
+        print("repeat", int(repeated), "arrivals switches no_B known_B_X_by_250ms",
+              len(subset), sum(w.switch for w in subset), len(subset) - len(named),
+              len(named) - len(waiting), "later A B third", len(waiting),
+              sum(not w.switch for w in waiting), sum(w.x.role == w.b.role for w in waiting),
+              sum(w.x.role not in (w.a.role, w.b.role) for w in waiting))
     for w in later:
         hidden = replace(w, x=None)
         if features(hidden, True, "both") != features(w, True, "both"):
             raise ValueError("Advance features depend on the arriving call")
     score(known, "known_B")
+    # Post hoc. Hold the 714 rows and B target fixed when changing the deadline.
+    score(later, "diagnostic_B_at_arrival", return_b=True)
     for label, sample, advance in (("arrival", rows, False), ("advance", later, True)):
         score(sample, label, advance=advance, full=True, details=details)
         score([w for w in sample if w.tag in first], label + "_one_tag", advance=advance)
