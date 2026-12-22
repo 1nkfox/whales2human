@@ -40,8 +40,8 @@ def load_codas(path, tags):
     tagon = {}
     with open(path, newline="", encoding="utf-8-sig") as fh:
         for r in csv.DictReader(fh):
-            tag = r["Tag"]
-            if tag not in tags:
+            tag = tags.get(r["Tag"])  # S19A writes sw119a; prh files are sw14_119a
+            if tag is None:
                 continue
             n = int(float(r["nClicks"]))
             ici = [float(r[f"ICI{k}"]) for k in range(1, n)]
@@ -299,7 +299,8 @@ def main():
     quick = "--quick" in sys.argv
     print("S19A sha256", check_hash(retag)[:12])
     tags = {t for a, b, _, _ in PAIRS for t in (a, b)}
-    codas, tagon = load_codas(retag, tags)
+    codas, tagon = load_codas(retag, {"sw" + t.split("_")[1]: t for t in tags})
+    assert set(codas) == tags, sorted(codas)
     prh = {t: load_prh(s06, t) for t in sorted(tags)}
     print("prh files: hashes OK for", len(prh), "tags")
     offsets = {}

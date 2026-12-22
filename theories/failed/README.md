@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [NEW · Unanswered own coda and the listener's turn](unanswered-turn.md) | On four clock-aligned tag pairs, 36 unanswered and 38 answered own codas (9 episodes): +2.1° more turning in 30 s beyond own movement, calling and the partner (95% −2.7 to +10.1); forward minus the before-coda placebo −4.6 to +29.3. | Underpowered: depth, pitch and span rules left 74 of 497 codas. Freeze the rule for new paired deployments. |
 | [T02 · Uneven openings and count repetition](irregular-count-repeat.md) | Error rose from .374125 to .378872 on 38 reused turns. | Inconclusive at this sample size. Verify callers, coverage and enough count changes across dates. |
 | [T-1406 · A listener favors one ear](which-ear.md) | Roll changed by −0.3 degrees (p .67) and heading by −1.5 (p .23) after calls of others. | Only a lean of 15 or a turn of 10 degrees after every call is excluded. Use single calls from callers of known direction. |
 | [T-1526 · Who waits?](who-waits.md) | When companions came up 1 to 15 min apart, the first did not stay longer than usual (p = .55), nor the second shorter (p = .18), in 19 cases. | In the 5 joint departures the first had stayed longer. Test that alone on new pairs. |

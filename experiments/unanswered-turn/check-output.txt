@@ -1,0 +1,57 @@
+$ python3 -I experiments/unanswered_turn_check.py "$D/S01/retag.csv" "$D/S06"
+(The RECOUNT lines repeat the frozen rule with separate code. POST HOC 1-6 were added after the
+primary result was seen.)
+
+RECOUNT eligibility: {'wearer codas': 497, 'both': 102, 'noprior': 70, 'pitch': 75, 'used': 74, 'shallow': 63, 'span': 113}
+RECOUNT n 74 unanswered 36 episodes 9
+RECOUNT F +2.12 CI [-2.70, +9.84]  P -2.82  D +4.93 CI [-4.62, +30.69]
+  2014-04-29: n 16 unanswered 8 F +nan
+  2015-03-19: n 23 unanswered 9 F +0.19
+  2015-03-31: n 35 unanswered 19 F -0.51
+RECOUNT pooled held-out MSE 1837332.48 -> 1895286.11
+RECOUNT criteria a b c d: False False False False (positive dates 1/2)
+RECOUNT VERDICT: NOT SUPPORTED
+
+POST HOC 1: exclusions per wearer tag (same rule, rerun with a per-tag tally)
+  sw119a: {'wearer codas': 59, 'both': 37, 'noprior': 14, 'pitch': 1, 'used': 5, 'shallow': 2}
+  sw119b: {'wearer codas': 54, 'both': 37, 'pitch': 5, 'used': 11, 'noprior': 1}
+  sw078a: {'wearer codas': 70, 'span': 19, 'shallow': 20, 'used': 23, 'pitch': 3, 'noprior': 5}
+  sw078c: {'wearer codas': 22, 'pitch': 3, 'shallow': 5, 'noprior': 7, 'span': 7}
+  sw090a: {'wearer codas': 142, 'noprior': 16, 'span': 47, 'used': 35, 'both': 8, 'pitch': 25, 'shallow': 11}
+  sw090b: {'wearer codas': 40, 'shallow': 13, 'both': 8, 'pitch': 6, 'noprior': 13}
+  sw091a: {'wearer codas': 56, 'span': 16, 'noprior': 4, 'pitch': 18, 'both': 6, 'shallow': 12}
+  sw091b: {'wearer codas': 54, 'pitch': 14, 'both': 6, 'noprior': 10, 'span': 24}
+
+POST HOC 2: annotated spans on the first tag's clock, per pair
+  2014-04-29 sw119a: 1976-4506  sw119b (shifted): 1976-4506
+  2015-03-19 sw078a: 409-9476  sw078c (shifted): 3164-23794
+  2015-03-31 sw090a: 607-33734  sw090b (shifted): 4723-33734
+  2015-04-01 sw091a: 6775-15198  sw091b (shifted): 7865-30271
+
+POST HOC 3: covariate ranges by date (held-out blow-up check)
+              dd           dB            dA             s           c          aB
+             min    max   min     max   min     max   min   max   min   max   min   max
+date
+2014-04-29  0.66   1.93  7.18   15.83  6.52   13.89  0.22  0.27 -0.98 -0.96  0.01  0.10
+2015-03-19  5.52  19.33  5.32   19.17 -0.24    0.53  0.44  0.76 -0.90 -0.65  0.01  0.09
+2015-03-31  0.15   2.78  5.63  108.31  4.28  110.43 -1.00  0.41 -0.99  0.03  0.00  0.03
+
+POST HOC 4: cue vs outcome without any rival, by episode (raw mean deg)
+  2014-04-29 ep 1: unanswered 7 mean 36.0; answered 7 mean 4.4
+  2014-04-29 ep 2: unanswered 1 mean 10.2; answered 1 mean 3.0
+  2015-03-19 ep 3: unanswered 1 mean 41.7; answered 6 mean 22.1
+  2015-03-19 ep 4: unanswered 8 mean 5.4; answered 8 mean 12.2
+  2015-03-31 ep 5: unanswered 6 mean 20.8; answered 3 mean 27.0
+  2015-03-31 ep 6: unanswered 9 mean 6.2; answered 1 mean 5.5
+  2015-03-31 ep 7: unanswered 2 mean 4.0; answered 10 mean 13.6
+  2015-03-31 ep 8: unanswered 1 mean 10.7; answered 1 mean 13.8
+  2015-03-31 ep 9: unanswered 1 mean 34.0; answered 1 mean 32.4
+
+POST HOC 5: power. Residual SD of the rival model, and the bootstrap half-width
+  residual SD 9.4 deg; F CI half-width 6.3 deg; raw outcome mean 15.0, SD 13.5 deg
+
+POST HOC 6: codas credited to both wearers also count as answers
+  n 74, unanswered 36 (0 moments change label); F +2.12 CI [-2.70, +9.84]; P -2.82; D CI [-4.62, +30.69]
+  2014-04-29: unanswered 8/16, raw mean unanswered 32.8 vs answered 4.2
+  2015-03-19: unanswered 9/23, raw mean unanswered 9.4 vs answered 16.4
+  2015-03-31: unanswered 19/35, raw mean unanswered 12.2 vs answered 16.8
