@@ -13225,3 +13225,43 @@ mean shifted hits. Add `--details` for CSV line numbers and the
 two predictions and outcome (1 means seven predicted or observed)
 on every error or disagreement. No manual relabeling.
 
+## Opening after an interrupted gap
+
+[T-559](../theories/failed/interrupted-opening.md) uses Python 3.12
+and the standard library for development. From the repository root,
+obtain the [S19A](../SOURCES.md#s19a-retagged-deployment) annotations of
+Assayag et al. from the Dominica Sperm Whale Project recordings.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A" "$D/S04"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/interrupted_opening.py "$D" --details
+```
+
+For transfer, place the original [S04](../SOURCES.md#s04-may-recordings)
+.xls files from the [Gubnitsky et al. folder](https://drive.google.com/drive/folders/18QCPA8cVxPD4j2qKmZoVAfSkJGHuSi5K)
+in `$D/S04/` under their original names. Use the 27 workbooks in
+[inputs.sha256](inputs.sha256) plus sw140b_Coda_19.xls, sw140b_Coda_21.xls
+and sw140b_Coda_26.xls from [sensor-shape.sha256](sensor-shape.sha256)
+for duplicate screening. The script checks hashes. Use a virtual environment.
+
+```sh
+python3 -m pip install xlrd==2.0.1
+python3 -I experiments/interrupted_opening.py "$D" --details --transfer
+```
+
+Expect 95 development, 25 later and 23 May returns, plus a repeat on
+18 of those returns after two sheet exclusions. Each `case` lists day of year,
+excerpt, source rows (header 1) for predecessor (0 if unused), wearer,
+other and return, entered gap index (from 1), history H, entered and
+duration-weighted intervals, and observed opening. All intervals and
+errors are in ms. Errors in order are H, repeating the wearer opening,
+a quarter move toward the entered gap, a quarter move toward the
+duration-weighted mean and expected error for a random eligible gap.
+Savings subtract the entered rule's error from H's and from the
+weighted rule's. Development yields −10.6611 and −2.0412 ms.
+Each `fit` gives fractions then test errors for entered, weighted,
+second and final gaps. See the [plan](interrupted-opening-plan.md)
+and the [additional checks](interrupted-opening-checks.md).
+

@@ -660,3 +660,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 · PR [#557](https://github.com/DenisSergeevitch/whales2human/pull/557) · @apodgaiko. No discovery changed. [Equal alarm counts](theories/failed/fourth-budget.md) gave 26/56 versus 28/56 for the shortest third gaps. W04 compared sharp with matched mild calls, a different question on reused annotations.*
 
+*Reviewed 2026-12-21 in [#559](https://github.com/DenisSergeevitch/whales2human/pull/559). No discovery changed. In [T-559](theories/failed/interrupted-opening.md), shifting the forecast toward the gap entered by another role worsened opening error on all six development dates. A smaller fitted move lost on average to using the second gap.*
+
