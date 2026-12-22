@@ -13332,6 +13332,50 @@ Both generations measure strokes per minute. Use only known buzz
 start counts or flags. The historical audit has a different denominator
 and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
+## Placing buzzes within a dive
+
+[T-1208](../theories/current/buzz-placement.md) · [plan](buzz-placement/plan.md)
+· [decisions and verification](buzz-placement/decisions.md)
+
+Use the two pinned files and downloads in [T-547](#within-dive-buzz-timing)
+above. Set `D` to their directory **outside** the checkout. Run from
+the repository root. Tested with Python 3.11.9 in a separate environment.
+
+```sh
+python3 -m venv "$D/placement-env"
+P="$D/placement-env/bin/python"
+"$P" -m pip install numpy==1.26.4 pandas==2.2.3 rdata==1.0.0 xarray==2024.11.0
+"$P" -I experiments/buzz-placement/score.py "$D" "$D/placement.csv"
+"$P" -I experiments/buzz-placement/check.py "$D" "$D/placement.csv"
+"$P" -I experiments/buzz-placement/controls.py "$D/placement.csv"
+```
+
+The [scorer](buzz-placement/score.py) verifies both digests via T-368,
+then uses [T-547's fit and screen](buzz-within/score.py). No manual
+alignment. Expect 3,708 training rows and 2,874 scored minutes in 85
+stretches on the reported clocks. Equal-pair placement loss for H and
+D is .380203 and .378862. Shifting A +15 s changes the saving from
++.001341 to −.000615. Expect `Inconclusive on controls`.
+The [recount](buzz-placement/check.py) prints H and D ordinary,
+placement and count loss for each alignment. The [post hoc checks](buzz-placement/controls.py)
+use the CSV in its original order and give 9/81 nonpositive clock
+settings on 2,871 common rows.
+
+Each CSV row identifies the clock shift in seconds, pair, both R row
+names and first scored B row of the stretch. X and Y are A and B start
+flags. H and C use B alone and both histories respectively. D and F
+add the same unexpected-start adjustment to H and C. q is the forecast
+of X. R uses reversed X with H as a retrospective control. The final
+fields give each model's error at a ≥.5 decision threshold, B's pre-cue
+flag and the lead in seconds. For all 705 unshifted D misses use
+
+```sh
+"$P" -I -c 'import csv,sys
+for r in csv.DictReader(open(sys.argv[1])):
+    if r["shift"] == "0" and r["miss_D"] == "1":
+        print(*(r[k] for k in "A a_row B b_row X Y H D".split()))' "$D/placement.csv"
+```
+
 ## Search time and pitch
 
 [T-549](../theories/current/search-pitch.md) uses [S148M](../SOURCES.md#s148m-norwegian-minute-records)

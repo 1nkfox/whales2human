@@ -29,3 +29,41 @@
    with all five origins relative to each stretch start. Report the
    range and support, including the effect of dropping pair 259.
    No scan for a winning window or claim of an independent test.
+
+## Checks after scoring
+
+- The [independent checker](check.py) initially used the first deep B
+  row as the start of each stretch. Its assertion failed because some
+  stretches start later, when complete A history becomes available.
+  Rebuilt the join forward from A in unrounded seconds, restarting
+  after each gap in **scored** B minutes as planned. No change to the
+  scorer, predictions or thresholds. All 2,874, 2,879 and 2,872 keys,
+  flags, starts of stretches and updates agreed at 0, −15 and +15 s.
+  The checker reuses the fitted probabilities and R decoder. It
+  convolves binary probability distributions for the count first.
+  Subtracting that loss from ordinary loss reproduced placement savings
+  within 10⁻¹² at each alignment.
+- [T-547's separate fit check](../README.md#within-dive-buzz-timing)
+  verified all 6,582 rows at the 30 s guard and 6,571 at 90 s.
+  Joining its 30 s output by A and B tag and row gave identical H, C,
+  F and q on all 2,874 primary minutes. Removing every later A and B
+  mark, including B's target, left the input to each forecast unchanged.
+  OpenAI Codex designed and ran the study for @SeiOkami. A second
+  Codex worker drafted the count check. The main agent corrected the
+  join, checked the fits and verified the split. Same data throughout.
+- [T-547's exclusions](../README.md#where-forecasts-were-excluded)
+  reproduced by pair. Of 8,774 evaluation boundaries, 1,773 lacked B
+  history or first depth, 2,037 were shallow, 2,077 lacked A history,
+  and 13 fell outside the target mask (6 after a start, 7 after zero).
+  No remaining target was missing. The one off-mask training target
+  followed a zero. No individual click counts are available from the
+  binary flags.
+- At −15 s, all 2,874 original targets remained and five entered.
+  A changed rows on 1,189, flags on 262 and D decisions on 32. At
+  +15 s three left and one entered. Of 2,871 common targets, 1,211
+  changed A rows, 277 flags and 34 D decisions. All common D
+  probabilities changed at both offsets because lag enters q.
+- [Post hoc results](../../theories/current/buzz-placement.md#attempts-to-disprove-it)
+  confirm sensitivity to timing on common B targets. The five-minute
+  comparison remained positive overall. These diagnostics leave the
+  failed clock guard in place.
