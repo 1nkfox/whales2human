@@ -445,6 +445,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1072 · Posture at the last click](head-hold.md)
 
+[T-1538 · Verification against a missing caller](id-verifier.md)
+
 [T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
