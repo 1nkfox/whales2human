@@ -36640,6 +36640,24 @@ their clocks and attribution without scoring the calls.
   to .2383. All six decisions agreed. These checks test arithmetic
   and reading precision. The observations are the same.
 
+## Codas on ADEON
+
+[#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) · [Page](../theories/current/adeon-codas.md) · [Plan](adeon-codas-plan.md) · [Script](adeon_codas.py) · [Second program](adeon_codas_check.py) · Outputs: [development](adeon-codas-dev.txt), [held out](adeon-codas-held.txt)
+
+Public data only, no key. Python 3.12, NumPy 2.3.5, SciPy 1.16.3 and SoundFile 0.13.1. The scan streams 93 GB in all (31.5 GB for the held-out part) and keeps click tables and short clips. With eight processes the held-out scan took about five minutes near the bucket. `$D` is an empty folder outside the checkout.
+
+```sh
+python3 -s -E experiments/adeon_codas.py "$D" --test
+python3 -s -E experiments/adeon_codas.py "$D" --frame
+python3 -s -E experiments/adeon_codas.py "$D" --scan held --procs 8
+python3 -s -E experiments/adeon_codas.py "$D" --report held --procs 8 --out "$D"
+python3 -s -E experiments/adeon_codas_check.py "$D"
+```
+
+`--frame` rebuilds [adeon-codas-hours.csv](adeon-codas-hours.csv) and a list of files with sizes and MD5 sums, whose SHA-256 was `4c68c8205be03addb1198e388a39ae5f20f6b177992c2b533d7b5446dccef601`. Expect 58 codas, 10 backwards and p = 0.0244 for BLE, then 65, 13 and p = 0.0232 from the second program. For the development weeks use `--scan dev` and `--report dev`. `--plant` hides codas in development files, and `--power` runs the simulations.
+
+[adeon-codas-held.csv](adeon-codas-held.csv) and [adeon-codas-dev.csv](adeon-codas-dev.csv) list every run: file, start in seconds, clicks, azimuth and elevation in the recorder's own frame, level over the noise, delay if it is an echo, and gaps. Rows from VAC and JAX are mostly false alarms. [adeon-codas-look.csv](adeon-codas-look.csv) holds the verdicts by eye, one manual step.
+
 ## ADEON single-hydrophone click attribution
 
 [T-1435](https://github.com/DenisSergeevitch/whales2human/pull/1435) · [Report](../theories/current/adeon-click-attribution.md) · [Frozen plan](adeon-attribution-plan.md) · [Primary scorer](adeon_attribution.py) · [Blind checker](adeon_attribution_check.py) · [Shared 3D-DOA extractor](adeon_listener.py) · [Checksums](adeon-listener.sha256).

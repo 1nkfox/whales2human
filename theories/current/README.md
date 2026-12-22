@@ -21,6 +21,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
 | [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
 | [T-1152 · ADEON onsets](adeon-onsets.md) · @weals-theater [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) | Additional independent dates with stable paired directions and continuous coverage after a speed-up. Only two exposed outcomes could be scored. |
+| [T-1524 · Codas on ADEON](adeon-codas.md) · @yesetsissenov [#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) | Open bottom recorders at Blake Spur hold codas (58 against 10 backwards in 131 held-out hours), mostly from one voice at a time. The timing question had too few cases. Bring five files with two voices, or a rule for other coda types. |
 | [T-525 · Sustained roll](side-roll.md) | New paired recordings with both opening rhythms and enough banks from near level. |
 | [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
 | [T-667 · Long pauses and speaker credits](long-gap-support.md) | Localize both callers around a 4–8 s gap. None of the ten cases from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) has reciprocal wearer credits on two tags. |
