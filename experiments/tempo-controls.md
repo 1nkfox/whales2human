@@ -1,19 +1,23 @@
 # T02 · Which exchanges passed the tempo test?
 
-@aumkara · 2026-12-21 · Exploratory audit of
+@aumkara with OpenAI GPT-6.3 Astra · 2026-12-21 · Exploratory audit of
 [@yesetsissenov's #269](https://github.com/DenisSergeevitch/whales2human/pull/269)
 for [shared rhythm](../theories/current/shared-rhythm.md).
 [Plan and amendments](tempo-controls-plan.md) · [Replay](tempo_controls.py).
 
-**The code and the written rule give different decisions.** The
+**The development test passes with the code's selection and becomes
+inconclusive with the written exclusion.** The
 [code at 36a496e](https://github.com/yesetsissenov/whales2human/blob/36a496e56ee5e73e800b39383dcf37a2aa4f200a/experiments/tempo_following.py)
 gives the reported improvement on all seven dates. But in **459 of
-1,018 pairs**, a different voice was already calling when the cue
-began and finished inside it. Applying the
+1,018 pairs**, a coda assigned to another role started before the
+cue and ended during it. Applying the
 [written exclusion](https://github.com/yesetsissenov/whales2human/blob/36a496e56ee5e73e800b39383dcf37a2aa4f200a/experiments/tempo-following-plan.md#definitions)
 leaves 559 pairs. The improvement grows, yet shuffled cues also do
 better. The date shuffle gives **0.00699** against a maximum of
-**0.00238**. Under #269's decision rule this is **inconclusive**.
+**0.00238**. Under [#269's decision rule](https://github.com/yesetsissenov/whales2human/blob/36a496e56ee5e73e800b39383dcf37a2aa4f200a/experiments/tempo-following-plan.md#score-split-and-decision)
+this is **inconclusive**. Both versions meet the other criteria:
+positive mean gain, gains on at least five dates and a positive
+pooled slope. The threshold is .05 divided by the 21 planned tests.
 
 ## What overlapped?
 
@@ -25,7 +29,11 @@ before 10 and finished before its end. Line 9 also supplies the
 previous tempo of the role that returns on line 12.
 
 The [automated review identified this gap](https://github.com/DenisSergeevitch/whales2human/pull/269#discussion_r4994618659).
+The [maintainer requested an effect check](https://github.com/DenisSergeevitch/whales2human/pull/269#pullrequestreview-6432721605).
 We checked its size after freezing the amendment in `28c0ecb`.
+The [later selector](https://github.com/yesetsissenov/whales2human/blob/ee56933e337da36504ae5596c27fb314441f2949/experiments/tempo_following.py#L72-L74)
+has the same `busy` condition. It rejects a start during the cue or a
+call continuing past its end. It misses the case on line 9.
 Use onset plus the sum of annotated gaps for the end. Reject any
 other local role intersecting the cue, including a common endpoint.
 All 459 newly excluded pairs have positive overlap. For the earliest
@@ -40,13 +48,21 @@ by the actual prediction time, the reply onset.
 The [S01 dialogue table](../SOURCES.md#s01-dominica-dialogues) by
 Sharma et al. (2024), Project CETI and the Dominica Sperm Whale Project
 supplies 2,491 codas (13,973 marked clicks, 103 recording IDs) on the
-seven development tags. One tag per date. No later dates. Predict the
+seven development tags. Shane Gero and the DSWP team collected and
+annotated the recordings. We use `Whale` as a local label. At the
+marked reply onset, given its label, predict the
 natural log of the mean gap in seconds for the first other-role start
 within 10 s after the cue ends. The baseline uses that role's previous
 tempo, recent activity and the delay to this start. Add the cue's log
 mean gap. Fit ridge regression on six dates and predict the seventh.
 Average squared error within each date, then weight dates equally.
 Positive gain means lower error with the cue.
+
+In date order below, score `106a`, `114b`, `119a`, `061b`, `078a`,
+`085a` and `090a`. Keep all recording IDs from a date together.
+Exclude the other views `106b`, `114a`, `119b`, `078b`, `078c` and
+`090b` from both fitting and scoring. No later dates. These are the
+same development encounters examined in [#277](../theories/failed/background-tempo.md).
 
 | Date | Original pairs | Removed | Left | Original gain | Left, original fits | Left, refitted |
 |---|---:|---:|---:|---:|---:|---:|
@@ -111,7 +127,7 @@ dependence, selection and local labels limit exchangeability.
 
 ## Can repeating replies explain the positive gain?
 
-The original **897** reply rows agree with
+The original **897** reply rows agree with the count in
 [@vezmenov's #277](https://github.com/DenisSergeevitch/whales2human/pull/277).
 Of those, 789 occur once, 97 twice, nine three times and two four
 times. After exclusion, the counts are 385, 73, eight and one (467 rows).
@@ -134,12 +150,16 @@ refitted); 3146 → 3147 hurts (−.21940 and −.25152).
 
 The [original shared-tempo check](https://github.com/yesetsissenov/whales2human/blob/36a496e56ee5e73e800b39383dcf37a2aa4f200a/theories/current/tempo-following.md#trying-to-break-the-result)
 reported only +.00007 on 1,017 pairs with recent tempo in the baseline.
-The author's [later transfer](https://github.com/yesetsissenov/whales2human/blob/0bede4db12600021d0fedb709134f91ad98c8851/theories/current/tempo-following.md#transfer-to-three-new-dates)
+The author's [later transfer](https://github.com/yesetsissenov/whales2human/blob/ee56933e337da36504ae5596c27fb314441f2949/theories/current/tempo-following.md#transfer-to-three-new-dates)
 also reports no reliable improvement with that baseline. That revision
 retains the original S01 selector. We did not score the transfer here.
 Our shuffles address pairing under the original baseline. They cannot
-identify a shared cause. Local role marks alone cannot separate animals
-from echoes or establish sound arrival at the recipient. Even the gap
+identify a shared cause. As the [other review thread](https://github.com/DenisSergeevitch/whales2human/pull/269#discussion_r4994618657)
+notes, a previous mark does not establish what a recipient heard.
+We did not retest that decoy. Local role marks alone cannot separate
+animals from echoes or establish sound arrival at the recipient.
+We use `TsTo` and gap sums on the same recorder, with no waveform,
+movement data, clock calibration or measured paths. Even the gap
 from 504 to 505 is only 35.3 microseconds as annotated. The test
 conditions on a marked return and its usable gaps. A stronger test
 needs new independently localized calls and a forecast frozen before
@@ -152,8 +172,8 @@ paper has CC BY 4.0 terms; the data repository has no separate license
 listed at that revision. Supply the CSV separately.
 
 ```sh
-python3 -I experiments/tempo_controls.py "$S01" --precision --details
-python3 -I experiments/tempo_controls.py "$S01" --closed --precision --details
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/tempo_controls.py "$S01" --precision --details
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/tempo_controls.py "$S01" --closed --precision --details
 ```
 
 `case` gives cue, reply and history CSV lines (header = 1), tie and
