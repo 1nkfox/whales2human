@@ -2,6 +2,27 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T01 · Audit the paired-follow claim
+
+This exploratory audit checks whether W05's fast/slow movement contrast is
+actually a recipient forecast and preserves the three negative-margin paired
+starts. It reads only three CSV summaries committed in this repository; no
+source data are downloaded.
+
+```sh
+python3 -I experiments/listener_follow_audit.py
+```
+
+Expect 45 caller-event rows: fast openings have prior descent on 17/20 and a
+long stay on 19/20; slow openings have prior descent on 2/25 and a long stay
+on 2/25. These are caller-side measurements: prior descent and post-call stay. They do not measure listener movement. Of 19 W03
+paired starts, three have both calls in the split-five rhythm; all three have
+negative second-click margins. The output prints exact input hashes, date
+breakdown and timing locators. This is an exploratory calculation and
+interpretation audit, not a held-out test or biological replication. See the
+[result and limits](../theories/failed/listener-follow.md) and
+[plan](listener-follow-audit-plan.md).
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
@@ -3063,6 +3084,27 @@ train mean and full A prediction, then Last, History and Update for
 the main cases. Times in seconds, source rows count headers. No manual
 matching. A separate decimal-time enumeration with augmented least squares
 checked all 1,557 row selections and predictions including diagnostics.
+
+### Choice of ending in the duration forecast
+
+[T-151 · #1234](https://github.com/DenisSergeevitch/whales2human/pull/1234) ·
+@aumkara · [Plan](duration-boundaries-plan.md) · [Results](duration-boundaries.md).
+Use the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV above and
+the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV together
+in an external directory `D`. Both hashes are checked. Python 3.14,
+NumPy 2.4.4. No May sheets or manual matching needed.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -I experiments/duration_boundaries.py \
+  "$D/sperm-whale-dialogues.csv" \
+  "$D/dswp-2014-2016-retagged-maor-2025.csv" --details
+```
+
+Expect 5,314 lines. All 554 development targets link. Twelve gap
+sums differ. Look for `combinations 4096 saving % range 0.844833
+4.356500 reach 5% 0`. Row 3608 on 119b also serves as the previous
+call for 3610. Only there would the alternate sum break the 400 ms
+margin. Omit `--details` for 83 lines.
 
 ## Overlap and count repetition
 
@@ -13673,6 +13715,104 @@ Both generations measure strokes per minute. Use only known buzz
 start counts or flags. The historical audit has a different denominator
 and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
+## T-1230 Running feeding history
+
+[Report](../theories/current/buzz-history.md) · [plan](buzz-history/plan.md)
+· [decisions and exclusions](buzz-history/decisions.md)
+· [tag times and hashes](buzz-interval-plan.md#freeze-the-recordings)
+· [independent recording search and replay](buzz-history/availability.md).
+
+Use the original [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) tables.
+Both scripts check SHA-256 before parsing. From the repository root
+in a POSIX shell with curl and Python 3.11 (tested with 3.11.1).
+Keep inputs and row output outside the checkout.
+
+```sh
+set -eu
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.2.6 pandas==2.3.3 rdata==1.1.0 xarray==2026.9.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/buzz-history/score.py "$D" --details > "$D/score.txt"
+"$P" -I experiments/buzz-history/check.py "$D" --compare "$D/score.txt" --clocks --details > "$D/check.txt"
+tail -n 10 "$D/score.txt"
+tail -n 13 "$D/check.txt"
+```
+
+Expect 3,708 training comparisons and 2,874 test minutes. Running
+losses H, D, C, F are .462080, .460833, .460222, .458841 nats per
+minute. H−D is positive in 72/81 settings. Verdict **inconclusive on
+controls**. The check rebuilds the nominal join and clock comparisons.
+No manual matching. Omit both `--details` flags and the `--compare`
+argument for summaries only. With row output enabled, look
+for the CSV block starting `B,br,A,ar` in score.txt (R row names,
+flags, probabilities and misses) and the space-separated lines starting
+with the A tag in check.txt (A, row, B, row, X, Y and four probabilities).
+
+## Substituting an earlier dive
+
+[T-1233](../theories/current/buzz-dive-swap.md) · [Plan](buzz-dive-swap/plan.md)
+· [Decisions](buzz-dive-swap/decisions.md) · [Scorer](buzz-dive-swap/score.py)
+· [Recount](buzz-dive-swap/check.py)
+
+Use the two [T-547 inputs](#within-dive-buzz-timing) and the [fields
+above](#where-forecasts-were-excluded). From the repository root in
+Bash with Python 3.11 (tested on 3.11.18), keep all files in an external
+temporary directory. No manual matching or execution of R code.
+
+```sh
+D=$(mktemp -d)
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==1.26.4 pandas==2.2.3 rdata==1.0.0 xarray==2024.11.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+export OPENBLAS_NUM_THREADS=1
+"$P" -I experiments/buzz-placement/score.py "$D" "$D/placement.csv"
+"$P" -I experiments/buzz-dive-swap/score.py "$D" "$D/decisions.csv"
+"$P" -I experiments/buzz-dive-swap/check.py "$D" "$D/decisions.csv" "$D/placement.csv"
+"$P" -I experiments/buzz-within/score.py "$D" --details | "$P" -I experiments/buzz-within/check.py "$D" /dev/stdin
+```
+
+The [reader](buzz-direction/score.py) checks both SHA-256 values first.
+T-1208 supplies comparison probabilities for each clock shift. The new
+scorer prints each tag interval, screen and result. The CSV lists all
+scored decisions on the original clocks, including A and B source row
+names, actual X, substitute Z, earlier and target Y flags and six
+probabilities. A miss means the prediction at ≥.5 differs from Y.
+For example, list every miss by D with
+
+```sh
+"$P" -I -c 'import pandas as pd, sys
+d = pd.read_csv(sys.argv[1])
+print(d.loc[(d.D >= .5) != d.Y].to_csv(index=False))' "$D/decisions.csv"
+```
+
+Fit on 3,708 rows representing 2,440 distinct B minutes as in T-547.
+For evaluation, count exclusions in column order. History includes
+missing values or unavailable clock windows. The last two exclusions
+split by A zero/start. No other B outcome was missing after these checks.
+
+| Tags | Candidates | B history | B <20 m | A history | A <20 m | No match 0/1 | B outside baseline 0/1 | Scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 241a/b | 2,660 | 621 | 673 | 69 | 282 | 7/4 | 2/4 | 998 |
+| 244a/245a | 2,848 | 528 | 693 | 1,151 | 109 | 20/8 | 1/2 | 336 |
+| 255b/c | 1,551 | 245 | 358 | 220 | 210 | 12/18 | 0/0 | 488 |
+| 259a/b | 1,715 | 379 | 313 | 637 | 32 | 34/37 | 1/0 | 282 |
+
+Expect `INCONCLUSIVE on controls`. Equal-pair losses H/C/D/R/F/G
+are .481998/.489300/.480498/.483394/.487926/.490710. The recount
+starts at each A row in the original time units, independently matches
+earlier dives, checks all 2,104 decisions against T-1208 and verifies
+the odds updates and misses. It recovers 27 nonpositive savings in
+81 alignments and a .000203 upper bound for the weaker updates in
+the adverse setting. The last pipeline separately refits T-547 by
+least squares and checks 6,582 and 6,571 forecasts at 30 and 90 s.
+
+
 ## Placing buzzes within a dive
 
 [T-1208](../theories/current/buzz-placement.md) · [plan](buzz-placement/plan.md)
@@ -19245,6 +19385,101 @@ That is the only input from another analysis: the S3 level-only model
 uses `fit_logistic` and `predict` copied into this script. Without
 `--views` the score stage runs everything else unchanged and prints that
 these two tables were skipped.
+
+## Array identity
+
+[Page](../theories/current/array-identity.md) · [plan and revisions](array-identity-plan.md) ·
+[script](array_identity.py) · [second implementation](array_identity_check.py).
+Put the 30 deployment-1 WAVs of [S06 v2](../SOURCES.md#s06-depth-and-posture)
+in an external `$D` with their original names; the script checks them
+against [vertical.sha256](vertical.sha256). The per-file Mendeley links
+need a browser; the archive link works from the command line (about
+3 GB, includes the `prh` files):
+
+```sh
+curl -fsSL 'https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2' -o "$D/jacobs.zip"
+unzip -j "$D/jacobs.zip" '*/mergedwav_master_1610883135_deployment1_file*.wav' -d "$D"
+```
+
+The script checks every WAV against [vertical.sha256](vertical.sha256)
+before reading it and stops on a mismatch; the shared
+[input check](#check-input-versions) does not cover these files. Every
+number below is recomputed from the original WAVs (clicks detected,
+matched and fitted from the audio), not taken from a published summary.
+Python 3.10 with NumPy 2.2.6, SciPy 1.15.3 and soundfile 0.14.0. `$C`
+is an external cache (per-file click tables) and must be empty for a
+clean run; use a second empty cache for the channel 3–5 run. The
+geometry fit was corrected after the evaluation score (2026-12-22, see
+[the page](../theories/current/array-identity.md#post-evaluation-correction-2026-12-22));
+`--solver frozen` reproduces the scored numbers.
+
+```sh
+P=.venv/bin/python
+"$P" -I experiments/array_identity.py --self-test
+"$P" -I experiments/array_identity.py "$D" --cache "$C" --details --frozen-ipi --explore \
+  --dump "$O/clicks.csv"
+"$P" -I experiments/array_identity_check.py "$D" "$O/clicks.csv" --all
+# the scored fit, which stalled (same cache)
+"$P" -I experiments/array_identity.py "$D" --cache "$C" --details --frozen-ipi --explore \
+  --dump "$O/clicks-frozen.csv" --solver frozen
+# post hoc after review: section lengths, shape and close sources (same cache)
+"$P" -I experiments/array_identity.py "$D" --cache "$C" --rivals
+# post hoc R2: channels 3-5 only
+"$P" -I experiments/array_identity.py "$D" --cache "$C2" --deep-only --details --dump "$O/clicks-r2.csv"
+```
+
+The self-test needs no data and ends with `self-test: ok` (228
+synthetic sources recovered; the scored fit admits 55 of them). The
+first run takes about four minutes on a 2019 laptop CPU (three
+processes). Expect development 4,616 candidates → 529 quality clicks,
+evaluation 6,474 → 296; best assignment (10, 70, 90, 50) m for
+channels 1, 3, 4, 5 admitting 18/529 and 8/296 (median RMS 0.9574 and
+1.1370 ms), each followed by a solver check (529/529 and 296/296
+converged) and a dense-grid check (same admitted clicks, differences
+below 10⁻¹³ ms); bound violations 315 and 266; the scored offsets
+admitting 37 and 4 with this solver; refitted offsets +7.8694,
+−6.9050, +4.0638 ms (the three refits listed admit 89 and 20, 44 and
+61, 70 and 22) admitting 70/529 and 22/296 (median RMS 0.1996 and
+0.3383 ms); bootstrap σ 0.0297 ms; 56 and 22 localized clicks; 33 and
+13 angle tracks and no source with 10 clicks. R1: development 15
+sources, 9 simultaneous pairs, collinearity violations ch1 3 / ch4 4 /
+ch5 0 (largest 10.20 ms), evaluation 10 sources, 1 pair (`eval-25/26`),
+no eligible IPI pair on either split. The `--solver frozen` run prints
+the scored numbers instead: 6/529 and 4/296 (median RMS 1.0500 and
+1.1685 ms), offsets +9.0030, −4.2956, +3.9807 ms admitting 0 and 0
+(median RMS 0.4058 and 0.4197 ms), no localized click; both dumps are
+byte-identical. `--rivals` (about eight minutes, one process) prints section stops
+of 16.32, 15.50 and 34.05 ms, bound violations at 25 m spacing of 10 and
+19, a straight 25 m line admitting 17 and 9, the delays at each
+section's stop, and for the four channel-4 pairs whether two sources on
+the nominal line with shared offsets reproduce them (24/44, 24/53,
+44/53 yes; 14/58 no, 0/100 click pairs). The check re-measures 478 source
+clicks: 4 lags differ by more than 0.1 ms, 115 of 125 jointly valid
+IPIs agree within 0.1 ms, then prints pooled IPIs (for example
+`dev-80` 2.428 ms, `dev-81` 2.985 ms) and permutation p values per
+pair. R2: 2,259 and 2,419 quality clicks, 28 and 36 sources, 50 and 36
+eligible pairs, 4 and 1 meeting the frozen rule (all involving a source
+read at 1.59–1.72 ms). The recount of the decisive R2 sources keeps
+their clicks and lists the nine pairs in the matching `-pairs.csv`
+(the source labels are those the R2 run prints):
+
+```sh
+awk -F, 'NR == 1 || $1 ~ /^(dev-(61|63|68|72)|eval-(0|7|10|17|59|64))$/' \
+  "$O/clicks-r2.csv" > "$O/clicks-r2dec.csv"
+printf '%s\n' a,b,overlap,echo,kind dev-61,dev-63,0,0,decisive dev-61,dev-72,0,0,decisive \
+  dev-63,dev-68,0,0,decisive dev-68,dev-72,0,0,decisive eval-59,eval-64,0,0,decisive \
+  eval-0,eval-7,0,0,decisive eval-0,eval-17,0,0,decisive eval-10,eval-17,0,0,decisive \
+  eval-7,eval-10,0,0,decisive > "$O/clicks-r2dec-pairs.csv"
+"$P" -I experiments/array_identity_check.py "$D" "$O/clicks-r2dec.csv" --all
+```
+
+Expect 1,112 clicks in ten sources, pooled IPIs `eval-0` 2.872, `eval-7`
+2.403, `eval-10` 2.885 and `eval-17` 2.384 ms, and permutation p 0.0010
+within 10 s bins for the four evaluation pairs `eval-0/7`, `0/17`,
+`10/17` and `7/10`. The choice of these sources was made after the
+evaluation score. Click locators in `--details` and dumps are file
+number and 96 kHz sample index of the channel-3 peak. No other manual
+steps.
 
 ## T-751 · Relative loudness and arrival order
 
@@ -31029,6 +31264,8 @@ awk '$1=="bin" {print $2,$3,$4,$5,$6,$7,$8,$9,$10,$11}' "$R/scores" | LC_ALL=C s
 wc -l "$R/old-bins"
 cmp "$R/old-bins" "$R/new-bins"
 ```
+
+Dominica replay (2026-12-22): the [W01](../discoveries/closing.md) development counts above reproduced exactly from the public table with the tracked script on a machine outside this repository - [note and verbatim output](w01-replay-20261222.md).
 
 ## An overdue search click
 
