@@ -36,6 +36,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1075 · Rhythm across three renditions](calf-practice.md)
 
+[T-1042 · Partner switches and spectrum](voice-context.md)
+
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
 ## Ten forecasts of another whale's next action
