@@ -398,9 +398,12 @@ def main():
         by_gl[(r["grp"], r["leg"])].append(i)
 
     comb_05 = []
+    comb_lt4 = []
+    comb_ge4 = []
     ipi_05 = []
     tight_05 = []
     dist_05 = []
+    a_ge15_near = a_ge15_loc = b_ge15_near = b_ge15_loc = 0
     screen_cnt = defaultdict(int)
     s_al = l_as = ld_aq = q_ald = 0
     s_al2 = l_as2 = ld_aq2 = q_ald2 = 0
@@ -422,6 +425,15 @@ def main():
                 blk = int(math.floor(min(u["t0"], v["t0"]) / 120.0))
                 if comb_ok:
                     comb_05.append((dt, blk))
+                    if db < 4.0:
+                        comb_lt4.append((dt, blk))
+                    else:
+                        comb_ge4.append((dt, blk))
+                    if db >= 1.5:
+                        if 0.05 <= dt < 1.00:
+                            a_ge15_near += 1
+                        elif 3.00 <= dt < 10.00:
+                            a_ge15_loc += 1
                     for other_lg, _, _, _ in LEG_BOUNDS:
                         if other_lg != lg:
                             lolo_map[other_lg].append((dt, blk))
@@ -437,6 +449,11 @@ def main():
                             q_ald2 += 1
                 if ipi_ok:
                     ipi_05.append((dt, blk))
+                    if db >= 1.5:
+                        if 0.05 <= dt < 1.00:
+                            b_ge15_near += 1
+                        elif 3.00 <= dt < 10.00:
+                            b_ge15_loc += 1
                     dsl = (v["t0"] - u["t0"]) if u["ipi"] > v["ipi"] else (u["t0"] - v["t0"])
                     if 0.05 <= dsl < 1.00:
                         s_al += 1
@@ -468,11 +485,16 @@ def main():
                 dist_05.append((dt, int(math.floor(min(u["t0"], v["t0"]) / 120.0))))
 
     print(f"Screened within-group pairs: {dict(screen_cnt)}")
+    stats_out = {}
     for name, data, lo_w in (
         ("Distinct-Combined [0.05-1]", comb_05, 0.05),
         ("Distinct-Combined [0.15-1]", comb_05, 0.15),
         ("Distinct-IPI-Only [0.05-1]", ipi_05, 0.05),
         ("Tight <1.5deg IPI [0.05-1]", tight_05, 0.05),
+        ("Post-hoc <4.0 deg [0.05-1]", comb_lt4, 0.05),
+        ("Post-hoc >=4.0deg [0.05-1]", comb_ge4, 0.05),
+        ("Post-hoc <4.0 deg [0.15-1]", comb_lt4, 0.15),
+        ("Post-hoc >=4.0deg [0.15-1]", comb_ge4, 0.15),
         ("Distant >=15deg   [0.05-1]", dist_05, 0.05),
     ):
         J, se, lo, hi, nn, nl = jackknife_J(data, lo_w, 1.0)
@@ -480,7 +502,13 @@ def main():
         sec = math.hypot(se, 0.024 / 0.938) if not math.isnan(se) else float("nan")
         loc = math.exp(math.log(jc) - 1.96 * sec) if jc > 0 and not math.isnan(sec) else float("nan")
         hic = math.exp(math.log(jc) + 1.96 * sec) if jc > 0 and not math.isnan(sec) else float("nan")
+        stats_out[name] = (jc, loc, hic, nn, nl)
         print(f"  {name}: near={nn:3d} local={nl:4d} raw J={J:.4f} ({lo:.3f}-{hi:.3f}) corr J={jc:.4f} ({loc:.3f}-{hic:.3f})")
+
+    print(f"Bearing >=1.5 deg share: Primary A near={a_ge15_near}/{stats_out['Distinct-Combined [0.05-1]'][3]} "
+          f"(local={a_ge15_loc}/{stats_out['Distinct-Combined [0.05-1]'][4]}), "
+          f"Primary B near={b_ge15_near}/{stats_out['Distinct-IPI-Only [0.05-1]'][3]} "
+          f"(local={b_ge15_loc}/{stats_out['Distinct-IPI-Only [0.05-1]'][4]})")
 
     lolo_corrs = []
     for lg, _, _, _ in LEG_BOUNDS:
@@ -654,7 +682,22 @@ def main():
         jnull = (nn / 0.95) / (nl / 7.0) if nl > 0 else 0.0
         if jnull >= obs_J - 1e-12:
             ge += 1
-    print(f"Independent cyclic shift null (seed=99991, {args.shifts} draws): p_shift={(1 + ge)/(1 + args.shifts):.4f}")
+    p_sh = (1 + ge) / (1 + args.shifts)
+    print(f"Independent cyclic shift null (seed=99991, {args.shifts} draws): p_shift={p_sh:.4f}")
+
+    # Independent verdict evaluation (including LOLO sign-reversal clause from frozen plan)
+    jc_a, loc_a, hic_a, _, _ = stats_out["Distinct-Combined [0.05-1]"]
+    jc_b, loc_b, _, _, nl_b = stats_out["Distinct-IPI-Only [0.05-1]"]
+    lolo_rev = any((jc_a - 1.0) * (v - 1.0) < 0.0 for _, v in lolo_corrs if not math.isnan(v))
+    if lolo_rev or nl_b < 20:
+        verdict = "INCONCLUSIVE"
+    elif jc_a > 1.25 and loc_a > 1.00 and p_sh <= 0.05 and jc_b > 1.00 and min(v for _, v in lolo_corrs) > 1.00:
+        verdict = "REPLICATED"
+    elif hic_a < 1.424727 and p_sh > 0.05:
+        verdict = "FAILED / NOT REPLICATED"
+    else:
+        verdict = "INCONCLUSIVE"
+    print(f"Independent frozen verdict: {verdict} (lolo_sign_reversal={lolo_rev})")
 
 
 if __name__ == "__main__":

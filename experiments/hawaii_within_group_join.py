@@ -1165,6 +1165,28 @@ def score_dataset(ipi_csv, n_shifts=2000):
         print(l05)
         print(l15)
 
+    print("\n=== POST-HOC REVIEW DIAGNOSTICS (4-DEG SPLIT & BEARING OVERLAP WITH #1090) ===")
+    p_lt4 = [(p["dt"], p["blk"]) for p in pairs if p["distinct_combined"] and p["d_brg"] < 4.0]
+    p_ge4 = [(p["dt"], p["blk"]) for p in pairs if p["distinct_combined"] and p["d_brg"] >= 4.0]
+    for lbl, sub in (
+        ("Post-hoc <4.0 deg [0.05-1]", p_lt4),
+        ("Post-hoc >=4.0 deg [0.05-1]", p_ge4),
+    ):
+        lstr, _ = fmt_J(lbl, sub, NEAR_05)
+        print(lstr)
+    for lbl, sub in (
+        ("Post-hoc <4.0 deg [0.15-1]", p_lt4),
+        ("Post-hoc >=4.0 deg [0.15-1]", p_ge4),
+    ):
+        lstr, _ = fmt_J(lbl, sub, NEAR_15)
+        print(lstr)
+    a_brg_near = sum(1 for p in pairs if p["distinct_combined"] and p["d_brg"] >= BRG_DIFF_MIN_DEG and NEAR_05[0] <= p["dt"] < NEAR_05[1])
+    a_brg_loc = sum(1 for p in pairs if p["distinct_combined"] and p["d_brg"] >= BRG_DIFF_MIN_DEG and LOCAL_WIN[0] <= p["dt"] < LOCAL_WIN[1])
+    b_brg_near = sum(1 for p in pairs if p["distinct_ipi"] and p["d_brg"] >= BRG_DIFF_MIN_DEG and NEAR_05[0] <= p["dt"] < NEAR_05[1])
+    b_brg_loc = sum(1 for p in pairs if p["distinct_ipi"] and p["d_brg"] >= BRG_DIFF_MIN_DEG and LOCAL_WIN[0] <= p["dt"] < LOCAL_WIN[1])
+    print(f"  Primary A pairs >=1.5 deg (overlap #1090 side rows): near={a_brg_near}/{s_comb_05[8]}, local={a_brg_loc}/{s_comb_05[9]}")
+    print(f"  Primary B pairs >=1.5 deg (overlap #1090 side rows): near={b_brg_near}/{s_ipi_05[8]}, local={b_brg_loc}/{s_ipi_05[9]}")
+
     print("\n=== LEAVE-ONE-LEG-OUT & GROUP SENSITIVITY (Distinct-Combined, 0.05-1.00 s) ===")
     lolo_vals = []
     for lg in LEG_ORDER:
@@ -1237,37 +1259,61 @@ def score_dataset(ipi_csv, n_shifts=2000):
         r = (cnt / (b - a)) / loc_rate if loc_rate > 0 else float("nan")
         print(f"  [{a:5.2f}, {b:5.2f}) s: count={cnt:4d}, rate/local={r:.3f}")
 
-    # Evaluate frozen verdict rules
+    # Evaluate frozen verdict rules (including explicit LOLO sign-reversal & IPI-support clauses from plan Section 5)
     min_lolo = min(v for _, v in lolo_vals) if lolo_vals else float("nan")
+    max_lolo = max(v for _, v in lolo_vals) if lolo_vals else float("nan")
     jc_comb, loc_comb, hic_comb = s_comb_05[4], s_comb_05[6], s_comb_05[7]
     jc_ipi, loc_ipi, hic_ipi, nl_ipi = s_ipi_05[4], s_ipi_05[6], s_ipi_05[7], s_ipi_05[9]
+
+    verdict, lolo_sign_reversal = evaluate_verdict(
+        jc_comb, loc_comb, hic_comb, p_shift_comb_05,
+        jc_ipi, loc_ipi, nl_ipi, p_shift_ipi_05,
+        [v for _, v in lolo_vals], q_lo, cox_rlo,
+    )
+    print(f"\n=== FROZEN VERDICT: {verdict} ===")
+    print(f"  Gates: J_05_corr={jc_comb:.3f} (CI {loc_comb:.3f}-{hic_comb:.3f}), p_shift={p_shift_comb_05:.4f}, "
+          f"IPI-only J_05_corr={jc_ipi:.3f} (local={nl_ipi}, p_shift={p_shift_ipi_05:.4f}), "
+          f"LOLO={min_lolo:.3f}..{max_lolo:.3f} (sign_reversal={lolo_sign_reversal}), Within/Distant CI={q_lo:.3f}-{q_hi:.3f}")
+
+
+def evaluate_verdict(
+    jc_comb, loc_comb, hic_comb, p_shift_comb,
+    jc_ipi, loc_ipi, nl_ipi, p_shift_ipi,
+    lolo_corrs, q_lo, cox_rlo,
+):
+    """Apply frozen Section 5 verdict rules verbatim, including LOLO sign-reversal -> INCONCLUSIVE."""
+    valid_lolo = [v for v in lolo_corrs if not math.isnan(v)]
+    min_lolo = min(valid_lolo) if valid_lolo else float("nan")
+    lolo_sign_reversal = (
+        not math.isnan(jc_comb)
+        and any((jc_comb - 1.0) * (v - 1.0) < 0.0 for v in valid_lolo)
+    )
+    low_ipi_support = nl_ipi < 20
 
     replicated = (
         jc_comb > 1.25
         and not math.isnan(loc_comb) and loc_comb > 1.00
-        and p_shift_comb_05 <= 0.05
+        and p_shift_comb <= 0.05
         and not math.isnan(jc_ipi) and jc_ipi > 1.00
         and not math.isnan(min_lolo) and min_lolo > 1.00
         and not math.isnan(q_lo) and q_lo > 1.00
+        and not lolo_sign_reversal
+        and not low_ipi_support
     )
     failed = (
-        not math.isnan(hic_comb) and hic_comb < TAG_BENCHMARK
-        and p_shift_comb_05 > 0.05
-        and (p_shift_ipi_05 > 0.05 or math.isnan(loc_ipi) or loc_ipi <= 1.00)
+        not lolo_sign_reversal
+        and not low_ipi_support
+        and not math.isnan(hic_comb) and hic_comb < TAG_BENCHMARK
+        and p_shift_comb > 0.05
+        and (p_shift_ipi > 0.05 or math.isnan(loc_ipi) or loc_ipi <= 1.00)
     )
     if replicated:
         if not math.isnan(cox_rlo) and cox_rlo > 1.00:
-            verdict = "REPLICATED (directional heard-onset joining)"
-        else:
-            verdict = "REPLICATED (symmetric within-group co-onset)"
-    elif failed:
-        verdict = "FAILED / NOT REPLICATED (tag-sized joining excluded)"
-    else:
-        verdict = "INCONCLUSIVE"
-    print(f"\n=== FROZEN VERDICT: {verdict} ===")
-    print(f"  Gates: J_05_corr={jc_comb:.3f} (CI {loc_comb:.3f}-{hic_comb:.3f}), p_shift={p_shift_comb_05:.4f}, "
-          f"IPI-only J_05_corr={jc_ipi:.3f} (local={nl_ipi}, p_shift={p_shift_ipi_05:.4f}), "
-          f"min LOLO={min_lolo:.3f}, Within/Distant CI={q_lo:.3f}-{q_hi:.3f}")
+            return "REPLICATED (directional heard-onset joining)", lolo_sign_reversal
+        return "REPLICATED (symmetric within-group co-onset)", lolo_sign_reversal
+    if failed:
+        return "FAILED / NOT REPLICATED", lolo_sign_reversal
+    return "INCONCLUSIVE", lolo_sign_reversal
 
 
 # ---------------------------------------------------------------------------
@@ -1383,7 +1429,13 @@ def run_selftest():
     gc = Counter(c["group"] for c in codas)
     assert gc == Counter({"A": 350, "C": 84, "D": 73}), f"Group count mismatch: {gc}"
 
-    print("self-tests passed (DSP IPI=4.00ms, echo/shared-click screens, planted join/avoid/Cox lag>lead, #1090 group counts 350/84/73)")
+    # 5. Verify frozen verdict clauses: LOLO sign reversal forces INCONCLUSIVE; consistent below-1 LOLO allows FAILED
+    v_rev, rev_flag = evaluate_verdict(1.076, 0.864, 1.340, 0.523, 1.227, 0.723, 64, 0.285, [0.832, 1.105, 1.076], 0.799, 0.135)
+    assert v_rev == "INCONCLUSIVE" and rev_flag is True, f"LOLO sign-reversal clause failed: {v_rev}, {rev_flag}"
+    v_fail, rev_flag2 = evaluate_verdict(0.920, 0.750, 1.120, 0.650, 0.950, 0.600, 64, 0.550, [0.880, 0.940, 0.910], 0.700, 0.400)
+    assert v_fail == "FAILED / NOT REPLICATED" and rev_flag2 is False, f"Consistent null failed: {v_fail}, {rev_flag2}"
+
+    print("self-tests passed (DSP IPI=4.00ms, echo/shared-click screens, planted join/avoid/null/Cox lag>lead, #1090 350/84/73, LOLO verdict clause)")
 
 
 def main():
