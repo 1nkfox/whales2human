@@ -1,0 +1,61 @@
+# T-NNNN · Do whales told apart by direction start codas together off Hawaii?
+
+@ponikarovskii with Claude Code (Claude Opus 5.6) · 22 December 2026 · four encounters not used for this question before, plan public before scoring · Parents: [T-737](../current/wearer-join.md), [T-1090](distant-groups.md), [T-1171](../current/side-by-side.md) · [Plan](../../experiments/near-join-plan.md) · [Replay](../../experiments/README.md#near-join)
+
+**Not seen. The forecast fitted on Dominica tags made predictions off Hawaii worse. Joining itself stays undetermined, but it is weaker here than on the tags.**
+
+On tags off Dominica, a whale starts a coda 3.6 times as often 0.15–1 s after another whale's coda as 1–3 s after it. Every such result reuses the same recordings, where loudness and an annotator decide who called. Here a towed array in another ocean gives each call a direction, and **direction alone** says who called. Four encounters in 2017 hold 1,052 calls of three or more clicks, 1,046 after echoes are dropped.
+
+## Result
+
+| Frozen question | Tags | Hawaii, four encounters | Reading |
+| --- | ---: | ---: | --- |
+| Starts 0.15–1 s after another caller, relative to 1–3 s | 3.58 (1.88 to 6.83) | **1.19 (0.63 to 2.25)**, 20 and 40 pairs | **Undetermined** |
+| Gain of the forecast from the other's call, per start | fitted here | **−0.018 (−0.033 to −0.004)**, 706 starts | **Fails** |
+
+Groups kilometres apart on 19 July, almost all too far to react that fast, give 1.05 (0.81 to 1.35). The near callers are not distinguishable from them (quotient 1.14, 0.57 to 2.27).
+
+- **By encounter the ratio is 0.72, 6.12, 0.63 and 2.04.** The 6.12 on 31 July rests on 6 and 2 pairs. Without that day the ratio is 0.89. Three of the six come from two directions 2 ms apart within 18 seconds, a stretch where the echo rule had already dropped calls. That may be one whale heard twice.
+- **Longer calls do not help.** Between calls of four or more clicks there are 3 joins and 18 waits (0.45, 0.06 to 3.31).
+- **The forecast is negative on all four days.** Most of the loss comes from the two weights for a call within the last 3 s: without them it is −0.005. It rests on few cases, since only 36 of the 706 starts had such a call before them. Refitted here, a call 0.15–1 s ago changes the chance of a start by a factor of 1.05. On the tags it was 2.73.
+- **How much joining could hide.** In the frozen simulation 5% joiners gave a median ratio of 2.13 and 7% gave 2.59. Our upper limit, 2.25, lies between them.
+
+## After the score
+
+These looks were not planned and carry no reading.
+
+**1. These callers do not share bouts either.** Pairs per second of lag between calls:
+
+| Lag, s | 0.15–1 | 1–3 | 3–10 | 10–20 | 20–60 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hawaii, same direction (within 0.15 ms) | 3.5 | 30.5 | 68.7 | 34.6 | 14.8 |
+| Hawaii, 0.3–1 ms apart | 2.4 | 5.5 | 11.3 | 17.8 | 14.4 |
+| **Hawaii, other callers (1 ms or more)** | **23.5** | **20.0** | **20.1** | **20.9** | **23.5** |
+| Dominica tags, wearer after another whale | 301.2 | 86.0 | 227.1 | 180.4 | 144.0 |
+
+One caller repeats its call every few seconds. Another caller's calls fall at any lag. So these whales may not have been exchanging codas at all, and **this is a weak test of what whales do when they exchange them**.
+
+**2. On the tags, the join is not a reply.** The lags from another whale's start to the wearer's are nearly symmetric about zero: 301 per second at 0.15–1 s after it, 331 before it. The peak is at zero. That is what [off-beat join](../current/off-beat-join.md) found as well. "Starting together" describes it better than "answering".
+
+**3. Chance alone gives as many joins.** The recount moved each caller's calls together by 10–30 s, 1,000 times. That leaves 19.3 joins on average (95% between 11 and 29). We saw 20.
+
+**4. Weaker than on the tags.** The ratio here is 0.33 times theirs (0.13 to 0.82). Some of the tags' joins may be one coda split between two callers: without pairs that share a click within 1 ms their ratio is 2.98 (1.64 to 5.40).
+
+## What this does not show
+
+- **Whales side by side count as one caller.** 1 ms is about 2°, or 35 m at 1 km. A tight social group a few kilometres away is a single direction. If whales join mainly within such groups, this array cannot see it.
+- **Distances are unknown,** and so is whether the callers heard each other.
+- **Other clans live here,** and the whales were mostly foraging. A difference in habits, place or activity would look the same.
+- **3-click calls** are 474 of the 1,052. Some may be stray sonar clicks. By adding each recording to itself, we expect 2 to 6% of calls to be chance.
+- A failed forecast was likely even with joining as on the tags. The plan said so in advance.
+
+## What to do next
+
+Do not test joining on foraging whales. Use a recording that (1) shows shared bouts between callers first, so that an exchange is known to be there, and (2) tells callers apart without loudness. Then ask whether starts gather at zero lag, or after a delay.
+
+## Checks
+
+- **Order of work.** Plan, scorer, call table and hashes were pushed as [`5c2be4c`](https://github.com/ponikarovskii/whales2human/commit/5c2be4cd0) before the one scoring run. Nothing in them changed.
+- **Independent recount.** A second agent wrote it from the plan and the call table, without opening the scorer ([script](../../experiments/near_join_recount.py)). It gets the same calls, the same 20 and 40 pairs, 1.19 (0.62 to 2.29), a gain of −0.0181 (−0.0328 to −0.0035) over the same 706 starts and both readings. The small differences come from t limits instead of 1.96. Without the echo rule it gets 24 and 43 pairs, 1.33 (0.67 to 2.63), and the same readings. It also found the likely double on 31 July.
+- **Detection.** Of 346 planted calls 93% came back and none appeared from nothing. Both calls of a planted join came back in 83% of cases and of a planted wait in 87%. This hides few joins.
+- **Before freezing,** a draft of the forecast let a start count itself among the caller's own calls. This was fixed on the tags. The plan lists what else was known.

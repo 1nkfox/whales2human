@@ -34543,3 +34543,41 @@ Tested with Python 3.13 on Linux and macOS. The processes need `fork`. On four c
 - **`--audio`.** Unmeasured codas as near: p 0.3900 and 0.4413. As far: p 0.4785 and 0.0605. Both "not separable".
 - **Direction.** 6 of 11 near codas and 4 of 31 far ones from the wearer's direction; about 5.3 wrong labels, limits 2 to 7; "undecided".
 - **Recount.** The same hazard ratios and readings, S19A near 0.5764 and far 0.9299, S04 0.7851 and 0.6402.
+
+## Near join
+
+[Plan](near-join-plan.md) · [scorer](near_join.py) · [calls](near-join-calls.csv) · [checks before scoring](near_join_checks.py) · [independent recount](near_join_recount.py) · [looks after the score](near_join_posthoc.py) · [result](../theories/failed/near-join.md).
+
+**The scored run, from this repository alone.** With `D` an absolute path outside the repository:
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.16.3
+"$P" -I experiments/near_join.py --test
+"$P" -I experiments/near_join.py
+"$P" -I experiments/near_join_recount.py
+"$P" -I experiments/near_join_posthoc.py
+```
+
+The first two need only numpy and take seconds. `near_join.py --pairs` lists the 20 joins. `near_join.py --gate` prints the power table and takes several minutes.
+
+**From the click tables and the tags.** Fetch the four tables of [Side by side](#side-by-side) into `$D/S08K` and [S19A](../SOURCES.md#s19a-retagged-deployment) as `$T`. `--calls` rewrites `near-join-calls.csv` with the same bytes.
+
+```sh
+"$P" -I experiments/near_join.py --calls "$D"
+git diff --exit-code experiments/near-join-calls.csv
+"$P" -I experiments/near_join.py --tags "$T"
+"$P" -I experiments/near_join_posthoc.py "$T"
+"$P" -I experiments/near_join_checks.py "$D" --mix
+```
+
+`near_join_checks.py "$D" --plant` also needs the first 20 minutes of 28 October in `$D/S08C`: `"$P" -I experiments/beat_clicks.py "$D" --only 2017-10-28 --minutes 20 --fetch`.
+
+**Expected output.**
+- **Calls after the echo rule.** 151, 244, 321 and 330.
+- **Question 1.** 1.19 (0.63 to 2.25), 20 joins and 40 waits; far groups 1.05 (0.81 to 1.35); quotient 1.14 (0.57 to 2.27); without one encounter 1.40, 0.89, 1.78, 1.02; `UNDETERMINED`.
+- **Question 2.** −0.0181 (−0.0326 to −0.0037) over 706 starts; by encounter −0.034, −0.002, −0.037, −0.006; `FAILS`. Far groups −0.0620 ± 0.0191 over 716 starts.
+- **Tags.** 1,215 starts, weights 1.003, −0.373, 0.120, −0.162 and 0.174, −0.135. Join over wait 3.58 (1.88 to 6.79); the plan's 6.83 counts three dates twice because S19A spells March in two ways.
+- **Checks.** `--mix`: chance runs 4.2, 2.2, 5.0 and 6.4% of calls. `--plant`: 346 planted calls, 93.4% found, no stray call.
+- **Recount.** The same counts and readings; 1.19 (0.62 to 2.29); −0.0181 (−0.0328 to −0.0035). Moving each caller by 10–30 s leaves 19.3 joins on average, p 0.46.
