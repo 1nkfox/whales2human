@@ -229,5 +229,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T01 · Feeding buzz and turning back toward a layer](buzz-turnback.md) | The cue increased Brier loss from .129758 to .131573 across four distinct tag pairs. | Test received sound and actual separation on new paired days. |
 | [T-492 · Sea range](sea-range.md) | Typical delay magnitude tracked GPS direction in 13/31 groups vs 23/31 for the previous GPS trend. | Separate paths and calibrate reference error. |
 | [T-503 · A surface echo identifies the pressure clock](echo-clock.md) | Centered margin 0.850 m vs 1 m. Excluding one dive, all three alignments recover 487 of 490 credits. | Test with independently timed arrivals. |
+| [T-555 Earlier and later peaks](peak-arrow.md) | Later counts beat earlier ones for pitch on July 1. Neither date reached both 2% margins. | Measure received clicks and continuous posture on new pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

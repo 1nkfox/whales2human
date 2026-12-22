@@ -654,3 +654,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#503](https://github.com/DenisSergeevitch/whales2human/pull/503). No discovery changed. The [surface timing check](theories/failed/echo-clock.md) missed its margin. The apparent recovery advantage of one clock disappears without a single dive on one deployment. No listener or progress change.*
 
+*Reviewed 2026-12-21 in [#555](https://github.com/DenisSergeevitch/whales2human/pull/555). No discovery changed. [T-555 Earlier and later peaks](theories/failed/peak-arrow.md) failed the timing comparison on reused dates.*
+
