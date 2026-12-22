@@ -85,16 +85,143 @@ def opportunities(rows):
     return out
 
 
-def main():
-    rows = load(sys.argv[1])
-    opp = opportunities(rows)
-    print("rows used", len(rows), "opportunities", len(opp))
+import math, random
+
+ALPHA = 5.0
+
+
+def fit(train, cue):
+    n0, n1 = {}, {}
+    for o in train:
+        if o[cue] is None:
+            continue
+        n0.setdefault(o["P"], {}).setdefault(o["X"], 0)
+        n0[o["P"]][o["X"]] += 1
+        k = (o["P"], o[cue])
+        n1.setdefault(k, {}).setdefault(o["X"], 0)
+        n1[k][o["X"]] += 1
+    return n0, n1
+
+
+def m0(n0, P, c):
+    d = n0.get(P, {})
+    return (d.get(c, 0) + 1.0) / (sum(d.values()) + len(CLASSES))
+
+
+def m1(n0, n1, P, H, c):
+    d = n1.get((P, H), {})
+    return (d.get(c, 0) + ALPHA * m0(n0, P, c)) / (sum(d.values()) + ALPHA)
+
+
+def gains(opp, cue, per_group=False):
+    """Held-out log-loss gain (bits) of M1 over M0, leaving one group out."""
     by = {}
     for o in opp:
         by.setdefault(o["grp"], []).append(o)
-    for g, v in sorted(by.items(), key=lambda kv: -len(kv[1])):
-        print("group", g, "tags", sorted({o["tag"] for o in v}), "n", len(v))
-    print("placebo available", sum(o["PL"] is not None for o in opp))
+    tot, n, per = 0.0, 0, {}
+    for g, test in by.items():
+        train = [o for o in opp if o["grp"] != g]
+        n0, n1 = fit(train, cue)
+        gg, m = 0.0, 0
+        for o in test:
+            if o[cue] is None:
+                continue
+            gg += math.log2(m1(n0, n1, o["P"], o[cue], o["X"])) - math.log2(m0(n0, o["P"], o["X"]))
+            m += 1
+        per[g] = (gg, m)
+        tot += gg
+        n += m
+    pooled = tot / n if n else 0.0
+    eq = [a / b for a, b in per.values() if b]
+    return pooled, (sum(eq) / len(eq) if eq else 0.0), per
+
+
+def shuffled(opp, cue, rng):
+    out = [dict(o) for o in opp]
+    by = {}
+    for o in out:
+        by.setdefault(o["tag"], []).append(o)
+    for v in by.values():
+        vals = [o[cue] for o in v]
+        rng.shuffle(vals)
+        for o, x in zip(v, vals):
+            o[cue] = x
+    return out
+
+
+def shuffle_p(opp, cue, obs, n, seed):
+    rng = random.Random(seed)
+    ge = 0
+    dist = []
+    for _ in range(n):
+        g = gains(shuffled(opp, cue, rng), cue)[0]
+        dist.append(g)
+        ge += g >= obs
+    return (1 + ge) / (1 + n), dist
+
+
+def report(opp, cue, n, seed):
+    pooled, eq, per = gains(opp, cue)
+    p, dist = shuffle_p(opp, cue, pooled, n, seed)
+    pos = [g for g, (a, b) in per.items() if b >= 20 and a > 0]
+    big = [g for g, (a, b) in per.items() if b >= 20]
+    print(f"[{cue}] pooled gain {pooled:+.5f} bits, equal-group {eq:+.5f}, shuffle p {p:.4f}")
+    for g, (a, b) in sorted(per.items(), key=lambda kv: -kv[1][1]):
+        print(f"   group {g}: n {b}, gain/opp {a / b if b else 0:+.5f}")
+    print(f"   groups >=20 opportunities positive: {len(pos)}/{len(big)}")
+    drops = []
+    for g in {o["grp"] for o in opp}:
+        sub = [o for o in opp if o["grp"] != g]
+        drops.append(gains(sub, cue)[0])
+    print(f"   drop-each-group pooled gain range {min(drops):+.5f} to {max(drops):+.5f}")
+    return pooled, p, len(pos), len(big)
+
+
+def power(opp, q, runs, nshuf, seed):
+    rng = random.Random(seed)
+    hit = 0
+    for _ in range(runs):
+        sim = [dict(o) for o in opp]
+        for o in sim:
+            if rng.random() < q:
+                o["X"] = o["H"]
+        pooled, _, per = gains(sim, "H")
+        p, _ = shuffle_p(sim, "H", pooled, nshuf, rng.randrange(10**9))
+        big = [a for a, b in per.values() if b >= 20]
+        pos = [1 for a, b in per.values() if b >= 20 and a > 0]
+        hit += pooled > 0 and p <= 0.05 and len(pos) * 3 >= 2 * len(big)
+    return hit / runs
+
+
+def main():
+    rows = load(sys.argv[1])
+    opp = opportunities(rows)
+    print("rows used", len(rows), "opportunities", len(opp), "groups", len({o["grp"] for o in opp}))
+    if "--counts" in sys.argv:
+        by = {}
+        for o in opp:
+            by.setdefault(o["grp"], []).append(o)
+        for g, v in sorted(by.items(), key=lambda kv: -len(kv[1])):
+            print("group", g, "tags", sorted({o["tag"] for o in v}), "n", len(v))
+        print("placebo available", sum(o["PL"] is not None for o in opp))
+        return
+    for o in opp:
+        o["PLC"] = o["PL"]
+    pooled, p, npos, nbig = report(opp, "H", 2000, 20261222)
+    plc = [o for o in opp if o["PL"] is not None]
+    plp, pp, _, _ = report(plc, "PL", 2000, 20261223)
+    real_on_same = gains(plc, "H")[0]
+    print(f"real cue on placebo-eligible subset: {real_on_same:+.5f}; placebo {plp:+.5f}")
+    if pooled <= 0 or p > 0.20:
+        verdict = "FAIL"
+    elif pooled > 0 and p <= 0.05 and npos * 3 >= 2 * nbig and real_on_same > plp:
+        verdict = "SUPPORT"
+    else:
+        verdict = "INCONCLUSIVE"
+    print("VERDICT", verdict)
+    if "--power" in sys.argv:
+        for q in (0.05, 0.10, 0.20):
+            print(f"power at planted copy rate {q}: {power(opp, q, 100, 200, 7):.2f}")
 
 
 if __name__ == "__main__":
