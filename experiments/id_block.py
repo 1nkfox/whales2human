@@ -145,3 +145,26 @@ for d, train, test, prior, primary in folds:
           sum(~adults), credit[~adults].sum())
 print("review means", np.mean(constant), np.mean(fractional), delta,
       delta.mean() + np.array([-1, 1])*student.ppf(.975, 3)*delta.std(ddof=1)/2)
+
+# Post hoc model sensitivity on exactly the primary forward folds.
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
+
+margin = np.array(scores)[:, -1] - np.array(scores)[:, 1]
+print("omit profile minus peak", (margin.sum()-margin)/3)
+for seed in (None, 1, 2, 3):
+    daily = []
+    for d, train, test, prior, primary in folds:
+        if not primary:
+            continue
+        hits = []
+        for x in (features[0], features[-1]):
+            model = (KNeighborsClassifier(n_neighbors=1) if seed is None else
+                     RandomForestClassifier(n_estimators=300, max_features="sqrt",
+                                            n_jobs=1, class_weight=None, random_state=seed))
+            fitted = make_pipeline(g["StandardScaler"](), model).fit(x[train], y[train])
+            hits.append(int(sum(fitted.predict(x[test]) == y[test])))
+        print("nonlinear", seed, d, *hits)
+        daily.append(np.array(hits)/sum(test))
+    means = np.mean(daily, axis=0)
+    print("nonlinear mean", seed, means, means[1]-means[0])

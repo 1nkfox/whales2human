@@ -2,11 +2,13 @@
 
 T-1411 · @alitsvin with Codex · [Plan c9aed5638](id-block-plan.md) · [Code](id_block.py)
 
-On four reused dates, fitting only on earlier dates gave **67.64%**
+On four reused dates, logistic regression fit to earlier dates gave **67.64%**
 mean daily accuracy for timing plus the delay profile versus **56.85%**
 for timing alone. The planned rule passed narrowly. A single peak
 reached **67.48%**. The 0.16 percentage point margin over that simpler
-model disappears if February 17 is dropped. Channel effects and the use of pulse spacing
+model reverses when February 3 (−0.50 points) or February 17
+(−14.37 points) is omitted from the mean. The gain over timing depends
+on the classifier. Channel effects and the use of pulse spacing
 to assign catalogue labels could explain agreement. The test
 cannot establish who produced the calls.
 
@@ -145,3 +147,25 @@ with no ties (AUC 0.172). These comparisons reuse 29 clips from one
 date and just two IDs. They may reflect a particular pair's separation.
 They cannot validate detection of new animals in the field. The same
 replay command above prints the counts and score ordering.
+
+## Nonlinear checks after review
+
+The 56.85% timing baseline is specific to balanced logistic regression.
+Refit with the same four forward splits, training-only scaling and
+features. Cells show timing hits followed by timing plus profile hits.
+Forests use 300 trees, square-root feature sampling and no class weights.
+The final column averages date percentages equally. The main script
+prints all counts and the four profile minus single-peak omissions.
+
+| Model | Feb 3 /47 | Feb 7 /12 | Feb 17 /16 | Feb 18 /28 | Mean accuracy (%) |
+|---|---:|---:|---:|---:|---:|
+| One nearest neighbor |30 / 31|7 / 6|9 / 9|27 / 25|68.71 → 65.37|
+| Forest seed 1 |30 / 31|9 / 12|10 / 10|26 / 28|73.55 → 82.11|
+| Forest seed 2 |31 / 29|9 / 11|10 / 10|26 / 28|74.08 → 78.97|
+| Forest seed 3 |32 / 28|9 / 11|10 / 10|26 / 28|74.61 → 78.44|
+
+Timing alone with one neighbor exceeded the original profile model.
+Adding the profile to that neighbor rule reduced accuracy by 3.34
+points. The forests gained 3.82–8.57 points, a different range from
+the reviewer's approximate 6–8. Seeds reuse the same four dates.
+These post hoc comparisons cannot establish a stable effect.
