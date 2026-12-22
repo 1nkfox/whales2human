@@ -2615,3 +2615,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+
+2026-12-22 · [#1694](https://github.com/DenisSergeevitch/whales2human/pull/1694) · No discovery changed. [T-49 · Recipient depth trend](theories/failed/recipient-depth-trend.md) found higher equal-date error after adding the possible sender's prior motion on three reused encounters.
