@@ -773,3 +773,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#642](https://github.com/DenisSergeevitch/whales2human/pull/642). No discovery changed. The [T-642 forecast](theories/current/expected-turn.md) met its average targets on reused recordings but lost on marked returns on every later date. Gaps in annotation cannot establish silence. The listener stage remains open.*
 
+*Reviewed 2026-12-21 in [#646](https://github.com/DenisSergeevitch/whales2human/pull/646). No discovery changed. [T-646](theories/failed/buzz-concentration.md) raised movement forecast error on both Norwegian pairs. The listener stage stays open.*
+

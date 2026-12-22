@@ -273,5 +273,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-633 Spectral balance and contraction](band-step.md) | Brier error rose from .236063 to .237476 on 102 calls. | Check the same opening from two calibrated receiver angles. |
 | [T-635 · Locate a hidden start](ring.md) | Full rhythm scored 66.77% by Pacific date vs 69.45% from the ratio of the last gap to the first. | Check blind boundaries on continuous audio. |
 | [T-637 · Second attempt](second-attempt.md) | Without another marked start, opening mismatch rose by 6.34 ms across seven dates. The sign switched on six later dates. | Match earlier behavior and confirm arrivals before treating gaps as unanswered calls. |
+| [T-646 · Concentrated clicks predict effort](buzz-concentration.md) | Error rose 2.9% and 3.6% on two paired deployments. | The small July 5 gain from keeping one use per cue disappeared when blocking reuse across roles. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

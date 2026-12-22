@@ -15155,3 +15155,23 @@ take the median of at least two valid first-three IPIs (positive, excluding
 triples completed before the candidate. A difference ≤0.10 ms is near.
 Both screens use retrospective metadata and neither selects primary rows.
 
+## Buzz concentration
+
+[T-646 plan](buzz-concentration-plan.md) · [result](../theories/failed/buzz-concentration.md).
+Save the original [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+as `feed1.zip` and [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+as `Manuscript_mtab_etab.Rd` under external directory D. No manual matching.
+Tested with Python 3.12 and NumPy 2.5.5. Only the separate clock check
+needs rdata 1.1.0. Both readers verify SHA-256.
+
+```sh
+python3 -I experiments/buzz_clock_check.py "$D/feed1.zip" "$D/Manuscript_mtab_etab.Rd"
+python3 -I experiments/buzz_concentration.py "$D/feed1.zip" --rows
+```
+
+Expect 1,220 compatible covered starts, 275 training cases and 76 and
+129 test cases. Context → concentration MSE .372764 → .383661 and
+.269199 → .278898. Expect 711/999 rotations at least as good.
+`--rows` includes the source keys and errors for every unshifted forecast
+and the first reason for each abstention. Use `--train-only` for 2005.
+
