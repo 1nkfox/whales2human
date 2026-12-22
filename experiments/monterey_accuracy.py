@@ -7,6 +7,7 @@ reserve  writes monterey-accuracy-reserved.csv, the visits of 2019-2022 kept for
 draw     draws the half-minutes by seed (add --pilot for the few used to set up the method)
 fetch    streams their sound, finds clicks, keeps small numbered clips in DATA_DIR/clips (--procs N)
 sheets   shuffles the marks to be judged, writes them to monterey-accuracy-key.csv and draws them under numbers alone
+train    draws 24 pilot marks with their answers, planted clicks and empty moments only, to show a new judge first
 score    joins monterey-accuracy-marks.csv (number, one column per judge: click, unsure or no) to the key; no sound needed
 
 Times after 2018 are cut to their date when the table is read. Needs numpy, scipy and matplotlib.
@@ -40,6 +41,7 @@ START = 0.0047  # s from a listed time (the start of a box) to the peak of the c
 PLANTS, PLANT_DB = 40, (8.0, 22.0)
 BLANKS = 50
 AROUND, NEAR, SHEET = 4.0, 0.06, 12  # s on each side in the two pictures of a mark, marks per sheet
+MATCHED = 0.3  # least correlation between the two recordings of a half-minute; all but one have 0.6 or more
 STEPS = (12, 15, 18)  # dB, edges of the loudness groups
 LOW = "https://pacific-sound-16khz.s3.amazonaws.com/"
 HIGH = "https://pacific-sound-256khz-{}.s3.us-west-2.amazonaws.com/"
@@ -363,6 +365,35 @@ def sheets(data, pilot):
     print(len(items), "marks on", -(-len(items) // SHEET), "sheets;", len(windows), "half-minutes;", len(waves), "waveforms")
 
 
+def train(data):
+    """Two sheets of planted clicks (10 to 20 dB) and empty moments in pilot sound without whales, answers in the title."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    rows = [r for r in csv.DictReader((data / "draw-pilot.csv").open()) if r["kind"] == CLASSES[0]]
+    clips = [p for r in rows if (p := data / "clips" / f"{r['id']}p.npz").exists()]
+    waves, rng, want = template(data), np.random.default_rng(SEED + 3), 0
+    for s in range(2):
+        fig, axes = plt.subplots(SHEET, 2, figsize=(17, 1.95 * SHEET), gridspec_kw={"width_ratios": [4, 1]})
+        for k in range(SHEET):
+            with np.load(clips[(s * SHEET + k) % len(clips)]) as z:
+                x = z["x"]
+            click = bool(rng.random() < 0.6)
+            while click and not 10 <= want <= 20:
+                y, t, want = plant(x, waves[rng.integers(len(waves))], rng)
+            if not click:
+                y, t, _ = plant(x, waves[rng.integers(len(waves))], rng)
+                y, t = (y, t + 0.2) if rng.random() < 0.5 else (x, t)
+            picture(axes[k], y, loudness(y), t)
+            axes[k, 0].set_title(f"{'click, ' + format(want, '.0f') + ' dB' if click else 'no, an empty moment'}", fontsize=11)
+            want = 0
+        fig.tight_layout(h_pad=0.4)
+        fig.savefig(data / f"train{s + 1}.png", dpi=62)
+        plt.close(fig)
+
+
 def real(marks, loose=False):
     """A mark is a click when the judges' mean is 0.75 or more: click 1, unsure 0.5, no 0. Loose: 0.5 is enough."""
     return np.mean([{"click": 1, "unsure": 0.5, "no": 0}[m] for m in marks]) >= (0.5 if loose else 0.75)
@@ -391,12 +422,15 @@ def limits(rows, pick=lambda q: True, times=2000):
     return np.nanpercentile(draws, [2.5, 97.5], axis=0).T
 
 
-def score(loose=False):
+def score(judges, loose=False):
+    """The result by the marks of these judges. Half-minutes whose two clocks could not be matched are left out."""
     read = lambda name: list(csv.DictReader((HERE / f"monterey-accuracy-{name}.csv").open()))
-    marks = {r["number"]: [v for k, v in r.items() if k != "number"] for r in read("marks")}
-    key, windows = read("key"), read("windows")
-    if {r["number"] for r in key} != set(marks):
-        raise SystemExit("every number needs its marks")
+    marks = {r["number"]: [r[j] for j in judges] for r in read("marks")}
+    windows = [w for w in read("windows") if float(w["fit"]) >= MATCHED]
+    spoilt = {w["id"] for w in read("windows")} - {w["id"] for w in windows}
+    key = [r for r in read("key") if r["clip"] not in spoilt]
+    marks = {r["number"]: marks[r["number"]] for r in key}
+    print(f"\n== {' and '.join(judges)}{', unsure counted as click' if loose else ''}; {len(spoilt)} half-minutes left out")
     by, flags = defaultdict(dict), {}
     tally = defaultdict(lambda: defaultdict(int))
     for r in key:
@@ -451,16 +485,18 @@ def score(loose=False):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("data", type=Path)
-    ap.add_argument("step", choices=("reserve", "draw", "fetch", "sheets", "score"))
+    ap.add_argument("step", choices=("reserve", "draw", "fetch", "sheets", "train", "score"))
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--procs", type=int, default=2)
     a = ap.parse_args()
     if a.step == "fetch":
         fetch(a.data, a.pilot, a.procs)
     elif a.step == "score":
-        score()
-        print("\nunsure counted as click")
-        score(True)
+        for judges in (["judge3"], ["judge1"], ["judge2"], ["judge1", "judge2"]):  # judge3 decides, see the note
+            score(judges)
+        score(["judge3"], True)
+    elif a.step == "train":
+        train(a.data)
     elif a.step == "sheets":
         sheets(a.data, a.pilot)
     elif a.step == "draw":

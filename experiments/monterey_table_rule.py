@@ -5,9 +5,12 @@ gap, rounded to the nearest quarter second, equals that of its neighbours in a r
 is the released table, DATA_DIR/raw/*.tsv.gz are the authors' daily detections of 2015-2018, spectrogram rows only.
 
 Prints 1. whether the rule rebuilds the released rows, 2. what it does to planted trains, 3. what it does to runs in the
-real detections that are found by a rule equally strict at every pace. Dates after 10 December 2018 are never opened.
+real detections that are found by a rule equally strict at every pace. Added after the plan: 4. whether the real clicks
+missing from the table were lost by the authors' detector or by the rule, 5. released runs as even as a machine.
+Dates after 10 December 2018 are never opened.
 """
 
+import csv
 import datetime as dt
 import sys
 from collections import defaultdict
@@ -20,6 +23,7 @@ import monterey_accuracy as ma
 STEP, RUN, LEAST, SLOWEST = 0.25, 6, 0.4, 2.0  # s, gaps, s, s: the authors' settings
 RATIO = 1.25  # our runs: neighbouring gaps within this factor, whatever the pace
 ERROR = 0.0038  # s, timing error of a listed click in the pilot
+EVEN = 0.008  # s, SD of the gaps of a run; ERROR alone gives 0.0054
 
 
 def runs(same, ok):
@@ -74,6 +78,25 @@ def planted(rng, jitter, miss, stray, n=600, clicks=60):
     return np.array(out)
 
 
+def lost(raw):
+    """Of our clicks judged real and not listed, how many did the authors' detector have? raw: {date: times}"""
+    read = lambda name: list(csv.DictReader((ma.HERE / f"monterey-accuracy-{name}.csv").open()))
+    marks = {r["number"]: [v for k, v in r.items() if k != "number"] for r in read("marks")}
+    windows = {w["id"]: w for w in read("windows")}
+    had = defaultdict(list)
+    for r in read("key"):
+        if r["kind"] == "own" and ma.real(marks[r["number"]]):
+            w = windows[r["clip"]]
+            t = float(r["second"]) - float(w["ahead"]) + int(w["second"]) - ma.MARGIN - ma.START
+            near = np.abs(raw.get(dt.date.fromisoformat(w["date"]), np.array([9e9])) - t).min() <= ma.SAME
+            had["all"].append((near, int(w["cell"]) * int(w["extra"])))
+            had[w["kind"]].append((near, int(w["cell"]) * int(w["extra"])))
+    print("4. real clicks not listed that the authors' detector had, plain and weighted:")
+    for k, v in had.items():
+        v = np.array(v, float)
+        print(f"  {k}: {v[:, 0].sum():.0f} of {len(v)}, {(v[:, 0] * v[:, 1]).sum() / v[:, 1].sum():.2f}")
+
+
 def main(data):
     table = ma.table(data)[1]
     unit = {d: str(v[0]) for v in ma.visits(sorted(table)) for d in v}
@@ -81,7 +104,7 @@ def main(data):
     per = defaultdict(lambda: np.zeros(3))
     bins, edges = np.zeros((2, 28)), np.linspace(LEAST, SLOWEST + STEP / 2, 29)
     spreads = defaultdict(lambda: ([], []))
-    first = dt.date(2015, 8, 1)
+    first, raw, even, rows_in = dt.date(2015, 8, 1), {}, [], 0
     for path in sorted((data / "raw").glob("*.tsv.gz")):
         day = dt.datetime.strptime(path.name[5:13], "%Y%m%d").date()
         if not first <= day <= ma.LAST or not path.stat().st_size:
@@ -90,7 +113,10 @@ def main(data):
         if len(rows) < RUN + 1:
             continue
         g = np.diff(rows[:, 0])
+        raw[day] = rows[:, 0]
         theirs, ours = released(g), steady(g)
+        rows_in += sum(b - a for a, b in theirs)
+        even += [(g[a:b].mean(), b - a, day) for a, b in theirs if b - a >= 10 and g[a:b].std() <= EVEN]
         a, b = mask(theirs, len(g)), mask(ours, len(g))
         mine = np.round(rows[1:, 0][a], 3)
         real = np.round(table.get(day, np.array([])), 3)
@@ -133,6 +159,13 @@ def main(data):
     for k in range(28):
         if bins[0, k]:
             print(f"  {edges[k]:.3f}-{edges[k + 1]:.3f}: {bins[1, k] / bins[0, k]:.2f} of {bins[0, k]:.0f}")
+    lost(raw)
+    pace, size = np.array([e[0] for e in even]), np.array([e[1] for e in even])
+    print(f"5. released runs of 10 or more gaps with SD up to {1000 * EVEN:.0f} ms: {len(even)} runs, {size.sum()} clicks", end=" ")
+    print(f"({100 * size.sum() / rows_in:.1f}% of the table) on {len({e[2] for e in even})} dates; by mean gap, s:")
+    values, where = np.unique(pace.round(2), return_inverse=True)
+    top = np.argsort(np.bincount(where, size))[::-1][:10]
+    print("  ", ", ".join(f"{values[k]:.2f}: {np.bincount(where, size)[k]:.0f}" for k in top))
 
 
 if __name__ == "__main__":
