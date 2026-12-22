@@ -2,6 +2,33 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Two role pauses at an observed start
+
+[T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
+[Post hoc checks](role-clocks-check.md) · [Parent #1246](https://github.com/DenisSergeevitch/whales2human/pull/1246)
+
+Use Python 3.11+ with the standard library. Save the [S19A retagged
+table](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv)
+as `retagged.csv` outside the checkout. Point D to its directory.
+The checked-in [Dominica extension](galapagos-ocean/extensions/DOMINICA.md)
+supplies the day and eligibility screens. Both scripts check all three
+SHA-256 values before scoring. The optional third command uses
+[the parent date scores](pause-and-role-dates.csv) already in the checkout.
+
+```sh
+python3 -I experiments/role_clocks.py "$D/retagged.csv"
+python3 -I experiments/role_clocks_check.py "$D/retagged.csv"
+python3 -I experiments/role_clocks.py "$D/retagged.csv" --parent-dates experiments/pause-and-role-dates.csv --parent-only
+```
+
+Expect 401/970 parent changes and 265/521 on 13 two-role dates.
+V to V+I lowers loss .127079 to .124618 on average, improving 10 dates.
+The real second pause loses to the rotation on average. The separate
+calculation checks both scores and 303 starts in 68 comparable cells.
+The optional command checks 42 parent comparisons at tolerance 1e-9.
+The post hoc past-only subset has 166 changes in 344 starts. Both
+scripts give .133596 to .133521 for V to V+I on that subset.
+
 ## T01 · Audit the paired-follow claim
 
 This exploratory audit checks whether W05's fast/slow movement contrast is
