@@ -390,12 +390,15 @@ def report(tags, roots):
     rng = np.random.default_rng(SEED + 1)
     w = rng.multinomial(len(a), np.full(len(a), 1 / len(a)), 10000)
     fw, bw = (from_sums(np.tensordot(w, a[:, :, x], 1)) for x in (0, 1))
-    each = [from_sums(a[:, [k], 0].sum(0)) for k in range(len(days)) if a[:, k, 0, 0].sum() * a[:, k, 0, 2].sum()]
+    each, turned = ([from_sums(a[:, [k], x].sum(0)) for k in range(len(days))
+                     if a[:, k, x, 0].sum() * a[:, k, x, 2].sum()] for x in (0, 1))
     for name, v, b, q in (("F forward", s["forward"], fw, s["p_assoc"]), ("R mirrored", s["back"], bw, None),
                           ("D = F - R", s["diff"], fw - bw, s["p_turn"])):
         lo, hi = np.percentile(b, [2.5, 97.5])
         print(f"{name:11s} {v:+.4f} [{lo:+.4f}, {hi:+.4f}]" + (f"  p = {q:.4f}" if q else ""))
     print(f"F with dates equal {np.mean(each):+.4f}, positive on {sum(x > 0 for x in each)} of {len(each)} dates")
+    print(f"R with dates equal {np.mean(turned):+.4f}, positive on {sum(x > 0 for x in turned)} of {len(turned)} dates,"
+          f" D {np.mean(each) - np.mean(turned):+.4f}")  # added after review
     g = forecast(t)
     n = [np.sum(f[:, 0] == k) for k in g]
     print(f"cue added to history: {np.average(list(g.values()), weights=n):+.5f} bits a coda,"

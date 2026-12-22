@@ -55,7 +55,7 @@ The rule for a reaction needed `D` above +.083 with p ≤ .05. Stops out of coda
 ## Trying to break it
 
 - **The forward link itself is fragile.** Without sw061b, `F` is +.054 (p = .14) and `R` is +.074. With dates weighted equally, `F` is +.021 and positive on 7 of 12 dates. Adding the cue to the history forecast improved held-out prediction on 6 of 14 dates.
-- **`D` stays small whatever we change.** Cue windows of 5, 15 and 20 s give −.005, +.029 and +.027. Stops of 30 and 120 s give +.048 and +.030. Leaving out any one date gives −.020 to +.019. The smallest p is .23.
+- **`D` stays small under the planned changes, but not when dates count equally.** Cue windows of 5, 15 and 20 s give −.005, +.029 and +.027. Stops of 30 and 120 s give +.048 and +.030. Leaving out any one date gives −.020 to +.019. The smallest p is .23. With dates weighted equally (post hoc, asked for in review), `R` is +.122 and `D` is −.10, the opposite sign from a reaction. Much of that is 2015-04-07, which has a single unanswered coda backwards. Without that date `F` is +.033, `R` +.040 and `D` −.007.
 - **Second scorer.** Written from the plan with the standard library and without importing the first, by the same agent. It returns the same 925 and 923 codas, the same stops and the same `F`, `R` and `D` to four decimals.
 - **Missed answers.** Where two tags shared a clock, 36 unanswered codas could be looked up in the other tag's catalogue. None had another voice there. Codas shared by two tags carry the same intervals in both, so the catalogues are not independent and this check is weak.
 - **Depth.** The planned dive check applied only if the main rule passed, so it was not run.
