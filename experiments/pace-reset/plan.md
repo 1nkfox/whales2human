@@ -116,3 +116,17 @@ and stratum (first eligible by onset). Check dependence on the dominant
 named type by dropping 1+1+3, and sensitivity to unusually large errors
 by clipping each absolute log error at log(1.15), the jump definition.
 Use the same date and cell aggregation. No threshold search.
+
+## Direction check after sensitivity
+
+Rapid runs may simply have stable pace. On uninterrupted three-call windows
+within one cell (same tag/REC/depth/ID/type/count for every mark), require
+the latter two transitions to be eligible in the uncapped reset panel
+and both pauses below 15 s. Take those with one gap <5 s and one >=5 s.
+Compare absolute log changes across those two gaps within each triple.
+Report both directions separately and pooled, equal means per cell then
+per day. Also keep greedy non-overlapping triples in start order per tag.
+A shorter-gap advantage confined to one order suggests run position.
+As a check for mathematical coupling to the preceding duration, regroup
+the uncapped two-call cases by start-to-start time instead of end-to-start
+time, using the same boundaries, dropping intervals >=15 s.
