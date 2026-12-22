@@ -9,7 +9,7 @@ EPS = 1e-10
 METHODS = ['ch2', 'ch1', 'pooled', 'reverse']
 
 
-def search(q, peaks):
+def search(q, peaks, tolerance=.005):
     if not len(peaks):
         return np.array([])
     proposed = q[:, None] + LAGS/1000
@@ -17,7 +17,7 @@ def search(q, peaks):
     left = peaks[np.maximum(0, j-1)]
     right = peaks[np.minimum(len(peaks)-1, j)]
     distance = np.minimum(abs(left-proposed), abs(right-proposed))
-    matches = distance <= .005+EPS
+    matches = distance <= tolerance+EPS
     votes = matches.sum(axis=0)
     top = votes.max()
     winners = np.flatnonzero(votes == top)
@@ -49,7 +49,7 @@ def cut(t, j, lo, hi):
     return relative[(relative >= lo) & (relative < hi)]
 
 
-def collect(src, study, tracks, folder):
+def collect(src, study, tracks, folder, sparse=False, tol=.005):
     with (study/'id-relink.csv').open() as f:
         selected = [r for r in csv.DictReader(f) if r['state']=='intact']
     with (src/'id-twoarrays.csv').open() as f:
@@ -65,6 +65,8 @@ def collect(src, study, tracks, folder):
                 y, b = file['times']-offset, file['labels']
             with np.load(folder/(stamp+'.npz')) as file:
                 streams = {k:file[k]-offset for k in ('ch1', 'ch2')}
+                if sparse:
+                    streams['ch2'] = file['sparse']-offset
             streams['pooled'] = y
             for r in rows:
                 j, ka, kb = [int(r[k]) for k in ('window', 'a', 'b')]
@@ -76,10 +78,12 @@ def collect(src, study, tracks, folder):
                 for key in METHODS:
                     peaks = cut(streams['ch2' if key == 'reverse' else key], j, 9.01, 19)
                     train = q[0]+q[-1]-q[::-1] if key == 'reverse' else q
-                    output.append(evaluate(search(train, peaks), target, others))
-                shifted = [len(search(q, cut(streams['ch2'], k, 9.01, 19))) > 0
+                    output.append(evaluate(search(train, peaks, tol), target, others))
+                    if key == 'ch2':
+                        available = evaluate(peaks, target, others)[2]
+                shifted = [len(search(q, cut(streams['ch2'], k, 9.01, 19), tol)) > 0
                            for k in range(9) if j != k]
-                yield r, np.array(output), sum(shifted)
+                yield r, np.array(output), sum(shifted), available
 
 
 def report(tag, rows):

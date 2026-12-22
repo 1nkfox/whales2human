@@ -21,7 +21,13 @@ def extract(raw, listener):
         keep = (block > med+ratio*mad) & (block/(med+1e-12) >= ratio)
         score[begin:begin+len(block)] = np.where(keep, block, 0)
     peaks = find_peaks(score, distance=round(FS*.012))[0]
-    return peaks[(peaks >= 80) & (peaks+80 < len(raw))]/FS
+    peaks = peaks[(peaks >= 80) & (peaks+80 < len(raw))]
+    seconds = peaks//FS
+    selected = []
+    for second in np.unique(seconds):
+        ids = peaks[seconds == second]
+        selected.extend(ids[np.argsort(-env[ids], kind='stable')[:8]])
+    return peaks/FS, np.sort(selected)/FS
 
 
 def run(src, study, audio, folder):
@@ -39,8 +45,8 @@ def run(src, study, audio, folder):
             assert hashlib.sha256(path.read_bytes()).hexdigest() == r['second_sha256']
             x, fs = sf.read(path, dtype='float32')
             assert fs == FS and x.shape[1] == 4
-            a, b = [extract(x[:, i].copy(), adeon_listener) for i in [0, 1]]
-            np.savez(folder/(stamp+'.npz'), ch1=a, ch2=b)
+            (a, _), (b, sparse) = [extract(x[:, i].copy(), adeon_listener) for i in [0, 1]]
+            np.savez(folder/(stamp+'.npz'), ch1=a, ch2=b, sparse=sparse)
             print(stamp, len(a), len(b), flush=True)
 
 

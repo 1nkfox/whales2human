@@ -45,3 +45,20 @@ both recording splits, dates, distinct pairs, reversals and shifts.
 Apply the original criteria to the combined rule. As a diagnostic on
 the same anchor queries, count the true reference marks still within
 1 ms of an available channel 2 peak before lag scoring. No tuning.
+
+## Use an earlier raw interval to disambiguate peaks
+
+After the four cells, test a two-interval rule on the identical
+64 queries and eight screen cases. Do not input AMAR705 reference
+marks or an early lag. Use the same AMAR384 ID in seconds [2,7)
+and [11.02,16), and raw channel 2 peaks in [0,10) and [9.01,19).
+Use all peaks at 2.5 ms. Sum match counts at each common lag and
+require a lead of two over every lag more than 20 ms away. Use
+the winning common lag as a center, then maximize each interval's
+matches within 10 ms of that center, breaking ties by proximity to
+the center, then signed lag. Require >=4 and >=70% in each interval.
+Score only later picks. Compare with the sparse version and score
+reversal within both intervals and shifting both to the same wrong
+20 s window. Retain all criteria. This is post-score exploration on
+a subset selected by an early four-channel match. It cannot measure
+performance on arbitrary query trains.
