@@ -182,5 +182,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-949 · Catch-up forecast](catch-up-forecast.md) | The catch-up shape gained only +0.003 nats per start on held-out dates (weak or mixed; exploratory). Within activity clusters −0.0007, a sign set by one tag-date. Freeze the score for new tags with same-cluster risk sets co-primary. |
 | [T-961 · Local contrasts](local-contrasts.md) | None of seven forecasts allows both cue and outcome to differ within the same recording on five dates without row reuse. Seek independent recordings with repeated opportunities. |
 | [T-965 · When an answer enters another forecast](linked-answers.md) | Save input IDs and paired forecasts at issue time on independent dates. |
+| [T-974 · Second recorder returns](second-return.md) | Five versus seven marks changed an opening ratio by 3.55 log units. Check the two internal marks on 31 March audio. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
