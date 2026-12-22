@@ -68,3 +68,16 @@ three three-pair windows per REC. Swap the two successive changes of role
 each role's observed changes, but drift and asymmetric trends could still
 distinguish the two orders. Descriptive sensitivity, not a random assignment.
 Also print offset-one counts for the rare reversal and movement outcomes.
+
+## Replay clarification after scoring
+
+Following [#1637](https://github.com/DenisSergeevitch/whales2human/pull/1637),
+sort by TsTo within S19A REC on one view per date (106a, 114b, 119b,
+061b, 078a, 085a, 090a). Use integer 0.1 microsecond ticks rounded
+separately for TsTo and each ICI up to min(nClicks,41) minus one.
+Remove zero gaps. Split sw061b00 using the unique S01 sw061b REC
+characters 7–9 within 0.1 ms of each onset as in [the section
+crosswalk](../half-second/sections.py). Exclude sw061b002_14375,
+sw085a001_1109 and sw085a002_9376. The independent check uses
+exact section matches and reproduces the counts. No propagation
+correction. This documents the existing replay under updated guidance.
