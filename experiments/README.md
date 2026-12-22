@@ -11106,3 +11106,39 @@ names in a and b, signed seconds b minus a, and own-grid counts.
 A blank exit test would mean that entry failed or a return intervened.
 The clock ranges are open intervals of shifts applied to b.
 
+## Pulse spacing and return time
+
+[T-120](../theories/failed/pulse-order.md) uses the [S120 workbook](../SOURCES.md#s120-dominica-pulse-intervals)
+from Mevorach et al. Python 3.11.9 and openpyxl 3.1.5 were used. In a
+virtual environment, from the checkout, keep the original bytes outside
+the repository. The script verifies SHA-256 before opening the workbook.
+
+```sh
+D="$HOME/whales2human-inputs/S120"
+mkdir -p "$D"
+python3 -m pip install openpyxl==3.1.5
+curl -fLsS --retry 2 https://raw.githubusercontent.com/Project-CETI/Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx -o "$D/IPI_dataset.xlsx"
+for year in 2022 2023; do
+  python3 -I experiments/pulse_order.py "$D/IPI_dataset.xlsx" --year "$year" --details
+  python3 -I experiments/pulse_order.py "$D/IPI_dataset.xlsx" --year "$year" --phase-max-ms 5.5 --details
+done
+```
+
+The default cap is 4.5 ms. The second run preserves the original 5.5 ms cap.
+Systematic development gives 130/206 scored, own vs signed absolute
+error 293.318 vs 306.316 ms. Reserve gives 537/796, 331.393 vs 337.026 ms
+over 23 dates. All 796 systematic forecast rows match at both caps,
+including 259 missing returns. The separate 2023 first-click check gives
+102/137 at 4.5 and 102/138 at 5.5, with errors of 198.969 vs 210.179 ms
+in both runs. Compare lines beginning with `case 2023-` by sheet and row.
+Only the missing forecast for A/CETI23-198 at row 37022 drops out.
+Both years are spent. No manual assignments.
+
+With `--details`, each `case` gives date, sheet/file, four workbook row
+numbers (two earlier marks, B, A), sign, estimator agreement flag and
+the baseline in ms. The end is either `missing` or the first return
+row, observed gap and both absolute errors in ms. The date rows show
+positive returns only in the error columns. For dates with none, only
+forecast, missing and scored counts appear. The agreement block reuses
+the flagged cases. Keep any detailed output local.
+

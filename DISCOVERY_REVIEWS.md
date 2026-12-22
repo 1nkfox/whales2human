@@ -590,3 +590,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#554](https://github.com/DenisSergeevitch/whales2human/pull/554). No discovery changed. [T-554](theories/failed/two-depth.md) found one incompatible exit on two devices attached to the same whale. These deployments are excluded from the paired-animal forecast.*
 
+*Reviewed 2026-12-21 in [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). No discovery changed. The [pulse-spacing forecast](theories/failed/pulse-order.md) still raised absolute error by 5.633 ms across 23 dates with the source-aligned 4.5 ms cap.*
+
