@@ -14033,3 +14033,19 @@ gives 62.52% and 67.25%. The script reports file resampling ranges,
 invalid draws, repeat uncertainty, displaced slots and all restrictions.
 No manual thresholds or label changes are needed.
 
+## T-591 Ship-noise labels from timing
+
+[Report](../theories/failed/noise-gaps.md) · [Plan](noise-gaps-plan.md)
+
+Use Python 3.13.11, NumPy 2.3.5. Get the pinned inputs from
+[Diamant et al. (2026), S82R](../SOURCES.md#s82r-recording-identifiers) and [Sharma et al. (2024), S01](../SOURCES.md#s01-dominica-dialogues).
+Place `Results.xlsx` and `sperm-whale-dialogues.csv` one directory above the checkout.
+Run from the repository root with assertions enabled.
+
+```sh
+python3.13 -I experiments/noise_gaps.py ../Results.xlsx ../sperm-whale-dialogues.csv
+```
+
+The [script](noise_gaps.py) checks the source digests and prints aggregate results.
+Adding the three interior click positions raised loss from 1.1946 to 1.2215 bits per opening. The full model lost on all four dates.
+
