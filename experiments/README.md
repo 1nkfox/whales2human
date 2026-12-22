@@ -22297,6 +22297,28 @@ position fixed leaves 177 and 0.108809. The checker independently
 identifies all 254 and 180 eligible splits including those without
 within-length exchanges. Keep input and per-file output local.
 
+## Feeding-start spacing and repeated starts
+
+[T01 · Report](../theories/failed/feeding-start-spacing.md) · [Plan](buzz-package-repeat-plan.md)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+
+Use the pinned S160W `Supplementary_data.Rdata` linked in the source ledger.
+Set DATA to its path and OUT to a writable directory outside the checkout.
+The scripts limit NumPy to one thread. Tested with Python 3.11.9 and NumPy 1.26.4.
+
+```sh
+python3 -IB experiments/buzz_package_repeat.py "$DATA" --details "$OUT/feeding-start-spacing.csv"
+python3 -IB experiments/check_buzz_package_repeat.py "$DATA" "$OUT/feeding-start-spacing.csv"
+```
+
+Expected 368 issued, 366 scored and 274 with a matched preceding outcome.
+The full equal-pair Brier losses are .136188153 (B history), .168062493
+(joint history) and .167936476 (joint plus spacing). On the 274 common
+windows, joint-minus-augmented savings are −.000868190 after and
+−.003796026 before the A pattern. The checker reconstructs outcomes and
+independently refits and verifies every forecast. Keep the detail file local.
+
+
 ## Repeat after a restart
 
 [T-810](../theories/failed/restart-repeat.md) · [Plan and decisions](restart-repeat-plan.md).
