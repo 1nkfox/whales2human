@@ -1,0 +1,2021 @@
+run,groups,draw,test,gain_bits,unheard_bits,verdict
+people,7,0,when omnibus,0.1556,,supported
+people,7,0,when timing,0.1577,,supported
+people,7,0,when form,-0.0014,,fails
+people,7,1,when omnibus,0.1349,,supported
+people,7,1,when timing,0.1089,,supported
+people,7,1,when form,-0.0000,,fails
+people,7,2,when omnibus,0.1781,,supported
+people,7,2,when timing,0.1767,,supported
+people,7,2,when form,-0.0015,,fails
+people,7,3,when omnibus,0.1316,,supported
+people,7,3,when timing,0.1163,,supported
+people,7,3,when form,-0.0006,,fails
+people,7,4,when omnibus,0.1457,,supported
+people,7,4,when timing,0.1245,,supported
+people,7,4,when form,-0.0017,,fails
+people,7,5,when omnibus,0.1433,,supported
+people,7,5,when timing,0.1280,,supported
+people,7,5,when form,0.0066,,fails
+people,7,6,when omnibus,0.2081,,supported
+people,7,6,when timing,0.2008,,supported
+people,7,6,when form,0.0004,,fails
+people,7,7,when omnibus,0.1652,,supported
+people,7,7,when timing,0.1233,,supported
+people,7,7,when form,0.0239,,supported
+people,7,8,when omnibus,0.1154,,supported
+people,7,8,when timing,0.1082,,supported
+people,7,8,when form,-0.0032,,fails
+people,7,9,when omnibus,0.2049,,supported
+people,7,9,when timing,0.2057,,supported
+people,7,9,when form,-0.0116,,fails
+people,7,10,when omnibus,0.1611,,supported
+people,7,10,when timing,0.1681,,supported
+people,7,10,when form,-0.0038,,fails
+people,7,11,when omnibus,0.2704,,supported
+people,7,11,when timing,0.2595,,supported
+people,7,11,when form,0.0063,,fails
+people,7,12,when omnibus,0.1631,,supported
+people,7,12,when timing,0.1796,,supported
+people,7,12,when form,-0.0084,,fails
+people,7,13,when omnibus,0.2156,,supported
+people,7,13,when timing,0.1969,,supported
+people,7,13,when form,0.0067,,fails
+people,7,14,when omnibus,0.1205,,supported
+people,7,14,when timing,0.0823,,supported
+people,7,14,when form,0.0069,,fails
+people,7,15,when omnibus,0.1374,,supported
+people,7,15,when timing,0.1305,,supported
+people,7,15,when form,-0.0017,,fails
+people,7,16,when omnibus,0.1787,,supported
+people,7,16,when timing,0.1646,,supported
+people,7,16,when form,0.0035,,fails
+people,7,17,when omnibus,0.1014,,supported
+people,7,17,when timing,0.0920,,supported
+people,7,17,when form,0.0021,,fails
+people,7,18,when omnibus,0.1164,,supported
+people,7,18,when timing,0.1143,,supported
+people,7,18,when form,-0.0072,,fails
+people,7,19,when omnibus,0.1156,,supported
+people,7,19,when timing,0.1100,,supported
+people,7,19,when form,-0.0062,,fails
+people,7,20,when omnibus,0.1555,,supported
+people,7,20,when timing,0.1625,,supported
+people,7,20,when form,-0.0034,,fails
+people,7,21,when omnibus,0.1290,,supported
+people,7,21,when timing,0.1133,,supported
+people,7,21,when form,0.0112,,fails
+people,7,22,when omnibus,0.1387,,supported
+people,7,22,when timing,0.1346,,supported
+people,7,22,when form,-0.0029,,fails
+people,7,23,when omnibus,0.1629,,supported
+people,7,23,when timing,0.1643,,supported
+people,7,23,when form,-0.0007,,fails
+people,7,24,when omnibus,0.1126,,supported
+people,7,24,when timing,0.1122,,supported
+people,7,24,when form,-0.0065,,fails
+people,7,25,when omnibus,0.2207,,supported
+people,7,25,when timing,0.2102,,supported
+people,7,25,when form,0.0009,,fails
+people,7,26,when omnibus,0.1599,,supported
+people,7,26,when timing,0.1621,,supported
+people,7,26,when form,-0.0047,,fails
+people,7,27,when omnibus,0.2773,,supported
+people,7,27,when timing,0.2658,,supported
+people,7,27,when form,0.0043,,fails
+people,7,28,when omnibus,0.2119,,supported
+people,7,28,when timing,0.1905,,supported
+people,7,28,when form,-0.0013,,fails
+people,7,29,when omnibus,0.2443,,supported
+people,7,29,when timing,0.2295,,supported
+people,7,29,when form,0.0044,,fails
+people,7,30,when omnibus,0.0685,,supported
+people,7,30,when timing,0.0634,,supported
+people,7,30,when form,-0.0041,,fails
+people,7,31,when omnibus,0.2087,,supported
+people,7,31,when timing,0.1427,,supported
+people,7,31,when form,0.0033,,fails
+people,7,32,when omnibus,0.1065,,supported
+people,7,32,when timing,0.1070,,supported
+people,7,32,when form,-0.0008,,fails
+people,7,33,when omnibus,0.1103,,supported
+people,7,33,when timing,0.1078,,supported
+people,7,33,when form,0.0012,,fails
+people,7,34,when omnibus,0.0958,,supported
+people,7,34,when timing,0.1010,,supported
+people,7,34,when form,-0.0054,,fails
+people,7,35,when omnibus,0.1761,,supported
+people,7,35,when timing,0.1282,,supported
+people,7,35,when form,-0.0020,,fails
+people,7,36,when omnibus,0.2207,,supported
+people,7,36,when timing,0.1968,,supported
+people,7,36,when form,-0.0076,,fails
+people,7,37,when omnibus,0.0980,,supported
+people,7,37,when timing,0.1068,,supported
+people,7,37,when form,-0.0017,,fails
+people,7,38,when omnibus,0.1411,,supported
+people,7,38,when timing,0.1335,,supported
+people,7,38,when form,-0.0060,,fails
+people,7,39,when omnibus,0.1792,,supported
+people,7,39,when timing,0.1876,,supported
+people,7,39,when form,-0.0034,,fails
+people,7,40,when omnibus,0.1405,,supported
+people,7,40,when timing,0.1416,,supported
+people,7,40,when form,-0.0018,,fails
+people,7,50,when omnibus,0.1037,,supported
+people,7,50,when timing,0.0980,,supported
+people,7,50,when form,0.0054,,fails
+people,7,51,when omnibus,0.2218,,supported
+people,7,51,when timing,0.1736,,supported
+people,7,51,when form,0.0005,,fails
+people,7,52,when omnibus,0.1021,,supported
+people,7,52,when timing,0.0918,,supported
+people,7,52,when form,-0.0074,,fails
+people,7,53,when omnibus,0.1096,,supported
+people,7,53,when timing,0.1165,,supported
+people,7,53,when form,-0.0044,,fails
+people,7,54,when omnibus,0.1162,,supported
+people,7,54,when timing,0.1078,,supported
+people,7,54,when form,0.0044,,fails
+people,7,55,when omnibus,0.1733,,supported
+people,7,55,when timing,0.1593,,supported
+people,7,55,when form,-0.0007,,fails
+people,7,56,when omnibus,0.1311,,supported
+people,7,56,when timing,0.1079,,supported
+people,7,56,when form,0.0201,,supported
+people,7,57,when omnibus,0.1875,,supported
+people,7,57,when timing,0.1465,,supported
+people,7,57,when form,0.0110,,fails
+people,7,58,when omnibus,0.1098,,supported
+people,7,58,when timing,0.1020,,supported
+people,7,58,when form,-0.0037,,fails
+people,7,59,when omnibus,0.1283,,supported
+people,7,59,when timing,0.1245,,supported
+people,7,59,when form,-0.0036,,fails
+people,7,60,when omnibus,0.1909,,supported
+people,7,60,when timing,0.1687,,supported
+people,7,60,when form,0.0011,,fails
+people,7,61,when omnibus,0.1540,,supported
+people,7,61,when timing,0.1603,,supported
+people,7,61,when form,-0.0050,,fails
+people,7,62,when omnibus,0.1071,,supported
+people,7,62,when timing,0.1013,,supported
+people,7,62,when form,-0.0011,,fails
+people,7,63,when omnibus,0.1223,,supported
+people,7,63,when timing,0.0937,,supported
+people,7,63,when form,0.0007,,fails
+people,7,64,when omnibus,0.1996,,supported
+people,7,64,when timing,0.1835,,supported
+people,7,64,when form,-0.0049,,fails
+people,7,65,when omnibus,0.1242,,supported
+people,7,65,when timing,0.1089,,supported
+people,7,65,when form,-0.0032,,fails
+people,7,66,when omnibus,0.1205,,supported
+people,7,66,when timing,0.0945,,supported
+people,7,66,when form,0.0054,,fails
+people,7,67,when omnibus,0.1307,,supported
+people,7,67,when timing,0.1183,,supported
+people,7,67,when form,-0.0056,,fails
+people,7,68,when omnibus,0.1465,,supported
+people,7,68,when timing,0.1343,,supported
+people,7,68,when form,-0.0012,,fails
+people,7,69,when omnibus,0.2274,,supported
+people,7,69,when timing,0.2194,,supported
+people,7,69,when form,0.0034,,fails
+people,7,70,when omnibus,0.1426,,supported
+people,7,70,when timing,0.1502,,supported
+people,7,70,when form,-0.0069,,fails
+people,7,71,when omnibus,0.1109,,supported
+people,7,71,when timing,0.1062,,supported
+people,7,71,when form,-0.0046,,fails
+people,7,72,when omnibus,0.0663,,inconclusive
+people,7,72,when timing,0.0535,,supported
+people,7,72,when form,-0.0005,,fails
+people,7,73,when omnibus,0.1172,,supported
+people,7,73,when timing,0.1044,,supported
+people,7,73,when form,-0.0057,,fails
+people,7,74,when omnibus,0.2453,,supported
+people,7,74,when timing,0.2427,,supported
+people,7,74,when form,-0.0081,,fails
+people,7,75,when omnibus,0.1167,,supported
+people,7,75,when timing,0.0816,,supported
+people,7,75,when form,0.0028,,fails
+people,7,76,when omnibus,0.1327,,supported
+people,7,76,when timing,0.1138,,supported
+people,7,76,when form,0.0046,,fails
+people,7,77,when omnibus,0.1542,,supported
+people,7,77,when timing,0.1525,,supported
+people,7,77,when form,-0.0043,,fails
+people,7,78,when omnibus,0.0725,,supported
+people,7,78,when timing,0.0841,,supported
+people,7,78,when form,-0.0043,,fails
+people,7,79,when omnibus,0.0871,,supported
+people,7,79,when timing,0.0901,,supported
+people,7,79,when form,0.0016,,fails
+people,7,80,when omnibus,0.1190,,supported
+people,7,80,when timing,0.0986,,inconclusive
+people,7,80,when form,-0.0005,,fails
+people,7,81,when omnibus,0.1418,,supported
+people,7,81,when timing,0.1260,,supported
+people,7,81,when form,0.0028,,fails
+people,7,82,when omnibus,0.0900,,supported
+people,7,82,when timing,0.0896,,supported
+people,7,82,when form,-0.0035,,fails
+people,7,83,when omnibus,0.0896,,supported
+people,7,83,when timing,0.0618,,supported
+people,7,83,when form,-0.0038,,fails
+people,7,84,when omnibus,0.0794,,supported
+people,7,84,when timing,0.0951,,supported
+people,7,84,when form,-0.0055,,fails
+people,7,85,when omnibus,0.1579,,supported
+people,7,85,when timing,0.1535,,supported
+people,7,85,when form,-0.0028,,fails
+people,7,86,when omnibus,0.0963,,supported
+people,7,86,when timing,0.0882,,supported
+people,7,86,when form,0.0040,,fails
+people,7,87,when omnibus,0.1797,,supported
+people,7,87,when timing,0.1629,,supported
+people,7,87,when form,0.0034,,fails
+people,7,88,when omnibus,0.1638,,supported
+people,7,88,when timing,0.1363,,supported
+people,7,88,when form,-0.0080,,fails
+people,7,89,when omnibus,0.1470,,supported
+people,7,89,when timing,0.1283,,supported
+people,7,89,when form,0.0037,,fails
+people,7,90,when omnibus,0.2129,,supported
+people,7,90,when timing,0.2042,,supported
+people,7,90,when form,0.0079,,fails
+people,7,91,when omnibus,0.1543,,supported
+people,7,91,when timing,0.1374,,supported
+people,7,91,when form,0.0002,,fails
+people,7,41,when omnibus,0.0962,,supported
+people,7,41,when timing,0.0991,,supported
+people,7,41,when form,-0.0022,,fails
+people,7,42,when omnibus,0.1071,,supported
+people,7,42,when timing,0.1017,,supported
+people,7,42,when form,0.0004,,fails
+people,7,43,when omnibus,0.0582,,supported
+people,7,43,when timing,0.1026,,supported
+people,7,43,when form,0.0049,,fails
+people,7,44,when omnibus,0.1862,,supported
+people,7,44,when timing,0.1486,,supported
+people,7,44,when form,-0.0021,,fails
+people,7,45,when omnibus,0.1233,,supported
+people,7,45,when timing,0.1171,,supported
+people,7,45,when form,0.0056,,fails
+people,7,46,when omnibus,0.2308,,supported
+people,7,46,when timing,0.2002,,supported
+people,7,46,when form,-0.0074,,fails
+people,7,47,when omnibus,0.2018,,supported
+people,7,47,when timing,0.1913,,supported
+people,7,47,when form,-0.0029,,fails
+people,7,48,when omnibus,0.1471,,supported
+people,7,48,when timing,0.1446,,supported
+people,7,48,when form,-0.0018,,fails
+people,7,49,when omnibus,0.1132,,supported
+people,7,49,when timing,0.0803,,supported
+people,7,49,when form,-0.0032,,fails
+people,7,92,when omnibus,0.1976,,supported
+people,7,92,when timing,0.1494,,supported
+people,7,92,when form,0.0009,,fails
+people,7,93,when omnibus,0.0664,,supported
+people,7,93,when timing,0.0636,,supported
+people,7,93,when form,-0.0052,,fails
+people,7,94,when omnibus,0.2244,,supported
+people,7,94,when timing,0.1991,,supported
+people,7,94,when form,0.0101,,fails
+people,7,95,when omnibus,0.0717,,supported
+people,7,95,when timing,0.0711,,supported
+people,7,95,when form,0.0039,,fails
+people,7,96,when omnibus,0.1421,,supported
+people,7,96,when timing,0.1278,,inconclusive
+people,7,96,when form,0.0002,,fails
+people,7,97,when omnibus,0.1188,,supported
+people,7,97,when timing,0.0869,,supported
+people,7,97,when form,0.0020,,fails
+people,7,98,when omnibus,0.1461,,supported
+people,7,98,when timing,0.1182,,supported
+people,7,98,when form,-0.0001,,fails
+people,7,99,when omnibus,0.1642,,supported
+people,7,99,when timing,0.1434,,supported
+people,7,99,when form,0.0026,,fails
+people,7,0,what size,-0.0515,-0.0128,fails
+people,7,0,what whale classes,-0.0364,-0.0294,fails
+people,7,0,what act,-0.0530,-0.0965,fails
+people,7,1,what size,-0.0493,-0.0105,fails
+people,7,1,what whale classes,-0.0376,-0.0473,fails
+people,7,1,what act,-0.0358,0.0039,fails
+people,7,2,what size,-0.0568,0.0046,fails
+people,7,2,what whale classes,-0.0548,-0.0561,fails
+people,7,2,what act,-0.0302,-0.0052,fails
+people,7,3,what size,-0.0516,0.0036,fails
+people,7,3,what whale classes,-0.0467,-0.0114,fails
+people,7,3,what act,-0.0892,-0.0261,fails
+people,7,4,what size,-0.0607,-0.0067,fails
+people,7,4,what whale classes,-0.0567,-0.0388,fails
+people,7,4,what act,-0.0192,-0.0384,fails
+people,7,5,what size,-0.0154,0.0033,fails
+people,7,5,what whale classes,-0.0283,-0.0263,fails
+people,7,5,what act,-0.0523,-0.0978,fails
+people,7,6,what size,-0.0516,0.0429,fails
+people,7,6,what whale classes,-0.0319,-0.0123,fails
+people,7,6,what act,-0.0225,-0.0486,fails
+people,7,7,what size,-0.0468,-0.0073,fails
+people,7,7,what whale classes,-0.0425,0.0204,fails
+people,7,7,what act,-0.0504,-0.0401,fails
+people,7,8,what size,-0.0576,-0.0501,fails
+people,7,8,what whale classes,-0.0812,-0.0332,fails
+people,7,8,what act,-0.0253,-0.0611,fails
+people,7,9,what size,-0.0479,0.0031,fails
+people,7,9,what whale classes,-0.0284,-0.0427,fails
+people,7,9,what act,-0.0409,-0.0206,fails
+people,7,10,what size,-0.0018,-0.0273,fails
+people,7,10,what whale classes,-0.0142,-0.0193,fails
+people,7,10,what act,-0.0238,-0.0776,fails
+people,7,11,what size,-0.0407,0.0045,fails
+people,7,11,what whale classes,-0.0321,-0.0191,fails
+people,7,11,what act,0.0034,-0.0550,fails
+people,7,12,what size,-0.0330,0.0373,fails
+people,7,12,what whale classes,-0.0373,-0.0200,fails
+people,7,12,what act,0.0115,-0.0096,fails
+people,7,13,what size,-0.0446,-0.0035,fails
+people,7,13,what whale classes,-0.0707,-0.0154,fails
+people,7,13,what act,-0.0097,0.0218,fails
+people,7,14,what size,-0.0338,-0.0185,fails
+people,7,14,what whale classes,-0.0546,-0.0387,fails
+people,7,14,what act,-0.0074,0.0243,fails
+people,7,15,what size,-0.0270,0.0189,fails
+people,7,15,what whale classes,-0.0737,-0.0035,fails
+people,7,15,what act,-0.0064,-0.0241,fails
+people,7,16,what size,-0.0257,-0.0081,fails
+people,7,16,what whale classes,-0.0238,-0.0147,fails
+people,7,16,what act,-0.0241,-0.0591,fails
+people,7,17,what size,-0.0454,-0.0051,fails
+people,7,17,what whale classes,-0.0832,-0.0415,fails
+people,7,17,what act,-0.0167,-0.0308,fails
+people,7,18,what size,-0.0266,0.0178,fails
+people,7,18,what whale classes,-0.0580,-0.0092,fails
+people,7,18,what act,0.0555,-0.0379,supported
+people,7,19,what size,-0.0427,-0.0266,fails
+people,7,19,what whale classes,-0.0494,-0.0203,fails
+people,7,19,what act,0.0099,-0.0331,fails
+people,7,20,what size,-0.0361,0.0107,fails
+people,7,20,what whale classes,-0.0854,-0.0111,fails
+people,7,20,what act,-0.0419,-0.0172,fails
+people,7,21,what size,-0.0189,-0.0218,fails
+people,7,21,what whale classes,-0.0301,0.0081,fails
+people,7,21,what act,-0.0186,-0.0163,fails
+people,7,22,what size,-0.0619,-0.0270,fails
+people,7,22,what whale classes,-0.0616,-0.0274,fails
+people,7,22,what act,-0.0020,-0.0620,fails
+people,7,23,what size,-0.0319,0.0116,fails
+people,7,23,what whale classes,-0.0596,-0.0047,fails
+people,7,23,what act,0.0158,-0.0194,fails
+people,7,24,what size,-0.0656,-0.0122,fails
+people,7,24,what whale classes,-0.0620,-0.0410,fails
+people,7,24,what act,-0.0241,-0.0699,fails
+people,7,25,what size,-0.0345,0.0321,fails
+people,7,25,what whale classes,-0.0250,-0.0276,fails
+people,7,25,what act,-0.0287,-0.0105,fails
+people,7,26,what size,-0.0050,-0.0273,fails
+people,7,26,what whale classes,-0.0532,-0.0301,fails
+people,7,26,what act,-0.0102,-0.0073,fails
+people,7,27,what size,-0.0621,0.0103,fails
+people,7,27,what whale classes,-0.0553,-0.1097,fails
+people,7,27,what act,-0.0064,-0.0490,fails
+people,7,28,what size,-0.0382,-0.0134,fails
+people,7,28,what whale classes,-0.0511,-0.0394,fails
+people,7,28,what act,0.0062,-0.0415,fails
+people,7,29,what size,-0.0336,0.0602,fails
+people,7,29,what whale classes,-0.0382,0.0225,fails
+people,7,29,what act,-0.0321,0.0011,fails
+people,7,30,what size,-0.0343,0.0099,fails
+people,7,30,what whale classes,-0.0414,-0.0053,fails
+people,7,30,what act,-0.0504,-0.0219,fails
+people,7,31,what size,-0.0427,-0.0549,fails
+people,7,31,what whale classes,-0.0535,-0.0547,fails
+people,7,31,what act,0.0094,-0.0492,fails
+people,7,32,what size,-0.0178,-0.0052,fails
+people,7,32,what whale classes,-0.0625,-0.0223,fails
+people,7,32,what act,-0.0138,-0.0668,fails
+people,7,33,what size,-0.0420,0.0000,fails
+people,7,33,what whale classes,-0.0380,-0.0190,fails
+people,7,33,what act,-0.0481,-0.0381,fails
+people,7,34,what size,-0.0447,-0.0367,fails
+people,7,34,what whale classes,-0.0331,-0.0466,fails
+people,7,34,what act,-0.0489,-0.0071,fails
+people,7,35,what size,-0.0431,0.0287,fails
+people,7,35,what whale classes,-0.0537,-0.0240,fails
+people,7,35,what act,-0.0320,-0.0215,fails
+people,7,36,what size,-0.0389,0.0106,fails
+people,7,36,what whale classes,-0.0397,0.0576,fails
+people,7,36,what act,-0.0071,0.0189,fails
+people,7,37,what size,-0.0314,-0.0090,fails
+people,7,37,what whale classes,-0.0337,-0.0189,fails
+people,7,37,what act,-0.0260,-0.0379,fails
+people,7,38,what size,-0.0303,-0.0152,fails
+people,7,38,what whale classes,-0.0031,-0.0146,fails
+people,7,38,what act,-0.0124,-0.0241,fails
+people,7,39,what size,-0.0517,-0.0112,fails
+people,7,39,what whale classes,-0.0597,-0.0248,fails
+people,7,39,what act,-0.0536,-0.0311,fails
+people,7,40,what size,-0.0465,0.0261,fails
+people,7,40,what whale classes,-0.0643,-0.0167,fails
+people,7,40,what act,-0.0324,-0.0269,fails
+people,7,41,what size,-0.0537,0.0563,fails
+people,7,41,what whale classes,-0.0191,-0.0379,fails
+people,7,41,what act,-0.0129,-0.0387,fails
+people,7,42,what size,-0.0404,-0.0594,fails
+people,7,42,what whale classes,-0.0237,-0.0590,fails
+people,7,42,what act,-0.0328,-0.0773,fails
+people,7,43,what size,-0.0364,-0.0097,fails
+people,7,43,what whale classes,-0.0436,-0.0029,fails
+people,7,43,what act,-0.0389,-0.0301,fails
+people,7,44,what size,-0.0504,-0.0055,fails
+people,7,44,what whale classes,-0.0444,-0.0299,fails
+people,7,44,what act,-0.0775,-0.0628,fails
+people,7,45,what size,-0.0534,0.0009,fails
+people,7,45,what whale classes,-0.0704,-0.0457,fails
+people,7,45,what act,-0.0057,-0.0110,fails
+people,7,46,what size,-0.0375,-0.0119,fails
+people,7,46,what whale classes,-0.0263,-0.0297,fails
+people,7,46,what act,0.0041,-0.0135,fails
+people,7,47,what size,-0.0498,-0.0171,fails
+people,7,47,what whale classes,-0.0309,-0.0211,fails
+people,7,47,what act,-0.0498,-0.0222,fails
+people,7,48,what size,-0.0734,-0.0122,fails
+people,7,48,what whale classes,-0.0335,-0.0274,fails
+people,7,48,what act,0.0031,-0.0523,fails
+people,7,49,what size,-0.0568,-0.0078,fails
+people,7,49,what whale classes,-0.0574,-0.0127,fails
+people,7,49,what act,-0.0112,-0.0202,fails
+people,7,50,what size,0.0002,0.0285,fails
+people,7,50,what whale classes,-0.0892,0.0133,fails
+people,7,50,what act,-0.0255,-0.0020,fails
+people,7,51,what size,-0.0027,0.0098,fails
+people,7,51,what whale classes,-0.0681,-0.0481,fails
+people,7,51,what act,-0.0052,-0.0018,fails
+people,7,52,what size,-0.0439,-0.0024,fails
+people,7,52,what whale classes,-0.0577,-0.0236,fails
+people,7,52,what act,-0.0297,0.0113,fails
+people,7,53,what size,-0.0619,0.0282,fails
+people,7,53,what whale classes,-0.0360,-0.0077,fails
+people,7,53,what act,-0.0167,-0.0316,fails
+people,7,54,what size,-0.0715,-0.0076,fails
+people,7,54,what whale classes,-0.0537,0.0096,fails
+people,7,54,what act,-0.0030,-0.0179,fails
+people,7,55,what size,-0.0499,-0.0344,fails
+people,7,55,what whale classes,-0.0964,-0.0287,fails
+people,7,55,what act,-0.0306,-0.0326,fails
+people,7,56,what size,-0.0189,-0.0880,fails
+people,7,56,what whale classes,-0.0487,-0.0542,fails
+people,7,56,what act,-0.0082,-0.0264,fails
+people,7,57,what size,-0.0274,0.0082,fails
+people,7,57,what whale classes,-0.0317,-0.0333,fails
+people,7,57,what act,0.0184,-0.0254,fails
+people,7,58,what size,-0.0597,-0.0365,fails
+people,7,58,what whale classes,-0.0914,-0.0138,fails
+people,7,58,what act,-0.0264,-0.0467,fails
+people,7,59,what size,-0.0436,-0.0165,fails
+people,7,59,what whale classes,-0.0513,-0.0102,fails
+people,7,59,what act,-0.0081,-0.0237,fails
+people,7,60,what size,-0.0594,-0.0183,fails
+people,7,60,what whale classes,-0.0499,0.0023,fails
+people,7,60,what act,-0.0186,-0.0377,fails
+people,7,61,what size,-0.0391,0.0116,fails
+people,7,61,what whale classes,-0.0601,-0.0203,fails
+people,7,61,what act,0.0138,0.0145,fails
+people,7,62,what size,-0.0609,0.0309,fails
+people,7,62,what whale classes,-0.0599,-0.0092,fails
+people,7,62,what act,-0.0329,-0.0002,fails
+people,7,63,what size,-0.0566,-0.0245,fails
+people,7,63,what whale classes,-0.0462,-0.0313,fails
+people,7,63,what act,-0.0355,-0.0483,fails
+people,7,64,what size,-0.0301,0.0345,fails
+people,7,64,what whale classes,-0.0768,-0.0301,fails
+people,7,64,what act,0.0003,0.0053,fails
+people,7,65,what size,-0.0633,-0.0097,fails
+people,7,65,what whale classes,-0.0791,-0.0850,fails
+people,7,65,what act,0.0101,0.0103,fails
+people,7,66,what size,-0.0362,0.0176,fails
+people,7,66,what whale classes,-0.0477,-0.0258,fails
+people,7,66,what act,-0.0482,-0.0286,fails
+people,7,67,what size,-0.0798,0.0290,fails
+people,7,67,what whale classes,-0.0629,-0.0313,fails
+people,7,67,what act,-0.0234,-0.0077,fails
+people,7,68,what size,-0.0236,-0.0470,fails
+people,7,68,what whale classes,-0.0650,-0.0025,fails
+people,7,68,what act,-0.0412,-0.0202,fails
+people,7,69,what size,-0.0435,0.0083,fails
+people,7,69,what whale classes,-0.0443,-0.0196,fails
+people,7,69,what act,-0.0472,-0.0363,fails
+people,7,70,what size,-0.0367,0.0194,fails
+people,7,70,what whale classes,-0.0815,-0.0382,fails
+people,7,70,what act,-0.0261,-0.0371,fails
+people,7,71,what size,-0.0242,-0.0203,fails
+people,7,71,what whale classes,-0.0516,-0.0510,fails
+people,7,71,what act,-0.0537,-0.0557,fails
+people,7,72,what size,-0.0624,-0.0058,fails
+people,7,72,what whale classes,-0.0273,-0.0368,fails
+people,7,72,what act,-0.0208,-0.0092,fails
+people,7,73,what size,-0.0463,0.0514,fails
+people,7,73,what whale classes,-0.0492,-0.0235,fails
+people,7,73,what act,0.0050,-0.0435,fails
+people,7,74,what size,-0.0387,0.0441,fails
+people,7,74,what whale classes,-0.0497,-0.0402,fails
+people,7,74,what act,-0.0295,-0.0236,fails
+people,7,75,what size,-0.0643,0.0125,fails
+people,7,75,what whale classes,-0.0673,-0.0323,fails
+people,7,75,what act,0.0022,-0.0166,fails
+people,7,76,what size,-0.0491,0.0400,fails
+people,7,76,what whale classes,-0.0267,0.0252,fails
+people,7,76,what act,-0.0185,-0.0444,fails
+people,7,77,what size,-0.0414,-0.0318,fails
+people,7,77,what whale classes,-0.0205,-0.0451,fails
+people,7,77,what act,-0.0155,-0.0033,fails
+people,7,78,what size,-0.0317,0.0368,fails
+people,7,78,what whale classes,-0.0633,0.0047,fails
+people,7,78,what act,-0.0203,-0.0480,fails
+people,7,79,what size,-0.0597,-0.0197,fails
+people,7,79,what whale classes,-0.0290,-0.0418,fails
+people,7,79,what act,-0.0213,-0.0454,fails
+people,7,80,what size,-0.0486,0.0689,fails
+people,7,80,what whale classes,-0.0583,0.0122,fails
+people,7,80,what act,0.0149,-0.0348,fails
+people,7,81,what size,-0.0211,0.0188,fails
+people,7,81,what whale classes,-0.0287,-0.0255,fails
+people,7,81,what act,-0.0331,-0.0323,fails
+people,7,82,what size,-0.0344,-0.0468,fails
+people,7,82,what whale classes,-0.0484,-0.0413,fails
+people,7,82,what act,-0.0334,0.0121,fails
+people,7,83,what size,-0.0387,-0.0136,fails
+people,7,83,what whale classes,-0.0396,-0.0598,fails
+people,7,83,what act,-0.0351,-0.0222,fails
+people,7,84,what size,-0.0312,0.0009,fails
+people,7,84,what whale classes,-0.0584,0.0000,fails
+people,7,84,what act,-0.0176,-0.0744,fails
+people,7,85,what size,-0.0742,-0.0122,fails
+people,7,85,what whale classes,-0.0773,-0.0364,fails
+people,7,85,what act,-0.0332,-0.0216,fails
+people,7,86,what size,-0.0640,0.0459,fails
+people,7,86,what whale classes,-0.0355,-0.0321,fails
+people,7,86,what act,-0.0230,-0.0148,fails
+people,7,87,what size,-0.0236,-0.0101,fails
+people,7,87,what whale classes,-0.0520,-0.0579,fails
+people,7,87,what act,-0.0521,0.0041,fails
+people,7,88,what size,-0.0291,0.0307,fails
+people,7,88,what whale classes,-0.0218,0.0343,fails
+people,7,88,what act,0.0085,-0.0018,fails
+people,7,89,what size,-0.0216,-0.0118,fails
+people,7,89,what whale classes,-0.0512,-0.0479,fails
+people,7,89,what act,0.0089,-0.0137,fails
+people,7,90,what size,-0.0258,0.0496,fails
+people,7,90,what whale classes,-0.0721,-0.0158,fails
+people,7,90,what act,-0.0357,-0.0151,fails
+people,7,91,what size,-0.0129,0.0211,fails
+people,7,91,what whale classes,-0.0416,-0.0244,fails
+people,7,91,what act,-0.0207,-0.0017,fails
+people,7,92,what size,-0.0219,0.0100,fails
+people,7,92,what whale classes,-0.0705,-0.0064,fails
+people,7,92,what act,-0.0432,-0.0089,fails
+people,7,93,what size,-0.0454,-0.0262,fails
+people,7,93,what whale classes,-0.0712,-0.0678,fails
+people,7,93,what act,-0.0284,0.0058,fails
+people,7,94,what size,-0.0345,0.0146,fails
+people,7,94,what whale classes,-0.0874,-0.0019,fails
+people,7,94,what act,-0.0219,-0.0102,fails
+people,7,95,what size,-0.0551,-0.0123,fails
+people,7,95,what whale classes,0.0026,-0.0361,fails
+people,7,95,what act,-0.0384,-0.0255,fails
+people,7,96,what size,-0.0559,-0.0045,fails
+people,7,96,what whale classes,-0.0279,-0.0381,fails
+people,7,96,what act,-0.0312,-0.0250,fails
+people,7,97,what size,-0.0176,0.0351,fails
+people,7,97,what whale classes,-0.0330,-0.0161,fails
+people,7,97,what act,-0.0150,0.0347,fails
+people,7,98,what size,-0.0561,-0.0333,fails
+people,7,98,what whale classes,-0.0596,-0.0435,fails
+people,7,98,what act,-0.0216,-0.0284,fails
+people,7,99,what size,-0.0331,0.0115,fails
+people,7,99,what whale classes,-0.0477,-0.0358,fails
+people,7,99,what act,0.0039,-0.0177,fails
+strangers,7,0,when omnibus,-0.0032,,fails
+strangers,7,0,when timing,0.0018,,fails
+strangers,7,0,when form,-0.0045,,fails
+strangers,7,1,when omnibus,-0.0149,,fails
+strangers,7,1,when timing,-0.0067,,fails
+strangers,7,1,when form,-0.0034,,fails
+strangers,7,2,when omnibus,-0.0087,,fails
+strangers,7,2,when timing,-0.0037,,fails
+strangers,7,2,when form,-0.0018,,fails
+strangers,7,3,when omnibus,-0.0065,,fails
+strangers,7,3,when timing,-0.0063,,fails
+strangers,7,3,when form,0.0000,,fails
+strangers,7,4,when omnibus,-0.0215,,fails
+strangers,7,4,when timing,-0.0133,,fails
+strangers,7,4,when form,-0.0031,,fails
+strangers,7,5,when omnibus,-0.0010,,fails
+strangers,7,5,when timing,-0.0043,,fails
+strangers,7,5,when form,-0.0016,,fails
+strangers,7,6,when omnibus,-0.0097,,fails
+strangers,7,6,when timing,-0.0055,,fails
+strangers,7,6,when form,-0.0004,,fails
+strangers,7,7,when omnibus,-0.0215,,fails
+strangers,7,7,when timing,-0.0046,,fails
+strangers,7,7,when form,-0.0065,,fails
+strangers,7,8,when omnibus,-0.0181,,fails
+strangers,7,8,when timing,-0.0053,,fails
+strangers,7,8,when form,-0.0053,,fails
+strangers,7,9,when omnibus,-0.0062,,fails
+strangers,7,9,when timing,-0.0007,,fails
+strangers,7,9,when form,-0.0043,,fails
+strangers,7,10,when omnibus,-0.0072,,fails
+strangers,7,10,when timing,-0.0098,,fails
+strangers,7,10,when form,0.0040,,fails
+strangers,7,11,when omnibus,-0.0103,,fails
+strangers,7,11,when timing,-0.0028,,fails
+strangers,7,11,when form,0.0001,,fails
+strangers,7,12,when omnibus,-0.0043,,fails
+strangers,7,12,when timing,-0.0075,,fails
+strangers,7,12,when form,-0.0038,,fails
+strangers,7,13,when omnibus,-0.0118,,fails
+strangers,7,13,when timing,-0.0031,,fails
+strangers,7,13,when form,-0.0027,,fails
+strangers,7,14,when omnibus,-0.0087,,fails
+strangers,7,14,when timing,-0.0046,,fails
+strangers,7,14,when form,0.0024,,fails
+strangers,7,15,when omnibus,-0.0134,,fails
+strangers,7,15,when timing,-0.0058,,fails
+strangers,7,15,when form,-0.0045,,fails
+strangers,7,16,when omnibus,0.0205,,inconclusive
+strangers,7,16,when timing,0.0070,,fails
+strangers,7,16,when form,0.0004,,fails
+strangers,7,17,when omnibus,-0.0264,,fails
+strangers,7,17,when timing,-0.0104,,fails
+strangers,7,17,when form,0.0002,,fails
+strangers,7,18,when omnibus,-0.0072,,fails
+strangers,7,18,when timing,-0.0025,,fails
+strangers,7,18,when form,-0.0040,,fails
+strangers,7,19,when omnibus,-0.0188,,fails
+strangers,7,19,when timing,-0.0098,,fails
+strangers,7,19,when form,-0.0064,,fails
+strangers,7,20,when omnibus,-0.0030,,fails
+strangers,7,20,when timing,0.0060,,fails
+strangers,7,20,when form,-0.0004,,fails
+strangers,7,21,when omnibus,-0.0206,,fails
+strangers,7,21,when timing,-0.0094,,fails
+strangers,7,21,when form,-0.0026,,fails
+strangers,7,22,when omnibus,-0.0062,,fails
+strangers,7,22,when timing,-0.0037,,fails
+strangers,7,22,when form,-0.0022,,fails
+strangers,7,23,when omnibus,-0.0143,,fails
+strangers,7,23,when timing,-0.0094,,fails
+strangers,7,23,when form,-0.0019,,fails
+strangers,7,24,when omnibus,-0.0109,,fails
+strangers,7,24,when timing,-0.0055,,fails
+strangers,7,24,when form,-0.0032,,fails
+strangers,7,25,when omnibus,-0.0194,,fails
+strangers,7,25,when timing,-0.0078,,fails
+strangers,7,25,when form,-0.0024,,fails
+strangers,7,26,when omnibus,-0.0183,,fails
+strangers,7,26,when timing,-0.0080,,fails
+strangers,7,26,when form,-0.0030,,fails
+strangers,7,27,when omnibus,0.0101,,fails
+strangers,7,27,when timing,-0.0019,,fails
+strangers,7,27,when form,-0.0028,,fails
+strangers,7,28,when omnibus,-0.0127,,fails
+strangers,7,28,when timing,-0.0118,,fails
+strangers,7,28,when form,-0.0002,,fails
+strangers,7,29,when omnibus,-0.0104,,fails
+strangers,7,29,when timing,-0.0071,,fails
+strangers,7,29,when form,-0.0048,,fails
+strangers,7,30,when omnibus,-0.0107,,fails
+strangers,7,30,when timing,-0.0029,,fails
+strangers,7,30,when form,-0.0025,,fails
+strangers,7,31,when omnibus,-0.0150,,fails
+strangers,7,31,when timing,-0.0075,,fails
+strangers,7,31,when form,-0.0045,,fails
+strangers,7,32,when omnibus,-0.0182,,fails
+strangers,7,32,when timing,-0.0085,,fails
+strangers,7,32,when form,-0.0024,,fails
+strangers,7,33,when omnibus,-0.0106,,fails
+strangers,7,33,when timing,-0.0035,,fails
+strangers,7,33,when form,0.0004,,fails
+strangers,7,34,when omnibus,-0.0022,,fails
+strangers,7,34,when timing,-0.0014,,fails
+strangers,7,34,when form,-0.0026,,fails
+strangers,7,35,when omnibus,-0.0226,,fails
+strangers,7,35,when timing,-0.0088,,fails
+strangers,7,35,when form,-0.0068,,fails
+strangers,7,36,when omnibus,-0.0137,,fails
+strangers,7,36,when timing,-0.0016,,fails
+strangers,7,36,when form,-0.0037,,fails
+strangers,7,37,when omnibus,-0.0174,,fails
+strangers,7,37,when timing,-0.0092,,fails
+strangers,7,37,when form,-0.0044,,fails
+strangers,7,38,when omnibus,-0.0081,,fails
+strangers,7,38,when timing,0.0030,,fails
+strangers,7,38,when form,-0.0024,,fails
+strangers,7,39,when omnibus,-0.0139,,fails
+strangers,7,39,when timing,-0.0003,,fails
+strangers,7,39,when form,-0.0080,,fails
+strangers,7,40,when omnibus,0.0115,,fails
+strangers,7,40,when timing,0.0035,,fails
+strangers,7,40,when form,-0.0008,,fails
+strangers,7,41,when omnibus,-0.0327,,fails
+strangers,7,41,when timing,-0.0106,,fails
+strangers,7,41,when form,-0.0126,,fails
+strangers,7,42,when omnibus,-0.0059,,fails
+strangers,7,42,when timing,-0.0024,,fails
+strangers,7,42,when form,-0.0017,,fails
+strangers,7,43,when omnibus,-0.0014,,fails
+strangers,7,43,when timing,-0.0034,,fails
+strangers,7,43,when form,-0.0024,,fails
+strangers,7,44,when omnibus,-0.0193,,fails
+strangers,7,44,when timing,-0.0018,,fails
+strangers,7,44,when form,-0.0058,,fails
+strangers,7,45,when omnibus,0.0007,,fails
+strangers,7,45,when timing,0.0068,,fails
+strangers,7,45,when form,-0.0062,,fails
+strangers,7,46,when omnibus,-0.0085,,fails
+strangers,7,46,when timing,-0.0067,,fails
+strangers,7,46,when form,-0.0039,,fails
+strangers,7,47,when omnibus,-0.0043,,fails
+strangers,7,47,when timing,-0.0009,,fails
+strangers,7,47,when form,0.0005,,fails
+strangers,7,48,when omnibus,-0.0108,,fails
+strangers,7,48,when timing,-0.0033,,fails
+strangers,7,48,when form,-0.0062,,fails
+strangers,7,49,when omnibus,-0.0159,,fails
+strangers,7,49,when timing,-0.0087,,fails
+strangers,7,49,when form,-0.0023,,fails
+strangers,7,50,when omnibus,-0.0199,,fails
+strangers,7,50,when timing,-0.0093,,fails
+strangers,7,50,when form,-0.0027,,fails
+strangers,7,51,when omnibus,-0.0130,,fails
+strangers,7,51,when timing,-0.0064,,fails
+strangers,7,51,when form,-0.0013,,fails
+strangers,7,52,when omnibus,-0.0039,,fails
+strangers,7,52,when timing,-0.0039,,fails
+strangers,7,52,when form,-0.0047,,fails
+strangers,7,53,when omnibus,-0.0102,,fails
+strangers,7,53,when timing,-0.0086,,fails
+strangers,7,53,when form,-0.0019,,fails
+strangers,7,54,when omnibus,-0.0078,,fails
+strangers,7,54,when timing,-0.0025,,fails
+strangers,7,54,when form,-0.0053,,fails
+strangers,7,55,when omnibus,-0.0229,,fails
+strangers,7,55,when timing,-0.0087,,fails
+strangers,7,55,when form,-0.0038,,fails
+strangers,7,56,when omnibus,-0.0119,,fails
+strangers,7,56,when timing,-0.0023,,fails
+strangers,7,56,when form,-0.0041,,fails
+strangers,7,57,when omnibus,-0.0216,,fails
+strangers,7,57,when timing,-0.0059,,fails
+strangers,7,57,when form,-0.0034,,fails
+strangers,7,58,when omnibus,-0.0046,,fails
+strangers,7,58,when timing,0.0013,,fails
+strangers,7,58,when form,0.0007,,fails
+strangers,7,59,when omnibus,-0.0114,,fails
+strangers,7,59,when timing,-0.0041,,fails
+strangers,7,59,when form,-0.0014,,fails
+strangers,7,60,when omnibus,-0.0118,,fails
+strangers,7,60,when timing,-0.0041,,fails
+strangers,7,60,when form,-0.0039,,fails
+strangers,7,61,when omnibus,-0.0140,,fails
+strangers,7,61,when timing,-0.0119,,fails
+strangers,7,61,when form,0.0023,,fails
+strangers,7,62,when omnibus,-0.0191,,fails
+strangers,7,62,when timing,-0.0108,,fails
+strangers,7,62,when form,-0.0023,,fails
+strangers,7,63,when omnibus,-0.0071,,fails
+strangers,7,63,when timing,-0.0061,,fails
+strangers,7,63,when form,0.0033,,fails
+strangers,7,64,when omnibus,-0.0149,,fails
+strangers,7,64,when timing,-0.0122,,fails
+strangers,7,64,when form,-0.0040,,fails
+strangers,7,65,when omnibus,-0.0093,,fails
+strangers,7,65,when timing,-0.0035,,fails
+strangers,7,65,when form,-0.0008,,fails
+strangers,7,66,when omnibus,-0.0124,,fails
+strangers,7,66,when timing,-0.0105,,fails
+strangers,7,66,when form,0.0019,,fails
+strangers,7,67,when omnibus,-0.0045,,fails
+strangers,7,67,when timing,-0.0003,,fails
+strangers,7,67,when form,-0.0012,,fails
+strangers,7,68,when omnibus,-0.0118,,fails
+strangers,7,68,when timing,-0.0050,,fails
+strangers,7,68,when form,-0.0051,,fails
+strangers,7,69,when omnibus,-0.0048,,fails
+strangers,7,69,when timing,-0.0034,,fails
+strangers,7,69,when form,-0.0024,,fails
+strangers,7,70,when omnibus,-0.0015,,fails
+strangers,7,70,when timing,0.0079,,fails
+strangers,7,70,when form,-0.0016,,fails
+strangers,7,71,when omnibus,-0.0116,,fails
+strangers,7,71,when timing,0.0002,,fails
+strangers,7,71,when form,-0.0081,,fails
+strangers,7,72,when omnibus,-0.0171,,fails
+strangers,7,72,when timing,-0.0054,,fails
+strangers,7,72,when form,-0.0064,,fails
+strangers,7,73,when omnibus,-0.0166,,fails
+strangers,7,73,when timing,-0.0084,,fails
+strangers,7,73,when form,-0.0059,,fails
+strangers,7,74,when omnibus,-0.0089,,fails
+strangers,7,74,when timing,-0.0050,,fails
+strangers,7,74,when form,-0.0017,,fails
+strangers,7,75,when omnibus,-0.0095,,fails
+strangers,7,75,when timing,-0.0083,,fails
+strangers,7,75,when form,-0.0024,,fails
+strangers,7,76,when omnibus,0.0070,,fails
+strangers,7,76,when timing,-0.0036,,fails
+strangers,7,76,when form,-0.0037,,fails
+strangers,7,77,when omnibus,-0.0117,,fails
+strangers,7,77,when timing,-0.0060,,fails
+strangers,7,77,when form,-0.0017,,fails
+strangers,7,78,when omnibus,-0.0007,,fails
+strangers,7,78,when timing,-0.0015,,fails
+strangers,7,78,when form,-0.0033,,fails
+strangers,7,79,when omnibus,-0.0184,,fails
+strangers,7,79,when timing,-0.0081,,fails
+strangers,7,79,when form,-0.0024,,fails
+strangers,7,80,when omnibus,-0.0077,,fails
+strangers,7,80,when timing,-0.0032,,fails
+strangers,7,80,when form,-0.0044,,fails
+strangers,7,81,when omnibus,-0.0174,,fails
+strangers,7,81,when timing,-0.0104,,fails
+strangers,7,81,when form,-0.0035,,fails
+strangers,7,82,when omnibus,-0.0178,,fails
+strangers,7,82,when timing,-0.0063,,fails
+strangers,7,82,when form,-0.0065,,fails
+strangers,7,83,when omnibus,0.0023,,fails
+strangers,7,83,when timing,0.0069,,fails
+strangers,7,83,when form,-0.0018,,fails
+strangers,7,84,when omnibus,0.0002,,fails
+strangers,7,84,when timing,-0.0013,,fails
+strangers,7,84,when form,0.0001,,fails
+strangers,7,85,when omnibus,0.0018,,fails
+strangers,7,85,when timing,-0.0027,,fails
+strangers,7,85,when form,-0.0044,,fails
+strangers,7,86,when omnibus,-0.0149,,fails
+strangers,7,86,when timing,-0.0044,,fails
+strangers,7,86,when form,-0.0049,,fails
+strangers,7,87,when omnibus,-0.0122,,fails
+strangers,7,87,when timing,-0.0081,,fails
+strangers,7,87,when form,-0.0023,,fails
+strangers,7,88,when omnibus,-0.0173,,fails
+strangers,7,88,when timing,-0.0065,,fails
+strangers,7,88,when form,-0.0055,,fails
+strangers,7,89,when omnibus,-0.0076,,fails
+strangers,7,89,when timing,0.0019,,fails
+strangers,7,89,when form,-0.0025,,fails
+strangers,7,90,when omnibus,-0.0105,,fails
+strangers,7,90,when timing,-0.0035,,fails
+strangers,7,90,when form,-0.0039,,fails
+strangers,7,91,when omnibus,-0.0128,,fails
+strangers,7,91,when timing,-0.0035,,fails
+strangers,7,91,when form,-0.0021,,fails
+strangers,7,92,when omnibus,-0.0118,,fails
+strangers,7,92,when timing,-0.0045,,fails
+strangers,7,92,when form,-0.0044,,fails
+strangers,7,93,when omnibus,-0.0124,,fails
+strangers,7,93,when timing,-0.0010,,fails
+strangers,7,93,when form,-0.0068,,fails
+strangers,7,94,when omnibus,0.0110,,fails
+strangers,7,94,when timing,-0.0041,,fails
+strangers,7,94,when form,-0.0047,,fails
+strangers,7,95,when omnibus,0.0054,,fails
+strangers,7,95,when timing,0.0018,,fails
+strangers,7,95,when form,0.0049,,fails
+strangers,7,96,when omnibus,-0.0068,,fails
+strangers,7,96,when timing,-0.0053,,fails
+strangers,7,96,when form,-0.0004,,fails
+strangers,7,97,when omnibus,-0.0135,,fails
+strangers,7,97,when timing,-0.0032,,fails
+strangers,7,97,when form,-0.0037,,fails
+strangers,7,98,when omnibus,-0.0117,,fails
+strangers,7,98,when timing,-0.0113,,fails
+strangers,7,98,when form,-0.0011,,fails
+strangers,7,99,when omnibus,-0.0112,,fails
+strangers,7,99,when timing,-0.0104,,fails
+strangers,7,99,when form,-0.0052,,fails
+strangers,7,0,what size,-0.0768,-0.0644,fails
+strangers,7,0,what whale classes,-0.0669,-0.0750,fails
+strangers,7,0,what act,-0.0563,-0.0113,fails
+strangers,7,1,what size,-0.0861,-0.0567,fails
+strangers,7,1,what whale classes,-0.0842,-0.0589,fails
+strangers,7,1,what act,-0.0606,-0.0653,fails
+strangers,7,2,what size,-0.0450,-0.0472,fails
+strangers,7,2,what whale classes,-0.0486,-0.0351,fails
+strangers,7,2,what act,-0.0316,-0.0810,fails
+strangers,7,3,what size,-0.0331,-0.0429,fails
+strangers,7,3,what whale classes,-0.0507,-0.0341,fails
+strangers,7,3,what act,-0.0474,-0.0315,fails
+strangers,7,4,what size,-0.0799,-0.0416,fails
+strangers,7,4,what whale classes,-0.0475,-0.0258,fails
+strangers,7,4,what act,-0.0807,-0.0818,fails
+strangers,7,5,what size,-0.0236,-0.0533,fails
+strangers,7,5,what whale classes,-0.0338,-0.0616,fails
+strangers,7,5,what act,-0.0672,-0.0481,fails
+strangers,7,6,what size,-0.0242,-0.0734,fails
+strangers,7,6,what whale classes,-0.0454,-0.0554,fails
+strangers,7,6,what act,-0.0551,-0.0379,fails
+strangers,7,7,what size,-0.0372,-0.0446,fails
+strangers,7,7,what whale classes,-0.0318,-0.0429,fails
+strangers,7,7,what act,-0.0540,-0.0708,fails
+strangers,7,8,what size,-0.0714,-0.0455,fails
+strangers,7,8,what whale classes,-0.0383,-0.0303,fails
+strangers,7,8,what act,-0.0660,-0.0676,fails
+strangers,7,9,what size,-0.0429,-0.0398,fails
+strangers,7,9,what whale classes,-0.0535,-0.0248,fails
+strangers,7,9,what act,-0.0753,-0.0182,fails
+strangers,7,10,what size,-0.0300,-0.0572,fails
+strangers,7,10,what whale classes,-0.0438,-0.0584,fails
+strangers,7,10,what act,-0.0506,-0.0457,fails
+strangers,7,11,what size,-0.0548,-0.0465,fails
+strangers,7,11,what whale classes,-0.0619,-0.0461,fails
+strangers,7,11,what act,-0.0459,-0.0565,fails
+strangers,7,12,what size,-0.0491,-0.0450,fails
+strangers,7,12,what whale classes,-0.0529,-0.0336,fails
+strangers,7,12,what act,-0.0527,-0.0572,fails
+strangers,7,13,what size,-0.0274,-0.0196,fails
+strangers,7,13,what whale classes,-0.0488,-0.0374,fails
+strangers,7,13,what act,-0.0513,-0.0618,fails
+strangers,7,14,what size,-0.0747,-0.0464,fails
+strangers,7,14,what whale classes,-0.0567,-0.0436,fails
+strangers,7,14,what act,-0.0264,-0.0793,fails
+strangers,7,15,what size,-0.0551,-0.0627,fails
+strangers,7,15,what whale classes,-0.0446,-0.0497,fails
+strangers,7,15,what act,-0.0643,-0.0592,fails
+strangers,7,16,what size,-0.0213,-0.0697,fails
+strangers,7,16,what whale classes,-0.0784,-0.0529,fails
+strangers,7,16,what act,-0.0432,-0.0369,fails
+strangers,7,17,what size,-0.0866,-0.0404,fails
+strangers,7,17,what whale classes,-0.0242,-0.0547,fails
+strangers,7,17,what act,-0.0522,-0.0830,fails
+strangers,7,18,what size,-0.0328,-0.0355,fails
+strangers,7,18,what whale classes,-0.0520,-0.0524,fails
+strangers,7,18,what act,-0.0571,-0.0195,fails
+strangers,7,19,what size,-0.0476,-0.0493,fails
+strangers,7,19,what whale classes,-0.0663,-0.0839,fails
+strangers,7,19,what act,-0.0754,-0.0486,fails
+strangers,7,20,what size,-0.0382,-0.0528,fails
+strangers,7,20,what whale classes,-0.0478,-0.0485,fails
+strangers,7,20,what act,-0.0324,-0.0377,fails
+strangers,7,21,what size,-0.0354,-0.0476,fails
+strangers,7,21,what whale classes,-0.0318,-0.0754,fails
+strangers,7,21,what act,-0.0501,-0.0505,fails
+strangers,7,22,what size,-0.0320,-0.0460,fails
+strangers,7,22,what whale classes,-0.0470,-0.0430,fails
+strangers,7,22,what act,-0.1083,-0.0851,fails
+strangers,7,23,what size,-0.0517,-0.1134,fails
+strangers,7,23,what whale classes,-0.0507,-0.0998,fails
+strangers,7,23,what act,-0.0571,-0.0516,fails
+strangers,7,24,what size,-0.0649,-0.0602,fails
+strangers,7,24,what whale classes,-0.0866,-0.0240,fails
+strangers,7,24,what act,-0.0389,-0.0563,fails
+strangers,7,25,what size,-0.0451,-0.0612,fails
+strangers,7,25,what whale classes,-0.0361,-0.0338,fails
+strangers,7,25,what act,-0.0475,-0.0441,fails
+strangers,7,26,what size,-0.0755,-0.0542,fails
+strangers,7,26,what whale classes,-0.0479,-0.0366,fails
+strangers,7,26,what act,-0.0282,-0.0827,fails
+strangers,7,27,what size,-0.0467,-0.0274,fails
+strangers,7,27,what whale classes,-0.0522,-0.0353,fails
+strangers,7,27,what act,-0.1124,-0.0581,fails
+strangers,7,28,what size,-0.0885,-0.0707,fails
+strangers,7,28,what whale classes,-0.0758,-0.0692,fails
+strangers,7,28,what act,-0.0657,-0.0200,fails
+strangers,7,29,what size,-0.0470,-0.0570,fails
+strangers,7,29,what whale classes,-0.0467,-0.0689,fails
+strangers,7,29,what act,-0.0546,-0.0428,fails
+strangers,7,30,what size,-0.0337,-0.0549,fails
+strangers,7,30,what whale classes,-0.0246,-0.0371,fails
+strangers,7,30,what act,-0.0562,-0.0354,fails
+strangers,7,31,what size,-0.0820,-0.0339,fails
+strangers,7,31,what whale classes,-0.0591,-0.0977,fails
+strangers,7,31,what act,-0.0658,-0.0454,fails
+strangers,7,32,what size,-0.1024,-0.0563,fails
+strangers,7,32,what whale classes,-0.0241,-0.0806,fails
+strangers,7,32,what act,-0.0926,-0.0425,fails
+strangers,7,33,what size,-0.0257,-0.0667,fails
+strangers,7,33,what whale classes,-0.0526,-0.0355,fails
+strangers,7,33,what act,-0.0656,-0.0411,fails
+strangers,7,34,what size,-0.0790,-0.0843,fails
+strangers,7,34,what whale classes,-0.0573,-0.0593,fails
+strangers,7,34,what act,-0.0550,-0.0633,fails
+strangers,7,35,what size,-0.0350,-0.0555,fails
+strangers,7,35,what whale classes,-0.0271,-0.0587,fails
+strangers,7,35,what act,-0.0776,-0.0515,fails
+strangers,7,36,what size,-0.0396,-0.0398,fails
+strangers,7,36,what whale classes,-0.0477,-0.0384,fails
+strangers,7,36,what act,-0.0383,-0.0377,fails
+strangers,7,37,what size,-0.0561,-0.0646,fails
+strangers,7,37,what whale classes,-0.0825,-0.0451,fails
+strangers,7,37,what act,-0.0544,-0.0650,fails
+strangers,7,38,what size,-0.0702,-0.0460,fails
+strangers,7,38,what whale classes,-0.0707,-0.0869,fails
+strangers,7,38,what act,-0.0408,-0.0269,fails
+strangers,7,39,what size,-0.0666,-0.0670,fails
+strangers,7,39,what whale classes,-0.1135,-0.0646,fails
+strangers,7,39,what act,-0.0390,-0.0799,fails
+strangers,7,40,what size,-0.0572,-0.0082,fails
+strangers,7,40,what whale classes,-0.0490,-0.0433,fails
+strangers,7,40,what act,-0.0696,-0.0865,fails
+strangers,7,41,what size,-0.0385,-0.0110,fails
+strangers,7,41,what whale classes,-0.0537,-0.0633,fails
+strangers,7,41,what act,-0.0136,-0.0644,fails
+strangers,7,42,what size,-0.0437,-0.0395,fails
+strangers,7,42,what whale classes,-0.0369,-0.0362,fails
+strangers,7,42,what act,-0.0282,-0.0416,fails
+strangers,7,43,what size,-0.0778,-0.0510,fails
+strangers,7,43,what whale classes,-0.0339,-0.0471,fails
+strangers,7,43,what act,-0.0581,-0.0638,fails
+strangers,7,44,what size,-0.0441,-0.0658,fails
+strangers,7,44,what whale classes,-0.0647,-0.0889,fails
+strangers,7,44,what act,-0.0787,-0.0400,fails
+strangers,7,45,what size,0.0096,-0.0324,fails
+strangers,7,45,what whale classes,-0.0498,-0.0692,fails
+strangers,7,45,what act,-0.0501,-0.0507,fails
+strangers,7,46,what size,-0.0368,-0.0466,fails
+strangers,7,46,what whale classes,-0.0545,-0.0044,fails
+strangers,7,46,what act,-0.0776,-0.0230,fails
+strangers,7,47,what size,-0.0394,-0.0470,fails
+strangers,7,47,what whale classes,-0.0473,-0.0348,fails
+strangers,7,47,what act,-0.0503,-0.0483,fails
+strangers,7,48,what size,-0.0575,-0.0684,fails
+strangers,7,48,what whale classes,-0.0776,-0.0506,fails
+strangers,7,48,what act,-0.0770,-0.0482,fails
+strangers,7,49,what size,-0.0408,-0.0364,fails
+strangers,7,49,what whale classes,-0.0483,-0.0492,fails
+strangers,7,49,what act,-0.0388,-0.0470,fails
+strangers,7,50,what size,-0.0594,-0.0424,fails
+strangers,7,50,what whale classes,-0.1067,-0.0469,fails
+strangers,7,50,what act,-0.0700,-0.0478,fails
+strangers,7,51,what size,-0.0631,-0.0404,fails
+strangers,7,51,what whale classes,-0.0239,-0.0774,fails
+strangers,7,51,what act,-0.0806,-0.0498,fails
+strangers,7,52,what size,-0.0450,-0.0621,fails
+strangers,7,52,what whale classes,-0.0013,-0.0318,fails
+strangers,7,52,what act,-0.0601,-0.0405,fails
+strangers,7,53,what size,-0.0310,-0.0541,fails
+strangers,7,53,what whale classes,-0.0634,-0.0863,fails
+strangers,7,53,what act,-0.0677,-0.0523,fails
+strangers,7,54,what size,-0.0451,-0.0584,fails
+strangers,7,54,what whale classes,-0.0395,-0.0979,fails
+strangers,7,54,what act,-0.0454,-0.0553,fails
+strangers,7,55,what size,-0.0285,-0.0106,fails
+strangers,7,55,what whale classes,-0.0292,-0.0276,fails
+strangers,7,55,what act,-0.0371,-0.0611,fails
+strangers,7,56,what size,-0.0506,-0.0475,fails
+strangers,7,56,what whale classes,-0.0334,-0.0448,fails
+strangers,7,56,what act,-0.0444,-0.0634,fails
+strangers,7,57,what size,-0.0259,-0.0453,fails
+strangers,7,57,what whale classes,-0.0294,-0.0496,fails
+strangers,7,57,what act,-0.0257,-0.0603,fails
+strangers,7,58,what size,-0.0518,-0.0425,fails
+strangers,7,58,what whale classes,-0.0455,-0.0285,fails
+strangers,7,58,what act,-0.0480,-0.0690,fails
+strangers,7,59,what size,-0.0347,-0.0669,fails
+strangers,7,59,what whale classes,-0.0570,-0.0817,fails
+strangers,7,59,what act,-0.0473,-0.0468,fails
+strangers,7,60,what size,-0.0456,-0.0693,fails
+strangers,7,60,what whale classes,-0.0629,-0.0672,fails
+strangers,7,60,what act,-0.0287,-0.0710,fails
+strangers,7,61,what size,-0.0683,-0.0558,fails
+strangers,7,61,what whale classes,-0.0785,-0.0846,fails
+strangers,7,61,what act,-0.0578,-0.0555,fails
+strangers,7,62,what size,-0.0218,-0.0560,fails
+strangers,7,62,what whale classes,-0.0333,-0.0698,fails
+strangers,7,62,what act,-0.0230,-0.1089,fails
+strangers,7,63,what size,-0.0664,-0.0577,fails
+strangers,7,63,what whale classes,-0.0664,-0.0800,fails
+strangers,7,63,what act,-0.0595,-0.0551,fails
+strangers,7,64,what size,-0.0183,-0.0611,fails
+strangers,7,64,what whale classes,-0.0708,-0.0974,fails
+strangers,7,64,what act,-0.0354,-0.0742,fails
+strangers,7,65,what size,-0.0773,-0.0344,fails
+strangers,7,65,what whale classes,-0.0675,-0.0602,fails
+strangers,7,65,what act,-0.0399,-0.0731,fails
+strangers,7,66,what size,-0.0433,-0.0482,fails
+strangers,7,66,what whale classes,-0.0482,-0.0773,fails
+strangers,7,66,what act,-0.0566,-0.0548,fails
+strangers,7,67,what size,-0.0505,-0.0529,fails
+strangers,7,67,what whale classes,-0.0427,-0.0493,fails
+strangers,7,67,what act,-0.0342,-0.0807,fails
+strangers,7,68,what size,-0.0619,-0.0587,fails
+strangers,7,68,what whale classes,-0.0352,-0.0698,fails
+strangers,7,68,what act,-0.0722,-0.0726,fails
+strangers,7,69,what size,-0.0430,-0.0590,fails
+strangers,7,69,what whale classes,-0.0795,-0.0563,fails
+strangers,7,69,what act,-0.0397,-0.0766,fails
+strangers,7,70,what size,-0.0410,-0.0220,fails
+strangers,7,70,what whale classes,-0.0258,-0.0044,fails
+strangers,7,70,what act,-0.0553,-0.0603,fails
+strangers,7,71,what size,-0.0343,-0.0525,fails
+strangers,7,71,what whale classes,-0.0464,-0.0550,fails
+strangers,7,71,what act,-0.0496,-0.0559,fails
+strangers,7,72,what size,-0.0411,-0.0423,fails
+strangers,7,72,what whale classes,-0.0717,-0.0874,fails
+strangers,7,72,what act,-0.0718,-0.0599,fails
+strangers,7,73,what size,-0.0381,-0.0192,fails
+strangers,7,73,what whale classes,-0.0637,-0.0388,fails
+strangers,7,73,what act,-0.0606,-0.0202,fails
+strangers,7,74,what size,-0.0453,-0.0457,fails
+strangers,7,74,what whale classes,-0.0408,-0.0473,fails
+strangers,7,74,what act,-0.0491,-0.0412,fails
+strangers,7,75,what size,-0.0446,-0.0528,fails
+strangers,7,75,what whale classes,-0.0364,-0.0450,fails
+strangers,7,75,what act,-0.0265,-0.0680,fails
+strangers,7,76,what size,-0.0065,-0.0374,fails
+strangers,7,76,what whale classes,-0.0870,-0.0389,fails
+strangers,7,76,what act,-0.0519,-0.0350,fails
+strangers,7,77,what size,-0.0526,-0.0089,fails
+strangers,7,77,what whale classes,-0.0562,-0.0441,fails
+strangers,7,77,what act,-0.0525,-0.0340,fails
+strangers,7,78,what size,-0.0628,-0.0565,fails
+strangers,7,78,what whale classes,-0.0342,-0.0427,fails
+strangers,7,78,what act,-0.0618,-0.0706,fails
+strangers,7,79,what size,-0.0248,-0.0360,fails
+strangers,7,79,what whale classes,-0.0996,-0.0883,fails
+strangers,7,79,what act,-0.0315,-0.0824,fails
+strangers,7,80,what size,-0.0512,-0.0503,fails
+strangers,7,80,what whale classes,-0.0682,-0.0496,fails
+strangers,7,80,what act,-0.0592,-0.0460,fails
+strangers,7,81,what size,-0.0140,-0.0272,fails
+strangers,7,81,what whale classes,-0.0231,-0.0452,fails
+strangers,7,81,what act,-0.0572,-0.0615,fails
+strangers,7,82,what size,-0.0428,-0.0626,fails
+strangers,7,82,what whale classes,-0.0435,-0.0602,fails
+strangers,7,82,what act,-0.0545,-0.0916,fails
+strangers,7,83,what size,-0.0519,-0.0290,fails
+strangers,7,83,what whale classes,-0.0488,-0.0307,fails
+strangers,7,83,what act,-0.0490,-0.0896,fails
+strangers,7,84,what size,-0.0384,-0.0452,fails
+strangers,7,84,what whale classes,-0.0531,-0.0682,fails
+strangers,7,84,what act,-0.0828,-0.0577,fails
+strangers,7,85,what size,-0.0497,-0.0482,fails
+strangers,7,85,what whale classes,-0.0535,-0.0312,fails
+strangers,7,85,what act,-0.0499,-0.0222,fails
+strangers,7,86,what size,-0.0543,-0.0550,fails
+strangers,7,86,what whale classes,-0.0770,-0.0345,fails
+strangers,7,86,what act,-0.0307,-0.0504,fails
+strangers,7,87,what size,-0.0604,-0.0394,fails
+strangers,7,87,what whale classes,-0.0321,-0.0624,fails
+strangers,7,87,what act,-0.0852,-0.0625,fails
+strangers,7,88,what size,-0.0617,-0.0422,fails
+strangers,7,88,what whale classes,-0.0497,-0.0492,fails
+strangers,7,88,what act,-0.0524,-0.0391,fails
+strangers,7,89,what size,-0.0363,-0.0582,fails
+strangers,7,89,what whale classes,-0.0586,-0.0681,fails
+strangers,7,89,what act,-0.0361,-0.0572,fails
+strangers,7,90,what size,-0.0789,-0.0648,fails
+strangers,7,90,what whale classes,-0.0588,-0.1293,fails
+strangers,7,90,what act,-0.0664,-0.0474,fails
+strangers,7,91,what size,-0.0461,-0.0537,fails
+strangers,7,91,what whale classes,-0.0894,-0.0461,fails
+strangers,7,91,what act,-0.0409,-0.0793,fails
+strangers,7,92,what size,-0.0318,-0.0271,fails
+strangers,7,92,what whale classes,-0.0142,-0.0776,fails
+strangers,7,92,what act,-0.0569,-0.0335,fails
+strangers,7,93,what size,-0.0546,-0.0262,fails
+strangers,7,93,what whale classes,-0.0478,-0.0169,fails
+strangers,7,93,what act,-0.0385,-0.0416,fails
+strangers,7,94,what size,-0.0836,-0.0514,fails
+strangers,7,94,what whale classes,-0.0736,-0.0448,fails
+strangers,7,94,what act,-0.0348,-0.0575,fails
+strangers,7,95,what size,-0.0772,-0.0351,fails
+strangers,7,95,what whale classes,-0.0675,-0.0243,fails
+strangers,7,95,what act,-0.0536,-0.0606,fails
+strangers,7,96,what size,-0.0346,-0.0660,fails
+strangers,7,96,what whale classes,-0.0859,-0.0662,fails
+strangers,7,96,what act,-0.0459,-0.0409,fails
+strangers,7,97,what size,-0.0277,-0.0377,fails
+strangers,7,97,what whale classes,-0.0356,-0.0674,fails
+strangers,7,97,what act,-0.0788,-0.0341,fails
+strangers,7,98,what size,-0.0587,-0.0153,fails
+strangers,7,98,what whale classes,-0.0431,-0.0338,fails
+strangers,7,98,what act,-0.0863,-0.0720,fails
+strangers,7,99,what size,-0.0332,-0.0565,fails
+strangers,7,99,what whale classes,-0.0536,-0.0351,fails
+strangers,7,99,what act,-0.0633,-0.0381,fails
+people,14,0,what size,-0.0144,0.0316,fails
+people,14,0,what act,0.0154,-0.0125,fails
+people,14,1,what size,-0.0114,0.0408,fails
+people,14,1,what act,-0.0090,0.0200,fails
+people,14,2,what size,-0.0142,0.0319,fails
+people,14,2,what act,0.0067,0.0157,fails
+people,14,3,what size,-0.0018,0.0254,fails
+people,14,3,what act,0.0037,0.0102,fails
+people,14,4,what size,-0.0106,0.0193,fails
+people,14,4,what act,0.0160,0.0162,fails
+people,14,5,what size,-0.0019,0.0183,fails
+people,14,5,what act,0.0115,0.0031,fails
+people,14,6,what size,-0.0156,0.0509,fails
+people,14,6,what act,-0.0034,-0.0012,fails
+people,14,7,what size,-0.0211,0.0071,fails
+people,14,7,what act,-0.0177,0.0005,fails
+people,14,8,what size,-0.0159,0.0371,fails
+people,14,8,what act,0.0126,-0.0071,fails
+people,14,9,what size,-0.0063,0.0207,fails
+people,14,9,what act,0.0022,-0.0191,fails
+people,14,10,what size,-0.0187,0.0195,fails
+people,14,10,what act,0.0155,0.0129,fails
+people,14,11,what size,-0.0151,0.0170,fails
+people,14,11,what act,0.0162,0.0247,fails
+people,14,12,what size,-0.0258,0.0273,fails
+people,14,12,what act,0.0229,0.0073,inconclusive
+people,14,13,what size,-0.0098,0.0274,fails
+people,14,13,what act,-0.0003,0.0067,fails
+people,14,14,what size,-0.0119,0.0338,fails
+people,14,14,what act,-0.0065,0.0028,fails
+people,14,15,what size,-0.0118,0.0367,fails
+people,14,15,what act,0.0133,0.0065,fails
+people,14,16,what size,-0.0052,0.0072,fails
+people,14,16,what act,0.0173,0.0130,fails
+people,14,17,what size,-0.0177,0.0426,fails
+people,14,17,what act,0.0035,0.0086,fails
+people,14,18,what size,0.0026,0.0426,fails
+people,14,18,what act,0.0042,0.0125,fails
+people,14,19,what size,-0.0065,0.0017,fails
+people,14,19,what act,0.0043,0.0027,fails
+people,14,20,what size,-0.0089,0.0544,fails
+people,14,20,what act,-0.0147,0.0276,fails
+people,14,21,what size,-0.0099,0.0586,fails
+people,14,21,what act,0.0151,0.0186,fails
+people,14,22,what size,-0.0095,0.0282,fails
+people,14,22,what act,-0.0058,0.0057,fails
+people,14,23,what size,-0.0226,0.0322,fails
+people,14,23,what act,0.0171,0.0323,fails
+people,14,24,what size,-0.0118,0.0042,fails
+people,14,24,what act,0.0085,0.0269,fails
+people,14,25,what size,-0.0082,0.0020,fails
+people,14,25,what act,0.0057,-0.0046,fails
+people,14,26,what size,0.0013,0.0378,fails
+people,14,26,what act,0.0136,-0.0014,fails
+people,14,27,what size,-0.0222,0.0344,fails
+people,14,27,what act,-0.0002,-0.0062,fails
+people,14,28,what size,0.0091,0.0459,fails
+people,14,28,what act,-0.0125,0.0411,fails
+people,14,29,what size,-0.0048,0.0328,fails
+people,14,29,what act,0.0054,0.0027,fails
+people,14,30,what size,-0.0181,0.0260,fails
+people,14,30,what act,0.0045,-0.0039,fails
+people,14,31,what size,-0.0001,0.0412,fails
+people,14,31,what act,-0.0097,0.0201,fails
+people,14,32,what size,-0.0141,0.0256,fails
+people,14,32,what act,-0.0025,0.0120,fails
+people,14,33,what size,-0.0209,-0.0024,fails
+people,14,33,what act,-0.0180,0.0302,fails
+people,14,34,what size,-0.0099,0.0231,fails
+people,14,34,what act,0.0209,0.0238,shared state
+people,14,35,what size,-0.0062,0.0588,fails
+people,14,35,what act,0.0026,0.0039,fails
+people,14,36,what size,-0.0040,0.0386,fails
+people,14,36,what act,-0.0023,0.0175,fails
+people,14,37,what size,-0.0157,0.0469,fails
+people,14,37,what act,0.0036,0.0127,fails
+people,14,38,what size,-0.0108,0.0331,fails
+people,14,38,what act,0.0146,0.0258,fails
+people,14,39,what size,-0.0112,0.0228,fails
+people,14,39,what act,0.0146,0.0167,fails
+people,28,0,what size,0.0001,0.0476,fails
+people,28,0,what act,0.0157,0.0075,fails
+people,28,1,what size,0.0036,0.0562,fails
+people,28,1,what act,0.0074,0.0339,fails
+people,28,2,what size,-0.0063,0.0423,fails
+people,28,2,what act,0.0056,0.0262,fails
+people,28,3,what size,0.0016,0.0515,fails
+people,28,3,what act,0.0249,0.0261,inconclusive
+people,28,4,what size,-0.0041,0.0337,fails
+people,28,4,what act,0.0226,0.0226,supported
+people,28,5,what size,-0.0037,0.0475,fails
+people,28,5,what act,0.0233,0.0159,supported
+people,28,6,what size,-0.0064,0.0461,fails
+people,28,6,what act,0.0101,0.0192,fails
+people,28,7,what size,0.0044,0.0433,fails
+people,28,7,what act,0.0119,0.0312,fails
+people,28,8,what size,0.0013,0.0378,fails
+people,28,8,what act,0.0090,0.0149,fails
+people,28,9,what size,0.0009,0.0578,fails
+people,28,9,what act,0.0205,0.0190,inconclusive
+people,28,10,what size,-0.0039,0.0667,fails
+people,28,10,what act,0.0189,0.0235,fails
+people,28,11,what size,-0.0040,0.0466,fails
+people,28,11,what act,0.0115,0.0124,fails
+people,28,12,what size,-0.0029,0.0410,fails
+people,28,12,what act,0.0162,0.0170,fails
+people,28,13,what size,-0.0002,0.0487,fails
+people,28,13,what act,0.0168,0.0250,fails
+people,28,14,what size,-0.0037,0.0406,fails
+people,28,14,what act,0.0009,0.0217,fails
+people,28,15,what size,-0.0026,0.0399,fails
+people,28,15,what act,0.0112,0.0308,fails
+people,28,16,what size,-0.0004,0.0228,fails
+people,28,16,what act,0.0077,0.0218,fails
+people,28,17,what size,-0.0074,0.0424,fails
+people,28,17,what act,0.0150,0.0172,fails
+people,28,18,what size,0.0007,0.0522,fails
+people,28,18,what act,0.0061,0.0227,fails
+people,28,19,what size,-0.0007,0.0659,fails
+people,28,19,what act,0.0128,0.0205,fails
+no near starts,7,0,when omnibus,0.2132,,supported
+no near starts,7,0,when timing,0.1964,,supported
+no near starts,7,0,when form,-0.0012,,fails
+no near starts,7,1,when omnibus,0.1486,,supported
+no near starts,7,1,when timing,0.1237,,supported
+no near starts,7,1,when form,-0.0028,,fails
+no near starts,7,2,when omnibus,0.2096,,supported
+no near starts,7,2,when timing,0.2028,,supported
+no near starts,7,2,when form,-0.0043,,fails
+no near starts,7,3,when omnibus,0.1714,,supported
+no near starts,7,3,when timing,0.1502,,supported
+no near starts,7,3,when form,0.0002,,fails
+no near starts,7,4,when omnibus,0.1786,,supported
+no near starts,7,4,when timing,0.1446,,supported
+no near starts,7,4,when form,0.0007,,fails
+no near starts,7,5,when omnibus,0.1867,,supported
+no near starts,7,5,when timing,0.1772,,supported
+no near starts,7,5,when form,0.0006,,fails
+no near starts,7,6,when omnibus,0.2215,,supported
+no near starts,7,6,when timing,0.2144,,supported
+no near starts,7,6,when form,-0.0024,,fails
+no near starts,7,7,when omnibus,0.1838,,supported
+no near starts,7,7,when timing,0.1539,,supported
+no near starts,7,7,when form,0.0113,,fails
+no near starts,7,8,when omnibus,0.1379,,supported
+no near starts,7,8,when timing,0.1237,,supported
+no near starts,7,8,when form,-0.0025,,fails
+no near starts,7,9,when omnibus,0.2251,,supported
+no near starts,7,9,when timing,0.2208,,supported
+no near starts,7,9,when form,-0.0065,,fails
+no near starts,7,10,when omnibus,0.1786,,supported
+no near starts,7,10,when timing,0.1819,,supported
+no near starts,7,10,when form,-0.0060,,fails
+no near starts,7,11,when omnibus,0.2382,,supported
+no near starts,7,11,when timing,0.2279,,supported
+no near starts,7,11,when form,0.0032,,fails
+no near starts,7,12,when omnibus,0.1919,,supported
+no near starts,7,12,when timing,0.2062,,supported
+no near starts,7,12,when form,-0.0082,,fails
+no near starts,7,13,when omnibus,0.2107,,supported
+no near starts,7,13,when timing,0.1921,,supported
+no near starts,7,13,when form,0.0044,,fails
+no near starts,7,14,when omnibus,0.1462,,supported
+no near starts,7,14,when timing,0.1147,,supported
+no near starts,7,14,when form,0.0080,,fails
+no near starts,7,15,when omnibus,0.1619,,supported
+no near starts,7,15,when timing,0.1514,,supported
+no near starts,7,15,when form,-0.0023,,fails
+no near starts,7,16,when omnibus,0.1699,,supported
+no near starts,7,16,when timing,0.1587,,supported
+no near starts,7,16,when form,0.0004,,fails
+no near starts,7,17,when omnibus,0.0927,,supported
+no near starts,7,17,when timing,0.0823,,supported
+no near starts,7,17,when form,0.0020,,fails
+no near starts,7,18,when omnibus,0.1184,,supported
+no near starts,7,18,when timing,0.1059,,supported
+no near starts,7,18,when form,-0.0055,,fails
+no near starts,7,19,when omnibus,0.1558,,supported
+no near starts,7,19,when timing,0.1459,,supported
+no near starts,7,19,when form,-0.0055,,fails
+pause 1.0 s,7,0,when omnibus,0.1590,,supported
+pause 1.0 s,7,0,when timing,0.1443,,supported
+pause 1.0 s,7,0,when form,0.0082,,fails
+pause 1.0 s,7,1,when omnibus,0.1860,,supported
+pause 1.0 s,7,1,when timing,0.1471,,supported
+pause 1.0 s,7,1,when form,0.0042,,fails
+pause 1.0 s,7,2,when omnibus,0.1706,,supported
+pause 1.0 s,7,2,when timing,0.1647,,supported
+pause 1.0 s,7,2,when form,-0.0052,,fails
+pause 1.0 s,7,3,when omnibus,0.0883,,supported
+pause 1.0 s,7,3,when timing,0.0622,,supported
+pause 1.0 s,7,3,when form,-0.0074,,fails
+pause 1.0 s,7,4,when omnibus,0.1488,,supported
+pause 1.0 s,7,4,when timing,0.1437,,supported
+pause 1.0 s,7,4,when form,-0.0058,,fails
+pause 1.0 s,7,5,when omnibus,0.1440,,supported
+pause 1.0 s,7,5,when timing,0.1368,,supported
+pause 1.0 s,7,5,when form,0.0096,,fails
+pause 1.0 s,7,6,when omnibus,0.2444,,supported
+pause 1.0 s,7,6,when timing,0.2354,,supported
+pause 1.0 s,7,6,when form,0.0052,,fails
+pause 1.0 s,7,7,when omnibus,0.1380,,supported
+pause 1.0 s,7,7,when timing,0.1097,,supported
+pause 1.0 s,7,7,when form,0.0133,,fails
+pause 1.0 s,7,8,when omnibus,0.1535,,supported
+pause 1.0 s,7,8,when timing,0.1576,,supported
+pause 1.0 s,7,8,when form,0.0088,,fails
+pause 1.0 s,7,9,when omnibus,0.1714,,supported
+pause 1.0 s,7,9,when timing,0.1795,,supported
+pause 1.0 s,7,9,when form,-0.0115,,fails
+pause 1.0 s,7,10,when omnibus,0.1623,,supported
+pause 1.0 s,7,10,when timing,0.1660,,supported
+pause 1.0 s,7,10,when form,-0.0018,,fails
+pause 1.0 s,7,11,when omnibus,0.1093,,supported
+pause 1.0 s,7,11,when timing,0.0890,,supported
+pause 1.0 s,7,11,when form,0.0033,,fails
+pause 1.0 s,7,12,when omnibus,0.1349,,supported
+pause 1.0 s,7,12,when timing,0.1187,,supported
+pause 1.0 s,7,12,when form,0.0041,,fails
+pause 1.0 s,7,13,when omnibus,0.1409,,supported
+pause 1.0 s,7,13,when timing,0.1424,,supported
+pause 1.0 s,7,13,when form,-0.0036,,fails
+pause 1.0 s,7,14,when omnibus,0.1534,,supported
+pause 1.0 s,7,14,when timing,0.1377,,supported
+pause 1.0 s,7,14,when form,0.0010,,fails
+pause 1.0 s,7,15,when omnibus,0.1145,,supported
+pause 1.0 s,7,15,when timing,0.1220,,supported
+pause 1.0 s,7,15,when form,-0.0054,,fails
+pause 1.0 s,7,16,when omnibus,0.1709,,supported
+pause 1.0 s,7,16,when timing,0.1556,,supported
+pause 1.0 s,7,16,when form,0.0108,,fails
+pause 1.0 s,7,17,when omnibus,0.1410,,supported
+pause 1.0 s,7,17,when timing,0.1342,,supported
+pause 1.0 s,7,17,when form,0.0091,,fails
+pause 1.0 s,7,18,when omnibus,0.0987,,supported
+pause 1.0 s,7,18,when timing,0.0964,,supported
+pause 1.0 s,7,18,when form,0.0008,,fails
+pause 1.0 s,7,19,when omnibus,0.1254,,supported
+pause 1.0 s,7,19,when timing,0.1258,,supported
+pause 1.0 s,7,19,when form,-0.0044,,fails
+pause 1.0 s,7,20,what size,-0.0358,-0.0314,fails
+pause 1.0 s,7,20,what act,-0.0205,0.0085,fails
+pause 1.0 s,7,21,what size,-0.0149,-0.0445,fails
+pause 1.0 s,7,21,what act,-0.0122,-0.0256,fails
+pause 1.0 s,7,22,what size,-0.0253,0.0091,fails
+pause 1.0 s,7,22,what act,-0.0093,-0.0260,fails
+pause 1.0 s,7,23,what size,-0.0674,-0.0105,fails
+pause 1.0 s,7,23,what act,-0.0750,-0.0401,fails
+pause 1.0 s,7,24,what size,-0.0728,-0.0329,fails
+pause 1.0 s,7,24,what act,-0.0212,-0.0319,fails
+pause 1.0 s,7,25,what size,-0.0089,0.0448,fails
+pause 1.0 s,7,25,what act,-0.0089,-0.0501,fails
+pause 1.0 s,7,26,what size,-0.0216,-0.0019,fails
+pause 1.0 s,7,26,what act,-0.0081,-0.0108,fails
+pause 1.0 s,7,27,what size,-0.0171,-0.0223,fails
+pause 1.0 s,7,27,what act,-0.0093,-0.0669,fails
+pause 1.0 s,7,28,what size,-0.0486,-0.0280,fails
+pause 1.0 s,7,28,what act,0.0023,-0.0570,fails
+pause 1.0 s,7,29,what size,-0.0319,0.0669,fails
+pause 1.0 s,7,29,what act,-0.0356,-0.0157,fails
+pause 1.0 s,7,30,what size,-0.0350,-0.0155,fails
+pause 1.0 s,7,30,what act,0.0002,-0.0056,fails
+pause 1.0 s,7,31,what size,-0.0472,-0.0053,fails
+pause 1.0 s,7,31,what act,0.0155,0.0137,fails
+pause 1.0 s,7,32,what size,-0.0328,-0.0215,fails
+pause 1.0 s,7,32,what act,-0.0339,-0.0495,fails
+pause 1.0 s,7,33,what size,-0.0273,-0.0185,fails
+pause 1.0 s,7,33,what act,-0.0350,-0.0157,fails
+pause 1.0 s,7,34,what size,-0.0421,-0.0228,fails
+pause 1.0 s,7,34,what act,-0.0186,-0.0495,fails
+pause 1.0 s,7,35,what size,-0.0619,-0.0021,fails
+pause 1.0 s,7,35,what act,-0.0200,-0.0121,fails
+pause 1.0 s,7,36,what size,-0.0191,-0.0509,fails
+pause 1.0 s,7,36,what act,-0.0122,-0.0115,fails
+pause 1.0 s,7,37,what size,-0.0315,-0.0188,fails
+pause 1.0 s,7,37,what act,-0.0314,-0.0293,fails
+pause 1.0 s,7,38,what size,-0.0749,-0.0023,fails
+pause 1.0 s,7,38,what act,-0.0433,0.0109,fails
+pause 1.0 s,7,39,what size,-0.0317,0.0098,fails
+pause 1.0 s,7,39,what act,-0.0413,0.0053,fails
+"people, 10% of labels swapped",7,0,when omnibus,0.1792,,supported
+"people, 10% of labels swapped",7,0,when timing,0.1846,,supported
+"people, 10% of labels swapped",7,0,when form,-0.0021,,fails
+"people, 10% of labels swapped",7,1,when omnibus,0.1213,,supported
+"people, 10% of labels swapped",7,1,when timing,0.1066,,supported
+"people, 10% of labels swapped",7,1,when form,-0.0008,,fails
+"people, 10% of labels swapped",7,2,when omnibus,0.1596,,supported
+"people, 10% of labels swapped",7,2,when timing,0.1607,,supported
+"people, 10% of labels swapped",7,2,when form,0.0001,,fails
+"people, 10% of labels swapped",7,3,when omnibus,0.1614,,supported
+"people, 10% of labels swapped",7,3,when timing,0.1610,,supported
+"people, 10% of labels swapped",7,3,when form,-0.0008,,fails
+"people, 10% of labels swapped",7,4,when omnibus,0.1616,,supported
+"people, 10% of labels swapped",7,4,when timing,0.1450,,supported
+"people, 10% of labels swapped",7,4,when form,0.0007,,fails
+"people, 25% of labels swapped",7,0,when omnibus,0.2273,,supported
+"people, 25% of labels swapped",7,0,when timing,0.2326,,supported
+"people, 25% of labels swapped",7,0,when form,0.0032,,fails
+"people, 25% of labels swapped",7,1,when omnibus,0.1556,,supported
+"people, 25% of labels swapped",7,1,when timing,0.1607,,supported
+"people, 25% of labels swapped",7,1,when form,0.0014,,fails
+"people, 25% of labels swapped",7,2,when omnibus,0.2439,,supported
+"people, 25% of labels swapped",7,2,when timing,0.2427,,supported
+"people, 25% of labels swapped",7,2,when form,-0.0060,,fails
+"people, 25% of labels swapped",7,3,when omnibus,0.2170,,supported
+"people, 25% of labels swapped",7,3,when timing,0.2136,,supported
+"people, 25% of labels swapped",7,3,when form,-0.0020,,fails
+"people, 25% of labels swapped",7,4,when omnibus,0.2150,,supported
+"people, 25% of labels swapped",7,4,when timing,0.2148,,supported
+"people, 25% of labels swapped",7,4,when form,0.0004,,fails
+"people, 10% of labels swapped",7,10,when omnibus,0.1705,,supported
+"people, 10% of labels swapped",7,10,when timing,0.1811,,supported
+"people, 10% of labels swapped",7,10,when form,-0.0011,,fails
+"people, 10% of labels swapped",7,11,when omnibus,0.2547,,supported
+"people, 10% of labels swapped",7,11,when timing,0.2519,,supported
+"people, 10% of labels swapped",7,11,when form,-0.0019,,fails
+"people, 10% of labels swapped",7,12,when omnibus,0.1582,,supported
+"people, 10% of labels swapped",7,12,when timing,0.1705,,supported
+"people, 10% of labels swapped",7,12,when form,-0.0049,,fails
+"people, 10% of labels swapped",7,13,when omnibus,0.2723,,supported
+"people, 10% of labels swapped",7,13,when timing,0.2673,,supported
+"people, 10% of labels swapped",7,13,when form,0.0014,,fails
+"people, 10% of labels swapped",7,14,when omnibus,0.0816,,supported
+"people, 10% of labels swapped",7,14,when timing,0.0536,,supported
+"people, 10% of labels swapped",7,14,when form,-0.0023,,fails
+"people, 25% of labels swapped",7,10,when omnibus,0.2051,,supported
+"people, 25% of labels swapped",7,10,when timing,0.2026,,supported
+"people, 25% of labels swapped",7,10,when form,-0.0011,,fails
+"people, 25% of labels swapped",7,11,when omnibus,0.2063,,supported
+"people, 25% of labels swapped",7,11,when timing,0.2077,,supported
+"people, 25% of labels swapped",7,11,when form,0.0010,,fails
+"people, 25% of labels swapped",7,12,when omnibus,0.2691,,supported
+"people, 25% of labels swapped",7,12,when timing,0.2654,,supported
+"people, 25% of labels swapped",7,12,when form,0.0094,,fails
+"people, 25% of labels swapped",7,13,when omnibus,0.2768,,supported
+"people, 25% of labels swapped",7,13,when timing,0.2701,,supported
+"people, 25% of labels swapped",7,13,when form,0.0036,,fails
+"people, 25% of labels swapped",7,14,when omnibus,0.1523,,supported
+"people, 25% of labels swapped",7,14,when timing,0.1498,,supported
+"people, 25% of labels swapped",7,14,when form,0.0035,,fails
+"people, 10% of labels swapped",7,15,when omnibus,0.1363,,supported
+"people, 10% of labels swapped",7,15,when timing,0.1297,,supported
+"people, 10% of labels swapped",7,15,when form,0.0003,,fails
+"people, 10% of labels swapped",7,16,when omnibus,0.2563,,supported
+"people, 10% of labels swapped",7,16,when timing,0.2399,,supported
+"people, 10% of labels swapped",7,16,when form,0.0075,,fails
+"people, 10% of labels swapped",7,17,when omnibus,0.1272,,supported
+"people, 10% of labels swapped",7,17,when timing,0.1180,,supported
+"people, 10% of labels swapped",7,17,when form,0.0097,,fails
+"people, 10% of labels swapped",7,18,when omnibus,0.1496,,supported
+"people, 10% of labels swapped",7,18,when timing,0.1449,,supported
+"people, 10% of labels swapped",7,18,when form,0.0062,,fails
+"people, 10% of labels swapped",7,19,when omnibus,0.1580,,supported
+"people, 10% of labels swapped",7,19,when timing,0.1625,,supported
+"people, 10% of labels swapped",7,19,when form,0.0005,,fails
+"people, 25% of labels swapped",7,15,when omnibus,0.1638,,supported
+"people, 25% of labels swapped",7,15,when timing,0.1649,,supported
+"people, 25% of labels swapped",7,15,when form,0.0029,,fails
+"people, 25% of labels swapped",7,16,when omnibus,0.3155,,supported
+"people, 25% of labels swapped",7,16,when timing,0.2748,,supported
+"people, 25% of labels swapped",7,16,when form,0.0386,,supported
+"people, 25% of labels swapped",7,17,when omnibus,0.1601,,supported
+"people, 25% of labels swapped",7,17,when timing,0.1542,,supported
+"people, 25% of labels swapped",7,17,when form,0.0060,,fails
+"people, 25% of labels swapped",7,18,when omnibus,0.2197,,supported
+"people, 25% of labels swapped",7,18,when timing,0.2075,,supported
+"people, 25% of labels swapped",7,18,when form,0.0079,,fails
+"people, 25% of labels swapped",7,19,when omnibus,0.2269,,supported
+"people, 25% of labels swapped",7,19,when timing,0.2350,,supported
+"people, 25% of labels swapped",7,19,when form,-0.0024,,fails
+"people, 10% of labels swapped",7,5,when omnibus,0.1704,,supported
+"people, 10% of labels swapped",7,5,when timing,0.1694,,supported
+"people, 10% of labels swapped",7,5,when form,-0.0017,,fails
+"people, 10% of labels swapped",7,6,when omnibus,0.1988,,supported
+"people, 10% of labels swapped",7,6,when timing,0.1907,,supported
+"people, 10% of labels swapped",7,6,when form,0.0008,,fails
+"people, 10% of labels swapped",7,7,when omnibus,0.1948,,supported
+"people, 10% of labels swapped",7,7,when timing,0.1560,,supported
+"people, 10% of labels swapped",7,7,when form,0.0258,,supported
+"people, 10% of labels swapped",7,8,when omnibus,0.1399,,supported
+"people, 10% of labels swapped",7,8,when timing,0.1422,,supported
+"people, 10% of labels swapped",7,8,when form,-0.0002,,fails
+"people, 10% of labels swapped",7,9,when omnibus,0.2050,,supported
+"people, 10% of labels swapped",7,9,when timing,0.2008,,supported
+"people, 10% of labels swapped",7,9,when form,-0.0019,,fails
+"people, 25% of labels swapped",7,5,when omnibus,0.2555,,supported
+"people, 25% of labels swapped",7,5,when timing,0.2470,,supported
+"people, 25% of labels swapped",7,5,when form,0.0070,,fails
+"people, 25% of labels swapped",7,6,when omnibus,0.2502,,supported
+"people, 25% of labels swapped",7,6,when timing,0.2534,,supported
+"people, 25% of labels swapped",7,6,when form,-0.0001,,fails
+"people, 25% of labels swapped",7,7,when omnibus,0.1940,,supported
+"people, 25% of labels swapped",7,7,when timing,0.1814,,supported
+"people, 25% of labels swapped",7,7,when form,0.0131,,fails
+"people, 25% of labels swapped",7,8,when omnibus,0.1820,,supported
+"people, 25% of labels swapped",7,8,when timing,0.1714,,supported
+"people, 25% of labels swapped",7,8,when form,0.0124,,fails
+"people, 25% of labels swapped",7,9,when omnibus,0.2353,,supported
+"people, 25% of labels swapped",7,9,when timing,0.2336,,supported
+"people, 25% of labels swapped",7,9,when form,0.0036,,fails
+"strangers, 10% of labels swapped",7,0,when omnibus,0.0202,,supported
+"strangers, 10% of labels swapped",7,0,when timing,0.0217,,supported
+"strangers, 10% of labels swapped",7,0,when form,-0.0057,,fails
+"strangers, 10% of labels swapped",7,1,when omnibus,0.0057,,fails
+"strangers, 10% of labels swapped",7,1,when timing,0.0080,,fails
+"strangers, 10% of labels swapped",7,1,when form,0.0003,,fails
+"strangers, 10% of labels swapped",7,2,when omnibus,-0.0045,,fails
+"strangers, 10% of labels swapped",7,2,when timing,0.0025,,fails
+"strangers, 10% of labels swapped",7,2,when form,-0.0026,,fails
+"strangers, 10% of labels swapped",7,3,when omnibus,0.0282,,supported
+"strangers, 10% of labels swapped",7,3,when timing,0.0273,,supported
+"strangers, 10% of labels swapped",7,3,when form,-0.0021,,fails
+"strangers, 10% of labels swapped",7,4,when omnibus,0.0025,,fails
+"strangers, 10% of labels swapped",7,4,when timing,0.0077,,fails
+"strangers, 10% of labels swapped",7,4,when form,-0.0013,,fails
+"strangers, 25% of labels swapped",7,0,when omnibus,0.0784,,supported
+"strangers, 25% of labels swapped",7,0,when timing,0.0790,,supported
+"strangers, 25% of labels swapped",7,0,when form,0.0025,,fails
+"strangers, 25% of labels swapped",7,1,when omnibus,0.0455,,supported
+"strangers, 25% of labels swapped",7,1,when timing,0.0454,,supported
+"strangers, 25% of labels swapped",7,1,when form,0.0013,,fails
+"strangers, 25% of labels swapped",7,2,when omnibus,0.0519,,supported
+"strangers, 25% of labels swapped",7,2,when timing,0.0532,,supported
+"strangers, 25% of labels swapped",7,2,when form,-0.0012,,fails
+"strangers, 25% of labels swapped",7,3,when omnibus,0.0641,,supported
+"strangers, 25% of labels swapped",7,3,when timing,0.0546,,supported
+"strangers, 25% of labels swapped",7,3,when form,-0.0007,,fails
+"strangers, 25% of labels swapped",7,4,when omnibus,0.0677,,supported
+"strangers, 25% of labels swapped",7,4,when timing,0.0652,,supported
+"strangers, 25% of labels swapped",7,4,when form,0.0033,,fails
+"strangers, 10% of labels swapped",7,10,when omnibus,0.0130,,fails
+"strangers, 10% of labels swapped",7,10,when timing,0.0133,,fails
+"strangers, 10% of labels swapped",7,10,when form,-0.0009,,fails
+"strangers, 10% of labels swapped",7,11,when omnibus,0.0056,,fails
+"strangers, 10% of labels swapped",7,11,when timing,0.0028,,fails
+"strangers, 10% of labels swapped",7,11,when form,0.0039,,fails
+"strangers, 10% of labels swapped",7,12,when omnibus,0.0124,,fails
+"strangers, 10% of labels swapped",7,12,when timing,0.0075,,fails
+"strangers, 10% of labels swapped",7,12,when form,-0.0027,,fails
+"strangers, 10% of labels swapped",7,13,when omnibus,0.0153,,fails
+"strangers, 10% of labels swapped",7,13,when timing,0.0212,,supported
+"strangers, 10% of labels swapped",7,13,when form,-0.0006,,fails
+"strangers, 10% of labels swapped",7,14,when omnibus,0.0154,,fails
+"strangers, 10% of labels swapped",7,14,when timing,0.0169,,fails
+"strangers, 10% of labels swapped",7,14,when form,0.0014,,fails
+"strangers, 25% of labels swapped",7,10,when omnibus,0.0334,,supported
+"strangers, 25% of labels swapped",7,10,when timing,0.0421,,supported
+"strangers, 25% of labels swapped",7,10,when form,-0.0027,,fails
+"strangers, 25% of labels swapped",7,11,when omnibus,0.0100,,fails
+"strangers, 25% of labels swapped",7,11,when timing,0.0202,,inconclusive
+"strangers, 25% of labels swapped",7,11,when form,0.0035,,fails
+"strangers, 25% of labels swapped",7,12,when omnibus,0.0701,,supported
+"strangers, 25% of labels swapped",7,12,when timing,0.0650,,supported
+"strangers, 25% of labels swapped",7,12,when form,0.0007,,fails
+"strangers, 25% of labels swapped",7,13,when omnibus,0.0737,,supported
+"strangers, 25% of labels swapped",7,13,when timing,0.0655,,supported
+"strangers, 25% of labels swapped",7,13,when form,0.0032,,fails
+"strangers, 25% of labels swapped",7,14,when omnibus,0.0673,,supported
+"strangers, 25% of labels swapped",7,14,when timing,0.0632,,supported
+"strangers, 25% of labels swapped",7,14,when form,0.0017,,fails
+"strangers, 10% of labels swapped",7,15,when omnibus,0.0018,,fails
+"strangers, 10% of labels swapped",7,15,when timing,0.0144,,fails
+"strangers, 10% of labels swapped",7,15,when form,-0.0108,,fails
+"strangers, 10% of labels swapped",7,16,when omnibus,0.0367,,supported
+"strangers, 10% of labels swapped",7,16,when timing,0.0259,,supported
+"strangers, 10% of labels swapped",7,16,when form,0.0022,,fails
+"strangers, 10% of labels swapped",7,17,when omnibus,-0.0110,,fails
+"strangers, 10% of labels swapped",7,17,when timing,0.0071,,fails
+"strangers, 10% of labels swapped",7,17,when form,-0.0035,,fails
+"strangers, 10% of labels swapped",7,18,when omnibus,0.0199,,fails
+"strangers, 10% of labels swapped",7,18,when timing,0.0153,,fails
+"strangers, 10% of labels swapped",7,18,when form,0.0060,,fails
+"strangers, 10% of labels swapped",7,19,when omnibus,0.0045,,fails
+"strangers, 10% of labels swapped",7,19,when timing,0.0092,,fails
+"strangers, 10% of labels swapped",7,19,when form,-0.0044,,fails
+"strangers, 25% of labels swapped",7,15,when omnibus,0.0522,,supported
+"strangers, 25% of labels swapped",7,15,when timing,0.0515,,supported
+"strangers, 25% of labels swapped",7,15,when form,0.0014,,fails
+"strangers, 25% of labels swapped",7,16,when omnibus,0.0732,,supported
+"strangers, 25% of labels swapped",7,16,when timing,0.0735,,supported
+"strangers, 25% of labels swapped",7,16,when form,0.0022,,fails
+"strangers, 25% of labels swapped",7,17,when omnibus,0.0427,,supported
+"strangers, 25% of labels swapped",7,17,when timing,0.0452,,supported
+"strangers, 25% of labels swapped",7,17,when form,0.0038,,fails
+"strangers, 25% of labels swapped",7,18,when omnibus,0.0753,,supported
+"strangers, 25% of labels swapped",7,18,when timing,0.0701,,supported
+"strangers, 25% of labels swapped",7,18,when form,0.0083,,fails
+"strangers, 25% of labels swapped",7,19,when omnibus,0.0439,,supported
+"strangers, 25% of labels swapped",7,19,when timing,0.0474,,supported
+"strangers, 25% of labels swapped",7,19,when form,-0.0029,,fails
+"strangers, 10% of labels swapped",7,5,when omnibus,0.0105,,fails
+"strangers, 10% of labels swapped",7,5,when timing,0.0113,,fails
+"strangers, 10% of labels swapped",7,5,when form,-0.0002,,fails
+"strangers, 10% of labels swapped",7,6,when omnibus,0.0091,,fails
+"strangers, 10% of labels swapped",7,6,when timing,0.0145,,fails
+"strangers, 10% of labels swapped",7,6,when form,0.0002,,fails
+"strangers, 10% of labels swapped",7,7,when omnibus,0.0032,,fails
+"strangers, 10% of labels swapped",7,7,when timing,0.0070,,fails
+"strangers, 10% of labels swapped",7,7,when form,0.0019,,fails
+"strangers, 10% of labels swapped",7,8,when omnibus,-0.0044,,fails
+"strangers, 10% of labels swapped",7,8,when timing,0.0083,,fails
+"strangers, 10% of labels swapped",7,8,when form,-0.0058,,fails
+"strangers, 10% of labels swapped",7,9,when omnibus,-0.0079,,fails
+"strangers, 10% of labels swapped",7,9,when timing,-0.0043,,fails
+"strangers, 10% of labels swapped",7,9,when form,-0.0014,,fails
+"strangers, 25% of labels swapped",7,5,when omnibus,0.0516,,supported
+"strangers, 25% of labels swapped",7,5,when timing,0.0458,,supported
+"strangers, 25% of labels swapped",7,5,when form,0.0087,,fails
+"strangers, 25% of labels swapped",7,6,when omnibus,0.0490,,supported
+"strangers, 25% of labels swapped",7,6,when timing,0.0500,,supported
+"strangers, 25% of labels swapped",7,6,when form,0.0003,,fails
+"strangers, 25% of labels swapped",7,7,when omnibus,0.0717,,supported
+"strangers, 25% of labels swapped",7,7,when timing,0.0744,,supported
+"strangers, 25% of labels swapped",7,7,when form,0.0003,,fails
+"strangers, 25% of labels swapped",7,8,when omnibus,0.0444,,supported
+"strangers, 25% of labels swapped",7,8,when timing,0.0547,,supported
+"strangers, 25% of labels swapped",7,8,when form,-0.0100,,fails
+"strangers, 25% of labels swapped",7,9,when omnibus,0.0499,,supported
+"strangers, 25% of labels swapped",7,9,when timing,0.0376,,supported
+"strangers, 25% of labels swapped",7,9,when form,0.0109,,fails
+"people, penalty 10",7,0,what size,-0.0284,0.0006,fails
+"people, penalty 10",7,0,what act,-0.0303,-0.0521,fails
+"people, penalty 10",7,1,what size,-0.0242,0.0078,fails
+"people, penalty 10",7,1,what act,-0.0177,0.0221,fails
+"people, penalty 10",7,2,what size,-0.0377,0.0202,fails
+"people, penalty 10",7,2,what act,-0.0106,0.0024,fails
+"people, penalty 10",7,3,what size,-0.0372,0.0226,fails
+"people, penalty 10",7,3,what act,-0.0638,-0.0081,fails
+"people, penalty 10",7,4,what size,-0.0388,0.0137,fails
+"people, penalty 10",7,4,what act,-0.0077,-0.0271,fails
+"people, penalty 10",7,5,what size,-0.0122,0.0199,fails
+"people, penalty 10",7,5,what act,-0.0322,-0.0669,fails
+"people, penalty 10",7,6,what size,-0.0324,0.0570,fails
+"people, penalty 10",7,6,what act,-0.0050,-0.0294,fails
+"people, penalty 10",7,7,what size,-0.0305,0.0115,fails
+"people, penalty 10",7,7,what act,-0.0225,-0.0176,fails
+"people, penalty 10",7,8,what size,-0.0401,-0.0216,fails
+"people, penalty 10",7,8,what act,-0.0111,-0.0282,fails
+"people, penalty 10",7,9,what size,-0.0327,0.0204,fails
+"people, penalty 10",7,9,what act,-0.0154,-0.0026,fails
+"people, penalty 10",7,10,what size,0.0126,-0.0028,fails
+"people, penalty 10",7,10,what act,-0.0088,-0.0435,fails
+"people, penalty 10",7,11,what size,-0.0252,0.0184,fails
+"people, penalty 10",7,11,what act,0.0153,-0.0301,fails
+"people, penalty 10",7,12,what size,-0.0115,0.0539,fails
+"people, penalty 10",7,12,what act,0.0222,0.0027,inconclusive
+"people, penalty 10",7,13,what size,-0.0294,0.0188,fails
+"people, penalty 10",7,13,what act,0.0046,0.0278,fails
+"people, penalty 10",7,14,what size,-0.0148,0.0038,fails
+"people, penalty 10",7,14,what act,0.0163,0.0348,fails
+"people, penalty 10",7,15,what size,-0.0084,0.0360,fails
+"people, penalty 10",7,15,what act,0.0075,-0.0106,fails
+"people, penalty 10",7,16,what size,-0.0094,0.0147,fails
+"people, penalty 10",7,16,what act,-0.0075,-0.0428,fails
+"people, penalty 10",7,17,what size,-0.0305,0.0091,fails
+"people, penalty 10",7,17,what act,-0.0007,-0.0119,fails
+"people, penalty 10",7,18,what size,-0.0113,0.0387,fails
+"people, penalty 10",7,18,what act,0.0670,-0.0183,supported
+"people, penalty 10",7,19,what size,-0.0242,-0.0099,fails
+"people, penalty 10",7,19,what act,0.0289,-0.0164,inconclusive
+"people, penalty 10",7,20,what size,-0.0181,0.0228,fails
+"people, penalty 10",7,20,what act,-0.0195,-0.0048,fails
+"people, penalty 10",7,21,what size,-0.0039,-0.0064,fails
+"people, penalty 10",7,21,what act,-0.0042,-0.0062,fails
+"people, penalty 10",7,22,what size,-0.0488,-0.0087,fails
+"people, penalty 10",7,22,what act,0.0114,-0.0478,fails
+"people, penalty 10",7,23,what size,-0.0112,0.0214,fails
+"people, penalty 10",7,23,what act,0.0229,0.0014,supported
+"people, penalty 10",7,24,what size,-0.0423,0.0063,fails
+"people, penalty 10",7,24,what act,-0.0077,-0.0317,fails
+"people, penalty 100",7,0,what size,-0.0046,0.0191,fails
+"people, penalty 100",7,0,what act,-0.0070,-0.0090,fails
+"people, penalty 100",7,1,what size,-0.0032,0.0302,fails
+"people, penalty 100",7,1,what act,0.0013,0.0349,fails
+"people, penalty 100",7,2,what size,-0.0107,0.0331,fails
+"people, penalty 100",7,2,what act,0.0063,0.0098,fails
+"people, penalty 100",7,3,what size,-0.0125,0.0390,fails
+"people, penalty 100",7,3,what act,-0.0207,0.0017,fails
+"people, penalty 100",7,4,what size,-0.0099,0.0286,fails
+"people, penalty 100",7,4,what act,0.0038,-0.0126,fails
+"people, penalty 100",7,5,what size,-0.0020,0.0315,fails
+"people, penalty 100",7,5,what act,-0.0050,-0.0146,fails
+"people, penalty 100",7,6,what size,-0.0097,0.0622,fails
+"people, penalty 100",7,6,what act,0.0137,-0.0059,fails
+"people, penalty 100",7,7,what size,-0.0086,0.0378,fails
+"people, penalty 100",7,7,what act,0.0021,0.0083,fails
+"people, penalty 100",7,8,what size,-0.0147,0.0136,fails
+"people, penalty 100",7,8,what act,-0.0004,0.0039,fails
+"people, penalty 100",7,9,what size,-0.0069,0.0353,fails
+"people, penalty 100",7,9,what act,0.0060,0.0130,fails
+"people, penalty 100",7,10,what size,0.0207,0.0254,shared state
+"people, penalty 100",7,10,what act,0.0077,-0.0067,fails
+"people, penalty 100",7,11,what size,-0.0049,0.0382,fails
+"people, penalty 100",7,11,what act,0.0198,-0.0010,fails
+"people, penalty 100",7,12,what size,0.0034,0.0622,fails
+"people, penalty 100",7,12,what act,0.0238,0.0171,supported
+"people, penalty 100",7,13,what size,-0.0060,0.0426,fails
+"people, penalty 100",7,13,what act,0.0153,0.0259,fails
+"people, penalty 100",7,14,what size,0.0014,0.0273,fails
+"people, penalty 100",7,14,what act,0.0287,0.0338,shared state
+"people, penalty 100",7,15,what size,0.0070,0.0429,fails
+"people, penalty 100",7,15,what act,0.0172,0.0044,fails
+"people, penalty 100",7,16,what size,0.0047,0.0264,fails
+"people, penalty 100",7,16,what act,0.0069,-0.0112,fails
+"people, penalty 100",7,17,what size,-0.0047,0.0268,fails
+"people, penalty 100",7,17,what act,0.0127,0.0061,fails
+"people, penalty 100",7,18,what size,0.0037,0.0525,fails
+"people, penalty 100",7,18,what act,0.0630,0.0076,supported
+"people, penalty 100",7,19,what size,-0.0005,0.0137,fails
+"people, penalty 100",7,19,what act,0.0409,0.0009,supported
+"people, penalty 100",7,20,what size,0.0001,0.0353,fails
+"people, penalty 100",7,20,what act,0.0081,0.0115,fails
+"people, penalty 100",7,21,what size,0.0094,0.0115,fails
+"people, penalty 100",7,21,what act,0.0158,0.0050,fails
+"people, penalty 100",7,22,what size,-0.0195,0.0128,fails
+"people, penalty 100",7,22,what act,0.0173,-0.0177,fails
+"people, penalty 100",7,23,what size,0.0101,0.0348,fails
+"people, penalty 100",7,23,what act,0.0173,0.0192,fails
+"people, penalty 100",7,24,what size,-0.0085,0.0283,fails
+"people, penalty 100",7,24,what act,0.0090,-0.0039,fails
+"people, penalty 1000",7,0,what size,-0.0002,0.0123,fails
+"people, penalty 1000",7,0,what act,-0.0004,0.0042,fails
+"people, penalty 1000",7,1,what size,0.0007,0.0130,fails
+"people, penalty 1000",7,1,what act,0.0027,0.0161,fails
+"people, penalty 1000",7,2,what size,-0.0001,0.0136,fails
+"people, penalty 1000",7,2,what act,0.0035,0.0056,fails
+"people, penalty 1000",7,3,what size,-0.0009,0.0175,fails
+"people, penalty 1000",7,3,what act,-0.0015,0.0021,fails
+"people, penalty 1000",7,4,what size,-0.0001,0.0119,fails
+"people, penalty 1000",7,4,what act,0.0040,-0.0018,fails
+"people, penalty 1000",7,5,what size,0.0003,0.0122,fails
+"people, penalty 1000",7,5,what act,0.0035,0.0042,fails
+"people, penalty 1000",7,6,what size,-0.0003,0.0268,fails
+"people, penalty 1000",7,6,what act,0.0092,0.0020,fails
+"people, penalty 1000",7,7,what size,-0.0001,0.0229,fails
+"people, penalty 1000",7,7,what act,0.0029,0.0069,fails
+"people, penalty 1000",7,8,what size,-0.0023,0.0127,fails
+"people, penalty 1000",7,8,what act,0.0020,0.0105,fails
+"people, penalty 1000",7,9,what size,0.0010,0.0153,fails
+"people, penalty 1000",7,9,what act,0.0063,0.0076,fails
+"people, penalty 1000",7,10,what size,0.0056,0.0136,fails
+"people, penalty 1000",7,10,what act,0.0064,0.0040,fails
+"people, penalty 1000",7,11,what size,0.0005,0.0233,fails
+"people, penalty 1000",7,11,what act,0.0074,0.0038,fails
+"people, penalty 1000",7,12,what size,0.0020,0.0270,fails
+"people, penalty 1000",7,12,what act,0.0072,0.0088,fails
+"people, penalty 1000",7,13,what size,0.0005,0.0230,fails
+"people, penalty 1000",7,13,what act,0.0087,0.0119,fails
+"people, penalty 1000",7,14,what size,0.0017,0.0131,fails
+"people, penalty 1000",7,14,what act,0.0098,0.0129,fails
+"people, penalty 1000",7,15,what size,0.0042,0.0139,fails
+"people, penalty 1000",7,15,what act,0.0073,0.0053,fails
+"people, penalty 1000",7,16,what size,0.0017,0.0118,fails
+"people, penalty 1000",7,16,what act,0.0040,0.0022,fails
+"people, penalty 1000",7,17,what size,0.0012,0.0145,fails
+"people, penalty 1000",7,17,what act,0.0072,0.0047,fails
+"people, penalty 1000",7,18,what size,0.0023,0.0222,fails
+"people, penalty 1000",7,18,what act,0.0227,0.0091,supported
+"people, penalty 1000",7,19,what size,0.0028,0.0087,fails
+"people, penalty 1000",7,19,what act,0.0159,0.0038,fails
+"people, penalty 1000",7,20,what size,0.0013,0.0163,fails
+"people, penalty 1000",7,20,what act,0.0065,0.0072,fails
+"people, penalty 1000",7,21,what size,0.0056,0.0081,fails
+"people, penalty 1000",7,21,what act,0.0116,0.0029,fails
+"people, penalty 1000",7,22,what size,-0.0023,0.0072,fails
+"people, penalty 1000",7,22,what act,0.0084,0.0009,fails
+"people, penalty 1000",7,23,what size,0.0063,0.0158,fails
+"people, penalty 1000",7,23,what act,0.0072,0.0084,fails
+"people, penalty 1000",7,24,what size,0.0015,0.0123,fails
+"people, penalty 1000",7,24,what act,0.0036,0.0023,fails
+"people, penalty 10",7,25,what size,-0.0202,0.0459,fails
+"people, penalty 10",7,25,what act,-0.0082,-0.0022,fails
+"people, penalty 10",7,26,what size,0.0069,-0.0074,fails
+"people, penalty 10",7,26,what act,0.0114,0.0065,fails
+"people, penalty 10",7,27,what size,-0.0425,0.0214,fails
+"people, penalty 10",7,27,what act,0.0095,-0.0316,fails
+"people, penalty 10",7,28,what size,-0.0203,0.0032,fails
+"people, penalty 10",7,28,what act,0.0227,-0.0210,supported
+"people, penalty 10",7,29,what size,-0.0207,0.0782,fails
+"people, penalty 10",7,29,what act,-0.0144,0.0132,fails
+"people, penalty 10",7,30,what size,-0.0175,0.0212,fails
+"people, penalty 10",7,30,what act,-0.0287,-0.0083,fails
+"people, penalty 10",7,31,what size,-0.0214,-0.0277,fails
+"people, penalty 10",7,31,what act,0.0183,-0.0330,fails
+"people, penalty 10",7,32,what size,-0.0037,0.0092,fails
+"people, penalty 10",7,32,what act,0.0130,-0.0410,fails
+"people, penalty 10",7,33,what size,-0.0234,0.0124,fails
+"people, penalty 10",7,33,what act,-0.0278,-0.0054,fails
+"people, penalty 10",7,34,what size,-0.0196,-0.0113,fails
+"people, penalty 10",7,34,what act,-0.0279,0.0021,fails
+"people, penalty 10",7,35,what size,-0.0224,0.0399,fails
+"people, penalty 10",7,35,what act,-0.0154,-0.0082,fails
+"people, penalty 10",7,36,what size,-0.0220,0.0329,fails
+"people, penalty 10",7,36,what act,0.0069,0.0261,fails
+"people, penalty 10",7,37,what size,-0.0155,0.0030,fails
+"people, penalty 10",7,37,what act,-0.0070,-0.0127,fails
+"people, penalty 10",7,38,what size,-0.0170,0.0063,fails
+"people, penalty 10",7,38,what act,0.0084,-0.0078,fails
+"people, penalty 10",7,39,what size,-0.0336,0.0153,fails
+"people, penalty 10",7,39,what act,-0.0302,-0.0160,fails
+"people, penalty 10",7,40,what size,-0.0330,0.0406,fails
+"people, penalty 10",7,40,what act,-0.0152,-0.0056,fails
+"people, penalty 10",7,41,what size,-0.0364,0.0715,fails
+"people, penalty 10",7,41,what act,-0.0019,-0.0177,fails
+"people, penalty 10",7,42,what size,-0.0263,-0.0405,fails
+"people, penalty 10",7,42,what act,-0.0121,-0.0548,fails
+"people, penalty 10",7,43,what size,-0.0230,0.0134,fails
+"people, penalty 10",7,43,what act,-0.0284,-0.0041,fails
+"people, penalty 10",7,44,what size,-0.0401,0.0093,fails
+"people, penalty 10",7,44,what act,-0.0506,-0.0389,fails
+"people, penalty 10",7,45,what size,-0.0415,0.0154,fails
+"people, penalty 10",7,45,what act,0.0134,-0.0040,fails
+"people, penalty 10",7,46,what size,-0.0178,0.0083,fails
+"people, penalty 10",7,46,what act,0.0207,-0.0019,supported
+"people, penalty 10",7,47,what size,-0.0293,0.0068,fails
+"people, penalty 10",7,47,what act,-0.0264,-0.0132,fails
+"people, penalty 10",7,48,what size,-0.0494,0.0066,fails
+"people, penalty 10",7,48,what act,0.0157,-0.0345,fails
+"people, penalty 10",7,49,what size,-0.0394,0.0069,fails
+"people, penalty 10",7,49,what act,0.0018,-0.0022,fails
+"people, penalty 100",7,25,what size,-0.0006,0.0464,fails
+"people, penalty 100",7,25,what act,0.0088,0.0041,fails
+"people, penalty 100",7,26,what size,0.0136,0.0223,fails
+"people, penalty 100",7,26,what act,0.0216,0.0212,supported
+"people, penalty 100",7,27,what size,-0.0136,0.0330,fails
+"people, penalty 100",7,27,what act,0.0204,-0.0027,inconclusive
+"people, penalty 100",7,28,what size,0.0013,0.0220,fails
+"people, penalty 100",7,28,what act,0.0272,0.0094,supported
+"people, penalty 100",7,29,what size,0.0011,0.0805,fails
+"people, penalty 100",7,29,what act,0.0041,0.0185,fails
+"people, penalty 100",7,30,what size,0.0025,0.0316,fails
+"people, penalty 100",7,30,what act,-0.0038,0.0089,fails
+"people, penalty 100",7,31,what size,-0.0033,0.0035,fails
+"people, penalty 100",7,31,what act,0.0170,-0.0053,fails
+"people, penalty 100",7,32,what size,0.0078,0.0189,fails
+"people, penalty 100",7,32,what act,0.0227,-0.0113,supported
+"people, penalty 100",7,33,what size,0.0066,0.0315,fails
+"people, penalty 100",7,33,what act,0.0014,0.0240,fails
+"people, penalty 100",7,34,what size,0.0048,0.0236,fails
+"people, penalty 100",7,34,what act,-0.0035,0.0126,fails
+"people, penalty 100",7,35,what size,0.0001,0.0395,fails
+"people, penalty 100",7,35,what act,0.0036,0.0073,fails
+"people, penalty 100",7,36,what size,-0.0014,0.0556,fails
+"people, penalty 100",7,36,what act,0.0245,0.0367,shared state
+"people, penalty 100",7,37,what size,0.0014,0.0153,fails
+"people, penalty 100",7,37,what act,0.0149,0.0133,fails
+"people, penalty 100",7,38,what size,0.0003,0.0285,fails
+"people, penalty 100",7,38,what act,0.0226,0.0116,supported
+"people, penalty 100",7,39,what size,-0.0092,0.0323,fails
+"people, penalty 100",7,39,what act,-0.0039,0.0062,fails
+"people, penalty 100",7,40,what size,-0.0079,0.0439,fails
+"people, penalty 100",7,40,what act,0.0030,0.0125,fails
+"people, penalty 100",7,41,what size,-0.0081,0.0702,fails
+"people, penalty 100",7,41,what act,0.0092,0.0052,fails
+"people, penalty 100",7,42,what size,-0.0036,-0.0056,fails
+"people, penalty 100",7,42,what act,0.0041,-0.0160,fails
+"people, penalty 100",7,43,what size,-0.0055,0.0264,fails
+"people, penalty 100",7,43,what act,-0.0165,0.0168,fails
+"people, penalty 100",7,44,what size,-0.0163,0.0298,fails
+"people, penalty 100",7,44,what act,-0.0154,-0.0072,fails
+"people, penalty 100",7,45,what size,-0.0111,0.0308,fails
+"people, penalty 100",7,45,what act,0.0273,0.0055,supported
+"people, penalty 100",7,46,what size,0.0022,0.0290,fails
+"people, penalty 100",7,46,what act,0.0400,0.0119,supported
+"people, penalty 100",7,47,what size,-0.0050,0.0249,fails
+"people, penalty 100",7,47,what act,0.0009,-0.0025,fails
+"people, penalty 100",7,48,what size,-0.0163,0.0250,fails
+"people, penalty 100",7,48,what act,0.0163,-0.0059,fails
+"people, penalty 100",7,49,what size,-0.0130,0.0268,fails
+"people, penalty 100",7,49,what act,0.0106,0.0157,fails
+"people, penalty 1000",7,25,what size,0.0015,0.0160,fails
+"people, penalty 1000",7,25,what act,0.0056,0.0036,fails
+"people, penalty 1000",7,26,what size,0.0050,0.0128,fails
+"people, penalty 1000",7,26,what act,0.0092,0.0098,fails
+"people, penalty 1000",7,27,what size,-0.0010,0.0201,fails
+"people, penalty 1000",7,27,what act,0.0079,0.0041,fails
+"people, penalty 1000",7,28,what size,0.0024,0.0122,fails
+"people, penalty 1000",7,28,what act,0.0092,0.0126,fails
+"people, penalty 1000",7,29,what size,0.0032,0.0312,fails
+"people, penalty 1000",7,29,what act,0.0037,0.0071,fails
+"people, penalty 1000",7,30,what size,0.0041,0.0136,fails
+"people, penalty 1000",7,30,what act,0.0036,0.0081,fails
+"people, penalty 1000",7,31,what size,0.0014,0.0073,fails
+"people, penalty 1000",7,31,what act,0.0098,0.0073,fails
+"people, penalty 1000",7,32,what size,0.0028,0.0083,fails
+"people, penalty 1000",7,32,what act,0.0091,-0.0000,fails
+"people, penalty 1000",7,33,what size,0.0050,0.0152,fails
+"people, penalty 1000",7,33,what act,0.0043,0.0145,fails
+"people, penalty 1000",7,34,what size,0.0034,0.0167,fails
+"people, penalty 1000",7,34,what act,0.0018,0.0074,fails
+"people, penalty 1000",7,35,what size,0.0020,0.0163,fails
+"people, penalty 1000",7,35,what act,0.0040,0.0056,fails
+"people, penalty 1000",7,36,what size,0.0011,0.0275,fails
+"people, penalty 1000",7,36,what act,0.0130,0.0199,fails
+"people, penalty 1000",7,37,what size,0.0012,0.0095,fails
+"people, penalty 1000",7,37,what act,0.0103,0.0109,fails
+"people, penalty 1000",7,38,what size,0.0017,0.0164,fails
+"people, penalty 1000",7,38,what act,0.0089,0.0077,fails
+"people, penalty 1000",7,39,what size,-0.0005,0.0144,fails
+"people, penalty 1000",7,39,what act,0.0021,0.0072,fails
+"people, penalty 1000",7,40,what size,0.0000,0.0173,fails
+"people, penalty 1000",7,40,what act,0.0029,0.0046,fails
+"people, penalty 1000",7,41,what size,-0.0000,0.0254,fails
+"people, penalty 1000",7,41,what act,0.0056,0.0064,fails
+"people, penalty 1000",7,42,what size,0.0015,0.0045,fails
+"people, penalty 1000",7,42,what act,0.0041,-0.0003,fails
+"people, penalty 1000",7,43,what size,0.0010,0.0129,fails
+"people, penalty 1000",7,43,what act,-0.0011,0.0125,fails
+"people, penalty 1000",7,44,what size,-0.0022,0.0142,fails
+"people, penalty 1000",7,44,what act,-0.0011,0.0044,fails
+"people, penalty 1000",7,45,what size,0.0015,0.0142,fails
+"people, penalty 1000",7,45,what act,0.0119,0.0056,fails
+"people, penalty 1000",7,46,what size,0.0029,0.0135,fails
+"people, penalty 1000",7,46,what act,0.0192,0.0077,fails
+"people, penalty 1000",7,47,what size,0.0012,0.0154,fails
+"people, penalty 1000",7,47,what act,0.0052,0.0040,fails
+"people, penalty 1000",7,48,what size,-0.0012,0.0128,fails
+"people, penalty 1000",7,48,what act,0.0041,0.0058,fails
+"people, penalty 1000",7,49,what size,-0.0016,0.0131,fails
+"people, penalty 1000",7,49,what act,0.0042,0.0102,fails

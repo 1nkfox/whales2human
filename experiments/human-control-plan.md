@@ -72,3 +72,7 @@ A second program will recount one draw and refit it with a different optimiser.
 People in a meeting see each other and share a task. A word count is not a coda type. Whales may answer in ways that meetings do not. This tests our instruments. It is no evidence about what whales say.
 
 ## Revisions
+
+- **2026-12-22, numbers the plan left open.** The pause and near-start checks used 20 draws for *when* and 40 for *what*.
+- **2026-12-22, added after the score.** Gains weighted by gaps and without the smallest date, stronger penalties, swapped labels among people and strangers, and the odds of a start by what the other voice is doing (`human_control_after.py`). None changes a verdict under the rule above.
+- The scorer `human_control.py` is unchanged since the plan commit, except for line endings.

@@ -1,6 +1,7 @@
-"""Two looks added after the score of human_control.py, not in its plan.
+"""Three looks added after the score of human_control.py, not in its plan.
 
     python -I experiments/human_control_after.py penalty RETAG AMI [FIRST DRAWS]
+    python -I experiments/human_control_after.py labels|strangers RETAG AMI [FIRST DRAWS]
     python -I experiments/human_control_after.py states RETAG AMI
 """
 import json
@@ -34,6 +35,19 @@ if job == "penalty":
             recs, rng = draw(i)
             o = hc.one(recs, ["size", "act"], 39, rng, 1, big)
             print(json.dumps(dict(lam=lam, draw=i, size=o["what size"], act=o["what act"])), flush=True)
+elif job in ("labels", "strangers"):
+    # Give a share of runs to the wrong voice, as may happen on a whale tag.
+    first, n = (int(x) for x in sys.argv[4:6])
+    for bad in (0.1, 0.25):
+        for i in range(first, first + n):
+            recs, rng = draw(i, job == "strangers")
+            for r in recs:
+                own = [(e, rng.random() < bad) for e in r["own"]]
+                oth = [(e, rng.random() < bad) for e in r["other"]]
+                r["own"] = sorted([e for e, b in own if not b] + [e for e, b in oth if b])
+                r["other"] = sorted([e for e, b in oth if not b] + [e for e, b in own if b])
+            o = hc.one(recs, ["when"], 19, rng, 1, big)
+            print(json.dumps(dict(bad=bad, draw=i, **o)), flush=True)
 else:
     # Odds of an own start in the next 0.25 s, by what the other voice is doing,
     # against the same model's odds when it has been silent for 8 s or more.
