@@ -1,6 +1,6 @@
 # Can the published pulse intervals of other whales' codas be trusted?
 
-[T-748] · [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) · @egbred · 2026-12-21 · audit of reused recordings and tables
+[T-748] · [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) · @egbred · 2026-12-21 · audit of reused recordings and tables · bounds corrected 2026-12-22 after review
 
 Detail page of the [tag audio audit](caller-audio.md), which also checks
 the caller labels. This page holds the IPI estimator, the blind
@@ -93,7 +93,11 @@ case was which clip.
 The table's errors on other whales' codas are of two kinds: about a
 quarter are IPI/2 (an arrival halfway along the train taken as the
 first reflection); most of the rest read 0.64–0.85 of the true
-spacing, with single cases near IPI/3 and 1.8 × IPI. The waveform's
+spacing, with single cases near IPI/3 and 1.8 × IPI. In the census,
+19 of the 20 wrong table values are too low, at table values of
+1.13–2.72 ms, and the halves sit at 1.19–1.69 ms. The one too-high
+value is 4.33 ms. Halves are 5.6 % of all 99 sw061b non-wearer views
+(5 of 26 decided census cases, weighted; Wilson 2.5–11.1 %). The waveform's
 errors are similar in kind: IPI/2, or a strong early arrival at
 1.0–1.6 ms or 2.0–2.4 ms taken as the first reflection. Neither side
 is systematically right, which matches a review agent's earlier
@@ -119,28 +123,61 @@ original join, 70.2 % on the full one).
 
 ## What depends on non-wearer table IPIs
 
-Each check below re-runs the published script unchanged on perturbed
-inputs: with probability equal to the measured error rate, a
-non-wearer table value is replaced by a plausible truth (half the
-time doubled, otherwise divided by U(0.64, 0.91)). This is a worst
-case: on the two-tag pairs the S19A values of the same coda from the
-two tags agree within 0.10 ms on 60/68 and 39/48 links, and the far
-view is off by more than 25 % on only 2/68 and 4/48.
+**Corrected after review (2026-12-22).** The first version of these
+bounds made 22.5 % of all non-wearer values wrong at random and doubled
+half of the errors. That is not the measured profile. In the census the
+wrong values sit at low table values: 19 of 20 are too low, all at
+2.72 ms or below, and a quarter are halves. The bounds below use a model
+derived from the census
+([audio_ipi_errors.py](../../experiments/audio_ipi_errors.py),
+[plan addendum](../../experiments/audio-ipi-plan.md#addendum--part-3-error-model-corrected-after-the-maintainers-review-2026-12-22)).
+The earlier uniform runs are kept only as an unrealistic worst case.
 
-| Finding | Published | Under the error profile | Reading |
-| --- | --- | --- | --- |
-| [Pair voice](https://github.com/DenisSergeevitch/whales2human/pull/747), 31 Mar 2015, 090a/b | two voices; 38/55, 13/13 | near view only 41/55, 13/13 (42/55 in floating point; one view sits exactly at the midpoint); far view only 33/55, 13/13, mixed (38/55 if the five midpoint views count); consistent links only 34/47; random far-view errors: two voices in 165/200 draws at 22.5 %, 117/200 at 31.6 % (first-sample rate) | sensitive by the frozen rule (35/200 draws change; far view alone mixed); near view alone keeps two voices |
-| Pair voice, 1 Apr 2015, 091a/b | two voices; 24/24, 19/24 | near only 24/24, 24/24; far only at the 2/3 bar (16/24); random errors two voices 165/200, 88/200 | sensitive by the frozen rule (35/200 draws change); near view alone keeps two voices; far view only at the 2/3 bar |
-| [Alternating voices](alternating-voices.md) | A-B-A-B 17/75, alternatives 0 | A-B-A-B median 10/75, alternatives 0 in every draw | grouping verdict holds |
-| Alternating voices, "36 disagreed within a role" | 36/75 | if every window were truly consistent, about 32 of 75 would still contain a wrong non-wearer value | not evidence against the roles |
-| [Size and reply](../failed/size-reply.md) | larger 11/41 vs smaller 94/226, −0.148 | larger group median 100 codas (82–122), difference −0.115 (−0.199 to −0.020) | direction holds, groups are mostly misassigned |
-| [Two tags disagree on the pulses](../../discoveries/pulse-views.md) | 1.37 ms change on one tag only | S19A row 3648 reads 0.533–0.556 of the same coda on the other tag in every click (0.544 for the coda; inside the audit's half band, 0.44–0.56) | most likely a half-type table error in one view |
-| [Voice marker](voice-marker.md) | wearer rule from table IPIs | uses views where the two tags agree | low exposure |
+The model cuts the table value at the largest half error (1.69 ms) and
+the largest too-low error (2.72 ms) of the census. At or below 1.69 ms a
+value is wrong with probability 0.375 (6 of 16 sw061b values: five
+halves and one third). From 1.69 to 2.72 ms the probability is 0.429
+(15 of 35, stratum-weighted), and the table reads 0.64–0.95 of the truth.
+Above 2.72 ms it is 0.024: one too-high value among 48, at 4.33 ms, where
+the waveform reads 0.57 of the table. A wrong value takes one of the
+measured ratios of its band. Simulated on the same 99 values, the model
+gives a 22.3 % error rate, 94.8 % too low and 22.5 % halves, against
+22.5 %, 95 % (19/20) and 25 % (5/20) measured. The pre-review model fails
+the same self-test: 50 % halves and 48 % of its errors above 2.72 ms. A
+ceiling run makes every value at or below 2.72 ms wrong.
+
+**How far the model reaches on the 2015 pairs.** On sw090a/b and
+sw091a/b only 21 of 583 non-wearer S19A values (3.6 %) lie at or below
+2.72 ms. The model expects 21.5 wrong values there (3.7 %: 8.1 too low,
+13.4 too high), and the ceiling 34.4 (5.9 %), against 131 at a flat
+22.5 %. The two-tag links agree with this. The far view differs from
+the wearer's own view by more than 25 % on 2 of 68 links (31 March) and
+4 of 48 (1 April), where the model expects 2.0 and 2.5 wrong far views.
+The model is tied to sw061b's values. An error of the same relative size
+on a whale with a longer IPI could land above 2.72 ms, where only the
+rare too-high error is modelled. No public audio exists to measure that.
+
+Each check re-runs the published script unchanged on perturbed inputs
+(seed and number of draws as before).
+
+| Finding | Published | Measured model (ceiling) | Pre-review uniform, unrealistic worst case | Reading |
+| --- | --- | --- | --- | --- |
+| [Pair voice](pair-voice.md), 31 Mar 2015, 090a/b | two voices; 38/55, 13/13 | two voices in 150/200 draws, 50 mixed (ceiling 155/200). All 40 draws without a simulated too-high error keep two voices. | 165/200 | sensitive by the frozen rule, through the census's one too-high error; near view alone keeps two voices (41/55, 13/13) |
+| Pair voice, 1 Apr 2015, 091a/b | two voices; 24/24, 19/24 | 200/200 (200/200) | 165/200 | not sensitive |
+| [Alternating voices](alternating-voices.md) | A-B-A-B 17/75, alternatives 0 | A-B-A-B median 14/75 (11–17); an alternative pairing in 22 of 500 draws, never in more than one window (ceiling 14/75, 4 draws, up to two windows) | 10/75; alternatives in 5 of 500 draws | grouping holds |
+| Alternating voices, "36 disagreed within a role" | 36/75 | windows expected to hold a wrong non-wearer value: 16.6 of 75, 11.1 of the 36 (ceiling 28.5 and 20.8) | 32.1 of 75 | table errors explain only part of the 36 |
+| [Size and reply](../failed/size-reply.md) | larger 11/41 vs smaller 94/226, −0.148 | difference −0.063 (−0.170 to +0.021), above 0 in 18/200 draws; larger group 71 (59–83), of which 31 were smaller or abstained in the published labels, nearly all on 2 March 2015 (ceiling −0.016, above 0 in 64/200; larger group 113) | −0.115, above 0 in 3/200; larger group 100 | verdict holds in 182/200 draws, just inside the 10 % bar; on 2 March the size classes carry many table errors |
+| [Two tags disagree on the pulses](../../discoveries/pulse-views.md) | 1.37 ms change on one tag only | S19A row 3648 reads 0.533–0.556 of the same coda on the other tag in every click (0.544 for the coda; inside the audit's half band, 0.44–0.56) | | most likely a half-type table error in one view |
+| [Voice marker](voice-marker.md) | wearer rule from table IPIs | uses views where the two tags agree | | low exposure |
 
 By the plan's rule a finding is *sensitive* if its verdict changes in at
-least 10 % of draws or under either single-view recount. The T-176 and
-T-403 rows report how their key counts move, and their comparative
-verdicts hold.
+least 10 % of draws or under either single-view recount. Under the
+measured model the 31 March pair-voice verdict is sensitive and the
+others are not. That one sensitivity comes entirely from applying the
+census's single too-high error (2.4 %) to far views above 2.72 ms. On 60
+of those 68 links the far view agrees with the wearer's own view within
+0.10 ms, which such an error would not do. The pair-voice verdict for
+31 March also sits close to its bar: 38 of 55 against 37 needed.
 
 ## Limits
 
@@ -152,7 +189,8 @@ hence its wide interval. Truth here is "what the waveform plainly
 shows"; surface echoes that mimic a pulse train can fool both the
 reader and the estimator. No S04 non-wearer stratum was censused.
 The perturbation applies the measured error shapes in the table-to-truth
-direction; it bounds sensitivity and does not reconstruct the truth.
+direction, tied to the table value as measured on one tag. It bounds
+sensitivity and does not reconstruct the truth.
 
 ## Next test
 

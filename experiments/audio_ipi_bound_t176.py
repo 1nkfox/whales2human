@@ -76,6 +76,9 @@ def main():
         c.update(f"partition {av.partition(v)}" for v in pert)
         for k in ("supported", "discordant", "unresolved", "partition AABB", "partition ABBA"):
             tally[k].append(c[k])
+    alt = [x + y for x, y in zip(tally["partition AABB"], tally["partition ABBA"])]
+    print(f"  draws with an alternative partition in any window: {sum(x > 0 for x in alt)} of {a.draws} "
+          f"(max {max(alt)} windows)")
     for k, v in tally.items():
         v.sort()
         print(f"  {k}: published {lab0[k]}, perturbed median {v[len(v) // 2]} "

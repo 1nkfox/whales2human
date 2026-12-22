@@ -33,7 +33,7 @@ def counts(sr, codas, tagdate):
     dev = [c for c in cases if not c["reason"] and c["date"] in sr.DEV and c["y"] is not None]
     L = [c for c in dev if c["big"]]
     S = [c for c in dev if not c["big"]]
-    return len(L), sum(c["y"] for c in L), len(S), sum(c["y"] for c in S)
+    return len(L), sum(c["y"] for c in L), len(S), sum(c["y"] for c in S), {id(c["c"]): (c["big"], c["date"]) for c in dev}
 
 
 def main():
@@ -54,7 +54,7 @@ def main():
     codas, tagdate = sr.load(a.data)
     sr.flag_duplicates(codas, tagdate)   # timing only, independent of IPI
     base = {id(c): c.ipi for c in codas}
-    nL, kL, nS, kS = counts(sr, codas, tagdate)
+    nL, kL, nS, kS, lab0 = counts(sr, codas, tagdate)
     print(f"published rule: larger {kL}/{nL} ({kL / nL:.3f}) vs smaller {kS}/{nS} ({kS / nS:.3f}); "
           f"difference {kL / nL - kS / nS:+.3f}")
     rng = random.Random(20261221)
@@ -70,7 +70,7 @@ def main():
         res.append(counts(sr, codas, tagdate))
     for c in codas:
         c.ipi = base[id(c)]
-    diffs = sorted(kl / nl - ks / ns for nl, kl, ns, ks in res if nl and ns)
+    diffs = sorted(kl / nl - ks / ns for nl, kl, ns, ks, _ in res if nl and ns)
     nls = sorted(r[0] for r in res)
     nw = [float(c.ipi) for c in codas if c.focal == 0 and c.ipi is not None and tagdate[c.tag] in sr.DEV]
     print(f"development-date non-wearer IPIs {len(nw)}; expected wrong under the model "
@@ -79,6 +79,22 @@ def main():
           f"(range {nls[0]}-{nls[-1]}); reply-rate difference larger minus smaller median "
           f"{diffs[len(diffs) // 2]:+.3f} (2.5-97.5 % {diffs[int(.025 * len(diffs))]:+.3f} to "
           f"{diffs[int(.975 * len(diffs)) - 1]:+.3f}); draws with difference > 0: {sum(d > 0 for d in diffs)}")
+
+    # group membership against the published labels (cases scored in both)
+    def med(xs):
+        xs = sorted(xs)
+        return xs[len(xs) // 2]
+    fl = []
+    for *_, lab in res:
+        s2l = sum(1 for k, (b, _) in lab.items() if k in lab0 and b and not lab0[k][0])
+        l2s = sum(1 for k, (b, _) in lab.items() if k in lab0 and not b and lab0[k][0])
+        day = sum(1 for k, (b, d) in lab.items() if k in lab0 and b != lab0[k][0] and d == "2015-03-02")
+        fl.append((s2l, l2s, sum(k not in lab0 for k in lab), sum(k not in lab for k in lab0), day,
+                   sum(1 for k, (b, _) in lab.items() if b and (k not in lab0 or not lab0[k][0]))))
+    print(f"group changes against the published {len(lab0)} cases, median per draw: smaller to larger "
+          f"{med([f[0] for f in fl])}, larger to smaller {med([f[1] for f in fl])}, new cases {med([f[2] for f in fl])}, "
+          f"dropped {med([f[3] for f in fl])}; changes on 2015-03-02 (sw061b, the census tag) {med([f[4] for f in fl])}; "
+          f"larger-group cases not larger in the published labels {med([f[5] for f in fl])}")
 
 
 if __name__ == "__main__":

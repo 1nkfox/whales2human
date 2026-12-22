@@ -146,23 +146,28 @@ def main():
                   f"{sum(abs(r['far'] - r['near']) > .10 for r in recs)}, by > 25 % "
                   f"{sum(abs(r['far'] - r['near']) > .25 * r['near'] for r in recs)}")
         rng = random.Random(20261221)
-        tally, ag = Counter(), []
+        tally, ag, nohi = Counter(), [], Counter()
         for _ in range(a.draws):
-            draw = {}
+            draw, hi = {}, False
             for r in recs:
                 f = r["far"]
                 q = model.draw(f, rng)
                 if q is not None:
                     f = f / q
+                    hi = hi or q > 1
                 draw[id(r)] = f
             s = score(key, lambda r: (r["near"] + draw[id(r)]) / 2)
             tally[s["v"]] += 1
+            if not hi:
+                nohi[s["v"]] += 1
             if "agree_a" in s:
                 ag.append((s["agree_a"], s["agree_b"]))
         ag.sort()
         print(f"  E Monte Carlo far-view errors ({a.draws} draws): {dict(tally)}; "
               f"agree a median {ag[len(ag) // 2][0] if ag else '-'} (min {min(x for x, _ in ag) if ag else '-'}), "
               f"agree b min {min(y for _, y in ag) if ag else '-'}")
+        if model.bands is not None:
+            print(f"    draws without a simulated too-high error: {sum(nohi.values())}, {dict(nohi)}")
 
 
 if __name__ == "__main__":

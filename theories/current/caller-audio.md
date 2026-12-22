@@ -1,6 +1,6 @@
 # Checked against tag audio, how reliable are the caller labels and the published pulse intervals?
 
-[T-748] · [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) · @egbred · 2026-12-21 · audit of reused recordings and tables
+[T-748] · [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) · @egbred · 2026-12-21 · audit of reused recordings and tables · bounds corrected 2026-12-22 after review
 
 Many listener and attribution tests here take two things from the
 tables as given: which coda the tag wearer made (the focal or role-1
@@ -40,7 +40,10 @@ census of the largest disagreements), and **9.1 %** and **36.7 %** in the 2018 w
 ([S04](../../SOURCES.md#s04-may-recordings), sampled). A careful waveform
 estimator is wrong on **16.9 %** and **29.9 %** of other-whale views. About a
 quarter of the table's errors on other whales' codas are readings at half
-the true interval (IPI/2).
+the true interval (IPI/2). On sw061b 19 of the 20 wrong values are too
+low, all at 2.72 ms or below, so the 22.5 % does not carry over to tags
+whose other-whale values are higher. On the 2015 two-tag pairs
+(sw090a/b, sw091a/b) only 21 of 583 such values are that low.
 
 [Plans](../../experiments/caller-audio-plan.md) ([IPI](../../experiments/audio-ipi-plan.md)) ·
 Scripts: [caller](../../experiments/caller_audio.py), [IPI](../../experiments/audio_ipi.py) ·
@@ -213,48 +216,81 @@ Stratum-weighted, with stratum Wilson bounds. Among the 29 largest S19A
 disagreements, the table was wrong alone in 11, the estimator alone in 6,
 both in 9, and 3 were ambiguous. Of the table's errors on other whales'
 codas about a quarter are IPI/2 and most of the rest read 0.64–0.85 of the
-true spacing. The estimator's errors are IPI/2 or a strong early arrival
+true spacing. This is the measured error profile on sw061b: 19 of the 20
+wrong values are too low, at table values of 1.13–2.72 ms (the halves at
+1.19–1.69 ms), and one is too high, at 4.33 ms. Halves are 5.6 % of all
+sw061b non-wearer views. The estimator's errors are IPI/2 or a strong early arrival
 taken as the first reflection. **Both methods are unreliable for
 other whales' codas from a single receiver.** Wearer IPIs are reliable in
 S19A; in S04 they carry small offsets.
 
 ## What this means for other tracks
 
-Each check below re-ran the published script unchanged on non-wearer
-IPIs perturbed with the measured error profile
-([bounds](audio-ipi.md#what-depends-on-non-wearer-table-ipis)).
+**Corrected after review (2026-12-22).** The first version of these
+checks used a uniform error model: 22.5 % of all non-wearer values wrong
+at random, half of them doubled. The checks now use the measured
+profile. The error probability depends on the table value, errors are
+almost all too low, and a quarter are halves
+([model and bounds](audio-ipi.md#what-depends-on-non-wearer-table-ipis)).
+Each check re-ran the published script unchanged on non-wearer IPIs
+perturbed with that profile. The conclusions below replace the earlier
+ones. The uniform runs are kept only as an unrealistic worst case.
 
 - **Role 1 means "loudest on this tag".** That is usually the wearer, but
   a close companion can take its place and nothing in the labels can show
   when. Agreement with the labels, including this tool's, is not a check
   of identity.
-- **Non-wearer table IPIs are not a voice on their own.** Expect about one
-  in five S19A values to be wrong, often by half. Keep a value only where
-  two receivers agree, or where it is the wearer's own view.
-- **Pair voice ([#747](https://github.com/DenisSergeevitch/whales2human/pull/747)).**
-  By this audit's frozen rule both two-voice verdicts are sensitive: they
-  change in 35 of 200 draws on each day (17.5 %, above the 10 % bar), and
-  on 31 March the far view alone reads mixed (33/55). Using only each
-  wearer's own view, which needs no other-whale value, keeps two voices:
-  41/55 and 13/13 on 31 March 2015 (one view exactly at the 3.400 ms
-  midpoint) and 24/24 and 24/24 on 1 April. A
-  review of the wearer's own views of the questioned PINCHY credits found
-  only rows 2100 and 2152 clearly outside her spread, the two rows the
-  caller check of [Five clicks and a long dive](../../discoveries/dive.md)
-  already names. No public audio covers them.
+- **Non-wearer table IPIs are not a voice on their own.** On sw061b about
+  one in five is wrong. Almost all of those are too low, at 2.72 ms or
+  below, and halves are 5.6 % of the views. A non-wearer value well below
+  the day's plausible IPIs is suspect. Keep a value only where two
+  receivers agree, or where it is the wearer's own view.
+- **[Pair voice](pair-voice.md) ([#747](https://github.com/DenisSergeevitch/whales2human/pull/747)).**
+  On these tags only 21 of 583 non-wearer values are low enough for the
+  measured too-low errors. The model expects 3.7 % of the values to be
+  wrong there, not 22.5 %. On 1 April 2015 two voices hold in all 200
+  draws. On 31 March they hold in 150 of 200, so that verdict is still
+  sensitive by this audit's frozen 10 % rule. Every changed draw contains
+  a simulated too-high error: the census's single error of that kind,
+  applied at 2.4 % to far views above 2.72 ms. On 60 of those 68 links the
+  far view agrees with the wearer's own view within 0.10 ms. Using only
+  each wearer's own view, which needs no other-whale value, keeps two
+  voices: 41/55 and 13/13 on 31 March (one view exactly at the 3.400 ms
+  midpoint) and 24/24 and 24/24 on 1 April. A review of the wearer's own
+  views of the questioned PINCHY credits found only rows 2100 and 2152
+  clearly outside her spread, the two rows the caller check of
+  [Five clicks and a long dive](../../discoveries/dive.md) already names.
+  No public audio covers them.
 - **[Alternating voices](alternating-voices.md) (T-176).** A-B-A-B stays
-  ahead (median 10 of 75, both alternatives 0 in every draw). Its "36
-  disagreed within a role" is close to what table errors alone would
-  give: about 32 of the 75 windows would contain a wrong value even if
-  every role were consistent.
-- **[Size and reply](../failed/size-reply.md) (T-403).** The direction
-  holds (median −0.115, above 0 in 3 of 200 draws), but table errors
-  dominate group membership: the larger-caller group grows from 41 to a
-  median of 100 codas.
+  ahead: median 14 of 75, with an alternative pairing in 22 of 500 draws
+  and never in more than one window. Table errors explain only part of
+  its "36 disagreed within a role". If every role were consistent, about
+  17 of the 75 windows would contain a wrong value, 11 of them among the
+  36. The earlier reading, that the 36 are close to what table errors
+  alone would give, rested on the uniform model and is withdrawn.
+- **[Size and reply](../failed/size-reply.md) (T-403).** The pooled
+  difference stays negative in 182 of 200 draws (median −0.063, −0.170
+  to +0.021), so the failed verdict holds, just inside the 10 % bar. The
+  larger-caller group grows from 41 to a median of 71 codas, and 31 of
+  those were not larger in the published labels. Nearly all of these
+  changes fall on 2 March 2015 (sw061b), where 120 of the 179 development
+  cases have a non-wearer value at or below 2.72 ms. The size classes on
+  that date therefore carry many table errors. The earlier statement
+  that table errors dominate group membership rested on the uniform model
+  and is withdrawn.
 - **[Two tags disagree on the pulses](../../discoveries/pulse-views.md).**
   The sw119b value of the highlighted coda is 0.533–0.556 of the sw119a value
   click by click (0.544 for the coda), the shape of an IPI/2 table reading. No audio
   exists for that pair to confirm it.
+- **Work that cites this audit.** [Pair voice](pair-voice.md) reports the
+  earlier uniform bound. [T-787](../failed/focal-band.md),
+  [T-914](stereo-caller-label.md) and [T-877](depth-credit.md) look for
+  caller labels that do not rest on loudness or on one date. The 22 % that
+  [T-1081](listener-rule.md) and [T-1083](other-shortage.md) quote is
+  the sw061b rate. On other tags the share of wrong values follows how
+  many non-wearer values are low. [T-752](clip-provenance.md),
+  [T-1000](../failed/join-pulse.md) and [obs403](../failed/obs403.md)
+  reuse the S07 sequence join.
 - Related work: [#404](https://github.com/DenisSergeevitch/whales2human/pull/404)
   saw loud non-wearers in the same 2018 audio, and
   [#182](https://github.com/DenisSergeevitch/whales2human/pull/182)
@@ -270,8 +306,22 @@ truth for an IPI is what one reader saw in the waveform, from plots that
 showed the estimator's peaks; a surface echo that copies the whole pulse
 train would fool both. The S04 non-wearer rate rests on 6 cases per
 stratum. Nothing here names the other whale, and nothing says who heard a
-call. Per-view values and readings stay outside the repository because
-S04 and S19A carry no dataset licence.
+call. Per-view values stay outside the repository because S04 and S19A
+carry no dataset licence. Our own blind readings of the S07 plots are
+committed in [audio-ipi-readings/](../../experiments/audio-ipi-readings/)
+(case number, reading and a note on pulse times), so the 22.5 % can be
+reproduced. The S04 readings are not published.
+
+"Wearer" here always means the table's focal flag; no claim names an
+animal. Support for attachment over the intervals used: the 218 S07
+codas lie within the first two hours of one sw061b recording on 2 March
+2015. Their focal clicks are the loudest on the tag, and their table
+IPIs stay within 3.07–3.15 ms (5–95 %), as one wearer would give. On
+the 2018 tags focal clicks are the loudest (AUC 0.94–0.99) and often
+clipped, but sw140b's focal IPIs spread over 2.41–3.48 ms, so some of
+its focal views may be another whale. No period of doubtful attachment
+was identified, and none was tested beyond this. The wearer error rates
+(0 % on sw061b, 9.1 % on S04) include every focal view.
 
 ## Next test
 
