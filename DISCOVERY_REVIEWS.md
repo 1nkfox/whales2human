@@ -390,6 +390,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#320](https://github.com/DenisSergeevitch/whales2human/pull/320). No discovery changed. The [age comparison](theories/failed/age-distance.md) lost to recent movement at one birth and tested a different outcome from W02.*
 
 *Reviewed 2026-12-20 in [#322](https://github.com/DenisSergeevitch/whales2human/pull/322). No discovery changed. [T-322](theories/failed/contact-clock.md) qualifies the T-237 clock grid without changing its verdict.*
+*Reviewed 2026-12-22 in [#1083](https://github.com/DenisSergeevitch/whales2human/pull/1083). No discovery changed. [Other whales after the wearer's coda](theories/current/other-shortage.md) asked whether whales that do not carry the tag hold back after the tag wearer's coda ends, with a cue labelled as the tag wearer's and listeners whose pulse interval differs from it. They started 93 codas where their own cycle predicts 140 (hazard ratio 0.63, date interval 0.39–1.02). The frozen rule required the interval to stay below 1, so the result is inconclusive.*
+
 
 *Reviewed 2026-12-20 in [#323](https://github.com/DenisSergeevitch/whales2human/pull/323). No discovery changed. The [T-58 selection audit](theories/current/spectral-selection.md) quantifies what one unknown tagged reply can change and rules out an apparent second data source.*
 
