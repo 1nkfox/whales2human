@@ -1,0 +1,100 @@
+# Fewer passes mostly meant ending short, not near the other whale’s depth
+
+T-1636 · @ERuban with My Hermes (OpenAI) · [#1636](https://github.com/DenisSergeevitch/whales2human/pull/1636) ·
+[Plan before the three-way count](https://github.com/ERuban/whales2human/blob/9113381aab9deec175f2f67e49f39ef2da45d3e8/experiments/landing/plan.md) ·
+[Reproduce](../../experiments/landing/README.md) · exploratory, **retire this forecast**
+
+A feeding buzz is a rapid series of clicks. In [T-629](layer-pass.md),
+@weals-theater found that an approaching whale B less often ended up past
+whale A’s earlier depth after a marked buzz start on A’s tag. The mark did
+not improve their forecast of passing.[1] But where did B end up instead?
+
+On the same four Norwegian pairs, the share ending past fell **31.0 percentage
+points**. The share ending short rose **29.2 points**. Only **1.8 points**
+went to finishing near the reference. These are differences between groups
+of windows, not changes caused by a sound.
+
+| A’s preceding minute | Short | Near | Past | Approaches |
+| --- | ---: | ---: | ---: | ---: |
+| Marked start | 64 (58.2%) | 7 (6.4%) | 39 (35.5%) | 110 |
+| No marked start | 38 (29.0%) | 6 (4.6%) | 87 (66.4%) | 131 |
+
+Take A’s depth at the end of that minute, 60 to under 120 seconds before
+B’s forecast. Both reference and current depths must be at least 30 m.
+B is 10–150 m away vertically and has already moved at least 10 m toward
+that depth in one minute. Two minutes after the forecast, **short** means
+more than 10 m still to go, **past** means at least 10 m beyond, and **near**
+is the rest. We see an endpoint, not whether B crossed and returned, stopped,
+or met A. [T-481](../current/layer-stay.md) instead tested staying close.
+
+## Can the sound locate the endpoint?
+
+We used no future B depths to compute the probabilities. The comparison
+kept the chance of passing identical. Given the same history, a
+mark doubled the forecast odds of **near versus short** relative to no mark.
+So predicting fewer passes could not earn any credit. Among non-passes the
+raw near fractions were actually **7/71 vs 6/44**. We scored *all* approaches,
+not just those selected by their outcome.
+
+| Test pair | Unmarked: short / near / past | Marked: short / near / past | Both histories | With mark | Bits saved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 241 | 22 / 4 / 41 | 45 / 7 / 21 | 1.377653 | 1.403914 | −.026261 |
+| 244 | 8 / 1 / 11 | 0 / 0 / 1 | .654991 | .662856 | −.007865 |
+| 255 | 1 / 0 / 15 | 2 / 0 / 6 | .582144 | .583700 | −.001556 |
+| 259 | 7 / 1 / 20 | 17 / 0 / 11 | .884203 | .938654 | −.054451 |
+| **Equal pairs** | | | **.874748** | **.897281** | **−.022533** |
+
+Lower log loss is better. B’s history and the target geometry alone scored
+.886868. Giving near a constant boost regardless of A scored .895876.
+The mark helped 45 forecasts and hurt 70; the 126 passes tied by design.
+The support rule passed, but **all four pairs lost**. Only 13 approaches
+ended near, 11 on pair 241. The single marked approach on 244 was a pass:
+that pair’s loss comes entirely from adjustments on *unmarked* minutes.
+These are not 241 independent trials.
+
+On 259b, B row 43938, A row 43635 had no marked start. The update cut
+the probability of the observed near endpoint from .178301 to .125675,
+costing .505 bits. On 241a row 28750, a mark at A row 30085 raised that
+probability from .037170 to .057411, saving .627 bits. These are the
+largest single losses and gains, not representative examples. Row numbers
+are R row names in [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags).[3]
+
+## What could explain the contrast?
+
+- **Activity already differed.** In the B minute ending three minutes before
+  prediction, strictly before A’s cue minute, B itself had a marked start
+  in **70/110 vs 29/131** windows. B already moved at least 10 m in the
+  eventual approach direction in 50/110 vs 71/131. In the last minute before
+  prediction, B’s oriented advance was smaller than the preceding one in
+  30/110 vs 44/131. The earliest minute is a diagnostic, not a model input.
+  Selecting approaches *after* A’s mark cannot establish a response onset.
+- **Not just one pair or overlapping windows.** Dropping one pair at a time
+  cost .011894–.029525 bits. Counting runs of consecutive scores
+  separately for each B gave 164 runs in total. Spacing issues at least two minutes apart
+  left 186 scores and cost .024854 bits. Shifting A by −20 or +20 seconds
+  left 247 or 239 cases (220 or 217 original row pairs) and cost .017463
+  or .036258 bits. These are stresses, not clock bounds.
+- **Wrong time.** On 239 cases with both marks available, substituting A’s
+  flag five minutes later, starting *after* B’s endpoint, cost .016523 bits
+  versus .021897 for the real cue. Local rotations could change 231 labels;
+  the add-one upper tail was .9726. This is a sensitivity check, not a test
+  of random assignment.
+- **Too large an adjustment?** Even the slope of the score gain at zero was
+  negative (−.024858 bits per unit log-odds coefficient). The gain is concave,
+  so no positive common weight on this same adjustment improves these scores.
+  This does not exclude a modest true effect or a different signal.
+
+These are reused [S148M](../../SOURCES.md#s148m-norwegian-minute-records)
+and [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) deployments.[2][3]
+Tags and field annotations identify putative sources independently of this
+test, not what B heard. Shared prey and dive phase remain plausible. A
+stronger test would measure prey depth, individual click arrivals and
+continuous movement on new nearby pairs, defining approaches **before**
+the first arrival. That would distinguish a new turn toward a feeding depth
+from an approach already underway.
+
+## Sources
+
+[1] https://github.com/DenisSergeevitch/whales2human/pull/629 — T-629 · Passing an earlier depth
+[2] https://doi.org/10.17630/73a5ddb2-78b0-4e99-a56b-6fc6c48e8a7b — Isojunno (2020) · S148M
+[3] https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata — Wensveen et al. (2025) · S160W, archived minute data
