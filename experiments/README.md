@@ -26675,6 +26675,21 @@ python -I experiments/long_partner.py "$D/slides.pdf"
 
 Expect 409/410 to overlap by 0.1425 s, eight isolated long calls and zero strict opportunities. The sole relaxation yields four paired opportunities, hits `[4, 3, 1, 1]` for recency, length, opening and extended timing, one rescue and one loss. The two-pixel sensitivity check witnesses both choices for both timing rules on 421, 422 and 427.
 
+## T-1168
+
+[Report](../theories/failed/reply-profile.md) · [Plan](reply-profile-plan.md) · [Post-score checks](reply-profile-audit.md) · [Scorer](reply_profile.py) · [Independent calculation](reply_profile_check.py)
+
+Use only the 66 `Remote/` entries in [paired-opening.sha256](paired-opening.sha256). Get [S62R](../SOURCES.md#s62r-remote-codas) from the linked public folders using [the file IDs](remote-shortage-files.tsv). Keep the WAV and XLS pairs with original filenames and case in an external `$D/Remote` directory. Ignore tag entries in either list. Both programs verify the Remote hashes. For the date audit, compare the trimmed Name and Date columns on A, R and F&U of the pinned [S120 workbook](../SOURCES.md#s120-dominica-pulse-intervals) against the [twelve exact names](reply-profile-plan.md#scope-and-prior-information). CETI22-027 has header `TAPE=220709`. Dates are transcribed into the scorer. No cross-file time alignment required.
+
+Python 3.12.10, numpy 2.4.6, scipy 1.15.3, soundfile 0.14.0, xlrd 2.0.2. From the checkout root, set `D` to the external data directory and save stdout as UTF-8.
+
+```sh
+python -I experiments/reply_profile.py "$D" > "$D/replay.txt"
+python -I experiments/reply_profile_check.py "$D" "$D/replay.txt"
+```
+
+Expect 1,184 rows, 877 usable, 312 issued, 58 scored across four blocks. The scorer prints the per-view inventory, exclusion counts, comparisons, flags, miss ledger and follow-up checks. Times cover each full file from zero to the printed duration in seconds. `?` means date unknown. The ledger lists 1-based sheet rows A0, A, B0, B, target. `nan` denotes a relative error with zero denominator. The separate checker uses WAV PCM, transfer-function filtering, Fourier autocorrelation and a different history search. It checks the 58 row tuples, 580 case comparisons and 60 mean errors and tests slope signs by finite differences. It uses the four recorded contributing groups, so it checks the arithmetic on these observations only.
+
 ## Order of shared gaps
 
 [T-873 method and results](../theories/current/shared-order.md) · Run `python3 -I experiments/shared_order.py "$D/DominicaCodas.csv" "$D/hvj6k"` and `python3 -I experiments/shared_check.py "$D/DominicaCodas.csv" "$D/hvj6k"`. D contains S01 and S782M. Expect 43.52 points of attenuation, 16.28 and 14.79 on restricted targets.
@@ -28368,17 +28383,21 @@ equal-pair Brier .180958226 to .180457497. The private CSV gives every
 forecast, R row pair, outcome and error. The independent join checks
 247, 97, 132 and 76 cases. No manual scoring.
 
-## T-1168
+## T-1153 Depth bends
 
-[Report](../theories/failed/reply-profile.md) · [Plan](reply-profile-plan.md) · [Post-score checks](reply-profile-audit.md) · [Scorer](reply_profile.py) · [Independent calculation](reply_profile_check.py)
-
-Use only the 66 `Remote/` entries in [paired-opening.sha256](paired-opening.sha256). Get [S62R](../SOURCES.md#s62r-remote-codas) from the linked public folders using [the file IDs](remote-shortage-files.tsv). Keep the WAV and XLS pairs with original filenames and case in an external `$D/Remote` directory. Ignore tag entries in either list. Both programs verify the Remote hashes. For the date audit, compare the trimmed Name and Date columns on A, R and F&U of the pinned [S120 workbook](../SOURCES.md#s120-dominica-pulse-intervals) against the [twelve exact names](reply-profile-plan.md#scope-and-prior-information). CETI22-027 has header `TAPE=220709`. Dates are transcribed into the scorer. No cross-file time alignment required.
-
-Python 3.12.10, numpy 2.4.6, scipy 1.15.3, soundfile 0.14.0, xlrd 2.0.2. From the checkout root, set `D` to the external data directory and save stdout as UTF-8.
+Download clall.txt from the first file link in the
+[S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+to an external directory D. Both scripts verify its SHA-256. No
+supplement code or manual scoring needed. Tested with Python 3.14,
+numpy 2.5.5 and pandas 3.1.2. Keep the error table private.
 
 ```sh
-python -I experiments/reply_profile.py "$D" > "$D/replay.txt"
-python -I experiments/reply_profile_check.py "$D" "$D/replay.txt"
+python3 -I experiments/click_brake.py "$D/clall.txt" "$D/errors.csv"
+python3 -I experiments/click_brake_check.py "$D/clall.txt" "$D/errors.csv"
 ```
 
-Expect 1,184 rows, 877 usable, 312 issued, 58 scored across four blocks. The scorer prints the per-view inventory, exclusion counts, comparisons, flags, miss ledger and follow-up checks. Times cover each full file from zero to the printed duration in seconds. `?` means date unknown. The ledger lists 1-based sheet rows A0, A, B0, B, target. `nan` denotes a relative error with zero denominator. The separate checker uses WAV PCM, transfer-function filtering, Fourier autocorrelation and a different history search. It checks the 58 row tuples, 580 case comparisons and 60 mean errors and tests slope signs by finite differences. It uses the four recorded contributing groups, so it checks the arithmetic on these observations only.
+Expect [984 training rows and 117 and 102 later forecasts](../theories/failed/click-brake.md).
+The checker reconstructs 70 and 61 blocks, with mean squared errors
+.027060 to .027098 and .025248 to .025093. The CSV lists every
+test prediction, outcome and last history row on both tags.
+
