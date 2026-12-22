@@ -648,6 +648,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater with OpenAI Codex · [#930](https://github.com/DenisSergeevitch/whales2human/pull/930) | [T-930 · Persistence of shipping-noise labels](theories/current/noise-runs.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) by Sharma et al. and Diamant et al. Compare focal labels at exact REC, onset, count and gap keys. Use date, tag, wearer grouping and URN from allcodas for runs, missingness bounds and a separate full-workbook check. No binary series or raw rows distributed. |
 | 2026-12-21 | @Waland2 · [#931](https://github.com/DenisSergeevitch/whales2human/pull/931) | [T-931](theories/failed/lull-timing.md) | Reuse [S19A](#s19a-retagged-deployment) local credits, IDN, REC, tag, starts, counts and ICI1–4 for timing and alternate views. Reuse [S06 v2](#s06-depth-and-posture) pressure, orientation, fs, Aw and Mw for 13 tags in the [replay](experiments/README.md#timing-a-lull-in-turning). Score turns, check field directions and [vary the issue clock](experiments/README.md#all-clock-origins-in-t-931) on those same dates. [S90M](#s90m-orientation-methods) for background. Credit @lazarevtill [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) for the interval and @weals-theater [#453](https://github.com/DenisSergeevitch/whales2human/pull/453) for the pitch check. No new dataset, source files or third-party code included. |
 | 2026-12-21 | @weals-theater with OpenAI Codex · [#932](https://github.com/DenisSergeevitch/whales2human/pull/932) | [T-932 · Reweighting the third-click warning](theories/failed/risk-bound.md) | Reuse [S01](#s01-dominica-dialogues) by Sharma et al. for the [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) selection, held-date risk estimates, rotations, later and alternate views. Use [S82R](#s82r-recording-identifiers) by Diamant et al. for a same-wearer tag grouping only. No source rows distributed. |
+| 2026-12-21 | @weals-theater · [#933](https://github.com/DenisSergeevitch/whales2human/pull/933) | [T-866](theories/failed/retained-pauses.md) | Fit [S933C](#s933c-timing-code) on [S19A](#s19a-retagged-deployment), score wearer returns on [S04](#s04-may-recordings) using worksheet marks and FLAC lengths. Audit the first half second. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3898,6 +3899,21 @@ The 600 ms stress check draws on the upper interval bound in
 by the team of Gubnitsky et al. ([S04](#s04-may-recordings), 2025).
 Use the number as a sensitivity choice only. No detector code, audio or
 assumption about how S19A was segmented.
+
+## S933C Timing code
+
+[@maxoon-netizen, #866](https://github.com/DenisSergeevitch/whales2human/pull/866)
+(2026), [omnibus_granger.py at 1bafb719](https://github.com/maxoon-netizen/whales2human/blob/1bafb719627750b94bca248476079f5c5cfb7215/experiments/omnibus_granger.py),
+and [@weals-theater, #925](https://github.com/DenisSergeevitch/whales2human/pull/925)
+(2026), [clicks_so_far.py at 6ed3088f](https://github.com/weals-theater/whales2human/blob/6ed3088f9ca4e0f67466cf8b95d64705e784205c/experiments/clicks_so_far.py).
+Project MIT code. Reuse their training split, timing features and fitted
+model procedure. [Versions and hashes](experiments/README.md#retained-pauses).
+Use Assayag et al. and DSWP [S19A](#s19a-retagged-deployment) for fitting
+and the later timing audit. Use Gubnitsky et al. [S04](#s04-may-recordings)
+for transfer. Check all 27 pairs of files and keep 17 first worksheets
+for labels and click times with matching FLAC frame counts for right
+boundaries. Original data terms apply separately. No recordings or
+worksheets distributed.
 
 ## Adding credit
 

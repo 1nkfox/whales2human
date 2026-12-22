@@ -1125,3 +1125,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#932](https://github.com/DenisSergeevitch/whales2human/pull/932). No discovery changed. [T-932 · Reweighting the third-click warning](theories/failed/risk-bound.md) strengthens the failure in #156 within a specified family of weights. No listener effect or new finding.*
 
+*Reviewed 2026-12-21 in [#933](https://github.com/DenisSergeevitch/whales2human/pull/933). No discovery changed. [Retaining long pauses](theories/failed/retained-pauses.md) failed to transfer an onset advantage. An empty training band made two rapid returns sensitive to the solver.*
+
