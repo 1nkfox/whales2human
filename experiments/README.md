@@ -3433,6 +3433,52 @@ count, median actual interval and both savings. Bind and free
 give counts, Hold, Half and Last errors and both summed savings.
 Contribution gives counts and both summed savings by date.
 
+## Approaching clicks
+
+[Result](../theories/current/approach-click.md) · [Plan and frozen models](approach-click-plan.md)
+· [Scorer](approach_click.py) · [Independent check](approach_check.py).
+
+From the repository root with Python 3.14.8 and D set to a new
+external directory. Download the following with paths and hashes
+in [inputs.sha256](inputs.sha256), [paired-opening.sha256](paired-opening.sha256)
+and [may-audio.sha256](may-audio.sha256) relative to D.
+
+- [S04](../SOURCES.md#s04-may-recordings) 27 launch .xls files
+  and five .flac files in S04, sw140a clip 15, sw140b 11, 13,
+  25 and sw143a 7.
+- [S62R](../SOURCES.md#s62r-remote-codas) 33 .xls files in Remote,
+  plus [S05](../SOURCES.md#s05-birth-encounter) S05/Haifa_annotations.csv.
+  The training run uses only [S19A](../SOURCES.md#s19a-retagged-deployment)
+  downloaded below.
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 3 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2 soundfile==0.14.0
+"$P" -I experiments/approach_click.py "$D" > "$D/train.log"
+grep -E '^(counts|flags|learn|cv|model)' "$D/train.log"
+for panel in may anonymous; do
+  "$P" -I experiments/approach_click.py "$D" "$panel" > "$D/$panel.log"
+  grep -E '^(counts|flags|rotate|score (May|sw14(0|3)(-cue)? |CETI2(2|3)(-cue)? |birth))' "$D/$panel.log"
+done
+"$P" -I experiments/approach_check.py "$D" "$D/may.log" "$D/anonymous.log"
+```
+
+Case rows give record, B line, zero-based position, A line and
+number of A marks available (0 if none), seven features, raw
+error and four forecasts. Score rows give cases, codas,
+projectable, positive and negative x, clipped, MSE for M0, M1,
+strict M0 and M1, M0−5x, M0+5x and repetition, gain and win/loss
+counts. Rotation gives rows in nonsingletons, observed and
+median displaced gain, tail. Independent rows show the four
+model errors and M1 with x zeroed. Influence −2 omits the
+largest M0 error, −1 the largest gain. Future counts active,
+A continuation, within 25 ms of A forecast, B forecast and
+actual B, and target clashes. Expect 4116 training cases,
+819 May cases and 17 active. May future counts 17, 8, 5, 4, 2, 0.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
