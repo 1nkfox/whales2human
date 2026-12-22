@@ -108,6 +108,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Waland2 · [#210](https://github.com/DenisSergeevitch/whales2human/pull/210) | [T-210](theories/current/recipient-sex.md) | Reuse [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) and [S19A](#s19a-retagged-deployment) from [T-49](theories/current/convergence.md) for paired openings, motion and roles. Add within-click pulse checks and the separate 091a/b comparison. Join [S196T](#s196t-tag-inventory) wearer sex and age by deployment date, ID and name. |
 | 2026-12-20 | @Waland2 · [#209](https://github.com/DenisSergeevitch/whales2human/pull/209) | [T-209](theories/failed/fourth-return.md) | Reuse [W04](discoveries/fourth-click.md) [S01](#s01-dominica-dialogues) development dialogues and [S04](#s04-may-recordings) first sheets for original click gaps, counts, roles, recent starts and rotations. Check wearer status with [S19A](#s19a-retagged-deployment) on seven tags as in [#114](theories/failed/masked.md). Reuse [#88](theories/failed/third-click.md) pulse comparisons on [four S04 FLACs](experiments/README.md#fourth-click-and-the-other-voice). No new data. |
 | 2026-12-20 | @Waland2 · [#211](https://github.com/DenisSergeevitch/whales2human/pull/211) | [W02 / T-211](theories/failed/long-return.md) | Reuse [W02](discoveries/dive.md) and [F05](theories/failed/fast-listener.md) inputs [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) for five-click openings, recent starts, pressure, pitch, speed and 20-minute returns. Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) for 103a, focal checks and pulse intervals. Check overlap with W02 and score later 10 Hz records separately. |
+| 2026-12-20 | @Waland2 · [#212](https://github.com/DenisSergeevitch/whales2human/pull/212) | [T-212](theories/current/stretch.md) | Reuse [#49](theories/current/convergence.md) inputs. Match [S01](#s01-dominica-dialogues) five-click prefixes on seven development dates and compare spans. Use [S06](#s06-depth-and-posture) v2 pressure, pitch and heading on 119a/b, 078a/c and 090a/b for prior motion and subsequent turns. Check [S19A](#s19a-retagged-deployment) focal credits and IPI1–5 with [S212P](#s212p-pulse-check). No new recordings. |
 | 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
 | 2026-12-20 | @siriusfreak · [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) | [Voice marker](theories/current/voice-marker.md), [W02 caveat](discoveries/dive.md) | [S19A](#s19a-retagged-deployment) · Per-click inter-pulse intervals, wearer names and focal flags for 3,933 codas. [S01](#s01-dominica-dialogues) · Row join for the launch locators. Counts and medians only; no rows redistributed. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
@@ -1194,6 +1195,19 @@ the multi-pulse structure of sperm whale coda clicks](https://doi.org/10.1121/1.
 [Indexed abstract](https://pubmed.ncbi.nlm.nih.gov/19275333/), version of
 record. Context for the orientation hypothesis only. Publisher terms
 apply. No figures, measurements or recordings reused.
+
+## S212P Pulse check
+
+**@KarimovDev with OpenAI Codex**, [T-90 paired alignment checks](https://github.com/KarimovDev/whales2human/blob/e8a561010713ce82a4bc7895291bb21c83cc9108/experiments/alignment-checks.md)
+(2026), [MIT](https://github.com/KarimovDev/whales2human/blob/e8a561010713ce82a4bc7895291bb21c83cc9108/LICENSE).
+Method credit only. [T-212](theories/current/stretch.md) applies
+the pulse-spacing screen to exact prefix matches in the same
+[S19A](#s19a-retagged-deployment) release. Use the median of at
+least three of the first five pulse intervals in 1–7 ms per view.
+Require at least ten other valid focal openings per reference,
+reference medians >0.20 ms apart and both views within 0.10 ms of
+the presumed caller's reference. These annotations do not establish
+an independent source identity. No third-party data or code bundled.
 
 ## Adding credit
 
