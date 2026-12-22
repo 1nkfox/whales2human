@@ -1801,6 +1801,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1135](https://github.com/DenisSergeevitch/whales2human/pull/1135). No discovery changed. [T-1135](theories/current/coda-1135.md) No tempo-matched case survived. The available comparison covers one location and two gap years.
 
+2026-12-22 · @weals-theater · [#1588](https://github.com/DenisSergeevitch/whales2human/pull/1588). No discovery changed. [T-1588](theories/failed/coda-1588.md) Giving the newer interval full weight minimized excess loss on these dates, but an older interval forecast B better on average. No inference about a listener.
+
 2026-12-22 · @weals-theater · [#818](https://github.com/DenisSergeevitch/whales2human/pull/818). No discovery changed. [T-818](theories/failed/coda-818.md) The step forecasts lost to simpler comparisons on previously examined dates.
 
 2026-12-22 · @weals-theater · [#812](https://github.com/DenisSergeevitch/whales2human/pull/812). No discovery changed. [T-812](theories/failed/coda-812.md) Two-to-one ratios failed against nearby ratios and shifting controls. The early H3 margin against C was out of reach. No physical reference was available.
