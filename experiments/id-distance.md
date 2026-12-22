@@ -70,13 +70,15 @@ scripts before running. The waveform replay uses adjacent s07-join-audit
 helpers. The scripts verify input and replay hashes.
 
 ```sh
+git fetch https://github.com/alitsvin/whales2human.git c9ee6374f7b2403bd139ad3f46ed9d5989c07e68 4a8b4ddde1323ccc2c9c090cfe780b99827a2622 64ce6ea30537d72dd0355a13a14c43d3ef1f2895
 wave=$(mktemp experiments/wave.XXXXXX)
-pulse=$(mktemp experiments/pulse.XXXXXX)
-unknown=$(mktemp experiments/unknown.XXXXXX)
 git show c9ee6374f7b2403bd139ad3f46ed9d5989c07e68:experiments/id_waveform.py > "$wave"
-git show 1d4b59bac759ffe3df9a3125f05b162c217c190d:experiments/id_pulse.py > "$pulse"
+pulse=$(mktemp experiments/pulse.XXXXXX)
+git show 4a8b4ddde1323ccc2c9c090cfe780b99827a2622:experiments/id_pulse.py > "$pulse"
+unknown=$(mktemp experiments/unknown.XXXXXX)
 git show 64ce6ea30537d72dd0355a13a14c43d3ef1f2895:experiments/id_unknown.py > "$unknown"
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_distance.py ../inputs "$wave" "$pulse" "$unknown"
+rm "$wave" "$pulse" "$unknown"
 ```
 
 After the prior replays, each count vector lists outsiders, outsiders
@@ -84,3 +86,5 @@ named, known trials, correct names, wrong known names, known abstentions,
 unsupported outsiders and unsupported known trials. The final six counts
 give removed and added decisions versus #1407 for outsider errors, known
 errors and correct names respectively.
+
+A separate implementation on the same extracted data reproduced the primary counts.
