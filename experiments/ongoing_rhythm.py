@@ -78,7 +78,11 @@ def sheets(files, may):
             marks[p.stem].append(
                 Mark(p.stem, i + 1, role, t[0], t[-1], tuple(b - a for a, b in pairwise(t)))
             )
-    assert marks.keys() == paths.keys() and all(m.valid for v in marks.values() for m in v)
+    assert marks.keys() == paths.keys()
+    for k, path in paths.items():
+        info = sf.info(path)
+        assert info.samplerate == (60000 if may else 96000)
+        assert all(m.valid and 0 <= m.start < m.end < info.duration for m in marks[k])
     return marks, paths
 
 
@@ -173,16 +177,15 @@ def transitions(rows, mask):
     return counts, eligible
 
 
-def comparison(deltas):
-    return [
-        round(x, 6)
-        for x in (
-            mean(abs(a) for a, b in deltas),
-            mean(abs(b) for a, b in deltas),
-            mean(abs(a) - abs(b) for a, b in deltas),
-            mean(a - b for a, b in deltas),
-        )
-    ]
+def metrics(pairs):
+    """Absolute log changes, their difference, then signed difference."""
+    case = mean(abs(a) for a, b in pairs)
+    control = mean(abs(b) for a, b in pairs)
+    return case, control, case - control, mean(a - b for a, b in pairs)
+
+
+def rounded(values):
+    return [round(float(x), 6) for x in values]
 
 
 def phrases(name, rows, audit, masked=True):
@@ -193,6 +196,7 @@ def phrases(name, rows, audit, masked=True):
         if not t.cue:
             controls[t.first.section, len(t.first.gaps)].append(t)
     used, days = set(), defaultdict(list)
+    balance = []
     for t in pool:
         if not t.cue:
             continue
@@ -206,6 +210,7 @@ def phrases(name, rows, audit, masked=True):
         if c:
             days[t.first.section[:5]].append((t.delta, c.delta))
             used.add(c)
+            balance.append([t.pause, c.pause, t.before, c.before])
         if audit:
 
             def detail(x):
@@ -237,19 +242,13 @@ def phrases(name, rows, audit, masked=True):
     )
     stats = []
     for d, pairs in sorted(days.items()):
-        print(d, len(pairs), comparison(pairs))
-        stats.append(
-            [
-                mean(f(a, b) for a, b in pairs)
-                for f in (
-                    lambda a, b: abs(a),
-                    lambda a, b: abs(b),
-                    lambda a, b: abs(a) - abs(b),
-                    lambda a, b: a - b,
-                )
-            ]
-        )
+        stats.append(metrics(pairs))
+        print(d, len(pairs), rounded(stats[-1]))
     if stats:
+        print(
+            "case/control pauses then prior gaps, seconds per match",
+            rounded(np.mean(balance, axis=0)),
+        )
         print(
             "matched",
             sum(map(len, days.values())),
@@ -315,7 +314,7 @@ def sources(root):
 
 
 def clip(path, marks, cue, offset, paired):
-    """Half-open power detection region with extra context for waveform matching."""
+    """Detect peaks inside the window. Keep extra samples for waveform matching."""
     info = sf.info(path)
     f = info.samplerate
     a, b = (round((t + offset) * f) for t in (cue.start, cue.end))
@@ -462,7 +461,7 @@ def summarize(label, results):
         sum("control" in r for r in both),
         "scored",
         len(matched),
-        comparison([(delta(r), delta(r["control"])) for r in matched]) if matched else "-",
+        rounded(metrics([(delta(r), delta(r["control"])) for r in matched])) if matched else "-",
     )
     for r in matched:
         if "tracks" in r:
@@ -496,6 +495,11 @@ def waveforms(root, audio, audit):
             f"paired {threshold} {shift}",
             [record(audio["S04"], q, audit, threshold, shift) for q in targets],
         )
+    # Post hoc coverage check. One or both sheets credit the local focal role.
+    # Do not pool these with the two putative outside codas.
+    for roles in ("01", "10", "11"):
+        others = [(get(a), get(b)) for a, b in links if a.focal + b.focal == roles]
+        summarize(f"other roles {roles}", [record(audio["S04"], q, audit, 0.4) for q in others])
     for name, (groups, _) in audio.items():
         for level in (0.45, 0.55):
             by = defaultdict(list)
@@ -513,6 +517,7 @@ def main():
     parser.add_argument("--audit", type=argparse.FileType("x"), help="Private JSONL, new file only")
     args = parser.parse_args()
     tables, audio = sources(args.root)
+    print("Scores: absolute logs for cue and control, excess, signed difference")
     for name, rows in tables.items():
         for masked in (True, False):
             phrases(name, rows, args.audit, masked)
