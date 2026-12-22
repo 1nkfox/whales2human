@@ -207,10 +207,14 @@ if __name__ == "__main__":
     if a.pacific:
         calls = load("pacific", a.pacific)
         blocks = sorted({c["block"] for c in calls})
-        drops = [("GAL 2013",), tuple(b for b in blocks if b.split()[1] in ("2007", "2008")
-                                     and b.split()[0] != "GAL")]
+        # The plan names Ogasawara 2007-2008 (JPN_Og). The first run also
+        # removed JPN_Ku and MNP 2007; that wider drop is kept as an extra line.
+        drops = [("GAL 2013",), ("JPN_Og 2007", "JPN_Og 2008")]
+        wider = tuple(b for b in blocks if b.split()[1] in ("2007", "2008")
+                      and b.split()[0] != "GAL")
         print("blocks with forecasts:", sorted({c["block"] for c in calls if c["k"]}))
-        rows, ex, ci = report(calls, "S02 Pacific (peers from other years)", drops, a.groups)
+        rows, ex, ci = report(calls, "S02 Pacific (peers from other years)",
+                              drops + [wider], a.groups)
         print("  VERDICT (pre-declared):", verdict(rows, ex, ci, drops))
         sensitivities(calls)
     if a.dominica:
