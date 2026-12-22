@@ -957,12 +957,14 @@ def fit_logreg_irls(
     y: np.ndarray,
     sample_weights: np.ndarray,
     reg: float = L2_REG,
-    max_iter: int = IRLS_MAX_ITER,
+    max_iter: int = 50,
     tol: float = IRLS_TOL,
-) -> dict[str, np.ndarray]:
-    """Fit L2-regularized logistic regression via exact Newton-IRLS.
+) -> dict[str, Any]:
+    """Fit L2-regularized logistic regression via safeguarded Newton-IRLS.
 
     Features are standardized strictly on the training fold. Intercept is unpenalized.
+    Uses exact unclipped log-loss objective, overflow-safe sigmoid, Armijo backtracking,
+    and relative gradient-norm convergence verification (raises RuntimeError on stall).
     """
     n, d = X.shape
     mu = np.mean(X, axis=0)
@@ -981,11 +983,29 @@ def fit_logreg_irls(
     beta = np.zeros(d + 1, dtype=np.float64)
     y_f = y.astype(np.float64)
     sw = sample_weights.astype(np.float64)
+    sw_sum = max(1.0, float(np.sum(sw)))
 
-    for _ in range(max_iter):
-        z = np.clip(Xa @ beta, -30.0, 30.0)
-        p = 1.0 / (1.0 + np.exp(-z))
+    def _obj(b: np.ndarray) -> tuple[float, np.ndarray]:
+        z_v = Xa @ b
+        nll = float(np.sum(sw * (np.logaddexp(0.0, z_v) - y_f * z_v)))
+        return nll + 0.5 * reg * float(np.dot(b[1:], b[1:])), z_v
+
+    cur_obj, z = _obj(beta)
+    converged = False
+    n_iters = 0
+    grad_inf = float("inf")
+    grad_rel = float("inf")
+
+    for it in range(1, max_iter + 1):
+        n_iters = it
+        p = _sigmoid(z)
         grad = Xa.T @ (sw * (p - y_f)) + reg_vec * beta
+        grad_inf = float(np.max(np.abs(grad)))
+        grad_rel = grad_inf / sw_sum
+        if grad_rel < tol:
+            converged = True
+            break
+
         w_diag = sw * np.maximum(p * (1.0 - p), 1e-9)
         H = (Xa * w_diag[:, None]).T @ Xa
         H[np.arange(d + 1), np.arange(d + 1)] += reg_vec
@@ -994,19 +1014,52 @@ def fit_logreg_irls(
             step = np.linalg.solve(H, grad)
         except np.linalg.LinAlgError:
             step = np.linalg.lstsq(H, grad, rcond=None)[0]
-        beta -= step
-        if float(np.max(np.abs(step))) < tol:
+
+        g_dot_s = float(np.dot(grad, step))
+        alpha = 1.0
+        new_beta = beta - step
+        new_obj, new_z = _obj(new_beta)
+        obj_tol = 1e-12 * max(1.0, abs(cur_obj))
+        while new_obj > cur_obj - 1e-4 * alpha * max(g_dot_s, 0.0) + obj_tol and alpha > 1e-10:
+            alpha *= 0.5
+            new_beta = beta - alpha * step
+            new_obj, new_z = _obj(new_beta)
+
+        max_step = float(alpha * np.max(np.abs(step)))
+        beta = new_beta
+        cur_obj = new_obj
+        z = new_z
+
+        p_new = _sigmoid(z)
+        grad_new = Xa.T @ (sw * (p_new - y_f)) + reg_vec * beta
+        grad_inf = float(np.max(np.abs(grad_new)))
+        grad_rel = grad_inf / sw_sum
+        if max_step < tol and grad_rel < 1e-6:
+            converged = True
             break
 
-    return {"mu": mu, "sd": sd, "beta": beta}
+    if not converged:
+        raise RuntimeError(
+            f"Linear Newton-IRLS failed to converge after {n_iters} iters "
+            f"(grad_inf={grad_inf:.3e}, grad_rel={grad_rel:.3e})"
+        )
+
+    return {
+        "mu": mu,
+        "sd": sd,
+        "beta": beta,
+        "n_iters": int(n_iters),
+        "converged": bool(converged),
+        "grad_inf": float(grad_inf),
+        "grad_rel": float(grad_rel),
+    }
 
 
-def predict_logreg(model: dict[str, np.ndarray], X: np.ndarray) -> np.ndarray:
+def predict_logreg(model: dict[str, Any], X: np.ndarray) -> np.ndarray:
     if len(X) == 0:
         return np.empty(0, dtype=np.float64)
     Xs = (X - model["mu"]) / model["sd"]
-    z = np.clip(model["beta"][0] + Xs @ model["beta"][1:], -30.0, 30.0)
-    return 1.0 / (1.0 + np.exp(-z))
+    return _sigmoid(model["beta"][0] + Xs @ model["beta"][1:])
 
 
 def build_balanced_date_weights(
@@ -1339,10 +1392,10 @@ def build_file_attribution_bundle(
     d_left = np.abs(raw_ts_sorted[left_raw] - all_ts)
     sw_to_raw_idx = np.where(d_left < d_cur, left_raw, pos_raw)
     max_align_err = float(np.max(np.abs(raw_ts_sorted[sw_to_raw_idx] - all_ts)))
-    if max_align_err > 1e-4:
+    if max_align_err >= 0.5 / float(FS):
         raise RuntimeError(
             f"Raw mono-Ch1 trigger alignment mismatch on {filename}: "
-            f"max_align_err={max_align_err:.6f}s (> 1e-4s)"
+            f"max_align_err={max_align_err:.6f}s (>= {0.5 / float(FS):.6f}s)"
         )
 
     # Identify active multi-whale overlap clicks (both >= 15 deg primary & >= 25 deg strict)
@@ -1553,6 +1606,10 @@ def run_lodo_models(
 
     probs_by_date: dict[str, dict[str, np.ndarray]] = {m: {} for m in model_names}
     metrics_by_date: dict[str, dict[str, dict[str, float]]] = {m: {} for m in model_names}
+    fit_stats: dict[str, dict[str, Any]] = {
+        m: {"n_converged_folds": 0, "max_iters": 0, "max_grad_rel": 0.0}
+        for m in model_names
+    }
 
     for d_test in eligible_dates:
         train_dates = [d for d in eligible_dates if d != d_test]
@@ -1568,6 +1625,10 @@ def run_lodo_models(
             X_tr = np.vstack([X_by_date[m][d] for d in train_dates])
             X_te = X_by_date[m][d_test]
             clf = fit_logreg_irls(X_tr, y_tr, sw_tr, reg=L2_REG)
+            fs = fit_stats[m]
+            fs["n_converged_folds"] += int(bool(clf["converged"]))
+            fs["max_iters"] = max(fs["max_iters"], int(clf["n_iters"]))
+            fs["max_grad_rel"] = max(fs["max_grad_rel"], float(clf["grad_rel"]))
             p_te = predict_logreg(clf, X_te)
             probs_by_date[m][d_test] = p_te
             metrics_by_date[m][d_test] = compute_binary_metrics(y_te, p_te)
@@ -1576,6 +1637,7 @@ def run_lodo_models(
         "y_by_date": y_by_date,
         "probs_by_date": probs_by_date,
         "metrics_by_date": metrics_by_date,
+        "fit_stats": fit_stats,
     }
 
 
@@ -2822,16 +2884,22 @@ def evaluate_cohort(
     }
 
     if cohort == "eval" and tracker_backend == "primary1060":
-        out_payload["post_review_diagnostics"] = run_post_review_diagnostics(
-            file_records=file_records,
-            calibrations=calibrations,
-            date_bundles=date_bundles,
-            eligible_dates=eligible_dates,
-            lodo=lodo,
-            subgroups=subgroups,
-            streaming_summary=streaming_summary,
-            scale_to_n_samples=scale_to_n_samples,
-        )
+        if not calib_all_ok:
+            out_payload["post_review_diagnostics"] = {
+                "skipped": True,
+                "reason": "calibration_failed",
+            }
+        else:
+            out_payload["post_review_diagnostics"] = run_post_review_diagnostics(
+                file_records=file_records,
+                calibrations=calibrations,
+                date_bundles=date_bundles,
+                eligible_dates=eligible_dates,
+                lodo=lodo,
+                subgroups=subgroups,
+                streaming_summary=streaming_summary,
+                scale_to_n_samples=scale_to_n_samples,
+            )
         out_payload["meta"]["elapsed_s"] = round(time.time() - t0, 2)
 
     return out_payload
@@ -2861,6 +2929,13 @@ def run_post_review_diagnostics(
     scale_to_n_samples: bool = True,
 ) -> dict[str, Any]:
     """Run all 8 scripted post-review exploratory diagnostics on primary1060 --eval."""
+    if not calibrations or not all(
+        c.get("passed") and c.get("L_eff_m") is not None for c in calibrations.values()
+    ):
+        return {
+            "skipped": True,
+            "reason": "calibration_failed",
+        }
     t_diag = time.time()
     mod1060 = load_1060_module("primary1060")
     rec_by_filename = {rec["filename"]: rec for rec in file_records}
@@ -3056,15 +3131,19 @@ def run_post_review_diagnostics(
             dists = np.linalg.norm(sp_vecs[vi] - sp_vecs[ui], axis=1)
             lloyd_aucs[h_m].append(_roc_auc_tie_avg(y_s, -dists))
 
-    med_diff_deg_mean = float(np.mean(med_diff_list)) if med_diff_list else 1.1
+    med_diff_deg_mean: float | None = float(np.mean(med_diff_list)) if med_diff_list else None
     phase_7p5k_ble = float(2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(1.9)) / 1494.2))
     phase_7p5k_sav = float(2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(1.9)) / 1488.1))
-    phase_7p5k_ble_med = float(
-        2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(med_diff_deg_mean)) / 1494.2)
-    )
-    phase_7p5k_sav_med = float(
-        2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(med_diff_deg_mean)) / 1488.1)
-    )
+    if med_diff_deg_mean is not None:
+        phase_7p5k_ble_med: float | None = float(
+            2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(med_diff_deg_mean)) / 1494.2)
+        )
+        phase_7p5k_sav_med: float | None = float(
+            2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(med_diff_deg_mean)) / 1488.1)
+        )
+    else:
+        phase_7p5k_ble_med = None
+        phase_7p5k_sav_med = None
     same_elevation_lloyds_mirror = {
         "n_dates": len(same_el_dates),
         "dates": same_el_dates,
@@ -3329,6 +3408,9 @@ def run_post_review_diagnostics(
         bers = np.array([lodo_unsc["metrics_by_date"][m][d]["ber"] for d in eligible_dates], dtype=np.float64)
         aucs = np.array([lodo_unsc["metrics_by_date"][m][d]["auc"] for d in eligible_dates], dtype=np.float64)
         unsc_models[m] = {
+            "n_converged_folds": lodo_unsc["fit_stats"][m]["n_converged_folds"],
+            "max_newton_iters": lodo_unsc["fit_stats"][m]["max_iters"],
+            "max_grad_rel": lodo_unsc["fit_stats"][m]["max_grad_rel"],
             "ber": summarize_date_values(bers),
             "auc": summarize_date_values(aucs),
         }
@@ -3930,6 +4012,49 @@ def run_selftest() -> dict[str, Any]:
         f"poly2 extreme-outlier convergence failed: max_abs_z={max_abs_z_out:.2f}, "
         f"converged={clf_p2_out['converged']}, iters={clf_p2_out['n_iters']}, grad_rel={clf_p2_out['grad_rel']:.3e}"
     )
+    # Safeguarded linear fit_logreg_irls counterexample (w_sum=15.0 extreme outliers that diverged without line search)
+    rng_lin = np.random.default_rng(909)
+    X_lin_out = np.vstack([
+        np.column_stack([rng_lin.normal(-2.5, 0.25, 150), rng_lin.normal(-2.5, 0.25, 150)]),
+        np.column_stack([rng_lin.normal(+2.5, 0.25, 150), rng_lin.normal(+2.5, 0.25, 150)]),
+        np.array([[30.0, 30.0], [-30.0, -30.0]]),
+    ])
+    y_lin_out = np.concatenate([
+        np.zeros(150, dtype=np.int64),
+        np.ones(150, dtype=np.int64),
+        np.array([0, 1], dtype=np.int64),
+    ])
+    sw_lin_out = np.full(len(y_lin_out), 15.0 / len(y_lin_out), dtype=np.float64)
+    sw_lin_out[-2:] = 2.0
+    sw_lin_out *= 15.0 / float(np.sum(sw_lin_out))
+    clf_lin_out = fit_logreg_irls(X_lin_out, y_lin_out, sw_lin_out, reg=L2_REG)
+    # Cross-check exact optimality against scipy BFGS on standardized features
+    Xs_lo = (X_lin_out - clf_lin_out["mu"]) / clf_lin_out["sd"]
+    Xa_lo = np.column_stack([np.ones(len(y_lin_out)), Xs_lo])
+    def _lin_obj_bfgs(b: np.ndarray) -> float:
+        zv = Xa_lo @ b
+        return float(np.sum(sw_lin_out * (np.logaddexp(0.0, zv) - y_lin_out * zv))) + 0.5 * L2_REG * float(np.dot(b[1:], b[1:]))
+    res_bfgs = optimize.minimize(_lin_obj_bfgs, np.zeros(3), method="BFGS")
+    obj_irls_lo = _lin_obj_bfgs(clf_lin_out["beta"])
+    assert clf_lin_out["converged"] and clf_lin_out["grad_rel"] < 1e-6 and abs(obj_irls_lo - float(res_bfgs.fun)) < 1e-6, (
+        f"Linear safeguarded IRLS outlier check failed: obj_irls={obj_irls_lo:.6f}, obj_bfgs={res_bfgs.fun:.6f}, "
+        f"grad_rel={clf_lin_out['grad_rel']:.3e}"
+    )
+
+    # Guard check: failed calibration (L_eff_m=None) skips post_review_diagnostics cleanly without crashing
+    diag_failed_cal = run_post_review_diagnostics(
+        file_records=[],
+        calibrations={"amar679": {"passed": False, "L_eff_m": None}},
+        date_bundles={},
+        eligible_dates=[],
+        lodo={},
+        subgroups={},
+        streaming_summary={},
+    )
+    assert diag_failed_cal == {"skipped": True, "reason": "calibration_failed"}, (
+        f"Failed calibration did not cleanly skip post_review_diagnostics: {diag_failed_cal}"
+    )
+
     # Singleton summarize_date_values edge guard (n == 1 -> sd/se/ci95 are None)
     s_one = summarize_date_values(np.array([0.2], dtype=np.float64))
     assert s_one["sd"] is None and s_one["se"] is None and s_one["ci95"] is None
@@ -3943,11 +4068,15 @@ def run_selftest() -> dict[str, Any]:
         "outlier_converged": clf_p2_out["converged"],
         "outlier_iters": clf_p2_out["n_iters"],
         "outlier_grad_rel": clf_p2_out["grad_rel"],
+        "linear_outlier_obj_diff_vs_bfgs": abs(obj_irls_lo - float(res_bfgs.fun)),
+        "linear_outlier_iters": clf_lin_out["n_iters"],
+        "failed_calib_diag_guard": True,
     }
     print(
-        f"  [PASS] Pure-NumPy poly2 interaction & extreme-outlier convergence check "
+        f"  [PASS] Pure-NumPy safeguarded linear/poly2 outlier convergence & failed-calib diag guard "
         f"(XOR lin={ber_lin_xor:.4f} -> poly2={ber_p2_xor:.4f}, iters={clf_p2_xor['n_iters']}; "
-        f"outlier max|z|={max_abs_z_out:.1f}, iters={clf_p2_out['n_iters']}, grad_rel={clf_p2_out['grad_rel']:.2e})",
+        f"poly2 outlier max|z|={max_abs_z_out:.1f}, iters={clf_p2_out['n_iters']}; "
+        f"lin outlier w_sum=15 vs BFGS diff={abs(obj_irls_lo - float(res_bfgs.fun)):.2e})",
         flush=True,
     )
 
@@ -4102,67 +4231,73 @@ def print_cohort_summary(res: dict[str, Any], details: bool = False) -> None:
 
     if "post_review_diagnostics" in res:
         pd = res["post_review_diagnostics"]
-        print(f"\n--- Post-Review Exploratory Diagnostics (elapsed={pd['elapsed_s']}s) ---")
-        ab = pd["spec_vs_ipi_ablation"]["models"]
-        print(
-            f"  SPEC vs IPI ablation: M_ICI_AMP={ab['M_ICI_AMP']['ber']['mean']:.4f}, "
-            f"M_ICI_AMP_IPI={ab['M_ICI_AMP_IPI']['ber']['mean']:.4f}, "
-            f"M_ICI_AMP_SPEC={ab['M_ICI_AMP_SPEC']['ber']['mean']:.4f}, "
-            f"M_ALL={ab['M_ALL']['ber']['mean']:.4f}"
-        )
-        p2 = pd["nonlinear_poly2_lodo"]
-        print(
-            f"  Poly2 LODO (pure NumPy): M_ICI={p2['models']['M_ICI']['ber']['mean']:.4f}, "
-            f"M_ICI_AMP={p2['models']['M_ICI_AMP']['ber']['mean']:.4f}, "
-            f"M_ALL={p2['models']['M_ALL']['ber']['mean']:.4f} "
-            f"(ΔBER_AMP={p2['contrasts']['delta_ber_amp']['mean']:+.4f}, "
-            f"ΔBER_SPEC={p2['contrasts']['delta_ber_spec']['mean']:+.4f})"
-        )
-        rf = pd["true_lodo_refits"]
-        print(
-            f"  True LODO refits: drop_0501={rf['drop_2019_05_01_refit']['delta_ber_amp']['mean']:+.4f}, "
-            f"excl_ADEON4_SAV={rf['exclude_adeon4_sav_refit']['delta_ber_amp']['mean']:+.4f}"
-        )
-        lm = pd["same_elevation_lloyds_mirror"]
-        print(
-            f"  Same-el Lloyd's mirror (n={lm['n_dates']}): med|Δel| {lm['median_abs_del_same_deg']['mean']:.3f}° vs "
-            f"{lm['median_abs_del_diff_deg']['mean']:.3f}°, AUC(-|Δel|)={lm['auc_neg_abs_del']['mean']:.4f}, "
-            f"Lloyd AUC h=0.5/1.0/2.0m = "
-            f"{lm['lloyds_mirror_auc_by_height_m']['0.5']['mean']:.4f} / "
-            f"{lm['lloyds_mirror_auc_by_height_m']['1.0']['mean']:.4f} / "
-            f"{lm['lloyds_mirror_auc_by_height_m']['2.0']['mean']:.4f}"
-        )
-        rs = pd["raw_mono_ch1_trigger_streaming"]
-        print(
-            f"  Raw mono-Ch1 AMP streaming ({rs['n_sw_clicks_scored_dates']}/{rs['n_raw_mono_triggers_scored_dates']}="
-            f"{rs['sw_fraction_of_raw_triggers']*100:.1f}%): "
-            f"win64 Hung={rs['win64_amp_pk']['hungarian_acc']['mean']:.4f} "
-            f"ARI={rs['win64_amp_pk']['ari']['mean']:.4f} Sw={rs['win64_amp_pk']['switch_rate']['mean']:.4f} "
-            f"FS={rs['win64_amp_pk']['false_split_rate']['mean']:.4f} | "
-            f"exact_pk Hung={rs['exact_peak_sample']['hungarian_acc']['mean']:.4f} "
-            f"ARI={rs['exact_peak_sample']['ari']['mean']:.4f} Sw={rs['exact_peak_sample']['switch_rate']['mean']:.4f} "
-            f"FS={rs['exact_peak_sample']['false_split_rate']['mean']:.4f}"
-        )
-        o2 = pd["amar384_tau13_and_xz_swap_and_o2_median"]["checker1060_o2_median_rotation_shift"]
-        xz = pd["amar384_tau13_and_xz_swap_and_o2_median"]["xz_swap_2020_06_08"]
-        print(
-            f"  2020-06-08 X<->Z swap: {xz['orig_n_clusters']} ({xz['orig_n_clicks']}) -> "
-            f"{xz['xz_swap_n_clusters']} ({xz['xz_swap_n_clicks']}); "
-            f"checker1060 O(2) 45° az shift={o2['az_shift_45deg']:+.5f}° ({o2['n_clusters_phi0']}->{o2['n_clusters_phi45']} cl)"
-        )
-        uw = pd["unscaled_date_weights_lodo"]
-        ua = uw["contrasts"]["delta_ber_amp"]
-        us = uw["contrasts"]["delta_ber_spec"]
-        print(
-            f"  Literal Plan:80 unscaled weights (sum={uw['weight_sum_per_fold']:.1f}, "
-            f"L2_scale={uw['effective_l2_scale_factor']:.0f}x): "
-            f"M_ICI={uw['models']['M_ICI']['ber']['mean']:.4f}, "
-            f"M_ICI_AMP={uw['models']['M_ICI_AMP']['ber']['mean']:.4f}, "
-            f"M_ALL={uw['models']['M_ALL']['ber']['mean']:.4f}, "
-            f"ΔBER_AMP={ua['mean']:+.4f} [{ua['ci95'][0]:+.4f}, {ua['ci95'][1]:+.4f}] "
-            f"({ua['n_positive_dates']}/{uw['n_dates']} pos, p={ua['p_date_2sided']:.5f}), "
-            f"ΔBER_SPEC={us['mean']:+.4f} (p={us['p_date_2sided']:.5f})"
-        )
+        if pd.get("skipped"):
+            print(f"\n--- Post-Review Exploratory Diagnostics SKIPPED ({pd.get('reason')}) ---")
+        else:
+            print(f"\n--- Post-Review Exploratory Diagnostics (elapsed={pd['elapsed_s']}s) ---")
+            ab = pd["spec_vs_ipi_ablation"]["models"]
+            print(
+                f"  SPEC vs IPI ablation: M_ICI_AMP={ab['M_ICI_AMP']['ber']['mean']:.4f}, "
+                f"M_ICI_AMP_IPI={ab['M_ICI_AMP_IPI']['ber']['mean']:.4f}, "
+                f"M_ICI_AMP_SPEC={ab['M_ICI_AMP_SPEC']['ber']['mean']:.4f}, "
+                f"M_ALL={ab['M_ALL']['ber']['mean']:.4f}"
+            )
+            p2 = pd["nonlinear_poly2_lodo"]
+            print(
+                f"  Poly2 LODO (pure NumPy): M_ICI={p2['models']['M_ICI']['ber']['mean']:.4f}, "
+                f"M_ICI_AMP={p2['models']['M_ICI_AMP']['ber']['mean']:.4f}, "
+                f"M_ALL={p2['models']['M_ALL']['ber']['mean']:.4f} "
+                f"(ΔBER_AMP={p2['contrasts']['delta_ber_amp']['mean']:+.4f}, "
+                f"ΔBER_SPEC={p2['contrasts']['delta_ber_spec']['mean']:+.4f})"
+            )
+            rf = pd["true_lodo_refits"]
+            print(
+                f"  True LODO refits: drop_0501={rf['drop_2019_05_01_refit']['delta_ber_amp']['mean']:+.4f}, "
+                f"excl_ADEON4_SAV={rf['exclude_adeon4_sav_refit']['delta_ber_amp']['mean']:+.4f}"
+            )
+            lm = pd["same_elevation_lloyds_mirror"]
+            if lm["n_dates"] > 0:
+                print(
+                    f"  Same-el Lloyd's mirror (n={lm['n_dates']}): med|Δel| {lm['median_abs_del_same_deg']['mean']:.3f}° vs "
+                    f"{lm['median_abs_del_diff_deg']['mean']:.3f}°, AUC(-|Δel|)={lm['auc_neg_abs_del']['mean']:.4f}, "
+                    f"Lloyd AUC h=0.5/1.0/2.0m = "
+                    f"{lm['lloyds_mirror_auc_by_height_m']['0.5']['mean']:.4f} / "
+                    f"{lm['lloyds_mirror_auc_by_height_m']['1.0']['mean']:.4f} / "
+                    f"{lm['lloyds_mirror_auc_by_height_m']['2.0']['mean']:.4f}"
+                )
+            else:
+                print("  Same-el Lloyd's mirror (n=0): none eligible")
+            rs = pd["raw_mono_ch1_trigger_streaming"]
+            print(
+                f"  Raw mono-Ch1 AMP streaming ({rs['n_sw_clicks_scored_dates']}/{rs['n_raw_mono_triggers_scored_dates']}="
+                f"{rs['sw_fraction_of_raw_triggers']*100:.1f}%): "
+                f"win64 Hung={rs['win64_amp_pk']['hungarian_acc']['mean']:.4f} "
+                f"ARI={rs['win64_amp_pk']['ari']['mean']:.4f} Sw={rs['win64_amp_pk']['switch_rate']['mean']:.4f} "
+                f"FS={rs['win64_amp_pk']['false_split_rate']['mean']:.4f} | "
+                f"exact_pk Hung={rs['exact_peak_sample']['hungarian_acc']['mean']:.4f} "
+                f"ARI={rs['exact_peak_sample']['ari']['mean']:.4f} Sw={rs['exact_peak_sample']['switch_rate']['mean']:.4f} "
+                f"FS={rs['exact_peak_sample']['false_split_rate']['mean']:.4f}"
+            )
+            o2 = pd["amar384_tau13_and_xz_swap_and_o2_median"]["checker1060_o2_median_rotation_shift"]
+            xz = pd["amar384_tau13_and_xz_swap_and_o2_median"]["xz_swap_2020_06_08"]
+            print(
+                f"  2020-06-08 X<->Z swap: {xz['orig_n_clusters']} ({xz['orig_n_clicks']}) -> "
+                f"{xz['xz_swap_n_clusters']} ({xz['xz_swap_n_clicks']}); "
+                f"checker1060 O(2) 45° az shift={o2['az_shift_45deg']:+.5f}° ({o2['n_clusters_phi0']}->{o2['n_clusters_phi45']} cl)"
+            )
+            uw = pd["unscaled_date_weights_lodo"]
+            ua = uw["contrasts"]["delta_ber_amp"]
+            us = uw["contrasts"]["delta_ber_spec"]
+            print(
+                f"  Literal Plan:80 unscaled weights (sum={uw['weight_sum_per_fold']:.1f}, "
+                f"L2_scale={uw['effective_l2_scale_factor']:.0f}x): "
+                f"M_ICI={uw['models']['M_ICI']['ber']['mean']:.4f}, "
+                f"M_ICI_AMP={uw['models']['M_ICI_AMP']['ber']['mean']:.4f}, "
+                f"M_ALL={uw['models']['M_ALL']['ber']['mean']:.4f}, "
+                f"ΔBER_AMP={ua['mean']:+.4f} [{ua['ci95'][0]:+.4f}, {ua['ci95'][1]:+.4f}] "
+                f"({ua['n_positive_dates']}/{uw['n_dates']} pos, p={ua['p_date_2sided']:.5f}), "
+                f"ΔBER_SPEC={us['mean']:+.4f} (p={us['p_date_2sided']:.5f})"
+            )
 
     if details:
         print("\n--- Per-Date Breakdown ---")
