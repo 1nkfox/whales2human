@@ -100,5 +100,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Remembering an onset](when-known.md) | After three marks, only 12/83 return bins could change age band under rotations. Seek localized pairs with different predictions and known coverage. |
 | [T-563 Sparring direction](sparring-sign.md) | Test tempo direction against spontaneous reversals on independent tracks. Only three resolved forecasts in scene 8, all for Ali. |
 | [T02 · Order of close starts](join-order.md) | Synchronized, independently located calls with a measured onset recognition delay. Does the wearer lead beyond shared activity? |
+| [T-572 · Next swing](swing.md) | Compare pitch excursions and glides on synchronized tags across dive directions. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

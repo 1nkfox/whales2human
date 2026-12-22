@@ -306,6 +306,7 @@
 | T-563 | [T-563 Sparring direction](theories/current/sparring-sign.md) | Check direction against reversal with independent tracks and precise times. | @TeaOwl · [#563](https://github.com/DenisSergeevitch/whales2human/pull/563) |
 | T-570 | [T-570](theories/failed/peak-order.md) Peak order | Retired adjustment. Test verified arrivals on new paired tags. | @Oyshoboy · [#570](https://github.com/DenisSergeevitch/whales2human/pull/570) |
 | T-571 | [Final buzz minute](theories/failed/final-buzz.md) | Retired. Seek localized pairs before ascent. | @Oyshoboy · [#571](https://github.com/DenisSergeevitch/whales2human/pull/571) |
+| T-572 | [Next swing](theories/current/swing.md) | Test call and control shrinkage on synchronized tags. | @Oyshoboy · [#572](https://github.com/DenisSergeevitch/whales2human/pull/572) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
@@ -756,3 +757,4 @@ Add one dated row per PR. Use the actual PR link and owner. Preserve earlier row
 | 2026-12-21 | [T-569](theories/failed/reciprocal.md) | @Oyshoboy | [#569](https://github.com/DenisSergeevitch/whales2human/pull/569) | Does overlap reverse at the next start? | 303/851, Brier 0.204051 vs joint 0.202864 and own 0.197968. 485/499 shifts did at least as well. | Retired. Verify paths and movement on fresh paired tags. | [S01](SOURCES.md#s01-dominica-dialogues) |
 | 2026-12-21 | [T-570](theories/failed/peak-order.md) | @Oyshoboy | [#570](https://github.com/DenisSergeevitch/whales2human/pull/570) | Stroke peak before displacement peak after a buzz? | Brier .167655 vs .167085 history | Retire. Seek paired arrival times. | S160W |
 | 2026-12-21 | [T-571](theories/failed/final-buzz.md) | @Oyshoboy | [#571](https://github.com/DenisSergeevitch/whales2human/pull/571) | Does A’s lull predict B’s last buzz minute? | 52/964 finals. Shared Brier .036452 vs .036618 with lull. | Retire. Test before ascent on new pairs. | [S160W](SOURCES.md#s160w-norway-2019-paired-tags) |
+| 2026-12-21 | [T-572](theories/current/swing.md) | @Oyshoboy | [#572](https://github.com/DenisSergeevitch/whales2human/pull/572) | Does another voice predict a smaller swing? | 9 complete pairs on four dates, error 4.806° vs 3.651° with reduction. | Inconclusive below 15 pairs. Test verified cycles and glides on new pairs. | S01, S06, S19A |

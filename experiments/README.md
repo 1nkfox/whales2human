@@ -13522,3 +13522,28 @@ Read the first block for 60 s, second for 120 s, then both allowing
 stale endpoints. The independent primary check prints 964, 52 finals,
 5 before substantial ascent and mean scores .035833, .036452, .036618.
 
+## Next swing
+
+[T-572 evidence](../theories/current/swing.md) · [Frozen plan](swing-plan.md).
+Use Python 3.12.8 with NumPy 2.0.1 and SciPy 1.18.0. Set D and download
+[S01](#start-with-one-file) as above. From [S06 v2](#dive-forecasts)
+place just the seven files below in "$D/S06" (hashes in [inputs.sha256](inputs.sha256)).
+Get the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV unchanged.
+The scorer verifies all nine hashes. No manual scoring.
+
+```sh
+grep -E 'S06/sw(14_(106a|114b|119a)|15_(061b|078a|085a|090a))prh10.mat' experiments/inputs.sha256
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/roles.csv"
+python3 -I experiments/swing.py "$D" > "$D/swing.txt"
+grep -E '^(pair|summary)' "$D/swing.txt"
+python3 -I experiments/swing_check.py "$D" "$D/swing.txt"
+```
+
+Pair columns give tag, S01 row (header 1), decision and control sample,
+direction (+1 descending), actual and control swings, history forecast,
+cue forecast and error reduction. Missing flags are cue then control.
+Summary 0 gives 9 pairs on 4 dates, 4.806° vs 3.651°. ±5 shifts sensor
+samples and −300 moves openings 30 s earlier. The checker reads all 13
+locators, including four incomplete pairs, and reports the two main errors
+then prior median and reduced median errors on cues and controls.
+

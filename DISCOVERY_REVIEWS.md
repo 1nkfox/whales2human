@@ -677,3 +677,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-21 · [#571](https://github.com/DenisSergeevitch/whales2human/pull/571) · No discovery changed. The [T-571](theories/failed/final-buzz.md) lull raised prediction error on reused tags and passes no listener check.
 
+*Reviewed 2026-12-21 in [#572](https://github.com/DenisSergeevitch/whales2human/pull/572). No discovery changed. [T-572](theories/current/swing.md) had nine complete pairs against 15 required. Reducing forecasts helped at control times too. No listener check passed.*
+
