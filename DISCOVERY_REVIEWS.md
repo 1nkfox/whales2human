@@ -769,3 +769,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#640](https://github.com/DenisSergeevitch/whales2human/pull/640). No discovery changed. [T-640 Vertical path](theories/current/vertical-path.md) shows compatibility at hypothetical allowances, with no independent source confirmation.*
 
+*Reviewed 2026-12-21 in [#642](https://github.com/DenisSergeevitch/whales2human/pull/642). No discovery changed. The [T-642 forecast](theories/current/expected-turn.md) met its average targets on reused recordings but lost on marked returns on every later date. Gaps in annotation cannot establish silence. The listener stage remains open.*
+

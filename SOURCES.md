@@ -468,6 +468,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#637](https://github.com/DenisSergeevitch/whales2human/pull/637) | [T-637](theories/failed/second-attempt.md) | Reuse [S01](#s01-dominica-dialogues), Sharma et al., Project CETI and DSWP. Dialogue REC, Whale, TsTo, nClicks and intervals, one tag per date. Rebuild local role triples, intervening-start flags, matches and previous and next opening errors. No source rows redistributed. |
 | 2026-12-21 | @weals-theater · [#638](https://github.com/DenisSergeevitch/whales2human/pull/638) | [T-638](theories/current/reply-bend.md) | Reuse [S19A](#s19a-retagged-deployment), Assayag et al. (2026), DSWP recordings, all 14 dates. Match onset times, counts, gaps and focal labels by tag and excerpt. Bound delay curvature and check pulse medians. No raw rows redistributed. |
 | 2026-12-21 | @TeaOwl · [#640](https://github.com/DenisSergeevitch/whales2human/pull/640) | [T-640 Vertical path](theories/current/vertical-path.md) | Reuse [S19A](#s19a-retagged-deployment), [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues) via [#297](https://github.com/DenisSergeevitch/whales2human/pull/297). Compare paired arrival intervals with the vertical separation at each click, preserving date and recording groups. |
+| 2026-12-21 | @ormeilu · [#642](https://github.com/DenisSergeevitch/whales2human/pull/642) | [T-642 · Expected returns and turning](theories/current/expected-turn.md) | Reuse [T-336](theories/failed/three-click-pitch.md) sources. [S19A](#s19a-retagged-deployment) local roles, starts, gap lists and pulse spacing for projection and attribution checks. [S06](#s06-depth-and-posture) v2 pressure and orientation on [ten dates](experiments/README.md#expected-returns-and-turning). [S01](#s01-dominica-dialogues) roles and recording IDs for the audit. [SP3](#sp3-attribution-methods) pulse comparison. [S642M](#s642m-turning-comparisons) for earlier tests and conventions. No source rows or sensor files redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3546,6 +3547,20 @@ annotations. Tab-delimited export SHA-256
 [T-577](theories/failed/first-down.md) compares deployment spans
 and segment coverage by Event, Spec ID, Date/Time, DDU and dive
 phase. No buzz scoring, locations or source rows distributed.
+
+## S642M Turning comparisons
+
+Project methods (2026), read as background for [T-642](theories/current/expected-turn.md).
+@lazarevtill's [#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+([revision](https://github.com/lazarevtill/whales2human/commit/bf7fda791578f0b717482478ec27681b58f63890))
+suggested the 2–4 s interval and testing earlier movement. @weals-theater's
+[#453](https://github.com/DenisSergeevitch/whales2human/pull/453)
+([revision](https://github.com/weals-theater/whales2human/commit/900688f74223f054cc0958ae1f828d936ac8a9a2))
+motivated path rotation with reversed pitch. Compare @vezmenov's
+[paired forecast](https://github.com/vezmenov/whales2human/commit/e17ea84a1e845ad717e3d5630b08fecd9dd5d318)
+and @KarimovDev's [timing comparison](https://github.com/KarimovDev/whales2human/commit/8f1e6e488b3e3bb56fff40374cc8e38ef3216b63).
+Original project work is MIT. We used the descriptions and wrote our own
+calculation. No PR code, figures or outside tables copied.
 
 ## Adding credit
 

@@ -15038,3 +15038,93 @@ count and minimum and maximum credited radii across choices. Numeric
 violation keys are r in metres. The script tests the four branches of
 the bound before reading inputs. No manual selection.
 
+## Expected returns and turning
+
+[T-642 result and counterexamples](../theories/current/expected-turn.md) ·
+[Plan](expected-turn-plan.md) · [Decision log](expected-turn-checks.md) ·
+[Scorer](expected_turn.py) · [Independent check](expected_turn_check.py)
+
+From the repository root with curl and uv, download only the two tables
+and ten 10 Hz sensor files. Allow about 500 MB for the inputs. Choose an
+empty directory outside the checkout. The commands below use
+`$HOME/expected-turn-642` and Python 3.12 with NumPy 2.3.5 and SciPy 1.17.0.
+
+```sh
+uv venv --python 3.12 "$HOME/expected-turn-642/env"
+uv pip install --python "$HOME/expected-turn-642/env/bin/python" numpy==2.3.5 scipy==1.17.0
+"$HOME/expected-turn-642/env/bin/python" -I -c '
+from pathlib import Path
+from runpy import run_path
+root = Path.home() / "expected-turn-642"
+fetch = run_path("experiments/lead-runs/fetch.py")
+tags = "106a 114b 119a 061b 078a 085a 090a 097a 100b 103a".split()
+for path, digest, url, span in fetch["jobs"](root, ["tables", "sensors"]):
+    if path.parent.name == "S19A":
+        path = root / "retag.csv"
+    elif path.parent.name != "S01" and not (path.parent.name == "S06" and path.name[5:9] in tags):
+        continue
+    fetch["obtain"]((path, digest, url, span))
+'
+"$HOME/expected-turn-642/env/bin/python" -I experiments/expected_turn.py "$HOME/expected-turn-642" --details --check-roles > "$HOME/expected-turn-642/dev.csv"
+"$HOME/expected-turn-642/env/bin/python" -I experiments/expected_turn.py "$HOME/expected-turn-642" --later --details --check-roles > "$HOME/expected-turn-642/later.csv"
+"$HOME/expected-turn-642/env/bin/python" -I experiments/expected_turn_check.py "$HOME/expected-turn-642" "$HOME/expected-turn-642/dev.csv" "$HOME/expected-turn-642/later.csv"
+```
+
+The [table URLs](lead-runs/inputs.tsv) pin [S19A](../SOURCES.md#s19a-retagged-deployment)
+as `retag.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) under `S01/`.
+The [motion manifest](lead-runs/motion.tsv) pins [S06 v2](../SOURCES.md#s06-depth-and-posture)
+under `S06/`. No manual labels. The scorer checks SHA-256, sends summaries
+to stderr and emits every scored slot with `--details`. The two anchors
+`u,v` and the return are S19A line numbers counting the header as 1.
+Zero means no qualifying mark. Predictions and errors use natural logs.
+The checker reconstructs keys, outcomes and primary predictions within
+1e−9. Expect 780 rows (430 marks), date-mean losses .19387543 → .19023259
+and 126 later rows (67 marks), .15023792 → .15005924. The 67 marked
+returns alone have larger error with the mark on all three later dates.
+
+| Sequential accounting | Development | Later |
+| --- | ---: | ---: |
+| Click entries available in the interval columns, including the first click | 14,007 | 1,873 |
+| Coda rows on selected tags | 2,462 | 351 |
+| Non-wearer rows | 1,507 | 234 |
+| Consecutive same-role pairs in the same REC | 1,387 | 205 |
+| Outside 2–8 s | 250 | 36 |
+| Earlier return before band | 209 | 19 |
+| Multiple returns inside band | 0 | 0 |
+| Competing click within 5 ms | 50 | 13 |
+| Missing history or release buffer | 14 | 0 |
+| Missing follow-up alone | 0 | 0 |
+| Within 2 s of last kept slot | 84 | 11 |
+| **Scored** | **780** | **126** |
+| Distinct S19A rows used as anchors or returns | 1,156 | 186 |
+| Distinct REC labels contributing scores | 67 | 19 |
+| Recording dates | 7 | 3 |
+
+The click inventory sums the first mark and up to 40 listed gaps per row.
+Zero gaps can repeat a time and line 396 reports more clicks than columns.
+The inventory does not count verified separate emissions. REC labels
+can span excerpts. A 2 s spacing rule separates scored motion intervals
+but adjacent forecasts can share earlier calls and motion.
+
+For the projected time t, sample zero is tag second zero. Use floor(10t)
+plus integer offsets and the [T-336](three_click_pitch.py) release buffers.
+For the 20 steps starting at t + 2 s sum the magnitudes of successive
+relative rotations using heading, negative pitch and roll in ZYX order.
+Follow [#453](https://github.com/DenisSergeevitch/whales2human/pull/453)
+for that convention. Fit from five 2 s paths ending at t + 0.6 s, depth
+and pitch then, vertical speeds over 2 and 10 s, anchor interval, wearer
+and other onset counts over the 20 s before t − 0.6 s and time since
+the last wearer start at that cutoff, capped at 20 s. Standardize and
+fit ridge on training slots only with an unpenalized constant. Rotations
+draw one offset per mixed REC in encounter order, including zero, with
+NumPy default_rng(429). Refit the augmented model each time.
+
+The optional `--check-roles` audit joins S01 on tag and exact start.
+It also splits the development rotations by both REC labels. The copy
+screen flags equal-length gap lists within 2 ms on every gap on another
+tag that day. For the [pulse check](../SOURCES.md#sp3-attribution-methods),
+take the median of at least two valid first-three IPIs (positive, excluding
+65535). Compare against the median of at least ten such earlier wearer
+triples completed before the candidate. A difference ≤0.10 ms is near.
+Both screens use retrospective metadata and neither selects primary rows.
+
