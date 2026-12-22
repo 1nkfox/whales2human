@@ -1,0 +1,64 @@
+# T-1600 replay
+
+Use the [University of New Hampshire and JASCO ADEON archive at NOAA](https://doi.org/10.25921/0ysj-0c90).
+Credit [Martin and Miksis-Olds](https://doi.org/10.6084/m9.figshare.16595684.v2)
+for hourly detections, #1152 for the [hour ledger](adeon-onsets/hours.csv)
+and #1060 for [the listener](adeon_listener.py). The manifest contains
+only filenames, timing metadata and hashes. No audio is redistributed.
+
+## Recording selection
+
+Search BLE deployments 3 and 4 during their archive overlap in late
+2019. For each non-flagged BLE hour in the ledger, include the listed
+first file and next two from that deployment. Inspect each candidate
+intersection with the other deployment using UTC filename times and
+FLAC STREAMINFO sample counts. Use the union across deployments, deduplicate
+pairs and require 150 seconds in common. A full header scan independently
+found 22 overlapping pairs inside registered hours. Two at 11:06 and
+11:46 UTC on October 31 belonged only to a flagged hour and were excluded.
+The 20 retained pairs span six dates, with 150 seconds scored in each.
+Six pairs fall within listed hours on both units. Presence at the hour
+level cannot locate a specific animal or certify a click source.
+
+[Manifest](id-twoarrays.csv) offset is AMAR384 start minus AMAR705 start
+in nominal UTC seconds. Subtract it from AMAR705 elapsed times. The
+first common instant is the AMAR384 file start for all pairs. Neither
+this subtraction nor the subsequent lag search synchronizes hardware.
+A measured lag can combine clock error, propagation and detector timing.
+
+## Commands
+
+From the repository root with curl, Python 3.11, NumPy 2.3.5,
+SciPy 1.17.1 and SoundFile 0.13.1. Use empty audio and output folders.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+python3 -IB experiments/id_twoarrays_checks.py
+python3 -IB experiments/id_twoarrays_fetch.py ../inputs/dual-audio
+python3 -IB experiments/id_twoarrays_extract.py ../inputs/dual-audio ../inputs/twoarrays
+python3 -IB experiments/id_twoarrays.py ../inputs/twoarrays
+python3 -IB experiments/id_twoarrays.py ../inputs/twoarrays --guard
+```
+
+Default fetch checks SHA-256. To regenerate the screen from the public
+bucket listing and check byte counts and provider MD5 metadata, append
+`--screen` to the fetch command. Compare the resulting
+`../inputs/dual-audio/pairs.csv` with the manifest. The extraction can
+run separately with `first` and `second` appended to the extraction
+command. Require both calibrations to pass before scoring. Each array
+uses its own channels and full files. No geometry, arrival times,
+species estimates or track boundaries pass from one to the other.
+The grouping and bandpass filter use later audio in each file.
+
+## Output
+
+Each date and cyclic shift lists active track-window counts on both
+recorders, eligible AMAR384 histories, selected links, repeat selections
+of the same AMAR705 track within a window, all eligible test anchors,
+anchors from linked histories, hits and matches on another track at
+the chosen lag. One anchor can hit both selected and alternative tracks.
+The selected and alternative counts do not measure verified identities.
+For each shift the full link search runs again. The shifts are related
+comparators and are not independent replicates. Omission rows show
+equal-date hit rates across all eligible test anchors for aligned and
+mean shifted windows, followed by their difference.
