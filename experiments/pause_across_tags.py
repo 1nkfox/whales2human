@@ -153,7 +153,7 @@ def score(rows):
             movable |= 0 < w < n and 0 < y < n
         best = ceiling([(a.short, a.switch) for a, b in cell],
                        [(b.switch, b.short) for a, b in cell])
-        d.update(n=n, cells=1, best=best, informative=n if movable else 0)
+        d.update(n=n, cells=1, best=best, mixed=int(movable), informative=n if movable else 0)
     return days
 
 
@@ -177,6 +177,8 @@ def report(label, rows):
     print("equal dates", *(f"{float(x)*100:.4f}" for x in avg),
           "omit", *(f"{float(x)*100:.4f}" for x in omit))
     if label == "primary":
+        print("mixed cells, informative targets", sum(d["mixed"] for d in days.values()),
+              sum(d["informative"] for d in days.values()))
         enough = (len(rows) >= 50 and len(days) >= 3 and
                   sum(d["informative"] for d in days.values()) >= 20 and
                   sum(d["informative"] > 0 for d in days.values()) >= 2)
@@ -193,19 +195,24 @@ def run(path: Path, details: bool):
     rows = evaluate(pairs, flags, roles)
     paired = {(x.line, y.line) for x, y in pairs}
     by_prev, done, separate, used = defaultdict(list), [], [], set()
+    agreement = Counter()
     for a, b in rows:
         same = (a.prev.line, b.prev.line) in paired
         by_prev[same].append((a, b))
-        if all(v.prev.gaps and marks[v.prev.line][-1] < v.call.start
-               for v in (a, b)):
+        finished = all(v.prev.gaps and marks[v.prev.line][-1] < v.call.start for v in (a, b))
+        if finished:
             done.append((a, b))
+        agreement[a.short, b.short, int(a.switch) + int(b.switch), finished] += 1
         ids = {a.call.line, a.prev.line, b.call.line, b.prev.line}
         if used.isdisjoint(ids):
             separate.append((a, b))
             used.update(ids)
         if details:
             print("pair", a.call.day, a.prev.line, a.call.line, b.prev.line, b.call.line,
-                  a.pause, b.pause, int(a.switch), int(b.switch), int(same))
+                  a.pause, b.pause, int(a.switch), int(b.switch), int(same), int(finished))
+    print("shortA shortB switches both-finished targets")
+    for key, n in sorted(agreement.items()):
+        print(*map(int, key), n)
     report("primary", rows)
     report("linked predecessors", by_prev[True])
     report("other predecessors", by_prev[False])
