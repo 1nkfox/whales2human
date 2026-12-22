@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| Partner silence | [One whale stops clicking](theories/failed/partner-silence.md) | Retired at the tested size. Forecast from A's last click on new synchronized pairs with measured distance. | @solucas1 · [#1274](https://github.com/DenisSergeevitch/whales2human/pull/1274) |
 | T-1262 | [Repetition and the next voice](theories/current/role-recovery.md) | Identify both callers on new dates and detect call endings before predicting the other caller's return. | @vicistomin · [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262) |
 | T-1268 | [Who calls next after a pause](theories/current/shared-pause.md) · Exploratory | Freeze the 2.5 s step and test it on new, continuously annotated recordings with verified callers. Separate a repeat limit from a quick reply. | @ashtukaturov · [#1268](https://github.com/DenisSergeevitch/whales2human/pull/1268) |
 | T01 follow-up | [Peak placement](theories/failed/peak-placement.md) · retired | Seek synchronized arrivals and strokes on new pairs. | @axlsane · [#1269](https://github.com/DenisSergeevitch/whales2human/pull/1269) |
@@ -1004,7 +1005,6 @@ The [W01 advance-warning sensitivity](theories/failed/advance-warning.md) by @Gr
 | F02 | [Does the new rhythm start a descent?](theories/failed/descent-command.md) | Both apparent responders had already tilted downward | Late cue cannot establish initiation. [Row 1784 timing check](theories/failed/descent-command.md#timing-check) in [T-59](#contributions). | S01, S06 |
 | F03 | [Does a long gap mean exactly one click remains?](theories/failed/one-click-left.md) | In 129 matched Pacific cases 38 exact hits vs 73.17 expected | Abandon the exact-count version. [Birth count qualification](theories/failed/overlap-audit.md#where-the-same-ending-counted-twice) | S01–S05 |
 | F04 | [Does the dive-state result carry to six later dates?](theories/failed/dive-state.md) | 0.201 bits vs 0.075 from shuffled episodes, p = 0.0265 | Missed the planned 0.01 cutoff | S01, S06 |
-| Partner silence | [One whale stops clicking](theories/failed/partner-silence.md) | Retired at the tested size. Forecast from A's last click on new synchronized pairs with measured distance. | @solucas1 · [#1274](https://github.com/DenisSergeevitch/whales2human/pull/1274) |
 
 The [launch source ledger](SOURCES.md#use-log) records provenance. An ID refers to a question or result, never to an individual whale.
 
