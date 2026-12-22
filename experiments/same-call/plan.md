@@ -153,3 +153,32 @@ P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 python -I experi
 "${P[@]}" "$D" --calibrate
 "${P[@]}" "$D" --score
 ```
+
+## Addendum, written after the first score
+
+2026-12-22. The plan above and its verdict stay as they were at the first commit.
+
+**A mistake in the plan.** Tag sw133b has no row marked as its wearer's and a blank `Focal`
+in all 157. Its wearer may have been silent or may have called unmarked. Earlier tests
+([#276](https://github.com/DenisSergeevitch/whales2human/pull/276),
+[#403](https://github.com/DenisSergeevitch/whales2human/pull/403)) left it out for that reason.
+I had seen the blank field and still counted its 154 codas as heard.
+Without the tag, sw133a stands for 2016-05-12.
+
+**A lead I did not predict.** Without sw133b one measure of the five, belly-down share, scores
+p = .04 in 5 s windows and .002 to .006 in 10 and 20 s windows. It leans on two dates.
+I chose this view after seeing the result, so it needs listeners that did not produce it.
+
+**One more frozen step.** Six more whales wore tags on six of these dates and heard 362 usable codas.
+So far I have only compared them with each other, in 5 s windows (belly down z = −.3).
+For each of their codas, take the belly-down change expected from the first listeners on other
+dates, weighted by likeness as in the score. The lead survives if the products with the
+real change beat rotations of the second listeners' exchanges at p ≤ .05 in 10 s windows.
+Windows of 5 and 20 s and the window before the coda are reported beside it.
+
+This step is weak. A lasting push of 0.2 passes in about 70% of tries and one of 0.1 in about 40%.
+A pass keeps the lead open. A miss does not refute it.
+
+```sh
+"${P[@]}" "$D" --follow-up
+```

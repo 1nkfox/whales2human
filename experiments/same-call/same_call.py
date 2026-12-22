@@ -3,6 +3,7 @@
   same_call.py D --who         codas and exchanges that qualify, nothing compared
   same_call.py D --calibrate   false alarms on wrong clocks and power on planted responses, never the real pairing
   same_call.py D --score       the score, the control before the coda, the forecast and the other checks
+  same_call.py D --follow-up   the addendum: a tag without a wearer label, and the second listeners
   same_call.py --self-check    needs no data
 
 D holds the S19A table and the S06 movement files named in inputs.sha256.
@@ -22,6 +23,7 @@ PAUSE, LEAST = 60.0, 5             # seconds that end an exchange, heard codas a
 SPAN, JUST = 5.0, 3.0              # seconds in a window of movement, seconds that show the current state
 SCALE, PULL = 0.1, 10.0            # rhythm scale in s, codas' worth of pull towards "no effect" in the forecast
 LARGEST = "2015-03-02"             # the date with 41% of the codas
+UNLABELLED = "sw133b"              # none of its rows says whether the wearer called
 MOVES = ["vertical speed", "nose up", "belly down", "activity", "turn"]
 LEVELS = [0, 3, 4, 5]              # columns of a window that are measures by themselves
 DATES = {"061": "2015-03-02", "078": "2015-03-19", "085": "2015-03-26", "090": "2015-03-31", "091": "2015-04-01",
@@ -106,13 +108,13 @@ def around(rec, t, k, span, shift):
     return {"after": view(t["end"][k]), "before": view(t["start"][k] - span)}
 
 
-def gather(root, span=SPAN, own=False, second=False, shift=0.0):
+def gather(root, span=SPAN, own=False, second=False, shift=0.0, skip=None):
     """Scored codas of the tag that has most of them on each date, or of the second such tag."""
     dates = {}
     for tag, t in read_table(root / TABLE).items():
         rec = Record(next((root / "S06").glob(f"sw??_{tag[2:]}prh*.mat")))
         k = np.flatnonzero(t["own"] == own)
-        if not len(k):
+        if not len(k) or tag == skip:
             continue
         both = around(rec, t, k, span, shift)
         ok = np.isfinite(np.column_stack([v for pair in both.values() for v in pair])).all(1)
@@ -263,7 +265,7 @@ def response(t, sign, rng, lasting):
     return lambda a, b: (upto(b) - upto(a)) / (b - a)
 
 
-def planted(data, c, measure, size, lasting, rng):
+def planted(data, c, measure, size, lasting, rng, span=SPAN):
     """Movement turned by a random non-zero step within each exchange, then pushed by the codas in their real order."""
     idx = np.arange(len(c.exchange))
     for q in range(c.exchange.max() + 1):
@@ -275,11 +277,11 @@ def planted(data, c, measure, size, lasting, rng):
         i = 0
         for d in data.values():
             t, w = d["table"], slice(i, i + len(d["row"]))
-            at = t["end"][d["row"]] if view == "after" else t["start"][d["row"]] - SPAN
+            at = t["end"][d["row"]] if view == "after" else t["start"][d["row"]] - span
             push = response(t, sign, rng, lasting)
             now = push(at - JUST, at)
-            y[w, measure] += size * (push(at, at + SPAN) - now)
-            for column, v in ((0, now), (4, push(at - SPAN, at)), (9, push(at - 2 * SPAN, at - SPAN))):
+            y[w, measure] += size * (push(at, at + span) - now)
+            for column, v in ((0, now), (4, push(at - span, at)), (9, push(at - 2 * span, at - span))):
                 x[w, column + measure] += size * v
             i = w.stop
         out.append(surprise(y, x, c.whale))
@@ -370,6 +372,39 @@ def score(root, draws=20000):
         print(f"    {len(data)} dates, p {q['p']:.3f} after, {q['p before']:.3f} before")
 
 
+def follow_up(root, draws=20000, reps=60):
+    rng = np.random.default_rng(3)
+    print(f"Without {UNLABELLED}, the rule of plan.md")
+    line("z after the coda", MOVES, "{:>15}")
+    for span in (5., 10., 20., 30.):
+        data = gather(root, span=span, skip=UNLABELLED)
+        c = stack(data)
+        r = rule(*both(data, c.whale), c, draws, rng)
+        line(f"{span:.0f} s windows, {len(c.date)} codas", r["z"])
+        line(f"  without {LARGEST}", r["rest"]["z"])
+        print(f"    p {r['p']:.4f} after, {r['p before']:.4f} before, conditions {[bool(v) for v in r['holds']]}")
+
+    print("Belly down: the second listeners against the pattern of the first listeners on other dates")
+    for span in (10., 5., 20.):
+        data = {d + late: v for late in ("", " second") for d, v in gather(root, span=span, second=bool(late), skip=UNLABELLED).items()}
+        c = stack(data)
+        late, day = np.char.endswith(c.date, "second"), c.date.astype("U10")
+        group = np.unique(c.date, return_inverse=True)[1]
+        n = 1 / np.sqrt(np.bincount(group)[group])
+        k = centred(centred(likeness(c.gaps), c.exchange).T, c.exchange) * n[:, None] * n
+        k = (k * (day[:, None] != day) * (c.whale[:, None] != c.whale))[np.ix_(late, ~late)]
+
+        def match(e, draws):
+            e = steady(e[:, [2]], c)
+            idx = np.column_stack([np.arange(late.sum()), rotations(keep(c, late).exchange, draws, rng)])
+            a = (e[late][:, 0][idx] * (k @ e[~late])).sum(0)
+            return (a[0] - a[1:].mean()) / a[1:].std(), tail(a[0], a[1:])
+        power = [np.mean([match(planted(data, c, 2, size, True, rng, span)[0], 1000)[1] <= .05 for _ in range(reps)]) for size in (.1, .2)]
+        after, before = (match(e, draws) for e in both(data, c.whale))
+        print(f"  {span:.0f} s: {late.sum()} codas, {len(set(day[late]))} dates, after z {after[0]:.2f} p {after[1]:.3f},",
+              f"before z {before[0]:.2f} p {before[1]:.3f}; a lasting push of 0.1 is seen in {power[0]:.0%} of tries, 0.2 in {power[1]:.0%}")
+
+
 def self_check():
     rng = np.random.default_rng(0)
     t = {"end": np.array([10., 14., 50.]), "own": np.zeros(3, bool), "kind": np.array(["a", "b", "a"])}
@@ -399,4 +434,4 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--self-check"]:
         self_check()
     else:
-        {"--who": who, "--calibrate": calibrate, "--score": score}[sys.argv[2]](Path(sys.argv[1]))
+        {"--who": who, "--calibrate": calibrate, "--score": score, "--follow-up": follow_up}[sys.argv[2]](Path(sys.argv[1]))
