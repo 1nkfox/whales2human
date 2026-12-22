@@ -2,6 +2,8 @@
 
 **Retire this cue.** Corrected after review: equal-date gain **−0.00114** on seven development dates (positive on 1/7), p = 0.6054 for a shuffled cue and 0.6993 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00049 (5/6).
 
+**This is a second analysis of the same recordings, not a new or independent result.** [T-135](type-switch.md) ([PR #135](https://github.com/DenisSergeevitch/whales2human/pull/135)) had already retired this question on the same seven development dates.
+
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #268](https://github.com/DenisSergeevitch/whales2human/pull/268) · [Frozen plan](../../experiments/switch-contagion-plan.md) · [Replay](../../experiments/README.md#t-268) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
 ## The idea
@@ -12,12 +14,25 @@ Changing type could prompt a listener to change too, as in a shift of topic. **R
 - **Outcome.** The recipient's reply has a different click count from the recipient's own last coda.
 - Full definitions, baseline and decision rule are in the [frozen plan](../../experiments/switch-contagion-plan.md). The plan and code were committed before any outcome was computed. The code was corrected afterwards, as listed below.
 
+## What this adds to T-135
+
+[T-135](type-switch.md) by @Takexito asked whether A's change of click count predicts that B's next coda changes from B's own previous one. It found a date-mean gain of −0.0038 bits on the same development dates, six of which had cases. It was merged on 2026-12-20. The first versions of this report did not mention it.
+
+Both tests fail. What differs here is the method:
+
+- **Reply rule.** The recipient is the first other role to start within 10 s after the cue ends, and the forecast is made at that reply's onset. T-135 starts from B's coda and takes the latest coda by another role that ended 0.5 to 10 s earlier.
+- **Baseline.** The recipient's last click-count class and the reply latency are included. T-135 used switch rates over 120 s, B's call interval and whether A had already matched B.
+- **Rotation.** The cue is rotated within recording and caller, and the forecast gain is rescored. T-135 rotated it within the recording and compared a log odds ratio.
+
+The scores (Brier here, bits there) cannot be compared directly. Two failures on the same recordings count once, not twice.
+
 ## Corrected after review
 
 The frozen score came first. Review then found errors, and the corrections below were made on 2026-12-22 **after the outcomes were known**. They can withdraw a claim but cannot confirm one. The [frozen report](https://github.com/DenisSergeevitch/whales2human/blob/becdd5df0ee0e8325c583dd83b4e3388d9838237/theories/failed/switch-contagion.md) and [frozen code](https://github.com/DenisSergeevitch/whales2human/blob/becdd5df0ee0e8325c583dd83b4e3388d9838237/experiments/switch_contagion.py) stay available.
 
 - **Overlapping codas.** The plan excludes cues with another role calling during them. The code missed codas that began before the cue and ended inside it. All overlaps are now excluded, in this script and in the recount, which had repeated the error.
 - **Cohort.** The plan asks for valid gaps on the cue only. The code also dropped replies and histories shorter than three clicks, although only their click counts are used. They are now kept.
+- **Callers without a recent coda.** The plan sets the cue to 0 when the caller has no previous coda within 60 s. Both scripts drop those cases instead: 43 on the development dates and 14 on the later ones. The frozen analysis script dropped them too. The frozen recount kept them, and was changed on 2026-12-22 to match, which this list did not say. Keeping them as planned gives 561 cases and a gain of −0.00141 on 1/7 dates, with coefficient −0.0236 and −0.00014 on the later dates (2/6). The verdict stays a fail. This was computed after the outcomes were known. To repeat it, set `f` to 0 in `build` where `cp` is `None` instead of skipping the case. The scripts and the headline are unchanged.
 - **Second control.** Each caller's cue sequence is also rotated within its own recording. This keeps recording, role and serial dependence, which the shuffle breaks. Support now needs both.
 - **Power claim withdrawn.** The planted-effect check treated outcomes that share the same later onset as independent and reused one cutoff for every simulated data set. It cannot support a detection rate, so `--power` and its numbers are removed. A failure here does not exclude a modest effect.
 - **Missing link.** The frozen plan points to a report on the first test of this series that is not in this tree. That test is [PR #240](https://github.com/DenisSergeevitch/whales2human/pull/240). Together with the twenty plans it makes the 21 tests behind the threshold of 0.05/21. The plan itself is unchanged.
@@ -26,6 +41,7 @@ The frozen score came first. Review then found errors, and the corrections below
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Frozen, 2026-12-20 | 940 | −0.00107 | 1/7 | +0.0125 | 0.7522 | not run | +0.00005 (6/6) | fail |
 | **Corrected, 2026-12-22** | 518 | −0.00114 | 1/7 | +0.0660 | 0.6054 | 0.6993 | +0.00049 (5/6) | fail |
+| Corrected, callers without a recent coda kept at cue 0, as planned | 561 | −0.00141 | 1/7 | −0.0236 | 0.6454 | 0.8372 | −0.00014 (2/6) | fail |
 | Corrected, baseline knows when the recording's marks began | 518 | −0.00150 | 1/7 | +0.0666 | 0.6324 | not run | not run | sensitivity |
 
 ## Result
@@ -54,7 +70,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Pooled coefficient** +0.0660 (expected positive).
 - **Later dates** (reuse check): +0.00049, positive on 5/6.
 
-**Reading.** Knowing that the caller changed click count did not improve the forecast of a change by the recipient. This is a statement about the forecast, not about cause. The cue and outcome are the exact complements of #266 (`steady-caller`), which was closed for that reason.
+**Reading.** Knowing that the caller changed click count did not improve the forecast of a change by the recipient. This is a statement about the forecast, not about cause. The cue and outcome are the exact complements of #266 (`steady-caller`), which was closed for that reason. It repeats the negative answer of [T-135](type-switch.md) on the same recordings and adds no independent evidence.
 
 ## Individual cases
 
@@ -71,7 +87,7 @@ Held-out cases where adding the cue changed the loss most, at most one per date.
 
 ## Independent check
 
-[switch_contagion_check.py](../../experiments/switch_contagion_check.py) is a standard-library recount. A separate agent wrote it from the plan text alone, without seeing this code. After the corrections it reproduces the case and outcome totals on the development and later dates. It repeats the arithmetic on the same recordings and is not a replication. Both versions once shared the overlap error, so their agreement had not exposed it.
+[switch_contagion_check.py](../../experiments/switch_contagion_check.py) is a standard-library recount. A separate agent wrote it from the plan text alone, without seeing this code. After the corrections it reproduces the case and outcome totals on the development and later dates. It repeats the arithmetic on the same recordings and is not a replication. Both versions once shared the overlap error, so their agreement had not exposed it. Both corrected versions also drop callers without a recent coda, so their agreement does not test that choice.
 
 ## What this cannot settle
 
