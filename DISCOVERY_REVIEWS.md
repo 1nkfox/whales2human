@@ -1972,3 +1972,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) · No discovery changed. [T-1259 · Buzz time](theories/failed/buzz-seconds.md) missed the 1% minimum on both reused pairs, even with a separate weight chosen in hindsight. No listener check passed. [Replay](experiments/buzz-seconds/README.md).
 
+2026-12-22 · [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291) · No discovery changed. [T-1291 · Opening tempo vs closing slowdown](theories/failed/opening-tempo-closing.md) found negative LOYO opening-tempo slopes in 6/7 Pacific clans (FP, PALI, REG, RI, SH, SI) but a sign reversal (+0.2785, LOYO gain +0.00001, S01 transfer −0.01777) in Plus-One (PO, n=1,230), retiring a universal speed-driven motor law. No pattern check passed. [Replay](experiments/README.md#t-1291--opening-tempo-and-closing-slowdown-across-pacific-clans).

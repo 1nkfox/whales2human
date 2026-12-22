@@ -1,8 +1,8 @@
-# Faster openings predict larger closing slowdowns in 6 of 7 Pacific clans, but the Plus-One (`PO`) clan reverses sign
+# T-1291 · Faster openings predict larger closing slowdowns in 6 of 7 Pacific clans, but the Plus-One (`PO`) clan reverses sign
 
 **Retire the universal speed-dependent motor hypothesis.** Across 9,250 deduplicated `nClicks >= 6` codas in [S02](../../SOURCES.md#s02-pacific-codas), six of seven named Pacific clans (`FP`, `PALI`, `REG`, `RI`, `SH`, `SI`) pass every pre-registered gate: faster openings (`smaller log(median(ICI1..3))`) strongly predict larger closing slowdown ratios (`log(ICI_last / median(ICI_1..k-2))`) under leave-one-year-out cross-validation, beating both click-count baselines and 499 within-`(date, nClicks)` shuffles. However, the **Plus-One (`PO`) clan** (`n = 1,230`, 16 dates, 6 years) reverses slope to **`+0.2785`**, yields zero LOYO gain (`+0.00001`, single-year omission minimum `−0.00840`), and loses **`−0.01777`** MAE under cross-ocean transfer from Dominica (`S01`).
 
-`@lebedevilya` with Antigravity · [Frozen plan](../../experiments/opening-tempo-closing/plan.md) (commit `d336f7fdb`) · [Scorer](../../experiments/opening-tempo-closing/score.py) · [Independent check](../../experiments/opening-tempo-closing/check.py) · Exploratory reanalysis of [S01](../../SOURCES.md#s01-dominica-dialogues) and [S02](../../SOURCES.md#s02-pacific-codas).
+T-1291 · [#1291](https://github.com/DenisSergeevitch/whales2human/pull/1291) · @lebedevilya with Antigravity · [Frozen plan](../../experiments/opening-tempo-closing/plan.md) (commit `c93de58ea`) · [Scorer](../../experiments/opening-tempo-closing/score.py) · [Independent check](../../experiments/opening-tempo-closing/check.py) · Exploratory reanalysis of [S01](../../SOURCES.md#s01-dominica-dialogues) and [S02](../../SOURCES.md#s02-pacific-codas).
 
 ## Motivation and design
 
