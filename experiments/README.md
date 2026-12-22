@@ -37321,3 +37321,11 @@ python3 neighbours_checks.py --days neighbours-days.csv --bins neighbours-bins.c
 ```
 
 Expect the ten bins between -0.24% and +0.13%, pace r +0.002 and a pause ratio of 0.964.
+
+Can one click of a third whale hide a pause? With the tracks, 25 minutes:
+
+```sh
+python3 neighbours_checks.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl --strays
+```
+
+Expect 199 such gaps against 192.0, and with 5% of pauses copied a ratio of 1.08 (0.98 to 1.14).

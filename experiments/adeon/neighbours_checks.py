@@ -91,6 +91,52 @@ def plant_pause(a, b, loud, rng, share):
     return {k: v[keep] if isinstance(v, np.ndarray) and len(v) == len(t) else v for k, v in b.items()}
 
 
+def one_click_pauses(x, loud, lo=4.0, hi=60.0):
+    """Gaps that hold one click without a surface echo and would count as a pause without it. That click may come from another whale."""
+    t, out, known = x["t"], [], N.pauses(x, loud)
+    gap = t[2:] - t[:-2]
+    for k in np.flatnonzero((gap > lo) & (gap < hi) & ~x["paired"][1:-1]):
+        j = min(k, 40)
+        u = np.delete(t[k - j:k + 42], j + 1)
+        i = np.diff(u)
+        if (i[j] > 5 * np.median(i[max(0, j - 5):j + 6]) and ((u > u[j] - 10) & (u <= u[j])).sum() >= 8
+                and ((u >= u[j + 1]) & (u < u[j + 1] + 10)).sum() >= 8 and not loud[int(u[j]):int(u[j + 1]) + 1].any()):
+            out.append(u[j])
+    return np.array([p for p in out if not len(known) or abs(known - p).min() > 1e-6])
+
+
+def plant_pause_worst(a, b, loud, rng, share):
+    """As plant_pause, but every click of B without a surface echo stays, as if it came from another whale"""
+    t, stops, keep = b["t"], N.pauses(a, loud), np.ones(len(b["t"]), bool)
+    for p in stops[rng.random(len(stops)) < share]:
+        keep &= ~((t > p + 5) & (t < p + 11) & b["paired"])
+    return {k: v[keep] if isinstance(v, np.ndarray) and len(v) == len(t) else v for k, v in b.items()}
+
+
+def strays(data):
+    """Could one click of a third whale hide B's pause? Asked by @lwroo."""
+    rows = [(N.pauses(a, loud), N.pauses(b, loud), one_click_pauses(b, loud), b["t"][0], b["t"][-1] - 10)
+            for _, _, a, b, loud, _ in data if min(len(a["t"]), len(b["t"])) >= 150]
+
+    def count(s, which):
+        hit = n = 0
+        for r in rows:
+            p = r[0] + s if len(r[0]) else r[0]
+            p = p[(p > r[3]) & (p < r[4])]
+            n, hit = n + len(p), hit + sum(((r[which] >= q) & (r[which] < q + 10)).sum() for q in p)
+        return hit, n
+    for name, which in (("pauses", 1), ("pauses but for one click without echo", 2)):
+        (seen, n), slid = count(0.0, which), [count(s, which) for s in SLIDES]
+        print(f"  {name}: {seen} within 10 s after {n} pauses of A, {n * sum(h for h, _ in slid) / sum(m for _, m in slid):.1f} slid")
+    for share in (0.05, 0.1, 0.2):
+        r = []
+        for seed in range(5):
+            rng = np.random.default_rng(seed)
+            s = pause_slide([(f, d, a, plant_pause_worst(a, b, loud, rng, share), loud, z) for f, d, a, b, loud, z in data], seed=seed)
+            r.append((s["ratio"], *s["ci"]))
+        print("  {:.0%} of pauses copied, clicks without echo stay: ratio {:.2f} ({:.2f} to {:.2f})".format(share, *np.mean(r, 0)))
+
+
 def plant_approach(a, b, loud, depth, rng, metres, error):
     """After each pause of A, B moves this many metres towards the place where A paused, within 60 s"""
     t, ka, kb = b["t"], wrong_range(a, rng, error), wrong_range(b, rng, error)
@@ -221,6 +267,7 @@ def main():
     p.add_argument("--recordings")
     p.add_argument("--days")
     p.add_argument("--bins")
+    p.add_argument("--strays", action="store_true", help="only: can one click of a third whale hide a pause? 25 minutes")
     a = p.parse_args()
     if not a.tracks:
         return replay(a.days, a.bins)
@@ -235,6 +282,8 @@ def main():
         print(" ", d["station"].split("/")[1].split(".")[0], summary(rows), flush=True)
         data += rows
     print("  all", summary(data), flush=True)
+    if a.strays:
+        return strays(data)
     if a.recordings:
         with open(a.recordings, "w") as f:
             f.write("deployment,recording,ordered_pairs\n")

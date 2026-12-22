@@ -104,4 +104,7 @@ milliseconds, which is why test 1b does not use positions. A null result bounds 
 - **The run is inconclusive.** Its validity rule asks that every planted effect leave its band. The approach did not (20 m planted, band 25 m). We should not have called the run "scored as planned".
 - **The planted effects were too kind.** `--inject` adds them to finished scores and assumes exact positions. Planted in the click times and tracks, with 15% range error ([`neighbours_checks.py`](neighbours_checks.py)), +3% on the next interval gives 0.4% and stays inside its band too.
 - **Test 3 did not slide records.** It assumed a constant pause rate. With one record slid by 15 to 120 s: 418 against 434, ratio 0.96 (0.87 to 1.03).
+- **Three planted effects stay inside their bands, not two.** The copy of 5% of pauses gives 1.05 to 1.24, inside 0.80 to 1.25.
+- **Which landers were development data.** The note of 2026-12-21 on dropped dates speaks of development data at BLE, SAV and WIL. For this test only BLE AMAR384 was. We read SAV AMAR509 and WIL AMAR504 (2018-2019) one minute after freezing this plan, to develop the shared course, side by side and shared depth.
+  No score of this test was ever computed on them. We dropped the overlapping dates at SAV and WIL all the same, because their whales had been seen in that work.
 - The plan counted 15 files of #1060 among the test recordings. Only three are among the 183 recordings with pairs.
