@@ -10,12 +10,18 @@ count    usable visits; no pace is read. With DATA_DIR/visits.csv also the numbe
 power    sun labels turned at random, a shift planted; then marks lost by night, on real tables
 slow     are there steady runs of marks 3.5 to 9 s apart, as in slow clicks?
 score    the readings of the plan
+test     checks that a partial or changed folder of tables is refused
+
+trains stops unless every table of tables.txt on its side of the border is there and unchanged.
 
 Tables after 10 December 2018 are reserved. --held-out opens them (trains, noise, score), once, after the plan is public.
 """
 import argparse
 import csv
 import datetime as dt
+import http.client
+import time
+import urllib.error
 import urllib.request
 from multiprocessing import Pool
 from pathlib import Path
@@ -25,6 +31,7 @@ import numpy as np
 import finder as mp
 
 LAT, LON = 36.7125, -122.187
+SINCE = dt.date(2019, 1, 1).toordinal()*24  # reserved visits that began before this are left out, as in #1651
 EARLY = dt.date(2016, 6, 1).toordinal()*24  # the rule was made on visits that begin before this
 SLOW = .8                                   # s; the authors of the table call paces above it adult males
 NEAR = 14                                   # hours between a night hour and the day hours it is held against
@@ -64,7 +71,11 @@ def level(job):
             assert rate == 16000 and wide in (2, 3), url
             a += (h % 24*3600+m*60)*rate*wide
             raw = np.frombuffer(fetch(url, a, a+10*rate*wide-1), 'u1').reshape(-1, wide)
-        except (OSError, ValueError):  # no file, or it ends early
+        except ValueError:  # no sound header
+            continue
+        except urllib.error.HTTPError as e:  # no file, or it ends early; anything else is a failed download
+            if e.code not in (404, 416):
+                raise
             continue
         x = np.zeros((len(raw), 4), 'u1')
         x[:, 4-wide:] = raw
@@ -78,16 +89,22 @@ def level(job):
 
 def fetch(url, a, b):
     ask = urllib.request.Request(url, headers={'Range': f'bytes={a}-{b}'})
-    with urllib.request.urlopen(ask, timeout=60) as f:
-        return f.read()
+    for left in (4, 3, 2, 1, 0):
+        try:
+            with urllib.request.urlopen(ask, timeout=60) as f:
+                return f.read()
+        except (OSError, http.client.HTTPException) as e:
+            if getattr(e, 'code', 0) in (404, 416) or not left:
+                raise
+            time.sleep(5)
 
 
 def rows(data, held, least=0., guard=True):
     """visit, hour, log pace, sun side, noise of the clock hours. least: smallest median change between gaps."""
     z = np.load(data/f"trains{'-held' * held}.npz")
     H = mp.hours(z['real'][z['real'][:, 5] >= least], z['rate'], guard)[0]
-    if held:  # a visit already under way a week after the last development date is left out
-        H = H[np.array([H[H[:, 0] == v, 1].min() for v in H[:, 0]]) >= dt.date(2018, 12, 20).toordinal()*24]
+    if held:  # tables of 11 to 31 December 2018 were partly read by other work of ours
+        H = H[np.array([H[H[:, 0] == v, 1].min() for v in H[:, 0]]) >= SINCE]
     f = data/f"noise{'-held' * held}.npy"
     n = dict(np.load(f)) if f.exists() else {}
     return np.c_[H[:, :3], side(H[:, 1]), [n.get(h, np.nan) for h in H[:, 1]]]
@@ -229,6 +246,8 @@ def count(data):
     hit = []
     for r in csv.DictReader((data/'visits.csv').open()):
         a, b = (dt.date.fromisoformat(r[k]).toordinal() for k in ('first', 'last'))
+        if r['part'] == 'reserved' and a*24 < SINCE:
+            continue
         many[r['part']].append(min(int(r['dates']), 8))
         if r['part'] == 'open':
             hit.append(((day >= a) & (day <= b)).any())
@@ -269,10 +288,12 @@ def power(data):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('step', choices=['trains', 'noise', 'count', 'power', 'slow', 'score'])
+    p.add_argument('step', choices=['trains', 'noise', 'count', 'power', 'slow', 'score', 'test'])
     p.add_argument('data', type=Path)
     p.add_argument('--held-out', action='store_true')
     a = p.parse_args()
+    if a.step == 'test':
+        raise SystemExit(mp.self_test())
     tail = '-held' * a.held_out
     if a.step == 'trains':
         with Pool(3) as pool:

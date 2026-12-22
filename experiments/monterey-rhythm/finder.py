@@ -6,6 +6,9 @@ does not move with it. The guard against machines (EVEN, machines, last column o
 """
 import datetime as dt
 import gzip
+import hashlib
+import tempfile
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -142,10 +145,44 @@ def date(path):
     return int(Path(path).name.split('-')[1][:8])
 
 
+def known(path):
+    """The name that git gives this content, as in tables.txt."""
+    raw = (gzip.open if path.suffix == '.gz' else open)(path, 'rb').read()
+    return hashlib.sha1(b'blob %d\0' % len(raw)+raw).hexdigest()
+
+
 def files(data, held):
-    out = [f for f in sorted((data/'raw').glob('MARS-*Table01.txt*')) if (date(f) > LAST) == held]
-    assert out, 'no tables'
+    """The tables of one side of the border, only if every one is there and unchanged."""
+    out, bad = [], []
+    for line in Path(__file__).with_name('tables.txt').read_text().splitlines():
+        sha, name = line.split()
+        if (date(name) > LAST) == held:
+            f = next((f for f in (data/'raw'/name, data/'raw'/f'{name}.gz') if f.exists()), None)
+            try:
+                whole = f is not None and known(f) == sha
+            except (OSError, EOFError, zlib.error):
+                whole = False
+            (out if whole else bad).append(f or data/'raw'/name)
+    if bad:
+        raise SystemExit(f'{len(bad)} of {len(out)+len(bad)} tables are missing or changed (first: {bad[0].name}); fetch them again')
     return out
+
+
+def self_test():
+    """An empty folder, then one with a wrong table, must be refused."""
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d)/'raw').mkdir()
+        for held, n in ((False, 1197), (True, 1443)):
+            for wrong in (False, True):
+                if wrong:
+                    (Path(d)/'raw'/'MARS-20150801T000000Z-16kHz.wav.Table01.txt').write_text('cut off')
+                try:
+                    files(Path(d), held)
+                except SystemExit as e:
+                    assert str(e).startswith(f'{n} of {n} tables'), e
+                else:
+                    raise AssertionError('a partial folder was accepted')
+    print('self-test passed')
 
 
 def one_day(f):

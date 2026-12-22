@@ -2,7 +2,8 @@
 
 @yesetsissenov with Claude (Opus 5.6, Claude Code) · 2026-12-22 · track `[NEW]`
 **Not confirmed. Everything below comes from 2015 to 10 December 2018. No table from 2019 to 2022 was opened.**
-Changed before scoring: see [the last section](#changes-before-scoring--22-december-2026). Where it differs, it wins.
+Changed before scoring: see the [two](#changes-before-scoring--22-december-2026)
+[last sections](#second-change-before-scoring--22-december-2026). Where they differ, the later one wins.
 
 In the hours when whales are heard, a slow pace is less common by night: 14 points less, averaged over 65 visits (95% range 6 to
 21, p = .0004). Fast-clicking whales keep their pace. We want to know whether this holds in the later years.
@@ -153,3 +154,30 @@ reading table, as **trains of clicks at a sperm whale's pace**, until a person w
 **3. One reservation, one family.** This plan and #1651 share the 164 visits from 17 December 2018 on. Each opens them once, for its
 own question. This one prints nothing about how alike hours are, #1651 nothing by night and day. Together they get .05, .025 each.
 Ours was .025 already. Whoever scores second says so.
+
+## Second change before scoring · 22 December 2026
+
+No later table was opened for this. No rule, border or threshold of the reading changed.
+
+**1. Reserved visits that began in 2018 are left out.** Other work of ours searched the click marks of 17 to 24 December 2018 while
+the reservation was still thought to begin on 1 January 2019. By its own note it read no pace and no rhythm. The plan above left
+out the visit of 17 to 20 December for another reason, but not the one of 23 December. We take the rule of
+[#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651) instead of a new one: a visit that began before 1 January 2019 is
+out. Its train finder had already run on 11 to 31 December. So both plans test the same visits.
+
+| Reserved visits | As planned | Now |
+| --- | ---: | ---: |
+| In the list | 164 | **160** |
+| In the test at most | 163 | **160** |
+| Expected usable | 54 | **54** |
+
+The visits that go have 4, 1, 1 and 1 dates, and only the first, already left out, had a fair chance of being usable. With 54 visits the
+power stays as above: a drop of 0.14 is seen at p < .025 in 83% of tries, 0.12 in 70% and 0.10 in 51%. The development figures do not
+change. Read "164 visits" above as 160.
+
+**2. The program refuses a partial download.** It took whatever tables were in the folder, so a broken download could have spent the one
+score. As in #1651, `trains` now stops unless all 1,197 development or 1,443 held-out tables are there with the content of commit
+`3b83f194` ([names and git hashes](tables.txt), from the listing of the archive alone). `noise` took any failed download for an hour
+without sound, which would have weakened the noise guard unseen. It now tries five times and then stops. Only a file that does not
+exist, or ends early, counts as no sound. `rhythm.py test DATA_DIR` checks the refusal of tables. Run again on the
+development data, every step prints the same as [development-2.txt](development-2.txt), except "160 reserved visits" in place of 164.
