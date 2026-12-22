@@ -6825,6 +6825,83 @@ squared log errors and subset flags. A larger second loss is a miss.
 On 103a the gain with scores zeroed should be .01223684 vs .01242189
 as recorded. The two fixed-fit rotation lists include the original first.
 
+## T-362 Deep rise
+
+Set `D` as in [Start with one file](#start-with-one-file). Place the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue and
+`DominicaCodas.csv` files in `$D/S01`, the
+[S19A](../SOURCES.md#s19a-retagged-deployment) table in `$D/S19A`
+and the [S06](../SOURCES.md#s06-depth-and-posture) v2 10 Hz files in
+`$D/S06`: the 13 frozen tags 106a, 106b, 119a, 119b, 078a, 078b, 078c,
+090a, 090b, 091a, 091b, 100a and 100b, plus the post hoc tags 061b,
+085a, 114b, 097a, 114a and 115b (19 in all). Both scripts check every input against
+[inputs.sha256](inputs.sha256). No manual decisions. Tested with
+Python 3.12.3, NumPy 2.2.2 and SciPy 1.15.2.
+
+```sh
+python3 -m venv "$D/deep-env"
+"$D/deep-env/bin/python" -m pip install numpy==2.2.2 scipy==1.15.2
+"$D/deep-env/bin/python" -I experiments/deep_rise.py "$D"
+"$D/deep-env/bin/python" -I experiments/deep_rise_check.py "$D"
+```
+
+`DominicaCodas.csv` is the file at Project-CETI/sw-combinatoriality
+revision `7228c8eed2cc27ddd23b74c51aeccec9d762389e` credited under
+[S01](../SOURCES.md#s01-dominica-dialogues); it supplies the dates through
+the plan's `codaNUM2018` join. The scorer's second line is a post hoc
+cross-check against the S19A `Date` column: expect `19/19`.
+
+[Plan](deep-rise-plan.md) and [interpretation](../theories/current/deep-rise.md).
+The scorer runs its self-tests and then prints a table of grid times
+by tag and exclusion reason. Expect 47,207 = 46,823 excluded + 384
+retained, 109 flagged duplicate rows and 97 blocked times. The
+primary table follows: 148 cue times, 0 rises, a 30 s speed range of
++0.80 to +1.73 m/s (all descending), no scorable date and
+`VERDICT: evidence gap`. The descriptive tables give deep annotated
+times by state (84 rising, 0 level, 384 descending), all covered
+deep times on the main 10 s grid (3,987 level, 1,318 of them followed
+by a rise; 11,587 rising, equal to the rising exclusion; earlier
+off-grid version from sample 304: 3,989 level, 1,324 rises) and the
+depth and window sensitivity grid. A post hoc audit (added after review) reads the wearer's state at each unflagged coda's own last click: 604 deep codas, 149 rising, 0 level, 455 descending (first click: 151, 0, 453; 956 shallow, 59 outside coverage). Coverage ends 30 s before each raw W02 release flag
+listed in the plan (for example 10 × (30655 − 30) samples on 106a). A post hoc
+sensitivity (added after review) prints the literal reading, with the listed
+values taken as the cut (margin 0 s): expect coverage 6,426, retained 385,
+cue 148, rises 0/148 and 0/237, 0 scorable dates and `evidence gap`; on 16 tags
+694 retained, 12/306 and 0/388, 1 scorable date and `evidence gap`. The
+checker prints the same counts in its two "literal coverage" blocks. The last table is the non-frozen
+20 m / 300 s model cross-check, with an equal-date gain of
+−0.00183963. The checker prints the same reason counts and per-date
+gains for the primary and 20 m / 300 s sets.
+A post hoc extension follows in both scripts. It adds 061b, 085a and 114b,
+which were unavailable at first scoring, under the same rules with W02
+release flags (26830, 34260 and 23390 s). Expect 11,407 = 11,098
+excluded + 309 retained, 0 blocked times, 158 cue times and 12 rises.
+On 061b expect 229 retained, 145 cued, 40 level (all cued) and 12 rises
+(all cued, 11 from level) in three runs at 15760–15790, 15930–15960 and
+17780–17810 s. The coda-time audit on the added tags gives 725 deep codas at the last click: 281 rising, 113 level (110 another voice), 331 descending. The frozen rule on all 16 tags gives 693 retained, 306
+cue, 12 rises, 1 scorable date (2015-03-02) and `VERDICT: evidence gap`.
+The checker prints the same counts and per-date gains for the added and
+16-tag sets.
+A second post hoc extension (added after the recount by @siriusfreak)
+adds 097a, 114a and 115b, which had no local S06 file at first scoring.
+Place `sw15_097aprh10.mat`, `sw14_114aprh10.mat` and `sw16_115bprh10.mat`
+in `$D/S06` as well; their hashes are in [inputs.sha256](inputs.sha256).
+Expect 7,696 = 7,634 excluded + 62 retained (097a 32, 114a 0, 115b 30),
+40 cue, 0 rises, coverage ends 25,164.8, 27,779.9 and 3,304.6 s, and 89
+deep codas at the last click (1 rising, 0 level, 88 descending). The
+frozen rule on all 19 tags gives 66,310 grid times, 755 retained on 10
+dates, 346 cue, 12/346 rises after a cue and 0/409 otherwise, 1 scorable
+date and `VERDICT: evidence gap`; the literal coverage reading gives 756
+retained and 0/410. The scorer ends with a `SUMMARY` line. The checker
+prints the same counts for the added, 19-tag and 19-tag literal sets.
+134a stays excluded: its only S06 file is 12.5 Hz.
+Both scripts also apply a post hoc direction check (added after review)
+before any support verdict: the equal-date mean of the rise rate after
+the cue minus without it must be > 0, else `refuted (opposite direction)`.
+Their self-tests include a synthetic reverse case (gain +0.24562090,
+3/3 wins) that must be refuted. The checker prints `gate: evidence gap`
+for the primary, added and 16-tag sets; no verdict changes.
+
 ## T-330 Buzz ending comparisons
 
 [Plan](end-decoys-plan.md) · [Results](../theories/failed/end-decoys.md)

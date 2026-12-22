@@ -35,6 +35,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-355 · Returning to an earlier opening](dialogue-return.md) | On ten development disagreements, relative spacing got 3 right, tempo 7 and repeating the latest opening 8. Inconclusive. Seek consecutive exchanges with independently located callers and opposing cues on new dates. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
+| [T-362 · Deep rise](deep-rise.md) | Coda marks from continuous tag audio while the wearer is level at depth. On the 13 frozen tags, annotated codas at 50 m or deeper fell only in descents and ascents, so 0/384 cases rose. Post hoc, 061b adds 40 cued level times and 12 rises in three 40 s runs on one tag and one date, with no uncued comparison. On all 19 tags (755 retained, 12/346 vs 0/409, 1 scorable date) still an evidence gap. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
 | [T-293 · Spectra and body turns](paired-turns.md) | Verify a change in bearing to one known caller with calibrated recordings at two other tracked whales. |
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
