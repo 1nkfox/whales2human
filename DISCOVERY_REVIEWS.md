@@ -326,3 +326,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#103](https://github.com/DenisSergeevitch/whales2human/pull/103). No discovery changed. The [turn-reversal rule](theories/failed/turn-reversal.md) saved 0.76% against a 2% target. The separate recording had no reversals in three trials.*
 
+*Reviewed 2026-12-20 in [#105](https://github.com/DenisSergeevitch/whales2human/pull/105). No discovery changed. The [entry timing forecast](theories/current/entry-phase.md) lost to a shorter period on development data and to the baseline on all four transfer dates. Both samples fell short of 60 returns.*
+

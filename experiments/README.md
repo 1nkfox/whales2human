@@ -4450,6 +4450,30 @@ line numbers including the header in the count. The two miss columns use
 0.5 for the baseline and updated forecasts. A suspect match compares
 openings across roles. Overlap uses the end of the triggering call.
 
+## Entry phase
+
+[T-105](../theories/current/entry-phase.md) uses Python 3.11+ and the unchanged
+[S01](../SOURCES.md#s01-dominica-dialogues) file from [Start with one file](#start-with-one-file).
+For the four transfer dates use the [S04](../SOURCES.md#s04-may-recordings)
+launch worksheets listed above for sw140b and sw143a (all 23, including
+the ones the script excludes), [S05](../SOURCES.md#s05-birth-encounter)
+and the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV.
+Only sw103a (12 April 2016) enters from S19A.
+Keep the inputs outside the checkout. Use the environment with xlrd 2.0.2
+from [Dive forecasts](#dive-forecasts) for transfer.
+
+```sh
+python3 -I experiments/entry_phase.py "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged.csv"
+.venv/bin/python -I experiments/entry_phase.py "$D/S01/sperm-whale-dialogues.csv" --cases --transfer "$D/retagged.csv" "$D/S04" "$D/S05/Haifa_annotations.csv"
+```
+
+Expect 40 development returns (+0.034225 bits vs +0.090187 at 0.8P)
+and 35 transfer returns (−0.166185 bits). Case lines show group, prior
+B, A and next B source rows (header = 1), period and delay in ms, two
+densities per ms, gain in bits, potential copy and third-click accuracy.
+A negative gain is a miss. No manual reassignment. Tested on Python 3.13.14.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
