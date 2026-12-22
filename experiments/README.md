@@ -12496,3 +12496,61 @@ allowances and losses including later calibration. Its first clock
 grid missed fractional lags. Searching actual timestamps recovered
 all eight directions.
 
+## Buzz copy scale
+
+[T-339](../theories/failed/buzz-copy.md) · [Plan and decision log](buzz-copy-plan.md)
+· [Scorer](buzz_copy.py) · [Independent recount](buzz_copy_check.py).
+Use [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) in an empty external
+directory D. Tested with Python 3.14.4 and 3.14.7, NumPy 2.5.5,
+rdata 1.1.0, pandas 3.1.2 and xarray 2026.12.0. A fresh environment and
+fresh downloads reproduced the output byte for byte. Both files are SHA-256 checked. No
+manual steps.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/buzz_copy.py "$D" --details --explore > "$D/buzz-copy.txt"
+"$P" -I experiments/buzz_copy_check.py "$D" --compare "$D/buzz-copy.txt"
+```
+
+The scorer takes about 100 s. Expect 25 ordered pairs, 8,006 distinct
+recipient minutes and 11,795 eligible minute pairs. Pooled score +0.0265,
+shared-day null mean +0.0001 with SD 0.0095, one-sided p 0.0050, positive
+on 3 of 7 dates, time reversed +0.0247, a grid bound of 0.075 for the
+planted model (printed as `95% upper bound on the copy fraction`),
+detection 0.998 at a planted copy rate of 0.05, 210 stranger pairs at
++0.0019 and the verdict `TIMING ASSOCIATION WITHOUT A CUE`.
+
+After the `REVIEW` line expect 11,795 forward and 11,771 backward minute
+pairs with 11,050 shared, 25 rows with the recipient held fixed, 11,741
+minutes with pooled forward +0.0261 and reversed +0.0251, one ordered
+pair at two-sided p ≤ .05, a weighted mean absolute difference of 0.0382
+with one-sided p 0.2429, and one-way grid bounds of 0.150 from the
+primary score and 0.100 from the mean absolute difference. The recount
+must print `review section recounted: 11795 11771 11050 minute pairs and
+25 ordered pairs` and end with
+`OK: independent recount agrees on every count and score`.
+
+Date rows give minute pairs, then B buzzed and did not after a cue buzz,
+then the same after no cue buzz, the score and whether the date met the
+count floor. With `--details`, `ordered pairs` rows give caller, recipient
+and the same counts, `stranger` rows give an unrelated caller, the
+recipient, minute pairs and score, and `lag0` rows give the overlapping
+minute. In the lag profile a positive lag means the caller's minute is
+earlier. Separation rows give one shared sonar session each: minutes, the
+closest the source had come to each whale and the largest gap between
+those two values, in km. Rotations and planted copies
+use seeded NumPy draws, so the tails repeat exactly with the pinned
+versions. Lines after `EXPLORATORY` were added after the first score and
+lines after `REVIEW` after the maintainer's review. Everything before
+`REVIEW` is byte-identical to the revision reviewed. In the review
+section a row with the recipient held fixed gives date, caller,
+recipient, minutes eligible with both cues, the forward and the reversed
+score, their difference, its SD over rotated records and a two-sided
+tail. Add `--fast` for a quick pass with fewer draws and different
+tails.
+

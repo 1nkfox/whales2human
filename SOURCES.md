@@ -388,6 +388,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md#a-virginia-pair-with-audio-on-both-tags) | [S300E](#s300e-virginia-pair) checks May 2025 overlap, wearer identities, pressure calibration, audit symbols and figure resolution. |
 | 2026-12-22 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md#azores-buzzes-attributed-to-other-whales) | Check [S300N](#s300n-azores-buzz-labels) label totals and tag dates against [S300T](#s300t-time-and-depth-at-clicks) depth coverage. |
 | 2026-12-20 | @TeaOwl [#318](https://github.com/DenisSergeevitch/whales2human/pull/318) | [T-318 Depth forecast errors](theories/failed/depth-spread.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments). Reuse [#164](https://github.com/DenisSergeevitch/whales2human/pull/164) assignments and baseline histories. Forecast an upper bound on absolute depth error and check calibration. |
+| 2026-12-21 | @ildarshidullin-png · [#339](https://github.com/DenisSergeevitch/whales2human/pull/339) | [T-339](theories/failed/buzz-copy.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [#216](https://github.com/DenisSergeevitch/whales2human/pull/216) and [S160W](#s160w-norway-2019-paired-tags) from [#164](https://github.com/DenisSergeevitch/whales2human/pull/164). Per-minute buzz presence, first depth and baseline labels for 17 tags on seven dates with separately tagged whales, and for four tags on the two double-deployment dates as a same-animal reference. Every other tag in each file serves only as an unrelated comparison series. The minimum source distance in each sonar session gives a lower bound on the separation of three 2019 pairs at one moment per session. Revised at review: credit @9yocat-rgb ([T-368](theories/failed/buzz-direction.md)) and @DenisSergeevitch for finding that the time-reversed score reuses the forward minute pairs with the roles swapped. That overlap is recounted here and two row names of S160W, 43960 and 43661, are cited as an example. No positions, rows or source code redistributed. No new external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1457,6 +1458,14 @@ depth_first, fl_rate and nBUZZ in the baseline rows of `mtab`. Reduce
 the count to presence of a start. Use the linked field definitions.
 The analysis and any errors are ours.
 
+[T-339](theories/failed/buzz-copy.md) uses `Tag_ID`, `Start_UTC`,
+`depth_first`, `nBUZZ` and `Session` for sw05_199a/b/c, sw17_182a/b and
+sw17_186a/b, and the same fields of the other 21 tags as unrelated
+comparison series. `Lat` and `Lon` were checked for coverage only. One
+whale of each 2017 pair has positions and the 2005 trio has none, so the
+file cannot give the distance between paired whales. No positions used or
+redistributed.
+
 ## S101C Clock comparison
 
 [@Waland2, T-148 clock audit](https://github.com/Waland2/whales2human/blob/7fbcc94450efcad3034e0a428fc84ae49cfcaf40/experiments/buzz-strokes-plan.md),
@@ -1611,6 +1620,23 @@ No PR code run or copied. The separate copying bound was not retested.
   Align completed minutes, estimate movement histories and predict new
   starts. Terms and checksums remain with each original entry. Only
   original analysis, example locators and derived summaries shared.
+
+  [T-339](theories/failed/buzz-copy.md) uses datetime, ind, depth_first,
+  BUZZ_pres, SL_hrange_min and the baseline mask for 241a/b, 244a and
+  245a, 254a, 255b/c/d and 259a/b, the double deployments 248a/b and
+  250a/b as a same-animal reference, and the remaining tags as unrelated
+  comparison series. Table 1 of the article lists the separately tagged
+  individuals. Its note 2 says tag sw19_255d "suffered a depth sensor
+  failure during the baseline period". The file holds 260 rows from that
+  tag, which T-339 uses as a caller only
+  (repository PDF SHA-256
+  `79b7477fa872103c6572354977cbdf8e1d91480e5de35b80b6b72685c80d3002`).
+  `Supplementary_code.R` at the same revision was read for variable
+  names only and not run. It maps SL_hrange_min to the article's DISTmin.
+  Table 2 defines that as the minimum source distance in km since the
+  start of the exposure session, and the methods describe subtracting it
+  from 25 km. The stored values never fall within a session, so we read
+  them as 25 km minus that minimum.
 
 ## S382B Bleik stereo
 
