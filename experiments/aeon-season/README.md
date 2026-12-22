@@ -1,6 +1,6 @@
 # Sperm whales at the Northeast Channel: a summer and autumn site
 
-22 December 2026, @yesetsissenov, [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). A data note. **Exploratory.**
+22 December 2026, @yesetsissenov, [#1675](https://github.com/DenisSergeevitch/whales2human/pull/1675). A data note. **Exploratory.**
 
 **At AEON's recorder in the Northeast Channel (Gulf of Maine, 42.30° N 65.99° W, 240 m deep) we find sperm whale click trains on 111 of 145 sampled days from June to December and on 16 of 153 from January to May. Louder winter noise hides some trains, far too few to explain this. NOAA already publishes daily sperm whale detections for this recorder, but they cannot be compared between years as they stand.**
 
