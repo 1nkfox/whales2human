@@ -18592,6 +18592,19 @@ candidates with zero supported and 15 later candidates with one supported.
 S19A adds a single-tag day. Fourteen S19A sequences have incomplete gaps
 and 157 lack focal labels. See the [file checks](long-gap-support-plan.md#file-checks-before-the-first-match).
 
+## T-260
+
+[When a whale answers quickly, does the other answer back quickly?](../theories/failed/quick-answer-quick-return.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/quick_answer_quick_return.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/quick_answer_quick_return_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **+0.00054** (4/7 dates), p = 0.2258 (shuffle) and 0.1299 (rotation), verdict `FAIL`, and −0.00003 on the later dates. The [report](../theories/failed/quick-answer-quick-return.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
+For the [transfer](../theories/failed/quick-answer-quick-return.md#transfer-to-three-new-dates), put the S19A table in `$D/S88A` and the 27 May worksheets in `$D/S04` as listed above, install `xlrd==2.0.2` and add `--transfer "$D"`. Expect `transfer equal-date gain +0.00002; positive on 2/3 dates; p against no-effect simulations = 0.3047 (threshold 0.0125); verdict: INCONCLUSIVE`. Add `--rec-start` to let the baseline know when the marks began. The p-value, verdict and power lines are not calibrated and support nothing. The independent recount is `python3 -I experiments/transfer_check.py "$D"` (needs xlrd).
+
 ## Both return
 
 [T-668](../theories/failed/both-return.md) · [plan](both-return-plan.md)
