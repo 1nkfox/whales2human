@@ -403,5 +403,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1025 · Order of interior gaps](inner-order.md) | In the Pacific, checking smooth joins gave 79.04% vs 38.17% for the primary archive model. | Match both join costs before testing deeper order. |
 | [T-1041 · Previous dates and spectral category](voice-stability.md) | On 255 series from four whales, own-history Brier error was .2332 vs .1599 for other whales. All six manual-label dates favored the comparison. | Test more returning animals with stable receiver geometry. |
 | [T-1043 · First-click receiver calibration](sensor-bias.md) | Median paired gains were −0.069 dB on 7 series and +4.039 dB on 12 series from the same date. | Test independent recordings with fixed receivers. |
+| [T-1044 · An unusual fifth click predicts more roll](fifth-rank.md) | Squared error fell 1.15% early and rose 4.08% later. Even after removing the two sparsest later dates, the gain was only 0.28%. | Compare similar misses on new synchronized tags with direct arrivals verified. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
