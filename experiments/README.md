@@ -31545,3 +31545,13 @@ Expect RETIRE, 10 first and 22 second peaks among 183 marked
 windows, losses .154427/.157596/.158231 and rotation tail .9835.
 The independent join checks 1,995 predictions and gives 10 first
 and 21 second after selecting one decision per marked A minute.
+
+For the [nearby control check](same-buzz-match.md) run this after
+the two T-1248 commands above in the same shell.
+
+```sh
+"$P" -I experiments/same_buzz_match.py "$D/Manuscript_mtab_etab.Rd" "$D/same.csv" "$D/matches.csv"
+```
+
+Expect 145, 103 and 61 matched pairs with equal-group differences
+−.090347, −.110219 and +.043651. Both matching methods must agree.

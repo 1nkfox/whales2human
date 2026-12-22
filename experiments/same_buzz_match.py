@@ -41,7 +41,7 @@ def select(edges):
     return edges.loc[selected].copy()
 
 
-def recount(earlier):
+def recount(earlier, minimum):
     # Rebuild candidates by walking the B grid, then choose minima one at a time.
     offers = {}
     for r, event in d[d.x==1].iterrows():
@@ -50,7 +50,7 @@ def recount(earlier):
         i = loc[r]
         for step in range(-15, 0 if earlier else 16):
             j = i+step
-            if abs(step)<3 or not 0<=j<len(rows) or rows[j] not in d.index:
+            if abs(step)<minimum or not 0<=j<len(rows) or rows[j] not in d.index:
                 continue
             q = rows[j]
             other = d.loc[q]
@@ -73,15 +73,16 @@ def recount(earlier):
     return picked
 
 
-for earlier in (False,True):
-    pool = edges[edges.gap<0] if earlier else edges
+tables = []
+for earlier, minimum in [(False,3),(True,3),(True,9)]:
+    pool = edges[edges.gap<=-minimum] if earlier else edges
     p = select(pool)
-    assert list(zip(p.start,p.start0)) == recount(earlier)
+    assert list(zip(p.start,p.start0)) == recount(earlier, minimum)
     p["diff"] = p.y-p.y0
     p["residual"] = p["diff"]-p.C+p.C0
     p["prior"] = p.pre-p.pre0
     p["unequal"] = p["diff"]!=0
-    print("earlier only",earlier,"marked, eligible, paired",int(d.x.sum()),pool.start.nunique(),len(p))
+    print("earlier only",earlier,"minimum",minimum,"marked, eligible, paired",int(d.x.sum()),pool.start.nunique(),len(p))
     print(pd.crosstab(p.group,p.y),pd.crosstab(p.group,p.y0))
     print(p.groupby("group").agg({"diff":"size","unequal":"sum","prior":"count"}))
     scores = p.groupby("group")[["diff","residual","prior"]].mean()
@@ -91,6 +92,6 @@ for earlier in (False,True):
           (p.caller-p.caller0).abs().median(),(p["count"]-p.count0).abs().median())
     print(p.loc[p["diff"]!=0,["start","start0","y","y0"]].head(3))
     p["earlier_only"] = earlier
-    if not earlier:
-        full = p
-pd.concat([full,p]).to_csv(output,index=False)
+    p["minimum"] = minimum
+    tables.append(p)
+pd.concat(tables).to_csv(output,index=False)

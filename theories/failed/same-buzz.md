@@ -123,3 +123,46 @@ No case establishes hearing or even proximity. The
 cover one focal wearer. The decisive next test needs both tags on
 the same dive with verified arrivals, stroke onset and independent
 prey tracks before and after the sound.
+
+## Did the later peaks survive nearby controls?
+
+**The direction depended on control selection.** After seeing the
+primary result we [planned a sensitivity check](../../experiments/same-buzz-match.md)
+in 445a7781f. Pair a marked decision with a control 3–15 minutes
+away on the same two tags. Require B to stay at least 20 m deep at
+baseline minute boundaries between them, with matching indicators
+for recent buzz time and rising strokes. Prefer closer times, depths
+and stroke counts. No replacement. These are retrospective comparisons
+of the same observations. Different matched pairs can still overlap.
+
+Of 183 marked decisions, 29 had no eligible control and 9 lost one
+to another match. Median absolute differences were five minutes,
+57 m in B depth, 84 m in A depth and one B stroke. Two independent
+matching implementations agreed on all row pairs.
+
+| Group | Matches | Unequal scores | First / second marked | First / second control | Marked minus control |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 199 | 85 | 29 | 4 / 11 | 11 / 9 | −.1059 |
+| 182 | 34 | 7 | 2 / 4 | 1 / 0 | −.0882 |
+| 186 | 26 | 8 | 1 / 4 | 1 / 2 | −.0769 |
+
+Equal-group difference −.0903, or −.0893 after subtracting Both
+from each score. Dropping one group gave −.0971 to −.0826.
+B row 2073 peaked second and control 2077 first. In the other
+direction 3222 had neither peak while control 3219 peaked second.
+
+The pre-cue contrast was +.0178. Keeping only earlier controls
+(108 eligible, 103 matched) gave −.1102 after, −.1002 adjusted,
+but **+.0983 before**. At short separations a control outcome
+can overlap the marked decision's prior window. In [32ac64a55](../../experiments/same-buzz-match.md#after-matching)
+we therefore added a check with earlier controls 9–15 minutes away,
+separating the full B windows within each pair.
+
+Only 61 of 64 eligible decisions matched. The difference reversed
+to **+.0437** (+.0349 adjusted), with +.0081 before on 60 pairs.
+Groups 199, 182 and 186 gave −.0952, +.0833 and +.1429 on 42, 12
+and 7 pairs respectively. The last group missed the ten-pair floor.
+Median B depth mismatch also grew to 77 m. Changing the gap changes
+which hunts qualify. This cannot establish that overlap caused the
+reversal. Neither the retired forecast nor a delayed response is
+supported reliably by these comparisons.
