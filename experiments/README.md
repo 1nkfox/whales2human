@@ -4,6 +4,28 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## T-1429 · Vertical-stereo click-rate coupling (PASCAL 2016 + CCES 2018)
+
+[Failed theory](../theories/failed/california-rate-coupling.md) · [Frozen plan](california-rate-coupling-plan.md) · [Manifest](california-rate-coupling-manifest.tsv) · [Derived table](california-rate-coupling-rows.tsv) · [File counts](california-rate-coupling-files.tsv) · [Archive SHA-256](california-rate-coupling-archives.sha256)
+
+Fast offline replay (`~2.3 s`, zero downloads, reads only the committed derived table and checksum manifest):
+
+```sh
+python3 -I experiments/california_rate_coupling_replay_table.py
+```
+
+Expect `64` SHA-256 entries, `4,008` derived rows: `P1_UNTOUCHED` (`4` d, `490` win, `r_obs −0.073924`, `LODO gain +0.007943`, `burst −0.1065`), `P2_DISJOINT_DENSE` (`7` d, `3,518` win, `r_obs −0.024964`, `LODO gain −0.000497`, `burst −0.1611`), `ALL_POOLED_DESCRIPTIVE` (`11` d, `4,008` win, `r_obs −0.042768`, `LODO gain −0.000586`).
+
+To rerun from the public NOAA/NCEI GCS FLACs (streams one file at a time, peak disk `< 65 MB`, deletes each FLAC immediately; requires `numpy`, `scipy`, and `ffmpeg`):
+
+```sh
+python3 -I experiments/california_rate_coupling.py --selftest
+python3 -I experiments/california_rate_coupling.py --manifest experiments/california-rate-coupling-manifest.tsv --out-dir "$D/run1"
+python3 -I experiments/california_rate_coupling_check.py --selftest
+python3 -I experiments/california_rate_coupling_check.py --verify-stats "$D/run1/pairs_compact.jsonl" --compare-summary "$D/run1/summary.json"
+python3 -I experiments/california_rate_coupling_check.py --check-raw experiments/california-rate-coupling-manifest.tsv --ref-stats experiments/california-rate-coupling-files.tsv --max-files 6
+```
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
