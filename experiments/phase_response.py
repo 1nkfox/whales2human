@@ -237,9 +237,11 @@ def main():
     ap.add_argument("--details", action="store_true")
     ap.add_argument("--placebo", action="store_true", help="post hoc future-cue control")
     ap.add_argument("--contrast", action="store_true", help="post hoc: real minus placebo, date bootstrap")
+    ap.add_argument("--skip", nargs="*", default=[], help="S04 sheet stems to drop (sensitivity)")
     a = ap.parse_args()
     PLACEBO["on"] = a.placebo
     data, excl = load(a.root, a.sample)
+    data = {k: v for k, v in data.items() if k[1] not in a.skip}
     print(f"sample {a.sample}: {len(data)} recordings, {sum(len(c) for c, _, _ in data.values())} codas, "
           f"{excl} recordings excluded (single role or under {MIN_SPAN:.0f} s)")
 
