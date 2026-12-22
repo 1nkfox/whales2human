@@ -97,5 +97,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-550 · Contact by sex](contact-split.md) | Localize callers and follow several age-matched males and females. Two frame choices reversed the small gain at one birth. |
 | [T-340 Azores controls](azores-decoys.md) | Test actual timing against local activity and other deployments in the same region on new pairs. |
 | [T-373 · Dive rhythm](dive-phase.md) | About ten times more baseline dive cycles on paired tags, and positions for both whales. On 137 cases from 106 cycles and seven dates the frozen test missed a planted 12-minute pull per cycle in three trials of ten. A follow rate of 30% within three minutes would have shown. Lower rates are open. |
+| [T02 · Remembering an onset](when-known.md) | After three marks, only 12/83 return bins could change age band under rotations. Seek localized pairs with different predictions and known coverage. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

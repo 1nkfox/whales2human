@@ -13291,3 +13291,76 @@ by three and over the observed length. `full` uses future information.
 The first-switch decomposition and omissions use pooled counts,
 while the forecast averages errors over dates.
 
+## Remembering an onset
+
+[T02 · #562](../theories/current/when-known.md) ·
+[plan and follow-up](when-known-plan.md) · [script](when_known.py).
+This is an exploratory conditional timing test. Use an external
+directory `$D`. Download the originals through the source links,
+preserving their bytes. No manual scoring.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) dialogues at `7228c8e`
+  as `$D/dialogues.csv` and [S19A](../SOURCES.md#s19a-retagged-deployment)
+  at `aab40e2` as `$D/roles.csv` (only sw103a scored).
+- All 27 [S04](../SOURCES.md#s04-may-recordings) May 2018 workbooks
+  at the relative paths in [inputs.sha256](inputs.sha256) under
+  `$D/S04`. As in [#543](https://github.com/hikkamisama/whales2human/blob/03466a7a3f274909912c32eb1b2bdce753b1f43b/experiments/onset.py),
+  use the first sheet. Skip nonbinary roles and the two named sheets
+  sw140b_Coda_27 and sw143a_Coda_8. Ten sheets excluded in total.
+- [S06](../SOURCES.md#s06-depth-and-posture) v2 in `$D/S06`, original
+  filenames from [sensors.sha256](translator/sensors.sha256) for
+  106a, 114b, 119b, 061b, 078a, 085a, 090b, 091b, 097a, 100b,
+  115b, 134a, 091a, 100a, 133a. No 133b sensor in this manifest.
+  The script checks every required SHA-256 before parsing. S19A's
+  pin is in the script, S01's in inputs.sha256.
+
+Tested on Python 3.14.6 from the repository root.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2
+.venv/bin/python -I experiments/when_known.py "$D" --details
+```
+
+Each `case` gives tag, excerpt, B anchor and target lines, steps,
+last step hit flag and losses in the printed column order. Pairs
+are baseline then augmented. The terminal 9.9–10 s bin is implicit
+and certain. A hit flag of zero denotes survival to this bin.
+Expect 1,015 unique rows including alternate views, 635 development
+returns, 83 historical, 216 on transfer and 107 alternate (26 also
+in historical). Do not combine panels. `three-historical` should
+give 5.21983146 vs 5.19275878 bits, 658/999 controls beaten.
+`depth-historical` gives +0.02006432 and `proxy-historical` +0.04165060.
+The latter compares a median-delay proxy against actual onsets.
+
+For the separate arithmetic check we ran #543 at `03466a7a` with its
+own adjacent manifest and the same directory plus [S05](../SOURCES.md#s05-birth-encounter)
+as `birth.csv`. From that checkout use `python3 -I experiments/onset.py "$D" --transfer --details`
+and `python3 -I experiments/onset.py "$D" --challenge --details`.
+Keep the union of non-birth case keys. The two immediate losses in
+each case matched within 0.000001 bits with different optimizers.
+The #562 script needs neither S05 nor external PR code.
+
+### Sensitivity of the T-562 timing control
+
+[Post hoc plan](when-known-review.md) · [Analysis](when_known_review.py).
+Use the environment above and the same dialogues.csv, roles.csv and
+S04 sheets. Only the seven S01 training and five scored historical
+dates enter these scores. No S06 or S05 needed for this command.
+
+```sh
+python3 -IB experiments/when_known_review.py "$D"
+```
+
+The 2 × 2 table has invariant and changeable rows, waiting and hit
+columns. Expect 645 changeable steps, including 12 hits, worth
++.001519 of the total +.027073 bits. Both reported 95% bootstrap
+ranges include zero. The first simulation keeps the observed tick
+grid. The second reconstructs all prefixes and stops at the first
+generated hit. They give 212 and 665 passes out of 10,000 at the
+fitted strength. Increased factors alter the generating logits only.
+Each simulated recording uses a common shift across all its returns.
+MCSE is the Monte Carlo standard error as a fraction. The first
+comparison uses 500-label batches and the second draws each hit
+by inverting the return distribution. No reassignment of real outcomes.
+

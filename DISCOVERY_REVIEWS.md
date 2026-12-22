@@ -664,3 +664,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#560](https://github.com/DenisSergeevitch/whales2human/pull/560). No discovery changed. [T-560](theories/failed/prefix-mix.md) missed the development gain from spectral variation at click three. Whole-coda variation can first appear after the predicted continuation.*
 
+*Reviewed 2026-12-21 in [#562](https://github.com/DenisSergeevitch/whales2human/pull/562). No discovery changed. [Remembered onset](theories/current/when-known.md) saved 0.02707 bits per recorded return. In review 94.4% of the gain was beyond the control’s reach and both clustered intervals crossed zero. Inconclusive.*
+
