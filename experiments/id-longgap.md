@@ -29,8 +29,8 @@ give each trial equal weight. No BLE label enters fitting.
 Complete SAV blocks supplied 1,213 represented and 108 outside marks
 with multiple seeds, 629 and 173 with single seeds and 1,213
 additional masked trials. Two dates supplied 105 of 108 multi-seed
-outsiders. An independent Newton solve on the exported features
-confirmed the primary result and the transfer ranking below.
+outsiders. On the first extra set, 32/231 outside calls (13.9%)
+exceeded the 5% limit.
 
 ## Offline rankings after inspecting the primary result
 
