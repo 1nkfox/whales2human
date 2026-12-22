@@ -12256,16 +12256,21 @@ The checker prints the same numbers (coefficients to 10 decimals). It counts 455
 
 ## Range of wearer joining
 
-[Result](../theories/current/wearer-join-interval.md) · [plan](wearer-join-interval-plan.md) · [first program](wearer_join_interval.py), [output](wearer-join-interval.txt) · [second program](wearer_join_interval_check.py), [output](wearer-join-interval-check.txt). Inputs and checksums as in [wearer joining](#wearer-joining-beyond-its-own-cycle). Python 3.11+ with numpy 2.3.5.
+[Result](../theories/current/wearer-join-interval.md) · [plan](wearer-join-interval-plan.md) · [first program](wearer_join_interval.py), [output](wearer-join-interval.txt) · [second program](wearer_join_interval_check.py), [output](wearer-join-interval-check.txt). After review: [second plan](wearer-join-coverage-plan.md) · [coverage program](wearer_join_coverage.py), [output](wearer-join-coverage.txt). Inputs and checksums as in [wearer joining](#wearer-joining-beyond-its-own-cycle). Python 3.11+ with numpy 2.3.5.
 
 ```sh
 python3 -s -E experiments/wearer_join_interval.py "$D" --procs 8                # about 1.5 min
 python3 -s -E experiments/wearer_join_interval_check.py "$D" --ranges           # 3 s
 python3 -s -E experiments/wearer_join_interval_check.py "$D" --coverage --studies 300 --procs 5   # 1 min
 python3 -s -E experiments/wearer_join_interval.py "$D" --recheck 5000 --procs 6 # post hoc, 1.5 min
+python3 -s -E experiments/wearer_join_coverage.py "$D" --procs 12               # after review, 4 min
+python3 -s -E experiments/wearer_join_interval_check.py "$D" --wearers --studies 240 --procs 12   # after review, 1 min
+python3 -s -E experiments/wearer_join_interval_check.py "$D" --selftest         # input check, 1 s
 ```
 
 The first program uses `wearer_join.py` to build the silences and stops unless it finds the published 0.931412, 0.062694 and 2.2446 to 2.8699. Expect `published SE / model SE = 0.7871`, `replacement range: wearer jackknife, t, 2.0560 to 3.1332` and coverage of 91.85% and 85.75%. Seeds are fixed. `--recheck` was added after the first score and changes nothing else. No manual steps.
+
+The coverage program ends with `LABEL of the replacement range: SENSITIVITY RANGE, NOT CALIBRATED` and `1.8481 to 3.4858`. Both programs stop if an input file does not have the SHA-256 in [wearer-join.sha256](wearer-join.sha256). The second one prints what it found, and `--selftest` shows that a changed byte or a missing entry stops it.
 
 ## May wearer joining
 

@@ -4,6 +4,10 @@ Imports neither wearer_join.py nor wearer_join_interval.py. Python 3.11+ and num
 
     python3 -s -E experiments/wearer_join_interval_check.py "$D" --ranges
     python3 -s -E experiments/wearer_join_interval_check.py "$D" --coverage [--studies 480] [--procs 6]
+    python3 -s -E experiments/wearer_join_interval_check.py "$D" --wearers [--studies 480] [--procs 6]
+    python3 -s -E experiments/wearer_join_interval_check.py "$D" --selftest
+
+Every run first compares the SHA-256 of both input files with wearer-join.sha256 and stops on a mismatch.
 
 Differences from the first program: its own parser and silences, one row per silence at
 risk with no merging, curvature from differences of the gradient, a full refit for every
@@ -11,9 +15,12 @@ date left out, draws by cumulative probability and another seed.
 """
 import argparse
 import csv
+import hashlib
+import io
 import math
 import multiprocessing as mp
 import os
+import tempfile
 from collections import Counter, defaultdict
 from decimal import Decimal
 from pathlib import Path
@@ -27,6 +34,48 @@ SEC = 10 ** 12                     # integer picoseconds
 T13, T14 = 2.160369, 2.144787      # Student t, 97.5%, from tables
 
 
+CODAS, TAGS = "S01/DominicaCodas.csv", "S19A/dswp-2014-2016-retagged-maor-2025.csv"
+LIST = Path(__file__).resolve().parent / "wearer-join.sha256"
+
+
+def checked(root, name, listing=LIST):
+    """The text of one input file, from the same bytes whose SHA-256 was compared with the list."""
+    want = [w[0] for w in map(str.split, listing.read_text(encoding="utf-8").splitlines())
+            if len(w) == 2 and w[1] == name]
+    if len(want) != 1:
+        raise SystemExit(f"INPUT CHECK FAILED: {name} has {len(want)} entries in {listing.name}")
+    raw = (root / name).read_bytes()
+    got = hashlib.sha256(raw).hexdigest()
+    if got != want[0]:
+        raise SystemExit(f"INPUT CHECK FAILED: {name} is {got}, expected {want[0]}")
+    print(f"input {got}  {name}", flush=True)
+    return io.StringIO(raw.decode("utf-8-sig"), newline="")
+
+
+def selftest(root):
+    """One changed byte, a missing entry and a missing list must each stop the run."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for name in (CODAS, TAGS):
+            checked(root, name)
+            raw = bytearray((root / name).read_bytes())
+            raw[len(raw) // 2] ^= 1
+            (tmp / name).parent.mkdir()
+            (tmp / name).write_bytes(raw)
+        short = tmp / "short.sha256"
+        short.write_text("\n".join(x for x in LIST.read_text(encoding="utf-8").splitlines() if TAGS not in x),
+                         encoding="utf-8")
+        for what, args in (("one byte changed in S01", (tmp, CODAS)), ("one byte changed in S19A", (tmp, TAGS)),
+                           ("entry missing from the list", (root, TAGS, short))):
+            try:
+                checked(*args)
+            except SystemExit as stop:
+                print(f"stopped as it should, {what}: {str(stop)[:60]}...")
+            else:
+                raise SystemExit(f"SELFTEST FAILED: accepted with {what}")
+    print("selftest PASS")
+
+
 def ps(x):
     return int((Decimal(x) * SEC).to_integral_value())
 
@@ -37,11 +86,10 @@ def day(s):
 
 
 def read(root):
-    with open(root / "S01/DominicaCodas.csv", encoding="utf-8-sig", newline="") as f:
+    with checked(root, CODAS) as f:
         when = {r["codaNUM2018"]: day(r["Date"].strip()) for r in csv.DictReader(f)}
     tags = defaultdict(list)
-    path = root / "S19A/dswp-2014-2016-retagged-maor-2025.csv"
-    with open(path, encoding="utf-8-sig", newline="") as f:
+    with checked(root, TAGS) as f:
         for i, r in enumerate(csv.DictReader(f)):
             n = int(r["nClicks"])
             gaps = [ps(r[f"ICI{k}"]) for k in range(1, min(n, 41))]
@@ -265,11 +313,41 @@ def coverage(root, studies, procs):
               f"{100 * hit.mean():.1f}% (+/- {196 * se:.1f})", flush=True)
 
 
+def wearer_study(job):
+    """Added after review: the effect differs by wearer or not, and the ranges are the replacement's."""
+    tau, seed = job
+    X, size, days, who, b = (_C[k] for k in ("X", "size", "days", "who", "b"))
+    rng = np.random.default_rng([7370, int(10 * tau), seed])
+    shift = {w: rng.normal(0, tau) if tau else 0.0 for w in sorted(set(who))}
+    pick = np.empty(len(size), int)
+    for i, x in enumerate(X):
+        p = np.cumsum(np.exp(x @ b + shift[who[i]] * x[:, 0]))
+        pick[i] = min(np.searchsorted(p, rng.random() * p[-1], "right"), len(p) - 1)
+    c = Fit(X, size, pick).solve(b)
+    by_date, by_wearer = (jack(X, size, pick, g, b=c)[0] for g in (days, who))
+    return abs(c[0] - b[0]), T14 * by_wearer, max(T13 * by_date, T14 * by_wearer)
+
+
+def wearers(root, studies, procs):
+    _, X, size, pick, days, who = table(root)
+    b = Fit(X, size, pick).solve()
+    _C.update(X=X, size=size, days=days, who=who, b=b)
+    for tau in (0.0, 0.3):
+        with mp.get_context("fork").Pool(procs) as pool:
+            miss, one, wide = np.array(pool.map(wearer_study, [(tau, s) for s in range(studies)], chunksize=5)).T
+        for name, half in (("wearer jackknife, t", one), ("wider of date and wearer, t", wide)):
+            hit = (miss <= half).mean()
+            print(f"wearers differ by {tau}, {studies} studies: {name} covers {100 * hit:.1f}% "
+                  f"(+/- {196 * math.sqrt(hit * (1 - hit) / studies):.1f})", flush=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("root", type=Path)
     ap.add_argument("--ranges", action="store_true")
     ap.add_argument("--coverage", action="store_true")
+    ap.add_argument("--wearers", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--studies", type=int, default=480)
     ap.add_argument("--procs", type=int, default=6)
     a = ap.parse_args()
@@ -277,3 +355,7 @@ if __name__ == "__main__":
         ranges(a.root)
     if a.coverage:
         coverage(a.root, a.studies, a.procs)
+    if a.wearers:
+        wearers(a.root, a.studies, a.procs)
+    if a.selftest:
+        selftest(a.root)
