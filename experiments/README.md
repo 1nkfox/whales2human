@@ -31506,6 +31506,19 @@ Expect RETIRE, 65/638 peaks, H/C/F .089251/.094643/.094793, rotation
 tail .180. The independent checker should exit successfully with 41
 older and 39 recent earlier peaks, then the same primary scores.
 
+## T-643 · Overlap phase reset
+
+[Report](../theories/failed/overlap-phase-reset.md) · [Frozen plan](overlap-phase-reset-plan.md) · [Primary scorer](overlap_phase_reset.py) · [Independent verifier](overlap_phase_reset_check.py) · [#643](https://github.com/DenisSergeevitch/whales2human/pull/643).
+
+Reuses the pinned [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV in external directory `$D` (no third-party packages; Python 3.11+ standard library only). Both scripts verify SHA-256 digests before reading. Tested with Python 3.13.15.
+
+```sh
+python3 -I experiments/overlap_phase_reset.py --s01 "$D/S01/sperm-whale-dialogues.csv" --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --details
+python3 -I experiments/overlap_phase_reset_check.py --s01 "$D/S01/sperm-whale-dialogues.csv" --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect 219 primary turns (185 overlapped, 34 clean replies) across 7 S01 development dates, equal-date MSE **0.051364** (history) vs **0.051644** (history + overlap, gain **−0.000281**, pooled **−0.000411**, 3/7 dates positive, within-REC permutation $p = 0.4810$); continuous-lag control **−0.000577** ($p = 0.7280$); 1.0 s window **+0.001011** (235 turns, 5/7 dates, pooled **−0.002306**, $p = 0.1290$); alternate tags **−0.001065** (187 turns, $p = 0.8260$); and S19A `sw103a` transfer **−0.000153** (13 turns: 12 overlapped, 1 clean). The independent Decimal + Householder QR + Cholesky verifier matches every exclusion count, per-date MSE, fold slope, aggregate MSE, permutation count/p-value, and transfer score/slope to all printed decimals. No manual steps.
+
 ## Side by side
 
 [Plan](beat-pace-plan.md) · [scorer](beat_pace.py) · [followed tracks as text](beat-pace-trains.txt) and their [reader](beat_trains.py) · [independent recount](beat_pace_check.py) · [control and post hoc checks](beat_pace_posthoc.py) · [click tables](beat_clicks.py) · [recorded outputs](beat-pace-checks.md) · [result](../theories/current/side-by-side.md).
