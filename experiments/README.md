@@ -312,6 +312,38 @@ Expect **115 eligible**, 41 without a forecast, **71/74** correct within two cli
 
 The [paired arrival audit](arrival-review.md) checks two alternative assignments in the May recordings and keeps the original marks.
 
+## Two edges of a gap
+
+[T02 · #1260](../theories/failed/quiet-clock.md) · [Plan and later checks](quiet-clock/plan.md).
+From repository root with Python 3.12, xlrd 2.0.1 and curl. Use a
+new directory outside the checkout. The downloader checks the
+[29 original hashes](onset-sources.tsv). No manual assignments.
+
+```sh
+D=$(mktemp -d)
+python3 -I experiments/onset_download.py "$D"
+python3 -I experiments/quiet-clock/run.py "$D" --details > "$D/run.txt"
+python3 -I experiments/quiet-clock/check.py "$D/dialogues.csv" "$D/run.txt"
+```
+
+Expect 918 S01 intersections with 194 close ends and 186 close
+restarts. The second calculation builds full intervals from CSV
+decimal values and steps beats forward. It matches 1,264 row sets
+(918 plus 327 and 19), then prints slide, end observed / substituted
+and restart observed / substituted. Two-second errors begin 960.63,
+898.50, 945.98, 925.00 and 947.70 ms. Later panels give 11 and 33
+forecasts at two seconds. Reannotations give 285.
+
+In run.txt, edge locators give excerpt, labels, each row and return
+(header = 1), overlap in seconds, signed end and restart differences
+in ms, then hit / substitution / immovable for each edge and slide.
+Beat locators give wait, excerpt, labels, each earlier / current /
+return row, issue time in 0.1 microsecond ticks, first common beat
+passed, both actual delays and training delay in ms. Errors follow
+in order of own, shared period, shared phase, common, training delay.
+The independent check adds typical and cycled period diagnostics.
+Keep detailed outputs outside the public tree.
+
 ## Galápagos recording days (T-686)
 
 [Rebuild GAL-SST](galapagos-ocean/#reproduce-from-the-repository-root) from S02 and NOAA. The [three-day temperature prediction](../theories/failed/galapagos-sst.md) failed. For 103 dates across nine survey years, [download and check the linked context](galapagos-ocean/context/) including corrected photo-ID summaries, selected unit labels, ocean profiles, satellite colour and weather. The enrichment was made after scoring. No caller assignment is available.

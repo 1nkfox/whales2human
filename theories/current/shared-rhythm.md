@@ -76,6 +76,11 @@ In a [two-tag timing check](../failed/click-order.md), both recorders put click 
 
 The [return history comparison](../failed/return-history.md) found a stronger timing baseline by allowing a peak near the returning role's previous period and including recent starts. Adding the other role's continuing clicks increased average loss. Test the timing baseline on new localized tracks before attributing a switch to the other whale.
 
+[Across a common gap](../failed/quiet-clock.md) close endings and
+restarts each exceeded local timing controls by less than three
+percentage points. A common beat predicted both returns with 925 ms
+error vs 899 ms for a shared period with separate starting times.
+
 ## Does the cue predict reply tempo?
 
 At the marked reply start, adding the cue's tempo reduced error
