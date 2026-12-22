@@ -36,7 +36,20 @@ RECLASSIFIED = {78: "abstained", 115: "abstained"}  # verdicts that begin "Incon
 BAR = re.compile(r"\b(required|needed|floor|limit|minimum)\b"
                  r"|\b\d[\d.]*\s*(ms|%|points?|bits?)?\s*target\b|\bmissed\s+\.?\d", re.I)
 # A stated significance level or test result.
-LEVEL = re.compile(r"\bp\s*[=<>≈]\s*0?\.\d+|\balpha\b|α|significan", re.I)
+# A p value written with or without an operator, as a decimal or as a tail count:
+# "p = 0.368", "p 0.068", "shuffle p .915", "p 20/63". The first version required an
+# operator and found one row; the second review found the other four.
+LEVEL = re.compile(r"\bp\s*[=<>≈≤]?\s*(?:0?\.\d+|\d+\s*/\s*\d+)|\balpha\b|α|significan", re.I)
+
+# The BAR keyword matches, read one by one after the second review. A keyword match
+# is not a pass bar: some name a sample-size floor or another requirement.
+BAR_READ = {
+    "outcome": ("a bar on the outcome, in its own units",
+                ["88", "133", "186", "166", "185", "237", "26", "50", "381", "217"]),
+    "sample": ("a sample-size floor, not a bar on the outcome", ["11", "62", "71"]),
+    "other": ("another requirement (a limit of the label table; a number of dates)", ["149", "85"]),
+    "unclear": ("a floor the row does not specify", ["19"]),
+}
 
 # The tally first published on the result page, with the keywords it used.
 ASKS = {
@@ -153,16 +166,30 @@ def main():
     diff = sum(1 for r in rows if classes[r["idx"]]["second_pass"] != classes[r["idx"]]["class"])
     print(f"   disagreement between the passes is unchanged by this: {diff}/{len(rows)} = {diff / len(rows):.1%}")
 
+    scored_class = {"positive", "negative", "abstained"}
+    dis = [(i, c["class"], c["second_pass"]) for i, c in sorted(classes.items()) if c["class"] != c["second_pass"]]
+    both = [d for d in dis if d[1] in scored_class and d[2] in scored_class]
+    one = [d for d in dis if (d[1] in scored_class) != (d[2] in scored_class)]
+    print(f"   the {len(dis)} disagreements: both passes score the row {len(both)}, "
+          f"one pass scores it {len(one)}, neither {len(dis) - len(both) - len(one)}")
+    print("     one pass scores it: " + "; ".join(f"row {i} {a}/{b}" for i, a, b in one))
+
     print("\n3. What the scored rows state about their own criterion")
     scored = [r for r, _ in collapse(rows, classes, "class", "first")]
     bars = [r for r in scored if BAR.search(full[r["idx"]][5] + " " + full[r["idx"]][6])]
     levels = [r for r in scored if LEVEL.search(full[r["idx"]][5] + " " + full[r["idx"]][6])]
     print(f"   scored tests (first pass): {len(scored)}")
-    print(f"   state a pass bar in the outcome's own units (keyword match): {len(bars)}")
-    print("     pull requests: " + ", ".join("#" + r["pr"] for r in bars))
-    print(f"   state a p value or a significance level: {len(levels)}"
+    print(f"   rows matching a requirement keyword (required, needed, floor, limit, minimum, target, missed): {len(bars)}")
+    read = [pr for _, prs in BAR_READ.values() for pr in prs]
+    assert sorted(read) == sorted(r["pr"] for r in bars), "the hand reading must cover exactly the keyword matches"
+    for label, prs in BAR_READ.values():
+        print(f"     read by hand, {label}: {len(prs)} (" + ", ".join("#" + pr for pr in prs) + ")")
+    print("   Rows without a keyword were not read for bars, so the first count is neither a total nor a lower bound.")
+    print(f"   state a p value: {len(levels)}"
           + (" (" + ", ".join("#" + r["pr"] for r in levels) + ")" if levels else ""))
-    print("   A pass bar is not a significance level, so 0.05 is not the chance of passing it.")
+    stated = [r for r in levels if re.search(r"\balpha\b|α|significan", full[r["idx"]][5] + " " + full[r["idx"]][6], re.I)]
+    print(f"   state a significance level to compare it with: {len(stated)}")
+    print("   Neither a pass bar nor a reported p value is a significance level, so 0.05 is not the chance of passing.")
     print("   E is therefore an illustration of scale, not a count expected by chance.")
 
     print("\n4. Keyword tally of the 'Decision and next step' cell, all 143 rows")
