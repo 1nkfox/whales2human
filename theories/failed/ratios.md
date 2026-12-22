@@ -1,8 +1,8 @@
-# T-NNNN · Are whale rhythms built on simple ratios, like music?
+# T-1644 · Are whale rhythms built on simple ratios, like music?
 
 **No sign of it.** In music long notes last two or three times as long as short ones, or one and a half times. The gaps inside sperm whale calls do not keep to such ratios. Where two neighboring gaps of a Pacific call type differ, 15% of them stand near 3:2, 2:1 or 3:1. A grid moved to arbitrary places catches 24%. Off Dominica and in the Mediterranean it is 24% against 23%. A long gap is long, and not a certain number of beats.
 
-2026-12-22 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/ratios/plan.md) frozen in [8bcc46c](https://github.com/boris-timofeenko/whales2human/commit/8bcc46c0704739fc87690eced4901cb917549772) before any ratio was compared with a simple one · [Output](../../experiments/ratios/results/)
+2026-12-22 · exploratory · @boris-timofeenko · [#1644](https://github.com/DenisSergeevitch/whales2human/pull/1644) · [Plan](../../experiments/ratios/plan.md) frozen in [8bcc46c](https://github.com/boris-timofeenko/whales2human/commit/8bcc46c0704739fc87690eced4901cb917549772) before any ratio was compared with a simple one · [Output](../../experiments/ratios/results/)
 
 ## Why ask
 
