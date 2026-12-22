@@ -300,6 +300,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
+[T-1406 · One-sided listening](which-ear/README.md)
+
 [T-1409 · Calls at the weekend](weekend/README.md)
 
 [T-1388 · The last gap of a call](last-gap/README.md)
