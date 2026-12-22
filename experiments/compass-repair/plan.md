@@ -1,0 +1,29 @@
+# Plan: repair the compass of three Dominica tags and score the listener tests again
+
+@abarsegov with a Claude Code agent. 2026-12-22.
+
+## Found before this plan, exploratory
+
+We came here from another question. Two companion whales, sw14_119a and b, seemed to swim in opposite directions for five hours. So we checked the compass.
+
+- The angle between gravity and the Earth's magnetic field is fixed at one place. On most tags of [S06](../../SOURCES.md#s06-depth-and-posture) it is near -38 degrees with a middle half of 1 to 3 degrees.
+  On **sw14_106b, sw14_114b and sw14_119b** its middle half spans 52 to 65 degrees. @lazarevtill had already flagged these three, and sw16_134a, as "unstable" in [T-429](../../theories/current/heard-call.md). No page gives a cause.
+- We tried all 48 ways to swap the axes of the magnetometer or turn their signs. On all three tags the same one brings the angle back to -38 degrees with a spread of 1.1 to 1.4 degrees: **the first axis has the wrong sign.** The runner-up leaves 28 to 45 degrees.
+- The conversion from tag to whale and the formula of the published heading can be recovered exactly. So heading can be computed again.
+- One doubt cannot be settled by this angle. A wrong sign on the first axis of the *accelerometer* would look the same. The repaired whale would then be the mirror image: left and right are exchanged. **The size of any rotation is the same in both cases.**
+
+## Now: does it change what we said about listeners?
+
+[Stillness](../../theories/current/stillness.md) (T-429) is one of the few tests here in which a listener's movement after another whale's call passed a frozen rule, twice. It measures rotation, which uses the heading. We run its frozen program without a change on repaired files.
+
+1. First the original files. The numbers must match the published ones (.4470, p .0040 and .4250, p .0037), otherwise we stop.
+2. Then the repaired files, for prediction 1 (`fresh`), prediction 3 (`rest`) and the wearer's own codas. Calls and comparison moments are chosen by similar earlier rotation, so they can change.
+3. The same with the first axis of the accelerometer turned instead, as a check of the claim that sizes do not depend on it.
+
+**We say "the dip stands"** if both predictions keep p at or below .025 by date, the rule of that page. **"It does not stand"** if either loses it. The page's own reading, that the dip is not evidence of a response because it also comes before the call, is scored again as well (`--followup`).
+
+Expected: if the dip is real, wrong headings on three tags only blurred it, and it should become deeper or stay. If it shrinks, the wrong files helped to make it.
+
+[Heard call](../../theories/current/heard-call.md) gets the same treatment (its score after and before the call).
+
+All dates are spent. This is a correction of inputs, not new evidence.
