@@ -296,6 +296,38 @@ def panel(name, rows, reference=None):
                 print(r.day, r.row, r.y, f"{scores[a][r.row]:.6f} {scores[b][r.row]:.6f}")
 
 
+def past_control(rows):
+    """Replace only the other role's pause. Never wrap to later starts."""
+    latest, past = {}, {}
+    eligible = []
+    for r in rows:  # chronological within each clean segment
+        key = (r.segment, r.base[4])
+        if key in latest:
+            past[r.row] = latest[key]
+            eligible.append(r)
+        latest[key] = r.v
+    days = {r.day for r in eligible}
+    print("post hoc past-only starts", len(eligible), "switches", sum(r.y for r in eligible),
+          "excluded first", len(latest), "dates", len(days))
+    if len(days) < 6 or len({r.y for r in eligible}) < 2:
+        print("abstain")
+        return
+    # Descriptive decomposition. Keep original held-out predictions
+    # and date weights to distinguish selection from refitting.
+    original = {m: predict(rows, m, {}) for m in ("V", "V+I")}
+    counts = Counter(r.day for r in rows)
+    for first in (True, False):
+        group = [r for r in rows if (r.row not in past) == first]
+        def gain(r):
+            return ((r.y-original["V"][r.row])**2 - (r.y-original["V+I"][r.row])**2)
+        share = sum(gain(r) / counts[r.day] for r in group) / len(counts)
+        print("first" if first else "later", "contribution", f"{share:+.9f}")
+    fits = {m: predict(eligible, m, {}) for m in ("U", "V", "V+I")}
+    fits["lag"] = predict(eligible, "R", past)
+    for left, right in [("U", "V"), ("lag", "V"), ("V", "V+I")]:
+        compare(eligible, left, right, fits)
+
+
 def by_context(rows):
     """Retrospective check on the pooled raw frequencies, not a forecast."""
     cells = defaultdict(lambda: [[], []])
@@ -347,6 +379,7 @@ def main():
         largest = Counter(r.day for r in two).most_common(1)[0][0]
         panel("omit-" + largest, [r for r in two if r.day != largest])
         by_context(two)
+        past_control(two)
 
 
 if __name__ == "__main__":

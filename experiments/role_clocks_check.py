@@ -30,6 +30,7 @@ def rebuild(source):
     prev = None
     samples = []
     cells = defaultdict(Counter)
+    strata = defaultdict(list)
     for i in sorted(range(len(raw)), key=ticks.__getitem__):
         tag, rec, t = ticks[i]
         r, s = raw[i], screen[i]
@@ -60,13 +61,14 @@ def rebuild(source):
                     v = t - next(end for key, end in ends.items() if key != c)
                     clocks = [math.exp(-u), math.log1p(v), math.exp(-v)]
                     cells[date[tag], first, c][b == c, role != c] += 1
+                    strata[first, b == c].append((t, i+2))
                 samples.append((i+2, date[tag], int(role != c), history, gs, clocks))
         trail = (trail + [(role, t, t+length)])[-3:]
         ends[role] = t+length
         latest_end = max(latest_end, t+length)
         last_len, last_n, last_gap = length, n, gaps[-1]
     check_context(cells)
-    return samples
+    return samples, strata
 
 
 def check_context(cells):
@@ -134,7 +136,7 @@ def risk(rows, two, code):
 
 
 def main():
-    all_rows = rebuild(Path(sys.argv[1]))
+    all_rows, strata = rebuild(Path(sys.argv[1]))
     for two in (False, True):
         group = [r for r in all_rows if r[-1] or not two]
         n = len(group)
@@ -157,6 +159,22 @@ def main():
                     raise ValueError("Score mismatch")
                 for day in baseline:
                     print(day, f"{baseline[day]:.7f}", f"{estimate[day]:.7f}")
+
+
+    keyed = {r[0]: r for r in all_rows}
+    current, lag, own = [], [], []
+    for group in strata.values():
+        ordered = sorted(group)
+        for (t0, before), (t1, now) in zip(ordered, ordered[1:]):
+            if t0 >= t1:
+                raise ValueError("Lag not strictly earlier")
+            item = keyed[now]
+            current.append(item)
+            lag.append((*item[:-1], item[-1][:1] + keyed[before][-1][1:]))
+            own.append((*item[:-1], item[-1][:1]))
+    print("past-only", len(current), "starts", sum(r[2] for r in current), "switches")
+    for group, model in [(own, "base"), (lag, "base"), (current, "base"), (current, "same")]:
+        print("loss", f"{mean(risk(group, True, model).values()):.9f}")
 
 
 if __name__ == "__main__":

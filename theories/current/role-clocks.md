@@ -1,16 +1,28 @@
 # T02 · Do both pauses explain the change of voice?
 
-**On 521 marked starts over 13 dates, recent role order still helped interpret
-the gaps after accounting for both roles' pauses.** Allowing different gap
-effects after a repeat lowered date-mean Brier loss from .127079 to .124618.
-But the other role's exact pause lost to a shifted version. This is a result
-about labels at a known start. Which whale heard a signal remains unknown.
+**The timing gain almost vanished when we refitted on starts with a
+past comparison.** On 521 starts, allowing different timing effects
+after a repeated role lowered date-mean Brier loss by .002462.
+On the 344 with an earlier comparison in the same segment and repeat
+stratum, the gain was .000075 and reversed after dropping one date
+score. The latter check is exploratory and post hoc. These are local
+labels at known starts. Which whale heard a signal remains unknown.
 
 This exploratory follow-up tests the next comparison proposed by @kolascoco
 in [#1246](https://github.com/DenisSergeevitch/whales2human/pull/1246).
 All encounters were previously used. See the [pre-score local plan](../../experiments/role-clocks-plan.md)
 and [subsequent diagnostics](../../experiments/role-clocks-check.md).
-The parent scores were known before planning.
+The parent scores were known before planning. @unomat20b used OpenAI
+Codex for the plan, code, separate recalculation and report. The initial
+scores were known before the first public push.
+
+We learned of [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262)
+after the main calculation. That study shifts repeat indicators and
+also tests a 250 ms landmark. Here the prior segment must have exactly
+two roles, and the control displaces the other role's pause. We add
+a comparison within segment and last role, then remove future wraps.
+[#1268](https://github.com/DenisSergeevitch/whales2human/pull/1268)
+asks about pauses shared by both outcomes. These analyses reuse recordings.
 
 ## What was predictable?
 
@@ -85,6 +97,29 @@ share animals. This interval does not establish independent replication.
 The aligned second clock passes against U but **fails** against R.
 The results give no clear preference for the exact second pause and
 leave other forms of individual recovery and shared activity open.
+
+### Is a future pause responsible for the comparison?
+
+The prespecified rotation can look forward. In a **post hoc** check,
+exclude the first eligible start per segment and B=C stratum (177,
+including 65 singletons). For each remaining start substitute v from
+the last earlier eligible start in its stratum, never from a later one.
+All models refit on the same 344 starts, 166 changes across 13 dates.
+
+| Comparison | Loss before | Loss after | Gain | Dates better | Delete-one score range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| U to V | .133480 | .133596 | −.000115 | 8/13 | −.000423 to +.000619 |
+| Previous v to actual v | .134410 | .133596 | +.000814 | 6/13 | −.000270 to +.001900 |
+| V to V+I | .133596 | .133521 | +.000075 | 8/13 | −.000510 to +.001405 |
+
+None passes the original consistency rule. The current v beats the earlier
+one on average but on fewer than half the dates. With the original
+predictions and original date weights held fixed, the 177 first starts
+contribute +.001365 of the primary gain and the 344 later ones +.001097.
+The later group also contributed under the original fit. Changing the
+training sample and weights matters. This comparison cannot attribute
+the smaller gain to future leakage alone. The outcome remains conditional
+on an annotated start.
 
 ### Every scored date
 
