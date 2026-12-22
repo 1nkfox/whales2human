@@ -4,7 +4,11 @@ from decimal import Decimal
 import json
 from pathlib import Path
 
-from score import load, match, opening, scores
+from runpy import run_path
+
+
+method = run_path(str(Path(__file__).with_name('score.py')))
+load, match, opening, scores = (method[name] for name in ('load', 'match', 'opening', 'scores'))
 
 
 def main():
