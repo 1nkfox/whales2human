@@ -7813,6 +7813,12 @@ retained targets touching them (all 2015-03-31). It then applies the
 to S05 and should print 5,731 of 5,731 `SegmentWhale` labels reproduced in 17
 recordings (3,969 label 1), 0 mismatches.
 
+## Length and voice
+
+Follow the [plan](opening-voice/plan.md) and [replay](../theories/failed/length-and-voice.md#replay).
+Expect 7/94 joint hits against 8/94 using opening twice. On separate
+tag data, mean absolute error rose from 1.2122 to 1.2162 seconds.
+
 ## Duration and shape
 
 The [T02 follow-up](../theories/failed/duration-shape.md#replay) to #1275
