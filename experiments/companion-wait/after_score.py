@@ -120,10 +120,11 @@ def limits(lists, data, rng):
           f"  of the silent ones {(up[k] < 5).sum()} began within 5 min of a companion's and {(down[k] < 5).sum()} ended within 5 min of one; middle {np.median(away[k]):+.1f} min against the whale's own")
 
     (a, deep), (b, other), own = lists["sw21_215a"], lists["sw21_215b"], CLOCKS["sw21_215"]
-    n = np.searchsorted(a, next(up[np.argmax(y)] for date, i, (up, y, *_) in whales if date + i == "sw21_215a")) - 1
-    near = np.argmin(np.abs(b + own["b"] - a[n] - own["a"]))
-    print(f"the stay of 54 min, sw21_215a: last click at {deep[n]:.0f} m, {1000 * abs(b[near] + own['b'] - a[n] - own['a']):.0f} ms from a click of b at {other[near]:.0f} m; "
-          f"next click {(a[n + 1] - a[n]) / 60:.0f} min later at {deep[n + 1]:.0f} m")
+    n = np.searchsorted(a, next(up[np.argmax(y)] for date, i, (up, y, *_) in whales if date + i == "sw21_215a"))
+    late = np.abs(a[n - 20:n, None] + own["a"] - b - own["b"])
+    near, k = late.argmin(1), late.min(1) < .01
+    print(f"the stay of 54 min, sw21_215a: {k.sum()} of the last 20 clicks before it are also in the list of b, within 10 ms, and there the two whales' own depths differ by "
+          f"{np.abs(deep[n - 20:n] - other[near])[k].max():.1f} m at most\n  last click at {deep[n - 1]:.0f} m, next click {(a[n] - a[n - 1]) / 60:.0f} min later at {deep[n]:.0f} m")
 
     def line(name, chosen=whales):
         print("{:46s} {:.2f}   {:.2f}   {:.3f}   {:.3f}".format(name, *verdict(both(lists, chosen, true_clock, rng))))
