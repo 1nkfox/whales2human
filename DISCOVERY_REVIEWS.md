@@ -1199,3 +1199,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1026](https://github.com/DenisSergeevitch/whales2human/pull/1026) (owner @Waland2). No discovery changed. The [fourth-click dialect update](theories/failed/clan-pause.md) raised movement forecast error on both EC1 samples. On the single EC2 date it lost to repeating recent movement. The [between-call test](theories/failed/clan-pause.md#does-a-change-between-calls-help) also failed. Seven more EC2 dates tested acoustic resemblance alone. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#1035](https://github.com/DenisSergeevitch/whales2human/pull/1035). No discovery changed. [T-1035](theories/current/pair-span.md) repartitions existing comparisons without changing W01 or identifying new calls.*
+
+*Reviewed 2026-12-21 in [#1036](https://github.com/DenisSergeevitch/whales2human/pull/1036). No discovery changed. [T-1036](theories/current/sign-ceiling.md) tests a statistical protocol on synthetic panels and three previously reported magnitudes. No new recipient evidence.*
+

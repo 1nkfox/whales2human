@@ -100,6 +100,12 @@ The unjoined baseline must match W01: Dominica **71/74**, **52/54 vs 32.67**, O�
 
 For S05, `SegmentWhale` is an **overlap index**, not a proven caller; any-voice joining is a sensitivity control, and a recurring number does not establish continuity of caller. The independent checker reproduces the full report, including coverage, short-call, planted-cut, hit-to-miss, deletion, sweep and verdict logic, without importing either project module. The [results record](moved-boundary-results.md#review-comparison) includes both implementations’ counts, all 18 changed cases and all 24 date/recording omissions with omitted-forecast counts. These are calculation checks on reused encounters, not independent biological replication or uncertainty intervals.
 
+## T-1035 Can a recording contain both sides of a comparison?
+
+[Plan](pair-span/plan.md) · [Reproduction](pair-span/) · [Results](../theories/current/pair-span.md)
+
+Keep both arms of each comparison inside one recording window. Compare frozen pairs with rematching on the same tag clocks.
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
@@ -224,6 +230,12 @@ python3 -I experiments/w02_whale_shared.py "$D/S01/sperm-whale-dialogues.csv" "$
 ```
 
 Expected: with the published offsets (119a/b −1870.161, 078a/c −2466.838, 090a/b −1449.715 s), two same-exchange pairs on 31 March: PINCHY row 2100 and FORK row 2398 (+54.0 s), PINCHY row 2266 and FORK row 2552 (−6.7 s); in both pairs both whales go away. Three more pairs have overlapping 20-minute windows (2067~2398 +763.3 s, 2227~2552 +771.1 s, and SALLY 3467 ~ TBB 3517 on 29 April, −936.5 s). PINCHY alone 9/4.56 (p 0.00794); without its disputed rows 2100 and 2152 7/3.57 (p 0.0286); without its same-exchange trips 7/4.14 (p 0.0476); without both 6/3.33 (p 0.0667). FORK without its same-exchange trips 14/7.57 (p 0.0005). Pooled with each shared dive counted once: within tag 41/43 against 25.24 (p 9.91e-07) keeping PINCHY's copies, 40/43 against 25.83 (p 5.07e-06) keeping FORK's. Chance that all six informative whales reach their expected hits, if independent: 0.019 (each 0.333 to 0.643). Pairs without a published offset (078a/b, 078b/c, 106a/b) are not checked.
+
+## T-1036 Can the absolute waits rule out a planned power target?
+
+[Plan](sign-ceiling/plan.md) · [Reproduction](sign-ceiling/) · [Results](../theories/current/sign-ceiling.md)
+
+Check the best possible evidence from masked absolute waits and visit counts. Reproduce finite power bounds and repeated-group limits.
 
 ## Calibrate a rare-event decision rule
 

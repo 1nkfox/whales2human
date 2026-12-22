@@ -24,9 +24,11 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-395 · Roles and arrival difference](role-arrival.md) | In one two-tag recording the arrival difference went with the role label, for calls numbered 1 on one tag. One pair clears the allowance for tag motion and 37 of 41 recordings gave no contrast. Localize the same calls independently on an array. |
 | [T-451 · Approaching clicks](approach-click.md) | Independently assigned calls and enough signed projections on several tags to check the sparse May result. |
 | [T-998 · Which closing gaps have a local peer?](closing-support.md) | Exploratory. Check retained pairs per hour and independent groups before a new passive trial. |
+| [T-1036 · Can the absolute waits rule out a planned power target?](sign-ceiling.md) | Test support before revealing pilot signs. No population or field inference. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
 | [T-357 · What follows a shorter reply?](clarification-repeat.md) | Slow repeats occurred after 0/21 shorter and 2/35 equal-count replies on development. No comparable pairs met all criteria. Inconclusive. Seek independently tracked alternating turns with both reply types close in time and observed fifth turns. |
+| [T-1035 · Can a recording contain both sides of a comparison?](pair-span.md) | Log both arms and empty visits. Retrospective window effects cannot identify a response. |
 | [T02 · Split openings](split-switch.md) | Test both cue types on independent paired tags. The two split trials came from one recording and the movement check was inconclusive. |
 | [T-210 · Recipient sex](recipient-sex.md) | Age-matched companions of both sexes where sex and a rising trajectory give different forecasts. |
 | [T-27 · Life stage from a whale's own codas](role-from-voice.md) | Young whales from units other than F, J and U, or later years, each compared with adults of its own unit and year. The pooled test on 14 whales was inconclusive. |
