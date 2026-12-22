@@ -1602,6 +1602,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#851](https://github.com/DenisSergeevitch/whales2human/pull/851). No discovery changed. The [third-click minimum](theories/failed/tick-lock.md) fails in four-click catalogues and does not test the existing fourth-click forecast or any listener response. The revised checker allows missing types when pooling. No eligible type was missing in either archive.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #274](https://github.com/DenisSergeevitch/whales2human/pull/274). No discovery changed and the progress bar is unchanged. [Is a longer coda followed by a longer pause before the reply?](theories/failed/long-coda-long-pause.md) is retired: corrected gain −0.02901 on 5/7 dates (frozen +0.00513 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#854](https://github.com/DenisSergeevitch/whales2human/pull/854). No discovery changed. [T-854](theories/current/week-apart.md) compares archive schedules. The direction changes with the spacing rule.*
 
 *Reviewed 2026-12-21 in [#855](https://github.com/DenisSergeevitch/whales2human/pull/855). No discovery changed. [T-855](theories/current/hellenic-files.md) tests sample construction on ten shared Hellenic dates with no identified listener.*
