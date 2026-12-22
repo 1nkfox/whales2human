@@ -171,5 +171,88 @@
       "other_measured_order": 8
     },
     "note": "Engineering sensitivity levels, not confidence intervals or independent whales. Unknown is not a reversal."
-  }
+  },
+  "pulse_omission_test": [
+    {
+      "first_three_two_out_ms": [
+        [
+          8.552,
+          8.6439
+        ],
+        [
+          6.2347,
+          6.4599
+        ],
+        [
+          4.8899,
+          5.1549
+        ]
+      ],
+      "fourth_two_out_unfiltered_ms": [
+        1.6486,
+        35.0795
+      ],
+      "worst_single_fourth_ms": 35.0618,
+      "worst_fourth_reciprocity_ms": 70.05,
+      "quality_1ms_fourth": [
+        1.7111,
+        1.8139
+      ],
+      "quality_point3ms_fourth_unscorable": true
+    },
+    {
+      "first_three_two_out_ms": [
+        [
+          8.45,
+          8.523
+        ],
+        [
+          6.3711,
+          6.4974
+        ],
+        [
+          4.9499,
+          5.1424
+        ]
+      ],
+      "fourth_two_out_unfiltered_ms": [
+        1.7361,
+        1.8121
+      ],
+      "worst_single_fourth_ms": 1.7986,
+      "worst_fourth_reciprocity_ms": 0.075,
+      "quality_1ms_fourth": [
+        1.7361,
+        1.8121
+      ],
+      "quality_point3ms_fourth_unscorable": true
+    },
+    {
+      "first_three_two_out_ms": [
+        [
+          8.4573,
+          8.5855
+        ],
+        [
+          6.3041,
+          6.5655
+        ],
+        [
+          4.8824,
+          5.1161
+        ]
+      ],
+      "fourth_two_out_unfiltered_ms": [
+        1.6236,
+        1.6253
+      ],
+      "worst_single_fourth_ms": 1.6253,
+      "worst_fourth_reciprocity_ms": 0.05,
+      "quality_1ms_fourth": [
+        1.6236,
+        1.6253
+      ],
+      "quality_point3ms_fourth_unscorable": true
+    }
+  ]
 }

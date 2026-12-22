@@ -21,10 +21,11 @@ python replay.py "$CACHE" --long-check > "$CACHE/primary.json"
 python recount.py "$CACHE" "$CACHE/primary.json" > "$CACHE/energy.json"
 python controls.py "$CACHE" > "$CACHE/clock-controls.json"
 python stress.py "$CACHE" "$CACHE/primary.json" > "$CACHE/sensitivity.json"
-python check.py "$CACHE/primary.json" "$CACHE/energy.json" "$CACHE/clock-controls.json" "$CACHE/sensitivity.json"
+python omissions.py "$CACHE" "$CACHE/primary.json" > "$CACHE/omissions.json"
+python check.py "$CACHE/primary.json" "$CACHE/energy.json" "$CACHE/clock-controls.json" "$CACHE/sensitivity.json" "$CACHE/omissions.json"
 ```
 
-Quick version: omit `--long-check` in the first two commands and omit `controls.py` and `stress.py`; run `check.py` with its first two JSON paths only; the movement comparison and independent energy recount still work. Compare your output with the versioned [short expectation file](expected.json). Study-specific thresholds and early exploratory clock-search failure are in [PLAN.md](PLAN.md); no claim of prospective confirmation on a held-out whale.
+Quick version: omit `--long-check` in the first two commands and omit `controls.py`, `stress.py` and `omissions.py`; run `check.py` with its first two JSON paths only; the movement comparison and independent energy recount still work. Compare your output with the versioned [short expectation file](expected.json). Study-specific thresholds and early exploratory clock-search failure are in [PLAN.md](PLAN.md); no claim of prospective confirmation on a held-out whale.
 
 ## What the numbers represent
 
@@ -36,3 +37,8 @@ Quick version: omit `--long-check` in the first two commands and omit `controls.
 All field descriptions and later reuses are credited in the [result page](../../theories/current/watkins-reunion.md). Nothing in this experiment proves a recipient heard a particular click, assigns an intended addressee, or translates a coda.
 
 [Run report and point of continuation](runs/2026-12-22/REPORT.md).
+
+
+## Does omitting a pulse change this?
+
+Without dropping any selected events, every scorer gave a lower fourth comparison. The first **three** together are more reliable than the fourth. Removing up to two common events per series (each located at all four receivers) leaves the first three strictly ordered in every scorable case across three primary scorers. In one setting, however, removing two events from the fourth comparison's own series alone gives 35.06 ms instead of 1.77 ms: one forward/reverse microphone-pair estimate disagrees by 70.05 ms. No evidence says those two actual pulses were bad. As a **post-hoc** diagnostic, rejecting reciprocity or triangle errors >1 ms leaves 1.62–1.82 ms for the fourth comparison *when scorable*, but produces abstentions; at a stricter 0.3 ms all three settings abstain for that comparison. The first three show pre-match convergence without using the fragile fourth one. This is one encounter.
