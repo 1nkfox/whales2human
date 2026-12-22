@@ -41479,22 +41479,6 @@ A second implementation written only from the [plan](matched-rate-plan.md) gave 
 
 Expect 12 tags and 154 other-voice cues: X −0.515, p 0.5715. The own-call decoy gives 154 cues, p 0.3766. Verdict *FAIL*. `--onset-exclusion` reruns the earlier onset-based reference exclusion as a sensitivity: 150 cues, p 0.5720. A second implementation written from the [plan](other-voice-strokes-plan.md) gave p 0.539.
 
-## Voice quorum
-
-[Several voices did not precede a listener's dive](../theories/failed/voice-quorum.md) needs the S19A table and the S06 `prh10.mat` files of the 21 listed tags. All 27 S06 checksums are now in [inputs.sha256](inputs.sha256).
-
-```sh
-.venv/bin/python -I experiments/voice_quorum.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
-```
-
-Expected output:
-
-- 21 quorum cues: 0 departures vs 0.67 expected, p 1.0000.
-- Placebo: 21 cues, 0 vs 0.35.
-- Verdict *FAIL*.
-- The `POST HOC` line (added after the result) gives a base rate of 0.032 per cue: at least 3 departures, a rate ratio of about 4.5, would have been needed for p < 0.05.
-
-A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
 ## Disagreeing clocks
 
 [T02 result](../theories/current/divergent-clock.md) · [plan](divergent-clock-plan.md).
@@ -41556,3 +41540,20 @@ python3 -I experiments/overlap-suite/core.py --selftest
 python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
+
+## Voice quorum
+
+[Several voices did not precede a listener's dive](../theories/failed/voice-quorum.md) needs the S19A table and the S06 `prh10.mat` files of the 21 listed tags. All 27 S06 checksums are now in [inputs.sha256](inputs.sha256).
+
+```sh
+.venv/bin/python -I experiments/voice_quorum.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expected output:
+
+- 21 quorum cues: 0 departures vs 0.67 expected, p 1.0000.
+- Placebo: 21 cues, 0 vs 0.35.
+- Verdict *FAIL*.
+- The `POST HOC` line (added after the result) gives a base rate of 0.032 per cue: at least 3 departures, a rate ratio of about 4.5, would have been needed for p < 0.05.
+
+A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
