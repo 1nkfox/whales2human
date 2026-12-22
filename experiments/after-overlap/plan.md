@@ -323,3 +323,41 @@ next-voice counts only, never for how soon a wearer calls again.
 wearer coda with the median of all wearer codas on that tag. Share within 0.15 ms: early returns
 (within 4 s) after joint starts, against all other wearer codas. A share lower by 10
 points or more means that label mix-ups may make the lead.
+
+**What May 2018 said** ([output](new-dates-output.txt)): undecided. RR 1.67 (0.82 to
+3.13) for the wearer, all of it from 20 May. On 23 May no wearer called again early
+after a joint start (0 against 1.9 expected). The non-wearers did too, 1.80 (1.15 to
+5.06), which the S19A lead does not say. Pulse intervals: 150 of 157 early returns lie
+near the tag's median, 931 of 991 other wearer codas do.
+
+## Note 5, 23 December, two flaws in my own ratio
+
+Note 3 called its look the last one on these dates. Writing up the result showed that
+the ratio of Note 4 is badly built, so it is checked once more. These checks can only
+weaken what is claimed. They change no earlier verdict, and May stays undecided.
+
+1. **Dates are pooled.** RR divides sums over all dates. On 2 March 2015 the wearer is
+   quick after *any* coda, and that date holds 88 of the 157 early returns but a
+   smaller part of the clean codas. Its own ratio is 1.18, the pooled one 1.72. Use
+   the Mantel-Haenszel ratio, which compares within dates only:
+   `Σ O1·E0/(E1+E0) / Σ O0·E1/(E1+E0)`, 1 = joint, 0 = clean, sums over dates.
+2. **Company is not matched.** A joint start needs a companion that called in the last
+   15 s. A clean coda does not. Use only clean codas with a start of the other class
+   in the 15 s to 10 ms before them.
+3. **The same worry for β and ρ.** Fit them again with an intercept per date, planned
+   clocks and width 0.2, bootstrap and jackknife as before.
+
+First on invented whales, 50 sets a world, for the ratio with 1 and 2 applied. It must
+be near 1 where nobody reacts to a joint start.
+
+**Reading.** The early return of the wearer stays a lead on S19A only if the ratio
+with 1 and 2 applied has its 95% interval above 1. "Something is left" stays only if β
+with date intercepts has its interval below 0 for both clocks.
+
+Also changed: the scorer reads `S04/` instead of `s04/`, as in the download commands
+of the replay guide.
+
+**Invented whales, before the recordings** ([output](note5-synthetic.txt)). Median
+ratio for the wearer: 1.05, 1.00 and 0.89 in the three worlds without a reaction, 0.69
+with a joiner held back. The interval lay wrongly above 1 in 5, 0 and 0 of 50. So it
+is a little too narrow, and a lower limit just above 1 would mean little.

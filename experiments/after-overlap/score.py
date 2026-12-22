@@ -4,7 +4,7 @@ Follows plan.md in this directory. Python standard library only, except that the
 May 2018 worksheets need xlrd 2.0.2.
 
   python3 -I score.py --synthetic          invented whales, no input files
-  python3 -I score.py DIR                  DIR/retagged.csv and DIR/s04/*.xls
+  python3 -I score.py DIR                  DIR/retagged.csv and DIR/S04/*.xls
   python3 -I score.py DIR --cases OUT.csv  also write one line per anchor
 """
 import argparse
@@ -98,7 +98,7 @@ def read_s04(root):
         if not name.startswith("S04/"):
             continue
         name = name[4:]
-        raw = checked(root / "s04" / name, "S04/" + name)
+        raw = checked(root / "S04" / name, "S04/" + name)
         sheet = xlrd.open_workbook(file_contents=raw).sheet_by_index(0)
         tag, clip = name.split("_")[0], name[:-4]
         for i in range(1, sheet.nrows):

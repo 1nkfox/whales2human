@@ -4,6 +4,7 @@
   python3 -I rivals.py DIR            the recordings, as for score.py
   python3 -I rivals.py DIR --last-look    Note 3
   python3 -I rivals.py DIR --new-dates    Note 4
+  python3 -I rivals.py DIR --note5        Note 5 (--synthetic --note5: invented whales)
 """
 import argparse
 import importlib.util
@@ -258,12 +259,14 @@ def last_look(root, draws):
         S.show("   rho ", t.rho(draws))
 
 
-def early(clock_of, recs, pairs, focal):
+def early(clock_of, recs, pairs, focal, company=False):
     """Per recording: observed and expected own starts up to 4 s, joint and clean."""
     out = defaultdict(lambda: [0, 0.0, 0, 0.0])
     joint = [(k.home, c, float(k.pair[0].t + 1 - c.t)) for k in pairs for c in k.pair
              if c.focal == focal]
-    clean = [(r, c, 1.0) for r in recs for c in r.codas if c.clean and c.focal == focal]
+    clean = [(r, c, 1.0) for r in recs for c in r.codas if c.clean and c.focal == focal
+             and (not company or any(o.focal == 1 - focal
+                                     for o in r.between(c.t - 15, c.t - S.MS10)))]
     for at, group in ((0, joint), (2, clean)):
         for r, c, begin in group:
             rate = clock_of(c.date).curve(1 - focal, c.prev, c.recent)
@@ -294,6 +297,150 @@ def early_ratio(name, rows, draws):
     print("      by date:", " ".join(f"{d} {v[1][0]}/{v[1][1]:.1f}" + (f" x{v[0]:.2f}" if v[0] else "")
                                       for d, v in one.items()))
     return rr, lo
+
+
+def within_dates(rows, draws=0):
+    """Note 5: Mantel-Haenszel ratio over dates, with a bootstrap of recordings."""
+    dates = defaultdict(list)
+    for key in sorted(rows):
+        dates[key[0]].append(rows[key])
+
+    def ratio(sample):
+        up = down = 0.0
+        for group in sample:
+            o1, e1, o0, e0 = (sum(r[i] for r in group) for i in range(4))
+            if e1 + e0 > 0:
+                up += o1 * e0 / (e1 + e0)
+                down += o0 * e1 / (e1 + e0)
+        return up / down if down else None
+    rng = random.Random(1223)
+    boot = [ratio([rng.choices(g, k=len(g)) for g in dates.values()]) for _ in range(draws)]
+    boot = sorted(b for b in boot if b is not None)
+    span = (S.quantile(boot, .025), S.quantile(boot, .975)) if boot else (None, None)
+    return ratio(dates.values()), *span
+
+
+def fit_dates(rows):
+    """Newton fit of one slope with an intercept per date. rows: (date, w, y, cue, offset)."""
+    groups = defaultdict(list)
+    for d, *row in rows:
+        groups[d].append(row)
+    # a date with one outcome only says nothing about the slope
+    groups = [g for g in groups.values() if len({y for _, y, _, _ in g}) == 2]
+    level, b = [0.0] * len(groups), 0.0
+    for _ in range(80):
+        gb = hbb = 0.0
+        parts = []
+        for a, g in zip(level, groups):
+            ga = haa = hab = 0.0
+            for w, y, x, o in g:
+                p = S.expit(o + a + b * x)
+                v = w * p * (1 - p)
+                ga += w * (y - p)
+                gb += w * (y - p) * x
+                haa += v
+                hab += v * x
+                hbb += v * x * x
+            parts.append((ga, max(haa, 1e-12), hab))
+        det = hbb - sum(h * h / aa for _, aa, h in parts)
+        if det < 1e-9 or abs(b) > 25:
+            return float("nan")
+        db = (gb - sum(h * g / aa for g, aa, h in parts)) / det
+        db = max(-2, min(2, db))
+        level = [a + max(-2, min(2, (g - h * db) / aa)) for a, (g, aa, h) in zip(level, parts)]
+        b += db
+        if abs(db) < 1e-9:
+            break
+    return b
+
+
+def slope_dates(study, cases, draws):
+    full = fit_dates([(k.date, 1, k.y, k.cue, study.offset(k, None)) for k in cases])
+    dates = sorted({k.date for k in cases})
+    loo = [fit_dates([(k.date, 1, k.y, k.cue, study.offset(k, d)) for k in cases if k.date != d])
+           for d in dates]
+    m = sum(loo) / len(loo)
+    se = math.sqrt((len(loo) - 1) / len(loo) * sum((x - m) ** 2 for x in loo))
+    t = S.T975.get(len(loo) - 1, 2.2)
+    blocks = defaultdict(lambda: defaultdict(list))
+    for k in cases:
+        blocks[k.date][k.rec].append((k.date, k.y, k.cue, round(study.offset(k, None), 3)))
+    rng, boot = random.Random(1223), []
+    for _ in range(draws):
+        pool = Counter()
+        for d in dates:
+            recs = sorted(blocks[d])
+            for r in rng.choices(recs, k=len(recs)):
+                pool.update(blocks[d][r])
+        b = fit_dates([(d, w, y, x, o) for (d, y, x, o), w in pool.items()])
+        if not math.isnan(b):
+            boot.append(b)
+    boot.sort()
+    spans = [(S.quantile(boot, .025), S.quantile(boot, .975)), (full - t * se, full + t * se)]
+    return full, *max(spans, key=lambda s: s[1] - s[0])
+
+
+def note5_world(job):
+    codas = S.invent(*job)
+    s = SharpStudy(codas)
+    s.use(max((None, *WIDTHS), key=lambda w: interval_score(s, w)))
+    return [within_dates(early(s.clocks, s.recs, s.pairs_all, f, True), 200) for f in (1, 0)]
+
+
+def note5_synthetic(sets):
+    with multiprocessing.Pool() as pool:
+        for name, *world in (("independent clocks", 1.0, 0, False),
+                             ("clocks plus joint starts", 1.0, .15, False),
+                             ("own steady paces plus joint starts", 1.0, .15, True),
+                             ("joiner held back, rate x 0.35", .35, 0, False)):
+            res = pool.map(note5_world, [(9000 + i, *world) for i in range(sets)])
+            print(f"{name}, {sets} data sets: " + "; ".join(
+                f"{who} median ratio {statistics.median(r[i][0] for r in res):.2f}, interval above 1 in "
+                f"{sum(r[i][1] > 1 for r in res)}, below 1 in {sum(r[i][2] < 1 for r in res)}"
+                for i, who in enumerate(("wearer", "non-wearer"))))
+
+
+def note5(root, draws):
+    codas, _ = S.read_s19a(root)
+    S.mark_disputed(codas)
+    codas = [c for c in codas if c.tag in S.FIRST]
+    s = SharpStudy(codas)
+    kept = []
+    for width in (None, 0.2):
+        s.use(width)
+        for name, cases in (("beta", s.cases), ("rho", s.pairs)):
+            b, lo, hi = slope_dates(s, cases, draws)
+            print(f"{'planned' if width is None else width} clocks, {name} with an intercept per date: "
+                  f"{b:+.3f}  95% {lo:+.3f} to {hi:+.3f}")
+            kept += [hi < 0] if name == "beta" else []
+    may = S.read_s04(root)
+    S.mark_disputed(may)
+    groups = defaultdict(list)
+    for c in may:
+        groups[c.rec].append(c)
+    recs = [S.Recording(v) for _, v in sorted(groups.items())]
+    pairs = [k for r in recs for k in S.who_joined(r, Counter())]
+
+    def lines(where, clock_of, recs, pairs):
+        for f, who in ((1, "wearer"), (0, "non-wearer")):
+            for company in (False, True):
+                rows = early(clock_of, recs, pairs, f, company)
+                t = [sum(r[i] for r in rows.values()) for i in range(4)]
+                r, lo, hi = within_dates(rows, draws)
+                print(f"  {where} {who}, clean codas {'in company' if company else 'all'}: joint "
+                      f"{t[0]}/{t[1]:.1f}, clean {t[2]}/{t[3]:.1f}, within dates x{r:.2f} "
+                      f"(95% {lo:.2f} to {hi:.2f})")
+                if f and company:
+                    out = lo > 1
+        return out
+    print("Early returns, up to 4 s")
+    lead = lines("S19A", s.clocks, s.recs, s.pairs_all)
+    pooled = SharpStudy(codas, one_clock=True)
+    pooled.use(0.2)
+    clocks = pooled.clocks()
+    lines("May 2018", lambda d: clocks, recs, pairs)
+    print("READING:", "something is left" if all(kept) else "'something is left' withdrawn", "/",
+          "early return stays a lead" if lead else "early return not robust")
 
 
 def new_dates(root, draws):
@@ -418,11 +565,16 @@ if __name__ == "__main__":
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--last-look", action="store_true", help="Note 3, tests E and F")
     ap.add_argument("--new-dates", action="store_true", help="Note 4, May 2018")
+    ap.add_argument("--note5", action="store_true", help="Note 5, with or without --synthetic")
     ap.add_argument("--sets", type=int, default=50)
     ap.add_argument("--draws", type=int, default=2000)
     a = ap.parse_args()
-    if a.synthetic:
+    if a.synthetic and a.note5:
+        note5_synthetic(a.sets)
+    elif a.synthetic:
         synthetic(a.sets)
+    elif a.root and a.note5:
+        note5(a.root, a.draws)
     elif a.root and a.new_dates:
         new_dates(a.root, a.draws)
     elif a.root and a.last_look:
