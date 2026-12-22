@@ -2,6 +2,30 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Long marks and three fives
+
+[Results](../theories/current/turns-long.md) · [Plan and amendments](turns-long-plan.md).
+Use Python 3.11+ with only the standard library. In the external directory
+D, keep the same pinned retagged.csv as [T01](#turns-and-motion), both
+[S01](../SOURCES.md#s01-dominica-dialogues) files sperm-whale-dialogues.csv
+and DominicaCodas.csv and these [S06 v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+files (verified against [tags.sha256](galapagos-ocean/extensions/tags.sha256)).
+
+    sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+    sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_078cprh10.mat
+    sw15_085aprh10.mat  sw15_090aprh10.mat  sw15_090bprh10.mat
+    sw15_091aprh10.mat  sw15_091bprh10.mat  sw15_097aprh10.mat
+    sw15_100bprh10.mat  sw16_103aprh10.mat  sw16_115bprh10.mat
+    sw16_133bprh13.mat  sw16_134aprh13.mat
+
+```sh
+python3 -I experiments/turns_long.py "$D" --details > "$D/long.txt"
+python3 -I experiments/turns_long_check.py "$D" "$D/long.txt"
+```
+
+Keep detailed output outside Git. Expect 120 long marks, 1,996 primary
+histories, S19A exact starts 892, 2174, 2461 and S01 starts 2208, 2496.
+
 ## Turns and rhythm
 
 [Episode 5 report](../theories/current/turns-rhythm.md) ·
