@@ -34920,6 +34920,7 @@ P="$D/env/bin/python"; E=experiments/first-click-cue
 "$P" -I $E/checks.py "$D/clall.txt" 600
 "$P" -I $E/checks.py "$D/clall.txt" 300 strangers
 "$P" -I $E/recount.py "$D/clall.txt"
+"$P" -I $E/review.py "$D/clall.txt"
 ```
 
 Up to a minute and a half each. Expect 38 joint starts, the second whale already gone in 14, `it may be`.

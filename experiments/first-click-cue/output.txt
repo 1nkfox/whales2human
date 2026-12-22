@@ -40,3 +40,11 @@ silence of 300 s, whales 5 to 54 km apart
 
 $ recount.py clall.txt
 38 joint starts, second whale already gone in 14
+
+$ review.py clall.txt
+38 joint starts, second whale gone before the first click of the pair in 14
+  a third tag lists clicks before the latest departure: sw15_078, pair c/d
+  a third tag lists clicks before the latest departure: sw15_078, pair c/d
+  a third tag lists clicks before the latest departure: sw02_254, pair a/b
+  no earlier click on any tag: 11 of 14
+sw19_241: 6 joint starts, 4 after the first sonar run. Without those: 13 of 34 gone before the first click
