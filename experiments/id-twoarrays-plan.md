@@ -49,3 +49,11 @@ test marks. The latest possible training match on 705 is 9.005 s and
 the earliest possible test match becomes 9.010 s. Report support and
 direction regardless of whether the original date floor survives.
 Repeat the controls, with no change to the primary test.
+
+## Specificity diagnostics
+
+Before scoring, report chosen-only, other-only, both and neither
+for links with at least two active 705 tracks. Also exclude all
+collisions where two histories selected one track. Count boundary
+lags within 5 ms of the grid limits. Describe lag consistency between
+neighboring windows for the same selected track pair. No retuning.
