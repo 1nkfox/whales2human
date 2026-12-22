@@ -96,18 +96,21 @@ def verdict(lo, hi):
 
 
 def simulated(groups):
+    """Verdicts for known beta. Marking error is added to every gap and removed again, as in the real score."""
     rng = np.random.default_rng(1)
     for sea in ("Pacific", "Dominica"):
         use = [g for g in groups if g.sea == sea]
         x = np.log([g.gap for g in use])
-        own = np.array([np.log(g.square.mean()) / 2 for g in use])
+        mark = np.array([noise(g.m) for g in use])
+        own = np.array([np.log(max(g.square.mean() - noise(g.m), .05 * g.square.mean())) / 2 for g in use])
+        spread_marks = np.array([1 / (g.n * (g.m - 2)) for g in use])
         spread = np.std(own - np.polyval(np.polyfit(rng.permutation(x), own, 1), x))
         for beta in (0, .5, 1):
             out = []
             for _ in range(200):
-                e = 8 * np.exp(beta * (x - x.mean()) + rng.normal(0, spread, len(x)))
-                sq = {id(g): e[i] ** 2 * rng.chisquare(g.n * (g.m - 2)) / (g.n * (g.m - 2)) for i, g in enumerate(use)}
-                lo, hi = interval(use, lambda gs: between(gs, False, np.array([sq[id(g)] for g in gs])), rng, 100)
+                e = np.exp(np.median(own) + beta * (x - x.mean()) + rng.normal(0, spread, len(x)))
+                sq = {id(g): (e[i] ** 2 + mark[i]) * rng.chisquare(g.n * (g.m - 2)) * spread_marks[i] for i, g in enumerate(use)}
+                lo, hi = interval(use, lambda gs: between(gs, True, np.array([sq[id(g)] for g in gs])), rng, 100)
                 out.append(verdict(lo, hi))
             print(f"{sea}: beta {beta} verdicts", {k: out.count(k) for k in sorted(set(out))}, flush=True)
 
@@ -119,6 +122,9 @@ def real(groups):
         gaps = np.array([g.gap for g in use])
         error = np.sqrt([g.square.mean() for g in use])
         print(f"{sea}: groups {len(use)} dates {len({g.date for g in use})} calls {sum(g.n for g in use)}  gaps {gaps.min():.0f} to {gaps.max():.0f} ms  typical error {np.median(error):.1f} ms, {100 * np.median(error / gaps):.1f}% of the gap; marking would give {np.sqrt(noise(4)):.1f} ms")
+        weight = np.array([g.n for g in use], float)
+        floor = sum(g.square.mean() - noise(g.m) <= .05 * g.square.mean() for g in use)
+        print(f"  call-weighted root mean square {100 * np.sqrt(np.average((error / gaps) ** 2, weights=weight)):.1f}% of the gap; groups at the 5% floor after removing the marking error {floor} of {len(use)}")
         size = {c: sum(g.n for g in use if g.clan == c) for c in {g.clan for g in use}}
         big = max(size, key=size.get)
         for label, gs in (("all", use), (f"without clan {big}", [g for g in use if g.clan != big]), ("gaps of 100 ms or more", [g for g in use if g.gap >= 100])):
