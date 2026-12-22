@@ -25105,6 +25105,30 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Three spectral forecasts
+
+[T-838 results](../theories/current/spectral-forecast.md) · [Frozen plan](spectral-forecast-plan.md).
+
+Follow [S04](../SOURCES.md#s04-may-recordings) to put the 13 sw140a
+and sw143a FLACs and matching XLS worksheets under `$D/S04`. Both
+programs pin the 13 selected rows in each of [inputs.sha256](inputs.sha256)
+and [may-audio.sha256](may-audio.sha256) and check every file. Tested on Python 3.14.6
+with NumPy 2.5.5, SoundFile 0.14.0 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/spectral_forecast.py "$D/S04" --rows
+python3 -IB experiments/spectral_forecast_check.py "$D/S04"
+```
+
+Expect 74/153 third-click and 72/143 fourth-click forecasts.
+For each row the primary estimate comes first, then interpolation,
+all-visible scaling and mark one for band repair, or history, an
+additional last-rise control for gain ceiling only, then rotation
+for binary comparisons. The second program reselects openings,
+reads integer PCM, computes direct Fourier sums and solves an
+augmented least-squares system independently. Compare the six
+sets of mean errors to the report. No manual steps after download.
+
 ## Local spectral order
 
 [T-803 results](../theories/current/spectral-rank.md) · [Frozen challenge](spectral-rank-plan.md)
