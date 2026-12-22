@@ -59,6 +59,8 @@ def table(W, C):
     model = json.loads((HERE.parent / "next-move" / "model.json").read_text())["leave"]
     out = []
     for tag, w in W.items():
+        if not m.spells(w, "leave"):                                   # 115b: no rest between two dives
+            continue
         X, y, t, n = m.rows(w, "leave")
         Z = np.c_[np.ones(len(t)), wet(w, t) / 60, wet(w, t, 300) / 300, wet(w, t, 60, 5.) / 60]
         out.append({"date": tag[:8], "tag": tag, "off": X @ np.array(model["own"]), "Z": Z, "y": y, "t": t, "n": n, "c": C[tag], "w": w})

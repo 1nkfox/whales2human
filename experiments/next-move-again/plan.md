@@ -26,3 +26,5 @@ So a miss would weaken T-1577 only a little, and a yes would be worth more than 
 **Seen before writing this.** On seven of these tags, with departures estimated from clicks, codas fell only before leaving in 1 of 22 dives and only after it in 7 (T-1442), and "before" was no rarer than luck. #94 and T01 found a fast coda in the minute before 1 of 87 departures on 12 tags, some of them these. **So a yes is likely, and this is no blind test.** How the depth of these whales goes with their codas in a rest we have not looked at.
 
 **Limits known now.** All dates are in the project's register as development or spent. The table lists what the annotators found, and a tag at the surface hears little. A yes would show that calling and staying go together. It would not show that a coda keeps a whale there, nor whose coda matters.
+
+**Amendment, after the download and before any score.** 115b holds 2.6 hours and no dive below 200 m, so the first run stopped with an error before it scored anything. `again.py` now leaves out a tag without a rest between two dives. Nine tags on seven dates remain, with 48 rests by the count of dives alone. Nothing else changed.
