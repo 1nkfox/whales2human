@@ -1,6 +1,6 @@
 # Sperm whales at Oregon Offshore: a second site, and what its two hydrophones can tell
 
-22 December 2026, @yesetsissenov, [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). A source and its method. **Exploratory.** Nobody has listened to the sound yet.
+22 December 2026, @yesetsissenov, [#1778](https://github.com/DenisSergeevitch/whales2human/pull/1778). A source and its method. **Exploratory.** Nobody has listened to the sound yet.
 
 **OOI's seabed station off Oregon is free to use and hears sperm whales often: in about 40% of files in April to June 2024, 48% in July and August 2024, and 10% in October to December 2023.** We removed the station's own sonar pings, lined up its two hydrophones and wrote a train finder. **Our first limits failed on untouched autumn files**, because they took a faint noise of the station for whales. The corrected ones passed the next untouched sample on shuffled clicks, but blind judges confirmed only 3 of 10 trains that both hydrophones were needed to find. So a file counts here only if one hydrophone alone finds a train too.
 
