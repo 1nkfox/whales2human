@@ -2743,6 +2743,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1689](https://github.com/DenisSergeevitch/whales2human/pull/1689). No discovery changed. [Paired pitch rhythm](theories/failed/paired-pitch-rhythm.md) worsened the forecast on four reused dates. Six irregular openings give too little evidence about spacing. No progress check changed.*
 
+2026-12-22 · [#1692](https://github.com/DenisSergeevitch/whales2human/pull/1692) · No discovery changed. [T-1692 · Opposite depth cues](theories/failed/depth-disagreement.md) improved the forecast of the next vertical rate in one season and worsened it in the other. [Simultaneous shared depth](discoveries/shared-depth.md) and the progress bar stand.
+
 *Reviewed 2026-12-22 in [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452). No discovery changed. [Last minute, new pair](theories/failed/last-minute-new-pair.md) tried to test the two leads of #1405 on 133a and 133b, a pair not used there but on an already scored date, by a plan pushed before the download. The pair never left the surface together after a shared stay (0 of 4), so there is no verdict. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1690](https://github.com/DenisSergeevitch/whales2human/pull/1690). No discovery changed. The [first-click comparison](theories/failed/entry-context.md) missed its target on reused dates and leaves paired starts unchanged.*
