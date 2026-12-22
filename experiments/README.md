@@ -41607,6 +41607,19 @@ review, about 30 seconds in all.
 Reproduces the unified 65-test Stage 4 (Listener) overlap suite in [`theories/failed/overlap-turn.md`](../theories/failed/overlap-turn.md) and [`experiments/overlap-suite/SUMMARY.md`](overlap-suite/SUMMARY.md) (pure Python 3.12 standard library, no third-party packages). Place the verified external inputs outside the checkout (`retagged/dswp-2014-2016-retagged-maor-2025.csv`, `S01/sperm-whale-dialogues.csv`, and the 21 `S06` v2 `.mat` files under `S06/` matching [`overlap-turn.sha256`](overlap-turn.sha256)).
 
 ```sh
+
+## Days between dates
+
+T-1663 · [Page](../theories/current/encounter-gap.md) · [shares by days](encounter-gap/curve.csv) · [pages and their dates](encounter-gap/pages.csv) · [output](encounter-gap/output.txt)
+
+Needs Python 3.11 or later with NumPy and openpyxl. From the repository root:
+
+```sh
+python -s -E experiments/encounter-gap/encounter_gap.py
+```
+
+It downloads four public tables (about 9 MB) to `data/encounter-gap`, checks their SHA-256 and takes under a minute. Expect output identical to `output.txt`: 630, 96 and 371 dates, and for the 13 dates of S01 4 groups by recorded unit and 1 by field log or photographed whale.
+
 # 1. Verify hashes and run Iteration 1 self-tests, primary scorer, and zero-shared-code checker
 (cd /path/to/inputs && sha256sum -c /path/to/whales2human/experiments/overlap-turn.sha256)
 python3 -I experiments/overlap_turn.py --selftest
