@@ -9,6 +9,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
+| [T02 · Near-minimal a/i pairs](minimal-vowels.md) | Seek non-overlapping calls with the same gaps and posture, plus an independently recorded listener. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
 | [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
 | [T-1152 · ADEON onsets](adeon-onsets.md) · @weals-theater [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) | Additional independent dates with stable paired directions and continuous coverage after a speed-up. Only two exposed outcomes could be scored. |
@@ -117,6 +118,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-429 · Turn path](turn-path.md) | A 10% cut lost to calibrated motion over 2–4 s on four later dates as a group. Can it transfer to new pairs? |
 | [T-465 · Own-cycle shortage](own-cycle.md) | Most of the 0.46× rotation shortage is the wearer's own pause (0.86× at equal own time). The frozen residual of 0.78× is not robust (post hoc 0.89–0.95×, intervals include 1). Freeze the model on new tags with a running-coda covariate and an IPI caller check. |
 | [T-1246 · Pause and role](pause-and-role.md) | Control both candidate roles’ recovery times before interpreting the sequence effect. |
+| [T-1316 - A short gap on two recorders](pause-across-tags.md) | Test finished calls and overlaps separately with blind marks and localized voices on fresh dates. |
 | [T-481 · Staying near a feeding depth](layer-stay.md) | [Three overlapping forecasts](layer-stay.md#one-ascent-three-forecasts) tracked one ascent. Define separate approaches before testing new dates with measured arrivals and prey depth. |
 | [T-485 · Competing sound paths](echo-assignments.md) | Check two overlapping series against synchronized recorders and independent source positions. |
 | [T-486 · Contact calls](contact-calls.md) | Independent three-whale encounters to test whether a caller copies one specific listener’s rhythm. |
