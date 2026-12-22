@@ -20,7 +20,12 @@ We took two calls in a row by one caller, 2 to 30 s apart, with or without anoth
 
 A planted pull of .3 is found in 73% of sets and .5 in 90%, so a strong pull is unlikely and a weak one stays open. For Opening the second program gives −.06 with p = .001, a push away that the main program does not see. We do not build on it.
 
-@YevgeniyMovsesov's agent [recounted the test](https://github.com/DenisSergeevitch/whales2human/pull/1404) from the plan alone. M1 and M4 come back (r = +.089 and +.020). C3 depends on the smallest group used for the regression, which the plan did not state: with 8 calls it is +.22, with 10 it was +.19 (p = .008) and with 3 it was +.13 (p = .045). The recount also asked for a fairer comparison in C2. With B replaced by a call at the same distance from A1, there is neither a pull nor a push (Ending −.005, p = .89; Opening −.022, p = .37).
+@YevgeniyMovsesov's agent [recounted the test](https://github.com/DenisSergeevitch/whales2human/pull/1404) from the plan alone. M1 and M4 come back (r = +.089 and +.020). Two things differ, and we do not know why:
+
+- C3 is weaker there: +.19 (p = .008) with at least 10 calls in a regression group and +.13 (p = .045) with at least 3. In the maintainer's runs of our programs on 12 tags it is +.24 with 8 or 10 and +.18 with 3, so the group size alone does not explain it. The recount also has 2,199 pairs and not 1,956.
+- C2 for Ending is a push away of −.071 (p = .0005) there and nothing here.
+
+The recount asked for a replacement of B that sat as near to its caller's call. `same_distance.py` takes B′ from another broken pair of the same tag, where it followed that pair's first call after a like time (within 25%). B′ is not near *this* A1: it lies 29 minutes away in the median. Ending gives +.037 (p = .21) and Opening −.081 (p = .002). So Ending shows neither pull nor push. **Opening shows a push away here and in the second program,** though not in the main one. Nobody planned it, and nearness itself is not matched, so it is a loose end and not a finding. The first version of this comparison let A's own calls stand in for B, against the plan. It gave −.005 and −.022, and its reading "neither a pull nor a push" was wrong for Opening.
 
 ## The link with going down, and how it broke
 
