@@ -210,6 +210,9 @@ def build(root, records, tags, offset=0):
                 prefix = [replace(c, gaps=c.gaps[:2] if c.third <= a.third else (), pulse=())
                           for c in block[:i+1]]
                 assert issue(prefix, i, sensors, offset) == x
+                swapped = replace(prefix[-1], gaps=prefix[-1].gaps[::-1])
+                assert swapped.sign == -a.sign
+                assert issue(prefix[:-1]+[swapped], i, sensors, offset) == x
                 target = follow(block, i, sensors[2])
                 after[int(a.sign != b.sign), target if isinstance(target, str) else "ok"] += 1
                 if isinstance(target, Call):
@@ -363,6 +366,40 @@ def report(name, pred, detail=False, rows=False):
     report("movable", {t:pred[t] for t in displaced})
 
 
+def challenge(pred, all_turns, ids, records):
+    groups = defaultdict(list)
+    dates = Counter(t.a.tag for t in pred)
+    for t in pred:
+        groups[t.a.rec, t.a.role].append(t)
+    rng = np.random.default_rng(1089)
+    null = np.zeros(99999)
+    movable = 0
+    for key in sorted(groups):
+        ts = groups[key]
+        a = np.array([t.a.sign for t in ts])
+        b = np.array([t.b.sign for t in ts])
+        p = np.array([pred[t] for t in ts])
+        y = np.array([t.y for t in ts])
+        movable += len(ts) * (len(set(a)) > 1)
+        losses = [np.mean((.9*p + .1*(np.roll(a, j) != b) - y)**2) for j in range(len(ts))]
+        draw = rng.integers(0, len(ts), len(null))
+        null += np.array(losses)[draw] * len(ts) / dates[ts[0].a.tag] / len(dates)
+    summary = []
+    for t, p in pred.items():
+        before = [c.sign for c in records[t.a.rec] if c.role == 1 and not c.disputed
+                  and c.ok and c.sign and c.third < t.a.t][-10:]
+        local = (1 + sum(i != j for i, j in zip(before, before[1:]))) / (1+len(before))
+        rate = mean(mean(u.y for u in all_turns if u.a.tag == tag)
+                    for tag in sorted({u.a.tag for u in all_turns if u.a.tag in DEV})
+                    if ids[tag] != ids[t.a.tag])
+        summary.append([(v-t.y)**2 for v in (p, .9*p+.1*t.d, .9*p+.05, rate, local)])
+    losses = np.average(summary, axis=0, weights=[1/dates[t.a.tag] for t in pred])
+    print("history cue half-vote train-rate local", *losses)
+    print("pooled", *np.mean(summary, axis=0))
+    print("mixed rows, rotation rank, 2.5/97.5 pct", movable,
+          (1+np.sum(null <= losses[1]+1e-12))/100000, *np.quantile(null, [.025, .975]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
@@ -382,9 +419,13 @@ def main():
             pred = {t:p for t, p in score.items() if t.a.tag in panel}
             report(name, pred, name == "main", name == "main" and args.rows)
             if name == "main":
+                challenge(pred, turns, ids, records)
                 flags = screens(pred, records, labels)
                 for k in ("disjoint", "2ms", "250ms", "clear", "S01", "no_dual", "pulses"):
-                    report(k, {t:p for t, p in pred.items() if k in flags[t]})
+                    subset = {t:p for t, p in pred.items() if k in flags[t]}
+                    report(k, subset)
+                    if subset and k in ("disjoint", "pulses"):
+                        challenge(subset, turns, ids, records)
 
 
 if __name__ == "__main__":
