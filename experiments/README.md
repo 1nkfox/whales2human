@@ -37866,3 +37866,25 @@ P="$D/env/bin/python"; E=experiments/after-tagging
 ```
 
 Expect 6 joint departures from hour 3 on, p .0009.
+
+## Stroke restart
+
+[T-170](../theories/current/stroke-restart.md) uses [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+From the repository root with Python 3.14.7, use a fresh external folder.
+
+~~~sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/data.Rdata"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.0.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/stroke_restart.py "$D/data.Rdata" --details
+~~~
+
+The reader verifies SHA-256 before parsing. POSIXct and POSIXt warnings
+mean rdata returns numeric timestamps, which are used directly. No R
+code or manual pairing is needed. Expect 53 forecasts and mean Brier
+loss .253701 baseline, .251708 with cue and .252041 rotated. Detail
+rows use one-based mtab positions, seconds of lead and squared errors.
+The final diagnostics follow the [plan addendum](stroke-restart-plan.md#diagnostic-after-scoring).
+
