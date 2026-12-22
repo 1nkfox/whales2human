@@ -32,3 +32,10 @@ result. They do not change the [original rule](own-start-plan.md).
   effect of removing future marks from the prefix with roles fixed.
   File seconds may not reflect true production time. None of these
   comparisons verifies clock alignment, source identity or intent.
+
+After the nonfocal forecast also improved, ask which role began in
+bins with exactly one role starting. Use the same context and latest
+movement models, refitted within these selected bins on early dates,
+at the original clock and 0.2 s earlier. Report simultaneous and empty
+bins separately. This diagnostic is conditional on a future start and
+cannot serve as a real-time alarm or establish caller identity.

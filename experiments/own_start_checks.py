@@ -9,6 +9,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import own_start as study  # noqa: E402
 
 
+def role_check(rows, groups, label):
+    """Condition on future onset for this diagnostic of specificity only."""
+    sole = []
+    both = neither = 0
+    for r in rows:
+        other = any(a.role == 0 and r.t <= a.at < r.t + study.H for a in groups[r.rec])
+        if other != bool(r.near):
+            sole.append(r)
+        elif r.rec[:5] in study.LATE:
+            both += int(other)
+            neither += int(not other)
+    print(label, "later both, neither", both, neither)
+    study.evaluate(label, sole, "near")
+
+
 def main(root, other):
     mats, tables = study.inputs(root, other)
     groups = study.labels(tables, "S19A")
@@ -21,6 +36,7 @@ def main(root, other):
 
     issued = study.sample("original", groups, mats)
     rows = full(issued)
+    role_check(rows, groups, "role")
     compare("edge", issued)
     compare("prior", [r for r in rows if r.state[0]])
     compare("clear2", [r for r in rows if r.state[2] > 2])
@@ -63,6 +79,8 @@ def main(root, other):
         b = {(r.rec, r.t) for r in moved if r.rec[:5] in study.LATE}
         print(label, "later membership changes", len(a ^ b))
         compare(label, moved)
+        if tenths == 2:
+            role_check(moved, groups, "role-guard")
     compare("phase", full(study.sample("phase", groups, mats, phase=study.T // 4)))
     if other:
         for name in ("S01", "S81A"):
