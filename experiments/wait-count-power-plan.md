@@ -36,7 +36,7 @@ direction reversed to **negative** as the cue under test:
 
 The pool is the 110 scored `screen` decisions of #1327 on 11 dates,
 rebuilt from the pinned S01 and S19A tables by
-[`experiments/wait-count/score.py`](../wait-count/score.py). Its base
+[`experiments/wait-count/score.py`](wait-count/score.py). Its base
 fit has residual SD 1.4238 log-seconds per decision
 (`sqrt(sum r^2 / (n - p))`), and its observed fold slopes range
 −0.094 to −0.244, mean −0.132.
