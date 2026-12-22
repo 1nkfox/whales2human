@@ -13672,6 +13672,38 @@ control enumeration and rational scores. It recovered all 28 nominal
 matches and control lists, both rates at each of 401 alignments
 per date for all and fixed pairs and the joint shift count.
 
+## Neighbours and the course of the group
+
+**Without the audio**, half a minute. [`season_tables.py`](adeon/season_tables.py) reads [every whale and minute](adeon/season-windows.csv), the [pairs](adeon/season-pairs.csv), the [depths](adeon/season-minutes.csv) and the forecasts ([course](adeon/season-forecasts.csv), [depth](adeon/season-dives.csv), [course in 2018-2020](adeon/later-forecasts.csv)).
+
+```sh
+cd experiments/adeon
+python3 season_tables.py replay
+```
+
+Expect +0.1135 (0.0446 to 0.2853) with p 0.0325 for A, +0.0228 given the pooled course, +0.0448 (-0.0322 to 0.2649) for B, a common velocity of +0.4217 and a shared depth of +0.2372.
+For all three seasons together, 1,297 forecasts: +0.2251 (0.1404 to 0.3165) given own movement, +0.0999 (0.0490 to 0.1560) given the older course and +0.0129 (-0.0299 to 0.0555) given the pooled course.
+
+Shared depth against strangers at the same range: `python3 same_range.py season`. Expect +0.2390 for real pairs, +0.0123 for strangers and +0.2267 (0.1630 to 0.5703) for the difference.
+
+**From the audio.** [Neighbours and the older course](../discoveries/group-keeps-course.md) reads the 2017-2018 season, four 8 kHz files per recording ([SHA-256](adeon/season-files.csv)). [`scan.py`](adeon/scan.py) sees this from the name of the recorder. Six recorders take several hours on four cores.
+
+```sh
+cd experiments/adeon
+D="$HOME/whales2human-inputs/adeon"
+for R in ble_amar508 ble_amar501 wil_amar511 wil_amar379 sav_amar510 sav_amar505; do
+  python3 scan.py index "${R%%_*}/adeon_$R" "$D/$R" && python3 scan.py screen "$D/$R" && python3 scan.py detect "$D/$R" && python3 scan.py track "$D/$R" "$D/$R.pkl"
+done
+T="$D/ble_amar508.pkl $D/ble_amar501.pkl $D/wil_amar511.pkl $D/wil_amar379.pkl"
+python3 season.py $T
+python3 season.py $T --decoy
+python3 season_tables.py write $T
+python3 season_checks.py $T --table season-recordings.csv
+python3 season_tables.py later "$D"/ble384.pkl "$D"/sav509.pkl "$D"/wil504.pkl "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+```
+
+The last command holds the simulated whales and takes 15 to 25 minutes. `season_figure.py` draws the figure. Expect the simulated whales to pass test A in 4, 40, 44 and 64 of 100 runs. Add the six track files of 2018-2020 from BLE, SAV and WIL and `--draws 0` for all three seasons: +0.0129 (-0.0299 to 0.0555) given the pooled course, 1,297 forecasts.
+
 ## T-390 Timely assignments
 
 [Plan](timely-plan.md) · [Results](../theories/failed/timely.md)
@@ -13877,6 +13909,19 @@ view. Clamping the target-derived blend, taking a weighted median
 of unconstrained blends with weights proportional to absolute shape
 contrast divided by date size, and differencing losses near zero
 reproduced the projections, common optima and influence ranges.
+
+## An ocean current instead of whales
+
+[`current.py`](adeon/current.py) moves drifting whales with [currents from an ocean model](adeon/current-snapshots.csv) (cm/s, 14 depths, nearest and strongest cell at each recorder) and scores them like the real ones. It needs no audio and takes a minute.
+
+```sh
+cd experiments/adeon
+python3 current.py replay
+python3 current.py season
+```
+
+Expect for the nearest cell a 99% value of +0.073 against +0.173 (42%) in 2019-2020 and +0.039 against +0.422 (9%) in 2017-2018, and for days of one year 75% and 9%.
+`python3 current.py fetch` makes the table again from the public files in about 20 minutes. It reads single grid points of 1,607 files and downloads only a small part of each.
 
 ## Reply gap audio
 
