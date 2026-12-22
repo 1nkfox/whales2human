@@ -23474,3 +23474,26 @@ Expect 108 trains and 62 triples, .4679815 and .4730157 mean errors,
 and seven of 18 dives helped. The script checks the input hashes,
 count lists, two rate calculations, two fits, controls and omissions.
 
+## T-775 Pace transfer
+
+[Plan](pace-transfer-plan.md) · [Further checks](pace-transfer-check.md) · [Report](../theories/failed/pace-transfer.md)
+
+Use Python 3.14 and NumPy 2.5.5. From the first clall.txt download
+reference in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales),
+save that file unchanged in an external directory D. No notebook
+execution or manual labels. The script checks SHA-256.
+
+```sh
+python -I experiments/pace_transfer.py "$D/clall.txt" --rows
+```
+
+Expect 2,753 forecasts and equal-date mean squared log errors
+.011095, .011245, .011342, .011136, .010213 and .010219 for B history,
+10% transfer, persistence, older transfer, ridge and augmented ridge.
+Case lines give deployment, A/B suffixes, block start in seconds on
+the first clock, last history row IDs in A/B order, stricter-screen
+flag, nine ridge features in report order, A change, observed B change
+and six predicted changes relative to B bin 3. Terms lines give linear
+and quadratic coefficients. Deletion rows omit dates from scoring.
+The stricter, shifted, past-screen and single-pair runs refit ridge.
+

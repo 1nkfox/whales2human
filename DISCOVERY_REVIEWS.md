@@ -1337,3 +1337,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#744](https://github.com/DenisSergeevitch/whales2human/pull/744). The [external check](theories/failed/count-dispersion.md) on one Azores deployment also lost. No discovery changed.*
 
+*Reviewed 2026-12-21 in [#775](https://github.com/DenisSergeevitch/whales2human/pull/775). No discovery changed. [T-775 Pace transfer](theories/failed/pace-transfer.md) found no gain for the fixed update on eight reused dates.*
+

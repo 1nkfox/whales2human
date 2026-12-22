@@ -758,6 +758,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @yes-i-like-pina-coladas with Codex · [#686](https://github.com/DenisSergeevitch/whales2human/pull/686) | T-686 · [GAL-SST](theories/failed/galapagos-sst.md) and [context](experiments/galapagos-ocean/context/) | [S02](#s02-pacific-codas) daily lengths and distances with [GAL-OISST](#gal-oisst) anomalies, held-out years and shifts. Post-analysis [GAL-PHOTO, GAL-GODAS, GAL-ERA5, GAL-ETOPO, GAL-NINO, GAL-MOON, GAL-CCI](#t-686-context-sources) supply dated observations and estimates. [Extensions](experiments/galapagos-ocean/extensions/) link more S02 dates and align [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S82R](#s82r-recording-identifiers) noise and [S06](#s06-depth-and-posture) movement. No new outcome test. |
 | 2026-12-21 | @weals-theater · [#744](https://github.com/DenisSergeevitch/whales2human/pull/744) | [T-744](theories/failed/count-dispersion.md) | Reuse [Zaffina et al. S744C](#s744c-buzz-counts) for the acoustic count forecast. No source files included. |
 | 2026-12-21 | @weals-theater · [#744](https://github.com/DenisSergeevitch/whales2human/pull/744) | [T-744](theories/failed/count-dispersion.md) | External transfer on [Tønnesen et al.](#s744a-azores-click-trains) with [Zaffina et al.](#s744c-buzz-counts) DSWP click checks. |
+| 2026-12-21 | @TeaOwl · [#775](https://github.com/DenisSergeevitch/whales2human/pull/775) | [T-775 Pace transfer](theories/failed/pace-transfer.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales), [S160W](#s160w-norway-2019-paired-tags). Use regular click times, depth and tag IDs with second-run offsets from [#429](https://github.com/DenisSergeevitch/whales2human/pull/429). Screen shared detections and score conditional gap forecasts. S160W for Norway experiment context only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3120,6 +3121,28 @@ Also identified as S300T in [#300](https://github.com/DenisSergeevitch/whales2hu
 Credit the original multi-site tag teams, including the 3S-2019-OPS field and annotation teams for this pair. The [repository](https://github.com/TiagoAMarques/SpermWhaleCueRates/tree/f35af43d1978877a95bf832dc5c2b2725512b377) describes a submitted manuscript by Marques et al. Its full author list and final publication are unverified here.
 
 Also identified as S300T in [#300](https://github.com/DenisSergeevitch/whales2human/pull/300). [Norwegian shared runs](theories/failed/shared-span.md) uses only deployment and elapsed time. The 241 recordings overlap [#505](https://github.com/DenisSergeevitch/whales2human/pull/505). The 248 deployment has two tags on one animal as documented in [#164](https://github.com/DenisSergeevitch/whales2human/pull/164).
+
+**Tiago A. Marques** (repository steward) and the cue rate study team,
+[Estimating sperm whale cue rates to inform passive acoustic density estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/tree/f35af43d1978877a95bf832dc5c2b2725512b377),
+supplement revision 25 October 2024. Credit the original DTAG field
+and click annotation teams, including Shane Gero and the Dominica
+Sperm Whale Project, the Azores field team and the Norwegian
+[3S team](#s160w-norway-2019-paired-tags). Use the authors'
+[supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd)
+to locate clall.txt (417,146,705 bytes, SHA-256
+`266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`).
+Read sss, tag and z for 18 tags. Compare identifiers to the
+[tag list](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/ListOfTagsUsed.txt).
+The two 241 series occur in the table but are absent from that list.
+No separate license identified. Link only. No source rows or
+supplement code included.
+
+Retain the ID and credit @lazarevtill in
+[#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+for locating the table, identifying duplicate risks and deriving the
+[13 clock offsets](https://github.com/lazarevtill/whales2human/blob/8e939249123f0511d1205b98a77322cfd96ae367/experiments/next_click.py).
+[T-775](theories/failed/pace-transfer.md) uses those estimates as
+timing inputs, without running the proposed code.
 
 ## S547P Pair selection
 
