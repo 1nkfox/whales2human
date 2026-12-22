@@ -1069,3 +1069,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#888](https://github.com/DenisSergeevitch/whales2human/pull/888). No discovery changed. [T-888](theories/current/own-cycle-2018-robust.md), an exploratory sensitivity analysis, tested the two explanations named for the 2018 own-cycle residual of [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516). Under frozen rules, neither removed it: validated faint codas left the hazard ratio at 0.676, and a baseline split by tag, activity cluster and the wearer's previous gap gave 0.591; clip intervals include 1. After review, a post hoc fit showed the drop to 0.591 comes from the activity clusters (0.566 alone); the previous gap moves the estimate towards 1, as on S19A.*
 
+*Reviewed 2026-12-21 in [#892](https://github.com/DenisSergeevitch/whales2human/pull/892). No discovery changed. [Individual intervals](theories/failed/own-return-clock.md) separate a head start from time to 30 m on known pairs. After correcting the two pressure clocks, removing a single order still reverses the apparent gain in Dominica. No acoustic response was tested.*
+

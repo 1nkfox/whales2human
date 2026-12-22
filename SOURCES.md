@@ -620,6 +620,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#886](https://github.com/DenisSergeevitch/whales2human/pull/886) | [T-886](theories/current/sixth-code.md) | Reuse [Gašper Beguš's S03](#s03-galapagos-codas) dates, automatic autovpkcodastr letters and positive gaps to compare two conditional forecasts of letter six. Transfer to [S58B](#s58b-spectral-labels) codasp and codamd with [S19A](#s19a-retagged-deployment) dates, gaps and focal assignments. Join unique coda numbers and check names, lengths and cross-tag conflicts. No source data bundled. Compare all 24 assignments of the same four within-call gaps to the cue. Select an alternative assignment only on inner training dates and test on each omitted date. |
 | 2026-12-21 | @weals-theater · [#887](https://github.com/DenisSergeevitch/whales2human/pull/887) | [T-887](theories/current/fourth-cross.md) | Use [Assayag et al. S19A](#s19a-retagged-deployment) role, ID, dates, starts, recording keys and intervals and [Gubnitsky et al. S04](#s04-may-recordings) first-sheet marks and roles for a conditional fourth-click forecast. Reuse the same triples to compare the first and third incoming gaps with the middle gap fixed. No source records included. Check alternate S19A tags with a competing credit veto and an all-role copy exclusion. Use the first two S19A wearer gaps to supply a third gap from each training date for S19A and S04 returns. Compare the ordered third gap with the unordered ending, also for T-894. |
 | 2026-12-21 | @lemonleks · [#888](https://github.com/DenisSergeevitch/whales2human/pull/888) | [T-888 Faint codas and previous gap in 2018](theories/current/own-cycle-2018-robust.md) | Reuse [S04](#s04-may-recordings) first worksheets of the 19 clips with focal labels (sw140a 2, 3, 15, 16; sw140b 11–14, 25, 27; sw143a 1–9) and their 60 kHz FLAC files, checked against [may-audio.sha256](experiments/may-audio.sha256); sw140b 7, 8, 19, 21, 26, 28, 30, 31, 33, 36 and 38 only to flag duplicate credits. Band-passed amplitude peaks outside annotated codas, screened against annotated rhythms. T-465's `own_cycle.py` from [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) at `82356744` and T-738's `own_cycle_2018.py` from [#738](https://github.com/DenisSergeevitch/whales2human/pull/738) at `b9d73c0a`, fetched and imported, not copied. |
+| 2026-12-21 | @weals-theater · [#892](https://github.com/DenisSergeevitch/whales2human/pull/892) | [T-577](theories/failed/own-return-clock.md) | Reuse [S892R](#s892r-individual-clocks) for the return pairs in [#577](https://github.com/DenisSergeevitch/whales2human/pull/577) and the April offset from #429. Isojunno and Wensveen et al. S148M/S160W depth and eligibility, Jacobs et al. S06 pressure and Assayag et al. S19A clock anchors. Compare elapsed times and previous intervals. Use [#429’s updated clock analysis](https://github.com/lazarevtill/whales2human/commit/4bc282693c5733bff0049f198d68748dbe4ec3aa) for a retrospective replay on 078c and 091a. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3785,6 +3786,34 @@ assembly and model-based labels. OSF lists [CC BY-SA 4.0](https://creativecommon
 proportions by file after matching click counts. Same source ID as
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
 No raw rows or coordinates are distributed.
+
+## S892R Individual clocks
+
+@weals-theater, [earlier arrival in #577](https://github.com/weals-theater/whales2human/tree/3d73b971fe6f353071a0b631e02c9fcc6dbecd5a/experiments)
+(2026), MIT for project code. Use the two selectors and data manifest at this revision.
+[Replay and file pins](experiments/README.md#individual-return-clocks).
+Reuse the following records under their original terms.
+
+- Saana Isojunno and the 2005 and 3S field teams [S148M](#s148m-norwegian-minute-records),
+  and Paul Wensveen et al. [S160W](#s160w-norway-2019-paired-tags). Use tag, UTC, baseline,
+  depth_first and availability of nBUZZ or BUZZ_pres for #577 eligibility. Credit
+  Teloni et al. [S95T](#s95t-norway-deployment-clocks), Lam et al.
+  [S101T](#s101t-paired-tag-times) and Kvadsheim et al. [S164F](#s164f-double-deployments)
+  for deployment identities, timing and cutoffs. Keep the exclusions of
+  [#553](https://github.com/DenisSergeevitch/whales2human/pull/553).
+- Ellen Jacobs et al. [S06](#s06-depth-and-posture), ten p and fs series.
+  DSWP recordings and Maor Assayag et al. [S19A](#s19a-retagged-deployment),
+  Tag, TsTo, nClicks and click gaps for whole-day offsets following
+  [#244](https://github.com/DenisSergeevitch/whales2human/pull/244).
+  Apply the [#297](theories/current/pair-range.md) end restrictions.
+- @lazarevtill, [April clock comparison in #429](https://github.com/DenisSergeevitch/whales2human/blob/8e939249123f0511d1205b98a77322cfd96ae367/experiments/next_click.py#L15-L24)
+  (2026), project MIT. Use only the reported 2011.47 s A-minus-B alternative.
+  Credit Tiago A. Marques et al., Shane Gero, DSWP and the DTAG teams for the
+  [underlying click records](https://github.com/DenisSergeevitch/whales2human/blob/8e939249123f0511d1205b98a77322cfd96ae367/SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+  No separate license identified for those records. No click table needed here.
+
+We derived the [pair comparisons](theories/failed/own-return-clock.md).
+No original records redistributed.
 
 ## Adding credit
 

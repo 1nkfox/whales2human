@@ -369,5 +369,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-880 · Two longest gaps](peak-runner.md) | After fixing both position frequencies, Pacific adjacency exceeded expectation by 3.19 points, Dominica fell short by 0.44. | Keep the rank control. Test on independently assigned types. |
 | [T-883 · Long-call threshold at click three](duration-tail.md) | The early type-specific rule lost to pooling after scaling, by 19.66% loss in Dominica and 0.02% in the Pacific. | Supplied-label gains remain open. Seek independently defined labels. |
 | [T-885 · Repeating changes](scale-overlap.md) | Matched examples from the other archive beat a model of repeating change magnitudes in both directions. | Require gains over matched examples on new encounters. |
+| [T-577 · Head starts and individual intervals](own-return-clock.md) | Only 6/15 earlier winners in Dominica took as long or longer. Previous intervals hurt in Norway and the corrected Dominica gain reversed without one close order. | Measure timing independently on both wearers. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

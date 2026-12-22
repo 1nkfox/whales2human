@@ -19132,3 +19132,59 @@ If #465 or #738 has moved on, fetch the commits by hash from the owners' forks (
 
 The recount prints the same numbers for the frozen modes; it has no post hoc mode. No manual steps.
 
+## Individual return clocks
+
+[T-577 report](../theories/failed/own-return-clock.md) ·
+[First plan](own-return-clock-plan.md) · [After scoring](own-return-offset.md) ·
+[Sources and credit](../SOURCES.md#s892r-individual-clocks) ·
+[Script and SHA-256 checks for the three reference files](own_return_clock.py).
+
+Set `D` to a fresh directory outside the checkout. Use Python 3.14.6.
+Stage the ten pressure files from Jacobs et al. [S06 v2](../SOURCES.md#s06-depth-and-posture)
+in `$D/S06` following [the download loop](#vowel-and-movement), omitting 078b.
+The filenames and SHA-256 digests are in the pinned `first-down.sha256` below.
+The [S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) hashes are in `first_down.py`.
+Use Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment) for alignment.
+Check terms before downloading. Only #577's two selectors and manifest are needed.
+
+```sh
+mkdir -p "$D"/S06 "$D"/S148M "$D"/S160W "$D"/S19A "$D"/ref
+ref=https://raw.githubusercontent.com/weals-theater/whales2human/3d73b971fe6f353071a0b631e02c9fcc6dbecd5a/experiments
+for name in first_down.py first_down_dominica.py first-down.sha256; do
+  curl -fsSL "$ref/$name" -o "$D/ref/$name"
+done
+curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/S148M/Manuscript_mtab_etab.Rd"
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/S160W/Supplementary_data.Rdata"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 pandas==3.1.2 rdata==1.1.0 xarray==2026.12.0
+```
+
+Inspect the reference programs first. Run in isolation without credentials.
+The script verifies the reference hashes before loading them with runpy.
+Only seven Norwegian groups are read. No Gulf files needed.
+
+```sh
+"$D/env/bin/python" -IB experiments/own_return_clock.py "$D" "$D/ref" --details
+"$D/env/bin/python" -IB experiments/own_return_steps.py "$D" "$D/ref"
+```
+
+POSIXct warnings from rdata leave numeric seconds. The selector checks the minute grid.
+Each `pair` gives group, tag and return row for A then B, signed arrival gap B−A,
+two elapsed times, two prior durations and signed crossing gap B−A in microseconds,
+followed by forecast status and probabilities of A first. Norway uses R row names,
+Dominica zero-based native indices. Scores list arrival, own and reversed term.
+Expect 17 ordered pairs in each at 10 m. Of 16 and 15 earlier wins, 8 and 6
+took as long or longer. The 227 April probes change just one order. On 14 common
+Dominica histories, applying the uncorrected search offset raises own Brier
+loss from .100822 to .124696. That offset is now a sensitivity check only.
+
+The second command uses just the pinned Dominica selector, manifest, S06
+and S19A. See the [step plan](own-return-steps.md). It prints the two
+clock parameters in microseconds, then arrival, previous and exchanged
+losses and the two gains. The first corrected comparison has 14 strict
+orders, gain .012200424 over arrival and −.016566366 without the close
+April order. Excluding histories spanning the gaps gives 12 strict
+orders and gain .009912025.
+
