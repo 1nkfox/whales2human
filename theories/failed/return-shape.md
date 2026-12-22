@@ -1,117 +1,100 @@
-# Does the intervening coda predict which gap changes on return?
+# At the first returning click, copying the previous shape wins on three dates
 
-T-850 · 21 December 2026 · @weals-theater with OpenAI Codex.
+[T-399](https://github.com/DenisSergeevitch/whales2human/pull/399) · @TeaOwl with Codex
+· [Plan](../../experiments/return-shape-plan.md) · [Replay](../../experiments/README.md#t-399-return-shape)
 
-**Retire both forecasts.** A previous call used to define a change
-can also make an unrelated intervening call look helpful. On May 20
-replacing the intervening opening by openings from other retained triples that day
-beat the actual opening on **both** scores.
+**Retire this transfer.** Moving a quarter toward the intervening
+voice raised mean absolute error from .06419 to .09995. Even with
+the answers visible, the best common weight on the primary sample
+was zero. This second result depends on which tag represents May 20.
 
-[Plan](../../experiments/return-shape-plan.md) · [Replay](../../experiments/README.md#two-opening-changes)
-· [Exploratory selection](https://github.com/weals-theater/whales2human/blob/0cc48bb33b20d4276b254658a8df25e1a75af51e/experiments/sequence-tests/turns/results.tsv)
+## Forecast
 
-## What can be scored?
+Transfer [#393](https://github.com/DenisSergeevitch/whales2human/pull/393)
+to three dates separate from its seven development dates. Outcomes
+at click three were known from [T-387](../current/gap-transfer.md).
+This is exploratory reuse. At the first returning click B1, predict
+B's third gap divided by the mean of the first two, conditional on
+a fourth mark. Clip each shape to [0.25, 2]. Use consecutive starts
+P (wearer), A (nonfocal), B (wearer) within one recording segment.
+Predict .75 P + .25 A. Compare with P alone, replacing A with the
+median shape of all focal four-click prefixes on the seven development
+tags (.51297), or averaging errors over every other eligible A in
+the segment (self if alone). The last comparison is retrospective.
+Local repertoire or regression toward typical shape could mimic
+alignment.
 
-Consider three consecutive annotated codas in one recording. The
-wearer calls (P), another source calls (A), the wearer returns (B).
-Take the first two log intervals in each. At the marked end of A
-forecast the magnitude of B's first change from P minus the magnitude
-of its second, or the probability that both intervals shorten. A's
-predictor uses its corresponding contrast or the smaller decrease.
-Every example is conditional on a later annotated B. This retrospective
-test cannot forecast whether B occurs. The 50 ms gap is a receiver
-margin. Propagation, missing sounds, local roles and an action already
-being prepared can all defeat a listener interpretation.
+Use Assayag et al.'s retagged Dominica Sperm Whale Project
+[S19A](../../SOURCES.md#s19a-retagged-deployment) for development
+and April, and Gubnitsky et al.'s [S04](../../SOURCES.md#s04-may-recordings)
+for May. Follow T-387. Of 27 worksheets exclude sw140b/27 and
+sw143a/8 for attribution concerns (116 rows) and eight with
+incomplete binary labels (243 rows). Never pool the May 20 views.
 
-[Earlier pace comparisons](https://github.com/DenisSergeevitch/whales2human/pull/506)
-and an [even-opening control](https://github.com/DenisSergeevitch/whales2human/pull/781)
-motivated checking the positions separately. Compare the different
-[partner history](https://github.com/DenisSergeevitch/whales2human/pull/314)
-and [uneven spacing](https://github.com/DenisSergeevitch/whales2human/pull/52)
-tests. Results from the same dates share evidence.
+Require unique starts, adjacent lags of 50–6000 ms and P4 and A4
+at least 20 ms before the next start. Through B1 exclude marks
+from another row within 2 ms of P1–4, A1–4 or B1. Audit P against
+other same-day focal tags for both opening gaps within 2 ms.
+No P disputes, ties or missing B4 after earlier exclusions. No B
+disputes or B2–4 collisions in the later audit.
 
-Use [Assayag et al. S19A](../../SOURCES.md#s19a-retagged-deployment).
-One tag per date, wearer counts before vetoes. Of 1,942 candidate
-triples from 14 dates, 89 failed the quality or duplicate check,
-1,542 the role check and 230 the timing check. The screen counted
-65 duplicate or credit vetoes, 1,564 role exclusions and 232 timing
-exclusions. Checking invalid intervals first here moves 24 rejected
-windows to the quality count without changing the retained set. Retained 81 from 12
-dates, including 18 double shortenings. Holding out whole dates,
-average within date then across dates. No correction for selection
-from 50 questions. Two screens advanced on just 6 and 7 dates.
-The half-rotation of the finished cue scored .138762 and .178885.
-In contrast the donor control below **recomputes** the change against
-the same P. For each retained triple we take A from each other
-retained triple on that date, even across files, then average the
-losses. For n triples this gives n−1 substitutions per case (17 on
-May 20 and 15 on May 23). In the disjoint check only surviving
-triples supply donors. A later opening can enter the placebo.
+| Date and tag | Rows | Windows | P A B | Bad lag | Short prefix | Late P | Late A | Collision | Scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Apr 12 2016 103a |134|108|12|2|2|3|2|1|2|
+| May 20 2018 140b |171|161|39|3|0|6|13|1|16|
+| May 23 2018 143a |140|124|26|1|0|0|9|0|16|
+| Alternate 140a |88|80|15|1|1|1|6|0|6|
 
-As [@siriusfreak pointed out](https://github.com/DenisSergeevitch/whales2human/pull/850#pullrequestreview-6441450199),
-the plan's “each other opening” is ambiguous. This pool conditions
-on an observed return even for donors. It excludes openings outside
-eligible triples. The reviewer separately widened the pool to screened
-non-wearer openings within recordings and across the day. Both checks
-also favored substitutes on May 20. Those post hoc comparisons are
-the reviewer's, separate from the scores below.
+## Errors in units of B's opening mean gap
 
-## How much survives?
+| Tag | Wins / trials vs P | Repeat P | With A | Typical | Other A |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 103a | 1/2 | .04050 | .06193 | .07896 | .06193 |
+| 140b | 2/16 | .05885 | .10245 | .05875 | .10173 |
+| 143a | 5/16 | .09321 | .13548 | .09363 | .12880 |
+| Equal dates | 8/34 | .06419 | .09995 | .07711 | .09749 |
+| Alternate 140a | 2/6 | .06997 | .03165 | .06581 | .02892 |
 
-Losses are mean absolute log contrast error and Brier score, lower
-is better. Base includes P, A length and timing. Strong adds the
-squares, product and absolute difference of P's opening log gaps.
-Constant predicts zero contrast or training prevalence. Thin excludes
-shared calls, then refits. May uses strong, trained on all 81 with
-neither May date used to fit or adjust anything.
+The 34 trials clear 15 with five each on two dates. Thirty had
+alternatives across three dates, above ten on two. The forecast
+missed the .01 gain against every control and lost on every primary
+date. Omitting any date left an excess over P of .03185–.04293.
+April rows 3133–3135 went .870 → 1.084 → .824. Following A raised
+error from .045 to .099. Row 3135 became P for the next triple,
+where error fell from .036 to .025. On alternate sw140a_Coda_16
+rows 3–5 the error fell from .205 to .022. Substituting the other
+eligible A there reduced it below .00004. Replacing 140b by 140a
+still gave .07635 against .06790 repeating across dates.
 
-| Target | Test | Base | With A | Donor | Constant |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Contrast | Screen | .149310 | .131582 | .140412 | .084340 |
-| | Strong | .124689 | .126975 | .130638 | .084340 |
-| | Thin, 61 triples | .123913 | .127290 | .129433 | .090741 |
-| | May 20 | .218534 | .216656 | .213362 | .069225 |
-| | May 23 | .111621 | .111413 | .112813 | .053336 |
-| Both shorter | Screen | .160033 | .155181 | .162849 | .152346 |
-| | Strong | .164312 | .163227 | .170374 | .152346 |
-| | Thin, 61 triples | .193978 | .194258 | .196108 | .148978 |
-| | May 20 | .214070 | .212026 | .203326 | .234568 |
-| | May 23 | .140129 | .140059 | .163355 | .188272 |
+## What could any blend recover?
 
-On the stronger base, 5/12 and 7/12 dates favored adding A. Worst
-gain omitting one scored date was −.004050 and +.000176 respectively.
-The Brier gain over the stronger model vanishes with disjoint triples.
-Predicting a constant already wins both S19A comparisons. The two
-different May days cannot support precise uncertainty estimates.
+For each triple the closest possible forecast on the segment from
+P to A is the median of P, A and B. In 19/34 cases even this
+hindsight choice could not improve P. Maximum mean savings with
+separate weights were .01797, .03012 and .03768 by date, .02859
+overall versus .02876 doing the same with alternative cues.
+Such a choice requires the answer. For one common weight the mean
+absolute loss is piecewise linear. Checking endpoints and every
+residual zero gave zero gain on primary and .00292 on alternate.
 
-[Gubnitsky et al. S04](../../SOURCES.md#s04-may-recordings), first
-sheets from 27 clips in 2018. Of 550 windows on May 20, exclude 82
-in a disputed clip, 11 invalid or duplicated, 403 by roles and 36
-by times. Score 18 (three from a, 15 from b), six positives. On
-May 23 exclude 30 disputed, 98 by roles and 10 by times from 154.
-Score 16, four positives. Seven and six worksheet rows respectively
-recur in triples. In sw140b_Coda_25 rows 29–31 the Brier loss rose
-from .21206 to .25138. In sw143a_Coda_4 rows 3, 5, 4 in time order
-the absolute error rose from .49258 to .54518. The recordings were
-known from other questions. Independent dates do not imply independent
-animals, voices or labels.
+[After scoring](../../experiments/return-shape-influence.md) we
+removed all triples sharing each source row in turn, then each
+recording segment. Reweight remaining dates equally. Removing
+April row 3135 or its segment removes April entirely.
 
-## Verification and correction
+| View and deletion | Units | Quarter-step excess over P | Right slope at zero |
+| --- | ---: | ---: | ---: |
+| Primary row |89|+.02504 to +.04648|−.06930 to +.08369|
+| Primary segment |10|+.02040 to +.04293|−.01339 to +.02542|
+| Alternate row |63|−.00297 to +.02803|−.17287 to −.01988|
+| Alternate segment |9|−.01242 to +.02803|−.16916 to −.02075|
 
-Codex rebuilt eligibility separately from the screen. A first local
-scoring draft omitted division by training SD at prediction. That
-gave invalid screen pairs .115479 / .103480 and .153501 / .149729.
-It failed reproduction. Restoring the specified scaling recovered
-both original scores, with no changes to rows or decision rules.
-A dual solve checks slopes and a separate least-squares fit with
-intercept and penalties expressed in input units checks predictions
-including donors. Rebuilding May eligibility and scoring separately
-also reproduced both dates. To revisit the question use independently
-assigned callers and arrival times and a model of the wearer's
-previous changes trained on other encounters.
+The primary full-sample slope of +.00720 rules out any positive
+common step by convexity. Its sign can reverse after one deletion.
+The fixed quarter-step loss is more stable on the primary view.
 
-After [the related T-853 review](https://github.com/DenisSergeevitch/whales2human/pull/853#discussion_r5002091029)
-we also excluded ID 9999 before ranking receivers here. Only sw103a
-lost any counted rows (47). It was the only receiver on that date,
-already excluded at the triple stage. No receiver changed and the
-full replay, including all exclusion counts, was byte-identical.
+These annotations cannot establish identities, direct sound paths
+or hearing. We assume timely prefix recognition. Incomplete marks
+cannot demonstrate silence. No pulse screen was transferred to S04.
+A decisive test needs independently localized alternating voices
+and multiple segments per date with verified receiver assignments.
