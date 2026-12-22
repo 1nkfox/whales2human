@@ -368,6 +368,107 @@ def challenge(root,bank):
             score(a,b,False,False)
 
 
+def bounds(y,d,w,threshold,loss):
+    # Open sublevel set intersected with [0,1]. Return the two endpoints.
+    if loss==2:
+        a = w@(d*d)
+        b = w@(y*d)
+        c = w@(y*y)-threshold
+        if a==0:
+            return (0.,1.) if c<0 else (1.,0.)
+        rad = b*b-a*c
+        if rad<=0:
+            return 1.,0.
+        return max(0.,(b-rad**.5)/a),min(1.,(b+rad**.5)/a)
+    # Absolute loss is linear between consecutive kinks.
+    cuts = np.divide(y,d,where=d!=0,out=np.zeros_like(y))
+    knots = np.unique(np.r_[0.,cuts[(cuts>0)&(cuts<1)],1.])
+    values = np.abs(y[:,None]-d[:,None]*knots).T@w-threshold
+    good = np.nonzero(values < -1e-13)[0]
+    if not len(good):
+        return 1.,0.
+    def end(i,j):
+        if j<0 or j>=len(knots):
+            return knots[i]
+        return knots[i]+(knots[j]-knots[i])*values[i]/(values[i]-values[j])
+    return end(good[0],good[0]-1),end(good[-1],good[-1]+1)
+
+
+def challenge_loss(bank,dev,later):
+    sets = [('repeat','repeat',lambda r:True),('all','start',lambda r:True),
+            ('equal','start',lambda r:r.u.count==r.p.count),
+            ('wearer','start',lambda r:r.v.role=='1')]
+    grid = np.linspace(0,1,1001)
+    for name,rule,keep in sets:
+        train,test = [[r for r in sample(bank,tags,rule) if keep(r)] for tags in (dev,later)]
+        if min(len(train),len(test))<15:
+            print('not enough',dev[0],name,len(train),len(test))
+            continue
+        pools = [predictive(train,group,False) for group in (train,test)]
+        for model in ('direct','cue','history'):
+            records = []
+            for side,folds in enumerate(pools):
+                err = np.concatenate([e for _,_,e in folds])
+                peer = np.array([(r.p.d-r.u.d)/SEC for _,rows,_ in folds for r in rows])
+                y = err[:,0]
+                d = peer if model=='direct' else y-err[:,2 if model=='cue' else 1]
+                mag = abs(y[:,None]-d[:,None]*grid)
+                levels = [None]+[tag for tag,_,_ in folds] if len(folds)>1 else [None]
+                info = []
+                for omit in levels:
+                    w = np.array([(tag!=omit)/len(rows) for tag,rows,_ in folds for r in rows])
+                    w /= w.sum()
+                    for power in (1,2):
+                        derivative = w@(np.where(y==0,abs(d),-np.sign(y)*d) if power==1 else -2*y*d)
+                        value = w@(abs(y)**power)
+                        history = w@(abs(err[:,1])**power)
+                        if omit is None:
+                            info.append(round(float(derivative/value),7))
+                        direct = w@(mag if power==1 else mag**2)
+                        for harder in (False,True):
+                            ref = min(value,history) if harder else value
+                            for reduction in (0.,.01):
+                                target = (1-reduction)*ref
+                                lo,hi = bounds(y,d,w,target,power)
+                                crossed = direct-target
+                                assert np.all((crossed>=-1e-11)|((grid>=lo-1e-9)&(grid<=hi+1e-9)))
+                                assert np.all((crossed<=1e-11)|((grid<=lo+1e-9)|(grid>=hi-1e-9)))
+                                records.append((omit is not None,harder,reduction,lo,hi))
+                print('relative slopes',dev[0],name,model,side,info)
+            for harder in (False,True):
+                intervals = []
+                for omissions in (False,True):
+                    for reduction in (0.,.01):
+                        pairs = [(a,b) for omit,h,s,a,b in records if h==harder and s==reduction
+                                 and (omissions or not omit)]
+                        lo,hi = max(a for a,b in pairs),min(b for a,b in pairs)
+                        intervals.append([round(float(lo),8),round(float(hi),8)] if hi-lo>1e-10 else None)
+                print('joint',dev[0],name,model,'both baselines' if harder else 'repeat',intervals)
+
+
+def timing(bank):
+    from itertools import product
+    for tags in (DEV,LATE):
+        a,b = [sample(bank,tags,rule) for rule in ('original',('old',4))]
+        for r in set(a)^set(b):
+            print('second outside minus end',r.v.line,(r.f.start+r.f.gaps[0]-r.v.end)/SEC)
+        for ms in (0,10,50):
+            for full in (False,True):
+                results = []
+                for z in (a,b):
+                    kept = [r for r in z if r.f.start+r.f.gaps[0]+ms*SEC//1000<r.v.end
+                            and (not full or r.v.start+r.v.gaps[0]+ms*SEC//1000<r.f.start)]
+                    results.append((len(kept),delta(kept)))
+                print('second mark and reciprocal',tags[0],ms,full,results)
+        pairs = []
+        for view in product(*[(t,OTHER[t]) if t in OTHER else (t,) for t in tags]):
+            x,y = [delta(sample(bank,view,rule)) for rule in ('original',('old',4))]
+            if x is not None and y is not None:
+                pairs.append((x,y))
+        print('views',tags[0],len(pairs),sum(x*y<0 for x,y in pairs),
+              sum(x*y<0 and abs(x-y)>=.1 for x,y in pairs))
+
+
 def main(root):
     bank = candidates(dataset(root,False))
     audit(bank,DEV,LATE)
@@ -384,6 +485,9 @@ def main(root):
 
     selections(bank)
     challenge(root,bank)
+    timing(bank)
+    challenge_loss(bank,DEV,LATE)
+    challenge_loss(bank,*[[OTHER.get(t,t) for t in tags] for tags in (DEV,LATE)])
 
 
 if __name__=='__main__':
