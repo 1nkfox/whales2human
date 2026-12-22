@@ -21076,3 +21076,38 @@ Loss gives Brier for history, added cue, frequency and matched.
 The independent score checks cover 1,314 and 3,474 forecasts before
 subsetting and each of the resulting mean losses.
 
+## Faint groups
+
+[T-997](../theories/failed/faint-groups.md) · [Plan](faint-groups-plan.md) · [Gate](faint-groups-gate.md) · [Readings](faint-groups-readings.md) · [Score](faint-groups-score.md) · [Paired-tag addendum plan](faint-groups-paired-plan.md) · [#997](https://github.com/DenisSergeevitch/whales2human/pull/997).
+
+Put the 2018 worksheets and FLAC files of [S04](../SOURCES.md#s04-may-recordings) in `$D/S04`, as for [#404](https://github.com/DenisSergeevitch/whales2human/pull/404). The pinned code files are imported unchanged and checked by SHA-256. Copy them, with their manifests, from these commits:
+
+- `$D/t124/`: `reply_direction_2018.py`, `reply_direction.py`, `ipi_roles.py` and `inputs.sha256` from #124 (`8cfb5a9`).
+- `$D/t404/`: `reply_gap_audio.py`, `inputs.sha256` and `may-audio.sha256` from #404 (`6920fb9`).
+- `$D/t738/`: `own_cycle_2018.py`, `inputs.sha256` and `sensor-shape.sha256` from #738 (`b9d73c0a`).
+- `$D/t465/`: `own_cycle.py` and `own-cycle.sha256` from #465 (`82356744`).
+
+The analysis needs NumPy, SciPy, soundfile and xlrd. From the repository root:
+
+```sh
+P="$D/fg-env/bin/python"          # python3 -m venv "$D/fg-env" && "$P" -m pip install numpy==2.3.5 scipy==1.16.3 soundfile==0.13.1 xlrd==2.0.2
+"$P" -I experiments/faint_groups.py --test
+"$P" -I experiments/faint_groups.py "$D" --gate
+"$P" -I experiments/faint_groups.py "$D" --score
+"$P" -I experiments/faint_groups.py "$D" --seeds
+"$P" -I experiments/faint_groups.py "$D" --paired      # needs sw140b_Coda_19.xls and .flac in $D/S04; checked against this repository's experiments/sensor-shape.sha256
+"$P" -I experiments/faint_groups_check.py "$D" --test
+"$P" -I experiments/faint_groups_check.py "$D" --gate
+"$P" -I experiments/faint_groups_check.py "$D" --score
+```
+
+Tested with Python 3.13.3. `--gate` and `--score` each take about 40 s and `--seeds` about 25 s.
+
+- **`--gate`.** 15 searched clips, 41 candidates (0 delayed copy, 4 buzz-like, 1 slow train, 36 possible codas). Pulse recall 80/241 and 37/119, so the pulse result is not used. Injection recovery 398/460 (0.865217).
+- **`--score`.** Possible codas: 7 at 0–2 s and 1 at 2–4 s. Primary: O 34, E 47.162000, O/E 0.720919, bootstrap 0.452651 to 0.994722. T-738 with possible codas added: HR 0.736462 (0.477393 to 1.136120). Decision: "faint groups do not explain the 2018 shortage".
+- **`--seeds`** (post hoc). Upper ends 0.991795 to 0.998328 over shuffle seeds 0–9, and 0.989413 to 1.001678 over bootstrap seeds 1–10 (shuffle 0 with bootstrap 1 is the scored setting).
+- **`--paired`** (addendum after scoring). Shift 1.190450 s; units heard 0/10, positive control 4/8, negative control 0/30, so "not informative".
+- **The second implementation** prints the same gate and score numbers in its own format.
+
+No manual steps beyond fetching the inputs.
+
