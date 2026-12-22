@@ -16696,6 +16696,22 @@ python3 -I experiments/w04_fifth_click_check.py "$D/S01/sperm-whale-dialogues.cs
 
 The first prints an adjusted odds ratio of 11.9 and `HOLDS` for the other Caribbean dates. The check repeats the counts and prints the post hoc comparisons. Add `--calibrate` to the first, with only `--dialogues`, to see how the rule was set.
 
+## W04 recent coda lengths
+
+[Plan](w04-recent-lengths-plan.md) · [Result](../theories/current/w04-recent-lengths.md) · [S01](../SOURCES.md#s01-dominica-dialogues)
+
+Place the Sharma et al. dialogue CSV from the [Zenodo archive](https://doi.org/10.5281/zenodo.10817697) under D/S01. Both scripts check the pinned SHA-256. Python 3.10+ standard library, verified with 3.11.9.
+
+```sh
+python3 -I experiments/w04_recent_lengths.py "$D/S01/sperm-whale-dialogues.csv" --cases
+python3 -I experiments/w04_recent_lengths_check.py "$D/S01/sperm-whale-dialogues.csv" --cases
+python3 -I experiments/w04_recent_lengths_posthoc.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 337 primary cases, 54 sharp and 37 sevens across six scored dates. Equal-date Brier loss 0.076358203 for history and opening pace versus 0.068835488 with the sharp flag. Gain +0.007522715, date interval −0.002454218 to +0.018222127, gain without the largest date after refitting +0.007147995, **unresolved**. The second command reproduces all case and date lines. The case output gives REC and CSV line (header is line 1), sharpness, fifth-click flag where applicable, outcome, the two probabilities and both error labels.
+
+The third command reuses the frozen cohort and scorer for the post hoc review checks. Expect 51/337 calls with a prior same-role proxy with seven or more visible marks, 31 on 2 March, and 18/37 sevens without one. Equal-date Brier loss is .068978305 with log gap 3 added to the frozen baseline and .067555160 with log gap 3 and sharpness, a gain of +.001423144 beyond log gap 3. The frozen contrast gains +.002877102 after deleting 31 March and refitting.
+
 ## W04 equal alarm counts
 
 [Plan](fourth-budget-plan.md) · [Result](../theories/failed/fourth-budget.md).
@@ -36292,6 +36308,30 @@ P="$D/env/bin/python"; E=experiments/good-hunt
 ```
 
 Up to a few minutes for all. Expect 35 tags, 379 whole hunts, -0.176 and p 0.9968, `not shown`. The recount shares ranks between ties and gives -0.169.
+
+## The 2.5-second cutoff after both roles' recent pace
+
+[T-1268 result](../theories/failed/personal-pause.md) · [Frozen plan](personal-pause-plan.md).
+Use [the pinned S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues).
+The standard-library replays check its SHA-256 before reading the table.
+
+```sh
+python3 -IB experiments/personal_pause.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -IB experiments/personal_pause_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 181 starts on seven development dates, 95 switches, and Brier
+losses .18087925, .19208708 and .18283005 for history, the immediate
+cutoff and the past cutoff. The baseline includes smooth terms of the
+exact current pause along with both roles' recent pace. The independent
+replay rebuilds the source locators, counts 420 two-role prefixes missing
+a prior interval, and recomputes the fold scores. It prints full refits
+omitting each date, including gains of −.01591049 without 2 March and
++.00274932 without 29 April. The post hoc diagnostic without the
+current elapsed terms gives +.01956892. Pass `--lines PATH` to either
+script to compare ordered source line lists. The primary script also
+accepts `--misses PATH` to write every miss of the three models to a local
+CSV kept outside the repository. The sample reuses earlier recordings.
 
 ## Pacific form tempo across clans
 
