@@ -158,3 +158,39 @@ print('cue positions',Counter(('during' if end[r[-2][-1]]>=start[r[2]] else
 score('prior',[r for r in matched if end[r[-2][-1]]<start[r[2]]],True)
 score('new',[r for r in matched if end[r[-2][-1]]>end[r[3]]],True)
 score('unique',list({r[-2][-1]:r for r in reversed(matched)}.values()),True)
+
+
+def simple(name,rows,flag):
+    d = np.array([r[0] for r in rows])
+    y = np.array([r[-1] for r in rows])
+    f = np.array([bool(flag(r)) for r in rows])
+    cells = defaultdict(lambda:[[],[]])
+    for r,u in zip(rows,f):
+        cells[r[:2]][int(u)].append(r[-1])
+    contrasts = defaultdict(list)
+    for (day,k),(a,b) in cells.items():
+        if a and b:
+            contrasts[day].append(fmean(b)-fmean(a))
+    errs = []
+    for day in sorted(set(d)):
+        m = d!=day
+        mu = y[m].mean()
+        q = [(sum(y[m & (f==v)])+10*mu)/(sum(m & (f==v))+10) for v in f[~m]]
+        errs.append([np.mean((mu-y[~m])**2),np.mean((q-y[~m])**2)])
+    print(name,[(int(y[m].sum()),int(sum(m))) for m in (f,~f)],
+          np.mean(errs,axis=0),[round(fmean(v),4) for v in contrasts.values()])
+
+
+simple('faster',samples,lambda r:r[5][0]<0)
+simple('unstable',samples,lambda r:r[5][-1]>0)
+simple('partner',matched,lambda r:r[-2][3])
+simple('fresh',[r for r in matched if end[r[-2][-1]]>end[r[3]]],lambda r:r[-2][3])
+for lo,hi in [(3,3),(4,5),(6,1000)]:
+    group = [r[-1] for r in samples if lo<=r[4][2]<=hi]
+    print('position',lo,sum(group),len(group))
+simple('third-vs-later',[r for r in samples if r[4][2]==3 or r[4][2]>=6],lambda r:r[4][2]==3)
+for lo,hi in [(3,3),(4,5),(6,1000)]:
+    for k in ('all','1+1+3'):
+        denom = sum(max(0,min(int(q[5]),hi)-lo+1) for q in runs.values() if k=='all' or q[2]==k)
+        group = [r[-1] for r in samples if lo<=r[4][2]<=hi and (k=='all' or r[1]==k)]
+        print('coverage',lo,k,sum(group),len(group),denom)

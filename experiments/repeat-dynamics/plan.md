@@ -66,3 +66,8 @@ for the two signs, a one-predictor prevalence update smoothed
 with 10 training pseudo-observations at the overall rate, and
 condition the other-role type change on refreshed evidence.
 These are post-score summaries, not additional primary claims.
+
+After the position gradient appeared, compare position three vs
+six or later within type and day, estimate coverage of each
+position by counting all observed prefixes, and show the dominant
+type alone. Keep missing next calls separate from switches.
