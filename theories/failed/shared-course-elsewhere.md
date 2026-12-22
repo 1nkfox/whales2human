@@ -50,7 +50,7 @@ Chance gives a difference this large between two groups of days with p = .027, a
 
 ## What to keep
 
-The finding stays where it was: a shared course **at one site**. Whoever uses it elsewhere has to test it there first. A common course is a shared situation in any case, and no evidence that one whale listens to another.
+The finding stays where it was: a shared course **at one site**, and even there it is [inconclusive when every day counts the same](../../discoveries/shared-course-leverage.md). Whoever uses it elsewhere has to test it there first. A common course is a shared situation in any case, and no evidence that one whale listens to another.
 
 The first season of these sites, November 2017 to November 2018, is still unread. It can settle whether the test or the left-out days were unusual.
 
