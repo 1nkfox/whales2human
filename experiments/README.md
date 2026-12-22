@@ -32344,6 +32344,102 @@ no manual steps.
 
 [Result and replay](margin-timing.md) · [Plan and later controls](margin-plan.md). Two predictions for a single history can share the full timing distribution of each role and keep 84% of the gain on the screened comparison. Using the fitted rules again after each start breaks this equality. Replay uses four pinned helpers from [#980](https://github.com/DenisSergeevitch/whales2human/pull/980).
 
+## Jocasta and Jonah
+
+[Plan](jocasta-plan.md) · [Results and clock checks](../theories/failed/jocasta.md)
+· [Credits](../SOURCES.md#s-t18-tag-wearers). Set D to an empty directory
+outside the repository. Tested with Python 3.14.8. The first script checks
+all five hashes, creates an error ledger and replays literal and displaced
+centres on four clock mappings. The second recounts all marked errors
+by native sample slices and adds the retrospective speed tests.
+No manual marks.
+
+```sh
+mkdir -p "$D"
+tags=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+curl -fsSL --retry 2 "$tags/d0af1f15-e019-4f98-baca-01ae7c4bf321/file_downloaded" -o "$D/sw16_133aprh10.mat"
+curl -fsSL --retry 2 "$tags/b844b5a5-d3e9-494b-a6b0-780dfed8e99d/file_downloaded" -o "$D/sw16_133bprh13.mat"
+curl -fsSL --retry 2 https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf -o "$D/calves.pdf"
+raw=https://raw.githubusercontent.com
+curl -fsSL --retry 2 "$raw/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv" -o "$D/sperm-whale-dialogues.csv"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "$raw/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3
+"$P" -I experiments/jocasta.py "$D" > "$D/depth.log"
+"$P" -I experiments/jocasta_check.py "$D" "$D/depth.log"
+cat "$D/depth.log"
+```
+
+Expect nine ties between the clocks, 28 literal and 33 displaced
+decisions with a mark, and 86 eligible decisions. The latter alignment
+gives 26.060 → 24.384 m on marked cases vs 18.035 → 19.166 m with the
+full-speed check on the whole grid.
+
+## Azores dive breaks
+
+[Plan](azores-angles-plan.md) · [Results and controls](../theories/failed/azores-angles.md)
+· [Oliveira et al., S365O](../SOURCES.md#s365o-azores-arrival-angles).
+For personal research under the SDU terms, from the repository root
+with Python 3.14.8 and D an empty external directory. Frame coordinates
+and visual sensitivity readings are in the plan. No manual annotation
+needed for replay. Keep the PDF outside the tree.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 'https://findresearcher.sdu.dk/ws/portalfiles/portal/135435999/Sperm_whale_codas_may_encode_individuality_as_well_as_clan_identity.pdf' -o "$D/oliveira.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pymupdf==2.3 pypdf==7.4.2 pillow==13.0.0
+"$P" -I experiments/azores_angles.py "$D/oliveira.pdf" > "$D/angles.log"
+"$P" -m experiments.azores_check "$D/oliveira.pdf" "$D/angles.log"
+grep -v '^trial ' "$D/angles.log"
+```
+
+Expect 8, 3, 3 and 36 matches out of 39 for printed units, two
+half-hour shifts and factor five. Trial rows give tag, image
+column, issue minute, estimated metres, preceding deep minutes,
+wearer flag, neighbor flag and delay indicator. The first log
+uses full group midpoints and has 12/61 cues. Use the second
+script for the earlier-only comparison, 28/61 cues, 2/28 vs 5/33
+delays. Error columns are motion, shared, updated and always add.
+The weight check reports the mean cued residual and flag rate,
+then errors for shared, two decrements and a zero forecast.
+
+## Male slow clicks
+
+[Plan and changes](slow-ascent-plan.md) · [Result](../theories/failed/slow-ascent.md)
+· [S378O](../SOURCES.md#s378o-male-slow-clicks), [S23](../SOURCES.md#s23-norway-sonar-states), [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
+Python 3.14.8 at the repository root. Set D to an empty external
+directory. The S95T Table 1 start differences and the figure axes
+are fixed in code. Keep the downloads and logs outside this tree.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/05/oliveira_et_al_2013.pdf -o "$D/slow.pdf"
+file=spermwhale_sonar_state_series.csv
+curl -fsSL --retry 2 "https://zenodo.org/api/records/5014421/files/$file/content" -o "$D/$file"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 pymupdf==2.3 pypdf==7.4.2 pillow==13.0.0
+"$P" -m experiments.slow_ascent "$D" > "$D/slow.log"
+"$P" -I experiments/slow_check.py "$D" "$D/slow.log"
+cat "$D/slow.log"
+```
+
+Expect 5, 6 and 2 red patches, 4,335 training minutes, 12 initial
+decisions matched in nine groups and 13 matched in eleven groups
+after seven pixels. The two absolute errors are 189.17 and 191.95 m,
+then 108.74 and 116.36 m. Case rows show pixel delay, caller,
+column, recipient, local minute, present and preceding depth,
+motion and adjusted predictions, outcome, exposure labels,
+control minutes and the control saving and excess saving.
+Summary arrays give motion and adjusted error, saving, no-change
+error and saving from adjusting no-change. Matched rows append
+control saving and excess. The separate check reads the same
+source with Pillow and pypdf and checks all common reductions.
+
 
 ## Third-click risk and the missing test date
 
