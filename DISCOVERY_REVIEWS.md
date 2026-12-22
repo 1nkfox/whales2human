@@ -980,3 +980,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#787](https://github.com/DenisSergeevitch/whales2human/pull/787). No discovery changed. [T-787](theories/failed/focal-band.md) missed its caller and pace targets on reused recordings. The cross-tag audit found no double votes. Stereo delay gave no independent confirmation of the proposed cue. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#788](https://github.com/DenisSergeevitch/whales2human/pull/788). No discovery changed. The [nearest earlier recording site](theories/failed/shoreline.md) test compares daily summaries within an archive. It identifies no caller or recipient.*
+

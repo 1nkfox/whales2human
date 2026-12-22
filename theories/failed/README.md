@@ -344,5 +344,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-781 · The intervening voice selects a returning rhythm](even-opening.md) | A constant scored .002300 vs .002353 across 256 returns. | Compare selectors on independently localized calls where they disagree. |
 | [T03 · Missing click ten](w01-missed-tenth.md) | Masking one interior click added 16.03 percentage points of false alarms against a five-point tolerance. | Validate click recovery before applying W01 to detector output. |
 | [T-787 · Frequency balance identifies the wearer and helps forecast its next opening](focal-band.md) | 19/66 close-level pairs favored the proposed direction. Moving toward the other gap cost 12.10 ms on 81 returns. | Separate caller labels from physical checks and compare with repeating the wearer's own gap. |
+| [T-788 · Nearest earlier recording site](shoreline.md) | The nearest site raised mean absolute error from .036388 to .037943 on 52 dates. The historical median scored .029544. | Keep the historical median and test on independent regions with matched survey effort. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
