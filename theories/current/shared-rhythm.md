@@ -133,3 +133,5 @@ The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at on
 ## A two-tag sampling limit
 
 In the [spectral comparison](../../experiments/category-return.md), 116 calls were marked on both tags. At most five pairs of opposite categories share timing type, direction and recent activity with more than 34 s between decisions on the second device. This is too little for the planned test. Seek more contrasts across separate paired deployments.
+
+In a [glider example](glider.md), a single pixel changed the only flagged return. Use original click times to test projected collisions.
