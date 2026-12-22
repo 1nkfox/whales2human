@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1398 · Stop a hunt, or break off a dive, after another whale](stop-or-turn-back.md) | Too few cases, by rules written before counting: 3 clear stops of 30 needed, and 1 dive broken off of 20 needed. | Once a whale starts down at hunting speed it goes (158 of 159, also in 25 of 25 after a coda). Jumps of the depth sensor look like broken-off dives. |
 | [T-1349 · Two whales dive in step only when close](range-and-step.md) | From 0.2 to 2.4 km, distance did not predict it: Spearman −.12, p = .30, on 27 blocks of one day. A 30-minute window leans towards a link, p = .04 to .09. | The pair's separation changed by at least 2.0 km. Test on pairs with GPS or a shared clock. |
 | [T-1335 · Calls in time with the caller's strokes](swim-rhythm.md) | Beat shifted calls (p .015), but so did other whales' calls, and the preferred phase did not carry over between bouts (.576, p .19). | Score bouts, not calls, when comparing two regular rhythms. |
 | [T-1348 · Stereo swing](stereo-swing.md) | A 2° increase after a delay change raised error from 2.940° to 3.077°. | Correct for prior tag rotation on independent pairs. |
