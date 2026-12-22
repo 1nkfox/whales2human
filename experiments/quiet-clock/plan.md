@@ -71,3 +71,17 @@ Otherwise retire a rule missing its gates. Sparse stress or later
 panels leave transfer open. No discovery claim. Independently reconstruct
 primary results. Run `python3 -I experiments/quiet-clock/run.py "$D" --details`
 after [download](../onset_download.py) for cases, misses and exclusions.
+
+## Diagnostic after the first run
+
+On S01 the ending and restart excesses over substitution were 2.50
+and 2.12 points. At two seconds own / shared-period only / common
+errors were 961 / 899 / 925 ms. All missed a gate. Before further
+analysis, check whether the advantage of borrowing a period can
+arise from ordinary averaging. In the independent S01 reconstruction
+keep each phase and average each own period with the median period
+in other dates' eligible histories instead of the partner. Also
+compare with cycling partner periods one case within excerpt and
+ordered roles, report unchanged donors and show the pooled four-second
+errors for leverage. These are exploratory controls on reused outcomes.
+No changes to thresholds, cases or primary verdict.
