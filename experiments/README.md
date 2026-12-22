@@ -24570,3 +24570,24 @@ within-year permutation gives p = 0.3630, the date bootstrap 95 % interval is [�
 wrong-date control gives +0.0315 and reverse time gives +0.0043 on 36 dates. Verdict `FAILED`. The
 check script prints b = −0.885 and a gain of −0.0051, with identical cues and outcomes on all 40 dates.
 Everything after `POST HOC` was computed after the frozen score.
+
+## Unit presence and identity codas: 2019–20 transfer audit
+
+Follow-up to T-1093 ([page section](../theories/failed/unit-arrival.md#transfer-check-on-201920-s28v-not-scorable)).
+A structure-only audit of [S28V](../SOURCES.md#s28v-caribbean-repertoires) FULL before applying the
+frozen T-1093 rule to Dominica dates of 2019–20. It imports constants and readers from
+`unit_arrival.py` without changing them, never reads a next-day presence row and computes no coda
+share. Standard library only (the .xlsx is read as a zip of XML); about 3 s.
+
+```sh
+D=/path/to/inputs   # plus the two T-1093 inputs above
+curl -fLsS https://ndownloader.figshare.com/files/35056751 -o "$D/rsos211737_si_002.xlsx"
+# 0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8  rsos211737_si_002.xlsx
+python3 -I experiments/unit_arrival_2019.py --workbook "$D/rsos211737_si_002.xlsx" \
+  --presence "$D/Unit_presence_absence.csv" --codas "$D/DominicaCodas.csv"
+```
+
+Expected: FULL 18,063 rows; 6,181 from 2019–20, 1,537 of them at Dominica on 19 dates, none in S01.
+8 dates have no presence-log row, 2 carry `FVUnit` UNK, 1 is unit L without S01 history; 8 could
+qualify (4 under the joint label `F-U`), most generous count 11. Last line:
+`VERDICT: INCONCLUSIVE - underpowered by construction (8 < 25 possible dates). Not scored: no cue and no outcome computed.`

@@ -158,3 +158,56 @@ fit, it reads: the longer the team had followed a unit, the less often another u
 not yet annotated, ideally 2017–2024 when the log continues. It also needs a within-day design: codas
 recorded **before** a second unit was first sighted that day, timed from the field log, rather than a
 whole-day share. The 40 scored reserved dates and the 6 scored spent dates are now used for this outcome.
+
+## Transfer check on 2019–20 (S28V): not scorable
+
+**Inconclusive — underpowered by construction; nothing was scored.** The plan was to apply the
+frozen T-1093 rule, unchanged (same cue, same baseline features, b = −0.887 and the 2004–2009
+baseline weights, no refit), to the Dominica field days of 2019–20 in a second coda catalogue,
+[S28V](../../SOURCES.md#s28v-caribbean-repertoires) FULL (Vachon et al. 2022, figshare v1,
+`rsos211737_si_002.xlsx`, SHA-256 `0fbb7f49…63c8`, equal to the ledger). A structure-only audit
+came first, before any coda type, cue value or next-day outcome was computed. It shows that at most
+8 dates could qualify, against T-1093's frozen minimum of 25 scored dates with at least 5 of each
+outcome. The check therefore stops at the audit. The 8 dates stay unused for this outcome.
+
+@prokopchukalexan · follow-up to [PR #1093](https://github.com/DenisSergeevitch/whales2human/pull/1093) ·
+2026-12-22 · [audit script](../../experiments/unit_arrival_2019.py) ·
+[replay](../../experiments/README.md#unit-presence-and-identity-codas-201920-transfer-audit).
+Analysis by Claude Opus 5.5 for the owner.
+
+| Step | Count |
+| --- | ---: |
+| FULL rows, all years and islands | 18,063 |
+| 2019–20 rows | 6,181 |
+| … recorded at Dominica (`LocName` = DOM) | 1,537 on 19 dates (2019: 15, 2020: 4) |
+| … of these dates in S01 | 0 (S01 ends 2016-05-13; all 69 S28V Dominica dates of 2005–2016 are S01 dates) |
+| Dominica dates without a presence-log row | 8 (2019-02-13, 02-17, 03-08, 03-31; 2020-02-12, 02-21, 03-07, 03-10) |
+| Log row, but no log unit on the codas (`FVUnit` UNK) | 2 (2019-04-19, 04-20) |
+| Log row, unit L: no S01 history, so no "usual share" | 1 (2019-04-13) |
+| **Could qualify** (log row, next row 1 day later, EC1 unit with ≥ 10 earlier S01 codas, ≥ 10 codas that day) | **8**, all in 2019-04-14 … 2019-05-04 |
+| … of which the joint label `F-U` (codas not split between units F and U) | 4 |
+| Most generous count (UNK read from the log, L allowed without history) | 11 |
+
+`FVUnit` letters match the presence log columns directly (A, J, N, L, Z; `F-U` = the log's `F&U`
+column); numbered groups (2, 19-L, 23) have no log column, and L and Z have no S01 history. The
+"≥ 10 codas that day" count uses all codas, because S28V has no coda-type or noise label; it is an
+upper bound on the frozen rule's classified count. All 4 dates of 2020 lack a
+log row (the log has 13 rows that year). Even adding the 6 Dominica dates of 2018 in S28V that have a
+log row (outside this check, labels not inspected) would leave at most 17.
+
+Because the minimum could not be reached, three further steps were **not** taken: no rule was
+derived on S01 to assign the 1+1+3 type from `NumClicks` and ICIs (S28V has no coda-type column),
+no plan was frozen and no gain was computed. A score on 8 dates from one three-week field period,
+4 of them under a joint F-U label, could not separate "no transfer" from a gain of the size T-1093's
+interval still allows (up to +0.035 nats per date on 40 dates).
+
+Prior exposure: an ad hoc listing of the 2019 dates, made before the committed script (which
+prints no log units), showed the presence row of each coda date. Because the dates are consecutive,
+this showed the next-day row for 2019-04-13 and 2019-04-18 (and
+the two UNK dates). For 2019-04-18 (unit N, one of the 8) the next-day outcome was therefore seen.
+No coda share was computed on any 2019–20 date.
+
+What would make the transfer check decisive: coda catalogues for the field days of 2017–2024 that the
+presence log covers (S28V adds only 2018–20 and mostly other islands), with unit labels per encounter
+and either a coda-type column or a type rule frozen and checked on S01 before use. The 8 dates above
+can be pooled with them; the frozen minimum of 25 scored dates applies to the pooled total.
