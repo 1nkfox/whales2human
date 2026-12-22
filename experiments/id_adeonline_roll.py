@@ -5,9 +5,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import id_adeonline as study
+import id_adeonline_neither as direct
 from id_adeonline_extract import al, base
 
-modes = ["oracle", "self", "gated", "TA"]
+modes = ["oracle", "self", "gated", "TA", "direct"]
 
 
 def run(r, raw, models):
@@ -45,10 +46,15 @@ def run(r, raw, models):
                     x = np.array([pair(i, j) for i in indices]).reshape(1, 2, 2, 20)
                     if j == start:
                         np.testing.assert_allclose(x[0], r["x"][n], atol=1e-5, rtol=1e-5)
-                    scores = study.predict(x[:, :, :, study.columns[model]], models[model])[0].mean(1)
-                    if scores[0] != scores[1] and (mode != "gated" or
-                            (scores.max() >= .80 and scores.min() <= .20)):
-                        decision = int(scores.argmax())
+                    if mode == "direct":
+                        scores = models["direct"](x)[0, :2]
+                        if scores.max() >= .95:
+                            decision = int(scores.argmax())
+                    else:
+                        scores = study.predict(x[:, :, :, study.columns[model]], models[model])[0].mean(1)
+                        if scores[0] != scores[1] and (mode != "gated" or
+                                (scores.max() >= .80 and scores.min() <= .20)):
+                            decision = int(scores.argmax())
                 assignments.append(decision)
                 update = truth[j-start] if mode == "oracle" else decision
                 if update < 2:
@@ -56,7 +62,7 @@ def run(r, raw, models):
             choices.append(assignments)
         assert choices[0][0] == choices[1][0]
         records.append([truth] + choices)
-    return np.array(records, dtype=int).reshape(-1, 5, 5)
+    return np.array(records, dtype=int).reshape(-1, 1+len(modes), 5)
 
 
 def report(title, arr):
@@ -83,6 +89,7 @@ if __name__ == "__main__":
     for site in ("BLE", "SAV"):
         train = [r for sp, r in data.items() if sp.site != site]
         models = {k: study.fit(train, study.columns[k]) for k in ("TA", "TAS")}
+        models["direct"] = direct.fit(train)
         files = []
         for sp, r in data.items():
             if sp.site == site:

@@ -179,3 +179,61 @@ labels nor the supplied click stream come from the mono system.
 ```sh
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_adeonline_roll.py ../inputs/ADEON ../inputs/adeonline-data
 ```
+
+## Three-way decisions after scoring
+
+The added plan at df052265c tests a distinct linear classifier trained
+with a third class, neither. Use query features from the same opposite
+site. Each candidate contributes the mean and absolute difference of
+the two comparison vectors. Fit an 80-input softmax, weight dates equally
+and keep the training mixture within date. Issue only at a candidate
+score of 0.95 or more. No refit on the test site.
+
+**The added rule missed its 2% neither cap at BLE.** It assigned 152
+of 7,456 (2.039%, maximum 149). The extra coverage is a lead. The
+fixed cutoff is not validated. Precision counts both kinds of error.
+Coverage is correct assignments divided by all closed targets.
+
+| Held site | Rule | Correct | Wrong closed | Wrong neither | Precision | Coverage |
+|---|---|---:|---:|---:|---:|---:|
+| BLE | Original gate |2039|5|138|93.45%|23.51%|
+| BLE | Direct |4321|21|152|96.15%|49.82%|
+| SAV | Original gate |767|0|3|99.61%|18.44%|
+| SAV | Direct |1964|3|2|99.75%|47.22%|
+| Both | Original gate |2806|5|141|95.05%|21.87%|
+| Both | Direct |6285|24|154|97.25%|48.98%|
+| Both | Direct at original counts |2925|2|25|99.09%|22.79%|
+| Both | Original score gap at original counts |2817|7|128|95.43%|21.95%|
+
+At each date's original number of assignments the direct model gained
+116 correct at BLE and three at SAV. These ranks require the full date.
+Under disjoint histories the direct model got 949/1,808 and 401/841
+closed marks right. It still assigned 34/1,530 and 1/382 neither marks.
+Omitting one date's scores at a time put BLE neither assignments between
+1.77% and 2.27%, SAV between 0.06% and 0.27%. Minimum precision was
+95.32% at BLE and 99.61% at SAV. With a separate scikit-learn 0.22.2
+fit one extra SAV correct answer passed the cutoff. An independent
+Newton solve reproduced the table. The nearest SAV score was about
+0.000033 from the threshold. Neither discrepancy changes the verdict.
+
+### Feedback with the same direct cutoff
+
+On the original 2,719 blocks, direct self updates gave 3,007 correct,
+16 wrong closed, 6,703 closed withheld and 64/3,869 neither assigned.
+That is 3,007/3,087 correct among issued and 266 entirely correct blocks.
+The original gate gave 1,799 hits and 180 exact blocks. Correct direct
+assignments fell from 842/1,657 closed targets at step one to 436/2,076
+at step five. A cautious update can leave the history stale.
+
+| Site | Correct | Wrong closed | Closed withheld | Neither assigned | Exact blocks |
+|---|---:|---:|---:|---:|---:|
+| BLE |2015|9|4759|60/3082|179/1973|
+| SAV |992|7|1944|4/787|87/746|
+
+The updated rollout script reproduces the four earlier arms unchanged.
+Use the same cache and environment as the [primary replay](id-adeonline-replay.md).
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_adeonline_neither.py ../inputs/adeonline-data
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_adeonline_roll.py ../inputs/ADEON ../inputs/adeonline-data
+```
