@@ -196,5 +196,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [W04 · New Dominica recordings](fourth-remote.md) | Inconclusive on 2022–2023 sheets: 6/7 vs 0.00 on 2 recordings from one or two days (inferred). Check on the S62R audio, with #63, whether the sharp sevens are merged calls and the mild rows were cut short. |
 | [T-1068 · Remote join](remote-join.md) | Inconclusive: no detectable joining excess on the CETI 2022–23 remote listeners (HR 1.11, profile 0.69–1.76; up to 1.76 is not excluded), while the end-cue shortage appears (HR 0.45, 0.25–0.77). Next: a blind audit of missed overlapping codas, then tags and hydrophones together. |
 | [T-1071 · Repeat speed after a gap](slower-retries.md) | Across 16 matches on five dates, duration increased 0.6% without an intervening mark and 1.7% with one. Collect continuous localized exchanges with verified gaps. |
+| [T-1072 · Posture at the last click](head-hold.md) | Of 966 wearer codas, 20 holds preceded clean switches and no eligible switch followed a return toward horizontal. Seek localized exchanges spanning both postures. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
