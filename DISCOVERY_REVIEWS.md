@@ -479,3 +479,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #460](https://github.com/DenisSergeevitch/whales2human/pull/460). No discovery changed. The [shared timing error](theories/failed/shared-error.md) hurt on the development and May dates. Five slow 5R3 calls explain the later gain. The model underestimated all five, as identified in [review](https://github.com/DenisSergeevitch/whales2human/pull/460#pullrequestreview-6435166594). No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #464](https://github.com/DenisSergeevitch/whales2human/pull/464). No discovery changed. The [recent second click](theories/failed/matched-returns.md) increased loss on early and May dates after balancing comparisons per return. Only two later returns distinguished the cue. The test was underpowered to exclude the proposed effect. No progress check passed.*
+
