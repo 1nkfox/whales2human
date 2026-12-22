@@ -370,5 +370,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-883 · Long-call threshold at click three](duration-tail.md) | The early type-specific rule lost to pooling after scaling, by 19.66% loss in Dominica and 0.02% in the Pacific. | Supplied-label gains remain open. Seek independently defined labels. |
 | [T-885 · Repeating changes](scale-overlap.md) | Matched examples from the other archive beat a model of repeating change magnitudes in both directions. | Require gains over matched examples on new encounters. |
 | [T-577 · Head starts and individual intervals](own-return-clock.md) | Only 6/15 earlier winners in Dominica took as long or longer. Previous intervals hurt in Norway and the corrected Dominica gain reversed without one close order. | Measure timing independently on both wearers. |
+| [T-897 · Fourth pulse step](pulse-slip.md) | Finding 15 cases by the wearer's previous maximum gave Brier .175761 vs .197007 with the intervening pulse cue on 11 dates. | Keep the threshold control. Seek independent pulse measurements on synchronized audio. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
