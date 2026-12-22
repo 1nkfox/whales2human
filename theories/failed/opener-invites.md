@@ -1,6 +1,8 @@
 # T-258 · Does the first coda after a silence draw a reply?
 
-**Retire this cue.** Corrected after review: equal-date gain **−0.00011** on seven development dates (positive on 1/7), p = 0.4785 for a shuffled cue and 0.4186 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00012 (4/6).
+**Retire this rule on S01. It met too few openers to judge the idea.** Corrected after review: equal-date gain **−0.00011** on seven development dates (positive on 1/7), p = 0.4785 for a shuffled cue and 0.4186 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00012 (4/6).
+
+**The test rests on 50 openers (cue = 1) among 1,429 development cases, 40 of them on one date, 2015-03-02.** Five of the 50 were followed by an annotated start within 2 s. The later dates have 2 openers among 307 cases. A date without an opener cannot test the cue.
 
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #258](https://github.com/DenisSergeevitch/whales2human/pull/258) · [Frozen plan](../../experiments/opener-invites-plan.md) · [Replay](../../experiments/README.md#t-258) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
@@ -36,29 +38,32 @@ The line for windows followed by another mark keeps only cases where annotation 
 
 Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). Development counts: `{'annotation ends too early': 113, 'calls': 2491, 'cue undefined': 241, 'eligible': 1429, 'other voice already calling': 701, 'short or invalid gaps': 7}`. Later counts: `{'annotation ends too early': 43, 'calls': 592, 'cue undefined': 105, 'eligible': 307, 'other voice already calling': 136, 'short or invalid gaps': 1}`.
 
-| Tag | Date | Cases | Outcome = 1 | Baseline error | With cue | Gain |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| sw106a | 2014-04-16 | 59 | 8 | 0.13199 | 0.13201 | −0.00002 |
-| sw114b | 2014-04-24 | 23 | 10 | 0.29951 | 0.29927 | +0.00024 |
-| sw119a | 2014-04-29 | 55 | 2 | 0.04554 | 0.04632 | −0.00078 |
-| sw061b | 2015-03-02 | 817 | 243 | 0.20791 | 0.20792 | −0.00000 |
-| sw078a | 2015-03-19 | 101 | 26 | 0.16832 | 0.16847 | −0.00014 |
-| sw085a | 2015-03-26 | 207 | 31 | 0.14522 | 0.14524 | −0.00002 |
-| sw090a | 2015-03-31 | 167 | 13 | 0.09417 | 0.09426 | −0.00008 |
-| sw091b | later | 68 | 16 | 0.18314 | 0.18290 | +0.00024 |
-| sw097a | later | 22 | 1 | 0.06601 | 0.06625 | −0.00024 |
-| sw100b | later | 98 | 16 | 0.14764 | 0.14724 | +0.00040 |
-| sw115b | later | 34 | 6 | 0.15729 | 0.15717 | +0.00012 |
-| sw133b | later | 73 | 17 | 0.18025 | 0.18076 | −0.00051 |
-| sw134a | later | 12 | 3 | 0.18121 | 0.18051 | +0.00070 |
+| Tag | Date | Cases | Outcome = 1 | Openers (cue = 1) | Openers followed | Baseline error | With cue | Gain |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| sw106a | 2014-04-16 | 59 | 8 | 1 | 0 | 0.13199 | 0.13201 | −0.00002 |
+| sw114b | 2014-04-24 | 23 | 10 | 0 | 0 | 0.29951 | 0.29927 | +0.00024 |
+| sw119a | 2014-04-29 | 55 | 2 | 0 | 0 | 0.04554 | 0.04632 | −0.00078 |
+| sw061b | 2015-03-02 | 817 | 243 | 40 | 4 | 0.20791 | 0.20792 | −0.00000 |
+| sw078a | 2015-03-19 | 101 | 26 | 4 | 1 | 0.16832 | 0.16847 | −0.00014 |
+| sw085a | 2015-03-26 | 207 | 31 | 2 | 0 | 0.14522 | 0.14524 | −0.00002 |
+| sw090a | 2015-03-31 | 167 | 13 | 3 | 0 | 0.09417 | 0.09426 | −0.00008 |
+| sw091b | later | 68 | 16 | 0 | 0 | 0.18314 | 0.18290 | +0.00024 |
+| sw097a | later | 22 | 1 | 0 | 0 | 0.06601 | 0.06625 | −0.00024 |
+| sw100b | later | 98 | 16 | 1 | 0 | 0.14764 | 0.14724 | +0.00040 |
+| sw115b | later | 34 | 6 | 0 | 0 | 0.15729 | 0.15717 | +0.00012 |
+| sw133b | later | 73 | 17 | 1 | 1 | 0.18025 | 0.18076 | −0.00051 |
+| sw134a | later | 12 | 3 | 0 | 0 | 0.18121 | 0.18051 | +0.00070 |
+
+Openers and followed openers were counted on 2026-12-22, after the outcomes were known. They can be recounted from the rows that `--cases` prints. Development total: 50 openers, 5 followed. Later total: 2 openers, 1 followed.
 
 - **Equal-date gain** −0.00011, positive on 1/7 development dates. Dropping each date gives −0.00017 to −0.00000.
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00012, 95th percentile −0.00001. p = 0.4785.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.00015, 95th percentile +0.00016. p = 0.4186.
 - **Pooled coefficient** −0.2794 (expected positive).
-- **Later dates** (reuse check): +0.00012, positive on 4/6.
+- **Dates without an opener.** sw114b, the only positive development date, and sw119a, the largest loss, have none. Their gains only reflect a baseline refitted beside the cue on the other dates. The five development dates with an opener average −0.00005.
+- **Later dates** (reuse check): +0.00012, positive on 4/6. Only sw100b and sw133b have an opener, one each. Three of the four positive dates have none, so 4/6 says nothing about the cue.
 
-**Reading.** Knowing that a coda broke 10 s without annotated codas did not improve the forecast of an annotated start within 2 s. The fitted association is negative, opposite to the prediction.
+**Reading.** Knowing that a coda broke 10 s without annotated codas did not improve the forecast of an annotated start within 2 s. The fitted association is negative, opposite to the prediction. The test rests on 50 openers, 40 of them on one date, and dates without an opener cannot test the cue. This retires the 10 s rule on S01. It does not settle whether a coda that breaks a silence draws a reply.
 
 ## Individual cases
 
@@ -83,4 +88,4 @@ Roles are local labels, not identified animals. The partial annotation cannot pr
 
 ## Next decisive test
 
-Freeze the corrected rule and score it once on independent encounters with localized, fully marked voices. For reply tests, include the shared tempo or activity of the preceding minute in the baseline.
+Freeze the corrected rule and score it once on independent encounters with localized, fully marked voices. Count the openers per date before scoring, and require enough of them on several dates. For reply tests, include the shared tempo or activity of the preceding minute in the baseline.
