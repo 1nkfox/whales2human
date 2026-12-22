@@ -136,6 +136,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
 
+*Reviewed 2026-12-20 in [#80](https://github.com/DenisSergeevitch/whales2human/pull/80), author @zom-2018. No discovery changed. The [retrospective recipient-latency replay](theories/failed/recipient-latency.md) and [disputed-wearer sensitivity](theories/failed/recipient-latency.md#post-freeze-disputed-wearer-sensitivity) remain inconclusive: the original 127 starts and filtered 126 starts do not establish a reliable forecast, so no launch finding changes.*
 *Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
 
 *Reviewed 2026-12-20 in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199). No discovery changed. [Giving the nearer companion a 10 m advantage](theories/failed/trio-choice.md) after a feeding mark raised error in both trios despite beating the average shifted forecast.*
@@ -318,5 +319,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#59](https://github.com/DenisSergeevitch/whales2human/pull/59). No discovery changed. [Pulse spacing](theories/failed/cumulative-turn.md) did not improve the turn forecast. The [F02 timing correction](theories/failed/descent-command.md#timing-check) leaves the earlier tilt intact.*
 
 *Reviewed 2026-12-21 in [#64](https://github.com/DenisSergeevitch/whales2human/pull/64). No discovery changed. The [birth-encounter turning test](theories/current/birth-listeners.md) remains unscored. Its 44 onsets in files that roughly overlap the video are not aligned cases until the file that starts at 15:29 is identified and the audio and drone clocks are aligned independently.*
+
+*Reviewed 2026-12-20 in [#73](https://github.com/DenisSergeevitch/whales2human/pull/73). No discovery changed. The [opening-change forecast](theories/failed/opening-instability.md) gained 0.000371 against a planned minimum of 0.005. The only joint change occurred during overlapping calls.*
 
 *Reviewed 2026-12-20 in [#345](https://github.com/DenisSergeevitch/whales2human/pull/345), author @antonakulov. No discovery changed. The [S58B vowel depth and S82R URN audit](theories/current/ship-noise-vowel-audit.md) documents a depth transition of a/i vowels strictly within 1+1+3 across both development dates (169/446 shallow to 164/171 deep, p = 5.52e-45), already-scored later dates (0/30 to 24/26, p = 7.46e-14), and excluding sw061b (166/352 to 65/71, p = 3.70e-13; 78.4% pooled / 83.4% equal-date 12-date LODO CV accuracy), severe depth/speed confounding of S82R URN labels (82.7 vs 15.9 m; 1.077 vs 0.253 m/s), 51 BOTH_1 vs 50 distinct cross-tag URN splits, and 1-hour TagOnTime offsets on sw078a/c and sw090a/b.*
