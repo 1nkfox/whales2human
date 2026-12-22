@@ -135,5 +135,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-314 · A partner's preceding coda sequence](sequence-heldout.md) | Adding up to nine past focal codas raised held-out next-ICI1 MAE from 0.055507 to 0.064245 s on 411 non-overlapping pairs; it won on 1/14 dates. | Test a nonlinear sequence model under the same date split and recipient-history baseline on new encounters. |
 | [T-320 · Younger whales draw closer after fast clicks](age-distance.md) | Updating the young increased relative distance error at 19 of 38 times and helped at 15. Holding distance won overall. | Exclude the caller by location and separate each whale’s movement from the newborn’s. |
 | [T-286 · A listener makes a sudden movement just after another whale's coda](sudden-move.md) | Spikes after 391 codas 0.348 vs 0.361 just before them; adding the cue lowered held-out accuracy on 3 of 4 dates. | Spikes peaked 4–6 s later, and the wearer's own codas showed a larger contrast. Both are consistent with shared activity. |
+| [T-322 Contact clock](contact-clock.md) | Only seven of 16 fast forecasts remained fast throughout ±2 s. | Synchronize video and sound independently. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

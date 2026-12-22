@@ -6630,3 +6630,26 @@ lacks a corresponding time and falls outside all scored windows.
 Age grouping, panel labels and approximate audio origins are fixed
 in the plan. No manual marking or original drone tracks needed.
 
+## T-322 Contact clock
+
+[Plan](contact-clock-plan.md) · [Results](../theories/failed/contact-clock.md)
+
+Follow [Newborn contact](#newborn-contact) above through the PDF
+download and workbook export. With the same environment, run from
+the repository root (tested on Python 3.14.7).
+
+```sh
+"$P" -m experiments.contact_clock "$D/birth-accepted.pdf" "$D/Haifa.csv" --rows
+```
+
+Expect 105 nominal forecasts, 86 stable with 10 fast at ±1 s and
+none stable at ±60 s. The real sweep gives 17,353 probes and zero
+joint passes. Continuous and integer lines give radius, always
+eligible, can flip, stable, same row, fast cases that can disappear
+or flip (two columns), stable fast and same fast row. Window lines
+give radius in half-nanoseconds, video second, file, CSV row, fast,
+can disappear, can flip and distinct valid assignments. Sweep lines
+give offset in half-nanoseconds, cases and total saving in 24ths
+of a contact. Margins and band edges use seconds. No new manual
+clock readings or image annotations.
+
