@@ -31460,3 +31460,26 @@ Tested with Python 3.13.3 on macOS. The first run takes about two minutes and ke
 
 **Expected output.** 28,790 clicks. The sync pulse in 30, 30, 30 and 29 of 30 files. Edges at 16.27 and 16.06 ms, 25.1 and 24.7 m. 61.3 ms from channel 1 to 4. Least bend 8 degrees in the first two minutes, 28 to 31 from minute 4 (90th percentile). About five sources at the same moment, at most six.
 
+
+## T-1248 Two minutes after one buzz
+
+[Plan](same-buzz-plan.md) · [result](../theories/failed/same-buzz.md)
+· [Isojunno et al. S148M](../SOURCES.md#s148m-norwegian-minute-records).
+Tested on Python 3.11.14. Both scripts check the SHA-256 before
+reading mtab. POSIX class warnings are expected for numeric times.
+No manual scoring. Keep the source and decision CSV outside the tree.
+
+```sh
+D="$(mktemp -d)"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==1.26.4 pandas==2.2.3 rdata==1.0.0 xarray==2024.11.0 scipy==1.16.2
+"$P" -I experiments/same_buzz.py "$D/Manuscript_mtab_etab.Rd" "$D/same.csv"
+"$P" -I experiments/same_buzz_check.py "$D/Manuscript_mtab_etab.Rd" "$D/same.csv"
+```
+
+Expect RETIRE, 10 first and 22 second peaks among 183 marked
+windows, losses .154427/.157596/.158231 and rotation tail .9835.
+The independent join checks 1,995 predictions and gives 10 first
+and 21 second after selecting one decision per marked A minute.
