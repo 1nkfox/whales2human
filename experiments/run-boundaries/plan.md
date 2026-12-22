@@ -1,0 +1,84 @@
+# T02 · Do runs of codas have predictive boundaries?
+
+2026-12-22 · @Nafarion with OpenAI Codex · before new scores.
+Our local pace-reset (commit 9cf7c3efc)
+follow-up to #1727 saw smaller within-coda pace changes across gaps below
+5 s than 5–15 s in 65 disjoint triples on nine dates. The unpublished
+analysis motivates a fixed working threshold only. [#689](../../theories/failed/last-voice.md)
+and [#413](../../theories/failed/return-history.md) studied overlapping
+Dominica material. Distinguish two short/long gap populations from a
+single skewed distribution, and test whether the preceding run adds
+information beyond the last coda and both roles' timing histories.
+No test of hearing, language or reaction. All data exploratory.
+
+## Common screens
+
+Reuse all S19A views on [registered days](../../tools/encounters.csv)
+dm106,114,119,061,078,085,090,091,097,100,103,115,133,134. Join S06
+context by header-inclusive row and tag as [#1572](../../theories/current/caller-depth.md).
+Restore sw061b00 by unique sw061b S01 REC characters 7–9 within .0001 s
+of TsTo as [#1727](https://github.com/DenisSergeevitch/whales2human/pull/1727).
+Order all Whale 1 marks per tag by TsTo then row. Require Focal starts
+with 1, motion ok, dual_credit 0, depth present, four-digit IDN except
+0000/9999, single alphabetic Unit, guy_coda_type present without NOISE,
+3–41 clicks, first n−1 ICI positive. Sum those gaps for duration.
+Never bridge a rejected wearer mark. Keep adjacent pairs within one
+restored REC and ID with positive end-to-onset gap. Other labels do not
+break runs. Use tag times as written. No limit on time gap. Per-day
+means then equal dates. In fits exclude test date and calendar neighbors.
+No new data, replication or inference of animal identity from role 2.
+
+## 1. Natural boundary
+
+Log seconds, Gaussian kernel density bandwidth .30 log units on grid
+exp(-4 + .01*i), i=0..1000, equal weight per day then gap. Require two
+strict local peaks, one on each side of 5 seconds, each >=20% global
+peak height. Take tallest qualifying peak each side, first tie. Require
+minimum between at most .80 of lower peak and >=10% weighted observations
+each side of that minimum. Require this pattern in >=80% of training
+folds and full data, with valley within a factor 1.5 of 5. Compare .20
+and .45 bandwidths and including different REC within same tag separately.
+A valley alone cannot establish a phrase. Use 5 s next regardless.
+
+## 2. Position
+
+Maximal chains of wearer series connected by eligible gaps <5 seconds.
+Require >=3 series and observed eligible gaps >=5 on both sides to avoid
+truncation. Compare equal-run averages of first, interior mean and final
+log mean ICI (larger is slower) and nClicks. Predict slower final vs
+interior (>=.05 log) and absolute count difference >=.5. Report first
+vs interior too, restrict to a single named type throughout, also show
+runs with censored edges allowed separately. Check working splits 3 and
+8 seconds as sensitivity only. No position from this step enters step 3.
+
+## 3. Predict another role
+
+At each eligible wearer end with at least one linked predecessor (<5 s)
+issue a forecast. Use only observed history within REC through that time.
+Require a role 2 start in preceding 15 s including now, no overlapping
+subsequent wearer start by issue, and at least one later mark (any role)
+at least 3 s after issue as an excerpt-coverage proxy. Sequences may be
+left censored. Target = a role 2 start in (0,3] s after issue strictly
+before the next wearer start. Count ties and absence as misses. Other
+labels ignored. No knowledge that a run ended. Conditioning on coverage
+is retrospective. First 12 anchors per REC, then first 40 per tag, in
+onset order. Sensitivities uncapped and using 3 and 8 s instead of 5.
+
+Predict probabilities with weighted least squares plus .5 sum of squared
+slopes, free intercept, each training date total weight one, standardized
+using training weighted population mean and SD (SD <1e-12 uses 1), clip
+to [0,1]. Brier loss. Compare training prevalence, last coda alone (log
+mean gap, click count, log duration, type indicators 1+1+3 and 5R1),
+timing baseline (last plus role 2 age since start, its square, role 2
+start count in 15 s, most recent inter-start period among those starts
+or 15 if missing, absolute period minus age distance, preceding wearer
+end-to-onset gap, wearer start count in 15 s), then add run to date
+(log length in calls, log span first onset to issue, earlier mean log
+pace and count, mean end-to-start gap, fraction of earlier series with
+same type as last). Also add run to last alone. Compare same anchors.
+Require >=5% less loss than timing and last, positive gain after deleting
+each test day and one-sided paired date sign fraction <=.025 including
+ties vs timing. Same sign test for final slowing, two-sided count.
+At least four dates for any lead, otherwise inconclusive. Reused windows
+and multiple screens limit inference. Independently rebuild counts and
+predictions. Run python3 -I run.py DIR > OUT then check.py DIR OUT.
