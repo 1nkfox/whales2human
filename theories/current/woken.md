@@ -36,10 +36,21 @@ Looked at after the score. Effort by second, against the time 60 to 20 s before 
 
 Effort climbs over the last five or six seconds before a whale's own call. If this is real, movement tells that a whale is about to speak. **There are plain reasons to doubt it.** The peak at second 0 looks like the sound of the clicks shaking the sensor, and clicks that are not in the table could shake it earlier. [T-1341](../failed/own-start.md) tried to forecast a wearer's call from its last second of movement and failed.
 
+## The lead tested with slow movement
+
+We froze [a second plan](../../experiments/before-speaking/plan.md) in [2b768f3](https://github.com/boris-timofeenko/whales2human/commit/2b768f306300dd3b8bb06a49d88cdb454c376053) before looking. Acceleration was averaged over 1 s, which damps anything as fast as clicks. The score compares 6 to 1 s before a call with 30 to 10 s before it, for 57 calls of the wearer with none of its own in the 32 s before.
+
+| Before the wearer's own call | Rank against quiet moments | Dates above zero | Second program |
+| --- | --- | ---: | --- |
+| Tilt of the body | +2.5 (−4.9 to +10.0), p = .50 | 7 of 13 | × 1.38, p = .19 |
+| Slow push | +4.9 (−2.5 to +12.4), p = .20 | 8 of 13 | × 1.86, p = .038 |
+
+**The climb is not seen in slow movement.** The limit was p < .025 and two thirds of the dates. The second program leans the same way for the slow push but misses that limit too. Before 586 calls of other whales there is nothing either (p = .49 and .23). Fast shaking by clicks or short jerks stay the simplest reading of the table above. The test finds a roll of 20 degrees before every call in 60% of tries and one of 40 degrees in all, by tilt. Slow push does not see rolls at all. So small slow movements are not excluded.
+
 ## What to test next
 
-1. Slow movement only: strokes and turns under 1 Hz, which clicks cannot shake. If the climb stays, freeze a forecast on new tags.
-2. A tag on the caller too, to see whether both start to move together.
+1. The sound of one tag in the seconds before a call, to see whether unlisted clicks fill them.
+2. A tag on the caller too, to see whether both whales start to move together.
 
 ## Limits
 
