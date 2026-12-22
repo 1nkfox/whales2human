@@ -9,8 +9,10 @@ This is the ledger for the work published here. The original researchers collect
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
 | 2026-12-22 | @boris-timofeenko · [#1605](https://github.com/DenisSergeevitch/whales2human/pull/1605) | [T-1605 Wear in common calls](theories/failed/worn-words.md) | Reuse dates, clan, unit, type and duration from Hersh et al. [S02](#s02-pacific-codas) (named clans) and `DominicaCodas.csv` of Sharma et al. [S01](#s01-dominica-dialogues) (clan EC1). No new source and no source rows published. |
+| 2026-12-22 | @boris-timofeenko · [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404) | [T-1404 Endings and events](theories/failed/ending-change.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) times, click intervals, types, local callers and `Focal` on one tag per date, without sw133b and 51 codas credited to two wearers, and [S06](#s06-depth-and-posture) depth of the same tags. All dates are spent. No new source and no source rows published. |
 | 2026-12-22 | @SeiOkami · [#1456](https://github.com/DenisSergeevitch/whales2human/pull/1456) | [T01 · Paired-descent source assignments](theories/current/paired-descent-sources.md) | Reuse the pinned Sharma et al. / Project CETI / DSWP [S01](#s01-dominica-dialogues) dialogue CSV for six published #14 pairs and Assayag, Gero, Paradise and Diamant / DSWP [S19A](#s19a-retagged-deployment) revision aab40e2 for the same recordings. Use deployment tags, starts, first four intervals, click counts, wearer flags, local roles and a within-table IDN check. Both hashes are in the [plan](experiments/paired-descent-sources-plan.md). The [post hoc archive replay](experiments/README.md#paired-descent-source-assignments) uses both full tables for the same-tag onset and prefix checks, including the five case credits already covered by [#66](https://github.com/DenisSergeevitch/whales2human/pull/66). No raw rows or movement traces redistributed. |
 | 2026-12-22 | @SeiOkami · [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458) | [T-1388 Slow endings with labelled callers](theories/current/slow-ending-caller.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), `DominicaCodas.csv` pinned by SHA-256, 2005–2012 only. Date, unit, coda type, click count, intervals and IDN screen slow endings and same-date pairs. A post hoc geometry audit omits only the IDN screen. Dates and catalogue previously used in [T-1374](theories/current/inner-clock.md), with caller and repeat-vector screening adapted from [#1275](theories/current/caller-by-type.md). No new source and no source rows published. |
+| 2026-12-22 | @aaomelchenko · [#1318](https://github.com/DenisSergeevitch/whales2human/pull/1318) | [T02 margin check](theories/current/margin-count.md) | [S01](#s01-dominica-dialogues) count and gap references, [S07](#s07-wham-clips) 20 indexed stereo clips from sw061b for paired peak counts. |
 | 2026-12-22 | @boris-timofeenko · [#1406](https://github.com/DenisSergeevitch/whales2human/pull/1406) | [T-1406 One-sided listening](theories/failed/which-ear.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) call times and `Focal` on 22 tags (sw133b left out) and [S06](#s06-depth-and-posture) pitch, roll and heading of the same tags. All dates are spent. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1421](https://github.com/DenisSergeevitch/whales2human/pull/1421) | [T-1421 Speed of calls over decades](theories/current/tempo-decades.md) | Reuse years, dates, places, clan labels, click counts and intervals from Vachon et al. [S28V](#s28v-caribbean-repertoires) sheet `FULL` with all years, Hersh et al. [S782M](#s782m-mediterranean-dialects) and Hersh et al. [S02](#s02-pacific-codas). S28V includes older Watkins recordings credited there. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1427](https://github.com/DenisSergeevitch/whales2human/pull/1427) | [T-1427 Weber's law in call timing](theories/current/weber.md) | Reuse dates, places, clan and type labels and click intervals of even calls from Hersh et al. [S02](#s02-pacific-codas) and `DominicaCodas.csv` of Sharma et al. [S01](#s01-dominica-dialogues). The marking error comes from T-1374 and rests on Assayag et al. [S19A](#s19a-retagged-deployment). No new source and no source rows published. |
@@ -399,6 +401,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @SeiOkami · [#130](https://github.com/DenisSergeevitch/whales2human/pull/130) | [T-130](theories/failed/sparring.md) | [S130](#s130-mauritius-sparring) · Digitize the two named tracks in Figures 5b and 3b, verify against Tables II and III, compare peak level changes with subsequent counts. Recheck the scene 3 boundary with the [four reviewed times](https://github.com/DenisSergeevitch/whales2human/pull/130#pullrequestreview-6431604142). Same pair as [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) and [#195](https://github.com/DenisSergeevitch/whales2human/pull/195). |
 | 2026-12-20 | @SeiOkami · [#150](https://github.com/DenisSergeevitch/whales2human/pull/150) | [T-150](theories/current/peak-position.md) | Join [S101B](#s101b-buzz-tables) half-second rates to audited buzzes, use [S101T](#s101t-paired-tag-times) for experimental windows, check [S101C](#s101c-clock-comparison) recording origins against [S148M](#s148m-norwegian-minute-records) and score peak position. Reuse the 2017 deployments from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). |
 | 2026-12-20 | @alex-karo · [#153](https://github.com/DenisSergeevitch/whales2human/pull/153) | [T-153](theories/failed/buzz-pause.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). Align seven tags, compare changes in peak click rate with recorded pauses and check timing shifts. |
+| 2026-12-21 | @abarsegov · [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) | [Shared course](discoveries/shared-course.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): click times and bearings measured from the audio of ten deployments, three of them not usable. [SMONACO](#smonaco-bahamas-workshop-recordings): 24 audio files of data set 1 and the hydrophone positions. [SAUTEC](#sautec-tongue-of-the-ocean-currents): one current speed. No audio included, only derived tables. |
 | 2026-12-21 | @alex-karo · [#153](https://github.com/DenisSergeevitch/whales2human/pull/153) | [T-153 correction](theories/failed/buzz-pause.md#why-the-verdict-changed) | Follow @Waland2 in [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). Use [S148M](#s148m-norwegian-minute-records) Tag_ID, Start_UTC, sfromtot and nBUZZ to check all seven origins against [S101B](#s101b-buzz-tables) with the [T-119 audit](experiments/buzz_clock_check.py). Replace [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) attachment labels for timing. Retain the 2017 intervals from [#127](https://github.com/DenisSergeevitch/whales2human/pull/127). Repeat selection and all comparisons. |
 | 2026-12-20 | @ildarshidullin-png · [#182](https://github.com/DenisSergeevitch/whales2human/pull/182) | [T-182](theories/failed/acoustic-id.md) | Reuse [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) across all tags for focal credits, duplicate screening, gaps and IPI1–3. Reuse [S58B](#s58b-spectral-labels) from [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) for name and duration. Add [S182C](#s182c-click-spectra) for spectral shape and count checks. Fit by date and test caller rejection, following [#166](https://github.com/DenisSergeevitch/whales2human/pull/166). |
 | 2026-12-20 | @TeaOwl [#190](https://github.com/DenisSergeevitch/whales2human/pull/190) | [T-190 early renewal](theories/current/renew.md) | Reuse [S101B](#s101b-buzz-tables) and [S101T](#s101t-paired-tag-times) from [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) with [S148M](#s148m-norwegian-minute-records) offsets from #148. Screen first ten seconds, align marks, forecast across dates. |
@@ -1297,9 +1300,11 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @dshvedov · [#1312](https://github.com/DenisSergeevitch/whales2human/pull/1312) | [T02 · Near-minimal a/i pairs](theories/current/minimal-vowels.md) | Reuse [#58](theories/current/spectral-entry.md) and [#215](theories/failed/spectral-change.md). Dominica Sperm Whale Project. Join Assayag et al. [S19A](#s19a-retagged-deployment) wearer, REC, time and gaps with Beguš et al. [S58B](#s58b-spectral-labels) name, type, duration and both labels, [S182C](#s182c-click-spectra) click log spectra, and Jacobs et al. [S06](#s06-depth-and-posture) v2 onset depth and pitch. Seven [pinned views](experiments/minimal-vowel-replay.md) and same-day credit checks. Count disjoint contrasts and inspect overlap. [Follow-ups](experiments/vowel-pairs/README.md) reuse these inputs for pre-overlap distances, reference spectra across dates and tolerance sensitivity. No source tables redistributed. |
 | 2026-12-20 | @vezmenov · [PR #321](https://github.com/DenisSergeevitch/whales2human/pull/321) | [T02](theories/current/glider.md) | [S321G](#s321g-glider-field-example) · Measure timing and group uncertainty in Figure 11 and test a missing-return warning. |
 | 2026-12-21 | @lazarevtill · [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) | [T-429](theories/current/heard-call.md) | Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) on 22 tags for coda starts, gaps, counts and wearer credits (`Tag`, `TsTo`, `nClicks`, `ICI*`, `Focal`). The [stillness test](theories/current/stillness.md) also reads the pulse intervals (`IPI*`) to tell voices apart and `Name` to group dates that share a whale. Reuse [S06](#s06-depth-and-posture) v2 from [W02](discoveries/dive.md) with the [22 matching files](experiments/heard-call.sha256) for pressure, posture and acceleration, plus the W02 release times. New [S429C](#s429c-click-times-of-tagged-sperm-whales) click times on 18 tags for the [next-click test](theories/failed/next-click.md), read for private analysis, no license stated. The S19A codas gave its first clocks. [S12](#s12-autoresearch) workflow. No new recordings. No source files included. The page shows five calls as examples, with S19A row numbers and S06 depths. |
+| 2026-12-22 | @tutaf · [#1384](https://github.com/DenisSergeevitch/whales2human/pull/1384) | [T-1384 Left before the click](theories/current/left-before-click.md) | Reuse [S06](#s06-depth-and-posture) v2 pressure `p` and `fs` for 119a/b, 061b/c, 078a/b/c, 090a/b and 091a/b, and [S429C](#s429c-click-times-of-tagged-sperm-whales) click times and depths of the same tags and 078d. [S19A](#s19a-retagged-deployment) `Tag` and `TsTo` for codas before departures and for what a tag lists at the surface. Hashes in [inputs.sha256](experiments/left-before-click/inputs.sha256). Clocks as in [#1229](https://github.com/DenisSergeevitch/whales2human/pull/1229). No sensor traces, click times or coda times redistributed. |
 | 2026-12-22 | @lazarevtill · [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) | [T-429 Thirty checks](theories/failed/thirty-checks.md) | Reuse, no new data. [S429C](#s429c-click-times-of-tagged-sperm-whales) `sss`, `tag` and `z` for the paired tags of [Next click](theories/failed/next-click.md), all 27 other pairs of tags on one date (E2), sw05_199a/b/c and sw17_182a/b, 186a/b (E4) and sw19_248a/b (E5). Published from it: scores, counts, shares and clock offsets. Every value that locates its clicks is withheld from the score outputs: shared-stretch positions, buzz onsets, click gaps, delays after a listed coda, and partner onsets and bout ends ([review](https://github.com/DenisSergeevitch/whales2human/pull/429#pullrequestreview-6453440371)). [S19A](#s19a-retagged-deployment) coda starts, gaps, counts and wearer credits as in [Heard call](theories/current/heard-call.md). [S06](#s06-depth-and-posture) v2 `p`, `pitch`, `roll`, `head` and `A` for the same 22 tags ([names and SHA-256](experiments/heard-call.sha256)). Event times and depths in the score outputs come from S06 and S19A only |
 | 2026-12-22 | @tutaf · [#1284](https://github.com/DenisSergeevitch/whales2human/pull/1284) | [T-1284 Sonar onset](theories/failed/sonar-on.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) at the pinned checksum: sss, tag and z on sw02_254a/b/c, sw03_253a/b/c, sw14_119a/b, sw15_061b/c, sw15_078a/b/c/d, sw15_090a/b, sw15_091a/b, sw18_140a/b, sw21_215a/b, sw03_165a/b, pm10_222a/b and pm10_228a/b. Clock offsets agree with [#1229](https://github.com/DenisSergeevitch/whales2human/pull/1229), which also supplied those for sw02_254 and the pm10 pairs. The sw03_253 offsets (Mediterranean, 10 September 2003) are new, each from one short stretch of clicks (3, 4 and 5 overlapping patterns), and close to 0.38 s ([search and decoys](experiments/sonar-on/clock.txt)). [S06](#s06-depth-and-posture) pressure on 11 of these tags for the 50 m crossing. [S19A](#s19a-retagged-deployment) focal coda times to check that codas are absent from the click list. No click times or depths redistributed: shared onsets appear only as counts, shares and time differences. |
 | 2026-12-22 | @tutaf · [#1345](https://github.com/DenisSergeevitch/whales2human/pull/1345) | [T-1284 Sonar onset](theories/failed/sonar-on.md#the-question) | Wording follow-up to [#1284](https://github.com/DenisSergeevitch/whales2human/pull/1284). Reads the committed plan, code and score of test A5 by @lazarevtill in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429). Nothing was rerun. No new data or external material. |
+| 2026-12-22 | @tutaf · [#1363](https://github.com/DenisSergeevitch/whales2human/pull/1363) | [T-1363 Dive in step](theories/current/dive-in-step.md) | Reuse [S06](#s06-depth-and-posture) v2 pressure `p` and `fs` for 106a/b, 114a/b, 119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b and 100a/b. [S19A](#s19a-retagged-deployment) `TagOnTime` for the clocks of 106a/b, 114a/b and 100a/b, and `Tag`, `TsTo`, `nClicks` and the click intervals for codas on both tags. [S429C](#s429c-click-times-of-tagged-sperm-whales) click times of the same tags for clicks on both tags. Hashes in [inputs.sha256](experiments/dive-in-step/inputs.sha256). Known clocks as in [#1229](https://github.com/DenisSergeevitch/whales2human/pull/1229). No sensor traces, click times or call times redistributed. |
 | 2026-12-21 | @ashtukaturov · [#643](https://github.com/DenisSergeevitch/whales2human/pull/643) | [T-643](theories/failed/overlap-phase-reset.md) | Reuse [S01](#s01-dominica-dialogues) (`REC`, `nClicks`, `ICI1`–`ICI28`, `Whale`, `TsTo`) on the seven launch development dates (all 13 development tags for cross-tag disputed role-1 screening; one primary or alternate tag per date for LODO forecasting and permutation controls) and [S19A](#s19a-retagged-deployment) (`Tag`, `REC`, `Focal`, `Whale`, `nClicks`, `ICI1`–`ICI40`, `TsTo`) on `sw103a` (2016-04-12) for a single-encounter transfer check. Pinned SHA-256 verified before reading; W02 release guards reused from `experiments/dive.py`. No new data or redistributed source rows. |
 | 2026-12-22 | @makifag · [#1289](https://github.com/DenisSergeevitch/whales2human/pull/1289) | [W04 repeated tails](discoveries/fourth-click-tails.md) | Reused the pinned Sharma et al. [S01](#s01-dominica-dialogues) dialogue CSV on the seven development dates: gaps, starts and local roles, with merged references built from neighboring rows. Hash checked. The six later dates were not scored. No audio, new source or source file added. |
 | 2026-12-22 | @yesetsissenov · [PR #240](https://github.com/DenisSergeevitch/whales2human/pull/240) | [T-240 correction](theories/failed/final-slowdown.md#corrected-after-review) | Rescore the same inputs as the T-240 row above after review. No new data or external material. |
@@ -1395,6 +1400,12 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @ZabelinK · [#1403](https://github.com/DenisSergeevitch/whales2human/pull/1403) | [T02 · Click positions across receivers](theories/failed/cross-phase.md) | Reused Gubnitsky, Mevorach, Gero, Gruber and Diamant, Project CETI and DSWP [S04](#s04-may-recordings). Seven worksheets and four recordings from the same two tags on 20 May 2018. No audio or worksheets bundled. |
 | 2026-12-22 | @Danikanik · [#1434](https://github.com/DenisSergeevitch/whales2human/pull/1434) | [Ending together](theories/failed/end-together.md) | Reuse [S06](#s06-depth-and-posture) p and fs of 11 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b), hashes in [inputs.sha256](experiments/end-together/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). [dives-061.csv](experiments/end-together/dives-061.csv) includes start, turn and end of 13 dives of 061b and 061c (Jacobs et al., CC BY 4.0). No traces included. |
 | 2026-12-22 | @Danikanik · [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442) | [Hush, then call](theories/current/hush-then-call.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) sss, tag and z and [S19A](#s19a-retagged-deployment) Tag, TsTo and Focal for 106a, 106b, 114b, 085a, 097a, 100a, 100b, 103a and 115b, both at pinned checksums. The same for nine tags of five earlier dates, with [S06](#s06-depth-and-posture) p and fs, to set and check the estimate of the departure. Counts only, no times included. |
+| 2026-12-21 | @TeaOwl · [#735](https://github.com/DenisSergeevitch/whales2human/pull/735) | [T-735 Restart wait](theories/current/restart-wait.md) | Reuse [S01](#s01-dominica-dialogues) via [#297](https://github.com/DenisSergeevitch/whales2human/pull/297). Use dialogue marks and wearer labels for cross-tag links, prior wearer gaps and return times on the opposite recorder. |
+| 2026-12-21 | @TeaOwl · [#746](https://github.com/DenisSergeevitch/whales2human/pull/746) | [T-746 Buzz recency](theories/failed/buzz-recency-746.md) | Reuse [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments) via [#368](https://github.com/DenisSergeevitch/whales2human/pull/368). Exclude double deployments. Compare four-minute occupied-bin patterns with recipient depth changes using mtab row names, ind, datetime, depth_first, BUZZ_pres and baseline mask on four distinct-wearer pairs. |
+| 2026-12-21 | @TeaOwl · [#784](https://github.com/DenisSergeevitch/whales2human/pull/784) | [T-784 Depth surprise](theories/failed/depth-surprise.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales), [S06](#s06-depth-and-posture) via [#775](https://github.com/DenisSergeevitch/whales2human/pull/775) and [#297](https://github.com/DenisSergeevitch/whales2human/pull/297). Match click-time depth to pressure, measure history and ten-second projection misses on 119a/b, 078a/c, 090a/b and 091a/b. |
+| 2026-12-21 | @TeaOwl · [#792](https://github.com/DenisSergeevitch/whales2human/pull/792) | [T-792 Depth peer](theories/failed/depth-peer.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) via [#775](https://github.com/DenisSergeevitch/whales2human/pull/775). Credit @lazarevtill for the [#429 clock correction](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7924180692). Use 078a/b/c before the break for depth ranks and regular pace. Preserve the unsupported four-tag alignment and permutations only for audit. |
+| 2026-12-21 | @TeaOwl · [#799](https://github.com/DenisSergeevitch/whales2human/pull/799) | [T-799 Marked gaps](theories/failed/marked-break.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales), [S160W](#s160w-norway-2019-paired-tags) following [#775](https://github.com/DenisSergeevitch/whales2human/pull/775). Group clall.txt row IDs, tag, sss and z in ten-second bins. Screen timing collisions, forecast marked long gaps with [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) offsets. S160W for 241 context only. |
+| 2026-12-21 | @TeaOwl · [#825](https://github.com/DenisSergeevitch/whales2human/pull/825) | [T-825 Hidden returns](theories/failed/hidden-return.md) | Reuse [S08](#s08-hawaiian-array) and [Hawaii pace](theories/current/hawaii-pace.md), same six FLAC hashes. Locate hidden pulses and known returns using raw six-channel differences and waveform lags. No audio shared. |
 | 2026-12-22 | @Sindoatan · [#1445](https://github.com/DenisSergeevitch/whales2human/pull/1445) | [T-1445 Longer stay when the companion feeds](theories/failed/stay-for-food.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) sss, tag and z at the pinned checksum: sw03_253a/b/c, sw18_140a/b, sw19_241a/b and sw21_215a/b for the score, sw17_186a/b as far pair, the other near dates of [T-1229](theories/current/companion-stop.md) by pauses, and whales tagged alone to compare pauses with buzzes. Baseline minutes from [S160W](#s160w-norway-2019-paired-tags) and [S148M](#s148m-norwegian-minute-records). Hunts and clocks from @gulldan (#1229), @tutaf (#1284) and @Danikanik (#1328), buzz rule from @Danikanik (#1387). S429C states no licence. No click times or single hunts printed or included. |
 | 2026-12-20 | @vezmenov · [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241) | [T02](theories/failed/pulse-risk.md) | Reuse [S08](#s08-hawaiian-array) and [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) delay detector. Check 36 minutes, forecast empty windows on separate bearings and compare rotations. After review separate August 19 (168 and 169) as date reuse from #55. |
 | 2026-12-22 | @ZabelinK · [#1497](https://github.com/DenisSergeevitch/whales2human/pull/1497) | [T02 · Opening order and generic responses](theories/current/answer-order.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) for times, roles and order and Sharma et al. [S01](#s01-dominica-dialogues) for excerpt restoration on 061b. Same DSWP deployments, Project CETI curation. Seven earlier and seven later dates with separate alternate views. Count feasible paths and cue directions without testing recorded agreement. |
@@ -1403,6 +1414,26 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Danikanik · [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526) | [Who waits?](theories/failed/who-waits.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 13 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b, 133a/b), hashes in [inputs.sha256](experiments/who-waits/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), 133b from shared codas of [S19A](#s19a-retagged-deployment) (#1452), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). `output.txt` lists single gaps and rests, credit to Jacobs et al., CC BY 4.0. No traces included. |
 | 2026-12-22 | @loglapa · [#1542](https://github.com/DenisSergeevitch/whales2human/pull/1542) | [T-1542](theories/failed/pace-bracket.md) | Reuse [S19A](#s19a-retagged-deployment) as in [#1443](theories/failed/wearer-heard-type.md). Select one tag per date and reconstruct first gaps by REC and Focal from TsTo and ICI1. Link only. |
 | 2026-12-22 | @Danikanik · [#1546](https://github.com/DenisSergeevitch/whales2human/pull/1546) | [Joint departures after tagging](theories/current/after-tagging.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 13 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b, 133a/b), hashes in [inputs.sha256](experiments/after-tagging/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md) and #1452. `output.txt` lists the hours of joint departures, credit to Jacobs et al., CC BY 4.0. No traces included. |
+| 2026-12-20 | @TeaOwl [#170](https://github.com/DenisSergeevitch/whales2human/pull/170) | [T-170](theories/current/stroke-restart.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160). Match baseline minutes in experiments 1, 3, 8 and 9, forecast stroke detection following zero strokes and rotate donor buzz flags. |
+| 2026-12-20 | @TeaOwl [#175](https://github.com/DenisSergeevitch/whales2human/pull/175) | [T-175](theories/current/paired-lull.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160) and [#170](https://github.com/DenisSergeevitch/whales2human/pull/170). Predict two-minute gaps after marked starts. Rotate flags and refit after deleting time blocks. |
+| 2026-12-20 | @TeaOwl [#181](https://github.com/DenisSergeevitch/whales2human/pull/181) | [T-181](theories/current/buzz-bin.md) | Reuse [S23](#s23-norway-sonar-states) flags and depths and [S95T](#s95t-norway-deployment-clocks) relative offsets from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95). Compare [S101B](#s101b-buzz-tables) starts and durations from [#123](https://github.com/DenisSergeevitch/whales2human/pull/123). Transfer from [S160W](#s160w-norway-2019-paired-tags) histories in [#175](https://github.com/DenisSergeevitch/whales2human/pull/175). |
+| 2026-12-20 | @TeaOwl [#181](https://github.com/DenisSergeevitch/whales2human/pull/181) | [T-181 correction](theories/current/buzz-bin.md#why-can-start-records-disagree) | Reuse [S23](#s23-norway-sonar-states) minute flags and [S101B](#s101b-buzz-tables) starts, durations and rate bins across all 12 shared tags. Check internal fast runs in carry-only minutes. |
+| 2026-12-20 | @Waland2 · [#289](https://github.com/DenisSergeevitch/whales2human/pull/289) | [T-289](theories/current/calf-ascent.md) | Extend [S-T18](#s-t18-tag-wearers) from [#162](https://github.com/DenisSergeevitch/whales2human/pull/162) to pulse spacing, arrival angles, levels and calf dive plots. Reuse [S06](#s06-depth-and-posture) v2 for tag identification, pressure and pitch, and [S289C](#s289c-jonah-clock) for J's clock. |
+| 2026-12-20 | @TeaOwl [#312](https://github.com/DenisSergeevitch/whales2human/pull/312) | [T-312 Zero pauses](theories/failed/zero-pause.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison), [S299R](#s299r-regular-search-trains). Reuse btab and Table 2, paired windows and reported origins. Match buzz ends to regular marks on 15 tags and score rate changes on two July pairs. |
+| 2026-12-20 | @Anarh2404 · [#348](https://github.com/DenisSergeevitch/whales2human/pull/348) | [T03 / #348](theories/current/closing-voice.md) | Reuse [S19A](#s19a-retagged-deployment) at `aab40e2`, all 23 tag streams: the W01 opening and trigger on the retagged rows, the per-click `IPI1…IPIn` columns as the voice cue, `Focal`, `Whale`, `Name` and `codaNUM2018`. Reuse the [S01](#s01-dominica-dialogues) dialogue CSV at `7228c8e` only to recover the S01 recording labels: 3,747 retagged rows are matched by exact start time so that voices are grouped per S01 recording, because the retagged REC `sw061b00` pools three of them. Seven development dates carry the verdict; six spent dates and `sw103a` are sensitivity. Also fetched all 1,501 [S07](#s07-wham-clips) clips at `a2e5d6d` (digest verified) and failed to locate the events' audio by click pattern; the [S07 join](theories/current/caller-audio.md#which-public-audio-can-be-joined-to-labels) of #748 shows that clips 1204–1422 hold 13 focal events and line 52, which were not measured. No audio, source rows or measurements redistributed. |
+| 2026-12-21 | @TeaOwl [#360](https://github.com/DenisSergeevitch/whales2human/pull/360) | [T-360 Joint search](theories/failed/joint-search.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison). Reuse [#299](https://github.com/DenisSergeevitch/whales2human/pull/299) paired intervals and clocks to compare switches with ongoing regular trains. |
+| 2026-12-21 | @TeaOwl [#367](https://github.com/DenisSergeevitch/whales2human/pull/367) | [T-367 Stroke halving](theories/current/halving.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments). Reuse [#164](https://github.com/DenisSergeevitch/whales2human/pull/164) device assignments and minutes for paired stroke forecasts and a separate instrument agreement check. |
+| 2026-12-21 | @Waland2 · [#472](https://github.com/DenisSergeevitch/whales2human/pull/472) | [T-472](theories/failed/search-braking.md) | Reuse [S429C from #429](https://github.com/DenisSergeevitch/whales2human/pull/429) with [S472P pair clocks](#s472p-paired-search-records) to compare recent gaps, screen shared clicks and locate depth on seven pairs. Use [S06 v2](#s06-depth-and-posture) pressure on five for alignment, history and 20 s movement. No original data included. |
+| 2026-12-21 | @Waland2 · [#496](https://github.com/DenisSergeevitch/whales2human/pull/496) | [T-496](theories/failed/search-return.md) | [S496R](#s496r-search-returns) for return flags and clocks, [S06](#s06-depth-and-posture) for prior movement and 10 s turns. Reuse [S19A](#s19a-retagged-deployment) and [S196T](#s196t-tag-inventory) to separate repeat wearers. |
+| 2026-12-21 | @Waland2 · [#509](https://github.com/DenisSergeevitch/whales2human/pull/509) | [T-509](theories/current/shallow-search.md) | [S509C](#s509c-search-pace-and-surface-time) reuses S429C click times and depths on five Dominica pairs. [S06](#s06-depth-and-posture) for movement, departures and possible release. [S196T](#s196t-tag-inventory) for duration and repeat wearers. |
+| 2026-12-21 | @Oyshoboy [#527](https://github.com/DenisSergeevitch/whales2human/pull/527) | T-527 | [S101B](#s101b-buzz-tables) headers for feasibility. [S527C](#s527c-search-clicks-and-alignment) gap changes and offsets with [S06](#s06-depth-and-posture) heading, pitch and depth on ten tags for [Search reversal](theories/failed/search-reversal.md). |
+| 2026-12-21 | @Oyshoboy · [#566](https://github.com/DenisSergeevitch/whales2human/pull/566) | [T-566](theories/failed/gap-sweep.md) | Compare gaps in [S566C](#s566c-regular-clicks) to later two-way heading steps in [S06](#s06-depth-and-posture) on four dates. |
+| 2026-12-21 | @Oyshoboy · [#568](https://github.com/DenisSergeevitch/whales2human/pull/568) | [T-568](theories/failed/search-jitter.md) | [S568C](#s568c-search-trains) for click gaps, tag clocks and duplicate screening, [S06](#s06-depth-and-posture) v2 for past depth, pitch and coverage on ten tags. |
+| 2026-12-21 | @Waland2 · [#610](https://github.com/DenisSergeevitch/whales2human/pull/610) | [T-610](theories/current/shared-search.md) | [S610C](#s610c-matched-search-clicks) reuses [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) for paired click times, depth checks and clock offsets. Reuse [S06](#s06-depth-and-posture) for both wearers' pressure and orientation, [S196T](#s196t-tag-inventory) for the sound-path scenario. Compute five-second errors and bounds over caller assignments. |
+| 2026-12-21 | @ormeilu · [#687](https://github.com/DenisSergeevitch/whales2human/pull/687) | [T-687](theories/failed/search-effort.md) | Reuse [S687C](#s687c-search-clicks) marks and clocks from [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) and [S06](#s06-depth-and-posture) v2 sensor data as in [#496](https://github.com/DenisSergeevitch/whales2human/pull/496). Compare changes in regular click intervals with later acceleration variability using [T-18](theories/failed/acceleration.md) and [S18](#s18-tag-fields). Check repeated wearers via the [T-210 key](experiments/recipient-sex-plan.md#before-scoring) derived from [S196T](#s196t-tag-inventory) and [S19A](#s19a-retagged-deployment). [S687F](#s687f-search-behaviour) for context only. Updated 2026-12-22 with [S06 summaries](experiments/search-effort/README.md#what-the-summary-contains), [S429C](#s429c-click-times-of-tagged-sperm-whales) alias and the clock corrections from #429 and [#531](experiments/ascent-steps.md). |
+| 2026-12-22 | @SergeyRolich · [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163) | [T-1163](theories/failed/calf-bank.md) | Reuse [#300](#s300r-receiver-search) [S-T18](#s-t18-tag-wearers) Figs 1c and 3 and [S06](#s06-depth-and-posture) v2 sw16_115aprh10.mat for blue buzz marks, depth alignment, pitch and roll excursions. [S300N](#s300n-azores-buzz-labels) via existing availability audit only. No raw data redistributed. |
+| 2026-12-22 | @aaomelchenko, [#1270](https://github.com/DenisSergeevitch/whales2human/pull/1270) | [T02 gap magnitude](theories/failed/gap-size.md) | [S01](#s01-dominica-dialogues) pinned CSV, seven development dates, REC, Whale, TsTo and ICI1 for conditional gap forecasts. |
+| 2026-12-22 | @aaomelchenko, [#1270](https://github.com/DenisSergeevitch/whales2human/pull/1270) | [T02 checks](theories/failed/gap-size-checks.md) | [S01](#s01-dominica-dialogues) same views with singleton boundaries. [S19A](#s19a-retagged-deployment) sw103a only, 12 April 2016. Used Tag, Date, Focal, REC, Whale, TsTo and ICI1. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1420,6 +1451,8 @@ Use the [version checks](experiments/README.md#check-input-versions) to identify
 | [S19A](#s19a-retagged-deployment) wearers | 1 CSV | Some whales wore tags on several dates. By the `Focal` = 1 `IDN`: FORK (5151) on sw078a, sw085a and sw090b; TBB (5759) on sw091a, sw097a and sw119b; SOPH (5979) on sw100b and sw114a; LAIUS (5981) on sw100a and sw134a; JOCASTA (5987) on sw114b and sw133a. A date split does not separate these individuals; group by wearer when a claim generalizes across animals. sw103a is `UNID`. See [W02 by whale](discoveries/dive.md) and the [T-865 audit](theories/current/lead-placebo.md#audit-with-the-repositorys-data-and-acoustic-checklists-post-hoc-2026-12-22). |
 | [S05](#s05-birth-encounter) | 1 CSV | All 17 segments on 8 July 2023 represent one encounter. [Newborn contact](experiments/README.md#newborn-contact) pairs the same annotations with [S237M](#s237m-newborn-contacts). The manuscript is outside the launch set. |
 | [S07](#s07-wham-clips) | No audio | [W04](discoveries/fourth-click.md#how-the-conclusion-could-change) used clip `1301.wav` to reconstruct S01 dialogue row 110. Keep both versions of this call in the same split. |
+| [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) | No audio | One lander and date is one group of whales. All 2018-2020 dates of BLE, SAV, WIL, CHB, VAC, HAT and JAX have been read. The 33 deep-station files of [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) lie inside that set. So do the 2018-2020 clips of [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152), listed as [SAON](#saon-adeon-onsets). Old and new landers recorded side by side for days in autumn 2019. |
+| [SMONACO](#smonaco-bahamas-workshop-recordings) and [S185B](#s185b-bahamas-tracks) | No audio | One encounter on 25 March 2002. The Toulon tracks and demonstration sound come from the same recording. |
 | [S08](#s08-hawaiian-array) and [S09](#s09-whalesonic) | No audio | Group S08 channels and minutes by field encounter. Multiple S09 buoys received the same event in the [Norway example](theories/failed/rapid-invitation.md#norway). |
 
 [S10](#s10-crow-study), [S11](#s11-cover) and [S12](#s12-autoresearch) credit the inspiration, illustration and workflow. They supply no whale observations.
@@ -1603,6 +1636,14 @@ The [T-208 run](theories/current/own-tag-reply.md) checks the SHA-256 of 17 file
 
 [T-58](theories/current/spectral-entry.md) uses pressure and pitch at 10 Hz for seven W02 development tags and `sw16_103aprh10.mat` from the same v2 archive, SHA-256 `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`. We computed levels and two-second changes, aligned by file time.
 
+[T-289](theories/current/calf-ascent.md) uses the same v2 release.
+Read pressure at 10 Hz on 115a and 115b to identify the April 2016
+calf profile and check time origins. Use 115a pressure and pitch around
+the four warnings and 12.5 Hz pressure on 133b for the May calf.
+[Original names, hashes and ZIP ranges](experiments/calf_inputs.py).
+These are the same deployments as the [S-T18](#s-t18-tag-wearers)
+profiles. Only code and derived results are included.
+
 [T-291](theories/failed/calf-sonar.md) reuses the same v2 archive.
 Check `p` and `fs` for the two presumed calf profiles on 24 April and
 12 May 2016. [File names and SHA-256](experiments/calf_check.py).
@@ -1691,6 +1732,8 @@ identified neither. The clips may overlap, as discussed in
 [#83](https://github.com/DenisSergeevitch/whales2human/pull/83).
 
 [T-133](theories/failed/window-timing.md) uses [all 1,501 numbered WAVs](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be) from the public release, including 219 stereo 120 kHz files for the format-specific check. SHA-256 of the concatenated binary SHA-256 digests in numeric file order 1–1501 is `69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea`. The [dataset card](https://huggingface.co/datasets/orrp/DSWP/blob/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be/README.md) describes mixed recording systems and missing per-file metadata. Candidate links to the seven S01 development dates are our calculations, not supplied labels.
+
+The [closing-gap voice check](theories/current/closing-voice.md) fetched the same release on 20 December 2026 and verified the concatenated digest. A band-passed envelope detector with a gap-pattern search did not locate any of its 88 closing-gap events, but it also failed on the 2 March 2015 example that [#162](https://github.com/DenisSergeevitch/whales2human/pull/162) documents, so the search has no power and said nothing about clip coverage. The join of clips 1204–1422 to S19A lines 2–219, ordered by recording in order of first appearance, then `Whale`, then line, is documented in [caller-audio.md](theories/current/caller-audio.md#which-public-audio-can-be-joined-to-labels) (#748); under that order the check counted all 218 lengths equal to `Duration` plus one second within one sample. No level or angle measurement entered the result.
 
 [T03 · audio after the ending](theories/current/post-ending-audio.md) in [PR #619](https://github.com/DenisSergeevitch/whales2human/pull/619) uses all 1,501 WAVs at the same revision and digest. It looks for same-call clicks in the half second after each annotated coda end. No audio is redistributed.
 
@@ -2006,6 +2049,7 @@ For [T01 pitch cycles](theories/failed/pitch-cycles.md) we selected sw106a, sw11
 
 [T-1315](theories/current/hidden-beat.md) compares these codas with the wearer's own beat. Only 5 of 207 that match its pulse interval sit on it, so few of them can be the wearer's by a scattered mistake.
 
+The [closing-gap voice check](theories/current/closing-voice.md) uses the same table at `aab40e2` for all 23 tag streams, adding the per-click inter-pulse interval columns `IPI1…IPI40` as a voice cue, with `Focal`, `Whale`, `Name` and `codaNUM2018`. It reports counts and per-event interval differences only. Pulse spacing came from the original DSWP annotations; how the annotators estimated it per click is not documented in the repository, which the result page lists as a limit. No source rows redistributed.
 ## S24M Heard-coda manifest
 
 @kotlyarovsa, [heard-coda-targets.csv](https://github.com/kotlyarovsa/whales2human/blob/b61832e1b5b0da9e547346d9092e0ecf5594b400/experiments/heard-coda-targets.csv) (2026), [PR #12](https://github.com/DenisSergeevitch/whales2human/pull/12) revision `b61832e1b5b0da9e547346d9092e0ecf5594b400`, SHA-256 `a8530ba2e9dec518dc885556b5898b986fa20472a5801e9f3c8f50d3e526c580`. Use that revision for [#24](experiments/partner-gap-results.md), before #12 revised its sample.
@@ -2436,6 +2480,16 @@ align these starts with [S148M](#s148m-norwegian-minute-records).
 The two archives share observations. The check compares counts at
 one-minute resolution.
 
+T-181 reads sw05_199a/b/c, elapsed starts and durations in
+IsojunnoMiller_2018_btab.csv for transfer. The follow-up reads both
+that CSV and IsojunnoMiller_2018_ltab.csv on the 12 tags shared with
+S23. Credit the 2018 team for rate detection and time binning. Only
+the CSVs enter the analysis. Archive inventory also checked table
+names and dimensions in the bundled Rd using a passive data reader.
+Used binned-rate and timing definitions. The S23
+[methods on p. 79](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1890/15-0040#page=4)
+specify scoring by start time.
+
 ## S243C Individual buzz clicks
 
 **Saana Isojunno and Patrick J. O. Miller**,
@@ -2658,6 +2712,15 @@ Original terms above apply. No figure, annotations or sensor samples
 included. Credit @antonakulov for the 133a warning and 133b rate check
 in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295).
 
+[T-289](theories/current/calf-ascent.md) uses the same [author-hosted article](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf),
+SHA-256 `01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Credit the field team and Dominica Sperm Whale Project for the tags and
+life stages, Tønnesen and colleagues for detection, review and source
+assessment. Read Table 1, methods and results, digitize the depth traces
+and acoustic overlays in Fig. 1a–c and measure pulse intervals, angles,
+levels and depths in Fig. 3. Calves R, A and J on 22 March 2015,
+24 April 2016 and 12 May 2016. No article, figures or series redistributed.
+
 ## S-Schulz-2008
 
 Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell.
@@ -2680,6 +2743,14 @@ sensor for the [clock audit](experiments/young_clock.py) is also in
 [#79](https://github.com/DenisSergeevitch/whales2human/pull/79).
 [Download pins](experiments/young_inputs.py). No figures, curves or
 source tables redistributed.
+
+## S289C Jonah clock
+
+@Waland2 with OpenAI Codex, [T-238, young recipients](https://github.com/Waland2/whales2human/blob/ffa44e9386b1e2fa47da3e263b9d9baeb25caec7/theories/failed/young-depth.md)
+(2026), [#238](https://github.com/DenisSergeevitch/whales2human/pull/238).
+Reuse the reported 2342.5 s origin on sw16_133b for the Fig. 1a check
+only. Original project work under MIT. External data retain their own
+terms. No PR code or coda marks used.
 
 ## S-B25 Dialogue locators
 
@@ -2965,6 +3036,29 @@ proposed splitting the saving and checking the full minute.
 independently recounted both panels and suggested simpler comparisons.
 We recomputed those checks from S160W and S148M. The [forecasts, time shifts and bound](experiments/buzz-layer/README.md)
 are our reanalysis. No input rows, locations or third-party code included.
+
+For [#170](https://github.com/DenisSergeevitch/whales2human/pull/170), credit the original team for stroke detection and baseline selection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
+  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Also checked the GMT setting in Supplementary_code.R.
+
+Credit the separate [verification by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/170#issuecomment-7891018648) for the S160W replay at 9e7f254.
+
+For [#175](https://github.com/DenisSergeevitch/whales2human/pull/175), credit the original team for stroke detection and baseline selection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
+  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Also checked the GMT setting in Supplementary_code.R.
+
+For [#181](https://github.com/DenisSergeevitch/whales2human/pull/181), credit the original team for stroke detection and baseline selection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
+  fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Also checked the GMT setting in Supplementary_code.R.
+
+For [#367](https://github.com/DenisSergeevitch/whales2human/pull/367) credit the original study team for stroke detection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres, fluken and
+  fitBool_baseline on 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Check depth and stroke counts on 248a/b and 250a/b in all phases
+  using the assignments in [S164F](#s164f-double-deployments).
 
 ## S368P Buzz direction comparison
 
@@ -4044,6 +4138,10 @@ elapsed train starts, GMT, label, estimated position and initial depth
 to check direct travel under explicit error allowances, following
 [@9yocat-rgb's #385](https://github.com/9yocat-rgb/whales2human/blob/865dd196a9e7988838f724badaa30f42023c1da3/theories/failed/buzz-arrival.md)
 and #953. The three tables describe the same deployments.
+
+[T-312](theories/failed/zero-pause.md) checks elapsed starts, durations, labels and detection counts across all 15 tags.
+
+[T-360](theories/failed/joint-search.md) uses elapsed starts, durations, labels, initial depths and detection counts on sw17_182a/b and sw17_186a/b.
 
 ## S441A ADRIFT encounters
 
@@ -6313,6 +6411,7 @@ redistributed.
 
 - Used four deep-station deployments (`ADEON3` `amar384` at `BLE` −868 m, `ADEON4` `amar705` at `BLE` −900 m, `ADEON3` `amar509` at `SAV` −790 m, `ADEON4` `amar679` at `SAV` −814 m): `7` nine-minute 4-channel 16 kHz / 24-bit FLACs across `3` spent development dates (`2019-04-16`, `2019-07-31`, `2019-11-02`) and `26` nine-minute FLACs across `26` pre-registered untouched holdout dates (`13 BLE + 13 SAV`, `734.86 MB`). Two shallow-site feasibility dates (`HAT 2019-03-29`, `VAC 2019-02-14`, 4 FLACs) were also inspected during pilot scoping and permanently excluded from holdout.
 - Operational array geometry (`~50 cm` right-angle orthogonal triad, `Ch3` corner, `Ch1 +Z` mast, no internal compass) is documented in the UNH [ADEON Calibration and Deployment Guide (p. 33)](https://adeon.unh.edu/sites/default/files/user-uploads/Calibration%20Deployment%20Guide_FINAL_submission.pdf#page=33) and [ADEON Data Processing Specification (p. 23)](https://adeon.unh.edu/sites/default/files/user-uploads/ADEON_Data%20Processing_Specification_FINAL.pdf#page=23), and checked per deployment via 6-DOF TDOA calibration. All 33 deep-station FLAC SHA-256 hashes are pinned in [experiments/adeon-listener.sha256](experiments/adeon-listener.sha256). No audio redistributed.
+- For [shared course](discoveries/shared-course.md) (@abarsegov) we read ten deployments: BLE AMAR384, SAV AMAR509 and WIL AMAR504 (2018-2019, to develop the method), BLE AMAR705, SAV AMAR679, WIL AMAR532 and CHB AMAR706 (2019-2020, to test it). VAC AMAR510, HAT AMAR378 and JAX AMAR495 were read and failed the entry rule. File names carry date and time. [`scan.py`](experiments/adeon/scan.py) derives click detections, array calibration, bearings, ranges and tracks from the audio. Three of the test recordings were scored first in [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060). No audio included. Small [derived tables](experiments/adeon/heading-windows.csv) hold sideways speed, bearing, range and depth per whale and 30 s.
 
 ## SADEONP ADEON hourly marine-mammal presence spreadsheets and CTD metadata
 
@@ -6751,6 +6850,217 @@ click gaps in detection, pulse timing in attribution and visual checks.
 Figure 2 includes the same GX011684 event as SM20. No independent
 event or model output added.
 
+## S472P Paired search records
+
+**Tiago A. Marques and the contributing field and annotation teams**,
+[Estimating sperm whale cue rates to inform passive acoustic density estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/tree/f35af43d1978877a95bf832dc5c2b2725512b377)
+(2024 repository revision `f35af43`). The
+[author's supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+links the per-click file `clall.txt`, SHA-256
+`266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`.
+[Tag list](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/ListOfTagsUsed.txt).
+Credit Shane Gero and the Dominica Sperm Whale Project, the Azores
+field team and the DTAG teams for collection and click processing.
+The supplement names Marques and leaves the full manuscript byline
+incomplete. No separate file license found. Link only. No table, tracks,
+audio or external code redistributed. No supplied R code run.
+
+Same file as [S429C in #429](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+Credit **@lazarevtill** (2026) for locating it, diagnosing shared marks
+and estimating the [pair clocks](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26)
+(MIT project work). Use those offsets, including the coda-based 078
+offset. Independently screen duplicate runs. Read `tag`, `sss` and
+`z` on Dominica sw14_119a/b, sw15_061b/c, 078a/c, 090a/b, 091a/b,
+sw18_140a/b and Azores sw21_215a/b. Compute gap changes, check local
+alignment and estimate depth at clicks. For the first five pairs take
+10 Hz pressure and sampling rate from [Jacobs et al. S06 v2](#s06-depth-and-posture),
+including 061c. [All hashes](experiments/search-braking.sha256).
+Use [T-13](experiments/recipient_turn.py) release buffers. Only original
+calculations, locators and derived summaries published.
+
+## S496R Search returns
+
+**Tiago A. Marques and the contributing teams**,
+[Estimating sperm whale cue rates to inform passive acoustic density estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/tree/f35af43d1978877a95bf832dc5c2b2725512b377),
+2024 repository revision `f35af43`. The
+[author’s supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+links `clall.txt`. The manuscript byline there is incomplete. Credit
+Shane Gero and the Dominica Sperm Whale Project for fieldwork and
+the DTAG and click analysis teams for the detections. No separate
+click-file license found. Link only. No external code executed or
+source records redistributed.
+
+[T-496](theories/failed/search-return.md) reuses
+[S429C](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+Credit @lazarevtill for the
+[clocks and shared-click warning](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26)
+and @weals-theater for the [April clock check](https://github.com/DenisSergeevitch/whales2human/pull/488).
+Same five pairs and file pins as [#472](https://github.com/DenisSergeevitch/whales2human/pull/472)
+and [#480](https://github.com/DenisSergeevitch/whales2human/pull/480).
+Use `tag`, `sss` and `z` for sw14_119a/b and sw15_061b/c, 078a/c,
+090a/b and 091a/b. Compare gaps and check depth against [S06 v2](#s06-depth-and-posture)
+pressure. Use `fs`, `p`, `head` and `pitch` for movement with
+[T-13](experiments/recipient_turn.py) release buffers.
+[All eleven SHA-256 pins](experiments/search-return/files.sha256).
+Check [T-210’s tag key](experiments/recipient-sex-plan.md#before-scoring)
+against S19A REC, Name, Date and nonzero IDN and S196T Table 1 for
+the repeat-wearer diagnostic. No second wearer identified there for 061.
+
+## S509C Search pace and surface time
+
+**Tiago A. Marques and the contributing field and DTAG analysis teams**,
+[Estimating sperm whale cue rates to inform passive acoustic density estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/tree/f35af43d1978877a95bf832dc5c2b2725512b377),
+2024 repository revision `f35af43`. Credit Shane Gero and the Dominica
+Sperm Whale Project for the field recordings. The
+[supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+links `clall.txt`. Its manuscript byline is incomplete. For background on
+attributing regular clicks using level, angle and manual review see
+**Tiago A. Marques, Carolina S. Marques and Kalliopi C. Gkikopoulou**,
+[A sperm whale cautionary tale about estimating acoustic cue rates for deep divers](https://doi.org/10.1121/10.0020910),
+JASA (2023), §2B. That description cannot verify individual marks here.
+The [tag inventory](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/ListOfTagsUsed.txt)
+at the same revision was consulted for 061c. Its duration
+[sums dive cycles](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L105-L124)
+and supplies no release cutoff here. No separate click data license
+identified. Link only. No outside code run or source data redistributed.
+
+[T-509](theories/current/shallow-search.md) reuses
+[@lazarevtill's S429C](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/SOURCES.md#s429c-click-times-of-tagged-sperm-whales),
+[relative clocks and shared-click warning](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26),
+[@weals-theater's April check](https://github.com/DenisSergeevitch/whales2human/pull/488)
+and the [#496 file selection](https://github.com/Waland2/whales2human/blob/301583bd9141ce2130fd991de3feacb45c39c387/experiments/search-return/files.sha256).
+Use `tag`, `sss` and `z` on sw14_119a/b and sw15_061b/c, 078a/c, 090a/b
+and 091a/b. [All 11 SHA-256 pins](experiments/shallow-search/files.sha256)
+include [Jacobs et al. S06 v2](#s06-depth-and-posture), CC BY 4.0.
+Use `fs`, `p` and `pitch` for eligibility, histories and crossings,
+and `head` for the final ascent audit. Use [T-210's key](experiments/recipient-sex-plan.md#before-scoring)
+and [Tønnesen et al. S196T](#s196t-tag-inventory) Table 1 for repeat
+wearers and a conservative duration check.
+
+## S527C Search clicks and alignment
+
+Tiago A. Marques, [Estimating sperm whale cue rates to inform passive acoustic density estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69),
+2024 supplement at f35af43. Credit Shane Gero, the Dominica Sperm
+Whale Project, DTAG crews and click analysts for deployments and marks.
+Read the supplement as text for clall.txt. Separate data terms unclear.
+Use tag, seconds and depth only on 119ab, 061bc, 078ac, 090ab and
+091ab. [Hashes](experiments/search-reversal/files.sha256) include
+[S06 v2](#s06-depth-and-posture) posture and depth files. Share only
+derived results and locators.
+
+Reuse [S429C and @lazarevtill's offsets](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26)
+and [@Waland2's T-480](https://github.com/Waland2/whales2human/tree/8b86605a7f9675a8c83e07167982d8a6b90c6702/experiments/search-heading)
+(2026, project MIT) for pair selection, manifest, download helper,
+release buffers, gap and shared-run screens and quadratic comparison.
+[April alignment by @weals-theater](https://github.com/weals-theater/whales2human/blob/a496ce9a408a793d186d17150527c9ca388a3d80/theories/current/coda-clock.md)
+(2026, project MIT) motivated the extra 11.27 s stress test.
+[Wearer inventory](experiments/recipient-sex-plan.md) for repeat tags.
+
+## S568C Search trains
+
+Tiago A. Marques, [Estimating sperm whale cue rates to inform passive acoustic density estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+(2024 supplement, f35af43). Credit Shane Gero, Dominica Sperm Whale Project,
+DTAG crews and click analysts for deployments and marks. Read the supplement
+as text. Use only tag, time and depth in clall.txt on 119ab, 061bc, 078ac,
+090ab and 091ab. Separate file terms unclear. Publish summaries and source
+locators only. [Hashes](experiments/search-jitter/files.sha256) also cover
+Jacobs et al. [S06 v2](#s06-depth-and-posture), CC BY 4.0, for movement,
+coverage and clock checks.
+
+Reuse [@Oyshoboy's S527C](https://github.com/Oyshoboy/whales2human/blob/3c2619747e6298f5913d555ddc0f106208728dc9/SOURCES.md#s527c-search-clicks-and-alignment)
+and adapt its input and shared-run code. Pair offsets from
+[@lazarevtill](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26).
+Manifest, downloader, release limits and gap screens from
+[@Waland2](https://github.com/Waland2/whales2human/tree/8b86605a7f9675a8c83e07167982d8a6b90c6702/experiments/search-heading).
+April stress magnitude inspired by
+[@weals-theater](https://github.com/weals-theater/whales2human/blob/a496ce9a408a793d186d17150527c9ca388a3d80/theories/current/coda-clock.md).
+These are 2026 project contributions under MIT.
+
+## S610C Matched search clicks
+
+**Tiago A. Marques and contributing teams**, [Estimating sperm whale
+cue rates to inform passive acoustic density estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/tree/f35af43d1978877a95bf832dc5c2b2725512b377)
+(2024 repository revision). The
+[author's supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+links the per-click file `clall.txt`, SHA-256
+`266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`.
+The supplement's manuscript author list is incomplete. Credit Shane
+Gero, the Dominica Sperm Whale Project, the DTAG field teams and
+the click analysts. No separate license found for the file. Link
+only. No click rows or traces redistributed.
+
+Same input as [S429C](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+Credit @lazarevtill in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+for the shared-run warning and [clock estimates](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26)
+(2026, MIT project work). Use tag, sss and z on sw14_119a/b,
+sw15_061b/c, 078a/c, 090a/b and 091a/b for cross-tag interval
+matching, counts and pressure checks. For the same tags use
+[S06 v2](#s06-depth-and-posture) fs, p, pitch and head to estimate
+depth, movement history and five-second changes of direction. See
+[#472](https://github.com/DenisSergeevitch/whales2human/pull/472)
+for earlier use. [Input hashes](experiments/inputs.sha256) plus
+[sw15_061cprh10.mat](https://data.mendeley.com/datasets/msvscjgtfp/2/files/3c1456de-323f-4367-a277-e6e1c3156c4d)
+SHA-256 `be609b63d2a8ba9a4d7e23b41a7eacd070009fd6d3e4eaf0a24536f62df9caa2`.
+Use [S196T](#s196t-tag-inventory), pp. 5–6, for context on
+body size, source checks and sound speed. The switch constraints
+and uncertainty allowances are ours.
+
+## S687C Search clicks
+
+**Tiago A. Marques and the contributing teams**, [Estimating sperm whale
+cue rates to inform passive acoustic density estimation via cue counting](https://github.com/TiagoAMarques/SpermWhaleCueRates/tree/f35af43d1978877a95bf832dc5c2b2725512b377),
+2024 repository revision. Credit Shane Gero, the Dominica Sperm Whale
+Project, the DTAG field teams and the click analysts for collection
+and detections. The [supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+links `clall.txt` (SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`).
+This is the same file and checksum as [S429C](#s429c-click-times-of-tagged-sperm-whales).
+S687C is an alias. See S429C for authorship and terms. No click
+records redistributed or external code executed.
+
+[T-687](theories/failed/search-effort.md) reuses @lazarevtill's
+[clock estimates](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/experiments/next_click.py#L18-L26).
+See [#488](https://github.com/DenisSergeevitch/whales2human/pull/488) on
+the April uncertainty and [#472](https://github.com/DenisSergeevitch/whales2human/pull/472)
+on two-window pace changes. Use `tag`, `sss` and `z` for sw14_119a/b,
+sw15_061b/c, 078a/c, 090a/b and 091a/b. Align by tag time, detect
+similar runs, measure median gaps and check depths. [Input hashes](experiments/search-effort/inputs.sha256)
+also pin Jacobs et al. [S06 v2](#s06-depth-and-posture), CC BY 4.0,
+for the same deployments. Use `fs`, `p`, `pitch` and `A` for depth,
+speed, tilt and variability of acceleration magnitude.
+
+[Derived movement CSV](experiments/search-effort/motion.csv.gz) from
+Ellen Jacobs, Shane Gero, Chloe Malinka, Pernille Tønnesen, Kristian
+Beedholm, Stacy DeRuiter and Peter Teglberg Madsen, *The active space
+of sperm whale codas* ([Mendeley Data v2, 2024](https://doi.org/10.17632/msvscjgtfp.2)).
+We selected sensor endpoints, calculated log SD over 5 or 10 s,
+deduplicated and rounded the values. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Rebuild and verify](experiments/search-effort/README.md#from-the-original-sensors).
+The [revised clocks](experiments/ascent-steps.md) use the same encounters.
+
+## S687F Search behaviour
+
+**A. Fais, N. Aguilar Soto, M. Johnson, C. Pérez-González, P. J. O.
+Miller and P. T. Madsen** (2015). [Sperm whale echolocation behaviour
+reveals a directed, prior-based search strategy informed by prey
+distribution](https://doi.org/10.1007/s00265-015-1877-1), *Behavioral Ecology
+and Sociobiology*, published article, Springer copyright. T-687 uses
+the interpretation of search-click changes in the abstract. No data,
+figures or text reproduced.
+
+## SMONACO Bahamas workshop recordings
+
+**NAVSEA Newport (US Naval Undersea Warfare Center) and AUTEC**, sperm whale recordings of 25 and 30 March 2002, provided for the 2nd International Workshop on Detection and Localization of Marine Mammals using Passive Acoustics, Monaco 2005.
+Described by **Olivier Adam, Jean-François Motsch, Francine Desharnais, Nancy DiMarzio, Douglas Gillespie and Robert C. Gisiner** (2006), *Applied Acoustics* 67, 1061-1070, [doi:10.1016/j.apacoust.2006.05.013](https://doi.org/10.1016/j.apacoust.2006.05.013).
+Surface sightings by the Woods Hole Oceanographic Institution. Archive note on clock offsets by Eva-Marie Nosal. Public copy: `gs://noaa-passive-bioacoustic/dclde/products/sound_clips/2005/`. License not stated.
+
+- Used: data set 1, 24 files ([SHA-256](experiments/adeon/bahamas.sha256)), hydrophone positions and the 1.4987 s clock offset. [S185B](#s185b-bahamas-tracks) is a demonstration and five tracks made from the same encounter by another team. We have not compared our tracks with theirs.
+- Ours: click times, positions, tracks and scores. Not included: audio.
+
+## SAUTEC Tongue of the Ocean currents
+
+**US Naval Oceanographic Office** (February 1969), *Current Meter Measurements, Tongue of the Ocean, March and April 1964*, Informal Report 69-10, [DTIC AD0851484](https://apps.dtic.mil/sti/html/tr/AD0851484/index.html).
+Used for one number, near-bottom peaks of about 0.5 knot. **We read only the abstract as quoted by a search engine**, not the report. Check the tables before relying on it.
+
 ## Adding credit
 
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
@@ -6987,3 +7297,23 @@ Checked 22 December 2026 for #1337, no source records downloaded or scored.
 - **Letizia Stella Di Mauro, Dídac Diego-Tortosa, Virginia Sciacca, Giorgio Riccobene and Salvatore Viola** (2025), [Acoustic Tracking of Sperm Whales in Central Mediterranean Using NEMO-OνDE](https://doi.org/10.3390/jmse13040682), JMSE 13(4), 682. Credit INFN-LNS / CNR-ISP observatory and collection teams. Published version, Data Availability Statement and abstract checked 2026-12-22: data by request, 49 five-minute recordings in Aug/Oct 2005, 64 estimated tracks; no independently verified receiver movement or hearing supplied in the article. Need synchronized audio and independently validated movements, not figure-derived estimates of a click-trained track. Recording overlap with project data unknown. No data requested or obtained.
 
 Metadata search only; no separate data license obtained. No article text, source data or software redistributed; no scored opportunity from either source. Both are leads, not proof no public copy exists.
+
+## S566C Regular clicks
+
+Tiago A. Marques, Carolina S. Marques and Kalliopi C. Gkikopoulou,
+[A sperm whale cautionary tale about estimating acoustic cue rates for deep divers](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/29221/Marques_2023_JASA_Sperm-whale-cautionary_AAM.pdf?sequence=1#page=6)
+(2023), pp. 6–7. Credit Shane Gero and the Dominica Sperm Whale Project
+for field observations and DTAG analysts for focal detections using low
+frequency energy and arrival angle. The [supplement link](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+at f35af43 supplies clall.txt. Separate file terms unclear. Link only.
+No source rows or tracks redistributed.
+
+[T-566](theories/failed/gap-sweep.md) reuses the downloader, file joins,
+release limits and shared sequence filter from @Oyshoboy’s
+[#529](https://github.com/DenisSergeevitch/whales2human/pull/529)
+(eccd377d), excluding April 2015. Align tag, sss and z to S06 head,
+pitch, p and fs using [#429](https://github.com/DenisSergeevitch/whales2human/pull/429)
+offsets. Add 1870.17, 3833.84, 2466.84 and 1449.72 seconds to second
+tags of 119ab, 061bc, 078ac and 090ab respectively.
+[File pins](experiments/gap-sweep/files.sha256).
+
