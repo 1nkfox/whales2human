@@ -6,12 +6,11 @@ rows use a buzz that ended after the prediction. In 65 it had yet
 to begin. Every reversal has 182a as recipient. On 2017-07-05 the
 corresponding count is **0 of 300**. This changes which observations
 can support a prediction. These counts refer to the **pinned versions**.
-[#119 has since been corrected](https://github.com/DenisSergeevitch/whales2human/blob/a46ceb8b3bf0df7586fb41dc956d1a1f84bdb4b2/theories/failed/buzz-peaks.md).
-Its revised selection agrees with the counts below for both dates.
-[@ormeilu's correction to #127](https://github.com/ormeilu/whales2human/blob/ca25335cb3a7cc35112a647f835aa6306357a497/theories/failed/search-time.md#recording-origins)
-also agrees, including all 151 entries in the union of both selections.
-Our [follow-up on #127 and #153](buzz-clock-scores.md) found that
-the apparent July 1 benefit in #153 reverses even on shared targets.
+
+**All four studies have since corrected their clocks.** The 68 rows
+represent 29 distinct recipient–donor links across the original versions.
+The [regular-click check](buzz-regular.md) asks what the 86 recorded
+zeros in the corrected pause study can establish.
 
 @aumkara · 2026-12-20 · exploratory chronology audit ·
 [frozen links and decisions](buzz-clock-order-plan.md) ·
@@ -87,14 +86,35 @@ changes. The original order check stopped before any fits.
 | #150 | 19 / 14 / 8 / 15 | 17 / 0 / 0 / 0 |
 | #153 | 23 / 19 / 18 / 8 | 68 / 3 / 0 / 1 |
 
+### Comparison with the merged corrections · 2026-12-22
+
+* [#119](https://github.com/DenisSergeevitch/whales2human/blob/a46ceb8b3bf0df7586fb41dc956d1a1f84bdb4b2/theories/failed/buzz-peaks.md)
+  and [#127](https://github.com/DenisSergeevitch/whales2human/blob/3a686d6a2c3677d92dd669b0f0c3e610ba218a40/theories/failed/search-time.md#recording-origins)
+  already report 27 and 13 unfinished cues respectively. The #119
+  selection counts agree on both dates. [#234](https://github.com/DenisSergeevitch/whales2human/pull/234)
+  separately challenged the peak definition. Here we retain the
+  original definition. All 151 entries in the #127 union
+  agree with the [#127 ledger](https://github.com/DenisSergeevitch/whales2human/blob/3a686d6a2c3677d92dd669b0f0c3e610ba218a40/experiments/search-time-pairs.csv).
+* [#150](https://github.com/DenisSergeevitch/whales2human/blob/42ea3638be51b07ae486acf9bd1918e19a0d3964/theories/current/peak-position.md)
+  and [its review](https://github.com/DenisSergeevitch/whales2human/pull/150#pullrequestreview-6451432260)
+  give the same change in **scored** targets: 36 kept their cue, 14
+  changed, eight left and 15 entered. The 65 scored targets came from
+  118 issued forecasts. The peak comparison remains inconclusive.
+* [#153](https://github.com/DenisSergeevitch/whales2human/blob/5301188d4f12c07e80631c737cf89af1f082db41/theories/failed/buzz-pause.md)
+  and [its review](https://github.com/DenisSergeevitch/whales2human/pull/153#pullrequestreview-6451435687)
+  agree with the [independent replay](buzz-clock-scores.md) on the
+  50 and 72 targets, errors and rotations. On the 42 July 1 starts
+  shared across clocks, the gain over context changes from +.001589
+  to −.005243. None of these checks adds an encounter.
+
 ## Which time reference fits the records?
 
 Credit @Waland2 in #148 for identifying the issue. @vezmenov checked
 the origin in [#101](https://github.com/vezmenov/whales2human/blob/433e8b39bf2fc4bec77afd03d6480b9bdd97ba6f/theories/failed/pursuit-rate.md#correction-after-the-clock-audit-in-148).
 @TeaOwl revised [#121](https://github.com/DenisSergeevitch/whales2human/pull/121)
 and [#123](https://github.com/DenisSergeevitch/whales2human/pull/123).
-The table above concerns four other revisions; a later commit may
-supersede any one of them.
+The table of original assignments concerns four other revisions,
+each pinned in the first column.
 
 After counting reversals we checked the time reference directly.
 In [Isojunno (2020)](https://doi.org/10.17630/73a5ddb2-78b0-4e99-a56b-6fc6c48e8a7b)
