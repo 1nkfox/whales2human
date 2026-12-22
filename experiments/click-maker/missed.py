@@ -25,6 +25,24 @@ def tolerant(t, first, last):
     return out
 
 
+def maker_tutaf(ta, tb, bout):
+    """@tutaf's version: two or three beats are not a break, but keeping the pace still means one beat."""
+    (t0, d0), (t1, d1) = bout[0], bout[-1]
+    votes = set()
+    ends = (ta, t0, t1), (tb, t0 + d0, t1 + d1)
+    keeps, breaks = [strict(*e) for e in ends], [tolerant(*e) for e in ends]
+    for k in (0, 1):
+        if keeps[0][k] < m.KEEPS and breaks[1][k] > m.BREAKS:
+            votes.add("a")
+        if keeps[1][k] < m.KEEPS and breaks[0][k] > m.BREAKS:
+            votes.add("b")
+    return votes.pop() if len(votes) == 1 else None
+
+
+planned = m.maker
+RULES = {"as planned": (strict, planned), "tolerant": (tolerant, planned), "tolerant, @tutaf": (strict, maker_tutaf)}
+
+
 def onsets(t):
     n = np.searchsorted(t, t + 60) - np.arange(len(t))
     return np.flatnonzero((n >= 20) & (np.diff(t, prepend=t[0] - 9e9) > 120))
@@ -53,14 +71,15 @@ def case(maker, other, third, rng, miss):
 
 
 def real(clicks):
-    m.breaks = tolerant
-    label, told, when, delay = m.usable(clicks)
-    order = m.signs(when[told], delay[told])
-    share, p, _, _ = m.score(label[told], when[told], order, np.random.default_rng(20261222))
-    print(f"  tolerant on sw19_241a/b: {told.sum()} of {len(told)} named, heard first in {share:.1%}, p {p:.4f}")
-    m.develop(clicks)
     import apply
-    apply.show(apply.owners(apply.cs.read(Path(sys.argv[1]))))
+    for rule in ("tolerant", "tolerant, @tutaf"):
+        m.breaks, m.maker = RULES[rule]
+        label, told, when, delay = m.usable(clicks)
+        order = m.signs(when[told], delay[told])
+        share, p, _, _ = m.score(label[told], when[told], order, np.random.default_rng(20261222))
+        print(f"  {rule} on sw19_241a/b: {told.sum()} of {len(told)} named, heard first in {share:.1%}, p {p:.4f}")
+        m.develop(clicks)
+        apply.show(apply.owners(apply.cs.read(Path(sys.argv[1]))))
 
 
 def main():
@@ -71,7 +90,7 @@ def main():
     starts = {t: onsets(clicks[t][0]) for p in m.CLOSE for t in p[:2]}
     for miss in (float(sys.argv[2]),):
         rng = np.random.default_rng(20261222)
-        tally = {(w, r): [0, 0, 0] for w in ("tagged", "third") for r in ("as planned", "tolerant")}
+        tally = {(w, r): [0, 0, 0] for w in ("tagged", "third") for r in RULES}
         for a, b, _ in m.CLOSE:
             for x, y in ((a, b), (b, a)):
                 if not len(starts[x]) or not len(starts[y]):
@@ -83,15 +102,15 @@ def main():
                         t = away[rng.integers(len(away))]
                         third = train(clicks[t][0], rng.choice(starts[t]), rng)
                     la, lb = case(train(clicks[x][0], rng.choice(starts[x]), rng), train(clicks[y][0], rng.choice(starts[y]), rng), third, rng, miss)
-                    for rule, f in (("as planned", strict), ("tolerant", tolerant)):
+                    for rule, (f, name_it) in RULES.items():
                         m.breaks = f
                         for s in m.bouts(la, lb):
-                            q, name = tally["third" if k % 2 else "tagged", rule], m.maker(la, lb, s)
+                            q, name = tally["third" if k % 2 else "tagged", rule], name_it(la, lb, s)
                             q[0] += 1
                             q[1] += name is not None
                             q[2] += name == "a"
         for (w, r), (total, named, right) in tally.items():
-            print(f"  misses {miss:.1%}, {w} whale made them, {r:10s}: {named} of {total} named ({named / total:.0%})"
+            print(f"  misses {miss:.1%}, {w} whale made them, {r:16s}: {named} of {total} named ({named / total:.0%})"
                   + (f", right {right / named:.1%}" if w == "tagged" else ""))
 
 

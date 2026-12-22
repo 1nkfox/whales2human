@@ -44,15 +44,18 @@ Implied distances (median 0.9 km) look reasonable, but wrong clocks pass that te
 @tutaf [tested the rule on made-up double listings](https://github.com/DenisSergeevitch/whales2human/pull/1338), real trains of one whale copied onto its partner's list, with a plan committed first. We wrote our own version of that test and got the same picture.
 Seven close pairs, clicks lost at random from each list:
 
-| Who made the clicks | Clicks lost | Rule as planned | Tolerant rule |
-| --- | ---: | ---: | ---: |
-| One of the two tagged whales: right, of those named | 0% | 99.3% | 98.6% |
-| | 0.5% | 96.1% | 98.2% |
-| | 1% | **91.9%** (@tutaf: 90.0%) | 98.1% (@tutaf: 99.3%) |
-| **A third whale: still given a name** | 1% | **64%** (@tutaf: 64%) | 59% |
+| Who made the clicks | Clicks lost | Rule as planned | Our tolerant rule | @tutaf's tolerant rule |
+| --- | ---: | ---: | ---: | ---: |
+| One of the two tagged whales: right, of those named | 0% | 99.3% | 98.6% | 99.3% |
+| | 0.5% | 96.1% | 98.2% | 98.9% |
+| | 1% | **91.9%** | 98.1% | 98.8% |
+| **A third whale: still given a name** | 1% | **64%** | 59% | 57% |
+
+All rates in the table come from our cases. On @tutaf's own cases the planned rule was right in 90.0% and named a third whale in 64%, and the tolerant one was right in 99.3%.
+The two tolerant rules differ in one point, which @tutaf [traced](https://github.com/DenisSergeevitch/whales2human/pull/1370). Both say that two or three beats are not a break. Ours also lets them count as keeping the pace, @tutaf's does not. Both were written after the errors were seen, so we pick neither.
 
 - **A missing click fools the rule as planned.** The maker's own gap doubles, so the maker seems to break off. @tutaf's repair counts a gap of two or three beats as missed clicks. It was found after the errors were seen and needs a fresh test.
-- **The repair changes little here.** On the Norwegian pair it names 40 of 50, all 40 in line with the fitted order of arrival. The counts for close pairs below stay 6, 6 and 8, though the name on 140a/b goes.
+- **The repair changes little here.** On the Norwegian pair it names 40 of 50, all 40 in line with the fitted order of arrival. The counts for close pairs below stay 6, 6 and 8 with our version and become 5, 5 and 10 with @tutaf's. The name on 140a/b goes with both.
 - **A third whale is usually given a name, with either rule.** So a name means "this tagged whale rather than the other", not that either of them made the clicks.
 
 ## What it does for close pairs
