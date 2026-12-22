@@ -5604,3 +5604,14 @@ Expect 65 explicit nonfocal labels with the same recording ID and
 supported rows require a zero flag. Screened rows also exclude
 possible other-tag wearer matches. Mixed summaries retain dates
 with both speeds. The model stays fixed throughout.
+
+## Heard coda
+
+[The heard-coda test](../theories/current/heard-coda.md) uses the Dominica dialogue file from [Start with one file](#start-with-one-file). It needs no third-party package and runs in about a second. The [plan](heard-coda-plan.md) was committed before scoring. [heard-coda-targets.csv](heard-coda-targets.csv) lists the source rows of the previous, heard, target, unheard and next coda for all 169 scored wearer codas.
+
+```sh
+python3 -I experiments/heard_coda.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/heard_coda.py "$D/S01/sperm-whale-dialogues.csv" --challenge --details
+```
+
+Expect **131 eligible wearer codas** on the seven development dates. The mirror contrast is **Δ = +0.01402**, with a date sign-flip share of **6/128** and a rotation tail of 0.001 for the gain of +0.01494. The frozen rule prints `H1 supported`. The same-click-count subset gives G −0.00019, Δ −0.00003. The six reused dates give 38 codas, with Δ +0.01180 and 3/64. `--challenge` shows Δ = +0.00256 and 58/128 without the largest single contribution. The same option prints the coda-type counts and the absolute-error version. These checks were written after the frozen result was seen. They explain why the page calls the result inconclusive. The run then prints the review correction: wearer codas also credited to another tag's wearer that day (37 on sw119a, 8 on sw090a, 11 on sw091b) remove 2 development and 2 reused windows. The screened values are 129 codas, **Δ = +0.01472**, 6/128 and rotation 0.001; without row 3419 Δ = +0.00269 and 58/128. The reused check gives 36 codas, Δ +0.01371 and 3/64. The `disputed_wearer` column of the target table marks the four dropped windows. Reused dates follow the S19A Date field.
