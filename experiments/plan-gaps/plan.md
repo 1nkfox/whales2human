@@ -17,7 +17,7 @@ T-1359 read 26 frozen plans and found seven that leave a rule or a constant in a
 
 ## What is already known
 
-I know that at least five recounts needed a rule from the program and that no verdict looked different. I have not yet reread the ten comments in full, and I have not compared my eight plans with the 26 that T-1359 screened.
+Everything. Before writing this I reread the ten comments in full, compared the five cases with the text of their plans and programs, looked for the eight plans in T-1359's `screening.csv` and `sample.csv` (none is there), and computed the verdict under the other reading for #1401 and #1445. Five recounts needed a rule from the program and no verdict differed. This plan fixes the wording of the classes. It precedes no outcome.
 
 ## What would count against a change of rules
 
