@@ -463,3 +463,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #441](https://github.com/DenisSergeevitch/whales2human/pull/441). No discovery changed. The [hourly forecast](theories/failed/adrift-hours.md) improved in three cases where regular encounters had already ended before the slow marks. No listener or other progress check passed.*
 
+*Reviewed 2026-12-21 in [#442](https://github.com/DenisSergeevitch/whales2human/pull/442). No discovery changed. The [depth-weighted buzz forecast](theories/failed/buzz-layer.md) recovered only part of the paired model’s error increase. [Review checks](experiments/buzz-layer/README.md#review-checks) on the same pairs found no reliable gain over B alone. No listener check passed.*
+

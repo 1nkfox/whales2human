@@ -300,6 +300,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @vezmenov · [PR #439](https://github.com/DenisSergeevitch/whales2human/pull/439) | [T-435 / #439](theories/failed/lone-arrival.md) | Follow [#435](https://github.com/DenisSergeevitch/whales2human/pull/435) with Assayag et al. [S19A](#s19a-retagged-deployment) on 14 dates and Gubnitsky et al. [S04](#s04-may-recordings) on two. Read role, timing, IPI and duplicate information for first intervals and the post-review pace controls. Check waveform peaks in sw140a clips 2 and 15, sw140b 11, 12, 13 and 25, sw143a 7 using [these pins](experiments/may-audio.sha256). No source files included. |
 | 2026-12-21 | @alex-karo · [#440](https://github.com/DenisSergeevitch/whales2human/pull/440) | [T-440 Click rate recovery](theories/failed/buzz-rebound.md) | Reuse [S101B](#s101b-buzz-tables) Data Sheet 1 btab and ltab for 199a/b/c, 182a/b and 186a/b. Use Table 2 for field definitions. Predict early rate recovery from prior movement, timing and detected rates. Use [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S148M](#s148m-norwegian-minute-records) for deployment windows, runs and corrected origins via [T-119](theories/failed/buzz-peaks.md) and [T-236](theories/failed/mid-buzz.md). Use [S299R](#s299r-regular-search-trains) to check both travel times after scoring. No source files included. |
 | 2026-12-21 | @vezmenov · [PR #441](https://github.com/DenisSergeevitch/whales2human/pull/441) | [T-397 / #441](theories/failed/adrift-hours.md) | [S441A](#s441a-adrift-encounters) for ADRIFT slow and regular encounter order, masks, effort, hourly scores and interval-based reconstruction after [#397](https://github.com/DenisSergeevitch/whales2human/pull/397). |
+| 2026-12-21 | @gulldan · [#442](https://github.com/DenisSergeevitch/whales2human/pull/442) | [T-442](theories/failed/buzz-layer.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) and [S148M](#s148m-norwegian-minute-records) after [T-368](theories/failed/buzz-direction.md). Align paired minutes, interpolate depth gaps and predict a new buzz. [Review checks](experiments/buzz-layer/README.md#review-checks) split the gain by mark and test the full cue interval and smaller models on the same rows. [S164F](#s164f-double-deployments), [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) for separate wearers and clock context. [Exact fields and subsets](#t-442-paired-minutes). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1301,6 +1302,33 @@ Link only. No raw tracks, code or tables redistributed.
 - [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
   Consulted for the field names. No supplied R code executed.
+
+### T-442 paired minutes
+
+[T-442](theories/failed/buzz-layer.md) · [#442](https://github.com/DenisSergeevitch/whales2human/pull/442). Reuse the versions, terms and field-team credits
+listed above. We used the following fields for the comparison.
+
+- [Wensveen et al., S160W](#s160w-norway-2019-paired-tags), methods §2.3
+  and Tables 1–3. Use `mtab` row names, ind, datetime, depth_first,
+  fluken, BUZZ_pres and fitBool_baseline for 241a/b, 244a/245a, 255b/c
+  and 259a/b. Use the [3S-2019-OPS report, S164F](#s164f-double-deployments)
+  Tables 3.1 and 3.8 for double deployments and the 241 dive notes.
+- [Isojunno and the field teams, S148M](#s148m-norwegian-minute-records),
+  including the field definitions. Use `mtab` row names, Tag_ID, Start_UTC,
+  Session, depth_first, fl_rate, nBUZZ and BUZZ_prop on 199a/b, 182a/b
+  and 186a/b. Convert counts to start indicators. Check preceding buzz
+  time separately. See [Teloni et al., S95T](#s95t-norway-deployment-clocks)
+  for the 2005 sighting and [Lam et al., S101T](#s101t-paired-tag-times)
+  Tables 3.7–8 for 2017 deployments. Use the recording clocks as in
+  [T-127](theories/failed/search-time.md#recording-origins).
+
+We credit the original teams for collection, wearer attribution and
+minute summaries. [@vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/442#issuecomment-7899847400)
+proposed splitting the saving and checking the full minute.
+[@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/442#pullrequestreview-6434487889)
+independently recounted both panels and suggested simpler comparisons.
+We recomputed those checks from S160W and S148M. The [forecasts, time shifts and bound](experiments/buzz-layer/README.md)
+are our reanalysis. No input rows, locations or third-party code included.
 
 ## S368P Buzz direction comparison
 

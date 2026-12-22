@@ -8497,3 +8497,15 @@ July 5 context and planned errors are 14.572143 and 31.850780 Hz².
 The whole-buzz check omits 1 and 6. The script also prints counts at
 1.40 and 1.55 km/s. The original scores remain in the output.
 
+## Feeding buzzes at similar depths
+
+[T-442 report](../theories/failed/buzz-layer.md) · [Plan](buzz-layer/plan.md)
+· [Downloads, commands and exclusions](buzz-layer/README.md).
+Run [score.py](buzz-layer/score.py) and [check.py](buzz-layer/check.py)
+with uv on [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and
+[S148M](../SOURCES.md#s148m-norwegian-minute-records). Expect 314/1,097
+and 99/584 B starts. Both comparisons retire the rule. The two methods
+agree on maximum savings of .00270539 and .00088920 for the fixed
+probabilities and nonincreasing depth weights in [0,1]. The checker also
+prints [post hoc review comparisons](buzz-layer/README.md#review-checks).
+
