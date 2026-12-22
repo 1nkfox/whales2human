@@ -1,8 +1,8 @@
-# T-NNNN · Does the coda "vowel" set the length of the call?
+# T-1747 · Does the coda "vowel" set the length of the call?
 
 **Inconclusive.** Codas of the two "vowels" differ in length by 0.13 s over a day, as published. **Where one directly follows the other, they differ by about 0.02 s.** Inside a bout the difference is 0.05 s or 0.11 s, depending on how long a silence ends the bout. Part of the published gap may come from depth. We cannot say that length belongs to the vowel, or that it does not.
 
-2026-12-22 · exploratory, on reused recordings of four whales · @solucas1 with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/vowel-length-plan.md) and [program](../../experiments/vowel_length.py) committed before the score (9e0fd145d) · [Output](../../experiments/vowel-length-output.txt) · [Replay](../../experiments/README.md#t-NNNN-vowel-length)
+2026-12-22 · exploratory, on reused recordings of four whales · @solucas1 with Claude Code · [#1747](https://github.com/DenisSergeevitch/whales2human/pull/1747) · [Plan](../../experiments/vowel-length-plan.md) and [program](../../experiments/vowel_length.py) committed before the score (9e0fd145d) · [Output](../../experiments/vowel-length-output.txt) · [Replay](../../experiments/README.md#t-1747-vowel-length)
 
 ## The question
 
@@ -91,6 +91,11 @@ The length rarely changes from call to call. Of 223 neighbouring pairs of `i`, 9
 ## What would decide it
 
 Runs of at least five codas before and after a change of vowel, on new tags, at a steady depth. If length starts to move before the vowel, something slower drives both. If it moves only after, the vowel pulls it.
+
+## Rules the plan left open
+
+- A wearer's codas are the S19A rows with `Focal` = 1. Six S58B codas have no S19A row. None is a labelled `1+1+3` coda.
+- Neighbours are two labelled `1+1+3` codas in a row in one bout, the second starting less than 10 s after the last click of the first. If no other coda of the same whale may lie between, 31 changes remain and the mean is −0.020 s instead of −0.017 s.
 
 ## Revisions
 
