@@ -1,6 +1,6 @@
 # W04 · The sevens share a late rhythm in the Caribbean and not in the Pacific
 
-@makifag · PR pending · parent [W04](fourth-click.md) · follows [#1319](https://github.com/DenisSergeevitch/whales2human/pull/1319) · 2026-12-22
+@makifag · [#1323](https://github.com/DenisSergeevitch/whales2human/pull/1323) · parent [W04](fourth-click.md) · follows [#1319](https://github.com/DenisSergeevitch/whales2human/pull/1319) · 2026-12-22
 
 **Caribbean calls that open slowly, quicken at click four and reach seven clicks go on in one shared rhythm.** That rhythm is closer among them than in other Caribbean calls with an equally quick third gap. **Pacific calls with the same opening do not share it.** Their late gaps lie as far from the Caribbean rhythm as those of two merged voices.
 
