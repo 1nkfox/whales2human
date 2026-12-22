@@ -38,3 +38,14 @@ python3 -I experiments/late-click/kinds.py "$D/clall.txt"
 ```
 
 Expect +3.3% (−0.6 to +7.5) for turning and +7.9% (+4.5 to +12.4) for jerk, and +2.9 points in the second program. `kinds.py` was written after the score and compares pauses after late and after even clicks.
+
+## Two kinds of pause at the bottom
+
+[Fourth plan](plan-4.md), same files.
+
+```sh
+python3 -I experiments/late-click/bottom.py "$D/clall.txt" "$D/ListOfTagsUsed.txt" "$D/S06" --real
+python3 -I experiments/late-click/bottom_check.py "$D/clall.txt" "$D/S06"
+```
+
+Expect −11.6% (−16.4 to −5.6) for turning and +13.1% (+7.1 to +20.6) for the length of the series, −12.3% and +14.5% in the second program.
