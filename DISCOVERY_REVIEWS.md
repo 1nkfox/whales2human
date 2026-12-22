@@ -1811,6 +1811,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#821](https://github.com/DenisSergeevitch/whales2human/pull/821). No discovery changed. [T-821](theories/failed/coda-821.md) The level predictor lost to a trend. Cross-estimator agreement missed 60% on later dates and the partition is retrospective.
 
+2026-12-22 · @weals-theater · [#1550](https://github.com/DenisSergeevitch/whales2human/pull/1550). No discovery changed. [T-1550](theories/failed/coda-1550.md) A stable class is often just a stable error. Selecting by B alone won on two dates. No sound path or listener was established.
+
 2026-12-22 · @weals-theater · [#822](https://github.com/DenisSergeevitch/whales2human/pull/822). No discovery changed. [T-822](theories/failed/coda-822.md) The estimated bands give no stream assignment. Reversing a two-state chain changes few transition counts.
 
 2026-12-22 · @weals-theater · [#1549](https://github.com/DenisSergeevitch/whales2human/pull/1549). No discovery changed. [T-1549](theories/failed/coda-1549.md) The change of pace in A lost to the baseline and a displaced sign on both May dates. Role annotations do not establish hearing.
