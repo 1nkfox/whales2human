@@ -81,7 +81,7 @@ reproduces S03's flat 4–5 peak and thin 3-click shoulder simultaneously.
 - **No meaning claim.** Caller-association structure only; no recipient, word or
   translation. S03 is one collection of 687 codas.
 
-## Gate calibration on held-out S02 years (recheck, PR pending)
+## Gate calibration on held-out S02 years (recheck, [#1594](https://github.com/DenisSergeevitch/whales2human/pull/1594))
 
 An [independent recheck](../experiments/clan-mixture-gate.md) by @aklto treated
 each S02 Galápagos year with ≥687 codas as a pseudo-S03 and refit the clan
