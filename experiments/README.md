@@ -3382,6 +3382,22 @@ python3 -I experiments/clan_timing_check.py "$D/S02/pacific_coda_data.csv"
 
 It prints the same implementation check, per-clan counts, verdicts, field-effort splits, exact-one counts, post hoc counts, six misses and heterogeneity statistic 4.212. Its random draws differ, so expect permutation p = 0.2835 and an SH bootstrap interval of 1.00 to 14.33 instead of 2.00 to 14.33. Neither enters the verdict. Both scripts expect the S02 table with SHA-256 `96bbf264…` at `$D/S02/`.
 
+## Companion-date intake gate and arrival-gap separation floor
+
+[Plan](companion-intake-plan.md) · [support audit](companion_support.py) · [synthetic power check](companion_power.py) · [arrival-gap floor](arrival_gap_floor.py) · [theory](../theories/current/companion-addressee.md).
+Keep external inputs outside the checkout. Download [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) and [S82R Results.xlsx](../SOURCES.md#s82r-recording-identifiers) into `$D/S82R`. Both scripts verify pinned SHA-256 hashes and keep real acoustic form-vs-companion distances strictly blind.
+
+```sh
+python3 -I experiments/companion_support.py --self-test
+python3 -I experiments/companion_power.py --self-test
+python3 -I experiments/arrival_gap_floor.py --self-test
+# Full blind support & synthetic power audit (requires openpyxl and numpy):
+python3 -I experiments/companion_support.py "$D/S82R"
+python3 -I experiments/companion_power.py "$D/S82R"
+```
+
+Expect `4,930` historical rows (`3,291` anonymous `IDN=0` + `20` excluded ambiguous/malformed IDs [`14` `6070/6068`, `4` `59871`, `1` `5981/5978`, `1` `59871?`] → `1,619` eligible → `1,617` attributed across `23` whales after dropping `2` exact cross-ID gap duplicates), `709` calls across `26` dates with a same-`REC` co-caller, `297` calls / `4` callers (all Unit F) / `14` dates with within-year changing companion sets, and `0` dates with changed labels under synchronized whole-date blocks. Under synthetic forms (`999` shuffles, `2,000` trials, 30-day drift controlled), expect null pass rates `5.45%` (independent) and `4.55%` (30-day drift), and 1 SD detection rates `52.90%` (100% listing), `35.30%` (70% listing), and `16.45%` (35% listing). The arrival-gap separation floor check reproduces `501.669 m` (`#68` pooled A–D), `205.051 m` (16-choice & 81-choice cycle-slip minimum), `426.426 m` (`F01` Jan 2), `956.95 m/s` single-emitter speed floor, and rejects the `#43` `S06` file 005 fixture (`59.6667 ms > 58.143 ms`).
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
