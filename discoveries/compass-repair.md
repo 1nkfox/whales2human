@@ -21,11 +21,14 @@ The last tag has another fault: the strength of its field varies by 14%, against
 
 ## What the error does
 
-| Below 100 m, published against repaired | 106b | 114b | 119b | 119a, sound |
+| Below 100 m and pitched less than 60°, published against repaired | 106b | 114b | 119b | 119a, sound |
 | --- | --- | --- | --- | --- |
 | Heading wrong by, median | 52° | 73° | 46° | 0° |
 | Median turn in 10 s | 24.0°, truly 11.5° | 20.1°, truly 9.3° | 10.7°, truly 7.1° | 10.3°, 10.3° |
 | Turns over 10° to the published side | 58% | 34% | 42% | 100% |
+
+We leave steep swimming out, because heading means little there. With it the headings are wrong by 49°, 51° and 34°, and 61%, 51% and 59% of turns go to the published side.
+@YevgeniyMovsesov, who [repeated the check](https://github.com/DenisSergeevitch/whales2human/pull/1613) with separate code on two of the tags, noticed that our table did not name this limit. The same recount warns that the size of the error proves nothing: turning an axis of a sound tag moves its heading by 41°. The evidence for a fault is the first table.
 
 So the side of a published turn is close to a coin toss. Depth, pitch and the size of a roll are not affected.
 

@@ -115,6 +115,12 @@ def turns(files):
                 repair(e, axis)
             new[axis] = e["head"].ravel()
             x = abs(wrap(new[axis] - given))[ok & np.isfinite(new[axis])]
+            if axis == "mag":
+                deep = (d["p"].ravel() > 100) & np.isfinite(new[axis])
+                y = abs(wrap(new[axis] - given))[deep]
+                g, m = (wrap(h[100:] - h[:-100])[deep[100:] & deep[:-100]] for h in (given, new[axis]))
+                k = abs(m) > 10
+                print(f"{f.name[:9]} with steep swimming: heading wrong by a median {np.median(y):.0f} degrees, turn over 10 s on the same side in {np.mean(np.sign(g[k]) == np.sign(m[k])):.0%}")
             print(f"{f.name[:9]} {axis}: heading wrong by a median {np.median(x):.0f} degrees (quartiles {np.percentile(x, 25):.0f} to {np.percentile(x, 75):.0f}), over 90 in {np.mean(x > 90):.0%}")
         for w in (5, 10, 60):
             g, m, c = (wrap(h[w * fs:] - h[:-w * fs]) for h in (given, new["mag"], new["acc"]))
