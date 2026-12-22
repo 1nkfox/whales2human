@@ -29663,6 +29663,62 @@ uses frequencies from 178 five-click S03 sequences in a hypothetical
 stress test of three cues.
 Its stress lines give the minimum then maximum gain over history.
 
+## Coda 1552
+
+[Report](../theories/failed/coda-1552.md) · [Plan](https://github.com/weals-theater/whales2human/blob/bad020b4720dfea4d8c76072c5991cd61f7ef434/experiments/atlantic-gap-transfer-plan.md)
+
+Run from the repository root with Python 3.11+ and NumPy. Set CLICKS to the original [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt at f35af43 and D to an existing scratch directory outside Git. Both paths verify SHA-256 266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2. Terms unclear, use locally. Nominal seconds come from the [overlap table](../theories/failed/buzz-mean.md#two-azores-windows-to-look-for).
+
+```sh
+python3 -IB experiments/coda_1552.py "$CLICKS" > "$D/atlantic"
+python3 -IB experiments/coda_1552_check.py "$CLICKS" > "$D/scan"
+grep '^case ' "$D/atlantic" | diff -u - "$D/scan"
+grep -E '^(flow 0 0|score 0 |mean|no_span 0 0)' "$D/atlantic"
+```
+
+Expect 6,661 identical test case lines at seven clock settings. Each lists second-instrument shift, date, ordered pair suffixes, decision ns relative to the first instrument, B outcome and losses for constant, B, context, gap and rotation. The check uses relative origins, a forward scan and binary least squares with penalty rows. Flow gives shift, copy exclusion, date, direction, kept and exclusions for span, B, depth and possible copies. Score gives shift, exclusion, date, n, breaks, five losses. Mean summarizes gap minus context and date omissions, +.000695 for the nominal four dates. No_span removes the retrospective input.
+
+Run the added check from the repository root. Set TRAIN to [S299R](../SOURCES.md#s299r-regular-search-trains) Supplement_data.csv, revision e454459. To reproduce the active-only cutoff, remove the NS label from the filter and change the two expected seconds to 89693 and 117172.
+
+```sh
+PYTHONPATH=experiments python3 -B - "$CLICKS" "$TRAIN" <<'PY'
+from pathlib import Path
+import csv,sys
+from datetime import datetime
+from hashlib import file_digest
+import numpy as np
+from coda_1552 import sample, tracks, S, losses
+path = Path(sys.argv[2])
+with path.open('rb') as f:
+    assert file_digest(f,'sha256').hexdigest()=='6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d'
+first = {}
+with path.open(newline='') as f:
+    for r in csv.DictReader(f):
+        if r['ind'] not in ('sw17_182a','sw17_182b','sw17_186a','sw17_186b'):
+            continue
+        if r['ExposureType'] in ('CAS','HPS','MPS','NS'):
+            d = r['ind'][2:-1]
+            start = datetime.strptime('20'+d,'%Y_%j')
+            t = int((datetime.fromisoformat(r['GMTtime'])-start).total_seconds())*S
+            first[d] = min(t,first.get(d,t))
+assert first=={'17_182':80562*S,'17_186':101679*S}
+data = dict(tracks(Path(sys.argv[1])))
+rows = sample(data,0,0)
+keep = [r for r in rows if r[0] not in first or r[2]<first[r[0]]]
+print('pre_flag',len(rows)-len(keep),sum(r[0] in first for r in keep))
+loss = losses(keep)
+delta = []
+for day in sorted(set(r[0] for r in keep)-first.keys()):
+    mask = [r[0]==day for r in keep]
+    values = loss[mask].mean(0)
+    delta.append(values[3]-values[2])
+    print('pre_day',day,sum(mask),f'{delta[-1]:+.8f}')
+print('pre_mean',f'{np.mean(delta):+.8f}')
+PY
+```
+
+With the 256 training decisions before the first flagged train, the mean penalty grows to +.004390 and three dates lose.
+
 ## Predicting delayed sound
 
 [T-991 plan](echo-shape-plan.md) · [Report](../theories/failed/echo-shape.md)

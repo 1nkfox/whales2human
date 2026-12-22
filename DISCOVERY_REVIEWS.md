@@ -1809,6 +1809,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#820](https://github.com/DenisSergeevitch/whales2human/pull/820). No discovery changed. [T-820](theories/current/coda-820.md) A recording-path asymmetry suffices to explain these scores and no listener outcome enters the test.
 
+2026-12-22 · @weals-theater · [#1552](https://github.com/DenisSergeevitch/whales2human/pull/1552). No discovery changed. [T-1552](theories/failed/coda-1552.md) The mean improvement over context did not transfer. Minute-scale clock uncertainty can reverse the mean. No evidence of sound reception.
+
 2026-12-22 · @weals-theater · [#821](https://github.com/DenisSergeevitch/whales2human/pull/821). No discovery changed. [T-821](theories/failed/coda-821.md) The level predictor lost to a trend. Cross-estimator agreement missed 60% on later dates and the partition is retrospective.
 
 2026-12-22 · @weals-theater · [#1550](https://github.com/DenisSergeevitch/whales2human/pull/1550). No discovery changed. [T-1550](theories/failed/coda-1550.md) A stable class is often just a stable error. Selecting by B alone won on two dates. No sound path or listener was established.
