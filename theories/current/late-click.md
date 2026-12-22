@@ -2,7 +2,7 @@
 
 **A little, and the link behind it held in a new whale.** A hunting sperm whale clicks with an even beat and pauses every minute or two. When a click comes 10 to 40% late, a pause follows 2.7 times as often as usual. When it comes on time or slightly early, half as often. The step from on time to 5 to 40% late points the same way in 147 of 148 tagged whales. As a forecast for places it has not seen, lateness adds little: the area under the curve goes from .713 to .733 (+.019, −.002 to +.039). Eight of 100 alarms are right, against one by chance and five without lateness. By our rule that forecast is undecided. **The link itself was then predicted for whales outside these data. One such sperm whale was found, and there a pause follows a late click 5.7 times as often as one on time (4.2 to 8.0).** Risso's dolphins lean the same way, undecided. **Pauses seem to be of two kinds:** announced by a late click, after long series and with a calm body, and abrupt ones, after shorter series with more turning.
 
-2026-12-23 · exploratory, then one frozen prediction on a new whale · @boris-timofeenko · [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767) · follows [T-1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/late-click/plan.md) in [94a0f50](https://github.com/boris-timofeenko/whales2human/commit/94a0f505c0d8c55f0ae5fad5734a1455f89a8189), before any forecast was scored, [second plan](../../experiments/late-click/plan-2.md) in [a3956c4](https://github.com/boris-timofeenko/whales2human/commit/a3956c4e6bd827f54ea7bd1a2aa5e282a31bf403), before a late gap was compared with a pause in the new records, [third plan](../../experiments/late-click/plan-3.md) in [561f7f1](https://github.com/boris-timofeenko/whales2human/commit/561f7f1a4acb8e52d445fe1cbb4ce78a23a03251), before any movement near a pause was measured, [fourth plan](../../experiments/late-click/plan-4.md) in [8aeb9f9](https://github.com/boris-timofeenko/whales2human/commit/8aeb9f922baa68cc927a3485fed1e1f039713d73), before pauses at the bottom were compared · [Output](../../experiments/late-click/results/)
+2026-12-23 · exploratory, then one frozen prediction on a new whale · @boris-timofeenko · [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767) · follows [T-1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/late-click/plan.md) in [94a0f50](https://github.com/boris-timofeenko/whales2human/commit/94a0f505c0d8c55f0ae5fad5734a1455f89a8189), before any forecast was scored, [second plan](../../experiments/late-click/plan-2.md) in [a3956c4](https://github.com/boris-timofeenko/whales2human/commit/a3956c4e6bd827f54ea7bd1a2aa5e282a31bf403), before a late gap was compared with a pause in the new records, [third plan](../../experiments/late-click/plan-3.md) in [561f7f1](https://github.com/boris-timofeenko/whales2human/commit/561f7f1a4acb8e52d445fe1cbb4ce78a23a03251), before any movement near a pause was measured, [fourth plan](../../experiments/late-click/plan-4.md) in [8aeb9f9](https://github.com/boris-timofeenko/whales2human/commit/8aeb9f922baa68cc927a3485fed1e1f039713d73), before pauses at the bottom were compared, [fifth plan](../../experiments/late-click/plan-5.md) in [0580629](https://github.com/boris-timofeenko/whales2human/commit/0580629b393dea94271d070a898b18a4b48e9ae5), before the length of a series was compared with depth · [Output](../../experiments/late-click/results/)
 
 ## Why ask
 
@@ -90,9 +90,24 @@ Looked at after the third score, pauses that a late click announces seemed to di
 
 **Both planned parts hold.** The phase of the dive does not explain them. 4,771 bottom pauses are announced and 1,288 are abrupt. Counting gaps from 5% early to 2% late as abrupt changes little.
 
-A plain story fits. An *announced* pause is routine: a long series, a calm body, a click that comes late, a short stop. That is what a refill of air would look like. An *abrupt* pause cuts a shorter series in full beat while the body turns more, and lasts longer. Something else may have called for it. The story is ours. The data show the two kinds and not their causes.
+A plain story seemed to fit. An *announced* pause is routine: a long series, a calm body, a click that comes late, a short stop. That is what a refill of air would look like. (The fifth plan below does not bear this out.) An *abrupt* pause cuts a shorter series in full beat while the body turns more, and lasts longer. Something else may have called for it. The story is ours. The data show the two kinds and not their causes.
 
 These are the tags that gave the idea. The plan takes out a rival and does not add new whales.
+
+## Are the announced pauses for air? Not shown
+
+Pressure squeezes the air that drives the clicks. If announced pauses are refills, their series should shorten with depth more steeply than those before abrupt ones. A fifth plan asked for that over all phases of the dive below 100 m, 14,429 announced and 4,238 abrupt pauses. The figure is the slope of ln clicks on ln pressure. If air alone set the length it would be −1.
+
+| | Announced | Abrupt | Difference |
+| --- | ---: | ---: | ---: |
+| **Planned, all phases** (97.5%) | **−.31 (−.60 to −.19)** | −.18 (−.30 to −.09) | **−.13 (−.35 to −.02)** |
+| Second program, medians by tag | −.93 | −.62 | −.20 (−.44 to −.02) |
+| Afterwards: series after a pause, bottom of the dive (95%) | −.51 (−.77 to −.39) | −.67 (−.99 to −.40) | +.16 (−.03 to +.32) |
+| Afterwards: hardly rising or sinking (95%) | −.37 | −.58 | +.20 (+.08 to +.30) |
+
+**The frozen rules held, and the reading does not.** Once the phase of the dive is taken out the difference is gone or turns round. Abrupt pauses are common on the way down, where series are short for other reasons, and that flattened their slope. We should have planned for that, since the fourth plan was made for the same trap.
+
+**What stands: air seems to limit all series.** At the bottom both kinds get shorter with depth, much as Wahlberg reported in 2002 for a few whales. In series that began after a pause, whales make about 145 clicks before an announced pause at 300 to 500 m, 127 at 500 to 700 m, 97 at 700 to 900 m and 78 below 900 m. Before abrupt pauses it is 125, 117, 85 and 67. So the late click does not single out the pauses for air. What sets the two kinds apart is open again.
 
 ## What it may mean
 
@@ -103,7 +118,7 @@ These are the tags that gave the idea. The plan takes out a rival and does not a
 ## What to test next
 
 1. The same prediction on more new sperm whales: a ratio of 2 or more in three quarters of the tags with 10 pauses. One of one so far.
-2. Two kinds of pause on new whales, by the fourth plan. If the announced ones are for air, they should come after fewer clicks at greater depth, more steeply so than abrupt ones.
+2. Two kinds of pause on new whales, by the fourth plan. The idea that only the announced ones are for air was tested and is not shown.
 3. More dolphins, or porpoises, with 100 pauses in each tag. Prediction: above 1 and below the 4.9 of sperm whales.
 
 ## Limits

@@ -49,3 +49,15 @@ python3 -I experiments/late-click/bottom_check.py "$D/clall.txt" "$D/S06"
 ```
 
 Expect −11.6% (−16.4 to −5.6) for turning and +13.1% (+7.1 to +20.6) for the length of the series, −12.3% and +14.5% in the second program.
+
+## Air and depth
+
+[Fifth plan](plan-5.md).
+
+```sh
+python3 -I experiments/late-click/air.py "$D/clall.txt" "$D/ListOfTagsUsed.txt" --real
+python3 -I experiments/late-click/air_check.py "$D/clall.txt"
+python3 -I experiments/late-click/air_after.py "$D/clall.txt" "$D/ListOfTagsUsed.txt"
+```
+
+Expect −0.308, −0.183 and a difference of −0.125 (−0.353 to −0.021). `air_after.py` was written after the score. It shows that the difference comes from the phase of the dive: +0.16 at the bottom.
