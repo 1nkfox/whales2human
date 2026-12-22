@@ -10079,3 +10079,25 @@ shifts at least as good. The checker reports 216, 36, 144 and 93
 worse predictions. In the CSV after the summary, filter negative
 `gain` for every miss. `row` and `repeat_row` are B and A R row names.
 
+## Overdue beat
+
+[PR #519](https://github.com/DenisSergeevitch/whales2human/pull/519) · [Report](../theories/failed/overdue-beat.md) · [Plan](overdue-beat-plan.md) ·
+[Challenges](overdue-beat-audit.md). Use the [S01](../SOURCES.md#s01-dominica-dialogues)
+file above and [S19A](../SOURCES.md#s19a-retagged-deployment). Tested
+with Python 3.12 and NumPy 2.3.5 (only the audit and tests need NumPy).
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB experiments/test_overdue_beat.py
+python3 -IB experiments/overdue_beat.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/overdue.json"
+python3 -IB experiments/overdue_beat_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/overdue-audit.json"
+```
+
+No manual annotations. Keep the generated case lists private. Expect
+154 timed out of 232 decisions, 17.24 / 20.16 / 19.48 ms for B / always /
+conditional. The 33 timed on sw103a give 13.67 / 22.77 / 14.45 ms.
+The audit gives development Brier scores of 0.02699 and 0.02740.
+

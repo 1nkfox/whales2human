@@ -535,3 +535,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#518](https://github.com/DenisSergeevitch/whales2human/pull/518). No discovery changed. [T-518](theories/failed/buzz-velocity.md) raised vertical speed forecast error on all four reused pairs. No listener check passed.*
 
+*Reviewed 2026-12-21 by @eugeneasib ([PR #519](https://github.com/DenisSergeevitch/whales2human/pull/519)). No discovery changed. The [overdue beat test](theories/failed/overdue-beat.md) concerns a click inside an ongoing series. The two timing forecasts lost to B’s own rhythm and do not change the W03 onset constraint.*
+
