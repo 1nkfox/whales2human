@@ -1,4 +1,4 @@
-# TRACK · Read from pressure, some tagged pairs dive in step. Pairs tagged on the same day need not
+# T-1363 · Read from pressure, some tagged pairs dive in step. Pairs tagged on the same day need not
 
 **Five dates that [#1351](https://github.com/DenisSergeevitch/whales2human/pull/1351) scored from clicks give the same answer from pressure:** two tagged whales were deep
 in the same minutes (correlation +.41, chance .00, p = .0002). So clicks listed on two tags did not produce that result.
@@ -6,7 +6,7 @@ in the same minutes (correlation +.41, chance .00, p = .0002). So clicks listed 
 **Three dates it did not use show nothing** (-.05, p = .64). Their clocks come from the tag-on log and not from a sound both tags
 heard, so these pairs were not picked for having been together.
 
-@tutaf with Claude Opus 5.6 · PRLINK · [plan, committed before the score](../../experiments/dive-in-step/plan.md) ·
+@tutaf with Claude Opus 5.6 · [#1363](https://github.com/DenisSergeevitch/whales2human/pull/1363) · [plan, committed before the score](../../experiments/dive-in-step/plan.md) ·
 [output](../../experiments/dive-in-step/output.txt) · [replay](../../experiments/README.md#dive-in-step). The five dates are reused, so that part is exploratory.
 
 ## The score
@@ -34,7 +34,7 @@ A minute is deep if the whale's median depth is 200 m or more. Depth comes from 
 
 The last two columns count the most matches at any one clock. Three or four click patterns is what a wrong clock gives too.
 
-**The pairs that share sounds are the pairs in step.** We saw this after the score. It runs partly in a circle: whales that surface and
+**The five pairs that share the most sounds are the five in step.** We saw this after the score. It runs partly in a circle: whales that surface and
 dive together are more likely to hear each other. So a pair picked because both tags heard the same sound is already likely to be in
 step, and +.41 describes such pairs, not any two whales tagged that day.
 
