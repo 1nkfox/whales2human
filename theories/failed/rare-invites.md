@@ -64,14 +64,14 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 
 Held-out cases where adding the cue changed the loss most, at most one per date. Rows count the header as 1. Negative means a better forecast. Every role is a local label, so which animal called, and whether it heard the cue, is unresolved in all of them.
 
-| Cue | Row | Tag, role, clicks | Cue value | Outcome | Loss change |
-| --- | ---: | --- | ---: | ---: | ---: |
-| hurt | 400 | sw061b, role 1, 17 | +7.097 | 0 | +0.1621 |
-| hurt | 1362 | sw078a, role 2, 21 | +5.441 | 1 | +0.0315 |
-| hurt | 1685 | sw085a, role 2, 20 | +5.231 | 1 | +0.0283 |
-| helped | 404 | sw061b, role 1, 18 | +5.998 | 1 | −0.1814 |
-| helped | 1408 | sw078a, role 7, 13 | +6.645 | 0 | −0.0269 |
-| helped | 1690 | sw085a, role 2, 20 | +5.231 | 0 | −0.0187 |
+| Cue | Row | Tag, role, clicks | Cue value | Outcome | Baseline loss | With cue | Change |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| hurt | 400 | sw061b, role 1, 17 | +7.097 | 0 | 0.1392 | 0.3013 | +0.1621 |
+| hurt | 1362 | sw078a, role 2, 21 | +5.441 | 1 | 0.4043 | 0.4357 | +0.0315 |
+| hurt | 1685 | sw085a, role 2, 20 | +5.231 | 1 | 0.3791 | 0.4075 | +0.0283 |
+| helped | 404 | sw061b, role 1, 18 | +5.998 | 1 | 0.4598 | 0.2784 | −0.1814 |
+| helped | 1408 | sw078a, role 7, 13 | +6.645 | 0 | 0.1753 | 0.1484 | −0.0269 |
+| helped | 1690 | sw085a, role 2, 20 | +5.231 | 0 | 0.1723 | 0.1536 | −0.0187 |
 
 ## Independent check
 
