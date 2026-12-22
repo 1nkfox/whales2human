@@ -1037,3 +1037,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#848](https://github.com/DenisSergeevitch/whales2human/pull/848). No discovery changed. [T-848](theories/failed/two-recordings.md) tests recording selection on already catalogued types. No new recipient evidence.*
 
+*Reviewed 2026-12-21 in [#852](https://github.com/DenisSergeevitch/whales2human/pull/852). No discovery changed. [Six gap correlations](theories/failed/gap-covariance.md) failed to improve year-weighted catalogue agreement over a shared correlation. This tests label reconstruction on reused recordings.*
+

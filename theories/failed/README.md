@@ -359,5 +359,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-846 · Own history predicts shape spread better](code-spread.md) | Error .01030 vs .00966 for the pooled history across 21 dates. | Compare with unit peers and equalize observation effort. |
 | [T-847 · Rhythm identifies a moved shared mark](copied-mark.md) | 66.69% at 10 ms versus 52.69% for midpoint, below 70% on six dates. | Check signed offsets against independently resolved clicks. |
 | [T-848 · Two recordings and two dates](two-recordings.md) | The two-day gain was 0.39 points against a two-point target. | Retire this rule. Match duration and caller coverage across days. |
+| [T-852 · Six gap correlations](gap-covariance.md) | Year-weighted agreement with Pacific types was 61.82% vs 62.46% with a single shared correlation. | Keep the shared control. Freeze labels before testing independent recordings. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -18694,3 +18694,27 @@ errors and pair scores. No manual choices.
 
 [T-848 method and results](../theories/failed/two-recordings.md) · Using openpyxl 3.1.5 and D set to the directory of [S01](../SOURCES.md#s01-dominica-dialogues) and [S82R](../SOURCES.md#s82r-recording-identifiers), run `python3 -I experiments/two_recordings.py "$D/DominicaCodas.csv" "$D/Results.xlsx"`. Expect 27 matched unit-days, 66.48% vs 66.08%.
 
+## One correlation or six
+
+[T-852 plan](gap-covariance-plan.md) · [Report](../theories/failed/gap-covariance.md)
+· [Source S02](../SOURCES.md#s02-pacific-codas).
+
+Set F to [Pacific coda data V2](https://osf.io/download/9hwmj/?version=2)
+and D to an existing private directory outside the checkout. Use Python
+3.10+ and NumPy 1.24+ in the interpreter environment. Tested with
+CPython 3.14.6 and NumPy 2.5.5. Both scripts verify the input SHA-256.
+No manual matching is needed.
+
+```sh
+python3 -IB experiments/gap_covariance.py "$F" --details "$D/gaps.tsv"
+python3 -IB experiments/gap_covariance_check.py "$F" "$D/gaps.tsv"
+```
+
+Use a new path for gaps.tsv. It lists variant, CSV line including
+the header in the count, type and four predictions. Keep it local.
+Expect 6,631 cases, 184 dates and 21 years. Full minus shared agreement
+is −0.006344855 in log seconds, +0.012929234 in seconds and −0.000025938
+on 4,738 cases trained only on earlier years. The second calculation
+uses Cholesky solves and the two eigenspaces of the equal-correlation
+matrix. It checks every prediction and recomputes the means.
+
