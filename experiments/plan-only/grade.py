@@ -84,10 +84,15 @@ def main():
         for t, value, ok in items:
             if not ok:
                 print(f"      {t['quantity']}: published {t['published']}, blind {value or 'none'}")
-    sample = [g for rank, g in grades.items() if rank != CONTROL]
     print("control", grades[CONTROL])
-    print("same verdict", wilson(sum(g in "AB" for g in sample), len(sample)))
-    print("every number", wilson(sample.count("A"), len(sample)))
+    for label, left_out in (("12 plans", {CONTROL}), ("without rank 13", {CONTROL, "13"})):
+        sample = [g for rank, g in grades.items() if rank not in left_out]
+        numbers = [ok for rank, items in checks.items() if rank not in left_out
+                   for t, _, ok in items if t["kind"] != "verdict"]
+        print(label)
+        print("  same verdict", wilson(sum(g in "AB" for g in sample), len(sample)))
+        print("  every number", wilson(sample.count("A"), len(sample)))
+        print(f"  numbers that agree {sum(numbers)}/{len(numbers)}")
     published = {(r["rank"], r["quantity"]): r["published"] for r in rows("targets.csv")}
     print("signed effects")
     print("same sign in {} of {} plans".format(*signs(published, blind)))

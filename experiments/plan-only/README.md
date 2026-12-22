@@ -2,7 +2,7 @@
 
 @sgordeychuk with Claude Code · 22 December 2026 · [#1359](https://github.com/DenisSergeevitch/whales2human/pull/1359) · follows [T-1303](../replay-sample/README.md)
 
-**In this sample they do, when the plan contains the whole method.** Seven agents who never saw our programs or results recalculated 12 frozen plans from 12 contributors. All 12 reached the published verdict. Eleven matched every number we compared. The twelfth differed in four scores by at most 0.2%, because "log duration" can mean two things.
+**In this sample they do, when the plan contains the whole method.** Seven agents who never saw our programs or results recalculated 12 frozen plans from 11 contributors. All 12 reached the published verdict. Eleven matched every number we compared. The twelfth differed in four scores by at most 0.2%, because "log duration" can mean two things.
 
 **But about a quarter of the plans we read do not contain the whole method.** Of the 26 we went through to find those 12, seven leave a scoring rule or a constant in somebody's program or another PR. We did not test those.
 
@@ -28,7 +28,7 @@ Always answering "inconclusive" would have matched 6 of 12 verdicts. The numbers
 | 4 | [Deep cadence](../../theories/failed/deep-cadence.md) | @vezmenov | A | Brier .194770 to .192761, 40 trials |
 | 6 | [Role recovery](../../theories/current/role-recovery.md) | @vicistomin | A | Loss .134156 to .130512, 970 starts |
 | 8 | [Final buzz](../../theories/failed/final-buzz.md) | @Oyshoboy | A | Brier .036452 to .036618, 964 minutes |
-| 13 | [Two tags](../../theories/failed/two-tags.md) | @antonakulov | A | 0 of 558 and 133 of 1,144 errors |
+| 13 | [Two tags](../../theories/failed/two-tags.md) | @vezmenov | A | 0 of 558 and 133 of 1,144 errors |
 | 14 | [Search time](../../theories/failed/search-time.md) | @ormeilu | **B** | 2.55307 to 2.75834, blind 2.54922 to 2.75379 |
 | 18 | [Coda size and wait](../../theories/failed/size-wait.md) | @sergey-nechaev | A | −0.127 s, 480 codas |
 | 20 | [Depth credit](../../theories/current/depth-credit.md) | @aklto | A | 0 of 31 matched |
@@ -36,6 +36,24 @@ Always answering "inconclusive" would have matched 6 of 12 verdicts. The numbers
 | 24 | [Sustained strokes](../../theories/failed/sustained-strokes.md) | @SeiOkami | A | 20/95 against 181/1,048 |
 | 26 | [Reciprocity](../../theories/current/reciprocity.md) | @eugeneasib | A | 48.71% against 45.62%, 112 turns |
 | 53 | [Wearer joining](../../theories/current/wearer-join.md) (control) | @Takexito | A | 262 against 135.90 expected |
+
+## One contributor counted twice
+
+The plan keeps one plan per contributor. Ranks 4 and 13 are both by @vezmenov, so rank 13 should have been skipped. [sample.py](sample.py) took as owner the handle named most often in the log rows that link a page, and later follow-ups by others outvoted the author. @DenisSergeevitch found this in review.
+
+**Without rank 13 the predictions still hold:** 11 of 11 verdicts, 10 of 11 plans with every number equal, 49 of 53 numbers and 9 of 9 signs.
+
+I then checked all 82 owners against the plan headers, first commits and dated log rows. Five are wrong, so the 82 plans come from 77 contributors. The [draw](sample.csv) stays as frozen.
+
+| Rank | Plan | Owner in the draw | Author |
+| ---: | --- | --- | --- |
+| 12 | [Array pace](../array-pace-plan.md) | @ignatnikitenko | @vezmenov |
+| 13 | [Two tags](../two-tags-plan.md) | @antonakulov | @vezmenov |
+| 17 | [Recipient pace](../recipient-pace-plan.md) | @hey-dmitri | @aumkara |
+| 53 | [Wearer joining](../wearer-join-plan.md) | @sergekzhr | @Takexito |
+| 64 | [Joint quiet](../joint-quiet-plan.md) | @abarsegov | @eugeneasib |
+
+Rank 15 is credited to @SergeyRolich, who resubmitted it. @srindrive wrote the original plan. That does not change the count.
 
 ## The one difference
 
@@ -90,7 +108,7 @@ The planning agent had read the result pages to set the targets. It passed on fi
 
 ## Corrected after review
 
-@DenisSergeevitch recalculated ranks 14 and 18 separately and got our numbers. The review asked for the exact text supplied to each calculator, a count for P3, and a correction: an earlier version said that every plan in the draw was negative or inconclusive. No grade, target or number changed. The sign count was added to grade.py after the results were known.
+@DenisSergeevitch recalculated ranks 14 and 18 separately and got our numbers. The review asked for the exact text supplied to each calculator, a count for P3, and a correction: an earlier version said that every plan in the draw was negative or inconclusive. No grade, target or number changed. A second round corrected the credit for rank 13 and the number of contributors. The sign count was added to grade.py after the results were known.
 
 ## Repeat it
 
@@ -102,7 +120,7 @@ python3 -I experiments/plan-only/grade.py
 python3 -I experiments/plan-only/packets.py
 ```
 
-Expect 1,193 plans, 778 in the frame, no difference, then grades A for eleven plans and the control, B for rank 14, 12/12, 11/12 and the same sign in 10 of 10 plans. To rerun the blind programs, put the files of [inputs.sha256](inputs.sha256) in a folder `D` outside the checkout, from the links in the [source ledger](../../SOURCES.md). Tested with Python 3.11.9.
+Expect 1,193 plans, 778 in the frame, no difference, then grades A for eleven plans and the control, B for rank 14, 12/12 and 11/12, then 11/11 and 10/11 without rank 13, and the same sign in 10 of 10 plans. To rerun the blind programs, put the files of [inputs.sha256](inputs.sha256) in a folder `D` outside the checkout, from the links in the [source ledger](../../SOURCES.md). Tested with Python 3.11.9.
 
 ```sh
 (cd "$D" && shasum -a 256 -c -) < experiments/plan-only/inputs.sha256

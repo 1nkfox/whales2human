@@ -2,6 +2,10 @@
 
 Usage: python3 -I experiments/plan-only/sample.py [COMMIT]
 Run from the root of a full clone. Standard library only.
+
+The owner is the handle named most often in log rows that link the page. Review
+showed that this is wrong for ranks 12, 13, 17, 53 and 64. The draw is kept as
+frozen. See "One contributor counted twice" in README.md.
 """
 import collections
 import csv
