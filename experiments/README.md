@@ -10524,3 +10524,28 @@ credits, two scored trials with 8.5775 ms mean saving. The checker
 prints 53.2167, 44.6392 and 52.9442 ms for repetition, actual cue and
 swapped cue. The post hoc B-only comparison gives 44.5167 ms.
 
+## T-540 Next opening order
+
+[Question and results](../theories/current/coda-order.md) · [Replay plan](coda-order-plan.md) · [Python code](coda_order.py)
+
+Place the linked [S82R workbook](../SOURCES.md#s82r-recording-identifiers) and
+[S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) outside the checkout.
+Run from the repository root with Python 3.13, standard library only.
+
+```sh
+python3.13 -I experiments/coda_order.py ../Results.xlsx ../sperm-whale-dialogues.csv
+```
+
+The script verifies both SHA-256 values. Expect 161 runs, 1,169 calls,
+1,008 links, 140 bouts, 12 callers, 11 dates and 487 repeats. The recorded
+gain is 0.358712 bits per transition versus 0.189973 shuffled. Each
+control prints its mean and 2.5th and 97.5th percentiles. No files are written.
+
+For preceding order x and next order y, count training transitions on
+all other dates. The baseline is q(y) = (count(y) + 0.5)/(N + 12).
+The update is p(y|x) = (count(x,y) + 24 q(y))/(count(x) + 24).
+Score log2(p(y|x)/q(y)). Credit all of that to the decision on repeats.
+For changes, credit log2((1 − p(x|x))/(1 − q(x))) to the decision and
+the remainder to which different order followed. Average both over all
+links using the same weights. The two terms sum to the overall gain.
+
