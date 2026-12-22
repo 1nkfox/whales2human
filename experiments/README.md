@@ -20827,3 +20827,37 @@ ordered comparisons, 38 unordered. Lines 2033 and 2318 miss the
 A-origin limit by 0.0026 ms. Two unordered matches depend on the
 onset correction under the stated rounding assumption.
 
+## Path rivals
+
+[T-976 plan](path-rivals-plan.md) · [Report](../theories/failed/path-rivals.md)
+
+Under external D place [S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment)
+and [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files in S06
+for tags 106a, 114a, 119a, 061b, 078a, 085a, 090a, 091a, 097a,
+100a, 103a and 115b from [the sensor list](translator/sensors.sha256).
+Both scripts check the input hashes. Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -IB experiments/path_rivals.py "$D"
+python3 -IB experiments/path_rivals_check.py "$D"
+```
+
+Optionally pass the sensor list path as second positional argument.
+Selection on stderr gives candidates, retained windows and exclusions.
+False uses all 137 windows, True only the first per wearer opening
+(106). Summary rows give panel, thinning, key, windows, dates, dates
+with varying cue and outcome, mean absolute errors for history,
+history plus cue, median, prior advantage, zero and same-day cue
+substitution, mean standardized slope, dates beating history, weakest
+lower resampling and omission bounds, and verdict. Day rows give
+count, errors and slope. Bounds give lower then upper resampling limits
+and minimum then maximum omission gains for history, median, prior,
+zero and substitution. Miss rows give the largest error increase over
+history, date, P and A CSV lines, outcome and both estimates. Worst
+rows use the same fields at the largest absolute cue error.
+
+Expect primary pressure drift 0.227803 to 0.230200 and all 16 rules
+failing in both panels. The separate calculation covers 274 windows
+including prior outcomes, 2,192 main and 1,696 thinned predictions
+and 49,536 and 29,760 substitutions within 1e−8.
+

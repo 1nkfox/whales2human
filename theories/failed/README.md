@@ -392,5 +392,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-958 · A feeding buzz predicts more stroke marks 16–20 minutes later](azores-strokes.md) | On the printed Azores drawings and clocks, the wearer’s own history beat the planned forecast on both dates. One start axis repeats another day’s labels. | Compare received buzzes with recorded movement on synchronized tags. |
 | [T-966 · Paired movement summaries](motion-links.md) | The training median beat all 16 forecasts of coordination between acceleration and pressure or orientation on 137 windows. | Test independently assigned sources and separate sensor estimates before inferring a response. |
 | [T-968 · Hiding one click](hidden-beats.md) | The best remaining balance lost to a shifted cue in the Pacific and the median in Dominica. | Keep two rare comparisons open for ample new data. No real click removal inferred. |
+| [T-976 · Forecasts of path advantage](path-rivals.md) | Adding the opening cue increased pressure drift error from 0.227803 to 0.230200. Only pressure retreat beat all controls, with the wrong slope. | Keep a prior forecast advantage as a control. Check movement onset before arrival on new paired tags. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -1165,3 +1165,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#974](https://github.com/DenisSergeevitch/whales2human/pull/974). No discovery changed. [Second recorder returns](theories/current/second-return.md) demonstrate sensitivity of a return annotation. No caller assignment or W03 entry timing revised.*
 
+*Reviewed 2026-12-21 in [#976](https://github.com/DenisSergeevitch/whales2human/pull/976). No discovery changed. All 16 [forecasts of path advantage](theories/failed/path-rivals.md) failed against controls or their predicted sign on reused recordings.*
+
