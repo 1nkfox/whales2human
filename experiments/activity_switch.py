@@ -343,19 +343,52 @@ def codas(records, lengths, offset, trim=False):
     return dict(out)
 
 
+def clip_screen(root):
+    durations = []
+    for manifest in ("lead-runs/clips.sha256", "lead-runs/more.sha256"):
+        for line in (HERE / manifest).read_text().splitlines():
+            h, key = line.split()
+            if key.startswith("S07/"):
+                durations.append(soundfile.info(checked(root / key, h)).duration)
+    marks = files = 0
+    for line in (HERE / "paired-opening.sha256").read_text().splitlines():
+        h, key = line.split()
+        if key.startswith("Remote/") and key.endswith(".xls"):
+            sheet = xlrd.open_workbook(checked(root / key, h)).sheet_by_index(0)
+            for i in range(sheet.nrows):
+                times = [t for t in sheet.row_values(i) if t != ""]
+                assert min(np.diff(times)) > 0
+                marks += 1
+            files += 1
+    print(
+        "S07 clips, longest, >=21 s",
+        len(durations),
+        round(max(durations), 6),
+        sum(s >= 21 for s in durations),
+    )
+    print("S62R sheets and timestamp-only rows", files, marks)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--audit", type=argparse.FileType("x"))
+    parser.add_argument(
+        "--tags-only", action="store_true", help="Only the two Norwegian minute tables"
+    )
+    parser.add_argument(
+        "--clips", action="store_true", help="Verify duration and role exclusions separately"
+    )
     args = parser.parse_args()
     print("Errors in order: B alone, context, fresh, older")
     tags = prior.read(args.root, False)
     for delta in (0, -150, 150):
         early = norway(tags, prior.EARLY, delta)
         late = norway(tags, prior.LATE, delta)
+        train = [t for rows in early.values() for t in rows]
         if not delta:
             evaluate("early", early, args.audit)
-        train = [t for rows in early.values() for t in rows]
+            original_train = train
         evaluate(f"late{delta}", late, args.audit, train)
     # #401 nonprimary overlaps. Two double deployments have a masked-out tag.
     with warnings.catch_warnings():
@@ -368,7 +401,15 @@ def main():
         assert min(counts) == 0 and max(counts) > 0
         print("same wearer baseline", names, counts)
     other = norway(tags, {s: s.split() for s in EXTRA[2:]}, 0)
-    print("other deployments, eligible only", {k: len(v) for k, v in other.items()})
+    # Post hoc, never treat these overlapping pairs as independent test groups.
+    for name, test in other.items():
+        if test:
+            loss, _, _ = score(original_train, test, np.random.default_rng(1209))
+            print("extra", name, len(test), sum(t.y for t in test), rounded(loss.mean(axis=1)))
+    if args.tags_only:
+        return
+    if args.clips:
+        clip_screen(args.root)
     calls, lengths = sources(args.root)
     for name, records in calls.items():
         for phase in (0, 1.5):

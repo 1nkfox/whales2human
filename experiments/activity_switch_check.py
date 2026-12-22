@@ -62,6 +62,23 @@ def fit(train, test, field):
     return design[n:] @ res.x
 
 
+def own_rates(tags):
+    # All earlier B-eligible targets, whether or not A qualified.
+    forecasts = {}
+    for b, tag in tags.items():
+        tm, _, ok, mark, _, depth = tag
+        states = [[1, 2], [1, 2]]
+        for i in range(5, len(tm)):
+            if reader.features(tag, i) is None or depth[i] < 20 or mark[i - 2] != mark[i - 1]:
+                continue
+            counter = states[int(mark[i - 1])]
+            forecasts[b, tm[i]] = counter[0] / counter[1]
+            if ok[i] and np.isfinite(mark[i]):
+                counter[0] += int(mark[i] != mark[i - 1])
+                counter[1] += 1
+    return forecasts
+
+
 def main():
     root = Path(sys.argv[1])
     with open(sys.argv[2]) as src:
@@ -84,18 +101,21 @@ def main():
 
     train = [r for names in reader.EARLY for r, _ in verified(early, names).values()]
     rng = np.random.default_rng(1209)
-    scores, nulls = [], []
+    scores, nulls, observed = [], [], []
+    own_history = own_rates(late)
     for names in reader.LATE:
         group = verified(late, names)
         test, expected = zip(*group.values())
         own, base = [fit(train, test, f) for f in (1, 2)]
         cells, counts = defaultdict(list), defaultdict(lambda: [1, 2])
         fresh, k, online, y, older = [], [], [], [], []
+        rates = []
         for i, ((pair, _, _), (s, _, _, target, time)) in enumerate(zip(group, test)):
             fresh.append(int(s[3] == s[-1]))
             older.append(int(s[1] == s[-1]))
             k.append(s[1:4].count(s[-1]))
             y.append(target)
+            rates.append(own_history[pair.split(">")[1], time])
             cells[pair, s[-1], k[-1], time // 1800000].append(i)
             # One other whale in each group. Each B outcome occurs only once.
             counter = counts[pair, s[-1]]
@@ -119,6 +139,8 @@ def main():
                     base + update(older),
                     logit(online),
                     logit(online) + update(fresh),
+                    logit(rates),
+                    logit(rates) + update(fresh),
                 )
             ]
         )
@@ -133,17 +155,18 @@ def main():
             shifted[:, ids] = values[(np.arange(len(ids)) - steps) % len(ids)]
         # Keep the original errors for the rotation rank to avoid optimizer tie drift.
         ref = np.asarray(expected).T
+        observed.append(np.mean(ref[1] - ref[2]))
         p = np.abs(np.asarray(y) - np.sqrt(ref[1]))
         nulls.append((ref[1] - error(logit(p) + update(shifted))).mean(1))
         print(names, len(test), sum(y), movable, np.round(scores[-1], 8).tolist())
     assert not audit
     result = np.mean(scores, axis=0)
-    gain = result[1] - result[2]
+    gain = np.mean(observed)
     print(
         "equal groups",
         np.round(result, 8).tolist(),
         "30-min shifts",
-        sum(np.mean(nulls, axis=0) >= gain - 1e-8),
+        sum(np.mean(nulls, axis=0) >= gain - 1e-12),
     )
 
 
