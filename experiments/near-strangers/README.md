@@ -1,4 +1,4 @@
-# T-NNNN · Calls of a clan near and far from strangers
+# T-1742 · Calls of a clan near and far from strangers
 
 [Result](../../theories/current/near-strangers.md) · [Plan](plan.md) · [Saved output](results/)
 

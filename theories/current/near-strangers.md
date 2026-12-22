@@ -1,8 +1,8 @@
-# T-NNNN · Does a clan show its colors more when strangers are near?
+# T-1742 · Does a clan show its colors more when strangers are near?
 
 **No sign that it does. If anything, less.** Pacific clans click in a way that gives them away. If that were a badge, it should be plainer when another clan is close. In 33 stays with another clan in the same waters within three days, calls were *less* typical of the own clan in manner than in 49 stays far from strangers: −0.60 usual spreads (−1.06 to −0.15), p = .007. That passes the limit we froze. **But we do not read it as a change of accent.** Among calls of one and the same type hardly any difference is left (−0.11, p = .64), and the calls do not move toward the clan that is near.
 
-2026-12-22 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1709](https://github.com/DenisSergeevitch/whales2human/pull/1709) · [Plan](../../experiments/near-strangers/plan.md) in [b07d960](https://github.com/boris-timofeenko/whales2human/commit/b07d960634c272e07bde222c1d5aaf929fbe60d5), before calls near and far were compared · [Output](../../experiments/near-strangers/results/)
+2026-12-22 · exploratory · @boris-timofeenko · [#1742](https://github.com/DenisSergeevitch/whales2human/pull/1742) · follows [T-1709](https://github.com/DenisSergeevitch/whales2human/pull/1709) · [Plan](../../experiments/near-strangers/plan.md) in [b07d960](https://github.com/boris-timofeenko/whales2human/commit/b07d960634c272e07bde222c1d5aaf929fbe60d5), before calls near and far were compared · [Output](../../experiments/near-strangers/results/)
 
 ## Why ask
 
