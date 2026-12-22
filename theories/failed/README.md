@@ -290,6 +290,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-180 · One whale stops soon after another](gulf-click-clock.md) | None of three early exits predicted a second stop. | Resolve the timing conflict before comparing groups. |
 | [T-95 · Delayed buzz on new tags](delayed-buzz.md) | Two of four pairs lost. Shifting the cue often did as well or better. | Separate a shared rate from precise timing. |
 | [T02 · Hawaiian receiver check](hawaii-witness.md) | The two five-pulse histories were 6.73 s apart. | Localize four scattered arrivals that did interleave. |
+| [T02 · Can subtraction confirm a quieter click?](array-shadow.md) | 29.1% detected vs 75% required. Changing only the reference flipped 433 decisions. | Check the timing on a held-out receiver. |
 | [T-331 · Feeding depth before a descent](dive-layer.md) | Lower error on two of four pairs. Assigning the same number of marks to the deepest minutes did better overall. | Check timing against typical adjustments for each whale and measure the full dive. |
 | [T-316 · Softer search openings](search-level.md) | The cue lost on both pairs among count and rate qualified targets. | Check weak peaks in low-count trains against original audio. |
 | [T-256 · Does an interrupted whale wait longer before its next coda?](interrupted-yields.md) | Corrected gain −0.00030 on 5/7 development dates, shuffled p = 0.3497. | Knowing that C began before R's last click did not improve the forecast of a longer annotated interval. |

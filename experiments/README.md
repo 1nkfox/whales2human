@@ -5009,6 +5009,10 @@ A second calculation used calendar timestamps, a minute dictionary
 and independently solved logistic score equations. It matched every
 row and probability within .00000015, and the recalibration losses.
 
+## Array subtraction and a second click
+
+[Plan, scores and replay](array-shadow/README.md) · [Failed detector](../theories/failed/array-shadow.md). Use five pinned S08 files to test known additions on one receiver and change only the subtraction reference. The replay also checks every within-group, same-order replacement.
+
 ## Hawaii witness
 
 [Plan](hawaii-witness-plan.md) · [Results and pulse times](../theories/failed/hawaii-witness.md)
