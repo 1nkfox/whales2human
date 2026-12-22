@@ -17,3 +17,12 @@ original rule and scores. No new forecast or reserved data.
    limits in that REC and timing type. Descriptive only. Labels already
    depend on spectrum. A clean recording or independent ear cannot be
    inferred from the absence of an overlapping annotation.
+
+## After the six-edge check
+
+Every primary edge contains an overlap, and none allows both outcomes.
+Rows 1683 and 1721 have no marked overlap but miss the gap limit at
+12.7007 ms. For the planned 20 ms sensitivity only, count all opposite
+edges with neither cue overlapping any other marked series and match
+again within those edges. Report the nearest such example, without
+promoting this post hoc subset to a primary or behavioral test.
