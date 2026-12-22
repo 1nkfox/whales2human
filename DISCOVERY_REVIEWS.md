@@ -1466,4 +1466,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#223](https://github.com/DenisSergeevitch/whales2human/pull/223). The [W01 advance-warning check](theories/failed/advance-warning.md) qualifies advance warning, not the original inclusive zero-to-two result: one- or two-click alerts gave 63 in S01 and 73 in S02 (equal-date yields 49.45% and 19.58%); 195 of 285 S02 triggers occurred at the final click. The advance-warning advantage did not transfer to S02. See the [replay and breakdown](experiments/runs/2026-12-20-w01-advance-warning/README.md).*
 
+*Reviewed 2026-12-21 by @ZabelinK in [#980](https://github.com/DenisSergeevitch/whales2human/pull/980). No discovery changed. The [track comparison](experiments/track-roles.md) bounds a forecast difference under alternate labels on reused recordings. It cannot identify a listener.*
+
 *Reviewed 2026-12-20 in [#168](https://github.com/DenisSergeevitch/whales2human/pull/168). ([vowel matching](theories/current/vowel-match.md)). No discovery changed. An evidence gap: 27 units on two dates. Recipients kept their own vowel 27/27. A later mirror-control correction (first labelled, undisputed caller coda, as planned) changed only the automatic-label mirror, 10/18 → 10/19; no discovery or verdict changed.*
