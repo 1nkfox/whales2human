@@ -3,7 +3,7 @@
 import hashlib
 import re
 from decimal import Decimal as D
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 
 
@@ -43,12 +43,26 @@ def delays():
 
     earlier = published_list(r"gave N minus E of ([^\n]+?) ms\.")
     next_e = published_list(r"gives N minus E of ([^\n]+?) ms at A–D\.")
+
+    # Recompute the specific joint nearby-peak substitution requested in review.
+    peaks = re.search(
+        r"Other detected peaks within 30 ms of E were at "
+        rf"A ({NUMBER}), C {NUMBER} and D ({NUMBER}) ms\. "
+        rf"For N they were at A ({NUMBER}) and",
+        report,
+    )
+    if not peaks:
+        raise ValueError("Published nearby-peak shifts missing")
+    a_e, d_e, a_n = map(D, peaks.groups())
+    nearby = pooled.copy()
+    nearby["A"] = tuple(value + a_n - a_e for value in pooled["A"])
+    nearby["D"] = tuple(value - d_e for value in pooled["D"])
     return {
         "selected pooled": pooled,
         "selected elements": elements,
         "earlier reversal": earlier,
         "next E": next_e,
-    }
+    }, nearby
 
 
 def score(intervals, budget):
@@ -81,7 +95,7 @@ def audit(name, intervals):
         common_lag_budget = nominal_span / 2
         e_to_n_budget = max(D(0), max(-hi for _, hi in kept.values()))
         n_to_e_budget = max(D(0), max(lo for lo, _ in kept.values()))
-        for budget in (D(0), D(10)):
+        for budget in (D(0), D(10), D(30)):
             span, negative, positive, shifts = score(kept, budget)
             shift_text = f"({shifts[0]} .. {shifts[1]})" if shifts else "empty"
             print(f"{omitted or 'none'},{budget},{span},{span / 2},"
@@ -89,6 +103,23 @@ def audit(name, intervals):
                   f"{common_lag_budget},{e_to_n_budget},{n_to_e_budget}")
 
 
+def audit_associations(pooled, next_e, nearby):
+    print("\npost hoc pulse association and peak sensitivity")
+    print("use_next_e_at,travel_floor_0_ms,travel_floor_10_ms,"
+          "e_to_n_witnesses_10_ms,n_to_e_witnesses_10_ms")
+    for choices in product((False, True), repeat=len(BUOYS)):
+        replaced = "".join(b for b, use_next in zip(BUOYS, choices) if use_next)
+        intervals = {b: (next_e if b in replaced else pooled)[b] for b in BUOYS}
+        nominal, _, _, _ = score(intervals, D(0))
+        span, negative, positive, _ = score(intervals, D(10))
+        print(f"{replaced or 'none'},{nominal / 2},{span / 2},"
+              f"{negative or '-'},{positive or '-'}")
+
+    audit("post hoc nearby peaks at A and D", nearby)
+
+
 if __name__ == "__main__":
-    for case, bounds in delays().items():
+    cases, nearby = delays()
+    for case, bounds in cases.items():
         audit(case, bounds)
+    audit_associations(cases["selected pooled"], cases["next E"], nearby)
