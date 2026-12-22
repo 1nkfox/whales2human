@@ -12837,6 +12837,49 @@ python3 -I experiments/norway_pair_separation.py   --s148m "$D/Manuscript_mtab_e
 
 The script verifies all input SHA-256 digests, parses Table 1 (`S95T`), Table 3.7 (`S101T`), and Table 3.8 (`S164F`) directly from the local PDFs at runtime (zero coordinates embedded in code or history), asserts exact parity with merged [T-174](gulf_ascent.py) (`0.156799 -> 0.153353`) and [T-179](repeated_buzz.py) (`0.372745 -> 0.374465`), and asserts zero violations on both same-whale controls (`248a/b`, `250a/b`) under direct window-guaranteed triangle-inequality bounds. Expected key outputs: 2017 exposure max `SPLmax`/`SELmax` gaps `+48.3/+40.4` (`182 MPAS`), `+47.9/+47.2` (`182 CAS`), `+40.4/+41.3` (`182 HPAS`), `+42.1/+40.2` (`186 HPAS`), `+49.4/+53.1 dB` (`186 CAS`); `S299R` model-reconstructed mutual-nearest Baseline onset separations `5.32 / 15.92 / 22.79 km` (`n = 45`, `<= 5 s` `14.81 km`) on `182a/b` and `40.36 / 47.50 / 54.13 km` (`n = 76`, `<= 5 s` `47.60 km`) on `186a/b`, and non-BP `51.29-64.02 km` / `64.46-65.16 km`; 2019 direct `SL_hrange_min` window-guaranteed bounds `22.86/23.56 km` (`244a/245a`) and `5.28 km` (`255b/c`, nearest `5.55 km`); unique-whale cross-day surrogates `5/71 >= 0.80` (`q95 = +0.8155`, max `+0.8893`); T-174 LOO mean gains `+0.003446` (all 4), `+0.001824` (omit 244), `+0.000441` (omit 259), `+0.003920` (omit 241), `+0.005316` (omit 255); T-179 `C - F` gains `-0.001720` (all 4), `-0.003990` (omit 244), `+0.001358` (omit 259), `-0.002330` (omit 241), `-0.001920` (omit 255). Track-map checks (`S101T` Figs 2.1, 3.4, 3.5; `S164F` Figs 3.5, 3.7, 3.12, 3.14) are manual visual inspections of the published cruise reports.
 
+## Shared course
+
+[Shared course](../discoveries/shared-course.md) needs Python 3.11, numpy, scipy, numba, soundfile and matplotlib. Selecting, reading and tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take a minute.
+
+```sh
+cd experiments/adeon
+D="$HOME/whales2human-inputs/adeon"
+mkdir -p "$D"
+python3 scan.py index ble/adeon_ble_amar705.1-2-3-4.16 "$D/ble705"   # then sav/... and wil/..., see SOURCES
+python3 scan.py screen "$D/ble705"
+python3 scan.py detect "$D/ble705"
+python3 scan.py track "$D/ble705" "$D/ble705.pkl"
+python3 heading.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+python3 earlier.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+python3 figures.py days heading-days.csv --test "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+```
+
+Expect 2,830 pair-windows on 31 station-days, common velocity +0.1733 (0.0623 to 0.2630) and a forecast gain of 0.0726 (0.0313 to 0.0972). [Every station-day](adeon/heading-days.csv). With the earlier course of the group, 0.1285 for both and a partial correlation of +0.1833 for the neighbours on 459 forecasts.
+
+The planned forecast looks a few seconds ahead ([why](../discoveries/shared-course.md#a-leak-we-found-later)). The strict version writes [one row per recording](adeon/heading-recordings.csv). [SHA-256 of all 439 test files with whales](adeon/test-files.csv).
+
+```sh
+python3 strict.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl --table heading-recordings.csv
+```
+
+Expect a gain of 0.0479 (-0.0028 to 0.0824), partial r +0.2200, +0.1439 given the earlier course, and a swap at +0.0351 against +0.2242.
+
+**Without the audio**, from the published tables, in 15 seconds and with every number of the page's result section:
+
+```sh
+python3 heading_tables.py replay
+```
+
+Expect +0.1733 for all pairs, -0.2587 on opposite sides, +0.0885 without the two heaviest days, +0.1009 for pairs 15 degrees apart, and the forecast values above.
+
+The Bahamas test takes a minute. Download the 24 files listed in [bahamas.sha256](adeon/bahamas.sha256) from the [archive](../SOURCES.md#smonaco-bahamas-workshop-recordings).
+
+```sh
+python3 -I bahamas.py "$HOME/whales2human-inputs/monaco"
+```
+
+Expect three whales at 1.03, 1.02 and 0.96 m/s, mean cos +0.986 with p 0.0038, and a rank score of -0.185. No step needs a manual decision.
+
 ## T-377 Rate direction
 
 [Plan](rate-direction-plan.md) · [Results](../theories/failed/rate-direction.md)
@@ -12903,6 +12946,45 @@ Expected with `--zero-ici-unknown` (post hoc sensitivity; this was the published
 
 Expected with `--diagnostics` (**post hoc**, added after the review of #426 by @siriusfreak; plan rule; not part of the verdict; the scorer prints them under `DIAGNOSTICS`, the checker repeats every line except the random dive bootstrap). Development, MH risk difference by tag: descending (depth rate > 0.3 m/s) 4/34 cues vs 310/5,557 controls, +0.060; level 2/13 vs 196/3,024, +0.086; ascending 9/48 vs 319/4,309, +0.115. Depth 20–100 m 6/52 vs 38/583, +0.039; 100–300 m 8/40 vs 64/1,182, +0.144; ≥ 300 m 1/3 vs 723/11,125, +0.268. Matched on tag, direction and depth within 25 m: 88 cues, 14 delayed observed vs 10.79 expected (`061b` 11 vs 4.95; without `061b` 3 vs 5.84 on 38 cues); stratified by tag × direction × 25 m bin, 13 vs 9.92 on 82 cues, MH +0.0872. Units (dive = run of samples at ≥ 10 m; episode = cues on one tag ≤ 600 s apart): 95 cue cases in 9 tags, 26 episodes (31 at 120 s), 23 dives; 15 delays in 3 tags, 9 episodes, 9 dives, 6 of them in one `061b` dive. Dive bootstrap (2000 draws over 100 dives, seed 20261221): +0.0926, 95% +0.0077 to +0.1730; without `061b` +0.0166, −0.0600 to +0.1127. Own coda ends scored with the cue rules: other-whale 15/95 vs own 5/81; without `061b` 3/41 vs 1/38; without `061b`, dives holding both kinds, 0/18 vs 0/27. Controls with an annotated coda starting in (t, F + P/2]: 18 of 12,890 (2 delayed), including the only control (t 16,150 s, delayed) in the dominant `061b` dive; dropping them gives MH +0.0930, mean gain +0.0001189988 (3/6 positive), dominant-date refit −0.0000311499. Delayed cue line 741 lies inside that control's outcome window. Descending or level listeners: 6/47 vs 506/8,581 (MH +0.068); without `061b` 2/21 (+0.044). Upward crossings of the band-passed whale-frame z acceleration (`Aw`) in the outcome window: delayed cues 6/15, not delayed 70/80.
 
+## Shared depth
+
+[Shared depth](../discoveries/shared-depth.md) uses the tracks made for the [shared course](#shared-course).
+
+```sh
+cd experiments/adeon
+D="$HOME/whales2human-inputs/adeon"
+python3 vertical.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+```
+
+Expect 1,818 pair-minutes with a correlation of +0.3567, 656 forecasts with a gain of 0.0167, partial r +0.1303 for the neighbours' depth and +0.1483 given earlier depth.
+
+That forecast [uses the future](../discoveries/shared-depth.md#the-forecast-does-not-settle-it). The strict one, with the same-day swap, writes [one row per recording](adeon/vertical-recordings.csv) and [per forecast](adeon/vertical-forecasts.csv).
+
+```sh
+python3 depth_checks.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl --table vertical-recordings.csv --rows vertical-forecasts.csv
+python3 depth_checks.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl --without ../adeon-listener.sha256
+```
+
+Expect 629 forecasts, partial r +0.1311 (0.0631 to 0.2453) and +0.0370 for borrowed neighbours, p 0.0510. Without the files of #1060 +0.1009.
+
+**Without the audio**, from [one row per whale and minute](adeon/vertical-minutes.csv), the [pairs](adeon/heading-pairs.csv) and the forecasts:
+
+```sh
+python3 vertical_tables.py replay
+```
+
+Expect +0.3567, +0.2078 without 15 June 2020, +0.1868 with the range removed, and +0.1311 for the strict forecast.
+
+Against strangers at the same range, from the same tables. With tracks as arguments it also repeats the strict forecast with both ranges:
+
+```sh
+python3 same_range.py
+python3 same_range.py first
+python3 same_range.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+```
+
+Expect +0.3503 for real pairs, +0.2144 for strangers and +0.1358 (-0.1251 to 0.5451) for the difference, -0.0136 without 15 June 2020. `first` reads the tables of the exploratory season 2018-2019: +0.4124, -0.0037 and +0.4160 (0.2046 to 0.6482). The forecast falls from +0.1311 to +0.0742 and +0.0436.
+
 ## T-379 Vertical speed
 
 [Plan](buzz-bend-plan.md) · [Results](../theories/failed/buzz-bend.md)
@@ -12929,6 +13011,38 @@ A separate local pass used bin endpoints, decimal depths, direct
 control enumeration and rational scores. It recovered all 28 nominal
 matches and control lists, both rates at each of 401 alignments
 per date for all and fixed pairs and the joint shift count.
+
+## Neighbours and the course of the group
+
+**Without the audio**, half a minute. [`season_tables.py`](adeon/season_tables.py) reads [every whale and minute](adeon/season-windows.csv), the [pairs](adeon/season-pairs.csv), the [depths](adeon/season-minutes.csv) and the forecasts ([course](adeon/season-forecasts.csv), [depth](adeon/season-dives.csv), [course in 2018-2020](adeon/later-forecasts.csv)).
+
+```sh
+cd experiments/adeon
+python3 season_tables.py replay
+```
+
+Expect +0.1135 (0.0446 to 0.2853) with p 0.0325 for A, +0.0228 given the pooled course, +0.0448 (-0.0322 to 0.2649) for B, a common velocity of +0.4217 and a shared depth of +0.2372.
+For all three seasons together, 1,297 forecasts: +0.2251 (0.1404 to 0.3165) given own movement, +0.0999 (0.0490 to 0.1560) given the older course and +0.0129 (-0.0299 to 0.0555) given the pooled course.
+
+Shared depth against strangers at the same range: `python3 same_range.py season`. Expect +0.2390 for real pairs, +0.0123 for strangers and +0.2267 (0.1630 to 0.5703) for the difference.
+
+**From the audio.** [Neighbours and the older course](../discoveries/group-keeps-course.md) reads the 2017-2018 season, four 8 kHz files per recording ([SHA-256](adeon/season-files.csv)). [`scan.py`](adeon/scan.py) sees this from the name of the recorder. Six recorders take several hours on four cores.
+
+```sh
+cd experiments/adeon
+D="$HOME/whales2human-inputs/adeon"
+for R in ble_amar508 ble_amar501 wil_amar511 wil_amar379 sav_amar510 sav_amar505; do
+  python3 scan.py index "${R%%_*}/adeon_$R" "$D/$R" && python3 scan.py screen "$D/$R" && python3 scan.py detect "$D/$R" && python3 scan.py track "$D/$R" "$D/$R.pkl"
+done
+T="$D/ble_amar508.pkl $D/ble_amar501.pkl $D/wil_amar511.pkl $D/wil_amar379.pkl"
+python3 season.py $T
+python3 season.py $T --decoy
+python3 season_tables.py write $T
+python3 season_checks.py $T --table season-recordings.csv
+python3 season_tables.py later "$D"/ble384.pkl "$D"/sav509.pkl "$D"/wil504.pkl "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+```
+
+The last command holds the simulated whales and takes 15 to 25 minutes. `season_figure.py` draws the figure. Expect the simulated whales to pass test A in 4, 40, 44 and 64 of 100 runs. Add the six track files of 2018-2020 from BLE, SAV and WIL and `--draws 0` for all three seasons: +0.0129 (-0.0299 to 0.0555) given the pooled course, 1,297 forecasts.
 
 ## T-390 Timely assignments
 
@@ -13052,6 +13166,19 @@ view. Clamping the target-derived blend, taking a weighted median
 of unconstrained blends with weights proportional to absolute shape
 contrast divided by date size, and differencing losses near zero
 reproduced the projections, common optima and influence ranges.
+
+## An ocean current instead of whales
+
+[`current.py`](adeon/current.py) moves drifting whales with [currents from an ocean model](adeon/current-snapshots.csv) (cm/s, 14 depths, nearest and strongest cell at each recorder) and scores them like the real ones. It needs no audio and takes a minute.
+
+```sh
+cd experiments/adeon
+python3 current.py replay
+python3 current.py season
+```
+
+Expect for the nearest cell a 99% value of +0.073 against +0.173 (42%) in 2019-2020 and +0.039 against +0.422 (9%) in 2017-2018, and for days of one year 75% and 9%.
+`python3 current.py fetch` makes the table again from the public files in about 20 minutes. It reads single grid points of 1,607 files and downloads only a small part of each.
 
 ## Reply gap audio
 
@@ -38544,130 +38671,3 @@ log median gap and five predictions. The two-donor line reports near
 and far only. Surrogate 0 and 1 use the primary and stricter screens.
 The three final summary values for exclusions are minimum, median
 and maximum across 99 draws (strict 54, 67, 77).
-
-## Shared course
-
-[Shared course](../discoveries/shared-course.md) needs Python 3.11, numpy, scipy, numba, soundfile and matplotlib. Selecting, reading and tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take a minute.
-
-```sh
-cd experiments/adeon
-D="$HOME/whales2human-inputs/adeon"
-mkdir -p "$D"
-python3 scan.py index ble/adeon_ble_amar705.1-2-3-4.16 "$D/ble705"   # then sav/... and wil/..., see SOURCES
-python3 scan.py screen "$D/ble705"
-python3 scan.py detect "$D/ble705"
-python3 scan.py track "$D/ble705" "$D/ble705.pkl"
-python3 heading.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
-python3 earlier.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
-python3 figures.py days heading-days.csv --test "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
-```
-
-Expect 2,830 pair-windows on 31 station-days, common velocity +0.1733 (0.0623 to 0.2630) and a forecast gain of 0.0726 (0.0313 to 0.0972). [Every station-day](adeon/heading-days.csv). With the earlier course of the group, 0.1285 for both and a partial correlation of +0.1833 for the neighbours on 459 forecasts.
-
-The planned forecast looks a few seconds ahead ([why](../discoveries/shared-course.md#a-leak-we-found-later)). The strict version writes [one row per recording](adeon/heading-recordings.csv). [SHA-256 of all 439 test files with whales](adeon/test-files.csv).
-
-```sh
-python3 strict.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl --table heading-recordings.csv
-```
-
-Expect a gain of 0.0479 (-0.0028 to 0.0824), partial r +0.2200, +0.1439 given the earlier course, and a swap at +0.0351 against +0.2242.
-
-**Without the audio**, from the published tables, in 15 seconds and with every number of the page's result section:
-
-```sh
-python3 heading_tables.py replay
-```
-
-Expect +0.1733 for all pairs, -0.2587 on opposite sides, +0.0885 without the two heaviest days, +0.1009 for pairs 15 degrees apart, and the forecast values above.
-
-The Bahamas test takes a minute. Download the 24 files listed in [bahamas.sha256](adeon/bahamas.sha256) from the [archive](../SOURCES.md#smonaco-bahamas-workshop-recordings).
-
-```sh
-python3 -I bahamas.py "$HOME/whales2human-inputs/monaco"
-```
-
-Expect three whales at 1.03, 1.02 and 0.96 m/s, mean cos +0.986 with p 0.0038, and a rank score of -0.185. No step needs a manual decision.
-
-## Shared depth
-
-[Shared depth](../discoveries/shared-depth.md) uses the tracks made for the [shared course](#shared-course).
-
-```sh
-cd experiments/adeon
-D="$HOME/whales2human-inputs/adeon"
-python3 vertical.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
-```
-
-Expect 1,818 pair-minutes with a correlation of +0.3567, 656 forecasts with a gain of 0.0167, partial r +0.1303 for the neighbours' depth and +0.1483 given earlier depth.
-
-That forecast [uses the future](../discoveries/shared-depth.md#the-forecast-does-not-settle-it). The strict one, with the same-day swap, writes [one row per recording](adeon/vertical-recordings.csv) and [per forecast](adeon/vertical-forecasts.csv).
-
-```sh
-python3 depth_checks.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl --table vertical-recordings.csv --rows vertical-forecasts.csv
-python3 depth_checks.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl --without ../adeon-listener.sha256
-```
-
-Expect 629 forecasts, partial r +0.1311 (0.0631 to 0.2453) and +0.0370 for borrowed neighbours, p 0.0510. Without the files of #1060 +0.1009.
-
-**Without the audio**, from [one row per whale and minute](adeon/vertical-minutes.csv), the [pairs](adeon/heading-pairs.csv) and the forecasts:
-
-```sh
-python3 vertical_tables.py replay
-```
-
-Expect +0.3567, +0.2078 without 15 June 2020, +0.1868 with the range removed, and +0.1311 for the strict forecast.
-
-Against strangers at the same range, from the same tables. With tracks as arguments it also repeats the strict forecast with both ranges:
-
-```sh
-python3 same_range.py
-python3 same_range.py first
-python3 same_range.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
-```
-
-Expect +0.3503 for real pairs, +0.2144 for strangers and +0.1358 (-0.1251 to 0.5451) for the difference, -0.0136 without 15 June 2020. `first` reads the tables of the exploratory season 2018-2019: +0.4124, -0.0037 and +0.4160 (0.2046 to 0.6482). The forecast falls from +0.1311 to +0.0742 and +0.0436.
-
-## Neighbours and the course of the group
-
-**Without the audio**, half a minute. [`season_tables.py`](adeon/season_tables.py) reads [every whale and minute](adeon/season-windows.csv), the [pairs](adeon/season-pairs.csv), the [depths](adeon/season-minutes.csv) and the forecasts ([course](adeon/season-forecasts.csv), [depth](adeon/season-dives.csv), [course in 2018-2020](adeon/later-forecasts.csv)).
-
-```sh
-cd experiments/adeon
-python3 season_tables.py replay
-```
-
-Expect +0.1135 (0.0446 to 0.2853) with p 0.0325 for A, +0.0228 given the pooled course, +0.0448 (-0.0322 to 0.2649) for B, a common velocity of +0.4217 and a shared depth of +0.2372.
-For all three seasons together, 1,297 forecasts: +0.2251 (0.1404 to 0.3165) given own movement, +0.0999 (0.0490 to 0.1560) given the older course and +0.0129 (-0.0299 to 0.0555) given the pooled course.
-
-Shared depth against strangers at the same range: `python3 same_range.py season`. Expect +0.2390 for real pairs, +0.0123 for strangers and +0.2267 (0.1630 to 0.5703) for the difference.
-
-**From the audio.** [Neighbours and the older course](../discoveries/group-keeps-course.md) reads the 2017-2018 season, four 8 kHz files per recording ([SHA-256](adeon/season-files.csv)). [`scan.py`](adeon/scan.py) sees this from the name of the recorder. Six recorders take several hours on four cores.
-
-```sh
-cd experiments/adeon
-D="$HOME/whales2human-inputs/adeon"
-for R in ble_amar508 ble_amar501 wil_amar511 wil_amar379 sav_amar510 sav_amar505; do
-  python3 scan.py index "${R%%_*}/adeon_$R" "$D/$R" && python3 scan.py screen "$D/$R" && python3 scan.py detect "$D/$R" && python3 scan.py track "$D/$R" "$D/$R.pkl"
-done
-T="$D/ble_amar508.pkl $D/ble_amar501.pkl $D/wil_amar511.pkl $D/wil_amar379.pkl"
-python3 season.py $T
-python3 season.py $T --decoy
-python3 season_tables.py write $T
-python3 season_checks.py $T --table season-recordings.csv
-python3 season_tables.py later "$D"/ble384.pkl "$D"/sav509.pkl "$D"/wil504.pkl "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
-```
-
-The last command holds the simulated whales and takes 15 to 25 minutes. `season_figure.py` draws the figure. Expect the simulated whales to pass test A in 4, 40, 44 and 64 of 100 runs. Add the six track files of 2018-2020 from BLE, SAV and WIL and `--draws 0` for all three seasons: +0.0129 (-0.0299 to 0.0555) given the pooled course, 1,297 forecasts.
-
-## An ocean current instead of whales
-
-[`current.py`](adeon/current.py) moves drifting whales with [currents from an ocean model](adeon/current-snapshots.csv) (cm/s, 14 depths, nearest and strongest cell at each recorder) and scores them like the real ones. It needs no audio and takes a minute.
-
-```sh
-cd experiments/adeon
-python3 current.py replay
-python3 current.py season
-```
-
-Expect for the nearest cell a 99% value of +0.073 against +0.173 (42%) in 2019-2020 and +0.039 against +0.422 (9%) in 2017-2018, and for days of one year 75% and 9%.
-`python3 current.py fetch` makes the table again from the public files in about 20 minutes. It reads single grid points of 1,607 files and downloads only a small part of each.
