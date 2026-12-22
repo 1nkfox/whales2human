@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from csv import DictReader
 from fractions import Fraction as F
 from hashlib import sha256
-from itertools import product, takewhile
+from itertools import combinations, product, takewhile
 from math import isqrt, lcm
 from pathlib import Path
 import sys
@@ -81,6 +81,8 @@ def examples(root):
                                 n,gaps,timing(raw[:4])))
     assert restored==838
     bank = defaultdict(list)
+    near = {}
+    positions = {}
     for (tag,_),seq in groups.items():
         seen = []
         for v in sorted(seq):
@@ -97,9 +99,15 @@ def examples(root):
             g0,late0,o,_ = b[7]
             g,late,y,missing = v[7]
             k = 3 if late0 or late else (0 if g*5<g0*4 else 2 if g*4>g0*5 else 1)
-            terms = bracket(o,a[7][2],y,g,g0,k==3,missing) if tag[:3] in {u[:3] for u in LATE} else ()
+            def marks(row):
+                return [row[0]+sum(row[6][:j]) for j in range(len(row[6])+1)]
+            near[v[1]] = min(abs(t-r) for t in marks(b) for r in marks(a))
+            terms = ()
+            if tag[:3] in {u[:3] for u in LATE}:
+                terms,pace = bracket(o,a[7][2],y,g,g0,k==3,missing)
+                positions[v[1]] = a[7][2],y,pace,missing
             bank[tag].append((b[4],k,v[4]==b[4],terms+(v[1],)))
-    return bank,ids
+    return bank,ids,near,positions
 
 
 def product_limits(a,y,pace):
@@ -151,7 +159,7 @@ def bracket(o,a,y,g,g0,timeout,missing):
                            for stop in range(start,4)))
     # For single-mark thresholds, store the available motion and its signed slope.
     out.extend((H-y[1] if missing[2] else 0,pace[2][0]-a[2],pace[2][1]-a[2]))
-    return tuple(out)
+    return tuple(out),pace
 
 
 def fitted(train):
@@ -309,6 +317,151 @@ def certify(bank,ids,training,testing,exclude):
     return best,separate(score),critical(score,options),witness(score,options)
 
 
+def evaluated(rows,roster,predict):
+    days = [d for d in roster if rows[d]]
+    den = lcm(*(len(rows[d]) for d in days))
+    return [(predict(t,k),den//len(rows[d]),r)
+            for d in days for t,k,_,r in rows[d]],len(days)
+
+
+def score_subset(trials):
+    # The outcome is fixed. Bound gains from above and below.
+    table = defaultdict(Counter)
+    for p,w,v in trials:
+        row = table[p]
+        for j in (0,1):
+            row[j] += w*v[j]
+            row[2+j] += w*sum(v[OFF+12*k+2+j] for k in range(3))
+            row[4+j] += w*sum(v[OFF+12*k+4+j] for k in range(3))
+    def scores(i):
+        xs = [(table[p][i],table[p][3-i],F(7,100)*p) for p in sorted(table)]
+        fixed = sum(2*g*a-g*g*b for a,b,g in xs)
+        best = optimum([(a,b) for a,b,g in xs],True)
+        risk = sum(row[4+i] for row in table.values())
+        return fixed/risk,best/risk
+    a,b = scores(0),scores(1)
+    assert all(abs(x-y)<F(1,10**10) for x,y in zip(a,b))
+    assert tuple(z>0 for z in a)==tuple(z>0 for z in b)
+    return tuple(map(float,b))
+
+
+def sensitive(bank,near,train,tests):
+    assert near[3901]==36*T//1000000
+    for limit in ('omit 3901',100,500,1000,2000,5000):
+        def keep(line):
+            return line!=3901 if isinstance(limit,str) else near[line]>limit*T//1000000
+        rows = {d:[z for z in calls if keep(z[-1][-1])] for d,calls in bank.items()}
+        scores = []
+        for training in train:
+            forecast = fitted([z for d in training for z in rows[d]])
+            for roster in tests:
+                trials,days = evaluated(rows,roster,forecast)
+                if days>=5:
+                    scores.append((len(trials),days,*score_subset(trials)))
+        print('prior exclusions',limit,len(scores),'primary',scores[0],
+              'positive fixed and best',[sum(a[j]>0 for a in scores) for j in (2,3)],
+              'ranges',[(min(x),max(x)) for x in zip(*scores)])
+
+
+def fifth_bound(trials,positions):
+    # Prove a one-percent ceiling allowing arbitrary fifths after the fourth.
+    # Exclude varying residuals from the denominator. On 2980 alone retain its
+    # risk penalty and absorb 2 w x e - .01 e² <= 100 w² x² into curvature.
+    floor = 0
+    table = defaultdict(Counter)
+    for p,w,v in trials:
+        line = v[-1]
+        a,y,pace,missing = positions[line]
+        row = table[p]
+        for j in range(3):
+            idx = OFF+12*j
+            variable = j==2 and missing[2] and y[1]<H
+            row[1] += w*v[idx+2]
+            if variable and line==2980:
+                row[1] -= 100*w*v[idx+3]
+            elif variable:
+                row[0] += w*(v[idx+1]+v[-7])
+            else:
+                floor += w*v[idx+4]
+                row[0] += w*v[idx+1]
+    assert all(r[1]>=0 for r in table.values())
+    bound = optimum([(table[p][0],table[p][1]) for p in sorted(table)],True)
+    assert bound*100<floor
+    return bound/floor
+
+def fewest(trials,positions):
+    # Upper bound on ordered gain for up to three changed suffixes or four
+    # changes of one time each. Keep the whole denominator on unaffected rows.
+    base = defaultdict(Counter)
+    changes = {}
+    risk = 0
+    for p,w,v in trials:
+        line = v[-1]
+        a,y,pace,missing = positions[line]
+        base[p][0] += w*v[1]
+        base[p][1] += w*sum(v[OFF+12*j+2] for j in range(3))
+        risk += w*sum(v[OFF+12*j+4] for j in range(3))
+        if any(missing):
+            i = missing.index(True)
+            assert i>0
+            one = max(0,(y[i-1]-H)*(a[i]-pace[i][1]))
+            changes[line] = (p,w*v[-5],w*one,w*sum(v[OFF+12*j+4] for j in range(i,3)),
+                             w*v[OFF+12*i+4])
+    assert len(changes)==9
+    for count in (1,2,3,4):
+        upper = 0
+        for subset in combinations(changes.values(),count):
+            extra = Counter()
+            floor = risk
+            for p,full,one,prior,first in subset:
+                extra[p] += full if count<4 else one
+                floor -= prior if count<4 else first
+            best = optimum([(base[p][0]+extra[p],base[p][1]) for p in sorted(base)],True)
+            upper = max(upper,best/floor)
+        print('subset ceiling',count,float(upper))
+        assert upper<F(1,100)
+
+
+def alternative(trials,positions,changing,step,threshold,strength):
+    # Lower bound on achieved saving, divided by upper risk when positive.
+    risk = gain = count = 0
+    for p,w,v in trials:
+        line = v[-1]
+        a,y,pace,missing = positions[line]
+        y = list(y)
+        if line in changing:
+            for i in range(3):
+                if missing[i]:
+                    assert i>0
+                    y[i] = y[i-1]+step*(S//1000)
+                    assert y[i]<=H
+                    count += 1
+        for i in range(3):
+            slope = product_limits(a[i],y[i],pace[i])[0]
+            if p>=threshold:
+                gain += w*strength*(2*slope-strength*v[OFF+12*i+3])
+            risk += w*max((y[i]-z)**2 for z in pace[i])
+    return count,gain/risk if gain>0 else F()
+
+
+def checks(bank,near,positions,train,tests):
+    sensitive(bank,near,train,tests)
+    out = []
+    for training in train:
+        forecast = fitted([z for d in training for z in bank[d]])
+        for roster in tests:
+            cases,_ = evaluated(bank,roster,forecast)
+            if not out:
+                fewest(cases,positions)
+            out.append((fifth_bound(cases,positions),
+                        alternative(cases,positions,{3478,3901,3114,3217},20,F(27,32),F(1,3)),
+                        alternative(cases,positions,{3478,3901,3114,3217,3101},100,F(25,33),F(7,20))))
+    print('fifth-only bound',float(out[0][0]),float(max(v[0] for v in out)))
+    for i in (1,2):
+        print('constructed endings',out[0][i][0],float(out[0][i][1]),
+              sum(r[i][1]>F(1,100) for r in out))
+
+
 def self_test():
     assert timing([T*3//5,0,T])[1:]==(False,(H,H,H),(True,True,True))
     assert timing([T*3//5+1,T,T,T])[1]
@@ -327,7 +480,7 @@ def self_test():
 
 def main(root):
     self_test()
-    bank,ids = examples(root)
+    bank,ids,near,positions = examples(root)
     def variants(tags):
         return list(product(*[(d,ALT[d]) if d in ALT else (d,) for d in tags]))
     train,tests = variants(EARLY),variants(LATE)
@@ -365,6 +518,7 @@ def main(root):
             terms = [v for tag in tags for *_,v in bank[tag]]
             print('missing and late',tags[0],j+3,len(terms),
                   [sum(v[OFF+12*j+k] for v in terms) for k in (10,11)])
+    checks(bank,near,positions,train,tests)
     print('All nonempty upper tails strictly negative on original three waits')
 
 

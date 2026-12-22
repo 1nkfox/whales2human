@@ -2,7 +2,7 @@
 
 [Shared rhythm](../current/shared-rhythm.md) · [Earlier duration test](rubato-pull.md) · [Plan](../../experiments/continuation-time-plan.md) · [Replay](../../experiments/README.md#three-waits-after-a-marked-opening) · @ZabelinK with OpenAI Codex
 
-**Retire this forecast.** The first gap improved our guess that a marked sequence would repeat its previous catalogue type. We used that confidence to move our timing prediction a little toward another role's recent call. On 110 later starts the move increased squared error by 0.43%. Even choosing how much to move **after seeing the answers** could save nothing if the weight could only increase or stay level as confidence rose. That limit depends on how we count missing final clicks.
+**Retire this forecast.** The first gap improved our guess that a marked sequence would repeat its previous catalogue type. We used that confidence to move our timing prediction a little toward another role's recent call. On 110 later starts the move increased squared error by 0.43%. Even choosing how much to move **after seeing the answers** could save nothing if the weight could only increase or stay level as confidence rose. That exact zero depends on the selected histories. After screening close marks in the two previous calls, a small improvement became possible in hindsight. The planned update still lost across all views.
 
 ## Test
 
@@ -46,5 +46,7 @@ We enumerated 16 earlier and eight later choices of tag, one per date. These reu
 Nine of 110 later fifth marks and two fourth marks were absent. Ignoring the missing fifth terms permits a favorable direction at five in **all 128** comparisons. Letting missing waits vary in order can move the primary later MSE gain over single donors from −.000345 to +.000133 s² (earlier −.000021 to +.000020). The conclusion concerns the recorded waits and this scoring convention.
 
 One hypothetical fifth mark on line 3901 within about 241 ms of the fourth could permit a positive combined gain **with hindsight**. No change to missing fifths alone could rescue the original 7% times p forecast against P. Allowing missing fourths to change too would require altering at least four primary cases for any gain. These checks freeze the histories even when an altered target later becomes a predictor. They provide no evidence that a click was overlooked.
+
+Even granting the most favorable endings to all incomplete calls, the original forecast falls short of its 1% squared-error target in all 128 later comparisons ([calculation](../../experiments/continuation-time-bound.md#could-missing-endings-rescue-the-original-1-test)). A different rule chosen in hindsight can reach that target on the primary cases only if at least five marks on four records change. This still assumes fixed histories. Removing pairs of prior calls with marks within .1 to 5 ms leaves the best ordered gain below .263%. [History and missing-mark checks](../../experiments/continuation-history.md).
 
 The roles and historical types are supplied retrospectively. Echoes, shared activity, tag attachment, caller identity, propagation and what B heard remain unresolved. No recipient assignment, imitation or meaning follows. On fresh synchronized recordings, verify endings directly and score the third wait separately from whether the fifth click occurs.

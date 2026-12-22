@@ -7,7 +7,7 @@ The third and fourth marks can favor a small pull toward A. The fifth mark erase
 I rebuilt the earlier training labels and later forecasts from the two pinned tables using a separate implementation after seeing the joint result. Use the same external input directory as in the [report](../theories/failed/continuation-time.md), with Python 3.11+ and the standard library.
 
 ```sh
-python -I -B experiments/continuation_clearance.py "$D"
+python3 -I -B experiments/continuation_clearance.py "$DATA"
 ```
 
 All calculations below hold the original forecasts, training, weights and membership fixed. A later target may enter the history of another forecast. These exercises change its value as a target only. They do not model reannotation of the source archive.
@@ -41,6 +41,6 @@ Of 110 primary later targets, 0, 2 and 9 lack a third, fourth and fifth mark res
 
 Instead, keep every case. Give a missing fifth any time from the fourth to the cap, leaving an absent fourth at the cap. For each threshold, each case's maximum contribution to the linear term comes from an endpoint. Sort the possible increases and add the largest k to see whether changing k cases suffices. The same calculation works for missing suffixes with tied times allowed, checking every split between the last observed wait and the cap. Optimizing each row separately is exact for this sensitivity because scores add and nothing else changes.
 
-**One hypothetical fifth mark suffices** for a positive direction in the joint score. On the primary roster, S19A line 3901 at threshold 35459/38272 requires moving that wait down by more than .77724244 s from the cap, placing the mark within about 240.54 ms after the fourth. This is the least required change in a single missing fifth. The same line supplies a minimum in all 128 combinations, with the amount ranging from .4648 to .8863 s. There is no evidence here of an overlooked click.
+**One hypothetical fifth mark suffices** for a positive direction in the joint score. On the primary roster, S19A line 3901 at threshold 35459/38272 requires moving that wait down by just over .7772424358 s from the cap, placing the mark within about 240.54 ms after the fourth. This is the least required change in a single missing fifth. The same line supplies a minimum in all 128 combinations, with the amount ranging from .4648 to .8863 s. There is no evidence here of an overlooked click.
 
 **The original .07 p forecast still loses.** Even jointly optimizing all missing fifth marks alone cannot beat P on any of the 128 rosters. For this additional check, use 2w times each linear increment at its actual w = .07 p. The quadratic cost stays fixed. Allow missing fourth marks to move too and the primary forecast can improve only with at least four changed calls. Across the 128 rosters, 16 require three, 48 require four and 64 still cannot improve. This concerns any improvement in squared loss against P, short of the full planned standard. A failure on the supplied waits and sensitivity to unknown endings can both be true.
