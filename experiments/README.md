@@ -37368,3 +37368,27 @@ P="$D/env/bin/python"; E=experiments/leaving-or-hearing
 
 Expect 38 dives, 9 against 5 and `no difference shown`. `after.py` and `deaf.py` were written after the score.
 
+## Independent recording leads
+
+[T-1575 report](../theories/current/independent-recording-leads.md) · [Frozen screen](independent-recording-leads/plan.md) · [Decisions](independent-recording-leads/decisions.md). Metadata-only feasibility check; no acoustic or behavioral score. Python 3.12.16 standard library; use the two SoundWave converted metadata versions credited in [S1575W](../SOURCES.md#s1575w-dominica-transponder-cruise) under the original academic-use terms, outside the checkout. The following fetches metadata only, not recordings. Do not republish either source catalog.
+
+```sh
+set -eu
+D=$(mktemp -d)
+E=experiments/independent-recording-leads
+curl -fsSL 'https://marine-mammal.soundwave.cl/wmmsdb.20190601.b32a76a.json.xz' -o "$D/2019.json.xz"
+curl -fsSL 'https://marine-mammal.soundwave.cl/wmmsdb.v20180720.json.xz' -o "$D/2018.json.xz"
+printf '%s  %s\n' d2399a2a9738d9a4161112aff15e9c2f1a25ed2ba4867e7c43919f41f73f5e1e "$D/2019.json.xz" fb9e3153b923af13cddc127ebdcdb0b8dc9382b93793b4d47e129a680ee8985f "$D/2018.json.xz" | sha256sum -c -
+python3 -I "$E/catalog.py" "$D/2019.json.xz"
+python3 -I "$E/check.py" "$D/2019.json.xz" "$D/2018.json.xz"
+curl -fsSL 'https://api.github.com/repos/Project-CETI/avatars-code/git/trees/d57146125560941802ca8684df3a4af91b2ce1a6?recursive=1' -o "$D/tree.json"
+python3 -I "$E/tree-audit.py" "$D/tree.json"
+for c in ef ei ep gi wf; do
+  C=$(printf '%s' "$c" | tr '[:lower:]' '[:upper:]')
+  f="SEFSC_GOMx_${C}_01.json"
+  curl -fsSL "https://storage.googleapis.com/noaa-passive-bioacoustic/sefsc/audio/gomex/$c/sefsc_gomex_${c}_01/metadata/$f" -o "$D/$f"
+done
+python3 -I "$E/noaa-audit.py" "$D"
+```
+
+Expected: 15,254 distinct catalog records, 1,422 sperm-labelled, 86 unknown dates, 91 cuts in two prefixes on 21 and 27 October 1991; 76 keyword hits, 0 named vocal animal lists, both versions agree. The AVATARS tree has 6 engineered/4 actual/7 historical acoustic-end/start paths; two historical files share a date, but the article describes simulated sensing. Five NOAA metadata releases, zero overlap with 2012/2014 cruises. The scope of the NOAA listing is `sefsc/audio/gomex/` under the public [NCEI archive](https://www.ncei.noaa.gov/products/passive-acoustic-data), not all NOAA holdings. Catalog selection and present HTTP access do not establish completeness. For source documentation and manual follow-up on independent movement and clock, see the report.

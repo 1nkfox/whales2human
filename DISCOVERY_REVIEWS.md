@@ -2445,3 +2445,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502). No discovery changed. [Leaving or hearing?](theories/failed/leaving-or-hearing.md) compares the first two minutes under water with the last two, where the tag can hear. A listed coda in 15 and 11 of 38 dives, only down 9, only up 5, two-sided p .42. This limits #1405 and #1442: listed codas are not shown to belong to leaving the surface. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#1575](https://github.com/DenisSergeevitch/whales2human/pull/1575). No discovery changed.* [Independent recording leads](theories/current/independent-recording-leads.md) located 91 catalog cuts during the historical paired-transponder cruise interval, but no linked recipient trajectory or bounded clock, and identified two NOAA 2014 two-deployment days without verified individual movements at the necessary resolution. No qualifying new group, no behavior scored; README discovery table and progress bar unchanged.
