@@ -232,6 +232,8 @@ The [cross-voice tempo forecast and shape sensitivity](../failed/tempo-forecast.
 
 The [side-by-side test](side-by-side.md) followed up to 16 foraging whales at once by direction off Hawaii. Their search clicks show no clear response to each other. Others follow less than about 5% of a change of pace, and one click moves another's by less than about 4 ms. The question about codas remains open.
 
+A [forecast from earlier marks](past-phase.md) asked whether that beat persisted into the next half minute. Restarting tracking per file raised forecast error on all three dates. Cutting previously tracked sequences gave a small overall gain. Both approaches had too few minutes to decide.
+
 ## A two-tag sampling limit
 
 In the [spectral comparison](../../experiments/category-return.md), 116 calls were marked on both tags. At most five pairs of opposite categories share timing type, direction and recent activity with more than 34 s between decisions on the second device. This is too little for the planned test. Seek more contrasts across separate paired deployments.
@@ -247,3 +249,7 @@ At one decision, a gain in predicting who starts first can coexist with identica
 On the selected S01 recordings used in [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002), [bounds over all relabelings](../../experiments/co-onset-limits.md) preserve a pooled half-second excess above the independent shift mean if overlapping codas must have different labels and the number of labels stays limited. The trend across halves can reverse. To distinguish common activity from a response, identify callers independently and forecast the next mark against both callers' recent timing.
 
 The [fixed-landmark latest-gap forecast](../failed/observed-tail-opening.md) in [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283) missed its gain target and lost to own-opening persistence. Direct arrivals and movement remain unverified.
+
+The [gap-order forecast](../failed/gap-reordering.md) tested whether rearranging the relative lengths of A's opening gaps forecasts the amount of change in B's next opening. On seven reused S01 dates it missed the history, repetition and historical-median comparisons. The shifted cues did better, leaving a localized forecast with prior movement and measured cue arrivals untested.
+
+The [delayed reply forecast](../failed/reply-window.md) lost on three dates. Penalizing early returns alone helped, but using the recipient’s own last click did as well on average.
