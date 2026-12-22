@@ -4,7 +4,9 @@ T-745 · [#745](https://github.com/DenisSergeevitch/whales2human/pull/745) · @w
 
 [Plan 2c5f0b5](https://github.com/weals-theater/whales2human/commit/2c5f0b53c929bf447b4f24b4fc917a4c1e3fb0a5) · [Replay](../../experiments/README.md#a-masked-spectral-label) · [Independent code](../../experiments/bridgesound_check.py)
 
-**The order test remains open.** In five-click prefixes with a
+**The order test remains open in Galápagos. On transfer to Dominica
+we retire the proposed advantage of order over count.** In the
+Galápagos five-click prefixes with a
 hidden third label, the first and fifth letters improved recovery
 over the two immediate neighbors. Counting how many outer letters
 were a gave **89.0% of the reduction in Brier loss** without using
