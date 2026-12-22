@@ -6,7 +6,7 @@ from decimal import Decimal as D
 from functools import lru_cache
 from hashlib import sha256
 from itertools import accumulate
-from math import ceil, comb, cos, hypot, isfinite, log, sqrt, tau
+from math import ceil, comb, cos, hypot, isfinite, log, sin, sqrt, tau
 from pathlib import Path
 from statistics import median, fmean
 from struct import unpack_from
@@ -140,6 +140,71 @@ def controls():
         print('synthetic', two, 'N, energy, SD, example', total, count, raw, first)
 
 
+def certificate(a, masked):
+    """Sufficient dip/no-dip checks even if all marked samples are unusable."""
+    assert len(a) == 50
+    lower, upper = [], []
+    for j in range(5,45):
+        if any(j+h in masked for h in (-5,-2,-1,1,2,5)):
+            lower.append(0.)
+            upper.append(float('inf'))
+        else:
+            e = abs((a[j+2]-a[j-2])**2 - (a[j-1]-a[j-5])*(a[j+5]-a[j+1]))
+            lower.append(e)
+            upper.append(e)
+    def summary(v):
+        bins = [median(v[k:k+10]) for k in range(0,40,10)]
+        return min(bins[::3]), max(bins[1:3])
+    lo_side, lo_middle = summary(lower)
+    hi_side, hi_middle = summary(upper)
+    if lo_side > 1e-14 and hi_middle < lo_side / 2:
+        return 'dip'
+    if hi_side <= 1e-14 or lo_middle >= hi_side / 2:
+        return 'absent'
+    return 'unknown'
+
+
+def vector_controls():
+    for vertical in [.02] + [j*.00005 for j in range(21)]:
+        hit = 0
+        first = None
+        for i in range(10,51):
+            for phase in range(100):
+                angles = [tau*(i*k/1000+phase/100) for k in range(50)]
+                a = [hypot(.02*sin(x),1+vertical*cos(x)) for x in angles]
+                bins, event = detector(a)
+                if event:
+                    hit += 1
+                    if not first:
+                        first = i, phase, bins
+        print('vector', round(vertical,6), hit, first)
+
+
+def checks(cases):
+    n = Counter(c.tag for c in cases)
+    def wt(c):
+        return 1/(len(n)*n[c.tag])
+    def raw(c):
+        return round(c.prediction*(c.ndonor+1)-.125)/c.ndonor
+    def cost(c):
+        p = raw(c)
+        return (c.hit-p)**2-(c.hit-min(1,p+.05))**2
+    print('dates, raw rate forecast, event minus raw, gain', len(n),
+          sum(wt(c)*raw(c) for c in cases),
+          sum(wt(c)*(c.hit-raw(c)) for c in cases),
+          sum(wt(c)*cost(c) for c in cases))
+    print('pooled event, forecast planned, raw, gain raw', fmean(c.hit for c in cases),
+          fmean(c.prediction for c in cases), fmean(raw(c) for c in cases), fmean(map(cost,cases)))
+    print('largest raw loss contributions',
+          sorted((round(wt(c)*cost(c),8),c.line) for c in cases)[:5])
+    for radius in (0,1):
+        for when in (0,1):
+            pairs = Counter((c.audit[radius][when], int((c.past,c.hit)[when])) for c in cases)
+            print('mask radius',radius,'post' if when else 'pre',dict(pairs))
+    print('post examples: line, broad status, closest other onset or click in 5.8 s')
+    print([(c.line,c.audit[1][1],c.audit[2]) for c in cases if c.hit])
+
+
 @dataclass
 class Case:
     tag: str
@@ -154,6 +219,7 @@ class Case:
     naive: int
     injected: int
     ndonor: int
+    audit: tuple
 
 
 def run(tag, rows, links, trace, shift):
@@ -194,6 +260,19 @@ def run(tag, rows, links, trace, shift):
         assert all(map(isfinite, feat))
         return feat, old, detector(post)[1], post
 
+
+    def audit(b):
+        k = ceil(10*b.time)
+        marks = nearby(b.time,'5.8')
+        earlier = [norm(k-1-j) for j in range(5,55)]
+        later = [norm(k+j) for j in range(5,55)]
+        def status(radius):
+            bad = {int(10*t+D('.5'))-k+j for t,i,own in marks for j in range(-radius,radius+1)}
+            return (certificate(earlier,{-6-j for j in bad}), certificate(later,{j-5 for j in bad}))
+        near = [(abs(t-b.time), i, t-b.time) for t,i,_ in marks if i != b.line]
+        closest = min(near, default=None)
+        return (status(0), status(1), (closest[1],float(closest[2])) if closest else None)
+
     census = Counter()
     cases = []
     due = D(0)
@@ -232,7 +311,7 @@ def run(tag, rows, links, trace, shift):
             injected = [mu+.1*(v-mu) if 15 <= j < 35 else v for j,v in enumerate(post)]
             cases.append(Case(tag, b.line, clean, single, b.line in links, outcome, old,
                               probability, excess, detector(post, True), detector(injected)[1],
-                              len(best)))
+                              len(best), audit(b) if clean and not shift else ()))
             census['tested'] += 1
     assert sum(census.values()) == len(starts[0])
     if not shift:
@@ -309,7 +388,9 @@ def main(root):
         report([c for c in r if c.link],g,'reciprocal')
         for d in (-1,1):
             report([c for c in results[d] if c.clean],g,f'shift {d}')
+        checks([c for c in r if c.clean and c.tag in g])
     controls()
+    vector_controls()
 
 
 if __name__ == '__main__':
