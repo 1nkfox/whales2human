@@ -57,3 +57,15 @@ for links with at least two active 705 tracks. Also exclude all
 collisions where two histories selected one track. Count boundary
 lags within 5 ms of the grid limits. Describe lag consistency between
 neighboring windows for the same selected track pair. No retuning.
+
+## Timing audit after zero aligned links
+
+Do not change the primary failure. Diagnose nominal clock mismatch
+on the first pair of each day only, using the first 60 seconds of
+AMAR384 and AMAR705 times minus the manifest offset. Ignore tracks
+for this audit. Scan [-90,+90] seconds at 1 ms spacing. Count anchor
+marks with any match within 5 ms, one per anchor. Use the same tie
+rule. Report winning lag, anchor count, hit fraction and best within
+the original +/-2 s. Each lag has full support. No claim of
+synchronization. Do not look at the remaining pairs for a wider lag
+before choosing whether and how to transfer any correction.
