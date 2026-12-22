@@ -96,4 +96,24 @@ comes from one source. The earlier call serves as a comparison 20 times.
 Keep the scores hidden from annotators. A shared track alone cannot
 identify the caller or establish silence between calls.
 
+## One click left or nineteen?
+
+On 2015-03-19 the slowdown at click 20 left one more click in
+[S01](../../SOURCES.md#s01-dominica-dialogues) line 1362. After a
+503 ms gap another 18 clicks followed. [S19A](../../SOURCES.md#s19a-retagged-deployment)
+line 1347 puts all 39 in one row. The same forecast now misses.
+Neither version has matched controls for this example.
+
+In [#1187](https://github.com/DenisSergeevitch/whales2human/pull/1187),
+@aumkara found all [three short intervals after W01 hits](../../experiments/ending-interval-audit.md#disjoint-transitions-and-short-intervals)
+inside longer rows. The other two share one incomplete row. Compare
+[both stretches](../../experiments/w01-overlap.md#where-a-marked-ending-falls-inside-a-longer-row)
+against continuous sound before deciding where to cut.
+
+The matched results agree closely. For all 51 matched forecasts in
+@siriusfreak's [#78](https://github.com/DenisSergeevitch/whales2human/pull/78),
+the target click times agree with the original through the end within
+1 ms. In 48, every comparison call agrees too. Counting both tables
+together would count most of the same evidence twice.
+
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)

@@ -3385,6 +3385,21 @@ At most 5 S01 and 22 S05 pairs have distinct controls within two clicks
 when both calls have at least nine. Add `--details` to each command for
 28,489, 88,187 and 1,696 lines respectively. Keep the output local.
 
+## Shared W01 comparisons
+
+[T03](../theories/current/endings.md#one-click-left-or-nineteen) · [#1187](https://github.com/DenisSergeevitch/whales2human/pull/1187)
+· [Plan and follow-ups](w01-overlap-plan.md) · [Results and output fields](w01-overlap.md#interpretation-and-replay).
+Use Python 3.11+ with the standard library. Put the two original CSVs
+under `D` as in [inputs.sha256](inputs.sha256). Both hashes are checked.
+
+```sh
+python3 -I experiments/w01_overlap.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --details
+```
+
+Expect 6,032 lines, including `S19A shared fraction 48 / 51` for both
+linking rules. Keep details local. The [optional case list](w01-overlap.md#interpretation-and-replay)
+checks all 70 retagged forecasts after scoring.
+
 ## Birth layers
 
 [Plan](birth-layer-plan.md) · [Results](../theories/current/birth-layers.md) ·
