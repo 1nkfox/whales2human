@@ -147,3 +147,17 @@ Replay with Python 3, NumPy and SciPy via
 `python3 -I experiments/keep-five/score.py D` for the pinned S19A and
 S06 paths under D. Independently rebuild outcomes backwards from X
 and check the score. No threshold search or new reserve.
+
+## 2026-12-23 before scoring · T-1801
+
+Clarifications for [#1801](https://github.com/DenisSergeevitch/whales2human/pull/1801).
+Each history denominator is its own side. A valid five also requires positive
+Duration. Keep all other counts in history denominators. Disputes compare
+raw gap vectors including invalid sibling values, without imposing a Duration
+filter on siblings. Count masks in the listed order. The stricter timing and
+X echo checks form one joint sensitivity on surviving rows, dropping empty
+folds and averaging the other folds equally. The other sensitivity refits
+with earlier pressure. Count mixed folds for the sign illustration when
+both cues and a switch occur. Report deletions only if at least two folds
+remain. A rotation offset i puts the flag i positions earlier in the list
+at the current case (wrap around, i drawn by randrange including singletons).
