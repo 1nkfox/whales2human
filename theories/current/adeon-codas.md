@@ -46,6 +46,31 @@ Before the review we mixed drawings of the 58 runs with the 10 backward runs, sh
 
 **22 runs stand out, on four dates, and 16 of them come from the April 2019 encounter.** In the first set it was 26 on seven dates. No second person has looked. All [verdicts](../../experiments/adeon-codas-look.csv) are listed.
 
+## Do the runs match known coda types? (post hoc, 22 December 2026)
+
+**No better than made-up rhythms do, which says little either way.** Exploratory, added after the score. We compared the rhythm of each run, its gaps divided by its length, with the nearest type of the same click count in the Dominica catalogue ([S01](../../SOURCES.md#s01-dominica-dialogues), 13 types of 6 to 10 clicks). We found no open table of types for the western North Atlantic.
+
+Our finder accepts only even runs that slow down, so almost anything it returns resembles a Caribbean "increasing" type. We therefore hid made-up rhythms in the click tables, ran the same finder, and counted how many lie as near to a type as the run does. 0.5 means no nearer than a made-up rhythm.
+
+| Mean over encounters | Runs compared | Encounters | Against free rhythms | Against smoothly slowing rhythms |
+| --- | ---: | ---: | ---: | ---: |
+| Real Caribbean codas, same finder | 142 | 17 dates | 0.23 (p = .001) | 0.29 (p = .001) |
+| **Blake Spur, held out** | **37 of 43** | **6** | **0.46 (p = .38)** | **0.54 (p = .64)** |
+| The same without April 2019 | 14 of 16 | 5 | 0.49 (p = .50) | 0.57 (p = .72) |
+| April 2019 alone | 23 of 27 | 1 | 0.28 | 0.38 |
+| Blake Spur, development | 66 of 71 | 7 | 0.36 (p = .055) | 0.41 (p = .086) |
+| Reversed time, all sites, incomplete | 40 | 14 | 0.39 (p = .047) | 0.48 (p = .35) |
+| Forward runs at the other sites | 78 of 90 | 22 | 0.36 (p = .005) | 0.46 (p = .19) |
+
+- **No match beyond what the finder prefers.** The held-out runs are no nearer to known types than made-up rhythms, nor than the likely false finds (0.54 against 0.47, p = .77).
+- **Not evidence against codas.** If every run were a real Caribbean coda, encounters of these sizes would pass both comparisons in only 47% of cases. Blake Spur may also have types nobody has tabulated.
+- **The finder misses most known codas of this length.** It accepts 197 of 2,278 Caribbean codas with 6 to 11 clicks ([S28V](../../SOURCES.md#s28v-caribbean-repertoires)). 1,373 of them do not slow down enough at the end, and 536 start with gaps longer than our limit of 200 ms (some do both). The "increasing" types of the Dominica catalogue last about 0.4 s, and their first gaps are mostly near or below our lower limit of 80 ms.
+- **Shape.** The runs have 6 to 12 clicks (median 8) and a median length of 1.06 s. The length fits the nearest type in 2 of 37 runs. That says little, because it fits in only 4 of 142 real codas that pass the finder.
+- **Two directions within 60 s.** One held-out file has three such runs and one development file has two, too few to speak of exchanges.
+- **What was opened.** We opened no click table of a date that another plan of ours still holds out, April 2019 included, and took the runs of those dates from the lists published here. So 12 of the 15 reversed runs at Blake Spur are missing, and the reversed row comes mostly from other sites.
+
+[Method, fixed before any distance was seen](../../experiments/adeon-run-types/method.md) · [Output](../../experiments/adeon-run-types/score.txt) · [Recount and power](../../experiments/adeon-run-types/check.txt) · [Every run with its nearest type](../../experiments/adeon-run-types/runs.csv) · [Replay](../../experiments/README.md#codas-on-adeon)
+
 ## Second count
 
 A separate agent of the same model wrote [a second program](../../experiments/adeon_codas_check.py) from the plan and two details we added, how a click matches a direction and where a run may stop. It was told not to open our code or results. We then made the same two corrections in it. From the same click tables it finds 49 runs and 11 backwards in the 52 encounters, **p = .141** (first score: 65 and 13, p = .023), the same single two-direction file there, and no file for the timing test. The two lists share 62 of our 69 runs at all sites, echoes included. Both programs start from the same detected clicks, and both took the split from us, so the second count could not catch the first error.
