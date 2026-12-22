@@ -202,3 +202,53 @@ for task in ['free','pull','memory']:
         for setting in ['depth','active','speed']:
             for mode in ['main','past','omit','dense']+(['paired'] if task=='memory' else []):
                 cross(task,setting,mode)
+
+
+def single(task):
+    rows = []
+    for (name,d,w,k,b),ys in cells.items():
+        if name!='depth':
+            continue
+        errors = defaultdict(list)
+        for (setting,s,u,h,c),vs in cells.items():
+            if setting==name and h==k and distant(d,s):
+                errors[w==u,b==c].append(fmean(abs(a-r) for a in ys for r in vs))
+        if task=='free':
+            groups = [errors[False,True],errors[True,False],errors[False,False]]
+        else:
+            groups = [errors[True,False],errors[True,True],errors[True,False]+errors[True,True]]
+        if all(groups):
+            rows.append((w,d,0,*map(fmean,groups)))
+    evaluate(task+'-one',rows)
+
+
+def shrinkage():
+    data = []
+    for d in sorted({r[0] for r in windows}):
+        block = [r for r in windows if r[0]==d]
+        data.extend([(*r,block[j-1][5]) for j,r in enumerate(block)])
+    output = []
+    for d,w,_,i,x,z,y,rot in data:
+        train = [r for r in data if distant(r[0],d)]
+        if sum(r[1]==w for r in train)<3:
+            continue
+        freq = Counter(r[0] for r in train)
+        wt = np.array([1/freq[r[0]] for r in train])
+        X,Z,Y,R = np.array([r[4:] for r in train]).T
+        mu = np.average(Y,weights=wt)
+
+        def forecast(v,t):
+            h = v-X
+            den = (wt*h)@h
+            weight = np.clip((wt*h)@(Y-X)/den,0,1) if den else 0
+            return x+weight*(t-x)
+
+        A = np.column_stack([np.ones(len(X)),X])
+        coef = np.linalg.lstsq(A*np.sqrt(wt[:,None]),Y*np.sqrt(wt),rcond=None)[0]
+        output.append((w,d,y,forecast(mu,mu),forecast(Z,z),forecast(R,rot),coef@[1,x]))
+    evaluate('pull-shrink',output)
+
+
+single('free')
+single('memory')
+shrinkage()

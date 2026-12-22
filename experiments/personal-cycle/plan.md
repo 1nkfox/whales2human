@@ -111,3 +111,11 @@ constant (training date-balanced mean of wearer target log periods),
 to the pooled rotated cue and to an intercept plus x (weighted least
 squares with each training date given unit mass). Use identical 209
 targets. These checks cannot promote a failed gate.
+
+2026-12-22 final diagnostic after shrinkage (.05613 vs .06966 pooled).
+A convex combination cannot separate partner information from regression
+to the mean. On the same 209 cases compare unrestricted date-balanced
+least squares using intercept, x, current duration, onset depth, absolute
+vertical speed and age in seconds of the last role 2 onset against
+adding z, rotated z or z plus its interaction with x (raw product).
+Use minimum norm solution, no clipping. No confirmatory claim.
