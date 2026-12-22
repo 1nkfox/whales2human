@@ -16,7 +16,7 @@ No manual event selection or R execution.
   from [S148M](../../SOURCES.md#s148m-norwegian-minute-records),
   Isojunno (2020), 2005 and 3S field and annotation teams, CC BY 4.0.
   Use mtab Tag_ID, Start_UTC, Session, depth_first, fl_rate and nBUZZ
-  (positive counts become starts).
+  (positive counts mark minutes with at least one buzz start).
 * [Supplementary_data.Rdata](https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata)
   from [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags),
   Wensveen et al. (2025) and 3S-2019-OPS crews. Use mtab ind, datetime,
@@ -44,7 +44,8 @@ python3 -I experiments/stroke-spread/check.py "$D" --compare "$D/cases.csv"
 ```
 
 The scorer prints the report on stderr. Expect 1,745 training
-windows, 2,703 test windows, 910 starts, equal-pair H/C/F/always
+windows and 2,703 test windows. In 910 of those forecasts A's minute
+has at least one marked buzz start. Expect equal-pair H/C/F/always
 scores 1.075558603 / 1.163293827 / 1.160465196 / 1.151799158,
 `Retire the forecast` and 103/440 on 248. The checker should print
 `matched 2703` with maximum difference below 1e−9. POSIXct/POSIXt
@@ -122,3 +123,10 @@ hindsight bound on this family of forecasts, with neighbours fixed.
    Repeating the bound separately by pair gave zero on 241, 244/245
    and 255 and +.00000604 on 259. This was post hoc. The case CSV
    remained byte-identical. No forecast or decision criterion changed.
+5. Review of `e43742439` found that the published clock examples
+   depend on alignment. Show both examples under both offsets and
+   count strict gain reversals. Review also tried two post hoc checks.
+   Split the hourly rotations at gaps in scored minutes and separately
+   rescore the original forecasts before each tag's first session
+   marker. Both checks use previously inspected cases. Keep the
+   original plan, forecasts, primary rotations and verdict fixed.
