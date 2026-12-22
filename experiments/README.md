@@ -27656,6 +27656,10 @@ program also prints median similarities within click count.
 See [S01](../SOURCES.md#s01-dominica-dialogues),
 [S82R](../SOURCES.md#s82r-recording-identifiers) and [S358G](../SOURCES.md#s358g-unit-labels).
 
+## Coda fourth-gap contour before shallow exit
+
+[PR #1039](https://github.com/DenisSergeevitch/whales2human/pull/1039) · [Frozen plan](coda-exit-contour-plan.md) · [coverage report and replay](../theories/current/coda-exit-contour.md). Reuses S01 and PR #2 pressure-derived index, not original sensor samples. Commands: `python3 experiments/coda_exit_contour.py --dialogues "$D/dialogues.csv" --windows "$D/windows.csv" --events "$D/events.csv"`, then `python3 experiments/coda_exit_contour_verify.py --dialogues "$D/dialogues.csv" --windows "$D/windows.csv" --events "$D/events.csv"`. Three pairs on two dates out of 85 eligible windows; two not testable (one tag), sole testable pair only far-linked, minimum ten on four dates not met. No fit, no biological inference; no source data bundled.
+
 ## Feeding buzz and time-directed vertical movement
 
 [PR #1038](https://github.com/DenisSergeevitch/whales2human/pull/1038) tests completed feeding buzz flags against an impossible future cue on the same eligible one-minute movement forecasts. [Plan](buzz-time-direction-plan.md) · [report and exact replay](../theories/failed/buzz-time-direction.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). With the pinned Rdata archive and Python/NumPy, run `python3 experiments/buzz_time_direction.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`, then `python3 experiments/buzz_time_direction_verify.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`. The first gate-only attempt is replayable with `--strict-coverage` (229 cases on one pair, inconclusive). Amended test: 1,738 cases across four paired groups, own 36.669, joint 37.204, past 37.263, future 37.246 and rotated 37.203 m equal-pair RMSE. The verifier reconstructs all cases and 8,690 predictions; no raw data included.
