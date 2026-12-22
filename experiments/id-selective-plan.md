@@ -35,3 +35,24 @@ coverage, ≤10% false naming separately on each missing panel, precision
 above baseline and no loss at matched count. Report failure examples,
 including date sensitivity and paired changes. Missing catalogue names,
 channel, activity, age and correlated timing cues remain rivals.
+
+## 2026-12-22 review addendum after the original scores
+
+We read the review after scoring. The original plan and failure stand.
+The title overstates what a comparison of two bundle methods tests.
+Precision includes wrong names on naturally absent calls. Forced cases
+remain separate. Treat the six natural absences as descriptive even
+though the initial screen specified a ceiling. Report one-sided 95%
+exact binomial upper limits for 0/6 and observed false assignments,
+with independence only a benchmark. Date omissions were a sensitivity,
+not a new pass rule. A reversal would preclude a robustness claim.
+
+Before running this additional diagnostic, compare a uniformly drawn
+single coda per eligible bundle with the same median reference library,
+distance, cap and ratio. Enumerate all choices with weight 1/n per call
+in its bundle. Also remove the vote on the bundle median to separate
+the effects of aggregation and voting. At the smallest natural decision
+mass common to all three, retain the closest accepted distances, splitting
+a boundary tie proportionally. This retrospective comparison uses no
+labels for ranking. Rebuild under every date omission. No test tuning
+or independent replication.
