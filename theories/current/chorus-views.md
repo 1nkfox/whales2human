@@ -283,3 +283,74 @@ Expect 265, 1,716 and 1,786 lines. SHA-256 with all three flags:
   date, choices, minimum and maximum dates used, both coverage maxima,
   then minimum, median and maximum differences overall and shallow.
   No original score changed.
+
+## Update · 2026-12-23 · Long calls and time on the whale
+
+**Three of the six successful unanimous bouts lead to a dive that
+also follows a comparison bout.** Those three crossings still count
+for both labels when we require long calls, wait for the bout to
+close and require the full 900 s within estimated wear. With 090b
+removed, one such crossing remains on 119b. Thus even a success
+with support from a second recorder can be a repeated outcome.
+
+The [merged #474](https://github.com/DenisSergeevitch/whales2human/blob/8a9aeb99a97789171d05fa6e9f0fa75d8fbeccc7/theories/current/chorus-dive.md)
+already reports the pooled sample, 384 selections and closure
+check. Those agree with our recount. It also distinguishes the
+**long** `1+1+3` in [Sharma et al. (2024)](https://github.com/DenisSergeevitch/whales2human/blob/main/SOURCES.md#s-wlm-whalelm-preprint)
+from the broader rhythm label tested above. Its post hoc proxy
+requires every coda to last at least 1.075 s. That moves the bouts
+starting at rows 3435 (114b) and 3736 (133b) to the comparison.
+Neither leads to a dive. The preprint requires multiple whales;
+its exact exchange boundaries and tempo classification remain
+unknown. The newly available 114a trace cannot add a bout from
+its one listed call.
+
+We recorded the [new checks](../../experiments/chorus-transfer-plan.md)
+at `790386376`. The table uses last ends. The two middle columns
+give the primary-tag counts, unanimous vs other. The last two
+columns give maxima across the 192 original assignments, keeping
+the choices fixed even when a tag loses all its bouts.
+
+| Follow-up | Any `1+1+3` | Long only | Most unanimous, any / long | Most dates with both shallow, any / long |
+| --- | --- | --- | --- | --- |
+| Original | 6/15 vs 19/70 | 6/13 vs 19/72 | 16 / 14 | 4 / 4 |
+| Full window in estimated wear | 6/14 vs 18/68 | 6/12 vs 18/70 | 15 / 13 | 4 / 4 |
+| Also omit 090b and truncate at sensor gaps | 4/12 vs 16/59 | 4/10 vs 16/61 | 15 / 13 | 4 / 4 |
+
+At closure the long-only rates become **6/13 vs 21/72, 6/12 vs
+20/70 and 4/10 vs 17/61**, respectively. All coverage maxima
+remain the same. In the last row only 12–14 dates contribute.
+Pooling every tag under the middle rule yields 13/20 vs 28/101
+for long calls at last end, still just four mixed shallow dates.
+
+Three primary bouts drop on requiring full follow-up within
+[@yesetsissenov's estimated wear](https://github.com/DenisSergeevitch/whales2human/pull/1632).
+The 090b success at row 2524 lacks the full window. On 103a the
+window at row 3221 runs past 22,118 s; on 133b row 3886 ends
+after 16,260 s. Both ends of each of the eight same-type focal
+links on 119 and 090 fall inside the respective wear intervals.
+This does not settle mounting. The last screen discards **all**
+of 090b because of uncertainty late in the record and stops 091a
+at 6,432 s and 078c at 16,346 s. Those skips affect comparisons
+across clocks; we applied no shift between coda and pressure time.
+We used pressure throughout, with no compass or pitch classification.
+[Surface annotation gaps](https://github.com/DenisSergeevitch/whales2human/pull/1487)
+can split a bout or hide a comparison call.
+
+Set `WEAR` to the unmodified
+[deployments.csv](https://github.com/DenisSergeevitch/whales2human/blob/bc9f08023039d4dfd22b32d861d4913583ce358c/experiments/behaviour-labels/deployments.csv)
+from #1632. The script checks its SHA-256.
+
+```sh
+python3 -I experiments/chorus_views.py "$S19A" "$D/S06" --details --witness --review --wear "$WEAR"
+```
+
+Expect 1,963 lines. `screen` gives screen, clock, label, sample,
+the same nine counts as `rates`, distinct crossings, mixed-label
+crossing count and their tag/sample keys. `bound` gives assignments,
+minimum and maximum contributing dates, both maxima and the count
+passing both. `loss` lists removed first rows, `shorter` the two
+reclassifications, `wear-link` both tags, rows and coverage flags.
+The separate vote-based calculation checked all 1,961 calculation
+lines using date-wise addition for the bounds. All 16 flag
+combinations matched the corresponding subsets of this output.
