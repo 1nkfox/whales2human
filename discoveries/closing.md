@@ -56,3 +56,5 @@ A [per-clan length split](closing-clan-ceiling.md) (T-193, [PR #193](https://git
 A [timing stress test](../theories/current/pivot-stress.md) moved at most one interior click by 1 ms on each of the 28 matched Pacific dates. Rebuilding the matches left 11.29 percentage points of the 15.53-point advantage, counting any lost date as zero. A single change to a reused comparison call could affect six forecasts. This checks the same table under simulated errors.
 
 [Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md) · [Clan length-split qualification](closing-clan-ceiling.md)
+
+On the narrower question of warning **before** the last marked click (one or two clicks still to come), the slowdown beat two controls on the Dominica development dates but not in the main Pacific collection. See the [advance-warning comparison](../theories/failed/advance-warning.md).
