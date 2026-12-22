@@ -5,10 +5,14 @@ T-808 · [#808](https://github.com/DenisSergeevitch/whales2human/pull/808) · @w
 
 [Plan](https://github.com/weals-theater/whales2human/blob/048a942f956872c26c07d188cbf32d8b1242fb32/experiments/unit-history-plan.md) · [Run](../../experiments/README.md#coda-808) · [Independent calculation](../../experiments/coda_808_check.py)
 
-**The modal name from older observations of the same unit covered
-more of the next named five-click sample than the modal name of
-other units.** The gap to the latest observation of the same unit
-was much smaller. A second apparent advantage depends on unit A.
+**With dates weighted equally, the older leader of the same unit
+covered 69.86% of named five-click calls, versus 25.28% for peers,
+51.26% for pooled history and 53.20% for always naming 1+1+3.**
+Pooling and the constant forecast were added after review. With equal
+weight per target row the older leader covered 63.8%. The latest day
+of the same unit scored 64.00% by date. Older and latest shared a
+leader on 37 of 42 targets, with one partial tie. A second apparent
+advantage, on H3, depends on unit A.
 
 [The earlier study](https://github.com/DenisSergeevitch/whales2human/pull/767)
 forecast a whole distribution from the most recent unit day. Here
@@ -73,6 +77,46 @@ the same way. These are influence ranges, not population intervals.
    loses to the sum of squared O frequencies, missing a .02 gain.
    The second control uses the latest day's actual match fraction.
    For A on 26 March 2010 the error was .41626 vs .11233 for O.
+
+## How much depends on excluding the target unit?
+
+**Post hoc, 22 December 2026.** Denis Sergeevitch proposed and
+scored both additional comparisons before this replay. Keep the
+42 primary H1 targets and split all modal ties as planned. For
+the pooled rule, average the five-name frequency vectors of **all**
+strictly earlier eligible unit-days with one vote each, including
+the target unit's latest and older days. Predict the largest
+coordinate. The constant rule always predicts 1+1+3.
+
+The table gives the older leader's advantage in percentage points.
+Remove one target date or unit at a time. Recompute the equal-date
+mean over the remaining targets without changing the libraries.
+These checks reuse the original records and leave all four planned
+decisions unchanged.
+
+| Additional comparison | Coverage by date | Gain | Omit one date | Omit one unit |
+| --- | ---: | ---: | ---: | ---: |
+| Pooled history | 51.26% | +18.60 | +16.57 to +20.21 | +8.38 to +27.24 |
+| Always 1+1+3 | 53.20% | +16.66 | +14.57 to +19.07 | +5.89 to +24.39 |
+
+The older and peer leaders had no name in common on any of the 42
+targets. Including the target unit in the pool cuts the older
+leader's advantage from 44.58 to 18.60 points. Omitting unit T
+gives the smallest gains against both additional controls.
+Weighting the individual rows equally gives the older rule
+1,044.5 hits after splitting ties across 1,637 rows.
+
+The latest day is the strongest of these alternatives. On 36 targets
+its set of leaders was identical to the older set. Five had no leader
+in common and contributed +6.98 points to the full date mean. On
+25 February 2010, unit A, the older 1+1+3 and 5R3 tied while the
+latest day chose 1+1+3 alone. They scored 11/24 and 11/12. This
+partial overlap contributed −1.12 points, leaving +5.86 overall.
+Thus 37 shared a leader, but six could affect the score.
+
+A second calculation from the positional workbook reader, weighting
+each target by the reciprocal of its date's multiplicity, reproduced
+both additional means and all 41 date and eight unit omissions.
 
 ## Reused individual codes
 

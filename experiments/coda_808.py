@@ -90,6 +90,9 @@ def summary(label, hypothesis, scores, direction):
     if '--dates' in sys.argv:
         for d in sorted(x):
             print('date',d,fmt(x[d]))
+        if hypothesis=='H1-review':
+            for d,g in sorted(zip(x,dates)):
+                print('omit date',d,fmt(g))
         for u,g in zip(units,groups):
             print('omit unit',u,fmt(g))
 
@@ -110,12 +113,19 @@ def coverage(p, actual):
     return mean(a for a,v in zip(actual,p) if v==max(p))
 
 
+def leaders(p):
+    return {k for k,x in zip(NAMES,p) if x==max(p)}
+
+
 def score(rows, label, rule):
     bags = group(rows,lambda r:(r.date,r.unit))
     days = {k:v for k,v in bags.items() if len(v)>=5}
     table = {k:stats(v) for k,v in days.items()}
     h1,h2,h3,h4 = [dict() for _ in range(4)]
     total = candidates = 0
+    review = label == 'main' and '--review' in sys.argv
+    extra, membership = {}, {}
+    matched_peer = matched_last = shared_last = row_hits = 0
     for key in sorted(days):
         d,u = key
         past = sorted(k for k in days if k[1]==u and k[0]<d)
@@ -134,6 +144,19 @@ def score(rows, label, rule):
         old = vector([table[k][0] for k in older])
         global_mean = vector([table[k][0] for k in peer])
         h1[key] = tuple(coverage(p,y) for p in (old,global_mean,last))
+        if review:
+            # Post hoc H1 comparisons. One vote per earlier eligible unit-day.
+            pool = vector([table[k][0] for k in past+peer])
+            extra[key] = h1[key][0], coverage(pool,y), y[NAMES.index("1+1+3")]
+            a, b = leaders(old), leaders(last)
+            matched_peer += bool(a & leaders(global_mean))
+            matched_last += a == b
+            shared_last += bool(a & b)
+            if a != b:
+                membership[key] = 'partial' if a & b else 'disjoint'
+                if '--dates' in sys.argv:
+                    print('different leaders',d,u,sorted(a),sorted(b),h1[key][0],h1[key][2])
+            row_hits += h1[key][0]*len(target)
         changes = [abs(a-b) for a,b in zip(old,last)]
         j = changes.index(max(changes))
         if changes[j]>=F(1,10):
@@ -157,6 +180,18 @@ def score(rows, label, rule):
         if label=='main':
             worst = min(scores,key=lambda k:direction*(scores[k][0]-scores[k][1]))
             print('example',i,worst[0],worst[1],fmt(scores[worst]))
+
+    if review:
+        print('post hoc H1: older, pooled history, constant 1+1+3')
+        summary('main','H1-review',extra,1)
+        print('older shares a leader with peer, latest, exact latest match, out of',
+              matched_peer, shared_last, matched_last, len(extra))
+        print('older row coverage',row_hits,'of',total,fmt([row_hits/total]))
+        by_day = Counter(d for d,u in extra)
+        for kind in ('disjoint', 'partial'):
+            contribution = sum((h1[k][0]-h1[k][2])/by_day[k[0]]
+                               for k,v in membership.items() if v==kind)
+            print(kind,'older minus latest contribution',fmt([contribution/len(by_day)]))
 
 
 if __name__=='__main__':
