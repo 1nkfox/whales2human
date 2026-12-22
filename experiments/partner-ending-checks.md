@@ -27,3 +27,9 @@ diagnostics exploratory.
 - Examine two-tag coincidences, ±24 ms May peak controls and
   movement before A and at forecast time. No change to the primary
   decision rule.
+
+After seeing 696 strong peaks at the May marks and 712 at +24 ms,
+also recompute the annotated test using the strongest first
+difference in ±4 ms at both offsets on all retained May calls.
+Keep all roles fixed. Check for changes in eligibility, duration
+and forecast error. These searches depend on annotation times.

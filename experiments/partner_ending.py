@@ -57,10 +57,11 @@ def collect(groups, at=3, limit=3 * S, shift=0, guard=50 * MS):
             for i, b in enumerate(g):
                 if b.role != role:
                     continue
-                a = g[i - 1]
                 if not i:
                     counts["first"] += 1
-                elif max(freq[t[a]], freq[t[b]]) > 1:
+                    continue
+                a = g[i - 1]
+                if max(freq[t[a]], freq[t[b]]) > 1:
                     counts["tie"] += 1
                 elif "?" in (role, a.role):
                     counts["unknown"] += 1
@@ -104,7 +105,7 @@ def collect(groups, at=3, limit=3 * S, shift=0, guard=50 * MS):
                             target=cb[-1] - cb[at - 1],
                         )
                     )
-    assert sum(counts.values()) == 2 * counts["rows"]
+    assert counts["rows"] == sum(n for k, n in counts.items() if k != "rows")
     return pairs, single, dict(counts)
 
 
