@@ -27961,6 +27961,19 @@ comparisons across six unit pairs, four units and eight targets.
 The main means above stay unchanged. The `first` means are .448603480,
 .500000000 and .461217949 with either setting.
 
+## Coda 1231
+
+Use Python 3.11+ with NumPy from the repository root. Set TRAIN to external [S299R](../SOURCES.md#s299r-regular-search-trains) Supplement_data.csv (Isojunno et al. with 3S, revision e454459), SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`. Separate table terms unclear. Keep the CSV and logs in an existing external directory D.
+
+```sh
+python3 -IB experiments/coda_1231.py "$TRAIN" > "$D/ages.log"
+python3 -IB experiments/coda_1231_check.py "$TRAIN" > "$D/points.log"
+grep '^cdf ' "$D/ages.log" | diff -u "$D/points.log" -
+grep '^summary ' "$D/ages.log"
+```
+
+Expect an empty diff on 180,000 rows. Summary columns after day, b offset in ms and target are target count, minimum and maximum selected, wins, both medians, both maxima, maximum weight, phase with largest weighted minus unweighted error and both errors there. At zero offset the observable target wins in 12,299 and 14,800 phases. Errors in individual rows display six decimals. Count wins before display, treating differences within 1e−12 as ties.
+
 ## Double interval midpoints
 
 The frozen plan records the original script name. Use the renamed script below for this test.
