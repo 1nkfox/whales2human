@@ -25141,6 +25141,61 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Locating one hidden mark
+
+[T-994](../theories/current/hidden-position.md) · [Initial plan](hidden-position-plan.md)
+· [Additional blocks](hidden-position-transfer-plan.md).
+Set D and P to [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas.csv
+and [S02](../SOURCES.md#s02-pacific-codas) v2 pacific_coda_data.csv.
+Set H to [S05](../SOURCES.md#s05-birth-encounter) Haifa_annotations.csv.
+Set R to a folder with 33 [S62R](../SOURCES.md#s62r-remote-codas)
+original XLS files directly inside it. See
+[paired-opening](paired-opening.sha256) for names and
+[coda-sonar](coda-sonar.sha256) for the twelve earlier ones.
+Python 3.14 with NumPy and xlrd. No audio needed. Keep originals
+outside Git and follow the cited source terms. All runs check hashes.
+
+```sh
+python3 -IB experiments/hidden_position.py "$D" "$P"
+python3 -IB experiments/hidden_position_check.py "$D" "$P"
+python3 -IB experiments/hidden_position_transfer.py "$H" "$R"
+```
+
+Expect twelve passing and five open rules, 670,140 checked choices,
+then 47,880 on the two additional blocks. Baseline lines show
+calls, dates or files, longest-gap accuracy and accuracy by hidden
+click. Test lines give accuracy, gain over longest, adjusted lower
+bound (first two scripts only), omission minimum and maximum, central
+gain and gains by hidden click from 2 through 6. All are fractions.
+Miss lines show row counting the header as one, hidden click,
+longest credit and candidate credit. The last script lists file
+before row. It checks the second plan internally using the scalar
+implementation in the second script.
+The transfer and repeated-location runs also print `second` rows
+with click 2 gain minima and maxima after one file or segment omission.
+`second exception` lists each omission giving a nonnegative gain.
+
+## Hidden position after removing repeated locations
+
+[T-994 follow-up](../theories/current/hidden-position.md#sensitivity-to-repeated-locations)
+· [Plan](hidden-position-repeat-plan.md). Set H and R as in
+[the original run](#locating-one-hidden-mark). This command works
+from a clean checkout without previous outputs, audio or other PRs.
+
+```sh
+python3 -IB experiments/hidden_position_repeats.py "$H" "$R"
+```
+
+Expect 146/139/136 CETI23 and 386/383/379 birth rows. Unique removes
+complete first-seven repeats. Separate keeps one row per component
+sharing any exact time. The script verifies each choice with the
+scalar check. Columns match the original transfer output. Expect
+12,510 and 12,240 checked choices after the two remote screens,
+34,470 and 34,110 after the birth screens. Log skip sq ties on
+139 and loses on 136. At click 2 all 17 rules lose in each complete
+selection. Losses survive every single omission for 15/17 CETI23 rules
+and 17/17 S05 rules.
+
 ## Missing cue bounds
 
 [T-992](../theories/current/cue-envelope.md) uses Python 3.11+,
