@@ -364,6 +364,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#542](https://github.com/DenisSergeevitch/whales2human/pull/542) | [T-542](theories/failed/level-duration.md) | Reuse Gubnitsky, Mevorach, Gero, Gruber and Diamant [S04](#s04-may-recordings) roles, voltage and click marks in 27 launch sheets plus three alternate views. Check 27 primary mono recordings and derive peak-to-peak ranges around earlier marks in the 11 with eligible forecasts. [Files and hashes](experiments/README.md#received-level-and-coda-duration). Original folder terms apply. No recordings or worksheets included. |
 | 2026-12-21 | @hikkamisama [#543](https://github.com/DenisSergeevitch/whales2human/pull/543) | [T02 · Onset timing](theories/failed/onset.md) | Reuse [#19](https://github.com/DenisSergeevitch/whales2human/pull/19) and [#108](https://github.com/DenisSergeevitch/whales2human/pull/108) inputs. Screen duplicate wearer credits on seven [S01](#s01-dominica-dialogues) dates. Reconstruct starts and click histories from local roles and gaps, score returns on those dates and [S19A](#s19a-retagged-deployment) sw103a plus two [S04](#s04-may-recordings) dates. Follow-up uses all nine views on the six [F04](theories/failed/dive-state.md) dates for credit screening, S19A focal IDs to check repeated wearers, [S81A](#s81a-april-annotations) REC prefixes for inventory and [S05](#s05-birth-encounter) onset, interval and role fields for a timing-only control following [#159](theories/failed/third-click.md). [Scoring inputs and hashes](experiments/onset-sources.tsv). |
 | 2026-12-21 | @Waland2 · [#546](https://github.com/DenisSergeevitch/whales2human/pull/546) | [T-546](theories/current/variety-next.md) | Reuse [S01](#s01-dominica-dialogues) catalogue types, recording sections and disputed credits, [S19A](#s19a-retagged-deployment) local roles, times, gaps and type check, and [S06](#s06-depth-and-posture) v2 depth and pitch on [15 tags](experiments/README.md#variety-in-four-calls) for a switch forecast. [S27G](#s27g-gero-thesis) via [#26](theories/failed/listener-tempo.md) identifies Tweak for a coverage check only. Adapt [#27](https://github.com/DenisSergeevitch/whales2human/pull/27)'s variety measure. No source files included. |
+| 2026-12-21 | @Waland2 · [#547](https://github.com/DenisSergeevitch/whales2human/pull/547) | [T-547](theories/current/buzz-within.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) via [T-368](theories/failed/buzz-direction.md) for [minute histories and baseline masks](experiments/README.md#where-forecasts-were-excluded). Split the [S368P](#s368p-buzz-direction-comparison) forward comparison by depth stretches. [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) for wearer assignments and exclusions. [S547P](#s547p-pair-selection) motivated the focus on 241. No raw records redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1968,6 +1969,16 @@ No locations, original tables or source code redistributed.
 Following [#429's source record](https://github.com/lazarevtill/whales2human/blob/bf7fda791578f0b717482478ec27681b58f63890/SOURCES.md#s429c-click-times-of-tagged-sperm-whales), use `clall.txt` linked under “Related Files” in the supplement. SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. No separate license identified for the file or repository. Local analysis only. No detection records redistributed.
 
 [April coda clock](theories/current/coda-clock.md) sorts unique `sss` times by `tag` on sw14_119a/b, sw15_090a/b and sw15_091a/b. The four-click search ignores `z`. A later pressure comparison uses the listed `z` values on the same six tags. These dates overlap S01 and S06. The list provides no assurance of complete coda coverage.
+
+## S547P Pair selection
+
+@antonakulov, [Audit physical separation across Norwegian paired-tag sperm whale archives](https://github.com/DenisSergeevitch/whales2human/pull/401)
+(2026), [report at 07b7cbfb](https://github.com/antonakulov/whales2human/blob/07b7cbfb246c3c9dc4442b4b76a17c1be2871460/theories/failed/norway-pair-separation.md),
+project MIT license. The discussion of 241a/b and [S164F](#s164f-double-deployments)
+Figure 3.5 motivated the choice of one pair for [T-547](theories/current/buzz-within.md).
+No PR code, tracks or positions used in scoring. No assumption of continuous
+proximity. The prior excess comes from [S368P](#s368p-buzz-direction-comparison)
+and was reconstructed with [T-368](experiments/buzz-direction/score.py).
 
 ## Adding credit
 

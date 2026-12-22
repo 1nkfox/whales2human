@@ -89,5 +89,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Paired tempo](paired-pull.md) | Separate the other opening from a wearer-only rule on synchronized tags with localized callers. |
 | [T-540 · Next opening order](coda-order.md) | Test the previous order beyond recent pace and repetition on new dates with independent caller assignments. |
 | [T-546 · Variety in four calls](variety-next.md) | Only four changes, all fixed under the timing control. Seek recordings in which the control can move the cue on actual changes. |
+| [T-547 · Within-dive buzz timing](buzz-within.md) | The planned forecast lost to B alone on four pairs. Test the alternative update with measured arrivals on new pairs hunting in the same layer. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

@@ -10779,3 +10779,64 @@ time parsing and a trust-region fit reproduced all 65 cue/target pairs
 and both sets of switch outcomes. Printed probabilities agreed within
 2 × 10⁻⁹. This checks computation on the same recordings.
 
+## Within-dive buzz timing
+
+[T-547](../theories/current/buzz-within.md) · [plan](buzz-within/plan.md)
+· [decisions](buzz-within/decisions.md) · [score](buzz-within/score.py)
+· [recount](buzz-within/check.py). Run from the repository root in a
+POSIX shell with Python 3.12 (tested with 3.12.16) and curl. Keep both
+inputs and the detailed output outside the repository. The scripts
+use T-368's two readers, check both SHA-256 values and execute no R
+code. No manual matching.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 xarray==2026.12.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/buzz-within/score.py "$D" --details > "$D/run.txt"
+"$P" -I experiments/buzz-within/check.py "$D" "$D/run.txt"
+grep -E '^(split 241|forecast 241 |equal groups|INCONCLUSIVE)' "$D/run.txt"
+awk '$1 == "fields" || ($1 == "row" && $3 == 30 && $14 < 0)' "$D/run.txt" > "$D/misses.txt"
+```
+
+Expect +.092113 total and +.047300 within on 241. Four-pair mean
+loss .474051 B alone, .480553 context, .478967 with cue. Verdict
+`INCONCLUSIVE on controls`. The independent check verifies 6,582
+forecasts at the 30 s guard and 6,571 at 90 s, including development.
+Every `row` gives group, guard in seconds, A tag and R row name, B tag
+and R row name, cue, outcome, B, context and updated probabilities,
+predicted cue probability and context loss minus updated loss.
+The last command selects every worse forecast at the main guard.
+Use `--dev` on the scorer alone to read only S148M.
+
+### Where forecasts were excluded
+
+One candidate per ordered pair and B minute. Columns exclude rows in
+order at the 30 s guard. History requires complete baseline records.
+A history includes missing or out-of-range cue slots. No remaining
+target had an unknown mark. In 199, 2,875 forecasts share 1,607 B
+minutes, weighted once each for training and development loss.
+The four later groups have distinct targets within each group.
+
+| Tags | Candidates | B history | B <20 m | A history | B outside baseline | Scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 199a/b/c | 6,220 | 996 | 1,756 | 593 | 0 | 2,875 |
+| 182a/b | 1,951 | 1,241 | 300 | 2 | 0 | 408 |
+| 186a/b | 1,834 | 762 | 203 | 443 | 1 | 425 |
+| 241a/b | 2,660 | 621 | 673 | 69 | 6 | 1,291 |
+| 244a/245a | 2,848 | 528 | 693 | 1,151 | 5 | 471 |
+| 255b/c | 1,551 | 245 | 358 | 220 | 1 | 727 |
+| 259a/b | 1,715 | 379 | 313 | 637 | 1 | 385 |
+
+[Isojunno and field teams, S148M](../SOURCES.md#s148m-norwegian-minute-records)
+supply `Start_UTC`, `Tag_ID`, `depth_first`, `fl_rate`, `nBUZZ` and
+`Session == "Baseline"`. [Wensveen et al., S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+supply `datetime`, `ind`, `depth_first`, `fluken`, `BUZZ_pres` and
+`fitBool_baseline`. Use reported clocks with no alignment by behavior.
+Both generations measure strokes per minute. Use only known buzz
+start counts or flags. The historical audit has a different denominator
+and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
+
