@@ -338,3 +338,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#153](https://github.com/DenisSergeevitch/whales2human/pull/153). No discovery changed. After the clock correction, the [pause forecast](theories/failed/buzz-pause.md) increased error on one date and changed no decision on either date.*
 
+*Reviewed 2026-12-20 in [#182](https://github.com/DenisSergeevitch/whales2human/pull/182). No discovery changed. The [caller classifier](theories/failed/acoustic-id.md) issued 21 names on later dates and all were wrong.*
+
