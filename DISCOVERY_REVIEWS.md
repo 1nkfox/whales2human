@@ -1425,5 +1425,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048). No discovery changed. [T03 · sixth-abroad](theories/failed/sixth-abroad.md) — Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. The target is a sixth click within 300 ms, separate from W01's late slowdown and W04's length forecast.*
 
-*Reviewed 2026-12-22 in [#1093](https://github.com/DenisSergeevitch/whales2human/pull/1093). No discovery changed. A pre-registered [forecast](theories/failed/unit-arrival.md) of another unit's next-day presence from identity-coda share failed on 40 reserved dates (−0.0052 nats per date, p = 0.363). The progress bar is unchanged and the listener stage stays at 0/4.*
+*Reviewed 2026-12-22 in [#1093](https://github.com/DenisSergeevitch/whales2human/pull/1093). No discovery changed. A pre-registered [forecast](theories/failed/unit-arrival.md) of another unit's next-day presence from identity-coda share failed on 40 reserved dates (−0.0052 nats per date, p = 0.363). The progress bar is unchanged and the listener stage stays at 0/4. Updated 2026-12-22: a transfer check on the 2019–20 catalogue was not scorable (at most 8 qualifying dates against a minimum of 25), so nothing was scored.*
 
