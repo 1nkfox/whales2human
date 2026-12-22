@@ -89,9 +89,9 @@ def rows(codas, model):
             e0 = np.log(np.sum(g[:j - 2]))
             x = [float(b) for b in bins] + [np.log(p), e0, np.log(g[j - 3]),
                                             np.log(np.mean(g[j - 5:j - 2]))]
-            if model != "R1":
+            if model not in ("R1", "R1T"):
                 x.append(np.log(np.sum(g[:j - 1])))
-            if model == "W":
+            if model in ("W", "R1T"):  # R1T: post hoc after review
                 x.append(float(c >= 0.1))
             if model == "C":
                 x.append(np.log(c))
@@ -101,16 +101,16 @@ def rows(codas, model):
     return np.array(X), np.array(y), np.array(who)
 
 
-def train(X, y):
+def train(X, y, lam=1.0):
     m, s = X.mean(0), X.std(0)
     s[s == 0] = 1
     Z = np.column_stack([np.ones(len(X)), (X - m) / s])
 
     def obj(w):
         z = Z @ w
-        nll = np.sum(np.logaddexp(0, z) - y * z) + 0.5 * np.sum(w[1:] ** 2)
+        nll = np.sum(np.logaddexp(0, z) - y * z) + 0.5 * lam * np.sum(w[1:] ** 2)
         gr = Z.T @ (1 / (1 + np.exp(-z)) - y)
-        gr[1:] += w[1:]
+        gr[1:] += lam * w[1:]
         return nll, gr
 
     w = minimize(obj, np.zeros(Z.shape[1]), jac=True, method="L-BFGS-B",
@@ -118,8 +118,8 @@ def train(X, y):
     return lambda Xt: 1 / (1 + np.exp(-(np.column_stack([np.ones(len(Xt)), (Xt - m) / s]) @ w)))
 
 
-def per_coda(tr, te, model):
-    f = train(*rows(tr, model)[:2])
+def per_coda(tr, te, model, lam=1.0):
+    f = train(*rows(tr, model)[:2], lam)
     X, y, who = rows(te, model)
     q = np.clip(f(X), 1e-12, 1 - 1e-12)
     loss = -(y * np.log2(q) + (1 - y) * np.log2(1 - q))

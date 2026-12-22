@@ -27515,7 +27515,13 @@ python3 -I experiments/w01_count_hazard.py --dominica "$S01" --pacific "$S02" --
 python3 -I experiments/w01_count_hazard_check.py "$S01" "$S02" "$S03"
 python3 -I experiments/w01_count_hazard_diag.py "$S01" "$S02"          # post hoc
 python3 -I experiments/w01_count_hazard_coverage.py "$S782M" "$S28V"
+python3 -I experiments/w01_count_hazard_review.py "$S01" "$S02"        # post hoc, after review
 ```
+
+The review script builds only on the checker. It reprints every safeguard
+and diagnostic, along with `71/74` Dominica training hits. Whole-year 95%
+intervals are −0.17779 to +0.07021 (A) and −0.04259 to +0.09272 (B).
+Coda-weighted gains are −0.04519 and +0.00773.
 
 Expect 115 Dominica and 354 Pacific eligible codas and 970 Pacific
 opportunities. Gains R2−W are −0.04967 for S01→S02 and +0.02615 for

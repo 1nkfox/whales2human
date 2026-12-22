@@ -1,19 +1,24 @@
-# Does the W01 trigger beat a counting and duration clock?
+# Does the W01 trigger add to a counting and duration clock?
 
 [NEW] · PR number not yet assigned · @aklto with Claude Code (Claude Opus 5.5) · 22 December 2026 · exploratory reanalysis of reused recordings
 
 [Plan](../../experiments/w01-count-hazard-plan.md) (committed before any fit) · [Replay](../../experiments/README.md#w01-against-a-counting-and-duration-clock) · [Independent recount](../../experiments/w01_count_hazard_check.py) · [Post hoc diagnostics](../../experiments/w01_count_hazard_diag.py)
 
-**The planned claim failed.** We trained a "listener" that counts clicks
-and tracks elapsed time and recent tempo but does not treat 100 ms as
-special. It was trained on the Dominica development dates. Adding the
-[W01](../../discoveries/closing.md) trigger made its forecasts *worse* on
-held-out Pacific dates, by 0.050 bits per coda. Fitting on other Pacific
-years instead, the trigger helped by 0.026 bits (1.0%), but the
-date interval includes zero. A post hoc change in regularisation flips
-both signs. The 100 ms trigger therefore adds **no stable information**
-beyond such a counting and duration clock on these archives. W01 stays a
-transferred timing forecast. Its strongest rival is not ruled out.
+**The planned claim failed: we could not show that the 100 ms trigger
+adds to a counting and duration clock.** The clock is a learned
+"listener" that counts clicks and tracks elapsed time and recent tempo.
+It does not treat 100 ms as special. Trained on the Dominica development
+dates and tested on Pacific dates, adding the
+[W01](../../discoveries/closing.md) trigger changed the held-out loss by
+−0.050 bits per coda. Fitted on other Pacific years instead, it changed
+it by +0.026 bits (1.0%). **Neither split is distinguishable from
+zero.** Both 95% intervals include zero, by date and, after review, by
+whole year. The formal FAIL rests on the negative sign in split A. That
+split also mixes in a base-rate shift: W learns 71/74 hits in Dominica
+and is overconfident on Pacific triggers. A post hoc change in
+regularisation flips both signs. On these archives the trigger adds **no
+stable information** beyond such a clock. W01 stays a transferred
+timing forecast, and its strongest rival is not ruled out.
 
 ## The question
 
@@ -77,6 +82,30 @@ These diagnostics were run after the frozen verdict.
   Ridge 10 gives +0.05391 and +0.08766. The sign depends on a tuning
   choice. Neither is a confirmatory result.
 
+## After review (post hoc)
+
+A blind review raised four points. The [review script](../../experiments/w01_count_hazard_review.py)
+is built only on the separately written checker, not on the main scorer.
+It recomputes every safeguard and diagnostic above and gives the same
+numbers: omit-one-date ranges, block omissions, dates won and lost, the
+1% rule, R1 plus trigger, trigger-click calibration, ridge 0.1 and 10,
+and the 71/74 Dominica training rate. It also adds two checks.
+
+- **Whole-year bootstrap.** Adjacent dates of one encounter are not
+  independent, so we resampled the 14 Pacific years with replacement
+  (9,999 draws). The 95% intervals are −0.17779 to +0.07021 (A) and
+  −0.04259 to +0.09272 (B), again including zero.
+- **Coda weighting.** Weighting codas rather than dates equally gives
+  −0.04519 (A) and +0.00773 (B). Eighteen of the 56 Pacific dates have
+  a single coda, and they drive the largest date swings.
+- **Training favours W in A.** Split A trains on the W01 development
+  dates, where the 100 ms threshold and opening screen were chosen. That
+  favours W, and it still did not gain. The plan names seven development
+  dates, but only five have eligible codas.
+- **Not separated.** No control here separates missing information from
+  calibration shift in split A. A recalibrated comparison would need
+  Pacific data to set the intercept, so it belongs in a new plan.
+
 ## Coverage: two more catalogues cannot test W01
 
 [S782M](../../SOURCES.md#s782m-mediterranean-dialects) (Hersh et al.,
@@ -109,4 +138,4 @@ of 13 or more clicks from dates outside S01–S05. Score the same
 opportunities. Long codas are needed because shorter catalogues cannot
 produce a miss.
 
-Related: [#184](https://github.com/DenisSergeevitch/whales2human/pull/184) (length split), [#154](https://github.com/DenisSergeevitch/whales2human/pull/154) (threshold sensitivity), [#206](https://github.com/DenisSergeevitch/whales2human/pull/206) (batch vs clan), [advance warning](advance-warning.md) (count-only alarm, stricter target).
+Related: [#46](https://github.com/DenisSergeevitch/whales2human/pull/46) (the clan split that names the Galápagos 2013 and Ogasawara blocks), [#78](https://github.com/DenisSergeevitch/whales2human/pull/78) (W01 on retagged Dominica annotations of the same encounters), [#142](https://github.com/DenisSergeevitch/whales2human/pull/142) (encounter register for spent dates), [#184](https://github.com/DenisSergeevitch/whales2human/pull/184) (length split), [#154](https://github.com/DenisSergeevitch/whales2human/pull/154) (threshold sensitivity), [#206](https://github.com/DenisSergeevitch/whales2human/pull/206) (batch vs clan), [advance warning](advance-warning.md) (count-only alarm, stricter target).
