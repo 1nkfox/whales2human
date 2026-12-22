@@ -16657,3 +16657,26 @@ Expect 563 starts with history vs cue loss 0.20261365 vs 0.20210228 (0.2524% sav
 
 Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). Time zero is sample zero. Use left-closed, right-open intervals at 10 Hz or 12.5 Hz on 134a. Skip sample zero, the last minute and time from 30 seconds before possible release on the five development tags. The precision of the annotation is no measure of clock accuracy. No manual scoring.
 
+## Sound between paired clicks
+
+[T-729](../theories/current/interclick-floor.md) ·
+[Plan](interclick-floor-plan.md) · [Challenge](interclick-floor-checks.md)
+
+Place the seven paired-tag sheets and mono FLACs in
+[sensor-shape.sha256](sensor-shape.sha256) under `$D/S04` with original file
+names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/interclick_floor.py "$D"
+~~~
+
+Expect `main 7 21 0.77242 0.23109 0.54132` and `main 13 29 0.85335 0.19451
+0.65885`. Columns give linked rows retained, gaps, correlation, displaced
+mean and difference. Pair lines identify files and sheet rows, valid gaps
+and means where available. For the fixed length check each original or
+residual line gives gap number, row count, lead and correlations starting
+with the true pairing, then each cyclic shift. Trimming drops the union of
+each side's loudest tenth, rounding up per side.
+

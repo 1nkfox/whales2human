@@ -128,5 +128,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-716 · Level matched distractors](matched-distractor.md) | Of 123 near-level contests, shape recovered 92 marks and waveform roughness scored 94 with half credit for ties. Test independently verified clicks against level-matched echoes on new dates. |
 | [T-717 · Rejecting two recent tracks](track-rejection.md) | Among 134 matched marks outside both tracks, rhythm ranked them above resumptions 86.6% of the time and shape 78.4%, averaging within each outside mark first. Test rejection on fresh dates with documented third sources. |
 | [T-724 · Which disputed rhythm label fits the earlier library?](older-templates.md) | Collect independent disagreements on several dates for each disputed class pair. |
+| [T-729 · Sound between paired clicks](interclick-floor.md) | Between-click energy changes correlated .772 and .853 across two tag windows, yet rotating whole rows still gave .750 in the second. Test unique matches on new synchronized records after removing the typical post-click profile. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
