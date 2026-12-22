@@ -19606,3 +19606,25 @@ in order of added cue, history alone, training constant and substituted
 string. The last is absent for alternate tags. Expect question 4 on
 all tags to give .021367266, .021826596, .017235083 and .021357010.
 
+## Three fourth pulse controls
+
+[T-911 plan](pulse-check-plan.md) · [Report](../theories/failed/pulse-check.md)
+
+Set R to the original [S19A retagged CSV](../SOURCES.md#s19a-retagged-deployment).
+Both scripts pin SHA-256. Use Python 3.10+ and NumPy. Tested with
+Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/pulse_check.py "$R"
+python3 -IB experiments/pulse_verify.py "$R"
+```
+
+Compare the 84 date rows and nine summaries. The checker writes date
+rows to standard error. Columns after counts are cue, stronger history,
+training constant, direct control and substituted A losses. The main
+script also prints the standardized slope, misses, date omissions and
+bootstrap ranges. Expect 72 triples, 11 dates, 33 sandwich events.
+Direct losses .284579, .018645 and .005674 beat .320679, .036671
+and .007056 respectively. A separate row reader uses integer pulses,
+an augmented least-squares solver and alternate target formulas.
+
