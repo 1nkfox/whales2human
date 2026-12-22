@@ -1,10 +1,10 @@
 # T-1417 · Continuous positive control across S23, S148M (2016–2017), and S160W (2019)
 
-2026-12-22 · `@meowfield` · [PR #1417](https://github.com/DenisSergeevitch/whales2human/pull/1417) · Exploratory methodological calibration (published exposures with known effects) · Parents: [T-89](positive-control.md), [T-478](sonar-rate.md), open [#449](https://github.com/DenisSergeevitch/whales2human/pull/449) · [Frozen plan](../../experiments/continuous-pos-control-plan.md) (`7906f610`) · [Archive SHA-256](../../experiments/continuous-pos-control-archives.sha256) · [Primary scorer](../../experiments/continuous_pos_control.py) · [Independent check](../../experiments/continuous_pos_control_check.py) · [Episode table](../../experiments/continuous-pos-control-rows.tsv) · [Placebo and power table](../../experiments/continuous-pos-control-placebo.tsv) · [Offline replay](../../experiments/continuous_pos_control_replay_table.py)
+2026-12-22 · `@meowfield` · [PR #1417](https://github.com/DenisSergeevitch/whales2human/pull/1417) · Exploratory methodological calibration (published exposures with known effects) · Parents: [T-89](positive-control.md), [T-478](sonar-rate.md), open [#449](https://github.com/DenisSergeevitch/whales2human/pull/449) · [Frozen plan](../../experiments/continuous-pos-control-plan.md) (`7906f610`) · [Archive SHA-256](../../experiments/continuous-pos-control-archives.sha256) · [Primary scorer](../../experiments/continuous_pos_control.py) · [Independent check](../../experiments/continuous_pos_control_check.py) · [Power-pool & O/E audit](../../experiments/continuous_pos_control_power_oe.py) · [Episode table](../../experiments/continuous-pos-control-rows.tsv) · [Placebo and power table](../../experiments/continuous-pos-control-placebo.tsv) · [Power O/E table](../../experiments/continuous-pos-control-power-oe.tsv) · [Offline replay](../../experiments/continuous_pos_control_replay_table.py)
 
-**Frozen verdict: `FAIL_DETECTION` (all four gates evaluated as frozen).** Removing prior-state eligibility and local ±120 min baselines raised coverage from **1/31** ([T-89](positive-control.md)) to **98/99 active runs (97/97 observable starts, 100%) and 19/19 controls** across three non-overlapping Norwegian exposure datasets (**43 unique tagged whales, 33 experiment clusters, 3,422 active minutes**). Replacing T-478's flat 5-min-stratum rate with a 1-min-ahead out-of-cluster autoregressive and depth-kinematic model (`H0`) **eliminated the regression-to-the-mean placebo artifact** across 386 unexposed 41-min windows (**O/E 0.936 / 0.923 / 1.041** vs T-478's **2.515 / 0.700 / 0.485**; pooled quiet-period FPR **0/1000**). Yet over full flat exposure windows (including low-dose ramp-ups), the pooled reduction was only **−6.8%** (`O/E 0.9316`, `p = 0.0419`, bootstrap 95% CI `0.8155–1.0229`, `ΔLL = −0.00195`), far below the calibrated **MDE80 = 25.3%** at 28 clusters.
+**Frozen verdict: `FAIL_DETECTION` (all four gates evaluated as frozen). No positive control has passed yet.** Removing prior-state eligibility and local ±120 min baselines raised coverage from **1/31** ([T-89](positive-control.md)) to **98/99 active runs (97/97 observable starts, 100%) and 19/19 controls** across three non-overlapping Norwegian exposure datasets (**43 unique tagged whales, 33 experiment clusters, 3,422 active minutes**). Replacing T-478's flat 5-min-stratum rate with a 1-min-ahead out-of-cluster autoregressive and depth-kinematic model (`H0`) removed T-478's regression-to-the-mean placebo artifact across 386 unexposed 41-min windows (**O/E 0.936 / 0.923 / 1.041** vs T-478's **2.515 / 0.700 / 0.485**; pooled quiet-period FPR **0/1000**). Yet over full flat exposure windows (mean **122.2 min/cluster**), the frozen model missed the known exposure effect: pooled active **`O/E = 0.9316`** (**−6.8%** vs `1.00`; `p = 0.0419`, bootstrap 95% CI `0.8155–1.0229`, `ΔLL = −0.00195`). Comparing like with like against the planted-thinning power curve at `N = 28` clusters (evaluated on shorter single baseline windows averaging **51.25 min/cluster** across 32 baseline-eligible clusters): lag-propagated `MDE80` is **25.3% of buzzes deleted**, which corresponds to **`O/E = 0.831`** (**−16.9%** vs `1.00`, because deleted buzzes also lower later expectations), while observed `O/E = 0.9316` corresponds to roughly **12.0% of buzzes deleted** under the same thinning model.
 
-This leaves the repository's **calibration and power gap closed** for the 1-step forecasting instrument, while showing why flat-pass exposure scoring fails even on 28 clusters when brief high-dose responses are averaged across long low-dose approaches. No discovery or progress-bar check moves.
+In short, coverage and quiet-period placebo calibration passed their frozen gates, **no positive control has passed yet**, and the flat-pass design missed a known exposure effect. Dose dilution across long low-dose ramp-ups is a post hoc hypothesis only, and these three datasets (`S23`, `S148M` 2016–2017, `S160W`) cannot serve as fresh evidence for a dose-gated test. No discovery or progress-bar check moves.
 
 ## Design (frozen before reading outcomes)
 
@@ -53,21 +53,40 @@ On the exact same 386 unexposed 41-min pure `Baseline` windows across A+B+C:
 | `2+` | 112 (85) | **0.4845** (`S148M`: 0.3915) | **1.0411** | 1.1027 | 1.0495 | 1.0326 |
 | **Total** | **386** | — | **0.9727** | **1.0151** | **0.9190** | **0.9838** |
 
-Random quiet-period pseudo-exposure FPR (`1,000` draws, seed `0`, Gate 2 limit `<= 0.08`): `S23` **17/1000 (0.0170, Wilson 95% 0.0106–0.0271)**, `S148M 16–17` **0/1000 (0.0000, 0.0000–0.0038)**, `S160W` **4/1000 (0.0040, 0.0016–0.0102)**, **Pooled 0/1000 (0.0000, 0.0000–0.0038)**.
+Random quiet-period pseudo-exposure FPR (`1,000` draws, seed `0`, Gate 2 limit `<= 0.08`, evaluated on the **27-cluster FPR pool** of active-exposure tags with a contiguous baseline stretch `>= L + 5`: `6` in `S23`, `12` in `S148M 16–17`, `9` in `S160W`): `S23` **17/1000 (0.0170, Wilson 95% 0.0106–0.0271)**, `S148M 16–17` **0/1000 (0.0000, 0.0000–0.0038)**, `S160W` **4/1000 (0.0040, 0.0016–0.0102)**, **Pooled 0/1000 (0.0000, 0.0000–0.0038)**.
 
 ## Power and minimum detectable effect size (`MDE80`)
 
-Planted buzz thinning on real untouched pure `Baseline` recordings (27 clusters, up to 41 min per tag, `500` replicates per cell, seed `0`), comparing **realistic lag-propagated thinning** (silenced buzzes enter `b1..b5` at subsequent minutes, as in real data) against **non-propagated thinning** (diagnostic only):
+Planted buzz thinning on real untouched pure `Baseline` recordings under the frozen rule (`>= 20` usable contiguous baseline minutes after 5 prior baseline minutes, capped at 41 min per tag) draws from **32 clusters** (**9** in `S23`, **14** in `S148M 16–17`, **9** in `S160W`; **40 tags**, **1,640 minutes** total — distinct from the **27-cluster** FPR pool above). These power windows average **51.25 min/cluster** (median `41`, range `41–123`; `41.00` in `S23`, `46.86` in `S148M`, `68.33` in `S160W`), compared with **122.21 min/cluster** (`3,422 / 28`, median `123`, range `16–245`) in the real active exposures. Each cell runs `500` replicates (seed `0`) in the frozen primary script, comparing **realistic lag-propagated thinning** (silenced buzzes enter `b1..b5` at subsequent minutes, lowering later `E` alongside `O`) against **non-propagated thinning** (diagnostic only).
 
-| Clusters `N` | `r=1.00` (FPR) | `r=0.85` (−15%) | `r=0.70` (−30%) | `r=0.55` (−45%) | `r=0.40` (−60%) | `r=0.25` (−75%) | **Propagated `MDE80`** | Non-propagated `MDE80` |
+### Expected `O/E` per retention level (32-cluster power pool, 2,000 draws)
+
+Because deleted buzzes also reduce subsequent `H0` expectations (`E`) through `b1..b5`, buzz-deletion share (`1 − r`) and `O/E` change (`O/E − 1`) are different scales (`experiments/continuous_pos_control_power_oe.py`, saved in `experiments/continuous-pos-control-power-oe.tsv`):
+
+| Retention `r` (buzzes deleted) | Propagated `mean O / E` | **Propagated `O/E`** (`vs 1.00` / `vs r=1`) | Non-propagated `O/E` (`vs 1.00`) |
+| --- | ---: | ---: | ---: |
+| `r = 1.00` (`0%` deleted) | `319.00 / 314.30` | **1.0150** (`+1.5%` / `0.0%`) | `1.0150` (`+1.5%`) |
+| `r = 0.85` (`15%` deleted) | `271.08 / 297.86` | **0.9101** (`−9.0%` / `−10.3%`) | `0.8631` (`−13.7%`) |
+| `r = 0.70` (`30%` deleted) | `223.14 / 281.44` | **0.7929** (`−20.7%` / `−21.9%`) | `0.7116` (`−28.8%`) |
+| `r = 0.55` (`45%` deleted) | `175.47 / 265.20` | **0.6617** (`−33.8%` / `−34.8%`) | `0.5583` (`−44.2%`) |
+| `r = 0.40` (`60%` deleted) | `127.21 / 248.95` | **0.5110** (`−48.9%` / `−49.7%`) | `0.4068` (`−59.3%`) |
+| `r = 0.25` (`75%` deleted) | `79.78 / 233.31` | **0.3419** (`−65.8%` / `−66.3%`) | `0.2541` (`−74.6%`) |
+
+### Detection power and `MDE80` on both scales (51.25 min/cluster power windows)
+
+| Clusters `N` | `r=1.00` (`O/E 1.015`) | `r=0.85` (`O/E 0.910`) | `r=0.70` (`O/E 0.793`) | `r=0.55` (`O/E 0.662`) | `r=0.40` (`O/E 0.511`) | `r=0.25` (`O/E 0.342`) | **Propagated `MDE80` (`%` deleted · `O/E`)** | Non-propagated `MDE80` (`%` deleted · `O/E`) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 5 | 0.018 | 0.086 | 0.260 | 0.628 | 0.832 | 0.946 | **57.6%** | 48.1% |
-| 8 | 0.028 | 0.176 | 0.616 | 0.938 | 0.998 | 1.000 | **38.6%** | 29.2% |
-| 12 | 0.024 | 0.208 | 0.800 | 0.992 | 1.000 | 1.000 | **30.0%** | 25.3% |
-| 20 | 0.010 | 0.288 | 0.934 | 1.000 | 1.000 | 1.000 | **26.9%** | 21.2% |
-| 28 | 0.020 | 0.388 | 0.990 | 1.000 | 1.000 | 1.000 | **25.3%** | 14.5% |
+| 5 | 0.018 | 0.086 | 0.260 | 0.628 | 0.832 | 0.946 | **57.6% · `O/E 0.538`** | 48.1% · `O/E 0.527` |
+| 8 | 0.028 | 0.176 | 0.616 | 0.938 | 0.998 | 1.000 | **38.6% · `O/E 0.720`** | 29.2% · `O/E 0.719` |
+| 12 | 0.024 | 0.208 | 0.800 | 0.992 | 1.000 | 1.000 | **30.0% · `O/E 0.793`** | 25.3% · `O/E 0.758` |
+| 20 | 0.010 | 0.288 | 0.934 | 1.000 | 1.000 | 1.000 | **26.9% · `O/E 0.819`** | 21.2% · `O/E 0.800` |
+| 28 | 0.020 | 0.388 | 0.990 | 1.000 | 1.000 | 1.000 | **25.3% · `O/E 0.831`** | 14.5% · `O/E 0.868` |
 
-Ignoring autoregressive lag propagation nearly halves the estimated `MDE80` at `N = 28` (**14.5% vs 25.3%**). Empirical cluster bootstrap power on the actual pooled exposures (where the flat-pass effect is only −6.8%) is **0.106** (`N=5`), **0.151** (`N=8`), **0.176** (`N=12`), **0.248** (`N=20`), and **0.321** (`N=28`).
+Comparing like with like at `N = 28` (bearing in mind that power windows cover **51.25 min/cluster** vs **122.21 min/cluster** in the real exposures):
+- **On the `O/E` scale:** observed pooled active `O/E = 0.9316` (**−6.8%** vs `1.00`) vs propagated `MDE80` **`O/E = 0.831`** (**−16.9%** vs `1.00`, or `−18.1%` relative to `r = 1.00`'s `1.0150`).
+- **On the buzz-deletion scale (`1 − r`):** observed `O/E = 0.9316` maps to **~12.0%** buzz deletion (`r = 0.880` gives `O/E = 0.9320` on the 32-cluster power pool) vs **25.3%** buzz deletion (`r = 0.747`) needed for 80% power on the 51.25-min/cluster windows.
+- Ignoring autoregressive lag propagation nearly halves `MDE80` on the deletion scale at `N = 28` (**14.5% vs 25.3%**), while shifting the corresponding `O/E` threshold from **0.831** to **0.868** because lag propagation shrinks `E` alongside `O`.
+- Empirical cluster bootstrap power on the actual pooled exposures (at their full **122.21 min/cluster**, where observed `O/E = 0.9316`) is **0.106** (`N=5`), **0.151** (`N=8`), **0.176** (`N=12`), **0.248** (`N=20`), and **0.321** (`N=28`).
 
 ## Pre-registered secondary readouts (no vote)
 
@@ -82,9 +101,9 @@ Ignoring autoregressive lag propagation nearly halves the estimated `MDE80` at `
 - **Merging `sw16_134a/b` in `S148M`:** unchanged (`0.9299, p = 0.14526, dLL = −0.00076`).
 - **Cross-dataset transfer warning:** Uncalibrated `H0` transferred across studies shifted 41-min pure `Baseline` placebo `O/E` to `0.8528` (`S23 → S148M`), `1.1174` (`S148M → S23`), `1.1604` (`S23 → S160W`), `1.2614` (`S148M → S160W`), `1.2840` (`S160W → S23`), and `0.9793` (`S160W → S148M`). Only `S23 → S148M` reached `p = 0.0125`, and its own placebo was `0.853` — showing why uncalibrated cross-study transfers must check target-study placebos first.
 
-## Post hoc diagnostic: top-decile dose dilution
+## Post hoc diagnostic: top-decile dose dilution (hypothesis only)
 
-*Added after the frozen run; no vote on the verdict.* Breaking active minutes into dose quantiles shows why flat-pass averages across 40-min ramp-ups fell below `MDE80`:
+*Added after the frozen run; no vote on the verdict.* As a post hoc hypothesis for why flat-pass averages across 40-min ramp-ups were small (`O/E = 0.9316`), breaking active minutes into dose quantiles suggests larger drops in the top decile across all three datasets:
 
 | Dataset | Dose variable | Lower 75–90% `O/E` | Top decile (`>= q90`) | Top-decile `O / E` (`O/E`) | Sign-flip `p` (post hoc) |
 | --- | --- | --- | --- | ---: | ---: |
@@ -96,9 +115,9 @@ Notice also the baseline buzz persistence differs across collections: raw `Basel
 
 ## Independent check and limits
 
-- **Zero-shared-code verification:** `experiments/continuous_pos_control_check.py` (separate XDR decoder, SciPy `L-BFGS-B` instead of Newton-Raphson, independent episode/placebo logic) matched every episode count, scored minute, coverage total, sign-flip `p`, `dLL`, and placebo `O/E` across all 3 datasets (max elementwise discrepancy vs `continuous-pos-control-rows.tsv`: `1.11e-06` in `S23`, `1.05e-07` in `S148M`, `8.41e-07` in `S160W`).
-- **Fast offline replay:** `python3 -I experiments/continuous_pos_control_replay_table.py` reproduces every reported primary, control, pre-onset shift, placebo, FPR, and power curve summary directly from the two committed TSVs in `< 1 s` (stdlib only).
-- **Limits:** One-minute bins are coarser than 10 Hz tag kinematics; loud naval sonar and killer-whale playbacks are external stimuli and validate the statistical instrument, not conspecific coda responses; all three datasets are reused from published studies.
-- **Next decisive test:** Freeze a **dose-gated** (or high-received-level) version of this calibrated 1-step kinematic `H0` design before scoring — with propagated `MDE80` reported alongside every null — and test any new listener hypothesis using **both** quiet-period stratum placebos and lag-propagated thinning power.
+- **Zero-shared-code verification (scope):** `experiments/continuous_pos_control_check.py` (separate XDR decoder, SciPy `L-BFGS-B` instead of Newton-Raphson, independent episode/placebo logic) matched every episode count, scored minute, coverage total, sign-flip `p`, `dLL`, and 41-min placebo `O/E` across all 3 datasets (max elementwise discrepancy vs `continuous-pos-control-rows.tsv`: `1.11e-06` in `S23`, `1.05e-07` in `S148M`, `8.41e-07` in `S160W`). It does **not** check the Monte Carlo power table in `continuous-pos-control-placebo.tsv`. A post-review supplemental script (`experiments/continuous_pos_control_power_oe.py`, using the independent SciPy `L-BFGS-B` models) audits the 32-cluster power pool (`9 / 14 / 9`, `51.25` vs `122.21` min/cluster) and computes the exact `O/E` per retention level saved in `experiments/continuous-pos-control-power-oe.tsv`.
+- **Fast offline replay:** `python3 -I experiments/continuous_pos_control_replay_table.py` reproduces every reported primary, control, pre-onset shift, placebo, FPR, power-curve, and `O/E`-per-retention summary directly from the three committed TSVs in `< 1 s` (stdlib only).
+- **Limits:** **No positive control has passed yet** — this flat-pass design missed a known exposure effect (`FAIL_DETECTION`). One-minute bins are coarser than 10 Hz tag kinematics; loud naval sonar and killer-whale playbacks are external stimuli and would validate the statistical instrument, not conspecific coda responses; all three datasets are reused from published studies.
+- **Next decisive test:** Dose dilution is a post hoc hypothesis, and **these three datasets (`S23`, `S148M` 2016–2017, `S160W`) cannot serve as fresh evidence for a dose-gated test**. Confirming a dose-gated positive control requires independent exposure recordings not already examined here, frozen before scoring, with `MDE80` reported on both the `O/E` and buzz-deletion scales alongside window length.
 
 [Plan](../../experiments/continuous-pos-control-plan.md) · [Replay](../../experiments/README.md#continuous-positive-control) · [Log](../../LOG.md) · [S23](../../SOURCES.md#s23-norway-sonar-states) · [S148M](../../SOURCES.md#s148m-norwegian-minute-records) · [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags)

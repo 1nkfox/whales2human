@@ -231,6 +231,30 @@ def main() -> None:
     for r in emp:
         print(f"    N={int(r['stratum_or_N']):2d}: {r['windows_or_hits']}/{r['reps_or_wflat']} ({float(r['power_or_ratio']):.3f})")
 
+    oe_path = here / "continuous-pos-control-power-oe.tsv"
+    if oe_path.exists():
+        with open(oe_path, newline="", encoding="utf-8") as f:
+            oe_rows = list(csv.DictReader(f, delimiter="\t"))
+        print("\n=== POWER POOL & O/E PER RETENTION LEVEL (from continuous-pos-control-power-oe.tsv) ===")
+        for r in oe_rows:
+            if r["section"] == "pool":
+                print(
+                    f"  pool {r['dataset']:10s}: cl={r['n_clusters']} tags={r['n_tags']} "
+                    f"min={r['total_min']} mean={float(r['mean_min_per_cl']):.2f} min/cl ({r['note']})"
+                )
+        for prop in ("1", "0"):
+            sub = [r for r in oe_rows if r["section"] == "grid" and r["prop"] == prop]
+            print(f"  O/E grid (prop={prop}): " + " ".join(
+                f"r={float(r['retention']):.2f}:{float(r['O_over_E']):.4f}" for r in sub
+            ))
+        print("  reference points:")
+        for r in oe_rows:
+            if r["section"] == "reference":
+                print(
+                    f"    {r['note']:28s} (prop={r['prop']}, del={float(r['deleted_pct']):4.1f}%): "
+                    f"O/E={float(r['O_over_E']):.4f} (vs 1.00: {float(r['oe_pct_vs_1']):+.2f}%)"
+                )
+
 
 if __name__ == "__main__":
     main()
