@@ -60,3 +60,13 @@ own starts kept
   later starts 19  near pairs (decides)               before   3 vs  2.74 (p 0.439)  after  10 vs  5.96 (p 0.016)  both p 0.033  after-before p 0.071  -> unclear
   later starts 17  reused dates                       before   3 vs  2.74 (p 0.452)  after  10 vs  5.72 (p 0.008)  both p 0.020  after-before p 0.052  -> unclear
   later starts 2  new near pair                      before   0 vs  0.00 (p 1.000)  after   0 vs  0.24 (p 1.000)  both p 1.000  after-before p 1.000  -> no early quitting
+
+$ forward.py clall.txt
+earlier half fits, later half tests: 17 stretches fitted, 7546 of 401401 clocks put them all right
+  the other 28: 22 to 28 right, median 28. With no correction 17
+  stretches whose answer depends on the clock chosen: 10
+  majority over those clocks: 28 right, p 0.0002
+later half fits, earlier half tests: 28 stretches fitted, 32018 of 401401 clocks put them all right
+  the other 17: 9 to 17 right, median 15. With no correction 13
+  stretches whose answer depends on the clock chosen: 14
+  majority over those clocks: 17 right, p 0.0001
