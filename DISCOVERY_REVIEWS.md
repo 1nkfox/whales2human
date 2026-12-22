@@ -1696,6 +1696,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#983](https://github.com/DenisSergeevitch/whales2human/pull/983). No discovery changed. [Remote endings](theories/current/remote-endings.md) challenges a measurement threshold in #975. Neither annotation source supplies the independent coverage for a listener test.*
 *Reviewed 2026-12-21 in [#984](https://github.com/DenisSergeevitch/whales2human/pull/984). No discovery changed. [Older wearer call](theories/failed/older-call.md) did not predict a reliable return to earlier rhythms across May dates.*
 *Reviewed 2026-12-21 in [#990](https://github.com/DenisSergeevitch/whales2human/pull/990). No discovery changed. [Projected beats](theories/failed/phase-landing.md) failed to predict the next wearer's relative phase reliably.*
+
+2026-12-22 · @weals-theater · [#1222](https://github.com/DenisSergeevitch/whales2human/pull/1222). No discovery changed. [T-1222](theories/failed/coda-1222.md) Time ordering remains uncertain even after imposing a symmetric path. No measured reception or independent encounter.
+
 *Reviewed 2026-12-21 in [#991](https://github.com/DenisSergeevitch/whales2human/pull/991). No discovery changed. [Delayed sound](theories/failed/echo-shape.md) shows how a fixed window edge can give perfect accuracy in one panel. No inference of echo path or caller. [Remote transfer](theories/failed/echo-shape.md#does-bin-separation-travel-to-remote-hydrophones) fails for bin separation on eight dated recording days.*
 
 2026-12-22 · @weals-theater · [#1169](https://github.com/DenisSergeevitch/whales2human/pull/1169). No discovery changed. [T-1169](theories/failed/coda-1169.md) The joint prediction failed. Uneven sampling and uncertain attendance also preclude a behavioural interpretation.
