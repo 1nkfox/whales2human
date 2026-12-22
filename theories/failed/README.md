@@ -7,6 +7,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T02 · Uneven openings and count repetition](irregular-count-repeat.md) | Error rose from .374125 to .378872 on 38 reused turns. | Inconclusive at this sample size. Verify callers, coverage and enough count changes across dates. |
+| [T-1542 · Choosing between recent paces](pace-bracket.md) | 46.11 ms error versus 35.98 repeating the latest gap. | Anonymous openings on 14 dates. |
 | [T-1406 · A listener favors one ear](which-ear.md) | Roll changed by −0.3 degrees (p .67) and heading by −1.5 (p .23) after calls of others. | Only a lean of 15 or a turn of 10 degrees after every call is excluded. Use single calls from callers of known direction. |
 | [T-1526 · Who waits?](who-waits.md) | When companions came up 1 to 15 min apart, the first did not stay longer than usual (p = .55), nor the second shorter (p = .18), in 19 cases. | In the 5 joint departures the first had stayed longer. Test that alone on new pairs. |
 | [T-1443 · The type a wearer just heard](wearer-heard-type.md) | Holding out whole wearer-date groups, adding the heard type to the wearer's own last type lost 0.0286 bits on 155 opportunities (shuffle p .62). | Test many more opportunities on new encounters; this one reliably detects only a copy rate near 30% or more. |
