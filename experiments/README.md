@@ -38897,4 +38897,4 @@ $P -B $E/trimmed.py $A
 $P -B $E/recount.py $A
 ```
 
-Expect p .0390 for the planned map, .5330 after trimming and .384 in the recount. `own.json` is the frozen Gulf of California forecast of T-1577.
+Expect p .0390 for the planned map, .5330 after trimming and .384 in the recount. **Corrected:** `$P -B $E/gap.py listener_map $A` (also `checks`, `own_forecasts`, `trimmed`) gives .0360 and .5510. With `--plan` it rewrites `seen.json`, so run that on a copy. `own.json` is the frozen Gulf of California forecast of T-1577.

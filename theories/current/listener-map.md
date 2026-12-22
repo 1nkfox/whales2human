@@ -2,7 +2,9 @@
 
 **On six Dominica dates, no sound cue of a companion shifted a deep whale's next minute by as much as 10 m in 24 of 27 tests. Whether sound changes when a whale leaves the surface or turns up is still mostly untestable here: it would take 12 to 384 dates like these.**
 
-The planned verdict was "something is heard" (p = .039). **It did not survive its first check, and we do not claim it.** It came from two rests on one date that our own forecast describes badly.
+The planned verdict was "something is heard" (p = .039, corrected .036). **It did not survive its first check, and we do not claim it.** It came from two rests on one date that our own forecast describes badly.
+
+**Corrected after the score.** An 11 s gap in the record of 091a was read as a surfacing, an error @yesetsissenov found in our [#1577](https://github.com/DenisSergeevitch/whales2human/pull/1577). [gap.py](../../experiments/listener-map/gap.py) holds the last depth and makes the fit take safe steps. No verdict changes. The numbers below are corrected unless marked as planned. The second program was not affected.
 
 This moves no progress check.
 
@@ -16,7 +18,7 @@ The forecast already holds the listener's own past movement and clicks. The call
 
 ## Does the method work?
 
-- **Control:** the same map finds each whale's own next move from its own sounds. After it stops clicking it turns up (largest |z| 7.1, needed 3.7, p = .004).
+- **Control:** the same map finds each whale's own next move from its own sounds. After it stops clicking it turns up (largest |z| 9.0, needed 3.7, p = .001).
 - **False alarms** on 999 fresh slid records: 6.0% for the map, 5.1% for one cell.
 
 ## What is excluded
@@ -31,24 +33,24 @@ The open cells are the caller's own coda (deeper; towards) and another whale's c
 
 ## The verdict that failed
 
-The largest cell said that a whale at the surface stays there in the five minutes after a companion begins to click: 3 departures against 16.4 forecast. **14.0 of those 16.4 come from two rests on 2 March 2015.** Without that date it is 3 against 2.4 (p = .11).
+The largest cell said that a whale at the surface stays there in the five minutes after a companion begins to click: 3 departures against 15.8 forecast. **13.1 of those 15.8 come from two rests on 2 March 2015.** Without that date it is 3 against 2.7 (p = .13).
 
-The own forecast adds up to 22 departures in one rest of sw15_061b in which none happened. A sound forecast passes 5 in fewer than 1 rest in 100. Four other forecasts were no better on held-out dates, so we kept it and left out the two rests and one dive above 5. **Then the whole map gives p = .53.** This step was chosen after the score.
+The own forecast adds up to 21 departures in one rest of sw15_061b in which none happened. A sound forecast passes 5 in fewer than 1 rest in 100. Four other forecasts were no better on held-out dates, though one without depth and speed comes close (+1.37 against +1.42 bits) and has no such rest. We kept the planned one and left out what is above 5, one rest and one dive. **Then the whole map gives p = .55** (.53 before the correction, when a second rest passed 5). This step was chosen after the score.
 
 ## What new recordings must bring
 
-Dates like these six (two or three tagged whales, 5–12 h) needed to see a change in 80% of tries, one cue tested alone. Two versions: as planned / without the three bad stretches.
+Dates like these six (two or three tagged whales, 5–12 h) needed to see a change in 80% of tries, one cue tested alone. Two versions: all rests and dives / without the two bad stretches. A doubling of turns after "began to click, 1 min" needs 96, of departures 192 to 384.
 
 | Cue | Departures doubled | Turns doubled |
 | --- | ---: | ---: |
-| Clicking now | 48 / 48 | 12 / 12 |
+| Clicking now | 24 / 24 | 12 / 12 |
 | A pause in the clicks | 24 / 48 | 48 / 48 |
 | Began to click, 5 min | 48 / 96 | 24 / 24 |
 | Stopped clicking, 5 min | 48 / 48 | 24 / 24 |
-| Own coda, 1 min | 96 / 192 | 48 / 48 |
-| Another whale's coda, 1 min | 48 / 96 | 24 / 24 |
+| Own coda, 1 min | 96 / 96 | 48 / 48 |
+| Another whale's coda, 1 min | 48 / 48 | 24 / 24 |
 
-**A listener that waits is out of reach:** a fall to a third is found in at most 44% of tries in any cell. "No departure followed" on these dates is weak evidence, including our own T-1577.
+**A listener that waits is out of reach:** a fall to a third is found in at most 45% of tries in any cell. "No departure followed" on these dates is weak evidence, including our own T-1577.
 
 ## Limits
 
