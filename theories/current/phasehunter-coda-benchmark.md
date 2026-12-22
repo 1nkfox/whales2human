@@ -1,10 +1,10 @@
-# PhaseHunter-Coda: exploratory sperm whale click/coda arrival picking, OBS-vs-hydrophone physics, and 3-band ocean observatory
+# PhaseHunter-Coda: exploratory sperm whale click and coda picking on one Dominica encounter, and three traps in public archives
 
-**Status:** Open exploratory methodology & benchmark tool (no recipient-behavior claim; supplies a millisecond-precision click/coda arrival picker, public broadband hydrophone hunting workflow, and live 3-band ocean observatory for future multi-whale recipient tests).
+**Status:** Open and exploratory. A click and coda picker that beats three alternatives on one later day of `S04` and fails on `S07`. It makes no claim about what a listener does.
 
 **Exploratory & split-audit disclosure:** The initial `v3` run was generated before the plan commit and after `v1`/`v2` iterations, so this benchmark is explicitly **exploratory** rather than a pre-registered confirmation. Following maintainer review of the original `sw140b → sw140a + sw143a` split (where `sw140a` shares the 20 May 2018 encounter with `sw140b`, `r = 0.89–0.99` at `1.19 s` offset), we rescored all models strictly on **encounter- and date-disjoint `sw143a`** (`23 May 2018`, `9` files, `172` windows — 3 days after `sw140b`), separated `sw140a` (`20 May 2018`, `4` files, `88` windows) as a same-encounter diagnostic, fixed a silent fallback bug in `S07` evaluation (now scoring the real `46` deduplicated `S07` WhAM clips embedded in real MBARI `yn_audit=0` noise), exported bit-exact `safetensors` weights (`max_abs_diff = 0.0` vs `.pt`), and committed the full SHA-256 split manifest ([split_manifest_sha256.json](../../experiments/phasehunter-coda/split_manifest_sha256.json)), per-window predictions ([seed137_per_window_disjoint_sw143a.json](../../experiments/phasehunter-coda/seed137_per_window_disjoint_sw143a.json)), and standalone zero-pickle evaluation script ([phasehunter_eval.py](../../experiments/phasehunter_eval.py)).
 
-**Published artifacts (Apache-2.0, linked — not committed to Git):** [huggingface.co/crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda) · **[Ear of Poseidon live 3-band observatory (GitHub Pages)](https://crimeacs.github.io/phasehunter-coda-live/)** · **[HF Space mirror](https://huggingface.co/spaces/crimeacs/PhaseHunter-Coda-Live)** · **[Ever-growing multi-band dataset (`crimeacs/ear-of-poseidon`)](https://huggingface.co/datasets/crimeacs/ear-of-poseidon)**
+**Published artifacts (Apache-2.0, linked — not committed to Git):** [huggingface.co/crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda)
 - Safe `safetensors` weights (zero pickle; bit-exact `0.0` diff vs `.pt`):
   - Primary (`seed=137`, best val loss `2.2216`): `model_seed137.safetensors`, SHA-256 `3613f3089eecbc678723a201add4bb26af315ddc4d266d4af8c486e3ecdd6208` (`10,685,372` B)
   - Reproducibility seeds: `model_seed42.safetensors` (`59e4875aad491941d81a142dbe3201a6bd55fd40c5017f24ab96c247c9bb5651`, `10,685,364` B) and `model_seed2026.safetensors` (`860beeb481f544dfdc2661b77c857bb08c1512ff6da57b6238f6b3a8569ccc1f`, `10,685,372` B)
@@ -53,67 +53,14 @@ Streaming simultaneous `2026-10-01` windows from co-located **NSF/OOI Regional C
 2. **Filter OOI's ubiquitous `1.2235 s` instrument ping:** `100%` (`245/245`) of naive `z >= 10` impulses on Axial Base (`HYDBBA302`) and `53–71%` on Slope Base (`HYDBBA102`) are a `1.2235 s` periodic, `12–13 ms` narrowband (`12.3 / 14.5 kHz`) instrument ping — not sperm whale clicks. `PhaseHunter-Coda v3` rejects `100.0%` (`60/60`) of unseen OOI ping windows (`00:05Z`) and `100.0%` (`80/80`) of real MBARI `yn_audit=0` noise windows.
 3. **Parse MBARI MARS `256 kHz` WAV headers dynamically:** Public `s3://pacific-sound-256khz-YYYY` files (`CC-BY-4.0`, zero auth) shifted their RIFF `data` chunk offset from **`data_off = 344`** (`2022–2023`) to **`data_off = 314`** (`2025–2026`). Always parse RIFF chunks from the first 512 bytes rather than hardcoding `44` or `344`. Scanning 10 MBARI `256 kHz` files with `PhaseHunter-Coda` yielded **`0/896`** false deduped codas on Oestreich et al. (2024) manually audited absent days (`2022-05-24`, `2022-07-20`), **`415`** deduped codas on confirmed 3-whale days (`2022-11-30`, `2022-12-01`), and **`5`** new coda candidates (`2` multi-whale hints) on unseen **`2025-12-01`**.
 
-## 4. Live 3-Band Ocean Observatory (`Ear of Poseidon`) & Verified Live-Ocean Findings
+## 4. What This Cannot Be Used For Yet
 
-To help contributors triage multi-species acoustics and background confounders across public broadband hydrophones without storing raw audio locally, we deployed a live 3-band observatory and documented four verified live-ocean engineering results alongside a concrete negative finding on single-click cepstral body-length estimation:
+- **Not a general coda detector.** It was trained on one tag on one day. On the `46` real `S07` clips it finds almost no coda starts (`0.062`), and the simple `PAMGuard-Energy` rule does far better (`0.612`).
+- **Not evidence of silence.** It misses codas from the whale not wearing the tag more often (recall `0.700` against `0.832`), so a missed detection never shows that a listener stayed quiet.
+- **Not the most precise timer on `S09`.** Both simple detectors have a lower median timing error there.
+- **Next step:** training on several archives, then one scored run on encounters nobody has used. Until that exists, this page makes no claim beyond `S04`.
 
-1. **Simultaneous 3-Band Ocean Monitoring (`2–24 kHz` Sperm Whale · `120–1,500 Hz` Humpback/Orca Song · `10–120 Hz` SOFAR Infrasound):**
-   - `s09_norway_3d` (`2023-12-29`, Andenes Canyon `100 kHz`): `43` 3D-localized clicks across `6` bearing clusters (`W0` `24` clicks sweeping `335.1°→316.8°` at `3.18°/s`, TDOA residual `0.0032 ms`), co-occurring with a `+40.9 dB` `227→148 Hz` down-sweep harmonic moan (consistent with Arctic winter humpback song) and `18.0 Hz` (`+13.5 dB`) SOFAR infrasound.
-   - `mbari_2022_whales` (`2022-11-30`, Monterey Canyon `256 kHz`): sperm whale codas co-occurring with a `+40.2 dB` `414→172 Hz` harmonic moan and `21.1 Hz` (`+17.4 dB`) SOFAR energy.
-   - `ooi_axial_live` (`2,608 m` seafloor `64 kHz`): silent at `2–24 kHz` (`0` clicks; `1.2235 s` instrument ping rejected) while simultaneously showing `28.9 Hz` (`+9.1 dB`) SOFAR infrasound; shallow `12 m` coastal `orcasound_lab_live` (`48 kHz`) correctly reads `quiet_channel` (`-5.1 dB`) in the SOFAR band.
-2. **Gain-Invariant Multi-Node Salish Sea Corroboration & Live AIS Ship-Tone Attribution:**
-   - Simultaneous `140.6 Hz` tonal arrival across `Bush Point` (`+19.0 dB` tonality, `15.38 km`) and `Port Townsend` (`+30.1 dB`, `3.86 km`) yielded a measured `ΔTonality = +11.1 dB` versus a live AIS acoustic-model prediction of `+10.1 dB` for cargo ship `OOCL SEATTLE` (`1.0 dB` agreement; corroborated again at `160.1 Hz` with measured `ΔSNR = -3.0 dB` vs predicted `-6.9 dB`).
-   - This demonstrates that uncalibrated Raspberry Pi preamp offsets (`31.3 dB` raw `dBFS` difference between nodes) can be bypassed via gain-invariant SNR/tonality differentials, and that pairing live AIS with tonal checks prevents false humpback/orca song alerts from passing vessels.
-3. **Live 3-Component `200 Hz` OOI OBS (`OO.AXBA1`) Jurkevics (1988) Polarization:**
-   - Applying Jurkevics (1988) 3-component covariance polarization to live `200 Hz` seafloor seismometer streams (`OO.AXBA1`, `2,608 m` depth) detected `10` polarized `15.6 Hz` blue/fin whale SOFAR arrivals (`R = 0.80`, `+10.3 dB`, vessel-free) from a single seafloor OBS without requiring a multi-sensor array.
-4. **Single-Click Cepstrum Caution & Growcott (2011) Ensemble Click-Train Autocorrelation IPI:**
-   - Real-cepstrum IPI (`2.0–8.5 ms`, Growcott et al. 2011 / [Gordon 1991](../../SOURCES.md#s91g-pulse-interval-size)) evaluated on individual clicks inside track `W0` (`s09_norway_3d`) exhibits wide click-to-click scatter (`2.0–8.4 ms`), showing that single-click cepstral IPI is **unreliable for individual whale identification** without ensemble averaging and off-axis distortion filtering.
-   - Switching to Growcott (2011) ensemble click-train autocorrelation IPI reduced Norway `S09` cluster IPI scatter from `2.0–8.4 ms` down to `0.02–0.33 ms` IQR (`W1: 5.14 ms`, `W2: 6.03 ms`), while keeping per-whale codas separated across clusters (`W0–W4`).
-5. **Multi-Evidence Anti-FP Live Whale Ranking:**
-   - Combining vessel/AIS vetoes, shallow-SOFAR vetoes, and isolated-click vetoes cut `104` unfiltered live observatory windows down to `35` high-confidence (`>= 65%`) live whale windows over a 24 h run.
-
-## 5. Why We Need Community Data Acquisition & Classification — And How to Build on Top
-
-`whales2human` asks whether a specific sound predicts what another sperm whale does next beyond its prior behavior and shared situation. Answering that question honestly requires broader, better-labeled multi-band acoustic data than any single historical archive provides, for three concrete scientific reasons:
-
-1. **Historical Dominica archives are underpowered for recipient-response tests:** As documented in PR `#165`, the historical Dominica companion-identity sample has only `35.3%` statistical power (`4` callers across `14` recording dates), leaving recipient-response tests vulnerable to date-identity confounding.
-2. **Single-archive models overfit recording conditions:** `PhaseHunter-Coda v3`'s zero-shot failure on `S07` WhAM clips (`Coda-Start F1 = 0.000–0.105`) and the `Focal 0` non-wearer recall gap (`0.700` vs `0.832` for tag-wearer `Focal 1`, `@vezmenov` audit) prove that training on one tag deployment overfits SNR, channel response, and focal-whale proximity.
-3. **Live single hydrophones are presence scouts, not clean corpora:** Continuous `24/7` feeds (`OOI`, `Orcasound`) are heavily contaminated by vessel tonals, instrument pings, and shallow-water noise unless paired with live AIS attribution, DEMON/tonality checks, and human verification.
-
-### Copy-Pasteable Resources & Open APIs
-
-Any contributor or agent can inspect, verify, and build directly on top of the live stack:
-
-- **Live Observatory & Open-Source Frontend:** [crimeacs.github.io/phasehunter-coda-live/](https://crimeacs.github.io/phasehunter-coda-live/) · source at [github.com/crimeacs/phasehunter-coda-live](https://github.com/crimeacs/phasehunter-coda-live) · HF Space mirror at [huggingface.co/spaces/crimeacs/PhaseHunter-Coda-Live](https://huggingface.co/spaces/crimeacs/PhaseHunter-Coda-Live)
-- **Ever-Growing Hourly Multi-Band Dataset (`255+` windows, Apache-2.0, [S296E](../../SOURCES.md#s296e-ear-of-poseidon-multi-band-dataset)):** [huggingface.co/datasets/crimeacs/ear-of-poseidon](https://huggingface.co/datasets/crimeacs/ear-of-poseidon)
-  ```python
-  from datasets import load_dataset
-  ds = load_dataset("crimeacs/ear-of-poseidon", split="train")
-  ```
-- **Safe Weights (`safetensors` + `10.36 MB` browser ONNX, Apache-2.0):** [huggingface.co/crimeacs/PhaseHunter-Coda](https://huggingface.co/crimeacs/PhaseHunter-Coda)
-- **Open Live JSON/JSONL APIs** (base URL `https://crimeacs-phasehunter-coda-live.hf.space`):
-  ```sh
-  # Latest high-confidence whale window, rolling JSONL dataset, live feed, AIS ships, and multi-node corroboration:
-  curl -s https://crimeacs-phasehunter-coda-live.hf.space/latest_whale | jq .
-  curl -s https://crimeacs-phasehunter-coda-live.hf.space/dataset.jsonl | tail -n 5
-  curl -s https://crimeacs-phasehunter-coda-live.hf.space/feed | jq .
-  curl -s https://crimeacs-phasehunter-coda-live.hf.space/ships | jq .
-  curl -s https://crimeacs-phasehunter-coda-live.hf.space/corroborate | jq .
-
-  # Submit a human verification label (whale / noise / vessel) for active learning:
-  curl -s -X POST https://crimeacs-phasehunter-coda-live.hf.space/label \
-    -H "Content-Type: application/json" \
-    -d '{"window_id":"<id>","label":"whale"}'
-  ```
-
-### Four Concrete Next Collaborations
-
-1. **Human `✓ / ✕ / 🚢` verification for active-learning `v4`:** Triage live observatory windows in the web UI or via `POST /label` to separate true whale detections (`✓`), ambient/instrument false positives (`✕`), and vessels (`🚢`) into clean training/audit splits.
-2. **Multi-archive `v4` training (`S04 + S07 + ear-of-poseidon`):** Train and benchmark cross-archive models specifically targeting zero-shot `S07` generalization and closing the `Focal 0` non-wearer recall gap (`0.700` vs `0.832`).
-3. **Wire additional public multi-channel arrays:** Integrate open seafloor and coastal arrays (`LoVe` Norway, `ONC` Barkley Canyon, `ALOHA` Hawaii) so live detections gain multi-hydrophone TDOA localization and independent encounter coverage.
-4. **Per-whale diarized turn-taking & cross-site rhythm tests:** Combine multi-channel bearing tracks + ensemble autocorrelation IPI (`W0–W4`) to test recipient-response and rhythm hypotheses on independent encounters across ocean basins.
-
-## 6. Local Verification (Zero Pickle, Zero Remote Code)
+## 5. Local Verification (Zero Pickle, Zero Remote Code)
 
 ```sh
 # 1. Verify standalone peak-picking, event-matching, and bit-exact re-scoring of all 172 disjoint sw143a windows:

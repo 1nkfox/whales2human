@@ -318,7 +318,7 @@ def run_self_test() -> None:
     assert math.isclose(sc["coda_start_mae_ms"], 3.0, abs_tol=1e-6)
     assert math.isclose(sc["pos_bias_spread_ms"], 2.0, abs_tol=1e-6)
 
-    # 4. Cross-check shipped v3 & v4 encounter-disjoint per-window predictions against summary JSONs
+    # 4. Cross-check shipped v3 encounter-disjoint per-window predictions against summary JSON
     pred_path = pathlib.Path(__file__).parent / "phasehunter-coda" / "seed137_per_window_disjoint_sw143a.json"
     res_path = pathlib.Path(__file__).with_name("phasehunter_coda_results.json")
     if pred_path.exists() and res_path.exists():
@@ -330,27 +330,6 @@ def run_self_test() -> None:
         assert math.isclose(re_scored["click_f1"], s137["click_f1"], abs_tol=1e-4), "v3 Click F1 mismatch"
         assert math.isclose(re_scored["coda_start_f1"], s137["coda_start_f1"], abs_tol=1e-4), "v3 Coda-Start F1 mismatch"
         assert math.isclose(re_scored["coda_start_mae_ms"], s137["coda_start_mae_ms"], abs_tol=0.05), "v3 MAE mismatch"
-
-    v4_pred_path = pathlib.Path(__file__).parent / "phasehunter-coda" / "v4_seed137_per_window_disjoint_sw143a.json"
-    v4_res_path = pathlib.Path(__file__).with_name("phasehunter_coda_v4_results.json")
-    if v4_pred_path.exists() and v4_res_path.exists():
-        wins_v4 = json.loads(v4_pred_path.read_text())
-        re_v4 = score_window_predictions(wins_v4)
-        sum_v4 = json.loads(v4_res_path.read_text())
-        s137_v4 = next(s for s in sum_v4["phasehunter_seeds"] if s["seed"] == 137)["s04_human"]
-        assert re_v4["n_windows"] == s137_v4["n_windows"], "v4 Window count mismatch"
-        assert math.isclose(re_v4["click_f1"], s137_v4["click_f1"], abs_tol=1e-4), "v4 Click F1 mismatch"
-        assert math.isclose(re_v4["coda_start_f1"], s137_v4["coda_start_f1"], abs_tol=1e-4), "v4 Coda-Start F1 mismatch"
-        assert math.isclose(
-            re_v4["focal_distinct_start_primary"]["focal0_recall"],
-            s137_v4["focal_distinct_start_primary"]["focal0_recall"],
-            abs_tol=1e-4,
-        ), "v4 Focal 0 distinct-start recall mismatch"
-        assert math.isclose(
-            re_v4["focal_window_occurrence"]["focal0_recall"],
-            s137_v4["focal_window_occurrence"]["focal0_recall"],
-            abs_tol=1e-4,
-        ), "v4 Focal 0 window-occurrence recall mismatch"
 
     print("phasehunter_eval self-test PASSED")
 
