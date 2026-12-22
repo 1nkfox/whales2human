@@ -171,6 +171,13 @@ def score_pairs(tables, name, traces):
             and (c.row, d.row) in take
             and (c.role, d.role) == (b.role, a.role)
         )
+        repeat = bool(
+            category == "single"
+            and c
+            and d
+            and (c.row, d.row) in take
+            and (c.role, d.role) == (a.role, b.role)
+        )
         totals["switch"] += int(exchange)
         if not all(prior(m, recs, 22 * H) for m in pair):
             totals[category + " recent"] += 1
@@ -198,6 +205,7 @@ def score_pairs(tables, name, traces):
                 first=a.role - b.role,
                 signs=joint,
                 reply=[c.row, d.row] if exchange else [],
+                same=[c.row, d.row] if repeat else [],
                 delay=[c.at - a.at, d.at - b.at] if exchange else [],
                 after=bool(exchange and c.at > a.clicks[-1] and d.at > b.clicks[-1]),
                 clear=all(prior(m, recs, 52 * H) for m in pair),

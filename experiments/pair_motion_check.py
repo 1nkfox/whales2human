@@ -163,6 +163,15 @@ def audit(root, log):
         e["mag"] = [a(t, magnetic=True) * b(t, magnetic=True) > 0 for t in (0, -30)]
         e["prior"] = any(-52 * H <= k < -32 * H for k in past[0] + past[1])
         e["both"] = [x * y > 0 for x, y in direct[:2]]
+        e["repeat"] = (
+            role[i] != role[j]
+            and (u, v) in keep
+            and (role[u], role[v]) == (role[i], role[j])
+        )
+        e["overlap"] = e["repeat"] and (
+            onset[u] <= times[i][-1] or onset[v] <= times[j][-1]
+        )
+        assert e["same"] == ([u, v] if e["repeat"] else [])
         out.append(e)
         if flip:
             assert e["delay"] == [onset[u] - onset[i], onset[v] - onset[j]]
@@ -187,6 +196,36 @@ def audit(root, log):
     assert not recorded
     print("checked", len(out), "events,", len(out) * 12, "sign pairs")
     return out
+
+
+def repetitions(events):
+    def counts(rows):
+        return (
+            len(rows),
+            sum(e["both"][0] for e in rows),
+            sum(e["half"][0][0] for e in rows),
+        )
+
+    rep = [r for r in events if r["repeat"]]
+    flip = [r for r in events if r["reply"]]
+    print(
+        "repeat total, original and shorter agreements",
+        counts(rep),
+        "overlap",
+        sum(e["overlap"] for e in rep),
+    )
+    cells = defaultdict(list)
+    for r in rep + flip:
+        cells[tuple(r["section"]), r["first"]].append(r)
+    for key, rows in sorted(cells.items()):
+        print(
+            "cell",
+            key,
+            "switch",
+            counts([e for e in rows if e["reply"]]),
+            "repeat",
+            counts([e for e in rows if e["repeat"]]),
+        )
 
 
 def report(label, rows):
@@ -263,6 +302,7 @@ def report(label, rows):
 
 if __name__ == "__main__":
     events = audit(Path(sys.argv[1]), Path(sys.argv[2]))
+    repetitions(events)
     report("exchange", [e for e in events if e["reply"]])
     report("single", [e for e in events if e["first"]])
     report("external", [e for e in events if not e["first"]])
