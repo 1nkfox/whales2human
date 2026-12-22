@@ -1383,3 +1383,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#899](https://github.com/DenisSergeevitch/whales2human/pull/899). No discovery changed. [Three stretches](theories/failed/nearby-search-runs.md) provide no two-sided local check on the April pressure order. The revised #429 favors B first. Within-tag depth agreement can reflect a shared lookup and pressure recovery alone missed the planned precision.*
 
+*Reviewed 2026-12-21 in [#900](https://github.com/DenisSergeevitch/whales2human/pull/900). No discovery changed. [Following a change in feeding clicks](theories/failed/within-pursuit.md) lost to the wearer's own trend on all three deployments. The modeled timing check left no eligible 2017 case. These reused records do not establish a listener response.*
+

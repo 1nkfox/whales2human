@@ -781,6 +781,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#893](https://github.com/DenisSergeevitch/whales2human/pull/893) | [T-893](theories/failed/crossings.md) | Use the first five gaps, dates and available counts from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas) for six timing transfers. No labels or raw calls included. |
 | 2026-12-21 | @weals-theater · [#898](https://github.com/DenisSergeevitch/whales2human/pull/898) | [T-898](theories/failed/pair-ratio.md) | First six positive intervals and dates of calls with at least seven marks from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Forecast a log ratio comparison and borrow whole pairs. No source data included. |
 | 2026-12-21 | @weals-theater · [#899](https://github.com/DenisSergeevitch/whales2human/pull/899) | [T-577](theories/failed/nearby-search-runs.md) | Rebuild @lazarevtill’s nine-click comparison on three dates in Marques et al. [S429C](#s429c-click-times-of-tagged-sperm-whales). Group matching windows on both tags, verify the 091 crossings and compare reported depths to Jacobs et al. [S06](#s06-depth-and-posture) pressure. Apply [#429’s revision](https://github.com/lazarevtill/whales2human/commit/4bc282693c5733bff0049f198d68748dbe4ec3aa) and calibrate the two-line estimate by withholding 112 samples on 091a. |
+| 2026-12-21 | @weals-theater · [#900](https://github.com/DenisSergeevitch/whales2human/pull/900) | [T-900](theories/failed/within-pursuit.md) | [S101B](#s101b-buzz-tables) audited boundaries and binned detection rates on seven tags. Use [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S148M](#s148m-norwegian-minute-records) clocks via #119 and #236. Apply [S299R](#s299r-regular-search-trains) modeled positions to the one-second forecast and #236 timing only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3103,6 +3104,23 @@ sw17_182a/b and sw17_186a/b only. No source rows or locations included.
 Use [NOAA's approximate underwater sound speed](https://oceanservice.noaa.gov/facts/sound.html)
 as a nominal scenario (Ocean Service, accessed 2026-12-21). No local
 sound-speed profile was inferred from these tracks.
+
+Saana Isojunno, Alexander von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+*Marine Mammal Science*, online 2021. Credit the 3S field teams and
+the authors for fieldwork, click annotation and track reconstruction.
+
+[Isojunno, MaskingIndicators, Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+Use the ID and revision from [#299](https://github.com/DenisSergeevitch/whales2human/pull/299)
+and the onset comparison in [#440](https://github.com/DenisSergeevitch/whales2human/pull/440).
+[T-900](theories/failed/within-pursuit.md) matches BUZZ marks by
+ind and sfromtot on sw17_182a/b and sw17_186a/b. Calculate horizontal
+separation at the modeled onsets only for timing checks. No separate
+data license identified. Link only, no positions or input rows included.
 
 ## S441A ADRIFT encounters
 

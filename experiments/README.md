@@ -23899,3 +23899,32 @@ and checks recovery of 11.2 s on 091a. Expect 59/108 at the fixed seam,
 minimum B margins +.299 and +.302 s before additional uncertainty.
 The original unadjusted margin is on click clocks only.
 
+## Within pursuit
+
+T-900 · [Plan](within-pursuit-plan.md) · [results](../theories/failed/within-pursuit.md).
+Python 3.11+ standard library, run from the repository root. Place
+[Data Sheet 1](../SOURCES.md#s101b-buzz-tables) and
+[Supplement_data.csv](../SOURCES.md#s299r-regular-search-trains)
+outside the checkout. Both hashes are checked. No manual annotations.
+
+```sh
+python -I experiments/within_pursuit.py ../sheet.zip ../Supplement_data.csv --rows
+```
+
+The optional comparison with the original T-236 endpoints needs a
+fresh output file outside the checkout.
+
+```sh
+python -I experiments/mid_buzz.py ../sheet.zip --rows > ../depth236.txt
+python -I experiments/within_pursuit.py ../sheet.zip ../Supplement_data.csv --depth-rows ../depth236.txt
+```
+
+Rows give B and A buzz IDs, B and A endpoint and B outcome bin IDs,
+lead in ms, last B count, trends of B and A, next B count, detections
+saved vs repeat and a modeled range check at 1.50 km/s. A question
+mark means no position. None means missing follow-up. The six mean
+absolute errors compare repeat, following A, reversing A, following
+B, shifted A and shifts within B trend. Expect 41, 8 and 16 scored,
+65 total, with 21, 4 and 7 improvements and no modeled reach on 24
+scored 2017 rows. The optional run also checks 8 and 15 depth forecasts.
+
