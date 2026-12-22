@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1421](https://github.com/DenisSergeevitch/whales2human/pull/1421). No discovery changed and the progress bar is unchanged. [The speed of calls over decades](theories/current/tempo-decades.md) shows no reliable common creep. Two series lean to calls 4% shorter per decade, which stays a lead.*
+
 *Reviewed 2026-12-22 in [#1365](https://github.com/DenisSergeevitch/whales2human/pull/1365). No discovery changed and the progress bar is unchanged. Call length and click count [did not follow the moon](theories/failed/moon.md) in the Pacific, and the Mediterranean and Dominica gave nothing clearer.*
 
 *Reviewed 2026-12-22 in [#1331](https://github.com/DenisSergeevitch/whales2human/pull/1331). No discovery changed and the progress bar is unchanged. A [design calculation](experiments/listener-days/README.md) estimates how many recording days a listener test needs. It plants reactions in the movement record around shifted calls and scores no real response. The first version was corrected after review.*
