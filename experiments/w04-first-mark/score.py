@@ -14,7 +14,7 @@ DIGEST = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
 CONDITIONS = ("intact", "left", "right", "hybrid")
 
 
-def load(path):
+def load(path, minimum_gaps=4):
     if sha256(path.read_bytes()).hexdigest() != DIGEST:
         raise ValueError("Expected the pinned S02 v2 CSV")
     excluded = Counter()
@@ -28,7 +28,7 @@ def load(path):
             gaps = [Decimal(row[f"ICI{k}"] or "0") for k in range(1, 31)]
             while gaps and gaps[-1] == 0:
                 gaps.pop()
-            if len(gaps) < 4:
+            if len(gaps) < minimum_gaps:
                 excluded["short"] += 1
                 continue
             if any(not gap.is_finite() or gap <= 0 for gap in gaps):
