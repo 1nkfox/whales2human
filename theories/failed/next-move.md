@@ -20,6 +20,8 @@ Minute records of [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags). Both 
 | Ends the way up | 1,199 | 138 | ×1.07 | 0.95 to 1.19 | .23 |
 | **All four** | | | | | **.22** |
 
+**The verdict leans on one date.** Leaving out one date at a time gives p .20 (29 August), .36 (1–2 September), **.04 (12 September)** and .29 (16 September). Without 12 September the planned bar would be passed, driven by leaving the surface (×1.59). That date holds a pair at least 5 km apart. This is one of ten planned variants, and the rule was set for all four dates, so the verdict stays. The other variants give p .16 to .31.
+
 **On a date left out the sender's buzzes make the forecast worse,** .536 bits lost a minute against .529 without them. The listener's own past does not help there either (.530 against .497 from its state alone), so this forecast is a weak judge.
 
 ## The lead: leaving the surface
