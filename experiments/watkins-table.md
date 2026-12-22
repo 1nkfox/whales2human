@@ -1,6 +1,6 @@
-# T-NEWPR · Which public Watkins cuts hold codas?
+# T-1684 · Which public Watkins cuts hold codas?
 
-T-NEWPR · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · @yesetsissenov, prepared with Claude Code (Claude Opus 5.6) · 2026-12-22 · [codas](watkins-table/codas.csv) · [by tape](watkins-table/by_tape.csv) · [output](watkins-table.txt) · [how to repeat](README.md#watkins-table)
+T-1684 · [#1684](https://github.com/DenisSergeevitch/whales2human/pull/1684) · @yesetsissenov, prepared with Claude Code (Claude Opus 5.6) · 2026-12-22 · [codas](watkins-table/codas.csv) · [by tape](watkins-table/by_tape.csv) · [output](watkins-table.txt) · [how to repeat](README.md#watkins-table)
 
 **At least 294 codas stand in 89 of the 1,255 different sperm whale cuts of the public [Watkins archive](../SOURCES.md#s63w-watkins-database), 1961 to 1995.** Pictures were judged without the catalogue notes. The notes, opened afterwards, mention codas for 82 of the 89. The count is a floor. It says nothing about how often whales call, because somebody chose what to cut.
 

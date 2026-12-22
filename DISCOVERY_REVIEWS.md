@@ -15,7 +15,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458).* No discovery changed. The [historical Dominica screen](theories/current/slow-ending-caller.md) found zero qualifying slow-ending cells among 51 evaluable cells with caller IDs, so there was no caller comparison. Removing only the IDN screen post hoc yielded three qualifying cells among 130 evaluable cells. Every retained call in those three cells had `IDN=0`.
 
-*Reviewed 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). No discovery changed and the progress bar is unchanged. [A table of codas in the public Watkins cuts](experiments/watkins-table.md) finds at least 294 in 89 of 1,255 moments. It shows where to look. 195 of them are on tapes already in the published tables and are not new encounters.*
+*Reviewed 2026-12-22 in [#1684](https://github.com/DenisSergeevitch/whales2human/pull/1684). No discovery changed and the progress bar is unchanged. [A table of codas in the public Watkins cuts](experiments/watkins-table.md) finds at least 294 in 89 of 1,255 moments. It shows where to look. 195 of them are on tapes already in the published tables and are not new encounters.*
 
 *Reviewed 2026-12-22 in [#1406](https://github.com/DenisSergeevitch/whales2human/pull/1406). No discovery changed and the progress bar is unchanged. [One-sided listening](theories/failed/which-ear.md) was not found: after calls of others the scores for roll and turn stayed within chance. Only large movements are excluded.*
 
