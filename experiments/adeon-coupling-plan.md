@@ -2,7 +2,12 @@
 
 @yesetsissenov with Claude Code (Opus 5.6) · parent: [T-1171](../theories/current/side-by-side.md) · 22 December 2026, revised the same day after review · **no two whales were compared at the same time in any held-out recording, before or after the revision**
 
-> **Not ready to be scored.** On development, whales that cannot have heard each other pass p ≤ 0.05 in about 20 to 30% of data sets instead of 5% ([below](#why-this-is-not-scored-yet)). The held-out pairs stay closed until that is explained, or until the comparison is changed. Either will be a new public commit of this plan, with a new power table, before the score. The power table below is also provisional: it is being recounted with pushes laid into the sound.
+> **Not to be scored in this form.** Two faults were found on development, before any held-out pair was compared.
+>
+> 1. **The test cannot see a push made at the whale.** B answers the click of A that B hears. The recorder sees another one beside it, often one to three clicks away. In a simulation of whales within 3 km of the recorder, a 2.2 ms push then gives p ≤ 0.05 in 23 to 32% of data sets. Our planted pushes had left this out.
+> 2. **The comparison is too lenient.** Without any push, p ≤ 0.05 comes up in about 8% of data sets instead of 5%.
+>
+> We are testing on development whether a score that allows for the travel time does better. If one does, it will be a new public version of this plan with its own power table. If none does, the held-out pairs stay unopened.
 
 ## Question
 
@@ -18,13 +23,14 @@
 | --- | --- | --- |
 | Split | one free day between development and held-out weeks | whole encounters, no neighbouring weeks. 549 of 1,029 files stay |
 | Turned pairs | files of 5 minutes had six turns and 24 empty places, so they were missing from 80% of the comparison sets | every file is in every set. Files under 6 minutes turn by 30 s or more and have 24 turns. Planted pushes use the same places |
+| Echo rule | the lag may drift by up to 2 ms/s | by up to 6 ms/s. Faster than 2.5 ms/s, planted echoes passed the old rule and gave a false beat |
 | Planted push | set in three rounds, no detour of the sound | click by click, and also with the detour of the sound |
 | Shared pace | not named | a comparison at like pace, and a reading for it |
 | "Found" | p ≤ 0.10 without any one large date | p ≤ 0.05 without any one encounter, however small |
-| Power | too high, for the old split | below |
+| Power | planted at the recorder, for the old split | also made at the whale: [much lower](#what-the-test-can-detect) |
 | Outputs | not committed | [committed, with checksums](adeon-coupling-dev.txt) |
 
-The tracks, the echo rule, the beat, its two limits and p ≤ 0.05 are unchanged. The first program is in the history of this file.
+The tracks, the beat, its two limits and p ≤ 0.05 are unchanged. The first program is in the history of this file.
 
 ## What came before
 
@@ -49,13 +55,13 @@ ADEON raw recordings of the sites BLE and SAV, 2018 to 2020 ([SADEON](../SOURCES
 | **Held out** | **549** | **54** | **30 (15)** | 5,677 | 1,545 | **5,599** | **27.9** |
 | First plan, held out | 1,029 | 119 | | 10,551 | 2,854 | 9,534 | 48.0 |
 
-[Every date](adeon-coupling-supply.csv). T-1171 had 2,189 pair-minutes. **Few encounters carry the result.** The one from 3 July 2020 holds 28% of the information and the largest five hold 86%. For held-out files we computed only these counts and, for the first plan, pairs that are minutes apart. `--digest` gives SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93` for the development clicks and `85386441049f557e82e48651598b097996aa43c39fef874563e0211a06623d65` for the 1,029 files of the first held-out set (`--split held shared near`).
+[Every date](adeon-coupling-supply.csv). T-1171 had 2,189 pair-minutes. The counts were made with the first echo rule. The wider rule should take off about 0.2%, and the held-out files are counted again only when they are opened. **Few encounters carry the result.** The one from 3 July 2020 holds 28% of the information and the largest five hold 86%. For held-out files we computed only these counts and, for the first plan, pairs that are minutes apart. `--digest` gives SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93` for the development clicks and `85386441049f557e82e48651598b097996aa43c39fef874563e0211a06623d65` for the 1,029 files of the first held-out set (`--split held shared near`).
 
 ## Method
 
 - **Clicks:** the detector of T-1152 with a direction for each click, as in our coda search ([adeon_clicks.py](adeon_clicks.py)).
 - **Tracks:** a click joins the track whose running direction is nearest, if within 6.5° and 12 s. The running direction is 0.85 of the old one plus 0.15 of the new click. Tracks need 18 clicks and a sperm whale's spectrum (at least 6 dB more at 1 to 4.5 than at 6.5 to 7.8 kHz).
-- **Echoes:** two tracks are one whale if at least 20% of the clicks of the sparser one lie at one lag of the other's. The lag is up to 3 s, may drift by up to 2 ms/s, and all these clicks must fit into a window 5 ms wide (±2.5 ms). Each needs five clicks in the minute. Tracks are taken from the longest to the shortest. One that repeats a kept track in at least half of the minutes in which both can be measured is dropped, and a dropped track accuses no other. Any other minute with such a repeat is left out, in real, turned and planted pairs alike.
+- **Echoes:** two tracks are one whale if at least 20% of the clicks of the sparser one lie at one lag of the other's. The lag is up to 3 s, may drift by up to 6 ms/s, and all these clicks must fit into a window 5 ms wide (±2.5 ms). Each needs five clicks in the minute. Tracks are taken from the longest to the shortest. One that repeats a kept track in at least half of the minutes in which both can be measured is dropped, and a dropped track accuses no other. Any other minute with such a repeat is left out, in real, turned and planted pairs alike.
 - **Beat:** [beat_pace.py](beat_pace.py) of T-1171, unchanged. The size is the squared push in ms².
 - **Two limits on odd moments, in this order:** the excess of a pair-minute over its expectation is cut at 6 roots of its information. Then whales steadier than 8 ms are weighted as if their spread were 8 ms. Each minute is weighted by its own measured spread and not by its pace: on development, a whale's click-to-click change grows roughly as its interval to the power 0.7, but pace explains only 5% of the differences in steadiness between minutes.
 
@@ -75,35 +81,47 @@ ADEON raw recordings of the sites BLE and SAV, 2018 to 2020 ([SADEON](../SOURCES
 | **not found** | p > 0.05, **and** at most 5% of data sets with a planted push of 2.2 ms give a beat as small |
 | **undetermined** | anything else, or an SD of the turned data sets above 1.95 ms² (too few cases) |
 
-"Not found" speaks against a push of about 2 ms from every whale heard, or of 4 ms or more present half the time. It does not exclude a push of any size made by a third of the whales or fewer, or only by a close neighbour: pairs under 15° apart are never scored. **It holds only if B answers what the recorder hears, or if the whales are close to each other or in line with the recorder.** With the real detour of the sound, a 2.2 ms push from whales 1 to 4 km away is mostly missed ([below](#what-the-test-can-detect)). So "not found" would not retire the lead of T-1171. It also covers only pushes that reach B within about 0.1 s of the recorder's timing. Planted pushes with delays of up to 0.7 s were seen in 40% of development sets, up to 1.5 s in 12%. Nor does it undo the observation off Hawaii, where the whales are others.
+"Not found" speaks against a push of about 2 ms from every whale heard, or of 4 ms or more present half the time. It covers a push that follows A's cycle once per click. A push from one whale only, in a short part of the cycle, or twice per cycle would be missed at 2.2 ms (found in 3 to 6% of worlds). It does not exclude a push of any size made by a third of the whales or fewer, or only by a close neighbour: pairs under 15° apart are never scored. **It holds only for a push locked to A's cycle as the recorder sees it** ([above](#what-the-test-can-detect)). So "not found" would not retire the lead of T-1171. It also covers only pushes that reach B within about 0.1 s of the recorder's timing. Planted pushes with delays of up to 0.7 s were seen in 40% of development sets, up to 1.5 s in 12%. Nor does it undo the observation off Hawaii, where the whales are others.
 
 "Found" would show a trace of one whale's timing in another's next click. It would not show that B hears A, and it says nothing about language.
 
 **The score is run only if both held-out tables were made from 549 of 549 files.** If a file cannot be read, nothing is scored until the cause is public. A score from an incomplete folder would be a first look. The programs refuse a missing file, a held-out table that was not made from the audio with the listed MD5, and any score of held-out pairs without `--open-held-out`.
 
-The three result pages, with every sentence for every reading, were written before the score. SHA-256 of the wording: `@PAGES@`, and of the program that fills it from the scorer's output: `@FILL@`. If the comparison changes, both are frozen again.
+The three result pages, with every sentence for every reading, were written before the score. SHA-256 of the wording: `411291e3f9b990a0784f10107fec9fe0f2081f26e95bd51075676f5b7857fecf`, and of the program that fills it from the scorer's output: `fec7a2a599b5a7c55ab3eddf4dbce7679af932456ec152bdceee566bfdd8fedf`. They fit this form of the test. A new form gets new ones, frozen before its score.
 
 ## Why this is not scored yet
 
-**The fault.** Turned pairs share one file. As a harder check, A was taken from another file of the same day, 20 minutes or more away. No push is possible there, so p ≤ 0.05 should occur in 5% of data sets. With A also moved by 10 to 60 s, files 20 to 60 minutes apart gave it in 21 to 28%. The first program hid part of this, because its empty places made the test too cautious.
+**Too lenient.** With every place filled, the first comparison gives p ≤ 0.05 in 8.0% of 4,800 development worlds without a push (seeds 6 to 10.5%). In these worlds an alignment outside the comparison turns plays the real one. The cause is few turns: 12% for 5-minute files with six turns, 6% for 9-minute files with 30. The first program hid this, because its empty places made the test too cautious. Rates measured by drawing the "real" set from the comparison turns are 5% by construction and are not used.
 
-**One cause is known.** The six turns of the 5-minute files happened to give low beats at these distances, and six are too few to average that out. With turns from 30 s, all 240 overlapping data sets of the check give 6.7% (8.3% with six turns), and those 20 to 60 minutes apart 8% (21%). A planted 2.2 ms push was found as often as before, and none of it was left after a move of 10 s. Trades of clicks between two tracks are not the cause at the rate we measured: 0.15% of close pairs, where about 5% would be needed.
+**The repair:** files under 6 minutes turn by 30 s or more and have 24 turns. Whales from different files of one day, which cannot have heard each other, then gave p ≤ 0.05 in 6.7% of 240 overlapping data sets (8.3% with six turns). A planted 2.2 ms push was found as often as before, and none of it was left after a move of 10 s. The change was chosen on the data that showed the fault, so it has to hold on development encounters that had no part in the choice. If more than about 6% remain there, "found" will need p ≤ 0.03.
 
-**What is open.**
-
-- The change was chosen on the data that showed the fault. It has to hold on development data that had no part in the choice.
-- At the same time in the file, files 20 to 60 minutes apart still gave p ≤ 0.05 in 2 of 6 overlapping data sets. No common tick of the recorder was found.
-- The comparison never contains the real moment itself. With few turns this alone makes p too small, about 6 to 8% at 0.05. Counting the real moment as one of the turns would mend it. Both are printed in the power table.
+**Not explained.** Whales from files 20 to 40 minutes apart, which could not have answered each other, gave an excess of +2.0 ± 0.8 ms² at the same file time. Files an hour apart, random files of the same date, other encounters and other recorders gave none. No common tick of the recorder was found. Trades of clicks between two tracks are not the cause at the rate we measured: 0.15% of close pairs, where about 5% would be needed. A "found" is therefore a lead until it repeats on other encounters.
 
 **Gate, a condition for the score.** Whales that never met, from files not used to choose the comparison, give p ≤ 0.05 in about 5% of data sets, with the limits of that share stated. Pairs at the same time in the file are counted apart, and if they still fail without a known cause, the page says so. Until the gate is passed, the comparison, the like-pace check and the power may change. The held-out files, the clicks, the tracks, the echo rule and the beat with its limits will not. If it is not passed, the held-out pairs stay unscored.
 
 ## What the test can detect
 
-@POWER@
+**Little, if the push is made at the whale.** Development dates were drawn with replacement until they held the 9,534 pair-minutes of the first held-out set. Share of data sets with p ≤ 0.05:
+
+| Push | follows A's cycle at the recorder | made at the whale, swimming within 3 km |
+| ---: | ---: | ---: |
+| 1 ms | 0.20 | 0.13 to 0.15 |
+| 1.5 ms | 0.67 | 0.11 to 0.19 |
+| 2 ms | 0.86 | 0.24 to 0.28 |
+| **2.2 ms** | **0.94** | **0.23 to 0.32** |
+| 3 ms | 1.00 | 0.22 to 0.34 |
+| 4 ms | 1.00 | 0.37 to 0.38 |
+| 12 ms | 1.00 | 0.03 to 0.41 |
+
+The two values: B hears only the clicks of A that the recorder found, or also those it missed. The table is for the first program and its larger held-out set. The set that is left has 58% of that information, so its power is lower.
+
+- **Planted at the recorder, not at the whale.** The pushes in the first column follow A's cycle as the recorder sees it. B hears A up to twice their travel time apart from that, often one to three clicks. In a simulation of whales swimming within 3 km, a 2.2 ms push made at the whale kept 15 to 22% of the planted beat and gave p ≤ 0.05 in 23 to 32% of data sets, not 92%. No push from 1 to 12 ms reached 80%. So "not found" excludes only a 2.2 ms push locked to A's cycle at the recorder. It does not retire the lead of T-1171 and sets no limit on how strongly whales answer the clicks they hear.
+- **Distance matters most.** If every whale were within 1 km of the recorder, 3 ms would give p ≤ 0.05 in 78% and 6 ms in 94%. We know the distance of about half of them.
+- **The ranges are assumed.** Whales that keep a few hundred metres apart would lose much less.
 
 ## Is the recorder good enough?
 
-All on development files. [Outputs](adeon-coupling-dev.txt).
+All on development files. [Outputs](adeon-coupling-dev.txt). The sound controls were run with the first echo rule, the first turns and the first way of planting, and are not repeated.
 
 - **Timing.** We cut the clicks of loud whales out of development files and laid them into files recorded an hour later. The detector found 80% of them. 90% of those were within 0.3 ms and 4% were off by more than 1 ms. A whale's own intervals change by about 39 ms.
 - **A planted 2.2 ms push survives.** Laid into the audio, it raised the beat by 7.6 ± 1.9 ms². In the exact click times it was 5.5 ± 1.6.
@@ -112,7 +130,7 @@ All on development files. [Outputs](adeon-coupling-dev.txt).
 - **Traded clicks would make one.** If two whales' clicks less than 0.1 s apart change tracks in 5% of cases, the beat rises by 1.8 ± 0.4 ms² and false alarms reach 28%. In sound added from two files this happened in 10 of 6,577 close pairs (0.15%). A louder click hides others for about 12 ms, inside the 15 ms that the beat leaves out. *Weak points:* the rate rests on 10 events in files added to each other, and the errors were put into finished tracks, which were not followed again.
 - **Are the tracks pure?** Development files of different dates were added, so each click's file was known. In 18% of pair-minutes at 15 to 20 degrees, and 6% beyond 45, a track had 10% or more of its clicks from the other file. Weighted to real pairs this is about 10%. Such mixtures made no measurable false beat: +0.06 ± 0.50 ms² over all pairs of different days. The limit stays at 15 degrees, because 20 would cost 11% of the pair-minutes and leave 8.8% mixed. The beat at 20 and 30 degrees or more is reported, never in the reading. *Weak points:* sound evidence on real tracks gives 9% mixed, but with a range of −6 to 22%. Echo tracks were not tested. Provisional: most of these mixtures added click tables and not sound, which is being checked.
 - **A second detector** of another kind, with its own tracker, ran on 40 random development files. It finds 92% of the clicks in our tracks. Times differ by a median of 0.13 ms and by more than 1 ms in 8%, mostly because the two take different peaks of one click. But it counts 805 pair-minutes where ours counts 602, and only 366 are the same.
-- **Echoes make a large beat.** A planted echo with 25 to 90% of a whale's clicks gives 6 to 90 ms². The rule flagged all of these 12,781 pair-minutes, and 1.5% of pairs that are minutes apart. Going from a fixed to a drifting lag, and dropping whole echo tracks, removed 60% of the pair-minutes we first counted in development. This remains the main danger of a "found".
+- **Echoes make a large beat.** A planted echo with 25 to 90% of a whale's clicks gives 6 to 90 ms². The rule flagged all of these 12,781 pair-minutes, and 1.5% of pairs that are minutes apart. Echoes that drift faster passed the first rule, which allowed 2 ms/s: planted at 3 and 5 ms/s they gave +0.9 and +1.2 ms², and "found" in 13 and 25% of worlds. With 6 ms/s it is 2 and 3%. The change costs 0.2% of the development pair-minutes and was chosen on worlds without coupling. Real development tracks show no such echoes: 27 fast-drift cases, 25 expected by chance. Going from a fixed to a drifting lag, and dropping whole echo tracks, removed 60% of the pair-minutes we first counted in development. This remains the main danger of a "found".
 - **The echo rule against geometry.** The lag of a surface echo follows from both elevations and the depth of the recorder. Of the 11,738 development pair-minutes, 3 are echoes by this and by the sound of single tracks. For 744 (5.4% of the information) it could not be decided. In 2.4% one whale is counted twice, by its direct sound and by its echo.
 
 ## Development result
@@ -138,9 +156,10 @@ The second BLE recorder drops out: all dates that both recorders heard are now `
 
 ## Known limits
 
-- **The false alarms among whales that never met**, [above](#why-this-is-not-scored-yet). Until the cause is known, a "found" would be a lead and not a finding.
+- **Whales whose pace swings together** would look like a push. Planted swings of 15% shared by all whales gave p ≤ 0.05 and "found" in 10 to 16% of worlds. Development shows none: 10 s changes of pace correlate by −0.002 at the same moment and by +0.001 ± 0.005 in turned pairs.
+- **Whales from neighbouring files that look coupled**, [above](#why-this-is-not-scored-yet). A "found" is a lead until it repeats on other encounters.
 - One of the four secondary settings of the limits gives p ≤ 0.033 without any push in 3% of data sets, and in 8% of those whose main p is near 0.2.
-- **The detour of the sound.** B hears A's click directly, the recorder hears both later, by an amount that depends on where the whales are. The test allows for an unknown constant phase, but reads A's cycle at the click that has just reached the recorder and not at the one B had heard. A's pace varies, so the phase slips. Of the squared push of a single whale-minute, 78% is left at a detour of 0.25 s, 31% at 1 s and 17% at 2 s. We do not know the distances of most whales, so we do not know how much is lost. One recorder also cannot tell "avoid each other's clicks" from "click together", so no test of the shape of the push is made.
+- **The detour of the sound**, [above](#what-the-test-can-detect). One recorder also cannot tell "avoid each other's clicks" from "click together", so no test of the shape of the push is made.
 - A push that locks two whales tightly for a short time would be missed: the echo rule removes it, because it looks the same as an echo.
 - The split separates recordings, not whales. 47 of the 56 held-out recorder-dates lie 8 to 30 days from a development date of the same site, the nearest 8 days. Some whales may be the same.
 - **One recorder leaned.** By a refit of the surface echoes in development files (ours, not published yet), recorder BLE 3 leaned by about 2.5° early in 2019 and by 10° or more in October. A lean turns all directions together, so the angles between whales stay: of 14,680 development pair-minutes, none is lost and 4 are gained when it is corrected. In early October 2019 the first arrival may be a reflection from the sea floor in about 23% of minutes.

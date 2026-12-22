@@ -34,7 +34,7 @@ GATE, KEEP = 6.5, 0.85  # degrees to a track's running direction, and the weight
 bp.APART = 15.0  # degrees between two whales, more than twice the gate
 SPERM = 6.0  # dB, least median of 1-4.5 over 6.5-7.8 kHz for a track, the sperm whale rule of T-1060
 ECHO, REACH, SHARE = 0.005, 3.0, 0.2  # s, s, share of clicks: a track that repeats another at one lag is its echo,
-SLOPES = np.arange(-2.0, 2.01, 0.1) / 1000  # also if the lag drifts by up to 2 ms/s, as it can when a whale dives
+SLOPES = np.arange(-6.0, 6.01, 0.1) / 1000  # also if the lag drifts by up to 6 ms/s, as it can when a whale dives
 FAR = 181.0  # degrees, no greatest angle
 TURNS = 30  # per file, for the comparison and for planted pushes alike
 
@@ -403,6 +403,8 @@ def self_test():
         except SystemExit:
             continue
         raise AssertionError("an incomplete folder must stop")
+    at, t = one.t[one.t < 60], one.t[one.t < 60] * 1.005 + 0.7  # an echo whose lag drifts by 5 ms/s
+    assert share(at, t) == 1
     near = bp.Train(9, one.t * 1.01, np.zeros(len(one.t)))  # nearly the same pace, where three rounds do not settle
     grew = 1000 * (np.diff(push(near, [one], 2.2, np.random.default_rng(3)).t) - np.diff(near.t))
     assert 2.0 < np.abs(grew).max() <= 2.2 + 1e-6 and abs(np.sqrt(2) * grew.std() - 2.2) < 0.5
