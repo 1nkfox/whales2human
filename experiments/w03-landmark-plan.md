@@ -44,3 +44,60 @@ the analogous counts for each date. Include empty groups as one arrangement.
 For the deadline check intersect [B1, A2) across joint rows and remove
 the union of these intervals for non-joint rows. Treat reversed intervals
 as empty. This is a sensitivity check on the same labels.
+
+## Follow-up · S01 with the prior rhythm requirement relaxed
+
+This extension of [#1772](https://github.com/DenisSergeevitch/whales2human/pull/1772)
+asks whether B helps on dates with both B states. The 19-pair check above
+stays separate. This plan follows the local rebuild of the published
+[#1258](https://github.com/DenisSergeevitch/whales2human/pull/1258) totals and
+precedes the new conditional count. Those totals, the date breakdown and
+the original 19 outcomes are known. This is exploratory. The same S01
+dialogues and dates have been used before. No new or held-out recordings.
+
+### Recreate the broad sample
+
+Use the pinned [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV
+with the tag-to-date table from the [published replay](w03-part5-date-split-output.txt).
+Follow [part 5](w03-part5-date-split.py), including its floating-point
+seconds and stable file order on ties. Within each REC sort by TsTo. Take
+adjacent starts A, B with different Whale labels, at least two clicks each
+and lag at most 1.5 s. For each label require a previous call ending
+(TsTo + Duration) by A's start and starting no more than 16 s before
+that label's new start. Drop the requirement that both prior rhythms were
+regular. The outcome is now two split fives, not necessarily a change.
+
+In tag (REC prefix sw + digits + letter), REC, A start order, keep the first
+view. Discard a pair if another tag on that date already contributed a
+retained pair matching both calls in order, with equal click counts and
+every corresponding interval differing by less than 3 ms. This retrospective
+screen uses completed calls, so it cannot define an online forecast.
+A split five has exactly five clicks, first two gaps each 200–320 ms,
+last two each 100–200 ms (inclusive), and the sum of the first two is
+at least 1.4 times the sum of the last two. Require both calls to qualify.
+Reproduce 907 pairs, 40 removed and the four published near/far counts
+before looking at the conditional rates.
+
+### Test at the same 250 ms deadline
+
+A is waiting if its first interval exceeds 0.250 s. B has started if
+B's TsTo minus A's TsTo is at most 0.250 s. Use all retained rows,
+counting an event at the deadline as arrived. No new fitting or retuning.
+
+- Primary period (already scored): 1, 7 and 10 April 2015, 24 April and
+  12 and 13 May 2016. Development: 16, 24 and 29 April 2014, 2, 19, 26
+  and 31 March 2015. The 19-pair table overlaps these March dates.
+  No S04 data enter this extension. All views on a date stay together.
+- Within each date restrict to A waiting. Subtract the joint fraction
+  with B pending from that with B started. Give each date with both groups
+  equal weight. Report dates missing a group separately. Require at least
+  two comparable primary dates, a positive mean and a positive mean after
+  omitting any one comparable date. Otherwise the direction is unsupported.
+- Separately count errors as above on all rows, including dates missing a
+  group. Adding B only removes positive calls. Report false alarms avoided,
+  joint outcomes lost and compare with always predicting no joint outcome.
+  Report the same summaries for development and without 2 March 2015, which
+  dominates its joint count. Show the cost on a specific missed case if any.
+- Shared activity, repeated calls, uncertain roles and selection on future
+  marks remain alternatives. Date sensitivity is descriptive. No claim
+  about a listener, arrival path, identity or independent replication.
