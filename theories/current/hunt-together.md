@@ -3,7 +3,7 @@
 **On nine dates, whales tagged near each other clicked for prey in the same minutes far more than their own rhythms give by chance** (correlation +.39, chance .00, p = .0002).
 Whales 5 to 54 km apart on two dates did not (-.06).
 
-This is coordination, not yet a signal. It says there is something for a listener test to explain. Several tests here took it for granted:
+This is coordination of when they hunt and rest, not of single dives, and not yet a signal. It says there is something for a listener test to explain. Several tests here took it for granted:
 [T-373](dive-phase.md), [T-1229](companion-stop.md), [T-1284](../failed/sonar-on.md) and [T-1328](silence-or-schedule.md).
 
 @Danikanik · [#1351](https://github.com/DenisSergeevitch/whales2human/pull/1351). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/hunt-together/plan.md)
@@ -34,7 +34,10 @@ All in the stricter form, chosen after the score.
 | Chance moves of only 15 to 90 min, which keep long spells of hunting and rest | chance rises to +.13, p .004 |
 | A second program sharing no code | +.386 and +.302, far pairs the same to three decimals |
 
-So most of it is shared dives, and part is shared spells of hunting and rest. Moving one record by 10 minutes still gives +.25, by 30 minutes +.12. They overlap in time and need not leave together.
+Moving one record by 10 minutes still gives +.25, by 30 minutes +.12. They overlap in time and need not leave together.
+
+**Corrected 2026-12-22: this is not dive-by-dive coordination.** The first version of this page read the last chance level as "most of it is shared dives". A stricter follow-up of ours (`stay-in-step`) keeps every start after a rest
+and puts each whale's own hunts and pauses between rests in another order. That gives +.31, as much as the real +.29. **Starting to hunt together after a rest is enough to explain the score.**
 
 **It is uneven.** By date the correlation runs from .00 on 19 March 2015, where two of four pairs hunt at opposite times (-.37 and -.36), to +.79 on 31 March 2015.
 
