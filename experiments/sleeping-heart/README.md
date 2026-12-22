@@ -30,3 +30,5 @@ Expect 2 beats in 89 windows off the whale (2 of 68 in the second program) and 2
 [Third plan](plan-3.md): `python3 -I experiments/sleeping-heart/new.py DIR "$D/clall.txt"` runs everything on tags in `DIR` that were not used before. On `sw15_061a`, `sw15_061c` and `sw16_115a` it finds no rest and no glide. It is meant for tags of other teams.
 
 `python3 -I experiments/sleeping-heart/rivals.py "$D/S06" "$D/clall.txt"` was written after an independent check: random phases as chance level (28 of 28 rests, 22 of 27 glides) and the stroke rate of each tag against its beat.
+
+[results/beat_times.csv](results/beat_times.csv) lists the pushes of the clearest two minutes of a rest on five tags, in seconds since tag on, for anyone who has the original sound. They come from the envelope of `score.py` (peaks at least 60% of the period apart). Single times can be off by some tenths of a second.
