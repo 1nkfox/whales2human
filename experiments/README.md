@@ -25141,6 +25141,25 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Older wearer call
+
+[T-984](../theories/failed/older-call.md) uses Python 3.11+, NumPy
+and xlrd. Place [S19A](../SOURCES.md#s19a-retagged-deployment) at
+D/S19A/retag.csv and the 27 [S04](../SOURCES.md#s04-may-recordings)
+.xls files named in [inputs.sha256](inputs.sha256) under D/S04.
+Both scripts pin the 27 selected rows and verify all file hashes.
+Obtain the inputs under their source terms.
+
+```sh
+python3 -IB experiments/older_call.py "$D/S19A/retag.csv" "$D"
+python3 -IB experiments/older_call_check.py "$D/S19A/retag.csv" "$D"
+```
+
+Expect 70 earlier and 15+15 May quadruples. Duration MAE rises
+.057317 to .065358. All 16 transfer tests fail. The check compares
+six date losses and slopes, including post hoc bounded predictions
+and refits without 31 March for duration and centre.
+
 ## Endings on remote recordings
 
 [T-983 plan](remote-endings-plan.md) · [Report](../theories/current/remote-endings.md)
