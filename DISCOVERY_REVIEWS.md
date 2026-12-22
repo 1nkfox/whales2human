@@ -2338,3 +2338,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402). No discovery changed. [The pause after another whale's coda](theories/current/pause-summary.md) puts 18 pages on one: what held, what fell and what is open. It has no new result.*
 *Reviewed 2026-12-22 in [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408). No discovery changed. [Whales start codas together](theories/current/joining-summary.md) puts 18 pages on one: what held, what did not hold up and what is open. It has no new result.*
+
+*Reviewed 2026-12-22 in [#1531](https://github.com/DenisSergeevitch/whales2human/pull/1531). No discovery changed. [T02 · Exchanging two middle pulses](theories/failed/pulse-swap.md) retires a waveform assignment rule. In a retrospective two-choice exercise involving a wearer rival, the quieter option won 12/12. No proof of individual identification or hearing.*
