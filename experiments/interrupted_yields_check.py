@@ -16,8 +16,8 @@ MIN_CLICKS = 3
 
 INTERPRETATION = (
     "Interpretation: each caller coda C is paired with the other-role coda R that started latest "
-    "among those still going at C's start (R.start <= C.start < R.end) or ended 0-2 s before C; "
-    "each R keeps only its first such C (dedupe before eligibility); cue = 1 if C.start < R.end. "
+    "among those still going at C's start (R.start < C.start <= R.end) or ended 0-2 s before C; "
+    "each R keeps only its first such C (dedupe before eligibility); cue = 1 if C.start <= R.end. "
     "Eligible = R and C valid, R has own coda in [R.start-60, R.start), R's next own coda (if any) "
     "starts after C; outcome = (R next - R start) > (R start - R prev), if no next own coda within 60 s "
     "then outcome 1 only when last onset >= R.start+60."
@@ -59,11 +59,11 @@ def analyze(files):
         pairs = {}  # R row -> (R, C, cue); first C wins because codas are time-ordered
         for c in codas:
             cands = [r for r in codas if r["role"] != c["role"] and (
-                r["start"] <= c["start"] < r["end"] or r["end"] <= c["start"] <= r["end"] + 2.0)]
+                r["start"] < c["start"] <= r["end"] + 2.0)]
             if not cands:
                 continue
             r = max(cands, key=lambda x: (x["start"], x["row"]))
-            cue = int(c["start"] < r["end"])
+            cue = int(c["start"] <= r["end"])
             pairs.setdefault(r["row"], (r, c, cue))
         for r, c, cue in pairs.values():
             if not (r["valid"] and c["valid"]):
