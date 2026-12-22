@@ -2703,3 +2703,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
 
+*Reviewed 2026-12-22 in [#1758](https://github.com/DenisSergeevitch/whales2human/pull/1758). No discovery changed. [T02 · Two overlapping openings](theories/current/prefix-tracks.md) limits which clicks could arrive before the other start if both paths are direct. The survey gate failed. Geometry can reverse the verdict for earlier cues. No caller assignment, behavior change or progress update.*
