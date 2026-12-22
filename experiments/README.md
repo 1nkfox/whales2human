@@ -987,6 +987,18 @@ python3 -I experiments/w03_lag.py
 
 Expect **AUC 0.9583 (23/24)**, **2 of 126** within-recording reassignments at or above it (p 0.0159), a minimum leave-one-recording-out AUC of **0.9000**, and **3** non-change opportunities that would turn negative under a split-five first gap. A post hoc block added after review in [#778](https://github.com/DenisSergeevitch/whales2human/pull/778) then prints **14** call-connected components and **p 0.0417** both ways: a row drawn within each chosen component (1/24), and components collapsed to their shortest lag (2 of 48, AUC 31/33). Treat both p values as descriptive.
 
+## W03 delayed direct picks
+
+[Plan](w03-delayed-pick-plan.md) · [Result](../theories/current/w03-delayed-pick.md) · [S01](../SOURCES.md#s01-dominica-dialogues).
+
+With Python 3.11 and SciPy 1.16.2, set OMP_NUM_THREADS and OPENBLAS_NUM_THREADS to 1. Supply the pinned S01 dialogue CSV outside the worktree.
+
+```sh
+python -IB experiments/w03_delayed_pick.py /path/to/sperm-whale-dialogues.csv --check
+```
+
+Expect two scored pairs and agreement in all 5,298 candidate comparisons. With free groupings, 2/4 direct fits allow B1 at or after A2 for rows 1784/1785. The original grouping takes a 44.65160 ms correction of A2 to tie. For 1917/1918, 0/4 direct fits and 0/1,260 candidates in each of the single late-pick families allow the order. Add the `--details` option to list all rejected assignments.
+
 ## W03 robustness
 
 [Plan](w03-robustness-plan.md) · [analysis](w03_robustness.py) · [independent check](w03_robustness_check.py) · [result](../discoveries/paired-starts-robustness.md).
