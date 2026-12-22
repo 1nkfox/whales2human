@@ -10,7 +10,7 @@ count    usable visits; no pace is read. With DATA_DIR/visits.csv also the numbe
 power    sun labels turned at random, a shift planted; then marks lost by night, on real tables
 slow     are there steady runs of marks 3.5 to 9 s apart, as in slow clicks?
 score    the readings of the plan
-test     checks the border at 0.8 s, and that a partial or changed folder of tables is refused
+test     checks the border at 0.8 s, the limits on time, and that a partial or changed folder of tables is refused
 
 trains stops unless every table of tables.txt on its side of the border is there and unchanged.
 
@@ -218,7 +218,7 @@ def thin_day(job):
     f, q = job
     d, t = mp.date(f), mp.load(f)
     t0 = dt.date(d//10000, d//100 % 100, d % 100).toordinal()
-    lost = (side(t0*24+np.minimum(t//3600, 23)) == 1) & (np.random.default_rng(d).random(len(t)) < q)
+    lost = (side(t0*24+np.minimum(t//(3600*mp.TICK), 23)) == 1) & (np.random.default_rng(d).random(len(t)) < q)
     t = t[~lost]
     r = mp.table(t, mp.trains(t))
     r[:, :2] += t0*86400.
@@ -232,8 +232,8 @@ def slow_day(f):
         return mp.date(f), -1, -1
     out = []
     for u in (t, mp.redraw(t, np.random.default_rng(mp.date(f)), 60.)):
-        first, s, sc, prev = mp.chains(u, 3.5, 9., .1)
-        keep = np.flatnonzero(sc >= 6)
+        first, s, sc, prev = mp.chains(u, 7*mp.TICK//2, 9*mp.TICK, .1)
+        keep = np.flatnonzero(sc >= 6000000)
         order = keep[np.argsort(-sc[keep], kind='stable')]
         c, z = mp.trace(order, np.repeat(np.arange(len(u)), np.diff(first)), s, prev, len(u), 10)
         runs = np.split(np.array(c, int), np.cumsum(z)[:-1]) if z else []

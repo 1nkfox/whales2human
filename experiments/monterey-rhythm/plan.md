@@ -2,7 +2,7 @@
 
 @yesetsissenov with Claude (Opus 5.6, Claude Code) · 2026-12-22 · track `[NEW]`
 **Not confirmed. Everything below comes from 2015 to 10 December 2018. No table from 2019 to 2022 was opened.**
-Changed before scoring: see the last three sections, from [here](#changes-before-scoring--22-december-2026) on.
+Changed before scoring: see the last four sections, from [here](#changes-before-scoring--22-december-2026) on.
 Where they differ, the later one wins.
 
 In the hours when whales are heard, a slow pace is less common by night: 14 points less, averaged over 65 visits (95% range 6 to
@@ -119,7 +119,7 @@ Put the daily tables (`data/BLED`) into `DATA_DIR/raw`. With numpy 2.3.5 and num
 for step in trains noise count power slow score; do python3 -s -E experiments/monterey-rhythm/rhythm.py $step DATA_DIR; done
 ```
 
-Expected: [development-3.txt](development-3.txt); before the changes at the end, [development.txt](development.txt). The estimate of 54 also needs `visits.csv`, the visits by dates of the released table.
+Expected: [development-4.txt](development-4.txt); before the changes at the end, [development.txt](development.txt). The estimate of 54 also needs `visits.csv`, the visits by dates of the released table.
 `trains`, `noise` and `score` with `--held-out` are run once, after this plan is public and its reviews are read.
 
 ## Changes before scoring · 22 December 2026
@@ -194,12 +194,13 @@ above can be read otherwise, this section wins.
 *This rule stands on its own and is the same in [#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651). Logs are natural.*
 
 1. **Marks.** From one daily table take `Begin Time (s)` of the rows whose `View` starts with "Spectrogram", sorted, each time
-   once. Each table is treated alone.
+   once. Each table is treated alone. All times are whole multiples of 1/32,000 s. Gaps, spans and limits in seconds are compared
+   as whole numbers of that unit.
 2. **Links.** Any earlier mark i and later mark j with 0.35 s ≤ gap ≤ 2.5 s form a link. Marks between them do not matter.
 3. **Chains.** Link (h, i) may be followed by link (i, j) if d = (ln gap(i, j) − ln gap(h, i)) / 0.15 lies strictly between −1 and 1.
-   A chain scores 1 for its first link and 1 − d² for each further one. For every link keep the best chain that ends in it. If
-   two are equal, keep the one whose mark h is earlier.
-4. **From chains to trains.** Sort all links whose best chain scores 6 or more by that score, highest first. Equal scores: the
+   A chain scores 1,000,000 for its first link and 1,000,000 − d² × 1,000,000 for each further one, d² × 1,000,000 rounded to a
+   whole number. For every link keep the best chain that ends in it. If two are equal, keep the one whose mark h is earlier.
+4. **From chains to trains.** Sort all links whose best chain scores 6,000,000 or more by that score, highest first. Equal scores: the
    earlier last mark first, then the earlier mark before it. Go down this list once. Skip a link whose last mark is already in a
    train. Otherwise follow its best chain backwards and stop before the first mark that is already in a train. If 12 or more marks
    were collected, they are a train and are used up. If fewer, they stay free. Scores are not worked out again.
@@ -244,3 +245,26 @@ fast ones, .2853 to .2796. Simulated power moves by 0.01 at most: with 54 visits
 With these steps the second scorer, its finder rewritten, gives the same 8,798 trains, 94 machines, 65 visits and −0.141, and no visit
 differs, also with four planted shifts. Its author had read the program by then, so this checks the program and not these words. A new
 scorer, written from the words alone, has to give the same digits before the held-out test is run.
+
+## Changes before scoring: the finder follows #1651 again · 22 December 2026
+
+[#1651](https://github.com/DenisSergeevitch/whales2human/pull/1651) corrected its train finder at commit `82e89c204`. Our
+[finder.py](finder.py) is again the same, function by function. Only the name of the list of tables and the self-test differ. Rules 1, 3 and
+4 above now say this in words. No held-out table was opened.
+
+| Change in #1651 | Here |
+| --- | --- |
+| Limits in seconds compared as whole units of 1/32,000 s | Applies |
+| Equal chain scores compared in whole millionths | Applies |
+| Each mark of a train leaves its own clock hour in the count of other marks | In the code, but no reading of ours uses that count |
+| Exactly twice as many other marks is not "like noise" | Does not apply. Our noise check uses dB from the sound (step 12) |
+| One hour between the trains of two hours | Does not apply. We never compare trains by the pause between them |
+
+**Effect on the development data.** None on any count or printed digit of the score: 8,798 trains, 94 machines, 65 visits,
+−0.141 (−0.215 to −0.067), p = .0002. Each visit gives the same value, and power prints the same. Behind that, 8 of the 8,798 trains
+differ: in 7 one gap no longer has a mark exactly 7.5% off its middle, and one train takes another mark. None changes its
+pace. Of all runs found before rule 5 there is one fewer, 148,687. The described line on slow clicks (question 2) moves from 6,864 to
+6,869 runs at random times, against 8,553 real ones. [Output now](development-4.txt).
+
+`rhythm.py test DATA_DIR` now also checks one unit on each side of the 0.35 and 2.5 s limits, a mark exactly 7.5% off the middle, the
+guard against machines and the count of other marks.
