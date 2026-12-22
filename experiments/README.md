@@ -348,6 +348,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
+[T-1510 · Sensitivity to passband changes](id-response.md)
+
 [T-1395 · Spectral shape and catalogue ID](id-waveform.md)
 
 [T-1486 · Training on detected windows](id-window.md)
@@ -424,6 +426,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1077 · Expanding the adult rhythm reference](rhythm-stability.md)
 
+[T-1508 · Transferring waveform search to one stereo tag](id-transfer.md)
+
 [T-1155 · Spectrum at matched depths](matched-phase.md)
 
 [T-1412 · Background sound and delay profiles](id-negative.md)
@@ -433,6 +437,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1472 · Starting two tracks from four ungrouped marks](id-bootstrap.md)
 
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
+
+[T-1511 · Ordering supplied names on simultaneous calls](id-coincident.md)
 
 [T-1185 · Pulse patterns across receivers](caller-anchor.md)
 
@@ -34118,6 +34124,73 @@ flag from the first script. Expect 48 actual starts within 250 ms
 of one another among the 80 pairs and a mean of 41.0667 after
 rotating timing errors. Optional runs should give 73/78 overlaps
 for S01, 75/80 for S81A and 4/6 for May. No input files included.
+
+## Following an interval during overlap
+
+[T02 report](../theories/failed/follow-gap.md) · [Plan](follow-gap-plan.md)
+· [Scorer](follow_gap.py) · [Independent check](follow_gap_check.py)
+· [Diagnostics](follow_gap_controls.py) · [Later decisions](follow-gap-checks.md)
+
+From the repository root, put the original files outside the clone
+under an absolute `D`. Use a fresh path for the local forecast log.
+Tested with Python 3.13.7. No manual matching.
+
+- The main run needs [S19A](../SOURCES.md#s19a-retagged-deployment)
+  `S19A/dswp-2014-2016-retagged-maor-2025.csv` as pinned in
+  [audience-identity.sha256](audience-identity.sha256) and
+  [S01](../SOURCES.md#s01-dominica-dialogues) `S01/sperm-whale-dialogues.csv`
+  from [inputs.sha256](inputs.sha256) for the shortened sw061b00 lookup.
+- For `--other` add [S81A](../SOURCES.md#s81a-april-annotations)
+  `S81A/Shane_Annotations.xlsx` (AllCodas) and all 30 [S04](../SOURCES.md#s04-may-recordings)
+  worksheet and FLAC pairs in `S04/`. Use the original filenames in
+  [inputs](inputs.sha256), [May audio](may-audio.sha256) and the
+  [additional pairs](sensor-shape.sha256).
+- For `--coverage` supply all 33 WAV/XLS pairs
+  in `Remote/` from [paired-opening.sha256](paired-opening.sha256)
+  and the 1,501 WAVs in `S07/` from [clips](lead-runs/clips.sha256)
+  and [more](lead-runs/more.sha256). For the primary comparison
+  alone omit every optional switch except the local log path.
+- For `--sensors` add all 23 [S06](../SOURCES.md#s06-depth-and-posture)
+  MAT files in `S06/` from [dive-depth.sha256](dive-depth.sha256).
+  The [#1413 inputs](yield_turn.py) and [sensor reader](own_start.py)
+  check the source digests.
+
+~~~sh
+python3.13 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5 xlrd==2.0.2 soundfile==0.13.1
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+"$PY" -I experiments/follow_gap.py "$D" --other --log "$D/predictions.json"
+"$PY" -I experiments/follow_gap_check.py "$D" "$D/predictions.json"
+"$PY" -I experiments/follow_gap_controls.py "$D" "$D/predictions.json" --other --sensors --coverage
+~~~
+
+Group by REC, resolving sw061b00 with the unique S01 section suffix
+within 0.1 ms of its onset. Sort by start, exclude missing roles or
+nonpositive gaps, reject duration discrepancies above 0.5 ms.
+Reconstruct times by accumulating intervals rounded to 100 ns.
+Double the units for even medians. JSON times and gaps use units
+of 1/20,000,000 s. The actual precision of arrival times is unknown.
+
+Each local record describes a scored position. Lines include the
+header. At click j+1 of the later role, k intervals of the earlier
+role have finished by the 50 ms cutoff. Log the two earlier-role
+intervals, the later prefix forecast, actual next gap and selection
+flags. Multiply predictions by 20 for exact integer comparisons at
+the tested weights. Keep the log outside the checkout.
+
+Expect 595 early and 189 later S19A errors. Each output row gives
+gap count, pair count, date count (omitted for individual dates),
+then absolute errors in ms for own prefix, older correction, fresh
+correction and last gap. Expect later 27.614138, 28.307325,
+27.516522 and 36.522475. The separate script uses the
+[Decimal CSV reader](yield_turn_check.py), Euclidean distances
+and a heap to check every target, prefix prediction and source
+interval, then the three main errors. Changing the suffixes after
+the forecast tick must leave all 784 predictions unchanged. It can
+change eligibility for scoring. Expect 115 later direction matches
+and 114.6667 after rotations. May gives 64 positions, 21 with audio
+support. See the report for the criteria and the remaining controls.
 
 ## Movement before an exchange
 
