@@ -66,12 +66,14 @@ def cases(tags, groups, shift=0):
         for name in names:
             tag = tags[name]
             use = np.flatnonzero(tag.base)
-            end = use[np.flatnonzero(np.diff(use) > 1)[0]] if (np.diff(use) > 1).any() else use[-1]
-            first_end[name] = tag.t[end]
+            runs = np.split(use, np.flatnonzero(np.diff(use) > 1) + 1)
+            first_end[name] = tag.t[runs[0][-1]]
             if not shift:
-                stamp = lambda k: datetime.fromtimestamp(tag.t[k]/10, UTC).isoformat()
-                print("view", name, len(tag.t), len(use), stamp(use[0]), stamp(use[-1]),
-                      "runs", 1 + sum(np.diff(use) > 1))
+                def stamp(k):
+                    return datetime.fromtimestamp(tag.t[k]/10, UTC).isoformat()
+
+                print("view", name, len(tag.t), len(use), "baseline UTC starts",
+                      [(stamp(r[0]), stamp(r[-1])) for r in runs])
         for b in names:
             rec = tags[b]
             for i, t in enumerate(rec.t):
@@ -116,7 +118,9 @@ def score(train, df):
 
 def summary(label, df):
     means = df.groupby("group")[["loss_H", "loss_C", "loss_F", "loss_reverse", "gain"]].mean()
-    print(label, len(df), len(means), "H C F reverse gain", *np.round(means.mean(), 8))
+    counts = [(int(v.y.sum()), len(v)) for _, v in df.groupby("x")]
+    print(label, len(df), "10/01 (smaller, n)", counts,
+          "H C F reverse gain", *np.round(means.mean(), 8))
     return means
 
 
@@ -143,7 +147,7 @@ def audit(df):
     means = summary("overall", df)
     for group, g in df.groupby("group"):
         summary(group, g)
-        print("by x: second smaller / n", [(int(v.y.sum()), len(v)) for _, v in g.groupby("x")])
+        print("by recipient", [(b, len(v), round(v.gain.mean(), 8)) for b, v in g.groupby("b")])
         print("without", group, means.gain.drop(group).mean())
         print("worst miss", g.nsmallest(1, "gain")[["a", "ra", "b", "rb", "x", "one", "two",
                                                     "C", "F"]].to_string(index=False))
@@ -197,6 +201,38 @@ def audit(df):
         print("INCONCLUSIVE controls")
 
 
+def adjacent(df):
+    """Post hoc consistency check. A pair of forecasts shares the middle step."""
+    assert not (df.one == df.two).any()
+    # Key the positive minute by A and its start on the common clock.
+    key = df.assign(positive=df.start + M*df.x).groupby(["a", "positive"])
+    size = key.t.transform("size")
+    assert size.max() <= 2
+    print("unique positive A minutes", key.ngroups, "used twice", sum(size == 2)//2)
+    summary("used once", df[size == 1])
+    pairs = df.merge(df.assign(t=df.t-M), on=["group", "a", "b", "t"],
+                     suffixes=("_left", "_right"), validate="1:1")
+    assert (pairs.x_left != pairs.x_right).all()
+    assert (pairs.two_left == pairs.one_right).all()
+    trough = (pairs.y_left == 1) & (pairs.y_right == 0)
+    peak = (pairs.y_left == 0) & (pairs.y_right == 1)
+    sign = 2*pairs.x_left - 1
+    values = dict(n=1, trough=trough, peak=peak)
+    for k in ("y", "H", "C", "F"):
+        values[k] = sign*(pairs[k+"_left"]-pairs[k+"_right"])
+    table = pd.DataFrame(values)
+    assert sum(pairs.x_left) == sum(size == 2)//2
+    print("adjacent: signed excess, observed and expected")
+    pattern = pairs.x_left.map({0: "101", 1: "010"})
+    for by in ([pairs.group, pattern], pattern, pairs.group):
+        print(table.groupby(by).sum().round(4).to_string())
+    print("total", table.sum().round(4).to_dict())
+    h = np.log(df.H/(1-df.H))
+    r = df.x-df.q
+    print("B + order loss, slope at zero", df.w @ base.loss(df.y, h + STEP*r),
+          df.w @ ((df.H - df.y)*r))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
@@ -211,6 +247,7 @@ def main():
     train = list(train.itertuples())
     df = score(train, cases(tags, base.LATE))
     audit(df)
+    adjacent(df)
     if args.cases:
         df.drop(columns=["own", "both"]).to_csv(args.cases, index=False)
     for seconds in (-20, 20):
