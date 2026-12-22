@@ -1,7 +1,10 @@
 """Mains-hum comb on whole files, read at the FLAC header rate. Prints the best comb fundamental in 40-100 Hz
+(the centre of the plateau of equal scores; spectral resolution 0.125 Hz, so +-0.06 Hz)
 (covers 50 and 60 Hz and their x4/3 images 66.7 and 80 Hz) and the comb score at fixed candidates.
 If the header clock is right, a 60 Hz-family line sits near 60 Hz; if the samples really ran at 3/4 of
-the header rate (the catalogue's 4/3 durations), the same line would read 80 Hz.
+the header rate (the catalogue's 4/3 durations), the same line would read 80 Hz. The hum may have
+entered at a copy or playback stage, so a line near 60 Hz shows that the file clock agrees with the
+transfer's mains, not that the transfer ran at the field recording's speed.
 usage: humcheck.py file.flac ..."""
 import sys, numpy as np, soundfile as sf
 from scipy.signal import welch
@@ -22,11 +25,17 @@ for path in sys.argv[1:]:
     W = L - median_filter(L, size=int(6 / (f[1] - f[0])) | 1)   # whitened, dB above local median
     grid = np.arange(40, 100.0001, 0.01)
     sc = np.array([comb(f, W, g) for g in grid])
-    b = grid[np.argmax(sc)]
+    def centre(i):   # centre of the run of equal scores around grid point i (the +-1 bin max makes plateaus)
+        lo = hi = i
+        while lo > 0 and sc[lo - 1] == sc[i]: lo -= 1
+        while hi + 1 < len(sc) and sc[hi + 1] == sc[i]: hi += 1
+        return 0.5 * (grid[lo] + grid[hi])
+    b = centre(int(np.argmax(sc)))
     fixed = {c: round(comb(f, W, c), 1) for c in (50.0, 60.0, 66.667, 80.0)}
     # top 3 local maxima
     order = np.argsort(sc)[::-1]; tops = []
     for i in order:
-        if all(abs(grid[i] - t) > 1.0 for t, _ in tops): tops.append((round(float(grid[i]), 2), round(float(sc[i]), 1)))
+        c = centre(int(i))
+        if all(abs(c - t) > 1.0 for t, _ in tops): tops.append((round(float(c), 2), round(float(sc[i]), 1)))
         if len(tops) == 3: break
     print(f"{path.split('/')[-1]} fs={fs} dur={len(x)/fs:.3f}s res={f[1]-f[0]:.3f}Hz best={b:.2f}Hz top3={tops} fixed={fixed}")

@@ -69,7 +69,7 @@ def main(D):
                     peers.append((dt + 4 * dp, len(h) - k))
             if peers:
                 s['matched'] += 1; s['matched_hits'] += hit
-                s['expected'] += mean(l <= 2 for _, l in sorted(peers)[:3])
+                s['expected'] += mean(l <= 2 for _, l in sorted(peers, key=lambda x: x[0])[:3])   # rank by distance only, as closing.py
     print('eligible', elig, 'dates', len(byday))
     for key in ('9-11', '>=12'):
         s = st[key]

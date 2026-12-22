@@ -1,4 +1,5 @@
-"""Second implementation of the key count: eligible and clean W01 openings per date.
+"""Second implementation of the counting stage: eligible and clean W01 openings per date, after
+the separator shared with the main scripts.
 
 usage: python3 -I check.py D O groups.txt      (compares with O/by_date.csv)
        python3 -I check.py --self-test
@@ -18,7 +19,9 @@ sep.trains_first9 / sep.opening:
 - mono: the reference channel's detections as one source, broken at 0.6 s.
 
 Clicks after the ninth of a train are only used to find where the train breaks. Nothing is
-stored or printed per train. The check repeats the calculation, not the separator.
+stored or printed per train. The check repeats the calculation, not the separator: detection,
+delays and source labels come from sep.py as in the main run (check_mono.py recounts the front
+end without the package; the separation itself is checked only by the injection control).
 """
 import csv
 import os
@@ -30,7 +33,8 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sep  # noqa: E402  (separator only)
 
-EPS = 1e-9
+# the tolerances of experiments/closing.py: 15 ms - 1e-8, 230 ms + 1e-7, 100 ms - 1e-10, exact 30 / 60 ms
+LO, HI2, LONG = .015 - 1e-8, .230 + 1e-7, .100 - 1e-10
 
 
 def pace_of(gaps):
@@ -38,13 +42,13 @@ def pace_of(gaps):
     if len(gaps) < 8:
         return None
     g = list(gaps[:8])
-    if any(x < 0.015 - EPS for x in g) or g[0] > 0.230 + EPS or g[1] > 0.230 + EPS:
+    if any(x < LO for x in g) or g[0] > HI2 or g[1] > HI2:
         return None
     big = 0 if g[0] >= g[1] else 1
-    six = g[big + 1:big + 7] if g[big] >= 0.100 - EPS else g[:6]
+    six = g[big + 1:big + 7] if g[big] >= LONG else g[:6]
     six = sorted(six)
     p = (six[2] + six[3]) / 2
-    return p if 0.030 - EPS <= p <= 0.060 + EPS else None
+    return p if 0.030 <= p <= 0.060 else None
 
 
 def first_nines(t, lab, sil=0.6):
@@ -98,8 +102,18 @@ def self_test():
         g = [rng.choice([rng.uniform(.01, .07), rng.uniform(.09, .25)]) for _ in range(8)]
         a, b = pace_of(g), sep.opening(g)
         agree += (a is None) == (b is None) and (a is None or abs(a - b) < 1e-12)
-    print('self-test rule cases', 'ok' if ok else 'FAIL', '| agreement with sep.opening on 20000 random openings:', agree)
-    return ok and agree == 20000
+    # boundary cases on the 40 kHz sample grid: gaps as differences of click times k / 40000
+    edge = 0
+    cases = [[1200] * 8, [2400] * 8, [1199] * 8, [2401] * 8, [600] + [1600] * 7, [599] + [1600] * 7,
+             [9200] + [1600] * 7, [9201] + [1600] * 7, [4000] + [1600] * 7, [3999] + [1600] * 7,
+             [1600, 4000] + [1600] * 6, [1600, 9200] + [1200] * 6, [4000, 4000] + [2400] * 6]
+    for n in cases:
+        t = np.cumsum([0] + n) / 40000.0; g = list(np.diff(t))
+        a, b = pace_of(g), sep.opening(g)
+        edge += (a is None) == (b is None) and (a is None or abs(a - b) < 1e-12)
+    print('self-test rule cases', 'ok' if ok else 'FAIL', '| agreement with sep.opening on 20000 random openings:', agree,
+          '| on', len(cases), 'sample-grid boundary cases:', edge)
+    return ok and agree == 20000 and edge == len(cases)
 
 
 def main(argv):

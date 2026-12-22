@@ -1,8 +1,9 @@
 """Per-group measurement with the v4 separator (outcome-blind). Usage:
 run_group.py D out_prefix date tape hum_factor chA chB chC chD
 (D holds the channel FLACs named <cut>.flac; one line of groups.txt gives the other arguments.)
-Rates: every channel file is read at 40,000 Hz (catalogue rate; 90039002's 43,900 Hz header
-is ignored by construction). Writes out_prefix.json and out_prefix_open.csv (eligible
+Rates: every channel file is read at 40,000 Hz, the channel rate (the catalogue rate except for
+84018007-9, whose catalogue rate is the four-channel total; 90039002's 43,900 Hz header is ignored
+by construction). Writes out_prefix.json and out_prefix_open.csv (eligible
 openings: click-1 time, elapsed to click 9, pace, clean flags; first nine clicks only)."""
 import sys, os, json, csv, numpy as np
 from statistics import median

@@ -1,10 +1,18 @@
 """Aggregate the per-group outputs per date (outcome-blind quantities only) and project matched
 W01 forecasts at click >= 12 with the published S01 Dominica ratio 51/115 (as the first gate).
-Usage: aggregate.py runs_dir out.csv"""
+Usage: aggregate.py runs_dir out.csv [expected_groups]   (stops if the number of group outputs differs)
+FOURCH and ALLMIN are constants: per-date catalogue minutes (four-channel cuts, and all cuts) summed
+from the catalogue by our scout; the replay does not recompute them. The density lines give the
+rate of detections attributed to any source, lambda = reference clicks a minute x attributed share
+/ 60, and exp(-lambda x 0.37 s), the share of 0.37 s spans that random placement would leave free."""
 import json, glob, csv, os, sys
 from collections import defaultdict
 R_MATCH12 = 51 / 115
+import math
 D, OUT = sys.argv[1], sys.argv[2]
+NJ = len(glob.glob(os.path.join(D, '*.json')))
+if len(sys.argv) > 3 and NJ != int(sys.argv[3]):
+    sys.exit(f'{NJ} group outputs in {D}, expected {sys.argv[3]}')
 ROLE = {'02-Apr-1990': 'dev', '14-Oct-1990': 'dev(untuned)', '15-Oct-1990': 'score(seen)'}
 FOURCH = {'20-Mar-1984': 1.5, '21-Mar-1984': 3.5, '02-Apr-1990': 40.3, '14-Oct-1990': 8.2, '15-Oct-1990': 6.8,
           '19-Oct-1990': 10.8, '22-Oct-1990': 8.2, '27-Apr-1995': 18.7}        # catalogue four-channel minutes
@@ -49,8 +57,12 @@ for date in sorted(agg, key=lambda s: (s[-4:], s)):
 with open(OUT, 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 for r in rows: print(r)
+for r in rows:
+    lam = r['ref_clicks_per_min'] * r['attributed'] / 60
+    print(f"density {r['date']} lambda {lam:.2f}/s free share of a 0.37 s span {math.exp(-lam * 0.37):.3f}"
+          f" observed clean/eligible {r['elig_clean']}/{r['elig']}")
 sc = [r for r in rows if r['role'].startswith('score')]
 tot = sum(r['elig_clean'] for r in sc); d5 = sum(r['elig_clean'] >= 5 for r in sc); d1 = sum(r['elig_clean'] >= 1 for r in sc)
 print('SCORING DATES: clean eligible', tot, 'any-overlap eligible', sum(r['elig'] for r in sc), 'strict', sum(r['elig_clean_strict'] for r in sc),
       'dates>=5', d5, 'dates>=1', d1, 'proj matched (clean)', round(tot * R_MATCH12, 1),
-      'upper bound if all minutes had four channels', round(sum(r['proj_clean_if_all_minutes'] for r in sc), 1))
+      'clean extrapolated to all catalogue minutes at each date\'s own rate', round(sum(r['proj_clean_if_all_minutes'] for r in sc), 1))

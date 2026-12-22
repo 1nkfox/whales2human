@@ -3,7 +3,10 @@ only as the comparison tracker in inject.py.
 
 Detector (frozen rule): 4th-order Butterworth band-pass 2-15 kHz, Teager-Kaiser
 energy, sqrt, 0.5 ms moving average -> envelope e. Per 2 s block: floor = median(e),
-spread = MAD(e). Click = local max of e above floor + K*MAD (K=10), min spacing 10 ms.
+spread = MAD(e). Click = local max of e above floor + K*MAD, min spacing 10 ms. The defaults below
+(K=10, reference = channel with most detections, RMIN 0.3) are this module's first draft; the
+frozen first-gate settings, used by inject.py, are K=20, the reference channel with the best
+median peak-to-median envelope ratio, and RMIN 0.5.
 
 TDOA: reference channel = channel with most detections. For each reference click,
 envelope (|hilbert|, 0.25 ms smoothing) template [-2,+4] ms is normalized-cross-

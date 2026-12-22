@@ -143,4 +143,4 @@ longer, synchronized recordings with measured array geometry and
 separate tracks. Match on B's starting interval and verify direct
 arrivals and missed clicks before interpreting any change in pace.
 
-*Source note, 2026-12-22 ([#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)): all 18 paired files are Kay-rate cuts whose catalogue length exceeds the file, by exactly 4/3 on 84014 and 87011 and by 1.41 on 83019. The script reads the header rate, which mains hum confirms on 87011 ([time base](../../experiments/w01-watkins-gap/README.md#time-base)), so the results above stand.*
+*Source note, 2026-12-22 ([#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)): all 18 paired files are Kay-rate cuts whose catalogue length exceeds the file: by 4/3 on 84014 and 87011, and on 83019 by a rounded catalogue length, 1.41 times the file. The script reads the header rate, which agrees with the transfer's mains hum on 87011 ([time base](../../experiments/w01-watkins-gap/README.md#time-base)), so the results above stand as far as the file clock goes; the field speed of these tapes is untested.*

@@ -1,6 +1,6 @@
 # Gate: can the public Watkins Dominica audio test W01 against counting and annotator cuts?
 
-This is the rule our second gate applied. It was fixed at the end of the first gate (2026-12-22, about 11:50 UTC), before the second gate built its separator or counted any opening on a scoring date with it (from 12:33 UTC). It was written in our working notes and is copied here after the measurement. The commit order cannot prove the freeze. The [result](README.md) reports what was seen before it.
+This is the rule our second gate applied. It was fixed at the end of the first gate (2026-12-22, about 11:50 UTC), before the second gate built its separator or counted any opening on a scoring date with it (from 12:33 UTC). It was written in our working notes and is copied here after the measurement. The commit order cannot prove the freeze. The [result](README.md#blindness-log) reports what was seen before it.
 
 ## The test the gate protects
 
@@ -37,3 +37,8 @@ Before trusting the count, the separator must pass a recovery control on develop
 - Read every cut at its catalogue rate, and check frames against the catalogue duration.
 - Count at two time bases: nominal, and corrected by each tape's mains hum. Tapes without stable hum are nominal only.
 - Never use S28V timings to set W01's thresholds.
+
+*Note added 2026-12-22 after review; the rule above is unchanged.*
+- *Before this rule was written, our first gate had counted openings up to click nine on all six scoring dates (30.1 sampled four-channel minutes, the first tracker): 9 separated eligible openings, 0 clean. Unseparated counts were larger: one channel split at 0.25 s projected about 77 matched forecasts, the reference channel at 0.6 or 0.4 s about 32 on 3 dates. The "clean" and "at least 5 per date" conditions were added then; the pass rule of 20 forecasts on 4 dates and the ratio 51/115 come from our scout. The [result](README.md#blindness-log) lists this.*
+- *"Crude openings" (openings found without source separation) was not defined further; the [result](README.md#recovery-control-synthetic-injection) reports the precondition under three readings.*
+- *"Catalogue rate" was applied as the channel rate, 40,000 Hz. For 84018007–9 the catalogue gives the four-channel total, while header and length confirm 40 kHz. For Kay-rate cuts the catalogue length is 4/3 of the file; see [Time base](README.md#time-base).*

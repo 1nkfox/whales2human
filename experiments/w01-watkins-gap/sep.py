@@ -433,8 +433,8 @@ def merge_echoes3(times, per, amp):
 
 
 def track3(times, per, keep):
-    """Labels (>=0 track, -1 unattributed, -2 echo) and event times (ref time minus the common
-    offset to the track's reference path). (Inactive tracks are pruned and each track's running
+    """Labels (>=0 track, -1 unattributed, -2 echo) and event times (reference time plus cm, where
+    cm = measured minus track delay, so a late reference arrival is subtracted). (Inactive tracks are pruned and each track's running
     median is cached; results are identical to the unpruned loop.)"""
     import warnings
     tracks = []; lab = []; et = np.array(times, float).copy(); active = []
