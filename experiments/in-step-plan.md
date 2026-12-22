@@ -1,4 +1,4 @@
-# T-0000 plan: whales start codas together. Is that set by the last round of calling?
+# T-1099 plan: whales start codas together. Is that set by the last round of calling?
 
 @lemonleks with omp (Claude Opus 5.6) · frozen before any number marked "not computed" below was computed
 
@@ -83,9 +83,19 @@ All intervals leave out one date at a time.
 
 ## Simulated listeners
 
-Real silences and real other whales; only the listener's next start is drawn, with the real spread around its own rhythm. Each row is WORLDSEEDS data sets.
+Real silences and real other whales; only the listener's next start is drawn, with the real spread around its own rhythm. Each row is 18 data sets; every number is in the [checks](in-step-checks.md).
 
-WORLDTABLE
+| Simulated listener | Pull found | HR 0–1 s, step 1 | HR 0–1 s, step 4 | Clear pairs, 0–0.15 s | Clear pairs, 0.15–1 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| own rhythm only | −0.03 | 1.17 | 1.05 | 0.95 | 1.03 |
+| pull 0.25 | 0.24 | 1.21 | 1.04 | 1.01 | 1.03 |
+| pull 0.5 | 0.48 | 1.28 | 1.05 | 1.01 | 1.04 |
+| aims at the others' next start | 0.53 | 1.23 | 1.05 | 1.02 | 1.04 |
+| joins 30% of current starts after 0.15–1 s | −0.02 | 1.83 | 1.67 | 1.04 | 1.84 |
+| both a pull of 0.5 and joining | 0.46 | 1.89 | 1.58 | 0.99 | 1.77 |
+| an unheard trigger sets off both, 20% of rounds | 0.04 | 2.35 | 2.16 | 2.65 | 1.91 |
+
+The standard deviation between data sets is about 0.05 for the pull and for the logarithm of the step 4 ratio, and 0.11–0.23 for the logarithm of the ratio at 0–0.15 s.
 
 In closed-loop toys, where two simulated whales time themselves by each other for hundreds of rounds, a mutual pull of 0.4 and nothing else gives a hazard ratio of 1.63 at step 1 and 1.09 at step 4. So the last round *can* fake joining, and step 4 removes it.
 
@@ -94,3 +104,16 @@ In closed-loop toys, where two simulated whales time themselves by each other fo
 - **What a trigger is,** or that a whale heard anything. A tempo that both whales change at the same moment, with no trace in the last rounds, counts as "the current round" here.
 - **Direction in full.** The pull says that a listener's timing follows the other's last start. Which whale leads a group is another question.
 - **Independence.** 16 dates, one of which (2 March 2015) holds 40% of the starts. Tags are not independent whales.
+
+## Details for a recount
+
+- **Intervals** run from start to start of one listener. 12 s or more is a pause and does not count. The last two are *steady* if they differ by less than 0.25 s, *middling* below 0.6 s, otherwise *unsteady*. Two more classes have only one interval, or none.
+- **Usual interval:** median of the listener's earlier intervals on that tag, from five on, otherwise the median of its cohort.
+- **Regression.** Response: time from the listener's last start to its next one, minus the usual interval. Terms: last interval minus usual (one slope per class), the one before (one slope per class with two intervals), own coda duration, offsets at the listener's last three starts (0 without a partner). Pairs are compared within one class and cohort. Corner smoothed over 0.05 s, ridge 1.
+- **Forecast:** usual interval, plus the fitted terms, plus the Kaplan–Meier median of the residuals of the class and cohort.
+- **Hazard model.** Conditional likelihood of each start against all silences of the same listener that lasted at least as long, ridge 1.
+  - *All steps:* 0–1, 1–2, 2–3 or more than 3 s since the others' latest start in the current round. Reference: none yet.
+  - *Step 2:* duration of the listener's coda, and time before or after its forecast, piecewise linear with knots at 0, ±0.25, ±0.55, ±1, ±1.6 and ±2.5 s, per class.
+  - *Step 3:* the same, with the forecast that knows the offsets.
+  - *Step 4:* a partner in the last round or not; time since the others' last start of the last round, in bins with edges at 0, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 10 and 12 s; time before or after the moment when the others' last interval repeats (starts within 1.5 s are one round), and the mean of both forecasts, each with the knots above and per class; and whether both forecasts lie within 0.25, 0.5 or 1 s of now.
+- **Test 3** has separate terms for clear and unclear codas in the current round. When others listen, a next coda that is not clear ends the silence without counting as a start.
