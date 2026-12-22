@@ -656,3 +656,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#555](https://github.com/DenisSergeevitch/whales2human/pull/555). No discovery changed. [T-555 Earlier and later peaks](theories/failed/peak-arrow.md) failed the timing comparison on reused dates.*
 
+*Reviewed 2026-12-21 in [#556](https://github.com/DenisSergeevitch/whales2human/pull/556). No discovery changed. [T-556](theories/failed/noise-brackets.md) found that copying a ship-noise class between tags can disagree with the second tag’s nearest labels. The comparison measures neither exposure nor behavior.*
+

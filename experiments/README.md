@@ -13181,3 +13181,30 @@ earlier and later. Earlier minus later error is +.00005605 and
 −.00006513. Deletion ranges give percentage gains against context
 then later. Omit --rows to suppress individual scores and exclusions.
 
+## Noise brackets on two clocks
+
+[T-556](../theories/failed/noise-brackets.md) checks two ship-noise
+proxies at one candidate coda on two tags. See the [initial plan](noise-brackets-plan.md)
+and [post hoc checks](noise-brackets-checks.md). Fetch only the
+[S82R](../SOURCES.md#s82r-recording-identifiers) workbook outside the
+checkout. The [script](noise_brackets.py) checks its SHA-256 and reads
+`allcodas` directly. Tested with Python 3.12.16 and openpyxl 3.1.5.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S82R"
+curl -fLsS 'https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx' -o "$D/S82R/Results.xlsx"
+python3 -m venv "$D/noise-venv"
+"$D/noise-venv/bin/python" -m pip install openpyxl==3.1.5
+"$D/noise-venv/bin/python" -I experiments/noise_brackets.py "$D/S82R/Results.xlsx" --details
+```
+
+Expect 118 aligned links, 98 home brackets and zero home errors.
+The first total gives 27 disagreements (`witness`) in 30 (`both`),
+three of four run pairs and a mismatch range of 27 to 27.
+The final total gives six disagreements in eight strict cases
+(`same_rec_miss` and `same_rec`). Details include worksheet rows for
+the 31 receiving brackets and each strict example. All rules run
+automatically. For a spot check read rows 7015 and 7306 with their
+neighbours in local onset order, as shown in the report.
+
