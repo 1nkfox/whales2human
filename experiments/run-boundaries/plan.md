@@ -82,3 +82,14 @@ ties vs timing. Same sign test for final slowing, two-sided count.
 At least four dates for any lead, otherwise inconclusive. Reused windows
 and multiple screens limit inference. Independently rebuild counts and
 predictions. Run python3 -I run.py DIR > OUT then check.py DIR OUT.
+
+## Before scoring role 2
+
+One qualifying peak, 49 complete runs at 5 s. For the response panel,
+count starts on [issue−15,issue] for both roles. Only same REC raw starts
+of Whale 1 and 2 determine target order, including rows failing focal
+screens. Reject later-in-order wearer starts up to issue. Missing next
+wearer is infinity. Define period-distance as absolute difference between
+period and age. Sort cap by onset then CSV line. SD below 1e-12 uses 1.
+Add an available-history-only score for recurrence after role 2 has been
+absent for >1 s before issue (restrict main predictions, no refitting).
