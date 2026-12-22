@@ -334,3 +334,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#130](https://github.com/DenisSergeevitch/whales2human/pull/130). No discovery changed. The [four-time correction](theories/failed/sparring.md#what-moved-at-35-seconds) kept all 30 scores. Adding received level still increased error in one encounter.*
 
+*Reviewed 2026-12-21 in [#150](https://github.com/DenisSergeevitch/whales2human/pull/150). No discovery changed. After [correcting both clocks](theories/current/peak-position.md#recording-origins), the cue lost to rotations on both pairs. The gain fell short of two points per pair.*
+

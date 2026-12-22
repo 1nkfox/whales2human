@@ -220,6 +220,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @pereponkin · [#105](https://github.com/DenisSergeevitch/whales2human/pull/105) | [T-105](theories/current/entry-phase.md) | Reuse [S01](#s01-dominica-dialogues) starts, gaps and local roles for entry densities. Transfer to [S19A](#s19a-retagged-deployment) sw103a only, [S04](#s04-may-recordings) sw140b and sw143a, and [S05](#s05-birth-encounter) segment labels. No source tables bundled. |
 | 2026-12-20 | @crimeacs · [#113](https://github.com/DenisSergeevitch/whales2human/pull/113) | [T-113 · Headbutt rapid impulses](theories/failed/gudbk.md) | [S117A](#s117a-azores-audit) · Visual and acoustic audit tables (Cases 1–3, including `ezund` v2, `98b46` v2 and `89vcp` v1) plus remote causal bandpass rapid-impulse screen of Case 1 MP4 soundtrack (`fvwcd` v1). No raw media or source tables redistributed. |
 | 2026-12-20 | @SeiOkami · [#130](https://github.com/DenisSergeevitch/whales2human/pull/130) | [T-130](theories/failed/sparring.md) | [S130](#s130-mauritius-sparring) · Digitize the two named tracks in Figures 5b and 3b, verify against Tables II and III, compare peak level changes with subsequent counts. Recheck the scene 3 boundary with the [four reviewed times](https://github.com/DenisSergeevitch/whales2human/pull/130#pullrequestreview-6431604142). Same pair as [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) and [#195](https://github.com/DenisSergeevitch/whales2human/pull/195). |
+| 2026-12-20 | @SeiOkami · [#150](https://github.com/DenisSergeevitch/whales2human/pull/150) | [T-150](theories/current/peak-position.md) | Join [S101B](#s101b-buzz-tables) half-second rates to audited buzzes, use [S101T](#s101t-paired-tag-times) for experimental windows, check [S101C](#s101c-clock-comparison) recording origins against [S148M](#s148m-norwegian-minute-records) and score peak position. Reuse the 2017 deployments from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -870,6 +871,11 @@ the S148M audit. No independent decoding of that archive here.
 
 The [activity forecast](theories/failed/pursuit-rate.md) uses the same definitions for ODBA, quality and peak rate, and the same CSV for all available starts.
 
+[T-150](theories/current/peak-position.md) pairs sw17_182a/b and sw17_186a/b. We joined the following members of Data Sheet 1 by tag and time, using the definitions in Supplementary Table 2.
+
+- `IsojunnoMiller_2018_btab.csv` · audited boundaries, tag IDs, quality and prior mean depths. SHA-256 `23bf8dd42abd08d3535e000504d25b77a7b0f4cd8f226d878baa098356c44c57`.
+- `IsojunnoMiller_2018_ltab.csv` · time, duration, quality and click rate by bin, added here to locate the first fastest qualifying half-second and check tied maxima. SHA-256 `623afc548c5e3ae0bfad6b2129717fbb5e7b89437df3d12d94f52f9d0352572d`.
+
 ## S243C Individual buzz clicks
 
 **Saana Isojunno and Patrick J. O. Miller**,
@@ -927,6 +933,8 @@ For the [activity forecast](theories/failed/pursuit-rate.md) use section 3.6 and
 and the first no-sonar session start for each pair in Table 3.8 as
 training cutoffs. See the [clock comparison in #148](https://github.com/DenisSergeevitch/whales2human/pull/148)
 for the distinction between attachment and recording times.
+
+[T-150](theories/current/peak-position.md) uses Tables 3.7–8 for the experimental windows and the original attachment-clock replay. The corrected run uses [S148M](#s148m-norwegian-minute-records) recording origins checked against [S101C](#s101c-clock-comparison). We recomputed `Start_UTC − sfromtot` and matched S101B buzz starts to known minute counts on all four 2017 tags. Credit [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) for the clock correction.
 
 ## S166I Italian photo identification
 

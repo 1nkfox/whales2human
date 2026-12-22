@@ -6049,3 +6049,51 @@ Expect the same 30 scores, changed histories at 35.0, 35.5 and 36.0 s
 and equal-scene errors 0.75625 vs 0.87648 with 128/200 rotations no worse.
 This checks the specified boundary. The full validated files were unavailable.
 
+## Peak position
+
+[T-150](../theories/current/peak-position.md) uses the [S101B supplement](../SOURCES.md#s101b-buzz-tables)
+and [S101T experiment windows](../SOURCES.md#s101t-paired-tag-times).
+The default uses [recording origins](../theories/current/peak-position.md#recording-origins)
+from [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+Run from the checkout with Python 3.11 or newer. No third-party packages.
+Keep the original ZIP outside the repository. The script verifies its
+SHA-256 and reads only the two CSVs.
+
+```sh
+D="$HOME/whales2human-inputs/S101B"
+mkdir -p "$D"
+curl -fLsS --retry 2 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed1.zip"
+python3 -I experiments/peak_position.py "$D/feed1.zip" --details
+python3 -I experiments/peak_position.py "$D/feed1.zip" --attachment-clock --details
+```
+
+With recording origins expect 48/66 on 182 and 17/52 on 186.
+History → adjusted vs rotated gives 18.7866 → 17.8309 vs 17.6116
+and 10.4389 → 9.7688 vs 8.9609 percentage points. Equal-pair gain
+0.8129. Of 58 old scored cases, 36 keep their assignments, 14 change
+donor and 8 drop out. Fifteen enter.
+
+With attachment times expect 41/60 and 17/52 scored forecasts. Mean absolute errors in percentage
+points of a buzz are 18.1938 → 17.2655 vs 17.0129 rotated on pair 182
+and 10.4389 → 9.7688 vs 8.9609 rotated on 186. Equal-pair gain 0.7992.
+The script also reports ties, clock shifts, depth restrictions and omissions.
+
+Each detail line gives the window number in the [plan](peak-position-plan.md),
+two prior B row IDs, A and target IDs, seconds since A ended and both
+forecasts as percentages. Then come the observed percentage and five
+errors or an exclusion reason. No hand edits. Table 3.7 prints 17:0035 for
+the 17:00:35 attachment. Both nights have been studied previously.
+
+To recheck the origins, run the existing [clock audit](buzz_clock_check.py)
+on the same ZIP and the minute archive. We tested the following optional
+step in a Python 3.11 environment.
+
+```sh
+python3 -m pip install rdata==1.1.0 numpy==1.26.4 pandas==2.2.3 xarray==2024.10.0
+curl -fLsS --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/minute.Rd"
+python3 -I experiments/buzz_clock_check.py "$D/feed1.zip" "$D/minute.Rd"
+```
+
+In tag order 182a, 182b, 186a, 186b expect offsets of −282, 0, 0,
++5 seconds and 141, 87, 182, 278 covered starts matched respectively.
+
