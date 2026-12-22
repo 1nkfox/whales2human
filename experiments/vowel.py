@@ -10,6 +10,7 @@ from decimal import Decimal
 from functools import cache
 from itertools import accumulate, product
 from pathlib import Path
+from runpy import run_path
 
 import numpy as np
 from scipy.io import loadmat
@@ -29,16 +30,9 @@ MILLISECOND = 10**6
 
 @cache
 def input_hashes():
-    """Combine the launch checksums and the four extra T-56 inputs once."""
-    hashes = {}
-    for manifest in ("inputs.sha256", "vowel.sha256"):
-        with Path(__file__).with_name(manifest).open(encoding="utf-8") as entries:
-            for line in entries:
-                digest, name = line.split()
-                if name in hashes:
-                    raise ValueError(f"Duplicate checksum entry for {name}")
-                hashes[name] = digest
-    return hashes
+    """Select the launch inputs and verify the four extra T-56 checksums."""
+    study_manifest = run_path(str(Path(__file__).with_name("check_inputs.py")))["study_manifest"]
+    return study_manifest("vowel.sha256")
 
 
 def verified(root, relative):
