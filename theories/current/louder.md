@@ -1,0 +1,45 @@
+# T-NNNN · Does a whale call louder in company?
+
+**Undecided, and a rise of more than about 3 dB is unlikely.** People raise their voices when others talk. We measured how loud four tagged whales called, on their own tags, with and without other whales calling in the 5 s before. In company they were 1.2 dB louder on average (−0.8 to +3.2, p = .24). One whale of the four carries that. On recordings kept apart for a second look the difference was +0.6 dB (−3.4 to +4.6) and does not confirm it. A whale does not match its level to the call just before, and its last call before a silence does not fade.
+
+2026-12-22 · pilot, three dates · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/louder/plan.md) frozen in [642e6b4](https://github.com/boris-timofeenko/whales2human/commit/642e6b43a09d477e4b34604303110cc2e23d88aa) before any level was compared with company, [second plan](../../experiments/louder/plan-2.md) in [6945d18](https://github.com/boris-timofeenko/whales2human/commit/6945d183310b527baf1a414651db774e41074b3d) before the new files were measured · [Output](../../experiments/louder/results/)
+
+## Why loudness
+
+Four of our tests ended with the same gap: the tables have no loudness. Yet calling louder is the first thing people and many animals do to be heard. A tag rides at a fixed place on its whale. So the level of the wearer's own calls on its own tag does not depend on how far away the others are. As far as we know, nobody here had compared it with what the others did.
+
+## Result
+
+*Company* means that another whale's call overlaps this one or ended less than 5 s before. Each such call is compared with the wearer's calls alone within 60 s.
+
+| | Pilot, 4 tags | New files, sw140b only | All together |
+| --- | --- | --- | --- |
+| **In company** | +1.3 dB (−0.6 to +3.3), p = .20, 128 calls | **+0.6 dB (−3.4 to +4.6), one-sided p = .37**, 98 calls | +1.2 dB (−0.8 to +3.2), p = .24 |
+| Without overlapping calls | +1.9 dB (−0.2 to +3.9), p = .08 | +0.1 dB, p = .97 | +1.2 dB (−0.8 to +3.2), p = .25 |
+| Last call before 10 s of its own silence | +0.2 dB (−1.6 to +2.0), p = .82 | +1.2 dB, p = .57 | +0.7 dB (−0.9 to +2.3), p = .37 |
+| Rank link of its steps with those of the other's call before | −.01, p = .99 | +.02, p = .91 | +.01, p = .96, 198 steps |
+
+By whale, in company: sw061b +0.2 dB (70 calls), sw140a +1.0 (9), sw140b +0.3 (105) and **sw143a +3.5 (42)**. The limit of the pilot was p < .0167. The second plan asked for one-sided p < .05. Its interval holds both zero and the +1.3 dB of the pilot, so by its own words it is undecided.
+
+A second program counts signs against the nearest call alone. In company 128 calls are louder and 98 fainter (p = .17).
+
+The comparison turns the labels *company* and *alone* along the calls of each recording. Before looking, a rise of 3 dB was found in 76% of tries, of 2 dB in 28%.
+
+## How the level was measured
+
+The strongest pulse of a click is clipped in most calls on sw143a (85 of 117) and sw140a (23 of 39). We used the energy 5 to 14 ms after it, which is never clipped. That is a rough measure. Where the strongest pulse is clean, the two agree only loosely: rank links of +.43, +.45 and +.61 on three tags. **On sw143a the link is −.56 on 32 calls, so the one whale with a large figure is also the one where the measure is least certain.** With the strongest pulse itself, sw143a has 11 calls louder in company and 3 fainter, the rest are clipped alike.
+
+## What to preserve
+
+- On own tags the loudness of the caller can be followed from call to call. Neighboring calls differ by 3 to 5 dB.
+- [T-1607](https://github.com/DenisSergeevitch/whales2human/pull/1607) asked whether the last call of an exchange fades. A fading of more than about 1 dB is unlikely here, on 34 calls.
+- Clips 1204 to 1422 of S07 follow recording, caller and line, not time. We first joined them in the order of the table. The clicks then stood 24 dB above the middle of a clip and not 67. That was found and repaired before any comparison. The order is that of @egbred in [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) and [#914](https://github.com/DenisSergeevitch/whales2human/pull/914).
+
+**Next decisive test.** Tags with a gain that does not clip, on five whales or more. About 100 calls in company for each would show a rise of 2 dB.
+
+## Limits
+
+- Four whales, three dates, one island. The two tags of 20 May 2018 were out on the same day.
+- [#748](https://github.com/DenisSergeevitch/whales2human/pull/748) found that the caller labels follow loudness. A faint call of the wearer may be listed as another whale's. That trims the range of levels in company and alone, not always equally.
+- A whale may turn its head when others call. The tag would then hear a change that is not effort.
+- Noise of the sea was not measured. Company is not the same as noise.

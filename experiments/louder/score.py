@@ -1,6 +1,6 @@
 """Does a tagged whale call louder in company? See plan.md.
 
-Usage: python3 -I experiments/louder/score.py experiments/louder/results/levels.csv --planted | --real
+Usage: python3 -I experiments/louder/score.py LEVELS.csv --planted | --real
 Needs NumPy, SciPy and pandas.
 """
 import sys
@@ -77,7 +77,7 @@ for name, sets in (("1 in company", company), ("1 after only, overlaps dropped",
     null = null[np.isfinite(null)]
     half = np.quantile(np.abs(null - null.mean()), .95)
     d = real - null.mean()
-    print(f"{name:32} {d:+.2f} dB ({d - half:+.2f} to {d + half:+.2f})  p {(1 + np.sum(np.abs(null - null.mean()) >= abs(d))) / (1 + len(null)):.4f}  " + ", ".join(f"{t} {np.mean(v):+.1f} (n {len(v)})" for t, v in got.items()))
+    print(f"{name:32} {d:+.2f} dB ({d - half:+.2f} to {d + half:+.2f})  p {(1 + np.sum(np.abs(null - null.mean()) >= abs(d))) / (1 + len(null)):.4f}  one-sided for louder {(1 + np.sum(null >= real)) / (1 + len(null)):.4f}  " + ", ".join(f"{t} {np.mean(v):+.1f} (n {len(v)})" for t, v in got.items()))
 
 
 def match(levels):

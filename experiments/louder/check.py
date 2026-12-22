@@ -1,4 +1,4 @@
-"""Second calculation, no shared code. Usage: check.py experiments/louder/results/levels.csv  (standard library)
+"""Second calculation, no shared code. Usage: check.py LEVELS.csv  (standard library)
 
 Each call in company against the nearest call of the wearer alone, within 60 s: louder or fainter.
 Signs only. Neighboring signs of one tag are flipped together in blocks of five.

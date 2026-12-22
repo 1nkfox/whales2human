@@ -1,6 +1,7 @@
 """Level of every annotated coda on the tags with public sound. Knows nothing of who called before. See plan.md.
 
 Usage: python3 -I experiments/louder/measure.py S19A.csv S07_DIR S04_DIR OUT.csv
+With - in place of S07_DIR only the files of S04_DIR are measured.
 Needs NumPy, SciPy, pandas, xlrd and soundfile.
 """
 import pathlib
@@ -52,7 +53,7 @@ number = dict(zip(order, [c for c in range(1204, 1423) if c != 1390]))
 gaps = d[[f"ICI{k}" for k in range(1, 41)]].fillna(0).values
 trains = [t + np.r_[0, np.cumsum(g[g > 0])] for t, g in zip(d.TsTo.values, gaps)]
 fits = []
-for i, train in enumerate(trains):
+for i, train in enumerate(trains if sys.argv[2] != "-" else []):
     # clips begin 0.5 s before the first click (T-1011)
     fs, x = scipy.io.wavfile.read(clips / f"{number[i]}.wav")
     x = x / 32768
@@ -67,7 +68,8 @@ for i, train in enumerate(trains):
     others = np.concatenate([t for j, t in enumerate(trains) if j != i]) - zero
     v = level(x, y, fs, train - zero, others[(others > -1) & (others < len(y) / fs + 1)])
     rows.append(("sw061b", "table", train[0], train[-1], int(d.Focal.iloc[i] == 1), *v, round(s / fs, 4)))
-print(f"sw061b: codas {len(fits)}, clicks stand {10 * np.median(fits) * 2:.0f} dB above the middle of the clip (lowest {20 * min(fits):.0f})")
+if fits:
+    print(f"sw061b: codas {len(fits)}, clicks stand {10 * np.median(fits) * 2:.0f} dB above the middle of the clip (lowest {20 * min(fits):.0f})")
 for path in sorted(sheets.glob("*.flac")):
     t = pd.read_excel(path.with_suffix(".xls"), sheet_name=0)
     t.columns = [str(c).strip() for c in t.columns]
