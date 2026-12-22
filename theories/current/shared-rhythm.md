@@ -13,6 +13,8 @@ Moving the pause cutoff from 2.0 to 2.2 seconds on S19A alone sends us back to [
 
 ## Evidence on shared rhythm
 
+[Opening speedup before the last gap](../../experiments/final-gap-bend/results.md) had zero cases with both a stretched caller ending and a shortening in the apparent wearer's opening. Among five shortenings with unstretched endings, four finished before the last mark and only three before the penultimate mark. The remaining case could already have followed elapsed time in the final gap. @SeiOkami [#1738](https://github.com/DenisSergeevitch/whales2human/pull/1738).
+
 [Full correction by click four](../failed/gap-payback.md) after another role entered increased error on all seven dates. @ignatnikitenko ([#1532](https://github.com/DenisSergeevitch/whales2human/pull/1532)) proposes measuring the beat before entry on fresh localized pairs.
 
 In [W03](../../discoveries/paired-starts.md), both voices sometimes began the new pattern before the first new gap was complete. A pair could share a schedule, each continuing its own rhythm. [Rapid repetition alone](../failed/rapid-invitation.md) failed to distinguish the two explanations. A narrow exploratory test of whether a split-five opening predicts which role starts next [failed on reused development recordings](../failed/next-role.md); it does not close this broader joint-change question.

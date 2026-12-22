@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+2026-12-22 · [#1738](https://github.com/DenisSergeevitch/whales2human/pull/1738) · @SeiOkami with OpenAI Codex · No discovery changed. [T02 final-gap order audit](experiments/final-gap-bend/results.md) had no co-occurring stretched ending and wearer opening speedup among 175 retained overlaps. The timing difference on unstretched cases remains conditional on single-tag source labels and direct paths.

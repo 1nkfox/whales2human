@@ -39392,3 +39392,6 @@ Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
 The second implementation selects by timestamps and enumerates six patterns
 instead of indexing by clock offset and testing the gap.
 
+### Opening speedup before the last gap
+
+Replay the [T02 final-gap timing audit](final-gap-bend/results.md) on the pinned [S19A table](../SOURCES.md#s19a-retagged-deployment). Run `python -I experiments/final-gap-bend/audit.py "$S19A"` and `python -I experiments/final-gap-bend/check.py "$S19A"`. Expect 175 retained pairs and `leads 0.010 False 5 3 4` for the unstretched comparison. [#1738](https://github.com/DenisSergeevitch/whales2human/pull/1738).
