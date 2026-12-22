@@ -1,4 +1,4 @@
-# T-1577 · While codas are heard, a whale does not leave the surface. A companion's dive forecasts little
+# T-1577 · A coda forecasts that a whale stays at the surface a little longer. A companion's dive forecasts little
 
 **A coda in the last minute forecast that a whale would stay.** On six Dominica dates a forecast that already knew the whale's own movement and its companion's got better when told of codas (+.21 bits per departure, p = .023, planned limit .025), on all six dates. None of 60 departures followed a listed coda within the minute, where about 8 were expected.
 **This is not yet a listener.** The codas include the whale's own. For another whale's codas alone, while the whale itself was silent, it is not shown (p = .06 to .09). Whales in a calling bout at the surface may simply not be about to dive, whoever calls.
@@ -29,7 +29,7 @@ In plain words: at a random moment of a rest a whale left within two minutes 16%
 
 ## Trying to break the coda result
 
-All chosen after the score, except that the first is part of the plan's test.
+All chosen after the score.
 
 - **Any one date left out:** p ≤ .01, with codas moved round inside each rest. That comparison keeps long rests full of codas, and gives p = .002 for all dates.
 - **A deaf tag?** A tag at the surface lists few calls ([T-1487](https://github.com/DenisSergeevitch/whales2human/pull/1487)). Where the companion's tag was under water for the last minute, codas on it still came before none of 31 departures, 3.8 expected (p = .024).
