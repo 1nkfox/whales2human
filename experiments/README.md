@@ -35371,3 +35371,20 @@ P="$D/env/bin/python"; E=experiments/good-hunt
 
 Up to a few minutes for all. Expect 35 tags, 379 whole hunts, -0.176 and p 0.9968, `not shown`. The recount shares ranks between ties and gives -0.169.
 
+## Roll after five clicks
+
+[Result](../theories/failed/coda-roll.md) · [Plan](coda-roll/plan.md).
+Use the [13 pinned #688 files](incoming/fetch.py) in an external
+directory D and a writable external row-trace path R. Python 3.11,
+NumPy 1.26.4 and SciPy 1.16.2. The scripts set library threads to one.
+
+```sh
+python3 -IB experiments/coda-roll/score.py "$D" --rows "$R"
+python3 -IB experiments/coda-roll/recount.py "$D" "$R" --audit
+```
+
+Expect 348 scored forecasts on nine dates, with date-mean errors of
+.174090620 for history and .175569012 with the cue. The recount verifies
+all cues, observed and repeated roll speeds, fitted forecasts and losses.
+The local trace has one row per forecast. The optional audio annotation
+link check reuses the fixed time offsets and decoys from #688.
