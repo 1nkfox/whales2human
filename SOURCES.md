@@ -374,6 +374,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#553](https://github.com/DenisSergeevitch/whales2human/pull/553) | [T-553](theories/failed/surface-budget.md) | Isojunno, 2005 and 3S teams [S148M](#s148m-norwegian-minute-records) for training. Lam et al. [S101T](#s101t-paired-tag-times) Table 3.8 via T-179 for 2017 cutoffs. Wensveen et al. [S160W](#s160w-norway-2019-paired-tags) for four test groups. Use minute starts, depth, stroke counts, buzz flags and study masks to forecast shallow samples after ascent. Kvadsheim et al. [S164F](#s164f-double-deployments) for duplicate exclusions per [#164](https://github.com/DenisSergeevitch/whales2human/pull/164) and proximity context via [#401](https://github.com/DenisSergeevitch/whales2human/pull/401). [Replay](experiments/README.md#one-forecast-per-ascent). No raw data. |
 | 2026-12-21 | @weals-theater · [#554](https://github.com/DenisSergeevitch/whales2human/pull/554) | [T-554](theories/failed/two-depth.md) | Wensveen et al. and the 3S team [S160W](#s160w-norway-2019-paired-tags) released UTC minute starts, first depth and mask counts on 248a/b and 250a/b. Compare paired crossing intervals and shallow counts in all phases. Kvadsheim et al. [S164F](#s164f-double-deployments), Table 3.1 note 1 and Figures 3.8–9 for device assignment following [#164](https://github.com/DenisSergeevitch/whales2human/pull/164). [Replay](experiments/README.md#two-depth-records-on-one-whale). No tracks or report pages included. |
 | 2026-12-20 | @SeiOkami · [#120](https://github.com/DenisSergeevitch/whales2human/pull/120) | [T-120](theories/failed/pulse-order.md) | [S120](#s120-dominica-pulse-intervals), also used in [#126](https://github.com/DenisSergeevitch/whales2human/pull/126) · Compare phase IPI order and next arrival times within 2022–23 systematic recordings. Compare the source-aligned 4.5 ms cap with the original 5.5 ms limit. Check estimator agreement and singleton-targeted first clicks separately. |
+| 2026-12-20 | @ildarshidullin-png · [#228](https://github.com/DenisSergeevitch/whales2human/pull/228) | [T-228](theories/failed/stroke-dip.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160). Score brief stroke dips on four pairs, rotate earlier buzz cues and bound positive adjustments. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1426,11 +1427,19 @@ Link only. No raw tracks, code or tables redistributed.
   earlier buzz residuals and subsequent starts across tags on experiments
   1, 3, 8 and 9 with the exclusions in [T-95](theories/failed/delayed-buzz.md).
 
+  [T-228](theories/failed/stroke-dip.md) uses `mtab` identifiers,
+  datetime, depth_first, fluken, BUZZ_pres, DW_2h, UPAS_2h, TS and
+  the fitBool_baseline mask for experiments 1, 3–6, 8 and 9.
+  We derive two-minute stroke changes and cross-tag probabilities.
+
 - [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.
   Consulted for the field names. No supplied R code executed.
 
   Also checked the GMT convention for the [delayed forecast](theories/failed/delayed-buzz.md).
+  T-228 used the [field mapping](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R#L1-L23) for reference only.
+  No separate file license confirmed. Only links, derived summaries and
+  example locators are included.
 ### T-442 paired minutes
 
 [T-442](theories/failed/buzz-layer.md) · [#442](https://github.com/DenisSergeevitch/whales2human/pull/442). Reuse the versions, terms and field-team credits

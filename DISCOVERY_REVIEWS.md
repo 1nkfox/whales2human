@@ -596,3 +596,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #160](https://github.com/DenisSergeevitch/whales2human/pull/160). No discovery changed. The [delayed buzz prediction](theories/failed/delayed-buzz.md) helped two new pairs and hurt two.*
 
+*Reviewed 2026-12-20 in [#228](https://github.com/DenisSergeevitch/whales2human/pull/228). No discovery changed. The [brief stroke dip forecast](theories/failed/stroke-dip.md) helped only two of four pairs and raised average error.*
+
