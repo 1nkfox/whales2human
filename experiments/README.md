@@ -38648,3 +38648,9 @@ and 42.31165° → 43.97832° equal-dive error. The checker uses the
 published 10 s alignment, confirms the source locators and gives a
 right slope of 1/3. Keep the original inputs outside the repository.
 
+## T02 · First-gap change magnitude
+
+[Replay](gap-size/README.md) · [Result](../theories/failed/gap-size.md). Error 42.53 vs 40.46 ms over seven dates.
+
+[Two additional checks](../theories/failed/gap-size-checks.md) · [Complete replay](gap-size/README.md#complete-replay-including-both-follow-ups).
+
