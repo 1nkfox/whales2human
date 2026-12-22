@@ -28595,6 +28595,19 @@ Omit --cases for summaries. Track gives tag, rows, finite H rows, number of dist
 
 Support gives group and cue, windows, distinct B decisions, missing, fixed and changed H counts and maximum residual. Test gives group, cue and post-decision threshold. Its first two counts are ascents and descents across all windows including those missing H. The remaining five restrict to available H and give apparent gains, ascents, disagreements, descents and gains during descent.
 
+## Coda 1236
+
+The [dated control amendment](blank-reference-residual-amendment.md) adds an audit after the initial scores. Both scripts should report 121/503 and 12/47 ordinary controls meeting the onset rule. After matching again with onset required, expect 194 and 14 pairs. Requiring five pairs per file leaves 496/41 ordinary pairs across 11/2 files and 179/10 onset pairs across 6/1 files. Both grids fail the amended four-file minimum on May 23. No new control model is fit.
+
+[Report](../theories/failed/coda-1236.md) · [Plan](blank-reference-residual-plan.md) · [S04](../SOURCES.md#s04-may-recordings), Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Put the 27 launch FLAC/XLS pairs in one directory outside Git. Both scripts use the [T-1220 reader](coda_1220.py) to check inputs.sha256 and may-audio.sha256 and load the first worksheets. Separate dataset terms unclear. Tested with Python 3.14, NumPy 2.5.5, soundfile 0.14.0 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/coda_1236.py /path/to/S04
+python3 -IB experiments/coda_1236_check.py /path/to/S04
+```
+
+Expect 2,325 and 394 marks on May 20 and 23, including 503 and 47 with matched controls. Mean squared errors in dB² are printed for adding decline, levels alone, background, early level and trend continuation. The first two are 83.784393 and 72.064655 then 54.163308 and 55.426174. Gains over levels alone are −16.26% and +2.28%. Expect losses of 164.795861 versus 132.476159 and 62.991718 versus 59.114728 in the inserted-decay check. The separate calculation uses binary search, recomputes levels and matches and solves centered slope equations.
+
 ## Time within a feeding minute
 
 The frozen plan records the original script name. Use the renamed script below for this test.
@@ -28641,6 +28654,47 @@ grep -E '^(rank|overall|counts |seed |area expanded|coverage GAL 2013 FP PALI)' 
 Expect both diffs to be empty. The normal, copy-inclusive and post-score checks give extra reductions .01194682, .01133767 and .00527498 with ranks .002, .002 and .001. Support lines list area, year, paired clans, focal clan, eligible calls, dates, distinctive matches, local rarity matches and three-type groups. Local lines give count and an example by CSV line, header 1. TV gives original, replaced, control and control minus replaced. The retained fraction uses the original distance. Rare gives rare, common and combined bits per second. Sequence gives increments in bits at steps one to three for observed, training and repeated types. Omission columns average remaining areas. The second implementation checks primary comparisons and diagnostic means, sharing the specified sequence draws.
 
 Post-score coverage lines give matched, total distinctive and replaceable occurrences, then distance after replacing all eligible occurrences. Counts sum across comparisons and can repeat calls. Expect 1,536 matched of 6,214, with 6,203 replaceable and mean expanded distance .75834137. GAL 2013 FP PALI gives 84, 775, 775 and .47655796. Seed lines give the three-type excess decline in bits and the minimum and maximum after omitting one area. The planned seed 42 gives .00167603, −.02795883 and .03698545. Among post-score seeds 43–50 only 43, 49 and 50 have positive minima.
+
+## Coda 1235
+
+[Turning back towards a prior heading](../theories/failed/coda-1235.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/ca0cb70a5fc22cde3072e204d842afb285d8dd55/experiments/counterturn-into-alignment-plan.md)
+
+Use Python 3.11+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1235.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1235_check.py experiments/coda_1235.py experiments "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep '^case ' "$D/main.log" > "$D/main.rows"
+grep '^case ' "$D/check.log" | diff -u "$D/main.rows" -
+python3 -IB experiments/coda_1235.py --summary < "$D/main.log"
+python3 -IB experiments/coda_1235_check.py experiments/coda_1235.py experiments "$CLICKS" "$ROLES" "$MOTION" --cut | grep '^cut '
+```
+
+Expect no diff across 21,604 case rows including clock and angular sensitivities. The second implementation also uses [the T-1219 check reader](coda_1219_check.py). A case gives clock shift in seconds, angular shift in degrees, B, q, cue, false cue, earlier departure, first reference and mirror crossings (16 for none), outcome class 0–2 and losses for update, geometry, B alone, mirror update, false timing and certain mirror. The field rows report finite and missing counts, normalized magnitude percentiles 1/50/99 and the largest absolute difference between M and Mw norms. The flow shows total seconds, retained after A history, copy and motion screens, then eligible and scored counts each followed by the corresponding number of triggers.
+
+Score rows give offsets, subset, total, class counts, six mean errors in case order and competitor errors minus update. At zero offsets expect 294 triggers with class counts 83, 107 and 104. The update scores .66194609 and geometry .66015143. The last command changes one future path. Outcome 1 becomes 2 without changing the predictors.
+
+### Review amendment, 22 December 2026
+
+Keep the above commands. Both scripts now emit spacing rows as well as cases. Check the spacing counts and run the separate [earlier-reference comparison](https://github.com/weals-theater/whales2human/blob/61ae746a0e7123e5983a1675fe3f6abe4ede0567/experiments/counterturn-into-alignment-amendment.md).
+
+```sh
+grep '^spacing ' "$D/main.log" > "$D/main.spacing"
+grep '^spacing ' "$D/check.log" | diff -u "$D/main.spacing" -
+python3 -IB experiments/coda_1235.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" --before > "$D/before.log"
+python3 -IB experiments/coda_1235_check.py experiments/coda_1235.py experiments "$CLICKS" "$ROLES" "$MOTION" --before > "$D/before-check.log"
+grep -E '^(case|spacing) ' "$D/before.log" > "$D/before.rows"
+grep -E '^(case|spacing) ' "$D/before-check.log" | diff -u "$D/before.rows" -
+python3 -IB experiments/coda_1235.py --summary < "$D/before.log"
+```
+
+Expect both diffs empty. Spacing rows give clock offset, angle bias, B, retained triggers before follow-up and retained triggers after follow-up. For the nominal recent heading the date counts are 54 / 54, 32 / 32 and 106 / 98. The earlier-reference run scores 4,291 windows with 301 triggers and class counts 86, 112, 103. Error .66592667 versus .66544488 for geometry.
 
 ## Two opening changes
 
@@ -31505,6 +31559,19 @@ P="$D/env/bin/python"
 Expect RETIRE, 65/638 peaks, H/C/F .089251/.094643/.094793, rotation
 tail .180. The independent checker should exit successfully with 41
 older and 39 recent earlier peaks, then the same primary scores.
+
+## T-643 · Overlap phase reset
+
+[Report](../theories/failed/overlap-phase-reset.md) · [Frozen plan](overlap-phase-reset-plan.md) · [Primary scorer](overlap_phase_reset.py) · [Independent verifier](overlap_phase_reset_check.py) · [#643](https://github.com/DenisSergeevitch/whales2human/pull/643).
+
+Reuses the pinned [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV in external directory `$D` (no third-party packages; Python 3.11+ standard library only). Both scripts verify SHA-256 digests before reading. Tested with Python 3.13.15.
+
+```sh
+python3 -I experiments/overlap_phase_reset.py --s01 "$D/S01/sperm-whale-dialogues.csv" --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" --details
+python3 -I experiments/overlap_phase_reset_check.py --s01 "$D/S01/sperm-whale-dialogues.csv" --s19a "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect 219 primary turns (185 overlapped, 34 clean replies) across 7 S01 development dates, equal-date MSE **0.051364** (history) vs **0.051644** (history + overlap, gain **−0.000281**, pooled **−0.000411**, 3/7 dates positive, within-REC permutation $p = 0.4810$); continuous-lag control **−0.000577** ($p = 0.7280$); 1.0 s window **+0.001011** (235 turns, 5/7 dates, pooled **−0.002306**, $p = 0.1290$); alternate tags **−0.001065** (187 turns, $p = 0.8260$); and S19A `sw103a` transfer **−0.000153** (13 turns: 12 overlapped, 1 clean). The independent Decimal + Householder QR + Cholesky verifier matches every exclusion count, per-date MSE, fold slope, aggregate MSE, permutation count/p-value, and transfer score/slope to all printed decimals. No manual steps.
 
 ## Side by side
 
