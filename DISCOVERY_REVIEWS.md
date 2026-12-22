@@ -2634,6 +2634,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @vezmenov in [#1627](https://github.com/DenisSergeevitch/whales2human/pull/1627).* No discovery changed. [T-1627 · Broken trains](theories/failed/broken-clocks.md) · One extra Mediterranean match lasted only one start minute. It cannot establish a deployment clock.
 
+*Reviewed 2026-12-22 by @vezmenov in [#1628](https://github.com/DenisSergeevitch/whales2human/pull/1628).* No discovery changed. [T-1628 · One body, two tags](theories/current/one-body.md) · Different depths support separate devices but cannot assign the clicks or demonstrate an animal response.
+
 *Reviewed 2026-12-21 in [#784](https://github.com/DenisSergeevitch/whales2human/pull/784). No discovery changed. [T-784 Depth surprise](theories/failed/depth-surprise.md) missed its forecast target despite three small gains on four dates.*
 
 *Reviewed 2026-12-21 in [#792](https://github.com/DenisSergeevitch/whales2human/pull/792). No discovery changed. [T-792 Depth peer](theories/failed/depth-peer.md) is inconclusive after the March clock correction. Only 28 blocks remain, below 50.*
