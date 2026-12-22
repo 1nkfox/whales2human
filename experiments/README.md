@@ -2,6 +2,26 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Dive floor
+
+[T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).
+Outside the checkout save [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+Manuscript_mtab_etab.Rd as m.Rd, [S101B](../SOURCES.md#s101b-buzz-tables)
+Data Sheet 1 as b.zip and the pinned [S299R](../SOURCES.md#s299r-regular-search-trains)
+Supplement_data.csv as r.csv. Set INPUT to their directory. Use Python
+3.12 in a virtual environment. The first script verifies all three hashes.
+
+```sh
+python3 -m pip install rdata==1.1.0 pandas==3.1.2 numpy==2.5.5
+python3 -I experiments/dive_floor.py "$INPUT"
+python3 -I experiments/dive_floor_check.py "$INPUT"
+```
+
+Expect nominal MAEs 126.45, 125.20 and 125.45 m (prior, recent,
+earlier). The final attribution check retains 18 dives (142.58, 140.99,
+141.25 m). The second script prints comparisons, dives and differing classes
+by group (15 13 2, 1 1 0, 5 5 0). No manual event selection.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
@@ -413,6 +433,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1519 · Grouping four marks and naming both tracks](id-joint.md)
 
+[T-1660 · Cross-date waveform agreement](id-pulseshape.md)
+
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
 [T-1510 · Sensitivity to passband changes](id-response.md)
@@ -458,6 +480,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1465 · Overlapping endings on May recordings](id-overlap.md)
 
 [T-1071 · Repeat speed after a gap](slower-retries.md)
+
+[T-1668 · One channel following two California paths](id-driftvoice.md)
 
 [T-1544 · Two adult labels within one coda type](id-cepstrum.md)
 
@@ -842,6 +866,8 @@ Keep both arms of each comparison inside one recording window. Compare frozen pa
 ## Which recordings count
 
 The optional [encounter register](../tools/encounter-register.md) checks known overlaps and spent dates. Check the original records and open PRs for other views.
+
+The optional [null bench](../tools/null-bench.md) measures how often a chance comparison finds something when nothing is there.
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
@@ -37442,6 +37468,27 @@ Needs NumPy and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV. Add 
 python3 -I experiments/partner-loss.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
+## Gulf clocks
+
+[Result](../theories/current/gulf-clocks.md) · [Plan](gulf-clocks/plan.md) · [Expected output](gulf-clocks/output.txt).
+Needs two files of the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) (CC0) in `$D`, renamed: `accessory.csv.zip` (46 MB, [direct link](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content))
+and `gps.csv` ([direct link](https://datarepository.movebank.org/server/api/core/bitstreams/c4d5b47d-1df6-4ffb-a86c-863a09ed1e61/content)). Hashes in [inputs.sha256](gulf-clocks/inputs.sha256). No manual steps.
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy scipy pandas
+P="$D/env/bin/python"; E=experiments/gulf-clocks
+"$P" $E/gulf_clocks.py "$D" --plan
+"$P" $E/gulf_clocks.py "$D"
+"$P" $E/checks.py "$D"
+"$P" $E/after.py "$D"
+"$P" $E/power.py "$D"
+"$P" $E/recount.py "$D"
+"$P" $E/own_clock.py "$D"
+```
+
+Under a minute each. Expect `fitted 28, mirrored 32, zero 27` and p about .79. `after.py` and `power.py` were chosen and written after the score.
+
 ## Left before the click
 
 [Result](../theories/current/left-before-click.md) · [Plan](left-before-click/plan.md) · [Expected output](left-before-click/output.txt).
@@ -39696,6 +39743,36 @@ to .701, 2.216, 1.993 and .696 s. Direction rows name B's tag.
 Recording pair rows name the omitted pair. Each prints retained cue
 rows, reset wins against cycle and the four mean errors.
 
+## Missing codas
+
+[Report](../theories/current/missing-codas.md) · [Expected output](missed-codas/output.txt) · [Rule of the second judge](missed-codas/judge-rule.txt) · [Third judge](missed-codas/output-judge3.txt)
+
+The numbers on the page, from counts in this folder. Python 3.9 or later, nothing to install or download.
+
+```sh
+python3 -I experiments/missed-codas/count.py
+python3 -I experiments/missed-codas/judge3.py
+```
+
+The search itself, from the sound. Put the 30 sheets and 30 FLAC files of [S04](../SOURCES.md#s04-may-recordings) in `$D/S04`, and `DominicaCodas.csv` ([S01](../SOURCES.md#s01-dominica-dialogues)) and the S19A table as `s19a.csv` ([S19A](../SOURCES.md#s19a-retagged-deployment)) in `$D`. Python 3.12, numpy 2.3.5, scipy 1.16.3, soundfile 0.13.1, xlrd 2.0.2. Set `OUT` to a folder outside the checkout. Allow about six minutes on three cores.
+
+```sh
+E="$PWD/experiments/missed-codas"
+(cd "$D" && sha256sum -c "$E/inputs.sha256")
+"$P" -I "$E/find.py" "$D" "$OUT" 3
+```
+
+Expect 153 finds after the screens and 101 accepted, and without a judge 9.8% for all rhythms and 7.2% for 1+1+3 alone. The program writes a blind sheet for a listener (`sheet.csv`) and its key (`key.csv`) to `$OUT`. They hold times from the S04 sound, so do not publish them.
+
+- [recordings.csv](missed-codas/recordings.csv): listed codas and accepted finds for each recording, by loudness in dB over the background. `accepted_over_recall` divides each find by the share of planted codas of that loudness the search recovers.
+- [judging.csv](missed-codas/judging.csv): how many items of each kind got each answer. y yes, p probable, n no. The first judge has only y and n.
+- [answers.csv](missed-codas/answers.csv): answers to the 153 finds in order of time. `s` is an accepted find on the edges of a listed coda. `-` was not shown to the first judge.
+- [weights.json](missed-codas/weights.json): frozen weights of the search. The file for a day was learned without that day.
+
+- [judge-3.csv](missed-codas/judge-3.csv): counts of the third judge's items by kind, loudness and rhythm, with the answers of all judges. The 24 repeats are left out.
+- [judge-3-rule.txt](missed-codas/judge-3-rule.txt) and [judge-3-instructions.txt](missed-codas/judge-3-instructions.txt): rule and instructions, unchanged since before the pictures. Hashes in [judge-3.sha256](missed-codas/judge-3.sha256).
+
+Not repeatable from here: the training of the weights, the planted codas, the pictures the judges saw, and the third judge's checks of loudness against the wearer, long echoes and the authors' detector.
 ## T-746 Buzz recency
 
 [Plan](buzz-recency-746-plan.md) · [Matching checks](buzz-recency-check.md) · [Report](../theories/failed/buzz-recency-746.md)
@@ -40212,3 +40289,71 @@ The second test, on other whales, needs only the table in this folder and takes 
 ```
 
 Expect 100 against 95.0 after, p .70, `not repeated`.
+
+## Shorter rest
+
+[Result](../theories/failed/shorter-rest.md) · [Plan](shorter-rest/plan.md) · [Expected output](shorter-rest/output.txt).
+Needs `accessory.csv.zip` (46 MB, the file ["Sperm whales Gulf of California 2007-2008-accessory.csv.zip"](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content)) from [Movebank](https://doi.org/10.5441/001/1.rj857167) in `$G`,
+and for two of the programs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Hashes are checked. The first run writes a cache `gulf2007.npz` in `$G`. Python 3.13.5, numpy 2.5.5. No manual steps.
+
+```sh
+"$P" -I experiments/shorter-rest/shorter_rest.py "$G" --plan
+"$P" -I experiments/shorter-rest/shorter_rest.py "$G"
+"$P" -I experiments/shorter-rest/checks.py "$G"
+"$P" -I experiments/shorter-rest/recount.py "$G"
+"$P" -I experiments/shorter-rest/old_dates.py "$D/clall.txt"
+"$P" -I experiments/shorter-rest/calibrate.py "$D/clall.txt"
+```
+
+Expect 222 rests, a share of 0.52 against 0.50, +0.2 min (-0.5 to +0.9). About a minute each. `--plan 200` gives the published power table in about five minutes on eight processes. `checks.py` and `old_dates.py` were chosen after the score.
+
+## Closing word
+
+[Result](../theories/failed/closing-word.md) · [Plan](closing-word/plan.md) · [Expected output](closing-word/output.txt) · [Planned checks](closing-word/checks-output.txt) · [Recount](closing-word/recount-output.txt) · [Lead on an opening word](closing-word/break-silence-output.txt).
+Needs only the S19A table. Python 3.13, numpy 2.5.3, pandas 3.0.5 (recount). About five minutes in all.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 experiments/closing-word/closing_word.py "$D/retag.csv" --plan
+for f in closing_word checks recount break_silence; do python3 experiments/closing-word/$f.py "$D/retag.csv"; done
+```
+
+Expect 460 decisions, 28 silences and p .8002. The recount gives the same counts and p .8637. `break_silence.py` and the ranges in `checks.py` were written after the score. No step is manual.
+
+## Listener map
+
+[Result](../theories/current/listener-map.md) · [Plan](listener-map/plan.md) · [Plan output](listener-map/plan-output.txt) · [Expected output](listener-map/output.txt).
+Needs the 13 S06 files in `$D/S06`, `clall.txt` (S429C) and the S19A table as `$D/retag.csv`. Python 3.12.16, numpy, scipy. Each step takes 15 s to 2 min on 8 cores.
+
+```sh
+P="$D/env/bin/python"; E=experiments/listener-map; A="$D/S06 $D/clall.txt $D/retag.csv"
+$P -B $E/listener_map.py $A --plan
+$P -B $E/listener_map.py $A
+$P -B $E/checks.py $A
+$P -B $E/own_forecasts.py $A
+$P -B $E/trimmed.py $A
+$P -B $E/recount.py $A
+```
+
+Expect p .0390 for the planned map, .5330 after trimming and .384 in the recount. **Corrected:** `$P -B $E/gap.py listener_map $A` (also `checks`, `own_forecasts`, `trimmed`) gives .0360 and .5510. With `--plan` it rewrites `seen.json`, so run that on a copy. `own.json` is the frozen Gulf of California forecast of T-1577.
+
+## Null bench
+
+[T-1674](../tools/null-bench.md) needs NumPy only (run with Python 3.12.3 and
+NumPy 2.3.5). The first two commands need no data. For the last two, set `D` to a
+folder outside the repository that holds the pinned
+[S01](../SOURCES.md#s01-dominica-dialogues) table as
+`S01/sperm-whale-dialogues.csv` and the pinned
+[S02](../SOURCES.md#s02-pacific-codas) table as `S02/pacific_coda_data.csv`.
+`measure.py` checks both hashes against [inputs.sha256](inputs.sha256).
+
+~~~sh
+python3 tools/null_bench.py                  # 8 minutes; --quick for a tenth
+python3 experiments/null-bench/sweep.py      # 5 minutes
+export D=/path/to/data
+python3 experiments/null-bench/measure.py    # 10 minutes
+python3 experiments/null-bench/recount.py    # 5 minutes
+~~~
+
+Expect [this output](null-bench/output.txt). Seeds are fixed. Another NumPy
+version may move a cell by a few tenths of a point. No manual steps.
