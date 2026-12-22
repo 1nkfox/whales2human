@@ -1,14 +1,22 @@
-# T02 · The preceding opening beat B's history, but ordering its gaps lost to sorting
+# T02 · A’s opening gave an uncertain gain over B’s history in forecasting a seventh click
 
-**Failed exploratory forecast.** At B's fourth mark, did the order of the preceding role A's first three gaps help predict whether B's coda would reach seven marks? On [Dominica S01](../../SOURCES.md#s01-dominica-dialogues), chronological A improved equal-date Brier loss by **+0.008536385** over B's history and lag. Against the same A gaps sorted, its gain was **−0.006478525**. Ordered A lost to sorted A on 11 of 13 dates. Even its best date gained only +0.001816225 over sorting. The rule required +0.003 on average against **both** comparisons.
+**Failed exploratory forecast.** At the fourth marked click of a call (B), we predicted whether it would reach seven. The baseline used B’s opening, recent history and the lag since the preceding call (A) from a different local role. Adding A’s first three gaps in order gave an uncertain equal-date Brier gain of **+0.008536385** across 13 [Dominica S01](../../SOURCES.md#s01-dominica-dialogues) dates (descriptive paired 95% interval **−0.004128 to +0.021201**). In a **post hoc** check, we omitted 2015-04-01 (33 windows, 2 reached seven), 2015-04-07 (15, 1) and 2016-04-24 (7, 1) from the average. With predictions held fixed, the other ten dates averaged **−0.001191**.
 
-This result concerns ridge logistic regression with log-transformed gaps and annotated coda boundaries. A's opening may carry useful timing information. The contrast cannot establish either the presence or the absence of interaction.
+**Why those dates matter.** These three previously used dates account for 55 of 964 windows and 4 of 101 positives, yet carry three of the 13 equal votes. Dropping any one leaves the other two. Weighting each window equally gave +0.002474. With the original predictions, the seven development dates averaged −0.001912 and the six previously used dates +0.020726.
+
+**Which predictions changed?** The ten-date mean above retains the original predictions for 909 windows, 97 positive. Refitting on the seven development dates gave +0.000737. The appendix’s separate ten-date refit gave +0.001392 on 756 donor-matched windows.
+
+**Why the rule failed.** The plan required a gain of at least +0.003 over both the history baseline and a model using the same A gaps sorted by duration. Against sorted gaps, the gain was **−0.006478525**. Chronological gaps gave higher error on 11 of 13 dates. Even their best date gained only +0.001816225. Sorting lets the model weight the shortest, middle and longest gaps separately. This comparison leaves open whether position adds information once the durations are known.
+
+The rule passed in only 35.5% of [historical simulations](#limits-and-next-test) with a nominal +0.005 order advantage and clustering by date and recording. A small effect remains possible. These forecasts concern annotated calls. They cannot establish whether one whale responded to another.
 
 ## Question and chronology
 
 This [T02 follow-up](../current/shared-rhythm.md) connects [where calls end](../current/endings.md) with [W04](../../discoveries/fourth-click.md). [#412](https://github.com/DenisSergeevitch/whales2human/pull/412) changes the representation of the forecast coda's own gaps. Here B stays in order throughout and only the previous different role's prefix changes. [#281](https://github.com/DenisSergeevitch/whales2human/pull/281) tests continuation with two opening gaps. [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) concerns the next mark during overlap. We require A4 before B1, though A may still be calling at B1. [#494](https://github.com/DenisSergeevitch/whales2human/pull/494) tests boundary changes for the focal W04 cue. [#498](https://github.com/DenisSergeevitch/whales2human/pull/498) includes two-gap compression against the next total count. Neither comparison isolates chronological versus sorted A at B4.
 
 The [protocol and historical hashes](../../experiments/dominica-order-gap-plan.md) distinguish the locally fixed Cycle 2 analysis, the post-hoc 5B appendix and later W02 diagnostics. The local primary decision was fixed before Cycle 2 label extraction on 2026-12-21. Outcomes were known when this public reconstruction was prepared. There was no prospective public registration.
+
+The [independent review](https://github.com/DenisSergeevitch/whales2human/pull/504#pullrequestreview-6438068483) and [maintainer’s recount](https://github.com/DenisSergeevitch/whales2human/pull/504#pullrequestreview-6453452705) prompted the post hoc summary above. To reproduce it, take the first number in the **B − O** column for each date in the [primary comparison](#the-primary-comparison) under **13 dates**. Average the ten retained values directly. The deletion columns each omit only one date. The scoring rule and verdict are unchanged.
 
 The seven development dates end on 2015-03-31. All six [F04](dive-state.md) dates had already been explored (2015-04-01, 2015-04-07, 2015-04-10, 2016-04-24, 2016-05-12 and 2016-05-13). Their inclusion is exploratory reuse. No settings were chosen from a winning subset.
 
@@ -263,7 +271,7 @@ All three reached a seventh mark. The table identifies each by its one-based pos
 | 2015-03-31 | 755 | 1 | 0.004597215 | 0.004944398 | 0.003656516 | 0.992700338 |
 | 2015-04-10 | 861 | 1 | 0.014311716 | 0.005086225 | 0.008342511 | 0.983384575 |
 
-## Appendix · Does an immediate sorted opening beat an earlier sorted opening?
+## Appendix · Comparing immediate and earlier sorted openings
 
 **5B is post hoc on already-explored data. It supplies no independent replication.** The original comparison changed timing and representation together. Let T be **Sorted_Donor_A**, the same matched earlier opening as D sorted by duration. Compare T and S to hold sorting fixed. The decomposition **D − S = (D − T) + (T − S)** holds for each date and both means. D − T changes representation. T − S still mixes recency, donor selection and recording context. Clip probabilities to [10⁻¹⁵, 1 − 10⁻¹⁵] for this appendix's log loss only.
 
@@ -271,7 +279,7 @@ All three reached a seventh mark. The table identifies each by its one-based pos
 - **Refit 10** removes 2015-04-01 (28/1), 2015-04-07 (9/1) and 2016-04-24 (6/1) from training and evaluation. Refit and rescale on nine of ten dates per fold.
 - **Delete 3** uses the original 13-date predictions on the same 756 retained rows. The omitted dates still participated in training those folds.
 
-S beats T by +0.002280926 equal-date Brier on all dates (6 of 13 wins) and +0.002330514 on Refit 10 (4 of 10). The pooled log comparison reverses on all three views. On 2014-04-16 in Refit 10, both sorted models had higher Brier loss than baseline (B 0.069632, S 0.074461, T 0.108935). S had lower natural log loss than B (0.237558 vs 0.245247, T 0.308240). A within-date advantage over the donor need not be an improvement over baseline.
+The equal-date Brier difference T − S was +0.002280926 on all dates (S had lower loss on 6 of 13) and +0.002330514 on Refit 10 (4 of 10). The pooled log comparison reverses on all three views. On 2014-04-16 in Refit 10, both sorted models had higher Brier loss than baseline (B 0.069632, S 0.074461, T 0.108935). S had lower natural log loss than B (0.237558 vs 0.245247, T 0.308240). A within-date advantage over the donor need not be an improvement over baseline.
 
 | View | N/Y | Weights | B | O | S | D | T | T − S | D − S | D − T | B − S |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -359,7 +367,7 @@ Date scores are exactly the All 13 table without the three specified dates.
 
 1. Apply the [W02 flags](../../experiments/dive.py) in file seconds to the relevant tag only. Following [#281](https://github.com/DenisSergeevitch/whales2human/pull/281), keep the last marked click strictly before its flag or 30 seconds earlier and rebuild selection on the fixed view. This screen can use future information. As a check apply the [#349](https://github.com/DenisSergeevitch/whales2human/pull/349) decision-time logic here at B4 and the [#328](https://github.com/DenisSergeevitch/whales2human/pull/328) conservative end check here on selected A and B. The original papers' endpoints and tag lists differ. The only affected tag here is sw106a. The retained B4 decisions, original neighboring pairs, history and donors agree at the common cutoffs. The main forecast never uses full duration for eligibility.
 2. At 30,655 s the last-click screen removes 56 raw rows, costing 20/5 Cycle 2 windows and 14/3 matched. At 30,625 s it removes 59 raw rows, costing 21/5 and the **same** 14/3 matched. The remainder includes 15/8 or 14/8 April 16 primary windows and 13/7 matched. On the original 13-date design with rescaling and refitting, T − S stays positive at both cutoffs (+0.005672860). This matters because deleting all April 16 windows gives the opposite sign.
-3. Removing **all** sw106a evaluation cases drops 35/13 and 27/10, leaving 929/88 and 772/74 (729/71 after the three F04 dates). Evaluation-only removal is exactly the earlier April 16 deletion. It reverses the sign of the equal-date Brier loss of the sorted donor minus that of the immediate sorted opening. Whole-day removal cannot localize a W02 release episode. The **new** whole-day check removes this date from training too, rescaling and refitting each remaining fold. The three negative T − S values persist. On the matched rows remaining after all of April 16 is excluded, the equal-date Brier values of both S and T beat B in all three refits. A small T − S comparison by itself cannot establish whether either adds predictive value. Neither result identifies the reason for the sign change.
+3. Removing **all** sw106a evaluation cases drops 35/13 and 27/10, leaving 929/88 and 772/74 (729/71 after the three F04 dates). Evaluation-only removal is exactly the earlier April 16 deletion. It reverses the sign of the equal-date Brier loss of the sorted donor minus that of the immediate sorted opening. Whole-day removal cannot localize a W02 release episode. The **new** whole-day check removes this date from training too, rescaling and refitting each remaining fold. The three negative T − S values persist. On the matched rows remaining after all of April 16 is excluded, both S and T had lower equal-date Brier loss than B in all three refits. A small T − S comparison by itself cannot establish whether either adds predictive value. Neither result identifies the reason for the sign change.
 
 In the tables, **fixed** retains the original fitted predictions of the named scheme. **Refit** removes the specified release rows or date from training as well. In the Delete 3 variant, a refit excludes sw106a or screened rows but keeps the three F04 dates in training, then drops those dates' scores. In the Refit 10 variant, the same three dates are absent from both steps. Excluding the whole day therefore leaves 12 or 9 training-pool dates, each fold training on one fewer.
 
@@ -419,11 +427,15 @@ The six matched-row variants coincide exactly across cutoffs. The numeric archiv
 
 ## Limits and next test
 
-B has already started by the forecast. Local role labels can pool individuals and cannot identify a persistent sender or listener. Annotation choices, tag release, shared tempo, behavior and recording quality can influence both prefixes and the endpoint. We lack independent assignments and motion controls here. A failed threshold does not establish a zero population effect. A local pre-outcome synthetic calibration under date and recording clustering detected only 35.5% at nominal +0.005 (2,048 simulations). This is historical design context, outside the two empirical replays. Test new independently localized encounters with continuous coverage, independent mark adjudication, synchronized clocks and motion histories before arguing for an interaction.
+B has already started by the forecast. Local role labels can pool individuals. We use one recorder’s annotation clock per date. The 2 ms screen flags competing marks. It gives no bound on clock error, echo delay or arrival time at B. We lack independent source assignments, direct-path checks and motion controls. Annotation choices, tag release, shared tempo and recording quality can influence both prefixes and the endpoint. [Other views and repeated wearers](../../SOURCES.md#which-recordings-overlap) supply no independent replication here.
+
+In the local pre-outcome calibration, 727 of 2,048 simulated trials passed the joint rule at a nominal +0.005 advantage over sorted gaps with date and recording clustering. This historical design check falls outside the two empirical replays. The next test needs new encounters with independently localized callers, continuous coverage, independent mark adjudication, synchronized clocks and motion histories. Compare the same duration features with and without position information.
 
 ## Credit and replay
 
-[S01 · Dominica dialogues](../../SOURCES.md#s01-dominica-dialogues) comes from Pratyusha Sharma, Shane Gero, Roger Payne, David F. Gruber, Daniela Rus, Antonio Torralba and Jacob Andreas, with Project CETI and the Dominica Sperm Whale Project. See [Contextual and combinatorial structure in sperm whale vocalisations](https://doi.org/10.1038/s41467-024-47221-8) (2024). Credit for collection and annotation belongs to those teams. This study transforms their marks into opening gaps, role histories and forecasts. [Zenodo 10817697](https://doi.org/10.5281/zenodo.10817697) lists [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The project ledger reports the same dialogue CSV checksum at revision `7228c8eed2cc27ddd23b74c51aeccec9d762389e`, whose code repository lacks a standalone license. This comparison verified the ledger hash locally. The archive metadata lists a ZIP checksum only, so no fresh independent member extraction is claimed. No source table or fitted model is bundled.
+[S01 · Dominica dialogues](../../SOURCES.md#s01-dominica-dialogues) comes from Pratyusha Sharma, Shane Gero, Roger Payne, David F. Gruber, Daniela Rus, Antonio Torralba and Jacob Andreas, with Project CETI and the Dominica Sperm Whale Project. See [Contextual and combinatorial structure in sperm whale vocalisations](https://doi.org/10.1038/s41467-024-47221-8) (2024). Shane Gero and the Dominica Sperm Whale Project team collected and annotated the data. This study transforms their marks into opening gaps, role histories and forecasts.
+
+[Zenodo 10817697](https://doi.org/10.5281/zenodo.10817697) lists [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). On 2026-12-22 we verified the ZIP against the [release metadata](https://zenodo.org/api/records/10817697) (MD5 `ea057337237598b7118fec5713ed3edf`). Its `data/sperm-whale-dialogues.csv` matched our input byte for byte and the [SHA-256 manifest](../../experiments/dominica_order_gap.sha256) for revision `7228c8eed2cc27ddd23b74c51aeccec9d762389e`. The GitHub repository at that revision lacks a standalone license. No source table or fitted model is bundled.
 
 Accountable owner @noesskeetit. Antigravity coordinated, Astra 6.3 co-designed and challenged the protocol, and OpenAI Codex implemented the fits, independent reconstruction and portable replay. Independent implementations by the same agent check arithmetic. They supply no new biological observations.
 
@@ -439,3 +451,19 @@ python3 -IB experiments/dominica_order_gap.py "$D/S01/sperm-whale-dialogues.csv"
 Expect 964/101, 799/84 and 756/81. Verification requires seeing `Independent replay passed`. A zero exit code from the second command alone is insufficient if the first failed. Both programs construct windows from the CSV independently. The second compares an existing numeric output with pickle disabled, or writes its own if given a new name. The BFGS stopping audit requires a finite gradient with maximum absolute component ≤ 10⁻⁵ even if the line search reaches floating-point precision. Newton requires a step norm below 10⁻¹¹. All 200 Cycle 2 and 56 appendix arrays matched the original BFGS results exactly on the tested setup. The maximum independent discrepancy across 608 arrays was 1.3673013921078336 × 10⁻⁷ (an individual log loss). The largest prediction difference was 2.0920763343923454 × 10⁻⁸. The rejection waterfall matches the archived daily totals. The two fresh implementations also agree on every row's rejection reason.
 
 For the audit arrays, the primary model order is B, S, O, then D and R on matched rows. Appendix order is B, O, S, D, T. Each successive trio v0–v20 represents All 13, Refit 10 and Delete 3, first unchanged, then fixed and refitted for the whole date, the flag, and the 30-second buffer in turn. The seven appendix gain rows are T − S, D − S, D − T, B − S, B − T, B − D and B − O.
+
+For the **post hoc** check, average the existing primary Brier differences by date. This prints the retained windows and positives (`909 97`), then the overall, ten-date, development and previously used date means (`+0.008536 -0.001191 -0.001912 +0.020726`).
+
+```sh
+python3 -IB - "$D/order.npz" <<'PY'
+import sys
+import numpy as np
+with np.load(sys.argv[1], allow_pickle=False) as a:
+    days = a["all13_days"]
+    gain = a["all13_scores"][:, 0, 0] - a["all13_scores"][:, 2, 0]
+    keep = ~np.isin(days, [20150401, 20150407, 20160424])
+    print(*a["all13_counts"][keep, :2].sum(axis=0))
+    groups = (gain, gain[keep], gain[days <= 20150331], gain[days > 20150331])
+    print(*(f"{g.mean():+.6f}" for g in groups))
+PY
+```

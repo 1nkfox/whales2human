@@ -230,7 +230,6 @@ The script itself requires Python 3.12 and xlrd 2.0.2. Expect all 27 worksheets 
 
 The alternative panel expects **92** candidates, **29** issued, **11** censored, **18** scored and rotation tail **0.917**; its 2018-05-20 arithmetic gain is **+0.005512** but every scored row is nonsplit and every outcome is nonwearer. The leave-out-25 panel expects **78** candidates, **25** issued, **10** censored, **15** scored and rotation tail **0.914**; its 2018-05-20 gain is **−0.005233**. In all panels the 2018-05-23 score is as above with zero split openings. Keep the dates separate. The equal-date means printed by the script average the date scores equally; they are distinct from the script's secondary pooled row-level score and are descriptive arithmetic summaries, not confirmation. The output is coverage only for the reasons in [T02](../theories/failed/next-role.md#fixed-model-transfer-coverage-in-april-and-may).
 
-
 ## Preceding opening order at B4 (T02)
 
 [Protocol](dominica-order-gap-plan.md) · [Failed forecast and diagnostic appendix](../theories/failed/dominica-order-gap.md) · [S01](../SOURCES.md#s01-dominica-dialogues).
@@ -244,7 +243,10 @@ manifest="$PWD/experiments/dominica_order_gap.sha256"
 python3 -IB experiments/dominica_order_gap.py "$D/S01/sperm-whale-dialogues.csv" "$D/order.npz" && python3 -IB experiments/dominica_order_gap_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/order.npz"
 ```
 
-Expect 964 windows with 101 positives. The matched set has 799 with 84 and the ten-date refit has 756 with 81. Equal-date Brier improvements of chronological A over history and sorted A are +0.008536385 and −0.006478525. Verification requires seeing `Independent replay passed`. A zero exit code from the second command alone is insufficient if the first failed. Both read the CSV independently. Keep all data and audit outputs outside git.
+Expect 964 windows with 101 positives. The equal-date Brier gain over history is uncertain (+0.008536385, descriptive 95% interval −0.004128 to +0.021201). Omitting three dates post hoc from the average leaves 909 windows with 97 positives and a mean gain of −0.001191, with predictions fixed. The gain over sorted gaps on all 13 dates was −0.006478525. The separate donor-matched set has 799 windows with 84 positives and its ten-date refit has 756 with 81.
+
+Verification requires seeing `Independent replay passed`. A zero exit code from the second command alone is insufficient if the first failed. Both read the CSV independently. Keep all data and audit outputs outside git.
+
 ## Dive forecasts
 
 [W02](../discoveries/dive.md) has two levels of reproduction.
