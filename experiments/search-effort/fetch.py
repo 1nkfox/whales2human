@@ -1,9 +1,9 @@
 """Optional T-687 download. Never run the supplement or replace existing files."""
+import argparse
 import hashlib
 import json
 import re
 import subprocess
-import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -27,13 +27,15 @@ def verify(path, digest):
             raise ValueError(f"Unexpected checksum for {path.name}")
 
 
-def main(root):
+def main(root, clicks_only):
     if root.is_relative_to(HERE.parents[1]):
         raise SystemExit("Supply an input directory outside the repository")
-    (root/"S06").mkdir(exist_ok=True, parents=True)
+    (root if clicks_only else root/"S06").mkdir(exist_ok=True, parents=True)
     needed = {}
     for line in (HERE/"inputs.sha256").read_text().splitlines():
         digest, name = line.split()
+        if clicks_only and name != "clall.txt":
+            continue
         path = root/name
         if path.exists():
             verify(path, digest)
@@ -42,8 +44,9 @@ def main(root):
     if not needed:
         print("All inputs verified")
         return
-    sensors = json.loads(get(SENSORS+"?version=2&folder_id=root"))
-    ids = {e["filename"]: e["id"] for e in sensors}
+    if any(path.name != "clall.txt" for path in needed):
+        sensors = json.loads(get(SENSORS+"?version=2&folder_id=root"))
+        ids = {e["filename"]: e["id"] for e in sensors}
 
     def download(path):
         if path.name == "clall.txt":
@@ -65,4 +68,8 @@ def main(root):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).resolve())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("data", type=Path)
+    parser.add_argument("--clicks-only", action="store_true", help="skip the S06 archive for replay.py")
+    args = parser.parse_args()
+    main(args.data.resolve(), args.clicks_only)

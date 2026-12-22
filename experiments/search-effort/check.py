@@ -50,7 +50,7 @@ def read_marks(root, pairs):
 
 
 class Tag:
-    def __init__(self, root, name, marks, offset):
+    def __init__(self, root, name, marks, offset, corrected):
         self.name = name
         self.offset = offset * (NS // 100)
         data = loadmat(
@@ -67,10 +67,27 @@ class Tag:
         if data["fs"] != 10 or not discrepancy <= 2:
             raise ValueError(f"Check clock for {name}: {discrepancy} m")
         self.times = sorted({t + self.offset for t, _ in marks})
+        self.jump = None
+        if corrected and name[5:] in ("078c", "091a"):
+            sample = 163456 if name[5:] == "078c" else 64324
+            self.jump = self.offset + sample * (NS // 10)
+            self.end += 11_230_000_000
+            if name[5:] == "078c":
+                self.times = [
+                    t if t < self.jump else t + 11_230_000_000 for t in self.times
+                ]
         self.gaps = [b - a for a, b in zip(self.times, self.times[1:])]
 
     def sample(self, time):
+        if self.jump is not None and time >= self.jump + 11_230_000_000:
+            time -= 11_230_000_000
         return (time - self.offset) * 10 // NS
+
+    def complete(self, time):
+        if self.jump is None:
+            return True
+        return (time + 10 * NS <= self.jump - NS // 10
+                or time - 60 * NS >= self.jump + 11_230_000_000)
 
     def activity(self, end, size=100):
         sd = self.norm[end - size + 1 : end + 1].std()
@@ -125,6 +142,8 @@ def examples(first, second):
     stop = min(first.end, second.offset + second.end)
     step = 10 * NS
     for t in range(start + (-start % step), stop, step):
+        if not (first.complete(t) and second.complete(t)):
+            continue
         u = t - 5 * NS
         if bisect_right(copies, u) != bisect_right(copies, u - 30 * NS):
             continue
@@ -174,11 +193,11 @@ def predict(train, test, model):
     return beta[0] + ((np.array([r[model] for r in test]) - center) / scale) @ beta[1:]
 
 
-def rebuild(root, april):
+def rebuild(root, april, corrected):
     pairs = PAIRS if april else PAIRS[:-1]
     marks = read_marks(root, pairs)
     days = [
-        list(examples(Tag(root, a, marks[a], 0), Tag(root, b, marks[b], dt)))
+        list(examples(Tag(root, a, marks[a], 0, corrected), Tag(root, b, marks[b], dt, corrected)))
         for a, b, dt in pairs
     ]
     result = []
@@ -213,9 +232,10 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("exports", type=Path, nargs="*")
     parser.add_argument("--write-dev", type=Path)
+    parser.add_argument("--corrected", action="store_true")
     args = parser.parse_args()
     if args.write_dev and not args.exports:
-        rows = rebuild(args.root, False)
+        rows = rebuild(args.root, False, args.corrected)
         with args.write_dev.open("x", newline="") as out:
             writer = csv.DictWriter(out, ("date", "B", "t", *FIELDS))
             writer.writeheader()
@@ -223,7 +243,7 @@ def main():
         return
     if args.write_dev or len(args.exports) not in (1, 2):
         parser.error("Provide DEV.csv [APRIL.csv] or --write-dev FILE")
-    ours = indexed(rebuild(args.root, len(args.exports) == 2))
+    ours = indexed(rebuild(args.root, len(args.exports) == 2, args.corrected))
     exports = []
     for i, path in enumerate(args.exports):
         with path.open(newline="") as stream:

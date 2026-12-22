@@ -3,7 +3,7 @@ import argparse
 import csv
 import hashlib
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from math import ceil, log
 from pathlib import Path
 
@@ -17,6 +17,8 @@ PAIRS = [
 ]
 APRIL = ("sw15_091a", "sw15_091b", 201147)
 RELEASE = {"061b": 26830, "078a": 35600, "090b": 32485, "119a": 33470, "119b": 31620}
+# First native 10 Hz sample after each gap, following ../ascent_steps.py.
+SEAM = {"sw15_078c": 163456, "sw15_091a": 64324}
 NS = 10**9
 PINS = {name: key for key, name in (line.split() for line in
         Path(__file__).with_name("inputs.sha256").read_text().splitlines())}
@@ -48,7 +50,8 @@ class Tag:
     line: np.ndarray
     depth: np.ndarray
     pitch: np.ndarray
-    norm: np.ndarray
+    norm: np.ndarray | None
+    summaries: dict | None = None
 
 
 def read_tag(root, name, rows):
@@ -65,7 +68,7 @@ def read_tag(root, name, rows):
     delta = np.abs(depth[index[ok]] - z[ok])
     if not np.isfinite(delta).all() or not len(delta) or np.median(delta) > 2:
         raise ValueError(f"Check clock on {name}")
-    print(name, "marks", len(rows), "unique", len(times), "clock checks", len(delta),
+    print(name, "marks", len(rows), "unique", len(times), "depth checks", len(delta),
           "median and p95 m", np.round(np.percentile(delta, [50, 95]), 5))
     return Tag(name, times, line[first], depth, pitch, np.linalg.norm(accel, axis=1))
 
@@ -106,6 +109,8 @@ def tempo(tag, cutoff):
 
 
 def activity(tag, end, size=100):
+    if tag.summaries is not None:
+        return tag.summaries[end, size]
     values = tag.norm[end-size+1:end+1]
     if len(values) != size or not np.isfinite(values).all():
         return np.nan
@@ -133,28 +138,59 @@ class Trial:
     target: float
 
 
-def build(first, second, offset, lead=5, wide=False, verbose=False, strict=False):
+def clock(name, step):
+    """Gap in local elapsed milliseconds, open between consecutive samples."""
+    if not step or name not in SEAM:
+        return None
+    at = SEAM[name]*100
+    return at-100, at+step
+
+
+def tick(ms, gap, step):
+    if gap and ms >= gap[1]:
+        ms -= step
+    return ms//100
+
+
+def build(first, second, offset, lead=5, wide=False, verbose=False, strict=False,
+          step=0, capture=None):
     day = first.name[5:8]
+    # 091a search times already include the missing seconds. Only 078c
+    # search times need the same step as the corresponding sensor samples.
+    if step and second.name == "sw15_078c":
+        times = second.time.copy()
+        times[times >= SEAM[second.name]*(NS//10)] += step*10**6
+        second = replace(second, time=times)
+    tags = first, second
+    gaps = [clock(tag.name, step) for tag in tags]
     ends = shared_ends(first.time, second.time + offset * (NS//100), wide)
-    stop = min(len(first.depth)*10, len(second.depth)*10+offset)  # centiseconds
+    stop = min(len(tag.depth)*100 + origin + (step if gap else 0)
+               for tag, origin, gap in zip(tags, (0, offset*10), gaps))
     counts = Counter(missing=0, nonfinite=0, constant=0)
     records = []
     largest_gap = 0
-    for t in range(ceil((offset+6000)/1000)*10, ceil(stop/100), 10):
+    for t in range(ceil((offset+6000)/1000)*10, ceil(stop/1000), 10):
         counts["grid"] += 2
+        local = t*1000, t*1000-offset*10
+        if any(gap and ms-60000 < gap[1] and ms+10000 > gap[0]
+               for ms, gap in zip(local, gaps)):
+            counts["break"] += 2
+            continue
         u = (t-lead)*NS
         last = ends.searchsorted(u, side="right")
         if last and ends[last-1] > u-30*NS:
             counts["copy"] += 2
             continue
-        tags = first, second
         rates = tempo(first, u), tempo(second, u-offset*(NS//100))
         if "close" in rates or "few" in rates:
             counts["close" if "close" in rates else "few"] += 2
             continue
         if strict and not all(rate[4] for rate in rates):
             continue
-        issue = t*10, (100*t-offset)//10
+        issue = [tick(ms, gap, step) for ms, gap in zip(local, gaps)]
+        if capture:
+            for tag, i in zip(tags, issue):
+                capture(tag, i)
         cut = [i-10*lead for i in issue]
         depths = [tag.depth[j] for tag, j in zip(tags, cut)]
         separation = abs(depths[0]-depths[1])
@@ -288,6 +324,7 @@ def main():
     parser.add_argument("data", type=Path)
     parser.add_argument("--rows", type=Path, required=True)
     parser.add_argument("--april", action="store_true")
+    parser.add_argument("--corrected", action="store_true", help="restore sensor gaps from #429")
     args = parser.parse_args()
     if args.rows.resolve().is_relative_to(Path(__file__).resolve().parents[2]):
         parser.error("Choose an output path outside the repository")
@@ -295,8 +332,9 @@ def main():
     marks = read_clicks(args.data, pairs)
     tags = {k: read_tag(args.data, k, v) for k, v in marks.items()}
 
-    def collect(chosen, **options):
-        return [r for a, b, delay in chosen for r in build(tags[a], tags[b], delay, **options)]
+    def collect(chosen, step=11230 if args.corrected else 0, **options):
+        return [r for a, b, delay in chosen
+                for r in build(tags[a], tags[b], delay, step=step, **options)]
 
     print("MSE order: repeat own no_self context plus")
     rows = collect(pairs, verbose=True)
@@ -304,6 +342,15 @@ def main():
     identified = [r for r in rows if r.date != "061"]
     forecast(identified, "distinct", april=args.april, distinct=True)
     if args.april:
+        if args.corrected:
+            other = [r for r in rows if r.date not in ("078", "091")]
+            for march in (9000, 11230, 13000, 17000):
+                dev = other + collect([PAIRS[2]], step=march)
+                forecast(dev, f"March {march} ms")
+                for april in (11230, 11268):
+                    forecast(dev + collect([APRIL], step=april),
+                             f"April {march}/{april} ms", april=True)
+            return
         a, b, delay = APRIL
         for change in (-1127, 1127):
             shifted = collect([(a, b, delay+change)], verbose=True)

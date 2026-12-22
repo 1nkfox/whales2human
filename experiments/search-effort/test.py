@@ -11,14 +11,30 @@ Tag, build, tempo, shared, ridge = [source[k] for k in
 NS = 10**9
 
 
-def tag(name, step):
-    time = np.arange(0, 80*NS, step)
-    i = np.arange(800)
+def tag(name, step, seconds=80):
+    time = np.arange(0, seconds*NS, step)
+    i = np.arange(10*seconds)
     return Tag(name, time, np.arange(len(time)), 200 + np.sin(i), np.zeros_like(i),
                1 + .01*np.cos(i))
 
 
 class TestForecast(unittest.TestCase):
+    def test_corrected_clocks(self):
+        # With zero pair offset, only 078c marks move. Both sensors step.
+        for day, later, shifted in (("078", "c", 1), ("091", "b", 0)):
+            end = 16460 if shifted else 6550
+            a = tag(f"sw15_{day}a", NS//2, end)
+            b = tag(f"sw15_{day}{later}", NS*3//5, end)
+            recipient = (a, b)[shifted]
+            gap = source["clock"](recipient.name, 11230)
+            first = (gap[1]+60000+9999)//10000*10
+            records = build(a, b, 0, step=11230)
+            self.assertFalse(any(gap[0]-10000 < r.t*1000 < gap[1]+60000 for r in records))
+            r = next(r for r in records if r.t == first and r.b == recipient.name)
+            self.assertEqual(r.x[11], recipient.depth[10*first-113])
+            cutoff = (first-5)*NS
+            self.assertEqual(r.b_line, (cutoff-shifted*11_230_000_000)//recipient.time[1])
+
     def test_past_only(self):
         a, b = tag("sw15_000a", NS//2), tag("sw15_000b", NS*3//5)
         def first():
