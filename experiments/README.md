@@ -10310,3 +10310,49 @@ B, A and target are first-sheet row numbers. The checker verifies
 the selected rows, reports 22 links with zero linked positions in
 scored triples and an exact rotation count of 21/25.
 
+## Prolonging an entered coda
+
+[T-532](../theories/current/prolong.md) follows the
+[frozen plan](prolong-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
+`Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)
+`DominicaCodas.csv`, both checked against [prolong.sha256](prolong.sha256)
+with paths relative to `$D`. It needs Python 3.11+ and the standard library only.
+
+```sh
+python3 -I experiments/prolong.py --test
+python3 -I experiments/prolong.py "$D" --rotations 199 --jobs 3
+python3 -I experiments/prolong_check.py "$D" --steps /tmp/prolong-steps.csv
+```
+
+Expect 1,423 wearer codas (281 flagged targets, 82 flagged histories, 1 with
+missing gaps, 24 with a shared onset click, 1,035 retained), 5,022 steps (129
+abstain), 4,893 retained steps with 983 stops and 908 cue steps in 260 codas.
+β_z −0.06799921 (odds ratio 0.934, date jackknife 0.711–1.228), held-out gain
+−0.00010450 nats per step, rotation p_pred 0.410 and p_rev 0.595, verdict
+**inconclusive**. The scorer prints the per-date and per-tag table on the result
+page, and the checker reproduces every number above. No manual steps.
+
+Post hoc review diagnostics (exploratory, after the recount by @siriusfreak;
+they reuse the scorer's step table and the frozen rotation draws and do not
+change the verdict). Each part takes 1–3 minutes; run them in parallel if you like:
+
+```sh
+python3 -I experiments/prolong_review.py "$D" --rotations 199 --part two
+python3 -I experiments/prolong_review.py "$D" --rotations 199 --part delay
+python3 -I experiments/prolong_review.py "$D" --rotations 199 --part split
+python3 -I experiments/prolong_review.py "$D" --rotations 0 --part ladder,power
+```
+
+Expect: 2-click cue 549 cue steps, OR 1.400 (jackknife 1.054–1.859), rotation
+mean β +0.041, p_pred 0.890, p_rev 0.115. First entries: 260 codas, median
+delay 0.317 s, 81/260 < 0.2 s, 187/260 < 0.5 s, 700 early cue steps
+(rotation mean 332.7), 115/259 same voice by the #71 rule (δ 0.05 ms). Split:
+early OR 1.386 (1.056–1.820), late 0.425 (0.248–0.728), rotation p 0.190
+(early, two-sided) and p_pred 0.005 (late); without `lg`, `lr` 1.611 / 0.803;
+pre-entry gap percentile 0.31 / 0.81; type × click 1.280 / 0.553; within
+1+1+3 0.951 / 0.962. Ladder: 1.391, 1.142, 0.911, 0.934, without `lg` 1.319,
+without `lg`, `lr` 1.277, tag fixed effects 0.961, click × previous length
+0.934. Power: SE 0.1393, detectable OR 0.677 / 1.477, refutation rule fires
+with probability 0.50 under OR 1.
+
