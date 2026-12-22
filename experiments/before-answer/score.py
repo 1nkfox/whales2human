@@ -207,8 +207,8 @@ def match(tag, calls, roles, wear, data, lag, counts):
         return Result(
             t + k < r,
             k < math.inf,
-            r < math.inf and r <= t + k,
-            r < math.inf,
+            bool(r < math.inf and r <= t + k),
+            bool(r < math.inf),
             int(right - left - len(future)),
             pre,
             under,
@@ -306,11 +306,10 @@ def sensitivity(d, signs):
 
 
 def report(rows):
+    def show(o):
+        return f"{o.k}/{o.wait:.4f}" if not o.missing else "missing"
+
     for p in rows:
-
-        def show(o):
-            return f"{o.k}/{o.wait:.4f}" if not o.missing else "missing"
-
         print("pair", p.tag, p.line, p.control.a, show(p.x), show(p.y))
     print(
         "missing",
@@ -347,6 +346,7 @@ def report(rows):
         )
     for name in Result._fields[:7]:
         describe(name, rows, lambda o, field=name: int(getattr(o, field)))
+    describe("no further A", rows, lambda o: int(not o.further))
     describe("neither", rows, lambda o: int(not (o.first or o.b_first)))
     describe("margin", rows, lambda o: int(o.k + 2 < o.wait))
     print(
@@ -368,7 +368,96 @@ def report(rows):
     print("flip p", np.mean(np.abs(signs @ d / len(d)) >= abs(d.mean()) - 1e-12))
     deleted = (d.sum() - d) / (len(d) - 1)
     print("drop range", deleted.min(), deleted.max())
+    for day, delta in zip(sorted({p.date for p in rows}), deleted):
+        print("omit", day, round(float(delta), 6))
     sensitivity(d, signs)
+
+
+def audit(root, rows):
+    """Post hoc cross-view diagnostic on fully marked windows."""
+    with (root / "S19A/dswp-2014-2016-retagged-maor-2025.csv").open() as f:
+        calls = {
+            i: (
+                r["Tag"][2:],
+                float(r["TsTo"]),
+                r["Focal"] == "1.0",
+                int(r["nClicks"]),
+                tuple(float(r[f"ICI{k}"]) for k in range(1, 41)),
+            )
+            for i, r in enumerate(csv.DictReader(f), 2)
+        }
+
+    def alike(i, j):
+        a, b = calls[i], calls[j]
+        return a[3] == b[3] and all(abs(x - y) < 0.002 for x, y in zip(a[4], b[4]))
+
+    repeated = set()
+    double = set()
+    for arm in ("cue", "control"):
+        windows = [(p.tag, getattr(p, arm).a) for p in rows]
+        print(
+            arm,
+            "earlier mark within minute",
+            sum(getattr(p, arm).b + getattr(p, arm).outside > 0 for p in rows),
+            "no subsequent mark",
+            sum(
+                not (o.further or o.reply)
+                for o in [p.x if arm == "cue" else p.y for p in rows]
+            ),
+        )
+        print(
+            arm,
+            "overlapping pairs",
+            sum(
+                k == j and abs(a - b) < 20
+                for (k, a), (j, b) in itertools.combinations(windows, 2)
+            ),
+        )
+        for p in rows:
+            a = getattr(p, arm).a
+            for i, (tag, s, b, _, _) in calls.items():
+                if tag != p.tag or not a <= s <= a + 21:
+                    continue
+                for j, (other, u, b2, _, _) in calls.items():
+                    if other == tag or other[:3] != tag[:3] or not alike(i, j):
+                        continue
+                    if b and b2:
+                        print("double", arm, p.line, i, j)
+                        double.add(p.line)
+                    if i == p.line and any(q.line == j for q in rows) and i < j:
+                        repeated.update([i, j])
+                        others = [
+                            (m, v - u) for m, (t, v, *_) in calls.items() if t == other
+                        ]
+                        for delta in (0, 30):
+                            nearby = [
+                                (n, m)
+                                for n, (t, r, *_) in calls.items()
+                                if t == tag and s < r <= s + 21
+                                for m, delay in others
+                                if abs(delay - (r - s) - delta) <= 0.1 and alike(n, m)
+                            ]
+                            print("shared", i, j, round(s - u, 5), delta, nearby)
+    print(
+        "cue/control overlaps",
+        sum(
+            p.tag == q.tag and abs(p.cue.a - q.control.a) < 20
+            for p in rows
+            for q in rows
+        ),
+    )
+    clean = [p for p in rows if p.line not in double]
+    describe("omit double", clean)
+    describe("any without double", clean, lambda o: int(o.any_move))
+    unique = [p for p in rows if p.line not in repeated]
+    describe("omit repeated", unique)
+    describe("any without repeated", unique, lambda o: int(o.any_move))
+    describe("prior without repeated", unique, lambda o: int(o.pre))
+    print("without repeats and without March 31")
+    describe("first", [p for p in unique if p.tag[:3] != "090"])
+    describe(
+        "any", [p for p in unique if p.tag[:3] != "090"], lambda o: int(o.any_move)
+    )
 
 
 def main(root):
@@ -384,6 +473,7 @@ def main(root):
         print(lag, counts[lag])
         if not lag:
             report(rows)
+            audit(root, rows)
         else:
             describe("lag", [p for p in rows if not (p.x.missing or p.y.missing)])
             old = {p.line: p.control.a for p in panels[0]}
