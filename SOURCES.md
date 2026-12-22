@@ -6522,3 +6522,23 @@ Checked 22 December 2026 for #1337, no source records downloaded or scored.
 
 Metadata search only; no separate data license obtained. No article text, source data or software redistributed; no scored opportunity from either source. Both are leads, not proof no public copy exists.
 
+## S-POSEIDON Ear of Poseidon whale recordings
+
+**Artemii Novoselov (`@crimeacs`)**, compiler and label steward of [Ear of Poseidon whale recordings](https://huggingface.co/datasets/crimeacs/ear-of-poseidon) on Hugging Face (pinned revision `3381d82819ef95f255169352d6daef53b7807309`, accessed 2026-12-22; companion live browser at [phasehunter-coda-live](https://crimeacs.github.io/phasehunter-coda-live/library/)). Derived labels, scores, and spectrograms are **Apache 2.0**; original underlying recordings retain their original stewards' credits and terms, carried per row in `source` and `source_license`:
+
+- **MBARI Ocean Soundscape Team**, [Pacific Ocean Sound Recordings](https://docs.mbari.org/pacific-sound/) (Monterey Bay MARS station, 891 m depth), **CC BY 4.0**. Overlaps [S470M](#s470m-monterey-recordings) on the 2015–2022 MBARI MARS archive (this dataset extends daily coverage through December 2026 and extracts low-frequency baleen calls rather than high-frequency sperm whale clicks; do not treat MARS dates as independent of S470M).
+- **NOAA and U.S. National Park Service**, [Ocean Noise Reference Stations](https://doi.org/10.25921/M5WM-NC97), public NOAA archive.
+- **NOAA Office of National Marine Sanctuaries and U.S. Navy**, [SanctSound](https://doi.org/10.25921/saca-sp25), public NOAA archive.
+- **Ocean Observatories Initiative (OOI)**, funded by the U.S. National Science Foundation ([oceanobservatories.org](https://oceanobservatories.org/)), public data.
+- **Orcasound** ([orcasound.net](https://www.orcasound.net/)), **CC BY-NC-SA 4.0** (non-commercial share-alike; filter out `source` = Orcasound if commercial terms are required).
+
+Four Parquet tables at revision `3381d82819ef95f255169352d6daef53b7807309`:
+
+- `data/whales.parquet` (533 two-minute clips, 2014–2026 across 12 sites; `blue` 120, `fin` 136, `humpback` 69, `none` 147, `unsure` 61; audio up to 1,000 Hz at 4 kHz sample rate; LFS SHA-256 `ba72409d82cfc3018f252cf447d7c14f2693e559a87fb215fdbec82f9a7daf67`).
+- `data/calls.parquet` (1,125,433 candidate baleen call timestamps across 3,816 days at MBARI MARS, July 2015–December 2026: 581,054 blue whale B calls and 544,379 fin whale 20 Hz pulses, with `source_file`, `start_s`, `match_score`, `sound_level_db`, and `start_pitch_hz`; LFS SHA-256 `8b7571ddb8307716c62b029416ec18ce5d9c7b6274f1c219b9c8b1c04f939c31`).
+- `data/coverage.parquet` (3,816 daily rows with `hours_heard`, call counts, `typical_sound_level_db`, and backwards-audio null match counts `blue_matches_backwards` / `fin_matches_backwards`; LFS SHA-256 `d0681f00c2a614570e2006ed383b2812599cc8ff0a28043a3c31f17eeaa30c08`).
+- `data/live/*.parquet` (hourly growing 6 s clips from live hydrophones; initial daily snapshots `2026-12-20.parquet` SHA-256 `d9de4ccded9e61c2d29c895ec6266913d18a142d86ad5c9356c2bff1d997c6e0`, `2026-12-21.parquet` `6baebcea292926edaca1ad92c7ea5b7cbdd668620375769b2d2a730e0d5b2d55`, `2026-12-22.parquet` `8ce02794ab765a79b65bee7891c8693469239a6f21d2840d454ddaa0ed21995d`).
+
+**Scope and limits:** Low-frequency baleen whale reference (`<= 1,000 Hz`: blue, fin, humpback), **not** high-frequency (`2–24 kHz`) sperm whale codas and **not** multi-whale synchronized tags. Labels were screened by software and two independent AI models (no human marine-biologist audit yet); `calls` counts single-hydrophone detections rather than individual animals, and the dataset card cautions against comparing blue-whale counts across years due to 2024 backwards-match anomalies. Useful as an open cross-species timing/coverage/backwards-null benchmark and as a provenance index (`source_file`, `start_s`) into the underlying public hydrophone archives. Link and metadata record only; no raw audio or Parquet files redistributed here.
+
+
