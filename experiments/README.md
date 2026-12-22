@@ -248,6 +248,34 @@ grep -E '  S01/sperm|  S06/' experiments/inputs.sha256 | (cd data && shasum -a 2
 
 Run in order. The opposite-direction check reads matched.txt and analogues.txt. Both simulation clocks read calibration.txt. In bounds.txt look for the two zero-shift primary fixed rows, with capacities 7 and 12. In overlap.txt the 200-sample horizon gives maxima of 2,757 and 3,389 tenths of a second for twenty anchors. The primary 0 row in forecast.txt has errors 8.92736 and 9.16498. Compare screen and clock rows for simulation counts. In speed.txt, score all 0 gives the four errors for click-five speed and bound all 0 gives the best hindsight correction. The plans linked in the results distinguish exploratory follow-ups and preserve the original criteria.
 
+## Listener annotation audit
+
+[F05 comparisons](../theories/failed/listener-clock.md) · [plan](listener-clock-plan.md) · [script](listener_clock.py).
+Use the [listener setup](#listener-depth) with just the seven primary
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files in `$D/S06` and
+[S01 dialogues](#start-with-one-file). The filenames in [inputs.sha256](inputs.sha256)
+end in `106aprh10.mat`, `114bprh10.mat`, `119bprh10.mat`, `061bprh10.mat`,
+`078aprh10.mat`, `085aprh10.mat` and `090bprh10.mat`. Keep the year prefixes.
+Add the [S19A table](../SOURCES.md#s19a-retagged-deployment) directly in D.
+Tested with Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+"$D/listener-env/bin/python" -I experiments/listener_clock.py "$D" --details
+```
+
+Hashes are checked before analysis. Expect 2,417 unique links,
+2,405 with usable intervals. Of the 44 longer S19A sequences, 25 match
+S01 after removing 31 extra gaps. Expect 37 S01 and 38 S19A forecasts,
+37 each after collapsing close marks. Brier savings then
+−.00001585 and −.00033782. Each `==` starts a fresh selection.
+`residual` prints S01 row, S19A row and extra intervals in µs.
+`history change` gives both rows and the two prior (wearer, other)
+counts. CSV rows include the header, sensor samples start at zero.
+See [listener depth](#listener-depth) for the forecast and error columns.
+No manual row edits.
+
 ## One-minute departures
 
 For [T01](../theories/current/one-minute-departure.md), follow the [frozen plan](recipient-plan.md). Prepare the S01 file as [above](#start-with-one-file). Download the `prh` files listed under S06 in the [W02](inputs.sha256) and [additional](recipient/inputs.sha256) manifests from [Jacobs et al., v2](../SOURCES.md#s06-depth-and-posture) into `$D/S06`. The primary and alternate runs read 11 W02 sensor files (all except 078b) and nine later files. For the call-first test, only `--extra` needs `sw16_103aprh10.mat`. The archive's **Download All** ZIP also works. Keep only the listed sensor files. The program checks hashes before parsing.
