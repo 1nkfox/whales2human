@@ -348,6 +348,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1395 · Spectral shape and catalogue ID](id-waveform.md)
 
+[T-1486 · Training on detected windows](id-window.md)
+
 [T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
@@ -19417,6 +19419,27 @@ verifies every scored row to 1e−9 and checks 37 provisional source
 links across three dates. The CSVs contain both forecasts and all
 errors for local review. This is a new analysis of known dates.
 
+## Braking during vertical travel
+
+[T01 report](../theories/failed/vertical-braking.md) · [Plan](vertical-braking/plan.md)
+· [#1494](https://github.com/DenisSergeevitch/whales2human/pull/1494).
+
+Use Python 3.11, NumPy 1.26.4 and SciPy 1.16.2 from the repository root.
+Set `D` to a writable directory outside the worktree with the same pinned
+`retag.csv` and 12 MAT files as [the turning direction test](#turning-in-heading-versus-pitch).
+Both programs verify the input versions. Numerical processing uses one thread.
+
+```sh
+python3 -IB experiments/vertical-braking/score.py "$D" --out "$D/braking.csv"
+python3 -IB experiments/vertical-braking/check.py "$D" "$D/braking.csv"
+```
+
+Expect 351 earlier and 85 later forecasts. Equal-date MSE (m/s)² rises from
+.00845830 to .00876370 earlier, and from .01128323 to .01152535 later. The
+checker reconstructs all 436 keys and refits both forecasts independently.
+The local CSV includes each row's predictions and loss difference. Both
+panels reuse previously studied dates.
+
 ## Turning between endpoints
 
 [T-1307 result](../theories/failed/turn-excess.md) · [Plan](turn-excess/plan.md)
@@ -22500,6 +22523,28 @@ Expect 251 informative files and excess TV 0.123971. Holding published
 position fixed leaves 177 and 0.108809. The checker independently
 identifies all 254 and 180 eligible splits including those without
 within-length exchanges. Keep input and per-file output local.
+
+## Feeding-start spacing and repeated starts
+
+[T01 · Report](../theories/failed/feeding-start-spacing.md) · [Plan](buzz-package-repeat-plan.md)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+
+Use the pinned S160W `Supplementary_data.Rdata` linked in the source ledger.
+Set DATA to its path and OUT to a writable directory outside the checkout.
+The scripts limit NumPy to one thread. Tested with Python 3.11.9 and NumPy 1.26.4.
+
+```sh
+python3 -IB experiments/buzz_package_repeat.py "$DATA" --details "$OUT/feeding-start-spacing.csv"
+python3 -IB experiments/check_buzz_package_repeat.py "$DATA" "$OUT/feeding-start-spacing.csv"
+```
+
+Expected 368 issued, 366 scored and 274 with a matched preceding outcome.
+The full equal-pair Brier losses are .136188153 (B history), .168062493
+(joint history) and .167936476 (joint plus spacing). On the 274 common
+windows, joint-minus-augmented savings are −.000868190 after and
+−.003796026 before the A pattern. The checker reconstructs outcomes and
+independently refits and verifies every forecast. Keep the detail file local.
+
 
 ## Repeat after a restart
 
@@ -29836,9 +29881,37 @@ python -I experiments/reply_profile_check.py "$D" "$D/replay.txt"
 
 Expect 1,184 rows, 877 usable, 312 issued, 58 scored across four blocks. The scorer prints the per-view inventory, exclusion counts, comparisons, flags, miss ledger and follow-up checks. Times cover each full file from zero to the printed duration in seconds. `?` means date unknown. The ledger lists 1-based sheet rows A0, A, B0, B, target. `nan` denotes a relative error with zero denominator. The separate checker uses WAV PCM, transfer-function filtering, Fourier autocorrelation and a different history search. It checks the 58 row tuples, 580 case comparisons and 60 mean errors and tests slope signs by finite differences. It uses the four recorded contributing groups, so it checks the arithmetic on these observations only.
 
+## Coda 1490
+
+[Report](../theories/failed/coda-1490.md) · [Plan](https://github.com/weals-theater/whales2human/blob/91f4a355953f24ffa948a3cf7cff9f2391126bae/experiments/interval-left-edge-plan.md). Use Python 3.11+ and NumPy. TRAIN is Supplement_data.csv (local train.csv) from [S299R](../SOURCES.md#s299r-regular-search-trains) at e454459, Isojunno et al. with the 3S teams. CLICKS is clall.txt from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) at f35af43, Marques supplement and field teams. Both programs verify both SHA-256 hashes. Keep inputs and logs outside Git, see ledger for terms. Set D to an existing scratch directory and run from the repository root.
+
+```sh
+python3 -IB experiments/coda_1490.py "$TRAIN" "$CLICKS" > "$D/join.log"
+python3 -IB experiments/coda_1490_check.py "$TRAIN" "$CLICKS" > "$D/join-check.log"
+grep '^case ' "$D/join.log" | diff -u - "$D/join-check.log"
+grep -E '^(rate|grid|example|rows|score .* all |fields|replacement|locator)' "$D/join.log"
+```
+
+Expect no diff on 7,703 cases. Case gives tag, CSV ID from the first column, ClickN, label and joint match flags for leading, internal and trailing. The second calculation independently reads the two tables, slices a global gap array and computes central ranks directly. Score gives window, group, tolerance in ticks, denominator and three hit counts in the same order. Closed all at 1 tick gives 3, 747 and 5,441. Fields shows internal first, internal median and trailing median match flags. Replacement shows joint flags for trailing, zero and high. Locator gives ID, ClickN, two reported intervals in seconds then first internal gap, appended gap, internal and trailing medians and time from window end to next detection in ns.
+
 ## Order of shared gaps
 
 [T-873 method and results](../theories/current/shared-order.md) · Run `python3 -I experiments/shared_order.py "$D/DominicaCodas.csv" "$D/hvj6k"` and `python3 -I experiments/shared_check.py "$D/DominicaCodas.csv" "$D/hvj6k"`. D contains S01 and S782M. Expect 43.52 points of attenuation, 16.28 and 14.79 on restricted targets.
+
+## Coda 1485
+
+[Report](../theories/failed/coda-1485.md) · [Plan](https://github.com/weals-theater/whales2human/blob/cc0ef1e2a3f709fcdf3f6637a6e7966e007c912f/experiments/another-role-on-beat-plan.md)
+
+From the repository root with Python 3.11 or later and xlrd 2.0.2. DIALOG is the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV at 7228c8e, MAY the directory containing the 27 [S04](../SOURCES.md#s04-may-recordings) launch XLS files. Both programs check [hashes](inputs.sha256). See the report for credits. Separate terms for these data are unclear. Keep the files and logs outside Git. Set D to an existing scratch directory.
+
+```sh
+python3 -IB experiments/coda_1485.py "$DIALOG" "$MAY" > "$D/step"
+python3 -IB experiments/coda_1485_check.py "$DIALOG" "$MAY" > "$D/step-check"
+grep -E '^(case|day) ' "$D/step" | diff -u - "$D/step-check"
+grep -E '^(source|filters|mean|delete .* 0 all |day .* 0 all )' "$D/step"
+```
+
+Expect an empty diff on 1,249 case and date lines. The second program reconstructs timestamps with decimal inputs, compares tag pairs separately and tests intervals with fractions. Case fields give source, precision flag (0 nearest ns, 1 rounded to nearest ms), date code, record, A and B source row numbers including the header, delay in ns, twice the step and twice its substitute in ns, change flag and hits at one, half, one and a half and rotated step respectively. Day rows give count and hit totals. Mean rows give dates, pairs and mean of date rates, for all rows or changed steps only. Delete gives minimum and maximum difference against each control after dropping one date. Expect 520 and 77 pairs before rounding, one-step rates .00805676 and .01388889.
 
 ## One five per comparison
 
@@ -35650,6 +35723,23 @@ python -I experiments/longer_faster_check.py "$D/DominicaCodas.csv" "$D/pacific_
 
 Expect **−0.269**, then **6 faster, 1 slower, 10 groups -> unresolved**, and the same slopes from the third line. Each takes seconds.
 
+<a id="longer-faster-transfer"></a>
+
+## T-1489 · Longer codas off three Caribbean islands
+
+[Finding](../theories/current/longer-faster-caribbean.md) · [plan](longer-faster-transfer-plan.md) · [output](longer-faster-transfer-results.txt). Needs Python 3.10 or later with NumPy, SciPy and openpyxl,
+`rsos211737_si_002.xlsx` from [S28V](../SOURCES.md#s28v-caribbean-repertoires) and `DominicaCodas.csv` from [S01](../SOURCES.md#s01-dominica-dialogues). The program checks both checksums. Run from the repository root with the tables in `$D`.
+
+```sh
+python -I experiments/longer_faster_transfer.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv" --count
+python -I experiments/longer_faster_transfer.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv" --develop
+python -I experiments/longer_faster_transfer.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv" --control
+python -I experiments/longer_faster_transfer.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv" --score
+python -I experiments/longer_faster_transfer_check.py "$D/rsos211737_si_002.xlsx"
+```
+
+Expect **27, 13 and 12 dates**, then **−1.034** for S01, then slopes **−0.373, −0.501 and −0.331** with **READING: unresolved**. The last line needs no packages, gives the same three slopes and lists every date. Each takes seconds.
+
 ## T-1290 · Final-gap slowdown and turn latency
 
 [Plan](final-gap-latency/plan.md) · [Results](../theories/failed/final-gap-latency.md) · [#1290](https://github.com/DenisSergeevitch/whales2human/pull/1290). Standard library only (Python 3.11+). Keep [S19A](../SOURCES.md#s19a-retagged-deployment) outside the checkout.
@@ -36988,3 +37078,18 @@ The scorer checks all three SHA-256 values. Python 3.12, numpy 2.2.6, rdata 0.11
 
 Each takes under a minute. Expect 46 hunts, +0.33, p .1944 and `not supported`. The recount gives +0.3305.
 
+## Feed and stay
+
+[Result](../theories/failed/feed-and-stay.md) · [Plan](feed-and-stay/plan.md) · [Expected output](feed-and-stay/output.txt).
+A directory `D` outside the checkout needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)),
+`Manuscript_mtab_etab.Rd` of [S148M](../SOURCES.md#s148m-norwegian-minute-records) and `Supplementary_data.Rdata` of [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+The scorer checks all three SHA-256 values. Python 3.12, numpy 2.2.6, rdata 0.11.2. No manual steps. No script prints a click time.
+
+```sh
+"$P" -I experiments/feed-and-stay/feed_and_stay.py "$D" --plan
+"$P" -I experiments/feed-and-stay/feed_and_stay.py "$D"
+"$P" -I experiments/feed-and-stay/checks.py "$D"
+"$P" -I experiments/feed-and-stay/recount.py "$D"
+```
+
+Each takes about a minute. Expect 185 hunts, +0.24, p .0852 and `not supported`. The recount gives +0.2434.
