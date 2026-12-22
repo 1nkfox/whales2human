@@ -10,6 +10,7 @@ This is the ledger for the work published here. The original researchers collect
 | --- | --- | --- | --- |
 | 2026-12-22 | @boris-timofeenko · [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404) | [T-1404 Endings and events](theories/failed/ending-change.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) times, click intervals, types, local callers and `Focal` on one tag per date, without sw133b and 51 codas credited to two wearers, and [S06](#s06-depth-and-posture) depth of the same tags. All dates are spent. No new source and no source rows published. |
 | 2026-12-22 | @SeiOkami · [#1456](https://github.com/DenisSergeevitch/whales2human/pull/1456) | [T01 · Paired-descent source assignments](theories/current/paired-descent-sources.md) | Reuse the pinned Sharma et al. / Project CETI / DSWP [S01](#s01-dominica-dialogues) dialogue CSV for six published #14 pairs and Assayag, Gero, Paradise and Diamant / DSWP [S19A](#s19a-retagged-deployment) revision aab40e2 for the same recordings. Use deployment tags, starts, first four intervals, click counts, wearer flags, local roles and a within-table IDN check. Both hashes are in the [plan](experiments/paired-descent-sources-plan.md). The [post hoc archive replay](experiments/README.md#paired-descent-source-assignments) uses both full tables for the same-tag onset and prefix checks, including the five case credits already covered by [#66](https://github.com/DenisSergeevitch/whales2human/pull/66). No raw rows or movement traces redistributed. |
+| 2026-12-22 | @yesetsissenov · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) | [T-NEWPR · Slow clicks in groups](theories/current/slow-groups.md) | Reuse [S09](#s09-whalesonic): 84 bottom FLAC files of 16 to 22 December 2023 for development, and names and SHA-256 of 696 held-out files that were not opened. New [S-AEON2](#s-aeon2-aeon-14-july-2023): click times of 22 trains. Reuse [S378O](#s378o-male-slow-clicks), full text. New for reading only: [S-VID](#s-vid-rhythm-of-slow-clicks), [S-MAD](#s-mad-male-sounds-off-norway). No audio included. |
 | 2026-12-22 | @SeiOkami · [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458) | [T-1388 Slow endings with labelled callers](theories/current/slow-ending-caller.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues), `DominicaCodas.csv` pinned by SHA-256, 2005–2012 only. Date, unit, coda type, click count, intervals and IDN screen slow endings and same-date pairs. A post hoc geometry audit omits only the IDN screen. Dates and catalogue previously used in [T-1374](theories/current/inner-clock.md), with caller and repeat-vector screening adapted from [#1275](theories/current/caller-by-type.md). No new source and no source rows published. |
 | 2026-12-22 | @aaomelchenko · [#1318](https://github.com/DenisSergeevitch/whales2human/pull/1318) | [T02 margin check](theories/current/margin-count.md) | [S01](#s01-dominica-dialogues) count and gap references, [S07](#s07-wham-clips) 20 indexed stereo clips from sw061b for paired peak counts. |
 | 2026-12-22 | @boris-timofeenko · [#1406](https://github.com/DenisSergeevitch/whales2human/pull/1406) | [T-1406 One-sided listening](theories/failed/which-ear.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) call times and `Focal` on 22 tags (sw133b left out) and [S06](#s06-depth-and-posture) pitch, roll and heading of the same tags. All dates are spent. No new source and no source rows published. |
@@ -1821,6 +1822,12 @@ For [T02](theories/current/array-pace.md) we used the archive’s recording over
 [T02](theories/current/bottom-pressure.md) uses [ten bottom FLAC files](experiments/bottom-pressure.sha256) from nine dates and the simultaneous 19 December 2023 buoy file `2023-12-19--21-55-13--01-42-19.hdf5` (SHA-256 `7b5d85bd830bd8f319fc897bfac1aa5ef3e458f15f73628a507adff4d34ce254`). [Buoy slices and channel layout hashes](experiments/bottom_buoys.py). We selected the original periods with `Recordings/recording_overview.xlsx` (SHA-256 `813576277097ad2489b29be07b93de081e599902fb86f7b4f4fd67e232e7726d`) and used archive timing documentation. The [plan](experiments/bottom-pressure-plan.md) lists excerpt times. Filtered peaks, path assignments, levels relative to recent history, timing and forecast comparisons are our calculations. No coordinates or recordings included.
 
 [T-202](theories/failed/sensor-shape.md) takes A1–A3 in the same [bottom files](experiments/bottom-pressure.sha256) starting at 22:00 UTC on 19 and 21 December 2023, from seconds 300 and 0 respectively. We reuse the [#70 detector](experiments/bottom_pressure.py) for timing and remeasure spectral shape from raw 200 kHz samples, counting each pair once. No waveform or location data included.
+
+[T-NEWPR](theories/current/slow-groups.md) uses the bottom FLAC files
+listed with their SHA-256 in [slow-groups-files.csv](experiments/slow-groups-files.csv)
+and the channel positions in `BottomHydrophones/channels.yaml`. The 84
+development files were opened, the 696 held-out files were not. Slow
+clicks and directions are our own detections. No audio or positions included.
 
 ## S1129H Hokkaido round trips
 
@@ -6486,6 +6493,43 @@ wearer slow clicks by arrival angle. Use Tables I and II and Figure
 2b–d for duration, timing, group counts and alignment with S23.
 © 2013 Acoustical Society of America. No separate reuse license
 assumed. Link only. No figure, waveform or original series included.
+
+[T-NEWPR](theories/current/slow-groups.md) quotes its remark on patterns
+in the gaps of sw05_199c and describes Figure 4a in our own words.
+
+## S-AEON2 AEON, 14 July 2023
+
+**University of New Hampshire and JASCO Applied Sciences** (2025).
+*AEON Raw Passive Acoustic Data*. NOAA National Centers for Environmental
+Information. [doi:10.25921/3xxc-dy12](https://doi.org/10.25921/3xxc-dy12),
+accessed 2026-12-22. Site AEON1 (Northeast Channel), recorder AMAR700,
+17 four-channel files of 14 July 2023 named in
+[slow-groups-aeon.csv](experiments/slow-groups-aeon.csv). Click times,
+directions relative to the recorder and levels are our measurements.
+The archive asks for this citation and gives no warranty. The
+[data.gov entry](https://catalog.data.gov/dataset/acoustic-and-environmental-observation-network-in-the-northwest-atlantic-aeon-2021-2026)
+names CC0 but also says "non-public", although the audio is openly
+served. Link only, no audio.
+
+## S-VID Rhythm of slow clicks
+
+**S. K. A. Videsen, T. Raimondi, P. M. Sørensen, M. B. Pedersen,
+W. M. X. Zimmer, N. C. F. van Geel, D. Risch, P. Cook, S. L. King,
+A. Ravignani and P. T. Madsen** (2026). [Extreme Rhythm Keeping in
+Long-Range Slow Click Communication of Sperm Whales](https://doi.org/10.1111/nyas.70289),
+*Annals of the New York Academy of Sciences* 1559.
+[PMC13181709](https://europepmc.org/article/PMC/PMC13181709),
+CC BY-NC-ND 4.0. Read for how bouts and gaps were counted. No data,
+figure or text included. Its data are on request and were not requested.
+
+## S-MAD Male sounds off Norway
+
+**P. T. Madsen, M. Wahlberg and B. Møhl** (2002). [Male sperm whale
+(*Physeter macrocephalus*) acoustics in a high-latitude habitat:
+implications for echolocation and communication](https://doi.org/10.1007/s00265-002-0548-1),
+*Behavioral Ecology and Sociobiology* 53, 31–41.
+[Author-hosted PDF](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/madsen_et_al_2002b.pdf).
+Passages on slow clicks read. © Springer. Link only.
 
 ## S285P PASCAL recordings
 
