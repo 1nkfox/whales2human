@@ -105,3 +105,93 @@ compare('repeat fixed',cases,repeat=True,exact=True)
 compare('full REC',[i for i in cases if book[i]!='sw061b00'])
 compare('streak',streak)
 compare('A age',cases,timing=True)
+
+# Optional post hoc proxy recount on the original inputs.
+if '--may' not in sys.argv:
+    sys.exit(0)
+import xlrd
+counts = {}
+gaps_by_id = {}
+with path.open() as f:
+    for i,r in enumerate(csv.DictReader(f),2):
+        counts[i] = int(r['nClicks'])
+        gaps_by_id[i] = [D(r['ICI'+str(j)]) for j in range(1,min(41,counts[i]))]
+
+books=defaultdict(list)
+for line in Path(__file__).with_name('inputs.sha256').read_text().splitlines():
+    digest,name=line.split()
+    if not name.startswith('S04/'):
+        continue
+    f=Path(sys.argv[1])/name
+    assert sha256(f.read_bytes()).hexdigest()==digest
+    sh=xlrd.open_workbook(str(f)).sheet_by_index(0)
+    data=[sh.row_values(j) for j in range(1,sh.nrows)]
+    if {v[1] for v in data}!={0,1}:
+        continue
+    for row,v in enumerate(data,2):
+        i=(f.stem,row)
+        ts=[D(str(x)) for x in v[4:] if x!='']
+        if len(ts)<2:
+            continue
+        start[i],end[i]=ts[0],ts[-1]
+        day[i]=name.split('sw')[1][:3]
+        book[i],role[i]=f.stem,v[1]
+        counts[i]=len(ts)
+        gaps_by_id[i]=[v-u for u,v in zip(ts,ts[1:])]
+        books[f.stem].append(i)
+for ids in books.values():
+    for b in ids:
+        own=[i for i in ids if role[i]==role[b] and start[i]<start[b]]
+        if not own:
+            continue
+        p=max(own,key=start.get)
+        if end[p]>start[b] or start[b]-start[p]>60:
+            continue
+        others=[i for i in ids if role[i]!=role[b]]
+        if any(start[i] in (start[p],start[b]) for i in others):
+            continue
+        cues=[i for i in others if start[i]>start[p] and end[i]<=start[b]-D('.25')]
+        if not cues:
+            continue
+        a=max(cues,key=end.get)
+        if sum(end[i]==end[a] for i in cues)>1:
+            continue
+        cases[b]=(p,a,int(start[b]-start[p]>=10),0,0,0)
+
+
+def regional(i):
+    g=gaps_by_id[i]
+    return len(g)==4 and min(g[:2])>max(g[2:]) and sum(g[:2])>=D('1.4')*sum(g[2:])
+
+
+def repetition(i):
+    return int(counts[i]==counts[cases[i][0]])
+
+
+for panel in (early+late,['140'],['143']):
+    for level in range(3):
+        strata=defaultdict(list)
+        for b,(p,a,long,*_) in cases.items():
+            if day[b] in panel:
+                strata[day[b],book[b],role[b],regional(p),regional(a),
+                       counts[p] if level>=1 else 0,counts[a] if level>=2 else 0].append(b)
+        links=[]
+        weights,repeat,shapes=Counter(),Counter(),Counter()
+        for key,g in strata.items():
+            for b,c in product(g,g):
+                if cases[b][2] and not cases[c][2]:
+                    links.append((abs(start[b]-start[c]),b,c))
+                    d=key[0]
+                    weights[d]+=F(1,len(g))
+                    repeat[d]+=F(repetition(b)-repetition(c),len(g))
+                    shapes[d]+=F(regional(b)-regional(c),len(g))
+        used=set()
+        diffs=[]
+        for _,b,c in sorted(links):
+            marks={b,c,*cases[b][:2],*cases[c][:2]}
+            if len(marks)==6 and not marks&used:
+                used.update(marks)
+                diffs.append(repetition(b)-repetition(c))
+        print('proxy',panel[0],level,len({b for _,b,c in links}),len({c for _,b,c in links}),
+              'pp',*[float(100*mean(v[d]/weights[d] for d in weights)) if weights else None
+                     for v in [repeat,shapes]],'disjoint',dict(Counter(diffs)))
