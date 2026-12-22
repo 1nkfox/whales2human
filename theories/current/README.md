@@ -8,6 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | --- | --- |
 | [T-525 · Sustained roll](side-roll.md) | New paired recordings with both opening rhythms and enough banks from near level. |
 | [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
+| [T-667 · Long pauses and speaker credits](long-gap-support.md) | Localize both callers around a 4–8 s gap. None of the ten cases from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) has reciprocal wearer credits on two tags. |
 | [T01 · Dive intentions](dive-intention.md) | New recordings before either whale turns. Our [two-tag check](paired-descent.md) found only one eligible fast opening. The [one-minute test](one-minute-departure.md) also needs new encounters. Continuous audio would let us [check for missed calls](annotation-coverage.md). |
 | [T01 · Prior depth and a long stay](calf-stay.md) | Match recipient depth, motion and recorded arrivals. The two speed errors occurred at 589 and 890 m. |
 | [T02 · Shared rhythm](shared-rhythm.md) | A timing prediction that works before the second voice enters. Test [starts before click two](first-beat.md) with both whales localized. Check the [two-buoy test](array-pace.md) with independent locations. Check [near arrivals](pacific-arrival.md) on assigned pairs. Check [quick second clicks](paired-opening.md) independently. Check the [level test](bottom-pressure.md) with independent pulse labels. Separate [Guadeloupe paths](guadeloupe.md) on an array. Verify [Bahamas echoes](bahamas-echo.md) across receivers. Check [short leads](close-lead.md) with known source locations. Check the [return clock](return-clock.md) on new encounters. See [Hawaii pace](hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused. |
@@ -40,6 +41,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Three-role order](three-role-order.md) | Test repeated order against individual pace with three independent caller tracks and complete annotation. |
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
+| [T-587 · Ten interleaved clicks](pulse-partition.md) | Recover the split on a withheld channel using localization on other channels as the reference. Shape beat level 87 to 77 on the worksheets, with a reversal after removing one recorder. |
 | [T-297 · Pair distance](pair-range.md) | Credits verified independently of timing on two-tag codas, or three synchronized tags. No bout was scored closing during calling (0 of 12), but opposite credits gave nearly equal delays. If one whale made those codas, real closing would be fitted as clock drift. |
 | [T-338 · Within a Caribbean rhythm](within-rhythm.md) | Compare the latest caller with the recipient’s own pace on new paired tags in two dialects. |
 | [T-355 · Returning to an earlier opening](dialogue-return.md) | On ten development disagreements, relative spacing got 3 right, tempo 7 and repeating the latest opening 8. Inconclusive. Seek consecutive exchanges with independently located callers and opposing cues on new dates. |
@@ -98,5 +100,27 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-340 Azores controls](azores-decoys.md) | Test actual timing against local activity and other deployments in the same region on new pairs. |
 | [T-373 · Dive rhythm](dive-phase.md) | About ten times more baseline dive cycles on paired tags, and positions for both whales. On 137 cases from 106 cycles and seven dates the frozen test missed a planted 12-minute pull per cycle in three trials of ten. A follow rate of 30% within three minutes would have shown. Lower rates are open. |
 | [T02 · Remembering an onset](when-known.md) | After three marks, only 12/83 return bins could change age band under rotations. Seek localized pairs with different predictions and known coverage. |
+| [T-563 Sparring direction](sparring-sign.md) | Test tempo direction against spontaneous reversals on independent tracks. Only three resolved forecasts in scene 8, all for Ali. |
+| [T02 · Order of close starts](join-order.md) | Synchronized, independently located calls with a measured onset recognition delay. Does the wearer lead beyond shared activity? |
+| [T-572 · Next swing](swing.md) | Compare pitch excursions and glides on synchronized tags across dive directions. |
+| [T-575 · Search and posture](search-posture.md) | Obtain new pairs with both short and long search times and measured prey depth. |
+| [T02 · A second click table](second-table.md) | Two searches found the same five peaks and grouped them differently. Test whether the arrivals share one source on independent receivers. |
+| [T-625 First-day tempo](field-season.md) | Test the archived 10.73% improvement on new years outside Galápagos with matched sampling effort. |
+| [T-626 Archive precision](grid-trace.md) | Compare independent annotations of identical audio at native and common precision. |
+| [T-21 · One moved click](one-click-edit.md) | One edit per call failed on the three-call example. Two and a time stretch fit. Seek the original tag audio and annotation provenance. |
+| [T-632 Pulse estimate warning](pulse-guard.md) | A .039% gain fell short on 23 dates. Compare to blinded waveform measurements for a known source. |
+| [T-636 · One new mark](fifth-stream.md) | Test the 120/127 worksheet result with independently localized tracks on new dates, including third sources. |
+| [T-638 · Reply delay curvature](reply-bend.md) | Resolve pulse picks and test the smooth track on independently localized sources with calibrated clocks and matched spacings. |
+| [T-640 Vertical path](vertical-path.md) | Test independently localized switches with measured source offsets. Depth added no exclusions on 27 switches. |
+| [T-642 · Expected returns and turning](expected-turn.md) | Identify both whales on continuously annotated recordings. Check whether a marked return improves the turn forecast on the returns themselves. |
+| [T-647 Prior delay](prior-delay.md) | Seek switches and repeats in the same paired recordings on several dates. None of six retained recordings had both. |
+| [T-659 · Paired clan labels](clan-pairs.md) | Compare earlier timing references with their midpoint on independently assigned repertoires in new areas. |
+| [T-663 Paired endings](paired-ending.md) | Seek several dates with both outcomes in the same direction. Final gap ratio won five of nine comparisons on one date. |
+| [T-677 · Stereo delay and level](stereo-lead.md) | Obtain calibrated stereo recordings with verified timing and at least 12 changed forecasts across independent deployments. |
+| [T-679 · Spectral runs](streak.md) | Test new dates with labels computed on truncated audio. |
+| [T-680 · Opening shapes across areas](crossclan.md) | Test new encounters with clan labels assigned without using target repertoires. |
+| [T-690 · Matched donor histories](donorpairs.md) | Determine clans without using the test repertoire on new surveys. |
+| [T-692 · Spectral change location](hinge.md) | Use new dates with labels assigned blind to gap lengths. |
+| [T-694 · Masked continuation matching](spliced.md) | Check additional dates with independent continuation labels. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
