@@ -60,3 +60,12 @@ instead of the geometric mean interval. Check timing of call starts
 with three linked calls per side (two successive inter-onset periods).
 Remove each date from primary comparisons, inspect dominant date
 and the 0/17 result under rotations by role within section.
+
+## After secondary cadence result
+
+Mean absolute log-period sum .254 vs .277 but 62 opposite vs 64.17.
+Separate magnitude clustering (sum of absolute changes) and sign
+balance. Compare cancellation min(abs(x),abs(y)) when opposite,
+identify contribution of the biggest groups, date deletion and
+1999 pair rotations. Verify exact shifts on primary intervals
+and joint changes. Check preceding B types behind matched rates.
