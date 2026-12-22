@@ -85,3 +85,16 @@ rm "$wave" "$pulse"
 ```
 
 A separate implementation on the same extracted data reproduced the primary counts.
+
+## Stronger control after review
+
+[@yesetsissenov suggested](https://github.com/DenisSergeevitch/whales2human/pull/1399#issuecomment-7955268312)
+matching the strongest delay directly to the nearest training median
+in #1399. On this same forward split the nearest rule yields eight ties.
+Giving half credit yields 76/103 and 68.36% mean daily accuracy versus
+71/103 and 67.64% for the profile. Lower ID first gives 80/103 (75.91%)
+and higher ID first 72/103 (60.80%). See the T-1399 replay below.
+The planned gain over timing stands. Extra complexity over a single
+delay is unsupported.
+
+Run the [review checks](https://github.com/alitsvin/whales2human/blob/2a43d2c8328a99713644f3a027bfd279f8c2ff11/experiments/id_pulse_checks.py) alongside the pinned id_pulse.py, passing the same data root and waveform script. Read the earlier-only section.
