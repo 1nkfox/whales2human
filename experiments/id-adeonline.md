@@ -239,3 +239,5 @@ Use the same cache and environment as the [primary replay](id-adeonline-replay.m
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_adeonline_neither.py ../inputs/adeonline-data
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_adeonline_roll.py ../inputs/ADEON ../inputs/adeonline-data
 ```
+
+[Feedback order check](id-adeonline-order.md) · Restoring recency order reduced exact blocks on both sets.
