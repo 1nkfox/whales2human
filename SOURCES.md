@@ -779,6 +779,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#881](https://github.com/DenisSergeevitch/whales2human/pull/881) | [T-881](theories/failed/skew-sign.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) and [S02 v2](#s02-pacific-codas) four-click intervals, type, date, region and file or group to reconstruct which of the first two intervals was longer using their sum and the last interval. No raw calls included. |
 | 2026-12-21 | @weals-theater · [#882](https://github.com/DenisSergeevitch/whales2human/pull/882) | [T-882](theories/failed/file-vote.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) four-click intervals, type, date, region and file or group to compare pooled, date, file and reassigned file medians in log interval space. No raw calls included. |
 | 2026-12-21 | @weals-theater · [#893](https://github.com/DenisSergeevitch/whales2human/pull/893) | [T-893](theories/failed/crossings.md) | Use the first five gaps, dates and available counts from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas) for six timing transfers. No labels or raw calls included. |
+| 2026-12-21 | @weals-theater · [#898](https://github.com/DenisSergeevitch/whales2human/pull/898) | [T-898](theories/failed/pair-ratio.md) | First six positive intervals and dates of calls with at least seven marks from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Forecast a log ratio comparison and borrow whole pairs. No source data included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4470,6 +4471,12 @@ No raw rows or coordinates are distributed.
 
 [T-893](theories/failed/crossings.md) tests predictions of click six
 using the first five gaps and dates. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
+
+[T-898](theories/failed/pair-ratio.md) tests third-pair forecasts using
+the first six gaps and dates. Reuses the source ID in
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 No raw rows or coordinates are distributed.

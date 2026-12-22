@@ -1379,3 +1379,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#893](https://github.com/DenisSergeevitch/whales2human/pull/893). No discovery changed. [Five transfer rules](theories/failed/crossings.md) condition on click six and provide no evidence about an ending or a listener.*
 
+*Reviewed 2026-12-21 in [#898](https://github.com/DenisSergeevitch/whales2human/pull/898). No discovery changed. [Predicting a third interval ratio](theories/failed/pair-ratio.md) requires a seven-click series and does not establish a response or a continuation forecast.*
+

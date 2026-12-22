@@ -23830,3 +23830,31 @@ Case rows identify CSV line, date and stronger cue vs donor loss.
 Use a new F with `--dates` for each date's six losses. The checker
 compares 323,800 donor positions and all forecasts. Keep F private.
 
+## Third interval ratio
+
+[T-898 plan](pair-ratio-plan.md) · [Report](../theories/failed/pair-ratio.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas). F and H
+must be two new private TSV paths outside Git. Tested with Python
+3.14 and NumPy 2.5.5. Both scripts check source SHA-256.
+
+```sh
+python3 -IB experiments/pair_ratio.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/pair_ratio_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/pair_ratio.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/pair_ratio_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+Expect 961, 6,485, 464 and 132 calls in the main analysis. Output
+columns after the two archives and support flag are initial base
+and cue, stronger base and cue, reversed cue, equal future intervals,
+donor median, then stronger base and cue on substitute outcomes.
+Gain rows print mean, bootstrap limits, omission extrema and number
+of positive dates. Individual misses use the original CSV line.
+For daily losses add `--dates` to the primary with a new output path.
+The checker compares every prediction and all 25 donor lines per
+test row. The donor median has lower overall error in every transfer.
+
