@@ -27,3 +27,11 @@ within-date profile shuffles (seed 105). Otherwise retire this rule.
 Shuffles may break rhythm associations. Echoes and acoustic annotation
 can mimic identity. A positive result needs independent localization
 and receiver transfer before use. Replay via experiments/id_pulse.py.
+
+## Post-score sensitivity
+
+After seeing 72.12% versus 38.84%, audit per-ID hits, equal weighting
+of IDs within each date, and deletion of each available training date
+with refitting. Keep the original test folds and rows, skip the held
+date itself if deleted, and require every remaining target still has
+training examples. Report the full range without changing the primary rule.
