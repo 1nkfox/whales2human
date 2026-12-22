@@ -792,6 +792,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#953](https://github.com/DenisSergeevitch/whales2human/pull/953) | [T02](theories/failed/overdue-travel.md) | Rebuild #832 decisions on both 2017 3S pairs from [S429C](#s429c-click-times-of-tagged-sperm-whales) and check travel time using [S299R](#s299r-regular-search-trains) train positions and the T-119 clocks. Substitute [S148M](#s148m-norwegian-minute-records) elapsed time, depth_first, Lat and Lon in mtab on the b devices for the nine flagged returns. Check availability on the a devices. For the two 182a cases test a common clock using S429C event depths and all S299R positions across the interval. Read the plotting scales and CEE03 times in [S101T](#s101t-paired-tag-times) for a sound speed sensitivity. |
 | 2026-12-21 | @Shalimov04 · [#956](https://github.com/DenisSergeevitch/whales2human/pull/956) | [T-956](theories/failed/tempo-return.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison), [S299R](#s299r-regular-search-trains). Reuse [T-127](theories/failed/search-time.md) clock offsets and [T-119](theories/failed/buzz-peaks.md) runs. Pair buzz rates and prior motion with waits to regular trains. Check onset positions for timing. [Prior tests](#s956p-prior-pause-tests). |
 | 2026-12-21 | @weals-theater · [#962](https://github.com/DenisSergeevitch/whales2human/pull/962) | [T-962](theories/current/click-rounding.md) | Compare rounding of gaps and cumulative times on [Beguš S03](#s03-galapagos-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Gubnitsky et al. S04](#s04-may-recordings) first sheets. Use dates, counts, intervals and marked times. No original rows distributed. |
+| 2026-12-21 | @weals-theater · [#963](https://github.com/DenisSergeevitch/whales2human/pull/963) | [T-963](theories/current/foreign-endings.md) | Use dates, counts where available and six intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Compare every eligible training ending with each test opening. Exclude GAL dates in a Pacific sensitivity. No source rows distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4652,6 +4653,12 @@ No raw rows or coordinates are distributed.
 up to seven intervals for measurement sensitivity. Reuses the ID from
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782).
 No source rows or coordinates are distributed.
+
+[T-963](theories/current/foreign-endings.md) tests assignments using
+the first six intervals and dates. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
 
 ## S892R Individual clocks
 

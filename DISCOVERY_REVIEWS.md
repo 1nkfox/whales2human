@@ -1405,3 +1405,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#962](https://github.com/DenisSergeevitch/whales2human/pull/962). No discovery changed. [Rounding click times](theories/current/click-rounding.md) tests precision sensitivity within annotated calls. It cannot identify a biological timing rule or a recipient.*
 
+*Reviewed 2026-12-21 in [#963](https://github.com/DenisSergeevitch/whales2human/pull/963). No discovery changed. [All training endings](theories/current/foreign-endings.md) leaves unique gap assignments open on reused dates and makes no inference about the listener.*
+
