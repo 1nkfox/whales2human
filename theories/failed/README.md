@@ -4,7 +4,6 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-1158 · Updating opening forecasts](opening-updates.md) | Across 487 starting calls on nine dates, reusing the original error after updating tempo increased absolute log error by 0.184 points over steps two through four. | Compare fixed rapid updates with copying on new streams with stable recording coverage. |
 | [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
 | [T02 · Disagreement cancels a change of pace](veto.md) | Third-click error rose from 16.74 to 17.30 ms. | Measure arrivals and prior movement independently. |
 | [T02 · Disagreement predicts reversal](reversal.md) | No common cue weight met both motion-adjusted criteria on 48 later turns. | Test the gain over B's recent reversal rate on localized pairs. |
@@ -167,6 +166,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-358 · Caribbean dialect and depth](clan-depth.md) | Adding the opening's resemblance to EC1 raised ten-second depth displacement error on seven dates combined and on a separate day. | Check whether the new calls even fall within the training range. |
 | [T-372 Trio activity](trio-effort.md) | Nearer in depth ranked correctly 44/96 times after a feeding mark vs 53/96 controls. | Measure arrival and range to both companions on new days. |
 | [T-52 · Uneven spacing carries over to the next voice](regularity.md) | The added measurement increased error on four of six dates. | Compare with simple repetition and bound how much a correction toward the other voice could save. |
+| [T-1158 · Updating opening forecasts](opening-updates.md) | Across 487 starting calls on nine dates, reusing the original error after updating tempo increased absolute log error by 0.184 points over steps two through four. | Compare fixed rapid updates with copying on new streams with stable recording coverage. |
 | [T01 · Fast openings forecast the wearer's pitch over five seconds](recipient-pitch.md) | Gain 0.239° vs 0.25° required. Unchanged pitch did better. Half of local shifts did as well. | A lower pitch can still be nose up. Check both endpoints. |
 | [T-51 · Two close starts predict a third role next](thirdvoice.md) | Adding a 250 ms cutoff raised date-averaged error from 0.164423 to 0.166424. | Account for recent outside participation, continuous delay and who is still clicking. |
 | [T-583 · Opposite opening changes](contrary-openings.md) | The opening update helped on development but lost on both later dates with choices. | Require localized callers and multiple dates where both candidates return. |
