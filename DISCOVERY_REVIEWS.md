@@ -1970,6 +1970,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #321](https://github.com/DenisSergeevitch/whales2human/pull/321). No discovery changed. The [glider example](theories/current/glider.md) had one projected collision and no independent source identities. Moving one centre a pixel changed the outcome.*
 2026-12-22 · [#1248](https://github.com/DenisSergeevitch/whales2human/pull/1248) · No discovery changed. [T-1248 Two minutes after one buzz](theories/failed/same-buzz.md) increased error on three deployments separate from #1241. The later-peak contrast reversed in a small separated-window check. No verified listener response or progress change.
+*Reviewed 2026-12-20 in [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305). No discovery changed. The [calf depth forecast](theories/failed/jocasta.md) failed against existing motion. The 133a time discrepancy concerns a different deployment from the five-click discovery.*
+*Reviewed 2026-12-20 in [PR #365](https://github.com/DenisSergeevitch/whales2human/pull/365). No discovery changed. [The Azores break forecast](theories/failed/azores-angles.md) lost on four dates after restricting inputs to earlier columns.*
 
 *Reviewed 2026-12-22 in [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) by @rtalyutin. No discovery changed. The [follower comparison](theories/current/follower-age.md) split 9 to 8 on 19 disagreements with turn order. Two qualifying dates cannot establish a delay effect.*
 
