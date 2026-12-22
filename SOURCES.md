@@ -394,6 +394,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#340](https://github.com/DenisSergeevitch/whales2human/pull/340) | [T-340 Azores controls](theories/current/azores-decoys.md) | [S340A](#s340a-azores-dive-segments), [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments). Match nonconcurrent Azores minutes to Norway baseline histories. Reuse [#164](https://github.com/DenisSergeevitch/whales2human/pull/164) timing and wearer assignments, mtab ind, datetime, BUZZ_pres, depth_first and fitBool_baseline on 241a/b, 244a, 245a, 255b/c and 259a/b. |
 | 2026-12-20 | @ildarshidullin-png · [#342](https://github.com/DenisSergeevitch/whales2human/pull/342) | [T-342](theories/current/sonar-restart.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160) for UTC minute starts, buzz flags, depth, strokes, baseline and exposure fields. Match active intervals, use completed bins and fit on other paired experiments. Check deployment and session assignments against [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) after [#164](https://github.com/DenisSergeevitch/whales2human/pull/164). |
 | 2026-12-20 | @tsodus · [PR #347](https://github.com/DenisSergeevitch/whales2human/pull/347) | [T01 · turn back](theories/failed/buzz-turnback.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) and [S164F](#s164f-double-deployments) via [#164](https://github.com/DenisSergeevitch/whales2human/pull/164): original one-minute depth, wearer buzz flags, timestamps and baseline masks for four distinct pairs; no data or upstream code redistributed. |
+| 2026-12-21 | @Waland2 · [#371](https://github.com/DenisSergeevitch/whales2human/pull/371) | [T-371](theories/failed/calf-gap.md) | Reuse [S-T18](#s-t18-tag-wearers), Table 1 and Fig. 3, calf A. Match within-click pulse spacing to arrival angles and levels, forecast the next calf-like mark, check surface delays against depth. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1314,6 +1315,20 @@ life stages for calves R, A and J. We read vector paths for depth and
 sound periods in Fig. 1a–c and compare the same A dives with Fig. 3a–h,
 including the pulse spacing within clicks. Only original code and
 derived comparisons are included. The copyright above remains in force.
+
+[T-371](theories/failed/calf-gap.md) uses Table 1, the age and source
+methods and [Figure 3](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=6)
+for calf A's four magnified dives on 24 April 2016. Author copy SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Credit the Dominica Sperm Whale Project and Tønnesen and colleagues
+for field observations, tag recordings, click detection, visual checks
+and measurements. Same plots as [#289](https://github.com/DenisSergeevitch/whales2human/pull/289),
+which supplies the earlier mark count for comparison. The joins, forecasts
+and echo screen at the paper's nominal 1,500 m/s are our reanalysis.
+Publisher copyright as above. No PDF, traces or source tables redistributed.
+Credit [@vezmenov's independent prefix check](https://github.com/DenisSergeevitch/whales2human/pull/371#issuecomment-7895067316)
+for identifying the close pair in panel g and the level convention.
+The review sensitivities use the same S-T18 paper.
 
 ## S-Schulz-2008
 

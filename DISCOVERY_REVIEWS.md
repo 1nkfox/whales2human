@@ -628,3 +628,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-20 · @tsodus · [PR #347](https://github.com/DenisSergeevitch/whales2human/pull/347). No discovery changed. The [turn-back forecast](theories/failed/buzz-turnback.md) failed its fixed predictive test; these reused 2019 pairs do not change any existing replicated finding.*
 
+*Reviewed 2026-12-21 in [#371](https://github.com/DenisSergeevitch/whales2human/pull/371). No discovery changed. The [delay forecast](theories/failed/calf-gap.md) lost on 11 calf echolocation returns. W03 concerns the start of social calls.*
+
