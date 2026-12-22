@@ -1,0 +1,18 @@
+systematic, within date: 387 trains, 40 groups with two sizes, units A, F&U, J, R, S, V, Z
+  slope -0.088 log pace per ms, unit jackknife se 0.020, one-sided p 0.9844 (slower), 0.0234 (faster)
+  without A -0.077, F&U -0.090, J -0.086, R -0.085, S -0.084, V -0.105, Z -0.086
+systematic, within date, 2.7 ms and up: 305 trains, 35 groups with two sizes, units A, F&U, J, R, S, V, Z
+  slope +0.019 log pace per ms, unit jackknife se 0.016, one-sided p 0.1250 (slower), 0.8828 (faster)
+  without A +0.019, F&U +0.011, J +0.026, R +0.030, S +0.020, V +0.012, Z +0.017
+systematic, within recording: 387 trains, 84 groups with two sizes, units A, F&U, J, R, S, V, Z
+  slope -0.010 log pace per ms, unit jackknife se 0.038, one-sided p 0.6406 (slower), 0.3672 (faster)
+  without A -0.045, F&U -0.012, J +0.009, R -0.000, S -0.003, V -0.011, Z -0.010
+first clicks, within date: 268 trains, 36 groups with two sizes, units A, F&U, J, R, V
+  slope +0.089 log pace per ms, unit jackknife se 0.024, one-sided p 0.0938 (slower), 0.9375 (faster)
+  without A +0.081, F&U +0.065, J +0.095, R +0.097, V +0.094
+first clicks, within date, 2.7 ms and up: 211 trains, 32 groups with two sizes, units A, F&U, J, R, V
+  slope -0.206 log pace per ms, unit jackknife se 0.086, one-sided p 0.9375 (slower), 0.0938 (faster)
+  without A -0.269, F&U -0.211, J -0.142, R -0.184, V -0.230
+first clicks, within recording: 268 trains, 45 groups with two sizes, units A, F&U, J, R, V
+  slope -0.130 log pace per ms, unit jackknife se 0.200, one-sided p 0.7188 (slower), 0.3125 (faster)
+  without A -0.202, F&U -0.280, J -0.088, R +0.015, V -0.150
