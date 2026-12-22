@@ -43,3 +43,27 @@ to R+P versus R. Treat the all-frame check as descriptive.
 Weak background prediction cannot rule out click-specific channel
 effects or acoustic label construction. Next seek independently
 localized calls recorded simultaneously on different receivers.
+
+## Post-score review checks
+
+@DenisSergeevitch independently reproduced the original results and
+reported 37.86% always guessing 5560, 122/190 clips with a detection
+in the background interval and a smaller gain under a 300-tree forest.
+Those results are known before this replay. Leave the frozen logistic
+criteria intact. Use exactly the same six held dates and scored rows.
+
+Report errors for the reviewer-selected constant 5560 and the majority
+label fitted on each training fold (lowest numeric ID on ties). Count
+clips with any original detector peak in [50,350) ms, then among the
+15 retained quiet frames, using peak centers without further filtering.
+No exclusions. Neither peaks nor labels verify an emitter.
+
+Use B, R, RB, RP and RBP as above with the quiet features. Fit a fresh
+training-only StandardScaler per fold and feature set. Use scikit-learn
+0.22.2.post1 RandomForestClassifier, n_estimators=300, max_features='sqrt',
+n_jobs=1, class_weight=None, random_state in 1, 2, 3, otherwise defaults.
+Also repeat the original logistic fit without class weighting to separate
+a change of learner from a change of weights. Report daily errors and
+equal-date means including each seed's RBP minus RB. No seed selection
+or new decision threshold. These checks assess model dependence on
+the same material. Seeds do not create independent tests.
