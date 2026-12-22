@@ -37790,3 +37790,17 @@ python3 -I experiments/pace_bracket_check.py "$D/retagged.csv" --unique
 
 Run in order for checksum verification. Views give annotated start ranges in microseconds. Cases give tag, A and X CSV lines including header, lead in microseconds and absolute errors in ms (midpoint, latest, cue). Expect 173 starts, 14 dates, 46.81 / 35.98 / 46.11 ms before the stricter guard. Independent recount agrees. Excluding records with tied starts leaves 113.
 
+## After tagging
+
+[Result](../theories/current/after-tagging.md) · [Plan](after-tagging/plan.md) · [Expected output](after-tagging/output.txt).
+Needs the 13 files named in [inputs.sha256](after-tagging/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/after-tagging
+"$P" $E/after_tagging.py "$D/S06" --plan
+"$P" $E/after_tagging.py "$D/S06"
+"$P" $E/checks.py "$D/S06"
+"$P" $E/recount.py "$D/S06"
+```
+
+Expect 6 joint departures from hour 3 on, p .0009.
