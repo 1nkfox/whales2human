@@ -43,6 +43,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
+| [T02 · Warning expiry](warning-expiry.md) | Test both sides of the projected return time repeatedly within independently localized pairs. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
 | [T01 · Partner call and strokes](partner-fluke.md) | Two-tag days on which the caller is still and the listener is gliding, with callers checked by voice. |
 | [T-124 · Reply gap](reply-gap.md) | The direction split of reply timing, frozen, on tags outside S19A, with caller–listener distance. |
