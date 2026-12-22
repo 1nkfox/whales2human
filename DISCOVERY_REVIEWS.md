@@ -1195,3 +1195,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1025](https://github.com/DenisSergeevitch/whales2human/pull/1025). No discovery changed. [Interior order](theories/failed/inner-order.md) shows that two local joins can defeat full-pattern comparisons against an artificial alternative.*
 
+*Reviewed 2026-12-21 in [#1026](https://github.com/DenisSergeevitch/whales2human/pull/1026) (owner @Waland2). No discovery changed. The [fourth-click dialect update](theories/failed/clan-pause.md) raised movement forecast error on both EC1 samples. On the single EC2 date it lost to repeating recent movement. The [between-call test](theories/failed/clan-pause.md#does-a-change-between-calls-help) also failed. Seven more EC2 dates tested acoustic resemblance alone. No listener check passed.*
+

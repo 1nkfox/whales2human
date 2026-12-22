@@ -683,6 +683,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @egbred · [#1011](https://github.com/DenisSergeevitch/whales2human/pull/1011) | [T-1011 · S07 clip crops](experiments/s07-join-audit/README.md) | Reuse all 1,501 [S07](#s07-wham-clips) WAVs at `a2e5d6d` (inventory digest as in T-133) and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` (`Date`, `nClicks`, `Duration`, `ICI1`–`ICI9`, `codaNUM2018`) to test whether each clip holds the coda of the row paired with it by length and order. Detected click times are matched to the row and to decoy rows; a row-free test ranks the envelope at the crop edges. A reviewer check added after review (exploratory) also reads `CodaType` to compare rows of the paired type and date. The 1,403 clip-to-row locators are committed in `experiments/s07-join-audit/clip-rows.csv`; six of them (clips 818, 1061–1065) were corrected after review. Zer0dot's `join.csv` ([S207R](#s207r-artifact-audit), checksum-verified) is read as data for comparison only, and `experiments/fourth-by-day.csv` for the W04 locator check. Credits the symptoms recorded in [#133](https://github.com/DenisSergeevitch/whales2human/pull/133) and [#162](https://github.com/DenisSergeevitch/whales2human/pull/162), T-133's displaced-window design and #162's proposed crop-edge check, and the shared-audio pairs of [#83](https://github.com/DenisSergeevitch/whales2human/pull/83), reproduced with our own code. Adds the caveat under S07 and a note under S207R. No audio, table rows or third-party code redistributed. |
 | 2026-12-21 | @weals-theater · [#1018](https://github.com/DenisSergeevitch/whales2human/pull/1018) | [T-39 deployment audit](theories/current/paired-records.md) | [S-PAIR-RECORDS](#s-pair-records-deployment-inventories). Compare PANGAEA 964726 and 968456 event headers, dive IDs, depths and buzz counts against Oliveira Table 3. Check Guerra attachment times, Marques click coverage and Burslem field IDs. Reuse after [#300](https://github.com/DenisSergeevitch/whales2human/pull/300), [#340](https://github.com/DenisSergeevitch/whales2human/pull/340) and [#429](https://github.com/DenisSergeevitch/whales2human/pull/429). |
 | 2026-12-21 | @weals-theater · [#1025](https://github.com/DenisSergeevitch/whales2human/pull/1025) | [T-1025](theories/failed/inner-order.md) | Reuse [Sharma et al. S01](#s01-dominica-dialogues) and [Hersh et al. S02](#s02-pacific-codas) dates and first six gaps to distinguish recorded order from reversal of the four interior gaps. No source rows shared. |
+| 2026-12-21 | @Waland2 · [#1026](https://github.com/DenisSergeevitch/whales2human/pull/1026) | [T-1026](theories/failed/clan-pause.md) | Reuse [S01](#s01-dominica-dialogues) catalogue keys 1–4930 for unit and date weighted reference gaps, later keys for clan labels and dialogues for section and [T-297](theories/current/pair-range.md) pair checks. As in [T-366](theories/failed/local-turn.md), reuse [S19A](#s19a-retagged-deployment) focal roles, names, times and gaps for credit and histories. Extend to six spent dates for fixed replay. [S06](#s06-depth-and-posture) v2 A, fs, p and pitch on [13 views](experiments/README.md#t-1026-clan-dialect-and-movement) for activity and earlier movement. [S18](#s18-tag-fields) for tag fields, [S24G](#s24g-identity-cues) and [S28V](#s28v-caribbean-repertoires) for dialect context only. No source data bundled. |
+| 2026-12-21 | @Waland2 · [#1026](https://github.com/DenisSergeevitch/whales2human/pull/1026) | [T-1026 follow-up](theories/failed/clan-pause.md#does-a-change-between-calls-help) | Reuse the [original windows](theories/failed/clan-pause.md#what-happened-to-the-tag-wearer) from [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S06](#s06-depth-and-posture) and [S18](#s18-tag-fields). Match successive openings by section and local role. Audit EC2 fields and counts in [S82R](#s82r-recording-identifiers). Test fourth-click fit on 2018–20 [S28V](#s28v-caribbean-repertoires) FULL openings by FVUnit and date with [S358G](#s358g-unit-labels) and Tables S2–S3. No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1346,6 +1348,13 @@ and terms. Read Date, Tag, REC, TsTo, Focal, nClicks and inter-click
 intervals in `allcodas`, plus binary URN on prior focal marks as a
 forecast input. This class does not measure receiver exposure at
 the later call. The weighting test is our reanalysis.
+
+
+[T-1026](theories/failed/clan-pause.md#what-do-the-additional-ec2-dates-establish)
+checks `allcodas` for all 949 EC2 catalogue keys in S01. Compare dates,
+units, IDN and click counts, look for Tag, TsTo, Focal and Whale, and
+check REC and starts against S19A on 103a. Read ICI3 for one count
+discrepancy. No independent recording inferred from this join.
 
 ## S131S Coda matching study
 
@@ -2288,6 +2297,14 @@ and [S19A](#s19a-retagged-deployment).
   SHA-256 `a88ea7e59f682472efe14892d858a30d293a53fcc6bdb17561eafcccaed83408`.
   Vachon et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   No source tables or figures redistributed.
+
+[T-1026](theories/failed/clan-pause.md#what-do-the-additional-ec2-dates-establish)
+uses FULL date, REC, FVUnit, NumClicks and ICI1–3. As in
+[T-358](theories/failed/clan-depth.md), compare A, J, N and K from
+2019–20 with historical [unit labels](#s358g-unit-labels). Use Tables
+S2 and S3 to extend the EC2 audit to H and X, 2018–19. The reference
+openings are from S01. We derived unit and date means. No call
+sequence or attribution to individual animals from this catalogue.
 
 ### S28V Caribbean codas
 
