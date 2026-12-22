@@ -18,9 +18,14 @@ DEV = "106a 114b 119a 061b 078a 085a 090b".split()
 LATER = "091a 097a 100a 103a 115b 133a 134a".split()
 ALT = ["091b","097a","100b",*LATER[3:]]
 CUTOFF = dict(zip(DEV,[(v-30)*S for v in (30655,23390,33470,26830,35600,34260,32485)]))
-BASE = "1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b"
+BASE = "95773d4471f83667d20babb1b9ce86c4fd0092492261ef60872dd8bbdd0ee47c"
 S19 = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
-AUDIO = "79b905ad4ea01a7eb9f2bc1d3777592b3ef12242848f2f08089458058c8f8a86"
+AUDIO = "e3eff854f5fff4db047b217773026cb4b86886f9bf739eb22f6790721c73ddcd"
+FILES = tuple(f"{tag}_Coda_{part}"
+              for tag, parts in (("sw140a",(2,3,15,16)),
+                                 ("sw140b",(7,8,11,12,13,14,25,27,28,30,31,33,36,38)),
+                                 ("sw143a",range(1,10)))
+              for part in parts)
 OMIT = {"sw140b_Coda_27","sw143a_Coda_8"}
 
 
@@ -37,9 +42,24 @@ def checked(path, expected):
     return raw
 
 
-def manifest(name,digest):
-    raw = checked(Path(__file__).with_name(name),digest)
-    return {path:h for h,path in map(str.split,raw.decode("ascii").splitlines())}
+def manifest(name,needed,digest):
+    """Pin only the requested rows. Reject duplicate or missing paths."""
+    path = Path(__file__).with_name(name)
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size<=3_000_000,
+            "Expected a regular study manifest")
+    pins = {}
+    for line in path.read_bytes().splitlines():
+        fields = line.split(maxsplit=1)
+        if len(fields)!=2:
+            continue
+        key = fields[1].rstrip().decode("utf-8")
+        if key in needed:
+            require(key not in pins,"Duplicate study input")
+            pins[key] = fields[0].decode("ascii")
+    require(pins.keys()==needed,"Missing study input")
+    rows = "".join(f"{pins[k]}  {k}\n" for k in sorted(pins))
+    require(sha256(rows.encode("ascii")).hexdigest()==digest,"Study checksum mismatch")
+    return pins
 
 
 def u16(b,p):
@@ -168,12 +188,9 @@ def us(x):
 
 
 def may(root):
-    pins = manifest("inputs.sha256",BASE)
-    audio = manifest("may-audio.sha256",AUDIO)
+    pins = manifest("inputs.sha256",{"S04/"+x+".xls" for x in FILES},BASE)
     timelines,stops = {},{}
     for file,h in sorted(pins.items()):
-        if not file.startswith("S04/") or not file.endswith(".xls"):
-            continue
         path = root/file
         grid = cells(workbook(checked(path,h)))
         if not all(v.get(1) in (0,1) for v in grid.values()):
@@ -185,6 +202,8 @@ def may(root):
             require(marks and marks[0]>=0 and marks==tuple(sorted(marks)))
             rows.append((j+1,name,int(v[1]),marks))
         timelines[name] = rows
+    audio = manifest("may-audio.sha256",{"S04/"+x+".flac" for x in timelines},AUDIO)
+    for name in timelines:
         flac = "S04/"+name+".flac"
         stops[name] = duration(root/flac,audio[flac])
     chosen = [r for f,rows in timelines.items() if f not in OMIT for r in rows]
