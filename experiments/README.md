@@ -15438,3 +15438,25 @@ allowing arbitrary subsets. The reciprocal example prints pauses of
 to nanoseconds for arithmetic, without implying measurement precision.
 No manual selection after download.
 
+## Paired clan labels
+
+[T-659](../theories/current/clan-pairs.md) compares two assignments
+of the same two earlier timing patterns, followed by a shared reference.
+Use [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas). Standard
+library only, Python 3.11+.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S02"
+curl -fLsS 'https://osf.io/download/9hwmj/?version=2' -o "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/clan_pairs.py "$D/S02/pacific_coda_data.csv" --details
+~~~
+
+Expect 43 same-area tests across six year pairs, 38 favoring retained
+labels. Losses are 0.009164 kept, 0.015414 swapped and 0.009627 shared.
+The 89 different-area tests give 0.016355, 0.020578 and 0.013025.
+Detail rows give mode, earlier and later years, area codes, clan pair,
+type (longest gap position in coarse mode), count, three losses and
+four lists of input lines by year then clan (header = 1). Omit
+`--details` for summaries. No manual exclusions.
+

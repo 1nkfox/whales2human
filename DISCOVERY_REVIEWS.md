@@ -795,3 +795,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#658](https://github.com/DenisSergeevitch/whales2human/pull/658). No discovery changed. [T-658](theories/failed/row-splice.md) finds no complete two-row repair. A post hoc reversal of overlap in annotations leaves sources unresolved.*
 
+*Reviewed 2026-12-21 in [#659](https://github.com/DenisSergeevitch/whales2human/pull/659). No discovery changed. [Within-type timing](theories/current/clan-pairs.md) favored keeping clan labels over swapping in an already classified archive. It tests no launch endpoint, supplies no independent labels and adds no stage check.*
+
