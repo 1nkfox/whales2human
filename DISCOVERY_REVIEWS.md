@@ -1422,6 +1422,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [PR #1061](https://github.com/DenisSergeevitch/whales2human/pull/1061). No discovery changed. [Two openings and the next voice](theories/failed/dialogue-unit.md) failed the planned two-panel forecast. Prior movement already classified all eight eligible [W02](discoveries/dive.md) cases correctly. The meaning of an exchange remains open.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #268](https://github.com/DenisSergeevitch/whales2human/pull/268). No discovery changed and the progress bar is unchanged. [When one whale changes coda type, does the next whale change too?](theories/failed/switch-contagion.md) is retired: corrected gain −0.00114 on 1/7 dates (frozen −0.00107 on 1/7) after review corrections. It is a second analysis of the recordings in [T-135](theories/failed/type-switch.md), not an independent result, and one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 by @artkruglov with OpenAI Codex in [#1063](https://github.com/DenisSergeevitch/whales2human/pull/1063). No discovery changed. In [T02 · Two listeners](theories/current/two-listeners.md), one later series had support on both tags, but none of the 73 windows had noise labels for both wearers. The proposed listener prediction remains untested.*
 
 *Reviewed 2026-12-22 in [#1112](https://github.com/DenisSergeevitch/whales2human/pull/1112). No discovery changed. [T02 · Joint settling](theories/current/joint-quiet.md) by @eugeneasib. One April window supplies 25 of the 31.25 points above shifted controls.*
