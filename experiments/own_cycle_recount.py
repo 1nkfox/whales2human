@@ -8,7 +8,7 @@ experiments/s04_biff.py (no xlrd).
 Inputs: a directory with the 27 launch S04 worksheets (experiments/inputs.sha256, prefix S04/)
 and sw140b_Coda_19/21/26.xls (experiments/sensor-shape.sha256). Every file is SHA-256-checked.
 
-    python3 -I experiments/own_cycle_recount.py DIR            # primary + all variants (~15 min)
+    python3 -I experiments/own_cycle_recount.py DIR            # primary + all variants (~8 min)
     python3 -I experiments/own_cycle_recount.py DIR --quick    # no rotation / shift / removal nulls
     python3 -I experiments/own_cycle_recount.py DIR --cases OUT.tsv   # also write the case table
     python3 -I experiments/own_cycle_recount.py --selftest
