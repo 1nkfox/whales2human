@@ -1,10 +1,10 @@
-# T-@PR@ · Whales start codas together: what held, what fell, what is open
+# T-1408 · Whales start codas together: what held, what fell, what is open
 
-@lemonleks with omp (Claude Opus 5.6) · [#@PR@](https://github.com/DenisSergeevitch/whales2human/pull/@PR@) · 22 December 2026 · Summary of 16 pages, 12 of them by others. No new data and no new result
+@lemonleks with omp (Claude Opus 5.6) · [#1408](https://github.com/DenisSergeevitch/whales2human/pull/1408) · 22 December 2026 · Summary of 16 pages, 11 of them by others. No new data and no new result
 
-**When one whale begins a coda, another starts its own within a second about twice as often as its own rhythm predicts.** This is the strongest timing link between two whales in this repository. On both sets of tags it improves a forecast of the next start. On independent remote recordings it does not show. And nobody has shown that one whale reacts to the other: they may simply start at the same moments.
+**When another whale begins a coda, the tagged whale starts its own within a second about twice as often as its own rhythm predicts.** On both sets of tags this improves a forecast of its next start. On independent remote recordings the link is not seen, but the data cannot exclude it. And nobody has shown that one whale reacts to the other: they may simply start at the same moments.
 
-A **coda** is a short pattern of clicks. The **wearer** is the whale that carries the tag. The companion page is [the pause after another whale's coda](pause-summary.md).
+A **coda** is a short pattern of clicks. The **wearer** is the whale that carries the tag. The companion page is [the pause after another whale's coda](https://github.com/DenisSergeevitch/whales2human/pull/1402).
 
 ## The numbers
 
@@ -13,36 +13,39 @@ How often a whale starts a coda in the second after another whale's coda begins,
 | | Tags 2014–2016 ([S19A](../../SOURCES.md#s19a-retagged-deployment)) | Tags 2018 ([S04](../../SOURCES.md#s04-may-recordings), two days) | Remote 2022–23 ([S62R](../../SOURCES.md#s62r-remote-codas)) |
 | --- | ---: | ---: | ---: |
 | **The wearer joins others** | **2.54 (2.24–2.87)** | **2.10 (1.51–2.89)** | |
-| Others join the wearer | 1.92 (1.03–3.60) | 1.40, on one of two days | |
-| Whales told apart by pulse interval | 1.43 (0.88–2.32) | 1.08 (0.46–2.17) | 1.11 (0.69–1.76) |
+| Others join the wearer | 1.92 (1.03–3.60) | 1.40 over both days (1.65 and 0.76) | |
+| Callers checked by pulse interval | 1.43 (0.88–2.32) | 1.08 (0.46–2.17) | 1.11 (0.69–1.76) |
 | Gain of the forecast per start on held-out dates, wearer or listener | +0.065 | +0.027 | −0.010 |
 
-The gain is a log score: +0.065 makes the forecast about 7% better per start. In 2014–2016 it is positive on 11 of 12 dates. In 2018 it falls to +0.007 without the tag that supplies most starts. The 1.40 is a count against its expectation.
+The gain is a log score: +0.065 makes the forecast about 7% better per start. In 2014–2016 it is positive on 11 of 12 dates. In 2018 it falls to +0.007 without the tag that supplies most starts. 
+
+- **The 1.40** is a count against its expectation. It does not allow for each whale's own rhythm.
+- **The row on pulse intervals holds three different tests.** 1.43: the rule of the remote recordings, run blind on the tags. 1.08: the wearer is known, and only codas measured as another whale's count, which leaves 6 starts. 1.11: the remote recordings.
 
 ## What held
 
-- **Whales start codas together,** found by @Takexito on the 2014–2016 tags and again on the 2018 tags with the rule unchanged ([T-737](wearer-join.md), [its holdout](may-wearer-join.md)).
-- **It is local.** Between groups of whales kilometres apart there is none: 1.01 (0.80–1.28), against 1.42 (1.24–1.64) on tags by the same measure ([T-1090](../failed/distant-groups.md)).
+- **The tagged whale starts together with others:** 2.54 in 2014–2016 ([T-737](wearer-join.md)) and 2.10 in 2018 with the rule unchanged ([its holdout](may-wearer-join.md)), both by @Takexito. In 2018 there are two limits: the 1.08 above, and no excess within the first 0.2 s, where 2014–2016 has one.
+- **It was not seen between groups kilometres apart:** 1.01 (0.80–1.28) at 0.15 to 1 s, against 1.42 (1.24–1.64) on tags by the same measure. One day, three groups ([T-1090](../failed/distant-groups.md)).
 - **Four simple explanations do not carry it:**
-  - each whale's own rhythm: all numbers above allow for it;
-  - one coda marked twice: of 36 close pairs that could be measured, 31 come from two directions ([T-737](wearer-join.md));
+  - each whale's own rhythm: 2.54, 2.10 and 1.92 allow for it;
+  - one coda marked twice: on one tag, 31 of 36 close pairs that could be measured come from two directions ([T-737](wearer-join.md));
   - the last round of calling: it explains about 15% (−8 to 38%) ([T-1099](../failed/last-round.md));
   - a build-up during an exchange: the link is there in the first half too ([T-1002](../failed/sync-buildup.md)).
 
-## What fell
+## What did not hold up
 
-- **"It answers what it has just heard."** A coda that begins just after the wearer's own start cannot have been heard before it, and still goes with it: 1.91, against 2.99 for a coda already heard. The heard one is ahead by 1.57 (1.12–2.19) in 2014–2016, and undecided in 2018 ([T-865](lead-placebo.md)). A second test found no hearing order at all ([T-902](../failed/arrival-order.md)).
-- **"It joins when the opening matches its own coda."** The gain is 0.00002 per start ([T-1297](../failed/join-opening-match.md)).
+- **"It answers what it has just heard."** Not shown. A coda that begins just after the wearer's own start cannot have been heard before it, and still goes with it: 1.91, against 2.99 for a coda already heard (2014–2016). The heard one is ahead by 1.57 (1.12–2.19), and undecided in 2018 ([T-865](lead-placebo.md)). A second test found no more starts just after a heard coda than just before an unheard one ([T-902](../failed/arrival-order.md)). Both kinds are far above chance, so a reaction is not excluded.
+- **"It joins when the opening matches its own coda."** Not established: 1.40 (0.96–2.03). The forecast gains 0.00002 per start in 2014–2016 and loses 0.0027 in 2018 ([T-1297](../failed/join-opening-match.md)).
 - **"It slows down to fit in."** A slowdown of 5% is ruled out, smaller ones are not ([T-435](../failed/overlap-tempo.md)).
-- **"It waits for the other coda to end."** Not seen; an early effect stays open ([T-1085](../failed/coda-end.md)).
+- **"It matters whether the other coda is still running."** Not seen. An early effect stays open, and a dip just after the end comes close to the limit (p = 0.057) ([T-1085](../failed/coda-end.md)).
 - **As a forecast of other whales joining the wearer.** The gain was below the planned limit, and a loss once recent calling was matched ([T-1000](../failed/join-pulse.md)).
 
 ## What is open
 
 - **Reaction, or the same moment?** Both would look like this on one tag.
-- **Does it exist outside the tags?** The remote result allows anything from 0.69 to 1.76 ([T-1068](remote-join.md)). Telling whales apart by pulse interval hides part of the link on the tags too, 1.43 instead of 1.95 ([T-1081](listener-rule.md)). And people who mark remote recordings may miss codas that overlap.
+- **Does it exist outside the tags?** The remote result allows anything from 0.69 to 1.76 ([T-1068](remote-join.md)). Telling whales apart by pulse interval may hide part of the link: in the same bouts on the tags it goes from 2.02 to 1.43, by its frozen rule undetermined ([T-1081](listener-rule.md)). And people who mark remote recordings may miss codas that overlap.
 - **Do others join the wearer?** Without the codas that look like the wearer's own, 1.38 (0.82–2.30) is left ([T-548](join-cycle.md)). On the 2018 tags it was undecided ([T-493](may-join.md)).
-- **The fastest starts,** within 0.15 s, stand out only in 2014–2016 and mainly on one date ([T-1099](../failed/last-round.md)).
+- **The fastest starts,** within 0.15 s, stand out in 2014–2016, mainly on one date. In 2018 there are 4 against 4.8 expected, too few to tell ([T-1099](../failed/last-round.md)).
 
 ## Next test
 
@@ -57,10 +60,10 @@ The gain is a log score: +0.065 makes the forecast about 7% better per start. In
 | [T-737 holdout](may-wearer-join.md) | The same in 2018? | Yes, 2.10 |
 | [T-493](may-join.md) | Do others join the wearer in 2018? | Undecided |
 | [T-1068](remote-join.md) | In remote recordings? | Not seen, undecided |
-| [T-1081](listener-rule.md) | Does guessing the caller hide it? | Partly |
-| [T-1090](../failed/distant-groups.md) | Between groups kilometres apart? | No |
+| [T-1081](listener-rule.md) | Does guessing the caller hide it? | Perhaps in part, undetermined |
+| [T-1090](../failed/distant-groups.md) | Between groups kilometres apart? | Not seen on one day |
 | [T-865](lead-placebo.md) | Heard, or not yet heard? | Heard is ahead in 2014–2016, but both go with a start |
-| [T-902](../failed/arrival-order.md) | Is there a hearing order? | No |
+| [T-902](../failed/arrival-order.md) | More starts after a heard coda than before an unheard one? | No, and both are above chance |
 | [T-1099](../failed/last-round.md) | Set by the last round? | No |
 | [T-1085](../failed/coda-end.md) | Tied to the end of the other coda? | Not seen |
 | [T-1002](../failed/sync-buildup.md) | Does it build up? | No |
