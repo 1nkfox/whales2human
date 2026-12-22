@@ -2039,6 +2039,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
+*Reviewed 2026-12-22 in [#1396](https://github.com/DenisSergeevitch/whales2human/pull/1396). No discovery changed. [Adding a feeding buzz](theories/failed/speed-swing.md) raised forecast error for changes in vertical speed on three of four reused pairs. No listener check passed or was withdrawn.*
+
 *Reviewed 2026-12-22 for [#1299](https://github.com/DenisSergeevitch/whales2human/pull/1299). No discovery changed. [T03 paired reversal](theories/current/w01-both-ends.md) favored the recorded direction on 14 of 15 non-tied dates. A directional annotation rule remains possible on these reused S02 rows, so W01 and the progress checks stay unchanged.*
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1356](https://github.com/DenisSergeevitch/whales2human/pull/1356).* No discovery changed. [W01 immediate return](theories/failed/w01-immediate-return.md) lost to halfway return on all 28 scored dates in reused S02. The contrast conditions on a later mark in the same annotation. No evidence check moved.
