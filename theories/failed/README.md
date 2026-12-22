@@ -319,5 +319,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-718 · After two starts by A, does B follow their opening order?](double-order.md) | Transferring half of A’s change raised absolute log error from .145577 to .163257 on 122 returns and from .118297 to .122215 on 28 later returns. | Test caller-specific amounts on new localized exchanges. |
 | [T-719 · Scale the closing gap](tempo-scale.md) | With Pacific type held fixed, scaling the last gap by the opening ratio scored .25740 error versus .22725 unchanged and .20663 using the square root. | Retest on independent bouts grouped without ending information. |
 | [T-721 · Does the next handoff preserve the pause from the last click?](pause-anchor.md) | On 43 disagreements the ending forecast missed by 847 ms versus 837 ms from onset. On ten later cases the errors were 1,228 and 1,168 ms. | Preselect large duration changes on new source-resolved exchanges. |
+| [T-722 · Switch after five seconds](stale-gap.md) | The switch raised first-gap error against the latest gap by 2.50 ms on seven development dates and 2.05 ms on six previously scored dates. | Check a fixed switch on fresh, continuously covered and independently assigned returns. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

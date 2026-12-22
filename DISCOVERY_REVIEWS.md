@@ -894,3 +894,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#721](https://github.com/DenisSergeevitch/whales2human/pull/721). No discovery changed. [T-721](theories/failed/pause-anchor.md) misses the handoff margin in development. Even the best mixture of the two clipped forecasts falls short.*
 
+*Reviewed 2026-12-21 in [#722](https://github.com/DenisSergeevitch/whales2human/pull/722). No discovery changed. [Switch after five seconds](theories/failed/stale-gap.md) failed its own T02 test. The forecast assumes local role at onset and only assesses returns already marked. W02 and W04 retain their original endpoints.*
+

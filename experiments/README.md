@@ -16582,3 +16582,15 @@ date counts, then the listed metrics. Row IDs count the header as 1.
 Remove `--details` to omit individual rows. Timing uses rounded
 nanoseconds for arithmetic only.
 
+## Stale gap
+
+[T-722 · Switch after five seconds](../theories/failed/stale-gap.md) · [plan](stale-gap-plan.md) · [script](stale_gap.py).
+
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogues, Sharma et al., DSWP and CETI at `7228c8e` (identical Zenodo copy, CC BY 4.0). Only existing release flags from `dive.py` use [S06](../SOURCES.md#s06-depth-and-posture), Jacobs et al. v2, CC BY 4.0. No raw files included. Set `CSV` to the S01 `sperm-whale-dialogues.csv` file. Use Python 3.11 or later, standard library. The script checks [pinned input hashes](inputs.sha256). No manual selection.
+
+```sh
+python3 -I experiments/stale_gap.py "$CSV" --rows
+```
+
+Expect 1,747 early cases and 276 later cases. Switch and latest errors are 27.518150 and 25.017002 ms early. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
+
