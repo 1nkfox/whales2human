@@ -138,3 +138,26 @@ independent fair signs would have one-sided probability 1/32. Report
 2^-k for k informative folds. Known support rules out confirmation.
 Replay with Python 3, NumPy and SciPy via
 `python3 -I experiments/five-brackets/audit.py D`.
+
+## 2026-12-23 · after scoring, before using Bout
+
+[T-1809](https://github.com/DenisSergeevitch/whales2human/pull/1809).
+The primary adjusted contrast was -0.02536, reversing without 061b.
+Only one mixed group overlapped before scoring, on 061b, and its
+crossing A lines 514 and 908 were over half an hour apart. REC may
+join separate episodes. As a sensitivity, repeat the binary range
+inventory on issued and scored cases adding exact nonempty S19A Bout
+of A to the grouping. Report unequal or missing labels. Filter the
+original brackets to those with the same nonempty A Bout across all
+three, without rematching or refitting, and report issue time spans.
+As in [#1317](../../theories/failed/unanswered.md), treat these labels
+as provisional. They are never forecast features.
+
+Also sharpen the monotone bound by requiring the expected number of
+changes among distinct complete-bracket issues in each four-key group
+to equal its observed number. For each monotone direction use all
+threshold steps including constants. For that group keep steps with
+the observed total and all two-step mixtures interpolating the total.
+Take the smallest and largest expected contrast and sum over groups.
+This is a post hoc calibration exercise, not a population constraint
+or test. Preserve the uncalibrated limits and primary score.
