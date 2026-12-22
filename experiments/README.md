@@ -6466,6 +6466,41 @@ python3 -I experiments/check_phase_witness.py "$D/witness.tsv" "$D/other.tsv"
 
 Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log lists every failure by row, counts by recording, clock perturbations, controls and mean absolute errors in ms. Both headerless tables give left and right B rows, k, left A row and j, left sign, right local A row and j, right sign, matched A flag, full match flag and left and right next B gaps in ns. Rows count the header and click indices start at one. Positive means late. NA means the right local gate failed or the following mark was unavailable. Optionally pass the [#242 pairs.txt file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_phase_witness.py to check all B keys and continuation flags.
 
+## Sudden movement after a coda
+
+[T-286](../theories/failed/sudden-move.md) · [Plan](sudden-move-plan.md) ·
+[S01](../SOURCES.md#s01-dominica-dialogues) · [S19A](../SOURCES.md#s19a-retagged-deployment) ·
+[S06](../SOURCES.md#s06-depth-and-posture) · [S18](../SOURCES.md#s18-tag-fields).
+Place both S01 CSVs, the S19A table and the 13 S06 files `sw14_106a`, `106b`,
+`119a`, `119b`, `sw15_078a`, `078b`, `078c`, `090a`, `090b`, `091a`, `091b`,
+`100a`, `100b` (`prh10.mat`) under `$D`. Both scripts verify SHA-256 against
+[inputs.sha256](inputs.sha256). No manual decisions.
+
+```sh
+python3 -m venv "$D/jerk-env"
+"$D/jerk-env/bin/python" -m pip install numpy==2.2.2 scipy==1.15.2
+"$D/jerk-env/bin/python" -I experiments/sudden_move.py "$D" --details
+"$D/jerk-env/bin/python" -I experiments/sudden_move_check.py "$D"
+```
+
+The scorer first runs a self-test showing that no sample after the moment
+can change a feature. Expect 109 flagged wearer rows; development
+**1,897 candidates = 391 retained + 1,126 absent sensor files + 14
+cross-view duplicates + 34 outside the span + 332 spacing**; date-mean
+Brier gain **−0.001344** (1/4 positive); pooled D **−0.0128**, 95%
+[−0.0754, +0.0449]; rotation p **0.710**; own-coda D +0.0579; verdict
+**FAILED**. `--details` lists each retained cue with its S01 row (header is
+row 1), REC, first and last click times, whether any wearer click is
+*annotated* from PRE to 2 s after the coda (S01 is partial, so 1 does not
+mean the wearer was silent) and the four window outcomes. The
+second implementation prints the same counts and contrasts. It minimizes
+the same ridge objective, `log loss + 0.5 × 1.0 × Σ slope²`, with L-BFGS-B
+instead of Newton steps. Its Brier gains agree with the scorer's within
+0.000003 (date mean −0.001343). An earlier version penalized twice as hard;
+its gains differed by up to 0.0005 (date mean −0.001333). Its bootstrap
+intervals differ slightly because it uses another seed. Tested with Python
+3.12.3, NumPy 2.2.2 and SciPy 1.15.2.
+
 ## Signed turns
 
 [T-309](../theories/failed/turn-sign.md) predicts the signed change in
