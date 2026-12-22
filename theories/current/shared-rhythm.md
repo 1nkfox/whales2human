@@ -73,3 +73,7 @@ The [order test](join-order.md) was inconclusive. A later timing check
 found 127 of 275 cued returns before click two against about 109 expected
 at equal elapsed time. Check the order with independently assigned starts
 and measure when each was recognizable.
+
+The [two-clock power check](phase-clock.md) asks a different question
+after the second click. On seven reused dates, the two periods limit a
+test of which cycle contains the next wearer start.
