@@ -50,3 +50,9 @@ Without changing the #1538 rule or any fold, replace only the 30 profile
 bins with aligned cepstrum, retaining its original single lag and rhythm.
 Apply to all types. Require the same joint thresholds and report the same
 chronological and 2007 controls separately. No new threshold or selection.
+
+## Agreement after seeing both separate results
+
+Issue a name only if the two frozen #1538 versions independently issue
+that same name. Require the original gates on the masked and earlier-only
+trials separately and at most one error on the 13 outsiders. No tuning.
