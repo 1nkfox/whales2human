@@ -1,4 +1,4 @@
-"""T-1146. Forecast lateral residual and bank on another turning tag."""
+"""T-1146. Forecast acceleration magnitude error scaled by bank and bank retention."""
 import csv
 import hashlib
 import math
