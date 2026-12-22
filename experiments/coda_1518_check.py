@@ -91,27 +91,27 @@ def reconstruct(panel,source):
         by_day = defaultdict(list)
         for (day,_), group in sorted(labels.items()):
             flags = [x[-1] for x in group]
-            for row,shifted in zip(group,flags[1:]+flags[:1]):
-                by_day[day].append((*row,shifted))
+            for row,shifted,previous in zip(group,flags[1:]+flags[:1],flags[-1:]+flags[:-1]):
+                by_day[day].append((*row,shifted,previous))
         diagnostic = []
         for day, test in sorted(by_day.items()):
             train = [r for d,records in by_day.items() if d!=day for r in records]
-            constrained = [Fraction() for _ in range(3)]
-            err = [Fraction() for _ in range(3)]
-            for loc,key,event,flag,shifted in test:
+            constrained = [Fraction() for _ in range(4)]
+            err = [Fraction() for _ in range(4)]
+            for loc,key,event,flag,shifted,previous in test:
                 sample = [r for r in train if r[1]==key]
                 def hits(v):
                     return sum(r[2]=="earlier" for r in v)
                 prior = Fraction(1+hits(sample),len(sample)+2)
                 forecast = [prior]
-                for idx,act in [(3,flag),(4,shifted)]:
+                for idx,act in [(3,flag),(4,shifted),(5,previous)]:
                     selected = [r for r in sample if r[idx]==act]
                     forecast.append((4*prior+hits(selected))/(4+len(selected)))
                 for j,value in enumerate(forecast):
                     if key[1]>1:
                         constrained[j] += (value-int(event=="earlier"))**2
                     err[j] += (value-int(event=="earlier"))**2
-                print("case",panel,rounded,day,*loc,event,flag,shifted,
+                print("case",panel,rounded,day,*loc,event,flag,shifted,previous,
                       *(f"{float(v):.8f}" for v in forecast))
             diagnostic.append([q/len(test) for q in constrained])
             print("day",panel,rounded,day,len(test),*(f"{float(q/len(test)):.8f}" for q in err))

@@ -124,8 +124,9 @@ def panel(rows, bad, rounded):
     print("filters",dict(filters))
     cases = []
     for (date,_), block in sorted(blocks.items()):
-        for (loc,cell,event,flag),decoy in zip(block,block[1:]+block[:1]):
-            cases.append((date,loc,cell,event,flag,decoy[-1]))
+        for i,(loc,cell,event,flag) in enumerate(block):
+            # Keep the original next-row control, then check the reverse shift.
+            cases.append((date,loc,cell,event,flag,block[(i+1)%len(block)][-1],block[i-1][-1]))
     return cases
 
 
@@ -135,19 +136,19 @@ def score(cases, panel_id, precision):
     diagnostic = []
     for d in sorted({r[0] for r in cases}):
         train = defaultdict(Counter)
-        for day,_,cell,event,x,z in cases:
+        for day,_,cell,event,x,z,prev in cases:
             if day != d:
-                for j,flag in enumerate((-1,x,z)):
+                for j,flag in enumerate((-1,x,z,prev)):
                     train[cell,j,flag][int(event=="earlier")] += 1
         loss = []
         possible = []
-        for day,loc,cell,event,x,z in cases:
+        for day,loc,cell,event,x,z,prev in cases:
             if day != d:
                 continue
             y = int(event=="earlier")
             p = 0.5
             predictions = []
-            for j,flag in enumerate((-1,x,z)):
+            for j,flag in enumerate((-1,x,z,prev)):
                 t = train[cell,j,flag]
                 if j==0:
                     p = (t[1]+1)/(sum(t.values())+2)
@@ -155,23 +156,27 @@ def score(cases, panel_id, precision):
                 predictions.append(p if not j else (t[1]+4*p)/(sum(t.values())+4))
             loss.append([(q-y)**2 for q in predictions])
             # Post hoc diagnostic. The first gap cannot move any earlier.
-            possible.append(loss[-1] if cell[1] else [0.0]*3)
+            possible.append(loss[-1] if cell[1] else [0.0]*len(predictions))
             totals["first"] += int(cell[1]==0)
             totals.update([event,"long" if x else "short"])
             totals["long_hits" if x else "short_hits"] += y
             totals["flips"] += int(x!=z)
-            print("case",panel_id,precision,d,*loc,event,x,z,*(f"{q:.8f}" for q in predictions))
+            totals["prev_flips"] += int(x!=prev)
+            totals["next_forecasts_changed"] += int(predictions[1]!=predictions[2])
+            totals["prev_forecasts_changed"] += int(predictions[1]!=predictions[3])
+            print("case",panel_id,precision,d,*loc,event,x,z,prev,*(f"{q:.8f}" for q in predictions))
         diagnostic.append(list(map(mean,zip(*possible))))
         errors.append(list(map(mean,zip(*loss))))
         print("day",panel_id,precision,d,len(loss),*(f"{q:.8f}" for q in errors[-1]))
     print("summary",panel_id,precision,dict(totals))
     print("means",panel_id,precision,*(f"{mean(v):.8f}" for v in zip(*errors)))
     print("structural",panel_id,precision,*(f"{mean(v):.8f}" for v in zip(*diagnostic)))
-    for rival in (0,2):
+    for rival in (0,2,3):
         gain = [v[rival]-v[1] for v in errors]
         if len(gain)>1:
             values = [(sum(gain)-x)/(len(gain)-1) for x in gain]
-            print("delete",panel_id,precision,rival,min(values),max(values))
+            print("delete",panel_id,precision,rival,min(values),max(values),
+                  "A wins",sum(v>0 for v in values),"of",len(values))
 
 
 if __name__ == "__main__":
