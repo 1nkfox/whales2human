@@ -733,3 +733,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#612](https://github.com/DenisSergeevitch/whales2human/pull/612). No discovery changed. [T-612 Reciprocal speed](theories/failed/recipient-side.md) cannot identify who followed whom and its timing gain reversed under the second annotation screen.*
 
+*Reviewed 2026-12-21 in [#613](https://github.com/DenisSergeevitch/whales2human/pull/613). No discovery changed. [Feeding buzz order](theories/failed/buzz-order.md) improved on context on only one of four reused pairs. The post hoc gain over B alone reversed without 259. Listener remains open.*
+

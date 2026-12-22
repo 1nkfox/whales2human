@@ -261,5 +261,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-609 · Pulse variability separates returning wearers](pulse-passport.md) | Both rules scored 5/6 at S19A resolution. Rejecting every wrong name retained zero hits on the export and at most one in 1,000 rounding checks. | Test rejection on localized sources outside the reference set. |
 | [T-611 · A regional ending estimate times the other whale's return](dialect-clock.md) | Local openings timed the caller's remaining clicks well. Using that estimate for the wearer's next start increased error on 10 of 12 scored EC1 dates. | Match the wearer's own cycle on fresh paired tags in both clans. |
 | [T-612 Reciprocal speed](recipient-side.md) | The contrast tracks shared motion and 339/696 rotations reached it. | Separate common motion from a narrowing gap. |
+| [T-613 · A more recent feeding buzz predicts a new start](buzz-order.md) | Order helped on one of four pairs over context. Updating B directly after scoring reduced error from .161133 to .160350 but lost on average without 259. | Count each received buzz once and measure prey and prior movement. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

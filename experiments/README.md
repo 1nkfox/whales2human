@@ -14482,3 +14482,69 @@ always using the midpoint with D over all 97 links (.772232). The B
 gain is already one term in D. These are the same S01/S06 events as
 in [#599](https://github.com/DenisSergeevitch/whales2human/pull/599).
 
+## Feeding buzz order
+
+[T-613 result](../theories/failed/buzz-order.md) · [plan](buzz-order-plan.md)
+· [decisions](buzz-order-checks.md) · [scorer](buzz_order.py)
+· [independent check](buzz_order_check.py) · [sensitivity](buzz_order_audit.py).
+
+Use Python 3.14 (tested with 3.14.6), curl and a POSIX shell at the
+repository root. Both readers check the archive SHA-256 values in
+[S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags). No manual scoring
+or external R code. Keep all input and output outside the checkout.
+
+~~~sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/buzz_order.py "$D" --dev
+"$P" -I experiments/buzz_order.py "$D" --details > "$D/full.txt"
+"$P" -I experiments/buzz_order_check.py "$D" "$D/full.txt"
+"$P" -I experiments/buzz_order_audit.py "$D"
+grep -E '^(equal|saved|RETIRE)' "$D/full.txt"
+~~~
+
+The scorer imports the [T-368 reader and fits](buzz-direction/score.py).
+The checker reads POSIX times as numeric seconds (expected rdata
+warnings), joins by clock phase and checks every forecast, both
+rotation counts and disjoint set statistics. Expect 372 and 643 rows,
+211 and 34 of 999 rotations, test Brier .161133 / .168977 / .168069
+(B alone / context / order), RETIRE. The audit prints unchanged-clock
+reuse, first baseline results (344 rows), B-only updates and clock
+offsets. Expect mean savings −.001445 when moving the second tag 10 s
+later and +.000878 when moving it 10 s earlier.
+
+The [review checks](buzz-order-checks.md#review-checks) run in the same
+audit command. Expect B + order error .160350, saving +.000783 over
+B alone, −.000449 without 259 and a maximum saving of .000947. The
+context rotation counts are 34/999 for x alone and 97/999 for x and
+q together (349 and 445 without 259). Both use identical offsets.
+
+Each `row` gives group, A tag and two R row names in time order, B tag
+and target row, gap from A window end in seconds, A flags, B outcome,
+B flag five minutes earlier, indicator of no B starts over the last
+four minutes, B-only probability, context probability, estimated chance
+of 01, updated probability and saving. Negative savings identify every
+worsened forecast. Source rows are located by name, not file offset.
+
+Counts screen all B minutes left to right. Invalid histories include
+record edges, missing fields, clock gaps outside the allowed alignment
+and nonbaseline minutes. In 199 choose one of two available A tags
+1,267 times by lag then tag name, before screening A flags. The A
+window must be 01 or 10. Four B targets then fell outside baseline
+and none had an unknown outcome left. Dates denote deployment groups.
+
+| Group | B minutes | B history failed | B <20 m | A history failed | 00 | 11 | Outside baseline | Scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2005 Jul 18 · 199 | 3110 | 498 | 878 | 128 | 1198 | 173 | 0 | 235 |
+| 2017 Jul 1 · 182 | 1951 | 1241 | 300 | 2 | 318 | 16 | 0 | 74 |
+| 2017 Jul 5 · 186 | 1834 | 762 | 203 | 443 | 305 | 58 | 0 | 63 |
+| 2019 Aug 29 · 241 | 2660 | 621 | 673 | 70 | 673 | 287 | 2 | 334 |
+| 2019 Sep 2 · 245 | 2848 | 528 | 693 | 1151 | 330 | 39 | 2 | 105 |
+| 2019 Sep 12 · 255 | 1551 | 245 | 358 | 220 | 476 | 173 | 0 | 79 |
+| 2019 Sep 16 · 259 | 1715 | 379 | 313 | 637 | 124 | 137 | 0 | 125 |
+
