@@ -35,7 +35,7 @@ In the three whales the loudest frequency of `a` codas rose with depth inside ea
 | LAIUS | 10 April 2015, 13 May 2016 | 20 | 2 to 107 m | +0.023 |
 | SOPH | 10 April 2015 | 14 | 58 to 222 m | +0.007 |
 | **Weighted mean** | | **192** | | **+0.053 (95% +0.017 to +0.089)** |
-| Known whales: ATWOOD, FORK, PINCHY | 2, 26 and 31 March 2015 | 401 | 0 m and deeper | +0.040, +0.090, +0.085 |
+| Known whales: ATWOOD, FORK, PINCHY | 2, 26 and 31 March 2015 | 401 | 3 to 244 m | +0.040, +0.090, +0.085 |
 
 The rule asked for an interval above 0, a mean of at least 0.036 and at most one whale below 0. All held: **repeats**. On made-up sound this rule passed in 0.7 to 1.8% of tables with no rise. It passed in 62 to 79% with a rise of 0.072. LADYO was in the plan, but its seven codas span too little depth to count. The interval leaves out one whale at a time: with n slopes, the mean without whale j is Tj, the variance (n − 1)/n · Σ(Tj − their mean)², and the limits T ± t(.975, n − 1) · its root. The weights are set anew each time.
 
@@ -67,7 +67,7 @@ The authors report one correlation of depth with the spectral peak over both cla
 - **Another measure.** The frequency centroid gives +0.042 (+0.013 to +0.072). SOPH is then below 0.
 - **Shared days (after the score).** TBB and SAM carried tags on 1 April 2015, LAIUS and SOPH on 10 April 2015. With each pair as one group the mean is +0.052 (+0.009 to +0.096).
 - **JOCASTA's clock (after the score).** The authors left her out of their depth correlation because her codas were partly misaligned in time. They do not say on which tag. With the clock of either tag moved by up to 60 s the mean stays between +0.043 and +0.056 and its interval above 0.
-- **Dive direction (after the score).** With vertical speed held fixed: +0.049 (+0.020 to +0.078), five whales. In descents alone: +0.024 (−0.023 to +0.071). Nearly all ascending codas are from JOCASTA. So depth and direction are not well separated.
+- **Dive direction (after the score).** With vertical speed held fixed: +0.049 (+0.020 to +0.078), five whales. In descents alone: +0.024 (−0.023 to +0.071). Of the 192 codas 157 come in descents. Of the 35 in ascents, 20 are from JOCASTA, and no other whale has enough of them for a slope. So depth and direction are not well separated.
 - **Runs of alike codas (after the score).** With the sounds rotated and flipped inside each tag and type, so that their order is kept, p = .0004.
 - **Time and loudness (after the score).** With time in the record held fixed inside each cell: +0.064 (+0.016 to +0.112), five whales. With loudness held fixed: +0.054 (+0.009 to +0.100), five whales.
 - **Labels (after the score).** Where the automatic label is `a` too: +0.060 (+0.017 to +0.102), five whales.

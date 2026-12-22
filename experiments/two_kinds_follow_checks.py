@@ -161,6 +161,9 @@ for w in names:
     got.append((left @ y[m] / (left @ left), left @ left))
 got = np.array([g for g in got if g[1] >= F.MIN_SXX])
 print(f"  vertical speed held fixed ({len(got)} whales): T %+.4f [%+.4f, %+.4f]" % F.pooled(got[:, 0], got[:, 1]))
+for w in names:
+    v = [r for r in new if r["whale"] == w]
+    print(f"  {w}: {len(v)} codas, {min(r['z'] for r in v):.1f} to {max(r['z'] for r in v):.1f} m, {sum(r['speed'] > 0 for r in v)} in descents, {sum(r['speed'] < 0 for r in v)} in ascents")
 F.report("  descending", [r for r in new if r["speed"] > 0])
 F.report("  ascending", [r for r in new if r["speed"] < 0])
 F.report("  all whales, known and new", old + new)
