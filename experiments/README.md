@@ -9272,6 +9272,24 @@ good. The row list gives both S19A locators, predictions, errors and
 exclusions. The two optional sensor timing checks give .561527 → .557996
 and .505812 → .503342.
 
+## Spectral order and turning
+
+[T-644 follow-up plan](spectral-order-turn-plan.md) · [result](../theories/failed/spectral-order-turn.md).
+Use the same eleven files, paths and Python environment as
+[spectral glide](#spectral-glide). All inputs are checked against SHA-256
+before scoring. The [119b repair](compass-repair/repair.py) runs in
+memory. No manual matching or file changes.
+
+```sh
+python3 -I experiments/spectral_order_turn.py "$D" --rows
+```
+
+Expect 150 pairs, equal-date squared log error .551985 → .562645,
+repetition .546180 and 799/999 within-call rearrangements at least as
+good. Each case lists S19A rows (header = 1), tags, overlap, observed
+and expected contrasts in kHz, log turn, three forecasts and squared
+errors. Omit `--rows` for the summary alone.
+
 ## Moved boundary
 
 [T03](../theories/current/moved-boundary.md) rejoins neighboring rows and scores [W01](../discoveries/closing.md) again. It needs the [S01](../SOURCES.md#s01-dominica-dialogues) and [S05](../SOURCES.md#s05-birth-encounter) CSV files from [Other recordings](#other-recordings) and only the standard library. Tested with Python 3.11.9.

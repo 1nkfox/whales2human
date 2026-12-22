@@ -95,6 +95,10 @@ def score(cases, label, sample=0, rows=False):
             print("case", a.row, b.row, a.tag, b.tag, int(overlap),
                   v[-1]+v[-2], v[-2], target, *p, *se)
 
+    # Post hoc: penalizing raw G alongside U changes the ridge penalty.
+    raw = x.copy()
+    raw[:, -1] += x[:, -2]
+    print("raw G given U", forecast(raw, y, dates)[0][:, 2].mean())
     rng = np.random.default_rng(644)
     sizes = np.array([len(c[3]) for c in cases])
     fake = x.copy()
