@@ -1,8 +1,8 @@
-# T-NNNN · Do sleeping sperm whales jolt as dreamers do?
+# T-1817 · Do sleeping sperm whales jolt as dreamers do?
 
 **No. They jolt at the start of a rest and not at its end.** If jolts belonged to a late stage of sleep like our dreams, they should pile up late. Of 74 jolts in 31 rests 52 fall in the first half (mean place .37, .50 by chance). Most of this excess comes while the whale still hangs head down, 24 jolts an hour against 6 to 9 once it is head up. Whether falling asleep or the pose makes it, these records cannot say.
 
-2026-12-23 · planned prediction failed, the reverse found after the score · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1621](../current/asleep.md) and [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773) · [Plan](../../experiments/dreams/plan.md) in [8e613ee](https://github.com/boris-timofeenko/whales2human/commit/8e613ee3bf4b317b3cd1a104158f92c43d57986c), before the time of any jolt was looked at · [Output](../../experiments/dreams/results/)
+2026-12-23 · planned prediction failed, the reverse found after the score · @boris-timofeenko · [#1817](https://github.com/DenisSergeevitch/whales2human/pull/1817) · follows [T-1621](../current/asleep.md) and [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773) · [Plan](../../experiments/dreams/plan.md) in [8e613ee](https://github.com/boris-timofeenko/whales2human/commit/8e613ee3bf4b317b3cd1a104158f92c43d57986c), before the time of any jolt was looked at · [Output](../../experiments/dreams/results/)
 
 ## Why ask
 
