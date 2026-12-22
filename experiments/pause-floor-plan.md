@@ -65,3 +65,16 @@ per date, and a check that breaks at omitted rows. Also count individually
 forced short switches using only each four-mark window, without later calls.
 These checks qualify the pooled answer. No sampling p-value or translation
 claim follows from a deterministic bound.
+
+## After the primary score · How much does seeing later calls buy?
+
+The initial calculation and a separate Z3 formulation agree on 141 individually
+forced switches, 93 from four marks alone and 197 short switches required
+jointly. I then found a direct check using 141 single targets and 56 disjoint
+pairs. These are results on the same material.
+
+Before calculating the intermediate count, repeat the **individual** upper
+bound at each target using its entire run up to that start and nothing
+later. Report how many of the 48 additional constraints come from longer
+history and how many require later calls. The target label is given. This
+post hoc split cannot forecast that label or change the primary decision.
