@@ -689,3 +689,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#579](https://github.com/DenisSergeevitch/whales2human/pull/579) by @storozhukkk. No discovery changed. The [T-579 audit](theories/failed/quiet-overlap.md) found no robust ten-point excess of unmarked quiet overlaps. A [conditional reconstruction](experiments/quiet-results.md#three-motivating-cases) changes the size of one apparent delay but leaves it late. This reanalysis neither verifies an individual caller nor changes any published onset order or progress check.*
 
+*Reviewed 2026-12-21 in [PR #581](https://github.com/DenisSergeevitch/whales2human/pull/581). No discovery changed. [Two matching minutes](theories/failed/buzz-clustering.md) raised error on every paired deployment. No Listener check passed.*
+

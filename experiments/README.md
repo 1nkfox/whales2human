@@ -13748,3 +13748,27 @@ audio searches, the separate recount and the controlled mixtures. The
 [CETI22-027 timing example](quiet-results.md#three-motivating-cases)
 needs only the matching WAV and XLS.
 
+## Two matching minutes
+
+Download [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+Supplementary_data.Rdata into an external directory D. Tested on
+Python 3.14.8 with rdata 1.1.0, pandas 3.1.2 and NumPy 2.5.5.
+rdata warns about POSIXct and returns Unix seconds, as expected.
+
+```sh
+python3 -I experiments/buzz_clustering.py "$D"
+python3 -I experiments/buzz_clustering.py "$D" --events > "$D/run.json"
+```
+
+Expect [REFUTED](../theories/failed/buzz-clustering.md), 2,166 windows,
+mean gain −.000884876. The [plan](buzz-clustering-plan.md) defines
+the split. With --events each date includes rows in this order.
+
+* B and A one-based mtab positions, cue, later cue (−1 if unavailable),
+  B last flag, target as binary 00 through 11 encoded 0 through 3.
+* Four B-only probability numerators over 15,360, four context counts
+  over 64, neighbor cue count over 60, four adjusted numerators over
+  15,360, context and adjusted squared losses over 15,360².
+
+The JSON also includes all 999 rotation scores. Keep it outside Git.
+
