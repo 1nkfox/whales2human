@@ -1482,7 +1482,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1193](https://github.com/DenisSergeevitch/whales2human/pull/1193). No discovery changed. [T-1193](theories/current/maternal-rhythm.md) Insufficient support for maternal convergence.*
 
+*Reviewed 2026-12-22 in [#1468](https://github.com/DenisSergeevitch/whales2human/pull/1468). No discovery changed. [T-1468](theories/current/id-stream.md) Too few disagreements to test arbitration.*
+
 *Reviewed 2026-12-22 in [#1075](https://github.com/DenisSergeevitch/whales2human/pull/1075). No discovery changed. [T-1075](theories/current/calf-practice.md) could not distinguish development from ordinary repetition in one juvenile.*
+
+*Reviewed 2026-12-22 in [#1470](https://github.com/DenisSergeevitch/whales2human/pull/1470). No discovery changed. [T-1470](theories/failed/id-remote.md) The 3.84 point gain missed the target.*
 
 *Reviewed 2026-12-21 in [#1042](https://github.com/DenisSergeevitch/whales2human/pull/1042). No discovery changed. [T-1042](theories/failed/voice-context.md) The comparison lacked confirmed partner switches.*
 
@@ -1829,6 +1833,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#672](https://github.com/DenisSergeevitch/whales2human/pull/672). No discovery changed. [Double interval midpoints](theories/current/midpoint.md) left the omission hypothesis open on one date.*
 
 2026-12-22 · @weals-theater · [#1119](https://github.com/DenisSergeevitch/whales2human/pull/1119). No discovery changed. [T-1119](theories/failed/coda-1119.md) The dense-grid reference shares the same data as the estimator. The clipping and double-tone tasks use artificial targets. No change to any behavioral or annotation finding follows.
+
+2026-12-22 · @weals-theater · [#1482](https://github.com/DenisSergeevitch/whales2human/pull/1482). No discovery changed. [T-1482](theories/failed/coda-1482.md) A short detection gap worsened forecasts relative to shared history. No evidence of a response on these reused dates.
 
 *Reviewed 2026-12-21 in [#691](https://github.com/DenisSergeevitch/whales2human/pull/691). Qualified [W01](discoveries/closing.md). [One simulated 1 ms shift per matched date](theories/current/pivot-stress.md) leaves 11.29 points at worst. Same annotations, no new independent evidence or progress level change.*
 
@@ -2376,5 +2382,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1434](https://github.com/DenisSergeevitch/whales2human/pull/1434). No discovery changed. [Ending together](theories/failed/end-together.md) asks whether dives begun together also end together. In 12 pairs the ends lay a median 4.9 min apart, 6.0 by chance (p .22). Not shown. A weak pull stays possible. No progress check moves.*
 *Reviewed 2026-12-22 in [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442). No discovery changed. [Hush, then call](theories/current/hush-then-call.md) is a retrospective check of a lead of #1405 on seven tags that did not suggest it, two of its five dates already spent. A listed coda only in the two minutes after leaving the surface in 7 of 22 dives, only before in 1 (one-sided p .035). Held narrowly. Without the spent dates 4 to 0 of 14, p .0625. The calls after hold (7, luck 1.8), a silence before does not (1, luck 1.8). Codas at the start of descents were already described by Tyack in 2005. Order of events only. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#1445](https://github.com/DenisSergeevitch/whales2human/pull/1445). No discovery changed. [A companion's good feeding](theories/failed/stay-for-food.md) did not predict a longer stay: +0.33 min per extra buzz, p .19, on 46 reused hunts, and buzzes not yet heard did as well. No progress check moved.*
 
 *Reviewed 2026-12-22 in [#1542](https://github.com/DenisSergeevitch/whales2human/pull/1542). No discovery changed. [T-1542](theories/failed/pace-bracket.md) failed to beat persistence on reused anonymous streams. No listener check passed.*
