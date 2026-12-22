@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 36 starts.*
+*Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 34 starts.*
 
 *Reviewed 2026-12-22 in [#1427](https://github.com/DenisSergeevitch/whales2human/pull/1427). No discovery changed and the progress bar is unchanged. [Weber's law](theories/current/weber.md) could not be tested on the catalogues, because marking errors are nearly as large as the scatter of the gaps.*
 

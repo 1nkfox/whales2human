@@ -33,8 +33,9 @@ def show(select, name, lags=range(-12, 16)):
 def opening(who):
     """Calls after 10 s without any listed coda."""
     def select(t):
-        for a, e, f in zip(t.on, t.off, t.focal):
-            if f == who and int(a) < t.n and a - np.max(t.off[t.off < a], initial=-99) >= 10 and t.under[int(a)]:
+        for k, (a, e, f) in enumerate(zip(t.on, t.off, t.focal)):
+            quiet = not np.any((np.arange(len(t.on)) != k) & (t.on <= a) & (t.off > a - 10))
+            if f == who and int(a) < t.n and quiet and t.under[int(a)]:
                 yield int(a), int(np.ceil(e))
     return select
 

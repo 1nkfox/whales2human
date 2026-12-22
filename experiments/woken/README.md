@@ -11,4 +11,4 @@ python3 -I experiments/woken/check.py "$D/retagged/codas.csv" "$D/S06"
 python3 -I experiments/woken/course.py "$D/retagged/codas.csv" "$D/S06"
 ```
 
-Expect +6.3 rank points with p 0.1932 for 36 starts, +27.0 for 32 starts with a reply, and × 1.27 in the second program. `course.py` was written after the score. Each takes a few seconds.
+Expect +6.3 rank points with p 0.2037 for 34 starts, +29.3 for 25 starts with a reply, and × 1.27 in the second program. `results/first/` holds the superseded output, in which a coda still in progress did not break a silence. `course.py` was written after the score. Each takes a few seconds.

@@ -27,6 +27,9 @@ class Tag:
         for end in np.sort(self.off):
             last[min(n, int(np.ceil(end))):] = end
         self.since = np.arange(n) - last
+        self.busy = np.zeros(n, bool)
+        for a, e in zip(self.on, self.off):
+            self.busy[int(np.ceil(a)):int(np.ceil(e))] = True
         bad = np.r_[0, np.cumsum((self.depth[:n] < 2) | ~np.isfinite(self.effort))]
         t = np.arange(17, n - 36)
         self.under = np.zeros(n, bool)
@@ -36,7 +39,7 @@ class Tag:
             mine[int(a)] += 1
         c = np.r_[0, np.cumsum(mine)]
         self.mine = c[np.arange(n) + 35] - c[np.maximum(np.arange(n) - 10, 0)]
-        self.usable = self.under & (self.since >= 10) & (self.mine == 0)
+        self.usable = self.under & (self.since >= 10) & ~self.busy & (self.mine == 0)
         self.q = np.flatnonzero(self.usable)
         self.sum = np.r_[0, np.cumsum(np.nan_to_num(self.effort))]
 
@@ -52,7 +55,9 @@ class Tag:
 
     def starts(self, reply):
         out = []
-        for a, e, f in zip(self.on, self.off, self.focal):
+        for k, (a, e, f) in enumerate(zip(self.on, self.off, self.focal)):
+            if np.any((np.arange(len(self.on)) != k) & (self.on <= a) & (self.off > a - 10)):
+                continue
             a, e = int(a), int(np.ceil(e))
             if f != 0 or a < 30 or e > self.n - 40 or not self.since[a] >= 10 or not (self.under[a] and self.under[e]):
                 continue

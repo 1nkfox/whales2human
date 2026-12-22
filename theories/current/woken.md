@@ -1,6 +1,6 @@
 # T-1493 · Does a silent listener swim harder after a call breaks the silence?
 
-**Undecided.** When another whale called after 10 s of silence and the listener did not call itself, its effort rose by 6 rank points against quiet moments (−3 to +16, p = .19), above zero on 5 of 10 dates. When the listener did reply, its effort nearly doubled, on 8 of 8 dates. That second rise includes the listener's own calling, so it is not evidence of a reaction.
+**Undecided.** When another whale called after 10 s of silence and the listener did not call itself, its effort rose by 6 rank points against quiet moments (−3 to +16, p = .20), above zero on 4 of 10 dates. When the listener did reply, its effort nearly doubled, on 8 of 8 dates. That second rise includes the listener's own calling, so it is not evidence of a reaction.
 
 2026-12-22 · exploratory · @boris-timofeenko · [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493) · [Plan](../../experiments/woken/plan.md) frozen in [403eb2c](https://github.com/boris-timofeenko/whales2human/commit/403eb2cba20d0e1876a50ba99b71a1dae86ae2dc) before the calls with a silent listener were scored · [Output](../../experiments/woken/results/)
 
@@ -14,15 +14,17 @@ A call after a silence is the clearest cue a listener can get: nothing else was 
 
 | Starts by another whale | Starts | Rank against quiet moments | Effort | Dates above zero |
 | --- | ---: | --- | ---: | ---: |
-| **Listener silent, planned test** | 36 | +6.3 (−3.1 to +15.6), p = .19 | × 1.24 | 5 of 10 |
-| Listener silent, without sw061b | 25 | +9.0, one-sided p = .057 | | |
-| Listener replies | 32 | +27.0 (+17.0 to +36.9), p = .0001 | × 1.93 | 8 of 8 |
+| **Listener silent, planned test** | 34 | +6.3 (−3.3 to +15.9), p = .20 | × 1.25 | 4 of 10 |
+| Listener silent, without sw061b | 24 | +10.6, one-sided p = .035 | | |
+| Listener replies | 25 | +29.3 (+18.0 to +40.5), p = .0001 | × 2.10 | 8 of 8 |
 
-The plan called for p < .05 and two thirds of the dates. Neither was reached. To rule a rise out, the interval had to exclude half of the second row's 27 points. It reaches 15.6, so that was not reached either.
+The plan called for p < .05 and two thirds of the dates. Neither was reached. To rule a rise out, the interval had to exclude half of the 29 points seen with a reply. It reaches 15.9, so that was not reached either.
 
-A second program with plain ratios and dates as units gives × 1.27 on 10 dates, 6 above one, p = .39.
+**Corrected after [review](https://github.com/DenisSergeevitch/whales2human/pull/1493).** The plan asks for 10 s without any listed coda. The first run looked only at codas that had ended, so a start inside a coda still in progress got through. That was 2 of 36 silent starts, 7 of 32 with a reply, and some quiet moments. The rule is now applied to both. The first run gave +6.3 with p = .19 and +27.0 ([superseded output](../../experiments/woken/results/first/)). The verdict is the same.
 
-**Sensitivity.** A rise of 10% written into every quiet moment is found in 90% of tries, one of 20% in all. So a steady rise of a tenth after *every* such call is unlikely. A strong rise after some calls and none after others would look like what we see.
+A second program with plain ratios and dates as units gives × 1.27 on 10 dates, 6 above one, p = .39. It scores 28 starts and not 34. It takes a quiet moment every 5 s and not every second, needs only 5 of them, and asks for each window by itself to be under water.
+
+**Sensitivity.** A rise of 10% written into every quiet moment is found in 83% of tries, one of 20% in 99%. These average +14.3 and +21.0 points. **So a rise of 10% is not excluded:** it lies inside our interval. One of 20% lies outside it. A strong rise after some calls and none after others would look like what we see.
 
 ## A lead: movement before the whale's own call
 
@@ -30,9 +32,9 @@ Looked at after the score. Effort by second, against the time 60 to 20 s before 
 
 | Second | −12 | −9 | −6 | −5 | −4 | −3 | −2 | −1 | 0 | +2 | +5 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| The wearer breaks a silence, 105 calls, 11 dates | .60 | .62 | .70 | .67 | .75 | .71 | .80 | .90 | 1.25 | .93 | 1.04 |
+| The wearer breaks a silence, 96 calls, 11 dates | .60 | .64 | .72 | .69 | .77 | .72 | .81 | .91 | 1.26 | .95 | 1.05 |
 | The wearer joins another whale, 74 calls, 7 dates | .65 | .66 | .66 | .78 | .78 | .80 | .87 | .87 | 1.42 | .88 | 1.20 |
-| Another whale breaks a silence, 137 calls, 8 dates | .69 | .63 | .65 | .71 | .67 | .70 | .67 | .86 | 1.05 | .79 | .89 |
+| Another whale breaks a silence, 124 calls, 8 dates | .69 | .64 | .67 | .72 | .68 | .71 | .65 | .82 | 1.02 | .80 | .88 |
 
 Effort climbs over the last five or six seconds before a whale's own call. If this is real, movement tells that a whale is about to speak. **There are plain reasons to doubt it.** The peak at second 0 looks like the sound of the clicks shaking the sensor, and clicks that are not in the table could shake it earlier. [T-1341](../failed/own-start.md) tried to forecast a wearer's call from its last second of movement and failed.
 
@@ -54,4 +56,4 @@ We froze [a second plan](../../experiments/before-speaking/plan.md) in [2b768f3]
 
 ## Limits
 
-These dates have served many tests. sw061b holds 11 of the 36 starts. Tags on one date can hear one call twice. Silence of the listener is known only from the table. Which whale called, and how far away, is unknown.
+These dates have served many tests. sw061b holds 10 of the 34 starts. Two calls, on sw090a/b and sw091a/b, are each counted from two tags. Silence of the listener is known only from the table. Which whale called, and how far away, is unknown.
