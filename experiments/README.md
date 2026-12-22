@@ -106,6 +106,9 @@ interpretation audit, not a held-out test or biological replication. See the
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
 [T-1388 · The last gap of a call](last-gap/README.md)
+[T-1374 · Neighboring gaps in a call](inner-clock/README.md)
+
+[T-1365 · Calls and the moon](moon/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
@@ -130,6 +133,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-781 · Compare with the previous opening](rhythm-specificity.md#replay)
 
 [T-1200 · Agreement and absent caller names](name-or-abstain.md)
+
+[T-1204 · Selective catalogue matching](id-selective.md)
 
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
@@ -164,6 +169,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1195 · Personal rhythms across years](individual-repeat.md)
 
 [T-1188 · Rhythm change within young callers](rhythm-maturation.md)
+
+[T-1205 · Linking events across receivers](id-tracks.md)
 
 [T-1077 · Expanding the adult rhythm reference](rhythm-stability.md)
 
@@ -4566,6 +4573,28 @@ choices and checks that line 396 excludes its whole recording.
 The optional positive-gap sensitivity also needs S01 dialogues.
 Expect 3,930 count-complete rows and a second check of 83 and 16
 predictions. All source line numbers count the header as one.
+
+## Movement on other dates
+
+[T01 · #1364](https://github.com/DenisSergeevitch/whales2human/pull/1364)
+· @aumkara · [Plan and vote](stay-witness-plan.md) · [Clock amendment](stay-clock-plan.md)
+· [Results and inputs](stay-witness.md#reproduce) · [Script](stay_witness.py).
+Python 3.14.11, NumPy 2.4.4 and SciPy 1.17.1. Put the S01 dialogue
+CSV and the 16 listed S06 files under `$D/S01` and `$D/S06`.
+Copy [#211's manifest](long-return.csv) to `$D/T211/long-return.csv`.
+Keep `$D` outside the repository. No manual matching.
+
+```sh
+python3 -I experiments/stay_witness.py "$D" --details --clock
+```
+
+Expect 1,348 lines, 987 without `--clock`. `verified 34 7 34`
+checks the votes on seven reference dates. `hits all 12 12 10 12`
+gives cases, opening hits, speed hits and movement votes correct.
+`remove 2061 061 2` starts the only row where dropping a training
+date reverses a decision. `states 242 82 81 81 1` counts possible
+clock readings for a single trial. See the [separate file check](stay-witness.md#what-the-pressure-files-contain)
+for the pitch fields used in the audit of #332.
 
 ## Calf stay
 
@@ -22433,6 +22462,14 @@ uses decimal sums and inclusive order statistics. Comparisons within
 1e-12 log seconds count as ties, which leaves strict exceedance counts
 unchanged here. No manual assignments are needed.
 
+## Which buzz started first within ten seconds?
+
+[T-1368](../theories/current/buzz-leads.md) · [Plan](lead-order/plan.md)
+· [Proof](lead-order/proof.md) · [Replay](lead-order/README.md).
+Four 2019 pairs allow opposite start orders under the same minute flags.
+On earlier event labels, one-second counts certify 28/30 close pairs on
+the original grids, but only 17/30 across arbitrary origins.
+
 ## Reconstructing a buzz across a minute edge
 
 [T-884](../theories/current/buzz-cross-time.md) · [Plan](buzz-cross-time-plan.md)
@@ -32987,6 +33024,67 @@ errors are 0.06686600 and 0.06704894 at one second, 0.05250202 and
 149 false positives. The separate calculation checks all transfer
 probabilities within 1e−6 and all three nonconstant alarm sets exactly.
 
+## Movement before an exchange
+
+[T02 report](../theories/current/pair-motion.md) · [Plan](pair-motion-plan.md)
+· [Additional checks](pair-motion-checks.md) · [Scorer](pair_motion.py)
+· [Separate reconstruction](pair_motion_check.py)
+
+From the repository root, use the [#1341 inputs](#one-second-coda-warning)
+outside the clone under `D`, including the S01 CSV and S81A workbook.
+The [dive manifest](dive-depth.sha256) identifies all 23 S06 v2 MAT files
+and the S19A CSV. Both readers verify the primary inputs and S01
+before scoring. The main one verifies S81A with `--other`. Use a fresh
+output path. Tested on Python 3.13.7.
+
+~~~sh
+python3.13 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5
+"$PY" -I experiments/pair_motion.py "$D" --other --audit "$D/events.jsonl"
+"$PY" -I experiments/pair_motion_check.py "$D" "$D/events.jsonl"
+~~~
+
+Omit `--other` to skip S81A and alternative label results. Keep S01
+for the sw061b lookup. No manual matching. The audit file stays local.
+
+- Use the [same roles, release buffers and clocks](own_start.py) as
+  #1341, including [091a](../theories/current/coda-clock.md) and
+  [S01 133a](../theories/failed/recipient-pace.md#may-12-clock-check).
+  Never transfer a local role across deployments. Reject as anchors
+  invalid series, missing roles and disputed focal credits. For a focal
+  credit, an equal-length focal series on any other same-day tag
+  with every gap within 2 ms suffices for a dispute. The clock
+  references themselves use timing alone. They can come later.
+- Match at least three ordered gaps within 2 ms each, one match
+  both ways across that deployment pair. Compare the onset difference
+  with the median of the other unique matches in the same REC pair.
+  Require two others and a residual within 100 ms. Drop any row
+  linked on multiple pairs. Screen every marked series in the
+  same REC for recent activity, ties and the next onset. An earlier
+  mark on each tag is required. Match each switch on both clocks.
+- Time zero for a tag is its own first marked click of the opening.
+  File sample zero is at file time zero. Read the acceleration
+  vectors at 10 Hz (12.5 on 133b and 134a). Use steps wholly
+  inside each left-closed, right-open window. Compare RMS lengths
+  in [−1.2, −0.2) vs [−2.2, −1.2) s and separately 3 s earlier.
+  The scorer compares mean squares, the checker computes RMS.
+  Count nonzero equal signs. Average fractions by date. Within
+  each tag pair and first credit, sum the fraction of all possible
+  second-tag signs matching each first-tag sign for the permutation
+  expectation. Enumerate both signs on each date difference for
+  the one-sided reference.
+- Expect 366 candidates, 308 unique, 297 locally aligned, 84
+  one-credit and 68 nonfocal openings after all screens. The first
+  group contains seven switches. Expect near vs earlier agreement
+  on 4 vs 6 switches, 47 vs 59 one-credit and 41 vs 36 nonfocal
+  openings. Differences print in original order followed by shifts
+  of the alphabetically first tag −100/+100 ms, second −100/+100 ms
+  and both −300 ms. The second program uses the [alternate reader](own_start_verify.py),
+  verifies 1,824 pairs of signs and adds the shorter and magnetic
+  checks. The shorter comparison uses [−0.7, −0.2) vs [−1.2, −0.7)
+  and the corresponding halves one second earlier.
+
 ## Forecast census
 
 [T-1206](forecast-census.md) · [Plan and decision log](forecast-census-plan.md)
@@ -34720,6 +34818,7 @@ P="$D/env/bin/python"; E=experiments/click-maker
 "$P" -I $E/checks.py "$D/clall.txt"
 "$P" -I $E/recount.py "$D/clall.txt"
 "$P" -I $E/forward.py "$D/clall.txt"
+for a in 0 0.005 0.01 real; do "$P" -I $E/missed.py "$D/clall.txt" $a; done
 "$P" -I $E/apply.py "$D" experiments/silence-or-schedule
 ```
 
@@ -34899,3 +34998,52 @@ python3 experiments/check_buzz_coherent_shifts.py "$OUT/coherent-details.csv" "$
 ```
 
 Expect 1,542/1,766 kept, 778 actual flags, RMSE 36.998080446 → 37.072676338 m, 188/200 controls at least actual, failed 5% floor. Per-row details and decoy outputs stay local. The script checks source and helper versions, coherent reconstruction and independent ridge replay.
+
+## T-1367 Shared sonar
+
+[Plan and corrections](received-run-plan.md) · [Report](../theories/failed/received-run.md)
+· [Forecast](received_run.py) · [Independent reconstruction](received_run_check.py)
+
+Use Python 3.14, numpy 2.5.5 and scipy 1.18.1 with assertions enabled.
+In an external directory D put clall.txt from the S429C supplement
+f35af43 per [T-775](#t-775-pace-transfer) and the eight S06 v2 MAT
+files per [paired swing](#paired-swing). Skip the annotation CSV.
+Both programs check SHA-256. No manual scoring. From repo root run
+
+```sh
+python3 -I experiments/received_run.py "$D/clall.txt" "$D" "$D/run.csv"
+python3 -I experiments/received_run_check.py "$D/clall.txt" "$D" "$D/run.csv"
+```
+
+Expect 35, 3, 32 and 43 cases. Keep run.csv private. It gives first
+click row IDs and both forecasts, outcomes and gains for every case.
+Overall output columns are history, update, rotation, earlier history,
+earlier update, best and worst gains per link, X and Y gains, best
+stretch and date gains. Check .3572597 history, .3639700 update,
+.0412220 best per link and zero changed truncation decisions.
+
+## T-1372 Sonar clearance
+
+[Plan](sonar-clearance-plan.md) · [Report](../theories/failed/sonar-clearance.md) ·
+[Forecast](sonar_clearance.py) · [Motion checks](sonar_clearance_check.py)
+
+Use the [T-505 staging instructions](#t-505-norwegian-pressure-time)
+for S429C f35af43 and S160W 0a36e4c in an external directory D.
+Use Python 3.14 with numpy 2.5.5 and rdata 1.1.0. No manual event
+selection. Keep assertions enabled and run from the repository root.
+
+```sh
+python3 -I experiments/sonar_clearance.py "$D" "$D/clear.csv"
+python3 -I experiments/sonar_clearance_check.py "$D" "$D/clear.csv"
+```
+
+Expect rdata POSIX warnings as in #505. The first script verifies
+both hashes and writes private run numbers, minute row locators,
+predictions and targets for every case. Expect 50 stretches and
+26 forecasts. Errors in metres are 42.03666 history, 36.88876 away,
+80.32335 hold, 48.19050 toward, 40.59705 shifted, 45.79542 prior
+and 43.80826 prior away. The check verifies the pressure file,
+recomputes the first two errors and prints full speed 19.982872,
+full speed plus away 20.561536, always up 37.824262 and continuing
+direction 35.350297. Expect 24 unique substitute minutes.
+

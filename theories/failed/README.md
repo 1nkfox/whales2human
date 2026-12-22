@@ -6,7 +6,10 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1365 · Calls change with the moon](moon.md) | On 206 Pacific dates length changed by −2.5% (p .58) and clicks by −3.4% (p .46) from new to full moon. | A planted 15% change is found in 75% of sets. Smaller ones need a fixed recorder. |
 | [T-1349 · Two whales dive in step only when close](range-and-step.md) | From 0.2 to 2.4 km, distance did not predict it: Spearman −.12, p = .30, on 27 blocks of one day. A 30-minute window leans towards a link, p = .04 to .09. | The pair's separation changed by at least 2.0 km. Test on pairs with GPS or a shared clock. |
+| [T-1367 · Shared sonar](received-run.md) | After quickening, predicting quieter movement raised error averaged over both possible listeners. | Identify the source independently of timing. |
+| [T-1372 · Sonar clearance](sonar-clearance.md) | A 10 m move away helped against half speed but raised error against full speed. | Test independent callers and direct paths with continuous pressure. |
 | [T-1335 · Calls in time with the caller's strokes](swim-rhythm.md) | Beat shifted calls (p .015), but so did other whales' calls, and the preferred phase did not carry over between bouts (.576, p .19). | Score bouts, not calls, when comparing two regular rhythms. |
 | [T-1348 · Stereo swing](stereo-swing.md) | A 2° increase after a delay change raised error from 2.940° to 3.077°. | Correct for prior tag rotation on independent pairs. |
 | [T-1361 · Pitch alignment](even-pitch.md) | Moving toward the caller’s pitch after regular openings raised error on four dates. | Seek direct arrivals and more irregular openings in matched dive phases. |
@@ -498,6 +501,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-1286 · Which tag starts a feeding buzz?](buzz-side.md) | The update picked 407/510 vs 400/510 correctly but lost to own history on probability loss. | Test a designated recipient. The choice between tags cannot separate the partner update from discounting the recipient’s latest flag. |
 | [T-1025 · Order of interior gaps](inner-order.md) | In the Pacific, checking smooth joins gave 79.04% vs 38.17% for the primary archive model. | Match both join costs before testing deeper order. |
 | [T-1200 · Agreement and absent caller names](name-or-abstain.md) | 180 of 375 names matched on 654 eligible calls. Removing the true candidate gave 331 wrong names on 524 paired challenges. | Seek verified outsiders with independent visual and acoustic localization. |
+| [T-1204 · Selective catalogue matching](id-selective.md) | The new rule issued seven wrong names and ten right on 50 trials versus 15 wrong and nine right for the baseline. Forced removal gave eight false names in 37 trials. | Test independently localized tracks and unfamiliar animals on new days. |
 | [T-1041 · Previous dates and spectral category](voice-stability.md) | On 255 series from four whales, own-history Brier error was .2332 vs .1599 for other whales. All six manual-label dates favored the comparison. | Test more returning animals with stable receiver geometry. |
 | [T-1201 · Two known names across days](id-verification.md) | Across 12 test dates, shape scored 58.6% versus 47.9% for duration. Without unit U this reversed to 44.8% versus 53.8%. | Compare age-matched independently localized callers across units and years. |
 | [T-1043 · First-click receiver calibration](sensor-bias.md) | Median paired gains were −0.069 dB on 7 series and +4.039 dB on 12 series from the same date. | Test independent recordings with fixed receivers. |
