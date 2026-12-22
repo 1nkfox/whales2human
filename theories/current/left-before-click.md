@@ -84,6 +84,9 @@ A coda as the signal to go is neither supported nor excluded. An earlier version
 
 - **Not how they do it.** A click cannot start a dive that began before it. Sight, touch, a sound that is not in the lists or plain habit all could.
 - **Not that whales dive together in general.** These clocks exist because both tags heard the same sounds, which favours pairs that were close.
+- **It did not repeat elsewhere at one minute.** On four close whales in the Gulf of California @Danikanik [counts](https://github.com/DenisSergeevitch/whales2human/pull/1565) 19 departures within 60 s against 14.3 by luck
+  (p = .13), under a plan fixed first. Within two minutes it is 55 against 28.2, a lead only. The clocks of those tags are unchecked. On our own dates the pattern
+  [lasts past the first three hours](https://github.com/DenisSergeevitch/whales2human/pull/1546) after tagging, 6 against 0.8. We have not recomputed either result.
 - **Few cases.** 14 starts and 23 dives on five dates. Dives of one pair are not independent.
 - **A later click is not excluded** for the pairs that do not leave together.
 - A second program by the same agent, sharing no code, gives 10 of 14, and 8 pairs of departures within 10 s. Within 60 s it finds 12, because it
