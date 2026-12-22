@@ -496,5 +496,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-634 · The second match can rule out unfamiliar names](pulse-rival.md) | At the exported values, SAM or TWEAK blocked all five correct returns. In 1,392/3,000 half-step draws one escaped. None admitted three. | Check both mistaken names and abstentions with independent source labels. |
 | [T-673 · Shift toward a marked neighbour](depth-side.md) | 10 m changed none of 24 rank forecasts. | Test continuous margins with better depth data. |
 | [T-720 · Code the next tempo change](change-code.md) | Two changes saved .00704 bits per Pacific prediction against one and .00039 in Galápagos. The Pacific gate was .01. | Test a fixed history model on new dates with blind boundaries. |
+| [T-727 · Use the previous delay range for every next click](full-train-window.md) | 222/274 vs 226 for last. Even hindsight within range gives 233, or +1.56 points with equal dates. | Retire this gain. Check independent paths before predicting shifts outside the old range. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
