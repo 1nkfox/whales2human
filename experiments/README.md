@@ -14996,3 +14996,24 @@ role first and comparing integer nanoseconds reproduced all 1,094
 pair selections across both splits and four modes, including source
 lines, lags and both distances. It checks the same recordings.
 
+## Reply delay curvature
+
+[T-638](../theories/current/reply-bend.md) · [plan](reply-bend-plan.md)
+· [additional checks](reply-bend-checks.md) · [S19A](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+ standard library. No manual selection. The script checks
+the original CSV hash. Use an external data directory.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/reply_bend.py "$D/S19A/roles.csv"
+```
+
+Expect 128 cues and 11 bracketed returns. At 1 ms, one onset triple is
+low and ten inside. The full-click check flags that triple as fast.
+With curvature cap 1 the example needs 2.069363 ms and a straight line
+needs 2.439184 ms. All 51 repeat and 11 neither-credit controls pass at
+onset. The output lists each triple, the signed distance below the
+interpolant, threshold, pair excess and minimum absolute curvature bound.
+

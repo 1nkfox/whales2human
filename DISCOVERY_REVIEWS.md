@@ -765,3 +765,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#637](https://github.com/DenisSergeevitch/whales2human/pull/637). No discovery changed. The [opening comparison](theories/failed/second-attempt.md) failed on reused dates and a shifted flag gave a larger net contrast on both splits. No progress change.*
 
+*Reviewed 2026-12-21 in [#638](https://github.com/DenisSergeevitch/whales2human/pull/638). No discovery changed. [T-638](theories/current/reply-bend.md) bounds a smooth lag model on existing annotations. The single onset exception also fails a two-click check and cannot identify the caller or demonstrate a response.*
+

@@ -109,5 +109,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-21 · One moved click](one-click-edit.md) | One edit per call failed on the three-call example. Two and a time stretch fit. Seek the original tag audio and annotation provenance. |
 | [T-632 Pulse estimate warning](pulse-guard.md) | A .039% gain fell short on 23 dates. Compare to blinded waveform measurements for a known source. |
 | [T-636 · One new mark](fifth-stream.md) | Test the 120/127 worksheet result with independently localized tracks on new dates, including third sources. |
+| [T-638 · Reply delay curvature](reply-bend.md) | Resolve pulse picks and test the smooth track on independently localized sources with calibrated clocks and matched spacings. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
