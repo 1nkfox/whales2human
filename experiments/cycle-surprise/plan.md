@@ -86,3 +86,8 @@ Show min/max deletion gains, individual errors and drop largest date.
 Check 1 and 3 on nonoverlapping wearer windows greedily earliest first
 within tag, fixed fits. Overlapping windows and reused animals preclude
 independent event tests. No promotion without independent data.
+
+2026-12-22 implementation detail before scores. The 15 s upper bound
+supersedes the inherited unrestricted gap rule. Use raw Whale=2 marks.
+For disjoint checks reserve A through E (A through D for gaps).
+Count ID wins by mean paired cell error difference within ID.
