@@ -5,6 +5,10 @@
 was −226 ms against a required +100 ms. Only 15 pairs favored deferral,
 two tied and 23 went the other way. This does not establish acceleration.
 
+A [post hoc audit](deferral/README.md) found that flipping any two cue roles
+kept the sign negative. Excluding day 061 and forbidding shared rows reversed the contrast to +197 ms in 12 pairs.
+This subset falls below both support thresholds.
+
 ## What was predicted
 
 [Plan](entry-deferral-plan.md) at `03e56d09`, one exploratory run with

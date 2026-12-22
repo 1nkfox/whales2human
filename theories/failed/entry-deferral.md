@@ -6,6 +6,8 @@ Does a late nonwearer onset predict a longer wait past the wearer’s projected 
 
 Across 40 pairs on four dates, the two-second capped wait averaged 710 ms after late entries versus 936 ms after earlier ones.
 
+[Sensitivity analysis](../../experiments/deferral/README.md) reproduced the −226 ms contrast. Excluding day 061 and forbidding shared rows reversed the contrast to +197 ms in 12 pairs. The wait starts at a projected landmark, so it cannot establish faster responses.
+
 The predicted delay failed. Check localized onsets within encounters on new paired tags.
 
 [Plan](../../experiments/entry-deferral-plan.md) · [Evidence and replay](../../experiments/entry-deferral.md)
