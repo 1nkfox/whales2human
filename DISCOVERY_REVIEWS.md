@@ -494,3 +494,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#478](https://github.com/DenisSergeevitch/whales2human/pull/478). No discovery changed. The [sonar rate control](theories/failed/sonar-rate.md) applied the past-only buzz-rate design of [#449](https://github.com/DenisSergeevitch/whales2human/pull/449) to the 2019 sonar sessions as a positive control. Coverage was 26 of 27 sessions, but buzz minutes were 303 against 295.38 expected (O/E 1.026, sign-flip p 0.832). Post hoc, the same rule on unexposed windows gave 5.351 and 0.512 depending on the five minutes before the window, so the design fails a placebo test. The repository still has no passed positive control. A failed control passes no check, and the bar stays where it is.*
 
+*Reviewed 2026-12-21 in [#479](https://github.com/DenisSergeevitch/whales2human/pull/479). No discovery changed. [Two-tag pulse thresholds](theories/failed/two-view-pulses.md) met the direction target in only one of three bouts. Caller identities remain open.*
+
