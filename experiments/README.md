@@ -17290,3 +17290,23 @@ pulse, idle, recent and duration. H4 gives two target lines, two
 earlier and two later flanks, original and swapped costs and
 [follow-up](idle-roles-check.md) inclusion flags.
 
+## Click order across receivers
+
+[T-766 report](../theories/failed/audio-index.md) · [Plan after initial screening](audio-index-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Gubnitsky et al. S04](../SOURCES.md#s04-may-recordings) for paired mark times and 60 kHz waveform windows on 20 May 2018. Place the 14 originals listed in [sensor-shape.sha256](sensor-shape.sha256) in `$D/S04/`.
+
+Install SoundFile and xlrd (tested with 0.13.1 and 2.0.2). Use sw140a 2, 3, 15, 16 and sw140b 19, 21, 26. Keep the original workbook and FLAC names. The output lists all 22 links in worksheet order and their scores. No pilot file is required.
+
+```sh
+python3 -IB experiments/audio-index.py "$D/S04"
+python3 -IB experiments/audio-index_check.py "$D/S04"
+```
+
+Shape, energy and delayed windows each recovered 10/22 exact orders on two receivers.
+

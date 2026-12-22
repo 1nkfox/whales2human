@@ -956,3 +956,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#765](https://github.com/DenisSergeevitch/whales2human/pull/765). No discovery changed. [T-765](theories/current/idle-roles.md) concerns local role assignments on reused records. Their continuity cannot independently establish individual behavior.*
 
+*Reviewed 2026-12-21 in [#766](https://github.com/DenisSergeevitch/whales2human/pull/766). No discovery changed. [Click order across receivers](theories/failed/audio-index.md) tied both controls on a separate date. No evidence about a listener.*
+
