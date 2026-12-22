@@ -111,10 +111,12 @@ def inputs(root,decoder):
         pairs.sort(key=lambda ij:marks[ij[0]][0])
         times=[marks[j][0]-marks[i][0] for i,j in pairs]
         assert all(abs(t-median(times[:k]+times[k+1:]))<=900 for k,t in enumerate(times))
+        audio_by_file={}
         opening=[]
         later=[]
         for side,key in enumerate(labels):
             audio=decode(pinned(root/(key+'.flac'),pins[key+'.flac']),decoder)
+            audio_by_file[key]=audio
             peaks=np.array([marks[p[side]][:4] for p in pairs])
             all_marks=np.concatenate([m for (k,_),m in marks.items() if k==key])
             assert all(np.count_nonzero(abs(all_marks-t)<=1560)==1 for t in peaks[:,3])
@@ -122,7 +124,7 @@ def inputs(root,decoder):
             opening.append(audio[peaks[:,:3,None]+np.arange(240)])
             later.append(audio[peaks[:,3,None]+np.arange(-1441,1441)])
         use=[not (i[0].endswith('_16') and i[1] in (20,21,24)) for i,j in pairs]
-        yield labels,np.array(opening,float),np.array(later,float),np.array(use)
+        yield labels,np.array(opening,float),np.array(later,float),np.array(use),pairs,marks,audio_by_file
 
 
 def unit(x,mode,amplitude=False):
@@ -180,26 +182,27 @@ def check_opening(segments,mode):
 
 def hungarian(matrix):
     # One augmenting path per row. Solve the minimum-cost problem on negated scores.
-    n=len(matrix)
+    n,m=matrix.shape
+    assert n<=m
     cost=(-matrix).tolist()
-    u,v,owner,prev=([0]*(n+1) for _ in range(4))
+    u,v,owner,prev=([0]*(m+1) for _ in range(4))
     for row in range(1,n+1):
-        seen=[False]*(n+1)
-        dist=[float('inf')]*(n+1)
+        seen=[False]*(m+1)
+        dist=[float('inf')]*(m+1)
         owner[0]=row
         j=0
         while owner[j]:
             seen[j]=True
             i=owner[j]
             best=float('inf')
-            for k in range(1,n+1):
+            for k in range(1,m+1):
                 if not seen[k]:
                     reduced=cost[i-1][k-1]-u[i]-v[k]
                     if reduced<dist[k]:
                         dist[k],prev[k]=reduced,j
                     if dist[k]<best:
                         best,chosen=dist[k],k
-            for k in range(n+1):
+            for k in range(m+1):
                 if seen[k]:
                     u[owner[k]]+=best
                     v[k]-=best
@@ -209,10 +212,13 @@ def hungarian(matrix):
         while j:
             owner[j]=owner[prev[j]]
             j=prev[j]
-    idx=np.array(owner[1:])-1
-    score=matrix[idx,np.arange(n)].sum()
-    assert len(set(idx))==n and abs(score-v[0])<1e-9
-    return score,idx
+    idx=np.empty(n,dtype=int)
+    for j,i in enumerate(owner[1:]):
+        if i:
+            idx[i-1]=j
+    total=matrix[np.arange(n),idx].sum()
+    assert len(set(idx))==n and abs(total-v[0])<1e-9
+    return total,idx
 
 
 def score(m):
@@ -222,13 +228,18 @@ def score(m):
     i,j=np.triu_indices(n,1)
     win=np.count_nonzero(delta[i,j]>EPS)
     tie=np.count_nonzero(abs(delta[i,j])<=EPS)
+    idx=unique(m)
+    return (float(win+.5*tie),int(sum(idx==np.arange(n))))
+
+
+def unique(m):
     best,idx=hungarian(m)
     # Certify uniqueness by forbidding each assigned edge in turn.
     for j,k in enumerate(idx):
         alt=m.copy()
-        alt[k,j]=-100.
+        alt[j,k]=-100.
         assert best-hungarian(alt)[0]>EPS
-    return (float(win+.5*tie),int(sum(idx==np.arange(n))))
+    return idx
 
 
 def cycles(m):
@@ -309,6 +320,128 @@ def fourth(raw,use,mode):
         print('reverse',challenge(left,rev))
 
 
+def stable(a,b):
+    # A separate constant phase per frequency is absorbed by the modulus.
+    return abs((a[:,None]*b[None].conj()).mean(axis=2)).mean(axis=-1)
+
+
+def projected(a,b):
+    q=a[:,None]*b[None].conj()
+    t=q[:,:,::2].mean(axis=2)
+    v=q[:,:,1::2].mean(axis=2)
+    return (v*t.conj()/abs(t)).real.mean(axis=-1)
+
+
+def phase_checks(clips):
+    raw=np.stack([excerpts(w) for w in clips])
+    a,b=unit(raw,'hann')
+    x,y=a[:,7:],b[:,7:]
+    base=stable(x,y)
+    assert score(base)[1]==len(x)
+    rng=np.random.default_rng(1403)
+    # Independent row and column permutations must give the same physical links.
+    ia,ib=rng.permutation(len(x)),rng.permutation(len(y))
+    shuffled=stable(x[ia],y[ib])
+    assert np.allclose(shuffled,base[np.ix_(ia,ib)])
+    assert np.array_equal(ib[hungarian(shuffled)[1]],ia)
+    fixed=np.exp(1j*rng.uniform(-np.pi,np.pi,(len(y),1,len(BINS))))
+    assert np.max(abs(stable(x,y*fixed)-base))<EPS
+    # Second expression via cosines of within-tag phase increments.
+    assert min(abs(x).min(),abs(y).min())>.99
+    z,r=np.angle(x),np.angle(y)
+    s=5.
+    for i,j in combinations(range(5),2):
+        s=s+2*np.cos((z[:,i]-z[:,j])[:,None]-(r[:,i]-r[:,j])[None,:])
+    assert abs(np.sqrt(np.maximum(s,0)).mean(axis=2)/5-base).max()<1.e-10
+    identity=tuple(range(5))
+    histogram=Counter()
+    for order in permutations(identity):
+        histogram[score(stable(x,y[:,order]))[1]]+=1
+    print('arbitrary phase, full histogram of B window permutations',dict(sorted(histogram.items())))
+    print('held per-bin projection before/after',score(projected(a[:,:5],b[:,:5])),score(projected(x,y)))
+    restored=unit(raw[1,:,7:,::-1],'hann')
+    print('held rotations',[score(projected(x,np.roll(y,k,axis=1))) for k in range(1,5)],
+          'reversal',score(projected(x,restored)))
+    for mode in ('raw','center','hann','center hann'):
+        v,w=unit(raw[:,:,7:],mode)
+        print('arbitrary phase',mode,score(stable(v,w)))
+    shift=[[unit(excerpts(w,k)[:,7:],'hann') for k in (-1,0,1)] for w in clips]
+    print('arbitrary phase, file shifts',[score(stable(i,j)) for i,j in product(*shift)])
+
+
+def larger(keys,pairs,marks,files):
+    """Offer labelled ranks or any marked click, also from the other excerpt."""
+    catalog={}
+    for file,samples in files.items():
+        times=np.concatenate([m for (k,_),m in marks.items() if k==file])
+        for series,row in marks.items():
+            if series[0]!=file:
+                continue
+            for index,t in enumerate(row):
+                if t>=1440 and t+1440<=len(samples) and np.count_nonzero(abs(times-t)<=1560)==1:
+                    catalog[series,index]=samples[t-1440:t+1440]
+    for clear in (False,True):
+        def include(v):
+            return not clear or np.all((catalog[v]>-32768)&(catalog[v]<32767))
+        kept=[p for p in pairs if all(include((v,3)) for v in p)]
+        assert len(kept)>0
+        for scope in ('given','fourth','all','pooled fourth','pooled all'):
+            found=defaultdict(list)
+            for i in [0,1]:
+                loc=[(p[i],3) for p in kept]
+                truth=[(p[1-i],3) for p in kept]
+                options=[v for v in catalog if v[0][0][5]==keys[1-i][5] and
+                         (scope.startswith('pooled') or v[0][0]==keys[1-i]) and
+                         ('fourth' not in scope or v[1]==3) and include(v)]
+                if scope=='given':
+                    options=truth
+                target=np.array([options.index(v) for v in truth])
+                def build(labels):
+                    cuts=np.array([catalog[v][1680:] for v in labels],float).reshape(-1,5,240)
+                    power=abs(np.fft.rfft(cuts*np.hanning(240),256)[...,BINS]).reshape(len(labels),-1)
+                    return unit(cuts,'hann'),power/np.linalg.norm(power,axis=1)[:,None]
+                a,f=build(loc)
+                b,g=build(options)
+                for label,m in [('phase',stable(a,b)),('magnitude',f@g.T)]:
+                    wins=m[np.arange(len(loc)),target]
+                    alternatives=m.copy()
+                    alternatives[np.arange(len(loc)),target]=-np.inf
+                    margin=wins-alternatives.max(axis=1)
+                    gap=np.diff(np.sort(m,axis=1)[:,-2:],axis=1).ravel()
+                    first=margin>EPS
+                    found[label].append(first)
+                    # Each row gets one distinct candidate.
+                    assigned=unique(m)
+                    correct=assigned==target
+                    found[label+' assigned'].append(correct)
+                    print(scope,clear,i,label,'queries/candidates, first, ties, distinct assignment,',
+                          'min truth margin, median top gap',len(loc),len(options),int(first.sum()),
+                          int((gap<=EPS).sum()),int(correct.sum()),round(margin.min(),7),
+                          round(np.median(gap),7))
+            print('reciprocal',scope,clear,{label:int(np.logical_and(*both).sum())
+                                            for label,both in found.items()})
+
+
+def background(keys,pairs,marks,files):
+    all_marks={k:np.concatenate([m for (file,_),m in marks.items() if file==k]) for k in keys}
+    def read_rows(t):
+        values=[]
+        for file in keys:
+            indices=t[:,keys.index(file),None]+np.arange(240,1440)
+            values.append(files[file][indices].reshape(-1,5,240).astype(float))
+        return score(stable(*unit(np.stack(values),'hann')))
+    original=np.array([[marks[v][3] for v in p] for p in pairs])
+    for gap in (26,100):
+        for delta in (-2000,-1250,-500,-250,250,500,1250,2000):
+            moved=original+delta*60
+            take=np.array([all(1440<=t<=len(files[k])-1440 and min(abs(all_marks[k]-t))>gap*60
+                               for k,t in zip(keys,row)) for row in moved])
+            active=int(take.sum())
+            print('background guard and shift ms',gap,delta,active,
+                  'mark, moved',read_rows(original[take]) if active else None,
+                  read_rows(moved[take]) if active else None)
+
+
 def checks():
     # A cycle beats the correct assignment despite three true pairwise wins.
     example=.5*np.eye(3)+.9*np.roll(np.eye(3),1,axis=1)
@@ -339,8 +472,13 @@ if __name__=='__main__':
     checks()
     print('Scores give swaps won with half ties, then exact individual links.')
     print('Cycles give profitable wrong cycles, then triples winning every swap.')
-    for group,opening,recordings,screen in inputs(args.data,decoder):
+    cases=list(inputs(args.data,decoder))
+    files={k:v for row in cases for k,v in row[-1].items()}
+    for group,opening,recordings,screen,pairs,marks,_ in cases:
         print('File pair',group)
         for option in ('raw','center','hann','center hann'):
             check_opening(opening,option)
             fourth(recordings,screen,option)
+        phase_checks(recordings)
+        larger(group,pairs,marks,files)
+        background(group,pairs,marks,files)
