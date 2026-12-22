@@ -85,3 +85,10 @@ compare with cycling partner periods one case within excerpt and
 ordered roles, report unchanged donors and show the pooled four-second
 errors for leverage. These are exploratory controls on reused outcomes.
 No changes to thresholds, cases or primary verdict.
+
+The other-date median period diagnostic gave 819 ms on S01 after
+2 s vs 899 ms borrowing the partner period. Check that same rule
+on the already seen later panels with S01 periods only. Report the
+raw intersection of the two edge hits and whether timing shifts
+change case membership. These descriptive checks cannot confirm a
+new predictor.
