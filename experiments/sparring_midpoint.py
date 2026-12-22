@@ -3,7 +3,7 @@ import argparse
 import runpy
 from bisect import bisect_right
 from collections import Counter
-from itertools import accumulate, pairwise, product
+from itertools import accumulate, pairwise
 from pathlib import Path
 from statistics import median
 
@@ -103,7 +103,8 @@ def score(tracks, keys, right, scale, scene, verbose=False, rows=False):
         n = len(cases)
         rotated = ((abs(err[:, None]+d/4).sum(axis=1)-step)/(n-1) if n > 1 else step)
         block = np.column_stack((base, step, abs(err-d/4), abs(err+fake/4),
-                                 rotated, slope, np.where(fresh, base-step, np.nan))) * scale
+                                 rotated, slope, np.where(fresh, base-step, np.nan),
+                                 err, d)) * scale
         blocks.append(block)
         if verbose:
             print("flow", scene, name, len(own), dict(excluded))
@@ -115,11 +116,20 @@ def score(tracks, keys, right, scale, scene, verbose=False, rows=False):
 
 
 def describe(scene, label, block):
-    base, step, *_, fresh = block.T
+    base, step, *_, fresh = block[:, :7].T
     sub = fresh[np.isfinite(fresh)]
     print(scene, label, len(block), "MAEs + slope", *block[:, :6].mean(axis=0).round(5),
           "W/T/L", sum(step < base), sum(step == base), sum(step > base),
           "fresh", len(sub), round(sub.mean(), 5) if len(sub) else "-")
+
+
+def best_saving(block):
+    """Post hoc upper bound for a single weight on this draw."""
+    err, d = block[:, -2:].T
+    corners = -err[d != 0] / d[d != 0]
+    weights = np.r_[0, 1, corners[(corners > 0) & (corners < 1)]]
+    losses = abs(err + weights[:, None]*d).mean(axis=1)
+    return losses[0] - losses.min()
 
 
 def main():
@@ -155,14 +165,15 @@ def main():
                 fixed = nominal[scene]
                 flips = sum(fixed[k]*decisions[k] < 0 for k in fixed.keys() & decisions.keys())
                 draws[scene].append(((block[:, 0]-block[:, 1]).mean(),
-                                     len(fixed.keys() ^ decisions.keys()), flips))
+                                     len(fixed.keys() ^ decisions.keys()), flips, best_saving(block)))
     print("primary", *np.mean(primary, axis=0).round(5))
     for omit in (None, *parts):
         print("omit", omit, *np.mean([v for s, v in parts.items() if s != omit], axis=0).round(5))
     for scene, values in sorted(draws.items()):
-        gain, changed, flips = np.array(values).T
+        gain, changed, flips, best = np.array(values).T
         print("jitter", scene, len(nominal[scene]), np.percentile(gain, [2.5, 97.5]),
               "changed keys, reversed signs over 199", int(changed.sum()), int(flips.sum()))
+        print("post hoc oracle", scene, ">=2 ms", int(sum(best >= 2)), "max", best.max())
 
 
 if __name__ == "__main__":

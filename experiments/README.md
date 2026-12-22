@@ -3961,6 +3961,31 @@ best monotone correction on the observed turns saves 0.2916484°.
 by [S01](../SOURCES.md#s01-dominica-dialogues) A/B row, header 1.
 Negative gain means a worse forecast. No raw measurements are written.
 
+## Sparring midpoint
+
+[T02 · #1790](../theories/failed/sparring-midpoint.md) · [Plan](sparring-midpoint-plan.md).
+Save the [S130](../SOURCES.md#s130-mauritius-sparring)
+[v1 PDF](https://arxiv.org/pdf/2609.12593v1) as paper.pdf in an
+external directory D. From the repository root with Python 3.12
+(tested 3.12.13), both readers check the PDF digest.
+
+```sh
+python3.12 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
+"$D/env/bin/python" -I experiments/sparring_midpoint.py "$D/paper.pdf" --rows > "$D/scores.txt"
+"$D/env/bin/python" -I experiments/sparring_midpoint_check.py "$D/paper.pdf" "$D/scores.txt"
+```
+
+No manual point selection. Expect 165, 90, 54 and 81 verified
+cases in scenes 3, 4, 8 and 9. In scores.txt each case gives scene,
+recipient and partner stem ordinals (one-based before tick clipping),
+own gap, full midpoint offset, false-clock offset, actual gap in
+columns and the prior-direction flag. Add a quarter of the offset
+to the own gap. Summary errors are in ms, ordered own, midpoint,
+reverse, false clock, rotated. The primary pair averages 20.65327
+vs 25.67404 ms. The pooled decomposition (omit None) gives 147.61068
+vs 167.21064 ms and components 2.16487, 10.92566, 6.50943 ms.
+
 ## Sparring tempo
 
 [T-137](../theories/failed/sparring-tempo.md) · [Plan and calibration](sparring-tempo-plan.md).
