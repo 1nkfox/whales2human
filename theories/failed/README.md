@@ -471,6 +471,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · Earlier change in click count](early-count.md) | Repeating the previous count beat the early cue on both deployments. | Separate direct arrivals from changes already underway. |
 | [T-996 · Gulf tag clocks](gulf-tag-depth-clock.md) | The best match missed a 25 m limit on b in both spans. Shifting time alone saved only 0.37 m over shifting depth late. | Separate a match between products from physical clock synchronization. |
 | [T-1020 · Gulf second clock](gulf-second-clock.md) | Depth alignment left 8.10% of click marks unmatched vs 1.72% using floor. | Check apparent pauses against the underlying detection and coverage rules. |
+| [T-1100 · Locating a slowdown across coda lengths](coda-1100.md) | Fractional transfer missed by 2.14 clicks vs 2.05 counting back from the end in the Pacific and 1.93 vs 1.73 in the Caribbean. | Test independently marked boundaries and click positions with an external tempo estimate on new recording dates. |
 | [T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts](sixth-abroad.md) | Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. | Retire the same-clan restriction. Test independent clan assignments and train endings. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

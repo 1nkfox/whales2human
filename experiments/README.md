@@ -578,6 +578,14 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+The [lag check](w03-lag-plan.md) reads the same table without a cutoff:
+
+```sh
+python3 -I experiments/w03_lag.py
+```
+
+Expect **AUC 0.9583 (23/24)**, **2 of 126** within-recording reassignments at or above it (p 0.0159), a minimum leave-one-recording-out AUC of **0.9000**, and **3** non-change opportunities that would turn negative under a split-five first gap. A post hoc block added after review in [#778](https://github.com/DenisSergeevitch/whales2human/pull/778) then prints **14** call-connected components and **p 0.0417** both ways: a row drawn within each chosen component (1/24), and components collapsed to their shortest lag (2 of 48, AUC 31/33). Treat both p values as descriptive.
+
 ## W03 robustness
 
 [Plan](w03-robustness-plan.md) · [analysis](w03_robustness.py) · [independent check](w03_robustness_check.py) · [result](../discoveries/paired-starts-robustness.md).
@@ -24569,3 +24577,109 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+## Coda 1100
+
+[Locating a slowdown across coda lengths](../theories/failed/coda-1100.md) · [Plan](https://github.com/weals-theater/whales2human/blob/5f4bc52f0865e51b178cff2093d92ca2c50405c8/experiments/length-warp-plan.md)
+
+Python 3.11+, NumPy and openpyxl for the main calculation, Python alone for the replay. Use [S02](../SOURCES.md#s02-pacific-codas)
+pacific_coda_data.csv v2 followed by [S28V](../SOURCES.md#s28v-caribbean-repertoires)
+rsos211737_si_002.xlsx v1, FULL sheet. S02 has no clear separate
+license. [S28V is CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+These scripts compute location summaries from selected records.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+The repository contains no source data from this test.
+
+```sh
+python3 -IB experiments/coda_1100.py "$PACIFIC" "$CARIBBEAN"
+python3 -IB experiments/coda_1100_check.py "$PACIFIC" "$CARIBBEAN"
+```
+
+The 14 means rows give archive, variant, half, row count, date and
+group counts, then errors in order fraction, start, end and
+same-length median. Compare these rows, gains and omission ranges
+between scripts. Expect later fractional errors 2.13887147 in S02
+and 1.93166972 in S28V. The main script also gives paired bootstrap
+intervals and counterexamples. Add --dates for daily scores. The
+all variant retains copies, median changes the seven-click centre
+and recent starts S28V history in 2019.
+
+## W02 on the later dates
+
+The [later-date check of W02](../discoveries/dive.md#later-dates-sensitivity-check) applies the
+unchanged five-click rule to the six later dialogue dates. These dates were
+already scored (see [Which recordings count](#which-recordings-count)), so after
+review in #876 the first step is labelled a sensitivity check, not a held test. It uses the
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV, the
+[S19A](../SOURCES.md#s19a-retagged-deployment) table (dates, and sw103a rows for the addendum) and 21
+[S06](../SOURCES.md#s06-depth-and-posture) v2 prh files: the twelve
+development tags for the implementation check, and nine later tags. The
+addendum adds a 22nd file, for sw103a. Set `D` to
+a folder that holds `S01/` and `S06/`. We used Python 3.13.14, NumPy 2.5.5,
+SciPy 1.18.1 and pandas 3.1.2 (recount only).
+
+~~~sh
+(cd "$D" && shasum -a 256 -c -) < experiments/w02-later.sha256
+A="--dialogues $D/S01/sperm-whale-dialogues.csv --retag $D/S01/retag.csv --tags $D/S06"
+python3 -I experiments/w02_later.py $A --dev
+python3 -I experiments/w02_later.py $A --later
+python3 -I experiments/w02_later.py $A --a1
+python3 -I experiments/w02_later_posthoc.py $A
+python3 -I experiments/w02_later_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/retag.csv" "$D/S06"
+python3 -I experiments/w02_later_review2.py $A
+~~~
+
+`--dev` ends with `DEV CHECK: manifest 45, selected 45, shared rows 44,
+identical decisions 44` (row 1550 instead of 1553). It then prints fast 19/20
+away, slower 2/25, sound 42/45 and movement 43/45. `--later` lists 14 events
+on 5 dates, fast 9/9 away and slower 2/5, sound and movement 12/14 each, and
+Fisher one-sided p 0.02747. It ends with `VERDICT: HELD` for this first step. `--a1`
+(the addendum written after step 1, which needs `S06/sw16_103aprh10.mat`, SHA-256
+`5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`) lists four
+sw103a trips (S19A lines 3092, 3120, 3173 and 3189, all slower). Pooled over 18
+trips it prints fast 9/9, slower 4/9, sound 14/18, movement 16/18 and p 0.01471.
+It ends with `VERDICT: WEAKENED`, which is the final result. The post hoc script
+gives leave-one-date-out verdicts (insufficient without 1 April 2015) and the
+tempo and speed sweeps (speed 0.5–0.8 m/s: 14/14). It also prints the screens
+removed and the pooled 59 trips (fast 28/29 away, slower 4/30). The recount
+lists the same 14 rows. After review in #876 it also reads sw103a from the S19A
+table with its own code and lists the same four lines (3092, 3120, 3173, 3189).
+It ends with `RECOUNT A1 pooled events 18 on 6 dates; fast 9/9 away; slower 4/9
+away; sound correct 14; movement correct 16` and `difference +0.556; correct
+77.8%; Fisher one-sided p 0.01471; verdict WEAKENED`. No manual steps. The amendments made before scoring
+are in the [plan](w02-later-plan.md#amendments-before-scoring-the-later-dates-fixed-on-development-tags-only).
+
+`w02_later_review2.py` is post hoc, written after the second review in #876. It
+does not import the scorer or the recount. It reselects the 18 trips from the
+source files with its own code (same lines, spans, speeds and outcomes) and
+also reads `experiments/dive-events.csv`. It prints, in order:
+
+1. The trip table and `pooled: 18 trips on 6 dates; fast 9/9 away, slower 4/9;
+   difference +0.556; sound 14/18; movement 16/18; Fisher one-sided p 0.0147; WEAKENED`.
+2. Clopper–Pearson 52.4% to 93.6% for 14/18 (57.2% to 98.2% for 12/14), Newcombe
+   +0.14 to +0.81 for the difference (+0.12 to +0.88 for step 1), date bootstrap
+   P(accuracy >= 80%) 0.43 (0.69 for step 1; 100,000 replicates, seed 20261221) and
+   always "away" 13/18 (11/14). These count the two shared 1 April descents as
+   independent trips.
+3. Shared 1 April descents: 091a 2645 with 091b 2740 (13 s apart) and 2702
+   with 2765 (49 s), clock offset −2000.202 s. One trip per shared descent gives
+   12/16 (Clopper–Pearson 47.6% to 92.7%), p 0.0288, WEAKENED; without 1 April
+   7/11, p 0.2121, FAILED.
+4. Back trips at −1.57 to −1.05 m/s and away trips at +0.82 to +1.49 m/s, so
+   speed > 0 is right on 18/18 and 14/14. Descending at >= 0.9 m/s: fast 7/7, slower
+   4/4. Not descending: 2/2 against 0/5 (p 0.048), step 1 2/2 against 0/3 (p 0.100).
+   McNemar: 6 disagreements, sound 2, movement 4, p 0.688.
+5. Selection variants. As first written (no substitution, duplicate and wearer-overlap
+   screens) and with no screens: the same excursions, counts and decisions as amended,
+   but lines 2620 and 2813 instead of 2622 and 2815. No substitution with the amended
+   screen: step 1 `12 trips ... p 0.2500; FAILED` (excursions of 2622 and 2815 lost),
+   pooled `16 trips ... p 0.0625; WEAKENED`.
+6. Development plus later trips: 59 trips, fast 28/29 and slower 4/30 (step 1);
+   63 trips, 28/29 and 6/34 (all 18).
+7. sw103a wearer median IPI 3.05 ms; lines 3092 1.62, 3093 1.66, 3096 3.07, 3189
+   3.07 and 3190 2.98 ms, 3190 starting 10.8 ms after 3189. Replacing 3092 by 3096,
+   3189 by 3191, or both leaves the pooled counts unchanged. sw134a: raw peak
+   2145 m at 25094 s; window end 25155 s as planned, 13875 s if deeper runs shorter
+   than 5 s are ignored; pooled counts unchanged; other tags move by at most 2 s.
+
+The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
