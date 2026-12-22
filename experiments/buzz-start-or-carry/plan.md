@@ -9,7 +9,7 @@ buzz time. The comparison is zero starts on A with **positive** buzz
 time, consistent with a carried-over buzz. I expect higher risk after
 a new start, even for similar amounts of buzzing. Shared dive phase,
 prey and previous activity could produce the same contrast, including
-before A`s candidate cue.
+before A's candidate cue.
 
 ## Source and scope
 
@@ -35,28 +35,28 @@ its documented start flag supplies no comparable buzz-time measure.
 
 ## Prediction and comparison
 
-Use A`s latest full minute that ends at least 30 s before B`s issue
+Use A's latest full minute that ends at least 30 s before B's issue
 boundary. Require exact adjacent 60 s rows and explicit finite,
 nonnegative measures, both tags in Baseline, and first depths of at
 least 20 m throughout the windows from the history to each scored
-minute. Require A`s focal `BUZZ_prop` in (0,60] and count either zero
+minute. Require A's focal `BUZZ_prop` in (0,60] and count either zero
 or a positive integer. On B define the earlier control as its latest
-full minute ending no later than A`s focal minute starts. Histories
+full minute ending no later than A's focal minute starts. Histories
 for matching stop before that control, so matching cannot use its
 start label. Use three earlier complete minutes on both tags for
-those histories. B`s target label and earlier control require valid
+those histories. B's target label and earlier control require valid
 coverage and are read only after issuing the eligible row. Count
 coverage losses separately for both cue classes.
 
 Match positive-start minutes to zero-start minutes within the same
 ordered A–B combination and the same contiguous deep baseline run
 on each tag. Require issue times 5–20 minutes apart and the following
-absolute differences at most: 5 s for A`s focal buzz time, 100 m
+absolute differences at most: 5 s for A's focal buzz time, 100 m
 for each depth, 30 m for each last signed one-minute depth step,
 5 stroke detections/min for each mean stroke rate, 15 s for each
 mean buzz time, 1 for each count of start-positive history minutes,
 and 15 s for the candidate-to-issue lag. Compute depth, last step,
-and three-minute means/counts at A`s focal start and at B`s
+and three-minute means/counts at A's focal start and at B's
 earlier control start. Match by increasing sum of squared differences
 divided by their calipers, then by time separation and row order.
 Greedily retain each target at most once per ordered A–B combination.
@@ -72,8 +72,8 @@ of 1 on half the squared standardized slopes in the sum log loss.
 Scale using training rows only, replace zero scales with 1. B-only
 uses first depth and last depth step at issue, plus means of past
 three strokes and buzz seconds and count of past three start flags.
-The joint model adds the same histories at the start of A`s focal
-minute, A`s focal buzz seconds, and the cue-to-issue lag. The cue
+The joint model adds the same histories at the start of A's focal
+minute, A's focal buzz seconds, and the cue-to-issue lag. The cue
 update adds `log(1.5) * (start_flag - 0.5)` to the joint log odds.
 All inputs precede the forecast except the first B depth, available
 at issue. Evaluate all models on the same matched rows with equal
