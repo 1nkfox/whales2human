@@ -1,6 +1,6 @@
-# NEW · A heard coda and the wearer reaching the surface
+# T-1174 · A heard coda and the wearer reaching the surface
 
-22 December 2026 · @aklto with Claude Code (Opus 5.5) · PR pending (branch `heard-coda-surfacing`) · track [T01](../current/dive-intention.md) · **exploratory**
+22 December 2026 · @aklto with Claude Code (Opus 5.5) · [#1174](https://github.com/DenisSergeevitch/whales2human/pull/1174) · track [T01](../current/dive-intention.md) · **exploratory**
 · [Frozen plan](../../experiments/heard-coda-surfacing-plan.md)
 · [Replay](../../experiments/README.md#heard-coda-and-surfacing)
 

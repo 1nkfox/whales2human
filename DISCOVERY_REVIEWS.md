@@ -1701,5 +1701,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1040](https://github.com/DenisSergeevitch/whales2human/pull/1040). No discovery changed. The [recurrence study](experiments/recurrence-power.md) bounds power over disjoint schedules for a specified recurrence comparison. The design failed before scoring the association.*
 
-*Reviewed 2026-12-22, PR pending (local branch `heard-coda-surfacing`). No discovery changed. [A heard coda and the wearer reaching the surface](theories/failed/heard-coda-surfacing.md) found that a coda from another whale did not improve the 30 s surfacing forecast for a shallow tag wearer (Brier gain −0.001233, 1/8 dates, rotation p .712). This is an exploratory negative result on reused recordings, so the progress bar is unchanged.*
+*Reviewed 2026-12-22, [#1174](https://github.com/DenisSergeevitch/whales2human/pull/1174). No discovery changed. [A heard coda and the wearer reaching the surface](theories/failed/heard-coda-surfacing.md) found that a coda from another whale did not improve the 30 s surfacing forecast for a shallow tag wearer (Brier gain −0.001233, 1/8 dates, rotation p .712). This is an exploratory negative result on reused recordings, so the progress bar is unchanged.*
 
