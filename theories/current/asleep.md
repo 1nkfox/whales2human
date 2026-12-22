@@ -1,6 +1,6 @@
 # T-1621 · Do sperm whales fall asleep together, to the second?
 
-**On two dates two tagged whales did.** Sperm whales rest by hanging upright under the surface, for 10 to 27 minutes at a time. On 31 March 2015 two whales began five such rests in a row within 9 seconds of each other. On 10 April another two began four within 12 seconds. They also come up again at much the same time, though they stir independently in between. When one whale goes to rest, the other's next move is known to a few seconds, with no call listed. **This is exploratory.** The idea came from these same dates, a third pair was mostly out of step, and our one test on a new whale gave no answer because that whale did not rest.
+**On two dates two tagged whales did.** Sperm whales rest by hanging upright under the surface, for 10 to 27 minutes at a time. On 31 March 2015 two whales began five such rests in a row within 9 seconds of each other. On 10 April another two began four within 12 seconds. They also come up again at much the same time, though they stir independently in between. Looking back, the start of one whale's rest tells the start of the other's to a few seconds. It is no warning, because both start at once. **This is exploratory.** The idea came from these same dates, a third pair was mostly out of step, and our one test on a new whale gave no answer because that whale did not rest.
 
 2026-12-22 · exploratory · @boris-timofeenko · [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Plan](../../experiments/asleep/plan.md) frozen in [8a3476a](https://github.com/boris-timofeenko/whales2human/commit/8a3476a78d40f734e4cc17b9997b93290a6a4695) before the file of the third whale was opened · [Second plan](../../experiments/asleep/plan-2.md) frozen in [f7096a9](https://github.com/boris-timofeenko/whales2human/commit/f7096a9f47f3da25d8a1e313c93b083e4d0cf3ed) · [Output and commands](../../experiments/asleep/README.md)
 
@@ -22,7 +22,9 @@ On other dates one whale rested and the other did not: 078c, 114b and 106a were 
 
 A third whale, sw090c, was tagged on 31 March. Its file had not been opened by us. The plan asked whether its rest dives fit those of the other two. **It made no rest dive by our definition, so there is no answer.** It does not count for or against.
 
-## How closely one forecasts the other
+## How closely one start tells the other
+
+This compares rest dives that have been found in the whole record. It is not a forecast in time. A rest dive is known as one only after the whale has hung upright for some minutes, and the pitch is averaged over 60 s around each second. By then the partner has gone down as well. The first moment that could serve as a warning is the partner's leaving the surface, and that comes within seconds of the whale's own. @vezmenov asked for this distinction and scored a version with only the past known, for all shallow crossings of these pairs, in [#1639](https://github.com/DenisSergeevitch/whales2human/pull/1639).
 
 A second program finds the rests from the accelerometer alone and takes the moment the whale leaves the surface.
 
@@ -64,7 +66,7 @@ Between the first and the second rest of 31 March there was one short exchange o
 ## Why it matters here
 
 - **A trap.** Two whales in step sound alike and move alike without attending to a call. A test of listening on these dates should leave out the rest series and the minutes around them.
-- **A standard.** A forecast of another whale's next move to within seconds is possible. No call has come near that. A claimed effect of a call can be compared with what the partner's movement alone gives.
+- **A standard.** What two whales do together can agree to within seconds without a listed call. A claimed effect of a call should be compared with what the partner's movement alone gives.
 - **A question.** Something brings them into step again after each breath. It could be sight, touch, breathing side by side, quiet sound, or one event outside. The seconds before a common start are the place to listen.
 
 ## What to test next
