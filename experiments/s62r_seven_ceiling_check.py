@@ -1,7 +1,12 @@
 """Separately written recount for s62r_seven_ceiling.py (see s62r-seven-ceiling-plan.md).
 
 Usage:
-  python3 -I experiments/s62r_seven_ceiling_check.py XLS_DIR WAV_DIR
+  python3 -I experiments/s62r_seven_ceiling_check.py XLS_DIR WAV_DIR [--ties-later] [--full]
+
+--ties-later (added after the first run) breaks ties between equal envelope peaks as the
+scorer does. --full (added post hoc after an independent review) also recomputes the
+encounter groups, the bootstrap, the per-group rule, the verdict, three sensitivities,
+the after-minus-decoy excess and the count of shared first matches.
 
 Does not import the scorer, s62r_seven_merge, remote_shortage or w04_remote. Reads the
 sheets and WAVs itself, checks them against paired-opening.sha256, rebuilds the kept
@@ -143,9 +148,117 @@ class Audio:
             if excl.size and np.abs(excl - t).min() < 0.005:
                 continue
             v = self.ipi([t])[0]
-            if v is not None and abs(v - ref_ipi) < 0.10:
+            if v is not None and abs(v - ref_ipi) < (0.05 if self.narrow else 0.10):
                 out.append(t)
         return out
+
+    narrow = False
+
+    def both(self, *a):
+        """(matches at 0.10 ms, matches at 0.05 ms); post hoc after review."""
+        self.narrow = False
+        wide = self.hits(*a)
+        self.narrow = True
+        nar = self.hits(*a) if wide else []
+        self.narrow = False
+        return wide, nar
+
+
+def groups_of(files):
+    """Post hoc after review: chain recording keys of one year whose numbers are at most 5 apart."""
+    keys = sorted({f.rstrip("abcdefghijklmnopqrstuvwxyz") for f in files},
+                  key=lambda k: (k.split("-")[0], int(k.split("-")[1])))
+    chains = []
+    for k in keys:
+        yr, no = k.split("-")
+        if chains and chains[-1][0] == yr and int(no) - int(chains[-1][-1]) <= 5:
+            chains[-1].append(no)
+        else:
+            chains.append([yr, no])
+    label = {}
+    for c in chains:
+        name = f"{c[0]}-{c[1]}" + (f"..{c[-1]}" if len(c) > 2 else "")
+        for no in c[1:]:
+            label[f"{c[0]}-{no}"] = name
+    return {f: label[f.rstrip("abcdefghijklmnopqrstuvwxyz")] for f in files}
+
+
+def pooled(rows, key):
+    out = {}
+    for n in (5, 6, 7):
+        e = [r for r in rows if r["n"] == n]
+        out[n] = (sum(bool(r[key]) for r in e), len(e))
+    return out
+
+
+def dval(rows, key="after"):
+    p = pooled(rows, key)
+    if not p[6][1] or not p[7][1]:
+        return None
+    return p[7][0] / p[7][1] - p[6][0] / p[6][1]
+
+
+def verdict_block(rows, gate):
+    """Post hoc after review: recompute the plan's verdict, bootstrap and sensitivities."""
+    import random
+    D = dval(rows)
+    a, b = pooled(rows, "after"), pooled(rows, "before")
+    did = D - (b[7][0] / b[7][1] - b[6][0] / b[6][1])
+    labels = sorted({r["group"] for r in rows})
+    by = {g: [r for r in rows if r["group"] == g] for g in labels}
+    rng = random.Random(20261222)
+    boot = []
+    for _ in range(10000):
+        pick = []
+        for _ in labels:
+            pick += by[rng.choice(labels)]
+        v = dval(pick)
+        if v is not None:
+            boot.append(v)
+    boot.sort()
+    lo, hi = boot[int(0.025 * len(boot))], boot[int(0.975 * len(boot)) - 1]
+    logo = [dval([r for r in rows if r["group"] != g]) for g in labels]
+    elig = pos = 0
+    for g in labels:
+        p = pooled(by[g], "after")
+        if p[6][1] >= 3 and p[7][1] >= 3:
+            elig += 1
+            pos += p[7][0] / p[7][1] > p[6][0] / p[6][1]
+    print(f"groups {len(labels)}; D 95% [{lo:+.4f}, {hi:+.4f}] ({len(boot)} draws); "
+          f"leave one out {min(logo):+.4f} to {max(logo):+.4f}; DiD {did:+.4f}; groups D>0 {pos}/{elig}")
+    if not gate:
+        v = "NO VERDICT (instrument)"
+    elif D >= 0.15 and lo > 0 and did > 0 and elig and 3 * pos >= 2 * elig:
+        v = "TRUNCATION SUPPORTED"
+    elif hi < 0.15:
+        v = "NOT SUPPORTED"
+    else:
+        v = "INCONCLUSIVE"
+    print("VERDICT (recount):", v)
+    big = max(labels, key=lambda g: len(by[g]))
+    print(f"no overlapping rows D {dval([r for r in rows if not r['overlap']]):+.4f}; "
+          f"without {big} D {dval([r for r in rows if r['group'] != big]):+.4f}; "
+          f"tolerance 0.05 ms D {dval(rows, 'after05'):+.4f}")
+    for n in (5, 6, 7):
+        e = [r for r in rows if r["n"] == n]
+        ex = (sum(bool(r["after"]) for r in e) - sum(bool(r["before"]) for r in e)) / len(e)
+        rng = random.Random(20261222)
+        bb = []
+        for _ in range(10000):
+            pick = []
+            for _ in labels:
+                pick += [r for r in by[rng.choice(labels)] if r["n"] == n]
+            if pick:
+                bb.append((sum(bool(r["after"]) for r in pick) - sum(bool(r["before"]) for r in pick)) / len(pick))
+        bb.sort()
+        print(f"after minus decoy n={n}: {ex:+.4f} [{bb[int(0.025 * len(bb))]:+.4f}, {bb[int(0.975 * len(bb)) - 1]:+.4f}]")
+    # shared first matches: continued rows whose earliest match is within 1 ms of another row's
+    for n in (6, 7):
+        cont = [r for r in rows if r["n"] == n and r["after"]]
+        firsts = [(r["f"], r["after"][0]) for r in rows if r["after"]]
+        shared = sum(1 for r in cont
+                     if sum(1 for f, t in firsts if f == r["f"] and abs(t - r["after"][0]) < 0.001) > 1)
+        print(f"continued n={n}: {len(cont)}; earliest match shared with another row {shared}")
 
 
 def main(xls_dir, wav_dir):
@@ -158,6 +271,9 @@ def main(xls_dir, wav_dir):
         allc.setdefault(f, []).extend(t)
     allc = {f: np.array(v) for f, v in allc.items()}
     res = {n: dict(ok=0, after=0, before=0, rec=0, tried=0) for n in (5, 6, 7)}
+    rows, spans = [], {}
+    for f, i, t in kept:
+        spans.setdefault(f, []).append(t)
     cur, A = None, None
     for f, i, t in kept:
         if len(t) not in res:
@@ -178,8 +294,12 @@ def main(xls_dir, wav_dir):
         lev = float(np.median([abs(A.y[q[0]]) for q in pl]))
         r = res[len(t)]
         r["ok"] += 1
-        r["after"] += bool(A.hits(t, v, lev, allc[f], +1))
-        r["before"] += bool(A.hits(t, v, lev, allc[f], -1))
+        aw, an = A.both(t, v, lev, allc[f], +1)
+        bw = A.hits(t, v, lev, allc[f], -1)
+        r["after"] += bool(aw)
+        r["before"] += bool(bw)
+        rows.append(dict(f=f, n=len(t), after=sorted(aw), before=bw, after05=an,
+                         overlap=any(o is not t and o[0] < t[-1] and t[0] < o[-1] for o in spans[f])))
         t2 = t[:-1]
         v2 = A.reliable(t2)
         others = allc[f][np.abs(allc[f] - t[-1]) > 1e-9]
@@ -199,13 +319,21 @@ def main(xls_dir, wav_dir):
     gate = all(res[n]["rec"] / res[n]["tried"] >= 0.5 for n in (6, 7))
     D = rr[7] - rr[6]
     print("gate", "PASS" if gate else "FAIL", "| D >= 0.15:", D >= 0.15)
+    if FULL:
+        g = groups_of({r["f"] for r in rows} | {f for f, _, _ in kept})
+        for r in rows:
+            r["group"] = g[r["f"]]
+        verdict_block(rows, gate)
 
 
 TIES_LATER = False
+FULL = False  # --full (post hoc after review): bootstrap, groups, verdict, sensitivities
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--ties-later"]
-    TIES_LATER = len(args) < len(sys.argv) - 1
+    flags = [a for a in sys.argv[1:] if a.startswith("--")]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    TIES_LATER = "--ties-later" in flags
+    FULL = "--full" in flags
     if len(args) != 2:
         raise SystemExit(__doc__)
     main(*args)

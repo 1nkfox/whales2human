@@ -155,7 +155,7 @@ D = -0.0691; DiD = -0.0135
 gate PASS | D >= 0.15: False
 ```
 
-Both tie rules give the same verdict (gate passes, D below 0.15 and negative).
+Both tie rules give a passing gate and a negative D below 0.15. These two runs do not recompute the bootstrap, so by themselves they cannot tell INCONCLUSIVE from NOT SUPPORTED. *(Corrected post hoc after review: this line first said both "give the same verdict". Section 4 recomputes the verdict.)*
 
 ## 3. Post hoc (written after the frozen verdict)
 
@@ -165,3 +165,27 @@ n=5: eligible 529, after 28, decoy 32, after only 22, decoy only 26, r-d -0.0076
 n=6: eligible 83, after 31, decoy 38, after only 15, decoy only 22, r-d -0.0843, group bootstrap 95% [-0.1842, +0.0000] (10000 draws)
 n=7: eligible 92, after 28, decoy 37, after only 14, decoy only 23, r-d -0.0978, group bootstrap 95% [-0.2258, +0.1053] (10000 draws)
 ```
+
+## 4. Recount with the verdict (post hoc, after an independent review)
+
+The `--full` option was added after a reviewer noted that the recount did not recompute the bootstrap that decides the verdict. It uses its own grouping, resampling, verdict and sensitivity code, with the plan's seed.
+
+```text
+$ python3 -I experiments/s62r_seven_ceiling_check.py "$D/S62R" "$D/S62R/wav" --ties-later --full
+kept 1099 of 1184
+n=5: eligible 529, after 28, decoy 32, recall 403/447
+n=6: eligible 83, after 31, decoy 38, recall 56/77
+n=7: eligible 92, after 28, decoy 37, recall 76/88
+D = -0.0691; DiD = -0.0135
+gate PASS | D >= 0.15: False
+groups 17; D 95% [-0.1997, +0.3121] (10000 draws); leave one out -0.1115 to +0.0556; DiD -0.0135; groups D>0 2/4
+VERDICT (recount): INCONCLUSIVE
+no overlapping rows D -0.0652; without CETI23-221..225 D +0.0556; tolerance 0.05 ms D -0.0547
+after minus decoy n=5: -0.0076 [-0.0199, +0.0173]
+after minus decoy n=6: -0.0843 [-0.1842, +0.0000]
+after minus decoy n=7: -0.0978 [-0.2258, +0.1053]
+continued n=6: 31; earliest match shared with another row 4
+continued n=7: 28; earliest match shared with another row 2
+```
+
+Every value equals the scorer's (section 1) and the post hoc script's (section 3). The chained-continuation sensitivity is not recounted.

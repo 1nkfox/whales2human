@@ -23314,7 +23314,13 @@ python3 -I experiments/s62r_seven_ceiling.py "$D/S62R" "$D/S62R/wav"
 python3 -I experiments/s62r_seven_ceiling_check.py "$D/S62R" "$D/S62R/wav"
 python3 -I experiments/s62r_seven_ceiling_check.py "$D/S62R" "$D/S62R/wav" --ties-later
 python3 -I experiments/s62r_seven_ceiling_posthoc.py "$D/S62R" "$D/S62R/wav"
+python3 -I experiments/s62r_seven_ceiling_check.py "$D/S62R" "$D/S62R/wav" --ties-later --full
 ~~~
+
+The last command (post hoc, added after review) also recomputes the encounter
+bootstrap, the per-group rule and the verdict (INCONCLUSIVE), the
+sensitivities, the after-minus-decoy excess and shared first matches (4 of 31
+continued sixes, 2 of 28 sevens).
 
 Expect 1,099 kept rows; recall of hidden last clicks 403/447, 56/77 and
 76/88 (gate PASS); continuation after the last click 28/529 fives, 31/83
