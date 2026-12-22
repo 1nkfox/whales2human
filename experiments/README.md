@@ -34485,6 +34485,7 @@ Tested with Python 3.13 on Linux and macOS. The processes need `fork`. On four c
 ```sh
 cd experiments/adeon
 D="$HOME/whales2human-inputs/adeon"
+mkdir -p "$D"
 python3 scan.py index ble/adeon_ble_amar705.1-2-3-4.16 "$D/ble705"   # then sav/... and wil/..., see SOURCES
 python3 scan.py screen "$D/ble705"
 python3 scan.py detect "$D/ble705"
