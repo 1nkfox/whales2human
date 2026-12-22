@@ -735,3 +735,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#613](https://github.com/DenisSergeevitch/whales2human/pull/613). No discovery changed. [Feeding buzz order](theories/failed/buzz-order.md) improved on context on only one of four reused pairs. The post hoc gain over B alone reversed without 259. Listener remains open.*
 
+*Reviewed 2026-12-21 in [#615](https://github.com/DenisSergeevitch/whales2human/pull/615). No discovery changed. [T-615](theories/failed/raw-ipi.md) missed the worksheet IPI target on both May dates. Different pulse choices remain possible, and this comparison does not resolve the two-recorder discrepancy. No progress check changed.*
+

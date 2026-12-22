@@ -14548,3 +14548,25 @@ and none had an unknown outcome left. Dates denote deployment groups.
 | 2019 Sep 12 · 255 | 1551 | 245 | 358 | 220 | 476 | 173 | 0 | 79 |
 | 2019 Sep 16 · 259 | 1715 | 379 | 313 | 637 | 124 | 137 | 0 | 125 |
 
+## Four-click IPI
+
+[T-615](../theories/failed/raw-ipi.md) · [Plan](raw-ipi-plan.md) · [Code](raw_ipi.py).
+Place the 27 launch [S04](../SOURCES.md#s04-may-recordings) XLS files
+and corresponding FLAC files in `$D/S04`. The program verifies the
+[S04 worksheet entries](inputs.sha256) and [audio](may-audio.sha256)
+before decoding. Tested with Python 3.12.16, NumPy 2.3.5, xlrd 2.0.1
+and FFmpeg 7.1.6 on PATH. No training or manual choices.
+
+```sh
+python3 -I experiments/raw_ipi.py "$D"
+python3 -I experiments/raw_ipi.py "$D" --rows
+```
+
+Expect 181/181 idealized delays and worksheet hits 214/323 and
+107/170. The second command lists scored file stems and sheet rows
+(header = 1), full, odd and even lag estimates in samples and the
+near-limit flag. The final six columns give worksheet agreement,
+absolute errors in ms for own, other and fixed estimates, then
+odd-even agreement with own and other rows. Single-file omission
+ranges are columnwise. The unclipped block recomputes matches.
+
