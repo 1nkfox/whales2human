@@ -1,4 +1,4 @@
-# Five location rules gain in May and lose in March
+# Five location rules gain in May (160 calls) and lose in March (20 calls)
 
 T-1022 · [#1022](https://github.com/DenisSergeevitch/whales2human/pull/1022) · @weals-theater with OpenAI Codex
 

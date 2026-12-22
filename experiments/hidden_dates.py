@@ -123,19 +123,40 @@ def predict(train,test,key):
 
 
 HERE = Path(__file__).resolve().parent
-MANIFESTS = {
-    'S04': ('inputs.sha256','1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b'),
-    'S62R': ('coda-sonar.sha256','b8602b645191ec6ba4e144e53002d84f91c0eab565dc659f308a61a7a120b3ce')}
 IPI = '8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e'
 
 
+def may_rows(manifest):
+    # Only these 27 named recordings belong to the study.
+    clips = {
+        'sw140a': (2, 3, 15, 16),
+        'sw140b': (7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38),
+        'sw143a': range(1, 10),
+    }
+    wanted = {f'S04/{tag}_Coda_{i}.xls' for tag in clips for i in clips[tag]}
+    expected = '95773d4471f83667d20babb1b9ce86c4fd0092492261ef60872dd8bbdd0ee47c'
+    rows = []
+    for line in manifest.read_text(encoding='utf-8').splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1] in wanted:
+            rows.append((parts[1], parts[0]))
+    rows.sort()
+    canonical = ''.join(f'{h}  {path}\n' for path, h in rows)
+    if sha256(canonical.encode()).hexdigest() != expected:
+        raise ValueError(f'Changed or missing entries in {manifest.name}')
+    return [(h, path) for path, h in rows]
+
+
 def worksheets(root, source):
-    name, pin = MANIFESTS[source]
-    manifest = HERE/name
-    assert sha256(manifest.read_bytes()).hexdigest()==pin
+    if source == 'S04':
+        rows = may_rows(HERE/'inputs.sha256')
+    else:
+        assert source == 'S62R'
+        manifest = HERE/'coda-sonar.sha256'
+        assert sha256(manifest.read_bytes()).hexdigest() == PREVIOUS
+        rows = [line.split() for line in manifest.read_text().splitlines()]
     files = []
-    for line in manifest.read_text().splitlines():
-        digest, key = line.split()
+    for digest, key in rows:
         if key.endswith('.xls'):
             path = root/Path(key).name
             assert sha256(path.read_bytes()).hexdigest()==digest
