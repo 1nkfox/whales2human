@@ -69,3 +69,25 @@ neither cases assigned, wholly correct blocks, by position and site.
 Also report five closed marks throughout as an explicitly selected
 sensitivity. These are short seeded rollouts with reference detections,
 not autonomous tracking. No model selection or revision to the primary.
+
+## Learn a neither decision after the feedback check
+
+Can direct three-way training recover more closed targets at >=95%
+precision across all assignments? Freeze the same cache, split, histories
+and qualifying dates. For each candidate take the mean and absolute
+difference of its two 20-column comparisons. Stack most recent candidate
+first. Train one linear three-way softmax with intercepts, unit L2 on
+slopes, unweighted training standardization, equal date weights summing
+to training query count, no class balancing. Include neither directly.
+Issue the highest candidate only at >=0.95 of the three-way distribution.
+Otherwise abstain. No threshold sweep. Compare the #1570 high/low gate,
+and rank by the higher of the two candidate probabilities to match the
+gate's count within each date. Break ties by time. As a basic ranking
+control use the gap between #1570 mean scores at those same counts.
+
+Require at least five percentage points more correct coverage of closed
+queries, >=95% precision including neither errors and <=2% false issues
+among neither queries on each held site. Check disjoint histories and
+omit each date score. Show performance under equal issued counts. This
+is a post-score experiment on known reference data. No claim about
+autonomous tracking or portable calibration.
