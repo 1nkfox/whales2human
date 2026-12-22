@@ -1,8 +1,8 @@
-# T-NNNN · Do calls have occasions, and do clans share them?
+# T-1756 · Do calls have occasions, and do clans share them?
 
 **Not shown.** Words of a topic come in bunches and keep company with each other, in any language. If calls of sperm whales go with occasions, the same types should bunch in every clan, and types that share days in one clan should share them in another. Neither is seen in seven Pacific clans: agreement on which types bunch r = +.01 (p = .43), agreement on which types keep company r = +.03 (p = .25). **This does not rule occasions out.** Which types keep company hardly repeats even inside one clan (r about +.10), so whole days are a poor ruler. One lead is left, from a second measure: the same types are *absent* on more days than chance in several clans.
 
-2026-12-22 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [First plan](../../experiments/topic-words/plan.md) in [c8c7e90](https://github.com/boris-timofeenko/whales2human/commit/c8c7e908241f1faf33c0e370bc2a45d327dca053), [second plan](../../experiments/topic-words/plan-2.md) in [aa30ff6](https://github.com/boris-timofeenko/whales2human/commit/aa30ff633856bc45e8a703ccf39e545b17c85777), each before its score · [Output](../../experiments/topic-words/results/)
+2026-12-22 · exploratory · @boris-timofeenko · [#1756](https://github.com/DenisSergeevitch/whales2human/pull/1756) · [First plan](../../experiments/topic-words/plan.md) in [c8c7e90](https://github.com/boris-timofeenko/whales2human/commit/c8c7e908241f1faf33c0e370bc2a45d327dca053), [second plan](../../experiments/topic-words/plan-2.md) in [aa30ff6](https://github.com/boris-timofeenko/whales2human/commit/aa30ff633856bc45e8a703ccf39e545b17c85777), each before its score · [Output](../../experiments/topic-words/results/)
 
 ## Why ask
 
