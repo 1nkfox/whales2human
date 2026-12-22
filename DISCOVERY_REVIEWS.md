@@ -366,3 +366,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #314](https://github.com/DenisSergeevitch/whales2human/pull/314). No discovery changed. [A preceding-sequence test](theories/failed/sequence-heldout.md) added up to nine focal codas to a model with the current call and the recipient’s own recent codas. Held-out next-ICI1 MAE rose from 0.055507 to 0.064245 s on 411 non-overlapping pairs, and the sequence won on 1/14 dates. The model is a pre-specified linear ridge; the test does not reproduce the public notebook’s LSTM, HMM or transformer.*
 
+*Reviewed 2026-12-20 in [#320](https://github.com/DenisSergeevitch/whales2human/pull/320). No discovery changed. The [age comparison](theories/failed/age-distance.md) lost to recent movement at one birth and tested a different outcome from W02.*
+
