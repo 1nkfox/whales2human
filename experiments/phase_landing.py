@@ -34,6 +34,19 @@ class Call(NamedTuple):
         return self.start + sum(self.gaps)
 
 
+def worksheet_rows(path):
+    """Pin only S04 worksheet digests and names, independent of row order."""
+    rows = []
+    for line in path.read_text(encoding='utf-8').splitlines():
+        fields = line.split(maxsplit=1)
+        if len(fields) == 2 and fields[1].startswith('S04/') and fields[1].endswith('.xls'):
+            rows.append(tuple(fields))
+    payload = ''.join(f'{digest} {name}\n' for digest, name in sorted(rows))
+    if sha256(payload.encode()).hexdigest() != 'cf634e3466f079769b46773121ed27d02d9109a48bef70333670b24839554ad1':
+        raise ValueError('Check the 27 S04 worksheet entries')
+    return rows
+
+
 def read(table, folder, pins):
     if sha256(table.read_bytes()).hexdigest() != "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856":
         raise ValueError("Check S19A version")
@@ -53,10 +66,7 @@ def read(table, folder, pins):
                 0 if r["Focal"] == "0.0" and r["Whale"] == "2" and ident == 0 else -1)
             days[day.isoformat()].append(Call(i, tag, r["REC"], round(float(r["TsTo"])*10**7),
                                               gaps, role, ident))
-    for line in pins.read_text().splitlines():
-        digest, name = line.split()
-        if not name.startswith("S04/") or not name.endswith(".xls"):
-            continue
+    for digest, name in worksheet_rows(pins):
         path = folder / name
         if sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(name)
@@ -247,8 +257,6 @@ def evaluate(rows, label, key, j, thin=False, training=None):
 
 if __name__=='__main__':
     pins = Path(sys.argv[3]) if len(sys.argv)>3 else Path(__file__).with_name('inputs.sha256')
-    if sha256(pins.read_bytes()).hexdigest()!='1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b':
-        raise ValueError('check input manifest')
     data = read(Path(sys.argv[1]),Path(sys.argv[2]),pins)
     panels = {}
     for thin in (False,True):

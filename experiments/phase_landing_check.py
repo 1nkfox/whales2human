@@ -16,6 +16,19 @@ import numpy as np
 import xlrd
 
 
+def worksheet_rows(path):
+    """Pin only S04 worksheet digests and names, independent of row order."""
+    rows = []
+    for line in path.read_text(encoding='utf-8').splitlines():
+        fields = line.split(maxsplit=1)
+        if len(fields) == 2 and fields[1].startswith('S04/') and fields[1].endswith('.xls'):
+            rows.append(tuple(fields))
+    payload = ''.join(f'{digest} {name}\n' for digest, name in sorted(rows))
+    if sha256(payload.encode()).hexdigest() != 'cf634e3466f079769b46773121ed27d02d9109a48bef70333670b24839554ad1':
+        raise ValueError('Check the 27 S04 worksheet entries')
+    return rows
+
+
 def records(table, root, manifest):
     digest = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
     if sha256(table.read_bytes()).hexdigest() != digest:
@@ -37,23 +50,21 @@ def records(table, root, manifest):
             dates[day].append(dict(tag=r["Tag"], rec=r["REC"], row=i, first=round(Decimal(r["TsTo"])*10**7),
                                    g=gaps, wearer=focal, other=other, animal=name))
     sheets = 0
-    for pair in manifest.read_text().splitlines():
-        hashval, filename = pair.split()
-        if filename.startswith("S04/") and filename.endswith(".xls"):
-            path = root / filename
-            if sha256(path.read_bytes()).hexdigest() != hashval:
-                raise ValueError(path.name)
-            book = xlrd.open_workbook(str(path))
-            sheet = book.sheet_by_name(book.sheet_names()[0])
-            day = date(2018, 1, 1) + timedelta(days=int(path.stem[2:5])-1)
-            for j in range(1, sheet.nrows):
-                marks = [round(sheet.cell_value(j, k)*60000) for k in range(4, sheet.ncols)
-                         if sheet.cell_value(j, k) != ""]
-                flag = sheet.cell_value(j, 1)
-                dates[day].append(dict(tag=path.stem[:6], rec=path.stem, row=j+1, first=marks[0],
-                                       g=[b-a for a, b in pairwise(marks)], wearer=flag == 1,
-                                       other=flag == 0, animal=1))
-            sheets += 1
+    for hashval, filename in worksheet_rows(manifest):
+        path = root / filename
+        if sha256(path.read_bytes()).hexdigest() != hashval:
+            raise ValueError(path.name)
+        book = xlrd.open_workbook(str(path))
+        sheet = book.sheet_by_name(book.sheet_names()[0])
+        day = date(2018, 1, 1) + timedelta(days=int(path.stem[2:5])-1)
+        for j in range(1, sheet.nrows):
+            marks = [round(sheet.cell_value(j, k)*60000) for k in range(4, sheet.ncols)
+                     if sheet.cell_value(j, k) != ""]
+            flag = sheet.cell_value(j, 1)
+            dates[day].append(dict(tag=path.stem[:6], rec=path.stem, row=j+1, first=marks[0],
+                                   g=[b-a for a, b in pairwise(marks)], wearer=flag == 1,
+                                   other=flag == 0, animal=1))
+        sheets += 1
     assert sheets == 27
     return dates
 
@@ -161,8 +172,6 @@ if __name__=='__main__':
     import phase_landing as main
     table,root = map(Path,sys.argv[1:3])
     manifest = Path(sys.argv[3]) if len(sys.argv)>3 else Path(__file__).with_name('inputs.sha256')
-    if sha256(manifest.read_bytes()).hexdigest()!='1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b':
-        raise ValueError('Input list changed')
     src = records(table,root,manifest)
     for mode in ('full','thin'):
         thin = mode=='thin'
