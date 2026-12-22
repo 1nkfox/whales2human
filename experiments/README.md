@@ -37800,3 +37800,17 @@ python3 -I "$E/noaa-audit.py" "$D"
 ```
 
 Expected: 15,254 distinct catalog records, 1,422 sperm-labelled, 86 unknown dates, 91 cuts in two prefixes on 21 and 27 October 1991; 76 keyword hits, 0 named vocal animal lists, both versions agree. The AVATARS tree has 6 engineered/4 actual/7 historical acoustic-end/start paths; two historical files share a date, but the article describes simulated sensing. Five NOAA metadata releases, zero overlap with 2012/2014 cruises. The scope of the NOAA listing is `sefsc/audio/gomex/` under the public [NCEI archive](https://www.ncei.noaa.gov/products/passive-acoustic-data), not all NOAA holdings. Catalog selection and present HTTP access do not establish completeness. For source documentation and manual follow-up on independent movement and clock, see the report.
+
+
+### Galapagos check
+
+After the first frozen-screen pass, added a metadata-only lead without changing the eligibility gate. Acquire the original public metadata files at the precise release under [S1575G](../SOURCES.md#s1575g-galapagos-2023-video-and-acoustic-field-season); do not redistribute their rows or original footage. The two expected Git blob SHAs are `91f73d439f28df12847dc1b7eaba2e30fa4fd37c` (frames) and `2968e73607fc742e13396561a14a633cb8d44ca6` (flight list). Save the unmodified complete Git tree response too. Example acquisition (network and GitHub API access required; write in a separate data directory):
+```bash
+G=https://raw.githubusercontent.com/anaeguiguren/SpermWhale_SexAge_Drone_VSC/65fcd390a0476c181f17991c82c34234969246f6
+curl -fL "$G/Data/Processed_Data/id_unpooled_clean_processed.csv" -o frames.csv
+curl -fL "$G/Data/Callibration_Data/Drone_Flights_Summary_2023.csv" -o flight.csv
+curl -fL "https://api.github.com/repos/anaeguiguren/SpermWhale_SexAge_Drone_VSC/git/trees/65fcd390a0476c181f17991c82c34234969246f6?recursive=1" -o tree.json
+git hash-object frames.csv flight.csv
+python3 -I experiments/independent-recording-leads/galapagos-audit.py frames.csv flight.csv tree.json
+```
+Expect [galapagos-output.txt](independent-recording-leads/galapagos-output.txt), including 38 multi-label snapshot-time groups on 12 dates, and zero common media-extension blobs. Connector-delivered UTF-8 data were used for the replay and a separate JS parser; no raw metadata rows or media are committed. A metadata snippet is not a trajectory or hearing event.
