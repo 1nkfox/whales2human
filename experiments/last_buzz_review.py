@@ -1,4 +1,4 @@
-"""T-NEW last buzz: post hoc checks after the second independent review.
+"""T-1646 last buzz: post hoc checks after the second independent review.
 
 Not part of the frozen verdict. Written after the frozen test and both reviews.
 It reuses the frozen reader, model and fit from last_buzz.py, so the 2024

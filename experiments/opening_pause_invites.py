@@ -1,4 +1,4 @@
-"""T-NEW: Does a long first gap in a coda invite a reply? See opening-pause-invites-plan.md.
+"""T-1646: Does a long first gap in a coda invite a reply? See opening-pause-invites-plan.md.
 
 Usage: python3 -I experiments/opening_pause_invites.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

@@ -1,4 +1,4 @@
-"""T-NEW: Is a longer coda followed by a longer pause before the reply? See long-coda-long-pause-plan.md.
+"""T-1646: Is a longer coda followed by a longer pause before the reply? See long-coda-long-pause-plan.md.
 
 Usage: python3 -I experiments/long_coda_long_pause.py PATH/sperm-whale-dialogues.csv [--counts] [--cases] [--parts]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

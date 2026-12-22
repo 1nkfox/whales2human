@@ -1,4 +1,4 @@
-"""T-NEW: Is a regular coda answered with a regular coda? See regularity-following-plan.md.
+"""T-1646: Is a regular coda answered with a regular coda? See regularity-following-plan.md.
 
 Usage: python3 -I experiments/regularity_following.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

@@ -1,4 +1,4 @@
-# T-NEW · Does the coda type a tagged whale just heard predict its own next type, when whales are held out?
+# T-1646 · Does the coda type a tagged whale just heard predict its own next type, when whales are held out?
 
 Frozen before any outcome of this question was computed. Owner @cheack. Agent: Claude Code. Analysis code: [wearer_heard_type.py](wearer_heard_type.py).
 

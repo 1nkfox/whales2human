@@ -1,4 +1,4 @@
-"""T-NEW: Does a run of identical codas silence the others? See stereotyped-run-plan.md.
+"""T-1646: Does a run of identical codas silence the others? See stereotyped-run-plan.md.
 
 Usage: python3 -I experiments/stereotyped_run.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

@@ -1,4 +1,4 @@
-"""T-NEW: When a whale copies the other's coda type, does the other repeat it? See matched-repeats-plan.md.
+"""T-1646: When a whale copies the other's coda type, does the other repeat it? See matched-repeats-plan.md.
 
 Usage: python3 -I experiments/matched_repeats.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

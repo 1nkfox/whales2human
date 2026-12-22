@@ -1,4 +1,4 @@
-"""T-NEW: Does the reply copy the caller's final slowdown? See ending-following-plan.md.
+"""T-1646: Does the reply copy the caller's final slowdown? See ending-following-plan.md.
 
 Usage: python3 -I experiments/ending_following.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.
