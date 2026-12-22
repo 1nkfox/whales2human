@@ -73,3 +73,54 @@ for label, values in (("earlier", scores), ("ID balanced", balanced),
     print(label, np.mean(values, axis=0))
 delta = np.array(scores)[:, -1] - np.array(scores)[:, 0]
 print("gain", delta.mean(), "omit", (delta.sum()-delta)/3)
+
+# Post hoc natural outsider check. No label is artificially removed.
+peak = p["peak"]
+profile_guess = np.empty_like(y)
+nearest = np.empty_like(y)
+prob, distance, separation = np.full((3, len(y)), np.nan)
+support = np.full(len(y), -1)
+for d, train, test, prior, primary in folds[1:]:
+    support[test] = prior
+    model = make_pipeline(g["StandardScaler"](), g["LogisticRegression"](
+        solver="liblinear", multi_class="ovr", class_weight="balanced",
+        C=1, random_state=1, max_iter=500))
+    model.fit(features[-1][train], y[train])
+    profile_guess[test] = model.predict(features[-1][test])
+    prob[test] = model.predict_proba(features[-1][test]).max(axis=1)
+    medians = {i: np.median(peak[train & (y == i)]) for i in set(y[train])}
+    for j in np.flatnonzero(test):
+        first, second = sorted(medians, key=lambda i: (abs(peak[j]-medians[i]), i))[:2]
+        nearest[j] = first
+        distance[j] = abs(peak[j]-medians[first])
+        separation[j] = abs(medians[first]-medians[second])
+
+post = support >= 0
+mixed = days == "2005-02-01"
+absent = support == 0
+known = support > 0
+assert post.sum() == 153 and absent.sum() == 12 and (mixed & known).sum() == 17
+assert (mixed[absent]).all() and set(y[absent]) == {"5130"}
+assert np.isfinite(prob[post]).all() and np.isfinite(distance[post]).all()
+close = np.zeros_like(post)
+close[post] = distance[post] <= 4.41
+confident = np.zeros_like(post)
+confident[post] = prob[post] >= .90
+apart = np.zeros_like(post)
+apart[post] = separation[post] > 8.82
+for name, guess, issue in (
+        ("profile", profile_guess, post), ("p90", profile_guess, confident),
+        ("peak", nearest, post), ("close", nearest, close),
+        ("both", nearest, close & apart)):
+    print(name, "correct wrong withheld")
+    for group, mask in (("absent", absent), ("one", support == 1), ("two+", support >= 2),
+                        ("known", known), ("post", post), ("Feb1 known", mixed & known),
+                        ("Feb1 all", mixed)):
+        print(group, np.sum(mask & issue & (guess == y)),
+              np.sum(mask & issue & (guess != y)), np.sum(mask & ~issue))
+
+for name, score in (("probability", prob), ("negative distance", -distance)):
+    diff = score[mixed & known, None] - score[absent]
+    print("Feb1 known ahead", name, "wins ties losses", np.sum(diff > 0),
+          np.sum(diff == 0), np.sum(diff < 0), "AUC",
+          np.mean(diff > 0) + .5*np.mean(diff == 0))

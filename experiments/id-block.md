@@ -98,3 +98,41 @@ The planned gain over timing stands. Extra complexity over a single
 delay is unsupported.
 
 Run the [review checks](https://github.com/alitsvin/whales2human/blob/2a43d2c8328a99713644f3a027bfd279f8c2ff11/experiments/id_pulse_checks.py) alongside the pinned id_pulse.py, passing the same data root and waveform script. Read the earlier-only section.
+
+## Post hoc check on the first appearance of a label
+
+The [addendum c0d7dd7cc](id-block-plan.md) followed the forced scores
+and the peak review. On February 1 the earlier dates included 5560
+but lacked 5130. A 0.10 ms cap rejected all 12 new-label clips while
+retaining 16 of 17 known clips. **Four retained names were wrong.**
+The profile probability threshold and the additional separation rule
+both withheld every name that day.
+
+Use all 153 clips after January 23 with the same earlier-only training.
+Follow [#1410](https://github.com/DenisSergeevitch/whales2human/pull/1410).
+The profile model can abstain below .90 maximum class probability.
+For the strongest delay choose the closest prior ID median (lower ID
+on ties). Cap the distance at 4.41 samples, then separately require
+the nearest and runner-up medians to differ by more than 8.82 samples
+(0.20 ms at 44.1 kHz). Cells are **correct / wrong / withheld**.
+The February 1 known column is a subset of the one-date column.
+
+| Rule | New, 12 | One date, 37 | Two or more, 104 | All 153 | Feb 1 known, 17 |
+|---|---:|---:|---:|---:|---:|
+| Profile forced |0/12/0|20/17/0|72/32/0|92/61/0|8/9/0|
+| Profile ≥.90 |0/0/12|0/0/37|2/2/100|2/2/149|0/0/17|
+| Peak forced |0/12/0|33/4/0|80/24/0|113/40/0|13/4/0|
+| Peak capped |0/0/12|31/4/2|76/20/8|107/24/22|12/4/1|
+| Cap and separation |0/0/12|12/0/25|32/8/64|44/8/101|0/0/17|
+
+Of 141 previously seen clips, the cap withheld 10 including six correct
+decisions. Adding separation withheld 89 including 69 correct decisions.
+The .90 threshold withheld 137 including 90 correct decisions.
+
+On February 1 a known clip was closer to a prior median than a new clip
+in 200 of 204 comparisons with four ties (half-credit AUC 0.990).
+Maximum profile probability ranked known clips higher only 35 times
+with no ties (AUC 0.172). These comparisons reuse 29 clips from one
+date and just two IDs. They may reflect a particular pair's separation.
+They cannot validate detection of new animals in the field. The same
+replay command above prints the counts and score ordering.
