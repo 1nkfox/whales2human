@@ -38310,6 +38310,57 @@ their clocks and attribution without scoring the calls.
   to .2383. All six decisions agreed. These checks test arithmetic
   and reading precision. The observations are the same.
 
+## Codas on ADEON
+
+[#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) · [Page](../theories/current/adeon-codas.md) · [Plan](adeon-codas-plan.md) · [Script](adeon_codas.py) · [Second program](adeon_codas_check.py) · Outputs: [development](adeon-codas-dev.txt), [held out](adeon-codas-held.txt)
+
+Public data only, no key. Python 3.12, NumPy 2.3.5, SciPy 1.16.3 and SoundFile 0.13.1. The scan streams 93 GB in all (31.5 GB for the held-out part) and keeps click tables and short clips. With eight processes the held-out scan took about five minutes near the bucket. `$D` is an empty folder outside the checkout.
+
+**The held-out outcome is already published. This block repeats it and is not a new test.** 675 of its 1,338 files (22 December 2026) lie in encounters that our plan [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545) holds out for another question. Anyone who will work on that plan should not run it. The development block below shows that the program works.
+
+```sh
+python3 -s -E experiments/adeon_codas.py "$D" --test
+python3 -s -E experiments/adeon_codas.py "$D" --frame
+python3 -s -E experiments/adeon_codas.py "$D" --scan held --procs 8
+python3 -s -E experiments/adeon_codas.py "$D" --report held --procs 8 --out "$D"
+python3 -s -E experiments/adeon_codas_check.py "$D"
+```
+
+**Corrected after review on 22 December 2026.** Expect 43 runs, 9 backwards and p = 0.1641 for BLE in 52 encounters, then 49, 11 and p = 0.141 from the second program. The report also prints the set with the shared encounters: 57, 10 and p = 0.0269. The first score (58, 10, p = 0.0244) is kept at the end of [the output](adeon-codas-held.txt). To repeat it, use the script and the hours of commit `44ec5c2da`. The plan is unchanged since that commit. Its split counts 1,026 files for Blake Escarpment, of which 228 are now `shared`: their encounter also has a development date, so they are not scored. `--test` checks that no encounter of the published split has both kinds of dates.
+
+`--frame` rebuilds [adeon-codas-hours.csv](adeon-codas-hours.csv) and [adeon-codas-files.csv](adeon-codas-files.csv), the names, sizes and MD5 sums of the 3,705 files we opened. The report stops if the list differs, and the scan checks each file against its MD5. For the development weeks run:
+
+```sh
+python3 -s -E experiments/adeon_codas.py "$D" --scan dev --procs 8
+python3 -s -E experiments/adeon_codas.py "$D" --report dev --procs 8 --out "$D"
+```
+
+Expect the numbers of [this output](adeon-codas-dev.txt) and [these runs](adeon-codas-dev.csv). Since the review the program also prints the split in each row and the p value without the largest encounter. `--plant` hides codas in development files, and `--power` runs the simulations.
+
+**A partial scan is refused.** If a download fails, `--scan` says how many files are missing and ends with an error. Run it again and it fetches only those. Both reports, the second program and `find.py` stop unless every listed file has a click table made from the recording with the listed MD5. Tables from before 22 December 2026 do not carry the MD5 and are fetched again. `--test` breaks a download on purpose and checks the refusal, without network.
+
+[adeon-codas-held.csv](adeon-codas-held.csv) and [adeon-codas-dev.csv](adeon-codas-dev.csv) list every run: file, start in seconds, clicks, azimuth and elevation in the recorder's own frame, level over the noise, delay if it is an echo, gaps and, in the held-out list, whether the encounter is scored (`held`) or `shared`. Rows from VAC and JAX are mostly false alarms. [adeon-codas-look.csv](adeon-codas-look.csv) holds the verdicts by eye, one manual step.
+
+**Directions in the recordings of 2017 to 2018**, about 1 GB, a few minutes with three processes:
+
+```sh
+python3 -s -E experiments/adeon_early_directions.py "$D" --run
+python3 -s -E experiments/adeon_early_directions.py "$D" --report
+python3 -s -E experiments/adeon_early_directions.py "$D" --rule
+```
+
+`--report` stops unless all 24 start times are there. Expect [this output](adeon-early-directions.txt). `--choose` draws the files again and rewrites [adeon-early-files.csv](adeon-early-files.csv), names, sizes and MD5 sums. Use a new empty folder. No codas are searched for in these recordings.
+
+**Runs against known coda types** (post hoc, [method](adeon-run-types/method.md)). `$S01`, `$S02` and `$S28V` are `DominicaCodas.csv`, `pacific_coda_data.csv` and `rsos211737_si_002.xlsx`, linked in [SOURCES.md](../SOURCES.md#s28v-caribbean-repertoires). The programs check their SHA-256 sums, except the short recount.
+
+```sh
+python3 -s -E experiments/adeon-run-types/score.py "$S01" "$S02" "$S28V" "$D"
+python3 -s -E experiments/adeon-run-types/check.py "$S01"
+python3 -s -E experiments/adeon-run-types/find.py "$D" "$S28V" "$D"
+```
+
+Expect [score.txt](adeon-run-types/score.txt) and [check.txt](adeon-run-types/check.txt), in seconds: 0.46 and 0.54 for the held-out runs at Blake Escarpment. The first command also writes [runs.csv](adeon-run-types/runs.csv). `find.py` needs the click tables of both scans (`--scan dev`, `--scan held`). It opens only the 1,257 files in [files.txt](adeon-run-types/files.txt), takes about a minute with three processes, and rebuilds [finds.csv](adeon-run-types/finds.csv) and [planted.csv](adeon-run-types/planted.csv) exactly. The rows marked `real` in planted.csv are derived from S28V (Vachon et al., CC BY 4.0).
+
 ## ADEON single-hydrophone click attribution
 
 [T-1435](https://github.com/DenisSergeevitch/whales2human/pull/1435) · [Report](../theories/current/adeon-click-attribution.md) · [Frozen plan](adeon-attribution-plan.md) · [Primary scorer](adeon_attribution.py) · [Blind checker](adeon_attribution_check.py) · [Shared 3D-DOA extractor](adeon_listener.py) · [Checksums](adeon-listener.sha256).
