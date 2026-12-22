@@ -304,7 +304,7 @@ def power(rows, scenario, rng, worlds=100):
         for c, s in zip(seen, survivors(world, bias, rng, 2000)):
             c.update(s)
     text = [f"  planted {slope:+.1f}, {kind or 'no error'} {rate:.0%}"]
-    return "\n".join(text + [f"    {t:9s}" + line({k: c[k] / worlds for k in SIX}, "{:.2f}") for t, c in zip(("survives", "T-1298", "screen", "offset", "encounter"), seen)])
+    return "\n".join(text + [f"    {t:9s}" + line({k: c[k] / worlds for k in SIX}, "{:.2f}") for t, c in zip(("survives", "T-1298", "screen", "offset", "by enc."), seen)])
 
 
 def control(rows, processes):

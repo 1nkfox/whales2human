@@ -22,10 +22,12 @@ Slope of ln(mean gap) on ln(clicks − 1) within a day. 0: length does not matte
 | SH, Pacific | 47 | 32 | −.355 (<.001) | −.343 (<.001) | −.281 (.001) | **yes** |
 | PO, Pacific | 15 | 8 | −.674 (.063) | −.681 (.063) | −.619 (.055) | no |
 | SI, Pacific | 16 | 8 | −.215 (.063) | −.220 (.063) | −.144 (.12) | no |
-| RI, Pacific | 19 | 13 | −.485 (.063) | −.402 (.15) | −.434 (.095) | no |
+| RI, Pacific | 19 | 13 | −.485 (.063) | −.402 (.15) | −.434 (.091) | no |
 | PALI, Pacific | 15 | 4 | −.887 (.50) | −.887 (.38) | −.858 (.38) | no |
 
-**Three of the four could not have passed.** With 8 encounters the smallest possible *p* is .008, which becomes .055 or more in every column after adjusting. With 4 encounters it is .125. In T-1298's slopes all 8 encounters of PO, all 8 of SI and all 4 of PALI are negative. RI had enough encounters and fails: 11 of 13 are negative.
+**The four have few encounters.** With 4 encounters the smallest possible *p* is .125, so PALI cannot pass at all. With 8 it is .008. PO reaches that value in every column, and it still becomes .055 or more after adjusting. In T-1298's slopes all 4 encounters of PALI, all 8 of PO, all 8 of SI and 11 of 13 of RI are negative.
+
+**What the test can find.** With tempo shuffled and a slope of −.2 planted in every group, SH passes by encounter in 33% of worlds and the others in at most 12%. At −.6 all but PALI pass in 89% or more. So a miss says little about slopes near −.2.
 
 ### Other ways to join dates
 
@@ -51,7 +53,7 @@ Slope of ln(mean gap) on ln(clicks − 1) within a day. 0: length does not matte
 
 ## Does the screen itself make a slope?
 
-No. With tempo shuffled it moved the six slopes by +.01 to +.04, away from the pattern. In the real data, removing as many codas at random gave slopes within .03 of those after the screen in all six groups. Errors alone survived the whole rule in at most 4% of shuffled worlds, even with 30% of codas missing a click.
+No. With tempo shuffled it moved the six slopes by +.01 to +.04, away from the pattern. In the real data, removing as many codas at random gave slopes within .03 of those after the screen in all six groups. Errors alone survived the whole rule in at most 4% of shuffled worlds, by date and by encounter, even with 30% of codas missing a click.
 
 An **extra** inner click also makes a negative slope, because it too leaves the span. Removing the longer coda of each matching pair instead gives −.201 to −1.026, all six still negative. Two codas joined into one push the other way and could hide a slope. The planned search found hardly any such codas (6 in all ten groups), and leaving them out moves no slope by more than .002.
 
@@ -71,7 +73,7 @@ Two of six does not mean that four slopes are absent. The other four are as stee
 
 ## Correction, 22 December 2026
 
-We found this ourselves in a check of our own pull requests. The first version of this page was titled "Missed clicks do not explain why longer codas are faster in six groups" and said that all six can be told apart from marking errors, SI narrowly (*p* = .043).
+We found this ourselves in a check of our own pull requests ([#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR)). The version merged in [#1554](https://github.com/DenisSergeevitch/whales2human/pull/1554) was titled "Missed clicks do not explain why longer codas are faster in six groups" and said that all six can be told apart from marking errors, SI narrowly (*p* = .043).
 
 - **The fault.** The test flips the sign of each date at random. That needs independent dates. PALI's 15 dates are 4 encounters, one of them 11 to 18 February 2013. PO's 15 are 8.
 - **The repair.** The programs now flip whole encounters. Slopes, screens and the error slopes taken off are unchanged. The old test by date is still in the output, marked as such.
