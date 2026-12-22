@@ -15,4 +15,4 @@ python3 -I experiments/greeting/ends.py "$D/S02.csv" "$D/S782M.csv"
 
 Add `--typed` to each to leave out calls without a catalogue type (`*-typed.txt`).
 
-Expect 196 and 65 days, G2 at −0.171 with p 0.0106 and G4 at +0.066 with p 0.0004 in the Pacific. With `--typed` G2 is −0.137 with p 0.0452. With `--counts` (second plan, `real-counts.txt`) G2 is −0.128 with p 0.0692, and with `--counts --ranks` −0.013 with p 0.3849. `results/first/` holds the superseded output, which had lost the 33 days with numbers such as `TON0001`. Each takes under a minute.
+Expect 196 and 65 days, G2 at −0.171 with p 0.0106 and G4 at +0.066 with p 0.0004 in the Pacific. With `--typed` G2 is −0.137 with p 0.0452. With `--counts` (second plan, `real-counts.txt`) G2 is −0.128 with p 0.0692, and with `--counts --ranks` −0.013 with p 0.3849. With `--two`, two types for the unnamed calls (`real-two.txt`, added in review), G2 is −0.170 with p 0.0110, and with `--two --ranks` −0.021 with p 0.1574. `results/first/` holds the superseded output, which had lost the 33 days with numbers such as `TON0001`. Each takes under a minute.

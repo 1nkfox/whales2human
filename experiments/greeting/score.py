@@ -1,8 +1,9 @@
 """Are the first and last calls of a day special? See plan.md.
 
-Usage: python3 -I experiments/greeting/score.py S02.csv S782M.csv --planted | --real [--typed | --counts] [--ranks]
+Usage: python3 -I experiments/greeting/score.py S02.csv S782M.csv --planted | --real [--typed | --counts | --two] [--ranks]
 --typed leaves out calls without a catalogue type. Otherwise they count as one more type.
 --counts gives them their number of clicks as type, --ranks takes ranks of typicality inside a day. See plan-2.md.
+--two gives them one of two types, 2 clicks or more than 10. Added after the second score, asked for in review.
 Needs NumPy and pandas.
 """
 import collections
@@ -37,6 +38,10 @@ def read(paths, typed=False):
         empty = d.kind.isna()
         d["kind"] = d.kind.astype(object)
         d.loc[empty, "kind"] = d.n[empty].astype(int).astype(str) + " clicks"
+    if "--two" in sys.argv:
+        empty = d.kind.isna()
+        d["kind"] = d.kind.astype(object)
+        d.loc[empty, "kind"] = np.where(d.n[empty] <= 2, "2 clicks", "more than 10 clicks")
     if typed:
         d = d.dropna(subset=["kind"])
     d["clan"], d["kind"] = d.clan.fillna("none").astype(str), d.kind.astype(object).where(d.kind.notna(), "none").astype(str)

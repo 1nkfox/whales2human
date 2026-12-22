@@ -1,6 +1,6 @@
 # T-1479 · Do whales greet and say goodbye with calls of their own?
 
-**Not shown.** The first and the last three calls of a day were neither more typical of the clan nor rarer than the calls between, beyond the limits we had set. For the last calls it took a second plan to say so: they looked rarer until calls without a catalogue type were named properly. In the Pacific **the last six calls of a day repeat the same type more often.** That did not repeat in the Mediterranean and stays a lead.
+**Not shown.** The first and the last three calls of a day were neither more typical of the clan nor rarer than the calls between, beyond the limits we had set. The last calls look rarer or not depending on how finely calls of more than 10 clicks are divided into types, and not by ranks under either division. In the Pacific **the last six calls of a day repeat the same type more often.** That did not repeat in the Mediterranean and stays a lead.
 
 2026-12-22 · exploratory · @boris-timofeenko · [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479) · [Plan](../../experiments/greeting/plan.md) frozen in [842e3a7](https://github.com/boris-timofeenko/whales2human/commit/842e3a78c63ddf5ee10425cd0e87da0c20b97b06) before any type was compared with its place · [Output](../../experiments/greeting/results/)
 
@@ -29,7 +29,7 @@ Added after the merge in [#1664](https://github.com/DenisSergeevitch/whales2huma
 
 Both had to pass and neither did.
 
-**What makes the difference.** We first wrote that the earlier figure came from counting a call of 2 clicks and one of 20 as the same type. That is wrong, as @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/1664). With two types, 2 clicks and more than 10, the last three calls still give −.17 (−.30 to −.04), p = .011. The figure weakens only when the 672 long calls are split into many rare types. So the result with logarithms depends on how finely long calls are divided, and nothing in the data says how fine is right. The test by ranks fails either way: p = .16 with two types and .38 with one for each number of clicks. **Rarer last calls are not shown,** and these data have nothing more to say on it.
+**What makes the difference.** We first wrote that the earlier figure came from counting a call of 2 clicks and one of 20 as the same type. That is wrong, as @DenisSergeevitch [found](https://github.com/DenisSergeevitch/whales2human/pull/1664). With two types, 2 clicks and more than 10, the last three calls still give −.17 (−.30 to −.04), p = .011. The figure weakens only when the 672 long calls are split into many rare types. So the result with logarithms depends on how finely long calls are divided, and nothing in the data says how fine is right. The test by ranks fails either way: p = .16 with two types and .38 with one for each number of clicks ([two types](../../experiments/greeting/results/real-two.txt), [by ranks](../../experiments/greeting/results/real-two-ranks.txt)). **Rarer last calls are not shown,** and these data have nothing more to say on it.
 
 ## A correction made after scoring
 
