@@ -31,3 +31,7 @@ Before scoring, include two proposed tightenings of the static triangle cap. For
 ## A meaningful margin on each side
 
 The first grid search found reversals for every planned geometry. The first examples encountered are only 0.000015–0.000171 ms past coincidence on the adverse side. This motivates a second, post hoc test. Require at least half a millisecond on **each** side, the adverse margin in the acoustic example, and identical intervals within each train in the two fits. Retain the same static positions, two trains, two clocks, 20 marks and ±5 ms per mark. Compare the lower angles and first successful grid points for each a and f with b held at 15 m. Do not treat either resolution as an estimate of perception.
+
+## Size context after the angle search
+
+[The project's literature review](../discoveries/published.md) summarizes pulse-based body size estimates in breeding areas from [Marcoux et al.](https://doi.org/10.1139/z06-035). For context only, show an 11 m cap on both Y offsets plus 0.2 m from pressure sensor to hydrophone. Also solve the receiver-only necessary sum of the two offsets for a reversal, with and without a 3 m difference. Do not assign a body length to either wearer, convert an individual pulse to size or treat that literature as a calibration.
