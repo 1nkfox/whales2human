@@ -39,6 +39,14 @@ Direction of a whale in a window: the mean over its samples of cos(pitch) × (co
 
 We first run everything with whales of different dates only. That shows how large a common course has to be before six to eight dates can show it. **If a common course with C = 0.4 would be found in fewer than 80% of runs, the result can only be called inconclusive or held, not failed.**
 
+## Changed after the blind run, before any score of a real pair (2026-12-22, 16:50 UTC)
+
+- **Four dates, not seven.** `TagOnTime` is off by a full hour on 078a and 090b. Calls that both tags recorded give the right clock for 119a/b, 078a/c, 078b/c, 090a/b and 091a/b (4 to 176 calls agree within a second).
+  106a/b, 114a/b and 100a/b share no call, so their clocks cannot be checked. By the rule above they are left out. We print them apart, with the clock as given and an hour off either way.
+- So the main score has six pairs on four dates: 29 April 2014, 19 March 2015 (three pairs), 31 March 2015 and 1 April 2015.
+- The blind run says what these can show, see [`blind.txt`](blind.txt). The two rules for "held" and "failed" stay as they were. The 80% rule decides whether "failed" may be said.
+- [T-1401](../../theories/current/shared-layer.md) of @katymyk found today that companions share a slowly changing hunting depth on these tags, and that depth drifts with the time after tagging. We compare strangers at all shifts, so a course that all whales take at one time of day would not be removed. We add strangers at the same time after tagging as a check.
+
 ## Weak points known now
 
 - Heading is where the body points, not where the whale moves. A tag can sit askew, and its compass can be off by some degrees. An error that is constant for a whale adds noise and does not create a common course.
