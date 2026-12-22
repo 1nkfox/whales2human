@@ -152,5 +152,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-805 · Holding out recording files](file-split.md) | Test whole sessions with animal IDs and type labels fitted on other dates. |
 | [T-828 · Ten reference codas](type-budget.md) | Compare pooling and splitting on new dates at equal recording effort. |
 | [T-833 · Recorder choice](blind-view.md) | Pair simultaneous views without comparing rhythms and annotate endings blind. |
+| [T-835 · Current or previous cue](previous-cue.md) | Recordings where the other whale's tempo switches between consecutive calls at least 20 times on several dates, with the wearer's movement and verified callers. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

@@ -18556,3 +18556,15 @@ disjoint. The flag prints source lines with hits, misses and abstentions.
 
 [T-833 method and results](../theories/current/blind-view.md) · After the S01 download above run `python3 -I experiments/blind_view.py "$D/S01/sperm-whale-dialogues.csv" --details`. Both filters give 52/54 vs 98/3 under 24 whole-tag orders.
 
+## Current and previous cue
+
+[T-835](../theories/current/previous-cue.md) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and the seven primary [S06](../SOURCES.md#s06-depth-and-posture) v2 files used by [recipient turns](#recipient-turns) and #18 (106a, 114b, 119a, 061b, 078a, 085a, 090a). The scripts import the forecast selection of `recipient_turn.py` and `acceleration.py` unchanged, so every input is checked against [inputs.sha256](inputs.sha256). The alternate tags are not needed. Tested with Python 3.12.13, NumPy 2.2.2 and SciPy 1.15.2.
+
+~~~sh
+"$D/listener-env/bin/python" -I experiments/previous_cue.py "$D"
+"$D/listener-env/bin/python" -I -B experiments/previous_cue_check.py "$D"
+"$D/listener-env/bin/python" -I -B experiments/previous_cue_check.py "$D" --mode scouting
+~~~
+
+Expect #13: 310 forecasts, 207 with a previous cue, 198 agreeing and **9** disagreeing, on 4 dates, against 51.32 expected under its rotation. Expect #18: 376, 249, 239 and **10**, on 4 dates, against 26.55. The #13 date means are H 5.757769, C 5.942988, P 5.862506 and B 5.894645, with U −0.032138. The #18 means are 0.349606, 0.362850, 0.354159 and 0.364835, with U −0.010676. The #13 bound is 0.1829° (0.2916° with the full-sample fit). Both verdicts are `identification gap`. [previous_cue_check.py](previous_cue_check.py) is an independent implementation written from the [plan](previous-cue-plan.md). It prints the same numbers, except for the conditional-rotation tails (0.391 and 0.973 against 0.414 and 0.972). `--mode scouting` reproduces the 113 / 8 and 205 / 9 counts disclosed in the plan. `--details` on the first script lists every comparable forecast with its previous row and the four model errors. No manual steps.
+
