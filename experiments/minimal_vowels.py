@@ -33,6 +33,7 @@ class Cue:
     spectrum: np.ndarray
     history: tuple
     target: str
+    isolated: bool
 
 
 def outcome(calls, i, disputed, conflict):
@@ -96,7 +97,9 @@ def read(root):
                     cues.append(Cue(c.row, tag, rec, m['whale'], m['codatype'], m['handv'],
                                     agree, c.start, tuple(c.gaps), sensor[k, 0],
                                     np.degrees(sensor[k, 1]), spectra[c.code], (prior, recent),
-                                    outcome(calls, i, disputed, conflict)))
+                                    outcome(calls, i, disputed, conflict),
+                                    not any(o.row != c.row and o.start <= c.start+sum(c.gaps)
+                                            and o.start+sum(o.gaps) >= c.start for o in calls)))
                     count['manual'] += 1
                     if agree:
                         count[m['handv']] += 1
@@ -213,6 +216,11 @@ if __name__ == '__main__':
         pairs = match(edges)
         counts = Counter(cues[i].tag for i, j in pairs)
         print(mode, len(edges), len(pairs), [counts[t] for t in TAGS])
+        if mode in ('primary', 'wide'):
+            clean = {p: e for p, e in edges.items() if all(cues[i].isolated for i in p)}
+            print('non-overlap', len(clean), match(clean))
+            for p in sorted(clean, key=lambda p: clean[p]['gap']):
+                print('clean', clean[p], cues[p[0]].target, cues[p[1]].target)
         if mode == 'primary':
             for key, values in dict(controls, ai=[edges[p]['rms'] for p in pairs]).items():
                 print(key, len(values), np.median(values) if values else None)
