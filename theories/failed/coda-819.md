@@ -88,3 +88,53 @@ These are reused excerpts with possible repeated animals, incomplete marks and u
 ## Next test
 
 Collect longer, independently delimited two-caller excerpts with verified timing and caller identity.
+
+## After review
+
+22 December 2026 · [Maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/819#pullrequestreview-6453496380) · after the original scores were known
+
+### What the support allows
+
+**H4 was inconclusive before any scores were calculated.** The 17 eligible excerpts in each period fall short of twenty. Keep that unit and retain the original descriptive values. H1 and H2 missed their original gates, but sensitivity to balancing is limited.
+
+If every call in an excerpt had its mean click count, the difference in numbers of calls alone would give an average absolute gap of 20.063 clicks through March and 12.986 later. The respective shuffle averages are 20.747 and 13.758. In 15 of 33 and 6 of 23 excerpts the click counts are actually constant, so H1 and H2 are invariant.
+
+The **mixed** subset removes constant-count excerpts. The **variable** subset also requires at least two possible loss values under the exact comparison. For H1 enumerate reachable total click counts at fixed call count. For H2 evaluate every rotation pair, comparing sums of integer prefix differences. One additional earlier excerpt has no H2 variation. Ranges show paired advantage after omitting one date, with no extrapolation to new encounters.
+
+|Period|Subset|Test|Excerpts|Dates|Observed|Comparison|Omission gain range|
+|---|---|---|---:|---:|---:|---:|---:|
+|dev|mixed|H1|18|6|26.1111|23.7106|-5.7672 to +1.5389|
+|dev|mixed|H2|18|6|12.0701|12.7187|+0.3584 to +0.9183|
+|dev|variable|H1|18|6|26.1111|23.7106|-5.7672 to +1.5389|
+|dev|variable|H2|17|6|12.3937|13.0860|+0.3584 to +0.9708|
+|later|mixed|H1|17|7|13.9643|15.6571|-0.2750 to +2.8021|
+|later|mixed|H2|17|7|13.2649|12.1813|-1.3425 to -0.6321|
+|later|variable|H1|17|7|13.9643|15.6571|-0.2750 to +2.8021|
+|later|variable|H2|17|7|13.2649|12.1813|-1.3425 to -0.6321|
+
+Neither variable subset reaches twenty excerpts per period. The apparent early H2 improvement on the variable subset does not recur later. A miss on these data cannot establish the absence of balancing.
+
+### Check possible double credits across tags
+
+Normalize calendar dates including Hebrew month strings. Screen all Focal marks against Focal marks on a different tag on the same date, requiring at least three clicks, equal count and every gap within strictly less than 2 ms. Flag the whole eligible REC containing either member. The **clear** subset drops sw090a001_5294, sw090a004_29878, sw091b001_5849 and sw091b004_28079. These are possible disputes. Similar timing on its own cannot establish a shared underlying call.
+
+For comparison, apply the [voice-marker](../current/voice-marker.md) clock check using all labels before reading Focal. Find the most populated two-second band of candidate offsets with at least five pairs, using the earliest band on a tie. Keep links within one second of its median and assign disjoint pairs by smallest maximum gap discrepancy, then offset discrepancy. This gives 51 links with two focal credits across the whole source. Only the two earlier flagged excerpts have such aligned links. The later flags come from the broader timing screen. The within-recording 2 ms sensitivity above addresses a different ambiguity.
+
+|Period|Subset|Test|Excerpts|Dates|Observed|Comparison|Omission gain range|
+|---|---|---|---:|---:|---:|---:|---:|
+|dev|clear|H1|31|6|25.5000|21.4382|-5.5957 to -0.4546|
+|dev|clear|H2|31|6|12.4682|12.8996|+0.0978 to +0.6576|
+|dev|clear|H3|29|6|0.0595|0.1307|-0.3022 to +0.1729|
+|dev|clear|H4|17|6|214.2150|249.5578|-107.1755 to +29.2791|
+|dev|variableClear|H1|18|6|26.1111|23.7106|-5.7672 to +1.5389|
+|dev|variableClear|H2|17|6|12.3937|13.0860|+0.3584 to +0.9708|
+|later|clear|H1|21|7|11.7143|12.8215|-0.9582 to +2.1189|
+|later|clear|H2|21|7|12.2401|11.3323|-1.1375 to -0.4271|
+|later|clear|H3|19|7|0.9978|0.6687|+0.1712 to +0.4480|
+|later|clear|H4|16|7|139.7344|217.0513|-91.8894 to -34.6009|
+|later|variableClear|H1|16|7|12.3929|14.1492|-0.2009 to +2.8762|
+|later|variableClear|H2|16|7|12.4511|11.4462|-1.2507 to -0.5403|
+
+The broader exclusion leaves the direction of both H1 and H2 contrasts unchanged and takes H3 below its floor in the later period. The variableClear rows combine the broad exclusion and actual loss variation. The additional script rechecks each excerpt against the second implementation. It prints every individual score and miss and each excluded date’s paired gain, including the narrower aligned-link exclusion.
+
+[Additional calculations](../../experiments/coda_819_revise.py) use the original input versions. The original plan and scores are preserved.
