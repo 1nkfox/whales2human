@@ -14081,3 +14081,38 @@ python3.13 -I experiments/extra_peaks.py ../may
 The [script](extra_peaks.py) checks the source digests and prints aggregate results.
 The fixed detector matched 814 of 820 annotated clicks within 3 ms. It added 3,386 unmatched peaks and recovered zero of 149 isolated trains exactly. The [worksheet](inputs.sha256) and [audio](may-audio.sha256) manifests specify the files.
 
+## T-596 Earlier clocks
+
+[Plan](early-clocks-plan.md) · [Further checks](early-clocks-check.md)
+· [Result](../theories/failed/early-clocks.md).
+Use [Vowel and movement](#vowel-and-movement) inputs with S01 dates,
+S19A marks, S58B codamd.csv and codasp.csv, and ten S06 sensor files
+(119a/b, 078a/c, 090a/b, 091a/b and 133a/b). Skip 078b. The parent
+reader checks the hashes. Tested with Python 3.14.
+
+```sh
+mkdir -p "$D/S58B"
+for f in codamd.csv codasp.csv; do
+  curl -fsSL "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/S58B/$f"
+done
+python -m venv "$D/clock-env"
+"$D/clock-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/clock-env/bin/python" -I experiments/early_clocks.py "$D" --rows
+```
+
+Expect 206 original, 178 common, 139 no-later cases. Common depth
+savings are +.01399 m² (full) and +.00154 (strict). Anchor lines
+give cutoff, S19A row, A and B tags, original zero-based B sample,
+match count, offset in seconds, sample shift and strict rescreen result.
+Loss lines give comparison, row and both squared errors (baseline then
+category). Omit --rows for summaries. No manual scoring.
+
+Append `--review` for post-review diagnostics. Expect 66 crossings
+versus 68.1 under uniform phase, maximum shift 89.8 ms and +5.65 ppm
+on March 31. With NumPy default_rng(596), retain the observed number
+per date without replacement on the full clock for 999 refits. Then
+run 999 permutations within date and exact guy_coda_type for 178 rows
+and another 999 for 139, sharing each shuffle across clocks. Refit all
+held-date models each time. Expect 145 and 224 savings at least as
+large as observed on 178 rows, 229 and 257 on 139 (full then earlier).
+
