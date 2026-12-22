@@ -1,6 +1,6 @@
 # T-1331 · How many recording days would a listener test need?
 
-**Two or three days are not enough, and short days are expensive.** Suppose one call in five made the listener clearly change how much it moves. A simple test would need about **6 or 7 independent days** if every day held many calls, and about **26** if each day held only ten. With three days it would notice the reaction 41% of the time at best.
+**Two or three days are not enough, and short days are expensive.** Suppose one call in five made the listener clearly change how much it moves. A simple test would need about **6 or 7 independent days** if every day held many calls, and about **26** if each day held only ten. With three days that test would notice the reaction 41% of the time.
 
 This is a design calculation for [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062). It does not show that whales react, or that they do not. No real response was scored.
 
