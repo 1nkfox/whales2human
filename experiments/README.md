@@ -25141,6 +25141,25 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Projected beats
+
+[T-990](../theories/failed/phase-landing.md) uses Python 3.11+, NumPy
+and xlrd. Place [S19A](../SOURCES.md#s19a-retagged-deployment) at
+D/S19A/retag.csv and the 27 [S04](../SOURCES.md#s04-may-recordings)
+.xls files listed in [inputs.sha256](inputs.sha256) under D/S04.
+Obtain these inputs under the source terms. Both scripts check hashes.
+
+```sh
+python3 -IB experiments/phase_landing.py "$D/S19A/retag.csv" "$D"
+python3 -IB experiments/phase_landing_check.py "$D/S19A/retag.csv" "$D"
+```
+
+Expect 80 earlier and 18+16 May triples. First-mark error with
+opening periods rises .179098 to .181706 cycles. All 16 fail
+transfer. The second run checks row identifiers, five date losses
+and slopes for the full and disjoint panels by exact phase arithmetic
+and dual ridge. Run both with assertions enabled.
+
 ## May arrival order
 
 [Result](../theories/current/may-arrival-order.md) · [Plan](may-arrival-order-plan.md)

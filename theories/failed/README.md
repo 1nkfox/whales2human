@@ -515,5 +515,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-982 · Picking the marked train](peak-choice.md) | Median energy picked 437/439 marked trains. None of 17 rules improved on both dates. | Separate pulse choice from arrival identification with independent recorders. |
 | [T-984 · Older wearer call](older-call.md) | On 70 earlier turns adding resemblance to an older duration raises error .057317 to .065358. All 16 transfers fail on each May date. | Compare with equidistance and exact return on new dates. |
 | [T-985 · Ending distributions](coda-ensemble.md) | Predicting duration from ordered openings beat all four controls in a Pacific to Mediterranean test, but lost to all endings with Dominica training. All 17 broad forecasts failed. | Freeze the Pacific-only duration forecast before new dates arrive and test it against the same controls. |
+| [T-990 · Projected beats](phase-landing.md) | On 80 earlier turns adding the phase change raises first-mark error .179098 to .181706 cycles. All 16 specifications fail on May 23. | Test clocks against localized emissions on fresh dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
