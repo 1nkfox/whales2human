@@ -21,7 +21,7 @@ def read(path):
         raise ValueError("Expected the S148M Manuscript_mtab_etab.Rd release")
     m = pyreadr.read_r(str(path), use_objects=["mtab"])["mtab"]
     m["row"] = np.arange(1, len(m) + 1)
-    m["ms"] = m.Start_UTC.dt.round("ms").astype("int64") // 1_000_000
+    m["ms"] = m.Start_UTC.dt.round("ms").to_numpy(dtype="datetime64[ms]").astype("int64")
     fields = ["depth_first", "pitch_mean", "fl_rate", "nBUZZ", "BUZZ_prop", "RC_prop"]
     m["complete"] = (m.Session == "Baseline") & np.isfinite(m[fields]).all(axis=1)
     tags = {}
@@ -162,6 +162,27 @@ def timing(g):
           "tail", (1+lower)/2000)
 
 
+def run_check(g):
+    """Post hoc, per recipient. Compare the actual alignment to all cyclic phases."""
+    runs = []
+    for _, v in g.groupby((g.t.diff() != MIN).cumsum()):
+        c, u, y = v[["C", "u", "y"]].to_numpy().T
+        total = np.mean([np.sum((c*(1+np.roll(u, k)/4)-y)**2) for k in range(len(v))])
+        # At each position every u occurs once across all cyclic placements.
+        direct = np.sum((c-y)**2 + (c-y)*c*u.mean()/2 + c**2*np.mean(u**2)/16)
+        np.testing.assert_allclose(total, direct, atol=1e-11, rtol=1e-12)
+        advantage = total - np.sum((v.cue-v.y)**2)
+        runs.append((v.Brow.iloc[0], v.Brow.iloc[-1], len(v), v.gain.sum(), advantage))
+    first, last, n, gain, adv = np.array(runs).T
+    left = (gain.sum()-gain)/(len(g)-n)
+    timed = (adv.sum()-adv)/(len(g)-n)
+    j = left.argmin()
+    print("run check", g.B.iloc[0], "favorable/all", sum(adv > 1e-12), len(n),
+          "gain range", left.min(), left.max(), "most influential B", int(first[j]), int(last[j]),
+          "rotation MSE", np.mean((g.cue-g.y)**2)+adv.sum()/len(g),
+          "timing advantage", adv.sum()/len(g), "range", timed.min(), timed.max())
+
+
 def audit(g, cases):
     drops = [g[g.hour != h] for h in g.hour.unique()]
     gains = [weights(v) @ v.gain for v in drops if v.B.nunique() == g.B.nunique()]
@@ -172,6 +193,7 @@ def audit(g, cases):
     report("steady", g[g.steady])
     for name, v in g.groupby("B"):
         report(name, v)
+        run_check(v)
         print("lag", v.lag.unique())
         for r in (v if cases else v.nsmallest(1, "gain")).itertuples():
             print("case", name, r.Brow, r.Arow, r.lag, *(f"{x:.9f}" for x in
