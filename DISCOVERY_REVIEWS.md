@@ -510,3 +510,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 · [#489](https://github.com/DenisSergeevitch/whales2human/pull/489). No discovery changed. [Receiver separation](theories/failed/receiver-bound.md) depends on clock constraints on reused dates. After [review](https://github.com/DenisSergeevitch/whales2human/pull/489#pullrequestreview-6436787948), 119 fell to 3 m or less for only two of 74 omissions. One source can also give a zero bound at a distance. No caller or response identified.*
 
+*Reviewed 2026-12-21 in [#490](https://github.com/DenisSergeevitch/whales2human/pull/490). No discovery changed. [T02 · Three-role order](theories/current/three-role-order.md) · The [review checks](theories/current/three-role-order.md#what-could-this-comparison-detect) show limited sensitivity and weak caller separation. Local labels and counterfactual omissions cannot establish coordinated calling. No progress check changed.*
+
