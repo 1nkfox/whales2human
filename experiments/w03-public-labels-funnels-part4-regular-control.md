@@ -1,4 +1,4 @@
-# W03 part 4 (2026-12-22) · regular-opening control shape: does the shared-bout rival predict a close excess too?
+# W03 part 4 (2026-12-22) · regular-opening control shape: does the shared-bout rival predict a regular-opening close excess too? (PR #1322)
 
 Companion to the W03 public-label funnel work (the corrected funnel lives in PR
 #1258 / the part-1 note; this part is self-contained and recomputes its own F2
