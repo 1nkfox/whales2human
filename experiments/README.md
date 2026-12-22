@@ -310,6 +310,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1365 · Calls and the moon](moon/README.md)
 
+[T-1421 · Speed of calls over decades](tempo-decades/README.md)
+
 [T-1427 · Weber's law in call timing](weber/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
@@ -29550,6 +29552,38 @@ Rare lines give both opening flags, both ending flags and minimum
 ending gap in ms. Worksheet rows start at one including headers.
 The check should end at 3,467,940 pairings and 3,231 predictions.
 
+## Coda 1536
+
+[A quick roll return or none at all?](../theories/failed/coda-1536.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/ab7624058828e06d65901d18dae2ae17d640e86b/experiments/small-roll-return-plan.md)
+
+Use Python 3.12+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1536.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1536_check.py experiments/coda_1536.py experiments "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep -v '^flow ' "$D/main.log" | diff -u "$D/check.log" -
+grep -E '^(input|flow|direction|day|mean) ' "$D/main.log"
+```
+
+
+Expect an empty diff over 13,653 case lines across five settings. Both implementations use [T-1219](coda_1219.py) input verification and share fold assembly and printing. The check uses [alternate binning and copy checks](coda_1219_check.py), walks crossings one at a time, computes neighbors with a tree and uses integer votes for the three losses.
+
+* Flow gives clock shift, rolling mean width, B, grid size after first mark bounds, survivors after recent marks, regular A, possible-copy filter and past motion. Then come missing and retained counts for triggered and other windows respectively.
+* Case gives shift, width, B, second, trigger, sign of five-step depth change, past crossing count, past class, future crossing count, outcome, rotated flag, three shared and three B votes out of 27, and the updated, shared and B losses. Classes are 0 small quick excursion, 1 other complete excursions only and 2 no complete excursion. Use each loss on its respective triggers.
+* Direction gives triggered class counts by B. Day gives usable and triggered windows, classes on triggers then on the remaining windows, overlap with rotated triggers, the three losses above and the rotated gain over shared. Mean averages dates equally. Expect nominal values .61980984 versus .61869558 shared and .61664753 B only.
+
+To display every nominal trigger without the predicted outcome, run
+
+```sh
+awk '$1=="case" && $2==0 && $3==4 && $6==1 && $11!=0' "$D/main.log"
+```
+
 ## Choosing among peak trains
 
 [T-982 plan](peak-choice-plan.md) · [Report](../theories/failed/peak-choice.md)
@@ -30062,6 +30096,30 @@ on nine dates, two unnamed dates excluded from matching, and mean
 loss .074742 for the same date versus .094483 for another date of
 the same named wearer. Only two of four target dates favor the
 same date. Both dates per wearer are reused.
+
+## Coda 1432
+
+[Report](../theories/failed/coda-1432.md) · [Plan](https://github.com/weals-theater/whales2human/blob/3612e17aefc1026d84791c9c913ca0bed6d5fdbf/experiments/phase-only-template-decay-plan.md). Use Python 3.11+, NumPy, SoundFile and xlrd. Tested on Python 3.14.6, NumPy 2.5.5. Set MAY to the directory containing all 27 [S04](../SOURCES.md#s04-may-recordings) FLAC/XLS pairs, D to an existing scratch directory. Both programs verify the 54 input hashes from inputs.sha256 and may-audio.sha256. Credit Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Separate terms for the inputs unclear. Keep them and logs outside Git. No manual steps beyond locating the files.
+
+```sh
+python3 -IB experiments/coda_1432.py "$MAY" experiments > "$D/phase.log"
+python3 -IB experiments/coda_1432_check.py "$MAY" experiments > "$D/direct.log"
+grep '^pair ' "$D/phase.log" | diff -u - "$D/direct.log"
+grep -E '^(counts|summary sw|summary omit-sw143a_Coda_7)' "$D/phase.log"
+```
+
+Expect 218 pair lines and no differences. Main uses the pinned [#1220 loader](coda_1220.py). Pair gives file, one-based sheet rows, same role and within 3 dB flags, then twice the assignment credits of the two phases, second, magnitude and summed 199 permutations. Summary gives pair count, accuracies in that order, averaged over permutations for the last column. Expect 195 pairs at .8461538 vs .8205128, 23 pairs at .8260870 vs .7391304, and .7000000 vs .8000000 without file 7 on May 23.
+
+The default preserves the original 5–20 kHz match. For the full tapered snippet repeat with the optional flag. The phase scoring band stays fixed.
+
+```sh
+python3 -IB experiments/coda_1432.py "$MAY" experiments --whole > "$D/whole.log"
+python3 -IB experiments/coda_1432_check.py "$MAY" experiments --whole > "$D/whole-check.log"
+grep '^pair ' "$D/whole.log" | diff -u - "$D/whole-check.log"
+grep -E '^(counts|summary sw|summary omit-sw143a_Coda_7)' "$D/whole.log"
+```
+
+Expect 218 matching pair lines again. On May 20 both rules scored 159/193. On May 23 the two-phase rule scored 22/25 against 21/25 and 9/12 against 10/12 without file 7. The May 20 tie retires the advantage.
 
 ## Hydrocue
 
