@@ -17,8 +17,8 @@ compare fixed active-only, quiet-only and uniform policies against
 the same both-tag forecast, with B's recent starts already included.
 [#739](../../theories/failed/donor-switch.md) compared donor identity
 for a vertical travel outcome. This test changes the gate on B,
-with donor identity and action fixed. Those published results,
-[#1208](../../theories/current/buzz-placement.md) were known at design. The gate has not been scored.
+with donor identity and action fixed. Those published results and [#1208](../../theories/current/buzz-placement.md)
+were known at design. The gate has not been scored.
 
 ## Sources and eligibility
 

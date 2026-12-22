@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+2026-12-22 · @SeiOkami · [#1691](https://github.com/DenisSergeevitch/whales2human/pull/1691) · No discovery changed. [Recipient-state gate](theories/failed/buzz-recipient-gate.md) lost to the uniform cue update on the spent Norwegian deployments. No listener check passed.
