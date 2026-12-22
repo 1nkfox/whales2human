@@ -65,7 +65,7 @@ Each line comes from a script in [experiments/thirty](../../experiments/thirty/)
 
 ## The near misses
 
-Related work asks similar questions on other data. [T-342](../current/sonar-restart.md) asks whether one whale's return to buzzing after sonar predicts another's, and [T-95](delayed-buzz.md) whether a partner's earlier clicks improve a forecast on new pairs. [T-554](two-depth.md) and [T-863](../current/depth-device.md) compare the depth records of 248a and 248b, the two tags of E5.
+Related work asks similar questions on other data. [T-342](../current/sonar-restart.md) asks whether one whale's return to buzzing after sonar predicts another's, and [T-95](delayed-buzz.md) whether a partner's earlier clicks improve a forecast on new pairs. [T-554](two-depth.md) and [T-863](../current/depth-device.md) compare the depth records of 248a and 248b, the two tags of E5. On one tag, @abarsegov [found no return to regular clicking](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7932365480) after a coda heard during a lull (9.56% against 11.20% in controls), much as B1 to B5 found nothing.
 
 **A1, buzz after buzz.** On two dates with two tags each, a listener started a feeding buzz 3 to 30 s after its partner did. It did so 3.8 points above its expected rate (*p* .064 against wrong clocks). It also did so 3.6 points above that rate 63 to 90 s later, and the planned contrast between the two windows was +0.2 points (*p* .45). The excess rests on one direction of one pair: 140b after 140a (own *p* .009). The other direction on that date goes the other way. On the 2019 date the excess a minute later is as large as in the first 30 s. Four of the listener buzzes counted are listed on both tags, which the shared-click mask missed because it was built on regular clicks only. Treated either way, these buzzes put *p* between .024 and .14. The whales fed in the same minutes. That does not show one answered the other.
 
@@ -85,7 +85,7 @@ Related work asks similar questions on other data. [T-342](../current/sonar-rest
 
 **E1 and the list of 134a.** Fitting the clock between clicks and sensors in blocks along each tag did not find the known 11 s step on 091a. So E1 abstains, and it neither confirms nor questions any tag's clock. Its side check, completed by a checker, shows that the list named sw16_134a is another deployment: no lag within 6 hours aligns its depths with the Dominica sensor record of 134a, and its dives are shorter and shallower. The list named sw16_134ad matches that record second by second (*r* .997, median depth difference 8 m). No scored test joined the wrong list.
 
-**E3, E4 and E6** found nothing to work with: no shared clicks across the 078c skip, too few between Norway tags for a clock, and no new paired dates for E6.
+**E3, E4 and E6** found nothing to work with: no shared clicks across the 078c skip (@abarsegov [found none either](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7931083976), allowing for missed clicks), too few between Norway tags for a clock, and no new paired dates for E6.
 
 ## After the score
 
