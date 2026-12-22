@@ -20,7 +20,8 @@ The outcome was RMS roll speed over the next four seconds, starting
 half a second after issue, scored on a log scale. It captures movement
 out and back even when the final bank angle is unchanged. [#1353](turn-allocation.md)
 and [#1307](turn-excess.md) use second-click placement to forecast the
-path of the forward axis. [#666](righting.md) forecasts movement toward
+path of the forward axis: the change in pointing direction of the long
+body axis. [#666](righting.md) forecasts movement toward
 upright.
 
 Across 2,861 annotation rows on 12 dates, the screen rejected 989
@@ -58,6 +59,17 @@ The row trace produced by the replay includes every outcome, forecast
 and loss and is kept locally.
 
 ## Checks and limit
+
+Only seven tags have supplied W02 release cuts: 106a, 114b, 119b, 061b,
+078a, 085a and 090b, as encoded in [the incoming scorer](../../experiments/incoming/score.py).
+No release flag is supplied there for 097a, 100b, 103a, 115b or 134a.
+Those five-tag rows contribute 43 windows on four of the nine dates in the
+full table. Restricting post hoc to the seven tags with cuts leaves 305 windows
+on five dates. Refitting each date-held-out model on that restricted subset gives
+equal-date history MSE .248794 and history-plus-cue MSE .252348. This
+restriction and refit is exploratory; it does not validate the frozen plan or
+change its verdict. Repeat it with `experiments/coda-roll/score.py` and
+`--release-only` as shown in the [replay](../../experiments/README.md#roll-after-five-clicks).
 
 Absolute MSE savings stayed negative after dropping any date and
 refitting (−.004530 to −.001151, jackknife SE .002843). Omitting the

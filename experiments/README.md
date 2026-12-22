@@ -35626,13 +35626,19 @@ NumPy 1.26.4 and SciPy 1.16.2. The scripts set library threads to one.
 ```sh
 python3 -IB experiments/coda-roll/score.py "$D" --rows "$R"
 python3 -IB experiments/coda-roll/recount.py "$D" "$R" --audit
+python3 -IB experiments/coda-roll/score.py "$D" --rows "$D/review-replay-release.csv" --release-only
 ```
 
 Expect 348 scored forecasts on nine dates, with date-mean errors of
 .174090620 for history and .175569012 with the cue. The recount verifies
 all cues, observed and repeated roll speeds, fitted forecasts and losses.
-The local trace has one row per forecast. The optional audio annotation
-link check reuses the fixed time offsets and decoys from #688.
+The local trace has one row per forecast. The last command is a post hoc
+restriction to the seven tags with supplied W02 release cuts (106a, 114b,
+119b, 061b, 078a, 085a and 090b); it refits the date-held-out models on
+that subset. Expect 305 windows on five dates and equal-date history/cue
+MSEs .248794391/.252348475. This sensitivity analysis does not change the
+frozen plan or verdict. The optional audio annotation link check reuses the
+fixed time offsets and decoys from #688.
 
 ## Two next moves
 

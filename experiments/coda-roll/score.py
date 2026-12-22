@@ -252,10 +252,14 @@ def write_rows(path, cases, predictions):
                              (p[1] - w.target)**2, (p[2] - w.target)**2, *w.history))
 
 
-def main(root, rows):
+def main(root, rows, release_only=False):
     if rows.resolve().is_relative_to(PARENT.parent.resolve()):
         raise ValueError("Put the local row trace outside the public tree")
     cases = select(root)
+    if release_only:
+        released = set(BASE["DEV"])
+        cases = [case for case in cases if case.call.tag in released]
+        print("post hoc W02-release subset", ", ".join(BASE["DEV"]))
     splits, predictions, loss, overall, slope = evaluate(cases)
     write_rows(rows, cases, predictions)
     cue = np.array([c.cue for c in cases])
@@ -295,5 +299,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("--rows", type=Path, required=True)
+    parser.add_argument("--release-only", action="store_true",
+                        help="post hoc subset to the seven tags with supplied W02 cuts")
     args = parser.parse_args()
-    main(args.inputs, args.rows)
+    main(args.inputs, args.rows, args.release_only)
