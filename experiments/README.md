@@ -24716,6 +24716,31 @@ S02 H1 begins .528258, .193858, .277884. Positive gains favour the test.
 Add --dates to the first command for dates and omitted years. The
 second program repeats all 54 summary rows independently.
 
+## Coda 809
+
+[Can tag acceleration locate individual marked clicks?](../theories/failed/coda-809.md) · [Plan](https://github.com/weals-theater/whales2human/blob/effa3b611810ddbc65f17ebaf1312b14955096b9/experiments/motionpin-plan.md)
+
+Python 3.11+ with SciPy and NumPy. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment), [S06](../SOURCES.md#s06-depth-and-posture) outside the checkout. S19A at aab40e2, dswp-2014-2016-retagged-maor-2025.csv. The repository has an Apache 2.0 license. Separate dataset terms are unclear. S06 v2 under CC BY 4.0. Point SENSORS to the directory of ten PRH MAT files for the tags listed below in the report. The scripts derive activity measures from the published sensor streams. Set the shell variables to the paths in the stated order. Both programs check SHA-256. Original terms apply. Keep inputs outside Git.
+
+```sh
+python3 -IB experiments/coda_809.py "$RETAG" "$SENSORS"
+python3 -IB experiments/coda_809_check.py "$RETAG" "$SENSORS"
+```
+
+The flow lines give tag, total, disputed and eligible train counts. Day lines give panel, test, tag, count and date means. Panel summaries give cases, dates, means, date wins and the range of paired differences on dropping any date. Compare the two outputs in the same order. Expect later main2 to begin 134 4 0.61994639 0.56874498. Main is wearer and other pools nonwearer marks. H2all pools durations across roles, H3e uses regular timing and H3r reflects the interiors.
+
+### After review
+
+Run the additional [review checks](https://github.com/DenisSergeevitch/whales2human/pull/809#pullrequestreview-6453492351) with the same source paths and both original scripts present.
+
+```sh
+python3 -IB experiments/coda_809_revise.py "$RETAG" "$SENSORS"
+```
+
+Counts follow the tag order in the report. Read columns as panel, comparison, cases required per date (1 or 5), retained calls, dates, marked fraction, shifted fraction, positive dates and omission limits. H3e50 and H3r50 filter each template separately. H3eboth and H3rboth share the common displacement screen. Expect later 1clear 5 69 5 0.322899 0.294203 and later 4 5 71 4 0.504953 0.530178.
+
+For the post hoc H2–H4 split use the `clear` and `overlap` suffixes on 2, 3e, 3r and 4 with one case required per date. Those rows screen the whole marked template shifted four seconds earlier with 0.3 s padding on both ends. The H1 screen still covers only the first click and its shoulders. Expect later 2clear 1 43 4 0.646594 0.711857 and later 4clear 1 15 5 0.586667 0.563333.
+
 ## Coda 818
 
 [What follows a large fourth interval change?](../theories/failed/coda-818.md) · [Plan](https://github.com/weals-theater/whales2human/blob/9f2a220344bd4a39a21682b512da4ac7695f300e/experiments/pace-step-plan.md)
@@ -24869,6 +24894,144 @@ also reads `experiments/dive-events.csv`. It prints, in order:
    than 5 s are ignored; pooled counts unchanged; other tags move by at most 2 s.
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
+
+## Change code
+
+[T-720 · Code the next tempo change](../theories/failed/change-code.md) · [plan](change-code-plan.md) · [script](change_code.py).
+
+[S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas 2005–2012, Sharma et al., DSWP and CETI at `7228c8e`. [S02](../SOURCES.md#s02-pacific-codas) Pacific v2, Hersh et al. and archive teams. [S03](../SOURCES.md#s03-galapagos-codas) Galápagos, Beguš 2026. Dataset licenses unclear. No input files included. Set `D` to the folder containing `S01/DominicaCodas.csv`, `S02/pacific_coda_data.csv` and `S03/codasp.galapagos.20260423.csv`. Use Python 3.11 or later, standard library. The script checks [pinned input hashes](inputs.sha256). No manual selection.
+
+```sh
+python3 -I experiments/change_code.py "$D" --rows
+```
+
+Expect 38,146 Pacific predictions. Date-weighted losses are 1.84979163, 1.56353636, 1.55649807 and 1.56247761 bits. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
+
+## Seconds of low vertical change
+
+[Plan](still-time-plan.md) · [Report](../theories/current/still-time.md) ·
+[Assayag et al.](../SOURCES.md#s19a-retagged-deployment) and
+[Jacobs et al.](../SOURCES.md#s06-depth-and-posture).
+
+Run from the repository root in Python 3.11+ with NumPy and SciPy
+(tested on 3.14.6, 2.5.5 and 1.18.1). Reuse a private input folder
+or download the table and twelve files from the 3 GB archive.
+The script checks SHA-256 against the table pin and translator manifest.
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fsSL https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/v2.zip"
+for t in 14_106a 14_114a 14_119a 15_061b 15_078a 15_085a 15_090a 15_091a 15_097a 15_100a 16_103a 16_115b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+python3 -IB experiments/still_time.py "$D"
+```
+
+Expect 1,294 rows and errors .912968 to .902727 s versus .703198 for persistence.
+The script verifies labels and fits twice.
+
+## Return and reversal
+
+[Plan](onset-race-plan.md) · [Report](../theories/current/onset-race.md) ·
+[Assayag et al.](../SOURCES.md#s19a-retagged-deployment) and
+[Jacobs et al.](../SOURCES.md#s06-depth-and-posture).
+
+Run from the repository root in Python 3.11+ with NumPy and SciPy
+(tested on 3.14.6, 2.5.5 and 1.18.1). Reuse a private input folder
+or download the table and twelve files from the 3 GB archive.
+The script checks SHA-256 against the table pin and translator manifest.
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fsSL https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/v2.zip"
+for t in 14_106a 14_114a 14_119a 15_061b 15_078a 15_085a 15_090a 15_091a 15_097a 15_100a 16_103a 16_115b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+python3 -IB experiments/onset_race.py "$D"
+```
+
+Expect 340 returns after the original exclusions and ties. Brier .028675 to .029107.
+The script reports both exposure groups and the gain after dropping
+each scored date at fixed predictions. The second run removes disputed
+wearer credits before rebuilding histories and outcomes as a post hoc
+review check. Expect 337 returns and Brier .029133 to .029547.
+The program checks event order and predictions by two routes.
+
+## Next buzz roll speed
+
+[T-699 report](../theories/current/buzz-roll.md) · [Original plan](buzz-roll-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Zaffina et al. S699R](../SOURCES.md#s699r-buzz-roll-speed) for released roll speeds, timing, click rates, counts, ramp durations, dive order and prior movement. Place data/manifest.csv, data/dswp/buzz_events.csv and data/ceti2024/buzz_features.csv in `$D/`.
+
+Keep paths relative to the [release root](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e). The log lists every test triple by unit, dive and central order, then the target, persistence, history, augmented and rotated forecasts in rad/s. The checker rebuilds the triples and independently verifies the two fitted models.
+
+```sh
+python3 -IB experiments/buzz-roll.py "$D" > "$D/buzz-roll.txt"
+python3 -IB experiments/buzz-roll_check.py "$D" "$D/buzz-roll.txt"
+```
+
+At the planned penalty of 10 both models overshot all 194 targets. MAE fell from 0.229747 to 0.229479 rad/s with the cue, versus 0.050956 for repetition.
+
+The primary solver adds 10 to the diagonal for the standardized slopes.
+The checker appends slope rows scaled by √10 and leaves the intercept free.
+Expect a cue coefficient of +0.010178, a gain of +0.000268 rad/s and a
+95% tag bootstrap interval of [−0.002279, +0.002502]. The log also lists
+the gain after omitting each test tag. The [Original penalty-1 run](https://github.com/weals-theater/whales2human/blob/c18b5caa4718f363691917e254dd43842ab79ff5/theories/current/buzz-roll.md)
+departed from the plan. Its gain was +0.000281 rad/s.
+
+## Depth order in the Gulf
+
+[T-673 plan](depth-side-plan.md) · [Report](../theories/failed/depth-side.md).
+Download the [S174G report](../SOURCES.md#s174g-gulf-trio) as
+`$D/3041.pdf` outside the checkout. Both scripts call
+[gulf_ascent.py](gulf_ascent.py) and check the report and image hashes.
+Tested with Python 3.14.6, NumPy 2.5.5, SciPy 1.18.1, Pillow 13.0.0,
+pypdf 7.4.2 and rdata 1.1.0.
+
+```sh
+python3 -IB experiments/depth_side.py "$D/3041.pdf" --details
+python3 -IB experiments/depth_side_check.py "$D/3041.pdf"
+```
+
+Expect 24 decisions, 3/5 upper and 8/19 lower hits for all four
+rules. The independent calculation finds a 12 m minimum margin and
+switches only on the −1 minute repeat, at minutes 775 and 867.
+
+At the original timing, sum the two sides of the `exposure=True` and
+`exposure=False` lines to get 2 + 3 hits out of 10 and 1 + 5 out of 14.
+For the separate check after review, keep the timing and change only
+the T-174 symbol threshold from 31 to 36. The reader verifies SHA-256
+`d63abe59950191c69c88b3d9500b35614ffcc755d3626155e0e7b362204ed8e3`
+for the PDF and
+`9502e0911167d043dd2e4a719bbc9123f0108d2c0b50a43028877f582d7ba528`
+for Figure 5.7.6.
+
+```sh
+python3 -IB - "$D/3041.pdf" <<'PY'
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path("experiments").resolve()))
+from depth_side import extract, gulf, score
+rows, _ = extract(gulf(Path(sys.argv[1]), threshold=36))
+score("strict", rows)
+print([r.minute for r in rows if r.guesses[0] != r.guesses[1]])
+PY
+```
+
+Expect 7 upper and 17 lower decisions, with one switch at minute 867.
 
 ## Pulse rival
 
@@ -25578,27 +25741,3 @@ and compare the 203 minute rows and 15 motion rows. The tables
 allow a recount from selected windows. Checking sample selection,
 the 10 Hz inputs or the magnetic projection itself requires the originals.
 
-## Coda 809
-
-[Can tag acceleration locate individual marked clicks?](../theories/failed/coda-809.md) · [Plan](https://github.com/weals-theater/whales2human/blob/effa3b611810ddbc65f17ebaf1312b14955096b9/experiments/motionpin-plan.md)
-
-Python 3.11+ with SciPy and NumPy. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment), [S06](../SOURCES.md#s06-depth-and-posture) outside the checkout. S19A at aab40e2, dswp-2014-2016-retagged-maor-2025.csv. The repository has an Apache 2.0 license. Separate dataset terms are unclear. S06 v2 under CC BY 4.0. Point SENSORS to the directory of ten PRH MAT files for the tags listed below in the report. The scripts derive activity measures from the published sensor streams. Set the shell variables to the paths in the stated order. Both programs check SHA-256. Original terms apply. Keep inputs outside Git.
-
-```sh
-python3 -IB experiments/coda_809.py "$RETAG" "$SENSORS"
-python3 -IB experiments/coda_809_check.py "$RETAG" "$SENSORS"
-```
-
-The flow lines give tag, total, disputed and eligible train counts. Day lines give panel, test, tag, count and date means. Panel summaries give cases, dates, means, date wins and the range of paired differences on dropping any date. Compare the two outputs in the same order. Expect later main2 to begin 134 4 0.61994639 0.56874498. Main is wearer and other pools nonwearer marks. H2all pools durations across roles, H3e uses regular timing and H3r reflects the interiors.
-
-### After review
-
-Run the additional [review checks](https://github.com/DenisSergeevitch/whales2human/pull/809#pullrequestreview-6453492351) with the same source paths and both original scripts present.
-
-```sh
-python3 -IB experiments/coda_809_revise.py "$RETAG" "$SENSORS"
-```
-
-Counts follow the tag order in the report. Read columns as panel, comparison, cases required per date (1 or 5), retained calls, dates, marked fraction, shifted fraction, positive dates and omission limits. H3e50 and H3r50 filter each template separately. H3eboth and H3rboth share the common displacement screen. Expect later 1clear 5 69 5 0.322899 0.294203 and later 4 5 71 4 0.504953 0.530178.
-
-For the post hoc H2–H4 split use the `clear` and `overlap` suffixes on 2, 3e, 3r and 4 with one case required per date. Those rows screen the whole marked template shifted four seconds earlier with 0.3 s padding on both ends. The H1 screen still covers only the first click and its shoulders. Expect later 2clear 1 43 4 0.646594 0.711857 and later 4clear 1 15 5 0.586667 0.563333.
