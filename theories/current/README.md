@@ -273,4 +273,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1023 · Orienting a waveform](wave-arrow.md) | Check absolute first differences on new unclipped recordings. The gain over the fourth alone fails the uncertainty check. |
 | [T-168 · Vowel matching between tagged whales](vowel-match.md) | Evidence gap: 27 units on two dates. More simultaneous tag pairs with both wearers spectrally labelled, blind to the other tag. |
 
+| [T02 · Matched wearer-join source credits](matched-join-witness.md) | No complete comparison in 491 sets. Seek independently localized paired recordings with verified actual and matched control coverage. |
+
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
