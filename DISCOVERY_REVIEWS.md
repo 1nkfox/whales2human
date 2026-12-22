@@ -986,3 +986,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#790](https://github.com/DenisSergeevitch/whales2human/pull/790). No discovery changed. [Rounding neighboring gaps](theories/current/tempoalias.md) showed a smaller and uncertain adjacency contrast after controlling opening span. No internal clock or listener established.*
 
+*Reviewed 2026-12-21 in [#791](https://github.com/DenisSergeevitch/whales2human/pull/791). No discovery changed. [Editing swapped intervals](theories/current/arrows.md) gave a small and uncertain improvement at a hypothetical error rate. No real transposition or listener identified.*
+

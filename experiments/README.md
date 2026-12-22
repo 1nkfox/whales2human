@@ -18168,3 +18168,27 @@ python3 -IB experiments/tempoalias_check.py "$D" "$D"
 
 At 1 ms the neighboring excess was 1.210 and .939 percentage points. Matching opening duration reduced it to .093 and .293.
 
+## Editing swapped intervals
+
+[T-791 report](../theories/current/arrows.md) · [Plan after initial screening](arrows-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+ and NumPy (tested on 3.14.6 and 2.5.5). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for 2005–12 historical dates and intervals. Place DominicaCodas.csv in `$D/S01/`.
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for 2014–16 role, date, click count and interval evaluation. Place retag.csv in `$D/S19A/`.
+- [Hersh et al. S02](../SOURCES.md#s02-pacific-codas) for version 2 intervals, dates and grouping keys. Place pacific_coda_data.csv in `$D/S02/`.
+- [Beguš S03](../SOURCES.md#s03-galapagos-codas) for Galápagos 2023 dates and intervals. Place codasp.galapagos.20260423.csv in `$D/S03/`.
+- [Gubnitsky et al. S04](../SOURCES.md#s04-may-recordings) for the first-sheet marks on sw140a, 20 May 2018. Place sw140a_Coda_2.xls, 3, 15 and 16 in `$D/S04/`.
+
+Use xlrd 2.0.2 in addition to NumPy. Rename the retagged release to retag.csv. Supply the full source tables. For S04 only the four sw140a worksheets in [the manifest](sensor-shape.sha256) are needed. Add `--details` to the first command for individual errors and day means. The checker independently evaluates both order costs.
+
+```sh
+python3 -IB experiments/arrows.py "$D" "$D" "$D/S04"
+python3 -IB experiments/arrows_check.py "$D" "$D" "$D/S04"
+```
+
+The selective rule recovered 629/980 swaps and flagged one original. At 1% swaps, date-weighted accuracy was 99.178% versus 99% leaving all records alone.
+
