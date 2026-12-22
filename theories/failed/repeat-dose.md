@@ -1,7 +1,7 @@
-# T-PRNUM · Does hearing a rhythm twice in a row win a whale over more often?
+# T-1280 · Does hearing a rhythm twice in a row win a whale over more often?
 
-[PR #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @fatalbazuka with Claude (Anthropic, Opus 5.6)
-· [Plan, frozen before scoring](../../experiments/repeat-dose-plan.md) · [Replay](../../experiments/README.md#t-PRNUM--repeat-dose)
+[PR #1280](https://github.com/DenisSergeevitch/whales2human/pull/1280) · @fatalbazuka with Claude (Anthropic, Opus 5.6)
+· [Plan, frozen before scoring](../../experiments/repeat-dose-plan.md) · [Replay](../../experiments/README.md#t-1280--repeat-dose)
 · parent [T02](../current/shared-rhythm.md) · **exploratory, reused recordings**
 
 **No sign of it.** When two whales were using different coda types, the listener took up the other's
