@@ -1285,3 +1285,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #407](https://github.com/DenisSergeevitch/whales2human/pull/407). No discovery changed. The [role-stratified replay](theories/current/annotation-coverage.md#role-stratified-window-replay) found 1,035 complete S01 prefixes versus 227.992 under circular shifts in 128 shared windows; both local-role strata exceeded expectation, but reused annotations and pressure-selected windows cannot establish hearing, silence or response.*
 
+*Reviewed 2026-12-21 in [#409](https://github.com/DenisSergeevitch/whales2human/pull/409). No discovery changed. [Quarter-cycle rounding](theories/failed/phase-forecast.md) worsened conditional forecasts and showed no clear advantage over randomly shifted grids. This does not test phase locking.*
+
