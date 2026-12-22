@@ -1,10 +1,10 @@
-# T-NEW · A coda and staying at the surface, on nine other tags: not repeated, and these tags could not tell
+# T-1593 · A coda and staying at the surface, on nine other tags: not repeated, and these tags could not tell
 
 **The planned test did not repeat [T-1577](../current/next-move.md).** On nine tags that did not suggest it, a coda in the last minute added nothing to the forecast that a whale stays at the surface (+.0002 bits per departure, p = .196).
 **This is no evidence against it either.** The nine whales had a listed coda in only 6 of 48 rests. The forecast expected 0.2 departures right after a coda. None came. Even a true effect as strong as before would have passed this test in about 1% of tries.
 **We promised more than the data could give.** The plan named a power of 54%, measured on the old tags as stand-ins. The new tags hold a fifth of the moments after a coda (88 against 397).
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and frozen weights, public before the download](../../experiments/next-move-again/plan.md)
+@Danikanik · [#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and frozen weights, public before the download](../../experiments/next-move-again/plan.md)
 · [output](../../experiments/next-move-again/output.txt) · [replay](../../experiments/README.md#next-move-again)
 
 ## The test
