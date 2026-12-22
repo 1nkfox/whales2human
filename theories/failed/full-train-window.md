@@ -76,7 +76,7 @@ removes this serious failure in the first check below.
 | Prior ≥6 clicks | 22 | 70.31 | 70.31 | 71.88 | 100 |
 | 0.5 ms radius | 274 | 45.54 | 45.03 | 49.49 | 80.73 |
 | 2 ms radius | 274 | 77.49 | 75.43 | 77.75 | 83.33 |
-| Catalog gap limit 4 ms | 248 | 63.28 | 54.61 | 63.75 | 75.94 |
+| Catalog gap limit 4 ms | 248 | 63.27 | 54.61 | 65.18 | 75.94 |
 
 Here support requires another link starting up to 60 s earlier on
 both clocks with onset lag within 100 ms of the prior. Requiring B
