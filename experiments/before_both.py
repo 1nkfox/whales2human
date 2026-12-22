@@ -231,7 +231,7 @@ def features(ticks, typical, lead=0):
     for role in range(2):
         individual.append([clock(e, role) for e in ticks])
     age, period, last = np.array(individual).T.swapaxes(1, 2)
-    repeat = np.array([e.past[1][1] == 0 for e in ticks])
+    repeat = np.array([e.past[1][1] == 0 for e in ticks], dtype=float)
     blocks = []
     for second in (0, 1):
         first = 1 - second
