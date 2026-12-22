@@ -234,5 +234,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-503 · A surface echo identifies the pressure clock](echo-clock.md) | Centered margin 0.850 m vs 1 m. Excluding one dive, all three alignments recover 487 of 490 credits. | Test with independently timed arrivals. |
 | [T-555 Earlier and later peaks](peak-arrow.md) | Later counts beat earlier ones for pitch on July 1. Neither date reached both 2% margins. | Measure received clicks and continuous posture on new pairs. |
 | [W04 · Scaling gap three](fourth-budget.md) | Sharp alarms found 26/56 sevens against 28/56 for the shortest third gaps. | Test absolute cutoffs learned before new dates. |
+| [T-565 · Another whale's click changes the wearer's next click vowel](click-vowel.md) | On 3,784 transitions, OR 0.95 (0.75–1.20) against the wearer's own position, gap and recent label history; rotation p 0.415 (0.42 before a post hoc boundary correction); no held-out gain. Raw 10.3% vs 7.7% changes came from the wearer's own features. | Coinciding clicks lean toward more label changes (OR 1.15, not significant). Bound spectral contamination before reading within-coda vowel changes. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
