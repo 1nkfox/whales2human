@@ -30,3 +30,17 @@
    discontinuities explicitly and bound between them. Hold targets
    fixed. A successful hindsight choice would show fragility only.
    Check all saved rows and the original verdict by a separate calculation.
+5. The repeat was byte-identical. The separate reader initially tried a
+   numerical comparison on text labels and stopped. Comparing text
+   exactly and numbers within 1e−10 verified all 7,897 rows. Omitting
+   one minute can change the sign on either 2017 pair. The pre-exposure
+   check leaves −.000218359. With the fixed strength, an optimistic
+   bound over continuous clock errors is .000685656, including ties.
+6. **Further post hoc challenge.** Allow changing both the clock and
+   strength of the update in hindsight. For each clock interval use
+   the more favorable endpoint M separately for each prediction. The
+   same endpoint favors every positive multiplier. Bound the maximum
+   over nonnegative multipliers by concavity, relaxing the common
+   strength across pairs first. If too loose, retain that result and
+   check whether a single strength can actually reach .001. This is
+   an adversarial check on reused outcomes with fixed background fits.

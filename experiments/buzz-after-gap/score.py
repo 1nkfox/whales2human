@@ -9,6 +9,7 @@ import io
 import itertools
 from pathlib import Path
 import runpy
+import warnings
 from zipfile import ZipFile
 
 import numpy as np
@@ -38,7 +39,10 @@ def centers(folder, tags):
             raise ValueError("Unexpected S101B member")
     # Use T-878's recording origins and all onsets, not its study windows.
     load = runpy.run_path(str(ROOT / "feeding_minute_timing.py"))["load"]
-    records = load(folder / "Manuscript_mtab_etab.Rd", archive)
+    with warnings.catch_warnings():
+        # Retain numerical epoch seconds, as in the T-368 reader. Check below.
+        warnings.filterwarnings("ignore", 'Missing constructor for R class "POSIX')
+        records = load(folder / "Manuscript_mtab_etab.Rd", archive)
     result = {}
     for name, rec in records.items():
         np.testing.assert_array_equal(rec.time, 100 * tags[name].t)
@@ -84,7 +88,8 @@ def future_check(tags, rows, data):
             tag = tags[name]
             flags = tag.mark.copy()
             start = np.flatnonzero(tag.row == last).item() + int(name == a)
-            flags[start:] = 1 - flags[start:]
+            flip = (np.arange(len(flags)) >= start) & np.isfinite(flags)
+            flags[flip] = 1 - flags[flip]
             altered[name] = replace(tag, mark=flags)
         with redirect_stdout(io.StringIO()):
             other, changed = order["histories"](altered, (a, b), 0)
@@ -114,7 +119,8 @@ def build(folder):
     frames = []
     for g, names in TEST.items():
         n = coverage(tags, names)
-        for offset in (0, -15, 15, -30, 30) if g == "199" else (0, -15, 15):
+        offsets = (0, -15, 15, -30, 30) if g == "199" else (0, -15, 15)
+        for offset in offsets:
             with redirect_stdout(io.StringIO()):
                 data, rows = order["histories"](tags, names, offset)
             rows = rows[rows.clear == 1].reset_index(drop=True)
