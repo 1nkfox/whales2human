@@ -89,3 +89,17 @@ make the present neighbours useless. [`earlier.py`](earlier.py) adds that course
 - **A trap I fell into first.** A window of 1.5 h before *and after* the forecast made the neighbours look useless in 2019-2020. The later recordings contain the same whale
   after its move. Only earlier recordings are fair.
 
+## Outcome, 2026-12-22
+
+| Deployment | On the ellipsoid | Echo-delay error | Enters |
+| --- | --- | --- | --- |
+| BLE AMAR705 | 98.9% | 19 ms | yes |
+| SAV AMAR679 | 98.0% | 28 ms | yes |
+| WIL AMAR532 | 94.9% | 17 ms | yes |
+| CHB AMAR706 | 96.3% | 7 ms, from three files | yes by the letter. Two estimates of the vertical disagree by 90 degrees, which the rule does not check |
+| VAC AMAR510 | 83.4% | 12 ms | no |
+| HAT AMAR378 | 71.8% | none | no |
+| JAX AMAR495 | 92.9% | none, no whale with 100 surface echoes | no |
+
+Parts 1 to 4 are met. In part 3 the interval at 24-48 h ends at 0.163, below the 0.173 of part 1, by a small margin. The second question got **no verdict**: the four deployments gave no forecast with both neighbours and an earlier recording.
+[Results and weak points](../../discoveries/shared-course.md).

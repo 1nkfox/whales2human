@@ -4242,12 +4242,12 @@ python3 scan.py index ble/adeon_ble_amar705.1-2-3-4.16 "$D/ble705"   # then sav/
 python3 scan.py screen "$D/ble705"
 python3 scan.py detect "$D/ble705"
 python3 scan.py track "$D/ble705" "$D/ble705.pkl"
-python3 heading.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
-python3 earlier.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
-python3 figures.py days heading-days.csv --test "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+python3 heading.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+python3 earlier.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+python3 figures.py days heading-days.csv --test "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
 ```
 
-Expect 2,817 pair-windows on 30 station-days, common velocity +0.1654 (0.0445 to 0.2495) and a forecast gain of 0.0699 (0.0288 to 0.0942). [Every station-day](adeon/heading-days.csv). With the earlier course of the group, 0.1285 for both and a partial correlation of +0.1833 for the neighbours on 459 forecasts.
+Expect 2,830 pair-windows on 31 station-days, common velocity +0.1733 (0.0623 to 0.2630) and a forecast gain of 0.0726 (0.0313 to 0.0972). [Every station-day](adeon/heading-days.csv). With the earlier course of the group, 0.1285 for both and a partial correlation of +0.1833 for the neighbours on 459 forecasts.
 
 The Bahamas test takes a minute. Download the 24 files listed in [bahamas.sha256](adeon/bahamas.sha256) from the [archive](../SOURCES.md#smonaco-bahamas-workshop-recordings).
 
