@@ -3,8 +3,10 @@
   python -I neighbour_style_power.py neighbour_style_points.csv
 
 Relabel the clans of the 42 real distances, so that no link is left, and add the published slope times a factor.
+All 5,040 relabellings are used once, so nothing is random.
 """
 import csv
+import itertools
 import os
 import sys
 
@@ -20,11 +22,10 @@ for r in csv.DictReader(open(sys.argv[1], encoding="utf-8")):
 x = over[ns.OFF] - over[ns.OFF].mean()
 slope = x @ dist[ns.OFF] / (x @ x)
 print("published slope %.2f" % slope)
-rng = np.random.default_rng(7)
-for k in (0, 1, 1.5, 2, 2.5, 2.7, 3):
+for k in (0, 1, 2.5, 2.7, 3):
     hit = np.zeros(2)
-    for _ in range(1000):
-        p = rng.permutation(7)
+    for p in itertools.permutations(range(7)):
+        p = list(p)
         one, two = ns.ranks(ns.relabel(over, dist[np.ix_(p, p)] + k * slope * over))
         hit += two <= .05, one <= .05
-    print("true slope %.1f times the published one: found in %.0f%% of 1,000 worlds two-sided, %.0f%% one-sided" % (k, *hit / 10))
+    print("true slope %.1f times the published one: found in %.0f%% of 5,040 worlds two-sided, %.0f%% one-sided" % (k, *hit / 50.4))

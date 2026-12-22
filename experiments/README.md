@@ -35065,4 +35065,4 @@ python -I experiments/neighbour_style_table.py experiments/neighbour_style_point
 python -I experiments/neighbour_style_power.py experiments/neighbour_style_points.csv
 ```
 
-Expect **42 points per panel** with overlaps matching to .000, then **r −0.338, published test p 0.028, relabelling two-sided p 0.315** and **+8.8%, p 0.318**. `neighbour_style_power.py` needs NumPy and SciPy and finds a true slope as large as the published one in **28%** of worlds, 2.7 times as large in 79%. The control takes about a minute, the rest seconds.
+Expect **42 points per panel** with overlaps matching to .000, then **r −0.338, published test p 0.028, relabelling two-sided p 0.315** and **+8.8%, p 0.318**. `neighbour_style_power.py` needs NumPy and SciPy and finds a true slope as large as the published one in **27%** of worlds, 2.7 times as large in 79%. The control and the power check take one to two minutes each, the rest seconds.

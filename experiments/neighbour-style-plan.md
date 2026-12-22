@@ -55,4 +55,4 @@ shared surroundings, a shared recording crew or codas credited to the wrong clan
 
 ## Revisions
 
-- **22 December 2026, after review.** Added: how often test 1 would find a true slope as large as the published one (28% of 1,000 worlds, two-sided). The planted effects in the table above were not tied to the published slope. Plan, scorer and results are unchanged.
+- **22 December 2026, after review.** Added: how often test 1 would find a true slope as large as the published one (27% of the 5,040 relabelled worlds, two-sided). The planted effects in the table above were not tied to the published slope. Plan, scorer and results are unchanged.
