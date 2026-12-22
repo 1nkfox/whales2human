@@ -1796,6 +1796,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#756](https://github.com/DenisSergeevitch/whales2human/pull/756). No discovery changed. [T-756](theories/failed/hydrocue.md) · The acoustic width signal did not yield reliable movement forecasts. No progress change.*
 *Reviewed 2026-12-21 in [#769](https://github.com/DenisSergeevitch/whales2human/pull/769). No discovery changed. The [first-label estimator](theories/current/dayvoice.md) compares two disjoint samples on the same tagged whale and date. Two named wearers recur, too few to separate day and wearer effects. It has no identified listener, time order or subsequent behavior.*
 *Reviewed 2026-12-21 in [#772](https://github.com/DenisSergeevitch/whales2human/pull/772). No discovery changed. [Two protocols on the same clock](theories/current/ipiclock.md) · A repeated time key cannot establish an acoustic source or change an existing biological finding.*
+
+2026-12-22 · @weals-theater · [#1386](https://github.com/DenisSergeevitch/whales2human/pull/1386). No discovery changed. [T-1386](theories/failed/coda-1386.md) The frozen directions lost to a single gap under both survey weightings. This limits transfer from #1261 without changing its local scores.
+
 *Reviewed 2026-12-21 in [#796](https://github.com/DenisSergeevitch/whales2human/pull/796). No discovery changed. [Predicting near full scale](theories/failed/crest-limit.md) lost to an earlier threshold flag on both dates. No converter or behavior inference.*
 
 2026-12-22 · @weals-theater · [#1382](https://github.com/DenisSergeevitch/whales2human/pull/1382). No discovery changed. [T-1382](theories/failed/coda-1382.md) Synthetic mixtures give a negative label recovery result under known edges. No caller or receiver was assigned.
