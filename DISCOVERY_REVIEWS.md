@@ -12,6 +12,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1374](https://github.com/DenisSergeevitch/whales2human/pull/1374). No discovery changed and the progress bar is unchanged. [Neighboring gaps in a call](theories/current/inner-clock.md) are more alike than gaps two apart in three collections, which speaks against an inner clock. No single cause fits all three. Long even Pacific calls show no such order, and a slow last gap there is only weakly tied to the opening.*
 
+*Reviewed 2026-12-22 in [#1420](https://github.com/DenisSergeevitch/whales2human/pull/1420). No discovery changed and the progress bar is unchanged (Stage 3 stays 1/4). A pre-registered test of [regular-click deceleration forecasting ascent onset](theories/failed/caller-ascent.md) across fresh non-Dominica tags (`S429C` 118 clean tags across 7 regions + `S744A` Azores 2017 continuous 25 Hz pressure) was inconclusive below support on `GoM_held` (`314` windows, `12` pos, `dLL = -0.04862` nats) and failed zero-shot transfer across 5 non-Dominica oceans (`2,273` windows, `248` pos, `49` dates, `dLL = -0.00424` nats, `p_rot = 1.0000`, `S_level = -0.01166`, fresh-minus-stale `-0.02057`), and lost on `S744A` (`-0.06461`; `-0.02451` nested with prey echoes). All 7 out-of-sample regions turned negative after intercept recalibration; the male slow-click secondary test was inconclusive (`10/33` vs `47/387`, LODO `+0.00148`, CI `-0.01127` to `+0.01203`). Independent zero-shared-code checker matched all 10 panels to `3.58e-08`.*
+
 *Reviewed 2026-12-22 in [#1331](https://github.com/DenisSergeevitch/whales2human/pull/1331). No discovery changed and the progress bar is unchanged. A [design calculation](experiments/listener-days/README.md) estimates how many recording days a listener test needs. It plants reactions in the movement record around shifted calls and scores no real response. The first version was corrected after review.*
 
 *Reviewed 2026-12-22 in [#1339](https://github.com/DenisSergeevitch/whales2human/pull/1339). No discovery changed and the progress bar is unchanged. A [test of call length against the caller's depth](theories/current/pressure-tempo.md) is inconclusive: no effect in the average across dates, with wide differences between single groups. W02 keeps its status.*
@@ -1229,6 +1231,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @ERuban in [#1368](https://github.com/DenisSergeevitch/whales2human/pull/1368). No discovery changed. [Buzz order](theories/current/buzz-leads.md) tests the resolution of feeding records, not coda order or a listener response.*
 
+*Reviewed 2026-12-22 by @ERuban in [#1422](https://github.com/DenisSergeevitch/whales2human/pull/1422). No discovery changed. [Fifth-click timing](theories/failed/subdivision.md) conditions on completed fives, not W04 continuation to seven. A partner cue did not improve timing and the Pacific comparison lacked support.*
+
 *Reviewed 2026-12-21 in [#885](https://github.com/DenisSergeevitch/whales2human/pull/885). No discovery changed. [Repeating changes](theories/failed/scale-overlap.md) lost to matched forecasts on both archives.*
 
 *Reviewed 2026-12-21 in [#886](https://github.com/DenisSergeevitch/whales2human/pull/886). No discovery changed. [T-886](theories/current/sixth-code.md) conditions on six marks, tests only catalogue labels and has too few Dominica cases for a transfer decision. The true assignment fell behind one alternative in both collections. Retire the advantage of the observed assignment after nested selection. Timing in general remains open.*
@@ -1434,6 +1438,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1071](https://github.com/DenisSergeevitch/whales2human/pull/1071). No discovery changed. [T-1071](theories/current/slower-retries.md) lacked enough matched repeats to assess slowing after an unfilled gap.*
 
 *Reviewed 2026-12-22 in [#1072](https://github.com/DenisSergeevitch/whales2human/pull/1072). No discovery changed. [T-1072](theories/current/head-hold.md) found no matched posture comparison and cannot establish a timing effect.*
+
+*Reviewed 2026-12-22 in [#1414](https://github.com/DenisSergeevitch/whales2human/pull/1414). No discovery changed. [T-1414](theories/failed/id-pair.md) The stable gain criterion failed.*
 
 *Reviewed 2026-12-22 in [#1073](https://github.com/DenisSergeevitch/whales2human/pull/1073). No discovery changed. [T-1073](theories/failed/click-accent.md) found a fragile within-coda association and no reliable timing cue.*
 
@@ -2275,4 +2281,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1357](https://github.com/DenisSergeevitch/whales2human/pull/1357). No discovery changed. [Dive by dive or only from a common start?](theories/failed/stay-in-step.md) narrows [T-1351](theories/current/hunt-together.md). Six common ends of rests on four of nine dates carry the first-start result. Their own hunts and pauses in another order coincide as much as the real ones (+.31 vs +.29). No dive-by-dive adjustment is shown. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#1413](https://github.com/DenisSergeevitch/whales2human/pull/1413). No discovery changed. [Waiting for the last click](theories/current/yield-turn.md) found no case where substituting an earlier length changed the verdict. This leaves the paired-start arrival result and all progress checks unchanged.*
 

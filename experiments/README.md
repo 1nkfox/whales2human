@@ -161,6 +161,26 @@ python3 -I -B experiments/continuation_clearance.py "$DATA"
 
 Expect 490 and 110 starts (465 and 67 alternate), no history changes, later MSE .041817 with A vs .041638 for own pace, and `passes False`. Across all 128 later view choices the best nondecreasing common adjustment saves zero on recorded waits. The class script reports a gain from A over a repeat fit of B on 8/128 later label comparisons. The independent check brackets every nonempty upper tail below zero. No manual matching.
 
+## Caller regular-click deceleration and ascent onset
+
+[T-1420 failed report](../theories/failed/caller-ascent.md) · [Frozen plan](caller-ascent-plan.md) (`7f793d8dc`) · [Archive SHA-256 pins](caller-ascent-archives.sha256) · [Derived table](caller-ascent-rows.tsv)
+
+Offline replay of all derived point estimates, bootstrap CIs, censoring bounds, `S_level`, and fresh-minus-stale controls (under 2 s, no external downloads needed; requires Python 3.11+ and NumPy):
+
+```sh
+python3 -I experiments/caller_ascent_replay_table.py
+```
+
+Full reconstruction from external archives (keep `S429C` and `S744A` outside the checkout; see [SOURCES.md](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and [SOURCES.md](../SOURCES.md#s744a-azores-click-trains) for download instructions and `S429C` local-use terms):
+
+```sh
+python3 -I experiments/caller_ascent.py --selftest
+python3 -I experiments/caller_ascent.py --s429c-dir "$D/S429C" --s744a-dir "$D/S744A" --out-rows /tmp/caller-ascent-rows.tsv --out-json /tmp/caller-ascent-report.json
+python3 -I experiments/caller_ascent_check.py --s429c-dir "$D/S429C" --s744a-dir "$D/S744A" --primary-json /tmp/caller-ascent-report.json
+```
+
+Expect `VERDICT HELD=INCONCLUSIVE (below support) | TRANSFER=FAILED`, `GoM_held` `dLL=-0.04862` (`314` windows, `12` pos), `NonDominica_transfer` `dLL=-0.00424` (`2,273` windows, `248` pos, `49` dates, `p_rot=1.0000`), `S744A_continuous` `dLL=-0.06461` (`101` windows, `10` pos), and `INDEPENDENT CHECK OK: all 10 panels matched exactly (max diff=3.58e-08).` The offline table replay prints the same point estimates; bootstrap CIs differ slightly (`~0.002`) due to `date_hash8` sort order.
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
@@ -321,6 +341,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1071 · Repeat speed after a gap](slower-retries.md)
 
 [T-1072 · Posture at the last click](head-hold.md)
+
+[T-1414 · Two adult labels on shared dates](id-pair.md)
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
 
@@ -19906,6 +19928,10 @@ python3 -I experiments/tempo_scale.py "$D" --rows
 
 Expect 1,756 typed Pacific pairs on 167 dates and errors 0.25739738, 0.22725129 and 0.20662673. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
 
+## Fifth-click timing without refitting
+
+[T-1422 · Fixed finish](../theories/failed/subdivision.md) · [plans, credits and replay](subdivision/README.md#reproduce) · [Pacific comparison](subdivision/transfer-results.txt). From `experiments/subdivision`, run `python -I transfer.py "$D"` with S01, S28V and S02 inputs. Expect 12 fives over nine Pacific dates, below 30 required. The earlier Caribbean analysis and masked S04 pulse test use `python -I meter.py "$D"`; `python -I check.py "$D" --transfer` checks both timing analyses.
+
 ## Pause anchor
 
 [T-721](../theories/failed/pause-anchor.md) · [plan](pause-anchor-plan.md) · [additional check](pause-anchor-check.md)
@@ -33414,6 +33440,67 @@ errors are 0.06686600 and 0.06704894 at one second, 0.05250202 and
 0.05003931 immediately. The full alarms hit 44 and 117, with 177 and
 149 false positives. The separate calculation checks all transfer
 probabilities within 1e−6 and all three nonconstant alarm sets exactly.
+
+## Waiting for the last click
+
+[T02 report](../theories/current/yield-turn.md) · [Plan](yield-turn-plan.md)
+· [Scorer](yield_turn.py) · [Additional checks](yield-turn-checks.md)
+· [Independent CSV reconstruction](yield_turn_check.py)
+
+From the repository root, put the original files outside the clone
+under an absolute `D`. Use a fresh path for the local forecast log.
+Tested with Python 3.13.7. No manual matching.
+
+- The main run needs [S19A](../SOURCES.md#s19a-retagged-deployment)
+  `S19A/dswp-2014-2016-retagged-maor-2025.csv` as pinned in
+  [audience-identity.sha256](audience-identity.sha256) and
+  [S01](../SOURCES.md#s01-dominica-dialogues) `S01/sperm-whale-dialogues.csv`
+  from [inputs.sha256](inputs.sha256) for the shortened sw061b00 lookup.
+- For `--other` add [S81A](../SOURCES.md#s81a-april-annotations)
+  `S81A/Shane_Annotations.xlsx` (AllCodas) and all 30 [S04](../SOURCES.md#s04-may-recordings)
+  worksheet and FLAC pairs in `S04/`. Use the original filenames in
+  [inputs](inputs.sha256), [May audio](may-audio.sha256) and the
+  [additional pairs](sensor-shape.sha256).
+- For `--coverage` supply all 33 WAV/XLS pairs
+  in `Remote/` from [paired-opening.sha256](paired-opening.sha256)
+  and the 1,501 WAVs in `S07/` from [clips](lead-runs/clips.sha256)
+  and [more](lead-runs/more.sha256). Omit both optional flags to
+  replay the primary comparison alone. The scripts verify digests
+  before scoring, using the [#1209 readers](ongoing_rhythm.py).
+
+~~~sh
+python3.13 -m venv "$D/env"
+PY="$D/env/bin/python"
+"$PY" -m pip install numpy==2.5.5 scipy==1.18.1 openpyxl==3.1.5 xlrd==2.0.2 soundfile==0.13.1
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+"$PY" -I experiments/yield_turn.py "$D" --other --coverage --audit "$D/cases.jsonl"
+"$PY" -I experiments/yield_turn_check.py "$D" "$D/cases.jsonl"
+~~~
+Group by exact REC. Resolve sw061b00 by the unique S01 section
+suffix at the same onset within 0.1 ms. The clocks are those of
+the files. Use onset and successive inter-click intervals rounded
+to 100 ns units, doubled for exact half-ticks in even medians.
+Reject nonpositive intervals and discrepancies over 0.5 ms against
+the duration field. Use the last click reconstructed from the
+intervals. A file's time origin can change the grid phase.
+
+Expect 127 S19A forecasts and 118 scored, 80 pairs, 75 overlaps,
+38 spanning the projected second start and zero handoffs under
+both real and earlier lengths. Each local JSON line contains
+the tick, roles ordered by recency, forecasts relative to the tick,
+first two available row numbers, strict screen, outcome and, for
+pairs, relative starts, lengths and prior lengths in role order.
+Times are integer multiples of 1/20,000,000 s. Keep this log local.
+
+The second script reads the two CSVs independently with decimal
+arithmetic. It repeats issuance on truncated inputs, checks the
+scored rows, times, roles and lengths and solves for the admissible
+range of lengths directly. It also recomputes rotations by explicit
+cyclic shifts. Only its strict-subset diagnostic uses a quality
+flag from the first script. Expect 48 actual starts within 250 ms
+of one another among the 80 pairs and a mean of 41.0667 after
+rotating timing errors. Optional runs should give 73/78 overlaps
+for S01, 75/80 for S81A and 4/6 for May. No input files included.
 
 ## Movement before an exchange
 
