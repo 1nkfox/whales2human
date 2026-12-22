@@ -7,7 +7,7 @@
 # Plan: experiments/content-match-plan.md.
 """Usage: python3 -I experiments/content_match.py DIR | --test"""
 
-__version__ = "1.0"
+__version__ = "1.1"
 
 import bisect
 import collections
@@ -139,7 +139,9 @@ def score(label, rows, ivs, date, interval_fn, min_dates_all):
         (om, em), (ou, eu) = L.o_e(ss, 0), L.o_e(ss, 1)
         rm, ru = (om / em if em else float("nan")), (ou / eu if eu else float("nan"))
         mark = ""
-        if len(ss) >= 10:
+        # A date is informative only if both categories had expected exposure (review fix:
+        # comparing with NaN used to count such dates as "against").
+        if len(ss) >= 10 and em > 0 and eu > 0:
             scored += 1
             if rm > ru:
                 fav += 1
@@ -159,6 +161,11 @@ def score(label, rows, ivs, date, interval_fn, min_dates_all):
         v = "inconclusive"
     log(fn, f"{label} dates favouring content: {fav} of {scored} scored")
     log(fn, f"{label} VERDICT: {v}")
+    drops = []
+    for d in sorted(per):
+        b = L.fit([s for s in sc if date[s[0]] != d], 7)
+        drops.append(f"{d} {math.exp(b[0] - b[1]):.2f}")
+    log(fn, f"{label} heard ratio leaving out one date: " + ", ".join(drops))
 
     for band in (0.10, 0.25):
         _, _, _, _, d1, d2, _ = models(on, band, with_ci=False)
