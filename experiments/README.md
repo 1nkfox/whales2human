@@ -23130,3 +23130,112 @@ log contrast. `constant`, `base` and `full` are probabilities.
 The last two columns are per-event squared errors. Slopes in
 the log are on the original input scale before clipping.
 
+## T-605 Coda variety and sex
+
+[Plan and iterations](variety-sex-plan.md) · [Evidence and counterexamples](../theories/failed/variety-sex.md)
+· [Scorer](variety_sex.py) · [Independent check](variety_sex_check.py)
+· [Source links and terms](../SOURCES.md#s535l-clip-links)
+
+From the repository root with Python 3.11+ (tested on 3.12.16 and
+3.14.6), use a directory outside the checkout. The roster, tag names and published
+summaries for the 2005 sensitivity were entered manually. No manual
+clock alignment or relabeling is needed to run the scripts. The last
+two downloads below are needed for `--tags` or `--families`.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01"
+python3 -m venv "$D/variety-env"
+P="$D/variety-env/bin/python"
+"$P" -m pip install openpyxl==3.1.5
+u=https://raw.githubusercontent.com
+s="$u/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data"
+curl -fsSL --retry 3 "$s/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 3 "$u/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx" -o "$D/Results.xlsx"
+curl -fsSL --retry 3 "$u/yes-i-like-pina-coladas/whales2human/db6f6ccd6aca41b9cab3af1b58c680afaa74e66e/experiments/borrow-links.csv" -o "$D/borrow-links.csv"
+curl -fsSL --retry 3 "$s/sperm-whale-dialogues.csv" -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fsSL --retry 3 "$u/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv" -o "$D/retag.csv"
+"$P" -I experiments/variety_sex.py "$D" --details > "$D/early.txt"
+"$P" -I experiments/variety_sex.py "$D" --all --details --audit --tags > "$D/full.txt"
+```
+
+Expect six decisions in 2005 and 42 overall. On all dates, look for
+`primary rank (9, 13)`, tails 21/84 and 1/2, and Brier errors
+**.074867805, .128857203, .149464669** for history, fixed and variety.
+The best decreasing weight fits zero throughout. Each `case` gives
+date, group, S01 keys, field IDs, A2 lead in ms, B2 competition flag,
+earlier D, A and B quick indicators, then probabilities and squared
+errors in the printed order. The audit enumerates shifts and checks
+influence. With tags, Fork's D on March 19, 26 and 31 is .269, .379
+and .673. She is one whale across all three dates.
+
+For the independent historical check download the 515 [S07](../SOURCES.md#s07-wham-clips)
+clips by number. The checker uses workbook timing, S01 types, the
+index's clip membership and exact shared WAV samples. It ignores the
+index clock. It also checks every observed outcome, forecast and loss,
+and enumerates the optimal weights. Do not enable Python optimization
+because verification uses assertions.
+
+```sh
+mkdir -p "$D/S07"
+"$P" -I experiments/variety_sex_check.py "$D" --all --list > "$D/clips.txt"
+audio=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+while read -r i; do
+  test -s "$D/S07/$i.wav" || curl -fsSL --retry 3 "$audio/$i.wav" -o "$D/S07/$i.wav" || exit 1
+done < "$D/clips.txt"
+"$P" -I experiments/variety_sex_check.py "$D" < "$D/early.txt"
+"$P" -I experiments/variety_sex_check.py "$D" --all --audit < "$D/full.txt"
+```
+
+Expect `verified 11 animals and 42 turns`. Four turns pass the peak
+check (A1, A2, B1, B2 in that order), all on 3 February 2005.
+`--audit` scans one common clock offset per recording. No other date
+passes at any scanned offset.
+
+For the [mother and daughter controls](../theories/failed/variety-sex.md#mother-and-daughter)
+use the same environment and directory. Download 79 additional clips
+from the same revision for the independent check.
+
+```sh
+"$P" -I experiments/variety_sex.py "$D" --all --families --details > "$D/families.txt"
+"$P" -I experiments/variety_sex_check.py "$D" --all --families --list > "$D/extra.txt"
+while read -r i; do
+  test -s "$D/S07/$i.wav" || curl -fsSL --retry 3 "$audio/$i.wav" -o "$D/S07/$i.wav" || exit 1
+done < "$D/extra.txt"
+"$P" -I experiments/variety_sex_check.py "$D" --all --families --audit < "$D/families.txt"
+```
+
+Expect `verified 17 animals and 5 turns`. The marker check includes the
+original 11 whales. The turns are J alone. Expect .007912, .048201 and
+.126978, zero with four peaks. The April check starts with dialogue
+wearer rows, finding 227/300 and 383/496 different pairs. The `matched`
+lines give ID, historical size, subsets over .5 and total subsets,
+then windows over .5, total windows, minimum and maximum. The scorer
+counts subsets by accumulating equal pairs by type. The checker
+enumerates type counts directly. For the 2009 credit bound look for
+`minimum credit errors mother, daughter, both 6 10 10`. In both panels
+`recent` identifies B and the previous B used in the local pace check.
+See [field sources and uncertainties](../SOURCES.md#s605f-family-records).
+
+**Extra checks in the full `--all --audit` runs.** The checker prints
+the [matched groups](../theories/failed/variety-sex.md#same-recipient-and-opening)
+under `cell`, with keys, match counts and median B gap for each A.
+Expect five `match difference all` lines, all zero. `with both sexes`
+counts turns in qualifying groups. Expect 25 overall, 12 with young
+callers, three with four peaks and zero after also excluding B2
+competition. `gap MAE ms matched` gives 27.16, 45.99, 57.09 and
+38.89 ms. The scorer's `spacing within` gives 7/9 both ways. `True`
+restricts the call pairs to the same recording.
+
+To verify `older_counts` by hand, use [S605H](../SOURCES.md#s605h-historical-classifications).
+Read Schulz Fig. 3.1 bottom and Antunes Table 3.1 by whale **ID**.
+The column orders differ. For each column sum the counts to get n,
+then sum k(k−1)/2 over all types with k calls to get equal pairs.
+Check row and column sums against the margins (318 and 315 total).
+For 5727 expect (22, 57) and (16, 49). To check the 3 February
+sensitivity, sum the 1+1+3 and 5Reg rows in Antunes Table 3.2 through
+2 February. For 5727 and 5561 respectively use (6, 8) and (11, 12).
+Allow zero through the Table 3.1 count of each other type, giving
+2 × 4 × 4 × 2 cases. Expect `Feb 3` bounds .245631 and .283449.
+The scripts use derived constants. They do not read or verify PDFs.
+

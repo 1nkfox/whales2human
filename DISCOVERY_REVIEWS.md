@@ -1315,3 +1315,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#601](https://github.com/DenisSergeevitch/whales2human/pull/601). No discovery changed. [T-601](theories/failed/early-bend.md) tests one wearer’s vertical movement on existing foraging records. Gain below 1% with the opposite sign. Removing two extreme prefixes left 0.009%. No listener test or stage change.*
 
+*Reviewed 2026-12-21 in [#605](https://github.com/DenisSergeevitch/whales2human/pull/605). No discovery changed. [Fork and a mother–daughter pair crossed the sex cutoff](theories/failed/variety-sex.md). Following less varied callers more raised second-click error on three of four original dates. [Five matched comparisons tied](theories/failed/variety-sex.md#same-recipient-and-opening). The historical recount reuses recordings. No listener check passed.*
+

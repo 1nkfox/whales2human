@@ -747,6 +747,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#590](https://github.com/DenisSergeevitch/whales2human/pull/590) | [T-590](theories/current/tempo-pause.md) | [S590Z](#s590z-dominica-feeding-buzzes). Zaffina et al. v1.0.0. Use DSWP and Project CETI event summaries for a same-wearer pause forecast, DSWP detector intervals for a tempo and boundary audit. See [replay](experiments/README.md#tempo-and-the-next-pause). No source tables distributed. |
 | 2026-12-21 | @weals-theater · [#600](https://github.com/DenisSergeevitch/whales2human/pull/600) | [T-600](theories/failed/tempo-step.md) | [S600Z](SOURCES.md#s600z-dominica-movement) · Zaffina et al. v1.0.0. Use DSWP and CETI event summaries for exact lagged rates and direction labels, DSWP paths for a separate future-motion check. Compare sign windows and fit held-out probabilities. No raw data or source rows distributed. |
 | 2026-12-21 | @weals-theater · [#601](https://github.com/DenisSergeevitch/whales2human/pull/601) | [T-601](theories/failed/early-bend.md) | [S601Z](SOURCES.md#s601z-dominica-movement) · Zaffina et al. v1.0.0. Use DSWP event summaries, the first eleven detector clicks and reconstructed depth to compare ordered and unordered tempos. Compare sign windows and fit held-out probabilities. No raw data or source rows distributed. |
+| 2026-12-21 | @Waland2 · [#605](https://github.com/DenisSergeevitch/whales2human/pull/605) | [T-605](theories/failed/variety-sex.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md) for type variety and pace. [S535L](#s535l-clip-links) links [S07](#s07-wham-clips) for second-click order and peaks. [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis), [S196F](#s196f-unit-f) for historical sex and stage. [S196T](#s196t-tag-inventory), S01 and [S19A](#s19a-retagged-deployment) for the [T-210](theories/current/recipient-sex.md) wearer check plus 085a. [S605F](#s605f-family-records) for A and J controls, including sw106a/b and 79 more clips. [S605H](#s605h-historical-classifications) for the 2005 counts. Reuse S01 and S82R for five-click spacing and matched timing. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2618,6 +2619,19 @@ T-324 checked Thumb, Oedipus and Spoon in Table 3.1 (p. 58)
 and juvenile status of Canopener and Scar in §3.4 (p. 70).
 ID follows [#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
 Author copyright, DalSpace distribution licence. Facts only.
+
+**Christine M. Konrad** (2017). [Kinship in sperm whale society.
+Effects on association, alloparental care and vocalizations](https://dal.scholaris.ca/handle/10222/73515),
+Dalhousie MSc thesis. [PDF](https://dal.scholaris.ca/server/api/core/bitstreams/78e4d6c0-0daf-4367-a254-b824921836e7/content),
+SHA-256 `b7b5a71ccaa267a36a8c89c6703be819f3c317786e7d0713a0d78239171518ed`.
+Table 3.1 and §3.4, pp. 58 and 70 for calf identities and juvenile
+classes. [T-605](theories/failed/variety-sex.md) checked the historical
+roster against [S27G](#s27g-gero-thesis), pp. 24, 27, 44, 80 and 84
+([PDF](https://dal.scholaris.ca/server/api/core/bitstreams/10ee017e-2a29-430d-82e5-385bdcac78a3/content),
+SHA-256 `fbd637c567a8b8c0242071cd91404c6abda2a35a3c843e5bb3f1c8b89838c539`).
+Dominica Sperm Whale Project fieldwork. Author copyright and DalSpace
+distribution terms. Individual facts only. ID follows
+[#27](https://github.com/DenisSergeevitch/whales2human/pull/27).
 
 ## S27C Calf repertoires
 
@@ -4641,6 +4655,110 @@ Also use DSWP within-buzz click indices and relative times from
 `dswp/buzz_clicks.csv`. No attempt to align
 identities between years. Related reuse in [#590](https://github.com/DenisSergeevitch/whales2human/pull/590)
 tested pauses on overlapping events.
+
+## S196F Unit F
+
+**Shane Gero, Jonathan Gordon and Hal Whitehead** (2013).
+[Calves as social hubs. Dynamics of the social network within sperm whale units](https://doi.org/10.1098/rspb.2013.1113),
+Proceedings of the Royal Society B 280, 20131113.
+[Unit F account and Fig. 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC3774244/).
+Historical composition, ages and sex in [T-605](theories/failed/variety-sex.md).
+Publisher terms. No figure or table reproduced. ID follows
+[#196](https://github.com/DenisSergeevitch/whales2human/pull/196).
+
+## S535L Clip links
+
+**@yes-i-like-pina-coladas with Codex** (2026).
+[Three-voice comparison, timing index](https://github.com/yes-i-like-pina-coladas/whales2human/blob/db6f6ccd6aca41b9cab3af1b58c680afaa74e66e/experiments/borrow-links.csv)
+from [#486](https://github.com/DenisSergeevitch/whales2human/pull/486).
+SHA-256 `75e311fa035b751639f2c059e75b8bceae54cd90f30a138d79abc33cc378a466`.
+[Alignment notes](https://github.com/yes-i-like-pina-coladas/whales2human/blob/db6f6ccd6aca41b9cab3af1b58c680afaa74e66e/experiments/borrow-replay.md#where-the-clocks-come-from)
+credit Zer0dot's duration matching and Vachon et al. No separate index
+license assumed. These inferred links reuse recordings. ID, sample
+checksums and peak diagnostic follow
+[#535](https://github.com/DenisSergeevitch/whales2human/pull/535).
+
+[T-605](theories/failed/variety-sex.md) uses keys 1–4 and 9–11 for
+clip, group, relative onset and coda number. Rebuild relative timing
+from 515 [S07](#s07-wham-clips) WAVs at `a2e5d6d`, compare marks to
+displaced times and check duration on four recordings. Collection and
+attribution by the Dominica Sperm Whale Project. Use [S01](#s01-dominica-dialogues)
+and [S82R](#s82r-recording-identifiers) historical keys 1–4930 for dates,
+IDs, recordings, gaps and coda classifications. For the separate 19, 26
+and 31 March 2015 check, compare S01 assignments and types with
+[S19A](#s19a-retagged-deployment) coda numbers, intervals, times,
+names and focal roles and [S196T](#s196t-tag-inventory) Table 1.
+Our [replay](experiments/README.md#t-605-coda-variety-and-sex) pins the
+versions. No recordings, catalogues or index distributed.
+
+## S605F Family records
+
+[T-605 follow-up](theories/failed/variety-sex.md#mother-and-daughter)
+on units A and J. [Gero, S27G](#s27g-gero-thesis), pp. 22, 25, 43
+and 83 for names and families. On p. 22 the number 5710 occurs twice
+for different individuals. For Soursop we use 5719 from both
+[S19A](#s19a-retagged-deployment) and **Wilfried A. M. Beslin**
+(2018), *Measuring inter-pulse intervals in sperm whale clicks.
+Development of an automatic method and its potential for identifying
+Eastern Caribbean social units*, Dalhousie University,
+[Table C.1, pp. 117–118](https://dal.scholaris.ca/server/api/core/bitstreams/c7fba7d2-0250-4926-a171-5425d6d3a358/content#page=128).
+SHA-256 `7ae5ee588e4d58b22af9160c1bfbbce8a9eee68eef40f9120bec346975aa7263`.
+Dominica Sperm Whale Project field data. Use the name and ID only.
+Beslin's broad class A includes both sexes. Author copyright.
+
+**Sperm Whales Dominica** ([Susan Bird, Tom Conlin, Pernell Francis
+and team](https://spermwhalesdominica.com/about/)), undated profiles
+of [Soursop](https://spermwhalesdominica.com/whales/soursop-2005/)
+and [Laius](https://spermwhalesdominica.com/whales/laius/), read
+21 December 2026. Use sex and motherhood only. The Soursop profile
+gives 2005 for birth, Gero says before 2005. No precise age used.
+No separate reuse grant established. No profile material copied.
+
+[Konrad, S27K](#s27k-konrad-thesis), Fig. 2.3, §3.2.3 and Table 3.1
+(pp. 35, 53, 58) for mother–offspring links and the inferred sex of
+Oedipus. Table 3.1 associates Oedipus with Jocasta by maternity.
+The two sampled J offspring in the figure are both female. We assume
+the same sampled individuals across chapters. The diagram lacks names.
+For 16 April 2014 use [S01](#s01-dominica-dialogues) and S19A as for
+March, with the [suspected release times](experiments/dive.py) for
+sw106a/b. For historical J use keys 5–8 from [S535L](#s535l-clip-links)
+and 79 more [S07](#s07-wham-clips) WAVs. The checker pins their
+combined digest. Same releases and terms as above.
+
+## S605H Historical classifications
+
+[T-605](theories/failed/variety-sex.md#three-counts-for-one-juvenile)
+compares type counts for the Group of Seven (unit F) off Dominica
+in 2005. The studies share 15 recordings. Collection and annotation
+by Tyler Schulz and the Dominica Sperm Whale Project. For sex and
+stage use the same field records as above, including [S196F](#s196f-unit-f).
+
+* **Tyler Michael Schulz** (2007), *The Production and Exchange of
+  Sperm Whale Coda Vocalizations*, Dalhousie PhD.
+  [Fig. 3.1, p. 49](https://dal.scholaris.ca/server/api/core/bitstreams/561cd314-253f-446a-ae6e-74026c43ed13/content#page=68).
+  SHA-256 `9e52443864dee156527c97d5809a03172f48a2a585340fbf90f48d3acd40e031`.
+  Photographs and intervals between pulses within clicks, pp. 42–43.
+  Table 3.1, p. 46 describes a 3.36 ms split for 5561 vs 5560.
+  Use the figure's k-means counts. For those two IDs the figure and
+  pp. 46–47 disagree about which type leads. Swapping type names
+  preserves D. Use [Table 6.1, p. 129](https://dal.scholaris.ca/server/api/core/bitstreams/561cd314-253f-446a-ae6e-74026c43ed13/content#page=148)
+  only to check recording 020302. Visible 5727 rows sum to seven,
+  the total says 16 and there is no January 26 row. Author copyright.
+* **Ricardo Nuno Calado Antunes** (2009), [*Variation in sperm whale
+  (Physeter macrocephalus) coda vocalizations and social structure
+  in the North Atlantic Ocean*](https://hdl.handle.net/10023/827),
+  St Andrews PhD. [Tables 3.1–2, pp. 41–42](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/827/Ricardo%20Antunes%20PhD%20thesis.PDF#page=54).
+  SHA-256 `10298570d8deefad4747141498d904850491cd12116f193662a3b8afbcf2917a`.
+  Schulz assignments, 4–10 clicks, k-means on intervals divided by
+  duration (pp. 38–39). Treat 5R and 5Reg as the same row. Use
+  dated counts only for the two callers 5727 and 5561. Their 1+1+3
+  and 5R totals agree across tables. For 5560 they disagree. For
+  5727 we use the two 1+1+3 dates in Table 3.2 despite the single
+  day mentioned on p. 40. [CC BY-NC-ND 3.0](https://creativecommons.org/licenses/by-nc-nd/3.0/).
+
+Only derived summaries and the facts needed for the history bounds.
+No tables or recordings redistributed. The [manual checks](experiments/README.md#t-605-coda-variety-and-sex)
+do not establish individual call links between catalogues.
 
 ## Adding credit
 

@@ -434,5 +434,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · The last coda makes up for a late return](paired-span.md) | Disjoint span gain −14.21 ms. Forecast error rose from 43.69 to 59.46 ms. | Test independent boundaries and shared activity on new localized calls. |
 | [T-600 · Tempo changes between buzzes](tempo-step.md) | A 0.079% reduction missed the 1% guard. Adding earlier context reversed the gain. | Seek time-resolved paths on new dates and compare the prior rate with a more distant one. |
 | [T-601 · Click eleven and vertical movement](early-bend.md) | Gain below 1% with the opposite sign. Removing two extreme prefixes left 0.009%. | Check independently detected onsets on dated recordings with motion ending before click eleven. |
+| [T-605 · Follow less varied callers more](variety-sex.md) | Three females crossed the sex cutoff, one in twelve days. The forecast raised error on three of four dates and missed by 57 vs 27 ms on 25 matched turns. | Compare age-matched callers of both sexes with the same recipient across dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
