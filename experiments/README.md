@@ -31584,3 +31584,13 @@ The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` 
 ## T02 · Two tagged whales and a spectral category
 
 [Support and replay](category-return.md) · [Plan](category-return-plan.md) · [Schedule check](category-return-spacing.md). With more than 34 s between decisions per second tag, the best schedule allows five one-use pairs matched on direction, timing type and the second whale's recent activity. No response was scored.
+
+## T-1278 Planted following in four listener tests
+
+[Result and limits](../theories/failed/listener-power.md) · [Plan](listener-power-plan.md) · [Script](listener-power.py) · [Output](listener-power-output.txt)
+
+Needs NumPy, the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV and the [S19A](../SOURCES.md#s19a-retagged-deployment) table.
+
+```sh
+python3 -I experiments/listener-power.py "$D/S01/sperm-whale-dialogues.csv" "$D/Assayag/roles.csv"
+```

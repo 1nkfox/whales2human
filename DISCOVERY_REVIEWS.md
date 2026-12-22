@@ -1927,3 +1927,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#995](https://github.com/DenisSergeevitch/whales2human/pull/995). No discovery changed. The [sampling check](experiments/category-return.md) rules out the desired sensitivity under the stated controls. The association with a return was never scored.*
 
+*Reviewed 2026-12-22 in [#1278](https://github.com/DenisSergeevitch/whales2human/pull/1278). No discovery changed and the bar stays. [Planted following](theories/failed/listener-power.md) in four retired listener tests shows their negative results would not have arisen from a following effect at the authors' step, though two would have missed one strict condition each.*
