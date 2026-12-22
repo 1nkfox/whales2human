@@ -60,4 +60,3 @@ own starts kept
   later starts 19  near pairs (decides)               before   3 vs  2.74 (p 0.439)  after  10 vs  5.96 (p 0.016)  both p 0.033  after-before p 0.071  -> unclear
   later starts 17  reused dates                       before   3 vs  2.74 (p 0.452)  after  10 vs  5.72 (p 0.008)  both p 0.020  after-before p 0.052  -> unclear
   later starts 2  new near pair                      before   0 vs  0.00 (p 1.000)  after   0 vs  0.24 (p 1.000)  both p 1.000  after-before p 1.000  -> no early quitting
-
