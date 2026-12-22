@@ -1029,3 +1029,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#842](https://github.com/DenisSergeevitch/whales2human/pull/842). No discovery changed. [T-842](theories/current/fixed-code-budget.md) retests sampling coverage on historical individual codes without independent source or listener evidence.*
 
+*Reviewed 2026-12-21 in [#843](https://github.com/DenisSergeevitch/whales2human/pull/843). No discovery changed. [T-843](theories/current/disjoint-peers.md) finds a positive W01 ending contrast without reusing calls on the same Dominica development dates.*
+

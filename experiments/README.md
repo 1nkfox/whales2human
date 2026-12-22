@@ -18645,3 +18645,19 @@ Omissions apply to the first two triples only. Expect 37 code-days on
 20 target dates, 83.44% vs 69.55% with pooling at 82.89%. Strict removal
 of repeated vectors gives 36 code-days, 83.20% vs 68.75%. No manual steps.
 
+## Disjoint ending comparisons
+
+[T-843](../theories/current/disjoint-peers.md) · Use the [S01 download](#start-with-one-file).
+Requires SciPy with `optimize.milp`. Tested on Python 3.12.16 and SciPy 1.17.0.
+
+```sh
+python3 -I experiments/disjoint_peers.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Original tuples report forecasts, correct, matched, matched hits and
+summed peer expectation. Expect 52/54 vs 98/3 for the nearest three.
+Disjoint tuples give maximum pairs and minimum and maximum net gains.
+Expect (28, 4, 11) for three peers and (35, 6, 23) without the cap.
+Details print source line numbers, candidate differences and one solution
+at each extreme. Different optimal examples can have the same score.
+
