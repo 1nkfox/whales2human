@@ -28855,6 +28855,20 @@ python -B experiments/coda_1140_check.py /path/to/S07
 
 Expect 717 retained stereo components and 435 repair cases. Lag sums with echo are 142 and 126. Sign sums average two signs per file, so multiply 17, 16 and 11.5 by two. Subtraction totals are 147, 148 and 117. The separate calculation shares component selection, random inputs and normalization. It recomputes lag scores, centering, repair, gain errors and subtraction independently and sorts cutoff pairs directly. All reported primary totals agree.
 
+## Coda 1191
+
+[Report](../theories/failed/coda-1191.md) · [Plan](pace-band-return-plan.md) · [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Marques and the original tag teams, including DSWP. Use clall.txt linked in the cue-rate supplement at f35af43. No separate licence identified. No source data redistributed. Both scripts reuse the pinned reader in coda_1141.py and verify SHA-256 266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2. Use Python 3.11+ and NumPy (tested with 2.5.5). Set CLICKS to the file outside Git and D to an existing scratch directory.
+
+```sh
+python3 -IB experiments/coda_1191.py "$CLICKS" --cases > "$D/band.log"
+python3 -IB experiments/coda_1191_check.py "$CLICKS" --cases > "$D/second.log"
+grep -E '^(case|score|mean) ' "$D/band.log" > "$D/rows"
+grep -E '^(case|score|mean) ' "$D/second.log" | diff -u "$D/rows" -
+grep -E '^(flow|score 0 |mean|omit)' "$D/band.log"
+```
+
+Expect an empty diff. Case lines give shift, B stream, source row, outcome 0 return / 1 gap / 2 neither, seven B features, four shared additions and both flags in plan order. Score lines show shift, date group, total, three counts overall, three with steady A, then losses for frequency, B, shared, fixed, earlier and fitted. Expect 2,640 primary events and mean losses .31738631 .25258894 .25436225 .25353732 .25370099 .25510619. Omission lines show the range width, minimum and maximum for shared minus fixed.
+
 ## Matched replies and the tag wearer
 
 [T-959](../theories/failed/matched-wearer.md) · [Plan](matched-wearer-plan.md) · [Counts before scoring and recorded outputs](matched-wearer-checks.md) · [#959](https://github.com/DenisSergeevitch/whales2human/pull/959).

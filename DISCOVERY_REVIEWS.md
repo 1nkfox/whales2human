@@ -1731,6 +1731,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1140](https://github.com/DenisSergeevitch/whales2human/pull/1140). No discovery changed. [T-1140](theories/failed/coda-1140.md) The comparison uses transformed backgrounds with known interventions and one masked-sample task. It establishes no second source or listener action.
 
+2026-12-22 · @weals-theater · [#1191](https://github.com/DenisSergeevitch/whales2human/pull/1191). No discovery changed. [T-1191](theories/failed/coda-1191.md) The steady-train update lost to B alone. Detection streams do not establish who called or heard a sound.
+
 *2026-12-21 · @weals-theater · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016). No discovery changed.
 [Unit pairs](theories/current/unit-pairs.md) checks a published repertoire comparison on reused dates. Agreement with duration depends on the fixed spacing scale. No independent transfer or listener evidence.*
 
