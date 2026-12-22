@@ -37305,3 +37305,19 @@ rebuild of all pair assignments and endpoint counts. On unshifted
 clocks the pooled B starts are 2/3 versus 2/3 after the cue and 1/3
 versus 1/3 before it. The forecast abstains under its support rule.
 
+## Next move
+
+[Result](../theories/current/next-move.md) · [Plan](next-move/plan.md) · [Expected output](next-move/output.txt).
+Needs the 13 files named in [inputs.sha256](next-move/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, `accessory.csv.zip` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, and `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv`. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/next-move
+"$P" $E/next_move.py "$D/GOC" --train
+"$P" $E/next_move.py "$D/S06" "$D/retag.csv" --plan
+"$P" $E/april.py "$D/GOC" --plan
+"$P" $E/next_move.py "$D/S06" "$D/retag.csv"
+"$P" $E/april.py "$D/GOC"
+for f in checks whose hearing posture recount; do "$P" $E/$f.py "$D/S06" "$D/retag.csv"; done
+```
+
+Training rewrites `model.json` with the same numbers. Expect movement +0.0199, p .0875, `not transferred`, and a coda +0.2115, p .023, `sound adds`. `whose`, `hearing`, `posture` and the end of `checks` were chosen after the score.
