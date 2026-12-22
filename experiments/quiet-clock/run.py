@@ -154,6 +154,7 @@ def issue(left, right, ga, gb, wait, counts):
 
 
 def collect(data, shift=0, details=False):
+    members = set()
     edges, forecasts = defaultdict(list), defaultdict(list)
     tally = defaultdict(Counter)
     for rec, rows in sorted(data.items()):
@@ -173,6 +174,7 @@ def collect(data, shift=0, details=False):
                 if overlap < SEC:
                     continue
                 values = edge(a, b, ga.values(), gb.values(), SEC)
+                members.add((*key, a.row, a.back, b.row, b.back))
                 edges['all', d].append(values)
                 if len(tracks) == 2:
                     edges['two', d].append(values)
@@ -187,9 +189,10 @@ def collect(data, shift=0, details=False):
             for wait in (2, 4):
                 for loc, errors, passed, targets in issue(
                         tracks[x], tracks[y], ga, gb, wait*SEC, tally[wait]):
+                    members.add((*key, wait, *loc[:-1]))
                     forecasts[wait, d].append((errors, passed, targets, key+loc))
     print('clock ms', shift/MS, dict(tally))
-    return edges, forecasts
+    return edges, forecasts, members
 
 
 def average(rows):
@@ -247,13 +250,35 @@ def report(edges, forecasts, ref, full, details):
                 show(f'wait{w}{suffix} {len(daily)}d n={n} passed={passed}', average(daily))
 
 
-def panel(name, data, ref=None):
+def diagnostic(data, edges, forecasts, training):
+    print('both edges', sum(row[0]*row[3] for (g, _), cases in edges.items()
+                            if g == 'all' for row in cases))
+    def periods(key):
+        rec, _, _, p, i, _, q, j, _, t = key
+        for old, current in ((p, i), (q, j)):
+            start = data[rec][current][1][0]
+            yield start, start-data[rec][old][1][0], t
+
+    if training is None:
+        return median(period for (w, _), cases in forecasts.items() if w == 2
+                      for *_, key in cases for _, period, _ in periods(key))
+    for (w, day), cases in forecasts.items():
+        if w == 2:
+            errors = [abs((beat(start, (period+training)/2, t)-t)/MS - actual)
+                      for _, _, targets, key in cases
+                      for (start, period, t), actual in zip(periods(key), targets)]
+            show('median pace '+day, (training/SEC, fmean(errors)))
+
+
+def panel(name, data, ref=None, training=None):
     print(name, len(data), sum(map(len, data.values())))
-    edges, forecasts = collect(data, details=args.details)
+    edges, forecasts, members = collect(data, details=args.details)
     report(edges, forecasts, ref, True, args.details)
     for shift in (-2*MS, 2*MS):
-        report(*collect(data, shift), ref, False, False)
-    return forecasts
+        e, f, changed = collect(data, shift)
+        print('membership changes', len(members ^ changed))
+        report(e, f, ref, False, False)
+    return forecasts, diagnostic(data, edges, forecasts, training)
 
 
 if __name__ == '__main__':
@@ -262,9 +287,9 @@ if __name__ == '__main__':
     parser.add_argument('--details', action='store_true')
     args = parser.parse_args()
     root = args.root
-    dev = panel('S01', read(root/'dialogues.csv', DEV))
-    panel('103a', read(root/'roles.csv', ['103a']), dev)
-    panel('May', may(root), dev)
+    dev, pace = panel('S01', read(root/'dialogues.csv', DEV))
+    panel('103a', read(root/'roles.csv', ['103a']), dev, pace)
+    panel('May', may(root), dev, pace)
     alt = read(root/'roles.csv', DEV, retagged=True, collapse_zeros=True)
     for rec in ('sw061b002_14375', 'sw085a001_1109', 'sw085a002_9376'):
         print('omit', rec, len(alt.pop(rec)))
