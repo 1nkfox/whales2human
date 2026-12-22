@@ -2544,4 +2544,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
 
-*Reviewed 2026-12-22 in [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM). No discovery changed. [Click count and rhythm](theories/current/count-rhythm.md) are linked inside Pacific clans (+.62 over 62 encounters). The rows were reused and name no whales, so this stays an exploratory result about how codas are built.*
+*Reviewed 2026-12-22 in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). No discovery changed. [Click count and rhythm](theories/current/count-rhythm.md) are linked inside Pacific clans (+.62 over 62 encounters). The rows were reused and name no whales, so this stays an exploratory result about how codas are built.*

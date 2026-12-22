@@ -36435,7 +36435,7 @@ Expect **27, 13 and 12 dates**, then **−1.034** for S01, then slopes **−0.37
 
 <a id="count-rhythm"></a>
 
-## T-PRNUM · Click count and rhythm
+## T-NEWPR · Click count and rhythm
 
 [Finding](../theories/current/count-rhythm.md) · [plan](count-rhythm-plan.md) · [checks on shuffled data](count-rhythm-development.txt) · [output](count-rhythm-results.txt) · [later checks](count-rhythm-stress.txt) · [second program](count-rhythm-check.txt). Needs Python 3.10 or later with NumPy and the three tables of [T-1298](#longer-faster) in `$D`. Only the Pacific table, [S02](../SOURCES.md#s02-pacific-codas) version 2, is scored. Run from the repository root.
 
