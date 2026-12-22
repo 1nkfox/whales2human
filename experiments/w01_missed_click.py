@@ -109,13 +109,39 @@ def report(source, path, decide):
         print(f"  retained share {share:.3f}. Verdict: {verdict}")
 
 
+def sensitivity(path):
+    """Exploratory, added after the frozen verdict was printed. Not in the plan."""
+    rows = forecasts("pacific", path)
+    full = summary(rows)
+    variants = {
+        "looser (+/-30%, snap N <= 1.5 B)": lambda r: (
+            0.7 <= r[4] / (1 + r[5]) <= 1.3 and r[5] <= 1.5 if r[5] is not None
+            else 0.7 <= r[4] / 2 <= 1.3),
+        "one or two missed clicks (+/-20%)": lambda r: r[3] or (
+            0.8 <= r[4] / (2 + r[5]) <= 1.2 and r[5] <= 1.25 if r[5] is not None
+            else 0.8 <= r[4] / 3 <= 1.2),
+        "worst case: any T/B >= 1.6": lambda r: r[4] >= 1.6,
+    }
+    for name, rule in variants.items():
+        kept = [r for r in rows if not rule(r)]
+        ret = summary(kept)
+        lo, hi, nd = boot(kept)
+        print(f"  sensitivity {name}: dropped {len(rows) - len(kept)}, kept matched "
+              f"{ret[1]}/{ret[0]} vs {ret[2]:.2f}, adv/case {ret[3]:.4f} "
+              f"({ret[3] / full[3]:.2f} of full), bootstrap [{lo:.2f}, {hi:.2f}] on {nd} dates")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pacific", type=Path, required=True)
     ap.add_argument("--galapagos", type=Path)
     ap.add_argument("--dominica", type=Path)
+    ap.add_argument("--sensitivity", action="store_true",
+                    help="exploratory variants added after the frozen result")
     a = ap.parse_args()
     report("pacific", a.pacific, True)
+    if a.sensitivity:
+        sensitivity(a.pacific)
     if a.galapagos:
         report("galapagos", a.galapagos, False)
     if a.dominica:

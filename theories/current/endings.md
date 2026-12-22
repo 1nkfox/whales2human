@@ -142,4 +142,19 @@ Check that a decoy points to different peaks: on one four-click series,
 [reversing the intervals](../../experiments/closing-audio-results.md#when-reversal-tests-the-same-peaks)
 picked exactly the same four peaks on each channel.
 
+## Is the slowdown a click nobody marked?
+
+If a faint click goes unmarked, its two gaps fuse into one about twice
+the pace, close to the 100 ms trigger, and the train should then snap
+back to its old pace. On the [Pacific collection](../../SOURCES.md#s02-pacific-codas)
+none of the 73 forecasts with one or two clicks left did so; the gap
+after the trigger stayed long (median 1.62 times the gap before).
+Removing all 56 forecasts that could fit a missed click, including every
+doubled trigger with no click after it, left 113/119 matched against
+95.83 expected, 104% of the full advantage per case, date bootstrap
+above zero. See the [result](../../experiments/w01-missed-click-results.md)
+and [plan](../../experiments/w01-missed-click-plan.md). This reads only
+the marked intervals: clicks that faded after the last mark, and the
+cutting-rule rival, remain untested.
+
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
