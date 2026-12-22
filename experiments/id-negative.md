@@ -126,21 +126,15 @@ Use Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) and Paradise
 et al. [S07](../SOURCES.md#s07-wham-clips), DSWP audio CC BY 4.0,
 revision a2e5d6dd, mono WAVs 1–362. Follow #1395 for input layout and
 environment (Python 3.8.1, NumPy 1.18.4, SciPy 1.4.1, scikit-learn
-0.22.2.post1). Inspect both pinned scripts before running from the
-repository root with those revisions available locally. The scripts
-verify input and parent hashes. The waveform script uses this tree's
-matching helpers. The [runner](id_negative.py) prints each deletion
-and the post-score checks. The #1395 pin below is the merged revision
-with the same script hash as the original pin. The #1399 script remains
-pinned to its branch revision pending merge.
+0.22.2.post1). Both scripts now ship in this tree. Use the merged
+[#1395 waveform](https://github.com/DenisSergeevitch/whales2human/blob/6d7871564741a7cb2d294eda7d5488a2f1186626/experiments/id_waveform.py)
+and [#1399 profile](https://github.com/DenisSergeevitch/whales2human/blob/c437bd7c450334a5200efdcc7a8bc8bb0f2f2104/experiments/id_pulse.py)
+versions. The scripts verify input and parent hashes. The waveform
+script uses this tree's matching helpers. The [runner](id_negative.py)
+prints each deletion and the post-score checks. Run from the repository root.
 
 ```sh
-wave=$(mktemp experiments/wave.XXXXXX)
-git show 6d7871564741a7cb2d294eda7d5488a2f1186626:experiments/id_waveform.py > "$wave"
-pulse=$(mktemp experiments/pulse.XXXXXX)
-git show 4a8b4ddde1323ccc2c9c090cfe780b99827a2622:experiments/id_pulse.py > "$pulse"
-OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_negative.py ../inputs "$wave" "$pulse"
-rm "$wave" "$pulse"
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_negative.py ../inputs experiments/id_waveform.py experiments/id_pulse.py
 ```
 
 A separate implementation on the same extracted data reproduced the primary counts.
