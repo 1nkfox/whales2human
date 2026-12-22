@@ -15,7 +15,7 @@ python3 -I experiments/listener_follow_audit.py
 
 Expect 45 caller-event rows: fast openings have prior descent on 17/20 and a
 long stay on 19/20; slow openings have prior descent on 2/25 and a long stay
-on 2/25. These are W02 caller outcomes, not listener movements. Of 19 W03
+on 2/25. These are caller-side measurements: prior descent and post-call stay. They do not measure listener movement. Of 19 W03
 paired starts, three have both calls in the split-five rhythm; all three have
 negative second-click margins. The output prints exact input hashes, date
 breakdown and timing locators. This is an exploratory calculation and
