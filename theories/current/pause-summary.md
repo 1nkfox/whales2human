@@ -2,7 +2,7 @@
 
 @lemonleks with omp (Claude Opus 5.6) · [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402) · 22 December 2026 · Summary of 18 pages. No new data and no new result
 
-**After another whale's coda ends, a tagged whale starts fewer codas for about two seconds.** Most of that is its own pause after its own last coda. A smaller rest remains. It hardly helps a forecast, it is not confirmed outside the tags, and nobody knows which whale makes it.
+**After another whale's coda ends, a tagged whale starts fewer codas for about two seconds.** In the recordings of 2014–2016 most of that is its own pause after its own last coda. In 2018 that share is undetermined. A smaller rest remains in both. It helps a forecast little, it is not confirmed outside the tags, and nobody knows which whale makes it.
 
 **You can read this page instead of the 18 listed below.** They ask about the same two seconds, mostly on the same two sets of tags. A **coda** is a short pattern of clicks. The **wearer** is the whale that carries the tag.
 
@@ -22,7 +22,7 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
 
 ## What held
 
-- **Most of the raw pause is the wearer's own.** In 2014–2016 its own calling rhythm explains 86% of the missing starts ([T-465](own-cycle.md)).
+- **In 2014–2016 most of the raw pause is the wearer's own.** Its own calling rhythm explains 86% of the missing starts ([T-465](own-cycle.md)). In 2018 it is 68%, but the range is too wide to call it most ([T-738](own-cycle-2018.md)).
 - **Four other explanations do not carry the rest.** Each was checked on one set of tags only:
   - 2018, quick replies that nobody marked: none found in the audio ([T-404](../failed/reply-gap-marks.md));
   - 2018, faint codas that nobody marked: adding all 36 possible ones moves 0.68 to 0.74 ([T-997](../failed/faint-groups.md)), adding every faint group to 0.76 ([T-888](own-cycle-2018-robust.md));
@@ -31,12 +31,15 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
 
 ## What fell
 
-- **Its use as a forecast.** On held-out dates of 2014–2016 the score per start improves by 0.0014, and gets worse by 0.0012 within the same spell of calling ([T-465](own-cycle.md)). On both sets together, with the rebound two to four seconds later, it improves by 0.003 (−0.006 to +0.014) and gets worse by 0.0007 within the same spell ([T-949](catch-up-forecast.md)). These are log scores: a gain of 0.003 makes the forecast 0.3% better.
+- **Most of its use as a forecast.** Gains per start on held-out dates, as log scores (0.01 makes a forecast 1% better):
+  - 2014–2016: +0.0014, and −0.0012 within the same spell of calling ([T-465](own-cycle.md));
+  - 2018: +0.0072, positive on both dates (+0.0111 and +0.0024) ([T-516](may-own-cycle.md), [T-738](own-cycle-2018.md)). That is two dates only, and the cue needs the marked end of the other coda. A rule that used only clicks already heard lost on both dates;
+  - both sets, with the rebound two to four seconds later: +0.003 (−0.006 to +0.014), and −0.0007 within the same spell. Fitted on 2014–2016 and scored on 2018: +0.0100, on dates that had been studied before ([T-949](catch-up-forecast.md)).
 - **"The wearer holds back after every coda alike."** In 2014–2016 it is at 0.58 after codas near its own pulse interval and at 0.93 after the others ([T-1232](wrong-labels.md), p = 0.004).
 
 ## What is open
 
-- **Who adjusts?** The wearer may wait. Or the others may time their codas to its quiet moments. [T-901](../failed/who-adjusts.md) could not tell. We built one more test, on the wearer's beat, and did not score it. In [simulations](https://github.com/lemonleks/whales2human/actions/runs/51072524696) where the companions were at fault it said so in 7 to 36% of cases and "cannot tell" in 58 to 92% ([code](https://github.com/lemonleks/whales2human/blob/4e69580b37089c2390f92eb11c7ba4c59159ac26/experiments/beat_clock.py)).
+- **Who adjusts?** The wearer may wait. Or the others may time their codas to its quiet moments. [T-901](../failed/who-adjusts.md) could not tell. We built one more test, on the wearer's beat, and did not score it. In [simulations](https://github.com/lemonleks/whales2human/actions/runs/51072524696) where the companions were at fault it said so in 7 to 36% of cases and "cannot tell" in 58 to 92%. With 4% wrong labels on top it blamed the wearer in 76% ([code](https://github.com/lemonleks/whales2human/blob/4e69580b37089c2390f92eb11c7ba4c59159ac26/experiments/beat_clock.py)).
 - **Does it exist outside the tags?** The remote recordings of 2022–23 give 0.44 (0.23–0.83). But 18 of the 20 cases may come from one day, judging by the file numbers, and with 25 codas that may have been missed it is 0.61 (0.30–1.25) ([T-1056](remote-shortage.md)). Telling whales apart by pulse interval changes the number on known callers too ([T-1081](listener-rule.md)).
 - **Do the two sets of tags agree?** In 2014–2016 the pause follows codas near the wearer's own pulse interval, in 2018 rather the others. That depends on how the intervals were measured ([T-1232](wrong-labels.md), [T-1059](../failed/audio-caller-check.md)), and the difference itself is not shown.
 - **Do the others pause after the wearer?** Perhaps: 0.63 (0.39–1.02) in 2014–2016 ([T-1083](other-shortage.md)).
@@ -65,7 +68,7 @@ In 2014–2016 two of the three closer comparisons shrink the pause to 0.89, and
 | [T-901](../failed/who-adjusts.md) | Who adjusts? | Cannot tell |
 | [T-208](own-tag-reply.md) | The same with both whales tagged? | No usable pair |
 | [T-929](catch-up.md) | Do withheld starts come back? | Perhaps |
-| [T-949](catch-up-forecast.md) | Does it forecast? | Hardly |
+| [T-949](catch-up-forecast.md) | Does it forecast, with the rebound? | Weakly or not at all |
 | [T-1056](remote-shortage.md) | Remote recordings? | Yes, but fragile |
 | [T-1081](listener-rule.md) | Does guessing the caller make it? | Undetermined |
 | [T-1083](other-shortage.md) | Do the others pause after the wearer? | Narrowly undetermined |
