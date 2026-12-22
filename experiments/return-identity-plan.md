@@ -142,3 +142,16 @@ count diversity but breaks adjacency. Report weak support as such.
 Reconstruct and rescore from raw files with a second implementation.
 Run python -m experiments.return_count "$D" and replay the check
 below with --may. No further cutoff searches.
+
+### Audit after scoring the count forecast
+
+The fixed update lost on both EC1 panels and improved on both May
+days and 103a. No refit. Small groups allow more self-matches in
+the permutation control, especially after long gaps. Also exclude
+each self-match from the decoy average (multiply excess by n/(n-1)
+within each arm). Report event-weighted loss to expose day imbalance.
+Check the retrospective exclusions for incomplete other marks by
+retaining unknown endings as ineligible cues instead of rejecting the
+whole return. A completed-series annotation is not available at the
+first click of an ongoing competitor. Recount from Decimal times and
+compare every primary prediction. Keep the initial verdict.
