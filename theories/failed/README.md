@@ -475,5 +475,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-536 · Roll and return](roll-return.md) | The four-second roll forecast failed. Real and shuffled flags cost almost the same on average. | The association with less preceding roll was post hoc and remains unexplained. Test independently localized calls and measure tag rotation. |
 | [T-621 · A more recent buzz predicts more variable vertical speed](azores-buzz-order.md) | The slope was negative and error rose on three of five test recordings. | Separate time since the last buzz from ongoing motion. |
 | [T-624 · Echo delay helps time the next click](echo-pace.md) | Equal-dive error increased despite improvements on six of ten dives. | Treat track endpoints as retrospective and report sensitivity to weighting. |
+| [T-629 · A buzz predicts fewer passes of an earlier depth](layer-pass.md) | The raw difference did not improve forecasts. Three of four pairs lost. | Fix the reference depth before the decision and account for momentum. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
