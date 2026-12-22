@@ -35062,3 +35062,18 @@ P="$D/env/bin/python"; E=experiments/dive-memory
 
 About a minute each at most. Expect 43 tags, 421 dives, and p 0.0524 for length, 0.0002 for pause and 0.0002 for depth.
 
+## Who bends first
+
+[Result](../theories/current/who-bends-first.md) · [Plan](who-bends-first/plan.md) · [Expected output](who-bends-first/output.txt).
+Needs the 11 `prh10.mat` files named in [inputs.sha256](who-bends-first/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/who-bends-first
+"$P" -I $E/who_bends_first.py "$D/S06" --plan
+"$P" -I $E/who_bends_first.py "$D/S06"
+"$P" -I $E/checks.py "$D/S06"
+"$P" -I $E/after.py "$D/S06"
+"$P" -I $E/recount.py "$D/S06"
+```
+
+About a minute each at most. Expect a median of 7.9 s and `the second may follow the departure`. `after.py` was written after the score.
