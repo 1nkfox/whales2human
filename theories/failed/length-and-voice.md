@@ -66,6 +66,23 @@ For a direct **local role** comparison, require previously observed waits ending
 
 A variable role label, annotation boundaries, repeated activity and a shared situation can all mimic a response. No independent source tracks, sound arrival at B, echo rejection, clock calibration, masking or movement control establish a listener here. Next require two independently localized senders for the same recipient on at least three dates, repeated types and comparable prior movement and activity. Compare their endings against both earlier behavior and matched alternate senders.
 
+
+## Follow-up checks on the same question
+
+Can an apparent ending help predict another whale's next move? These seven exploratory analyses followed the primary result. They reuse annotations and do not constitute independent replications. The split between a detectable ending and a predictable listener response survived these checks. No discovery changes.
+
+| Check | What limited the interpretation |
+|---|---|
+| [When length becomes predictable](click-horizon.md) | At click eight, only 16 of 38 predicted stops were real when all longer continuations were allowed. |
+| [Does slowing signal an ending?](punctuation.md) | A longer last gap occurred in 137/139 long calls but did not reliably predict a new start or a pause. |
+| [Two five-click labels](five-switch.md) | All four starts following wearer 5R2 came from an unmatched day. |
+| [Returns to a previous type](return-after-switch.md) | 35 returns after 103 switches vs 34.4 on paths preserving transitions. |
+| [Within-run warnings](repeat-dynamics.md) | Adding drift raised loss on 329 forecasts. Only 13 switches had usable other-role histories. |
+| [Paired changes](paired-changes.md) | Five joint changes vs 5.10 expected. A selected cadence contrast depended on one section. |
+| [ATWOOD section audit](atwood-cadence.md) | Three overlapping trials supplied 82% of the local reduction. Only 16/36 periods converged. |
+
+Each report links its plan, post-score choices and replay. S02 is a separate Pacific check of gap shape only. S06 describes movement of the wearer. No additional listeners are identified by either source.
+
 ## Replay
 
 Use Python 3.12, NumPy 2.3.5 and curl from the repository root. [Versions](../../experiments/onset-sources.tsv) and [SHA-256](../../experiments/inputs.sha256). Separate data redistribution terms unclear. No raw rows included. No manual decisions.

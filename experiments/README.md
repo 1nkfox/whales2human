@@ -8275,6 +8275,8 @@ recordings (3,969 label 1), 0 mismatches.
 
 ## Length and voice
 
+[Seven follow-up checks and individual replay links](../theories/failed/length-and-voice.md#follow-up-checks-on-the-same-question) cover length, pauses, switches and cadence.
+
 Follow the [plan](opening-voice/plan.md) and [replay](../theories/failed/length-and-voice.md#replay).
 Expect 7/94 joint hits against 8/94 using opening twice. On separate
 tag data, mean absolute error rose from 1.2122 to 1.2162 seconds.
