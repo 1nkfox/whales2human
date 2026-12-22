@@ -26,7 +26,7 @@ All four views below belong to Norway 29–30 August 2019. Bounds rounded in sec
 
 Both [hashes](../../experiments/pressure-time.sha256) matched. No missing input values or duplicate click stamps on these tags. Assume attachment over study grids from deployment metadata and continuous pressure, without independent slip checks. Annotation gaps cannot establish silence.
 
-50 completed shared chains versus zero at either 60 s displacement. Processing each B grid separately gave 50 starts for a and 48 for b within its decision coverage. For a, 20 unclear and 17 opposite continuity votes. For b, 18 unclear, 13 opposite and eight failing arrival order. No further exclusions or missing follow-up in either class. Each issue uses 12 paired marks.
+50 completed shared chains versus zero at either 60 s displacement. Processing each B grid separately gave 50 starts for a and 44 for b within its decision coverage. Six chains started after b’s last decision minute (79,411 s on a’s elapsed clock). For a, 20 unclear and 17 opposite continuity votes. For b, 18 unclear, 13 opposite and eight failing arrival order. No further exclusions or missing follow-up in either class. Each issue uses 12 paired marks.
 
 ## Who could have made the sound?
 
