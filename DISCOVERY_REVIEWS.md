@@ -76,6 +76,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #108](https://github.com/DenisSergeevitch/whales2human/pull/108). No discovery changed. [Early starts](theories/failed/early-entry.md) were harder to predict with a new entry on six of seven development dates.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #250](https://github.com/DenisSergeevitch/whales2human/pull/250). No discovery changed and the progress bar is unchanged. [When a whale lengthens its coda, does the reply lengthen too?](theories/failed/change-following.md) is retired: corrected gain −0.00001 on 5/7 dates (frozen −0.00005 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-20 in [#10](https://github.com/DenisSergeevitch/whales2human/pull/10). No discovery changed. The [400 ms entry cue](theories/failed/entry-density.md) lost to history on development dates. The 2016 check had no scored return and all eight May rotations did at least as well.*
 
 *Reviewed 2026-12-20 in [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). No discovery changed. [Hour labels](theories/failed/buzz-depth.md#hour-labels) clarified after #157. See [buzz depth](theories/failed/buzz-depth.md). The adjustment increased depth error on one deployment day.*
@@ -145,6 +147,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#13](https://github.com/DenisSergeevitch/whales2human/pull/13). No discovery changed. Adding opening tempo increased [ten-second turn forecast error](theories/failed/recipient-turn.md). The separate deployment had no usable fast openings.*
 
 *Reviewed 2026-12-20, updated 2026-12-21 in [PR #6](https://github.com/DenisSergeevitch/whales2human/pull/6). No discovery changed. Repeating the wearer's last pace beat the [five-click forecast](theories/failed/recipient-pace.md) on seven development dates. All five [two-tag candidates](theories/failed/recipient-pace.md#can-we-check-who-made-all-three-calls) came from one later descent. The [clock correction](theories/failed/recipient-pace.md#may-12-clock-check) increases the later forecast error.*
+
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #251](https://github.com/DenisSergeevitch/whales2human/pull/251). No discovery changed and the progress bar is unchanged. [When the recipient changes its coda length, does it move toward the caller's?](theories/failed/count-direction.md) is retired: corrected gain −0.00532 on 2/6 dates (frozen −0.00703 on 1/6) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
 
 *Reviewed 2026-12-20 in [PR #16](https://github.com/DenisSergeevitch/whales2human/pull/16). No discovery changed. In the [split-opening test](theories/current/split-switch.md), neither of the two split cues from one recording preceded a switch. We [excluded an apparent match](theories/current/split-switch.md#had-the-return-already-started) that began 569 ms before the fifth click reached the recorder. Voice assignments and direct paths remain uncertain. The [prior-motion check](theories/current/split-switch.md#does-prior-movement-explain-the-forecast-gain) found no reliable gain across 102 returns.*
 
@@ -225,6 +229,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #252](https://github.com/DenisSergeevitch/whales2human/pull/252). No discovery changed and the progress bar is unchanged. [Does the caller's coda type help predict the type of the reply?](theories/failed/cross-transition.md) is retired: corrected gain −0.00066 on 4/7 dates (frozen −0.00488 on 2/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-20 in [#308](https://github.com/DenisSergeevitch/whales2human/pull/308). No discovery changed. The [rhythm choice](theories/failed/pace-choice.md) had higher mean absolute error than repeating the opening. W03 concerns starts before a second click.*
 
 *Reviewed 2026-12-20 in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71), author @siriusfreak. No discovery changed. The [voice marker audit](theories/current/voice-marker.md) adds a caller caveat to [W02](discoveries/dive.md#how-we-read-the-tag): rows 2100 and 2152 show a possible caller mismatch, and excluding them is a sensitivity analysis only.*
@@ -294,6 +300,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#30](https://github.com/DenisSergeevitch/whales2human/pull/30). No discovery changed. The [recipient pitch forecast](theories/failed/recipient-pitch.md) saved 0.239° over history, below the planned 0.25° minimum, and lost to holding pitch fixed.*
 
 *Reviewed 2026-12-20 in [#50](https://github.com/DenisSergeevitch/whales2human/pull/50). No discovery changed. The [overlapping opening](theories/current/offset.md) saved 1.16 ms in forecasting the last mark, short of the 5 ms target and close to the 1.07 ms from nearby swaps. Inconclusive.*
+
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #253](https://github.com/DenisSergeevitch/whales2human/pull/253). No discovery changed and the progress bar is unchanged. [Does the reply copy the caller's final slowdown?](theories/failed/ending-following.md) is retired: corrected gain +0.00091 on 5/7 dates (frozen +0.00114 on 5/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
 
 *Reviewed 2026-12-20 in [#51](https://github.com/DenisSergeevitch/whales2human/pull/51). No discovery changed. The [250 ms cutoff](theories/failed/thirdvoice.md) raised the error of predicting a third role over five dates.*
 
@@ -1661,6 +1669,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#778](https://github.com/DenisSergeevitch/whales2human/pull/778), the W03 lag check. No discovery changed. On the same 19 [paired-start opportunities](experiments/paired-starts.csv), shorter lags still rank joint changes to split fives first without the 250 ms cutoff (AUC 0.958; within-recording exact p 0.016 by row and 0.042 over call-connected components after review, both descriptive; worst leave-one-recording-out 0.900). The negative margins in the W03 table add nothing beyond lag: three non-change pairs would also be negative if the earlier call had opened with a split five's long first gap. This reuses the examples that shaped the rule, so no progress check moves. [Evidence](discoveries/paired-starts.md#does-the-short-lag-pattern-survive-without-the-cutoff).*
 *Reviewed 2026-12-21 in [#876](https://github.com/DenisSergeevitch/whales2human/pull/876). **W02 qualified.** The unchanged five-click rule was [weakened on six later dates](discoveries/dive.md#later-dates-sensitivity-check): fast openings 9 of 9 away, slower 4 of 9, sound right on 14 of 18, below the [plan](experiments/w02-later-plan.md)'s 80 %. Earlier descent was right on 16 of 18. The dialogue dates alone (12 of 14) were already scored, so they are a sensitivity check. Without 1 April 2015 the result fails. The README W02 row mentions the later dates. Progress bar: no check passed, so **CALLER** stays at found.*
+
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #240](https://github.com/DenisSergeevitch/whales2human/pull/240). No discovery changed and the progress bar is unchanged. [A slower last click](theories/failed/final-slowdown.md) did not improve a retrospective comparison of whether another voice has an annotated start within 2 s. The power claim is withdrawn.*
 
 *Reviewed 2026-12-21 in [#1021](https://github.com/DenisSergeevitch/whales2human/pull/1021). No discovery changed. [Neighbouring turns](theories/current/role-neighbours.md) revisit the same two greedy Delay pairs as [#961](https://github.com/DenisSergeevitch/whales2human/pull/961), where exchange already lowered loss from .791237 to .722731 and the constant training median did best (.237176). Coverage and the failed five-date gate were known. Only holding out whole units and scoring all local pairs are new.*
 
