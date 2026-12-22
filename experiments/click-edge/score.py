@@ -6,7 +6,7 @@ import importlib.util
 import math
 from bisect import bisect_left
 from collections import Counter, defaultdict
-from itertools import pairwise
+from itertools import pairwise, product
 from pathlib import Path
 
 import numpy as np
@@ -109,6 +109,17 @@ def history(group):
     return features
 
 
+def whole_window(t, marks, gaps, rate, p):
+    if any(
+        bisect_left(seq, t) != bisect_left(seq, t - back * U // 10)
+        for seq, back in ((marks, 24), (gaps, 94))
+    ):
+        return False
+    start = ((t - 23 * U // 10) * rate - 1) // (2 * U)
+    last = (t * rate - 1) // (2 * U)
+    return np.all(p[start : last + 1] >= 1)
+
+
 def build(root):
     rows, days, bad = sc.load(root)
     sc.add_roles(root, rows)
@@ -137,6 +148,7 @@ def build(root):
         keys[waits[i]["tag"]].append(k)
     x = np.full((len(ev), 9 + 9 * len(LAGS)), np.nan)
     clear = np.zeros(len(ev), bool)
+    full = np.zeros(len(ev), bool)
     lines = np.zeros(len(ev), int)
     for tag, kk in keys.items():
         if tag in SKIP:
@@ -169,7 +181,9 @@ def build(root):
             valid.append(k)
             times.append(t)
         if valid:
-            x[valid, 9:] = motion(times, *sensor(root, tag))
+            trace = sensor(root, tag)
+            x[valid, 9:] = motion(times, *trace)
+            full[valid] = [whole_window(t, clicks, gaps, *trace[:2]) for t in times]
         print(
             tag,
             days[tag],
@@ -187,13 +201,20 @@ def build(root):
     assert np.isfinite(x[good]).all()
     tags = np.array([waits[i]["tag"] for i in ev[first]])
     dates = np.array([days[t] for t in tags])
-    return (x, first, lines[first], tags, dates, good, clear), (ctx, bad, bounds, days)
+    return (x, first, lines[first], tags, dates, good, clear, full), (
+        ctx,
+        bad,
+        bounds,
+        days,
+    )
 
 
 def compare(data, label, detail):
-    x, first, lines, tags, dates, good, clear = data
+    x, first, lines, tags, dates, good, clear, full = data
     if label == "clear":
         good = good & clear
+    if label == "full":
+        good = good & full
     keep = good[first] & (np.add.reduceat(good.astype(int), first) >= 2)
     if label == "drop":
         keep &= dates != "2015-03-02"
@@ -234,6 +255,7 @@ def compare(data, label, detail):
             gains[f"CX{lag}"] = score(BASE + C + m(lag)[-2:]) - cue
     delta = np.column_stack(list(gains.values()))
     print(label, "columns", *gains)
+    print(label, "baseline and positive gains", base.mean(), (delta > 0).sum(0))
     daily, omit = [], []
     for d in sorted(set(dates)):
         hit = dates == d
@@ -255,16 +277,41 @@ def compare(data, label, detail):
     return set(tags[keep])
 
 
+def matched(starts, trace, detail):
+    b, a = starts
+    edges = sorted(
+        (abs(t - s), i, j)
+        for i, (t, z) in b.items()
+        for j, (s, y) in a.items()
+        if abs(t - s) <= 300 * U and abs(z - y) <= 5
+    )
+    used = set()
+    for _, i, j in edges:
+        if i in used or j in used:
+            continue
+        used.update((i, j))
+        x = motion([b[i][0], a[j][0]], *trace)
+        rise = np.array([x[:, 9 * k + 7] - x[:, 9 * k + 8] for k in (3, 0)])
+        if detail:
+            print("pair", i, j, *rise.ravel())
+        yield np.column_stack(
+            (rise, rise[:, 0] - rise[:, 1], rise[:, 0] > rise[:, 1])
+        ).ravel()
+
+
 def clicks(root, tags, context, detail):
-    ctx, bad, bounds, _ = context
+    ctx, bad, bounds, days = context
+    pairs = defaultdict(list)
     cell = defaultdict(list)
     exclusions = Counter()
     for tag in sorted(tags):
-        rate, p, a, _ = sensor(root, tag)
+        trace = sensor(root, tag)
+        rate, p, a, _ = trace
+        starts = ({}, {})
         lo, hi = bounds[tag]
         rows = ctx[tag]["group"]
         marks = sorted(t for r in rows for t in r["clicks"])
-        gaps = [r["last"] for r in rows if not r["complete"]]
+        gaps = sorted(r["last"] for r in rows if not r["complete"])
         for r in rows:
             if (
                 r["line"] in bad
@@ -302,6 +349,9 @@ def clicks(root, tags, context, detail):
                 exclusions["clear" if clean else "preceding"] += 1
                 near = t * rate - 2 * U * j <= U
                 group = ("B" if r["focal"] else "A") + ("1" if i == 1 else "+")
+                if i == 1 and whole_window(t, marks, gaps, rate, p):
+                    starts[1 - r["focal"]][r["line"]] = t, p[j]
+                    exclusions["full " + group] += 1
                 steps = np.log(1e-10 + np.linalg.norm(np.diff(a[z], axis=0), axis=1))
                 if detail:
                     print(
@@ -309,7 +359,25 @@ def clicks(root, tags, context, detail):
                     )
                 for panel in ["all"] + (["clear"] if clean else []):
                     cell[panel, group, tag, near].append((r["line"], steps))
+        for pair in matched(starts, trace, detail):
+            pairs[days[tag]].append(pair)
     print("phase exclusions", exclusions)
+    daily = []
+    print("matched columns at .3 s, then zero: B, A, difference, B win fraction")
+    for day, rows in sorted(pairs.items()):
+        daily.append(np.mean(rows, 0))
+        print("matched", day, len(rows), daily[-1])
+    biggest = min(pairs, key=lambda day: (-len(pairs[day]), day))
+    for skip in (None, biggest):
+        pooled = [r for day in pairs if day != skip for r in pairs[day]]
+        equal = [r for day, r in zip(sorted(pairs), daily) if day != skip]
+        print("matched skip", skip, len(pooled), np.mean(pooled, 0), np.mean(equal, 0))
+    diff = np.array(daily)[:, 2]
+    flips = [
+        abs(diff @ signs) >= abs(sum(diff)) - 1e-12
+        for signs in product([-1, 1], repeat=len(diff))
+    ]
+    print("flips", sum(flips), len(flips))
     return cell
 
 
@@ -376,7 +444,7 @@ if __name__ == "__main__":
     args = ap.parse_args()
     np.set_printoptions(precision=7, linewidth=250)
     data, context = build(args.root)
-    for label in ("main", "clear", "drop"):
+    for label in ("main", "clear", "drop", "full"):
         tags = compare(data, label, args.detail)
         if label == "main":
             profiles(clicks(args.root, tags, context, args.detail), context[-1])
