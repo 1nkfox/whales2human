@@ -231,6 +231,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-962 · Rounding click times](click-rounding.md) | New matches depend on grid offset. Compare both rounding methods using independent sample-level click picks. |
 | [T-963 · All training endings](foreign-endings.md) | On new dates compare against endings from training calls matched by opening pace and shape. |
 | [T-973 · Matched endings](matched-endings.md) | Opening separation beat matched endings in four comparisons and lost twice in the Caribbean. Test on new sample-level dates. |
+| [T-1121 · Earlier type frequency and later duration](coda-1121.md) | Find at least two more areas with repeated coverage of the same forms in multiple clans and classify without using duration. |
 | [T-1102 · Bursty background and peak detection](coda-1102.md) | Test a locally adaptive detector on independently dated clips with verified background labels, calibrating thresholds on separate recordings. |
 | [T-806 · Returning individual codes](coda-806.md) | Repeat on new dates from other units with independently checked attribution and types fixed in advance. |
 | [T-817 · Pair totals in a five-click coda](coda-817.md) | Compare these contrasts on new dates against a smooth tempo model measured on separate calls with independent timing. |
