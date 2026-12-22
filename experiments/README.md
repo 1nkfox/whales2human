@@ -9186,6 +9186,24 @@ numerator and denominator, disjoint flag and pulse check. The fourth
 command checks all 2,520 four-role orders against a second enumeration.
 No manual matches or fitted quantities.
 
+## Time since the previous follower
+
+[T02 / #1249](../theories/current/follower-age.md) follows [#1086](../theories/failed/returning-partner.md).
+Use the same original [S19A](../SOURCES.md#s19a-retagged-deployment) CSV
+as above. The [local plan](follower-age-plan.md) names the 14 dates.
+The [matched control](follower-age-control.md) came after the first results.
+Python 3.11+ standard library, from the checkout root.
+
+```sh
+python3 -I experiments/follower_age.py "$HOME/whales2human-inputs/S19A/retag.csv" --cases
+```
+
+Expect 104/209 in mixed chains and 89/168 after excluding repeated
+starts of the earlier follower. The open comparison gives 192/274 vs
+191 for order. On 19 disagreements the previous follower wins 9, order
+wins 8 and both miss 2. The strict matched comparison gives 10 vs 6 of 16.
+The last 483 rows locate scored cases. These panels share observations.
+
 ## Third role after two starts
 
 [T-51](../theories/failed/thirdvoice.md) · [Plan](thirdvoice-plan.md) ·
