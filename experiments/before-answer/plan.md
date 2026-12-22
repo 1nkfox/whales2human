@@ -32,3 +32,9 @@ Run `python -I experiments/before-answer/score.py "$D"` with NumPy and SciPy. In
 ### 23 December, before scoring
 
 Use binary64 seconds and round native index products to eight decimal places before ceiling to avoid losing boundary samples. On shifted runs retain nominal d(t), including its finiteness test. Count additional outside starts in (t,t+20]. For date-shift sensitivity use the same 2,000 sets of signs (−1,+1) at each size, add the shift after signing. A draw needs positive mean and the exact two-sided p criterion alone. At a missing outcome retain known partners in the bounds. Use the date of the S06 filename for all views.
+
+### Post hoc, after the 11 vs 13 tally
+
+Three of March 31's crossings occur in the same seconds on two tags. Lines 2059 and 2344 assign nearly identical later marks to both wearers. Check all matched cue and control windows for this problem. Compare all marks starting in [a,t+20] to every row on another tag of that date, requiring equal click counts and all 40 stored gaps differing by <2 ms ([#207](../translator/README.md), no uniqueness filter). Print paired cues and double wearer credits. Show results removing pairs with either double credit, and separately removing both views of every repeated matched cue. Check local offsets of neighboring starts and a +30 s decoy within 0.1 s, without using that agreement for the forecast.
+
+The planned quiet-history screen leaves 95 opportunities and 34 matches. Audit overlap of the two follow-up windows with other pairs on that same tag. Count how often the last earlier start was within 60 s and how often the next mark was beyond the horizon, by arm. These coverage proxies cannot establish silence. No retuning.
