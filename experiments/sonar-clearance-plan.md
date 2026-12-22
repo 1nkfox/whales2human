@@ -53,3 +53,26 @@ the pretest. Deduplicate by UTC minute bin. When reversing roles
 recompute issue on the new recipient grid. Use the 12th time on
 each tag separately and take the later plus 10 s as the lower
 bound. Test the first 12 links using only data through issue.
+
+## Challenge after primary score
+
+26 forecasts gave 42.03666 → 36.88876 m. All planned primary
+comparisons passed. 22 recipients were shallower on the staggered
+grids. Many were already ascending fast, so carrying only half
+their velocity may create headroom for any upward correction.
+Keep the first result. Recompute all 26 from source locators.
+Check full last-minute velocity, always 10 m up, and 10 m along
+the previous movement instead of away. Repeat away on full speed.
+Compare swapped forecasts also on common stretches. Recount every
+cyclic rotation within each recipient, including the identity.
+
+For each issue seek a substitute minute for the same B within
+±60 minutes excluding ±2 minutes around every retained issue.
+Match sign of previous B change, sign of B minus latest A depth
+and baseline mask. Minimize absolute B depth difference / 100 m
+plus absolute previous B change difference / 20 m plus absolute
+A depth difference / 200 m. Break ties by time separation then
+earlier minute. Allow reuse and report it. Repeat at these times
+with no assumption of silence. Report the competing motion-only
+forecast even if it eliminates the apparent effect. Use a new
+date to decide any stronger claim.
