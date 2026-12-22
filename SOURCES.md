@@ -16,6 +16,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [W04](discoveries/fourth-click.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter), [S07](#s07-wham-clips) · Openings, lengths and an overlapping call correction |
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
+| 2026-12-20 | @eugeneasib · [PR #225](https://github.com/DenisSergeevitch/whales2human/pull/225) | [T-225 · Count repetition after overlap](theories/current/overlap-repeat.md) | [S01](#s01-dominica-dialogues) pinned dialogue marks, role labels, onsets and intervals for matching and scoring. [S-Schulz-2008](#s-schulz-2008) for motivation. Following [review](https://github.com/DenisSergeevitch/whales2human/pull/225#pullrequestreview-6432271345), reuse [W02 release flags](experiments/dive.py#L37-L47) for both T-225 analyses, with and without a 30 s margin. No recordings or source files redistributed. |
+| 2026-12-20 | @eugeneasib · [PR #225](https://github.com/DenisSergeevitch/whales2human/pull/225) | [T-225 · Matching audit](theories/current/repeat-bounds.md) | Reuse the seven [S01](#s01-dominica-dialogues) development dates for row-disjoint matching and sign bounds. Reconstruct [S19A](#s19a-retagged-deployment) sw103a from Focal, onset, interval and REC fields for a separate one-day check. No source files included. |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
 | 2026-12-20 | @zom-2018 · [PR #167](https://github.com/DenisSergeevitch/whales2human/pull/167) · T03 | Reused the seven S01 development encounters and the single S05 birth encounter for primary and independent moved-boundary sensitivity replays; S05 SegmentWhale was used only as an overlap index; no new data or external material. | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter) · Timing, local labels/overlap indices and click intervals only; pinned SHA-256 checked. |
 | 2026-12-20 | @vezmenov · [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) | [T01 / F05](theories/failed/fast-listener.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps with [S06](#s06-depth-and-posture) v2 pressure and pitch from the [W02 inputs](experiments/README.md#dive-forecasts). [Listener replay](experiments/README.md#listener-depth) selects one tag per development date, forecasts 20 s depth changes and checks alternate tags, movement and interleaving. No new data. |
@@ -795,6 +797,14 @@ No raw tracks, photographs or recordings included.
 [T01](theories/current/calf-stay.md) also uses Table 1 for the May 12
 2016 adult and calf assignments, as in
 [#305](https://github.com/DenisSergeevitch/whales2human/pull/305).
+
+## S-Schulz-2008
+
+Tyler M. Schulz, Hal Whitehead, Shane Gero and Luke Rendell.
+[Overlapping and matching of codas in vocal interactions between sperm whales: insights into communication function](https://doi.org/10.1016/j.anbehav.2008.07.032),
+*Animal Behaviour* 76 (2008), 1977–1988. Background for considering common
+coda types as an alternative explanation. Publisher terms apply. No data,
+code or figures were taken from this article.
 
 ## S-B25 Dialogue locators
 
