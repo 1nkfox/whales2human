@@ -4,7 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-NEW · Two whales dive in step only when close](range-and-step.md) | From 0.2 to 2.4 km, distance did not predict it: Spearman −.12, p = .30, on 27 blocks of one day. | The pair's separation changed by at least 2.0 km. Test on pairs with GPS or a shared clock. |
+| [T-1349 · Two whales dive in step only when close](range-and-step.md) | From 0.2 to 2.4 km, distance did not predict it: Spearman −.12, p = .30, on 27 blocks of one day. | The pair's separation changed by at least 2.0 km. Test on pairs with GPS or a shared clock. |
 | [T-1284 · A companion's sonar moves the start of clicking](sonar-on.md) | +11.7 m on 149 dives, p = .60, interval −25 to +44 m. No gain in forecast error. | Seven of eight starts within 1 s on two tags were one whale's clicks listed twice. Drop shared runs before testing synchrony, and separate callers in raw audio. |
 | [T01 Peak placement](peak-placement.md) | Buzz timing saved .000050 vs own history, below .0005 | Test against verified arrival times. |
 | [T-515 · Size of the repeat adjustment](buzz-ceiling.md) | Even the best common symmetric adjustment in hindsight gained .000396 against .001 required. | Compare against B alone on new pairs. |

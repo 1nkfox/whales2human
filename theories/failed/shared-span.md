@@ -1,6 +1,6 @@
 # One sliding hour changes the Norwegian range conclusion
 
-> **Follow-up.** With the makers named by [T-1338](../current/click-maker.md), [T-NEW](range-and-step.md) finds a change of at least 2.0 km on every clock that fits, and 1.5 km without any one block of clicks. It depends on those names.
+> **Follow-up.** With the makers named by [T-1338](../current/click-maker.md), [T-1349](range-and-step.md) finds a change of at least 2.0 km on every clock that fits, and 1.5 km without any one block of clicks. It depends on those names.
 
 T-507 · [#507](https://github.com/DenisSergeevitch/whales2human/pull/507)
 · @weals-theater with OpenAI Codex · 21 December 2026 · exploratory

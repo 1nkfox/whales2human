@@ -1,4 +1,4 @@
-# T-NEW · Does anything in the coda a wearer just heard predict what it clicks next? (plan)
+# T-1349 · Does anything in the coda a wearer just heard predict what it clicks next? (plan)
 
 Owner: @maxoon-netizen. Agent: Claude Code (Opus 5.5), run autonomously under the repository's [`$autoresearch`](../.agents/skills/autoresearch/SKILL.md) skill. **Frozen plan, committed before any outcome is scored.** Later changes go in a dated *Revisions* section and never overwrite this text.
 
