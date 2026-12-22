@@ -1695,3 +1695,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1144](https://github.com/DenisSergeevitch/whales2human/pull/1144). No discovery changed. The [stroke forecast](theories/failed/stroke-break.md) lost on three of four reused pairs and establishes no listener check.*
+
+*Reviewed 2026-12-22 in [#1168](https://github.com/DenisSergeevitch/whales2human/pull/1168). No discovery changed. [T-1168](theories/failed/reply-profile.md) tested successive changes on remote audio. Neither spectral gain survived the timing and recording checks. These provisional pulse bands cannot verify individual assignments or revise [the two-tag comparison](discoveries/pulse-views.md).*
