@@ -128,12 +128,18 @@ def summarize(name,rows):
           'range',min(deleted),max(deleted),'drop',largest,deleted[list(means).index(largest)])
 
 
-def forecast(name):
+def forecast(name, diagnostic=False):
     rows = tasks[name]
     days = np.array([r[0] for r in rows])
     y = np.array([r[5] for r in rows])
     x = np.array([r[6] for r in rows])
     z = np.array([r[7] for r in rows])
+    if diagnostic:
+        prior = {}
+        for seq in order.values():
+            for c,d in zip(seq,seq[1:]):
+                prior[d] = sum(starts[c]<s<=starts[d] and r=='2' for s,r in blocks[key[d]])
+        x = np.column_stack([x[:,:8],[prior[r[4]] for r in rows],x[:,9]])
     placebo = z.copy()
     for dt in set(days):
         placebo[days==dt] = np.roll(z[days==dt],1,axis=0)
@@ -164,6 +170,9 @@ def forecast(name):
             vals = np.column_stack([vals,x[ix,:3].mean(1)])
         else:
             vals = vals.clip(0,1)
+        if diagnostic:
+            presence,_ = fit(np.column_stack([x,z[:,0]]))
+            vals = np.column_stack([ref,alt,presence])
         last = defaultdict(lambda:-1)
         for i,p in zip(ix,vals):
             _,tag,left,right,d,_,features,extra = rows[i]
@@ -172,7 +181,9 @@ def forecast(name):
             if left>last[tag]:
                 thin.append(loss)
                 last[tag] = right
-            print('case',name,d,dt,y[i],*p,slope,*features,*extra)
+            print('diagnostic' if diagnostic else 'case',name,d,dt,y[i],*p,slope,*features,*extra)
+    if diagnostic:
+        name = 'prior'
     print('positive',name,positive,'sum',y.sum())
     summarize(name,all_loss)
     summarize(name+'-thin',thin)
@@ -209,3 +220,5 @@ for drop in sorted({w for _,w,_ in values}):
         if own and group:
             kept.append((dt,np.abs(np.array([median(group),median(own)])-y)))
     summarize('without-'+drop,kept)
+
+forecast('return',True)
