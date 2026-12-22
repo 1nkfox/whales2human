@@ -164,6 +164,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @khakhulin · [#359](https://github.com/DenisSergeevitch/whales2human/pull/359) | [T02 · Delayed starts](theories/failed/recipient-clock.md) | Reuse [S01](#s01-dominica-dialogues) dialogues on 106a, 114b, 119a, 061b, 078a, 085a and 090a for grouped training. Reuse [S19A](#s19a-retagged-deployment) sw103a and the 27 [S04](#s04-may-recordings) launch sheets as in [T-213](theories/failed/next-turn.md). Reconstruct local starts and ends, match elapsed time, rotate streams and score quarter-second forecasts. No raw data added. |
 | 2026-12-20 | @vezmenov · [PR #361](https://github.com/DenisSergeevitch/whales2human/pull/361) | [W03](theories/failed/vertical-order.md#what-speed-does-the-bound-assume) | Recheck Jacobs et al. [S06](#s06-depth-and-posture) methods and 30 deployment 1 WAVs. Correct the #43 sediment attribution and compare speed assumptions for the same matches. |
 | 2026-12-20 | @vsem-azamat · [#26](https://github.com/DenisSergeevitch/whales2human/pull/26) | [T-26](theories/failed/listener-tempo.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts, durations and click gaps for reply delays on the development dates, the six F04-spent dates only in a labelled secondary. New use of the 2014–2016 rows of S01 `DominicaCodas.csv` (`Date`, `nClicks`, `ICI1`–`ICI9`, `IDN`), joined only to name each tag's wearer. Cite wearer facts from [S27G](#s27g-gero-thesis), renamed from S15 and shared with [#27](https://github.com/DenisSergeevitch/whales2human/pull/27). The Project CETI coda-vowel-phonology focal metadata (the repository credited in [S58B](#s58b-spectral-labels)) were viewed only to cross-check whale names and are not used. Delays and medians are printed, not stored. No new data, no download and no rows republished. |
+| 2026-12-20 | @9yocat-rgb · [#363](https://github.com/DenisSergeevitch/whales2human/pull/363) | [T-175](theories/current/buzz-gap.md) | Reimplement [S363P](#s363p-buzz-gap-forecast) from [#175](https://github.com/DenisSergeevitch/whales2human/pull/175) on [S160W](#s160w-norway-2019-paired-tags) with [S164F](#s164f-double-deployments) wearer exclusions. Forecast gaps on [S148M](#s148m-norwegian-minute-records), check clocks and wearers against [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times), compare starts and continuing buzzes to [S101B](#s101b-buzz-tables). [S363A](#s363a-channel-check) channel screen only. |
 | 2026-12-20 | @9yocat-rgb · [#368](https://github.com/DenisSergeevitch/whales2human/pull/368) | [T-368](theories/failed/buzz-direction.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) from [T-179](theories/failed/repeated-buzz.md) for marked starts after a gap. Use [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) for timing and separate wearers. Check swapped minutes in [#339](https://github.com/DenisSergeevitch/whales2human/pull/339) and document fields, extra tags and credit in [S368P](#s368p-buzz-direction-comparison). |
 | 2026-12-20 | @ZabelinK · [PR #352](https://github.com/DenisSergeevitch/whales2human/pull/352) | [T-352 · Descent reinforcement](theories/current/descent-reinforcement.md) | [S01](#s01-dominica-dialogues) development timing and role labels, [S06](#s06-depth-and-posture) v2 pressure and pitch for control spacing, depth forecasts and simulated responses. |
 | 2026-12-20 | @vezmenov · [PR #370](https://github.com/DenisSergeevitch/whales2human/pull/370) | [T01](theories/failed/deep-cadence.md) | Reuse [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture), [S19A](#s19a-retagged-deployment) for coda endings by local role, native pressure and pitch, and within-click intervals. Extend the deep windows from [@Takexito’s #362](https://github.com/DenisSergeevitch/whales2human/pull/362) to a change in marked rate. No new recordings. |
@@ -1663,6 +1664,54 @@ No PR code run or copied. The separate copying bound was not retested.
   SHA-256 `8ea2a3d05a85d8c017b97dd34ac8a6beeb3ca0f990acb53bfa4d11a245224eea`.
   Figure 7 for the vessel's two-receiver context. No transfer of
   a geometry calibration to 2011. Both articles linked only.
+
+## S363P Buzz gap forecast
+
+**@TeaOwl with Codex**, [T-175 · Does a gap in feeding buzzes forecast a gap on another tag?](https://github.com/DenisSergeevitch/whales2human/pull/175)
+(2026), [plan](https://github.com/TeaOwl/whales2human/blob/36212b6f2c0c5b80138d7e3917752c0c36aef6fe/experiments/paired-lull-plan.md),
+[scorer](https://github.com/TeaOwl/whales2human/blob/36212b6f2c0c5b80138d7e3917752c0c36aef6fe/experiments/paired_lull.py)
+and [results](https://github.com/TeaOwl/whales2human/blob/36212b6f2c0c5b80138d7e3917752c0c36aef6fe/theories/current/paired-lull.md)
+at `36212b6`. [Project MIT terms](LICENSE) for original project work.
+[#363](https://github.com/DenisSergeevitch/whales2human/pull/363) reimplements the eligibility, distance,
+probability update, shifts and controls. Credit @TeaOwl for that rule
+and @9yocat-rgb with OpenAI Codex for the transfer, timing and
+measurement checks. We did not run the reference implementation or the study scripts.
+
+- Reuse the [S160W archive](#s160w-norway-2019-paired-tags) from
+  [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+  at `0a36e4c`. Read the baseline mask, ind, datetime, depth_first,
+  fluken and BUZZ_pres for 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Checked the authors’ [field names](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
+  and Tables 1–2. Apply [S164F](#s164f-double-deployments) exclusions.
+- Reuse [S148M](#s148m-norwegian-minute-records) from
+  [#216](https://github.com/DenisSergeevitch/whales2human/pull/216)
+  for sw05_199a/b/c, sw17_182a/b and sw17_186a/b. Read Tag_ID, Session,
+  Start_UTC, sfromtot, depth_first, fl_rate, nBUZZ and the sign of
+  BUZZ_prop. Check known minutes and crossing buzzes with
+  [S101B](#s101b-buzz-tables) btab ind, sfromtot and duration on these
+  same tags. Credit the clock work in
+  [#148](https://github.com/DenisSergeevitch/whales2human/pull/148)
+  and [#119](https://github.com/DenisSergeevitch/whales2human/pull/119).
+  Source terms and collection and annotation credits remain as linked.
+  No original rows, positions or audio redistributed.
+
+## S363A Channel check
+
+**Hualien Formosa Association and Turumoan Whale Watching**,
+Acoustic Signature Database for Cetacean in Taiwan Eastern Maritime
+Waters (ASACTER), Figshare v2 (2026). Four records labelled
+`20230709_*_SpermWhale`, with record suffix and WAV file ID below.
+
+- [002_01](https://doi.org/10.6084/m9.figshare.28463648.v2) · 52538948
+- [003_01](https://doi.org/10.6084/m9.figshare.28464773.v2) · 52544564 (WAV labelled 004_01)
+- [014_01](https://doi.org/10.6084/m9.figshare.28464779.v2) · 52544597
+- [015_02](https://doi.org/10.6084/m9.figshare.28464788.v2) · 52544621
+
+Preliminary source selection only. In each WAV compare left and right
+for the first 48,000 frames (0.25 s at 192 kHz). Each prefix was
+identical across channels, insufficient to establish separate directions
+by delay. This check says nothing about later audio. No whale events
+scored. License fields were blank in the Figshare API. Link only.
 
 ## S174G Gulf trio
 

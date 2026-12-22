@@ -6804,6 +6804,18 @@ python3 -I "$F/check.py" "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rda
 
 11 common active sessions, five eligible pauses, four ordered cues and one subsequent start. Equal-experiment Brier .235254 → .236236. Window totals are 108, 116 and 100 at the nominal end, one minute earlier and one minute later. Each analysis has only four ordered cues.
 
+## T-175 Buzz gaps
+
+[Reproduce all forecasts](buzz-gap/) · [Plan](buzz-gap/plan.md)
+· [Interpretation](../theories/current/buzz-gap.md) · [#363](https://github.com/DenisSergeevitch/whales2human/pull/363)
+
+Replay [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) before
+testing the 2019 rule on [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+[Check](buzz-gap/check.py) all errors and
+[S101B](../SOURCES.md#s101b-buzz-tables) intervals. Expect 451 replay
+cases and 129 transfer comparisons sharing 118 B decisions. Brier
+.292920 → .285974 with the break, .265351 with B alone.
+
 ## T-246 Buzz endings
 
 Download [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables) as
