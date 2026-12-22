@@ -97,3 +97,18 @@ above 100 µs versus strength on either date. Otherwise retire. Require
 the frozen cohort and counts or stop. A similar-looking alternative
 peak can reflect channel noise. The outcome is same-waveform numerical
 agreement and cannot establish the correct physical delay.
+
+## Additional files after the first two screens
+
+The public folder exposed 11 additional audio files. No outcomes on
+these files have been inspected for this study. Keep the exact rules
+above on the 10 remaining launch recordings, sw140b 7, 8, 27, 28,
+30, 31, 33, 36, 38 and sw143a 8. Exclude b26 from the primary analysis
+as an overlapping view. Report support, individual file errors and
+results aggregated over new files only. Require positive equal-file
+interpolation gain, no increase above 100 µs, and fewer misses over
+50 µs with margin than with height, with no increase over 100 µs.
+Report date strata separately. Only one new May 23 file is available.
+Check all leave-file-out differences. Sparse or empty files stay visible.
+These are additional files on the same two dates, not independent days.
+Do not alter the original 17-file screen or the paired analysis.
