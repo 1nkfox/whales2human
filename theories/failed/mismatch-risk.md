@@ -7,6 +7,7 @@ raised mean probability error from **0.060890 to 0.062086**. Even choosing
 the best weight in hindsight could save only 0.000057 against a target of
 0.005. These are anonymous click sequences on reused Dominica recordings.
 The [false-alarm advantage failed on other dates](#false-alarms-on-other-dates).
+[Using both histories before B started](history-warning.md) also raised error.
 
 @mansurkadimov with OpenAI Codex · 22 December 2026 · [#1305](https://github.com/DenisSergeevitch/whales2human/pull/1305) ·
 [Shared rhythm](../current/shared-rhythm.md) ·
