@@ -920,3 +920,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#739](https://github.com/DenisSergeevitch/whales2human/pull/739). No discovery changed. [T-739 Donor switch](theories/failed/donor-switch.md) found larger errors for both buzz sources than for prior motion alone in one recording period.*
 
+*Reviewed 2026-12-21 in [#740](https://github.com/DenisSergeevitch/whales2human/pull/740). No discovery changed. [T-737 Order of starts](theories/current/onset-direction.md) reproduced the positive timing association in [#737](https://github.com/DenisSergeevitch/whales2human/pull/737). On 812 identical targets the preference for an earlier over a later onset reversed when we restricted the comparison moments. Both designs use retrospective labels.*
+

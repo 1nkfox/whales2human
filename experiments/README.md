@@ -16812,3 +16812,33 @@ Score order is A, C, motion alone and always reduce. Ranges give
 A minus each rival when omitting blocks. The last coverage tables
 include agreements.
 
+## Earlier and later onsets
+
+[T-737](../theories/current/onset-direction.md) · [Plan](onset-direction-plan.md)
+· [Post hoc checks](onset-isolation-plan.md) · [Code](onset_direction.py).
+Use [S01](../SOURCES.md#s01-dominica-dialogues) for dates and
+[S19A](../SOURCES.md#s19a-retagged-deployment) for marks. Use the two
+original files outside the checkout. The script checks their SHA-256
+digests before scoring. Tested with Python 3.14.6 and NumPy 2.5.5.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -m venv "$D/onset-env"
+"$D/onset-env/bin/python" -m pip install numpy==2.5.5
+"$D/onset-env/bin/python" -I experiments/onset_direction.py "$D" --isolate --details > "$D/direction.txt"
+grep -E '^(observed|mean gains|past minus|cross )' "$D/direction.txt"
+```
+
+No manual selection. The default runs the original comparison from
+[#737](https://github.com/DenisSergeevitch/whales2human/pull/737)
+(262 of 959, gain .06543) and four comparisons of earlier and later
+onsets (main difference +.03863 on 956). `--details` prints each
+target and its conditional log gains. `--isolate` adds the overlap
+check, selection counts and crossed fits. Expect +.04315 and −.00322
+on the same 812 starts with the first fit, +.06334 and −.01227 with
+the second. The stricter 673 give +.02465 and +.00396, then +.03322
+and +.01169. All scores use dates already studied.
+
