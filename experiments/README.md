@@ -9379,3 +9379,21 @@ Under `--posthoc-censor` (1,002 intervals) the held-out gain 0.001496 is
 positive on 7 of 12 scored dates (2015-03-02 −0.000416). The 8 of 12 belongs to
 the earlier 998-interval version.
 
+## Buzz history
+
+Use Python 3.11+ standard library from the checkout root. Save Isojunno
+and Miller's [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables)
+unchanged outside the checkout. The T-246 reader checks the archive
+hash and reads only the two CSVs. No manual labels or R objects.
+
+```sh
+python -m experiments.buzz_history ../whales2human-inputs/sheet.zip --rows
+```
+
+[Plan](buzz-history-plan.md) and [results](../theories/failed/buzz-history.md).
+Expect 41, 12 and 20 forecasts in deployment order 199, 182, 186.
+Brier gains round to −.010191, +.000537 and −.020595. Each row gives
+deployment, B and A locators, age in seconds, A age flag, cue, end,
+history numerator over 22 and updated probability. Omitted rows give
+B, A, age, cue and end. Remove `--rows` for summary output.
+
