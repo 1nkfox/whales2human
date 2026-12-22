@@ -106,3 +106,31 @@ print('All main matches verified')
 common = set.intersection(*({(w, d) for _, d, w, _ in data[t]} for t in ['1+1+3', '5R1']))
 for t in ['1+1+3', '5R1']:
     check(t, 'paired', common)
+
+# Compare the same eligible targets across candidate lists.
+if __name__ == '__main__':
+    lookup = defaultdict(dict)
+    with open(sys.argv[2]) as stream:
+        for parts in map(str.split, stream):
+            if parts[:3] == ['case', 'unit', '5R1']:
+                _, _, _, line, day, unit, who, names, pred, *_ = parts
+                candidates = names.split(',')
+                peers = [w for w in candidates if LABELS[w][2] == LABELS[who][2]]
+                if len(peers) < 2:
+                    continue
+                days = defaultdict(lambda: defaultdict(list))
+                value = None
+                for i, d, w, v in data['5R1']:
+                    if i == int(line):
+                        value = v
+                    if w in peers and d != day.replace('-', ''):
+                        days[w][d].append(v)
+                scores = {w: distance(value, center(center(a) for a in dates.values()))
+                          for w, dates in days.items()}
+                best = [w for w in scores if scores[w]-min(scores.values()) <= 1e-10]
+                chosen = pred.split(',')
+                lookup[tuple(peers)].setdefault((who, day), []).append(
+                    ((who in chosen)/len(chosen), 1/len(candidates), (who in best)/len(best)))
+    for pair, cells in lookup.items():
+        print('pair', *pair, sum(map(len, cells.values())),
+              *center(center(center(v) for (w, _), v in cells.items() if w == who) for who in pair))
