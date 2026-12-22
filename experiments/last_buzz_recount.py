@@ -101,6 +101,27 @@ def main():
     print(f"mean gain {g.mean():+.6f}  lower {lo:+.6f}  positive {(g > 0).sum()}/{len(g)}")
     print("VERDICT:", "held" if (g.mean() > 0 and lo > 0 and share >= 0.6) else
           ("weakened" if g.mean() > 0 else "failed"))
+    # Post hoc after review: recount the post hoc numbers and list excluded tags.
+    keep = np.array([w != "U006" for w in sorted(gains)])
+    gk = g[keep]
+    rng = np.random.default_rng(20261222)
+    bk = np.array([gk[rng.integers(0, len(gk), len(gk))].mean() for _ in range(10000)])
+    print(f"post hoc without U006: gain {gk.mean():+.6f}  CI {np.percentile(bk, 2.5):+.6f} to "
+          f"{np.percentile(bk, 97.5):+.6f}  positive {(gk > 0).sum()}/{len(gk)}")
+    nb = {w: sum(1 for o in test if o[0] == w) for w in gains}
+    ev = sum((lb[w] - lf[w]) * nb[w] for w in gains) / sum(nb.values())
+    print(f"post hoc event-weighted gain {ev:+.6f}")
+    raw = rows(d / "buzz_features.csv")
+    allt = defaultdict(lambda: [0, set()])
+    for r in raw:
+        allt[r["unit_id"]][0] += 1
+        allt[r["unit_id"]][1].add(r["dive_id"])
+    kept = {o[0] for o in test}
+    for w in sorted(allt):
+        if w not in kept:
+            print(f"excluded tag {w}: {allt[w][0]} buzzes, {len(allt[w][1])} dives, "
+                  f"has_kinematics values {sorted({r['has_kinematics'] for r in raw if r['unit_id'] == w})}")
+    print("U006 rows in raw file:", allt["U006"][0], "dives", sorted(allt["U006"][1]))
 
 
 if __name__ == "__main__":

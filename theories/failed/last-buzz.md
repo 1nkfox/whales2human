@@ -41,9 +41,9 @@ At the end of each buzz, give the probability that it is the last buzz listed in
 
 The mean Brier score improved slightly (0.1631 to 0.1606), but the planned score was log loss. **Verdict: failed.**
 
-**The counterexample.** U006's only complete buzz is order 1 in dive V009, at 634 m, with near-zero vertical speed and the whale not yet rising. Its rate was fast (70.7 clicks/s). The baseline gave it a 0.65 % chance of being last. The sound model lowered that to 0.39 %, because on DSWP fast buzzes were less often last. A one-buzz dive is exactly the case a dive-phase forecast cannot anticipate. The sound made that miss worse.
+**The counterexample.** U006's only complete buzz is order 1 in dive V009, at 634 m, with near-zero vertical speed and the whale not yet rising. Its rate was fast (70.7 clicks/s). The baseline gave it a 0.65 % chance of being last. The sound model lowered that to 0.39 %, because on DSWP fast buzzes were less often last. That is U006's only buzz in the whole file. A truncated record would explain it more simply than a real one-buzz dive, and the release cannot tell the two apart. If the record was truncated, the "last" label is an artifact. Either way, the frozen tag-equal score gave this one buzz 10 % of the weight. Its gain of −0.512 outweighs the other nine tags combined. (Earlier wording: "A one-buzz dive is exactly the case a dive-phase forecast cannot anticipate. The sound made that miss worse." Corrected after review because it was unsupported.)
 
-**Direction on 2024 dives (descriptive).** In 12 of 18 dives with at least three buzzes, the last buzz was longer than the median of the others (DSWP: 66 %). In 10 of 18 it was *faster* (DSWP: 32 %). In 2 of 18 it was deeper (DSWP: 12 %). The duration pattern repeated. The rate pattern did not.
+**Direction on 2024 dives (descriptive).** In 12 of 18 dives with at least three buzzes, the last buzz was longer than the median of the others (DSWP: 66 %). In 10 of 18 it was *faster* (DSWP: 32 %). In 2 of 18 it was deeper (DSWP: 12 %). The duration pattern went the same way and the rate pattern did not. With 18 dives, both are weak evidence. For example, 12 of 18 is compatible with no preference (two-sided binomial p ≈ 0.24).
 
 ## Post hoc sensitivities (after the verdict; not used for it)
 
@@ -51,6 +51,15 @@ The mean Brier score improved slightly (0.1631 to 0.1606), but the planned score
 - **Event-weighted** log loss: 0.2383 against 0.2343, gain +0.0040.
 - **One sound feature at a time** (DSWP-fitted): duration alone −0.0055 with all tags and +0.0108 without U006; rate alone −0.0347 and +0.0041.
 - **Development check**, leave-one-whale-out on DSWP: gain +0.0028 (bootstrap +0.0010 to +0.0046), 16 of 20 whales improved. Even where the rule was chosen, the effect was small.
+
+## Corrections after review (post hoc)
+
+An independent review of the branch found no wrong numbers. It raised the following points, each handled here.
+
+- **Excluded tags.** The 105 buzzes without kinematics are three whole tags: U002 (63 buzzes, 3 dives), U003 (19, 1) and U007 (23, 1). Together they hold 5 of the file's 24 dives and 5 last buzzes. The exclusion follows the frozen plan. It removes whole tags rather than selecting buzzes, so it cannot pick favourable rows within a tag. The test still has only 10 of 13 tags.
+- **Dates and encounters.** The release gives no recording dates for either collection, and its 2024 file has no date column. We cannot name the dates in each split. We also cannot check whether two 2024 tags were on the same group on the same day. The tag bootstrap treats the ten tags as independent. Concurrent tags would make the interval too narrow. That would not change the failed verdict.
+- **Recount scope.** `last_buzz_recount.py` deliberately reimplements the *same frozen specification*, with a different reader and solver. It is an implementation check, not an independent design. After review it also recounts the post hoc numbers that the text relies on: without U006, +0.014333 (CI +0.003277 to +0.026858), 6 of 9 tags improved; event-weighted, +0.004028. It also lists the excluded tags. It does not recount the development leave-one-whale-out figure or the single-feature sensitivities.
+- **How informative.** The frozen metric let one buzz decide the verdict. On the other nine tags the gain is small. The verdict is formally *failed*, but the fairer reading is that these 2024 data barely inform the question either way.
 
 ## What this does and does not show
 
@@ -65,4 +74,4 @@ Fix the rule as it stands now, including how single-buzz dives are handled, befo
 
 ## Related work
 
-[T-590](../current/tempo-pause.md) used the same split for tempo and the pause before the next train. [T-571](final-buzz.md) tested another whale's lull against the last buzz minute. Open [#1144](https://github.com/DenisSergeevitch/whales2human/pull/1144) tests a buzz against another whale's stroke return (listener design). Open [#1111](https://github.com/DenisSergeevitch/whales2human/pull/1111) tests a caller's last coda against its next coda, not its behaviour. Open [#356](https://github.com/DenisSergeevitch/whales2human/pull/356) and [#224](https://github.com/DenisSergeevitch/whales2human/pull/224) weigh W02 against descent speed. None scores a buzz against the caller's own end of foraging.
+[T-590](../current/tempo-pause.md) used the same split for tempo and the pause before the next train. [T-571](final-buzz.md) tested another whale's lull against the last buzz minute. Open [#1144](https://github.com/DenisSergeevitch/whales2human/pull/1144), [#1114](https://github.com/DenisSergeevitch/whales2human/pull/1114), [#1110](https://github.com/DenisSergeevitch/whales2human/pull/1110), [#1038](https://github.com/DenisSergeevitch/whales2human/pull/1038) and [#1010](https://github.com/DenisSergeevitch/whales2human/pull/1010) each test a buzz against *another* whale's strokes, depth move or retreat. These are listener designs; this study looks at the caller's own next step (citations added after review). Open [#1111](https://github.com/DenisSergeevitch/whales2human/pull/1111) tests a caller's last coda against its next coda, not its behaviour. Open [#356](https://github.com/DenisSergeevitch/whales2human/pull/356) and [#224](https://github.com/DenisSergeevitch/whales2human/pull/224) weigh W02 against descent speed. None scores a buzz against the caller's own end of foraging.
