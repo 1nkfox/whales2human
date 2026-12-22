@@ -126,6 +126,8 @@ Both labels returned within eight seconds in 120 of 154 later windows. Their sta
 
 This cannot tell us whether a whale will answer. Compare the two clocks on fresh staggered openings with both animals localized, their earlier motion measured and continuous coverage of possible nonreturns.
 
+Do they return on the same type? In [a follow-up](https://github.com/DenisSergeevitch/whales2human/pull/1753) by @ERuban, the voices began on different types in 69 of 83 scored cases and met on the next type eight times. A recent opening like the other role’s current one flagged two meetings, gave 17 false alarms and missed six meetings. [Giving that cue extra weight](../failed/remembered-openings.md) hurt the forecast. After scoring, [re-pairing the recorded transitions](../../experiments/reunion/README.md#how-much-can-a-pairing-change-the-total) showed that keeping the excerpt, role order by opening speed and both initial types forces at least eight matches. This constrains the count, not which calls match. Seek new, localized pairs with several plausible destinations before testing the specific pairings.
+
 ## Can one return settle several forecasts?
 
 Yes. In [#255](https://github.com/DenisSergeevitch/whales2human/pull/255)

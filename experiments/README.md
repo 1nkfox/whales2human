@@ -628,6 +628,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1742 · A clan's calls near strangers](near-strangers/README.md)
 
+[T-1756 · Occasions of calls](topic-words/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
@@ -675,6 +677,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1660 · Cross-date waveform agreement](id-pulseshape.md)
 
 [T-1683 · When the two adults reverse order](id-rolecontrol.md)
+
+[T-1754 · One-day enrollment for unseen labels](id-pooledlag.md)
 
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
@@ -4900,6 +4904,11 @@ and 897 replies. `--closed` removes 459 pairs and leaves 467 replies
 on 559 pairs. Look for 0 and 6 exceedances in `control date`, then
 7 and 345 in `precision date`. The latter runs use 50,000 fresh
 draws each. See `removed` for the CSV lines behind each exclusion.
+
+## Do familiar openings predict matching return types?
+
+[T02 · #1753](https://github.com/DenisSergeevitch/whales2human/pull/1753) · @ERuban · [Plan](reunion/plan.md) · [Post-score audit](reunion/destination-note.md) · [Report and commands](reunion/README.md#reproduce).
+Use the [two pinned CSVs](reunion/inputs.tsv) outside the checkout. Run `test_reunion.py`, `reunion.py`, `check.py` and `destinations.py` as shown in the report. Expect eight meetings, a Brier gain of −0.0013732, and a minimum of eight matches holding local transitions and initial types fixed.
 
 ## Two returns on one clock
 
@@ -11151,6 +11160,22 @@ Expect a corrected equal-date gain of **+0.00124** (4/7 dates), p = 0.0010 (shuf
 
 For the [transfer](../theories/failed/floor-holding.md#transfer-to-three-new-dates), put the S19A table in `$D/S88A` and the 27 May worksheets in `$D/S04` as listed above, install `xlrd==2.0.2` and add `--transfer "$D"`. Expect `transfer equal-date gain +0.00282; positive on 2/3 dates; p against no-effect simulations = 0.0200 (threshold 0.0125); verdict: INCONCLUSIVE`. Add `--rec-start` to let the baseline know when the marks began. The p-value, verdict and power lines are not calibrated and support nothing. The independent recount is `python3 -I experiments/transfer_check.py "$D"` (needs xlrd).
 
+For the [false passes](../theories/failed/floor-holding.md#how-often-the-rule-passes-when-no-whale-answers-another) ([#1761](https://github.com/DenisSergeevitch/whales2human/pull/1761)), set `D` and run without arguments. It takes about 20 minutes on four processes. `--worlds 10` gives a quick look.
+
+```sh
+python3 -I experiments/floor_holding_null.py
+```
+
+Expect support in 67 and 22 of 200 tables as published, and in 0 and 0 with the baseline that knows when the marks began.
+
+The power notes on [T-256](../theories/failed/interrupted-yields.md#what-this-cannot-settle) and [T-268](../theories/failed/switch-contagion.md#what-this-cannot-settle) come from a second script, also without arguments (about 15 minutes):
+
+```sh
+python3 -I experiments/series_missing_codas.py
+```
+
+Expect support in 94, 64 and 42 of 100 tables for T-256, and in 85, 63 and 53 for T-268.
+
 ## Shared sound in WhAM clips
 
 [T-83](waveforms-report.md) checks all 1,501 [S07](../SOURCES.md#s07-wham-clips) WAVs. After following the [input instructions](waveforms-report.md#reproduction-and-credit), run from the checkout.
@@ -13676,6 +13701,8 @@ diagnostic subtracted ltab identifiers, which are nonconsecutive.
 Counting actual bins corrected the inventory without changing scores.
 
 ## Neighbour clicks
+
+[T-1755 · One sonar for two](one-sonar/README.md)
 
 [Neighbour clicks](../theories/failed/neighbour-clicks.md) needs Python 3.11, numpy, scipy, numba and soundfile. Tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take two minutes.
 
@@ -40169,6 +40196,21 @@ P="$D/env/bin/python"; E=experiments/who-waits
 
 Expect 19 cases, .49 and .44, both `not shown`. `after.py` and the end of `checks.py` were chosen after the score.
 
+## Zipf brevity
+
+[Plan](zipf-brevity-plan.md) · [analysis](zipf_brevity.py) · [separate check](zipf_brevity_check.py) · [result](../theories/failed/zipf-brevity.md).
+
+Uses the [S02](../SOURCES.md#s02-pacific-codas) Pacific table, whose SHA-256 the analysis and the check each verify on their own. Both refuse any other file. NumPy for the analysis, standard library for the check. Tested on Python 3.11.0 and NumPy 2.4.6.
+
+```sh
+python3 -I experiments/zipf_brevity.py --pacific "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/zipf_brevity.py --pacific "$D/S02/pacific_coda_data.csv" --even
+python3 -I experiments/zipf_brevity_check.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/zipf_brevity.py --pacific "$D/S02/pacific_coda_data.csv" --simulate 100
+```
+
+Each takes under two minutes. Expect 22,829 codas, 95 types, tau −.031 (p .44) over all types and +.023 (p .66) at equal click count.
+
 ## Call memory
 
 [Plan](call-memory-plan.md) · [analysis](call_memory.py) · [separate check](call_memory_check.py) · [result](../theories/failed/call-memory.md).
@@ -41841,4 +41883,25 @@ python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
 ```
 
 Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes. The checks after the score give −0.0699 s with log depth and 29 codas credited twice.
+
+## Two overlapping openings
+
+[T02 · Which sounds could arrive in time?](../theories/current/prefix-tracks.md) · [Screen](prefix-tracks-plan.md) · [Three other phones](prefix-phones-plan.md) · [Missing partners](prefix-partners-plan.md) · [Counts and controls](prefix-checks.md) · [Geometry](prefix-geometry.md) · @ZabelinK with OpenAI Codex
+
+Use CPython 3.13 with assertions, NumPy 2.5.5, SciPy 1.18.1, the FLAC decoder and a single numerical thread. Keep the data directory `$D` outside the repository. Under `$D/H1539` place four unmodified files from [the amended detection release](https://github.com/yesetsissenov/whales2human/tree/04bb6f9d0c8a1dbb242794df551612229c8acc62/experiments) by @yesetsissenov (#1539). The files are `hawaii-codas.csv`, `hawaii-codas-minutes.csv`, `hawaii-codas-encounters.csv` and `hawaii-codas-card.md`. These versions also appear in this repository at 7731d8f37. Retain the original bytes. Minute speed is from [S1090S](../SOURCES.md#s1090s-samos-ship-track), Smith and colleagues, COAPS, SAMOS, NOAA Ship *Oscar Elton Sette*. Under `$D/S08` place the [original FLAC](https://storage.googleapis.com/noaa-pifsc-bioacoustic/1706_FLAC/1706_20170719_004046_861.flac) from NOAA PIFSC [S08](../SOURCES.md#s08-hawaiian-array), HICEAS 2017, DCLDE Oʻahu. Follow the [archive guidance](https://www.soest.hawaii.edu/ore/dclde/dataset/).
+
+```sh
+python3 -I -B experiments/prefix_tracks.py
+python3 -I -B experiments/prefix_tracks.py "$D/H1539"
+file="$D/S08/1706_20170719_004046_861.flac"
+test "$(shasum -a 256 "$file" | cut -d' ' -f1)" = d6aa4d1a59d6a85b56dd614fe906b9cfc8798fae9b5cea145563c48f79a0dbda || exit 1
+for step in phones mirror partners echo center
+do
+  python3 -I -B "experiments/prefix_$step.py" || exit 1
+  flac -d -c -s --force-raw-format --endian=little --sign=signed --skip=18500000 "$file" |
+    python3 -I -B "experiments/prefix_$step.py" "$D" || exit 1
+done
+```
+
+The first pair of commands needs only the standard library. The screen prints deletion count, fields, disjoint pairs, fields with at least three, all pairs, episodes and seconds. Expect primary 3, 1, 3, 1, 4, 3, .7634. Each audio replay reads the last 23 seconds in six-channel sample order and checks both original and decoded hashes. The no-argument runs test synthetic inputs or arithmetic only. Expect one pair at all widths, opposite hearing orders across the sound-speed interval, two of six target windows and minimum missing counts of six, six and four. The additional [phone 2 check](prefix-checks.md#phone-2-search-center) prints own and unique decisions for both centers. Row 421 loses uniqueness on click two only at the widest lookup when centered on the prediction. An audio or catalogue change requires a new analysis.
 
