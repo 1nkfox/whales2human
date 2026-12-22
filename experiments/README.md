@@ -2,6 +2,30 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Where click three falls
+
+[T-1704 result](../theories/failed/coda-midpoint.md) · [Plan and input stops](coda-midpoint/plan.md) · [Post hoc shift check](coda-midpoint/shift-check.md)
+
+Use Python 3.12 with `xlrd==2.0.2`. Outside the checkout, place the
+[Assayag et al. CSV](../SOURCES.md#s19a-retagged-deployment) at
+`$D/retagged.csv` and the 27 [Gubnitsky et al. workbooks](../SOURCES.md#s04-may-recordings)
+in `$D/S04` with their [original names](inputs.sha256). Both scripts
+check the inputs. No manual annotation is needed.
+
+```sh
+python3 -I experiments/coda-midpoint/score.py "$D/retagged.csv" "$D/S04" --cases
+python3 -I experiments/coda-midpoint/check.py "$D/retagged.csv" "$D/S04"
+```
+
+Expect 147, 8 and 28 screened starts. Primary absolute errors in points
+are 2.91097329 repeating P, 2.59279092 moving toward Q and 2.99359778
+moving toward A. The checker reconstructs all 183 cases separately and
+finds the minimum primary error 2.811817733 by a weighted median.
+`view` gives the extent of known marks on each recording. `case` gives date,
+tag, record, run, Q/P/A/X line numbers (header = 1), status, direction
+of A relative to P, the four shares and three errors in the order above.
+A dash means missing follow-up. Omit `--cases` for the summary.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·

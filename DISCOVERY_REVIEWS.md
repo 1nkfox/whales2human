@@ -2656,3 +2656,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1596](https://github.com/DenisSergeevitch/whales2human/pull/1596) · No discovery changed. [T-1596 · Depth band exit](theories/failed/buzz-band-exit.md) lost to movement and buzz history on three of four transfer dates.
 
+
+2026-12-22 · [#1704](https://github.com/DenisSergeevitch/whales2human/pull/1704) · @Dmitlaw · No discovery changed. [T-1704 · Where click three falls](theories/failed/coda-midpoint.md) gave more error than the returning role’s history when averaging six dates. A post hoc check found that the real order also beat shifted calls when predicting marks already made. No listener check or change to the bar.
