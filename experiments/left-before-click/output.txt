@@ -18,31 +18,38 @@ second reading: 42 dives of one whale while its companion was still up
   companion left before the first click 13, in the 120 s before it 2, in the 120 s after it 3, later or never 26
 
 $ checks.py clall.txt S06
-  dives with the companion above 10 m   28, by luck 17.7, as many in 0.027
-  companion leaves within 1 min         12, by luck  1.1, as many in 0.001
-  later, before the first click          1, by luck  2.7, as many in 0.935
-  within 2 min after the first click     3, by luck  2.1, as many in 0.342
-  later, within 10 min                   8, by luck  4.0, as many in 0.085
+  dives with the companion above 10 m   24, by luck 16.8, as many in 0.061
+  companion leaves within 1 min         12, by luck  1.0, as many in 0.001
+  later, before the first click          1, by luck  2.6, as many in 0.929
+  within 2 min after the first click     2, by luck  1.9, as many in 0.567
+  later, within 10 min                   5, by luck  3.6, as many in 0.308
+  share gone before the first click    71%, by luck 33%, as high in 0.034
 
 $ together.py clall.txt S06
 one whale's day moved by 20 to 90 min
-  companion leaves within 10 s                   8 of  28, by luck  0.2, p 0.00100
-  companion leaves within 30 s                  10 of  28, by luck  0.6, p 0.00100
-  companion leaves within 60 s                  11 of  28, by luck  1.1, p 0.00100
-  companion leaves within 120 s                 11 of  28, by luck  2.2, p 0.00100
-  within 60 s, without sw14_119                 10 of  24, by luck  0.9, p 0.00100
-  within 60 s, without sw15_061                  7 of  23, by luck  1.0, p 0.00400
+  companion leaves within 10 s                   8 of  23, by luck  0.2, p 0.00100
+  companion leaves within 30 s                  10 of  23, by luck  0.5, p 0.00100
+  companion leaves within 60 s                  11 of  23, by luck  1.0, p 0.00100
+  companion leaves within 120 s                 11 of  23, by luck  1.9, p 0.00100
+  within 60 s, without sw14_119                 10 of  19, by luck  0.7, p 0.00100
+  within 60 s, without sw15_061                  7 of  18, by luck  0.8, p 0.00200
   within 60 s, without sw15_078                 11 of  19, by luck  0.7, p 0.00100
-  within 60 s, without sw15_090                  7 of  22, by luck  1.0, p 0.00200
-  within 60 s, without sw15_091                  9 of  24, by luck  0.9, p 0.00200
+  within 60 s, without sw15_090                  7 of  17, by luck  0.8, p 0.00200
+  within 60 s, without sw15_091                  9 of  19, by luck  0.7, p 0.00100
 stricter: both whales up at once as they were, the companion leaving at any moment of its own stay with equal chance
-  within 60 s, all                              11 of  28, by luck  2.1, p 0.00001
-  within 60 s, both stays under 25 min           8 of  22, by luck  1.9, p 0.00033
-  within 60 s, a stay of 25 min or more          2 of   5, by luck  0.1, p 0.00308
-  by date: sw14_119 1 of 4, sw15_061 4 of 5, sw15_078 0 of 9, sw15_090 4 of 6, sw15_091 2 of 4
+  within 60 s, all                              11 of  23, by luck  1.6, p 0.00001
+  within 60 s, both stays under 25 min           8 of  17, by luck  1.5, p 0.00003
+  within 60 s, a stay of 25 min or more          2 of   5, by luck  0.1, p 0.00276
+  within 60 s, stay drawn from its other stays   8 of  18, by luck  1.7, p 0.00001
+  by date: sw14_119 1 of 4, sw15_061 4 of 5, sw15_078 0 of 4, sw15_090 4 of 6, sw15_091 2 of 4
   first to leave: 14_119ab 1, 15_061bc 1, 15_061cb 3, 15_090ab 1, 15_090ba 3, 15_091ab 2
 
 $ recount.py clall.txt S06
 14 joint starts with pressure, second whale gone before the first click in 10
 pairs of departures within 10 s of each other: 8
 pairs of departures within 60 s of each other: 12
+
+$ codas.py S06 s19a.csv
+  joint: 11 departures. With a coda on either tag in the last 60 s: 0, 120 s: 0, 300 s: 1, 600 s: 6; in the 60 s after: 6
+  alone: 12 departures. With a coda on either tag in the last 60 s: 0, 120 s: 0, 300 s: 1, 600 s: 3; in the 60 s after: 1
+  minutes with both whales above 10 m: 582, with a coda 24 (4.1%), so 0.9 of 23 last minutes expected

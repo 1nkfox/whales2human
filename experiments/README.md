@@ -34317,7 +34317,7 @@ python3 -I experiments/partner-loss.py "$D/S01/sperm-whale-dialogues.csv"
 
 [Result](../theories/current/left-before-click.md) · [Plan](left-before-click/plan.md) · [Expected output](left-before-click/output.txt).
 Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) and the v2 `prh` files of
-[S06](../SOURCES.md#s06-depth-and-posture) for the 11 tags in [inputs.sha256](left-before-click/inputs.sha256), in one directory `D/S06`. Under a minute per command. No manual steps.
+[S06](../SOURCES.md#s06-depth-and-posture) for the 11 tags in [inputs.sha256](left-before-click/inputs.sha256), in one directory `D/S06`. `codas.py` needs the table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `D/s19a.csv`. Under a minute per command. No manual steps.
 
 ```sh
 python3 -m venv "$D/env"
@@ -34328,9 +34328,10 @@ P="$D/env/bin/python"; E=experiments/left-before-click
 "$P" $E/checks.py "$D/clall.txt" "$D/S06"
 "$P" $E/together.py "$D/clall.txt" "$D/S06"
 "$P" $E/recount.py "$D/clall.txt" "$D/S06"
+"$P" $E/codas.py "$D/S06" "$D/s19a.csv"
 ```
 
-`checks.py`, `together.py` and the last two lines of `recount.py` were written after the score. No click times, depths or single delays are printed.
+`checks.py`, `together.py`, `codas.py` and the last two lines of `recount.py` were written after the score. No click times, depths or single delays are printed.
 
 ## Silence or schedule
 

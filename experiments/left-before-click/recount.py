@@ -68,7 +68,7 @@ for limit in (10, 60):
     for day, tags in CLOCK:
         if "d" in tags:
             continue
-        gone = {n: [x + tags[n] for x in leaves(day, n)] for n in tags}
+        gone = {n: [x + tags[n] for x in leaves(day, n) if day + n != "15_078c" or x <= 16316] for n in tags}
         names = sorted(tags)
         count += sum(abs(u - v) < limit for i, a in enumerate(names) for b in names[i + 1:] for u in gone[a] for v in gone[b])
     print(f"pairs of departures within {limit} s of each other: {count}")

@@ -28,7 +28,7 @@ def waits(moves=None):
                         if k == len(own) or own[k] >= nxt or not lo <= leave <= own[k] <= hi:
                             continue
                         j = int((leave + g[x] - g[y]) * fy)
-                        if not 0 <= j < len(py) - 600 * fy or py[j] >= m.SURFACE:
+                        if not 0 <= j < len(py) - 600 * fy or py[j] >= m.SURFACE or j / fy > m.cs.SPAN.get((d, number, y), (0, np.inf))[1]:
                             continue
                         later = dives[y][dives[y] >= j / fy] - (leave + g[x] - g[y])
                         out.append((own[k] - leave, later[0] if len(later) else np.inf))
@@ -47,3 +47,11 @@ null = np.array([cut(waits(lambda k: rng.choice([-1, 1]) * rng.uniform(1200, 540
 for name, g, n in zip(("dives with the companion above 10 m", "companion leaves within 1 min", "later, before the first click",
                        "within 2 min after the first click", "later, within 10 min"), got, null.T):
     print(f"  {name:36s} {g:3d}, by luck {n.mean():4.1f}, as many in {(1 + (n >= g).sum()) / 1000:.3f}")
+
+# The planned chance compares counts, but moved days also have fewer joint starts. So here the share.
+share = []
+for _ in range(999):
+    r = [q for q in m.joint(clicks, lambda k: rng.choice([-1, 1]) * rng.uniform(1200, 5400) if k else 0) if q[3] in tags]
+    share.append(m.gone(r, tags).mean() if r else 0)
+real = m.gone([q for q in m.joint(clicks) if q[3] in tags], tags).mean()
+print(f"  share gone before the first click    {real:.0%}, by luck {np.mean(share):.0%}, as high in {(1 + (np.array(share) >= real).sum()) / 1000:.3f}")

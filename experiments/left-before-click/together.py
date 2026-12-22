@@ -24,6 +24,7 @@ def cases(move=None):
     out = []
     for d in m.DATES:
         g = m.cs.SHARED_CLICKS[d][0]
+        until = {t: m.cs.SPAN.get((d, 0, t), (0, np.inf))[1] for t in g}       # 078c's clock skips: use it only before
         g = {t: o + (move(k) if move else 0) for k, (t, o) in enumerate(g.items())}
         for x in g:
             for y in g:
@@ -36,7 +37,9 @@ def cases(move=None):
                     j = np.searchsorted(dives[y], at)
                     if j == len(dives[y]) or not UP[y][j] <= at:         # companion not up, or its arrival not on the record
                         continue
-                    out.append((d, x + y[-1], dives[y][j] - at, dives[y][j] - UP[y][j], leave - UP[x][i]))
+                    if leave > until[x] or dives[y][j] > until[y]:
+                        continue
+                    out.append((d, x + y[-1], dives[y][j] - at, dives[y][j] - UP[y][j], leave - UP[x][i], y, at - UP[y][j]))
     return out
 
 
@@ -62,6 +65,14 @@ print("stricter: both whales up at once as they were, the companion leaving at a
 for name, k in (("all", stay > 0), ("both stays under 25 min", (stay < 1500) & (first < 1500)), ("a stay of 25 min or more", (stay >= 1500) | (first >= 1500))):
     draw = (rng.random((99999, k.sum())) < np.minimum(60 / stay[k], 1)).sum(1)
     line(f"within 60 s, {name}", k.sum(), draw, (gap[k] < 60).sum())
+stays = {t: dives[t] - UP[t] for t in dives}
+chance, seen = [], 0
+for _, _, g, own, _, y, up in real:         # the companion's other stays that lasted at least as long as this one had when the first whale left
+    other = [s for s in stays[y] if np.isfinite(s) and s != own and s >= up]
+    if other:
+        chance.append(np.mean([s - up < 60 for s in other]))
+        seen += g < 60
+line("within 60 s, stay drawn from its other stays", len(chance), (rng.random((99999, len(chance))) < chance).sum(1), seen)
 print("  by date: " + ", ".join(f"{d} {(gap[day == d] < 60).sum()} of {(day == d).sum()}" for d in m.DATES))
 near = [r for r in real if r[2] < 60]
 print("  first to leave: " + ", ".join(f"{n[2:]} {sum(r[1] == n for r in near)}" for n in sorted({r[1] for r in near})))
