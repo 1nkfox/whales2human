@@ -560,3 +560,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#534](https://github.com/DenisSergeevitch/whales2human/pull/534). No discovery changed. [T-534](theories/current/switch-transfer.md) found no eligible switches on the paired May date after searching all timing competitors. Neither the smaller search nor the two single-tag dates validate the callers.*
 
+*Reviewed 2026-12-21 in [#537](https://github.com/DenisSergeevitch/whales2human/pull/537). No discovery changed. [T-537](theories/failed/short-return.md) missed the required B-time gain and worsened the return margin on every scored development date. The workbook check leaves click counts unresolved.*
+

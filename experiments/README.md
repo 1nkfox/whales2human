@@ -10453,3 +10453,51 @@ excluding March 31. For the optional annotation check, filter
 [S81A](../SOURCES.md#s81a-april-annotations) AllCodas and S19A on Tag
 sw103a and compare codaNUM2018. Only 8045 is absent from S19A.
 
+## Two return times after a short ending
+
+[T-537](../theories/failed/short-return.md) predicts both waits on
+B → A switches with both roles marked again within 8 s.
+[Plan](short-return-plan.md) and [checks](short-return-checks.md).
+Run from the repository root. Tested with Python 3.12.16, NumPy
+2.3.5, xlrd 2.0.1 for May and openpyxl 3.1.5 for the workbook.
+The script checks input hashes. Reuse these versions of
+[S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment) if already available.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/short_return.py "$D" --details
+~~~
+
+Expect 330 and 321 development trials, B gains +.00115034 and
+−.00425740, 316 shared trials, five changed cues and four double
+gap discrepancies in 2,373 eligible development matches.
+
+For `--transfer`, manually place the 17 original
+[S04 worksheets](../SOURCES.md#s04-may-recordings) in `$D/S04/`,
+keeping names like `sw140a_Coda_2.xls`. Use 140a numbers 2, 3, 15,
+16, 140b 11, 12, 13, 14, 25 and 143a 1–7, 9. For `--workbook`
+also get [S81A](../SOURCES.md#s81a-april-annotations). Either
+optional flag works independently.
+
+~~~sh
+mkdir -p "$D/S81A"
+curl -fLsS 'https://drive.usercontent.google.com/download?id=1inSyh4nKBb7OMDxmoIfLDGprkYoWH37f&export=download' -o "$D/S81A/Shane_Annotations.xlsx"
+python3 -I experiments/short_return.py "$D" --details --workbook --transfer
+~~~
+
+Expect four AllCodas rows with matching counts and gaps, 113 and
+112 later pairs, 11 on sw103a, 40 and 8 in May (33 and 8 with
+140a omitted). S01 later order hits stay 75/113.
+
+Each `case` lists date, excerpt, B, A, first subsequent B and A
+row numbers (header = 1), ln q, then three triples for observations,
+history and history plus ln q. Each triple is log seconds to B,
+log seconds to A and A minus B. Gains use the same order. A positive
+gain means lower error. The order breakdown uses observed leads of
+at least 100 ms. Omission ranges in that breakdown keep fits fixed.
+The separate `omit` lines refit. No manual exclusions after loading.
+
