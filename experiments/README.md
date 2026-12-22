@@ -481,6 +481,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1071 · Repeat speed after a gap](slower-retries.md)
 
+[T-1668 · One channel following two California paths](id-driftvoice.md)
+
 [T-1544 · Two adult labels within one coda type](id-cepstrum.md)
 
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
@@ -37463,6 +37465,27 @@ Needs NumPy and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV. Add 
 ```sh
 python3 -I experiments/partner-loss.py "$D/S01/sperm-whale-dialogues.csv"
 ```
+
+## Gulf clocks
+
+[Result](../theories/current/gulf-clocks.md) · [Plan](gulf-clocks/plan.md) · [Expected output](gulf-clocks/output.txt).
+Needs two files of the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) (CC0) in `$D`, renamed: `accessory.csv.zip` (46 MB, [direct link](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content))
+and `gps.csv` ([direct link](https://datarepository.movebank.org/server/api/core/bitstreams/c4d5b47d-1df6-4ffb-a86c-863a09ed1e61/content)). Hashes in [inputs.sha256](gulf-clocks/inputs.sha256). No manual steps.
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy scipy pandas
+P="$D/env/bin/python"; E=experiments/gulf-clocks
+"$P" $E/gulf_clocks.py "$D" --plan
+"$P" $E/gulf_clocks.py "$D"
+"$P" $E/checks.py "$D"
+"$P" $E/after.py "$D"
+"$P" $E/power.py "$D"
+"$P" $E/recount.py "$D"
+"$P" $E/own_clock.py "$D"
+```
+
+Under a minute each. Expect `fitted 28, mirrored 32, zero 27` and p about .79. `after.py` and `power.py` were chosen and written after the score.
 
 ## Left before the click
 

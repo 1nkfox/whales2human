@@ -1541,6 +1541,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1071](https://github.com/DenisSergeevitch/whales2human/pull/1071). No discovery changed. [T-1071](theories/current/slower-retries.md) lacked enough matched repeats to assess slowing after an unfilled gap.*
 
+*Reviewed 2026-12-22 in [#1668](https://github.com/DenisSergeevitch/whales2human/pull/1668). No discovery changed. [T-1668](theories/current/id-driftvoice.md) Supplied return times and stereo paths do not identify individual animals.*
+
 *Reviewed 2026-12-22 in [#1544](https://github.com/DenisSergeevitch/whales2human/pull/1544). No discovery changed. [T-1544](theories/current/id-cepstrum.md) After excluding shared audio, 76.67% trailed rhythm alone at 77.22%.*
 
 *Reviewed 2026-12-22 in [#1411](https://github.com/DenisSergeevitch/whales2human/pull/1411). No discovery changed. [T-1411](theories/current/id-block.md) Logistic gain over timing was positive on three of four dates. A descriptive 95% interval includes zero.*
@@ -2303,6 +2305,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1229](https://github.com/DenisSergeevitch/whales2human/pull/1229). No discovery changed. [T-1229](theories/current/companion-stop.md) asked if a hunting whale stops sooner once its companion falls silent. The frozen rule passed on seven reused dates (1.3 min sooner, p = .038), but its comparison was tilted and shows 0.3 min even when nobody can respond. Fairer comparisons leave 0.8 to 1.2 min (p = .08 to .15). A split found afterwards, dives begun 3 to 15 minutes apart, is a lead for new recordings. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1384](https://github.com/DenisSergeevitch/whales2human/pull/1384). No discovery changed. [Left before the click](theories/current/left-before-click.md) reads departures from pressure. 10 of 14 second whales had left the surface before either of the two clicked, short of the planned 80%. Found after the score: companions left within a minute of each other in 11 of 23 dives, where luck gives 1. This is joint behaviour on five reused dates. No signal was identified, so the progress bar stays where it is.*
+
+*Reviewed 2026-12-22 in [#1669](https://github.com/DenisSergeevitch/whales2human/pull/1669). No discovery changed. [Gulf of California tag clocks](theories/current/gulf-clocks.md) asked if clock errors could hide joint departures of four tagged whales. A fixed error was not shown (p = .79), but the test is fragile and one pair may have one. This is a check of measurement, so the progress bar stays where it is.*
 
 *Reviewed 2026-12-22 in [#1326](https://github.com/DenisSergeevitch/whales2human/pull/1326). No discovery changed. [T-1326](theories/failed/companion-wait.md) asked if a whale stays up longer while its companion still clicks below. It did not: on ten reused dates such stays were 1.2 minutes shorter (p = .009 and .018). The opposite is only a lead. It fails the same rule on stays read from depth and without 2015-03-19, and the clicks cannot be told from the moment the companion comes up. No progress check moves.*
 
