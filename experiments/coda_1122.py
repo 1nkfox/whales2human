@@ -10,7 +10,7 @@ from collections import Counter,defaultdict
 from random import Random
 
 
-def extract(file):
+def extract(file,screen=True):
     if sha256(file.read_bytes()).hexdigest()!='53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45':
         raise ValueError('Wrong S01')
     seen = defaultdict(list)
@@ -30,7 +30,7 @@ def extract(file):
                 counts['interval']+=1
                 continue
             other = seen[d,n]
-            if any(max(abs(x-y) for x,y in zip(g,v))<2_000_000 for v in other):
+            if screen and any(max(abs(x-y) for x,y in zip(g,v))<2_000_000 for v in other):
                 counts['copy']+=1
                 continue
             other.append(g)
@@ -123,6 +123,6 @@ def run(data,first):
 
 
 if __name__=='__main__':
-    panel = extract(Path(sys.argv[1]))
+    panel = extract(Path(sys.argv[1]),screen='--no-screen' not in sys.argv[2:])
     run(panel,False)
     run(panel,True)

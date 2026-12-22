@@ -11,6 +11,7 @@ import sys
 
 
 p = Path(sys.argv[1])
+screen = '--no-screen' not in sys.argv[2:]
 if sha256(p.read_bytes()).hexdigest()!='53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45':
     raise ValueError(p)
 units = defaultdict(set)
@@ -27,11 +28,15 @@ with p.open(encoding='utf-8-sig') as f:
             continue
         gaps = [Fraction(v) for v in r[4:3+int(r[2])]]
         prior = seen[d,len(gaps)]
-        if min(gaps)<=0 or any(all(abs(a-b)*500<1 for a,b in zip(gaps,z)) for z in prior):
+        if min(gaps)<=0:
+            continue
+        if screen and any(all(abs(a-b)*500<1 for a,b in zip(gaps,z)) for z in prior):
             continue
         prior.append(gaps)
         units[r[14]].add(r[15])
         books[r[15],r[13],d.year<2010][d].append(sum(gaps))
+if not screen:
+    print('unfiltered rows',sum(len(rows) for days in books.values() for rows in days.values()))
 for panel in ('main','first'):
     votes = defaultdict(dict)
     for (u,t,early),days in books.items():
