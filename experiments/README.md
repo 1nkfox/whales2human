@@ -5507,6 +5507,41 @@ search and positional CSV parsing recovered all 105 rows and count
 triples, 1,947 error units for each rule (History and Fast), the
 shift range and the adverse example.
 
+## Reusing a test gap
+
+[T-584](../theories/failed/reused-gap.md) · [Plan](reused-gap-plan.md)
+· [Code](reused_gap.py) · [S19A](../SOURCES.md#s19a-retagged-deployment)
+
+From the repository root with Python 3.12.16. Keep data outside
+the tree. The script verifies the CSV checksum.
+
+```sh
+D=$(mktemp -d)
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.3.5
+"$P" -I experiments/reused_gap.py "$D/$f" --details
+```
+
+Each case prints the tag, B's CSV line (header 1), observed gap,
+four forecasts, target lines of affected examples, their controls
+and the original five neighbors, then three more forecasts if
+matched. A dash means absent. All gaps and errors are in ms.
+The first four forecasts hold out one row, hold out the whole
+date, drop the two A gaps on the date split and repeat B's prior
+gap. The next three remove affected rows, remove controls and
+replace only the copied values. The final gain is the difference
+of the first two deletion errors. Expect these date means.
+
+```text
+all equal 613 21.760584 27.333175 28.528688 15.742889
+matched equal 403 21.387819 27.273210 27.461135 13.304710 21.961953 21.838466 21.323603 0.123487
+omit range -0.143200 0.278445
+two-sided flips 6160 8192
+```
+
 ## Next opening
 
 [PR #5](https://github.com/DenisSergeevitch/whales2human/pull/5) uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file) and all 27 [S04](../SOURCES.md#s04-may-recordings) worksheets from [Other recordings](#other-recordings) under the external directory `D`. The script verifies their hashes. No audio or manual reassignment is needed. From the root with Python 3.11+ run

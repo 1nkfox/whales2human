@@ -695,3 +695,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#583](https://github.com/DenisSergeevitch/whales2human/pull/583). No discovery changed. In [T-583](theories/failed/contrary-openings.md), a gain for matching one of two opposite changes reversed on the three later choices. Only 10 development choices survived the three-role pulse check.*
 
+*Reviewed 2026-12-21 in [#584](https://github.com/DenisSergeevitch/whales2human/pull/584). No discovery changed. [T-584](theories/failed/reused-gap.md) found only 0.123 ms advantage for keeping examples that reused the answer. Repeating the prior gap beat the full forecast on 12/14 dates.*
+
