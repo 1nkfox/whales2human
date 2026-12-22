@@ -58,3 +58,13 @@ and to the same forecast after delaying one role one pair in a three-pair
 run (preserves serial pace, breaks contemporaneous alignment). Report
 offset-specific ranks and the number of mutable cases. Keep this diagnostic
 exploratory. No further threshold selection.
+
+## After the stagger check
+
+Aligned vs staggered error was .0464 vs .0503. Check if that direction is
+stable across dates. Compare to a direct own-pace null in the same first
+three three-pair windows per REC. Swap the two successive changes of role
+2 together within each date, enumerate all 2^D choices. This preserves
+each role's observed changes, but drift and asymmetric trends could still
+distinguish the two orders. Descriptive sensitivity, not a random assignment.
+Also print offset-one counts for the rare reversal and movement outcomes.
