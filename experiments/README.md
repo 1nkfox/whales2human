@@ -17730,6 +17730,21 @@ Score order is A, C, motion alone and always reduce. Ranges give
 A minus each rival when omitting blocks. The last coverage tables
 include agreements.
 
+## Hidden starter
+
+[T02 · Hidden starter](../theories/failed/hidden-starter.md) · [Plan](hidden-starter-plan.md)
+
+Run with CPython 3.12 from the repository root. No files to download.
+
+```sh
+python3 -I experiments/hidden_starter.py
+python3 -I experiments/check_hidden.py
+```
+
+Expect 200/200 directed hits each way and 200 false directions.
+The second calculation uses event separation and integer arithmetic.
+It reproduces the delay results (177,22) and at full coverage (182,21).
+
 ## Earlier and later onsets
 
 [T-737](../theories/current/onset-direction.md) · [Plan](onset-direction-plan.md)
