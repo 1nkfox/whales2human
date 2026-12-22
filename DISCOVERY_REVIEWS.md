@@ -2478,3 +2478,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526). No discovery changed. [Who waits?](theories/failed/who-waits.md) asks whether the first of two companions to come up waits or the second hurries. In 19 cases on six reused dates neither is shown (place among its own rests .49, p .55, and .44, p .18). Five pairs left within a minute, where the first had stayed longer and the second had not cut its rest, a lead after the score. No progress check moves.*
 
+
+2026-12-22 · [#1596](https://github.com/DenisSergeevitch/whales2human/pull/1596) · No discovery changed. [T-1596 · Depth band exit](theories/failed/buzz-band-exit.md) lost to movement and buzz history on three of four transfer dates.
