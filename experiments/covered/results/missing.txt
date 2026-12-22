@@ -28,3 +28,4 @@ Listed calls by depth of the tag, between its first and last moment deeper than 
   2 to 200 m: 29.9 h (18%), listed calls 3042, 101.8 per hour
   200 to 400 m: 15.6 h (9%), listed calls 248, 15.9 per hour
   400 to 9999 m: 86.6 h (52%), listed calls 4, 0.0 per hour
+Calls of the second wearer while the first tag was surely worn: covered 30/30, free 140/140, just after 17/17

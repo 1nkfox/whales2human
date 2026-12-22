@@ -99,5 +99,5 @@ hours = sum(h for h, _ in total.values())
 for (lo, hi), (h, n) in total.items():
     print(f"  {max(lo, 0)} to {hi} m: {h:.1f} h ({100 * h / hours:.0f}%), listed calls {n}, {n / h:.1f} per hour")
 w = {t: np.flatnonzero(z > 20)[[0, -1]] for t, z in depth.items()}
-k = r[r.own & (r.depth <= 200) & [w[a][0] <= t <= w[a][1] for a, t in zip(r.a, r.time)]]
+k = r[r.own & (r.depth <= 200) & np.array([w[a][0] <= t <= w[a][1] for a, t in zip(r.a, r.time)])]
 print("Calls of the second wearer while the first tag was surely worn:", ", ".join(f"{q} {int(v.loose.sum())}/{len(v)}" for q, v in k.groupby("kind")))
