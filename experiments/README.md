@@ -31538,6 +31538,25 @@ python3 -I experiments/last_buzz_review.py "$D"         # post hoc checks after 
 Expect `dev`: 3,685 complete buzzes, 243 last, gain +0.002831, 16 of 20 whales. Expect `test`: 231 complete of 336 rows, 19 dives, 10 tags, 19 last buzzes, log loss 0.741226 vs 0.779567, gain −0.038341, bootstrap −0.147312 to +0.022953, 6 of 10 tags, `VERDICT: failed`. The recount uses Newton steps instead of BFGS. It prints a gain of −0.038381 with the same tag signs and the same verdict. The small difference comes from optimizer tolerance. After review, the recount also prints the post hoc results. Without U006 it gives +0.014333 (+0.003277 to +0.026858, 6/9). The event-weighted gain is +0.004028. It then lists the excluded tags U002 (63 buzzes), U003 (19) and U007 (23).
 Post hoc, after the second review, `last_buzz_review.py` reuses the frozen reader and models. Expect: DSWP last buzz longer, faster or deeper than the median of the dive's other buzzes in 160, 77 and 28 of 243 dives (159 longer on the complete rows); 177 of 243 last buzzes with direction code −1 (rising), and 30 of 243 with a code above the others' median, the source of the plan's mistaken "88 %"; 27 of 243 DSWP dives with missing buzz orders (32 missing, 3 not starting at 1) and none in CETI 2024; U006|V009 and U011|V022 as the tested dives without `depth_max_dive_m`, with pauses of 2.23 s and 8.09 s after their last buzz; without those two dives a gain of +0.014671 (+0.003827 to +0.027025, 6/9); and, at the exact optimum of the frozen objective, 0.741159 vs 0.779541, gain −0.038381. The frozen scorer's BFGS stops slightly short of that optimum, so its printed six decimals are not all exact.
 
+## Unanswered codas
+[Result](../theories/failed/unanswered.md) · [Frozen plan](unanswered-plan.md). The input is the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table, kept outside the checkout as `$R`. Both scripts check its SHA-256. Tested with Python 3.13 and NumPy 2.4. The second scorer needs no packages.
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$R"
+python3 -I experiments/unanswered.py --self-test
+python3 -I experiments/unanswered.py "$R" --census      # counts and fading, no cue against outcome
+python3 -I experiments/unanswered.py "$R" --simulate    # the bar for D, about two minutes
+python3 -I experiments/unanswered.py "$R"               # frozen score
+python3 -I experiments/unanswered.py "$R" --variants    # other windows, each date left out
+python3 -I experiments/unanswered.py "$R" --post-hoc    # planted reactions, what the others did
+python3 -I experiments/unanswered_check.py "$R"         # second scorer, paired tags
+```
+Expect 925 forward and 923 backward codas, 21/153 and 48/772 stops forward, 17/139 and 46/784 backward, `F` +0.0793 (p 0.0107), `R` +0.0689, `D` +0.0104 (p 0.7743). The simulation prints a bar of +0.0829. The second scorer prints the same effects and p(D) 0.785 from its own random draws. Without sw061b both give `F` +0.0537 and `R` +0.0737. With dates equal the first scorer prints `F` +0.0209, `R` +0.1224 and `D` −0.1015.
+
+To repeat the coverage check, take `clall.txt` from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and compare each tag's last click with its last coda. Only sw106a has a later coda (31,397 s) than click (27,395 s).
+```sh
+awk '{gsub(/"/,"",$3); if ($3 ~ /^sw1[456]_/ && $2 > m[$3]) m[$3] = $2} END {for (t in m) print t, m[t]}' clall.txt | sort
+```
+
 ## Heard coda and surfacing
 [Result](../theories/failed/heard-coda-surfacing.md) · [Frozen plan](heard-coda-surfacing-plan.md). Inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` (fetched below from GitHub at `aab40e2`) and 21 [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files in `$D/S06`. All are listed in [heard-coda-surfacing.sha256](heard-coda-surfacing.sha256), with paths relative to `$D`. The prh hashes match the Mendeley API listing. The S19A table is not on Mendeley; its hash matches [inputs.sha256](inputs.sha256) and the S19A ledger entry. Python 3.13, NumPy, SciPy, pandas.
 ~~~sh

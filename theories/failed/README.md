@@ -5,6 +5,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-1284 · A companion's sonar moves the start of clicking](sonar-on.md) | +11.7 m on 149 dives, p = .60, interval −25 to +44 m. No gain in forecast error. | Seven of eight starts within 1 s on two tags were one whale's clicks listed twice. Drop shared runs before testing synchrony, and separate callers in raw audio. |
+| [T-1317 · A whale stops calling when nobody answers](unanswered.md) | It stopped after 21/153 unanswered codas and 48/772 answered ones. Read backwards in time the contrast was nearly the same, 17/139 against 46/784 (forward minus backward +.010, p = .77). | Run any "one stops, the other stops" result backwards. Quitting after 5 to 10% of unanswered codas is still possible. Test on synchronized tags with pauses checked in the audio. |
 | [T01 Peak placement](peak-placement.md) | Buzz timing saved .000050 vs own history, below .0005 | Test against verified arrival times. |
 | [T-515 · Size of the repeat adjustment](buzz-ceiling.md) | Even the best common symmetric adjustment in hindsight gained .000396 against .001 required. | Compare against B alone on new pairs. |
 | [T01 · Clock agreement and feeding buzzes](buzz-agreement.md) | Gain .000817 against .001 required. All 81 clock settings fell short. | Measure arrivals, prey and B's activity before either candidate minute. |
