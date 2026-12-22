@@ -814,6 +814,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#340](https://github.com/DenisSergeevitch/whales2human/pull/340). No discovery changed. [T-340](theories/current/azores-decoys.md) found a small advantage over Azores substitutes but inconsistent evidence for precise timing.*
 
+*Reviewed 2026-12-21 on [#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256). **One finding added**: [hunting whales spread out side by side](discoveries/side-by-side.md), exploratory. It held in a later season, nearly all of it at one site, also with a course taken only from other recordings. Whales from different days reach a quarter of the score. One Bahamas encounter did not settle it. The progress bar does not move, because a formation is not a response.*
+
 *Reviewed 2026-12-20 in [#342](https://github.com/DenisSergeevitch/whales2human/pull/342) by @ildarshidullin-png. No discovery changed. [T-342](theories/current/sonar-restart.md) · Four usable cues do not resolve the post-sonar forecast. The published findings concern different endpoints.*
 
 *Reviewed 2026-12-20 in [PR #344](https://github.com/DenisSergeevitch/whales2human/pull/344). No discovery changed. The [measured-distance check](theories/failed/measured-companion.md) changes the companion order in a reused trio but does not rescue the prediction.*
