@@ -8,6 +8,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | --- | --- |
 | [T-525 · Sustained roll](side-roll.md) | New paired recordings with both opening rhythms and enough banks from near level. |
 | [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
+| [T-667 · Long pauses and speaker credits](long-gap-support.md) | Localize both callers around a 4–8 s gap. None of the ten cases from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) has reciprocal wearer credits on two tags. |
 | [T01 · Dive intentions](dive-intention.md) | New recordings before either whale turns. Our [two-tag check](paired-descent.md) found only one eligible fast opening. The [one-minute test](one-minute-departure.md) also needs new encounters. Continuous audio would let us [check for missed calls](annotation-coverage.md). |
 | [T01 · Prior depth and a long stay](calf-stay.md) | Match recipient depth, motion and recorded arrivals. The two speed errors occurred at 589 and 890 m. |
 | [T02 · Shared rhythm](shared-rhythm.md) | A timing prediction that works before the second voice enters. Test [starts before click two](first-beat.md) with both whales localized. Check the [two-buoy test](array-pace.md) with independent locations. Check [near arrivals](pacific-arrival.md) on assigned pairs. Check [quick second clicks](paired-opening.md) independently. Check the [level test](bottom-pressure.md) with independent pulse labels. Separate [Guadeloupe paths](guadeloupe.md) on an array. Verify [Bahamas echoes](bahamas-echo.md) across receivers. Check [short leads](close-lead.md) with known source locations. Check the [return clock](return-clock.md) on new encounters. See [Hawaii pace](hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused. |
@@ -115,5 +116,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-647 Prior delay](prior-delay.md) | Seek switches and repeats in the same paired recordings on several dates. None of six retained recordings had both. |
 | [T-659 · Paired clan labels](clan-pairs.md) | Compare earlier timing references with their midpoint on independently assigned repertoires in new areas. |
 | [T-663 Paired endings](paired-ending.md) | Seek several dates with both outcomes in the same direction. Final gap ratio won five of nine comparisons on one date. |
+| [T-677 · Stereo delay and level](stereo-lead.md) | Obtain calibrated stereo recordings with verified timing and at least 12 changed forecasts across independent deployments. |
+| [T-679 · Spectral runs](streak.md) | Test new dates with labels computed on truncated audio. |
+| [T-680 · Opening shapes across areas](crossclan.md) | Test new encounters with clan labels assigned without using target repertoires. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

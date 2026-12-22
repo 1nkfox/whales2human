@@ -805,3 +805,35 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#663](https://github.com/DenisSergeevitch/whales2human/pull/663). No discovery changed. [T-663 Paired endings](theories/current/paired-ending.md) had one informative date and lost its fitted gain after controlling for turns.*
 
+*Reviewed 2026-12-21 in [#664](https://github.com/DenisSergeevitch/whales2human/pull/664). No discovery changed. [Opening width](theories/failed/opening-width.md) lost in both samples and conditions on a return already started. It cannot explain W03 coordination.*
+
+*Reviewed 2026-12-21 in [#665](https://github.com/DenisSergeevitch/whales2human/pull/665). No discovery changed. [Controlled mixtures](theories/failed/lag-switch.md) can move a four-click lag but miss the predicted rate on both dates. They do not establish the cause of [disagreement between recorders](discoveries/pulse-views.md).*
+
+*Reviewed 2026-12-21 in [#666](https://github.com/DenisSergeevitch/whales2human/pull/666). No discovery changed. [T-666](theories/failed/righting.md) lost to constant bank on reused observations and depended on one disputed date. No listener or progress check changes.*
+
+*Reviewed 2026-12-21 in [#667](https://github.com/DenisSergeevitch/whales2human/pull/667). No discovery changed. [T-667](theories/current/long-gap-support.md) found no reciprocal wearer credits among ten long-gap cases. This limits a planned listener test and leaves the progress bar unchanged.*
+
+*Reviewed 2026-12-21 in [#668](https://github.com/DenisSergeevitch/whales2human/pull/668). No discovery changed. [T-668](theories/failed/both-return.md) fails its development forecast conditional on observing both returns. Only four later cases and no verified listeners.*
+
+*Reviewed 2026-12-21 in [#669](https://github.com/DenisSergeevitch/whales2human/pull/669). No discovery changed. [T-669 Turn memory](theories/failed/turn-memory.md) lost to always switching by date and varied with spacing controls.*
+
+*Reviewed 2026-12-21 in [#671](https://github.com/DenisSergeevitch/whales2human/pull/671). No discovery changed. The [opening after a pause](theories/failed/restart.md) test failed on two archives. It forecasts spacing after click five. Existing ending and click-count results stand.*
+
+*Reviewed 2026-12-21 in [#674](https://github.com/DenisSergeevitch/whales2human/pull/674). No discovery changed. [Coda label disagreement](theories/failed/label-dispute.md) failed its predicted direction on nine reused dates.*
+
+*Reviewed 2026-12-21 in [#675](https://github.com/DenisSergeevitch/whales2human/pull/675). No discovery changed. [Reducing every forecast](theories/failed/upper-smooth.md) outperformed waiting for both marks on one Gulf trio.*
+
+*Reviewed 2026-12-21 in [#676](https://github.com/DenisSergeevitch/whales2human/pull/676). No discovery changed. The [unfamiliar openings](theories/failed/unseen.md) test missed its gain threshold and reversed after a site exclusion. Inventory coverage gives no new evidence on the listener or ending stages.*
+
+*Reviewed 2026-12-21 in [#677](https://github.com/DenisSergeevitch/whales2human/pull/677). No discovery changed. [Stereo delay and level](theories/current/stereo-lead.md) had four usable changes on one recorder and cannot establish a relation across encounters.*
+
+*Reviewed 2026-12-21 in [#679](https://github.com/DenisSergeevitch/whales2human/pull/679). No discovery changed. The [spectral runs](theories/current/streak.md) test concerns retrospective code changes. It missed the bootstrap and shuffle criteria and cannot establish a real-time forecast.*
+
+*Reviewed 2026-12-21 in [#680](https://github.com/DenisSergeevitch/whales2human/pull/680). No discovery changed. The [opening shapes across areas](theories/current/crossclan.md) test compares archival labels that can encode repertoire. Independent clan assignment is missing. Neither an online forecast nor a listener response is established.*
+
+*Reviewed 2026-12-21 in [#681](https://github.com/DenisSergeevitch/whales2human/pull/681). No discovery changed. [Intervening starts and spectral drift](theories/failed/shape-return.md) failed the stated direction and accuracy tests on reused days.*
+
+*Reviewed 2026-12-21 in [#683](https://github.com/DenisSergeevitch/whales2human/pull/683). No discovery changed. [Pitch before an onset](theories/failed/crest.md) used overlapping data. Brier error rose at both signs on 886 pairs.*
+
+*Reviewed 2026-12-21 in [#684](https://github.com/DenisSergeevitch/whales2human/pull/684). No discovery changed. [T-684](theories/failed/opening-memory.md) lost to repetition on reused calls. Neither apparent return verified on separate paired tags and the timer gain reversed without March 2. The [S04 audio audit](theories/failed/opening-voice.md) leaves both disputed calls unresolved. It concerns a different sequence from W03 and does not change the earlier pulse measurements. No progress check changed.*
+

@@ -286,5 +286,17 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-658 · One row becomes two](row-splice.md) | No exact join among 181 missing whole matches. Only one eligible by count and pause. | Localize the two marks that change the overlap sign. |
 | [T-660 · Calibrated lag windows](lag-window.md) | Extrapolating two prior offsets missed 12/36 later marks vs 6/36 for holding the last offset. | Check per-date coverage on new synchronized pairs with independent source paths. |
 | [T-662 · Heading audit](heading-audit.md) | Target substitution switched 8.35% of winners by date, below 10%, then 32.73% later. | Match initial tilt and tempo. Keep axis turns distinct from heading. |
+| [T-664 · Opening width](opening-width.md) | Using an intervening change in pace raised interval loss by 0.93 and 0.18 ms. | Compare independently tracked callers with movement and noise history. |
+| [T-615 · One competing click](lag-switch.md) | One added click pulled the four-click estimate to both delays in 2.82% and 0.84% of trials, below 10%. | Check whether repeated interference preserves the measured rhythm and compare independent receivers. |
+| [T-666 · Opening changes predict righting](righting.md) | Date-mean squared error fell from 66.19 to 57.42 deg² but holding bank constant gave 56.15. | Balance wearer groups and verify the disputed date independently. |
+| [T-668 · If both return, which comes first?](both-return.md) | Opening similarity raised error on 77 pairs. Four later pairs. | Avoid reuse and localize three sources. |
+| [T-669 Turn memory](turn-memory.md) | 59.33% by date vs 64.35% always switching. Only 39/174 segments could change score under fixed transition counts. | Check both date weighting and local spacing. |
+| [T-671 · Opening after a pause](restart.md) | Steady timing beat the opening ratio .307233 to .474674 on 815 S02 calls and .255130 to .394944 on 60 S03 calls. | Check independently marked continuations, including short gaps and overlaps. |
+| [T-674 · Coda label disagreement](label-dispute.md) | Brier loss fell from 0.051669 to 0.051127 on 723 codas but the coefficient was negative in every fold. | Ask blind raters to classify the same localized recordings including uncertain and mixed cases on new dates. |
+| [T-675 · Steadier movement above two marked tracks](upper-smooth.md) | Reducing every forecast beat waiting for both marks, 33.83 vs 36.41 m error. | Compare equal-length windows on independent trios. |
+| [T-676 · Unfamiliar openings](unseen.md) | Adding entropy reduced absolute error from .102057 to .100020 on 43 later dates. Excluding GAL it rose from .096365 to .098735. | Collect balanced, independently dated inventories across sites. |
+| [T-681 · Intervening starts and spectral drift](shape-return.md) | Mean absolute error was 0.0282608 from history and 0.0282622 with the cue. All 11 fitted coefficients were negative. | Use new localized encounters with source angle measured independently and match prior spectral movement before forecasting. |
+| [T-683 · Pitch before an onset](crest.md) | Brier error rose at both signs on 886 pairs. Retire the cue and check calibrated axes on independent tags. |
+| [T-684 · Retrieving a call length](opening-memory.md) | 90 absolute clicks of error vs 83 repeating the last length across 61 returns. | Neither of two timed returns verified. [Raw audio](opening-voice.md) leaves the history disputed. Seek independent localization. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
