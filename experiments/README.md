@@ -404,6 +404,33 @@ python3 -I experiments/wearer_physics_check.py --tsv experiments/wearer-physics-
 python3 -I experiments/wearer_physics_stereo_diag.py --tsv experiments/wearer-physics-rows.tsv --s19a "$D/dswp-2014-2016-retagged-maor-2025.csv" --work-dir "$D"
 ```
 
+## T-1429 · Vertical-stereo click-rate coupling (PASCAL 2016 + CCES 2018)
+
+[Failed theory](../theories/failed/california-rate-coupling.md) · [Frozen plan](california-rate-coupling-plan.md) · [Manifest](california-rate-coupling-manifest.tsv) · [Derived pairs](california-rate-coupling-pairs.jsonl) · [Derived table](california-rate-coupling-rows.tsv) · [File counts](california-rate-coupling-files.tsv) · [Archive SHA-256](california-rate-coupling-archives.sha256)
+
+Exact offline click-shift replay (`~12.3 s`, zero downloads; reads the committed derived click times and 1-s noise bins in `california-rate-coupling-pairs.jsonl`, cross-checks `california-rate-coupling-rows.tsv`, and verifies the 64 archive hashes):
+
+```sh
+python3 -I experiments/california_rate_coupling_replay_table.py
+```
+
+Expect `64` SHA-256 entries, `148` ordered pairs, `4,008` derived rows:
+- `P1_UNTOUCHED`: `4` d, `490` win, `r_obs −0.073948`, `Δ_r −0.061946` (`p_shift 0.4910`, `p_date 0.1573`), `LODO gain +0.007942`, `burst −0.1065`
+- `P2_DISJOINT_DENSE`: `7` d, `3,518` win, `r_obs −0.024965`, `Δ_r −0.023050` (`p_shift 0.7000`, `p_date 0.5776`), `LODO gain −0.000497`, `burst −0.1611`
+- `P2_WITHOUT_2018_08_01`: `6` d, `3,440` win, `r_obs −0.005973`, `Δ_r +0.001460` (`p_shift 0.9780`, `p_date 0.9774`), `LODO gain −0.000513`, `burst −0.0775`
+- `ALL_POOLED_DESCRIPTIVE`: `11` d, `4,008` win, `r_obs −0.042777`, `Δ_r −0.035585` (`p_shift 0.4930`), `LODO gain −0.000586`
+- `ALL_WITHOUT_2018_08_01`: `10` d, `3,930` win, `r_obs −0.033163`, `Δ_r −0.025862` (`p_shift 0.6300`), `LODO gain −0.000679`
+
+To rerun from the public NOAA/NCEI GCS FLACs (streams one file at a time, peak disk `< 65 MB`, deletes each FLAC immediately; requires `numpy`, `scipy`, and `ffmpeg`):
+
+```sh
+python3 -I experiments/california_rate_coupling.py --selftest
+python3 -I experiments/california_rate_coupling.py --manifest experiments/california-rate-coupling-manifest.tsv --out-dir "$D/run1"
+python3 -I experiments/california_rate_coupling_check.py --selftest
+python3 -I experiments/california_rate_coupling_check.py --verify-stats experiments/california-rate-coupling-pairs.jsonl --compare-summary "$D/run1/summary.json"
+python3 -I experiments/california_rate_coupling_check.py --check-raw experiments/california-rate-coupling-manifest.tsv --ref-stats experiments/california-rate-coupling-files.tsv --max-files 6
+```
+
 ## Non-wearer pulse-interval clusters before descent (T-1416)
 
 [Report](../theories/current/quorum-descent.md) · [Frozen plan (unchanged)](quorum-descent-plan.md) · [Primary scorer (unchanged)](quorum_descent.py) · [Zero-shared-code checker](quorum_descent_check.py) · [Post-hoc check](quorum_descent_posthoc.py) · [Offline replay](quorum_descent_replay_table.py) · [Derived table](quorum-descent-rows.tsv) · [SHA-256 manifest](quorum-descent-archives.sha256)
