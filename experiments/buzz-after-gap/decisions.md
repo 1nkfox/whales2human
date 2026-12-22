@@ -58,3 +58,7 @@
    evidence of proximity. Refit the count comparator leaving out each
    whole 2019 pair in turn. Keep the same test rows, reported clocks,
    ramp and score. Show all four as diagnostics whatever the sign.
+9. Removing 241, 244/245, 255 or 259 gave −.000294, −.000216,
+   −.000137 and −.000247 nats respectively, always one group ahead.
+   No single training pair explains the failure. Stop here. A test
+   of hearing needs new, independently localized encounters.

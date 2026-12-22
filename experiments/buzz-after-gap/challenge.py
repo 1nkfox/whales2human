@@ -51,6 +51,26 @@ def background(rows, shift, wq):
     return m
 
 
+def refits(folder, primary):
+    """Does one training pair explain the nominal failure? Keep every test case."""
+    tags = check["read"](folder)
+    train = check["join"](tags, check["FIT"], False)
+    x = np.stack(primary.f)
+    inc = BETA*primary.step/4
+    for omit in [None, *check["FIT"]]:
+        subset = train if omit is None else train[~train.b.isin(omit.split())]
+        wh, bh = check["model"](subset, 8, "y")
+        wq, bq = check["model"](subset, 17, "x")
+        rows = primary.assign(h=expit(x[:, :8] @ wh+bh), q_base=x[:, :15] @ wq[:15]+bq,
+                              sign=1)
+        m = background(rows, 0, wq)
+        if omit is None:
+            np.testing.assert_allclose(m, primary.m, rtol=0, atol=1e-10)
+        rows["gain"] = rows.y*inc - np.log1p(m*np.expm1(inc))
+        means = rows.groupby(["group", "b", "br"]).gain.mean().groupby(level=0).mean()
+        print("omit training", omit, "fit size", len(subset), means.to_dict(), "mean", means.mean())
+
+
 def free_strength(m, inc, y, wt):
     """Tangent intercept, allowing this pair its own nonnegative multiplier."""
     def slope(v):
@@ -128,6 +148,9 @@ def clocks(d, wq):
 
 
 if __name__ == "__main__":
-    data, coef = check["verify"](*map(Path, sys.argv[1:]))
-    influence(check["recount"](data))
+    folder, path = map(Path, sys.argv[1:])
+    data, coef = check["verify"](folder, path)
+    primary = check["recount"](data)
+    influence(primary)
+    refits(folder, primary)
     clocks(data, coef)
