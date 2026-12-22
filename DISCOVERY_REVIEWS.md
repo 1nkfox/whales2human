@@ -761,3 +761,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#635](https://github.com/DenisSergeevitch/whales2human/pull/635). No discovery changed. [Hidden starts](theories/failed/ring.md) use complete seven-click annotations. This offline comparison tests neither W01's longer sequences nor W04's length forecast.*
 
+*Reviewed 2026-12-21 in [#636](https://github.com/DenisSergeevitch/whales2human/pull/636). No discovery changed. [One new mark](theories/current/fifth-stream.md) tests agreement with worksheet grouping on two reused dates. Past assignments were provided and independent caller labels are missing. No progress check changes.*
+

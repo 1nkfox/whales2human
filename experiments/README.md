@@ -14929,3 +14929,25 @@ test CSV line (header 1) with all winning offsets for the four rules.
 Each digit denotes one possible start, 0 for the original first gap
 and 5 for the last. Multiple digits in one column mark a tie.
 
+## One new mark
+
+[T-636](../theories/current/fifth-stream.md) · [Plan](fifth-stream-plan.md) ·
+[Post hoc checks](fifth-stream-checks.md). Put all 27 first-sheet
+workbooks and corresponding mono 60 kHz FLACs from
+[Gubnitsky et al., S04](../SOURCES.md#s04-may-recordings) in
+`$D/S04` as listed in [inputs.sha256](inputs.sha256) and
+[may-audio.sha256](may-audio.sha256). The script verifies both lists
+for S04. Requires Python 3.11+, NumPy, xlrd and ffmpeg on PATH.
+
+~~~sh
+python3 -I experiments/fifth_stream.py "$D" --details
+~~~
+
+Expect `all 127 112 102 114 120 110` and `disagree 36 22 12 30 30 20`.
+After N, the columns count level, rhythm, shape, shape on disagreement
+and earlier shape on disagreement. The same order applies to each
+five-letter prediction. A and B are the first two history rows in
+order of appearance, X is a different target. C and W flag clipping
+and weak peaks. Omit `--details` to print only combined errors before
+the summaries. No manual assignment.
+
