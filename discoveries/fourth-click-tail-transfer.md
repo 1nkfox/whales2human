@@ -1,6 +1,6 @@
 # W04 · The late rhythm of the sevens recurs on other recordings
 
-@makifag · PR pending · parent [W04](fourth-click.md) · follows [#1289](https://github.com/DenisSergeevitch/whales2human/pull/1289) · 2026-12-22
+@makifag · [#1319](https://github.com/DenisSergeevitch/whales2human/pull/1319) · parent [W04](fourth-click.md) · follows [#1289](https://github.com/DenisSergeevitch/whales2human/pull/1289) · 2026-12-22
 
 **Sharp calls that reach seven clicks keep the same late rhythm in Caribbean recordings from 1981 to 2023.** We fixed 30 such calls from Dominica 2014–2015 as a library. Twelve calls from eight other dates lie close to it (T = .080), as do most of the ten from the 2023 birth (T = .057). Merges of two voices, and intact calls with other openings, lie much farther away. This speaks against accidental merging as the main source of these sevens.
 
