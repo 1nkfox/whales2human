@@ -189,3 +189,30 @@ unverified. Recount keys and both errors independently from source.
 Planned replay: `python3 -I experiments/wait-count/score.py "$D/S01.csv" "$D/S19A.csv" "$D/decisions.csv"` (Python 3.11+ and NumPy). Use the same
 arguments with `check.py` to verify the two main comparisons. Both inputs
 must match [inputs.sha256](inputs.sha256); keep details outside Git.
+
+## Review amendment: disputed credits
+
+2026-12-22 · [Maintainer feedback on the draft](https://github.com/DenisSergeevitch/whales2human/pull/1327#pullrequestreview-6460337982).
+This amendment follows the original scores (148 issues, 109 scored;
+71 scored under lockout). It is **post hoc**, before the screened rerun.
+The reviewer supplied possible duplicate counts and an estimate of 92
+issues, 71 scored. The fixed-time check was already secondary. Report it
+as **descriptive only**, without choosing a minimum date size now.
+
+- Before selecting the frozen first views, compare all S01 role-1 rows
+  of at least three clicks on different tags of the same S19A date. Flag
+  **both** rows of every equal-count pair with every corresponding gap
+  within 2 ms (inclusive, no clock alignment, no best-match selection).
+  Keep one- and two-click marks as before; no reliable pattern check there.
+- Delete flagged rows on all views before rebuilding history, competing
+  starts, features and targets. Keep the original primary tag per day.
+  Report `screen` (every issue) and `screen_lock` (10 s issue lockout in
+  the same REC, including issues without follow-up). Keep `fixed` and
+  `lock` for comparison. Show issues, scored targets and exclusions by
+  date, count lost, gained and retargeted issues, and verify both screened
+  fits independently. Repeat the date/row weighting diagnostic. The filter
+  itself uses whole annotations and can bridge a removed mark. It is not
+  available in real time and cannot certify a wearer.
+- The 1,281-transition benchmark refers to anonymous labels, not to
+  tag wearers. Do not change that question or promote a challenge result.
+  No observations or settings are reserved for confirmation.
