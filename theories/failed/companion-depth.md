@@ -7,6 +7,7 @@ the companion was deeper. Other hunts of the same companion that day gave 9 m (p
 **Then we tried a hunt nobody could have heard yet.** In 90 of these dives the companion had not started its next hunt when the first whale left the surface.
 That later hunt told more, 47 m per 100 m. The one just heard told nothing on the same 90 dives, −1 m.
 A cue that works better before it exists is not a cue.
+The other 47 dives have no later hunt to compare. There the hunt just heard did tell more than chance (54 m against 20 m, p = .003), so [this check cannot speak for them](#the-other-47-dives).
 
 **What is left is a depth the two whales share.** They go shallower or deeper together over the hours. Allow each day a steady drift and the latest hunt
 no longer stands out (p = .16). Food at a common depth, or whales that keep together below, would both do this. We cannot tell which.
@@ -63,6 +64,16 @@ All of this was chosen after the score.
 The next hunt wins without any one date (+0.44 to +0.52, against −0.12 to +0.19 for the latest). Among hunts begun more than 15 minutes later the lead is smaller and could be chance.
 The rows overlap, because a listener can have several companions.
 
+<a id="the-other-47-dives"></a>**The other 47 dives point the other way.** @yesetsissenov noticed this [in review](https://github.com/DenisSergeevitch/whales2human/pull/1369), and we get the same. All of the planned slope sits where the companion had no later hunt that we could use.
+
+| Dives | Latest hunt | Its other hunts of that day | p | p with a drift for each date |
+| --- | ---: | ---: | ---: | ---: |
+| 90 with a later hunt | −0.01 | −0.01 | .49 | .51 |
+| **47 without one** | **+0.54** | +0.20 | **.003** | .07 |
+
+This holds without any one date (+0.43 to +0.88). It does not rescue the theory: the split was made after the score, random splits of the same size differ as much in 6% of cases, and a drift takes most of it away.
+But the check that retired the theory could not be run on these dives.
+
 **One trap.** A companion's later hunt might also follow the listener's. So +0.47 does not prove a shared food layer.
 But if whales followed the last hunt they heard, the latest hunt should have told something on these 90 dives too.
 
@@ -87,7 +98,7 @@ and the same −0.009 and +0.471 for the 90 dives. The same agent wrote both.
 
 ## What this does not say
 
-- **A small pull stays possible.** The test would miss 0.1 most of the time, and 90 dives are few.
+- **A small pull stays possible.** The test would miss 0.1 most of the time, 90 dives are few, and the other 47 lean towards a pull.
 - **Nobody measured hearing** or the distance between the whales.
 - **Drift is not explained.** Prey that moves through the day, the sea floor under a travelling group and whales that keep in touch below would look alike. [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) finds neighbours at similar depths in the same minute on a different kind of recording. How long that lasts is not shown there.
 - **Independence.** All dates are reused, and two of the whales each wore a tag on two dates.

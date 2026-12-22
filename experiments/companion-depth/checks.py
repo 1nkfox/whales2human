@@ -1,6 +1,6 @@
 """Attempts to break the score. All chosen after it was known.
 
-python -I checks.py clall.txt neighbours | cases | trend | planted
+python -I checks.py clall.txt neighbours | cases | trend | planted | rest
 """
 import sys
 from pathlib import Path
@@ -157,3 +157,27 @@ elif part == "planted":
             hits += cd.tail(b, cd.slope(y, Z, R, w)) <= .05
             est.append(b)
         print(f"shared drift with SD {drift:2d} m per hour, nobody listens: mean slope {np.mean(est):+.3f}, p <= .05 in {hits / 2:.0f}%")
+elif part == "rest":
+    # Raised by @yesetsissenov in review: what do the dives without a later hunt of the companion say?
+    after, R = lagged(1), cd.draws(S, "rotated", 4999, 1)
+    hour = np.zeros((len(S.y), len(cd.CLOCK)))
+    for i, d in enumerate(cd.CLOCK):
+        m = S.date == d
+        hour[m, i] = (S.when[m] - S.when[m].mean()) / 3600
+    with_next = np.isfinite(c) & np.isfinite(after)
+    rest = np.isfinite(c) & ~np.isfinite(after)
+    for name, m in ("a later hunt of the companion", with_next), ("no later hunt", rest):
+        w, Z = cd.weights(S.date[m]), cd.own(S.y[m], S.h1[m], S.m3[m])
+        for label, X in ("", Z), (", a trend for each date", np.column_stack([Z, hour[m]])):
+            b, null = cd.slope(S.y[m], X, c[m], w)[0], cd.slope(S.y[m], X, R[:, m], w)
+            print(f"{name + label:53s} cases {m.sum():3d}, dates {len(np.unique(S.date[m])):2d}  latest {b:+.3f}  rotated {null.mean():+.3f}  p1 {cd.tail(b, null):.4f}")
+    for d in np.unique(S.date[rest]):
+        print(f"  no later hunt, without {d}: latest {fit(rest & (S.date != d), c)[0]:+.3f}")
+    gap = fit(rest, c)[0] - fit(with_next, c)[0]
+    rng, all_, out = np.random.default_rng(6), np.flatnonzero(rest | with_next), []
+    for _ in range(4999):
+        pick = np.zeros(len(S.y), bool)
+        pick[rng.choice(all_, rest.sum(), replace=False)] = True
+        out.append(fit(pick, c)[0] - fit((rest | with_next) & ~pick, c)[0])
+    out = np.abs(out)
+    print(f"the two groups differ by {gap:+.3f}. Random splits into {rest.sum()} and {with_next.sum()} differ as much in {100 * (1 + (out >= abs(gap)).sum()) / 5000:.1f}%")

@@ -11300,7 +11300,7 @@ Python 3.11 or newer with NumPy 2.5.5 (`P`). The second program needs no package
 ```sh
 "$P" -I experiments/companion-depth/companion_depth.py "$D/S429C/clall.txt" --plan
 "$P" -I experiments/companion-depth/companion_depth.py "$D/S429C/clall.txt"
-for part in neighbours cases trend planted; do "$P" -I experiments/companion-depth/checks.py "$D/S429C/clall.txt" $part; done
+for part in neighbours cases trend planted rest; do "$P" -I experiments/companion-depth/checks.py "$D/S429C/clall.txt" $part; done
 "$P" -I experiments/companion-depth/recount.py "$D/S429C/clall.txt"
 ```
 
