@@ -18,3 +18,13 @@
    Check the largest possible improvement if each pair could have its
    own strength in hindsight. These are diagnostics of the same failed
    rule. No refitting or new test set.
+4. The independent forward join and neighbour calculation agreed on
+   all 3,258 rows across three clock settings, including all 1,084
+   primary rows. Gain for 11 alone was +.00009146, below the cost
+   of −.00013888 for 00. Even separate best weights would save only
+   .00007456 on the full score.
+5. Post hoc challenge to the 11 component. Keep the four forecasts
+   fixed. Check binary C minus F for 11 after removing each pair,
+   at the stricter .5 limit, under the same rotations and across
+   the 81 clock settings. This can only qualify the descriptive
+   component. The planned four-outcome rule is retired.
