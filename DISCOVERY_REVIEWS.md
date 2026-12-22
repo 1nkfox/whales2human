@@ -1701,5 +1701,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1040](https://github.com/DenisSergeevitch/whales2human/pull/1040). No discovery changed. The [recurrence study](experiments/recurrence-power.md) bounds power over disjoint schedules for a specified recurrence comparison. The design failed before scoring the association.*
 
-*Reviewed 2026-12-22 by @aklto, PR pending (no number yet). No discovery changed. The [S62R seven-click audio check](theories/current/remote-sevens.md) is unresolved under its plan (7 of 9 sharp sevens unresolved), so #1058 stays inconclusive. #1058's own rule would read "merged calls"; the plan, frozen before measuring, does not count unresolved rows as merged.*
+*Reviewed 2026-12-22 by @aklto, [#1178](https://github.com/DenisSergeevitch/whales2human/pull/1178). No discovery changed. The [S62R seven-click audio check](theories/current/remote-sevens.md) is unresolved under its plan (7 of 9 sharp sevens unresolved), so #1058 stays inconclusive. #1058's own rule would read "merged calls"; the plan, frozen before measuring, does not count unresolved rows as merged.*
 
