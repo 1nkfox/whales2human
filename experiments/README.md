@@ -181,6 +181,7 @@ python3 -I experiments/closing.py --dominica "$D/S01/sperm-whale-dialogues.csv"
 ```
 
 Expect **115 eligible**, 41 without a forecast, **71/74** correct within two clicks. With close same-date comparisons, the result is 52/54 versus 32.67 expected. The exact one-click forecast gives 34/54 versus 7.83. Compare the [Pacific reversal](../theories/failed/one-click-left.md).
+W03 public-label qualification (2026-12-22): the funnel, geography and tag-own-19 checks for discoveries/paired-starts.md on the pinned public S01 table (same rows W01 was chosen on); three stdlib scripts + three notes under experiments/ w03-* (see the PR body text). Reproduce: python3 -I experiments/w03-part1-funnels.py "$D/S01/sperm-whale-dialogues.csv".
 
 The [paired arrival audit](arrival-review.md) checks two alternative assignments in the May recordings and keeps the original marks.
 
