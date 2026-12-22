@@ -202,6 +202,24 @@ def without(tag, drop):
     return t
 
 
+def coverage(tags):
+    """Where the near codas lie: over a coda of the wearer; between two of its codas in a bout, with a known beat or
+    not; in a bout of the wearer but before its first or after its last coda; in a bout without the wearer."""
+    out = np.zeros(5, int)
+    for t in tags:
+        full, beat = ~np.isnan(t.end), hb.usual(t.start, t.bout) if len(t.start) > 1 else np.zeros(0)
+        for (x, y), bout in zip(t.others[~t.far], t.their_bout[~t.far], strict=True):
+            i = np.searchsorted(t.start, x, "right") - 1
+            inside = 0 <= i < len(t.start) - 1 and t.bout[i] == t.bout[i + 1] == bout
+            if ((t.start[full] <= y) & (t.end[full] >= x)).any():
+                out[0] += 1
+            elif inside:
+                out[2 if np.isnan(beat[i]) else 1] += 1
+            else:
+                out[3 if (t.bout == bout).any() else 4] += 1
+    return out
+
+
 def describe(cohorts):
     for name, tags in cohorts.items():
         near = [p[p[:, 0] == 0] for p in map(places, tags)]
@@ -219,6 +237,10 @@ def describe(cohorts):
             + "; ".join(
                 "{:.2f} {:.2f} {:.2f}".format(*np.percentile(x.sum(1), (25, 50, 75))) for x in (own, far, every)
             )
+        )
+        where = coverage(tags)
+        print(
+            f"  near codas: {where[0]} overlap the wearer; between two of its codas {where[1]} with a known beat, {where[2]} without; {where[3]} before its first or after its last coda of a bout; {where[4]} in bouts without it"
         )
         print(
             "  by tag, near codas on the beat (tags with 5 or more): "
