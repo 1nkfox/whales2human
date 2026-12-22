@@ -68,5 +68,6 @@ course, and the group's course forecasts the recipient. Any test of a response i
 - **The Bahamas tracks have no outside check yet.** Another team published five tracks of the same encounter ([S185B](../SOURCES.md#s185b-bahamas-tracks)). We could not reach them from here and have not compared.
 - **Overlap with earlier work.** [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) by @rskvazh was the first recipient test on these landers. It asked whether a whale's direction bends after a neighbour speeds up or pauses, and found no bend.
   Fifteen of its files are in this test ([T-1060](../theories/failed/adeon-3d-listener.md)). Without them, and without CHB, the value is +0.162 (0.031 to 0.244) and the gain 7.2% (2.9 to 9.6).
+  [T-1152](../theories/current/adeon-onsets.md) by @weals-theater read other clips from the same recorders. It asked whether a speed-up on one track is followed by one on another, and had too few cases.
 
 [Commands](../experiments/README.md#shared-course) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) · [Three-whale clock study in Norway, T-95](../theories/failed/shared-foraging.md)
