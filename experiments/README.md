@@ -16838,6 +16838,10 @@ allowances and losses including later calibration. Its first clock
 grid missed fractional lags. Searching actual timestamps recovered
 all eight directions.
 
+## Depth band exit after a buzz
+
+[T-1596 replay](../theories/failed/buzz-band-exit.md#reproduce) · [Plan](buzz-band-exit-plan.md) · Training on 2005/2017 and testing on 2019 pairs.
+
 ## Buzz copy scale
 
 [T-339](../theories/failed/buzz-copy.md) · [Plan and decision log](buzz-copy-plan.md)
