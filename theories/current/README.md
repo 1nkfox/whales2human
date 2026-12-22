@@ -2,14 +2,16 @@
 
 These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
 
-For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records.
+For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records. The [six paired-descent cases](paired-descent-sources.md) agree within the broader agreement between overlapping annotation exports.
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
 | [T-1421 · Speed of calls over decades](tempo-decades.md) | No common creep over five series (p .14). Caribbean `1+1+3` and the Pacific both lean to about −4% per decade. Test one unit over 20 digital years. |
 | [T-1427 · Weber's law in call timing](weber.md) | Open. Errors of 7 to 9 ms in even calls are about the size of marking errors. For Dominica and one Pacific clan they are closer to fixed milliseconds than to a fixed percentage. |
 | [T-1442 · Hush, then call](hush-then-call.md) | A retrospective check on seven tags that did not suggest it: a listed coda only after leaving the surface in 7 of 22 dives, only before in 1 (p = .035). Without two spent dates 4 to 0 of 14 (p = .0625). The tag hears little at the surface, so compare moments when it can hear. |
 | [T-1388 · The last gap of a call](last-gap.md) | Slow endings are loosely tied to the opening in two seas. Separately, in Dominica calls without a slow ending the last gap stays alike within one caller for seconds. Find slow endings with known callers. |
+| [T-1388 · Slow endings with labelled callers](slow-ending-caller.md) | Historical Dominica has zero eligible caller pairs. Identify the unit F `4R1` callers on both dates flagged by the post hoc geometry check. |
 | [T-1374 · An inner clock in calls](inner-clock.md) | No clock. Long even calls hold one speed, and a slow last gap in the Pacific is only weakly tied to the opening. Test what sets that last gap. |
 | [T-1401 · A shared hunting depth](shared-layer.md) | Pairs tagged on one day in warm water, several kilometres apart. Pairs taken as companions agree (+.36, p .015), apart it is not shown (+.10, p .30), and 7 pairs apart are too few to tell. For two companion pairs nothing shows they were near. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
@@ -403,6 +405,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Shared drift](shared-drift.md) | Measure receiver rotation. A common tilt mimics an improvement when predicting the delay of one train from another. |
 | [T02 · Past-context paired-view links](past-context-links.md) | Past-only onset features recover 174/227 retrospective links, below 80% (184/227 eligible; 182/184 needed); five #9 cases have complete alternate inputs. Aligned margins do not independently establish forecast-time availability. Calibrate clocks and assign independent recipients using only actually available samples. |
 | [T-1262 · Repetition and the next voice](role-recovery.md) | Both tests were inconclusive with shifted labels. Locate both callers and test the 250 ms forecast on new dates with complete follow-up. |
+| [W04 · Sharpness beyond recent coda lengths](w04-recent-lengths.md) | On reused dates the gain was +.00752, with an interval crossing zero. Test on new continuous recordings with independent callers and boundaries. |
 | [T-63 · W04 hits recounted blind](w04-recount.md) | Audio or click times for at least 5 of #28's 7 W04 hits, or the time base of the public Watkins cuts. The blind recount is frozen and waits for them. |
 | [T-891 · Listener sensitivity](injected-response.md) | Report a synthetic detectable effect beside each new listener pass rule. #13 needed a 40° injected turn and #18 missed its own +25% effect. Calibrate other reused designs the same way. |
 | [Longer codas, faster clicks?](longer-faster.md) | Within a day longer codas are faster in six of ten groups, flat in the Regular clan and reversed off Greece, there unsurely. New recordings of these two groups. |
