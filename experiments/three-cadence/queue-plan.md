@@ -34,3 +34,18 @@ that shuffles only disjoint adjacent pairs of gaps from each bout's first
 start, fixing every other onset and leaving an unmatched gap unchanged.
 Check the order advantage specifically when the two noncurrent roles compete,
 and count direct disagreements with the end variant. Keep the original gates.
+
+## Before scoring consecutive forecasts · #1637
+
+After the 108/182 result, test whether the earliest last starter gets priority
+after another role goes first. Use two immediately consecutive eligible queue
+forecasts in the same REC, with unique oldest choices. No skipping invalid
+starts. A miss means the first forecast failed. At the second forecast that
+role is still oldest after a miss. Contrast second hit rates after misses vs
+after hits (a newly oldest role). This tests extra priority, not a missed
+acoustic beat. Compare the difference to the same three controls, rebuilding
+pairs each draw. Primary control is adjacent gap swaps. Require positive
+difference at least five points above that control mean, four dates with
+both conditions, and positive direction excluding 061b. Check nonoverlapping
+triples, ±2 ms shifts and retaining a miss even when the wait passes eight
+seconds at the second issue. Reused development data only. No individual claims.
