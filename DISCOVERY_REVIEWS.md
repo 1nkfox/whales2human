@@ -683,3 +683,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#575](https://github.com/DenisSergeevitch/whales2human/pull/575). No discovery changed. [T-575](theories/current/search-posture.md) increased posture error on three groups and lacked short searches on one. No progress check passed or was withdrawn.*
 
+*Reviewed 2026-12-21 in [#577](https://github.com/DenisSergeevitch/whales2human/pull/577). No discovery changed. [T-577](theories/failed/first-down.md) tested a new forecast. The gain failed the deletion check. The earlier-arrival benchmark at 10 m lost one correct choice with feeding. The Dominica dates check movement only.*
+

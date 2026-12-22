@@ -424,6 +424,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Oyshoboy · [#572](https://github.com/DenisSergeevitch/whales2human/pull/572) | [T-572](theories/current/swing.md) | Reuse [S01](#s01-dominica-dialogues) arrivals, local roles and duplicate views, [S19A](#s19a-retagged-deployment) nonfocal prefix checks and [S06](#s06-depth-and-posture) v2 pitch and depth on seven development dates for matched cycle forecasts and recount. No traces redistributed. |
 | 2026-12-21 | @Oyshoboy [#574](https://github.com/DenisSergeevitch/whales2human/pull/574) | [T-574](theories/failed/second-call.md) | Reuse [S01](#s01-dominica-dialogues) development REC, roles, starts and intervals for triples and other-tag checks and [S06 v2](#s06-depth-and-posture) pressure, pitch and acceleration before B on seven [T-37](theories/current/entry-motion.md) views. Derived counts and row locators only. |
 | 2026-12-21 | @Oyshoboy · [#575](https://github.com/DenisSergeevitch/whales2human/pull/575) | [T-575](theories/current/search-posture.md) | Reuse [S148M](#s148m-norwegian-minute-records) as in #216, mtab sw05_199a/b/c and sw17_182a/b, 186a/b. Align Start_UTC and Session, derive histories from depth_first, pitch_mean, fl_rate, nBUZZ and RC_prop, score absolute pitch. [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) for distinct deployments via #216. [S12](#s12-autoresearch) loop. No source rows shared. |
+| 2026-12-21 | @weals-theater · [#577](https://github.com/DenisSergeevitch/whales2human/pull/577) | [T-577](theories/failed/first-down.md) | Isojunno and the 2005 and 3S teams [S148M](#s148m-norwegian-minute-records), Wensveen et al. [S160W](#s160w-norway-2019-paired-tags) and SWSS, Tyack, Johnson and Miller [S174G](#s174g-gulf-trio) Figure 5.7.6 panel depths and candidate marks using @vezmenov’s [#174 reader](experiments/gulf_ascent.py). Take individual depth and marked minutes in seven groups per [#553](https://github.com/DenisSergeevitch/whales2human/pull/553). Teloni et al. [S95T](#s95t-norway-deployment-clocks), Lam et al. [S101T](#s101t-paired-tag-times) and Kvadsheim et al. [S164F](#s164f-double-deployments) for clocks and assignments. For movement only use Jacobs et al. [S06](#s06-depth-and-posture) v2 p and fs on ten files, Assayag et al. [S19A](#s19a-retagged-deployment) Tag, TsTo, nClicks and ICI1–40 for retrospective offsets. Reviewed Focal, Whale, TagOnTime, Date and Name for coverage and wearers. [S577A](#s577a-azores-coverage) event times and IDs to test for overlap. [Replay](experiments/README.md#first-to-30-m). No original records distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3481,6 +3482,20 @@ license assumed. No figure, waveform or point list redistributed.
 **Guy Gubnitsky and Roee Diamant**, [Dynamic programming-based range-depth estimation of sperm whale echolocation clicks using a two-element array](https://doi.org/10.1016/j.apor.2026.105075), *Applied Ocean Research* 171, 105075 (2026). [Project CETI release](https://github.com/Project-CETI/Sperm_whale_localization/tree/cc24c43284ac3bacfaa36bf073da4d8af551f0a0), revision cc24c43 (2025). The [sea experiment driver](https://github.com/Project-CETI/Sperm_whale_localization/blob/cc24c43284ac3bacfaa36bf073da4d8af551f0a0/SW_localize_Sea_Experiment.m) identifies the GPS ranges. [The field calculation](https://github.com/Project-CETI/Sperm_whale_localization/blob/cc24c43284ac3bacfaa36bf073da4d8af551f0a0/Functions/Evaluate_Emissions.m) scales measured delays from milliseconds. No separate repository data license identified. Link only, no source files or code redistributed.
 
 [T-492](theories/failed/sea-range.md) uses Ranges_GT.mat and TDOA_measured.mat for Exp_260, Exp_470 and Exp_790 ([hashes](experiments/sea-range.sha256)). We independently compare changes in median absolute delay to changes in GPS range within each trial. No locations, simulated arrivals, reference delays or trial labels enter the predictor.
+
+## S577A Azores coverage
+
+Sergi Pérez-Jorge, Cláudia Oliveira, Rui Prieto, Irma Cascão,
+Patrick J. O. Miller and Mónica A. Silva (2024).
+[Dive metrics of sperm whales collected between 2017 and 2019 off the
+Azores, Portugal](https://doi.org/10.1594/PANGAEA.964726), PANGAEA,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the authors and field teams for deployments and segment
+annotations. Tab-delimited export SHA-256
+`48c17b4e8dc413f1158f98934f13f17986e67b4586e1002bf1a426cf0bfbbd54`.
+[T-577](theories/failed/first-down.md) compares deployment spans
+and segment coverage by Event, Spec ID, Date/Time, DDU and dive
+phase. No buzz scoring, locations or source rows distributed.
 
 ## Adding credit
 

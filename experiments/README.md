@@ -13592,3 +13592,91 @@ case line gives delay, ordered tags, one-based mtab positions A and B,
 regular time, absolute pitch, joint and extended predictions and
 squared error saved. Negative savings mark all misses.
 
+## First to 30 m
+
+Use fresh output paths and an isolated Python 3.14.6 environment.
+Under `$D` provide the following pinned files. No data or report
+pages are distributed. SHA-256 checks run before scoring.
+
+- [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+  `S148M/Manuscript_mtab_etab.Rd`, Isojunno and the field teams,
+  CC BY 4.0. Use released Start_UTC and baseline nBUZZ.
+- [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+  `S160W/Supplementary_data.Rdata`, Wensveen et al., revision
+  0a36e4c. Article CC BY 4.0, separate data terms unclear.
+  Use datetime, fitBool_baseline and BUZZ_pres. In both tables
+  rdata's POSIXct warnings leave numeric seconds. Keep tenths of
+  seconds and check the 60 s grids. Row IDs are R row names.
+- [S174G](../SOURCES.md#s174g-gulf-trio)
+  [SWSS Year 1](https://espis.boem.gov/final%20reports/3041.pdf)
+  as `S174G/3041.pdf`. Public report, separate terms unclear.
+  Reuse the [#174 reader](gulf_ascent.py), all phases, local
+  minutes from midnight. Keep the three panels on their own plot.
+  No manual transcription.
+
+[T-577](../theories/failed/first-down.md) · [Plan](first-down-plan.md)
+· [After scoring](first-down-order.md) · [Script](first_down.py).
+
+```sh
+python3 -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0 scipy==1.18.1 Pillow==13.0.0 pypdf==7.4.2
+python3 -I experiments/first_down.py "$D" --details joint.tsv
+```
+
+The output includes 87 decisions across 10, 5 and 20 m. At 10 m
+expect 17 determined orders in Norway and three in the Gulf.
+The TSV gives time in tenths of seconds (UTC epoch or local midnight),
+older sample age in seconds, both return rows, U scores, marked
+counts, probabilities of A first (movement, update, reverse),
+first 30 m sample delays in seconds, outcome and reason for
+abstention. See the article for the single-order failure.
+The age check takes the existing forecasts with both readings ≤30 s
+old. Rotations move contrasts among scored pairs of the encounter
+in time order. The script also prints a within-dyad diagnostic.
+
+### Five Dominica dates
+
+The [movement-only check](first_down_dominica.py) uses [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/S19A/retag.csv` and ten [S06](../SOURCES.md#s06-depth-and-posture) v2 files from the [#244 download instructions](#vowel-and-movement) under `$D/S06`. Skip 078b. See [SHA-256](first-down.sha256). Tested on Python 3.14.6.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -I experiments/first_down_dominica.py "$D" --details dominica.tsv
+```
+
+Use a new output path. As in #244, use the median tag-time difference from the densest 3 s band of ≥5 coda pairs with equal counts ≥3 and each gap within 2 ms. Five of ten tag pairs pass. All-day anchors make this retrospective. Stop 30 s before file end or the earlier release flags of [#297](pair_range.py). Use native 10 Hz pressure (12.5 Hz for 133b), then separately sample every 60 s from A's time zero, taking only the latest B value. Outputs give zero-based native indices for departure, return, latest sample and both crossing endpoints. Times are microseconds on A's axis. Clock shifts add to b-minus-a. Each score ends with the minimum and maximum after dropping one scored unit. Expect 17 determined orders, equal-day Brier .23690684 and 13 grid orders at 10 m.
+
+### Additional dates in the Azores
+
+Use the [S577A export](../SOURCES.md#s577a-azores-coverage) for a
+separate overlap check. The order analysis needs no Azores input.
+
+```sh
+curl -fsSL 'https://doi.pangaea.de/10.1594/PANGAEA.964726?format=textfile' -o "$D/azores.tab"
+python3 -I experiments/first_down_azores.py "$D/azores.tab"
+```
+
+Expect 17,089 rows across four segment durations with zero overlapping
+deployment pairs out of 66. No pressure trajectories reconstructed.
+
+### First crossing after review
+
+[Post hoc comparisons](first-down-review.md). Use the same environment,
+Norwegian and Gulf inputs and five Dominica dates as above. The first
+directory supplies S148M, S160W and S174G to the original loader. The
+second supplies S06 and S19A. They can be the same directory. The
+Gulf panel does not enter these new comparisons.
+
+```sh
+python3 -IB experiments/first_down_review.py "$D" "$D"
+```
+
+Read Norway columns as movement, movement with feeding, earlier
+arrival, earlier arrival with feeding and depth. At 10 m expect
+14, 14, 16, 15 and 9 correct on 17 pooled orders. Positive gains
+mean lower Brier loss after adding feeding. Bounds include both
+assignments of overlapping crossing times. Dominica has only the
+three movement-based controls. Expect 11, 15 and 2 correct there
+at 10 m. Group omissions and the pooled and equal-group losses
+are printed separately.
+

@@ -239,5 +239,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-565 · Another whale's click changes the wearer's next click vowel](click-vowel.md) | On 3,784 transitions, OR 0.95 (0.75–1.20) against the wearer's own position, gap and recent label history; rotation p 0.415 (0.42 before a post hoc boundary correction); no held-out gain. Raw 10.3% vs 7.7% changes came from the wearer's own features. | Coinciding clicks lean toward more label changes (OR 1.15, not significant). Bound spectral contamination before reading within-coda vowel changes. |
 | [T-570 · Stroke peak first](peak-order.md) | A buzz adjustment raised error on three pairs. | Keep tied minutes and test verified arrivals. |
 | [T-571 · Last buzz minute](final-buzz.md) | Adding a lull raised Brier from .036452 to .036618. | Only 5 of 52 finals remained after excluding rises of at least 10 m in the preceding minute. |
+| [T-577 · First to 30 m](first-down.md) | On 241, .098240 to .096466 Brier on four orders. One deletion reverses the gain. At 10 m earlier arrival picked 16/17 vs 15/17 with feeding in a post hoc check. | Seek synchronized pressure, feeding marks and varied leaders across close pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
