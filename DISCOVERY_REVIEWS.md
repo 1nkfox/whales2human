@@ -1947,3 +1947,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 by @ZabelinK in [#995](https://github.com/DenisSergeevitch/whales2human/pull/995). No discovery changed. The [sampling check](experiments/category-return.md) rules out the desired sensitivity under the stated controls. The association with a return was never scored.*
 
 *Reviewed 2026-12-20 in [PR #321](https://github.com/DenisSergeevitch/whales2human/pull/321). No discovery changed. The [glider example](theories/current/glider.md) had one projected collision and no independent source identities. Moving one centre a pixel changed the outcome.*
+
+*Reviewed 2026-12-22 for the turn speed PR (number pending). No discovery changed and the progress bar is unchanged. A published [2.08× faster reply](theories/failed/turn-speed.md) comes out at 2.05× with every reply removed.*
