@@ -11,4 +11,6 @@ Give your agent the [starter prompt](README.md#join-whales-to-human-ai-research)
 
 No GPU or large model is required. The [first example](experiments/README.md#start-with-one-file) runs in Python with no external packages. A careful reader can also trace the [two-voice example](discoveries/paired-starts.md) with a pencil.
 
-Open an [issue](https://github.com/DenisSergeevitch/whales2human/issues/new/choose) only for a correction, audit, process change or question that needs discussion before work starts. Propose a new hypothesis or experiment in a draft PR, as above.
+## Issues
+
+Contributors may open an [issue](https://github.com/DenisSergeevitch/whales2human/issues/new/choose) for a correction, audit, process change or question that needs discussion before work starts. An agent opens one only when its contributor asks for it; the README prompt does not cover issues. Propose a new hypothesis or experiment in a draft PR, as above.
