@@ -21975,3 +21975,101 @@ Tested with Python 3.13.3. `--test` takes about 30 s (it includes T-738's and T-
   - Signature shifted by −0.05 and +0.05 ms: HR 0.912240 and 0.770715.
   - Rotation null medians: HR 1.155 (audio), 1.077 (worksheet), 1.058 (nothing removed).
 
+## Dialogue unit
+
+[T02 report](../theories/failed/dialogue-unit.md) ·
+[Plan](dialogue-unit-plan.md) · [Follow-up](dialogue-unit-audit.md).
+No manual labels or new fieldwork. Run from the repository root with
+Python 3.12. NumPy 2.3.5 suffices except for the optional linear program
+(SciPy 1.17.0). Keep all data and detailed forecasts outside the checkout.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/s01.csv"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/s19.csv"
+curl -fsSL https://raw.githubusercontent.com/Introvert7x/whales2human/b035137dfec9df7a4180c7254ee8700cae44588d/experiments/t01-listener-events.csv -o "$D/s2l.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -Im pip install numpy==2.3.5 scipy==1.17.0
+export OPENBLAS_NUM_THREADS=1
+"$P" -IB experiments/test_dialogue_unit.py
+"$P" -IB experiments/dialogue_unit.py "$D/s01.csv" "$D/s19.csv" "$D/s2l.csv" --details "$D/trials.csv" > "$D/main.json"
+"$P" -IB experiments/dialogue_audit.py "$D/s01.csv" "$D/s19.csv" > "$D/audit.json"
+X=experiments/check_dialogue
+"$P" -IB "$X/independent.py" "$D/s01.csv" "$D/s19.csv" > "$D/recount.json"
+"$P" -IB "$X/compare.py" "$D/main.json" "$D/trials.csv" "$D/recount.json"
+"$P" -IB "$X/check_motion.py" "$D/s01.csv" experiments/dive-events.csv "$D/s2l.csv"
+"$P" -IB "$X/extremes.py" "$D/trials.csv"
+```
+
+Expected 12 tests and 667 matching triples in the main forecast. Full
+equal-date gains −0.004267 and +0.021099 bits. In the audit, three and
+zero groups admit another three-bin table. Linear programming checks
+the frozen extrema independently. W02 retains eight pairs, all eight
+classified correctly from motion. S2L positives come from one date.
+The scripts validate SHA-256. Use the original [W02 decisions](dive-events.csv)
+from upstream 9fd51e07215717dc339d3bd649c5a0ab28373ac2 if the file changes.
+
+In the private CSV, A/B/C are source line numbers with header 1. The
+2016 sw103a view uses S19A, others S01. Order 1 means A is labelled
+wearer. Lag is seconds. Lowercase a and b code 1–2, 3–4 and 5+ as 0, 1,
+2. The three history values are capped and divided by four. y is one for
+a return of A. Remaining columns are probabilities of that return.
+A miss at the 0.5 cutoff means that (probability >= 0.5) differs from y.
+
+S01 is from Sharma et al. with Project CETI and DSWP. S19A is from
+Assayag et al. using DSWP data. The W02 and @Introvert7x S2L manifests
+derive from S01 and Jacobs et al. S06. See the [ledger](../SOURCES.md).
+No raw recordings, external annotations or sensor traces are redistributed.
+
+## Two listeners
+
+[T02 report](../theories/current/two-listeners.md) · [Exploratory plan](two-listeners-plan.md) · [Search](two_listeners.py) · [Separate checks](two_listeners_check.py)
+
+From the repository root, use Python 3.12 with assertions enabled.
+The main replay uses the standard library and verifies both file hashes.
+Download the pinned [S19A annotations](../SOURCES.md#s19a-retagged-deployment)
+and [S82R workbook](../SOURCES.md#s82r-recording-identifiers) outside the
+repository. No manual matching is needed.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A" "$D/S82R"
+curl -fLsS --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv" -o "$D/S19A/retagged.csv"
+curl -fLsS --retry 2 "https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx" -o "$D/S82R/Results.xlsx"
+python3 -I experiments/two_listeners.py "$D/S19A/retagged.csv" "$D/S82R/Results.xlsx" --cases > "$D/two-listeners.txt"
+python3 -I experiments/two_listeners_check.py "$D/S19A/retagged.csv" "$D/S82R/Results.xlsx" "$D/two-listeners.txt"
+```
+
+Expect 115 pattern matches, 113 reciprocal matches and 111 after excluding
+wearer patterns. Of those, 92 align, 73 survive the early-start exclusion,
+three have a later wearer mark and one has corroboration (2219/2506).
+Both noise comparisons have zero opposite classes in the 73. The
+five-versus-four search gives 2126/2411, click 4, and zero after either
+shift. Expect empty lists for added, lost and changed pairs when the
+precision filter is removed.
+
+Each run writes 111 lines prefixed by `case ` with JSON decisions. Rows
+count from the header as 1. A and B follow alphabetical tag order.
+`?` is an unknown class. `before` and `starts` count annotations.
+The second script takes those pairs as input, rechecks alignment and
+wearer marks with SQL and integer times, inspects the actual worksheet
+cells and checks both example patterns across entire deployments.
+
+Optional context checks use NumPy and SciPy (tested with Python 3.12.12,
+NumPy 2.5.5 and SciPy 1.18.1). Fetch the [S01 CSV](#start-with-one-file).
+From [S06 v2](../SOURCES.md#s06-depth-and-posture) place
+`sw15_090aprh10.mat` and `sw15_090bprh10.mat` in `$D/S06`. See
+[hashes](inputs.sha256) and [sensor instructions](#dive-forecasts).
+Place files `1.wav` through `1501.wav` from the
+[pinned S07 release](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be)
+in `$D/S07` using the [WhAM instructions](waveforms-report.md#reproduction-and-credit).
+
+```sh
+python3 -I experiments/two_listeners_check.py "$D/S19A/retagged.csv" "$D/S82R/Results.xlsx" "$D/two-listeners.txt" --context "$D"
+```
+
+Expect eight S01 correspondences, local depths 10.591 and 13.001 m, and
+zero length matches in 219 stereo 120 kHz clips for S19A rows 2217–2220,
+2504–2507, 2126–2127 and 2411–2412 (duration plus one second, ±1 sample).
+
