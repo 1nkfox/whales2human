@@ -318,6 +318,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
 
+[T-1541 · Do our pages say what the cited papers say? 64 statements read against their papers](source-quotes/README.md)
+
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
