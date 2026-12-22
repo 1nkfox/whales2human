@@ -496,3 +496,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#479](https://github.com/DenisSergeevitch/whales2human/pull/479). No discovery changed. [Two-tag pulse thresholds](theories/failed/two-view-pulses.md) met the direction target in only one of three bouts. Caller identities remain open.*
 
+*Reviewed 2026-12-21 in [#481](https://github.com/DenisSergeevitch/whales2human/pull/481). No discovery changed. [Staying near a feeding depth](theories/current/layer-stay.md) was harder to predict on average after the buzz adjustment in both tests. Only two groups in each met the minimum coverage. The two extra pairs on one reused date gave opposite gains per forecast. Three overlapping forecasts covered [one ascent](theories/current/layer-stay.md#one-ascent-three-forecasts). Both pairs lost with [equal weight per episode](theories/current/layer-stay.md#equal-weight-per-episode).*
+

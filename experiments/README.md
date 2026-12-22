@@ -9482,3 +9482,91 @@ placebo windows, ratio 0.878, by stratum 5.351, 0.577 and 0.512. Part 3,
 post hoc: matched expectation, sonar 0.998, no-sonar 0.593, placebo 0.911.
 About 11 s each. No manual steps.
 
+## Staying near a feeding depth
+
+[T-481 evidence](../theories/current/layer-stay.md) · [plan and transfer decision](layer-stay-plan.md)
+· [scorer](layer_stay.py) · [independent calculation](layer_stay_check.py).
+
+Use a new directory outside the clone. From the repository root with
+Python 3.11 (tested on 3.11.1), download the two credited minute tables.
+Both programs verify the SHA-256 digests in
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) and
+[S148M](../SOURCES.md#s148m-norwegian-minute-records). No R code or
+manual event selection. Keep the detailed outputs outside Git.
+
+```sh
+D="$HOME/whales-t481"
+mkdir -p "$D"
+S="$D/Supplementary_data.Rdata"
+E="$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$S"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$E"
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.2.6 pandas==2.3.3 scipy==1.15.3 rdata==1.1.0 pyreadr==0.5.3
+"$P" -I experiments/layer_stay.py "$S" --details > "$D/main.txt"
+"$P" -I experiments/layer_stay_check.py "$S" "$D/main.txt"
+"$P" -I experiments/layer_stay.py "$S" --earlier "$E" --details > "$D/transfer.txt"
+"$P" -I experiments/layer_stay_check.py "$S" "$D/transfer.txt" --earlier "$E"
+```
+
+Expect 156/359 stays in 2019, equal-group log loss .517024 → .520025.
+With 2019 as training only, expect 115/166 earlier, .514122 → .527734.
+Both decisions are inconclusive on coverage. The second calculation
+pairs forward from A, reads measurements via pyreadr and fits by BFGS.
+It uses rdata only for R row names and order checks. Warnings about
+POSIX constructors there do not affect the pyreadr clock. All case
+keys, marks and outcomes must match, probabilities within 1e−7.
+
+The final CSV in each output lists every opportunity. `a_row` starts
+the cue minute and `b_row` is the forecast boundary. `lag` is seconds
+since the cue minute ended. `prior` and `stay` indicate two samples
+inside the band before the cue and after prediction, respectively.
+`p` predicts staying, `q` predicts a buzz start, `updated` uses the actual
+flag. Either signed depth offset `delta1` or `delta2` outside [−75, 75] m
+defeats a stay. A forecast worsens if the probability of the observed
+outcome falls. The extra equal-minute and mark contributions describe
+the frozen scores after the fact.
+
+### Third tag on 12 September 2019
+
+Use the same environment and S160W file. Each command pairs one
+wearer with 255d, with experiment 8 entirely excluded from fitting.
+[Plan](layer-stay-plan.md#additional-tag-on-12-september-2019) ·
+[results and limits](../theories/current/layer-stay.md#two-more-pairs-on-the-same-date).
+
+```sh
+for partner in 255b 255c; do
+  "$P" -I experiments/layer_stay.py "$S" --third-tag "$partner" --details > "$D/$partner.txt"
+  "$P" -I experiments/layer_stay_check.py "$S" "$D/$partner.txt" --third-tag "$partner"
+done
+```
+
+Expect 10/29 stays for b/d (.644151 → .634701), 4/16 for c/d
+(.483814 → .500066). Removing the last 30 and 60 minutes of 255d
+leaves 20 and 12 cases for b/d, 14 and 13 for c/d. The checker
+reconstructs each cut and the shared recipient counts. The scorer
+also reports omission of consecutive runs and shifts of 255d alone.
+Keep both pair scores separate from the original averages.
+
+The same loop reproduces the [ascent and episode comparison](../theories/current/layer-stay.md#one-ascent-three-forecasts).
+In each output, look for `equal episodes`. Within a pair, consecutive
+eligible minutes on the same recipient form one run, even if the buzz
+flag changes. Expect the following mean log losses and gains in nats.
+
+```text
+equal episodes 12 base=0.59366590 cue=0.60391447 gain=-0.01024857
+equal episodes 11 base=0.45173674 cue=0.46701316 gain=-0.01527642
+```
+
+The scorer averages losses per run, then across runs. The checker walks
+the original minute grid and weights each forecast by the inverse of its
+run length. It checks the run count and both losses and gain within 1e−7.
+The scorer also prints the gain after dropping each run under both
+weightings, first and last forecasts alone and gains by recipient.
+
+In `255b.txt`, the UTC trace shows the approach, marks and check rows.
+Rows 42006–42008 reuse checks 42008 and 42009. Their summed gain is
+.259115 of .274068 net. Giving only these three a combined weight of
+one leaves +.003753. All these comparisons are post hoc.
+
