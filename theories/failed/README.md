@@ -267,5 +267,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-618 Leveling](level-pitch.md) | Reducing predicted tilt after shrinking gaps raised error on three dates and tied on one. | Verify caller identity and local arrivals with paired waveforms. |
 | [T-620 Local motion](local-motion.md) | Adding spectral category increased error for B on four dates. Subtracting A gained on three but lost overall. | Check B separately from relative motion. |
 | [T-623 Local Galápagos templates](island.md) | Distribution error rose from .275973 to .287206 on 381 calls. | Match protocols and library sizes across sites on new dates. |
+| [T-628 · Competing clicks and pulse spacing](marker-crossing.md) | [Stereo follow-up](../../experiments/crossing-audio.md) inconclusive on one match. In 68 pairs the average distance from the wearer reference rose by .896 ms on close marks. | Compare blinded measurements of the same click on two receivers with different interfering arrivals. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

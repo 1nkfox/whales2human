@@ -751,3 +751,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#627](https://github.com/DenisSergeevitch/whales2human/pull/627). No discovery changed. On one date [T-21](theories/current/one-click-edit.md) rules out a shifted copy with one moved mark per call for all 22 selected triples under the stated rounding assumptions. Two moves and a time stretch fit the original example. The deployment key, direct arrivals and annotation history remain unknown.*
 
+*Reviewed 2026-12-21 in [#628](https://github.com/DenisSergeevitch/whales2human/pull/628). No discovery changed. [T-628](theories/failed/marker-crossing.md) failed its within-coda prediction. The [stereo follow-up](experiments/crossing-audio.md) leaves interference unresolved. Two channels on one receiver cannot independently assign a source. No stage change.*
+

@@ -14772,3 +14772,67 @@ one-edit widths in ns at q = 100 ns, true local index, both predictions
 and both penultimate estimates. Expect 72 cases, 70 and 71 hits. Keep
 all detailed output local.
 
+## Competing clicks and pulse spacing
+
+[T-628](../theories/failed/marker-crossing.md) · [Plan](marker-crossing-plan.md)
+· [Additional checks](marker-crossing-checks.md) ·
+[S19A](../SOURCES.md#s19a-retagged-deployment) ·
+[S01](../SOURCES.md#s01-dominica-dialogues)
+
+Use Python 3.11 or newer. No additional packages. From the repository root run
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S01"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+python3 -IS experiments/marker_crossing.py "$D" --details "$D/crossings.tsv"
+```
+
+Expect 70 selected codas, 68 complete pairs on ten dates, mean
+−.895931 ms giving dates equal weight and 1005/1024 sign assignments
+at least as large. The optional new local TSV includes every selected
+row and click index for each shift, with line 1 the S19A header.
+The post hoc controls use these same selections and fixed seed 628.
+No manual annotation or raw audio required.
+
+## Stereo check of a competing gap
+
+[T-628 results and all 13 cases](crossing-audio.md) ·
+[Plan](crossing-audio-plan.md) · [Masked outputs](crossing-lock.md)
+· [Later shape check](crossing-template-plan.md). Run the
+[table replay](#competing-clicks-and-pulse-spacing) first. Keep its
+directory `D` and unedited `$D/crossings.tsv`. Use Python 3.11+
+with NumPy and SciPy. Tested on 3.14.6, 2.5.5 and 1.18.1. Retrieve
+[Paradise et al. S07](../SOURCES.md#s07-wham-clips) outside Git.
+Skip the loop if you already have the 219 numbered WAVs.
+The cut script verifies [all hashes](lead-runs/clips.sha256)
+and the table before reading audio. It requires a new output path.
+
+```sh
+set -eu
+mkdir -p "$D/S07"
+rev=a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+for i in $(seq 1204 1422)
+do
+  curl -fLsS --retry 3 "https://huggingface.co/datasets/orrp/DSWP/resolve/$rev/$i.wav" -o "$D/S07/$i.wav"
+done
+O=$(mktemp -d)
+python3 -IS experiments/crossing_cuts.py "$D" "$D/crossings.tsv" "$O/batch" 44c29cfb90354eb262136434
+python3 -I experiments/masked_rms.py "$O/batch/masked" "$O/out"
+python3 -I experiments/crossing_repeat.py "$O/batch/masked" "$O/out/repeat.tsv"
+python3 -I experiments/crossing_score.py "$O/batch" "$O/out"
+python3 -I experiments/crossing_template.py "$O/batch"
+```
+
+The published seed reproduces the original randomization. For an
+independent masked repeat an operator must withhold the key and
+seed. Give only the anonymized folder to the measurement step.
+Keep audio, key and row tables local. No manual pulse selection.
+
+Expect 70 rows in coverage.tsv, 26 identical windows across the two
+crops, 8/12 main and 4/12 robust controls. Line 80 fails both rules.
+Inspect timing.tsv for each test and estimates.tsv for the two
+methods. A blank means unavailable. The last command gives 13
+rank and energy comparisons, with ranks 1 and 10 on line 80.
+
