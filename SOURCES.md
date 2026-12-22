@@ -1120,6 +1120,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #365](https://github.com/DenisSergeevitch/whales2human/pull/365) | [T01](theories/failed/azores-angles.md) | [S365O](#s365o-azores-arrival-angles). Compare printed clocks, extract dive breaks and test earlier acoustic marks on five tags with two readers. |
 | 2026-12-20 | @vezmenov · [PR #378](https://github.com/DenisSergeevitch/whales2human/pull/378) | [T01](theories/failed/slow-ascent.md) | [S378O](#s378o-male-slow-clicks), [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks) · Extract male slow-click groups, check elapsed time and forecast another tag’s five-minute depth from earlier motion. Reuse 18 July 2005 and train on other S23 baselines. Consult [S148M](#s148m-norwegian-minute-records) elapsed coverage and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157) only to consider alternate clocks for a reported audio gap. |
 | 2026-12-20 | @vezmenov · [PR #410](https://github.com/DenisSergeevitch/whales2human/pull/410) | [T02 / #410](theories/failed/paired-drifters.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers) · 31 new stereo files from drifts 23–28, fractional start logs, Pm marker timing and one inter-drifter distance. |
+| 2026-12-21 | @vezmenov · [PR #415](https://github.com/DenisSergeevitch/whales2human/pull/415) | [T02 / #415](theories/failed/late-arrivals.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · 39 PASCAL and 117 CCES stereo recordings, Pm times and survey geometry. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6066,6 +6067,10 @@ discussion of multipath on pp. 20–21 inform geometry, screening
 and limitations. US government report, no separate license assumed.
 No audio, locations or report content redistributed.
 
+[Late arrivals](theories/failed/late-arrivals.md) adds
+[39 recordings](experiments/late-arrivals.sha256) for 13
+September dates under the same terms.
+
 ## S285A Adrift markers
 
 **S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
@@ -6085,6 +6090,33 @@ In [#410](https://github.com/DenisSergeevitch/whales2human/pull/410)
 use those same fields to select overlaps and compare marker
 times with raw audio. Use two positions internally to estimate
 a separation for the travel time check. No coordinates included.
+
+In [#415](https://github.com/DenisSergeevitch/whales2human/pull/415)
+use those same fields for the PASCAL and CCES activity screen
+and subsequent marker checks.
+
+## S279A California Current audio
+
+**NOAA Southwest Fisheries Science Center** (2025).
+[California Current Ecosystems Survey - Passive Acoustics Survey Raw Audio](https://doi.org/10.25921/dyh7-sb91).
+NOAA National Centers for Environmental Information. Accessed
+20 December 2026 under the [NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml).
+[117 further recordings](experiments/late-cces.sha256) for
+[late arrivals](theories/failed/late-arrivals.md), disjoint in
+file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+Stereo arrival times on drifts 4 and 17. No audio redistributed.
+
+## S279R California Current field methods
+
+**Anne E. Simonis, Jennifer S. Trickey, Jay Barlow, Shannon
+Rankin, Jorge Urbán, Lorenzo Rojas-Bracho and Jeffrey E. Moore**
+(2020). [Passive Acoustic Survey of Deep-Diving Odontocetes in the California Current Ecosystem 2018](https://doi.org/10.25923/w5xx-jz73).
+NOAA-TM-NMFS-SWFSC-630. [PDF](https://repository.library.noaa.gov/view/noaa/27223/noaa_27223_DS1.pdf)
+SHA-256 `b05bd19882a042c6ab646a7ad4269685438bdc2b12e525205e8737ef7d82bad0`.
+Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
+separation and declination screen in [late arrivals](theories/failed/late-arrivals.md).
+Credit the survey teams and analysts. No separate license assumed,
+no report material included.
 
 ## Adding credit
 
