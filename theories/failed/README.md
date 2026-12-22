@@ -287,5 +287,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-660 · Calibrated lag windows](lag-window.md) | Extrapolating two prior offsets missed 12/36 later marks vs 6/36 for holding the last offset. | Check per-date coverage on new synchronized pairs with independent source paths. |
 | [T-662 · Heading audit](heading-audit.md) | Target substitution switched 8.35% of winners by date, below 10%, then 32.73% later. | Match initial tilt and tempo. Keep axis turns distinct from heading. |
 | [T-664 · Opening width](opening-width.md) | Using an intervening change in pace raised interval loss by 0.93 and 0.18 ms. | Compare independently tracked callers with movement and noise history. |
+| [T-615 · One competing click](lag-switch.md) | One added click pulled the four-click estimate to both delays in 2.82% and 0.84% of trials, below 10%. | Check whether repeated interference preserves the measured rhythm and compare independent receivers. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

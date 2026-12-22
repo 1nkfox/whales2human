@@ -15588,3 +15588,46 @@ line (header 1), binary focal separation, no cross-tag copy and disjoint
 selection, x, v, absolute error of repeating B, four losses (history,
 update, reverse, shift), two half-widths and two coverage flags.
 
+## Moving one competing click
+
+[T-615 / #665](https://github.com/DenisSergeevitch/whales2human/pull/665) ·
+[Plan and revisions](lag-switch-plan.md) · [Report](../theories/failed/lag-switch.md) ·
+[Code](lag_switch.py)
+
+Use the 27 launch [S04](../SOURCES.md#s04-may-recordings) first-sheet
+workbooks and matching mono 60 kHz FLACs from Gubnitsky et al.
+Copy the original files into the S04 folder of an external directory
+D. Use the exact names and SHA-256 digests in [inputs.sha256](inputs.sha256)
+(S04 lines only) and [may-audio.sha256](may-audio.sha256). No other
+May views, labels or manual waveform choices are needed. The script
+checks all 54 files for either date and screens for duplicate samples
+across dates. Run from the repository root with D set. Tested on
+CPython 3.14.6 and libsndfile 1.2.2.
+
+~~~sh
+python3 -m venv "$D/lag-env"
+P="$D/lag-env/bin/python"
+"$P" -m pip install numpy==2.5.5 xlrd==2.0.2 soundfile==0.13.1
+for day in 20 23; do
+  "$P" -I experiments/lag_switch.py "$D" "$day" --details > "$D/lag$day.txt"
+  "$P" -I experiments/lag_switch.py "$D" "$day" --checks
+  "$P" -I experiments/lag_switch.py "$D" "$day" --train
+done
+~~~
+
+Expect 268 and 82 pairs. In the primary block expect 121/4288 and
+11/1312 under “mix single”, both date gates fail. Each detail row
+gives file, target and donor worksheet lines (header 1), operation
+and 11 pairs of integer lags at 150 then 270 samples. Read in order
+as four single replacements, four altered windows alone, all four
+moved together, odd and even. Controls have no polarity. File rows
+give pairs then dual hits for single, control single, four and halves.
+The other blocks exclude near-limit pairs or change level or crop.
+
+The checks option gives timing bounds and component tests. Single
+counts have four trials per direction, other counts one. Joint
+requires both halves and the full pick. Expect 208 and 36 in the
+equal-level, both-signs joint column. The train option moves four
+snippets by one shift. The totals give 49/2144 and 4/656, zero
+jointly with both halves. No audio or worksheets are written.
+

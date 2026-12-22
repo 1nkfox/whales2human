@@ -807,3 +807,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#664](https://github.com/DenisSergeevitch/whales2human/pull/664). No discovery changed. [Opening width](theories/failed/opening-width.md) lost in both samples and conditions on a return already started. It cannot explain W03 coordination.*
 
+*Reviewed 2026-12-21 in [#665](https://github.com/DenisSergeevitch/whales2human/pull/665). No discovery changed. [Controlled mixtures](theories/failed/lag-switch.md) can move a four-click lag but miss the predicted rate on both dates. They do not establish the cause of [disagreement between recorders](discoveries/pulse-views.md).*
+
