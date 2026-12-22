@@ -25141,6 +25141,27 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Fourth click on May peaks
+
+[T-981](../theories/current/peak-returns.md) retimes the first four
+marks of the return. Use Python 3.11+, NumPy, SciPy, SoundFile and
+xlrd. Place [S19A](../SOURCES.md#s19a-retagged-deployment) at
+D/S19A/retag.csv. Put all 27 [S04](../SOURCES.md#s04-may-recordings)
+.xls and matching .flac files under D/S04 with names in
+[inputs.sha256](inputs.sha256) and [may-audio.sha256](may-audio.sha256).
+The scripts pin the 27 relevant rows in each list and verify all
+file hashes. Obtain inputs under source terms.
+
+```sh
+python3 -IB experiments/peak_returns.py "$D/S19A/retag.csv" "$D"
+python3 -IB experiments/peak_returns_check.py "$D/S19A/retag.csv" "$D"
+```
+
+Expect 55 returns and 330 peak searches. Among 16 end-gate cases
+on 23 May the median Brier loss rises .014887 to .021743. In loss
+order the columns are history, flag, smooth, combined, prevalence
+and replacement. Bounds use all controls in order except combined.
+
 ## Deviations from running pace
 
 [T-977 plan](online-pace-plan.md) · [Report](../theories/failed/online-pace.md)
