@@ -77,3 +77,24 @@ direction. No outcome from the reserved dates has been inspected.
 - Restricting to one five-click rhythm class excludes other coda types.
 - The reserved dates are not a fresh archive: other PRs used them for other
   questions.
+
+## Addendum, 2026-12-22 (after review)
+
+The rule above is unchanged. After the maintainer's review, three conventions were
+made explicit and are now enforced by the scripts, and files were renamed to avoid
+colliding with [rubato-pull](rubato-plan.md) on `main` (the scripts are now
+`rubato_overlap.py` and `rubato_overlap_check.py`, the table
+`rubato-overlap-by-tag.csv`):
+
+- **Strict later start.** B must start strictly after A; exact ties in the
+  published 0.1 ms resolution are dropped and counted (1 development pair,
+  2 reserved pairs).
+- **Disputed focal credits.** A coda credited to role 1 on two tags of the same
+  day, with the same click count and every gap within 2 ms, has two conflicting
+  credits; both rows are flagged and pairs touching one are dropped (109 rows,
+  26 development pairs).
+- **Date-level uncertainty.** The two tags on a date are views of one exchange,
+  so the bootstrap resamples dates rather than pairs or tags; a date-block
+  permutation and leave-one-date-out table are also reported.
+
+Expected counts and medians are in [the results page](../theories/failed/rubato-overlap.md#result).
