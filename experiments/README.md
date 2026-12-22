@@ -2,6 +2,27 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T01 · Audit the paired-follow claim
+
+This exploratory audit checks whether W05's fast/slow movement contrast is
+actually a recipient forecast and preserves the three negative-margin paired
+starts. It reads only three CSV summaries committed in this repository; no
+source data are downloaded.
+
+```sh
+python3 -I experiments/listener_follow_audit.py
+```
+
+Expect 45 caller-event rows: fast openings have prior descent on 17/20 and a
+long stay on 19/20; slow openings have prior descent on 2/25 and a long stay
+on 2/25. These are caller-side measurements: prior descent and post-call stay. They do not measure listener movement. Of 19 W03
+paired starts, three have both calls in the split-five rhythm; all three have
+negative second-click margins. The output prints exact input hashes, date
+breakdown and timing locators. This is an exploratory calculation and
+interpretation audit, not a held-out test or biological replication. See the
+[result and limits](../theories/failed/listener-follow.md) and
+[plan](listener-follow-audit-plan.md).
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
