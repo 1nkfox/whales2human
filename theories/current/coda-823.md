@@ -2,7 +2,7 @@
 
 @weals-theater with OpenAI Codex · 2026-12-22 · [#823](https://github.com/DenisSergeevitch/whales2human/pull/823) · [Original plan](https://github.com/weals-theater/whales2human/blob/9b4c4a405a2616453fca90fc722627b155848036/experiments/pulsegap-plan.md) · [Replay](../../experiments/README.md#t-823-locating-a-hidden-third-mark)
 
-**Given clicks two and four, can waveform similarity recover the deleted third annotation?** On 485 and 128 gaps, a candidate list covered 98.15% and 95.24% vs 48.18% and 41.96% for a sparser grid. Bilateral selection hit 83.85% and 86.92% vs 82.45% and 88.00% with the left flank alone. Only the coverage gate passed. List density can explain it.
+**Given clicks two and four, can waveform similarity recover the deleted third annotation?** On 485 and 128 gaps, a candidate list covered 98.15% and 95.24% vs 48.18% and 41.96% for a sparser grid. Bilateral selection hit 83.85% and 86.92% vs 82.45% and 88.00% with the left flank alone. Only the original coverage gate passed. The advantage fell to 18.55 and 18.43 points with equal list sizes, below the original 40-point margin.
 
 ## Scope and decisions
 
@@ -40,3 +40,18 @@ An independent script uses integer-scaled bin scores, a suppression mask and zer
 This concerns sampled waveforms and worksheet marks only. Clipping, propagation, processing and how annotators place marks remain alternatives. Neither recording day is fresh. There is no inference of caller, listener, direct arrival, hearing, reply or meaning. Other annotations enter only the descriptive split. A 4 ms center grid with ±2 ms tolerance could cover a whole interval geometrically. The planned 8 ms grid leaves gaps. H1 cannot show acoustic discrimination. Missing marks do not establish silence.
 
 **Next test.** On fresh clips compare lists matched for spacing, count and tolerance, then test a single choice against the stronger flank.
+
+## 22 December 2026 · Post-score control for candidate density
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/823#pullrequestreview-6453498510) correctly highlights the twofold difference in grid spacing. The original analysis had already been run locally. Its 40-point gate against the sparse grid remains above. For this later check, add a five-point requirement over a list with exactly the same number of candidates on both dates. This exploratory margin was chosen after seeing the original scores.
+
+**Information available to H3.** The candidate generator and H2 rely on clicks 2 and 4. H3 also requires clicks 1 and 5 to compute the two outer gaps. The plan's statement about using no other marks has this exception. Click 3 is used only to screen containment and score choices. Other rows determine the descriptive split after scoring.
+
+For H1 keep the final accepted list for each gap, then rotate all its positions together through every nonzero sample displacement in that search interval. Wrap positions at the edges, but judge each hit by ordinary absolute distance to the hidden mark. This preserves candidate count and circular spacing exactly while removing the original alignment. Compute the fraction of successful shifts by marking the union of all acceptable displacement intervals. Independently sum the circular spacings capped at the count of acceptable target samples, subtracting the unshifted hit before dividing by the number of nonzero shifts. Both counts agree for every row.
+
+| Date | Rows / files | Candidates | Aligned | Shifted | Sparse grid | Gain over shifted | Omit one file |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| May 20 | 485 / 16 | 40,842 | 98.15% | 79.60% | 48.18% | 18.55 points | 18.30–18.99 |
+| May 23 | 128 / 9 | 10,879 | 95.24% | 76.81% | 41.96% | 18.43 points | 17.55–21.94 |
+
+The matched control recovers most of the apparent gain against the sparse grid. A residual of about 18 points clears the additional five-point margin but would miss a 40-point margin against this stronger rival. The control tests alignment of a dense list to an annotation. It does not preserve bin phase relative to the flanks or prove which single candidate belongs to the intended row. H2–H4 still fail.
