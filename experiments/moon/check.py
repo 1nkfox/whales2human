@@ -28,7 +28,7 @@ def light(day):
 
 
 def rows(path, sea):
-    with open(path, encoding="utf-8", errors="replace", newline="") as handle:
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as handle:
         for r in csv.DictReader(handle):
             if sea == "Pacific":
                 if len(r["date"]) < 10:
