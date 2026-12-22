@@ -4,6 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
 | [T02 · Disagreement cancels a change of pace](veto.md) | Third-click error rose from 16.74 to 17.30 ms. | Measure arrivals and prior movement independently. |
 | [T02 · Disagreement predicts reversal](reversal.md) | No common cue weight met both motion-adjusted criteria on 48 later turns. | Test the gain over B's recent reversal rate on localized pairs. |
 | [T-1093 · A unit's identity codas forecast another unit the next day](unit-arrival.md) | On 40 reserved dates the cue lost 0.0052 nats per date to the presence log alone (p = 0.363). Its fitted sign was the opposite of the prediction. A 2019–20 transfer check on S28V stopped at the audit: at most 8 qualifying dates against a minimum of 25. | Time codas against the first sighting of a second unit within the day, on field days not yet annotated. |
