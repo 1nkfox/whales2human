@@ -39173,6 +39173,7 @@ before the first click or after issue, respectively.
 | 090ab | 53,602 | 436 | 385 | 51 | 3 |
 | 091ab, separate | 50,241 | 499 | 438 | 61 | 6 |
 
+
 No duplicate times, competing links, exact copies of seven gaps or
 missing histories or outcomes. Starts must be within 3 s on #429's
 clock. The ten shifts per date gave one candidate in all (+30 s on
@@ -39501,4 +39502,20 @@ uv run --no-project --python 3.12 --with rdata==0.11.2 --with numpy==2.2.6 --wit
 Checks S160W SHA-256 before parsing. Expect final line `recount 79 -10.24 42`.
 The second implementation selects by timestamps and enumerates six patterns
 instead of indexing by clock offset and testing the gap.
+
+## Last minute new pair
+
+[Result](../theories/failed/last-minute-new-pair.md) · [Plan](last-minute-new-pair/plan.md) · [Expected output](last-minute-new-pair/output.txt).
+Needs the two files named in [inputs.sha256](last-minute-new-pair/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/retag.csv`, all checked by hash. `--old` also needs the files of [Last minute](#last-minute). Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/last-minute-new-pair
+"$P" -I $E/new_pair.py - "$D/retag.csv" --clock
+"$P" -I $E/new_pair.py "$D/S06" "$D/retag.csv" --old
+"$P" -I $E/new_pair.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/checks.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
+```
+
+Expect 0 stays left together, 4 apart and `too few joint departures`. `checks.py` was written after the score.
 
