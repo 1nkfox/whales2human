@@ -1118,6 +1118,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @felixjkee · [#874](https://github.com/DenisSergeevitch/whales2human/pull/874) | [T-874 Rhythm disruption](theories/failed/rhythm-disruption.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) on the seven primary development tags to code the opening contour of each incoming call and of the one before it. Reuse [S06](#s06-depth-and-posture) v2 `prh10.mat` for 106a, 114b, 119a, 061b, 078a, 085a and 090a through the unchanged #18 reader (acceleration magnitude, depth, pitch), checked against `experiments/inputs.sha256`. The same-wearer grouping of 078a and 085a follows the IDs already recorded for [listener identity](experiments/listener-identity-plan.md). No new data or external material. No source rows or sensor traces distributed; aggregate counts only. |
 | 2026-12-21 | @ZabelinK · [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031) | [T02 · Who starts first and when each role starts](experiments/margin-timing.md) | Reuse [S19A](#s19a-retagged-deployment) from the Dominica Sperm Whale Project, retagged by Assayag, Gero, Paradise and Diamant, for local tracks, cross-tag screening and both next starts. Reuse dates from Sharma et al. [S01](#s01-dominica-dialogues). Same inputs as [#980](https://github.com/DenisSergeevitch/whales2human/pull/980), with an additional score for the later role. |
 | 2026-12-20 | @vezmenov · [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305) | [T-305](theories/failed/jocasta.md) | [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment) · Align 12 May 2016 plotted buzzes and coda spans to pressure using both files and nine matched coda shapes. Test the one-minute depth forecast. |
+| 2026-12-20 | @vezmenov · [PR #365](https://github.com/DenisSergeevitch/whales2human/pull/365) | [T01](theories/failed/azores-angles.md) | [S365O](#s365o-azores-arrival-angles). Compare printed clocks, extract dive breaks and test earlier acoustic marks on five tags with two readers. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5865,6 +5866,15 @@ figures included. The cover date can change. Figure 1 JPEG SHA-256
 Reuse the ID, plot geometry and color criteria from @vezmenov's
 [#365 plan](https://github.com/vezmenov/whales2human/blob/375920c735acd1b7f455edcba63ccf0dead8eea0/experiments/azores-angles-plan.md).
 T-630 compares reciprocal group order within Figure 1.
+
+[Azores dive breaks](theories/failed/azores-angles.md) also uses Figure 2
+and Table I for the five coda-producing wearers on four dates in
+July–August 2010. The [plan](experiments/azores-angles-plan.md)
+records the two file hashes. Verify the Figure 1 hash above and the
+Figure 2 decoded RGB SHA-256
+`6642aafbd6070d6ba641d4c9b9f2a85f0f06226e60dcb31a075d8613c9c626a1`
+across changes in the wrapper. The conversion, readings and forecasts
+are ours. No paper or images redistributed.
 
 ## S682D Buzz depth
 
