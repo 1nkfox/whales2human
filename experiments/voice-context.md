@@ -1,4 +1,4 @@
-# Local role switches did not predict a spectral switch
+# Three local role switches leave the spectral comparison inconclusive
 
 [Plan af1fac41](voice-context-plan.md). In 3,933 S19A rows there
 were 776 adjacent other-to-wearer pairs within a recording and bout,
@@ -6,7 +6,7 @@ were 776 adjacent other-to-wearer pairs within a recording and bout,
 and 112 with automated categories after assignment and metadata checks.
 Compare consecutive eligible replies of the same type within 180 s.
 
-**No positive contrast.** Only two of 65 manual groups had both local
+**Insufficient support.** Two of the three scored manual switches flank the same role 5 call (458 → 464 → 489). Even the pooled 0/4 permits a rate up to 60% under an independent exact 95% interval. Only two of 65 manual groups had both local
 role switches and repeats. In Atwood's bout 27 on 2 March 2015, rows
 458, 464, 489, 501 and 504 all had i for 1+1+3. Prior roles were
 2, 5, 2, 2, 2. In LadyO's bout 1 on 24 April 2016, rows 3453, 3455,

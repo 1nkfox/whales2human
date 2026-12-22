@@ -4,9 +4,9 @@ T-1042 · [#1042](https://github.com/DenisSergeevitch/whales2human/pull/1042) ·
 
 Does the responder change spectral category more often after a change of local role at fixed rhythm?
 
-Of 121 eligible replies, only two of 65 groups had both transitions. Neither showed a change. No verified change of partner qualified.
+Of 121 eligible replies, only two of 65 groups had both transitions (three manual switches). Neither showed a change. No verified change of partner qualified.
 
-The local role prediction failed. Individual identity remains unresolved because one animal may receive several role numbers. Seek independently localized trios with repeated turns.
+Inconclusive. Only three manual switches contributed, two around the same call. Individual identity remains unresolved because one animal may receive several role numbers. Seek independently localized trios with repeated turns.
 
 [Plan](../../experiments/voice-context-plan.md) · [Evidence and replay](../../experiments/voice-context.md)
 
