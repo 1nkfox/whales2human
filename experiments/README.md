@@ -37832,6 +37832,31 @@ python -I experiments/longer_faster_transfer_check.py "$D/rsos211737_si_002.xlsx
 
 Expect **27, 13 and 12 dates**, then **−1.034** for S01, then slopes **−0.373, −0.501 and −0.331** with **READING: unresolved**. The last line needs no packages, gives the same three slopes and lists every date. Each takes seconds.
 
+<a id="count-rhythm"></a>
+
+## T-1650 · Click count and rhythm
+
+[Finding](../theories/current/count-rhythm.md) · [plan](count-rhythm-plan.md) · [checks on shuffled data](count-rhythm-development.txt) · [output](count-rhythm-results.txt) · [later checks](count-rhythm-stress.txt) · [second program](count-rhythm-check.txt). Needs Python 3.10 or later with NumPy and the three tables of [T-1298](#longer-faster) in `$D`. Only the Pacific table, [S02](../SOURCES.md#s02-pacific-codas) version 2, is scored. Run from the repository root.
+
+```sh
+T="$D/DominicaCodas.csv $D/pacific_coda_data.csv $D/data_MedSpermWhales_RawCodas.csv"
+python -s -E experiments/count_rhythm.py $T --count --control
+python -s -E experiments/count_rhythm.py $T --score
+python -s -E experiments/count_rhythm_stress.py $T
+python -I experiments/count_rhythm_check.py "$D/pacific_coda_data.csv"
+```
+
+Expect **62** encounters, then link **+0.616** and **READING: shared rhythm beyond clan**, then **+0.755** for slow endings only, then **+0.616** again. `--control` takes two minutes, `--score` about ten and the others under one. A NumPy warning about an invalid divide comes from strata left empty on purpose and is harmless.
+
+The [independent check](../theories/current/count-rhythm.md#independent-check-22-december-2026) needs NumPy 2 and only the Pacific table:
+
+```sh
+for s in recount attacks followups wrong_counts joins; do
+  python -s -E experiments/count-rhythm-audit/$s.py "$D/pacific_coda_data.csv"
+done
+```
+
+Expect [+0.617](count-rhythm-audit/recount.txt) over 64 encounters from the first and [+0.616](count-rhythm-audit/attacks.txt) over 62 from the second. Each takes up to two minutes.
 <a id="missed-click-slope"></a>
 
 ## T-1554 · Missed clicks and faster long codas
