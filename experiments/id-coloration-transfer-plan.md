@@ -17,3 +17,14 @@ Count any loss of gallery support explicitly. Show results by true
 label. Repeat after excluding training clips sharing exact waveform
 blocks with another training clip, and tabulate overlap among test
 clips separately. This diagnoses dependence, not new replication.
+
+## Separating enrollment from training
+
+After removing Jan 26 left only one Feb 18 hit, cross the training
+and gallery choices independently with full, excluding Jan 26,
+excluding only 5703 on Jan 26, and excluding other Jan 26 labels.
+Use the same stability decision and all Feb 18 queries. Report
+number of training dates containing 5703, hits, errors and abstentions.
+At full training and gallery also weight reference clips equally
+instead of weighting dates equally. This post hoc diagnostic
+distinguishes model dependence from a single gallery vote.
