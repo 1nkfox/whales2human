@@ -1,6 +1,6 @@
 # Plan: a separate recount of T-516 and two rival checks on the same 2018 tags
 
-Track `T-NEW`, owner @prokopchukalexan, PR `NEW`. Written and committed before any interval,
+Track `T-1132`, owner @prokopchukalexan, PR [#1132](https://github.com/DenisSergeevitch/whales2human/pull/1132). Written and committed before any interval,
 count, hazard or rotation for this question was computed by this branch's code.
 
 **Status: reproduction and sensitivity analysis on already-seen recordings. Exploratory, not

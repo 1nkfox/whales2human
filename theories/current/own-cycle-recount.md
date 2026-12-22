@@ -1,12 +1,12 @@
-# T-NEW · A separate recount of the 2018 own-cycle shortage (T-516) and two rival checks
+# T-1132 · A separate recount of the 2018 own-cycle shortage (T-516) and two rival checks
 
 **Status: open, exploratory. T-516 reproduces exactly from the raw worksheets with a separate
 reader and implementation. The shortage is time-locked to other codas' ends (a bout-preserving
 3–10 s shift removes it, p 0.006). Whether those "other" codas are partly the wearer's own is
 still unresolved: the IPI-free caller check was too small to read.** @prokopchukalexan · PR
-`NEW` · [plan, committed before scoring](../../experiments/own-cycle-recount-plan.md) ·
+[#1132](https://github.com/DenisSergeevitch/whales2human/pull/1132) · [plan, committed before scoring](../../experiments/own-cycle-recount-plan.md) ·
 [scorer](../../experiments/own_cycle_recount.py) · [worksheet reader](../../experiments/s04_biff.py) ·
-[replay](../../experiments/README.md#t-new-own-cycle-recount) · parents:
+[replay](../../experiments/README.md#t-1132-own-cycle-recount) · parents:
 [T-516](may-own-cycle.md) ([#516](https://github.com/DenisSergeevitch/whales2human/pull/516)),
 [T-465](own-cycle.md) ([#465](https://github.com/DenisSergeevitch/whales2human/pull/465)),
 T-124 ([#124](https://github.com/DenisSergeevitch/whales2human/pull/124)) · related:
@@ -226,6 +226,6 @@ scoring.
 
 ## Reproduce
 
-See [the replay](../../experiments/README.md#t-new-own-cycle-recount). Already seen before the
+See [the replay](../../experiments/README.md#t-1132-own-cycle-recount). Already seen before the
 plan: T-516's, T-738's, T-888's and T-1059's reported numbers, as listed in the plan. T-929's
 page was read after scoring, only to compare the 2–4 s window.

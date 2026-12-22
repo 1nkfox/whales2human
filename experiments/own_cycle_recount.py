@@ -1,4 +1,4 @@
-"""T-NEW: separate recount of T-516 (own-cycle shortage on the May 2018 S04 tags) and rival checks.
+"""T-1132: separate recount of T-516 (own-cycle shortage on the May 2018 S04 tags) and rival checks.
 
 Written from T-516's frozen plan (experiments/may-own-cycle-plan.md) and its review corrections
 1 and 4 only, without reading T-516's scorer or checker. Plan of this check:

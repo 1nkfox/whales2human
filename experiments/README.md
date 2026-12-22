@@ -24791,7 +24791,7 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
 
-## T-NEW Own-cycle recount
+## T-1132 Own-cycle recount
 
 [Plan](own-cycle-recount-plan.md) · [scorer](own_cycle_recount.py) · [worksheet reader](s04_biff.py) · [result](../theories/current/own-cycle-recount.md)
 

@@ -1,6 +1,6 @@
 """Minimal standard-library reader for the first sheet of an Excel 97-2003 (.xls, BIFF8) file.
 
-Written for the T-NEW recount of T-516 so that the S04 worksheets can be read without xlrd.
+Written for the T-1132 recount of T-516 so that the S04 worksheets can be read without xlrd.
 It reads the OLE2 compound file, finds the Workbook stream, takes the first BOUNDSHEET and
 returns its cells as {(row, col): value}. Numbers are Python floats (RK values decoded as in
 the BIFF8 specification: integer or truncated double, optionally divided by 100). Strings come
