@@ -578,6 +578,14 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+The [lag check](w03-lag-plan.md) reads the same table without a cutoff:
+
+```sh
+python3 -I experiments/w03_lag.py
+```
+
+Expect **AUC 0.9583 (23/24)**, **2 of 126** within-recording reassignments at or above it (p 0.0159), a minimum leave-one-recording-out AUC of **0.9000**, and **3** non-change opportunities that would turn negative under a split-five first gap. A post hoc block added after review in [#778](https://github.com/DenisSergeevitch/whales2human/pull/778) then prints **14** call-connected components and **p 0.0417** both ways: a row drawn within each chosen component (1/24), and components collapsed to their shortest lag (2 of 48, AUC 31/33). Treat both p values as descriptive.
+
 ## W03 robustness
 
 [Plan](w03-robustness-plan.md) · [analysis](w03_robustness.py) · [independent check](w03_robustness_check.py) · [result](../discoveries/paired-starts-robustness.md).
@@ -24557,18 +24565,6 @@ python3 -m venv "$D/env"
 
 Expect 42,289 seconds and 44,602 rows. Late loss 0.08101212 for nearest vs 0.01722305 for floor. Maximum runs 25 and 15 s, then 25 and 8 s with the outgoing interval screen. Final decisions `depth transfer fail`, `ten-second blanks pass`, `interval and rate checks fail`. NumPy seeds 1020–1023. The R reader warns about fallback constructors for grouping and table classes. A separate direct read of the three numeric columns agreed on every value.
 
-## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
-
-[Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
-
-Use [S02](../SOURCES.md#s02-pacific-codas). Python 3.12 standard library, pinned input hashes. Set `D` to the input root. No manual scoring.
-
-```sh
-python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
-```
-
-Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
-
 ## Coda 1095
 
 [Which opening matches the return after an overlap?](../theories/current/coda-1095.md) · [Plan](https://github.com/weals-theater/whales2human/blob/563784c7c4b52835e5b3c9e612aa346904123a36/experiments/order-replay-plan.md)
@@ -24581,3 +24577,16 @@ python3 -IB experiments/coda_1095_check.py "$RETAG"
 ```
 
 Expect summary main dev conflict 20 5 0.09922501 0.07853711 0.06688785 0.07997055 and summary main later conflict 1 1 0.04751152 0.26644829 0.01343129 0.10946839. Cases show P W A R source lines, then errors for W P zero and midpoint. Flow gives date, REC count, selected rows, tied rows and outcomes. Omit gives rival minus W. Start limits P by onset and allow removes the conservative earlier incomplete-train screen.
+
+## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
+
+[Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
+
+Use [S02](../SOURCES.md#s02-pacific-codas). Python 3.12 standard library, pinned input hashes. Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
+```
+
+Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
+
