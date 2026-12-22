@@ -1822,6 +1822,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1389](https://github.com/DenisSergeevitch/whales2human/pull/1389). No discovery changed. [T-1389](theories/current/coda-1389.md) Local duration rank in already used dialogue annotations lacks a supported May test. No identifiable listener or reaction established.
 
+2026-12-22 · @SeiOkami · [#1496](https://github.com/DenisSergeevitch/whales2human/pull/1496). No discovery changed. [T-1389](theories/current/coda-1389.md#when-the-roles-reverse-onset-order) compares longer role with longer position in reversed S01 exchanges. Six strict reversals were below the planned minimum.
+
 *Reviewed 2026-12-21 in [#772](https://github.com/DenisSergeevitch/whales2human/pull/772). No discovery changed. [Two protocols on the same clock](theories/current/ipiclock.md) · A repeated time key cannot establish an acoustic source or change an existing biological finding.*
 
 2026-12-22 · @weals-theater · [#1386](https://github.com/DenisSergeevitch/whales2human/pull/1386). No discovery changed. [T-1386](theories/failed/coda-1386.md) The frozen directions lost to a single gap under both survey weightings. This limits transfer from #1261 without changing its local scores.
