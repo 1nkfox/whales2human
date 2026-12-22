@@ -10143,3 +10143,27 @@ prints gates, misses and losses. The second independently joins by
 availability. Expect minutes, warnings, zeros and hits of 45/1/0/0 and
 89/1/2/0. No manual choices or source code from the archive required.
 
+## Feeding minute depth direction
+
+[T-522 result](../theories/failed/buzz-step.md) · [Plan](buzz-step/plan.md) ·
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) · [shared T-179 reader](repeated_buzz.py).
+From the root with uv and Python 3.13, no manual choices.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+uv venv --python 3.13 "$D/env"
+P="$D/env/bin/python"
+uv pip install --python "$P" numpy==2.3.4 pandas==2.3.3 rdata==1.1.0
+"$P" -I experiments/buzz-step/score.py "$D" --rows > "$D/run"
+grep support "$D/run"
+"$P" -I experiments/buzz-step/check.py "$D" "$D/run"
+```
+
+Expect `support=True wins=1 verdict=retire` and
+`658 transitions and cue probabilities verified`. POSIX warnings are
+expected. The reader checks numeric minute spacings and the source digest.
+After the summary, CSV locators are zero-based within each tag in source
+order. A_start is the selected minute, t and end are B depth boundaries.
+The four miss columns flag wrong directions.
+

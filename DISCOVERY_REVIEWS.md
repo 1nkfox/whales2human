@@ -541,3 +541,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#521](https://github.com/DenisSergeevitch/whales2human/pull/521). No discovery changed. The [stroke stop forecast](theories/failed/stroke-stop.md) raised error on both test pairs and had only two warnings. No progress check passed.*
 
+*Reviewed 2026-12-21 in [#522](https://github.com/DenisSergeevitch/whales2human/pull/522). No discovery changed. [T-522](theories/failed/buzz-step.md) raised mean loss against ordinary depth on reused tags. No progress check passed.*
+
