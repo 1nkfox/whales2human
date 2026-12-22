@@ -947,6 +947,20 @@ Expect six same-side credits at each of 0.5, 1 and 2 ms, including
 two after dropping 31 March. The optional check independently scans
 the raw CSV positions and verifies all 36 view comparisons.
 
+Post hoc after review, use the same pinned files for the archive-wide
+comparison:
+
+```sh
+python -IB experiments/paired_descent_sources.py "$S01" "$S19A" --archive
+```
+
+Expect 3,733/3,733 exact tag/onset local-role agreements (as in
+[Attribution checks under One-minute departures](#one-minute-departures)).
+At 1 ms, replacing the onset-only join with the frozen five-click prefix
+rule gives 3,386 mutually unique links, with S01 role 1 and S19A Focal
+agreeing on all 3,229 links with filled flags. All 12 frozen views have
+the same links under both rules.
+
 ## Paired descent
 
 [T01](../theories/current/paired-descent.md) uses the [plan](paired-descent-plan.md)

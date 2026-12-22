@@ -2,7 +2,7 @@
 
 import argparse
 import csv
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
@@ -43,12 +43,12 @@ class Mark:
     idn: int | None
 
 
-def read(path, retagged):
+def read(path, retagged, tags=TAGS):
     marks = {}
     with path.open(newline="", encoding="utf-8-sig") as stream:
         for line, row in enumerate(csv.DictReader(stream), 2):
             tag = row["Tag"].removeprefix("sw") if retagged else row["REC"][2:6]
-            if tag not in TAGS:
+            if tags is not None and tag not in tags:
                 continue
             prefix = tuple(number(row[name]) for name in FIELDS)
             n_clicks = number(row["nClicks"])
@@ -198,16 +198,69 @@ def audit(original, retagged, tolerance, recount):
         print(group, result, count)
 
 
+def archive_check(paths):
+    """Post hoc review check of tag/onset roles and the frozen prefix rule."""
+    by_onset = []
+    for path, retagged in zip(paths, (False, True)):
+        keys = defaultdict(list)
+        with path.open(newline="", encoding="utf-8-sig") as stream:
+            for line, row in enumerate(csv.DictReader(stream), 2):
+                tag = row["Tag"].removeprefix("sw") if retagged else row["REC"][2:6]
+                # Use the same 0.1 microsecond units as recipient/forecast.py.
+                onset = int(Decimal(row["TsTo"]) * 10_000_000)
+                keys[tag, onset].append((line, int(row["Whale"])))
+        by_onset.append(keys)
+
+    original_onsets, retagged_onsets = by_onset
+    unique_onsets = {
+        old[0][0]: (new[0][0], old[0][1] == new[0][1])
+        for key, old in original_onsets.items()
+        if len(old) == len(new := retagged_onsets.get(key, ())) == 1
+    }
+    original, retagged = (defaultdict(dict), defaultdict(dict))
+    for path, is_retagged, groups in zip(paths, (False, True), (original, retagged)):
+        for mark in read(path, is_retagged, tags=None).values():
+            groups[mark.tag][mark.line] = mark
+
+    tolerance = Decimal("0.001")
+    prefix_links = {}
+    for tag, marks in original.items():
+        counterparts = retagged.get(tag, {})
+        for line, mark in marks.items():
+            hits = candidates(mark, counterparts, tolerance)
+            if len(hits) == 1:
+                other = counterparts[hits[0]]
+                if candidates(other, marks, tolerance) == (line,):
+                    prefix_links[line] = (other.line, other.focal, mark.role_one)
+
+    filled = [flag == role for _, flag, role in prefix_links.values() if flag is not None]
+    anchors = {line for _, _, _, left, right, _ in CASES for line in (left, right)}
+    shared_anchors = sum(
+        line in unique_onsets and line in prefix_links
+        and unique_onsets[line] == (prefix_links[line][0], True)
+        for line in anchors
+    )
+    agree = sum(agree for _, agree in unique_onsets.values())
+    print(f"Post hoc exact tag/onset role agreement: {agree}/{len(unique_onsets)}")
+    print(f"Post hoc 1 ms prefix: {len(prefix_links)} mutually unique links")
+    print(f"S01 role 1 versus filled S19A Focal: {sum(filled)}/{len(filled)}")
+    print(f"Frozen views with the same link in both checks: {shared_anchors}/{len(anchors)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("s01", type=Path)
     parser.add_argument("s19a", type=Path)
     parser.add_argument("--check", action="store_true", help="also scan raw CSV positions")
+    parser.add_argument("--archive", action="store_true", help="run the post hoc archive check")
     args = parser.parse_args()
     paths = (args.s01, args.s19a)
     for path, expected in zip(paths, PINS):
         if sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"Unexpected input checksum: {path.name}")
+    if args.archive:
+        archive_check(paths)
+        return
     original, retagged = read(args.s01, False), read(args.s19a, True)
     for value in ("0.001", "0.0005", "0.002"):
         print("Tolerance in seconds:", value)

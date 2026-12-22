@@ -1,12 +1,15 @@
-# T01 · The same wearer is credited in all six paired-descent forecasts
+# T01 · Annotation crosswalk for six paired-descent forecasts
 
-On each of the [six published T01 forecasts](paired-descent.md#what-counted),
 [S01](../../SOURCES.md#s01-dominica-dialogues) local role 1 and
-[S19A](../../SOURCES.md#s19a-retagged-deployment) focal status credited the
-same tag wearer. The other tag withheld wearer credit in all six pairs.
-This checks an assumption in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14)
-on shared recordings. An independent source or recipient assignment
-would require evidence beyond the two annotation exports.
+[S19A](../../SOURCES.md#s19a-retagged-deployment) Focal credited the same
+tag wearer in **6/6** [published forecasts](paired-descent.md#what-counted).
+These are 12 views within the [earlier 3,733/3,733 tag/onset role
+agreements](../../experiments/README.md#one-minute-departures) (see
+“Attribution checks”). Extending the same 1 ms prefix rule to both
+complete exports after review gave **3,229/3,229** wearer-credit
+agreements among unique links with a filled Focal flag. The comparisons
+show no sign of independent flags and do not strengthen the physical
+caller assignment in [#14](https://github.com/DenisSergeevitch/whales2human/pull/14).
 
 [PR #1456](https://github.com/DenisSergeevitch/whales2human/pull/1456)
 · @SeiOkami with OpenAI Codex · 2026-12-22
@@ -50,17 +53,28 @@ match and focal flag at all three tolerances.
 
 Four slow cases share 31 March. Removing that date gives **2/2**.
 The remaining records contain just one fast and one slow case on
-different dates. All three groups were used before. S01 and S19A share
-underlying observations, so the consistency could come from inherited
-marking. The two tags establish two recorder views of each selected
-opening under the published alignment. The annotations do not bound
-path ambiguity, clock drift or the time sound took to reach the
-possible recipient. Resolving those limits would require synchronized
-recordings with independent source evidence.
+different dates. All three groups were used before.
 
-The broader paired-label audit in
-[#66](https://github.com/DenisSergeevitch/whales2human/pull/66) and the
-arrival-time analysis in
-[#395](https://github.com/DenisSergeevitch/whales2human/pull/395) address
-other samples or other evidence. The denominator here is fixed by the
-six forecasts already published in #14.
+## Earlier coverage and the scope of this audit
+
+@AlexVolkov31’s [committed paired-label ledger](https://github.com/DenisSergeevitch/whales2human/blob/d7df6b49b5c1a5751b492e15db3ff0b1256c4f3c/experiments/role-ledger.csv) in
+[#66](https://github.com/DenisSergeevitch/whales2human/pull/66) already
+covered S01 pairs 2156/2441, 2171/2456, 2182/2470, 2210/2498 and 3422/3517
+with the same wearer credits. The sixth case in the frozen list is
+1350/1501 (078a/c). Its S19A row mapping also appears in the
+[alignment audit](../failed/alignment.md). This report collects the
+two-export crosswalk for the frozen six-case #14 denominator and checks
+whether its links and directions survive the stated tolerance changes
+and omission of 31 March. No discovery changed.
+[#395](https://github.com/DenisSergeevitch/whales2human/pull/395)
+examines arrival-time evidence.
+
+The [post hoc archive replay](../../experiments/README.md#paired-descent-source-assignments)
+found 3,386 mutually unique links at 1 ms. Focal was blank or invalid on
+157 of those links. All 12 frozen views linked to the same rows under
+the exact tag/onset and 1 ms prefix rules. This audit used shared
+annotations, with no observed divergence among the filled flags.
+The two tags give two recorder views under the published alignment.
+Path ambiguity, clock drift and travel time to a possible recipient
+remain unresolved. Resolving them would require synchronized
+recordings with independent source evidence.
