@@ -722,6 +722,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#299](https://github.com/DenisSergeevitch/whales2human/pull/299) | [T-299 First search gap](theories/failed/first-gap.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison) for a paired first-interval forecast. Reuse recording origins and bounds via [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). Audit RC durations and first intervals across the table. |
 | 2026-12-20 | @TeaOwl [#102](https://github.com/DenisSergeevitch/whales2human/pull/102) | [T01 recipient contrast](theories/current/recipient-contrast.md) | Reuse from [#100](https://github.com/DenisSergeevitch/whales2human/pull/100). [S23](#s23-norway-sonar-states) depths and buzz labels on 199a/b/c, [S95T](#s95t-norway-deployment-clocks) alignment. Compared movement groups, rotated labels and reweighted stretches. |
 | 2026-12-20 | @TeaOwl [#102](https://github.com/DenisSergeevitch/whales2human/pull/102) | [T01 hour check](theories/current/recipient-contrast.md#hour-labels) | Reuse S23 and S95T above. Shift all starts by -7200 s following [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157). No additional data. |
+| 2026-12-20 | @TeaOwl [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) | [T01 pursuit gap](theories/current/pursuit-gap.md) | Reuse from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). [S101B](#s101b-buzz-tables) peak rate, timing, mean depth and vertical velocity. [S101T](#s101t-paired-tag-times) overlap and trial windows. |
+| 2026-12-20 | @TeaOwl [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) | [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) | [S148M](#s148m-norwegian-minute-records) via #148. Apply four published clock differences to S101B elapsed times and audit cue order. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1549,6 +1551,11 @@ and IsojunnoMiller_2018_ltab.csv for buzz marks and local rates.
 No R objects loaded.
 Used timing, rate, movement and filtering definitions.
 
+[Pursuit gap](theories/current/pursuit-gap.md) uses coarse-filtered
+sw17_182a/b and sw17_186a/b series in IsojunnoMiller_2018_btab.csv.
+No R objects loaded.
+Used timing, rate, movement and filtering definitions.
+
 The [activity forecast](theories/failed/pursuit-rate.md) uses the same definitions for ODBA, quality and peak rate, and the same CSV for all available starts.
 
 [T-150](theories/current/peak-position.md) pairs sw17_182a/b and sw17_186a/b. We joined the following members of Data Sheet 1 by tag and time, using the definitions in Supplementary Table 2.
@@ -1858,6 +1865,9 @@ Use S101T section 3.6 and Tables 3.7–8 to identify separate whales.
 The minute data supply timing for both 2017 pairs.
 
 For [#123](https://github.com/DenisSergeevitch/whales2human/pull/123), only the four derived 2017 recording offsets from
+[@Waland2 in #148](https://github.com/Waland2/whales2human/blob/ab7287907f9caadc40b7b5cbaecb8e9687e6e2b1/theories/failed/buzz-strokes.md#why-the-clock-matters) were used. No independent decoding of the minute archive for this test.
+
+For [#121](https://github.com/DenisSergeevitch/whales2human/pull/121), only the four derived 2017 recording offsets from
 [@Waland2 in #148](https://github.com/Waland2/whales2human/blob/ab7287907f9caadc40b7b5cbaecb8e9687e6e2b1/theories/failed/buzz-strokes.md#why-the-clock-matters) were used. No independent decoding of the minute archive for this test.
 
 For [#190](https://github.com/DenisSergeevitch/whales2human/pull/190), only the four derived 2017 recording offsets from
