@@ -1807,6 +1807,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1134](https://github.com/DenisSergeevitch/whales2human/pull/1134). No discovery changed. [T-1134](theories/failed/coda-1134.md) The gap update increased error against shared history and B alone on the three-date average.
 
+2026-12-22 · @weals-theater · [#1585](https://github.com/DenisSergeevitch/whales2human/pull/1585). No discovery changed. [T-1585](theories/failed/coda-1585.md) The stable-class advantage over B selection did not transfer across dates. An earlier training cutoff reversed the mean. No evidence for reception.
+
 2026-12-22 · @weals-theater · [#824](https://github.com/DenisSergeevitch/whales2human/pull/824). No discovery changed. [T-824](theories/failed/coda-824.md) Pacific span and spacing gains did not transfer to Dominica.
 
 2026-12-22 · @weals-theater · [#814](https://github.com/DenisSergeevitch/whales2human/pull/814). No discovery changed. [T-814](theories/failed/coda-814.md) Motion did not consistently beat call order. The pulse override could not reach the planned improvement.
