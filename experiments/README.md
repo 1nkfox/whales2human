@@ -31460,6 +31460,28 @@ Tested with Python 3.13.3 on macOS. The first run takes about two minutes and ke
 
 **Expected output.** 28,790 clicks. The sync pulse in 30, 30, 30 and 29 of 30 files. Edges at 16.27 and 16.06 ms, 25.1 and 24.7 m. 61.3 ms from channel 1 to 4. Least bend 8 degrees in the first two minutes, 28 to 31 from minute 4 (90th percentile). About five sources at the same moment, at most six.
 
+## T-1241 Brief stroke peaks
+
+[Plan](buzz-pulse-plan.md) · [result and coverage](../theories/failed/buzz-pulse.md)
+· [Wensveen et al. S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+Run from the root with Python 3.11 (tested 3.11.14). The scorer reuses
+[the T-570 loader and logistic fit](peak_order.py). Both scripts verify
+the input SHA-256. POSIX class warnings are expected with numeric UTC
+seconds. No manual labels. Keep the input and per-decision output private.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+python3.11 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==1.26.4 pandas==2.2.3 scipy==1.16.2 rdata==1.0.0 xarray==2024.11.0
+"$P" -I experiments/buzz_pulse.py "$D/Supplementary_data.Rdata" "$D/results.csv"
+"$P" -I experiments/buzz_pulse_check.py "$D/Supplementary_data.Rdata" "$D/results.csv"
+```
+
+Expect RETIRE, 65/638 peaks, H/C/F .089251/.094643/.094793, rotation
+tail .180. The independent checker should exit successfully with 41
+older and 39 recent earlier peaks, then the same primary scores.
 ## T-643 · Overlap phase reset
 
 [Report](../theories/failed/overlap-phase-reset.md) · [Frozen plan](overlap-phase-reset-plan.md) · [Primary scorer](overlap_phase_reset.py) · [Independent verifier](overlap_phase_reset_check.py) · [#643](https://github.com/DenisSergeevitch/whales2human/pull/643).
