@@ -27785,6 +27785,19 @@ cue, observed log measure, three forecasts and per-pair gain. Negative
 values in the gain column indicate larger squared error after adding
 the flag. No raw data or per-case outcomes are distributed.
 
+## T-1148 False peaks and processing
+
+[Report](../theories/failed/coda-1148.md) · [Plan](processing-line-plan.md). [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Use the 27 launch FLAC and XLS pairs from May 20 and 23, 2018 checked against inputs.sha256 and may-audio.sha256, first worksheets. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.
+
+Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1 plus soundfile 0.14.0 and xlrd 2.0.2 and FFmpeg 9.0.2 with the native AAC encoder on PATH. Place files directly in the named input folders. From the repository root run
+
+```sh
+python -B experiments/coda_1148.py /path/to/S04
+python -B experiments/coda_1148_check.py /path/to/S04
+```
+
+Expect 720 and 360 blocks, lag 1024 on both coded arms and 101 and 42 positive hits at 64 kbit/s versus 83 and 41 float. Hit columns are phase, magnitude, float, AAC 64, AAC 128, fine display, coarse display, slope and spectral score. The check shares eligibility, codec execution and summary code. It computes the tone phases by direct Fourier sums, interpolates by explicit spectral padding, calculates display power by full transforms and ranks cutoffs by sorted pairs. All printed results agree.
+
 ## T-1117 Pulse detection near boundaries
 
 [Report](../theories/failed/coda-1117.md) · [Plan](detector-seams-plan.md). [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Use the 27 launch FLAC and XLS pairs from May 20 and 23, 2018 checked against inputs.sha256 and may-audio.sha256, first worksheets. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.
