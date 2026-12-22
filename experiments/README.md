@@ -34350,3 +34350,33 @@ Tested with Python 3.13 on Linux and macOS. The processes need `fork`. On four c
 - **`--audio`.** Unmeasured codas as near: p 0.3900 and 0.4413. As far: p 0.4785 and 0.0605. Both "not separable".
 - **Direction.** 6 of 11 near codas and 4 of 31 far ones from the wearer's direction; about 5.3 wrong labels, limits 2 to 7; "undecided".
 - **Recount.** The same hazard ratios and readings, S19A near 0.5764 and far 0.9299, S04 0.7851 and 0.6402.
+
+## Hidden beat
+
+[Plan](hidden-beat-plan.md) · [scorer](hidden_beat.py) · [later descriptions and figure](hidden_beat_posthoc.py) · [independent recount](hidden_beat_check.py) · [recorded outputs](hidden-beat-checks.md) · [result](../theories/current/hidden-beat.md).
+
+Inputs and environment are those of [Wrong labels](#wrong-labels), without the stereo clips. No audio is needed. From the repository root:
+
+```sh
+(
+set -euo pipefail
+P="$D/env/bin/python"
+"$P" -I experiments/hidden_beat.py --test
+"$P" -I experiments/hidden_beat.py "$D" --procs 4
+"$P" -I experiments/hidden_beat_posthoc.py "$D" --companions --procs 4
+"$P" -I experiments/hidden_beat_posthoc.py "$D" --runs
+"$P" -I experiments/hidden_beat_posthoc.py "$D" --runs-test --procs 4
+"$P" -I experiments/hidden_beat_posthoc.py "$D"
+"$P" -I experiments/hidden_beat_posthoc.py "$D" --figure
+"$P" -I experiments/hidden_beat_check.py "$D" --worlds 400 --procs 4
+)
+```
+
+Tested with Python 3.13 on Linux and macOS. On four cores of GitHub's machines the scorer takes about 17 minutes. The descriptions take seconds.
+
+**Expected output.**
+- **Gate.** Hidden codas of the wearer on the beat 672 of 1,128 (S19A) and 92 of 214 (S04), far codas 15 of 525 and 3 of 41.
+- **Scored run.** S19A 5 of 207 near codas on the beat, p 0.0023 and 0.8589, "only holding back fits". S04 1 of 38, p 0.3129 and 0.8091, "not separable".
+- **`--companions`** (about 25 minutes on GitHub). S19A with 20% of the double gaps filled: far 2.9%, "only holding back fits" in 0.71, 0.73 and 0.82.
+- **`--runs`.** S19A near 32 of 207, far 79 of 525. **`--runs-test`** (about 9 minutes): p 0.1357, 0.0226 and 0.0181 for runs of one, two and three.
+- **Recount.** The same counts and readings; p 0.00227 and 0.71901 on S19A.

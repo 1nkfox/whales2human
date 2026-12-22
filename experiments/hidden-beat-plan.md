@@ -81,7 +81,7 @@ So S19A can decide between the two. But a mixture of both mostly reads as "only 
 
 ## Limits known in advance
 
-- **A companion that takes over the wearer's beat** would look like the wearer. Far codas do not do it (2.9%).
+- **A companion that takes over the wearer's beat** would look like the wearer. Far codas do not do it (2.9%). *Added later: 2.9% is more than the simulated 1.4 to 1.6%, see the [amendment](#amendment-22-december-2026).*
 - **It covers codas between two wearer codas with a known beat.** Those are 207 of 843 near codas on S19A. The simulated recordings treat the others alike.
 - **Wrong labels are random in the simulated recordings.**
 
