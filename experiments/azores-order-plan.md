@@ -1,75 +1,43 @@
-# Does the more recent feeding buzz forecast more variable vertical motion?
+# Do neighboring coda groups lead the wearer on the Azores plots?
 
-21 December 2026 · @weals-theater with OpenAI Codex · exploratory
+@TeaOwl, exploratory. I have seen the image and overlapping symbols
+and read [#365](https://github.com/DenisSergeevitch/whales2human/pull/365)
+on long dive breaks. Test ordering within Figure 1 alone, avoiding
+the conversion to a separate depth clock. Oliveira et al. 2016,
+[article](https://doi.org/10.1121/1.4949478), published p. 2863,
+SDU PDF page 6, embedded JPEG SHA-256
+83556d9418abdf0b3c5431d445e738b218ee4833469c8e45480ccfa697406d1b.
 
-Within two consecutive one-minute segments with buzzes in exactly
-one, I expect **more** variable vertical velocity next minute if
-buzzing was in the later segment. A pursuit may leave the wearer
-maneuvering. The alternative is that movement itself already carries
-the useful information, or the association works equally well backward.
+Hypothesis: groups of codas assigned to neighboring animals (A)
+precede groups on wearer B more often than they follow. A shared
+calling bout or plotting overlap could mimic an ordered exchange.
+This is a retrospective timing prerequisite. No response forecast
+using a future mark. No inference of silence from missing ink.
 
-[Pérez-Jorge and colleagues](https://doi.org/10.1186/s40462-023-00393-2)
-predicted prey capture attempts from movement. Here the target is
-a later movement summary. [#340](https://github.com/DenisSergeevitch/whales2human/pull/340)
-used these minutes as substitutes in a Norwegian comparison and
-[#577](https://github.com/DenisSergeevitch/whales2human/pull/577)
-screened overlap. The Azores records do not overlap in time. The
-authors attributed the buzzes to the wearer. There is no second
-identified caller, recipient or test of hearing.
+Read 211b, 222a, 222b, 226a and 228a. Use #365 origins and y limits,
+right frames 688,1401,687,1402,687. Crop nine pixels inside each
+frame on all sides to avoid ticks. Mark A columns with at least one
+pixel having all channels below 130 and B with at least three pixels
+with R-B >100 and R-G >45. Merge columns of each role across up to
+two blanks. For each B group take its nearest A by horizontal midpoint
+and require reciprocal nearest without ties within 20 pixels. This is
+a plot-scale neighborhood, not a physical time estimate. Count B
+abstentions and unmatched A. Keep the two 222 tags on one date.
 
-## Cases and clock
+Score +1 if A precedes B, -1 if B precedes A and 0 for midpoint
+ties. Compare with time reversal. Bound ordering by allowing any
+position in each occupied span, counting touching or overlapping
+spans as unresolved. Because groups are used once, every unresolved
+pair can be scored either way as a conservative stress test. Keep
+matches fixed. Report per date and average date scores with each
+date weighted equally. Require at least three dates with matches,
+positive lower bound overall and on any one-date deletion, and
+at least three dates individually positive at the lower bound.
+Otherwise retire the directional reading or report too few dates.
 
-Use [S340A](https://doi.org/10.1594/PANGAEA.964726), Pérez-Jorge et al.
-2024, CC BY 4.0, UTF-8 tab export SHA-256
-`48c17b4e8dc413f1158f98934f13f17986e67b4586e1002bf1a426cf0bfbbd54`.
-I saw schema, coverage, timestamp gaps and previous uses before this
-plan. No scores for this question. Only DDU 60 s, one row per event
-and published minute. No mixing parallel segment lengths. Require
-four same-event, same-dive rows exactly 60 seconds apart on the
-published clock, A B C D. Require finite depth, nonnegative finite
-depth and vertical velocity variances, and nonnegative integer
-buzz counts in B and C. Require usable movement in A and D too.
-Missing rows mean abstention. Do not bridge gaps. Count every C,
-including overlapping windows. Ignore the dive phase labels.
-
-At the end of C, if exactly one of B and C has a positive count,
-predict log(1 + published vertical velocity variance) during D.
-No use of A or D in the forward inputs. This is conditional on
-available follow-up in the same dive. Time labels have minute
-precision and do not locate a buzz or its end within a minute.
-Selection of dives in the released archive can itself depend on
-foraging. These limits preclude a real-time claim.
-
-## Frozen comparison
-
-Train on 2017–18, apply once to 2019. Keep overnight records together.
-Baseline inputs are C mean depth, C minus B mean depth, absolute
-value of that difference, log(1 + depth variance) and log(1 + vertical
-velocity variance) separately in B and C, and log(1 + combined buzz
-count). Add 1 if C contained the buzzes, 0 otherwise. Natural logs.
-Give training events equal weight, then windows equal weight within
-event. Standardize by training weighted mean and population SD.
-Drop constant columns. Minimize weighted MSE plus .01 times the
-sum of squared standardized slopes with free intercept. Floor each
-prediction at zero. Also score copying the outcome variable from C.
-
-Score squared error, first within event, then equally across events.
-Gain is base minus augmented error, relative gain divides by base.
-Compare swapping the flag on test rows without refitting. Separately
-reverse every window to D C B A, refit both rules in the same years,
-score against A and compare relative gains. This diagnostic asks
-whether either edge of the buzz period predicts its nearest neighbor.
-Report per-event errors, wins and losses, pooled errors, largest
-weighted help and harm and deleting each test event without refitting.
-Enumerate all sign flips of event gains, counting ties within 1e-12
-for a one-sided descriptive tail. Five events limit inference.
-
-Require at least 100 cases in each split and all five 2019 records
-with both orders. Otherwise inconclusive. Retire if the primary
-gain or fitted cue slope is nonpositive. To advance require at least
-1% relative gain, strictly positive gain on each test event, lower
-error than copying C and swapping the cue, and higher relative gain
-than backward. Otherwise inconclusive. No search for replacement
-cutoffs. Check the decisions and scores with an independent reader
-and solver on the same table. Run `python3 -I experiments/azores_order.py FILE`
-with NumPy and the pinned text export.
+Separately test whether the number of coincidences exceeds the
+95th percentile of 999 independent circular shifts of the entire A
+pattern per panel (integer nonzero shifts on the cropped grid,
+NumPy seed 365, rematch on a line using shifted centers). Preserve B
+history. Also test 10 and 30 pixels, stricter dark threshold 90 and
+one-pixel span expansion. None can rescue the primary rule.
