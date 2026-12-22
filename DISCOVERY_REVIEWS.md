@@ -675,3 +675,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-21 · [#570](https://github.com/DenisSergeevitch/whales2human/pull/570) · No discovery changed. The [peak order forecast](theories/failed/peak-order.md) lost on three reused pairs and passes no listener check.
 
+2026-12-21 · [#571](https://github.com/DenisSergeevitch/whales2human/pull/571) · No discovery changed. The [T-571](theories/failed/final-buzz.md) lull raised prediction error on reused tags and passes no listener check.
+

@@ -13498,3 +13498,27 @@ Expect .167085 and −.000570 first in the mean row. CSV includes all
 both orders and prints counts, misses, gains and omission means. No
 manual labeling. Keep the data and CSV outside the repository.
 
+## Final buzz minute
+
+[T-571 result](../theories/failed/final-buzz.md) · [freeze](final-buzz-plan.md) ·
+[S160W terms and checksum](../SOURCES.md#s160w-norway-2019-paired-tags).
+From the repository root with Python 3.12 and uv, keep all inputs and
+case output outside the tree. No manual matching.
+
+```sh
+D=$(mktemp -d)
+uv venv --python 3.12 "$D/env"
+P="$D/env/bin/python"
+uv pip install --python "$P" rdata==1.1.0 numpy==2.2.6 pandas==2.3.3 scipy==1.15.3
+curl -fL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/final_buzz.py "$D" --details > "$D/results"
+"$P" -I experiments/check_final_buzz.py "$D" "$D/results"
+```
+
+Expect POSIX warnings as rdata keeps fractional Unix seconds. The first
+script checks SHA-256 and reports each pair, then every prediction
+including errors (mark and Aend are R row names, miss uses .5 for cue).
+Read the first block for 60 s, second for 120 s, then both allowing
+stale endpoints. The independent primary check prints 964, 52 finals,
+5 before substantial ascent and mean scores .035833, .036452, .036618.
+
