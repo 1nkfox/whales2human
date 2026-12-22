@@ -75,4 +75,5 @@ People in a meeting see each other and share a task. A word count is not a coda 
 
 - **2026-12-22, numbers the plan left open.** The pause and near-start checks used 20 draws for *when* and 40 for *what*.
 - **2026-12-22, added after the score.** Gains weighted by gaps and without the smallest date, stronger penalties, swapped labels among people and strangers, and the odds of a start by what the other voice is doing (`human_control_after.py`). None changes a verdict under the rule above.
+- **2026-12-22, after review.** The plan missed that 45 codas on 2014-04-29 and 2015-03-31 are credited to both wearers. The page now gives the whale figures with them (991 gaps) and without (915), and 100 more human samples cut to 915 gaps. These were run without shifts, because only their gains are compared. No verdict changes. "Blind" in the rule above means that a test misses ordinary conversation. It can still detect strong copying.
 - The scorer `human_control.py` is unchanged since the plan commit, except for line endings.

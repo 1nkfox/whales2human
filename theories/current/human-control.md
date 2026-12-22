@@ -2,10 +2,10 @@
 
 @solucas1 with Claude Code (Claude Opus 5.6) · [#1419](https://github.com/DenisSergeevitch/whales2human/pull/1419) · 22 December 2026 · Check of our own tests · Follows [T-866](../failed/omnibus-voices.md) and [T-896](../failed/heard-count.md) · [Plan, committed before scoring](../../experiments/human-control-plan.md) · [Replay](../../experiments/README.md#t-1419-human-control)
 
-**One of them would, the other would not.** We ran two broad listener tests on people talking in meetings, with the words removed and with as much data as the whale tests had.
+**One of them would. The other misses ordinary conversation.** We ran two broad listener tests on people talking in meetings, with the words removed and with as much data as the whale tests had.
 
 - **"When does the listener call next?" sees people.** It finds that they respond in 99 of 100 samples. On whales the same test found nothing.
-- **"What does it call next?" is blind.** It misses people in 100 of 100 samples. Its failure on whales is therefore no evidence that codas carry no message.
+- **"What does it call next?" misses people talking** in 100 of 100 samples. It can catch strong copying: when we made 30% of the calls copy the last one heard, it found that in 3 of 5 samples. So its failure on whales speaks at most against strong copying. It is no evidence that codas carry no message.
 - **The first test can be fooled.** With a quarter of the calls credited to the wrong voice, it reports a response in 19 of 20 samples where nobody was responding to anybody.
 
 This says nothing new about what whales mean. It says which of our negative results can be trusted.
@@ -22,24 +22,34 @@ Each sample copies the shape of the whale data: seven groups of people for seven
 
 Gain in the forecast from hearing the others, in bits per call. The tests require at least 0.02.
 
-| Test | Whales | People, mean (middle 90%) | Test says yes, people | Yes, strangers |
-| --- | ---: | ---: | ---: | ---: |
-| **When** next (T-866) | −0.000 | +0.147 (+0.072 to +0.228) | **99 of 100** | 0 of 100 |
-| Its timing part | +0.022 | +0.135 (+0.080 to +0.211) | 98 of 100 | 0 of 100 |
-| Its size and length part | −0.004 | −0.000 (−0.007 to +0.008) | 2 of 100 | 0 of 100 |
-| **What** next, by size (T-896), classes fitted to people | | −0.041 (−0.064 to −0.015) | **0 of 100** | 0 of 100 |
-| What next, whale size classes | −0.140 | −0.050 (−0.083 to −0.022) | 0 of 100 | 0 of 100 |
-| What next, told the kind of remark | | −0.021 (−0.052 to +0.012) | 1 of 100 | 0 of 100 |
+On two dates the source credits 45 codas to both tagged whales, so one credit of each pair must be wrong. The [data rules](../../experiments/README.md#which-recordings-count) leave such codas out. The plan missed this, and @DenisSergeevitch pointed it out in review. The table gives both versions: all 991 gaps as planned, and the 915 that remain.
 
-"Strangers" are the same people paired with voices from another group's meeting, so nobody responds.
+| Test | Whales, 991 gaps | Whales, 915 gaps | People, mean (middle 90%) | Test says yes, people | Yes, strangers |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **When** next (T-866) | −0.000 | +0.012 | +0.147 (+0.072 to +0.228) | **99 of 100** | 0 of 100 |
+| Its timing part | +0.022 | +0.027 | +0.135 (+0.080 to +0.211) | 98 of 100 | 0 of 100 |
+| Its size and length part | −0.004 | −0.001 | −0.000 (−0.007 to +0.008) | 2 of 100 | 0 of 100 |
+| **What** next, by size (T-896), classes fitted to people | | | −0.041 (−0.064 to −0.015) | **0 of 100** | 0 of 100 |
+| What next, whale size classes | −0.140 | −0.135 | −0.050 (−0.083 to −0.022) | 0 of 100 | 0 of 100 |
+| What next, told the kind of remark | | | −0.021 (−0.052 to +0.012) | 1 of 100 | 0 of 100 |
 
-**We predicted three things. Two held.** The first test sees people and the second is blind. The third was wrong: we expected the second test to improve once it is told what kind of remark was made, for example a question or a suggestion. It did not, by our rule. At this size the data are too few even with that help. With 28 groups and 3,964 gaps it still succeeded in only 2 of 20 samples, though the mean gain rose from −0.021 to +0.013.
+The verdicts for whales are the same in both versions: only the timing part passes, and the two tests as a whole fail. "Strangers" are the same people paired with voices from another group's meeting, so nobody responds.
+
+**We predicted three things. Two held.** The first test sees people and the second misses them. The third was wrong: we expected the second test to improve once it is told what kind of remark was made, for example a question or a suggestion. It did not, by our rule. At this size the data are too few even with that help. With 28 groups and 3,964 gaps it still succeeded in only 2 of 20 samples, though the mean gain rose from −0.021 to +0.013.
 
 ## How far below people are the whales?
 
-The planned number, −0.000, lies below all 100 human samples. It makes the difference look larger than it is, because one whale date with 23 gaps pulls it down. *Checked after the score:* weighting dates by their gaps gives +0.048 for whales and +0.140 for the typical human sample. That is about a third, and only just below the lowest human sample (+0.049). Without the small date, 1 of 100 human samples is as low.
+Below the typical human sample, but not below every one. *Checked after the score,* for the first test. For the 915 gaps we cut 100 new human samples to the same smaller size.
 
-*Also after the score:* the two differ in kind. The odds of starting a call in the next quarter second, against a time when the others have been silent for 8 s:
+| How dates are averaged | Whales, 991 | Lowest and typical human sample | As low as whales | Whales, 915 | Lowest and typical human sample | As low as whales |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Equally, as planned | −0.000 | +0.058, +0.141 | 0 of 100 | +0.012 | +0.047, +0.137 | 0 of 100 |
+| By number of gaps | +0.048 | +0.049, +0.140 | 0 of 100 | **+0.056** | +0.031, +0.141 | **1 of 100** |
+| By gaps, without the date with 23 | +0.057 | +0.047, +0.141 | 1 of 100 | +0.066 | +0.033, +0.140 | 4 of 100 |
+
+The planned average makes the difference look larger than it is, because one whale date with 23 gaps pulls it down. By number of gaps the whales reach about 40% of the typical human gain. An earlier version of this page said they lie below every human sample. Without the disputed codas that no longer holds.
+
+*Also after the score:* the two differ in kind. The odds of starting a call in the next quarter second, against a time when the others have been silent for 8 s. All 991 gaps are used here. Without the disputed codas the whale odds are 1.87, 0.58 and 0.39.
 
 | The other voice | Whales | People, middle sample (middle 90%) |
 | --- | ---: | ---: |
@@ -51,7 +61,7 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 
 ## What follows for the next tests
 
-1. **Do not cite T-896 as evidence against a message.** A test of *what* comes next needs a check on data where the answer is known. Ours missed people with four times the data.
+1. **Do not cite T-896 as evidence against a message.** A test of *what* comes next needs a check on data where the answer is known. Ours missed ordinary conversation even with four times the data.
 2. **A yes from the "when" test needs verified callers.** *Checked after the score,* with labels swapped at random and nobody responding:
 
 | Labels swapped | "When" says yes, strangers | Mean gain |
@@ -60,7 +70,7 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 | 10% | 3 of 20 | +0.009 |
 | 25% | 19 of 20 | +0.056 |
 
-   A caller pauses after its own call. If that call is credited to another voice, the pause looks like a response. The whale timing gain of +0.022 is within what 10% of wrong labels gave in these samples (timing part up to +0.027). T-1232 estimated about one in ten.
+   A caller pauses after its own call. If that call is credited to another voice, the pause looks like a response. The whale timing gain of +0.022, or +0.027 without the disputed codas, is no larger than the most that 10% of wrong labels gave in these samples (timing part, +0.027). T-1232 estimated about one in ten.
 
 3. **An unheard call that forecasts as well does not rule out a response.** T-896 also tried the other whale's *next* call, which had not been heard yet, and it did about as well. In people the unheard call beats the heard one in 92 of 100 samples by size.
 
@@ -70,7 +80,7 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 - Without other runs that start within half a second of the person's own: 20 of 20.
 - With 10% or 25% of labels swapped, people are still found in 20 of 20.
 - *After the score:* maybe the "what" model just fits noise. With penalties 10, 100 and 1,000 times stronger it still finds people by size in 0 of 50 each time. Told the kind of remark, it finds them in 4, 9 and 1 of 50.
-- Replies planted among strangers were found before the score, see the plan.
+- Replies planted among strangers, before the score. Answers to 30% of calls: "when" found them in 4 of 4 samples. Copies in 30% of calls: "what" found them by size in 3 of 5 and by kind of remark in 4 of 5. With nothing planted: 0 of 6 and 0 of 8.
 - A second program recounted two samples from the raw files and refitted them with another method. All gains agree to 0.0005 bits.
 
 ## Limits
@@ -78,7 +88,7 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 - People in a meeting see each other, share a task and politely take turns. Whales may respond in ways that meetings do not contain. Missing that human pattern does not show that whales ignore each other.
 - A word count is not a coda type. Most whale codas here have five clicks, and human runs vary far more. That should make people the easier case for the second test, and it still missed them.
 - Only these two tests were checked. The movement tests need their own control. The same corpus has head nods, a visible reaction of a listener, and nobody has used them here.
-- The whale labels are the source authors' and were not checked again.
+- The whale labels are the source authors'. We left out the double credits and did not check the rest.
 
 **What would settle it:** a test of *what* comes next that first finds people at this amount of data, then the same test, unchanged, on whales with verified callers.
 
