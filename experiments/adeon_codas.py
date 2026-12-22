@@ -571,6 +571,17 @@ def voices(q):
     return sorted(groups, key=len, reverse=True)[:2] if len(groups) > 1 else None
 
 
+def timing(files):
+    """Codas followed by the other voice, both ways round, really and with B rotated once per draw inside each file's bout."""
+    rng, real, null = np.random.default_rng(SEED), 0, np.zeros(TURNS)
+    for a, b in files:
+        lo, hi = min(a[0], b[0]), max(a[-1], b[-1]) + 1
+        moved = np.sort(lo + (b[None] - lo + rng.uniform(0, hi - lo, (TURNS, 1))) % (hi - lo), axis=1)
+        real += followed(a, b) + followed(b, a)
+        null += followed(a[None], moved) + followed(moved, a[None])
+    return real, null
+
+
 def decide(got):
     """got: (file row, codas, codas in reversed time) of the main recorders."""
     met = encounters({r["hour"][:10] for r, _, _ in got})
@@ -593,13 +604,7 @@ def decide(got):
     print(f"timing: {len(cases)} files on {seen} encounters have two voices with {CASES[1]} codas each")
     if len(cases) < CASES[0] or seen < CASES[2]:
         return print("timing: too few cases, not scored")
-    rng, real, null = np.random.default_rng(SEED), 0, np.zeros(TURNS)
-    for _, (a, b) in cases:
-        lo, hi = min(a[0], b[0]), max(a[-1], b[-1]) + 1
-        turn = rng.uniform(0, hi - lo, (TURNS, 1))
-        for x, y in ((a, b), (b, a)):
-            real += followed(x, y)
-            null += followed(x[None], np.sort(lo + (y[None] - lo + turn) % (hi - lo), axis=1))
+    real, null = timing([v for _, v in cases])
     print(f"timing: {real} followed within {NEXT:.0f} s, {null.mean():.1f} by chance, p = {(1 + (null >= real).sum()) / (TURNS + 1):.4f}")
 
 
@@ -671,6 +676,8 @@ def self_test():
     both = np.array(sorted(x for k in range(3) for x in at(10 + 9 * k, a) + at(13 + 9 * k, b)))
     assert [len(v) for v in voices([{**q, "echo": None} for q in codas(both, (0, 99))])] == [3, 3]
     assert followed(np.array([1.0, 20]), np.array([4.0, 30])) == 1
+    real, null = timing(20 * [(np.array([10.0, 15, 20]), np.array([11.0, 16, 21]))])
+    assert real == 100 and (null == 100).all()  # evenly spaced voices: every rotation follows as often
     assert not codas(np.array([row(t, a) for t in np.arange(0, 30, 0.15)]), span)
     x = np.random.default_rng(1).normal(0, 1e-3, (20 * FS, 4)).astype("f4")
     u = np.array([0.6, 0.5, np.sqrt(1 - 0.61)])

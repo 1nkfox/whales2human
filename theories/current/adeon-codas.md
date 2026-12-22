@@ -31,7 +31,7 @@ The program's self-test now fails if an encounter has both development and held-
 - **One encounter weighs most.** 27 of the 43 runs come from 16 and 17 April 2019. Without it 16 are left against 9, p = .33.
 - **Rate:** 0.42 runs per recorded hour, or 10 per 24 recorded hours, in 102 hours marked for sperm whales.
 - **Two directions:** 1 of 798 files, on 16 April 2019, with runs from 102°, 21° and 100° within 29 seconds. By eye only the last of the three is clear. This is 0.2 files per 24 recorded hours (95% interval 0.006 to 1.3). Our search finds both codas of a planted pair in 43% of cases.
-- **Timing:** the plan needed five files on three encounters with three runs from each direction. There are none, so nothing was scored. This is no evidence against answers.
+- **Timing:** the plan needed five files on three encounters with three runs from each direction. There are none, so nothing was scored. This is no evidence against answers. The unused comparison in the program had a fault, found in review and now fixed: it rotated each voice by its own random shift for the two directions, where one shift must serve both. Two evenly spaced voices could then look like answers (p about .05 in the reviewer's example, now 1).
 - **Five other sites:** 21 runs against 15 backwards in 39 hours, no clear excess. VAC stayed unopened because its development weeks showed none (55 against 64).
 
 ## Do they look like codas?
