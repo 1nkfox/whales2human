@@ -230,6 +230,23 @@ The script itself requires Python 3.12 and xlrd 2.0.2. Expect all 27 worksheets 
 
 The alternative panel expects **92** candidates, **29** issued, **11** censored, **18** scored and rotation tail **0.917**; its 2018-05-20 arithmetic gain is **+0.005512** but every scored row is nonsplit and every outcome is nonwearer. The leave-out-25 panel expects **78** candidates, **25** issued, **10** censored, **15** scored and rotation tail **0.914**; its 2018-05-20 gain is **−0.005233**. In all panels the 2018-05-23 score is as above with zero split openings. Keep the dates separate. The equal-date means printed by the script average the date scores equally; they are distinct from the script's secondary pooled row-level score and are descriptive arithmetic summaries, not confirmation. The output is coverage only for the reasons in [T02](../theories/failed/next-role.md#fixed-model-transfer-coverage-in-april-and-may).
 
+## Preceding opening order at B4 (T02)
+
+[Protocol](dominica-order-gap-plan.md) · [Failed forecast and diagnostic appendix](../theories/failed/dominica-order-gap.md) · [S01](../SOURCES.md#s01-dominica-dialogues).
+
+Tested with Python 3.13.13, `numpy==2.5.5` and `scipy==1.18.1`. Set D outside the checkout. From the [licensed Zenodo release](https://doi.org/10.5281/zenodo.10817697) (Sharma et al., Project CETI and DSWP, CC BY 4.0), manually extract only `sperm-whale-dialogues.csv` to `$D/S01`. Use a fresh audit path and run from the repository root.
+
+```sh
+D="$HOME/whale-replay"
+manifest="$PWD/experiments/dominica_order_gap.sha256"
+(cd "$D/S01" && shasum -a 256 -c "$manifest") || exit 1
+python3 -IB experiments/dominica_order_gap.py "$D/S01/sperm-whale-dialogues.csv" "$D/order.npz" && python3 -IB experiments/dominica_order_gap_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/order.npz"
+```
+
+Expect 964 windows with 101 positives. The equal-date Brier gain over history is uncertain (+0.008536385, descriptive 95% interval −0.004128 to +0.021201). Omitting three dates post hoc from the average leaves 909 windows with 97 positives and a mean gain of −0.001191, with predictions fixed. The gain over sorted gaps on all 13 dates was −0.006478525. The separate donor-matched set has 799 windows with 84 positives and its ten-date refit has 756 with 81.
+
+Verification requires seeing `Independent replay passed`. A zero exit code from the second command alone is insufficient if the first failed. Both read the CSV independently. Keep all data and audit outputs outside git.
+
 ## Dive forecasts
 
 [W02](../discoveries/dive.md) has two levels of reproduction.
@@ -630,6 +647,8 @@ python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
 ## Paired starts
+
+Run `python3 -I experiments/regular_deadline.py` for the [deadline test](../theories/failed/regular-deadline.md). Expect 3/3 compatible at onset, 1/3 at 200 ms and 0/3 at click two under W03 caller assignments and direct paths. The only voice-separated pair fits the deadline.
 
 ```sh
 python3 -I experiments/paired_starts.py
@@ -26047,6 +26066,30 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+## Matching neighbouring turns
+
+[T-1021 plan](role-neighbours-plan.md) · [Results](../theories/current/role-neighbours.md)
+
+Use Python 3.11+ with NumPy and assertions. Keep Assayag et al.
+[S19A](../SOURCES.md#s19a-retagged-deployment) at D/S19A/retag.csv
+and Beguš et al. [S58B](../SOURCES.md#s58b-spectral-labels)
+codasp.csv and codamd.csv in D/S58B. The program verifies all
+three hashes. The second directory can differ if it holds S58B.
+
+```sh
+python3 -IB experiments/role_neighbours.py "$D" "$D"
+python3 -IB experiments/role_neighbours_check.py "$D" "$D"
+```
+
+Read summary lines as task, comparison, dates, dates with
+contrasting outcomes, pairs, triples, pairs with contrasting
+outcomes, recordings, calls, history, cue and swapped losses,
+mean slope, dates improving over history and swaps, minimum and
+maximum gains omitting each date. The distinct comparison is
+primary. An omission with one date is undefined. Miss lines
+give the smallest swap gain, S19A row indices (including header),
+two outcomes and the three predictions per triple in order.
+Expect 6 distinct delay pairs, 1 median pair, 7 checks.
 ## Coda 1128
 
 [Rare forms and the next week’s yield](../theories/current/coda-1128.md) · [Plan](https://github.com/weals-theater/whales2human/blob/fc22bb0c801b4772f656db3eb480b820930cc640/experiments/sample-saturation-plan.md)
