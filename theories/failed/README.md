@@ -5,6 +5,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-1241 Recent buzz and a brief stroke peak](buzz-pulse.md) | 37/319 vs 28/319 but Brier loss rose from .094643 to .094793. | Check actual arrivals and ongoing effort. |
+| [T-1248 Earlier stroke peak](same-buzz.md) | 10 first vs 22 second after a marked minute. Timing raised error on all three deployments. | Check B’s prior pursuit and verify arrivals. |
 | [T02 · Start order at click four](onset-order.md) | Shortening the later starter's gap and lengthening the earlier one's raised error from 37.21 to 39.01 ms in 137 forecasts. | [Opening classes](../../experiments/onset-order/shape.md) helped for ≥20% drops on S01 only. Test new localized pairs. |
 | [T02 · Older rhythm](older-rhythm.md) | At B onset, adding an older A at B’s pace raised error from 25.58 to 26.17 ms. Reversing it gave 31.10. | Seek localized detours with multiple controls per pair. |
 | [T02 · Wait until regular is impossible](regular-deadline.md) | The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. | The distinct pair fits. Test shorter expectations. |
