@@ -158,33 +158,33 @@
 
 ## With 0.30 ms instead of 0.10
 
-`python3 -I experiments/miscredit.py "$D" --near 0.30 --procs 4`, same run. Without its gate:
+`python3 -I experiments/miscredit.py "$D" --near 0.30 --procs 4`, on [GitHub's machine](https://github.com/lemonleks/whales2human/actions/runs/51060781733), without its gate. **Corrected after review.** The first run compared exact pulse intervals with 0.30 as a floating-point number, which is slightly smaller. So codas exactly 0.30 ms away counted as far (three of S04, nine of S19A), and S04 read "not separable" (p 0.0567). @DenisSergeevitch found this. The runs with 0.10 ms are not affected: the counts and ratios are the same.
 
 ```text
 == S19A, real: all 0.78; near 0.66; far 1.05; joining 2.52
-  worlds with wrong labels that look the same after near codas: as deep a silence after far codas in 0.8639
-  worlds with holding back that look the same after far codas: as deep a silence after near codas in 0.0071
+  worlds with wrong labels that look the same after near codas: as deep a silence after far codas in 0.8594
+  worlds with holding back that look the same after far codas: as deep a silence after near codas in 0.0107
   READING, primary: only wrong labels fit
-  if 25% of the wrong labels look far: 0.9910 instead of 0.8639
-  if 50% of the wrong labels look far: 1.0000 instead of 0.8639
-  if 75% of the wrong labels look far: 1.0000 instead of 0.8639
-  481 of 1561 near codas overlap a coda of the wearer (31%)
-  189 of 780 far codas overlap a coda of the wearer (24%)
-  wrong labels by overlaps: -21.0%, at most 9.8% (4% of the wearer's own codas look far); so many reach the published silence in 54.2% of the worlds
+  if 25% of the wrong labels look far: 0.9910 instead of 0.8594
+  if 50% of the wrong labels look far: 1.0000 instead of 0.8594
+  if 75% of the wrong labels look far: 1.0000 instead of 0.8594
+  482 of 1570 near codas overlap a coda of the wearer (31%)
+  188 of 771 far codas overlap a coda of the wearer (24%)
+  wrong labels by overlaps: -20.1%, at most 10.4% (4% of the wearer's own codas look far); so many reach the published silence in 61.0% of the worlds
   READING, enough wrong labels for the whole silence: enough
-== S04, real: all 0.68; near 0.68; far 0.74; joining 2.05
-  worlds with wrong labels that look the same after near codas: as deep a silence after far codas in 0.0567
-  worlds with holding back that look the same after far codas: as deep a silence after near codas in 0.5160
-  READING, primary: not separable
-  if 25% of the wrong labels look far: 0.2432 instead of 0.0567
-  if 50% of the wrong labels look far: 0.4414 instead of 0.0567
-  if 75% of the wrong labels look far: 0.5946 instead of 0.0567
-  56 of 146 near codas overlap a coda of the wearer (38%)
-  37 of 95 far codas overlap a coda of the wearer (39%)
-  wrong labels by overlaps: 1.1%, at most 38.3% (7% of the wearer's own codas look far); so many reach the published silence in 65.0% of the worlds
+== S04, real: all 0.68; near 0.72; far 0.69; joining 2.05
+  worlds with wrong labels that look the same after near codas: as deep a silence after far codas in 0.0408
+  worlds with holding back that look the same after far codas: as deep a silence after near codas in 0.6655
+  READING, primary: only holding back fits
+  if 25% of the wrong labels look far: 0.1261 instead of 0.0408
+  if 50% of the wrong labels look far: 0.3784 instead of 0.0408
+  if 75% of the wrong labels look far: 0.5405 instead of 0.0408
+  57 of 149 near codas overlap a coda of the wearer (38%)
+  36 of 92 far codas overlap a coda of the wearer (39%)
+  wrong labels by overlaps: 1.7%, at most 36.5% (7% of the wearer's own codas look far); so many reach the published silence in 60.5% of the worlds
   READING, enough wrong labels for the whole silence: enough
 == Both sets together (Fisher)
-  wrong labels 0.1967, holding back after every coda alike 0.0243
+  wrong labels 0.1526, holding back after every coda alike 0.0423
   READING, together: only wrong labels fit
 ```
 
@@ -257,11 +257,11 @@ Written after the plan was frozen. They change no reading.
   the other tags: 581 starts; 0.52, 0.87, 2.51
 ```
 
-**S04 with pulse intervals measured from the audio.** `python3 -I experiments/miscredit_posthoc.py "$D" --audio --procs 4`, on [GitHub's machine](https://github.com/lemonleks/whales2human/actions/runs/51048858969). The [intervals](miscredit-audio-ipi.tsv) come from the unchanged code of [T-1059](../theories/failed/audio-caller-check.md) (`--measure`).
+**S04 with pulse intervals measured from the audio.** `python3 -I experiments/miscredit_posthoc.py "$D" --audio --procs 4`, on [GitHub's machine](https://github.com/lemonleks/whales2human/actions/runs/51060781733). 71 of the 241 codas have no reliable interval. By the plan's rule they count as near. The second part counts them as far, as @DenisSergeevitch asked. The [intervals](miscredit-audio-ipi.tsv) come from the unchanged code of [T-1059](../theories/failed/audio-caller-check.md) (`--measure`).
 
 ```text
-== S04 with pulse intervals measured from the audio (#1059)
-  196 near or not measurable and 45 far codas; 12 of the wearer's 274 look far
+== S04 with pulse intervals measured from the audio (#1059). Codas without one count as near, as in the plan
+  196 near and 45 far codas; 12 of the wearer's 274 look far
   real: all 0.68; near 0.66; far 0.79; joining 2.06
   p of wrong labels 0.3900, p of holding back after every coda alike 0.4413: not separable
   after far codas, wrong labels: 0.88 (0.46-1.57); real 0.79
@@ -271,6 +271,17 @@ Written after the plan was frozen. They change no reading.
     mistakes 0.2, 15% joins: 0.91; 0.03; 0.06; 0.00
     lost 0.7, 15% joins: 0.88; 0.01; 0.12; 0.00
     lost 0.6, 15% joins: 0.81; 0.02; 0.17; 0.00
+== S04 with pulse intervals measured from the audio (#1059). Codas without one count as far
+  125 near and 116 far codas; 30 of the wearer's 274 look far
+  real: all 0.68; near 0.45; far 0.92; joining 2.06
+  p of wrong labels 0.4785, p of holding back after every coda alike 0.0605: not separable
+  after far codas, wrong labels: 0.93 (0.59-1.40); real 0.92
+  after near codas, holding back: 0.83 (0.44-1.22); real 0.45
+  how often each reading comes out: not separable; only wrong labels fit; only holding back fits; neither fits
+    mistakes 0.1, 15% joins: 0.86; 0.10; 0.04; 0.00
+    mistakes 0.2, 15% joins: 0.58; 0.36; 0.06; 0.00
+    lost 0.7, 15% joins: 0.74; 0.03; 0.23; 0.00
+    lost 0.6, 15% joins: 0.46; 0.03; 0.52; 0.01
 ```
 
 **Direction of the near codas.** `python3 -I experiments/miscredit_direction.py "$D"`, on a Mac. The rule was pushed at 11:38:51 UTC, the script ran at 11:38:52. What stands below "Looked at afterwards" was added later.
