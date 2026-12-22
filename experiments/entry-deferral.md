@@ -44,8 +44,9 @@ Of 2,491 primary annotations in 103 REC groups, 966 were role 1.
 Sequential exclusions were 82 first starts, 152 out-of-range periods,
 65 without a following mark by role 1, 81 with invalid or tied marks
 from A through return, 250 returns by L, 144 windows with zero
-other starts and 28 with multiple. Matching left 4 late and 84 earlier
-cases unused. The support floor was 15 pairs and four dates.
+other starts and 28 with multiple. Of 44 late and 120 earlier cases,
+matching left 4 late and 80 earlier cases unused (84 total).
+The support floor was 15 pairs and four dates.
 
 Swapping late and earlier within all pairs of each date together gave
 14 of 16 sign patterns at least as large as observed. This reference
