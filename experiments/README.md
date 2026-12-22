@@ -22512,3 +22512,15 @@ successive A marks, and scored every comparison with rational weights.
 It recovered all 529 at-risk rows, both primary contrasts, all 444
 shifted scores and the preceding-activity confusion tables.
 
+## T-385 Buzz arrival and search endings
+
+[Report](../theories/failed/buzz-arrival.md) · [Plan](buzz-arrival/plan.md)
+· [Inputs, commands and checks](buzz-arrival/README.md)
+
+Using two previously studied Norwegian pairs, compare the 12 early
+endings in [#350](https://github.com/DenisSergeevitch/whales2human/pull/350)
+with modeled sound travel. Rebuild 6,874 later decisions and check
+the forecast on 75 and 143 warnings. The five-point increase raised
+Brier error by .006057 and .005487. Keep the four input files and
+the decision log outside the checkout.
+

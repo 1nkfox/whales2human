@@ -1276,3 +1276,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #351](https://github.com/DenisSergeevitch/whales2human/pull/351). No discovery changed. [Horizontal closing](theories/failed/closing-range.md) raised depth forecast error in both parts of one trio recording.*
 
+*Reviewed 2026-12-21 in [#385](https://github.com/DenisSergeevitch/whales2human/pull/385). No discovery changed. [T-385](theories/failed/buzz-arrival.md) found short leads incompatible with estimated travel on two reused pairs. The delayed warning lost on both.*
+

@@ -727,6 +727,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#121](https://github.com/DenisSergeevitch/whales2human/pull/121) | [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) | [S148M](#s148m-norwegian-minute-records) via #148. Apply four published clock differences to S101B elapsed times and audit cue order. |
 | 2026-12-20 | @Waland2 · [#324](https://github.com/DenisSergeevitch/whales2human/pull/324) | [T-324](theories/current/age-direction.md) | Reuse [T-82](theories/failed/later-repertoire.md) keys 1–4930 in [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers). Match recording names, dates, units and IDs, derive split fives from both sets of gaps and check S01 CodaType separately. [S27G](#s27g-gero-thesis) and [S27K](#s27k-konrad-thesis) for field age groups. [S19A](#s19a-retagged-deployment) tag overlap and [S-T18](#s-t18-tag-wearers) calf coverage screened only. No added encounters. |
 | 2026-12-21 | @TeaOwl [#350](https://github.com/DenisSergeevitch/whales2human/pull/350) | [T-350 Search endings](theories/current/search-stop.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison). Reuse [#299](https://github.com/DenisSergeevitch/whales2human/pull/299) clocks and train boundaries on the two July 2017 pairs. Check previous activity and onset labels on eleven other tags. |
+| 2026-12-21 | @9yocat-rgb · [#385](https://github.com/DenisSergeevitch/whales2human/pull/385) | [T-385](theories/failed/buzz-arrival.md) | [S299R](#s299r-regular-search-trains) for search histories, endings and path estimates. Reuse [S101T](#s101t-paired-tag-times) for field checks and [T-119](theories/failed/buzz-peaks.md) offsets from [S148M](#s148m-norwegian-minute-records) and [S101C](#s101c-clock-comparison). [S-LR](#s-lr-coverage-search) for nominal travel. [S101B](#s101b-buzz-tables) and [S243C](#s243c-individual-buzz-clicks) for opening rates. [S385P](#s385p-paired-search-comparisons) for earlier comparisons and fixed lags. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1606,6 +1607,23 @@ and elapsed time. Use depth, vertical speed, acceleration, pitch variance,
 bin quality and click rate. The article's acoustic processing section
 informs the delay check. Reuse the clock constants in [T-119](experiments/buzz_peaks.py)
 without reading the R objects. No original files redistributed.
+
+Saana Isojunno and Patrick J. O. Miller,
+[Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200),
+*Frontiers in Ecology and Evolution* (2018). Credit the
+[S101B](#s101b-buzz-tables) teams including the 3S crews, Mark
+Johnson and Peter Madsen for fieldwork and access, and the authors
+for auditing, detecting clicks and deriving rates. Article CC BY.
+No separate supplement license assumed. Link only.
+
+[Data Sheet 3](https://public-pages-files-2025.frontiersin.org/articles/417124/file/data_sheet_3.zip/417124_supplementary-materials_datasheets_3_zip/1),
+SHA-256 `dd62b9ca0150e62d8506d0577e5868fa3eeacadb4135265ca11557a28b17b9c4`.
+Following @Waland2's [#243](https://github.com/DenisSergeevitch/whales2human/pull/243),
+[T-385](theories/failed/buzz-arrival.md) reads only `sfromtot` in
+`C_table_<tag>.mat` for sw17_182a/b and sw17_186a/b. Count detections
+in the first two seconds. Reuse S101B Data Sheet 1 `btab` starts
+and durations and `ltab` half-second intervals and rates on those
+four tags, as in [T-236](theories/failed/mid-buzz.md). Same recordings.
 
 ## S101T Paired tag times
 
@@ -2848,6 +2866,34 @@ supplies origins. Verify them against GMTtime in this release.
   and sw17_186a/b. Audit timing and labels on the remaining eleven
   tags. No separate data license identified. No tables, locations,
   upstream code or PDF redistributed.
+
+Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+*Marine Mammal Science* 38 (2022), 682–704, online 2021. Credit
+the 3S field crews for deployments and tracking, and the authors
+for acoustic audits, detection and review, tag movement processing
+and track reconstruction. See the [methods, §§2.2–2.3](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1).
+Article copyright remains with its rightsholders.
+
+[Isojunno, MaskingIndicators](https://github.com/Saana-I/MaskingIndicators/tree/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a),
+[Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+No separate license identified for the data. Link only. Same file
+as S292R in [#292](https://github.com/DenisSergeevitch/whales2human/pull/292)
+and S299R in [#299](https://github.com/DenisSergeevitch/whales2human/pull/299)
+and [#350](https://github.com/DenisSergeevitch/whales2human/pull/350).
+
+[T-385](theories/failed/buzz-arrival.md) takes the unnamed key,
+tag, label, elapsed and UTC starts, duration, initial depth and
+pitch, previous mean vertical speed and detection counts on
+sw17_182a/b and sw17_186a/b. Reconstruct trains and histories.
+Use estimated horizontal positions only for retrospective checks.
+For a detection check use the release's [visualization filter](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/1_visualization.R)
+of more than five regular detections at ≤5 per second. The paper
+allows five. No source rows, positions or third-party code included.
 
 ## S441A ADRIFT encounters
 
@@ -4312,6 +4358,33 @@ or genetic data copied. Acoustic measurements are from [S28V](#s28v-caribbean-re
 The effect of changing the candidate list motivated the [shortlist test](theories/failed/shortlist.md).
 Citation only. The authors retain their rights. No human recordings, code
 or other material from the paper are used.
+
+## S385P Paired search comparisons
+
+[T-385](theories/failed/buzz-arrival.md) builds on these 2026
+whales2human analyses. Original project work is under [MIT](LICENSE).
+Read the plans, results and relevant methods. No PR code executed
+or copied. External inputs keep their original terms.
+
+- @TeaOwl, [T-350 Search endings](https://github.com/TeaOwl/whales2human/blob/c65f0faa917eb1cadcd5fd077171c1de13eea4ee/theories/current/search-stop.md)
+  for matching, the early comparison and size of the probability
+  increase. [T-360 Joint search](https://github.com/TeaOwl/whales2human/blob/23fa8fffba6fbb9c4ec7d326d821897122eb7dd5/theories/failed/joint-search.md)
+  for the prior-search comparison. [T-299 Opening gaps](https://github.com/TeaOwl/whales2human/blob/f381c437dcf2d6351db29d3f20e58989872e4f96/theories/failed/first-gap.md)
+  for the release and clock checks.
+- @Waland2, [T-292 Search gaps](https://github.com/Waland2/whales2human/blob/26d027eef2a49a93bcf98d7831b89dc4e5b8fcc7/theories/failed/search-gap.md)
+  for median separations on another selection of these dates.
+  Convert to two fixed delays using [S-LR](#s-lr-coverage-search).
+  [T-243 Click adjustments](https://github.com/Waland2/whales2human/blob/0c5dbac95829ba51a23baf10ddae5af58684dfc8/theories/failed/quieter.md)
+  identifies the individual detection archive.
+- @ildarshidullin-png's [T-119](theories/failed/buzz-peaks.md#which-buzzes-were-actually-in-the-past)
+  and [S101C](#s101c-clock-comparison) supply the four elapsed
+  origins derived from [S148M](#s148m-norwegian-minute-records).
+  No independent decoding of the minute data here. Reuse [S101T](#s101t-paired-tag-times)
+  Tables 3.7–8 and Appendix C for distinct wearers, timestamps,
+  attachment checks, approach indicators and position uncertainty.
+- @vezmenov, [position comparison on #385](https://github.com/DenisSergeevitch/whales2human/pull/385#issuecomment-7895524065),
+  20 December 2026 UTC. Cite the limits of the S148M cross-check
+  on the b tags only. No positions taken from that comment.
 
 ## Adding credit
 
