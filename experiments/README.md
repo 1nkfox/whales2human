@@ -37359,3 +37359,12 @@ python3 vertical_tables.py replay
 ```
 
 Expect +0.3567, +0.2078 without 15 June 2020, +0.1868 with the range removed, and +0.1311 for the strict forecast.
+
+Against strangers at the same range, from the same tables. With tracks as arguments it also repeats the strict forecast with both ranges:
+
+```sh
+python3 same_range.py
+python3 same_range.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+```
+
+Expect +0.3503 for real pairs, +0.2144 for strangers and +0.1358 (-0.1251 to 0.5451) for the difference, -0.0136 without 15 June 2020. The forecast falls from +0.1311 to +0.0742 and +0.0436.
