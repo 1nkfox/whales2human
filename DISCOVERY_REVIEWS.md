@@ -4,6 +4,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1406](https://github.com/DenisSergeevitch/whales2human/pull/1406). No discovery changed and the progress bar is unchanged. [One-sided listening](theories/failed/which-ear.md) was not found: after calls of others the scores for roll and turn stayed within chance. Only large movements are excluded.*
 
+*Reviewed 2026-12-22 in [#1421](https://github.com/DenisSergeevitch/whales2human/pull/1421). No discovery changed and the progress bar is unchanged. [The speed of calls over decades](theories/current/tempo-decades.md) shows no reliable common creep. Two series lean to calls 4% shorter per decade, which stays a lead.*
+
 *Reviewed 2026-12-22 in [#1427](https://github.com/DenisSergeevitch/whales2human/pull/1427). No discovery changed and the progress bar is unchanged. [Weber's law](theories/current/weber.md) could not be tested on the catalogues, because marking errors are nearly as large as the scatter of the gaps.*
 
 *Reviewed 2026-12-22 in [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388). No discovery changed and the progress bar is unchanged. [The last gap of a call](theories/current/last-gap.md) is loosely tied to the opening on fresh Mediterranean and Pacific calls with a slow ending. A separate result covers Dominica calls without a slow ending: there it stays alike for some seconds within one caller. Both are exploratory.*
@@ -1496,6 +1498,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1155](https://github.com/DenisSergeevitch/whales2human/pull/1155). No discovery changed. [T-1155](theories/current/matched-phase.md) is inconclusive. Only two disjoint pairs from a single ATWOOD dive proxy on 2 March 2015 qualified. All four calls were a under both label sets. The plan required 20 pairs across four dates and ten discordances.*
 
+*Reviewed 2026-12-22 in [#1412](https://github.com/DenisSergeevitch/whales2human/pull/1412). No discovery changed. [T-1412](theories/current/id-negative.md) The profile gain shrank to 7.63–11.15 points with forests. Acoustic label agreement cannot verify the caller.*
+
 *Reviewed 2026-12-22 in [#1183](https://github.com/DenisSergeevitch/whales2human/pull/1183). No discovery changed. [T-1183](theories/current/juvenile-support.md) The descriptive contrast held. Scar reversed under higher minimum counts. No learning inference.*
 
 *Reviewed 2026-12-22 in [#1076](https://github.com/DenisSergeevitch/whales2human/pull/1076). No discovery changed. [T-1076](theories/current/adult-practice.md) found an unstable adult average in within-caller repetitions, without testing listener timing.*
@@ -2292,6 +2296,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1330](https://github.com/DenisSergeevitch/whales2human/pull/1330). No discovery changed; progress unchanged. [Three-click acceleration](theories/failed/three-click-acceleration.md) added .000750 Brier gain instead of the planned .005, on 298 measured next marks across 12 reused S01 dates, with the coefficient in the wrong direction in 11/12 folds and the within-excerpt shift better. Removing the largest date or requiring 100 ms advance reverses the mean gain. Local role annotations do not establish recipient identity or behavior.*
 
 *Reviewed 2026-12-22 in [#1264](https://github.com/DenisSergeevitch/whales2human/pull/1264). No discovery changed and the bar stays. A [separate refit](theories/failed/partner-loss-audit.md) of [T-1215](theories/failed/partner-step.md), corrected after review to one view per call, finds that its terms still fail on 631 S01 starts. An added opening ratio gains 0.0011 with 8 of 13 dates improved; it is exploratory, and rotating only the partner leaves it unremarkable (p .187, noted by @abarsegov). Planted effects show the T-1215 features could not have seen matching of the partner's opening.*
+
+*Reviewed 2026-12-22 in [#1415](https://github.com/DenisSergeevitch/whales2human/pull/1415). No discovery changed. [After another whale's coda](theories/current/hawaii-coda-effect.md) could not tell whether a sperm whale changes its click pace after another whale's coda. The 26 new dates off Hawaii gave 2 bouts with a second whale clicking, and the plan needed 60 on 6 dates. Joined into 24 encounters after the score, as the maintainer had asked before it, they give the same 2. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1348](https://github.com/DenisSergeevitch/whales2human/pull/1348). No discovery changed. [Stereo swing](theories/failed/stereo-swing.md) raised forecast error on one reused date and cannot establish a listener response. Progress unchanged.*
 
