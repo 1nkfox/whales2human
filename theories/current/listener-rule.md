@@ -14,7 +14,7 @@
 What follows from it (post hoc):
 - **The remote results do not differ detectably from tags put through the same rule** (p at least 0.13 against every blind row). So "tags show joining but no shortage, and remote recordings the opposite" is not evidence that the collections differ.
 - **The rule hides part of the joining excess.** In the same bouts it takes the wearer from 2.02 to 1.43 (ratio 0.708, 0.616–0.815).
-- **The shortage looks deeper for whales that do not carry the tag, and we could not explain it.** Neither misread callers nor codas marked on only one tag accounts for it. With callers taken from the labels it is 0.62 with a wide interval (0.30–1.29), so it is not established either.
+- **The shortage looks deeper for whales that do not carry the tag, and we could not explain it.** Codas marked on only one tag do not account for it. Misread callers do not either, by the frozen reading, though that test is weak. With callers taken from the labels it is 0.62 with a wide interval (0.30–1.29). [#1083](https://github.com/DenisSergeevitch/whales2human/pull/1083) has since tested these whales directly.
 
 ## Why this test
 
@@ -42,8 +42,8 @@ The remote results look like the reverse of the labelled tags. On tags, with cle
 
 The rule also finds 42 listeners that are mostly not the wearer, the closest match to the untagged whales on remote recordings. Their shortage is deeper than the labelled wearer's: ratio 0.62 (0.41–0.94), p 0.03. We froze an addendum to test one artefact and counted another.
 
-- **Misread callers are real, but do not make it.** For these listeners, 242 of 569 cues from non-wearers carry the listener's own label. The rule misread the pulse interval and credited the whale's own coda to another. After such cues the listener almost never starts, HR 0.32 (0.17–0.61), as after its own codas. We predicted this would explain the shortage. It does not: with callers from the labels the HR is still 0.62 (0.30–1.29), and the frozen reading is *misread callers do not make it*. Against the labelled wearer that is no longer a detectable difference (p 0.30).
-- **Codas are rarely marked on one tag and missed on its partner.** Four pairs of tags recorded together. Of the non-wearer codas that reached a partner tag close to another coda, 151 of 156 are marked there (97%), against 379 of 388 (98%) at other times. The tags were metres apart, so this says nothing about codas that both tags missed.
+- **Misread callers are real. By the frozen reading they do not make it, but the test is weak.** For these listeners, 242 of 569 cues from non-wearers carry the listener's own label: the rule misread the pulse interval and credited the whale's own coda to another. After such cues the listener rarely starts, HR 0.32 (0.17–0.61). We predicted that this would explain the shortage. With callers from the labels the HR is still 0.62 (0.30–1.29), and leaving out any one date gives 0.45 to 0.76, all below the 0.80 that would have meant misread callers make it. But one date holds 42% of the starts, and correcting the callers changes the HR by a factor of 1.09 (0.72–1.64), so a large part is not excluded. Against the labelled wearer, the label-based value is not a detectable difference (p 0.30).
+- **Codas are rarely marked on one tag and missed on its partner.** Four pairs of tags recorded together. Of the non-wearer codas that reached a partner tag close to another coda, 151 of 156 are marked there (97%), against 379 of 388 (98%) at other times. Of the 151, 53 are the partner's own wearer, the loudest voice on that tag. The tags were metres apart, so this says nothing about codas that both tags missed.
 
 ## The same split on the remote recordings
 
@@ -58,7 +58,7 @@ Both frozen readings are *undetermined*. The remote shortage is deeper after sca
 
 ## What this changes for the remote results
 
-- **#1056:** compare its 0.44 with 0.57 to 0.73, the same rule on tags. It does not differ detectably from those. Its cues are mostly scattered, the kind that is often the listener's own coda on tags.
+- **#1056:** compare its 0.44 with 0.57 to 0.73, the same rule on tags. It does not differ detectably from those. Most of its cues are scattered, the kind that on tags is often the listener's own coda. But its intervals come from audio rather than worksheets, and starts after scattered cues begin are not rare there (1.03), so whether that happens there is open.
 - **#1068:** compare its 1.11 with 1.43 to 1.71, not with T-737's 2.14. It includes those values.
 
 Neither frozen verdict changes.
@@ -66,7 +66,7 @@ Neither frozen verdict changes.
 ## Checks
 
 - **Independent recounts.** A separate agent on another model wrote both recounts from the plans, without reading our scripts or the parents' code. They match on every shared count, coefficient and interval. The missed-marks count has no recount.
-- **Order of work.** Main plan pushed at 00:53:54 UTC, code and gate at 00:57:32, scored at 00:57:51. Addendum plan pushed at 01:10:56, its gate at 01:12:50, scored right after. One gate anchor was corrected before scoring (logged in the plan).
+- **Order of work.** Main plan pushed at 00:53:54 UTC, code and gate at 00:57:32, scored at 00:57:51. Addendum plan pushed at 01:10:55, its gate at 01:12:50, scored right after. One gate anchor was corrected before scoring (logged in the plan).
 - **Internal review.** It found the duplicate gap, asked for paired intervals between rows that share recordings, and pointed to misread callers while the addendum was being written.
 
 ## Limits
@@ -78,4 +78,6 @@ Neither frozen verdict changes.
 
 ## Next test
 
-**The own-cycle test for every labelled non-wearer voice, not just the 42 listeners the rule finds.** [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) already has 1,617 such starts. Its joining model carries an end-of-coda term of −0.42 (HR 0.66) without an interval or a baseline per voice for that term. Scoring that term in its own right would show whether other whales really hold back after a coda ends.
+**Caller labels that do not rest on pulse intervals, on any remote recording.** Without them, no remote timing result can separate a whale's own rhythm from its reaction to others.
+
+The direct test of the other whales on these tags is done in [#1083](https://github.com/DenisSergeevitch/whales2human/pull/1083), with the wearer's coda as a cue that cannot be the listener's own: 93 starts against 140 expected, HR 0.63 (0.39–1.02), inconclusive by its frozen rule.

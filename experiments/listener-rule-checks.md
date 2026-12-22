@@ -156,6 +156,9 @@ recording dates with events: B 13, B within bouts 13, B on D's clusters 12, C 12
   joining, T1 / D-other: 0.991 (0.769 to 1.276), p 0.941
   joining, T1 / B: 0.867 (0.600 to 1.253), p 0.447
   joining, T1 / B on D's clusters: 0.836 (0.457 to 1.528), p 0.560
+== Leave one date out, shortage
+  D-other: HR 0.498 to 0.679; 70 of 330 starts on 2015-03-31
+  T1: HR 0.449 to 0.761; 255 of 612 starts on 2015-03-02
 == Stricter duplicate rule: any two codas of one date on two tags with the same gaps
 codas flagged 682, by the parents' rule 457
   D-wearer: own codas 1097, newly flagged 4
@@ -327,10 +330,10 @@ sw133a/sw133b: 9 codas with the same gaps; clock offset -109.406 s, drift 10.3 p
   wearer codas of sw133a while sw133b is annotated: 10, found on sw133b 10
   unlabelled codas of sw133b while sw133a is annotated: 10, found on sw133a 10
 all pairs: found on the partner's tag, by whether another coda was running there or had ended within 2 s
-  wearer, close to another coda: 58 of 61 (0.951)
-  wearer, not close: 254 of 255 (0.996)
-  non-wearer, close to another coda: 151 of 156 (0.968)
-  non-wearer, not close: 379 of 388 (0.977)
+  wearer, close to another coda: 58 of 61 (0.951); 4 of them are the partner's own wearer's
+  wearer, not close: 254 of 255 (0.996); 98 of them are the partner's own wearer's
+  non-wearer, close to another coda: 151 of 156 (0.968); 53 of them are the partner's own wearer's
+  non-wearer, not close: 379 of 388 (0.977); 147 of them are the partner's own wearer's
 ```
 
 ## Push times (fork activity log)

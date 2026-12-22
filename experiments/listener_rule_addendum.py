@@ -347,8 +347,8 @@ def marks(data):
         offset, drift, matched = clock(oc, by_tag[a], by_tag[b])
         print(f"{a}/{b}: {matched} codas with the same gaps; clock offset {offset:.3f} s, drift {drift * 1e6:.1f} ppm")
         for x, y in ((a, b), (b, a)):
-            there = sorted((float(F(r["start"], oc.U)), float(F(r["last"], oc.U))) for r in by_tag[y])
-            starts = [s for s, _ in there]
+            there = sorted((float(F(r["start"], oc.U)), float(F(r["last"], oc.U)), r["focal"]) for r in by_tag[y])
+            starts = [s for s, _, _ in there]
             on = [(float(F(s, oc.U)) - EDGE, float(F(e, oc.U)) + EDGE) for s, e, _ in oc.clusters(by_tag[y])]
             n = Counter()
             for r in by_tag[x]:
@@ -359,9 +359,10 @@ def marks(data):
                 k = bisect.bisect_left(starts, p)
                 near = min((j for j in (k - 1, k) if 0 <= j < len(starts)), key=lambda j: abs(starts[j] - p))
                 found = abs(starts[near] - p) <= FOUND
-                close = any(s <= p <= e + AFTER for j, (s, e) in enumerate(there) if not (found and j == near))
+                close = any(s <= p <= e + AFTER for j, (s, e, _) in enumerate(there) if not (found and j == near))
                 who = {1: "wearer", 0: "non-wearer", None: "unlabelled"}[r["focal"]]
                 n[who, close, found] += 1
+                n[who, close, "partner's wearer"] += found and there[near][2] == 1
             total += n
             for who in ("wearer", "non-wearer", "unlabelled"):
                 got = sum(n[who, c, True] for c in (True, False))
@@ -372,7 +373,8 @@ def marks(data):
     for who in ("wearer", "non-wearer"):
         for close, name in ((True, "close to another coda"), (False, "not close")):
             f, m = total[who, close, True], total[who, close, False]
-            print(f"  {who}, {name}: {f} of {f + m} ({f / (f + m):.3f})")
+            k = total[who, close, "partner's wearer"]
+            print(f"  {who}, {name}: {f} of {f + m} ({f / (f + m):.3f}); {k} of them are the partner's own wearer's")
 
 
 def main():

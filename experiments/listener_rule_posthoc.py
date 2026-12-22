@@ -19,7 +19,7 @@ import argparse
 import math
 import statistics
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import combinations
 from pathlib import Path
@@ -160,6 +160,12 @@ def main():
         for a, b in RATIOS:
             r, lo, hi, p = paired(oc, wj, cue, prep[a], prep[b])
             print(f"  {cue}, {a} / {b}: {r:.3f} ({lo:.3f} to {hi:.3f}), p {p:.3f}")
+    print("== Leave one date out, shortage")
+    for name in ("D-other", "T1"):
+        days = Counter(date for date, _, _ in prep[name]["D"])
+        hrs = [math.exp(beta(oc, wj, "shortage", prep[name], d)) for d in days]
+        day, n = days.most_common(1)[0]
+        print(f"  {name}: HR {min(hrs):.3f} to {max(hrs):.3f}; {n} of {days.total()} starts on {day}")
 
     both = twins(oc, codas, tdate)
     print("== Stricter duplicate rule: any two codas of one date on two tags with the same gaps")

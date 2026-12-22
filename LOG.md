@@ -123,7 +123,7 @@
 | T-218 | [T-218 Fixed starts](theories/failed/fixed-roles.md) | Retire the fixed-time excess. Seek localized roles and an independent activity baseline. | @TeaOwl [#218](https://github.com/DenisSergeevitch/whales2human/pull/218) |
 | T-219 | [Reverse pace](theories/failed/reverse-pace.md) | Retired forecast. Use natural changes in the wearer's pace on paired tags with independently assigned voices. Compare against the wearer's unheard future period. | @Takexito · [#219](https://github.com/DenisSergeevitch/whales2human/pull/219) |
 | T02 / #231 | [An ongoing click in B’s last gap](theories/failed/within-gap-phase.md) | Independently time the shared boundary on a new channel. | @weals-theater · [#231](https://github.com/DenisSergeevitch/whales2human/pull/231) |
-| T-1081 | [Listener rule on known wearers](theories/current/listener-rule.md) | Score the end-of-coda term for every labelled non-wearer voice on the tags, with one baseline per voice: do whales that do not carry the tag hold back after another whale's coda ends? For remote recordings, independent caller labels. | @lemonleks · [#1081](https://github.com/DenisSergeevitch/whales2human/pull/1081) |
+| T-1081 | [Listener rule on known wearers](theories/current/listener-rule.md) | Caller labels that do not rest on pulse intervals, on any remote recording, so that a whale's own rhythm can be separated from its reaction to others. | @lemonleks · [#1081](https://github.com/DenisSergeevitch/whales2human/pull/1081) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
