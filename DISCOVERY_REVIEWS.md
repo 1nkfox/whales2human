@@ -250,4 +250,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#147](https://github.com/DenisSergeevitch/whales2human/pull/147). No discovery changed. The inventory is a proposal for qualifying future records. No new sample was scored. [Evidence](theories/current/paired-data.md).*
 
+*Reviewed 2026-12-20 in [#165](https://github.com/DenisSergeevitch/whales2human/pull/165). No discovery changed. The [companion-addressee intake audit](theories/current/companion-addressee.md) stops at coverage on historical Dominica recordings and keeps real form-vs-companion distances blind.*
+
 *Reviewed 2026-12-20 in [#345](https://github.com/DenisSergeevitch/whales2human/pull/345), author @antonakulov. No discovery changed. The [S58B vowel depth and S82R URN audit](theories/current/ship-noise-vowel-audit.md) documents a depth transition of a/i vowels strictly within 1+1+3 across both development dates (169/446 shallow to 164/171 deep, p = 5.52e-45), already-scored later dates (0/30 to 24/26, p = 7.46e-14), and excluding sw061b (166/352 to 65/71, p = 3.70e-13; 78.4% pooled / 83.4% equal-date 12-date LODO CV accuracy), severe depth/speed confounding of S82R URN labels (82.7 vs 15.9 m; 1.077 vs 0.253 m/s), 51 BOTH_1 vs 50 distinct cross-tag URN splits, and 1-hour TagOnTime offsets on sw078a/c and sw090a/b.*
