@@ -59,7 +59,7 @@ For the three small tests, a rough scaling asks for 43 dates (recipient-latency)
 
 ## What this does to T-1467
 
-Its published result stands. With these six rows in place of the first reader's, 20 tests had a chance, 3 had none, 5 were excluded by result, 14 were left open and 7 stay unclear. That is 6% without a fair chance (2 to 17%), or 18% with the unclear pages (10 to 31%). The reading stays **not settled**. With its later codes from opened reports added, the second figure is 13% (6.0 to 24.9%), which falls inside *uncommon* by a tenth of a point. As T-1467 said of the same margin, that is not a result.
+Its published result stands. With these six rows in place of the first reader's, and its one [corrected row](../../experiments/fair-chance/corrected.csv), 20 tests had a chance, 3 had none, 4 were excluded by result, 15 were left open and 7 stay unclear. That is 6% without a fair chance (2 to 17%), or 18% with the unclear pages (10 to 31%). The reading stays **not settled**. With its later codes from opened reports added, the second figure is 13% (6.0 to 24.9%), which falls inside *uncommon* by a tenth of a point. As T-1467 said of the same margin, that is not a result.
 
 **A gap in the sheet:** it never asks how large a gain the forecast could reach at best. Two of the three new *had a chance* verdicts depend on that. The other tests that T-1467 counts as able to find the size were not checked for it, so its 35% is an upper bound here too.
 

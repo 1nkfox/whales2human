@@ -150,7 +150,7 @@ def main():
     ap.add_argument("inputs", type=Path)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
-    frozen, table = score.read(EXP / "fair-chance/first.csv"), []
+    frozen, table = {**score.read(EXP / "fair-chance/first.csv"), **score.read(EXP / "fair-chance/corrected.csv")}, []
     for page, replay in PAGES.items():
         with tempfile.TemporaryDirectory() as tmp:
             published, seen, dates, room = replay(args.inputs, Path(tmp))
