@@ -27567,3 +27567,21 @@ See [S01](../SOURCES.md#s01-dominica-dialogues),
 
 [Result and replay](ornament-time.md) · [Exploratory plan](ornament-time-plan.md). On 13 reused S01 dates, 31 ornamented codas have a change only afterwards and 24 only beforehand. The adjusted contrast stays positive across every maximum pairing on the pooled recordings, but 1,376 of 8,192 whole-date orientations give at least as large an absolute contrast. Selecting one recorder per date can remove the sign guarantee.
 
+
+## T-1153 Depth bends
+
+Download clall.txt from the first file link in the
+[S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+to an external directory D. Both scripts verify its SHA-256. No
+supplement code or manual scoring needed. Tested with Python 3.14,
+numpy 2.5.5 and pandas 3.1.2. Keep the error table private.
+
+```sh
+python3 -I experiments/click_brake.py "$D/clall.txt" "$D/errors.csv"
+python3 -I experiments/click_brake_check.py "$D/clall.txt" "$D/errors.csv"
+```
+
+Expect [984 training rows and 117 and 102 later forecasts](../theories/failed/click-brake.md).
+The checker reconstructs 70 and 61 blocks, with mean squared errors
+.027060 to .027098 and .025248 to .025093. The CSV lists every
+test prediction, outcome and last history row on both tags.

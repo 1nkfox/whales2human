@@ -1592,3 +1592,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1052](https://github.com/DenisSergeevitch/whales2human/pull/1052). No discovery changed. The [paired comparison](experiments/ornament-time.md) favors later changes on the pooled annotations but leaves a listener's response untested.*
 
+
+*Reviewed 2026-12-22 in [#1153](https://github.com/DenisSergeevitch/whales2human/pull/1153). No discovery changed. The [depth bend forecast](theories/failed/click-brake.md) missed both thresholds and cannot establish reception.*
