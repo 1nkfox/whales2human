@@ -10549,3 +10549,42 @@ For changes, credit log2((1 − p(x|x))/(1 − q(x))) to the decision and
 the remainder to which different order followed. Average both over all
 links using the same weights. The two terms sum to the overall gain.
 
+## Companion links
+
+[T-541](../theories/current/companion-links.md) checks the paired
+comparison in [#539 at f298f395](https://github.com/AnvarBakiyev/whales2human/tree/f298f3959ff75671011f234d63d9197052c7bce9).
+See the [plan and later checks](companion-links-plan.md). Use the
+[S01](../SOURCES.md#s01-dominica-dialogues) files from Project CETI
+revision 7228c8e and [S06 v2](../SOURCES.md#s06-depth-and-posture)
+from Jacobs et al. Place the 20 original 10 Hz MAT files from this
+[input list](https://github.com/AnvarBakiyev/whales2human/blob/f298f3959ff75671011f234d63d9197052c7bce9/experiments/w02-companions.sha256)
+in `$D/S06` under a data directory outside the checkout. The script verifies the hashes. The optional calendar
+and prefix replay also uses [S19A](../SOURCES.md#s19a-retagged-deployment).
+Run from the repository root with Python 3.12+ (tested on 3.14.6).
+
+~~~sh
+D="${D:?Set D to the directory containing S06}"
+V=$(mktemp -d)
+python3 -m venv "$V/env"
+"$V/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+mkdir -p "$D/S01" "$D/S19A"
+base=https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data
+curl -fLsS "$base/sperm-whale-dialogues.csv" -o "$D/S01/sperm-whale-dialogues.csv"
+"$V/env/bin/python" -I experiments/companion_links.py "$D"
+curl -fLsS "$base/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+"$V/env/bin/python" -I experiments/companion_links.py "$D" --extra
+~~~
+
+Skip downloads for files already present. Expect
+H8 142/338 vs 70/653 (+.411457), D2 0/7 same date and 66 linked
+rows with no level B. The extra check confirms eight row dates and
+abstains on six. A post hoc suffix check recovers the six dates.
+The shorter match gives 68 links, one with both level. The table cells
+are regular count and total. No manual scoring.
+
+Both commands also repeat H8 with the reviewer’s REC-scoped time key.
+Expect 988 of 991 unchanged nearest calls. Row 2006 reverses order.
+The paired sets are unchanged. Six eligible dates give an equal-date
+mean of +.409806, two-sided sign reference 2/64.
+

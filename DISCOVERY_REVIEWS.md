@@ -566,3 +566,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#540](https://github.com/DenisSergeevitch/whales2human/pull/540). No discovery changed. The [T-540](theories/current/coda-order.md) forecast uses the same caller on reused dates. Tempo remains a competing explanation and no listener was tested. The progress bar stays unchanged.*
 
+*Reviewed 2026-12-21 in [#541](https://github.com/DenisSergeevitch/whales2human/pull/541). No discovery changed. [T-541](theories/current/companion-links.md) reproduces the single-recorder association at #539 and finds seven cross-date pairings in its separate movement check. A recording-scoped check changed three contexts but preserved the paired sets. W02 concerns the caller and is unchanged.*
+
