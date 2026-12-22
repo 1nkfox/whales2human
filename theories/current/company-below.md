@@ -64,4 +64,7 @@ It is seen on the measured clocks (13 against 21.4 after, p = .005) and not on t
 Freeze the table's third row, "fewer hunts end in the 10 minutes after a companion's first click than before it", and score it on pairs of tags not used here. To tell the two readings apart, start the clock when the companion *leaves the surface*: a companion that waits makes hunts end less often from that moment,
 a listener that hears it only from the first click. This needs depth for both whales, not only click times.
 
-Data: click times and depths from [Marques et al., S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), and the original tag teams named there, including the Dominica Sperm Whale Project. No source rows published.
+**We tried that on the five Dominica dates with depth, and it cannot decide.** 53 starts, 3.2 minutes from leaving to the first click in the middle case. Between the two moments 1 hunt ended where 0.6 was expected, far too few to say anything.
+In the ten minutes from the first click it was 6 against 9.8 (p = .04), in the ten from leaving 6 against 8.0 (p = .16) ([output](../../experiments/company-below/departure-output.txt)).
+
+Data: click times and depths from [Marques et al., S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), and the original tag teams named there, including the Dominica Sperm Whale Project. Depth for the last check from [Jacobs et al., S06](../../SOURCES.md#s06-depth-and-posture) (CC BY 4.0). No source rows published.

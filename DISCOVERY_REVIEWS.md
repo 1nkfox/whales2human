@@ -2542,3 +2542,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
 
+*Reviewed 2026-12-22 in [#1642](https://github.com/DenisSergeevitch/whales2human/pull/1642). No discovery changed. [Company below](theories/current/company-below.md) asks whether a hunt lasts longer once a companion starts to click. It did, by 1.25 minutes (p = .006), but by the frozen rule this is no lead on the clicks. Fewer hunts ended just after the first click than before it, a contrast chosen after the score. No progress check moves.*
