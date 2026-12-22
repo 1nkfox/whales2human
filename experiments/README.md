@@ -23404,7 +23404,10 @@ without 2015-04-01.
 Post hoc after review, `python3 -I experiments/joint_quiet_posthoc.py
 "$D/retagged.csv" "$D/S06"` (cues from the merged selector, separate
 scoring) asserts the 17 hits and prints single-tag gain 0.2763 at joint
-cues and 0.0452 for strictly single-tag codas.
+cues and 0.0452 for codas with no match to an external coda on another
+tag. Its output calls them "strictly single-tag"; they are not, since
+wearer rows were not compared (corrected after the maintainer's review,
+see below).
 Post hoc after the second review, `python3 -I
 experiments/joint_quiet_posthoc2.py "$D/retagged.csv" "$D/S06"` asserts
 that both selectors give the same 51 cue row pairs, then prints checks
@@ -23412,8 +23415,8 @@ that both selectors give the same 51 cue row pairs, then prints checks
 2015-04-01 to read gains of +0.0833, +0.0962, +0.2160, +0.2346, +0.2426
 and +0.1617; second-scorer p 0.0000 and 0.0005 (survives); 16 cues
 above 0.5 on both tags; six 2015-03-31 clusters; 3 and 9 cues when the
-[−6,−4) s block is also matched; 7 of 475 Test 2 candidates matched on
-another tag.
+[−6,−4) s block is also matched; 7 of 475 Test 2 candidates matched to
+an external coda on another tag (wearer rows not compared).
 Post hoc after the PR was opened, `python3 -I
 experiments/joint_quiet_thirdparty.py "$D/retagged.csv" "$D/S06"`
 recomputes @abarsegov's checks posted on #1179 from their write-up and
@@ -23430,6 +23433,18 @@ and E reads 1.34 against 1.35; the rejected variants print three DIFF
 lines and one CLOSE line. A last post hoc line counts shifted cue windows that hold an
 annotated start: 5696 of 21364 (26.7%). The output is in
 `joint-quiet-thirdparty-output.txt`.
+Post hoc after the maintainer's review, `python3 -I
+experiments/joint_quiet_posthoc3.py "$D/retagged.csv" "$D/S06"` also
+compares with wearer rows on other tags (≤ 2 ms on every interval, any
+coda on another tag of the same date) and prints checks (l)–(n). Expect
+164 of 475 Test 2 candidates and 80 of 245 taken with a match, 159 of
+the 164 within 0.1 s of the tag pair's median clock offset; the original
+(d) reproduced (226 removed, 237 scored, +0.0452), 75 of those 237
+matching a wearer row; corrected (d) 311 candidates, 171 scored, 0.3793
+vs 0.3341, gain +0.0452 (2015-03-31 +0.05254); +0.0485 when only the
+159 offset-consistent matches are excluded; the 164 matched candidates,
+descriptive, +0.0010 equal-date and +0.17816 on 2015-03-31. The output
+is in `joint-quiet-posthoc3-output.txt`.
 
 ## Two listeners
 

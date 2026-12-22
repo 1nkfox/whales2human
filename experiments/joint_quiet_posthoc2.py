@@ -19,6 +19,10 @@ Adds:
 (j) also matching the [-6,-4) s block (regression to a local baseline);
 (k) Test 2 codas with a <= 2 ms pattern match on another tag.
 Seed 20261222.
+Note added after the maintainer's review (2026-12-22): (k) compares
+only with external codas on other tags, not with wearer rows. With them,
+164 of the 475 candidates match, not 7; see joint_quiet_posthoc3.py.
+Code and output here are unchanged.
 """
 import math
 import sys

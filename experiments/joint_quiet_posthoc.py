@@ -13,6 +13,11 @@ external coda on another tag of the same day (strictly single-tag).
 A leave-one-cue-cluster view was listed here but never implemented in
 this script; it is check (i) of joint_quiet_posthoc2.py (docstring
 corrected after the second review).
+Note added after the maintainer's review (2026-12-22): (d) compares
+only with external codas, so it misses codas that another tag logged as
+its wearer's. Its pool is not strictly single-tag: 75 of the 237 scored
+codas match a wearer row on another tag. joint_quiet_posthoc3.py
+repeats (d) with wearer rows. Code and output here are unchanged.
 """
 import csv
 import math

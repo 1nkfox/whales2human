@@ -10,7 +10,7 @@ Test 1.** This is a third-party sensitivity check of one rival
 explanation, written with separate code. It is not an independent
 replication.
 
-## Result in one paragraph (revised post hoc after two reviews)
+## Result in one paragraph (revised post hoc after two reviews and the maintainer's review)
 
 On the 36 of 51 cues that could be matched, from three dates, the joint
 gain is not explained by the absolute level of the pre-window. We
@@ -60,12 +60,18 @@ one point (five points with all dates). If
 April 1, instead of +49.5 and +24.3. The planned verdict does not
 change, since 16.2 is still at least 10.
 
-After **other**, strictly single-tag external codas on the same eight
-tags, no gain over matched controls was detected (+4.5 to +4.9 points,
-not excluding 10). On 2015-03-31, the only date with many cues in both
-checks, they gain +4.8 points (check (d)). Each tag alone at the joint
-cues gains +8.2 on that date (check (c)). So this check gives no
-evidence that codas logged on both tags differ.
+After **other** external codas on the same eight tags, no gain over
+matched controls was detected (planned Test 2: +4.9 points, not
+excluding 10). Many of these codas are not single-tag. The maintainer
+found that 164 of the 475 Test 2 candidates match a coda on another tag
+of the same date, almost all logged there as that tag's wearer's (check
+(l), post hoc). Codas logged on one tag only also show no detected gain:
++4.5 points, and +5.3 on 2015-03-31, the only date with many cues in
+both checks (check (m)). Each tag alone at the joint cues gains +8.2 on
+that date (check (c)). Whether codas logged on two tags differ stays
+open. The earlier comparison mixed the two groups. The 164 codas also
+logged on another tag gain +0.1 points with equal dates, but +17.8 on
+2015-03-31 (46 codas; descriptive, check (n)).
 
 Three of the 17 merged hits (rows 2196, 2200 and 2207) do look like
 regression cases. Their second-tag pre levels (1.05, 0.73 and 0.85 rad)
@@ -84,6 +90,16 @@ bout on 2015-03-31", and a comparison of the equal-date +4.5 with the
 +8 of a single date. Only the absolute pre level was matched, on 36
 cues from three dates; the 30 cues of 2015-03-31 are spread over eight
 hours.
+
+*Replaced after the maintainer's review:* "After **other**, strictly
+single-tag external codas on the same eight tags, no gain over matched
+controls was detected (+4.5 to +4.9 points, not excluding 10). On
+2015-03-31 … they gain +4.8 points (check (d)). … So this check gives no
+evidence that codas logged on both tags differ." Checks (d) and (k)
+compared each coda only with external codas on other tags. They missed
+codas that the other tag logged as its own wearer's, so the (d) pool was
+not strictly single-tag and the comparison with (c) was invalid as
+computed.
 
 ## Reproduction
 
@@ -166,6 +182,11 @@ label is "no single-tag settling beyond matched shifts". Read it as
 "not detected" (see the revised paragraph). *Removed after review:* an
 unprinted "about 60% per tag" figure. It is replaced by check (c) below.
 
+*Added after the maintainer's review:* the pool is not single-tag. 164
+of the 475 candidates, and 80 of the 245 taken, match a coda on another
+tag of the same date, almost all logged there as that tag's wearer's
+(check (l)). The planned result above is unchanged.
+
 ## Post hoc checks after review
 
 Run with `joint_quiet_posthoc.py`, a second implementation. It takes
@@ -191,15 +212,21 @@ rescores the windows with new numpy code.
   The equal-date gain is 27.6 points, but on the only well-sampled date
   it is +8 (+8.2).
 - (d) Test 2 restricted to external codas with no ≤ 2 ms pattern match
-  on another tag of the same day: 694 codas, 226 removed as possible
-  dual-logged, 237 scored, 3 abstained. The result is 38.4% vs 33.9%
-  (+4.5 points). Per-date gains are +4.3, −0.2, +4.8 and +9.1.
+  to an external coda on another tag of the same day: 694 codas, 226
+  removed as possible dual-logged, 237 scored, 3 abstained. The result
+  is 38.4% vs 33.9% (+4.5 points). Per-date gains are +4.3, −0.2, +4.8
+  and +9.1.
   *Framing corrected after the second review:* 219 of the 226 removed
   codas are the merged matched rows, which Test 2 had already excluded.
-  Only 7 of the 475 Test 2 candidates, and 5 of the 245 it took, had a
-  match on another tag (check (k)). So the planned Test 2 pool was
-  already almost entirely single-tag, and (d) changes it very little.
-  Compare (c) and (d) on the same date: +8.2 vs +4.8 on 2015-03-31.
+  *Corrected after the maintainer's review:* (d) did not compare with
+  codas that another tag logged as its wearer's. So its 237 codas are
+  not strictly single-tag: 75 of them match a wearer row on another tag.
+  Check (m) repeats (d) with wearer rows. *Replaced:* "strictly
+  single-tag" in the script's output line; "Only 7 of the 475 Test 2
+  candidates, and 5 of the 245 it took, had a match on another tag
+  (check (k)). So the planned Test 2 pool was already almost entirely
+  single-tag, and (d) changes it very little. Compare (c) and (d) on the
+  same date: +8.2 vs +4.8 on 2015-03-31."
 
 Pitch values are sums of absolute 10 Hz differences in the S06 `pitch`
 variable, read as radians.
@@ -267,8 +294,11 @@ selector; windows are scored with the helpers of `joint_quiet_posthoc.py`.
   difference (section "Third-party check" below).
 - (k) Test 2 pool: of 694 external codas on the eight tags, 219 are
   merged matched rows (each matches another tag by construction). Of
-  the 475 Test 2 candidates, 7 match a coda on another tag of the same
-  day; of the 245 taken, 5.
+  the 475 Test 2 candidates, 7 match an external coda on another tag of
+  the same day; of the 245 taken, 5. *Corrected after the maintainer's
+  review:* (k) did not compare with wearer rows. With them, 164 of the
+  475 and 80 of the 245 match (check (l)). *Replaced:* "7 match a coda
+  on another tag".
 
 ## Third-party check by @abarsegov, recomputed here (post hoc)
 
@@ -371,6 +401,46 @@ on the two small dates and on how dates are weighted. The planned
 Test 1 verdict is unchanged; it tested only the absolute pre-window
 level.
 
+## Post hoc checks after the maintainer's review
+
+Run with [`joint_quiet_posthoc3.py`](joint_quiet_posthoc3.py). None of
+it enters the planned verdict. The maintainer found that checks (d) and
+(k) compared each external coda only with external codas on other tags.
+They missed codas that another tag logged as its own wearer's. For
+example, row 2315 on 090b is wearer row 2030 on 090a: every interval
+agrees within 0.1 ms, and the two tag clocks differ by 1,449.8 s there.
+
+Rule here: a coda is logged on another tag when a coda on a different
+tag of the same date, wearer or external, has the same number of clicks
+and every interval within 2 ms. As in (d) and (k), there is no time
+condition. Every tag of the date counts, including 078a, which has no
+pitch trace here. Windows are scored with the (d) code.
+
+- (l) Of the 475 Test 2 candidates, 164 match a coda on another tag:
+  157 match only wearer rows, 3 only external codas and 4 both. Of the
+  245 taken, 80 match. For 159 of the 164, a match lies within 0.1 s of
+  the median clock offset of that tag pair over all cross-tag matches
+  (for 090a–090b, 1,449.71 s over 179 matches). The other 5 are
+  four-interval codas whose matches lie seconds to hours off that
+  offset, probably by chance.
+- (m) (d) rerun. The script first reproduces (d) (asserted: 226
+  removed, 237 scored, +4.52 points). 75 of those 237 match a wearer row
+  on another tag (36 of the 133 on 2015-03-31). Excluding all 164
+  matched candidates leaves 311; 175 are taken at ≥ 8 s spacing, 4
+  abstain and 171 are scored. The result is 37.9% vs 33.4% (+4.5
+  points). Per-date gains are +4.7, −1.2, +5.3 and +9.3 (n 12, 17, 102
+  and 40). Excluding only the 159 matches near the clock offset gives
+  173 scored and +4.9 points. So codas logged on one tag only show no
+  detected gain.
+- (n) Descriptive. On 2015-03-31, codas logged on one tag only gain +5.3
+  points (102 codas) and each tag alone at the joint cues gains +8.2
+  (check (c), 80 tag-cues). The 164 candidates also logged on another
+  tag, scored the same way (95 taken, 94 scored), gain +17.8 points on
+  that date (46 codas, 54.3% vs 36.5%) and +0.1 with equal dates. Three
+  of them fall on 2015-03-19, where they gain −27.6. The earlier
+  comparison of (c) with (d) mixed the two groups. These records do not
+  settle whether codas logged on two tags differ.
+
 ## Units and what this cannot exclude
 
 - Unit is the cue; 30 of 36 scored cues come from one date,
@@ -385,7 +455,9 @@ level.
   of this), pitch trend, stroke phase, dive phase or the
   wearer's own clicking.
 - Whether codas heard on both tags differ from codas heard on one is
-  untested at this sample size (see check (c)).
+  untested at this sample size (see checks (c) and (n)). A pattern
+  match without a time condition can also pair codas by chance (5 of
+  the 164 in check (l) lie off the clock offset).
 - Matched shifts step by 1 s over 2 s windows, so a cue's 5+ matches
   can come from one or two control episodes. Control windows may also
   fall on other cues or wearer codas in the dense clusters; nothing excludes
@@ -393,7 +465,8 @@ level.
 - The script was committed together with the results, so the commit
   history does not show it was fixed before scoring. The plan was.
   The same holds for `joint_quiet_thirdparty.py`, added after the PR was
-  opened, and for the plan in its docstring.
+  opened, and for the plan in its docstring, and for
+  `joint_quiet_posthoc3.py`, added after the maintainer's review.
 - Abstention removed the cues with the most extreme pre levels under
   the planned factor; the post hoc 1.5 run shows the verdict does not
   depend on that.
@@ -427,10 +500,14 @@ python3 -I experiments/joint_quiet_recheck.py "$D/retagged.csv" "$D/S06"
 python3 -I experiments/joint_quiet_recheck.py "$D/retagged.csv" "$D/S06" 1.5
 python3 -I experiments/joint_quiet_posthoc.py "$D/retagged.csv" "$D/S06"
 python3 -I experiments/joint_quiet_posthoc2.py "$D/retagged.csv" "$D/S06"
+python3 -I experiments/joint_quiet_posthoc3.py "$D/retagged.csv" "$D/S06"
 ```
 
 The third command (post hoc, after review) prints checks (a)–(d). The
-fourth (post hoc, after the second review) prints checks (e)–(k).
+fourth (post hoc, after the second review) prints checks (e)–(k). The
+fifth (post hoc, after the maintainer's review) prints checks (l)–(n);
+its output is in
+[joint-quiet-posthoc3-output.txt](joint-quiet-posthoc3-output.txt).
 
 The first prints the Test 1 and Test 2 numbers above; the second is the
 post hoc factor-1.5 sensitivity. Random seed 20261222. Python 3,
