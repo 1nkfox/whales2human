@@ -34,7 +34,7 @@ def read(root, name):
 
 def main(root):
     s19, s01 = (read(root, n) for n in SHA)
-    day = {r["codaNUM2018"]: "-".join(reversed(r["Date"].strip().split("/"))) for r in s01}
+    day = {r["codaNUM2018"]: "-".join(reversed(r["Date"].strip().replace("/", "-").split("-"))) for r in s01}
     calls = defaultdict(list)
     for i, r in enumerate(s19):
         n, t = int(r["nClicks"]), Dec(r["TsTo"])
