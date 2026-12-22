@@ -1,8 +1,8 @@
-# T-NNNN · Do sperm whales fall asleep together, to the second?
+# T-1621 · Do sperm whales fall asleep together, to the second?
 
 **On two dates two tagged whales did.** Sperm whales rest by hanging upright under the surface, for 10 to 27 minutes at a time. On 31 March 2015 two whales began five such rests in a row within 9 seconds of each other. On 10 April another two began four within 12 seconds. When one whale goes to rest, the other's next move is known to a few seconds, with no call listed. **This is exploratory.** The idea came from these same dates, a third pair was mostly out of step, and our one test on a new whale gave no answer because that whale did not rest.
 
-2026-12-22 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/asleep/plan.md) frozen in [8a3476a](https://github.com/boris-timofeenko/whales2human/commit/8a3476a78d40f734e4cc17b9997b93290a6a4695) before the file of the third whale was opened · [Output and commands](../../experiments/asleep/README.md)
+2026-12-22 · exploratory · @boris-timofeenko · [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Plan](../../experiments/asleep/plan.md) frozen in [8a3476a](https://github.com/boris-timofeenko/whales2human/commit/8a3476a78d40f734e4cc17b9997b93290a6a4695) before the file of the third whale was opened · [Output and commands](../../experiments/asleep/README.md)
 
 ## What we saw
 
