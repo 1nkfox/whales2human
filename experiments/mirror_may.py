@@ -10,7 +10,7 @@ from typing import NamedTuple
 import json
 import sys
 
-BASE = "1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b"
+BASE = "95773d4471f83667d20babb1b9ce86c4fd0092492261ef60872dd8bbdd0ee47c"
 
 
 def names(b):
@@ -36,9 +36,24 @@ def checked(path, expected):
     return raw
 
 
-def manifest(name,digest):
-    raw = checked(Path(__file__).with_name(name),digest)
-    return {path:h for h,path in map(str.split,raw.decode("ascii").splitlines())}
+def manifest(name,needed,digest):
+    """Pin only the requested rows. Reject duplicate or missing paths."""
+    path = Path(__file__).with_name(name)
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size<=3_000_000,
+            "Expected a regular study manifest")
+    pins = {}
+    for line in path.read_bytes().splitlines():
+        fields = line.split(maxsplit=1)
+        if len(fields)!=2:
+            continue
+        key = fields[1].rstrip().decode("utf-8")
+        if key in needed:
+            require(key not in pins,"Duplicate study input")
+            pins[key] = fields[0].decode("ascii")
+    require(pins.keys()==needed,"Missing study input")
+    rows = "".join(f"{pins[k]}  {k}\n" for k in sorted(pins))
+    require(sha256(rows.encode("ascii")).hexdigest()==digest,"Study checksum mismatch")
+    return pins
 
 
 def u16(b,p):
@@ -182,16 +197,15 @@ class Wait(NamedTuple):
 
 
 ADDED = ("sw140b_Coda_19","sw140b_Coda_21","sw140b_Coda_26")
-EXTRA = "bf967176bb164c1a0a5417f8783483c2d13f7b7dca2a13dedde3c06201a6baac"
+EXTRA = "04b0c4924e46ab572dab94181f2f45d88c44ab4e4f0e456bf7c27cc581479c18"
 
 
 def read(root,extra=None):
-    pins = manifest("inputs.sha256",BASE)
-    assert {k for k in pins if k.startswith("S04/")}=={"S04/"+x+".xls" for x in FILES}
+    pins = manifest("inputs.sha256",{"S04/"+x+".xls" for x in FILES},BASE)
     assert not (root/"S04").is_symlink()
     groups = defaultdict(list)
     if extra:
-        more = manifest("sensor-shape.sha256",EXTRA)
+        more = manifest("sensor-shape.sha256",{x+".xls" for x in ADDED},EXTRA)
         assert not (extra/"S04").is_symlink()
     for name in FILES+(ADDED if extra else ()):
         path = "S04/"+name+".xls"
