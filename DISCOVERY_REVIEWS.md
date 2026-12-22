@@ -1012,6 +1012,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#655](https://github.com/DenisSergeevitch/whales2human/pull/655). No discovery changed. [T-655](theories/failed/mark-visibility.md) found no within-excerpt contrast of receiver labels and no evidence of what a whale heard.*
 
+*Reviewed 2026-12-23 in [#1769](https://github.com/DenisSergeevitch/whales2human/pull/1769). No discovery changed. [T02 · Mark quality](theories/failed/mark-quality.md) by @eugeneasib. The click-level noise result reuses published observations. All 102 external rows lack noise classes and the label agreement criterion failed.*
+
 *Reviewed 2026-12-21 in [#656](https://github.com/DenisSergeevitch/whales2human/pull/656). No discovery changed. [Unit transfer](theories/failed/unit-transfer.md) conditions on five marks and supplied caller codes. It cannot test W04 length or W03 coordination.*
 
 *Reviewed 2026-12-21 in [#657](https://github.com/DenisSergeevitch/whales2human/pull/657). No discovery changed. [T-657](theories/failed/endpoint-pulse.md) supplied both marked endpoints. Shape missed its direction target and cannot validate a boundary. No progress change.*

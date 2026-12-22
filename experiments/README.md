@@ -19665,6 +19665,8 @@ ms and a direction score of 0, 0.5 or 1. No manual selection.
 
 ## Receiver class and second annotations
 
+[Related T02 audit · Vessel noise, spectral consistency and paired marks](mark-quality/README.md) · [#1769](https://github.com/DenisSergeevitch/whales2human/pull/1769)
+
 [T-655](../theories/failed/mark-visibility.md) · [Plan](mark-visibility-plan.md) · [Follow-up](mark-visibility-checks.md)
 
 Download the linked [S82R workbook](../SOURCES.md#s82r-recording-identifiers)
