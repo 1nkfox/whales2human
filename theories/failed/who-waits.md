@@ -1,4 +1,4 @@
-# T-NEW · When two companions came up minutes apart, neither was shown to wait or to hurry
+# T-1526 · When two companions came up minutes apart, neither was shown to wait or to hurry
 
 **Not shown for either whale.** In 19 cases the whale that came up first rested as long as it usually does (mean place among its own rests .49, chance .50, p = .55). The second rested a little less (.44, p = .18).
 So whales do not adjust their rests to a companion as a rule. **A miss for the second whale means little:** the test would find a hurrying second in only 46% of tries even if it adjusted in 70% of cases.
@@ -6,7 +6,7 @@ So whales do not adjust their rests to a companion as a rule. **A miss for the s
 **A lead, seen after the score.** Five of the 19 pairs still left within a minute of each other, against 0.8 by chance. In those five the first whale had stayed 5.4 minutes longer than its median, and the second had not cut its rest short (+1.0 minute).
 That looks like occasional waiting by the first. But five cases do not tell it from luck.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/who-waits/plan.md)
+@Danikanik · [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/who-waits/plan.md)
 · [output](../../experiments/who-waits/output.txt) · [replay](../../experiments/README.md#who-waits)
 
 ## Why we asked
