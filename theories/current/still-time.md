@@ -8,6 +8,9 @@
 In 1,294 windows across 11 dates, the mean absolute error in quiet
 seconds fell from .912968 to .902727 with the opening gap. Persistence
 gave .703198. This leaves no useful improvement over the simpler rival.
+This exploratory result is inconclusive because the gap failed to beat
+persistence and the lower 95% bound on the gain over history was below
+zero, while the gain and fitted slope were both positive.
 
 ## What was forecast?
 
