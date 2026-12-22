@@ -19,6 +19,9 @@ WET, DEEP, LONG, EDGE, SPAN = 5.0, 200.0, 600.0, 600.0, 120.0     # as in T-1502
 SCORED = {"T-1405": "061 078 090 091 119", "T-1442": "085 100 103 106 114", "T-1452": "133", "T-1502": "061 078 090 091 133"}
 # Dives with a listed coda in the first two minutes under water, by date (T-1502, output.txt): 061, 078, 090, 091, 133
 AFTER = [(6, 6), (0, 5), (6, 11), (3, 8), (0, 8)]
+# Codas of the second tag that the first lists too, first tag at 2 to 5, 5 to 50 and 50 to 200 m (T-1502, output.txt)
+EAR = [(54, 74), (381, 426), (371, 385)]
+TRIALS, T95 = ((8, 4), (13, 4), (19, 4), (30, 1), (30, 4)), {8: 2.365, 13: 2.179, 19: 2.101, 30: 2.045}
 WORLDS, FLIPS = 4000, 2000
 
 
@@ -105,7 +108,7 @@ def plant():
             for hear in ((.97, .5, .25, .1) if before else (.25,)):
                 x, y = passes(rng, *world(rng, dates, each, before, hear, .97))
                 print(f"   {dates * each:3} ({dates:2})        {truth:24}   {hear:4.2f}     {x:4.0%}             {y:4.0%}")
-    print("2. A fair test: a second tag, under water in both windows, is the ear (.97 in both). Dates needed for 80%, dates as units.")
+    print("2. An ideal test: a second tag, under water in both windows, is the ear and lists equally much (.97 in both). Dates needed for 80%, dates as units.")
     for each in (1, 2, 4):
         for truth, before in (("never before", 0), ("a quarter as often", .25), ("half as often", .5)):
             need = None
@@ -117,6 +120,38 @@ def plant():
     for dates, each in ((13, 4), (30, 1)):
         x, y = passes(rng, *world(rng, dates, each, 1, .97, .97))
         print(f"   false alarms, equal calling, {dates} dates of {each}: dives as units {x:.1%}, dates as units {y:.1%}")
+    unequal_ear(rng)
+
+
+def limits(k, n, z=1.96):
+    """Wilson 95% limits of a share."""
+    mid, half = k + z * z / 2, z * (k * (n - k) / n + z * z / 4) ** .5
+    return (mid - half) / (n + z * z), (mid + half) / (n + z * z)
+
+
+def unequal_ear(rng):
+    """Added in review: a second tag also lists fewer codas near the surface. One coda a window, the worst case."""
+    print("3. The ear itself is shallow before leaving and deep after. Equal calling: share of worlds that pass, dates as units.")
+    print("   dates of dives                        " + "  ".join(f"{d:3} of {e}" for d, e in TRIALS))
+    for name, (b, m), (a, n) in (("2 to 5 m, then 50 to 200 m", EAR[0], EAR[2]), ("5 to 50 m, then 50 to 200 m", EAR[1], EAR[2])):
+        got = [passes(rng, *world(rng, d, e, 1, b / m, a / n))[1] for d, e in TRIALS]
+        print(f"   {name:28} ({b / m:.2f}, {a / n:.2f})" + "  ".join(f"{g:8.1%}" for g in got))
+    low, high = limits(*EAR[1])[0], limits(*EAR[2])[1]
+    keep = low / high
+    print(f"4. The rule: ear at 5 to 200 m, each coda listed with the ear deeper than 50 m kept with chance {low:.3f} / {high:.3f} = {keep:.3f}")
+    for name, b, a in (("rates as counted", EAR[1][0] / EAR[1][1], EAR[2][0] / EAR[2][1]), ("rates at their worst limits", low, high)):
+        got = [passes(rng, *world(rng, d, e, 1, b, a * keep))[1] for d, e in TRIALS]
+        print(f"   equal calling, {name:28}" + "  ".join(f"{g:8.1%}" for g in got))
+    hear = EAR[1][0] / EAR[1][1], EAR[2][0] / EAR[2][1] * keep
+    for each in (1, 2, 4):
+        for truth, before in (("never before", 0), ("a quarter as often", .25), ("half as often", .5)):
+            need = next((d for d in [*range(5, 41), 50, 60, 80, 100, 120] if passes(rng, *world(rng, d, each, before, *hear))[1] >= .8), None)
+            print(f"   {each} dive(s) a date, {truth:18}: " + (f"{need} dates" if need else "more than 120 dates"))
+    for d, e in TRIALS:
+        a, b = world(rng, d, e, 1, *hear)
+        x = (a - b) / e
+        print(f"   equal calling, {d} dates of {e}: the upper 95% limit of the difference is below 10% of dives in {np.mean(x.mean(1) + T95[d] * x.std(1, ddof=1) / d ** .5 < .1):.0%}")
+    print("   for comparison, an ear that lists 97% in both windows " + "  ".join(f"{passes(rng, *world(rng, d, e, 1, .97, .97))[1]:.1%}" for d, e in TRIALS))
 
 
 if __name__ == "__main__":

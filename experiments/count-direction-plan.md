@@ -1,4 +1,4 @@
-# T-1630 · When the recipient changes its coda length, does it move toward the caller's?
+# T-NEW · When the recipient changes its coda length, does it move toward the caller's?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [count_direction.py](count_direction.py), committed with this plan.
 

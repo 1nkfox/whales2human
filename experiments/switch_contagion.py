@@ -1,4 +1,4 @@
-"""T-1630: When one whale changes coda type, does the next whale change too? See switch-contagion-plan.md.
+"""T-NEW: When one whale changes coda type, does the next whale change too? See switch-contagion-plan.md.
 
 Usage: python3 -I experiments/switch_contagion.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

@@ -1,4 +1,4 @@
-# T-1630 · When a whale answers quickly, does the other answer back quickly?
+# T-NEW · When a whale answers quickly, does the other answer back quickly?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [quick_answer_quick_return.py](quick_answer_quick_return.py), committed with this plan.
 

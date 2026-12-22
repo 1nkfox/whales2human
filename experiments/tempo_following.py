@@ -1,4 +1,4 @@
-"""T-1630: Does the reply follow the caller's tempo across coda types? See tempo-following-plan.md.
+"""T-NEW: Does the reply follow the caller's tempo across coda types? See tempo-following-plan.md.
 
 Usage: python3 -I experiments/tempo_following.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.
