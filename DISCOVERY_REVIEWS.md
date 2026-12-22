@@ -1651,6 +1651,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1001](https://github.com/DenisSergeevitch/whales2human/pull/1001). No discovery changed. [T-1001](theories/failed/gulf-wear-limits.md) rules out a combination of timing and coverage assumptions for one June record. It cannot establish which clock to use for a listener forecast.*
 
+2026-12-22 · @weals-theater · [#1142](https://github.com/DenisSergeevitch/whales2human/pull/1142). No discovery changed. [T-1142](theories/current/coda-1142.md) Survey composition can explain the result. Neither transmission nor listener behaviour was measured.
+
 *Reviewed 2026-12-21 in [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004). No discovery changed. [Unit exclusions](theories/current/role-holdout.md) give no new independent encounters and only four jointly varying dates for the surviving threshold.*
 
 2026-12-22 · @weals-theater · [#1141](https://github.com/DenisSergeevitch/whales2human/pull/1141). No discovery changed. [T-1141](theories/current/coda-1141.md) One date lacked enough long intervals and the period substitution outperformed the proposed contrast on both panels.

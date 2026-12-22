@@ -28008,6 +28008,29 @@ and compare the 203 minute rows and 15 motion rows. The tables
 allow a recount from selected windows. Checking sample selection,
 the 10 Hz inputs or the magnetic projection itself requires the originals.
 
+## Coda 1142
+
+[Two files on one date or two](../theories/current/coda-1142.md) · [Plan](https://github.com/weals-theater/whales2human/blob/2a89cd59c69e40d5c46cdd72e7ec84312b2f4f48/experiments/file-design-plan.md)
+
+Python 3.11+ standard library. Use [S782M](../SOURCES.md#s782m-mediterranean-dialects) data_MedSpermWhales_AnalysedCodas.csv (OSF hvj6k, CC BY-SA 4.0).
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No input data redistributed. Do not assume additional permissions.
+
+```sh
+python3 -IB experiments/coda_1142.py "$MED"
+python3 -IB experiments/coda_1142_check.py "$MED"
+```
+
+Compare sixteen means lines. In each block design and elsewhere
+give high then other miss risks on the same and different dates.
+Expect .651605413, .607396818, .890662415 and .889617554 first.
+Centered and frequency panels are post-score diagnostics.
+Weights and numeric report losses for historical change, cyclic
+reassignment, no change and margin. Support reports the fraction
+of nonconstant pools. There are no scorable triple comparisons.
+The second block filters near-copies.
+
 ## Observing the three-second wait
 
 [T-403 denominator audit](../theories/failed/obs403.md) · [initial plan](obs403-plan.md) · [post hoc steps](obs403-addendum.md). Use Python 3.12 with NumPy, tested 2.3.5. D contains S01/DominicaCodas.csv, S01/sperm-whale-dialogues.csv and S19A/dswp-2014-2016-retagged-maor-2025.csv from [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment). The small placement and review schedules in this checkout are also hash checked. No WAVs required for these conditional intersections.
