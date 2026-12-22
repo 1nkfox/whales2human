@@ -17,7 +17,16 @@ POSITION = ["ok", "moved", "unknown"]
 STROKE_DEG = 2.5        # smallest stroke, degrees peak to peak
 TILT_DEG = 15           # a whale level at the surface reads near 0. More than this, or such a step, marks a moved tag
 TAGS = {r["tag"]: r for r in csv.DictReader(open(HERE / "deployments.csv"))}
-date = lambda tag: tag[2:4] + "_" + tag[5:8]        # year and day of year, the independent unit
+date = lambda tag: tag[2:4] + "_" + tag[5:8]        # year and day of year
+
+
+def encounters(days=3):
+    """{date: its encounter}, named by the first date. Dates at most `days` apart are one encounter, the independent unit."""
+    out, last = {}, None
+    for x in sorted({date(t) for t in TAGS}):
+        out[x] = out[last] if last and x[:2] == last[:2] and int(x[3:]) - int(last[3:]) <= days else x
+        last = x
+    return out
 
 
 def read(folder, tag):

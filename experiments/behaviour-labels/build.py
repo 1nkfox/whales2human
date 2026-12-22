@@ -2,12 +2,13 @@
 python3 build.py S06_FOLDER OUT.csv"""
 import csv, sys
 import numpy as np
-from labels import BEHAVIOUR, PHASE, POSITION, TAGS, clean, date, method_a, persec, read, runs, tag_position
+from labels import BEHAVIOUR, PHASE, POSITION, TAGS, clean, date, encounters, method_a, persec, read, runs, tag_position
 from second import behaviours, method_b
 
 COLS = ("phase", "behaviour", "phase_b", "behaviour_b", "tag_position")
 NAMES = (PHASE, BEHAVIOUR, PHASE, BEHAVIOUR, POSITION)
 DATES = sorted({date(t) for t in TAGS})
+MET = encounters()
 
 
 def expand(path):
@@ -47,6 +48,11 @@ def over_dates(v):
     return f"{np.mean(q):.2f} (dates {min(q):.2f} to {max(q):.2f}, n={len(q)})" if q else "none"
 
 
+def over_encounters(v):
+    q = [np.mean([v[t] for t in v if MET[date(t)] == x]) for x in sorted({MET[date(t)] for t in v})]
+    return f"{np.mean(q):.2f} (encounters {min(q):.2f} to {max(q):.2f}, n={len(q)})"
+
+
 def kappa(x, y):
     e = sum((x == k).mean() * (y == k).mean() for k in np.union1d(x, y))
     return ((x == y).mean() - e) / (1 - e)
@@ -80,13 +86,14 @@ def shifts(tag, n):
 
 
 def report(A, B):
-    print("hours on the whale %.1f, %d deployments, %d dates" % (sum(len(a["depth"]) for a in A.values()) / 3600, len(A), len(DATES)))
+    print("hours on the whale %.1f, %d deployments, %d dates, %d encounters (dates up to 3 days apart joined)" % (sum(len(a["depth"]) for a in A.values()) / 3600, len(A), len(DATES), len(set(MET.values()))))
     print("share of time by phase", {k: round(float(np.mean([(a["phase"] == i).mean() for a in A.values()])), 3) for i, k in enumerate(PHASE)})
     print("share by behaviour", {k: round(float(np.mean([(a["behaviour"] == i).mean() for a in A.values()])), 3) for i, k in enumerate(BEHAVIOUR)})
     pos = {t: np.array([(A[t]["position"] == i).sum() for i in range(3)]) for t in A}
     print("hours by tag position", dict(zip(POSITION, (sum(pos.values()) / 3600).round(1).tolist())))
     print("tags with moved stretches, hours", {t: round(float(v[1] / 3600), 1) for t, v in pos.items() if v[1]})
-    print("phase, kappa", over_dates({t: kappa(A[t]["phase"], B[t]["phase"]) for t in A}))
+    k = {t: kappa(A[t]["phase"], B[t]["phase"]) for t in A}
+    print("phase, kappa", over_dates(k), "|", over_encounters(k))
     print("phase, kappa where the tag position is ok", over_dates({t: kappa(A[t]["phase"][m], B[t]["phase"][m]) for t in A if (m := A[t]["position"] == 0).sum() > 3600}))
     for key, names in (("phase", PHASE), ("behaviour", BEHAVIOUR[1:])):
         for k in names:
@@ -95,7 +102,7 @@ def report(A, B):
                 x, y = A[t][key] == i, B[t][key] == i
                 if x.sum() + y.sum() >= 120:
                     v[t], z[t] = dice(x, y), np.mean([dice(x, np.roll(y, s)) for s in shifts(t, len(x))])
-            print(f"{k}, overlap", over_dates(v), "| shifted", over_dates(z))
+            print(f"{k}, overlap", over_dates(v), "| shifted", over_dates(z), *(["|", over_encounters(v)] if k == "drift_rest" else []))
     for seen in (True, False):
         v, z = {}, {}
         for t in A:

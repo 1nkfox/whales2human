@@ -38161,7 +38161,7 @@ mkdir -p "$D/seconds" && "$P" $E/labels.py "$D/S06" --seconds "$D/seconds"
 "$P" $E/labels.py "$D/S06" --at sw15_091a 9000
 ```
 
-Expect 4,099 bouts, phase kappa 0.87 and 1,097 cuts. The build takes about two minutes. The last line prints the labels as they were known at second 9,000: bottom, 845.3 m. The times on the whale and the blind answers in [blind.csv](behaviour-labels/blind.csv) were read by hand and cannot be recomputed. Count them with
+Expect 4,099 bouts on 14 dates (11 encounters), phase kappa 0.87 and 1,097 cuts. The build takes about two minutes. The last line prints the labels as they were known at second 9,000: bottom, 845.3 m. The times on the whale and the blind answers in [blind.csv](behaviour-labels/blind.csv) were read by hand and cannot be recomputed. Count them with
 
 ```sh
 awk -F, 'NR>1{n[$1]++; a[$1]+=($5==$6)} END{for(d in n) print d, a[d], n[d]}' $E/blind.csv

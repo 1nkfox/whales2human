@@ -20,6 +20,7 @@ SURFACE, SHALLOW, DESCENT, BOTTOM, ASCENT = range(5)
 LIST = {"sw16_134a": "sw16_134ad"}      # the list named 134a follows another depth record; 134ad is this wearer
 SKIP = ("sw15_091a", 6432, 11.23)       # the sensors of 091a skip these seconds, the click list counts them (#429)
 found = collections.defaultdict(dict)
+MET = L.encounters()
 
 
 def pinned(path, want):
@@ -187,7 +188,7 @@ RULE = {"P1": (-1, lambda v: v < .05), "P2": (-1, lambda v: v < .05), "P2b": (-1
 
 
 def table():
-    print("\nmedian tag, chance = sound moved by 5 to 20 min, tags and dates on the predicted side, sign test over dates (codas: log2 of the rate ratio)")
+    print("\nmedian tag, chance = sound moved by 5 to 20 min, tags and dates on the predicted side, sign test over dates, then over encounters (codas: log2 of the rate ratio)")
     for name in sorted(found, key=lambda k: (k[0] == "-", k)):
         x, z = np.array(list(found[name].values())).T
         side, met = RULE.get(name.split()[0], (0, None))
@@ -201,6 +202,12 @@ def table():
             p = binomtest(up, n).pvalue
             verdict = "FAIL" if not met(np.median(x)) or tags_ok < .6 * len(x) else "PASS" if tags_ok >= .8 * len(x) and p < .05 and len(days) >= 6 else "UNCLEAR"
             line += f" side {tags_ok}/{len(x)} dates {up}/{n} p {p:.4f} {verdict}"
+            met_on = collections.defaultdict(list)      # added after the check: neighbouring dates are one encounter
+            for t, a, b in zip(found[name], x, z):
+                met_on[MET[L.date(t)]].append(side * (a - b))
+            v = [np.mean(q) for q in met_on.values()]
+            up, n = sum(q > 0 for q in v), sum(q != 0 for q in v)
+            line += f" | encounters {up}/{n} p {binomtest(up, n).pvalue:.4f}"
         elif met:
             line += " limit " + ("met" if met(np.median(x)) else "NOT met")
         print(line)

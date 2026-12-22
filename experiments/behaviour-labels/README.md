@@ -1,6 +1,6 @@
 # T-1632 · What the tagged whales were doing, second by second
 
-**A table of behaviour for all 27 tag files of [S06](../../SOURCES.md#s06-depth-and-posture): 187.5 hours, 14 dates.** Dive phases, vertical rest and lying level at the surface can be used, with the limits below. Social behaviour cannot be read from it. Two faults of the recordings matter to other pages: **seven recorders ran before they were on a whale**, and **nine tags seem to have moved on the whale**, in 31.6 hours marked here.
+**A table of behaviour for all 27 tag files of [S06](../../SOURCES.md#s06-depth-and-posture): 187.5 hours, 14 dates (11 encounters if dates up to 3 days apart are joined).** Dive phases, vertical rest and lying level at the surface can be used, with the limits below. Social behaviour cannot be read from it. Two faults of the recordings matter to other pages: **seven recorders ran before they were on a whale**, and **nine tags seem to have moved on the whale**, in 31.6 hours marked here.
 
 This is data, not a finding. No sound or coda table was used to make it, and it says nothing about calls. The labels come from depth, gravity and compass. There was no video, so the names are candidates. We [compared them with sound](#checked-against-sound-22-december-2026) afterwards.
 
@@ -32,11 +32,11 @@ Agreement is the overlap of the two methods (Dice), averaged over dates. Chance 
 | `descent` | Dive of 200 m or more, until the first upward pitch | .85, .72 | .06 | Splitting deep dives, in minutes | The exact second of change |
 | `bottom` | Between descent and ascent | .88, .47 | .51 | Splitting deep dives, in minutes | **Feeding**, which is not shown here |
 | `ascent` | From the last downward pitch | .86, .76 | .04 | Splitting deep dives, in minutes | The exact second of change |
-| `drift_rest` | At least 60 s nearly vertical, slow, at most 2 strokes in 30 s, outside deep dives | .97, .93 (7 dates) | .28 | Bouts of vertical rest, their times and length | Total rest. Proof of sleep |
+| `drift_rest` | At least 60 s nearly vertical, slow, at most 2 strokes in 30 s, outside deep dives | .97, .93 (7 dates, 6 encounters) | .28 | Bouts of vertical rest, their times and length | Total rest. Proof of sleep |
 | `level_at_surface` | At least 30 s level on a steady heading | .88, .06 | .11 | Quiet time at the surface | Telling rest from slow travel. 115a and 133b, presumed young |
 | `unlabelled` | Everything else, and all deep dives | | | **Nothing. Treat as unknown** | "Active" or "not resting" |
 
-All phases together agree at kappa .87 (dates .78 to .93). **About 3.5 hours of `unlabelled` below the surface are as still as vertical rest**, by strokes and vertical speed, against 9.1 hours of `drift_rest`. So the absence of a rest label is not activity.
+All phases together agree at kappa .87 (dates .78 to .93, by encounter the same). **About 3.5 hours of `unlabelled` below the surface are as still as vertical rest**, by strokes and vertical speed, against 9.1 hours of `drift_rest`. So the absence of a rest label is not activity.
 
 **Strokes** are not in the table. The program writes them for every second. Use them as rates over 30 s or more, below the surface. The two methods count within one stroke in 82% of 30 s windows (chance 52%). Single strokes in deep dives match within 1 s at F1 .83 (chance .23) where both sensors see them and .60 (.24) where one is nearly blind. The program also writes turning (rank correlation .45 at the bottom to .76 in ascent) and jerk (.73 for the largest burst in 10 s).
 
@@ -68,21 +68,21 @@ The first three are still in [blind.csv](blind.csv), so that the count of 105 an
 
 **Sound supports the dive phases. It does not confirm `drift_rest` or `level_at_surface`.** After the labels were finished we compared them with sound they were not made from: lists of the wearer's usual clicks on 25 tags, coda tables of 23 tags, buzzes of 32 Dominica deployments whose tag names the authors withheld, and 47 sound clips of 061b. 115a has no open sound. [Program](sound.py) · [output, totals only](sound.txt)
 
-The predictions and limits were written first, but the plan was only hashed on our own computer and was not public. All dates had been used before. **So this is a check, not a preregistered test.** Chance is the sound moved by 5 to 20 minutes. Values are medians over tags, p is a sign test over dates.
+The predictions and limits were written first, but the plan was only hashed on our own computer and was not public. All dates had been used before. **So this is a check, not a preregistered test.** Chance is the sound moved by 5 to 20 minutes. Values are medians over tags, p is a sign test over encounters (*corrected 2026-12-22*). We first counted dates, although some are neighbours. The p values are now larger and no result changes ([both counts](sound.txt)).
 
 | Prediction | Found | Chance | Tags on the right side, p | Result |
 | --- | --- | --- | --- | --- |
-| Clicking under 5% of `surface` | 0% | 35% | 24 of 24, .0002 | **Pass** |
+| Clicking under 5% of `surface` | 0% | 35% | 24 of 24, .002 | **Pass** |
 | Clicking under 5% of `drift_rest` | 0% | 0.3% | 6 of 10, .06 | Unclear, no power |
 | Less in `drift_rest` than at the same depth without it | No difference | −4 points | 2 of 10, .69 | **Fail** |
-| First run of clicks in `descent`, over 90% of dives | 100% | 64% | 25 of 25, .0001 | **Pass** |
+| First run of clicks in `descent`, over 90% of dives | 100% | 64% | 25 of 25, .001 | **Pass** |
 | That run starts 20 to 200 m down | 287 m | 276 m | | **Not met** |
-| Less clicking in `ascent` than in `bottom` | 22% and 87% | −11 points | 24 of 24, .0002 | **Pass** |
-| Last click within 180 s of the start of `ascent` | 104 s | 475 s | 24 of 24, .0002 | **Pass** |
+| Less clicking in `ascent` than in `bottom` | 22% and 87% | −11 points | 24 of 24, .002 | **Pass** |
+| Last click within 180 s of the start of `ascent` | 104 s | 475 s | 24 of 24, .002 | **Pass** |
 | Over 90% of buzzes in the bottom phase | 83% | 57% | 32 of 32 deployments | **Fail** |
-| Wearer's codas cluster at the surface | 327, by time 326 | | 7 of 20, .09 | **Fail** |
-| and in `descent` above 150 m | 306, by time 39 | | 19 of 21, .002 | **Pass** |
-| Few wearer's codas in `bottom` | 0, by time 562 | | 21 of 21, .0001 | **Pass** |
+| Wearer's codas cluster at the surface | 327, by time 326 | | 7 of 20, .34 | **Fail** |
+| and in `descent` above 150 m | 306, by time 39 | | 19 of 21, .01 | **Pass** |
+| Few wearer's codas in `bottom` | 0, by time 562 | | 21 of 21, .001 | **Pass** |
 | Noise rises with stroke rate | Rank correlation .22 | 5 of 22 shifts as large | One tag | Not testable |
 | No sound listed before our attachment times | None | | 7 tags | As predicted, weak |
 
@@ -162,7 +162,7 @@ A whale lying level at the surface should read near 0°. We took the median post
 ## Limits
 
 - **One author wrote both methods**, and both use the same pressure.
-- **27 files are not 27 whales.** Some were tagged [more than once](https://github.com/DenisSergeevitch/whales2human/pull/907). Count dates or whales. No date is new: most of these deployments are also in S01 or S19A.
+- **27 files are not 27 whales.** Some were tagged [more than once](https://github.com/DenisSergeevitch/whales2human/pull/907). Count encounters or whales. No date is new: most of these deployments are also in S01 or S19A.
 - **Waves and breathing rock a whale at the surface**, so strokes there are partly not strokes.
 - **At the bottom the tag reads "on its side" 29% of the time and "upside down" another 29%.** Strokes taken from the usual pitch angle fade or change sign then. Method A reads them in the whale's own frame.
 - The magnetometer of 114b rocks against gravity, so method B flips its sign. [T-429](../../theories/current/heard-call.md) found an unstable compass in 106b, 114b, 119b and 134a.
