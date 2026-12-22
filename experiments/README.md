@@ -4488,6 +4488,28 @@ The optional positive-gap sensitivity also needs S01 dialogues.
 Expect 3,930 count-complete rows and a second check of 83 and 16
 predictions. All source line numbers count the header as one.
 
+## Movement on other dates
+
+[T01 · #1364](https://github.com/DenisSergeevitch/whales2human/pull/1364)
+· @aumkara · [Plan and vote](stay-witness-plan.md) · [Clock amendment](stay-clock-plan.md)
+· [Results and inputs](stay-witness.md#reproduce) · [Script](stay_witness.py).
+Python 3.14.11, NumPy 2.4.4 and SciPy 1.17.1. Put the S01 dialogue
+CSV and the 16 listed S06 files under `$D/S01` and `$D/S06`.
+Copy [#211's manifest](long-return.csv) to `$D/T211/long-return.csv`.
+Keep `$D` outside the repository. No manual matching.
+
+```sh
+python3 -I experiments/stay_witness.py "$D" --details --clock
+```
+
+Expect 1,348 lines, 987 without `--clock`. `verified 34 7 34`
+checks the votes on seven reference dates. `hits all 12 12 10 12`
+gives cases, opening hits, speed hits and movement votes correct.
+`remove 2061 061 2` starts the only row where dropping a training
+date reverses a decision. `states 242 82 81 81 1` counts possible
+clock readings for a single trial. See the [separate file check](stay-witness.md#what-the-pressure-files-contain)
+for the pitch fields used in the audit of #332.
+
 ## Calf stay
 
 [Plan](calf-stay-plan.md) · [Results](../theories/current/calf-stay.md)
