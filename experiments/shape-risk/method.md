@@ -136,7 +136,7 @@ This screen uses later marks and never determines eligibility.
 | aab | 100 | 6 | .011152 | 5 |
 | bba | 107 | 5 | .018662 | 5 |
 | aba | 106 | 5 | .018307 | 5 |
-| baa | 75 | 5 | .008493 | 4 |
+| baa | 75 | 5 | .008492 | 4 |
 | aaa | 74 | 5 | .008138 | 4 |
 
 On both six-date alternatives that change 091, the raw A rotations
