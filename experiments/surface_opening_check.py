@@ -154,6 +154,16 @@ def main():
     n_fast = sum(a["F"] == 1 for a in lat)
     print(f"G = {G:+.6f}; later dates with both F: {len(both)}; later intervals: {n_iv}; later F=1: {n_fast}")
     abstain = len(both) < 3 or n_iv < 10 or n_fast < 5 or sum(a["F"] == 1 for a in dev) < 5
+    # Post hoc, after review: leave one development date out, recounted.
+    for dt in sorted({DATE[t] for t in DEV}):
+        tr = [a for a in dev if DATE[a["tag"]] != dt]
+        te = [a for a in dev if DATE[a["tag"]] == dt]
+        c1 = fit(tr, True)
+        if te:
+            g = score(te, fit(tr, False), False) - score(te, c1, True)
+            print(f"LODO {dt} n={len(te)} fast={sum(a['F'] == 1 for a in te)} gain {g:+.6f} coef {c1[-1]:+.6f}")
+        else:
+            print(f"LODO {dt} no anchors, coef {c1[-1]:+.6f}")
     print("recount verdict (shift test not recomputed):",
           "INCONCLUSIVE (abstain)" if abstain else
           ("pass on G, dates and sign" if G > 0 and b1[-1] < 0 and
