@@ -3109,6 +3109,98 @@ time since shallow and peak depth alone and each with speed.
 Expect 12, 10, 10, 10, 8, 10, 12, 11, 12. Path shortfalls in ms are
 at 1,536 then 1,600 m/s, each for the observed gap then 20 m less.
 
+## Second sensor
+
+[Results](../theories/failed/second-sensor.md) · [Plan and decisions](second-sensor-plan.md)
+· [Clock and comparison](second_sensor.py) · [Independent refit](second_sensor_check.py).
+Run at repository root with Python 3.14.8 and D set to an empty
+external directory. Get Assayag et al. [S19A](../SOURCES.md#s19a-retagged-deployment)
+and 21 Jacobs et al. [S06](../SOURCES.md#s06-depth-and-posture) v2 files,
+about 1 GB. The DOI archive occasionally returned a JSON error
+with HTTP success. The shell checks bytes and retries. If necessary
+obtain the named files manually from the credited release and
+rerun with the same D. Both [original pins](inputs.sha256) and
+[later pins](recipient-pace.sha256) are checked by the scorer.
+The retagged file is named S14 in that older manifest.
+
+```sh
+mkdir -p "$D"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/$file"
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+while read -r name id; do
+  sha=$(awk -v path="S06/$name" '$2 == path { print $1; exit }' experiments/inputs.sha256 experiments/recipient-pace.sha256)
+  for suffix in '' '?version=2' '' '?version=2'; do
+    if [ -f "$D/$name" ] && printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c -; then
+      break
+    fi
+    curl -fsSL --retry 3 "$base/$id/file_downloaded$suffix" -o "$D/$name.part" || continue
+    if printf '%s  %s\n' "$sha" "$D/$name.part" | shasum -a 256 -c -; then
+      mv "$D/$name.part" "$D/$name"
+    else
+      sleep 3
+    fi
+  done
+  printf '%s  %s\n' "$sha" "$D/$name" | shasum -a 256 -c - || exit 1
+done <<'FILES'
+sw14_106aprh10.mat 2c31b89a-60b6-49cf-8d41-097e9b534d3e
+sw14_106bprh10.mat ce2011a4-318c-44a0-bd69-f294450fe6d8
+sw14_114bprh10.mat 389922a9-6923-407e-8d69-f834061e4108
+sw14_119aprh10.mat db0de7b4-56c8-41eb-826a-b4d0aa7cbc72
+sw14_119bprh10.mat aee25f53-1201-420d-abaf-8125b012f5c8
+sw15_061bprh10.mat 85d44da1-2cd0-4687-88bf-d35bede7abf4
+sw15_078aprh10.mat db5224fd-a9de-4309-a43d-734e19d1a3d3
+sw15_078bprh10.mat 945a363a-72c7-4a28-ae5b-ab2817e8841a
+sw15_078cprh10.mat ada762ea-9210-4f48-af5c-1316204ad967
+sw15_085aprh10.mat 20d25476-9dbb-46b5-bffc-28552848707f
+sw15_090aprh10.mat b3458fd3-b4bd-416a-ac1f-814f1c34def1
+sw15_090bprh10.mat 47108743-c5e1-4ebc-a4c4-f35ef2bf8df0
+sw15_091aprh10.mat f002e98a-51bc-4a7e-adf4-414984bdb90b
+sw15_091bprh10.mat d93e9108-2c46-4301-b5cc-4563c22951cf
+sw15_097aprh10.mat 9721f3a7-6bb0-4a2d-b97c-3c38c320ae64
+sw15_100aprh10.mat 141fb6c6-4764-43b6-bcc4-3dc6b68ce10c
+sw15_100bprh10.mat a877ae86-bd37-4646-88f6-29ead14f2e7e
+sw16_103aprh10.mat 7afdebfe-4510-4aac-b3ce-c891c653445e
+sw16_115bprh10.mat 92ff96cd-594c-4ec4-a3cd-61081fb17c0f
+sw16_133aprh10.mat d0af1f15-e019-4f98-baca-01ae7c4bf321
+sw16_134aprh13.mat 49580b0b-3642-43a8-a8ea-f467cbbda7a3
+FILES
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/second_sensor.py "$D" > "$D/earlier.log"
+"$P" -I experiments/second_sensor.py "$D" --later > "$D/all.log"
+grep -E '^(summary|date both|rotation|omit both)' "$D/all.log"
+"$P" -I experiments/second_sensor_check.py "$D" "$D/all.log" > "$D/check.log"
+tail -8 "$D/check.log"
+"$P" -I experiments/second_balance.py "$D" "$D/all.log"
+```
+
+Count lines give tag, wait flag (0 end, 1 half second with release
+guard), cue flag, candidates, eligible, pitch delays, paired outcomes,
+calibration checks and exclusions. Outcome digits give pitch then M,
+1 for delayed and x for unverified. Cue rows give tag, wait flag,
+S19A line, issue and deadline sample indices, pitch delay, paired
+code, relative error, depth-rate class and no-new-click flag.
+Matched rows give tag, cue line, five grid seconds and six codes.
+Date rows give ordinal day, sets, informative sets, hits on cued
+moments and control slots, distinct controls and gain. Summary
+lines also give dates and winning dates before gain.
+
+Expect 54 sets, 7 joint delays and 37 in controls, then 23 sets,
+1 and 6. The check independently reads the logged locators,
+computes deadlines with decimals, uses a direct-form filter and
+augmented least squares, and recounts the resulting judgments.
+Late rows give tag, wait, source line, code, issue, last allowed
+sample, projected crossing through the extended deadline (inf
+if absent) and calibration error. Final rows show counts and
+gains with −.1, zero and +.1 period changes to that deadline.
+Expect central gains −.03329770 and −.00152646. The [review
+check](second_balance.py) gives sets, cue hits, control hits and
+gain. Expect 12 and 3 distinct late controls. Under fixed totals
+and independent doubled odds the chance of both gains being
+positive is .39096.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

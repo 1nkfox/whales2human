@@ -190,6 +190,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) | [T02 timing and forecast](theories/current/two-tag-order.md) | Reused [S01](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md) for two-tag timing, the [corrected lag comparison](theories/current/two-tag-order.md#correcting-the-chance-comparison), [37 derived pairs](experiments/two-tag-starts.csv), local roles and forecast errors. [S19A](#s19a-retagged-deployment) supplies a pulse-spacing check on the same recordings and one extra date for a separate forecast. [S81O](#s81o-coda-overlap-study) motivates the timing question and [S81D](#s81d-dolphin-response-time) gives a cross-species comparison only. |
 | 2026-12-21 | @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) | [T02 first mark](theories/current/two-tag-order.md#can-we-check-the-first-click-on-audio) | Join [S81A](#s81a-april-annotations) to [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment) by coda number and timing. Reuse [S2B](#s2b-click-spectra) focal spectra for 7622, 7693 and same-tag five-click comparisons, [S06](#s06-depth-and-posture) file inventory only, [S07](#s07-wham-clips) all channels for peak search and [S04](#s04-may-recordings) seven May 20 recording/sheet pairs from [#202](https://github.com/DenisSergeevitch/whales2human/pull/202) for order, first-mark projection and peak controls. |
 | 2026-12-20 | @weals-theater · [#230](https://github.com/DenisSergeevitch/whales2human/pull/230) | [T02 opening span and shape](theories/failed/approach-three.md) | Reuse [S01](#s01-dominica-dialogues) from Sharma et al. for seven development views and [S19A](#s19a-retagged-deployment) from Assayag et al. for sw103a. Reuse 17 of 27 [S04](#s04-may-recordings) first sheets from Gubnitsky et al. for two May dates. Reconstruct opening gaps, recent starts, onsets by role and competing marks for 827 conditional next-role forecasts. |
+| 2026-12-21 | @vezmenov · [PR #427](https://github.com/DenisSergeevitch/whales2human/pull/427) | [T-426 / #427](theories/failed/second-sensor.md) | [S19A](#s19a-retagged-deployment) for wearer status, duplicate checks and coda end times. [S06](#s06-depth-and-posture) v2 for pressure, pitch and magnetic vectors on 21 tags to reconstruct and test cycles after [#426](https://github.com/DenisSergeevitch/whales2human/pull/426). [S427J](#s427j-tag-coordinates) for the field convention and instrument literature added after review. No sensor files included. |
 | 2026-12-20 | @weals-theater · [#381](https://github.com/DenisSergeevitch/whales2human/pull/381) | [T02](theories/failed/return-deadline.md) | Reuse [S01](#s01-dominica-dialogues) from Sharma et al., Project CETI and DSWP (7228c8e, seven dates) and [S19A](#s19a-retagged-deployment) from Assayag et al., DSWP (aab40e2, sw103a only). Use excerpt, role, start, click count and first two gaps to compare windows on the same immediate targets. No new recordings or redistributed inputs. |
 | 2026-12-21 | @weals-theater · [#420](https://github.com/DenisSergeevitch/whales2human/pull/420) | [Return competition](theories/failed/return-competition.md) | Reuse [S01](#s01-dominica-dialogues) Sharma et al., Project CETI and DSWP 7228c8e on seven development dates and [S19A](#s19a-retagged-deployment) Assayag et al., DSWP aab40e2 on sw103a separately. Rebuild #381 from REC, local labels, starts and intervals. Sum gaps for end times. No downloads included. |
 | 2026-12-20 | @Takexito · [#161](https://github.com/DenisSergeevitch/whales2human/pull/161) | [T-161](theories/failed/turn-length.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps on the seven development dates (one tag per date) and the [S05](#s05-birth-encounter) Haifa annotations from W01. Segment codas into runs per local role, count closed runs and forecast the next run length. Also credits the research loop [S12](#s12-autoresearch). No new data or external material. Review corrections in the same PR (end-time eligibility check, date-level bootstraps, geometric-mean wording) reuse the same S01/S05 subsets and cite no new literature or external material. A post hoc label audit reuses [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) (Tag, REC, TsTo, click intervals, Focal and IDN only) on the seven development tags and their simultaneous tags, to find codas credited to two different wearers (found on 2014-04-29 and 2015-03-31). The same audit applies the overlap rule from [#159](https://github.com/DenisSergeevitch/whales2human/pull/159) to the same S05 annotations (`Recording`, `SegmentWhale`, `TfS`, click intervals) and credits that PR for the rule. No new data. |
@@ -1755,6 +1756,30 @@ from that version, short WAVs for a separate time alignment
 check. See [download and replay](experiments/README.md#martinique).
 No separate recording license assumed. Only derived summaries
 and original analysis code included.
+
+## S427J Tag coordinates
+
+**Mark Johnson**, Sea Mammal Research Unit, University of St Andrews
+(2013). [Calibrating DTAG-3 sensor data](https://soundtags.wp.st-andrews.ac.uk/files/2013/03/d3tag2whale.pdf).
+February 2013, pages 2–3, SHA-256
+`c427e54437189935fc6d89f4798a94782ebc38a514901791320a5d5f7f9217fe`.
+[Second sensor](theories/failed/second-sensor.md) follows the
+M and Mw naming convention for tag and animal coordinates.
+This describes conventions, without certifying the calibration
+of any particular device. Public manual, no reuse license assumed.
+No manual or software included.
+
+Additional references after [review](https://github.com/DenisSergeevitch/whales2human/pull/427#pullrequestreview-6434217861)
+for instrument design and interpretation, with no data or figures reused.
+
+- Mark P. Johnson and Peter L. Tyack (2003).
+  [A digital acoustic recording tag for measuring the response of wild marine mammals to sound](https://doi.org/10.1109/JOE.2002.808212).
+  IEEE Journal of Oceanic Engineering 28(1), 3–12.
+- Lucía Martina Martín López, Natacha Aguilar de Soto, Patrick Miller and Mark Johnson (2016).
+  [Tracking the kinematics of caudal-oscillatory swimming: a comparison of two on-animal sensing methods](https://doi.org/10.1242/jeb.136242).
+  Journal of Experimental Biology 219(14), 2103–2109. This provides
+  context on magnetometers and acceleration. The pitch-fitted
+  projection here is a separate procedure.
 
 ## Adding credit
 

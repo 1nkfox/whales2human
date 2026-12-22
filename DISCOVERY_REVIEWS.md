@@ -447,3 +447,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #425](https://github.com/DenisSergeevitch/whales2human/pull/425). No discovery changed. [Waiting for a second click](theories/failed/confirmed.md) reduced the timing gain and left recognition itself a viable explanation. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #427](https://github.com/DenisSergeevitch/whales2human/pull/427). No discovery changed. The [magnetic projection](theories/failed/second-sensor.md) also crossed late for five of 14 pitch delays. Both forecasts lost, with limited sensitivity to doubling the odds. No progress check passed.*
+
