@@ -34488,3 +34488,28 @@ Tested with Python 3.13 on Linux and macOS. The processes need `fork`. On four c
 - **`--audio`.** Unmeasured codas as near: p 0.3900 and 0.4413. As far: p 0.4785 and 0.0605. Both "not separable".
 - **Direction.** 6 of 11 near codas and 4 of 31 far ones from the wearer's direction; about 5.3 wrong labels, limits 2 to 7; "undecided".
 - **Recount.** The same hazard ratios and readings, S19A near 0.5764 and far 0.9299, S04 0.7851 and 0.6402.
+
+## T-1372 Sonar clearance
+
+[Plan](sonar-clearance-plan.md) · [Report](../theories/failed/sonar-clearance.md) ·
+[Forecast](sonar_clearance.py) · [Motion checks](sonar_clearance_check.py)
+
+Use the [T-505 staging instructions](#t-505-norwegian-pressure-time)
+for S429C f35af43 and S160W 0a36e4c in an external directory D.
+Use Python 3.14 with numpy 2.5.5 and rdata 1.1.0. No manual event
+selection. Keep assertions enabled and run from the repository root.
+
+```sh
+python3 -I experiments/sonar_clearance.py "$D" "$D/clear.csv"
+python3 -I experiments/sonar_clearance_check.py "$D" "$D/clear.csv"
+```
+
+Expect rdata POSIX warnings as in #505. The first script verifies
+both hashes and writes private run numbers, minute row locators,
+predictions and targets for every case. Expect 50 stretches and
+26 forecasts. Errors in metres are 42.03666 history, 36.88876 away,
+80.32335 hold, 48.19050 toward, 40.59705 shifted, 45.79542 prior
+and 43.80826 prior away. The check verifies the pressure file,
+recomputes the first two errors and prints full speed 19.982872,
+full speed plus away 20.561536, always up 37.824262 and continuing
+direction 35.350297. Expect 24 unique substitute minutes.

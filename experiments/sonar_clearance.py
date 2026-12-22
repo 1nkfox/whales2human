@@ -52,7 +52,7 @@ def chains(cache, end):
 
 def predict(a,b,k):
     i = a[0].searchsorted(b[0][k],side='right')-1
-    if min(i,k)<3:
+    if min(i,k)<3 or b[0][k]-a[0][i]>=60:
         return
     for tag,n in [(a,i),(b,k)]:
         if tag[0][n]-tag[0][n-3] != 180:
