@@ -44,13 +44,15 @@ The [geometry and proofs](../../experiments/seven-geometry.md) check all 28 cent
 |---|---|
 | Constant offset per train, equal clock rates | Smallest worst error is 30⅓ samples per mark, about .506 ms. At this tolerance a stationary mirror, two simultaneous sources and two staggered sources all fit. |
 | Constant offsets, allowing rate differences | Minimum 30 local samples, attained with a rate difference of 50 parts per million. The spread in B's delays alone forces this minimum. |
-| One fixed specular plane, moving endpoints | At .10 ms error the implied acceleration reaches at least 11.42 m/s² for some endpoint, above the 5 m/s² cap tested here. By .30 ms this test gives no positive lower bound. |
+| One fixed specular plane, moving endpoints | At .10 ms error the implied acceleration reaches at least 11.42 m/s² for some endpoint, above the 5 m/s² cap tested here. By .30 ms this bound vanishes for the recentered peaks. The A worksheet times still impose 5.017 m/s². |
 | Two moving direct emitters | At .10 ms under the cap, at least one of positions 3 and 5 needs an emission lag of at least 35.49 ms. Smooth example paths fit all marks with lags 44.35–52.43 ms. |
 | Stationary source and tags, fixed scattering sites | At .10 ms exactly six sites suffice and are necessary if one shared site dominates each position. The model assumes which site dominates. |
 
 The last three checks use constant sound speed ≥1,450 m/s and constant clock rates within 100 parts per million. Moving points have speed ≤15 m/s. The calculations do not predict other arrivals, radiation direction, amplitudes or which paths a recorder would resolve. They also allow coordinated sequences prepared in advance. Even a positive emission lag would leave the direction of influence unknown.
 
-**Next test.** Retain both annotations with a shared ambiguity flag. Seek an independent date with known source positions, depth and receiver motion, and enough channels to predict extra arrivals before opening the waveforms. Require a successful cross-recorder calibration and check for the other paths the model predicts. Counting this pair as an independent reply now would presume the answer.
+[Tiemann, Thode, Straley, Folkert and O’Connell (2006)](https://doi.org/10.1121/1.2335577) compared observed arrival patterns with acoustic propagation models to localize whales. Our small constructions ask which explanations are still possible for selected peaks with no independent track. They cannot assign likelihoods to those explanations.
+
+**Next test.** Keep #485’s ambiguity flag on both annotations. Seek an independent date with known source positions, depth and receiver motion, and enough channels to predict extra arrivals before opening the waveforms. Require a successful cross-recorder calibration and check for the other paths the model predicts. Counting this pair as an independent reply now would presume the answer.
 
 ## Reproduce
 

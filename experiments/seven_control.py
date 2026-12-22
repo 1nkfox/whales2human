@@ -1,5 +1,6 @@
 """Cross-channel planted-copy tests and joint phase changes, seven positions."""
 from argparse import ArgumentParser
+from hashlib import sha256
 from itertools import combinations, product, permutations
 from pathlib import Path
 import runpy
@@ -7,7 +8,11 @@ import runpy
 import numpy as np
 
 
-api = runpy.run_path(str(Path(__file__).with_name('seven_repetition.py')))
+reader_path = Path(__file__).with_name('seven_repetition.py')
+checksum = 'b1978dd1fb93065d4194762ba378e301a8435ae24cb01dc3843f85692199a378'
+if not __debug__ or reader_path.is_symlink() or sha256(reader_path.read_bytes()).hexdigest()!=checksum:
+    raise ValueError('Check reader version or flags')
+api = runpy.run_path(str(reader_path))
 clips,metrics,features,matrices,unit = (api[k] for k in ('clips','metrics','features','matrices','unit'))
 pairs = list(combinations(range(7),2))
 R = api['SORTS']
