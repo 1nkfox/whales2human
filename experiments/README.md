@@ -40348,6 +40348,27 @@ d = Path(sys.argv[1])
 source = "https://raw.githubusercontent.com/TiagoAMarques/SpermWhaleCueRates/"
 fetch(source + "f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd",
       d / "source.txt")
+
+## T-1419 Human control
+
+[Finding](../theories/current/human-control.md) · [plan](human-control-plan.md) · [scores](human_control_scores.csv). Needs Python 3.10 or later with NumPy (and SciPy for the check), `retag.csv` from [S19A](../SOURCES.md#s19a-retagged-deployment) and the unpacked annotations of [SAMI](../SOURCES.md#sami-human-meetings) in `$D/ami` (folders `words`, `dialogueActs`, `corpusResources`, `ontologies`). Run from the repository root.
+
+```sh
+python -I experiments/human_control.py whales --retag "$D/retag.csv"
+python -I experiments/human_control.py people --retag "$D/retag.csv" --ami "$D/ami" --draws 3 > people.jsonl
+python -I experiments/human_control_check.py "$D/retag.csv" "$D/ami" people.jsonl 0
+python -I experiments/human_control.py planted --plant what --tests size,act --draws 5 --retag "$D/retag.csv" --ami "$D/ami"
+python -I experiments/human_control_after.py states "$D/retag.csv" "$D/ami"
+python -I experiments/human_control_after.py credits "$D/retag.csv" "$D/ami" 0 2
+python -I experiments/human_control_after.py compare experiments/human_control_scores.csv
+python -I experiments/human_control_after.py all-size "$D/retag.csv" "$D/ami"
+python -I experiments/human_control_after.py copy-whales "$D/retag.csv" "$D/ami" 0 2
+```
+
+Expect for whales **−0.0003, +0.0220, −0.0040 and −0.1403**, for sample 0 **when +0.1556, what by size −0.0515, by act −0.0530**, and differences below 0.0005 from the check. `states` prints 1.91, 0.58 and 0.39 for whales, 1.87, 0.58 and 0.39 without codas credited to both wearers, and 0.86, 0.50 and 0.37 without starts within 0.5 s of each other. `planted` finds the copies by size in 3 and by act in 5 of these 5 samples. `credits` first prints the whales without those 90 rows: 915 gaps, **+0.0124, +0.0269, −0.0014 and −0.1348**. `compare` prints the table of whales against people. `all-size` prints **49852 gaps, gain +0.0046 (0.0030 to 0.0062)**, `all-act` +0.0219 (0.0182 to 0.0254). `copy-whales` finds copies from 60% on in both of its two samples. In the scores file `by_date` lists the gain of each date, or of each group of people, in the order the dates have in the whale table.
+
+All samples: `people` and `strangers` with `--draws 100`, then `people` with `--repeats 2 --draws 40` and `--repeats 4 --draws 20` for `--tests size,act`, with `--no-near --draws 20` for `--tests when`, and with `--pause 1.0`, 20 draws for `when` and 40 for `size,act`. After the score: `human_control_after.py penalty` with `0 50`, `labels` and `strangers` with `0 20`, `credits` with `0 100`, `copy-people`, `copy-whales` and `copy-all-whales` (with the double credits) with `0 20`. `planted` with `--draws 40` as above, and with `--plant when --tests when --draws 10`. One "when" sample takes 20 to 60 s, so split the draws with `--first` over several processes.
+
 # Read the public download link as text. Never run the supplied R code.
 link, = re.findall(r'https://www\.dropbox\.com/scl/fi/\w+/clall\.txt\?rlkey=\w+&dl=0',
                    (d / "source.txt").read_text(encoding="utf8"))
