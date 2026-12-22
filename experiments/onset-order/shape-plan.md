@@ -69,3 +69,18 @@ Report failures and per-date counts, including the largest date.
 For any support failure call the corresponding inference inconclusive.
 Recount from the CSV independently. Use the [original replay](../README.md#onset-order-at-click-four)
 then `python3 -I experiments/onset-order/shape.py S01.csv S19A.csv --details`.
+
+## Diagnostic after first scoring
+
+The primary class model estimated 28.34/40 but lost on Brier error.
+The 20% check gave 17 joint events, 16 with two long openings. All
+11 other/other pairs shortened, none by 20% in both. I have seen the
+row IDs, including nearby starts in one REC. Keep all rules above.
+Describe these same data by counting REC contributions, dropping the
+largest REC(s) one at a time and distinguishing exact W03 split fives
+from other shapes among the 32. Measure the median smaller fractional
+decrease within a pair by opening group, and count how many of the
+32 have neither fourth mark available 50 ms before the other third.
+For the 20% result also repeat the date omissions and show which
+reference rows replicate the opening contrast. This checks interpretation
+after selection. It is not an independent prediction.
