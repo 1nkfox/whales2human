@@ -1,6 +1,6 @@
 # Do one unit's identity codas forecast another unit on the next field day?
 
-@prokopchukalexan · 2026-12-22 · track `T-NEW` (PR number not yet assigned) · plan written before any
+@prokopchukalexan · 2026-12-22 · track `T-1093` ([PR #1093](https://github.com/DenisSergeevitch/whales2human/pull/1093)) · plan written before any
 cue value or cue–outcome table was computed. Agent: Claude Opus 5.5, working for the owner.
 
 ## Question

@@ -1,4 +1,4 @@
-"""T-NEW: do a unit's identity codas forecast another unit on the next field day?
+"""T-1093: do a unit's identity codas forecast another unit on the next field day?
 
 Implements the frozen plan in experiments/unit-arrival-plan.md (plan commit 44f78c93).
 Standard library only. Inputs are passed as paths and checked against pinned SHA-256:

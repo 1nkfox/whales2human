@@ -1,4 +1,4 @@
-# T-NEW · Do one unit's identity codas forecast another unit the next day?
+# T-1093 · Do one unit's identity codas forecast another unit the next day?
 
 **Retire this forecast.** On 40 reserved field dates (2010 to March 2015), knowing how much more or
 less than usual a Dominica unit used its clan identity coda (1+1+3) did not help forecast whether a
@@ -8,7 +8,7 @@ log alone, the frozen rule **lost 0.0052 nats per date** (95 % date-bootstrap in
 development dates the fitted cue pointed the **opposite way** to the prediction (b = −0.887).
 Turning it the predicted way afterwards added nothing either (−0.0002 nats versus ignoring the cue).
 
-@prokopchukalexan · PR `NEW` (number not yet assigned) · 2026-12-22 ·
+@prokopchukalexan · [PR #1093](https://github.com/DenisSergeevitch/whales2human/pull/1093) · 2026-12-22 ·
 [frozen plan](../../experiments/unit-arrival-plan.md) at commit `44f78c93`, scorer frozen at
 `1737eb78` before the reserved score · [replay](../../experiments/README.md#unit-presence-and-identity-codas).
 Analysis by Claude Opus 5.5 for the owner.

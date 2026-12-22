@@ -24547,7 +24547,7 @@ Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.1
 
 ## Unit presence and identity codas
 
-Retired track T-NEW ([page](../theories/failed/unit-arrival.md), [frozen plan](unit-arrival-plan.md)).
+Retired track T-1093 ([page](../theories/failed/unit-arrival.md), [frozen plan](unit-arrival-plan.md)).
 Joins the [S120](../SOURCES.md#s120-dominica-pulse-intervals) unit presence log to
 [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`. Both are downloaded from their pinned
 commits and kept outside the checkout. The scorer stops if either SHA-256 differs. Standard library

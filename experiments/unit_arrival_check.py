@@ -1,4 +1,4 @@
-"""Second implementation for T-NEW (unit_arrival.py), written separately and not importing it.
+"""Second implementation for T-1093 (unit_arrival.py), written separately and not importing it.
 
 Recounts eligibility, cue, outcome and baseline features per date, refits all three logistic models
 by plain gradient ascent instead of Newton steps, and recomputes the reserved gain G.
