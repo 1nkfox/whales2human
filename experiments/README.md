@@ -292,6 +292,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
+[T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
+
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
@@ -27644,6 +27646,17 @@ and .179913 to .180967 from Pacific to Galápagos. The second command
 uses independent selection, integer boundaries and raw-unit QR to check
 153,941 case comparisons across 36 transfers.
 
+## T-268
+
+[When one whale changes coda type, does the next whale change too?](../theories/failed/switch-contagion.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/switch_contagion.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/switch_contagion_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00114** (1/7 dates), p = 0.6054 (shuffle) and 0.6993 (rotation), verdict `FAIL`, and +0.00049 on the later dates. The [report](../theories/failed/switch-contagion.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Three gap assignments
 
 [T-952 plan](order-cost-plan.md) · [Caribbean plan](order-cost-extra-plan.md)
@@ -29624,6 +29637,21 @@ Expect 1,184 rows, 877 usable, 312 issued, 58 scored across four blocks. The sco
 ## Order of shared gaps
 
 [T-873 method and results](../theories/current/shared-order.md) · Run `python3 -I experiments/shared_order.py "$D/DominicaCodas.csv" "$D/hvj6k"` and `python3 -I experiments/shared_check.py "$D/DominicaCodas.csv" "$D/hvj6k"`. D contains S01 and S782M. Expect 43.52 points of attenuation, 16.28 and 14.79 on restricted targets.
+
+## Coda 1485
+
+[Report](../theories/failed/coda-1485.md) · [Plan](https://github.com/weals-theater/whales2human/blob/cc0ef1e2a3f709fcdf3f6637a6e7966e007c912f/experiments/another-role-on-beat-plan.md)
+
+From the repository root with Python 3.11 or later and xlrd 2.0.2. DIALOG is the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV at 7228c8e, MAY the directory containing the 27 [S04](../SOURCES.md#s04-may-recordings) launch XLS files. Both programs check [hashes](inputs.sha256). See the report for credits. Separate terms for these data are unclear. Keep the files and logs outside Git. Set D to an existing scratch directory.
+
+```sh
+python3 -IB experiments/coda_1485.py "$DIALOG" "$MAY" > "$D/step"
+python3 -IB experiments/coda_1485_check.py "$DIALOG" "$MAY" > "$D/step-check"
+grep -E '^(case|day) ' "$D/step" | diff -u - "$D/step-check"
+grep -E '^(source|filters|mean|delete .* 0 all |day .* 0 all )' "$D/step"
+```
+
+Expect an empty diff on 1,249 case and date lines. The second program reconstructs timestamps with decimal inputs, compares tag pairs separately and tests intervals with fractions. Case fields give source, precision flag (0 nearest ns, 1 rounded to nearest ms), date code, record, A and B source row numbers including the header, delay in ns, twice the step and twice its substitute in ns, change flag and hits at one, half, one and a half and rotated step respectively. Day rows give count and hit totals. Mean rows give dates, pairs and mean of date rates, for all rows or changed steps only. Delete gives minimum and maximum difference against each control after dropping one date. Expect 520 and 77 pairs before rounding, one-step rates .00805676 and .01388889.
 
 ## One five per comparison
 
@@ -33843,6 +33871,28 @@ Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB
 - **Largest push left.** Data sets with a beat no larger than the real one: 20.5% at 3.00 ms, 13.5% at 3.25 ms, 10.5% at 3.50 ms, 6.0% at 3.75 ms, 2.5% at 4.00 ms.
 - **Audio.** 111 clicks in the first three minutes of 16 July, identical to the table.
 
+## Forecasting the second half
+
+[T02 result](../theories/current/past-phase.md) · [Plan](past-phase/plan.md) · [Inputs, counts and case columns](past-phase/README.md)
+
+Run `python3 -I experiments/past-phase/score.py --replay` with NumPy
+to rebuild all 272 forecasts from [21 minutes of marks](past-phase/marks.txt)
+by @lemonleks in [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171).
+Add `--cases` to print each decision as CSV. For the complete selection,
+independent recount and displaced pairs, use the three scored
+[S08](../SOURCES.md#s08-hawaiian-array) tables under `$D/S08K`.
+
+```sh
+python3 -I experiments/past-phase/score.py "$D"
+python3 -I experiments/past-phase/check.py "$D"
+python3 -I experiments/past-phase/moved.py "$D"
+```
+
+Expect 97, 143 and 32 forecasts, equal-date MSE 1102.0734 → 1110.4343
+ms². Inconclusive. The displaced-pair check reports
+38, 56 and 69 of 1,000 passing both gain conditions at 2, 3 and 4 ms.
+No mixes or audio required.
+
 ## Fourth click outside the launch comparison
 
 [T-28](../discoveries/fourth-click-new-encounters.md) scores the W04 rule, frozen in [w04-transfer-plan.md](w04-transfer-plan.md), on Caribbean recordings outside the published W04 launch comparison. It also counts why the Mediterranean collection cannot test W01 or W04. Put each download in its own folder under `$D/downloads/`.
@@ -35943,6 +35993,7 @@ python3 -I experiments/duet_pulse.py "$D" --details > "$D/pulses.txt"
 | 7 · cross-correlation median | 6 | 45 | 2 | 2 | 0 | 44 |
 | 8 · cross-correlation mode | 6 | 48 | 4 | 4 | 1 | 47 |
 
+
 **Bounds.** A tolerance retaining k correct matches must cover the
 kth smallest absolute true gap. A shared receiver offset allows any
 interval of signed differences. It must cover at least k consecutive
@@ -36364,3 +36415,22 @@ python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /t
 ```
 
 Expect `5,727` usable S05 calls (`625` in the delivery window, `723` excluded by the two-minute buffer, `4,379` in other retained phases), `2,746` deduplicated S01 calls across the seven development dates (after removing `270` cross-tag duplicates), `760` comparison rows written to `--out`, and `0` of `40` rules passing the specificity criteria (best supported rule: W03 split five with `177/625` delivery hits, `10.06%` equal-date S01 flag rate, `2.77%` modeled PPV at 1% prevalence).
+
+## First click cue
+
+[Result](../theories/current/first-click-cue.md) · [Plan](first-click-cue/plan.md) · [Expected output](first-click-cue/output.txt).
+Same input and environment as [Hunt together](#hunt-together).
+
+```sh
+P="$D/env/bin/python"; E=experiments/first-click-cue
+"$P" -I $E/first_click_cue.py "$D/clall.txt" --plan
+"$P" -I $E/first_click_cue.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt" 600
+"$P" -I $E/checks.py "$D/clall.txt" 300 strangers
+"$P" -I $E/recount.py "$D/clall.txt"
+"$P" -I $E/review.py "$D/clall.txt"
+```
+
+Up to a minute and a half each. Expect 38 joint starts, the second whale already gone in 14, `it may be`.
+
