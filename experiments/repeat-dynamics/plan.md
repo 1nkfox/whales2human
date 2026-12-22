@@ -1,0 +1,44 @@
+# T02 · Four tests inside repeated calls
+
+2026-12-22 · @Nafarion with OpenAI Codex. Exploratory after local
+return analysis (587/718 repeats at eight seconds and known short
+gaps), #1571, #73, #708 and #950. Same seven S19A development
+dates, role 1, S01 section crosswalk, #1287 omissions, no new dates.
+Do not infer names for other roles. Freeze before scoring dynamics.
+
+Use consecutive wearer calls in REC, positive previous-end to
+next-start gap <=8 s. Run means same guy_coda_type and physical
+click count. Break at missing or tiny gaps (<10 ms after zero
+collapse). No bridging. For forecasts require three calls already
+in run. At the current marked end predict a different type next,
+conditional on an eligible next call. Exclude unusable next calls.
+A changed count alone breaks history but is not a type switch.
+
+1. Acceleration. For maximal observed runs of at least three fit
+slope of log mean interval against ordinal position. Require >=1%
+shortening per step (median run slope within date, equal dates),
+negative on most dates and >55% of runs negative. Also report
+first vs last, strictly decreasing and start-to-start cadence.
+2. Cumulative warning. Add tempo slope, log pace change since first
+and RMS centered log-gap displacement from first to context.
+Context: current type, click count, current log mean gap, run length,
+previous wait, number of other starts in previous eight seconds.
+3. Instability. Compare latest vs preceding RMS centered log-gap
+step between successive calls. Require larger increase before
+switches than repeats within day and type on most paired dates.
+Also add latest step and difference to context.
+4. Other role leads. At current end take latest other call completed
+within eight seconds and immediately previous completed same local
+role in REC within eight seconds of that call's onset (end-to-start,
+positive). Compare added type change and absolute log mean gap
+change vs context plus their recency, spacing and previous type.
+Check same-type pace separately and describe the broader risk
+set after one wearer call. Keep all information before forecast.
+
+Leave one day out, train-standardized ridge penalty 10 with free
+intercept, clip to [0,1]. Require .002 equal-day Brier reduction
+with gains on most days, 20 switches and at least four days with
+both outcomes. Check grouping both FORK dates, drop-one-day
+refits, five and twelve seconds and alternate tree labels. These
+are tests of annotation sequences with overlapping histories,
+not prospective replication, real-time listening or causation.
