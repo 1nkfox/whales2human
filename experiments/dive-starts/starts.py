@@ -7,6 +7,7 @@ import csv
 import datetime as dt
 import pickle
 import re
+from multiprocessing import Pool
 
 import numpy as np
 
@@ -137,6 +138,10 @@ def plant(ev, first, second, share, seen, rng):
     return new
 
 
+def planted(ev, first, second, share, seed):
+    return score(plant(ev, first, second, share, SEEN, np.random.default_rng(seed)), first, second, n=1000, seed=seed)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("tracks", nargs="*")
@@ -144,6 +149,7 @@ def main():
     a.add_argument("--csv")
     a.add_argument("--odd-weeks", action="store_true", help="odd ISO weeks without their Mondays, for the season of 2017-2018")
     a.add_argument("--plant", action="store_true")
+    a.add_argument("--runs", type=int, default=1000, help="planted runs per share. The plan had 40, too few to tell 87% from 92%")
     a.add_argument("--part", default="all", choices=("all", "test", "development"))    # added after scoring, the rules above are unchanged
     a = a.parse_args()
     if a.replay:
@@ -174,12 +180,13 @@ def main():
     for name, p, q in TESTS:
         show(name, score(ev, p, q))
     if a.plant:
-        rng = np.random.default_rng(3)
-        for name, p, q in TESTS:
-            for share in (0.05, 0.1, 0.15, 0.2, 0.3):
-                r = [score(plant(ev, p, q, share, SEEN, rng), p, q, n=400, seed=k) for k in range(40)]
-                print(f"  planted {name}, {share:.0%} followed, {SEEN:.0%} of followers noticed: median ratio {np.median([x['ratio'] for x in r]):.2f}, "
-                      f"p up < .0167 in {np.mean([x['p_up'] < .0167 for x in r]):.0%}")
+        with Pool() as pool:
+            for i, (name, p, q) in enumerate(TESTS):
+                for share in (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4):
+                    r = pool.starmap(planted, [(ev, p, q, share, (i, round(100 * share), k)) for k in range(a.runs)], chunksize=10)
+                    found = np.mean([x["p_up"] < .0167 for x in r])
+                    print(f"  planted {name}, {share:.0%} followed, {SEEN:.0%} of followers noticed: median ratio {np.median([x['ratio'] for x in r]):.2f}, "
+                          f"p up < .0167 in {found:.1%} of {a.runs} (standard error {np.sqrt(found * (1 - found) / a.runs):.1%})", flush=True)
 
 
 if __name__ == "__main__":

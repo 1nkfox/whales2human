@@ -54,5 +54,7 @@ python3 starts.py ble705.pkl sav679.pkl wil532.pkl chb706.pkl ble501.pkl ble508.
 
 ## Outcome, 2026-12-22
 
-Scored once after commit 965b08f8. Start then start 14 against 14.0, silent then start 9 against 13.8, silent then silent 11 against 13.3. The first two exclude a habit of 20% and 30%, the third gives no verdict. See the [result](../../theories/failed/dive-follow.md).
+Scored once after commit 965b08f8. Start then start 14 against 14.0, silent then start 9 against 13.8, silent then silent 11 against 13.3. See the [result](../../theories/failed/dive-follow.md).
+
+**Limits, corrected 2026-12-22 after review by @DenisSergeevitch.** With 1,000 planted runs in place of the 40 of this plan, a habit of 20% is found in 88.3% (starts, standard error 1.0) and 81.9% (start after a silence) of runs. That is below the 90% asked for. The first version had said 92% and 88%, and wrongly called 20% excluded for starts. With the shares listed above, 5 to 30%, both are excluded at 30% and falling silent together gets no verdict (77.4%). We then added 25, 35 and 40%: found in 97.8% and 98.5% at 25% for the first two, and in 93.1% at 35% for the third.
 `--part` was added to the script after scoring so that one table can replay every row. No rule changed.
