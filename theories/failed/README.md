@@ -814,5 +814,6 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-496 · Return to search clicks](search-return.md) | All four fits predicted less turning in the other whale than expected after a return. Error rose in April. | Verify the gap and check which whale was already turning. |
 | [T-527 · Faster search clicks precede a turn reversal](search-reversal.md) | Error rose on average and on April 1. | Verify arrivals and signed turns on new pairs. |
 | [T-566 · Two-way turns](gap-sweep.md) | The gap adjustment raised error on all four dates. | Verify reception on new tags. |
+| [T-568 · Uneven search clicks](search-jitter.md) | Error increased on three of four dates | Verify separate sources and record through pauses |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
