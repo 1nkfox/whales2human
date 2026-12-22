@@ -39,7 +39,7 @@ Implied distances (median 0.9 km) look reasonable, but wrong clocks pass that te
 
 ## With a known maker: it needs complete lists, and it cannot see a third whale
 
-*Added 2026-12-22 in [#PR](PRURL), after the merge of #1338.*
+*Added 2026-12-22 in [#1370](https://github.com/DenisSergeevitch/whales2human/pull/1370), after the merge of #1338.*
 
 @tutaf [tested the rule on made-up double listings](https://github.com/DenisSergeevitch/whales2human/pull/1338), real trains of one whale copied onto its partner's list, with a plan committed first. We wrote our own version of that test and got the same picture.
 Seven close pairs, clicks lost at random from each list:
