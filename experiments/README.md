@@ -13290,6 +13290,15 @@ time parsing and a trust-region fit reproduced all 65 cue/target pairs
 and both sets of switch outcomes. Printed probabilities agreed within
 2 × 10⁻⁹. This checks computation on the same recordings.
 
+## Order of feeding buzzes
+
+[T-1180](../theories/current/buzz-order.md) · [plan](buzz-order/plan.md)
+· [commands, inputs and exclusions](buzz-order/README.md). On the
+same 2,874 targets as T-547, ordered flags gave .472404 mean loss
+against .473854 after averaging all orders. A +15 s shift reversed
+the gain. [Recount](buzz-order/check.py) all three clocks and
+[swap the clock direction](buzz-order/clocks.py) with the tags.
+
 ## Within-dive buzz timing
 
 [T-547](../theories/current/buzz-within.md) · [plan](buzz-within/plan.md)
