@@ -1,12 +1,17 @@
 # T01 · The paired-start summaries do not forecast a listener's move
 
-**No listener forecast is established.** The fast/slow departure split in the
-W05 proposal is real in its 45-row summary, but the movement columns belong to
-the same event row as the opening. The table does not link that movement to a
-second whale. A separate 19-pair timing summary records three later starts
-before click two of the earlier call reached the recorder. Under the direct
-path and source-assignment assumptions, click two cannot have caused those
-starts. The samples are exploratory and overlap familiar recordings.
+**No listener forecast is established.** The 45-row W02 summary records the
+caller’s own movement. `descending` means the tagged caller was already
+descending before click one; `away` means its next sustained visit to the top
+10 m came at least 20 minutes after click five. In the 19-pair W03 summary,
+`both_split` means both new calls met the split-five rhythm. Three pairs did.
+Those three later starts preceded the earlier call’s second click reaching the
+recorder. None of these tables records a separately identified listener’s
+movement. These are exploratory reuses of familiar recordings.
+
+The plan commit preserved the initial field-level reading. After review, the
+result uses the definitions in the committed W02 and W03 documentation above;
+no thresholds or outcomes were changed.
 
 This audits the proposed W05 claim in [open PR #937](https://github.com/DenisSergeevitch/whales2human/pull/937), not a merged finding. The exact plan is
 [here](../../experiments/listener-follow-audit-plan.md); reproduce the
@@ -18,30 +23,34 @@ python3 -I experiments/listener_follow_audit.py
 
 ## What the summaries say
 
-The 45 rows in `experiments/dive-events.csv` give this event-level contrast:
+The 45 W02 event rows in `experiments/dive-events.csv` give this caller-side
+contrast:
 
-| Opening | Events | Descending | Away |
+| Opening | Events | Caller already descending before click one | Caller away for at least 20 min after click five |
 | --- | ---: | ---: | ---: |
 | Fast | 20 | 17/20 (85%) | 19/20 (95%) |
 | Slow | 25 | 2/25 (8%) | 2/25 (8%) |
 
-This is a strong association with recorded movement, but its unit is an event
-row. No listener ID, listener movement window or separately paired outcome is
-present. The date table has seven dates, and no date has both fast and slow
-events with the proposed listener outcome. Thus the contrast cannot show what
-one whale's clicks forecast about another whale's next movement.
+This describes the tagged caller, not a listener. Five of the seven dates have
+both speeds; none of the 45 rows contains a listener outcome. The existing
+[fast-listener check](fast-listener.md) scored 0/9 fast and 2/28 slower
+listener windows for a 3 m depth change after 20 s. In the [paired descent
+check](../current/paired-descent.md), all 28 later-moving listener windows
+came from four excursions on one date, and the potential listener was already
+descending before the call. This audit adds no recipient prediction. It shows
+why W02 caller outcomes cannot be presented as listener evidence and places
+the separate W03 timing evidence beside those prior listener checks.
 
-In `experiments/paired-starts.csv`, 16/19 pairs are coded together and 3/19
-`both_split`. The three split rows have margins of −48.65160 ms, −115.49160 ms
-and −77.01667 ms between the later start and arrival of click two from the
-earlier call. They are all from the table's three separate recording/date
-entries (two on 2015-03-26, one on 2018-05-20). These timings challenge a
-response to the completed early gap in those examples. They do not exclude a
-response to click one, an overdue beat, a common event or shared movement.
-
-The script prints exact source hashes, date breakdowns and the three timing
-rows, and checks the reported counts. Hashes on this checkout:
-
+In `experiments/paired-starts.csv`, `both_split=1` means both new calls met
+the split-five rhythm. Three of 19 pairs did so; 16 did not. All three joint
+changes are within 250 ms, matching W03’s result of 3/4 within 250 ms vs 0/15
+farther apart. The later starts precede arrival of click two from the earlier
+call by 48.65160 ms and 115.49160 ms in two March 2015 examples, and 77.01667
+ms in a May 2018 example. The source assignment for rows 1784/1785 is
+especially uncertain, so the other two cases carry the stronger timing
+challenge. Under the recorded assignments, the second click could not
+initiate these starts along direct paths. This does not exclude click one, a
+shared beat, a common event or shared movement.
 | File | Rows | SHA-256 |
 | --- | ---: | --- |
 | `dive-events.csv` | 45 | `12b3e74147c3ee497712ee967bd9b88346ae4936aa61e3519be10cac7efb1429` |
@@ -50,13 +59,13 @@ rows, and checks the reported counts. Hashes on this checkout:
 
 ## What this rules out, and what it does not
 
-It rules out treating the 85–95% versus 8% departure split as a scored
-listener forecast from these files. It also rules out click two as a cause of
-the three negative-margin starts if the source assignments and direct-path
-assumptions hold. It does **not** show that another whale never responds, that
-click one was too late, or that the rows correctly identify two individual
-whales. The annotations do not resolve echoes, direct propagation to the
-listener, hearing, or whether the listener's movement was already underway.
+It rules out treating W02’s caller-side 19/20 vs 2/25 long-stay counts as a
+scored listener forecast. It also rules out click two as the cause of the
+three W03 joint split-five starts if their assignments and direct paths hold.
+It does **not** show that another whale never responds, that click one was too
+late, or that the rows identify two individual whales. The annotations do not
+resolve echoes, direct propagation to a listener, hearing, or whether a
+listener’s movement was already underway.
 
 The next decisive test needs synchronized, independently localized caller and
 recipient tracks, a continuously observed recipient movement series, measured
@@ -66,9 +75,11 @@ each encounter in one split and report every miss and ambiguous assignment.
 
 ## Sources and status
 
-Exploratory reanalysis of committed derived summaries from [S01 Dominica
-dialogues](../../SOURCES.md#s01-dominica-dialogues) and the existing [W03
-paired-start analysis](../../discoveries/paired-starts.md). No source files or
+Exploratory reanalysis of the W02 and W03 committed summaries. W02’s 45 dive
+decisions derive from [S01 Dominica dialogues](../../SOURCES.md#s01-dominica-dialogues)
+and [S06 depth and posture](../../SOURCES.md#s06-depth-and-posture); W03’s
+paired starts derive from [S01](../../SOURCES.md#s01-dominica-dialogues) and
+[S04 May recordings](../../SOURCES.md#s04-may-recordings). No source files or
 new external material were added. The original source tables, identities and
 sound paths were not independently reconstructed here. This is a calculation
 check and interpretation audit, not biological replication.

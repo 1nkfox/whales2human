@@ -32,25 +32,25 @@ def main():
         groups[row["fast"]].append(row)
     for flag, label in (("1", "FAST"), ("0", "SLOW")):
         rows = groups[flag]
-        desc, n = rate(rows, "descending")
+        already_descending, n = rate(rows, "descending")
         away, _ = rate(rows, "away")
-        print(f"{label} events={n} descending={desc}/{n} ({desc/n:.6f}) "
-              f"away={away}/{n} ({away/n:.6f})")
+        print(f"{label} events={n} caller_already_descending={already_descending}/{n} "
+              f"caller_away_20min={away}/{n} ({away/n:.6f})")
 
     by_date = defaultdict(list)
     for row in events:
         by_date[row["date"]].append(row)
-    print("EVENTS_BY_DATE date fast/n descending/n away/n")
+    print("EVENTS_BY_DATE date fast/n caller_already_descending/n caller_away_20min/n")
     for date, rows in sorted(by_date.items()):
         fast = [r for r in rows if r["fast"] == "1"]
-        desc, _ = rate(rows, "descending")
+        already_descending, _ = rate(rows, "descending")
         away, _ = rate(rows, "away")
-        print(f"{date} {len(fast)}/{len(rows)} {desc}/{len(rows)} {away}/{len(rows)}")
+        print(f"{date} {len(fast)}/{len(rows)} {already_descending}/{len(rows)} {away}/{len(rows)}")
 
     split = [row for row in pairs if int(row["both_split"])]
     negative = [row for row in pairs if float(row["margin_ms"]) < 0]
-    print(f"PAIRED_STARTS total={len(pairs)} together={len(pairs)-len(split)}/{len(pairs)} "
-          f"both_split={len(split)}/{len(pairs)} negative_second_click_margin="
+    print(f"PAIRED_STARTS total={len(pairs)} both_calls_split_five={len(split)}/{len(pairs)} "
+          f"not_both_split_five={len(pairs)-len(split)}/{len(pairs)} negative_second_click_margin="
           f"{len(negative)}/{len(pairs)}")
     for row in negative:
         print("PRE_SECOND_CLICK " + " ".join(
