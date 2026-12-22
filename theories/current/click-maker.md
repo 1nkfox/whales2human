@@ -1,7 +1,8 @@
 # T-1338 · When two tags list the same clicks, the unbroken rhythm suggests whose they are
 
 **On the one pair where it could be checked, the whale named by the rhythm was the one whose tag heard the clicks first in 45 of 45 stretches** (p = .0001), once the clock between the tags was fitted.
-With the clock fitted on half of the day and tested on the other half, 22 to 28 of 28 agree, depending on the clock.
+With the clock fitted on the earlier half of the day, 22 to 28 of the later 28 agree, depending on the clock. The other way round it is 9 to 17 of 17.
+A name means "this tagged whale rather than the other". A third whale's clicks usually get a name too.
 The click table S429C sometimes lists one whale's clicks on two tags. That has undermined tests on close pairs, because a dive may seem to begin
 with the other whale's clicks ([#1284](https://github.com/DenisSergeevitch/whales2human/pull/1284), [#1328](https://github.com/DenisSergeevitch/whales2human/pull/1328)).
 
@@ -36,6 +37,24 @@ It is no independent check, because it was fitted to shared clicks too.
 that the later half of the day does not follow fully from the earlier one, and that the clock is weakly held without the names. We repeated the split on a finer grid, in both directions, and got the same lower bound. A clock from another source would test this directly.
 Implied distances (median 0.9 km) look reasonable, but wrong clocks pass that test nearly as often, so it is no support.
 
+## With a known maker: it needs complete lists, and it cannot see a third whale
+
+*Added 2026-12-22 in [#PR](PRURL), after the merge of #1338.*
+
+@tutaf [tested the rule on made-up double listings](https://github.com/DenisSergeevitch/whales2human/pull/1338), real trains of one whale copied onto its partner's list, with a plan committed first. We wrote our own version of that test and got the same picture.
+Seven close pairs, clicks lost at random from each list:
+
+| Who made the clicks | Clicks lost | Rule as planned | Tolerant rule |
+| --- | ---: | ---: | ---: |
+| One of the two tagged whales: right, of those named | 0% | 99.3% | 98.6% |
+| | 0.5% | 96.1% | 98.2% |
+| | 1% | **91.9%** (@tutaf: 90.0%) | 98.1% (@tutaf: 99.3%) |
+| **A third whale: still given a name** | 1% | **64%** (@tutaf: 64%) | 59% |
+
+- **A missing click fools the rule as planned.** The maker's own gap doubles, so the maker seems to break off. @tutaf's repair counts a gap of two or three beats as missed clicks. It was found after the errors were seen and needs a fresh test.
+- **The repair changes little here.** On the Norwegian pair it names 40 of 50, all 40 in line with the fitted order of arrival. The counts for close pairs below stay 6, 6 and 8, though the name on 140a/b goes.
+- **A third whale is usually given a name, with either rule.** So a name means "this tagged whale rather than the other", not that either of them made the clicks.
+
 ## What it does for close pairs
 
 Exploratory. On close Caribbean and Azores pairs, 20 complete dives begin within a minute of shared clicks.
@@ -55,7 +74,7 @@ After minus before has p = .071, and that rule still says "unclear". Scored with
 
 ## Limits
 
-- A third whale's clicks would still be pinned on one of the two tags. The order of arrival can expose this only when the timing disagrees.
+- A third whale's clicks are pinned on one of the two tags in about six of ten made-up cases. The order of arrival can expose this only when the timing disagrees.
 - The cue needs a stretch of 12 clicks and a clean edge. When both lists pause together, or both go on, it says nothing.
 - It names the maker of a shared stretch. It does not recover when the other whale really began its dive.
 
