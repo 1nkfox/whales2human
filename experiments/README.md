@@ -9092,3 +9092,131 @@ G −0.000635930. The second command reproduces the first verifier's
 rounding sensitivity, −0.000630972. Both fail. The details include
 S19A line numbers, control lags and gains for all 124 cases.
 
+## Own-cycle shortage
+
+[T-465](../theories/current/own-cycle.md) follows the
+[frozen plan](own-cycle-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
+`Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)
+`DominicaCodas.csv`, both checked against [own-cycle.sha256](own-cycle.sha256)
+with paths relative to `$D`. It needs Python 3.11+ and the standard library only.
+
+~~~sh
+python3 -I experiments/own_cycle.py --test
+python3 -I experiments/own_cycle_check.py --test
+python3 -I experiments/own_cycle.py "$D" --cases scorer.tsv
+python3 -I experiments/own_cycle_check.py "$D" --cases check.tsv
+~~~
+
+The self-tests take about 60 s (earlier version, before the review helpers: 45 s) and end `self-tests passed`. Each data run
+takes about 7 minutes, almost all of it the 499 rotations. Pass
+`--rotations 0` for a 30 s run, which leaves p unknown and so ends
+`VERDICT: evidence gap`. The scorer prints the tag dates (sw115b, sw133b,
+sw134a in 2016) and `duplicate-flagged rows: 457`. It then reconciles 1,580
+candidate wearer rows: focal unknown 157, unknown end 2, duplicate flag 372,
+own overlap 0, origin blocked 6, no follow-up 47, **retained 996**. Next come
+959 events with 37 censored, and the tables by date and by tag (intervals,
+events, O, E_own) shown on the result page. The dominant tag sw061b holds
+378 of 959 events and 82 of 135 cue events. The model lines follow:
+
+- full fit `-0.247254, 0.180061, -0.203982`, HR cue 0.7809
+- held-out gain `0.001436` nats per event, with per-date gains
+- jackknife SE 0.106996, HR 95% CI 0.6332 to 0.9632
+- without 2015-03-02, beta cue −0.325886
+- `rotations 499: E_rot 292.8437`, median rotated beta 0.077669,
+  p_lower 0.0020, p_upper 1.0000
+- `O 135; E_own 157.5413; O/E_own 0.8569; O/E_rot 0.4610`
+- `VERDICT: supported`
+
+Rotation correction after review by @RenatBogdanov: duplicate-flagged non-wearer
+rows now keep their observed ends in every rotation, in both scripts, because the
+observed rules never let them act as a cue or as other activity. The draw order is
+unchanged. The checker's `--test` ends `checker self-tests passed`. Earlier version
+(flagged rows were rotated too): `E_rot 293.0220`, median rotated beta 0.077372,
+checker mean 0.074323, p_lower 0.0020, p_upper 1.0000, `O/E_rot 0.4607`,
+`VERDICT: supported`. Only the rotation lines change.
+
+The sensitivity lines are: window (0.25, 2] HR 0.6788 (O 105, E_own
+137.5781); without sw061b HR 0.7219 on 581 events; without the
+own-activity covariate HR 0.7922. Post hoc, after review (same intervals, risk
+sets limited to the same tag and the same 30 s activity cluster):
+`POST HOC same-cluster risk sets: events 959, with a competitor 904, with a cue
+contrast 548; O 135, E_own 160.258383; beta -0.302398, HR 0.739044; held-out
+gain -0.00118969 nats/event, positive on 7 of 12 scored dates`, with 2015-03-02
+at −0.013207. The checker prints the same line (`gain -0.00118969 positive
+7/12`).
+
+The checker prints the same counts, coefficients, gains, jackknife and
+rotation statistics to 6 decimals (mean rotated beta 0.074740, `E_rot 292.843687`;
+earlier version 0.074323). It
+prints 455 flagged rows because it compares all 40 stored ICI columns.
+Comparing only the first n−1 gives 457, as in the scorer, and the
+retained cases are the same either way. The two case tables agree on
+every interval, origin, follow-up length, event and cue value. In the
+`target` column the scorer leaves censored intervals blank and the
+checker gives the next wearer row. No manual steps.
+
+Post hoc, after self-review and review: `own_cycle.py "$D" --posthoc-censor`
+excludes an interval for a flagged row only if W itself is flagged or a flagged
+row starting by E touches [E − 60 s, E]. A flagged row (the target included)
+starting in (E, end of follow-up] censors follow-up at its start, and a flagged
+next wearer row beyond follow-up is ignored. It prints duplicate flag 363, no
+follow-up 50, retained 1002 (959 events, 43 censored), full fit
+`-0.254016, 0.181055, -0.213348`, HR cue 0.7757, gain 0.001496, jackknife CI
+0.6213 to 0.9684, without 2015-03-02 beta cue −0.340805, `rotations 499: E_rot
+292.8437`, median rotated beta 0.076953, p_lower 0.0020, `O 135; E_own 158.3976;
+O/E_own 0.8523; O/E_rot 0.4610` and `VERDICT: supported` (before the rotation
+correction: E_rot 293.0220, O/E_rot 0.4607, p_lower 0.0020). Its same-cluster line reads HR 0.730987, gain
+−0.00104934, 8 of 12 dates positive. The checker has no post hoc censor path.
+
+Earlier version of this post hoc path (before review): it still excluded an
+interval whenever the next wearer row was flagged, even if that row lay beyond
+follow-up, which is a look-ahead. It printed duplicate flag 370, retained 998
+(959 events, 39 censored), full fit `-0.246529, 0.180254, -0.205521`, HR cue
+0.7815, gain 0.001431, CI 0.6343 to 0.9629, p_lower 0.0020, `O 135; E_own
+157.4576; O/E_own 0.8574; O/E_rot 0.4607` and `VERDICT: supported`.
+
+Post hoc diagnostics after the second review (by @siriusfreak; not in the plan,
+not used for the verdict). They run on the frozen cohort and take about 8 minutes,
+mostly the 100 matched removals and 5 × 200 date bootstraps (seed 465). The
+checker does not print these lines.
+
+~~~sh
+python3 -I experiments/own_cycle.py "$D" --rotations 0 --posthoc-review
+~~~
+
+After the frozen and same-cluster lines, it prints
+`== POST HOC review diagnostics`, followed by:
+
+- `rotation draw order: 163 clusters with L > 0 take one draw each per rotation;
+  1 clusters with L = 0 take no draw`
+- `E_rot 292.8437; missing starts against rotation 157.84, of which the own clock
+  (E_rot - E_own) accounts for 135.30 (0.857); log scale 0.801`
+- cue age `[0, 1/4] s: O 33, E_rot 38.78, O/E_rot 0.851, E_own 22.39, O/E_own 1.474`;
+  `(1/4, 1]: O 41, E_rot 112.61, O/E_rot 0.364, ... O/E_own 0.716`;
+  `(1, 2]: O 61, E_rot 141.45, O/E_rot 0.431, ... O/E_own 0.783`
+- (earlier version, before the rotation correction: `E_rot 293.0220`, missing 158.02,
+  own clock 135.48 (0.857), log scale 0.801; cue-age E_rot 38.81, 112.69, 141.52 and
+  O/E_rot 0.850, 0.364, 0.431)
+- IPI-near other codas `805 of 2302 complete other codas on case tags (0.350; 4 without
+  an IPI count as not near)`, then per-tag signatures and counts
+- `near codas removed as cues: O 110, E_own 110.97, O/E_own 0.991, HR 0.946 (jackknife
+  0.777-1.152; date bootstrap 0.614-1.104)`
+- `near codas alone as cues: O 30, E_own 51.72, O/E_own 0.580, HR 0.546 (jackknife
+  0.405-0.736; date bootstrap 0.363-0.767)`
+- `random removal ... (100 draws, seed 465): median HR 0.824, range 0.688-0.974;
+  1 of 100 draws >= 0.946 (P = 0.020)`
+- baselines: tag HR 0.781 (jackknife 0.633-0.963; bootstrap 0.557-0.951); tag ×
+  cluster 0.739 (0.437-1.249; 0.442-0.862); tag × cluster × previous-gap tercile
+  (cuts 3.063, 4.263 s) 0.894 (0.601-1.330; 0.568-1.018)
+- `running covariate ...: HR cue 0.885 (jackknife 0.705-1.111), HR running 2.372;
+  running in 0.106 of cue risk pairs vs 0.173 of non-cue pairs; events while running 251`
+- `own-elapsed split at 3 s: HR cue before 1.202, after 0.575`; O/E_own 1.183
+  (0–3 s), 0.645 (3–10 s), 0.782 (10–60 s)
+- `sw061b alone: events 378, O 82, HR 0.805`; `all but sw061b: events 581, O 53,
+  HR 0.722`; `units: 20 tags with intervals on 14 dates`
+
+Under `--posthoc-censor` (1,002 intervals) the held-out gain 0.001496 is
+positive on 7 of 12 scored dates (2015-03-02 −0.000416). The 8 of 12 belongs to
+the earlier 998-interval version.
+
