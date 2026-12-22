@@ -36,7 +36,7 @@ The planned score asks for the same click gaps on both tags and compares pairs o
 
 **Distance does not explain it.** With the second whale shallower than 50 m too, 14% are listed at the surface and 95% below. For calls of the second wearer itself it is 10 of 100 and 128 of 131. Among calls within two minutes of one of the other kind it is 23% and 92%.
 
-A second program took the clock from the written times of tagging. It finds 12% at the surface and 80% below, or 94% without 078a and 078b, which shared almost no calls at any depth.
+A second program took the clock from the written times of tagging. It finds 12% at the surface and 80% below, or 93% without 078a and 078b, which shared almost no calls at any depth.
 
 ## What it means for other work
 
