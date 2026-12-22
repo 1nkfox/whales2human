@@ -23,6 +23,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-39 · Fourth click and turns](fourth-turn.md) | New paired tags with strong and weak accelerations at similar opening durations. |
 | [T-225 · Count repetition after overlap](overlap-repeat.md) | The [matching audit](repeat-bounds.md) shows why new dates are needed. Test disjoint windows with validated caller labels on independent encounters. |
 | [T-58 · Spectrum and the next voice](spectral-entry.md) | A new pair with both roles measured and independently assigned spectral categories. See [the outcome-selection and date-provenance audit](spectral-selection.md). |
+| [T-392 · Extra clicks](extra-click.md) | Test whether adding one click to a repeated rhythm predicts the tagged whale switching between prompt and later starts on new dates. |
 | [T-126 · Codas and first clicks](coda-sonar.md) | Uncut audio with time origins and separately identified whales. |
 | [T-319 · Interior click spacing](interference.md) | Check near-coincident clicks on synchronized audio with blind labels before testing for spacing on new dates. |
 | [T-129 · Overlap without roles](role-free.md) | Independent assignment before comparing observed and rotated starts. |
