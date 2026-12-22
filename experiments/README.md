@@ -41625,3 +41625,15 @@ for f in checks whose hearing posture false_alarms recount; do "$P" $E/$f.py "$D
 
 Training rewrites `model.json` with the same numbers. Expect movement +0.0199, p .0875, `not transferred`, and a coda +0.2115, p .023, `sound adds`. `whose`, `hearing`, `posture`, `false_alarms` and the end of `checks` were chosen after the score. **Corrected runs:** `"$P" $E/gap.py next_move "$D/S06" "$D/retag.csv"` (also `checks`, `whose`, `hearing`, `posture`, `false_alarms`) holds the depth through the gap of 091a: movement +0.0080, p .1420, coda +0.1895, p .0010. `review.py` has the points of the review: 5.6, 3.1 and 1.8 departures expected. The 300 s row of `recount` is not evidence, `false_alarms` shows why.
 
+## Stereo separation under frequency reweighting
+
+[T02 report](../theories/current/stereo-bands.md) · [Plan](stereo-bands-plan.md) · [Retrospective extension](stereo-bands-rotation.md) · [Bounds](stereo-bands-checks.md) · @ZabelinK with OpenAI Codex
+
+Use CPython 3.13 with NumPy 2.5.5 and SciPy 1.18.1. Set D to the directory holding all 219 [S07](../SOURCES.md#s07-wham-clips) WAV files under `S07/` and the [S19A](../SOURCES.md#s19a-retagged-deployment) table under `S19A/` as in [the pinned manifest](stereo-caller-label.sha256). The same table named `retagged.csv` is also accepted. No download, output files or network required by the script. From the repository root with assertions on run
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -I -B experiments/stereo_bands.py "$D"
+```
+
+Check the synthetic controls before the measured counts. At 3 ms, budget 3, J737 gives 29 full and 22 opening, J548 gives 13 and 7. A switch tuple lists zero-based gain indices in lexicographic low, unity, high order, gap in doubled ticks and minimum weighted correlation. The counts under one common weighting use fixed original acceptance. The last table gives rotation bounds. Filter to `omitted=all` for the whole deployment. Omitted labels with more than a REC name describe retrospective credit or roster changes in the report.
+
