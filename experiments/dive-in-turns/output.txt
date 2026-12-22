@@ -1,3 +1,16 @@
+$ dive_in_turns.py D --plan   (run before the plan was public, repeated here with the same result)
+4405963 bouts 4 dives 58 hours 43.0 median rest min 8.4
+4405841 bouts 4 dives 79 hours 43.4 median rest min 7.8
+4405843 bouts 2 dives 27 hours 12.2 median rest min 6.3
+4400837 bouts 8 dives 88 hours 42.8 median rest min 6.9
+joint hunting hours by pair {'963-841': 41.9, '963-843': 11.8, '963-837': 39.7, '841-843': 12.2, '841-837': 41.0, '843-837': 12.2}
+planted none     0: called turns 3%, together 3%, mean score +0.03
+planted turns    0.3: called turns 87%, together 0%, mean score -0.67
+planted turns    0.5: called turns 99%, together 0%, mean score -1.06
+planted turns    0.8: called turns 100%, together 0%, mean score -1.55
+planted together 0.3: called turns 0%, together 10%, mean score +0.16
+planted together 0.5: called turns 0%, together 23%, mean score +0.22
+
 $ dive_in_turns.py D
 4405963 bouts 4 dives 58 hours 43.0 median rest min 8.4
 4405841 bouts 4 dives 79 hours 43.4 median rest min 7.8
@@ -67,3 +80,8 @@ from hour 6, planted together 0.5: called turns 0%, together 20%
 $ recount.py D
 bouts [4, 4, 2, 8] dives [58, 79, 27, 88]
 score +1.24, chance +0.06, p two-sided 0.0030
+
+$ table.py --check   (added in review)
+dives 252 {'4405963': 58, '4405841': 79, '4405843': 27, '4400837': 88}
+whole window: +1.23, chance +0.05 (-0.47 to +0.66), one-sided 0.0004, two-sided 0.0008
+without the first six hours: +0.50, chance +0.05 (-0.49 to +0.68), one-sided 0.0850, two-sided 0.1700

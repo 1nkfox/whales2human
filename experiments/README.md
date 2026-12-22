@@ -36910,7 +36910,7 @@ Expect 22 dives, 7 only after, 1 only before, p 0.0352 and `held`. `after.py` wa
 ## Dive in turns
 
 [Result](../theories/failed/dive-in-turns.md) · [Plan](dive-in-turns/plan.md) · [Expected output](dive-in-turns/output.txt).
-Needs `accessory.csv.zip` (46 MB, the file "Sperm whales Gulf of California 2007-2008-accessory.csv.zip") from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D`, checked with [inputs.sha256](dive-in-turns/inputs.sha256). Python 3.12.16, numpy 2.2.6, pandas. The first run writes a cache `depth.npz` in `$D`.
+Needs `accessory.csv.zip` (46 MB, the file ["Sperm whales Gulf of California 2007-2008-accessory.csv.zip"](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content)) from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D`, checked with [inputs.sha256](dive-in-turns/inputs.sha256). Python 3.12.16, numpy 2.2.6, pandas. The first run writes a cache `depth.npz` in `$D`.
 
 ```sh
 P="$D/env/bin/python"; E=experiments/dive-in-turns
@@ -36919,6 +36919,8 @@ P="$D/env/bin/python"; E=experiments/dive-in-turns
 "$P" $E/checks.py "$D"
 "$P" $E/recount.py "$D"
 "$P" $E/after.py "$D"
+"$P" $E/table.py "$D"
+"$P" $E/table.py --check
 ```
 
-Expect +1.23, p .0008, `together`. `after.py` was chosen after the score.
+Expect +1.23, p .0008, `together`. `after.py` was chosen after the score. `table.py --check` needs no download: it recomputes the score from the committed `dives.csv` and gives the same +1.23, p .0008, and +.50, two-sided p .17 without the first six hours.
