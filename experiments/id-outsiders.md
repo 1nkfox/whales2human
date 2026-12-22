@@ -73,6 +73,26 @@ the three maxima exactly at 2 ms (803, 804, 816) leaves 7/10 issued.
 Separately, excluding the mixed-label component 791/816 leaves 8/11.
 Neither check changes the primary denominator.
 
+## Can alternate clicks confirm the decision?
+
+After scoring, repeat the first-channel measurement using an FFT,
+then take the odd and even anchors separately as in #1399. First
+require odd and even delays to differ by at most 0.10 ms. Separately
+require the same accepted name from the full, odd and even sets.
+Use only earlier dates as references in all columns. Masking removes
+the true name entirely from those dates for each known query.
+
+| Rule | Known correct / issued / total | Masked issued | 2005 absent issued | 2007 absent issued |
+|---|---:|---:|---:|---:|
+| Original cap |107/131/141|81/141|0/12|10/13|
+| Delay agreement |94/113/141|72/141|0/12|5/13|
+| Same accepted name |87/103/141|72/141|0/12|5/13|
+
+Both checks still accepted five missing names on the later recordings.
+In either masked comparison, 68 of 72 errors exchanged 5560 and 5561.
+The initial 2005 absence involved only 5130. Hiding an ID reuses the
+same underlying observations and does not create independent trials.
+
 ## Offline replay
 
 Use Python 3.8.1, NumPy 1.18.4, SciPy 1.4.1 and scikit-learn 0.22.2.post1.
@@ -87,4 +107,5 @@ channel and agreement.
 
 ```sh
 python3 -IB experiments/id_outsiders.py ../inputs
+python3 -IB experiments/id_outsiders_split.py ../inputs
 ```
