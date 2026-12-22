@@ -6226,3 +6226,20 @@ Date rows show day, donor shift in seconds, first-use restriction, count,
 baseline Brier loss, gain and mean rotated gain. Both dates have zero
 baseline loss and gain about -0.000451. No manual labels required.
 
+## One pulse during overlap
+
+[Plan](overlap-pulse-plan.md) · [T03 report](../theories/failed/overlap-pulse.md) · [#283](https://github.com/DenisSergeevitch/whales2human/pull/283).
+
+Use an external directory D. Put the original 27 [S04 worksheets](#other-recordings) in D/S04. From the [authors' audio folder](../SOURCES.md#s04-may-recordings) add six FLAC files there with stems sw140a_Coda_15, sw140a_Coda_2, sw140b_Coda_11, sw140b_Coda_13, sw140b_Coda_25 and sw143a_Coda_4. Both implementations verify [sheet](inputs.sha256) and [audio](may-audio.sha256) hashes. The manual step is selecting the original files. No listener labels or manual waveform adjustments are needed. Tested with Python 3.14.6 from the repository root.
+
+```sh
+python3 -m venv "$D/overlap-pulse-env"
+P="$D/overlap-pulse-env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+"$P" -I experiments/overlap_pulse.py "$D" > "$D/primary.tsv" 2> "$D/pulse-summary.txt"
+"$P" -I experiments/pulse_recount.py "$D" > "$D/second.tsv"
+"$P" -I experiments/check_overlap_pulse.py "$D/primary.tsv" "$D/second.tsv"
+```
+
+Expect all four lists to agree on 33 decisions. In pulse-summary.txt the .70 sw140 line has 15 positives with 7 B only, 1 A only, 1 both and 6 neither. The sw143 line has 1 neither. The headerless TSV columns are clip, B row, k, A row, j, delay to the next B mark, B and A centers, shifted B and A centers and clean flag. Rows include the header, clicks count from one. Center lists are comma-separated samples relative to k (shifted lists relative to k plus two seconds), at 60 samples per ms. NA is no next mark or no candidate in a complete search. X means unavailable search. As an optional cross-check pass the [#242 cases file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_overlap_pulse.py.
+
