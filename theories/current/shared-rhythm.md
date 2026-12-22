@@ -96,3 +96,7 @@ The [whole-track check](../../experiments/track-roles.md) found a small timing g
 ## Can a second recorder recover the ornament label?
 
 [#1052](https://github.com/DenisSergeevitch/whales2human/pull/1052) compares directions on fixed source labels. A [paired source check](../../experiments/ornament-agreement.md) finds seven disagreements on candidate views across two dates. One survives matching the nearby click counts and local role pattern. Before relying on this cue for joint changes, check whether independent annotation on both channels preserves the candidate and when it becomes identifiable. Neither recording alone gives ground truth.
+
+## Does a close pair predict the next one?
+
+Allow general clustering. After two starts 1–5 ticks apart, do the next two roles start close together more often than after longer gaps? Holding both timing distributions and the order fixed in law, [a design calculation](../../experiments/recurrence-power.md) finds at most 27.44% and 31.38% power at 5% size on two views, even optimizing disjoint forecast times for a specified contrast. This failed the 80% requirement before scoring the association. More separate encounters and a model that generates successive histories are needed.
