@@ -39713,3 +39713,17 @@ P="$D/env/bin/python"; E=experiments/together-again
 
 Expect 19 against 14.3, p .13, `not repeated`. `after.py` and `review.py` were chosen after the score.
 
+## Calling together
+
+[Result](../theories/current/calling-together.md) · [Plan](calling-together/plan.md) · [Expected output](calling-together/output.txt).
+Needs the 19 depth files named in [inputs.sha256](calling-together/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the [S19A](../SOURCES.md#s19a-retagged-deployment) table as `$D/retag.csv`. Python 3.12, numpy 2.2.6, scipy 1.18.1. About a minute in all.
+
+```sh
+P="$D/env/bin/python"; E=experiments/calling-together
+"$P" -I $E/calling_together.py "$D/S06" "$D/retag.csv" --plan
+"$P" -I $E/calling_together.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/checks.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
+```
+
+Expect 1 of 9 on the new dates, and +0.233 with p 0.1861 over equal time. `checks.py` was chosen after the score.
