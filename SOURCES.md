@@ -790,6 +790,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#942](https://github.com/DenisSergeevitch/whales2human/pull/942) | [T-942](theories/failed/escape-window.md) | Use dates, available counts and up to seven intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Check S03 nonempty fields for length. Test third-gap rank and exits from the opening range. No original rows distributed. |
 | 2026-12-21 | @weals-theater · [#952](https://github.com/DenisSergeevitch/whales2human/pull/952) | [T-952](theories/current/order-cost.md) | Use dates, available counts and six intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects), [Beguš S03](#s03-galapagos-codas) and [Vachon et al. S28V FULL](#s28v-caribbean-repertoires). Compare assignments by absolute distance. No source rows distributed. |
 | 2026-12-21 | @weals-theater · [#953](https://github.com/DenisSergeevitch/whales2human/pull/953) | [T02](theories/failed/overdue-travel.md) | Rebuild #832 decisions on both 2017 3S pairs from [S429C](#s429c-click-times-of-tagged-sperm-whales) and check travel time using [S299R](#s299r-regular-search-trains) train positions and the T-119 clocks. Substitute [S148M](#s148m-norwegian-minute-records) elapsed time, depth_first, Lat and Lon in mtab on the b devices for the nine flagged returns. Check availability on the a devices. For the two 182a cases test a common clock using S429C event depths and all S299R positions across the interval. Read the plotting scales and CEE03 times in [S101T](#s101t-paired-tag-times) for a sound speed sensitivity. |
+| 2026-12-21 | @Shalimov04 · [#956](https://github.com/DenisSergeevitch/whales2human/pull/956) | [T-956](theories/failed/tempo-return.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison), [S299R](#s299r-regular-search-trains). Reuse [T-127](theories/failed/search-time.md) clock offsets and [T-119](theories/failed/buzz-peaks.md) runs. Pair buzz rates and prior motion with waits to regular trains. Check onset positions for timing. [Prior tests](#s956p-prior-pause-tests). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1691,6 +1692,17 @@ Following @Waland2's [#243](https://github.com/DenisSergeevitch/whales2human/pul
 in the first two seconds. Reuse S101B Data Sheet 1 `btab` starts
 and durations and `ltab` half-second intervals and rates on those
 four tags, as in [T-236](theories/failed/mid-buzz.md). Same recordings.
+
+## S956P Prior pause tests
+
+- @TeaOwl with Codex, 2026, [#312, zero pauses and regular click returns](https://github.com/TeaOwl/whales2human/blob/bbc9c3cbab0224c5b630b42e7f61fb10e050b8b1/experiments/zero_pause.py).
+  Reused the endpoint matching criteria, recording windows and train
+  quality comparison for a continuous wait.
+- @weals-theater with Codex, 2026, [#590, tempo and the next pause](https://github.com/weals-theater/whales2human/blob/8f084bd0d051bb8248cf3a1158717eaf7cd0f475/theories/current/tempo-pause.md).
+  Motivated the direction and the same-whale comparison. No Dominica
+  data used.
+- Both are [project MIT](LICENSE) analyses. No code from either PR
+  executed or bundled.
 
 ## S101T Paired tag times
 
@@ -3152,6 +3164,27 @@ as S429C. Check UTC against elapsed starts, use train label, duration,
 initial depth and estimated positions to bound travel time. Follow the
 motion and clock sensitivity approach in [@9yocat-rgb's #385](https://github.com/9yocat-rgb/whales2human/blob/865dd196a9e7988838f724badaa30f42023c1da3/theories/failed/buzz-arrival.md),
 allowing motion at both ends. Both project analyses are from 2026.
+
+**Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller**, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+*Marine Mammal Science*, online 2021. Credit the 3S field teams for
+deployments and the authors for acoustic audits, detector checks and
+movement reconstruction. [Methods](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1),
+lines 140–175 and 211–228. No separate data license identified.
+Link only. No original tables, code, maps or coordinates included.
+
+[Supplement_data.csv](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv)
+at e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a, SHA-256
+`6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+ID and credit follow [#299](https://github.com/DenisSergeevitch/whales2human/pull/299)
+and [#312](https://github.com/DenisSergeevitch/whales2human/pull/312).
+[T-956](theories/failed/tempo-return.md) uses sw17_182a/b and sw17_186a/b. Link audited
+buzz bounds, order trains, check UTC, count detections and estimate
+nominal travel times from reconstructed tracks. These are additional
+measurements on [S101B](#s101b-buzz-tables) recordings.
 
 ## S441A ADRIFT encounters
 

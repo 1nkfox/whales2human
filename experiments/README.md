@@ -6744,6 +6744,40 @@ Tested with Python 3.12. The [plan](identity-reply-plan.md) fixes the tags, elig
 
 `--details` lists every development event with its S19A row (header = 1), roles, label and latency or `unknown`. The checker prints the same per-tag counts and mean absolute errors to five decimals.
 
+## T-956 Return to regular clicks
+
+[Plan](tempo-return-plan.md) · [Result](../theories/failed/tempo-return.md)
+· [Scorer](tempo_return.py). Use CPython 3.12 and NumPy (tested with
+3.12.10 and 2.5.1). Run from the root with an external input directory.
+
+~~~sh
+D="$(mktemp -d)"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.1
+curl -fLsS --retry 2 'https://www.frontiersin.org/api/v4/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed.zip"
+curl -fLsS --retry 2 'https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv' -o "$D/Supplement_data.csv"
+"$P" -I experiments/tempo_return.py "$D/feed.zip" "$D/Supplement_data.csv" --rows
+~~~
+
+The script checks [S101B](../SOURCES.md#s101b-buzz-tables) and
+[S299R](../SOURCES.md#s299r-regular-search-trains) by SHA-256. It reads
+only CSVs. No manual labels or supplied R objects needed. It reuses
+[recording origins and ridge regression](search_time.py) and
+[run times and the clipped minimum](buzz_peaks.py).
+
+Expect 31 and 74 scored waits. At shift zero the last two errors should
+be 1.75558517 vs 2.11317190 and 3.27881090 vs 3.26967961. Expect 0
+and 67 fixed zeros across the observed ranges of the other tag's rate.
+Shifts are milliseconds on the test tag A only.
+
+`--rows` adds every unresolved forecast and scored trial. Keys are the
+current B, previous B and other-tag A buzz IDs, then the regular train's
+row name. The lead is A end to B start. Flags mark an empty record at
+B's end and a window clear of listed experimental runs. Rates are Hz.
+The raw wait precedes four predictions in seconds and their squared
+log errors in history, own, context and full model order.
+
 ## Time to the next buzz
 
 [T-127 result](../theories/failed/search-time.md) · [Plan](search-time-plan.md)

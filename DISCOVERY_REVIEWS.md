@@ -1401,3 +1401,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#953](https://github.com/DenisSergeevitch/whales2human/pull/953). No discovery changed. The [T02 travel check](theories/failed/overdue-travel.md) constrains a specific search-click cue under assumed wearer assignments. One classification depends on when a minute position applies. All nine fixed marks fail the near-beat arrival check. Two could arrive by the later returns if emitted before the pause. The CEE03 water profiles were later than both events. No receipt or shared coda switch established.*
 
+*Reviewed 2026-12-21 in [#956](https://github.com/DenisSergeevitch/whales2human/pull/956). No discovery changed. [The return forecast](theories/failed/tempo-return.md) lost to the recipient's own history on both dates. The listener stage stays open.*
+
