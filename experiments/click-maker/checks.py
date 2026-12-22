@@ -25,7 +25,8 @@ def main():
     clocks = np.array([(o, p) for o in np.arange(-1, 1.001, .02) for p in np.arange(-50, 51, 5)])
     fit = clocks[agree == agree.max()]
     print(f"clocks that make every named maker first: {len(fit)} of {len(clocks)}, "
-          f"{fit[:, 0].min():.2f} to {fit[:, 0].max():.2f} s and {fit[:, 1].min():.0f} to {fit[:, 1].max():.0f} ppm from 4230 s")
+          f"add {4230 - fit[:, 0].max():.2f} to {4230 - fit[:, 0].min():.2f} s to tag b in mid-record, "
+          f"growing by {-fit[:, 1].max():.0f} to {-fit[:, 1].min():.0f} ppm")
 
     (ta, za), (tb, zb) = clicks[m.TEST[0]], clicks[m.TEST[1]]
     tb = tb + m.TEST[2]
