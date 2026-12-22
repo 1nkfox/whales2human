@@ -509,7 +509,7 @@ def extract_s744a(s744a_dir: Path) -> tuple[list[dict[str, Any]], dict[str, Any]
         dm = loadmat(data_path)
         data_keys = [k for k in dm.keys() if not k.startswith("__")]
 
-    dives = loadmat(dive_path)["dive"].ravel()
+    dives = loadmat(dive_path)["diving"].ravel()
     echos = loadmat(echo_path)["echo"].ravel()
     dive_fields = list(dives[0].dtype.names or [])
     counts: dict[str, int] = collections.Counter()
