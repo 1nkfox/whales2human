@@ -24363,3 +24363,17 @@ outcome and both forecasts. Expect no Both events in any external
 archive and two Tolerance events across the three. The second command
 checks all 27 rows for the nine transfers including noGAL.
 
+## Gulf tag depth clock
+
+[T-996](../theories/failed/gulf-tag-depth-clock.md) · [script](tag_profile.py) · Python 3.14.6. Set `D` to an input folder outside the checkout. Obtain `clall.txt` from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) via the supplement's Related Files link. Save the full [S344L](../SOURCES.md#s344l-three-tag-distances) appendices V2 as `latte.pdf`. Both SHA-256 pins are in the source entries and enforced by the script. No manual scoring.
+
+~~~sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 pypdf==7.4.2
+"$D/env/bin/python" -I experiments/tag_profile.py "$D/clall.txt" "$D/latte.pdf"
+~~~
+
+Read page 379, decoded Fm0. Verify six plotted counts, using only the first three series and the vertical ticks. To reuse the identical verified figure stream, pass that file in place of the PDF with `--layer-only` (SHA-256 `de556953517b2fc44c3dc3b46c4297f3cc283186f22e4580e07e38fea7776b2e`). A table row gives candidate start for a, profiles in a/b/c order, shift in seconds, three mean errors and their equal average in metres. Expect 41,499 and 27,306 unique tag-times across the two spans respectively, 11:09 ABC errors 22.520 and 22.606, and `decision fail`.
+
+In the fine comparison, columns are unchanged, depth, time, joint, then a fixed panel offset with fitted time. The first fit line gives seconds and metres added per model. Refit rows omit an early elapsed half-hour, remove rows omit a late one. The last two numbers are gains from time alone over unchanged and depth alone. Expect b late MAE 30.607, 19.949, 19.579, 4.103 and 6.514 m, `panel consistency pass` and `time alone on B fail`. All checks reuse one day.
+

@@ -1411,3 +1411,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#973](https://github.com/DenisSergeevitch/whales2human/pull/973). No discovery changed. [Matched endings](theories/current/matched-endings.md) shows a regional reversal in a within-call timing forecast and insufficient coverage of hypothetical deletion outcomes.*
 
+*Reviewed 2026-12-21 in [#996](https://github.com/DenisSergeevitch/whales2human/pull/996). No discovery changed. [T-996](theories/failed/gulf-tag-depth-clock.md) found the best of twelve profile matches on one reused day, but one tag missed the depth limit twice. Fitted offsets cannot establish arrival order.*
+

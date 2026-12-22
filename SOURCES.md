@@ -795,6 +795,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#963](https://github.com/DenisSergeevitch/whales2human/pull/963) | [T-963](theories/current/foreign-endings.md) | Use dates, counts where available and six intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Compare every eligible training ending with each test opening. Exclude GAL dates in a Pacific sensitivity. No source rows distributed. |
 | 2026-12-21 | @weals-theater · [#969](https://github.com/DenisSergeevitch/whales2human/pull/969) | [T02](theories/failed/early-count.md) | Compare two-second [S429C](#s429c-click-times-of-tagged-sperm-whales) counts on both 2017 3S pairs using [S299R](#s299r-regular-search-trains) travel bounds and [S148M](#s148m-norwegian-minute-records) completed depth means and changes. |
 | 2026-12-21 | @weals-theater · [#973](https://github.com/DenisSergeevitch/whales2human/pull/973) | [T-973](theories/current/matched-endings.md) | Reuse dates, gaps, counts and S02 location exclusions from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02](#s02-pacific-codas), [Beguš S03](#s03-galapagos-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Vachon et al. S28V](#s28v-caribbean-repertoires) to match donors by opening. No raw inputs shared. |
+| 2026-12-21 | @weals-theater · [#996](https://github.com/DenisSergeevitch/whales2human/pull/996) | [T-996](theories/failed/gulf-tag-depth-clock.md) | Compare [S429C](#s429c-click-times-of-tagged-sperm-whales) sss and z with [S344L](#s344l-three-tag-distances) depth marks at [S174G](#s174g-gulf-trio) and [S180C](#s180c-gulf-clocks) candidate times. Reuse the SWSS panel medians and alignment in [#344](https://github.com/DenisSergeevitch/whales2human/pull/344). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2745,6 +2746,8 @@ distribution terms. Individual facts only. ID follows
   only. Researcher and publisher terms apply. No separate license
   identified. No figures or tag series included.
 
+The competing time for 254a comes from the reading of Jessica Ward et al. (2012), [Passive acoustic density estimation of sperm whales in the Tongue of the Ocean, Bahamas](https://doi.org/10.1111/j.1748-7692.2011.00560.x), Table 1, in [#180](https://github.com/DenisSergeevitch/whales2human/pull/180) and [#400](https://github.com/DenisSergeevitch/whales2human/pull/400) by @vezmenov. Secondary citation for the Gulf times. Compare [Miller et al., Table 1](https://www.marinebioacoustics.com/files/2009/Miller_et_al_2009.pdf#page=4) in [S174G](#s174g-gulf-trio). No Bahamas data used. Publisher terms apply.
+
 ## S187D Aspect of coda clicks
 
 **Tyler M. Schulz, Hal Whitehead and Luke Rendell**. [Off-axis effects on
@@ -3321,6 +3324,8 @@ See [#953](https://github.com/DenisSergeevitch/whales2human/pull/953)
 for the matching clocks and [the script](experiments/early_count.py)
 for all three input hashes. This reuse includes tags excluded from
 the original cue-rate summaries. The [repeat check](experiments/early_count_repeats.py) also compares row IDs and literal time and depth fields in file order.
+
+Source identified by @lazarevtill in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429). Tiago A. Marques and collaborators, [Estimating sperm whale cue rates to inform passive acoustic density estimation via cue counting, 2024 supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/tree/f35af43d1978877a95bf832dc5c2b2725512b377). Follow the [Related Files instructions](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69). clall.txt SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Credit the SWSS field and tag teams in [S174G](#s174g-gulf-trio), and the supplement team for assembling the click table. [#996](https://github.com/DenisSergeevitch/whales2human/pull/996) uses only sw02_254a/b/c. Interpret sss as elapsed seconds and z as depth in metres for this test. We found no separate reuse license. No table rows distributed.
 
 ## S547P Pair selection
 
@@ -4372,6 +4377,8 @@ for original field and creak work. We read plotted points and check
 the clock, geometry and relative motion. No separate license found
 for the underlying data. Download the report from the repository.
 No original chart or reconstructed track files distributed.
+
+Tiago A. Marques and Len Thomas, University of St Andrews, [A description of LATTE outputs](https://hdl.handle.net/10023/7720) (30 October 2015), [appendices V2, Figure 1, PDF p. 379](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/7720/A_description_of_LATTE_outputs_with_appendices_V2.pdf?isAllowed=y&sequence=3#page=379). The 2011 appendix credits Mark Johnson for supplying the tag observations. SHA-256 `764f42ccabc5e98badad5d228d0218704b97c6f7f75de16ca23ab0a7522da963`. [#344](https://github.com/DenisSergeevitch/whales2human/pull/344) by @vezmenov inferred a match to [S174G](#s174g-gulf-trio) and fitted the plotted time axis. [#996](https://github.com/DenisSergeevitch/whales2human/pull/996) applies its calibration to the first three series and compares them to numeric depth fields. No separate data license found. Obtain the document separately. No figure, tracking coordinates or plotted series redistributed.
 
 ## S344J Simultaneous tags
 
