@@ -13120,3 +13120,44 @@ The script checks all hashes. Expect 11, 10 and 10 groups, delay score
 sums +1, −4 and −1 vs previous GPS trend +3, +6 and +6. Verdict fail.
 No manual choices, simulated data, GPS coordinates or cached models.
 
+## Surface echo clock
+
+[T-503](../theories/failed/echo-clock.md) · [Plan](echo-clock-plan.md) ·
+[Diagnostics](echo-clock-audit.md) · [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure).
+Run at the repository root. Python 3.14.6 was used. The scripts verify
+the source bytes. No MATLAB, manual annotation or external code needed.
+
+~~~sh
+set -eu
+D=$(mktemp -d)
+for file in sw17_196a_echo.mat sw17_196a_dive.mat sw17_196a_data.mat
+do
+    curl -fLsS --retry 2 "https://zenodo.org/records/3981161/files/$file?download=1" -o "$D/$file"
+done
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/echo_clock.py "$D" --details
+"$P" -I experiments/echo_audit.py "$D" --details
+~~~
+
+The first surface block should give 503/513 tracks on five dives,
+centered margin 0.849568 m and a failure. The 1480 m/s sensitivity
+passes. Expect 494 depth hits vs 97 most recent and 500 using previous
+labels. All three clocks choose the same click for 489 of 503 marks,
+including some misses. Omitting the third eligible dive (17) gives
+zero clock margin on hit fractions. Omit both --details switches for
+summaries.
+
+The four `regular pooled` rows use the same 15,522 clicks with depth
+coverage at every lookup time. They pool individual absolute errors
+before taking percentiles. The 487 exact surface joins are a separate
+zero-shift check.
+
+| Lookup time | Median error (m) | 95th percentile (m) |
+| --- | ---: | ---: |
+| Original | 2.973 | 3.147 |
+| Nearest second | 2.949 | 3.328 |
+| −11.27 s | 5.764 | 14.574 |
+| +11.27 s | 5.657 | 15.501 |
+

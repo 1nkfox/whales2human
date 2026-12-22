@@ -406,6 +406,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @vezmenov · [PR #462](https://github.com/DenisSergeevitch/whales2human/pull/462) | [T02 / #462](theories/current/mariana.md) | [S462M](#s462m-mariana-detections). Join two reference lists by UID and score next-gap timing for detector 1 on 14 Pm110 events. Compare angular uncertainty and alternate alignments. [Hashes](experiments/mariana.sha256). No source files included. |
 | 2026-12-21 | @vezmenov · [PR #468](https://github.com/DenisSergeevitch/whales2human/pull/468) | [T02 / #468](theories/failed/taiwan-pulses.md) | [S468T](#s468t-taiwan-audio). Check copies and channels on 114 WAVs. Derive recurrent pulse shapes and time the next matching mark in 64 clips. [Hashes](experiments/taiwan.sha256). |
 | 2026-12-21 | @weals-theater · [#492](https://github.com/DenisSergeevitch/whales2human/pull/492) | [T-492](theories/failed/sea-range.md) | [S492G](#s492g-controlled-transmissions) measured delays and GPS range for 31 disjoint within-trial changes, previous trends and shifted controls. |
+| 2026-12-21 | @weals-theater · [#503](https://github.com/DenisSergeevitch/whales2human/pull/503) | [T-503](theories/failed/echo-clock.md) | Reuse [S-AZORES-ECHO](#s-azores-echo-surface-returns-and-pressure) echo knots and click times with dive pressure and regular-click depths for clock and recovery checks. One deployment shared with #444. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3461,3 +3462,26 @@ license assumed. No figure, waveform or point list redistributed.
 Keep source IDs stable. Add the researchers or data stewards, title, year, persistent link, recording or table identifiers, revision or checksum, license or unresolved terms, and what you changed or measured. Link to the full author list when shortening it. Give separate credit for field collection, annotation, code and later reuse where appropriate. Log a correction in a new PR if attribution changes. The [project MIT license](LICENSE) applies to original project work and grants no new permission over third-party material.
 
 2026-12-20 · @Grisha-Pochuev · [#323](https://github.com/DenisSergeevitch/whales2human/pull/323) · T-58/T-168 selection audit reuses [S19A](#s19a-retagged-deployment) and [S58B](#s58b-spectral-labels) for wearer marks, aligned times, labels, missingness and duplicate deployment evidence. Additional file: [CETI/Beguš et al. within-whale coarticulation metadata](https://github.com/Project-CETI/coda-vowel-phonology/blob/be751b8761c87813754dba10ad7068a9e71367c0/focal-coarticulation-metadata.csv), SHA-256 `2033d4a9eb7a008ce369b613d637b365f704a9b4295db989204623f019d90f22`; ID/date/time-of-day provenance only. [Audit](theories/current/spectral-selection.md). Separate CSV redistribution terms not established. Derived counts only.
+
+## S-AZORES-ECHO Surface returns and pressure
+
+**Pernille Tønnesen**, [Dryad v1](https://doi.org/10.5061/dryad.tqjq2bvwg),
+12 August 2020, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/),
+[open archive](https://zenodo.org/records/3981161).
+**Pernille Tønnesen, Cláudia Oliveira, Mark Johnson and Peter Teglberg
+Madsen**, [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.1098/rsbl.2020.0134),
+Biology Letters (2020). Reuse the ID and deployment sw17_196a
+from [@Grisha-Pochuev's #444](https://github.com/DenisSergeevitch/whales2human/pull/444).
+[T-503](theories/failed/echo-clock.md) uses the [two native inputs](experiments/echo-clock.sha256)
+for marked track points, cleaned click times and depth at 25 Hz.
+The [third file](experiments/echo-audit.sha256) supplies regular click
+times and depths. No waveform or source file redistributed.
+
+The [marking tool](https://zenodo.org/records/3981161/files/d3echotool2_blind.m)
+describes the click-time and two-way-delay columns. The
+[launcher](https://zenodo.org/records/3981161/files/AZ_run_d3echotool2.m)
+also calls a second tool. Final label selection blind to depth is
+unverified. The [figure script](https://zenodo.org/records/3981161/files/FIG1_forsub_v2.m)
+motivates a whole-second lookup sensitivity. We read these scripts
+without running them.
+

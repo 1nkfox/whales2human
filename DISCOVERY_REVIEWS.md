@@ -652,3 +652,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#492](https://github.com/DenisSergeevitch/whales2human/pull/492). No discovery changed. [Sea range](theories/failed/sea-range.md) rules out a simple delay shortcut on controlled transmissions. No whale response was measured.*
 
+*Reviewed 2026-12-21 in [#503](https://github.com/DenisSergeevitch/whales2human/pull/503). No discovery changed. The [surface timing check](theories/failed/echo-clock.md) missed its margin. The apparent recovery advantage of one clock disappears without a single dive on one deployment. No listener or progress change.*
+
