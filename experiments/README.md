@@ -18746,3 +18746,7 @@ receiver in 14 dates. Three synthetic tests require no CSV. They
 check a false winner, a tie and a date with one eligible row after
 the cross-tag duplicate check.
 
+## Recorded participant mix
+
+[T-857 method and results](../theories/failed/recording-mix.md) · With D pointing to [S01](../SOURCES.md#s01-dominica-dialogues) and [S82R](../SOURCES.md#s82r-recording-identifiers) run `python3 -I experiments/recording_mix.py "$D/DominicaCodas.csv" "$D/Results.xlsx"` then `python3 -I experiments/mix_pairs.py "$D/DominicaCodas.csv" "$D/Results.xlsx"`. Expect 6,756/9,469 matches and a date-weighted residual of 1.89 points.
+

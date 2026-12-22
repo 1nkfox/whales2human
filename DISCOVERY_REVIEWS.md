@@ -1041,3 +1041,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#853](https://github.com/DenisSergeevitch/whales2human/pull/853). No discovery changed. [Bounds at the fifth mark](theories/failed/pulse-range.md) failed the planned controls. The upper bound and training median beat the added cues on 832 rows from 12 dates.*
 
+*Reviewed 2026-12-21 in [#857](https://github.com/DenisSergeevitch/whales2human/pull/857). No discovery changed. [T-857](theories/failed/recording-mix.md) tests file grouping on historical annotations. No recipient, translation or progress change.*
+
