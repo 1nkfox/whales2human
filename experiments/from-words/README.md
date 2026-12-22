@@ -56,6 +56,8 @@ The other three samples, and the matched comparison in five of six, are the same
 
 This PR changes none of these pages. The owner of the launch analysis can say which rows were meant.
 
+*Update, 22 December 2026:* the rules are now on the [W01](../../discoveries/closing.md#could-a-listener-just-count-clicks), [W02](../../discoveries/dive.md#how-we-read-the-tag) and [W04](../../discoveries/fourth-click.md#how-the-conclusion-could-change) pages. No published number changed.
+
 ## Limits
 
 - I wrote the packets and knew the published figures. Four points marked "added here" are mine: the list of development tags, that number 1 is the wearer, that a role is a number within one recording, and that more tag files were supplied than needed.
