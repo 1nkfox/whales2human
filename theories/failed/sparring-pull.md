@@ -120,25 +120,28 @@ They do not cover rotation ranks or missed or misassigned clicks.
 
 ## What the timestamp review changed
 
-On 22 December 2026, [@DenisSergeevitch checked the authors' validated
-times](https://github.com/DenisSergeevitch/whales2human/pull/614#pullrequestreview-6453466307)
-for the same [S130](../../SOURCES.md#s130-mauritius-sparring) recordings.
-These are the reviewer's results. Our replay uses the PDF.
+Our replay uses the PDF. For the same [S130](../../SOURCES.md#s130-mauritius-sparring)
+recordings, @DenisSergeevitch checked the authors' validated times on
+22 December 2026. The [corrected review](https://github.com/DenisSergeevitch/whales2human/pull/614#pullrequestreview-6458759055)
+supersedes the [first review](https://github.com/DenisSergeevitch/whales2human/pull/614#pullrequestreview-6453466307)
+for the original 152 forecasts and confirms the result without the
+plot-rounding screens.
 
 | Timing and selection | Scenes 3 + 8 | Own → with A, ms | Shifts beaten |
 | --- | ---: | ---: | ---: |
 | Plotted columns, original screens | 117 + 35 | 19.65 → 27.53 | 98.65% |
-| Unrounded times, same marks | 117 + 35 | 18.87 → 27.70 | 97.7% |
+| Unrounded times, same marks | 117 + 35 | 19.37 → 27.67 | 97.3% |
 | Unrounded times, no plot-rounding screens | 160 + 51 | 19.19 → 28.52 | 90.3% |
 
-Even holding the selected marks fixed, re-rounding the times moved
-the share of shifts beaten from 91.5% to 99.5%. In 13% of the reviewer's
-draws it fell below 95%. Removing the rounding screens also changed
-which marks qualified. Then 236,691 of 2,427,750 shifts did as well or
-better. Whether rotations alone would favor the partner therefore
-depends on timing and selection. The decision to retire the rule
-stands. At the original marks the unrounded savings were
-+1.44 and −17.74 ms, both below the 2 ms requirement.
+At the same marks, the reviewer found savings of +1.06 ms in scene 3
+and −17.67 ms in scene 8. Both missed the 2 ms target, so the decision
+to retire the rule stands.
+
+With unrounded times, 10,324 of 383,496 shifts did as well or better
+at those marks. Across 300 draws re-rounding the same times, the share
+of shifts beaten ranged from 92.7% to 99.4% and fell below 95% in 16%
+of draws. Without the rounding screens, 236,691 of 2,427,750 shifts
+did as well or better. The 95% comparison remains unresolved.
 
 ## How much depends on the recipient?
 
