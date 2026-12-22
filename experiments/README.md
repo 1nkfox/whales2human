@@ -91,6 +91,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [result and limits](../theories/failed/listener-follow.md) and
 [plan](listener-follow-audit-plan.md).
 
+[T-1303 · Do these calculations replay? A random sample of 40 sections](replay-sample/README.md)
+
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
@@ -10030,6 +10032,37 @@ python3 -I experiments/onset-and-form.py /path/to/retagged.csv
 ```
 
 755/3,923 bins contained a focal start. Brier rose from 0.121324 to 0.121485. Own history beat other history on 12 dates for each form measure.
+
+## Off-beat starts
+
+[Result](../theories/current/off-beat-join.md) · [Plan and amendment](off-beat/plan.md) ·
+[Later challenges](off-beat/challenges.md) · [#1336](https://github.com/DenisSergeevitch/whales2human/pull/1336). Uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) table and the `Date` column of
+[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, both checked against
+[wearer-join.sha256](wearer-join.sha256). Python 3.11 or newer with NumPy, and SciPy for `check.py`.
+We used Python 3.13, NumPy 2.5.3 and SciPy 1.18.1. `score.py` loads rows, duplicate flags and
+clusters from [wearer_join.py](wearer_join.py) (T-737). `check.py` shares no code with either.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A" "$D/S01"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+python3 -I experiments/off-beat/score.py "$D"                    # about 2 minutes
+python3 -I experiments/off-beat/check.py "$D"                    # about 15 seconds
+python3 -I experiments/off-beat/challenge.py "$D" --runs 200     # about 12 minutes on two cores
+python3 -I experiments/off-beat/simulate.py "$D" --runs 300      # about 9 minutes on two cores
+```
+
+Expect [score.txt](off-beat/results/score.txt), [check.txt](off-beat/results/check.txt),
+[challenges.txt](off-beat/results/challenges.txt) and [simulated.txt](off-beat/results/simulated.txt).
+The scorer stops unless it reproduces T-737 (1,002 intervals, 959 starts, 262 heard against 135.90,
+HR 2.5381). Both calculations give, for off-beat onsets, 91 against 49.15 heard and 73 against 67.04
+not yet heard, HR 2.457 (1.752–3.447) and ratio 1.788 (1.382–2.314). `simulated.txt` was written
+before the real score, when one onset exactly 0.5 s off its beat was still on the wrong side of the
+edge, so a rerun can differ in the last digit and prints one more column.
+[frozen-score.txt](off-beat/results/frozen-score.txt) is the first real output, with that edge
+error. No manual steps.
 
 ## T-865 lead placebo for wearer joining
 
@@ -20195,6 +20228,16 @@ python3 -I experiments/triplet.py "$D" --rows
 
 Expect 3,395 Pacific rows with primary H1–H3 scores .17597980, .29962130 and .34969034. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
 
+## The end of 7i
+
+[T02 · #1304](../theories/failed/seven-ending.md) · [Plan and later checks](seven-ending/plan.md).
+Follow the [replay instructions](../theories/failed/seven-ending.md#reproduce)
+with the pinned S01 catalogue, curl and Python 3.12. The
+[scorer](seven-ending/run.py) prints 37 calls on nine dates with
+balanced accuracy .462879 for gaps 1–2 and .404040 for gaps 5–6.
+The [separate recount](seven-ending/check.py) verifies all 740
+per-call scores and lists the five changes between overlapping windows.
+
 ## Time budget
 
 [T-755 · Time for two more clicks](../theories/failed/time-budget.md) · [plan](time-budget-plan.md) · [script](time_budget.py).
@@ -23075,6 +23118,10 @@ Excerpts unchanged by every shift cancel in that fraction.
 ## Reweighting the third-click warning
 
 [T-932](../theories/failed/risk-bound.md) · Use Python 3.11+ and the [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues). Run `python3 -I experiments/risk_bound.py /path/to/sperm-whale-dialogues.csv`. Expect 159/509 and 19/133 misses, then 6/74 on alternate views. The upper bounds are .001461830, .000001405 and .000034903. The repeated-wearer deletion is hard-coded. Check the shared Name for focal sw078a and sw085a rows in [S82R](../SOURCES.md#s82r-recording-identifiers) allcodas. No workbook required for scoring.
+
+## Third-click risk and the missing test date
+
+[T-1301](../theories/failed/risk-availability.md) · [Plan](risk-availability/plan.md) · [Replay and controls](risk-availability/README.md). Using the [S01 file above](#start-with-one-file), run `python3 -IB experiments/risk-availability/quick.py "$D/S01/sperm-whale-dialogues.csv"` with Python 3.11+ and no extra packages. The step saves .003156 Brier on six dates, .005247 when only 12 May drops out and .005321 on the alternate five-date panel.
 
 ## Retained pauses
 
@@ -33485,34 +33532,3 @@ The output also prints the per-criterion pass rates and realized changes.
 The second script is the independent implementation by Codex. It matches
 every pass rate and reads two scales differently, as described on the
 theory page. No manual steps.
-
-## Off-beat starts
-
-[Result](../theories/current/off-beat-join.md) · [Plan and amendment](off-beat/plan.md) ·
-[Later challenges](off-beat/challenges.md) · [#1336](https://github.com/DenisSergeevitch/whales2human/pull/1336). Uses the
-[S19A](../SOURCES.md#s19a-retagged-deployment) table and the `Date` column of
-[S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`, both checked against
-[wearer-join.sha256](wearer-join.sha256). Python 3.11 or newer with NumPy, and SciPy for `check.py`.
-We used Python 3.13, NumPy 2.5.3 and SciPy 1.18.1. `score.py` loads rows, duplicate flags and
-clusters from [wearer_join.py](wearer_join.py) (T-737). `check.py` shares no code with either.
-
-```sh
-D="$HOME/whales2human-inputs"
-mkdir -p "$D/S19A" "$D/S01"
-curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
-curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
-python3 -I experiments/off-beat/score.py "$D"                    # about 2 minutes
-python3 -I experiments/off-beat/check.py "$D"                    # about 15 seconds
-python3 -I experiments/off-beat/challenge.py "$D" --runs 200     # about 12 minutes on two cores
-python3 -I experiments/off-beat/simulate.py "$D" --runs 300      # about 9 minutes on two cores
-```
-
-Expect [score.txt](off-beat/results/score.txt), [check.txt](off-beat/results/check.txt),
-[challenges.txt](off-beat/results/challenges.txt) and [simulated.txt](off-beat/results/simulated.txt).
-The scorer stops unless it reproduces T-737 (1,002 intervals, 959 starts, 262 heard against 135.90,
-HR 2.5381). Both calculations give, for off-beat onsets, 91 against 49.15 heard and 73 against 67.04
-not yet heard, HR 2.457 (1.752–3.447) and ratio 1.788 (1.382–2.314). `simulated.txt` was written
-before the real score, when one onset exactly 0.5 s off its beat was still on the wrong side of the
-edge, so a rerun can differ in the last digit and prints one more column.
-[frozen-score.txt](off-beat/results/frozen-score.txt) is the first real output, with that edge
-error. No manual steps.
