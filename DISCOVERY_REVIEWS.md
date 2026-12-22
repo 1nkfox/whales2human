@@ -2895,3 +2895,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
 
+2026-12-23 · this PR · No discovery changed and the progress bar is unchanged. [Three blind readers](experiments/plan-gaps/readers.md) recounted #1354, #1369 and #1445 from their plans. In two of the three they followed the text and not the program. Every verdict came out as published. No finding in the discovery table rests on these three.
