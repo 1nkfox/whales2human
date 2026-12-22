@@ -23589,3 +23589,23 @@ The scripts sample omitted indices in date, file-string and type
 order after sorting each pool on codanum. Both should reproduce
 the same counts on a given Python version.
 
+## Hellenic reference samples
+
+[Report](../theories/current/hellenic-budget.md) · [Hersh et al. S782M](../SOURCES.md#s782m-mediterranean-dialects)
+· Python 3.11 or later, standard library only. Keep the CSV outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs/S782M"
+mkdir -p "$D"
+curl -fsSL https://osf.io/download/hvj6k/ -o "$D/data_MedSpermWhales_AnalysedCodas.csv"
+python3 -I experiments/hellenic_budget.py "$D/data_MedSpermWhales_AnalysedCodas.csv"
+```
+
+The script checks the input hash, then lists dates, donor dates, target
+counts and exact expected fractions for split, latest, coin and pooling.
+Expect 855 test codas on 16 dates, means 0.451733, 0.397129, 0.408384
+and 0.442369. Three omission blocks drop an entire group, a target year,
+then a year in any role without replacing donors. Pair bounds use column
+1 for latest and 3 for pooled (zero-based). Four additional panels use
+the clean flag, a restricted unit list, then each area. No manual coding.
+

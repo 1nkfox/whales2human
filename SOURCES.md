@@ -764,6 +764,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater [#826](https://github.com/DenisSergeevitch/whales2human/pull/826) | [T-826](theories/failed/closing-clock.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) development dialogue timings via W01, recomputing trigger clicks across clock origins on fixed starts. No source data bundled. |
 | 2026-12-21 | @weals-theater · [#827](https://github.com/DenisSergeevitch/whales2human/pull/827) | [T-827](theories/failed/adjacent-distortion.md) | Reuse [S01](#s01-dominica-dialogues) dialogue CSV. Compare normalized five-click intervals across development dates with all residual orders. No data redistributed. |
 | 2026-12-21 | @weals-theater · [#840](https://github.com/DenisSergeevitch/whales2human/pull/840) | [T-840](theories/current/type-flags.md) | Use [Hersh et al. S782M](#s782m-mediterranean-dialects) four-click intervals, type, contamination status, confidence, file, dates and region for cross-area template comparisons. No raw records included. |
+| 2026-12-21 | @weals-theater · [#845](https://github.com/DenisSergeevitch/whales2human/pull/845) | [T-845](theories/current/hellenic-budget.md) | [S782M](#s782m-mediterranean-dialects) Hersh et al. catalogue and codebook. Use coda and recording keys, counts and positive ICIs, dates, probable units, area, coda type and contamination flag for chronological coverage in four policies. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4376,6 +4377,13 @@ agreement within recording files. Reuses the source ID in
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
 No raw rows or coordinates are distributed.
+
+[Dictionary](https://osf.io/download/tnj3z/) SHA-256
+`223a9fe3e72b798cb7e76712496b27c2f77634a38ff8452f5ba0a69f523c7ce2`.
+Same ID as [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+[T-845](theories/current/hellenic-budget.md) compares four sampling policies on published coda-type labels.
+No original rows or coordinates distributed.
 
 ## S892R Individual clocks
 

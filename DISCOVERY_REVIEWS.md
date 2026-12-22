@@ -1349,3 +1349,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#840](https://github.com/DenisSergeevitch/whales2human/pull/840). No discovery changed. The [within-file check](theories/current/type-flags.md) measures agreement with model labels. Ground truth and listener behavior remain unobserved.*
 
+*Reviewed 2026-12-21 in [#845](https://github.com/DenisSergeevitch/whales2human/pull/845). No discovery changed. [T-845](theories/current/hellenic-budget.md) compares archive sampling in a second catalogue. It tests neither a sound forecast nor a listener response.*
+
