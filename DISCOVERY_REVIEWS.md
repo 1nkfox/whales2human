@@ -402,3 +402,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-20 · Review entry for [#364](https://github.com/DenisSergeevitch/whales2human/pull/364). No discovery changed. The [opening contour forecast](theories/failed/opening-contour.md) did not clear the frozen comparison and robustness gates.*
 
+*Reviewed 2026-12-20 in [#369](https://github.com/DenisSergeevitch/whales2human/pull/369). No discovery changed. In [the rare-coda turning test](theories/failed/rare-turn.md), after review, with every available sensor file and rarity counted as planned, click-count rarity gave no improvement over shuffled cues in forecasting the wearer's 20 s turning: gain −0.00815 on 44 later cases, beating 18% of placebo runs (earlier versions on 15 files: −0.00806 and +0.00057). [No reading of the plan](theories/failed/rare-turn.md#every-reading-of-the-plan) passes all four criteria.*
+
