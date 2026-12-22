@@ -1,0 +1,46 @@
+# T-1404 · Does the ending of a call change when something happens?
+
+**Not that we can see.** A whale's ending, the length of its last gap beyond what the earlier gaps predict, was not reset or pulled by another whale's call in between. A stretched ending first seemed to come before the caller went down. That link disappeared once we accounted for how the caller was already moving. The endings of other whales did not forecast the listener's movement either.
+
+2026-12-22 · exploratory, on spent dates · @boris-timofeenko · [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404) · follows [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388) · [First plan](../../experiments/ending-change/plan.md) in [9a75457](https://github.com/boris-timofeenko/whales2human/commit/9a75457bc139ac51966cf3dd09aa28273d8aa49d) and [second plan](../../experiments/ending-change/plan-2.md) in [6219cf9](https://github.com/boris-timofeenko/whales2human/commit/6219cf914c221c0c156abc379ae3ccf065ae86e3), each before its figures · [Output](../../experiments/ending-change/results/)
+
+## Why it was worth asking
+
+In #1388 one caller's endings stayed alike for some seconds and then drifted apart. If another whale's call caused the change, the caller would have shown in its own next call that it heard something. That is a response one can look for without watching the animal move.
+
+## Reaction to another whale
+
+We took two calls in a row by one caller, 2 to 30 s apart, with or without another whale's call in between: 1,956 pairs on 14 dates, 1,233 of them with a call in between. Each question needed p < .0167.
+
+| Question | Ending | Opening, as a guard |
+| --- | --- | --- |
+| C1. Does a call in between reset it? Change with and without, at equal time apart | +.26 (−.27 to +.80), p = .32 | +.17, p = .22 |
+| C2. Is it pulled toward the other whale's? | −.007, p = .77 | −.008, p = .71 |
+| C3. Does it go with the change in the caller's own vertical speed? | **r = +.22, p = .0025**, 10 of 13 tags | −.02, p = .56 |
+
+A planted pull of .3 is found in 73% of sets and .5 in 90%, so a strong pull is unlikely and a weak one stays open. For Opening the second program gives −.06 with p = .001, a push away that the main program does not see. We do not build on it.
+
+## The link with going down, and how it broke
+
+C3 passed, so we froze four attacks before looking further.
+
+| Attack | Result | |
+| --- | --- | --- |
+| M1. Remove the caller's speed before the call, its change of speed and its depth | r = +.09, p = .14. By ranks in a second program +.05, p = .44 | **Broken** |
+| M2. The link is largest right after the call | The raw link peaks at the call. With M1 removed the largest value sits 180 s before it | Failed |
+| M3. No single tag carries it | Between +.05 and +.12 without one tag. Weighted by calls +.05, p = .31 | Failed |
+| M4. Another whale's ending forecasts the listener's change of speed | r = +.01, p = .91, 14 tags, 1,523 calls. By ranks +.02, p = .87 | No forecast |
+
+The raw measure was speed after minus speed before. A whale that has been rising tends to level off, with or without a call. The ending went with the movement before the call, and the subtraction turned this into an apparent forecast.
+
+## What to preserve
+
+- **"After minus before" is not a forecast.** It contains the state before. Regress on that state, or the past will look like the future. A clean peak at the moment of the call did not protect against this.
+- M4 is one more listener test without an effect. Its shifted calls scatter by about .05, so a correlation of .15 or more would very likely have shown.
+- The short-lived likeness of endings in one caller has no known trigger. It may simply wander.
+
+**Next decisive test.** Look at what precedes a change of ending in the caller itself, such as a breath, a turn or a buzz, on tags with continuous sound.
+
+## Limits
+
+Caller labels are local and come from the source table. Calls in between can be missing from it, which would hide a reset. C2 speaks about these 14 dates only. sw133b, irregular types and 51 codas credited to two wearers are left out. Most calls are `1+1+3`.
