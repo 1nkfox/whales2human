@@ -13338,6 +13338,17 @@ minutes, then differences: observed, joint, B only, five minutes earlier
 and one minute earlier. The update loses when observed minus joint is below
 0.5. The rotation, omissions and clock shifts are scorer diagnostics only.
 
+## T-257
+
+[When a whale copies the other's coda type, does the other repeat it?](../theories/failed/matched-repeats.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/matched_repeats.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/matched_repeats_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00080** (5/7 dates), p = 0.9021 (shuffle) and 0.8092 (rotation), verdict `FAIL`, and +0.00019 on the later dates. The [report](../theories/failed/matched-repeats.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Sustained strokes
 
 [T01 / #1114 result](../theories/failed/sustained-strokes.md) ·
@@ -17025,6 +17036,17 @@ and 5/11, only 225 reaching both halves. On 225 the twelve passing
 grid points retain all 56 peak links at 19,999–20,001 ms only. The
 `extra` field lists surviving reference rows from #582.
 
+## T-259
+
+[Does a long first gap in a coda invite a reply?](../theories/failed/opening-pause-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/opening_pause_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/opening_pause_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00058** (4/7 dates), p = 0.9201 (shuffle) and 0.6364 (rotation), verdict `FAIL`, and −0.00012 on the later dates. The [report](../theories/failed/opening-pause-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## T-599 Vertical speed matching
 
 [Plan](pace-adjustment-plan.md) · [Post-score checks](pace-adjustment-check.md)
@@ -19507,6 +19529,17 @@ date counts, then the listed metrics. Row IDs count the header as 1.
 Remove `--details` to omit individual rows. Timing uses rounded
 nanoseconds for arithmetic only.
 
+## T-261
+
+[Is an uncommon coda answered with an uncommon coda?](../theories/failed/rare-answers-rare.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/rare_answers_rare.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/rare_answers_rare_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **+0.00088** (6/7 dates), p = 0.2647 (shuffle) and 0.2318 (rotation), verdict `INCONCLUSIVE`, and −0.00190 on the later dates. The [report](../theories/failed/rare-answers-rare.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Tempo scale
 
 [T-719 · Scale the closing gap](../theories/failed/tempo-scale.md) · [plan](tempo-scale-plan.md) · [script](tempo_scale.py).
@@ -20744,6 +20777,17 @@ cells with multiple references. H4 cell lines give row pairs, sign counts,
 number of references, hits for shifts from zero onward and whether any
 permutation can change the count. Earlier outputs are unchanged.
 
+## T-262
+
+[Does an uncommon coda type draw a quicker reply?](../theories/failed/rare-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/rare_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/rare_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00069** (2/7 dates), p = 0.8691 (shuffle) and 0.9640 (rotation), verdict `FAIL`, and −0.00023 on the later dates. The [report](../theories/failed/rare-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Fourth pulse screen
 
 [T-1271](../theories/failed/fourth-pulse-screen.md) - [plan](fourth-pulse-screen-plan.md).
@@ -21953,6 +21997,17 @@ outcome, D, R, Z, 20 ms guard, annotated other-role opening, clear, bracket,
 thinned, first and second R times in ms (−1 if absent), probabilities B
 and B+R, and gain in nats. Use `awk '$1=="row" && $6!=$8' scores.txt`
 to inspect all disagreements between R and the target.
+
+## T-263
+
+[Does a more regular coda invite a quicker reply?](../theories/failed/regular-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/regular_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/regular_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00047** (1/7 dates), p = 0.9101 (shuffle) and 0.9221 (rotation), verdict `FAIL`, and +0.00089 on the later dates. The [report](../theories/failed/regular-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## Year decay
 
@@ -29372,6 +29427,23 @@ opportunity check fixes reference error at 1 ms and omits the
 target lag. Expect zero minimum travel time for all 11 targets
 and 50 masked controls at each onset rate. At 4 ms/s the opposite
 endpoint also fits 45 of the 50 controls.
+
+## Coda 1386
+
+[Report](../theories/failed/coda-1386.md) · [Plan](https://github.com/weals-theater/whales2human/blob/251216bdfc8bbe5eff0f866da83e6179ab03a89b/experiments/frozen-gap-directions-plan.md). Use Python 3.11+ and NumPy, from the repository root, with an existing external directory D. Locate the following three files outside Git. The only manual step is locating the files. Both scripts verify SHA-256.
+
+* DOM, [S01](../SOURCES.md#s01-dominica-dialogues), DominicaCodas.csv, Sharma et al. with CETI and DSWP, `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`.
+* IDCALL, [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas), IDcallR_SpermWhaleCodas.csv v2, Hersh et al. and WHOI Watkins, `9386f61bfe74cee4165578c5e8eac72eacee59613f7d54581c1a7d4395e5e7c4`.
+* SURVEY, [S28V](../SOURCES.md#s28v-caribbean-repertoires), rsos211737_si_002.xlsx v1, Vachon et al., DSWP and the survey teams, `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`. CC BY 4.0. Separate table terms unclear for S01 and S19.
+
+```sh
+python3 -IB experiments/coda_1386.py "$DOM" "$IDCALL" "$SURVEY" > "$D/frozen.log"
+python3 -IB experiments/coda_1386_check.py "$DOM" "$IDCALL" "$SURVEY" > "$D/direct.log"
+grep -E '^(form|primary) ' "$D/frozen.log" | diff -u - "$D/direct.log"
+grep -E '^(read|primary|close|shuffle|skip|target)' "$D/frozen.log"
+```
+
+Expect an empty diff on 31 lines. Dates lists each date used after filtering. Form reports length, template, count, days and fractions along learned, single, timing and adjacent directions. Primary, close, omit and drop give form count, total calls and four fractions in that order, equal forms first then weighted by calls. Omit removes the indicated date or year, drop one template. S19 gives 13 forms and .51628929 vs .41495114. S28V gives 16 and .41930873 vs .42645474. Shuffle reports supported draws and matches to both learned-minus-single gains. Both archives give 199 and 0. Tested on Python 3.14.6 and NumPy 2.5.5.
 
 ## Change code
 
