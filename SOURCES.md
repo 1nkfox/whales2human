@@ -54,6 +54,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @eugeneasib · [PR #284](https://github.com/DenisSergeevitch/whales2human/pull/284) | [T-284](theories/failed/count-order.md) | Reuse [S01](#s01-dominica-dialogues) on seven development dates and [S19A](#s19a-retagged-deployment) sw103a only for transfer. Use full recording keys, onsets, role labels, counts and intervals for focal attribution, nonoverlap and block selection. Score four count classes against local shuffles. No tables redistributed. Reused [W02 release flags](experiments/dive.py#L37-L47) for a [post hoc refit](theories/failed/count-order.md#suspected-tag-release) with 0 and 30 s margins on S01. No flag assigned to sw103a. |
 | 2026-12-20 | @ildarshidullin-png · [#152](https://github.com/DenisSergeevitch/whales2human/pull/152) | [T-152](theories/failed/dialogue-history.md) | Reuse [paired opening inputs](theories/current/paired-opening.md) from [#62](https://github.com/DenisSergeevitch/whales2human/pull/62). Use [S01](#s01-dominica-dialogues) development roles with simultaneous tags for credit checks, [S19A](#s19a-retagged-deployment) sw103a focal and Whale labels, [S04](#s04-may-recordings) May sheets and [S05](#s05-birth-encounter) birth segment roles. Rebuild starts and four cumulative click counts to forecast the next opening from three earlier ones. No audio or source rows distributed. |
 | 2026-12-20 | @vezmenov · [#58](https://github.com/DenisSergeevitch/whales2human/pull/58) | [T-58](theories/current/spectral-entry.md) | Reuse [S06](#s06-depth-and-posture) from W02 and [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Match [S58B](#s58b-spectral-labels) labels and timing types to pressure, pitch and starts on eight dates. |
+| 2026-12-20 | @eugeneasib · [PR #319](https://github.com/DenisSergeevitch/whales2human/pull/319) | [T-319](theories/current/interference.md) | Reuse [S01](#s01-dominica-dialogues) from W03 on seven development dates for local roles, credit checks, counts, onsets and intervals. Reconstruct interior clicks and rotate relative positions. Reuse [S19A](#s19a-retagged-deployment) from [T-37](theories/current/entry-motion.md) separately for sw103a and to check indexed IPI values on seven overlapping tags joined by tag, onset, count and active intervals. No tables redistributed. |
 | 2026-12-20 | @ildarshidullin-png · [#215](https://github.com/DenisSergeevitch/whales2human/pull/215) | [T-215](theories/failed/spectral-change.md) | Reuse [S19A](#s19a-retagged-deployment) across tags for focal credits, gaps and pulses, [S58B](#s58b-spectral-labels) for names and duration, [S182C](#s182c-click-spectra) for within-series changes after [#182](https://github.com/DenisSergeevitch/whales2human/pull/182). Check simultaneous views on [S04](#s04-may-recordings) from [#202](https://github.com/DenisSergeevitch/whales2human/pull/202) with reversed and swapped comparisons. |
 | 2026-12-20 | @DenisSamilton · [#18](https://github.com/DenisSergeevitch/whales2human/pull/18) | [T-18](theories/failed/acceleration.md) | Reuse [W02](discoveries/dive.md) sources. [S01](#s01-dominica-dialogues) roles, click times and recent starts aligned to [S06](#s06-depth-and-posture) acceleration, depth and pitch on [seven tags](experiments/README.md#recipient-acceleration). Tested the fixed +25% adjustment on 64 fast openings and fitted the effect using all 376 eligible cases. [S18](#s18-tag-fields) for field meanings. Replayed W02 on all 12 tags as a check. |
 | 2026-12-20 | @vezmenov · [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) | [T02](theories/current/paired-opening.md) | Use [S01](#s01-dominica-dialogues) development and [S04](#s04-may-recordings) launch sheets from W03 plus [S19A](#s19a-retagged-deployment) from [#19](https://github.com/DenisSergeevitch/whales2human/pull/19). Predict second clicks. Check anonymous starts in [S05](#s05-birth-encounter) from W01 and [S62R](#s62r-remote-codas), with a waveform check on S62R. |
@@ -236,6 +237,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater · [#303](https://github.com/DenisSergeevitch/whales2human/pull/303) | T02 · [Two receivers and one intervening click](theories/failed/phase-witness.md) | Reuse of [S01](#s01-dominica-dialogues) by Sharma et al., DSWP and CETI for onsets, local roles and intervals on sw119a/b, sw078a/c and sw090a/b. Use [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) clocks and [#295 by @antonakulov](https://github.com/antonakulov/whales2human/blob/18f31854079c0849fc704de42e6926232c8d04a3/theories/current/ntp-rangefinder-controls.md) for three reported drift magnitudes in sensitivity checks only. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#309](https://github.com/DenisSergeevitch/whales2human/pull/309) | [T-309](theories/failed/turn-sign.md) | Reuse [T-49](theories/current/convergence.md) pairs. [S01](#s01-dominica-dialogues) from Sharma et al. supplies onsets, roles and four opening intervals. [S06](#s06-depth-and-posture) from Jacobs et al. supplies 10 Hz heading in radians, pitch and pressure coverage. [S19A](#s19a-retagged-deployment) from Assayag et al. checks the roles on both recorders. No raw files distributed. |
 | 2026-12-20 | @kotinder · [#314](https://github.com/DenisSergeevitch/whales2human/pull/314) | [T-314](theories/failed/sequence-heldout.md) | Reuse [S19A](#s19a-retagged-deployment) and its public notebook at commit aab40e2 for the sequence-vector definitions and split check. Build 411 non-overlapping focal-to-nonfocal pairs; fit date-held-out ridge models and a future-sequence placebo. No source table or source code redistributed. |
+| 2026-12-20 | @Waland2 · [#320](https://github.com/DenisSergeevitch/whales2human/pull/320) | [T-320](theories/failed/age-distance.md) | Reuse [T-237](theories/failed/newborn-contact.md) inputs and clock estimates. [S05](#s05-birth-encounter) field ages and five-click spans on 282, 283 and 292 against [S237M](#s237m-newborn-contacts) individual distances (4E) and sample times (S8D). |
 | 2026-12-21 | @antonakulov, [#597](https://github.com/DenisSergeevitch/whales2human/pull/597) | [T-597](theories/current/coarticulation-depth-audit.md) | Reuse [S58B](#s58b-spectral-labels) `codamd.csv` and newly audit `focal-coarticulation-metadata.csv` (1,097 rows, SHA-256 `2033d4a9eb7a008ce369b613d637b365f704a9b4295db989204623f019d90f22`) alongside `PhonologyCodaVowel.R` (lines 211 to 265) from pinned commit `be751b8761c87813754dba10ad7068a9e71367c0`. Reuse [S81A](#s81a-april-annotations) `Shane_Annotations.xlsx` (`codaNUM2018`, `REC`, `Date`, `Bout`, `TsTo`, `Duration`) for exact 1,097/1,097 deployment and bout linkage. Reuse 19 [S06](#s06-depth-and-posture) v2 `.mat` sensor files (18 at 10.0 Hz plus `sw16_134aprh13.mat` at 12.5 Hz; all 22 SHA-256 digests verified in `experiments/coarticulation_depth_audit.py`) for causal past-only depth, trailing 5 s `dp/dt`, and `pitch`. No source tables, audio, or sensor traces redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
@@ -336,6 +338,17 @@ Export the active sheet after the title. Same file as
 [T03](theories/current/birth-layers.md) checks an exact CSV export
 from row two onward and compares gaps using TfS, SegmentWhale,
 Recording and 39 interval fields. Same annotations and terms.
+
+[T-320](theories/failed/age-distance.md) reuses Aluma et al. (2026),
+[family history, Figure 2 and post-birth timeline](https://pmc.ncbi.nlm.nih.gov/articles/PMC13022504/#Fig2)
+for age classes, birth time and pilot-whale context. Use Figure 6 via
+[T-237](experiments/newborn-contact-plan.md) for approximate origins.
+Use the same workbook and CSV above, Recording, TfS and up to 39 gaps in
+CETI23-282, 283 and 292 to reconstruct prefixes and flag competing
+marks. No separate workbook license assumed. No source rows included.
+The fractional clock check follows @TeaOwl’s
+[T-322](https://github.com/DenisSergeevitch/whales2human/pull/322)
+timing question with a separate implementation for relative distance.
 
 ## S06 Depth and posture
 
@@ -998,6 +1011,13 @@ SHA-256 `8362ef3aa5ee34d59798df95f318f57b873a36b1113f38ebe309c3f3eccd8df0`.
 counts and missing observations in Figure S8D, page 30 of the PDF.
 See Methods for the 20-pixel rule. Same 8 July 2023 birth as S05.
 No raw tracks, photographs or recordings included.
+
+[T-320](theories/failed/age-distance.md) reads filled markers
+from Figure 4E (page 16) for the projected distance of each named
+whale to the newborn and Figure S8D (page 30) for the video time
+scale. [Calibration and independent check](experiments/README.md#age-and-distance-to-a-newborn).
+Same accepted version and encounter as T-237. Only derived errors
+and selected examples are reported.
 
 ## S117A Azores audit
 
