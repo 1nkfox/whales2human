@@ -801,3 +801,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-21 · @alitsvin · [#661](https://github.com/DenisSergeevitch/whales2human/pull/661) · No discovery changed. [Two feeding buzz marks](theories/failed/double-buzz.md) missed the 1 m target on one reused encounter.
 
+*Reviewed 2026-12-21 in [#662](https://github.com/DenisSergeevitch/whales2human/pull/662). No discovery changed. The [heading audit](theories/failed/heading-audit.md) missed its switch threshold on development. The original turn study already scored 3D direction. No progress change.*
+

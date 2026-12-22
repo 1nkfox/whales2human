@@ -15499,3 +15499,52 @@ Expect 19 improvements in 36, MAE 11.74872 vs 11.48978 m.
 Each triple lists the recipient row followed by donors in tag order,
 counting the header as one. Negative gains identify all 17 misses.
 
+## Heading audit
+
+[Plan](heading-audit-plan.md) · [Report](../theories/failed/heading-audit.md)
+· [Additional checks](heading-audit-checks.md). Python 3.11+, NumPy
+and SciPy. Save the original [S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV at `$D/S19A/roles.csv` and the [S06 v2](../SOURCES.md#s06-depth-and-posture)
+MAT files under `$D/S06`. Use `sw14_114bprh10.mat` and
+`sw14_119bprh10.mat`, plus `sw15_` with 078a, 085a and 090b and the
+same suffix. For `--later` add 091a, 097a and 100b from 2015 and
+`sw16_133aprh10.mat`, `sw16_134aprh13.mat`. SHA-256 checks in
+[the script](heading_audit.py), [inputs](inputs.sha256) and
+[the later list](recipient-pace.sha256). No manual calls.
+
+```sh
+python3 -I experiments/heading_audit.py "$D/S19A/roles.csv" "$D" --details --later
+```
+
+Expect **19/159** and **24/73** strict winner switches at zero shift.
+Without `--later` only development runs. Source selection counts are
+by tag. Development / later totals are 1,048 / 430 series with
+6,014 / 2,547 located clicks. Exclude 391 / 174 by role, 22 / 5 by
+prefix, 332 / 102 by competing marks, 0 / 1 by coverage, and 144 / 75
+by the ten-second lockout. The retained cases span 51 / 30 REC labels.
+Use at most 40 available gap columns, including for competing marks.
+
+Use S19A times including [133a](../theories/failed/recipient-pace.md#may-12-clock-check),
+file time from sample zero at 10 Hz (12.5 on 134a). Skip the last
+minute, start before 21 s, and data from 30 s before suspected
+releases in [recipient_turn.py](recipient_turn.py). Require finite
+samples in each direction window and horizontal mean length ≥10⁻¹⁰.
+Use prior turns over 10 s, the preceding 10 s and latest 2 s, last
+pitch and its absolute value, log of one plus nonnegative depth,
+ten-second depth rate and focal and nonfocal onset counts on tag in
+the preceding 20 s before click one. Refit changes all turn features
+and target, retaining posture and context. Use training population
+scales, ridge penalty 10, unpenalized intercept and clip to 0–180°.
+
+`date` prints shift, tag, count, slow, steep, wide, wide steep, switches,
+steep switches, refit switches, ties for axis, heading and refit, then
+the two errors in each contest. Summary means give switch, steep switch,
+wide and refit switch rates then the six errors and steep share.
+`audit totals` gives steep, switches, steep switches, axis cue wins,
+switches toward cue and toward history, margin switches and wide
+switches. `--details` gives shift, tag, source line, slow flag, initial
+absolute pitch, axis and heading turns, two original and two refit
+predictions. Independent integer timing, complex horizontal means,
+haversine angles and SVD regression matched all 696 rows across three
+offsets to within 10⁻⁸ degrees on the same data.
+

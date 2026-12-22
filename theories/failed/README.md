@@ -285,5 +285,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-657 · Pulse shape orders the endpoints better than level](endpoint-pulse.md) | 75/131 vs 77/131 on 23 May. | Shape order reversed across tags for seven of 12 candidate matches. |
 | [T-658 · One row becomes two](row-splice.md) | No exact join among 181 missing whole matches. Only one eligible by count and pause. | Localize the two marks that change the overlap sign. |
 | [T-660 · Calibrated lag windows](lag-window.md) | Extrapolating two prior offsets missed 12/36 later marks vs 6/36 for holding the last offset. | Check per-date coverage on new synchronized pairs with independent source paths. |
+| [T-662 · Heading audit](heading-audit.md) | Target substitution switched 8.35% of winners by date, below 10%, then 32.73% later. | Match initial tilt and tempo. Keep axis turns distinct from heading. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
