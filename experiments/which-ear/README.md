@@ -9,6 +9,7 @@ python3 -I experiments/which-ear/score.py "$D/retagged/codas.csv" "$D/S06" --pla
 python3 -I experiments/which-ear/score.py "$D/retagged/codas.csv" "$D/S06" --real
 python3 -I experiments/which-ear/check.py "$D/retagged/codas.csv" "$D/S06"
 python3 -I experiments/which-ear/moment.py "$D/retagged/codas.csv" "$D/S06"
+python3 -I experiments/which-ear/under.py "$D/retagged/codas.csv" "$D/S06"
 ```
 
-Expect a roll of −0.28 degrees with p 0.6731, a turn of −1.53 with p 0.2297 and E3 at 1.075 against 0.777. Each takes a few seconds.
+Expect a roll of −0.28 degrees with p 0.6731, a turn of −1.53 with p 0.2297 and E3 at 1.075 against 0.777. `under.py` leaves out the surface and gives E3 at 0.609 against 0.768. Each takes a few seconds.

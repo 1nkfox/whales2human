@@ -1,6 +1,6 @@
 # T-1406 · Does a listening whale favor one ear?
 
-**No common side was seen, and only large movements are excluded.** After another whale's call the wearer of a tag did not roll or turn to one side more than at other times. A lean of 15 degrees or a turn of 10 degrees after every call would have shown. A lean of 5 degrees would mostly have been missed. Each whale leaned a little to a side of its own, but not only at calls.
+**No common side was seen, and only large movements are excluded.** After another whale's call the wearer of a tag did not roll or turn to one side more than at other times. A lean of 15 degrees or a turn of 10 degrees after every call would have shown. A lean of 5 degrees would mostly have been missed. An apparent side of its own in each whale came from moments at the surface.
 
 2026-12-22 · exploratory, on spent dates · @boris-timofeenko · [#1406](https://github.com/DenisSergeevitch/whales2human/pull/1406) · [Plan](../../experiments/which-ear/plan.md) frozen in [defb445](https://github.com/boris-timofeenko/whales2human/commit/defb445a111af448c196e52a48e5d961dfb0972e) before any roll or turn was compared with a call · [Output](../../experiments/which-ear/results/)
 
@@ -26,7 +26,17 @@ A second program with matched moments, medians and sign flips finds no common si
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Size of the side | 1.02 | 1.35 | .89 | 1.07 | 1.23 | 1.07 | .86 | .96 | .84 | .97 | .87 |
 
-The values are uneven, and the call itself does not stand out. That fits a side that belongs to what the whale is doing in the minutes when calls are made. It does not fit a reaction to the call.
+The values are uneven, and the call itself does not stand out. It does not fit a reaction to the call.
+
+**The surface explains E3.** Later we found that a tag at the surface [lists few of the calls around it](https://github.com/DenisSergeevitch/whales2human/pull/1487). Moved calls fall on such moments and real ones rarely do. We scored again with the tag at 2 m or deeper throughout, which was not planned:
+
+| Under water only | Calls of others | Own calls |
+| --- | --- | --- |
+| E1. Roll | −0.2 degrees (−2.0 to +1.5), p = .79, 14 dates | +0.6 (−1.6 to +3.0), p = .60 |
+| E2. Turning | −1.6 degrees (−5.1 to +1.5), p = .35, 7 dates | −0.5 (−3.4 to +2.1), p = .73 |
+| E3. A side of its own | .61 against .77, p = .91 | .60 against .77, p = .89 |
+
+The answer to E1 and E2 stays the same. E3 is gone.
 
 ## What this excludes
 
