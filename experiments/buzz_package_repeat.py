@@ -193,11 +193,11 @@ def summarize(events, label, prefix, coefficients):
     if pairs:
         equal = np.mean(list(pairs.values()), axis=0)
         print(f"Equal pairs H/C/F {equal[0]:.9f} {equal[1]:.9f} {equal[2]:.9f}; "
-              f"C−F {equal[1]-equal[2]:+.9f}")
+              f"C-F {equal[1]-equal[2]:+.9f}")
     if len(pairs) >= 2:
         for omit in pairs:
             loss = np.mean([value for pair, value in pairs.items() if pair != omit], axis=0)
-            print(f"Omit {omit}: C−F {loss[1]-loss[2]:+.9f}")
+            print(f"Omit {omit}: C-F {loss[1]-loss[2]:+.9f}")
 
 
 def main():

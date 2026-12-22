@@ -175,7 +175,7 @@ def main():
                 print(f"{label} pair {pair} cue {cue}: {sum(ys)}/{len(ys)}")
         losses = [mean(totals[model]) for model in ("H", "C", "F")]
         print(f"{label} H/C/F {losses[0]:.9f} {losses[1]:.9f} {losses[2]:.9f}; "
-              f"C−F {losses[1] - losses[2]:+.9f}")
+              f"C-F {losses[1] - losses[2]:+.9f}")
     print("All cohort, outcome and forecast comparisons passed.")
 
 
