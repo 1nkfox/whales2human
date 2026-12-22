@@ -118,3 +118,5 @@ Two explanations are left for S19A: wrong labels, or a whale that holds back onl
 - **Reading.** Upper limit below 5.4: **too few wrong labels here**. Lower limit at least 5.4: **enough wrong labels here**. Otherwise **undecided**.
 
 It is one whale in two hours, with more overlapping codas than usual. So it can tell what the near codas are there, not on the other tags.
+
+**Correction to the plan above.** "The earlier pages compare it with 1" is not true of all. [T-1132](../theories/current/own-cycle-recount.md) and [T-1059](../theories/failed/audio-caller-check.md) had printed medians from 1.06 to 1.16 without a response.
