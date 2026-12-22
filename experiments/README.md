@@ -14860,6 +14860,24 @@ placebo windows, ratio 0.878, by stratum 5.351, 0.577 and 0.512. Part 3,
 post hoc: matched expectation, sonar 0.998, no-sonar 0.593, placebo 0.911.
 About 11 s each. No manual steps.
 
+## When did the approach to a feeding depth begin?
+
+[T-481 · #1781](https://github.com/DenisSergeevitch/whales2human/pull/1781)
+· [Clocks](layer-clocks-plan.md) · [Exact ties](layer-ties-plan.md)
+· [Entries and prior movement](layer-entry-plan.md) · [Results](../theories/current/layer-clocks.md)
+
+Use Python 3.11+ with NumPy, pandas and rdata. Keep Wensveen et al.'s
+[S160W supplement](../SOURCES.md#s160w-norway-2019-paired-tags) outside
+the clone. Both programs check the file digest.
+
+```sh
+python3 -I experiments/layer_clocks.py "$D/S160W/Supplementary_data.Rdata" --details --ties
+python3 -I experiments/layer_entries.py "$D/S160W/Supplementary_data.Rdata" --details --approach
+```
+
+Expect 4,379 and 1,736 lines. Two of four pairs meet coverage.
+Across the four pairs 61 of 130 runs start with a band entry.
+
 ## Staying near a feeding depth
 
 [T-481 evidence](../theories/current/layer-stay.md) · [plan and transfer decision](layer-stay-plan.md)
