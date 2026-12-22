@@ -358,6 +358,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1519 · Grouping four marks and naming both tracks](id-joint.md)
 
+[T-1660 · Cross-date waveform agreement](id-pulseshape.md)
+
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
 [T-1510 · Sensitivity to passband changes](id-response.md)
