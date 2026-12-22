@@ -2542,3 +2542,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
 
+*Reviewed 2026-12-22, PR pending. No discovery changed. [Closing word](theories/failed/closing-word.md) asks whether one kind of coda from another whale is followed by the listener's silence. None was (28 silences after 460 heard codas, p = .80). No progress check moves.*
