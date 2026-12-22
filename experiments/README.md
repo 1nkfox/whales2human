@@ -33079,6 +33079,39 @@ Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB
 - **Largest push left.** Data sets with a beat no larger than the real one: 20.5% at 3.00 ms, 13.5% at 3.25 ms, 10.5% at 3.50 ms, 6.0% at 3.75 ms, 2.5% at 4.00 ms.
 - **Audio.** 111 clicks in the first three minutes of 16 July, identical to the table.
 
+## After another whale's coda
+
+[Plan](hawaii-coda-effect-plan.md) · [scorer](hawaii_coda_effect.py) · [second scorer](hawaii_coda_effect_check.py) · [held-out clicks as text](hawaii-coda-effect-clicks.txt) and their [reader](hawaii_coda_effect_tables.py) · [detections, wiring and what was left out](hawaii-coda-effect-detections.csv) · [recorded outputs](hawaii-coda-effect-checks.md) · [result](../theories/current/hawaii-coda-effect.md).
+
+**Held-out dates, from this repository alone.** The text holds the time and direction of every click on the 26 dates, no audio. With `D` an absolute path outside the repository:
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3
+P="$D/env/bin/python"
+"$P" -I experiments/hawaii_coda_effect.py "$D/coda" --test
+"$P" -I experiments/hawaii_coda_effect_check.py "$D/coda" --test
+"$P" -I experiments/hawaii_coda_effect_tables.py "$D/coda"
+"$P" -I experiments/hawaii_coda_effect.py "$D/coda" --held-out --gate
+"$P" -I experiments/hawaii_coda_effect.py "$D/coda" --held-out
+"$P" -I experiments/hawaii_coda_effect_check.py "$D/coda" --held-out
+```
+
+Expect 42 tables and 101,428 clicks, 4.5 expected bouts, then 2 bouts and "READING: too few cases". Each command takes under a minute.
+
+**Development dates.** Fetch the click tables into `$D/S08K` as in [Side by side](#side-by-side), then:
+
+```sh
+"$P" -I experiments/hawaii_coda_effect.py "$D/S08K" --procs 2
+"$P" -I experiments/hawaii_coda_effect.py "$D/S08K" --power 200 --procs 2
+"$P" -I experiments/hawaii_coda_effect.py "$D" --mix --moves 499 --procs 2
+"$P" -I experiments/hawaii_coda_effect_check.py "$D/S08K" --moves 499
+```
+
+Expect 77 bouts, 152 pairs, −0.0019 and p 0.8410. A few minutes each.
+
+**From NOAA's audio.** The clicks come from `clicks()` in [array_codas.py](array_codas.py), unchanged, on each minute at 50 kHz with 1.5 s of its neighbours, using the pair, far hydrophone (counted from 0) and ratio in the list of detections. Clicks with a high-frequency share of 0.3 or more are dropped. [beat_clicks.py](beat_clicks.py) does the same for the development dates. The scripts that chose the wiring for the other dates are not in the repository, so that step cannot be repeated from here.
+
 ## Fourth click outside the launch comparison
 
 [T-28](../discoveries/fourth-click-new-encounters.md) scores the W04 rule, frozen in [w04-transfer-plan.md](w04-transfer-plan.md), on Caribbean recordings outside the published W04 launch comparison. It also counts why the Mediterranean collection cannot test W01 or W04. Put each download in its own folder under `$D/downloads/`.
