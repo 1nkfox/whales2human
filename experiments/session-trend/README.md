@@ -10,6 +10,9 @@ python3 -I experiments/session-trend/score.py "$D/S02.csv" "$D/S782M.csv" "$D/S0
 python3 -I experiments/session-trend/check.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv"
 python3 -I experiments/session-trend/order.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv" "$D/S28V.xlsx" "$D/S19A.csv"
 python3 -I experiments/session-trend/ordered.py "$D/S02.csv" "$D/S782M.csv" "$D/S01.csv"
+python3 -I experiments/session-trend/blocks.py "$D/S01.csv" "$D/S82R.xlsx"
 ```
+
+`blocks.py` was added after review and also needs the workbook of [S82R](../../SOURCES.md#s82r-recording-identifiers). It gives 48.1 against 62.9 ms.
 
 Expect −1.1% with p 0.3395 for the Pacific, +23.1% for clicks off Dominica, and a ratio of 0.14 for Dominica 2005 to 2010. Each takes under a minute.

@@ -18,7 +18,14 @@ Calls in time order go to a call with fewer clicks about as often as shuffled ca
 | **S28V `FULL` 2005 to 2010**, the same recordings | 51 | **0.15** | **49** |
 | S28V `FULL`, other years | 90 | 0.56 to 0.80 | 13 |
 
-One day of 2010 begins 5, 5, 5, 7, 7, 8, 8, 8, 8, 9, 9 and then starts again at 4, 5, 5. So `codaNUM2018` and the row number are no clock for 2005 to 2010. "The previous call", "two calls in a row" and "early or late in the day" mean nothing there. Counts, shapes and dates are not affected. A search of the merged programs for this use found no certain case. It was a search by keywords and not a reading of all of them.
+One day of 2010 begins 5, 5, 5, 7, 7, 8, 8, 8, 8, 9, 9 and then starts again at 4, 5, 5. So **the order across different numbers of clicks is not time** in 2005 to 2010, and "early or late in the day" cannot be read from it. Counts, shapes and dates are not affected.
+
+**Within one number of clicks the order is unverified, and it is not random.** In 297 groups of one date, unit, recording, type and number of clicks, neighbors differ in length by 48 ms and shuffled calls by 63 ms (p = .005). @DenisSergeevitch [found this in review](https://github.com/DenisSergeevitch/whales2human/pull/1459) with his own grouping (279 groups, 52.6 against 79.1 ms). It could be time order, or calls of one whale listed together. The first version of this page said that two calls in a row mean nothing there. That was too strong.
+
+Two merged studies score neighboring keys of these years. Both say that the key is no clock.
+
+- [T-815](../current/coda-815.md) names sorting as a possible cause. It uses five-click calls only, so the sorting by number of clicks cannot have made its result. What its neighbors share, time or a caller, stays open.
+- [T-764](../current/anonymous-rhythm.md) also uses five-click calls only and scores runs of identified calls. The same holds. Neighbors in its list may have had other calls between them in time.
 
 My own [T-1388](../current/last-gap.md) used catalogue order in the Pacific and the Mediterranean only.
 
