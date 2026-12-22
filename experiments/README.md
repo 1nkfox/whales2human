@@ -4898,3 +4898,37 @@ Tested with Python 3.12. The [plan](pace-following-plan.md) fixes the tags, elig
 Earlier version (`--no-screen`, first published): 494 retained, 0 duplicate. Gain −0.000423 (4/7, coefficient 7/7). Shuffle q95 +0.000721, with 283/1,000 at least as good. Without 2015-03-02 −0.001422 (3/6). Placebo unchanged. Power +0.015891 (6/7). S05 coefficient +0.020667, gain −0.001871 (7/17). Split shuffle median +0.087, with 123/1,000 at least as large (now +0.088 and 125/1,000 with the corrected median). `VERDICT: fails`.
 
 `--details` lists every development event with its S01 row (header = 1), caller role, P, Q, T and the activity count. The checker prints the same counts (including the 109 disputed rows and 3 dropped events), per-date MSEs, S05 gains and the pooled observed split (0.926854 vs 1.030962, difference 0.104107; `--no-screen` 0.926950 vs 1.030556) to six decimals, with and without the screen.
+
+## T-218 Fixed starts
+
+Use the 27 unchanged [S04 launch worksheets](#other-recordings) in
+S04 under an external directory D. Download the pinned [S01](../SOURCES.md#s01-dominica-dialogues)
+and [S19A](../SOURCES.md#s19a-retagged-deployment) files there. Python
+3.11+ with xlrd 2.0.2. No manual labels or repository dependencies
+beyond inputs.sha256. The later sample reader follows #213.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/roles.csv"
+python -I experiments/fixed_roles.py "$D" --rows
+```
+
+See [plan](fixed-roles-plan.md) and [result](../theories/failed/fixed-roles.md).
+Pair lines give date or tag, recording, two source rows including
+header, observed role change and exact change probability. Date and
+total lines give recordings, codas, eligible pairs, variable pairs,
+observed changes, expected changes and the add-one upper tail.
+Ordered lines give recordings permitting only zero shift, variable
+pairs and mean changes. Expect 107 vs 134.5814 later and 672 vs
+922.9556 on development dates at zero buffer. The script repeats
+with 0.2 s clearance and without two disputed sheets.
+
+For [nearby delays](../theories/failed/fixed-roles.md#nearby-delays-with-every-role-and-time-intact)
+append `--nearby` to the same command. Cell lines list date, recording,
+matching rule, anchor role, intervening count, early, central and late
+lists of (anchor row, target row, role change), then the exact control
+fraction. Summary columns after the rule are central pairs after ties,
+central and neighboring tie exclusions, supported pairs, distinct
+controls, observed changes, matched mean count and difference in
+fractions. Expect 96 versus 105.95522 on 264 later pairs and 609
+versus 731.13930 on 1,400 earlier pairs with either side allowed.
