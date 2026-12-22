@@ -120,39 +120,67 @@ def ceiling(d):
         "ordered", ordered, gain(ordered), "increment", gain(ordered)-gain(common))
 
 
-def rotations(d, observed):
+def rotations(d, observed, *, contiguous=False):
     rng = np.random.default_rng(271)
     draws = np.zeros(1999)
     mixed = 0
     sizes = d.groupby("group").size()
-    for _, g in d.groupby(["B", "hour"]):
+    if contiguous:
+        # B row numbers advance by one per minute on these verified tracks.
+        d = d.sort_values(["B", "br"])
+        gaps = d.groupby(["B", "hour"]).br.diff().ne(1)
+        blocks = d.groupby(gaps.cumsum())
+    else:
+        blocks = d.groupby(["B", "hour"])
+    for _, g in blocks:
         x = g.X.to_numpy()
         mixed += len(x) if np.ptp(x) else 0
         values = [np.roll(x, k) @ g.saving.to_numpy() for k in range(len(x))]
         draws += rng.choice(values, len(draws)) / (len(sizes)*sizes[g.group.iloc[0]])
     hits = (draws >= observed - 1e-12).sum()
+    log("post hoc contiguous" if contiguous else "primary hourly", len(blocks), "blocks")
     log("mixed minutes / rotations mean / >= observed / tail", mixed, draws.mean(), hits, (hits+1)/2000)
     return (hits+1)/2000
 
 
 def clocks(views):
-    grid = []
-    for group in views[0].group.unique():
-        frames = [d[d.group == group].set_index(["B", "br"], verify_integrity=True)
-                  for d in views.values()]
-        idx = frames[0].index.intersection(frames[1].index).intersection(frames[2].index)
-        ref = frames[1].loc[idx]
-        gains = []
-        for shift, frame in zip(views, frames):
-            g = frame.loc[idx]
-            assert ref.Y.equals(g.Y)
-            gains.append(g.gain.mean())
-            log("clock / pair / common / changed cue row, flag, miss / gain", shift, group,
-                len(g), *(g[k].ne(ref[k]).sum() for k in ["ar", "X", "miss"]), gains[-1])
-        grid.append(gains)
-    totals = np.mean(list(itertools.product(*grid)), axis=1)
-    log("clock gains min / max / positive", totals.min(), totals.max(), (totals > 0).sum())
-    return totals.min()
+    frames = {s: d.set_index(["B", "br"], verify_integrity=True) for s, d in views.items()}
+    idx = frames[0].index.intersection(frames[-15].index).intersection(frames[15].index)
+    ref = frames[0].loc[idx]
+    examples = [frames[0].gain.idxmin(), frames[0].gain.idxmax()]
+    grid = {}
+    for shift, frame in frames.items():
+        g = frame.loc[idx]
+        assert ref.Y.equals(g.Y)
+        # Integer counts and 40 neighbours give CDF steps in units of 1/320
+        # after the quarter spread. One score unit is (1/320)**2 strokes.
+        units = (g.gain * 320**2).round()
+        np.testing.assert_allclose(g.gain, units / 320**2, atol=1e-12, rtol=0)
+        flipped = (ref.gain * 320**2).round() * units < 0
+        changed = g[["ar", "X", "miss"]].ne(ref[["ar", "X", "miss"]])
+        log("clock / common / changed cue row, flag, miss / strict reversals",
+            shift, len(g), *changed.sum(), flipped.sum())
+        if shift:
+            show = examples.copy()
+            if flipped.any():
+                show.append((g.gain - ref.gain).abs()[flipped].idxmax())
+            show.extend(g.index[(g.X == 1) & (units == 0)])
+            cols = ["A", "ar", "X", "lag", "Y", "C", "F", "gain"]
+            table = pd.concat({"nominal": ref.loc[show, cols], "shifted": g.loc[show, cols]})
+            log("published examples, largest strict reversal and marked ties at", shift,
+                table.to_string(float_format="%.10f"), sep="\n")
+        means = g.groupby("group")[["gain", "F", "H", "always"]].mean()
+        changes = changed.assign(reversals=flipped).groupby(g.group)
+        counts = changes.sum().assign(common=changes.size())
+        log("clock", shift, "by pair", counts.join(means).to_string(), sep="\n")
+        for pair, row in means.iterrows():
+            grid.setdefault(pair, []).append(row.to_numpy())
+    # Choose one offset per pair, with the same B minutes at each offset.
+    totals = np.mean(list(itertools.product(*grid.values())), axis=1)
+    gain, f, h, always = totals.T
+    log("clock gains min / max / positive", gain.min(), gain.max(), (gain > 0).sum())
+    log("clock combinations / F beats H / F beats always", len(gain), (f < h).sum(), (f < always).sum())
+    return gain.min()
 
 
 def instruments(tags):
@@ -220,6 +248,8 @@ def main():
     tags = source["read"](args.folder, True)
     views = {s: score(train, windows(tags, source["base"]["TEST"], s)) for s in (-15, 0, 15)}
     report(views[0], clocks(views))
+    assert all((np.diff(tags[b].row) == 1).all() for b in views[0].B.unique())
+    rotations(views[0], views[0].groupby("group").gain.mean().mean(), contiguous=True)
     instruments(tags)
     if args.details:
         views[0].to_csv(sys.stdout, index=False, float_format="%.14g", lineterminator="\n")

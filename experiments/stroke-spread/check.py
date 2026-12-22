@@ -20,6 +20,13 @@ def read(path, digest, fields):
     df["time"] = (seconds * 10).round().astype("int64")
     assert (df.time - seconds * 10).abs().max() < 1e-4
     df["use"] = data["fitBool_baseline"] if "ind" in fields else m.Session.eq("Baseline")
+    if "ind" in fields:
+        # Use the full track, including the session rows omitted by the fit mask.
+        assert m[["SEL_max_incr", "NS", "TS"]].notna().all().all()
+        session = (m.SEL_max_incr > 0) | m.NS
+        first = df.time.where(session).groupby(df.tag, observed=True).transform("min")
+        df["before"] = first.isna() | (df.time < first)
+        df["pulse"] = m.TS
     for day, stop in [("182", "2017-07-01 22:18"), ("186", "2017-07-06 04:12")]:
         cutoff = pd.Timestamp(stop, tz="UTC").timestamp()
         df.loc[df.tag.str.startswith("sw17_" + day) & (seconds > cutoff), "use"] = False
@@ -123,6 +130,20 @@ def recount(train, test):
           np.sum((common - f) * (a*(common + f) + b)))
 
 
+def before_sessions(test, late):
+    """Post hoc restriction of the scored forecasts. Never refit or rematch."""
+    a, b = late.loc[test.ar], late.loc[test.br]
+    keep = a.before.to_numpy(bool) & b.before.to_numpy(bool)
+    pulse = a.pulse.to_numpy(bool) | b.pulse.to_numpy(bool)
+    pairs = test[keep].groupby("pair")
+    assert pairs.ngroups == test.pair.nunique()
+    means = pairs[["H", "C", "F", "always", "gain"]].mean()
+    print("before first session / marked cue minutes / with test pulse on either row",
+          keep.sum(), test.loc[keep, "X"].sum(), (keep & pulse).sum())
+    print(means.assign(n=pairs.size(), marked=pairs.X.sum()).to_string(float_format="%.10f"))
+    print("equal pairs before first session", means.mean().to_string(float_format="%.10f"), sep="\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
@@ -140,6 +161,7 @@ def main():
     test = cases(late, [("19", p.split()) for p in pairs])
     print("training", train.groupby("pair").size().to_dict(), "test", len(test))
     recount(train, test)
+    before_sessions(test, late)
     tags = late[late.tag.isin(["sw19_248a", "sw19_248b"]) & (late.depth >= 100)]
     both = tags.pivot(index="time", columns="tag", values="strokes").dropna()
     print("248 differences >=2, total", (np.abs(np.diff(both.to_numpy())) >= 2).sum(), len(both))
