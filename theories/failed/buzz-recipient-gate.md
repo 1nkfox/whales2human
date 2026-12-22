@@ -77,3 +77,68 @@ forecasting marks on distinct wearers. It cannot identify a recipient
 of a particular sound. Shared prey, dive phase and ongoing hunting
 remain plausible. Test a frozen comparison on new nearby pairs with
 synchronized direct arrivals and continuous behavior and prey records.
+
+## 22 December 2026 · Method details recorded after scoring
+
+The frozen comparison is unchanged. The implementation inherits these
+definitions from the [archive reader](../../experiments/buzz-direction/score.py),
+[T-547](../../experiments/buzz-within/score.py) and
+[#1208](../../experiments/buzz-placement/score.py).
+
+- **Read each stream.** Identify a deployment by the final four
+  characters of the source tag ID. Use each original table row number
+  as a locator and the archived UTC minute start as the origin. For
+  S148M, use `Tag_ID`, `Start_UTC`, `depth_first`, `fl_rate`,
+  `Session == "Baseline"` and `nBUZZ` capped at 1. For S160W use
+  `ind`, `datetime`, `depth_first`, `fluken`, `fitBool_baseline`
+  and `BUZZ_pres`. Treat missing masks as false. Reject ambiguous
+  tag IDs or nonbinary observed flags. Convert seconds to integer
+  tenths only when within .0001 of the original value in tenths, and
+  require exactly 600 ticks between adjacent rows. Apply no additional
+  recording-origin correction. Only the frozen deployment list
+  enters comparisons. Keep each sequence intact across midnight.
+- **Issue and screen.** At B index i use B's first depth at i (at least
+  20 m) and B indices i−5 through i−1. At A index j, use A indices
+  j−4 through j. Choose j as the latest whose 60 s bin ends at least
+  30 s before issue, including equality. Demand a lag strictly below
+  90 s so a stale edge row cannot stand in for an absent bin. Both
+  histories require baseline and finite depth, stroke and start flag
+  at every index. Score B index i only with the baseline mask and an
+  observed flag. Screen in the order B history/finite issue depth,
+  shallow, A history/lag, B target. Apply −15, 0 and +15 s to the
+  second listed device in each held pair relative to the first and
+  rebuild the forecast. Fit records keep their original clocks.
+- **Fit only on the three older deployments.** H uses B's issue depth,
+  depth changes from i−1 and i−5, stroke rate at i−1 and its five-bin
+  mean, start flags at i−1 and i−2, and its five-bin start count.
+  C adds A's depth at j, A's depth changes from j−1 and j−4, strokes
+  at j and their five-bin mean, start count for j−4 through j−1,
+  start flag at j−1, absolute A–B depth gap and seconds from the end
+  of A's cue to B's issue. Predict B's start separately from the
+  fit q for A's flag at j, using the same C inputs for q. Give each
+  B minute total training weight one by dividing that weight among
+  available A streams. Use training weighted means and population
+  standard deviations for column scaling, replacing scales below
+  10⁻¹⁰ by 1. Minimize summed weighted logistic loss plus five
+  times the sum of squared standardized slopes. Leave the intercept
+  unpenalized. Start coefficients at zero, stop Newton updates at a
+  maximum absolute change below 10⁻¹⁰, and error after 50 updates.
+- **Score and audit.** Uniform adds log(1.5) × (X − q) to C's log odds,
+  so a zero can lower the odds. The active and quiet alternatives
+  apply that exact adjustment only in their chosen gate. Use
+  Bernoulli log loss in nats, date-weighted within the frozen
+  intersection as specified in the plan. At 50%, equality counts as
+  predicting a marked start. For the placebo choose the latest B bin
+  ending at or before A's selected bin begins. Require that earlier
+  decision to pass the same screens and use its own C, q and gate,
+  substituting the later A flag. Score the forward and placebo
+  variants on the same matched rows. Compute the descriptive 2.5th
+  and 97.5th percentiles with linear interpolation on the 4⁴ ordered
+  resamples of whole deployments.
+
+To make the denominator choice explicit, using the reported clock
+alone would give 1,174 starts in 2,874 targets (535/1,291 on 241).
+The frozen comparison excludes cases without a score at every offset,
+giving 1,172/2,871 (533/1,288 on 241). The other three groups retain
+all their nominal targets. The [replay](../../experiments/README.md#t01-recipient-state-gate)
+prints both inventories before reporting the comparison.

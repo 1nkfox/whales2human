@@ -127,6 +127,9 @@ def main(directory, output):
             views = [opportunities(tags, members, offset) for offset in SHIFTS]
             common = set.intersection(*(set(data) for data, _ in views))
             print("shift-specific exclusions", group, *[len(data) - len(common) for data, _ in views])
+            nominal = views[1][0]
+            print("nominal before shift intersection", group, len(nominal),
+                  sum(row[2] for row in nominal.values()))
             results.append([report(group, offset, data, earlier, forecasts(data, train), common, writer)
                             for offset, (data, earlier) in zip(SHIFTS, views)])
     nominal = np.array([group[1][0] for group in results])
