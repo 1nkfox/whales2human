@@ -2027,3 +2027,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22, [#1269](https://github.com/DenisSergeevitch/whales2human/pull/1269). No discovery changed. [Peak placement](theories/failed/peak-placement.md) missed the minimum gain over B's history. No progress check changed.*
+
+*Reviewed 2026-12-22 by @SeiOkami in [#1329](https://github.com/DenisSergeevitch/whales2human/pull/1329). No discovery changed. [Tempo mismatch](theories/failed/tilt-mismatch.md) raised error on all four adequately sampled development dates. Only one later date qualified. The two-tag check leaves caller identity unresolved. No progress check changed.*

@@ -7172,6 +7172,37 @@ python3 -I "$F/check.py" "$D" "$M"
 
 155 transitions on seven dates. Equal-date MSE .031205 → .032000 when adding mismatch. After a pulse screen .031163 → .031202. The gain appeared on only two dates with five cases between them. The training mean beat both models.
 
+## T-1329 · Tempo mismatch and tilt
+
+[Result](../theories/failed/tilt-mismatch.md) · [Plan](tilt-mismatch/plan.md)
+· [Decision record](tilt-mismatch/decisions.md).
+Use Python 3.11.9 with NumPy 1.26.4 and SciPy 1.16.2. From the repository
+root, set `D` to a directory outside the checkout. Use new CSV paths for
+each run. The [T-688 fetcher](incoming/fetch.py) uses curl and verifies
+the [S19A table](../SOURCES.md#s19a-retagged-deployment) and all 12
+[S06 v2](../SOURCES.md#s06-depth-and-posture) files against the
+[sensor hashes](translator/sensors.sha256). Existing inputs are checked
+in place. No manual case selection.
+
+```sh
+python3 -I experiments/incoming/fetch.py "$D"
+python3 -I experiments/tilt-mismatch/score.py "$D" --rows "$D/tilt-dev.csv"
+python3 -I experiments/tilt-mismatch/score.py "$D" --later --rows "$D/tilt-later.csv"
+python3 -I experiments/tilt-mismatch/check.py "$D" "$D/tilt-dev.csv" "$D/tilt-later.csv"
+python3 -I experiments/tilt-mismatch/links.py "$D" "$D/tilt-dev.csv" "$D/tilt-later.csv"
+```
+
+Expect 75 forecasts (.150897 → .159625 mean squared error, 903/999
+rotations at least as good), then 16 (.419278 → .423700, insufficient
+support). The later run prints the combined input counts and scores
+only the later dates. In each CSV `row` is the incoming S19A line,
+`ref` the wearer's earlier line, `both` and `mismatch` the forecasts,
+`M` the added feature. Negative `gain` identifies all 39 and 9 misses
+against the comparison. The independent reader and augmented least
+squares check should agree on all 91 cases. The post hoc audit checks the
+three linked incoming lines and finds one pair with complete gap slots and
+reciprocal labels. Both pulse averages are closer to 090b.
+
 ## Spectral changes between clicks
 
 [T-215](../theories/failed/spectral-change.md) · [Plan](spectral-change-plan.md)
