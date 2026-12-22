@@ -11,6 +11,8 @@ T-1704 · [#1704](https://github.com/DenisSergeevitch/whales2human/pull/1704)
 · [Shared rhythm](../current/shared-rhythm.md) · [Frozen plan](https://github.com/Dmitlaw/whales2human/blob/065fed9eed6c595ea6ba60a75ffd6c30cc4a57b6/experiments/coda-midpoint/plan.md)
 · [Input notes](../../experiments/coda-midpoint/plan.md) · [Commands](../../experiments/README.md#where-click-three-falls)
 
+[Follow-up on Sam and TBB](#sam-and-tbb-on-1-april-2015) · Six forecasts in one exchange, inconclusive.
+
 ## Remove overall speed
 
 Imagine a series of five clicks spanning a second. If the third comes
@@ -169,3 +171,149 @@ For a new test, use synchronized tags on independently identified pairs
 in fresh encounters. Require the previous focal five to finish before
 the intervening direct arrival and compare with the same earlier-call
 control. Keep uncertain arrivals separate.
+
+## Sam and TBB on 1 April 2015
+
+**The two directions disagree within one exchange.** Compared with
+using two calls from the same whale, moving toward Sam helped on two
+of three TBB starts. Moving toward TBB helped on one of three Sam starts. Five of the six targets became cues for the other whale's forecast. The six cases cannot establish a listener effect.
+
+[Plan before scoring 091](https://github.com/Dmitlaw/whales2human/blob/214c0ccb8916fa2d47fcee78ae9275aa82379ae8/experiments/coda-midpoint/pair-plan.md)
+· [Replay](../../experiments/README.md#sam-and-tbb)
+· [Additional checks](../../experiments/coda-midpoint/pair-plan.md#after-scoring--dependence-check-22-december)
+
+The original analysis excluded both tags. These are new to this
+forecast. The project already used this date in [F04](dive-state.md). Group both views,
+their annotations and sensors with 31 March given possible continuity.
+TBB also appears on 29 April 2014 and 7 April 2015. Keep the original
+panels unchanged. No training or independent replication here.
+
+### Two recorders of one exchange
+
+[Tønnesen et al., Table 1](../../SOURCES.md#s-t18-tag-wearers) identify
+two adult females. All 56 focal credits on 091a have TBB's ID 5759 and
+all 54 on 091b have Sam's 5726 in [S19A](../../SOURCES.md#s19a-retagged-deployment).
+The name identifies the wearer. The other tag's focal credit and the
+pulse spacing are additional, retrospective checks on each proposed
+caller. Neither excludes another whale of similar size or an echo.
+
+We repeated [T-297](../current/pair-range.md) on 249
+[Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues) rows. Of
+88 candidate matches, 28 missed the clock window, six credited both
+wearers, two neither and four had competing marks. No links had multiple partners in the window or
+additional exact collisions. All 48 surviving links (24 each way)
+joined uniquely to S19A on both sides, with consistent roles, out of
+245 unique row joins. [T-747](../current/pair-voice.md) gave signatures
+2.917 ms for TBB and 3.108 ms for Sam from 23 and 17 unmatched series.
+Mean pulse spacing across views favored the credited wearer on 43/48.
+Pulse spacing can contribute to the labels themselves.
+
+The first 15 links had b minus a onset lags from −2000.2438 to
+−2000.2420 s. The next 33 ranged from −2000.2022 to −2000.1958 s.
+This is local alignment by shared codas. The [clock discontinuity](next-click.md#a-clock-that-is-11-seconds-off)
+on 091a precedes these exchanges. We used coda and movement time,
+without importing the search-click offset. All 48 had five marks
+on both tags inside the [Jacobs et al. S06](../../SOURCES.md#s06-depth-and-posture)
+pressure windows (5.8–33460.1 s on a, 5865–31653.4 s on b after the
+early exclusion). Pressure supports attachment over the interval.
+No linked waveforms or independent clock calibration establish a direct
+arrival at an ear. The predictions used only the focal tag. We applied the paired
+checks afterwards, including checks on the target. This can select
+on the outcome.
+
+### What the other tag changed
+
+| Decisions in order | 091a · TBB | 091b · Sam |
+| --- | ---: | ---: |
+| Records / series / marks | 13 / 119 / 798 | 11 / 128 / 670 |
+| Focal starts | 56 | 54 |
+| Too little history | 16 | 16 |
+| No intervening A | 12 | 14 |
+| A too short or late | 8 | 6 |
+| Issued, A above / below P | 1 / 19 | 14 / 4 |
+| No fifth by two seconds or incomplete | 0 | 0 |
+| Double credit, above / below | 1 / 1 | 4 / 0 |
+| Competing marks, above / below | 0 / 7 | 1 / 1 |
+| Scored | 11 | 12 |
+
+The prior fifth, complete-run and 15 ms checks retained all 23. On these starts
+the best constant weight for A in hindsight was zero in both directions.
+
+Errors in percentage points. Wins and misses compare A to own history
+(Q), without ties. Each row after the first two is a subset or another
+measurement of the same targets.
+
+| Target and screen | Starts | Repeat P | Toward Q | Toward A | Wins / misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TBB, all observable | 20 | 0.887 | 1.109 | 1.634 | 9 / 11 |
+| Sam, all observable | 18 | 3.077 | 2.906 | 3.208 | 9 / 9 |
+| TBB, original screens | 11 | 0.968 | 0.941 | 2.074 | 4 / 7 |
+| Sam, original screens | 12 | 1.552 | 1.843 | 2.186 | 5 / 7 |
+| TBB, four links and timing | 7 | 1.134 | 1.164 | 0.978 | 4 / 3 |
+| Sam, four links and timing | 7 | 0.806 | 0.804 | 0.990 | 3 / 4 |
+| TBB, strict | 3 | 1.772 | 1.770 | 1.488 | 2 / 1 |
+| Sam, strict | 3 | 0.750 | 0.792 | 1.160 | 1 / 2 |
+| Same TBB targets on b | 3 | 1.685 | 1.695 | 1.459 | 2 / 1 |
+| Same Sam targets on a | 3 | 0.715 | 0.778 | 1.143 | 1 / 2 |
+
+Seven quartets each linked in full. All were in bout two. No lag
+differed by more than 5.1 ms from the median of the 44 other links.
+All kept their order on both tags even with 120 ms required from A5
+to X1. Four per direction failed the pulse check, involving the same
+four disputed Sam credits on a-side lines 2688, 2690, 2692 and 2694.
+The remaining three in each direction had P5 before A1 on both tags. Dropping
+bout two leaves zero. The 0.25-point gain against both rivals holds
+only for TBB on her own tag. Remeasuring on Sam's tag reduces the
+savings over Q from 0.283 to 0.236 points. Neither direction meets the original
+30-start, four-date floor.
+
+### Every strict forecast
+
+Rows in the focal S19A file, header counted, in exchange order.
+The other view of X is a locator for checking the same sound.
+
+| Target | Q / P / A / X | X on other tag | Repeat P | Toward Q | Toward A |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Sam | 2735 / 2738 / 2739 / 2740 | 2670 | 0.764 | 0.782 | 1.524 |
+| TBB | 2667 / 2669 / 2670 / 2671 | 2741 | 2.585 | 2.661 | 3.547 |
+| Sam | 2738 / 2740 / 2741 / 2742 | 2672 | 0.329 | 0.520 | 1.894 |
+| TBB | 2669 / 2671 / 2672 / 2673 | 2743 | 2.253 | 1.607 | 0.604 |
+| Sam | 2740 / 2742 / 2743 / 2744 | 2674 | 1.156 | 1.074 | 0.061 |
+| TBB | 2671 / 2673 / 2674 / 2675 | 2745 | 0.478 | 1.042 | 0.312 |
+
+Of 1,999 shifts of A inside runs, 348 for TBB and 1,672 for Sam
+matched or beat the original screened score. Counts were
+501 and 1,663 for linked quartets and 660 and 1,319 for strict ones.
+**Post hoc**, each strict direction has just three cyclic orders. Their errors starting with the
+observed order are 1.488, 1.685, 1.515 for TBB and 1.160, 1.200, 1.119
+for Sam. A shared rhythm remains plausible. Removing one forecast at
+a time changes savings over Q from −0.078 to +0.867 for TBB and
+−1.058 to +0.135 for Sam. These are sensitivity ranges within one
+exchange. There is no independent encounter-level uncertainty estimate.
+
+The second implementation recovered all 23 screened quartets and
+errors within 1e−8. **Post hoc**, the six strict forecasts used just
+ten distinct series. A separate search in S19A around the reference
+lags found a unique counterpart for each and recovered its errors.
+Both earlier fives finished at least 214 ms before A on both tags.
+All 247 rows matched [Gero and DSWP's earlier workbook](../../SOURCES.md#s81a-april-annotations)
+on tag, record, name of wearer, role, IDN, count, onset and first four
+available gaps at scoring precision. Ten missing pulse values on lines
+2637, 2655 and 2657 changed representation from Inf to 65535, five
+among the first five and five later. Both codes are excluded. None
+of those rows entered the ten strict series. This checks provenance
+of the annotations on the same recordings.
+
+### Why stop here
+
+In the open collections checked on 22 December I found no independent
+pair with linked, identified callers and a verified direct path.
+The [two overlapping May audio windows](../current/two-tag-labels.md)
+come from a date already scored, with uncertain source assignments.
+The [birth labels](../current/dialogue-return.md#a-timing-check-in-the-birth-recording)
+can be reproduced from timing. The [2022–23 remote voices](../current/remote-shortage.md)
+are inferred from pulse spacing. The [Mauritius example](long-partner.md)
+has provisional callers on a shared plot. None supplies independent
+verification of two identified speakers. A new test still needs fresh
+encounters, synchronized waveforms and a way to distinguish direct
+arrivals from later paths before attributing an adjustment.

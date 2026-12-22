@@ -1,4 +1,7 @@
-"""T-1704 on 091a/b. Issue on the focal tag, then audit on the pair."""
+"""T-1704 on 091a/b. Issue on the focal tag, then audit on the pair.
+
+Run pair.py DATA_ROOT [Shane_Annotations.xlsx]. See pair-plan.md.
+"""
 
 import csv
 import sys
@@ -230,7 +233,7 @@ def audit(cases, lookup, mapping, refs):
 
 
 def dependence(tag, cases, others, mapping, refs, files):
-    """Post hoc. Check retained links in S19A directly, without S01 times."""
+    """Post hoc. Search S19A directly around the frozen S01 reference lag."""
     if not cases:
         return set(), set(), set()
     rows = {i: (k[1], t) for k, i, _, n, t in files if k[0] == DAY and n == len(t)}
@@ -287,7 +290,54 @@ def dependence(tag, cases, others, mapping, refs, files):
     return all_ids, targets, cues
 
 
-def main(root):
+def trace(path, workbook, lookup, strict):
+    """Post hoc check against Gero's earlier release of these annotations."""
+    from openpyxl import load_workbook
+
+    score.checked(workbook, "88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d")
+    book = load_workbook(workbook, read_only=True, data_only=True)
+    table = iter(book["AllCodas"].values)
+    header = next(table)
+    by_id = {}
+    missing = Counter()
+    for j, values in enumerate(table, 2):
+        r = dict(zip(header, values, strict=True))
+        if r["Tag"] in ("sw091a", "sw091b"):
+            key = r["codaNUM2018"]
+            if key in by_id:
+                raise ValueError("duplicate workbook id")
+            by_id[key] = (j, r)
+    book.close()
+    with path.open(encoding="utf-8-sig") as f:
+        for i, r in enumerate(csv.DictReader(f), 2):
+            if i not in lookup:
+                continue
+            j, old = by_id.pop(int(r["codaNUM2018"]))
+            bad = [k for k in ("Tag", "REC") if old[k] != r[k]]
+            bad += [k for k in ("Focal", "IDN", "nClicks") if old[k] != float(r[k])]
+            if old["Name"] != voice.WEARER[r["Tag"][2:]]:
+                bad.append("Name")
+            n = min(5, lookup[i].n)
+            for k in ["TsTo"] + [f"ICI{a}" for a in range(1, n)]:
+                if score.micros(old[k] or 0) != score.micros(r[k] or 0):
+                    bad.append(k)
+            # Extend the first-five check to the entire pulse signature.
+            for a in range(1, min(40, lookup[i].n) + 1):
+                k = f"IPI{a}"
+                before, after = float(old[k] or 0), float(r[k] or 0)
+                if before == float("inf") and after == voice.SENTINEL:
+                    missing["first five" if a <= 5 else "later"] += 1
+                    bad.append(k + " Inf/65535")
+                elif abs(before - after) > 0.0001:
+                    bad.append(k)
+            if bad or i in strict:
+                print("S19A, AllCodas, strict, differences", i, j, i in strict, bad)
+    if by_id:
+        raise ValueError("unmatched workbook rows")
+    print("workbook joins, strict views, missing codes", len(lookup), len(strict), missing)
+
+
+def main(root, workbook=None):
     path = pr.checked(root, voice.S19A)
     records = {k: v for k, v in score.retagged(path).items() if k[0] == DAY}
     if {k[1][2:] for k in records} != set(TAGS):
@@ -353,7 +403,9 @@ def main(root):
     if seen != expected.keys():
         raise ValueError("recount mismatch")
     print("independent recount within 1e-8", len(seen))
+    if workbook:
+        trace(path, workbook, lookup, physical | {mapping[i].other for i in physical})
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(*map(Path, sys.argv[1:]))
