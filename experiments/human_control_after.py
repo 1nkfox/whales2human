@@ -5,10 +5,14 @@
     python -I experiments/human_control_after.py states RETAG AMI
     python -I experiments/human_control_after.py credits RETAG AMI [FIRST DRAWS]
     python -I experiments/human_control_after.py compare SCORES
+    python -I experiments/human_control_after.py copy-people|copy-whales RETAG AMI [FIRST DRAWS]
+    python -I experiments/human_control_after.py all-size|all-act RETAG AMI
 
 `credits` leaves out the codas that the source credits to both wearers of a
 date, and cuts the people to the smaller size that remains. `compare` reads
-human_control_scores.csv and sets the whales against the people.
+human_control_scores.csv and sets the whales against the people. `copy-` plants copies of the last call heard
+where nobody replies: strangers, or whales with the other voices shifted in time.
+`all-` uses every gap of the 32 groups, with one group held out at a time.
 """
 import csv
 import json
@@ -113,6 +117,41 @@ elif job == "credits":
     for i in range(first, first + many):
         recs, rng = draw(i)
         print(json.dumps(dict(draw=i, **hc.one(recs, ["when"], 0, rng, 1, big))), flush=True)
+elif job in ("copy-people", "copy-whales"):
+    first, n = (int(x) for x in sys.argv[4:6])
+    one_credit = single_credit(retag)[0]
+    whale = job == "copy-whales"
+    for share in ((0, .3, .5, .6, .7, .8, .9) if whale else (.2, .3, .4, .5)):
+        for i in range(first, first + n):
+            rng = np.random.default_rng([2026, 12, 23, int(100 * share), i])
+            if whale:
+                recs = [dict(r, own=list(r["own"]), other=[tuple(e) for e in hc.shifted(r, rng)]) for r in one_credit]
+            else:
+                recs = hc.human_sample(people, shape, rng, 1, True)
+            test = "whale classes" if whale else "size"
+            o = hc.one(hc.plant(recs, share, "what", rng), [test], 39, rng, 1, big)
+            print(json.dumps(dict(share=share, draw=i, **o)), flush=True)
+elif job in ("all-size", "all-act"):
+    cuts = "act" if job == "all-act" else hc.SIZE_CUTS
+    recs = [dict(day=g, own=sorted(folk[p]), other=sorted(e for q, ev in folk.items() if q != p for e in ev))
+            for g in sorted(people) for _, folk in sorted(people[g].items()) for p in sorted(folk) if len(folk[p]) > 1]
+    X, y, row, rid, p1 = hc.what_own(recs, cuts)
+    days = np.array([recs[i]["day"] for i in rid])
+    S, H = np.empty((len(y), 2)), np.empty((len(y), 9))
+    for ri in np.unique(rid):
+        m = rid == ri
+        S[m], H[m], _ = hc.what_other(hc.arr(recs[ri]["other"]), row[m], p1[m], cuts)
+    L = {}
+    for name, M in (("M1", np.hstack([X, S])), ("M2", np.hstack([X, S, H]))):
+        L[name], warm = np.zeros(len(y)), {}
+        for d in sorted(people):
+            te = days == d
+            L[name][te] = hc.fit_bits_classes(M, y, ~te, te, warm, 0)
+    per = hc.day_means(L["M2"] - L["M1"], days)
+    rng = np.random.default_rng(1)
+    low, high = np.quantile([rng.choice(per, len(per)).mean() for _ in range(5000)], [.025, .975])
+    print("%s: %d gaps, gain %+.4f (%.4f to %.4f), above 0 in %d of %d groups"
+          % (job, len(y), per.mean(), low, high, (per > 0).sum(), len(per)))
 else:
     # Odds of an own start in the next 0.25 s, by what the other voice is doing,
     # against the same model's odds when it has been silent for 8 s or more.

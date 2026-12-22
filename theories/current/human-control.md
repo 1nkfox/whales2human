@@ -5,7 +5,7 @@
 **One of them would. The other misses ordinary conversation.** We ran two broad listener tests on people talking in meetings, with the words removed and with as much data as the whale tests had.
 
 - **"When does the listener call next?" sees people.** It finds that they respond in 99 of 100 samples. On whales the same test failed its threshold, though its timing part passed. That does not exclude a gain.
-- **"What does it call next?" misses people talking** in 100 of 100 samples. It can detect strong copying. We made people copy the last call they heard in 30% of the cases where they had heard one, about 13% of all gaps. The test found that in 25 of 40 samples (repeated after review; 3 of 5 before the score). So its failure on whales speaks at most against strong copying. It is no evidence that codas carry no message.
+- **"What does it call next?" misses people talking** in 100 of 100 samples. More data would not change that: how long one remark is says almost nothing about how long the next will be. The test can see copying. In whales it would notice it only if a whale copied more than about half of the codas it heard. So its failure on whales excludes only strong copying. It is no evidence that codas carry no message.
 - **The first test can be fooled.** With a quarter of the calls credited to the wrong voice, it reports a response in 19 of 20 samples where nobody was responding to anybody.
 
 This says nothing new about what whales mean. It says which of our negative results can be trusted.
@@ -35,7 +35,16 @@ On two dates the source credits 45 codas to both tagged whales, so one credit of
 
 The verdicts for whales are the same in both versions: only the timing part passes, and the two tests as a whole fail. "Strangers" are the same people paired with voices from another group's meeting, so nobody responds.
 
-**We predicted three things. Two held.** The first test sees people and the second misses them. The third was wrong: we expected the second test to improve once it is told what kind of remark was made, for example a question or a suggestion. It did not, by our rule. At this size the data are too few even with that help. With 28 groups and 3,964 gaps it still succeeded in only 2 of 20 samples, though the mean gain rose from −0.021 to +0.013.
+**We predicted three things. Two held.** The first test sees people and the second misses them. The third was wrong: we expected the second test to improve once it is told what kind of remark was made, for example a question or a suggestion. It did not, by our rule. With 28 groups and 3,964 gaps it still succeeded in only 2 of 20 samples, though the mean gain rose from −0.021 to +0.013.
+
+**Why does the second test miss people?** An earlier version of this page blamed too little data. [@yesetsissenov](https://github.com/DenisSergeevitch/whales2human/pull/1419) showed in review that this is not the main reason, and we get the same. *After the score,* with all 49,852 gaps of the 32 groups and one group held out at a time:
+
+| The heard remark is described by | Gain, bits (95% over groups) | Needed |
+| --- | ---: | ---: |
+| its size | +0.005 (0.003 to 0.006) | 0.02 |
+| what kind of remark it is | +0.022 (0.018 to 0.025) | 0.02 |
+
+By size there is almost nothing to find, with any amount of data. By kind of remark there is a small link, too small for a sample of 991 gaps.
 
 ## How far below people are the whales?
 
@@ -61,7 +70,19 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 
 ## What follows for the next tests
 
-1. **Do not cite T-896 as evidence against a message.** A test of *what* comes next needs a check on data where the answer is known. Ours missed ordinary conversation even with four times the data.
+1. **Do not cite T-896 as evidence against a message.** A test of *what* comes next needs a check on data where the answer is known. This one can only exclude strong copying. *Checked after the score,* with copies of the last call heard planted where nobody replies:
+
+| Heard calls copied | Found, people | Found, whales (915 gaps) |
+| ---: | ---: | ---: |
+| none | 0 of 100 | 0 of 20 |
+| 20% | 1 of 20 | |
+| 30% | 15 of 20 | 0 of 20 |
+| 40% | 19 of 20 | |
+| 50% | 20 of 20 | 8 of 20 |
+| 60% | | 19 of 20 |
+
+   Copying is harder to see in whales because 81% of the wearers' codas have five clicks, so most copies look like the usual call. [@yesetsissenov](https://github.com/DenisSergeevitch/whales2human/pull/1419) puts the limit at about 70% with separate code. We have not traced the difference.
+
 2. **A yes from the "when" test needs verified callers.** *Checked after the score,* with labels swapped at random and nobody responding:
 
 | Labels swapped | "When" says yes, strangers | Mean gain |
@@ -86,10 +107,10 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 ## Limits
 
 - People in a meeting see each other, share a task and politely take turns. Whales may respond in ways that meetings do not contain. Missing that human pattern does not show that whales ignore each other.
-- A word count is not a coda type. Most whale codas here have five clicks, and human runs vary far more. That should make people the easier case for the second test, and it still missed them.
+- A word count is not a coda type, and it is a weak stand-in for a message. That the second test misses people by size does not show how it would treat a code whose types carry a meaning.
 - Only these two tests were checked. The movement tests need their own control. The same corpus has head nods, a visible reaction of a listener, and nobody has used them here.
 - The whale labels are the source authors'. We left out the double credits and did not check the rest.
 
-**What would settle it:** a test of *what* comes next that first finds people at this amount of data, then the same test, unchanged, on whales with verified callers.
+**What would settle it:** a test of *what* comes next that first finds people at this amount of data, then the same test, unchanged, on whales with verified callers. @yesetsissenov proposes such a test in [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533), in review.
 
 [Inputs and credit](../../SOURCES.md#sami-human-meetings) · [Scores of every sample](../../experiments/human_control_scores.csv) · [Log](../../LOG.md)
