@@ -25141,6 +25141,141 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Choosing among peak trains
+
+[T-982 plan](peak-choice-plan.md) · [Report](../theories/failed/peak-choice.md)
+
+Place all 27 [S04](../SOURCES.md#s04-may-recordings) mono 60 kHz
+FLAC and worksheet pairs in D/S04 matching [audio](may-audio.sha256)
+and [worksheet](inputs.sha256) hashes. Use Python 3.10+ with NumPy,
+SciPy, SoundFile and xlrd. Run from the repository root.
+
+```sh
+python3 -IB experiments/peak_choice.py "$D"
+python3 -IB experiments/peak_choice_check.py "$D"
+```
+
+Expect 327 and 112 sets with 1,735 and 767 trains. Each mean line
+gives random, earliest and detector controls, then the 17 rates
+in plan order. Each result line gives a per-date decision, three
+gains, three lower then three upper limits and three minimum
+leave-one-file-out gains in the same control order. The checker
+should find energy and floor above all point controls on May 20
+and none on May 23. The earlier panel requires a rival starting
+before the target. Clean drops any choice set with any rail.
+
+## Fourth click on May peaks
+
+[T-981](../theories/current/peak-returns.md) retimes the first four
+marks of the return. Use Python 3.11+, NumPy, SciPy, SoundFile and
+xlrd. Place [S19A](../SOURCES.md#s19a-retagged-deployment) at
+D/S19A/retag.csv. Put all 27 [S04](../SOURCES.md#s04-may-recordings)
+.xls and matching .flac files under D/S04 with names in
+[inputs.sha256](inputs.sha256) and [may-audio.sha256](may-audio.sha256).
+The scripts pin the 27 relevant rows in each list and verify all
+file hashes. Obtain inputs under source terms.
+
+```sh
+python3 -IB experiments/peak_returns.py "$D/S19A/retag.csv" "$D"
+python3 -IB experiments/peak_returns_check.py "$D/S19A/retag.csv" "$D"
+```
+
+Expect 55 returns and 330 peak searches. Among 16 end-gate cases
+on 23 May the median Brier loss rises .014887 to .021743. In loss
+order the columns are history, flag, smooth, combined, prevalence
+and replacement. Bounds use all controls in order except combined.
+
+## Deviations from running pace
+
+[T-977 plan](online-pace-plan.md) · [Report](../theories/failed/online-pace.md)
+
+R is the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV.
+D contains the [27 S04 worksheets](#other-recordings) under S04/.
+Both programs verify the file hashes and pin the 27 selected rows
+in the [manifest](inputs.sha256).
+Keep originals outside the checkout. Tested with Python 3.14.6,
+NumPy 2.5.5 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/online_pace.py "$R" "$D"
+python3 -IB experiments/online_pace_check.py "$R" "$D"
+```
+
+Expect 115 returns then 85 without row reuse. All 17 result lines
+say fail. Day lines give history, added, median, previous wearer
+and substituted cue losses and the signed standardised coefficient.
+Miss lines trace the greatest extra loss over history, source rows
+(header is one), observed score and forecasts. Support pairs count
+varying dates and nonmodal observations for cue then target. Bounds
+list lower and upper limits then minimum and maximum omission gains
+in the order history, median, previous wearer and replacement. The
+posthoc block refits after dropping 31 March 2015. Expect 51 checked
+lines (17 scores for each row policy and for the extra omission)
+with differences below 1e−10. No interactive choices.
+
+## Rounding and order
+
+[T-975 plan](round-order-plan.md) · [Report](../theories/current/round-order.md)
+
+Use D for the full [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues)
+and P for [S02 Pacific CSV v2](../SOURCES.md#s02-pacific-codas).
+Keep original bytes outside the repository. Hashes checked in script.
+Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/round_order.py "$D" "$P" --dates
+python3 -IB experiments/round_order_check.py "$D" "$P"
+```
+
+Expect 928 and 6,485 calls. All rates are fractions. Summary lines
+give calls, dates and pairs of rates (gap then click rounding) for the
+estimate, lower and upper 95% limits, smallest and largest date omissions.
+Counts give changed calls after gap rounding, expected changes after
+click rounding, changes on every or some but not all offsets, changes
+only under gap rounding, and changes on some offset but absent under
+gap rounding. A discordance shows date, CSV line including header,
+gap flag and click probability. Examples list native longest positions,
+gap-rounded positions and probabilities of click-rounded positions.
+For the two post hoc checks requested in review, run
+`python3 -IB experiments/round_order.py "$D" "$P" --review`.
+The `fractional` lines require two calls per date with at least one
+noninteger millisecond gap in the first six, giving 668 and 2,624
+calls and 11 supported descriptions. The separate `first` check
+retains the lower Dominica CSV line per possible repeat and reuses
+the original Pacific panel. Expect 903 and 6,485 calls and nine passes.
+
+Date lines give count and both rates. On mixed-precision data expect nine supported sensitivities,
+two open and six below the planned criteria. The second command checks
+126,021 comparisons and the displayed rates and uncertainty.
+
+## Rounding peaks in May audio
+
+[T-972 plan](sound-grid-plan.md) · [Alternative trains](sound-grid-extra-plan.md) · [Results](../theories/current/sound-grid.md)
+
+Put the 27 first-sheet workbooks and same-stem mono FLACs under
+D/S04 from [Gubnitsky et al. S04](../SOURCES.md#s04-may-recordings)
+per the [worksheet](inputs.sha256) and [waveform](may-audio.sha256)
+manifests. Both runs pin the 27 selected rows in each manifest.
+Use original bytes, outside Git. Tested on Python 3.14,
+NumPy 2.5.5, SciPy 1.18.1, SoundFile 0.14.0 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/sound_grid.py "$D" --details
+python3 -IB experiments/sound_grid_check.py "$D"
+```
+
+Expect 491 energy-linked calls, no native later repeats and 20 after
+rounding intervals. Selection lines give frames, energy and step peak
+counts, input rows, short, duplicate, competing, edge and available
+counts. Modes 0 and 1 refer to energy and step. Picked and links lines
+give available, at marks, −17 ms and +17 ms. Label and file counts
+follow native, gap and average click rounding. Case rows list every
+positive on any reading (file, row counting header, flags and fraction).
+Omit ranges exclude one contributing file in turn for each rate change.
+Retained rows before and after clipping follow the extra plan. The
+second command repeats the full scan and checks it by direct local
+search and alternate offset calculations. No third-party data written.
+
 ## Timing given the previous noise class
 
 [T-971](../theories/failed/noise-carry.md) · Use [S82R](../SOURCES.md#s82r-recording-identifiers) and [S01](../SOURCES.md#s01-dominica-dialogues) plus NumPy, SciPy and openpyxl. Run `OPENBLAS_NUM_THREADS=1 python3 -IB experiments/noise_carry.py /path/to/Results.xlsx /path/to/sperm-whale-dialogues.csv`. No manual steps.
@@ -25241,6 +25376,18 @@ dates and totals. Gains show wins, mean, central 95% limits and
 omission range. Expect 13 crossings in 130 earlier returns under
 the opening gate, .065733 to .058742. The separate reconstruction
 checks 992 cases counting reused panels.
+
+## T-1133
+
+[Report](../theories/failed/long-partner.md) · [Plan](long-partner-plan.md) · [Panel audit](long-partner-readout.md) · [Scorer](long_partner.py)
+
+Download the unmodified [S1133G slides](../SOURCES.md#s1133g-mauritius-dialogue) from the archive as `slides.pdf` outside the checkout. Check the legend, the numbers 406–430, shared marks and the interval-start convention on slides 13–14 against the manual exclusions and search windows in the scorer. The program verifies the digest and reads the embedded plots. Tested with Python 3.12.10, PyMuPDF 2.3, NumPy 2.4.6 and SciPy 1.15.3. From the checkout root, with `D` set to the external directory, run
+
+```sh
+python -I experiments/long_partner.py "$D/slides.pdf"
+```
+
+Expect 409/410 to overlap by 0.1425 s, eight isolated long calls and zero strict opportunities. The sole relaxation yields four paired opportunities, hits `[4, 3, 1, 1]` for recency, length, opening and extended timing, one rescue and one loss. The two-pixel sensitivity check witnesses both choices for both timing rules on 421, 422 and 427.
 
 ## Order of shared gaps
 
@@ -26442,14 +26589,3 @@ The complete scored and recount outputs are recorded verbatim in [matched-wearer
 
 No manual steps.
 
-## T-1133
-
-[Report](../theories/failed/long-partner.md) · [Plan](long-partner-plan.md) · [Panel audit](long-partner-readout.md) · [Scorer](long_partner.py)
-
-Download the unmodified [S1133G slides](../SOURCES.md#s1133g-mauritius-dialogue) from the archive as `slides.pdf` outside the checkout. Check the legend, the numbers 406–430, shared marks and the interval-start convention on slides 13–14 against the manual exclusions and search windows in the scorer. The program verifies the digest and reads the embedded plots. Tested with Python 3.12.10, PyMuPDF 2.3, NumPy 2.4.6 and SciPy 1.15.3. From the checkout root, with `D` set to the external directory, run
-
-```sh
-python -I experiments/long_partner.py "$D/slides.pdf"
-```
-
-Expect 409/410 to overlap by 0.1425 s, eight isolated long calls and zero strict opportunities. The sole relaxation yields four paired opportunities, hits `[4, 3, 1, 1]` for recency, length, opening and extended timing, one rescue and one loss. The two-pixel sensitivity check witnesses both choices for both timing rules on 421, 422 and 427.
