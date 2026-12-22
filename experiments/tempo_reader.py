@@ -14,8 +14,9 @@ from typing import NamedTuple
 
 PS = 10**12
 TOL = 2*PS//1000
-BASE = "1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b"
-EXTRA = "bf967176bb164c1a0a5417f8783483c2d13f7b7dca2a13dedde3c06201a6baac"
+BASE = "95773d4471f83667d20babb1b9ce86c4fd0092492261ef60872dd8bbdd0ee47c"
+EXTRA = "04b0c4924e46ab572dab94181f2f45d88c44ab4e4f0e456bf7c27cc581479c18"
+EARLIER = "a5a117b2a27bdaa2b7b4ff8140490202c751a0d5e7231450a7fca9cbb5e561c7"
 S19_INPUT = "retagged/dswp-2014-2016-retagged-maor-2025.csv"
 
 
@@ -42,9 +43,24 @@ def checked(path, expected):
     return raw
 
 
-def manifest(name,digest):
-    raw = checked(Path(__file__).with_name(name),digest)
-    return {path:h for h,path in map(str.split,raw.decode("ascii").splitlines())}
+def manifest(name,needed,digest):
+    """Pin only the requested rows. Reject duplicate or missing paths."""
+    path = Path(__file__).with_name(name)
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size<=3_000_000,
+            "Expected a regular study manifest")
+    pins = {}
+    for line in path.read_bytes().splitlines():
+        fields = line.split(maxsplit=1)
+        if len(fields)!=2:
+            continue
+        key = fields[1].rstrip().decode("utf-8")
+        if key in needed:
+            require(key not in pins,"Duplicate study input")
+            pins[key] = fields[0].decode("ascii")
+    require(pins.keys()==needed,"Missing study input")
+    rows = "".join(f"{pins[k]}  {k}\n" for k in sorted(pins))
+    require(sha256(rows.encode("ascii")).hexdigest()==digest,"Study checksum mismatch")
+    return pins
 
 
 def u16(b,p):
@@ -224,8 +240,8 @@ ADDED = ("sw140b_Coda_19","sw140b_Coda_21","sw140b_Coda_26")
 
 @lru_cache(maxsize=2)
 def may(data,extra):
-    pins = manifest("inputs.sha256",BASE)
-    more = manifest("sensor-shape.sha256",EXTRA)
+    pins = manifest("inputs.sha256",{"S04/"+x+".xls" for x in FILES},BASE)
+    more = manifest("sensor-shape.sha256",{x+".xls" for x in ADDED},EXTRA)
     stems = sorted(FILES+ADDED,key=lambda s:(s[:6],int(s[12:])))
     rows = []
     for stem in stems:
@@ -253,7 +269,7 @@ def table(path,pin):
 
 @lru_cache(maxsize=1)
 def earlier(data):
-    pins = manifest("inputs.sha256",BASE)
+    pins = manifest("inputs.sha256",{"S01/DominicaCodas.csv",S19_INPUT},EARLIER)
     calendar = {}
     for _,r in table(data/"S01/DominicaCodas.csv",pins["S01/DominicaCodas.csv"]):
         day,month,year = map(int,r["Date"].replace("-","/").split("/"))
