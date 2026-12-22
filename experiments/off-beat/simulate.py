@@ -123,10 +123,7 @@ def main():
     a = ap.parse_args()
     rows, tdate, flagged = sc.load(a.root)
     sc.add_roles(a.root, rows)
-    role = {r["line"]: r["role"] for r in rows}
     ivs, ctx, M, O = sc.prepare(rows, tdate, flagged, sc.wearer, lambda r: r["focal"] == 0)
-    for m in M.values():
-        m["role"] = [role[l] for l in m["line"]]
     base = baseline(ivs)
     beats = latent_beats(M, 0.5)
     mult = {w: [multiplier(w, v, M[v["tag"]], beats) for v in ivs] for w in WORLDS}

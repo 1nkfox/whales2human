@@ -9,6 +9,10 @@
 3 Ground truth for masking: does a coda known from a second tag go missing on the wearer's
   tag when it starts just after the wearer does?
 4 Lags: heard and unheard onsets in finer bins.
+5 How hidden a common beat would have to be to look like the real data.
+6 Whether the listener starts only when its own beat says it is due.
+7 Off-beat labels only where three codas in a row carry the same pulse interval.
+8 Early and late onsets apart.
 """
 import argparse
 import importlib.util
@@ -270,15 +274,19 @@ def main():
     ap.add_argument("root")
     ap.add_argument("--runs", type=int, default=200)
     ap.add_argument("--procs", type=int, default=2)
-    ap.add_argument("--only", help="tags, to run the two-tag count alone")
+    ap.add_argument("--only", choices=("tags", "beats", "callers"), help="one challenge alone")
     a = ap.parse_args()
     rows, tdate, flagged = sc.load(a.root)
     sc.add_roles(a.root, rows)
     if a.only == "tags":
         return two_tags(rows, tdate)
+    if a.only == "callers":
+        return callers(rows, tdate, flagged)
     is_other = lambda r: r["focal"] == 0
     ivs, ctx, M, O = sc.prepare(rows, tdate, flagged, sc.wearer, is_other)
     pr = sc.pairs(ivs)
+    if a.only == "beats":
+        return beats(ivs, pr, M, O, a)
     show("frozen comparison", fitted(ivs, pr, M, O))
     show("same activity cluster", fitted(ivs, same_cluster(ivs, ctx, pr), M, O))
     iso = isolate(ivs, pr)
@@ -287,11 +295,21 @@ def main():
     two_tags(rows, tdate)
     lags(ivs, pr, M)
     own_beat(ivs, pr, M, O)
+    callers(rows, tdate, flagged)
     jobs = [("sound", 2.5), ("joint shift", 2.5), ("joint shift, 30% masked", 2.5)]
     ordered_worlds(worlds(ivs, M, O, a.runs, a.procs, jobs), jobs, a.runs)
-    jobs = [("beat 1", 2.5), ("beat 1", 5.0), ("beat 0.75", 2.5), ("beat 0.75", 5.0),
-            ("beat 0.5", 2.5), ("beat 0.5", 5.0), ("beat 0.25", 2.5), ("beat 0.25", 5.0),
-            ("beat 0", 2.5), ("beat 0", 5.0)]
+    beats(ivs, pr, M, O, a)
+
+
+def callers(rows, tdate, flagged):
+    print("\nIs the off-beat label about one animal, and does it matter which way it missed?")
+    for n, how in (("same pulse interval three times", dict(steady=True)),
+                   ("early onsets only", dict(side=-1)), ("late onsets only", dict(side=1))):
+        sc.line(n, sc.arm(rows, tdate, flagged, sc.wearer, lambda r: r["focal"] == 0, **how))
+
+
+def beats(ivs, pr, M, O, a):
+    jobs = [(f"beat {m}", h) for m in ("1", "0.75", "0.5", "0.25", "0") for h in (2.5, 5.0)]
     q = fitted(ivs, pr, M, O)[0]
     beat_worlds(worlds(ivs, M, O, a.runs // 2, a.procs, jobs), jobs, a.runs // 2,
                 (q["heard on / heard off"][0], q["heard off"][0]))

@@ -40,15 +40,19 @@ def sec(x):
 
 # ------------------------------------------------------------------ labels and beats
 
-def beat_labels(starts, tol):
-    """For one role's sorted starts: label of each start, and the beats each one projects."""
+def beat_labels(starts, tol, side=0):
+    """For one role's sorted starts: label of each start, and the beats each one projects.
+    side -1 or 1 keeps only early or late starts as off-beat (challenge 8)."""
     lab, beats = [], []
     for i, s in enumerate(starts):
         k = NEW
         if i >= 2:
             s1, p = starts[i - 1], starts[i - 1] - starts[i - 2]
             if PMIN <= p <= PMAX and s - s1 <= REACH:
-                k = ON if min(abs(s - s1 - p), abs(s - s1 - 2 * p)) <= tol + 1e-9 else OFF
+                miss = min((s - s1 - p, s - s1 - 2 * p), key=abs)
+                k = ON if abs(miss) <= tol + 1e-9 else OFF
+                if k == OFF and side and miss * side < 0:
+                    k = NEW
         lab.append(k)
         own = []
         if i >= 1:
@@ -128,7 +132,7 @@ def intervals(rows, tdate, flagged, recipient):
 
 # ------------------------------------------------------------------ marks of the callers
 
-def marks(ctx, flagged, caller, tol=0.5, keep=None):
+def marks(ctx, flagged, caller, tol=0.5, keep=None, side=0, steady=False):
     """Per tag: onsets with labels, beats, ends. caller(row) is True for cue rows.
     Every array is aligned with row lines so that a rotation can shift it."""
     out = {}
@@ -137,14 +141,20 @@ def marks(ctx, flagged, caller, tol=0.5, keep=None):
         for r in sorted(c["group"], key=lambda r: (r["start"], r["line"])):
             if caller(r):
                 roles[r["role"]].append(r)
-        on, bt = [], []
-        for rs in roles.values():
-            lab, beats = beat_labels([sec(r["start"]) for r in rs], tol)
+        on, bt, who = [], [], []
+        for name, rs in roles.items():
+            who += [name] * len(rs)
+            lab, beats = beat_labels([sec(r["start"]) for r in rs], tol, side)
+            if steady:                 # challenge 7: three alike pulse intervals or no label
+                for i in range(len(rs)):
+                    v = [r["ipi"] for r in rs[max(0, i - 2):i + 1]]
+                    if lab[i] != NEW and (None in v or max(v) - min(v) > wj.IPI_BAND):
+                        lab[i] = NEW
             for r, k, b in zip(rs, lab, beats):
                 on.append((sec(r["start"]), k, r["line"], keep is None or keep(r)))
                 bt += [(x, r["line"]) for x in b]
         out[tag] = dict(
-            t=np.array([x[0] for x in on]), lab=np.array([x[1] for x in on], int),
+            role=who, t=np.array([x[0] for x in on]), lab=np.array([x[1] for x in on], int),
             line=np.array([x[2] for x in on], int), keep=np.array([x[3] for x in on], bool),
             bt=np.array([x[0] for x in bt]), bline=np.array([x[1] for x in bt], int))
     return out
@@ -359,13 +369,13 @@ def other_role(r):
     return r["role"] if r["focal"] == 0 else None
 
 
-def prepare(rows, tdate, flagged, recipient, caller, tol=0.5, keep=None, keep_iv=None):
+def prepare(rows, tdate, flagged, recipient, caller, tol=0.5, keep=None, keep_iv=None, **how):
     ivs, ctx = intervals(rows, tdate, flagged, recipient)
     if keep_iv:
         ivs = [v for v in ivs if keep_iv(v)]
     for c in ctx.values():
         c["flagged"] = flagged
-    return ivs, ctx, marks(ctx, flagged, caller, tol, keep), others(ctx, recipient)
+    return ivs, ctx, marks(ctx, flagged, caller, tol, keep, **how), others(ctx, recipient)
 
 
 def expected(X, first):
@@ -373,8 +383,8 @@ def expected(X, first):
     return X[first].sum(0), (np.add.reduceat(X, first) / size[:, None]).sum(0)
 
 
-def arm(rows, tdate, flagged, recipient, caller, tol=0.5, lo=0.0, keep=None, keep_iv=None):
-    ivs, ctx, M, O = prepare(rows, tdate, flagged, recipient, caller, tol, keep, keep_iv)
+def arm(rows, tdate, flagged, recipient, caller, tol=0.5, lo=0.0, keep=None, keep_iv=None, **how):
+    ivs, ctx, M, O = prepare(rows, tdate, flagged, recipient, caller, tol, keep, keep_iv, **how)
     pr = pairs(ivs)
     X = design(ivs, pr, M, O, lo=lo, tol=tol)
     dates = [ivs[pr[0][f]]["date"] for f in pr[3]]

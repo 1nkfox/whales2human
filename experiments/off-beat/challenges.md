@@ -29,3 +29,11 @@ weaken the frozen reading. They cannot strengthen it.
    all, and ask when on-beat and off-beat onsets look alike.
 6. **The listener's own beat.** Does the listener start after an off-beat onset only when it
    was due to start anyway?
+
+## Added after 1–6, before running them
+
+7. **One animal or several?** A role number can cover more than one whale, and then an
+   "off-beat" onset may just be a second whale on its own beat. Keep the on- and off-beat
+   labels only when the coda and the two before it carry the same pulse interval within 0.1 ms.
+8. **Early and late.** An early onset is the harder test, because nothing has been missed yet.
+   Score early and late off-beat onsets apart. The others join the "no beat" class.
