@@ -70,3 +70,25 @@ Against nominal, +15 s on the second device dropped three B minutes
 and added six across pairs. Among shared rows A's minute changed on
 2,400, its flag on 539 and D's decision on 51. At −15 s rows and flags
 stayed fixed but two D decisions changed through the lag feature.
+
+## Independent recordings follow-up · 22 December 2026
+
+Before any new outcome scoring, retain the [original rule](plan.md),
+training groups, prediction times, histories, odds update, masks,
+coverage gates and controls. No new fit or threshold search. This is a
+source check after seeing the Norwegian result. I inspected existing
+reports, catalogues and release schemas, including the Gulf attachment
+duration and Alaska field times. These inform the screen. They are
+not a blind test of availability.
+
+Group all views of a field encounter, including overnight records.
+Require a new encounter with distinct nearby wearers, defensible
+relative timing and valid per-wearer depth, stroke and buzz coverage.
+Start by checking every overlap in the original minute files, then
+test whether the other public releases can supply these inputs. A
+shared date, proximity to one vessel or a clock shared by hydrophones
+alone cannot establish eligibility. If a pair qualifies, record its
+source, clock mapping, masks and split before opening outcomes. Report
+its frozen scores separately. The four-pair decision involving 241
+belongs to the original evaluation. Never silently replace 241.
+If none qualify, report the missing evidence and no new score.
