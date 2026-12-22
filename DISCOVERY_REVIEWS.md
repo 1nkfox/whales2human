@@ -1767,6 +1767,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1114](https://github.com/DenisSergeevitch/whales2human/pull/1114). No discovery changed. The [two-minute stroke forecast](theories/failed/sustained-strokes.md) lost to the second whale's history on four reused deployments averaged equally. Hearing remains unverified, so no listener check changes.*
 
+*Reviewed 2026-12-22 by @IvanMihienko in [#1285](https://github.com/DenisSergeevitch/whales2human/pull/1285). No discovery changed. The [within-dive stroke forecast](theories/failed/buzz-effort-rank.md) lost on three of four reused pairs. No listener check passed.*
+
 2026-12-22 · @weals-theater · [#1151](https://github.com/DenisSergeevitch/whales2human/pull/1151). No discovery changed. [T-1151](theories/failed/coda-1151.md) The known mixture proportions were recovered worse than the fixed midpoint. Catalogue unit labels do not establish callers.
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1154](https://github.com/DenisSergeevitch/whales2human/pull/1154). No discovery changed. The [T-515 transfer](theories/failed/buzz-maneuver.md) lost to the second whale's own movement and buzz history on all three deployments. No listener check passed.*
