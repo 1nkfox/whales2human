@@ -11,10 +11,12 @@ The contribution is a comparison on a common decision roster, a time bound for r
 | [#88](../../theories/failed/third-click.md), @GusevV1987 | Triples, decision at B2, distance and forecast of the B gap | Score the probability that its absolute error exceeds 30 ms. |
 | [#156](../../theories/failed/timing-risk.md), @TeaOwl | Binary event, flag, baseline, smoothing and rotations | Keep the continuous distance from the flag boundary. Check what the current A3 adds. |
 | [#346](../../theories/failed/forecast-limits.md), @astandrik | One assignment per cue within recording and ordered role pair | Move binary flags while preserving both risk choices at each target. The linear time criterion and the #308 two-rhythm selector are different. |
-| [#499](../../theories/failed/third-shape.md) and [#804](../../theories/failed/cue-timing.md) | Shape constraints, conditional on time of arrival, and nested training | Squared probability loss has interior optima and a different release boundary. We do not use #804's 106-case transfer. |
+| [#499](../../theories/failed/third-shape.md), @GusevV1987 and [#804](../../theories/failed/cue-timing.md), @astandrik | Shape constraints, conditional on time of arrival, and nested training | Squared probability loss has interior optima and a different release boundary. We do not use #804's 106-case transfer. |
 | [#932](../../theories/failed/risk-bound.md), @weals-theater | Weights by flag and cell size, 509 earlier, 133 main later, 74 alternate. The missing 133a date was already documented. | Optimize assignment and weights jointly. Fit a step on earlier dates. Cross all eight views and compare on shared dates. |
 
-Other studies use overlapping material or related forecasts. [#44](../../discoveries/watkins-pace.md) predicts two later gaps at click three within one coda. [#1031](../margin-timing.md) separates who starts first from when each role starts. Other Brier studies distinguish different events. [#241](https://github.com/DenisSergeevitch/whales2human/pull/241) studies an empty window. [#999](https://github.com/DenisSergeevitch/whales2human/pull/999) bounds the gain for a change of opening. [#1089](https://github.com/DenisSergeevitch/whales2human/pull/1089) tests reversals of pace. Reusing recordings across these questions supplies no independent evidence.
+The 509 development cases are the same decisions used for the timing tests in #346 and #804. Their 106-case comparison on three dates used S19A and S04. The later cases here are the S01 decisions from #932. A change of metric supplies no new encounter.
+
+Other studies use overlapping material or related forecasts. [#44](../../discoveries/watkins-pace.md) predicts two later gaps at click three within one coda. [#1031](../margin-timing.md) separates who starts first from when each role starts. Other Brier studies distinguish different events. [#241](https://github.com/DenisSergeevitch/whales2human/pull/241) studies an empty window. [#999](https://github.com/DenisSergeevitch/whales2human/pull/999) bounds the gain for a change of opening. [#1089](https://github.com/DenisSergeevitch/whales2human/pull/1089) tests reversals of pace. [#538](https://github.com/DenisSergeevitch/whales2human/pull/538) used two returns to test a shift in timing and checked caller assignment. [#1214](https://github.com/DenisSergeevitch/whales2human/pull/1214) asks which links between recorders can be recovered from the past. Our recorder comparison scores each view separately and needs no cross-tag alignment.
 
 Dimitriadis, Gneiting and Jordan use isotonic regression in evaluating probability calibration. The calibration controls below use monotone least squares. They do not estimate the full CORP decomposition. See [S1301M](../../SOURCES.md#s1301m-probability-calibration) and [the earlier monotone regression references](../../SOURCES.md#s804m-monotone-regression).
 
@@ -35,6 +37,25 @@ and A as well. Count both events, each alone and neither. Count any
 other tag on the same date as a shared date even without a row match.
 Do not pool forecasts, train on the different tag or change either event.
 The separate sw103a transfer in #1305 is outside this comparison.
+
+The [check](overlap.py) uses the exact printed S01 times for #1305,
+including its 2 ms screen for contested marks. It finds 263 decisions,
+two contested third marks and 261 scored returns. **253 of 261** have the
+same B, P and A rows here. In development date order the shared counts
+are 15, 11, 0, 143, 24, 36 and 24. A tag change prevents a row match on
+29 April. The other five unmatched returns are on 2 and 26 March.
+
+| Same 253 triples | Rhythm changed in #1305 | Rhythm held in #1305 | Total |
+|---|---:|---:|---:|
+| Miss above 30 ms | 21 | 50 | 71 |
+| Within 30 ms | 9 | 173 | 182 |
+| Total | 30 | 223 | 253 |
+
+The two event definitions disagree on **59 of 253** returns. The 21 at
+top left is a count of two observed events. The 21 flagged changes
+reported by #1305 use a warning and an event on its own 261 returns.
+A joint analysis would need to keep the same date groups and score
+the two targets separately.
 
 ## One risk per decision
 

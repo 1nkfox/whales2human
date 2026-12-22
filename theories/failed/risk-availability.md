@@ -114,11 +114,18 @@ and [time constraint in #804](cue-timing.md) to squared probability loss.
 
 Keeping both risk estimates of each target fixed, the best flag and
 cell-size weights on recorded pairs save at most .001462 on 509 cases.
-Moving flags as well raises the hindsight maximum to .021981. Even
-with the answers, meeting .005 then needs a flag computed at least
-4.981550 seconds ahead. The corresponding lead on 133 cases is
-15.983600 seconds. With one use per cue and no skips or extra donors,
-there is no alternative flag assignment by B2.
+Moving flags as well raises the hindsight maximum to .021981. To
+reach .005, at least one target must wait **4.981550 seconds after
+B2** for another flag. On the 133 later cases the minimum wait is
+15.983600 seconds. Every scored B3 arrives within 0.600 seconds.
+With one use per cue and no skips or extra donors, there is no
+alternative flag assignment by B2.
+
+[Another warning in #1305](../../experiments/risk-availability/method.md#later-overlap-check-with-1305)
+shares 253 of its 261 S01 triples with our development set. It asks
+whether B changes pace. On 50 shared triples B missed by more than
+30 ms without such a change. On nine B changed pace but stayed
+within 30 ms of the forecast.
 
 **For the next test**, choose the tag and a policy for empty dates
 before scoring. Report the common dates first. Compare with the

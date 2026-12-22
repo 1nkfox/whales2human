@@ -48,6 +48,18 @@ including failures. Columns after `case` give the B source row (CSV
 header is 1), date, x in µs, outcome, baseline, step, peer-only control,
 baseline loss and step loss. Keep that output local.
 
+## Check overlap with another warning
+
+```sh
+python3 -IB "$C/overlap.py" "$F"
+```
+
+The optional [row comparison](overlap.py) uses the same CSV and Python's
+standard library. It reconstructs only the S01 decisions and rhythm events
+in [#1305](method.md#later-overlap-check-with-1305), including 94 starts
+on sw119b in place of the 95 on sw119a. No new rows enter a forecast.
+Expect 253 common triples and four counts in order, `21 50 9 173`.
+
 ## Which recordings enter?
 
 One annotation release and checksum for every row below. S01 by
