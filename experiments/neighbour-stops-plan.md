@@ -22,3 +22,12 @@ Neighbours fall silent clearly more often in the five minutes after one whale's 
 2. **Too weak.** If a doubling of the neighbours' stops would be missed in more than one of five simulated data sets: no score.
 3. **Made by the recording.** If whales that never heard each other also stop together, in recordings added to themselves with a time shift: no claim.
 4. **One score.** No second cut of these recordings, whatever it says.
+
+## Definitions used for the count
+
+- **Track.** As in T-1171: the clicks of one direction, with the median direction in every 10 s (delay between the two ends of the array, ms).
+- **Forecast direction.** A straight line through the last two minutes of a track.
+- **Joined.** A track continues another if it starts at most 30 s after its end and at most 1 ms off its forecast direction, and each is the other's best choice.
+- **Followed.** Five minutes from the first to the last bin of the joined tracks.
+- **Nothing heard from its direction.** No track starts in the next five minutes within the usual miss of the forecast at that time. That miss is the one that 90% of forecasts inside long tracks stay below, at least 0.5 ms.
+- **Others heard.** At least two tracks that last until 2.5 minutes after the stop or longer.
