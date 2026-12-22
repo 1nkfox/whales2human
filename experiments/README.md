@@ -29800,6 +29800,21 @@ posthoc block refits after dropping 31 March 2015. Expect 51 checked
 lines (17 scores for each row policy and for the extra omission)
 with differences below 1e−10. No interactive choices.
 
+## Coda 1518
+
+[Report](../theories/failed/coda-1518.md) · [Plan](https://github.com/weals-theater/whales2human/blob/6a8f46db09157839778bea216de26e0addc615ea/experiments/earlier-minimum-plan.md)
+
+From the repository root with Python 3.11+ and xlrd 2.0.2. Set DIALOG to [S01](../SOURCES.md#s01-dominica-dialogues) sperm-whale-dialogues.csv at 7228c8e, MAY to the folder containing the 27 [S04](../SOURCES.md#s04-may-recordings) launch XLS files and D to a scratch directory. Both scripts verify [hashes](inputs.sha256). Keep all inputs and logs outside Git. Separate terms for data reuse are unclear.
+
+```sh
+python3 -IB experiments/coda_1518.py "$DIALOG" "$MAY" > "$D/minimum"
+python3 -IB experiments/coda_1518_check.py "$DIALOG" "$MAY" > "$D/minimum-check"
+grep -E '^(case|day|structural) ' "$D/minimum" | diff -u - "$D/minimum-check"
+grep -v '^case ' "$D/minimum"
+```
+
+Expect no diff across 747 lines. The second script independently builds the triples with decimal clocks and exact fractions. Case fields give panel, precision (0 ns or 1 ms), date code, record, three row numbers including header, outcome, actual, next and previous long-opening flags, then four probabilities. The models use history alone, history plus A, the next scored flag and the previous scored flag, respectively. Both shifts wrap within date and A click count. Day rows give count and Brier losses in that order. Delete gives the range of losses for history (0), next (2) or previous (3) minus loss with A after omitting each date score, and counts positive differences. Structural sets probability to zero when the prior minimum is first. At original precision the 297 dialogue returns give .11632161 with A, .11267945 with the next flag and .11733558 with the previous flag. All three score .21180213 on 66 May returns.
+
 ## Rounding and order
 
 [T-975 plan](round-order-plan.md) · [Report](../theories/current/round-order.md)

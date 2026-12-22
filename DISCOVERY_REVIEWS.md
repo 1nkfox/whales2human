@@ -1806,6 +1806,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1129](https://github.com/DenisSergeevitch/whales2human/pull/1129). No discovery changed. [T-1129](theories/failed/coda-1129.md) The advantage over the site constant reverses on a site omission. These instrument paths cannot validate arrival times at a whale.
 
+2026-12-22 · @weals-theater · [#1518](https://github.com/DenisSergeevitch/whales2human/pull/1518). No discovery changed. [T-1518](theories/failed/coda-1518.md) Earlier minima were slightly less frequent after long openings in the dialogue file. Taking the next opening flag improved the forecast, taking the previous one worsened it, and both shifts tied the actual flag in May. No evidence about hearing.
+
 *Reviewed 2026-12-21 in [#876](https://github.com/DenisSergeevitch/whales2human/pull/876). **W02 qualified.** The unchanged five-click rule was [weakened on six later dates](discoveries/dive.md#later-dates-sensitivity-check): fast openings 9 of 9 away, slower 4 of 9, sound right on 14 of 18, below the [plan](experiments/w02-later-plan.md)'s 80 %. Earlier descent was right on 16 of 18. The dialogue dates alone (12 of 14) were already scored, so they are a sensitivity check. Without 1 April 2015 the result fails. The README W02 row mentions the later dates. Progress bar: no check passed, so **CALLER** stays at found.*
 
 *Reviewed 2026-12-20 and revised 2026-12-22 in [PR #240](https://github.com/DenisSergeevitch/whales2human/pull/240). No discovery changed and the progress bar is unchanged. [A slower last click](theories/failed/final-slowdown.md) did not improve a retrospective comparison of whether another voice has an annotated start within 2 s. The power claim is withdrawn.*
