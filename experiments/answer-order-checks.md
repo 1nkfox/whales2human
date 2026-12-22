@@ -24,6 +24,8 @@ Post hoc. Keep only the total p of B positives in each chain of length n. Let a 
 
 Only three main later chains have both B signs and any opportunities. Their (n, minority B count, opportunities, width) are (9,1,2,1), (5,2,3,2) and (4,1,1,1). Within each, the A cues point one way. The sum of widths is four across 293,388,480,000 paths. With both alternative tags the width is ten, uniform-path doubling power 23.68%. Counting these views together would reuse encounters.
 
+The loose calculation holds eligibility fixed even if a swap would create a new cross-tag credit conflict. As a post hoc check, lock every retained B whose swapped gaps would match a wearer sequence on another tag of that day within the same 2 ms rule. Four rows on 091a and two on 091b can create a dispute before applying the path restrictions. None can change under the planned design. In the loose main panel this leaves 195,592,320,000 of 293,388,480,000 paths with the same width of four and uniform doubling power 12.89% instead of 13.12%. The alternate loose panel is unchanged. The REC comparison of available cue directions is unchanged as well.
+
 For any reference law, weight each path by 2 to the power of its agreement count. If the width is R, the mean weight on rejected outcomes divided by the mean weight on accepted ones cannot exceed 2 to the power R. This includes any randomization. Thus the odds of rejection increase at most that much. Size .05 implies power ≤ 2ᴿ/(19 + 2ᴿ). This is sharp by putting null mass .05 at a maximum and .95 at a minimum. An 80% target requires width at least seven. This statement concerns this tilt. It does not impose a biological effect size.
 
 ## Hold a generic reaction fixed too

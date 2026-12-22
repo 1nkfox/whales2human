@@ -93,8 +93,48 @@ def within_day(runs):
     return max(hi-lo for lo,hi in cur.values())
 
 
+def credit_test(data):
+    # A hypothetical gap swap could create a new attribution conflict with
+    # another tag. Lock every such B against the other tags' original marks.
+    groups,disputed = data
+    by_day = defaultdict(list)
+    for calls in groups.values():
+        for x in calls:
+            if x.wearer and x.complete:
+                by_day[x.tag[:3],x.n].append(x)
+    extra = set()
+    for calls in by_day.values():
+        for b in calls:
+            if b.line in disputed:
+                continue
+            swapped = b.gaps[1::-1]+b.gaps[2:]
+            if any(q.tag!=b.tag and all(abs(x-y)<=2*api['MS'] for x,y in zip(swapped,q.gaps))
+                   for q in calls):
+                extra.add(b.line)
+    print('additional guarded rows by tag',
+          sorted(Counter(x.tag for g in groups.values() for x in g if x.line in extra).items()))
+    for panel in ('TRAIN','LATE','ALT'):
+        for mode in ('plan','loose'):
+            before,after = [],[]
+            for tag in api[panel]:
+                for key,calls in sorted(groups.items()):
+                    if key[0]!=tag:
+                        continue
+                    guard = {x.time for x in calls if x.line in extra}
+                    runs,_ = api['enrol'](({key:calls},disputed),tag,mode)
+                    for g in runs:
+                        d = api['design'](g,mode)
+                        before.append(api['calibrated'](d)[0])
+                        d.pins = tuple(x.bit if x.time in guard else v for x,v in zip(g,d.pins))
+                        after.append(api['calibrated'](d)[0])
+            h,j = api['combine'](before),api['combine'](after)
+            print('credit guard',panel,mode,sum(h.values()),sum(j.values()),
+                  api['span'](j),round(float(api['power'](j,2)),8))
+
+
 def sensitivities(root):
     data = api['records'](root)
+    credit_test(data)
     late,alt = api['LATE'],api['ALT']
     views = [api['TRAIN'],late,[alt[0]]+late[1:],late[:2]+alt[2:],alt]
     print('grouping, width, with up to one cue error, useful strata, useful dates')
