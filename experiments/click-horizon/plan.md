@@ -37,3 +37,10 @@ screened 8i/9i and S19A wearer annotated 8i/9i. Show all physical
 raw class-balanced accuracy and counts, require both labels on four
 dates and at least 10 per class for a useful check. Reconstruct
 joining counts directly from CSV using decimal time.
+
+## After transfer
+
+S19A had no annotated 8i among physical eights. The two-length
+physical check rose to 72.44%. Test selection by including all
+longer calls as continuations. Compare the last gap to the preceding
+one, list annotated labels and report equal-day results on paired days.
