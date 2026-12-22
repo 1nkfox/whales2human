@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1616 · Loudness in company](louder.md) | Four whales on their own tags were 1.2 dB louder in company (−0.8 to +3.2, p = .24), one of them carries it. Repeat on tags that do not clip. |
 | [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
 | [T-1546 · Joint departures after tagging](after-tagging.md) | From hour 3 after tagging, companions left the surface within a minute of each other 6 times against 0.8 by chance (p = .0009), as often as in the first three hours. | Test a day after tagging, or with a log of the boat. |
 | [T-1421 · Speed of calls over decades](tempo-decades.md) | No common creep over five series (p .14). Caribbean `1+1+3` and the Pacific both lean to about −4% per decade. Test one unit over 20 digital years. |

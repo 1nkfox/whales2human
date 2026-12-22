@@ -1,8 +1,8 @@
-# T-NNNN · Does a whale call louder in company?
+# T-1616 · Does a whale call louder in company?
 
 **Undecided, and a rise of more than about 3 dB is unlikely.** People raise their voices when others talk. We measured how loud four tagged whales called, on their own tags, with and without other whales calling in the 5 s before. In company they were 1.2 dB louder on average (−0.8 to +3.2, p = .24). One whale of the four carries that. On recordings kept apart for a second look the difference was +0.6 dB (−3.4 to +4.6) and does not confirm it. A whale does not match its level to the call just before, and its last call before a silence does not fade.
 
-2026-12-22 · pilot, three dates · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/louder/plan.md) frozen in [642e6b4](https://github.com/boris-timofeenko/whales2human/commit/642e6b43a09d477e4b34604303110cc2e23d88aa) before any level was compared with company, [second plan](../../experiments/louder/plan-2.md) in [6945d18](https://github.com/boris-timofeenko/whales2human/commit/6945d183310b527baf1a414651db774e41074b3d) before the new files were measured · [Output](../../experiments/louder/results/)
+2026-12-22 · pilot, three dates · @boris-timofeenko · [#1616](https://github.com/DenisSergeevitch/whales2human/pull/1616) · [Plan](../../experiments/louder/plan.md) frozen in [642e6b4](https://github.com/boris-timofeenko/whales2human/commit/642e6b43a09d477e4b34604303110cc2e23d88aa) before any level was compared with company, [second plan](../../experiments/louder/plan-2.md) in [6945d18](https://github.com/boris-timofeenko/whales2human/commit/6945d183310b527baf1a414651db774e41074b3d) before the new files were measured · [Output](../../experiments/louder/results/)
 
 ## Why loudness
 
