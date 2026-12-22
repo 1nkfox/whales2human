@@ -1723,3 +1723,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1103](https://github.com/DenisSergeevitch/whales2human/pull/1103). No discovery changed. [T-1103](theories/failed/partner-bearing.md) found asymmetric partner bearings in one overlap. The published times cannot identify a recipient or test the order of the two starts.*
 
+*Reviewed 2026-12-22 in [#1156](https://github.com/DenisSergeevitch/whales2human/pull/1156). No discovery changed. [Early travel](theories/failed/early-travel.md) lost to equal travel on the earlier panel. The April check reuses known encounters.*
+
