@@ -4,11 +4,11 @@ T-809 · [#809](https://github.com/DenisSergeevitch/whales2human/pull/809) · @w
 
 [Plan](https://github.com/weals-theater/whales2human/blob/effa3b611810ddbc65f17ebaf1312b14955096b9/experiments/motionpin-plan.md) · [Replay](../../experiments/README.md#coda-809) · [Code](../../experiments/coda_809.py) · [Second calculation](../../experiments/coda_809_check.py)
 
-With 134 later wearer calls, last-click activity won 62.0% versus 56.9% on the shifted clock, but on only two of four dates did the gain stay positive. All four predictions failed.
+Across 134 later wearer calls, last-click activity won 62.0% versus 56.9% four seconds earlier. In a post hoc split the advantage appeared only where the shifted template overlapped another marked wearer coda. On the 43 clear later calls it scored 64.7% versus 71.2%. All four predictions failed.
 
 ## Question and sources
 
-Can interpolated acceleration steps distinguish actual click times from local substitutes? See also [#760](https://github.com/DenisSergeevitch/whales2human/pull/760). The endpoint test met the numerical margins in both panels. Dropping 097a turned the later gain negative. The original date rule is decisive. No thresholds were revised.
+Can interpolated acceleration steps distinguish actual click times from local substitutes? See also [#760](https://github.com/DenisSergeevitch/whales2human/pull/760). The endpoint test met the numerical margins in both panels. Dropping 097a turned the later gain negative. The original date rule fails, and the apparent endpoint gain also depends on what overlaps the shifted control. No thresholds were revised.
 
 We reuse [S19A](../../SOURCES.md#s19a-retagged-deployment), [S06](../../SOURCES.md#s06-depth-and-posture). Credit to Assayag et al. and DSWP (S19A) and Jacobs et al. (S06). Only derived summaries are included.
 
@@ -110,6 +110,25 @@ For these sensitivities require five eligible cases per date per comparison, so 
 |Development|H4|260|5|0.5375|0.5017|−0.0322 to +0.1183|
 |Later|H4|71|4|0.5050|0.5302|−0.0942 to +0.0433|
 
-The only later H4 mark on 097a was a win at both clocks. Its exclusion removes almost ten percentage points of apparent accuracy. H2 retains its original support and date-omission miss. The separate calculation checks the original wearer counts and scores within each date before the additional summaries are reported.
+The only later H4 mark on 097a was a win at both clocks. Its exclusion removes almost ten percentage points of apparent accuracy. Requiring five calls per date leaves H2 unchanged, but checking the shifted windows exposes a separate control problem. The separate calculation checks the original wearer counts and scores within each date before the additional summaries are reported.
+
+### Does the shifted control contain another wearer coda?
+
+After scoring, the maintainer suggested screening the whole shifted template for H2–H4. Keep every eligible wearer call for each original comparison. Split on whether **any** annotated wearer span on that tag touches the closed interval from 0.3 s before the shifted first click to 0.3 s after the shifted last click. This is the target template moved four seconds earlier. We use its own end even if a substitute endpoint falls outside this interval. As in H1, long and disputed calls can flag interference. An unmarked call could remain in either group.
+
+This post hoc split keeps the original same-role duration donors for H2 and the original H3 interiors, without the 50 ms screen. Use all nonempty dates, averaging within date and then equally over dates in each cell. The five-case sensitivity above is separate. Fractions give marked versus shifted wins.
+
+| Test | Shifted template | Development calls / dates | Marked vs shifted | Later calls / dates | Marked vs shifted |
+|---|---|---:|---:|---:|---:|
+| H2 | Clear | 115 / 5 | .5687 vs .5709 | 43 / 4 | .6466 vs .7119 |
+| H2 | Overlap | 216 / 5 | .5919 vs .4178 | 91 / 4 | .6090 vs .4890 |
+| H3e | Clear | 122 / 5 | .4977 vs .5263 | 53 / 5 | .5907 vs .3440 |
+| H3e | Overlap | 221 / 5 | .4413 vs .4803 | 106 / 5 | .5215 vs .4772 |
+| H3r | Clear | 122 / 5 | .5443 vs .3888 | 53 / 5 | .4612 vs .4038 |
+| H3r | Overlap | 221 / 5 | .4445 vs .4379 | 106 / 5 | .5128 vs .4849 |
+| H4 | Clear | 73 / 5 | .6110 vs .4910 | 15 / 5 | .5867 vs .5633 |
+| H4 | Overlap | 187 / 5 | .5157 vs .4875 | 57 / 4 | .5109 vs .5521 |
+
+The H2 advantage appears only where the earlier template overlaps another marked wearer coda. On clear calls the shifted score is slightly higher in development and 6.5 points higher later. The two H3 alternatives still fail to clear both margins in both panels. **Clear later H4 is inconclusive** with 15 calls against the minimum of 20. Call spacing, donor availability and activity can differ between groups. This split cannot establish why the shifted score changes. The original negative verdict stands.
 
 [Additional calculations](../../experiments/coda_809_revise.py) use the original input versions. The original plan and scores are preserved.

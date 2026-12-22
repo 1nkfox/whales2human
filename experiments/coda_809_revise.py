@@ -48,6 +48,8 @@ def cases(tag):
         reflected = [u+v-t for t in reversed(times)]
         delta = [mean(abs(p-q) for p,q in zip(times,other)) for other in [regular,reflected]]
         overlap = any(x<=u-F(37,10) and y>=u-F(43,10) for x,y in control)
+        # Post hoc split by the entire shifted target span, including both shoulders.
+        busy = any(x <= v-F(37,10) and y >= u-F(43,10) for x,y in control)
         durations = [q.end-q.t for q in rows if q.n==r.n and abs(q.end-q.t-(v-u))>=F(1,5)]
 
         def score(shift):
@@ -82,6 +84,8 @@ def cases(tag):
         now,early = score(0),score(4)
         for k in now:
             pool[k].append((now[k],early[k]))
+            if k in ("2", "3e", "3r", "4"):
+                pool[k+("overlap" if busy else "clear")].append((now[k], early[k]))
     for k in ("1","2","3e","3r","4"):
         n,s = ref.get("main"+k,(0,[]))
         assert n==len(pool[k])
