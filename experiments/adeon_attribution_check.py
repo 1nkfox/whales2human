@@ -174,8 +174,8 @@ def verify_and_decode_flac(
                 f"flac -dc failed on {path.name} (rc={proc.returncode}): "
                 f"{proc.stderr.decode('utf-8', errors='replace').strip()}"
             )
-        audio, sr = parse_wav_pcm_bytes(proc.stdout)
-        decoder = "flac-dc-24bit"
+        audio, sr, bits = parse_wav_pcm_bytes(proc.stdout)
+        decoder = f"flac-dc-{bits}bit"
     elif sf is not None:
         audio, sr = sf.read(str(path), dtype="float32", always_2d=True)
         decoder = "soundfile-fallback"
@@ -189,7 +189,7 @@ def verify_and_decode_flac(
     return audio, decoder, actual_sha
 
 
-def parse_wav_pcm_bytes(raw: bytes) -> tuple[np.ndarray, int]:
+def parse_wav_pcm_bytes(raw: bytes) -> tuple[np.ndarray, int, int]:
     if len(raw) < 44 or raw[0:4] != b"RIFF" or raw[8:12] != b"WAVE":
         raise ValueError("Invalid RIFF/WAVE stream from flac -dc")
     pos = 12
@@ -223,10 +223,10 @@ def parse_wav_pcm_bytes(raw: bytes) -> tuple[np.ndarray, int]:
         )
         i32 = np.where(u32 >= 0x800000, u32 - 0x1000000, u32)
         audio = (i32.astype(np.float32) / np.float32(8388608.0)).reshape(-1, n_ch)
-        return audio, sr
+        return audio, sr, bits
     if bits == 16:
         i16 = np.frombuffer(pcm_data, dtype="<i2").reshape(-1, n_ch)
-        return (i16.astype(np.float32) / np.float32(32768.0)), sr
+        return (i16.astype(np.float32) / np.float32(32768.0)), sr, bits
     raise ValueError(f"Unsupported PCM bit depth {bits} from flac -dc")
 
 
@@ -808,12 +808,22 @@ def expand_poly2_features(Z: np.ndarray) -> np.ndarray:
     return out
 
 
+def _sigmoid(z: np.ndarray) -> np.ndarray:
+    """Overflow-safe logistic sigmoid without clipping z."""
+    pos = z >= 0.0
+    out = np.empty_like(z, dtype=np.float64)
+    out[pos] = 1.0 / (1.0 + np.exp(-z[pos]))
+    ez = np.exp(z[~pos])
+    out[~pos] = ez / (1.0 + ez)
+    return out
+
+
 def fit_poly2_logreg_irls(
     X: np.ndarray,
     y: np.ndarray,
     sample_weights: np.ndarray,
     reg: float = L2_REG,
-    max_iter: int = IRLS_MAX_ITER,
+    max_iter: int = 50,
     tol: float = IRLS_TOL,
     chunk_rows: int = 32768,
 ) -> dict[str, Any]:
@@ -835,29 +845,37 @@ def fit_poly2_logreg_irls(
     n, D = P.shape
     y_f = y.astype(np.float64)
     sw = sample_weights.astype(np.float64)
+    sw_sum = max(1.0, float(np.sum(sw)))
 
     beta0 = 0.0
     w = np.zeros(D, dtype=np.float64)
     reg_diag = np.full(D, reg, dtype=np.float64)
 
     def _obj(b0: float, wv: np.ndarray) -> tuple[float, np.ndarray]:
-        z_v = np.clip(b0 + P @ wv, -30.0, 30.0)
+        z_v = b0 + P @ wv
         nll = float(np.sum(sw * (np.logaddexp(0.0, z_v) - y_f * z_v)))
         return nll + 0.5 * reg * float(np.dot(wv, wv)), z_v
 
     cur_obj, z = _obj(beta0, w)
     converged = False
     n_iters = 0
+    grad_inf = float("inf")
+    grad_rel = float("inf")
 
     for it in range(1, max_iter + 1):
         n_iters = it
-        p = 1.0 / (1.0 + np.exp(-z))
+        p = _sigmoid(z)
         r = sw * (p - y_f)
         g0 = float(np.sum(r))
         gw = P.T @ r + reg * w
         grad = np.empty(D + 1, dtype=np.float64)
         grad[0] = g0
         grad[1:] = gw
+        grad_inf = float(np.max(np.abs(grad)))
+        grad_rel = grad_inf / sw_sum
+        if grad_rel < tol:
+            converged = True
+            break
 
         w_diag = sw * np.maximum(p * (1.0 - p), 1e-9)
         H = np.zeros((D + 1, D + 1), dtype=np.float64)
@@ -879,11 +897,13 @@ def fit_poly2_logreg_irls(
         except np.linalg.LinAlgError:
             step = np.linalg.lstsq(H, grad, rcond=None)[0]
 
+        g_dot_s = float(np.dot(grad, step))
         alpha = 1.0
         new_b0 = beta0 - step[0]
         new_w = w - step[1:]
         new_obj, new_z = _obj(new_b0, new_w)
-        while new_obj > cur_obj + 1e-10 and alpha > 1e-3:
+        obj_tol = 1e-12 * max(1.0, abs(cur_obj))
+        while new_obj > cur_obj - 1e-4 * alpha * max(g_dot_s, 0.0) + obj_tol and alpha > 1e-10:
             alpha *= 0.5
             new_b0 = beta0 - alpha * step[0]
             new_w = w - alpha * step[1:]
@@ -894,7 +914,12 @@ def fit_poly2_logreg_irls(
         w = new_w
         cur_obj = new_obj
         z = new_z
-        if max_step < tol:
+
+        p_new = _sigmoid(z)
+        r_new = sw * (p_new - y_f)
+        grad_inf = max(abs(float(np.sum(r_new))), float(np.max(np.abs(P.T @ r_new + reg * w))))
+        grad_rel = grad_inf / sw_sum
+        if max_step < tol and grad_rel < 1e-6:
             converged = True
             break
 
@@ -909,6 +934,8 @@ def fit_poly2_logreg_irls(
         "n_poly2": int(D),
         "n_iters": int(n_iters),
         "converged": bool(converged),
+        "grad_inf": float(grad_inf),
+        "grad_rel": float(grad_rel),
     }
 
 
@@ -919,8 +946,7 @@ def predict_poly2_logreg(model: dict[str, Any], X: np.ndarray) -> np.ndarray:
     P = expand_poly2_features(Z)
     P -= model["mu_poly"]
     P /= model["sd_poly"]
-    z = np.clip(model["beta0"] + P @ model["w"], -30.0, 30.0)
-    return 1.0 / (1.0 + np.exp(-z))
+    return _sigmoid(model["beta0"] + P @ model["w"])
 
 
 # ---------------------------------------------------------------------------
@@ -1086,21 +1112,19 @@ def summarize_date_values(vals: np.ndarray, compute_p: bool = False) -> dict[str
         }
     mean_v = float(np.mean(vals))
     if n >= 2:
-        sd_v = float(np.std(vals, ddof=1))
-        se_v = sd_v / math.sqrt(float(n))
+        sd_v: float | None = float(np.std(vals, ddof=1))
+        se_v: float | None = sd_v / math.sqrt(float(n))
         t_crit = float(stats.t.ppf(0.975, df=n - 1))
-        ci_lo = mean_v - t_crit * se_v
-        ci_hi = mean_v + t_crit * se_v
+        ci95: list[float] | None = [mean_v - t_crit * se_v, mean_v + t_crit * se_v]
         lodo_means = [float(np.mean(np.delete(vals, k))) for k in range(n)]
         sgn = 1.0 if mean_v >= 0.0 else -1.0
         net_sum = abs(float(np.sum(vals)))
         max_lev = float(np.max(vals * sgn) / net_sum) if net_sum > 1e-12 else 1.0
         max_lev_idx = int(np.argmax(vals * sgn))
     else:
-        sd_v = 0.0
-        se_v = 0.0
-        ci_lo = mean_v
-        ci_hi = mean_v
+        sd_v = None
+        se_v = None
+        ci95 = None
         lodo_means = [mean_v]
         max_lev = 1.0
         max_lev_idx = 0
@@ -1110,7 +1134,7 @@ def summarize_date_values(vals: np.ndarray, compute_p: bool = False) -> dict[str
         "mean": mean_v,
         "sd": sd_v,
         "se": se_v,
-        "ci95": [ci_lo, ci_hi],
+        "ci95": ci95,
         "lodo_min_max": [min(lodo_means), max(lodo_means)],
         "max_leverage": max_lev,
         "max_leverage_idx": max_lev_idx,
@@ -1302,26 +1326,24 @@ def build_file_attribution_bundle(
 
     # Also run causal ICI-only tracker on raw mono-Ch1 >= 8 dB trigger stream for Control 3 sensitivity
     raw_ts_sorted = np.sort(np.asarray(raw_trig_ts, dtype=np.float64))
+    if len(raw_ts_sorted) == 0:
+        raise RuntimeError(
+            f"Empty raw mono-Ch1 trigger stream for {filename} despite {n_sw} confirmed SW clicks"
+        )
     raw_ici_tr, raw_ici_err = run_streaming_tracker(raw_ts_sorted, mode="ICI")
     # Map each all_sw click to its exact timestamp index in raw_ts_sorted
-    if len(raw_ts_sorted) > 0:
-        pos_raw = np.searchsorted(raw_ts_sorted, all_ts)
-        pos_raw = np.clip(pos_raw, 0, len(raw_ts_sorted) - 1)
-        left_raw = np.maximum(pos_raw - 1, 0)
-        d_cur = np.abs(raw_ts_sorted[pos_raw] - all_ts)
-        d_left = np.abs(raw_ts_sorted[left_raw] - all_ts)
-        sw_to_raw_idx = np.where(d_left < d_cur, left_raw, pos_raw)
-        max_align_err = float(np.max(np.abs(raw_ts_sorted[sw_to_raw_idx] - all_ts)))
-        if max_align_err > 1e-4:
-            # Ensure every SW click timestamp is present in the raw stream
-            raw_ts_sorted = np.unique(np.concatenate([raw_ts_sorted, all_ts]))
-            raw_ici_tr, raw_ici_err = run_streaming_tracker(raw_ts_sorted, mode="ICI")
-            sw_to_raw_idx = np.searchsorted(raw_ts_sorted, all_ts)
-    else:
-        raw_ts_sorted = all_ts.copy()
-        raw_ici_tr = stream_tr_ids["ICI"].copy()
-        raw_ici_err = ici_err_sw.copy()
-        sw_to_raw_idx = np.arange(n_sw, dtype=np.int64)
+    pos_raw = np.searchsorted(raw_ts_sorted, all_ts)
+    pos_raw = np.clip(pos_raw, 0, len(raw_ts_sorted) - 1)
+    left_raw = np.maximum(pos_raw - 1, 0)
+    d_cur = np.abs(raw_ts_sorted[pos_raw] - all_ts)
+    d_left = np.abs(raw_ts_sorted[left_raw] - all_ts)
+    sw_to_raw_idx = np.where(d_left < d_cur, left_raw, pos_raw)
+    max_align_err = float(np.max(np.abs(raw_ts_sorted[sw_to_raw_idx] - all_ts)))
+    if max_align_err > 1e-4:
+        raise RuntimeError(
+            f"Raw mono-Ch1 trigger alignment mismatch on {filename}: "
+            f"max_align_err={max_align_err:.6f}s (> 1e-4s)"
+        )
 
     # Identify active multi-whale overlap clicks (both >= 15 deg primary & >= 25 deg strict)
     is_overlap_15 = np.zeros(n_sw, dtype=bool)
@@ -2091,9 +2113,12 @@ def extract_cohort_3d_tracks(
 
         for sp in specs:
             fpath = audio_dir / sp.filename
-            exp_sha = sha_map[sp.filename] if sha_map is not None else sp.sha256
-            if sha_map is not None and sp.filename not in sha_map:
-                raise ValueError(f"Missing SHA-256 entry for {sp.filename}")
+            if sha_map is not None:
+                if sp.filename not in sha_map:
+                    raise ValueError(f"Missing SHA-256 entry for {sp.filename}")
+                exp_sha = sha_map[sp.filename]
+            else:
+                exp_sha = sp.sha256
             x_raw, dec, _ = verify_and_decode_flac(fpath, expected_sha=exp_sha)
             decoders_used.add(dec)
             p_floor = mod1060.quiet_floor_psd(x_raw[:, 0])
@@ -2127,53 +2152,79 @@ def extract_cohort_3d_tracks(
         calibrations: dict[str, Any] = {}
         calib_all_ok = True
         for amar, cl_list in sorted(clicks_by_dep.items()):
-            cal = mod1060.calibrate_deployment_geometry(cl_list, c_by_dep[amar], strict=True)
+            try:
+                cal = mod1060.calibrate_deployment_geometry(cl_list, c_by_dep[amar], strict=True)
+            except RuntimeError as exc:
+                calib_all_ok = False
+                try:
+                    cal = mod1060.calibrate_deployment_geometry(cl_list, c_by_dep[amar], strict=False)
+                    cal["passed"] = False
+                    cal["strict_error"] = str(exc)
+                except RuntimeError:
+                    cal = {
+                        "n_calib_clicks": 0,
+                        "best_corner_idx": -1,
+                        "L_eff_m": None,
+                        "rob_cv_pct": None,
+                        "arm_leg_cv_pct": None,
+                        "passed": False,
+                        "strict_error": str(exc),
+                    }
             calibrations[amar] = cal
             if not cal["passed"]:
                 calib_all_ok = False
+            l_cm = f"{cal['L_eff_m']*100:.2f}cm" if cal.get("L_eff_m") is not None else "N/A"
+            cv_s = f"{cal['rob_cv_pct']:.2f}%" if cal.get("rob_cv_pct") is not None else "N/A"
+            leg_s = f"{cal['arm_leg_cv_pct']:.2f}%" if cal.get("arm_leg_cv_pct") is not None else "N/A"
             print(
                 f"  [calib/{tracker_backend}] {amar}: n={cal['n_calib_clicks']} "
-                f"corner={cal['best_corner_idx']} L_eff={cal['L_eff_m']*100:.2f}cm "
-                f"CV={cal['rob_cv_pct']:.2f}% leg_CV={cal['arm_leg_cv_pct']:.2f}% pass={cal['passed']}",
+                f"corner={cal['best_corner_idx']} L_eff={l_cm} "
+                f"CV={cv_s} leg_CV={leg_s} pass={cal['passed']}",
                 flush=True,
             )
 
         file_records: list[dict[str, Any]] = []
         for item in raw_items:
             sp = item["spec"]
-            L_m = calibrations[sp.amar]["L_eff_m"]
-            phys = mod1060.invert_3d_phys_clicks(item["coh"], sp.c_mps, L_m)
-            major = mod1060.track_whales_3d(phys)
-            clusters = mod1060.cluster_whales_no_chaining(phys, major)
+            L_m = calibrations[sp.amar].get("L_eff_m")
+            if L_m is None:
+                phys = []
+                sw_tracks = []
+                mp_pairs = set()
+                mp_asym = 0
+            else:
+                phys = mod1060.invert_3d_phys_clicks(item["coh"], sp.c_mps, L_m)
+                major = mod1060.track_whales_3d(phys)
+                clusters = mod1060.cluster_whales_no_chaining(phys, major)
 
-            sw_tracks: list[dict[str, Any]] = []
-            sw_phys_idxs: list[list[int]] = []
-            for w in clusters:
-                sp_res = mod1060.classify_track_species(item["x_raw0"], item["p_floor"], w["ts"])
-                if sp_res["cls"] == "SW":
-                    pidxs = w["primary_idxs"]
-                    sw_phys_idxs.append(pidxs)
-                    sw_tracks.append({
-                        "ts": w["ts"],
-                        "us": w["us"],
-                        "azs": w["azs"],
-                        "els": w["els"],
-                        "snrs": np.array([phys[i]["min_snr_db"] for i in pidxs], dtype=np.float64),
-                        "sample_idxs": np.array([int(round(phys[i]["t_s"] * FS)) for i in pidxs], dtype=np.int64),
-                    })
+                sw_tracks = []
+                sw_phys_idxs: list[list[int]] = []
+                for w in clusters:
+                    sp_res = mod1060.classify_track_species(item["x_raw0"], item["p_floor"], w["ts"])
+                    if sp_res["cls"] == "SW":
+                        pidxs = w["primary_idxs"]
+                        sw_phys_idxs.append(pidxs)
+                        sw_tracks.append({
+                            "ts": w["ts"],
+                            "us": w["us"],
+                            "azs": w["azs"],
+                            "els": w["els"],
+                            "snrs": np.array([phys[i]["min_snr_db"] for i in pidxs], dtype=np.float64),
+                            "sample_idxs": np.array([int(round(phys[i]["t_s"] * FS)) for i in pidxs], dtype=np.int64),
+                        })
 
-            # Symmetric track-level multipath links
-            mp_pairs: set[tuple[int, int]] = set()
-            mp_asym = 0
-            for a in range(len(sw_tracks)):
-                for b in range(a + 1, len(sw_tracks)):
-                    ab = mod1060.check_multipath_link(phys, sw_phys_idxs[a], sw_phys_idxs[b])
-                    ba = mod1060.check_multipath_link(phys, sw_phys_idxs[b], sw_phys_idxs[a])
-                    if ab != ba:
-                        mp_asym += 1
-                    if ab or ba:
-                        mp_pairs.add((a, b))
-                        mp_pairs.add((b, a))
+                # Symmetric track-level multipath links
+                mp_pairs = set()
+                mp_asym = 0
+                for a in range(len(sw_tracks)):
+                    for b in range(a + 1, len(sw_tracks)):
+                        ab = mod1060.check_multipath_link(phys, sw_phys_idxs[a], sw_phys_idxs[b])
+                        ba = mod1060.check_multipath_link(phys, sw_phys_idxs[b], sw_phys_idxs[a])
+                        if ab != ba:
+                            mp_asym += 1
+                        if ab or ba:
+                            mp_pairs.add((a, b))
+                            mp_pairs.add((b, a))
 
             file_records.append({
                 "date": sp.date_utc,
@@ -2205,9 +2256,12 @@ def extract_cohort_3d_tracks(
     c_by_dep_c: dict[str, float] = {}
     for sp in specs:
         fpath = audio_dir / sp.filename
-        exp_sha = sha_map[sp.filename] if sha_map is not None else sp.sha256
-        if sha_map is not None and sp.filename not in sha_map:
-            raise ValueError(f"Missing SHA-256 entry for {sp.filename}")
+        if sha_map is not None:
+            if sp.filename not in sha_map:
+                raise ValueError(f"Missing SHA-256 entry for {sp.filename}")
+            exp_sha = sha_map[sp.filename]
+        else:
+            exp_sha = sp.sha256
         x_raw, dec, _ = verify_and_decode_flac(fpath, expected_sha=exp_sha)
         decoders_used.add(dec)
         bp = mod1060.bandpass_sos_zero_phase(x_raw, FS, 2000.0, 7500.0)
@@ -2806,13 +2860,13 @@ def run_post_review_diagnostics(
     streaming_summary: dict[str, Any],
     scale_to_n_samples: bool = True,
 ) -> dict[str, Any]:
-    """Run all 7 scripted post-review exploratory diagnostics on primary1060 --eval."""
+    """Run all 8 scripted post-review exploratory diagnostics on primary1060 --eval."""
     t_diag = time.time()
     mod1060 = load_1060_module("primary1060")
     rec_by_filename = {rec["filename"]: rec for rec in file_records}
 
     # 1. SPEC vs IPI ablation (LODO M_ICI_AMP, M_ICI_AMP_IPI, M_ICI_AMP_SPEC, M_ALL)
-    print("  [diag 1/7] spec_vs_ipi_ablation ...", flush=True)
+    print("  [diag 1/8] spec_vs_ipi_ablation ...", flush=True)
     lodo_abl = run_lodo_models(
         date_bundles,
         eligible_dates,
@@ -2845,17 +2899,18 @@ def run_post_review_diagnostics(
         [abl_metrics["M_ICI_AMP"][d]["ber"] - abl_metrics["M_ALL"][d]["ber"] for d in eligible_dates],
         dtype=np.float64,
     )
+    bundled_mean = float(np.mean(d_spec_bundled))
     spec_vs_ipi_ablation = {
         "n_dates": len(eligible_dates),
         "models": abl_models,
         "delta_ber_ipi_only": summarize_date_values(d_ipi_only, compute_p=True),
         "delta_ber_spec_only": summarize_date_values(d_spec_only, compute_p=True),
         "delta_ber_spec_bundled": summarize_date_values(d_spec_bundled, compute_p=True),
-        "spec_share_of_bundled": float(np.mean(d_spec_only) / max(float(np.mean(d_spec_bundled)), 1e-12)),
+        "spec_share_of_bundled": float(np.mean(d_spec_only) / bundled_mean) if bundled_mean > 0.0 else None,
     }
 
     # 2. Pure NumPy/SciPy nonlinear degree-2 polynomial + pairwise interaction LODO logistic regression
-    print("  [diag 2/7] nonlinear_poly2_lodo (pure NumPy Newton-IRLS) ...", flush=True)
+    print("  [diag 2/8] nonlinear_poly2_lodo (pure NumPy Newton-IRLS) ...", flush=True)
     poly2_model_names = ("M_ICI", "M_ICI_AMP", "M_ALL")
     y_by_date: dict[str, np.ndarray] = {}
     X_by_date: dict[str, dict[str, np.ndarray]] = {m: {} for m in poly2_model_names}
@@ -2866,8 +2921,8 @@ def run_post_review_diagnostics(
             X_by_date[m][d] = np.vstack([fb["pairs"]["features"][m] for fb in fl])
 
     poly2_metrics_by_date: dict[str, dict[str, dict[str, float]]] = {m: {} for m in poly2_model_names}
-    poly2_fit_stats: dict[str, dict[str, int]] = {
-        m: {"n_linear": 0, "n_poly2": 0, "max_iters": 0, "n_converged": 0}
+    poly2_fit_stats: dict[str, dict[str, Any]] = {
+        m: {"n_linear": 0, "n_poly2": 0, "max_iters": 0, "n_converged": 0, "max_grad_rel": 0.0}
         for m in poly2_model_names
     }
     for d_test in eligible_dates:
@@ -2882,14 +2937,19 @@ def run_post_review_diagnostics(
             X_tr = np.vstack([X_by_date[m][d] for d in tr_dates])
             X_te = X_by_date[m][d_test]
             clf_p2 = fit_poly2_logreg_irls(X_tr, y_tr, sw_tr, reg=L2_REG)
+            if not clf_p2["converged"]:
+                raise RuntimeError(
+                    f"poly2 Newton-IRLS failed to converge on {m} held-out {d_test}: "
+                    f"iters={clf_p2['n_iters']}, grad_rel={clf_p2['grad_rel']:.3e}"
+                )
             p_te = predict_poly2_logreg(clf_p2, X_te)
             poly2_metrics_by_date[m][d_test] = compute_binary_metrics(y_te, p_te)
             fs = poly2_fit_stats[m]
             fs["n_linear"] = clf_p2["n_linear"]
             fs["n_poly2"] = clf_p2["n_poly2"]
             fs["max_iters"] = max(fs["max_iters"], clf_p2["n_iters"])
-            if clf_p2["converged"]:
-                fs["n_converged"] += 1
+            fs["max_grad_rel"] = max(fs["max_grad_rel"], float(clf_p2["grad_rel"]))
+            fs["n_converged"] += 1
 
     poly2_models_out: dict[str, Any] = {}
     for m in poly2_model_names:
@@ -2903,6 +2963,7 @@ def run_post_review_diagnostics(
             "n_linear_features": poly2_fit_stats[m]["n_linear"],
             "n_poly2_features": poly2_fit_stats[m]["n_poly2"],
             "max_newton_iters": poly2_fit_stats[m]["max_iters"],
+            "max_grad_rel": poly2_fit_stats[m]["max_grad_rel"],
             "n_converged_folds": poly2_fit_stats[m]["n_converged"],
             "ber": summarize_date_values(bers),
             "auc": summarize_date_values(aucs),
@@ -2938,7 +2999,7 @@ def run_post_review_diagnostics(
     }
 
     # 3. True LODO refits excluding dates from training (drop 2019-05-01 and exclude ADEON4 SAV)
-    print("  [diag 3/7] true_lodo_refits ...", flush=True)
+    print("  [diag 3/8] true_lodo_refits ...", flush=True)
     true_lodo_refits = {
         "drop_2019_05_01_refit": {
             **subgroups.get("drop_2019_05_01_refit", {}),
@@ -2951,7 +3012,7 @@ def run_post_review_diagnostics(
     }
 
     # 4. Same-elevation residual |Δel| & idealized flat-seabed Lloyd's mirror model
-    print("  [diag 4/7] same_elevation_lloyds_mirror ...", flush=True)
+    print("  [diag 4/8] same_elevation_lloyds_mirror ...", flush=True)
     fb_bp = _FREQS_256[_MASK_BP]
     bp_bin_masks = _build_subband_masks(fb_bp, 2000.0, 7500.0, 10)
     lloyd_heights = (0.5, 1.0, 2.0)
@@ -2995,8 +3056,15 @@ def run_post_review_diagnostics(
             dists = np.linalg.norm(sp_vecs[vi] - sp_vecs[ui], axis=1)
             lloyd_aucs[h_m].append(_roc_auc_tie_avg(y_s, -dists))
 
+    med_diff_deg_mean = float(np.mean(med_diff_list)) if med_diff_list else 1.1
     phase_7p5k_ble = float(2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(1.9)) / 1494.2))
     phase_7p5k_sav = float(2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(1.9)) / 1488.1))
+    phase_7p5k_ble_med = float(
+        2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(med_diff_deg_mean)) / 1494.2)
+    )
+    phase_7p5k_sav_med = float(
+        2.0 * math.pi * 7500.0 * (2.0 * 0.5 * math.sin(math.radians(med_diff_deg_mean)) / 1488.1)
+    )
     same_elevation_lloyds_mirror = {
         "n_dates": len(same_el_dates),
         "dates": same_el_dates,
@@ -3012,10 +3080,15 @@ def run_post_review_diagnostics(
             "BLE_1494p2_mps": phase_7p5k_ble,
             "SAV_1488p1_mps": phase_7p5k_sav,
         },
+        "phase_shift_7p5khz_med_diff_h0p5m_rad": {
+            "med_diff_deg": med_diff_deg_mean,
+            "BLE_1494p2_mps": phase_7p5k_ble_med,
+            "SAV_1488p1_mps": phase_7p5k_sav_med,
+        },
     }
 
     # 5. Raw mono-Ch1 trigger streaming AMP stress test (scored at known overlap times)
-    print("  [diag 5/7] raw_mono_ch1_trigger_streaming ...", flush=True)
+    print("  [diag 5/8] raw_mono_ch1_trigger_streaming ...", flush=True)
     stream_metric_keys = (
         "hungarian_acc",
         "ari",
@@ -3099,7 +3172,7 @@ def run_post_review_diagnostics(
     }
 
     # 6. Leave-one-date-out 6-DOF calibration perturbation on amar679
-    print("  [diag 6/7] amar679_lodo_calibration ...", flush=True)
+    print("  [diag 6/8] amar679_lodo_calibration ...", flush=True)
     amar679_recs = [rec for rec in file_records if rec["amar"] == "amar679"]
     cal_full_679 = calibrations["amar679"]
     c_679 = float(amar679_recs[0]["c_mps"])
@@ -3157,7 +3230,7 @@ def run_post_review_diagnostics(
     }
 
     # 7. amar384 Ch1 vs Ch4 tau_13 asymmetry, 2020-06-08 X<->Z swap, and checker1060 O(2) median shift
-    print("  [diag 7/7] amar384_tau13_and_xz_swap_and_o2_median ...", flush=True)
+    print("  [diag 7/8] amar384_tau13_and_xz_swap_and_o2_median ...", flush=True)
     amar384_coh = [c for rec in file_records if rec["amar"] == "amar384" for c in rec["coh"]]
     hi384 = np.asarray(
         [
@@ -3243,6 +3316,63 @@ def run_post_review_diagnostics(
         "checker1060_o2_median_rotation_shift": checker1060_o2_median_rotation_shift,
     }
 
+    # 8. Literal Plan:80 unscaled date-weights sensitivity (sum = n_train_dates = 15.0, reg = 1.0)
+    print("  [diag 8/8] unscaled_date_weights_lodo ...", flush=True)
+    lodo_unsc = run_lodo_models(
+        date_bundles,
+        eligible_dates,
+        MODEL_NAMES,
+        scale_to_n_samples=False,
+    )
+    unsc_models: dict[str, Any] = {}
+    for m in MODEL_NAMES:
+        bers = np.array([lodo_unsc["metrics_by_date"][m][d]["ber"] for d in eligible_dates], dtype=np.float64)
+        aucs = np.array([lodo_unsc["metrics_by_date"][m][d]["auc"] for d in eligible_dates], dtype=np.float64)
+        unsc_models[m] = {
+            "ber": summarize_date_values(bers),
+            "auc": summarize_date_values(aucs),
+        }
+    unsc_dber_amp = np.array(
+        [
+            lodo_unsc["metrics_by_date"]["M_ICI"][d]["ber"]
+            - lodo_unsc["metrics_by_date"]["M_ICI_AMP"][d]["ber"]
+            for d in eligible_dates
+        ],
+        dtype=np.float64,
+    )
+    unsc_dber_spec = np.array(
+        [
+            lodo_unsc["metrics_by_date"]["M_ICI_AMP"][d]["ber"]
+            - lodo_unsc["metrics_by_date"]["M_ALL"][d]["ber"]
+            for d in eligible_dates
+        ],
+        dtype=np.float64,
+    )
+    unsc_amp_summ = summarize_date_values(unsc_dber_amp, compute_p=True)
+    unsc_amp_summ["n_positive_dates"] = int(np.sum(unsc_dber_amp > 0.0))
+    unsc_amp_summ["max_leverage_date"] = eligible_dates[unsc_amp_summ["max_leverage_idx"]]
+    unsc_spec_summ = summarize_date_values(unsc_dber_spec, compute_p=True)
+    unsc_spec_summ["n_positive_dates"] = int(np.sum(unsc_dber_spec > 0.0))
+    unsc_spec_summ["max_leverage_date"] = eligible_dates[unsc_spec_summ["max_leverage_idx"]]
+    fold_train_counts = [
+        sum(sum(fb["n_pairs"] for fb in date_bundles[d_tr]) for d_tr in eligible_dates if d_tr != d_te)
+        for d_te in eligible_dates
+    ]
+    mean_train_pairs = float(np.mean(fold_train_counts))
+    weight_sum_unscaled = float(len(eligible_dates) - 1)
+    unscaled_date_weights_lodo = {
+        "method": "Literal Plan:80 per-date balanced weights (0.5/n_same, 0.5/n_diff; unscaled sum = n_train_dates) with L2 reg = 1.0",
+        "n_dates": len(eligible_dates),
+        "weight_sum_per_fold": weight_sum_unscaled,
+        "scaled_weight_sum_mean_per_fold": mean_train_pairs,
+        "effective_l2_scale_factor": float(mean_train_pairs / weight_sum_unscaled),
+        "models": unsc_models,
+        "contrasts": {
+            "delta_ber_amp": unsc_amp_summ,
+            "delta_ber_spec": unsc_spec_summ,
+        },
+    }
+
     return {
         "elapsed_s": round(time.time() - t_diag, 2),
         "spec_vs_ipi_ablation": spec_vs_ipi_ablation,
@@ -3252,6 +3382,7 @@ def run_post_review_diagnostics(
         "raw_mono_ch1_trigger_streaming": raw_mono_ch1_trigger_streaming,
         "amar679_lodo_calibration": amar679_lodo_calibration,
         "amar384_tau13_and_xz_swap_and_o2_median": amar384_tau13_and_xz_swap_and_o2_median,
+        "unscaled_date_weights_lodo": unscaled_date_weights_lodo,
     }
 
 
@@ -3387,6 +3518,11 @@ def run_selftest() -> dict[str, Any]:
         max_diff = float(np.max(np.abs(a_flac - a_sf)))
         assert dec_name == "flac-dc-24bit", f"Expected flac-dc-24bit, got {dec_name}"
         assert sr_sf == FS and max_diff == 0.0, f"flac-dc vs soundfile diff={max_diff}"
+        # Verify 16-bit FLAC reports actual bit depth (not hardcoded 24bit)
+        fpath16 = td_path / "test_16bit.flac"
+        sf.write(str(fpath16), syn_pcm[:4000], FS, subtype="PCM_16", format="FLAC")
+        _, dec16, _ = verify_and_decode_flac(fpath16, prefer_flac_cli=True)
+        assert dec16 == "flac-dc-16bit", f"Expected flac-dc-16bit, got {dec16}"
         # Verify missing flac fails loudly with RuntimeError (never silent soundfile fallback)
         orig_which = shutil.which
         missing_flac_raised = False
@@ -3772,15 +3908,46 @@ def run_selftest() -> dict[str, Any]:
     assert ber_lin_xor > 0.40 and ber_p2_xor < 0.05 and clf_p2_xor["converged"], (
         f"poly2 XOR check failed: lin_ber={ber_lin_xor:.4f}, poly2_ber={ber_p2_xor:.4f}"
     )
+    # Extreme-outlier poly2 convergence test (genuinely exercises |z| > 30, reproducing former clipped-obj stall)
+    rng_out = np.random.default_rng(5678)
+    X_out = np.vstack([
+        np.column_stack([rng_out.normal(-2.0, 0.3, 400), rng_out.normal(0.0, 1.0, 400)]),
+        np.column_stack([rng_out.normal(+2.0, 0.3, 400), rng_out.normal(0.0, 1.0, 400)]),
+        np.array([[25.0, 0.0], [-25.0, 0.0]]),
+    ])
+    y_out = np.concatenate([
+        np.zeros(400, dtype=np.int64),
+        np.ones(400, dtype=np.int64),
+        np.array([0, 1], dtype=np.int64),
+    ])
+    sw_out = np.full(len(y_out), 25.0, dtype=np.float64)
+    sw_out[-2:] = 50.0
+    clf_p2_out = fit_poly2_logreg_irls(X_out, y_out, sw_out, reg=L2_REG)
+    Z_out = (X_out - clf_p2_out["mu_raw"]) / clf_p2_out["sd_raw"]
+    P_out = (expand_poly2_features(Z_out) - clf_p2_out["mu_poly"]) / clf_p2_out["sd_poly"]
+    max_abs_z_out = float(np.max(np.abs(clf_p2_out["beta0"] + P_out @ clf_p2_out["w"])))
+    assert max_abs_z_out > 30.0 and clf_p2_out["converged"] and clf_p2_out["grad_rel"] < 1e-6, (
+        f"poly2 extreme-outlier convergence failed: max_abs_z={max_abs_z_out:.2f}, "
+        f"converged={clf_p2_out['converged']}, iters={clf_p2_out['n_iters']}, grad_rel={clf_p2_out['grad_rel']:.3e}"
+    )
+    # Singleton summarize_date_values edge guard (n == 1 -> sd/se/ci95 are None)
+    s_one = summarize_date_values(np.array([0.2], dtype=np.float64))
+    assert s_one["sd"] is None and s_one["se"] is None and s_one["ci95"] is None
+
     checks["poly2_nonlinear_xor_unit"] = {
         "passed": True,
         "linear_ber": ber_lin_xor,
         "poly2_ber": ber_p2_xor,
         "n_iters": clf_p2_xor["n_iters"],
+        "outlier_max_abs_z": max_abs_z_out,
+        "outlier_converged": clf_p2_out["converged"],
+        "outlier_iters": clf_p2_out["n_iters"],
+        "outlier_grad_rel": clf_p2_out["grad_rel"],
     }
     print(
-        f"  [PASS] Pure-NumPy poly2 interaction unit check on XOR "
-        f"(linear BER={ber_lin_xor:.4f} -> poly2 BER={ber_p2_xor:.4f}, iters={clf_p2_xor['n_iters']})",
+        f"  [PASS] Pure-NumPy poly2 interaction & extreme-outlier convergence check "
+        f"(XOR lin={ber_lin_xor:.4f} -> poly2={ber_p2_xor:.4f}, iters={clf_p2_xor['n_iters']}; "
+        f"outlier max|z|={max_abs_z_out:.1f}, iters={clf_p2_out['n_iters']}, grad_rel={clf_p2_out['grad_rel']:.2e})",
         flush=True,
     )
 
@@ -3970,9 +4137,11 @@ def print_cohort_summary(res: dict[str, Any], details: bool = False) -> None:
             f"  Raw mono-Ch1 AMP streaming ({rs['n_sw_clicks_scored_dates']}/{rs['n_raw_mono_triggers_scored_dates']}="
             f"{rs['sw_fraction_of_raw_triggers']*100:.1f}%): "
             f"win64 Hung={rs['win64_amp_pk']['hungarian_acc']['mean']:.4f} "
-            f"ARI={rs['win64_amp_pk']['ari']['mean']:.4f} FS={rs['win64_amp_pk']['false_split_rate']['mean']:.4f} | "
+            f"ARI={rs['win64_amp_pk']['ari']['mean']:.4f} Sw={rs['win64_amp_pk']['switch_rate']['mean']:.4f} "
+            f"FS={rs['win64_amp_pk']['false_split_rate']['mean']:.4f} | "
             f"exact_pk Hung={rs['exact_peak_sample']['hungarian_acc']['mean']:.4f} "
-            f"ARI={rs['exact_peak_sample']['ari']['mean']:.4f} FS={rs['exact_peak_sample']['false_split_rate']['mean']:.4f}"
+            f"ARI={rs['exact_peak_sample']['ari']['mean']:.4f} Sw={rs['exact_peak_sample']['switch_rate']['mean']:.4f} "
+            f"FS={rs['exact_peak_sample']['false_split_rate']['mean']:.4f}"
         )
         o2 = pd["amar384_tau13_and_xz_swap_and_o2_median"]["checker1060_o2_median_rotation_shift"]
         xz = pd["amar384_tau13_and_xz_swap_and_o2_median"]["xz_swap_2020_06_08"]
@@ -3980,6 +4149,19 @@ def print_cohort_summary(res: dict[str, Any], details: bool = False) -> None:
             f"  2020-06-08 X<->Z swap: {xz['orig_n_clusters']} ({xz['orig_n_clicks']}) -> "
             f"{xz['xz_swap_n_clusters']} ({xz['xz_swap_n_clicks']}); "
             f"checker1060 O(2) 45° az shift={o2['az_shift_45deg']:+.5f}° ({o2['n_clusters_phi0']}->{o2['n_clusters_phi45']} cl)"
+        )
+        uw = pd["unscaled_date_weights_lodo"]
+        ua = uw["contrasts"]["delta_ber_amp"]
+        us = uw["contrasts"]["delta_ber_spec"]
+        print(
+            f"  Literal Plan:80 unscaled weights (sum={uw['weight_sum_per_fold']:.1f}, "
+            f"L2_scale={uw['effective_l2_scale_factor']:.0f}x): "
+            f"M_ICI={uw['models']['M_ICI']['ber']['mean']:.4f}, "
+            f"M_ICI_AMP={uw['models']['M_ICI_AMP']['ber']['mean']:.4f}, "
+            f"M_ALL={uw['models']['M_ALL']['ber']['mean']:.4f}, "
+            f"ΔBER_AMP={ua['mean']:+.4f} [{ua['ci95'][0]:+.4f}, {ua['ci95'][1]:+.4f}] "
+            f"({ua['n_positive_dates']}/{uw['n_dates']} pos, p={ua['p_date_2sided']:.5f}), "
+            f"ΔBER_SPEC={us['mean']:+.4f} (p={us['p_date_2sided']:.5f})"
         )
 
     if details:
