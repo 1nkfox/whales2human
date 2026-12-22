@@ -2491,4 +2491,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1542](https://github.com/DenisSergeevitch/whales2human/pull/1542). No discovery changed. [T-1542](theories/failed/pace-bracket.md) failed to beat persistence on reused anonymous streams. No listener check passed.*
 
+*Reviewed 2026-12-20 in [#170](https://github.com/DenisSergeevitch/whales2human/pull/170). No discovery changed. Only 11 [stroke restart forecasts](theories/current/stroke-restart.md) followed a marked buzz start. The detector recorded restarts in 6 of those 11 minutes and 27 of the other 42. Two pairs had no marked starts among eligible cases. The test remains inconclusive.*
+
 *Reviewed 2026-12-22 in [#1606](https://github.com/DenisSergeevitch/whales2human/pull/1606). No discovery changed. [Silence before leaving](theories/failed/silence-before-leaving.md) tests the open lead of #1577 that a coda forecasts staying at the surface. Another whale's codas were missing in the last minute (0 of 19 rests, 5.0 by chance) and also one to five minutes before (3 against 8.0), so a hold by the latest call is not supported. One date carries much of the second count. No progress check moves.*
