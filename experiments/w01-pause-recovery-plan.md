@@ -1,4 +1,4 @@
-# T03 ? Does a W01 gap start a sustained slowdown?
+# T03 · Does a W01 gap start a sustained slowdown?
 
 ## Prediction and rival
 
@@ -48,10 +48,11 @@ Take absolute natural-log timing error. Report each date's mean error
 for each model and take the mean of equally weighted dates. A positive
 paired gain is relaxed-slow error minus return error. Require at least
 20 scored rows on eight dates. For a positive or opposite interpretation,
-require gain of at least +0.05 or at most ?0.05 log units respectively,
+require gain of at least +0.05 or at most -0.05 log units respectively,
 a 95% equal-date percentile bootstrap interval excluding zero with 9,999
 resamples (seed 26122204), and the same sign after removing any one date.
-Otherwise call the contrast inconclusive. Dates can share whales and
+Otherwise call the contrast inconclusive. The negative sign fixes an
+encoding error in the first commit, before opening any outcomes. Dates can share whales and
 annotation practices, so the bootstrap is descriptive. No parameter is
 fit. Repeat descriptively on rows whose earlier three-gap median is below
 100 ms, and report the most populated date and the full leave-date-out
@@ -85,4 +86,3 @@ original outside the checkout and writing details outside it. Both will
 verify the input hash. The check will reconstruct decisions from source
 intervals by a second implementation. Check that deleting all marks
 after the trigger leaves its forecasts identical.
-
