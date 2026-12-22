@@ -1441,6 +1441,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#634](https://github.com/DenisSergeevitch/whales2human/pull/634). No discovery changed. The [two-distance check](theories/failed/pulse-rival.md) limits naming from reused wearer annotations. It supplies no independent caller assignment or new progress check.*
 *Reviewed 2026-12-21 in [#673](https://github.com/DenisSergeevitch/whales2human/pull/673). No discovery changed. The [rank adjustment](theories/failed/depth-side.md) changed no primary decisions in one reused encounter.*
 *Reviewed 2026-12-21 in [#705](https://github.com/DenisSergeevitch/whales2human/pull/705). No discovery changed. [Return and reversal](theories/current/onset-race.md) used overlapping data. Inconclusive, exploratory. Brier rose from .028675 to .029107. Of 46 exposed returns, 45 came from 061b. Only two dates had both exposures.*
+*Reviewed 2026-12-21 in [#709](https://github.com/DenisSergeevitch/whales2human/pull/709). No discovery changed. [Seconds of low vertical change](theories/current/still-time.md) used overlapping data. Adding the gap gave .903 s error versus .703 for persistence.*
 
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
 
