@@ -83,9 +83,10 @@ def depth(dev, test, out):
         extra = y - x @ np.linalg.lstsq(x, y, rcond=None)[0]
         part = [(deeper >= lo) & (deeper < hi) for lo, hi in zip(edges[:-1], edges[1:])]
         points(b, (edges[:-1] + edges[1:]) / 2 + 9 * dx, [boot(day[m], extra[m], np.ones(m.sum()))[:2] for m in part], colour, label)
-    a.set_title("Whales hunt at similar depths\nfor an hour or two", loc="left", fontsize=10)
+    a.set_title("Whales hunt at similar depths\nin the same minute", loc="left", fontsize=10)
     a.set_xticks(range(5), ["same\nminute", "to 1 h", "1-2 h", "2-4 h", "4-12 h"])
-    a.set_xlabel("Time between the two whales")
+    a.axvline(0.5, color=GRID, lw=1, zorder=0)
+    a.set_xlabel("Time apart. Later it may be the same whale")
     a.set_ylabel("Correlation of depths")
     a.legend(frameon=False, loc="upper right", fontsize=8.5)
     b.set_title("Drift towards the neighbours' depth:\nweak and not settled", loc="left", fontsize=10)
