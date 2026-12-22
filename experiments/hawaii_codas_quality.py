@@ -1,7 +1,7 @@
 """Usage: python3 -I experiments/hawaii_codas_quality.py DATA_DIR TASK [--procs N] [--out DIR]
 
 How good is hawaii-codas.csv? Development encounters only. The rules are in hawaii-codas-plan.md. Tasks:
-  plant   hides codas in the recordings and counts what the finder returns: --out/planted.csv
+  plant   hides codas in the recordings and counts what the finder returns: --out/hawaii-codas-planted.csv
   draw    draws the blind sample as pictures: --out/pictures/*.png, and the answers: --out/key.csv
   draw-second  the same for the second sample, which tests the column `likely`
   draw-third   the same for the dates that were not used to develop the table
@@ -24,6 +24,7 @@ import hawaii_codas as hc  # noqa: E402
 
 ac = hc.ac
 DEVELOPMENT = ("2017-07-16", "2017-07-19", "2017-07-31", "2017-09-18", "2017-10-28")
+LATE = 77164  # s on 28 October: from here to the end the first two samples and version 0.1 were one second off
 KEY = "number class encounter start end delay_ms kind flags stratum hidden".split()
 SEED = 1062
 LEVELS = (6.0, 24.0)  # dB over noise of hidden codas
@@ -36,10 +37,15 @@ def start_of(e, stem):
     return (ac.when(stem) - hc.midnight(e["encounter"])).total_seconds()
 
 
+def around(data, e, stem):
+    """A file with the ones before and after it in its stretch."""
+    return next(x for part in hc.stretches(data, e["files"]) for x in ac.neighbours(part) if x[0] == stem)
+
+
 def all_runs(data, e, pool):
     """Every run of three or more clicks of an encounter, as array_codas.table gives them, in the table's seconds."""
     out = []
-    for part in ac.segments(e["files"]):
+    for part in hc.stretches(data, e["files"]):
         base = (ac.when(part[0]) - hc.midnight(e["encounter"])).total_seconds()
         found = pool.map(hc.minute, [(data, e["wire"], x) for x in ac.neighbours(part)], chunksize=2)
         for i, (c, *_) in enumerate(found):
@@ -117,13 +123,7 @@ def hide(job):
         same = [r for r in table if r[0] < t[1] + 0.05 and r[1] > t[0] - 0.05 and abs(r[3] - t[3]) < 0.3]
         best = max(same, key=lambda r: r[2], default=None)
         kind = "coda" if what == "coda" else best[5] if best else "lost"
-        flagged = bool(best) and (best[6] > hc.STRAY or abs(best[3]) > e["full"] - hc.END)
-        # Clicks near the coda's own arrivals within 1 ms of its direction, whatever became of the run.
-        z = c[(c[:, 0] > t[0] - 0.003) & (c[:, 0] < t[1] + 0.003) & (np.abs(c[:, 2] - t[3]) < 1)]
-        off = z[:, 2] - t[3]
-        miss = f"{best[3] - t[3]:.4f}" if best else "nan"
-        spread = f"{np.sqrt(np.mean(off**2)):.4f}" if len(off) else "nan"
-        out.append([e["encounter"], how, count, f"{t[4]:.1f}", int(what == "coda"), kind, int(flagged), miss, spread])
+        out.append((e["encounter"], how, count, t[4], what == "coda", kind))
     return out
 
 
@@ -147,9 +147,21 @@ def plant(data, out, pool):
         rows += found
         print(name, len(loud), "loud codas;", *(f"{h}: {np.mean([r[4] for r in found if r[1] == h] or [np.nan]):.3f}"
                                                for h in ("made", "real")), flush=True)  # fmt: skip
-        with (out / "planted.csv").open("w", newline="") as f:
-            head = "encounter how directions level_db whole kind flagged run_error_ms click_rms_ms"
-            csv.writer(f, lineterminator="\n").writerows([head.split(), *rows])
+    write_planted(rows, out / "hawaii-codas-planted.csv")
+
+
+def write_planted(rows, path):
+    """Counts per encounter, number of directions in the minute, and 3 dB of loudness: hidden, found with every click,
+    left in the table as a coda with other clicks, found only as another kind of run (the rest was lost)."""
+    cells = {}
+    for name, how, count, level, whole, kind in rows:
+        many = "0-2" if count < 3 else "3-5" if count < 6 else "6+"
+        cell = cells.setdefault((how, name, many, min(int(level // 3) * 3, 21)), [0, 0, 0, 0])
+        cell[0] += 1
+        cell[1 if whole else 2 if kind == "coda" else 3] += kind != "lost"
+    with path.open("w", newline="") as f:
+        head = "how encounter directions level_db_from hidden whole changed other_run".split()
+        csv.writer(f, lineterminator="\n").writerows([head, *([*k, *v] for k, v in sorted(cells.items()))])
 
 
 # ---------------------------------------------------------------- the blind sample
@@ -222,10 +234,12 @@ def second_sample():
 
 
 def third_sample():
-    """Codas of the other dates: up to 60 with `likely` of 0.5 or more and 30 below, at most 10 of one date."""
+    """Codas of the other dates: up to 60 with `likely` of 0.5 or more and 30 below, at most 10 of one date. Also the rows
+    of 28 October that the first two samples showed one second off (see LATE), and ten likely rows from there."""
     rng, out = np.random.default_rng(SEED + 2), []
     with (HERE / "hawaii-codas.csv").open(newline="") as f:
-        codas = [r for r in csv.DictReader(f) if r["encounter"] not in DEVELOPMENT]
+        table = list(csv.DictReader(f))
+    codas = [r for r in table if r["encounter"] not in DEVELOPMENT]
     for likely, n in ((True, 60), (False, 30)):
         some, used = [r for r in codas if (float(r["likely"]) >= 0.5) == likely], {}
         for k in rng.permutation(len(some)):
@@ -234,10 +248,25 @@ def third_sample():
                 used[day] = used.get(day, 0) + 1
                 out.append(("coda", r["encounter"], float(r["start"]), float(r["end"]), float(r["delay_ms"]), "coda",
                             r["flags"], "likely" if likely else "unlikely"))  # fmt: skip
+    with (HERE / "hawaii-codas-minutes.csv").open(newline="") as f:
+        full = {r["file"] for r in csv.DictReader(f) if r["seconds"] == "60"}
     places = sorted({r["encounter"] for r in codas})
+    late = [r for r in table if r["encounter"] == "2017-10-28" and float(r["start"]) >= LATE - 1]
+    judged = []
+    for name in ("hawaii-codas-key.csv", "hawaii-codas-key-second.csv"):
+        with (HERE / name).open(newline="") as f:
+            some = [r for r in csv.DictReader(f) if r["encounter"] == "2017-10-28" and r["class"] == "coda"]
+        judged += [float(r["start"]) - 1 for r in some if float(r["start"]) >= LATE]
+    again = [r for r in late if any(abs(float(r["start"]) - t) < 0.01 for t in judged)]
+    fresh = [r for r in late if r not in again and float(r["likely"]) >= 0.5]
+    chosen = [(r, "again") for r in again] + [(fresh[k], "late likely") for k in rng.permutation(len(fresh))[:10]]
+    for r, group in chosen:
+        out.append(("coda", r["encounter"], float(r["start"]), float(r["end"]), float(r["delay_ms"]), "coda", r["flags"],
+                    group))  # fmt: skip
     for what in ["hidden"] * 10 + ["empty"] * 10:
         e = hc.encounters()[name := places[rng.integers(len(places))]]
-        t = start_of(e, list(e["files"])[rng.integers(len(e["files"]))]) + rng.uniform(8, 48)
+        files = [s for s in e["files"] if s in full]
+        t = start_of(e, files[rng.integers(len(files))]) + rng.uniform(8, 48)
         out.append((what, name, t, t + rng.uniform(0.4, 1.5), rng.uniform(-0.85, 0.85) * e["full"], what, "", ""))
     return [out[k] for k in rng.permutation(len(out))]
 
@@ -293,7 +322,7 @@ def picture(job):
     e = hc.encounters()[name]
     (a, b), _, ratio = e["wire"]
     stem = max((s for s in e["files"] if start_of(e, s) <= start), key=ac.when)
-    part = next(x for x in ac.neighbours(e["files"]) if x[0] == stem)
+    part = around(data, e, stem)
     x = ac.audio(data, *part)
     t0 = start - start_of(e, stem) + ac.MARGIN
     t1 = t0 + end - start
@@ -346,7 +375,7 @@ def window(job):
     data, out, number, (name, t, _) = job
     e = hc.encounters()[name]
     stem = max((s for s in e["files"] if start_of(e, s) <= t), key=ac.when)
-    x = ac.audio(data, *next(q for q in ac.neighbours(e["files"]) if q[0] == stem))
+    x = ac.audio(data, *around(data, e, stem))
     y, u = ac.bandpass(x), t - start_of(e, stem) + ac.MARGIN
     lags, m = bearing_map(y, e["wire"], u, u + 10)
     fig, ax = plt.subplots(4, 1, figsize=(18, 13), constrained_layout=True, height_ratios=(3, 1, 3, 1))

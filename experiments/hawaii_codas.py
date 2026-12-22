@@ -148,16 +148,29 @@ def copied(a, b, slack=0.002):
 
 
 def sharpness(job):
-    """How far the clicks of runs stand out (dB) from the sound 3 to 15 ms before and 8 to 20 ms after them, as medians.
-    A click lasts a few ms, the noise pulses of a ship tens of ms."""
-    data, wire, stem, runs = job
+    """How far each click of a file (times in s) stands out (dB) from the sound 3 to 15 ms before and 8 to 20 ms after it.
+    A click lasts a few ms, the noise pulses of a ship tens of ms. NaN at the very ends of the file."""
+    data, wire, stem, times = job
     e = (ac.bandpass(ac.samples(data / "S08C" / f"{stem}.flac").astype(np.float32))[list(wire[0])] ** 2).mean(0)
     top, ms, out = ac.uniform_filter1d(e.astype(float), 25), ac.FS // 1000, []
-    for times in runs:
-        p = [int(t * ac.FS) for t in times if 22 * ms < t * ac.FS < len(e) - 22 * ms]
-        near = [np.concatenate([e[k - 15 * ms : k - 3 * ms], e[k + 8 * ms : k + 20 * ms]]).mean() for k in p]
-        peak = [top[k - ms : k + ms].max() for k in p]
-        out.append(np.median(10 * np.log10(np.array(peak) / near)) if p else np.nan)
+    for p in (int(t * ac.FS) for t in times):
+        if not 22 * ms < p < len(e) - 22 * ms:
+            out.append(np.nan)
+            continue
+        near = np.concatenate([e[p - 15 * ms : p - 3 * ms], e[p + 8 * ms : p + 20 * ms]]).mean()
+        out.append(10 * np.log10(top[p - ms : p + ms].max() / near))
+    return out
+
+
+def stretches(data, stems):
+    """Files that follow each other without a gap. A file that stops early ends its stretch."""
+    out = []
+    for part in ac.segments(stems):
+        out.append([])
+        for k, stem in enumerate(part):
+            out[-1].append(stem)
+            if length(data / "S08C" / f"{stem}.flac") < ac.MINUTE - 0.1 and k + 1 < len(part):
+                out.append([])
     return out
 
 
@@ -186,18 +199,15 @@ def build(data, e, pool):
     """The rows of one encounter for both tables."""
     ac.wiring = lambda stem: e["wire"]
     zero, codas, minutes, every = midnight(e["encounter"]), [], [], []
-    for part in ac.segments(e["files"]):
+    for part in stretches(data, e["files"]):
         base = (ac.when(part[0]) - zero).total_seconds()
         found = pool.map(minute, [(data, e["wire"], x) for x in ac.neighbours(part)], chunksize=2)
-        ends = [base]
         for i, (c, level, sound) in enumerate(found):
             c[:, 0] += base + ac.MINUTE * i
-            if sound < ac.MINUTE:
-                ends += [base + ac.MINUTE * i + sound, base + ac.MINUTE * (i + 1)]
             good = c[:, 3] < ac.HIGH
             minutes.append([base + ac.MINUTE * i, part[i], f"{sound:.0f}", good.sum(), (~good).sum(), directions(c[good, 2]), level])
         noise = np.concatenate([level for _, level, _ in found])
-        ends = np.array([*ends, base + ac.MINUTE * len(part)])
+        end = base + ac.MINUTE * (len(part) - 1) + found[-1][2]
         c = np.concatenate([c for c, *_ in found])
         c = c[np.argsort(c[:, 0], kind="stable")]
         for r in ac.table(c):
@@ -207,20 +217,23 @@ def build(data, e, pool):
                 beside = c[np.searchsorted(c[:, 0], r[0] - NEAR[0]) : np.searchsorted(c[:, 0], r[1] + NEAR[0], "right")]
                 own = (beside[:, 0] >= r[0] - 1e-6) & (beside[:, 0] <= r[1] + 1e-6)
                 others = int((~own & (np.abs(beside[:, 2] - r[3]) < NEAR[1])).sum())
-                codas.append((*r, others, spread(c, r), np.median(near), np.abs(np.subtract.outer(ends, r[:2])).min()))
+                codas.append((*r, others, spread(c, r), np.median(near), min(r[0] - base, end - r[1])))
     began, double = np.array([a[0] for a in every]), []
     for r in codas:
         lo, hi = np.searchsorted(began, (r[0] - DOUBLE, r[0]))
         own = r[0] + np.concatenate([[0], np.cumsum(r[7])])
         double.append(any(copied(a, own) for a in every[lo:hi]))
-    stems, by_file = sorted(e["files"], key=ac.when), {}
+    stems = sorted(e["files"], key=ac.when)
     starts = np.array([(ac.when(s) - zero).total_seconds() for s in stems])
-    for i, r in enumerate(codas):
-        k = int(np.searchsorted(starts, r[0], "right")) - 1
-        by_file.setdefault(k, []).append((i, r[0] - starts[k] + np.concatenate([[0], np.cumsum(r[7])])))
-    jobs = [(data, e["wire"], stems[k], [t for _, t in v]) for k, v in by_file.items()]
-    found = pool.map(sharpness, jobs, chunksize=2)
-    sharp = {i: v for some, got in zip(by_file.values(), found, strict=True) for (i, _), v in zip(some, got, strict=True)}
+    whose = np.concatenate([np.full(r[2], i) for i, r in enumerate(codas)] or [np.zeros(0, int)])
+    times = np.concatenate([r[0] + np.concatenate([[0], np.cumsum(r[7])]) for r in codas] or [np.zeros(0)])
+    file = np.searchsorted(starts, times, "right") - 1
+    used = np.unique(file)
+    found = pool.map(sharpness, [(data, e["wire"], stems[k], times[file == k] - starts[k]) for k in used], chunksize=2)
+    value = np.empty(len(times))
+    for k, got in zip(used, found, strict=True):
+        value[file == k] = got
+    sharp = [np.nanmedian(value[whose == i]) for i in range(len(codas))]
     sail = ship(data, e, np.array([m[0] + 30 for m in minutes]))
     turn = ship(data, e, np.array([r[0] for r in codas]))[4] if codas else []
     rows = []

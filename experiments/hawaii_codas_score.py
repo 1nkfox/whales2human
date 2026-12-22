@@ -42,37 +42,37 @@ def kappa(a, b):
 
 
 def missed():
-    rows = read("hawaii-codas-planted.csv")
+    rows = [r | {k: int(r[k]) for k in ("level_db_from", "hidden", "whole", "changed")} for r in read("hawaii-codas-planted.csv")]
+    total = lambda q, *names: sum(r[n] for r in q for n in names)  # noqa: E731
     for how, title in (("made", "Made codas"), ("real", "Real codas hidden again")):
         some = [r for r in rows if r["how"] == how]
-        print(f"\n== {title}: share found whole; found but changed; lost")
-        edges = (9, 12, 15, 18, 22) if how == "made" else (6, 9, 12, 15, 18, 24)
-        for low, high in zip(edges, edges[1:]):
-            line = [f"{low:2d}-{high} dB"]
-            for name, few, most in (("0-2", 0, 2), ("3-5", 3, 5), ("6+", 6, 99)):
-                q = [r for r in some if low <= float(r["level_db"]) < high and few <= int(r["directions"]) <= most]
-                whole, lost = (np.mean([r["whole"] == "1" for r in q]), np.mean([r["kind"] == "lost" for r in q])) if q else (0, 0)
-                line.append(f"{name} directions {whole:.2f} {1 - whole - lost:.2f} {lost:.2f} (n {len(q)})")
-            print(" | ".join(line))
+        print(f"\n== {title} ({total(some, 'hidden')}): found with every click; left any coda row")
+        for low in (6, 12, 18):
+            line = []
+            for many in ("0-2", "3-5", "6+"):
+                q = [r for r in some if r["directions"] == many and low <= r["level_db_from"] < low + 6]
+                n = total(q, "hidden")
+                line.append(f"{many} directions {total(q, 'whole') / n:.2f}, {total(q, 'whole', 'changed') / n:.2f} (n {n})")
+            print(f"{low}-{low + 6} dB |", " | ".join(line))
         for name in sorted({r["encounter"] for r in some}):
-            q = [r for r in some if r["encounter"] == name and float(r["level_db"]) >= 12]
-            print(f"   {name}, 12 dB or more: {share(sum(r['whole'] == '1' for r in q), len(q))}; "
-                  f"in a run of any kind {np.mean([r['kind'] != 'lost' for r in q]):.2f}; of the found, flagged loose or endfire "
-                  f"{np.mean([r['flagged'] == '1' for r in q if r['whole'] == '1']):.2f}")  # fmt: skip
-        print("== Direction error of hidden codas found whole (ms): median size, 95% size; one click, typical (rms)")
-        for low, high in zip(edges, edges[1:]):
-            q = [r for r in some if r["whole"] == "1" and low <= float(r["level_db"]) < high]
-            e = np.abs([float(r["run_error_ms"]) for r in q])
-            rms = np.median([float(r["click_rms_ms"]) for r in q])
-            print(f"{low:2d}-{high} dB: {np.median(e):.3f}, {np.percentile(e, 95):.3f}; {rms:.3f} (n {len(q)})")
+            q = [r for r in some if r["encounter"] == name and r["level_db_from"] >= 12]
+            print(f"   {name}, 12 dB or more, with every click: {share(total(q, 'whole'), total(q, 'hidden'))}")
+
+
+def one_second_off(r):
+    return r["encounter"] == "2017-10-28" and float(r["start"]) >= hq.LATE
 
 
 def judged(sample=""):
     key = {r["number"].zfill(3): r for r in read(f"hawaii-codas-key{sample}.csv")}
     said = [{r["number"].zfill(3): r for r in read(f"hawaii-codas-judge{sample}-{j}.csv")} for j in JUDGES]
     assert all(set(s) == set(key) for s in said), "a judge left out a picture"
+    if sample != "-third":
+        wrong = [k for k, r in key.items() if one_second_off(r)]
+        key = {k: r for k, r in key.items() if k not in wrong}
+        print(f"\n{len(wrong)} pictures left out: they showed 28 October one second off")
     v = {k: [s[k]["verdict"].strip().upper() for s in said] for k in key}
-    print(f"\n== The judges{', second sample' if sample else ''}:", *(f"{j}: {dict(Counter(x[i] for x in v.values()))}" for i, j in enumerate(JUDGES)))
+    print(f"\n== The judges{sample.replace('-', ', ')}:", *(f"{j}: {dict(Counter(x[i] for x in v.values()))}" for i, j in enumerate(JUDGES)))
     good = {k: [x in GOOD for x in w] for k, w in v.items()}
     print(f"same letter {np.mean([a == b for a, b in v.values()]):.2f}; coda or not: same "
           f"{np.mean([a == b for a, b in good.values()]):.2f}, kappa {kappa(*zip(*good.values())):.2f}")  # fmt: skip
@@ -89,6 +89,13 @@ def judged(sample=""):
     line("Hidden codas up to 12 dB", of(lambda r: r["class"] == "hidden" and float(r["hidden"].split()[-2]) <= 12))
     line("Empty places", of(lambda r: r["class"] == "empty"))
     print("-- rows of kind coda")
+    if sample == "-third":
+        for s in ("likely", "unlikely", "again", "late likely"):
+            line(s, of(lambda r, s=s: r["stratum"] == s))
+        for day in sorted({r["encounter"][:10] for r in key.values() if r["stratum"] == "likely"}):
+            line(f"   likely, {day}", of(lambda r, d=day: r["encounter"][:10] == d and r["stratum"] == "likely"))
+        by_crowd(key, good)
+        return None
     if sample:
         for s in ("many likely", "few likely", "many unlikely", "few unlikely"):
             line(s, of(lambda r, s=s: r["stratum"] == s))
@@ -116,6 +123,18 @@ def judged(sample=""):
     print(f"clicks per coda, judge against table: same {np.mean(off == 0):.2f}, within one {np.mean(off <= 1):.2f}")
 
 
+def by_crowd(key, good):
+    """Likely rows of the new dates by the number of directions in their minute."""
+    many = {(r["encounter"], int(r["start"])): int(r["directions"]) for r in read("hawaii-codas-minutes.csv")}
+    cells = {"0-2": [], "3-5": [], "6+": []}
+    for k, r in key.items():
+        if r["stratum"] in ("likely", "late likely"):
+            t = float(r["start"])
+            n = next(n for (e, s), n in many.items() if e == r["encounter"] and s <= t < s + hc.ac.MINUTE)
+            cells["0-2" if n < 3 else "3-5" if n < 6 else "6+"].append(all(good[k]))
+    print("likely rows by directions in the minute:", {c: share(sum(v), len(v)) for c, v in cells.items()})
+
+
 def whole_table(key, good):
     """Shares from the second sample, weighted by how many rows of each kind the whole development table has."""
     codas = [r for r in read("hawaii-codas.csv") if r["kind"] == "coda" and r["encounter"] in hq.DEVELOPMENT]
@@ -132,9 +151,9 @@ def whole_table(key, good):
 
 
 def windows():
-    places, codas = {r["window"]: r for r in read("hawaii-codas-windows.csv")}, read("hawaii-codas.csv")
+    places, codas = {r["window"]: r for r in read("hawaii-codas-windows.csv") if not one_second_off(r)}, read("hawaii-codas.csv")
     seen = [read(f"hawaii-codas-judge-windows-{j}.csv") for j in JUDGES]
-    seen = [[(r["window"], float(r["time"]), int(r["clicks"]), float(r["height"])) for r in s if r["time"] != "none"] for s in seen]
+    seen = [[(r["window"], float(r["time"]), int(r["clicks"]), float(r["height"])) for r in s if r["time"] != "none" and r["window"] in places] for s in seen]
     near = lambda a, b: a[0] == b[0] and abs(a[1] - b[1]) < 0.3 and abs(a[3] - b[3]) < 0.06  # noqa: E731
     ratio = {r["encounter"]: float(r["ratio"]) for r in read("hawaii-codas-encounters.csv")}
     rows = []
@@ -185,6 +204,8 @@ def main():
         windows()
     if (HERE / "hawaii-codas-judge-second-2.csv").exists():
         judged("-second")
+    if (HERE / "hawaii-codas-judge-third-2.csv").exists():
+        judged("-third")
 
 
 if __name__ == "__main__":

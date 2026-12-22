@@ -61,3 +61,11 @@ So the table gets four measured columns and a grade, chosen by looking at the fi
 2. Run the same code. The detector, the flags, the weights of `likely` and the limit of 0.5 do not change.
 3. **Judge the new dates too.** Up to 60 rows with `likely` of 0.5 or more and 30 below, at most 10 of one date, in the same way. The same bar applies. If fewer than 30 likely rows exist, the card says that their quality is unknown.
 4. Only the quality of single rows is measured. How codas of different whales relate is not computed.
+
+## An error in version 0.1, found and repaired before the third sample was judged
+
+On 28 October a file of 55 s is followed 59 s later by the next. The program took it for a full minute, so its clock ran one second ahead of the file names for the last 50 minutes. The codas were right, but `sharp_db` and `likely` were measured one second off, and the pictures of 29 marked groups and 4 windows showed the wrong second.
+
+- **Repair.** A file that stops early now ends its stretch, and times come from the file names. Clicks of a coda that runs over the end of a file are now measured in both files. Outside those 50 minutes 25 of 2,163 rows change in `sharp_db`, 22 of them also in `likely`. Among the 182 rows of those minutes 65 are now likely.
+- **Not changed.** The detector, the flags, the weights of `likely` and its limit. 13 of the 140 rows that the weights were fitted to had wrong values.
+- **Scores.** Those pictures are left out of the first two samples. The third sample shows the 16 coda rows among them again, and ten likely rows of those minutes that nobody has judged.
