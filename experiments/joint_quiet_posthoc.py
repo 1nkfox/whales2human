@@ -3,13 +3,16 @@
 Usage: python3 -I experiments/joint_quiet_posthoc.py RETAGGED_CSV S06_DIR
 
 Second implementation: cues come from the merged #1112 selector
-(recount_quiet.select, written by another author), not from
-joint_quiet_recheck.py; window scoring is rewritten with numpy here.
+(recount_quiet.select by @eugeneasib), not from joint_quiet_recheck.py;
+window scoring is rewritten with numpy here.
 Adds: (a) assert the 17 merged hits; (b) Test 1 rescored, with 1 s and
-non-overlapping 6 s shift steps, and a leave-one-cue-cluster view;
+non-overlapping 6 s shift steps (at least 3 matches for 6 s);
 (c) each tag alone at the joint cues against single-tag matched shifts;
 (d) Test 2 restricted to codas with no <=2 ms pattern match to any
 external coda on another tag of the same day (strictly single-tag).
+A leave-one-cue-cluster view was listed here but never implemented in
+this script; it is check (i) of joint_quiet_posthoc2.py (docstring
+corrected after the second review).
 """
 import csv
 import math

@@ -67,13 +67,23 @@ before the call. Require the margin after removing any one date.
 ## Third-party check (@aklto, same dates)
 
 A [separately coded recheck](../../experiments/joint-quiet-recheck.md)
-rebuilt the same 51 cues and 17 hits. Against shifts matched on each
-tag's pre-window level, the gain without April 1 is 24.3 points
-(36.7% vs 12.4%; 33.3% vs 16.2% in the March 31 bout that holds 30 of
-36 scored cues). So regression to the mean from a busy pre-window does
-not explain it on these dates. Significance is not calibrated. Three
-hits (2196, 2200, 2207) do look like regression cases. After 237
-strictly single-tag external codas on the same tags, no gain over
-matched shifts was detected (+4.5 points). That is close to each tag's
-own +8 at the joint cues on March 31. So there is no evidence yet that
-codas logged on both tags differ.
+rebuilt the same 51 cues and 17 hits. It matched shifts of both tags on
+each tag's absolute pre-window level (×1.25). 36 cues from three dates
+could be matched. The 15 that abstained include both March 19 cues and
+4 of the 17 hits. On the 36, the gain without April 1 is 24.3 points
+(36.7% vs 12.4%). March 31 holds 30 of them, in six time clusters over
+eight hours, and alone gives 33.3% vs 16.2%. So the absolute pre-window
+level does not explain the gain on the matchable cues. Regression
+toward a local baseline was not tested, and significance is not
+calibrated. Three hits (2196, 2200, 2207) do look like regression cases.
+
+This does not contradict the fragility above. Without April 1, the
+gain rises from 8.3 to 23.5 points with all 10–300 s shifts as controls
+and only the 36 scored cues, mostly because March 19 (0 of 2) drops
+out. The matching itself adds about one point. With March 19 counted at
+zero gain, the matched gain without April 1 is 16.2 points.
+
+After 237 strictly single-tag external codas on the same tags, no gain
+over matched shifts was detected (+4.5 points). On March 31 they gain
+4.8 points, against 8.2 for each tag alone at the joint cues. So there
+is no evidence yet that codas logged on both tags differ.

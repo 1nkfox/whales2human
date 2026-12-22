@@ -22947,12 +22947,23 @@ python3 -I experiments/joint_quiet_recheck.py "$D/retagged.csv" "$D/S06" 1.5
 
 Expect "rebuilt: matched 111, aligned 92, disjoint 51", Test 1 gain
 0.4951 (0.2426 without 2015-04-01, verdict survives) and Test 2 gain
-0.0487 (no single-tag settling). The second command is the post hoc
-factor-1.5 sensitivity: gain 0.4266, 0.1875 without 2015-04-01.
+0.0487 (printed label "no single-tag settling beyond matched shifts";
+read it as not detected, since 10 points is not excluded). The second
+command is the post hoc factor-1.5 sensitivity: gain 0.4266, 0.1875
+without 2015-04-01.
 Post hoc after review, `python3 -I experiments/joint_quiet_posthoc.py
 "$D/retagged.csv" "$D/S06"` (cues from the merged selector, separate
 scoring) asserts the 17 hits and prints single-tag gain 0.2763 at joint
 cues and 0.0452 for strictly single-tag codas.
+Post hoc after the second review, `python3 -I
+experiments/joint_quiet_posthoc2.py "$D/retagged.csv" "$D/S06"` asserts
+that both selectors give the same 51 cue row pairs, then prints checks
+(e)–(k) of the report. Expect the reconciliation with #1112 without
+2015-04-01 to read gains of +0.0833, +0.0962, +0.2160, +0.2346, +0.2426
+and +0.1617; second-scorer p 0.0000 and 0.0005 (survives); 16 cues
+above 0.5 on both tags; six 2015-03-31 clusters; 3 and 9 cues when the
+[−6,−4) s block is also matched; 7 of 475 Test 2 candidates matched on
+another tag.
 
 ## Two listeners
 

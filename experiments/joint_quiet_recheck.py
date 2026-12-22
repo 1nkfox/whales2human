@@ -4,8 +4,10 @@ Usage: python3 -I experiments/joint_quiet_recheck.py RETAGGED_CSV S06_DIR
 
 Written separately from recount_quiet.py and quiet_offsets.py. Only the
 file hashes and the release-stop / break constants are copied from
-recount_quiet.py (which takes them from turn_window.py). Plan:
-experiments/joint-quiet-recheck-plan.md.
+@eugeneasib's recount_quiet.py (#1112), whose release stops come from
+@vezmenov's turn_window.py. Plan: experiments/joint-quiet-recheck-plan.md.
+(Credit names added to this docstring after the second review; no code
+changed.)
 """
 import csv
 import hashlib
