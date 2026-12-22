@@ -13,8 +13,8 @@ MS = 10000  # 0.1 microsecond ticks, not a measurement accuracy
 DEV = "106a 114b 119b 061b 078a 085a 090a".split()
 
 
-def read(path, tags, *, collapse_zeros=False):
-    name = ("S01/sperm-whale-dialogues.csv" if tags == DEV else
+def read(path, tags, *, collapse_zeros=False, retagged=False):
+    name = ("S01/sperm-whale-dialogues.csv" if tags == DEV and not retagged else
             "S19A/dswp-2014-2016-retagged-maor-2025.csv")
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     manifest = Path(__file__).parents[1] / "inputs.sha256"
