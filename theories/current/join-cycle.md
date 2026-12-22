@@ -64,6 +64,16 @@ dates. The frozen gates, applied post hoc to this fit, still pass. With the IPI-
 also removed, HR is **1.38 (0.82–2.30)**
 ([details](#post-hoc-check-each-voices-own-clock-code-review)).
 
+**Post hoc, after maintainer review, the per-voice excess is early.** In the first 0.5 s
+after a wearer onset, 200 other-voice starts face 119.6 expected (1.67×). In the next 0.5 s,
+75 face 64.0 (1.17×, HR 1.40, 0.73–2.65). Without the IPI-near codas, the late half shows no
+excess (39 vs 41.3). The early window is where
+[T-124](reply-gap.md#addendum--near-coincident-codas-no-copied-sequences-the-overlap-excess-is-fragile)
+found that none of 440 near-coincident other-voice codas copies a wearer coda's complete
+click sequence. That weighs against full copies or echoes, but not against partial or
+mislabelled ones
+([details](#post-hoc-check-early-and-late-in-the-cue-second-maintainer-review)).
+
 @Takexito · [#548](https://github.com/DenisSergeevitch/whales2human/pull/548) ·
 [plan, frozen before scoring](../../experiments/join-cycle-plan.md) ·
 [scorer](../../experiments/join_cycle.py) · [independent checker](../../experiments/join_cycle_check.py) ·
@@ -343,6 +353,53 @@ open. Commands and expected lines are in
 [experiments/README.md](../../experiments/README.md#joining-beyond-the-own-cycle). The
 checker reproduces all six real-data fits to 6 decimals.
 
+## Post hoc check: early and late in the cue second (maintainer review)
+
+This check was added after the maintainer review of #548 (revision 29f9ce2), which reported
+the split from separate code. It is **post hoc** and not part of the frozen verdict. The 1 s
+cue is split by the time since the latest wearer onset. **Early** means a wearer onset in
+(t − 0.5, t]. **Late** means a wearer onset in (t − 1, t − 0.5] and none later. Each start
+with the 1 s cue is in exactly one bin, so O and E_own add up to the 1 s values. The other
+covariates are the frozen ones. The hazard ratios come from one fit with both indicators.
+The intervals are date jackknife 95% intervals.
+
+| Baseline, cohort | Early O vs E_own (O/E) | Early HR | Late O vs E_own (O/E) | Late HR |
+| --- | --- | --- | --- | --- |
+| Per tag (frozen baseline), all | 200 vs 92.99 (2.15) | 2.49 (1.58–3.94) | 75 vs 63.36 (1.18) | 1.37 (0.69–2.70) |
+| **Per voice**, all | **200 vs 119.59 (1.67)** | **2.26 (1.27–4.00)** | **75 vs 63.95 (1.17)** | **1.40 (0.73–2.65)** |
+| Per tag, IPI-near rows removed | 100 vs 58.05 (1.72) | 1.90 (1.11–3.26) | 39 vs 45.02 (0.87) | 0.97 (0.64–1.45) |
+| **Per voice, IPI-near rows removed** | **100 vs 72.24 (1.38)** | **1.61 (0.99–2.61)** | **39 vs 41.30 (0.94)** | **1.03 (0.66–1.60)** |
+
+**So the per-voice excess sits in the first half second.** Of the 91.5 starts above
+expectation (275 − 183.5), 80.4 fall there and 11.0 in the second half, where the interval
+includes 1. Without the IPI-near codas the late half shows no excess at all. The early half
+keeps 1.38×, but its interval (0.99–2.61) just includes 1.
+
+The early window is exactly where near-coincident codas lie.
+[T-124's addendum](reply-gap.md#addendum--near-coincident-codas-no-copied-sequences-the-overlap-excess-is-fragile)
+([#124](https://github.com/DenisSergeevitch/whales2human/pull/124), @siriusfreak, same S19A
+tags) looked at the 440 other-voice codas (with an IPI) that start within 0.5 s of a wearer
+coda's start, in either order. None of them matches its nearest wearer coda as a complete
+click sequence (same click count and every gap within 2 ms). That includes the 114 within
+0.1 s. This weighs against full copies, such as echoes or duplicate annotations of a whole
+wearer coda. It does not exclude a partial copy with a missing or extra mark, or a wearer
+coda credited to another role. T-124 itself found a small excess of wearer-like IPIs among
+those near codas (38.0% vs 32.8%), and #914 found two joining codas whose first click looks
+like a wearer pulse (see [third-party checks](#third-party-checks-not-recomputed-here-unless-stated)).
+T-124's numbers are cited as published there and were not recomputed on this cohort. Its
+window also includes other-voice codas that start before the wearer's, which this test does
+not count.
+
+**Reading.** An early concentration fits both remaining readings. A mislabelled or partly
+copied wearer coda would start within a fraction of a second of the wearer's onset. A fast
+joiner, starting soon after hearing a first click, would too. The split does not separate
+them. It does mean the excess is not spread over the whole second, and the next test should
+fix the 0.5 s split in advance. This split was chosen after scoring, and the frozen verdict is
+unchanged. Commands and expected lines are in
+[experiments/README.md](../../experiments/README.md#joining-beyond-the-own-cycle). The
+independent checker does not implement this split. The maintainer's separate code gave the
+same per-voice counts.
+
 ## Third-party checks (not recomputed here unless stated)
 
 - **Per-voice refit** ([@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/548), computational approval on `36fade3c`). They ran `risk_sets(ivs, "voice")` with every other frozen rule kept: full cohort HR 1.9233 (date jackknife 1.03–3.60), gain +0.012561 on 9/13 dates; IPI-far 1.3766 (0.82–2.30); IPI-near only 2.3680 (1.34–4.20). The full-cohort and IPI-far numbers match the per-voice section above exactly.
@@ -369,7 +426,11 @@ checker reproduces all six real-data fits to 6 decimals.
   duplicates. The post hoc IPI check points this way: the excess sits mainly in other-voice
   codas within 0.10 ms of the wearer's signature, and without them HR is 1.49 (0.89–2.50).
   Similar-sized companions would give the same IPI pattern, so this rival is not shown. It is
-  also not excluded, and it is the explanation that must be ruled out first.
+  also not excluded, and it is the explanation that must be ruled out first. The excess is
+  concentrated in the first 0.5 s after a wearer onset (post hoc split). There,
+  [T-124](reply-gap.md#addendum--near-coincident-codas-no-copied-sequences-the-overlap-excess-is-fragile)
+  found no complete copies, which weighs against whole-coda echoes but not partial or
+  mislabelled copies.
 - **Annotation and assignment.** Other voices are annotated local roles, not identified
   whales. Annotators might mark faint other-voice codas more readily when they overlap a
   wearer coda, or the wearer's loud clicks might hide them. Either would bias the cue
@@ -392,7 +453,7 @@ On recordings not yet used, freeze the same own-cycle model for other voices joi
 wearer onset, with one baseline per recipient voice (not per tag). First rule out mislabelled own codas. For the IPI-near joined codas, check from
 audio or tag acceleration (the flutter a whale's own click produces on its tag, as #71
 suggests) whether the wearer produced them. Score the far-IPI codas separately with the
-split frozen in advance. Also check the joined codas from audio, to confirm separate sources and full
+split frozen in advance, and fix the 0.5 s early/late split of the cue second in advance too. Also check the joined codas from audio, to confirm separate sources and full
 annotation around wearer codas. To test whether the joiner reacts, look for onsets the
 joiner could not yet have heard (start-to-start delay shorter than the travel time on
 localized pairs). Those should show no excess if joining is a reaction. Also test whether

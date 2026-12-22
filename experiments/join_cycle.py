@@ -777,6 +777,76 @@ def posthoc_voice(rows, R=ROTATIONS, out=print, jobs=1):
     return res
 
 
+# ---------------------------------------------------------------- post hoc: early vs late cue
+# Added after the maintainer review of #548 (29f9ce2). Not in the frozen plan and not used
+# for the verdict. Splits the 1 s cue by the time since the latest wearer onset:
+# (t - 0.5, t] ("early") and (t - 1, t - 0.5] with none later ("late"). The other
+# covariates are the frozen ones (1 s cue window). T-124 (#124) found no other-voice coda
+# within 0.5 s of a wearer coda that copies its complete click sequence.
+
+HALF = U // 2
+
+
+def design_split(ivs, rs, W, O):
+    """Like design(), but x = (early, c, w, o, q, late)."""
+    out = []
+    for i, R, e in rs:
+        tag = ivs[i]["tag"]
+        won, wen = W[tag]
+        oon, oper = O[tag]
+        cnt = Counter()
+        ev = None
+        for j in R:
+            t = ivs[j]["E"] + e
+            z, c, w, o, q = covariates(t, ivs[j]["voice"], won, wen, oon, oper)
+            early = 1 if count_in(won, t - HALF, t) > 0 else 0
+            x = (early, c, w, o, q, z * (1 - early))
+            cnt[x] += 1
+            if j == i:
+                ev = x
+        out.append((ivs[i]["date"], cnt, ev))
+    return out
+
+
+def split_counts(D, k):
+    O_ = sum(ev[k] for _, _, ev in D)
+    E_ = sum(sum(n * x[k] for x, n in cnt.items()) / sum(cnt.values()) for _, cnt, _ in D)
+    return O_, E_
+
+
+def posthoc_split(rows, out=print):
+    tdate = tag_dates(rows)
+    flagged = flag_duplicates(rows, tdate)
+    near = {l for l, c in ipi_classes(rows, signatures(rows, flagged)).items() if c == "near"}
+    out("POST HOC early vs late cue (maintainer review): early = wearer onset in (t-0.5, t]; "
+        "late = wearer onset in (t-1, t-0.5] and none later")
+    res = {}
+    which = (0, 1, 2, 3, 4, 5)
+    for label, rr in (("frozen cohort", rows), ("IPI-near rows removed", without(rows, near))):
+        ivs, _, ctx, _ = build(rr, tdate, flagged)
+        W = {t: wearer_index(c["group"], flagged) for t, c in ctx.items()}
+        O = {t: other_index(c["group"], flagged) for t, c in ctx.items()}
+        for stratum in ("tag", "voice"):
+            rs = risk_sets(ivs, stratum)
+            D = design_split(ivs, rs, W, O)
+            b = fit(D, which)
+            dates = sorted({d for d, _, _ in D})
+            bs = [fit([x for x in D if x[0] != d], which) for d in dates]
+            k = len(bs)
+            line = f"{stratum} strata, {label}: events {len(D)}"
+            for name, idx in (("early", 0), ("late", 5)):
+                O_, E_ = split_counts(D, idx)
+                mb = sum(x[idx] for x in bs) / k
+                se = math.sqrt((k - 1) / k * sum((x[idx] - mb) ** 2 for x in bs))
+                line += (f"; {name} O {O_}, E_own {E_:.4f}, O/E_own {O_ / E_:.4f}, "
+                         f"beta {b[idx]:.6f}, HR {math.exp(b[idx]):.4f}, jackknife SE "
+                         f"{se:.6f}, HR 95% CI {math.exp(b[idx] - 1.96 * se):.4f} to "
+                         f"{math.exp(b[idx] + 1.96 * se):.4f}")
+                res[(label, stratum, name)] = dict(O=O_, E=E_, beta=b[idx], se=se)
+            out(line)
+    return res
+
+
 def analyse(rows, R=ROTATIONS, out=print, cases=None, jobs=1, sens=True, posthoc=False,
             censor_target=False):
     tdate = tag_dates(rows)
@@ -1083,6 +1153,14 @@ def self_test():
     td = tag_dates(rows)
     for st, own in (("voice", False), ("tag", True), ("voice", True)):
         assert quick(rows, td, set(), stratum=st, own=own)["beta"][0] > 0.3, (st, own)
+    # post hoc (maintainer review): early + late cue counts add up to the 1 s cue counts
+    fl = flag_duplicates(rows, td)
+    sp = posthoc_split(rows, out=lambda s: None)
+    for st in ("tag", "voice"):
+        r1 = quick(rows, td, fl, stratum=st)
+        e, l_ = sp[("frozen cohort", st, "early")], sp[("frozen cohort", st, "late")]
+        assert e["O"] + l_["O"] == r1["O"], st
+        assert abs(e["E"] + l_["E"] - r1["E_own"]) < 1e-9, st
     # post hoc helpers (review): coda IPI skips 0, 65535 and blanks; removal keeps clusters
     assert coda_ipi(["3.1", "0.0", "65535", "3.3", " ", ""]) == Fraction(16, 5)
     assert coda_ipi(["0", "65535"]) is None
@@ -1111,6 +1189,9 @@ def main():
     ap.add_argument("--posthoc-voice", action="store_true",
                     help="post hoc (code review): recipient-specific baselines (voice strata, "
                          "own-rate covariate), with --rotations; skips the frozen run")
+    ap.add_argument("--posthoc-split", action="store_true",
+                    help="post hoc (maintainer review): cue split at 0.5 s since the latest "
+                         "wearer onset; skips the frozen run")
     a = ap.parse_args()
     if a.test:
         self_test()
@@ -1120,6 +1201,9 @@ def main():
     rows = load(Path(a.root), manifest())
     if a.posthoc_strata:
         posthoc_strata(rows)
+        return
+    if a.posthoc_split:
+        posthoc_split(rows)
         return
     if a.posthoc_voice:
         posthoc_voice(rows, a.rotations, jobs=a.jobs)
