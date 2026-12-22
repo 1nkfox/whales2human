@@ -4034,6 +4034,40 @@ mkdir -p "$D/S23"
 curl -fLsS https://zenodo.org/api/records/5014421/files/spermwhale_sonar_state_series.csv/content -o "$D/S23/spermwhale_sonar_state_series.csv"
 python3 -I experiments/positive_control.py "$D/S23/spermwhale_sonar_state_series.csv" --explore
 The [plan](positive-control-plan.md) was frozen before any outcome. Expect 31 exposure and 4 control period starts; **1 exposure and 1 control scored**; verdict *FAILS* for both outcomes. Lines after `EXPLORATORY` were added afterwards. They show 5 of 6 whales with a lower buzz share during exposure, and the looser design at **5 cues, O 4, E 1.93, p 0.0683**. A second implementation written only from the plan reproduced the planned counts.
+## Other voice count
+
+[T-298](../theories/failed/other-count.md) tests the other voice's last
+count and a separate rhythm cue for changes. Set `D` and obtain
+[S01](#start-with-one-file) as above. Add the [S19A](../SOURCES.md#s19a-retagged-deployment)
+file. Use Python 3.12 with NumPy 2.3.5 and new output paths outside the checkout.
+
+```sh
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB experiments/test_other_count.py
+python3 -IB experiments/other_count.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/other-run"
+python3 -IB experiments/other_count_audit.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/other-audit.json"
+python3 -IB experiments/other_count_frequency.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/frequency.json"
+python3 -IB experiments/test_other_shape.py
+python3 -IB experiments/other_shape.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" --out "$D/shape"
+```
+
+For the original analysis, expect 12 passing tests. The [count](other-count-plan.md) and
+[displacement](other-shape-plan.md) verdicts are both `failed`. Adding the
+other count saved 0.003165 clicks on 264 turns but the slope was negative.
+On 204 turns the change Brier score rose from 0.089779 to 0.092698.
+The [constant weights](other-count-checks.md) and [frequency check](other-count-frequency.md)
+followed the primary score. Keep detailed outputs private. No manual matching.
+
+**Post-review [release check](../theories/failed/other-count.md#suspected-tag-release).**
+Exclude codas ending at or after the suspected release time, then repeat
+with a 30 s margin. Rebuild the sample and refit under each rule.
+Both screens leave 261 count turns. The gain is −0.01578 clicks. All 204 rhythm turns remain.
+
+```sh
+python3 -IB experiments/other_count_release.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/release298.json"
+```
+
 ## Type switching
 
 [Plan](type-switch-plan.md) · [analysis](type_switch.py) · [result](../theories/failed/type-switch.md).
@@ -4851,6 +4885,30 @@ rows with prior, other and target CSV line numbers, indicators, forecast
 probabilities, losses and the clarity check. Equal-date loss is 0.167958
 at baseline, 0.168675 with the flag and 0.175879 after rotation.
 No manual labeling is needed.
+
+## Paired spectra and turns
+
+[T-293 and the individual cases](../theories/current/paired-turns.md) · [Plan and dated Git history](paired-turns-plan.md) · [Analysis](paired_turns.py)
+
+Use the original bytes with the names below. Run outside any optimized Python mode. Tested on Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) under `$D/S01` as in [Start with one file](#start-with-one-file).
+- [S06](../SOURCES.md#s06-depth-and-posture) under `$D/S06`. Use both `sw14_119{a,b}prh10.mat`, all three `sw15_078{a,b,c}prh10.mat` and both `sw15_090{a,b}prh10.mat`. The script reads [the repository checksums](inputs.sha256).
+- Save the [S19A table](../SOURCES.md#s19a-retagged-deployment) as `$D/dswp-2014-2016-retagged-maor-2025.csv`, [S58B](../SOURCES.md#s58b-spectral-labels) as `$D/codasp.csv` and [S293P](../SOURCES.md#s293p-paired-click-spectra) as `$D/clickspec.csv`. Their checksums are in the script.
+
+```sh
+python3 -IB experiments/paired_turns.py "$D" "$D/paired-results"
+```
+
+**Expected.** Find 40 and 11 unique onset pairs, 37 and 8 verified matches in date order. Of 25 local transitions at 20 ms, none changes forward-axis separation by 30°. Full relative rotation gives 0/2 reversals at ≥30° vs 2/10 at ≤10°. For all same-segment comparisons, expect 12/31 vs 11/26. The three-tag audit gives five candidate starts, zero spectra and a 56.21° turn on 078c.
+
+**Clocks and joins.** Link by `codaNUM2018` to `codanum`. Start with 59/54 and 141/40 rows with spectral records. Of these, 7115 and 7184 have five spectra for six marks. Keep them in the onset search. Neither survives matching. Use local `TsTo`, requiring A minus B within half a second of 1,870 or 1,450 s respectively. The offsets come from earlier alignment, include travel and drift, and disagree with the March attachment fields by an hour. Repeat at each offset displaced ±1 through ±10 s. Retain one-to-one candidates before checking counts and gaps. Check S01 for any other click within 2 ms on either tag. Missing hand labels and uncertain automated labels are unscorable. Read `handv`, `autovbycoda` and `codatype` from S58B. The candidate Figure S10 subset is a manual cross-reference, 8516–8532 with 8610–8626 in sequence (8 clicks, fourteen fives, two sevens). The block has 92 clicks.
+
+**Outputs.** `pairs.csv` records IDs, seconds, largest same-event gap error, closest competing click, labels, signs and median differences for half-open bands in kHz. `transitions.csv` includes all adjacent matches plus any additional nearest same-type neighbors within 120 s. `within.csv` compares all same-type, same-segment events up to 120 s. Filter on `local` and `same_type` for the primary series, and on `gap_ms` ≤20 for rhythm in both files. Use the larger elapsed time on the two clocks. Counts print as raw reversals / those clearing 100 Hz / those clearing 234.375 Hz / opportunities. The margin is the smaller absolute difference.
+
+**Motion.** Assume sensor sample zero at local zero. Use the five 10 Hz samples strictly before each onset. Normalize the mean forward vector from heading and pitch in radians. `change` measures absolute change in the angle between the two forward vectors. Check each vector against the wearer-frame accelerometer and magnetometer. For `rotation`, use those sensors to build local frames, average the five matrices and take the closest proper rotation by singular value decomposition. Compare B in A's frame across starts using the rotation angle from the matrix trace. Repeat 30 s earlier and with shifts of −2 to +2 s by 0.1 s per tag, independently but fixed across the two starts (1,681 combinations). Require complete finite windows. The 21 unusable ticks on 078b are outside the scored windows.
+
+**Three tags.** `trio.csv` revisits five previously identified S01 triples. A 10 ms window over pairwise onset differences gave the densest A/B and B/C clusters. Intersecting on B and taking median differences to C gave 2,466.8866 and 1,242.6157 s. Reuse these offsets and require ≤5 ms spread across all three adjusted starts. Check S19A for corresponding starts or internal clicks within 10 µs. The final start corresponds to click seven in 6389 and 6412. The alignment was chosen on the same recordings. Do not extrapolate it to source localization or use an absent mark to infer silence.
 
 ## T-199 Trio choice
 
