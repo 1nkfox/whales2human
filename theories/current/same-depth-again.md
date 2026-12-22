@@ -1,6 +1,6 @@
 # T-1566 · Close companions hunted at slightly more similar depths in the same dive than in neighbouring dives
 
-**Yes, a little.** When two of four close companions were under water at the same time, their hunting depths were about 5% nearer to each other than to the companion's dive before or after (201 cases, p = .0001). The test is the one of [T-1528](https://github.com/DenisSergeevitch/whales2human/pull/1528), which found the same direction off Dominica but could not show it (35 cases, p = .16).
+**Yes, a little.** When two of four close companions were under water at the same time, their hunting depths were 115 m apart on average, against 134 m to the companion's dive before or after. That is 19 m nearer (201 cases, −.048 log units, p = .0001). The test is the one of [T-1528](https://github.com/DenisSergeevitch/whales2human/pull/1528), which found the same direction off Dominica but could not show it (35 cases, p = .16).
 **This is no proof that one whale follows another.** A patch of food that lasts for one dive, or a sloping sea floor under whales that travel together, would do the same. The whales are still 73 m apart in the median.
 
 @Danikanik · [#1566](https://github.com/DenisSergeevitch/whales2human/pull/1566). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/same-depth-again/plan.md)
@@ -8,7 +8,7 @@
 
 ## The test
 
-[Movebank archive](https://doi.org/10.5441/001/1.rj857167) by Irvine, Mate, Palacios and Follett (2019), CC0: depth once a second, no sound. Four whales tagged on 27 March 2007, from three hours after the last tagging to 30 March 00:00 UTC, 226 dives below 200 m.
+[Movebank archive](https://doi.org/10.5441/001/1.rj857167) ([S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags)) by Irvine, Mate, Palacios and Follett (2019), CC0: depth once a second, no sound. Four whales tagged on 27 March 2007, from three hours after the last tagging to 30 March 00:00 UTC, 226 dives below 200 m.
 A case is two dives that overlap for at least half of the shorter one. The score is the distance between the two hunting depths, less the mean distance to the dives beside, in log units. For chance, each whale's depths move along its own dives by a random number of places.
 
 | | Score | Chance (95%) | p |
@@ -24,7 +24,7 @@ A case is two dives that overlap for at least half of the shorter one. The score
 - Without any one whale p ≤ .01. By pair, four of six are beyond chance. The two others both include 4405963, which hunted deepest.
 - **A steady common drift is not enough** (after the score). With each dive's depth taken against its own two neighbours, the leftovers of two whales still go together in the same dive: +.27, chance −.16 to +.17, p = .0004.
 - **It is not there all the time** (after the score). Most of it comes from two stretches of six hours, −.097 and −.122. In four of nine stretches the score is close to zero. Without the ten strongest cases the score is −.025.
-- Neither whale leads (after the score): the later diver is not nearer to the earlier one's last dive than the other way round.
+- No clear difference between the first and the second diver (after the score): −.006, chance −.055 to +.055.
 - A second program sharing no code gives the same 201 cases, −.048 and p = .0003.
 
 ## Limits

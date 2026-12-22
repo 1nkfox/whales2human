@@ -53,3 +53,7 @@ nearer now than beside in 118 of 201 cases; without the 10 strongest cases -0.02
 $ recount.py D
 dives {'4400837': 75, '4405841': 76, '4405843': 21, '4405963': 54} cases 201
 score -0.048, chance +0.000, p 0.0003
+
+$ lead.py GOC   (after the review)
+lead: difference -0.006, chance -0.055 to +0.055, two-sided p 0.82
+metres: same dive 115, beside 134
