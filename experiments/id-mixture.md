@@ -97,8 +97,9 @@ Use the [#1395 inputs](https://github.com/alitsvin/whales2human/blob/c9ee6374f7b
 Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) and Paradise
 et al. [S07](../SOURCES.md#s07-wham-clips), DSWP mono 1–362, CC BY 4.0,
 revision a2e5d6dd. Also include Gubnitsky et al. S04 launch sheets and
-FLACs in the same root. Use sibling checkouts at 4a8b4ddde for
-id-pulse and cb5466deb for id-bootstrap with its input manifests.
+FLACs in the same root. Use the merged [pulse script](id_pulse.py) from #1399 and a sibling
+checkout of [#1472](https://github.com/alitsvin/whales2human/blob/cb5466deb0b5217f1fb488a4be9c5afc86b308c1/experiments/id_bootstrap.py)
+at cb5466deb with its input manifests.
 The merged id_waveform.py matches c9ee6374f. The scripts verify dependency
 and data hashes, including the JSON stream of matched marks.
 
@@ -107,7 +108,7 @@ scikit-learn 0.22.2.post1 for export. Score with Python 3.11.6 in ../inputs/env
 with NumPy 2.3.5, SciPy 1.17.1, soundfile 0.13.1 and xlrd 2.0.2.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_mixture.py export ../inputs ../research-id-pulse/experiments/id_pulse.py |
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_mixture.py export ../inputs experiments/id_pulse.py |
   ../inputs/env/bin/python -IB experiments/id_mixture.py score ../inputs ../research-id-bootstrap/experiments/id_bootstrap.py
 ```
 
