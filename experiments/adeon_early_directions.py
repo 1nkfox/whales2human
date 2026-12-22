@@ -1,6 +1,6 @@
 """Usage: python3 -s -E experiments/adeon_early_directions.py WORK_DIR [--choose | --run | --report | --rule]
 
-Do ADEON's recordings of November 2017 to November 2018 at Blake Spur give directions? They hold four separate 8 kHz
+Do ADEON's recordings of November 2017 to November 2018 at Blake Escarpment give directions? They hold four separate 8 kHz
 files per start time instead of one four-channel 16 kHz file. This looks at single clicks only and does not search
 that sound for codas. Files and the first block of report() were fixed before any of it was opened. The second block
 ("post hoc") and --rule were added after the first had failed on the files with a known answer too.

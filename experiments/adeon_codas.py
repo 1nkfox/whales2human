@@ -6,7 +6,7 @@ are no longer scored ("shared"), and a run needs its quiet time inside the searc
 
 --frame picks the hours from the public presence worksheets (SADEONP), splits the weeks and writes hours.csv,
 files.csv and adeon-codas-files.csv (names, sizes and MD5 of the files we open). --scan streams the files of one split, checks their MD5 and keeps clicks and short clips, never the audio.
---plant hides codas in development files of Blake Spur and looks for them, --report counts codas, voices and pairs,
+--plant hides codas in development files of Blake Escarpment and looks for them, --report counts codas, voices and pairs,
 --power simulates the timing question, --test runs self-tests on made-up clicks.
 Clicks and directions: adeon-onsets/acoustic.py (T-1152). Generic runs of clicks: array_codas.py (T-1090).
 Needs numpy, scipy and soundfile.

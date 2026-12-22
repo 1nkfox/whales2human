@@ -20,7 +20,7 @@ The hours come from the presence worksheets ([SADEONP](../SOURCES.md#sadeonp-ade
 | | Files | Hours recorded | GB |
 | --- | ---: | ---: | ---: |
 | Development | 2,367 | 301 | 61.0 |
-| Held out, Blake Spur (BLE), scored | 1,026 | 131 | 24.3 |
+| Held out, Blake Escarpment (BLE), scored | 1,026 | 131 | 24.3 |
 | Held out, CHB, HAT, JAX, SAV, WIL, counted only | 312 | 40 | 7.2 |
 | Held out, VAC, stays unopened | 2,259 | 289 | 62.0 |
 
@@ -48,7 +48,7 @@ Clicks and directions come from T-1152's detector unchanged. A coda is six to tw
 | VAC | 167.5 | 55 | 64 | 1 |
 | CHB, HAT, JAX, SAV, WIL | 37 | 14 | 23 | 0 |
 
-- **Codas are there, at Blake Spur only.** 66 of the 71 come from three encounters: 29 November 2018, 3–4 October 2019 and 28 October to 2 November 2019. The rate is 0.73 per recorded hour, or 18 per 24 h of recording in hours chosen for sperm whales. Elsewhere the counts do not exceed those in reversed time. Sign-flip over 39 encounters: p = 0.0195, not a test, because the rule was chosen on these weeks.
+- **Codas are there, at Blake Escarpment only.** 66 of the 71 come from three encounters: 29 November 2018, 3–4 October 2019 and 28 October to 2 November 2019. The rate is 0.73 per recorded hour, or 18 per 24 h of recording in hours chosen for sperm whales. Elsewhere the counts do not exceed those in reversed time. Sign-flip over 39 encounters: p = 0.0195, not a test, because the rule was chosen on these weeks.
 - **Almost always one voice.** Several codas follow each other within seconds to tens of seconds from one direction. The only pair is on 29 November 2018 at 10:09 UTC: codas from −157° and −10°, 6 s apart. No file has two voices with three codas each.
 - **Seen by eye.** We drew waveform and spectrogram of all 71 and four copies. The 36 codas of 25 dB or more stand out as rows of similar clicks. Many of the fainter ones lie among other whales' clicks and cannot be confirmed by eye. No second person looked.
 - **Planted codas** (1,272 in 60 BLE files, made-up click, rhythms of detected codas): 63% found, 15% at 15–20 dB and 94% at 30–35 dB. Both codas of a planted pair were found in 42–45% of cases 2 to 10 s apart, 33% at 1–2 s and 20% below 1 s. So the development pair stands for about two, and overlapping codas are mostly missed.
@@ -64,7 +64,7 @@ Clicks and directions come from T-1152's detector unchanged. A coda is six to tw
 | Outcome | Reading |
 | --- | --- |
 | Presence fails | The development codas do not carry over. No corpus. |
-| Presence holds, fewer than five two-voice files | **Expected.** Blake Spur has codas, mostly from one voice at a time. A source of coda types, rhythms and directions, not of exchanges. The timing question stays open for lack of cases, which is not evidence against answers. |
+| Presence holds, fewer than five two-voice files | **Expected.** Blake Escarpment has codas, mostly from one voice at a time. A source of coda types, rhythms and directions, not of exchanges. The timing question stays open for lack of cases, which is not evidence against answers. |
 | Timing p < 0.05 | Codas of two directions follow each other sooner than a rotation of the bout. A shared bout that waxes and wanes inside the span could still do this. |
 | Timing p ≥ 0.05 | No answers of the size above. |
 
@@ -75,3 +75,5 @@ Clicks and directions come from T-1152's detector unchanged. A coda is six to tw
 - **Only one family of codas.** Codas without a slowing end, or with fewer than six clicks, are missed. The counts are lower limits.
 - **Selected hours.** Rates hold for hours marked for sperm whales, which are mostly hunting hours. Social groups at the surface may be under-reported there.
 - One place, one dialect, unknown animals. Nothing here says that a whale heard or answered another.
+
+*Name corrected on 22 December 2026: this file first called station BLE by the wrong name, "Blake Spur". ADEON calls it Blake Escarpment. Nothing else changed.*
