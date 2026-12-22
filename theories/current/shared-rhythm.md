@@ -25,6 +25,8 @@ A [related forecast on development dates](../failed/quarter-step.md) moved the n
 
 The [turn and call forecast](../failed/section-support.md) lost on four of five later dates. A [methods note](../../experiments/section-support.md) checks whether an association can be tested within sections.
 
+In a [two-tag timing check](../failed/click-order.md), both recorders put click three after the other start in 19 of 28 pairs. One date supplied 26 pairs. The second tag ruled out no additional clicks. Order alone missed every simulated shift of 10 ms or less.
+
 The [return history comparison](../failed/return-history.md) found a stronger timing baseline by allowing a peak near the returning role's previous period and including recent starts. Adding the other role's continuing clicks increased average loss. Test the timing baseline on new localized tracks before attributing a switch to the other whale.
 
 ## Proposed test
