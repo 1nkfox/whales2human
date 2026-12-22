@@ -7512,6 +7512,49 @@ retained targets touching them (all 2015-03-31). It then applies the
 [#159](https://github.com/DenisSergeevitch/whales2human/pull/159) overlap rule
 to S05 and should print 5,731 of 5,731 `SegmentWhale` labels reproduced in 17
 recordings (3,969 label 1), 0 mismatches.
+
+## Rhythm roles
+
+[T02 · #1287](../theories/failed/rhythm-roles.md) · [Plan and later checks](rhythm-roles/plan.md).
+Run from the repository root with curl and Python 3.12, NumPy 2.3.5,
+xlrd 2.0.1 and SciPy 1.17.0. Use a fresh external directory.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+python3 -I experiments/onset_download.py "$D"
+python3 -I experiments/rhythm-roles/run.py "$D" --details > "$D/all"
+python3 -I experiments/rhythm-roles/check.py "$D" "$D/all"
+python3 -I experiments/rhythm-roles/movement.py "$D"
+```
+
+The downloader verifies [29 files](onset-sources.tsv) including an
+unused dialogues CSV. The scorer checks the [catalogue, role and May
+hashes](inputs.sha256). The movement script fetches and verifies
+[six S06 files](frame-qc/files.tsv). No manual relabelling. Keep
+all source files outside the checkout.
+
+* In `$D/all`, `macro None within=False` starts with .466464, .512694,
+  .575280, .525830 and .198214 (first five, full, last five, average
+  four-gap subset and guessing). Mean ranks follow. Each `length` line
+  appends accuracy for every prefix from two clicks up. Each `id` row
+  gives type, source row, date, unit, true ID, opening and full decisions,
+  then the same scores, ranks and prefixes.
+* Under `dev guy_coda_type 0.0`, expect 525 cases, alignment .503616
+  vs .478663 and Brier .239769 → .243012 (.246070 rotated). Each
+  `joint` case lists REC, A role and row, B role, prior A, prior B,
+  latest B, next A and B rows, split flag, hit and three probabilities.
+  The `entry` cases list REC, role, row, stage and type. Expect 187
+  matched entries, .136112 vs .105665. Row numbers count the header as 1.
+* `check.py` reads source decimals separately, checks decisions, target
+  rows, stages and both fitted probabilities (augmented least squares).
+  Expect `matched 138 525 1104` and the same main scores. It also prints
+  type and ID omissions and alternative entry definitions.
+* `movement.py` prints 45 pitch pairs. Each `day` line lists date,
+  split flag, count, joint hits, −12, +12 and −4 second hits, then
+  extremes over sample shifts. Only 2015090 has five per class,
+  with 10/30 split and 2/5 other hits.
+
 ## Identity coda reply
 
 [T-189](../theories/failed/identity-reply.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment) (`dswp-2014-2016-retagged-maor-2025.csv`) and the [S05](../SOURCES.md#s05-birth-encounter) Haifa CSV under the external directory `D`, as `$D/S19A/` and `$D/S05/`. Both scripts check SHA-256 and use only the Python standard library. Neither needs manual decisions. From the repository root run
