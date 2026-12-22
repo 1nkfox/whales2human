@@ -35343,3 +35343,16 @@ python3 season_checks.py $T --table season-recordings.csv
 ```
 
 The last command holds the simulated whales and takes 15 to 25 minutes. `season_figure.py` draws the figure. Expect the simulated whales to pass test A in 4, 40, 44 and 64 of 100 runs. Add the six track files of 2018-2020 from BLE, SAV and WIL and `--draws 0` for all three seasons: +0.0129 (-0.0299 to 0.0555) given the pooled course, 1,297 forecasts.
+
+## An ocean current instead of whales
+
+[`current.py`](adeon/current.py) moves drifting whales with [currents from an ocean model](adeon/current-snapshots.csv) (cm/s, 14 depths, nearest and strongest cell at each recorder) and scores them like the real ones. It needs no audio and takes a minute.
+
+```sh
+cd experiments/adeon
+python3 current.py replay
+python3 current.py season
+```
+
+Expect for the nearest cell a 99% value of +0.073 against +0.173 (42%) in 2019-2020 and +0.039 against +0.422 (9%) in 2017-2018, and for days of one year 75% and 9%.
+`python3 current.py fetch` makes the table again from the public files in about 20 minutes. It reads single grid points of 1,607 files and downloads only a small part of each.

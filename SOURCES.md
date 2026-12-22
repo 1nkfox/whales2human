@@ -1271,7 +1271,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Danikanik · [#1387](https://github.com/DenisSergeevitch/whales2human/pull/1387) | [Back to the depth of a good hunt?](theories/failed/good-hunt.md) | Reuse [S429C](#s429c-click-times-of-tagged-sperm-whales) sss, tag and z at the pinned checksum, for the 35 tags whose lists hold feeding buzzes. Hunts as in [T-1229](theories/current/companion-stop.md) by @gulldan. The second tag on one whale, sw19_248b ([#164](https://github.com/DenisSergeevitch/whales2human/pull/164)), is left out. No click times or single hunts printed or included. |
 | 2026-12-21 | @abarsegov · [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) | [Shared course](discoveries/shared-course.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): click times and bearings measured from the audio of ten deployments, three of them not usable. [SMONACO](#smonaco-bahamas-workshop-recordings): 24 audio files of data set 1 and the hydrophone positions. [SAUTEC](#sautec-tongue-of-the-ocean-currents): one current speed. No audio included, only derived tables. |
 | 2026-12-21 | @abarsegov · [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) | [Shared depth](discoveries/shared-depth.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): surface-echo delays and ranges of the tracks made for the [shared course](discoveries/shared-course.md). Nothing further downloaded. |
-| 2026-12-22 | @abarsegov · branch [`claude/adeon-first-season`](https://github.com/abarsegov/whales2human/tree/claude/adeon-first-season), PR pending | [Group keeps its course](discoveries/group-keeps-course.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): click times, bearings and echo delays measured from the audio of six recorders of 2017-2018, two of them not usable, and the tracks of 2018-2020 again. No audio included, only derived tables. |
+| 2026-12-22 | @abarsegov · branch [`claude/adeon-first-season`](https://github.com/abarsegov/whales2human/tree/claude/adeon-first-season), PR pending | [Group keeps its course](discoveries/group-keeps-course.md) | [SADEON](#sadeon-adeon-4-channel-bottom-lander-acoustic-archive): click times, bearings and echo delays measured from the audio of six recorders of 2017-2018, two of them not usable, and the tracks of 2018-2020 again. No audio included, only derived tables. [SHYCOM](#shycom-ocean-currents-from-a-global-model): model currents at the recorders, as a rival explanation. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6381,6 +6381,14 @@ Surface sightings by the Woods Hole Oceanographic Institution. Archive note on c
 
 - Used: data set 1, 24 files ([SHA-256](experiments/adeon/bahamas.sha256)), hydrophone positions and the 1.4987 s clock offset. [S185B](#s185b-bahamas-tracks) is a demonstration and five tracks made from the same encounter by another team. We have not compared our tracks with theirs.
 - Ours: click times, positions, tracks and scores. Not included: audio.
+
+## SHYCOM Ocean currents from a global model
+
+**US Naval Research Laboratory, Ocean Dynamics and Prediction Branch**, HYCOM + NCODA Global 1/12 degree Reanalysis, GOFS 3.1 (GLBv0.08, 1994 to 2015), managed by COAPS, Florida State University. [Description](https://www.hycom.org/dataserver/gofs-3pt1/reanalysis), [public copy](https://registry.opendata.aws/hycom-gofs-3pt1-reanalysis/), `s3://hycom-gofs-3pt1-reanalysis`.
+Terms on the registry: "There are no restrictions on the use of this data." Accessed 2026-12-22.
+
+- Used: eastward and northward velocity at the grid cells around four ADEON recorders, 14 levels from 0 to 900 m, one file every fifth day (1,607 files). The files have no published checksums, so [our table](experiments/adeon/current-snapshots.csv) names the hour of each.
+- Ours: the choice of cells and moments, rounding to 1 cm/s, and all scores. A model is not a measurement, and it ends two years before the first recording we use.
 
 ## SAUTEC Tongue of the Ocean currents
 

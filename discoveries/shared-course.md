@@ -60,9 +60,10 @@ This is one encounter, and the rule that joins the pieces of a track was written
 
 ## What could explain it without whales attending to each other
 
-- **A current.** It would carry all whales alike. In the Atlantic data it is not excluded by speed alone, because the landers carried no current meter. Two facts speak against it. The effect was stronger below
-  300 m (+0.236) than above (-0.038). It faded within hours, while a current of this region should last for days. The interval at 24 to 48 hours (-0.051 to 0.163) stops just below
-  the main value (0.173), so the planned test rules this out only barely. In the Bahamas the whales moved at 1 m/s. A 1964 survey reports near-bottom peaks of about 0.26 m/s ([source](../SOURCES.md#sautec-tongue-of-the-ocean-currents)).
+- **A current.** It would carry all whales alike, and the landers carried no current meter. We compared with an [ocean model](group-keeps-course.md#could-the-water-carry-them): currents alone give a shared velocity of about +0.02 here, against +0.173 for the whales.
+  That rules a current out under the plan of that test. A stricter version leaves it unlikely, not impossible, in this season. In 2017-2018 it is far too weak. We first argued from depth: the effect was stronger below 300 m (+0.236) than above (-0.038).
+  The later season does not show that difference, so we withdraw that argument. The effect also faded within hours, while a current of this region should last for days. That test passed only barely: the interval at 24 to 48 hours (-0.051 to 0.163) stops just below the main value.
+  In the Bahamas the whales moved at 1 m/s. A 1964 survey reports near-bottom peaks of about 0.26 m/s ([source](../SOURCES.md#sautec-tongue-of-the-ocean-currents)).
 - **A plan made earlier.** The whales may have set off together and simply keep going. We added the course of the group in the previous hour and a half to the forecast ([`earlier.py`](../experiments/adeon/earlier.py)).
   It is a strong predictor, even for a whale with no neighbour in the recording (partial r = +0.39). The present neighbours still add to it: +0.14 (0.00 to 0.25) in 2019-2020, +0.13 (0.05 to 0.22) in 2018-2019, with nothing from the future.
   With the leak it was +0.18 and +0.15. **We did this after the main test, so it is exploratory.** We froze the same comparison for the four deployments that had no tracks yet. They gave no forecast at all. A third season [answered it](group-keeps-course.md#why-passing-was-not-enough): the neighbours add nothing beyond the course that whales there had kept.

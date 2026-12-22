@@ -46,6 +46,23 @@ So a pass rules out a course that is fixed for the day. **It does not show that 
 
 All three seasons together are 1,297 forecasts on 54 station-days. In the simulation the second row of 2017-2018 averages +0.02 for a course fixed for the day, +0.04 for one that drifts within 3 hours and +0.12 within 20 minutes. That points to a course kept for hours, not minutes.
 
+## Could the water carry them?
+
+A current moves all whales alike, and the recorders had no current meter. So we asked an ocean model how strong the currents get there: HYCOM, 1,607 moments from 1994 to 2015. It ends before our recordings, so it tells what is usual there, not what happened on the day.
+We put drifting whales in the place of the real ones, at the same bearings and depths, and let only the model's current move them 2,000 times. [The plan](../experiments/adeon/current-plan.md) was frozen before we read any current. It calls the current ruled out if 99% of the draws stay below half of what the whales shared, in both seasons.
+
+| Shared velocity, m²/s² per axis | 2017-2018 | 2019-2020 |
+| --- | --- | --- |
+| Whales | **+0.422** | **+0.173** |
+| Current alone, middle draw | +0.009 | +0.021 |
+| Current alone, 99% of draws below | +0.039, **9%** of the whales' value | +0.073, **42%** |
+| Same, all days of a season from one year of the model (added after the score) | +0.040, 9% | +0.130, **75%** |
+| Same as planned, all currents doubled | +0.155, 37% | +0.294, 170% |
+
+**By the plan the current is ruled out in both seasons.** The added row is stricter and we trust it more, because currents last for weeks and the planned draw let them change from day to day. It leaves 2017-2018 as clear as before. For 2019-2020 it says unlikely, not excluded: no draw reached the whales' value, but 1 in 12 of the stricter draws would if real currents were twice as fast as the model's.
+
+The model cannot see eddies smaller than about 9 km. We also withdraw one [earlier argument](shared-course.md#what-could-explain-it-without-whales-attending-to-each-other) against a current, that the effect is weak above 300 m. In 2017-2018 it was not (+0.548).
+
 ## What it means for the search for a listener
 
 - **A listener's next move can partly be predicted from another whale's clicks**, at one site in three seasons. No listening is needed for that.
@@ -67,4 +84,4 @@ All three seasons together are 1,297 forecasts on 54 station-days. In the simula
 - The pooled comparison and the simulation came after the score. The simulated whales are only roughly like real ones. They move at a similar speed and with a similar memory, but share less of their movement (about +0.15 instead of +0.28 in the first row).
 - At this sampling rate positions are poor. The script also prints a side-by-side score of -0.39 (-0.63 to -0.25). We had said beforehand that we would not count it, and we do not.
 
-[Commands](../experiments/README.md#neighbours-and-the-course-of-the-group) · [Every whale and minute](../experiments/adeon/season-windows.csv) · [Every pair](../experiments/adeon/season-pairs.csv) · [Every forecast](../experiments/adeon/season-forecasts.csv) · [Every recording](../experiments/adeon/season-recordings.csv) · [Checksums](../experiments/adeon/season-files.csv) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
+[Commands](../experiments/README.md#neighbours-and-the-course-of-the-group) · [Current](../experiments/README.md#an-ocean-current-instead-of-whales) · [Every current](../experiments/adeon/current-snapshots.csv) · [Every whale and minute](../experiments/adeon/season-windows.csv) · [Every pair](../experiments/adeon/season-pairs.csv) · [Every forecast](../experiments/adeon/season-forecasts.csv) · [Every recording](../experiments/adeon/season-recordings.csv) · [Checksums](../experiments/adeon/season-files.csv) · Sources: [recordings](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive), [ocean model](../SOURCES.md#shycom-ocean-currents-from-a-global-model)
