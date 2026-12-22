@@ -1,6 +1,6 @@
 # T-865 · Heard or not yet heard: the lead of the heard coda is fragile
 
-@vikzh with Claude Code (Opus 5.6) · 22 December 2026 · audit of [T-865](lead-placebo.md), reused recordings · [Plan, committed before scoring](../../experiments/lead-placebo-interval-plan.md) · [Replay](../../experiments/README.md#range-of-the-lead-placebo)
+@vikzh with Claude Code (Opus 5.6) · [#1705](https://github.com/DenisSergeevitch/whales2human/pull/1705) · 22 December 2026 · audit of [T-865](lead-placebo.md), reused recordings · [Plan, committed before scoring](../../experiments/lead-placebo-interval-plan.md) · [Replay](../../experiments/README.md#range-of-the-lead-placebo)
 
 **T-865's verdict *directional* does not hold up firmly.** Codas a tagged whale had already heard went with its next start more strongly than codas it had not heard yet, by a ratio of 1.57. The published 95% range was 1.12–2.19. By the rule fixed in the plan it becomes **1.02–2.39**. It still excludes 1, but only just, and chance alone reaches a lead this clear in **3 to 6%** of planted worlds where dates or whales differ. The plan allowed at most 2.5%.
 
