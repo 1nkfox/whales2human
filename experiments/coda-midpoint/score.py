@@ -53,18 +53,8 @@ def checked(path, digest):
     return data
 
 
-def inputs(path, may):
+def retagged(path):
     records = defaultdict(list)
-    manifest = Path(__file__).resolve().parents[1] / "inputs.sha256"
-    hashes = {
-        name: h
-        for h, name in (
-            s.split() for s in manifest.read_text().splitlines() if s.strip() and " S04/" in s
-        )
-    }
-    if len(hashes) != 27:
-        raise ValueError("expected 27 S04 hashes")
-    books = {Path(k).stem: checked(may / Path(k).name, h) for k, h in hashes.items()}
     raw = checked(path, "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
     incomplete = set()
     for i, r in enumerate(csv.DictReader(raw.decode("utf-8-sig").splitlines()), 2):
@@ -83,6 +73,21 @@ def inputs(path, may):
         records[day, r["Tag"], r["REC"]].append(Row(i, b, n, marks))
     if incomplete != INCOMPLETE:
         raise ValueError("unexpected incomplete rows")
+    return records
+
+
+def inputs(path, may):
+    manifest = Path(__file__).resolve().parents[1] / "inputs.sha256"
+    hashes = {
+        name: h
+        for h, name in (
+            s.split() for s in manifest.read_text().splitlines() if s.strip() and " S04/" in s
+        )
+    }
+    if len(hashes) != 27:
+        raise ValueError("expected 27 S04 hashes")
+    books = {Path(k).stem: checked(may / Path(k).name, h) for k, h in hashes.items()}
+    records = retagged(path)
     for rec, data in books.items():
         tag = rec.split("_")[0]
         day = "2018-05-23" if tag == "sw143a" else "2018-05-20"

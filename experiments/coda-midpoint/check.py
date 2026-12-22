@@ -34,6 +34,8 @@ def read_files(csv_path, folder):
     if len(pinned) != 28:
         raise ValueError("check manifest")
     for name, sha in pinned.items():
+        if folder is None and name.startswith("S04/"):
+            continue
         path = csv_path if name.startswith("S19A/") else folder / Path(name).name
         with path.open("rb") as binary:
             if hashlib.file_digest(binary, "sha256").hexdigest() != sha:
@@ -77,14 +79,14 @@ def selected(tag, rec):
     return tag in early or tag in later
 
 
-def recount():
+def recount(files, choose=selected):
     records = defaultdict(dict)
     credits = defaultdict(list)
-    for (date, tag, rec), i, role, n, t in read_files(*map(Path, sys.argv[1:])):
+    for (date, tag, rec), i, role, n, t in files:
         key = date, tag, rec
         if role and len(t) == n:
             credits[date, n].append((tag, [y - x for x, y in pairwise(t)]))
-        if selected(tag, rec):
+        if choose(tag, rec):
             records[key][i] = role, n, t
 
     for key, rows in records.items():
@@ -165,7 +167,7 @@ def bound(dates):
 
 def main():
     cases = {}
-    for key, values in recount():
+    for key, values in recount(read_files(*map(Path, sys.argv[1:]))):
         if key in cases:
             raise ValueError(key)
         cases[key] = values

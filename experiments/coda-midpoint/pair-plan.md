@@ -101,3 +101,23 @@ Run `python3 -I experiments/coda-midpoint/pair.py "$D"` with Python
 3.12, xlrd 2.0.2 and SciPy 1.16.3. Use the four paths above under
 `$D`, outside the checkout. The source recordings are represented by
 their annotations and pressure traces. No raw tag audio is assumed.
+
+## After scoring · dependence check, 22 December
+
+The first run gave 11 and 12 screened starts. Three each survived in
+the second bout. TBB saved 0.283 against own history on her tag but
+0.236 when remeasured on Sam's. Sam lost 0.368 on his tag. Those
+differences are small relative to several of the individual errors.
+The following diagnostics are post hoc. Keep the forecast and gates
+unchanged.
+
+Count distinct physical series by the a-side row across directions.
+Check whether the same series serve as both targets and cues. For
+each direction remove one forecast at a time and report the full range
+of savings against own history. Enumerate the three possible cyclic
+positions of A within each single run to interpret the simulated
+tails. Check that Q as well as P finished five before A on both
+views. For the strict cases independently search the opposite S19A
+stream for a unique onset within 20 ms of the other-link median and
+all gaps within 2 ms. Recompute the errors directly there. This is a
+check of the retained links, with no second search for cases.
