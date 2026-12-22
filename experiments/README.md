@@ -41671,3 +41671,5 @@ Expect +0.0137, p .908 and +0.0014, p .545, both `weaker than for close companio
 
 [T-1815](../theories/failed/prefix-code.md) · [Frozen plan](prefix-code-plan.md) · [Scores](prefix-code-results.md) · [Scorer](prefix_code.py). Standard library; pinned S02/S01 stay outside Git. Run `--gate`, then the full command. Expected real/decoy-median collision rates .080338/.061721 in S02 and .145228/.124481 in S01; prefix-free fails. All 200 S02 and 194/200 S01 decoys have fewer collisions.
 
+The [prefix-rich Mediterranean transfer](prefix-rich-transfer-plan.md) uses [prefix_rich_transfer.py](prefix_rich_transfer.py) and [S782M scores](prefix-rich-transfer-results.md). Expected: 10/479 real collisions, real .020876827 vs decoy median .025052192, all gates fail.
+

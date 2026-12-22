@@ -46,6 +46,16 @@ The data reject the frozen prefix-free prediction. The Pacific primary panel ins
 
 No individual coda, caller or recipient was identified. No whale is shown to recognise a prefix, predict an ending or use a code. The opposite direction was found only after scoring, so confirming prefix nesting requires a new frozen test on independently segmented repertoires, not a relabelling of this result.
 
+## Frozen Mediterranean transfer of prefix richness
+
+After the opposite direction was seen, a [second plan](../../experiments/prefix-rich-transfer-plan.md) froze prefix-rich and applied the same rule to S782M dialect/type templates not used to choose the lead. Coverage was 56 templates on three dialects and 479 ordered pairs.
+
+**The lead failed transfer.** Only 10 collisions occurred: real **2.0877%**, decoy median **2.5052%**, decoy 95th percentile **3.5491%**. Real was 16.7% below the median and 150/200 decoys scored at least as high. All three support gates failed. Both informative dialect omissions also failed.
+
+At 5% tolerance real was 0.4175% against 1.0438% for decoys. At 15%, real was 5.0104% against 4.1754%, but 44/200 decoys scored at least as high, so this sensitivity does not rescue the transfer. The ≥10-call type-template panel gave real and decoy median both 3.4749%.
+
+Prefix richness is therefore **not a general cross-catalogue property**. It remains a Pacific template lead with weaker, tolerance-dependent Dominica support; Mediterranean gives no confirmation. Shared annotation and type-construction methods remain plausible reasons for differences among catalogues.
+
 ## Verification and corrections
 
 Two implementation issues were corrected openly before publication:
