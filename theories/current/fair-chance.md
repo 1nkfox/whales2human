@@ -15,10 +15,12 @@ A test can fail because the idea is wrong or because it had too little data to s
 | Verdict | Pages | Share of whale tests | If the plausible size is smaller (r .20) | Larger (r .50) |
 | --- | ---: | ---: | ---: | ---: |
 | Could have found it | 17 | 35% (23 to 49) | 23% | 39% |
-| Could not, but its result rules the size out | 5 | 11% (5 to 22) | 17% | 15% |
-| Left open, and the page says so | 17 | 36% (24 to 50) | 42% | 32% |
+| Could not, but its result rules the size out | 4 | 8% (3 to 20) | 15% | 15% |
+| Left open, and the page says so | 18 | 38% (26 to 52) | 44% | 32% |
 | **Dropped without a fair chance** | **2** | **4% (1 to 14)** | 4% | 0% |
 | Cannot tell from the page | 8 | 14% (7 to 26) | 14% | 14% |
+
+**One row was corrected after scoring.** The frozen codes put [trio-effort](../failed/trio-effort.md) under *rules the size out*, using an interval that treats its trials as separate. The page says that controls are reused up to nine times and trials overlap, so that interval is too narrow to exclude anything. The [correction](../../experiments/fair-chance/corrected.csv) moves it to *left open*. The frozen codes gave 5 pages (11%) and 17 pages (36%). No other row and no reading changes. An automated review found this.
 
 Shares are weighted by source group. The other 11 pages test a detector, a label or a statistic, or score nothing.
 
@@ -84,7 +86,7 @@ Proposals only. Nothing in the contribution rules is changed here.
 ## Limits
 
 - **"Could have found it" is an upper bound.** The calculator treats dates as independent and ignores extra conditions in a pass rule. Some tests nudge a forecast by a small fixed step, for example buzz-clustering and gulf-ascent. Their gains hardly vary, so the calculated size is tiny although the forecast could barely move. In fourth-budget five of six dates tie, with the same effect. The calculator says dialect-clock could find the size, yet that page planted an effect and missed it.
-- **The low share rests on how pages are worded.** 17 pages count as left open because they carry a caution, and two of the six disagreements are about such wording.
+- **The low share rests on how pages are worded.** 18 pages count as left open because they carry a caution, and two of the six disagreements are about such wording.
 - **The plausible size is a choice.** Real effects may be smaller, and then fewer tests could have found them.
 - This is a share of pages, not of independent tests: many reuse the same recordings. Only the deciding comparison is coded.
 - The first reader wrote the sheet and had seen numbers from five sampled pages before coding: count-copy, fixed-roles, two-tags, waveforms and trio-effort. Both readers are the same model, so they can share a mistake.
