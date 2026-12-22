@@ -5,11 +5,15 @@ import csv
 from collections import Counter, defaultdict
 from math import log
 from pathlib import Path
+from runpy import run_path
 from statistics import mean
 
 import numpy as np
 
-from score import EPS, RELEASE, TAGS, VIEWS, execute
+primary = run_path(str(Path(__file__).with_name("score.py")))
+EPS, RELEASE, TAGS, VIEWS, execute = (
+    primary[name] for name in ("EPS", "RELEASE", "TAGS", "VIEWS", "execute")
+)
 
 
 def recount(path):
