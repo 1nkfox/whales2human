@@ -290,7 +290,7 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1365 · Calls and the moon](moon/README.md)
 
-[T-1487 · A tag at the surface misses most calls](moved-first/README.md)
+[T-1487 · Whole exchanges missing from the tag tables at the surface](moved-first/README.md)
 
 [T-1427 · Weber's law in call timing](weber/README.md)
 
