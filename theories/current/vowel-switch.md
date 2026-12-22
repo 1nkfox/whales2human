@@ -78,7 +78,8 @@ reason:
 | **retained** | **498** |
 
 sw103a and sw119a have no human vowel labels in S58B, and 52 of
-sw119b's 54 wearer codas are cross-view duplicates. sw133b has no wearer flags. **Duplicate
+sw119b's 54 wearer codas are excluded at the cross-view duplicate step
+(one more is flagged but is excluded earlier for having no usable vowel label). sw133b has no wearer flags. **Duplicate
 rule:** 457 rows were flagged. These are wearer codas with the same click
 count and every gap within 2 ms on another tag of the same date, and both
 sides of each match are flagged. *Clarification after review (the plan
@@ -138,7 +139,7 @@ third of them:
 | 2016-05-12 | 13 | 0/8 | 0/5 | 0 |
 | 2016-05-13 | 10 | 0/3 | 1/7 | 1 |
 
-Six of the twelve dates have no switch at all. Without 2015-03-31
+Five of the twelve dates have no switch at all (2014-04-24, 2015-04-01, 2015-04-07, 2016-04-24 and 2016-05-12). Without 2015-03-31
 (sw090a/b), the pooled split is 9/230 (3.9%) with the cue vs 10/222 (4.5%)
 without it.
 
