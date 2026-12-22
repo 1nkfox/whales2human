@@ -1017,3 +1017,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#831](https://github.com/DenisSergeevitch/whales2human/pull/831). No discovery changed. The [duration order test](theories/failed/duration-cycle.md) missed the whole-date reversal threshold and identifies no recipient.*
 
+*Reviewed 2026-12-21 in [#833](https://github.com/DenisSergeevitch/whales2human/pull/833). No discovery changed. [T-833](theories/current/blind-view.md) recovered the W01 score under both recorder filters on the same dates.*
+

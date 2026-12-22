@@ -18552,3 +18552,7 @@ Expect 190/357, date mean 0.587632 and tail 12/128, then 79/154
 disjoint. The flag prints source lines with hits, misses and abstentions.
 [Plan](duration-cycle-plan.md) · [Failed reversal test](../theories/failed/duration-cycle.md).
 
+## W01 recorder choice
+
+[T-833 method and results](../theories/current/blind-view.md) · After the S01 download above run `python3 -I experiments/blind_view.py "$D/S01/sperm-whale-dialogues.csv" --details`. Both filters give 52/54 vs 98/3 under 24 whole-tag orders.
+
