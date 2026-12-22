@@ -129,6 +129,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1200 · Agreement and absent caller names](name-or-abstain.md)
 
+[T-1204 · Selective catalogue matching](id-selective.md)
+
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
 [T-1201 · Two known names across days](id-verification.md)
@@ -164,6 +166,7 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1188 · Rhythm change within young callers](rhythm-maturation.md)
 
 [T-1399 · Within-click delays and catalogue ID](id-pulse.md)
+[T-1205 · Linking events across receivers](id-tracks.md)
 
 [T-1077 · Expanding the adult rhythm reference](rhythm-stability.md)
 
