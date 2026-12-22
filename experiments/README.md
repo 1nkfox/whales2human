@@ -100,6 +100,12 @@ The unjoined baseline must match W01: Dominica **71/74**, **52/54 vs 32.67**, O�
 
 For S05, `SegmentWhale` is an **overlap index**, not a proven caller; any-voice joining is a sensitivity control, and a recurring number does not establish continuity of caller. The independent checker reproduces the full report, including coverage, short-call, planted-cut, hit-to-miss, deletion, sweep and verdict logic, without importing either project module. The [results record](moved-boundary-results.md#review-comparison) includes both implementations’ counts, all 18 changed cases and all 24 date/recording omissions with omitted-forecast counts. These are calculation checks on reused encounters, not independent biological replication or uncertainty intervals.
 
+## T-1035 Can a recording contain both sides of a comparison?
+
+[Plan](pair-span/plan.md) · [Reproduction](pair-span/) · [Results](../theories/current/pair-span.md)
+
+Keep both arms of each comparison inside one recording window. Compare frozen pairs with rematching on the same tag clocks.
+
 ## Which recordings count
 
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
