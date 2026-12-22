@@ -28935,7 +28935,7 @@ The run then prints 457 flagged rows and the candidate table: 1,423 = 281 + 227 
 ## T-889 content of a heard onset
 
 [T-889](../theories/current/content-match.md) · [plan](content-match-plan.md) · [#889](https://github.com/DenisSergeevitch/whales2human/pull/889),
-stacked on #865. Same inputs as [T-865](#t-865-lead-placebo-for-wearer-joining). The script checks
+using the readers merged with #865. Same inputs as [T-865](#t-865-lead-placebo-for-wearer-joining). The script checks
 both #737 gates and needs `xlrd==2.0.2` for the S04 part. The run takes about 7 minutes.
 
 ```sh

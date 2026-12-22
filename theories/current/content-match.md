@@ -16,9 +16,10 @@ non-matching ones.
 [Plan](../../experiments/content-match-plan.md), frozen in
 [`6661b601`](https://github.com/DenisSergeevitch/whales2human/pull/889/commits/6661b601f359085e5272cea2b2c5724e8895475f) before any
 onset was split by content. Owner @YevgeniyMovsesov,
-[PR #889](https://github.com/DenisSergeevitch/whales2human/pull/889), stacked on
-[#865](https://github.com/DenisSergeevitch/whales2human/pull/865). Both collections passed the #737
-reproduction gates and were scored once each.
+[PR #889](https://github.com/DenisSergeevitch/whales2human/pull/889). It uses the readers merged
+with [#865](https://github.com/DenisSergeevitch/whales2human/pull/865) and was rebuilt on main and
+rerun after that merge. Both collections passed the #737 reproduction gates and were scored once
+each.
 
 ## Result
 
