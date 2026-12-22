@@ -2,7 +2,7 @@
 
 **On six Dominica dates, no sound cue of a companion shifted a deep whale's next minute by as much as 10 m in 24 of 27 tests. Whether sound changes when a whale leaves the surface or turns up is still mostly untestable here: it would take 12 to 384 dates like these.**
 
-The planned verdict was "something is heard" (p = .039). **It did not survive its first check, and we do not claim it.** It came from one long rest that our own forecast describes badly.
+The planned verdict was "something is heard" (p = .039). **It did not survive its first check, and we do not claim it.** It came from two rests on one date that our own forecast describes badly.
 
 This moves no progress check.
 
@@ -27,7 +27,7 @@ The forecast already holds the listener's own past movement and clicks. The call
 | Moves more or less | 9 of 9 |
 | Towards the caller's depth | 7 of 9 |
 
-The open cells are the caller's own coda (deeper; towards) and another whale's coda (towards). For "clicking now", "began to click within 5 min", "a pause" and "faster clicks", all three measures stay within 8 m without any one date. For the coda cues and "began or stopped within 1 min" the limit widens to 9–37 m, so those lean on single dates. A second program gives p = .38 for these 27 cells and 25 of 27 within 10 m.
+The open cells are the caller's own coda (deeper; towards) and another whale's coda (towards). For "clicking now", "began to click within 5 min", "a pause" and "faster clicks", all three measures stay within 8 m without any one date. For the other five cues the limit reaches 10–37 m in at least one measure (widest for codas), so those lean on single dates. A second program gives p = .38 for these 27 cells and 25 of 27 within 10 m.
 
 ## The verdict that failed
 
