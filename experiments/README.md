@@ -25194,6 +25194,19 @@ python3 -IB experiments/coda_1101_check.py "$PACIFIC"
 
 Expect summary main 191 34 34 17 9 7 0.23654034 0.21630075 0.24028197. Summary columns give rows, dates, labels within clans, clan-years, years and clans, then errors for local pairs, whole local sevens and other pairs. Season shows clan, year, K, rows, labels and those errors. Row gives clan, date, code, CSV line, K and errors. Omit gives whole minus local pairs and other minus local pairs. Compare every line except the first program’s extra flow counts.
 
+## T-1102 Bursty background and peak detection
+
+[Report](../theories/current/coda-1102.md) · [Plan](burst-mask-plan.md) · [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber & Diamant (2025), with fieldwork by DSWP and CETI. Obtain `S04` (2018 May launch inventory) from the ledger. 27 paired launch FLAC and XLS files on 20 and 23 May 2018, first worksheets and mono samples. Both dates reused. Place matching stems from the linked folders directly in the S04 directory. Use the S04 entries in launch-files.txt with inputs.sha256 and may-audio.sha256. No separate data license established. Use the original links and keep inputs outside the repository.
+
+From repository root with Python 3.14, NumPy 2.5.5, xlrd 2.0.2 and soundfile 0.14.0 run
+
+```sh
+python -B experiments/coda_1102.py /path/to/S04
+python -B experiments/coda_1102_check.py /path/to/S04
+```
+
+Expect 14 and 8 scored files, 8,177 and 2,223 opportunities, file-weighted gains of 99.38 and 99.53 percentage points at six RMS. A second implementation decodes floats, independently selects blocks, uses a full complex FFT with conjugate symmetry and locates every crossing after addition. It agrees on all four donor marks, per-file counts, false alarms, pre-existing crossings and primary recoveries.
+
 ## W02 on the later dates
 
 The [later-date check of W02](../discoveries/dive.md#later-dates-sensitivity-check) applies the
