@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+2026-12-22 · @SeiOkami · [#1722](https://github.com/DenisSergeevitch/whales2human/pull/1722) · No discovery changed. [Distant openings](experiments/far-groups-opening.md) found no stable resemblance excess across legs of one spent encounter.
