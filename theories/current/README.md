@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [NEW · ADEON onsets](adeon-onsets.md) | Additional independent dates with stable paired directions and continuous coverage after a speed-up. Only two exposed outcomes could be scored. |
 | [T-525 · Sustained roll](side-roll.md) | New paired recordings with both opening rhythms and enough banks from near level. |
 | [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
 | [T-667 · Long pauses and speaker credits](long-gap-support.md) | Localize both callers around a 4–8 s gap. None of the ten cases from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) has reciprocal wearer credits on two tags. |
@@ -20,6 +21,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
 | [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
 | [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. Seek synchronized recordings where the quieter side switches between two known wearers. |
+| [T02 · Joint settling](joint-quiet.md) | Seek more synchronized pairs per date with known third callers. One April window supplies 25 of the 31.25 points above shifted controls. |
 | [T02 · Intervening train](paired-cut.md) | Check a delay forecast on two verified tracks. All nine comparisons on the 1987 recording lost. |
 | [T02 · Monterey overlap](monterey-overlap.md) | Can a second receiver distinguish missed detections from pauses? Aligned mixtures missed 2.62 points more, below ten. |
 | [T02 · Two tags, one start](two-tag-order.md) | One conditional April example. No eligible pair in the [May replay](two-tag-order.md#replay-on-20-may-2018). Check direct arrivals and forecast with known callers. |
@@ -229,14 +231,19 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-962 · Rounding click times](click-rounding.md) | New matches depend on grid offset. Compare both rounding methods using independent sample-level click picks. |
 | [T-963 · All training endings](foreign-endings.md) | On new dates compare against endings from training calls matched by opening pace and shape. |
 | [T-973 · Matched endings](matched-endings.md) | Opening separation beat matched endings in four comparisons and lost twice in the Caribbean. Test on new sample-level dates. |
+| [T-1102 · Bursty background and peak detection](coda-1102.md) | Test a locally adaptive detector on independently dated clips with verified background labels, calibrating thresholds on separate recordings. |
 | [T-817 · Pair totals in a five-click coda](coda-817.md) | Compare these contrasts on new dates against a smooth tempo model measured on separate calls with independent timing. |
+| [T-773 · A budget of 16 clicks](ipibudget.md) | Test grid versus one random click per stratum on independent dates with known callers. |
 | [T-811 · Can the receiver level difference carry to the next click?](coda-811.md) | Repeat on separate synchronized deployments with calibrated hydrophones and verified direct arrivals. Compare against a gain estimated from the full earlier part of the row. |
 | [T-815 · Local continuity in the Dominica catalogue](coda-815.md) | Recover original timestamps and repeat the same tests on independently ordered recordings, holding whole excerpts out of training. |
 | [T-820 · Time direction inside a pulse](coda-820.md) | Try the unchanged rule on new equipment and independent dates with peak locations selected blind to time direction. |
+| [T-823 · Locating a hidden third mark](coda-823.md) | On fresh clips compare lists matched for spacing, count and tolerance, then test a single choice against the stronger flank. |
+| [T-1095 · Which opening matches the return after an overlap?](coda-1095.md) | Collect new synchronized views with independently localized callers, confirmed breaks in production and follow-up beyond the mark. Keep the same opposition and return rules. |
 | [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
 | [T-506 · Opening pace after a return](rhythm-return.md) | Seek independently attributed returns and audio coverage. Only three control pairs qualified. A single interval reversed the forecast comparison on six shared histories. [Workbook match, unresolved waveform](rhythm-return.md#where-is-the-disputed-mark). |
 | [T-672 · Double interval midpoints](midpoint.md) | Obtain at least 20 doubles on six paired dates with synchronized recordings and blind independent click assignments. |
 | [T-691 · Timing error in Pacific ending controls](pivot-stress.md) | One interior 1 ms shift per matched date leaves 11.29 points. Estimate joint timing and segmentation errors from independent annotations. |
+| [T-1106 · Weak stereo neighbours](coda-1106.md) | Use new recordings with timed two-channel injections at known levels and establish sensitivity before revisiting any field candidate. |
 | [T-704 · Motion coverage and rate](sensor-loss.md) | Available units ranked higher in 26 of 30 pairs. Upper tail 11/286. Check selection on independent instruments and dates. |
 | [T-1008 · Hidden time](hidden-time.md) | Three of five timing candidates beat all controls in mean error on all nine transfers. None clears every lower bound. Test natural omissions. |
 | [T-531 · Flat pressure before a dive](last-ascent.md) | Independent attachment or release times for shallow recipients. Flat pressure preceded 26 of 89 crossings at the first eligible minute. The 061c magnetic signal turns 14.85 times. Both complete warning losses survive the clock correction. Attachment remains unknown. |
@@ -249,5 +256,23 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-772 · Two protocols on the same clock](ipiclock.md) | Keep the dependence check. Audit time origins and processing against original recordings. |
 | [T-782 · Repeat registration by range](typeexpiry.md) | Test on additional clan-years with independent survey coverage. |
 | [T-803 · Local spectral order](spectral-rank.md) | On two dates the second click predicted rises and falls in the third better than the first. Try calibrated receivers on new encounters to test for sound path effects. |
+| [T-838 · Three spectral forecasts](spectral-forecast.md) | Band reconstruction and peak jumps remain open after sensitivity failures. Two rises missed the fourth-click target. Recheck with calibrated headroom. |
+| [T-844 · Risk of low type coverage](coverage-risk.md) | Compare matched recording effort on new days with frozen labels. |
+| [T-870 · One five per comparison](edge-budget.md) | Match effort, segmentation and reference composition on new dates. |
+| [T-873 · Order of shared gaps](shared-order.md) | Test the first shared interval on independently segmented matched references. |
+| [T-920 · Prefix and timing type](prefix-order.md) | Independently localized revisits with personal transition histories before changes of type. |
+| [T-947 · Third-gap thresholds](threshold-transfer.md) | Median crossing helped earlier pooled forecasts. The 58 additions were inconclusive. Test on independent dates with competing voices assigned. |
+| [T-972 · Rounding May sound](sound-grid.md) | Zero to 20 later matches on 491 waveform-linked calls. Test independently identified direct arrivals on fresh dates. |
+| [T-975 · Rounding and order](round-order.md) | On mixed-precision data nine passed, two stayed open and six failed. With fractional precision the split was 11/4/2. Check tied ranks separately from strict reversals on new recordings. |
+| [T-981 · Fourth click on May peaks](peak-returns.md) | All 16 end-gate returns on 23 May agree under two peak methods. Adding the median flag still loses. Check fresh dates with per-click pulses and spectral labels. |
+| [T-983 · Remote endings](remote-endings.md) | The longest-gap sensitivity threshold fails in the Mediterranean. Remote annotations have four rare outcomes on two dates. Check short gaps against waveforms. |
+| [T02 · May arrival order](may-arrival-order.md) | Check the 20.575 ms gap in sw143a clip 8 with independent direct-path times and caller assignments. |
+| [T-992 · Missing cue bounds](cue-envelope.md) | Even the best flag assignment on all 16 May 23 returns scores .016176 vs .014887 for timing. Five unmeasured cues remain unresolved. Seek role-linked per-click labels and pulses on fresh dates. |
+| [T-994 · Hidden position](hidden-position.md) | Twelve smoothness rules passed a synthetic omission screen. At click 2, highlighted after scoring, 15/17 CETI23 losses and 17/17 S05 losses survive each single file or segment omission, including [after filtering repeats](hidden-position.md#sensitivity-to-repeated-locations). Compare with blind audio labels. |
+| [T-1004 · Excluded wearers and units](role-holdout.md) | Delay loses to the training median. Holding out units gives −.0019 over history on all trials and +.0104 on agreeing annotations. Median improves over history, but only four dates vary jointly. Need new linked calls and labels. |
+| [T-1016 · Unit pairs](unit-pairs.md) | Can relative timing improve on duration within click count across new seasons for A–T and A–F? |
+| [T-1022 · Missing marks on seven dates](hidden-dates.md) | Averaging dates equally, all five rules beat the longest gap in May (160 calls) and lost in March (20 calls). Separate edge and middle omissions on audio. |
+| [T-1023 · Orienting a waveform](wave-arrow.md) | Check absolute first differences on new unclipped recordings. The gain over the fourth alone fails the uncertainty check. |
+| [T-168 · Vowel matching between tagged whales](vowel-match.md) | Evidence gap: 27 units on two dates. More simultaneous tag pairs with both wearers spectrally labelled, blind to the other tag. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

@@ -3,13 +3,14 @@
 Run with Python and NumPy, passing one CSV path. JSON null means unavailable.
 Unknown outcomes count toward coverage only. Dates and groups are test-only.
 """
+
 import csv
 import json
 import sys
 
 import numpy as np
 
-FEATURES = "m trend cv age since rate activity deep".split()
+FEATURES = ["m", "trend", "cv", "age", "since", "rate", "activity", "deep"]
 
 
 def fit(x, y):
@@ -63,7 +64,7 @@ def check(rows):
     def evaluate(drop_train=None, drop_test=None, detail=False):
         train = known & ~test & (group != drop_train)
         valid = test & (group != drop_test)
-        out = dict(n_train=int(train.sum()), n_test=int((known & valid).sum()), beta_A=None)
+        out = {"n_train": int(train.sum()), "n_test": int((known & valid).sum()), "beta_A": None}
         squared = np.full((len(rows), 2), np.nan)
         if train.any():
             scale = raw[train].std(axis=0)
@@ -76,18 +77,22 @@ def check(rows):
 
         def scores(values):
             if not len(values) or not train.any():
-                return dict(brier0=None, brier1=None, gain=None)
+                return {"brier0": None, "brier1": None, "gain": None}
             left, right = values.mean(axis=0).tolist()
-            return dict(brier0=left, brier1=right, gain=left - right)
+            return {"brier0": left, "brier1": right, "gain": left - right}
 
         def table(labels):
             result = {}
             for key in sorted(set(labels[valid])):
                 use = valid & (labels == key)
                 ok = use & known
-                result[str(key)] = dict(n=int(ok.sum()), unknown=int((use & ~known).sum()),
-                                        exposed=int(cue[ok].sum()), events=int(y[ok].sum()),
-                                        **scores(squared[ok]))
+                result[str(key)] = dict(
+                    n=int(ok.sum()),
+                    unknown=int((use & ~known).sum()),
+                    exposed=int(cue[ok].sum()),
+                    events=int(y[ok].sum()),
+                    **scores(squared[ok]),
+                )
             return result
 
         groups = table(group)
