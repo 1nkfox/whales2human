@@ -66,3 +66,12 @@ of absolute loss, as a diagnostic only. Verify main counts and errors
 independently from source. Replay with Python 3.11+ via
 `python3 -I experiments/onset-order/score.py S01.csv S19A.csv --details`
 including source row locators, exclusions and all misses.
+
+## After scoring · sensitivity only
+
+The main loss was 1.799 ms. SQL already reproduced both panel scores.
+I saw that 40 S01 pairs scored in both directions and 32 of them shortened
+both gaps. Check equal weighting of unordered pairs within day, keep
+just one direction per pair in turn and inspect the change in absolute
+separation from click three to four. Show the two known W03 examples.
+These descriptions use outcomes for selection and make no new forecast.
