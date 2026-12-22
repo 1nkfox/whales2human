@@ -16901,3 +16901,50 @@ Expect 108 starts in 26 of 27 dives, 10 forced multiple bins out
 of 17 at 35.2 s, and fractions from 4/19 to 13/16 over 60 shifts
 of the common origin. Both methods must agree on every shift.
 
+## Fourth gap forecast width
+
+**Superseded commands.** S01 contains 933 of 980 evaluation rows. Use the [corrected split](#fourth-gap-date-correction) for all three samples.
+
+[T-743 report](../theories/current/width-library.md) · [Plan after initial screening](width-library-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for the original 2005–16 library and the corrected 2005–12 subset. Place DominicaCodas.csv in `$D/S01/`.
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for 2014–16 role, date, click count and interval evaluation. Place retag.csv in `$D/S19A/`.
+
+Use the historical **DominicaCodas.csv** in S01. Rename the S19A table to `retag.csv`. The optional `--misses` prints every missed interval by tag and data row. The independent checker rebuilds both samples, prints six scores and five coverages and verifies them against the reported numbers.
+
+```sh
+python3 -IB experiments/width-library.py "$D" --misses
+python3 -IB experiments/width-library_check.py "$D"
+```
+
+On 980 cases the interval score was 0.307223 vs 0.339705 fixed and 0.442720 from tempo. Coverage was 80.04% by date, 78.27% pooled.
+
+## Fourth gap transfer
+
+**Old library.** Use the [corrected replay](#fourth-gap-date-correction).
+
+[T-743 external check](../theories/current/width-library.md#what-happened-outside-dominica) · [Transfer plan](width-library-transfer-plan.md)
+
+Use the Python, NumPy and SciPy environment above. The only historical input is `$D/S01/DominicaCodas.csv` from [Sharma et al.](../SOURCES.md#s01-dominica-dialogues). No S19A file is needed for this transfer. In a private directory `$W`, place [Hersh et al. Pacific v2](../SOURCES.md#s02-pacific-codas) as `S02/pacific_coda_data.csv` and [Beguš Galápagos](../SOURCES.md#s03-galapagos-codas) as `S03/codasp.galapagos.20260423.csv`. Both programs verify SHA-256 hashes. The first script calls the original historical forecaster and prints date-weighted coverage 0.499908 and 0.256073. Add `--details` for all dates and misses. The second rebuilds all point scores and checks the reported means independently.
+
+```sh
+python3 -IB experiments/width_library_transfer.py "$D" "$W"
+python3 -IB experiments/width_library_transfer_check.py "$D" "$W"
+```
+
+## Fourth gap date correction
+
+Use these commands for the [corrected T-743 results](../theories/current/width-library.md#correction-for-shared-observations). The earlier commands reproduce an invalid split for comparison only. Use the same Python, NumPy and SciPy environment. Put [S01 DominicaCodas](../SOURCES.md#s01-dominica-dialogues) and [S19A retag](../SOURCES.md#s19a-retagged-deployment) under `$D` as above, and the [S02 Pacific](../SOURCES.md#s02-pacific-codas) and [S03 Galápagos](../SOURCES.md#s03-galapagos-codas) CSVs under `$W`. Both programs verify the four hashes. Keep the full original files. The scripts select the years.
+
+```sh
+python3 -IB experiments/width_library_repair.py "$D" "$W"
+python3 -IB experiments/width_library_repair_check.py "$D" "$W"
+```
+
+Expect 933 shared identifiers with matching four gaps before the calendar split, zero after, 4,374 training rows and coverage by date of 73.53%, 50.02% and 26.28%. Add `--details` to the first command for all day scores and misses. The checker rebuilds all point scores independently.
+

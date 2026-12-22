@@ -924,3 +924,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#742](https://github.com/DenisSergeevitch/whales2human/pull/742). No discovery changed. [Binary feeding flags](theories/failed/buzz-cap.md) bound possible event counts on one wearer per deployment. T-95's uncapped compatibility stands. Two simulated clocks on earlier annotations missed the half-recovery target. A post hoc check on one Azores tag varied with the grid origin.*
 
+*Reviewed 2026-12-21 in [#743](https://github.com/DenisSergeevitch/whales2human/pull/743). No discovery changed. [Fourth gap forecast width](theories/current/width-library.md) had 933 shared rows, then missed the joint external criterion after correction. No listener evidence.*
+
