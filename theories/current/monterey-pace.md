@@ -25,7 +25,7 @@ A program finds trains of evenly spaced clicks in the daily detections of the Mo
 
 All conditions of the plan's second row hold: gain 0.05 or more with p < .01, the noise check with p < .01, and decay with p < .025. That row reads: "Pace heard off Monterey lasts for hours within a visit and fades by the next day." The plan narrows every outcome to "trains of clicks at a sperm whale's pace".
 
-**One family with [#1673](https://github.com/DenisSergeevitch/whales2human/pull/1673).** The plan: "The two p values are one family, .05 in all, .025 for each plan." This plan was scored first. #1673 uses the same visits and had not been scored.
+**One family with [#1673](https://github.com/DenisSergeevitch/whales2human/pull/1673).** The plan: "The two p values are one family, .05 in all, .025 for each plan." The two plans were scored within about a minute of each other by separate runs that did not see each other's output; the run of #1673 started 67 seconds earlier and did not confirm its claim (p = .349).
 
 ## What weakens it
 
