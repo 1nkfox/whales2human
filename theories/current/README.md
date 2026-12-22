@@ -2,6 +2,8 @@
 
 These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
 
+For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records.
+
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T01 · Dive intentions](dive-intention.md) | New recordings before either whale turns. Our [two-tag check](paired-descent.md) found only one eligible fast opening. The [one-minute test](one-minute-departure.md) also needs new encounters. Continuous audio would let us [check for missed calls](annotation-coverage.md). |
