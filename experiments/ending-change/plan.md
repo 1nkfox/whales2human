@@ -27,6 +27,13 @@ Each has two-sided p < .0167 by date (three questions). The same three are score
 
 Plant a pull: move A2 of broken pairs a share w of the way to B, with w of 0, .1, .2, .3 and .5, after replacing the order of Endings by a random one that keeps their fade with time (each caller's Endings are shifted against its times). Report the smallest w that C2 finds in 80% of 100 sets. At w = 0 it must pass in at most 5%.
 
+## Amended before any real figure
+
+The planted test of C2 found a pull of one half in only 17% of sets. Seven dates had a call of another caller 30 s away in the same recording, too few for a test by dates.
+
+- C2 now takes the replacement for B from another caller anywhere on the same tag, at the time of B moved by one random offset of 30 to 600 s per tag. This keeps how endings follow each other. Dates are weighted by the square root of their pairs.
+- C2 passes with p < .0167 against 2,000 such offsets and the same sign on more than half of the dates. It then speaks about these dates and not about dates in general.
+
 ## Checks
 
 A second program with its own reader, ranks in place of standardized values and medians by date for C1 and C2.
