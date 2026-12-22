@@ -166,6 +166,28 @@ print("all sharp sevens within 1.25 of the library:",
       "other", f"{sum(far(g) <= D('1.25') for g in other)}/{len(other)}")
 
 
+print("POST HOC, asked for in review: intact calls of the library's tempo")
+span = lambda g: sum(g[3:6])
+lo, hi = min(map(span, lib)), max(map(span, lib))
+print(f"  gaps 4-6 total {float(lo) * 1000:.0f}-{float(hi) * 1000:.0f} ms in the library")
+print("  other calls: shorter", sum(span(g) < lo for g in other), "within", sum(lo <= span(g) <= hi for g in other),
+      "longer", sum(span(g) > hi for g in other))
+print("  scored calls outside that range:", {k: sum(not lo <= span(r[2]) <= hi for r in pick[k]) for k in table})
+same = [r for r in raw if len(r[3]) in (6, 7) and not gate(r[3])]
+for tolerance in ("0.002", "0.005", "0.010"):
+    keep = []
+    for r in same:  # a copy on another tag of the same date, with a looser tolerance than the frozen 2 ms
+        if not any(k[0][2:5] == r[0][2:5] and k[0][:6] != r[0][:6] and len(k[3]) == len(r[3])
+                   and max(abs(a - b) for a, b in zip(k[3], r[3])) < D(tolerance) for k in keep):
+            keep.append(r)
+    near_tempo = [math.log(far(r[3])) for r in keep if lo <= span(r[3]) <= hi]
+    line = []
+    for n, goal in ((12, mid(far(r[2]) for r in first)), (10, mid(far(r[2]) for r in pick["birth"]))):
+        v = [st.median(rng.sample(near_tempo, n)) for _ in range(20000)]
+        line.append(f"sets of {n} at or below {goal:.4f}: {sum(x <= goal for x in v) / 20000:.3f}")
+    print(f"  copies within {tolerance} s dropped: {len(near_tempo)} calls, median {st.median(near_tempo):.3f};", "; ".join(line))
+
+
 def matched(rows, bad=()):
     o = n = 0
     e = 0.0
