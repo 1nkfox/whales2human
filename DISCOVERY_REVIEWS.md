@@ -1369,3 +1369,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#867](https://github.com/DenisSergeevitch/whales2human/pull/867). No discovery changed. [T-867](theories/current/six-deletions.md) measures shape after click six on reused data, without a forecast or verified boundary.*
 
+*Reviewed 2026-12-21 in [#871](https://github.com/DenisSergeevitch/whales2human/pull/871). No discovery changed. [T-871](theories/failed/crossed-fives.md) tests alignment after the sixth click, outside W04's forecast.*
+

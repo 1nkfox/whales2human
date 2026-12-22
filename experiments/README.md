@@ -23679,3 +23679,7 @@ The changed rows show unit, target, ordinary older date, latest, replacement, ta
 
 [T-867](../theories/current/six-deletions.md) · Run `python3 -I experiments/six_deletions.py "$D/DominicaCodas.csv" "$D/hvj6k" --details` with NumPy and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) and [S782M](../SOURCES.md#s782m-mediterranean-dialects) inputs. Expect 213/262, 147/228 and 25/33 endpoint wins.
 
+## Crossed five-click references
+
+[T-871 results and check](../theories/failed/crossed-fives.md). Set D to the directory with [S01](../SOURCES.md#s01-dominica-dialogues) and [S782M](../SOURCES.md#s782m-mediterranean-dialects). Run `python3 -I experiments/crossed_fives.py "$D/DominicaCodas.csv" "$D/hvj6k" --details`. Expect +24.20 and −18.75 points on switching the reference area.
+
