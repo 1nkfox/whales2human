@@ -16,6 +16,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Split openings](split-switch.md) | Test both cue types on independent paired tags. The two split trials came from one recording and the movement check was inconclusive. |
 | [T-210 · Recipient sex](recipient-sex.md) | Age-matched companions of both sexes where sex and a rising trajectory give different forecasts. |
 | [T-27 · Life stage from a whale's own codas](role-from-voice.md) | Young whales from units other than F, J and U, or later years, each compared with adults of its own unit and year. The pooled test on 14 whales was inconclusive. |
+| [T-287 · Young whales and tilt](young-tilt.md) | New synchronized pairs with both quick and slow openings from the same adults around calves, juveniles and adults. |
 | [T-37 · Entry and movement](entry-motion.md) | Independent clocks, movement and background noise at the start of a wearer series. |
 | [T-39 · Fourth click and turns](fourth-turn.md) | New paired tags with strong and weak accelerations at similar opening durations. |
 | [T-225 · Count repetition after overlap](overlap-repeat.md) | The [matching audit](repeat-bounds.md) shows why new dates are needed. Test disjoint windows with validated caller labels on independent encounters. |
@@ -30,6 +31,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
+| [T-293 · Spectra and body turns](paired-turns.md) | Verify a change in bearing to one known caller with calibrated recordings at two other tracked whales. |
 | [T-387 Third gap transfer](gap-transfer.md) | All 24 cue assignments preserved the four April gains. Seek more independently localized turns per recording. |
 | [T-50 · Overlapping endings](offset.md) | Test whether another voice helps time the final click beyond the target coda's own opening on newly localized pairs. |
 | [T03 · Moved boundary](moved-boundary.md) | Rejoining rows gave no verdict. Mark audio past new endings from identified callers. |
