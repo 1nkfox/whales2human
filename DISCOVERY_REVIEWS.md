@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-22 in [#1374](https://github.com/DenisSergeevitch/whales2human/pull/1374). No discovery changed and the progress bar is unchanged. [Neighboring gaps in a call](theories/current/inner-clock.md) are more alike than gaps two apart in three collections, which speaks against an inner clock. The cause is open, and the added forecast failed off Dominica.*
+*Reviewed 2026-12-22 in [#1374](https://github.com/DenisSergeevitch/whales2human/pull/1374). No discovery changed and the progress bar is unchanged. [Neighboring gaps in a call](theories/current/inner-clock.md) are more alike than gaps two apart in three collections, which speaks against an inner clock. No single cause fits all three. Long even Pacific calls show no such order, and a slow last gap there is only weakly tied to the opening.*
 
 *Reviewed 2026-12-22 in [#1335](https://github.com/DenisSergeevitch/whales2human/pull/1335). No discovery changed and the progress bar is unchanged. [Calls in time with the caller's own strokes](theories/failed/swim-rhythm.md) were not supported: the first comparison passed, its two guards failed and the effect did not carry over between bouts. W03 keeps its status.*
 

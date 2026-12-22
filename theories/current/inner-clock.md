@@ -1,6 +1,8 @@
 # T-1374 · Does a sperm whale keep time with an inner clock?
 
-**No sign of a clock.** When people tap a rhythm, a gap that is too long is usually followed by one that is too short, because an inner beat runs on. Sperm whale calls show the opposite in the Pacific, the Mediterranean and off Dominica: after a gap that is long for the call, the next one tends to be long too. Why is open. Gradual change of tempo is one explanation, and grouping of the gaps inside a rhythm is another.
+**No sign of a clock.** When people tap a rhythm, a gap that is too long is usually followed by one that is too short, because an inner beat runs on. Sperm whale calls do not do this in the Pacific, the Mediterranean or off Dominica.
+
+What they do depends on the kind of call. **Long even calls hold one speed:** all their gaps are nearly equally alike. **In Pacific calls that end on a slow gap, that last gap is only weakly tied to the speed of the opening.** Across all calls together, neighboring gaps are more alike than gaps two apart. We tested five explanations for that and none fits all three seas.
 
 2026-12-22 · exploratory · @boris-timofeenko · [#1374](https://github.com/DenisSergeevitch/whales2human/pull/1374) · [Plan](../../experiments/inner-clock/plan.md) frozen in [1f80474](https://github.com/boris-timofeenko/whales2human/commit/1f804748cb965d2f6c786479612eb6a3937ada86), [amended](https://github.com/boris-timofeenko/whales2human/commit/3bb31029f8c77f16acc272f31af87cafb1fb5dac) after a planted test and before the real score · [Output](../../experiments/inner-clock/results/)
 
@@ -21,23 +23,33 @@ All gaps of a slow call are long, so every pair of gaps in a call is alike. The 
 | P3. Knowing the last gap improves the forecast of the next by 1% in both other seas | **Failed.** Error falls by 5.0% in the Mediterranean and *rises* by 1.7% off Dominica |
 | P4. Scatter of clicks against marking error | Applies only to a clock |
 
-By the plan's rule the verdict is **drift**. The checks below show that this label is not secured. What stands is that neighbors are more alike, and that nothing points to a clock.
+By the plan's rule the verdict is **drift**. The follow-up below shows that this label is wrong as a general account: almost nothing drifts in long even calls. What stands is the absence of a clock and the likeness of neighbors in all calls taken together.
 
 Ranks in place of values give the same signs (p = .02, .001 and .008). Without the Galápagos, the place with the most dates, the Pacific gives +.079 (p = .002). A second program without shared code gives the same three values of D.
 
-## Two plain explanations, checked afterwards
+## Why are neighbors alike?
 
-**Mixed whales: not the reason off Dominica.** If each whale had its own habitual shape, mixing whales would link neighbors. For identified callers D is +.085 with whales mixed and +.093 for one whale at a time (35 dates, p = .003). For tag wearers it is +.099 (16 dates, p = .02). The two sets share recordings. Callers are unknown in the other seas.
+This follow-up came after the first result, on the same catalogues. Its plans were frozen before each fit: [four stories](https://github.com/boris-timofeenko/whales2human/commit/49df4adb5de31eae5d5632ac9c07183ec07c5712) and then [a fifth](https://github.com/boris-timofeenko/whales2human/commit/c44ebd8cca19b2e22fb92738771d48e998364875). Each story was fitted on half of the Pacific dates and scored on the other half and on the other seas, against a plain model in which a call has one speed and nothing else.
 
-**Sections of a rhythm: open.** In `1+1+3` the two long gaps are neighbors and so are the short ones. A whale that stretches one section would make neighbors alike without any drift. Even rhythms have no sections.
+| Story | Verdict |
+| --- | --- |
+| **Mixed whales.** Each whale has its own shape, and mixing links neighbors | Not the reason off Dominica. One identified whale at a time gives D +.093 (35 dates, p = .003), whales mixed +.085. Callers are unknown elsewhere |
+| **Sections.** Long gaps stretch together, short gaps stretch together | No gain in any sea (p = .68, .56 and .10). We had proposed this one |
+| **Drift.** Speed wanders from gap to gap | No gain for even calls, worse than the plain model off Dominica. Best in the Mediterranean only (12 dates, p = .003) |
+| **Tilt.** The whole call speeds up or slows down, by a different amount each time | Best for uneven Pacific calls on held-out dates (p = .002), not separated from Drift (p = .53). No gain off Dominica or for even calls |
+| **Noise.** A fixed error in ms blurs short gaps more than long ones | Failed. The fit asks for the opposite, larger relative errors in long gaps, and simulated calls do not reproduce D |
 
-| Rhythm | Pacific | Dominica |
-| --- | --- | --- |
-| Uneven | +.089, p = .0001, 79 dates | +.060, p = .006, 70 dates |
-| Even, longest mean gap under 1.3 times the shortest | +.027, p = .10, 63 dates | +.081, p = .14, 24 dates |
-| Even, by ranks | +.010, p = .60 | +.069, p = .13 |
+A second program that predicts each gap from the others agrees on every result with p < .05 above. Stories that do not differ reliably change places between the programs. In simulations the method picks Drift, Tilt or Sections correctly in 90 to 100% of sets, except Drift in uneven calls (75%, below our limit of 80%), which it can take for Tilt. A clock was scored as well. Its size shrank to zero in the fit, which makes it the same as the plain model. By the plan the answer is therefore **open**: no single story covers the three seas.
 
-Even rhythms lean the same way and do not settle it. The Mediterranean has only one even group.
+### What the call types show
+
+We then looked at each outline of long and short gaps. This is a description without a frozen rule.
+
+- **Long even calls.** In Pacific calls of 7 or more even clicks (32 dates, 1,629 calls) D is +.002 (−.022 to +.027). Likeness is .88 between neighbors and still .85 five gaps apart. This was the decisive test the first version of this page asked for. The small fall with distance is reliable (.034, p = .004), so a trace of drift remains. It is far too small to explain D in other calls.
+- **A slow last gap.** In Pacific calls with an even opening and a long last gap (40 dates, 1,678 calls) the opening gaps are alike at .49, and the last gap follows them at only .18. The difference is .31 (.22 to .40) and appears on 35 of 40 dates. By ranks it is .48 against .22, on 32 of 40. [T-719](../failed/tempo-scale.md) found the same from another side: scaling the last gap in proportion to the opening made forecasts worse.
+- **Dominica's \`1+1+3\`.** The two long gaps are closely tied (.69) and the first short gap is the loosest. No story explains this.
+
+So the likeness of neighbors in the Pacific comes at least partly from endings that go their own way, not from a memory between one gap and the next.
 
 ## What this excludes
 
@@ -49,10 +61,11 @@ Careless marks work against our result, since a misplaced click makes one gap lo
 
 - Do not add a correction for a late click to a forecast of the next one. The data lean the other way.
 - The last gap is not a safe extra either. Its weight from the Pacific made forecasts off Dominica worse.
-- Methods that shuffle gaps inside a call break a real order. Their comparisons should say so.
+- Do not stretch a forecast of a slow last gap in proportion to the opening. The opening carries little information about it.
+- Methods that shuffle gaps inside an uneven call break a real order. Their comparisons should say so.
 
-**Next decisive test.** Use long even calls, such as eight or more equal clicks, from identified whales. Drift predicts that likeness falls steadily with distance. Sections predict no fall.
+**Next decisive test.** Does the length of a slow last gap depend on anything a listener could know, such as the caller, the previous call or an answer from another whale? Freeze it on identified callers with new dates. A last gap free of the opening is the one place in a call where such a signal could sit without disturbing the rhythm.
 
 ## Limits
 
-Call types come from the catalogues, and some types are defined by their gaps. Groups with fewer than 8 calls were left out, which removes most Mediterranean dates. Dates count as independent although some whales recur. The catalogues have served other questions here. This describes how calls are built and says nothing about listeners.
+Call types come from the catalogues, and some types are defined by their gaps. Groups with fewer than 8 calls were left out, which removes most Mediterranean dates. Dates count as independent although some whales recur. A last gap that varies for its own reasons and one that is marked less precisely look the same here. The catalogues have served other questions here. This describes how calls are built and says nothing about listeners.
