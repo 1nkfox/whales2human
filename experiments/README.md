@@ -42,7 +42,11 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1073 · Spectrum before a longer gap](click-accent.md)
 
+[T-1194 · Change toward the home unit](unit-convergence.md)
+
 [T-1074 · Repeating after three seconds](silent-repeat.md)
+
+[T-1193 · Change in resemblance to the mother](maternal-rhythm.md)
 
 [T-1075 · Rhythm across three renditions](calf-practice.md)
 
