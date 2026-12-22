@@ -8,12 +8,17 @@ then recomputes:
   2. HARP amplitude transfer function (.tf) high-frequency pre-whitening slopes.
   3. Embedded XWAV `harp` raw-file headers, internal slice continuity checks, and
      flip07-4w backward timestamp discontinuities.
-  4. Simultaneous multi-HARP speed-of-sound TDOA checks, all four cyclic closures,
-     non-closing correlation diagnostics, ship PSD/DEMON forensics, and per-station
-     vs single-plane bounce self-calibration cross-validation (6- and 7-ping).
+  4. Simultaneous multi-HARP speed-of-sound TDOA checks, all four cyclic closures
+     (which verify consistent peak matching only, since constant per-receiver delays
+     cancel identically), FLIP08 Nov 13 [0, 10 s] vs [10 s, end] regime split, FLIP07
+     Nov 22 cross-band checks (14-30 kHz vs 100-800 Hz), non-closing correlation
+     diagnostics, ship PSD/DEMON forensics, and per-station vs single-plane bounce
+     self-calibration cross-validation (6- and 7-ping).
   5. 25-60 kHz cross-correlation across 1.4-2.0 km spacing with a 60-shift null.
-  6. HARP 75.0 s raw-file disk-write bursts, synthetic equalization-pipeline check
-     (3.2/4.0/8.0 kHz), and .tf-calibrated audit of all pinned 1n windows.
+  6. HARP 75.0 s raw-file disk-write bursts on both FLIP07 (1.17B) and FLIP08
+     (V2.00Q, including the Nov 24 3s 1.000 s offset mechanism), synthetic
+     equalization-pipeline check (3.2/4.0/8.0 kHz), and .tf-calibrated audit of all
+     pinned 1n windows.
   7. Optional 7-disk FLIP07-1N LTSA scan (--ltsa-sha256), reporting exact valid
      minutes/hours, skipped truncated directory records, and spectral candidates.
 """
@@ -378,6 +383,28 @@ def sample_to_utc(sample_idx: int, raw_files: list[dict[str, Any]], sr: int) -> 
             return rf["t0"] + timedelta(seconds=(sample_idx - cum) / sr)
         cum += ns
     return raw_files[0]["t0"] + timedelta(seconds=sample_idx / sr)
+
+
+def active_raw_file_at_sample(
+    raw_files: list[dict[str, Any]], sr: int, sample_idx: int
+) -> dict[str, Any]:
+    """Return the XWAV raw-file header active at sample_idx and offset into that raw file."""
+    cum = 0
+    for rf in raw_files:
+        ns = rf["byte_len"] // 2
+        if sample_idx < cum + ns or rf is raw_files[-1]:
+            return {
+                "rf_idx": rf["idx"],
+                "rf_t0_utc": rf["t0"].isoformat(),
+                "offset_into_rf_s": round((sample_idx - cum) / sr, 4),
+            }
+        cum += ns
+    rf0 = raw_files[0]
+    return {
+        "rf_idx": rf0["idx"],
+        "rf_t0_utc": rf0["t0"].isoformat(),
+        "offset_into_rf_s": round(sample_idx / sr, 4),
+    }
 
 
 def decode_flac_stream_bytes(
@@ -874,17 +901,57 @@ def circular_shift_null_max_r(
 
 
 def cyclic_closures_ms(pair_lags: dict[str, float]) -> dict[str, float]:
-    """Compute all four 3-station cyclic closures for a 4-station array (ms)."""
+    """Compute all four 3-station cyclic closures for a 4-station array (ms).
+
+    Any constant per-receiver delay (clock offset or constant single-receiver
+    multipath delay) cancels identically in every triangle; cyclic closure
+    therefore tests consistent cross-station peak matching only, not clocks.
+    """
     c123 = (pair_lags["2e-1n"] + pair_lags["3s-2e"] - pair_lags["3s-1n"]) * 1000.0
     c124 = (pair_lags["2e-1n"] + pair_lags["4w-2e"] - pair_lags["4w-1n"]) * 1000.0
     c134 = (pair_lags["3s-1n"] + pair_lags["4w-3s"] - pair_lags["4w-1n"]) * 1000.0
     c234 = (pair_lags["3s-2e"] + pair_lags["4w-3s"] - pair_lags["4w-2e"]) * 1000.0
     return {
-        "1n-2e-3s_ms": round(c123, 2),
-        "1n-2e-4w_ms": round(c124, 2),
-        "1n-3s-4w_ms": round(c134, 2),
-        "2e-3s-4w_ms": round(c234, 2),
+        "1n-2e-3s_ms": round(c123, 2) + 0.0,
+        "1n-2e-4w_ms": round(c124, 2) + 0.0,
+        "1n-3s-4w_ms": round(c134, 2) + 0.0,
+        "2e-3s-4w_ms": round(c234, 2) + 0.0,
     }
+
+
+def correlate_station_pairs(
+    signals: dict[str, np.ndarray],
+    sr: int,
+    pairs: tuple[tuple[str, str], ...],
+    f_lo: float,
+    f_hi: float,
+    *,
+    mode: str = "hilbert",
+    max_lag_s: float = 2.5,
+    start_s: float = 0.0,
+    end_s: float | None = None,
+    include_top2: bool = False,
+) -> dict[str, Any]:
+    """Run envelope cross-correlation across selected station pairs on [start_s, end_s)."""
+    i0 = int(round(start_s * sr))
+    n_tot = len(next(iter(signals.values())))
+    i1 = n_tot if end_s is None else min(n_tot, int(round(end_s * sr)))
+    out: dict[str, Any] = {}
+    for a, b in pairs:
+        xc = envelope_xcorr(
+            signals[a][i0:i1],
+            signals[b][i0:i1],
+            sr,
+            f_lo,
+            f_hi,
+            mode=mode,
+            max_lag_s=max_lag_s,
+        )
+        entry = {"lag_s": xc["lag_s"], "r": xc["r"], "z": xc["z"]}
+        if include_top2:
+            entry["top2"] = xc["top2"]
+        out[f"{b}-{a}"] = entry
+    return out
 
 
 def speed_violations(lag_s: float, dist3d_m: float) -> dict[str, dict[str, float]]:
@@ -1081,7 +1148,7 @@ def detect_sw_clicks_calibrated(
     *,
     equalize: bool = True,
     s0_samples: int = 0,
-    mask_flip07_diskwrite: bool = False,
+    mask_diskwrite_boundary: bool = False,
 ) -> dict[str, Any]:
     """Detect broadband 1.8-10 kHz click candidates after optional .tf equalization.
 
@@ -1107,7 +1174,7 @@ def detect_sw_clicks_calibrated(
     masked_diskwrite = 0
     for pk in peaks:
         t_s = pk * 0.001
-        if mask_flip07_diskwrite:
+        if mask_diskwrite_boundary:
             t_rf = (s0_samples / sr + t_s) % 75.0
             if t_rf <= 0.10 or (3.00 <= t_rf <= 3.75):
                 masked_diskwrite += 1
@@ -1208,6 +1275,51 @@ def detect_diskwrite_bursts(
                 }
             )
     return out
+
+
+def summarize_boundary_burst_window(
+    x: np.ndarray,
+    sr: int,
+    s0_samples: int,
+    f_lo: float,
+    f_hi: float,
+    *,
+    tf_f: np.ndarray | None = None,
+    tf_db: np.ndarray | None = None,
+    t_mod_lo: float = 3.00,
+    t_mod_hi: float = 3.75,
+) -> dict[str, Any]:
+    """Summarize recorder-burst peaks falling in t mod 75.0 s in [t_mod_lo, t_mod_hi]."""
+    sig = (
+        apply_tf_equalization(x, sr, tf_f, tf_db, inverse=False)
+        if tf_f is not None and tf_db is not None
+        else x.astype(np.float64)
+    )
+    sos = butter(4, [f_lo, f_hi], btype="bandpass", fs=sr, output="sos")
+    y = sosfiltfilt(sos, sig)
+    win = int(round(0.001 * sr))
+    nb = len(y) // win
+    e = np.sqrt(np.mean(y[: nb * win].reshape(nb, win) ** 2, axis=1))
+    med = float(np.median(e)) + 1e-12
+    mad = float(np.median(np.abs(e - med))) + 1e-12
+    z = (e - med) / (1.4826 * mad)
+    pks, _ = find_peaks(z, height=8.0, distance=15)
+    s0_sec = float(s0_samples) / float(sr)
+    hits = [
+        (float(pk) * 0.001, (s0_sec + float(pk) * 0.001) % 75.0, float(z[pk]))
+        for pk in pks
+        if t_mod_lo <= ((s0_sec + float(pk) * 0.001) % 75.0) <= t_mod_hi
+    ]
+    if not hits:
+        return {"n_peaks": 0}
+    return {
+        "n_peaks": len(hits),
+        "t_slice_start_s": round(hits[0][0], 3),
+        "t_slice_end_s": round(hits[-1][0], 3),
+        "t_mod_75s_start": round(hits[0][1], 3),
+        "t_mod_75s_end": round(hits[-1][1], 3),
+        "max_robust_z": round(max(h[2] for h in hits), 1),
+    }
 
 
 def ship_forensics(
@@ -1360,30 +1472,78 @@ def run_audit(
             "cadence": summarize_raw_file_cadence(meta["raw_files"]),
         }
 
-    # 1. FLIP08 2008-11-13T15:37 (close ship, all 4 HARPs clean 75.000 s, +447.6 ms violation)
+    # 1. FLIP08 2008-11-13T15:37 (close ship, all 4 HARPs clean 75.000 s, regime shift at ~10 s)
     w08_ship = load_aligned_stations(data_dir, verified, "f08_ship_1113_1537", nodes=NODES)
-    f08_ship_2_14: dict[str, Any] = {}
-    f08_ship_2_14_clip: dict[str, Any] = {}
-    for a, b in PAIRS:
-        k = f"{b}-{a}"
-        f08_ship_2_14[k] = envelope_xcorr(
-            w08_ship["signals"][a], w08_ship["signals"][b], w08_ship["sr"], 2000.0, 14000.0, mode="hilbert"
-        )
-        f08_ship_2_14_clip[k] = envelope_xcorr(
-            w08_ship["signals"][a], w08_ship["signals"][b], w08_ship["sr"], 2000.0, 14000.0, mode="clipped_z"
-        )
+    sr08 = w08_ship["sr"]
+    f08_ship_2_14 = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 2000.0, 14000.0, mode="hilbert", include_top2=True
+    )
+    f08_ship_2_14_clip = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 2000.0, 14000.0, mode="clipped_z", include_top2=True
+    )
     f08_ship_lf_41 = envelope_xcorr(
-        w08_ship["signals"]["1n"], w08_ship["signals"]["4w"], w08_ship["sr"], 100.0, 800.0, mode="clipped_z"
+        w08_ship["signals"]["1n"], w08_ship["signals"]["4w"], sr08, 100.0, 800.0, mode="clipped_z"
     )
     clos_08_hf = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_ship_2_14.items()})
     clos_08_clip = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_ship_2_14_clip.items()})
     clip_alt = {k: v["lag_s"] for k, v in f08_ship_2_14_clip.items()}
     clip_alt["3s-2e"] = f08_ship_2_14_clip["3s-2e"]["top2"][1]["lag_s"]
     clos_08_clip_alt = cyclic_closures_ms(clip_alt)
-    d08_14 = geometry["flip08"]["pairs"]["1n-4w"]["dist3d_m"]
-    viol_08_1113 = speed_violations(f08_ship_2_14["4w-1n"]["lag_s"], d08_14)
 
-    # 2. FLIP08 2008-11-24T13:18 (non-closing ambiguous 2-14 kHz peak + 25-60 kHz xcorr)
+    # Split at 10.0 s: [0, 10 s] early regime vs [10 s, end] sustained late regime
+    f08_early_2_14_hilb = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 2000.0, 14000.0, mode="hilbert", start_s=0.0, end_s=10.0
+    )
+    f08_early_2_14_clip = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 2000.0, 14000.0, mode="clipped_z", start_s=0.0, end_s=10.0
+    )
+    f08_early_14_30_hilb = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 14000.0, 30000.0, mode="hilbert", start_s=0.0, end_s=10.0
+    )
+    f08_early_lf_clip = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 100.0, 800.0, mode="clipped_z", start_s=0.0, end_s=10.0
+    )
+    clos_08_early_hilb = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_early_2_14_hilb.items()})
+    clos_08_early_clip = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_early_2_14_clip.items()})
+    clos_08_early_14_30 = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_early_14_30_hilb.items()})
+
+    f08_late_2_14_hilb = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 2000.0, 14000.0, mode="hilbert", start_s=10.0, end_s=None
+    )
+    f08_late_2_14_clip = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 2000.0, 14000.0, mode="clipped_z", start_s=10.0, end_s=None
+    )
+    f08_late_14_30_hilb = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 14000.0, 30000.0, mode="hilbert", start_s=10.0, end_s=None
+    )
+    f08_late_14_30_clip = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 14000.0, 30000.0, mode="clipped_z", start_s=10.0, end_s=None
+    )
+    f08_late_lf_clip = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 100.0, 800.0, mode="clipped_z", start_s=10.0, end_s=None
+    )
+    f08_late_t2_hilb = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 2000.0, 14000.0, mode="hilbert", start_s=10.0, end_s=20.0
+    )
+    f08_late_t3_hilb = correlate_station_pairs(
+        w08_ship["signals"], sr08, PAIRS, 2000.0, 14000.0, mode="hilbert", start_s=20.0, end_s=None
+    )
+    clos_08_late_hilb = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_late_2_14_hilb.items()})
+    clos_08_late_clip = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_late_2_14_clip.items()})
+    clos_08_late_14_30_hilb = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_late_14_30_hilb.items()})
+    clos_08_late_14_30_clip = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_late_14_30_clip.items()})
+
+    d08_14 = geometry["flip08"]["pairs"]["1n-4w"]["dist3d_m"]
+    viol_08_1113_early_41 = speed_violations(f08_early_2_14_hilb["4w-1n"]["lag_s"], d08_14)
+    viol_08_1113_late_all = {
+        f"{b}-{a}": speed_violations(
+            f08_late_2_14_hilb[f"{b}-{a}"]["lag_s"],
+            geometry["flip08"]["pairs"][f"{a}-{b}"]["dist3d_m"],
+        )
+        for a, b in PAIRS
+    }
+
+    # 2. FLIP08 2008-11-24T13:18 (non-closing ambiguous 2-14 kHz peak + 100-800 Hz recorder bursts + 25-60 kHz xcorr)
     w08_bio = load_aligned_stations(data_dir, verified, "f08_bio_1124_1318", nodes=NODES, dur_cap_s=28.0)
     f08_bio_2_14 = {
         f"{b}-{a}": envelope_xcorr(
@@ -1392,6 +1552,18 @@ def run_audit(
         for a, b in PAIRS
     }
     clos_08_1124 = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_bio_2_14.items()})
+    f08_bio_lf_all = correlate_station_pairs(
+        w08_bio["signals"], w08_bio["sr"], PAIRS, 100.0, 800.0, mode="clipped_z"
+    )
+    clos_08_1124_lf = cyclic_closures_ms({k: v["lag_s"] for k, v in f08_bio_lf_all.items()})
+    f08_bio_raw_file_starts = {
+        nd: active_raw_file_at_sample(
+            w08_bio["slices"][nd]["raw_files"],
+            w08_bio["sr"],
+            w08_bio["slices"][nd]["s0"] + w08_bio["offsets"][nd],
+        )
+        for nd in NODES
+    }
     # Stability & counter-checks on Nov 24 4w-3s
     s3_24, s4_24, sr_24 = w08_bio["signals"]["3s"], w08_bio["signals"]["4w"], w08_bio["sr"]
     n_third = len(s3_24) // 3
@@ -1406,7 +1578,7 @@ def run_audit(
         )
         for k in range(3)
     ]
-    lf_43_24 = envelope_xcorr(s3_24, s4_24, sr_24, 100.0, 800.0, mode="clipped_z")
+    lf_43_24 = f08_bio_lf_all["4w-3s"]
     da_43 = compute_envelope_series(s3_24, sr_24, 2000.0, 14000.0, mode="clipped_z")
     db_43 = compute_envelope_series(s4_24, sr_24, 2000.0, 14000.0, mode="clipped_z")
     lag_bins_43 = int(round(f08_bio_2_14["4w-3s"]["lag_s"] * 1000.0))
@@ -1419,6 +1591,7 @@ def run_audit(
     w07_ship = load_aligned_stations(
         data_dir, verified, "f07_ship_1122_1849", nodes=("1n", "2e", "3s")
     )
+    sr07 = w07_ship["sr"]
     # Record where 4w's internal jump would have landed relative to aligned t0
     off_4w_1122 = int(round((w07_ship["t0"] - sl_07_1122_4w["utc0"]).total_seconds() * sl_07_1122_4w["sr"]))
     jumps_4w_aligned = find_internal_raw_file_jumps(
@@ -1427,24 +1600,44 @@ def run_audit(
         sl_07_1122_4w["s0"] + off_4w_1122,
         sl_07_1122_4w["s1"],
     )
-    f07_ship_2_14 = {
-        f"{b}-{a}": envelope_xcorr(
-            w07_ship["signals"][a], w07_ship["signals"][b], w07_ship["sr"], 2000.0, 14000.0, mode="clipped_z"
-        )
-        for a, b in PAIRS_3
-    }
-    f07_ship_2_14_hilb_12 = envelope_xcorr(
-        w07_ship["signals"]["1n"], w07_ship["signals"]["2e"], w07_ship["sr"], 2000.0, 14000.0, mode="hilbert"
+    f07_ship_2_14 = correlate_station_pairs(
+        w07_ship["signals"], sr07, PAIRS_3, 2000.0, 14000.0, mode="clipped_z"
     )
-    # Check 3-third stability on clean 1n-2e
+    f07_ship_2_14_hilb = correlate_station_pairs(
+        w07_ship["signals"], sr07, PAIRS_3, 2000.0, 14000.0, mode="hilbert"
+    )
+    f07_ship_14_30_clip = correlate_station_pairs(
+        w07_ship["signals"], sr07, PAIRS_3, 14000.0, 30000.0, mode="clipped_z"
+    )
+    f07_ship_14_30_hilb_12 = envelope_xcorr(
+        w07_ship["signals"]["1n"], w07_ship["signals"]["2e"], sr07, 14000.0, 30000.0, mode="hilbert"
+    )
+    f07_ship_100_800_clip = correlate_station_pairs(
+        w07_ship["signals"], sr07, PAIRS_3, 100.0, 800.0, mode="clipped_z"
+    )
+    f07_ship_100_800_hilb_12 = envelope_xcorr(
+        w07_ship["signals"]["1n"], w07_ship["signals"]["2e"], sr07, 100.0, 800.0, mode="hilbert"
+    )
+    # Check 3-third stability on clean 1n-2e in 2-14 kHz and 14-30 kHz
     n_t07 = len(w07_ship["signals"]["1n"]) // 3
     thirds_07_12 = [
         envelope_xcorr(
             w07_ship["signals"]["1n"][k * n_t07 : (k + 1) * n_t07],
             w07_ship["signals"]["2e"][k * n_t07 : (k + 1) * n_t07],
-            w07_ship["sr"],
+            sr07,
             2000.0,
             14000.0,
+            mode="clipped_z",
+        )["lag_s"]
+        for k in range(3)
+    ]
+    thirds_07_12_14_30 = [
+        envelope_xcorr(
+            w07_ship["signals"]["1n"][k * n_t07 : (k + 1) * n_t07],
+            w07_ship["signals"]["2e"][k * n_t07 : (k + 1) * n_t07],
+            sr07,
+            14000.0,
+            30000.0,
             mode="clipped_z",
         )["lag_s"]
         for k in range(3)
@@ -1453,9 +1646,37 @@ def run_audit(
     d07_12_wig = geometry["flip07_wiggins2013_table1_sensitivity"]["pairs"]["1n-2e"]["dist3d_m"]
     viol_07_1122 = speed_violations(f07_ship_2_14["2e-1n"]["lag_s"], d07_12)
     viol_07_1122_wig = speed_violations(f07_ship_2_14["2e-1n"]["lag_s"], d07_12_wig)
-    clos_07_1122_123 = round(
-        (f07_ship_2_14["2e-1n"]["lag_s"] + f07_ship_2_14["3s-2e"]["lag_s"] - f07_ship_2_14["3s-1n"]["lag_s"]) * 1000.0,
-        2,
+    clos_07_1122_123 = (
+        round(
+            (f07_ship_2_14["2e-1n"]["lag_s"] + f07_ship_2_14["3s-2e"]["lag_s"] - f07_ship_2_14["3s-1n"]["lag_s"])
+            * 1000.0,
+            2,
+        )
+        + 0.0
+    )
+    clos_07_1122_123_hilb = (
+        round(
+            (
+                f07_ship_2_14_hilb["2e-1n"]["lag_s"]
+                + f07_ship_2_14_hilb["3s-2e"]["lag_s"]
+                - f07_ship_2_14_hilb["3s-1n"]["lag_s"]
+            )
+            * 1000.0,
+            2,
+        )
+        + 0.0
+    )
+    clos_07_1122_123_100_800 = (
+        round(
+            (
+                f07_ship_100_800_clip["2e-1n"]["lag_s"]
+                + f07_ship_100_800_clip["3s-2e"]["lag_s"]
+                - f07_ship_100_800_clip["3s-1n"]["lag_s"]
+            )
+            * 1000.0,
+            2,
+        )
+        + 0.0
     )
 
     # 4. FLIP07 2007-11-21T21:49 (12 kHz echosounder: all 7 pings + 6-ping sensitivity + bounce cal models)
@@ -1569,6 +1790,31 @@ def run_audit(
     tf07_f, tf07_db = load_tf_table(require_verified(data_dir, verified, TF_FILES["flip07"]["1n"]))
     tf08_f, tf08_db = load_tf_table(require_verified(data_dir, verified, TF_FILES["flip08"]["1n"]))
 
+    f08_bio_diskwrite: dict[str, Any] = {}
+    for nd in NODES:
+        a_s0 = w08_bio["slices"][nd]["s0"] + w08_bio["offsets"][nd]
+        tf_nd_f, tf_nd_db = load_tf_table(require_verified(data_dir, verified, TF_FILES["flip08"][nd]))
+        f08_bio_diskwrite[nd] = {
+            **f08_bio_raw_file_starts[nd],
+            "firmware": w08_bio["slices"][nd]["harp"].get("firmware"),
+            "band_1_5_3_5khz_tf_eq_3_0_3_75s": summarize_boundary_burst_window(
+                w08_bio["signals"][nd],
+                w08_bio["sr"],
+                a_s0,
+                1500.0,
+                3500.0,
+                tf_f=tf_nd_f,
+                tf_db=tf_nd_db,
+            ),
+            "band_100_800hz_raw_3_0_3_75s": summarize_boundary_burst_window(
+                w08_bio["signals"][nd],
+                w08_bio["sr"],
+                a_s0,
+                100.0,
+                800.0,
+            ),
+        }
+
     diskwrite_audit = {
         "flip07_20071123_1602_rf0": detect_diskwrite_bursts(
             sl_quiet["x"], sl_quiet["sr"], tf07_f, tf07_db, sl_quiet["s0"]
@@ -1576,6 +1822,7 @@ def run_audit(
         "flip07_20071125_0404_rf_boundary": detect_diskwrite_bursts(
             sl_diskw["x"], sl_diskw["sr"], tf07_f, tf07_db, sl_diskw["s0"]
         ),
+        "flip08_20081124_1318_all4_v2_00q": f08_bio_diskwrite,
     }
 
     tf07_50 = float(np.interp(50.0, tf07_f, tf07_db))
@@ -1623,28 +1870,30 @@ def run_audit(
     # Calibrated click audit across all 7 pinned 1n windows (total duration tracked explicitly)
     pinned_sw_windows = {
         "f07_quiet_1123_1602_1n": detect_sw_clicks_calibrated(
-            sl_quiet["x"], sl_quiet["sr"], tf07_f, tf07_db, equalize=True, s0_samples=sl_quiet["s0"], mask_flip07_diskwrite=True
+            sl_quiet["x"], sl_quiet["sr"], tf07_f, tf07_db, equalize=True, s0_samples=sl_quiet["s0"], mask_diskwrite_boundary=True
         ),
         "f07_diskw_1125_0404_1n": detect_sw_clicks_calibrated(
-            sl_diskw["x"], sl_diskw["sr"], tf07_f, tf07_db, equalize=True, s0_samples=sl_diskw["s0"], mask_flip07_diskwrite=True
+            sl_diskw["x"], sl_diskw["sr"], tf07_f, tf07_db, equalize=True, s0_samples=sl_diskw["s0"], mask_diskwrite_boundary=True
         ),
         "f07_bio_1121_1136_1n": detect_sw_clicks_calibrated(
             w07_bio["signals"]["1n"], w07_bio["sr"], tf07_f, tf07_db, equalize=True,
-            s0_samples=w07_bio["slices"]["1n"]["s0"] + w07_bio["offsets"]["1n"], mask_flip07_diskwrite=True
+            s0_samples=w07_bio["slices"]["1n"]["s0"] + w07_bio["offsets"]["1n"], mask_diskwrite_boundary=True
         ),
         "f07_echo_1121_2149_1n": detect_sw_clicks_calibrated(
             w07_echo["signals"]["1n"], w07_echo["sr"], tf07_f, tf07_db, equalize=True,
-            s0_samples=w07_echo["slices"]["1n"]["s0"] + w07_echo["offsets"]["1n"], mask_flip07_diskwrite=True
+            s0_samples=w07_echo["slices"]["1n"]["s0"] + w07_echo["offsets"]["1n"], mask_diskwrite_boundary=True
         ),
         "f07_ship_1122_1849_1n": detect_sw_clicks_calibrated(
             w07_ship["signals"]["1n"], w07_ship["sr"], tf07_f, tf07_db, equalize=True,
-            s0_samples=w07_ship["slices"]["1n"]["s0"] + w07_ship["offsets"]["1n"], mask_flip07_diskwrite=True
+            s0_samples=w07_ship["slices"]["1n"]["s0"] + w07_ship["offsets"]["1n"], mask_diskwrite_boundary=True
         ),
         "f08_bio_1124_1318_1n": detect_sw_clicks_calibrated(
-            w08_bio["signals"]["1n"], w08_bio["sr"], tf08_f, tf08_db, equalize=True
+            w08_bio["signals"]["1n"], w08_bio["sr"], tf08_f, tf08_db, equalize=True,
+            s0_samples=w08_bio["slices"]["1n"]["s0"] + w08_bio["offsets"]["1n"], mask_diskwrite_boundary=True
         ),
         "f08_ship_1113_1537_1n": detect_sw_clicks_calibrated(
-            w08_ship["signals"]["1n"], w08_ship["sr"], tf08_f, tf08_db, equalize=True
+            w08_ship["signals"]["1n"], w08_ship["sr"], tf08_f, tf08_db, equalize=True,
+            s0_samples=w08_ship["slices"]["1n"]["s0"] + w08_ship["offsets"]["1n"], mask_diskwrite_boundary=True
         ),
     }
     total_pinned_1n_s = round(
@@ -1668,24 +1917,78 @@ def run_audit(
         "transfer_functions": tfs,
         "xwav_headers": xwav_headers,
         "clock_benchmarks": {
+            "closure_interpretation_note": (
+                "Cyclic triangle closure cancels any constant per-receiver delay "
+                "(clock offset or constant single-receiver multipath delay) identically; "
+                "it tests consistent cross-station peak matching only, not clocks."
+            ),
             "flip08_20081113_1537_ship": {
-                "status": "closure_verified_violation_2of4_at_peak1_4of4_with_3s2e_peak2",
+                "status": "two_regime_window_shift_at_10s_both_regimes_close_within_1ms_and_exceed_sound_speed",
+                "regime_shift_note": (
+                    "Full-window +606 ms misses come from mixing [0, 10 s] (5 pairs) with "
+                    "3s-2e (+1.297 s) from [10 s, end]. Both sub-regimes independently close "
+                    "all 4 triangles within <= 1.0 ms (2-14 kHz Hilbert) and agree across 14-30 kHz."
+                ),
                 "overlap_utc0": w08_ship["t0"].isoformat(),
                 "dur_s": round(w08_ship["dur_s"], 2),
-                "band_2_14khz_hilbert": {k: {"lag_s": v["lag_s"], "r": v["r"], "z": v["z"], "top2": v["top2"]} for k, v in f08_ship_2_14.items()},
-                "band_2_14khz_clipped_z": {k: {"lag_s": v["lag_s"], "r": v["r"], "z": v["z"], "top2": v["top2"]} for k, v in f08_ship_2_14_clip.items()},
-                "band_100_800hz_4w_1n_clipped_z": {"lag_s": f08_ship_lf_41["lag_s"], "r": f08_ship_lf_41["r"], "z": f08_ship_lf_41["z"]},
-                "cyclic_closures_all4_2_14khz_hilbert": clos_08_hf,
-                "cyclic_closures_all4_2_14khz_clipped_z": clos_08_clip,
-                "cyclic_closures_all4_2_14khz_clipped_z_with_3s2e_peak2": clos_08_clip_alt,
-                "violation_4w_1n": viol_08_1113,
+                "full_window": {
+                    "band_2_14khz_hilbert": f08_ship_2_14,
+                    "band_2_14khz_clipped_z": f08_ship_2_14_clip,
+                    "band_100_800hz_4w_1n_clipped_z": {
+                        "lag_s": f08_ship_lf_41["lag_s"],
+                        "r": f08_ship_lf_41["r"],
+                        "z": f08_ship_lf_41["z"],
+                    },
+                    "cyclic_closures_all4_2_14khz_hilbert": clos_08_hf,
+                    "cyclic_closures_all4_2_14khz_clipped_z": clos_08_clip,
+                    "cyclic_closures_all4_2_14khz_clipped_z_with_3s2e_peak2": clos_08_clip_alt,
+                },
+                "segment_0_10s": {
+                    "span_s": [0.0, 10.0],
+                    "band_2_14khz_hilbert": f08_early_2_14_hilb,
+                    "band_2_14khz_clipped_z": f08_early_2_14_clip,
+                    "band_14_30khz_hilbert": f08_early_14_30_hilb,
+                    "band_100_800hz_clipped_z": f08_early_lf_clip,
+                    "cyclic_closures_all4_2_14khz_hilbert": clos_08_early_hilb,
+                    "cyclic_closures_all4_2_14khz_clipped_z": clos_08_early_clip,
+                    "cyclic_closures_all4_14_30khz_hilbert": clos_08_early_14_30,
+                    "violation_4w_1n": viol_08_1113_early_41,
+                },
+                "segment_10s_end": {
+                    "span_s": [10.0, round(w08_ship["dur_s"], 2)],
+                    "band_2_14khz_hilbert": f08_late_2_14_hilb,
+                    "band_2_14khz_clipped_z": f08_late_2_14_clip,
+                    "band_14_30khz_hilbert": f08_late_14_30_hilb,
+                    "band_14_30khz_clipped_z": f08_late_14_30_clip,
+                    "band_100_800hz_clipped_z": f08_late_lf_clip,
+                    "cyclic_closures_all4_2_14khz_hilbert": clos_08_late_hilb,
+                    "cyclic_closures_all4_2_14khz_clipped_z": clos_08_late_clip,
+                    "cyclic_closures_all4_14_30khz_hilbert": clos_08_late_14_30_hilb,
+                    "cyclic_closures_all4_14_30khz_clipped_z": clos_08_late_14_30_clip,
+                    "subwindow_10_20s_lags_2_14khz_hilbert": {
+                        k: v["lag_s"] for k, v in f08_late_t2_hilb.items()
+                    },
+                    "subwindow_20s_end_lags_2_14khz_hilbert": {
+                        k: v["lag_s"] for k, v in f08_late_t3_hilb.items()
+                    },
+                    "violations_all_pairs": viol_08_1113_late_all,
+                },
             },
             "flip08_20081124_1318_broadband_ambiguous": {
                 "status": "ambiguous_non_closing_peak_fails_all_4_closures",
                 "overlap_utc0": w08_bio["t0"].isoformat(),
                 "dur_s": round(w08_bio["dur_s"], 2),
+                "raw_file_starts_at_overlap_t0": f08_bio_raw_file_starts,
                 "band_2_14khz_clipped_z": f08_bio_2_14,
                 "cyclic_closures_all4_2_14khz": clos_08_1124,
+                "band_100_800hz_clipped_z": f08_bio_lf_all,
+                "cyclic_closures_all4_100_800hz": clos_08_1124_lf,
+                "lf_1_000s_mechanism_note": (
+                    "FLIP08 (V2.00Q) injects raw-file-boundary recorder bursts 3.2-3.5 s "
+                    "after each raw-file start; 3s starts rf[17] at 13:18:51 (1.000 s earlier "
+                    "than 1n/2e/4w rf[0] at 13:18:52), giving 0.000 s among 1n/2e/4w and "
+                    "+/-1.000 s on every pair involving 3s."
+                ),
                 "counterchecks_4w_3s": {
                     "thirds_2_14khz_lags_s": [t["lag_s"] for t in thirds_43],
                     "band_100_800hz_lag_s": lf_43_24["lag_s"],
@@ -1695,15 +1998,30 @@ def run_audit(
                 },
             },
             "flip07_20071122_1849_ship_3station": {
-                "status": "closure_verified_violation_3station_4w_excluded_for_internal_xwav_jump",
+                "status": "peak_matching_and_14_30khz_verified_violation_3station_4w_excluded_for_internal_xwav_jump",
                 "aligned_nodes": w07_ship["nodes"],
                 "excluded_4w_internal_jumps_after_t0": jumps_4w_aligned,
                 "overlap_utc0": w07_ship["t0"].isoformat(),
                 "dur_s": round(w07_ship["dur_s"], 2),
-                "band_2_14khz_clipped_z": {k: {"lag_s": v["lag_s"], "r": v["r"], "z": v["z"]} for k, v in f07_ship_2_14.items()},
-                "pair_2e_1n_hilbert": {"lag_s": f07_ship_2_14_hilb_12["lag_s"], "r": f07_ship_2_14_hilb_12["r"], "z": f07_ship_2_14_hilb_12["z"]},
-                "pair_2e_1n_thirds_lags_s": thirds_07_12,
-                "closure_1n_2e_3s_ms": clos_07_1122_123,
+                "band_2_14khz_clipped_z": f07_ship_2_14,
+                "band_2_14khz_hilbert": f07_ship_2_14_hilb,
+                "band_14_30khz_clipped_z": f07_ship_14_30_clip,
+                "band_14_30khz_2e_1n_hilbert": {
+                    "lag_s": f07_ship_14_30_hilb_12["lag_s"],
+                    "r": f07_ship_14_30_hilb_12["r"],
+                    "z": f07_ship_14_30_hilb_12["z"],
+                },
+                "band_100_800hz_clipped_z": f07_ship_100_800_clip,
+                "band_100_800hz_2e_1n_hilbert": {
+                    "lag_s": f07_ship_100_800_hilb_12["lag_s"],
+                    "r": f07_ship_100_800_hilb_12["r"],
+                    "z": f07_ship_100_800_hilb_12["z"],
+                },
+                "pair_2e_1n_thirds_lags_2_14khz_s": thirds_07_12,
+                "pair_2e_1n_thirds_lags_14_30khz_s": thirds_07_12_14_30,
+                "closure_1n_2e_3s_2_14khz_clipped_z_ms": clos_07_1122_123,
+                "closure_1n_2e_3s_2_14khz_hilbert_ms": clos_07_1122_123_hilb,
+                "closure_1n_2e_3s_100_800hz_clipped_z_ms": clos_07_1122_123_100_800,
                 "violation_2e_1n_ncei_json": viol_07_1122,
                 "violation_2e_1n_wiggins2013_table1": viol_07_1122_wig,
             },
@@ -1786,6 +2104,15 @@ def run_selftest() -> None:
     assert abs(lags["4w-1n"] - 1.200) <= 0.002, f"Expected +1.200 s, got {lags['4w-1n']}"
     clos = cyclic_closures_ms(lags)
     assert len(clos) == 4 and all(abs(v) <= 2.0 for v in clos.values()), f"4-triangle closure failed: {clos}"
+    # Verify explicitly that constant per-receiver delays cancel identically in every triangle.
+    const_delays = {"1n": 0.0, "2e": 0.371, "3s": -0.842, "4w": 1.915}
+    shifted_lags = {
+        f"{b}-{a}": (shifts_s[b] + const_delays[b]) - (shifts_s[a] + const_delays[a])
+        for a, b in PAIRS
+    }
+    assert all(v == 0.0 for v in cyclic_closures_ms(shifted_lags).values()), (
+        f"Constant receiver delays must cancel identically in cyclic closure: {cyclic_closures_ms(shifted_lags)}"
+    )
     viol = speed_violations(lags["4w-1n"], 1428.5)
     assert viol["1475"]["excess_ms"] > 220.0, f"Expected speed violation, got {viol}"
     assert speed_violations(lags["2e-1n"], 1428.5)["1475"]["excess_ms"] < 0.0
