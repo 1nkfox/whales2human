@@ -17,7 +17,7 @@ The [plan](../../experiments/voice-quorum-plan.md) was frozen in commit `f7fb0d9
 | Quorum (≥ 2 voices in the last 2 min) | 21 | 0 / 0.67 | 1.00 |
 | Placebo (voices 2–4 min earlier only) | 21 | 0 / 0.35 | 1.00 |
 
-A further 21 quorum moments abstained: their stratum had fewer than 20 comparison moments. 161 of 207 surface intervals had no other voice at all. A second implementation written only from the plan reproduced every number.
+A further 21 quorum moments abstained: their stratum had fewer than 20 comparison moments. 161 of 207 surface intervals had no annotated other voice. That is not silence: annotation is often missing while a tag is shallower than 1 m ([T-1487](../current/deaf-surface.md)). A second implementation written only from the plan reproduced every number.
 
 **Counts.** The script runs all 21 tags and finds 232 surface intervals. Three tags (sw078b, sw114a and sw115b) have no wearer pulse signature; without them there are 18 tags and 207 intervals, the figure in earlier drafts. Excluding them changes no cue. The 21 cues are concentrated: 9 come from 2015-03-31, only 4 fall on dates from 2015-04-01 on, and 13 fall at the first grid point of a surface interval.
 
@@ -25,10 +25,11 @@ A further 21 quorum moments abstained: their stratum had fewer than 20 compariso
 
 - **The outcome is rare where the cues fall.** Quorum moments come early, often within two minutes of surfacing, because voices heard while coming up still count. Dives come at the end of a surface interval. At the cue moments the matched base rate was 0.032. Even a real effect would have needed at least 3 dives out of 21 (4.5 times the base rate) to reach p < 0.05. This power calculation was added after the result.
 - **Two tags lose most of their surface moments to the pitch rule.** sw114b and sw106a fail the pitch > −20° rule at most surface grid points. The cause may be tag orientation.
+- **Missing annotation near the surface.** The S19A table often lacks codas while a tag is above 1 m ([T-1487](../current/deaf-surface.md)). In the maintainer's recount at review, between each tag's first and last time below 20 m, other-whale codas are listed at 0.03 per minute above 1 m against 1.1 per minute at 1 to 10 m. In 43% of the comparison moments for the 21 cues the tag spent most of the previous two minutes above 1 m. Cues that fall early in a surface interval may therefore partly reflect where annotation exists, not where whales called. The failed verdict stands, but the voice counts here are counts of annotated voices.
 - **Not a bound.** At least 3 dives among the 21 cues (observed-to-expected about 4.5) would have been needed to pass. That is a pass threshold, not a confidence bound on the effect. Cues share dates and whales, so no simple bound is offered. Read the zero as a failed prediction with low sensitivity, not as evidence of no effect.
 
 ## Next test
 
-Anchor on the *dive*, not the call, following Quick & Janik (2012, *Proc R Soc B*, [doi:10.1098/rspb.2011.2537](https://doi.org/10.1098/rspb.2011.2537)). For each surface interval that ends in a dive, compare the number of distinct voices heard in the last 2 minutes before fluke-up with the same-length window at matched times earlier in the interval, and in intervals of the same length that end without a dive. That puts every dive in the sample instead of waiting for rare dives after a cue. Freeze it before looking.
+Anchor on the *dive*, not the call, following Quick & Janik (2012, *Proc R Soc B*, [doi:10.1098/rspb.2011.2537](https://doi.org/10.1098/rspb.2011.2537)). For each surface interval that ends in a dive, compare the number of distinct voices heard in the last 2 minutes before fluke-up with the same-length window at matched times earlier in the interval, and in intervals of the same length that end without a dive. That puts every dive in the sample instead of waiting for rare dives after a cue. It would inherit the same surface bias, so it must either use only segments with documented annotation coverage or exclude time above 1 m from every window. Freeze it before looking.
 
 [Plan](../../experiments/voice-quorum-plan.md) · [Replay](../../experiments/README.md#voice-quorum) · [T01](../current/dive-intention.md) · [Log](../../LOG.md)
