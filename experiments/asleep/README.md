@@ -9,6 +9,8 @@ Python 3.11 or newer with NumPy, SciPy and pandas. Tested on 3.14.11, 2.5.5, 1.1
 | `python3 -I experiments/asleep/score.py "$D/S06" --seen` | the two dates that gave the idea, and the third pair | in step 10 of 10, 8 of 10, 0 of 6 |
 | `python3 -I experiments/asleep/score.py "$D/S06" --third` | the planned test on sw090c | no answer, no rest dives |
 | `python3 -I experiments/asleep/check.py "$D/S06"` | second program, other sensor, forecasts | 4 s against 90 and 84 s |
+| `python3 -I experiments/asleep/stir.py "$D/S06" --planted` and `--real` | second plan: stirring and waking | +2.1 points, p 0.4393. 29 s against 135 s |
+| `python3 -I experiments/asleep/stir_check.py "$D/S06"` | second program for stirring | +0.081, and p 0.2857 without slow change |
 | `python3 -I experiments/asleep/more.py "$D/S06" "$D/S19A.csv"` | after the scores: other dives and listed calls | deep dives in step 4 of 6 and 0 of 2 |
 
-Each takes a few seconds. `rest.py` holds the definition of a rest dive.
+Each takes a few seconds, the planted sets half a minute. `results/first/` holds the output with the wrong clock of 078b. `rest.py` holds the definition of a rest dive.
