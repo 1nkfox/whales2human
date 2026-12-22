@@ -257,9 +257,33 @@ def test_build_against_real_repo_ledgers() -> None:
 
 
 def test_audit_subcommand() -> None:
-    # 1. Verify audit passes on real merged PR #1290 in the actual repository
-    real_res = run([sys.executable, "-I", str(TOOL), "--root", str(REPO_ROOT), "audit", "--pr", "1290"])
-    assert real_res.returncode == 0, f"Audit failed on real PR #1290: {real_res.stdout} {real_res.stderr}"
+    # 1. Verify audit passes on real merged PR #1290 and #1292 (even when #1379 cites #1292!)
+    for real_pr in ("1290", "1292"):
+        real_res = run([sys.executable, "-I", str(TOOL), "--root", str(REPO_ROOT), "audit", "--pr", real_pr])
+        assert real_res.returncode == 0, f"Audit failed on real PR #{real_pr}: {real_res.stdout} {real_res.stderr}"
+        assert "local link scan skipped" in real_res.stdout and "local links OK" not in real_res.stdout
+
+    # 2. Synthetic test: a later PR #501 citing #500 in all 3 files must NOT break audit --pr 500
+    with tempfile.TemporaryDirectory() as tmp:
+        repo = Path(tmp)
+        init_repo(repo)
+        with (repo / "DISCOVERY_REVIEWS.md").open("a", encoding="utf-8") as f:
+            f.write("\n2026-12-22 · [#500](https://example.com/pull/500) · No discovery changed.\n")
+            f.write("\n2026-12-22 · [#501](https://example.com/pull/501) · No discovery changed. Follow-up to [#500](https://example.com/pull/500).\n")
+        with (repo / "LOG.md").open("a", encoding="utf-8") as f:
+            f.write("| 2026-12-22 | T-500 | @a | [#500](https://example.com/pull/500) | Q | R | V | S01 |\n")
+            f.write("| 2026-12-22 | T-501 | @b | [#501](https://example.com/pull/501) | Follows [#500](https://example.com/pull/500) | R | V | S01 |\n")
+        src_txt = (repo / "SOURCES.md").read_text(encoding="utf-8")
+        src_txt = src_txt.replace(
+            "For a new entry use the date,",
+            "| 2026-12-22 | @a · [#500](https://example.com/pull/500) | T-500 | S01 |\n"
+            "| 2026-12-22 | @b · [#501](https://example.com/pull/501) | T-501 | Reuses [#500](https://example.com/pull/500) S01 |\n\n"
+            "For a new entry use the date,",
+        )
+        (repo / "SOURCES.md").write_text(src_txt, encoding="utf-8")
+        cite_ok = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "audit", "--pr", "500"])
+        assert cite_ok.returncode == 0, f"Later citation broke audit: {cite_ok.stdout} {cite_ok.stderr}"
+        assert "local link scan skipped" in cite_ok.stdout
 
     # 2. Verify audit catches broken local links and misplaced SOURCES.md rows in synthetic repo
     with tempfile.TemporaryDirectory() as tmp:

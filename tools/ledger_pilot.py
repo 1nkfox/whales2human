@@ -373,22 +373,31 @@ def cmd_preflight(root: Path, base: str, head: str, prior_head: str | None) -> i
     return 1 if conflicts else 0
 
 
+REVIEW_LEAD_PR_RE = re.compile(
+    r"^\s*(?:[-*]\s*)?(?:\*\s*)?(?:Reviewed\s+)?\d{4}-\d{2}-\d{2}\s*(?:·|-|—|in)\s*(?:[^·\[]*?·\s*)?(\[[^\]]*\]\([^)]+\)|#\d+)"
+)
+
+
 def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
-    """Read-only PR hygiene audit for required ledger rows, column counts, placement, and local links."""
+    """Read-only PR hygiene audit for required ledger rows, column counts, placement, and optional local links."""
     errors: list[str] = []
     pr_url = f"/pull/{pr_num}"
-    pr_pat = re.compile(rf"(?:/pull/{pr_num}\b|\[#{pr_num}\]|\[PR #{pr_num}\])")
+    pr_pat = re.compile(rf"(?:/pull/{pr_num}\b|\[#{pr_num}\]|\[PR #{pr_num}\]|(?<![\w/])#{pr_num}\b)")
 
-    # 1. DISCOVERY_REVIEWS.md
+    # 1. DISCOVERY_REVIEWS.md (match only the leading PR link of a review entry, not later citations)
     dr_path = root / "DISCOVERY_REVIEWS.md"
     if not dr_path.exists():
         errors.append("DISCOVERY_REVIEWS.md missing")
     else:
-        dr_hits = [ln for ln in dr_path.read_text(encoding="utf-8").splitlines() if pr_pat.search(ln)]
+        dr_hits = []
+        for ln in dr_path.read_text(encoding="utf-8").splitlines():
+            m = REVIEW_LEAD_PR_RE.match(ln)
+            if m and pr_pat.search(m.group(1)):
+                dr_hits.append(ln)
         if len(dr_hits) != 1:
-            errors.append(f"DISCOVERY_REVIEWS.md: expected 1 entry referencing PR #{pr_num}, found {len(dr_hits)}")
+            errors.append(f"DISCOVERY_REVIEWS.md: expected 1 entry led by PR #{pr_num}, found {len(dr_hits)}")
 
-    # 2. LOG.md (8 columns in Contributions table)
+    # 2. LOG.md (match PR column 4 only in Contributions table, require 8 columns)
     log_path = root / "LOG.md"
     if not log_path.exists():
         errors.append("LOG.md missing")
@@ -396,18 +405,19 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
         log_txt = log_path.read_text(encoding="utf-8")
         contrib_idx = log_txt.find("## Contributions")
         contrib_txt = log_txt[contrib_idx:] if contrib_idx != -1 else log_txt
-        log_rows = [
-            ln for ln in contrib_txt.splitlines()
-            if ln.strip().startswith("|") and pr_pat.search(ln)
-        ]
+        log_rows = []
+        for ln in contrib_txt.splitlines():
+            if not ln.strip().startswith("|"):
+                continue
+            cols = split_markdown_row(ln)
+            if len(cols) >= 4 and pr_pat.search(cols[3]):
+                log_rows.append(cols)
         if len(log_rows) != 1:
-            errors.append(f"LOG.md: expected 1 Contributions row referencing PR #{pr_num}, found {len(log_rows)}")
-        else:
-            cols = split_markdown_row(log_rows[0])
-            if len(cols) != 8:
-                errors.append(f"LOG.md: PR #{pr_num} row has {len(cols)} columns (expected 8)")
+            errors.append(f"LOG.md: expected 1 Contributions row with PR #{pr_num} in the PR column, found {len(log_rows)}")
+        elif len(log_rows[0]) != 8:
+            errors.append(f"LOG.md: PR #{pr_num} row has {len(log_rows[0])} columns (expected 8)")
 
-    # 3. SOURCES.md (4 columns inside ## Use log, before ## Which recordings overlap)
+    # 3. SOURCES.md (match Owner and PR column 2 only inside ## Use log, require 4 columns)
     src_path = root / "SOURCES.md"
     if not src_path.exists():
         errors.append("SOURCES.md missing")
@@ -415,16 +425,17 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
         src_txt = src_path.read_text(encoding="utf-8")
         ov_idx = src_txt.find("## Which recordings overlap")
         use_log_txt = src_txt[:ov_idx] if ov_idx != -1 else src_txt
-        src_rows = [
-            ln for ln in use_log_txt.splitlines()
-            if ln.strip().startswith("|") and pr_pat.search(ln)
-        ]
+        src_rows = []
+        for ln in use_log_txt.splitlines():
+            if not ln.strip().startswith("|"):
+                continue
+            cols = split_markdown_row(ln)
+            if len(cols) >= 2 and pr_pat.search(cols[1]):
+                src_rows.append(cols)
         if len(src_rows) != 1:
-            errors.append(f"SOURCES.md: expected 1 Use log row referencing PR #{pr_num} before '## Which recordings overlap', found {len(src_rows)}")
-        else:
-            cols = split_markdown_row(src_rows[0])
-            if len(cols) != 4:
-                errors.append(f"SOURCES.md: PR #{pr_num} row has {len(cols)} columns (expected 4)")
+            errors.append(f"SOURCES.md: expected 1 Use log row with PR #{pr_num} in Owner and PR column before '## Which recordings overlap', found {len(src_rows)}")
+        elif len(src_rows[0]) != 4:
+            errors.append(f"SOURCES.md: PR #{pr_num} row has {len(src_rows[0])} columns (expected 4)")
 
     # 4. If base is supplied, check branch-changed non-ledger Markdown files for broken local links
     #    and check theories/failed/README.md row column count if modified
@@ -463,7 +474,10 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
         for err in errors:
             print(f"AUDIT FAIL: {err}", file=sys.stderr)
         return 1
-    print(f"AUDIT PASS: PR #{pr_num} ledger entries, column counts, placement, and local links OK.")
+    if base:
+        print(f"AUDIT PASS: PR #{pr_num} ledger entries, column counts, placement, and local links OK.")
+    else:
+        print(f"AUDIT PASS: PR #{pr_num} ledger entries, column counts, and placement OK (local link scan skipped; pass --base to enable).")
     return 0
 
 
