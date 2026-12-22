@@ -750,6 +750,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Waland2 · [#605](https://github.com/DenisSergeevitch/whales2human/pull/605) | [T-605](theories/failed/variety-sex.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md) for type variety and pace. [S535L](#s535l-clip-links) links [S07](#s07-wham-clips) for second-click order and peaks. [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis), [S196F](#s196f-unit-f) for historical sex and stage. [S196T](#s196t-tag-inventory), S01 and [S19A](#s19a-retagged-deployment) for the [T-210](theories/current/recipient-sex.md) wearer check plus 085a. [S605F](#s605f-family-records) for A and J controls, including sw106a/b and 79 more clips. [S605H](#s605h-historical-classifications) for the 2005 counts. Reuse S01 and S82R for five-click spacing and matched timing. |
 | 2026-12-21 | @weals-theater · [#616](https://github.com/DenisSergeevitch/whales2human/pull/616) | [T-244](theories/current/receiver-sample.md) | Reuse [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) inputs from the Dominica Sperm Whale Project. [S01](#s01-dominica-dialogues) dates only, [S19A](#s19a-retagged-deployment) click timing and credits for matching and lag histories, [S58B](#s58b-spectral-labels) hand a/i labels (both tables checked), [S06](#s06-depth-and-posture) v2 pressure and pitch for local samples, movement histories and ten-second outcomes. No new source or redistributed rows. |
 | 2026-12-21 | @weals-theater · [#622](https://github.com/DenisSergeevitch/whales2human/pull/622) | [T-622](theories/failed/peak-carry.md) | [S622Z](#s622z-dominica-peak-rates) · Use Zaffina et al. 1.0.0 DSWP and CETI event summaries for the same wearer’s next duration. Rebuild DSWP peak rates from detector times and perturb one click. No source rows distributed. |
+| 2026-12-21 | @TeaOwl · [#630](https://github.com/DenisSergeevitch/whales2human/pull/630) | [T-630 Azores order](theories/failed/azores-order.md) | [S365O](#s365o-azores-arrival-angles) via [#365](https://github.com/DenisSergeevitch/whales2human/pull/365). Group cross and orange columns, match nearest groups and test order bounds and circular shifts. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4791,6 +4792,23 @@ Earlier analyses [#590](https://github.com/DenisSergeevitch/whales2human/pull/59
 [#600](https://github.com/DenisSergeevitch/whales2human/pull/600) and
 [#601](https://github.com/DenisSergeevitch/whales2human/pull/601)
 used overlapping events.
+
+## S365O Azores arrival angles
+
+**Cláudia Oliveira, Magnus Wahlberg, Mónica A. Silva, Mark Johnson,
+Ricardo Antunes, Danuta M. Wisniewska, Andrea Fais, João Gonçalves
+and Peter T. Madsen** (2016). [Sperm whale codas may encode individuality
+as well as clan identity](https://doi.org/10.1121/1.4949478), JASA 139,
+2860–2869. Credit the field team for five 2010 Azores tag deployments
+and the authors for acoustic attribution and plotting. [SDU published
+version](https://findresearcher.sdu.dk/ws/portalfiles/portal/135435999/Sperm_whale_codas_may_encode_individuality_as_well_as_clan_identity.pdf#page=6).
+Table I and Figure 1. The cover permits personal download and URL
+sharing and prohibits redistribution and commercial use. No source
+figures included. The cover date can change. Figure 1 JPEG SHA-256
+`83556d9418abdf0b3c5431d445e738b218ee4833469c8e45480ccfa697406d1b`.
+Reuse the ID, plot geometry and color criteria from @vezmenov's
+[#365 plan](https://github.com/vezmenov/whales2human/blob/375920c735acd1b7f455edcba63ccf0dead8eea0/experiments/azores-angles-plan.md).
+T-630 compares reciprocal group order within Figure 1.
 
 ## Adding credit
 

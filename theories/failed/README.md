@@ -436,5 +436,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-601 · Click eleven and vertical movement](early-bend.md) | Gain below 1% with the opposite sign. Removing two extreme prefixes left 0.009%. | Check independently detected onsets on dated recordings with motion ending before click eleven. |
 | [T-605 · Follow less varied callers more](variety-sex.md) | Three females crossed the sex cutoff, one in twelve days. The forecast raised error on three of four dates and missed by 57 vs 27 ms on 25 matched turns. | Compare age-matched callers of both sexes with the same recipient across dates. |
 | [T-622 · Peak rate and the next buzz](peak-carry.md) | Inconclusive. A 0.30% gain missed the 1% threshold and the peak slope was negative. | Test dated encounters with peak measurements from individual click times and independent pursuit conditions. |
+| [T-630 Azores order](azores-order.md) | 27 of 28 nearby pairs overlap. The other match switches sides. | Preserve the proximity count separately from order. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

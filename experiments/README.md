@@ -23308,3 +23308,24 @@ errors, with tag, dive, order and source CSV line numbers (header as
 line 1). Use a fresh output name on rerun. The calculations require
 no manual labels or raw audio.
 
+## T-630 Azores order
+
+[Plan](azores-order-plan.md) · [Shift checks](azores-order-check.md)
+· [Neighbor check](azores-neighbor-check.md) · [Report](../theories/failed/azores-order.md).
+Download the [S365O](../SOURCES.md#s365o-azores-arrival-angles) SDU PDF
+outside the checkout. Python 3.14 in a fresh environment.
+
+```sh
+python -m pip install pymupdf==2.3 numpy==2.5.5
+python -I experiments/azores_order.py ../oliveira.pdf --rows
+```
+
+Expect 28 pairs, 27 overlaps, center score -0.23589744, one of
+999 shifts at least as high in pair count. Pair lines give tag,
+inclusive zero-based x limits for A then B, midpoint sign and
+separation flag. Exact lines give mask flag, shift scheme, observed
+count, tail count, total combinations and fraction. Neighbor lines
+give test column, matched A span and number of additional equidistant
+neighbors. No manual extraction. Visual inspection of 222a prompted
+the last check.
+
