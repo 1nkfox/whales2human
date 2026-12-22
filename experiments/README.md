@@ -24581,3 +24581,11 @@ python -B experiments/coda_820_check.py /path/to/S04
 ```
 
 Expect 3,023 and 881 positions, 2,353 and 710 original pairs. Only H1 passes both dates, including after removing weak and near-full-scale cases. An independent script decodes floats, screens isolation by sorted neighbors, compares integer-scaled moments, uses a full FFT and enumerates cyclic shifts. Both panels agree on all primary means and planned controls to seven decimals.
+
+After review, rerun both scorers with unique pulse and background centers and repeat both saturation-window conventions using the same inputs.
+
+```sh
+python -B experiments/coda_820_revise.py /path/to/S04
+```
+
+Expect 78 and 121 tied pulse centers. Removing any pulse or matching background tie leaves 2,290 and 571 marks. The strict mark-centered counts are 1,945 and 331. Only H1 survives all panels.

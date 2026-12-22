@@ -40,3 +40,22 @@ An independent script decodes floats, screens isolation by sorted neighbors, com
 This concerns sampled waveforms and worksheet marks only. Clipping, propagation, processing and how annotators place marks remain alternatives. Neither recording day is fresh. There is no inference of caller, listener, direct arrival, hearing, reply or meaning. The annotation and peak-search rule can encode direction before the comparison begins. Pre-mark background can include unmarked sounds.
 
 **Next test.** Try the unchanged rule on new equipment and independent dates with peak locations selected blind to time direction.
+
+## 22 December 2026 · Post-score addendum on time direction
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/820#pullrequestreview-6453496943) addressed the original plan. The scores above were already computed locally when we processed these requests. This is a later sensitivity analysis. H1 and H3 were no longer blind. [#1023](https://github.com/DenisSergeevitch/whales2human/pull/1023) had scored later energy (70.90%, 60.18%) and signed matching (83.23%, 91.50%) on these dates using different windows and eligibility. Here all eligible positions face a recentered background, the prototype excludes the file and H4 uses original adjacency. Neither comparison provides independent confirmation of the other.
+
+First-maximum centering can encode direction. Foreground ties occur at 78/3,023 and 121/881 positions, background ties at 678 and 234. For all tests drop any position with either kind of tie. Require the same support (at least four files and 40 cases per date per test, two pairs per file for H4), target and control margins independently in every original and added panel. Insufficient support would be inconclusive. Any disagreement with adequate support withholds a robust pass. Recompute the May 20 prototype in each selection.
+
+The near-full-scale count depends on the center of the ±3 ms screen. At the original worksheet mark it is 495 and 435. The additional weak-peak exclusion brings total removals to 513 and 436. Using the recentered peak for the saturation screen gives 494 and 436 near-full-scale positions before removing weak or tied cases. For example, sw143a_Coda_4 row 4 mark 5 crosses the saturation cutoff only around the recentered peak. We repeat the strict analysis both ways.
+
+| Subset | Date | Positions / pairs | H1 vs background % | H2 vs background % | H3 vs energy % | H4 vs late and shifts % |
+| --- | --- | ---: | --- | --- | --- | --- |
+| Unique centers | May 20 | 2,290 / 1,378 | 91.02 vs 48.21 | 52.80 vs 50.60 | 70.22 vs 73.12 | 93.95 vs 92.46, 86.28 |
+| Unique centers | May 23 | 571 / 326 | 88.66 vs 44.14 | 22.65 vs 47.11 | 82.04 vs 78.57 | 98.00 vs 91.12, 86.19 |
+| Unique, strict at mark | May 20 | 1,945 / 1,132 | 90.56 vs 45.57 | 48.02 vs 50.16 | 71.75 vs 71.57 | 94.48 vs 92.38, 85.85 |
+| Unique, strict at mark | May 23 | 331 / 178 | 87.69 vs 48.51 | 18.71 vs 41.78 | 75.94 vs 74.99 | 96.02 vs 89.66, 86.65 |
+| Unique, strict at peak | May 20 | 1,945 / 1,132 | 90.56 vs 45.57 | 48.02 vs 50.16 | 71.75 vs 71.57 | 94.48 vs 92.38, 85.85 |
+| Unique, strict at peak | May 23 | 330 / 178 | 89.91 vs 48.69 | 19.21 vs 40.18 | 75.38 vs 74.67 | 96.02 vs 89.66, 86.65 |
+
+All panels keep 18 and 9 files. Dropping one scoring file at a time in the unique, strict-at-mark panel gives H1 ranges 90.01–91.57% and 86.15–90.29%. H1 still misses sw140a_Coda_15 row 17 mark 1 and sw143a_Coda_2 row 7 mark 5. H4 now clears the later date only. Only H1 passes throughout. Direct tie counts agree with reversing the search patch, and the separate scorer matches all means on the shared masks to seven decimals. A direction cue introduced by annotation or propagation remains possible.
