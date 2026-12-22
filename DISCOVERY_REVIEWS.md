@@ -2743,7 +2743,15 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 in [#1689](https://github.com/DenisSergeevitch/whales2human/pull/1689). No discovery changed. [Paired pitch rhythm](theories/failed/paired-pitch-rhythm.md) worsened the forecast on four reused dates. Six irregular openings give too little evidence about spacing. No progress check changed.*
+
+2026-12-22 · [#1692](https://github.com/DenisSergeevitch/whales2human/pull/1692) · No discovery changed. [T-1692 · Opposite depth cues](theories/failed/depth-disagreement.md) improved the forecast of the next vertical rate in one season and worsened it in the other. [Simultaneous shared depth](discoveries/shared-depth.md) and the progress bar stand.
+
+
+2026-12-22 · @SeiOkami · [#1693](https://github.com/DenisSergeevitch/whales2human/pull/1693) · No discovery changed. [W03 · First short gap](theories/current/w03-short-gap.md) finds enough time on the recorder clock for a possible adjustment by the later fourth mark in the three reused switches. The finding concerns timing feasibility under the marked paths and adds no verified recipient or progress check.
 *Reviewed 2026-12-22 in [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452). No discovery changed. [Last minute, new pair](theories/failed/last-minute-new-pair.md) tried to test the two leads of #1405 on 133a and 133b, a pair not used there but on an already scored date, by a plan pushed before the download. The pair never left the surface together after a shared stay (0 of 4), so there is no verdict. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#1690](https://github.com/DenisSergeevitch/whales2human/pull/1690). No discovery changed. The [first-click comparison](theories/failed/entry-context.md) missed its target on reused dates and leaves paired starts unchanged.*
 
 *Reviewed 2026-12-22 in [#1551](https://github.com/DenisSergeevitch/whales2human/pull/1551). No discovery changed. [Predicting B’s last click](theories/failed/partner-ending.md) from A’s first two gaps increased later error. This tests a different forecast from the within-call slowdown and fourth-click findings. No progress check changes.*
 *Reviewed 2026-12-22 in [#1565](https://github.com/DenisSergeevitch/whales2human/pull/1565). No discovery changed. [Joint departures, second place](theories/failed/together-again.md) repeats the joint departures of companions on four whales in the Gulf of California. Within a minute 19 against 14.3 by chance, p .13, so not repeated by the frozen rule. Within two minutes 55 against 28, p .0005, a planned check and a lead. Clock errors are not excluded, and #1669 finds that the archive cannot check them. No progress check moves.*
