@@ -1385,3 +1385,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#900](https://github.com/DenisSergeevitch/whales2human/pull/900). No discovery changed. [Following a change in feeding clicks](theories/failed/within-pursuit.md) lost to the wearer's own trend on all three deployments. The modeled timing check left no eligible 2017 case. These reused records do not establish a listener response.*
 
+*Reviewed 2026-12-21 in [#913](https://github.com/DenisSergeevitch/whales2human/pull/913). No discovery changed. [Four endings tests](theories/failed/pair-tests.md) condition on seven marks and provide no evidence of a listener response.*
+

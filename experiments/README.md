@@ -23928,3 +23928,32 @@ B, shifted A and shifts within B trend. Expect 41, 8 and 16 scored,
 65 total, with 21, 4 and 7 improvements and no modeled reach on 24
 scored 2017 rows. The optional run also checks 8 and 15 depth forecasts.
 
+## Four endings tests
+
+[T-913 plan](pair-tests-plan.md) · [Report](../theories/failed/pair-tests.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas). F and H
+must be two new private TSV paths outside Git. Tested with Python
+3.14 and NumPy 2.5.5. Both scripts check source SHA-256.
+
+```sh
+python3 -IB experiments/pair_tests.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/pair_tests_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/pair_tests.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/pair_tests_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+Expect 961, 6,485, 464 and 132 series in the main run. Each score
+row after the support flag gives initial base and cue, stronger
+base and cue, constant, all endings, matched endings and the event
+count for interlace. Each gain row gives mean rival minus stronger
+cue loss, 95% bootstrap limits, date omission extrema and number
+of positive dates. Add `--dates` with a new output path for all
+date losses. The checker verifies each chosen donor line, target
+and prediction. The stronger cue loses to matched endings on
+three questions in Dominica and the fourth in the Mediterranean
+when both are tested from Pacific training.
+
