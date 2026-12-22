@@ -13,4 +13,6 @@ python3 -I experiments/greeting/check.py "$D/S02.csv" "$D/S782M.csv"
 python3 -I experiments/greeting/ends.py "$D/S02.csv" "$D/S782M.csv"
 ```
 
-Expect 164 and 65 days, G4 at +0.086 with p 0.0004 in the Pacific and +0.023 in the Mediterranean. Each takes under a minute.
+Add `--typed` to each to leave out calls without a catalogue type (`*-typed.txt`).
+
+Expect 196 and 65 days, G2 at −0.171 with p 0.0106 and G4 at +0.066 with p 0.0004 in the Pacific. With `--typed` G2 is −0.137 with p 0.0452. `results/first/` holds the superseded output, which had lost the 33 days with numbers such as `TON0001`. Each takes under a minute.

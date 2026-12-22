@@ -1,6 +1,7 @@
 """Are the first and last calls of a day special? See plan.md.
 
-Usage: python3 -I experiments/greeting/score.py S02.csv S782M.csv --planted | --real
+Usage: python3 -I experiments/greeting/score.py S02.csv S782M.csv --planted | --real [--typed]
+--typed leaves out calls without a catalogue type. Otherwise they count as one more type.
 Needs NumPy and pandas.
 """
 import collections
@@ -16,7 +17,12 @@ SHA = ["96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf",
 NAMES = ["G1 first typicality", "G2 last typicality", "G3 first repeats", "G4 last repeats"]
 
 
-def read(paths):
+def number(v):
+    """Order inside a day: 0012 and TON0012 are both 12. A day never mixes prefixes."""
+    return v.astype(str).str.extract(r"(\d+)$")[0].astype(float)
+
+
+def read(paths, typed=False):
     """Days as (sea, clan of each call, type of each call), in order, with sorted days left out."""
     for path, digest in zip(paths, SHA):
         if hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest() != digest:
@@ -24,9 +30,11 @@ def read(paths):
     a, b = (pd.read_csv(p, low_memory=False) for p in paths)
     a = a[a.date.str.len() == 10]
     b = b[b.codacontam == "clean"]
-    d = pd.concat([pd.DataFrame(dict(sea="Pacific", day=a["loc"] + a.date, clan=a.clan_name, kind=a.coda_type, n=a.nclicks, at=pd.to_numeric(a.coda_number, errors="coerce"))),
+    d = pd.concat([pd.DataFrame(dict(sea="Pacific", day=a["loc"] + a.date, clan=a.clan_name, kind=a.coda_type, n=a.nclicks, at=number(a.coda_number))),
                    pd.DataFrame(dict(sea="Mediterranean", day=b["loc"] + b.date, clan=b.dialectname, kind=b.codatype, n=b.nclicks, at=b.codanum))]).dropna(subset=["at"])
-    d["clan"], d["kind"] = d.clan.fillna("none").astype(str), d.kind.astype(str)
+    if typed:
+        d = d.dropna(subset=["kind"])
+    d["clan"], d["kind"] = d.clan.fillna("none").astype(str), d.kind.astype(object).where(d.kind.notna(), "none").astype(str)
     rng, out, left = np.random.default_rng(0), [], 0
     for (sea, _), g in d.sort_values("at", kind="stable").groupby(["sea", "day"]):
         n = g.n.values
@@ -49,9 +57,9 @@ class Typical:
                 self.all[sea, c][k] += 1
         self.size = {c: sum(v.values()) for c, v in self.all.items()}
 
-    def score(self, sea, clan, kind):
-        """ln share of each call's type in its clan on other days."""
-        own = collections.Counter(zip(clan, kind))
+    def score(self, sea, clan, kind, before=None):
+        """ln share of each call's type in its clan on other days. `before` holds the types before planting."""
+        own = collections.Counter(zip(clan, kind if before is None else before))
         many = collections.Counter(clan)
         return np.array([np.log((self.all[sea, c][k] - own[c, k] + .5) / (self.size[sea, c] - many[c] + 1)) for c, k in zip(clan, kind)])
 
@@ -79,7 +87,7 @@ def spread(days, t, rng, k=5000):
 
 def main():
     rng = np.random.default_rng(1)
-    days = read(sys.argv[1:3])
+    days = read(sys.argv[1:3], "--typed" in sys.argv)
     t = Typical(days)
     for sea in ("Pacific", "Mediterranean"):
         use = [d for d in days if d[0] == sea]
@@ -99,7 +107,7 @@ def main():
                                 if rng.random() < share:
                                     kinds, count = zip(*t.all[s, c[i]].items())
                                     q[i] = rng.choice(kinds, p=np.array(count) / sum(count)) if mode == "random type" else t.all[s, c[i]].most_common(1)[0][0]
-                            total += four(t.score(s, c, q), q)[0]
+                            total += four(t.score(s, c, q, np.roll(kind, j)), q)[0]
                         hits += abs(total / len(use) - centre[0]) > np.quantile(np.abs(null[:, 0] - centre[0]), .9875)
                     line.append(f"{100 * share:.0f}% found {hits / 100:.2f}")
                 print(f"{sea}, days {len(use)}, first three calls replaced by the {mode}:", ", ".join(line), flush=True)

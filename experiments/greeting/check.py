@@ -1,10 +1,11 @@
-"""Second calculation. Usage: check.py S02.csv S782M.csv  (standard library)
+"""Second calculation. Usage: check.py S02.csv S782M.csv [--typed]  (standard library)
 
 First and last five calls against the calls between, by ranks of typicality inside the day.
 Significance from sign flips over days.
 """
 import csv
 import random
+import re
 import statistics as st
 import sys
 from collections import Counter, defaultdict
@@ -14,8 +15,8 @@ names = (("Pacific", "date", "clan_name", "coda_type", "coda_number"), ("Mediter
 for path, (sea, day, clan, kind, number) in zip(sys.argv[1:3], names):
     days = defaultdict(list)
     for r in csv.DictReader(open(path, encoding="utf-8-sig", newline="")):
-        if len(r[day]) > 4 and r.get("codacontam", "clean") == "clean" and r[number].replace(".", "").isdigit():
-            days[r["loc"], r[day]].append((float(r[number]), r[clan], r[kind], int(float(r["nclicks"]))))
+        if len(r[day]) > 4 and r.get("codacontam", "clean") == "clean" and (order := re.search(r"(\d+)(\.0)?$", r[number])) and (r[kind] not in ("", "NA", "#N/A") or "--typed" not in sys.argv):
+            days[r["loc"], r[day]].append((int(order[1]), r[clan], r[kind], int(float(r["nclicks"]))))
     keep = {}
     for k, g in days.items():
         g.sort(key=lambda c: c[0])
