@@ -1121,3 +1121,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#930](https://github.com/DenisSergeevitch/whales2human/pull/930). No discovery changed. [T-930 · Persistence of shipping-noise labels](theories/current/noise-runs.md) found insufficient contrasts in selected URN labels. No acoustic exposure or recipient response was established.*
 
+*Reviewed 2026-12-21 in [#931](https://github.com/DenisSergeevitch/whales2human/pull/931). No discovery changed. The [timing gain](theories/failed/lull-timing.md) depends on one call. [Every clock setting](theories/failed/lull-timing.md#does-any-clock-setting-pass) fails the later shift test. No listener check passes.*
+
