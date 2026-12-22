@@ -54,3 +54,10 @@ So the table gets four measured columns and a grade, chosen by looking at the fi
 **The second sample is the test.** 130 rows nobody has judged: 45 likely ones with many whales, 45 with few, 20 unlikely ones of each, with 10 hidden codas and 10 empty places. Two new agents, the same rule. The weights and the limit of 0.5 stay as they are. `likely` is called reliable for a group if at least 80% of its rows with 0.5 or more are correct and the lower limit is above 65%, as before. Otherwise the card gives the share and says so.
 
 **Hidden real codas are run again.** In the first run the loud codas cut out for hiding included rows that are not codas. Now only rows with `likely` of 0.5 or more are used. The first run gave, at 18–24 dB, 0.76, 0.50 and 0.32 found whole with 0–2, 3–5 and 6 or more directions.
+
+## The full table, to be made after #1415 is scored
+
+1. Add the 45 usable detections of the other dates to `hawaii-codas-encounters.csv`, with a column that says how the hydrophones were matched (measured on their own loud clicks, or taken from other detections of the same array), and their NOAA names and checksums in `hawaii-codas.md5`. The 7 left out are listed with the reason. A minute shared by two detections is kept once.
+2. Run the same code. The detector, the flags, the weights of `likely` and the limit of 0.5 do not change.
+3. **Judge the new dates too.** Up to 60 rows with `likely` of 0.5 or more and 30 below, at most 10 of one date, in the same way. The same bar applies. If fewer than 30 likely rows exist, the card says that their quality is unknown.
+4. Only the quality of single rows is measured. How codas of different whales relate is not computed.

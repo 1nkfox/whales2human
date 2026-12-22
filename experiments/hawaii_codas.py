@@ -28,7 +28,6 @@ import far_groups as fg  # noqa: E402
 
 SAMOS = "https://tds.coaps.fsu.edu/thredds/fileServer/samos/data/research/"
 SHIP = {"1706": "WTEE", "1705": "WTEG"}  # Oscar Elton Sette, Reuben Lasker
-KINDS = ("coda", "three")
 STRAY, END, EDGE = 8, 0.4, 10.0  # loose clicks; ms from the largest delay; s to a gap in the recording
 DOUBLE = 1.5  # s: a coda with the rhythm of a run that began up to this much earlier is probably its echo
 ECHO = (0.025, 0.25, 0.001)  # s: shortest and longest lag of an echo inside a coda, and how steady it must be
@@ -184,7 +183,7 @@ def build(data, e, pool):
         c = c[np.argsort(c[:, 0], kind="stable")]
         for r in ac.table(c):
             every.append(r[0] + np.concatenate([[0], np.cumsum(r[7])]))
-            if r[5] in KINDS:
+            if r[5] == "coda":
                 near = noise[int((r[0] - base) * 2) : int((r[1] - base) * 2) + 1]
                 beside = c[np.searchsorted(c[:, 0], r[0] - NEAR[0]) : np.searchsorted(c[:, 0], r[1] + NEAR[0], "right")]
                 own = (beside[:, 0] >= r[0] - 1e-6) & (beside[:, 0] <= r[1] + 1e-6)

@@ -120,10 +120,9 @@ def hide(job):
         # Clicks near the coda's own arrivals within 1 ms of its direction, whatever became of the run.
         z = c[(c[:, 0] > t[0] - 0.003) & (c[:, 0] < t[1] + 0.003) & (np.abs(c[:, 2] - t[3]) < 1)]
         off = z[:, 2] - t[3]
-        shown = [f"{v:.4f}" for v in (off[0] if len(off) else np.nan, best[3] - t[3] if best else np.nan)]
+        miss = f"{best[3] - t[3]:.4f}" if best else "nan"
         spread = f"{np.sqrt(np.mean(off**2)):.4f}" if len(off) else "nan"
-        out.append([e["encounter"], stem, how, count, len(before), t[2], f"{t[3]:.3f}", f"{t[4]:.1f}", int(what == "coda"),
-                    kind, int(flagged), len(z), *shown, spread])  # fmt: skip
+        out.append([e["encounter"], how, count, f"{t[4]:.1f}", int(what == "coda"), kind, int(flagged), miss, spread])
     return out
 
 
@@ -145,11 +144,10 @@ def plant(data, out, pool):
                 if n == 0 or loud for k, s in enumerate(stems) if k % 2 == 0]  # fmt: skip
         found = [r for x in pool.imap(hide, jobs, chunksize=2) for r in x]
         rows += found
-        print(name, len(loud), "loud codas;", *(f"{h}: {np.mean([r[8] for r in found if r[2] == h] or [np.nan]):.3f}"
+        print(name, len(loud), "loud codas;", *(f"{h}: {np.mean([r[4] for r in found if r[1] == h] or [np.nan]):.3f}"
                                                for h in ("made", "real")), flush=True)  # fmt: skip
         with (out / "planted.csv").open("w", newline="") as f:
-            head = "encounter file how directions clicks_in_minute clicks delay_ms level_db whole kind flagged found_clicks "
-            head += "first_click_error_ms run_error_ms click_rms_ms"
+            head = "encounter how directions level_db whole kind flagged run_error_ms click_rms_ms"
             csv.writer(f, lineterminator="\n").writerows([head.split(), *rows])
 
 

@@ -14,6 +14,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import hawaii_codas as hc  # noqa: E402
+import hawaii_codas_quality as hq  # noqa: E402
 
 JUDGES = ("1", "2")
 GOOD = ("C", "B")
@@ -66,12 +67,12 @@ def missed():
             print(f"{low:2d}-{high} dB: {np.median(e):.3f}, {np.percentile(e, 95):.3f}; {rms:.3f} (n {len(q)})")
 
 
-def judged():
-    key = {r["number"].zfill(3): r for r in read("hawaii-codas-key.csv")}
-    said = [{r["number"].zfill(3): r for r in read(f"hawaii-codas-judge-{j}.csv")} for j in JUDGES]
+def judged(sample=""):
+    key = {r["number"].zfill(3): r for r in read(f"hawaii-codas-key{sample}.csv")}
+    said = [{r["number"].zfill(3): r for r in read(f"hawaii-codas-judge{sample}-{j}.csv")} for j in JUDGES]
     assert all(set(s) == set(key) for s in said), "a judge left out a picture"
     v = {k: [s[k]["verdict"].strip().upper() for s in said] for k in key}
-    print("\n== The judges:", *(f"{j}: {dict(Counter(x[i] for x in v.values()))}" for i, j in enumerate(JUDGES)))
+    print(f"\n== The judges{', second sample' if sample else ''}:", *(f"{j}: {dict(Counter(x[i] for x in v.values()))}" for i, j in enumerate(JUDGES)))
     good = {k: [x in GOOD for x in w] for k, w in v.items()}
     print(f"same letter {np.mean([a == b for a, b in v.values()]):.2f}; coda or not: same "
           f"{np.mean([a == b for a, b in good.values()]):.2f}, kappa {kappa(*zip(*good.values())):.2f}")  # fmt: skip
@@ -88,6 +89,12 @@ def judged():
     line("Hidden codas up to 12 dB", of(lambda r: r["class"] == "hidden" and float(r["hidden"].split()[-2]) <= 12))
     line("Empty places", of(lambda r: r["class"] == "empty"))
     print("-- rows of kind coda")
+    if sample:
+        for s in ("many likely", "few likely", "many unlikely", "few unlikely"):
+            line(s, of(lambda r, s=s: r["stratum"] == s))
+        for name in sorted({r["encounter"] for r in key.values()}):
+            line(f"likely, {name}", of(lambda r, n=name: r["encounter"] == n and r["stratum"].endswith(" likely")))
+        return whole_table(key, good)
     codas = read("hawaii-codas.csv")
     weight, total = 0, 0
     for s in ("many clean", "many flagged", "few clean", "few flagged"):
@@ -109,6 +116,21 @@ def judged():
     print(f"clicks per coda, judge against table: same {np.mean(off == 0):.2f}, within one {np.mean(off <= 1):.2f}")
 
 
+def whole_table(key, good):
+    """Shares from the second sample, weighted by how many rows of each kind the whole development table has."""
+    codas = [r for r in read("hawaii-codas.csv") if r["kind"] == "coda" and r["encounter"] in hq.DEVELOPMENT]
+    print("-- in the whole development table")
+    for part in ("many", "few"):
+        real = {}
+        for name, likely in (("likely", True), ("unlikely", False)):
+            n = sum(hq.part_of(r["encounter"], float(r["start"])) == part and (float(r["likely"]) >= 0.5) == likely for r in codas)
+            p = np.mean([all(good[k]) for k, r in key.items() if r["stratum"] == f"{part} {name}"])
+            real[name] = (n, n * p)
+        total = sum(v for _, v in real.values())
+        print(f"{part}: {real['likely'][0]} likely rows, about {real['likely'][1]:.0f} real; {real['unlikely'][0]} unlikely, "
+              f"about {real['unlikely'][1]:.0f} real; `likely` keeps {real['likely'][1] / total:.2f} of the real ones")  # fmt: skip
+
+
 def windows():
     places, codas = {r["window"]: r for r in read("hawaii-codas-windows.csv")}, read("hawaii-codas.csv")
     seen = [read(f"hawaii-codas-judge-windows-{j}.csv") for j in JUDGES]
@@ -120,15 +142,13 @@ def windows():
         for r in codas:
             t = float(r["start"]) - float(p["start"])
             if r["encounter"] == p["encounter"] and -float(r["end"]) + float(r["start"]) < t < 10:
-                rows.append((w, t, r["kind"], float(r["delay_ms"]) / ratio[p["encounter"]], r["flags"]))
+                rows.append((w, t, 0, float(r["delay_ms"]) / ratio[p["encounter"]]))
     print("\n== Ten-second windows without marks")
     for part in ("many", "few"):
         a, b = ([x for x in s if places[x[0]]["stratum"] == part] for s in seen)
         both = [x for x in a if any(near(x, y) for y in b)]
-        hit = lambda x, kinds: any(near(x, r) and r[2] in kinds for r in rows)  # noqa: E731
         print(f"{part}: judge 1 saw {len(a)}, judge 2 {len(b)}, both {len(both)}; in the table as coda "
-              f"{share(sum(hit(x, ('coda',)) for x in both), len(both))}, as coda or three "
-              f"{sum(hit(x, ('coda', 'three')) for x in both)}")  # fmt: skip
+              f"{share(sum(any(near(x, r) for r in rows) for x in both), len(both))}")
 
 
 def spread_and_echoes():
@@ -163,6 +183,8 @@ def main():
     if (HERE / "hawaii-codas-judge-2.csv").exists():
         judged()
         windows()
+    if (HERE / "hawaii-codas-judge-second-2.csv").exists():
+        judged("-second")
 
 
 if __name__ == "__main__":
