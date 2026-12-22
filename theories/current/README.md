@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
@@ -46,6 +47,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1036 · Can the absolute waits rule out a planned power target?](sign-ceiling.md) | Test support before revealing pilot signs. No population or field inference. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
+| [W03 · A missed direct peak](w03-delayed-pick.md) | One of two pairs on one reused date withstands any one late A1 or A2 pick under the split-five constraints. Seek new synchronized views with blind first arrivals and independent source identities. |
 | [T-357 · What follows a shorter reply?](clarification-repeat.md) | Slow repeats occurred after 0/21 shorter and 2/35 equal-count replies on development. No comparable pairs met all criteria. Inconclusive. Seek independently tracked alternating turns with both reply types close in time and observed fifth turns. |
 | [T-1199 · Can both speakers be traced?](reply-source.md) | Two tags give a–b–b and b–b–a. Seek uninterrupted alternating turns on new dates. |
 | [T-1035 · Can a recording contain both sides of a comparison?](pair-span.md) | Log both arms and empty visits. Retrospective window effects cannot identify a response. |
@@ -287,6 +289,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-815 · Local continuity in the Dominica catalogue](coda-815.md) | Recover original timestamps and repeat the same tests on independently ordered recordings, holding whole excerpts out of training. |
 | [T-820 · Time direction inside a pulse](coda-820.md) | Try the unchanged rule on new equipment and independent dates with peak locations selected blind to time direction. |
 | [T-823 · Locating a hidden third mark](coda-823.md) | On fresh clips compare lists matched for spacing, count and tolerance, then test a single choice against the stronger flank. |
+| [T-269 · Does the reply follow the caller's tempo across coda types?](tempo-following.md) | Not established. Test the coda against the shared tempo of the last 30 s on independent encounters. Corrected gain +0.01282 (7/7 dates), p = 0.0070 vs 0.0024. |
 | [T-1095 · Which opening matches the return after an overlap?](coda-1095.md) | Collect new synchronized views with independently localized callers, confirmed breaks in production and follow-up beyond the mark. Keep the same opposition and return rules. |
 | [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
 | [T-1021 · Neighbouring turns](role-neighbours.md) | With units held out, exchange lowers mean Delay loss from .501226 to .478823 over six local pairs and from .500024 to .477621 on two greedy matches. Need new dates with local cue and outcome variation. |
@@ -354,6 +357,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Ongoing click rhythm](ongoing-rhythm.md) | Two changes on one day averaged less than nearby controls. Check the prior trend on independent tracks with known arrival times. |
 | [T-1229 · A companion falls silent](companion-stop.md) | New paired tags on one measured clock. Score each listener against its own other dives at the same minute, and name dives begun 3 to 15 minutes apart in advance. On reused dates the first rule passed (p = .038), fairer comparisons did not (p = .08 to .15). |
 | [T-1268 · How many short pauses are forced?](pause-floor.md) | Keeping order and each label’s rhythm forces at least 197 of 415 changes to follow a pause under 2.5 s. Test a listener before the next call, with timing and identities measured separately. |
+| [T-1338 · Whose shared clicks?](click-maker.md) | The rhythm at the edge of a shared stretch named the first-heard whale in 45 of 45 on one far pair, under a fitted clock. Check it on audio from a close pair. |
 | [T-1268 · Who calls next after a pause](shared-pause.md) | Freeze the 2.5 s step and test it on new, continuously annotated recordings with verified callers. On reused S19A dates the pause predicted a change of role inside the range both outcomes share (p = 0.002), but only through pauses of 2.0 to 2.5 s. |
 | [T-1328 · Silence or a shared schedule?](silence-or-schedule.md) | T-1229's lead against the minutes before the companion stops. Unclear on nine dates, and it turns on dives whose start may be the other whale's clicks. Settle who made the shared clicks, then find a date where silence and surfacing come apart. |
 | [T-1218 · Shape of the 2018 array](vertical-line.md) | The 2018 vertical array is in step, but its cable is about 25 m per section instead of 20, and bent. That explains the impossible path of [W03](../failed/vertical-order.md). Two delays keep about five sources apart at any moment for 18 minutes. Bring the array's tilt and depth logs to place them in depth. |
@@ -368,5 +372,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-63 · W04 hits recounted blind](w04-recount.md) | Audio or click times for at least 5 of #28's 7 W04 hits, or the time base of the public Watkins cuts. The blind recount is frozen and waits for them. |
 | [T-891 · Listener sensitivity](injected-response.md) | Report a synthetic detectable effect beside each new listener pass rule. #13 needed a 40° injected turn and #18 missed its own +25% effect. Calibrate other reused designs the same way. |
 | [Longer codas, faster clicks?](longer-faster.md) | Within a day longer codas are faster in six of ten groups, flat in the Regular clan and reversed off Greece, there unsurely. New recordings of these two groups. |
+| [T-1232 · Wrong labels and the silence](wrong-labels.md) | The silence after another whale's coda may come from wrong labels in the 2014–2016 recordings. It follows mostly codas that match the wearer's own pulse interval, and about one wrong label in ten would be enough. A wearer that holds back only after whales of its own size would look the same. The 2018 recordings lean the other way but do not settle it. Test whether those codas sit on the wearer's own beat ([#1315](https://github.com/DenisSergeevitch/whales2human/pull/1315)). |
+| [T-1315 · Hidden beat](hidden-beat.md) | In 2014–2016 whales fall silent after codas that match their own pulse interval. Are those really their own, with a wrong label? Only 5 of 207 sit on the wearer's beat, against 60% of its own when hidden. So scattered wrong labels are not the main reason. Mistakes in a row fit badly too (added after scoring). Who adjusts is open. Test two tagged whales of similar size that call together. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
