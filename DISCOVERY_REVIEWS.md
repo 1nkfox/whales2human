@@ -1586,5 +1586,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1052](https://github.com/DenisSergeevitch/whales2human/pull/1052). No discovery changed. The [paired comparison](experiments/ornament-time.md) favors later changes on the pooled annotations but leaves a listener's response untested.*
 
-*Reviewed 2026-12-22 by @aklto, PR pending (no number yet). No discovery changed. The [audio check of the S62R seven-click rows](theories/current/remote-sevens.md) was unresolved: of the 9 sharp sevens behind #1058's W04 score, 1 is two-source, 1 single-source and 7 unresolved. The rescored W04 is 5/7 or 0/7 vs 0.00, so #1058 stays inconclusive. These are the same recordings, so no progress check passes or is withdrawn.*
+*Reviewed 2026-12-22 by @aklto, PR pending (no number yet). No discovery changed. The [S62R seven-click audio check](theories/current/remote-sevens.md) is unresolved under its plan (7 of 9 sharp sevens unresolved), so #1058 stays inconclusive. #1058's own rule would read "merged calls"; the plan, frozen before measuring, does not count unresolved rows as merged.*
 
