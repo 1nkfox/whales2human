@@ -79,6 +79,39 @@ def integer_check(meta, crops, decimal_rows):
         assert tuple(row[k] for k in flags) == result, (meta['stem'], t)
 
 
+def check_clicks(manifest, windows, rows):
+    """Check every reported onset and both crop offsets in integer microseconds."""
+    by_id = {w['win_id']: w for w in windows}
+    groups = {w['stem']: [] for w in windows}
+    for w in windows:
+        groups[w['stem']].append(w)
+    seen = {}
+    for stem, anchor, start, crop, nearest, match, pred, ref in audit.click_views(manifest, groups, rows):
+        def us(t):
+            assert t * 1000000 == int(t * 1000000)
+            return int(t * 1000000)
+        w = by_id[crop]
+        def absolute(key):
+            return sorted(us(w['t0_s']) + us(x) for x in w[key])
+        t = us(start)
+        assert t in absolute('truth_starts_s') and t in absolute('truth_clicks_s')
+        clicks = absolute('pred_clicks_s')
+        delta = min(clicks, key=lambda x: abs(x - t)) - t
+        assert t + delta == us(nearest) and match == (abs(delta) <= 15000)
+        assert [1000 * x for x in pred] == [p - t for p in clicks]
+        assert [1000 * x for x in ref] == [p - t for p in absolute('truth_clicks_s')]
+        if not match:
+            later = [x for x in clicks if x > t]
+            marks = [x for x in absolute('truth_clicks_s') if x > t]
+            assert len(later) == len(marks) == 4
+            assert max(abs(x - y) for x, y in zip(later, marks)) <= 2100
+        seen.setdefault((stem, us(anchor), t), []).append(delta)
+    assert [seen[k] for k in sorted(seen)] == [
+        [-400, -100], [-39200, -39400], [0, 100],
+        [-400, -500], [700, 700], [-100, 0]]
+    print('Verified six May 23 starts in twelve crop views')
+
+
 def check(folder):
     data = audit.checked(folder,audit.PRIMARY)
     source = {x['win_id']:x for x in data}
@@ -113,6 +146,7 @@ def check(folder):
                   len(full),sum(x['proxy'] for x in full),sum(x['strict'] for x in full))
         assert totals == expected
         if name == audit.PRIMARY:
+            check_clicks(audit.checked(folder, audit.MANIFEST), windows, rows)
             assert sum(x['reference'] for x in full)==sum(x['predicted'] for x in full)==26
             assert [(x['stem'],x['t']) for x in full if x['reference']!=x['predicted']] == [
                 ('sw143a_Coda_3',t),('sw143a_Coda_7',D('139.78525'))]

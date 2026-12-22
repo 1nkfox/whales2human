@@ -74,6 +74,32 @@ def targets(meta, wins):
                    first_later=witness[0] if witness else '')
 
 
+def click_views(manifest, groups, rows):
+    """Post hoc. Describe clicks only after the original start labels are scored."""
+    spec = manifest['matching_spec']
+    assert spec['coda_tol_ms'] == TOL * 1000 and spec['click_tol_ms'] == 15
+    for row in rows:
+        if not (row['cue'] and row['contradicted']):
+            continue
+        stem = row['stem']
+        for onset in map(D, row['strict_times'].split()):
+            for w in sorted(groups[stem], key=lambda v: v['win_id']):
+                origin = w['t0_s']
+                assert all(abs(origin + p - onset) > TOL for p in w['pred_starts_s'])
+                refs = [x for x in w['truth_starts_s'] if abs(origin + x - onset) <= SPAN]
+                if not refs:
+                    continue
+                start, = refs
+                def offsets(key):
+                    return sorted(1000 * (x - start) for x in w[key])
+                predictions = offsets('pred_clicks_s')
+                truth = offsets('truth_clicks_s')
+                nearest = min(predictions, key=abs)
+                yield (stem, row['t'], origin + start, w['win_id'],
+                       origin + start + nearest / 1000, abs(nearest) <= spec['click_tol_ms'],
+                       predictions, truth)
+
+
 def summary(name, rows):
     return dict(group=name, n=len(rows),
                 reference=sum(x['reference'] for x in rows),
@@ -117,6 +143,12 @@ def main(folder, out):
             for ext in ('xls','flac'):
                 assert inventory[m[ext+'_filename']] == m[ext+'_sha256']
             rows.extend(targets(m,wins))
+        if source == PRIMARY:
+            for view in click_views(manifest, groups, rows):
+                stem, anchor, start, crop, nearest, matched, predicted, truth = view
+                print('click view', stem, 'anchor', anchor, 'reference', start, crop,
+                      'nearest', nearest, 'matched', matched,
+                      'predicted offsets ms', *predicted, 'reference offsets ms', *truth)
         all_rows.extend(rows)
         for rule, z in [('cue', [x for x in rows if x['cue']]),('all',rows)]:
             for mask, q in [('any',z),('full',[x for x in z if x['full']])]:
