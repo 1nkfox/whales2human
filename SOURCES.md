@@ -755,6 +755,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @eugeneasib · [PR #649](https://github.com/DenisSergeevitch/whales2human/pull/649) | [T02 · Sound travel](theories/failed/sound-travel.md) | [S299R](#s299r-regular-search-trains) onsets, durations, motion and position estimates for path checks and restart forecasts. Reuse [S101T](#s101t-paired-tag-times) windows and schedules and [S101C](#s101c-clock-comparison) origins via [S148M](#s148m-norwegian-minute-records) as tabulated in #385. No new decoding of the clock archive. |
 | 2026-12-21 | @weals-theater · [#678](https://github.com/DenisSergeevitch/whales2human/pull/678) | [T-678](theories/current/sparring-clock.md) | Reuse [Berkenbaum et al. v1, S130](#s130-mauritius-sparring) and T-137 extraction of scene 3 and 8 stem columns. Bound timing choices under half-pixel uncertainty. No author CSV obtained or source data included. |
 | 2026-12-21 | @weals-theater · [#682](https://github.com/DenisSergeevitch/whales2human/pull/682) | [T-682](theories/failed/layer-gap.md) | Reuse [Zaffina et al. S682D](#s682d-buzz-depth) for depth forecasts at buzz end on 194 CETI triples after DSWP fitting. No source files included. |
+| 2026-12-21 | @yes-i-like-pina-coladas with Codex · [#686](https://github.com/DenisSergeevitch/whales2human/pull/686) | T-686 · [GAL-SST](theories/failed/galapagos-sst.md) and [context](experiments/galapagos-ocean/context/) | [S02](#s02-pacific-codas) daily lengths and distances with [GAL-OISST](#gal-oisst) anomalies, held-out years and shifts. Post-analysis [GAL-PHOTO, GAL-GODAS, GAL-ERA5, GAL-ETOPO, GAL-NINO, GAL-MOON, GAL-CCI](#t-686-context-sources) supply dated observations and estimates. [Extensions](experiments/galapagos-ocean/extensions/) link more S02 dates and align [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S82R](#s82r-recording-identifiers) noise and [S06](#s06-depth-and-posture) movement. No new outcome test. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4862,6 +4863,26 @@ the recorded digests. We derived consecutive triples, absolute mean
 depth steps, ramp fractions and cross-project forecast errors.
 See [#622](https://github.com/DenisSergeevitch/whales2human/pull/622)
 for overlapping sources. No other table or recording is needed.
+
+## GAL-OISST
+
+**NOAA National Centers for Environmental Information**, distributed by [NOAA Physical Sciences Laboratory](https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html). [Daily Optimum Interpolation Sea Surface Temperature v2.1](https://www.ncei.noaa.gov/products/optimum-interpolation-sst). B. Huang, C. Liu, V. Banzon, E. Freeman, G. Graham, B. Hankins, T. Smith and H.-M. Zhang, [product methods](https://doi.org/10.1175/JCLI-D-20-0166.1), 2021. PSL lists no usage restrictions. The derived summaries are our calculations and imply no NOAA endorsement.
+
+[Input hashes](experiments/galapagos-ocean/inputs.sha256) for 10 daily anomaly grid extracts retrieved on 2026-12-21 and the original [S02](#s02-pacific-codas) table. [Builder](experiments/galapagos-ocean/build.py) reproduces the OPeNDAP subsets, local neighbourhood averages, lagged summaries and within-clan pair design. [Methods and limitations](experiments/galapagos-ocean/). The S02 source stays outside this tree. The extension adds absolute SST and the product’s estimated error standard deviation on the same grid.
+
+## T-686 context sources
+
+These 2026-12-21 extracts support [T-686](experiments/galapagos-ocean/context/). The [source notes](experiments/galapagos-ocean/context/SOURCES.md) give exact products, attributions, terms and changes. See the [request code](experiments/galapagos-ocean/context/acquire.py) and [input manifest](experiments/galapagos-ocean/context/inputs.sha256). Original material remains with the providers.
+
+The [extension source register](experiments/galapagos-ocean/extensions/SOURCES.md) records new extracts for 153 additional Pacific region-days and the reuse of S01, S06, S19A and S82R in Dominica. T-686 uses S82R shipping indicators for alignment and coverage. Row-level labels are reconstructed locally. [Matching rules](experiments/galapagos-ocean/extensions/DOMINICA.md#matching-rules) describe overlaps, clock exclusions and uncertain assignments.
+
+- **GAL-PHOTO** · Hal Whitehead, Christine M. K. Clarke and Ana Eguiguren (2026), [corrected S1 workbook](https://doi.org/10.1371/journal.pone.0353342.s001), CC BY. Daily photo-identification summaries, earlier sightings and selected social units.
+- **GAL-GODAS** · NOAA NCEP, [Global Ocean Data Assimilation System](https://psl.noaa.gov/data/gridded/data.godas.html) via NOAA PSL. Regional monthly temperature, salinity, currents, layer depths and sea level.
+- **GAL-ERA5** · Copernicus Climate Change Service, ECMWF and [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api), ERA5 daily weather, CC BY 4.0 API data.
+- **GAL-ETOPO** · C. Amante and B. W. Eakins (2009), [NOAA ETOPO1](https://doi.org/10.7289/V5C8276M) via Open Topo Data. Depth and relief.
+- **GAL-NINO** · NOAA CPC [ERSSTv5 indices](https://www.cpc.ncep.noaa.gov/data/indices/index.shtml), preceding month anomalies.
+- **GAL-MOON** · U.S. Naval Observatory [primary phases](https://aa.usno.navy.mil/data/api), approximate lunar cycle at noon UT.
+- **GAL-CCI** · European Space Agency [Ocean Colour CCI v6.0](https://climate.esa.int/en/projects/ocean-colour/data/) via Plymouth Marine Laboratory. Satellite chlorophyll and four optical properties.
 
 ## Adding credit
 

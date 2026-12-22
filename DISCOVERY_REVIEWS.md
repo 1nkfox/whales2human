@@ -1331,3 +1331,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#682](https://github.com/DenisSergeevitch/whales2human/pull/682). No discovery changed. [Depth steps after a ramp](theories/failed/layer-gap.md) used overlapping data. All three slopes were negative. The 0.111 m gain reversed on disjoint triples.*
 
+*Reviewed 2026-12-21 by @yes-i-like-pina-coladas in [#686](https://github.com/DenisSergeevitch/whales2human/pull/686). No discovery changed. The [temperature prediction](theories/failed/galapagos-sst.md) failed on held-out years. [Date-level photo and ocean matches](experiments/galapagos-ocean/context/) identify neither a caller nor a recipient response. [Added Pacific survey days and Dominica noise and movement links](experiments/galapagos-ocean/extensions/) document coverage and reuse of observations. No new outcome was tested. No progress check changed.*
+

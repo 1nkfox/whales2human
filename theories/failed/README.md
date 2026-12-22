@@ -439,5 +439,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-630 Azores order](azores-order.md) | 27 of 28 nearby pairs overlap. The other match switches sides. | Preserve the proximity count separately from order. |
 | [T02 · Travel time and search restarts](sound-travel.md) | Sparse original test. The broader warning raised Brier loss on both deployments. | Test actual arrivals on the other tag. A round trip needs enough time for both legs. |
 | [T-682 · Depth steps after a ramp](layer-gap.md) | All three slopes were negative. The 0.111 m gain reversed on disjoint triples. Retire this direction. Check an independent pursuit measure. |
+| [T-686 · Recent temperature predicts coda length mix](galapagos-sst.md) | Adding the anomaly increased prediction error by 3.90% across seven held-out years. | [Recording-day context](../../experiments/galapagos-ocean/context/) and the 1999 counterexample. Seek independently identified callers. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
