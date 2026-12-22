@@ -34571,6 +34571,7 @@ P="$D/env/bin/python"; E=experiments/good-hunt
 "$P" -I $E/limits.py "$D/clall.txt" .2 10
 "$P" -I $E/limits.py "$D/clall.txt" .1 30
 "$P" -I $E/opposite.py "$D/clall.txt"
+"$P" -I $E/review.py "$D/clall.txt"
 "$P" -I $E/recount.py "$D/clall.txt"
 ```
 

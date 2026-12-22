@@ -46,3 +46,9 @@ $ opposite.py clall.txt
 $ recount.py clall.txt
 35 tags, 379 whole hunts
 -0.169 over 29 dates, as high in 1487 of 1500, as low in 13
+
+$ review.py clall.txt
+  neighbours also cut short    depth of usual clicks  -0.176, one-sided p 0.9968, two-sided 0.006
+  neighbours also cut short    depth of all clicks    -0.114, one-sided p 0.9558, two-sided 0.088
+  neighbours whole hunts only  depth of usual clicks  -0.130, one-sided p 0.9702, two-sided 0.060
+  neighbours whole hunts only  depth of all clicks    -0.065, one-sided p 0.8180, two-sided 0.364

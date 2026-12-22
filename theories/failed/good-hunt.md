@@ -1,7 +1,7 @@
 # T-1387 · A whale did not return to the depth where it had just hunted well
 
-**Failed: that a hunt with many feeding buzzes is followed by a hunt at the same depth.** On 29 dates the link had the opposite sign (-.18, one-sided p = .997).
-After a hunt rich in buzzes the next one was, if anything, at a **more** different depth. We did not predict that, so it is a lead and not a finding.
+**Failed: that a hunt with many feeding buzzes is followed by a hunt at the same depth.** On 29 dates more buzzes did not bring the next hunt nearer (-.18, one-sided p = .997).
+The sign is the opposite of what we predicted, but that is not stable: it shrinks to -.07 with two other reasonable choices ([below](#the-opposite-sign)).
 
 **Why we asked.** To say that one whale changed another's next move, we need to know what sets that move without company. [T-1376](https://github.com/DenisSergeevitch/whales2human/pull/1376) found that neighbouring hunts are alike in depth and left open why.
 Staying where the food was is the simplest reason. It does not hold here.
@@ -39,10 +39,16 @@ All of this was done after seeing the score. Two-sided p.
 | Plain change of depth, not compared with other hunts | -.15 | .019 |
 | **The same, with distance from the usual depth taken out** | **-.09** | **.19** |
 | Going deeper next, rather than shallower | -.07 | .28 |
+| Depth from all clicks, not only the usual ones | -.11 | .09 |
+| Only whole hunts as neighbours | -.13 | .06 |
+| **Both of these** | **-.07** | **.36** |
+
+The last three rows come from [@yesetsissenov's recount](https://github.com/DenisSergeevitch/whales2human/pull/1387). We get the same numbers. **The plan did not state either choice:** hunts cut short by the record count as neighbours, though never as the hunt whose buzzes are scored,
+and depth is the median of clicks more than 0.2 s from their neighbours. The verdict "not shown" holds in all four versions.
 
 - **It might mean** that a whale moves on after using up a patch, or that prey scatter. Nothing here tells these apart.
 - **It is not shown to be a reaction.** The hunt before leans the same way, and next minus before is not clear of zero.
-- **One reasonable version is not significant.** The sign was also chosen by the data.
+- **Several reasonable versions are not significant.** The sign was also chosen by the data. It is a weak lead at most.
 
 ## Limits
 
