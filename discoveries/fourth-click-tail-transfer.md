@@ -36,7 +36,7 @@ All 12 primary calls have a library call within a factor of 1.25. The same holds
 
 ## Four birth calls do not fit
 
-The ten birth calls split. Six lie within .06 of the library. Rows 1535, 1853, 3570 and 3649 are .37 to .87 away, with late gaps such as 53, 289, 102 ms. They may be merged, mis-marked or another type. These rows were annotated automatically.
+The ten birth calls split. Six lie within .06 of the library. Rows 1535, 1853, 3570 and 3649 are .37 to .87 away. They may be merged, mis-marked or another type. These rows were annotated automatically.
 
 If those four do not count as sevens, W04's matched birth score falls from 10/21 to **6/21 vs 1.67** expected. Applying the same rule to mild sevens gives 6/21 vs 1.00. Scores in the other two groups do not change: 7/19 vs .33 and 4/7 vs 1.00. This count was made after scoring.
 
