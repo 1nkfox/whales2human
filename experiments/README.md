@@ -19453,6 +19453,27 @@ updated probability and gain are the established-run control only.
 A negative gain is a worse log score. The check independently rebuilds
 eligibility and refits the test forecasts. No manual matching.
 
+## One clock per tag
+
+[T-1092](../theories/failed/reciprocal-clocks.md) · [Plan and diagnostics](reciprocal-clocks-plan.md).
+Run the [T-810 commands](#repeat-after-a-restart) immediately above
+with the two original files. Keep D and P set in the same shell.
+Then run from the root of this checkout.
+
+```sh
+"$P" -IB experiments/reciprocal_clocks.py "$D" --cases > "$D/clocks.txt"
+"$P" -IB experiments/reciprocal_clocks_check.py "$D"
+```
+
+Expect 173 targets. Equal-pair savings range from −.003459 to
++.009568 nats. The smallest offset radius admitting a loss is 60
+tenths of a second. Excluding exact ties the minimum is −.000092.
+The checker compares 69,373 rows in each grid with error below 1e-6.
+Each CSV block in clocks.txt gives the source row names ar, br, the
+first tag's offset d in tenths, nominal and selected flags x0 and x,
+the outcome y, M and F probabilities p and updated, and signed log
+saving clock (negative means worse). No manual alignment.
+
 ## Ten reference codas
 
 [T-828](../theories/current/type-budget.md) · [Plan](type-budget-plan.md).
