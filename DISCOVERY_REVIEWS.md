@@ -442,3 +442,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#419](https://github.com/DenisSergeevitch/whales2human/pull/419), a follow-up to [#71](https://github.com/DenisSergeevitch/whales2human/pull/71), author @siriusfreak. No discovery changed. Two wording fixes requested in the #71 approval: the voice-marker replay paragraph now describes double credits by relative proximity instead of "resolves", and the S19A note names the earlier draft ID correctly (S22).*
 
+*Reviewed 2026-12-21 in [PR #424](https://github.com/DenisSergeevitch/whales2human/pull/424). No discovery changed. [The companion pace adjustment](theories/failed/martinique.md) increased error on every scoring date in a separate collection. No listener check passed.*
+

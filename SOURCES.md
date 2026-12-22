@@ -179,6 +179,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater · [#84](https://github.com/DenisSergeevitch/whales2human/pull/84) | [T-84 · Within-coda spacing](theories/failed/syntax.md) | Reused [S01](#s01-dominica-dialogues) DominicaCodas.csv (2005–2012) for training, [S02](#s02-pacific-codas) v2 for Pacific transfer, [S03](#s03-galapagos-codas) and [S05](#s05-birth-encounter) as separate checks. Intervals, source keys and dates for forecasting and duplicate checks, S02 location for sensitivity. No dialogue tags. |
 | 2026-12-21 | @DenisSergeevitch · direct maintainer update | [Translation progress bar](AGENTS.md#the-translation-progress-bar) | [S11](#s11-cover) · Replaced the cover illustration with a generated pixel-art progress bar. Its starting levels restate [W01](discoveries/closing.md), [W02](discoveries/dive.md) and the published catalogues in [S01](#s01-dominica-dialogues) and [S02](#s02-pacific-codas). No new whale data. |
 | 2026-12-20 | [@weals-theater](https://github.com/weals-theater) · [#83](https://github.com/DenisSergeevitch/whales2human/pull/83) | [T-83](experiments/waveforms-report.md), Q17–20 | [S07](#s07-wham-clips) · Searched 1,501 WAVs for identical samples, grouped overlaps, measured pulse shape and level, and tested returns using stereo delays. Reused the full set for the [Q17 split check](experiments/waveforms-report.md#can-a-lookup-copy-the-next-100-ms) at 500 ms, including the W04 pair. |
+| 2026-12-21 | @vezmenov · [PR #424](https://github.com/DenisSergeevitch/whales2human/pull/424) | [T02 / #424](theories/failed/martinique.md) | [S424M](#s424m-martinique) · 36 ICI blocks, IPI mean checks, printed recording keys and ten short WAVs for time alignment. |
 | 2026-12-20 | @weals-theater · [#92](https://github.com/DenisSergeevitch/whales2human/pull/92) | [T-92](theories/failed/context.md) | Reuse [S01](#s01-dominica-dialogues) and [S04](#s04-may-recordings) from [W03](discoveries/paired-starts.md) for openings, start times and local roles, and [S06](#s06-depth-and-posture) from [W02](discoveries/dive.md) for five-second depth changes. [S19A](#s19a-retagged-deployment) supplies role checks and the April 2016 transfer date. Exclude disputed credits identified in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71). |
 | 2026-12-20 | @Takexito · [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) | [T-244](theories/failed/vowel-move.md) | Reuse [S19A](#s19a-retagged-deployment) Assayag et al. (`Tag`, `TsTo`, `Focal`, `Whale`, `nClicks`, `ICI*`, `guy_coda_type`, `codaNUM2018`) on same-date tag pairs to fix clocks from codas on both tags and to flag cross-view wearer duplicates. Reuse [S58B](#s58b-spectral-labels) Beguš et al. `codamd.csv` `handv`, `focal`, `Duration` (primary) and `codasp.csv` `autovbycoda` (sensitivity). Reuse [S06](#s06-depth-and-posture) Jacobs et al. v2 depth `p` and `pitch` for 119a/b, 078a/b/c, 090a/b, and newly 091a/b, 133a and 133b (`prh13`, 12.5 Hz), with SHA-256 added to `experiments/inputs.sha256`. [S01](#s01-dominica-dialogues) `DominicaCodas.csv` `Date` only, joined on `codaNUM2018`. Pairing and history columns discarded. Sensor features use only the last sample at or before each coda's last click (corrected after review; no new source). No files redistributed. |
 | 2026-12-20 | @gulldan · [#81](https://github.com/DenisSergeevitch/whales2human/pull/81) | [T02 timing and forecast](theories/current/two-tag-order.md) | Reused [S01](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md) for two-tag timing, the [corrected lag comparison](theories/current/two-tag-order.md#correcting-the-chance-comparison), [37 derived pairs](experiments/two-tag-starts.csv), local roles and forecast errors. [S19A](#s19a-retagged-deployment) supplies a pulse-spacing check on the same recordings and one extra date for a separate forecast. [S81O](#s81o-coda-overlap-study) motivates the timing question and [S81D](#s81d-dolphin-response-time) gives a cross-species comparison only. |
@@ -1727,6 +1728,25 @@ Field and annotation credits remain with the teams in
 wearer labels to check credits. Retain the source terms above.
 [Input versions and transformations](experiments/README.md#delayed-movement).
 No source tables or traces included.
+
+## S424M Martinique
+
+**Séréna Laurent, Marion Poupard, Célia Ortolé, Céline Valin
+and Benjamin de Montgolfier** (2025). [Intraspecific and spatial
+variation in habitat use by sperm whales (Physeter macrocephalus)
+along the west coast of Martinique](https://doi.org/10.7717/peerj.19614).
+PeerJ 13 e19614, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the Aquasearch field team and manual click annotators.
+[Workbook, supplement 11](https://doi.org/10.7717/peerj.19614/supp-11),
+[PMC12269786 version 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12269786/),
+SHA-256 `c9c05d45a5942838c5317c60002eb5a9da7392ccb6b1b793a41e412d2c286fd2`.
+[Martinique](theories/failed/martinique.md) uses the 2024 ICI sheet
+for labeled blocks and interval forecasts and the IPI sheet to
+check assignments. [Supplements 1–10](experiments/martinique.sha256)
+from that version, short WAVs for a separate time alignment
+check. See [download and replay](experiments/README.md#martinique).
+No separate recording license assumed. Only derived summaries
+and original analysis code included.
 
 ## Adding credit
 

@@ -2925,6 +2925,57 @@ predict a return, always increase, earlier cue and reversed update.
 For planted trials, rows are input bands and columns detected bands.
 The checker reads PCM and recounts the upper limit on possible cues.
 
+## Martinique
+
+[Plan and decisions](martinique-plan.md) · [Results and controls](../theories/failed/martinique.md)
+· [Laurent et al.](../SOURCES.md#s424m-martinique).
+Python 3.14.8 at repository root. Set D to an empty external
+directory. The main test and XML recount use the workbook only.
+The [manifest](martinique.sha256) pins the ten clips.
+
+```sh
+mkdir -p "$D"
+base=https://pmc-oa-opendata.s3.amazonaws.com/PMC12269786.1
+n=peerj-13-19614-s011.xlsx
+curl -fsSL --retry 3 "$base/$n" -o "$D/$n"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install openpyxl==3.1.5 numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+for s in early april; do
+  "$P" -I experiments/martinique.py "$D" "$s" > "$D/$s.log"
+  grep -E '^(date|mean|omit|conflicts)' "$D/$s.log"
+done
+"$P" -I experiments/martinique_check.py "$D"
+while read -r n sha; do
+  curl -fsSL --retry 3 "$base/$n" -o "$D/$n"
+done < experiments/martinique.sha256
+"$P" -m experiments.martinique_audio "$D"
+"$P" -m experiments.martinique_weight "$D"
+```
+
+[Main analysis](martinique.py) prints each track's first row,
+file key, reported IPI, agreement flag, number of marks,
+populated intervals and overrun count. Trial variant 0 uses
+complete matching keys, 1 deliberately pairs by printed name
+only among complete keys. After variant come block start rows,
+A and B issue rows, target row (−1 if absent), state, B
+median, B latest, clipped A change, actual gap, A age, strict,
+spaced, prior differences present and target difference present.
+Times in trial rows use µs. Date rows give date, scored,
+unresolved, populated target intervals, gains and losses,
+then ms errors for median, companion, reverse, own, repetition
+and adjusted repetition. Expect 564 early and 1,309 April
+scores, with errors 46.660 → 46.847 ms in April.
+
+[XML verification](martinique_check.py) checks primary trials
+and recomputes median, update and repetition errors.
+[Clip check](martinique_audio.py) prints track, clip, offset
+in ms, available, first and second channel hits for fit then
+test, alternate offset and held hits, and best other-date hits.
+[Weight sensitivity](martinique_weight.py) gives the right
+derivative at zero, optimal coefficient in [0,1], error at
+zero and at that coefficient, and hindsight saving.
+
 ## First voice
 
 [Plan and decisions](first-voice-plan.md) · [Results and controls](../theories/failed/first-voice.md)
