@@ -35,6 +35,7 @@ def roster(opt):
     text = verify(HERE/'sensor-shape.sha256',PIN).decode()
     pins = {f:key for key,f in map(str.split,text.splitlines())}
     rows = []
+    roles = {}
     for name in sorted(pins):
         if not name.endswith('.xls'):
             continue
@@ -45,6 +46,7 @@ def roster(opt):
             if row.get(1) not in (0,1) or len(ts)!=row[0] or not ts or ts[0]<0 or any(
                     y<=x for x,y in zip(ts,ts[1:])):
                 continue
+            roles[name[:-4],line+1] = int(row[1])
             rows.append((name[:-4],line+1,ts))
     print('valid and >=4',len(rows),sum(len(x[2])>=4 for x in rows))
     a,b = [[v for v in rows if v[0][5]==tag and len(v[2])>=4] for tag in 'ab']
@@ -66,7 +68,7 @@ def roster(opt):
         print('roster',pair,len(group),len(keep))
     assert len(rows)==177 and sum(len(x[2])>=4 for x in rows)==176
     assert [len(g) for g in selected.values()]==[9,13]
-    return selected,rows,pins
+    return selected,rows,pins,roles
 
 
 def decode(root,decoder,name,pins):
@@ -265,20 +267,93 @@ def grid(audio,group,rows):
         print(' '.join(format(v,'.6f') for v in row))
 
 
+def fourth(audio,group,rows,roles,rank):
+    fs = FS//1000
+    use = [xy for xy in group if all(
+        len(t)>=rank and 24*fs<=t[rank-1]<=len(audio[name])-24*fs and
+        not any(abs(v-t[rank-1])<=26*fs for other,k,ts in rows if other==name
+                for j,v in enumerate(ts) if k!=i or j!=rank-1)
+        for name,i,t in xy)]
+    n = len(use)
+    print('rank',rank,'complete',n)
+    if n<2:
+        return
+    waves = np.array([[audio[name][ts[rank-1]-24*fs:ts[rank-1]+24*fs]
+                      for name,i,ts in xy] for xy in use])
+    clear = np.all((waves>-32768)&(waves<32767),axis=(1,2))
+    role = np.array([[roles[name,i] for name,i,ts in xy] for xy in use])
+    fewer = np.array([not (a[0]=='sw140a_Coda_16' and a[1] in (20,21,24)) for a,_ in use])
+    # Each window is 4 ms. B reversal changes only the phase information.
+    def features(chunk):
+        return np.fft.rfft(chunk,n=256,axis=-1)[...,9:69]
+    def match(a,b):
+        return peak(unit(a)[:,None,:]*unit(b)[None,:,:].conj())
+    def evaluate(matrix):
+        v = matrix.diagonal()
+        dif = (v[:,None]+v[None,:]-matrix-matrix.T)[np.triu_indices(len(v),1)]
+        win = (dif>1e-12).sum()
+        tie = (abs(dif)<=1e-12).sum()
+        return int(win),int(tie),len(dif),float((win+.5*tie)/len(dif))
+    def closest(matrix):
+        best = matrix>=matrix.max(axis=1,keepdims=True)-1e-12
+        return float(np.sum(best.diagonal()/best.sum(axis=1)))
+    def show(label,m,subset=None):
+        if subset is not None:
+            m = m[np.ix_(subset,subset)]
+        if len(m)<2:
+            print(label,'unsupported',len(m))
+            return
+        leave = [evaluate(m[np.ix_(idx,idx)])[-1] for idx in
+                 np.arange(len(m))!=np.arange(len(m))[:,None]] if len(m)>2 else []
+        r = [evaluate(np.roll(m,k,axis=1))[-1] for k in range(len(m))]
+        print(label,len(m),*evaluate(m),'nearest',closest(m),closest(m.T),
+              'leave',min(leave,default=None),max(leave,default=None),
+              'cyclic rank',sum(v>=r[0] for v in r))
+    clips = waves.reshape(n,2,12,240)
+    A,B = (features(clips[:,i]) for i in range(2))
+    results = [match(A[:,j],B[:,j]) for j in range(12)]
+    pre = np.mean(results[:5],axis=0)
+    main = results[6]
+    post = np.mean(results[7:],axis=0)
+    shape = abs(features(clips[:,:,7:]))**2
+    shape /= np.linalg.norm(shape,axis=-1,keepdims=True)
+    levels = np.log(np.maximum(1,np.mean(np.square(clips[:,:,7:].astype(float)),axis=(2,3))))
+    assert np.allclose(abs(features(clips[:,1,:,::-1])),abs(B))
+    show('early',pre)
+    show('mark',main)
+    show('later',post)
+    show('power',np.einsum('ijk,ljk->il',shape[:,0],shape[:,1])/5)
+    show('level',-abs(levels[:,0,None]-levels[None,:,1]))
+    show('rotated windows',np.mean([match(A[:,7+i],B[:,7+(i+1)%5]) for i in range(5)],axis=0))
+    rev = features(clips[:,1,:,::-1])
+    show('reversed',np.mean([match(A[:,i],rev[:,i]) for i in range(7,12)],axis=0))
+    for label,idx in [('no full scale',clear),('both nonwearer',role.sum(axis=1)==0),
+                      ('one credit',role.sum(axis=1)==1),('broader sheet screen',fewer)]:
+        show(label+' pre',pre,idx)
+        show(label+' post',post,idx)
+    print('all cuts',[(4*i-24,evaluate(m)[0]) for i,m in enumerate(results)])
+    # Avoid exposing recordings in saved output. Small aggregate scores only.
+
+
 def main():
     parser = ArgumentParser()
     parser.add_argument('data',type=Path)
     parser.add_argument('--decoder',type=Path,required=True)
     parser.add_argument('--grid',action='store_true')
+    parser.add_argument('--tail',action='store_true')
     opt = parser.parse_args()
     test()
-    selected,rows,pins = roster(opt)
+    selected,rows,pins,roles = roster(opt)
     for files,group in selected.items():
         audio = {name:decode(opt.data,opt.decoder,name,pins) for name in files}
         for xy in group:
             assert all(x[2][0]>=30 and x[2][2]+1680<=len(audio[x[0]]) for x in xy)
         print('complete windows',len(group))
-        (grid if opt.grid else run)(audio,group,rows)
+        if opt.tail:
+            for rank in (4,5):
+                fourth(audio,group,rows,roles,rank)
+        else:
+            (grid if opt.grid else run)(audio,group,rows)
 
 
 if __name__=='__main__':
