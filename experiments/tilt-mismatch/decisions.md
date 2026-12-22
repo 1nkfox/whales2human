@@ -21,3 +21,17 @@
    against an independent reading of the source. Inspect the mismatch
    between declared and reconstructible click counts without changing
    selections.
+4. Later gave 16 scores, C .419278 → C+M .423700. Only 100b supplied
+   five or more (one qualifying date against three required). Inconclusive.
+   Independent reconstruction agreed on all 91 line pairs and forecasts.
+5. Post hoc source check, after seeing that all three linked cases
+   individually favored M. Can we also find B's earlier reference as a
+   nonwearer call on A's tag? For each linked A use the same T-244 offset,
+   ±100 ms and equal count with every gap within 2 ms. Require complete,
+   positive gaps and only one candidate. Inspect both label directions,
+   competing marks within 2 ms and the difference in the two onset
+   residuals. Compare ±1…10 s displaced clocks. This is a consistency
+   check on three cases with favorable errors, never another test set.
+   Also count rows with inconsistent click counts, whether any scored
+   opening uses them and how much movement preceded the three cues.
+   No refitting or change to the forecast.
