@@ -22,6 +22,26 @@ earlier). The final attribution check retains 18 dives (142.58, 140.99,
 141.25 m). The second script prints comparisons, dives and differing classes
 by group (15 13 2, 1 1 0, 5 5 0). No manual event selection.
 
+## T-1712 Vertical course
+
+[Report](../theories/current/course-error.md) · [Plan](course-error/plan.md).
+Download clall.txt from Related Files in the [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+to an external DATA directory. In DATA/S04 put the four [S04 audio](../SOURCES.md#s04-may-recordings)
+files named sw140a_Coda_15.flac, sw140a_Coda_16.flac, sw140b_Coda_19.flac and
+sw140b_Coda_21.flac, plus the matching four .xls annotation files. The first command checks the ledger SHA and
+[sensor hashes](sensor-shape.sha256). Use Python 3.15, NumPy 2.5.5, SoundFile 0.14.0 and xlrd 2.0.2.
+
+```sh
+python3 experiments/course-error/test.py DATA
+python3 experiments/course-error/check.py DATA
+python3 experiments/course-error/controls.py DATA
+```
+
+Expect three and two pairs (+1.10272 and −0.36587 m), zero paired
+train matches, and independent endpoint contrasts with envelope peaks
+at +1191 and −18275 ms. Expect recovery of 8/9 and 13/13 annotated
+sequences, falling to 0/9 and 1/13 when shifted.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
@@ -5528,6 +5548,42 @@ The last comparisons give training and test sizes, warnings,
 overall and warned scores before and after the increase. Placements
 give matching restriction, options, tail count, total and fraction.
 Expect 344/1,920 after matching the last five minutes.
+
+## Second click after an entrance
+
+[T02 · #1703](../theories/failed/second-click-delay.md) ·
+[Plan and matching rules](second-click-delay/plan.md).
+Use Python 3.11+ (tested on 3.12.14) and a directory `D` outside the checkout.
+Download the original [S19A table](../SOURCES.md#s19a-retagged-deployment)
+as `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and the 27
+[S04 worksheets](../SOURCES.md#s04-may-recordings) in `$D/S04` with the
+[launch filenames](launch-files.txt). The additional post hoc audit needs
+[S01](../SOURCES.md#s01-dominica-dialogues) in `$D/S01/sperm-whale-dialogues.csv`.
+[Direct links](onset-sources.tsv) list these as `roles.csv`, the S04 paths
+and `dialogues.csv`. Use the original filenames above. No manual scoring.
+
+```sh
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+"$P" -I experiments/check_inputs.py "$D" S04 S01/sperm-whale-dialogues.csv
+"$P" -IB experiments/second-click-delay/score.py "$D" --details
+"$P" -IB experiments/second-click-delay/check.py "$D"
+"$P" -IB experiments/second-click-delay/audit.py "$D"
+```
+
+The launch check covers 28 files including S01. Each analysis verifies
+the S19A CSV and 27 S04 files against [inputs.sha256](inputs.sha256).
+The audit verifies S01 separately. Each `case` gives record, B, A and
+control row (header 1), age, both medians, both observed gaps, then history
+error, delayed error and gain on each side, difference of gains and flags.
+Times are in ms. `unscored` lists unmatched or incomplete forecasts.
+
+Expect 102, 13 and 7 issued forecasts with **100, 12 and 7** matches.
+The separate prefix recount gives contrasts **−0.785897, +0.466908 and
++3.608909 ms**. The audit restores 838 rows to three sections without
+changing the primary pairs and bounds the largest possible primary gain
+from a single nonnegative shift at **0.513021 ms**, using the outcomes.
 
 ## Interleaved starts
 
@@ -41105,6 +41161,48 @@ Expected output in `$O`:
 SHA-256 prefixes of the outputs: `by_date.csv` cc66ae0d (byte-identical to the gate's), `by_date_k12.csv` c3b6e185, `aggregate.txt` 91494243, `aggregate_k12.txt` 5ccf3eeb, `inject.txt` daf16f89, `ceilings.txt` 4c41c2ae, `hum_groups.csv` 603cf728, `hum.csv` 68f1f4e4, `humcheck.txt` 3ea72a73, `check.txt` 52e83c48, `check_mono.txt` bae90d2c, `s01_ratio.txt` c6b5005d, `selftest.txt` 5736ad90; `headers.txt` 0b5ee055 and `headers_all.txt` 9d433e39 read the live archive. After internal review, `aggregate*.txt` gained the density lines and a renamed last label, `humcheck.txt` reports plateau centres, `headers*.txt` list every rate mismatch by class, `selftest.txt` adds the boundary cases, and `ceilings.txt` and `check_mono.txt` are new; the other hashes, `by_date*.csv` among them, did not change. `$O/SHA256SUMS` lists every output. The per-group files in `runs/` can differ between runs in a last digit or by one detection; we did not trace why, most likely the order of floating-point sums. No count moved: `by_date.csv` was byte-identical in the gate run, a replay from the original copies and four replays on freshly downloaded files (two downloads; the last two after the fixes from our internal reviews, the last one from an empty folder producing every output listed here). On another CPU or with other wheels, compare the last lines of `aggregate.txt`, `check.txt` and `check_mono.txt` rather than the hashes.
 
 **Rebuilt from source files.** Every Watkins count is recomputed from the original FLACs and catalogue in `$D`, and the S01 ratio from the S01 table; nothing is read from a published summary or from an earlier output. The exception is the per-date catalogue minutes (four-channel and all cuts), which are constants in `aggregate.py`, summed from the catalogue by our scout. The gate's counts came from the same separator, runner, aggregate and injection code before packaging, which changed only how input files are found, usage lines and comments; the replays from files downloaded anew gave the gate's `by_date.csv` byte for byte and its injection totals. The hum table, header classes and projections on the result page come from the packaged `hum.py`, `headers.py` and `ceilings.py` in this replay. `check.py` takes the separator's click labels from `sep.py` and recomputes trains, the W01 opening rule from the text of [closing.md](../discoveries/closing.md), cleanness and the per-date sums by its own code: it checks the counting stage, not the separator. `check_mono.py`, written separately by an internal reviewer (a separate Claude session for the same owner, not independent of us), imports nothing from the folder and recounts the front end (40 kHz read, detector, reference channel, mono trains). The delay-based separation itself is checked only by the injection control.
+
+
+## Calling together
+
+[Result](../theories/failed/calling-together.md) · Plans [1](calling-together/plan.md), [2](calling-together/plan-2.md) · Expected output [1](calling-together/output.txt), [2](calling-together/output-2.txt).
+Needs the 19 depth files named in [inputs.sha256](calling-together/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the [S19A](../SOURCES.md#s19a-retagged-deployment) table as `$D/retag.csv`. Python 3.12, numpy 2.2.6, scipy 1.18.1. About a minute in all.
+
+```sh
+P="$D/env/bin/python"; E=experiments/calling-together
+"$P" -I $E/calling_together.py "$D/S06" "$D/retag.csv" --plan
+"$P" -I $E/calling_together.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/checks.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/before.py "$D/S06" "$D/retag.csv" --plan
+"$P" -I $E/before.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/checks_2.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
+```
+
+Expect 1 of 9 on the new dates, and +0.233 with p 0.1861 over equal time. Second test: 6 of 10 and 2 of 15, p 0.3000, and 5 of 9 on the new dates. `checks.py` and `checks_2.py` were chosen after their scores.
+
+## Come closer
+
+[Result](../theories/failed/come-closer.md), [feeding beside a companion](../theories/failed/feed-near.md) · [Plan](come-closer/plan.md) · [Expected output](come-closer/output.txt).
+Needs `latte.pdf`, `swss.pdf` and, from `later.py` on, `clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)) in `$D`, and the environment of [measured companion](#measured-companion). Under a minute.
+
+```sh
+P="$D/env/bin/python"; E=experiments/come-closer
+"$P" -I $E/come_closer.py "$D" --plan
+"$P" -I $E/come_closer.py "$D"
+"$P" -I $E/checks.py "$D"
+"$P" -I $E/recount.py "$D"
+"$P" -I $E/later.py "$D" "$D/clall.txt" --plan
+"$P" -I $E/later.py "$D" "$D/clall.txt"
+"$P" -I $E/checks_2.py "$D" "$D/clall.txt"
+"$P" -I $E/recount_2.py "$D" "$D/clall.txt"
+"$P" -I $E/feed_near.py "$D" "$D/clall.txt" --plan
+"$P" -I $E/feed_near.py "$D" "$D/clall.txt"
+"$P" -I $E/checks_3.py "$D" "$D/clall.txt"
+"$P" -I $E/recount_3.py "$D" "$D/clall.txt"
+```
+
+Expect 744 rows, 254 after a mark, +0.019 m/s, p 0.3327, and in the evening 679 rows, +0.006 with the planned cue and −0.054 with the fair one. For feeding beside a companion 1,422 rows, +0.008 and −0.036. `checks.py`, `checks_2.py` and `checks_3.py` were chosen after their scores.
 
 ## T-1706 · Shortening shared trains
 
