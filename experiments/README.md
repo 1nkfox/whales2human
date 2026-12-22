@@ -27636,6 +27636,28 @@ python -B experiments/coda_1119_check.py /path/to/S04
 
 Expect 2,643 and 414 peaks. May 23 outputs show .0934682 vs .0737758 relative energy error, .5820949 relative peak error reduction, four vs two changes and zero false second tones for both windows. The check shares the input, selection and averaging code. It rebuilds projections with an explicit sine and cosine matrix, uses a full complex transform for the peak and a direct Fourier sum for the two bands. All printed counts, examples, means and omission ranges agree.
 
+## Coda 1169
+
+[Do later joint first records predict earlier file overlap?](../theories/failed/coda-1169.md) · [Plan](https://github.com/weals-theater/whales2human/blob/b45a36a1536839c8e0b581cb94e23c5b3b977b0c/experiments/joint-novelty-plan.md)
+
+Python 3.11+ standard library. Use [S782M](../SOURCES.md#s782m-mediterranean-dialects) data_MedSpermWhales_AnalysedCodas.csv (OSF hvj6k, CC BY-SA 4.0).
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No input data redistributed. Do not assume additional permissions.
+
+```sh
+python3 -IB experiments/coda_1169.py "$MED"
+python3 -IB experiments/coda_1169_check.py "$MED"
+```
+
+Expect 2,195 eligible calls, 177 cases and 505 matched links. Compare the
+four `means` lines in the two runs. Primary excess and contrast are
+−0.069813311 and −0.080201862 files. The first program additionally
+prints the target-day breakdown, both-role deletions and 4,999-draw
+upper ranks 0.810 and 0.815 (seed 47). The second uses exact counting
+of file allocations and verifies all four point estimates without
+running the shuffles.
+
 ## One buzz start per marked minute
 
 [T-645](../theories/failed/minute-count.md) · [Plan and file hash](minute-count-plan.md).
