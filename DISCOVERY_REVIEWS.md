@@ -709,3 +709,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#591](https://github.com/DenisSergeevitch/whales2human/pull/591). No discovery changed. [T-591](theories/failed/noise-gaps.md) · The target is a workbook annotation. Noise, detection, caller and behavior remain confounded. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#592](https://github.com/DenisSergeevitch/whales2human/pull/592). No discovery changed. [T-592](theories/failed/timing-links.md) · The roster was small and deliberately selected. Only one unfamiliar pair shared a social unit. No progress check changed.*
+
