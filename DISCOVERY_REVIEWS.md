@@ -410,3 +410,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#379](https://github.com/DenisSergeevitch/whales2human/pull/379). No discovery changed. [T-379](theories/failed/buzz-bend.md) missed the speed prediction on July 5.*
 
+*Reviewed 2026-12-20 in [PR #382](https://github.com/DenisSergeevitch/whales2human/pull/382). No discovery changed. [A stereo screen](theories/failed/bleik-clangs.md) found no qualifying two-band warning. A delayed replica passed nearly as often as three pulses.*
+

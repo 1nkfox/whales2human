@@ -2822,6 +2822,37 @@ every time, the reverse cue and a one-second guard. Context gives
 .194770 before and .192761 after the increase. A separate reader
 checks the 40 trials, forecasts and within-role tests.
 
+## Bleik slow clicks
+
+[Plan and decisions](bleik-plan.md) · [Results and controls](../theories/failed/bleik-clangs.md)
+· [S382B](../SOURCES.md#s382b-bleik-stereo).
+Python 3.14.8 at the repository root, D an empty external directory.
+The download is 1.49 GB. Keep the WAV and logs outside this tree.
+The first script verifies the digest before reading any samples.
+
+```sh
+mkdir -p "$D"
+base=https://elsevier.digitalcommonsdata.com/public-files/datasets/98j23jpzfn/files
+curl -fsSL --retry 2 "$base/18cffda6-7c75-42b6-a689-cd27a3d128a5/file_downloaded" -o "$D/bleik.wav"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+"$P" -I experiments/bleik.py "$D/bleik.wav" --details --later > "$D/bleik.log"
+"$P" -I experiments/bleik_check.py "$D/bleik.wav" "$D/bleik.log"
+grep -v '^pair ' "$D/bleik.log"
+```
+
+Expect 80 and 188 raw pairs, 8 and 38 passes, 4 and 7 decisions
+and no cue. Pair lines give file seconds, local peak frames, filter
+outcome, band codes (−1 outside, 0 to 2 shortest to longest),
+relative levels, lags in ms, correlations and half-lag rivals.
+Decision lines give block start, band, B, issue and deadline in local
+frames (2100/s), empty and cue indicators, context and rivals
+(offset in s, rejection). Errors compare context, updated, always
+predict a return, always increase, earlier cue and reversed update.
+For planted trials, rows are input bands and columns detected bands.
+The checker reads PCM and recounts the upper limit on possible cues.
+
 ## First voice
 
 [Plan and decisions](first-voice-plan.md) · [Results and controls](../theories/failed/first-voice.md)

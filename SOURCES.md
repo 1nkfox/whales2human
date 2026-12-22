@@ -159,6 +159,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #370](https://github.com/DenisSergeevitch/whales2human/pull/370) | [T01](theories/failed/deep-cadence.md) | Reuse [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture), [S19A](#s19a-retagged-deployment) for coda endings by local role, native pressure and pitch, and within-click intervals. Extend the deep windows from [@Takexito’s #362](https://github.com/DenisSergeevitch/whales2human/pull/362) to a change in marked rate. No new recordings. |
 | 2026-12-20 | @Waland2 · [#358](https://github.com/DenisSergeevitch/whales2human/pull/358) | [T-358](theories/failed/clan-depth.md) | [S28V](#s28v-caribbean-repertoires) and [S358G](#s358g-unit-labels) for the reference and group checks. Reuse [S01](#s01-dominica-dialogues) for seven dates and cross-tag timing, [S19A](#s19a-retagged-deployment) for assignments, Unit and sw103a transfer, [S06](#s06-depth-and-posture) for pressure and pitch on the eight [T-37 views](theories/current/entry-motion.md). No raw data bundled. |
 | 2026-12-20 | @Waland2 · [#366](https://github.com/DenisSergeevitch/whales2human/pull/366) | [T-366](theories/failed/local-turn.md) | Reuse [S01](#s01-dominica-dialogues) catalogue for earlier openings and clan labels, dialogues for duplicate and boundary checks. [S19A](#s19a-retagged-deployment) roles, gaps and onsets for conditional next starts. [S06](#s06-depth-and-posture) pressure and pitch histories on eight tags. [S28V](#s28v-caribbean-repertoires) repertoire premise and recording audit, shared workbook with [#358](https://github.com/DenisSergeevitch/whales2human/pull/358). Add supplement Tables S2 and S3. [S02](#s02-pacific-codas) and [S03](#s03-galapagos-codas) headers only for feasibility. |
+| 2026-12-20 | @vezmenov · [PR #382](https://github.com/DenisSergeevitch/whales2human/pull/382) | [T02](theories/failed/bleik-clangs.md) | [S382B](#s382b-bleik-stereo) · Screen the 2011 encounter for pulse spacing shared across channels. Forecast missed returns, enumerate competing marks and test synthetic replicas. |
 | 2026-12-21 | @TeaOwl [#372](https://github.com/DenisSergeevitch/whales2human/pull/372) | [T-372 Trio activity](theories/failed/trio-effort.md) | [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks). Reuse [#199](https://github.com/DenisSergeevitch/whales2human/pull/199) Norwegian clocks and S23 sw05_199a/b/c keys, elapsed seconds, phase, depth, buzz flags and ODBA to rank relative activity changes in two companions. |
 | 2026-12-21 | @TeaOwl [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) | [T-384 Third gap](theories/failed/third-gap.md) | [S19A](#s19a-retagged-deployment). Reuse [#158](https://github.com/DenisSergeevitch/whales2human/pull/158) development tag selection. Read Tag, REC, Focal, Whale, TsTo, nClicks, ICI fields and IPI1–3 on 13 views to check prefix credits, timing, gap forecasts and pulse separation. No pairing or history columns used. |
 | 2026-12-20 | @khakhulin · [#389](https://github.com/DenisSergeevitch/whales2human/pull/389) | [T02](theories/failed/level-delay.md) | Reuse [S04](#s04-may-recordings) from [#202](theories/failed/sensor-shape.md). Use all seven first sheets and mono FLACs on sw140a 2, 3, 15, 16 and sw140b 19, 21, 26 to match the two views, compare peak levels with delay changes and bound disjoint support. [Existing hashes](experiments/sensor-shape.sha256). Gubnitsky et al. (2025) provide the S04 worksheets and audio. Use their archive terms. No separate license identified for either folder. No source files included. |
@@ -1275,6 +1276,28 @@ No PR code run or copied. The separate copying bound was not retested.
   Align completed minutes, estimate movement histories and predict new
   starts. Terms and checksums remain with each original entry. Only
   original analysis, example locators and derived summaries shared.
+
+## S382B Bleik stereo
+
+- **Whalesafari Andenes** (2025), [Audio of orcas harassing sperm whales in Bleik Canyon, northern Norway, on 23-07-2011](https://doi.org/10.17632/98j23jpzfn.2),
+  Mendeley Data v2, 25 March 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Field recording by Whalesafari from M/S Reine. Stereo PCM16,
+  44.1 kHz, `MMSCI-5575_SuppMatA_2011underwateraudio.wav`,
+  SHA-256 `f05fe09a0aaa4d04685f986d94d3483f4cf9e1aa6ed902e1d59ae6ff5fa7f8c4`.
+  Derive timing, relative level and within-click lags on file seconds
+  4320–4800. Add artificial pulses locally. No audio redistributed.
+- **Mel Cosentino, Emily T. Griffiths, Jade A. van Dam and Ceres H.
+  van Dongen** (2025), [Skittish Males in High Latitudes](https://doi.org/10.1111/mms.70057),
+  *Marine Mammal Science* 41, e70057. Use their 2011 narrative,
+  Figures 2 and 3 captions, autocorrelation method and approximate
+  size estimates to set clock, windows and candidate spacing bands.
+  No author event table used.
+- **Bjarke Klit Nielsen and Bertel Møhl** (2006),
+  [Hull-mounted hydrophones for passive acoustic detection and tracking of sperm whales](https://doi.org/10.1016/j.apacoust.2006.05.008),
+  *Applied Acoustics* 67, 1175–1186. [Author PDF](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/04/nielsen_and_mohl_2006.pdf),
+  SHA-256 `8ea2a3d05a85d8c017b97dd34ac8a6beeb3ca0f990acb53bfa4d11a245224eea`.
+  Figure 7 for the vessel's two-receiver context. No transfer of
+  a geometry calibration to 2011. Both articles linked only.
 
 ## S174G Gulf trio
 
