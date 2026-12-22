@@ -5,7 +5,7 @@ import hashlib
 import itertools
 import math
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal
 from pathlib import Path
 from statistics import median
@@ -21,6 +21,7 @@ RELEASE = dict(zip("061b 078a 085a 090b 106a 106b 114b 119a 119b".split(),
 CSV = "S14/dswp-2014-2016-retagged-maor-2025.csv"
 MODES = ("end", "full", "close", "close-full")
 POSSIBLE_END = {"133b": 16320, "103a": 21700}
+DEPLOYMENTS = "a0b497060102af95b64392ffe0b38e2e4267d6804df58b6800853fcb45f6a4ee"
 
 
 def sources():
@@ -83,7 +84,7 @@ def pressure(folder, known, tag, date, cut=None, inspect=False):
     if tag in RELEASE:
         p = p[:int((RELEASE[tag]-30)*fs)]
     if cut is not None:
-        p = p[:int(cut*fs)]
+        p = p[:math.ceil(cut*fs)]
     p[0] = p[1]
     if fs not in (10, 12.5) or p.ndim != 1 or not np.isfinite(p).all():
         raise ValueError(f"Check pressure coverage on {tag}")
@@ -231,7 +232,7 @@ def link_candidates(rows, left, right, tolerance):
             yield i, j, Decimal(rows[j]["TsTo"])-Decimal(rows[i]["TsTo"])
 
 
-def witnesses(path, folder, known, calls, dates, days, items, details):
+def witnesses(path, folder, known, calls, dates, days, items, details, wear=None):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         rows = dict(enumerate(csv.DictReader(stream), 2))
     for c in items:
@@ -271,6 +272,13 @@ def witnesses(path, folder, known, calls, dates, days, items, details):
                 focal = [(i, j) for i, j in links if rows[j]["Focal"] == "1.0"]
                 same = [(i, j) for i, j in focal if rows[j]["guy_coda_type"].strip() == "1+1+3"]
                 print("links", tag, c.row, ms, shift, len(links), len(focal), len(same))
+                if wear and ms == 1 and shift == 0:
+                    def inside(t, r):
+                        start = Decimal(rows[r]["TsTo"])
+                        return wear[t][0] <= start and start + Decimal(rows[r]["Duration"]) < wear[t][1]
+
+                    for i, j in same:
+                        print("wear-link", tag, i, partner, j, int(inside(tag, i)), int(inside(partner, j)))
                 if details:
                     for i, j in links:
                         print("pair", tag, ms, shift, i, j, int((i, j) in focal), int((i, j) in same))
@@ -312,8 +320,71 @@ def review(path, known, calls, dates, days, primary, data):
                 review_grid(frame, days, dates, scenario, mode, empty, omit)
 
 
-def run(path, folder, details, witness, check_review):
+def transfer(path, folder, known, calls, dates, days, primary, data, wear):
+    """Keep the original bouts and vary the label and usable pressure record."""
+    starts, long = {}, {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        lengths = {i: Decimal(r["Duration"]) for i, r in enumerate(csv.DictReader(stream), 2)}
+    for tag in calls:
+        for b in bouts(calls[tag]):
+            row = b[0][-1]
+            starts[row] = b[0][0]
+            long[row] = all(t == "1+1+3" and lengths[i] >= Decimal("1.075") for _, _, t, _, i in b)
+    for screen in ("original", "wear", "cautious"):
+        frame = {}
+        for tag in sorted(calls):
+            if screen == "original":
+                frame[tag] = data[tag]
+                continue
+            start, stop = wear[tag]
+            if screen == "cautious" and tag == "090b":
+                frame[tag] = {"end": [], "close": []}
+                continue
+            if screen == "cautious":
+                stop = min(stop, {"091a": 6432, "078c": 16346}.get(tag, stop))
+            trace = pressure(folder, known, tag, dates[tag], cut=stop)
+            screened = score(tag, calls[tag], trace, False, screen)
+            frame[tag] = {m: [c for c in screened[f] if starts[c.row] >= start]
+                          for m, f in (("end", "full"), ("close", "close-full"))}
+        for mode, label in itertools.product(("end", "close"), ("any", "long")):
+            by_tag = {}
+            for tag in sorted(frame):
+                group = [c if label == "any" else replace(c, unanimous=long[c.row])
+                         for c in frame[tag][mode]]
+                by_tag[tag] = group
+                if label == "any" and screen != "original":
+                    retained = {c.row for c in group}
+                    print("loss", screen, mode, tag, *(c.row for c in data[tag][mode] if c.row not in retained))
+                if label == "long" and screen == "original" and mode == "end":
+                    for c in frame[tag][mode]:
+                        if c.unanimous and not long[c.row]:
+                            print("shorter", tag, c.row)
+            for name, tags in (("primary", primary), ("pooled", sorted(by_tag))):
+                cases = [c for t in tags for c in by_tag[t]]
+                a, b, n = metrics(cases, dates)
+                keys = defaultdict(set)
+                for c in cases:
+                    if c.crossing:
+                        keys[c.tag, c.crossing].add(c.unanimous)
+                both = sorted(f"{t}:{i}" for (t, i), v in keys.items() if len(v) == 2)
+                print("screen", screen, mode, label, name, *a, *b, n, len(keys), len(both), *both)
+            grid = []
+            for tags in itertools.product(*days.values()):
+                a, _, n = metrics([c for t in tags for c in by_tag[t]], dates)
+                grid.append((sum(bool(by_tag[t]) for t in tags), a[1], n))
+            used, totals, mixed = zip(*grid)
+            print("bound", screen, mode, label, len(grid), min(used), max(used),
+                  max(totals), max(mixed), sum(k >= 20 and n >= 5 for _, k, n in grid))
+
+
+def run(path, folder, details, witness, check_review, deployments=None):
     known = sources()
+    wear = {}
+    if deployments:
+        check(deployments, DEPLOYMENTS)
+        with deployments.open(newline="") as stream:
+            wear = {r["tag"][-4:]: (int(r["on_whale_s"]), int(r["off_whale_s"]))
+                    for r in csv.DictReader(stream)}
     calls, dates, days, primary = read_calls(path, known)
     data = {}
     for tag in sorted(calls):
@@ -322,9 +393,11 @@ def run(path, folder, details, witness, check_review):
     print("primary", *primary)
     if check_review:
         review(folder, known, calls, dates, days, primary, data)
+    if wear:
+        transfer(path, folder, known, calls, dates, days, primary, data, wear)
     if witness:
         witnesses(path, folder, known, calls, dates, days,
-                  [c for t in primary for c in data[t]["end"]], details)
+                  [c for t in primary for c in data[t]["end"]], details, wear)
     for mode in MODES:
         def pool(tags):
             return [c for tag in tags for c in data[tag][mode]]
@@ -365,5 +438,6 @@ if __name__ == "__main__":
     cli.add_argument("--details", action="store_true")
     cli.add_argument("--witness", action="store_true", help="Check all-nonfocal shallow unanimous bouts")
     cli.add_argument("--review", action="store_true", help="Check empty selections and possible releases")
+    cli.add_argument("--wear", type=Path, help="Check the long label and wear with #1632 deployments.csv")
     args = cli.parse_args()
-    run(args.s19a, args.s06, args.details, args.witness, args.review)
+    run(args.s19a, args.s06, args.details, args.witness, args.review, args.wear)
