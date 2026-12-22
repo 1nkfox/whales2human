@@ -19873,3 +19873,29 @@ loss. The check shares the screened windows, builds features separately
 and uses QR and explicit substitutions for 120 date rows. Its post hoc
 lines show clipped cue, history and substitution losses.
 
+## Neighboring voices
+
+[T-922 plan](role-history-plan.md) · [Report](../theories/current/role-history.md)
+
+Use Python 3.14 and NumPy 2.5.5. In an external directory D save
+[S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment),
+[S58B/codasp.csv and S58B/codamd.csv](../SOURCES.md#s58b-spectral-labels)
+and [S182C/clickspec.csv](../SOURCES.md#s182c-click-spectra).
+The main reader checks all four SHA-256 values. No manual inputs.
+
+```sh
+python3 -IB experiments/role_history.py "$D"
+python3 -IB experiments/role_history_check.py "$D"
+```
+
+Expect 99 immediate pulse triples and 199 immediate spectral triples
+before singleton exclusion. Summary fields after the key give cases,
+dates, varying days, nonmodal cues, binary events, history, augmented,
+constant and substitute losses, mean slope and decision. Gain rows
+report reference minus augmented mean, 95% date interval, omission
+range and wins. Miss rows give the largest excess over the constant,
+date, S19A lines, outcome and four losses. Extended panels allow
+intervening calls. The check prints extended flag, key, nonreuse
+flag, cases, number of date losses and maximum discrepancy. Expect
+26 rows and 1,024 losses agreeing within 1e−9.
+

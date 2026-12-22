@@ -1107,3 +1107,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#921](https://github.com/DenisSergeevitch/whales2human/pull/921). No discovery changed. [Alternate tags and acceleration](theories/current/motion-context.md) leave the first-gap gain below 1% and retire three transfer claims. No independent recipient response established.*
 
+*Reviewed 2026-12-21 in [#922](https://github.com/DenisSergeevitch/whales2human/pull/922). No discovery changed. [Neighboring voices](theories/current/role-history.md) retires three forecasts against training medians and leaves five sparse comparisons open. These reused views do not establish a recipient response.*
+
