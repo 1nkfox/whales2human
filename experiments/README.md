@@ -4,7 +4,7 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 ## Codas in the Gulf of Mexico
 
-[#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Page](../theories/current/gulf-codas.md) · [Plan](gulf-codas-plan.md) · [Second look](gulf-codas-second.md) · Programs: [detector, tests and scorer](gulf_codas.py), [cards](gulf_codas_cards.py), [W01 rule](gulf_codas_closing.py), [second look](gulf_codas_second.py), [second analyst](gulf_codas_recount.py)
+[#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765) · [Page](../theories/current/gulf-codas.md) · [Plan](gulf-codas-plan.md) · [Second look](gulf-codas-second.md) · Programs: [detector, tests and scorer](gulf_codas.py), [cards](gulf_codas_cards.py), [W01 rule](gulf_codas_closing.py), [second look](gulf_codas_second.py), [second analyst](gulf_codas_recount.py)
 
 **The scores need no sound**, only the tables here and Python 3.13 with NumPy 2.4.6 (Matplotlib 3.11.2 for the figure).
 

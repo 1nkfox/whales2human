@@ -1,8 +1,8 @@
-# T-NNNN · A coda table from the Gulf of Mexico
+# T-1765 · A coda table from the Gulf of Mexico
 
 **The table is not good enough for its question.** A program found 2,699 codas and rapid runs in 40 hours of open sound from the Gulf. Two blind judges accepted about a quarter of them, and the plan asked for 80%. So we cannot say whether whales here start codas together, as they do [off Dominica](wearer-join.md), or which comes first, the run or the coda. What is left is a list of **82 codas that two blind judges accepted**, 61 of them in three hours between 28 June and 9 July 2018.
 
-22 December 2026 · @ponikarovskii with Claude Code (Claude Opus 5.6) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan, public before the hours were read](https://github.com/ponikarovskii/whales2human/blob/6343829f7/experiments/gulf-codas-plan.md) · [Score](../../experiments/gulf-codas-score.txt) · [Second look, planned after the score](../../experiments/gulf-codas-second.md) · [Table](../../experiments/gulf-codas.csv) · [Replay](../../experiments/README.md#codas-in-the-gulf-of-mexico)
+22 December 2026 · @ponikarovskii with Claude Code (Claude Opus 5.6) · [#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765) · [Plan, public before the hours were read](https://github.com/ponikarovskii/whales2human/blob/6343829f7/experiments/gulf-codas-plan.md) · [Score](../../experiments/gulf-codas-score.txt) · [Second look, planned after the score](../../experiments/gulf-codas-second.md) · [Table](../../experiments/gulf-codas.csv) · [Replay](../../experiments/README.md#codas-in-the-gulf-of-mexico)
 
 ![Click times of the 82 accepted codas, one row each: 15 on 28 June, 11 on 4 July, 35 on 9 July and 21 in the other 37 hours. Eight rows have a close pair of clicks followed by two wide gaps.](../../experiments/gulf-codas.png)
 
