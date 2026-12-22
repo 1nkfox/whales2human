@@ -22734,6 +22734,13 @@ Recording offsets from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 are built in. The recording lead line gives date code, n, number below
 30 seconds, number below zero and minimum with cue and target IDs.
 
+## Two return clocks
+
+The [T02 clock check](phase-clock.md) uses S19A to bound power for a
+specific timing adjustment. The [selection and replay](phase-clock.md#replay)
+need only CPython 3.13 and the unchanged retagged table. Expect 52 pairs
+of clocks on seven dates and 36 after requiring disjoint windows.
+
 ## Age and rhythm
 
 [T-324 report](../theories/current/age-direction.md) · [plan](age-direction-plan.md)
