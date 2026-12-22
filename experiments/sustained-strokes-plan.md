@@ -90,3 +90,19 @@ measurements and verify decisions. Independently rebuild primary
 counts and scores from the source. Report exclusions and every miss.
 
 Run `python -I experiments/sustained_strokes.py /path/to/Supplementary_data.Rdata --cases`.
+
+## Diagnostics added after the verdict
+
+At 5b06ee9d6, 20/95 versus 181/1,048. Mean H, C and F losses were
+.432792, .436452 and .433883. F lost to C on 241 and 255, and the
+−20 s comparison reversed even the mean saving. Retire F. No further
+fitting or new predictions. Two descriptive checks on these same cases
+will help interpret the raw contrast and dependence.
+
+* Use only windows eligible for the earlier comparison to put earlier
+  and later rates side by side on identical cases. Count gains and
+  losses of the two-minute event within each X class.
+* Keep the first scored decision per B, then the next at least nine
+  minutes later, repeating in order. This separates the five-minute
+  histories through two-minute follow-up even allowing for A's lag.
+  Check the fixed scores. The two directions still share an encounter.
