@@ -649,6 +649,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Waland2 · [#931](https://github.com/DenisSergeevitch/whales2human/pull/931) | [T-931](theories/failed/lull-timing.md) | Reuse [S19A](#s19a-retagged-deployment) local credits, IDN, REC, tag, starts, counts and ICI1–4 for timing and alternate views. Reuse [S06 v2](#s06-depth-and-posture) pressure, orientation, fs, Aw and Mw for 13 tags in the [replay](experiments/README.md#timing-a-lull-in-turning). Score turns, check field directions and [vary the issue clock](experiments/README.md#all-clock-origins-in-t-931) on those same dates. [S90M](#s90m-orientation-methods) for background. Credit @lazarevtill [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) for the interval and @weals-theater [#453](https://github.com/DenisSergeevitch/whales2human/pull/453) for the pitch check. No new dataset, source files or third-party code included. |
 | 2026-12-21 | @weals-theater with OpenAI Codex · [#932](https://github.com/DenisSergeevitch/whales2human/pull/932) | [T-932 · Reweighting the third-click warning](theories/failed/risk-bound.md) | Reuse [S01](#s01-dominica-dialogues) by Sharma et al. for the [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) selection, held-date risk estimates, rotations, later and alternate views. Use [S82R](#s82r-recording-identifiers) by Diamant et al. for a same-wearer tag grouping only. No source rows distributed. |
 | 2026-12-21 | @weals-theater · [#933](https://github.com/DenisSergeevitch/whales2human/pull/933) | [T-866](theories/failed/retained-pauses.md) | Fit [S933C](#s933c-timing-code) on [S19A](#s19a-retagged-deployment), score wearer returns on [S04](#s04-may-recordings) using worksheet marks and FLAC lengths. Audit the first half second. |
+| 2026-12-21 | @weals-theater · [#934](https://github.com/DenisSergeevitch/whales2human/pull/934) | [T-934](theories/current/paired-gates.md) | Reuse [S01](#s01-dominica-dialogues) development times, roles, REC and gaps for paired forecasts and synthetic label tests, [S19A](#s19a-retagged-deployment) for #390 assignments and #204 recoding, [S06](#s06-depth-and-posture) only via [F05 aggregates](theories/failed/fast-listener.md). Use [S934T](#s934t-level-and-pace-summary) for #423 counts and reported errors. No new field data. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3968,4 +3969,18 @@ sw17_196a_data.mat, SHA-256
 buzz_clicks.csv and the pinned manifest, plus Azores CLbuzz times and
 counts. We derived run lengths, conditional expectations and paired
 forecast scores. The same releases were used for [#744](https://github.com/DenisSergeevitch/whales2human/pull/744).
+
+## S934T Level and pace summary
+
+**@vezmenov**, [#423](https://github.com/DenisSergeevitch/whales2human/pull/423)
+(2026), [first CCES survey table](https://github.com/vezmenov/whales2human/blob/75ca7eb37f23d700b8da8853764e1608507a9140/theories/current/beam-pace.md#separate-cces-survey).
+SHA-256 of the report `d17756e7a28cb45a35526e3abf4542d15312918617528667b767306fd0ede973`.
+[T-934](theories/current/paired-gates.md) uses UTC counts after waveform
+screening, the number helped, the 2% correction and rounded aggregate errors.
+Link only, no separate license assumed for this table. See the
+[pinned source ledger](https://github.com/vezmenov/whales2human/blob/75ca7eb37f23d700b8da8853764e1608507a9140/SOURCES.md#s279a-california-current-audio)
+for S279A NOAA SWFSC [audio](https://doi.org/10.25921/dyh7-sb91) (NCEI terms),
+S279R Simonis et al. [field methods](https://doi.org/10.25923/w5xx-jz73)
+and S285A Rankin et al. [Adrift markers](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9)
+(CC0 1.0). None of the underlying files were needed for this bound.
 

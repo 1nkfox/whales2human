@@ -174,5 +174,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-922 · Neighboring voices](role-history.md) | Training medians beat three forecasts after every date omission. Seek assigned roles and additional events for the five sparse tests. |
 | [T-929 · Catch-up](catch-up.md) | Exploratory, on reused recordings: after another whale's coda ends, the wearer's starts dip for 2 s, then exceed its own rhythm 3–4 s after the end. Whether the withheld starts return, and who sets the timing, is unresolved. Freeze the rule for new tags, and test whether the restart is timed from the coda's end or its start. |
 | [T-930 · Persistence of shipping-noise labels](noise-runs.md) | Inconclusive. Seek continuous acoustic measurements spanning independently dated changes. |
+| [T-934 · Paired forecast limits](paired-gates.md) | Measure whether two frozen forecasts differ enough on new encounters before revealing answers. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

@@ -20194,3 +20194,64 @@ individual scores and shifts. Each anchor line gives file, sheet row
 bins scored, horizon past the last mark and five path scores in bits
 (M0, M1, Start, Prefix, Click). No manual relabeling.
 
+## Paired forecast limits
+
+[T-934](../theories/current/paired-gates.md) · [#934](https://github.com/DenisSergeevitch/whales2human/pull/934)
+· [initial plan](paired-gates-plan.md). Run from this checkout. Python 3.12,
+NumPy 2.3.5, SciPy 1.17.0, xlrd 2.0.1 and SoundFile 0.14.0 were used.
+The last two are imports of existing readers. No spreadsheet, waveform or
+sensor file is necessary. Keep all downloaded material outside the checkout.
+Use the original bytes of [S01](../SOURCES.md#s01-dominica-dialogues) and
+[S19A](../SOURCES.md#s19a-retagged-deployment). The scripts check the pins.
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S01" "$D/S19A" "$D/scorers"
+raw=https://raw.githubusercontent.com
+curl -fsSL "$raw/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv" -o "$D/S01/sperm-whale-dialogues.csv"
+name=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL "$raw/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$name" -o "$D/S19A/$name"
+curl -fsSL "$raw/AlexVolkov31/whales2human/3fcbac4023515e97cfa9cfe7460284874125bcef/experiments/return_time.py" -o "$D/scorers/return_time.py"
+curl -fsSL "$raw/gusnalame/whales2human/1006f0b18ffc862a3c5c5842afdba968a53b73f4/experiments/opening_contour.py" -o "$D/scorers/opening_contour.py"
+curl -fsSL "$raw/TeaOwl/whales2human/ce6a216a374dccdb21e3ec424b343637b4800956/experiments/timely.py" -o "$D/scorers/timely.py"
+curl -fsSL "$raw/vezmenov/whales2human/75ca7eb37f23d700b8da8853764e1608507a9140/theories/current/beam-pace.md" -o "$D/scorers/beam-pace.md"
+```
+
+Inspect the three Python files first. The MAE replay executes those
+specific revisions after checking SHA-256. Use a clean environment without
+credentials. The in-tree manifests and scorers are those at
+[9fd51e0](https://github.com/DenisSergeevitch/whales2human/tree/9fd51e07215717dc339d3bd649c5a0ab28373ac2/experiments).
+The Brier and position scripts do not need the external scorers.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -I experiments/gate_mae.py "$D" "$D/scorers"
+python3 -I experiments/gate_brier.py "$D"
+python3 -I experiments/gate_positions.py "$D"
+```
+
+- [MAE](gate_mae.py) prints gains, caps, examples and omissions. Expect
+  .004868530 for #364 and 8058307/11281410 ms for the count bound in #423.
+  The tighter #423 calculation also uses the quoted aggregate errors below
+  the date table. #390 averages over the exact allowed assignments.
+- [Brier](gate_brier.py) prints observed, unrestricted, date-count and
+  excerpt-count maxima. Expect #62 −.004097210, .016585761, .000554854,
+  −.002707008. It reuses each parent's primary development selector, with
+  only the S01 branch of the #108 reader, and skips auxiliary motion in
+  #204. The S19A recoding audit does not enter that prediction. It also
+  prints artificial refit counterexamples and enumerates 864 assignments
+  for #204. The four-date #1 argument is directly checkable in
+  [F05](../theories/failed/fast-listener.md).
+- [Continuation](gate_positions.py) holds each #242 excerpt and position
+  count fixed. Expect 40,824 allocations, no passes, refit maxima .003950
+  and .003050. It verifies the best assignments with the original optimizer.
+  This is the slower step. Use NumPy 2 or later for the batched solves.
+
+Additional checks during the audit used a separate decimal selector and
+SVD for #364 (all 65 row tuples and features matched,
+contour predictions within 3e−16), counting legal completions for #390
+and comparison to the native printed #62 and #108 probabilities to eight
+decimals. These checks use the same recordings. Public replay includes
+the original #364 least-squares check, fixed-label sorting versus direct
+enumeration for #242 and the refit checks above.
+
