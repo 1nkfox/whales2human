@@ -28,6 +28,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
 
+[T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
+
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
 
 [T-1069 · Which end has the unusual gap?](late-surprise.md)
