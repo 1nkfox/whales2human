@@ -51,3 +51,10 @@
    on its four 2019 groups. Retire the transfer prediction. For the
    audit, tabulate B movement before A's latest bin and at forecast
    time and list direction-specific errors. No new selection or fit.
+8. **Post hoc training influence.** After the
+   [critical thinking guide](../../.agents/skills/scientific-critical-thinking/SKILL.md)
+   reached main, also check the influence of the fit archive. The 241
+   pair contributes 1,291 of 2,874 training minutes and has the best
+   evidence of proximity. Refit the count comparator leaving out each
+   whole 2019 pair in turn. Keep the same test rows, reported clocks,
+   ramp and score. Show all four as diagnostics whatever the sign.
