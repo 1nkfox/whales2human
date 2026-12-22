@@ -6,6 +6,8 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md)
 
+[T-1186 · Timing at an overlapped gap](repair-turn.md)
+
 [T-1070 · Entry near the expected start](entry-deferral.md) · [Source and window sensitivity](deferral/README.md)
 
 For the T02 [first-click timing test](../theories/current/first-beat.md), see the [inputs, commands and checks](first-beat-replay.md).
