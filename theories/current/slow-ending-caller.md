@@ -1,4 +1,4 @@
-# T-1458 · Can a caller difference recur in slow coda endings?
+# T-1388 · Can a caller difference recur in slow coda endings?
 
 2026-12-22 · @SeiOkami with OpenAI Codex · [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458) · [T-1388](last-gap.md) · [Frozen plan](../../experiments/slow-ending-caller/plan.md)
 
