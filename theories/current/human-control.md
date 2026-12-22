@@ -112,6 +112,6 @@ People wait and then speak. In the whale labels a call comes *during* the other'
 - Only these two tests were checked. The movement tests need their own control. The same corpus has head nods, a visible reaction of a listener, and nobody has used them here.
 - The whale labels are the source authors'. We left out the double credits and did not check the rest.
 
-**What would settle it:** a test of *what* comes next that first finds people at this amount of data, then the same test, unchanged, on whales with verified callers. @yesetsissenov proposes such a test in [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533), in review.
+**What would settle it:** a test of *what* comes next that first finds people at this amount of data, then the same test, unchanged, on whales with verified callers. @yesetsissenov has run such a test in [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533): it finds people, and whales give *p* = .22. It is in review.
 
 [Inputs and credit](../../SOURCES.md#sami-human-meetings) · [Scores of every sample](../../experiments/human_control_scores.csv) · [Log](../../LOG.md)
