@@ -23157,6 +23157,59 @@ Recording offsets from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 are built in. The recording lead line gives date code, n, number below
 30 seconds, number below zero and minimum with cue and target IDs.
 
+## Ornaments and chorus change
+
+Scores [T-1034](../theories/current/ornament-change.md): the published ornament test of Sharma et al. (2024), then the same comparison with position and overlap state held fixed, mirrored in time, by date, with recomputed labels and with a two-role flag. Needs the [quick-start file](#start-with-one-file) and the authors' `ornaments.p` from the [same source](../SOURCES.md#s01-dominica-dialogues), saved beside it. Fixed seeds, no third-party package. The label file is a pickle; the script walks its opcodes and never unpickles it.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/ornament_change.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+python3 -I experiments/ornament_change_posthoc.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+python3 -I experiments/ornament_change.py --self-test --calibrate 200
+python3 -I experiments/ornament_change_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --ornaments "$D/S01/ornaments.p"
+```
+
+Expect the published counts **93/150** and **1,524/2,985** (odds ratio 1.56), then **93 against 79.9 expected** within strata (p 0.0186), **86 against 85.3** backwards, the line `READING: SURVIVES`, and **86 against 78.4** (p 0.1644) when a pair needs two roles. The second command is the labelled post hoc (leave one date out, kinds of change, same-role pairs). The third passes the self-test and reprints the 200-world synthetic table (about a minute and a half). The fourth is the review check of the permutation: with the published exclusion redone in every shuffle it prints two-sided **p 0.0286** forward and 0.9895 backwards, and with every unornamented coda compared **93 against 81.4** (p 0.0342); `--calibrate 200` reprints its synthetic readings. Its last block, added after the maintainer's review, keeps the labels inside one date or deployment: **93 against 86.5** (Mantel-Haenszel 1.29, p 0.2574 with the exclusion redone, 0.2123 without) and **93 against 88.7** (1.19, p 0.4367 and 0.4135). The fourth command takes about a minute and a quarter. See the [frozen plan](ornament-change-plan.md).
+
+## Dependence between voices
+
+Scores [T-1027](../theories/current/voice-dependence.md): one held-out score over cross-role timing and mark features, each S01 development recording against copies of itself with the roles displaced. Needs the [quick-start file](#start-with-one-file); fixed seeds, no third-party package.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/voice_dependence.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --power
+python3 -I experiments/voice_dependence_posthoc.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/voice_dependence.py --calibrate
+python3 -I experiments/voice_dependence_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/voice_dependence_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --shadow
+```
+
+Expect the synthetic self-test to pass, then **47 exchanges on 7 dates**, the primary positive in **45/47** (2–10 s copies) and **46/47** (0.5–2 s copies), and pooled ratios of **1.98**, about **0.56–0.62** and **1.39** for starts under 0.5 s, 1–3 s and 3–4 s apart. `--power` adds the planted table (about a minute in all). The second command is the labelled post hoc shadow check (about a minute and a half); the third reprints the 60-world synthetic false-alarm table (about two minutes). The fourth was written after review: it finds **six pairs** of recordings that are two views of one exchange and rescores all 64 ways of keeping one view each (**41 exchanges**, primary positive in **38–39** and **39–40**, about two minutes); it also names the one date whose mean changes sign, `2014-04-24: not positive in 32 of 64 choices` (2–10 s copies) and `48 of 64` (0.5–2 s copies), one scored exchange. The fifth repeats the post hoc shadow comparison on those 41 exchanges for all 64 choices (about ten minutes): at reset rate 0.2 expect S01 outside the shadow's range at 2–3 s in **63 of 64** choices and at 3–4 s in **61 of 64**, and `fewest bins outside over the fifteen settings: 6 of 12`. See the [frozen plan](voice-dependence-plan.md).
+
+## Synchrony build-up
+
+Scores [T-1002](../theories/failed/sync-buildup.md): cross-role onsets within 0.5 s in the early and late halves of each S01 development recording, against within-half shifts. Needs the [quick-start file](#start-with-one-file); fixed seed, no third-party package, about a minute.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/sync_buildup.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/sync_buildup_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect the self-test to pass, then **39 recordings on 7 dates**, ratios **1.93** early and **1.66** late, mean contrast **−0.195** and sign-flip p **0.0295**. `--self-test` runs the synthetic check alone. The second command was written after review: it finds **four pairs** of recordings that are two views of one exchange and prints mean contrast **−0.175 to −0.158** and p **0.0718 to 0.0973** over the 16 ways of keeping one view each, the result without the largest exchange, and the effect of the scorer's role filter. With both corrections together (one view per exchange, every role counted as the plan is worded) it prints **35 exchanges**, **221** and **180** co-onsets, mean contrast **−0.192 to −0.181**, p **0.0249 to 0.0343** for seed 1002 and `decay 16` for each of three seeds; with the role filter the same 35 read `standing 16`. The plan as worded reads decay, the scorer as run reads standing, and the difference is unresolved. See the [frozen plan](sync-buildup-plan.md).
+
+## Listener ceiling
+
+Counts the vocal listener opportunities the S01 annotations contain, before any forecast, and reports what that count could ever detect. Needs the [quick-start file](#start-with-one-file) and no third-party package.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/listener_ceiling.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/listener_ceiling_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The second command was written after review: it finds **14 pairs** of recordings that are two views of one exchange and recounts **3,242 to 3,300** pairs with one view each, pooled MDRR still **1.13×**. After the maintainer's review it also prints the corrected deployment-to-date map and all **13 dates** (3,821 pairs, 358 on the six already scored dates), the development-only composition (**1,813** distinct cue onsets, **75** recordings, the largest supplying **55%**, exclusions 2,575 / 630 / 465 / 272) and the date-level tests (sign test 6 of 7 p 0.0625; signed-rank with one opposing date at rank 1, 2 or 3 p 0.0156, 0.0234, 0.0391). From the first, expect **3,463** cue-listener pairs on the seven development dates at m = 2, H = 10 s; **2,018** distinct cue codas and one recording supplying **51%**, both counted over every date its map knows and not over the development dates; a pooled MDRR of **1.13×**; and **7 of 7** dates required by the unweighted sign test to reach p < 0.05. Its counts are unchanged; its printed sentences about the date unit were reworded after review. See the [argument](listener-ceiling.md) and the [frozen plan](listener-ceiling-plan.md).
+
 ## Two return clocks
 
 The [T02 clock check](phase-clock.md) uses S19A to bound power for a
@@ -24987,6 +25040,21 @@ the test. Expect S02 H2 means 130.440726, 87.262039, 51.071786 and
 66.241972 ms. The second command repeats all 60 means rows independently.
 Source line numbers include the header as line one.
 
+## T-812 Doubled pulse estimates
+
+[Report](../theories/failed/coda-812.md) · [Plan](ipisplit-plan.md) · [S120](../SOURCES.md#s120-dominica-pulse-intervals) by Mevorach et al. (2025), Project CETI, with field observations by Gero and Mevorach. Obtain `IPI_dataset.xlsx` (547f93d4) from the ledger. Systematic recordings, arrival times and phase, cepstral and autocorrelation estimates in all seven sheets. Reused dates from earlier archive studies including #772 and #773. Both scripts require SHA-256 `8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e`. No separate data license established. Use the original links and keep inputs outside the repository.
+
+From repository root with Python 3.14, NumPy 2.5.5 and openpyxl 3.1.5 run
+
+```sh
+python -B experiments/coda_812.py /path/to/IPI_dataset.xlsx
+python -B experiments/coda_812_check.py /path/to/IPI_dataset.xlsx
+```
+
+Expect 29,408 and 63,520 H1 marks. H4 gains of 3.558 and 1.185 percentage points clear the three-point threshold only in 2015–16. The main script reads spreadsheet XML. A separate openpyxl script rebuilds the groups and scores, weighting each file explicitly by both contributing file and date counts. Enumerating all 31 shifts directly reproduced the off-diagonal comparison, and all period means matched to eight decimals.
+
+For the post hoc H3 ceiling, use the same complete sets, C/A filter and weights. In a local copy of `coda_812_check.py`, replace the H3 yield with `yield 3, (float(abs(shift - c[i])), float(abs(c[i] - p[i])))` and run the second command on that copy. Divide the first mean by the second in each H3 row. Expect .03682845/.79478394 and .03523469/.64057089, upper bounds of 4.63% and 5.50%. The original commands and scores are unchanged.
+
 ## Coda 824
 
 [Can two outer gaps retrieve a hidden interior from another call?](../theories/failed/coda-824.md) · [Plan](https://github.com/weals-theater/whales2human/blob/be5cbe3c1176bdfd93dd5419c86ffd8928361077/experiments/outer-key-plan.md)
@@ -24999,6 +25067,31 @@ python3 -IB experiments/coda_824_check.py "$DOMINICA" "$PACIFIC" "$GALAPAGOS"
 ```
 
 Expect S02 main H1 n 2966 dates 143 and means 0.117434 0.138037 0.131318 0.144172 0.222094. Add --dates to the first command for date scores and omitted years. Compare H1–H4 in order within each archive for main, strict, noscreen and 5ms. The second command prints the corresponding 48 summaries in that order.
+
+## Coda 814
+
+[Can tag movement distinguish two opposing source labels?](../theories/failed/coda-814.md) · [Plan](https://github.com/weals-theater/whales2human/blob/316a0491fcc651df85063b7e9c82cf5c3e81b308/experiments/motionpair-plan.md)
+
+Python 3.11+ with SciPy and NumPy. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment), [S06](../SOURCES.md#s06-depth-and-posture) outside the checkout. S19A at aab40e2, dswp-2014-2016-retagged-maor-2025.csv. The repository has an Apache 2.0 license. Separate dataset terms are unclear. S06 v2 under CC BY 4.0. Point SENSORS to the directory of ten PRH MAT files for the tags listed below in the report. The scripts derive activity measures from the published sensor streams. Set the shell variables to the paths in the stated order. Both programs check SHA-256. Original terms apply. Keep inputs outside Git.
+
+```sh
+python3 -IB experiments/coda_814.py "$RETAG" "$SENSORS"
+python3 -IB experiments/coda_814_check.py "$RETAG" "$SENSORS"
+```
+
+The flow lines give tag, total, disputed and eligible train counts. Day lines give panel, test, tag, count and date means. Panel summaries give cases, dates, means, date wins and the range of paired differences on dropping any date. Compare the two outputs in the same order. Expect later main4 to start 95 5 0.83669340 0.60421272 0.89447663. The first and second labels separate wearer order. The unplanned 4rec sensitivity uses only the same REC for pulse history.
+
+### After review
+
+Run the additional [review checks](https://github.com/DenisSergeevitch/whales2human/pull/814#pullrequestreview-6453494357) with the same source paths and both original scripts present.
+
+```sh
+python3 -IB experiments/coda_814_revise.py "$RETAG" "$SENSORS"
+```
+
+The preparation lines count overlaps between members of the pair. Ceiling gives H4 opportunities, overrides, correctable pulse errors, and maximum gains on all pairs and on overrides. Expect limits dev to begin 37 68 8.5 with gains 0.015179 and 0.044737. All and clear summaries follow the report’s original comparator order with the always-earlier accuracy appended, followed by positive dates and omission range against order. Rise reverses H2 and the absolute production rule.
+
+The post hoc H1 rows `actual1` screen only the two unshifted windows on both candidates. `intrusion1` selects pairs where the earlier call reaches the later preparation window. Read the first two scores as H1 and preparation level, then order. Expect dev actual1 34 4 and later actual1 24 5, with 37 and 6 pairs in intrusion1.
 
 ## Coda 1094
 
@@ -27565,7 +27658,37 @@ program also prints median similarities within click count.
 See [S01](../SOURCES.md#s01-dominica-dialogues),
 [S82R](../SOURCES.md#s82r-recording-identifiers) and [S358G](../SOURCES.md#s358g-unit-labels).
 
+## Coda fourth-gap contour before shallow exit
+
+[PR #1039](https://github.com/DenisSergeevitch/whales2human/pull/1039) · [Frozen plan](coda-exit-contour-plan.md) · [coverage report and replay](../theories/current/coda-exit-contour.md). Reuses S01 and PR #2 pressure-derived index, not original sensor samples. Commands: `python3 experiments/coda_exit_contour.py --dialogues "$D/dialogues.csv" --windows "$D/windows.csv" --events "$D/events.csv"`, then `python3 experiments/coda_exit_contour_verify.py --dialogues "$D/dialogues.csv" --windows "$D/windows.csv" --events "$D/events.csv"`. Three pairs on two dates out of 85 eligible windows; two not testable (one tag), sole testable pair only far-linked, minimum ten on four dates not met. No fit, no biological inference; no source data bundled.
+
+## Feeding buzz and time-directed vertical movement
+
+[PR #1038](https://github.com/DenisSergeevitch/whales2human/pull/1038) tests completed feeding buzz flags against an impossible future cue on the same eligible one-minute movement forecasts. [Plan](buzz-time-direction-plan.md) · [report and exact replay](../theories/failed/buzz-time-direction.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags). With the pinned Rdata archive and Python/NumPy, run `python3 experiments/buzz_time_direction.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`, then `python3 experiments/buzz_time_direction_verify.py "$D/Supplementary_data.Rdata" --events "$D/events.csv"`. The first gate-only attempt is replayable with `--strict-coverage` (229 cases on one pair, inconclusive). Amended test: 1,738 cases across four paired groups, own 36.669, joint 37.204, past 37.263, future 37.246 and rotated 37.203 m equal-pair RMSE. The verifier reconstructs all cases and 8,690 predictions; no raw data included.
+
 ## T02 · Chorus changes around an ornament
 
 [Result and replay](ornament-time.md) · [Exploratory plan](ornament-time-plan.md). On 13 reused S01 dates, 31 ornamented codas have a change only afterwards and 24 only beforehand. The adjusted contrast stays positive across every maximum pairing on the pooled recordings, but 1,376 of 8,192 whole-date orientations give at least as large an absolute contrast. Selecting one recorder per date can remove the sign guarantee.
+
+## Gap timing and opening labels
+
+For [T02](../theories/failed/burst-timing.md), the [replay](burst-timing.md)
+tests whether a pause can reproduce an annotated opening flag. On the
+seven later S19A dates, expect no changed cue flags among 4,235
+forecasts, but 15 changes in the longer history. On May 20 expect
+12 lost flags and a failed agreement test.
+
+## Which timing signs follow from the late windows?
+
+For [T02](../theories/current/lead-window-bounds.md), the [replay](lead-window-bounds.md)
+keeps the original late flags on S19A and May S04 while varying exact
+onset times. The part near a later wearer start must have a shortage
+on 15 of 16 dates. The remaining date gives zero. This also happens
+in May with 19 late starts against 16.93 expected. The signs alone
+cannot settle why whales call. Includes exact bounds, small synthetic
+checks and the clock and coverage sensitivities.
+
+## T02 · Timing and rhythm
+
+[Count measurable returns and check the design limit](tempo-support.md) with CPython 3.13. The upper bound and the example at 82 run without recordings.
 
