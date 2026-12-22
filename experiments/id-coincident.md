@@ -82,6 +82,32 @@ nor the post hoc result establishes who clicked. The next test needs
 independently localized tracks, including unlisted animals, and an
 explicit option to leave one or both names unassigned.
 
+## When one name is missing
+
+A further post hoc check uses the [#1441](id-candidates.md) 0.10 ms
+distance on the full integer peak only. Reject the pair on any tie
+for best total distance or if either distance exceeds 4.41 samples.
+Never substitute a runner-up. For each of the 24 selected pairs remove
+one true name from every training date and then repeat hiding the other.
+Any answer in those trials is a false acceptance.
+
+| Reference | Rule | Trials | Issued | Both right | Wrong pairs |
+|---|---|---:|---:|---:|---:|
+| Other dates | Distinct |24|21|18|3|
+| Other dates | Allow repeats |24|16|13|3|
+| One name hidden | Distinct |48|15|0|15|
+| One name hidden | Allow repeats |48|31|0|31|
+| Earlier only | Distinct |24|9|7|2|
+| Earlier only | Allow repeats |24|10|7|3|
+
+With distinct names, the 15 false accepts all involved hiding 5560
+(11/21) or 5561 (4/14). Removal trials reuse observations and are
+not a sample of new animals. With earlier training, five Jan 23 pairs
+had no history. Both rules withheld all eight pairs involving a new
+name, but all eight involved 5130 on Feb 1. Of 11 earlier-supported
+pairs, both rules named both correctly seven times. Neither control
+supports reliable identification of unfamiliar individuals.
+
 ## Replay
 
 Follow [#1395](id-waveform.md) for the Sharma et al.
@@ -99,3 +125,4 @@ four order credits, three independent joint hits and four post hoc
 credits, followed by peak allowing repeats and supplied-name rank.
 Model order follows the table. Peak has no independent hit
 column. The second pass retains close anchors.
+The final audit prints abstentions, predictions and support strata.

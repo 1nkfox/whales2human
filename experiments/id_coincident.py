@@ -161,3 +161,39 @@ for clean in (True, False):
         print("means", np.mean(daily, axis=0))
         gain = np.subtract(*np.array(daily).T[[1, 0]])
         print("gain", gain.mean(), "omit", (gain.sum()-gain)/(len(gain)-1))
+
+
+def attempt(lag, centers, distinct):
+    # Post hoc abstention. Never substitute the next candidate after a tie.
+    costs = [(abs(lag[0]-u) + abs(lag[1]-v), (a, b))
+             for a, u in centers.items() for b, v in centers.items()
+             if not distinct or a != b]
+    if not costs:
+        return None
+    best = min(costs)[0]
+    winners = [pair for cost, pair in costs if cost == best]
+    if len(winners) != 1:
+        return None
+    pair, = winners
+    if max(abs(x-centers[k]) for x, k in zip(lag, pair)) > 4.41:
+        return None
+    return pair
+
+
+cases = Counter()
+for i, j, a, b in select(links, True):
+    truth = label[i], label[j]
+    lag = features(i, a)[2], features(j, b)[2]
+    for mode in ("full", "earlier", "hide1", "hide2"):
+        mask = g["days"] < day[i] if mode == "earlier" else g["days"] != day[i]
+        if mode.startswith("hide"):
+            mask &= g["y"] != truth[int(mode[-1])-1]
+        centers = {k: np.median(p["peak"][mask & (g["y"] == k)]) for k in set(g["y"][mask])}
+        for distinct in (False, True):
+            guess = attempt(lag, centers, distinct)
+            status = "empty" if not centers else "known" if set(truth) <= centers.keys() else "missing"
+            outcome = "abstain" if guess is None else "exact" if guess == truth else "error"
+            cases[mode, distinct, status, outcome] += 1
+            print("audit", mode, distinct, status, day[i], i, j, truth, guess, outcome)
+for key in sorted(cases):
+    print(key, cases[key])
