@@ -1,0 +1,106 @@
+# Does a fast buzz opening predict movement toward its depth?
+
+22 December 2026 · @SeiOkami with OpenAI Codex · exploratory plan before scoring
+
+Follow [T01](../theories/current/dive-intention.md),
+[the opening test](../theories/failed/buzz-opening.md) and
+[the turn-back test](../theories/failed/buzz-turnback.md).
+A high rate at the start of a feeding buzz may mark a layer worth approaching.
+The strongest rival is ongoing movement through shared prey layers.
+Unlike [#121](https://github.com/DenisSergeevitch/whales2human/pull/121)
+we need no subsequent buzz from B. Unlike [#878](https://github.com/DenisSergeevitch/whales2human/pull/878)
+we test rate within a buzz, holding its timing in the comparison.
+I read these results, [#148](../theories/failed/buzz-strokes.md),
+[#100](../theories/failed/buzz-depth.md) and the source methods, inspected
+headers, coverage and hashes, and replayed the clock audit. No movement
+scores or paired rate and depth outcomes examined for this rule. No
+unseen encounters reserved. These are three previously studied groups.
+
+## Inputs and split
+
+Use the checked [S101B](../SOURCES.md#s101b-buzz-tables) Data Sheet 1
+btab and ltab CSVs and [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+mtab, one view per wearer in each release. Bind both views and all other
+tags, reannotations and overnight samples to their deployment. No partial
+dates or other sources enter the fits. Keep each whale in just one role
+per directed pair. Use the cycle a → b → c → a in 2005 and both directions
+on each 2017 pair. No claim of distinct individuals across years.
+
+| Tag suffix | Deployment date | First to last mtab start, HH:MM on the recorded clock, through midnight | Split |
+| --- | --- | --- | --- |
+| 199a | 2005-07-18 | 11:35–13:13 | fit |
+| 199b | 2005-07-18 | 13:13–02:31 | fit |
+| 199c | 2005-07-18 | 15:27–04:18 | fit |
+| 182a | 2017-07-01 | 17:36–13:43 | test 1 |
+| 182b | 2017-07-01 | 17:36–05:58 | test 1 |
+| 186a | 2017-07-05 | 19:00–11:43 | test 2 |
+| 186b | 2017-07-05 | 23:40–13:29 | test 2 |
+
+Use [recording origins](README.md#norwegian-tag-clocks), including the
+common 2005 offset. Use the tagged intervals in mtab and cut both 2017
+directions at the first scheduled sonar transmission, 00:54 on July 2
+and 08:32 on July 6 ([S101T](../SOURCES.md#s101t-paired-tag-times),
+[2005 fieldwork](../SOURCES.md#s95t-norway-deployment-clocks)).
+Separate instruments and field assignments identify the two tracks.
+Rely on the authors' audited buzzes. No direct arrival, clipping, masking,
+echo, competing whale, tag slip or drift check is possible from summaries
+alone. A marked end can depend on a later pause. This is a retrospective
+forecast at an audited landmark, with no claim of real-time detection,
+sound reception, social intent or approach in three dimensions.
+
+## One decision per B minute
+
+At B's minute start t predict depth_first(t + 60 s) minus depth_first(t),
+positive down. Require t + 60 s by the cutoff, B at least 100 m down,
+three complete previous minutes and finite predictors. Select A's latest
+audited end 30 to under 90 s before t (smallest key on ties). No substitution
+past bad data. Require the buzz within A's mtab span and its mean depth
+at least 20 m from B's current depth. Use [T-280's opening reader](buzz_opening.py)
+for the first full half second within 0.5 s of onset, continuous from onset,
+unique assignment, 10 ms end tolerance, finite nonnegative rate. Require
+the bin finished by t. No B activity restriction. Count unavailable next
+depths separately, by sign of the update. Never impute silence.
+
+- Compare repeating B's last depth change, zero change and ridge on B alone.
+  Use current depth, last three individual one-minute depth changes,
+  previous minute's mean pitch, stroke rate, regular click proportion and
+  buzz count, and the sum of buzz counts over three minutes.
+- Context adds A's mean depth, signed A minus B depth gap, absolute gap,
+  sign of gap, mean vertical speed, log buzz duration, log(1 + RMS dynamic
+  acceleration), square root of pitch variance, opening quality flag
+  and seconds since A ended. Fit depth change and A opening Hz separately
+  by ridge, intercept free of penalty, population scaling on fit data
+  (constant scale 1), slope penalty 30, equal rows. No fitting on 2017.
+- Subtract predicted from observed Hz, clip to ±10 Hz and multiply by
+  0.5 m per Hz and sign of the gap. Add this to context. Thus a 10 Hz
+  excess moves the forecast 5 m toward A's fixed layer. This tests a
+  direction of travel even if B subsequently overshoots. Also reverse it.
+
+## Decision and challenges
+
+Freeze code before opening the two test scores together. Require 40 fit
+rows, 20 test rows per pair, at least five per direction and both signs
+of rate residual per pair. Otherwise inconclusive. Average squared metre
+errors within recipient, then equally across recipients and deployments.
+Retire if the update fails to save 1% against context on **each** pair
+or fails to beat repetition and B alone overall. A candidate must also
+beat 95% of 1,999 cyclic rotations of clipped residuals within direction
+and 250 m A depth band (chronological, seed 148), still improve on each
+pair at ±15 s A clock offsets with reselection, and improve overall for
+high-quality openings and when B was not already moving toward the layer
+in the previous minute. Missing or conflicting guards leave a nominal
+win inconclusive. Rotations test alignment on these tracks only.
+
+Report losses by pair and wearer, leave out each hour together across
+directions, remove each date, compare motion before the cue and at t,
+check earlier vessel cutoffs and bound the gain for **any** nonnegative
+multiplier on the same residual in hindsight. Check unchanged forecasts
+when later records are withheld. Inspect individual errors and independently
+rebuild the main comparison. No new thresholds after seeing outcomes.
+Next seek paired recordings with verified arrivals and independent prey
+observations. No threshold can establish audibility on these tracks.
+
+Run `python3 -I experiments/buzz_depth_pull.py mtab.Rd buzz.zip --test --details`
+with the two unmodified inputs above. Print the count of closer, worse and
+tied forecasts over all scored decisions plus each B minute row, A mark and
+bin, measured change, predictions and squared error saved. Negative is worse.
