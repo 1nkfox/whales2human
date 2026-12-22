@@ -1,6 +1,7 @@
 """Synthetic boundary and history checks. Run from any directory."""
 
 import runpy
+from decimal import Decimal
 from pathlib import Path
 
 code = runpy.run_path(str(Path(__file__).with_name('score.py')))
@@ -14,6 +15,10 @@ def marks(times):
 
 
 def test_windows():
+    marks_us, gaps = code['records']['click_times'](Decimal('3.0'), [Decimal('0.0000003')])
+    assert marks_us == [3*S, 3*S] and gaps == (0,)
+    # The same positive interval can span a tick when the first mark is offset.
+    assert code['records']['click_times'](Decimal('3.0000004'), [Decimal('0.0000003')])[1] == (1,)
     x = [-10*S, -S, -1, 0, 200_000, S, S+1, 10*S, 10*S+1, 11*S, 11*S+1]
     assert code['measures'](x) == (3, 1, 2, 2, 2, 3)
     ref = [2*S, 5*S, 8*S]

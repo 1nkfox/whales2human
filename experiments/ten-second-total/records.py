@@ -2,11 +2,11 @@
 
 import csv
 import hashlib
+from itertools import accumulate, combinations, pairwise
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
-from itertools import combinations
 from pathlib import Path
 
 import xlrd
@@ -43,6 +43,12 @@ def day_of(year, tag):
     return (date(year, 1, 1) + timedelta(days=int(tag[2:5])-1)).isoformat()
 
 
+def click_times(start, intervals):
+    # Round the marks before testing gaps, including sub-microsecond ties.
+    ts = [round(t*S) for t in accumulate(intervals, initial=start)]
+    return ts, tuple(b-a for a, b in pairwise(ts))
+
+
 def tag_rows(root):
     h = manifest('inputs.sha256')['S01/sperm-whale-dialogues.csv']
     sections = defaultdict(set)
@@ -59,11 +65,10 @@ def tag_rows(root):
                 moved[rec] += 1
             role = {'1.0': 1, '0.0': 0, '': None}[r['Focal'].strip()]
             n = int(r['nClicks'])
-            gaps = [Decimal(r[f'ICI{i}']) for i in range(1, min(n, 41))]
+            ts, gaps = click_times(start, (Decimal(r[f'ICI{i}']) for i in range(1, min(n, 41))))
             bad = role is None or n > 40 or any(g <= 0 for g in gaps)
             yield Mark(day_of(int(r['Date'][-4:]), tag), tag, rec, line, role,
-                       round(start*S), round((start+sum(gaps))*S),
-                       tuple(round(g*S) for g in gaps), bad)
+                       ts[0], ts[-1], gaps, bad)
     if moved != {'sw061b002': 74, 'sw061b003': 724, 'sw061b004': 40}:
         raise ValueError(f'Unexpected S01 sections {moved}')
 
