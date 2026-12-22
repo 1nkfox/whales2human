@@ -6,17 +6,21 @@ Clock of two tags: codas with equal click counts and intervals within 2 ms; at l
 A coda of tag B, moved to the clock of tag A, is "listed" if A has a coda with as many clicks within 1 s.
 A coda that two other tags list counts once for A. Band: shallowest depth of A during the coda.
 Only time between the first and last moment of A deeper than 20 m. Exchange: codas less than 120 s apart, cut at band edges.
+Encounter: dates up to 3 days apart. Limits of the mean share per exchange come from every way to draw the encounters again.
+Inputs are checked against inputs.sha256 first.
 """
 import csv
+import datetime
 import re
 import sys
 from collections import defaultdict
-from itertools import permutations
+from itertools import permutations, product
 from pathlib import Path
 
 import numpy as np
 from scipy.io import loadmat
-from scipy.stats import beta
+
+from listing import manifest, verified
 
 HERE = Path(__file__).resolve().parent
 EDGES = (2, 200, 400)
@@ -26,13 +30,14 @@ FINE_NAMES = ("0-0.5", "0.5-1", "1-2", "2-5", "5-50", "50-200", "200-400", ">400
 
 
 def load(folder, table):
+    files = verified(folder, table)
     codas, depth = defaultdict(list), {}
     with open(table, newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             if r["Tag"]:
                 gaps = [float(r[f"ICI{i}"] or 0) for i in range(1, 41)]
                 codas[r["Tag"][2:]].append((float(r["TsTo"]), float(r["Duration"]), int(float(r["nClicks"])), gaps))
-    for f in sorted(Path(folder).glob("sw*prh*.mat")):
+    for f in files:
         m = loadmat(f, variable_names=["p", "fs"])
         depth[re.match(r"sw\d\d_(\d+[a-z])prh", f.name)[1]] = np.nan_to_num(m["p"].ravel().astype(float)), float(m["fs"].squeeze())
     codas = {t: sorted(v) for t, v in codas.items()}
@@ -98,8 +103,25 @@ def exchanges(rs, edges=EDGES):
     return out
 
 
-def exact(k, n):
-    return (beta.ppf(.025, k, n - k + 1) if k else 0.0, beta.ppf(.975, k + 1, n - k) if k < n else 1.0)
+def encounters():
+    """{tag: number of its encounter}, from the year and day in the file names. Dates up to 3 days apart are one encounter."""
+    names = [re.match(r"sw(\d\d)_(\d+)([a-z])prh", name) for _, name in manifest() if name.endswith(".mat")]
+    day = {m[2] + m[3]: datetime.date(2000 + int(m[1]), 1, 1) + datetime.timedelta(int(m[2]) - 1) for m in names}
+    out, n, last = {}, 0, None
+    for tag in sorted(day, key=day.get):
+        n += last is None or (day[tag] - last).days > 3
+        out[tag], last = n, day[tag]
+    return out
+
+
+def limits(groups):
+    """Middle 95% of the mean over exchanges when whole encounters are drawn again: all n**n draws of n encounters.
+    If no exchange of any encounter is listed, all draws give 0. The upper limit is then 1 - .025 ** (1 / n), n encounters all empty."""
+    n = len(groups)
+    if not any(map(sum, groups)):
+        return 0.0, 1 - .025 ** (1 / n)
+    draws = [np.mean(np.concatenate([groups[i] for i in d])) for d in product(range(n), repeat=n)]
+    return tuple(np.quantile(draws, (.025, .975), method="inverted_cdf"))
 
 
 def summary(rs, edges=EDGES):
@@ -121,19 +143,28 @@ if __name__ == "__main__":
     cells = exchanges(main)
 
     print("\nTHE TABLE: each coda once per listening tag")
-    out, dates = [], sorted({r[0][:-1] for r in main})
+    spread = []
+    out, dates, met = [], sorted({r[0][:-1] for r in main}), encounters()
     for k, (h, n) in enumerate(summary(main)):
         ex = [s for (a, b), v in cells.items() if b == k for s in v]
         most = sum(s >= .5 for s in ex)
-        lo, hi = exact(most, len(ex))
+        groups = defaultdict(list)
+        for (a, b), v in cells.items():
+            if b == k:
+                groups[met[a]] += v
+        lo, hi = limits(list(groups.values()))
+        spread.append("  ".join(f"{np.mean(v):.2f} of {len(v)}" for _, v in sorted(groups.items())))
         tags = {a for a, b in cells if b == k}
         date = [(x, y) for x, y in (summary([r for r in main if r[0][:-1] == d])[k] for d in dates) if y >= 10]
-        out.append((NAMES[k], h, n, round(h / n, 2), *(round(f(x / y for x, y in date), 2) for f in (min, max)), len(ex), most, sum(0 < s < 1 for s in ex), round(np.mean(ex), 2), round(lo, 2), round(hi, 2), len(tags), len({a[:-1] for a in tags})))
-        print("  {:8} m  listed {:4} of {:4} = {:.2f}, by date {:.2f} to {:.2f}  exchanges {:2}, at least half listed {:2}, listed in part {:2}, mean share {:.2f}, limits {:.2f} to {:.2f}  tags {:2}  dates {}".format(*out[-1]))
+        out.append((NAMES[k], h, n, round(h / n, 2), *(round(f(x / y for x, y in date), 2) for f in (min, max)), len(ex), most, sum(0 < s < 1 for s in ex), round(np.mean(ex), 2), round(lo, 2), round(hi, 2), len(tags), len({a[:-1] for a in tags}), len(groups)))
+        print("  {:8} m  listed {:4} of {:4} = {:.2f}, by date {:.2f} to {:.2f}  exchanges {:2}, at least half listed {:2}, listed in part {:2}, mean share {:.2f}, limits {:.2f} to {:.2f}  tags {:2}  dates {}  encounters {}".format(*out[-1]))
     with open(HERE / "shares.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow("depth_m listed codas share date_low date_high exchanges exchanges_listed exchanges_in_part mean_exchange_share low high tags dates".split())
+        w.writerow("depth_m listed codas share date_low date_high exchanges exchanges_listed exchanges_in_part mean_exchange_share low high tags dates encounters".split())
         w.writerows(out)
+    print("  mean share per exchange in each encounter, by date:")
+    for name, text in zip(NAMES, spread):
+        print(f"    {name:8} m  {text}")
     print("  fine bands:", line(main, FINE, FINE_NAMES))
 
     print("\nBY LISTENING TAG: codas listed/all (exchanges at least half listed/all)")

@@ -2,10 +2,15 @@ $ measure.py
 ordered pairs with a clock: 078a<078b, 078a<078c, 078b<078a, 078b<078c, 078c<078a, 078c<078b, 090a<090b, 090b<090a, 091a<091b, 091b<091a, 119a<119b, 119b<119a, 133a<133b, 133b<133a
 
 THE TABLE: each coda once per listening tag
-  0-2      m  listed   23 of  305 = 0.08, by date 0.00 to 0.35  exchanges 17, at least half listed  6, listed in part  3, mean share 0.28, limits 0.14 to 0.62  tags  8  dates 5
-  2-200    m  listed  777 of  840 = 0.93, by date 0.12 to 1.00  exchanges 39, at least half listed 36, listed in part 15, mean share 0.91, limits 0.79 to 0.98  tags  9  dates 5
-  200-400  m  listed   38 of   63 = 0.60, by date 0.38 to 1.00  exchanges 11, at least half listed  9, listed in part  0, mean share 0.82, limits 0.48 to 0.98  tags  6  dates 3
-  >400     m  listed    0 of  199 = 0.00, by date 0.00 to 0.00  exchanges 13, at least half listed  0, listed in part  0, mean share 0.00, limits 0.00 to 0.25  tags  5  dates 4
+  0-2      m  listed   23 of  305 = 0.08, by date 0.00 to 0.35  exchanges 17, at least half listed  6, listed in part  3, mean share 0.28, limits 0.00 to 0.48  tags  8  dates 5  encounters 4
+  2-200    m  listed  777 of  840 = 0.93, by date 0.12 to 1.00  exchanges 39, at least half listed 36, listed in part 15, mean share 0.91, limits 0.53 to 1.00  tags  9  dates 5  encounters 4
+  200-400  m  listed   38 of   63 = 0.60, by date 0.38 to 1.00  exchanges 11, at least half listed  9, listed in part  0, mean share 0.82, limits 0.75 to 0.86  tags  6  dates 3  encounters 2
+  >400     m  listed    0 of  199 = 0.00, by date 0.00 to 0.00  exchanges 13, at least half listed  0, listed in part  0, mean share 0.00, limits 0.00 to 0.71  tags  5  dates 4  encounters 3
+  mean share per exchange in each encounter, by date:
+    0-2      m  0.50 of 1  0.00 of 4  0.48 of 9  0.00 of 3
+    2-200    m  1.00 of 10  0.07 of 2  0.93 of 25  1.00 of 2
+    200-400  m  0.86 of 7  0.75 of 4
+    >400     m  0.00 of 5  0.00 of 2  0.00 of 6
   fine bands: 0-0.5 m 13/265  0.5-1 m 4/26  1-2 m 6/14  2-5 m 47/65  5-50 m 358/389  50-200 m 372/386  200-400 m 38/63  >400 m 0/199
 
 BY LISTENING TAG: codas listed/all (exchanges at least half listed/all)
@@ -48,10 +53,22 @@ BLIND SPOT: hours of the listening tag with both tags on a whale, and how many o
 
 $ example.py
 45 dives on 8 tags. Expected share listed, middle (low to high):
-  150 to 30 s before leaving  0.28 (0.14 to 0.62)
-  30 to 150 s after leaving   0.91 (0.77 to 0.98)
-  whole day on the whale      0.32 (0.24 to 0.55)
-If whales call equally often everywhere, the table alone gives, against T-1442 (7 only after, 1 only before; 1.8 at random times):
-  middle rates        'only after' in 76% of one-sided dives, 7 or more of 8 by luck 0.40 | 5.0 dives with a coda after leaving, 7 or more by luck 0.24
-  widest contrast     'only after' in 87% of one-sided dives, 7 or more of 8 by luck 0.73 | 3.9 dives with a coda after leaving, 7 or more by luck 0.10
-  narrowest contrast  'only after' in 55% of one-sided dives, 7 or more of 8 by luck 0.07 | 4.1 dives with a coda after leaving, 7 or more by luck 0.13
+  150 to 30 s before leaving  0.28 (0.00 to 0.48)
+  30 to 150 s after leaving   0.91 (0.54 to 0.99)
+  whole day on the whale      0.32 (0.18 to 0.74)
+If whales call equally often everywhere, the table alone gives, against T-1442 (7 only after, 1 only before; 1.8 of 22 at random times):
+  middle rates
+    exchanges very rare                    'only after' in 76% of one-sided dives, 7 or more of 8 by luck 0.40
+    0.28 per window, as at random times    'only after' in 78% of one-sided dives, 7 or more of 8 by luck 0.44
+    1 per window                           'only after' in 82% of one-sided dives, 7 or more of 8 by luck 0.56
+    against random times: 4.9 dives with a coda after leaving, 7 or more by luck 0.20
+  widest contrast
+    exchanges very rare                    'only after' in 100% of one-sided dives, 7 or more of 8 by luck 1.00
+    0.14 per window, as at random times    'only after' in 100% of one-sided dives, 7 or more of 8 by luck 1.00
+    1 per window                           'only after' in 100% of one-sided dives, 7 or more of 8 by luck 1.00
+    against random times: 2.8 dives with a coda after leaving, 7 or more by luck 0.02
+  narrowest contrast
+    exchanges very rare                    'only after' in 53% of one-sided dives, 7 or more of 8 by luck 0.05
+    0.32 per window, as at random times    'only after' in 53% of one-sided dives, 7 or more of 8 by luck 0.05
+    1 per window                           'only after' in 54% of one-sided dives, 7 or more of 8 by luck 0.06
+    against random times: 3.5 dives with a coda after leaving, 7 or more by luck 0.05

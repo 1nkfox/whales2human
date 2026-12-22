@@ -10,14 +10,16 @@
 
 Two tags on one date hear many of the same calls. For each call listed on the second tag we ask if the first tag lists it too.
 
-| Depth of the wearer | Calls listed | By date | Exchanges at least half listed | **Mean share per exchange** |
-| --- | ---: | ---: | ---: | ---: |
-| 0 to 2 m | 23 of 305, 8% | 0 to 35% | 6 of 17 (limits 14 to 62%) | **.28** |
-| 2 to 200 m | 777 of 840, 93% | 12 to 100% | 36 of 39 (79 to 98%) | **.91** |
-| 200 to 400 m | 38 of 63, 60% | 38 to 100% | 9 of 11 (48 to 98%) | **.82**, see below |
-| deeper than 400 m | 0 of 199 | 0% | 0 of 13 (0 to 25%) | **0**, see below |
+| Depth of the wearer | Calls listed | By date | Exchanges at least half listed | **Mean share per exchange** | Limits of that mean | Encounters |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 to 2 m | 23 of 305, 8% | 0 to 35% | 6 of 17 | **.28** | 0 to .48 | 4 |
+| 2 to 200 m | 777 of 840, 93% | 12 to 100% | 36 of 39 | **.91** | .53 to 1 | 4 |
+| 200 to 400 m | 38 of 63, 60% | 38 to 100% | 9 of 11 | **.82**, see below | .75 to .86, too narrow | 2 |
+| deeper than 400 m | 0 of 199 | 0% | 0 of 13 | **0**, see below | 0 to .71 | 3 |
 
-Eleven tags, five dates, 2014 to 2016. An exchange is a run of calls with gaps under 120 s. Exchanges are mostly listed whole or not at all, so they are the better unit. The limits treat them as independent, and they are not quite. "By date" uses dates with ten calls or more.
+Eleven tags, five dates, 2014 to 2016. An exchange is a run of calls with gaps under 120 s. Exchanges are mostly listed whole or not at all, so they are the better unit.
+
+The limits are the middle 95% of the mean when whole encounters are drawn again. 31 March and 1 April 2015 (090 and 091) are one encounter, because dates up to 3 days apart are joined. So few encounters give only a rough range, and two give one that is far too narrow. Below 400 m no exchange is listed in any of three encounters. The upper limit there is the largest share that would still leave three encounters empty in 2.5% of cases. An earlier version of this page gave narrower limits. They were for another quantity, the share of exchanges at least half listed, and counted exchanges as independent. "By date" uses dates with ten calls or more.
 
 | Tag | 0 to 2 m | 2 to 200 m | 200 to 400 m | Deeper than 400 m |
 | --- | ---: | ---: | ---: | ---: |
@@ -47,14 +49,18 @@ expected(depth)    # middle, low, high for calls spread evenly over the series
 
 | Window | Expected share listed |
 | --- | ---: |
-| 150 to 30 s before leaving | .28 (.14 to .62) |
-| 30 to 150 s after leaving | .91 (.77 to .98) |
-| The whole day on the whale | .32 (.24 to .55) |
+| 150 to 30 s before leaving | .28 (0 to .48) |
+| 30 to 150 s after leaving | .91 (.54 to .99) |
+| The whole day on the whale | .32 (.18 to .74) |
 
-- **Before against after.** If whales called equally often in both windows, the table alone would put 76% of the one-sided dives on the side "after". Seven or more of eight then comes up by luck in 40% of cases, not 3.5%. With the limits least favourable to this view it is 7%.
-- **After against random times.** T-1442 expected 1.8 dives at random times and saw 7. If calls were spread evenly over the day and only the table differed, we would expect 4 to 5, and 7 or more in 10 to 24% of cases. Whales may simply call less when deep. If so, less is missing there and this correction is too large.
+T-1442 counts windows that hold any listed call, not calls. So the example lets exchanges arrive at random, equally often everywhere, each listed whole or not at all, and asks which windows then hold something. Their rate, .28 per window, is the one that gives the 1.8 of 22 windows T-1442 expects at random times.
 
-This does not refute T-1442. It says that the tables cannot carry it, as [#1630](https://github.com/DenisSergeevitch/whales2human/pull/1630) found by planting known answers.
+- **Before against after.** The table alone would put 78% of the one-sided dives on the side "after". Seven or more of eight then comes up by luck in 44% of cases, not 3.5%. With one exchange per window it is 82% and 56%. With the limits least favourable to this view it is 53% and 5%.
+- **After against random times.** T-1442 saw 7 dives with a call after leaving. If only the table differed, we would expect 3 to 5, and 7 or more in 2 to 20% of cases. Whales may simply call less when deep. If so, less is missing there and this correction is too large.
+
+An earlier version compared single calls instead of windows and gave 76% and 40%.
+
+This does not refute T-1442. It says that these tables may produce its before-and-after contrast without any change in calling, as [#1630](https://github.com/DenisSergeevitch/whales2human/pull/1630) found by planting known answers.
 
 **Other uses.** Leave out moments above 2 m from the calls *and* from the moments they are compared with. If they must stay, put `share(depth)` in the baseline and repeat with the low and the high column.
 
