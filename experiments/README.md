@@ -32399,6 +32399,26 @@ scores and 261 matches in the second calculation. The last line gives
 returning B CSV lines, warning, break, rotated warning and the three
 probabilities in score order. No manual coding.
 
+**Follow-up on other dates.** [Plan](mismatch-risk/transfer-plan.md) ·
+[Results](../theories/failed/mismatch-risk.md#false-alarms-on-other-dates).
+Continue with the same S01 file and the 27 pinned
+[S04](../SOURCES.md#s04-may-recordings) sheets. Use a virtual environment.
+
+```sh
+python3 -m pip install xlrd==2.0.2
+mkdir -p "$D/S04"
+awk -F '\t' '$1=="S04" {print $3, $4}' experiments/lead-runs/inputs.tsv |
+while read -r name url; do curl -fsSL "$url" -o "$D/$name" || exit 1; done
+python3 -I experiments/mismatch-risk/transfer.py "$D/S01.csv" "$D" --rows > "$D/transfer.txt"
+python3 -I experiments/mismatch-risk/check.py "$D/S01.csv" "$D/transfer.txt" --later
+```
+
+Expect 68 matching later S01 cases, 28 false alarms vs 27 expected,
+5 misses vs 13/3 and exact tail 17/18. S04 gives 76 cases, 23 vs
+24.147727 false alarms. Each `case` gives excerpt, B and A roles
+(S04 1 focal, 2 other), three row locators, warning, break, offsets
+warning and group size. The original files stay outside the checkout.
+
 ## Azores dive breaks
 
 [Plan](azores-angles-plan.md) · [Results and controls](../theories/failed/azores-angles.md)

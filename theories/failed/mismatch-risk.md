@@ -6,6 +6,7 @@ Yet adding this warning to the returning voice's rhythm and turn timing
 raised mean probability error from **0.060890 to 0.062086**. Even choosing
 the best weight in hindsight could save only 0.000057 against a target of
 0.005. These are anonymous click sequences on reused Dominica recordings.
+The [false-alarm advantage failed on other dates](#false-alarms-on-other-dates).
 
 @mansurkadimov with OpenAI Codex · 22 December 2026 · [#1305](https://github.com/DenisSergeevitch/whales2human/pull/1305) ·
 [Shared rhythm](../current/shared-rhythm.md) ·
@@ -130,3 +131,87 @@ individual identity or meaning. Next, use fresh synchronized tags with
 independently localized arrivals and compare actual A with controls
 matched on B's opening, call history, local activity and movement to
 see whether the reduction in false alarms survives.
+
+## False alarms on other dates
+
+**The reduction did not transfer.** Of 59 stable returns, 28 triggered
+false alarms against 27 expected with misplaced openings. A second
+calculation matched all 68 scored turns. The [plan](https://github.com/mansurkadimov/whales2human/blob/8f5506990fdbe4005a85dfed8a6ef713a7d3096a/experiments/mismatch-risk/transfer-plan.md)
+was committed before scoring these dates. [Replay](../../experiments/README.md#opening-mismatch-risk).
+These dates are new to this prediction, already studied by others.
+
+At B2 use the same binary warning, without fitting a probability.
+A warning without a break is a false alarm. A break without a warning
+is a miss. Compare with all cyclic shifts of A's first gap in each
+excerpt and ordered role pair, including the original pairing.
+Keep B's complete history fixed. For each date divide expected minus
+actual false alarms by stable returns. Average dates with denominators
+equally. Positive values favor the real pairing.
+
+| Sample | False alarms / stable | Expected | Saved, pp | Misses / breaks | Expected misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original seven dates | 86/230 | 100.60 | +4.19 | 10/31 | 9.70 |
+| Other six S01 dates | 28/59 | 27.00 | −0.93 | 5/9 | 4.33 |
+| Two S04 dates | 23/47 | 24.15 | +2.44 | 7/29 | 6.53 |
+| Same S04, focal B only | 6/15 | 5.88 | −0.57 | 4/21 | 4.29 |
+
+The original pooled saving was 6.35 points. Equal date weighting
+limits the influence of March 2. Counts in both tables are pooled.
+
+### Where the comparison can change
+
+[Sharma et al. S01](../../SOURCES.md#s01-dominica-dialogues), remaining six
+dates from [F04](dive-state.md), one receiver per date. No other views or
+sw103a. Last two dates in the table use [Gubnitsky et al. S04](../../SOURCES.md#s04-may-recordings)
+on a separate panel. REC start ranges in seconds rounded for display,
+or number of retained sheets. Variable counts stable turns whose flag
+can change when A rotates.
+
+| Date | Tag | Excerpts and start span | Rows | False / stable | Expected | Variable | Miss / break |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2015-04-01 | 091a | 13, 6775–15198 | 119 | 10/23 | 9.33 | 4 | 2/3 |
+| 2015-04-07 | 097a | 3, 485–689 | 44 | 1/8 | 1 | 2 | 0/0 |
+| 2015-04-10 | 100b | 5, 97–19114 | 173 | 9/19 | 8.67 | 4 | 3/3 |
+| 2016-04-24 | 115b | 2, 50–237 | 45 | 2/2 | 2 | 0 | 0/3 |
+| 2016-05-12 | 133a | 8, 7733–27821 | 52 | 0/0 | 0 | 0 | 0/0 |
+| 2016-05-13 | 134a | 5, 14–472 | 42 | 6/7 | 6 | 0 | 0/0 |
+| 2018-05-20 | 140a/b | 9 sheets | 259 | 17/24 | 17.61 | 6 | 4/22 |
+| 2018-05-23 | 143a | 8 sheets | 140 | 6/23 | 6.54 | 8 | 3/7 |
+
+Only 10 stable turns could change on three later S01 dates. The sample
+floor passed, but the saving missed +3 points. Dropping one scored
+date gave −1.16 to −0.44 points, including −0.44 without April 1.
+Under independent uniform cyclic offsets, the exact fraction giving as
+few or fewer false alarms by equal-day rate was 17/18. We convolved
+integer counts and checked by direct enumeration after dropping constant
+groups. Nine breaks fell short of ten for the miss guard. Only one
+of those nine flags could change. This cannot settle the size of a
+biological effect or rule out a smaller benefit.
+
+For example, on April 10, lines 2957–2959, A opened at 36.65 ms
+and B at 35.65 ms. B then took 50.52 ms. The warning missed the
+change. Two of three offsets warned. At lines 2983–2985 A opened at
+221.62 ms and B at 89.15 ms, then 85.24 ms. Only the actual pairing
+gave a false alarm.
+
+S04 has two dates. Their savings were +2.53 and +2.36 points,
+exact lower tail .285 together. Focal zero may pool several callers.
+Restricting B to the annotated focal role left only five variable
+stable returns, all on May 23. Using only adjacent A openings without
+wraparound gave +0.09 points on later S01, +1.09 on S04 and zero for
+focal B. There were 14, 5 and 3 singleton turns respectively. These
+comparisons cannot distinguish a shared local rhythm from a response.
+
+### Exclusions
+
+Among 475 later S01 starts, 68 lacked history, 208 failed roles, 25 had
+short prefixes, 4 tied starts, 24 late starts, 64 failed order and 12
+had competing marks. Both contested outcomes were flagged (2678, 2986).
+No late or missing outcomes. For S04 follow [#1240](../../experiments/older-rhythm/sources.md)
+and the launch exclusions. Of 27 verified workbooks, eight with blank
+roles and two disputed sheets lost 243 and 116 rows. Among 399 retained
+starts the same seven exclusions were 34, 200, 16, 0, 21, 50 and 2.
+All 76 issued had scored outcomes. No join across worksheets, no
+independent animal assignment and no inferred silence. A stronger test
+needs localized pairs with varied openings in the same bout, where
+changing A can actually change the warning.

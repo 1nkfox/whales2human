@@ -4,6 +4,8 @@ import hashlib
 import math
 import random
 import sys
+from fractions import Fraction
+from itertools import product
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import fmean
@@ -12,6 +14,8 @@ path = Path(sys.argv[1])
 assert hashlib.sha256(path.read_bytes()).hexdigest() == (
     "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2")
 tags = "sw106a sw114b sw119b sw061b sw078a sw085a sw090a".split()
+if "--later" in sys.argv:
+    tags = "sw091a sw097a sw100b sw115b sw133a sw134a".split()
 NS = 1_000_000_000  # nanoseconds per second
 calls = {}
 by_rec = defaultdict(list)
@@ -56,6 +60,41 @@ for rec, starts in by_rec.items():
 def mismatch(k, source):
     first, cue = data[k][1][0], data[source][2]
     return int(first*4 >= cue*5 or cue*4 >= first*5)
+
+
+def check_later():
+    """Verify the later scored rows and brute-force distinct offset combinations."""
+    cases = {}
+    for line in Path(sys.argv[2]).read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("case ") and line.split()[1][:6] in tags:
+            _, rec, b, a, h, i, k, flag, y, hits, n = line.split()
+            cases[int(k)] = (rec, b, a, *map(int, [h, i, flag, y, hits, n]))
+    assert data.keys() == cases.keys()
+    stable = Counter(v[0] for v in data.values() if not v[3])
+    actual = Counter()
+    expected = Counter()
+    offsets = []
+    for key, group in groups.items():
+        for k in group:
+            tag, _, _, y, h, i = data[k]
+            hits = sum(mismatch(k, j) for j in group)
+            assert cases[k] == (*key, h, i, mismatch(k, k), y, hits, len(group))
+            actual[y] += mismatch(k, k) != y
+            expected[y] += Fraction(hits if not y else len(group)-hits, len(group))
+        if stable[tag]:
+            values = [sum(mismatch(k, j) for k, j in zip(group, group[r:]+group[:r])
+                          if not data[k][3]) for r in range(len(group))]
+            if len(set(values)) > 1:
+                offsets.append([Fraction(v-values[0], stable[tag]) for v in values])
+    margins = [sum(combo)/len(stable) for combo in product(*offsets)]
+    print("matched", len(data), "false alarms", actual[0], expected[0],
+          "misses", actual[1], expected[1], "saved pp", 100*fmean(margins),
+          "tail", Fraction(sum(m <= 0 for m in margins), len(margins)))
+
+
+if "--later" in sys.argv:
+    check_later()
+    sys.exit()
 
 
 def probability(k):
