@@ -2671,3 +2671,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1596](https://github.com/DenisSergeevitch/whales2human/pull/1596) · No discovery changed. [T-1596 · Depth band exit](theories/failed/buzz-band-exit.md) lost to movement and buzz history on three of four transfer dates.
 
+2026-12-22 · [#1741](https://github.com/DenisSergeevitch/whales2human/pull/1741) · No discovery changed. [T-1741](theories/current/count-surprise.md) missed the gain target on reused dates. A positive mismatch warning received zero weight in every fold. No listener check passed.

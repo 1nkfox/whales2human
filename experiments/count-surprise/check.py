@@ -100,7 +100,7 @@ def examples(csv_file, folder):
                 yield day, (b.line, a.line, y.line), int(len(y.marks) != n), x
 
 
-def predict(train, y, test):
+def predict(train, y, test, bounded=False):
     if y.min() == y.max():
         return np.full(len(test), y.mean())
     keep = np.ptp(train, axis=0) > 0
@@ -118,6 +118,15 @@ def predict(train, y, test):
         value = (np.logaddexp(0, z)-y*z).sum() + 5*(penalty @ penalty)
         return value, x.T @ (expit(z)-y) + 10*penalty
 
+    if bounded:
+        # Post hoc directional check. Last column is the standardized mismatch.
+        assert keep[-1]
+        bounds = [(None, None)]*(x.shape[1]-1) + [(0, None)]
+        result = minimize(objective, np.zeros(x.shape[1]), jac=True, method="L-BFGS-B",
+                          bounds=bounds, options={"ftol": 1e-14, "gtol": 1e-9})
+        if not result.success:
+            raise RuntimeError(result.message)
+        return expit(design(test) @ result.x), result.x[-1]
     result = minimize(objective, np.zeros(x.shape[1]), method="BFGS", jac=True,
                       options={"gtol": 1e-9})
     if np.max(abs(result.jac)) > 1e-5:
@@ -133,6 +142,13 @@ if __name__ == "__main__":
     for d in sorted(set(days)):
         test = np.array(days) == d
         estimates = np.array([predict(m[~test], y[~test], m[test]) for m in (x[:, :-1], x)])
+        constrained, slope = predict(x[~test], y[~test], x[test], bounded=True)
+        fitted = predict(x[~test, :-1], y[~test], x[~test, :-1])
+        z = x[~test, -1]
+        derivative = ((z-z.mean())/z.std()) @ (fitted-y[~test])
+        print("constraint", d, "derivative", round(derivative, 6), "slope", slope,
+              "loss", np.mean((constrained-y[test])**2),
+              "max probability change", max(abs(constrained-estimates[0])))
         for i, p in zip(np.flatnonzero(test), estimates.T):
             print("case", d, *ids[i], y[i], *(f"{v:.9f}" for v in p))
         loss = np.mean((estimates-y[test])**2, axis=1)
