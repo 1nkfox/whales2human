@@ -40,5 +40,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-187 · Energy within a click](third-pulse.md) | Independent seven-click codas recorded from multiple directions with caller orientation. |
 | [T-12 · Following a heard coda](heard-coda.md) | Tagged encounters outside S01 where the listener wears the tag. An inconclusive time-mirror test is already scored. |
 | [T-64 · Turns after a coda bout at the 2023 birth](birth-listeners.md) | Recorder start times for the birth audio from Project CETI, aligned to the drone clock and checked independently, plus the guestbook-gated drone tracks. The test is fixed and unscored. |
+| [T-105 · Entries between clicks](entry-phase.md) | Inconclusive. Test whether missed overlaps affect the timing with independently tracked voices. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

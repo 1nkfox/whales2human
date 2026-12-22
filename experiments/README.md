@@ -4450,6 +4450,30 @@ line numbers including the header in the count. The two miss columns use
 0.5 for the baseline and updated forecasts. A suspect match compares
 openings across roles. Overlap uses the end of the triggering call.
 
+## Entry phase
+
+[T-105](../theories/current/entry-phase.md) uses Python 3.11+ and the unchanged
+[S01](../SOURCES.md#s01-dominica-dialogues) file from [Start with one file](#start-with-one-file).
+For the four transfer dates use the [S04](../SOURCES.md#s04-may-recordings)
+launch worksheets listed above for sw140b and sw143a (all 23, including
+the ones the script excludes), [S05](../SOURCES.md#s05-birth-encounter)
+and the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV.
+Only sw103a (12 April 2016) enters from S19A.
+Keep the inputs outside the checkout. Use the environment with xlrd 2.0.2
+from [Dive forecasts](#dive-forecasts) for transfer.
+
+```sh
+python3 -I experiments/entry_phase.py "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged.csv"
+.venv/bin/python -I experiments/entry_phase.py "$D/S01/sperm-whale-dialogues.csv" --cases --transfer "$D/retagged.csv" "$D/S04" "$D/S05/Haifa_annotations.csv"
+```
+
+Expect 40 development returns (+0.034225 bits vs +0.090187 at 0.8P)
+and 35 transfer returns (−0.166185 bits). Case lines show group, prior
+B, A and next B source rows (header = 1), period and delay in ms, two
+densities per ms, gain in bits, potential copy and third-click accuracy.
+A negative gain is a miss. No manual reassignment. Tested on Python 3.13.14.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
@@ -5956,4 +5980,36 @@ curl -sS -fL --retry 3 --fail-early "$W/[1204-1422].wav" -o "$D/S07/#1.wav"
   0.032252° rounded up for selective refits at 256 intervals. The replay
   also prints bounds with 1 and 4,096 intervals and checks them against
   direct fits including 200 seeded mixtures per date.
+
+## Turn reversal
+
+[T-103 results](../theories/failed/turn-reversal.md) · [Plan before scoring](turn-reversal-plan.md) · [Replay script](turn_reversal.py)
+
+Use Python 3.11 (tested with 3.11.9), NumPy 1.26.4 and SciPy 1.16.2. Download these eight processed files from [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture) into `$D/S06` outside the checkout. This is the only manual data step. The replay checks the [seven development hashes](inputs.sha256), the separate sensor file and the [S19A CSV](../SOURCES.md#s19a-retagged-deployment). No manual relabeling is needed.
+
+| Stage | Files |
+| --- | --- |
+| Development | `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119bprh10.mat`, `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`, `sw15_090bprh10.mat` |
+| Separate day, now scored | `sw16_103aprh10.mat` |
+
+From the clone root in a POSIX shell, set up the external directory and environment, place the sensor files as above and run the final command.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 -m venv "$D/turn-env"
+"$D/turn-env/bin/python" -m pip install numpy==1.26.4 scipy==1.16.2
+"$D/turn-env/bin/python" -I experiments/turn_reversal.py "$D/retag.csv" "$D/S06" --details --transfer
+```
+
+Omit `--transfer` for the seven development deployments alone. Expect **44 reversals in 322 forecasts on six dates**, with 142 larger squared errors after adding the cue. Date-balanced Brier scores are 0.26803886 and 0.26600203. Whole-date flips give 11/64 and within-date rotations 286/999. Without the single-case date expect 0.15584904 and 0.15578189. The separate 12 April 2016 tag has 0/3 reversals, 0.01470841 and 0.01396973. This previously studied day is now spent for T-103 too.
+
+`--details` prints a reason for each excluded incoming mark and both predictions for each accepted row. The S19A header counts as row one. Ticks are tenths of a second. The first two heading steps are signed in degrees. The future column has been multiplied by the direction of the prior turn, so values ≤−3 are reversals. `continuing` and `distinct` mark the two planned checks. `worse` flags higher squared error with the cue. Truncated marks overlap other counts. Rotations use NumPy's default generator with seed zero and allow zero shifts.
+
+For a direct check on row 3228 use tick 100093 in sw14_106a. Average unit vectors from the five heading samples immediately before ticks 100053, 100073, 100093 and 100133. The three successive angular changes should be −1.41°, −2.28° and +25.73°. Also compare ticks 100083 and 100093 to see why the last second matters.
+
+## Rapid impulses before contact
+
+[GUDBK tests and reproduction](../theories/failed/gudbk.md) compare first contact with two earlier windows. See the [plan](gudbk-plan.md), [audit replay](gudbk.py) and [remote waveform screen](gudbk_audio.py).
 
