@@ -113,6 +113,9 @@ def error(refs, target, mode, rate=4, middle=False, sign=1):
     group = sorted([*refs, target], key=lambda z: z[0].start)
     k = len(group)
     eye = np.eye(2*k+1)
+    # Post hoc opportunity check, independent of the target lag.
+    minimum = mode == 'min-D'
+    center = lag(refs[0] if minimum else target, middle)
     constraints = []
     for i,z in enumerate(group):
         c,d,e = eye[i], eye[i+k], eye[-1]
@@ -120,7 +123,9 @@ def error(refs, target, mode, rate=4, middle=False, sign=1):
             dt = (z[0].start-group[i-1][0].start)/SEC
             for v, limit in ((c-eye[i-1], 0.05), (d-eye[i+k-1], rate)):
                 constraints.extend([(v, dt*limit), (-v, dt*limit)])
-        obs = lag(z, middle)-lag(target,middle)
+        if minimum and z == target:
+            continue
+        obs = lag(z, middle)-center
         model = mode if z == target else credit(z)
         if model == 'base':
             continue
@@ -131,8 +136,9 @@ def error(refs, target, mode, rate=4, middle=False, sign=1):
             pred = c + (1 if model == 'A' else -1)*sign*d
             constraints.extend([(pred-e, obs), (-pred-e, -obs)])
     a,b = zip(*constraints)
-    fit = linprog(eye[-1], A_ub=a, b_ub=b,
-                  bounds=[(None,None)]*k+[(0,None)]*(k+1), method='highs')
+    objective = eye[k+group.index(target)] if minimum else eye[-1]
+    bounds = [(None, None)]*k + [(0, None)]*k + [(1, 1) if minimum else (0, None)]
+    fit = linprog(objective, A_ub=a, b_ub=b, bounds=bounds, method='highs')
     if not fit.success:
         raise ValueError(fit.message)
     return fit.fun
@@ -146,11 +152,19 @@ def score(data, marked, rate=4, middle=False, primary=False, details=False):
         a,b = q
         status = ('B absent' if (b.tag,b.rec) not in marked else
                   'A absent' if (a.tag,a.rec) not in marked else 'both marked')
+        if not middle:
+            least = error(refs, q, 'min-D', rate)
+            group = 'target' if label == 'N' else 'masked'
+            counts[group+' min D zero'] += least <= 1e-7
+            counts[group+' min D above 1 ms'] += least > 1+1e-7
+            if details:
+                print('minimum D at 1 ms', a.line, b.line, least)
         errs = [error(refs,q,m,rate,middle) for m in ('base','free','A','B')]
         base, free, x, y = errs
         assert base <= free+1e-6 and free <= min(x,y)+1e-6
         if label != 'N':
             counts['masked'] += 1
+            counts['masked opposite fits'] += (y if label == 'A' else x) <= 1+1e-7
             counts['masked true fails'] += (x if label == 'A' else y) > 1+1e-7
             counts['masked both fail'] += min(x,y) > 1+1e-7 and free <= 1+1e-7
         else:

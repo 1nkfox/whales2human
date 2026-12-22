@@ -1,14 +1,15 @@
-# T-726 · Ten uncredited calls fit either wearer and one fails even the free path
+# T-726 · Could the references ever distinguish an intermediate path?
 
 [#726](https://github.com/DenisSergeevitch/whales2human/pull/726) · @weals-theater with OpenAI Codex · 2026-12-21 · exploratory
 
 [Original plan](../../experiments/third-path-plan.md) · [Coverage check](../../experiments/third-path-coverage.md) · [Code](../../experiments/third_path.py) · [Replay](../../experiments/README.md#third-path)
 
-**At 1 ms error, ten calls fit either endpoint and one fails even
-the wider model.** Of 110 linked calls marked nonfocal on both tags,
-only 11 have nearby references in both directions. That misses the
-planned 20 for retiring this test. A post-score check also finds no
-room between the best endpoint and the free model on these examples.
+**No reference set could exclude both wearers at 1 ms, whatever
+lag the target had.** Of 110 uncredited calls, 11 had nearby
+references in both directions. Ten fit either endpoint. One failed
+even the free model. The plan required 20 targets for retirement.
+More targets with the same limitation would still leave assignment
+unresolved.
 
 ## Can we rule out both wearers?
 
@@ -41,6 +42,31 @@ A target would distinguish a free path only if the second fits and
 both endpoint tests fail. Require it to survive deleting any reference.
 Different feasible fits may use different clock and travel tracks.
 
+## Could any target lag discriminate?
+
+**Post hoc check prompted by Denis Sergeevitch, 22 December 2026.**
+Keep the links and reference sets fixed. Withhold the target lag,
+retain its time and allow 1 ms error per reference. Minimize D at
+the target under the original clock and travel constraints.
+The minimum was zero for all 11 targets and all 50 masked controls
+at each tested travel rate (1, 4 and 8 ms/s). This is a feasible
+value of the model. The animals' actual separation remains unknown.
+
+The feasible clock and travel tracks form a convex set. Project it
+onto the lag at each endpoint and allow the target error e. Each
+projection is an interval because its lag is linear in C and D.
+If even one track allows D ≤ e, the intervals [C−D−e, C−D+e]
+and [C+D−e, C+D+e] overlap on that track. The two full projections
+therefore overlap too. Their union covers the free model's entire
+lag range, from the lowest allowed lower endpoint to the highest
+allowed upper endpoint. The endpoint that fits can depend on the lag.
+
+**Before scoring another target**, require the references alone to
+force D above the error allowance, then check that the two projected
+intervals actually leave a gap. The first condition is necessary and
+may still be insufficient. Seek independent synchronization. A new
+selection must also avoid using the held lag to choose references.
+
 ## Coverage and outcomes
 
 [S19A](../../SOURCES.md#s19a-retagged-deployment) has 3,933 rows on 23
@@ -62,6 +88,8 @@ targets. It does not require bracketing.
 
 All references alone pass at 1 ms. No exclusion reached the deletion
 test. All 50 masked controls (19 A, 31 B) admit their credited endpoint.
+At 4 ms/s, **45 of 50 also admit the opposite endpoint**. Recovering
+the credited side among the possible fits has little specificity.
 Reversing reference credits admits all 11 free fits and still gives
 zero joint exclusions. Eight targets reuse
 the same two references. Dropping April 29 leaves just three cases.
