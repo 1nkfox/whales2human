@@ -18661,3 +18661,16 @@ Expect (28, 4, 11) for three peers and (35, 6, 23) without the cap.
 Details print source line numbers, candidate differences and one solution
 at each extreme. Different optimal examples can have the same score.
 
+## Shape spread by individual code
+
+[T-846](../theories/failed/code-spread.md) uses the original [S01](../SOURCES.md#s01-dominica-dialogues) historical table and Python 3.11+.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+python3 -I experiments/code_spread.py "$D/S01/DominicaCodas.csv"
+```
+
+Expect 45 target cells and 21 dates. Errors (own, others, both) are .010296, .014497, .009663. Cell lines give date, unit, type, code, count, observed spread and three predictions. Day lines give date, count and three errors. Omission lines give excluded date or unit, remaining cells and two savings (others or both minus own). The minimum-five, duplicate-restored and 1+1+3 checks follow. No manual steps.
+
