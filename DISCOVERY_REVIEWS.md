@@ -8,6 +8,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599). No discovery changed and the progress bar is unchanged. 3,077 Pacific calls on 55 days were restored to [the last-gap test](theories/current/last-gap.md). Its answers are the same.*
 
+*Reviewed 2026-12-22 in [#1605](https://github.com/DenisSergeevitch/whales2human/pull/1605). No discovery changed and the progress bar is unchanged. [Common calls](theories/failed/worn-words.md) are not shown to be shorter than rare ones of the same type.*
+
 *Reviewed 2026-12-22 in [#1471](https://github.com/DenisSergeevitch/whales2human/pull/1471). No discovery changed. A correction gives 223 calls without a place name on three dates to Dominica in the [weekend repeat](theories/failed/weekend.md). Its verdict is the same.*
 
 *Reviewed 2026-12-22 in [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479). No discovery changed and the progress bar is unchanged. [First and last calls of a day](theories/failed/greeting.md) are not shown to be of a special type. The last three are rarer in both seas, but the result depends on how untyped calls are counted, so it stays open. More repeats at the end of Pacific days did not repeat in the Mediterranean.*
