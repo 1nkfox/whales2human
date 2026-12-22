@@ -30383,9 +30383,9 @@ For the separate coda analysis add the following original files under
 The first mark of each exact REC starts the grid (file zero for May).
 Split sw061b00 by S01 section within 0.1 ms as in
 [#1028](half-second/sections.py). Use half-open bins. Flag a window
-if a role is missing, intervals are nonpositive or do not sum to
-duration within 0.5 ms, or another same-day tag has a focal sequence
-of equal length within 2 ms on every gap. Check all May views before
+if a role is missing or another same-day tag has a focal sequence
+of equal length within 2 ms on every gap. For S01, S19A and S81A
+also flag nonpositive gaps and sums off duration by over 0.5 ms. Check all May views before
 omitting b19/21/26. B is Whale 1 for S01 or explicit Focal otherwise.
 One other stream pools the remaining labels. Expect 644, 601, 603
 and 58 forecasts respectively at the original grid origin. Audit

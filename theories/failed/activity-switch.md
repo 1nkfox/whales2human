@@ -28,9 +28,10 @@ to 1 in the first case. Also test the converse after B had 11.
 
 [#368](buzz-direction.md) tested further starts, [#613](buzz-order.md)
 compared the order of two minutes and [#1006](buzz-timing.md) predicted
-which of two minutes B would start in. Here we hold A's final state
-and recent count fixed, include both increases and decreases, and
-require a stable recent B. The pre-cue drift in
+which of two minutes B would start in. [#1208](../current/buzz-placement.md)
+looked at placement within a dive on the same recordings. Here we hold
+A's final state and recent count fixed, include both increases and
+decreases, and require a stable recent B. The pre-cue drift in
 [#1209](https://github.com/DenisSergeevitch/whales2human/pull/1209)
 motivated this timing question. No claim that these are new observations.
 
@@ -145,6 +146,14 @@ coverage, which can select the final minutes of a conversation.
 | [S19A](../../SOURCES.md#s19a-retagged-deployment) | 3,933 | 14 | 601 | 78 | 0.128074 | 0.130362 | +0.001963 |
 | [S81A](../../SOURCES.md#s81a-april-annotations) | 3,948 | 14 | 603 | 79 | 0.130522 | 0.132921 | +0.002195 |
 | [S04](../../SOURCES.md#s04-may-recordings) | 847 | 2 | 58 | 20 | 0.277446 | 0.273867 | +0.000361 |
+
+Marks include every input view. Removing three repeated May views
+excluded 89 marks before scoring. In table order the original grids
+had 4,391, 4,287, 4,290 and 1,067 candidate windows. Unclear or
+disputed credits excluded 87, 219, 246 and 297. The same eligibility
+rules as in Norway then removed changing B, matching A and cases
+without an order comparison. Even two windows can carry a full
+date's weight (S01 sw114).
 
 The first three tables reuse 2014–16 encounters. Do not sum them.
 All three gains reverse sign with the bin origin. May 20 and 23,
