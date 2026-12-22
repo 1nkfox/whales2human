@@ -106,5 +106,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · A second click table](second-table.md) | Two searches found the same five peaks and grouped them differently. Test whether the arrivals share one source on independent receivers. |
 | [T-625 First-day tempo](field-season.md) | Test the archived 10.73% improvement on new years outside Galápagos with matched sampling effort. |
 | [T-626 Archive precision](grid-trace.md) | Compare independent annotations of identical audio at native and common precision. |
+| [T-21 · One moved click](one-click-edit.md) | One edit per call failed on the three-call example. Two and a time stretch fit. Seek the original tag audio and annotation provenance. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

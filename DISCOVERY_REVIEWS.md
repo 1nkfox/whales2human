@@ -749,3 +749,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#626](https://github.com/DenisSergeevitch/whales2human/pull/626). No discovery changed. The [archive-precision audit](theories/current/grid-trace.md) missed its primary threshold. It tests measurement provenance and does not establish that any discovery depends on rounding.*
 
+*Reviewed 2026-12-21 in [#627](https://github.com/DenisSergeevitch/whales2human/pull/627). No discovery changed. On one date [T-21](theories/current/one-click-edit.md) rules out a shifted copy with one moved mark per call for all 22 selected triples under the stated rounding assumptions. Two moves and a time stretch fit the original example. The deployment key, direct arrivals and annotation history remain unknown.*
+

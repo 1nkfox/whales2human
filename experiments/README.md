@@ -14716,3 +14716,59 @@ Expect 5,149 pairs, 336 recent queries and accuracy .646960 with
 20 ms bins. The checker recomputes .636125 on the finer matching
 and compares all 523 primary and finer-match query scores.
 
+## One moved click
+
+[T-21 result](../theories/current/one-click-edit.md) ·
+[Plan and post hoc rate tests](one-click-edit-plan.md) ·
+[Code](one_click_edit.py). Standard library, tested with CPython 3.14.6.
+Use the [original S01 dialogue CSV](#start-with-one-file). The script
+loads [the #21 audit](role_audit.py), including its SHA-256 check.
+No manual steps after placing the inputs.
+
+```sh
+python3 -I experiments/one_click_edit.py "$D/S01/sperm-whale-dialogues.csv" --details --stretch
+```
+
+Expect `main triples outside 22 / 22 links 13`. A link line gives
+gap allowance q in ns, two row numbers (header = 1), date, minimum
+spread in ns with zero and one free mark, and triple membership.
+`--stretch` adds the post hoc tests. The last `budget` row ends with
+`free fits 0..3 0 0 9 13 common all-in 4`. Each `interval` row gives
+edit budget, row numbers, free positions (from one) and rate limits.
+
+### Optional check on the previous depth samples
+
+Use the [pinned #616 input set and installation](https://github.com/weals-theater/whales2human/blob/4c290627477d9453de906ab42bd36b3ed47d6dd1/experiments/README.md#receiver-sample)
+in the same external `$D`. Keep the dialogue CSV too. Obtain the three
+pinned files below together or use the original #616 checkout. Check
+their hashes and review the Python sources before running offline.
+
+```sh
+set -e
+base=https://raw.githubusercontent.com/weals-theater/whales2human/4c290627477d9453de906ab42bd36b3ed47d6dd1/experiments
+mkdir -p "$D/replay616"
+for f in receiver_sample.py vowel_move.py inputs.sha256
+do
+  curl -fLsS "$base/$f" -o "$D/replay616/$f"
+done
+(
+cd "$D/replay616"
+shasum -a 256 -c - <<'PINS'
+f2bedd784aaa0471d5c2f824f48fb198178f0529db1714a060bdd7aa51ec9809  receiver_sample.py
+255c0245c0eeb7075acea1b16009a7760aa1ca59e83f3116e7a6d2492b45fdfc  vowel_move.py
+1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b  inputs.sha256
+PINS
+)
+P="$D/receiver-env/bin/python"
+"$P" -I "$D/replay616/receiver_sample.py" "$D" --details > "$D/replay616/run.txt"
+"$P" -I experiments/one_click_edit.py "$D/S01/sperm-whale-dialogues.csv" --details --stretch \
+  --timing "$D/replay616/run.txt" --table "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Only the six row identifiers per case are used from the log. Their
+ordered checksum and the S19A SHA-256 are checked. Each `case` gives
+the three row pairs (target, previous same direction, latest either),
+one-edit widths in ns at q = 100 ns, true local index, both predictions
+and both penultimate estimates. Expect 72 cases, 70 and 71 hits. Keep
+all detailed output local.
+
