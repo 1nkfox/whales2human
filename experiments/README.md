@@ -24253,3 +24253,27 @@ Expect seven right edges of 1495 m/s. At this illustrative speed cap
 the shortfalls are +128.613 m and −558.266 m. Both returns precede
 the first CEE03 profile by more than four hours.
 
+## Rounding click times
+
+[T-962 plan](click-rounding-plan.md) · [Report](../theories/current/click-rounding.md)
+
+Use G for [S03 Galápagos CSV](../SOURCES.md#s03-galapagos-codas),
+M for [S782M Mediterranean analyzed CSV](../SOURCES.md#s782m-mediterranean-dialects),
+and MAY for the [S04 directory](#other-recordings) with 27 launch
+worksheets. Use originals outside the repository. The first reader
+checks both CSV hashes and [the 27 workbook hashes](inputs.sha256).
+Tested with Python 3.14, xlrd 2.0.2 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/click_rounding.py "$G" "$M" "$MAY" --dates
+python3 -IB experiments/click_rounding_check.py "$G" "$M" "$MAY"
+```
+
+Counts and rates follow native, gap rounding, click rounding with
+zero offset and click rounding integrated over offsets. Date rows
+include expected retained and new cases. Differences and retention
+show estimate, 95% limits, omission range and valid sample counts.
+Expect later counts 0 to 20, 2 to 25 and 1 to 26 with gap rounding.
+The independent check compares all four readings on each of 2,327
+calls. CSV and worksheet locators count the header as line one.
+

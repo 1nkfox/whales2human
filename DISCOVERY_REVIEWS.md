@@ -1403,3 +1403,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#956](https://github.com/DenisSergeevitch/whales2human/pull/956). No discovery changed. [The return forecast](theories/failed/tempo-return.md) lost to the recipient's own history on both dates. The listener stage stays open.*
 
+*Reviewed 2026-12-21 in [#962](https://github.com/DenisSergeevitch/whales2human/pull/962). No discovery changed. [Rounding click times](theories/current/click-rounding.md) tests precision sensitivity within annotated calls. It cannot identify a biological timing rule or a recipient.*
+
