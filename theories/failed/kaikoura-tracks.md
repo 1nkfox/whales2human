@@ -27,7 +27,14 @@ to a count forecast on two concurrent arrival directions.
 The later May 2008 track movie in this archive is separate
 and has no audio stream. It provides no validation here.
 
-On PDF page 85 the lower symbols combine 6,846 vertical strokes
+### Locating the counts in Figure 4.5
+
+See the [original thesis](https://ourarchive.otago.ac.nz/view/pdfCoverPage?instCode=64OTAGO_INST&filePid=13397087190001891&download=true#page=85)
+([Otago record](https://hdl.handle.net/10523/2173)), **printed p. 71,
+PDF p. 85**, lower panel. The counts below are my measurements of
+Miller's plotted symbols. They are not a table printed in the thesis.
+
+The lower symbols combine 6,846 vertical strokes
 with 13,692 diagonals. Both diagonals share the corresponding
 plus center within .001 point. Count **one** bearing per symbol.
 There are 6,584 different center pairs at .001 point and 3,345
@@ -36,6 +43,24 @@ are coarse times, unsuitable for assigning close clicks by
 onset alone. Only 2,273 bearings are below −5°. The upper panel
 contains 2,935 small black and 2,996 large grey diamonds after
 removing one legend symbol of each kind.
+
+For a manual check, take each vertical stroke's center (x, y) in
+PDF points from the top left. Seconds after midnight are
+`1800 + (x − 208.808) × 1800 / 230.688`. Bearing in degrees is
+`(513.171 − y) × 100 / 108.929`. Keep multiplicities. For each
+issue t, count in 20 s windows starting at t−60, t−40, t−20 and
+t, including the left endpoint only. Use the old center for
+the first window and the recent center for the last three.
+
+| Issue UTC | Old → recent center, steep (°) | Old → recent center, shallow (°) |
+| --- | ---: | ---: |
+| 00:45:40 | −22.565157 → −21.573686 | −5.014275 → −5.189619 |
+| 00:46:00 | −21.573686 → −21.982209 | −5.189619 → −5.276832 |
+
+The [four count sequences](#all-four-forecasts) use ±4° around
+these centers with bearings strictly below −5°. The separate
+[reader](../../experiments/kaikoura_check.py) checks the source
+geometry, both eligible times and counts against the first pass.
 
 ## Forecast and its timing
 
