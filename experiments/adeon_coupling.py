@@ -35,6 +35,7 @@ bp.APART = 15.0  # degrees between two whales, more than twice the gate
 SPERM = 6.0  # dB, least median of 1-4.5 over 6.5-7.8 kHz for a track, the sperm whale rule of T-1060
 ECHO, REACH, SHARE = 0.005, 3.0, 0.2  # s, s, share of clicks: a track that repeats another at one lag is its echo,
 SLOPES = np.arange(-2.0, 2.01, 0.1) / 1000  # also if the lag drifts by up to 2 ms/s, as it can when a whale dives
+FAR = 181.0  # degrees, no greatest angle
 TURNS = 30  # per file, for the comparison and for planted pushes alike
 
 
@@ -209,14 +210,15 @@ def turned(A, by, bins):
     return new
 
 
-def moves(seconds):
-    """Turns of at least two minutes either way."""
+def moves(seconds, short=3):
+    """Turns of at least two minutes either way, or 30 s in a file under six minutes, where two minutes leave only six."""
     bins = int(seconds // bp.BIN)
-    return bins, range(bp.MOVES[0], bins - bp.MOVES[0] + 1)
+    least = bp.MOVES[0] if bins >= 36 else short
+    return bins, range(least, bins - least + 1)
 
 
 def fill(able, rng):
-    """TURNS turns for one file. A 5-minute file has only six, so it repeats them: no place stays empty."""
+    """TURNS turns for one file. A 5-minute file has only 24, so it repeats some: no place stays empty."""
     return np.resize(rng.permutation(able), TURNS) if len(able) else np.empty(0, int)
 
 
@@ -288,7 +290,7 @@ def apart(job):
                 units = {w[0]: w[3] for w in C.windows}
                 for A in heard:
                     for r in bp.beat_terms(A, C, mem, 0):
-                        if not echoes(A, C, r[6]):
+                        if r[4] < FAR and not echoes(A, C, r[6]):
                             off = abs(np.log(pace(A, r[6]) / pace(C, r[6])))
                             out.append((n, k, size, day, r[0] - r[1], r[2], units[r[6]], r[6], B.name, off))
     return out
@@ -323,8 +325,9 @@ def moved(jobs, args):
         ]
         rows = [r for part in pool.imap_unordered(apart, todo, chunksize=2) for r in part]
     read = {(r["site"], r["dep"], date(r)) for _, r in jobs if r["read_by_1255"] == "1"}
+    many = [min(TURNS, len(moves(float(np.load(p)["seconds"]))[1])) for p, _ in jobs]
     named = {k: np.array([" ".join(d) for d in v]) for k, v in (("days", days), ("read", sorted(read)))}
-    np.savez_compressed(args.out, rows=np.array(rows), real=args.real, turns=TURNS, split=" ".join(args.split), files=len(jobs), **named)
+    np.savez_compressed(args.out, rows=np.array(rows), real=args.real, turns=TURNS, split=" ".join(args.split), files=len(jobs), many=many, **named)
     print(f"{len(rows)} rows of {len(days)} recorder-days")
 
 
@@ -374,9 +377,9 @@ def split_test():
 
 def self_test():
     split_test()
-    for able, n in ((range(12, 18), 6), (range(12, 43), 30)):  # every file has a turn in every place
+    for able, n in ((moves(299.0)[1], 24), (moves(539.0)[1], 30)):  # every file has a turn in every place
         by = fill(able, np.random.default_rng(1))
-        assert len(by) == TURNS and len(set(by)) == n and by.min() >= bp.MOVES[0]
+        assert len(by) == TURNS and len(set(by)) == n and by.min() >= (3 if n == 24 else 12)
     rng = np.random.default_rng(0)
     a = np.cumsum(0.8 * np.exp(0.03 * rng.normal(size=300)))
     b = np.cumsum(0.9 * np.exp(0.03 * rng.normal(size=280)))
@@ -419,6 +422,7 @@ def main():
     ap.add_argument("--digest", nargs=2, type=Path, metavar=("CLICKS_DIR", "FILES"))
     ap.add_argument("--detector", choices=("first", "second"), default="first", help="with --scan")
     ap.add_argument("--echo", type=float, default=SHARE, help="share of clicks that makes a track an echo")
+    ap.add_argument("--apart", type=float, nargs="+", default=[bp.APART], help="least, and greatest, angle between two whales in degrees")
     ap.add_argument("--sizes", type=float, nargs="+", default=[0.0])
     ap.add_argument("--seed", type=int, default=0, help="another draw of turns and of planted travel times")
     ap.add_argument("--km", type=float, nargs=2, help="planted pushes travel: limits of the drawn distances to the recorder")
@@ -432,7 +436,7 @@ def main():
     a = ap.parse_args()
     if a.test:
         return self_test()
-    globals()["SHARE"] = a.echo
+    bp.APART, globals()["SHARE"], globals()["FAR"] = a.apart[0], a.echo, [*a.apart, 181.0][1]
     if a.real and a.split != ["dev"] and not a.open_held_out:
         raise SystemExit("STOP: this compares held-out whales at the same moment. It is done once, with --open-held-out.")
     folder, files = a.supply or a.moved or a.scan or a.digest

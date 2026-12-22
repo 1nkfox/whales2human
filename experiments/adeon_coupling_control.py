@@ -60,7 +60,7 @@ def known(c, c0):
 def rows(tag, x, mem, seconds, half=None):
     """Pairs at the same moment (turn 0) and turned, as (tag, turn, excess, information, spread)."""
     out = []
-    bins, able = ac.moves(seconds)
+    bins, able = ac.moves(seconds, 12)  # as first run, with two minutes in short files too
     turns = [0, *np.random.default_rng(len(x)).permutation(able)[:8]]
     for by in turns:
         for A in x:

@@ -99,7 +99,7 @@ def load(path, opened=False):
     z = np.load(path)
     if str(z["split"]) != "dev" and z["real"] and not opened:
         raise SystemExit("STOP: held-out pairs at the same moment. They are scored once, with --open-held-out.")
-    return z["rows"], [str(d) for d in z["days"]], int(z["turns"]), set(z["read"].tolist())
+    return z["rows"], [str(d) for d in z["days"]], int(z["turns"]), set(z["read"].tolist()), z["many"]
 
 
 def meet(days):
@@ -153,34 +153,27 @@ def copy_design(path, rows, days, files, turns, rng):
     return np.array(pick), np.array(unit), len(names)
 
 
-def different(null):
-    """How many different turns each file has: a short file repeats its first ones."""
-    out = np.full(len(null), null.shape[1])
-    for n, t in enumerate(null):
-        for m in range(1, null.shape[1]):
-            if (t[m:] == t[:-m]).all() and t.any():
-                out[n] = m
-                break
-    return out
-
-
 def trial(table, null, many, unit, units, rng):
-    """One data set, every file in one turn, and 999 turned sets that never use that turn, as with the real pairs."""
+    """One data set, every file in one turn, and 999 turned sets that never use that turn, as with the real pairs. The
+    third value holds 999 sets in which that turn is one of those a file can take."""
     j = rng.integers(0, many)
     x, base = np.zeros((units, *null.shape[2:])), np.zeros((999, units, *null.shape[2:]))
+    with_ = np.zeros_like(base)
     for f, (u, k, m) in enumerate(zip(unit, j, many, strict=True)):
         x[u] += table[f, k]
         if m > 1:
             base[:, u] += null[f, (k + rng.integers(1, m, 999)) % m]
-    return x, base
+        own = np.concatenate([null[f, [(k + i) % m for i in range(1, m)]], table[f, k][None]])
+        with_[:, u] += own[rng.integers(0, m, 999)]
+    return x, base, with_
 
 
-def power(rows, planted, days, turns, sims, design, more):
+def power(rows, planted, days, turns, many, sims, design, more):
     """Encounters are drawn with replacement, so that a run of poor or rich ones shows."""
     rng = np.random.default_rng(SEED)
     files, unit, names, null, push = tables(rows, planted, days, turns)
     push |= {name: sums(t[t[:, 2] == CLAIM], files, turns) for name, t in more.items()}
-    many, got, facts = different(null), {}, []
+    many, got, facts = many[files], {}, []
     print(f"turns a file: {dict(sorted(Counter(many.tolist()).items()))}")
     copies = COPIES if design else 1
     for copy in range(copies):
@@ -195,18 +188,18 @@ def power(rows, planted, days, turns, sims, design, more):
                     t = tables_[name]
                 else:
                     t = np.where((rng.random(units) < (CLAIM / HALF) ** 2)[u][:, None, None, None], push[HALF][pick], null[pick])
-                x, base = trial(t, null[pick], many[pick], u, units, rng)
+                x, base, own = trial(t, null[pick], many[pick], u, units, rng)
                 d = rng.integers(0, units, units)
                 if x[d][..., 1].sum():
                     v = verdict(x[d], base[:, d], near[:, d])
-                    got.setdefault(name, []).append((copy, v["p"] <= ALPHA, reading(v)))
+                    got.setdefault(name, []).append((copy, v["p"] <= ALPHA, reading(v), p_value(v["beat"], beat(own[:, d].sum((1, 2)))) <= ALPHA))
     f = np.mean(facts, 0)
     print(f"{'copies of the held-out design' if design else 'the files themselves'}: {len(facts)}; turned beat {f[0]:+.2f} ({f[1]:.2f}) ms2; {f[2]:.0f} encounters with pairs, worth {f[3]:.1f} equal ones, the largest holds {100 * f[4]:.0f}%")
     for name, r in got.items():
         parts = ", ".join(f"{k} {c / len(r):.3f}" for k, c in sorted(Counter(x[2] for x in r).items()))
         one = [np.mean([x[1] for x in r if x[0] == c]) for c in range(copies)]
         spread = f" (copies {np.quantile(one, 0.1):.2f} to {np.quantile(one, 0.9):.2f})" if design else ""
-        print(f"  {name}: p <= {ALPHA} in {np.mean([x[1] for x in r]):.3f}{spread}; {parts}", flush=True)
+        print(f"  {name}: p <= {ALPHA} in {np.mean([x[1] for x in r]):.3f}{spread}, {np.mean([x[3] for x in r]):.3f} if the real moment is one of the turns; {parts}", flush=True)
 
 
 # ---------------------------------------------------------------- score
@@ -219,7 +212,7 @@ def part(name, now, null, keep, unit, units, rng):
     print(f"  {name} (secondary): {beat(s.sum(0)):+.2f}; {y.mean():+.2f} ({y.std():.2f}); p {p_value(beat(s.sum(0)), y):.4f}")
 
 
-def score(rows, planted, days, turns, read):
+def score(rows, planted, days, turns, read, many):
     rng = np.random.default_rng(SEED)
     files, unit, names, null, push = tables(rows, planted if planted is not None else rows[:0], days, turns)
     base = draw(null, unit, len(names), DRAWS, rng)
@@ -232,6 +225,9 @@ def score(rows, planted, days, turns, read):
     x, y = real.sum(1), base.sum(2)
     print(f"{len(now)} pair-minutes in {len(np.unique(now[:, 0]))} files and {(x[:, 1] > 0).sum()} encounters")
     print(f"BEAT {v['beat']:+.3f} ms2; turned {v['mean']:+.3f} ({v['sd']:.3f}); p {v['p']:.4f}")
+    more = [np.concatenate([t[:m], o]) for t, o, m in zip(null, one, many[files], strict=True)]
+    own = beat(sum(t.sum(1)[rng.integers(0, len(t), DRAWS)] for t in more))
+    print(f"WITH the real moment as one of the turns: {own.mean():+.3f} ({own.std():.3f}); p {p_value(v['beat'], own):.4f}")
     m = same_pace(real, base)
     print(f"LIKE PACE turned {m.mean():+.3f} ({m.std():.3f}); p {v['pace']:.4f}; share of information by |log(T_A/T_B)| up to {', '.join(map(str, PACE))} and over:")
     r, n = real.sum(0)[:, 1], base.sum(1)[..., 1].mean(0)
@@ -278,8 +274,7 @@ def self_test():
         a, b = ranks(rows[rows[:, 1] < 0], q, files, 1), ranks(q, q, files, 12)
         assert (p_value(beat(a.sum((0, 1, 2))), beat(draw(b, unit, 8, 999, rng).sum((1, 2)))) <= 0.01) == want
     short = np.concatenate([null[:2, :6]] * 2, 1)  # six turns, repeated
-    assert (different(short) == 6).all() and (different(null) == 12).all()
-    x, base = trial(short, short, different(short), np.zeros(2, int), 1, rng)
+    x, base, _ = trial(short, short, np.full(2, 6), np.zeros(2, int), 1, rng)
     assert (base[:, 0, :, 0] != x[0, :, 0]).any(1).all()
     # a beat that sits only in pairs of like pace, and more of these in the real pairs, is caught
     null = np.zeros((999, 1, 4, 2))
@@ -305,18 +300,18 @@ def main():
     a = ap.parse_args()
     if a.test:
         return self_test()
-    rows, days, turns, read = load(a.rows, a.open_held_out)
+    rows, days, turns, read, many = load(a.rows, a.open_held_out)
     planted = None
     if a.planted:
-        planted, same, places, _ = load(a.planted, a.open_held_out)
+        planted, same, places, *_ = load(a.planted, a.open_held_out)
         if days != same or turns != places:
             raise SystemExit("the two tables hold different days or turns")
     if a.power:
         more = {f"push {CLAIM} ms, {Path(p).stem}": load(p)[0] for p in a.also}
-        return power(rows, planted, days, turns, a.power, a.design, more)
+        return power(rows, planted, days, turns, many, a.power, a.design, more)
     if not (rows[:, 1] < 0).any():
         raise SystemExit("no pairs at the same moment in these rows")
-    score(rows, planted, days, turns, read)
+    score(rows, planted, days, turns, read, many)
 
 
 if __name__ == "__main__":
