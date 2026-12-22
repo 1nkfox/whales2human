@@ -16239,3 +16239,32 @@ Expect 9,239 S02 and 157 S03 forecasts with targets. Mean date
 accuracy fitted vs latest .365694 vs .405661 and .242398 vs .242991.
 The checker directly minimizes squared error for all 9,396 cases.
 
+## Two stroke counts on one whale
+
+[T-700 plan](stroke-clock-plan.md) · [Report](../theories/failed/stroke-clock.md).
+Use the original [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+`Supplementary_data.Rdata` outside the checkout. [S164F](../SOURCES.md#s164f-double-deployments)
+documents assignment. Python 3.14.6, rdata 1.1.0, pandas 3.1.2,
+NumPy 2.5.5 and SciPy 1.18.1 tested. Both scripts check SHA-256.
+POSIXct warnings from rdata leave numeric seconds.
+
+```sh
+python3 -IB experiments/stroke_clock.py "$D/Supplementary_data.Rdata" --details
+python3 -IB experiments/stroke_clock_check.py "$D/Supplementary_data.Rdata"
+```
+
+Lower and upper offset bounds are 639 and 260 for 248, 43 and −280
+for 250. The independent linear programs agree on no feasible series
+and 0/18 and 0/38 feasible half-hour blocks.
+
+For the post hoc retention bound reuse the same file and environment.
+
+```sh
+python3 -IB experiments/stroke_retention.py "$D/Supplementary_data.Rdata"
+python3 -IB experiments/stroke_retention_check.py "$D/Supplementary_data.Rdata"
+```
+
+Expect maximum matched counts 2,580 and 5,178, rising to 2,715 and
+5,178 with either one-second displacement. Both programs verify the
+input hash. The second uses a separate maximum-flow implementation.
+
