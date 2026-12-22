@@ -261,6 +261,7 @@ def follow_up(ids, rows, original, links, forecast, dates, pred):
 
 def main(args):
     rows = load(args.retagged, 1)
+    original = load(args.dialogues, 0)
     forecast, status = cases(rows)
     ids = sorted(forecast, key=lambda i: (rows[i].tag, rows[i].rec, rows[i].t, i))
     dates = np.array([rows[i].tag for i in ids])
@@ -277,7 +278,6 @@ def main(args):
         raise ValueError("Reconcile T-151 before checking S01")
     for tag in TAGS:
         scores("original "+tag, dates[dates == tag], loss[dates == tag])
-    original = load(args.dialogues, 0)
     links = match(rows, original)
     if args.details:
         for i in sorted(status):

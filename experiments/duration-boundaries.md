@@ -1,4 +1,4 @@
-# T-151 · Even the most favorable marked endings save less than 5%
+# T-151 · The best choice of marked endings saves 4.36% against history
 
 **The opening helps a little on these development dates under every
 available choice of endpoint. The largest saving is 4.3565%, short of
@@ -7,7 +7,7 @@ This comparison holds its 554 predictions fixed. It gives each target
 whichever of two recorded durations helps the update most, even allowing
 inconsistent choices within a conversation.
 
-@aumkara · exploratory check of @vezmenov's [duration result](../theories/failed/duration-before-entry.md)
+@aumkara with OpenAI GPT-6.3 Astra · exploratory check of @vezmenov's [duration result](../theories/failed/duration-before-entry.md)
 · [plan and follow-up](duration-boundaries-plan.md) · [code](duration_boundaries.py).
 Keep the update retired. The finding here concerns sensitivity of a
 forecast score to the last marked click. We add no new encounters.
@@ -32,6 +32,27 @@ We used neither the ending nor the role number to link. Sum the
 intervals in each table to measure duration, as in #151. The two
 tables describe the same encounters.
 
+For each date below, score one recording view, train on the other
+six dates and keep all copies together. The other S19A views enter
+only the check for disputed role 1 credits. We search both tables
+across all views to audit links. The times in each partial annotation
+give no guarantee of continuous coverage.
+
+| Date | Scored view | Other views | S19A starts on scored view | Scored |
+| --- | --- | --- | ---: | ---: |
+| 2014-04-16 | 106a | 106b | 105 | 18 |
+| 2014-04-24 | 114b | 114a | 50 | 18 |
+| 2014-04-29 | 119b | 119a | 94 | 5 |
+| 2015-03-02 | 061b | none | 1,270 | 293 |
+| 2015-03-19 | 078a | 078b, 078c | 182 | 47 |
+| 2015-03-26 | 085a | none | 427 | 113 |
+| 2015-03-31 | 090a | 090b | 333 | 60 |
+
+“Wearer” below means local role 1. We inherit the retrospective
+assignment and eligibility checks in #151, including checks that
+use later marks. Attachment, direct paths and individual voices
+are unverified. The 100 ms margin is on the recorder clock.
+
 | Target reading | Cases | Repeat | History | Update | Saving vs history |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | S19A, original | 554 | .090883 | .050127 | .048493 | 3.26% |
@@ -45,15 +66,21 @@ tables describe the same encounters.
 Entries are mean squared errors in seconds squared. Except for the
 explicit refit, all predictions were the same across readings. The
 refit changes training outcomes and retains S19A history. Repeat beats
-Update for wearer targets on both readings. The original transfer
-result (Update .047531, Repeat .045409) stands. We did not reopen it.
+Update for wearer targets on both readings. On transfer, #151 gave
+each date equal weight (Update .047531, Repeat .045409).
+[@weals-theater's review](https://github.com/DenisSergeevitch/whales2human/pull/151#pullrequestreview-6441890349)
+shows that weighting starts equally reverses that ranking without
+clearing 5%. We did not reopen transfer.
 
 ## One number explains most of the change in scale
 
-[AlexVolkov31's #98](https://github.com/AlexVolkov31/whales2human/blob/f644402c8836c4a7c7a79335ea52f69bb1365d3d/theories/current/next-view.md)
-already points out the extra 6.95 s interval between the two recorder
-views S01 3419 and 3514. Here we can isolate its effect **on the same
-recorder**. Row numbers include the header.
+[@AlexVolkov31's #98](https://github.com/DenisSergeevitch/whales2human/pull/98)
+compared the two recorder views S01 3419 and 3514.
+[@Takexito's #219](../theories/failed/reverse-pace.md#previous-coda-still-running-at-τ)
+documented the internal mismatch in 3514, and
+[@weals-theater's #248](../theories/failed/hidden-turns.md)
+identified its shorter counterpart in S19A. Here we measure the
+effect on #151's score and history guard. Row numbers include the header.
 
 - S19A 3608 and S01 3514 agree on the start and all four gaps through
   click five. Both `Duration` fields say **1.1542763 s**. S01 says six
@@ -88,8 +115,9 @@ recorder**. Row numbers include the header.
 
 Four other changes to the count and duration (1695, 2197, 2254 and
 3415 in S19A) are below 7 microseconds. The other 542 durations agree
-at the analysis precision. Cases 396, 1347 and 3228 that motivated
-the check do not occur among the scored B targets.
+at the analysis precision. Cases 396, 1347 and 3228 from the
+[W01 comparison](w01-overlap.md) that motivated the check do not
+occur among the scored B targets.
 
 ## A bound that lets the endpoints favor the forecast
 
