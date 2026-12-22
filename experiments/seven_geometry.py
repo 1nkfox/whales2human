@@ -210,6 +210,23 @@ def trajectory(peaks):
                    for axis in axes)
         return (*xy, 44 if path < 2 else F(181, 4))
 
+    # The original moving example treats D independently of B. Give explicit
+    # distances and lower bounds on peak speeds, using the existing paths.
+    def distance2(a, b):
+        return sum((x-y)**2 for x, y in zip(a, b, strict=True))
+
+    for path, tick in enumerate((1151, 637, 1155)):
+        u = F(tick, 1000)
+        step = F(1, 10000)
+        v2 = distance2(position(path, u), position(path, u+step))/step**2
+        assert v2 > F(1469, 100)**2
+        print('Original witness, path, secant speed', 'ABL'[path], sqrt(v2))
+    t = F(935, 1000)
+    assert distance2(position(0, t), position(2, t)) < F(1263, 1000)**2
+    for t in (F(-9,100), F(731,1000)):
+        d2 = distance2(position(1, t), position(3, t))
+        print('Original B-D distance m', float(t), sqrt(d2))
+
     def residual(receiver, source, t, e):
         delta = zip(position(receiver, t), position(source, e), strict=True)
         return (1450 * (t - e))**2 - sum((x - y)**2 for x, y in delta)
