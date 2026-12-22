@@ -13167,6 +13167,12 @@ python3 -I experiments/tagged-course/course.py score "$D"
 Expect [blind.txt](tagged-course/blind.txt) and [score.txt](tagged-course/score.txt): +0.185 on four dates, +0.278 needed. The program writes `pairs.csv` next to itself.
 For the two repaired versions make the files with [`repair.py write`](https://github.com/abarsegov/whales2human/blob/claude/compass-repair/experiments/compass-repair/repair.py), option `mag` or `acc`, and run `score` on that folder. Expect +0.250 and +0.485.
 
+Asked in review: does the repair of 119b bring it closer to strangers too? With the two repaired folders, each with `s19a.csv` in it, expect [one-repair.txt](tagged-course/one-repair.txt) in about 20 minutes:
+
+```sh
+python3 -I experiments/tagged-course/one_repair.py "$D" "$D-mag" "$D-acc"
+```
+
 ## T-399 Return shape
 
 [Plan](return-shape-plan.md) · [Influence](return-shape-influence.md) · [Results](../theories/failed/return-shape.md)

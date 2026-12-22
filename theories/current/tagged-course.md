@@ -37,6 +37,8 @@ Of the six pairs with sound tags five point the same way (+0.37 to +0.61) and on
 ## Two things that did not show up
 
 - **They do not turn together.** Without each whale's average direction in a dive, the score is -0.03 as released (p .67), and 0.00 or +0.07 after repair.
+- **Is the good score of the second repair about the partner?** @YevgeniyMovsesov, who [recounted the pairs](https://github.com/DenisSergeevitch/whales2human/pull/1614) with separate code, asked whether it brings 119b closer to strangers too. It does, a little: from -0.15 to **+0.17** on average over 12 strangers, while its partner goes from -0.57 to **+0.63**.
+  Eight of the 15 tags have an average heading between -40 and -115 degrees, and after that repair 119b has one too. So a part of its good score is a direction that whales of other days share, and most of it is not.
 - **Does the companion's course help to forecast the next two minutes?** Given the whale's own last five minutes +0.06 (p .13) as released and +0.06 (p .16) or +0.13 (p .003) after repair. So this hangs on the same tag.
 
 Both fit [our recorders](https://github.com/DenisSergeevitch/whales2human/pull/1522), where whales held a common course for hours and the neighbors added little to it.
