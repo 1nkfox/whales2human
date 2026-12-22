@@ -15,7 +15,7 @@ The leads of [T-1405](last-minute.md), no coda just before two companions leave 
 | Left apart | 4 | 0 | 1 |
 
 A second program sharing no code finds the same four stays, 0 and 1. The maintainer and @sergey-nechaev each recounted it with their own code and agree.
-A stay runs from one dive below 200 m to the next, and each stay of 133b counts once, with the nearest departure of 133a. The plan did not say this. Two other readings by @sergey-nechaev give six or two stays, and no joint departure either.
+A stay begins at the last moment below 50 m before the whale leaves, and every overlap of a minute or more counts. The plan did not say the 50 m. Beginning at 200 m gives six stays and at 10 m two (@sergey-nechaev), and no joint departure either. An earlier version of this page described the rule wrongly.
 
 ## Looked at after the score
 
