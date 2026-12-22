@@ -27138,3 +27138,26 @@ program also prints median similarities within click count.
 See [S01](../SOURCES.md#s01-dominica-dialogues),
 [S82R](../SOURCES.md#s82r-recording-identifiers) and [S358G](../SOURCES.md#s358g-unit-labels).
 
+
+## T-1137 · First vertical burst
+
+[Plan](first-burst-plan.md) · [result and exclusions](../theories/current/first-burst.md).
+Use the two original PDFs and Python 3.14 environment in
+[Measured companion](#measured-companion), through the pip install
+step. Keep D outside the checkout. No manual tracing. From the root
+
+```sh
+"$D/env/bin/python" -I experiments/first_burst.py "$D" > "$D/order.log"
+grep -v '^case ' "$D/order.log"
+"$D/env/bin/python" -I experiments/first_burst_check.py "$D" "$D/order.log"
+```
+
+The first command verifies both PDF pins before analysis. Case rows
+give possible source, local minute, mark, nearer peer, near and far
+start seconds after decision (99 for none), sign of near minus far
+prior pace and two ranges in metres. Expect 47 marked and 97 other
+rows, 16 nearer vs 17 prior pace wins among 33 resolved marked
+cases. The second command uses #344's separate pixel and PDF operator
+reader, checks each retained row against the first implementation
+and traces the six late movements back. Expect one still late, zero
+nearer wins among those. Both readers assume the same panel mapping.

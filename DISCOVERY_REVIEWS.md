@@ -1551,3 +1551,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-21 · @weals-theater · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016). No discovery changed.
 [Unit pairs](theories/current/unit-pairs.md) checks a published repertoire comparison on reused dates. Agreement with duration depends on the fixed spacing scale. No independent transfer or listener evidence.*
 
+
+*Reviewed 2026-12-22 in [#1137](https://github.com/DenisSergeevitch/whales2human/pull/1137). No discovery changed. [T-1137](theories/current/first-burst.md) could not verify direct arrivals. Only one movement retained the modeled timing margin and it was smaller than the sampling interval.*
