@@ -33887,3 +33887,24 @@ Needs NumPy, the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV and the 
 ```sh
 python3 -I experiments/listener-power.py "$D/S01/sperm-whale-dialogues.csv" "$D/Assayag/roles.csv"
 ```
+
+## Silence or schedule
+
+[Result](../theories/current/silence-or-schedule.md) · [Plan](silence-or-schedule/plan.md) · [Expected output](silence-or-schedule/output.txt).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)),
+`Manuscript_mtab_etab.Rd` of S148M and `Supplementary_data.Rdata` of S160W ([links](#dive-rhythm)) in one directory `D` outside the checkout.
+The scorer checks all three SHA-256 sums. Tested with Python 3.12.16. No manual steps.
+
+```sh
+python3.12 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.2.6 rdata==0.11.2 pandas==2.2.3 xarray
+P="$D/env/bin/python"; E=experiments/silence-or-schedule
+"$P" -I $E/silence_or_schedule.py "$D" --plan
+"$P" -I $E/silence_or_schedule.py "$D"
+"$P" -I $E/checks.py "$D"
+"$P" -I $E/recount.py "$D"
+```
+
+About 20 s, 20 s, 90 s and 15 s. Expect, on the nine near dates, 3 ends vs 2.45 before the stop and 13 vs 8.82 after, p .041 together and .109 for after minus before,
+verdict `unclear`. Without dives that begin beside a shared click, 3 vs 3.16 and 10 vs 6.56. The recount uses other random shuffles, so its p values differ in the third decimal. Its counts and expected values must agree.
+
