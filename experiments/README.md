@@ -24544,3 +24544,27 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+## Coda 1094
+
+[A two-thirds ratio between separated gaps](../theories/failed/coda-1094.md) · [Plan](https://github.com/weals-theater/whales2human/blob/c71e53e5deb2cc2f321663d9e24afb19a88de183/experiments/gap-fraction-plan.md)
+
+Python 3.11+ and NumPy for the main calculation, Python alone for the replay. Use [S01](../SOURCES.md#s01-dominica-dialogues)
+(DominicaCodas.csv, 7228c8e) and [S02](../SOURCES.md#s02-pacific-codas)
+(pacific_coda_data.csv v2), in that order.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No separate data license assumed. Keep the source files private.
+
+```sh
+python3 -IB experiments/coda_1094.py "$DOMINICA" "$PACIFIC"
+python3 -IB experiments/coda_1094_check.py "$DOMINICA" "$PACIFIC"
+```
+
+Expect the later 2/3 excesses .01039264 and −.00632768. Compare
+the eight means rows, raw hits, leads, omission ranges and four
+decisions. Means report hit, local reference and excess for 2/3,
+.61 and .73 in turn. Leads are the first excess and its differences
+from the next two. Values are fractions. The all variant keeps
+copies. Add --dates to the first command for daily leads. It also
+reports paired bootstrap intervals and boundary examples. The
+independent replay uses exact fractions for the scores.
