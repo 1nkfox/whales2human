@@ -48,3 +48,14 @@ keeping prefix and suffix fixed. Compute exact expected total by
 summing expectations over B. No joint p-value. Check whether the
 excess of immediate repeats is spread across dates and whether
 dominant runs alone account for it.
+
+## After excursion check
+
+The per-middle expectation was 34.38 vs 35. Since separate middle
+labels do not imply one shared random path, also generate 1999
+complete paths per chain with fixed endpoints and directed edge
+counts. Shuffle outgoing lists and reject paths stranding unused
+edges. All valid paths have equal multiplicity for named edges.
+Report distribution of total returns and eligible switches, and
+separate label shuffles for repeats. Remove 061b and count chains
+where returns can vary in sampled paths. Examine gap by type support.
