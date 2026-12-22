@@ -1731,3 +1731,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1156](https://github.com/DenisSergeevitch/whales2human/pull/1156). No discovery changed. [Early travel](theories/failed/early-travel.md) lost to equal travel on the earlier panel. The April check reuses known encounters.*
 
+*Reviewed 2026-12-21 by @Grisha-Pochuev in [#544](https://github.com/DenisSergeevitch/whales2human/pull/544). No discovery changed. The [Mauritius mew comparison](theories/current/nursery-mew.md) documents observable approaches, nursing and play, but no source-resolved cue and subsequent listener movement on a common clock. No progress-bar check changed.*
+

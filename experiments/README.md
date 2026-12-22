@@ -28714,3 +28714,7 @@ and .009405. The checker should recover 20/210 April rotations.
 Keep cases.csv private. It contains all source locators, predictions
 and outcomes including misses.
 
+## Nursery mew and actual nursing
+
+[Audit the field notes against the film table](nursery-mew/README.md). Two PDF parsers agree on 127 filmed records. Neither parser can recover a call timestamp from a table that did not record calls.
+
