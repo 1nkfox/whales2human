@@ -12,7 +12,7 @@ import soundfile as sf
 
 @lru_cache(maxsize=1)
 def read(name, digest):
-    path = root/('ADEON' if name in sav_names else 'dual-audio')/name
+    path = root/('ADEON' if name in sav_names else ('dual-audio' if (root/'dual-audio'/name).exists() else 'ADEON1152'))/name
     assert sha256(path.read_bytes()).hexdigest() == digest
     x,fs = sf.read(path,dtype='float32')
     assert fs == 16000 and x.shape[1] == 4
