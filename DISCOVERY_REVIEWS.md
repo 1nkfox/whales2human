@@ -1927,3 +1927,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#995](https://github.com/DenisSergeevitch/whales2human/pull/995). No discovery changed. The [sampling check](experiments/category-return.md) rules out the desired sensitivity under the stated controls. The association with a return was never scored.*
 
+*Reviewed 2026-12-22 by @svetamorag in PR TBD (`[NEW]` signed-bearing overlap turns). No discovery changed. [Directed turn response to overlapping calls](theories/current/signed-bearing-overlap.md) audited 18 public sperm whale archives (17 structurally data-blocked for caller bearing, listener heading, or overlapping codas) and ran a frozen single-tag stereo-calibrated pilot on `sw061b` (`2015-03-02`, `n = 31` two-source overlaps), which failed all 5 gates (LORO MSE `129.60 → 208.05 deg²`, `toward = −1.92°`, `p_mse = 0.826`, pre-cue drift `−1.70°`). Stage 4 stays at 0/4 and the translation progress bar remains at 7/28.*
+

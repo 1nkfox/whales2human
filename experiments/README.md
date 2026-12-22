@@ -31584,3 +31584,16 @@ The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` 
 ## T02 · Two tagged whales and a spectral category
 
 [Support and replay](category-return.md) · [Plan](category-return-plan.md) · [Schedule check](category-return-spacing.md). With more than 34 s between decisions per second tag, the best schedule allows five one-use pairs matched on direction, timing type and the second whale's recent activity. No response was scored.
+
+## Signed-bearing overlap turns
+
+[Open theory and 18-archive audit](../theories/current/signed-bearing-overlap.md) · [Frozen plan](signed-bearing-overlap-plan.md) · [Scorer](signed_bearing_overlap.py) · [Independent checker](signed_bearing_overlap_check.py). Pure Python standard library only (no NumPy/SciPy). Place `S19A/dswp-2014-2016-retagged-maor-2025.csv`, `S06/sw15_061bprh10.mat` (SHA-256 `3d3e087e4a81676b1d643f9f92687da0fd6879458521642f6cadafb7111f8861`), and the 219 `S07` 120 kHz stereo WAVs `1204.wav`–`1422.wav` (all hashes pinned in [stereo-caller-label.sha256](stereo-caller-label.sha256)) under an external directory `$D` outside the repository.
+
+```sh
+python3 -I experiments/signed_bearing_overlap.py --selftest
+python3 -I experiments/signed_bearing_overlap.py --data-dir "$D" --json-out "$D/pilot_results.json"
+python3 -I experiments/signed_bearing_overlap_check.py --selftest
+python3 -I experiments/signed_bearing_overlap_check.py --data-dir "$D" --primary-json "$D/pilot_results.json"
+```
+
+Optionally pass `--audit-archives` to `signed_bearing_overlap.py` if `$D` also contains the audited `S987A/` CSVs and `S185B/` track files. Expect: 214/218 full codas measured (106/110 causal non-wearer), wearer lateral baseline calibration `tau0 = −0.987 µs`, `b_y = +18.498 µs` (`d = 2.77 cm`, `R² = 0.9582`), Panel 1 (`n = 31`, `+17/−14` across 3 RECs) LORO MSE `129.6004 → 208.0504 deg²` (`gain = −78.4500 deg²`, `toward_raw = −1.9211°`, `toward_resid = −2.9310°`, `beta_side = −0.3148°`, `p_mse = 0.8262`, `p_toward = 0.3566`), pre-cue placebo `raw_pre_toward = −1.6960°` (`resid = +6.3937°`), 0/5 frozen gates passed, and exact `< 1e-12` Cholesky/Decimal agreement plus 29/29 zero-FFT time-domain side-sign agreement from the independent checker.
