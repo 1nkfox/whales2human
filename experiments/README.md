@@ -16221,3 +16221,21 @@ python3 -IB experiments/rhythm-bend_check.py "$D" "$D/rhythm-bend.txt"
 
 The middle gap switched sides in 40 of 520 exposed and 40 of 336 other pairs. Brier loss rose from 0.103391 to 0.104417.
 
+## Skipped beats before click six
+
+[T-698 plan](ticks-plan.md) · [Report](../theories/failed/ticks.md).
+Download [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+and [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately to
+`$D/S02/pacific_coda_data.csv` and `$D/S03/codasp.galapagos.20260423.csv`.
+Use a new private output path. Both scripts verify SHA-256. Use
+Python 3.11+ with NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/ticks.py "$D" --details "$D/ticks.tsv"
+python3 -IB experiments/ticks_check.py "$D" "$D/ticks.tsv"
+```
+
+Expect 9,239 S02 and 157 S03 forecasts with targets. Mean date
+accuracy fitted vs latest .365694 vs .405661 and .242398 vs .242991.
+The checker directly minimizes squared error for all 9,396 cases.
+

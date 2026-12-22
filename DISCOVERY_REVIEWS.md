@@ -856,3 +856,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#697](https://github.com/DenisSergeevitch/whales2human/pull/697). No discovery changed. [Middle gap reversals](theories/failed/rhythm-bend.md) raised loss against opening and prior rhythm history.*
 
+*Reviewed 2026-12-21 in [#698](https://github.com/DenisSergeevitch/whales2human/pull/698). No discovery changed. The [skipped beats](theories/failed/ticks.md) test failed against the latest gap. This comparison cannot establish missing clicks or alter the existing ending forecast.*
+
