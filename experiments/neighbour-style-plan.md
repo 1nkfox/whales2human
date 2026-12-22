@@ -52,3 +52,7 @@ Identity types follow the archive's published rule at the level of seven clans, 
 
 Failing test 1 means this evidence is weak, not that clans do not copy. PO has no distant places and cannot enter test 2, and PALI and REG have few. A shift towards neighbours could also come from
 shared surroundings, a shared recording crew or codas credited to the wrong clan.
+
+## Revisions
+
+- **22 December 2026, after review.** Added: how often test 1 would find a true slope as large as the published one (28% of 1,000 worlds, two-sided). The planted effects in the table above were not tied to the published slope. Plan, scorer and results are unchanged.

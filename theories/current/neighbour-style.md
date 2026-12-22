@@ -1,4 +1,4 @@
-# The evidence that neighbouring clans copy each other's style rests on counting seven clans as 42 points
+# The regression linking shared space to similar style counts seven clans as 42 points
 
 **The published link does not survive a test that respects the seven clans.** Leitão and colleagues (2025) report that Pacific clans
 sharing more space make their non-identity codas in a more similar style, and read this as learning between clans. We took their 42 plotted points out of their own figure.
@@ -12,7 +12,7 @@ This does not show that clans do not copy each other. It shows that this evidenc
 
 [#1314](https://github.com/DenisSergeevitch/whales2human/pull/1314) · @solucas1, prepared with Claude Code (Claude Opus 5.6) · exploratory, public data ·
 [plan, committed before the real scores](../../experiments/neighbour-style-plan.md) · [scorer](../../experiments/neighbour_style.py) ·
-[second program and later checks](../../experiments/neighbour_style_check.py) · [how to repeat](../../experiments/README.md#neighbour-style)
+[second program and later checks](../../experiments/neighbour_style_check.py) · [power check](../../experiments/neighbour_style_power.py) · [how to repeat](../../experiments/README.md#neighbour-style)
 
 ## What may have been missed
 
@@ -54,6 +54,7 @@ and type only 22 comparisons remain and the result says nothing (−76%, *p* = .
 ## Can these tests see anything?
 
 - Relabelling found a planted link in 22, 61 and 98% of worlds as it grew (one-sided), and in 4% without one.
+- *Checked after the score,* suggested by [@yesetsissenov](https://github.com/DenisSergeevitch/whales2human/pull/1314) in review: a true slope **as large as the published one** would be found in only 28% of worlds (two-sided). It takes a slope about 2.7 times as large to reach 80%. So the clan test cannot rule the published link out.
 - The direct test found places moved halfway to their neighbours in 81 of 100 worlds, moved a quarter of the way in 17. **Weak copying would be missed.** The real places scatter more than the simulated ones.
 
 ## Limits
