@@ -284,3 +284,36 @@ every count, and that runs the page check.
 5. **Where the result goes.** An abstention with a description, filed as
    an analysis under [experiments](forecast-census.md). It is not a theory
    about whales and changes no discovery.
+
+6. **Review of `d70f5f831`, 2026-12-22.** @DenisSergeevitch rebuilt the
+   result from the pinned log and the committed codes and got the same 23
+   comparisons, the 8 and 15, the median, the 7 reader differences, the 41
+   unstated comparisons and the 14 rows with both splits. He asked for two
+   corrections to how the frame is described. Both are right.
+   - **The plan says a number may carry a sign. The scorer accepted a
+     minus and not a plus, and the recount copied the gap.** Log line
+     1871 (#539) holds two pairs written with plus signs, and both were
+     missing. The frame under the plan as written is 182 pairs in 117
+     rows from 108 pull requests and 25 owners, not 180, 116, 107 and 24.
+     The counts in the sections above were made with the faulty pattern
+     and are left as frozen. Both scripts now accept either sign. The
+     mask is unchanged, and the sheet entries of the first 180 pairs are
+     byte-identical to those the readers used.
+   - **The two pairs were coded and added.** Reader B coded them blind
+     from a two-entry masked sheet. Reader A was not blind: the review
+     quoted both pairs, and I fixed my codes before seeing reader B's.
+     Both readers gave the same five codes to both pairs: not an error,
+     the arrow joins two versions of an analysis, split unclear, cue
+     `other`, Dominica. They join no set. The primary set, every count of
+     entry 2 and the reading are unchanged. The readers now differ on 7
+     of 182 pairs, 3.8%, and agree on `measure` in 174, `arrow` in 164,
+     `data` in 171, `cue` in 165 and `population` in 174.
+   - **"Error pairs" was wrong.** The title called all pairs error pairs.
+     The readers coded 151 and 159 of the 182 as forecast errors. The
+     report's row "Not an error pair with a cue added" also mixed three
+     things. It is now split: not coded as an error (31 and 23), an error
+     whose arrow does not run from without to with (12 and 8), and an
+     error with a cue added whose cue is not from an animal or is unclear
+     (16 and 25).
+   - The rough count of rows outside the frame is now 885, with 295 and
+     196 as before.

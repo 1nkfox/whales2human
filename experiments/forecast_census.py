@@ -14,8 +14,9 @@ import re
 import statistics
 import sys
 
-NUM = r"[−-]?(?:\d[\d,]*\.?\d*|\.\d+)"
-PAIR = re.compile(rf"({NUM})\s*(?:→|->)\s*({NUM})")
+NUM = r"[−-]?(?:\d[\d,]*\.?\d*|\.\d+)"          # what the mask hides
+SIGNED = r"[+−-]?(?:\d[\d,]*\.?\d*|\.\d+)"      # a number of a pair: plus or minus allowed
+PAIR = re.compile(rf"({SIGNED})\s*(?:→|->)\s*({SIGNED})")
 HIDE = ("rose|rises|rise|fell|falls|fall|raised|raises|lowered|lowers|improved|improves|improve|"
         "improvement|worsened|worsens|worse|better|best|gains|gained|gain|reduction|reduced|"
         "reduces|increase[ds]?|decrease[ds]?|higher|lower|saved|saves|lost|loses|lose|beat|beats|"

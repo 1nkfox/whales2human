@@ -15,7 +15,7 @@ What those 23 show is a description and not a verdict. The error **fell in
 comparisons had a majority of falls: 6 of 17 off Dominica and 2 of 5 off
 Norway. Fourteen of the 23 come from two owners.
 
-The count is small for one reason. For about two thirds of the 180 pairs
+The count is small for one reason. For about two thirds of the 182 pairs
 the row does not say whether the scored data were kept out of fitting.
 
 This is an audit of the repository's own records at one revision. It adds
@@ -46,7 +46,13 @@ still does.
 ## How the pairs were read
 
 - **Frame.** Every `number → number` in the "Evidence and comparison"
-  cell: 180 pairs in 116 rows from 107 pull requests and 24 owners.
+  cell: 182 pairs in 117 rows from 108 pull requests and 25 owners. They
+  are pairs of numbers of any kind. The readers coded 151 and 159 of them
+  as forecast errors. An earlier version of this page counted 180 pairs,
+  because the script accepted a minus sign before a number and not a
+  plus. @DenisSergeevitch found the two it missed, on log line 1871
+  (#539). Both readers coded them, reader B blind, as a signed quantity
+  before and after a correction, so no result changed.
 - **Blind coding.** A script printed each pair with its row. Every number
   was replaced by `#`, a list of direction words by `▢`, link targets were
   removed and the decision cell was left out. Two readers coded five
@@ -62,15 +68,15 @@ still does.
   added, held out, from another animal, in the same population. One
   comparison per pull request and population, the first in log order.
 
-| Field | Pairs coded alike, of 180 |
+| Field | Pairs coded alike, of 182 |
 | --- | ---: |
-| The pair is a forecast error | 172 |
-| Direction of the arrow | 162 |
-| Held out, development or not stated | 169 |
-| Cue from another animal or the same one | 163 |
-| Population | 172 |
+| The pair is a forecast error | 174 |
+| Direction of the arrow | 164 |
+| Held out, development or not stated | 171 |
+| Cue from another animal or the same one | 165 |
+| Population | 174 |
 
-The readers differ on the use of 7 pairs. That is 3.9% of the 180, under
+The readers differ on the use of 7 pairs. That is 3.8% of the 182, under
 the plan's 10% bar, and 20% of the 35 pairs that either reader puts in the
 primary or same-animal set.
 
@@ -78,9 +84,12 @@ primary or same-animal set.
 | --- | ---: | ---: |
 | Held-out error, cue from another animal | 29 | 30 |
 | Held-out error, cue from the same animal | 3 | 2 |
-| Error on development data | 18 | 18 |
-| Error, split not stated | 73 | 76 |
-| Not an error pair with a cue added | 57 | 54 |
+| Error on development data, cue from an animal | 18 | 18 |
+| Error, cue from an animal, split not stated | 73 | 76 |
+| Error with a cue added, but the cue is not from an animal or its owner is unclear | 16 | 25 |
+| Error, but the arrow does not run from "without" to "with" | 12 | 8 |
+| Not coded as a forecast error | 31 | 23 |
+| All pairs | 182 | 182 |
 
 Both readers put 26 pairs in the primary set. Three pull requests give two
 such pairs for one population, which leaves 23 comparisons.
@@ -136,7 +145,7 @@ was seen. One reason applies: fewer than 30 comparisons.
 
 | Rule | What happened |
 | --- | --- |
-| Abstain if the readers differ on more than 10% of pairs | Not met: 3.9% |
+| Abstain if the readers differ on more than 10% of pairs | Not met: 3.8% |
 | Abstain below 30 comparisons, or below two populations with five | **Met**: 23 comparisons |
 | "Cues helped": error fell in two thirds, median −1% or lower | Not reached: 8 of 23, +2.6% |
 | "Cues hurt": error fell in at most one third | Just missed: 8 of 23 is 35% |
@@ -236,7 +245,7 @@ Listed in advance, never used for a reading:
 
 ## What the census leaves unread
 
-The arrow form covers 116 of 1,002 rows. Of the 886 rows without an arrow
+The arrow form covers 117 of 1,002 rows. Of the 885 rows without an arrow
 pair, 295 name an error measure, and 196 of those put "to", "vs",
 "versus" or "against" between two numbers. Those two counts come from a
 simple word match added after scoring and are rough. Many such rows hold

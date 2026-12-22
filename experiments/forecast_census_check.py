@@ -17,7 +17,7 @@ from decimal import ROUND_HALF_EVEN, ROUND_HALF_UP, Decimal
 
 PIN = "92cd675416ef0c8a0019a8d1f80a672cd70ede56"
 DIGITS = "0123456789"
-MINUS = "-−"
+SIGNS = "+-−"
 
 
 def split_row(line):
@@ -52,7 +52,7 @@ def number_before(text, end):
         start -= 1
     for s in range(start, end):
         if is_number(text[s:end]):
-            if s > 0 and text[s - 1] in MINUS:
+            if s > 0 and text[s - 1] in SIGNS:
                 s -= 1
             return s
     return None
@@ -61,7 +61,7 @@ def number_before(text, end):
 def number_after(text, start):
     """The longest number that begins at `start`: its end, or None."""
     i = start
-    if i < len(text) and text[i] in MINUS:
+    if i < len(text) and text[i] in SIGNS:
         i += 1
     j = i
     if j < len(text) and text[j] in DIGITS:
@@ -220,8 +220,8 @@ def same_line(label, tally):
 def forms(text):
     """Ways a number of the log may be written on its page."""
     t = text.replace("−", "-")
-    out = {t, t.replace("-", "−")}
-    bare = t.lstrip("-")
+    out = {t, t.replace("-", "−"), t.lstrip("+")}
+    bare = t.lstrip("+-")
     if bare.startswith("."):
         out |= {"0" + bare, bare}
     if bare.startswith("0."):
@@ -247,7 +247,7 @@ def on_page(text, page, numbers):
     on the page rounds to it, else empty."""
     if any(f in page for f in forms(text)):
         return "exact"
-    bare = text.replace("−", "-").lstrip("-").replace(",", "")
+    bare = text.replace("−", "-").lstrip("+-").replace(",", "")
     places = len(bare.partition(".")[2])
     target = Decimal("0" + bare if bare.startswith(".") else bare)
     for n in numbers:
