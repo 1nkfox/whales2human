@@ -1375,6 +1375,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1200](https://github.com/DenisSergeevitch/whales2human/pull/1200). No discovery changed. [T-1200](theories/failed/name-or-abstain.md) The 90% precision and 10% false naming thresholds failed.*
 
+*Reviewed 2026-12-22 in [#1407](https://github.com/DenisSergeevitch/whales2human/pull/1407). No discovery changed. [T-1407](theories/failed/id-unknown.md) The false naming rate exceeded 10%.*
+
 *Reviewed 2026-12-22 in [#1395](https://github.com/DenisSergeevitch/whales2human/pull/1395). No discovery changed. [T-1395](theories/failed/id-waveform.md) No reliable gain for these features.*
 
 *Reviewed 2026-12-22 in [#1204](https://github.com/DenisSergeevitch/whales2human/pull/1204). No discovery changed. [T-1204](theories/failed/id-selective.md) Precision and forced rejection failed. Six natural absences are descriptive.*
