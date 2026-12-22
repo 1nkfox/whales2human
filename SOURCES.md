@@ -6261,7 +6261,7 @@ The [extension source register](experiments/galapagos-ocean/extensions/SOURCES.m
 
 - **GAL-PHOTO** · Hal Whitehead, Christine M. K. Clarke and Ana Eguiguren (2026), [corrected S1 workbook](https://doi.org/10.1371/journal.pone.0353342.s001), CC BY. Daily photo-identification summaries, earlier sightings and selected social units.
 - **GAL-GODAS** · NOAA NCEP, [Global Ocean Data Assimilation System](https://psl.noaa.gov/data/gridded/data.godas.html) via NOAA PSL. Regional monthly temperature, salinity, currents, layer depths and sea level.
-- **GAL-ERA5** · Copernicus Climate Change Service, ECMWF and [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api), ERA5 daily weather, CC BY 4.0 API data.
+- **GAL-ERA5** · Copernicus Climate Change Service, ECMWF and [Open-Meteo](https://open-meteo.com/en/docs/historical-weather-api), ERA5 daily weather, CC BY 4.0 API data. [T-NNNN](theories/failed/wind.md) uses the daily mean wind at 10 m for 47 expeditions of [S02](#s02-pacific-codas), [S782M](#s782m-mediterranean-dialects) and [S01](#s01-dominica-dialogues) and for the same days of eleven other years, retrieved 22 December 2026. The values are published in [`wind.csv.gz`](experiments/wind/wind.csv.gz).
 - **GAL-ETOPO** · C. Amante and B. W. Eakins (2009), [NOAA ETOPO1](https://doi.org/10.7289/V5C8276M) via Open Topo Data. Depth and relief.
 - **GAL-NINO** · NOAA CPC [ERSSTv5 indices](https://www.cpc.ncep.noaa.gov/data/indices/index.shtml), preceding month anomalies.
 - **GAL-MOON** · U.S. Naval Observatory [primary phases](https://aa.usno.navy.mil/data/api), approximate lunar cycle at noon UT.
