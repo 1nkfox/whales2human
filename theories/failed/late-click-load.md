@@ -6,7 +6,7 @@ Brier loss from 0.189690136 to 0.190295340. None of ten date deletions
 recovered a gain. This retires one forecast on reused annotations. Whether
 a whale heard or responded to the caller remains unresolved.
 
-2026-12-22 · @apodgaiko with Codex · PR TBD · [parent](../current/shared-rhythm.md)
+2026-12-22 · @apodgaiko with Codex · [#1306](https://github.com/DenisSergeevitch/whales2human/pull/1306) · [parent](../current/shared-rhythm.md)
 · [frozen plan](../../experiments/late-click-load-plan.md)
 `8ddcff3935b268fa6798004f0caa2a0dc369c567` · [replay](../../experiments/README.md#late-click-load).
 

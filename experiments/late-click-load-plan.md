@@ -1,6 +1,6 @@
 # T02 · Does a dense late burst yield fewer turns to the wearer?
 
-2026-12-22 · @apodgaiko with Codex · PR TBD · base c663921778a90c117abad4b855755629fb91c18d.
+2026-12-22 · @apodgaiko with Codex · [#1306](https://github.com/DenisSergeevitch/whales2human/pull/1306) · base c663921778a90c117abad4b855755629fb91c18d.
 Exploratory, reused dates. Freeze before scoring. I saw prior studies, schema,
 quality flags and marginal support, no new cue/outcome comparison. Unlike
 [#1246](https://github.com/DenisSergeevitch/whales2human/pull/1246) the
