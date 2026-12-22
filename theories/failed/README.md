@@ -133,5 +133,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-130 · A rise in Daren’s click level predicts more clicks from Ali](sparring.md) | Error rose by 0.120 clicks after checking four times, up 0.137 on the original plot clock. Repeating Ali’s count won in both. | Video helps identify a pair. Orientation and masking still affect received level. |
 | [T-153 · Faster clicks predict a short pause on another tag](buzz-pause.md) | With recording clocks, error rose on July 1. A fixed increase beat the rate cue on both dates. | Check recording starts and confirm zero pauses on new paired audio. |
 | [T-314 · A partner's preceding coda sequence](sequence-heldout.md) | Adding up to nine past focal codas raised held-out next-ICI1 MAE from 0.055507 to 0.064245 s on 411 non-overlapping pairs; it won on 1/14 dates. | Test a nonlinear sequence model under the same date split and recipient-history baseline on new encounters. |
+| [T-320 · Younger whales draw closer after fast clicks](age-distance.md) | Updating the young increased relative distance error at 19 of 38 times and helped at 15. Holding distance won overall. | Exclude the caller by location and separate each whale’s movement from the newborn’s. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -26,6 +26,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #126](https://github.com/DenisSergeevitch/whales2human/pull/126). No discovery changed. [A clock check](theories/current/coda-sonar.md) found 56 shared peaks between two sets of annotations on one recording.*
 
+*Reviewed 2026-12-20 in [PR #319](https://github.com/DenisSergeevitch/whales2human/pull/319). No discovery changed. The [interior spacing test](theories/current/interference.md) was inconclusive. The two tables share observations and cannot establish separate arrivals.*
+
 *Reviewed 2026-12-20 in [#215](https://github.com/DenisSergeevitch/whales2human/pull/215). No discovery changed. [Changes between clicks](theories/failed/spectral-change.md) identified only one of 87 calls from enrolled animals on later dates.*
 
 *Reviewed 2026-12-20 in [PR #117](https://github.com/DenisSergeevitch/whales2human/pull/117). No discovery changed. [Predicting a role switch](theories/failed/azores-turn.md) lost on the Azores recording and nine earlier dates.*
@@ -363,5 +365,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#309](https://github.com/DenisSergeevitch/whales2human/pull/309). No discovery changed. The [signed turn forecast](theories/failed/turn-sign.md) missed by 9.305° against 7.771° for holding course.*
 
 *Reviewed 2026-12-20 in [PR #314](https://github.com/DenisSergeevitch/whales2human/pull/314). No discovery changed. [A preceding-sequence test](theories/failed/sequence-heldout.md) added up to nine focal codas to a model with the current call and the recipient’s own recent codas. Held-out next-ICI1 MAE rose from 0.055507 to 0.064245 s on 411 non-overlapping pairs, and the sequence won on 1/14 dates. The model is a pre-specified linear ridge; the test does not reproduce the public notebook’s LSTM, HMM or transformer.*
+
+*Reviewed 2026-12-20 in [#320](https://github.com/DenisSergeevitch/whales2human/pull/320). No discovery changed. The [age comparison](theories/failed/age-distance.md) lost to recent movement at one birth and tested a different outcome from W02.*
 
 *Reviewed 2026-12-20 in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295), author @antonakulov. No discovery changed. The [S01/S06 confirmation and NTP rangefinder audit](theories/current/ntp-rangefinder-controls.md) confirms the sw133a +7,446.3355 s S01 clock shift (45/52 codas past final dive) and two 12.5 Hz S06 tags already recorded in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79), [#94](https://github.com/DenisSergeevitch/whales2human/pull/94), and the [May 12 clock check](theories/failed/recipient-pace.md#may-12-clock-check) ([#6](https://github.com/DenisSergeevitch/whales2human/pull/6)), documents a cross-tag within-coda IPI drift null (r = +0.00298, n = 375), close-formation NTP geometry limits (0/26 eligible for the causal test; 13/26 meter-scale d < |dDepth| offsets), and single-partner sensitivity controls on Dominica choruses (66 pure single-partner runs and 84 per-partner runs).*
