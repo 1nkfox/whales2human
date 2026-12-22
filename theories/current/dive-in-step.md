@@ -1,0 +1,70 @@
+# TRACK · Read from pressure, some tagged pairs dive in step. Pairs tagged on the same day need not
+
+**Five dates that [#1351](https://github.com/DenisSergeevitch/whales2human/pull/1351) scored from clicks give the same answer from pressure:** two tagged whales were deep
+in the same minutes (correlation +.41, chance .00, p = .0002). So clicks listed on two tags did not produce that result.
+
+**Three dates it did not use show nothing** (-.05, p = .64). Their clocks come from the tag-on log and not from a sound both tags
+heard, so these pairs were not picked for having been together.
+
+@tutaf with Claude Opus 5.6 · PRLINK · [plan, committed before the score](../../experiments/dive-in-step/plan.md) ·
+[output](../../experiments/dive-in-step/output.txt) · [replay](../../experiments/README.md#dive-in-step). The five dates are reused, so that part is exploratory.
+
+## The score
+
+A minute is deep if the whale's median depth is 200 m or more. Depth comes from each whale's own
+[pressure sensor](../../SOURCES.md#s06-depth-and-posture) (Jacobs et al.), so one whale cannot be listed on two tags.
+
+| Set | Correlation | Against records turned round | Against records moved 15 to 90 min | By the plan |
+| --- | ---: | ---: | ---: | --- |
+| **Five known dates, 7 pairs** | **+.41** | p = .0002 | p = .0002 | **Holds** |
+| **Three unused dates, 3 pairs** | **-.05** | p = .64 | p = .51 | **Not shown** |
+
+| Pair | In step | Click patterns on both tags | Codas on both tags |
+| --- | ---: | ---: | ---: |
+| 090a/b, 31 Mar 2015 | +.79 | 164 | 176 |
+| 061b/c, 2 Mar 2015 | +.61 | 230 | 0 |
+| 091a/b, 1 Apr 2015 | +.37 | 211 | 60 |
+| 078a/c, 19 Mar 2015 | +.35 | 7 | 9 |
+| 119a/b, 29 Apr 2014 | +.34 | 162 | 73 |
+| 100a/b, 10 Apr 2015, unused | +.07 | 3 | 1 |
+| 106a/b, 16 Apr 2014, unused | +.03 | 4 | 0 |
+| 114a/b, 24 Apr 2014, unused | -.24 | 4 | 0 |
+| 078a/b, 19 Mar 2015 | -.27 | 3 | 0 |
+| 078b/c, 19 Mar 2015 | -.29 | 3 | 4 |
+
+The last two columns count the most matches at any one clock. Three or four click patterns is what a wrong clock gives too.
+
+**The pairs that share sounds are the pairs in step.** We saw this after the score. It runs partly in a circle: whales that surface and
+dive together are more likely to hear each other. So a pair picked because both tags heard the same sound is already likely to be in
+step, and +.41 describes such pairs, not any two whales tagged that day.
+
+## Trying to break it
+
+All chosen after the score.
+
+| Check on the five known dates | Result |
+| --- | --- |
+| Without any one date | +.31 to +.53, p at most .002 |
+| Only minutes more than 20 min from a shared sound | +.31, p = .003 |
+| More than 45 min | +.25, p = .026 |
+| More than 60 min | +.21, p = .058, with 090a/b too short to count |
+
+- **Other limits, listed in the plan.** At 50, 100 and 400 m the known dates give +.41 to +.42 and the unused ones -.09 to +.01.
+- **Known against unused.** The gap is .46. Three of the 56 ways of calling three of the eight dates "unused" give as much.
+- **A second program** by the same agent, sharing no code, gives +.410 and -.050.
+
+## What it does not say
+
+- **The unused dates are a weak no.** Whales joining 70% of each other's dives within about 5 minutes would have passed 86% of the time. At
+  50% it is 65%, at 30% it is 34%.
+- **The log may be wrong.** It is an hour off on 078a and 090a/b. A wrong hour would hide real coordination. Taking the best of -1, 0 and
+  +1 hour for each unused date, with chance given the same choice, still shows nothing (p = .76).
+- **Distance is unknown.** Few shared sounds suggest that the unused pairs were apart, but nobody measured it.
+- **Coordination, not a signal.** Sight, habit, prey or sound could all keep two whales in step.
+
+## What follows
+
+A listener test on these tags should not assume that two whales tagged on one day were together. State how many sounds each pair shares, and treat
+pairs without any as a comparison group from the same sea and season. #1351 had only far-apart Norwegian males for that.
+
+**What would settle it.** Positions for both whales, or a verified clock for 106a/b, 114a/b and 100a/b.
