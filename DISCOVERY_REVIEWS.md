@@ -8,6 +8,10 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 34 starts.*
 
+*Reviewed 2026-12-22 in [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599). No discovery changed and the progress bar is unchanged. 3,077 Pacific calls on 55 days were restored to [the last-gap test](theories/current/last-gap.md). Its answers are the same.*
+
+*Reviewed 2026-12-22 in [#1605](https://github.com/DenisSergeevitch/whales2human/pull/1605). No discovery changed and the progress bar is unchanged. [Common calls](theories/failed/worn-words.md) are not shown to be shorter than rare ones of the same type.*
+
 *Reviewed 2026-12-22 in [#1471](https://github.com/DenisSergeevitch/whales2human/pull/1471). No discovery changed. A correction gives 223 calls without a place name on three dates to Dominica in the [weekend repeat](theories/failed/weekend.md). Its verdict is the same.*
 
 *Reviewed 2026-12-22 in [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479). No discovery changed and the progress bar is unchanged. [First and last calls of a day](theories/failed/greeting.md) are not shown to be of a special type. The last three are rarer in both seas, but the result depends on how untyped calls are counted, so it stays open. More repeats at the end of Pacific days did not repeat in the Mediterranean.*
@@ -405,6 +409,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-22 · @Nafarion · [#1287](https://github.com/DenisSergeevitch/whales2human/pull/1287). No discovery changed. [Rhythm roles](theories/failed/rhythm-roles.md) missed all three thresholds on reused recordings. The two-return forecast leaves the earlier paired-start examples intact. No progress check changes.*
 
+*2026-12-22 · @ERuban · [#1604](https://github.com/DenisSergeevitch/whales2human/pull/1604). No discovery changed. [Paired return times](experiments/duet/README.md) tests when both labels start again, not the initial switch in W03. The gain over a stricter shared clock depended on one date and the planned update failed in May.*
+
 *2026-12-22 · @Nafarion · [#1360](https://github.com/DenisSergeevitch/whales2human/pull/1360). No discovery changed. [Duration and shape](theories/failed/duration-shape.md) failed the planned robustness tests on reused recordings. The selected 8i exception lacks independent replication. No listener or progress check changes.*
 
 *2026-12-22 · @Nafarion · [#1571](https://github.com/DenisSergeevitch/whales2human/pull/1571). No discovery changed. Seven further sensitivity checks left the listener question unresolved. [Length and voice](theories/failed/length-and-voice.md) failed the joint and timing comparisons. The broader prefix check does not retest W04 under matched conditions.*
@@ -671,6 +677,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [PR #464](https://github.com/DenisSergeevitch/whales2human/pull/464). No discovery changed. The [recent second click](theories/failed/matched-returns.md) increased loss on early and May dates after balancing comparisons per return. Only two later returns distinguished the cue. The test was underpowered to exclude the proposed effect. No progress check passed.*
 
 *Reviewed 2026-12-21 in [PR #466](https://github.com/DenisSergeevitch/whales2human/pull/466). No discovery changed. The [pause warning](theories/current/end-warning.md) helped at the instant of a marked return on two dates, but lost on one with a 250 ms lead. This conditional timing association passes no listener or other progress check.*
+
+*Reviewed 2026-12-22 in [PR #1602](https://github.com/DenisSergeevitch/whales2human/pull/1602). No discovery changed. The [detector windows](theories/current/warning-deadlines.md) supplied both clicks by the next call in 2 of 10 warned returns on one reused date. This constrains a recording analysis. It gives no evidence of what a whale heard and passes no progress check.*
 
 *Reviewed 2026-12-21 in [#467](https://github.com/DenisSergeevitch/whales2human/pull/467). No discovery changed. The [T-244 pitch lead](theories/failed/pitch-labels.md) failed on the same 172 calls. An exploratory gain on nonoverlapping windows reversed without one exchange. No listener check passed.*
 
@@ -1793,6 +1801,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1009](https://github.com/DenisSergeevitch/whales2human/pull/1009). No discovery changed. [Fifth peaks](theories/failed/fifth-owner.md) show no stable gain from averaging four spectra. Only four pairs on 23 May avoid PCM rails.*
 *Reviewed 2026-12-21 in [#1022](https://github.com/DenisSergeevitch/whales2human/pull/1022). No discovery changed. [Missing marks](theories/current/hidden-dates.md) tests deliberately masked annotations. The mixed-date losses challenge reconstruction, with no evidence about actual omissions or responses.*
 *Reviewed 2026-12-21 in [#1023](https://github.com/DenisSergeevitch/whales2human/pull/1023). No discovery changed. [Waveform orientation](theories/current/wave-arrow.md) uses a synthetic alternative on two reused dates. Gains fail the uncertainty check.*
+
+2026-12-22 · @weals-theater · [#1601](https://github.com/DenisSergeevitch/whales2human/pull/1601). No discovery changed. [T-1601](theories/failed/coda-1601.md) The proposed rounding explanation failed to move a single run end. This does not supply missing Gulf waveforms or settle the between-tag clocks.
+
 *Reviewed 2026-12-21 in [#1024](https://github.com/DenisSergeevitch/whales2human/pull/1024). No discovery changed. All [turn displacement](theories/failed/turn-displacement.md) forecasts lost to zero correction on the three panels.*
 
 2026-12-22 · @weals-theater · [#808](https://github.com/DenisSergeevitch/whales2human/pull/808). No discovery changed. [T-808](theories/current/coda-808.md) After review, the older leader’s gain fell from 44.58 points against peers to 18.60 against pooled history. The retrospective label analysis reuses historical recordings and does not establish transmission or listener behavior.
