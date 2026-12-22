@@ -28615,6 +28615,25 @@ PY
 
 Expect 2,208,397 valid samples, 1,008,584 passing the depth and roll cuts and 800,895 also passing the pitch cut. Maximum differences were approximately 8.30 × 10⁻¹⁴ g and 5.64 × 10⁻¹⁶ g respectively on the two subsets. Rounding is larger near vertical pitch.
 
+## Coda 1202
+
+[Report](../theories/failed/coda-1202.md) · [Plan](https://github.com/weals-theater/whales2human/blob/1d78ecebfd90be38970d6358da555583346fcc2f/experiments/gap-depth-interaction-plan.md) · [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) by Marques et al. and the field teams. Obtain clall.txt from the f35af43 supplement outside Git. Both scripts verify SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate data terms unclear. No manual timing adjustments. Python 3.14.6 with NumPy 2.5.5, from the repository root with D set to the external data directory.
+
+```sh
+python3 -IB experiments/coda_1202.py "$D/clall.txt" --cases > "$D/main1202.log"
+python3 -IB experiments/coda_1202_check.py "$D/clall.txt" --cases > "$D/check1202.log"
+grep -vE '^(input|flow)' "$D/main1202.log" | diff -u - "$D/check1202.log"
+grep '^summary future' "$D/main1202.log"
+```
+
+Expect an empty diff and the following row.
+
+```text
+summary future 5987 343 114 190 39 0.3885255 0.3907739 0.3927244 0.3933476
+```
+
+Day and summary rows give eligible windows, gap windows, counts below, at or above, and incomplete, then Brier errors for B, shared, additive and interaction. Omission rows give minimum then maximum gains against the first three models. Case rows identify the date group, last B row key, class (0, 1 or 2 in count order) and four probability triples. Examples select the largest interaction loss against the additive model per date. Omit `--cases` to skip the 343 case rows. Keep logs outside Git. The report distinguishes historical versions from the main future target.
+
 ## Shared-click overlap
 
 [T-457](../theories/failed/shared-overlap.md) follows the

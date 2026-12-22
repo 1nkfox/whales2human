@@ -1721,6 +1721,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1146](https://github.com/DenisSergeevitch/whales2human/pull/1146). No discovery changed. [T-1146](theories/failed/coda-1146.md) The update lost to B alone on each date and neither tag establishes who heard which mark.
 
+2026-12-22 · @weals-theater · [#1202](https://github.com/DenisSergeevitch/whales2human/pull/1202). No discovery changed. [T-1202](theories/failed/coda-1202.md) The additional interaction lost to separate effects on reused dates. A gap on one recorder establishes neither a caller nor a recipient.
+
 *2026-12-21 · [#890](https://github.com/DenisSergeevitch/whales2human/pull/890) · @weals-theater. No discovery changed. [T-403 follow-up](theories/failed/obs403.md) reproduces the annotation score. Missing quality and review masks leave 0/162 negatives certified. A separate May 23 check found six cases with clicks detected, coda start not labelled. One appeared among eight negatives with full crop support and a later detection. No new recipient claim or progress check.*
 
 2026-12-22 · @weals-theater · [#1145](https://github.com/DenisSergeevitch/whales2human/pull/1145). No discovery changed. [T-1145](theories/current/coda-1145.md) The joint target was rare, and its timing and interpretation depend on the measurement rule.
