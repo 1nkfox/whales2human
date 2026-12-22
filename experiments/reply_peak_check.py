@@ -1,6 +1,6 @@
 """Independent recount of the reply-peak holdout (S04 sheets + sw103a). Own parser, brute-force loops.
 
-Usage: python3 -I experiments/reply_peak_check.py "$D" [LO HI]   (default window 2.5 3.5 s)
+Usage: python3 -I experiments/reply_peak_check.py "$D" [LO HI] [--skip SHEET ...]   (default window 2.5 3.5 s)
 Prints whole end window and start window (after A's end) observed/expected over the holdout.
 """
 import csv
@@ -13,12 +13,17 @@ import xlrd
 
 def main():
     root = Path(sys.argv[1])
-    lo, hi = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else (2.5, 3.5)
+    args = sys.argv[2:]
+    skip = args[args.index("--skip") + 1:] if "--skip" in args else []
+    pos = args[:args.index("--skip")] if "--skip" in args else args
+    lo, hi = (float(pos[0]), float(pos[1])) if len(pos) > 1 else (2.5, 3.5)
     recs = {}
     for f in sorted(glob.glob(str(root / "S04" / "sw14*_Coda_*.xls"))):
         name = Path(f).stem
         if name in ("sw140b_Coda_19", "sw140b_Coda_21", "sw140b_Coda_26"):
             continue  # overlapping views, not part of the launch inventory
+        if name in skip:
+            continue
         sh = xlrd.open_workbook(f).sheet_by_index(0)
         rows = []
         for j in range(1, sh.nrows):
@@ -45,7 +50,9 @@ def main():
     n = len(durs)
     m = durs[n // 2] if n % 2 else 0.5 * (durs[n // 2 - 1] + durs[n // 2])
     oe = ee = os_ = es = 0.0
-    for rows, t0, span in good.values():
+    by_day = {}
+    for name, (rows, t0, span) in good.items():
+        o0, e0 = oe, ee
         for b in {r[0] for r in rows}:
             bs = [r[1] for r in rows if r[0] == b]
             shifts = [5 + k * (span - 10) / 200 for k in range(200)]
@@ -61,8 +68,13 @@ def main():
                         u = t0 + (t - t0 + d) % span
                         ee += (w1[0] < u <= w1[1]) / 200
                         es += (w2[1] > w2[0] and w2[0] < u <= w2[1]) / 200
+        day = {"sw140": "20180520", "sw143": "20180523"}.get(name[:5], "20160412")
+        a0, b0 = by_day.get(day, (0.0, 0.0))
+        by_day[day] = a0 + oe - o0, b0 + ee - e0
     print(f"check: {len(good)} recordings, m = {m:.4f}, window {lo}-{hi} s")
     print(f"end {oe:.0f}/{ee:.2f} = {oe / ee:.3f}, start {os_:.0f}/{es:.2f} = {os_ / es:.3f}")
+    for day, (o, x) in sorted(by_day.items()):
+        print(f"date {day}: end {o:.0f}/{x:.2f} = {o / x:.3f}")
 
 
 if __name__ == "__main__":

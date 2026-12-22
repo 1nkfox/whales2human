@@ -196,6 +196,11 @@ def main():
         pd = [parts[k] for k in parts if k[0] == day]
         print(f"date {day}: pairs {sum(c[4] for c in wd)}, end {sum(c[0] for c in wd):.0f}/{sum(c[1] for c in wd):.2f}"
               f" = {ratio(wd, 0, 1):.3f}, D {ratio(pd, 0, 1) - ratio(pd, 2, 3):+.3f}")
+    for day in sorted({k[0] for k in whole}):
+        rest = [whole[k] for k in whole if k[0] != day]
+        if rest:
+            print(f"without {day}: end {sum(c[0] for c in rest):.0f}/{sum(c[1] for c in rest):.2f}"
+                  f" = {ratio(rest, 0, 1):.3f}")
     if a.details:
         for k in sorted(whole):
             c, q = whole[k], parts[k]
