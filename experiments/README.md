@@ -20861,3 +20861,46 @@ failing in both panels. The separate calculation covers 274 windows
 including prior outcomes, 2,192 main and 1,696 thinned predictions
 and 49,536 and 29,760 substitutions within 1e−8.
 
+## Own-tag reply
+
+[T-208 run](../theories/current/own-tag-reply.md) · [Plan (@ifgolubev)](own-tag-reply-plan.md) · [Readings](own-tag-reply-run.md) · [Step 1 output](own-tag-reply-step1.md) · [F04 output](own-tag-reply-f04.md) · [#979](https://github.com/DenisSergeevitch/whales2human/pull/979).
+
+Keep `D` as in [Start with one file](#start-with-one-file). The run needs the pinned [S01](../SOURCES.md#s01-dominica-dialogues) dialogue table, the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) table and 17 `prh` files from [Jacobs et al., S06 version 2](../SOURCES.md#s06-depth-and-posture). The S06 files total about 800 MB. For us the single-file links returned 403, so the commands below extract them from the public **Download All** ZIP (about 3 GB). Skip any download whose file is already in place. Both programs check every input against [own-tag-reply-run.sha256](own-tag-reply-run.sha256) before reading. From the repository root:
+
+```sh
+mkdir -p "$D/S01" "$D/S19A" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/S06-v2.zip"
+for f in $(sed -n 's#^[0-9a-f]*  S06/##p' experiments/own-tag-reply-run.sha256)
+do
+    unzip -jn "$D/S06-v2.zip" "*/$f" -d "$D/S06"
+done
+python3 -m venv "$D/otr-env"
+P="$D/otr-env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.16.3
+"$P" -I experiments/own_tag_reply.py --test
+"$P" -I experiments/own_tag_reply.py "$D" --step1
+"$P" -I experiments/own_tag_reply.py "$D" --step1 --hour
+"$P" -I experiments/own_tag_reply.py "$D" --dev
+"$P" -I experiments/own_tag_reply.py "$D" --f04
+"$P" -I experiments/own_tag_reply.py "$D" --f04 --review
+"$P" -I experiments/own_tag_reply.py "$D" --diagnostics
+"$P" -I experiments/own_tag_reply_check.py --test
+"$P" -I experiments/own_tag_reply_check.py "$D" --step1
+"$P" -I experiments/own_tag_reply_check.py "$D" --f04
+"$P" -I experiments/own_tag_reply_check.py "$D" --f04 --review
+```
+
+Tested with Python 3.13.3, NumPy 2.3.5 and SciPy 1.16.3. Each analysis command takes under a second.
+
+- **`--step1`.** Only sw091a/b is built: 57 matches, 23 anchors, clock −2000.291567 s + 6.125 ppm, order 23/23, depth 49/49. sw119a/b stops at 5 anchors; the other development pairs have no candidates except sw078b/c (4 third-whale matches).
+- **`--step1 --hour`.** sw090a/b (k −1) and sw078a/c (k +1) gain 169 and 9 matches but 1 and 0 anchors.
+- **`--dev`.** "VERDICT: failed instrument (no development pair passed step 1)".
+- **`--f04`.** Own tags, comparison 2, 0.25–2 s: O 9, E 9.497565, O/E 0.947611 (printed bootstrap 0.414475 to 1.129166, from only 2 exchanges). Masking: 5/7 vs 27/32, difference 0.129464 (−0.125000 to 0.333333).
+- **`--f04 --review`** (run after the F04 test). Held-out anchor error: median 0.111 ms, max 1.082 ms (n 23). Six double-credited copies leave each tag. Own tags, comparison 2, 0.25–2 s: 37 calls, O 9, E 8.497565, O/E 1.059127 (bootstrap withheld, 56 undefined draws).
+- **`--diagnostics`** (added after the F04 test). Offset scan: sw090a/b 169 pairs starting −3599.806 s from the nominal, sw078a/c 9 at +3599.114 s, sw106a/b, sw114a/b and sw078a/b none. sw091a/b anchor travel times 0.10–0.65 ms (15) and 2.15–2.60 ms (8); depth difference max 2.783 m; third-whale matches outside the travel bound 2 of 2; table check sw091b 126 of 128 rows paired.
+- **The second implementation** prints the same numbers in its own format.
+
+We fetched the S06 files by range requests from the ZIP; the full-ZIP route above was not run by us. No manual steps beyond fetching the inputs.
+

@@ -183,5 +183,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-961 · Local contrasts](local-contrasts.md) | None of seven forecasts allows both cue and outcome to differ within the same recording on five dates without row reuse. Seek independent recordings with repeated opportunities. |
 | [T-965 · When an answer enters another forecast](linked-answers.md) | Save input IDs and paired forecasts at issue time on independent dates. |
 | [T-974 · Second recorder returns](second-return.md) | Five versus seven marks changed an opening ratio by 3.55 log units. Check the two internal marks on 31 March audio. |
+| [T-208 · Identified listener after an identified call](own-tag-reply.md) | The two-tag instrument in @ifgolubev's plan could not be built on the development dates (too few two-way anchors, double credits, `TagOnTime` errors of one hour). Bring an identity check that does not rely on two-way timing, or new paired tags. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
