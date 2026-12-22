@@ -35041,6 +35041,37 @@ forecasts, G −0.73105% by default and −0.75071% with `--half 25`. Every
 reading fails. Each run takes under a minute. There are
 no manual steps.
 
+## Rhythm and movement bursts
+
+[T-1520 result](../theories/failed/rhythm-bursts.md) · [Plan](rhythm-bursts/plan.md)
+· [Decision log](rhythm-bursts/decisions.md). Use Python 3.11+ with NumPy
+and SciPy (tested with 3.13.14, 2.4.6 and 1.15.3). Place these original
+files under an external directory `$D`. Both scripts check the inputs they
+read from the [source manifest](inputs.sha256). Keep the local forecast
+CSV outside Git as it includes recording times and source locators.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) at `7228c8e` as
+  `S01/sperm-whale-dialogues.csv`.
+- [S19A](../SOURCES.md#s19a-retagged-deployment) at `aab40e2` as
+  `S19A/dswp-2014-2016-retagged-maor-2025.csv`.
+- [S06](../SOURCES.md#s06-depth-and-posture) v2 under `S06/` with filenames
+  `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119aprh10.mat`,
+  `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`
+  and `sw15_090aprh10.mat`.
+
+```sh
+python3 -I -B experiments/rhythm-bursts/score.py "$D" --rows "$D/bursts.csv" --check-prefixes
+python3 -I -B experiments/rhythm-bursts/links.py "$D" "$D/bursts.csv"
+```
+
+Expect 898 pairs after the two catalogue checks, 878 scored, 447 helped.
+The first command repeats selection with later S01 clicks removed, writes
+every prediction and loss, then reports 1.518482 vs 1.520777, rotation
+tail .348 and a failed forecast. The second rechecks S19A, lists matches
+and displaced controls, and gives 28 current links, 23 double links and
+33/1,008 rotations at least as good on the current links. Line numbers
+count headers as 1. No manual selection or original audio review.
+
 ## T02 · Two waits behind one first start
 
 [Result and replay](margin-timing.md) · [Plan and later controls](margin-plan.md). Two predictions for a single history can share the full timing distribution of each role and keep 84% of the gain on the screened comparison. Using the fitted rules again after each start breaks this equality. Replay uses four pinned helpers from [#980](https://github.com/DenisSergeevitch/whales2human/pull/980).
