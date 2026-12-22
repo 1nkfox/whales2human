@@ -130,6 +130,53 @@ def windows(root):
                 yield panel,c,data,mask,new,amplitude
 
 
+def attribution(root,cases):
+    tags = api['timing'](root)
+    for _,c,data,mask,new,_ in cases:
+        if not c.hit:
+            if new:
+                print('new dip after interpolation', c.line)
+            continue
+        rows = tags[c.tag]
+        start = next(r.time for r in rows if r.line==c.line)
+        k = ceil(10*start)+5
+        sources = defaultdict(set)
+        for r in rows:
+            for t in accumulate((r.time,*r.gaps)):
+                j = int(10*t+Decimal('.5'))-k
+                if 0<=j<50:
+                    sources[r.line].add(j)
+        own = sources[c.line]
+        other = set().union(*(s for i,s in sources.items() if i!=c.line))
+        assert not own.intersection(other) and own.union(other)==mask
+        print('anchor, actual, anchor train only, others only, tick counts',
+              c.line,1-new,1-edit(data,own)[0],1-edit(data,other)[0],len(own),len(other))
+        if new:
+            continue
+        flips = [j for j in range(50) if not edit(data,{j})[0]]
+        print('sufficient single samples, marked subset',flips,sorted(mask.intersection(flips)))
+        print('individual train masks sufficient',sorted(i for i,s in sources.items()
+                                                       if not edit(data,s)[0]))
+        if c.line!=1112:
+            continue
+        assert flips==[40] and 40 in sources[1114] and edit(data,mask-{40})[0]
+        later = next(r.time for r in rows if r.line==1114)
+        assert int(10*later+Decimal('.5'))-k==40
+        changed = data.copy()
+        changed[40] = (data[39]+data[41])/2
+        print('other train onset lag',later-start,'edit',edit(data,{40})[1])
+        print('before and after bins',detect(data)[0],detect(changed)[0])
+        total,placed = alternatives(mask,3,100000,0)
+        assert len(placed)==total
+        table = defaultdict(lambda:[0,0])
+        for option in placed:
+            counts = table[len(option.intersection(mask))]
+            counts[0] += 1
+            counts[1] += 1-edit(data,option)[0]
+        print('line 1112 all overlapping controls, erased',total,sum(r[1] for r in table.values()))
+        print('shared ticks, count and erased',sorted(table.items()))
+
+
 def main(root):
     cases = list(windows(root))
     assert len(cases)==237 and sum(c.hit for _,c,*_ in cases)==14
@@ -162,6 +209,8 @@ def main(root):
                 differences = {k:fmean(a-b for a,b,_ in v) for k,v in by_date.items()}
                 print('actual minus alternative, equal dates',
                       round(fmean(differences.values()),7),{k:round(v,7) for k,v in differences.items()})
+
+    attribution(root,cases)
 
 
 if __name__ == '__main__':
