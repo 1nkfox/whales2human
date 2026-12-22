@@ -1377,3 +1377,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#882](https://github.com/DenisSergeevitch/whales2human/pull/882). No discovery changed. [T-882](theories/failed/file-vote.md) · The test concerns labels in a catalogue of completed calls. No listener was assigned.*
 
+*Reviewed 2026-12-21 in [#893](https://github.com/DenisSergeevitch/whales2human/pull/893). No discovery changed. [Five transfer rules](theories/failed/crossings.md) condition on click six and provide no evidence about an ending or a listener.*
+

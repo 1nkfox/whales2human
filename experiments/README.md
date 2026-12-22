@@ -23804,3 +23804,29 @@ Expect 3,528 calls, 16 years and agreement of 59.92%, 60.79%,
 also prints regional and annual scores, example mistakes by CSV
 line and a post hoc refit without the largest visit.
 
+## Five forecasts at click five
+
+[T-893 plan](crossings-plan.md) · [Report](../theories/failed/crossings.md)
+
+Set D, P, M and G to the four original CSVs in this order.
+[Dominica S01](../SOURCES.md#s01-dominica-dialogues) uses DominicaCodas,
+[Pacific S02](../SOURCES.md#s02-pacific-codas) uses v2,
+[Mediterranean S782M](../SOURCES.md#s782m-mediterranean-dialects)
+uses the analysis table and [Galápagos S03](../SOURCES.md#s03-galapagos-codas)
+uses the April 2026 CSV. Set F to a new private TSV path outside Git.
+Both programs check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/crossings.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/crossings_check.py "$D" "$P" "$M" "$G" "$F"
+```
+
+Expect 1,391, 9,643, 753 and 206 retained calls. For each transfer
+the primary prints the key, local decision, number of events for
+binary outcomes, original baseline and cue losses, stronger baseline
+and cue losses, donor and constant losses. Gain rows give mean,
+date bootstrap limits, omission extrema and number of improved dates.
+Case rows identify CSV line, date and stronger cue vs donor loss.
+Use a new F with `--dates` for each date's six losses. The checker
+compares 323,800 donor positions and all forecasts. Keep F private.
+

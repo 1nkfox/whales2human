@@ -454,5 +454,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-871 · Crossed references](crossed-fives.md) | The target-area contrast reversed when reference areas changed. | Balance source area and survey years before interpreting either edge. |
 | [T-881 · Hidden opening order](skew-sign.md) | Inferred type vs direct vote 51.02% vs 54.46% in Mediterranean calls and 57.40% vs 58.43% in Pacific calls. | Retire the type step. Test direct recovery on new recordings with independently set types. |
 | [T-882 · File membership](file-vote.md) | Actual files gave 61.47% agreement vs 61.56% after regrouping and 59.92% pooled. | Retire the file effect. Seek independent labels and balanced files on new dates. |
+| [T-893 · Sixth-click transfers](crossings.md) | Five cues for the timing of click six each failed at least one control on both Dominica and Galápagos tests trained in the Pacific. | Match openings and substitute the next interval before attributing a gain to rhythm. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
