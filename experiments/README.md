@@ -386,6 +386,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
 
+[T-1631 · A frozen delay for one later mark](id-lagtag.md)
+
 [T-1453 · Assigning two overlapping endings](id-stereo.md)
 
 [T-1069 · Which end has the unusual gap?](late-surprise.md)
