@@ -1159,3 +1159,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#965](https://github.com/DenisSergeevitch/whales2human/pull/965). No discovery changed. [T-965](theories/current/linked-answers.md) constrains achievable scores on reused cases. Conditional bounds and synthetic changes provide no new observations.*
 
+*Reviewed 2026-12-21 in [#966](https://github.com/DenisSergeevitch/whales2human/pull/966). No discovery changed. [Paired movement forecasts](theories/failed/motion-links.md) lose to the training median on previously used dates.*
+
