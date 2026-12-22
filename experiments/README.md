@@ -37722,3 +37722,20 @@ P="$D/env/bin/python"; E=experiments/who-waits
 ```
 
 Expect 19 cases, .49 and .44, both `not shown`. `after.py` and the end of `checks.py` were chosen after the score.
+
+## Call memory
+
+[Plan](call-memory-plan.md) · [analysis](call_memory.py) · [separate check](call_memory_check.py) · [result](../theories/failed/call-memory.md).
+
+Uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV, whose SHA-256 the analysis checks. NumPy for the analysis, standard library for the check. Tested on Python 3.11.0 and NumPy 2.4.6.
+
+```sh
+python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --turns 400
+python3 -I experiments/call_memory_check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --turns 200 --kinds count
+python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --turns 200 --kinds fine
+python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --simulate 12 --turns 40 --part 8
+```
+
+About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
+
