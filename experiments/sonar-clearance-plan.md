@@ -44,3 +44,12 @@ clock and sensitivity to #1338 offset and drift, shared-run decoys,
 baseline-only minutes and all misses. Recompute scores independently.
 Next require calibrated on-animal source evidence on new pairs.
 Run python3 -I experiments/sonar_clearance.py D D/clear.csv
+
+## Grid detail before scores
+
+#505 shows distinct minute phases (51.2 and 16.2 seconds).
+Use the latest A sample at or before B's sample, including for
+the pretest. Deduplicate by UTC minute bin. When reversing roles
+recompute issue on the new recipient grid. Use the 12th time on
+each tag separately and take the later plus 10 s as the lower
+bound. Test the first 12 links using only data through issue.
