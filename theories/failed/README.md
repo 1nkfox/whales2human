@@ -210,5 +210,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-120 · A longer pulse spacing delays the next return](pulse-order.md) | The signed 5% shift increased date-averaged error by 5.633 ms on 537 returns. | A pulse-spacing difference alone cannot identify two whales. Verify both source paths. |
 | [T-273 · The depth of feeding clicks predicts a new buzz](buzz-locality.md) | The forecast lost to the second whale's own history on average. Preserving block counts and hiding minute order beat the timing cue on all four test pairs. | Compare confirmed arrivals at similar prey depths on fresh tags. |
 | [T-291 · Loud adult sonar predicts extra calf descent](calf-sonar.md) | Adding 10 m worsened 20 of 27 depth forecasts. | Check adult arrivals and calf activity on new paired tags. |
+| [T-292 · Search gaps and a feeding buzz](search-gap.md) | The first-to-median gap ratio failed to improve the next-minute buzz forecast on either pair. | Test nearby tags with measured arrivals and prey. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

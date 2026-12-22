@@ -379,6 +379,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @SeiOkami · [#120](https://github.com/DenisSergeevitch/whales2human/pull/120) | [T-120](theories/failed/pulse-order.md) | [S120](#s120-dominica-pulse-intervals), also used in [#126](https://github.com/DenisSergeevitch/whales2human/pull/126) · Compare phase IPI order and next arrival times within 2022–23 systematic recordings. Compare the source-aligned 4.5 ms cap with the original 5.5 ms limit. Check estimator agreement and singleton-targeted first clicks separately. |
 | 2026-12-20 | @ildarshidullin-png · [#228](https://github.com/DenisSergeevitch/whales2human/pull/228) | [T-228](theories/failed/stroke-dip.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160). Score brief stroke dips on four pairs, rotate earlier buzz cues and bound positive adjustments. |
 | 2026-12-20 | @Waland2 · [#291](https://github.com/DenisSergeevitch/whales2human/pull/291) | [T-291](theories/failed/calf-sonar.md) | Reuse [S-T18](#s-t18-tag-wearers) Table 1 and Figs. 1 and 3 for calf ages, adult sonar, prior activity, pulse spacing and one-minute depth forecasts. Check [S06](#s06-depth-and-posture) pressure on two dates. Screened [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment) timing and role metadata for feasibility only. |
+| 2026-12-20 | @Waland2 · [#292](https://github.com/DenisSergeevitch/whales2human/pull/292) | [T-292](theories/failed/search-gap.md) | New [S292R](#s292r-search-click-trains) regular gaps, timed starts and estimated ranges. Reuse [S148M](#s148m-norwegian-minute-records) clocks, depth, movement, clicking, sessions and buzz counts, [S101T](#s101t-paired-tag-times) attachments and GPS cautions, [S-LR](#s-lr-coverage-search) nominal sound speed. Screened [S160W](#s160w-norway-2019-paired-tags) metadata only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1730,6 +1731,34 @@ These are method credits to contributors to this project (2026). We read their r
 
 - **@yes-i-like-pina-coladas**, [T01 · The descent was visible ten seconds before the clicks](https://github.com/yes-i-like-pina-coladas/whales2human/blob/78bdb4847d9a1ed25706bf888ff733191114e9ba/theories/current/paired-descent.md), [#14](https://github.com/DenisSergeevitch/whales2human/pull/14). Four-gap matching, a modal clock offset and displaced bins. Our audit uses SP1 and requires both five-click prefixes by one second.
 - **@siriusfreak**, [voice marker plan](https://github.com/siriusfreak/whales2human/blob/ea8c3950f307bab4dff36d5f316ab4a79a23c40c/experiments/ipi-roles-plan.md) and [partner-call plan](https://github.com/siriusfreak/whales2human/blob/2a340957254c7efda38d66cf02344f58f6086c7b/experiments/partner-fluke-plan.md), [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) and [#76](https://github.com/DenisSergeevitch/whales2human/pull/76). Within-click pulse timing, missing code and 0.10 ms tolerance. Our retrospective check compares opening triples with prior wearer triples on that recorder. [T-465](theories/current/own-cycle.md#post-hoc-diagnostics-after-the-second-review) ([#465](https://github.com/DenisSergeevitch/whales2human/pull/465)) reuses the coda-IPI median, 65535-as-missing and 0.10 ms tolerance to split other codas near the wearer signature (post hoc diagnostic).
+
+## S292R Search click trains
+
+Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam and [coauthors](https://doi.org/10.1111/mms.12890),
+*Sperm whales exhibit variation in echolocation tactics with depth
+and sea state but not naval sonar exposures*, Marine Mammal Science
+38 (2022), 682–704, online 2021. Credit the 3S field teams for tagging
+and observations. The [authors' methods, §§2.2–2.3](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/26546/IsojunnoEtAl2021.pdf?sequence=1)
+describe audio and spectrogram review of 96 kHz stereo tag data,
+regular click detection and review, and tracks estimated from motion
+and position fixes or interpolation.
+
+[Saana-I/MaskingIndicators](https://github.com/Saana-I/MaskingIndicators/tree/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a),
+[`Supplement_data.csv`](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+Read the filter in `1_visualization.R` without executing it. Use its
+strict >5 detections and ≤5 per second (the paper excludes fewer
+than five). No separate license identified. Link to the authors'
+release only. No source rows, audio, tracks or coordinates included.
+
+[T-292](theories/failed/search-gap.md) checked field definitions,
+coverage and gap units including sw16_126a. Only sw17_182a/b and
+sw17_186a/b entered the test. Use tag, clock, label, note, duration,
+detection count and first and median intervals for eligibility and
+prediction. Compare unique buzz times with [S148M](#s148m-norwegian-minute-records).
+Use reconstructed positions and depth only for a retrospective
+separation and travel check.
 
 ## S27G Gero thesis
 

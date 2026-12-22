@@ -606,3 +606,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#291](https://github.com/DenisSergeevitch/whales2human/pull/291). No discovery changed. The [calf forecast](theories/failed/calf-sonar.md) failed for adult echolocation. W02 concerns the caller’s own dive after a coda.*
 
+*Reviewed 2026-12-20 in [PR #292](https://github.com/DenisSergeevitch/whales2human/pull/292). No discovery changed. [Search-click spacing](theories/failed/search-gap.md) failed to improve the next-minute buzz forecast on either tag pair. The test concerns foraging sonar and cannot establish reception.*
+
