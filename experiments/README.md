@@ -3665,6 +3665,10 @@ for the difference between log turns are 0.86592338, 0.86232811 and
 independent calculation also reproduced the 29 selections, all three
 residual differences before and after onset and the 14 angle comparisons.
 
+## Changing only the query recorder
+
+[T02 result](../theories/failed/voice-recorder.md) · [plan](voice-id/plan.md) · [inputs, scores and replay](voice-id/README.md). Two examples stay on the first recorder. Switching the third reading changed 23 of 174 choices. The [independent calculation](voice-id/check.txt) checks a post-score calibration limit, not animal identity.
+
 ## Pulse lag in synchronized audio
 
 The two [audio checks](../discoveries/pulse-views.md#two-possible-delays-in-one-click)
