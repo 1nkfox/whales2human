@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1425 · DCLDE 2015 click-pace coupling](dclde15-pace-coupling.md) · @meowfield [#1425](https://github.com/DenisSergeevitch/whales2human/pull/1425) | Inconclusive on a new 2009–2013 Pacific HARP archive (`SDCLDE15`): 3 qualifying dates at 1 site (`DCPP-C`, 184 rows), `ΔMSE = −0.004131` (`−8.58%`), `p_shift = 0.7381`, future placebo `+0.003251` beat forward `−0.014127`. Scan all `Pm`-overlapping files on `SDCLDE15` for power, or bring multi-whale datasets with both caller localization and listener movement. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |

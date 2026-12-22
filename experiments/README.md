@@ -4,6 +4,26 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## T-1425 · DCLDE 2015 (`SDCLDE15`) multi-train click-pace coupling
+
+[Report](../theories/current/dclde15-pace-coupling.md) · [Frozen v1 plan](dclde15-pace-coupling-plan.md) · [Pre-EVAL v2 amendment](dclde15-pace-coupling-amendment.md) · [Manifest](dclde15-manifest.tsv) · [Archive SHA-256s](dclde15-pace-coupling-archives.sha256)
+
+Offline replay (0.14 s, no downloads) and pure-Python independent check (Python 3.11+ stdlib; replay also needs `numpy`):
+
+```sh
+python3 -I experiments/dclde15_pace_coupling_replay_table.py --rows experiments/dclde15-pace-coupling-rows.tsv --json-out /tmp/dclde15_replay.json
+python3 -I experiments/dclde15_pace_coupling_check.py --rows experiments/dclde15-pace-coupling-rows.tsv --files experiments/dclde15-pace-coupling-files.tsv --sha experiments/dclde15-pace-coupling-archives.sha256 --summary experiments/dclde15-pace-coupling-eval-summary.json
+```
+
+To re-stream the 24 `.x.flac` files from public NOAA NCEI GCS storage one at a time (`< 500 MB` peak disk, requires `ffmpeg`, `numpy`, `scipy`; set `$W` outside the checkout):
+
+```sh
+python3 experiments/dclde15_pace_coupling.py --manifest experiments/dclde15-manifest.tsv --workdir "$W" --splits DEV --out-rows "$W/dev-rows.tsv" --out-files "$W/dev-files.tsv" --out-sha "$W/dev-archives.sha256" --out-json "$W/dev-summary.json"
+python3 experiments/dclde15_pace_coupling_v2.py --manifest experiments/dclde15-manifest.tsv --workdir "$W" --splits EVAL --out-rows "$W/eval-rows.tsv" --out-files "$W/eval-files.tsv" --out-sha "$W/eval-archives.sha256" --out-json "$W/eval-summary.json"
+```
+
+Expect `DEV` `v1`: 0/8 qualifying dates (max `conc_frac = 0.4514`). Expect `EVAL` `v2`: **inconclusive**, 3 qualifying dates at `DCPP-C` (`2012-12-11`, `2012-12-12`, `2012-12-14`), 184 primary rows, `MSE_base = 0.048167` → `MSE_full = 0.052298` (`ΔMSE = -0.004131`, `-8.58%`), `p_shift = 0.7381` (377 valid shifts of 500), matched future placebo `+0.003251` vs forward `-0.014127` (2 dates, 143 rows), dominant-date drop `-0.002357`, `no_veto` 5 dates / 346 rows (`-0.001138`), and `OK: verified 28 SHA-256 entries, 24 file rows, 668 derived bin rows, all LODO scores within 1e-08.`
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
