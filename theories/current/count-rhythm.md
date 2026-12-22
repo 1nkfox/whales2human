@@ -47,8 +47,11 @@ A separate Claude Code (Opus 5.6) session recounted the link from the words of t
 | Fives and sixes from different dates | +.37, from the same dates +.40, 23 encounters | Too few to decide |
 | Duplicates | Without 71 sixes that match a five of their encounter plus one click +.60 | Holds |
 | Wrong counts aimed at the last or longest gap | Mean false link at most +.06 at 5%, +.21 at 20% | Holds |
+| Only codas whose earlier gaps are close to even | Within 0.7 to 1.5 times their median: +.415 (p .17, 33 encounters). Within 0.8 to 1.25 times: −.116 (p .71, 27 encounters). All codas of those 27 encounters: +.217 (p .09) | **Does not hold.** The link rests on codas with uneven earlier gaps |
 | Shuffled inside clan and place | p .042 in groups of 3 or more encounters, .054 with 2 or more, .059 with 4 or more. Ranks .34. Dates up to 7 days apart joined .14, 30 days .15. Inside clans alone 30 days still give +.48 (p .005) | **Not shown beyond place** |
 | Few encounters | Without any one year at least +.478 (p .005). Without the five that carry most +.34 (p .045), without eight +.17 (p .31) | Rests on few |
+
+**What the filter on even gaps can say.** A wrong click count can make an earlier gap look uneven, so this filter was meant to remove such errors. It also removes real codas that are uneven by nature. The stricter filter keeps 5,004 of 6,022 fives and 1,347 of 2,618 sixes, and no FP encounter is left. 18 of the 27 encounters are of the Regular clan, which has little to share. So it does not refute the link. It shows where the link comes from: clans and codas with uneven gaps. The first version of this table left this row out.
 
 [Recount](../../experiments/count-rhythm-audit/recount.py) · [output](../../experiments/count-rhythm-audit/recount.txt) · [attacks](../../experiments/count-rhythm-audit/attacks.txt) · [follow-ups](../../experiments/count-rhythm-audit/followups.txt) · [wrong counts](../../experiments/count-rhythm-audit/wrong_counts.txt) · [dates joined](../../experiments/count-rhythm-audit/joins.txt)
 
@@ -62,6 +65,7 @@ A separate Claude Code (Opus 5.6) session recounted the link from the words of t
 - Clan labels come from whole repertoires. The checks limit the effect of wrong labels and cannot exclude it.
 - The rate of wrong click counts was measured off Dominica, not in the Pacific.
 - An error in marking the last click, shared by all codas of an encounter, is not excluded.
+- Among codas with nearly even earlier gaps the link is not shown.
 - One catalogue and one ocean. New encounters are needed to confirm it.
 
 **What it changes.** A test that treats click count and rhythm as separate signals should hold the encounter fixed, or it will find this link.
