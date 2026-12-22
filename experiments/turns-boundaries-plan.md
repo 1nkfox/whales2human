@@ -33,3 +33,19 @@ test. Freeze before fitting or inspecting new scores.
    over each on a majority of days to motivate a fresh test. Otherwise
    no predictive support. Retrospective linkage and roles, no live
    detection. Check key counts independently. Local exports only.
+
+## Input audit before fitting
+
+Fourteen S19A rows have nonpositive or unavailable active intervals.
+S01 3514 has an interval sum 6.95 s above Duration. Quarantine rows
+with either defect (duration tolerance 0.1 ms), block across the span
+of the larger available duration. Also break chains at same-role
+overlaps of row spans (membership ambiguous) and sub-2-ms edges.
+Keep these resets distinct from inferred splits. Use eligible chains of
+at least two clicks for density. Report internal splits only on fully
+connected rows. A local context requires all six neighbours. For
+descriptive comparisons take the closest gap to 569 ms inside a long
+mark on each other primary date. If a training density lacks a cut,
+omit that fold and report it. In prediction train the cut on other
+linked dates, restart counts at every reset, and use only the first
+linked click per bin even when pressure at it fails.
