@@ -743,3 +743,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#620](https://github.com/DenisSergeevitch/whales2human/pull/620). No discovery changed. [T-620 Local motion](theories/failed/local-motion.md) found no spectral gain on B at either clock.*
 
+*Reviewed 2026-12-21 in [#623](https://github.com/DenisSergeevitch/whales2human/pull/623). No discovery changed. The [local library](theories/failed/island.md) missed its distribution test on archived calls. This does not test a listener or change an ending criterion.*
+

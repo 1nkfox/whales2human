@@ -266,5 +266,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-617 Vertical rate gap](gap-shrink.md) | One buzz flag raised error on all four pairs. | Separate the two contributions to narrowing. |
 | [T-618 Leveling](level-pitch.md) | Reducing predicted tilt after shrinking gaps raised error on three dates and tied on one. | Verify caller identity and local arrivals with paired waveforms. |
 | [T-620 Local motion](local-motion.md) | Adding spectral category increased error for B on four dates. Subtracting A gained on three but lost overall. | Check B separately from relative motion. |
+| [T-623 Local Galápagos templates](island.md) | Distribution error rose from .275973 to .287206 on 381 calls. | Match protocols and library sizes across sites on new dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

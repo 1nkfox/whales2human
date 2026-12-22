@@ -14661,3 +14661,22 @@ baseline losses and augmented losses (m²). Exchange lines give first A
 row, number omitted, remaining March 31 and overall contrast savings.
 No manual scoring.
 
+## Galapagos templates
+
+[T-623 plan](island-plan.md) · [Report](../theories/failed/island.md).
+Retrieve [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+and [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately.
+Use `$D/S02/pacific_coda_data.csv` and
+`$D/S03/codasp.galapagos.20260423.csv`. Keep local data and output
+outside the repository. Use Python 3.11+ with NumPy (tested on
+3.14.6 and 2.5.5). Both programs check the pinned SHA-256 digests.
+
+```sh
+python3 -IB experiments/island.py "$D" --details "$D/island.tsv"
+python3 -IB experiments/island_check.py "$D" "$D/island.tsv"
+```
+
+Expect 381 scored calls on 23 dates, pooled CRPS .275973, local
+.287206, gain −.011232. The checker recomputes distances, medians
+and pairwise scores over 1,348 primary and sensitivity rows.
+
