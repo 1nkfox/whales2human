@@ -2507,3 +2507,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#472](https://github.com/DenisSergeevitch/whales2human/pull/472). No discovery changed. [T-472](theories/failed/search-braking.md) found no reliable improvement in vertical travel forecasts from another whale's changing search gaps. The listener stage remains open.*
 
+*Reviewed 2026-12-21 in [#496](https://github.com/DenisSergeevitch/whales2human/pull/496). No discovery changed. [T-496](theories/failed/search-return.md) tested a gap between search clicks on reused dates. The predicted larger turn failed and the cue increased error in April. No progress check changed.*
+

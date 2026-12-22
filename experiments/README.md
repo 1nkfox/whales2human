@@ -38236,3 +38236,9 @@ checks. Expect MSE 35.546832 → 35.580636 on 1,903 forecasts and
 compares all 2,925 rows within 1e−8 and prints the best possible
 monotone savings of 0.116765% and 0.127127%.
 
+## T-496 Search clicks and the next turn
+
+[Inputs, commands and checks](search-return/README.md) · [Result](../theories/failed/search-return.md).
+Adding a return to regular clicking on A cut B’s turn error by 0.018%
+on four dates and increased it by 0.108% on a separate date.
+
