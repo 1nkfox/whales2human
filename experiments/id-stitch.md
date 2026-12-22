@@ -188,9 +188,9 @@ OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_stitch_search.py ../inputs ../
 
 Use the [S120 date crosswalk](reply-profile-plan.md#scope-and-prior-information)
 from Mevorach et al. via [#1480](id_clutter_strict.py), exact names only.
-Twelve of 33 files have dates. The original grouping rule's F1 gain
+Thirteen of 33 files have dates. The original grouping rule's F1 gain
 over TL was only 3.20 points on these files versus 20.62 points on the
-other 21. The pooled 15.07 point gain therefore needs a new, dated
+other 20. The pooled 15.07 point gain therefore needs a new, dated
 replication. Dated and unresolved recordings may differ systematically.
 
 | Date | Cases | Positive | TLS issued | TLS hits | Pooled gain after omission (points) |
