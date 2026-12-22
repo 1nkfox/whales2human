@@ -1600,3 +1600,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#909](https://github.com/DenisSergeevitch/whales2human/pull/909). No discovery changed. The [timing check](experiments/lead-window-bounds.md) constrains the interpretation of a retrospective split on reused annotations.*
 
+*Reviewed 2026-12-21 by @ZabelinK in [#944](https://github.com/DenisSergeevitch/whales2human/pull/944). No discovery changed. The [support calculation](experiments/tempo-support.md) sets aside a confirmation on these panels. The association of arrival and rhythm remains untested.*
+

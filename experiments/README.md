@@ -27625,3 +27625,7 @@ in May with 19 late starts against 16.93 expected. The signs alone
 cannot settle why whales call. Includes exact bounds, small synthetic
 checks and the clock and coverage sensitivities.
 
+## T02 · Timing and rhythm
+
+[Count measurable returns and check the design limit](tempo-support.md) with CPython 3.13. The upper bound and the example at 82 run without recordings.
+
