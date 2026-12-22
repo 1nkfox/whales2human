@@ -2114,3 +2114,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *2026-12-22 · [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283). No discovery changed. [Latest observed gap](theories/failed/observed-tail-opening.md) saved .001209 log MAE against history on 42 marked returns from reused dates, below .02 required and worse than own repeat. Post-score review kept only two dates at ≥5 turns and added a latest-gap baseline; it did not resolve the support or persistence failure. No progress check moved.*
+
+*Reviewed 2026-12-22 (PR pending). Correction to [W04 · The fifth click](discoveries/fourth-click-fifth.md) (#1342): the primary test pooled two sources. S28V gives an odds ratio of 29.3 with an interval from 12.6. Older Dominica gives 4.1 with an interval that reaches zero. The pooled counts and the frozen verdict are unchanged. No progress check is claimed.*

@@ -6,6 +6,7 @@ python3 -I w04_fifth_click_check.py DIALOGUES WORKBOOK OLDER BIRTH PACIFIC
 """
 import csv
 import math
+import random
 import re
 import sys
 import zipfile
@@ -165,6 +166,13 @@ for name, rows in parts.items():
     rows = [r for r in rows if len(r[2]) >= 4]
     print(f"  {name}: {len(rows)} calls on {len({r[0] for r in rows})} dates; sharp quick and slow {cells(rows, True)};"
           f" mild {cells(rows, False)}; odds ratio {odds(rows)}")
+    days = defaultdict(list)
+    for r in rows:
+        days[r[0]].append(r)
+    rng = random.Random(4)
+    v = sorted(odds([r for d in rng.choices(list(days.values()), k=len(days)) for r in d]) for _ in range(2000))
+    print(f"    95% interval from resampled dates {v[50]} to {v[1949]};"
+          f" without the most helpful date {min(odds([r for r in rows if r[0] != d]) for d in days)}")
 
 
 def strata(rows, key):

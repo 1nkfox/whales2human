@@ -30,7 +30,7 @@ Calls without a fifth click are left out, because the forecast is issued there.
 | S28V, 1981–1995 and 2018–2020, 48 dates | 7 / 11 | 1 / 13 | 10 / 110 | 1 / 602 | 29.3 |
 | `DominicaCodas.csv`, 2005–2012, 43 dates | 3 / 4 | 1 / 7 | 3 / 44 | 3 / 223 | 4.1 |
 
-The split was made after scoring. Neither source has its own verdict, and four sharp calls with a quick fifth click are too few to test the older one alone.
+The split was made after scoring. Resampling dates gives an interval from 12.6 for S28V and one that reaches zero for the older recordings, where the ratio falls to 1.6 without the most helpful date. **So the support comes mainly from S28V, and the older recordings do not confirm the rule by themselves.** The maintainer reported the same split when reviewing #1342.
 
 ## How much of this was blind
 
