@@ -873,5 +873,6 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-687 · Faster search clicks predict more activity in another whale](search-effort.md) | The March 2 loss outweighed three small gains on both clock readings. B’s own history scored best overall. | Check response sensitivity and clock alignment before interpreting small gains. |
 | [T02 · First-gap change magnitude](gap-size.md) | 42.53 vs 40.46 ms on seven dates | Test localized pairs and verified arrivals. |
 | [T02 · Gap-size checks](gap-size-checks.md) | Both checks missed the margin | Keep 2016 separate. |
+| [T-178 · A late cue pushes back the listener’s next coda](phase-response.md) | No lengthening on 16 reused dates. Cycles were shorter than the matched null. | Natural perturbations of the caller’s own rhythm on paired tags, with a future-cue control. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
