@@ -1275,6 +1275,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#121](https://github.com/DenisSergeevitch/whales2human/pull/121). No discovery changed. See the [T01 pursuit gap correction](theories/current/pursuit-gap.md#recording-origin-results) after #148. See [pursuit gap](theories/current/pursuit-gap.md). The corrected long-minus-short gain was +.05020 m/s on July 1 and -.00684 m/s on July 5.*
 *Reviewed 2026-12-21 by @ZabelinK in [#783](https://github.com/DenisSergeevitch/whales2human/pull/783). No discovery changed. The [clock calculation](experiments/phase-clock.md) limits the power of a particular timing test on seven reused dates. It supplies no new listener evidence or translation progress.*
+*Reviewed 2026-12-21 by @ZabelinK in [#849](https://github.com/DenisSergeevitch/whales2human/pull/849). No discovery changed. The [turn and call forecast](theories/failed/section-support.md) lost on four of five later dates. The [methods note](experiments/section-support.md) identifies missing comparisons. Neither result establishes a listener response.*
+
 
 
 *Reviewed 2026-12-20 in [#324](https://github.com/DenisSergeevitch/whales2human/pull/324). No discovery changed. The [age comparison](theories/current/age-direction.md) used W03's timing limits across days. One date reversed the gain and the test cannot establish turn order.*
@@ -1352,4 +1354,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#840](https://github.com/DenisSergeevitch/whales2human/pull/840). No discovery changed. The [within-file check](theories/current/type-flags.md) measures agreement with model labels. Ground truth and listener behavior remain unobserved.*
 
 *Reviewed 2026-12-21 in [#845](https://github.com/DenisSergeevitch/whales2human/pull/845). No discovery changed. [T-845](theories/current/hellenic-budget.md) compares archive sampling in a second catalogue. It tests neither a sound forecast nor a listener response.*
+
+*Reviewed 2026-12-21 in [#851](https://github.com/DenisSergeevitch/whales2human/pull/851). No discovery changed. The [third-click minimum](theories/failed/tick-lock.md) fails in four-click catalogues and does not test the existing fourth-click forecast or any listener response. The revised checker allows missing types when pooling. No eligible type was missing in either archive.*
+
+*Reviewed 2026-12-21 in [#854](https://github.com/DenisSergeevitch/whales2human/pull/854). No discovery changed. [T-854](theories/current/week-apart.md) compares archive schedules. The direction changes with the spacing rule.*
 
