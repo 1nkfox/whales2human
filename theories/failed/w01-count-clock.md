@@ -1,6 +1,6 @@
-# T-NEW · Does the W01 threshold add to a model that already sees the gap?
+# T-1177 · Does the W01 threshold add to a model that already sees the gap?
 
-T-NEW · PR number not yet assigned · @aklto with Claude Code (Claude Opus 5.5) · 22 December 2026 · exploratory reanalysis of reused recordings
+T-1177 · [#1177](https://github.com/DenisSergeevitch/whales2human/pull/1177) · @aklto with Claude Code (Claude Opus 5.5) · 22 December 2026 · exploratory reanalysis of reused recordings
 
 [Plan](../../experiments/w01-count-hazard-plan.md) (committed before any fit) · [Replay](../../experiments/README.md#w01-threshold-against-a-continuous-gap) · [Independent recount](../../experiments/w01_count_hazard_check.py) · [Post hoc diagnostics](../../experiments/w01_count_hazard_diag.py) · [Second-review checks](../../experiments/w01_count_hazard_review2.py)
 
@@ -157,7 +157,7 @@ functions give the same values. No frozen number and no verdict changed.
   only through a twelve-click coda triggered at click nine. Its 5
   eligible twelve-click codas never triggered. Earlier text said neither
   catalogue could test W01.
-- **ID.** This failed theory is T-NEW until it has a PR number, as T-46
+- **ID.** This failed theory is T-1177, named after its PR, as T-46
   and T-193 were for earlier W01 qualifications. It no longer carries
   W01's own ID.
 - **Timeline.** The five commits came within ten minutes, in the order

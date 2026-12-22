@@ -28394,7 +28394,7 @@ test prediction, outcome and last history row on both tags.
 
 ## W01 threshold against a continuous gap
 
-[Result](../theories/failed/w01-count-clock.md) (T-NEW) · [Plan](w01-count-hazard-plan.md).
+[Result](../theories/failed/w01-count-clock.md) (T-1177) · [Plan](w01-count-hazard-plan.md).
 The plan and the frozen scorer call the rival R2 a counting and duration
 clock. Post hoc, after independent review: R2 holds log elapsed time to
 clicks j−1 and j, which fixes the current gap, so it already sees that
