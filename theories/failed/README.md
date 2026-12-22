@@ -402,5 +402,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1006 · Which of the next two minutes has a buzz start on the other tag?](buzz-timing.md) | Adding A's start raised the first-versus-second timing error on all four pairs. B started in each minute equally often after A started (232/480 in each, including 162 in both). | B was more active in both minutes after an A start. Shifting the grid reversed the mean gain. None of 256 grids helped three pairs at the planned weight. |
 | [T-1025 · Order of interior gaps](inner-order.md) | In the Pacific, checking smooth joins gave 79.04% vs 38.17% for the primary archive model. | Match both join costs before testing deeper order. |
 | [T-1041 · Previous dates and spectral category](voice-stability.md) | On 255 series from four whales, own-history Brier error was .2332 vs .1599 for other whales. All six manual-label dates favored the comparison. | Test more returning animals with stable receiver geometry. |
+| [T-1043 · First-click receiver calibration](sensor-bias.md) | Median paired gains were −0.069 dB on 7 series and +4.039 dB on 12 series from the same date. | Test independent recordings with fixed receivers. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
