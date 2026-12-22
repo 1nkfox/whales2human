@@ -24573,6 +24573,19 @@ python3 -m venv "$D/env"
 
 Expect 42,289 seconds and 44,602 rows. Late loss 0.08101212 for nearest vs 0.01722305 for floor. Maximum runs 25 and 15 s, then 25 and 8 s with the outgoing interval screen. Final decisions `depth transfer fail`, `ten-second blanks pass`, `interval and rate checks fail`. NumPy seeds 1020–1023. The R reader warns about fallback constructors for grouping and table classes. A separate direct read of the three numeric columns agreed on every value.
 
+## Coda 807
+
+[What moves in the second before a wearer mark?](../theories/failed/coda-807.md) · [Plan](https://github.com/weals-theater/whales2human/blob/140ade57969c524c7fe7d4f2540d2149747b7763/experiments/motionband-plan.md)
+
+Python 3.11+ with SciPy and NumPy. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment), [S06](../SOURCES.md#s06-depth-and-posture) outside the checkout. S19A at aab40e2, dswp-2014-2016-retagged-maor-2025.csv. The repository has an Apache 2.0 license. Separate dataset terms are unclear. S06 v2 under CC BY 4.0. Point SENSORS to the directory of ten PRH MAT files for the tags listed below in the report. The scripts derive activity measures from the published sensor streams. Set the shell variables to the paths in the stated order. Both programs check SHA-256. Original terms apply. Keep inputs outside Git.
+
+```sh
+python3 -IB experiments/coda_807.py "$RETAG" "$SENSORS"
+python3 -IB experiments/coda_807_check.py "$RETAG" "$SENSORS"
+```
+
+The flow lines give tag, total, disputed and eligible train counts. Day lines give panel, test, tag, count and date means. Panel summaries give cases, dates, means, date wins and the range of paired differences on dropping any date. Compare the two outputs in the same order. Expect later main2 to start with 168 5 0.21462224 0.00000000 −0.11460381 0.23389637. The strict series drops left boundaries. The fifth row reports RMS context.
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
