@@ -314,6 +314,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1365 · Calls and the moon](moon/README.md)
 
+[T-1479 · First and last calls of a day](greeting/README.md)
+
 [T-1449 · Can the launch findings be rebuilt from their descriptions?](from-words/README.md)
 
 [T-1421 · Speed of calls over decades](tempo-decades/README.md)
