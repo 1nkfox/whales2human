@@ -32,6 +32,8 @@ def init_repo(repo: Path, seed_hash: str) -> None:
 def main() -> None:
     dataset_bytes = b"col1,col2\n1,2\n"
     dataset_sha = hashlib.sha256(dataset_bytes).hexdigest()
+    head_only_bytes = b"new_data,123\n"
+    head_only_sha = hashlib.sha256(head_only_bytes).hexdigest()
 
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp)
@@ -46,18 +48,25 @@ def main() -> None:
         ok = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "--base", "main", "--head", "clean-pr", "--max-bytes", "1024"])
         assert ok.returncode == 0 and "HYGIENE PASS" in ok.stdout, f"{ok.stdout} {ok.stderr}"
 
-        # 2. Dirty branch catches extension, size, dataset SHA, local path, and secret
+        # 2. Dirty branch catches extension, size, dataset SHA (from head manifest!), bare home path, and secret
         run(["git", "checkout", "-b", "dirty-pr", "main"], cwd=repo)
         (repo / "notebook.ipynb").write_text("{}", encoding="utf-8")
         (repo / "copied_data.csv").write_bytes(dataset_bytes)
+        (repo / "head_only.csv").write_bytes(head_only_bytes)
+        with (repo / "experiments" / "inputs.sha256").open("a", encoding="utf-8") as mf:
+            mf.write(f"{head_only_sha}  S02/head_only.csv\n")
         (repo / "big.txt").write_bytes(b"a" * 2048)
         fake_tok = "ghp_" + "A" * 36
+        fake_home = "/ho" + "me/alice"
         (repo / "leaky.py").write_text(
-            f'DATA = "/Users/alice/whales/data.csv"\nTOKEN = "{fake_tok}"\n',
+            f'HOME_DIR = "{fake_home}"\nTOKEN = "{fake_tok}"\n',
             encoding="utf-8",
         )
         run(["git", "add", "."], cwd=repo)
         run(["git", "commit", "-m", "Dirty PR"], cwd=repo)
+
+        # Switch worktree back to main so --head dirty-pr must read experiments/inputs.sha256 from dirty-pr!
+        run(["git", "checkout", "main"], cwd=repo)
         bad = run([
             sys.executable, "-I", str(TOOL), "--root", str(repo),
             "--base", "main", "--head", "dirty-pr", "--max-bytes", "1024",
@@ -67,6 +76,7 @@ def main() -> None:
         assert "forbidden file extension '.ipynb'" in err, err
         assert "exceeds 1,024-byte limit" in err, err
         assert "matches external dataset 'S01/fake_dataset.csv'" in err, err
+        assert "matches external dataset 'S02/head_only.csv'" in err, err
         assert "absolute local path" in err, err
         assert "GitHub classic token" in err, err
 

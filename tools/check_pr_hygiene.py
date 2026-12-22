@@ -32,7 +32,7 @@ FORBIDDEN_EXTS = frozenset({
 })
 
 LOCAL_PATH_RE = re.compile(
-    r"(?:(?<![A-Za-z0-9_])/(?:Users|home)/[A-Za-z0-9._-]+/|(?<![A-Za-z0-9_])[A-Za-z]:\\Users\\[A-Za-z0-9._-]+\\)"
+    r'''(?:(?<![A-Za-z0-9_])/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9._-]*(?=/|\b|['"\s,;:)]|$)|(?<![A-Za-z0-9_])[A-Za-z]:\\Users\\[A-Za-z0-9_][A-Za-z0-9._-]*(?=\\|\b|['"\s,;:)]|$))'''
 )
 SECRET_PATTERNS = [
     ("GitHub classic token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
@@ -69,12 +69,12 @@ def run_git_bytes(root: Path, args: list[str]) -> subprocess.CompletedProcess[by
     )
 
 
-def load_known_input_hashes(root: Path) -> dict[str, str]:
-    manifest = root / "experiments" / "inputs.sha256"
+def load_known_input_hashes(root: Path, head: str) -> dict[str, str]:
+    res = run_git(root, ["show", f"{head}:experiments/inputs.sha256"])
     hashes: dict[str, str] = {}
-    if not manifest.exists():
+    if res.returncode != 0:
         return hashes
-    for line in manifest.read_text(encoding="utf-8").splitlines():
+    for line in res.stdout.splitlines():
         line = line.strip()
         if not line or line.startswith("#"):
             continue
@@ -103,7 +103,7 @@ def scan_diff(root: Path, base: str, head: str, max_bytes: int) -> list[str]:
         if status and path and status != "D":
             changed.append((status, path))
 
-    known_hashes = load_known_input_hashes(root)
+    known_hashes = load_known_input_hashes(root, head)
     findings: list[str] = []
 
     for _status, rel_path in changed:
@@ -125,8 +125,6 @@ def scan_diff(root: Path, base: str, head: str, max_bytes: int) -> list[str]:
 
         # Scan added text lines only (skip binary files and this scanner's own test file)
         if b"\x00" in data[:8192]:
-            continue
-        if rel_path in {"tools/check_pr_hygiene.py", "tools/test_pr_hygiene.py"}:
             continue
         patch = run_git(root, ["diff", "-U0", merge_base, head, "--", rel_path])
         if patch.returncode != 0:
