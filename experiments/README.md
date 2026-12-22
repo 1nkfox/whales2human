@@ -31618,6 +31618,10 @@ median gaps and any chosen control for each eligible exposed transition.
 It also records every single-view screen and the paired tracks. Do not
 commit it.
 
+## Past-context paired-view links (T02 / #1214)
+
+[Protocol](past-context-links-plan.md) · [Report and exact replay](../theories/current/past-context-links.md#replay-and-credits) · [Scorer](past_context_links.py) · [Independent check](past_context_links_check.py). 174/227 prior-context recovery (184/227 eligible; 182/184 needed to pass; 43 ineligible and 10 eligible misses), 176/227 without center residual; 225 and 229 unique links respectively, no cross-date matches. Recovery criterion fails. Both modes have five four-input and five target-linked #9 cases, all March 31. Prefix margins near zero are largely induced by alignment, not independent timing evidence. Offline search is not real-time source assignment; no biological result.
+
 ## Click order on two tags
 
 [T02 result](../theories/failed/click-order.md) · [plan](click-order-plan.md)
