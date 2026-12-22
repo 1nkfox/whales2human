@@ -30162,9 +30162,9 @@ seven later S19A dates, expect no changed cue flags among 4,235
 forecasts, but 15 changes in the longer history. On May 20 expect
 12 lost flags and a failed agreement test.
 
-## T-PRNUM · Matched start
+## T-1282 · Matched start
 
-[T-PRNUM](../theories/failed/matched-start.md) follows its [frozen plan](matched-start-plan.md). Input: Assayag et al.'s
+[T-1282](../theories/failed/matched-start.md) follows its [frozen plan](matched-start-plan.md). Input: Assayag et al.'s
 table ([S19A](../SOURCES.md#s19a-retagged-deployment)) at `$D/S14/`; the scorer checks its SHA-256. It uses the
 standard library and `exchange_core.py`. The recount needs NumPy (tested with Python 3.13.18, NumPy 2.5.3).
 

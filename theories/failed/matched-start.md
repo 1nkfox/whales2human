@@ -1,7 +1,7 @@
-# T-PRNUM · Do exchanges that begin with matching codas last longer?
+# T-1282 · Do exchanges that begin with matching codas last longer?
 
-[PR #PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · @fatalbazuka with Claude (Anthropic, Opus 5.6)
-· [Plan, frozen before scoring](../../experiments/matched-start-plan.md) · [Replay](../../experiments/README.md#t-PRNUM--matched-start)
+[PR #1282](https://github.com/DenisSergeevitch/whales2human/pull/1282) · @fatalbazuka with Claude (Anthropic, Opus 5.6)
+· [Plan, frozen before scoring](../../experiments/matched-start-plan.md) · [Replay](../../experiments/README.md#t-1282--matched-start)
 · parent [T02](../current/shared-rhythm.md) · **exploratory, reused recordings**
 
 **No sign of it.** After a second whale answered with the same coda type as the first, a median of 17.5
