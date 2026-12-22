@@ -12,6 +12,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Two tags, one start](two-tag-order.md) | One conditional April example. No eligible pair in the [May replay](two-tag-order.md#replay-on-20-may-2018). Check direct arrivals and forecast with known callers. |
 | [T03 · Endings](endings.md) | [All 77 birth successors](birth-layers.md) can be recovered from timing. Check caller identity independently. Independent boundaries for a call, preferably from another recording team. First checks on existing annotations: [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
+| [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
 | [T02 · Split openings](split-switch.md) | Test both cue types on independent paired tags. The two split trials came from one recording and the movement check was inconclusive. |
 | [T-210 · Recipient sex](recipient-sex.md) | Age-matched companions of both sexes where sex and a rising trajectory give different forecasts. |
 | [T-27 · Life stage from a whale's own codas](role-from-voice.md) | Young whales from units other than F, J and U, or later years, each compared with adults of its own unit and year. The pooled test on 14 whales was inconclusive. |
@@ -38,5 +39,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-165 · Same caller, different companion](companion-addressee.md) | An expanded identity-verified archive with recording-level companion rosters clearing ≥20 informative whole-date permutations and ≥50% power, or synchronized two-recipient (`P` vs `Q`) encounters clearing the arrival-gap separation floor. |
 | [T-187 · Energy within a click](third-pulse.md) | Independent seven-click codas recorded from multiple directions with caller orientation. |
 | [T-12 · Following a heard coda](heard-coda.md) | Tagged encounters outside S01 where the listener wears the tag. An inconclusive time-mirror test is already scored. |
+| [T-64 · Turns after a coda bout at the 2023 birth](birth-listeners.md) | Recorder start times for the birth audio from Project CETI, aligned to the drone clock and checked independently, plus the guestbook-gated drone tracks. The test is fixed and unscored. |
+| [T-105 · Entries between clicks](entry-phase.md) | Inconclusive. Test whether missed overlaps affect the timing with independently tracked voices. |
+| [T-150 · When click rate peaks](peak-position.md) | Distinguish an effect of the latest buzz from ordinary peak timing with new pairs, known range and a fixed rule for ties. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
