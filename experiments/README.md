@@ -292,6 +292,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
+[T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
+
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
@@ -330,6 +332,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
 
+[T-1441 · Returning a set of possible names](id-candidates.md)
+
 [T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
 
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
@@ -357,6 +361,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1195 · Personal rhythms across years](individual-repeat.md)
 
 [T-1188 · Rhythm change within young callers](rhythm-maturation.md)
+
+[T-1399 · Within-click delays and catalogue ID](id-pulse.md)
 
 [T-1205 · Linking events across receivers](id-tracks.md)
 
@@ -15069,6 +15075,17 @@ are fixed readings. The checker also locates the same 3,451 plotted
 observations in Fig. 4E. That plot scales distance by apparent newborn
 length, so its values need not separate at a fixed pixel threshold.
 
+## T-258
+
+[Does the first coda after a silence draw a reply?](../theories/failed/opener-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/opener_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/opener_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00011** (1/7 dates), p = 0.4785 (shuffle) and 0.4186 (rotation), verdict `FAIL`, and +0.00012 on the later dates. The [report](../theories/failed/opener-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Turn timing
 
 [T-551 result](../theories/failed/turn-timing.md) ·
@@ -27631,6 +27648,17 @@ and .179913 to .180967 from Pacific to Galápagos. The second command
 uses independent selection, integer boundaries and raw-unit QR to check
 153,941 case comparisons across 36 transfers.
 
+## T-268
+
+[When one whale changes coda type, does the next whale change too?](../theories/failed/switch-contagion.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/switch_contagion.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/switch_contagion_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00114** (1/7 dates), p = 0.6054 (shuffle) and 0.6993 (rotation), verdict `FAIL`, and +0.00049 on the later dates. The [report](../theories/failed/switch-contagion.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Three gap assignments
 
 [T-952 plan](order-cost-plan.md) · [Caribbean plan](order-cost-extra-plan.md)
@@ -33830,6 +33858,28 @@ Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB
 - **Largest push left.** Data sets with a beat no larger than the real one: 20.5% at 3.00 ms, 13.5% at 3.25 ms, 10.5% at 3.50 ms, 6.0% at 3.75 ms, 2.5% at 4.00 ms.
 - **Audio.** 111 clicks in the first three minutes of 16 July, identical to the table.
 
+## Forecasting the second half
+
+[T02 result](../theories/current/past-phase.md) · [Plan](past-phase/plan.md) · [Inputs, counts and case columns](past-phase/README.md)
+
+Run `python3 -I experiments/past-phase/score.py --replay` with NumPy
+to rebuild all 272 forecasts from [21 minutes of marks](past-phase/marks.txt)
+by @lemonleks in [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171).
+Add `--cases` to print each decision as CSV. For the complete selection,
+independent recount and displaced pairs, use the three scored
+[S08](../SOURCES.md#s08-hawaiian-array) tables under `$D/S08K`.
+
+```sh
+python3 -I experiments/past-phase/score.py "$D"
+python3 -I experiments/past-phase/check.py "$D"
+python3 -I experiments/past-phase/moved.py "$D"
+```
+
+Expect 97, 143 and 32 forecasts, equal-date MSE 1102.0734 → 1110.4343
+ms². Inconclusive. The displaced-pair check reports
+38, 56 and 69 of 1,000 passing both gain conditions at 2, 3 and 4 ms.
+No mixes or audio required.
+
 ## Fourth click outside the launch comparison
 
 [T-28](../discoveries/fourth-click-new-encounters.md) scores the W04 rule, frozen in [w04-transfer-plan.md](w04-transfer-plan.md), on Caribbean recordings outside the published W04 launch comparison. It also counts why the Mediterranean collection cannot test W01 or W04. Put each download in its own folder under `$D/downloads/`.
@@ -35930,6 +35980,7 @@ python3 -I experiments/duet_pulse.py "$D" --details > "$D/pulses.txt"
 | 7 · cross-correlation median | 6 | 45 | 2 | 2 | 0 | 44 |
 | 8 · cross-correlation mode | 6 | 48 | 4 | 4 | 1 | 47 |
 
+
 **Bounds.** A tolerance retaining k correct matches must cover the
 kth smallest absolute true gap. A shared receiver offset allows any
 interval of signed differences. It must cover at least k consecutive
@@ -36341,4 +36392,32 @@ Expected blind checker outputs (`adeon_attribution_check.py`, built strictly fro
 - `--selftest`: all checks pass (`flac -dc` vs `soundfile` `max_diff = 0.0`, dynamic 24-bit/16-bit decoder label, loud `RuntimeError` when `flac` missing, SHA-256 tamper `ValueError`, `#1127` $O(3)$ `max_dot_err = 8.88e-16` + raw `Ch2 <-> Ch4` swap `0/1462` flipped labels, gain invariance `spec = 3.41e-13 / ipi = 0.0`, causal `M_ICI` `0.0`, LODO isolation `0.0`, synthetic 2-whale `M_ICI = 0.1722 → M_ICI_AMP = 0.0000`, null `0.5005`, pure-NumPy `poly2` XOR `linear BER = 0.5277 → poly2 BER = 0.0309` + extreme-outlier `max|z| = 55.6` convergence + safeguarded linear IRLS backtracking counterexample `w_sum = 15.0` vs BFGS `diff = 5.26e-14` (`9` iters, loud `RuntimeError` on forced stall, small-signal 1D `BER = 0.25`), failed-calibration `post_review_diagnostics` skip guard, singleton `summarize_date_values` `None` guard).
 - `--eval --sha256` (`primary1060` spec parity + automatic `post_review_diagnostics`, ~5.0 min): **`16/26` dates, `490,593` pairs (`189,693` same / `300,900` diff; `35,036` `< 15°`, `711` multipath)**; `M_ICI = 0.4400`, `M_AMP = 0.2781`, `M_ICI_AMP = 0.2743`, `M_SPEC = 0.2662`, `M_IPI_16K = 0.4617`, `M_ALL = 0.2195` (`AUC = 0.8618`); **`ΔBER_AMP = +0.1657 [+0.1212, +0.2102]` (`p_date = 0.00003`, `16/16` pos, `max_lev = 13.1%`)**, `ΔBER_SPEC = +0.0548 [+0.0287, +0.0809]` (`p_date = 0.00003`), in-band `2.0–7.5 kHz` (`Plan:106`) `M_SPEC_BP = 0.2846`, `M_ICI_AMP_SPEC_BP = 0.2301`, `ΔBER_SPEC_BP = +0.0442 [+0.0197, +0.0686]` (`p_date = 0.00015`), `SNR >= 18 dB` `>= 10`/cls (`15` d) `+0.1437` / `>= 1`/cls (`16` d) `+0.1105` (`p_date = 0.0192`), peak-matched `|Δpk| <= 2 dB`: `ΔBER_AMP = −0.0458` (`M_ICI_AMP = 0.4655`, `M_AMP BER = 0.4938 / AUC = 0.6828`, `M_SPEC = 0.2267`), `K = 999` null `0.4999–0.5001`, cross-date donor mixtures `natural_snr = +0.2340` (`ΔBER_SPEC = +0.0050`, `p_date = 0.6016`) / median-peak-matched (`equalized_snr`) `ΔBER_SPEC = +0.0990`, streaming `AMP` identical to 4 decimals (`Hung = 0.5158`, `ARI = 0.2179`) while `m <= 6` gives `ICI Hung = 0.1503`, `ICI_AMP Hung = 0.4045`, `ICI_AMP_SPEC ARI = 0.1925`; verdict **`PASS`**. Post-hoc scripted `post_review_diagnostics`: `spec_vs_ipi_ablation` (`M_ICI_AMP_IPI = 0.2756`, `M_ICI_AMP_SPEC = 0.2195`, `99.97%` when `SPEC` added first), pure-NumPy `nonlinear_poly2_lodo` (`M_ICI = 0.4279`, `M_ICI_AMP = 0.2625`, `M_ALL = 0.2103`, `ΔBER_AMP = +0.1653`, `ΔBER_SPEC = +0.0522`), `true_lodo_refits` (`drop_2019_05_01_refit = +0.1601`, `exclude_adeon4_sav_refit = +0.1667`), `same_elevation_lloyds_mirror` (`13` d, med `|Δel|` `0.485°` vs `1.100°`, `AUC(−|Δel|) = 0.7181`, `R = 0.6` Lloyd's mirror `AUC = 0.7164 / 0.7065 / 0.7075` at `h = 0.5 / 1.0 / 2.0 m`, near-horizontal `7.5 kHz` phase shift `1.046 / 1.050 rad` at `1.9°` and `0.605 / 0.608 rad` at `1.100°`), `raw_mono_ch1_trigger_streaming` (`35,577 / 331,021 = 10.7%`, `win64` `Hung = 0.4283, ARI = 0.1401, Sw = 0.3480, FS = 0.3166`; `exact_peak_sample` `0.4277 / 0.1448 / 0.3565 / 0.3267`), `amar679_lodo_calibration` (`49.40 cm` / `129` phys deltas without `05-03`; `arm_leg_cv = 6.20%` fail without `09-28`), `amar384_tau13_and_xz_swap_and_o2_median` (`amar384` `Ch1`/`Ch4` both pass, `2020-06-08` `X <-> Z` `6/4,021 → 4/1,922`, `checker1060` synthetic-fixture `45°` azimuth shift `−0.34365°`, `1 → 2` clusters), and `unscaled_date_weights_lodo` (literal `Plan:80` sum `15.0`, `30,662×` effective L2 scale: `M_ICI = 0.4386`, `M_ICI_AMP = 0.2789`, `M_ALL = 0.2259`, `ΔBER_AMP = +0.1597 [+0.1161, +0.2032]`, `16/16` pos, `p_date = 0.00003`, `max_lev = 13.6%`, `ΔBER_SPEC = +0.0530`, `p_date = 0.00009` — satisfies primary/LODO gates 1–4; gates 5–6 and `K=999` null not re-evaluated).
 - `--eval --sha256 --tracker checker1060` (extra cross-tracker sensitivity via `#1060` `adeon_listener_check.py`): **`15/26` dates (`9 BLE`, `6 SAV`; `2020-04-12` dropped with `39` same / `0` diff pairs), `383,416` pairs**; `M_ICI = 0.4408`, `M_ICI_AMP = 0.2936`, `M_SPEC = 0.2422`, `M_ALL = 0.2140` (`AUC = 0.8752`); **`ΔBER_AMP = +0.1471 [+0.1032, +0.1911]` (`p_date = 0.00012`, `14/15` pos [`2018-11-29 = −0.00615`], `max_lev = 14.0%`, `drop_2019_05_01_refit = +0.1474`, `exclude_ADEON4_SAV_refit = +0.1565`)**, `ΔBER_SPEC = +0.0796 [+0.0428, +0.1164]` (`p_date = 0.00018`), in-band `ΔBER_SPEC_BP = +0.0692 [+0.0331, +0.1053]` (`p_date = 0.00061`), peak-matched `|Δpk| <= 2 dB`: `ΔBER_AMP = −0.0422` (`M_SPEC = 0.2027`), cross-date donor mixtures `natural_snr = +0.2616 (n = 7, ΔBER_SPEC = +0.0233)`, verdict **`PASS`**.
+
+## Birth coda specificity screen
+[T-118](../theories/failed/birth-coda-specificity.md) · @crimeacs · [#118](https://github.com/DenisSergeevitch/whales2human/pull/118) · [Plan](birth-specificity-plan.md)
+The [script](birth_specificity.py) (originally named `castra2_word_specificity.py` in the pre-PR plan; local commits `1739634`, `e65910e`, and `c69fabd` were local pre-PR development commits) screens 40 acoustic coda rules against the [S05](../SOURCES.md#s05-birth-encounter) birth encounter Haifa annotations (`S05/Haifa_annotations.csv`) and the seven [S01](../SOURCES.md#s01-dominica-dialogues) development dates (`S01/sperm-whale-dialogues.csv`), verifying both SHA-256 digests before scoring. Run from the repository root with an explicit `--out` path outside the checkout:
+
+```sh
+python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /tmp/birth_coda_specificity_760.csv
+```
+
+Expect `5,727` usable S05 calls (`625` in the delivery window, `723` excluded by the two-minute buffer, `4,379` in other retained phases), `2,746` deduplicated S01 calls across the seven development dates (after removing `270` cross-tag duplicates), `760` comparison rows written to `--out`, and `0` of `40` rules passing the specificity criteria (best supported rule: W03 split five with `177/625` delivery hits, `10.06%` equal-date S01 flag rate, `2.77%` modeled PPV at 1% prevalence).
+
+## First click cue
+
+[Result](../theories/current/first-click-cue.md) · [Plan](first-click-cue/plan.md) · [Expected output](first-click-cue/output.txt).
+Same input and environment as [Hunt together](#hunt-together).
+
+```sh
+P="$D/env/bin/python"; E=experiments/first-click-cue
+"$P" -I $E/first_click_cue.py "$D/clall.txt" --plan
+"$P" -I $E/first_click_cue.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt" 600
+"$P" -I $E/checks.py "$D/clall.txt" 300 strangers
+"$P" -I $E/recount.py "$D/clall.txt"
+"$P" -I $E/review.py "$D/clall.txt"
+```
+
+Up to a minute and a half each. Expect 38 joint starts, the second whale already gone in 14, `it may be`.
 
