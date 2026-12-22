@@ -1300,13 +1300,19 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1073](https://github.com/DenisSergeevitch/whales2human/pull/1073). No discovery changed. [T-1073](theories/failed/click-accent.md) found a fragile within-coda association and no reliable timing cue.*
 
+*Reviewed 2026-12-22 in [#1194](https://github.com/DenisSergeevitch/whales2human/pull/1194). No discovery changed. [T-1194](theories/current/unit-convergence.md) One date at each end is inconclusive.*
+
 *Reviewed 2026-12-22 in [#1074](https://github.com/DenisSergeevitch/whales2human/pull/1074). No discovery changed. [T-1074](theories/current/silent-repeat.md) had insufficient matched windows to resolve repeat frequency.*
+
+*Reviewed 2026-12-22 in [#1193](https://github.com/DenisSergeevitch/whales2human/pull/1193). No discovery changed. [T-1193](theories/current/maternal-rhythm.md) Insufficient support for maternal convergence.*
 
 *Reviewed 2026-12-22 in [#1075](https://github.com/DenisSergeevitch/whales2human/pull/1075). No discovery changed. [T-1075](theories/current/calf-practice.md) could not distinguish development from ordinary repetition in one juvenile.*
 
 *Reviewed 2026-12-21 in [#1042](https://github.com/DenisSergeevitch/whales2human/pull/1042). No discovery changed. [T-1042](theories/failed/voice-context.md) The comparison lacked confirmed partner switches.*
 
 *Reviewed 2026-12-22 in [#1188](https://github.com/DenisSergeevitch/whales2human/pull/1188). No discovery changed. [T-1188](theories/current/rhythm-maturation.md) Insufficient support. One caller increased and another reversed under duration control.*
+
+*Reviewed 2026-12-22 in [#1195](https://github.com/DenisSergeevitch/whales2human/pull/1195). No discovery changed. [T-1195](theories/current/individual-repeat.md) The personal advantage was fragile.*
 
 *Reviewed 2026-12-22 in [#1077](https://github.com/DenisSergeevitch/whales2human/pull/1077). No discovery changed. [T-1077](theories/current/rhythm-stability.md) is inconclusive. Expanding 82 adult pairs to 177 left both means below the same six Tweak distances on average. Fork exceeded Tweak’s maximum for 1+1+3. The only 5R1 run from Tweak cannot be omitted.*
 
@@ -1715,9 +1721,13 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1143](https://github.com/DenisSergeevitch/whales2human/pull/1143). No discovery changed. The [post hoc comparison in T-1143](theories/current/coda-1143.md#post-hoc-check-against-the-worksheet-interval) points to the ordinary next pulse of the same click. The worksheet cannot establish pulse identity ([T-615](theories/failed/raw-ipi.md)). No other caller or biological response is established.
 
+2026-12-22 · @weals-theater · [#1196](https://github.com/DenisSergeevitch/whales2human/pull/1196). No discovery changed. [T-1196](theories/current/coda-1196.md) The ordering of two reused pairs depends on the interval counted. [Varying delay](theories/current/coda-1196.md#two-exits-change-the-ordering) changes the ordering even at equal window length. No independent arrival was established. T-1120 remains inconclusive.
+
 *Reviewed 2026-12-21 in [#1001](https://github.com/DenisSergeevitch/whales2human/pull/1001). No discovery changed. [T-1001](theories/failed/gulf-wear-limits.md) rules out a combination of timing and coverage assumptions for one June record. It cannot establish which clock to use for a listener forecast.*
 
 2026-12-22 · @weals-theater · [#1142](https://github.com/DenisSergeevitch/whales2human/pull/1142). No discovery changed. [T-1142](theories/current/coda-1142.md) Survey composition can explain the result. Neither transmission nor listener behaviour was measured.
+
+2026-12-22 · @weals-theater · [#1192](https://github.com/DenisSergeevitch/whales2human/pull/1192). No discovery changed. [T-1192](theories/failed/coda-1192.md) The short-profile choice lost to the same-clan average on reused archive labels. No independent recipient or behavior was measured.
 
 *Reviewed 2026-12-21 in [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004). No discovery changed. [Unit exclusions](theories/current/role-holdout.md) give no new independent encounters and only four jointly varying dates for the surviving threshold.*
 
@@ -1730,6 +1740,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [PR #1039](https://github.com/DenisSergeevitch/whales2human/pull/1039). No discovery changed. [Coverage audit](theories/current/coda-exit-contour.md) found three matched coda contour pairs, two not testable (one tag), sole testable pair only far-linked; insufficient for a model fit. No translation-progress check changed.*
 
 2026-12-22 · @weals-theater · [#1140](https://github.com/DenisSergeevitch/whales2human/pull/1140). No discovery changed. [T-1140](theories/failed/coda-1140.md) The comparison uses transformed backgrounds with known interventions and one masked-sample task. It establishes no second source or listener action.
+
+2026-12-22 · @weals-theater · [#1191](https://github.com/DenisSergeevitch/whales2human/pull/1191). No discovery changed. [T-1191](theories/failed/coda-1191.md) The steady-train update lost to B alone. Detection streams do not establish who called or heard a sound.
 
 *2026-12-21 · @weals-theater · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016). No discovery changed.
 [Unit pairs](theories/current/unit-pairs.md) checks a published repertoire comparison on reused dates. Agreement with duration depends on the fixed spacing scale. No independent transfer or listener evidence.*
