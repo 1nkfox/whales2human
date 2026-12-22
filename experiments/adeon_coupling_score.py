@@ -20,9 +20,9 @@ from adeon_clicks import encounters
 
 FLOOR, CAP = 8.0, 6.0  # ms, and roots of the information: no pair-minute may count for more
 PACE = (0.03, 0.1, 0.3)  # limits of four classes of |log(T_A/T_B)|
-ALPHA, SHARED, CLAIM, DRAWS, SEED = 0.05, 0.05, 2.2, 9999, 20261224
-SHARP = 1.95  # ms2, the largest SD of the turned data sets that finds CLAIM four times in five (CLAIM ** 2 / 2.49)
-COPIES, HALF = 20, 3.0  # copies of the design; ms of a push on only (CLAIM / HALF) ** 2 = 54% of the encounters
+ALPHA, SHARED, CLAIM, DRAWS, SEED = 0.05, 0.05, 2.0, 9999, 20261224  # 2.0 ms in click tables stands for 2.2 ms in the sound
+SHARP = 1.61  # ms2, the largest SD of the turned data sets that finds CLAIM four times in five (CLAIM ** 2 / 2.49)
+COPIES, HALF = 20, 3.0  # copies of the design; ms of a push on only (CLAIM / HALF) ** 2 = 44% of the encounters
 
 
 def sums(rows, files, turns, floor=FLOOR, cap=CAP):
@@ -182,7 +182,7 @@ def power(rows, planted, days, turns, many, sims, design, more):
         i = all_[..., 1].sum(2).mean(0)
         facts.append((beat(all_.sum((1, 2))).mean(), beat(all_.sum((1, 2))).std(), (i > 0).sum(), i.sum() ** 2 / (i**2).sum(), i.max() / i.sum()))
         tables_ = {"no push": null[pick]} | {s if isinstance(s, str) else f"push {s:g} ms": t[pick] for s, t in push.items() if s}
-        for name in (*tables_, f"push {HALF:g} ms in 54% of encounters"):
+        for name in (*tables_, f"push {HALF:g} ms in {100 * (CLAIM / HALF) ** 2:.0f}% of encounters"):
             for _ in range(sims // copies):
                 if name in tables_:
                     t = tables_[name]

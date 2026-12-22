@@ -36,6 +36,7 @@ SPERM = 6.0  # dB, least median of 1-4.5 over 6.5-7.8 kHz for a track, the sperm
 ECHO, REACH, SHARE = 0.005, 3.0, 0.2  # s, s, share of clicks: a track that repeats another at one lag is its echo,
 SLOPES = np.arange(-6.0, 6.01, 0.1) / 1000  # also if the lag drifts by up to 6 ms/s, as it can when a whale dives
 FAR = 181.0  # degrees, no greatest angle
+HIDE = 0.008  # s: of two clicks this close the detector keeps the louder one, so turned pairs lose the other too
 TURNS = 30  # per file, for the comparison and for planted pushes alike
 
 
@@ -97,6 +98,7 @@ def train(name, c, start=0.0):
     x = bp.Train(name, c[:, 0] + start, np.zeros(len(c)))
     bins = ((c[:, 0] + start) // bp.BIN).astype(int)
     x.way = {int(b): (m := np.median(c[bins == b, 4:], 0)) / np.linalg.norm(m) for b in np.unique(bins)}
+    x.loud = c[np.append(True, np.diff(c[:, 0]) > bp.REPEAT), 1]
     x.up, x.level, x.ratio = float(np.median(c[:, 6])), float(np.median(c[:, 1])), float(np.median(c[:, 2]))
     return x
 
@@ -198,16 +200,44 @@ def scan(job):
 def turned(A, by, bins):
     """A's clicks moved by some bins inside the file, those past its end put at its start."""
     long = bins * bp.BIN
-    t = A.t[A.t < long]
-    t = np.sort((t + by * bp.BIN) % long)
+    inside = A.t < long
+    t = (A.t[inside] + by * bp.BIN) % long
+    order = np.argsort(t)
+    t = t[order]
     if len(t) < bp.LEAST:
         return None
     new = bp.Train(A.name, t, np.zeros(len(t)))
+    new.loud = A.loud[inside][order][np.append(True, np.diff(t) > bp.REPEAT)]
+    new.seam = by * bp.BIN
     seam = np.searchsorted(t, by * bp.BIN) - 1  # the interval across the seam never happened
     if 0 <= seam < len(new.ok):
         new.ok[seam] = False
     new.way = {(b + by) % bins: v for b, v in A.way.items() if b < bins}
     return new
+
+
+def hidden(A, B):
+    """A turned and B as the detector would have heard them together: of two clicks within 8 ms only the louder one is left.
+    Real pairs have already lost the other. None if too few clicks stay."""
+    j = np.clip(np.searchsorted(A.t, B.t), 1, len(A.t) - 1)
+    j -= B.t - A.t[j - 1] < A.t[j] - B.t
+    near = np.abs(B.t - A.t[j]) <= HIDE
+    weak = B.loud < A.loud[j]
+    a, b = np.ones(len(A.t), bool), ~(near & weak)
+    a[j[near & ~weak]] = False
+    if min(a.sum(), b.sum()) < bp.LEAST:
+        return None
+    out = []
+    for x, k in ((A, a), (B, b)):
+        if not k.all():
+            y = bp.Train.__new__(bp.Train)
+            y.name, y.way, y.loud = x.name, x.way, x.loud[k]
+            y.set(x.t[k])
+            if x is A and 0 <= (seam := np.searchsorted(y.t, A.seam) - 1) < len(y.ok):
+                y.ok[seam] = False
+            x = y
+        out.append(x)
+    return out
 
 
 def moves(seconds, short=3):
@@ -257,7 +287,7 @@ def push(B, heard, size, rng, late=None):
                 by += np.cos(2 * np.pi * (s - times[j]) / step[j] + a + b * t[-1])
         t.append(t[-1] + x + by * size / 1000)
     new = bp.Train.__new__(bp.Train)
-    new.name, new.way = B.name, B.way
+    new.name, new.way, new.loud = B.name, B.way, getattr(B, "loud", None)
     new.set(np.array(t))
     return new
 
@@ -287,11 +317,13 @@ def apart(job):
                 own = [bp.SEED, n, seed, k + 1, round(1000 * size), B.name]
                 late = detour(x, km, np.random.default_rng([*own[:-1], 999])) if size and km else None
                 C = push(B, heard, size, np.random.default_rng(own), late) if size else B
-                units = {w[0]: w[3] for w in C.windows}
-                for A in heard:
-                    for r in bp.beat_terms(A, C, mem, 0):
-                        if r[4] < FAR and not echoes(A, C, r[6]):
-                            off = abs(np.log(pace(A, r[6]) / pace(C, r[6])))
+                for A, D in ((A, C) if k < 0 else hidden(A, C) or (None, None) for A in heard):
+                    if A is None:
+                        continue
+                    units = {w[0]: w[3] for w in D.windows}
+                    for r in bp.beat_terms(A, D, mem, 0):
+                        if r[4] < FAR and not echoes(A, D, r[6]):
+                            off = abs(np.log(pace(A, r[6]) / pace(D, r[6])))
                             out.append((n, k, size, day, r[0] - r[1], r[2], units[r[6]], r[6], B.name, off))
     return out
 
@@ -396,6 +428,14 @@ def self_test():
     assert not echoes(one, two, 1) and abs(gap(one, two, 1, 6, 0) - 90) < 2
     far = turned(one, 13, 25)
     assert len(far.t) == (one.t < 250).sum() and not far.ok[np.searchsorted(far.t, 130) - 1] and 11 in far.way
+    loud = turned(one, 13, 25)  # a click 5 ms from a louder one is lost, one 10 ms away stays
+    soft = bp.Train(7, np.sort(np.concatenate([loud.t[20:40] + 0.005, loud.t[60:80] + 0.01])), np.zeros(40))
+    soft.loud, loud.loud = np.full(40, 5.0), np.full(len(loud.t), 9.0)
+    a_, b_ = hidden(loud, soft)
+    assert len(b_.t) == 20 and len(a_.t) == len(loud.t) and not a_.ok[np.searchsorted(a_.t, 130) - 1]
+    soft.loud += 9
+    a_, b_ = hidden(loud, soft)
+    assert len(b_.t) == 40 and len(a_.t) == len(loud.t) - 20 and not a_.ok[np.searchsorted(a_.t, 130) - 1]
     a_row = {"path": "a.20200101T000000Z.flac", "md5": "x"}
     for jobs, listed, split in (([], [a_row], ["dev"]), ([], [], ["dev"]), ([], [a_row], ["held"])):
         try:
