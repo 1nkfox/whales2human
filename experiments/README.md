@@ -41203,6 +41203,27 @@ $P -B $E/recount.py $A
 
 Expect p .0390 for the planned map, .5330 after trimming and .384 in the recount. **Corrected:** `$P -B $E/gap.py listener_map $A` (also `checks`, `own_forecasts`, `trimmed`) gives .0360 and .5510. With `--plan` it rewrites `seen.json`, so run that on a copy. `own.json` is the frozen Gulf of California forecast of T-1577.
 
+## One descent after a restart
+
+[T-1791](../theories/current/restart-dose.md) · [Plan](restart-dose/plan.md).
+Use the same [15 files](listener-map/inputs.sha256) as the listener map above.
+Set `D` outside the checkout with the named pressure files from
+[S06 v2](../SOURCES.md#s06-depth-and-posture) under `S06/`,
+[S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `clall.txt`
+and [S19A](../SOURCES.md#s19a-retagged-deployment) as `retag.csv`.
+The loader verifies all hashes. Tested with Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1.
+Use a fresh output filename for the trial log.
+
+```sh
+python3 -I experiments/restart-dose/audit.py "$D" --trials > "$D/restart-trials.txt"
+python3 -I experiments/restart-dose/check.py "$D" "$D/restart-trials.txt"
+```
+
+Expect 16,167 pair times and 1,103 five-minute flags. The trial log gives
+standardized scores by seed, with misses at absolute values ≤1.96.
+The checker compares 600 scores and prints 8, 200, 10, 17, 31, 10 for zero,
+repeated, single, post-only, slower and common-recipient additions.
+
 ## Null bench
 
 [T-1674](../tools/null-bench.md) needs NumPy only (run with Python 3.12.3 and
