@@ -20,6 +20,10 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
 | [T-667 · Long pauses and speaker credits](long-gap-support.md) | Localize both callers around a 4–8 s gap. None of the ten cases from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) has reciprocal wearer credits on two tags. |
 | [T-912 · Arrival before a bank](arrival-bank.md) | Independently localize the caller and record direct arrivals during stable posture on three dates. |
+| [T01 · Click boundaries](turns-boundaries.md) | Verify the change of pace after click five on continuous audio. The spacing rule joins it to the next fourteen. |
+| [T01 · Long marks and three fives](turns-long.md) | Verify boundaries and compare new paired shallow histories. The exact transition has one paired descent. |
+| [T01 · Rhythm before descent](turns-rhythm.md) | Compare relative pause timing on independent shallow pairs. Repetition occurred without descent. |
+| [T01 · Eight windows](turns-onset.md) | Test one versus more switches before independent departures. Two qualifying windows shared one descent. |
 | [T01 · Dive intentions](dive-intention.md) | New recordings before either whale turns. Our [two-tag check](paired-descent.md) found only one eligible fast opening. See [recipient contrast](recipient-contrast.md). One stretch supplied 16 of 20 forecasts for 199c. See [pursuit gap](pursuit-gap.md). The benefit of click rate after a pause differed between dates. The [one-minute test](one-minute-departure.md) also needs new encounters. Continuous audio would let us [check for missed calls](annotation-coverage.md). |
 | [T-1003 · When can the long-stay test pass?](stay-resolution.md) | Exploratory. Check both cue types within movement cells and justify exchange units before new scoring. |
 | [T01 · Prior depth and a long stay](calf-stay.md) | Match recipient depth, motion and recorded arrivals. The two speed errors occurred at 589 and 890 m. |
