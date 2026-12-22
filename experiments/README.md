@@ -2,6 +2,23 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Three waits after a marked opening
+
+[T02 report](../theories/failed/continuation-time.md) · [Plan](continuation-time-plan.md) · [Confidence bound](continuation-time-bound.md) · [Class controls](continuation-class-plan.md) · [Independent check](continuation-clearance.md)
+
+Keep the original [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table (aab40e2) in `S19A/retagged.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) dialogues (7228c8e) in `S01/sperm-whale-dialogues.csv` under the external directory named by DATA. Both digests are checked. Python 3.11+ with NumPy (tested on 3.13.5 with 2.5.5). The last command needs only the standard library.
+
+```sh
+python3 -I -B experiments/continuation_time_test.py
+python3 -I -B experiments/continuation_time.py "$DATA" --roster
+python3 -I -B experiments/continuation_time.py "$DATA"
+python3 -I -B experiments/continuation_calibration.py "$DATA"
+python3 -I -B experiments/continuation_class.py "$DATA"
+python3 -I -B experiments/continuation_clearance.py "$DATA"
+```
+
+Expect 490 and 110 starts (465 and 67 alternate), no history changes, later MSE .041817 with A vs .041638 for own pace, and `passes False`. Across all 128 later view choices the best nondecreasing common adjustment saves zero on recorded waits. The class script reports a gain from A over a repeat fit of B on 8/128 later label comparisons. The independent check brackets every nonempty upper tail below zero. No manual matching.
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
