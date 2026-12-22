@@ -77,3 +77,13 @@ blocks per date. Compare fractional baseline loss reduction, predict
 other-to-wearer larger. Require stronger direction passes gates and
 difference stays positive deleting any date and on both May dates.
 No inference about an individual leader from a pooled channel.
+
+2026-12-22 post-score diagnostic. After opposite transfer and development
+gains, count actual sign agreement at step one for positive and negative
+other changes separately on the primary sample. Compare one-row rotation
+within block, treating zero target change as no match and omitting zero
+cues. Report date means by actual or rotated sign and raw fractions.
+Also compare against adding only the older period instead of the contrast:
+given z this is algebraically identical, so timing cannot isolate acceleration
+from period history. No claim upgrade. For direction average the per-date
+fractional differences and inspect deletions and pooled-loss ratios.
