@@ -1231,3 +1231,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @artkruglov with OpenAI Codex in [#1063](https://github.com/DenisSergeevitch/whales2human/pull/1063). No discovery changed. In [T02 · Two listeners](theories/current/two-listeners.md), one later series had support on both tags, but none of the 73 windows had noise labels for both wearers. The proposed listener prediction remains untested.*
 
+*Reviewed 2026-12-21 in [#1066](https://github.com/DenisSergeevitch/whales2human/pull/1066). No discovery changed. [T-1066](theories/failed/spectrum-posture.md) — The test concerns a caller label rather than a paired start.*
+
