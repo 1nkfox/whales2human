@@ -5,7 +5,7 @@
 **One way stayed fair in every test: shuffle the whale's own hunts and pauses and keep its first start** (3 to 8%).
 
 **Why it matters here.** Whales are often tagged one after the other at one surfacing. They then begin their first hunt together, and similar cycles keep them in step for a while without any link. A test that lets the start move takes this for company.
-**Our own accepted [T-1351](hunt-together.md) used the slide, so we checked it. It stands:** companions score +.39, strangers placed with the same gaps between first hunts +.01 (95% stay below +.10).
+**Our own accepted [T-1351](hunt-together.md) used the slide, so we checked it. It stands:** companions score +.39, strangers placed with the same gaps between first hunts +.01 (95% stay below +.10). Our [T-1546](after-tagging.md) on leaving the surface together stands too.
 
 @Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/strangers/plan.md) · [output](../../experiments/strangers/output.txt) · [replay](../../experiments/README.md#strangers). It says nothing about communication.
 
@@ -55,6 +55,8 @@ By the rule in the plan up to 7% is fair, 7 to 10% a little easy, above 10% too 
 Without Norway two depth cells also pass 10%: "nearer in one dive" under the slide (12%) and both depth scores under the short slide (13 and 17%).
 
 **T-1351 again, after the score.** For each of its 14 pairs we took strangers whose first hunts lie as far apart as the pair's, over the same minutes. Away from shared clicks: +.29 against −.02 (95% below +.09). If any hunt of the strangers may stand at the start: +.39 against +.03 (95% below +.12). All p = .0002, the smallest possible.
+
+**T-1546, after the score.** Six of 37 later departures were joint, within a minute. For strangers whose dives we laid so that one of each began in the same second, the best start a common rhythm can have, it is 1.4 (95% at most 3, p = .002). Within 10 seconds five against 0.2 (p = .0002). Pressure records of 13 tags, [S06](../../SOURCES.md#s06-depth-and-posture).
 
 **Corrected before anyone else read it.** Our first run gave 55% for the slide. A hunt slid over the end of the record was lost instead of going on at its start, which made chance too low. The second program disagreed, and that is how we found it. The plan's own table for whales without memory holds the same error in two cells. Both versions are in the output.
 

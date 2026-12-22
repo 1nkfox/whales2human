@@ -103,3 +103,13 @@ $ replay_1351.py clall.txt   (after the score)
   the strangers' first hunts, away from shared clicks: real +0.291, strangers -0.016 (95% to +0.094), p 0.0002
   any of the strangers' hunts, all minutes: real +0.386, strangers +0.025 (95% to +0.124), p 0.0002
   any of the strangers' hunts, away from shared clicks: real +0.291, strangers -0.005 (95% to +0.106), p 0.0002
+
+$ replay_1546.py S06   (after the score)
+one dive of each begun together in the first 3 hours
+  within  10 s: companions 5 of 37, strangers 0.22 (95% to 1), as many in 0.0002
+  within  60 s: companions 6 of 37, strangers 1.35 (95% to 3), as many in 0.0017
+  within 120 s: companions 6 of 37, strangers 2.26 (95% to 5), as many in 0.0247
+records laid at random
+  within  10 s: companions 5 of 37, strangers 0.18 (95% to 1), as many in 0.0002
+  within  60 s: companions 6 of 37, strangers 1.07 (95% to 3), as many in 0.0010
+  within 120 s: companions 6 of 37, strangers 2.11 (95% to 5), as many in 0.0260
