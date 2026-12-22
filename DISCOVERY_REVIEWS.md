@@ -1308,6 +1308,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1155](https://github.com/DenisSergeevitch/whales2human/pull/1155). No discovery changed. [T-1155](theories/current/matched-phase.md) is inconclusive. Only two disjoint pairs from a single ATWOOD dive proxy on 2 March 2015 qualified. All four calls were a under both label sets. The plan required 20 pairs across four dates and ten discordances.*
 
+*Reviewed 2026-12-22 in [#1183](https://github.com/DenisSergeevitch/whales2human/pull/1183). No discovery changed. [T-1183](theories/current/juvenile-support.md) The descriptive contrast held. Scar reversed under higher minimum counts. No learning inference.*
+
 *Reviewed 2026-12-22 in [#1076](https://github.com/DenisSergeevitch/whales2human/pull/1076). No discovery changed. [T-1076](theories/current/adult-practice.md) found an unstable adult average in within-caller repetitions, without testing listener timing.*
 
 *Reviewed 2026-12-22 in [#1081](https://github.com/DenisSergeevitch/whales2human/pull/1081). No discovery changed. [Listener rule on known wearers](theories/current/listener-rule.md) ran the pulse-interval rule of open PRs #1056 and #1068 blind on the 2014–2016 tags, where the wearer is known. Both frozen readings are undetermined. Neither remote result differs detectably from tags put through the same rule, so their contrast with labelled tags is not evidence that the collections differ. Listeners that are mostly not the wearer show a deeper shortage after other codas end (HR 0.57, 0.35–0.93). By an addendum frozen before it ran, misread callers do not make it, though that test is weak: with callers from the labels it is 0.62 (0.30–1.29).*
