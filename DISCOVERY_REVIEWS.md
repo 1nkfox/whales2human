@@ -539,3 +539,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#520](https://github.com/DenisSergeevitch/whales2human/pull/520). No discovery changed. The [stroke forecast](theories/failed/steady-target.md) improved on only the smallest pair and missed the rotation threshold.*
 
+*Reviewed 2026-12-21 in [#521](https://github.com/DenisSergeevitch/whales2human/pull/521). No discovery changed. The [stroke stop forecast](theories/failed/stroke-stop.md) raised error on both test pairs and had only two warnings. No progress check passed.*
+
