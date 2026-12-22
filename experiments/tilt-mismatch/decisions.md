@@ -46,3 +46,11 @@
    090b 3.342 ms). This is post hoc and reuses the same encounter.
    Also report the error contrast excluding any pair with inconsistent
    gap slots, holding all predictions fixed.
+7. Both view averages were closer to 090b. The pulse difference points
+   in the direction of the credits but assignment remains unresolved.
+   The earlier forecast still lost .008159 after omitting the two pairs
+   with inconsistent slots. Using just the declared gaps also supports
+   a reciprocal timing match for 3607/3608. The strict check flags a
+   data inconsistency, not a refutation of that link. Stop here. These
+   labels cannot provide independent confirmation. See the
+   [report](../../theories/failed/tilt-mismatch.md) for all comparisons.

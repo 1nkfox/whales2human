@@ -3,6 +3,7 @@ import argparse
 import csv
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
+from dataclasses import replace
 from decimal import Decimal
 from itertools import accumulate
 from pathlib import Path
@@ -87,8 +88,8 @@ def select(root, tags):
             cut = bisect_right(marks, (q, float("inf")))
             past = [s[:bisect_right(s, q)] for s in starts]
             prior = [b for b in refs[a.rec] if b.t <= q]
-            masked = a if sum(a.gaps[:2]) <= 1 else type(a)(
-                a.tag, a.row, a.rec, a.t, a.other, a.n, (0, 0))
+            prefix = a.gaps[:2] if sum(a.gaps[:2]) <= 1 else (0, 0)
+            masked = replace(a, gaps=prefix)
             if info != opening(masked, prior, marks[:cut], past):
                 raise ValueError(f"Future mark used on line {a.row}")
             if isinstance(info, str):
@@ -98,6 +99,7 @@ def select(root, tags):
             lo, end, hi = (int(s*fs) for s in (a.t-13, q, q+4))
             if lo < 0 or end >= len(values) or not np.isfinite(values[lo:end+1]).all():
                 count["past"] += 1
+                count["outside_buffered_trace"] += lo < 0 or end >= len(values)
                 continue
             if b.row in used or a.t < ready:
                 count["spacing_or_reuse"] += 1
@@ -208,8 +210,8 @@ def evaluate(cases, later, primary=False, rows=None):
     print("rotation tail", tail, "/ 999, add-one", (tail+1)/1000)
     # The published T-688 audit also prints its own shorter interference
     # window. Only the two-tag links and shifted decoys are used here.
-    audit = run_path(str(HERE / "audit.py"))
-    return audit["paired"], {case.a.row: (y[k], c[k], m[k]) for k, case in enumerate(cases)}
+    forecasts = {case.a.row: (y[k], c[k], m[k]) for k, case in enumerate(cases)}
+    return forecasts
 
 
 def main():
@@ -220,10 +222,10 @@ def main():
     args = parser.parse_args()
     np.set_printoptions(precision=9)
     panels = select(args.data, DEV + LATER if args.later else DEV)
-    result = evaluate(panels[0], args.later, primary=True, rows=args.rows)
-    if result:
-        audit, forecasts = result
-        audit(args.data / "retag.csv", forecasts, {})
+    forecasts = evaluate(panels[0], args.later, primary=True, rows=args.rows)
+    if forecasts:
+        print("T-688 audit on development only. Linked history = C, source = C+M.")
+        run_path(str(HERE / "audit.py"))["paired"](args.data / "retag.csv", forecasts, {})
     print("drop 119b and 090b")
     evaluate([c for c in panels[0] if c.a.tag not in ("119b", "090b")], args.later)
     for shift in (-6, -TENTH, TENTH):

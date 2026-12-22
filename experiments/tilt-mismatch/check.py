@@ -137,6 +137,7 @@ def forecast(x, y, test):
 def check_panel(panel, path, all_cases, wearers, minimum):
     expected = {}
     support = []
+    by_date = []
     for tag in panel:
         cases = {key: case for key, case in all_cases.items() if key[0] == tag}
         if not cases:
@@ -147,7 +148,9 @@ def check_panel(panel, path, all_cases, wearers, minimum):
         observed, repeat, test = zip(*cases.values())
         x, test = np.asarray(x), np.asarray(test)
         predictions = [forecast(x[:, :width], y, test[:, :width]) for width in (-2, -1, x.shape[1])]
-        expected.update(zip(cases, zip(observed, *predictions, repeat)))
+        losses = (np.asarray(predictions) - observed)**2
+        by_date.append(losses.mean(axis=1))
+        expected.update(zip(cases, zip(observed, *predictions, repeat, losses[1]-losses[2], test[:, -1])))
         if len(cases) >= 5 and np.ptp(test[:, -1]) > 0:
             support.append(tag)
     with path.open(encoding="utf-8-sig", newline="") as source:
@@ -155,11 +158,13 @@ def check_panel(panel, path, all_cases, wearers, minimum):
             key = row["tag"], int(row["row"]), int(row["ref"])
             if key not in expected:
                 raise ValueError(f"Unexpected or duplicate pair {key} in {path.name}")
-            actual = [float(row[field]) for field in ("observed", "history", "both", "mismatch", "repeat")]
+            actual = [float(row[field]) for field in ("observed", "history", "both", "mismatch", "repeat", "gain", "M")]
             np.testing.assert_allclose(actual, expected.pop(key), rtol=1e-9, atol=1e-10, err_msg=str(key))
     if expected:
         raise ValueError(f"{path.name} missing {len(expected)} pairs including {next(iter(expected))}")
-    print(f"{path.name}: pairs, observations and predictions agree. Support {len(support)}/{minimum}: {' '.join(support)}")
+    print(f"{path.name}: pairs, observations and predictions agree. Qualifying dates {len(support)},",
+          f"need {minimum}.", *support)
+    print("equal-date H C C+M", np.mean(by_date, axis=0))
 
 
 if __name__ == "__main__":
