@@ -1,18 +1,34 @@
-# T-1626 · One near coincidence affects two third-click forecasts
+# T-1626 · On sw091b, P+A third-click Brier gain falls below .005 with a one-match 2 ms screen
 
-**A sixth click and the next coda's first click are only 15.1 µs apart
-in the table.** The same pair flags two successive forecasts from
-[#1383](shape-risk.md) when we screen for marks within 2 ms.
+**One return drives the failure on 1 April 2015.** On recorder
+**sw091b**, the sixth mark of coda 2822 and the first of 2823 are
+15.1 µs apart in the table. A single match within 2 ms suffices
+to exclude a return. That pair flags both 2823 and 2824. The joint forecast
+from [#1383](shape-risk.md) then clears .005 Brier gain on five
+of six dates. **Only 2824**, one of two misses that day, breaks the floor
+when removed alone. We checked all 37 single omissions for each rule.
+The joint score of .002755 without 2824 was already in the
+[#1383 method](../../experiments/shape-risk/method.md#a-fixed-event-and-a-new-predictor).
 
-On 1 April 2015 the combined forecast saved **.009875** Brier loss
-against its baseline. Omit the two returns flagged by that pair and
-the saving falls to **.000829**. Using the baseline on them instead
-gives **.000784**. Either way, five dates clear .005 instead of six.
+**Requiring two distinct matches restores the pass.** Switching to
+**sw091a** under the original one-match screen also restores it for
+P+A, while P alone still falls short. P uses the returning role's
+previous opening. P+A can also adjust for the intervening role.
 
-The original scores stand. A real overlap or an annotation problem
-could produce the near coincidence. If we ignore just the sixth click
-and keep the rest of both calls, **all six dates pass**. The other
-recorder cannot adjudicate this example from its table.
+| 1 April only · fixed forecasts | Returns scored | P gain | P+A gain |
+|---|---:|---:|---:|
+| sw091b, original | 37 | .005489 | .009875 |
+| sw091b, omit only 2823 | 36 | .008114 | .008200 |
+| sw091b, omit only 2824 | 36 | −.001752 | .002755 |
+| sw091b, one match, omit both | 35 | .000741 | .000829 |
+| sw091b, two matches required | 37 | .005489 | .009875 |
+| sw091a, one match, omit 2679 | 35 | .004751 | .005192 |
+
+Even keeping all 37 returns and using the baseline on 2823 and 2824
+leaves the joint rule at .000784. Ignoring only the sixth mark of
+2822 instead leaves the opening features intact and all six dates pass.
+The result depends on including one miss. It cannot establish a
+general effect of close marks or an error in the annotation.
 
 [@astandrik](https://github.com/astandrik) · 22 December 2026 ·
 [PR #1626](https://github.com/DenisSergeevitch/whales2human/pull/1626) ·
@@ -24,9 +40,13 @@ recorder cannot adjudicate this example from its table.
 designed the checks, wrote the programs, proof and text, and repeated
 the calculations by different routes.
 The plan records results already seen, including the six omissions and
-the bound. The fixed-denominator check and a further test
-removing only one tail mark followed that commit. All the
-recordings had been studied. There is no independent encounter here.
+the bound. The baseline fallback and the one-mark counterexample
+followed that commit. We thank @DenisSergeevitch for the
+[independent recount](https://github.com/DenisSergeevitch/whales2human/pull/1626#pullrequestreview-6467060365).
+We now report the 37-case deletion check alongside the recorder
+and two-match results. See the
+[dated method note](../../experiments/prefix-overlap/plan.md#replay-details-added-22-december-2026).
+All checks reuse the same field observations.
 
 ## What could another coda add?
 
@@ -59,8 +79,8 @@ We reconstructed the [S01](../../SOURCES.md#s01-dominica-dialogues)
 arrivals from the printed starts and inter-click intervals. In each
 triple compare P with A and A with B, using **every mark through B2**
 on both sides. Do not wait for either earlier call to finish. Flag
-a return on a separation of at most 2 ms. The 133 returns use 236 codas
-in 23 recording sections. The 266 comparisons cover 194 distinct pairs.
+a return on a separation of at most 2 ms, including equality. The
+133 returns use 236 codas in 23 recording sections. The 266 comparisons cover 194 distinct pairs.
 
 | Date and tag | S01 rows | Click numbers, starting at 1 | Separation on paper | B rows affected |
 |---|---|---|---:|---|
@@ -142,8 +162,8 @@ different target or the unobserved source of an arrival.
 - **How strong a flag?** Tolerances of .1, .5, 1 and 2 ms give the same
   six exclusions. With two distinct contacts required on the same edge
   by B2, only 3017 is flagged and all six dates pass. Using just the
-  first three marks gives no flags. The first five
-  flag only 3096 and 3097.
+  first three marks gives no flags. The first five flag only
+  3096 and 3097.
 - **What if only one mark is extra?** In a post hoc counterexample,
   ignore click six of 2822 alone. Keep every other arrival fixed.
   All opening features and outcomes are unchanged. Only the four

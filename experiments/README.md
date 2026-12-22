@@ -24724,6 +24724,8 @@ Using the same [S01 file](#start-with-one-file), run
 `python3.12 -ISB experiments/prefix-overlap/audit.py "$D/S01/sperm-whale-dialogues.csv"`
 and repeat with `check.py` in that directory. Expect 133 → 127 forecasts,
 6 → 5 dates at .005 and a ceiling of 971/283500 on 1 April 2015.
+Only row 2824 breaks the April 1 floor alone on sw091b. Requiring
+two matches, or changing to sw091a, keeps P+A above .005.
 
 ## Retained pauses
 

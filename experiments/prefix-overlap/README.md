@@ -30,6 +30,13 @@ python3.12 -ISB "$C/check.py" "$F"
 | First three marks only, B up to B2 | No flags, 6/6 |
 | Swap 091b for 091a, then screen | 127 returns, .019495317, 6/6 |
 
+The April rows are per-date checks. On sw091b, 2824 alone breaks
+.005 for each rule among the 37 single omissions (P −.001752,
+P+A .002755). Omitting 2823 alone gives .008114 and .008200.
+Requiring two matches excludes neither. On sw091a the one-match
+screen leaves 35 with .004751 and .005192. The two programs
+check these comparisons independently of the article table.
+
 **Inputs and eligibility.** [S01](../../SOURCES.md#s01-dominica-dialogues)
 by Sharma et al. (2024), fieldwork and original annotation by the Dominica
 Sperm Whale Project, with Project CETI. SHA-256

@@ -11,7 +11,7 @@ is almost four hours away.
 
 ## Same date, different observations
 
-Use [#1487's clock comparison](https://github.com/boris-timofeenko/whales2human/blob/8fb7d94f919f2564c11fbbf8d10f3cc40e5b96ce/experiments/moved-first/deaf.py)
+Use [#1487's clock comparison](../moved-first/deaf.py)
 by @boris-timofeenko. Within a date, take pairs with the same click
 count and less than 2 ms difference in every stored gap. Find the
 observed lag with the most lags less than .5 s away. Use their median
@@ -66,15 +66,21 @@ separately for clock matching. Only 091a and 091b need the written
 attachment times. No missing flag on 133b is replaced by an identity.
 
 Use a one-second depth grid on the receiving tag. In
-[the four-point bout rule](https://github.com/boris-timofeenko/whales2human/blob/8fb7d94f919f2564c11fbbf8d10f3cc40e5b96ce/experiments/moved-first/bouts.py),
+[the four-point bout rule](../moved-first/bouts.py),
 split when the ordered tag pair or depth class changes or more than
 120 s pass between successive listed starts. With a minimum below
 2 m, 23 of 159 calls match. Six of 13 bouts are entirely empty on
 the other tag and contain 129 of the 136 misses. In the separate
-[depth-bin table](https://github.com/boris-timofeenko/whales2human/blob/8fb7d94f919f2564c11fbbf8d10f3cc40e5b96ce/experiments/moved-first/deaf_more.py),
+[depth-bin table](../moved-first/deaf_more.py),
 the first bin includes negative readings. Its corrected 14/147 is
 0/96 with a negative minimum and 14/51 at 0 to below .5 m. Negative
 gauge readings are compatible with a surface instrument.
+
+The [merged report](../../theories/current/deaf-surface.md) credits
+@yesetsissenov for pointing out that missing neighbours can be
+circular evidence and that the five-match clock rule excludes 078b.
+We keep that rule for comparison. The numbers below apply only to
+the retained pairs. A failure to align a tag gives no evidence of silence.
 
 **Additional check.** Look for another listed start on that tag
 1 to 60 s before and after each mapped start. Then require such
@@ -91,7 +97,7 @@ right column has too few observations to identify the cause. A
 neighbouring start does not guarantee continuous annotation.
 
 **Why this matters for controls.** Recheck the depth statistic in
-[#1487's first test](https://github.com/boris-timofeenko/whales2human/blob/8fb7d94f919f2564c11fbbf8d10f3cc40e5b96ce/experiments/moved-first/score.py)
+[#1487's first test](../moved-first/score.py)
 on the same 86 retained non-wearer starts. Measure mean absolute depth
 change over eight seconds ending one second before a start. Compare
 with candidate seconds on the same tag within 300 s and 100 m, more

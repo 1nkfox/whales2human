@@ -143,6 +143,30 @@ def check(path):
         if ticks == 20000:
             drop = set(contacts) & selected
             verify(drop == {2823, 2824, 3016, 3017, 3096, 3097}, "membership")
+            # Independent April table from the reference probabilities and the
+            # rational sweep. Check all 37 single deletions against the SQL path.
+            b = set(byday["2015-04-01"])
+            a = {i for i in reference if probs[i].tag == "sw091a"}
+
+            def direct(keep):
+                def saving(i, j):
+                    row = reference[i]
+                    return (row[2] - row[1]) ** 2 - (row[j] - row[1]) ** 2
+
+                return tuple(mean(saving(i, j) for i in keep) for j in (3, 4))
+
+            leave_one = {i: direct(b - {i}) for i in b}
+            verify(len(leave_one) == 37, "April single omissions")
+            for i, result in leave_one.items():
+                verify(next(scores(probs, b - {i}))[4:] == result, "single omission")
+            for j in (0, 1):
+                verify({i for i in b if leave_one[i][j] < F(1, 200)} == {2824}, "April exception")
+            verify(all(len(contacts.get(i, [])) < 2 for i in b), "two matches on 091b")
+            verify(a & contacts.keys() == {2679}, "091a single match")
+            other = direct(a - contacts.keys())
+            verify(other == next(scores(probs, a - contacts.keys()))[4:], "091a values")
+            verify(other[0] < F(1, 200) <= other[1], "091a floor")
+            print("April: 37 single omissions, two-match 091b and one-match 091a agree.")
             apr = set(byday["2015-04-01"]) - drop
 
             def best(key):

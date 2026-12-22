@@ -83,6 +83,32 @@ def rounding(db, ids):
     return certain, possible
 
 
+def april_checks(data, original, omit, twice, alternate, alternate_drop):
+    """All single deletions on 091b, then change just the screen or recorder."""
+
+    def show(name, retained):
+        (day,) = scores(data, retained)
+        print(f"1 April {name}: n={day[1]} P={float(day[4]):.9f} joint={float(day[5]):.9f}")
+        return day[4:]
+
+    verify(len(original) == 37 and sum(data[i].y for i in original) == 2, "April roster")
+    verify(data[2824].y == 1 and data[2823].y == 0, "April outcomes")
+    single = {i: next(scores(data, original - {i}))[4:] for i in sorted(original)}
+    for j, name in enumerate(("P", "joint")):
+        failures = [i for i, result in single.items() if result[j] < GOAL]
+        verify(failures == [2824], "changed single-deletion result for " + name)
+        print(f"1 April {name}, single deletions below .005 ({len(single)} tested): {failures}")
+    for i in (2823, 2824):
+        show(f"sw091b omit only {i}", original - {i})
+    verify(original & omit == {2823, 2824} and not original & twice, "April screen")
+    two = show("sw091b require two", original - twice)
+    verify(min(two) >= GOAL, "two-match reversal")
+    other = {i for i in alternate if data[i].tag == "sw091a"}
+    verify(len(other) == 36 and other & alternate_drop == {2679}, "091a screen")
+    control, joint = show("sw091a require one", other - alternate_drop)
+    verify(control < GOAL <= joint, "091a rules diverge")
+
+
 def main(path):
     db, cases, data, ids = recover(path)
     print("tag, annotated starts / clicks / REC, scored, scored REC, no scorable B3")
@@ -135,7 +161,8 @@ def main(path):
             x[0] == z[0] and all(x[j] * x[1] == z[j] * z[1] for j in (-2, -1)),
             "fallback arithmetic",
         )
-    first = {i for i in ids - omit if data[i].tag == late[0]}
+    april = {i for i in ids if data[i].tag == "sw091b"}
+    first = april - omit
     cap = certificate(data, first, (HERE / "Bound.lean").read_text())
     print("Ceiling with baseline fallback", cap * len(first) / before[0][1])
     leave_groups(data, cases, ids)
@@ -175,6 +202,8 @@ def main(path):
             tags.add("sw" + tag + letter)
         panel = {i for i, z in data.items() if z.tag in tags}
         drop = {z["bid"] for z in edges(db, panel)}
+        if "".join(sel) == "abb":
+            april_checks(data, april, omit, twice, panel, drop)
         overview("".join(sel) + " original", data, panel)
         overview("".join(sel) + " screened", data, panel - drop)
     # Compare the same *observed* prefixes. Never import a mark from after B2.
