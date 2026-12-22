@@ -62,3 +62,12 @@ four-mark histories for the all-fives movement comparison. Two
 separate baselines are needed because the completion time can lag
 the long end. The control five for nearest matching only needs a valid
 timing vector, untied onset and sensor support. No caller filter.
+
+## Selection diagnostic after seeing the broad 4/11 vs 34/621 comparison
+
+These are different dates and depths. Check a single post-hoc comparison
+for each near-level primary long/5/5/5 end against the nearest near-level
+5/5/5/5 end in the same REC within 1 m initial depth, >=40 s apart, lower
+start row on ties. Show exclusions and reuse. Also restrict long cases
+to sequences found in both editions, inspect opposite-tag marks at the
+March 19 endpoint and recount by shared rows. No significance tests.
