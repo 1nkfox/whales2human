@@ -37535,3 +37535,5 @@ P="$D/env/bin/python"; E=experiments/leaving-or-hearing
 
 Expect 38 dives, 9 against 5 and `no difference shown`. `after.py` and `deaf.py` were written after the score.
 
+
+[T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.

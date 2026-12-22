@@ -2463,3 +2463,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1520](https://github.com/DenisSergeevitch/whales2human/pull/1520). No discovery changed. The [burst forecast](theories/failed/rhythm-bursts.md) failed on reused dates. A small two-tag subset favored the opposite direction and needs independent encounters. No progress check changed.*
 
+
+2026-12-22 · [#1589](https://github.com/DenisSergeevitch/whales2human/pull/1589) · No discovery changed. [T02 · Cross-call pace change](theories/failed/third-pull.md) failed the date omission check on reused recordings.

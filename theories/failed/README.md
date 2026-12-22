@@ -799,3 +799,5 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Irregular clicks warn of a missed arrival](pulse-risk.md) | Opposite slope and higher error on 919 forecasts in one encounter. | Count empty windows and check independent source coverage. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
+
+[T02 · Cross-call pace change](third-pull.md) lost to shifted cues without the busiest date.
