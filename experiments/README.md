@@ -215,6 +215,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
+[T-1388 · The last gap of a call](last-gap/README.md)
+
 [T-1374 · Neighboring gaps in a call](inner-clock/README.md)
 
 [T-1365 · Calls and the moon](moon/README.md)
@@ -10013,7 +10015,7 @@ python3 -I experiments/floor_holding_check.py "$D/S01/sperm-whale-dialogues.csv"
 
 Expect a corrected equal-date gain of **+0.00124** (4/7 dates), p = 0.0010 (shuffle) and 0.0060 (rotation), verdict `INCONCLUSIVE`, and +0.00950 on the later dates. The [report](../theories/failed/floor-holding.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
-For the [transfer](../theories/failed/floor-holding.md#transfer-to-three-new-dates), put the S19A table in `$D/S88A` and the 27 May worksheets in `$D/S04` as listed above, install `xlrd==2.0.2` and add `--transfer "$D"`. Expect `transfer equal-date gain +0.00282; positive on 2/3 dates; p against no-effect simulations = 0.0200 (threshold 0.0125); verdict: INCONCLUSIVE`. Add `--rec-start` to let the baseline know when the marks began. The independent recount is `python3 -I experiments/transfer_check.py "$D"` (needs xlrd).
+For the [transfer](../theories/failed/floor-holding.md#transfer-to-three-new-dates), put the S19A table in `$D/S88A` and the 27 May worksheets in `$D/S04` as listed above, install `xlrd==2.0.2` and add `--transfer "$D"`. Expect `transfer equal-date gain +0.00282; positive on 2/3 dates; p against no-effect simulations = 0.0200 (threshold 0.0125); verdict: INCONCLUSIVE`. Add `--rec-start` to let the baseline know when the marks began. The p-value, verdict and power lines are not calibrated and support nothing. The independent recount is `python3 -I experiments/transfer_check.py "$D"` (needs xlrd).
 
 ## Shared sound in WhAM clips
 
@@ -29732,6 +29734,23 @@ target lag. Expect zero minimum travel time for all 11 targets
 and 50 masked controls at each onset rate. At 4 ms/s the opposite
 endpoint also fits 45 of the 50 controls.
 
+## Coda 1386
+
+[Report](../theories/failed/coda-1386.md) · [Plan](https://github.com/weals-theater/whales2human/blob/251216bdfc8bbe5eff0f866da83e6179ab03a89b/experiments/frozen-gap-directions-plan.md). Use Python 3.11+ and NumPy, from the repository root, with an existing external directory D. Locate the following three files outside Git. The only manual step is locating the files. Both scripts verify SHA-256.
+
+* DOM, [S01](../SOURCES.md#s01-dominica-dialogues), DominicaCodas.csv, Sharma et al. with CETI and DSWP, `53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45`.
+* IDCALL, [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas), IDcallR_SpermWhaleCodas.csv v2, Hersh et al. and WHOI Watkins, `9386f61bfe74cee4165578c5e8eac72eacee59613f7d54581c1a7d4395e5e7c4`.
+* SURVEY, [S28V](../SOURCES.md#s28v-caribbean-repertoires), rsos211737_si_002.xlsx v1, Vachon et al., DSWP and the survey teams, `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`. CC BY 4.0. Separate table terms unclear for S01 and S19.
+
+```sh
+python3 -IB experiments/coda_1386.py "$DOM" "$IDCALL" "$SURVEY" > "$D/frozen.log"
+python3 -IB experiments/coda_1386_check.py "$DOM" "$IDCALL" "$SURVEY" > "$D/direct.log"
+grep -E '^(form|primary) ' "$D/frozen.log" | diff -u - "$D/direct.log"
+grep -E '^(read|primary|close|shuffle|skip|target)' "$D/frozen.log"
+```
+
+Expect an empty diff on 31 lines. Dates lists each date used after filtering. Form reports length, template, count, days and fractions along learned, single, timing and adjacent directions. Primary, close, omit and drop give form count, total calls and four fractions in that order, equal forms first then weighted by calls. Omit removes the indicated date or year, drop one template. S19 gives 13 forms and .51628929 vs .41495114. S28V gives 16 and .41930873 vs .42645474. Shuffle reports supported draws and matches to both learned-minus-single gains. Both archives give 199 and 0. Tested on Python 3.14.6 and NumPy 2.5.5.
+
 ## Change code
 
 [T-720 · Code the next tempo change](../theories/failed/change-code.md) · [plan](change-code-plan.md) · [script](change_code.py).
@@ -35206,4 +35225,24 @@ P="$D/env/bin/python"; E=experiments/dive-memory
 ```
 
 About a minute each at most. Expect 43 tags, 421 dives, and p 0.0524 for length, 0.0002 for pause and 0.0002 for depth.
+
+## Good hunt
+
+[Result](../theories/failed/good-hunt.md) · [Plan](good-hunt/plan.md) · [Expected output](good-hunt/output.txt).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) in a directory `D` outside the checkout. Its SHA-256 is checked. Python 3.12.16 with numpy 2.2.6. No script prints a click time.
+
+```sh
+P="$D/env/bin/python"; E=experiments/good-hunt
+"$P" -I $E/good_hunt.py "$D/clall.txt" --plan
+"$P" -I $E/good_hunt.py "$D/clall.txt"
+"$P" -I $E/checks.py "$D/clall.txt"
+"$P" -I $E/limits.py "$D/clall.txt" .05 10
+"$P" -I $E/limits.py "$D/clall.txt" .2 10
+"$P" -I $E/limits.py "$D/clall.txt" .1 30
+"$P" -I $E/opposite.py "$D/clall.txt"
+"$P" -I $E/review.py "$D/clall.txt"
+"$P" -I $E/recount.py "$D/clall.txt"
+```
+
+Up to a few minutes for all. Expect 35 tags, 379 whole hunts, -0.176 and p 0.9968, `not shown`. The recount shares ranks between ties and gives -0.169.
 
