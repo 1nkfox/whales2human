@@ -35749,3 +35749,567 @@ fast run length, break and history risk. Three errors compare history,
 +.10 and −.10. The four all-decision errors compare history, warning,
 always add and opposite warning. Switch rows give class, returns
 and denominators at one and three bins.
+
+## Kaikoura tracks
+
+[Plan and revisions](kaikoura-tracks-plan.md) · [Results and controls](../theories/failed/kaikoura-tracks.md)
+· [S406K](../SOURCES.md#s406k-kaikoura-array).
+Python 3.14.8 at the repository root with D an empty external
+directory. The main script checks the thesis hash. No hand tracing.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 'https://ourarchive.otago.ac.nz/view/pdfCoverPage?instCode=64OTAGO_INST&filePid=13397087190001891&download=true' -o "$D/miller.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pymupdf==2.3 pypdf==7.4.2
+"$P" -I experiments/kaikoura_tracks.py "$D/miller.pdf" > "$D/counts.log"
+"$P" -I experiments/kaikoura_check.py "$D/miller.pdf" "$D/counts.log"
+cat "$D/counts.log"
+```
+
+Expect 6,846 bearings and paired issues at 2740 and 2760 s UTC.
+Error vectors are persistence, own trend, shared, adjusted,
+opposite and recipient decline. Trials give time, direction
+(0 steeper), old and recent centers and counts, outcome, own
+and shared forecasts, black delay matches now and at −300
+and +300 s, grey matches, mirror marks, gap count, donor loss,
+prediction and saved absolute error. Strict applies the −5°
+boundary to all counts, False to cluster selection alone.
+The separate reader checks both and prints Figure 4.7 matches
+at 0, −30, −20, −10, +10, +20 and +30 s. The separate movie
+is unnecessary for scoring. To check its exclusion, inspect
+the first frame date and absence of an audio stream.
+
+## T-785 Returning callers
+
+[Result](../theories/failed/duet.md) · [Decision record](duet-plan.md) ·
+[Scorer](duet.py) · [Independent recount](duet_check.py)
+
+Use Python 3.12 (tested on 3.12.16). From the repository root, put
+the original inputs outside the checkout. The first three files are
+[Diamant et al., S82R](../SOURCES.md#s82r-recording-identifiers),
+[Assayag et al., S19A](../SOURCES.md#s19a-retagged-deployment) and
+[Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues).
+For [Jacobs et al., S06 v2](../SOURCES.md#s06-depth-and-posture) use
+the ten named MAT files. The scorer checks the workbook hash and
+[these](inputs.sha256) [two manifests](recipient-pace.sha256).
+
+```sh
+D="$HOME/whales2human-inputs/duet"
+mkdir -p "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx -o "$D/Results.xlsx"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/sperm-whale-dialogues.csv"
+api=https://data.mendeley.com/public-api/datasets/msvscjgtfp/files
+curl -fsSL "$api?folder_id=root&version=2" -o "$D/files.json"
+for f in sw14_106aprh10.mat sw14_114bprh10.mat sw14_119bprh10.mat \
+         sw15_061bprh10.mat sw15_078aprh10.mat sw15_085aprh10.mat sw15_090aprh10.mat \
+         sw15_100bprh10.mat sw16_133aprh10.mat sw16_134aprh13.mat
+do
+  id=$(python3 -I -c 'import json,sys;print(next(x["id"] for x in json.load(open(sys.argv[1])) if x["filename"]==sys.argv[2]))' "$D/files.json" "$f")
+  url=$(curl -fsSL "$api/$id/file_downloaded?version=2" | python3 -I -c 'import json,sys;print(json.load(sys.stdin)["url"])')
+  curl -fsSL "$url" -o "$D/S06/$f"
+done
+python3 -m venv "$D/env"
+. "$D/env/bin/activate"
+python3 -m pip install openpyxl==3.1.5 numpy==2.3.5 scipy==1.17.0
+python3 -I experiments/duet.py "$D" --details > "$D/decisions.txt"
+python3 -I experiments/duet_check.py "$D" "$D/decisions.txt"
+```
+
+If individual links fail, extract just the named files from the
+[v2 ZIP](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2).
+No manual event selection. Without `--details` the scorer prints summaries.
+For the recount supply the full UTF-8 output. It checks the primary
+assignments and all single-call and turn decisions on those same inputs.
+
+- `pair` gives earlier and later dates, two S82R key lists in the same
+  caller order on each side, then spacing and duration hits. First run
+  uses the 2 ms veto, second exact matches only. Expect 8 vs 11 of 14
+  for 1+1+3 and 3 vs 0 of 3 for 5R1. `reference` lists historical
+  wearer then companion keys for each tag.
+- `single` gives tag, S19A row (header = 1), wearer flag and the two
+  votes. Expect 366 calls, equal-date balanced accuracy .54633 vs
+  .38180. `turn` adds the next row and seconds from decision to next
+  start before the outcome flag. After the votes come the probabilities
+  for history and context, spacing, duration and reversed spacing.
+- Expect 348 usable turns including training, 79 with old profiles.
+  Mean Brier errors .130513, .129003, .124888, .133408. The recount
+  requires agreement within 1e-6. Exact rotation tails 72,180/107,640
+  for spacing and 163/414 for duration. Row 3404 alone reverses the
+  spacing gain when omitted. The upper bound on the saving across
+  common nonnegative weights is .001759 rounded upward.
+
+### 5R1 transfer
+
+For the [5R1 analysis](duet_5r1.py), keep the environment, directory
+and `decisions.txt` above. Add two tables, [Beguš et al., S58B](../SOURCES.md#s58b-spectral-labels)
+and [Beguš and Sprouse, S182C](../SOURCES.md#s182c-click-spectra).
+The scorer verifies their SHA-256 digests and those of the first
+three inputs above. The 5R1 scorer alone needs no pressure files.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv -o "$D/codamd.csv"
+curl -fLsS https://osf.io/download/eqvt5/ -o "$D/clickspec.csv"
+python3 -I experiments/duet_5r1.py "$D" --details > "$D/fives.txt"
+python3 -I experiments/duet_check.py "$D" "$D/decisions.txt" --fives "$D/fives.txt"
+```
+
+- `enroll` lists S82R coda numbers by date and ID. Expect 290 calls
+  on 12 IDs and acceptance radii .14119122 and .03347020. `test`
+  shows the nearest, accepted and withheld-name decisions in order.
+  Mode 0 uses spacing and 1 uses duration. `calls` lists S19A row
+  numbers and single-call decisions. Expect 2/4 vs 1/4 correct returns,
+  1/1 vs 0/1 rejections and 2/4 vs 3/4 false names after removal.
+  The independent XML and decimal check should print `5R1 verified`.
+- `links` gives wearer row, second receiver row and tighter match flag
+  using the [T-166 clock check](remote_voice.py). Expect 13 links
+  on 090a alone, seven tight. `box` perturbs every gap up and down
+  by the tolerance or that call's largest observed discrepancy. Expect
+  five changes among 16 corners at 2 ms and none at the observed sizes.
+- `system pair` gives swapped minus recorded cost. For 5979/5987
+  spacing gives −.021980, −.031361 and +.049323, duration all positive.
+  `pooled FU` and `season FU` name 6035 and 6058 for 078c under spacing.
+  The season groups and IDs are transcribed in `field_checks` from
+  [S24G](../SOURCES.md#s24g-identity-cues) and [S785B](../SOURCES.md#s785b-dominica-roster).
+  No manual selection at replay time.
+- `tag-only` gives the latest reference, winners and true caller's
+  ranks for mean relative spacing, median pulse spacing per call and
+  mean log spectrum centered per click over 1–<10 kHz. Expect ranks
+  1/1/1 and 2/1/3. Equal rank sums and pulses alone both get 2/2.
+
+### Pulse verification
+
+The [pulse scorer](duet_pulse.py) can run separately using Python
+3.12.16, NumPy 2.3.5 and pdfplumber 0.11.11. Keep the inputs outside
+the checkout. Use the environment above or a new virtual environment.
+At [Miller's archive record](https://ourarchive.otago.ac.nz/esploro/outputs/doctoral/Acoustically-derived-growth-rates-and-three-dimensional/9926478611601891)
+use Files and links to download `MillerBrianSeth2012PhD.pdf` (the
+download may be named `bitstream_7552.pdf`). Save it in `$D` as
+`miller2010.pdf`. Both PDFs are checked against the SHA-256 digests in
+[S785M](../SOURCES.md#s785m-kaikōura-returns) and
+[S785P](../SOURCES.md#s785p-pulse-intervals-across-receivers).
+
+```sh
+python3 -m pip install numpy==2.3.5 pdfplumber==0.11.11
+curl -fsSL 'https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/07/bottcher_etal_2018.pdf' -o "$D/bottcher2018.pdf"
+python3 -I experiments/duet_pulse.py "$D" --details > "$D/pulses.txt"
+```
+
+- `query` lists the own gap, number of incorrect matches, nearest
+  name(s) and closest reference rival gaps, in microseconds. Each
+  block ends with its score. Expect same/different counts 5/19,
+  7/47, 5/20, 12/849 and 9/704 in [this order](../theories/failed/duet.md#can-pulses-inside-a-click-identify-a-returning-whale).
+  Removing `--details` omits these query lines. No label selection
+  during replay. Fig. 4 uses the midpoint of the line edges at each
+  year and the legend order 2, 3, 4, 6, 7, 9. The two simultaneous
+  comparisons from Table III give 80 and 920 µs.
+- The label control holds the number of accepted pairs fixed,
+  so more true hits always means higher balanced accuracy. Enumerate
+  all small permutations. Expect 72/720, 3912/362880 and 36/720.
+  The 99,999 draws with seed 785 plus one give 73/100000 and
+  736/100000 in New Zealand. As a check, count ways to place
+  k hits without repeating a row or column, multiply by (n−k)!
+  and subtract the contributions of permutations with more hits
+  in descending order. Exact tails .000561 and .007727.
+- `Table II column` numbers count numeric columns from one. The
+  [method sensitivity check](duet-plan.md#calendar-outcome-and-measurement-method-check)
+  uses all nine pooled references and queries again. Rivals are
+  selected by each method and then held at the envelope median
+  choices. The last column maximizes rejection over tolerances
+  that accept at least seven true pairs. A unique match requires
+  accepting the correct name alone.
+
+| Column · method | Same /9 | Different /72 | Rivals /9 | Fixed /9 | Unique /9 | Best different /72 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 · envelope median | 7 | 47 | 2 | 2 | 0 | 61 |
+| 2 · envelope mode | 5 | 50 | 5 | 5 | 1 | 38 |
+| 4 · cepstrum median | 5 | 54 | 4 | 5 | 0 | 32 |
+| 5 · cepstrum mode | 6 | 54 | 4 | 2 | 1 | 38 |
+| 7 · cross-correlation median | 6 | 45 | 2 | 2 | 0 | 44 |
+| 8 · cross-correlation mode | 6 | 48 | 4 | 4 | 1 | 47 |
+
+**Bounds.** A tolerance retaining k correct matches must cover the
+kth smallest absolute true gap. A shared receiver offset allows any
+interval of signed differences. It must cover at least k consecutive
+sorted true differences. Check each such interval. Even if each
+difference can shift by e, a wrong difference at least 2e inside
+both boundaries cannot escape. The allowance per estimate is half
+the last digit for tables and 10 µs for plots. For uncertain rivals
+allow any reference distance within four reference allowances of
+the minimum. Maximize overall and rival rejection separately.
+
+For a growth rate g in µs per hundredth of a year use residual
+`abs(query − reference − span_in_hundredths × g)`. The set of
+rejections can change only where a wrong residual equals a true
+one. Solve both signs using fractions. Test an interior point of
+every interval for g ≥ 0 including the last unbounded one. Strict
+rejection cannot improve at an endpoint. With rounding let every
+wrong residual increase and every true residual decrease by
+`1 + .5 × g` µs. Include the resulting shifted boundaries.
+Expect rejection ceilings 700 and 702 on 32 IDs, 574 and 579
+on 29. A separate check split the kth true residual into 33 and
+28 linear pieces and swept the wrong matches within each.
+
+**Intervening visits.** Miller Table 2.1 spans PDF pages 40–41.
+Read Fig. 2.3 on PDF page 42 from the lower left panel across,
+then upwards. Use the vertices of the period means. Endpoints
+must agree with the table to .002 ms. Expect 6/9 second, 12/18
+interior and 7/9 final hits with the recent reference. For the
+interior comparison each whale gets one vote. The first and last
+readings were already known. A separate extraction with pypdf
+7.4.2 read the raw paths and tables. A PDFium raster check of
+the Dominica graph at 12 pixels per point fitted the middle 76%
+of each colored line to the axes. Two readings for whale 7 differed
+by 1 µs from the vector extraction. No decisions changed.
+
+**Manual calendar audit only.** To inspect the choices in
+`calendar`, use [Growcott, S785G](../SOURCES.md#s785g-kaikōura-dates)
+Fig. 4.3, printed p. 54 (PDF p. 63). Extract its 1752 × 1219
+pixel image at native resolution. For example with pypdf 7.4.2
+and Pillow 13.0.0 installed in the virtual environment, run
+
+```sh
+curl -fsSL 'https://ourarchive.otago.ac.nz/view/delivery/64OTAGO_INST/12396892570001891/13397334420001891' -o "$D/growcott2010.pdf"
+python3 -I -c 'import sys, pypdf; from pathlib import Path; d=Path(sys.argv[1]); pypdf.PdfReader(d/"growcott2010.pdf").pages[62].images[0].image.save(d/"calendar.png")' "$D"
+```
+
+The caption ends at 2008 while marks extend into 2009. Use only
+the time axis and marker styles from the legend. Check each column
+in the script against the shapes for HL160 (gray triangle), HL40
+(gray circle), LSL20 (dark triangle), LSR60 (dark six-point star)
+and MLN40 (dark inverted triangle). Multiple recordings can fall
+in a single period. I left out HL140 (square under a line),
+LNL160 and MLS100 (crosses masked by lines), and NN20 (several
+nearby crosses). These judgment calls affect only the date audit.
+
+The 1990 and 2010 ticks are at zero-based columns 313.5 and
+1628.5. Subtract each Miller elapsed time from the corresponding
+marker year and intersect the ±.25 year intervals for the origin.
+Count any possible dated rival within .5 year of the earlier
+observation and strictly before the later one, even if the shifts
+cannot all hold simultaneously. Only HL160, HL40 and LSR60 can
+have short returns with rivals. LSL20's first return is too early.
+No rejection rate was calculated. HL160, HL40 and MLN40 have
+marks both through 2002 and from 2005. Gear and time vary together.
+
+### Short-term identification
+
+[T-785 results and misses](../theories/failed/duet-recent.md)
+· [Plan and challenges](duet-plan.md#short-returns-with-dated-alternatives--2026-12-21)
+· [Scorer](duet_recent.py). This test runs by itself. Use Python
+3.12.16 in a virtual environment and set `D` to an existing data
+directory outside the repository. The first run needs only
+[Dickson, S785D](../SOURCES.md#s785d-short-returns). For the
+second add [Bøttcher et al., S785P](../SOURCES.md#s785p-pulse-intervals-across-receivers).
+Both file editions are checked by SHA-256. If the Otago delivery
+link changes, follow Files and links at the archive record.
+
+```sh
+python3 -m pip install pdfplumber==0.11.11
+curl -fsSL 'https://ourarchive.otago.ac.nz/view/delivery/64OTAGO_INST/12396617930001891/13397334580001891' -o "$D/dickson2020.pdf"
+python3 -I experiments/duet_recent.py "$D"
+curl -fsSL 'https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/07/bottcher_etal_2018.pdf' -o "$D/bottcher2018.pdf"
+python3 -I experiments/duet_recent.py "$D" --details --towed > "$D/recent.txt"
+```
+
+**Reading the output.** Each `query` or `towed` line gives signed
+query minus reference gaps in µs, true ID first. Suffixes are
+one-based periods within a panel or recording dots in drawing
+order within ID and field year. For each `recent` line read true
+acceptance, mean other rejection, closest rival rejection, unique
+success, wrong match available if the name is removed, nearest
+credit and uniform guessing. A gap of 200 µs counts. Nearest ranks
+split ties, actual naming skips them. The first `time matched` line
+of results should be `1.0000 0.7933 0.4000 0.4000 0.6000 0.8500 0.2592`.
+The first prior-year library gives 10/20 unique. `open` lines include
+empty libraries. The first `extra endpoints` line should show 26
+endpoints on 14 IDs, one empty and six sole false names. With
+`--towed` expect 9/36 unique and a permutation count of 72/345600.
+
+**Check Kaikōura.** On PDF p. 61 use the six axes and circle
+centers in printed order. Round elapsed times to .01 year. Invert
+the p. 20 relation as `1000 × (length_m − 7.387) / 1.056`. Average
+all readings at one time before rounding to µs. Table 4.1 (PDF
+pp. 58–59) agrees within 6 µs with at least one first and last mark
+in each panel. HL160 has 33 marks vs 36 listed and spans 18.96
+vs 19.01 years. HL250 has 11 vs 10 and 10.04 vs 10.03. Keep the
+plots and also omit both whales. Collapsing equal marks changes
+no primary rate. Drawing one query mark at a time gives 87.7%
+average nearest credit.
+
+**Date choices.** On PDF p. 63 read the two ends of each black
+span and both caps using the 1990–2020 ticks. Subtract elapsed
+span from both end estimates. Take the range of the four possible
+starts expanded by .10 year. For each period, shift its whale's
+red photo intervals back by the elapsed time, widen by .10 year
+and intersect with the remaining possibilities. Retain the full
+outer interval. For the 31 extra histories use only Table 4.1
+endpoints, reject start estimates spanning more than .20 year.
+This stricter condition also drops LNL160 (.417 year) if applied
+to the six. Changing the photo allowance to .05 drops MTB170
+and leaves three returners. At .20 there are 54 matched rivals,
+9/20 unique and 17/20 nearest. Midpoints rounded to Jan or July
+are labels for group deletions. The last label near 2020 reflects
+rounding and the methods mention summer 2020 despite the 2019
+figure cutoff. No matched pair shares a half-year label. Two
+prior-year rivals do, so date separation is approximate.
+
+For the same ID an origin error cancels. `blind` applies the full
+ranges even there, excluding LNL160.10 and HL160.13 from known
+returns. Rank credit is 15/18 with multiple names. `possible rivals`
+allows even overlapping windows whenever a rival could be earlier
+by at most a year. To check `one calendar`, choose the midpoint
+of each feasible outer range except 62.5% along HL140 and HL250,
+12.5% along LNL160, and 80% along MLN230 and NN70. The script
+verifies each shift against all photo intersections. Expect five
+misses together on the original 18. These fractions were chosen
+after seeing the distances. They illustrate ambiguity.
+
+**Check Dominica.** On PDF p. 7 read disk centers by legend color
+in Fig. 4. Verify 50 dots against Table I on p. 4. Disregard the
+two identical frame rectangles after checking that they coincide.
+The first reader stopped on that duplicate before scoring. Leave
+each dot out in turn. For single-reference draws keep all other
+queries of each whale together when permuting names within year.
+Count combinations of the three permutations with years equally
+weighted. Repeated recordings are dependent.
+
+**Confidence bound.** For every correct nearest choice mark all
+wrong choices with first gap no larger and second gap no smaller.
+Taking that hit forces all marked errors. Conversely the union of
+those regions realizes each selection, possibly with free extra
+hits. Keep the largest count per set of forced errors. `allowance 0`
+prints the maximum hits at zero errors, then minimum errors for
+half and three quarters. `allowance 20` moves every possible hit
+favorably, every certain error unfavorably and allows possible ties
+to abstain. `add masked` adds a trial hiding the true name on each
+return with remaining candidates.
+
+**Independent checks.** A separate local calculation used pypdf
+7.4.2 path operators, fitted all axis ticks, rounded lengths to cm
+and tried 100,001 shifts per timeline. It reproduced the candidate
+lists and decisions. The raw path reader initially used the wrong
+disk vertex and assumed spans ran left to right. Checking the
+decagons and sorting the endpoints resolved both parsing errors.
+A separate count swept the first gap upward, allowing only a
+nondecreasing minimum second gap. It recovered the same error
+limits. Reversing the order of holding out queries and choosing
+references and using fractions reproduced the whole-name count.
+The checks use the same publications. The commands above rerun the
+scorer and the calendar certificate. No raw inputs are bundled.
+
+### Recordings within 30 days
+
+The [day-scale audit](../theories/failed/duet.md#what-held-over-days)
+uses [S82R](../SOURCES.md#s82r-recording-identifiers) alone. Use
+the original T-785 environment (NumPy, SciPy and openpyxl) and
+its checked `Results.xlsx`. The [script](duet_days.py) loads
+the local screening and feature functions from `duet.py`.
+
+```sh
+python3 -I experiments/duet_days.py "$D" --details > "$D/days.txt"
+```
+
+Mode 0 is relative spacing, mode 1 log duration. Use the original
+2 ms screen. Split elapsed days at 7 and 30. Expect 6/8 and 8/8
+on the short 1+1+3 pairs. Enumerate all relabelings on involved
+day, unit and roster blocks, sharing the same permutation across
+uses. The perfect-duration count is 240/41472. For single calls
+give each target caller equal weight within pair. Joint draws
+use the Cartesian product of the two target lists. Reuse the
+earlier profiles, then check replacing them with the latest day
+per ID. To check the separate half-year pulse split use the first
+20 `query` lines of `recent.txt` and elapsed time ≤.50 vs >.50.
+
+For the full library, key each recording by its smallest retained
+catalogue number. Group calls within ID and recording. Average
+reference calls within ID across recordings on its latest
+qualifying day (1–30 days earlier, same unit and type). `roster`
+gives the true returning names, `remove` keeps all candidates but
+removes newcomer groups. Both require at least two returners.
+`count` gives the number k of returning groups among n observed
+groups. Minimize summed squared distance over all k-group subsets
+and all ordered choices of k distinct names from m candidates.
+Average ties within 1e−12. A uniform choice recovers a given
+returner with probability k/(n × m). `alone` chooses independently
+for each group with uniform baseline 1/m. Never update within a
+day. Weight eligible groups, recordings within date and dates
+equally at their respective levels. Exclude empty denominators.
+The control ranking names can use a different fixed order per
+unit. Same-group queries cannot establish caller identities.
+
+Expect 21 eligible 1+1+3 recordings, 27 returning groups, seven
+without a reference. With the count supplied, duration names
+10 right and spacing 11. The final block repeats `count` and
+`alone` on the seven recordings used for `roster`. Each `rec` line
+shows true query keys and assignments. Unassigned keys are skipped.
+A separate calculation using the [XML reader](duet_check.py),
+six log ratios and a linear assignment solver with dummy rows and
+columns recovered all 112 and 40 sets of mappings for 1+1+3 and
+5R1. It also counted the duration permutations by scalar order
+and the one-call comparisons by inner products.
+
+## Recent callers
+
+[Why the pulse match failed](../theories/failed/unfamiliar.md) ·
+[Decisions and prior exposure](unfamiliar-plan.md) ·
+[Earlier transfer test](#t-785-returning-callers) · [T-785](https://github.com/DenisSergeevitch/whales2human/pull/785)
+
+Run from the checkout with a separate data directory. These four
+scripts can run independently. We used Python 3.12.16. Each script
+checks its inputs. Use the public files themselves, without resaving.
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S06"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install openpyxl==3.1.5 numpy==2.3.5 scipy==1.17.0 Pillow==13.0.0 pypdf==7.4.2
+
+curl -fLsS --retry 2 'https://raw.githubusercontent.com/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx' -o "$D/Results.xlsx"
+curl -fLsS --retry 2 'https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv' -o "$D/DominicaCodas.csv"
+curl -fLsS --retry 2 'https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv' -o "$D/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS --retry 2 'https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/codamd.csv' -o "$D/codamd.csv"
+curl -fLsS --retry 2 'https://osf.io/download/eqvt5/' -o "$D/clickspec.csv"
+tags=https://elsevier.digitalcommonsdata.com/public-files/datasets/msvscjgtfp/files
+curl -fLsS --retry 2 "$tags/db0de7b4-56c8-41eb-826a-b4d0aa7cbc72/file_downloaded" -o "$D/S06/sw14_119aprh10.mat"
+curl -fLsS --retry 2 "$tags/ada762ea-9210-4f48-af5c-1316204ad967/file_downloaded" -o "$D/S06/sw15_078cprh10.mat"
+curl -fLsS --retry 2 "$tags/b3458fd3-b4bd-416a-ac1f-814f1c34def1/file_downloaded" -o "$D/S06/sw15_090aprh10.mat"
+curl -fLsS --retry 2 "$tags/47108743-c5e1-4ebc-a4c4-f35ef2bf8df0/file_downloaded" -o "$D/S06/sw15_090bprh10.mat"
+curl -fLsS --retry 2 "$tags/f002e98a-51bc-4a7e-adf4-414984bdb90b/file_downloaded" -o "$D/S06/sw15_091aprh10.mat"
+curl -fLsS --retry 2 "$tags/d93e9108-2c46-4301-b5cc-4563c22951cf/file_downloaded" -o "$D/S06/sw15_091bprh10.mat"
+curl -fLsS --retry 2 'https://www.univ-tln.fr/wp-content/uploads/20230518-GX011645-DELPHINE-CHESNA_cachalot.png' -o "$D/ma18.png"
+curl -fLsS --retry 2 'https://web.archive.org/web/20260315020252/https://cian.lis-lab.fr/wp-content/uploads/2026/02/individual-spermwhale-coda-characterization-Pascale-Giraudet.pdf' -o "$D/ma20.pdf"
+
+"$P" -X utf8 -I experiments/unfamiliar.py "$D/Results.xlsx" --cross "$D/DominicaCodas.csv" --details
+"$P" -X utf8 -I experiments/unfamiliar_tags.py "$D"
+"$P" -X utf8 -I experiments/unfamiliar_turns.py "$D" --details
+"$P" -X utf8 -I experiments/unfamiliar_panels.py "$D/ma18.png" "$D/ma20.pdf"
+```
+
+On Windows use the environment's `Scripts/python.exe` and `curl.exe`.
+Only `unfamiliar_turns.py` needs [S06](../SOURCES.md#s06-depth-and-posture).
+For unavailable mirrors use the linked original deposits, checking
+[these hashes](inputs.sha256) and [these two April files](recipient-pace.sha256).
+The [archived slides](../SOURCES.md#sm20-mauritius-changed-partner)
+and [full-size panel](../SOURCES.md#sm18-mauritius-enrollment) are
+needed only for the last check.
+
+- [Catalog](unfamiliar.py) uses the last ELKI2name token and number
+  of clicks on [S82R](../SOURCES.md#s82r-recording-identifiers).
+  The REC locator is its first retained codaNUM2018 within date
+  and unit. Each line prints whether a missing ID occurs. The four
+  maximum errors are missing type (zero or infinity), spacing,
+  duration and both. A call over .10 is flagged, infinity means no
+  profile. Only unique nearest names within .10 are accepted.
+  `--cross` checks [S01](../SOURCES.md#s01-dominica-dialogues)
+  and changes the type screen. Expect 953, 890 and 905 decisions.
+  All three yield 16 hits and 26 false alarms in 48 recordings.
+  The post hoc monotone-rule ceilings are .80528, .80806 and
+  .77611 balanced accuracy. The implementation prunes a trigger
+  if another in that recording forces a strict subset of its
+  rejections. Shift or omission checks never refit that boundary
+  as a prospective forecast.
+- [Wearer profiles](unfamiliar_tags.py) and [turns](unfamiliar_turns.py)
+  reuse [T-166](remote_voice.py) to join [S19A](../SOURCES.md#s19a-retagged-deployment)
+  to [S58B](../SOURCES.md#s58b-spectral-labels). Ordinal tag day and
+  year fix the date. The [spectra](../SOURCES.md#s182c-click-spectra)
+  are centered log values in 38 bins from 1 to below 10 kHz, averaged
+  over clicks and codas. Combine RMS spectral difference, absolute
+  pulse difference and timing distance by dividing each by its
+  median across prior candidate pairs and taking the RMS. Expect
+  750 calls, 18 deployments, ten pooled tests, AUC .800 vs .900
+  from unit presence. The single-candidate checks omit fusion
+  because no between-candidate scale exists.
+- Turn detail fields are date, recipient tag, cue row, focal copy
+  row, next row, nanoseconds from forecast, wearer-next indicator,
+  pulse vote, stricter vote, tighter link, four probabilities
+  (baseline, pulse, reversed, stricter), match check and vote after
+  removing the source. Count the CSV header as one. Compute
+  pressure features at or before decision, using the 10 Hz trace
+  and [release limits](recipient_pace.py). Fit standardized logistic
+  slopes with a penalty of five times their squared norm. Training
+  uses 168, 183, 35 and 193 turns in date order. Expect 60 paired
+  targets, equal-date Brier errors .101001 and .092264 and
+  86/176 rotations as good. The printed-precision check changes
+  only row 2763. Keep all days grouped.
+- [Mauritius](unfamiliar_panels.py) reads native RGB markers,
+  never a scaled screenshot. Manually chosen search windows in
+  `BOXES` identify isolated calls. Omit both overlapping pairs on
+  18 May and the seven-click final Chesna call. On 20 May count
+  each panel edge once. Omit 711–712, 714–717 for overlap, 725
+  for missing attribution and 708–709, 720–722 for a different
+  count. Fit filled disks on the interval axes at 1,400 and 350
+  pixels per second, checking summed gaps against the horizontal
+  click span to two horizontal pixels. The largest difference
+  is 22.9 ms. The uncertainty check permits independent vertical
+  errors on **both** dates. Bound the standard deviation of log
+  ratios above with the largest box-corner value and below by
+  projecting onto a centered unit direction. Bound log duration
+  separately. Expect one Delphine accepted and one Caroline
+  rejected. The plotted labels remain assumptions.
+
+### March blocks and clocks
+
+For the [31 March recount](../theories/failed/unfamiliar.md#where-the-six-correct-names-occurred)
+keep the turn inputs and add one [S58B table](../SOURCES.md#s58b-spectral-labels).
+[The audit](unfamiliar_blocks.py) runs the original forecasts, then
+checks the extra file's hash and compares timestamps. No clock
+adjustment enters a forecast.
+
+```sh
+curl -fLsS --retry 2 'https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/focal-coarticulation-metadata.csv' -o "$D/focal-coarticulation-metadata.csv"
+"$P" -X utf8 -I experiments/unfamiliar_blocks.py "$D"
+```
+
+- `block` lists receiver, credited source, excerpt, eligible turns
+  and wearer starts per correct match, wrong match and miss, in
+  that order. A dash means no such opportunities. Of 19 blocks,
+  three vary in vote and only one in outcome. On 090a expect 0/4
+  and 0/5 across the first two excerpts, then 1/1. True-name
+  removal flips just rows 2152, 2156–2158 and 2160–2161.
+- `pair` gives the cue, linked copy and next row, match status,
+  wearer-next flag, 090a minus 090b in seconds before and after
+  adding `TagOnTime`, and whether the linked copy has an S58B
+  timestamp. Match both positions of the coarticulation pairs by
+  coda key, counting each key once. For 31 March expect 170 keys
+  with the same tag-on time. Subtract tag-on from onset and then
+  subtract S19A `TsTo`. Expect 168 zeros and two −1 ns differences.
+
+To check recording coverage, sort the [S06 v2 file list](https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?version=2&folder_id=root)
+by filename. Expect 27 MAT files and 30 WAVs, all WAV names
+containing `20180413`. For the two March tags, `scipy.io.whosmat`
+lists `p`, `M`, `A`, `fs`, `Aw`, `Mw`, `pitch`, `roll` and `head`.
+Neither file contains stereo audio or clock calibration.
+
+### Independent calculations and exposure
+
+The [catalog plan](https://github.com/Waland2/whales2human/commit/7064467f43d443bd1bc3a5563504d9e5aa207a8c)
+starts this follow-up. The [turn forecast](https://github.com/Waland2/whales2human/commit/c36b9934709da68466782eb4c55e1bcd3a43f268)
+precedes its score. Additions in
+[unfamiliar-plan.md](unfamiliar-plan.md) retain results seen before
+each further test. The data overlap T-785 and T-166. Codex wrote,
+ran and checked the analyses. A second Codex agent searched for
+independent labels, found the two Mauritius panels and audited
+their clocks and attribution without scoring the calls.
+
+- A second reader used worksheet XML for recording and cluster
+  identifiers, S01 for gaps and the sum of squared pairwise log
+  ratios divided by the squared gap count for spacing. It matched
+  all 2,748 call decisions across the three screens. Charging
+  each extra hit only the false alarms it forces by itself and
+  taking their union, ignoring any additional joint costs, gave
+  the same ceilings with exact rational date weights.
+- Separately reconstructing the S19A links, pulse medians,
+  deployment profiles and turns reproduced 132 links and all
+  ten pooled nearest-name comparisons. A Newton fit matched
+  240 turn probabilities within .0000004. A decimal check first
+  disagreed at the rounding boundary on row 2763. Both calculations
+  appear in the report. Use a tolerance of 1e−12 for rank ties.
+- Re-reading the Delphine references and six queries using peaks
+  of a distance transform on color masks changed #713 from .2334
+  to .2383. All six decisions agreed. These checks test arithmetic
+  and reading precision. The observations are the same.
+
