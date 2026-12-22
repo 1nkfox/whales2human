@@ -37786,3 +37786,5 @@ python3 -I experiments/hear_catalogue_check.py $D/S01/DominicaCodas.csv $D/S01/r
 
 Expect 3,874 test codas on 14 dates: accuracy 0.9128 (0.8968–0.9374), count only 0.6267, tempo families 0.9674 vs 0.7472, lowest date 0.8324, `VERDICT (Hear . held re-check): CONFIRMED`. The Pacific line gives 0.7376 on 10,544 codas. The recount prints `RECOUNT VERDICT: CONFIRMED`.
 
+Post hoc after review: `python3 -I experiments/hear_catalogue_posthoc.py $D/S01/DominicaCodas.csv $D/S01/retag.csv` scores all 3,933 codas with out-of-library labels counted as misses. Expect 0.8991 and `P1 under this scoring: fail -> verdict would be QUALIFIED`. It then prints tempo adding +0.0718 overall and +0.1399 inside the tempo families. The recount's post hoc block prints 0.8991, the drop-one-date range 0.9092–0.9244 and 0.9064 with later views dropped.
+

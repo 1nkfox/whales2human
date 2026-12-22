@@ -14,6 +14,14 @@ least 83.24%. All four pre-declared conditions passed, and a separately
 written recount gives the same numbers and verdict. Hear · held stands. The
 progress bar does not move.
 
+**The margin is narrow (post hoc, after review).** The plan scored only codas
+whose label is in the 22-type library. If the 59 codas with other labels also
+count as misses, accuracy over all 3,933 codas is **0.8991** (date bootstrap
+0.8853–0.9218). That falls 0.0009 short of the P1 line of 0.90, and under
+that scoring the verdict would be QUALIFIED. Under both scorings the rule
+beats click count and the rhythm-only rule, with date-level intervals above
+zero.
+
 ## Data and split
 
 - Train: [S01](../../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv`
@@ -83,27 +91,89 @@ The same rule on [S02](../../SOURCES.md#s02-pacific-codas) trained on
 10,889 codas from up to 1999 (74 types) and tested on 10,544 later codas with a
 label in the library. It scored **0.7376** (0.7073–0.7587), against 0.1209
 for click count alone. By year it fell from 0.788 in 2000 to 0.646 in 2013 and
-0.592 in 2014. By clan it ranged from REG 0.787 to PALI 0.650. That is below
+0.592 in 2014. The decline was not steady: 2001 scored 0.824 and 2008 scored
+0.780, and 2000 alone holds 5,219 of the 10,544 rows. By clan it ranged from
+REG 0.787 to PALI 0.650, with 266 rows lacking a clan. S02 `coda_type` labels
+come from a clustering of the whole archive, so train and test labels are not
+independent. That is below
 the 0.80 line the Caribbean test used, but S02 clans are confounded with
 years (see #1594), and T-852 found about 62% for five-click types outside the
 area and years. This is a lead for a planned re-check of **Hear ·
 transferred**, not a result about it.
 
+## Post hoc checks after a blind review (not in the plan)
+
+A reviewer subagent that had not seen our reasoning read the branch. Its
+points and our responses follow. The results above are unchanged.
+
+1. **Excluded labels decide P1.** Over all 3,933 codas, with the 59
+   out-of-library labels counted as misses, the score is 3,536/3,933 =
+   **0.8991** (0.8853–0.9218). Click count gives 0.6173 there (gain +0.2817,
+   +0.2117 to +0.4334). P1 fails by 0.0009, so the verdict would be
+   **QUALIFIED**. The plan fixed the exclusion in advance, so the pre-declared
+   verdict stays CONFIRMED, but the margin is reported here and in every
+   record.
+2. **Tempo was not isolated, and the baseline was weak.** The rhythm-only rule
+   is the fairer comparison.
+   - Overall, tempo adds **+0.0718** (date bootstrap +0.0577 to +0.0922),
+     from 0.8410 to 0.9128.
+   - Inside the 5R, 4R and 1+3 families (n = 1,072), it adds **+0.1399**
+     (+0.0954 to +0.2045), from 0.8274 to 0.9674.
+   - By type, full rule against rhythm only: 5R2 0.981 vs 0.621, 5R3 0.966 vs
+     0.816, 5R1 0.967 vs 0.845, 4R1 0.667 vs 0.222, 4R2 0.990 vs 0.962, 1+31
+     0.400 vs 0.400.
+   - So tempo carries information the rhythm template lacks. The tempo-only
+     score (0.4871) is low because duration alone cannot separate rhythms of
+     the same click count.
+3. **The 7D family was not testable.** 7D2 has fewer than 20 training codas.
+   P3 therefore rests on 5R and 4R (1+3 has n = 5). The plan's "13+ tag dates"
+   should read 14.
+4. **Recount scope.** The separately written recount now also prints the
+   all-row score (0.8991), the score without 2014-04-16 (0.9165) and without
+   2015-03-02 (0.9244), the drop-one-date range (0.9092–0.9244), the 337 later
+   views dropped (0.9064) and rhythm-only inside the families (0.8274). It
+   shares the rule design, so it checks the arithmetic, not the choice of rule.
+   The Pacific and secondary-label figures were not recounted.
+5. **Timeline.** The plan commit held only `plan.md`. The scorer first appears
+   in the results commit, so history cannot prove that the scorer itself was
+   not revised. The rule and thresholds in the scorer are the plan's. The
+   ≤10-click figure and the miss breakdown are descriptive additions made
+   while writing the results.
+6. **Limits only.** The bootstrap has only 14 date clusters, so its interval
+   may be too narrow. Duplicates are handled only as a sensitivity.
+
+```sh
+python3 -I experiments/hear_catalogue_posthoc.py $D/S01/DominicaCodas.csv $D/S01/retag.csv
+```
+
+It prints `A. all 3933 codas ... accuracy 0.8991 [0.8853, 0.9218]`, `P1
+under this scoring: fail -> verdict would be QUALIFIED`, then the rhythm-only
+comparisons above.
+
 ## What this does and does not show
 
 - It shows that a catalogue fixed on older recordings sorts later recordings
-  of the same population in the same way as the S19A labellers, and far
-  better than click count. It also shows that the tempo split (5R1/5R2/5R3,
-  4R1/4R2) carries over.
+  of the same population much as the S19A labellers did, about 90–91%
+  depending on how out-of-library labels are scored. It beats click count, and
+  adding tempo to rhythm helps (post hoc: +0.14 inside the 5R and 4R
+  families).
 - **Independence of labels is limited.** How `guy_coda_type` was made is not
   documented in the S19A repository or our ledger. If its labeller applied the
   same catalogue templates, the 91% measures agreement between two
   applications of one scheme, not that the categories exist in the sound.
-  Against that: the labels differ from the catalogue file's own 2014–2016
-  labels on 8.7% of codas, whereas our frozen rule matches those catalogue
-  labels on 98.8%. So they are not a copy of the catalogue file. The 2014–2016
-  `CodaType` labels themselves look like a catalogue classifier's output and
-  were not used to decide anything.
+  The labels differ from the catalogue file's own 2014–2016 labels on 8.7% of
+  codas, whereas our frozen rule matches those catalogue labels on 98.8%. That
+  shows only that `guy_coda_type` is not a copy of the file. *Post hoc, after
+  review:* it does not show independence. The same gap is what a second
+  labeller applying the same scheme with slightly different cut-offs would
+  produce, and the 6i/6R and 8R/8i shifts look like exactly that. The
+  provenance search covered the S19A repository README at revision `aab40e2`,
+  which has no description of the label columns, and our own ledger. The paper
+  itself was not checked. No test here separates "the categories exist in the
+  sound" from "two labellers share one scheme". That would need labels made
+  blind to the catalogue, or a test for continuous structure. The 2014–2016
+  `CodaType` labels look like a catalogue classifier's output and were not
+  used to decide anything.
 - Same population (EC1 units, Dominica), same project, same whales. This is
   **held**, not **transferred**. It does not touch **settled**: whether the
   types are natural categories or cuts in a continuum stays open (5.8% of

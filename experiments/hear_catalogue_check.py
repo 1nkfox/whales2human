@@ -55,8 +55,10 @@ for t in lib:
 
 MON = {"מרץ": "03", "מאי": "05"}
 rows = []
+allrows = []  # post hoc: every S19A row, for the review checks at the end
 for r in csv.DictReader(open(RET, newline="", encoding="utf-8")):
     lab = r["guy_coda_type"]
+    allrows.append(r)
     if lab not in lib:
         continue
     d, m, y = r["Date"].split("-")
@@ -108,3 +110,54 @@ P3 = facc >= 0.80 and facc - fmaj >= 0.10
 print("P1", P1, "P2", P2, "P3", P3, "P4", p4)
 v = "CONFIRMED" if P1 and P2 and P3 and p4 else ("BROKEN" if acc < 0.80 or glo <= 0 else "QUALIFIED")
 print("RECOUNT VERDICT:", v)
+
+# ---- POST HOC after blind review (2026-12-22): recount of the sensitivities ----
+print("\nPOST HOC recount of sensitivities")
+
+
+def classify(r, use_tempo=True):
+    n = int(r["nClicks"])
+    cands = [t for t in lib if mode_n[t] == n]
+    if not cands:
+        return None
+    v = vec(r, n, float(r["Duration"]))
+    k = len(v) if use_tempo else len(v) - 1
+    # rhythm-only drops the last (tempo) feature; per-feature means and pooled SDs are unchanged
+    mu, sc = mean, scale[n]
+    return min(cands, key=lambda t: (sum(((v[i] - mu[t][i]) / sc[i]) ** 2 for i in range(k)), t))
+
+
+hit_all = [classify(r) == r["guy_coda_type"] for r in allrows]
+print("all %d rows, out-of-library as miss: %d correct, accuracy %.4f"
+      % (len(allrows), sum(hit_all), sum(hit_all) / len(allrows)))
+
+# drop one date
+for drop in (min(dates), "2015-03-02"):
+    k = [(p == l) for d, l, p, _ in rows if d != drop]
+    print("without %s: n=%d accuracy %.4f" % (drop, len(k), sum(k) / len(k)))
+dd = []
+for d0 in dates:
+    k = [(p == l) for d, l, p, _ in rows if d != d0]
+    dd.append(sum(k) / len(k))
+print("drop-one-date range %.4f to %.4f" % (min(dd), max(dd)))
+
+# duplicate views: same date, same nClicks, all gaps < 2 ms apart, other tag; keep first by (Tag, TsTo)
+lr = [r for r in allrows if r["guy_coda_type"] in lib]
+lr.sort(key=lambda r: (r["Tag"], float(r["TsTo"])))
+seen = defaultdict(list)
+kept = []
+for r in lr:
+    d, m, y = r["Date"].split("-")
+    key = ("%s-%s-%s" % (y, MON.get(m, m), d), int(r["nClicks"]))
+    g = [float(r["ICI%d" % k]) for k in range(1, min(int(r["nClicks"]), 41))]  # table holds 40 ICIs
+    if any(tag != r["Tag"] and all(abs(a - b) < 0.002 for a, b in zip(g, h)) for tag, h in seen[key]):
+        continue
+    seen[key].append((r["Tag"], g))
+    kept.append(classify(r) == r["guy_coda_type"])
+print("later views dropped %d, n=%d accuracy %.4f" % (len(lr) - len(kept), len(kept), sum(kept) / len(kept)))
+
+famset = {"5R1", "5R2", "5R3", "4R1", "4R2", "1+31", "1+32"}
+fr2 = [r for r in lr if r["guy_coda_type"] in famset]
+print("tempo families n=%d full %.4f rhythm-only %.4f" % (
+    len(fr2), sum(classify(r) == r["guy_coda_type"] for r in fr2) / len(fr2),
+    sum(classify(r, False) == r["guy_coda_type"] for r in fr2) / len(fr2)))
