@@ -1596,6 +1596,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1004](https://github.com/DenisSergeevitch/whales2human/pull/1004). No discovery changed. [Unit exclusions](theories/current/role-holdout.md) give no new independent encounters and only four jointly varying dates for the surviving threshold.*
 
 *Reviewed 2026-12-21 in [#1012](https://github.com/DenisSergeevitch/whales2human/pull/1012). No discovery changed. [T-1012](theories/failed/gulf-dive-order.md) ranked the hours first on one reused tag but missed the required error margin. It supplies no independent listener clock.*
+*Reviewed 2026-12-21 in [PR #1038](https://github.com/DenisSergeevitch/whales2human/pull/1038). No discovery changed. The [time-direction comparison](theories/failed/buzz-time-direction.md) on reused 2019 paired tags did not improve the recipient movement forecast when an earlier feeding buzz was added to movement histories. The past-buzz result largely repeats [#163](https://github.com/DenisSergeevitch/whales2human/pull/163) on the same data; the new impossible future cue was similarly unhelpful; no independent social-coda or verified-arrival evidence. No translation-progress check changed.*
 
 *2026-12-21 · @weals-theater · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016). No discovery changed.
 [Unit pairs](theories/current/unit-pairs.md) checks a published repertoire comparison on reused dates. Agreement with duration depends on the fixed spacing scale. No independent transfer or listener evidence.*
