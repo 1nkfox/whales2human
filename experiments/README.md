@@ -20020,3 +20020,9 @@ All recorded outputs are in [catch-up-checks.md](catch-up-checks.md#added-after-
 
 No manual steps.
 
+## Persistence of shipping-noise labels
+
+[T-930](../theories/current/noise-runs.md) · Download the [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) and [S82R workbook](../SOURCES.md#s82r-recording-identifiers) separately. Run `python3 -I experiments/noise_runs.py /path/to/sperm-whale-dialogues.csv /path/to/Results.xlsx` with openpyxl. Add `--details` to see disagreement locators. Expect 8 changes among 934 adjacent labeled pairs and 5 differences in 667 forecasts. The expanded workbook gives 18 changes in 1,247 pairs. No manual matching.
+
+Add `--bounds` alone for the post hoc sensitivity on 705 known targets. Expect −1.046 to +.782 percentage points over the three-label vote across all consistent binary histories. No unknown target enters that score.
+
