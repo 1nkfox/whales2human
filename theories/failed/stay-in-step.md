@@ -35,6 +35,13 @@ Chosen after the score, always with the starts after rests kept.
 
 The one variation that comes close uses the minutes beside clicks heard on both tags. Those minutes were picked by both whales being under water at once, which is why the plan left them out.
 
+## Pressure sees more than clicks
+
+*Added 2026-12-22.* In [#1384](https://github.com/DenisSergeevitch/whales2human/pull/1384) @tutaf reads the dives of five of these dates from pressure sensors. Companions often leave the surface together, also after ordinary stays:
+with both stays under 25 minutes, the second whale left within a minute in 8 of 22 dives, against 1.9 by luck (p = .0003, found after the score). We have not repeated this.
+
+It does not contradict the score above, which uses clicks and finds a weak pull only 35% of the time. But it means that **"no sign in clicks" must not be read as "no adjustment"**. Joint departures are the better place to look.
+
 ## What it does not say
 
 - **A weak pull is not excluded.** If each pause removed all of the lag to the other whale, the test would have found it 98% of the time. At half of the lag it finds 55%, at a quarter 35%.
