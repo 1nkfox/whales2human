@@ -25141,6 +25141,17 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Timing given the previous noise class
+
+[T-971](../theories/failed/noise-carry.md) · Use [S82R](../SOURCES.md#s82r-recording-identifiers) and [S01](../SOURCES.md#s01-dominica-dialogues) plus NumPy, SciPy and openpyxl. Run `OPENBLAS_NUM_THREADS=1 python3 -IB experiments/noise_carry.py /path/to/Results.xlsx /path/to/sperm-whale-dialogues.csv`. No manual steps.
+
+The default full 2 ms screen removes both disputed credits before
+rebuilding activity and predecessors. Expect 994 pairs and fixed-odds
+loss .044278 vs .044388 bits. Append `--screen aligned` for the review
+replay with the T-244 lag check (997 pairs, .044214 vs .044322) or
+`--screen original` for the original 0.1 ms rounding screen (1,049
+pairs, .043038 vs .043161). All three give 11 changes.
+
 ## Intervals outside the usual range
 
 [T-967 plan](gap-domains-plan.md) · [Report](../theories/failed/gap-domains.md)
