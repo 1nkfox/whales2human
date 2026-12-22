@@ -2,6 +2,30 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Turns and motion
+
+The [T01 report](../theories/failed/turns-motion.md) compares one and two
+tag views. Use Python 3.11+ with the standard library. Download the
+[S19A table](../SOURCES.md#s19a-retagged-deployment) from the pinned
+version and keep it outside the checkout. The other two inputs are
+`retag_context.csv` and `deployments.csv` under
+`experiments/galapagos-ocean/extensions/dominica/`. The scorer checks
+all three SHA-256 values. Motion and dates are reused summaries.
+
+```sh
+python3 -I experiments/turns_motion.py "$D/retagged.csv" --details > "$D/turns.txt"
+python3 -I experiments/turns_motion_check.py "$D/retagged.csv" "$D/turns.txt"
+```
+
+Set D to an external directory containing the CSV renamed as above.
+Omit `--details` and redirection to see the summary only. Expect the
+checker to print 82 cases on 3 dates (.264747186 vs .262936234),
+1,360 on 13 (.109895752 vs .110747988), then 76 on 3 at 1 ms
+(.281345180 vs .281761405). Case lines give date, four input rows and
+target on A, optionally fourth and target on B, switch count, observed
+speed, rival, augmented, carry, zero, previous and next rotations.
+Row numbers count the header as 1. Keep the case file private.
+
 ## T01 · Audit the paired-follow claim
 
 This exploratory audit checks whether W05's fast/slow movement contrast is

@@ -3,7 +3,7 @@
 T01 · @unomat20b with OpenAI Codex · exploratory · 2026-12-22
 
 Prior access: S19A and the motion join for [#1294](https://github.com/DenisSergeevitch/whales2human/pull/1294),
-the [quorum](../theories/failed/voice-quorum.md) comparison, [paired movement](../theories/failed/paired-swing.md)
+the [quorum](https://github.com/DenisSergeevitch/whales2human/pull/128) comparison, [paired movement](../theories/failed/paired-swing.md)
 and [#714](../theories/failed/role-permutation.md) correspondence counts.
 All dates have been used. No new scores seen. This tests sequence order
 conditional on the mix of roles and recent movement. It cannot infer a decision,

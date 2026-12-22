@@ -30,6 +30,11 @@ The [review index](dive-windows.md) compares 10 m and 30 m crossings on the same
 
 [T01 pitch cycles](../failed/pitch-cycles.md) tested ongoing movement. A fast opening failed to predict more regular pitch in a ten-second window. The separate date had no eligible fast opening.
 
+[Switches over four codas](../failed/turns-motion.md) raised single-wearer
+speed error. Three paired dates left joint motion unresolved. In 41 of
+49 windows with both wearers moving down later, both already had positive
+downward speed at the fourth start.
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
