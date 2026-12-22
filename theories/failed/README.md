@@ -302,5 +302,11 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-688 · A smaller turn after another whale calls](incoming-rotation.md) | The caller label raised error on incoming calls in both panels. Only wearer calls accounted for the later overall gain. | Separate listener and caller scores and compare with movement before the opening. |
 | [T-689 Last other role](last-voice.md) | Adding the final gap ratio raised Brier error on all six dates for the return of the most recent other role. | Test latency with independent caller tracks. |
 | [T01 · Fast clicks predict more rhythmic pitch](pitch-cycles.md) | Error fell only 1.23% and the fitted direction reversed. | Check that both tempos occur on each test day. |
+| [T-693 · Vertical backtracking after openings](depth-retrace.md) | Mean error was 0.020795 from history, 0.020852 with acceleration and 0.014172 predicting zero. | Compare independently located calls during active vertical reversals using calibrated depth noise on separate dates. |
+| [T-695 · Early stroke share](stroke-share.md) | Adding four points after a feeding mark raised error on all four pairs. | Calibrate stroke measurements on independent pairs. |
+| [T-696 · Rotation and mixed labels](label-motion.md) | 181 of 952 codas had mixed labels. Adding recent rotation raised Brier loss from 0.233303 to 0.233779. | Compare the same calls on independently oriented receivers and score blinded labels on separate dates. |
+| [T-697 · Middle gap reversals](rhythm-bend.md) | The middle gap switched sides in 40 of 520 exposed and 40 of 336 other pairs. Brier loss rose from 0.103391 to 0.104417. | Validate the fourth click and its source on new synchronized receivers before testing rhythm reversals. |
+| [T-698 · Skipped beats](ticks.md) | Fitted vs last-gap accuracy was .3657 vs .4057 on 9,239 S02 calls and .2424 vs .2430 on 157 S03 calls. | On new dates test openings independently flagged for multiple beats. |
+| [T-700 · Interchangeable stroke counts](stroke-clock.md) | Neither double deployment permits one common set of detected strokes. | Check stroke-level timing and detector settings. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
