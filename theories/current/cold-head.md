@@ -12,7 +12,7 @@ Sound runs faster in the head oil under pressure and slower when it is warm ([Go
 
 ## Result
 
-The wearer's own codas on its own tag, 2 to 260 m deep. *After a deep dive* means deeper than 300 m less than 15 minutes before. Such codas are compared with rested ones of the same tag within 25 m of depth.
+The wearer's own codas on its own tag. Those that enter the comparison were made at 2 to 260 m. *After a deep dive* means deeper than 300 m less than 15 minutes before. Such codas are compared with rested ones of the same tag within 25 m of depth.
 
 | | Change of the IPI | p, limit .025 | By tag |
 | --- | --- | ---: | --- |
@@ -32,7 +32,7 @@ Looked at after the scores and corrected after [review](https://github.com/Denis
 | From exchange to exchange, median tag | 0.7% |
 | Largest shift between two exchanges, on 14 tags | 2.2% or less |
 | on sw103a, sw119a and sw106a | 4.6, 7.0 and 12.3% |
-| FORK on 19, 26 and 31 March 2015 | 3.27, 3.32 and 3.33 ms, 1.7% |
+| FORK on 19, 26 and 31 March 2015 | 3.27, 3.32 and 3.30 ms, 1.5% (the last on 32 codas, 8 credited to two wearers left out) |
 | JOCASTA in 2014 and 2016, LAIUS in 2015 and 2016 | +1.0% and +1.1% |
 
 With the cut the largest shift is 2.2%, but then it can hardly be otherwise.
@@ -57,7 +57,7 @@ Echolocation clicks from the same tags, from the surface to 1,000 m and back, wi
 ## Limits
 
 - Only five dates could be scored in each question, and one tag, 061b, has a third of the codas.
-- Codas are made above 260 m. A head that is cold at 800 m may be warm again there.
+- The codas compared here were made above 260 m. Another 32 were made deeper, down to 456 m, and found no rested coda of like depth. A head that is cold at 800 m may be warm again there.
 - The IPIs are those of the source table. 62 of 1,321 codas (4.7%), more than 5% from the median of their tag, were left out of the test. On sw106a that is 20 of 50, and 17 of its 25 after a deep dive. As shown above most of those look like another whale. If they were the wearer, the test would have missed a change of 15%.
 - We could not get the figures that turn percent into degrees, so we make no statement on temperature.
 - The IPI also depends on muscle and air around the oil.
