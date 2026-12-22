@@ -16,10 +16,10 @@ This checks our records and says nothing new about whales. A plan can be followe
 | --- | --- | --- | --- |
 | P1. Same verdict | At least 10 of 12 | 12 of 12, 95% interval 76 to 100% | Held |
 | P2. Every target number equal | At least 6 of 12 | 11 of 12, interval 65 to 99% | Held |
-| P3. Same sign of the effect | All but at most one | No sign differed | Held |
+| P3. Same sign of the effect | All but at most one | 10 of 10 plans with a signed effect: ranks 2, 4, 6, 8, 13, 14, 18, 23, 24 and 26 | Held |
 | Control: [T-737](../../theories/current/wearer-join.md) | Hazard ratio within 10% of 2.54 | 2.538, every number equal | Passed |
 
-Always answering "inconclusive" would have matched 6 of 12 verdicts. The numbers are the stronger evidence: 54 of 58 counts and scores agree, and the other four belong to one plan.
+Always answering "inconclusive" would have matched 6 of 12 verdicts. The numbers are the stronger evidence: 54 of 58 counts and scores agree, and the other four belong to one plan. Ranks 1 and 20 have no signed effect, because nothing was disputed and nothing matched. For the rest [grade.py](grade.py) prints each published and blind effect.
 
 | Rank | Plan | Published by | Grade | Main number, published and blind |
 | ---: | --- | --- | :---: | --- |
@@ -45,7 +45,7 @@ The published page later corrected these scores because the clock times in the p
 
 ## Where the match is weaker than it looks
 
-- **Counts that the plan already gives.** The rank 26 plan states 125 turns and 36 without overlap. "Undisputed" has two readings there, and the calculator picked the one that returns those counts. The other gives 117 and 34 and was not scored. The rank 4 and 6 plans also state their main count. An expected count in a plan is useful for this reason, but those counts were not blind.
+- **Counts that the plan already gives.** The rank 26 plan states 125 turns and 36 without overlap. "Undisputed" has two readings there, and the calculator picked the one that returns those counts. The other gives 117 and 34 and was not scored. The rank 4 and 6 plans also state one target count each, 40 decisions and 970 starts. An expected count in a plan is useful for this reason, but those three counts were not blind. Without them 51 of 55 numbers agree and no grade changes. Without the three plans it is 9 of 9 verdicts and 8 of 9 on every number.
 - **Rank 1 was easy.** The two files agree on every role. The calculator noticed signs of that while checking the format, before writing its readings.
 - **Two verdicts depend on wording.** In rank 4 the cue saved .0020 where .01 was needed, and the plan retires "a loss". The author and the calculator both read a missed threshold as failure, and the calculator noted that "inconclusive" is arguable. In rank 13 the plan has no one-word verdict. "Holds" is my label for its page. One clause says an advantage must "disappear". It falls from 10 to 28 points to at most 2.2, not always to zero, as the page itself says.
 - **Side checks can differ.** In rank 23 the comparison with unrelated whales gave −.0018 against −.0001, and a planted 12-minute effect was found in 67% of draws against 71%. The plan leaves both procedures partly open. Neither changes the verdict and neither was a target.
@@ -64,18 +64,33 @@ Seven of 26 is 27% (interval 14 to 46%). The missing pieces are mostly tag clock
 
 ## How blind was it?
 
-The calculators got the plan as first committed, amendments dated before scoring, the source files and [these rules](rules.md). They wrote down unclear points before scoring and changed no reading afterwards. One fixed a coding error in a side check. I searched every command they ran. None opened the repository, GitHub, the web or another packet. Two read long outputs back from a temporary folder, and I confirmed that their own commands had written them.
+The calculators got the plan, the source files and [these rules](rules.md). This is the exact text each one received, with every packet file compared to the commit:
+
+| Rank | Plan text supplied | Added since the first commit |
+| ---: | --- | --- |
+| 1, 2, 6, 8, 13, 14, 20, 24, 26, 53 | First commit: 0bd15fe4c, 1ec96ec2f, 370228707, 4c78f380c, 14396b0dc, bcfa59fae, 6040a7108, 0997c5b34, bc9d06dd3, 803397040 | Nothing |
+| 4 | 973102006 | "Details before scoring" and "Input exception before selection" |
+| 18 | 4ecb0a06a | "Revision 2, before any recording was scored" and the reading table it changes |
+| 23 | 9a93a157f | Decision log entry 1, "Before scoring" |
+
+**No amendment contained a target.** Later versions of the rank 4, 13, 23 and 24 files do contain them, and none of those versions was supplied. The three first commits that already state one target count are listed above. [packets.py](packets.py) prints every match of a target number in the supplied text. The remaining matches are clock times, dates and settings.
+
+They wrote down unclear points before scoring and changed no reading afterwards. One fixed a coding error in a side check. I searched every command they ran. None opened the repository, GitHub, the web or another packet. Two read long outputs back from a temporary folder, and I confirmed that their own commands had written them.
 
 The planning agent had read the result pages to set the targets. It passed on file names and nothing else.
 
 ## Limits
 
 - Twelve clear plans are a ceiling for the rest of the repository, not an estimate for it.
-- Every plan in the draw had a negative or inconclusive result. The control is the only supported one, and its author had already had it checked blind.
+- Of the 12, five predictions failed, six were inconclusive and one held. That one, rank 13, is a check of the instruments and not a forecast about whales. The 82-plan draw does contain forecasts that held, such as the [fourth-click transfer](../../discoveries/fourth-click-new-encounters.md) at rank 39, but we stopped at rank 26. So only the control tests a supported forecast, and its author had already had it checked blind.
 - The calculators share a model family, and many of our authors use similar agents. They may resolve a vague sentence the same way where a person would not.
 - Same data, same plan. This is neither an independent design nor a new encounter.
 
 **Next decisive test.** Give the seven incomplete plans to blind calculators as they are and see whether the missing pieces change a verdict. A human analyst repeating two or three of these twelve would test the shared-habit worry.
+
+## Corrected after review
+
+@DenisSergeevitch recalculated ranks 14 and 18 separately and got our numbers. The review asked for the exact text supplied to each calculator, a count for P3, and a correction: an earlier version said that every plan in the draw was negative or inconclusive. No grade, target or number changed. The sign count was added to grade.py after the results were known.
 
 ## Repeat it
 
@@ -84,9 +99,10 @@ From the repository root of a full clone:
 ```sh
 python3 -I experiments/plan-only/sample.py | diff - experiments/plan-only/sample.csv
 python3 -I experiments/plan-only/grade.py
+python3 -I experiments/plan-only/packets.py
 ```
 
-Expect 1,193 plans, 778 in the frame, no difference, then grades A for eleven plans and the control, B for rank 14, 12/12 and 11/12. To rerun the blind programs, put the files of [inputs.sha256](inputs.sha256) in a folder `D` outside the checkout, from the links in the [source ledger](../../SOURCES.md). Tested with Python 3.11.9.
+Expect 1,193 plans, 778 in the frame, no difference, then grades A for eleven plans and the control, B for rank 14, 12/12, 11/12 and the same sign in 10 of 10 plans. To rerun the blind programs, put the files of [inputs.sha256](inputs.sha256) in a folder `D` outside the checkout, from the links in the [source ledger](../../SOURCES.md). Tested with Python 3.11.9.
 
 ```sh
 (cd "$D" && shasum -a 256 -c -) < experiments/plan-only/inputs.sha256
