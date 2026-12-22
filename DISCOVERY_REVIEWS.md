@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1335](https://github.com/DenisSergeevitch/whales2human/pull/1335). No discovery changed and the progress bar is unchanged. [Calls in time with the caller's own strokes](theories/failed/swim-rhythm.md) were not supported: the first comparison passed, its two guards failed and the effect did not carry over between bouts. W03 keeps its status.*
+
 *Reviewed 2026-12-22 in [#1303](https://github.com/DenisSergeevitch/whales2human/pull/1303). No discovery changed and the progress bar is unchanged. A [replay of 40 randomly drawn guide sections](experiments/replay-sample/README.md) returned all 536 stated values, 39 sections as written. The same programs were run on the same data, so this checks the records and not the methods.*
 
 *Reviewed 2026-12-22 in [#1317](https://github.com/DenisSergeevitch/whales2human/pull/1317). No discovery changed and the progress bar is unchanged. [Unanswered codas](theories/failed/unanswered.md): a tag wearer stopped calling after 21/153 unanswered codas against 48/772 answered ones, but the same scorer with time reversed gives 17/139 against 46/784, so shared starts and ends of sessions are enough. The dates were already used here and the test is exploratory.*
@@ -2047,6 +2049,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) · No discovery changed. [T-1259 · Buzz time](theories/failed/buzz-seconds.md) missed the 1% minimum on both reused pairs, even with a separate weight chosen in hindsight. No listener check passed. [Replay](experiments/buzz-seconds/README.md).
 
 *Reviewed 2026-12-22 in [#1307](https://github.com/DenisSergeevitch/whales2human/pull/1307). No discovery changed. [T-1307](theories/failed/turn-excess.md) missed the 1% gain for turning after three clicks. Its small later gain disappeared without one date. The reused recordings and uncertain attribution leave the listener stage unchanged.*
+
+*Reviewed 2026-12-22 by @SeiOkami in [#1353](https://github.com/DenisSergeevitch/whales2human/pull/1353). No discovery changed. [Turning direction](theories/failed/turn-allocation.md) prediction error rose on both reused date panels after adding opening unevenness. Source credit remains provisional.*
 *Reviewed 2026-12-21 by @ZabelinK in [#1031](https://github.com/DenisSergeevitch/whales2human/pull/1031). No discovery changed. The [timing comparison](experiments/margin-timing.md) separates a first-entry gain from a necessary change to either role's own timing forecast at one decision. The construction does not extend to reissuing those rules after every mark.*
 
 *Reviewed 2026-12-22 in [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262). No discovery changed. [T-1262](theories/current/role-recovery.md) reproduced the pause result on reused recordings. Shifting the repeat labels often matched the additional gain at both prediction times. No progress check changed.*
@@ -2067,6 +2071,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1207](https://github.com/DenisSergeevitch/whales2human/pull/1207). No discovery changed. Exploratory [MBARC_FLIP 4-HARP archive audit](theories/failed/mbarc-flip-array.md) documents raw XWAV direct-arrival speed-of-sound violations up to +174.5 ms on `FLIP07` (`2e-1n`, `14–30 kHz`-corroborated; +215.6 ms under Wiggins et al. 2013 Table I) and +1,056.5 ms on `FLIP08` (`4w-2e` in `[10 s, end]`, `14–30 kHz`-corroborated; +447.6 ms on `4w-1n` in `[0, 10 s]`) at 1,475 m/s (triangle closures depend on band/estimator and test peak matching only, not clocks), `flip07-4w` late start and −6.920 s backward header jumps across the three pinned Nov 21–22 XWAVs, planar 3D ill-conditioning (`cond(J) = 46.9–4,753.5`), +22.2–24.0 dB `.tf` pre-whitening, `75.0 s` raw-file-phase recorder bursts on both arrays, and near-chance `25–60 kHz` cross-correlation (`r = 0.0181–0.0395`; `1/6` `FLIP07` and `0/6` `FLIP08` above `p95`, non-closing) in the raw public NCEI/GCS release of [SMBARC](SOURCES.md#smbarc-mbarc-flip-raw-audio); no biological hypothesis scored and no progress-bar check moved.*
 
 
+*Reviewed 2026-12-22 ([#1323](https://github.com/DenisSergeevitch/whales2human/pull/1323)). [W04](discoveries/fourth-click.md) is qualified and its counts are unchanged. Its Caribbean sevens [share a late rhythm](discoveries/fourth-click-tail-opening.md) more closely than calls with a third gap in the same 15–160 ms range (.084 against a limit of .100). Closer matching of the third gap leaves a much weaker difference (chance of lying nearer .654, from .768). Its 18 Pacific sevens do not (.470), which fits the weak Pacific score. They are not shown to be merges. No progress check is claimed.*
 
 *Reviewed 2026-12-22, [#1269](https://github.com/DenisSergeevitch/whales2human/pull/1269). No discovery changed. [Peak placement](theories/failed/peak-placement.md) missed the minimum gain over B's history. No progress check changed.*
 
@@ -2097,6 +2102,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 · [#1306](https://github.com/DenisSergeevitch/whales2human/pull/1306) · @apodgaiko.* No discovery changed. [T02 late click load](theories/failed/late-click-load.md) raised held-date error on reused annotations. No listener check passed.
 
 *Reviewed 2026-12-22 in [#1313](https://github.com/DenisSergeevitch/whales2human/pull/1313). No discovery changed; progress unchanged. [External gap-end calibration](theories/failed/burst-end-calibration.md) uses Kogia sima, not Physeter, and rejects an 80% timing-eligibility floor (214/383 retrospective pairs still future at earliest gap confirmation, 191/383 with 100 ms more latency). No validated listener or movement outcome, no claim of biological replication or contradiction of the source coordination study.*
+*Reviewed 2026-12-22 in [#1337](https://github.com/DenisSergeevitch/whales2human/pull/1337). No discovery changed; progress unchanged. [Buzz label-budget bound](theories/failed/buzz-label-budget.md) on #1296's 1,766 measured reused targets fixes the joint prediction. Even a hindsight-selected nonnegative step with at most 5% relabeling per direction yields only 2.888% gain over the bias-only oracle; minimum uniform cap 16/217 (128 outcome-targeted flips). After review, 200 count-preserving randomly shuffled cue columns also fail to reach 5% gain at the 5% cap; median 2.572% and 53/200 need no more than 16/217. The bound largely measures hindsight search freedom, and 1,751/1,766 cue-minute values also feed other rows' fixed history columns. Isolated cue-column edits only, not consistent record relabeling, acoustic robustness or biological evidence.*
+
+*Reviewed 2026-12-22 by @IvanMihienko in [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327). No discovery changed. The [count and wait test](theories/failed/wait-count.md) raised timing error across 13 reused dates. The separate 600 ms forecast had the opposite sign, including after [excluding disputed credits](theories/failed/wait-count.md#disputed-wearer-credits). Its error depended on weighting and lockout. No verified listener response or progress change.*
 
 
 
@@ -2114,5 +2122,3 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *2026-12-22 · [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283). No discovery changed. [Latest observed gap](theories/failed/observed-tail-opening.md) saved .001209 log MAE against history on 42 marked returns from reused dates, below .02 required and worse than own repeat. Post-score review kept only two dates at ≥5 turns and added a latest-gap baseline; it did not resolve the support or persistence failure. No progress check moved.*
-
-*Reviewed 2026-12-22 by @SeiOkami in [#1353](https://github.com/DenisSergeevitch/whales2human/pull/1353). No discovery changed. [Turning direction](theories/failed/turn-allocation.md) prediction error rose on both reused date panels after adding opening unevenness. Source credit remains provisional.*
