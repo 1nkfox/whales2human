@@ -566,6 +566,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1427 · Weber's law in call timing](weber/README.md)
 
+[T-1616 · Loudness in company](louder/README.md)
+
 [T-1512 · When silence in a tag table means silence](covered/README.md)
 
 [T-1621 · Rest in step](asleep/README.md)
@@ -38234,6 +38236,22 @@ Expect **7,455** codas shared by S01 history and S28V and **0** left in S19 at t
 
 <a id="longer-faster-transfer"></a>
 
+## Do associated units grow alike
+
+T-1645 · [Page](../theories/current/unit-drift.md) · [association by pair and year](unit-drift/association.csv) · outputs: [association](unit-drift/association.txt), [dates by unit](unit-drift/coverage.txt), [one unit's rhythm after a decade](unit-drift/power.txt), [convergence](unit-drift/convergence_power.txt). As first published, with every date counted: [rhythm](unit-drift/power-dates.txt), [convergence](unit-drift/convergence_power-dates.txt). Feasibility only.
+
+Needs Python 3.11 or later with NumPy 2.3.5 and openpyxl. Put in `$D`, outside the repository: `rsos211737_si_002.xlsx` ([S28V](../SOURCES.md#s28v-caribbean-repertoires)), `DominicaCodas.csv` ([S01](../SOURCES.md#s01-dominica-dialogues)), the sighting records ([S1645B](../SOURCES.md#s1645b-dominica-sighting-records)) and the list of units `rsos180914_si_002.xlsx`. Each program checks the SHA-256 of its source tables. Run from the repository root.
+
+```sh
+U=experiments/unit-drift
+python -s -E $U/association.py "$D/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx" "$D/rsos180914_si_002.xlsx" "$D/association.csv"
+python -s -E $U/coverage.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv"
+python -s -E $U/power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv"
+python -s -E $U/convergence_power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv" $U/association.csv
+```
+
+Expect eight yearly values for F and U equal to the published ones, a table identical to `association.csv`, and outputs identical to the saved ones. Dates of one unit up to 3 days apart are one encounter; add `0` at the end of the last two commands to count every date and get the two `-dates` files. The last two take a few minutes at most. No coda gap after 2010 is printed or compared.
+
 ## T-1489 · Longer codas off three Caribbean islands
 
 [Finding](../theories/current/longer-faster-caribbean.md) · [plan](longer-faster-transfer-plan.md) · [output](longer-faster-transfer-results.txt). Needs Python 3.10 or later with NumPy, SciPy and openpyxl,
@@ -41676,4 +41694,19 @@ for f in power again checks why recount; do "$P" $E/$f.py "$D/S06" "$D/retag.csv
 ```
 
 Expect +0.0002, p .196, `not repeated`, and 0 departures after a coda against 0.2 expected. `--freeze` rewrites `frozen.json` with the same numbers. `why` was chosen after the score. `held.py` (after the review, same two arguments) writes the corrected `frozen-held.json`: x0.28, +0.0046, p .2298. The p of `again.py` moves between about .196 and .21 from run to run. `rests.py` (after the review) counts scored moments and codas per rest.
+
+## Far depth
+
+[Result](../theories/failed/far-depth.md) · [Plan](far-depth/plan.md) · [Expected output](far-depth/output.txt).
+Needs `accessory.csv.zip` and `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/far-depth
+"$P" $E/far_depth.py "$D/GOC" --plan
+"$P" $E/far_depth.py "$D/GOC"
+"$P" $E/checks.py "$D/GOC"
+"$P" $E/recount.py "$D/GOC"
+```
+
+Expect +0.0137, p .908 and +0.0014, p .545, both `weaker than for close companions`.
 
