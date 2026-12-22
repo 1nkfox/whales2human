@@ -53,3 +53,19 @@ Our first fit gave 146 hits and 30 exact ties. Diagnosing the discrepancy
 on these same rows showed that changing units can reproduce the review
 number. Report fractional credit, reverse ties, conversion to seconds
 and abstention. Do not select tie direction by accuracy.
+
+## Post-score nonlinear timing checks after review
+
+@DenisSergeevitch reported that a constant 5560 nearly matches the
+linear timing score and that nonlinear timing narrows the gain. We
+saw the reported 57.56% nearest-neighbor and 64.7–66.0% forest timing
+scores and gains of 9.4 and 7.1–11.5 points before this replay.
+Keep all #1395 inputs, #1399 features, training sets, six held dates
+and 190 cases. Report daily hits for constant 5560 and for each model
+on timing alone and timing plus the original 2–5 ms profile. Fit
+StandardScaler on training only. Use scikit-learn defaults except
+KNeighborsClassifier(n_neighbors=1) and RandomForestClassifier with
+300 trees, max_features="sqrt", n_jobs=1, no class weights and seeds
+1, 2 and 3. Report every seed, paired mean daily accuracy gains and
+ranges after deleting each date score. No retuning or change to the
+original rule. These are exploratory checks of baseline strength.
