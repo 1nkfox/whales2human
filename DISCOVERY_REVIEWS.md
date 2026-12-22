@@ -461,3 +461,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#440](https://github.com/DenisSergeevitch/whales2human/pull/440). No discovery changed. [T-440 Click rate recovery](theories/failed/buzz-rebound.md) increased error on both pairs. A direct alternative relied on one pursuit and failed on the other date. Both [arrival checks](theories/failed/buzz-rebound.md#could-the-cue-have-arrived-in-time) preserved the failure. No listener check passed.*
 
+*Reviewed 2026-12-21 in [PR #441](https://github.com/DenisSergeevitch/whales2human/pull/441). No discovery changed. The [hourly forecast](theories/failed/adrift-hours.md) improved in three cases where regular encounters had already ended before the slow marks. No listener or other progress check passed.*
+

@@ -3316,6 +3316,46 @@ unflagged above 400 ms prior Median then at or below it. Decoy
 gives expected saving and simulated fraction reaching .000379.
 Expect .000424, .000344 and .000294 for slow, mix and clip.
 
+## ADRIFT hours
+
+[Evidence](../theories/failed/adrift-hours.md) · [Plan and decisions](adrift-hours-plan.md)
+· [Scorer](adrift_hours.py) · [Independent check](adrift_check.py).
+
+From the repository root with Python 3.14.8 and D set to a new
+external directory. Get four [Rankin et al. tables](../SOURCES.md#s441a-adrift-encounters)
+(about 86 MB). The R reader uses numeric epoch seconds directly.
+
+```sh
+set -eu
+base=https://raw.githubusercontent.com/SAEL-SWFSC/Adrift/b2a26508f8e19e3606fb503770e9b51c05ca07d9/data
+for f in pmBin_adrift.rdata ADRIFT_pmLogs.rds PmMasking.rds; do
+  curl -fsSL --retry 3 "$base/Pm/$f" -o "$D/$f"
+done
+curl -fsSL --retry 3 "$base/AllDetections_wGPS.csv" -o "$D/AllDetections_wGPS.csv"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+"$P" -m experiments.adrift_hours "$D" > "$D/scores.log"
+"$P" -m experiments.adrift_check "$D" > "$D/intervals.log"
+cat "$D/scores.log" "$D/intervals.log"
+```
+
+Look for 8,143 keys, five joint hours and four scored warnings.
+Joint gives validity, maximum overlap in seconds, B active at
+first slow start, B ended earlier, the same three after shrinking
+intervals, then carryover and fresh B start next hour. Score rows
+give cases, deployments, breaks, Own, Context, increased and
+decreased risk Brier losses, then saving. Forward warned Context
+.566594 becomes .463027. Reverse .376815 becomes .329044.
+
+The check expands 266 intervals, reports hours outside the effort
+grid and gives signed gaps (negative if B ends first). Nearest
+covers all 11 slow intervals, first as published then expanded.
+The last comparisons give training and test sizes, warnings,
+overall and warned scores before and after the increase. Placements
+give matching restriction, options, tail count, total and fraction.
+Expect 344/1,920 after matching the last five minutes.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

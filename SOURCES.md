@@ -299,6 +299,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#438](https://github.com/DenisSergeevitch/whales2human/pull/438) | [T-13](theories/failed/recipient-turn.md) and [T-336](theories/failed/three-click-pitch.md) | Replayed [#13](https://github.com/DenisSergeevitch/whales2human/pull/13) and [#336](https://github.com/DenisSergeevitch/whales2human/pull/336) with Sharma et al. [S01](#s01-dominica-dialogues) dialogue marks, Jacobs et al. [S06](#s06-depth-and-posture) v2 movement files and both local names of the Assayag et al. [S19A](#s19a-retagged-deployment) / [SP1](#sp1-retagged-openings) annotation table. Copied the original 103a and table hashes to the [movement inventory](experiments/motion-transfer.sha256). |
 | 2026-12-21 | @vezmenov · [PR #439](https://github.com/DenisSergeevitch/whales2human/pull/439) | [T-435 / #439](theories/failed/lone-arrival.md) | Follow [#435](https://github.com/DenisSergeevitch/whales2human/pull/435) with Assayag et al. [S19A](#s19a-retagged-deployment) on 14 dates and Gubnitsky et al. [S04](#s04-may-recordings) on two. Read role, timing, IPI and duplicate information for first intervals and the post-review pace controls. Check waveform peaks in sw140a clips 2 and 15, sw140b 11, 12, 13 and 25, sw143a 7 using [these pins](experiments/may-audio.sha256). No source files included. |
 | 2026-12-21 | @alex-karo · [#440](https://github.com/DenisSergeevitch/whales2human/pull/440) | [T-440 Click rate recovery](theories/failed/buzz-rebound.md) | Reuse [S101B](#s101b-buzz-tables) Data Sheet 1 btab and ltab for 199a/b/c, 182a/b and 186a/b. Use Table 2 for field definitions. Predict early rate recovery from prior movement, timing and detected rates. Use [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S148M](#s148m-norwegian-minute-records) for deployment windows, runs and corrected origins via [T-119](theories/failed/buzz-peaks.md) and [T-236](theories/failed/mid-buzz.md). Use [S299R](#s299r-regular-search-trains) to check both travel times after scoring. No source files included. |
+| 2026-12-21 | @vezmenov · [PR #441](https://github.com/DenisSergeevitch/whales2human/pull/441) | [T-397 / #441](theories/failed/adrift-hours.md) | [S441A](#s441a-adrift-encounters) for ADRIFT slow and regular encounter order, masks, effort, hourly scores and interval-based reconstruction after [#397](https://github.com/DenisSergeevitch/whales2human/pull/397). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1820,6 +1821,30 @@ Use Lat_whale and Lon_whale only to estimate travel time after scoring.
 Credit [@vezmenov](https://github.com/DenisSergeevitch/whales2human/pull/440#issuecomment-7899422409)
 for the two timing checks and [#401](https://github.com/DenisSergeevitch/whales2human/pull/401#issuecomment-7896272000)
 for the limits of the estimated positions.
+
+## S441A ADRIFT encounters
+
+**S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
+A. Simonis**, NOAA Southwest Fisheries Science Center (2024).
+[Final Report for Adrift in the California Current Survey](https://github.com/SAEL-SWFSC/Adrift/blob/b2a26508f8e19e3606fb503770e9b51c05ca07d9/README.md),
+OCS Study BOEM 2024-047 per the compendium citation.
+[CC0 1.0](https://github.com/SAEL-SWFSC/Adrift/blob/b2a26508f8e19e3606fb503770e9b51c05ca07d9/LICENSE).
+The [SWFSC acoustic team’s methods](https://github.com/SAEL-SWFSC/adrift-analysis-methods/blob/20289ec09eab77460df9c8684fe8fb927c549181/content/ToothedWhales/SpermWhales-Detection.qmd)
+(2024, [CC0](https://github.com/SAEL-SWFSC/adrift-analysis-methods/tree/20289ec09eab77460df9c8684fe8fb927c549181))
+describe analyst review and opportunistic slow detections.
+
+For [#441](https://github.com/DenisSergeevitch/whales2human/pull/441)
+read UTC, effort, click type, interval ends and drifter from
+[three Pm tables](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9/data/Pm)
+for ADRIFT 2021–23. Use [pinned releases](experiments/adrift_hours.py)
+of pmBin_adrift.rdata for hourly outcomes, ADRIFT_pmLogs.rds
+for chronology and PmMasking.rds for exclusions. Check against
+[AllDetections_wGPS.csv](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9/data)
+SHA-256 `4722f87af5fb01470adfab5a3a988a8ac84a95f44df38029fee2d720b0698386`.
+This is the same compendium as [#279](https://github.com/DenisSergeevitch/whales2human/pull/279)
+and [#285](https://github.com/DenisSergeevitch/whales2human/pull/285),
+using other deployments and annotation products. No raw audio used.
+No locations, original tables or source code redistributed.
 
 ## Adding credit
 
