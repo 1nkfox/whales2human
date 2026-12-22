@@ -1,6 +1,7 @@
 """Usage: python3 -s -E experiments/adeon_coupling.py --supply CLICKS_DIR FILES.csv [--split dev] [--procs N] [--out TABLE.pkl]
-       python3 -s -E experiments/adeon_coupling.py --moved CLICKS_DIR FILES.csv [--moves N] [--sizes MS ...] [--real] --out ROWS.npz
-       python3 -s -E experiments/adeon_coupling.py --scan CLICKS_DIR FILES.csv [--split held]  # needs adeon_codas.py
+       python3 -s -E experiments/adeon_coupling.py --moved CLICKS_DIR FILES.csv [--sizes MS ...] [--real] --out ROWS.npz
+       python3 -s -E experiments/adeon_coupling.py --scan CLICKS_DIR FILES.csv [--split held] [--detector second]
+       python3 -s -E experiments/adeon_coupling.py --digest CLICKS_DIR FILES.csv [--split dev]
        python3 -s -E experiments/adeon_coupling.py --test
 
 Can ADEON's four-channel bottom recorders test the 2 ms push of T-1171? Counts of tracks, whale-minutes, pair-minutes and
@@ -14,27 +15,26 @@ depends on their click phases and on how steady each is alone, not on whether on
 
 import argparse
 import csv
+import hashlib
 import multiprocessing
 import pickle
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import beat_pace as bp
+from adeon_clicks import BUCKET, FS, angle, clicks, encounters, get, mixed, unshare
 
 GATE, KEEP = 6.5, 0.85  # degrees to a track's running direction, and the weight of its past (both as in T-1060)
 bp.APART = 15.0  # degrees between two whales, more than twice the gate
 SPERM = 6.0  # dB, least median of 1-4.5 over 6.5-7.8 kHz for a track, the sperm whale rule of T-1060
 ECHO, REACH, SHARE = 0.005, 3.0, 0.2  # s, s, share of clicks: a track that repeats another at one lag is its echo,
 SLOPES = np.arange(-2.0, 2.01, 0.1) / 1000  # also if the lag drifts by up to 2 ms/s, as it can when a whale dives
-
-
-def angle(a, b):
-    return np.degrees(np.arccos(np.clip(np.sum(np.asarray(a) * b, axis=-1), -1, 1)))
+TURNS = 30  # per file, for the comparison and for planted pushes alike
 
 
 def gap(A, B, first, bins, move):
@@ -55,6 +55,21 @@ def start(row, later=0):
 def date(row):
     d = row["path"].split(".")[-2]
     return f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+
+
+def parted(rows):
+    """The split of every row. Dates are joined into encounters first. A held-out encounter with a development date is
+    "shared", and one with a date in a week next to a development week of these recorders is "near". Neither is scored."""
+    week = lambda d, k=0: (datetime.fromisoformat(d) + timedelta(7 * k)).isocalendar()[:2]  # noqa: E731
+    dev, new = {week(date(r)) for r in rows if r["split"] == "dev"}, {}
+    for site in {r["site"] for r in rows}:
+        split = {}
+        for r in sorted((r for r in rows if r["site"] == site), key=lambda r: r["split"] != "buffer"):
+            split[date(r)] = r["split"]  # a file after midnight may carry the split of the hour before it
+        split, met = unshare(split), encounters(split)
+        near = {met[d] for d in split if any(week(d, k) in dev for k in (-1, 0, 1))}
+        new |= {(site, d): "near" if part == "held" and met[d] in near else part for d, part in split.items()}
+    return [new[r["site"], date(r)] if r["split"] == "held" else r["split"] for r in rows]
 
 
 def follow(time, u):
@@ -114,8 +129,14 @@ def without_echoes(x):
     return kept
 
 
-def tracks(c, start=0.0):
-    out = [train(n, c[i], start) for n, i in enumerate(follow(c[:, 0], c[:, 4:]))]
+def tracks(z, start=0.0):
+    """z is a table of clicks, or a file of them. The second detector's files bring their own tracks in "who"."""
+    c = z if isinstance(z, np.ndarray) else z["c"]
+    if c is not z and "who" in z:
+        some = [np.flatnonzero(z["who"] == k) for k in range(int(z["who"].max(initial=-1)) + 1)]
+    else:
+        some = follow(c[:, 0], c[:, 4:])
+    out = [train(n, c[i], start) for n, i in enumerate(some) if len(i) >= bp.LEAST]
     return without_echoes([x for x in out if x.ratio >= SPERM and x.windows])
 
 
@@ -123,7 +144,7 @@ def supply(job):
     """One file: whale-minutes, and for each usable ordered pair-minute its information and whether it is an echo."""
     path, row = job
     z = np.load(path)
-    x = tracks(z["c"])
+    x = tracks(z)
     mem = np.zeros(bp.LAGS + 1)  # only the expectation needs it, and that is not kept
     named = {t.name: t for t in x}
     rows = []
@@ -137,25 +158,33 @@ def supply(job):
 def scan(job):
     """Stream one file, check its MD5 and keep only its clicks."""
     import base64
-    import hashlib
     import io
     import urllib.parse
 
-    import adeon_codas as codas
     import soundfile as sf
 
-    folder, row = job
+    folder, row, second = job
     out = folder / f"{Path(row['path']).stem}.npz"
     if out.exists():
         return ""
     try:
-        raw = codas.get(codas.BUCKET + urllib.parse.quote(row["path"]))
+        raw = get(BUCKET + urllib.parse.quote(row["path"]))
         if base64.b64encode(hashlib.md5(raw).digest()).decode() != row["md5"]:
             return f"MD5 mismatch {row['path']}"
         x, fs = sf.read(io.BytesIO(raw), dtype="float32", always_2d=True)
-        if fs != codas.FS or x.shape[1] != 4:
+        if fs != FS or x.shape[1] != 4:
             return f"format {row['path']}"
-        np.savez_compressed(out, c=codas.clicks(x).astype("f8"), seconds=len(x) / fs)
+        if second:
+            import adeon_coupling_second as other
+
+            c, y = other.detect(x)
+            c = other.merge(c)
+            who = np.full(len(c), -1)
+            for k, i in enumerate(other.track(c)):
+                who[i] = k
+            np.savez_compressed(out, c=c, who=who, seconds=len(x) / fs)
+        else:
+            np.savez_compressed(out, c=clicks(x).astype("f8"), seconds=len(x) / fs)
     except Exception as e:
         return f"{e!r} {row['path']}"
     return ""
@@ -185,15 +214,26 @@ def moves(seconds):
     return bins, range(bp.MOVES[0], bins - bp.MOVES[0] + 1)
 
 
+def fill(able, rng):
+    """TURNS turns for one file. A 5-minute file has only six, so it repeats them: no place stays empty."""
+    return np.resize(rng.permutation(able), TURNS) if len(able) else np.empty(0, int)
+
+
+def pace(x, w):
+    """Median regular interval of a whale that starts in window w, NaN if there is none."""
+    i = (x.t[:-1] // (bp.WINDOW * bp.BIN) == w) & x.ok
+    return np.median(x.x[i]) if i.any() else np.nan
+
+
 def apart(job):
-    """Rows of (file, turn, size, day, excess, information, spread, window, B) with every A turned by 2 minutes or more.
-    Only with real, turn -1 holds the pairs at the same moment."""
-    n, path, day, mem, count, sizes, real = job
+    """Rows of (file, turn, size, day, excess, information, spread, window, B, difference of pace |log(T_A/T_B)|) with every
+    A turned by 2 minutes or more. Only with real, turn -1 holds the pairs at the same moment."""
+    n, path, day, mem, sizes, real, seed = job
     z, out = np.load(path), []
-    x = tracks(z["c"])
+    x = tracks(z)
     bins, able = moves(float(z["seconds"]))
-    rng = np.random.default_rng([bp.SEED, n])
-    turns = [(k, int(by)) for k, by in enumerate(rng.permutation(able)[:count])]
+    rng = np.random.default_rng([bp.SEED, n, seed] if seed else [bp.SEED, n])
+    turns = [(k, int(by)) for k, by in enumerate(fill(able, rng))]
     for k, by in [(-1, 0)] * real + turns:
         others = [a for t in x if (a := turned(t, by, bins)) is not None] if by else x
         for size in sizes:
@@ -206,7 +246,8 @@ def apart(job):
                 for A in heard:
                     for r in bp.beat_terms(A, C, mem, 0):
                         if not echoes(A, C, r[6]):
-                            out.append((n, k, size, day, r[0] - r[1], r[2], units[r[6]], r[6], B.name))
+                            off = abs(np.log(pace(A, r[6]) / pace(C, r[6])))
+                            out.append((n, k, size, day, r[0] - r[1], r[2], units[r[6]], r[6], B.name, off))
     return out
 
 
@@ -214,7 +255,7 @@ def alone(job):
     """Sums behind bp.memory for one file."""
     path, day = job
     total = np.zeros((2, bp.LAGS + 1))
-    for t in tracks(np.load(path)["c"]):
+    for t in tracks(np.load(path)):
         for _, k, e, _ in t.windows:
             full = np.full(k[-1] - k[0] + 1, np.nan)
             full[k - k[0]] = e
@@ -234,11 +275,13 @@ def moved(jobs, args):
         for day, x in pool.imap_unordered(alone, todo, chunksize=4):
             total[day] += x
         todo = [
-            (n, p, d, total[d][0] / np.maximum(total[d][1], 1), args.moves, args.sizes, args.real)
+            (n, p, d, total[d][0] / np.maximum(total[d][1], 1), args.sizes, args.real, args.seed)
             for n, (p, d) in enumerate(todo)
         ]
         rows = [r for part in pool.imap_unordered(apart, todo, chunksize=2) for r in part]
-    np.savez_compressed(args.out, rows=np.array(rows), days=np.array([" ".join(d) for d in days]), real=args.real)
+    read = {(r["site"], r["dep"], date(r)) for _, r in jobs if r["read_by_1255"] == "1"}
+    named = {k: np.array([" ".join(d) for d in v]) for k, v in (("days", days), ("read", sorted(read)))}
+    np.savez_compressed(args.out, rows=np.array(rows), real=args.real, turns=TURNS, **named)
     print(f"{len(rows)} rows of {len(days)} recorder-days")
 
 
@@ -256,7 +299,32 @@ def report(done):
         print(f"  {' '.join(k)}: {v[0]:.0f}, {v[1]:.0f}; {v[2]:.0f}, {v[3]:.0f}; {v[4]:.0f}, {v[5]:.0f}; {v[6]:.3f}, {v[7]:.3f}")
 
 
+def digest(jobs):
+    """SHA-256 of the click tables in order of file name, each as its rows of eight-byte floats."""
+    h, n = hashlib.sha256(), 0
+    for p in sorted(p for p, _ in jobs):
+        c = np.load(p)["c"]
+        h.update(c.tobytes())
+        n += len(c)
+    print(f"{len(jobs)} files, {n} clicks, SHA-256 {h.hexdigest()}")
+
+
+def split_test():
+    """The published split: no encounter and no neighbouring week is shared by development and held-out files."""
+    with Path(__file__).with_name("adeon-coupling-files.csv").open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert parted(rows) == [r["split"] for r in rows]
+    for site in {r["site"] for r in rows}:
+        assert not mixed({date(r): r["split"] for r in rows if r["site"] == site and r["split"] in ("dev", "held")})
+    old = [{**r, "split": "held" if r["split"] in ("shared", "near") else r["split"]} for r in rows]
+    assert parted(old) == parted(rows) != [r["split"] for r in old]  # and the check fails on the first split
+
+
 def self_test():
+    split_test()
+    for able, n in ((range(12, 18), 6), (range(12, 43), 30)):  # every file has a turn in every place
+        by = fill(able, np.random.default_rng(1))
+        assert len(by) == TURNS and len(set(by)) == n and by.min() >= bp.MOVES[0]
     rng = np.random.default_rng(0)
     a = np.cumsum(0.8 * np.exp(0.03 * rng.normal(size=300)))
     b = np.cumsum(0.9 * np.exp(0.03 * rng.normal(size=280)))
@@ -281,27 +349,33 @@ def main():
     ap.add_argument("--supply", nargs=2, type=Path, metavar=("CLICKS_DIR", "FILES"))
     ap.add_argument("--moved", nargs=2, type=Path, metavar=("CLICKS_DIR", "FILES"))
     ap.add_argument("--scan", nargs=2, type=Path, metavar=("CLICKS_DIR", "FILES"))
-    ap.add_argument("--moves", type=int, default=12)
+    ap.add_argument("--digest", nargs=2, type=Path, metavar=("CLICKS_DIR", "FILES"))
+    ap.add_argument("--detector", choices=("first", "second"), default="first", help="with --scan")
+    ap.add_argument("--echo", type=float, default=SHARE, help="share of clicks that makes a track an echo")
     ap.add_argument("--sizes", type=float, nargs="+", default=[0.0])
+    ap.add_argument("--seed", type=int, default=0, help="another draw of turns and of planted travel times")
     ap.add_argument("--real", action="store_true", help="with --moved, also pairs at the same moment")
     ap.add_argument("--second", action="store_true", help="take the second recorder of dates that two recorders heard")
-    ap.add_argument("--split", default="dev")
+    ap.add_argument("--split", nargs="+", default=["dev"])
     ap.add_argument("--procs", type=int, default=1)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--test", action="store_true")
     a = ap.parse_args()
     if a.test:
         return self_test()
-    folder, files = a.supply or a.moved or a.scan
+    globals()["SHARE"] = a.echo
+    folder, files = a.supply or a.moved or a.scan or a.digest
     with files.open(newline="") as f:
-        rows = [r for r in csv.DictReader(f) if r["split"] == a.split and (r["view"] == "second") == a.second]
+        rows = [r for r in csv.DictReader(f) if r["split"] in a.split and (r["view"] == "second") == a.second]
     if a.scan:
         folder.mkdir(parents=True, exist_ok=True)
         with multiprocessing.get_context("fork").Pool(a.procs) as pool:
-            bad = [b for b in pool.imap_unordered(scan, [(folder, r) for r in rows]) if b]
+            bad = [b for b in pool.imap_unordered(scan, [(folder, r, a.detector == "second") for r in rows]) if b]
         return print(f"{len(rows)} files, {len(bad)} failed", *bad, sep="\n")
     jobs = [(p, r) for r in rows if (p := folder / f"{Path(r['path']).stem}.npz").exists()]
-    print(f"{len(jobs)} of {len(rows)} files of the split {a.split}")
+    print(f"{len(jobs)} of {len(rows)} files of the split {' '.join(a.split)}")
+    if a.digest:
+        return digest(jobs)
     if a.moved:
         return moved(jobs, a)
     with multiprocessing.get_context("fork").Pool(a.procs) as pool:

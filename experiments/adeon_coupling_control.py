@@ -1,4 +1,6 @@
 """Usage: python3 -s -E experiments/adeon_coupling_control.py CLICKS_DIR FILES.csv --out ROWS.npz [--files-used N] [--procs N]
+       python3 -s -E experiments/adeon_coupling_control.py --report ROWS.npz                          # the numbers
+       python3 -s -E experiments/adeon_coupling_control.py CLICKS_DIR FILES.csv --echoes [--procs N]  # planted echoes
 
 Does ADEON's detector make or lose a 2 ms push? Development files only; audio is streamed and only numbers stay.
 
@@ -6,6 +8,7 @@ added:   a file added to the one an hour later goes through the unchanged detect
          each other, so a beat between them is made by the method (the control of T-1171).
 planted: the loud clicks of a file's whales are cut out and laid into the file an hour later, at times pushed by the
          clicks of the whales there. The detector must return the push. The same clicks give the error of a click's time.
+echoes:  a whale's own clicks, thinned and laid later by a slowly drifting lag, are taken for a second whale. No sound.
 """
 
 import argparse
@@ -23,7 +26,7 @@ import numpy as np
 import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import adeon_codas as codas
+import adeon_clicks as codas
 import adeon_coupling as ac
 import beat_pace as bp
 
@@ -134,16 +137,91 @@ def one(job):
     return "", out, off
 
 
+ECHOES = ((0.9, 0, 0.0003), (0.7, 0.0005, 0.001), (0.5, 0.0019, 0.002), (0.35, 0.001, 0.001), (0.25, 0.001, 0.001))
+# share of the whale's clicks, drift of the lag (s/s), jitter (s)
+
+
+def echo_rows(job):
+    """Pair-minutes of a whale and its made-up echo, and the share of clicks at one lag for whales three minutes apart."""
+    n, path = job
+    rng, x, out, chance = np.random.default_rng([bp.SEED, n]), ac.tracks(np.load(path)), [], []
+    for B in x:
+        for i, (part, slope, jitter) in enumerate(ECHOES):
+            t = B.t[rng.random(len(B.t)) < part]
+            if len(t) <= 20:
+                continue
+            t = np.sort(t + rng.uniform(0.03, 1.2) + slope * (t - t[0]) + jitter * rng.normal(size=len(t)))
+            A = bp.Train(-1, t, np.zeros(len(t)))
+            A.way = {b: -v for b, v in B.way.items()} | {max(B.way) + 1: -B.way[max(B.way)]}
+            units = {w[0]: w[3] for w in B.windows}
+            for r in bp.beat_terms(A, B, np.array([1, -0.45, 0, 0, 0, 0, 0]), 0):
+                out.append((i, ac.echoes(A, B, r[6]), r[0] - r[1], r[2], units[r[6]]))
+        for A in x:
+            for w in B.windows if A is not B else ():
+                a, b = (t[(t >= 60 * w[0]) & (t < 60 * w[0] + 60)] for t in (A.t + 180, B.t))
+                chance.append(ac.share(a, b))
+    return out, chance
+
+
+def echoes(folder, table, procs):
+    jobs = [(n, folder / f"{Path(r['path']).stem}.npz") for n, r in enumerate(table)]
+    with multiprocessing.get_context("fork").Pool(procs) as pool:
+        got = pool.map(echo_rows, jobs, chunksize=4)
+    x, chance = np.array([r for g in got for r in g[0]], float), np.array([c for g in got for c in g[1]])
+    for i, (part, slope, jitter) in enumerate(ECHOES):
+        r = x[x[:, 0] == i]
+        print(f"echo with {100 * part:.0f}% of the clicks, lag drifts {1000 * slope} ms/s, jitter {1000 * jitter} ms: {len(r)} pair-minutes, flagged {r[:, 1].mean():.4f}, beat if kept {amplitude(r[:, 1:]):+.1f} ms2")
+    print(f"whales 3 minutes apart: {len(chance)} pair-minutes, flagged by chance {(chance >= ac.SHARE).mean():.4f}")
+
+
+def amplitude(r, floor=8.0, cap=6.0):
+    """The scorer's beat of rows (any, excess, information, spread)."""
+    w = np.minimum(1, (r[:, 3] / floor) ** 4)
+    return 2 * (w * np.minimum(r[:, 1], cap * np.sqrt(r[:, 2]))).sum() / (w * r[:, 2]).sum()
+
+
+def report(path):
+    z, rng = np.load(path), np.random.default_rng(0)
+    tag, rows_, kind, off = z["tag"], z["rows"], z["otag"], z["off"]
+    a = rows_[tag == "added"]
+    real, by = a[a[:, 1] == 0], {}
+    for f in np.unique(a[:, 0]):
+        m = a[(a[:, 0] == f) & (a[:, 1] > 0)]
+        if len(m):
+            by[f] = [m[m[:, 1] == k] for k in np.unique(m[:, 1])]  # only turns that exist
+    base = np.array([amplitude(np.concatenate([d[rng.integers(len(d))] for d in by.values()])[:, 1:]) for _ in range(999)])
+    seen = amplitude(real[:, 1:])
+    print(f"added files: {len(real)} pair-minutes of whales from two files in {len(np.unique(real[:, 0]))} sums; beat {seen:+.2f}, turned {base.mean():+.2f} ({base.std():.2f}) ms2, p {(1 + (base >= seen).sum()) / 1000:.3f}")
+    for size in SIZES[1:]:
+        for name in ("ideal", "planted"):
+            x, y = rows_[tag == f"{name} {size}"], rows_[tag == f"{name} 0.0"]
+            some, gain = np.unique(np.r_[x[:, 0], y[:, 0]]), []
+            fx, fy = ({f: q[q[:, 0] == f] for f in some} for q in (x, y))
+            for _ in range(400):
+                g = rng.choice(some, len(some))
+                gain.append(amplitude(np.concatenate([fx[f] for f in g])[:, 1:]) - amplitude(np.concatenate([fy[f] for f in g])[:, 1:]))
+            print(f"push of {size} ms laid into the sound, {'exact click times' if name == 'ideal' else 'times from the detector'}: beat above the unpushed copy {amplitude(x[:, 1:]) - amplitude(y[:, 1:]):+.1f} ({np.std(gain):.1f}) ms2")
+    d = 1000 * off[np.char.startswith(kind, "planted"), 0]
+    g = np.abs(d[~np.isnan(d)])
+    print(f"laid clicks: {len(d)}, found {len(g) / len(d):.3f}; within 0.3 ms {(g <= 0.3).mean():.3f}, off by more than 1 ms {(g > 1).mean():.3f}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("folder", type=Path)
-    ap.add_argument("files", type=Path)
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("folder", type=Path, nargs="?")
+    ap.add_argument("files", type=Path, nargs="?")
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--report", type=Path, metavar="ROWS")
+    ap.add_argument("--echoes", action="store_true")
     ap.add_argument("--files-used", type=int, default=150)
     ap.add_argument("--procs", type=int, default=1)
     a = ap.parse_args()
+    if a.report:
+        return report(a.report)
     with a.files.open(newline="") as f:
         table = [r for r in csv.DictReader(f) if r["split"] == "dev" and r["view"] == "first"]
+    if a.echoes:
+        return echoes(a.folder, table, a.procs)
     at = {(r["site"], r["dep"], ac.start(r)): r for r in table}
     pairs = [(r, at[k]) for r in table if (k := (r["site"], r["dep"], ac.start(r, 3600))) in at]
     with multiprocessing.get_context("fork").Pool(a.procs) as pool:
