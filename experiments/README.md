@@ -24392,6 +24392,17 @@ Loss gives Brier for history, added cue, frequency and matched.
 The independent score checks cover 1,314 and 3,474 forecasts before
 subsetting and each of the resulting mean losses.
 
+## T-265
+
+[When a whale speeds up a repeated coda, does another reply sooner?](../theories/failed/speedup-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/speedup_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/speedup_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00024** (4/7 dates), p = 0.6953 (shuffle) and 0.6973 (rotation), verdict `FAIL`, and −0.00145 on the later dates. The [report](../theories/failed/speedup-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Faint groups
 
 [T-997](../theories/failed/faint-groups.md) · [Plan](faint-groups-plan.md) · [Gate](faint-groups-gate.md) · [Readings](faint-groups-readings.md) · [Score](faint-groups-score.md) · [Paired-tag addendum plan](faint-groups-paired-plan.md) · [#997](https://github.com/DenisSergeevitch/whales2human/pull/997).
