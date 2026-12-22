@@ -1,0 +1,130 @@
+"""What can distinguish a response to direction from any response to a cue?"""
+from collections import Counter, defaultdict
+from fractions import Fraction
+from hashlib import sha256
+from itertools import chain, combinations, product
+from math import comb, sqrt
+from pathlib import Path
+import runpy
+import sys
+
+
+source = Path(__file__).with_name('answer_order.py')
+if not __debug__ or source.is_symlink() or sha256(source.read_bytes()).hexdigest()!=(
+        '183a54235f17235b406b1045c8a9311899f0cb615bfb2c5b64839eab20396c4a'):
+    raise ValueError('Check flags and companion script')
+api = runpy.run_path(str(source))
+
+
+def widths(n,p,a,b):
+    # k = number of positive responses facing either cue. Maximize the width
+    # over all feasible k. Never calculate k for the recorded assignments.
+    assert 0<=p<=n and 0<=a<=a+b<=n
+    return 2*min(a,b,p,n-p)
+
+
+def check():
+    for n in range(1,10):
+        for p in range(n+1):
+            for a in range(n+1):
+                for b in range(n-a+1):
+                    by_k = defaultdict(list)
+                    for choices in combinations(range(n),p):
+                        k = sum(j<a+b for j in choices)
+                        s = sum(j<a for j in choices)+sum(j not in choices for j in range(a,a+b))
+                        by_k[k].append(s)
+                    assert max(max(v)-min(v) for v in by_k.values())==widths(n,p,a,b)
+                    for k,v in by_k.items():
+                        assert max(v)-min(v)==2*min(a,b,k,a+b-k)
+                    looser = list(chain.from_iterable(by_k.values()))
+                    assert max(looser)-min(looser)==sum(min(z,n-z,p,n-p) for z in (a,b))
+    print('all compositions up to length nine verified')
+
+
+def groupings(data,tag,mode):
+    groups,disputed = data
+    grouped = []
+    for key,calls in sorted(groups.items()):
+        if key[0]!=tag:
+            continue
+        rows,_ = api['enrol'](({key:calls},disputed),tag,mode)
+        if rows:
+            grouped.append(rows)
+    runs = list(chain.from_iterable(grouped))
+    recs = [list(chain.from_iterable(g)) for g in grouped]
+    day = [list(chain.from_iterable(runs))] if runs else []
+    return runs,recs,day
+
+
+def summarize(groups):
+    total = better = mixed = 0
+    for g in groups:
+        a,b = (sum(x.cue==u for x in g) for u in (1,-1))
+        n,p = len(g),sum(x.bit for x in g)
+        v = widths(n,p,a,b)
+        total += v
+        mixed += v>0
+        # Permit at most one A direction to be wrong, keeping membership fixed.
+        if a:
+            better = max(better,widths(n,p,a-1,b+1)-v)
+        if b:
+            better = max(better,widths(n,p,a+1,b-1)-v)
+    return total,better,mixed
+
+
+def sensitivities(root):
+    data = api['records'](root)
+    late,alt = api['LATE'],api['ALT']
+    views = [api['TRAIN'],late,[alt[0]]+late[1:],late[:2]+alt[2:],alt]
+    print('grouping, width, with up to one cue error, useful strata, useful dates')
+    for mode in ('plan','sizes','tight'):
+        tables = {t:groupings(data,t,mode) for t in sorted(set(chain.from_iterable(views)))}
+        for tags in views:
+            print(mode,tags[0],tags[2])
+            for i,key in enumerate(('run','REC','date')):
+                stats = [summarize(tables[t][i]) for t in tags]
+                total = sum(v for v,_,_ in stats)
+                print(key,total,total+max(m for _,m,_ in stats),
+                      sum(c for _,_,c in stats),[t for t,(v,_,_) in zip(tags,stats) if v])
+
+
+def feedback():
+    # Synthetic sequence. Both A signs are chosen by earlier B bits only.
+    groups = defaultdict(list)
+    for bits in product(range(2),repeat=4):
+        trans = tuple(sorted(Counter(zip(bits,bits[1:])).items()))
+        groups[bits[0],bits[-1],trans].append(bits)
+    count = 0
+    for options in groups.values():
+        for path in options:
+            cue = (1-path[0],1-path[1])
+            def match(bits):
+                return sum(a==b for a,b in zip(cue,bits[1:3]))
+            mass = Fraction(sum(match(u)>=match(path) for u in options),len(options))
+            assert mass in (1,Fraction(1,2))
+            count += mass<1
+    assert count==2
+    for n in (40,80):
+        risk = sum(comb(n,k)*Fraction(7**(n-k),8**n)*min(1,Fraction(2**k,20))
+                   for k in range(n+1))
+        print('independent synthetic chains, rejection rate',n,float(risk))
+
+
+def sequential():
+    # Product lower bound on affinity under a conditional odds envelope.
+    c = 2*2**.25/(1+sqrt(2))
+    def upper(n):
+        rho = c**n
+        if rho<sqrt(.05):
+            return 1.
+        return (sqrt(.05)*rho+sqrt(.95*(1-rho*rho)))**2
+    for n in (13,14,30,31):
+        print('conditional odds, opportunities, upper power',n,upper(n))
+    assert upper(30)<.8<upper(31)
+
+
+if __name__=='__main__':
+    check()
+    feedback()
+    sequential()
+    sensitivities(Path(sys.argv[1]))
