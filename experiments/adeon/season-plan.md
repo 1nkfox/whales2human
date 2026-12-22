@@ -69,11 +69,11 @@ A neighbour that reaches a patch or a current first would also help the forecast
 
 ## Changes before scoring
 
-- **2026-12-22, 12:35 UTC. Still no score, and only the entry numbers of the six recorders are known.** Reviews of [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) found that our depth forecast used the future, and we found the same fault in the course
+- **2026-12-22, 12:24 UTC. Still no score.** Known by now: the entry numbers of the six recorders, and for BLE AMAR508 plots of bearing against time in even weeks and the times at which whales start and stop, looked at for another question.
+  No speed, depth or pair of the season had been scored. Reviews of [#1257](https://github.com/DenisSergeevitch/whales2human/pull/1257) found that our depth forecast used the future, and we found the same fault in the course
   forecast of [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254). A and B now use [`strict.py`](strict.py) and [`depth_checks.py`](depth_checks.py): the range comes from earlier clicks, bearings are smoothed apart before and after the forecast.
   @palsol showed by simulation that whales which share only the depth of the day can pass B. Hence the second condition, neighbours borrowed from the same day. C gained its third part. The first versions of A and B gave +0.153, +0.060 and +0.099, and
   +0.042, +0.116 and +0.075, in the order of the table above.
-
 - **2026-12-22, 11:40 UTC.** `scan.py` built the trains with the 16 kHz tolerances, not with the wider ones chosen above. Noticed in the printed calibration of the first
   recorder (AMAR508), before any score. Fixed, trains built again. No course, depth or pair had been looked at.
 
