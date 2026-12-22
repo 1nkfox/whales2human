@@ -2,7 +2,7 @@
 
 T-1468 · @alitsvin with Codex · [Plan cb21fd1b7](id-stream-plan.md) · [Code](id_stream.py)
 
-**Inconclusive.** Only six disagreements met a minimum of ten.
+**Inconclusive.** Six disagreements fell short of the required ten.
 On one tag, level assigned 37/39 marked clicks to the recorded track,
 timing 33/39 and stereo delay 34/39. Using delay when level and timing
 disagreed also gave 37/39. All 39 histories paired one wearer label
