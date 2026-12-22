@@ -25074,6 +25074,25 @@ python -B experiments/coda_1096_check.py /path/to/S04
 
 Expect six zero spans, zero eligible repeats, 189/189 insertions found and zero echo alarms in 189 controls. At L = 64 a separate implementation decoded to floats and recovered signed integers, screened all boundaries by equality of rolling sums, then compared complete arrays. Of 289,125 equal sums, 5,349 were exact and all zero, with none eligible. Counts agreed file by file. Both scripts use libsndfile.
 
+## Coda 1097
+
+[Report](../theories/failed/coda-1097.md) · [Plan](fixed-break-plan.md).
+Use Python 3.11+ and NumPy for the first command. The second uses the
+standard library. Set DOMINICA to the original DominicaCodas.csv from
+[Sharma et al., DSWP and CETI, S01](../SOURCES.md#s01-dominica-dialogues)
+at 7228c8eed2cc27ddd23b74c51aeccec9d762389e. Both scripts check
+SHA-256. Use the original terms and keep the data outside the checkout.
+
+```sh
+python3 -IB experiments/coda_1097.py "$DOMINICA"
+python3 -IB experiments/coda_1097_check.py "$DOMINICA"
+```
+
+Expect 571 training and 870 test rows, intercept −194.88219 ms,
+later absolute errors 34.22824, 39.17705 and 72.46357 ms in free,
+scale and constant order. The check uses exact rational equations.
+The shared-range and unfiltered fits are diagnostics.
+
 ## T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts
 
 [Plan](sixth-abroad-plan.md) · [Method](sixth_abroad.py) · [Results](../theories/failed/sixth-abroad.md) · @AlexVolkov31 · [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048)
