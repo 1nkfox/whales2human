@@ -120,11 +120,8 @@ def preprocess_stereo(x_int16: np.ndarray, sr: int, ch1_shift_s: float = 0.0) ->
     if step > 1:
         y = y[::step]
         # Mark decimated sample clipped if any sample in its block was clipped
-        n_dec = len(y)
-        full = n_dec * step
-        clip_dec = np.any(clipped[:full].reshape(n_dec, step), axis=1)
-        if len(clipped) > full and len(clip_dec) > 0:
-            clip_dec[-1] = clip_dec[-1] or bool(np.any(clipped[full:]))
+        pad = (-len(clipped)) % step
+        clip_dec = np.any(np.pad(clipped, (0, pad)).reshape(-1, step), axis=1)
         clipped = clip_dec
         fs = sr / float(step)
     else:
