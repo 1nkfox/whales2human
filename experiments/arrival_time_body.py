@@ -168,16 +168,16 @@ def moving():
                   'none' if stop == 0 else '>70' if stop is None else f'{stop:.5f}')
 
 
-def cap(a, f, tight):
+def cap(a, f, tight, target):
     """Necessary upper bound for D = |XB| if X arrives at E no earlier than Y."""
-    q = 17.2*C-B
+    q = (17.2+target)*C-B
     if not tight:
-        return (2*a+2*B+C*20.6-f-q)/2
-    m, u = 2*a+B+C*(xhi-ylo), f/B
+        return (2*a+2*B+C*(20.6-2*target)-f-q)/2
+    m, u = 2*a+B+C*(xhi-ylo-2*target), f/B
     return (u*m*m-q*q-u*(1-u)*B*B)/(2*(q+u*m))
 
 
-def impossible(alpha, a, f, dmax):
+def impossible(alpha, a, f, dmax, target):
     theta, beta = [radians(t+alpha) for t in pitch]
     z = depth+a*cos(theta)
     v, h = f*cos(beta), f*sin(beta)
@@ -186,7 +186,7 @@ def impossible(alpha, a, f, dmax):
     length = sqrt(dmax*dmax-z*z)
     if v > 2*z:
         length = min(length, z*h/(v-2*z))
-    return hypot(length+h,z-v)-hypot(length,z) < 17.2*C-B
+    return hypot(length+h,z-v)-hypot(length,z) < (17.2+target)*C-B
 
 
 def lag_bounds(a, b):
@@ -194,7 +194,7 @@ def lag_bounds(a, b):
     return max(residual)-10, min(residual)+10
 
 
-def witness(a, f, length, theta, beta):
+def witness(a, f, length, theta, beta, target):
     # All coordinates in a vertical plane with +z down.
     point_a = (a*sin(theta)-length, depth)
     point_b = (0,0)
@@ -202,7 +202,7 @@ def witness(a, f, length, theta, beta):
     y = (B*sin(beta), B*cos(beta))
     ear = (f*sin(beta), f*cos(beta))
     d, g, j = dist(x,point_b), dist(y,point_a), dist(x,ear)
-    if j-d <= 17.2*C-B or j+g-a <= 17.8*C:
+    if j-d <= (17.2+target)*C-B or j+g-a <= (17.8+target)*C:
         return
     r = (d+g-a-B)/C  # true lag X minus true lag Y
     low, high = max(xlo, ylo+r), min(xhi, yhi+r)
@@ -213,8 +213,10 @@ def witness(a, f, length, theta, beta):
     tau = (j+g-a)/C
     xa, ya, xb, yb = times
     xref, yref = tau-ya[0]+xb[0], yb[0]-xa[0]+r-tau
-    low = max(low, xref-10, yref-10)
-    high = min(high, xref+10, yref+10)
+    low = max(low, xref-10+target, yref-10+target, (xlo+ylo+r)/2+target)
+    high = min(high, xref+10-target, yref+10-target, (xhi+yhi+r)/2-target)
+    if not xlo-yhi+2*target < r < xhi-ylo-2*target:
+        return
     if high-low <= 1e-6:
         return
     offset = (high+low)/2 - (d-a)/C
@@ -227,43 +229,62 @@ def witness(a, f, length, theta, beta):
             assert left < right
             spans.append((left,right))
         schedules.append((src,ta,tb,spans))
+    if target:
+        # Split the necessary 2*target schedule change between X and Y.
+        wx, wy = [min(h-l for l,h in spans) for _,_,_,spans in schedules]
+        sx = (max(0, 2*target-wy) + min(2*target, wx))/2
+        steps = (sx, 2*target-sx)
+        assert 0 <= steps[0] <= wx and 0 <= steps[1] <= wy
+        centers = []
+        for k,(_,_,_,spans) in enumerate(schedules):
+            l,h = spans[0]
+            centers.append((l+steps[k]/2, h-steps[k]/2))
+        t0 = (max(centers[0][0], centers[1][0]-j/C)
+              + min(centers[0][1], centers[1][1]-j/C))/2
     margins = []
     for late_x in (1,0):
         starts, errors = [], []
         for k,(src,ta,tb,spans) in enumerate(schedules):
             emits = [(l+h)/2 for l,h in spans]
-            emits[0] = spans[0][late_x ^ k]
+            if target:
+                emits[0] = t0+k*j/C
+                shift = steps[k]*((late_x ^ k)-.5)
+                emits = [t+shift for t in emits]
+            else:
+                emits[0] = spans[0][late_x ^ k]
             starts.append(emits[0])
             assert all(p < q for p,q in zip(emits, emits[1:]))
             for t, u, w in zip(emits,ta,tb):
                 errors.extend([t+dist(src,point_a)/C-u, t+dist(src,point_b)/C+offset-w])
         assert len(errors) == 20 and max(map(abs,errors)) <= 5+1e-8
         margins.append(starts[1]-starts[0]-dist(x,ear)/C)
+    if target:
+        assert abs(margins[0]+target) < 1e-8 and abs(margins[1]-target) < 1e-8
     if margins[0] < -1e-5 and margins[1] > 1e-5:
         return (*margins, offset)
 
 
-def search(a, f, low, max_dist):
+def search(a, f, low, max_dist, target):
     for i in range(ceil(10*low),701):
         alpha = i/10
         theta, beta = [radians(t+alpha) for t in pitch]
         z = depth + a*cos(theta)
         for k in range(ceil(100*sqrt(max(0, max_dist**2-z**2)))+1):
-            got = witness(a, f, k/100, theta, beta)
+            got = witness(a, f, k/100, theta, beta, target)
             if got:
                 return alpha, k/100, *got
 
 
-def static():
-    print('static, cap on D+G-a-b from all ranks', C*(xhi-ylo))
+def static(target):
+    print('static margin, cap on D+G-a-b from all ranks', target, C*(xhi-ylo-2*target))
     print('a f basic lower, tightened lower, witness angle, range, two margins, clock ms')
     for a in AXES:
         for f in (15, 12):
             bounds = []
             for tight in (False, True):
-                dmax = cap(a, f, tight)
-                bounds.append(boundary(lambda x: impossible(x, a, f, dmax)))
-            result = search(a, f, bounds[-1], dmax)
+                dmax = cap(a, f, tight, target)
+                bounds.append(boundary(lambda x: impossible(x, a, f, dmax, target)))
+            result = search(a, f, bounds[-1], dmax, target)
             print(a, f, *(f'{x:.6f}' for x in bounds), result)
 
 
@@ -272,4 +293,5 @@ if __name__ == '__main__':
     xlo, xhi = lag_bounds(times[0], times[2])
     ylo, yhi = lag_bounds(times[1], times[3])
     moving()
-    static()
+    static(0)
+    static(.5)
