@@ -2530,3 +2530,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#799](https://github.com/DenisSergeevitch/whales2human/pull/799). No discovery changed. [T-799 Marked gaps](theories/failed/marked-break.md) found no consistent warning of a long interval on the other tag.*
 
+*Reviewed 2026-12-21 in [#825](https://github.com/DenisSergeevitch/whales2human/pull/825). No discovery changed. [T-825 Hidden returns](theories/failed/hidden-return.md) found inadequate sensitivity at full sample rate.*
+
