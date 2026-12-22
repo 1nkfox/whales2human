@@ -1424,6 +1424,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1392](https://github.com/DenisSergeevitch/whales2human/pull/1392). No discovery changed. [T-1392](theories/failed/id-veto.md) No matched improvement under any date omission.*
 
+*Reviewed 2026-12-22 in [#1477](https://github.com/DenisSergeevitch/whales2human/pull/1477). No discovery changed. [T-1477](theories/failed/id-detector.md) Both detector settings missed the precision target.*
+
 *Reviewed 2026-12-21 in [#1043](https://github.com/DenisSergeevitch/whales2human/pull/1043). No discovery changed. [T-1043](theories/failed/sensor-bias.md) This tests spectral shape, a different measurement from the published pulse spacing.*
 
 *Reviewed 2026-12-21 in [#1044](https://github.com/DenisSergeevitch/whales2human/pull/1044). No discovery changed. [T-1044](theories/failed/fifth-rank.md) found that a fifth-click timing rank raised three-second roll forecast error by 4.08% on later dates. The failed prediction leaves the listener stage unchanged.*
@@ -1519,6 +1521,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1412](https://github.com/DenisSergeevitch/whales2human/pull/1412). No discovery changed. [T-1412](theories/current/id-negative.md) The profile gain shrank to 7.63–11.15 points with forests. Acoustic label agreement cannot verify the caller.*
 
 *Reviewed 2026-12-22 in [#1183](https://github.com/DenisSergeevitch/whales2human/pull/1183). No discovery changed. [T-1183](theories/current/juvenile-support.md) The descriptive contrast held. Scar reversed under higher minimum counts. No learning inference.*
+
+*Reviewed 2026-12-22 in [#1472](https://github.com/DenisSergeevitch/whales2human/pull/1472). No discovery changed. [T-1472](theories/current/id-bootstrap.md) The gain depended on cutoff and level contrast.*
 
 *Reviewed 2026-12-22 in [#1076](https://github.com/DenisSergeevitch/whales2human/pull/1076). No discovery changed. [T-1076](theories/current/adult-practice.md) found an unstable adult average in within-caller repetitions, without testing listener timing.*
 
@@ -2065,6 +2069,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1065](https://github.com/DenisSergeevitch/whales2human/pull/1065). No discovery changed. [T-1065](theories/current/spectrum-depth.md) — The [context check](experiments/depth-context/README.md) reverses the depth gain across dates with recent labels. Within-tag improvement cannot isolate pressure or establish a recipient response.*
 
+*Reviewed 2026-12-22 in [#1480](https://github.com/DenisSergeevitch/whales2human/pull/1480). No discovery changed. [T-1480](theories/failed/id-clutter.md) Exact precision of 30.75% fell below 50%.*
+
 *Reviewed 2026-12-22 in [#1186](https://github.com/DenisSergeevitch/whales2human/pull/1186). No discovery changed. [T-1186](theories/failed/repair-turn.md) The prediction failed. Forward minus reverse was only +.060 points.*
 
 *Reviewed 2026-12-22 in [#1424](https://github.com/DenisSergeevitch/whales2human/pull/1424). No discovery changed. [T-1424](theories/failed/id-retag.md) No reliable cross-tag advantage.*
@@ -2302,7 +2308,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1265](https://github.com/DenisSergeevitch/whales2human/pull/1265). No discovery changed. [Buzz timing](theories/failed/buzz-retrace.md) lost to the second whale's own history on four reused deployments overall. The listener stage remains open.*
 
-*Reviewed 2026-12-22 ([#1342](https://github.com/DenisSergeevitch/whales2human/pull/1342)). [W04](discoveries/fourth-click.md) is extended and its counts are unchanged. On other Caribbean dates a [quick fifth click](discoveries/fourth-click-fifth.md) separates the sharp openings that reach seven (10/15) from those that stop (2/20 after a slow one). The Pacific is unresolved. No progress check is claimed.*
+*Reviewed 2026-12-22 ([#1342](https://github.com/DenisSergeevitch/whales2human/pull/1342)). [W04](discoveries/fourth-click.md) is extended and its counts are unchanged. On other Caribbean dates a [quick fifth click](discoveries/fourth-click-fifth.md) separates the sharp openings that reach seven (10/15) from those that stop (2/20 after a slow one). Most of it comes from S28V (7/11 against 1/13), and older Dominica gives 3/4 against 1/7. The Pacific is unresolved. No progress check is claimed.*
 
 *Reviewed 2026-12-22 in [#1358](https://github.com/DenisSergeevitch/whales2human/pull/1358) · @SeiOkami. No discovery changed. The [recent-length comparison](theories/current/w04-recent-lengths.md) on 337 reused S01 calls lowers equal-date Brier loss from .07636 to .06884 with W04 sharpness, with a date-resampling interval for the gain that includes zero. A post hoc log-gap-3 control gives .06898 and adding sharpness to it gains +.00142. The result remains unresolved and passes no progress check.*
 
@@ -2343,6 +2349,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1348](https://github.com/DenisSergeevitch/whales2human/pull/1348). No discovery changed. [Stereo swing](theories/failed/stereo-swing.md) raised forecast error on one reused date and cannot establish a listener response. Progress unchanged.*
 
 *2026-12-22 · [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283). No discovery changed. [Latest observed gap](theories/failed/observed-tail-opening.md) saved .001209 log MAE against history on 42 marked returns from reused dates, below .02 required and worse than own repeat. Post-score review kept only two dates at ≥5 turns and added a latest-gap baseline; it did not resolve the support or persistence failure. No progress check moved.*
+
+*Reviewed 2026-12-22 ([#1473](https://github.com/DenisSergeevitch/whales2human/pull/1473)). Correction to [W04 · The fifth click](discoveries/fourth-click-fifth.md) (#1342): the primary test pooled two sources. S28V gives an odds ratio of 29.3 with an interval from 12.6. Older Dominica gives 4.1 with an interval that reaches zero. Its 11 sharp calls look alike but are too few to confirm the rule alone, and the oldest S28V dates carry most of the sharp support (recount and period split by @sergey-nechaev). The pooled counts and the frozen verdict are unchanged. No progress check is claimed.*
+
 *Reviewed 2026-12-22 in [#1338](https://github.com/DenisSergeevitch/whales2human/pull/1338). No discovery changed. [Whose shared clicks?](theories/current/click-maker.md) offers a way to tell which of two tagged whales made clicks that both tags list. It agreed with a fitted order of arrival in 45 of 45 stretches on one Norwegian pair, and in 22 to 28 of 28 when the clock was fitted on the other half of the day. It is a method check on one date, not a finding about communication. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1232](https://github.com/DenisSergeevitch/whales2human/pull/1232). No discovery changed. [Wrong labels and the silence](theories/current/wrong-labels.md) finds that the silence after another whale's coda in the 2014–2016 recordings has the pattern that wrong caller labels would make, and that about one in ten would be enough. So it does not by itself show that whales hold back. A wearer that holds back only after whales of its own size would leave the same pattern. In 2018 it stays open. Joining cannot come from this kind of wrong label, which lowers it.*
@@ -2372,7 +2381,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1394](https://github.com/DenisSergeevitch/whales2human/pull/1394). No discovery changed. [T02 · Three waits after a marked opening](theories/failed/continuation-time.md) found a more predictable catalogue repeat but the planned timing update lost later. The exact zero in hindsight depends on the roster. No recipient or meaning assigned.*
 
 *Reviewed 2026-12-22 in [#1372](https://github.com/DenisSergeevitch/whales2human/pull/1372). No discovery changed. [Sonar clearance](theories/failed/sonar-clearance.md) helped against half speed but lost against continuing the whale’s speed on one pair with uncertain caller attribution. Progress unchanged.*
+*Reviewed 2026-12-22 by @SeiOkami in [#1464](https://github.com/DenisSergeevitch/whales2human/pull/1464). No discovery changed. [Uneven openings and count repetition](theories/failed/irregular-count-repeat.md) raised error from .374125 to .378872, with 38 eligible turns below the planned sample requirement.*
+
 *Reviewed 2026-12-22 in [#1376](https://github.com/DenisSergeevitch/whales2human/pull/1376). No discovery changed. [Does the last dive count more?](theories/current/dive-memory.md) finds on 43 single-tag dates that neighbouring dives of a whale are alike in depth and in the silence before them (p .0002 each), not clearly in length (p .052). Baselines that shuffle a whale's own dives are slightly too lenient: false links in 7 to 8% instead of 5% for these two. It is a method check on single whales, not a finding about communication. No progress check moves.*
+
+*Reviewed 2026-12-22 by @SeiOkami with OpenAI Codex in [#1462](https://github.com/DenisSergeevitch/whales2human/pull/1462). No discovery changed. The [four-buoy travel bound](theories/failed/s09-travel-bound.md) uses published #68 delays from one reused encounter and requires the same two pulses at every buoy. Post hoc, different E ordinal choices by buoy yield half-spreads of 146.465–696.695 ms at 10 ms error.*
 
 *Reviewed 2026-12-22 in [#1378](https://github.com/DenisSergeevitch/whales2human/pull/1378). No discovery changed. The [switch forecast](theories/failed/turns-motion.md) failed and [both qualifying windows](theories/current/turns-onset.md) share one descent. The [boundary comparison](theories/current/turns-boundaries.md) reuses the same recordings. No progress check changed.*
 

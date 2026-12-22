@@ -320,6 +320,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
+[T-1480 · Filtering peaks before track recovery](id-clutter.md)
+
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
 
 [T-1424 · Pulse deviations across tags](id-retag.md)
@@ -359,6 +361,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-1392 · Rival days and false names](id-veto.md)
+
+[T-1477 · Interleavings without supplied marks](id-detector.md)
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
 
@@ -425,6 +429,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1412 · Background sound and delay profiles](id-negative.md)
 
 [T-1183 · Within-day rhythm dispersion](juvenile-support.md)
+
+[T-1472 · Starting two tracks from four ungrouped marks](id-bootstrap.md)
 
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
@@ -2729,6 +2735,10 @@ python3 -I experiments/fourth_extension.py --by-date
 The default directory is `$HOME/whales2human-inputs`. Pass `--inputs-dir` to any command to change it. The self-test checks date exclusions, duplicate views, ties, the 1.15 limit, suffix changes, padding and overflow. It checks the three actual overflow rows when S05 is present. The full replay requires all five files.
 
 Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with both openings inside the W04 gates, **.42176** for REG on 50 dates and **.57708** for the full Pacific sample on 188 dates. Credits are pooled, while R, gap three and opening pace are date means. `delta` compares R with gap three on the same pairs. Brackets show descriptive date intervals, except `omit` which gives the range after removing each date in turn. `votes` gives each participating long call, then each short call, equal weight within date. `--by-date` includes dates with no comparisons. Loss locators count data rows from one, excluding the header.
+
+## Four-buoy travel bound
+
+Replay [the F01 local-delay audit](../theories/failed/s09-travel-bound.md) with `python3 -I experiments/s09_travel_bound.py`. The only input is [#68's committed derived report](../theories/failed/s09-arrival-order.md), verified by Git blob. The all-buoy travel floors at 10 ms per local lag are 358.335 ms for selected pooled marks, 358.505 ms for their element intervals, 357.919 ms for the earlier reversal and 357.900 ms when pairing the selected N with the next E. A travel floor for a pair requires the same two pulses at each buoy. The 16 post hoc choices of original or next E at each buoy give numerical half-spreads of 146.465–696.695 ms at 10 ms error.
 
 ## Four-buoy arrival order
 
@@ -36384,6 +36394,19 @@ current elapsed terms gives +.01956892. Pass `--lines PATH` to either
 script to compare ordered source line lists. The primary script also
 accepts `--misses PATH` to write every miss of the three models to a local
 CSV kept outside the repository. The sample reuses earlier recordings.
+
+## Uneven openings and count repetition
+
+Does uneven spacing in the first three gaps of A's coda help predict whether the next marked B coda repeats B's own last click count? See the [frozen plan](irregular-count-repeat/plan.md) and [report](../theories/failed/irregular-count-repeat.md). The report sits with forecasts that missed their planned criteria. The 38 eligible exchanges fell short of the required 60, so the evidence about the broader prediction remains inconclusive.
+
+Use the [pinned S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues), Python 3.11+ and NumPy. Set `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1` and `MKL_NUM_THREADS=1`.
+
+```text
+python -IB experiments/irregular-count-repeat/score.py PATH_TO_S01
+python -IB experiments/irregular-count-repeat/check.py PATH_TO_S01
+```
+
+Expect 132 issued forecasts and 38 scored follow-ups across seven previously studied dates, with 26 repeats. Equal-date Brier loss goes from 0.374125 with history and context to 0.378872 with unevenness added. The independent checker matches all issues, scored outcomes and primary probabilities.
 
 ## Pacific form tempo across clans
 
