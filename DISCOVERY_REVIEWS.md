@@ -2648,6 +2648,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#792](https://github.com/DenisSergeevitch/whales2human/pull/792). No discovery changed. [T-792 Depth peer](theories/failed/depth-peer.md) is inconclusive after the March clock correction. Only 28 blocks remain, below 50.*
 
+*Reviewed 2026-12-22 in [#1643](https://github.com/DenisSergeevitch/whales2human/pull/1643). No discovery changed. [Down again](theories/failed/down-again.md) asks whether a whale goes down to hunt again sooner after its companion has been feeding a lot. It did not (pause −0.5%, chance −6% to +6%, p = .47), and a pause 7% shorter or more is excluded. No progress check moves.*
+
 *Reviewed 2026-12-21 in [#799](https://github.com/DenisSergeevitch/whales2human/pull/799). No discovery changed. [T-799 Marked gaps](theories/failed/marked-break.md) found no consistent warning of a long interval on the other tag.*
 *Reviewed 2026-12-21 in [#825](https://github.com/DenisSergeevitch/whales2human/pull/825). No discovery changed. [T-825 Hidden returns](theories/failed/hidden-return.md) found inadequate sensitivity at full sample rate.*
 
