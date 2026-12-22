@@ -247,5 +247,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-578 · Two donors, one recipient](buzz-switch.md) | Norway 0/20 vs 0/20 matched uses, 0/14 vs 0/14 with tighter matches. Inconclusive. Gulf measurement sensitivity only, symbol identity unverified. | Seek ordered donor marks while B is deep and in a comparable dive phase. |
 | [Two matching minutes](buzz-clustering.md) | With each minute’s start probability fixed, the cue raised error on four of four pairs. | Measure arrivals and prey before testing dependence on new pairs. |
 | [T-586 · A gap closer to two beats identifies a hidden click](hidden-fourth.md) | 54.65% across 49 Pacific dates, below 60%. Two matched prefixes differed by just 1 ms and the rule chose the wrong row. | Check losses against a synchronized second channel. |
+| [T-588 April training](april-training.md) | On 109 later calls, all 21 April label placements beat omitting April. The observed gain reversed without March 19 in the average. | Use independently timed arrivals and fresh training exchanges. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

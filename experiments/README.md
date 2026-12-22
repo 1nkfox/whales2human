@@ -13966,3 +13966,28 @@ timing template ranks (83 and 49 matches). The separate #558 application
 uses ten published sample indices and gives shape ranks 1 and 6. It has
 no reference assignment. See [initial plan](pulse-partition-plan.md).
 
+## T-588 April training
+
+[Plan](april-training-plan.md) · [Result](../theories/failed/april-training.md).
+Follow [Vowel and movement](#vowel-and-movement) for input paths and
+sensor downloads. The ten S06 files for 119a/b, 078a/c, 090a/b, 091a/b
+and 133a/b suffice. Skip 078b. Use the pinned [S19A](../SOURCES.md#s19a-retagged-deployment)
+table and [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas.csv.
+The T-244 reader checks all hashes. Tested with Python 3.14.
+
+```sh
+mkdir -p "$D/S58B"
+for f in codamd.csv codasp.csv; do
+  curl -fsSL "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/S58B/$f"
+done
+python -m venv "$D/april-env"
+"$D/april-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/april-env/bin/python" -I experiments/april_training.py "$D" --rows
+```
+
+Expect 172 common cases, 116 kept and 109 later. The auto block gives
++5.438 overall, +0.385 later, −9.528 omitting April and 4/21 better
+assignments. The cue block uses hand labels. Case lines give fit,
+S19A row, caller, recipient, zero-based recipient sample and both
+squared errors (baseline then added category). No manual scoring.
+

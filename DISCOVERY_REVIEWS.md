@@ -703,3 +703,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#587](https://github.com/DenisSergeevitch/whales2human/pull/587). No discovery changed. [Pulse partition](theories/current/pulse-partition.md) recovered 87 of 99 annotated groupings, but removing sw140b reversed the advantage over level. The preferred #558 partition leaves identities and paths unresolved. No new W03 event or progress check.*
 
+*Reviewed 2026-12-21 in [#588](https://github.com/DenisSergeevitch/whales2human/pull/588). No discovery changed. [T-588 April training](theories/failed/april-training.md) failed the date omission check on reused pitch targets.*
+
