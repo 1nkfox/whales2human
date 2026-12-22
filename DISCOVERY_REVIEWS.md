@@ -1395,3 +1395,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#938](https://github.com/DenisSergeevitch/whales2human/pull/938). No discovery changed. [Choosing two marks](theories/failed/choice-pairs.md) fails to transfer consistently across archives. No inference about recipients.
 
+*Reviewed 2026-12-21 in [#942](https://github.com/DenisSergeevitch/whales2human/pull/942). No discovery changed. [Another record gap](theories/failed/escape-window.md) fails three of four external transfers after controlling for order. This is a within-call comparison.*
+

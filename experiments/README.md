@@ -24078,3 +24078,31 @@ rotation, templates and prevalence. Add --dates to print each date.
 The checker prints the number of rows and maximum absolute discrepancy
 per transfer. Use unoptimized Python so all assertions execute.
 
+## Another record gap
+
+[T-942 plan](escape-window-plan.md) · [Report](../theories/failed/escape-window.md)
+
+Use [S01 DominicaCodas](../SOURCES.md#s01-dominica-dialogues) for D,
+[S02 Pacific v2](../SOURCES.md#s02-pacific-codas) for P, the
+[S782M Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+for M and [S03 Galápagos](../SOURCES.md#s03-galapagos-codas) for G.
+Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/escape_window.py "$D" "$P" "$M" "$G"
+python3 -IB experiments/escape_window_check.py "$D" "$P" "$M" "$G"
+```
+
+Mean rows give mode, outcome, train and test, cases, dates, sum of
+targets, number of active binary cues if applicable, support, stronger
+model slope and losses. Losses are original history and with cue,
+stronger history and with cue, training constant, rotation and, for
+record forecasts, rank. Add --dates for daily losses. Gain rows compare
+each control with stronger history plus cue, giving mean, central 95%
+limits, omission extremes and winning dates. Miss rows show date, CSV
+line counting the header, target and forecasts in the same order.
+Expect tail record .111177 to .107329 from Pacific to Mediterranean
+and .179913 to .180967 from Pacific to Galápagos. The second command
+uses independent selection, integer boundaries and raw-unit QR to check
+153,941 case comparisons across 36 transfers.
+
