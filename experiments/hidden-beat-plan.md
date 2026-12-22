@@ -88,3 +88,11 @@ So S19A can decide between the two. But a mixture of both mostly reads as "only 
 ## Checks
 
 A separate agent recounts from this plan without reading the scorer. The scored run happens once, on GitHub's machine, from the pushed commit.
+
+## Amendment, 22 December 2026
+
+*Written while the scored run was computing (started 12:32:27 UTC from the frozen commit), before its output was opened. The readings stay.*
+
+@DenisSergeevitch [found in review](https://github.com/DenisSergeevitch/whales2human/pull/1315#pullrequestreview-6460032474) that the simulated recordings put too few other whales on the wearer's beat: about 1.4% of far codas, against 2.9% in the real ones. Real companions may fall into the wearer's double gaps more often than chance. Then a wearer that holds back is misread as "only wrong labels fit" more often than the table above says.
+
+So we add simulated recordings with such companions. In a share of the wearer's double gaps (1.5 to 8/3 usual intervals), the closest coda of another whale, near or far alike, is moved onto the beat. The share is chosen so that 1.7 to 4.7% of far codas sit there, the range that 15 of 525 allows. The wearer then holds back after near codas, making 65, 50 or 35% of its starts. We print the simulated share of far codas on the beat and how often each reading comes out. These rates will stand next to the reading.
