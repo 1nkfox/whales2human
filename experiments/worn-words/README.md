@@ -1,4 +1,4 @@
-# T-NNNN · Wear in common calls
+# T-1605 · Wear in common calls
 
 [Result](../../theories/failed/worn-words.md) · [Plan](plan.md) · [Saved output](results/)
 

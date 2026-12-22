@@ -1,8 +1,8 @@
-# T-NNNN · Do common calls wear down like common words?
+# T-1605 · Do common calls wear down like common words?
 
 **Not shown.** Words that people use often get shorter. Whale clans share many types of calls and use them at very different rates, so we asked whether a type is shorter in the clan that uses it more. In the Pacific it was, if anything, a little longer there: +6% for ten times the use (−3 to +16%). Between the family units off Dominica it was −4% (−12 to +4%). Neither differs from chance.
 
-2026-12-22 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/worn-words/plan.md) frozen in [2cb851b](https://github.com/boris-timofeenko/whales2human/commit/2cb851b5a07896f7998274ac8b66fc201bbfe982) before the length of any type was compared with how common it is · [Output](../../experiments/worn-words/results/)
+2026-12-22 · exploratory · @boris-timofeenko · [#1605](https://github.com/DenisSergeevitch/whales2human/pull/1605) · [Plan](../../experiments/worn-words/plan.md) frozen in [2cb851b](https://github.com/boris-timofeenko/whales2human/commit/2cb851b5a07896f7998274ac8b66fc201bbfe982) before the length of any type was compared with how common it is · [Output](../../experiments/worn-words/results/)
 
 ## Why ask
 
