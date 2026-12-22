@@ -315,6 +315,16 @@ def episode_check(api):
           [(c.early, gap) for c, gap in examples])
 
 
+def joint_limit(scores, tags):
+    rows = [v for v in scores.values() if v.issue.tag in tags]
+    max_strength = min(ambiguity(v.law)[0] for v in rows if v.issue.present)
+    derivative = sum(v.r*w for v, w in zip(rows, weights(rows)))
+    # Uniform log(1+x) <= x bound on the entire selection-compatible range.
+    upper = max(F(0), derivative*max_strength)
+    print("selection-compatible later upper bound", max_strength, "%.10f" % float(upper),
+          "strictly below goal", upper < F(1, 1000))
+
+
 def check(api):
     assert [settlement(t, 1) for t in (None, 14, 15, 60, 61, 500, 501)] == [8, 8, 0, 0, 1, 7, 8]
     blank = model([], {})
@@ -350,6 +360,7 @@ def main():
     for name, tags in api.PANELS.items():
         scope(scores["main"], tags, name)
     scope(scores["main"], api.LATER+api.MAY, "later+May")
+    joint_limit(scores["main"], api.LATER)
     a, b = intervals["later"], intervals["May"]
     print("common strength reaches .001", bool(a and b and max(a[0], b[0]) <= min(a[1], b[1])))
 
