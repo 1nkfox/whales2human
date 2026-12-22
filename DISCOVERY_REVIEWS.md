@@ -1365,3 +1365,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#859](https://github.com/DenisSergeevitch/whales2human/pull/859). No discovery changed. [T-859](theories/failed/six-edges.md) compares edges after six clicks and leaves the W04 prediction untouched.*
 
+*Reviewed 2026-12-21 in [#862](https://github.com/DenisSergeevitch/whales2human/pull/862). No discovery changed. [T-862](theories/failed/nearby-units.md) compares archived type coverage using known survey metadata. No listener or progress result.*
+
