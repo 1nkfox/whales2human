@@ -14,6 +14,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
 | [T-667 · Long pauses and speaker credits](long-gap-support.md) | Localize both callers around a 4–8 s gap. None of the ten cases from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) has reciprocal wearer credits on two tags. |
 | [T-912 · Arrival before a bank](arrival-bank.md) | Independently localize the caller and record direct arrivals during stable posture on three dates. |
+| [T01 · Click boundaries](turns-boundaries.md) | Verify the change of pace after click five on continuous audio. The spacing rule joins it to the next fourteen. |
 | [T01 · Long marks and three fives](turns-long.md) | Verify boundaries and compare new paired shallow histories. The exact transition has one paired descent. |
 | [T01 · Rhythm before descent](turns-rhythm.md) | Compare relative pause timing on independent shallow pairs. Repetition occurred without descent. |
 | [T01 · Eight windows](turns-onset.md) | Test one versus more switches before independent departures. Two qualifying windows shared one descent. |

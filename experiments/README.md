@@ -2,6 +2,22 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Click boundaries
+
+[Results](../theories/current/turns-boundaries.md) · [Plan and amendments](turns-boundaries-plan.md).
+Use the external inputs for [long marks](#long-marks-and-three-fives)
+below. The historical DominicaCodas.csv is unnecessary for this step.
+Keep the click export local. It contains reconstructed recording times.
+A blank gap starts a chain. A split applies before the indicated click.
+
+```sh
+python3 -I experiments/turns_boundaries.py "$D" --export "$D/clicks.csv" > "$D/boundary.txt"
+python3 -I experiments/turns_boundaries_check.py "$D" "$D/clicks.csv"
+```
+
+Expect 22,152 S19A arrivals, 21,654 S01 arrivals, 17 disputed breaks
+on primary shared edges and 424 usable pressure landmarks.
+
 ## Long marks and three fives
 
 [Results](../theories/current/turns-long.md) · [Plan and amendments](turns-long-plan.md).
