@@ -36487,6 +36487,16 @@ python -I experiments/count_rhythm_check.py "$D/pacific_coda_data.csv"
 
 Expect **62** encounters, then link **+0.616** and **READING: shared rhythm beyond clan**, then **+0.755** for slow endings only, then **+0.616** again. `--control` takes two minutes, `--score` about ten and the others under one. A NumPy warning about an invalid divide comes from strata left empty on purpose and is harmless.
 
+The [independent check](../theories/current/count-rhythm.md#independent-check-22-december-2026) needs NumPy 2 and only the Pacific table:
+
+```sh
+for s in recount attacks followups wrong_counts; do
+  python -s -E experiments/count-rhythm-audit/$s.py "$D/pacific_coda_data.csv"
+done
+```
+
+Expect [+0.617](count-rhythm-audit/recount.txt) over 64 encounters from the first and [+0.616](count-rhythm-audit/attacks.txt) over 62 from the second. Each takes up to two minutes.
+
 ## T-1290 · Final-gap slowdown and turn latency
 
 [Plan](final-gap-latency/plan.md) · [Results](../theories/failed/final-gap-latency.md) · [#1290](https://github.com/DenisSergeevitch/whales2human/pull/1290). Standard library only (Python 3.11+). Keep [S19A](../SOURCES.md#s19a-retagged-deployment) outside the checkout.

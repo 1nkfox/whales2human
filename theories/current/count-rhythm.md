@@ -1,6 +1,6 @@
 # T-1650 · Do codas of five and six clicks share a rhythm?
 
-**Yes, in this table, beyond what the clan explains. Exploratory: every row was already read by many earlier pages.** When the five-click codas of an encounter end on a longer gap than is usual for their clan, its six-click codas tend to do so too. The link is +.62 (95% +.40 to +.77) over 62 Pacific encounters, p .0001. So click count and rhythm are not independent choices.
+**Yes, in this table, beyond what the clan explains. Exploratory: every row was already read by many earlier pages.** When the five-click codas of an encounter end on a longer gap than is usual for their clan, its six-click codas tend to do so too. The link is +.62 over 62 Pacific encounters, p .0001. The 95% interval is +.40 to +.77, and +.24 to +.80 when whole place-years are redrawn. In this table, click count and rhythm are not independent. Whether the link goes beyond place is not settled.
 
 This is about how codas are built. It does not show that a rhythm means anything or that a whale responds to it.
 
@@ -8,7 +8,7 @@ This is about how codas are built. It does not show that a rhythm means anything
 
 ## What was compared
 
-Hersh et al., [S02](../../SOURCES.md#s02-pacific-codas): 22,068 codas of seven clans after exact copies are dropped. An encounter joins dates of one clan up to 2 days apart. It counts with 10 or more fives and 10 or more sixes: 6,022 fives and 2,618 sixes in six clans.
+Hersh et al., [S02](../../SOURCES.md#s02-pacific-codas): 22,068 codas of seven clans, with 3 to 10 clicks and a full date, after exact copies are dropped. An encounter joins dates of one clan up to 2 days apart. It counts with 10 or more fives and 10 or more sixes, in a clan with at least three such encounters: 6,022 fives and 2,618 sixes in six clans.
 
 For each coda we take the log of its last gap over the mean of its earlier gaps. This does not depend on tempo and uses no type label. We average it over the fives and over the sixes of an encounter, take off clan means and correlate. Chance comes from shuffling encounters inside clans.
 
@@ -24,15 +24,32 @@ For each coda we take the log of its last gap over the mean of its earlier gaps.
 | Tempo of both counts taken off | 62 | +.616 | .0001 |
 | Against worlds with no link and 5% wrong click counts | 62 | false link +.04 to +.09 | at most .0004 |
 
-All pass, so the reading fixed in the plan is "shared rhythm beyond clan". Even 20% wrong counts give a false link of at most +.29 on average (p .011). The link by clan: SI +.92 (three encounters), PO +.85, RI +.70, FP +.66, SH +.60 and **REG +.20**. The Regular clan spaces its clicks evenly nearly everywhere, so it has little to share.
+All pass, so the reading fixed in the plan is "shared rhythm beyond clan". The place test passes only under its rule of at least three encounters in a group. Even 20% wrong counts give a false link of at most +.29 on average (p .011). The link by clan: SI +.92 (three encounters), PO +.85, RI +.70, FP +.66, SH +.60 and **REG +.20**. The Regular clan spaces its clicks evenly nearly everywhere, so it has little to share.
 
 ## Checks added after the score
 
 - **A mix of clans?** An FP and an SH encounter of 2014 have evenly spaced fives, as the Regular clan does. A mixed or mislabelled encounter would shift fives and sixes together. If only codas with a last gap over 1.25 times the others are kept, evenly spaced codas cannot make the link. It stays: +.755, p .0001, 32 encounters.
 - **A few odd encounters?** Without the 3 encounters farthest from their clan +.517 (p .002), without 6 +.389 (p .021), without 10 +.340 (p .091). Removing the extremes always weakens a correlation, but much of the evidence is in them.
-- **Place.** Inside clan and place the link is as large but fragile: leaving out one encounter lifts p above .05 in 7 of 41 cases.
+- **Place: not settled.** The p of .042 needs groups of three or more encounters. With two or more it is .054, by ranks .34, and without Galápagos 2014 .36. Two Galápagos groups, FP and SH, carry 91% of the link. Leaving out one encounter lifts p above .05 in 7 of 41 cases.
 - A second program, standard library only, gives the same +.616. Ranks give +.456 (p .004), medians +.488 (p .006), the share of codas with a slow ending +.419 (p .005).
 - Other pairs of counts, not independent of the main one: 4 and 5 +.50, 5 and 7 +.64, 7 and 8 +.83, 6 and 7 +.38 (p .061).
+
+## Independent check (22 December 2026)
+
+A separate Claude Code (Opus 5.6) session recounted the link from the words of this page, then read the programs and tried to break the result. It is not a check by another person. Everything below the first row was thought of after the score.
+
+| Attack | Result | Reading |
+| --- | --- | --- |
+| Recount from this page | +.617, 64 encounters. With the rules now stated above, the same +.616 and 62 | Reproduced |
+| One recording habit | A stretch of all gaps changes nothing. Relative to same-day fours +.45 (p .005), to same-day sevens +.58 (p .0003). A shared error in the last gap alone would need to be about 35% to make +.58 | Unlikely to be the whole link |
+| Another clan, same place and year | +.13 (one-sided p .04), without Galápagos 2014 +.06 (p .19) | A little is shared |
+| Fives and sixes from different dates | +.37, from the same dates +.40, 23 encounters | Too few to decide |
+| Duplicates | Without 71 sixes that match a five of their encounter plus one click +.60 | Holds |
+| Wrong counts aimed at the last or longest gap | Mean false link at most +.06 at 5%, +.21 at 20% | Holds |
+| Shuffled inside clan and place | p .042 in groups of 3 or more encounters, .054 with 2 or more, .059 with 4 or more. Ranks .34 | **Not settled** |
+| Few encounters | Without any one year at least +.478 (p .005). Without the five that carry most +.34 (p .045), without eight +.17 (p .31) | Rests on few |
+
+[Recount](../../experiments/count-rhythm-audit/recount.py) · [output](../../experiments/count-rhythm-audit/recount.txt) · [attacks](../../experiments/count-rhythm-audit/attacks.txt) · [follow-ups](../../experiments/count-rhythm-audit/followups.txt) · [wrong counts](../../experiments/count-rhythm-audit/wrong_counts.txt)
 
 ## What is already published
 
@@ -43,6 +60,7 @@ All pass, so the reading fixed in the plan is "shared rhythm beyond clan". Even 
 - S02 names no whales. One whale may give most codas of an encounter, so this can be a whale's style, a group's, or that of a place and season.
 - Clan labels come from whole repertoires. The checks limit the effect of wrong labels and cannot exclude it.
 - The rate of wrong click counts was measured off Dominica, not in the Pacific.
+- An error in marking the last click, shared by all codas of an encounter, is not excluded.
 - One catalogue and one ocean. New encounters are needed to confirm it.
 
 **What it changes.** A test that treats click count and rhythm as separate signals should hold the encounter fixed, or it will find this link.
