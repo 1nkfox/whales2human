@@ -1283,3 +1283,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #400](https://github.com/DenisSergeevitch/whales2human/pull/400). No discovery changed. [The later warnings](theories/failed/gulf-turn.md) concern just two dives by one recipient and the shared forecast still loses to its own history.*
 
+*Reviewed 2026-12-20 in [PR #407](https://github.com/DenisSergeevitch/whales2human/pull/407). No discovery changed. The [role-stratified replay](theories/current/annotation-coverage.md#role-stratified-window-replay) found 1,035 complete S01 prefixes versus 227.992 under circular shifts in 128 shared windows; both local-role strata exceeded expectation, but reused annotations and pressure-selected windows cannot establish hearing, silence or response.*
+

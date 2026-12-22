@@ -494,6 +494,37 @@ Pair the last ≥30 m sample before a shallow return if the preceding 10 s staye
 
 For the [index](recipient/windows.csv) take every covered exit, including misses. Merge touching or overlapping intervals [−90, +120) s per tag. Use the same rule with +30 s for the shorter schedule. File seconds start at zero. `check_tail=1` flags an interval beyond the last ≥30 s run at ≥10 m, a conservative cutoff tested separately. For each full prefix of duration *d*, sum `max(0, L − d) / T` over merged windows of length *L* on its tag of length *T*. This is the expected coverage under one uniform circular shift of the schedule per tag. Sum over prefixes. The shift preserves the time budget and window spacing. It cannot preserve unknown annotation effort.
 
+### Role-stratified S01 replay
+
+The [frozen plan](review-window-roles-plan.md) and [result](../theories/current/annotation-coverage.md#role-stratified-window-replay) audit complete five-click prefixes by S01 local role. Use the S01 CSV above and these 12 S06 v2 files in `$D/S06`:
+
+```text
+sw14_106bprh10.mat  sw14_114bprh10.mat  sw14_119bprh10.mat
+sw15_061bprh10.mat  sw15_078cprh10.mat  sw15_085aprh10.mat
+sw15_090bprh10.mat  sw15_091bprh10.mat  sw15_097aprh10.mat
+sw15_100bprh10.mat  sw16_133bprh13.mat  sw16_134aprh13.mat
+```
+
+The existing `fetch.py sensors` shortcut is insufficient: it reads only 14 files from `motion.tsv`. Download the full [S06 v2 ZIP](https://data.mendeley.com/datasets/msvscjgtfp/2) and extract exactly these files (skip the download if they already exist). Then run:
+
+```sh
+D="$HOME/whales2human-inputs"
+P="$D/venv/bin/python"
+python3.12 -m venv "$D/venv"
+"$P" -m pip install numpy==2.4.6 scipy==1.15.3
+mkdir -p "$D/S01" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/s06-v2.zip"
+for f in sw14_106bprh10.mat sw14_114bprh10.mat sw14_119bprh10.mat sw15_061bprh10.mat sw15_078cprh10.mat sw15_085aprh10.mat sw15_090bprh10.mat sw15_091bprh10.mat sw15_097aprh10.mat sw15_100bprh10.mat sw16_133bprh13.mat sw16_134aprh13.mat; do
+    unzip -jn "$D/s06-v2.zip" "*/$f" -d "$D/S06"
+done
+"$P" -I experiments/test_review_window_roles.py
+"$P" -I experiments/review_window_roles.py "$D" > "$D/review-window-roles-primary.json"
+"$P" -I experiments/review_window_roles_check.py "$D" "$D/review-window-roles-primary.json"
+```
+
+Expect 12 tags and 128 windows: 1,035 complete prefixes versus 227.992 expected; role 1 404 versus 85.054; roles greater than 1 631 versus 142.938. The checker verifies S01/S06 hashes and every primary and sensitivity count. This reuses already viewed recordings and is not independent biological replication.
+
 ### Movement control
 
 Fit the first seven dates only. At 10 m take speed over 2, 5 and 10 s, depth range over 30 s and `log(1 + seconds shallow)` capped at 60 s before taking the log. Add mean pitch over the last second and its change from five seconds earlier. Repeat with both pitch features delayed 20 s. Standardize on training rows. Minimize weighted logistic loss plus half the sum of squared slopes, leaving the intercept free. Give every training date the same total weight with mean row weight one. Average Brier error within each later date, then over dates with eligible cases. For the secondary endpoint require 1,205 s of coverage and no five-second shallow visit starting before 1,200 s.
