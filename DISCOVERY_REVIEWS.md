@@ -840,3 +840,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#688](https://github.com/DenisSergeevitch/whales2human/pull/688). No discovery changed. [T-688](theories/failed/incoming-rotation.md) found that the source label worsened rotation forecasts on incoming calls in both panels. The listener stage stays open.*
 
+*Reviewed 2026-12-21 in [#689](https://github.com/DenisSergeevitch/whales2human/pull/689). No discovery changed. [T-689 Last other role](theories/failed/last-voice.md) found no gain from the final gap ratio on six previously examined dates.*
+

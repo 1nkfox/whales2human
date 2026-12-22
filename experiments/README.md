@@ -16033,3 +16033,24 @@ animals. The [source screen](../theories/failed/vowel-move.md) uses full
 annotations offline. We first scored the later motion after the
 [forecast code was frozen](https://github.com/ormeilu/whales2human/commit/3052e8ece4efc271eee2bf3e34953f36d80946d7).
 
+## T-689 Last other role
+
+[Plan](last-voice-plan.md) · [Additional checks](last-voice-check.md) · [Report](../theories/failed/last-voice.md)
+
+Use Python 3.14 with NumPy 2.5.5 and only the [S19A](../SOURCES.md#s19a-retagged-deployment)
+CSV from [Identity coda reply](#identity-coda-reply). Set D to the
+parent of S19A containing the unchanged file under
+`S19A/dswp-2014-2016-retagged-maor-2025.csv`. No manual labels.
+
+```sh
+python -I experiments/last_voice.py "$D" --rows
+```
+
+Expect 488 training, 150 later and 22 separate cases. Equal-date
+Brier rises from .20919 to .21034. Of 499 shifts, 455 match or beat
+the observed gain. Scores in the main table run from never B through
+immediately preceding B, history, continuous ratio and binary ratio.
+Each case gives tag, CSV rows for B, A and next (header 1), ten
+history features in report order (times in seconds), ratio, next role
+category, focal check flag and the last three probabilities in that order.
+
