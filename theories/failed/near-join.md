@@ -64,7 +64,7 @@ Do not test joining on foraging whales. Use a recording that (1) shows shared bo
 
 This assumes every caller is told apart. A vertical array gives range and depth but no compass direction, so two whales at the same range and depth look like one. With five bouts, a miss would settle little. Bouts of one day may be alike, so the true need is likely higher, as [T-1331](../../experiments/listener-days/README.md) found for movement.
 
-**What we would ask the authors for:** a table of the localized coda clicks with deployment, time, range, depth and their errors. The sound itself is not needed. If a tagged whale was near, its tag record too. We would also ask which count of bouts is right.
+**What we would ask the authors for:** a table of the localized coda clicks with deployment, time, range, depth and their errors. That is enough to start. The table leaves out clicks beyond 450 m, so also the sound of the other four deployments, to find missed codas and check who called. If a tagged whale was near, its tag record too. We would also ask which count of bouts is right.
 
 ## Checks
 
