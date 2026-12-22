@@ -36872,3 +36872,19 @@ python3 -I -B experiments/cross_phase_coherent.py "$D" --decoder "$DECODER"
 
 Expect 9 and 13 links. Joint phase gives 2 and 5 exact orders. Grid method 0 compares changes of phase, method 1 individual phases. Metrics are true-order score, advantage over the mean and best rival, and exact order. The edge check gives zero always-correct joint orders in both excerpts. Level checks list phase changes, power, energy rank and 12 ms late power, in order. Match lines give wins, ties, links recovered globally and the score gap to the second assignment. Centered fourth-click late comparisons give 34 and 74 wins and recover four links in each excerpt. Per-frequency phase on the supplied fourth marks recovers all 22. With all eligible marks, 6 and 4 are recovered by direction and one in both directions. Timing recovers all 22 in each direction.
 
+## End together
+
+[Result](../theories/failed/end-together.md) · [Plan](end-together/plan.md) · [Expected output](end-together/output.txt).
+Needs the 11 `prh10.mat` files named in [inputs.sha256](end-together/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/end-together
+"$P" -I $E/end_together.py "$D/S06" --plan
+"$P" -I $E/end_together.py "$D/S06"
+"$P" -I $E/checks.py "$D/S06"
+"$P" -I $E/recount.py "$D/S06"
+"$P" -I $E/table_061.py --check "$D/S06" $E/dives-061.csv
+```
+
+Expect 73 dives, 12 pairs, 4.9 against 6.0 min and `not shown`.
+
