@@ -13243,6 +13243,17 @@ minutes, then differences: observed, joint, B only, five minutes earlier
 and one minute earlier. The update loses when observed minus joint is below
 0.5. The rotation, omissions and clock shifts are scorer diagnostics only.
 
+## T-257
+
+[When a whale copies the other's coda type, does the other repeat it?](../theories/failed/matched-repeats.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/matched_repeats.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/matched_repeats_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00080** (5/7 dates), p = 0.9021 (shuffle) and 0.8092 (rotation), verdict `FAIL`, and +0.00019 on the later dates. The [report](../theories/failed/matched-repeats.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Sustained strokes
 
 [T01 / #1114 result](../theories/failed/sustained-strokes.md) ·
@@ -13279,17 +13290,6 @@ adjustment gave the outcome less probability. Omit `--cases` for summaries.
 Expect 1,143 scored windows, 20/95 versus 181/1,048, mean log losses
 H .432792, C .436452 and F .433883. The [independent reconstruction](sustained_strokes_check.py)
 refits the models from the same data and checks the case list.
-
-## T-257
-
-[When a whale copies the other's coda type, does the other repeat it?](../theories/failed/matched-repeats.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
-
-```sh
-python3 -I experiments/matched_repeats.py "$D/S01/sperm-whale-dialogues.csv"
-python3 -I experiments/matched_repeats_check.py "$D/S01/sperm-whale-dialogues.csv"
-```
-
-Expect a corrected equal-date gain of **−0.00080** (5/7 dates), p = 0.9021 (shuffle) and 0.8092 (rotation), verdict `FAIL`, and +0.00019 on the later dates. The [report](../theories/failed/matched-repeats.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## Stroke transfer
 
@@ -32587,6 +32587,25 @@ and 58 forecasts respectively at the original grid origin. Audit
 locators are R rows in Norway and zero-based bins per section for
 codas. The half-step rerun uses its own grid.
 
+## Failure map
+
+[Result](../theories/failure-map.md) · [Plan](failure-map-plan.md) ·
+[First codes](failure-map-codes.csv) · [Second codes](failure-map-second.csv) ·
+[Page fields](failure-map-pages.csv) · [Script](failure_map.py) ·
+[Recount](failure_map_check.py). No external material. Standard library only,
+run from the repository root.
+
+```sh
+python3 -I experiments/failure_map.py agree
+python3 -I experiments/failure_map.py draw
+python3 -I experiments/failure_map_check.py
+```
+
+Expect 62/65 matching questions, 53/65 matching reasons, the two published
+tables and `OK: 150 cells, 35 links, all 649 pages reachable from the index`.
+The codes are reading judgments and cannot be recomputed. `pages` and `sheet`
+rebuild what the reader saw. Run them with `theories/failed/` at `c663921778`,
+because a later version adds pages that have no code.
 ## One-second coda warning
 
 [T02 report](../theories/failed/own-start.md) · [Plan](own-start-plan.md)
