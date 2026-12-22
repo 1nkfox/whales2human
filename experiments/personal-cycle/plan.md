@@ -1,0 +1,99 @@
+# T02 · Does personal timing transfer across settings?
+
+2026-12-22 · @Nafarion with OpenAI Codex · exploratory plan before scores.
+
+On these same Dominica dates [#1759](https://github.com/DenisSergeevitch/whales2human/pull/1759)
+lost a type-specific period advantage without 5151. Here personal and
+environmental explanations compete directly by **crossing** settings.
+[#1195](../../theories/current/individual-repeat.md) considered within-coda
+timing. [#1740](https://github.com/DenisSergeevitch/whales2human/pull/1740)
+compared earlier agreement. Here we also ask whether an individual weight
+on the other role's period travels to another date. No new holdout.
+Shared activity, social unit, label errors and sampling may mimic all three effects.
+
+## Data and clock from #1759
+
+Reuse all S19A views on [registered days](../../tools/encounters.csv)
+dm106,114,119,061,078,085,090,091,097,100,103,115,133,134. Join S06
+context by header-inclusive row and tag as [#1572](../../theories/current/caller-depth.md).
+Restore sw061b00 by unique sw061b S01 REC characters 7–9 within .0001 s
+of TsTo as [#1727](https://github.com/DenisSergeevitch/whales2human/pull/1727).
+Order all Whale 1 marks per tag by TsTo then row. Require Focal starts
+with 1, motion ok, dual_credit 0, depth present, four-digit IDN except
+0000/9999, single alphabetic Unit, guy_coda_type present without NOISE,
+3–41 clicks, first n−1 ICI positive. Sum those gaps for duration.
+Never bridge a rejected wearer mark. Keep adjacent pairs within one
+restored REC and ID with positive end-to-onset gap. Other labels do not
+break runs. Use tag times as written. Per-day
+means then equal dates. In fits exclude test date and calendar neighbors.
+No new data, replication or inference of animal identity from role 2.
+
+Screens from #1749. For this study impose an additional upper bound of
+15 s inclusive on each wearer onset period used. These are all previously
+examined dates, including other tags and overlaps. No reserved dates.
+Depth is the S06 context median over five 10 Hz samples ending at onset.
+Use all raw marks in the same restored REC and tag for coverage and role 2.
+
+Target is log seconds to the next marked wearer onset from the current
+wearer onset t, conditional on that qualifying pair. Decide at the current
+end. Context fixed at t. No silence claim. Use only dates >1 calendar
+day away in either direction as references, including for fitted weights.
+These are cross-date reconstructions. Also check strictly earlier references.
+Tag-local annotations do not identify a distinct listener. No propagation,
+causal or perception inference. S04 has no matched multi-date S19A ID and
+depth lookup here. DominicaCodas lacks the synchronized onset clock.
+
+## 1 · Autonomy
+
+For each eligible interval, index by current wearer IDN, current
+guy_coda_type, date and setting. Primary setting is pre-onset depth
+<20 vs >=20 m, the first boundary of #1748. Secondary settings tested
+separately are any raw Whale 2 onset in [t-10,t) in the same block vs
+none, and absolute context vertical_ms >=0.5 vs lower (5 m per 10 s).
+Missing speed abstains on speed alone. Take median log period in each
+cell, minimum one pair. Predict each cell median by the median of
+eligible cell medians of the same type in each specified class.
+Require all three references: other ID same setting (baseline), own
+ID opposite setting (candidate), other ID opposite setting (control).
+Autonomy predicts the candidate beats both. Personal identity can be
+confounded with recording conditions even within setting. Repeat with
+>=3 pairs per cell and excluding 5151 entirely, separately.
+
+## 2 · Plasticity
+
+Use every target with the immediately preceding qualifying wearer pair
+in the same block. Let x be log period of that pair. From all raw Whale
+2 starts in that block strictly before t take the latest two. Require
+distinct starts, last aged at most 10 s, interval <=15 s. Let z be their
+log period. No lookahead to that role's later starts or endings. Record
+support before next-wearer eligibility. Baseline x. Predict x + a(z-x)
+with a fitted by minimizing mean squared log error over training dates
+(equal dates, equal cases within), clipped to [0,1], zero if denominator
+zero. Compare the same-ID coefficient with pooled coefficient (all IDs),
+and no pull. Require >=3 same-ID training cases. Sham rotates z forward
+one row per date (tag, start, row order) across eligible windows before
+the training requirement, refitting same-ID weights. Also score only
+shifted dates with at least two windows as targets. Check excluding
+sw106a (assignment concern #1671), and excluding 5151, refitting.
+Positive individual pull should beat all alternatives and generalize.
+A role can aggregate animals and apparent convergence can be regression
+to the mean. No timing order claim beyond the raw recorder marks.
+
+## 3 · Context memory
+
+Use the same cells as 1, requiring own ID same setting vs own ID opposite
+setting, also comparing to own ID ignoring setting (median across both
+sets of cell medians). Expect same setting to beat both. Repeat requiring
+both same and opposite references on each contributing reference date
+to reduce calendar confounding. Same sensitivities as 1.
+
+## Decision
+
+Absolute log errors for cells, squared log errors for plasticity. Average
+loss within ID and date, then equally across dates within ID, then across
+IDs. Require >=3 test IDs and >=5 dates, lower loss than all comparators,
+strict majority of ID wins vs each and positive gains after deleting
+any one evaluated ID or date (fixed predictions). Require retained gain
+without 5151 on at least two IDs. Missing support is inconclusive.
+Show deletion range and individual failures. Depth is primary for 1 and
+3. Secondary settings cannot rescue a failed primary. No discovery change.
