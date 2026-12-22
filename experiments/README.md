@@ -17206,3 +17206,24 @@ python3 -I experiments/date_transfer.py "$D" --rows
 
 Expect 131 Pacific dates. H1–H4 losses for the proposed rule are .29908182, .08123869, .18780457 and .04161449. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
 
+## Join witness
+
+[T-762](../theories/current/join-witness.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+. Standard library only.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/join_witness.py "$D/S19A/roles.csv" --details
+~~~
+
+The script verifies SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+Times are rounded to nanoseconds for arithmetic. Detail locators count
+the CSV header as line 1. Date keys use year and day of year.
+Expect 140 singly credited targets, 32 cues, 21 exact matches,
+12 positives and 0/31 active. Case lines give target A/B, A cue,
+B candidates, decoy count, local positives/total, B excerpt coverage,
+prior row, activity and midpoint hits, and B prior if linked. Coverage
+lists target, starts, near starts, count matches and one-edit candidates.
+
