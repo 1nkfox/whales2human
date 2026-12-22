@@ -201,9 +201,14 @@ Python 3.12 and NumPy. The file is read only, nothing is written.
 
 Written on 21 December 2026 after the results above and before the check was run on
 091a and 091b. On 1 April 2015 shared clicks put 091a 2011.47 s ahead of 091b, shared
-codas 2000.24 s. The gap is 11.230 s in both exchanges, at 7,865 to 8,280 s and at
-15,064 to 15,529 s on the 091a clock. Three things could be wrong: the coda times of
-091a, those of 091b, or the click file.
+codas 2000.24 s. The gap is 11.230 s in both exchanges, about two hours apart on the
+091a clock. Three things could be wrong: the coda times of 091a, those of 091b, or the
+click file.
+
+*Edited on 22 December 2026 after the [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/429#pullrequestreview-6453440371). Each exchange was
+given as a span from its first shared coda to the end of its run of shared S429C clicks.
+S429C has no license, so those times are withheld here. The frozen wording stays in this
+file's history. Nothing else in the section changed.*
 
 **Seen before.** The offsets, and the curves of the reference tags. An earlier
 rough check, whether the wearer's own clicks fall inside its own codas, could not
