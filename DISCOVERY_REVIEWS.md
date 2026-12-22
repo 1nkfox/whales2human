@@ -642,3 +642,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #431](https://github.com/DenisSergeevitch/whales2human/pull/431). No discovery changed. The [Irish bearing test](theories/failed/irish-pass.md) missed its minimum improvement even allowing every missing target to help. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #432](https://github.com/DenisSergeevitch/whales2human/pull/432). No discovery changed. The [Spanish survey](theories/failed/spanish-bearing.md) gave only eight targets on one pair and favored the equal-weight own correction. No progress check passed.*
+

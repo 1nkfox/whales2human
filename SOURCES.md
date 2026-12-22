@@ -218,6 +218,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Takexito · [#131](https://github.com/DenisSergeevitch/whales2human/pull/131) | [T-131 S05 withdrawal](theories/failed/matched-reply.md#why-s05-was-withdrawn-correction-after-the-plan) | Reuse the same hash-checked [S05](#s05-birth-encounter) Haifa CSV (`SegmentWhale`, `Recording`, `TfS`, gaps) to tabulate the labels of A and B in the 856 selected opportunities with `experiments/continuation_s05_labels.py` (post hoc) against the overlap-order rule recorded in [#159](https://github.com/DenisSergeevitch/whales2human/pull/159). S05 is withdrawn as recipient evidence for T-131 and kept only as an annotation check. No new data or external material. |
 | 2026-12-20 | @weals-theater · [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) | [T02 return at click two](theories/failed/return-at-two.md) and [recorder agreement](theories/failed/next-role-agreement.md) | Reuse [S01](#s01-dominica-dialogues) from Sharma et al. for seven development views and a paired annotation check. Reuse [S19A](#s19a-retagged-deployment) from Assayag et al. to check earlier labels and score sw103a separately on 12 April 2016. Only local roles, onsets and click intervals. |
 | 2026-12-20 | @weals-theater · [#294](https://github.com/DenisSergeevitch/whales2human/pull/294) | [T-294](theories/failed/fixed-starts.md) | [S01](#s01-dominica-dialogues) | Reuse the [T-129 views](theories/current/role-free.md) of Sharma et al. for recording, start, role, click count and positive intervals. Reassign durations by role and bout with fixed starts. No source rows distributed. |
+| 2026-12-21 | @vezmenov · [PR #432](https://github.com/DenisSergeevitch/whales2human/pull/432) | [T02 / #432](theories/failed/spanish-bearing.md) | [S432C](#s432c-spanish-acoustic-survey) for bearing histories, outcomes and printing checks. Independent of the Irish encounter in [#431](https://github.com/DenisSergeevitch/whales2human/pull/431), which supplied the competing weights only. |
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189](theories/failed/identity-reply.md) | Reuse [S19A](#s19a-retagged-deployment) `Tag`, `REC`, `Whale`, `TsTo`, `nClicks`, intervals and `guy_coda_type` on one tag for each of the seven [S01](#s01-dominica-dialogues) development dates and six later dates. Local roles, last-click times and recipient latencies are computed by us. Reuse [S05](#s05-birth-encounter) Haifa `Recording`, `SegmentWhale`, `TfS` and intervals, with our ICI-ratio 1+1+3 label calibrated on S19A labels only. [S24G](#s24g-identity-cues) and [S02](#s02-pacific-codas) (Hersh et al.) are cited for the identity-coda premise. No S02 data used. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 wearer split](theories/failed/identity-reply.md#what-this-cannot-exclude) | Post hoc review correction. Reuse [S19A](#s19a-retagged-deployment) `Tag`, `Whale`, `nClicks` and intervals on **all** tag views, including the alternate views 106b, 114a, 119a, 078b, 078c, 090a, 091a, 100a and 133a, only to flag role-1 rows with equal length and all gaps within 2 ms across tags on a date. The method follows [latest-gap](theories/failed/latest-gap.md#checking-both-tags) ([#21](https://github.com/DenisSergeevitch/whales2human/pull/21)). No new external material. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#189](https://github.com/DenisSergeevitch/whales2human/pull/189) | [T-189 exclusion rule](theories/failed/identity-reply.md#exclusions-reconciled) | Post hoc review correction. Same [S19A](#s19a-retagged-deployment) and [S05](#s05-birth-encounter) columns and rows as the T-189 row above, rerun with the plan's step-3 exclusion rule as a sensitivity and with the extra conservative screen counted separately. No new external material. No source rows redistributed. |
@@ -3355,6 +3356,21 @@ page 127. SHA-256
 [Irish pass](theories/failed/irish-pass.md) uses grayscale marks
 to check the axes of S431I on the same encounter. Public article,
 no reuse license assumed. No figure included.
+
+## S432C Spanish acoustic survey
+
+Rene J. Swift, Douglas Gillespie, José Antonio Vázquez, Kelly
+MacLeod and Philip S. Hammond. [Abundance of sperm whales
+(Physeter macrocephalus) estimated from acoustic data for Blocks
+2, 3 and 4 (French and Spanish sectors)](https://archive.st-andrews.ac.uk/biology/coda/documents/CODA_Appendix_IV_Acoustic_sperm_whale_estimates.pdf#page=6).
+CODA Appendix IV, archived PDF dated 2009 in metadata, SHA-256
+`43736efb51c1cddfaed64354206fc61ae5f10ff1b74d1f7f102f9ecd092d9dfd`.
+Methods pp. 1–3, Figure 1 p. 6. Acoustic interpretation by RJS.
+[Spanish bearing comparison](theories/failed/spanish-bearing.md)
+reads successive colored marker runs as candidate tracks on
+19 July 2007. Uses separate fill, outline and connecting path
+coordinates for 15 s bearing forecasts. Public report. No reuse
+license assumed. No figure, waveform or point list redistributed.
 
 ## Adding credit
 

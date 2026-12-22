@@ -4060,6 +4060,41 @@ centers and at both nearest actual columns for the two misses.
 The fixed-source check gives zero errors for own and paired, then
 .709704° and .622305° with hypothetical shared angular noise.
 
+## Spanish bearing
+
+[Evidence](../theories/failed/spanish-bearing.md) · [Plan and later checks](spanish-bearing-plan.md)
+· [Scorer](spanish_bearing.py) · [Separate reader](spanish_check.py).
+From repository root with Python 3.14.8 and D set to an empty
+external directory. [Swift et al., S432C](../SOURCES.md#s432c-spanish-acoustic-survey)
+Figure 1. Axis readings and marker selection are fixed in the scripts.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 3 'https://archive.st-andrews.ac.uk/biology/coda/documents/CODA_Appendix_IV_Acoustic_sperm_whale_estimates.pdf' -o "$D/coda.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install pypdf==7.4.2 numpy==2.5.5 pymupdf==2.3
+"$P" -I experiments/spanish_bearing.py "$D/coda.pdf" > "$D/run.log"
+cat "$D/run.log"
+"$P" -I experiments/spanish_check.py "$D/coda.pdf" "$D/run.log"
+```
+
+Run rows give drawing order, RGB, marker count, distinct points
+and distinct columns. Issues give B, A, bin j, line, last B,
+clipped B and A residuals, and target in degrees (nan unresolved).
+Scores give issued and scored counts, then mean absolute error
+for line, last, H, Extra B, Paired and reversed A. Gain rows give
+rival (3 Extra B, 2 H), rival minus Paired, lower and upper gains
+over all issues, and wins and losses. Trace rows give the number
+issued and correlations with the last trace value and its change.
+
+Expect 14 issues, eight scored, Extra B 2.168606°, Paired 2.278910°.
+The separate reader checks every filled-circle forecast and gives
+six scores from outlines. Origin rows give minimum columns, offset,
+issued, scored, B tracks, time blocks, Extra B, Paired, gains
+against Extra B and H, then upper gain against Extra B. Expect
+zero wins against Extra B in each group of 15 origins.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
