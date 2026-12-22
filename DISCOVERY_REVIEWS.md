@@ -912,3 +912,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#732](https://github.com/DenisSergeevitch/whales2human/pull/732). No discovery changed. [T-732](theories/failed/depthreach.md) · The proposed direction and minimum gain both failed. No progress change.*
 
+*Reviewed 2026-12-21 in [#733](https://github.com/DenisSergeevitch/whales2human/pull/733). No discovery changed. [T-733](theories/failed/depthsign.md) · The forecast failed and only ten positive windows were observed. No progress change.*
+

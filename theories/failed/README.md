@@ -324,5 +324,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-725 · Early travel share](depthflow.md) | Error rose 0.16% across 591 starts and 0.68% across 215 later. The flag appeared only 56 and 14 times. | Match gaps close to six seconds in continuously annotated new bouts. |
 | [T-728 · Tilt and vertical travel](depthcurve.md) | 563 and 208 starts. Error fell 0.25% then 1.31% vs history. Required 2% twice. Repeating the last value won on development. | Use independently measured travel and body angle on new paired tags. |
 | [T-732 · Depth projection](depthreach.md) | Loss rose 0.51% for 501 starts. Later gain 0.18% for 192, with negative slope. | Verify pulse estimates on localized sources with independently timed movement. |
+| [T-733 · Partial depth return](depthsign.md) | Only 8/398 and 2/157 partial returns. Brier loss rose 0.31% then 1.01%. | Collect more independent excursions with returns and marked source times. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
