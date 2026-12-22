@@ -85,6 +85,10 @@ The [two-clock power check](phase-clock.md) asks a different question
 after the second click. On seven reused dates, the two periods limit a
 test of which cycle contains the next wearer start.
 
+## Which number gets its own category?
+
+The [whole-track check](../../experiments/track-roles.md) found a small timing gain even under the least favorable assignment of a single role in each section, with the original training labels and clock fixed. All 59 rapid links in the two-choice sections switch either way. Some refits permit losses under adverse evaluation choices. This leaves the joint change of rhythm open.
+
 ## Does a close pair predict the next one?
 
 Allow general clustering. After two starts 1–5 ticks apart, do the next two roles start close together more often than after longer gaps? Holding both timing distributions and the order fixed in law, [a design calculation](../../experiments/recurrence-power.md) finds at most 27.44% and 31.38% power at 5% size on two views, even optimizing disjoint forecast times for a specified contrast. This failed the 80% requirement before scoring the association. More separate encounters and a model that generates successive histories are needed.
