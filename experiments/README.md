@@ -28039,6 +28039,19 @@ Read may_windows.csv for the file-clock locators and may_summary.csv for per-fil
 
 The [post hoc click check](../theories/failed/obs403.md#click-predictions-in-all-six-cases) prints two crop views for each of six sw143a reference starts. Times are file seconds. Click offsets are milliseconds from the reference start in that crop. Expect five cases with a click within 0.7 ms in both views. At 47.4914 s neither view has one within the benchmark's 15 ms tolerance. Both detect the next four marked clicks. The original two CSVs still count coda starts only.
 
+## T-1140 Stereo measurement uncertainty
+
+[Report](../theories/failed/coda-1140.md) · [Plan](stereo-repair-plan.md). [S07](../SOURCES.md#s07-wham-clips) by Paradise et al., WhAM and the Dominica Sperm Whale Project. Use the 1,501 numbered WAVs in orrp/DSWP revision a2e5d6dd, CC BY 4.0. Verify aggregate SHA-256 69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea over binary WAV digests in numeric order. Keep inputs outside Git. No source files redistributed.
+
+Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1. Place files directly in the named input folders. From the repository root run
+
+```sh
+python -B experiments/coda_1140.py /path/to/S07
+python -B experiments/coda_1140_check.py /path/to/S07
+```
+
+Expect 717 retained stereo components and 435 repair cases. Lag sums with echo are 142 and 126. Sign sums average two signs per file, so multiply 17, 16 and 11.5 by two. Subtraction totals are 147, 148 and 117. The separate calculation shares component selection, random inputs and normalization. It recomputes lag scores, centering, repair, gain errors and subtraction independently and sorts cutoff pairs directly. All reported primary totals agree.
+
 ## Matched replies and the tag wearer
 
 [T-959](../theories/failed/matched-wearer.md) · [Plan](matched-wearer-plan.md) · [Counts before scoring and recorded outputs](matched-wearer-checks.md) · [#959](https://github.com/DenisSergeevitch/whales2human/pull/959).

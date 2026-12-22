@@ -1651,6 +1651,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [PR #1038](https://github.com/DenisSergeevitch/whales2human/pull/1038). No discovery changed. The [time-direction comparison](theories/failed/buzz-time-direction.md) on reused 2019 paired tags did not improve the recipient movement forecast when an earlier feeding buzz was added to movement histories. The past-buzz result largely repeats [#163](https://github.com/DenisSergeevitch/whales2human/pull/163) on the same data; the new impossible future cue was similarly unhelpful; no independent social-coda or verified-arrival evidence. No translation-progress check changed.*
 *Reviewed 2026-12-21 in [PR #1039](https://github.com/DenisSergeevitch/whales2human/pull/1039). No discovery changed. [Coverage audit](theories/current/coda-exit-contour.md) found three matched coda contour pairs, two not testable (one tag), sole testable pair only far-linked; insufficient for a model fit. No translation-progress check changed.*
 
+2026-12-22 · @weals-theater · [#1140](https://github.com/DenisSergeevitch/whales2human/pull/1140). No discovery changed. [T-1140](theories/failed/coda-1140.md) The comparison uses transformed backgrounds with known interventions and one masked-sample task. It establishes no second source or listener action.
+
 *2026-12-21 · @weals-theater · [#1016](https://github.com/DenisSergeevitch/whales2human/pull/1016). No discovery changed.
 [Unit pairs](theories/current/unit-pairs.md) checks a published repertoire comparison on reused dates. Agreement with duration depends on the fixed spacing scale. No independent transfer or listener evidence.*
 
