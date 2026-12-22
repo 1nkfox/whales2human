@@ -29,3 +29,12 @@ selected before predictions, and gain after restricting to representable
 positives while retaining all negatives. Overlap and unknown independence
 of recording groups preclude clip-level inference. Shared annotation and
 recording conditions may still predict worksheet rows.
+
+## After the 123/132 result
+
+As in the #1472 review, compare level alone and TL at equal proposals.
+For each local window take its higher ABAB/ABBA probability, retaining
+Other in the denominator. Rank sequences by the smaller of those two
+local scores, ties by file and index. Use 132 globally and separately
+the original TLS count per group. Report hits, distinct pairs and
+single-row splits. These are retrospective budgets.
