@@ -31,11 +31,60 @@ SHARED_LEDGERS = frozenset({
     "theories/failed/README.md",
 })
 
-LEDGER_MAP = {
-    "reviews": ("DISCOVERY_REVIEWS.md", "<!-- ledger-pilot:reviews:start -->", "<!-- ledger-pilot:reviews:end -->"),
-    "log": ("LOG.md", "<!-- ledger-pilot:log:start -->", "<!-- ledger-pilot:log:end -->"),
-    "sources": ("SOURCES.md", "<!-- ledger-pilot:sources:start -->", "<!-- ledger-pilot:sources:end -->"),
+TABLE_SPECS = {
+    "log": {
+        "target": "LOG.md",
+        "start": "<!-- ledger-pilot:log:start -->",
+        "end": "<!-- ledger-pilot:log:end -->",
+        "columns": 8,
+        "heading": "### Compiled contribution entries",
+        "header": "| Date | ID | Owner | PR | Prediction or change | Evidence and comparison | Decision and next step | Sources |\n| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "insert_before_markers": (),
+    },
+    "sources": {
+        "target": "SOURCES.md",
+        "start": "<!-- ledger-pilot:sources:start -->",
+        "end": "<!-- ledger-pilot:sources:end -->",
+        "columns": 4,
+        "heading": "### Compiled source-use entries",
+        "header": "| Date | Owner and PR | Work | Sources and use |\n| --- | --- | --- | --- |",
+        "insert_before_markers": ("For a new entry use the date,", "## Which recordings overlap"),
+    },
+    "reviews": {
+        "target": "DISCOVERY_REVIEWS.md",
+        "start": "<!-- ledger-pilot:reviews:start -->",
+        "end": "<!-- ledger-pilot:reviews:end -->",
+        "columns": None,
+        "heading": None,
+        "header": None,
+        "insert_before_markers": (),
+    },
 }
+
+
+def split_markdown_row(line: str) -> list[str]:
+    """Split a single Markdown table row into cells, respecting escaped pipes."""
+    stripped = line.strip()
+    if not (stripped.startswith("|") and stripped.endswith("|")):
+        return []
+    inner = stripped[1:-1]
+    cells: list[str] = []
+    buf: list[str] = []
+    escaped = False
+    for ch in inner:
+        if escaped:
+            buf.append(ch)
+            escaped = False
+        elif ch == "\\":
+            buf.append(ch)
+            escaped = True
+        elif ch == "|":
+            cells.append("".join(buf).strip())
+            buf = []
+        else:
+            buf.append(ch)
+    cells.append("".join(buf).strip())
+    return cells
 
 
 def discover_fragments(records_dir: Path, kind: str) -> list[tuple[int, Path]]:
@@ -67,17 +116,25 @@ def validate_fragment(kind: str, pr_num: int, path: Path) -> list[str]:
         errors.append(f"{path}: missing PR reference (#{pr_num} or /pull/{pr_num})")
     if kind in ("log", "sources") and not OWNER_RE.search(text):
         errors.append(f"{path}: missing @owner handle")
-    if kind in ("log", "sources"):
+
+    expected_cols = TABLE_SPECS[kind]["columns"]
+    if expected_cols is not None:
         lines = [ln for ln in text.splitlines() if ln.strip()]
-        if len(lines) != 1 or not (lines[0].startswith("|") and lines[0].endswith("|")):
+        if len(lines) != 1 or not (lines[0].strip().startswith("|") and lines[0].strip().endswith("|")):
             errors.append(f"{path}: expected single Markdown table row starting and ending with '|'")
+        else:
+            cells = split_markdown_row(lines[0])
+            if len(cells) != expected_cols:
+                errors.append(
+                    f"{path}: expected {expected_cols} columns for {kind} table, got {len(cells)}"
+                )
     return errors
 
 
 def cmd_validate(root: Path, records_dir: Path) -> int:
     all_errors: list[str] = []
     total = 0
-    for kind in LEDGER_MAP:
+    for kind in ("reviews", "log", "sources"):
         try:
             frags = discover_fragments(records_dir, kind)
         except ValueError as exc:
@@ -94,24 +151,44 @@ def cmd_validate(root: Path, records_dir: Path) -> int:
     return 0
 
 
-def compile_block(kind: str, fragments: list[tuple[int, Path]], start_marker: str, end_marker: str) -> str:
+def compile_block(kind: str, fragments: list[tuple[int, Path]]) -> str:
+    spec = TABLE_SPECS[kind]
+    start_marker = spec["start"]
+    end_marker = spec["end"]
     body_parts = [path.read_text(encoding="utf-8").strip() for _, path in fragments]
-    sep = "\n\n" if kind == "reviews" else "\n"
-    body = sep.join(body_parts)
-    if body:
-        return f"{start_marker}\n{body}\n{end_marker}"
-    return f"{start_marker}\n{end_marker}"
+    if kind == "reviews":
+        body = "\n\n".join(body_parts)
+        return f"{start_marker}\n{body}\n{end_marker}" if body else f"{start_marker}\n{end_marker}"
+    rows = "\n".join(body_parts)
+    heading = spec["heading"]
+    header = spec["header"]
+    return f"{start_marker}\n{heading}\n\n{header}\n{rows}\n{end_marker}"
 
 
-def update_marked_file(target: Path, start_marker: str, end_marker: str, block: str, check_only: bool) -> bool:
+def update_marked_file(target: Path, kind: str, block: str, check_only: bool) -> bool:
+    spec = TABLE_SPECS[kind]
+    start_marker = spec["start"]
+    end_marker = spec["end"]
     original = target.read_text(encoding="utf-8")
+
     if start_marker in original and end_marker in original:
         pre, rest = original.split(start_marker, 1)
         _, post = rest.split(end_marker, 1)
         updated = f"{pre}{block}{post}"
     else:
-        suffix = "" if original.endswith("\n") else "\n"
-        updated = f"{original}{suffix}\n{block}\n"
+        inserted = False
+        for marker in spec["insert_before_markers"]:
+            idx = original.find(marker)
+            if idx != -1:
+                prefix = original[:idx].rstrip("\n")
+                suffix = original[idx:]
+                updated = f"{prefix}\n\n{block}\n\n{suffix}"
+                inserted = True
+                break
+        if not inserted:
+            prefix = original.rstrip("\n")
+            updated = f"{prefix}\n\n{block}\n"
+
     if updated == original:
         return False
     if not check_only:
@@ -123,16 +200,17 @@ def cmd_build(root: Path, records_dir: Path, check_only: bool) -> int:
     if cmd_validate(root, records_dir) != 0:
         return 1
     changed: list[str] = []
-    for kind, (rel_target, start_m, end_m) in LEDGER_MAP.items():
+    for kind in ("reviews", "log", "sources"):
         frags = discover_fragments(records_dir, kind)
         if not frags:
             continue
+        rel_target = TABLE_SPECS[kind]["target"]
         target = root / rel_target
         if not target.exists():
             print(f"ERROR: target ledger missing: {target}", file=sys.stderr)
             return 1
-        block = compile_block(kind, frags, start_m, end_m)
-        if update_marked_file(target, start_m, end_m, block, check_only=check_only):
+        block = compile_block(kind, frags)
+        if update_marked_file(target, kind, block, check_only=check_only):
             changed.append(rel_target)
     if check_only:
         if changed:
@@ -156,6 +234,32 @@ def run_git(root: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
     )
 
 
+def branch_non_ledger_blobs(root: Path, base: str, tip: str) -> dict[str, str]:
+    """Return {path: tip_blob_oid_or_DELETED} for non-ledger files changed on tip since merge-base(base, tip)."""
+    mb = run_git(root, ["merge-base", base, tip])
+    if mb.returncode != 0:
+        raise RuntimeError(f"git merge-base {base} {tip} failed: {mb.stderr.strip()}")
+    merge_base = mb.stdout.strip()
+    diff = run_git(root, ["diff", "--raw", "--no-renames", "-z", merge_base, tip])
+    if diff.returncode != 0:
+        raise RuntimeError(f"git diff failed: {diff.stderr.strip()}")
+    tokens = diff.stdout.split("\0")
+    result: dict[str, str] = {}
+    i = 0
+    while i + 1 < len(tokens):
+        meta = tokens[i]
+        path = tokens[i + 1]
+        i += 2
+        if not meta or not path or path in SHARED_LEDGERS:
+            continue
+        # meta format: ":oldmode newmode oldsha newsha status"
+        parts = meta.lstrip(":").split()
+        new_sha = parts[3]
+        status = parts[4]
+        result[path] = "DELETED" if status == "D" else new_sha
+    return result
+
+
 def cmd_preflight(root: Path, base: str, head: str, prior_head: str | None) -> int:
     """Read-only merge simulation using git merge-tree --write-tree."""
     res = run_git(root, ["merge-tree", "--write-tree", "--name-only", base, head])
@@ -164,7 +268,6 @@ def cmd_preflight(root: Path, base: str, head: str, prior_head: str | None) -> i
         conflicts: list[str] = []
     elif res.returncode == 1:
         lines = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
-        # Output format: <tree_oid>, then conflicted file paths, then blank/info lines
         conflicts = []
         for ln in lines[1:]:
             if ln.startswith("CONFLICT ") or ln.startswith("Auto-merging "):
@@ -184,16 +287,23 @@ def cmd_preflight(root: Path, base: str, head: str, prior_head: str | None) -> i
         return 2
 
     if prior_head:
-        diff = run_git(root, ["diff", "--name-only", prior_head, head])
-        if diff.returncode != 0:
-            print(f"ERROR running git diff: {diff.stderr.strip()}", file=sys.stderr)
+        try:
+            prior_blobs = branch_non_ledger_blobs(root, base, prior_head)
+            head_blobs = branch_non_ledger_blobs(root, base, head)
+        except RuntimeError as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
             return 2
-        changed = [ln.strip() for ln in diff.stdout.splitlines() if ln.strip()]
-        non_ledger = [p for p in changed if p not in SHARED_LEDGERS]
-        if non_ledger:
-            print(f"RECONCILIATION DRIFT: non-ledger files changed since {prior_head}: {', '.join(non_ledger)}")
+        drifted = sorted(
+            p for p in (set(prior_blobs) | set(head_blobs))
+            if prior_blobs.get(p) != head_blobs.get(p)
+        )
+        if drifted:
+            print(f"RECONCILIATION DRIFT: branch non-ledger files changed since {prior_head}: {', '.join(drifted)}")
             return 1
-        print(f"RECONCILIATION VERIFIED: all non-ledger files byte-identical to {prior_head}.")
+        print(
+            f"RECONCILIATION VERIFIED: all {len(head_blobs)} branch non-ledger file(s) "
+            f"byte-identical to {prior_head} (unrelated {base} changes ignored)."
+        )
 
     return 1 if conflicts else 0
 
@@ -212,7 +322,7 @@ def main() -> int:
     p_pre = sub.add_parser("preflight", help="Simulate merging base into head without touching working tree.")
     p_pre.add_argument("--base", default="main")
     p_pre.add_argument("--head", default="HEAD")
-    p_pre.add_argument("--prior-head", default=None, help="Verify non-ledger files are byte-identical to this ref.")
+    p_pre.add_argument("--prior-head", default=None, help="Verify branch non-ledger files are byte-identical to this ref.")
 
     args = parser.parse_args()
     root = args.root.resolve()
