@@ -1393,3 +1393,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#928](https://github.com/DenisSergeevitch/whales2human/pull/928). No discovery changed. [Two clocks](theories/failed/clock-choice.md) share a fifth-mark forecast and the cue loses to a simpler control in Dominica. No identified listener.*
 
+*Reviewed 2026-12-21 in [#938](https://github.com/DenisSergeevitch/whales2human/pull/938). No discovery changed. [Choosing two marks](theories/failed/choice-pairs.md) fails to transfer consistently across archives. No inference about recipients.
+

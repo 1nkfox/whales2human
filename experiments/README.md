@@ -24047,3 +24047,34 @@ Use --dates for each test date. The independent checker uses
 integer timing, exact fraction counts and QR in original units.
 It checks every outcome and all six predictions within 1e−10.
 
+## Choosing two future marks
+
+[T-938 plan](choice-pairs-plan.md) · [Report](../theories/failed/choice-pairs.md)
+
+Set D to the original [DominicaCodas CSV](../SOURCES.md#s01-dominica-dialogues),
+P to [Pacific v2](../SOURCES.md#s02-pacific-codas), M to the
+[Mediterranean analysis CSV](../SOURCES.md#s782m-mediterranean-dialects)
+and G to [Galápagos](../SOURCES.md#s03-galapagos-codas).
+F and H must be two new private TSV paths outside Git.
+Both readers check SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/choice_pairs.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/choice_pairs_check.py "$D" "$P" "$M" "$G" "$F"
+python3 -IB experiments/choice_pairs.py "$D" "$P" "$M" "$G" "$H" --floor
+python3 -IB experiments/choice_pairs_check.py "$D" "$P" "$M" "$G" "$H" --floor
+```
+
+Expect 50,287 main and 50,056 floor rows across four successive blocks
+(repeat, ramp, equal, low). Each private row stores train and test ID,
+source line including header, binary outcome and seven predictions.
+Panel lines give cases, dates, strict wins, ties, support, slope and
+equal-date losses for simple history, simple with cue, stronger
+history, stronger with cue, rotated cue, date templates and prevalence.
+Gain lines compare the final cue model with each stronger control,
+reporting mean improvement, central 95% date limits, omission range
+and dates won. Miss codes 2, 4, 5 and 6 denote stronger history,
+rotation, templates and prevalence. Add --dates to print each date.
+The checker prints the number of rows and maximum absolute discrepancy
+per transfer. Use unoptimized Python so all assertions execute.
+

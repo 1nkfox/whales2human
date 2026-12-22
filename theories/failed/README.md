@@ -462,5 +462,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-915 · Majority above the first gap](trio-majority.md) | The simple count or 25 borrowed triples beat a majority rule in every direction. | Check the threshold shared between early and late comparisons. |
 | [T-923 · Four timing patterns](trio-shape.md) | The four cues beat the initial linear models in both directions. Each lost at least one Mediterranean comparison under both training choices. | Test the grid cue on fresh dates with the minimum gap fixed. |
 | [T-928 · Two clocks at mark four](clock-choice.md) | A boundary model or an empirical reference beat the cue in five of six archive transfers. | Test rules with different fifth and sixth predictions on fresh dates. |
+| [T-938 · Choosing two future marks](choice-pairs.md) | Four rule choices each lost at least one external transfer. | Check calibration against simple date templates on new recordings. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
