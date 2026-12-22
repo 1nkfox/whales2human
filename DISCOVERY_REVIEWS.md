@@ -1425,3 +1425,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048). No discovery changed. [T03 · sixth-abroad](theories/failed/sixth-abroad.md) — Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. The target is a sixth click within 300 ms, separate from W01's late slowdown and W04's length forecast.*
 
+2026-12-22 · @weals-theater · [#1095](https://github.com/DenisSergeevitch/whales2human/pull/1095). No discovery changed. [T-1095](theories/current/coda-1095.md) The later panel had one usable conflict and the proposed predictor lost to all three controls on the early panel.

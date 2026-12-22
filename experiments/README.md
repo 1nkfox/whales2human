@@ -24544,3 +24544,15 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+## Coda 1095
+
+[Which opening matches the return after an overlap?](../theories/current/coda-1095.md) · [Plan](https://github.com/weals-theater/whales2human/blob/563784c7c4b52835e5b3c9e612aa346904123a36/experiments/order-replay-plan.md)
+
+Python 3.11+. Fetch [S19A](../SOURCES.md#s19a-retagged-deployment) outside the checkout. S19A at aab40e2, dswp-2014-2016-retagged-maor-2025.csv. The repository has an Apache 2.0 license. Separate dataset terms are unclear. Set the shell variables to the paths in the stated order. Both programs check SHA-256. Original terms apply. Keep inputs outside Git.
+
+```sh
+python3 -IB experiments/coda_1095.py "$RETAG"
+python3 -IB experiments/coda_1095_check.py "$RETAG"
+```
+
+Expect summary main dev conflict 20 5 0.09922501 0.07853711 0.06688785 0.07997055 and summary main later conflict 1 1 0.04751152 0.26644829 0.01343129 0.10946839. Cases show P W A R source lines, then errors for W P zero and midpoint. Flow gives date, REC count, selected rows, tied rows and outcomes. Omit gives rival minus W. Start limits P by onset and allow removes the conservative earlier incomplete-train screen.
