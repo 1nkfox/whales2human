@@ -2,7 +2,7 @@
 
 **The IDcall table ([S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas)) adds no coda of five or more clicks to the other tables here, and nearly all of [S01](../SOURCES.md#s01-dominica-dialogues) is also in [S28V](../SOURCES.md#s28v-caribbean-repertoires).** Agreement between such tables repeats a measurement. It does not confirm it.
 
-T-NEWPR · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · @yesetsissenov, prepared with Claude Code (Claude Opus 5.6) · 2026-12-22 · [program](table_overlap.py) · [output](table-overlap.txt) · [how to repeat](README.md#table-overlap)
+T-1662 · [#1662](https://github.com/DenisSergeevitch/whales2human/pull/1662) · @yesetsissenov, prepared with Claude Code (Claude Opus 5.6) · 2026-12-22 · [program](table_overlap.py) · [output](table-overlap.txt) · [how to repeat](README.md#table-overlap)
 
 ## How a coda is recognized
 
