@@ -11,6 +11,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1401 · A shared hunting depth](shared-layer.md) | Pairs tagged on one day in warm water, several kilometres apart. Pairs taken as companions agree (+.36, p .015), apart it is not shown (+.10, p .30), and 7 pairs apart are too few to tell. For two companion pairs nothing shows they were near. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T-1376 · Does the last dive count more?](dive-memory.md) | On 43 single-tag dates neighbouring dives are alike in depth and in the silence before them, not clearly in length. Do not shuffle a whale's dives freely in companion tests. |
+| [T-1351 · Hunting together](hunt-together.md) | Whales tagged side by side hunt in the same minutes, +.39 against .00 by chance, though two of 14 pairs do not. Two far pairs do not. Find moments when only one whale could have known that the other was leaving. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
@@ -316,6 +317,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1008 · Hidden time](hidden-time.md) | Three of five timing candidates beat all controls in mean error on all nine transfers. None clears every lower bound. Test natural omissions. |
 | [T-1381 · A pressure cut or a calibration step?](coda-1381.md) | Test blind fault labels with independent timing and intact controls from one jump detector. |
 | [T-531 · Flat pressure before a dive](last-ascent.md) | Independent attachment or release times for shallow recipients. Flat pressure preceded 26 of 89 crossings at the first eligible minute. The 061c magnetic signal turns 14.85 times. Both complete warning losses survive the clock correction. Attachment remains unknown. |
+| [T-1380 · An overdue detection during a turn](coda-1380.md) | Test new synchronized pairs with verified coverage and both event orders on each date. |
 | [T-699 · Next buzz roll speed](buzz-roll.md) | Compare roll extraction on synchronized calibration recordings before testing the same forecast on new tags. |
 | [T-1261 · Which gaps vary together on later dates?](coda-1261.md) | Freeze types and obtain independent marks on new dates, testing five or more clicks under both form and call weighting. |
 | [T-705 · Return and reversal](onset-race.md) | Inconclusive, exploratory. Brier rose from .028675 to .029107. Of 46 exposed returns, 45 came from 061b. Only two dates had both exposures. Seek independent pairs with both exposures on six dates. |
