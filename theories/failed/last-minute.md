@@ -1,4 +1,4 @@
-# T-NEW · No coda in the last minute before two companions left the surface together
+# T-1405 · No coda in the last minute before two companions left the surface together
 
 **Failed: that a coda in the last minute at the surface starts a joint dive.** In 0 of 10 joint departures was a coda listed on either tag in the last 60 seconds. A random minute of the same stays gives 1.5.
 So few cases do not show that the last minute is quieter than usual (p = .19). They do show that a listed coda is not the usual last step.
@@ -8,7 +8,7 @@ When the whales left apart it was 0 of 15.
 
 **Why we asked.** [T-1384](https://github.com/DenisSergeevitch/whales2human/pull/1384) by @tutaf finds that companions often leave the surface within seconds of each other, minutes before the first sonar click. If a sound starts these dives, the last minute is the place to look.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/last-minute/plan.md)
+@Danikanik · [#1405](https://github.com/DenisSergeevitch/whales2human/pull/1405). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/last-minute/plan.md)
 · [output](../../experiments/last-minute/output.txt) · [replay](../../experiments/README.md#last-minute)
 
 ## The test
