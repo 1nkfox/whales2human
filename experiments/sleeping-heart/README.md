@@ -1,4 +1,4 @@
-# T-NNNN · The heart of a sleeping sperm whale
+# T-1773 · The heart of a sleeping sperm whale
 
 [Result](../../theories/current/sleeping-heart.md) · [Plan](plan.md) · [Saved output](results/)
 

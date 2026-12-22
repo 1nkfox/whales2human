@@ -1,10 +1,10 @@
-# T-NNNN · The heart of a sleeping sperm whale, seen in its tag
+# T-1773 · The heart of a sleeping sperm whale, seen in its tag
 
 **Every sleeping whale we could look at carries a beat of 11 to 16 a minute, and it behaves like a heart.** It is there in all 28 rests of seven tags that were kept apart, by a method built on an eighth tag. Each beat pushes the body by about a thousandth of g, in a shape that repeats. Two whales that sleep side by side at the same moment beat at different rates. The beat is not in the water pressure, not in the compass of the tag, and it does not run on at that rate when the whale is awake. A paper of 2026 calls the heart rate of diving sperm whales unknown. We found no earlier measurement. **This is indirect.** It is a push on the skin and no electrocardiogram, on five whales, by one method on one kind of tag.
 
 ![Push on the body in 40 s of a rest, and the rate of every rest by tag](../../experiments/sleeping-heart/results/heart.png)
 
-2026-12-23 · planned on held-out tags · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Plan](../../experiments/sleeping-heart/plan.md) in [420b947](https://github.com/boris-timofeenko/whales2human/commit/420b9474f11f9ee1207f3b4398e4eeb3ba92a4a6), after one tag and before the other seven were looked at · [Output](../../experiments/sleeping-heart/results/)
+2026-12-23 · planned on held-out tags · @boris-timofeenko · [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773) · follows [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Plan](../../experiments/sleeping-heart/plan.md) in [420b947](https://github.com/boris-timofeenko/whales2human/commit/420b9474f11f9ee1207f3b4398e4eeb3ba92a4a6), after one tag and before the other seven were looked at · [Output](../../experiments/sleeping-heart/results/)
 
 ## Why look
 
