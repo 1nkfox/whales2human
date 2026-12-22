@@ -56,4 +56,4 @@ We first run everything with whales of different dates only. That shows how larg
 
 ## Outcome, 2026-12-22
 
-**Inconclusive.** Scored once with the files as released: +0.185 on four dates, +0.278 needed. After the score we found a sign error in one tag of the main sample and two of the others ([compass repair](https://github.com/abarsegov/whales2human/blob/claude/compass-repair/discoveries/compass-repair.md)). It can be repaired in two ways, one stays below the limit (+0.250 of +0.293) and one passes (+0.485 of +0.309). We cannot tell which is right, so the verdict stays. See the [result](../../theories/current/tagged-course.md).
+**Inconclusive.** Scored once with the files as released: +0.185 on four dates, +0.278 needed. After the score we found a sign error in one tag of the main sample and two of the others ([compass repair](https://github.com/DenisSergeevitch/whales2human/pull/1613)). It can be repaired in two ways, one stays below the limit (+0.250 of +0.293) and one passes (+0.485 of +0.309). We cannot tell which is right, so the verdict stays. See the [result](../../theories/current/tagged-course.md).

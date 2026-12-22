@@ -1,4 +1,4 @@
-# NEW · Do two tagged whales that hunt at the same time swim the same way?
+# T-1614 · Do two tagged whales that hunt at the same time swim the same way?
 
 **We cannot say yet.** On seafloor recorders in the Atlantic, whales that hunt at the same time [share a course](https://github.com/DenisSergeevitch/whales2human/pull/1254). We looked for the same with compass tags on named whales off Dominica. Paired whales pointed the same way a little more than strangers do, but four dates could not show it.
 **The answer hangs on one tag with a broken compass.** Repaired one way the test fails to pass, repaired the other way it passes clearly.
@@ -15,7 +15,7 @@ For every minute in which both whales are below 100 m we compare where their bod
 | Repaired, if the magnetometer is wrong | +0.250 (-0.11 to 0.55) | +0.293 | .09 |
 | Repaired, if the accelerometer is wrong | +0.485 (0.31 to 0.62) | +0.309 | .0008 |
 
-The last two rows came after the score and have no vote. [Three tags of April 2014](https://github.com/abarsegov/whales2human/blob/claude/compass-repair/discoveries/compass-repair.md) have a sign error in one sensor. The records fit the Earth's field after either repair, but the whale is a mirror image in one of them, with another course.
+The last two rows came after the score and have no vote. [Three tags of April 2014](https://github.com/DenisSergeevitch/whales2human/pull/1613) have a sign error in one sensor. The records fit the Earth's field after either repair, but the whale is a mirror image in one of them, with another course.
 
 ## Pair by pair
 
