@@ -24740,6 +24740,35 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Time within a feeding minute
+
+The frozen plan records the original script name. Use the renamed script below for this test.
+
+[T-878](../theories/failed/buzz-second.md) · [Plan](buzz-second-plan.md).
+Download the original [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+Manuscript_mtab_etab.Rd and [S101B](../SOURCES.md#s101b-buzz-tables)
+Data Sheet 1 ZIP intact. Set M and Z to those paths outside the clone.
+No manual matching. The script checks both SHA-256 values. Tested in
+an isolated Python 3.14.6 environment. Set V to a new environment path.
+
+```sh
+python3 -m venv "$V"
+"$V/bin/python" -m pip install rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0 scipy==1.18.1
+"$V/bin/python" -IB experiments/feeding_minute_timing.py "$M" "$Z" --details
+```
+
+The rdata POSIXct warnings leave Unix seconds. The code checks time
+spacing and recording origins. Read the first block for the primary
+result. Expect 358 training rows. For 182 and 186 expect 78 and 112
+test rows. History → added time MAE in metres is 17.193419 → 17.417198
+and 19.317409 → 19.611087. Subsequent blocks refit after changing the
+guard or the clock. Keep details private. A_bin and B_boundary are R
+row names, csv_line counts the header as 1, t_ms is UTC in milliseconds,
+r is centered fractional position, y and predictions are signed changes
+in metres. rotloss averages absolute losses on substitute times. A
+singleton has no substitute. For subset summaries keep the original
+donor pools.
+
 ## Two opening changes
 
 [T-850](../theories/failed/two-opening-changes.md) · [Plan](two-opening-changes-plan.md).
