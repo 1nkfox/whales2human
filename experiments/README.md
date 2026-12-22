@@ -29692,6 +29692,31 @@ Neighbors, count and order give .073849, .055985 and .057770.
 On 149 different-endpoint cases the last two give .175503 and
 .185803. The separate program checks 2,022 rows.
 
+## Coda 1393
+
+[Report](../theories/failed/coda-1393.md) · [Plan](https://github.com/weals-theater/whales2human/blob/162de10b1a65d19786303d0564f1a6a2a53a23a5/experiments/swss-relative-clocks-plan.md)
+
+Use Python 3.11+ standard library from the repository root. Keep all inputs and outputs outside Git. Set CLICKS to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt linked from revision f35af43 of the Marques supplement, D to an existing scratch directory. Both implementations check SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. The field teams collected the original observations. Separate dataset terms unclear.
+
+Manual check of the fixed schedule constants, minutes after midnight, in printed order:
+
+- [S174G](../SOURCES.md#s174g-gulf-trio), SWSS Year 1 edited by Jochens and Biggs, [PDF pp. 21, 44, 53](https://espis.boem.gov/final%20reports/3041.pdf#page=53), SHA-256 `d63abe59950191c69c88b3d9500b35614ffcc755d3626155e0e7b362204ed8e3`. For 11 September 2002 in Table 3.2.4 use the first three placement entries, 614, 628 and 633. Table 3.2.2 supplies tag order, device numbers and durations. Mapping the two tables by order is an assumption.
+- [S400M](../SOURCES.md#s400m-air-gun-timing), [Madsen et al., Table I, PDF p. 3](https://www.marinebioacoustics.com/files/2006/Madsen_et_al_2006b.pdf#page=3). Use the author copy linked for T-1001. Its SHA-256 `acc07b885ddac8ec626812aa696022c7553ef245f166c5e9aa1695dda9b4b113` differs from the other host's copy in the ledger. Read tag-on minutes 613, 628 and 634 for 254a/b/c. Use 736 and 860 as the printed exposure boundaries in each list. Researcher and publisher terms apply. [S180C](../SOURCES.md#s180c-gulf-clocks) supplies context only via T-400 and T-1001.
+
+```sh
+python3 -IB experiments/coda_1393.py "$CLICKS" > "$D/start-main.log"
+python3 -IB experiments/coda_1393_check.py "$CLICKS" > "$D/start-check.log"
+grep '^pair ' "$D/start-main.log" | diff -u "$D/start-check.log" -
+grep -E '^(extent|sum|example a b)' "$D/start-main.log"
+```
+
+Expect 24 matching pair lines and an empty diff. The main script selects by interval slices and searches forward. The check counts runs and constructs sets of eligible anchors by searching backward from B. They share the same source, manually inspected constants and rules.
+
+- Extent gives tag, rows, distinct times, first, last and span in nanoseconds.
+- Pair gives mode, anchor tag, other tag, total candidate anchors on the first tag, eligible anchors, both positive, field only, article only and neither.
+- Example gives tags, sole positive schedule, anchor time and delays to the next later candidate on each clock, in nanoseconds. A delay of −1 means none remains.
+- Sum gives mode and the final five count fields. Expect base 1840 1374 65 80 321. The main script additionally checks invariance of the nominal results to adding 300 minutes throughout both schedules. The early and late settings change both relative offsets by −30 and +30 seconds. Outside omits contact with the printed exposure window at nominal offsets.
+
 ## Full train window
 
 [T-727](../theories/failed/full-train-window.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
