@@ -21,7 +21,7 @@ def go(name, tags, **kw):
 
 
 def subset(keep):
-    """The scores and ends of the planned test, with only some clicks of the range counted."""
+    """Everything rebuilt, axis and ends included, from some of the clicks."""
     return K.build(cs, x, owner, use=keep)
 
 
@@ -99,6 +99,15 @@ u6 = []
 for t, b in zip(K.PRIMARY, base):
     u6.append(K.Tag(b.coda, b.bout, np.maximum(before[who == t], 0), b.s))
 go("6 depth 60 s earlier", u6)
+
+print("5 and 6 with the axis, ends and range of the planned test kept: share in the middle of the range clicks that remain")
+speed = np.array([abs(c["speed"]) < .2 for c in cs])
+for t, b, r in zip(K.PRIMARY, base, main["tags"]):
+    mid = K.middle(b.u())
+    own = [cs[o] for o in b.coda]
+    for name, m in (("only 1+1+3", np.array([c["type"] == "1+1+3" for c in own])), ("no overlapping coda", clean[b.coda]), ("slow depth change", speed[b.coda])):
+        q = r["R"] & m
+        print(f"   {t} {name}: {mid[q].mean():.3f} of {q.sum()} clicks, {len(set(b.coda[q]))} codas" if q.any() else f"   {t} {name}: none")
 
 auto = {int(r["codanum"]): (r["autovbycoda"], r["handv"]) for r in K.table(root, "S58B/codasp.csv")}
 print("7 labels of codas: automatic / manual")
