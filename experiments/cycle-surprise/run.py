@@ -196,3 +196,16 @@ for w in ids:
     print('animal',w,len(ids[w]),fmean(ids[w]))
 summarize('id',losses)
 forecast('return')
+
+print('equal-id',fmean(fmean(v) for v in ids.values()))
+for drop in sorted({w for _,w,_ in values}):
+    kept = []
+    for (dt,w,k),y in sorted(values.items()):
+        if w==drop:
+            continue
+        pool = [(u,v) for (s,u,h),v in values.items() if h==k and u!=drop and distant(dt,s)]
+        own = [v for u,v in pool if u==w]
+        group = [v for u,v in pool if u!=w]
+        if own and group:
+            kept.append((dt,np.abs(np.array([median(group),median(own)])-y)))
+    summarize('without-'+drop,kept)

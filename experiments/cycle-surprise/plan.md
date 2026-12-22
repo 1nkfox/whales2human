@@ -96,3 +96,10 @@ Count ID wins by mean paired cell error difference within ID.
 5151 and two of four ID gains, delete each ID in turn from both reference
 and evaluation and rebuild all eligible comparisons. Same scoring.
 Also report equal-ID means of original cell gains. No new success rule.
+
+2026-12-22 post-score diagnostic. The return comparator already counted
+post-end starts. To isolate any second-role contribution since D began,
+replace its last two count features (C start through D end and D end
+through landmark, keeping surprise) by the count in (C start,D start].
+Compare this base to adding presence alone and adding both original
+cues on the same 630 rows. Same ridge, split and date score. Secondary only.
