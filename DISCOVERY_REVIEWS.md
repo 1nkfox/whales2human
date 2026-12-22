@@ -1045,3 +1045,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#860](https://github.com/DenisSergeevitch/whales2human/pull/860). No discovery changed. [T-860](theories/current/companion-lists.md) measures companion list overlap in reused metadata without identifying an actual receiver.*
 
+*Reviewed 2026-12-21 in [#863](https://github.com/DenisSergeevitch/whales2human/pull/863). No discovery changed. The [same-whale check](theories/current/depth-device.md) lacked a sufficient depth forecast gain on the original instrument. Transfer is unresolved.*
+

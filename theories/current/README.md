@@ -157,5 +157,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-842 · Two dates within code](fixed-code-budget.md) | Sample independently assigned callers on common dates to separate IDN and calendar effects. |
 | [T-843 · Disjoint peers](disjoint-peers.md) | Repeat with blinded endings and source assignments on independent continuous audio. |
 | [T-860 · Companion lists](companion-lists.md) | Compare independently observed rosters and matched recording effort on new dates. |
+| [T-863 · Two devices and one depth forecast](depth-device.md) | Find a within-device gain on new deployments with exactly timed buzz starts before testing its transfer. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
