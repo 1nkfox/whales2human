@@ -75,12 +75,12 @@ The format extends [T-1090's table](far-groups-codas.csv). For 19 July its 721 c
 
 | Loudness over the noise | 0–2 directions in the minute | 3–5 | 6 or more |
 | --- | --- | --- | --- |
-| 6–12 dB | 0.13, 0.41 | 0.08, 0.37 | 0.02, 0.20 |
-| 12–18 dB | 0.54, 0.80 | 0.36, 0.70 | 0.20, 0.54 |
-| 18–24 dB | 0.77, 0.90 | 0.55, 0.79 | 0.40, 0.77 |
+| 6–12 dB | 0.14, 0.41 | 0.08, 0.38 | 0.03, 0.25 |
+| 12–18 dB | 0.56, 0.81 | 0.38, 0.76 | 0.21, 0.58 |
+| 18–24 dB | 0.76, 0.90 | 0.64, 0.82 | 0.40, 0.78 |
 
 - **Click counts and gaps are often incomplete.** The table is better for when and from where than for coda types. For rhythm, take loud rows in quiet minutes and expect some broken ones.
-- By encounter, at 12 dB or more, found with every click: 19 July 0.68, 31 July 0.59, 18 September 0.49, 16 July 0.35, 28 October 0.29.
+- By encounter, at 12 dB or more, found with every click: 19 July 0.68, 31 July 0.59, 18 September 0.50, 28 October 0.38, 16 July 0.36. Version 0.1 gave 0.29 for 28 October, because some of the codas hidden there were chosen by the wrong scores.
 - T-1090's test, which hides one perfect click on all hydrophones, gives 0.95, 0.73 and 0.39 at 12–18 dB. It is too kind, because real clicks differ between hydrophones.
 - Even the real ones are flattered. They come from codas that the detector had found.
 
