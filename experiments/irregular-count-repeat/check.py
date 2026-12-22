@@ -116,6 +116,17 @@ def main():
         assert outcome == ((row["b"], row["y"]) if "y" in row else None)
         np.testing.assert_allclose(row["features"], features, atol=1e-9)
         assert abs(row["cue"] - cue) < 1e-9
+    groups = primary["load"](args.input)
+    ambiguity = primary["disputes"](groups)
+    for row in details["issued"]:
+        marks = groups[row["rec"]]
+        a = next(c for c in marks if c.row == row["a"])
+        cut = RELEASE.get(row["rec"][:6], float("inf")) - 30
+        prefix = [c for c in marks if c.start <= row["time"] + EPS]
+        full = primary["issue"](a, marks, ambiguity, cut)
+        masked = primary["issue"](a, prefix, ambiguity, cut)
+        assert masked == full
+        assert masked[1]["features"] == row["features"]
     scored = details["predictions"]
     for day in sorted({r["date"] for r in scored}):
         train = [r for r in scored if r["date"] != day]
