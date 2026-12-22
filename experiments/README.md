@@ -13377,6 +13377,41 @@ indicator, earlier high, non-increasing last stroke count flag, target,
 probabilities, cue propensity q and gain. The checker should match 1,494
 rows and bound savings near .002652. Omit --cases for summaries only.
 
+## T-1285 Transfer to earlier deployments
+
+[Plan](effort-transfer-plan.md) · [Results and sample flow](../theories/failed/effort-transfer.md)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) for training only
+· [S148M](../SOURCES.md#s148m-norwegian-minute-records) for transfer only.
+Tested with Python 3.14.9 on Linux. Run from the repository root. No manual
+joins or R execution. Both readers check source hashes. `rdata` uses numeric
+UTC seconds and prints two expected POSIX class warnings per release.
+
+```sh
+set -eu
+D="$(mktemp -d)"
+TRAIN="$D/Supplementary_data.Rdata"
+TEST="$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$TRAIN"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$TEST"
+python3.14 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 pandas==3.1.2 numpy==2.5.5 xarray==2026.12.0
+"$P" -I experiments/test_effort_transfer.py
+"$P" -I experiments/effort_transfer.py "$TRAIN" "$TEST" --details > "$D/matches.txt"
+"$P" -I experiments/check_effort_transfer.py "$TRAIN" "$TEST" < "$D/matches.txt"
+"$P" -I -c 'from pathlib import Path; import sys; print("\n".join(s for s in Path(sys.argv[1]).read_text().splitlines() if not s.startswith("match ")))' "$D/matches.txt"
+```
+
+Expect 13 tests, 2,375 training minutes, 1,354 test minutes, 127 verified
+contrasts and `transfer verdict RETIRE`. Matched MSE C/F/H = 4.682661 /
+5.092525 / 3.894224. Keep `$D/matches.txt` private. Each `match` line gives
+B tag, marked B/A and zero B/A positions (one-based `mtab` order), followed
+by marked-minus-zero differences for actual strokes, C, H, B five minutes
+earlier and B one minute earlier. F adds one to C; it loses if the observed
+difference minus C is below 0.5. The checker independently reconstructs the
+primary contrasts, not the sensitivity runs. The 2019 five-minute diagnostic
+uses the original four held-out folds, not the transfer split.
+
 ## T-1285 Within-dive strokes
 
 [Plan](buzz-effort-rank-plan.md) · [Result](../theories/failed/buzz-effort-rank.md)
