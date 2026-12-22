@@ -2051,3 +2051,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1265](https://github.com/DenisSergeevitch/whales2human/pull/1265). No discovery changed. [Buzz timing](theories/failed/buzz-retrace.md) lost to the second whale's own history on four reused deployments overall. The listener stage remains open.*
 
+*Reviewed 2026-12-22 (PR pending). [W04](discoveries/fourth-click.md) is extended and its counts are unchanged. On other Caribbean dates a [quick fifth click](discoveries/fourth-click-fifth.md) separates the sharp openings that reach seven (10/15) from those that stop (2/20 after a slow one). The Pacific is unresolved. No progress check is claimed.*
