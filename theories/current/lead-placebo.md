@@ -17,6 +17,8 @@ once on the May 2018 tags (S04, 248 starts).
 [`ec374e61`](https://github.com/DenisSergeevitch/whales2human/pull/865/commits/ec374e612ad722e4375e7b099f8fdf90526c67ab) ·
 Owner @YevgeniyMovsesov, [PR #865](https://github.com/DenisSergeevitch/whales2human/pull/865).
 
+**Range audit, 22 December 2026.** The lead of the heard onset is [fragile](lead-placebo-interval.md): its range becomes 1.02–2.39 instead of 1.12–2.19, and chance reaches a lead this clear in 3 to 6% of planted worlds where dates or whales differ. The frozen verdict below is kept as scored.
+
 **In short.** On S19A the heard onset beat the placebo (HR ratio 1.57, 1.12–2.19), but an unheard
 onset still carried most of the association. On May 2018 the frozen comparison was
 **inconclusive** (1.76, 0.82–3.69). The post hoc S19A story (symmetric bunching within 0.5 s plus

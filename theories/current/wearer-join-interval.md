@@ -45,7 +45,7 @@ The likely reason is the uneven dates. One of them, 2 March 2015, holds 378 of t
 
 - **T-737 stays *supported*.** Its frozen verdict uses this range only to refute.
 - **The comparison with remote recordings is unchanged.** Their range, 0.69–1.76 ([T-1068](remote-join.md)), still lies below ours. [T-1081](listener-rule.md) explains why the two are not like for like.
-- **Other pages use the same kind of range.** We rescored none of them. [T-865](lead-placebo.md) had already grouped its own ratio by whale, and its range widened from 1.12–2.19 to 1.06–2.31. Look first at ranges that end close to 1.
+- **Other pages use the same kind of range.** We rescored only [T-865](lead-placebo-interval.md), whose lead of the heard coda turns out fragile (1.02–2.39 instead of 1.12–2.19). Look first at ranges that end close to 1.
 
 ## Limits
 
