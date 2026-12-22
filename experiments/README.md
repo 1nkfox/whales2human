@@ -13730,6 +13730,24 @@ Both generations measure strokes per minute. Use only known buzz
 start counts or flags. The historical audit has a different denominator
 and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
+## T-1286 Which tag starts a feeding buzz?
+
+[Result](../theories/failed/buzz-side.md) · [Plan](buzz-side/plan.md)
+· [Inputs, environment and misses](buzz-side/README.md)
+
+Use the original S148M and S160W files in an external folder D.
+
+```sh
+python3 -I experiments/buzz-side/score.py "$D" --details "$D/cases.csv"
+python3 -I experiments/buzz-side/check.py "$D" "$D/cases.csv"
+python3 -I experiments/buzz-side/audit.py "$D"
+```
+
+Expect RETIRE. Of 1,121 paired windows, 510 had one marked tag.
+Side loss was .443092 with the update vs .434510 for own history.
+The checker compares all 8,968 probabilities. The audit finds 263
+transitions shared by the before and after comparisons.
+
 ## T-1230 Running feeding history
 
 [Report](../theories/current/buzz-history.md) · [plan](buzz-history/plan.md)

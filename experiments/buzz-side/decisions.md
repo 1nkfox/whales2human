@@ -1,4 +1,6 @@
-# T-1286 · Decisions before evaluation
+# T-1286 · Decision log
+
+## Before evaluation
 
 - 2026-12-22 · @storozhukkk with OpenAI Codex · [#1286](https://github.com/DenisSergeevitch/whales2human/pull/1286).
   [Plan 355367cd5](plan.md) was the first commit and was pushed before
@@ -32,3 +34,8 @@
   the weight on the recipient's own flag. The pre and target comparisons
   can reuse the very same transitions two rows apart. Recount using
   source time indices. These checks cannot promote the result.
+- The [audit](audit.py) found a best loss of .442204 versus H's
+  .434510, exact agreement of conditional predictions to 1e−12
+  in log odds and 263 repeated transitions. A further descriptive
+  split isolated 287 singles with one flag in the cue pair. F still
+  lost to H. No rule or primary score changed.
