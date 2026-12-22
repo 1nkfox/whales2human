@@ -10,11 +10,14 @@ and prints:
    request that has several scored rows (keep its first, keep its last);
 2. the abstention rate with rows 78 and 115 reclassified, as their verdicts
    begin "Inconclusive" and the plan counts those as abstentions;
-3. which rows state a pass bar and which state a significance level;
+3. which rows state a pass bar, which label a p value, which give a null
+   tail in other words and which state a significance level;
 4. the keyword tally of the "Decision and next step" cell, with its keywords;
 5. the plan's second abstention share as far as the log allows, and a
    keyword proxy for it.
 
+Section 3's last four counts come from reading all 112 scored rows in full
+after the third review; each quotation is checked against its row.
 Sections 4 and 5 are substring counts over free text. They are published so
 that a reader can check them, not because they are reliable classifications.
 
@@ -35,11 +38,35 @@ RECLASSIFIED = {78: "abstained", 115: "abstained"}  # verdicts that begin "Incon
 # A stated pass bar: the row says what the result had to reach.
 BAR = re.compile(r"\b(required|needed|floor|limit|minimum)\b"
                  r"|\b\d[\d.]*\s*(ms|%|points?|bits?)?\s*target\b|\bmissed\s+\.?\d", re.I)
-# A stated significance level or test result.
+# A labelled p value. This pattern is not a search for significance levels: it cannot
+# see "a shuffle 95th percentile" or "tail 492/1,000". See LEVEL_STATED below.
 # A p value written with or without an operator, as a decimal or as a tail count:
 # "p = 0.368", "p 0.068", "shuffle p .915", "p 20/63". The first version required an
 # operator and found one row; the second review found the other four.
 LEVEL = re.compile(r"\bp\s*[=<>≈≤]?\s*(?:0?\.\d+|\d+\s*/\s*\d+)|\balpha\b|α|significan", re.I)
+
+# Read in full after the third review: both cells of every one of the 112 scored rows,
+# for a null tail or a significance level in any wording. (row, pull request, quotation).
+# A null tail given as a number, without the label "p".
+TAIL_UNLABELLED = [
+    (28, "6", "Local rotation tail 492/1,000"),
+    (39, "95", "Older window tail .042 became .194 across six comparisons"),
+    (56, "129", "1/999 when preserving available labels"),
+    (85, "199", "Shifts tied or beat actual marks on 25.4% and 10.1% of offsets"),
+    (114, "30", "Shift tail .500"),
+    (133, "294", "lower tail .2268"),
+    (135, "189", "349/1,000 as good"),
+]
+# A tie with the null said in words, with no number.
+TAIL_IN_WORDS = [(134, "388", "ties every within-recording shuffle")]
+# The scored comparison is set against a percentile of its own null: a stated level.
+# (row, pull request, level, quotation). The plan of #189 requires the gain to exceed
+# the shuffle 95th percentile, which is a one-sided 5% level.
+LEVEL_STATED = [(135, "189", 0.05, "vs a shuffle 95th percentile of +0.0010")]
+# A secondary check set against a percentile of a null, from which no single level
+# follows: the plan of #71 requires each of eight same-whale differences to lie below
+# the 10th percentile of the different-whale differences.
+LEVEL_SECONDARY = [(88, "71", "tie at the 10th percentile")]
 
 # The BAR keyword matches, read one by one after the second review. A keyword match
 # is not a pass bar: some name a sample-size floor or another requirement.
@@ -185,11 +212,34 @@ def main():
     for label, prs in BAR_READ.values():
         print(f"     read by hand, {label}: {len(prs)} (" + ", ".join("#" + pr for pr in prs) + ")")
     print("   Rows without a keyword were not read for bars, so the first count is neither a total nor a lower bound.")
-    print(f"   state a p value: {len(levels)}"
+    print(f"   label a p value: {len(levels)}"
           + (" (" + ", ".join("#" + r["pr"] for r in levels) + ")" if levels else ""))
-    stated = [r for r in levels if re.search(r"\balpha\b|α|significan", full[r["idx"]][5] + " " + full[r["idx"]][6], re.I)]
-    print(f"   state a significance level to compare it with: {len(stated)}")
-    print("   Neither a pass bar nor a reported p value is a significance level, so 0.05 is not the chance of passing.")
+    scored_idx = {r["idx"] for r in scored}
+    for name, items in (("TAIL_UNLABELLED", TAIL_UNLABELLED), ("TAIL_IN_WORDS", TAIL_IN_WORDS),
+                        ("LEVEL_STATED", LEVEL_STATED), ("LEVEL_SECONDARY", LEVEL_SECONDARY)):
+        for item in items:
+            idx, pr, quote = item[0], item[1], item[-1]
+            assert idx in scored_idx and rows[idx]["pr"] == pr, (name, idx)
+            assert quote in full[idx][5] + " " + full[idx][6], (name, idx)
+    print(f"   read in full after the third review, all {len(scored)} scored rows, for a null tail or a level in any wording:")
+    print(f"     give a null tail as a number without the label 'p': {len(TAIL_UNLABELLED)} ("
+          + ", ".join("#" + pr for _, pr, _ in TAIL_UNLABELLED) + ")")
+    print(f"     say in words that the result ties its null: {len(TAIL_IN_WORDS)} ("
+          + ", ".join("#" + pr for _, pr, _ in TAIL_IN_WORDS) + ")")
+    print(f"     state a significance level for the scored comparison: {len(LEVEL_STATED)} ("
+          + ", ".join(f"#{pr} at {a:g}: \"{q}\"" for _, pr, a, q in LEVEL_STATED) + ")")
+    print(f"     set a secondary check against a percentile of a null, with no single level: {len(LEVEL_SECONDARY)} ("
+          + ", ".join(f"#{pr}: \"{q}\"" for _, pr, q in LEVEL_SECONDARY) + ")")
+    e_stated = sum(a for _, _, a, _ in LEVEL_STATED)
+    n_assumed = len(scored) - len(LEVEL_STATED)
+    pos_stated = sum(1 for idx, _, _, _ in LEVEL_STATED
+                     if "positive" in (classes[idx]["class"], classes[idx]["second_pass"]))
+    print(f"   E from stated levels only, as the plan asks: {e_stated:.2f} from {len(LEVEL_STATED)} test, "
+          f"with {pos_stated} positive in either pass")
+    print(f"   E with {ALPHA} assumed for the other {n_assumed}: {e_stated:.2f} + {ALPHA * n_assumed:.2f} "
+          f"= {e_stated + ALPHA * n_assumed:.2f}, unchanged")
+    print(f"   For those {n_assumed} rows neither a pass bar nor a reported tail is a significance level, "
+          "so 0.05 is not their chance of passing.")
     print("   E is therefore an illustration of scale, not a count expected by chance.")
 
     print("\n4. Keyword tally of the 'Decision and next step' cell, all 143 rows")
