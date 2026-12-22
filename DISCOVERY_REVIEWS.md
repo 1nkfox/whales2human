@@ -1217,6 +1217,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#884](https://github.com/DenisSergeevitch/whales2human/pull/884). No discovery changed. [Crossing time recovery](theories/current/buzz-cross-time.md) shows what a derived table preserves on shared recordings. It needs a later minute and establishes no listener response.*
 
+*Reviewed 2026-12-22 by @ERuban in [#1368](https://github.com/DenisSergeevitch/whales2human/pull/1368). No discovery changed. [Buzz order](theories/current/buzz-leads.md) tests the resolution of feeding records, not coda order or a listener response.*
+
 *Reviewed 2026-12-21 in [#885](https://github.com/DenisSergeevitch/whales2human/pull/885). No discovery changed. [Repeating changes](theories/failed/scale-overlap.md) lost to matched forecasts on both archives.*
 
 *Reviewed 2026-12-21 in [#886](https://github.com/DenisSergeevitch/whales2human/pull/886). No discovery changed. [T-886](theories/current/sixth-code.md) conditions on six marks, tests only catalogue labels and has too few Dominica cases for a transfer decision. The true assignment fell behind one alternative in both collections. Retire the advantage of the observed assignment after nested selection. Timing in general remains open.*
@@ -2207,5 +2209,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1366](https://github.com/DenisSergeevitch/whales2human/pull/1366). No discovery changed. The [coherent donor-history control](theories/failed/buzz-coherent-shifts.md) failed: 1,542 reused decisions, joint 36.998080 → 37.072676 m with latest flag, 188/200 displaced histories at least actual. No progress check moved.*
 
+*Reviewed 2026-12-22 in [#1367](https://github.com/DenisSergeevitch/whales2human/pull/1367). No discovery changed. [Shared sonar](theories/failed/received-run.md) worsened error across possible listeners. The source remains unresolved. Progress unchanged.*
 
 *Reviewed 2026-12-22 in [#1405](https://github.com/DenisSergeevitch/whales2human/pull/1405). No discovery changed. [Last minute before leaving together](theories/failed/last-minute.md) finds no listed coda in the last 60 s before any of 10 joint departures from the surface (1.5 by luck, p .19). Codas follow within two minutes in 9 of 10, against 0 of 15 when the whales leave apart, an unplanned lead on reused dates. No progress check moves.*
