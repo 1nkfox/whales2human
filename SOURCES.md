@@ -866,6 +866,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#844](https://github.com/DenisSergeevitch/whales2human/pull/844) | [T-844](theories/current/coverage-risk.md) | Reuse [S01](#s01-dominica-dialogues) Sharma et al. DominicaCodas.csv keys 1–4930, Unit, Date and CodaType excluding NOISE. Exact reference subset counts and independent subset inversion, no rows distributed. |
 | 2026-12-21 | @weals-theater · [#869](https://github.com/DenisSergeevitch/whales2human/pull/869) | [T-869](theories/failed/edge-tolerance.md) | Reuse [S01](#s01-dominica-dialogues) historical keys 1–4930 and [S782M](#s782m-mediterranean-dialects) dates, unit or area, click counts and intervals. Bound normalized edge alignment under timestamp shifts. No source rows redistributed. |
 | 2026-12-21 | @weals-theater · [#870](https://github.com/DenisSergeevitch/whales2human/pull/870) | [T-870](theories/current/edge-budget.md) | Reuse [S01](#s01-dominica-dialogues) historical keys with [S82R](#s82r-recording-identifiers) REC, and [S782M](#s782m-mediterranean-dialects) analyzed codas. Timing, dates and file groups for exact subsampling. No data redistribution. |
+| 2026-12-21 | @weals-theater · [#873](https://github.com/DenisSergeevitch/whales2human/pull/873) | [T-873](theories/current/shared-order.md) | Reuse [S01](#s01-dominica-dialogues) historical keys and [S782M](#s782m-mediterranean-dialects) Hellenic dates and positive click gaps. Permute shared target intervals and recompute reference matching. No raw rows shared. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4819,6 +4820,8 @@ probabilities. No raw rows or coordinates are distributed.
 [T-869](theories/failed/edge-tolerance.md) uses survey area, dates and intervals to bound timing sensitivity. No original data or coordinates shared.
 
 [T-870](theories/current/edge-budget.md) compares reduced sets of earlier reference calls using the original area and file identifiers. No coordinates or data rows shared.
+
+[T-873](theories/current/shared-order.md) uses earlier Hellenic fives and later sixes to isolate the order of the three intervals common to both windows. No coordinates or data rows shared.
 
 ## S892R Individual clocks
 
