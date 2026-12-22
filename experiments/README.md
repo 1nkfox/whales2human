@@ -36539,3 +36539,14 @@ python3 -I experiments/wearer_heard_type_check.py "$D/retagged.csv"
 
 Expect 155 opportunities in 8 groups, pooled gain −0.02857 bits, shuffle p 0.6187, placebo +0.04289 and `VERDICT FAIL`. The second command adds `--runs 400` for the figures below (about 10 min) and prints full-rule power 0.00, 0.07, 0.49 at planted copy rates 0.05, 0.10, 0.20 and, post hoc, 0.88 and 0.98 at 0.30 and 0.40 (seed fixed). The `--posthoc` flag screens the five opportunities whose X is also credited to another wearer and expects −0.02070 bits on 150, shuffle p 0.5747. The check prints `opps 155 X==H 81 X==P 123` from separate code. The `--counts` flag prints groups and counts only.
 
+## Stereo separation under frequency reweighting
+
+[T02 report](../theories/current/stereo-bands.md) · [Plan](stereo-bands-plan.md) · [Retrospective extension](stereo-bands-rotation.md) · [Bounds](stereo-bands-checks.md) · @ZabelinK with OpenAI Codex
+
+Use CPython 3.13 with NumPy 2.5.5 and SciPy 1.18.1. Set D to the directory holding all 219 [S07](../SOURCES.md#s07-wham-clips) WAV files under `S07/` and the [S19A](../SOURCES.md#s19a-retagged-deployment) table under `S19A/` as in [the pinned manifest](stereo-caller-label.sha256). The same table named `retagged.csv` is also accepted. No download, output files or network required by the script. From the repository root with assertions on run
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 -I -B experiments/stereo_bands.py "$D"
+```
+
+Check the synthetic controls before the measured counts. At 3 ms, budget 3, J737 gives 29 full and 22 opening, J548 gives 13 and 7. A switch tuple lists zero-based gain indices in lexicographic low, unity, high order, gap in doubled ticks and minimum weighted correlation. The counts under one common weighting use fixed original acceptance. The last table gives rotation bounds. Filter to `omitted=all` for the whole deployment. Omitted labels with more than a REC name describe retrospective credit or roster changes in the report.
