@@ -405,5 +405,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1043 · First-click receiver calibration](sensor-bias.md) | Median paired gains were −0.069 dB on 7 series and +4.039 dB on 12 series from the same date. | Test independent recordings with fixed receivers. |
 | [T-1044 · An unusual fifth click predicts more roll](fifth-rank.md) | Squared error fell 1.15% early and rose 4.08% later. Even after removing the two sparsest later dates, the gain was only 0.28%. | Compare similar misses on new synchronized tags with direct arrivals verified. |
 | [T-1047 · Sorting the four gaps preserved all 12 Caribbean unit classifications](unit-order.md) | Ordered and sorted gaps both scored 12/12 held-out units. Gain 0 points, exact tail 37/66. | Retire the added-order prediction. Test an independent EC2 collection with non-acoustic labels. |
+| [T02 · More similar opening predicts the next of two roles](trio-replies.md) | History 36/52, with similarity 35/52. Only one date supplied any wins for the older role. | Check both source labels and true sound arrivals. Two audio clips align over 38.5 ms. |
+| [T02 · Naming a caller across dates](caller-transfer.md) | Five series gave 65/91 closed choices, but rejection still named 54/139 unfamiliar blocks. | Rank candidate tracks and test against independent video or tag assignment. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
