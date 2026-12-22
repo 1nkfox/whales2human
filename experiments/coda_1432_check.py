@@ -30,7 +30,7 @@ def blocks(path,base):
         yield name,x.astype(float),cells
 
 
-def extract(x,cells):
+def extract(x,cells,whole):
     n = np.arange(120)
     w = (.5-.5*np.cos(2*np.pi*n/119))
     fourier = np.exp((-2j*np.pi/120)*np.outer(np.arange(10,41),n))
@@ -47,12 +47,14 @@ def extract(x,cells):
             avg = np.sum(x[t-60:t+61])/121
             start = max(range(t-60,t+61),key=lambda k:abs(x[k]-avg))-60
             a = x[start:start+120]
-            v = fourier@((a-sum(a)/120)*w)
+            samples = (a-sum(a)/120)*w
+            v = fourier@samples
             if np.min(np.abs(v))<1e-14:
                 break
             z.append(v)
         if len(z)==3:
-            yield row,(y[0],y[1]-y[0],y[2],role,20*math.log10(np.linalg.norm(z[2])),np.array(z))
+            norm = math.sqrt(math.fsum(t*t for t in samples)) if whole else np.linalg.norm(z[2])
+            yield row,(y[0],y[1]-y[0],y[2],role,20*math.log10(norm),np.array(z))
 
 
 def compare(a,b,c,d):
@@ -64,8 +66,10 @@ def compare(a,b,c,d):
 
 if __name__=='__main__':
     rng = np.random.default_rng(1397)
-    for name,x,raw in blocks(*map(Path,sys.argv[1:])):
-        items = dict(extract(x,raw))
+    if sys.argv[3:] not in ([], ['--whole']):
+        raise ValueError('Optional flag: --whole')
+    for name,x,raw in blocks(*map(Path,sys.argv[1:3])):
+        items = dict(extract(x,raw,bool(sys.argv[3:])))
         used = set()
         for i,(l,p,r,role,e,u) in items.items():
             if i in used:

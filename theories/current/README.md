@@ -302,7 +302,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-823 · Locating a hidden third mark](coda-823.md) | On fresh clips compare lists matched for spacing, count and tolerance, then test a single choice against the stronger flank. |
 | [T-269 · Does the reply follow the caller's tempo across coda types?](tempo-following.md) | Not established. Test the coda against the shared tempo of the last 30 s on independent encounters. Corrected gain +0.01282 (7/7 dates), p = 0.0070 vs 0.0024. |
 | [T-1095 · Which opening matches the return after an overlap?](coda-1095.md) | Collect new synchronized views with independently localized callers, confirmed breaks in production and follow-up beyond the mark. Keep the same opposition and return rules. |
-| [T-1432 · Third-click phase assignment](coda-1432.md) | Test on new dates with independently marked peaks across recorders. |
 | [T-1005 · Hidden sixth marks](held-marks.md) | Five curvature rules improve overall but all lose at slot six in Mediterranean and Galápagos calls. Test on blind waveform labels. |
 | [T-1021 · Neighbouring turns](role-neighbours.md) | With units held out, exchange lowers mean Delay loss from .501226 to .478823 over six local pairs and from .500024 to .477621 on two greedy matches. Need new dates with local cue and outcome variation. |
 | [T-808 · Older unit histories at five clicks](coda-808.md) | Freeze a vocabulary on earlier recordings and compare older and latest leaders on new seasons with independently identified callers. |

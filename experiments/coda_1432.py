@@ -11,10 +11,11 @@ def waveform(x,t):
     a = x[t-60:t+61]
     p = t-60+np.argmax(abs(a-a.mean()))
     u = x[p-60:p+60]
-    return np.fft.rfft((u-u.mean())*np.hanning(120))[10:41]
+    tapered = (u-u.mean())*np.hanning(120)
+    return np.fft.rfft(tapered)[10:41], tapered @ tapered
 
 
-def pairs(sheet,x,marks,counts):
+def pairs(sheet,x,marks,counts,whole):
     table = {}
     times = np.sort(marks)
     for i in range(1,sheet.nrows):
@@ -29,12 +30,14 @@ def pairs(sheet,x,marks,counts):
         elif any(abs(x[t-120:t+121]).max()>=32735 for t in q):
             counts['rail'] += 1
         else:
-            z = np.array([waveform(x,t) for t in q])
+            spectra, energies = zip(*(waveform(x,t) for t in q))
+            z = np.array(spectra)
             if abs(z).min()==0:
                 counts['flat'] += 1
                 continue
             amp = abs(z)
-            table[i+1] = (q,row[1],10*np.log10(np.sum(amp[2]**2)),
+            energy = energies[2] if whole else np.sum(amp[2]**2)
+            table[i+1] = (q,row[1],10*np.log10(energy),
                           z/amp,amp/np.linalg.norm(amp,axis=1,keepdims=True))
     while table:
         i = next(iter(table))
@@ -81,6 +84,9 @@ def report(label,rows):
 if __name__=='__main__':
     folder = Path(sys.argv[1])
     base = Path(sys.argv[2])
+    if sys.argv[3:] not in ([], ['--whole']):
+        raise ValueError('Optional flag: --whole')
+    whole = bool(sys.argv[3:])
     loader = runpy.run_path(str(base/'coda_1220.py'))
     rng = np.random.default_rng(1397)
     daily = defaultdict(list)
@@ -89,7 +95,7 @@ if __name__=='__main__':
         sheet = xlrd.open_workbook(str(folder/(name+'.xls'))).sheet_by_index(0)
         counts = Counter()
         day = name[:5]
-        for i,j,gap,a,b in pairs(sheet,x,times,counts):
+        for i,j,gap,a,b in pairs(sheet,x,times,counts,whole):
             result = score(a,b,rng)
             same = int(a[1]==b[1])
             close = int(gap<=3)
