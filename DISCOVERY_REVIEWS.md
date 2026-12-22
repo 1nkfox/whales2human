@@ -932,3 +932,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#752](https://github.com/DenisSergeevitch/whales2human/pull/752). No discovery changed. [T-752](theories/current/clip-provenance.md) measures recording context on reused material. No progress change.*
 
+*Reviewed 2026-12-21 in [#753](https://github.com/DenisSergeevitch/whales2human/pull/753). No discovery changed. [T-753](theories/failed/late-replica.md) concerns ambiguous secondary matches in two windows on a single date. No progress change.*
+

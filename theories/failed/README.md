@@ -329,5 +329,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-739 Donor switch](donor-switch.md) | Motion alone beat both simultaneous feeding buzz sources at both lags on 562 fixed minutes. | Match dive phase and independently measure arrivals. |
 | [T-742 · One start per positive minute](buzz-cap.md) | A shared interpretation on the staggered clocks requires 33 positive bins with multiple starts or at least 33 flag changes to enforce one each. | The lower bound reached 282/952 multiple bins on synthetic clocks. Check separate device annotations. |
 | [T-751 · Relative loudness ranks arrivals](tag-order.md) | 62/114 vs 113/114 with opening delays. | Test independently verified direct arrivals on new dates. |
+| [T-753 · Late waveform replicas](late-replica.md) | A later window resembled the marked pulse, yet a different pulse from that row scored almost as well and a second recorder did not reproduce its delay reliably. | Measure known secondary paths on independent synchronized recordings. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
