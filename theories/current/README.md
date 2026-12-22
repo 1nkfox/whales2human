@@ -110,6 +110,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-446 · Annotated voice count and the identity coda](audience-identity.md) | Inconclusive: no held-out gain on 579 wearer codas, power 15%. The pooled raw gradient tracks coverage, copying and date, not audience size (post hoc). Bring fully annotated EC1 recordings where the audience changes independently of the bout, from at least five wearers. |
 | [T-429 · Turn path](turn-path.md) | A 10% cut lost to calibrated motion over 2–4 s on four later dates as a group. Can it transfer to new pairs? |
 | [T-465 · Own-cycle shortage](own-cycle.md) | Most of the 0.46× rotation shortage is the wearer's own pause (0.86× at equal own time). The frozen residual of 0.78× is not robust (post hoc 0.89–0.95×, intervals include 1). Freeze the model on new tags with a running-coda covariate and an IPI caller check. |
+| [T-1246 · Pause and role](pause-and-role.md) | Control both candidate roles’ recovery times before interpreting the sequence effect. |
 | [T-481 · Staying near a feeding depth](layer-stay.md) | [Three overlapping forecasts](layer-stay.md#one-ascent-three-forecasts) tracked one ascent. Define separate approaches before testing new dates with measured arrivals and prey depth. |
 | [T-485 · Competing sound paths](echo-assignments.md) | Check two overlapping series against synchronized recorders and independent source positions. |
 | [T-486 · Contact calls](contact-calls.md) | Independent three-whale encounters to test whether a caller copies one specific listener’s rhythm. |
