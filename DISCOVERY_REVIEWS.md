@@ -516,3 +516,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#497](https://github.com/DenisSergeevitch/whales2human/pull/497). No discovery changed. [T-497](theories/current/switch-flag.md) found one flagged repeat in 75 and one in 71 after screening. Only one primary date has switches and the labels use pulse information. The [review checks](theories/current/switch-flag.md#what-changes-after-the-review) reuse the same recordings.*
 
+*Reviewed 2026-12-21 in [#499](https://github.com/DenisSergeevitch/whales2human/pull/499). No discovery changed. [Monotone adjustments](theories/failed/third-shape.md) miss the 2 ms target even with hindsight on the original seven dates. The limit does not extend to the three later dates. No progress stage changes.*
+

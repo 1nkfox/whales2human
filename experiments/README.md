@@ -1053,6 +1053,16 @@ total 1338 1 14/144 85/1194 0.05385592 0.05383498 +0.00002094 pooled 0.05385592 
 
 Expect 20 paired sixths vs 20.80367 under local rotations. The movement audit leaves 342 pairs including May and gives +0.00016573. Use `--details` to trace each forecast by recording and source row (header is row 1), including binary marks, both probabilities, gain and flags for early availability, later coverage and nearby clicks. No manual scoring is required.
 
+## Nonlinear corrections to the third-click forecast
+
+[Result](../theories/failed/third-shape.md) · [Plan](third-shape/plan.md) · [Derivation and replay](third-shape/method.md#reproduction)
+
+On the same 509 recorded pairs as #88, even the best monotone
+adjustment saves only 1.508 ms with the answers visible. A curve
+learned away from each date increases error from 22.951 to 23.574 ms.
+The replay needs the S01 and S19A annotation tables and the S04
+worksheets. No birth record or audio is needed.
+
 ## Third click forecast
 
 [T-88](../theories/failed/third-click.md) uses the [S01 file above](#start-with-one-file), checked by SHA-256. Use Python 3.11+ with the standard library. Run from the repository root, with `D` still set as above.
