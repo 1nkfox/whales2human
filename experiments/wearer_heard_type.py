@@ -36,8 +36,18 @@ def load(path):
             continue
         rows.append(dict(tag=r["Tag"], t0=float(r["TsTo"]), dur=float(r["Duration"]),
                          typ=cls(r["guy_coda_type"]), wear=r["Focal"] == "1.0",
-                         idn=r["IDN"], date=norm_date(r["Date"])))
+                         idn=r["IDN"], date=norm_date(r["Date"]), n=int(r["nClicks"]),
+                         ici=[float(r["ICI%d" % i]) for i in range(1, min(int(r["nClicks"]), 41))]))
     return rows
+
+
+def shared_with_other_wearer(rows, X):
+    """Post hoc screen: X also credited to a wearer on another tag, same date, every interval within 2 ms."""
+    for r in rows:
+        if r["wear"] and r["tag"] != X["tag"] and r["date"] == X["date"] and r["n"] == X["n"] \
+                and all(abs(a - b) <= 0.002 for a, b in zip(r["ici"], X["ici"])):
+            return True
+    return False
 
 
 def groups(rows):
@@ -81,6 +91,7 @@ def opportunities(rows):
             if None in (P["typ"], H["typ"], X["typ"]):
                 continue
             out.append(dict(tag=tag, grp=gmap[tag], P=P["typ"], H=H["typ"], X=X["typ"],
+                            shared=shared_with_other_wearer(rows, X), t=X["t0"],
                             PL=Pl["typ"] if Pl and Pl["typ"] else None))
     return out
 
@@ -189,7 +200,12 @@ def power(opp, q, runs, nshuf, seed):
         p, _ = shuffle_p(sim, "H", pooled, nshuf, rng.randrange(10**9))
         big = [a for a, b in per.values() if b >= 20]
         pos = [1 for a, b in per.values() if b >= 20 and a > 0]
-        hit += pooled > 0 and p <= 0.05 and len(pos) * 3 >= 2 * len(big)
+        plc = [o for o in sim if o["PL"] is not None]
+        real_on_plc = gains(plc, "H")[0]
+        plc_gain = gains(plc, "PL")[0]
+        # full frozen support rule, including real gain > placebo gain (plan, decision rule)
+        hit += (pooled > 0 and p <= 0.05 and len(pos) * 3 >= 2 * len(big)
+                and real_on_plc > plc_gain)
     return hit / runs
 
 
@@ -219,9 +235,16 @@ def main():
     else:
         verdict = "INCONCLUSIVE"
     print("VERDICT", verdict)
+    if "--posthoc" in sys.argv:
+        sh = [o for o in opp if o["shared"]]
+        print("POST HOC (not in the frozen plan): opportunities whose X is also credited to another wearer:", len(sh))
+        for o in sh:
+            print("   ", o["tag"], round(o["t"], 2))
+        report([o for o in opp if not o["shared"]], "H", 2000, 20261222)
     if "--power" in sys.argv:
-        for q in (0.05, 0.10, 0.20):
-            print(f"power at planted copy rate {q}: {power(opp, q, 100, 200, 7):.2f}")
+        for q in (0.05, 0.10, 0.20, 0.30, 0.40):
+            runs = int(sys.argv[sys.argv.index("--runs") + 1]) if "--runs" in sys.argv else 100
+            print(f"power at planted copy rate {q} ({runs} runs, full rule): {power(opp, q, runs, 200, 7):.2f}")
 
 
 if __name__ == "__main__":
