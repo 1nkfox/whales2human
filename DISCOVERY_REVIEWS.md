@@ -2874,3 +2874,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
+
+2026-12-23 · [#1807](https://github.com/DenisSergeevitch/whales2human/pull/1807) · No discovery changed. [Count or presence](theories/failed/recent-starts.md) reproduces #1797 on reused dates. A second mark lowered the forecast score and all ten exposed starts came from one date. No listener check passed.
