@@ -1,4 +1,4 @@
-# T-1512 · Calls covered by the wearer's own calls, and calls that deep tags do not list
+# T-1512 · Calls covered by the wearer's own calls, and stretches without annotation
 
 [Result](../../theories/current/covered-calls.md) · [Plan](plan.md) · [Saved output](results/)
 
@@ -8,6 +8,7 @@ Python 3.11 or newer with NumPy, SciPy and pandas. Tested on 3.14.11, 2.5.5, 1.1
 python3 -I experiments/covered/score.py "$D/retagged/codas.csv" "$D/S06"
 python3 -I experiments/covered/check.py "$D/retagged/codas.csv" "$D/S06"
 python3 -I experiments/covered/missing.py "$D/retagged/codas.csv" "$D/S06"
+python3 -I experiments/covered/around.py "$D/retagged/codas.csv" "$D/S06"
 ```
 
-Expect 28 of 30 and 30 of 30 covered calls, 26 of 26 in the second program, and 0 of 54 below 400 m. `missing.py` was written after the score. In `check.py` the line for sw078 rests on a chance match of clocks and is not used. Each takes seconds.
+Expect 28 of 30 and 30 of 30 covered calls, 26 of 26 in the second program, and 0 of 54 below 400 m, all of them far from any annotation of that tag. `missing.py` was written after the score and `around.py` after review. `around.py` gives the distance to the nearest listed call and the pairs left out of the test. In `check.py` the line for sw078 rests on a chance match of clocks and is not used. Each takes seconds.

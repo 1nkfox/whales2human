@@ -1,6 +1,6 @@
 # T-1512 · When does silence in a tag table mean silence?
 
-**Between 2 and 200 m, nearly always, for a whale close by. Even a call that overlaps the wearer's own is listed: 30 of 30.** So the scarcity of overlapping calls is not made by the wearer's clicks hiding them. At the surface and in deep dives the table says almost nothing, and that is about four fifths of the time.
+**Only inside an exchange that was annotated on that tag.** There, at 2 to 200 m and for a whale close by, even a call that overlaps the wearer's own is listed: 30 of 30. So in such exchanges the scarcity of overlapping calls is not made by the wearer's clicks hiding them. Away from listed calls an empty table says nothing, at any depth.
 
 2026-12-22 · exploratory · @boris-timofeenko · [#1512](https://github.com/DenisSergeevitch/whales2human/pull/1512) · [Plan](../../experiments/covered/plan.md) frozen in [b2a023b](https://github.com/boris-timofeenko/whales2human/commit/b2a023b2337806594be422e4b01b9e9d9e50272c) before any listed or missing call was compared with the wearer's calls · [Output and commands](../../experiments/covered/README.md)
 
@@ -14,23 +14,36 @@ Whales seldom start a call while another one calls or just after ([T-465](own-cy
 | Up to 2 s after one | 17 of 17 | 17 of 17 |
 | All others | 143 of 143 | 138 of 143 |
 
+The pairs of tags entered this test because they already share five calls or more. Some agreement is therefore built in, and the result holds for *jointly annotated exchanges of close whales* only.
+
 The planned test asked for the same number of clicks. The difference is −4 points (−13 to +5), one-sided p = .35, on three dates. By the plan, a loss of 20 points is excluded, so **overlaps are listed well**. With 30 of 30, the share listed is at least 88% (95% interval, if calls were independent).
 
 A second program with its own clock finds 26 of 26 overlapping calls and 155 of 155 others on the same three dates. A fourth pair in it, 078a and 078b, has no reliable clock and is not used.
 
 **A trap for the next reader.** Among calls of *other* whales listed on the second tag, 23 of 100 overlapping ones seem to be missing. In 22 of these the start and end agree within 0.15 s with the first wearer's own call. They are most likely that same call, noted with another number of clicks. Without such cases it is 49 of 50.
 
-## Where the table is silent
+## Where the table is empty
 
-This part was looked at after the planned test.
+This part was looked at after the planned test and rewritten after [review](https://github.com/DenisSergeevitch/whales2human/pull/1512). The first version presented the figures below 400 m as an effect of depth. **They do not show one.**
 
-| First tag | Second whale | Listed on the first tag |
-| --- | --- | ---: |
-| 200 to 400 m | within 50 m of its depth | 19 of 22 |
-| 200 to 400 m | more than 200 m apart in depth | 0 of 5 |
-| deeper than 400 m | more than 200 m apart in depth | **0 of 54** |
+| First tag below 400 m | Calls of the second tag | Listed | Nearest listed call of the first tag |
+| --- | ---: | ---: | --- |
+| 078a | 18 | 0 | about 14,200 s away |
+| 091a | 34 | 0 | about 14,900 s away |
+| 090b | 1 | 0 | 2,380 s away |
 
-[T-877](depth-credit.md) found before us that a call is listed on two tags only when both whales are at nearly one depth. New here is the number of calls that were there to be listed. We cannot say whether the call was too faint, covered by the whale's own sonar, or whether analysts skipped the hunts. The 59 calls come from three dates and from few bouts, 40 of them on one tag.
+These calls fall four hours, or 40 minutes, from anything annotated on the first tag. Nobody appears to have annotated those stretches, and sound may not exist for them. The count of 54 in the first version takes the deepest point during the call. This table takes the depth at its start, which puts one call of 091a above 400 m. [T-877](depth-credit.md) reported this gap before us: none of 78 calls at a depth difference of 150 m or more falls inside the annotated span of the other tag. The new denominators add nothing to that.
+
+**A tag at 2 to 200 m can be empty too.** Five pairs of tags shared too few calls to enter the test. We set their clocks by the written times of tagging:
+
+| First tag | Second tag | Calls while the first tag was at 2 to 200 m | Listed | Nearest listed call |
+| --- | --- | ---: | ---: | --- |
+| **100b** | 100a | 19, all inside the annotated span | **0** | more than 3,200 s away |
+| 078b | 078a | 4, all inside the span | 0 | more than 2,600 s away |
+| 078b | 078c | 19, nine inside the span | 0 | 12 to 120 s away |
+| 114a | 114b | 7 | 0 | more than 16,000 s away |
+
+The whales may have been far apart, the stretch may not have been annotated, or the written time may be wrong. The time of 078c is known to be one hour off, so its row should not be read. The row of 100b is enough: neither depth nor the span between the first and the last listed call shows that a stretch was annotated.
 
 | Depth of the tag, while worn | Hours | Share of time | Listed calls | Per hour |
 | --- | ---: | ---: | ---: | ---: |
@@ -40,13 +53,13 @@ This part was looked at after the planned test.
 | 200 to 400 m | 15.6 | 9% | 248 | 16 |
 | deeper than 400 m | 86.6 | 52% | 4 | 0.05 |
 
-All 22 tags of 2014 to 2016. *Worn* is the time between the first and the last moment deeper than 20 m. Whales do call mostly in the upper 200 m, as others have reported. **How much of the emptiness elsewhere is silence cannot be read from these tables.** The surface was tested with two tags in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487).
+All 22 tags of 2014 to 2016. *Worn* is the time between the first and the last moment deeper than 20 m. Whales do call mostly in the upper 200 m, as others have reported. **How much of the emptiness elsewhere is silence cannot be read from these tables.** For the surface see [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487).
 
 ## What to do with it
 
-- Turn-taking and overlap can be studied at 2 to 200 m without fear that overlapped calls of a nearby whale are lost.
-- "No call was heard" should not be used when the listener is shallower than 1 m or deeper than 200 m.
-- A comparison of calls with random moments of a whole recording compares, for the most part, 18% of the time with the other 82%. Draw the random moments from the same depths.
+- Inside an annotated exchange at 2 to 200 m, turn-taking and overlap can be studied without fear that overlapped calls of a nearby whale are lost.
+- "No call was heard" needs listed calls of the same tag close by, before and after. Depth alone does not make a silence safe.
+- A comparison of calls with random moments of a whole recording compares annotated minutes with hours that may never have been annotated. Draw the random moments from the same exchanges.
 
 ## Limits
 
@@ -55,4 +68,4 @@ All 22 tags of 2014 to 2016. *Worn* is the time between the first and the last m
 - One team listed both tags. If one table was filled in with the help of the other, the agreement is too good. That the same tables miss most calls at the surface speaks against it.
 - Tables were compared, not sound.
 
-**Next.** Listen to the first tag at the times of the 54 calls that it does not list below 400 m. If they can be heard, the tables can be completed.
+**Next.** Ask the Dominica Sperm Whale Project which stretches of each tag were annotated and whether sound exists for the rest. Only then is it worth listening for the calls that the second tag lists.
