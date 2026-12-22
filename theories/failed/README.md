@@ -472,5 +472,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-996 · Gulf tag clocks](gulf-tag-depth-clock.md) | The best match missed a 25 m limit on b in both spans. Shifting time alone saved only 0.37 m over shifting depth late. | Separate a match between products from physical clock synchronization. |
 | [T-1020 · Gulf second clock](gulf-second-clock.md) | Depth alignment left 8.10% of click marks unmatched vs 1.72% using floor. | Check apparent pauses against the underlying detection and coverage rules. |
 | [T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts](sixth-abroad.md) | Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. | Retire the same-clan restriction. Test independent clan assignments and train endings. |
+| [T02 · Skipped replies](skipped-replies.md) | Allowing intervening search starts gave 2 and 16 disjoint chains against shift medians of 3 and 18. The count survives time reversal by construction. | Measure arrivals on the other tag and compare activity before and after each arrival. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
