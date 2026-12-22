@@ -1,4 +1,4 @@
-"""T-NEW: Is an uncommon coda answered with an uncommon coda? See rare-answers-rare-plan.md.
+"""T-1632: Is an uncommon coda answered with an uncommon coda? See rare-answers-rare-plan.md.
 
 Usage: python3 -I experiments/rare_answers_rare.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

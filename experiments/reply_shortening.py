@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Does a reply shorten the caller's next coda?  (T-NEW, plan: reply-shortening-plan.md)
+"""Does a reply shorten the caller's next coda?  (T-1632, plan: reply-shortening-plan.md)
 
 A whale makes two codas in a row, p then q. The question is whether q is
 shorter, given p, when another role started a coda in between. The script

@@ -1,4 +1,4 @@
-"""T-NEW: When the recipient changes its coda length, does it move toward the caller's? See count-direction-plan.md.
+"""T-1632: When the recipient changes its coda length, does it move toward the caller's? See count-direction-plan.md.
 
 Usage: python3 -I experiments/count_direction.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

@@ -1,4 +1,4 @@
-# T-NNNN · What the tagged whales were doing, second by second
+# T-1632 · What the tagged whales were doing, second by second
 
 **A table of behaviour for all 27 tag files of [S06](../../SOURCES.md#s06-depth-and-posture): 187.5 hours, 14 dates.** Dive phases, vertical rest and lying level at the surface can be used, with the limits below. Social behaviour cannot be read from it. Two faults of the recordings matter to other pages: **seven recorders ran before they were on a whale**, and **nine tags seem to have moved on the whale**, in 31.6 hours marked here.
 

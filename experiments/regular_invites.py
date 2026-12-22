@@ -1,4 +1,4 @@
-"""T-NEW: Does a more regular coda invite a quicker reply? See regular-invites-plan.md.
+"""T-1632: Does a more regular coda invite a quicker reply? See regular-invites-plan.md.
 
 Usage: python3 -I experiments/regular_invites.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

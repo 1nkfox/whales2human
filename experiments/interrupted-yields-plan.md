@@ -1,4 +1,4 @@
-# T-NEW · Does an interrupted whale wait longer before its next coda?
+# T-1632 · Does an interrupted whale wait longer before its next coda?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [interrupted_yields.py](interrupted_yields.py), committed with this plan.
 

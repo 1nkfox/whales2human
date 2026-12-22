@@ -1,4 +1,4 @@
-"""T-NEW last buzz: does a feeding buzz's own sound say it is the caller's last of the dive?
+"""T-1632 last buzz: does a feeding buzz's own sound say it is the caller's last of the dive?
 
 Usage:
   python3 -I experiments/last_buzz.py DIR dev    # DSWP 2014-18 only, leave-one-whale-out

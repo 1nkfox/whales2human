@@ -1,4 +1,4 @@
-# T-NEW · When a whale speeds up a repeated coda, does another reply sooner?
+# T-1632 · When a whale speeds up a repeated coda, does another reply sooner?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [speedup_invites.py](speedup_invites.py), committed with this plan.
 
