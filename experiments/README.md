@@ -330,6 +330,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1075 · Rhythm across three renditions](calf-practice.md)
 
+[T-1470 · Matching clicks on remote recordings](id-remote.md)
+
 [T-1042 · Partner switches and spectrum](voice-context.md)
 
 [T-1195 · Personal rhythms across years](individual-repeat.md)
