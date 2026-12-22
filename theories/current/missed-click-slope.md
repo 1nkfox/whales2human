@@ -73,7 +73,7 @@ Two of six does not mean that four slopes are absent. The other four are as stee
 
 ## Correction, 22 December 2026
 
-We found this ourselves in a check of our own pull requests ([#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR)). The version merged in [#1554](https://github.com/DenisSergeevitch/whales2human/pull/1554) was titled "Missed clicks do not explain why longer codas are faster in six groups" and said that all six can be told apart from marking errors, SI narrowly (*p* = .043).
+We found this ourselves in a check of our own pull requests ([#1726](https://github.com/DenisSergeevitch/whales2human/pull/1726)). The version merged in [#1554](https://github.com/DenisSergeevitch/whales2human/pull/1554) was titled "Missed clicks do not explain why longer codas are faster in six groups" and said that all six can be told apart from marking errors, SI narrowly (*p* = .043).
 
 - **The fault.** The test flips the sign of each date at random. That needs independent dates. PALI's 15 dates are 4 encounters, one of them 11 to 18 February 2013. PO's 15 are 8.
 - **The repair.** The programs now flip whole encounters. Slopes, screens and the error slopes taken off are unchanged. The old test by date is still in the output, marked as such.
