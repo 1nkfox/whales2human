@@ -38,7 +38,7 @@ def read(folder):
                            dtype={"ind": str}, low_memory=False)
 
     tags = {}
-    for old, filename in zip((True, False), files):
+    for old, filename in [(True, "Manuscript_mtab_etab.Rd"), (False, "Supplementary_data.Rdata")]:
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", 'Missing constructor for R class "POSIX')
             obj = rdata.read_rda(folder / filename)
@@ -100,9 +100,11 @@ def join(tags, groups, test):
                              group=a[:3], y=int(B.bit[i]), x=int(ac[-1]), f=f)
                     if test:
                         prior = np.searchsorted(B.t+60, A.t[j]+offset+1e-5)-1
+                        assert i-5 <= prior < i
                         r.update(flags="".join(str(int(c)) for c in ac[::-1]),
                                  k=int(sum(ac)), run=B.row[B.run[i]], time=B.t[i],
                                  pre=int(B.bit[prior]), active=sum(B.active[i-2:i]),
+                                 earlier=B.z[prior+1]-B.z[prior], now=B.z[i]-B.z[i-1],
                                  correction=sum(A.delta[x]), required=len(offsets))
                     rows.append(r)
     d = pd.DataFrame(rows)
@@ -138,6 +140,9 @@ def verify(folder, path):
     cols = KEY + ["offset"]
     supplied = pd.read_csv(path, dtype={"flags": str, "group": str}, float_precision="round_trip")
     assert not d.duplicated(cols).any() and not supplied.duplicated(cols).any()
+    assert set(supplied.columns) == set(
+        "group a ar b br offset lag flags k x pre active run y step correction "
+        "h c m r reverse fine gain".split())
     supplied = supplied.set_index(cols).sort_index()
     d = d.set_index(cols).sort_index()
     assert supplied.index.equals(d.index)
@@ -172,6 +177,12 @@ def verify(folder, path):
 
 def recount(d):
     primary = d[d.offset == 0].copy()
+    print("B mean depth change (m per minute, positive down) and prior starts by A timing")
+    print(primary.groupby(np.sign(primary.step)).agg(
+        earlier=("earlier", "mean"), now=("now", "mean"), pre=("pre", "sum"),
+        starts=("y", "sum"), rows=("y", "size")))
+    print("by direction", primary.assign(worse=primary.gain < 0).groupby(["a", "b"]).agg(
+        rows=("y", "size"), starts=("y", "sum"), worse=("worse", "sum"), gain=("gain", "mean")))
     primary["control"] = 0.
     for _, cell in primary.groupby(["a", "b", "k", "run"]):
         shifts = []

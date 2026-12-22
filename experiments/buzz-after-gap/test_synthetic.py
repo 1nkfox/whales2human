@@ -7,8 +7,10 @@ import unittest
 
 import numpy as np
 import pandas as pd
+from scipy.special import expit
 
 score = runpy.run_path(str(Path(__file__).with_name("score.py")))
+challenge = runpy.run_path(str(Path(__file__).with_name("challenge.py")))
 parent = score["parent"]
 
 
@@ -49,6 +51,27 @@ class Guards(unittest.TestCase):
         self.assertGreater(slope, 0)
         self.assertAlmostEqual(weight, np.log(3)/score["SCALE"])
         self.assertAlmostEqual(upper, np.log(4/3)/2)
+
+    def test_both_directions_at_a_clock_tie(self):
+        # Only at the exact tie can *both* directions pick the newer bin.
+        # With k=1, H=q=.5 the count comparison is constant and the free
+        # optimum predicts the observed fraction 2/3 in each direction.
+        beta = np.log(1.5)
+        m = .2*expit(beta/2) + .8*expit(-beta/2)
+        rows = []
+        for a, b in [("a", "b"), ("b", "a")]:
+            for br, y in enumerate((1, 1, 0)):
+                for offset in (-15, 0, 15):
+                    newer = int(offset <= 0)
+                    inc = newer*beta/4
+                    rows.append(dict(a=a, b=b, br=br, ar=br+newer, y=y, weight=1/6,
+                                     k=1, h=.5, q_base=0., step=newer, offset=offset,
+                                     lag=90-60*newer-offset,
+                                     gain=y*inc-np.log1p(m*np.expm1(inc))))
+        fixed, free = challenge["envelope"](pd.DataFrame(rows), np.zeros(17))
+        self.assertEqual(fixed[1:], (0., 0.))
+        self.assertEqual(free[1:3], (0., 0.))
+        self.assertAlmostEqual(free[0], (2*np.log(2/(3*m))+np.log(1/(3-3*m)))/3)
 
 
 if __name__ == "__main__":
