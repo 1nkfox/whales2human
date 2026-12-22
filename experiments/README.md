@@ -19903,3 +19903,36 @@ flag, cases, number of date losses and maximum discrepancy. Expect
 
 [T-924](../theories/failed/mark-spacing.md) · Download the [S120 workbook](../SOURCES.md#s120-dominica-pulse-intervals) outside the checkout. Run `python3 -I experiments/mark_spacing.py /path/to/IPI_dataset.xlsx` with NumPy. Expect 42,569 flagged among 46,060 later marks and 8/22 daily wins. Add `--misses` for row locators or `--mode binary` and `--mode guard` separately for the two numerical checks. No manual decisions.
 
+## Clicks so far
+
+[T-866 follow-up](../theories/failed/clicks-so-far.md) · [Plan](clicks-so-far-plan.md)
+· [Post hoc refits](clicks-so-far-influence.md). Tested on Python 3.14.6.
+Use Assayag et al. and DSWP [S19A](../SOURCES.md#s19a-retagged-deployment)
+and @maxoon-netizen's [reviewed #866 program](https://github.com/maxoon-netizen/whales2human/blob/1bafb719627750b94bca248476079f5c5cfb7215/experiments/omnibus_granger.py).
+Both are pinned. The runner checks the program bytes before loading its
+functions. Keep both inputs outside the checkout.
+
+```sh
+python3 -m venv ../prefix-env
+P=../prefix-env/bin/python
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+D=../prefix-inputs
+mkdir -p "$D"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/roles.csv"
+curl -fLsS https://raw.githubusercontent.com/maxoon-netizen/whales2human/1bafb719627750b94bca248476079f5c5cfb7215/experiments/omnibus_granger.py -o "$D/omnibus_granger.py"
+"$P" -IB experiments/clicks_so_far.py "$D/roles.csv" "$D/omnibus_granger.py" --nulls --details
+```
+
+SHA-256 in command order
+
+- CSV `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`
+- Python `e434258cf25c865da8b45574994206a825e8b55208196839acfde3c5b81cf0b5`
+
+Expect 991 and 256 gaps. Prefix vs M1 about +.01825 and +.12656
+bits per gap. Start gives +.01560 and +.15063. No shift of 199
+matches the observed development score. Expect 108 and 20 late
+confirmations in fully observed active return bins. The header is CSV
+line one. Omit `--details` for summaries or `--nulls` to skip 199
+refits. No manual labels required. The detailed output includes
+date deletions in the order of the date table, then separate refits.
+

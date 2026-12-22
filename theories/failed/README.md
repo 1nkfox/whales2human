@@ -378,5 +378,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-911 · Three fourth pulse controls](pulse-check.md) | Direct controls beat all three other-role forecasts after each of 11 date omissions. Two bootstrap ranges include zero. | Check pulse timing from independent synchronized sources. |
 | [T-762 · Three clicks before entry](pre-entry-cues.md) | Six of 21 full matches were visible by the cutoff. All six came from one date. | Localize first arrivals blind to later clicks. |
 | [T-924 · Time since the preceding mark](mark-spacing.md) | The history model won on 14 of 22 dates. Disjoint windows also favored history. | Retire this warning. Compare to independent waveform labels on new recordings. |
+| [T-866 · Timing from earlier clicks](clicks-so-far.md) | +.01825 bits per gap vs .02 required. Start age won on reuse by .02406. | Score complete windows including nonreturns with independent identities. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

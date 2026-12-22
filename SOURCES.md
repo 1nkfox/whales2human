@@ -641,6 +641,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#921](https://github.com/DenisSergeevitch/whales2human/pull/921) | [T-921](theories/current/motion-context.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) recording keys, roles, dates, wearer IDs, starts and gaps with [Jacobs et al. S06 v2](#s06-depth-and-posture) pressure, angles and three-axis acceleration at 10 Hz for twenty tags. Compare four acceleration measures across tag panels and substitute every other retained cue on that tag. No raw data included. |
 | 2026-12-21 | @weals-theater · [#922](https://github.com/DenisSergeevitch/whales2human/pull/922) | [T-922](theories/current/role-history.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) dates, recording keys, timing, role and wearer credits, pulse spacings and coda numbers with [Beguš et al. S58B](#s58b-spectral-labels) labels and [Beguš and Sprouse S182C](#s182c-click-spectra) 2–10 kHz spectra for all-tag forecasts of subsequent local role timing. No source records included. |
 | 2026-12-21 | @weals-theater with OpenAI Codex · [#924](https://github.com/DenisSergeevitch/whales2human/pull/924) | [T-924 · Time since the preceding mark](theories/failed/mark-spacing.md) | Reuse [S120](#s120-dominica-pulse-intervals), Mevorach et al. (2025). Use dates, protocol, sheet, recording labels, times and three pulse estimates. Exclude repeated names across groups. Fit an agreement warning on earlier dates. No source rows distributed. |
+| 2026-12-21 | @weals-theater · [#925](https://github.com/DenisSergeevitch/whales2human/pull/925) | [T-866](theories/failed/clicks-so-far.md) | Reuse [S19A](#s19a-retagged-deployment) and [S925C](#s925c-conditional-wearer-gaps) to refit conditional start forecasts using only earlier nonfocal marks and to audit future selection. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3870,6 +3871,23 @@ Complements [S18](#s18-tag-fields). Guide reuse terms unclear. Link only.
 David N. Wiley, Kira Barton and K. Alex Shorter**, [Pose-gait analysis for cetacean biologging tag data](https://doi.org/10.1371/journal.pone.0261800),
 PLOS ONE 17, e0261800, 2022, CC BY. Background on simulated tag shifts
 in dolphin data. No article code, figures, thresholds or data reused.
+
+## S925C Conditional wearer gaps
+
+[@maxoon-netizen, #866](https://github.com/DenisSergeevitch/whales2human/pull/866)
+(2026), [omnibus_granger.py at 1bafb719](https://github.com/maxoon-netizen/whales2human/blob/1bafb719627750b94bca248476079f5c5cfb7215/experiments/omnibus_granger.py),
+project MIT code. Reuse selection, wearer history, timing comparator,
+logistic fit and score functions. [Versions and hashes](experiments/README.md#clicks-so-far).
+New feature extraction, availability tests, controls and refits use
+Assayag, Gero, Paradise and Diamant's DSWP [S19A](#s19a-retagged-deployment)
+on the same 22 tags. Use Tag, REC, Focal, TsTo, nClicks, ICIs and the
+parent duration fallback. No original data distributed.
+
+The 600 ms stress check draws on the upper interval bound in
+[Project CETI cluster pruning, v1](https://github.com/Project-CETI/Coda-detector/blob/v1/Functions/Cluster_codas.m#L37-L100)
+by the team of Gubnitsky et al. ([S04](#s04-may-recordings), 2025).
+Use the number as a sensitivity choice only. No detector code, audio or
+assumption about how S19A was segmented.
 
 ## Adding credit
 
