@@ -15,6 +15,6 @@ python3 -I experiments/session-trend/blocks.py "$D/S01.csv" "$D/S82R.xlsx"
 
 `blocks.py` was added after review and also needs the workbook of [S82R](../../SOURCES.md#s82r-recording-identifiers). It gives 48.1 against 62.9 ms.
 
-`results/first/` holds the superseded output, without 33 Pacific days numbered like `TON0001` and with four Dominica dates counted twice.
+`results/first/` holds the superseded output, without 3,077 Pacific calls on 55 days numbered like `TON0001` and with four Dominica dates counted twice.
 
 Expect −0.9% with p 0.3817 for the Pacific, +23.1% for clicks off Dominica, and a ratio of 0.14 for Dominica 2005 to 2010. Each takes under a minute.
