@@ -1426,6 +1426,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @solucas1 · [#1288](https://github.com/DenisSergeevitch/whales2human/pull/1288) | [Turn speed](theories/failed/turn-speed.md) | [S01](#s01-dominica-dialogues) `REC`, `Whale`, `TsTo` and `Duration` from `sperm-whale-dialogues.csv` at the pinned revision, checksum verified. The claim tested is from Andrew H. Bond, [bioRxiv 2026.03.11.711226](https://doi.org/10.64898/2026.03.11.711226). We read the gap calculation in his [eris-ketos code](https://github.com/ahb-sjsu/eris-ketos/blob/60e50ed410cdca99b25ef799df26e6037e1b490e/notebooks/cetacean_geometric_analysis.py) (MIT) as text and did not run or copy it. No rows redistributed. |
 | 2026-12-22 | @lebedevilya · [#1290](https://github.com/DenisSergeevitch/whales2human/pull/1290) | [T-1290 · Final-gap latency](theories/failed/final-gap-latency.md) | Reuse [S19A](#s19a-retagged-deployment) (Assayag et al., SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`): `Tag`, `Date`, `REC`, `Whale`, `Focal`, `nClicks`, `TsTo`, `ICI1..ICI_{k-1}` for turn-latency ridge scoring and cross-tag role-1 <=2 ms duplicate screening. No source rows redistributed. |
 | 2026-12-22 | @solucas1 · [#1298](https://github.com/DenisSergeevitch/whales2human/pull/1298) | [Longer, faster](theories/current/longer-faster.md) | Clan or region, date, click count and intervals from [S01](#s01-dominica-dialogues) `DominicaCodas.csv`, [S02](#s02-pacific-codas) version 2 and [S28M](#s28m-mediterranean-dialects) raw codas, checksums verified. The claims tested come from Andrew H. Bond, [bioRxiv 2026.03.11.711226](https://doi.org/10.64898/2026.03.11.711226), with his [code](https://github.com/ahb-sjsu/eris-ketos/blob/60e50ed410cdca99b25ef799df26e6037e1b490e/notebooks/cetacean_geometric_analysis.py) read as text, and Mason Youngblood, [Science Advances 11, eads6014](https://doi.org/10.1126/sciadv.ads6014). No rows redistributed. |
+| 2026-12-22 | @yesetsissenov · [#1665](https://github.com/DenisSergeevitch/whales2human/pull/1665) | [T-397 · Missing class labels in the Gulf](experiments/gulf-visits/README.md) | Reuse Hildebrand's [S397G](#s397g-gulf-click-classes), all 218 XML files, same pinned hash: bin times, click counts, effort and class flags. Visit lengths for 2010–2013 only. Labelling rule from Solsona-Berga et al. 2022 (PDF hash in S397G) and unassigned bins from Solsona-Berga et al. 2024, both linked, not copied. |
 | 2026-12-22 | @yesetsissenov · [#1489](https://github.com/DenisSergeevitch/whales2human/pull/1489) | [T-1489 · Longer codas off three Caribbean islands](theories/current/longer-faster-caribbean.md) | Reuse Vachon et al. [S28V](#s28v-caribbean-repertoires) sheet `FULL`, same SHA-256, CC BY 4.0: place, date, unit, click count and gaps of 1981–1995 and 2018–2020. The 2005–2016 rows are left out as they overlap S01. `DominicaCodas.csv` of Sharma et al. [S01](#s01-dominica-dialogues) for development and power only. Mason Youngblood, [Science Advances 11, eads6014](https://doi.org/10.1126/sciadv.ads6014) (2025), read for its list of sperm whale tables, which includes S28V. For the [lead matrix](experiments/coda-lead-matrix.md), dates and gaps of [S02](#s02-pacific-codas), [S03](#s03-galapagos-codas), [S19](#s19-idcall-watkins-and-balearic-codas) and [S782M](#s782m-mediterranean-dialects) were compared to count shared rows. No source rows included. |
 | 2026-12-22 | @yesetsissenov · [#1650](https://github.com/DenisSergeevitch/whales2human/pull/1650) | [T-1650 · Click count and rhythm](theories/current/count-rhythm.md) | Reuse Hersh et al. [S02](#s02-pacific-codas) version 2, checksum verified: clan, place, date, click count and intervals, with the row rules of [T-1298](theories/current/longer-faster.md). Type labels not used. The [paper](https://doi.org/10.1073/pnas.2201692119) and Sharma et al., [Nature Communications 15, 3617](https://doi.org/10.1038/s41467-024-47221-8) (2024), read for what is known about rhythm across click counts. No new source and no source rows included, only encounter means. |
 | 2026-12-22 | @yesetsissenov · [#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539) | [T-1539 · Codas off Hawaii, 2017](experiments/hawaii-codas-card.md) | [S08](#s08-hawaiian-array): 2,915 minutes of 56 detections, [names and MD5](experiments/hawaii-codas.md5) for the 45 detections that #1090 and #1171 did not read. [S1090S](#s1090s-samos-ship-track): daily ship files, [SHA-256](experiments/hawaii-codas-ship.sha256). Detector of @lemonleks, [#1090](https://github.com/DenisSergeevitch/whales2human/pull/1090) and [#1171](https://github.com/DenisSergeevitch/whales2human/pull/1171), unchanged. Our measurements only, no audio. |
@@ -6883,6 +6884,32 @@ recomputed both from the original audio.
   interval groups annotated by Solsona-Berga and Posdaljian.
   Use these as interpretation limits and note the MC move.
   No assumption of exact correspondence to the later paper's labels.
+- **Alba Solsona-Berga, Kaitlin E. Frasier, Natalie Posdaljian,
+  Simone Baumann-Pickering, Sean Wiggins, Melissa Soldevilla,
+  Lance Garrison and John A. Hildebrand** (2024), [Accounting for
+  sperm whale population demographics in density estimation using
+  passive acoustic monitoring](https://doi.org/10.3354/meps14693).
+  Marine Ecology Progress Series 746:121–140. Open access,
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Uses the 2022 classes, counts unassigned bins by site (Table 2)
+  and warns that few clicks leave middle and large classes
+  unassigned. Linked, not copied.
+- **Searched by keyword for a share of unassigned bins by class,
+  none found:** the two papers above, Posdaljian et al. (2022),
+  [Changes in sea ice and range expansion of sperm whales in the
+  eclipse sound region of Baffin Bay, Canada](https://doi.org/10.1111/gcb.16166),
+  CC BY-NC; Posdaljian et al. (2024), [Sperm whale demographics in
+  the Gulf of Alaska and Bering Sea/Aleutian Islands: An overlooked
+  female habitat](https://doi.org/10.1371/journal.pone.0285068),
+  CC BY; Solsona-Berga et al. (2026), [Shifting responses of
+  goose-beaked whales (Ziphius cavirostris) to long-standing naval
+  sonar exposure opens new perspectives for research and
+  mitigation](https://doi.org/10.1038/s41598-026-59072-y), CC BY 4.0.
+- **Missing labels.** 23,110 of 311,227 bins with clicks have no
+  class flag. On average 63–64% of click bins in a visit of the
+  large class have none, 3% in one of the small class. An empty
+  flag is not absence.
+  [Counts](experiments/gulf-visits/README.md).
 
 ## S406K Kaikoura array
 

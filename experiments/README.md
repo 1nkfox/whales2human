@@ -38671,6 +38671,24 @@ fast run length, break and history risk. Three errors compare history,
 always add and opposite warning. Switch rows give class, returns
 and denominators at one and three bins.
 
+## Gulf visits
+
+[Result](gulf-visits/README.md) · [S397G](../SOURCES.md#s397g-gulf-click-classes).
+Same ZIP as [Gulf presence](#gulf-presence), checked by hash. Python 3.12 with
+numpy 2.3.5. The scripts import a neighbour, so use `-s -E`, not `-I`.
+
+```sh
+E=experiments/gulf-visits
+"$P" -s -E $E/unlabelled.py "$D/gulf.zip"
+"$P" -s -E $E/labels.py "$D/gulf.zip"
+"$P" -s -E $E/gulf_visits.py "$D/gulf.zip"
+"$P" -s -E $E/power.py "$D/gulf.zip"
+```
+
+A few minutes each. Expect `large 40 visits 63%` and `large 85 visits 64%`, and
+the T-397 counts under four treatments. `unlabelled.py` prints no visit length
+for 2014 to 2017. Do not use `--later` of `gulf_visits.py`: it opens those lengths.
+
 ## Kaikoura tracks
 
 [Plan and revisions](kaikoura-tracks-plan.md) · [Results and controls](../theories/failed/kaikoura-tracks.md)
