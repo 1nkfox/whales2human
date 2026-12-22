@@ -12,8 +12,8 @@ For an idea, link the plan and list missing evidence. For an attribution or docu
 
 - Prediction, time it becomes available and what would count against it
 - Plan commit and any changes after seeing outcomes
-- Original researchers, source IDs, dataset versions, usage terms and affected files
-- Independent encounters, date split and safeguards against duplicate recordings
+- Original researchers, source IDs, versions checked, terms and files used (original inputs or derived summaries)
+- Independent encounters, date split, shared recordings across sources and any uncertain dates or assignments
 - Caller and recipient assignment, earlier behavior and strongest competing explanation
 - Observed count / opportunities, comparison, uncertainty, exclusions and counterexamples
 - Exact commands, required inputs, expected output and manual steps
@@ -22,7 +22,8 @@ For an idea, link the plan and list missing evidence. For an attribution or docu
 ## Before requesting review
 
 - [ ] I linked this PR and its owner in LOG.md and updated the open track.
-- [ ] I updated the README discovery list or explicitly recorded no change, with this PR link.
+- [ ] I added a dated entry in DISCOVERY_REVIEWS.md with this PR link and what changed or “No discovery changed.”
+- [ ] I checked the README discovery table and edited it only if a finding changed.
 - [ ] I updated the SOURCES.md use log and checked researcher credit, even for reused inputs.
 - [ ] I kept earlier results and linked any correction or failed theory.
 - [ ] I checked that no private, sensitive or unlicensed files are in the diff.
