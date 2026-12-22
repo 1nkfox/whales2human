@@ -24,10 +24,10 @@ gulf-ascent.md,listener-no-two-group,,,,,"summary reports an error-metric change
 identity-reply.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
 later-repertoire.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,no-summary
 latest-gap.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
-level-delay.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,no-summary
+level-delay.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups; borderline, because the test is about which tag a possible reply reached first",,no-summary
 listener-tempo.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
 local-turn.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
-masked.md,out-of-scope,,,,,reconstruction of a missing coda,,
+masked.md,out-of-scope,,,,,"reconstruction of a hidden coda from the codas before and after it, not a forecast; borderline, because the added information is other voices",,
 matched-reply.md,listener-2x2,192,243,180,223,,at least 192 of 243 after a match and at least 180 of 223 after a mismatch,listener-no-two-group
 mid-buzz.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
 newborn-contact.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
@@ -35,7 +35,7 @@ next-click-mark.md,listener-no-two-group,,,,,"summary reports an error-metric ch
 next-role-agreement.md,out-of-scope,,,,,"annotator agreement, not a forecast about another animal",,
 next-turn.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
 offbeat.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
-one-click-left.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
+one-click-left.md,out-of-scope,,,,,"forecast of how the same voice's own sequence ends, not a forecast about another animal (wrongly counted as a listener test until the second review)",,listener-no-two-group
 overlap.md,listener-2x2,12,24,12,24,,The next gap broke pace in 12 of 24 overlapping cases and in the same 12 of 24 matched controls,
 partner-shape.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,no-summary
 pitch-delay.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,
@@ -69,7 +69,7 @@ spectral-change.md,out-of-scope,,,,,caller identification rule,,
 sustained-lead.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,no-summary
 syntax.md,out-of-scope,,,,,"timing rule inside one coda, forecast is of the same voice",,no-summary
 target-clock.md,out-of-scope,,,,,measures how a timing screen selects cases,,
-third-click.md,out-of-scope,,,,,"caller timing rule, forecast is of the same voice",,
+third-click.md,listener-no-two-group,,,,,"forecast of another voice's third click from the first voice's timing; summary reports an error-metric change, not two groups (wrongly out of scope until the second review)",,out-of-scope
 third-gap.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,no-summary
 thirdvoice.md,listener-2x2,29,56,48,132,,"another role came next more often when the first two starts were close (29/56, 52%) than when they were farther apart (48/132, 36%)",
 three-click-pitch.md,listener-no-two-group,,,,,"summary reports an error-metric change or a single proportion, not two groups",,no-summary

@@ -203,7 +203,7 @@ def main():
     rows = list(csv.DictReader(open(args.rows, encoding="utf-8", newline="")))
     counts = Counter(r["disposition"] for r in rows)
     print("REVIEW CHECK. Written after the first result; the frozen script and its input are unchanged.\n")
-    print("1. Dispositions after every page was reread")
+    print("1. Dispositions after the reread (the page says what was read in full)")
     print(f"   {'':<24}first  now")
     for name in ("listener-2x2", "listener-no-two-group", "no-summary", "out-of-scope"):
         print(f"   {name:<24}{FIRST[name]:5d}{counts[name]:5d}")
