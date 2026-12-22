@@ -2,6 +2,12 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1471](https://github.com/DenisSergeevitch/whales2human/pull/1471). No discovery changed. A correction gives 223 calls without a place name on three dates to Dominica in the [weekend repeat](theories/failed/weekend.md). Its verdict is the same.*
+
+*Reviewed 2026-12-22 in [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479). No discovery changed and the progress bar is unchanged. [First and last calls of a day](theories/failed/greeting.md) are not shown to be of a special type. The last three are rarer in both seas, but the result depends on how untyped calls are counted, so it stays open. More repeats at the end of Pacific days did not repeat in the Mediterranean.*
+
+*Reviewed 2026-12-22 in [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481). No discovery changed and the progress bar is unchanged. [Magnetic storms](theories/failed/magnetic.md) showed no link with call length or number of clicks on 383 dates.*
+
 *Reviewed 2026-12-22 in [#1449](https://github.com/DenisSergeevitch/whales2human/pull/1449). No discovery changed and the progress bar is unchanged. [W01 to W04 were rebuilt](experiments/from-words/README.md) from their published descriptions without our programs. All four main contrasts came back. The W02 page names a rule for calls credited to two whales and does not define it. The differences in W04 have other causes.*
 
 *Reviewed 2026-12-22 in [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404). No discovery changed and the progress bar is unchanged. [Endings of calls](theories/failed/ending-change.md) did not change with another whale's call, and a link with the caller's own descent was not established after a control for its earlier movement. Endings of others did not forecast the listener.*
@@ -1868,6 +1874,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1123](https://github.com/DenisSergeevitch/whales2human/pull/1123). No discovery changed. [T-1123](theories/failed/coda-1123.md) All targets were planted. The known pulse, noiseless prior, paired cutoffs and reused components cannot establish natural audibility or a rate of missed biological events.
 
+2026-12-22 · @weals-theater · [#1491](https://github.com/DenisSergeevitch/whales2human/pull/1491). No discovery changed. [T-1491](theories/failed/coda-1491.md) The added gap sometimes improved forecasts for B and sometimes hurt. Predicting A’s own break or joint order gave larger mean gains. The original annotated endpoint cannot be checked here.
+
 *Reviewed 2026-12-21 in [#629](https://github.com/DenisSergeevitch/whales2human/pull/629). No discovery changed. Adding a buzz to the [layer crossing forecast](theories/failed/layer-pass.md) raised error and reception is unverified.*
 
 2026-12-22 · @weals-theater · [#1110](https://github.com/DenisSergeevitch/whales2human/pull/1110). No discovery changed. [T-1110](theories/failed/coda-1110.md) The buzz update lost to shared history, B’s history and the older flag across four held-out experiments.
@@ -2317,6 +2325,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#874](https://github.com/DenisSergeevitch/whales2human/pull/874). No discovery changed. [T-874](theories/failed/rhythm-disruption.md) asked whether a break in the incoming rhythm, counted against the opening heard just before, raises the wearer's activity over the next 10 s. Adding the cue raised date-averaged error by 0.42% (frozen threshold: a 2% gain), the rotation tail that kept the previous rhythm fixed was 0.641, and the pre-onset placebo was no worse than the real forecast. An independent second implementation matched the result. Exploratory reuse of the development dates already scored by [T-18](theories/failed/acceleration.md). A failed prediction moves no progress check.*
 
 *Reviewed 2026-12-22 in [#1309](https://github.com/DenisSergeevitch/whales2human/pull/1309). No discovery changed, because this groups existing pages and tests no whale. The [failure map](theories/failure-map.md) sorts 649 failed-theory pages by question and by what stopped them first. A simpler forecast did as well on 312. The same agent coded 65 pages twice and matched on 62 questions and 53 reasons, which measures consistency and not independent agreement. The progress bar is unchanged.*
+
+*Reviewed 2026-12-22 in [#1467](https://github.com/DenisSergeevitch/whales2human/pull/1467). No discovery changed, because this audits our own tests and scores no whale data. [Did the set-aside theories get a fair chance?](theories/current/fair-chance.md) codes a random 60 of 740 pages. At most about a third of the tests of whales could have found an effect of plausible size, and two pages dropped an idea without a fair chance (4%, 1 to 14%). The planned reading is not settled, and a blind second reader agreed on 18 of 24 verdicts, exactly the limit. A set-aside theory is therefore often not shown rather than refuted. The progress bar is unchanged.*
 
 *Reviewed 2026-12-20 in [#44](https://github.com/DenisSergeevitch/whales2human/pull/44). No discovery changed. In the [Watkins benchmark](discoveries/watkins-pace.md), the constant training median gave the lowest error at 33.58 ms. The timing rule gained 5.62 ms over last-gap persistence, short of the planned threshold. Both fitted rules failed on the [Balearic subset](discoveries/balearic-pace.md). Review found a copied block in that subset: 136 scored rows represent 126 distinct records, and dropping the second copy post hoc leaves both failures unchanged.*
 
