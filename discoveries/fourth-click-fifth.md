@@ -32,6 +32,16 @@ Calls without a fifth click are left out, because the forecast is issued there.
 
 The split was made after scoring. Resampling dates gives an interval from 12.6 for S28V and one that reaches zero for the older recordings, where the ratio falls to 1.6 without the most helpful date. **So the support comes mainly from S28V, and the older recordings do not confirm the rule by themselves.** The maintainer reported the same split when reviewing #1342.
 
+**That does not mean the older recordings disagree.** They hold only 11 sharp calls, and among those the pattern looks alike: 3/4 against 1/7 there, 7/11 against 1/13 in S28V. The two odds ratios part mostly on mild openings and on thin bins, since only two of the six third-gap bins of the older sharp calls hold both a quick and a slow fifth click.
+
+| Sharp openings by period | Quick fifth | Slow fifth | Dates | Exact p, one-sided |
+| --- | ---: | ---: | ---: | ---: |
+| S28V, 1981–1990, unit label `UNK` for every call | 4 / 5 | 0 / 6 | 4 | .015 |
+| S28V, 2018–2020 | 3 / 6 | 1 / 7 | 8 | .22 |
+| `DominicaCodas.csv`, 2005–2012 | 3 / 4 | 1 / 7 | 8 | .09 |
+
+Within S28V, the oldest dates carry most of the sharp support. How many whale groups they hold is unknown. Taken together, the recordings from 2005 on give 6/10 against 2/14, and with mild openings an odds ratio of 5.8 with an interval from 1.3. This split was suggested, after our result was public, by @sergey-nechaev in [#1473](https://github.com/DenisSergeevitch/whales2human/pull/1473), who also recounted the page with separate code. We checked it with ours. It is a description and not a new verdict.
+
 ## How much of this was blind
 
 Half. Gap 4 of the 12 primary sharp sevens and of the 10 birth sharp sevens was already known from our earlier work, and 20 of those 22 are quick. Gap 4 of the calls that **stop** was not known. The new result is that few of them have a quick fifth click: 5 of 23 after a sharp opening on the other Caribbean dates.

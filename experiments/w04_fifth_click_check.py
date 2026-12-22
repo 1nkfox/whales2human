@@ -10,7 +10,7 @@ import random
 import re
 import sys
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from decimal import Decimal as D
 
 dialogues, workbook, older, birth, pacific = sys.argv[1:6]
@@ -73,12 +73,13 @@ with open(dialogues, encoding="utf-8") as f:
             if g and min(g) > 0:
                 raw.append((r["REC"], r["Whale"], D(r["TsTo"]), g))
 data["S01 development"] = once([(r[0][:5], r[0][:6], r[3]) for r in raw if gate(r[3])])
-rows = []
+rows, unit = [], {}
 for r in book(workbook):
     y, m, d = (int(float(r[k])) for k in ("Year", "Month", "Day"))
     if not (2005 <= y <= 2016 or y == 2023 or (y, m, d) in ((2018, 5, 20), (2018, 5, 23))):
         g = dec(str(float(r.get(f"ICI{k}") or 0)) for k in range(1, 41))
         if gate(g) and min(g) > 0 and len(g) == int(float(r["NumClicks"])) - 1:
+            unit[(y, m, d), tuple(g)] = r.get("FVUnit") or "blank"
             rows.append(((y, m, d, (r.get("LocName") or "").strip()), r["REC"], g))
 other = [(k[0][:3], *k[1:]) for k in once(rows)]
 launched = len(other)  # rows from here on are the Older Dominica launch row
@@ -194,3 +195,27 @@ for keep in (True, False):
     m = lambda x: round(float(sorted(x)[len(x) // 2]) * 1000)
     print(f"  {'sharp' if keep else 'mild'}: third gap, upper median ms, reach seven {m([g[2] for g in v if len(g) >= 6])},"
           f" stop {m([g[2] for g in v if len(g) < 6])}")
+
+print("POST HOC 7: by period, suggested by @sergey-nechaev on #1473")
+fifth = lambda rows: [r for r in rows if len(r[2]) >= 4]
+early = fifth([r for r in other[:launched] if r[0][0] < 2000])
+late = fifth([r for r in other[:launched] if r[0][0] >= 2000])
+old = fifth(other[launched:])
+for name, rows in (("S28V 1981-1995", early), ("S28V 2018-2020", late), ("DominicaCodas 2005-2012", old), ("2005 on, both sources", old + late)):
+    a = cells(rows, True)
+    keen = [r for r in rows if sharp(r[2])]
+    days = defaultdict(list)
+    for r in rows:
+        days[r[0]].append(r)
+    rng = random.Random(4)
+    v = sorted(odds([r for d in rng.choices(list(days.values()), k=len(days)) for r in d]) for _ in range(2000))
+    print(f"  {name}: sharp quick {a[0]}/{a[1]} slow {a[2]}/{a[3]} on {len({r[0] for r in keen})} dates, exact p"
+          f" {fisher(a[0], a[1] - a[0], a[2], a[3] - a[2]):.2g}; mild {cells(rows, False)}; odds ratio {odds(rows)},"
+          f" interval {v[50]} to {v[1949]}, without the most helpful date {min(odds([r for r in rows if r[0] != d]) for d in days)}")
+    if rows is early or rows is late:
+        print("    units of the sharp calls:", dict(Counter(unit.get((r[0], tuple(r[2])), "?") for r in keen)))
+two = defaultdict(set)
+for r in old:
+    if sharp(r[2]):
+        two[int(r[2][2] * 1000 // 20)].add(r[2][3] < CUT)
+print(f"  older Dominica: {sum(len(v) == 2 for v in two.values())} of {len(two)} third-gap bins hold both a quick and a slow sharp call")
