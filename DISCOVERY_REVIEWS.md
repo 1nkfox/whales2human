@@ -648,3 +648,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #462](https://github.com/DenisSergeevitch/whales2human/pull/462). No discovery changed. The [Mariana delay test](theories/current/mariana.md) lost on the only supported event. Directional links leave animal identity open. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #468](https://github.com/DenisSergeevitch/whales2human/pull/468). No discovery changed. The [Taiwan extension](theories/failed/taiwan-pulses.md) lost on all five later dates with targets. Repeated shapes and copied channels cannot identify a listener. No progress check passed.*
+

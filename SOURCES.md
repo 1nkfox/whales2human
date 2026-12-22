@@ -404,6 +404,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @ildarshidullin-png · [#373](https://github.com/DenisSergeevitch/whales2human/pull/373) | [T-373](theories/current/dive-phase.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) as in [#339](https://github.com/DenisSergeevitch/whales2human/pull/339). First depth of each minute and baseline labels for 16 tags on seven dates with separately tagged whales, to find dive starts and cycle lengths. Regular-click time from S148M only to check that clicking is under way at a dive start. Every other tag in each file serves as an unrelated comparison series. Revised at review: Tables 3.1 and 3.8 of [S164F](#s164f-double-deployments) give the experiment, time and place of tagging for sw19_254a, sw19_255b and sw19_255c. Only the distances between tagging sites are reported. Credit @vezmenov for that pointer and for the count of repeated cycles, and @siriusfreak for an independent recount from the source files. No positions, rows or source code redistributed. No new external material. |
 | 2026-12-21 | @vezmenov · [PR #456](https://github.com/DenisSergeevitch/whales2human/pull/456) | [T02 / #456](theories/failed/four-channel-pace.md) | [S63W](#s63w-watkins-database). Reuse the archive from [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). Select all 39 four-channel coda groups on nine dates. Test paths, clocks, timing forecasts and single-channel displacement. [File list](experiments/four-channel.sha256). No archive material bundled. |
 | 2026-12-21 | @vezmenov · [PR #462](https://github.com/DenisSergeevitch/whales2human/pull/462) | [T02 / #462](theories/current/mariana.md) | [S462M](#s462m-mariana-detections). Join two reference lists by UID and score next-gap timing for detector 1 on 14 Pm110 events. Compare angular uncertainty and alternate alignments. [Hashes](experiments/mariana.sha256). No source files included. |
+| 2026-12-21 | @vezmenov · [PR #468](https://github.com/DenisSergeevitch/whales2human/pull/468) | [T02 / #468](theories/failed/taiwan-pulses.md) | [S468T](#s468t-taiwan-audio). Check copies and channels on 114 WAVs. Derive recurrent pulse shapes and time the next matching mark in 64 clips. [Hashes](experiments/taiwan.sha256). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2004,6 +2005,39 @@ Individual Pm110 annotation credit unclear. [CC0 1.0 for content](https://github
 reference lists. Use only July 12–13, 2018 DS3 events and UID joins.
 Derive directional links, angular bounds and timing errors. No source
 files, positions or 2024 survey events included.
+
+## S468T Taiwan audio
+
+**ChaiSheng Wen and ShunHsyung Chang (2023)**, [Acoustic Signature
+Database for Cetacean in Taiwan Eastern Maritime Waters (ASACTER) ·
+Sperm Whale](https://doi.org/10.6084/m9.figshare.24053322.v2).
+The five mono 2023 WAV deposits are credited to Wen and Chang, e.g.
+[the first clip](https://doi.org/10.6084/m9.figshare.24053388.v1).
+**Hualien Formosa Association and Turumoan Whale Watching** are the
+credited depositors of the other 109 sound records, versions published
+in 2026, e.g. [240526 012 04](https://doi.org/10.6084/m9.figshare.28246010.v5)
+and [250727 003 04](https://doi.org/10.6084/m9.figshare.30325558.v3).
+Credit the field team and archive for the recordings and sound labels.
+Individual label authorship unclear.
+
+[Manifest](experiments/taiwan.sha256) for all 114 WAVs from 2023–26.
+Columns give SHA-256, article ID with local wav suffix, file ID, version,
+filename day and analysis category. For article N and version V the DOI
+is `10.6084/m9.figshare.N.vV`. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+in DataCite rightsList for every version (e.g. [30325558 v3](https://api.datacite.org/dois/10.6084/m9.figshare.30325558.v3)).
+The Figshare API license fields were empty. No audio, photos, locations
+or source description files included.
+
+The [ling inventory by acordivari](https://github.com/acordivari/ling/blob/ad6a46ea517569dfdf3a1635a44aae34d5b3dcf3/tools/fetch_asacter.py)
+pointed to the search, spelling issues and possible repeats. Independent
+intake on 2026-12-21, Figshare article search ASACTER, all 242 records.
+115 titles contained sperm or sperrm ignoring case. One overview has
+no WAV. Use first-channel waveform and envelope correlations for
+[T02](theories/failed/taiwan-pulses.md), both channels for the copy
+check. Mark blank or inconsistent title, voyage or file date as date,
+then missing sound pattern or any burst, whistle, ticking or coda
+as other, remaining click clips as plain. Categories are our screens.
+Retain ambient water and engine noise. No individual labels assumed.
 
 ## S358G Unit labels
 

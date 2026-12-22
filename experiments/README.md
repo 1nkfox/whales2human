@@ -4196,6 +4196,53 @@ checker gives scores, wins, mean and total savings. Expect 4/17
 disjoint wins, best extension zero and 6,530 verified target rows
 including sensitivity runs. Keep the entire main log for the checker.
 
+## Taiwan pulses
+
+[Outcome](../theories/failed/taiwan-pulses.md) · [Plan](taiwan-pulses-plan.md)
+· [Detection](taiwan_audio.py) · [Forecast](taiwan_pulses.py)
+· [Check](taiwan_check.py) · [S468T](../SOURCES.md#s468t-taiwan-audio)
+
+From the repository root with Python 3.14.8 and Bash with error exit
+enabled. Set D to an external directory. Allow 2.43 GB of downloads
+plus the Python environment. [Pinned WAVs](taiwan.sha256) are verified
+even when already present. No manual peak selection.
+
+```sh
+mkdir -p "$D"
+while read -r hash file id version day kind; do
+  if [ ! -f "$D/$file" ]; then
+    curl -fsSL --retry 4 "https://api.figshare.com/v2/file/download/$id" -o "$D/$file" || exit 1
+  fi
+  printf '%s  %s\n' "$hash" "$D/$file" | shasum -a 256 -c - || exit 1
+done < experiments/taiwan.sha256
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+"$P" -I experiments/taiwan_audio.py "$D" audit > "$D/audit.log"
+grep -E '^(frames|similar|overlap)' "$D/audit.log"
+for p in early later; do
+  "$P" -I experiments/taiwan_audio.py "$D" "$p" > "$D/marks-$p.log"
+  "$P" -I experiments/taiwan_pulses.py "$D/marks-$p.log" > "$D/score-$p.log"
+  grep -E '^(day cue|mean|ceiling cue|shuffle)' "$D/score-$p.log"
+  "$P" -I experiments/taiwan_check.py "$D" "$D/marks-$p.log" "$D/score-$p.log" > "$D/check-$p.log"
+  cat "$D/check-$p.log"
+done
+```
+
+Expect 107 exact channel pairs, two scaled, five mono. Similar reports
+envelope matches with offset and length in ms. Overlap gives exact
+anchors with offset in native frames. Clip gives filename, date, panel
+label, length in 48 kHz ticks, peaks, marks. Mark times and internal
+lags use the same ticks. Issue gives A1, A2, B1, B2, B3 (−1 if missing),
+echo flag, disjoint flag and both errors in ms. Flow counts reasons.
+Day gives issues, targets, wins and mean errors. Mean gives date count,
+saving and sign tail counts. Ceiling credits every missing result its
+maximum saving. Shuffle and rotated give actual scores, median, 95th
+percentile and upper tail. Check adds the best retrospective multiplier
+and saving. SciPy may warn about non-audio WAV chunks. Sample counts
+must agree. Expect 116 early scores, 213 later, savings −24.904 and
+−30.532 ms and 404 plus 917 verified decisions.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
