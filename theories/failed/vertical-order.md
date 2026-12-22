@@ -132,15 +132,16 @@ timing calibration and independent direct-path assignments before testing
 [shared rhythm](../current/shared-rhythm.md) or an arrival reversal
 like [F01](rapid-invitation.md).
 
-*Later evidence, 2026-12-21 ([#750](https://github.com/DenisSergeevitch/whales2human/pull/750)).*
-On the same 30 files, [array identity](../current/array-identity.md#relation-to-the-earlier-array-test)
+*Later evidence, 2026-12-21, corrected 2026-12-22 ([#750](https://github.com/DenisSergeevitch/whales2human/pull/750)).*
+On the same 30 files, [array identity](../current/array-identity.md#what-can-produce-the-channel-4-contrast-after-review)
 found two interleaved sources whose lags agree within 1 ms on channels
-1 and 5 but differ by 10.20 ms on channel 4. A straight array cannot
-produce that for distant sources, and constant clock offsets cancel in
-the comparison, so the published straight-line geometry does not hold on these files
-(hydrophones not collinear, channel 4 off the line, or one channel
-matching a different arrival). Bending the line cannot by itself
-lengthen a direct-path span, so the impossible spans above still need a
-reflected or mismatched arrival, an unsynchronized channel clock or wider
-spacing than published.
+1 and 5 but differ by 10.20 ms on channel 4. Distant direct arrivals on
+the published straight line cannot produce that, and constant clock
+offsets cancel in the comparison. Close sources with large clock
+offsets, a different arrival matched on channel 4, or a longer line
+bent at channel 3 (measured in the open
+[#1218](https://github.com/DenisSergeevitch/whales2human/pull/1218))
+can. Bending cannot by itself lengthen a direct-path span; wider
+spacing can: at 25 m, as #1218 measures, the clicks matched there exceed
+the bound 10 and 19 times instead of 315 and 266.
 The counts and the verdict on this page are unchanged.

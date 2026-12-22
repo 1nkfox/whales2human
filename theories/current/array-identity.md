@@ -1,6 +1,6 @@
 # Can the 2018 vertical array name callers by position?
 
-[T-750] · [#750](https://github.com/DenisSergeevitch/whales2human/pull/750) · @egbred · 2026-12-21 · reanalysis of reused recordings · evidence gap
+[T-750] · [#750](https://github.com/DenisSergeevitch/whales2human/pull/750) · @egbred · 2026-12-21, corrected 2026-12-22 · reanalysis of reused recordings · evidence gap
 
 **Not with this release. Three evidence gaps, one exploratory signal.**
 [Caller from audio](https://github.com/DenisSergeevitch/whales2human/pull/748)
@@ -14,33 +14,53 @@ What we found:
    are 2014–2016 DTAG records (`sw14_*`, `sw15_*`, `sw16_*`). The tagged
    whale cannot be identified by matching localized depth to a tag
    depth track on this release. This was known before any scoring.
-2. **The nominal geometry does not fit the delays.** No assignment of
-   channels 1, 3, 4, 5 to a vertical line at 10/30/50/70/90 m fits more
-   than **1.4 %** of well-matched clicks (6/529 development, 4/296
-   evaluation; the same assignment wins on both). Three constant clock
-   offsets fitted on development fit **none** (median RMS 0.41 and
-   0.42 ms against a 0.05 ms tolerance). Two interleaved development
-   sources that agree within 1 ms on channels 1 and 5 differ by
-   **10.20 ms** on channel 4. Four development source pairs agree
-   within 0.82 ms on channels 1 and 5 and differ by 3.6–10.2 ms on
-   channel 4, where a straight array allows at most about 0.5 ms. Three
-   more pairs differ by 3.5–6.2 ms on channel 1, whose 60 m baseline lets
-   a straight array stretch the other channels' differences threefold;
-   two of these (6.2 and 4.5 ms) still exceed that and one (3.5 ms) is
-   marginal. Channel 4 is therefore the decisive case and channel 1 the
-   weaker one. On a straight array, vertical or tilted, equal lags on two
-   channels leave the third lag fixed (exactly so for distant sources;
-   for a distant source a single lag already fixes the others), and
-   constant clock offsets cancel in the comparison. Either the
-   hydrophones were **not collinear** in this deployment, channel 4 was
-   not on the line, or channel 4 consistently matched a different
-   arrival for some sources (a surface reflection or another click; its
-   lead of up to 15.5 ms over a nominal 20 m also exceeds the
-   direct-path bound), which the closure check does not exclude. The
-   pairwise-bound violations in the table below cannot come from bending
-   alone. Depth and range cannot be computed from the published
-   description; the tilt and depth sensor logs that would fix the shape
-   are not in the release.
+2. **The nominal geometry fits few clicks, and one channel contrast is
+   unexplained by distant direct arrivals on it.** *Corrected after the
+   evaluation score (2026-12-22): the scored fit stalled; see the
+   [correction](#post-evaluation-correction-2026-12-22).* The best
+   assignment of channels 1, 3, 4, 5 to a vertical line at
+   10/30/50/70/90 m (10, 70, 90, 50 m, first on both splits) fits
+   **18/529** development and **8/296** evaluation clicks (3.4 % and
+   2.7 %; the stalled fit gave 6 and 4). Three constant clock offsets
+   refitted on development fit 70/529 and 22/296 (13.2 % and 7.4 %; the
+   stalled fit gave none). 315 and 266 clicks exceed a pairwise
+   direct-path bound for 20 m spacing. Two interleaved development
+   sources agree within 1 ms on channels 1 and 5 and differ by
+   **10.20 ms** on channel 4; four development pairs differ by
+   3.6–10.2 ms on channel 4 where distant sources on a straight array
+   allow about 0.5 ms (three more pairs differ on channel 1, a weaker
+   case). For a distant source on a straight line one lag fixes the
+   others, and constant offsets cancel between sources, so **distant
+   direct arrivals on the published line do not explain the contrast**.
+   [Three explanations remain](#what-can-produce-the-channel-4-contrast-after-review):
+   - **A longer, bent line**, measured from delays in the open
+     [#1218](https://github.com/DenisSergeevitch/whales2human/pull/1218)
+     by lemonleks. Our own clicks agree on length: delays across the
+     sections 5–3 and 3–4 stop at 16.32 and 15.50 ms, where 20 m allow
+     13.0 ms, so the sections are about 23–25 m long; at 25 m spacing
+     the bound violations fall from 315 and 266 to 10 and 19. They also
+     show the line is not straight: when one section is at its stop the
+     other reads 12–15 ms, which no straight line produces for distant
+     sources, and a straight 25 m line still fits only 17 and 9 clicks.
+     A bend at channel 3 lets channel 4's delay vary with direction
+     around the line, so distant sources can produce the contrast. We
+     think this is the likely explanation; we did not fit a bent shape.
+   - **Close sources with clock offsets.** On the nominal line, three of
+     the four channel-4 pairs (sources 24, 44 and 53) can be reproduced
+     with one source within 12–20 m of the line and clock offsets of up
+     to about −5 ms on channel 1 and −21 ms on channel 4; all three fit
+     together with
+     −2.44, −17.35 and +0.84 ms and sources within 9 m. The fourth pair
+     (14/58) cannot be reproduced at any distance with any offsets
+     shared by the pair (closest 0.35 ms; 0 of 100 click pairs within
+     0.1 ms). Without offsets none of these sources fits.
+   - **A different arrival matched on channel 4** (a surface reflection
+     or another click), which the closure check does not exclude.
+     #1218 reports the channel clocks in step; nearly all our matched
+     clicks arrive from below (793 of 825), so we could not check that.
+
+   Depth and range cannot be computed until the shape is known; the
+   tilt and depth sensor logs are not in the release.
 3. **Per-click IPI is too sparse for the frozen identity test.** The
    geometry-free fallback (frozen before evaluation) separates sources
    by their three-channel delay vector. Evaluation gave 10 sources and
@@ -103,19 +123,75 @@ Each is matched on channels 1, 4 and 5 by a whole-click envelope
 then refined on the waveform, with a closure check between the other
 channels (0.10 ms).
 
-| | Development | Evaluation |
-| --- | ---: | ---: |
-| Candidates → quality clicks | 4,616 → 529 | 6,474 → 296 |
-| Best depth assignment (ch 1, 3, 4, 5) | 10, 70, 90, 50 m | same |
-| Clicks fitting a straight-ray source (RMS ≤ 0.05 ms) | 6 (1.1 %) | 4 (1.4 %) |
-| Pairwise bound exceeded at 1,545 m/s + 0.1 ms | 315 | 266 |
-| Fitting after three constant offsets | 0 | 0 |
+Corrected numbers use the converged solver. The scored numbers came
+from a fit that stalled; they stay in the last column, superseded (see
+the [post-evaluation correction](#post-evaluation-correction-2026-12-22)).
+
+| | Development | Evaluation | Scored (superseded) |
+| --- | ---: | ---: | --- |
+| Candidates → quality clicks | 4,616 → 529 | 6,474 → 296 | same |
+| Best depth assignment (ch 1, 3, 4, 5) | 10, 70, 90, 50 m | same (ranks first) | same |
+| Clicks fitting a straight-ray source (RMS ≤ 0.05 ms) | 18 (3.4 %) | 8 (2.7 %) | 6 and 4 |
+| Median RMS | 0.96 ms | 1.14 ms | 1.05 and 1.17 ms |
+| Pairwise bound exceeded at 1,545 m/s + 0.1 ms | 315 | 266 | same (no fit involved) |
+| Three constant offsets refitted on development (+7.87, −6.91, +4.06 ms) | 70 (13.2 %) | 22 (7.4 %) | 0 and 0 (+9.00, −4.30, +3.98 ms) |
+| The scored offsets with the converged fit | 37 | 4 | |
+| Localized (admitted, depth 5–95 % ≤ 100 m) | 56 | 22 | 0 and 0 |
+| Angle tracks, sources with ≥ 10 clicks | 33, 0 | 13, 0 | 0, 0 |
 
 The arrival order (4, then 3, 5, 1) matches sources below an array
 with channel 4 deepest and channel 1 at the top, but the magnitudes do
 not: channel 4 leads channel 3 by up to 15.5 ms over a nominal 20 m
 (13.0 ms at 1,540 m/s), and its delay varies independently of the
 other two channels.
+
+## Post-evaluation correction (2026-12-22)
+
+The maintainer's review of #750 found that the geometry fit did not
+converge. In time units the 2×2 Gauss–Newton determinant is about
+10⁻²⁶ at the starting points, and the script added 10⁻¹² to it, so the
+steps vanished and most fits stayed at their grid starting point. The
+bootstrap draws, started at the point estimate, did not move either.
+Every frozen number that passes through that fit was wrong: the
+admitted counts, the fitted offsets and their counts, the localization
+and the angle tracks. This correction was made after the evaluation
+score and does not change the plan, the thresholds or the split.
+
+- **Solver.** Residuals in metres (path-length differences, emission
+  time removed by centring), a bounded Levenberg–Marquardt step with
+  Marquardt scaling that is kept only if it lowers the residual, starts
+  at the six lowest local minima of a polar grid about the array
+  centre (2.5° × 48 ranges from 0.5 m to 25 km, none on the axis), the
+  exact optimum on the array axis (closed form between hydrophones), and
+  a stop when the projected gradient, scaled by each parameter's
+  Jacobian column, is at most 10⁻⁶ m (under a millionth of the 0.05 ms
+  tolerance). The scored fit is kept as `--solver frozen`.
+- **Checks.** Every click converges (529/529 and 296/296, with and
+  without offsets). A dense second search (0.25° × 500 ranges, plus the
+  axis and both depth bounds, each best point polished) never finds a
+  lower minimum than the solver (largest difference 8 × 10⁻¹⁴ ms) and
+  admits the same clicks. A self-test on 228 synthetic sources from 2 m
+  to 8 km recovers every exact source (RMS ≤ 10⁻¹⁰ ms) and, with
+  0.02 ms timing noise, never stops above the RMS at the true position;
+  the scored fit admits only 55 of the 228 exact sources.
+- **What changed.** Development 6 → 18 admitted, evaluation 4 → 8 (the
+  maintainer reports 18 and 8). With the scored offsets, 0 → 37 and
+  0 → 4 (he reports 37 and 4). Refitting the offsets with the converged
+  solver gives +7.87, −6.91, +4.06 ms and 70 and 22 admitted; he reports
+  55 and 30 from one refit. The median-RMS objective has several
+  optima: the three Nelder–Mead runs of the frozen procedure end at 89
+  and 20, 44 and 61, or 70 and 22 admitted, and it keeps the one with
+  the lowest median RMS. His refit lies in that spread; we do not
+  reproduce his exact numbers. Bootstrap σ becomes 0.030 ms. The
+  admitted clicks localize near the bottom of the nominal line (median
+  depth 89 and 85 m, horizontal range 20 and 16 m). The angle tracks
+  give 33 and 13 tracks but no source with 10 clicks, so the frozen
+  geometry-based identity test still has nothing to test, and
+  revision R1 would still have been needed.
+- **What did not change.** Candidates, quality clicks, bound
+  violations, the R1 delay-vector identity test, the collinearity pair
+  counts, the exploratory results, the second implementation and every
+  click dump: they never use the fit (dumps byte-identical).
 
 ## Revision R1: identity from the delay vector
 
@@ -141,6 +217,79 @@ agree with a median difference of 0.001 ms, 4 clicks differ by more
 than 0.1 ms; 115 of 125 IPIs valid in both agree within 0.1 ms. The
 10.2 ms channel-4 contrast (development sources at 254–361 s and
 316–336 s) is reproduced.
+
+## What can produce the channel-4 contrast (after review)
+
+Post hoc, after the evaluation score, prompted by the maintainer's
+review and by the open
+[#1218](https://github.com/DenisSergeevitch/whales2human/pull/1218)
+(lemonleks). All numbers come from our own quality clicks
+(`--rivals` in the [replay](../../experiments/README.md#array-identity));
+no code from #1218 was run.
+
+**Distant sources on a straight line.** Equal lags on channels 1 and 5
+fix the angle to the line, and then channel 4's lag, to within about
+0.5 ms. Constant clock offsets cancel between two sources. So no
+distant direct-path pair on any straight line produces 3.6–10.2 ms.
+
+**Close sources on the nominal line.** On the nominal 20 m line a
+channel-4 contrast of 10.2 ms with at most 1 ms on channels 1 and 5
+needs a source within 16.5–18.8 m of the line (a grid bound); 3.6 ms
+needs one within 59–88 m. For each observed pair we searched all pairs
+of positions (any range up to 20 km, depth 0–2,000 m) with clock offsets
+shared by the two sources, which cancel in their lag difference:
+
+| Pair (channel 4 contrast) | Reproduced? | Nearer source | Offsets that do it (ch 1, ch 4) |
+| --- | --- | --- | --- |
+| 44/53 (10.20 ms) | yes | within 12.0 m, 68–82 m deep | −3.8 to −1.1, −17.6 to −2.1 ms |
+| 24/44 (6.58 ms) | yes | within 14.5 m, 69–87 m deep | −4.3 to −1.1, −21.1 to −2.0 ms |
+| 24/53 (3.62 ms) | yes | within 19.7 m, 68–93 m deep | −4.7 to +0.5, −17.6 to +4.7 ms |
+| 14/58 (4.93 ms) | no: closest 0.35 ms RMS; 0/100 click pairs within 0.1 ms | | |
+
+The three reproducible pairs share sources 24, 44 and 53; one set of
+offsets (−2.44, −17.35, +0.84 ms) fits all three, with the sources 1–9 m
+from the line at 68–77 m depth, beside channel 3. With offsets
+shared by all five channel-4 sources, only 1 of 5 fits; shared by all
+15 development sources, 3 of 15. With no offsets (the published cable
+synchronization) none of the five fits, and source 44's 14.71 ms
+channel-4 lead exceeds the 20 m direct-path bound. Spreading loss alone
+would change the two sources' level patterns across channels; the
+observed patterns differ by at most 1.9 dB and the closest close-source
+solutions predict them within 2.2–5.5 dB, which click directionality
+can easily mask, so levels do not decide. Close sources with clock
+offsets therefore stay a rival for three pairs, excluded for one, and
+need large offsets that the rest of the development sources do not
+share.
+
+**A longer, bent line.** #1218 reports, from its own detections, that
+the hydrophones are about 25 m apart, that the line bends at channel 3
+(about 8° in the first two minutes, 28–31° from minute 4) and that the
+channels are in step. Checked on our clicks:
+
+- *Length.* Delays across the 5–3 and 3–4 sections stop at 16.32 and
+  15.50 ms (99.5th percentile of 793 clicks travelling upward), where
+  20 m allow 13.33 ms at 1,500 m/s and 12.99 ms at 1,540 m/s. The stops
+  need 24.5–25.1 and 23.3–23.9 m. The 1–5 section (40 m nominal) stops
+  at 34.05 ms, 51–52 m. #1218 reports 16.27 and 16.06 ms.
+- *Bound.* With 25 m spacing the pairwise-bound violations fall from
+  315 to 10 (development) and from 266 to 19 (evaluation).
+- *Shape.* For distant sources a straight line keeps the ratio of the
+  two section delays fixed, so both reach their stops together. Here, at
+  the 5–3 stop (31 clicks, minutes 4–9) the 3–4 section reads 12.1–15.0
+  ms (ratio 1.24); at the 3–4 stop (24 clicks) the 5–3 section reads
+  11.9–15.7 ms (ratio 0.81). A straight 25 m line still fits only 17/529
+  and 9/296 clicks (median RMS 0.53 and 0.56 ms). A bend at channel 3
+  breaks the line's symmetry about its axis, so two distant sources at
+  the same angle to the upper sections can reach channel 4 at different
+  times. That is the contrast we see.
+- *Clocks.* We could not check the sync claim: nearly all our matched
+  clicks travel upward, so there are no sounds from above to compare,
+  and a plain one-second fold of four files showed no common pulse
+  sample. The mismatched-arrival rival stands as before on our evidence.
+
+We consider the longer, bent line the likely explanation of both the
+bound violations and the channel-4 contrast. It is #1218's measurement;
+we have not fitted a bent shape, so it is not a result of this page.
 
 ## After evaluation (exploratory)
 
@@ -200,11 +349,14 @@ whose spans exceed any direct path on an 80 m line (1,432 of 2,699 with
 no feasible assignment at 1,536 m/s plus 1 ms slack) and left open which assumption
 failed: assignment, timing or direct paths. With a different matcher
 (whole-click envelope, closure check, all 120 channel orders) the same
-impossible spans recur here, and the channel-4 contrast above shows the published line does not hold,
-which no reassignment of pulses within a click or constant offset removes.
-Bending the line cannot lengthen a direct-path span, so the impossible
-spans themselves still need a reflected or mismatched arrival, an
-unsynchronized channel clock or wider spacing than published. A mismatched pulse can still explain individual spans (W03
+impossible spans recur here (315 and 266 clicks), and the channel-4
+contrast above is unexplained by distant direct arrivals on the
+published line. Bending the line cannot lengthen a direct-path span,
+so the impossible spans need a reflected or mismatched arrival, an
+unsynchronized channel clock or wider spacing than published. Our
+clicks favour the last: at 25 m spacing, as the open
+[#1218](https://github.com/DenisSergeevitch/whales2human/pull/1218)
+measures, only 10 and 19 clicks still exceed the bound. A mismatched pulse can still explain individual spans (W03
 showed one full-rate rematch move a span from 77.47 to 56.52 ms). The
 W03 discovery itself ([Two voices change together](../../discoveries/paired-starts.md))
 rests on tag and dialogue recordings, not on this array, and is
@@ -212,10 +364,12 @@ unchanged.
 
 ## Next test
 
-- Array shape: the DST tilt and depth logs, or a calibration from
-  surface-reflected arrivals (image sources give the missing
-  geometry), would allow depth and range. Ask the authors whether
-  deployment 1 was among the five fully synchronized ones.
+- Array shape: fit a longer line bent at channel 3, as #1218
+  measures, on clicks not used to choose it, then redo the
+  geometry-based identity test. The DST tilt and depth logs, or a
+  calibration from surface-reflected arrivals (image sources give the
+  missing geometry), would allow depth and range. Ask the authors
+  whether deployment 1 was among the five fully synchronized ones.
 - Tag link: a DSWP DTAG record from 13 April 2018, if one exists, or
   any array deployment that overlaps a tag.
 - IPI: freeze the pooled-IPI comparison above on a second array date,

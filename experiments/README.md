@@ -18482,28 +18482,59 @@ curl -fsSL 'https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2' -o "
 unzip -j "$D/jacobs.zip" '*/mergedwav_master_1610883135_deployment1_file*.wav' -d "$D"
 ```
 
+The script checks every WAV against [vertical.sha256](vertical.sha256)
+before reading it and stops on a mismatch; the shared
+[input check](#check-input-versions) does not cover these files. Every
+number below is recomputed from the original WAVs (clicks detected,
+matched and fitted from the audio), not taken from a published summary.
 Python 3.10 with NumPy 2.2.6, SciPy 1.15.3 and soundfile 0.14.0. `$C`
 is an external cache (per-file click tables) and must be empty for a
-clean run; use a second empty cache for the channel 3–5 run.
+clean run; use a second empty cache for the channel 3–5 run. The
+geometry fit was corrected after the evaluation score (2026-12-22, see
+[the page](../theories/current/array-identity.md#post-evaluation-correction-2026-12-22));
+`--solver frozen` reproduces the scored numbers.
 
 ```sh
 P=.venv/bin/python
+"$P" -I experiments/array_identity.py --self-test
 "$P" -I experiments/array_identity.py "$D" --cache "$C" --details --frozen-ipi --explore \
   --dump "$O/clicks.csv"
 "$P" -I experiments/array_identity_check.py "$D" "$O/clicks.csv" --all
+# the scored fit, which stalled (same cache)
+"$P" -I experiments/array_identity.py "$D" --cache "$C" --details --frozen-ipi --explore \
+  --dump "$O/clicks-frozen.csv" --solver frozen
+# post hoc after review: section lengths, shape and close sources (same cache)
+"$P" -I experiments/array_identity.py "$D" --cache "$C" --rivals
 # post hoc R2: channels 3-5 only
 "$P" -I experiments/array_identity.py "$D" --cache "$C2" --deep-only --details --dump "$O/clicks-r2.csv"
 ```
 
-The first run takes about four minutes on a 2019 laptop CPU (three
+The self-test needs no data and ends with `self-test: ok` (228
+synthetic sources recovered; the scored fit admits 55 of them). The
+first run takes about MAINTIME minutes on a 2019 laptop CPU (three
 processes). Expect development 4,616 candidates → 529 quality clicks,
 evaluation 6,474 → 296; best assignment (10, 70, 90, 50) m for
-channels 1, 3, 4, 5 admitting 6/529 and 4/296; bound violations 315
-and 266; fitted offsets +9.0030, −4.2956, +3.9807 ms admitting 0 and 0
-(median RMS 0.4058 and 0.4197 ms). R1: development 15 sources, 9
-simultaneous pairs, collinearity violations ch1 3 / ch4 4 / ch5 0
-(largest 10.20 ms), evaluation 10 sources, 1 pair (`eval-25/26`), no
-eligible IPI pair on either split. The check re-measures 478 source
+channels 1, 3, 4, 5 admitting 18/529 and 8/296 (median RMS 0.9574 and
+1.1370 ms), each followed by a solver check (529/529 and 296/296
+converged) and a dense-grid check (same admitted clicks, differences
+below 10⁻¹³ ms); bound violations 315 and 266; the scored offsets
+admitting 37 and 4 with this solver; refitted offsets +7.8694,
+−6.9050, +4.0638 ms (the three refits listed admit 89 and 20, 44 and
+61, 70 and 22) admitting 70/529 and 22/296 (median RMS 0.1996 and
+0.3383 ms); bootstrap σ 0.0297 ms; 56 and 22 localized clicks; 33 and
+13 angle tracks and no source with 10 clicks. R1: development 15
+sources, 9 simultaneous pairs, collinearity violations ch1 3 / ch4 4 /
+ch5 0 (largest 10.20 ms), evaluation 10 sources, 1 pair (`eval-25/26`),
+no eligible IPI pair on either split. The `--solver frozen` run prints
+the scored numbers instead: 6/529 and 4/296 (median RMS 1.0500 and
+1.1685 ms), offsets +9.0030, −4.2956, +3.9807 ms admitting 0 and 0
+(median RMS 0.4058 and 0.4197 ms), no localized click; both dumps are
+byte-identical. `--rivals` (about RIVTIME minutes) prints section stops
+of 16.32, 15.50 and 34.05 ms, bound violations at 25 m spacing of 10 and
+19, a straight 25 m line admitting 17 and 9, the delays at each
+section's stop, and for the four channel-4 pairs whether two sources on
+the nominal line with shared offsets reproduce them (24/44, 24/53,
+44/53 yes; 14/58 no, 0/100 click pairs). The check re-measures 478 source
 clicks: 4 lags differ by more than 0.1 ms, 115 of 125 jointly valid
 IPIs agree within 0.1 ms, then prints pooled IPIs (for example
 `dev-80` 2.428 ms, `dev-81` 2.985 ms) and permutation p values per

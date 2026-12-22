@@ -209,3 +209,21 @@ seconds. Everything else in the plan stays as written.
   pairs, no pair with ≥ 10 valid IPIs on both sides; two near-identical
   directions (0.8 ms apart, 488–599 s) carried IPIs of 2.32 and
   2.99 ms.
+
+## Correction note · 2026-12-22, after the evaluation score
+
+Added after the maintainer's review of #750; the frozen text above is
+unchanged. The least-squares fit used for the R1 development numbers
+did not converge (a 10⁻¹² term added to a determinant of about 10⁻²⁶
+stopped the Gauss–Newton steps). With a converged solver the same
+development clicks give 18/529 admitted under the same best assignment
+(not 6/529), and the offset fallback refits to +7.87, −6.91, +4.06 ms
+with 70/529 admitted (not 0/529). Localization then gives 56
+localized clicks, but the angle tracks still produce no source with
+10 clicks, so the switch to delay-vector identity above would still
+have been made. The sentence "The four hydrophones were therefore not
+collinear" is too strong: two sources equal on two channels must agree
+on the third only for distant direct arrivals on a straight line.
+Close sources on the nominal line, a different arrival matched on
+channel 4, and a longer, bent line are rivals; see
+[the page](../theories/current/array-identity.md#post-evaluation-correction-2026-12-22).
