@@ -18568,3 +18568,28 @@ disjoint. The flag prints source lines with hits, misses and abstentions.
 
 Expect #13: 310 forecasts, 207 with a previous cue, 198 agreeing and **9** disagreeing, on 4 dates, against 51.32 expected under its rotation. Expect #18: 376, 249, 239 and **10**, on 4 dates, against 26.55. The #13 date means are H 5.757769, C 5.942988, P 5.862506 and B 5.894645, with U −0.032138. The #18 means are 0.349606, 0.362850, 0.354159 and 0.364835, with U −0.010676. The #13 bound is 0.1829° (0.2916° with the full-sample fit). Both verdicts are `identification gap`. [previous_cue_check.py](previous_cue_check.py) is an independent implementation written from the [plan](previous-cue-plan.md). It prints the same numbers, except for the conditional-rotation tails (0.391 and 0.973 against 0.414 and 0.972). `--mode scouting` reproduces the 113 / 8 and 205 / 9 counts disclosed in the plan. `--details` on the first script lists every comparable forecast with its previous row and the four model errors. No manual steps.
 
+## Third click across receivers
+
+[T-803 · #836](../theories/failed/third-across.md) · [plan](third-across-plan.md)
+· [script](third_across.py). Use the original files under their terms.
+Place the 14 [pinned files](sensor-shape.sha256) from [S04](../SOURCES.md#s04-may-recordings)
+directly in DATA/S04 including sw140b 19, 21 and 26. For the
+same-tag instrument check obtain the 47 [S07](../SOURCES.md#s07-wham-clips)
+WAVs in [wham.csv](recipient/wham.csv) in DATA/S07, checked against
+[clips.sha256](lead-runs/clips.sha256), and the pinned
+[S19A](../SOURCES.md#s19a-retagged-deployment) CSV as DATA/S19A/roles.csv.
+No manual alignment. Tested with Python 3.14.6.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.13.1 xlrd==2.0.2
+.venv/bin/python -I experiments/third_across.py DATA > scores.txt
+grep -E '^(paired |stereo |directions |rotate )' scores.txt
+```
+
+Expect gains +2.354049 and −0.847458 points on 9 and 13 May links.
+March stereo gives +6.758991 on 41 rows. Row output lists group,
+worksheet lines and roles (one of each in March), retained when hiding
+third times (0 placeholder in March), peak fraction, first and second
+scores in AB, BA, AA and BB order, and mean cross-view gain.
+
