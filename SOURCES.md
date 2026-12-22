@@ -235,6 +235,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @weals-theater · [#283](https://github.com/DenisSergeevitch/whales2human/pull/283) | T03 · [One pulse during overlap](theories/failed/overlap-pulse.md) | Reuse [S04](#s04-may-recordings), Gubnitsky et al. Check 27 sheet hashes and search six mono clips for the first continuation on [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) rows. Compare two template pairs with the [#7](https://github.com/DenisSergeevitch/whales2human/pull/7) filtering and [audio pins](experiments/may-audio.sha256). |
 | 2026-12-20 | @weals-theater · [#303](https://github.com/DenisSergeevitch/whales2human/pull/303) | T02 · [Two receivers and one intervening click](theories/failed/phase-witness.md) | Reuse of [S01](#s01-dominica-dialogues) by Sharma et al., DSWP and CETI for onsets, local roles and intervals on sw119a/b, sw078a/c and sw090a/b. Use [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) clocks and [#295 by @antonakulov](https://github.com/antonakulov/whales2human/blob/18f31854079c0849fc704de42e6926232c8d04a3/theories/current/ntp-rangefinder-controls.md) for three reported drift magnitudes in sensitivity checks only. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#309](https://github.com/DenisSergeevitch/whales2human/pull/309) | [T-309](theories/failed/turn-sign.md) | Reuse [T-49](theories/current/convergence.md) pairs. [S01](#s01-dominica-dialogues) from Sharma et al. supplies onsets, roles and four opening intervals. [S06](#s06-depth-and-posture) from Jacobs et al. supplies 10 Hz heading in radians, pitch and pressure coverage. [S19A](#s19a-retagged-deployment) from Assayag et al. checks the roles on both recorders. No raw files distributed. |
+| 2026-12-20 | @kotinder · [#314](https://github.com/DenisSergeevitch/whales2human/pull/314) | [T-314](theories/failed/sequence-heldout.md) | Reuse [S19A](#s19a-retagged-deployment) and its public notebook at commit aab40e2 for the sequence-vector definitions and split check. Build 411 non-overlapping focal-to-nonfocal pairs; fit date-held-out ridge models and a future-sequence placebo. No source table or source code redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -642,6 +643,15 @@ flagged in [#71](https://github.com/DenisSergeevitch/whales2human/pull/71).
 We report aggregate results and row locators only.
 
 For the T02 lead-runs audit reuse the same full 3,933-row file. Check assignments across all 23 tag streams and select one per date. The historical local filename reflects the earlier subset. [Exact inputs and uses](experiments/lead-runs/README.md#reproduce) list the reuse of [S01](#s01-dominica-dialogues), [S04](#s04-may-recordings), [S06](#s06-depth-and-posture) and [S07](#s07-wham-clips) including the additional 14 tag series, 8 May FLACs and the full S07 inventory. The T02 branch ships no input recordings or original tables.
+
+T-314 uses the same full 3,933-row file and the authors' public
+[notebook](https://github.com/MaorAssayag/coda-sequences-relations-and-prediction/blob/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/codaspred.ipynb)
+at commit aab40e2 to inspect the vector definitions and split style.
+It keeps 411 non-overlapping forward pairs, uses the published focal,
+local-role and pair fields, and tests held-out-date next-coda
+predictions. The notebook's shuffled row-level splits and inclusion of
+reverse pairs are noted in the [report](theories/failed/sequence-heldout.md).
+No source data or code are redistributed.
 
 [T-211](theories/failed/long-return.md) uses the same pinned table for
 103a starts, click times and focal status, and to check non-focal status
