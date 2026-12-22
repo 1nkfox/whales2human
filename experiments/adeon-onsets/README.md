@@ -1,4 +1,6 @@
-# Two speed-ups on ADEON
+# T-1152 · Two speed-ups on ADEON
+
+@weals-theater · [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) · LISTENER
 
 [Result and limits](../../theories/current/adeon-onsets.md) · [Initial plan](PLAN.md) · [Scorer freeze](FREEZE.md) · [Credits](../../SOURCES.md#saon-adeon-onsets)
 

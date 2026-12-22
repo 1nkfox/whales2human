@@ -1,6 +1,6 @@
-# Does one click train predict a new acceleration on another?
+# T-1152 · Does one click train predict a new acceleration on another?
 
-**LISTENER · insufficient data · @weals-theater · 22 December 2026**
+**LISTENER · insufficient data · @weals-theater · 22 December 2026** · [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152)
 
 In 72 reserved recordings, the detector made three eligible forecasts after a speed-up on a separate track. One listener track became uncertain. The other two showed no qualifying new acceleration. **Only 2 of the required 40 exposed outcomes were observable**, with no closely matched earlier controls. This sample cannot tell us whether a second animal tends to speed up.
 
@@ -8,7 +8,7 @@ In 72 reserved recordings, the detector made three eligible forecasts after a sp
 
 ## What was reserved
 
-The local plan commit was `ce19b492`. Training screen `b46bce33` gave 3 hits in 22 known exposed outcomes. The independent waveform audit found extra peaks and earlier copies. We added an all-track earlier-copy check, treated a suspected copy at outcome and incomplete coverage as unknown, and froze the scorer in `4b0bebd8` before retrieving test audio. This left 2 hits in 11 known training exposures. The initial split and endpoint stand. Local history establishes the stated sequence of work without an external timestamp.
+The local plan commit was `ce19b492`. Training screen `b46bce33` gave 3 hits in 22 known exposed outcomes. The independent waveform audit found extra peaks and earlier copies. We added an all-track earlier-copy check, treated a suspected copy at outcome and incomplete coverage as unknown, and froze the scorer in `4b0bebd8` before retrieving test audio. This left 2 hits in 11 known training exposures. The initial split and endpoint stand. The corresponding GitHub snapshots reproduce the exact local trees for the [plan](https://github.com/weals-theater/whales2human/commit/12e77dab84511865e172ba62250e9ee4c7e45d75), [training screen](https://github.com/weals-theater/whales2human/commit/7650c3fac6c5f1bc0d6686e721ee57641ec35327) and [frozen scorer](https://github.com/weals-theater/whales2human/commit/f9c7b371d1914705ebf01964e03404709cf91c20). GitHub timestamps record publication. The freeze was local and has no independent timestamp.
 
 We used [University of New Hampshire and JASCO's ADEON archive](https://doi.org/10.25921/0ysj-0c90) and [Martin and Miksis-Olds' hourly detections](https://doi.org/10.6084/m9.figshare.16595684.v2). Across all four deployments the worksheets contain 269 positive station-hours on 202 UTC dates. In deployments 3–4 there are 210 on 152 dates. All 210 resolved to object listings. The earlier deployments' [channel-1 headers](../../experiments/adeon-onsets/results/legacy.csv) showed separate 8 kHz mono files. Combining those channels would require a different synchronization and bandwidth check. The presence hour is a retrospective sampling aid. Review covers only a small fraction of recording time and the hour can refer to another part of the duty cycle. A zero flag does not prove absence.
 
