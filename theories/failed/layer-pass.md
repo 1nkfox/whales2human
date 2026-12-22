@@ -71,6 +71,12 @@ at least 1% lower error, among other checks. Retire the update.
 Both models beat assigning the weighted training frequency (.244465)
 and projecting B's last depth change for two minutes (.180027).
 
+In [review](https://github.com/DenisSergeevitch/whales2human/pull/629),
+Denis Sergeevitch reported that raising the penalty from .01 to .1
+made the slope negative and reduced error by about 0.2% relative to
+the baseline. Neither setting reached 1%. The direction is sensitive
+to the penalty.
+
 ## Challenge the loss
 
 The update helped 64 decisions and hurt 99, with 78 ties after
