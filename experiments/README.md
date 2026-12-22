@@ -2,30 +2,7 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
-## Gap order and the next opening
-
-[T02 report](../theories/failed/gap-reordering.md) · [Plan](gap-reordering/plan.md)
-
-Use Python 3.11+ and NumPy (checked with Python 3.11.9 and NumPy 1.26.4).
-Save the [pinned S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues)
-outside the checkout as `sperm-whale-dialogues.csv`. Both commands
-verify the S01 SHA-256 before reading.
-
-```sh
-OPENBLAS_NUM_THREADS=1 python3 -IB experiments/gap-reordering/score.py "$D/sperm-whale-dialogues.csv"
-OPENBLAS_NUM_THREADS=1 python3 -IB experiments/gap-reordering/check.py "$D/sperm-whale-dialogues.csv"
-```
-
-Expect 91 issues and 56 measured targets on seven reused development dates.
-The equal-date context and added errors are .112285 and .114621.
-On 47 movable turns, the real cue scores .106912 and the two shifts
-score .088736 and .097395. The checker independently reconstructs the
-date selections, targets, primary forecasts and shift scores and checks
-that deleting later clicks leaves every issue unchanged. Use
-`--details PATH` with the scorer for a private JSON file of every source
-locator, forecast error input and abstention. No manual adjudication is
-required for the replay, and none is used to validate paths or caller
-identity.
+[T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
 ## Two role pauses at an observed start
 
@@ -117,6 +94,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [plan](listener-follow-audit-plan.md).
 
 [T-1303 · Do these calculations replay? A random sample of 40 sections](replay-sample/README.md)
+
+[T-1335 · Calls and the caller's own strokes](swim-rhythm/README.md)
 
 [T02 · Does a listener follow the sound, or the beat?](#off-beat-starts)
 
@@ -15993,6 +15972,21 @@ the 31 receiving brackets and each strict example. All rules run
 automatically. For a spot check read rows 7015 and 7306 with their
 neighbours in local onset order, as shown in the report.
 
+## W04 tail by opening
+
+[Plan](w04-tail-opening-plan.md) · [analysis](w04_tail_opening.py) · [separate check](w04_tail_opening_check.py) · [result](../discoveries/fourth-click-tail-opening.md).
+
+Uses both [S01](../SOURCES.md#s01-dominica-dialogues) CSVs, the [S02](../SOURCES.md#s02-pacific-codas) Pacific table and the [S28V](../SOURCES.md#s28v-caribbean-repertoires) workbook. The analysis checks their SHA-256. Standard library only, tested on Python 3.11.0, under a minute for each command.
+
+```sh
+python3 -I experiments/w04_tail_opening.py --dialogues "$D/S01/sperm-whale-dialogues.csv" \
+  --pacific "$D/S02/pacific_coda_data.csv" --vachon "$D/S28V/rsos211737_si_002.xlsx" \
+  --older "$D/S01/DominicaCodas.csv"
+python3 -I experiments/w04_tail_opening_check.py "$D/S01/sperm-whale-dialogues.csv" \
+  "$D/S02/pacific_coda_data.csv" "$D/S28V/rsos211737_si_002.xlsx" "$D/S01/DominicaCodas.csv"
+```
+
+The first prints `T = 0.4696` (Pacific, `LIKE MERGES`) and `T = 0.0843` (Caribbean, `SPECIAL`). The check repeats both and prints the post hoc comparisons. Add `--calibrate` to the first for the planned simulation.
 ## W04 repeated tails
 
 [Plan](w04-tail-repeat-plan.md) · [analysis](w04_tail_repeat.py) · [separate check](w04_tail_repeat_check.py) · [result](../discoveries/fourth-click-tails.md).
@@ -33281,6 +33275,31 @@ H is exact repair given insertion, E any edit given insertion, F any
 edit on controls. Intervals give lower limit, mean difference and upper
 limit. Omit keys identify the excluded date or clan.
 
+## Gap order and the next opening
+
+[T02 report](../theories/failed/gap-reordering.md) · [Plan](gap-reordering/plan.md)
+
+Use Python 3.11+ and NumPy (checked with Python 3.11.9 and NumPy 1.26.4).
+Save the [pinned S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues)
+outside the checkout as `sperm-whale-dialogues.csv`. Both commands
+verify the S01 SHA-256 before reading.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/gap-reordering/score.py "$D/sperm-whale-dialogues.csv"
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/gap-reordering/check.py "$D/sperm-whale-dialogues.csv"
+```
+
+Expect 91 issues and 56 measured targets on seven reused development dates.
+The equal-date context and added errors are .112285 and .114621.
+On 47 movable turns, the real cue scores .106912 and the two shifts
+score .088736 and .097395. The checker independently reconstructs the
+date selections, targets, primary forecasts and shift scores and checks
+that deleting later clicks leaves every issue unchanged. Use
+`--details PATH` with the scorer for a private JSON file of every source
+locator, forecast error input and abstention. No manual adjudication is
+required for the replay, and none is used to validate paths or caller
+identity.
+
 ## Late click load
 
 [T02 result](../theories/failed/late-click-load.md) · [Frozen plan and input](late-click-load-plan.md).
@@ -34339,4 +34358,17 @@ Expect all-turn richer baseline .09271533, richer plus cue .09118755,
 30 ended and 12 ongoing annotations at the landmark; 35 turns on only
 two dates have five or more returns. The CSV is a derived prediction
 and error table, not the input annotation data.
+
+## T01 · Buzz label-budget bound
+
+[Report and exact source acquisition](../theories/failed/buzz-label-budget.md#replay). Frozen #1296 cohort and parent scripts pinned in scorer. Python 3.11+ with NumPy, tested 3.12.16/2.3.5. Inputs and derived details outside checkout.
+
+```sh
+python3 experiments/buzz_label_budget.py "$D/movement.Rdata" --details "$D/budget.csv"
+python3 experiments/check_buzz_label_budget.py "$D/movement.Rdata" "$D/budget.csv"
+```
+
+Expect 1,766 measured outcomes, joint 37.112835 m, bias-only oracle 36.948730, 5% cap positive oracle 35.881659 (2.888% gain). Minimum uniform cap 16/217 (128 targeted flips), either sign 23/394 (100 flips). Exact independent curves and 192 synthetic subset checks agree. Hindsight-only bound; no relabeled source observation or biological claim.
+
+Post-review scorer also prints 200 count-preserving cue-column shuffle controls (seed 1337001), positive median gain 2.572% at 5% cap (none reaches the 5% floor), median min cap 7.857%, and 1,751/1,766 cue minutes reused in history inputs. Original oracle calculations remain unchanged; this is not consistent record relabeling.
 
