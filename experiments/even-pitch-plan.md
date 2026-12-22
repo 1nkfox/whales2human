@@ -44,3 +44,15 @@ cross-tag cue agreement, competing marks within 3 ms, truncation
 and independent calculation. No tuning. Next require calibrated
 direct paths and independent pairs.
 Run python3 -I experiments/even_pitch.py D D/pitch.csv.
+
+## After first scoring
+
+History 9.226460°, rule 10.690091° on 142 forecasts, 130 regular.
+At +1 s the rule saves 0.069576° but loses to holding pitch.
+Before investigating this reversal, commit to recomputing all errors
+from source locators at each B shift of −10 to +10 samples. Report
+how many beat history by 0.10° and also beat holding. At nominal
+time bound possible savings over history for any common fraction
+in [0,1] on regular cases using all absolute-error breakpoints.
+Repeat with pitch predictions clipped to ±90°. These are retrospective
+diagnostics only. Keep the original verdict.
