@@ -165,6 +165,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#210](https://github.com/DenisSergeevitch/whales2human/pull/210). No discovery changed. A [surface check](theories/current/recipient-sex.md) reproduced every forecast that used the companion's sex.*
 
+*Reviewed 2026-12-20 in [#288](https://github.com/DenisSergeevitch/whales2human/pull/288). No discovery changed. [Adult echolocation](theories/failed/calf-contact.md) worsened the fixed contact forecast for both test calves. This tests a different outcome from the caller's dive.*
+
 *Reviewed 2026-12-20 in [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216). No discovery changed. [Regular clicking](theories/failed/regular-time.md) helped slightly on two pairs but the recipient’s own history beat the combined forecast on both.
 
 *Reviewed 2026-12-20 in [#308](https://github.com/DenisSergeevitch/whales2human/pull/308). No discovery changed. The [rhythm choice](theories/failed/pace-choice.md) had higher mean absolute error than repeating the opening. W03 concerns starts before a second click.*

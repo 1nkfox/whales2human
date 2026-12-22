@@ -141,6 +141,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Waland2 · [#211](https://github.com/DenisSergeevitch/whales2human/pull/211) | [W02 / T-211](theories/failed/long-return.md) | Reuse [W02](discoveries/dive.md) and [F05](theories/failed/fast-listener.md) inputs [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) for five-click openings, recent starts, pressure, pitch, speed and 20-minute returns. Reuse [S19A](#s19a-retagged-deployment) from [#37](https://github.com/DenisSergeevitch/whales2human/pull/37) for 103a, focal checks and pulse intervals. Check overlap with W02 and score later 10 Hz records separately. |
 | 2026-12-20 | @Waland2 · [#212](https://github.com/DenisSergeevitch/whales2human/pull/212) | [T-212](theories/current/stretch.md) | Reuse [#49](theories/current/convergence.md) inputs. Match [S01](#s01-dominica-dialogues) five-click prefixes on seven development dates and compare spans. Use [S06](#s06-depth-and-posture) v2 pressure, pitch and heading on 119a/b, 078a/c and 090a/b for prior motion and subsequent turns. Check [S19A](#s19a-retagged-deployment) focal credits and IPI1–5 with [S212P](#s212p-pulse-check). No new recordings. |
 | 2026-12-20 | @Waland2 · [#287](https://github.com/DenisSergeevitch/whales2human/pull/287) | [T-287](theories/current/young-tilt.md) | Reuse [T-49](theories/current/convergence.md) and [T02](theories/failed/sustained-lead.md) sources. Match [S19A](#s19a-retagged-deployment) openings, roles, wearer IDs and pulse spacings against [S01](#s01-dominica-dialogues) starts, roles and intervals. Use [S06](#s06-depth-and-posture) v2 pitch, pressure and sample rates for [ten tags](experiments/young-tilt-files.txt), including both May tags. Extend [S-T18](#s-t18-tag-wearers) to five dates for field stages. Follow [#238](https://github.com/DenisSergeevitch/whales2human/pull/238) on the 133a time origin. No raw inputs included. |
+| 2026-12-20 | @Waland2 · [#288](https://github.com/DenisSergeevitch/whales2human/pull/288) | [T-288](theories/failed/calf-contact.md) | Reuse [S-T18](#s-t18-tag-wearers) Fig. 1a–c and Table 1 for ages, acoustic intervals, contact marks and depth. Check three [S06](#s06-depth-and-posture) pressure files against the plots. |
 | 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
 | 2026-12-20 | @Shalimov04 [#308](https://github.com/DenisSergeevitch/whales2human/pull/308) | [T-308](theories/failed/pace-choice.md) | Reused [S01](#s01-dominica-dialogues) from [T-88](theories/failed/third-click.md). Compare two recipient gaps with the intervening role's second gap on seven dates and rotate cues. |
 | 2026-12-20 | @siriusfreak · [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) | [Voice marker](theories/current/voice-marker.md), [W02 caveat](discoveries/dive.md) | [S19A](#s19a-retagged-deployment) · Per-click inter-pulse intervals, wearer names and focal flags for 3,933 codas. [S01](#s01-dominica-dialogues) · Row join for the launch locators. Counts and medians only; no rows redistributed. |
@@ -1253,6 +1254,22 @@ results on Calf J's identity, presumed age and coda pulse intervals.
 the seven wearers. Calf sensor limits follow [#238](https://github.com/Waland2/whales2human/blob/8a11ee3c4427cdb29c7debe67d5ebe773105e47a/theories/failed/young-depth.md#whose-clicks-whose-clock),
 @Waland2 (2026), project MIT terms for original analysis. No figures or
 source tables included.
+
+[T-288](theories/failed/calf-contact.md) uses [Fig. 1a–c](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf#page=4)
+and Table 1 for 22 March 2015 and 24 April and 12 May 2016.
+Author-hosted PDF SHA-256
+`01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Credit the Dominica Sperm Whale Project field team and Tønnesen and
+colleagues for calf assignments, tag records, acoustic inspection and
+classification, dive profiles and signs of contact. We read vector
+marks and depth vertices for a two-minute forecast. No separate reuse
+license assumed for the figure. No figure or source series included.
+
+The [pressure check](experiments/README.md#calf-contact) reuses
+[Jacobs et al., S06 v2](#s06-depth-and-posture), CC BY 4.0, fields
+`p` and `fs` for 115a, 115b and 133b. [Input hashes and calculations](experiments/calf_contact.py).
+The last file and graph alignment idea overlap [#238](https://github.com/DenisSergeevitch/whales2human/pull/238).
+We estimated offsets and scale on the initial 2400 s. No new recordings.
 
 ## S-Schulz-2008
 
