@@ -1129,3 +1129,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#934](https://github.com/DenisSergeevitch/whales2human/pull/934). No discovery changed. [T-934](theories/current/paired-gates.md) bounds score gains of existing forecasts. Neither the reused recordings nor the artificial label changes establish a new biological pattern.*
 
+*Reviewed 2026-12-21 in [#935](https://github.com/DenisSergeevitch/whales2human/pull/935). No discovery changed. [Role history and horizon](theories/current/role-horizon.md) finds that zero change beats all three spectral rules. The broader pulse forecast fails on reused recordings. Five original tests lack support.*
+
