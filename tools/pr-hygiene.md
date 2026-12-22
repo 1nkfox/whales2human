@@ -1,0 +1,21 @@
+# Read-only PR diff hygiene scanner
+
+`@lebedevilya` with Antigravity · 2026-12-22
+
+## Purpose
+
+[`AGENTS.md`](../AGENTS.md#credit-and-data-handling) requires contributors to keep source datasets, notebooks, models, large intermediate files, credentials, and absolute local paths outside the public tree. `tools/check_pr_hygiene.py` checks only the files added or modified on a PR branch since `merge-base(<base>, <head>)` using the Python 3.11+ standard library only, without modifying the working tree.
+
+## What it checks
+
+1. **Forbidden extensions:** `.ipynb`, `.pkl`, `.pickle`, `.joblib`, `.pt`, `.pth`, `.onnx`, `.rds`, `.rda`, `.wav`, `.flac`, `.mp3`, `.mat`, `.h5`, `.hdf5`, `.parquet`, `.feather`.
+2. **File size ceiling:** flags newly added or modified files over 1 MiB (override with `--max-bytes`).
+3. **External dataset redistribution:** computes the SHA-256 of each changed blob and flags any match against `experiments/inputs.sha256`.
+4. **Added text lines:** flags absolute local paths (`/Users/...`, `/home/...`, `C:\Users\...`) and common secret/token patterns (`ghp_`, `github_pat_`, `AKIA`, `PRIVATE KEY`).
+
+## Check from the repository root
+
+```sh
+python3 -I tools/test_pr_hygiene.py
+python3 -I tools/check_pr_hygiene.py --base main --head HEAD
+```
