@@ -1,4 +1,6 @@
-"""T-240: does a slower last click make another voice start sooner? See final-slowdown-plan.md.
+"""T-240: retrospective comparison at annotated coda endings. Does the last gap help forecast another annotated start?
+
+See final-slowdown-plan.md. A coda's end is known only from its complete annotation, so this is not a live forecast.
 
 Usage: python3 -I experiments/final_slowdown.py PATH/sperm-whale-dialogues.csv [--horizon 2.0] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.
@@ -38,7 +40,8 @@ def n_class(n):
     return 0 if n == 4 else 1 if n == 5 else 2 if n <= 9 else 3
 
 
-def cases(recs, tags, horizon, counts):
+def cases(recs, tags, horizon, counts, at_end=False, rec_start=False):
+    """at_end and rec_start are sensitivities: history measured at the last click; baseline knows the recording's age."""
     out = []
     for rec, calls in sorted(recs.items()):
         if rec[:6] not in tags:
@@ -54,17 +57,21 @@ def cases(recs, tags, horizon, counts):
                 counts["other voice already calling"] += 1
                 continue
             if c["end"] + horizon > last_onset:
-                counts["no annotation coverage"] += 1
+                counts["annotation ends too early"] += 1
                 continue
             prior = [o["start"] for o in others if o["start"] < c["start"]]
-            since = min(60.0, c["start"] - max(prior)) if prior else 60.0
-            own = sum(1 for o in calls if o["role"] == c["role"] and c["start"] - 30 <= o["start"] < c["start"])
+            at = c["end"] if at_end else c["start"]
+            age = min(60.0, at - min(o["start"] for o in calls))
+            since = min(60.0, at - max(prior)) if prior else age if rec_start else 60.0
+            own = sum(1 for o in calls if o["role"] == c["role"] and at - 30 <= o["start"] < c["start"])
             y = any(c["end"] < o["start"] <= c["end"] + horizon for o in others)
             nxt_own = min((o["start"] for o in calls if o["role"] == c["role"] and o["start"] > c["end"]),
                           default=math.inf)
             k = n_class(c["n"])
-            base = [math.log1p(since), sum(1 for t in prior if t >= c["start"] - 30), own,
+            base = [math.log1p(since), sum(1 for t in prior if t >= at - 30), own,
                     math.log(c["end"] - c["start"]), *(float(k == j) for j in range(4))]
+            if rec_start:
+                base += [float(bool(prior)), math.log1p(age)]
             s = math.log(c["gaps"][-1] / median(c["gaps"][:-1]))
             out.append(dict(c, tag=rec[:6], y=float(y), base=base, s=s, k=k,
                             own_soon=nxt_own <= c["end"] + 2.0))
@@ -127,30 +134,11 @@ def report(name, gains):
     return float(np.mean(g)), g
 
 
-def power(cs, p95, runs=100):
-    """Plant an effect of odds ratio OR per SD of s on the baseline fit and rerun the decision rule."""
-    B, _, y = design(cs)
-    p0 = fit(B, y)[0](B)
-    s = np.array([c["s"] for c in cs])
-    z = (s - s.mean()) / s.std()
-    rng = np.random.default_rng(SEED + 1)
-    for odds in (1.0, 1.25, 1.5, 2.0):
-        hits = 0
-        for _ in range(runs):
-            logit = np.log(p0 / (1 - p0)) + math.log(odds) * z
-            sim = [dict(c, y=float(u)) for c, u in zip(cs, rng.random(len(cs)) < 1 / (1 + np.exp(-logit)))]
-            g = [b - a for b, a, _, _ in lodo(sim).values()]
-            _, A, ys = design(sim)
-            hits += np.mean(g) > p95 and sum(x > 0 for x in g) >= 5 and fit(A, ys)[1][-1] > 0
-        print(f"power: planted odds ratio {odds:.2f} per SD of s -> SUPPORT in {hits}/{runs} simulations")
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("csv", type=Path)
     ap.add_argument("--horizon", type=float, default=2.0)
     ap.add_argument("--cases", action="store_true")
-    ap.add_argument("--power", action="store_true", help="post hoc: could this design detect a real effect?")
     a = ap.parse_args()
     recs = read(a.csv)
     counts = defaultdict(int)
@@ -168,11 +156,13 @@ def main():
     p95 = null[int(0.95 * PERMUTATIONS) - 1]
     above = sum(x >= gain for x in null)
     print(f"permuted s: median gain {median(null):+.5f}, 95th pct {p95:+.5f}; {above}/{PERMUTATIONS} >= observed")
-    if a.power:
-        power(dev, p95)
     support = gain > 0 and sum(x > 0 for x in per) >= 5 and gain > p95 and coef > 0
     verdict = "SUPPORT" if support else "FAIL" if gain <= 0 or coef <= 0 else "INCONCLUSIVE"
     print(f"verdict: {verdict}")
+    for label, kw in (("history measured at the last click", dict(at_end=True)),
+                      ("same, and the baseline knows when the recording's marks began", dict(at_end=True, rec_start=True))):
+        g = [b - x for b, x, _, _ in lodo(cases(recs, DEV, a.horizon, defaultdict(int), **kw)).values()]
+        print(f"sensitivity, {label}: gain {np.mean(g):+.5f}, positive on {sum(x > 0 for x in g)}/{len(g)} dates")
     for flag, label in ((False, "caller's own next coda more than 2 s away"), (True, "caller resumes within 2 s")):
         sub = [c for c in dev if c["own_soon"] == flag]
         yy = [c["y"] for c in sub]
