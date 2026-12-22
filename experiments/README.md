@@ -7588,3 +7588,48 @@ Tested with Python 3.13.3. Each run takes about 10 s (`--injection` about 45 s) 
 
 `--trains` (the plan's long-train report, added after review) lists 8 long trains, none starting 0–2 s after a non-wearer coda, and places each of the 9 uncovered wearer codas inside one.
 
+## Warning expiry
+
+[T02, #405](../theories/current/warning-expiry.md) · [Plan](warning-expiry-plan.md).
+Run from the root with Python 3.12 or 3.14, standard library only.
+Check the [S19A source terms](../SOURCES.md#s19a-retagged-deployment).
+Each replay verifies the original CSV checksum. Keep all local files
+outside the checkout.
+
+```sh
+O=$(mktemp -d)
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$O/retag.csv"
+python3 -IB experiments/warning_tests.py
+python3 -IB experiments/warning_expiry.py "$O/retag.csv" > "$O/main.tsv"
+python3 -IB experiments/warning_recount.py "$O/retag.csv" > "$O/check.tsv"
+python3 -IB experiments/warning_clock.py "$O/retag.csv" > "$O/clock.tsv"
+python3 -IB experiments/warning_clock.py "$O/retag.csv" --omit-march-2-training > "$O/drop.tsv"
+wc -l "$O/main.tsv"
+cmp "$O/main.tsv" "$O/check.tsv"
+```
+
+Expect 19 synthetic cases and 402 identical rows. Summaries go to stderr.
+The programs reconstruct [the incoming decisions](https://github.com/yes-i-like-pina-coladas/whales2human/blob/51ba3e96236e517696ed08aed5ccad671e9d05a4/experiments/first_beat.py)
+and [first scored cue per return](https://github.com/yes-i-like-pina-coladas/whales2human/blob/51ba3e96236e517696ed08aed5ccad671e9d05a4/experiments/first_beat_alarm.py)
+from #398. Before click two expect 6/16 upcoming and 15/45 expired.
+The six-date mean difference is +0.129630 and the screened mean +0.044872.
+
+TSV fields are tag without sw, A line, earlier B, last B, next B
+(header line one), projected and observed time relative to decision
+in ns, group (U upcoming, E expired, L later), before click two,
+within 250 ms, ongoing B, intervening start and competing earlier
+B mark. An alert with a zero on the relevant endpoint is a false
+alarm. An L with a one is a miss.
+
+The [post hoc clock check](warning-clock-plan.md) prints 61 lines in
+the original alert order. Fields are tag, A line, training triples,
+then three counts for clock and three for age. Each set gives retained
+waits, hits by 250 ms and hits strictly before the observed second
+click. The last count is diagnostic only. Expected SHA-256 for
+`clock.tsv` is `c9ed30a4642b1b332dfcbc72871f3ffe23be38e47166d4cb14ad5d1e927f0416`.
+Look for `fixed omit -` on stderr. Read differences in points in order
+of observed, clock, age, observed minus clock, observed minus age.
+Expect +30.185185 and +0.772808 in the first two positions, with Brier
+losses 0.260730 and 0.318858. The last command adds a sensitivity
+check outside the plan. Only training changes (clock −3.724554 points).
+
