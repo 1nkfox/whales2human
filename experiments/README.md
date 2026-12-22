@@ -37288,3 +37288,14 @@ rebuild of all pair assignments and endpoint counts. On unshifted
 clocks the pooled B starts are 2/3 versus 2/3 after the cue and 1/3
 versus 1/3 before it. The forecast abstains under its support rule.
 
+## Caller depth
+
+[Result](../theories/current/caller-depth.md) · [Rule](caller-depth/plan.md) · [Expected output](caller-depth/output.txt).
+Needs the `dswp-2014-2016-retagged-maor-2025.csv` file of [S19A](../SOURCES.md#s19a-retagged-deployment) and `codamd.csv` of [S58B](../SOURCES.md#s58b-spectral-labels), kept outside the checkout in `D`.
+The scorer checks both SHA-256 values. Python 3 with numpy and scipy. No manual steps.
+
+```sh
+"$P" -I experiments/caller-depth/score.py --timing "$D/dswp-2014-2016-retagged-maor-2025.csv" --vowels "$D/codamd.csv"
+```
+
+It takes a few seconds. Expect 126/152, 33/34 and balanced accuracy 0.900.
