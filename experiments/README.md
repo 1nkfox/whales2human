@@ -19,6 +19,8 @@ python3 -I experiments/closing.py --dominica "$D/S01/sperm-whale-dialogues.csv"
 
 Expect **115 eligible**, 41 without a forecast, **71/74** correct within two clicks. With close same-date comparisons, the result is 52/54 versus 32.67 expected. The exact one-click forecast gives 34/54 versus 7.83. Compare the [Pacific reversal](../theories/failed/one-click-left.md).
 
+The [paired arrival audit](arrival-review.md) checks two alternative assignments in the May recordings and keeps the original marks.
+
 ## Other recordings
 
 Keep `D` set as above. Make a folder for each archive you choose. Pass one or more options to [closing.py](closing.py). It checks the SHA-256 of each selected CSV or workbook before parsing it. Preserve the original bytes and line endings.

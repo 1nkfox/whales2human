@@ -502,3 +502,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#483](https://github.com/DenisSergeevitch/whales2human/pull/483). No discovery changed. [T-483](theories/failed/stroke-range.md) increased stroke range forecast error on average on four reused pairs. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#485](https://github.com/DenisSergeevitch/whales2human/pull/485). No discovery changed. [T-485 · Competing sound paths](theories/current/echo-assignments.md) · The overlapping tag views and [unequal background windows](experiments/receiver-wave-review.md#background-depends-on-the-candidate) justify annotation review. They do not establish a reflector, an additional caller or a listener response. No progress check changed.*
+
