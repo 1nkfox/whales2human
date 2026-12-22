@@ -15,9 +15,9 @@ straight, constant-speed model below, the fastest possible fit at
 This is a mathematical bound on proposed times, never a water-speed
 estimate or a correction to Jacobs et al.
 
-[Plan](../experiments/array-chord-plan.md) ·
-[Code](../experiments/array_chord.py) ·
-[Jacobs et al., S06](../SOURCES.md#s06-depth-and-posture).
+[Plan](../../experiments/array-chord-plan.md) ·
+[Code](../../experiments/array_chord.py) ·
+[Jacobs et al., S06](../../SOURCES.md#s06-depth-and-posture).
 Exploratory. Only the published [lag table](vertical-order.md#try-one-file)
 for one pulse on 13 April 2018. The two filters use the same recording.
 No waveform extraction or recount of the 2,699 matches here.
