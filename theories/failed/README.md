@@ -4,6 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T02 · Disagreement cancels a change of pace](veto.md) | Third-click error rose from 16.74 to 17.30 ms. | Measure arrivals and prior movement independently. |
 | [T-483 · Buzzes predict more variable strokes](stroke-range.md) | Error rose on average and all four slopes were negative. | Time individual strokes around verified arrivals. |
 | [T-523 · Unusually long buzz](buzz-surprise.md) | Inconclusive. Only one deployment had three long cues. | Compare within-wearer changes on new pairs. |
 | [T-569 · Reversed overlap](reciprocal.md) | Adding prior overlap raised Brier error from 0.202864 to 0.204051. | Hold out dates and verify both callers independently. |

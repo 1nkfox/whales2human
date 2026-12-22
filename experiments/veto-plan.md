@@ -32,6 +32,7 @@ with vetoes or call insufficient. Require at least 2 ms against both
 own rules and positive gain over rotated cues, all three gains positive
 after every single date deletion. Otherwise retire the fixed rule. Report
 the deletion ranges and independently recount using SQL. No retuning.
+
 ## Additional diagnostic after the main score
 
 The frozen forecast lost (17.297 vs 16.742 ms). Two scored triples touch

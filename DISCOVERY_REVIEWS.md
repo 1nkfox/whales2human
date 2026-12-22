@@ -837,3 +837,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#684](https://github.com/DenisSergeevitch/whales2human/pull/684). No discovery changed. [T-684](theories/failed/opening-memory.md) lost to repetition on reused calls. Neither apparent return verified on separate paired tags and the timer gain reversed without March 2. The [S04 audio audit](theories/failed/opening-voice.md) leaves both disputed calls unresolved. It concerns a different sequence from W03 and does not change the earlier pulse measurements. No progress check changed.*
 
+*Reviewed 2026-12-22 · @admitricks · PR unassigned. No discovery changed. The [T02 veto](theories/failed/veto.md) lost to own history and rotated cues on reused dates. No progress check changed.*

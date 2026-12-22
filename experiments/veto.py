@@ -16,11 +16,20 @@ def forecast(first, previous, cue):
     return carry, first, first if previous * cue < 0 else carry
 
 
-def replay(rows, guard):
+def marks(row, limit=28):
+    t = float(row["TsTo"])
+    yield t
+    for i in range(1, min(limit + 1, int(row["nClicks"]))):
+        t += float(row[f"ICI{i}"])
+        yield t
+
+
+def replay(rows, guard, screen=False):
     counts = Counter()
     groups = defaultdict(list)
     for rec, calls in groupby(rows, lambda x: x["REC"]):
         calls = sorted(calls, key=lambda x: float(x["TsTo"]))
+        starts = Counter(float(r["TsTo"]) for r in calls)
         counts["recordings"] += 1
         counts["no_history"] += min(2, len(calls))
         for p, a, b in zip(calls, calls[1:], calls[2:]):
@@ -45,9 +54,18 @@ def replay(rows, guard):
             if actual <= 0:
                 counts["missing", (h-x)*(k-y) < 0] += 1
                 continue
+            if screen:
+                label = "veto" if (h-x)*(k-y) < 0 else "carry"
+                if max(starts[t], starts[u], starts[v]) > 1:
+                    counts["tie", label] += 1
+                    continue
+                other = [*marks(p), *marks(b, 2)]
+                if any(abs(j-l) <= .010 for j in marks(a) for l in other):
+                    counts["collision", label] += 1
+                    continue
             groups[rec, roles].append(((p["line"], a["line"], b["line"]),
                                        z, h-x, k-y, preds, actual))
-    print("guard", guard, counts)
+    print("guard", guard, "screen", screen, counts)
     by_day = defaultdict(list)
     movable = []
     for (rec, roles), group in groups.items():
@@ -87,3 +105,4 @@ selected = sorted((r for r in raw if r["REC"][:6] in TAGS), key=lambda r: r["REC
 print(len(raw), len(selected), Counter(r["REC"][:6] for r in selected))
 for margin in (100, 250):
     replay(selected, margin)
+replay(selected, 100, screen=True)
