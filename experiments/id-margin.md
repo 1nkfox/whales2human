@@ -74,11 +74,16 @@ height separately on each date. See the plan for boundary and tie rules.
 Use Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) and Paradise
 et al. [S07](../SOURCES.md#s07-wham-clips), DSWP mono clips 1–362, CC BY
 4.0, revision a2e5d6dd. Follow the [input setup](https://github.com/alitsvin/whales2human/blob/c9ee6374f7b2403bd139ad3f46ed9d5989c07e68/experiments/id-waveform.md).
-With sibling checkouts at c9ee6374f and 4a8b4ddde run from this root
-using Python 3.8.1, NumPy 1.18.4, SciPy 1.4.1 and scikit-learn 0.22.2.post1.
+Use Python 3.8.1, NumPy 1.18.4, SciPy 1.4.1 and scikit-learn 0.22.2.post1.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_margin.py ../inputs ../research-id-waveform/experiments/id_waveform.py ../research-id-pulse/experiments/id_pulse.py
+git fetch https://github.com/alitsvin/whales2human.git c9ee6374f7b2403bd139ad3f46ed9d5989c07e68 4a8b4ddde1323ccc2c9c090cfe780b99827a2622
+wave=$(mktemp experiments/wave.XXXXXX)
+git show c9ee6374f7b2403bd139ad3f46ed9d5989c07e68:experiments/id_waveform.py > "$wave"
+pulse=$(mktemp experiments/pulse.XXXXXX)
+git show 4a8b4ddde1323ccc2c9c090cfe780b99827a2622:experiments/id_pulse.py > "$pulse"
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_margin.py ../inputs "$wave" "$pulse"
+rm "$wave" "$pulse"
 ```
 
 The pinned replays check input hashes. All six unfiltered daily hit
