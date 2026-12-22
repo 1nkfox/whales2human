@@ -380,4 +380,14 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#329](https://github.com/DenisSergeevitch/whales2human/pull/329). No discovery changed. [Regional gap order](theories/failed/dialect-turn.md) raised error for a second whale's turning. W03 concerns arrival order and W04 concerns call length.*
 
+*Reviewed 2026-12-20 in [#330](https://github.com/DenisSergeevitch/whales2human/pull/330). No discovery changed. [T-330](theories/failed/end-decoys.md) finds three disjoint wins and leaves the T-246 question open.*
+
+*Reviewed 2026-12-20 in [#337](https://github.com/DenisSergeevitch/whales2human/pull/337). No discovery changed. [T-337](theories/failed/stage-lull.md) failed to predict extra quieting in young recipients. [W04](discoveries/fourth-click.md) concerns how long the caller continues.*
+
+*Reviewed 2026-12-20 in [#338](https://github.com/DenisSergeevitch/whales2human/pull/338). No discovery changed. [Predicting the interior clicks](theories/current/within-rhythm.md) missed the early rotation criterion. W03 concerns when the second voice starts.*
+
+*Reviewed 2026-12-20 in [#341](https://github.com/DenisSergeevitch/whales2human/pull/341) by @ildarshidullin-png. No discovery changed. [T-341](theories/current/paired-turn-cue.md) · The matched turns lack an accelerated comparison and leave the timing evidence in W03 unchanged.*
+
+*Reviewed 2026-12-20 in [#343](https://github.com/DenisSergeevitch/whales2human/pull/343). No discovery changed. In [T-343](theories/failed/identified-floor.md) both directions failed development and passed confirmation. A post-hoc audit traces the later-date gains, and T-255's, to a baseline that treated unseen listener history as 60 s of silence.*
+
 *Reviewed 2026-12-20 in [#295](https://github.com/DenisSergeevitch/whales2human/pull/295), author @antonakulov. No discovery changed. The [S01/S06 confirmation and NTP rangefinder audit](theories/current/ntp-rangefinder-controls.md) confirms the sw133a +7,446.3355 s S01 clock shift (45/52 codas past final dive) and two 12.5 Hz S06 tags already recorded in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79), [#94](https://github.com/DenisSergeevitch/whales2human/pull/94), and the [May 12 clock check](theories/failed/recipient-pace.md#may-12-clock-check) ([#6](https://github.com/DenisSergeevitch/whales2human/pull/6)), documents a cross-tag within-coda IPI drift null (r = +0.00298, n = 375), close-formation NTP geometry limits (0/26 eligible for the causal test; 13/26 meter-scale d < |dDepth| offsets), and single-partner sensitivity controls on Dominica choruses (66 pure single-partner runs and 84 per-partner runs).*
