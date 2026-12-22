@@ -2857,3 +2857,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
+*Reviewed 2026-12-23 in [#1797](https://github.com/DenisSergeevitch/whales2human/pull/1797). No discovery changed. The [Off-beat audit](theories/failed/off-beat-audit.md) found no extra timing gain beyond recent activity. Its masking comparison covered none of the exposed events. The reused dates leave listener direction open and the progress bar unchanged.*
