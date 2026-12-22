@@ -1,8 +1,8 @@
-# T-NNNN · Does a call keep the same company in different clans?
+# T-1813 · Does a call keep the same company in different clans?
 
 **Only next to calls that sound like it. That is no start for a dictionary.** The planned test passed (p = .010) and did not survive our attempts to break it. Clans agree on which calls stand side by side, but the agreement lives in pairs of near-equal calls. Among calls two or more clicks apart nothing is left (z = −1.0).
 
-2026-12-23 · exploratory, on spent tables · vote passed, claim withdrawn after checks · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805) · [Plan](../../experiments/same-company/plan.md) in [9dfcf43](https://github.com/boris-timofeenko/whales2human/commit/9dfcf43fc56894789943cb7752596299acdbbbf9), before the neighbours of any call were compared between clans · [Output](../../experiments/same-company/results/)
+2026-12-23 · exploratory, on spent tables · vote passed, claim withdrawn after checks · @boris-timofeenko · [#1813](https://github.com/DenisSergeevitch/whales2human/pull/1813) · follows [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805) · [Plan](../../experiments/same-company/plan.md) in [9dfcf43](https://github.com/boris-timofeenko/whales2human/commit/9dfcf43fc56894789943cb7752596299acdbbbf9), before the neighbours of any call were compared between clans · [Output](../../experiments/same-company/results/)
 
 ## Why ask
 
