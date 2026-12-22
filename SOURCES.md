@@ -746,6 +746,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @eugeneasib · [PR #580](https://github.com/DenisSergeevitch/whales2human/pull/580) | [T02 paired span](theories/failed/paired-span.md) | Reuse [S01](#s01-dominica-dialogues) from [W03](discoveries/paired-starts.md), seven development dates, one view per date with other tags for duplicate credit only. Separately reuse [S19A](#s19a-retagged-deployment) sw103a from [T-37](theories/current/entry-motion.md). Rebuild starts and ends from REC, Whale, TsTo, nClicks and active ICIs, checking Tag, Date and Focal on sw103a. Compare two-coda spans, rotations and onset forecasts. No source tables or audio distributed. |
 | 2026-12-21 | @weals-theater · [#590](https://github.com/DenisSergeevitch/whales2human/pull/590) | [T-590](theories/current/tempo-pause.md) | [S590Z](#s590z-dominica-feeding-buzzes). Zaffina et al. v1.0.0. Use DSWP and Project CETI event summaries for a same-wearer pause forecast, DSWP detector intervals for a tempo and boundary audit. See [replay](experiments/README.md#tempo-and-the-next-pause). No source tables distributed. |
 | 2026-12-21 | @weals-theater · [#600](https://github.com/DenisSergeevitch/whales2human/pull/600) | [T-600](theories/failed/tempo-step.md) | [S600Z](SOURCES.md#s600z-dominica-movement) · Zaffina et al. v1.0.0. Use DSWP and CETI event summaries for exact lagged rates and direction labels, DSWP paths for a separate future-motion check. Compare sign windows and fit held-out probabilities. No raw data or source rows distributed. |
+| 2026-12-21 | @weals-theater · [#601](https://github.com/DenisSergeevitch/whales2human/pull/601) | [T-601](theories/failed/early-bend.md) | [S601Z](SOURCES.md#s601z-dominica-movement) · Zaffina et al. v1.0.0. Use DSWP event summaries, the first eleven detector clicks and reconstructed depth to compare ordered and unordered tempos. Compare sign windows and fit held-out probabilities. No raw data or source rows distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4609,6 +4610,35 @@ Also use the CETI features in
 `ceti2024/buzz_features.csv` and rates, counts, durations, ramp
 times and depths from current and exactly lagged buzzes.
 See the [CETI mapping](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/src/validation/ceti2024.py#L112-L135). No attempt to align
+identities between years. Related reuse in [#590](https://github.com/DenisSergeevitch/whales2human/pull/590)
+tested pauses on overlapping events.
+
+## S601Z Dominica movement
+
+**Lorenzo Zaffina, Corrado Monti, Simone Poetto, Maxime Lucas,
+Henrique João Machado Borges, Raj Deshpande, Pernille Tønnesen,
+David F. Gruber, Shane Gero, Andrea Santoro and Giovanni Petri**
+(2026). [Sperm whale foraging combines persistent search with
+flexible prey-capture tactics](https://doi.org/10.64898/2026.07.29.741536),
+bioRxiv preprint, and [analysis code and derived data, v1.0.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e).
+Credit the Dominica Sperm Whale Project for 2014–18 deployments,
+Project CETI for the 2024 validation records, the field and annotation
+teams and Zaffina et al. for processing and release. Derived tables
+[CC BY 4.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/LICENSE-DATA).
+Raw records and identity crosswalks are outside that licence.
+Consulted the authors' MIT code and documentation. Independent
+analysis, no raw audio or source rows redistributed.
+
+[T-601](theories/failed/early-bend.md) uses [data/manifest.csv](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/data/manifest.csv),
+SHA-256 `d261f8e68e5da7cdbdac05dbb1954bf3b6c7809cfb0085ccdbb1efb16068f17d`.
+Check each following file against its manifest digest under data/.
+Use release-local groups, orders, timing and movement fields
+from `dswp/buzz_events.csv`, the `dswp/trajectory_index.csv`
+metadata and the depth coordinate of 228 numeric arrays under
+`dswp/trajectories/`. Derive signed slopes, probability forecasts
+and paired errors. See [DSWP provenance](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/data/dswp/README.md).
+Also use DSWP within-buzz click indices and relative times from
+`dswp/buzz_clicks.csv`. No attempt to align
 identities between years. Related reuse in [#590](https://github.com/DenisSergeevitch/whales2human/pull/590)
 tested pauses on overlapping events.
 

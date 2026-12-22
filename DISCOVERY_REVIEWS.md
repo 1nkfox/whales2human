@@ -1313,3 +1313,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#600](https://github.com/DenisSergeevitch/whales2human/pull/600). No discovery changed. [T-600](theories/failed/tempo-step.md) tests one wearer’s vertical movement on existing foraging records. A 0.079% reduction missed the 1% guard. Adding earlier context reversed the gain. No listener test or stage change.*
 
+*Reviewed 2026-12-21 in [#601](https://github.com/DenisSergeevitch/whales2human/pull/601). No discovery changed. [T-601](theories/failed/early-bend.md) tests one wearer’s vertical movement on existing foraging records. Gain below 1% with the opposite sign. Removing two extreme prefixes left 0.009%. No listener test or stage change.*
+

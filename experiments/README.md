@@ -23088,3 +23088,45 @@ log contrast. `constant`, `base` and `full` are probabilities.
 The last two columns are per-event squared errors. Slopes in
 the log are on the original input scale before clipping.
 
+## Click eleven and vertical movement
+
+[T-601](../theories/failed/early-bend.md) · [Frozen plan](early-bend-plan.md)
+· [Added check](early-bend-check.md) · [Replay](early_bend.py)
+
+Use [S601Z](../SOURCES.md#s601z-dominica-movement) by Zaffina
+et al. under CC BY 4.0. Use DSWP detector times and events and reconstructed
+depth paths. Run in an isolated environment from the repository
+root. Tested with Python 3.14.6 and NumPy 2.5.5. The paths total
+about 311 MB. Keep inputs and per-event predictions outside Git.
+
+```sh
+python3 -m pip install numpy==2.5.5
+D="$(mktemp -d)"
+rev=8ae26d84773c1748a65d23e0a3a6799161f6f79e
+git clone --filter=blob:none --no-checkout https://github.com/nplresearch/sperm-whale-foraging-tactics.git "$D"
+git -C "$D" restore --source="$rev" --worktree -- data/manifest.csv data/dswp/buzz_events.csv data/dswp/buzz_clicks.csv data/dswp/trajectory_index.csv data/dswp/trajectories
+python3 -I experiments/early_bend.py "$D" --details "$D/early-bend.tsv"
+```
+
+Use a fresh TSV filename. For table results alone omit the last
+two paths from the restore command and add `--tables-only` to
+the Python command. Files are verified by SHA-256 before use.
+There are no manual event selections.
+
+Expect 992 changes in 3,487 future windows and .151476 → .151257.
+The secondary classification gives 1,252 changes in 3,686 events
+with .198771 → .198703. The main score is the future path comparison,
+requiring the trajectories. The swapped forecast negates the ordered
+contrast at fixed coefficients. The motion-only score is printed
+separately.
+
+The four errors in order concern persistence (always no change),
+training prevalence, context and the added cue. A positive gain
+means the cue lowered error. In the local TSV, `key` is the
+event_id.
+Group by variant, then unit. The same events recur in diagnostics.
+`y` is the observed sign difference. `cue` is the original
+log contrast. `constant`, `base` and `full` are probabilities.
+The last two columns are per-event squared errors. Slopes in
+the log are on the original input scale before clipping.
+
