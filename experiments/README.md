@@ -14346,3 +14346,45 @@ on S02 dates after choosing the sign by S01 row, all 15 S02 types
 and six stability summaries. Shape scores .521081 and .509844 on
 votes stable to ±2 and ±5 ms respectively. No primary score changes.
 
+## Pulse passport
+
+[T-609 results](../theories/failed/pulse-passport.md) ·
+[Plan](pulse-passport-plan.md) · [Context](pulse-context-plan.md) ·
+[Checks after scoring](pulse-passport-checks.md) ·
+[Resolution check](pulse-grid-plan.md)
+
+Use Python 3.11+ (tested on 3.12.16). Put the original
+[S19A](../SOURCES.md#s19a-retagged-deployment) CSV from aab40e2 in
+`$D/S19A/roles.csv` outside the checkout. For the optional sensor
+analysis install SciPy (tested with 1.17.0). Download the ten PRH files
+from [S06 v2](../SOURCES.md#s06-depth-and-posture) to `$D/S06/`.
+Use sw14_114b and 119b, sw15_078a, 085a, 090b, 091a, 097a and 100a,
+and sw16_133a, each ending in `prh10.mat`, plus `sw16_134aprh13.mat`.
+[Exact names and SHA-256](pulse_passport.py). Each run checks all
+requested inputs. No manual decisions or generated inputs.
+
+~~~sh
+python3 -I experiments/pulse_passport.py "$D/S19A/roles.csv"
+python3 -I experiments/pulse_passport.py "$D/S19A/roles.csv" --grid
+python3 -I experiments/pulse_passport.py "$D/S19A/roles.csv" --details --sensors "$D"
+~~~
+
+Expect 1,350 retained series. First-ten hits 5, 5 and 0 of 6 for
+full, median and spread. The combined zero-false-accept ceiling is zero
+for both primary rules. For five-click series both ceilings become one.
+With sensors expect 85 depth anchors before matching and zero afterwards,
+149 pitch anchors before and 74 afterwards, 14 disjoint. Details include
+all distances in ms, CSV lines (header 1) and zero-based samples.
+The sensor check prints whole-file and joined-start coverage separately.
+Only sw134a pitch has nonfinite samples (45, none at joined starts).
+
+`--grid` uses the standard library and the same 180 selected series.
+Expect 56, 86 and 19 within-series MADs at zero, one and two steps
+after snapping individual measurements. Of the 86, 84 use 1/120 ms
+and two use 1/125 ms. Across 1,000 half-step perturbations of the
+exported values (Python Random seed 609), expect both rules at 5/6
+throughout. With zero wrong accepts the counts for zero and one
+retained hit are 894 and 106 for the three terms, 875 and 125 for the
+median. No other count occurs. Resolution and full sensor checks
+replayed on Python 3.14.6 with SciPy 1.18.1.
+

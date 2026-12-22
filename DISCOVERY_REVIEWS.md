@@ -727,3 +727,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#607](https://github.com/DenisSergeevitch/whales2human/pull/607). No discovery changed. [T-607](theories/failed/middle-order.md) scored 51.75% for middle-step shape vs 76.58% for net trend in Pacific seven-click interiors. After review the failed shape test leads. The rival has no pass rule and changes with training weights and type mix. Choosing between two orders of a completed row cannot validate a forecast or an independent boundary. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#609](https://github.com/DenisSergeevitch/whales2human/pull/609). No discovery changed. [T-609](theories/failed/pulse-passport.md) tied median spacing at 5/6 at S19A resolution. The rejection ceiling varied between zero and one hit under [half-step perturbations](experiments/pulse-grid-plan.md). Attribution remains open.*
+
