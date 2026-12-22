@@ -2688,6 +2688,44 @@ nearest-time and backward join matched all 8,378 directional rows,
 depths and flags. A separate interval check matched all contradiction
 counts. Reverse views reuse the same observations.
 
+## Held-out answer rows
+
+[T-561](../theories/failed/answer-rows.md) · [Plan](answer-rows-plan.md)
+· [Code](answer_rows.py) · [S19A](../SOURCES.md#s19a-retagged-deployment)
+
+From the repository root with Python 3.12.16, keep the input outside
+the tree. The script checks its SHA-256. No notebook execution.
+
+```sh
+D=$(mktemp -d)
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.3.5 scikit-learn==1.8.0
+"$P" -I experiments/answer_rows.py "$D/$f" --details --check
+```
+
+Expect 3,933 marks, 23 tags, 14 dates and the following two lines
+among 20 summaries. The first column names the direction filter.
+After length come eligible, scored, any training match, current,
+past, both positions, validation, all outer matches, remaining
+matches after removing same-date training inputs, and matches
+holding out dates from scratch.
+
+```text
+both 11 227 35 12 2 10 0 4 90 0 0
+forward 11 39 10 0 0 0 0 0 0 0 0
+```
+
+Each `test` line gives fold, day code, cue and target CSV lines
+(header 1), then every matching training cue and lag (0 means
+the cue itself). An empty list means no match. The `date` lines
+show counts left after dropping that date's test rows under `omit`.
+Omit `--check` to run with NumPy alone. The optional check rebuilds
+pairs and histories from marks, verifies membership with scikit-learn
+and separately locates matching rows by matrix search.
+
 ## Duration at onset
 
 [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151)
