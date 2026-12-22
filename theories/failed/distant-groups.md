@@ -4,7 +4,7 @@
 
 **No answers detected. Three groups off Hawaii called through the same hour, about 7 km or more from each other, and none of them started codas at a steady lag after another's.**
 
-**The same recording serves as a control.** On tags, whales start more codas within a second of each other. Between callers this far apart, the statistic finds nothing. For all but one order of the groups, no reaction could reach the ship that fast.
+**The same recording serves as a control.** On tags, whales start more codas within a second of each other. Between callers this far apart, the statistic finds nothing. It also finds nothing when we count only the pairs in which no reaction could reach the ship that fast.
 
 ## Why this recording
 
@@ -44,14 +44,15 @@ An answer has to wait for the sound to arrive, and then it should come at much t
 
 The correction allows for close pairs that our detector loses. Known codas hidden in the recording showed how many. The tags' ratio is 1.41 times that of the far callers (1.07–1.85), so the frozen reading is "joining needs whales near enough to react". That is the plan's name for this outcome. It does not show a reaction.
 
-**One order of calls does allow a fast answer.** Group A lies almost on the way from D to the ship. So an answer of A to D could follow D's coda at the ship after as little as 0.2 s, and the plan was wrong to rule out every pair. The maintainer's review found this in our own gate output. Two post hoc rows leave such pairs out:
+**Two orders of calls do allow a fast answer.** Group A is much nearer to the ship than C and D. So A's answer to D could follow D's coda at the ship within a second, and on legs 5a and 5b so could A's answer to C. The lower limits are 0.3 s and 0.2 s. The plan was wrong to rule out every pair. @abarsegov's screen and the maintainer's reviews found this. Our gate had missed the second order: it gives the lags at a fixed point, but the pairs are counted at the moving ship. Two post hoc rows leave such pairs out:
 
 | Pairs counted (post hoc) | Within 0.15–1 s | At 3–10 s | Ratio, corrected | Tags' ratio over it |
 | --- | ---: | ---: | ---: | ---: |
 | Only groups A, C and D | 48 | 405 | 1.04 (0.78–1.38) | 1.37 (1.00–1.88) |
-| **The same without A after D** | **37** | **315** | **1.03 (0.81–1.31)** | **1.38 (1.05–1.82)** |
+| Without A after D | 37 | 315 | 1.03 (0.81–1.31) | 1.38 (1.05–1.82) |
+| **Also without A after C on legs 5a and 5b** | **34** | **294** | **1.02 (0.80–1.29)** | **1.40 (1.06–1.85)** |
 
-@abarsegov screened each pair by its own travel time ([comment](https://github.com/DenisSergeevitch/whales2human/pull/1090#issuecomment-7937633024), his numbers): 34 and 294 pairs, 1.02 (0.80–1.29), and 1.40 (1.07–1.85) for the tags. He adds that the last interval reaches 1 if leg 2 or leg 4 is left out.
+Only the last row rules out a reaction within a second. The result is the same. @abarsegov's screen by travel time ([comment](https://github.com/DenisSergeevitch/whales2human/pull/1090#issuecomment-7937633024)) keeps the same 34 and 294 pairs. He adds that the last interval reaches 1 if leg 2 or leg 4 is left out.
 
 ## What this does and does not show
 

@@ -222,15 +222,23 @@ It reported these choices where the plan left room. None changes a reading.
 
 ## Post hoc
 
-`python3 -I experiments/far_groups_posthoc.py`, written after scoring. The last line was added after the maintainer's review: the plan says that no reaction between these groups can arrive within a second, but the gate's earliest lag of A after D is 0.9 s at minute 50 and 0.2 s at minute 100.
+`python3 -I experiments/far_groups_posthoc.py`, written after scoring. The lines from "earliest answer" on were added after the reviews. The plan says that no reaction between these groups can arrive within a second. That is wrong for two orders: A after D on every leg, and A after C on legs 5a and 5b. The gate above shows only the first (0.9 s at minute 50, 0.2 s at minute 100). It gives the lags at a fixed point, where the array was at minute 50, but the control counts pairs at the moving array. Only the 34 and 294 pairs of the last line rule out a reaction within a second.
 
 ```text
 groups that call at random: pairs over shifted pairs 1.089, p <= 0.05 in 0.067 of 300 days
 each pair of groups against its own average: largest D after A, 16-18 s, 43 codas, z +2.59, p 0.6179
 legs 1-4, codas at all lags up to 40 s over the shifted ones: C after A 1.34, D after A 1.31, A after C 1.24, D after C 0.67, A after D 1.25, C after D 1.50
 legs 5a-5c, codas at all lags up to 40 s over the shifted ones: C after A 0.99, D after A 1.08, A after C 0.85, D after C 0.91, A after D 1.34, C after D 1.14
+earliest answer of C to A at the array, lower 2.5% limit over a leg, s: leg 1 6.07, leg 2 6.29, leg 3 6.60, leg 4 5.30, leg 5a 4.07, leg 5b 3.64
+earliest answer of D to A at the array, lower 2.5% limit over a leg, s: leg 1 2.39, leg 2 2.19, leg 4 2.29, leg 5a 3.10, leg 5c 2.35
+earliest answer of A to C at the array, lower 2.5% limit over a leg, s: leg 1 2.39, leg 2 1.71, leg 3 1.30, leg 4 1.30, leg 5a 0.78, leg 5b 0.20
+earliest answer of D to C at the array, lower 2.5% limit over a leg, s: leg 1 8.34, leg 2 7.17, leg 4 6.45, leg 5a 4.97
+earliest answer of A to D at the array, lower 2.5% limit over a leg, s: leg 1 0.34, leg 2 0.70, leg 4 0.48, leg 5a 0.40, leg 5c 0.87
+earliest answer of C to D at the array, lower 2.5% limit over a leg, s: leg 1 7.87, leg 2 8.31, leg 4 7.00, leg 5a 5.93
+orders with an answer possible within a second, among pairs up to 10 s apart: A after C on leg 5a, A after C on leg 5b, A after D on leg 1, A after D on leg 2, A after D on leg 4, A after D on leg 5a
 control between A, C and D: 48 pairs within a second, 405 at 3-10 s, J 1.0405 (0.7842 to 1.3808); tags over it 1.3692 (0.9978 to 1.8788)
 control between A, C and D without A after D: 37 pairs within a second, 315 at 3-10 s, J 1.0313 (0.8140 to 1.3066); tags over it 1.3815 (1.0485 to 1.8204)
+control between A, C and D without any order that allows an answer within a second: 34 pairs within a second, 294 at 3-10 s, J 1.0153 (0.7998 to 1.2889); tags over it 1.4032 (1.0632 to 1.8520)
 ```
 
 ## The single clicks of the scored legs
