@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
 | [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
@@ -356,6 +357,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Shared drift](shared-drift.md) | Measure receiver rotation. A common tilt mimics an improvement when predicting the delay of one train from another. |
 | [T02 · Past-context paired-view links](past-context-links.md) | Past-only onset features recover 174/227 retrospective links, below 80% (184/227 eligible; 182/184 needed); five #9 cases have complete alternate inputs. Aligned margins do not independently establish forecast-time availability. Calibrate clocks and assign independent recipients using only actually available samples. |
 | [T-1262 · Repetition and the next voice](role-recovery.md) | Both tests were inconclusive with shifted labels. Locate both callers and test the 250 ms forecast on new dates with complete follow-up. |
+| [T-63 · W04 hits recounted blind](w04-recount.md) | Audio or click times for at least 5 of #28's 7 W04 hits, or the time base of the public Watkins cuts. The blind recount is frozen and waits for them. |
+| [T-891 · Listener sensitivity](injected-response.md) | Report a synthetic detectable effect beside each new listener pass rule. #13 needed a 40° injected turn and #18 missed its own +25% effect. Calibrate other reused designs the same way. |
 | [Longer codas, faster clicks?](longer-faster.md) | Within a day longer codas are faster in six of ten groups, flat in the Regular clan and reversed off Greece, there unsurely. New recordings of these two groups. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
