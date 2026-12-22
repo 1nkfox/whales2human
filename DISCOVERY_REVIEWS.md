@@ -205,6 +205,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#363](https://github.com/DenisSergeevitch/whales2human/pull/363). No discovery changed. The [feeding buzz transfer](theories/current/buzz-gap.md) missed the coverage minimum on two deployments and lost to the recipient’s own history.*
 
+*Reviewed 2026-12-20 in [#374](https://github.com/DenisSergeevitch/whales2human/pull/374). No discovery changed. [The four-pair result](theories/failed/buzz-recency.md) limits how we can weight earlier feeding buzzes on one forecast. A different baseline changes the answer.*
+
 *Reviewed 2026-12-20 in [#368](https://github.com/DenisSergeevitch/whales2human/pull/368). No discovery changed. [Another feeding buzz](theories/failed/buzz-direction.md) helped predict a second whale's return after a gap on only one of four test pairs. The clock check concerns a [separate comparison](https://github.com/DenisSergeevitch/whales2human/pull/339).*
 
 *Reviewed 2026-12-20 by @ZabelinK in [PR #352](https://github.com/DenisSergeevitch/whales2human/pull/352). No discovery changed. The [listener study](theories/current/descent-reinforcement.md) limits comparisons for two earlier cases and leaves the published [caller result](discoveries/dive.md) unchanged.*

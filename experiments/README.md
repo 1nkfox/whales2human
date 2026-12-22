@@ -4664,6 +4664,31 @@ warns about the timestamp class and returns numeric epoch seconds.
 The script checks them against each origin. A separate nearest-time
 search through all rows recovered all counts, medians and worst rows.
 
+## Feeding buzz recency
+
+[T-95 result](../theories/failed/buzz-recency.md) · [Plan](buzz-recency-plan.md) ·
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) · [S164F](../SOURCES.md#s164f-double-deployments).
+Use Python 3.12.3, uv and an empty external directory D. Only the published
+R data file is needed. The [analysis](buzz_recency.py) checks its digest
+and reads the tables without running the authors' code.
+
+```sh
+uv venv --python 3.12.3 "$D/env"
+P="$D/env/bin/python"
+uv pip install --python "$P" --only-binary=:all: numpy==2.5.5 scipy==1.18.1 rdata==1.1.0 pandas==3.1.2 xarray==2026.12.0
+v=0a36e4c7cccc514bf19796b3ae5f087bda9d4904
+f=Supplementary_data.Rdata
+curl -fLsS "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/$v/$f" -o "$D/$f"
+"$P" -I experiments/buzz_recency.py
+OPENBLAS_NUM_THREADS=1 "$P" -I experiments/buzz_recency.py "$D/$f"
+```
+
+Expect 3,499 training and 3,838 primary minutes, log loss .373167 to
+.373233 and both signs excluded. B alone admits a hindsight gain.
+The optional `--rows "$D/cases.csv"` writes a new local file with tag
+times in UTC deciseconds, marks newest first and probabilities in
+millionths. Keep it outside the repository. No hand matching.
+
 ## Feeding buzzes after a gap
 
 [T-368 report](../theories/failed/buzz-direction.md) · [plan](buzz-direction/plan.md)
