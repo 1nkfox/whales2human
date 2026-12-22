@@ -882,3 +882,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#714](https://github.com/DenisSergeevitch/whales2human/pull/714). No discovery changed. [T-714](theories/failed/role-permutation.md) rejects portability of local labels in selected recordings without revising a launch finding. No stage check changes.*
 
+*Reviewed 2026-12-21 in [#715](https://github.com/DenisSergeevitch/whales2human/pull/715). No discovery changed. [T-715](theories/current/overlap-reversal.md) limits a possible annotation failure on selected rows and supplies too few new dates and boundaries for a verdict. No stage check changes.*
+

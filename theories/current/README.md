@@ -124,5 +124,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-694 · Masked continuation matching](spliced.md) | Check additional dates with independent continuation labels. |
 | [T-711 · Can a local role dictionary reconcile two versions?](role-renaming.md) | Compare separately assigned roles and preserve all intermediate marks. |
 | [T-712 · Does switching classifiers change a copy verdict?](copy-verdict.md) | Compare blind classifications on new role triples with distinct opening labels. |
+| [T-715 · When can two pooled rows reverse an overlap?](overlap-reversal.md) | Keep recurrence open. Check more independent boundaries and competing marks in audio. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
