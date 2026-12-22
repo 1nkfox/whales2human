@@ -38404,6 +38404,22 @@ predictions and outcomes for every miss and hit. The check prints
 zero passing offsets and a minimum at fraction zero with and without
 clipping. It assumes the same links and recomputes the forecast.
 
+### Paired pitch rhythm
+
+[T-1689](../theories/failed/paired-pitch-rhythm.md) · [Plan and dated follow-up](paired-pitch-rhythm-plan.md) · [Scorer](paired_pitch_rhythm.py) · [Synthetic checks](test_paired_pitch_rhythm.py) · [#1689](https://github.com/DenisSergeevitch/whales2human/pull/1689)
+
+Use the same [paired swing inputs](#paired-swing) as #1361, with the retagged S19A CSV and eight S06 v2 MAT files directly in an external directory `D`. The existing pairing code verifies their hashes. Use Python with NumPy and SciPy, keeping assertions enabled. Tested with Python 3.12.14, NumPy 2.4.6 and SciPy 1.15.3. No manual matching.
+
+```sh
+python3 -I -B -m unittest discover -s experiments -p 'test_paired_pitch_rhythm.py'
+python3 -I -B experiments/paired_pitch_rhythm.py "$D"
+python3 -I -B experiments/paired_pitch_rhythm.py "$D" --details > "$D/rhythm.txt"
+```
+
+Expect six tests, 158 eligible links, 103 scored series and 97 forecasts changed. Grouped correlation falls from .14114489 to .11569912. The two primary rotation counts are 980 and 982 out of 999. The negative-sign control gained .01608424. Its earlier comparison, rotations and wearer omissions are post hoc.
+
+Each `case` gives date, B tag, S19A rows A and B (header is 1), regular opening, competing mark, both histories clear, largest offset residual in seconds, two frequencies in Hz, then the nine values named in `columns` from `own` onward. Gains are relative to the corresponding B-only forecast. `minus` and `plus` shift A's curve by half a second. In selection counts 1 means regular. Keep detailed output local.
+
 ## Coherent donor buzz shifts (T01, [#1366](https://github.com/DenisSergeevitch/whales2human/pull/1366))
 
 [Plan](buzz-coherent-shifts-plan.md) · [Result](../theories/failed/buzz-coherent-shifts.md). Reuse S160W in the same four deployment pairs as #1296; no fresh dates. Set DATA to the pinned supplement and OUT to a writable directory outside the repository. Python 3.12.16 and NumPy 2.3.5 used.
