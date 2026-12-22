@@ -28079,6 +28079,27 @@ The complete scored and recount outputs are recorded verbatim in [matched-wearer
 
 No manual steps.
 
+## Coda 1139
+
+[Distinctive intervals and timing precision](../theories/failed/coda-1139.md) · [Plan](https://github.com/weals-theater/whales2human/blob/4675d7e99a3bfcb039ba6f99b07981263497e5df/experiments/guide-gap-plan.md)
+
+Python 3.11+ standard library. Use [S02](../SOURCES.md#s02-pacific-codas) pacific_coda_data.csv v2, [S782M](../SOURCES.md#s782m-mediterranean-dialects) data_MedSpermWhales_AnalysedCodas.csv (OSF hvj6k, CC BY-SA 4.0), [S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas.csv at 7228c8e.
+Point the variables below to those original files outside the checkout.
+Both programs verify SHA-256 before analysis. Original terms apply.
+No input data redistributed. Do not assume additional permissions.
+
+```sh
+python3 -IB experiments/coda_1139.py "$PACIFIC" "$MED" "$DOMINICA"
+python3 -IB experiments/coda_1139_check.py "$PACIFIC" "$MED" "$DOMINICA"
+```
+
+Compare lines containing means. Expect 16 rows including
+dominant-label deletions and repeats retaining copies. Primary guide
+rows start .376941934 and .472222222 against .5. End rows append
+the reversed-date assignment. Direction rows give accuracy and
+the reflection null. Add --dates to the first command to list
+enrolled dates by year. All earlier years train each later year.
+
 ## Complete codas by social unit
 
 [Question and outcomes](../theories/current/unit-pairs.md) · [First plan](unit-pairs-plan.md)
