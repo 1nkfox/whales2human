@@ -98,3 +98,30 @@ keeps one individual throughout a recording. The same six dates
 informed the timing correction. Check independent dates and require
 a competing track before using cross-array matches as additional
 evidence for a single-channel assignment.
+
+## Automatic-only dates did not reach minimum support
+
+[Diagnostic plan](id-twoarrays-plan.md#automatic-only-dates) at cfa8a8282
+after the timing result. [Selected pairs](id-twoarrays-extra.csv) and
+[all counts](id-twoarrays-extra.txt). Six different dates, first and last
+qualifying pair per day. Both automatic detectors flagged the hours,
+while both analyst presence fields were zero. There is no positive
+species validation. The two original arm lengths were used unchanged.
+
+| November 2019 | Links / eligible histories | Hits / linked anchors | All anchors |
+|---|---:|---:|---:|
+| 1 |3/5|30/45|89|
+| 3 |0/0|–|0|
+| 4 |0/2|–|14|
+| 6 |1/17|5/6|158|
+| 10 |0/0|–|0|
+| 11 |0/0|–|0|
+
+Nominal timing gave no links. The frozen correction recovered 35/51
+linked marks, or 35/261 overall. None of the nine shifted controls
+linked. The equal-date gain was 12.29 points across three dates with
+anchors but only 1.58 without November 1. Only one date reached 20
+linked anchors, short of the required three. Guarded hits were 8/13
+of 99 eligible. All four links had competing tracks and no competing
+hits. These dates do not independently establish a species-specific
+result or confirm the effect at the required support.

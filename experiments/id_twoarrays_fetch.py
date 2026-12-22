@@ -96,6 +96,9 @@ def download(name):
 if __name__ == '__main__':
     folder = Path(sys.argv[1])
     folder.mkdir(exist_ok=True, parents=True)
+    if '--extra' in sys.argv:
+        assert '--screen' not in sys.argv
+        manifest = here/'id-twoarrays-extra.csv'
     expected = {}
     if '--screen' in sys.argv:
         records = [listing(unit) for unit in ('384', '705')]

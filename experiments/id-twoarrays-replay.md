@@ -86,3 +86,26 @@ to omit the six screening pairs and shift the 705 time axis. A file
 offset of 380 s becomes 329 s. The local search is still ±2 s.
 The analysis starts at the same AMAR384 time and uses a different
 part of the AMAR705 file.
+
+## Automatic-only screen and replay
+
+Download the original hourly ZIP from [Figshare](https://ndownloader.figshare.com/files/30718901)
+as ../inputs/hourly.zip. Verify the 58 eligible pairs and first and
+last selection using the pinned ZIP and worksheet hashes, the public
+object listing and small FLAC header reads. The two extra manifest
+line fields count the header as line one. No recalibration is used.
+
+```sh
+python3 -IB experiments/id_twoarrays_hours.py ../inputs/hourly.zip
+python3 -IB experiments/id_twoarrays_fetch.py ../inputs/dual-extra --extra
+python3 -IB experiments/id_twoarrays_extract.py ../inputs/dual-extra ../inputs/twoarrays-extra --extra
+for mode in '' --transfer; do
+  for guard in '' --guard; do
+    python3 -IB experiments/id_twoarrays.py ../inputs/twoarrays-extra --extra $mode $guard
+    python3 -IB experiments/id_twoarrays_specificity.py ../inputs/twoarrays-extra --extra $mode $guard
+  done
+done
+```
+
+With --extra all twelve pairs are scored in both modes. None supplied
+the coarse timing correction.

@@ -9,3 +9,5 @@ Nominal timing yielded zero links. After a coarse correction learned from six pa
 Exploratory analysis of reused recordings. Related work [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) · [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) · [#1435](https://github.com/DenisSergeevitch/whales2human/pull/1435) · [#1570](https://github.com/DenisSergeevitch/whales2human/pull/1570) · [#1584](https://github.com/DenisSergeevitch/whales2human/pull/1584).
 
 [Plan](../../experiments/id-twoarrays-plan.md) · [Evidence and replay](../../experiments/id-twoarrays.md)
+
+The later automatic-only check recovered 35/51 linked clicks on six other dates. Only one date met the required support and species was unconfirmed.

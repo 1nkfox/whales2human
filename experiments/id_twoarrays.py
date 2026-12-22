@@ -80,10 +80,12 @@ def evaluate(a, b, test_start):
 
 def selection(transfer):
     seen = set()
-    with (HERE/'id-twoarrays.csv').open() as f:
+    extra = '--extra' in sys.argv
+    manifest = 'id-twoarrays-extra.csv' if extra else 'id-twoarrays.csv'
+    with (HERE/manifest).open() as f:
         for r in csv.DictReader(f):
             day = r['first'].split('.')[1][:8]
-            if transfer and day not in seen:
+            if transfer and not extra and day not in seen:
                 seen.add(day)
                 continue
             yield r, int(r['offset']) - (51 if transfer else 0)
