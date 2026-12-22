@@ -2,8 +2,9 @@
 
 Reproduces all model scores, date-equal LODO CV metrics, date-cluster bootstrap CIs,
 date-stratified permutations, cross-date session swaps, future-quorum and past-dive
-mirror controls, secondary predictors, and the frozen verdict directly from the
-committed derived scalar table without re-downloading S06 or S19A archives.
+mirror controls, secondary pulse-interval-cluster predictors, and the shallow vs deep
+cohort split directly from the committed derived scalar table without re-downloading
+S06 or S19A archives.
 
 Usage:
   python3 -I experiments/quorum_descent_replay_table.py
@@ -284,11 +285,17 @@ def main() -> None:
     args = ap.parse_args()
     rows = load_rows(args.tsv)
     sh = [r for r in rows if r["shallow"] == 1]
-    replay_cohort(sh, "PRIMARY: Shallow pre-decision (depth < 20 m)", args.n_perm, args.n_swap)
-    replay_cohort(rows, "SECONDARY A: All depths", min(args.n_perm, 500), min(args.n_swap, 200))
     nd = [r for r in sh if r["not_descending"] == 1]
+    deep = [r for r in rows if r["shallow"] == 0]
+    print(
+        f"Cohort split (n={len(rows)}): shallow (<20 m)={len(sh)} "
+        f"(not_descending={len(nd)}, failing_not_descending={len(sh) - len(nd)}), "
+        f"deep (>=20 m)={len(deep)}"
+    )
+    replay_cohort(sh, "PRIMARY: Shallow pre-decision (depth < 20 m, pulse-interval clusters)", args.n_perm, args.n_swap)
+    replay_cohort(rows, "SECONDARY A: All depths (mixed cohort: no forecast gain; not a departure test)", min(args.n_perm, 500), min(args.n_swap, 200))
     if len(nd) >= 20 and len({r["y_dive"] for r in nd}) == 2:
-        replay_cohort(nd, "SECONDARY B: Not already descending", min(args.n_perm, 500), min(args.n_swap, 200))
+        replay_cohort(nd, "SECONDARY B: Not already descending (<20 m, v10<0.5, pitch>-20)", min(args.n_perm, 500), min(args.n_swap, 200))
     lng = [dict(r, y_dive=r["y_long"]) for r in sh if r["y_long"] is not None]
     if len(lng) >= 20 and len({r["y_dive"] for r in lng}) == 2:
         replay_cohort(lng, "SECONDARY C: Shallow, Y_long (>=20 min below 10 m)", min(args.n_perm, 500), min(args.n_swap, 200))
