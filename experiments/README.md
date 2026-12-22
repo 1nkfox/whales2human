@@ -40141,3 +40141,14 @@ python -I experiments/med_stop_check.py ../clall.txt
 
 Two of six B runs ended against 1.67 expected at the same age. Excess .056 missed the .20 target. The second program starts from each B run on its local clock, searches sorted warnings and recovers six opportunities, two ends and 1.667 expected.
 
+## First under
+
+[Plan](first-under-plan.md) · [T-1639 · The first shallow crossing](../theories/current/first-under.md) · Python 3.14.8, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+curl -fL https://raw.githubusercontent.com/yesetsissenov/whales2human/e33605985a5ebffab84a531f1ef7bdd573ea38a1/experiments/behaviour-labels/deployments.csv -o ../data/deployments.csv
+python -I experiments/first_under.py ../data --rows
+python -I experiments/first_under_check.py ../data
+```
+
+B crossed in 11/25 matched cases versus 1.5 expected. Only one date reached ten matches. Independent extraction with native 10 Hz indices and explicit one-second scans recovered the 7, 12 and 6 matches and all three expectations.
