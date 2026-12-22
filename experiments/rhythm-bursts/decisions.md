@@ -39,3 +39,8 @@
    The mean rotated gain was still +0.030399. Just 11 forecasts
    remained after spacing. Preserve this small, opposite-direction
    lead for new pairs. The original prediction stays retired.
+5. **Code review.** Initially all starts entered the history counts.
+   Make the exclusion of disputed S01 lines 2100 and 2152 explicit
+   there too. Neither fell in a scored history. Both are wearer calls,
+   and their three-gap matches 2386 and 2437 are on the unused 090b
+   view. Retain marks as possible conflicts. No forecast changed.

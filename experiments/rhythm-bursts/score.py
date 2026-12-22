@@ -17,6 +17,10 @@ from scipy.io import loadmat
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rhythm_disruption as rhythm
 
+# Disputed S01 lines and the 090b copies from the three-gap screen.
+# Keep their marks as potential conflicts. Only 090a supplies forecasts.
+DISPUTED = {2100, 2152, 2386, 2437}
+
 
 def assignments(root):
     """Index S19A prefixes separately from S01. Both describe the same recordings."""
@@ -31,9 +35,7 @@ def assignments(root):
 
 
 def credit(call, labels):
-    # Both disputed lines are wearer calls on 090a. The other tag, 090b,
-    # cannot contribute a forecast or context on this date.
-    if call["row"] in (2100, 2152):
+    if call["row"] in DISPUTED:
         return None
     opening = call["clicks"][:5]
     prefix = (opening[0], *(right - left for left, right in pairwise(opening)))
@@ -126,7 +128,8 @@ def build(root, check):
         kept = rhythm.openings(calls, counts)
         credits = {call["row"]: credit(call, labels[tag]) for call in kept}
         counts["short"] = len(calls) - counts["wearer"] - counts["non-wearer five-click"]
-        starts = [sorted(call["clicks"][0] for call in calls if (call["role"] == 1) == wearer)
+        starts = [sorted(call["clicks"][0] for call in calls
+                         if call["row"] not in DISPUTED and (call["role"] == 1) == wearer)
                   for wearer in (True, False)]
         sensors = movement(root, tag)
         last_depth = np.flatnonzero(sensors[2][:, 0] > 5)[-1]
@@ -151,14 +154,14 @@ def build(root, check):
             context.extend([*pattern, log(issue-onset), log(prior["clicks"][4]-prior["clicks"][0]),
                             log(onset-prior["clicks"][4]), switch])
             windows = {}
-            for shift in (0, -5, 5, first-fifth-120):
+            for window, shift in ((0, 0), (-5, -5), (5, 5), ("before", first-fifth-120)):
                 history, target = measure(sensors, first+shift, fifth+shift)
                 if target is None:
                     if shift == 0:
                         reason = "history" if history is None else "follow-up"
                         counts[f"missing {reason} change={change}"] += 1
                     continue
-                windows["before" if shift < -5 else shift] = (history + context, target)
+                windows[window] = (history + context, target)
             if 0 in windows:
                 counts[f"scored change={change}"] += 1
                 events.append(Forecast(tag, current["row"], prior["row"], now, earlier,
