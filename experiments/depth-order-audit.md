@@ -86,3 +86,20 @@ times abstain on initiation for all cases. Remove every post-issue mark
 from both tables per decision and compare accepted prefixes, exclusions
 and past features. Keep coverage exclusions by cue sign separate.
 The comparison remains conditional on retrospective roles and boundaries.
+
+## Stress results
+
+No decisions changed on censoring. Seven contracting and six other
+prefixes lacked usable history. No further case lacked follow-up.
+Shifts retained every row. The following S19A rows switched sign
+relative to zero shift. A negative shift uses earlier sensor samples.
+
+| Shift | Outcome reversals | Order-model reversals |
+| --- | --- | --- |
+| −0.5 s | 335, 908, 1917, 1971 | 1154, 1582, 1598, 1915, 3119 |
+| +0.5 s | 335, 360, 1539, 2208 | 339, 1154, 1335, 1915, 1945 |
+
+Only 3119 is on 103a. These are direction reversals under the
+clock assumption, not changes of membership. See the [report](../theories/failed/depth-order.md)
+for all panels and the [entry point](README.md#five-click-order-and-listener-depth)
+for individual forecasts.

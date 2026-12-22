@@ -37,3 +37,20 @@ times, recalculate the endpoint and training features, and solve by
 augmented least squares. Check all primary forecasts and the optimum
 scaling from the paired errors. This is a second calculation on the same
 data by the same agent.
+
+## Result after the lock
+
+The first evaluation of 103a with scorer `40fccaf4` after lock `1fce31b7`
+gave 22 cases, q SD 0.03724 and 4 helped versus 18 hurt. MSE went
+from 0.21796528 to 0.22921920 m². This date is now used for the rule.
+The second implementation in `02a9e766` reproduced all 371 forecasts and
+found 15 paired candidates, .09316 → .09460 m². Counting direction
+switches and omitting five-minute blocks on 103a were post hoc.
+
+After loss of the temporary checkout, the four local commits were
+restored from the session record and verified against their recorded
+Git IDs. These files were replayed unchanged on a newer main.
+The [recording and clock checks](depth-order-audit.md) followed the
+updated project guidance after scoring. Neither these checks nor the
+replay changed the model, thresholds or verdict. See the
+[report](../theories/failed/depth-order.md).
