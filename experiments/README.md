@@ -2,6 +2,116 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Click boundaries
+
+[Results](../theories/current/turns-boundaries.md) · [Plan and amendments](turns-boundaries-plan.md).
+Use the external inputs for [long marks](#long-marks-and-three-fives)
+below. The historical DominicaCodas.csv is unnecessary for this step.
+Keep the click export local. It contains reconstructed recording times.
+A blank gap starts a chain. A split applies before the indicated click.
+
+```sh
+python3 -I experiments/turns_boundaries.py "$D" --export "$D/clicks.csv" > "$D/boundary.txt"
+python3 -I experiments/turns_boundaries_check.py "$D" "$D/clicks.csv"
+```
+
+Expect 22,152 S19A arrivals, 21,654 S01 arrivals, 17 disputed breaks
+on primary shared edges and 424 usable pressure landmarks.
+
+## Long marks and three fives
+
+[Results](../theories/current/turns-long.md) · [Plan and amendments](turns-long-plan.md).
+Use Python 3.11+ with only the standard library. In the external directory
+D, keep the same pinned retagged.csv as [T01](#turns-and-motion), both
+[S01](../SOURCES.md#s01-dominica-dialogues) files sperm-whale-dialogues.csv
+and DominicaCodas.csv and these [S06 v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+files (verified against [tags.sha256](galapagos-ocean/extensions/tags.sha256)).
+
+    sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+    sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_078cprh10.mat
+    sw15_085aprh10.mat  sw15_090aprh10.mat  sw15_090bprh10.mat
+    sw15_091aprh10.mat  sw15_091bprh10.mat  sw15_097aprh10.mat
+    sw15_100bprh10.mat  sw16_103aprh10.mat  sw16_115bprh10.mat
+    sw16_133bprh13.mat  sw16_134aprh13.mat
+
+```sh
+python3 -I experiments/turns_long.py "$D" --details > "$D/long.txt"
+python3 -I experiments/turns_long_check.py "$D" "$D/long.txt"
+```
+
+Keep detailed output outside Git. Expect 120 long marks, 1,996 primary
+histories, S19A exact starts 892, 2174, 2461 and S01 starts 2208, 2496.
+
+## Turns and rhythm
+
+[Episode 5 report](../theories/current/turns-rhythm.md) ·
+[Plan](turns-rhythm-plan.md). Python 3.11+, standard library.
+Use [the six S06 files and S19A table below](#turns-and-continuous-depth)
+for the paired comparison. For the single-wearer extension add these eight
+[Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2) files
+to the same external directory. Checksums are in
+[tags.sha256](galapagos-ocean/extensions/tags.sha256). The paired-only
+run accepts --paired-only on the first command.
+
+    sw14_114bprh10.mat   sw15_061bprh10.mat   sw15_078aprh10.mat
+    sw15_085aprh10.mat   sw15_097aprh10.mat   sw15_100bprh10.mat
+    sw16_103aprh10.mat   sw16_115bprh10.mat
+
+```sh
+python3 -I experiments/turns_rhythm.py "$D" --details > "$D/rhythm.txt"
+python3 -I experiments/turns_rhythm_check.py "$D" "$D/rhythm.txt"
+```
+
+Keep detailed output private. Expect 33 controls out of 104 four-mark
+windows outside the case REC, 4 of 11 non-overlapping paired triplets
+and 30 of 68 single-tag triplets. At 1 ms expect 29 of 98 and 4 of 11.
+
+## Turns and continuous depth
+
+[Eight-window report](../theories/current/turns-onset.md) ·
+[Plan and selection diagnostic](turns-onset-plan.md). Use Python 3.11+
+with the standard library. In the same external directory as the
+[original retagged.csv](#turns-and-motion), place the following six
+[Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
+files from [the checksum manifest](galapagos-ocean/extensions/tags.sha256).
+
+    sw14_119aprh10.mat  sw14_119bprh10.mat
+    sw15_090aprh10.mat  sw15_090bprh10.mat
+    sw15_091aprh10.mat  sw15_091bprh10.mat
+
+```sh
+python3 -I experiments/turns_onset.py "$D" --details > "$D/onset.txt"
+python3 -I experiments/turns_onset_check.py "$D" "$D/onset.txt"
+```
+
+Keep detailed output private. Omit --details for the summary alone.
+The check should report 129/82/8/2 histories, original pairs, selected
+windows and selected passes at 2 ms, then 122/76/7/1 at 1 ms.
+
+## Turns and motion
+
+The [T01 report](../theories/failed/turns-motion.md) compares one and two
+tag views. Use Python 3.11+ with the standard library. Download the
+[S19A table](../SOURCES.md#s19a-retagged-deployment) from the pinned
+version and keep it outside the checkout. The other two inputs are
+`retag_context.csv` and `deployments.csv` under
+`experiments/galapagos-ocean/extensions/dominica/`. The scorer checks
+all three SHA-256 values. Motion and dates are reused summaries.
+
+```sh
+python3 -I experiments/turns_motion.py "$D/retagged.csv" --details > "$D/turns.txt"
+python3 -I experiments/turns_motion_check.py "$D/retagged.csv" "$D/turns.txt"
+```
+
+Set D to an external directory containing the CSV renamed as above.
+Omit `--details` and redirection to see the summary only. Expect the
+checker to print 82 cases on 3 dates (.264747186 vs .262936234),
+1,360 on 13 (.109895752 vs .110747988), then 76 on 3 at 1 ms
+(.281345180 vs .281761405). Case lines give date, four input rows and
+target on A, optionally fourth and target on B, switch count, observed
+speed, rival, augmented, carry, zero, previous and next rotations.
+Row numbers count the header as 1. Keep the case file private.
+
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
 ## Two role pauses at an observed start
