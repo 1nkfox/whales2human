@@ -175,6 +175,11 @@ def report(results, tags):
     print("omissions", omit, "central resamples", np.quantile(boot, [.025, .975]))
     print("clock range", offsets.min(), offsets.max(), "positive / >=.001",
           (offsets > 0).sum(), (offsets >= .001).sum())
+    unconditional = [[(loss(f.Y, f.p)-loss(f.Y, f.ungated)).mean()
+                      for f in views.values()] for views in results.values()]
+    all_gains = np.mean(list(product(*unconditional)), axis=1)
+    print("ungated range / positive / gated wins", all_gains.min(), all_gains.max(),
+          (all_gains > 0).sum(), (offsets > all_gains).sum())
     print("rotation mean/tail", draws.mean(), tail, "quiet gain", np.mean(quiet))
     if not all(support):
         print("Inconclusive on coverage")
