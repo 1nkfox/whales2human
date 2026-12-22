@@ -18590,6 +18590,19 @@ candidates with zero supported and 15 later candidates with one supported.
 S19A adds a single-tag day. Fourteen S19A sequences have incomplete gaps
 and 157 lack focal labels. See the [file checks](long-gap-support-plan.md#file-checks-before-the-first-match).
 
+## T-260
+
+[When a whale answers quickly, does the other answer back quickly?](../theories/failed/quick-answer-quick-return.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/quick_answer_quick_return.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/quick_answer_quick_return_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **+0.00054** (4/7 dates), p = 0.2258 (shuffle) and 0.1299 (rotation), verdict `FAIL`, and −0.00003 on the later dates. The [report](../theories/failed/quick-answer-quick-return.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
+For the [transfer](../theories/failed/quick-answer-quick-return.md#transfer-to-three-new-dates), put the S19A table in `$D/S88A` and the 27 May worksheets in `$D/S04` as listed above, install `xlrd==2.0.2` and add `--transfer "$D"`. Expect `transfer equal-date gain +0.00002; positive on 2/3 dates; p against no-effect simulations = 0.3047 (threshold 0.0125); verdict: INCONCLUSIVE`. Add `--rec-start` to let the baseline know when the marks began. The p-value, verdict and power lines are not calibrated and support nothing. The independent recount is `python3 -I experiments/transfer_check.py "$D"` (needs xlrd).
+
 ## Both return
 
 [T-668](../theories/failed/both-return.md) · [plan](both-return-plan.md)
@@ -34839,3 +34852,37 @@ P="$D/env/bin/python"; E=experiments/range-and-step
 
 Under a minute each. Expect Spearman -0.12, p 0.296, `no such link shown`, and a change of range of at least 2038 m. The recount reads depth at slightly different moments and gives -0.11, p 0.333.
 
+## T-1361 Even pitch
+
+[Plan](even-pitch-plan.md) · [Report](../theories/failed/even-pitch.md) ·
+[Forecast](even_pitch.py) · [Independent calculation](even_pitch_check.py)
+
+Use the [paired swing download instructions](#paired-swing) to stage
+S19A aab40e2 and eight S06 v2 tag files directly in an external
+directory D. Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1 with
+assertions enabled. Both scripts verify hashes, the second against
+pair-range.sha256. No manual scoring. From the repo root run
+
+```sh
+python3 -I experiments/even_pitch.py "$D" "$D/pitch.csv"
+python3 -I experiments/even_pitch_check.py "$D" "$D/pitch.csv"
+```
+
+Expect 18, 6, 73 and 45 cases. Main errors in degrees are 9.226460
+history, 10.690091 cue, 10.187162 hold, 10.451231 always, 11.949075
+level, 10.499688 rotated, 8.613699 earlier and 10.202736 earlier
+with cue. Keep pitch.csv private. It includes source lines a and b,
+predictions and outcomes for every miss and hit. The check prints
+zero passing offsets and a minimum at fraction zero with and without
+clipping. It assumes the same links and recomputes the forecast.
+
+## Coherent donor buzz shifts (T01, [#1366](https://github.com/DenisSergeevitch/whales2human/pull/1366))
+
+[Plan](buzz-coherent-shifts-plan.md) · [Result](../theories/failed/buzz-coherent-shifts.md). Reuse S160W in the same four deployment pairs as #1296; no fresh dates. Set DATA to the pinned supplement and OUT to a writable directory outside the repository. Python 3.12.16 and NumPy 2.3.5 used.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 experiments/buzz_coherent_shifts.py "$DATA" --details "$OUT/coherent-details.csv" --decoys "$OUT/coherent-decoys.csv"
+python3 experiments/check_buzz_coherent_shifts.py "$OUT/coherent-details.csv" "$OUT/coherent-decoys.csv"
+```
+
+Expect 1,542/1,766 kept, 778 actual flags, RMSE 36.998080446 → 37.072676338 m, 188/200 controls at least actual, failed 5% floor. Per-row details and decoy outputs stay local. The script checks source and helper versions, coherent reconstruction and independent ridge replay.
