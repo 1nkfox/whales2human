@@ -38,6 +38,11 @@ rate, but the later gain came from agreement. Test the fixed 10% update
 on fresh localized pairs with both cues on each date. Record every
 return and compare displaced directions within the same exchange.
 
+[Pooling the two rhythms](../failed/complementary.md) made the clicks
+less regular than after shifting one role. Other starts filled 58.77%
+of gaps vs 67.07% shifted by date. Adding the other start period
+and phase at click three failed to improve the pause forecast.
+
 In [T02-10](../failed/entry-density.md), four clicks by 400 ms failed to improve the main forecast of an early entry. On two later dates, shifting the cues preserved the apparent gain. Only eight May cases could vary under that comparison. The first-click question below remains open. Seek recordings with both opening speeds in the same localized exchanges and continuous coverage of each animal.
 
 A [five-click forecast](../failed/recipient-pace.md) on the Dominica development dates lost to repeating the wearer's own pace. Both W03 Dominica pairs already had wearer clicks by that cutoff. A forecast of the joint switch needs an earlier decision.
@@ -53,6 +58,25 @@ The [turn and call forecast](../failed/section-support.md) lost on four of five 
 In a [two-tag timing check](../failed/click-order.md), both recorders put click three after the other start in 19 of 28 pairs. One date supplied 26 pairs. The second tag ruled out no additional clicks. Order alone missed every simulated shift of 10 ms or less.
 
 The [return history comparison](../failed/return-history.md) found a stronger timing baseline by allowing a peak near the returning role's previous period and including recent starts. Adding the other role's continuing clicks increased average loss. Test the timing baseline on new localized tracks before attributing a switch to the other whale.
+
+## Does the cue predict reply tempo?
+
+At the marked reply start, adding the cue's tempo reduced error
+in the predicted log mean gap on all seven development dates in
+[@yesetsissenov's #269](https://github.com/DenisSergeevitch/whales2human/pull/269).
+In 459 of 1,018 pairs another role was already calling when the cue
+started. [@aumkara's #1250](https://github.com/DenisSergeevitch/whales2human/pull/1250)
+[applied the written exclusion](../../experiments/tempo-controls.md)
+to the same [S01](../../SOURCES.md#s01-dominica-dialogues) marks.
+The gain rose from .007488 to .012822, but shuffled cues also
+improved. Six of 1,000 shuffles matched or beat the gain, up from
+zero. The resulting .00699 exceeds the planned .00238 cutoff.
+
+That leaves the test inconclusive. Repeated replies alone cannot
+reverse the mean at fixed predictions. [Earlier voices](../failed/background-tempo.md)
+also failed to improve a separate wearer forecast on later dates.
+The joint change question needs a forecast before the second start,
+with recent tempo and sound arrival checked on new localized pairs.
 
 ## Proposed test
 
