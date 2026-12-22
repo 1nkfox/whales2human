@@ -844,3 +844,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#690](https://github.com/DenisSergeevitch/whales2human/pull/690). No discovery changed. The [matched donor histories](theories/current/donorpairs.md) test supports an archival comparison on reused calls. Clan assignment can itself depend on timing. Independent confirmation remains open.*
 
+*Reviewed 2026-12-21 in [#692](https://github.com/DenisSergeevitch/whales2human/pull/692). No discovery changed. The [spectral change location](theories/current/hinge.md) test missed the five-point margin and lost to shortest-gap placement. The change was supplied in advance.*
+

@@ -16101,3 +16101,20 @@ in #680. Other, same and union losses are 5.109124, 4.779952 and
 5.004397 bits. The seeded sample replay and date bootstrap use NumPy
 2.5.5. The separate checker needs only the standard library.
 
+## Locating one spectral change
+
+[T-692 plan](hinge-plan.md) · [Report](../theories/current/hinge.md).
+Download [Beguš S03](../SOURCES.md#s03-galapagos-codas) separately.
+Set `$F` to `codasp.galapagos.20260423.csv` and `$D` to a private
+output directory. Use a fresh file. Both scripts check SHA-256.
+Python 3.11+ and NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/hinge.py "$F" --details "$D/hinge.tsv"
+python3 -IB experiments/hinge_check.py "$F" "$D/hinge.tsv"
+```
+
+Expect 71 training and 60 test cases. Mean date accuracy is .331926
+for the direction mode, .354654 for longest and .389827 for shortest.
+The checker verifies each case using the six possible code strings.
+
