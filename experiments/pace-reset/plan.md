@@ -75,3 +75,13 @@ flips (inclusive, paired, descriptive only) for a lead. No support means
 inconclusive. Repeated days and windows can share animals. Reproduce
 with python3 -I run.py DIR > OUT and python3 -I check.py DIR OUT.
 Independently reconstruct case keys, outcomes and score comparisons.
+
+## Implementation note after reset scores and before memory/jump scores
+
+The selected hard cutoff was 60 seconds in 12 folds yet lost overall.
+For the ridge calculation treat SD below 1e−12 as numerical zero.
+For jump end features, earlier contrasts use precisely the same earlier
+completed calls as m. Report Brier loss against prevalence and baseline.
+Also evaluate hard vs smooth and last in the prespecified >=60 s subset
+with existing predictions to check whether the overall loss is masking
+long-pause performance. Count how many cross REC boundaries. No refitting.
