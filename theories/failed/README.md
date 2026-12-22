@@ -309,5 +309,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-700 · Interchangeable stroke counts](stroke-clock.md) | Neither double deployment permits one common set of detected strokes. | Check stroke-level timing and detector settings. |
 | [T-701 · Departure from a straight depth path](bend-minute.md) | Zero beat the buzz update on both 2017 pairs. | Use synchronized samples to resolve when the path bends. |
 | [T-702 · Locate a displaced click](offset-site.md) | On Pacific dates the corrected score reached 65.53% against 62.77% for fractional asymmetry. The 2.76 point lead missed the required three. | Check naturally disputed timestamps against blinded independent marks. |
+| [T-703 · Compare seven and eight clicks](extra-gap.md) | Closing alignment lowered Pacific loss by 2.76%, below the 5% requirement, and raised Dominica loss. | Compare independently delimited, matched bouts with both lengths. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

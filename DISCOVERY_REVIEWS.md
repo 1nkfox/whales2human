@@ -864,3 +864,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#702](https://github.com/DenisSergeevitch/whales2human/pull/702). No discovery changed. [Locate a displaced click](theories/failed/offset-site.md) failed its own T03 test. Known synthetic displacements cannot establish the real rate of bad marks or change W01.*
 
+*Reviewed 2026-12-21 in [#703](https://github.com/DenisSergeevitch/whales2human/pull/703). No discovery changed. [Compare seven and eight clicks](theories/failed/extra-gap.md) failed its own T03 test. No evidence here that one call edits another or that either alignment predicts W04 length.*
+
