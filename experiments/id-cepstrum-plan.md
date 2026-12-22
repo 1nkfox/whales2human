@@ -34,3 +34,12 @@ original four-way comparison excluding every primary clip sharing a
 nonconstant exact 1102-sample aligned block with another primary clip
 (search all offsets on the second clip). Report lost cells. These
 checks cannot turn reused dates into an independent replication.
+
+## Matched deletion diagnostic after the reduced result
+
+Take 999 random subsets matching the exact six retained cell counts
+without replacement within each draw. Refit all folds. Compare observed
+reduced C minus R and C minus A with these distributions using inclusive
+lower tails. Report quantiles and frequency of losing either advantage.
+The draws can contain shared audio. They measure thinning sensitivity,
+not a randomized intervention or an independent significance test.
