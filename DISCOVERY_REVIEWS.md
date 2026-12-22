@@ -514,3 +514,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 · [#495](https://github.com/DenisSergeevitch/whales2human/pull/495) · @zelibobi4. No discovery changed. [T-495 · Stroke highs](theories/current/stroke-high.md) saved 0.52% against 1% required on four reused pairs, depended heavily on 259a→259b and lost under a clock shift. The [frozen transfer](theories/failed/stroke-transfer.md) increased loss on all three other deployments. Retire the update. The listener stage remains open.*
 
+*Reviewed 2026-12-21 in [#497](https://github.com/DenisSergeevitch/whales2human/pull/497). No discovery changed. [T-497](theories/current/switch-flag.md) found one flagged repeat in 75 and one in 71 after screening. Only one primary date has switches and the labels use pulse information. The [review checks](theories/current/switch-flag.md#what-changes-after-the-review) reuse the same recordings.*
+

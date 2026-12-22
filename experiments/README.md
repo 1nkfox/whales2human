@@ -9813,3 +9813,54 @@ refits C and q from row locators. Expect differences below 1e-6 for
 both archives, mean 2019 saving +.000345 without 259a as donor, and
 transfer saving −.003259. The old and new tables share no deployments.
 
+## Speaker change on two recorders
+
+[T-497](../theories/current/switch-flag.md) uses the same two CSVs as
+[PR 479](https://github.com/DenisSergeevitch/whales2human/pull/479).
+Run from the checkout with Python 3.11+ and the standard library.
+The script checks both SHA-256 values. Use the existing files if present.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/switch_flag.py "$D" --details
+~~~
+
+Expect 301 linked codas, 179 consecutive nonoverlapping pairs, two
+label disputes and 12 more abstentions. The primary 93 yield 14/18
+switch flags vs 1/75 repeat flags. All 165 yield 22/40 vs 1/125.
+Vectors give counts for the joint flag, A, B, count change and always
+repeat. J weights mixed dates equally. The two-field within-coda
+control gives 0/281. No manual scoring.
+
+Each optional `pair` line gives date, S01 lines (header = 1, A B then
+A B), number of old endpoints, double-credit indicator, local changes
+(S = switch, R = repeat), A and B changes in ms, maximum cross-view
+gap error per coda in ms and flag. An SS with 0 or RR with 1 is an
+error against the recorded roles. NA means unmeasurable. RS and SR
+are unscored. See the [first plan](switch-flag-plan.md) and
+[follow-ups](switch-flag-checks.md).
+
+### Switch flag after review
+
+[Plan](switch-flag-review-plan.md) · [Results](../theories/current/switch-flag.md#what-changes-after-the-review) ·
+[Threshold table](switch-flag-grid.tsv). Reuse the two pinned inputs above.
+
+~~~sh
+OUT=$(mktemp -d)
+python3 -I experiments/switch_review.py "$D" --grid "$OUT/grid.tsv"
+cmp "$OUT/grid.tsv" experiments/switch-flag-grid.tsv
+~~~
+
+Each SS or RR vector gives the total, joint flags, A flags and B flags.
+Expect 13/16 vs 1/71 primary and 21/30 vs 1/121 overall with all four
+medians ≥2 ms. The script prints exclusions, daily counts at 0.10 ms,
+group omissions, lag and precision checks. The optional new TSV contains
+124 rows, one per sample, screen and cutoff. J equals the fraction of
+switches flagged minus the fraction of repeats flagged. Compare pooled
+rates with the mean J over dates having both classes. An independent
+implementation rebuilt the links from both CSVs and matched all 372
+rule comparisons to the precision shown.
+
