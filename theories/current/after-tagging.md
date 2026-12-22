@@ -33,6 +33,8 @@ The share of joint departures falls from 6 of 21 to 6 of 37. Shuffled within pai
 
 ## Limits
 
+**Not repeated elsewhere so far.** With the same rule four close whales in the Gulf of California gave 19 joint departures against 14.3 by chance (p = .13), though 55 against 28 within two minutes ([T-1565](https://github.com/DenisSergeevitch/whales2human/pull/1565)).
+
 The six late cases come from three dates: 2 March 2015 (two), 31 March 2015 (three) and 1 April 2015 (one). All dates were used before, and the ten joint departures of T-1405 were known, though not their hours. This count has twelve because it also takes departures from stays that began before a tag went on.
 The boundary of three hours was chosen to split the records, not from what is known about recovery. Late hours are few: from hour 6 on there are two cases.
 Joint departures show timing. They do not show a signal.
