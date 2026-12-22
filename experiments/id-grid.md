@@ -190,3 +190,65 @@ No source assignment follows from the numerical check.
 ```sh
 python3 -IB experiments/id_grid_extra.py ../inputs
 ```
+
+## The margin did not reliably transfer across tags
+
+The original four-click comparison remains unscored at 12 qualifying
+pairs. This separate [post hoc diagnostic](id-grid-plan.md), frozen
+at bf29375a5 after the support audit, asked whether a clear peak on
+one tag predicts agreement with the other tag at a single click.
+**The rule failed.** In each window changing the direction reversed
+which screen kept fewer disagreements above 50 µs. Both apparent
+wins for margin became ties on at least one series deletion.
+
+Reuse Gubnitsky, Mevorach, Gero, Gruber and Diamant (2025), Project
+CETI and DSWP [S04](../SOURCES.md#s04-may-recordings), 20 May 2018.
+The [#1185 timing procedure](caller-anchor-plan.md) links complete
+series uniquely both ways by equal length, gaps within 2 ms and
+onset offset within 15 ms of the other links' median. This fixes
+click correspondence before waveform screening. Of nine and thirteen
+links respectively, eight and thirteen had positions passing both
+tags' technical screens. Count each position only once per direction.
+Opposite directions reuse the same 85 positions on one deployment pair.
+
+The first tag supplies the 44.1 kHz refined lag and ranking. The
+second supplies the dense reading. Each cell gives mean absolute
+disagreement in µs followed by counts above 50 and 100 µs. Both
+screens retain the same number of positions. The last column gives
+height minus margin counts above 50 µs when deleting each nonempty
+series and reranking.
+
+| Direction | Eligible | Kept | All | Height | Margin | Deletion range |
+|---|---:|---:|---:|---:|---:|---:|
+| a15 → b19 | 42/56 | 32 | 100.85 (9/5) | 11.42 (4/0) | 9.94 (3/0) | 0 to 1 |
+| b19 → a15 | 42/56 | 32 | 101.21 (8/5) | 11.88 (3/0) | 74.59 (5/2) | −2 to 0 |
+| a16 → b21 | 43/55 | 33 | 64.02 (11/5) | 14.94 (5/0) | 40.38 (6/3) | −2 to 1 |
+| b21 → a16 | 43/55 | 33 | 42.90 (9/4) | 48.66 (7/4) | 29.21 (5/2) | 0 to 3 |
+
+Within each series rotate the second tag's usable readings through
+all nonzero shifts while keeping the first tag's selections fixed.
+Cells show aligned versus shifted mean absolute disagreement in µs
+and eligible positions in parentheses. Singletons cannot rotate.
+
+| Direction | All | Height | Margin |
+|---|---:|---:|---:|
+| a15 → b19 | 103.30 / 78.34 (41) | 11.77 / 12.02 (31) | 10.25 / 10.41 (31) |
+| b19 → a15 | 103.66 / 78.61 (41) | 12.23 / 12.67 (31) | 76.97 / 43.65 (31) |
+| a16 → b21 | 65.16 / 65.12 (41) | 13.27 / 13.35 (31) | 40.36 / 40.24 (31) |
+| b21 → a16 | 42.93 / 42.89 (41) | 50.08 / 50.27 (32) | 30.02 / 30.82 (32) |
+
+The rotations give little evidence for click-specific correspondence
+from lag alone. A stable delay can survive reordering. Echoes and tag
+orientation can change which peak wins. Neither tag provides a verified
+physical delay or caller. Independent receiver pairs on new dates with
+localized sources would be needed to test generalization.
+
+The [replay](id_grid_transfer.py) checks the four worksheet and audio
+pairs against sensor-shape.sha256. A separate local calculation using
+FFT correlations and quadratic fits reproduced the retained means
+and threshold counts. Tested with NumPy 2.3.5, SciPy 1.17.1, SoundFile
+0.13.1 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/id_grid_transfer.py ../inputs
+```
