@@ -4,7 +4,7 @@ checks.py S06 clall.txt s19a.csv
 
 1. Known dates without the minutes near any sound both tags recorded (clicks from S429C, codas from S19A).
 2. Known dates without any one date. 3. Known against unused dates: every way of calling three of the eight dates unused.
-4. Sounds the unused pairs share, at any clock. Prints no click or call times.
+4. Sounds each pair shares at its scored clock and, for comparison, at wrong ones. Prints no click or call times.
 """
 import csv
 import sys
@@ -100,13 +100,13 @@ for pick in combinations(range(8), 3):
 real = value[:5].mean() - value[5:].mean()
 print(f"  difference {real:+.3f}; {sum(g >= real - 1e-9 for g in gaps)} of {len(gaps)} ways of picking three dates give as much")
 
-print("4. sounds on both tags of a pair: most matches within 3 s of one clock, and the next best clock")
+print("4. sounds on both tags of a pair at its scored clock (clicks within 3 s, codas within 15 s), and the most within 3 s of any clock over 60 s away")
 for v in (*old.values(), *new.values()):
     for a, b, *_ in v:
-        row = []
-        for m in lags(a, b):
+        row, want = [], offset[b] - offset[a]
+        for m, width in zip(lags(a, b), (3, 15)):
             x = np.sort(m[:, 1])
-            n = np.searchsorted(x, x + 3, "right") - np.arange(len(x)) if len(x) else np.array([0])
-            far = n[np.abs(x - x[n.argmax()]) > 10] if len(x) else np.array([])
-            row.append(f"{n.max()} (next {far.max() if len(far) else 0})")
+            far = x[np.abs(x - want) > 60]
+            wrong = (np.searchsorted(far, far + 3, "right") - np.arange(len(far))).max() if len(far) else 0
+            row.append(f"{(np.abs(x - want) < width).sum()} (wrong clock up to {wrong})")
         print(f"  {a[-4:]}/{b[-1]}: clicks {row[0]}, codas {row[1]}")

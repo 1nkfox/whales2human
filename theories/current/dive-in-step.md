@@ -7,7 +7,8 @@ in the same minutes on average (correlation +.41, chance .00, p = .0002). Four d
 heard, so these pairs were not picked for having been together.
 
 @tutaf with Claude Opus 5.6 · [#1363](https://github.com/DenisSergeevitch/whales2human/pull/1363) · [plan, committed before the score](../../experiments/dive-in-step/plan.md) ·
-[output](../../experiments/dive-in-step/output.txt) · [replay](../../experiments/README.md#dive-in-step). The five dates are reused, so that part is exploratory.
+[output](../../experiments/dive-in-step/output.txt) · [replay](../../experiments/README.md#dive-in-step). Exploratory: all eight dates were used in this project before. The three
+"unused" ones are new only to #1351.
 
 ## The score
 
@@ -21,21 +22,22 @@ A minute is deep if the whale's median depth is 200 m or more. Depth comes from 
 
 | Pair | In step | Click patterns on both tags | Codas on both tags |
 | --- | ---: | ---: | ---: |
-| 090a/b, 31 Mar 2015 | +.79 | 164 | 176 |
+| 090a/b, 31 Mar 2015 | +.79 | 164 | 177 |
 | 061b/c, 2 Mar 2015 | +.61 | 230 | 0 |
-| 091a/b, 1 Apr 2015 | +.37 | 211 | 60 |
-| 078a/c, 19 Mar 2015 | +.35 | 7 | 9 |
-| 119a/b, 29 Apr 2014 | +.34 | 162 | 73 |
-| 100a/b, 10 Apr 2015, unused | +.07 | 3 | 1 |
-| 106a/b, 16 Apr 2014, unused | +.03 | 4 | 0 |
-| 114a/b, 24 Apr 2014, unused | -.24 | 4 | 0 |
-| 078a/b, 19 Mar 2015 | -.27 | 3 | 0 |
-| 078b/c, 19 Mar 2015 | -.29 | 3 | 4 |
+| 091a/b, 1 Apr 2015 | +.37 | 211 | 63 |
+| 078a/c, 19 Mar 2015 | +.35 | 0 | 9 |
+| 119a/b, 29 Apr 2014 | +.34 | 162 | 75 |
+| 100a/b, 10 Apr 2015, unused | +.07 | 0 | 0 |
+| 106a/b, 16 Apr 2014, unused | +.03 | 0 | 0 |
+| 114a/b, 24 Apr 2014, unused | -.24 | 0 | 0 |
+| 078a/b, 19 Mar 2015 | -.27 | 0 | 0 |
+| 078b/c, 19 Mar 2015 | -.29 | 0 | 4 |
 
-The last two columns count the most matches at any one clock. Up to five click patterns is what a wrong clock
-gives too. 078a/c stands out by its codas (9, next best clock 0).
+The last two columns count matches at the clock used for the score. A wrong clock gives up to 7 click patterns and 1 coda. *Corrected 2026-12-22 after the review: the first
+version counted at whichever clock matched best, which gave 078a/c 7 click patterns and 100a/b one coda at clocks we do not use.*
 
-**The five pairs that share the most sounds are the five in step.** We saw this after the score. It runs partly in a circle: whales that surface and
+**The four pairs that share hundreds of sounds are all in step** (+.34 to +.79). With few shared sounds it goes both ways: 078a/c shares 9 codas and is in step,
+**078b/c shares 4 and is not** (-.29). The four pairs that share none are at -.27 to +.07. We saw this after the score. It runs partly in a circle: whales that surface and
 dive together are more likely to hear each other. So a pair picked because both tags heard the same sound is already likely to be in
 step, and +.41 describes such pairs, not any two whales tagged that day.
 
@@ -53,6 +55,8 @@ All chosen after the score, except the other depth limits.
 - **Other limits, listed in the plan.** At 50, 100 and 400 m the known dates give +.41 to +.42 and the unused ones -.09 to +.01.
 - **Known against unused.** The gap is .46. Three of the 56 ways of calling three of the eight dates "unused" give as much.
 - **A second program** by the same agent, sharing no code, gives +.410 and -.050.
+- **Where a record starts and ends matters.** We cut each at its first and last dive, because some tags stop moving hours before the file ends. @yesetsissenov
+  [checked this](https://github.com/DenisSergeevitch/whales2human/pull/1363): with those flat ends kept the unused dates give +.23 (p = .05), with only them cut +.06 (p = .33).
 
 ## What it does not say
 
@@ -61,7 +65,7 @@ All chosen after the score, except the other depth limits.
 - **The log may be wrong.** It is an hour off on 078a and 090a/b. A wrong hour would hide real coordination. Taking the best of -1, 0 and
   +1 hour for each unused date, with chance given the same choice, still shows nothing (p = .76). That turns the record by an hour. Setting the clock itself an hour off, checked after the score, gives
   +.03, p = .71.
-- **Distance is unknown.** Few shared sounds suggest that the unused pairs were apart, but nobody measured it.
+- **Distance is unknown.** No shared sounds suggest that the unused pairs were apart, but nobody measured it.
 - **Chance is drawn per pair, not per record.** On 19 March 2015 one whale's record gets a different turn in each of its pairs. Tag 078c's clock also skips 9 to 17 s
   at 16,346 s, which is small against whole minutes.
 - **Coordination, not a signal.** Sight, habit, prey or sound could all keep two whales in step.

@@ -13,14 +13,14 @@
   without 2015-04-01: +0.421, p 0.0005
 3. known against unused
   difference +0.460; 3 of 56 ways of picking three dates give as much
-4. sounds on both tags of a pair: most matches within 3 s of one clock, and the next best clock
-  119a/b: clicks 162 (next 4), codas 73 (next 0)
-  061b/c: clicks 230 (next 3), codas 0 (next 0)
-  078a/b: clicks 3 (next 2), codas 0 (next 0)
-  078a/c: clicks 7 (next 5), codas 9 (next 0)
-  078b/c: clicks 3 (next 2), codas 4 (next 0)
-  090a/b: clicks 164 (next 3), codas 176 (next 1)
-  091a/b: clicks 211 (next 4), codas 60 (next 1)
-  106a/b: clicks 4 (next 3), codas 0 (next 0)
-  114a/b: clicks 4 (next 4), codas 0 (next 0)
-  100a/b: clicks 3 (next 3), codas 1 (next 1)
+4. sounds on both tags of a pair at its scored clock (clicks within 3 s, codas within 15 s), and the most within 3 s of any clock over 60 s away
+  119a/b: clicks 162 (wrong clock up to 4), codas 75 (wrong clock up to 0)
+  061b/c: clicks 230 (wrong clock up to 3), codas 0 (wrong clock up to 0)
+  078a/b: clicks 0 (wrong clock up to 3), codas 0 (wrong clock up to 0)
+  078a/c: clicks 0 (wrong clock up to 7), codas 9 (wrong clock up to 0)
+  078b/c: clicks 0 (wrong clock up to 3), codas 4 (wrong clock up to 0)
+  090a/b: clicks 164 (wrong clock up to 3), codas 177 (wrong clock up to 1)
+  091a/b: clicks 211 (wrong clock up to 4), codas 63 (wrong clock up to 1)
+  106a/b: clicks 0 (wrong clock up to 4), codas 0 (wrong clock up to 0)
+  114a/b: clicks 0 (wrong clock up to 4), codas 0 (wrong clock up to 0)
+  100a/b: clicks 0 (wrong clock up to 3), codas 0 (wrong clock up to 1)
