@@ -176,6 +176,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @siriusfreak · [#124](https://github.com/DenisSergeevitch/whales2human/pull/124) | [Reply gap, 2018 replication](theories/current/reply-gap.md) | Reuse [S04](#s04-may-recordings) launch worksheets (27 files, checksums in the inventory): `Focal`, `IPI [ms]` and click arrival times. Counts only. |
 | 2026-12-20 | @ormeilu · [#147](https://github.com/DenisSergeevitch/whales2human/pull/147) | [T01](theories/current/paired-data.md) | [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S147M](#s147m-mauritius), [S147C](#s147c-logger), [S05](#s05-birth-encounter) Reviewed archive coverage, F05, the [paired test](theories/current/paired-descent.md) and the Mauritius and CETI methods for a paired-data protocol. No new recordings or outcomes. |
 | 2026-12-20 | @crimeacs · [#165](https://github.com/DenisSergeevitch/whales2human/pull/165) | [T-165](theories/current/companion-addressee.md) | Reuse [S01](#s01-dominica-dialogues) (`DominicaCodas.csv`, keys 1–4930) from W04 with [S82R](#s82r-recording-identifiers) (`Results.xlsx`, `allcodas`) from [#82](https://github.com/DenisSergeevitch/whales2human/pull/82) for a blind companion-date coverage and synthetic-form power audit (no real form distances scored). Reuse published arrival-gap fixtures from [S09](#s09-whalesonic) (F01, [#68](https://github.com/DenisSergeevitch/whales2human/pull/68)) and [S06](#s06-depth-and-posture) ([#43](https://github.com/DenisSergeevitch/whales2human/pull/43)) for the separation-floor validity gate. No new raw data redistributed. |
+| 2026-12-21 | @bojlahg · [#187](https://github.com/DenisSergeevitch/whales2human/pull/187) | [T-187](theories/current/third-pulse.md) | Reuse [S04](#s04-may-recordings) from [W03](discoveries/paired-starts.md). Check Focal labels and competing arrival marks on all [27 first worksheets](experiments/inputs.sha256). Measure relative pulse energy in four- through seven-click codas on [nine FLACs](experiments/third-pulse-audio.sha256) from sw140b and sw143a. The [transfer check](experiments/third-pulse-transfer.md) reuses [S62R](#s62r-remote-codas) from [#62](theories/current/paired-opening.md), all 33 worksheets and channel one of 26 WAVs for fixed and adaptive energy ratios and background mixing. The [receiver test](experiments/third-pulse-views.md) uses the [four S04 pairs of audio and labels](experiments/third-pulse-views.sha256), both channels of CETI22-027, 219 120 kHz stereo [S07](#s07-wham-clips) clips from the W04 archive (CC BY 4.0) and [S187D](#s187d-aspect-of-coda-clicks) for context. No recordings or worksheets redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1165,6 +1166,15 @@ The snapshot's [MIT file](https://github.com/neurogen-dev/whale-coda-translator/
 - [T-180](theories/failed/gulf-click-clock.md) uses published times
   only. Researcher and publisher terms apply. No separate license
   identified. No figures or tag series included.
+
+## S187D Aspect of coda clicks
+
+**Tyler M. Schulz, Hal Whitehead and Luke Rendell**. [Off-axis effects on
+the multi-pulse structure of sperm whale coda clicks](https://doi.org/10.1121/1.3075598),
+*Journal of the Acoustical Society of America* 125, 1768–1773 (2009).
+[Indexed abstract](https://pubmed.ncbi.nlm.nih.gov/19275333/), version of
+record. Context for the orientation hypothesis only. Publisher terms
+apply. No figures, measurements or recordings reused.
 
 ## Adding credit
 
