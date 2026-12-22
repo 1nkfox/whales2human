@@ -4758,6 +4758,30 @@ The optional `--rows "$D/cases.csv"` writes a new local file with tag
 times in UTC deciseconds, marks newest first and probabilities in
 millionths. Keep it outside the repository. No hand matching.
 
+## Tail-stroke trend reversal (T-414)
+
+[Frozen plan](stroke-reversal-plan.md) · [Report and misses](../theories/failed/stroke-reversal.md) · [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+
+Run from the checkout root in a Python 3.13.13 virtual environment.
+Set `D` outside the repository. Both scripts verify the [input hashes](stroke-reversal.sha256).
+Neither executes the supplied R code.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S160W"
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+base=https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904
+curl -fLsS "$base/Supplementary_data.Rdata" -o "$D/S160W/Supplementary_data.Rdata"
+curl -fLsS "$base/Supplementary_code.R" -o "$D/S160W/Supplementary_code.R"
+python3 -I experiments/stroke_reversal.py "$D/S160W" "$D/reversal-audit.npz"
+python3 -I experiments/stroke_reversal_check.py "$D/S160W" "$D/reversal-audit.npz"
+```
+
+Expect 3,211 eligible windows, 961 cued. Equal-pair Brier gains are
++0.002256943 against Simple and −0.000072606 against Strong. The checker
+should print `Independent replay passed`. Keep `$D/reversal-audit.npz`
+local and outside the checkout because it includes individual rows.
+
 ## Feeding buzzes after a gap
 
 [T-368 report](../theories/failed/buzz-direction.md) · [plan](buzz-direction/plan.md)
