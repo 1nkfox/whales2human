@@ -24,6 +24,15 @@ answers in 10.0% of calls: found in 87.5% of 200 samples
 answers in 12.5% of calls: found in 97.5% of 200 samples
 answers in 15.0% of calls: found in 100.0% of 200 samples
 
+$ content_test_review.py missing --data "$D"
+answers in 10.0% of calls, 0% of codas missing: 865 pairs, found in 87.5% of 200 samples
+answers in 10.0% of calls, 11% of codas missing: 721 pairs, found in 81.5% of 200 samples
+answers in 10.0% of calls, 20% of codas missing: 610 pairs, found in 68.0% of 200 samples
+answers in 12.5% of calls, 0% of codas missing: 865 pairs, found in 97.5% of 200 samples
+answers in 12.5% of calls, 11% of codas missing: 721 pairs, found in 96.0% of 200 samples
+answers in 12.5% of calls, 20% of codas missing: 610 pairs, found in 83.5% of 200 samples
+(samples 5000 to 5399, answers in 12.5% of calls: found in 98.2%, 94.8% and 87.2%)
+
 $ content_test_check.py "$D" --people "$P"   (own reader, own samples)
 Map Task, 8 unused groups, 12425 runs, talking: 897 to 897 pairs, found in 192 of 200 samples (96.0%)
 Map Task, 8 unused groups, 12425 runs, strangers: 897 to 897 pairs, found in 16 of 200 samples (8.0%)

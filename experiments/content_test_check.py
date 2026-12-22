@@ -38,7 +38,10 @@ def read_2018(folder, known):
         pool[c["kind"], len(c["gaps"])].append(c["gaps"])
     centre = {k: [sum(x) / len(v) for x in zip(*v)] for k, v in pool.items() if len(v) >= 5}
     calls = []
-    for path in sorted(pathlib.Path(folder).glob("*.xls")):
+    sheets = sorted(pathlib.Path(folder).glob("*.xls"))
+    if len(sheets) != 30:
+        raise SystemExit(f"S04: {len(sheets)} sheets found, 30 needed")
+    for path in sheets:
         sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
         for i in range(1, sheet.nrows):
             row = sheet.row_values(i)

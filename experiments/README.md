@@ -37945,7 +37945,7 @@ Expect 9 and 13 links. Joint phase gives 2 and 5 exact orders. Grid method 0 com
 
 [Result](../theories/failed/content-test.md) · [Plan](content-test-plan.md) · Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment), [S04](../SOURCES.md#s04-may-recordings), [Map Task](../SOURCES.md#s1533m-map-task-dialogues), [ICSI](../SOURCES.md#s1533i-icsi-meetings), [AMI](../SOURCES.md#s1533a-ami-meetings).
 
-Needs numpy and xlrd. `$D` holds `S19A/s19a.csv`, the May sheets as `S04/*.xls` and the unpacked AMI annotations as `SAMI/ami`. `$P` holds the unpacked `maptask/maptaskv2-2` and `icsi/ICSI`. The program writes a cache, `people.pkl`, and its tables to `$P`. Open only a cache you made yourself.
+Needs numpy and xlrd. `$D` holds `S19A/s19a.csv`, all 30 May sheets as `S04/*.xls` (both programs stop if any is missing) and the unpacked AMI annotations as `SAMI/ami`. `$P` holds the unpacked `maptask/maptaskv2-2` and `icsi/ICSI`. The program writes a cache, `people.pkl`, and its tables to `$P`. Open only a cache you made yourself.
 
 ```sh
 python3 -s -E experiments/content_test.py counts  --data "$D" --people "$P"
@@ -37964,6 +37964,7 @@ python3 -s -E experiments/content_test_review.py codas   --data "$D"
 python3 -s -E experiments/content_test_review.py intake  --data "$D" --people "$P"   # content-test-intake.csv
 python3 -s -E experiments/content_test_review.py samples --data "$D" --people "$P"   # content-test-samples.csv
 python3 -s -E experiments/content_test_review.py order   --data "$D" --people "$P"
+python3 -s -E experiments/content_test_review.py missing --data "$D"                 # planted answers, codas missing
 python3 -s -E experiments/content_test_review.py encounters --data "$D" --people "$P"   # 14 dates as 11 encounters
 python3 -s -E experiments/content_test_check.py "$D" --people "$P"                   # own reader, own samples
 ```

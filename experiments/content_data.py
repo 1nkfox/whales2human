@@ -137,4 +137,6 @@ def s04(folder, shape):
             near = min(mean[len(g)], key=lambda m: np.sum((m[1] - g) ** 2), default=("%d clicks" % len(t), 0))
             two[v[1] == 0.0].append((t[0], t[-1], g, near[0]))
         rec[name[:6], name] = two
+    if len(rec) != 30:                                      # five are read only to find doubles
+        raise SystemExit("S04: %d sheets found, 30 needed" % len(rec))
     return {k: v for k, v in undisputed(rec).items() if k[1] not in SECOND_VIEWS + UNSURE}

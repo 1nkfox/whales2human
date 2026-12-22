@@ -5,6 +5,7 @@ content_test_review.py intake  --data D --people P  what the reader finds in the
 content_test_review.py samples --data D --people P  each of the 200 samples behind the headline: statistic and p
 content_test_review.py order   --data D --people P  planted answers again, each to the call as it finally stands
 content_test_review.py encounters --data D --people P  whales and people again with dates at most three days apart joined
+content_test_review.py missing --data D             planted answers as in order, then a share of all codas left out of the table
 """
 import argparse
 import csv
@@ -110,6 +111,12 @@ def in_order(recs, share, rng):
     return out
 
 
+def incomplete(recs, share, lost, rng):
+    """Answers planted among all codas, then each coda is left out of the table with chance `lost`, on both sides."""
+    recs = [(d, *([r for r in v if rng.random() >= lost] for v in two)) for d, *two in in_order(recs, share, rng)]
+    return [r for r in recs if ct.cues(r[1], r[2]) + ct.cues(r[2], r[1])]
+
+
 def joined(data, who):
     """Encounter of each date index of ct.whales: dates of one place at most three days apart are one encounter."""
     table, shape = cd.s19a(os.path.join(data, "S19A", "s19a.csv"))
@@ -157,7 +164,7 @@ def encounters(data):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("what", choices=["codas", "intake", "samples", "order", "encounters"])
+    p.add_argument("what", choices=["codas", "intake", "samples", "order", "encounters", "missing"])
     p.add_argument("--data", required=True)
     p.add_argument("--people")
     p.add_argument("--draws", type=int, default=200)
@@ -165,6 +172,12 @@ def main():
     o = p.parse_args()
     if o.what == "codas":
         return codas(o.data)
+    if o.what == "missing":
+        ct.DATA["S19A"], ct.answers = ct.whales(o.data, "S19A"), incomplete
+        for cell, pairs, found in ct.rates([dict(who="S19A", plant=("answers", x, y)) for x in (0.1, 0.125) for y in (0, 0.11, 0.2)], o.draws, o.procs):
+            print("answers in %.1f%% of calls, %.0f%% of codas missing: %d pairs, found in %.1f%% of %d samples"
+                  % (100 * cell["plant"][1], 100 * cell["plant"][2], pairs, 100 * found[ct.FROZEN], o.draws))
+        return
     if not o.people:
         p.error("--people is needed")
     shape = ct.load(o.data, o.people)
