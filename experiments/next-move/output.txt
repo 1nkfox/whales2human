@@ -127,6 +127,24 @@ what the whale's own posture adds to its own forecast, bits per event:
   another whale's, 300 s; known: posture; moved: inside the rest                               x0.14, +0.351 bits, by chance -0.020 (to +0.154), p 0.002, better on 5 dates; 19.0 departures expected after a coda, 0 to 2 seen
   the tagged companion's own, 120 s; known: posture; moved: inside the rest                    x0.54, +0.010 bits, by chance -0.008 (to +0.028), p 0.146, better on 4 dates; 1.6 departures expected after a coda, 0 to 2 seen
 
+$ false_alarms.py S06 retag.csv   (after the score)
+  slid              60 s, codas do not matter: p <= .05 in 8% of 100 made-up seas
+  slid              60 s, codas matter, x0.16: p <= .05 in 69% of 100 made-up seas
+  slid             120 s, codas do not matter: p <= .05 in 6% of 100 made-up seas
+  slid             120 s, codas matter, x0.16: p <= .05 in 54% of 100 made-up seas
+  inside the rest   60 s, codas do not matter: p <= .05 in 4% of 100 made-up seas
+  inside the rest   60 s, codas matter, x0.16: p <= .05 in 54% of 100 made-up seas
+  inside the rest  120 s, codas do not matter: p <= .05 in 7% of 100 made-up seas
+  inside the rest  120 s, codas matter, x0.16: p <= .05 in 51% of 100 made-up seas
+  inside the rest  300 s, codas do not matter: p <= .05 in 6% of 100 made-up seas
+  inside the rest  300 s, codas matter, x0.16: p <= .05 in 40% of 100 made-up seas
+  recount           60 s, codas do not matter: p <= .05 in 0% of 100 made-up seas
+  recount           60 s, codas matter, x0.16: p <= .05 in 11% of 100 made-up seas
+  recount          120 s, codas do not matter: p <= .05 in 3% of 100 made-up seas
+  recount          120 s, codas matter, x0.16: p <= .05 in 27% of 100 made-up seas
+  recount          300 s, codas do not matter: p <= .05 in 25% of 100 made-up seas
+  recount          300 s, codas matter, x0.16: p <= .05 in 50% of 100 made-up seas
+
 $ recount.py S06 retag.csv
 66 rests, 24 with a listed coda, 2008 codas in them
 a coda in the last 60 s before leaving: 1 of 24 rests with codas, by chance 4.8, p 0.0238

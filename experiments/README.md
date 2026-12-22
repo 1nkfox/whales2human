@@ -37454,7 +37454,7 @@ P="$D/env/bin/python"; E=experiments/next-move
 "$P" $E/april.py "$D/GOC" --plan
 "$P" $E/next_move.py "$D/S06" "$D/retag.csv"
 "$P" $E/april.py "$D/GOC"
-for f in checks whose hearing posture recount; do "$P" $E/$f.py "$D/S06" "$D/retag.csv"; done
+for f in checks whose hearing posture false_alarms recount; do "$P" $E/$f.py "$D/S06" "$D/retag.csv"; done
 ```
 
-Training rewrites `model.json` with the same numbers. Expect movement +0.0199, p .0875, `not transferred`, and a coda +0.2115, p .023, `sound adds`. `whose`, `hearing`, `posture` and the end of `checks` were chosen after the score.
+Training rewrites `model.json` with the same numbers. Expect movement +0.0199, p .0875, `not transferred`, and a coda +0.2115, p .023, `sound adds`. `whose`, `hearing`, `posture`, `false_alarms` and the end of `checks` were chosen after the score. The 300 s row of `recount` is not evidence, `false_alarms` shows why.

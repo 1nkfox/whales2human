@@ -36,7 +36,8 @@ All chosen after the score.
 - **The whale's own posture.** A whale that spent the last minute below 2 m never left from there, and codas are often listed just then. Told of the last five minutes of its own depth, the forecast still gains from codas: +.158 bits, p = .034 on slid codas, five of six dates.
 - **Whose coda?** The whale's own: x0.22, p = .03. Another whale's: x0.19, p = .044. The tagged companion's own: x0.45, p = .07. **Another whale's while the whale itself had been silent for five minutes: x0.41, p = .06 to .09.** None of 64 departures, but only 4 to 6% of the moments, so about three would be expected.
 - **A calling bout?** Told that codas were heard earlier in the same rest, the last minute adds +.074 bits (p = .07). So much of the effect may be the bout and not the single coda.
-- **Without any model,** by a second program: of 24 rests with codas, 1 had one in the last 60 s (4.8 expected, p = .024), 1 in the last two minutes (7.0, p = .003), 4 in the last five (12.7, p = .0004).
+- **Without any model,** by a second program: of 24 rests with codas, 1 had one in the last 60 s (4.8 expected, p = .024), 1 in the last two minutes (7.0, p = .003). The five-minute row of that program is **not evidence**, see the next point.
+- **False alarms.** We drew departures anew from the whale's own forecast, with the codas left where they are. If codas did not matter, the planned comparison would pass in 8% of such seas, the one inside the rest in 4 to 7%, the second program in 0 to 3% at one and two minutes. **At five minutes the second program passes in 25%,** because codas come early in a rest for whatever reason. We do not use that row. A true x0.16 would be found in 69% by the planned comparison.
 - **The one exception** is a coda 2 seconds before a whale left. The forecast is made every ten seconds and had not yet heard it, so "never" holds for the forecast and not for the sea.
 
 ## The companion's movement
