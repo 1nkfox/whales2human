@@ -22404,3 +22404,28 @@ B first interval and saving in seconds. Edge lines give tag, three
 source IDs, compatibility with the previous and next boundaries
 then proximity to each pause. One means compatible or close.
 
+## Recipient contrast
+
+[Exploratory plan](recipient-contrast-plan.md) · [Report](../theories/current/recipient-contrast.md) ·
+[S23](../SOURCES.md#s23-norway-sonar-states) · [S95T](../SOURCES.md#s95t-norway-deployment-clocks).
+Standalone standard-library replay. No other PR or manual labels required.
+
+```sh
+D="$HOME/whales2human-inputs/S23"
+mkdir -p "$D"
+curl -fLsS https://zenodo.org/records/5014421/files/spermwhale_sonar_state_series.csv -o "$D/spermwhale_sonar_state_series.csv"
+python3 -I experiments/recipient_contrast.py "$D/spermwhale_sonar_state_series.csv"
+```
+
+Expect 102, 89 and 20 raw cases for a/b/c. Matching keeps 38, 36 and
+10 with a contrast of 11.5884 m vs 11.4373 m rotating labels. Case
+rows give the recipient, two donors alphabetically and target (CSV
+header is row 1). Hour 26 means 02 on the Table 1 scale the next day. Bands 0/1/2 start
+at 50/200/500 m. Run is the first row of a stretch at least 50 m deep.
+Deeper and marked index the two donor errors from zero. All errors are
+absolute metres. Positive gains mean smaller errors than the average
+of the two forecasts.
+
+For the [hour check](../theories/current/recipient-contrast.md#hour-labels), append --minus-two-hours
+to the recipient_contrast.py command. Only hour labels should change.
+

@@ -1268,3 +1268,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #316](https://github.com/DenisSergeevitch/whales2human/pull/316). No discovery changed. The [opening level update](theories/failed/search-level.md) lost on both pairs after the target quality check. The recurring association concerns detection quality.*
 
+*Reviewed 2026-12-20 in [#102](https://github.com/DenisSergeevitch/whales2human/pull/102). No discovery changed. [Hour labels](theories/current/recipient-contrast.md#hour-labels) clarified after #157. See [recipient contrast](theories/current/recipient-contrast.md). The #100 forecast failed overall. Its 199c subgroup remains inconclusive because one stretch supplied 16 of 20 forecasts for 199c.*
+
