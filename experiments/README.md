@@ -28405,6 +28405,31 @@ with copies restored. The noise rows list changes for pooling,
 placebo and separate noise labels, then distances for dropping,
 pooling, separate labels and a common noise fraction.
 
+## Coda 1219
+
+[Where in a turn detections fall](../theories/failed/coda-1219.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/879c7b5827ac8eb5eb4c2a3cc82ff13c9bb7b210/experiments/click-bearing-allocation-plan.md)
+
+Use Python 3.11+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1219_check.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep '^case ' "$D/main.log" > "$D/main.rows"
+grep '^case ' "$D/check.log" | diff -u "$D/main.rows" -
+python3 -IB experiments/coda_1219.py --summary < "$D/main.log"
+python3 -IB experiments/coda_1219_check.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" --cut | grep '^cut '
+```
+
+Expect no diff across 67,713 case rows. These include overlapping opportunities and two alternate clock offsets. A case gives clock shift, B, q, trigger, false trigger, prior change sign (−2 if missing), B count, outside seconds, outside detections, B-alone forecast, shared forecast and D at shifts 0 through 14. The main flow gives grid size, passing A history, remaining after copy and joint history checks, then eligible count. Three pairs (trigger, other) give late losses, empty windows and scored windows.
+
+Each score row gives offset, group, window count, mixed count, mean squared errors (updated, shared, B alone, zero, false time), mean gain against shared with rotated counts, mean D, gain against shared and gain against false time. Use equal date weights. At offset zero expect 957 triggers including 587 mixed, errors .005338428 and .004991045 for update and shared. The last command perturbs one example after q. The predicted features are identical while D changes from −.8 to zero.
+
 ## T-1108 Transformed clip search
 
 [Report](../theories/failed/coda-1108.md) · [Plan](recut-pcm-plan.md). [S07](../SOURCES.md#s07-wham-clips) by Paradise et al., WhAM and the Dominica Sperm Whale Project. Use the 1,501 numbered WAVs in orrp/DSWP revision a2e5d6dd, CC BY 4.0. Verify aggregate SHA-256 69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea over binary WAV digests in numeric order. [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant with DSWP and CETI. Use the 27 launch FLAC and XLS pairs from May 20 and 23, 2018 checked against inputs.sha256 and may-audio.sha256, first worksheets. Separate data terms unclear. Keep inputs outside Git. No source files redistributed.

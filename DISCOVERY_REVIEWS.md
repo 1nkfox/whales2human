@@ -1708,6 +1708,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1117](https://github.com/DenisSergeevitch/whales2human/pull/1117). No discovery changed. [T-1117](theories/failed/coda-1117.md) The first comparison tests a particular rolling energy score around marks. The other supplies the trigger, delay grid and idealized signals. Neither changes the interpretation of a recorded dialogue.
 
+2026-12-22 · @weals-theater · [#1219](https://github.com/DenisSergeevitch/whales2human/pull/1219). No discovery changed. [T-1219](theories/failed/coda-1219.md) The forecast lost to shared history and zero on every reused date. Tag detections cannot establish receipt.
+
 *Reviewed 2026-12-20 in [#223](https://github.com/DenisSergeevitch/whales2human/pull/223). The [W01 advance-warning check](theories/failed/advance-warning.md) qualifies advance warning, not the original inclusive zero-to-two result: one- or two-click alerts gave 63 in S01 and 73 in S02 (equal-date yields 49.45% and 19.58%); 195 of 285 S02 triggers occurred at the final click. The advance-warning advantage did not transfer to S02. See the [replay and breakdown](experiments/runs/2026-12-20-w01-advance-warning/README.md).*
 
 2026-12-22 · @weals-theater · [#1150](https://github.com/DenisSergeevitch/whales2human/pull/1150). No discovery changed. [T-1150](theories/current/coda-1150.md) This is a finite simulation using idealized distances. It measures no field direction, hardware fault, source identity or whale behavior.
