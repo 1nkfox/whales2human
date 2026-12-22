@@ -100,3 +100,40 @@ NumPy 2.3.5, SciPy 1.17.1, SoundFile 0.13.1 and xlrd 2.0.2.
 ```sh
 python3 -IB experiments/id_bootstrap.py ../inputs
 ```
+
+## Timing sensitivity after scoring
+
+After observing the supplied-mark result, we perturbed the same Remote
+marks without changing the model or cutoff. Keep credit only for the
+same four consecutive original mark indices, in order, and their exact
+partition. Count missed windows against all 592 originals. Synthetic
+errors do not model a particular detector.
+
+| Change to every timestamp | Correct | Incorrect | Precision | Recall |
+|---|---:|---:|---:|---:|
+| Original |305|31|90.77%|51.52%|
+| 1 ms earlier |301|19|94.06%|50.84%|
+| 1 ms later |301|38|88.79%|50.84%|
+| 2 ms earlier |200|273|42.28%|33.78%|
+| 2 ms later |169|143|54.17%|28.55%|
+
+Separately, draw independent uniform integer sample errors for each
+mark, sort again, and pool counts over seeds 0–9 per width. The
+same original recordings recur in all ten runs at each width.
+
+| Error bound | Correct | Incorrect | Precision | Recall |
+|---|---:|---:|---:|---:|
+| ±0.5 ms |3046|288|91.36%|51.45%|
+| ±1 ms |2986|283|91.34%|50.44%|
+| ±2 ms |2749|338|89.05%|46.44%|
+| ±4 ms |1176|2697|30.36%|19.86%|
+
+A common shift leaves all gaps unchanged but can move the pulse outside
+the ±2 ms peak search. Independent errors rarely put all four pulses at
+that boundary. These diagnostics concern localization in time only.
+[#1477](https://github.com/DenisSergeevitch/whales2human/pull/1477)
+separately measures losses from missing and intervening detections.
+
+```sh
+python3 -IB experiments/id_bootstrap_jitter.py ../inputs
+```
