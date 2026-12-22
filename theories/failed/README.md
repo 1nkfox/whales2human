@@ -442,5 +442,8 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-686 · Recent temperature predicts coda length mix](galapagos-sst.md) | Adding the anomaly increased prediction error by 3.90% across seven held-out years. | [Recording-day context](../../experiments/galapagos-ocean/context/) and the 1999 counterexample. Seek independently identified callers. |
 | [T-744 · Click count dispersion](count-dispersion.md) | Error rose from .330895 to .331913 on 289 triples and from .467982 to .473016 on one Azores tag. | Keep acoustic selection independent of motion availability and test other animals. |
 | [T-775 Pace transfer](pace-transfer.md) | Adding 10% of another wearer’s recent log-gap change increased squared error on all eight dates. | Test localized arrivals in independently attributed trains. |
+| [T-801 Gap and activity](gap-activity.md) | Activity growth on B ranked higher after long gaps on A in 24/49 comparisons, versus 30/49 in the preceding window. | Verify gaps on audio and match on motion before onset. |
+| [T-826 · Trigger click on a 10 ms clock](closing-clock.md) | 56/74 retained their trigger at every phase, below 90%. Only one hit could turn into a miss. | Compare repeated timestamps from the same audio. |
+| [T-827 · Unusual rhythms especially favor a one-click repair](adjacent-distortion.md) | Excess over reordered residuals differed by +.006 vs +.05 required. | Blindly re-mark both ordinary and unusual rhythms. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
