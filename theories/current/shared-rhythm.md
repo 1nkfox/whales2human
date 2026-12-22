@@ -6,6 +6,11 @@ In [W03](../../discoveries/paired-starts.md), both voices sometimes began the ne
 
 Once both voices were already clicking, [moving the next forecast away from a close approach](../failed/click-separation.md) increased timing error. The earlier prediction below remains open.
 
+[Testing both next starts](../failed/rhythm-roles.md) gave worse
+held-date predictions when the model knew whether the preceding
+five clicks were 1+1+3. Only one date supported a comparison of
+paired pitch changes with five marks of each kind.
+
 [Start order at click four](../failed/onset-order.md) also lost to B's
 own rhythm. In 32 of 40 pairs scored in both directions, both series
 shortened their intervals. [Holding dates and opening classes fixed](../../experiments/onset-order/shape.md)
