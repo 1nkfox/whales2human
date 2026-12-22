@@ -19,6 +19,8 @@ def load():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workbook", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--review", action="store_true",
+                        help="run the post hoc spacing comparison only")
     args = parser.parse_args()
     if hashlib.sha256(args.workbook.read_bytes()).hexdigest() != SHA:
         parser.error("Expected the pinned S120 workbook")
@@ -32,7 +34,7 @@ def load():
     book.close()
     print("rows, groups, literal names", sum(map(len, data.values())), len(data),
           len({k[-1] for k in data}))
-    return data, args.details
+    return data, args.details, args.review
 
 
 def unique(rows):
@@ -213,8 +215,64 @@ def paired_reference(rows, details):
         print("reference98 omit range", fmt([reductions.min(), reductions.max()]))
 
 
+def review_spacing(pool, details):
+    """Post hoc precision check after review. Batch variation measures simulation error."""
+    held = np.random.default_rng(77312288)
+    full = np.random.default_rng(77312289)
+    batches, size = 24, 512
+
+    def profile(y):
+        z = np.sort(y, axis=-1)
+        h = Q * (z.shape[-1] - 1)
+        i = h.astype(int)
+        return z[..., i] + (h - i) * (z[..., i+1] - z[..., i])
+
+    def errors(g, s, ref):
+        return (np.abs(g - ref[..., None, :]).mean(), np.abs(s - ref).mean())
+
+    for panel in ("early", "late"):
+        by_date = defaultdict(list)
+        for day, rows in pool[SYS, panel]:
+            p = rows[:128, 1]
+            target = profile(p)
+            native = profile(p.reshape(16, 8).T)
+            reps = []
+            for _ in range(batches):
+                perm = held.random((size, 128)).argsort(axis=1)
+                ref = profile(p[perm[:, :32]])
+                other = p[np.sort(perm[:, 32:], axis=1)]
+                grid = profile(other.reshape(size, 16, 6).transpose(0, 2, 1))
+                idx = 6*np.arange(16) + held.integers(6, size=(size, 16))
+                strat = profile(np.take_along_axis(other, idx, axis=1))
+                idx8 = 8*np.arange(16) + full.integers(8, size=(size, 16))
+                reps.append([errors(grid, strat, ref), errors(grid, strat, target),
+                             errors(native, profile(p[idx8]), target)])
+            by_date[day].append(reps)
+
+        # Files within day, then days. Keep paired runs aligned across all files.
+        days = sorted(by_date)
+        a = np.stack([np.mean(by_date[d], axis=0) for d in days])
+        m = len(days)
+        b = np.random.default_rng(773).integers(m, size=(10000, m))
+        print("review", panel, len(pool[SYS, panel]), m, "splits per file", batches*size)
+        for i, label in enumerate(("held32", "full128-step6", "full128-step8")):
+            grid, strat = a[:, :, i].mean(axis=(0, 1))
+            diff = a[:, :, i, 1] - a[:, :, i, 0]
+            se = diff.mean(axis=0).std(ddof=1) / np.sqrt(batches)
+            daily = diff.mean(axis=1)
+            omit = (daily.sum()-daily)/(m-1)
+            ci = np.quantile(daily[b].mean(axis=1), [.025, .975])
+            print(label, "grid strat gain relative MCSE", fmt(
+                [grid, strat, strat-grid, 1-grid/strat, se]),
+                "wins", (daily > 0).sum(), "omit range", fmt([omit.min(), omit.max()]),
+                "date limits", fmt(ci))
+            if details:
+                for day, gain in zip(days, daily):
+                    print(label, "date", day, "gain", f"{gain:.7f}")
+
+
 def main():
-    data, details = load()
+    data, details, review = load()
     names = Counter(k[-1] for k in data)
     for trim in (False, True):
         print("drop trailing spaces for name exclusion", trim)
@@ -243,6 +301,9 @@ def main():
             count.update(eligible_rows=len(y), disjoint_ends=int(len(y) >= 256))
             pool[key].append((day, y))
             by_name[key].append((name, day, y))
+        if review:
+            review_spacing(pool, details)
+            return
         draws = defaultdict(list)
         if not trim:
             # The independent check advanced its generator in global name order.

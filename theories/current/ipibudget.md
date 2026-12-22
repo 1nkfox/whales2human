@@ -1,6 +1,6 @@
-# T-773 · Broad coverage helps estimate the IPI profile. Exact spacing has no consistent lead.
+# T-773 · Broad coverage improves IPI estimates. Exact spacing adds a small gain on held-out marks.
 
-**Sampling throughout the window reduced phase IPI profile error by 42.39% and 40.76% versus one block. Exact spacing had no consistent advantage over a random click per stratum.**
+**Sampling throughout the window reduced phase IPI profile error by 42.39% and 40.76% versus one block. At step six, exact spacing also beat one random mark per stratum by 0.94% and 0.83% on 32 held-out marks. At step eight, both date intervals for the full profile include zero.**
 
 @weals-theater with OpenAI Codex · 2026-12-21 · Exploratory measurement audit. Codex designed, ran and cross-checked the calculations. Keep coverage as a sampling lead. Test the schedules on independent, source-assigned recordings.
 
@@ -56,7 +56,26 @@ The last 128 gave H1 gains .05080 and .03627, H2 −.51 and −.89 percentage po
 | 920371 early | .18889 | .26426 | .19449 | .19893 | .18858 |
 | 920371 later | .17572 | .24237 | .18195 | .18560 | .17729 |
 
-The first draw reduced block error by 28.85% and 27.50%, with a gain on every date. The independent draw reversed the small early advantage over stratification. Coverage is the useful lead. A rigid step size has no stable advantage over spreading the sample with random offsets. A separate implementation enumerated triples via distance matrices, ranked decimal waits and interpolated sorted quantiles explicitly. Primary scores agree to rounding. The script also reproduces the second draw by advancing the generator in global name order. This descriptive result says nothing about missing detections or the next call.
+The first draw reduced block error by 28.85% and 27.50%, with a gain on every date. The independent draw reversed the early comparison with random sampling within strata. We initially treated this as evidence against a stable lead. The longer simulation below corrects that interpretation. A separate implementation enumerated triples via distance matrices, ranked decimal waits and interpolated sorted quantiles explicitly. Primary scores agree to rounding. The script also reproduces the second draw by advancing the generator in global name order. This descriptive result says nothing about missing detections or the next call.
+
+### Spacing precision checked after review
+
+The maintainer’s 9,000-split calculation suggested that two short runs could disagree by chance. We knew those results before repeating the comparison. For each of the same files we drew 24 batches of 512 splits (12,288 per file). Each split holds out a random 32 of the first 128 systematic marks. On the other 96 in time order, average all six grid starts and compare with one independent uniform choice in each successive six. Use the original 19 linear quantiles and mean absolute error. A positive gain means lower grid error.
+
+To isolate the reference change, also score these **same samples** against all 128 marks. Finally restore the original stride of eight on all 128 marks and compare all eight grid starts with one random choice in each eight against that full profile. Both full-profile comparisons include the sampled marks.
+
+| Reference, step | Period | Grid / random per stratum, ms | Gain ± simulation SE, ms | Date wins | Omit one date, ms | Date interval, ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Held 32, six | Early | .188413 / .190201 | .001788 ± .000138 | 15/17 | .001516 to .001920 | .001168 to .002527 |
+| Held 32, six | Later | .175572 / .177041 | .001469 ± .000075 | 29/33 | .001377 to .001604 | .000925 to .002000 |
+| Full 128, six | Early | .142187 / .144615 | .002428 ± .000098 | 15/17 | .002097 to .002624 | .001578 to .003393 |
+| Full 128, six | Later | .131984 / .134008 | .002023 ± .000073 | 29/33 | .001893 to .002179 | .001326 to .002724 |
+| Full 128, eight | Early | .141017 / .144565 | .003548 ± .000107 | 7/17 | .000604 to .005870 | −.005001 to .012889 |
+| Full 128, eight | Later | .132648 / .133604 | .000956 ± .000048 | 20/33 | .000418 to .001915 | −.002388 to .004247 |
+
+Average files within date, then dates equally. The simulation standard error is the sample SD of the 24 paired batch gains divided by √24, conditional on these files. The central 95% intervals resample paired dates 10,000 times with the simulated scores fixed. Dates may share animals or recording conditions. Neither calculation establishes replication.
+
+The held-out advantage is small (0.94% early, 0.83% later). The reversal at seed 920371 was too little evidence to dismiss it. Date wins can vary with the random splits. At the original stride and full reference both intervals include zero. Changing the reference alone at step six leaves both lower limits positive. The original comparison changes the pool and spacing too. All four planned decisions stand.
 
 ### Both samples excluded at the original stride
 
