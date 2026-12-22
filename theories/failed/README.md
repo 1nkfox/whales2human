@@ -505,5 +505,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-756 · Uncertain continuation](hydrocue.md) | 491 then 187 decisions. Savings vs history for projection +0.61% / +0.14%, late motion −0.34% / −1.28%, recovery +2.02% / −5.20%. | Test continuation uncertainty on independently timed paired recordings. |
 | [T-796 · Predicting near full scale](crest-limit.md) | Against two earlier peaks, log crest gave .10048 and .17079 Brier loss. Adding just a flag for a near-full-scale second peak gave .08055 and .14728. | Test the flag on a different recording chain with acquisition settings and a physical saturation reference. |
 | [T-869 · Timing bounds](edge-tolerance.md) | ±0.5 ms allowed only a 56.48% guaranteed lower bound in Dominica, below 60%. | Obtain blind timing replicates before assuming an error scale. |
+| [T-1133 · After click five](long-partner.md) | The only third-source reference overlaps a neighbour. Allowing it leaves both timing rules at 1/4. | Obtain independent trios with both alternatives returning and verified source assignments. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

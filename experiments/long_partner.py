@@ -147,6 +147,24 @@ def next_source(a, marks):
     return None
 
 
+def reversal_check(a, recent, other):
+    """Post-score witnesses inside the two-pixel box. Absence is not a stability proof."""
+    rng = np.random.default_rng(20190326 + a.number)
+
+    def perturb(mark):
+        g = np.array(mark.gaps)
+        return np.log(g + rng.choice([-2, 2], (16384, len(g))))
+
+    x, y, z = map(perturb, (a, recent, other))
+
+    def advantage(sl):
+        return (np.abs(x[:, sl]-z[:, sl]) - np.abs(x[:, sl]-y[:, sl])).sum(axis=1)
+
+    opening = advantage(slice(4))
+    extended = opening + advantage(slice(-min(len(a.gaps)-4, 4), None))
+    return [bool(v.min() < 0 < v.max()) for v in (opening, extended)]
+
+
 def test(marks, cues, history):
     decisions = {}
     for a in cues:
@@ -167,6 +185,8 @@ def test(marks, cues, history):
         b = next_source(a, marks)
         print(a.number, "refs", refs, "picks", "".join(picks), "stable", stable,
               "next", b or "unresolved")
+        print("both choices witnessed under perturbation",
+              reversal_check(a, marks[refs[0]], marks[refs[1]]))
         if b is not None:
             scored += 1
             hits = [n+(k == b) for n, k in zip(hits, picks)]

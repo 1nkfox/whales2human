@@ -1513,3 +1513,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#531](https://github.com/DenisSergeevitch/whales2human/pull/531). No discovery changed. [Last ascent](theories/current/last-ascent.md) tests pressure as a reason to exclude a window. A later cross-date comparison found no acceleration advantage over pitch. The magnetic check reproduces 14.85 turns on 061c without establishing detachment. The corrected pressure and click grids keep both complete warning losses. The W02 flags and the #509 forecasts remain unchanged.*
 
+*Reviewed 2026-12-22 in [#1133](https://github.com/DenisSergeevitch/whales2human/pull/1133). No discovery changed. [T-1133](theories/failed/long-partner.md) had no isolated history with two alternative sources on 26 March 2019. The [fourth-click finding](discoveries/fourth-click.md) forecasts call length. This test asks which other source starts next.*

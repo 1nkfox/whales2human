@@ -867,6 +867,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#869](https://github.com/DenisSergeevitch/whales2human/pull/869) | [T-869](theories/failed/edge-tolerance.md) | Reuse [S01](#s01-dominica-dialogues) historical keys 1–4930 and [S782M](#s782m-mediterranean-dialects) dates, unit or area, click counts and intervals. Bound normalized edge alignment under timestamp shifts. No source rows redistributed. |
 | 2026-12-21 | @weals-theater · [#870](https://github.com/DenisSergeevitch/whales2human/pull/870) | [T-870](theories/current/edge-budget.md) | Reuse [S01](#s01-dominica-dialogues) historical keys with [S82R](#s82r-recording-identifiers) REC, and [S782M](#s782m-mediterranean-dialects) analyzed codas. Timing, dates and file groups for exact subsampling. No data redistribution. |
 | 2026-12-21 | @weals-theater · [#873](https://github.com/DenisSergeevitch/whales2human/pull/873) | [T-873](theories/current/shared-order.md) | Reuse [S01](#s01-dominica-dialogues) historical keys and [S782M](#s782m-mediterranean-dialects) Hellenic dates and positive click gaps. Permute shared target intervals and recompute reference matching. No raw rows shared. |
+| 2026-12-22 | @AlexVolkov31 · [#1133](https://github.com/DenisSergeevitch/whales2human/pull/1133) | [T-1133](theories/failed/long-partner.md) | [S1133G](#s1133g-mauritius-dialogue) · New read-off of GOPR4048 only. Tested timing after click five against openings and prior activity. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -5416,6 +5417,12 @@ count forecasts. Same tag as [#503](https://github.com/DenisSergeevitch/whales2h
 Training and rate checks reuse [S744C](#s744c-buzz-counts), also reading
 data/dswp/buzz_clicks.csv verified by the same manifest. No source data
 redistributed.
+
+## S1133G Mauritius dialogue
+
+Pascale Giraudet and Solène Besnehard, [Individual sperm whale coda characterization](https://cian.lis-lab.fr/wp-content/uploads/2026/02/individual-spermwhale-coda-characterization-Pascale-Giraudet.pdf#page=13), slides 13–14. [Archived PDF](https://web.archive.org/web/20260315020252/https://cian.lis-lab.fr/wp-content/uploads/2026/02/individual-spermwhale-coda-characterization-Pascale-Giraudet.pdf#page=13) captured 15 March 2026, PDF dated 11 December 2025. SHA-256 `d7d72431665fa01f52a395cb43787cb6db12732157dc3e6286a035a2f331a9ee`. Credit the authors for the plots and tentative classifications, and Longitude 181, Indian Ocean Marine Life Foundation, the Toulon CIAN team and collaborators for the fieldwork and analysis.
+
+[T-1133](theories/failed/long-partner.md) measures only `20190326_GOPR4048_caroline_emy_5C_codas.wav` as displayed in three overlapping panels, groups 406–430, Mauritius, 26 March 2019. No waveform used. Same deck as SM20 in [#785](https://github.com/DenisSergeevitch/whales2human/pull/785), different recording and date. The [earlier search](experiments/lead-runs/search.md) documents the retrieval problem. No open redistribution licence identified. Link only, with code and derived summaries. No slides, audio or original click tables included.
 
 ## Adding credit
 
