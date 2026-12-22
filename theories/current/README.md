@@ -179,5 +179,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-936 · Gap position and acceleration](motion-transfer-test.md) | The first gap beat unordered timing on only one of two omitted dates. Add new dates with synchronized motion and identified roles. |
 | [T-946 · Other numbered roles](role-transfer.md) | Pooling additional roles makes two forecasts testable and both lose to constants. Seek independent dates for the five sparse role 2 forecasts. |
 | [T-949 · Catch-up forecast](catch-up-forecast.md) | The catch-up shape gained only +0.003 nats per start on held-out dates (weak or mixed; exploratory). Within activity clusters −0.0007, a sign set by one tag-date. Freeze the score for new tags with same-cluster risk sets co-primary. |
+| [T-961 · Local contrasts](local-contrasts.md) | None of seven forecasts allows both cue and outcome to differ within the same recording on five dates without row reuse. Seek independent recordings with repeated opportunities. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

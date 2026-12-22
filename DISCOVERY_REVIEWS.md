@@ -1153,3 +1153,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#958](https://github.com/DenisSergeevitch/whales2human/pull/958). No discovery changed. On the printed drawings and clocks, the [Azores buzz test](theories/failed/azores-strokes.md) failed to beat the other whale’s own history on either date. The [22 December checks](experiments/azores-strokes/audit.md) show that moving both b clocks five minutes later reverses that comparison on 10 August. The buzz still loses to shared history there. No listener check or other progress level changes.*
 
+*Reviewed 2026-12-21 in [#961](https://github.com/DenisSergeevitch/whales2human/pull/961). No discovery changed. [Local contrasts](theories/current/local-contrasts.md) show a shortfall in dates with both cue and outcome variation. All seven questions remain open.*
+
