@@ -8,7 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
-| 2026-12-22 | @boris-timofeenko · [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599) | [T-1388 correction](theories/current/last-gap.md) | Same table of [S02](#s02-pacific-codas) as in #1388, now with 33 days whose call numbers start with letters. No new source and no source rows published. |
+| 2026-12-22 | @boris-timofeenko · [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599) | [T-1388 correction](theories/current/last-gap.md) | Same table of [S02](#s02-pacific-codas) as in #1388, now with 55 days whose call numbers start with letters. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1471](https://github.com/DenisSergeevitch/whales2human/pull/1471) | [T-1409 correction](theories/failed/weekend.md) | Same rows of [S28V](#s28v-caribbean-repertoires) as in #1409, now with 223 calls that have no `LocName` counted to Dominica by unit and day. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479) | [T-1479 First and last calls of a day](theories/failed/greeting.md) | Reuse catalogue order, dates, places, clan and type labels from Hersh et al. [S02](#s02-pacific-codas) and Hersh et al. [S782M](#s782m-mediterranean-dialects) (`clean` rows). Nine days that look sorted by click count are left out. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1449](https://github.com/DenisSergeevitch/whales2human/pull/1449) | [T-1449 From words](experiments/from-words/README.md) | Rebuild W01 to W04 from the inputs of the launch: [S01](#s01-dominica-dialogues) dialogues and `DominicaCodas.csv`, [S02](#s02-pacific-codas), [S03](#s03-galapagos-codas), 27 [S04](#s04-may-recordings) worksheets, [S05](#s05-birth-encounter) annotations and [S06](#s06-depth-and-posture) depth for the 2014 and 2015 tags. The credits and terms of those entries apply. No new source. Published are programs, counts and row numbers, no source rows. |
@@ -1503,7 +1503,7 @@ The paper's contribution statement credits Shane Gero and the Dominica Sperm Wha
 
 [OSF project](https://osf.io/ae6pd/) · [Pacific table, version 2](https://osf.io/download/9hwmj/?version=2) · [Data dictionary and correction](https://osf.io/download/2jhd4/). We use the intervals for all eligible rows in `pacific_coda_data.csv`, including longer sequences outside the paper's main classification. SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`. The archive's November 2022 correction concerns duration. We sum the intervals ourselves. No separate dataset license was apparent in the project metadata. Retrieve from OSF.
 
-**Before use:** `coda_number` is text. 3,077 dated calls on 33 days with 20 calls or more, and some shorter days, have a prefix such as `TON0001` or `WatGal001`. Reading the column as a number drops them ([#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479), [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599)).
+**Before use:** `coda_number` is text. 3,077 dated calls on 55 days have a prefix such as `TON0001` or `WatGal001`. Reading the column as a number drops them ([#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479), [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599)).
 
 ## S03 Galapagos codas
 

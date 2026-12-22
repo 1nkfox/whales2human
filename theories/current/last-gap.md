@@ -24,7 +24,7 @@ This describes how calls are built. It does not show that the ending carries a m
 
 A second program with ranks and medians gives the same answers to L1, L3 and L4. A third reading gives +.32 and −.02 for L5. Leaving out the commonest call type in each sea changes no answer.
 
-**Corrected after the merge.** The programs had lost 3,077 Pacific calls on 33 days, because their catalogue numbers start with letters (`TON0001`). They are back, and the Pacific figures above include them. Before, L1 had 17 dates and p = .004, and L4 had 28 dates, +.20 and p = .002 ([first output](../../experiments/last-gap/results/first/)). No answer changes. The loss was found by the readers of [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479).
+**Corrected after the merge.** The programs had lost 3,077 Pacific calls on 55 days, because their catalogue numbers start with letters (`TON0001`). They are back, and the Pacific figures above include them. Before, L1 had 17 dates and p = .004, and L4 had 28 dates, +.20 and p = .002 ([first output](../../experiments/last-gap/results/first/)). No answer changes. The loss was found by the readers of [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479).
 
 ## A habit or a passing state?
 
