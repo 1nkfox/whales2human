@@ -157,3 +157,195 @@ The second parser independently regenerated all 1,201 assignments
 and matched flags and all three count-proxy contrasts. A first
 module invocation for May failed at import, corrected before scoring.
 No thresholds changed.
+
+The rotation diagnostic initially displayed original raw totals beside
+the rotated estimate. The display now uses the rotated labels too.
+The estimated contrast and all primary results were unchanged.
+
+## Does the pause help forecast the number of clicks?
+
+**Retire the fixed odds adjustment.** The descriptive difference was
+large in the early recordings. It almost disappeared on later dates.
+The specific forecast improved on both May dates and on one day from
+another clan, but increased average error in both EC1 panels. This
+leaves the size, stability and origin of any association open.
+
+### From a frequency difference to a prediction
+
+Consider two annotated series of five clicks from role B with a
+four-click series from role A in between. The outcome is a repeat
+even though A used a different count. If B instead returns with
+four clicks, that is a miss for repetition. Neither outcome by itself
+identifies a message. Local roles may group different individuals.
+
+We knew the preceding tables before committing the [count test](return-identity-plan.md#does-the-count-result-improve-a-forecast-2026-12-22)
+at f02ce6972. This test uses every eligible return, including those
+without a matching short or long comparison. It asks what we can
+predict **once a return has started**. It cannot tell us whether B
+will return. Unlike [#225](https://github.com/DenisSergeevitch/whales2human/pull/225)
+and [#1159](https://github.com/DenisSergeevitch/whales2human/pull/1159),
+the predictors concern elapsed time since B and the latest completed
+intervening series. There is no overlap requirement or forecast of
+the pause itself.
+
+At B's first marked click, use three yes/no observations.
+
+1. Did B previously produce five clicks?
+2. Did that count repeat B's count one series earlier? Require that
+   earlier series to have ended by the previous B start and begun
+   within the preceding 60 seconds. Code missing history as no.
+3. Did the latest eligible A match B's previous count?
+
+For each of the eight combinations estimate p = (repeats + 1) /
+(returns + 2) using all eligible training returns. Hold out the whole
+date for each early prediction. For every other date use only the
+seven early dates. After 10–60 seconds reduce the odds by half, giving
+q = p / (2 − p). A baseline probability of 80% therefore becomes
+66.7%. Below ten seconds keep p. Average squared probability error
+(Brier loss) on the changed forecasts within each date and then
+equally over dates. Lower is better. No fitted cutoff or penalty.
+
+| Source and panel | Marks / clicks / recording keys | Eligible keys | Short repeats | Long repeats | Long Brier p → q |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S19A early EC1 | 2,462 / 14,020 / 101 | 58 | 669/830 | 98/156 | .142980 → .144162 |
+| S19A later EC1 | 589 / 3,294 / 42 | 26 | 161/201 | 11/14 | .128876 → .137253 |
+| S04 May | 483 / 2,711 / 15 | 15 | 121/166 | 13/24 | .172869 → .154918 |
+| S19A EC2 | 134 / 659 / 14 | 8 | 18/29 | 4/13 | .272837 → .199161 |
+
+A key is a recording within a view or a worksheet. Counts use S19A
+nClicks or the number of timestamps per S04 row. The EC1 exclusions
+are above. In May, 35 marks lacked a recent B, 11 had unusable B
+history and 247 lacked A. On 12 April 2016 (103a), 27 lacked recent B
+and 65 lacked A. That date was excluded from the EC1 comparison.
+Its metadata and related work were known, its score here was unseen.
+All 1,433 eligible returns had counts. The rule changed 207 forecasts.
+
+### Where the rule worked and where it failed
+
+| Date | Long repeats | Baseline | Half odds | Gain |
+| --- | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 3/7 | .18405 | .17906 | +.00499 |
+| 2014-04-24 | 1/1 | .02461 | .07354 | −.04894 |
+| 2015-03-02 | 55/97 | .25289 | .23795 | +.01494 |
+| 2015-03-19 | 11/16 | .16410 | .14361 | +.02049 |
+| 2015-03-26 | 14/20 | .16476 | .14316 | +.02160 |
+| 2015-03-31 | 14/15 | .06748 | .08765 | −.02017 |
+| 2015-04-01 | 2/2 | .01584 | .04926 | −.03342 |
+| 2015-04-10 | 6/7 | .02445 | .04109 | −.01664 |
+| 2016-04-24 | 1/2 | .43927 | .42846 | +.01082 |
+| 2016-05-12 | 2/3 | .03593 | .03020 | +.00574 |
+| 2018-05-20 | 8/14 | .15602 | .12491 | +.03111 |
+| 2018-05-23 | 5/10 | .18972 | .18492 | +.00479 |
+| 2016-04-12 (EC2) | 4/13 | .27284 | .19916 | +.07368 |
+
+No long return on 2014-04-29, 2015-04-07 or 2016-05-13.
+The planned minimum coverage was met. Neither EC1 panel reached
+the required .005 mean gain. Whole-date sign flips in the improvement
+tail give 35/64 early, 13/16 later, 1/4 May and 1/2 EC2. These are
+symmetry references with very few dates, shared training and possibly
+repeated animals. They cannot establish that the rule is harmful.
+
+On S19A row 3404, following five clicks from both B and A, B repeated
+five. The update reduced its probability from 43/51 to 43/59.
+On row 3099, B switched from five to four after A produced four.
+Reducing 31/42 to 31/53 helped. These examples were chosen after scoring.
+
+### Attempts to explain away the difference
+
+**Which day carries the result?** March 2 supplies 97 of 156 early
+long returns. Pooling early events gives .210105 → .197974. Equal
+dates reverse the sign. Dropping any one supported day gives mean
+gain from −.00574 to +.00837 early, −.01478 to −.00003 later and
++.00479 to +.03111 in May. The single 2014-04-24 return has as
+much weight as March 2 in the primary score. Pooling the later
+events still gives .084943 → .095263. The choice of weighting
+changes what generalization we can defend.
+
+**Does A help?** On all returns, adding A's agreement with the last B
+to B's history alone gives .11533 → .11464 early, .10385 → .10498
+later, .18815 → .18687 in May and .25683 → .25322 on EC2. With the
+long adjustment the corresponding scores are .11467 → .11406,
+.10442 → .10521, .18575 → .18479 and .23274 → .23041. The later
+comparison again fails. A's count can reflect shared activity.
+
+**Could the available counts alone explain repetition?** Within each
+recording and B role require at least two returns per pause class.
+Keep B's prior count fixed at each position and permute the target
+counts within class. The expected probability of a match at a position
+is the fraction of targets carrying that prior count. Subtract this
+reference from the observed repetition rate, then compare long minus
+short as above. This is a retrospective diagnostic. It breaks adjacency
+but also breaks trends within the recording and can reuse a series
+as both a target and a later predictor.
+
+| Panel | Supported returns / dates | Excess repetition, long minus short | Exclude self as decoy |
+| --- | ---: | ---: | ---: |
+| Early | 618 / 5 | −9.15 points | −10.79 points |
+| Later | 9 / 1 | 0 | 0 |
+| May | 69 / 2 | −20.99 points | −29.99 points |
+| EC2 | 5 / 1 | 0 | 0 |
+
+The last column was added after scoring (3e75a67da). It removes the
+observed target from its own reference distribution. On later dates
+only nine returns from 100b survive, all perfect repeats even after
+permutation. The EC2 control also has no contrast. The control
+cannot distinguish explanations there.
+
+**Which assignments matter?** Gains below keep training fixed.
+
+| Evaluation subset | Early | Later | May | EC2 |
+| --- | ---: | ---: | ---: | ---: |
+| Primary | −.00118 | −.00838 | +.01795 | +.07368 |
+| Drop ongoing competitors | −.00206 | −.00838 | +.01820 | +.08087 |
+| Drop disputed worksheets | −.00118 | −.00838 | +.03363 | +.07368 |
+| Drop sw061b00 | +.00229 | −.00838 | +.01795 | +.07368 |
+| B role 1 only | +.00847 | −.09175 | +.06640 | +.08794 |
+| Other marks 100 ms earlier | −.00187 | −.01515 | +.01795 | +.07368 |
+| Other marks 100 ms later | −.00163 | −.00519 | +.01795 | +.07368 |
+| Ignore unknown endings as cues | +.00328 | −.00838 | +.01795 | +.07368 |
+
+The last row is a post-score check. Retrospective filtering of
+incomplete histories can affect the answer. Allowing another completed
+cue when an intervening mark lacks an ending adds eight early long
+cases. Neither version passes the rule. Hiding later starts, the
+target's duration and gaps, and the eventual endings of ongoing
+calls leaves the same prior B, A and pause class on all retained
+returns. This check assumes known onset and local role. It cannot
+validate real-time source assignment or remove selection by annotation.
+
+### Reproduce the count test
+
+Use the same external inputs as above. The pinned S01 catalogue is
+[DominicaCodas.csv](https://github.com/Project-CETI/sw-combinatoriality/blob/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv).
+Keep the [S04 worksheets](../SOURCES.md#s04-may-recordings) under
+S04 with names from [inputs.sha256](inputs.sha256). Input rights
+remain with the original teams. See the ledger for publication
+and repository terms. Separate data permissions are unclear.
+No external code, recordings or source rows included.
+
+Run from the repository root with Python 3.14.11 and xlrd 2.0.2.
+Set D to the external input directory. The two output files stay there.
+
+```sh
+python -I experiments/return_identity.py "$D" --rows > "$D/identity-results.txt"
+python -m experiments.return_count "$D"
+python -m experiments.return_count "$D" --prefix
+python -m experiments.return_count "$D" --rows > "$D/count-rows.txt"
+python -I experiments/return_identity_check.py "$D" "$D/identity-results.txt" --may "$D/count-rows.txt"
+```
+
+The case lines list view, recording, target row, previous B row,
+A row, long flag, repeat flag, baseline probability and adjusted
+probability. Each miss can be inspected directly. The separate
+Decimal implementation reads the inputs again and reconstructs
+the cells and odds. Expect 'verified prefixes 1433' and 'verified
+forecasts 1433 long 207'. During extension, including EC2 in the
+earlier EC1-only streak diagnostic caused a missing-key error.
+Restricting the streak diagnostic to EC1 restored the original table.
+Both implementations were written by the same agent.
+
+A useful next test would score this unchanged rule on multiple new
+dates with individually localized roles and documented recording
+coverage, balancing dates and reporting event-weighting alongside.
+Measure prior movement and compare the same pause with and without
+an intervening series where coverage supports that distinction.

@@ -140,7 +140,7 @@ def show(name,rows,mode='primary'):
     contrasts,used,w,l = estimate(rows,mode)
     mixed = [e for e in rows if e.b.row in used]
     def counts(rs):
-        return [(sum(e.b.ident for e in rs if e.long==bit),
+        return [(sum(e.rotated if mode=='rotate' else e.b.ident for e in rs if e.long==bit),
                  sum(e.long==bit for e in rs)) for bit in (True,False)]
     def avg(d):
         return round(100*float(mean(d)),4) if d else None
