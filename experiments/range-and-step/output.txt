@@ -39,3 +39,7 @@ $ recount.py D
 45 stretches, 30 blocks, 99 clocks, 27 with depth
 range 199 to 2379 m, median 867, least change 2038 m
 Spearman -0.11, p 0.333
+
+$ no_names.py D
+50 stretches in 31 blocks, no names used: 2302 clocks fit
+range changes by at least 2028 m over the day, 1461 m without any one block

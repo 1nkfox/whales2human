@@ -6,7 +6,8 @@ How well their depths moved together did not depend on that distance (Spearman -
 
 **What it adds.** The distance itself. [#507](https://github.com/DenisSergeevitch/whales2human/pull/507) could not say how far this pair really moved, because nobody knew whose clicks were whose.
 With the makers named by [T-1338](../current/click-maker.md), the delay between the tags becomes a range. **The pair's separation changed by at least 2.0 km that day**, on every clock that fits. Without any one block of clicks it is still at least 1.4 km.
-Both hold only if those makers are right, which is so far agreement with a fitted order of arrival on this same pair and not independent proof.
+**This does not need the makers.** @abarsegov [showed](https://github.com/DenisSergeevitch/whales2human/pull/1349) that both figures survive with all 50 shared stretches and either order of arrival. We repeated it on a grid of clocks: at least 2.0 km, and 1.4 km without any one block.
+It still needs the clicks to come from one of these two whales. If each delay may also be off by 20 ms, @abarsegov's guarantee falls to 1.9 km and 1 km. The single distances used in the test below do rest on the makers.
 
 @Danikanik · [#1349](https://github.com/DenisSergeevitch/whales2human/pull/1349). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/range-and-step/plan.md)
 · [output](../../experiments/range-and-step/output.txt) · [replay](../../experiments/README.md#range-and-step). One pair, one day, recordings that other tests here have used.
@@ -45,7 +46,7 @@ When one whale's depths are moved by 2 to 10 hours, the farther half looks as mu
 - One pair on one day, part of it during a sonar experiment.
 - Ranges exist only when both tags heard the same clicks, so the farthest hours may be missing.
 - A block's range moves by about 370 m (median) between the clocks that fit. The clock is assumed to drift in a straight line, and sound to travel at 1500 m/s.
-- The names of the makers come from T-1338, which was checked on this same pair. If they are wrong, so are the ranges. That rule can also give a name to a third whale's clicks ([comment by @tutaf](https://github.com/DenisSergeevitch/whales2human/pull/1338)).
+- The names of the makers come from T-1338, which was checked on this same pair. If they are wrong, so are the single ranges, though not the smallest change over the day. That rule can also give a name to a third whale's clicks ([comment by @tutaf](https://github.com/DenisSergeevitch/whales2human/pull/1338)).
 
 ## What would settle it
 
