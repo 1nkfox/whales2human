@@ -292,6 +292,32 @@ def scope(scores, tags, name):
           "common cap", tight[1], "%.9f" % float(tight[1]), "at", tight[0])
 
 
+def scope_tests(scores, api):
+    rows = [v for v in scores.values() if v.issue.tag in api.LATER]
+    w = weights(rows)
+    first = sum(v.r*k for v, k in zip(rows, w))
+    second = sum(v.r**2*k for v, k in zip(rows, w))
+    caps = sorted((ambiguity(v.law)[0], v.issue.key) for v in rows if v.issue.present)
+    # Retrospective exact certificate. At most nine exceptions implies z <= lo.
+    lo, hi = caps[9][0], F(51, 1000)
+    assert 0 < lo < hi < caps[10][0] and caps[9][1][0] == "115b"
+    upper = lo*first - lo**2*second/(2*(1+lo))
+    lower = hi*first - hi**2*second/(2*(1-hi))
+    assert first - lo*second/(1-lo) > 0 and upper < F(1, 1000) < lower
+    violations = [k for z, k in caps if z < hi]
+    print("rational bounds", lo, float(upper), hi, float(lower), "exceptions",
+          len(violations), "calls", len({k[:3] for k in violations}))
+    # Hindsight counterexample to dropping the common-strength constraint.
+    for title, tags in (("primary", api.LATER), ("omit", set(api.LATER)-{"115b"}), ("May", api.MAY)):
+        sample = [v for v in scores.values() if v.issue.tag in tags]
+        gains = []
+        for v in sample:
+            z = F(1, 22) if v.law.p[8] == F(1, 89) else F(1, 44)
+            assert not v.issue.present or z <= ambiguity(v.law)[0]
+            gains.append(log1p(float(z*v.r)))
+        print("variable strength", title, "%.12f" % avg(gains, weights(sample)))
+
+
 def episode_check(api):
     """Independent clocks can predict each other after conditioning on nomination."""
     examples = []
@@ -315,14 +341,33 @@ def episode_check(api):
           [(c.early, gap) for c, gap in examples])
 
 
-def joint_limit(scores, tags):
+def joint_limit(scores, tags, name):
     rows = [v for v in scores.values() if v.issue.tag in tags]
     max_strength = min(ambiguity(v.law)[0] for v in rows if v.issue.present)
     derivative = sum(v.r*w for v, w in zip(rows, weights(rows)))
     # Uniform log(1+x) <= x bound on the entire selection-compatible range.
     upper = max(F(0), derivative*max_strength)
-    print("selection-compatible later upper bound", max_strength, "%.10f" % float(upper),
+    print(name, "selection-compatible upper bound", max_strength, "%.10f" % float(upper),
           "strictly below goal", upper < F(1, 1000))
+    w = weights(rows)
+    caps = sorted((ambiguity(v.law)[0], v.issue.key) for v in rows if v.issue.present)
+    # Check the first boundary, then the first passing boundary. For positive
+    # derivative at a boundary, concavity puts every earlier gain below it.
+    for i, (z, key) in enumerate(caps):
+        if i and z == caps[i-1][0]:
+            continue
+        d = sum(k*v.r/(1+z*v.r) for k, v in zip(w, rows))
+        x = avg([log1p(float(z*v.r)) for v in rows], w)
+        if i == 0 or x >= .001:
+            print(name, "cap, incompatible, gain, derivative", z, i, "%.12f %.12f" % (x, float(d)))
+        if x >= .001:
+            assert d > 0
+            if i:
+                prev, last = caps[i-1]
+                before = avg([log1p(float(prev*v.r)) for v in rows], w)
+                print("previous", prev, last, "%.12f" % before)
+                assert before < .001 < x
+            break
 
 
 def check(api):
@@ -360,7 +405,9 @@ def main():
     for name, tags in api.PANELS.items():
         scope(scores["main"], tags, name)
     scope(scores["main"], api.LATER+api.MAY, "later+May")
-    joint_limit(scores["main"], api.LATER)
+    for name in ("later", "ba", "ab", "bb"):
+        joint_limit(scores["main"], api.PANELS[name], name)
+    scope_tests(scores["main"], api)
     a, b = intervals["later"], intervals["May"]
     print("common strength reaches .001", bool(a and b and max(a[0], b[0]) <= min(a[1], b[1])))
 
