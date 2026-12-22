@@ -737,3 +737,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#615](https://github.com/DenisSergeevitch/whales2human/pull/615). No discovery changed. [T-615](theories/failed/raw-ipi.md) missed the worksheet IPI target on both May dates. Different pulse choices remain possible, and this comparison does not resolve the two-recorder discrepancy. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#617](https://github.com/DenisSergeevitch/whales2human/pull/617). No discovery changed. [T-617 Vertical rate gap](theories/failed/gap-shrink.md) lost to movement and buzz history on all four pairs.*
+

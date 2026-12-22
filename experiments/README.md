@@ -14570,3 +14570,24 @@ absolute errors in ms for own, other and fixed estimates, then
 odd-even agreement with own and other rows. Single-file omission
 ranges are columnwise. The unclipped block recomputes matches.
 
+## T-617 Speed gap
+
+[Plan](gap-shrink-plan.md) · [Report](../theories/failed/gap-shrink.md).
+Download the pinned [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+Supplementary_data.Rdata outside the repository. Use Python 3.14.7.
+
+```sh
+python -m pip install rdata==1.0.0 numpy==2.5.5 pandas==3.1.2
+python -I experiments/gap_shrink.py ../Supplementary_data.Rdata --rows
+```
+
+Expect numeric timestamps (POSIX class warnings), 17,710 archive rows,
+1,755 cases, mean gain -0.009091 and 268/499 rotations at least as good.
+Lag counters use tenths of seconds, second minus first. Cases give group,
+one-based boundary rows (positive tag first, otherwise listed order), flag,
+older, current and future rate gaps, second animal contribution, history
+and augmented absolute errors in m/min. The post-review summary
+gives contribution counts in both tag orders. For two-zero windows
+the first tag gives 555 positive contributions directly or 559 by
+subtraction, both 549 above 1e-9 m/min. No manual selection.
+
