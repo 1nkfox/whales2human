@@ -1874,6 +1874,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1123](https://github.com/DenisSergeevitch/whales2human/pull/1123). No discovery changed. [T-1123](theories/failed/coda-1123.md) All targets were planted. The known pulse, noiseless prior, paired cutoffs and reused components cannot establish natural audibility or a rate of missed biological events.
 
+2026-12-22 · @weals-theater · [#1491](https://github.com/DenisSergeevitch/whales2human/pull/1491). No discovery changed. [T-1491](theories/failed/coda-1491.md) The added gap sometimes improved forecasts for B and sometimes hurt. Predicting A’s own break or joint order gave larger mean gains. The original annotated endpoint cannot be checked here.
+
 *Reviewed 2026-12-21 in [#629](https://github.com/DenisSergeevitch/whales2human/pull/629). No discovery changed. Adding a buzz to the [layer crossing forecast](theories/failed/layer-pass.md) raised error and reception is unverified.*
 
 2026-12-22 · @weals-theater · [#1110](https://github.com/DenisSergeevitch/whales2human/pull/1110). No discovery changed. [T-1110](theories/failed/coda-1110.md) The buzz update lost to shared history, B’s history and the older flag across four held-out experiments.
@@ -1947,6 +1949,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#769](https://github.com/DenisSergeevitch/whales2human/pull/769). No discovery changed. The [first-label estimator](theories/current/dayvoice.md) compares two disjoint samples on the same tagged whale and date. Two named wearers recur, too few to separate day and wearer effects. It has no identified listener, time order or subsequent behavior.*
 
 2026-12-22 · @weals-theater · [#1389](https://github.com/DenisSergeevitch/whales2human/pull/1389). No discovery changed. [T-1389](theories/current/coda-1389.md) Local duration rank in already used dialogue annotations lacks a supported May test. No identifiable listener or reaction established.
+
+2026-12-22 · @SeiOkami · [#1496](https://github.com/DenisSergeevitch/whales2human/pull/1496). No discovery changed. [T-1389](theories/current/coda-1389.md#when-the-roles-reverse-onset-order) compares longer role with longer position in reversed S01 exchanges. Six strict reversals were below the planned minimum.
 
 *Reviewed 2026-12-21 in [#772](https://github.com/DenisSergeevitch/whales2human/pull/772). No discovery changed. [Two protocols on the same clock](theories/current/ipiclock.md) · A repeated time key cannot establish an acoustic source or change an existing biological finding.*
 
