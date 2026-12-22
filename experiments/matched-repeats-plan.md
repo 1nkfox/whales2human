@@ -1,4 +1,4 @@
-# T-1646 · When a whale copies the other's coda type, does the other repeat it?
+# T-NEW · When a whale copies the other's coda type, does the other repeat it?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [matched_repeats.py](matched_repeats.py), committed with this plan.
 

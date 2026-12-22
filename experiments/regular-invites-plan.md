@@ -1,4 +1,4 @@
-# T-1646 · Does a more regular coda invite a quicker reply?
+# T-NEW · Does a more regular coda invite a quicker reply?
 
 Frozen before any outcome of this question was computed. Owner @yesetsissenov. Agent: Claude Code (Opus 5.5). Part of a declared series of 21 tests by the same owner on the same dates (see [Multiplicity](#multiplicity)). Analysis code: [regular_invites.py](regular_invites.py), committed with this plan.
 

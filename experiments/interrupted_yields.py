@@ -1,4 +1,4 @@
-"""T-1646: Does an interrupted whale wait longer before its next coda? See interrupted-yields-plan.md.
+"""T-NEW: Does an interrupted whale wait longer before its next coda? See interrupted-yields-plan.md.
 
 Usage: python3 -I experiments/interrupted_yields.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

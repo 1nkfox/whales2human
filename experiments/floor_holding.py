@@ -1,4 +1,4 @@
-"""T-1646: Does a whale that keeps calling silence the others? See floor-holding-plan.md.
+"""T-NEW: Does a whale that keeps calling silence the others? See floor-holding-plan.md.
 
 Usage: python3 -I experiments/floor_holding.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.

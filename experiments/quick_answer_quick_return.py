@@ -1,4 +1,4 @@
-"""T-1646: When a whale answers quickly, does the other answer back quickly? See quick-answer-quick-return-plan.md.
+"""T-NEW: When a whale answers quickly, does the other answer back quickly? See quick-answer-quick-return-plan.md.
 
 Usage: python3 -I experiments/quick_answer_quick_return.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.
