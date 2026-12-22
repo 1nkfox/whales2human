@@ -1708,6 +1708,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#803](https://github.com/DenisSergeevitch/whales2human/pull/803). No discovery changed. [Local spectral order](theories/current/spectral-rank.md) held as a within-receiver comparison on two dates. The sound path remains unresolved. No new pattern stage check or caller assignment.*
 *Reviewed 2026-12-21 in [#838](https://github.com/DenisSergeevitch/whales2human/pull/838). No discovery changed. [Three spectral forecasts](theories/current/spectral-forecast.md) failed to clear every guard. These are receiver measurements without listener evidence.*
 *Reviewed 2026-12-21 in [#918](https://github.com/DenisSergeevitch/whales2human/pull/918). No discovery changed. [W02 measurement check](discoveries/dive-measurement.md) kept all five disagreements under the tested pressure shifts. Two second views also preserve the March 31 classes. [Two exchanges](discoveries/dive-overlap.md) can produce a tie. Pulse intervals favor the original grouping. No verified target audio or new encounter. The progress bar stays put.*
+
+2026-12-22 · @weals-theater · [#1261](https://github.com/DenisSergeevitch/whales2human/pull/1261). No discovery changed. [T-1261](theories/current/coda-1261.md) The form average improved in both Mediterranean regions. The Balearic comparison reversed without 2019 and under call weighting. Reused catalogue labels could shape variation.
+
 *Reviewed 2026-12-21 in [#967](https://github.com/DenisSergeevitch/whales2human/pull/967). No discovery changed. [Gap distributions](theories/failed/gap-domains.md) did not transfer reliably to either May recording date.*
 
 2026-12-22 · @weals-theater · [#1252](https://github.com/DenisSergeevitch/whales2human/pull/1252). No discovery changed. [T-1252](theories/failed/coda-1252.md) Observation policy only. Provisional alerts cannot establish that B received a particular sound.
@@ -1971,6 +1974,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) by @rtalyutin. No discovery changed. The [follower comparison](theories/current/follower-age.md) split 9 to 8 on 19 disagreements with turn order. Two qualifying dates cannot establish a delay effect.*
 
 2026-12-22 · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) · No discovery changed. [T-1259 · Buzz time](theories/failed/buzz-seconds.md) missed the 1% minimum on both reused pairs, even with a separate weight chosen in hindsight. No listener check passed. [Replay](experiments/buzz-seconds/README.md).
+
+*Reviewed 2026-12-22 in [#1263](https://github.com/DenisSergeevitch/whales2human/pull/1263). No discovery changed. [A joint forecast of feeding buzzes and extra strokes](theories/failed/buzz-stroke-coincidence.md) lost on three of four reused pairs and the small improvement for both events alone disappeared without the largest pair. No verified arrival or listener response. The progress bar is unchanged.*
 
 
 *Reviewed 2026-12-22 for [#1288](https://github.com/DenisSergeevitch/whales2human/pull/1288). No discovery changed and the progress bar is unchanged. A published [2.08× faster reply](theories/failed/turn-speed.md) comes out at 2.05× with every reply removed.*
