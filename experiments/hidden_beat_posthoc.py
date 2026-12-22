@@ -1,9 +1,11 @@
-"""Usage: python3 -I experiments/hidden_beat_posthoc.py DATA_DIR [--companions [--procs N] | --figure]
+"""Usage: python3 -I experiments/hidden_beat_posthoc.py DATA_DIR [--companions [--procs N] | --runs | --figure]
 
 Descriptions added to T-1315 after its plan was frozen: near codas on the beat by tag, by date and for other windows;
 whether the silence remains without them. DATA_DIR is the one of miscredit.py. --figure draws hidden-beat.svg: where
 hidden codas of the wearer, far codas and near codas lie between two codas of the wearer. --companions implements the
 plan's amendment: how often the readings mislead if other whales fall onto the wearer's beat more often than by chance.
+--runs repeats the count so that wrong labels in a row are found too: the neighbours of a coda are then taken from the
+codas of the wearer and of its own kind (near or far) together.
 """
 
 import argparse
@@ -96,6 +98,42 @@ def own_places(tag):
             if not np.isnan(beat):
                 out.append(((s[i] - s[i - 1]) / beat, (s[i + 1] - s[i]) / beat))
     return np.array(out).reshape(-1, 2)
+
+
+def in_line(tag, far):
+    """Clear codas of one kind with a known beat, and how many of them are one usual interval away from both neighbours,
+    if the wearer's codas and the codas of this kind are taken together."""
+    s, e, b, o = tag.start, tag.end, tag.bout, tag.others[tag.far == far]
+    if len(s) < 2 or not len(o):
+        return 0, 0
+    i = np.searchsorted(s, o[:, 0], "right") - 1
+    k = np.flatnonzero((i >= 0) & (i < len(s) - 1))
+    i = i[k]
+    beat = hb.usual(s, b)[i]
+    clear = (b[i] == b[i + 1]) & (e[i] < o[k, 0]) & (o[k, 1] < s[i + 1]) & ~np.isnan(beat)
+    every, x, beat = np.sort(np.concatenate((s, o[:, 0]))), o[k[clear], 0], beat[clear]
+    n = np.searchsorted(every, x)
+    parts = (
+        np.column_stack((x - every[np.maximum(n - 1, 0)], every[np.minimum(n + 1, len(every) - 1)] - x)) / beat[:, None]
+    )
+    return len(x), int(on(parts).sum())
+
+
+def runs(cohorts):
+    print("== Codas one usual interval away from both neighbours, among the wearer's and their own kind together")
+    rng = np.random.default_rng((mc.SEED, 9))
+    total = lambda tags, far: np.sum([in_line(t, far) for t in tags], 0)
+    words = lambda x: f"{x[1]} of {x[0]} ({100 * x[1] / max(x[0], 1):.1f}%)"
+    for name, tags in cohorts.items():
+        print(f"  {name}, real: near {words(total(tags, False))}, far {words(total(tags, True))}")
+        for run in (1, 2, 3):
+            for share in (0, 0.05, 0.1, 0.2) if run == 1 else (0.05, 0.1, 0.2):
+                some = [mc.world(tags, rng, share=share, joins=0.39, run=run)[0] for _ in range(100)]
+                a = [100 * np.divide(*total(w, False)[::-1]) for w in some]
+                b = [100 * np.divide(*hb.share(w, False)[::-1]) for w in some]
+                print(
+                    f"  {name}, {100 * share:.0f}% wrong labels in runs of {run}: near {np.median(a):.0f}% ({np.percentile(a, 5):.0f}-{np.percentile(a, 95):.0f}); by the plan's measure {np.median(b):.0f}% ({np.percentile(b, 5):.0f}-{np.percentile(b, 95):.0f})"
+                )
 
 
 def on(x, window=hb.BEAT):
@@ -193,11 +231,14 @@ def main():
     ap.add_argument("data", type=Path)
     ap.add_argument("--figure", action="store_true")
     ap.add_argument("--companions", action="store_true")
+    ap.add_argument("--runs", action="store_true")
     ap.add_argument("--procs", type=int, default=1)
     args = ap.parse_args()
     cohorts = mc.load(args.data)
     if args.figure:
         return figure(cohorts["S19A"])
+    if args.runs:
+        return runs(cohorts)
     if args.companions:
         return companions(cohorts, args.procs)
     describe(cohorts)
