@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1512 · When silence in a tag table means silence](covered-calls.md) | In exchanges annotated on both tags, calls of a close whale that overlap the wearer's own are listed (30 of 30, 15 overlaps in four runs, starts within 0.4 s). Away from listed calls an empty table says nothing, at any depth: annotation is often missing. |
 | [T-1507 · Codas off California](california-codas.md) | Not shown. Nine blind-marked leads in 33 hours, at most two in one encounter. A second reader accepted 19 and would count two encounters. Listen to encounter 63 first. |
 | [T-1572 · Caller depth from one coda](caller-depth.md) | The same codas recorded by the caller's tag and by a distant receiver on new dates, to test whether the depth cue reaches a listener. |
 | [T-1487 · At the surface, whole exchanges are missing from the tag tables](deaf-surface.md) | The table of a tag at 0 to 0.5 m lists 10% of the calls that a second tag lists, against 95 to 97% at 2 to 200 m, for pairs of tags that share five calls or more. Six empty exchanges hold nearly all of the loss, so annotation is often missing there. Cause open. This made a false link of calls and movement with p = .0001. Leave surface moments out of both sides of a comparison. |
