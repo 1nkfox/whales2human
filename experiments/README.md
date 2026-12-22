@@ -41820,3 +41820,19 @@ python3 -I -B experiments/rhythm_evidence.py "$D" --power --detail
 
 The [historical check](rhythm-evidence-history.md) gives 4,109 donors and a Brier advantage of .001655 over the 50 ms timing control. Expect 1,471 earlier and 269 later episodes, plus 87 on the EC2 date. The earlier concentration limit fails. Without flags the last script prints exposure, divergence and classification diagnostics. Add `--power` for the [optimal power calculation](rhythm-evidence-power.md). Primary intervals in hundred-millionths are 21075502 to 21119275 and 15041956 to 15074319. Add `--detail` for concentration, sign and mark-free windows examined after the gate failed.
 
+## T-1747 Vowel length
+
+[Result](../theories/current/vowel-length.md) · [Plan](vowel-length-plan.md) · [Expected output](vowel-length-output.txt)
+
+Keep the inputs outside the checkout in `D`: `S19A/retag.csv` (the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table), `S58B/codamd.csv` and `S58B/codasp.csv` ([S58B](../SOURCES.md#s58b-spectral-labels) at revision `be751b87`) and eight [S06](../SOURCES.md#s06-depth-and-posture) `prh10.mat` files in `S06/`. The programs check every file they read against [vowel-length.sha256](vowel-length.sha256). Python 3.12 with NumPy, SciPy and, for the second program, pandas. No manual steps.
+
+```sh
+python -I experiments/vowel_length.py "$D" control   # made-up lengths, 15 s
+python -I experiments/vowel_length.py "$D" score1    # labels, days, depth, 3 min
+python -I experiments/vowel_length.py "$D" score2    # two lengths of i, 30 s
+python -I experiments/vowel_length_after.py "$D"     # checks added after the score
+python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
+```
+
+Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes. The checks after the score give −0.0699 s with log depth and 29 codas credited twice.
+
