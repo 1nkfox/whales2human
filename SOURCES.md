@@ -389,6 +389,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @lazarevtill · [PR #300](https://github.com/DenisSergeevitch/whales2human/pull/300) | [T-300](theories/failed/buzz-level.md#azores-buzzes-attributed-to-other-whales) | Check [S300N](#s300n-azores-buzz-labels) label totals and tag dates against [S300T](#s300t-time-and-depth-at-clicks) depth coverage. |
 | 2026-12-20 | @TeaOwl [#318](https://github.com/DenisSergeevitch/whales2human/pull/318) | [T-318 Depth forecast errors](theories/failed/depth-spread.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments). Reuse [#164](https://github.com/DenisSergeevitch/whales2human/pull/164) assignments and baseline histories. Forecast an upper bound on absolute depth error and check calibration. |
 | 2026-12-21 | @ildarshidullin-png · [#339](https://github.com/DenisSergeevitch/whales2human/pull/339) | [T-339](theories/failed/buzz-copy.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [#216](https://github.com/DenisSergeevitch/whales2human/pull/216) and [S160W](#s160w-norway-2019-paired-tags) from [#164](https://github.com/DenisSergeevitch/whales2human/pull/164). Per-minute buzz presence, first depth and baseline labels for 17 tags on seven dates with separately tagged whales, and for four tags on the two double-deployment dates as a same-animal reference. Every other tag in each file serves only as an unrelated comparison series. The minimum source distance in each sonar session gives a lower bound on the separation of three 2019 pairs at one moment per session. Revised at review: credit @9yocat-rgb ([T-368](theories/failed/buzz-direction.md)) and @DenisSergeevitch for finding that the time-reversed score reuses the forward minute pairs with the roles swapped. That overlap is recounted here and two row names of S160W, 43960 and 43661, are cited as an example. No positions, rows or source code redistributed. No new external material. |
+| 2026-12-20 | @TeaOwl [#340](https://github.com/DenisSergeevitch/whales2human/pull/340) | [T-340 Azores controls](theories/current/azores-decoys.md) | [S340A](#s340a-azores-dive-segments), [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments). Match nonconcurrent Azores minutes to Norway baseline histories. Reuse [#164](https://github.com/DenisSergeevitch/whales2human/pull/164) timing and wearer assignments, mtab ind, datetime, BUZZ_pres, depth_first and fitBool_baseline on 241a/b, 244a, 245a, 255b/c and 259a/b. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3184,6 +3185,25 @@ Following [#953](https://github.com/DenisSergeevitch/whales2human/pull/953)
 use S300A and [S148M](#s148m-norwegian-minute-records) mtab Lat,
 Lon, depth_first and sfromtot on 182b within 300 s of cue bin
 start for [motion bounds](theories/failed/buzz-ffi.md#motion-between-position-estimates).
+
+## S340A Azores dive segments
+
+Sergi Pérez-Jorge, Cláudia Oliveira, Rui Prieto, Irma Cascão,
+Patrick J. O. Miller and Mónica A. Silva (2024),
+[Dive metrics of sperm whales collected between 2017 and 2019 off the Azores, Portugal](https://doi.org/10.1594/PANGAEA.964726),
+PANGAEA, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit the field teams for the DTAG deployments and Pérez-Jorge,
+Oliveira, Esteban Iglesias Rivas, Prieto, Cascão, Paul J. Wensveen,
+Miller and Silva for the study, acoustic identification and time-depth
+processing in [Predictive model of sperm whale prey capture attempts from time-depth data](https://doi.org/10.1186/s40462-023-00393-2),
+Movement Ecology 11, 33 (2023), CC BY 4.0.
+
+[Tab-delimited release](https://doi.pangaea.de/10.1594/PANGAEA.964726?format=textfile),
+SHA-256 `48c17b4e8dc413f1158f98934f13f17986e67b4586e1002bf1a426cf0bfbbd54`.
+[T-340](theories/current/azores-decoys.md) selects 60 s rows for
+IDs 1–12. Use dive ID and time for adjacency, mean depth and
+its change for matching and positive buzz count for presence.
+No source records or locations redistributed.
 
 ## Adding credit
 
