@@ -2621,3 +2621,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Shared turn](theories/current/shared-turn.md) finds that whales within 5 km of each other change course and speed in the same hour (agreement +0.70, p .0001), up to 10 km apart, and that the place explains little of it (+0.06). No signal is shown. No progress check moves.*

@@ -42,6 +42,18 @@ control: a whale against its companion 24 to 72 hours later
 $ recount_turn.py gps.csv
 187 pair-hours, agreement +0.699; with the companion's news of other hours +0.069 (to +0.146), p 0.0005
 
+$ place.py gps.csv
+3140 pairs of visits at least a day apart, 2522 by two different whales, 618 by one whale; 782 different hours, 235 blocks, 15 whales
+  same place and course, another day         +0.057, chance -0.02 to +0.03, p 0.0002; 3140 pairs of visits
+  two different whales                       +0.061, chance -0.03 to +0.03, p 0.0005; 2522 pairs of visits
+  one whale coming back                      +0.038, chance -0.06 to +0.06, p 0.0990; 618 pairs of visits
+  within 1.5 km                              +0.077, chance -0.05 to +0.05, p 0.0040; 832 pairs of visits
+  within 5 km                                +0.055, chance -0.02 to +0.02, p 0.0010; 8019 pairs of visits
+  course within 30 degrees                   +0.071, chance -0.03 to +0.04, p 0.0010; 1872 pairs of visits
+  any course                                 +0.038, chance -0.01 to +0.02, p 0.0010; 7957 pairs of visits
+  at least 6 hours apart                     +0.058, chance -0.03 to +0.03, p 0.0010; 3453 pairs of visits
+  at least 3 days apart                      +0.065, chance -0.03 to +0.03, p 0.0010; 2757 pairs of visits
+
 $ attack_turn.py gps.csv   (after the score)
 size of the news, km/h: median 1.85, 90% 3.82
 hours after the first fix of the encounter
