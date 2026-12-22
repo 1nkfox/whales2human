@@ -1429,6 +1429,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#996](https://github.com/DenisSergeevitch/whales2human/pull/996). No discovery changed. [T-996](theories/failed/gulf-tag-depth-clock.md) found the best of twelve profile matches on one reused day, but one tag missed the depth limit twice. Fitted offsets cannot establish arrival order.*
 
+*Reviewed 2026-12-21 in [#773](https://github.com/DenisSergeevitch/whales2human/pull/773). No discovery changed. [A budget of 16 clicks](theories/current/ipibudget.md) · The 98-mark check supports broad coverage within known files. At step six exact spacing reduced error by under 1% against random sampling within strata on 32 held-out marks. At step eight with the full profile, both date intervals include zero. No independent source attribution, hearing or listener evidence.*
+
 *Reviewed 2026-12-21 in [#1005](https://github.com/DenisSergeevitch/whales2human/pull/1005). No discovery changed. [Simulated omissions](theories/current/held-marks.md) show position-specific errors. The retagged comparison has no independent S01-free dates.*
 
 *Reviewed 2026-12-21 in [#1014](https://github.com/DenisSergeevitch/whales2human/pull/1014). No discovery changed. [T03 endpoint losses](theories/failed/edge-types.md) missed the five-point criterion. The ordering depends on knowing the original count. Artificial losses cannot measure actual omissions.*
@@ -1441,6 +1443,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1102](https://github.com/DenisSergeevitch/whales2human/pull/1102). No discovery changed. [T-1102](theories/current/coda-1102.md) The experiment alters recorded backgrounds and adds known signals. It does not estimate natural missed clicks or a receiver response.
 *Reviewed 2026-12-22 in [#1105](https://github.com/DenisSergeevitch/whales2human/pull/1105). No discovery changed and the progress bar is unchanged. [Coda size did not predict another voice's next start](theories/failed/size-wait.md): after codas longer than their caller's usual one the silence before another role started was 0.13 s shorter than after short ones (date-level p .25, 95% −0.48 to +0.24 s; 480 codas on 12 dates of S01, one view per exchange), and 0.17 s longer when measured from the coda's start. The silence before the coda did not differ (p .98). Planted on the same codas, a 2 s shift is found in over nine runs of ten and a 1 s shift in a third to a half, so effects of a few hundred milliseconds are untested, as are the two codas in five that another role overlaps. The first reading table mistook a start timed from the coda's beginning for a size effect in 32 of 200 synthetic worlds and was replaced before scoring. A failed prediction on reused recordings, so no check moves.*
+
+2026-12-22 · @weals-theater · [#806](https://github.com/DenisSergeevitch/whales2human/pull/806). No discovery changed. [T-806](theories/current/coda-806.md) The type gain over combined history is uncertain and one date supplies 94.9% of the shared-change mean. The code is supplied and reused labels may encode individual or session differences. No listener outcome was observed.
 
 2026-12-22 · @weals-theater · [#807](https://github.com/DenisSergeevitch/whales2human/pull/807). No discovery changed. [T-807](theories/failed/coda-807.md) The magnetic rise was not specific to wearer starts and the remaining contrasts missed their margins.
 *Reviewed 2026-12-21 in [#558](https://github.com/DenisSergeevitch/whales2human/pull/558). No discovery changed. [T-558](theories/failed/may-deadline.md) could not recover the May W03 start from worksheet marks at ±2 ms. A possible group at 24.55 s fits only the wider search and leaves two assignments. The timing and source identities remain conditional.*
@@ -1469,11 +1473,19 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1023](https://github.com/DenisSergeevitch/whales2human/pull/1023). No discovery changed. [Waveform orientation](theories/current/wave-arrow.md) uses a synthetic alternative on two reused dates. Gains fail the uncertainty check.*
 *Reviewed 2026-12-21 in [#1024](https://github.com/DenisSergeevitch/whales2human/pull/1024). No discovery changed. All [turn displacement](theories/failed/turn-displacement.md) forecasts lost to zero correction on the three panels.*
 
+2026-12-22 · @weals-theater · [#808](https://github.com/DenisSergeevitch/whales2human/pull/808). No discovery changed. [T-808](theories/current/coda-808.md) After review, the older leader’s gain fell from 44.58 points against peers to 18.60 against pooled history. The retrospective label analysis reuses historical recordings and does not establish transmission or listener behavior.
+
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
+
+2026-12-22 · @weals-theater · [#809](https://github.com/DenisSergeevitch/whales2human/pull/809). No discovery changed. [T-809](theories/failed/coda-809.md) A small endpoint advantage reversed after a date omission. In a post hoc check only controls overlapping another marked wearer coda showed that advantage.
 
 2026-12-22 · @weals-theater · [#818](https://github.com/DenisSergeevitch/whales2human/pull/818). No discovery changed. [T-818](theories/failed/coda-818.md) The step forecasts lost to simpler comparisons on previously examined dates.
 
+2026-12-22 · @weals-theater · [#812](https://github.com/DenisSergeevitch/whales2human/pull/812). No discovery changed. [T-812](theories/failed/coda-812.md) Two-to-one ratios failed against nearby ratios and shifting controls. The early H3 margin against C was out of reach. No physical reference was available.
+
 2026-12-22 · @weals-theater · [#824](https://github.com/DenisSergeevitch/whales2human/pull/824). No discovery changed. [T-824](theories/failed/coda-824.md) Pacific span and spacing gains did not transfer to Dominica.
+
+2026-12-22 · @weals-theater · [#814](https://github.com/DenisSergeevitch/whales2human/pull/814). No discovery changed. [T-814](theories/failed/coda-814.md) Motion did not consistently beat call order. The pulse override could not reach the planned improvement.
 
 2026-12-22 · @weals-theater · [#1094](https://github.com/DenisSergeevitch/whales2human/pull/1094). No discovery changed. [T-1094](theories/failed/coda-1094.md) The proposed specificity failed in two previously examined archives. There is no new evidence of a production clock.
 
@@ -1581,5 +1593,11 @@ Each entry records how a pull request affected the [published discoveries](READM
 [Unit pairs](theories/current/unit-pairs.md) checks a published repertoire comparison on reused dates. Agreement with duration depends on the fixed spacing scale. No independent transfer or listener evidence.*
 
 *Reviewed 2026-12-20 in [#168](https://github.com/DenisSergeevitch/whales2human/pull/168). ([vowel matching](theories/current/vowel-match.md)). No discovery changed. An evidence gap: 27 units on two dates. Recipients kept their own vowel 27/27. A later mirror-control correction (first labelled, undisputed caller coda, as planned) changed only the automatic-label mirror, 10/18 → 10/19; no discovery or verdict changed.*
+
+*Reviewed 2026-12-21 by @ZabelinK in [#1052](https://github.com/DenisSergeevitch/whales2human/pull/1052). No discovery changed. The [paired comparison](experiments/ornament-time.md) favors later changes on the pooled annotations but leaves a listener's response untested.*
+
+*Reviewed 2026-12-21 by @ZabelinK in [#879](https://github.com/DenisSergeevitch/whales2human/pull/879). No discovery changed. The [gap check](experiments/burst-timing.md) limits what a timing forecast can distinguish on seven later dates. May 20 failed the planned agreement margin.*
+
+*Reviewed 2026-12-21 by @ZabelinK in [#909](https://github.com/DenisSergeevitch/whales2human/pull/909). No discovery changed. The [timing check](experiments/lead-window-bounds.md) constrains the interpretation of a retrospective split on reused annotations.*
 
 *Reviewed 2026-12-21 in [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) (@rskvazh). No discovery changed. In [T-1060](theories/failed/adeon-3d-listener.md), a spatially separated (`≥ 15°`) neighbor's foraging transition (`A_ACCEL` or `A_PAUSE`) did not reliably predict a 30 s lander-frame 3D angular-rate bend across 26 pre-registered untouched ADEON deep-lander dates: post-review primary (`dbfd89e8`, `16` scored dates: `9 BLE`, `7 SAV`; `236` events, after removing an undocumented 30-s stitcher and a probable `2020-05-16 SAV` self-echo) gave `Δ_hat = −0.1620 deg/min` (`95%` t-CI `[−0.9069, +0.5829]`, shift-null `SD = 0.2876` — too imprecise to exclude `±0.35 deg/min`; `p_shift = 0.5190`, `p_date = 0.6599`, `a_twd = −0.0033`, LODO MSE `−0.2993`, `n ≥ 5`: `−0.0529`, event-weighted `−0.0226`); first-scored primary (`63a2ef63`: `17` dates, `397` events) gave `−0.4757 deg/min` (`p_shift = 0.0550`, `p_date = 0.0992`, `max_lev = 35.9%`, `n ≥ 5`: `−0.0369`, event-weighted `−0.0788`); blind checker gave `+0.2181 deg/min` initially (`a7cd89cb`, `14` dates, `190` events, `p_shift = 0.5500`, `n ≥ 5`: `+0.0303`) and `+0.2158 deg/min` post-review (`ac943209`, `95%` t-CI `[−0.3868, +0.8184]`, `p_shift = 0.5590`, `p_date = 0.4409`, `n ≥ 5`: `+0.0315`, event-weighted `+0.0348`). All four runs return `FAIL`. Maintainer-review disclosure: `ADEON4_2019-10_SAV.csv` lacks a `ValidatedSeismic` column, so its `8` holdout dates (`4` scored in `dbfd89e8`) were not seismic-screened.*
