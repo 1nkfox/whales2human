@@ -37,3 +37,12 @@ group or using earlier controls, defeats a stable negative contrast.
 Even agreement cannot separate unmeasured prey from hearing.
 Run python3 -I experiments/same_buzz_match.py with external S148M,
 primary decision CSV and match CSV paths in that order.
+
+## After matching
+
+The 145 pairs gave −.09035 after and +.01780 before. Earlier-only
+controls gave −.11022 after and +.09825 before. At short gaps an
+earlier control outcome may overlap the marked window's prior check.
+Keep only earlier controls at least nine minutes away and rerun
+selection to separate [t−6,t+3) B windows. Report this post hoc
+challenge even if support fails. No change to the primary verdict.
