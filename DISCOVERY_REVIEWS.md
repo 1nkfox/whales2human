@@ -1307,3 +1307,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#561](https://github.com/DenisSergeevitch/whales2human/pull/561). No discovery changed. [T-561](theories/failed/answer-rows.md) traces 12/35 test answers into training inputs under a public sequence split. It evaluates no model or whale response.*
 
+*Reviewed 2026-12-21 in [PR #580](https://github.com/DenisSergeevitch/whales2human/pull/580). No discovery changed. The [T02 two-coda test](theories/failed/paired-span.md) failed on disjoint cases and worsened prediction. Moving one timeline also breaks shared activity. Reused annotations do not establish a listener response or change W03.*
+

@@ -22972,3 +22972,28 @@ python3 -I experiments/pause_lead.py "$D/S01/sperm-whale-dialogues.csv" "$D/S02/
 
 Timer vs completed gap vs count, Dominica 45/115 vs 47/115 vs 18/115, Pacific 65/354 vs 63/354 vs 137/354. Timer lost to the completed gap with dates weighted equally in both. Retire this transfer rule. Seek independent boundaries and actual listener timing.
 
+## Paired span
+
+[Report](../theories/failed/paired-span.md) · [Plan](paired-span-plan.md) ·
+[Remove the second window](paired-span-check.md) · [Move one timeline](paired-span-stream.md).
+Reuse [S01](../SOURCES.md#s01-dominica-dialogues) and separately
+[S19A](../SOURCES.md#s19a-retagged-deployment) sw103a. Tested with
+Python 3.12.16 and NumPy 2.3.5. Use the exact CSV bytes linked below.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retagged.csv"
+python3 -IB -W error experiments/test_paired_span.py
+python3 -IB -W error experiments/paired_span.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/span-primary.json"
+python3 -IB -W error experiments/paired_span_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/span-check.json"
+python3 -IB -W error experiments/paired_span_stream.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/retagged.csv" > "$D/span-stream.json"
+```
+
+No manual steps after download. Keep JSON files with row locators private.
+Expect 13 tests, 290 S01 forecasts (43.69 ms own vs 59.46 adjusted),
+259 movable spans (gain +15.74 ms, tail .3177), 421 movable relaxed
+cases (period gain +81.47 ms) and 447 reselected cases (span gain
++320.44 ms). On sw103a expect 16 forecasts (121.64 vs 122.33 ms).
+
