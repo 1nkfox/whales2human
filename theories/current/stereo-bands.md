@@ -4,6 +4,8 @@ T02 · @ZabelinK with OpenAI Codex · exploratory audit of [#914](stereo-caller-
 
 **Yes for most whole calls on this tag. The opening question stays open.** In 37 cases a call credited to the wearer began within a second of an outside call's start. The difference between the two microphone delays survived a change in frequency balance in at least **29** cases. That clears the planned timing comparison. Just **22** also passed the stricter first-click check, short of the required 24. A tighter comparison designed after seeing these counts gives a more favorable result that depends on one excerpt.
 
+As [#914](stereo-caller-label.md) found, **35 of the 37 joins overlap in time**. For those pairs, distinct delays mainly weigh against double annotation, an echo or a single train split in two. The excess of close starts is the one already reported in #737. Here we ask how much of the acoustic separation survives a change in frequency balance.
+
 The two microphones can receive the same click at slightly different times. A difference between calls may reflect a different bearing, a changed sound path, movement of the tag, or which click the detector found. Changing the weight given to different frequencies can move the peak delay even if the relative phase at every frequency stays fixed. These checks test the label. They cannot count animals, show who heard the opening or identify a reply.
 
 ## One deployment
