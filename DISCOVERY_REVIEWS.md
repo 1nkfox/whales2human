@@ -2053,3 +2053,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-22 · @Nafarion · [#1304](https://github.com/DenisSergeevitch/whales2human/pull/1304). No discovery changed. [T02 · The end of 7i](theories/failed/seven-ending.md) reproduced the wider window comparison on reused calls. Disjoint intervals gave no closing advantage. No recognition claim or progress change.*
 
+*Reviewed 2026-12-22 in [#1305](https://github.com/DenisSergeevitch/whales2human/pull/1305). No discovery changed. [T02 opening mismatch](theories/failed/mismatch-risk.md) beat shifted warnings but raised error over B’s own rhythm and turn timing on reused dates. The [later check](theories/failed/mismatch-risk.md#false-alarms-on-other-dates) gave 28 false alarms against 27 expected. [Whole histories](theories/failed/history-warning.md) raised error, with 11 of 13 sign matches already underway. No identified recipient or progress change.*
+
