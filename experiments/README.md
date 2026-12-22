@@ -34072,6 +34072,7 @@ P="$D/env/bin/python"; E=experiments/click-maker
 "$P" -I $E/click_maker.py "$D/clall.txt"
 "$P" -I $E/checks.py "$D/clall.txt"
 "$P" -I $E/recount.py "$D/clall.txt"
+"$P" -I $E/forward.py "$D/clall.txt"
 "$P" -I $E/apply.py "$D" experiments/silence-or-schedule
 ```
 

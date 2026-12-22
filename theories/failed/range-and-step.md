@@ -4,7 +4,8 @@
 How well their depths moved together did not depend on that distance (Spearman -.12, p = .30). In the nearer half of the day the hourly depth correlation was +.37, in the farther half +.32.
 
 **What it adds.** The distance itself. [#507](https://github.com/DenisSergeevitch/whales2human/pull/507) could not say how far this pair really moved, because nobody knew whose clicks were whose.
-With the makers named by [T-1338](../current/click-maker.md), the delay between the tags becomes a range. **The pair's separation changed by at least 2.0 km that day**, on every clock that fits. Without any one block of clicks it is still at least 1.5 km.
+With the makers named by [T-1338](../current/click-maker.md), the delay between the tags becomes a range. **The pair's separation changed by at least 2.0 km that day**, on every clock that fits. Without any one block of clicks it is still at least 1.4 km.
+Both hold only if those makers are right, which is so far agreement with a fitted order of arrival on this same pair and not independent proof.
 
 @Danikanik · [#1349](https://github.com/DenisSergeevitch/whales2human/pull/1349). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/range-and-step/plan.md)
 · [output](../../experiments/range-and-step/output.txt) · [replay](../../experiments/README.md#range-and-step). One pair, one day, recordings that other tests here have used.

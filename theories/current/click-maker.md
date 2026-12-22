@@ -1,6 +1,7 @@
-# T-1338 · When two tags list the same clicks, the unbroken rhythm tells whose they are
+# T-1338 · When two tags list the same clicks, the unbroken rhythm suggests whose they are
 
-**On the one pair where it could be checked, the rhythm named the right whale in 45 of 45 stretches** (p = .0001).
+**On the one pair where it could be checked, the whale named by the rhythm was the one whose tag heard the clicks first in 45 of 45 stretches** (p = .0001), once the clock between the tags was fitted.
+With the clock fitted on half of the day and tested on the other half, 22 to 28 of 28 agree, depending on the clock.
 The click table S429C sometimes lists one whale's clicks on two tags. That has undermined tests on close pairs, because a dive may seem to begin
 with the other whale's clicks ([#1284](https://github.com/DenisSergeevitch/whales2human/pull/1284), [#1328](https://github.com/DenisSergeevitch/whales2human/pull/1328)).
 
@@ -21,13 +22,18 @@ The cue uses only gaps on each list, never that delay.
 | Two tags on **one** whale (sw19_248a/b), where neither list should break | 0 of 9 stretches named |
 | First edge alone, last edge alone | 30 of 30, 40 of 40 |
 | Four other settings of the two thresholds | 40 to 45 named, all heard first by the named whale |
+| Fit the clock on the earlier half of the day, test the later 28 stretches | 22 to 28 right over all clocks that fit, median 28 (17 with no correction) |
+| Fit on the later half, test the earlier 17 | 9 to 17 right, median 15 (13 with no correction) |
 | A second program sharing no code | The same 50 stretches, 45 named, 45 right |
 
 **The clock is the soft spot.** The tags' relative clock is known to about a second, so the score takes the best clock within 1 s and 50 ppm. With no correction the share is 67%.
 Only 27 of 2,121 clocks tried make all 45 right, and they sit together. They add **4230.12 to 4230.40 s** to tag b's time in mid-record, above the 4230 s of the depth tables
 ([#505](https://github.com/DenisSergeevitch/whales2human/pull/505)), and the amount to add grows by 15 to 25 ppm through the day: tag b's clock runs slow against tag a's.
 The click estimate of 4230.11 s in [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) sits at the edge of that range and makes 44 of 45 right with 15 ppm of drift.
-It is no independent check, because it was fitted to shared clicks too. A clock from another source would test this directly.
+It is no independent check, because it was fitted to shared clicks too.
+
+**So this is agreement with a fitted order of arrival, not independent proof of the caller.** @abarsegov [showed on #1338](https://github.com/DenisSergeevitch/whales2human/pull/1338)
+that the later half of the day does not follow fully from the earlier one, and that the clock is weakly held without the names. We repeated the split on a finer grid, in both directions, and got the same lower bound. A clock from another source would test this directly.
 Implied distances (median 0.9 km) look reasonable, but wrong clocks pass that test nearly as often, so it is no support.
 
 ## What it does for close pairs
