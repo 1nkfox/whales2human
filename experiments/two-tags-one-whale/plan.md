@@ -37,6 +37,8 @@ For 250 we knew that one shift of 0 to 5 s lays one whole depth record on the ot
 
 **One trap found.** The time stamps of 248b are .83 s off the clock of the shared clicks. We correct this. 250b has no click list, so an error of that size stays in 250.
 
+The scoring mode was run once as a crash test with its output thrown away. Nobody has read a scored number.
+
 ## Score
 
 For each pair the median of b minus a over its departures: 248 without the first three (6), all of 250. Shown raw, as T-1384 would read it, and with each tag's own zero at the surface.
