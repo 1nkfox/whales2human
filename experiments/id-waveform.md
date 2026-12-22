@@ -14,6 +14,11 @@ small margins and one decoy failure. All 257 survivors agreed with the
 prior candidate map. No duplicate assignments or exact cross-date
 PCM matches triggered rejection. Shared audio within dates stays grouped.
 
+The [earlier detector tuning](s07-join-audit/tune.py) used odd-numbered
+mono clips for row matching. The date holdout applies to the ID models
+only. The shuffle comparison is descriptive because it also breaks
+associations between timing and spectrum.
+
 26 lacked IDN, leaving 231 for fold construction. Only 190 qualified for
 scoring on six dates with four test IDs. Feb 1, Feb 2 and Mar 2 each had
 one eligible ID. Feb 11, 15 and 27 had no retained known labels.
