@@ -1,9 +1,9 @@
-# T-NEW · The one unused pair with a clock never left the surface together, so two leads stay untested
+# T-1452 · The one unused pair with a clock never left the surface together, so two leads stay untested
 
 **No verdict.** 133a and 133b (12 May 2016) were both at the surface for at least a minute four times, and left apart each time, 6 to 58 minutes from each other. The plan needs at least two joint departures.
 The leads of [T-1405](last-minute.md), no coda just before two companions leave together and a coda just after, are neither supported nor weakened by the planned count.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the sensor files were downloaded](../../experiments/last-minute-new-pair/plan.md)
+@Danikanik · [#1452](https://github.com/DenisSergeevitch/whales2human/pull/1452). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the sensor files were downloaded](../../experiments/last-minute-new-pair/plan.md)
 · [output](../../experiments/last-minute-new-pair/output.txt) · [replay](../../experiments/README.md#last-minute-new-pair)
 
 ## The count

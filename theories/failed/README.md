@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-NEW · Last minute, new pair](last-minute-new-pair.md) | No verdict: 133a and 133b never left the surface together after a shared stay, so the leads of T-1405 could not be tested. | Reuse the frozen plan on new pairs with pressure. |
+| [T-1452 · Last minute, new pair](last-minute-new-pair.md) | No verdict: 133a and 133b never left the surface together after a shared stay, so the leads of T-1405 could not be tested. | Reuse the frozen plan on new pairs with pressure. |
 | [T-1365 · Calls change with the moon](moon.md) | On 206 Pacific dates length changed by −2.5% (p .58) and clicks by −3.4% (p .46) from new to full moon. | A planted 15% change is found in 75% of sets. Smaller ones need a fixed recorder. |
 | [T-1398 · Stop a hunt, or break off a dive, after another whale](stop-or-turn-back.md) | Too few cases, by rules written before counting: 3 clear stops of 30 needed, and 1 dive broken off of 20 needed. | Once a whale starts down at hunting speed it goes (158 of 159, also in 25 of 25 after a coda). Slow starts often turn back (9 of 22). Jumps of the depth sensor look like broken-off dives. |
 | [T-1405 · Last minute before leaving together](last-minute.md) | No listed coda in the last 60 s before any of 10 joint departures, 1.5 by luck. | Codas came within two minutes after in 9 of 10, and in 0 of 15 when the whales left apart. Unplanned, test it on new pairs. |
