@@ -15243,3 +15243,28 @@ day of year. Each detail row lists the two source lines (header = 1),
 credit, pulse medians and earlier references in ms, two votes, joint
 vote and the two lists of reference lines. Omit `--details` for counts.
 
+## Four further marks
+
+[T-652](../theories/failed/track-drift.md) ·
+[Plan](track-drift-plan.md) · [Additional checks](track-drift-checks.md).
+Use the 27 S04 workbooks in [inputs.sha256](inputs.sha256) and the
+corresponding [FLACs](may-audio.sha256) from
+[Gubnitsky et al.](../SOURCES.md#s04-may-recordings) under `$D/S04`.
+The script verifies their hashes. Python 3.11+, NumPy, xlrd and
+ffmpeg on PATH. No manual labels or separate PR checkout needed.
+
+~~~sh
+python3 -I experiments/track_drift.py "$D" --details
+~~~
+
+Expect `all 86 324 325 296 326 | 73 75 65 73 | 84 241 216 242 231 | 25 11`.
+The groups show windows and correct marks, perfect windows, paired
+interventions and correct subsequent marks, then net extra errors.
+Each detail line starts with file, one-based rank of the first target
+in that file, four seed rows and four worksheet targets. A and B
+denote the first two distinct seed rows and X any other row. Next
+are four runs (rolling, frozen sound, cost sum and corrected history),
+then six three-mark continuations after interventions, in header order.
+A dot group means no intervention. Last comes the clean flag. Without
+`--details` only rolling misses appear before the summary.
+

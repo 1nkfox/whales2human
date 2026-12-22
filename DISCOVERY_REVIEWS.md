@@ -781,3 +781,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#650](https://github.com/DenisSergeevitch/whales2human/pull/650). No discovery changed. [Two pulse votes](theories/failed/credit-check.md) missed the primary comparison and do not independently assign callers or advance a progress check.*
 
+*Reviewed 2026-12-21 in [#652](https://github.com/DenisSergeevitch/whales2human/pull/652). No discovery changed. [T-652](theories/failed/track-drift.md) concerns an intervention on a tracker using known timestamps on two previously used dates. No independently assigned callers or progress change.*
+
