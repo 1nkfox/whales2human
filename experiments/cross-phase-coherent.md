@@ -23,3 +23,23 @@ The exploratory checks already tried were the five earlier cuts, raw and centere
 1. An unknown phase response common to all five windows need not be a linear ramp. Average Q over windows first and then take its magnitude separately for each bin. Average the magnitudes. This is invariant to fixed, arbitrary per-bin phase factors. Evaluate the before, after, rotation and reversal controls on the Hann cuts.
 2. Fit one delay and one complex phase only on the first, third and fifth post cuts. At that delay project the mean complex score of the other two cuts onto the fitted phase. Repeat on the pre-mark cuts, the rotations and sample reversal. This separates estimating the nuisance terms from scoring the comparison. The fit is interleaved in time. No causal forecast is being tested.
 3. Check numerical agreement with an independent assigner, the circular-delay identity and the ordering of the first three scores for every tested pair. Preserve every result. Do not select a replacement rule.
+
+## Results of the two additional checks
+
+The comparison allowing one consistent phase per frequency gave **22/22** assigned links and 114/114 pairwise wins on the late Hann cuts. This is a striking diagnostic in a hand-selected task. It uses no delay search. It compares temporal changes of phase, bin by bin. The alternative odd-to-even prediction of a single common delay and phase gave 14/22 assigned links. Neither result is evidence of a stable channel or a new encounter.
+
+| On the nine and thirteen supplied series | Arbitrary fixed phase per bin | Fit one delay and phase on three cuts, test on two |
+| --- | ---: | ---: |
+| Before the fourth mark | 4, 3 | 2, 4 |
+| After the fourth mark | 9, 13 | 7, 7 |
+| Rotate B windows by 1 | 9, 7 | 3, 4 |
+| Rotate by 2 | 5, 1 | 4, 5 |
+| Rotate by 3 | 6, 3 | 2, 3 |
+| Rotate by 4 | 9, 4 | 4, 3 |
+| Reverse B samples per cut | 0, 2 | 2, 0 |
+
+## Additional falsification after 22/22
+
+For the fixed per-bin rule alone, keep all settings at five cuts, Hann and the original bins. Independently recompute the agreement by comparing every pair of within-tag phase increments and solve the assignment again. Check minimum assignment and swap margins and nearest neighbors in both directions. Reorder inputs to detect ordering dependence. Compare all 120 permutations of B's five windows, including identifying ties with the ordered result. These are descriptive controls on autocorrelated windows. They are not randomized trials. Repeat the score after per-cut centering, with no taper, and with one-sample offsets by file. For a test with no fit on the scored cuts, estimate the arbitrary bin phases from the three odd windows and project the two even ones onto them. Include before, rotations and reversal.
+
+The supplied roster already presumes one matching partner per call. Challenge that restriction separately using all rank-four marks in the same four excerpts with the same ±24 ms of audio and no other mark within 26 ms. Require no agreement in annotated role, rhythm or order. Score the top partner for each of the 22 reference links among those candidates in each direction and report mutual first choices, ties and coverage. The reference links are the known positives. There are no reliable negatives among the extra candidates, so this cannot establish specificity. Do not select another slot or preparation on failure.
