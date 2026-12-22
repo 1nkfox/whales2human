@@ -100,6 +100,16 @@ def panel(data,train,tests,earlier):
             # Loss coefficients for squared and absolute error under the specified 7% step.
             def err(val):
                 return abs(y-b-F(7,100)*(val-b))
+            if list(train)==EARLY and i==3172:
+                # Downweighting may make the nearer target the worse prediction.
+                assert len(peers)==7 and count==1 and repeat
+                assert all(abs(a-y)<abs(x-y) and err(a)>err(x) for x in peers)
+                assert max(peers)<a<y<b
+                roots = [2*(b-y)/(2*b-a-x) for x in peers]
+                print('3172 breakpoints',float(min(roots)),float(max(roots)))
+                print('3172',len(peers),'better target but worse small update',
+                      float(abs(y-a)),float(min(abs(y-x) for x in peers)),
+                      float(err(a)),float(max(map(err,peers))))
             metrics = []
             for p in (2,1):
                 mix = sum(err(v)**p for v in peers)/len(peers)
@@ -115,6 +125,15 @@ def panel(data,train,tests,earlier):
                            and (not drop or i!=3172)]
                     if use:
                         agg[cut,repeat,t,drop] = (len(use),tuple(sum(x)/len(use) for x in zip(*use)))
+    if list(train)==EARLY or list(train)==[ALT.get(t,t) for t in EARLY]:
+        tags = (EARLY if earlier else LATE)
+        if list(train)!=EARLY:
+            tags = [ALT.get(t,t) for t in tags]
+        odd = [[z for i,n,r,e,z in trial[t] if not e] for t in tags]
+        means = [tuple(sum(x)/len(x) for x in zip(*rows)) for rows in odd if rows]
+        totals = [sum(v) for v in zip(*means)]
+        print('unequal at issue',tags[0],sum(map(len,odd)),len(means),
+              [float(1-totals[j]/totals[j+3]) for j in (0,4)] if totals else [])
     for tags in tests:
         for cut in (0,1,2):
             for repeat in (False,True):
