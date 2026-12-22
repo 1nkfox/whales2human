@@ -153,3 +153,58 @@ for mode in ('rate','period'):
                              fmean(sum(abs(x[0]+y[1]) for x,y in zip(v,z)) for v in shifts(z))))
     print(mode,len(zall),sum(x*y<0 for x,y in zall),sum(v for v,w in expected),
           fmean(abs(x+y) for x,y in zall),sum(w for v,w in expected)/len(zall))
+
+from random import Random
+rng = Random(1571)
+def cadence(z):
+    return sum(abs(x+y) for x,y in z),sum(x*y<0 for x,y in z),sum(abs(abs(x)-abs(y)) for x,y in z)
+
+
+daystats = defaultdict(list)
+sim = [0.0]*1999
+effects = []
+for (rec,r),rows in groups.items():
+    z = [(log((s[a]-s[u])/(s[u]-s[before[u]])),log((s[b]-s[p])/(s[p]-s[before[p]])))
+         for u,a,p,b in rows if u in before and p in before]
+    if not z:
+        continue
+    scores = [cadence([(x[0],y[1]) for x,y in zip(v,z)]) for v in shifts(z)]
+    obs = scores[0]
+    means = list(map(fmean,zip(*scores)))
+    for j in range(len(sim)):
+        sim[j]+=rng.choice(scores)[0]
+    daystats[rec[:6]].append([len(z),*obs,*means])
+    effects.append((means[0]-obs[0],rec,r,len(z)))
+tot = [sum(v) for v in zip(*(a for day in daystats.values() for a in day))]
+print('overall',tot,sum(q<=tot[1]+1e-10 for q in sim),sorted(sim)[49]/tot[0],sorted(sim)[-50]/tot[0])
+for d,rows in sorted(daystats.items()):
+    v = list(map(sum,zip(*rows)))
+    print('periodDay',d,v[0],round(v[1]/v[0],4),round(v[4]/v[0],4),
+          'omit',round(1-(tot[1]-v[1])/(tot[4]-v[4]),4))
+print('contribution',sorted(effects)[-4:])
+cells = defaultdict(lambda:[[],[]])
+for (rec,r),rows in groups.items():
+    for row in rows:
+        x,y = flags(row)
+        cells[rec[:6],k[row[2]]][x].append(y)
+for key,(a,b) in sorted(cells.items()):
+    if a and b:
+        print('matched',key,len(a),sum(a),len(b),sum(b))
+
+short = {}
+for (rec,r),rows in groups.items():
+    j = 0
+    for ix,row in enumerate(rows):
+        if ix and s[row[3]]-s[rows[ix-1][3]]>8:
+            j+=1
+        short.setdefault((rec,r,j),[]).append(row)
+print('local primary',metrics(short))
+for key,units in [('short',short),('omitSection',{g:v for g,v in groups.items() if g[0]!='sw061b00_003'})]:
+    result = []
+    for rows in units.values():
+        z = [(log((s[a]-s[u])/(s[u]-s[before[u]])),log((s[b]-s[p])/(s[p]-s[before[p]])))
+             for u,a,p,b in rows if u in before and p in before]
+        if z:
+            scores = [cadence([(x[0],y[1]) for x,y in zip(v,z)]) for v in shifts(z)]
+            result.append([len(z),len(z) if len(z)>1 else 0,*scores[0],*map(fmean,zip(*scores))])
+    print('local',key,list(map(sum,zip(*result))))

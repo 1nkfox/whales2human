@@ -69,3 +69,9 @@ balance. Compare cancellation min(abs(x),abs(y)) when opposite,
 identify contribution of the biggest groups, date deletion and
 1999 pair rotations. Verify exact shifts on primary intervals
 and joint changes. Check preceding B types behind matched rates.
+
+16/1999 cadence rotations at least as low, but one long section
+contributes 2.59 of 3.06 total benefit. Test rotation only between
+rounds at most eight seconds apart in contiguous blocks. Compare
+absolute mismatch between magnitudes, holding signs aside. Check
+single-section removal. These are post-selection diagnostics only.

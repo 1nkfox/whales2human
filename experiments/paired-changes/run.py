@@ -1,9 +1,10 @@
 """Paired transitions on reused Dominica tag views."""
 from collections import Counter, defaultdict
-from itertools import groupby
 from pathlib import Path
 from runpy import run_path
-from statistics import median, fmean
+from statistics import fmean
+from math import comb, log, prod
+from typing import NamedTuple
 import sys
 import numpy as np
 
@@ -21,8 +22,6 @@ for i,event in data.pop('sw061b00').items():
 for rec in ('sw061b002_14375','sw085a001_1109','sw085a002_9376'):
     del data[rec]
 S = tag['MS']*1000
-from math import log
-from typing import NamedTuple
 
 
 class Call(NamedTuple):
@@ -33,15 +32,14 @@ class Call(NamedTuple):
     k: str
     n: int
     pace: float
-    z: np.ndarray
     ok: bool
 
 
 def call(i,a,x,field):
     g = np.diff(x)/S
-    z = np.log(g)
-    return Call(x[0],x[-1],i,a,meta[i][field],len(x),log(g.mean()),z-z.mean(),min(g)>=.01)
-from math import comb,prod
+    return Call(x[0],x[-1],i,a,meta[i][field],len(x),log(g.mean()),min(g)>=.01)
+
+
 
 
 def collect(h=8,field='guy_coda_type',shift=0,reverse=False,strict=False,old=False):
