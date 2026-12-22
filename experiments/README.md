@@ -15405,3 +15405,36 @@ the earlier mark was chosen. Row numbers include the header. Omit
 The 12 auxiliary links yield seven shape reversals and two level
 reversals. No manual decisions.
 
+## Row splice
+
+[T-658](../theories/failed/row-splice.md) · [plan](row-splice-plan.md)
+· [follow-up](row-splice-checks.md) · [script](row_splice.py).
+Use Python 3.11+ with xlrd 2.0.2. Keep inputs outside the repository.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A" "$D/S04"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+```
+
+From the [S04 worksheet folder](../SOURCES.md#s04-may-recordings)
+copy the original 20 May 2018 files to `$D/S04`. Use
+`sw140a_Coda_N.xls` for N = 2, 3, 15, 16 and `sw140b_Coda_N.xls` for
+7, 8, 11, 12, 13, 14, 19, 21, 25, 26, 27, 28, 30, 31, 33, 36, 38.
+The script checks [S19A](../SOURCES.md#s19a-retagged-deployment) and
+all 21 workbooks against the recorded hashes in the code,
+[inputs](inputs.sha256) and [sensor shape](sensor-shape.sha256).
+Apache 2.0 for the S19A repository. No separate dataset license
+identified for either input. Follow source terms. No audio required.
+
+```sh
+python3 -I experiments/row_splice.py "$D"
+```
+
+Expect 849 placed queries, 668 whole matches, zero complete two-row hits,
+a minimum free error of 19.3109 ms and 25 minimum two-row covers after
+allowing arbitrary subsets. The reciprocal example prints pauses of
+−24.3643 and +24.2765 ms. Lines count the header as 1. Inputs rounded
+to nanoseconds for arithmetic, without implying measurement precision.
+No manual selection after download.
+

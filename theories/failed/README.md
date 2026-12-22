@@ -282,5 +282,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-655 · Receiver class predicts fewer second annotations](mark-visibility.md) | A one-hit lower bound in 82 contrasts misses ten points. None within an excerpt. | Separate absent starts from differences between marked patterns. |
 | [T-656 · Timing from another unit member](unit-transfer.md) | Without a target type, same-unit error was 16.19 ms vs 14.33 ms repeating the latest gap. | Test new individuals with comparable histories from several units. |
 | [T-657 · Pulse shape orders the endpoints better than level](endpoint-pulse.md) | 75/131 vs 77/131 on 23 May. | Shape order reversed across tags for seven of 12 candidate matches. |
+| [T-658 · One row becomes two](row-splice.md) | No exact join among 181 missing whole matches. Only one eligible by count and pause. | Localize the two marks that change the overlap sign. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

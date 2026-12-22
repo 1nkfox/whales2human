@@ -793,3 +793,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#657](https://github.com/DenisSergeevitch/whales2human/pull/657). No discovery changed. [T-657](theories/failed/endpoint-pulse.md) supplied both marked endpoints. Shape missed its direction target and cannot validate a boundary. No progress change.*
 
+*Reviewed 2026-12-21 in [#658](https://github.com/DenisSergeevitch/whales2human/pull/658). No discovery changed. [T-658](theories/failed/row-splice.md) finds no complete two-row repair. A post hoc reversal of overlap in annotations leaves sources unresolved.*
+
