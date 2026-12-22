@@ -647,6 +647,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #469](https://github.com/DenisSergeevitch/whales2human/pull/469). No discovery changed. The [separate-tag pause](theories/current/two-tag-pause.md) missed the margin over the wearer’s history. All three exclusive warnings after cleaning vanish under one 5 ms shift. No progress check passed.*
 
+*Reviewed 2026-12-22 in [PR #1529](https://github.com/DenisSergeevitch/whales2human/pull/1529). No discovery changed. [Aligning on other calls](theories/current/pause-alignment.md) removed three warnings and added four. Only two could be checked on both recorders. Neither reached 250 ms. The same recordings cannot establish a listener response or advance a progress check.*
+
 *Reviewed 2026-12-21 in [#471](https://github.com/DenisSergeevitch/whales2human/pull/471). No discovery changed. [T-471](theories/failed/buzz-history.md) retires a probability update on reused feeding buzzes. Both supported dates lost against recipient history, leaving the question of actual receipt open.*
 
 *Reviewed 2026-12-21 in [#476](https://github.com/DenisSergeevitch/whales2human/pull/476). No discovery changed. [Reply sensitivity](experiments/reply-sensitivity.md) is a diagnostic of a test design on reused dates. A planted responder answering half of the partner codas was found by a date-mean verdict in 53% of rotated corpora on the 7 development dates, and a one-in-five responder in 28%. It measures what a loss of this pooled-role forecast can bound and reports no pattern in the whales. Revised after review on the same day: the planting order and the rotation span were corrected and the claim was narrowed to this forecast. The first version read 54% on 13 dates and 36% on 7. The planned verdict is unchanged.*
@@ -1764,6 +1766,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1134](https://github.com/DenisSergeevitch/whales2human/pull/1134). No discovery changed. [T-1134](theories/failed/coda-1134.md) The gap update increased error against shared history and B alone on the three-date average.
 
+2026-12-22 · @weals-theater · [#1585](https://github.com/DenisSergeevitch/whales2human/pull/1585). No discovery changed. [T-1585](theories/failed/coda-1585.md) The stable-class advantage over B selection did not transfer across dates. An earlier training cutoff reversed the mean. No evidence for reception.
+
 2026-12-22 · @weals-theater · [#824](https://github.com/DenisSergeevitch/whales2human/pull/824). No discovery changed. [T-824](theories/failed/coda-824.md) Pacific span and spacing gains did not transfer to Dominica.
 
 2026-12-22 · @weals-theater · [#814](https://github.com/DenisSergeevitch/whales2human/pull/814). No discovery changed. [T-814](theories/failed/coda-814.md) Motion did not consistently beat call order. The pulse override could not reach the planned improvement.
@@ -1801,6 +1805,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · @weals-theater · [#1097](https://github.com/DenisSergeevitch/whales2human/pull/1097). No discovery changed. [T-1097](theories/failed/coda-1097.md) Reconstructing the first two intervals from the last two is conditional on the supplied label. The offset has the wrong sign and gives no evidence of listener behavior.
 
 2026-12-22 · @weals-theater · [#1100](https://github.com/DenisSergeevitch/whales2human/pull/1100). No discovery changed. [T-1100](theories/failed/coda-1100.md) The fractional transfer failed in both archives. An alternative winning on selected slowdowns does not establish a production rule.
+
+2026-12-22 · @weals-theater · [#1525](https://github.com/DenisSergeevitch/whales2human/pull/1525). No discovery changed. [T-1525](theories/failed/coda-1525.md) On five further dates the mean gain reversed with earlier training. Reassigning the gaps still gave slightly lower loss. No recipient inference.
 
 2026-12-22 · @weals-theater · [#1101](https://github.com/DenisSergeevitch/whales2human/pull/1101). No discovery changed. [T-1101](theories/failed/coda-1101.md) Whole local sevens won after every date, year and clan omission. Archive reconstruction cannot establish how a rhythm originated.
 
@@ -2392,6 +2398,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1367](https://github.com/DenisSergeevitch/whales2human/pull/1367). No discovery changed. [Shared sonar](theories/failed/received-run.md) worsened error across possible listeners. The source remains unresolved. Progress unchanged.*
 *Reviewed 2026-12-22 in [#1370](https://github.com/DenisSergeevitch/whales2human/pull/1370). No discovery changed. A test with a known maker, first made by @tutaf, narrows [Whose shared clicks?](theories/current/click-maker.md). With 1% of clicks lost the rule is right in 92% of names, and it gives a name to a third whale's clicks in 64% of cases. A name says which of the two tagged whales is likelier. No progress check moves.*
 *Reviewed 2026-12-22 in [#1398](https://github.com/DenisSergeevitch/whales2human/pull/1398). No discovery changed. [Stop or turn back](theories/failed/stop-or-turn-back.md) asked about two next moves other than a call and could score neither: the recordings hold 3 clear ends of a hunt where 30 were needed, and 1 dive that was broken off where 20 were needed. Once a whale starts down at hunting speed it goes, with or without another whale's coda. Slow starts often turn back, but there are only 22.*
+
+*Reviewed 2026-12-22 ([#1530](https://github.com/DenisSergeevitch/whales2human/pull/1530)). No discovery changed. [Wearing away a pattern](theories/failed/call-memory.md) asked if calls of other whales weaken a caller’s habit of repeating itself. The prediction failed on reused dates, and a moderate effect could have been missed. The listener stage remains open.*
+
 *Reviewed 2026-12-22 in [#1371](https://github.com/DenisSergeevitch/whales2human/pull/1371). No discovery changed. [T02 · Movement at a call and a delayed copy](theories/failed/scheduled-copy.md) did not isolate an advantage at the real opening. Changes to gap coding can affect the size of the gain. No inference of hearing or deliberate response.*
 *Reviewed 2026-12-22 in [#1391](https://github.com/DenisSergeevitch/whales2human/pull/1391). No discovery changed. [T02 · Tempo at onset](theories/failed/tempo-window.md) keeps #473's failed forecast. The window reversal fails single-date checks. The onset forecast loses later. No inference of hearing or imitation.*
 *Reviewed 2026-12-22 in [#1394](https://github.com/DenisSergeevitch/whales2human/pull/1394). No discovery changed. [T02 · Three waits after a marked opening](theories/failed/continuation-time.md) found a more predictable catalogue repeat but the planned timing update lost later. The exact zero in hindsight depends on the roster. No recipient or meaning assigned.*
@@ -2464,4 +2473,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1513](https://github.com/DenisSergeevitch/whales2human/pull/1513). No discovery changed. [Following an interval during overlap](theories/failed/follow-gap.md) missed the planned error reduction. The next-gap comparison leaves the paired-start arrival result and all progress checks unchanged.*
 
 *Reviewed 2026-12-22 in [#1520](https://github.com/DenisSergeevitch/whales2human/pull/1520). No discovery changed. The [burst forecast](theories/failed/rhythm-bursts.md) failed on reused dates. A small two-tag subset favored the opposite direction and needs independent encounters. No progress check changed.*
+
+*Reviewed 2026-12-22 in [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526). No discovery changed. [Who waits?](theories/failed/who-waits.md) asks whether the first of two companions to come up waits or the second hurries. In 19 cases on six reused dates neither is shown (place among its own rests .49, p .55, and .44, p .18). Five pairs left within a minute, where the first had stayed longer and the second had not cut its rest, a lead after the score. No progress check moves.*
 
