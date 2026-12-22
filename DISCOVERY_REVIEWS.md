@@ -2427,3 +2427,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
 
+*Reviewed 2026-12-22 on PR pending. **One measurement finding added, one earlier result qualified.** [Three Dominica tags](discoveries/compass-repair.md) have a sign error in one sensor, so their published headings and turns are wrong. After the repair prediction 1 of [T-429](theories/current/stillness.md) is inconclusive under its own rule. Thirteen other programs keep their verdict. The progress bar does not move.*

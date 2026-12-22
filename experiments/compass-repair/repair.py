@@ -1,6 +1,8 @@
 """Find and undo a wrong sign on one magnetometer axis in three S06 files.
 
   repair.py check DATA            dip of every file, and the best of 48 axis changes
+  repair.py turns DATA            how wrong the published headings and turns are
+  repair.py placement DATA        does the long axis of the tag point to the head? For the choice of sensor
   repair.py write DATA OUT [mag|acc]   three repaired files, links to the other 24
   repair.py patch DATA OUT COPY        put the checksums of the repaired files into a copy of experiments/
 DATA holds the 27 sw*prh*.mat files of Jacobs et al. v2. Needs NumPy and SciPy.
@@ -95,6 +97,44 @@ def repair(d, axis="mag"):
     return old[2], np.nanmax(miss), same
 
 
+def wrap(x):
+    return np.degrees(np.angle(np.exp(1j * x)))
+
+
+def turns(files):
+    """Published against repaired, below 100 m and with less than 60 degrees of pitch. 14_119a is sound and serves as a control."""
+    for f in files:
+        if f.name[:9] not in (*BROKEN, "sw14_119a"):
+            continue
+        d, fs = loadmat(f), 10
+        ok = (d["p"].ravel() > 100) & (abs(d["pitch"].ravel()) < np.radians(60))
+        given, new = d["head"].ravel(), {}
+        for axis in ("mag", "acc"):
+            e = {k: v.copy() if isinstance(v, np.ndarray) else v for k, v in d.items()}
+            if f.name[:9] in BROKEN:
+                repair(e, axis)
+            new[axis] = e["head"].ravel()
+            x = abs(wrap(new[axis] - given))[ok & np.isfinite(new[axis])]
+            print(f"{f.name[:9]} {axis}: heading wrong by a median {np.median(x):.0f} degrees (quartiles {np.percentile(x, 25):.0f} to {np.percentile(x, 75):.0f}), over 90 in {np.mean(x > 90):.0%}")
+        for w in (5, 10, 60):
+            g, m, c = (wrap(h[w * fs:] - h[:-w * fs]) for h in (given, new["mag"], new["acc"]))
+            k = ok[w * fs:] & ok[:-w * fs] & np.isfinite(g + m + c)
+            g, m, c = g[k], m[k], c[k]
+            big = abs(m) > 10
+            print(f"    turn over {w:2d} s: median size {np.median(abs(g)):5.1f} published, {np.median(abs(m)):5.1f} repaired (accelerometer {np.median(abs(c)):5.1f}), "
+                  f"correlation {np.corrcoef(g, m)[0, 1]:+.2f}, same side in {np.mean(np.sign(g[big]) == np.sign(m[big])):.0%} of turns over 10 degrees")
+
+
+def placement(files):
+    """Share of the tag's long axis that points towards the head, in the first ten minutes and on average, by the published conversion"""
+    print("file        forward: first ten minutes, whole record. For a wrong accelerometer the true number has the opposite sign")
+    for f in files:
+        C = conversion(loadmat(f))[0][:, 0, 0]
+        C = C[np.isfinite(C)]
+        note = "  sign error" if f.name[:9] in BROKEN else "  broken otherwise" if f.name[:9] == "sw16_133b" else ""
+        print(f"{f.name[:9]}   {C[:6000 if 'prh10' in f.name else 7500].mean():+.2f}  {C.mean():+.2f}{note}")
+
+
 def write(files, out, axis):
     """Repaired copies of the three files and links to the others, so that OUT can stand in for DATA"""
     out.mkdir(parents=True, exist_ok=True)
@@ -131,8 +171,8 @@ def patch(files, scripts):
 
 if __name__ == "__main__":
     data = sorted(Path(sys.argv[2]).glob("sw*prh*.mat"))
-    if sys.argv[1] == "check":
-        check(data)
+    if sys.argv[1] in ("check", "turns", "placement"):
+        globals()[sys.argv[1]](data)
     elif sys.argv[1] == "write":
         write(data, Path(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else "mag")
     else:

@@ -37,3 +37,11 @@ The angle cannot tell a wrong magnetometer from a wrong accelerometer. How a tag
 - **Rule.** All three numbers above +0.5: the magnetometer. All three below -0.5: the accelerometer. Anything else: undecided. The three tags are the "b" tags of April 2014 and may well be one device, so they should agree.
 
 **What we had already seen.** With the same three files we scored whether two tagged companions swim the same way ([tagged course](https://github.com/abarsegov/whales2human/tree/claude/tagged-course)). With the magnetometer turned the three pairs give -0.31, +0.25 and -0.06, with the accelerometer turned +0.63, +0.68 and +0.54. So we know which answer would suit that result. That is why the rule uses only the placement of the tags.
+
+## Outcome, 2026-12-22
+
+- **Placement: undecided by the rule.** Forward components -0.48 (106b), -0.62 (114b) and +0.95 (119b). See [placement.txt](placement.txt).
+- **T-429, original files:** .4470, p .0040 and .4250, p .0037, as published. **Repaired:** .4548, p .0158 and .4240, p .0046. By the sentence above "the dip stands".
+- **A fault in this plan.** I wrote that the rule of that page is p at or below .025 by date. Its rule has two more conditions. Without the date with the most calls prediction 1 now gives p .0301 where .025 is allowed. **By the full rule of T-429 prediction 1 is inconclusive on the repaired files**, prediction 3 still holds. That is the reading to use.
+- The three replayed scores are the same to four decimals whichever sensor is turned, as expected.
+- After T-429 I ran 12 more published programs on the repaired files, those that ran with these inputs and one command. This was not planned. [All numbers](replays.csv).
