@@ -422,3 +422,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#393](https://github.com/DenisSergeevitch/whales2human/pull/393). No discovery changed. [T-393](theories/failed/bridge.md) missed all three minimum gains at re-entry.*
 
+*Reviewed 2026-12-20 in [#394](https://github.com/DenisSergeevitch/whales2human/pull/394). No discovery changed. The [overdue return](theories/failed/overdue-return.md) revision lost on 20 May and the matched control left little scope to isolate an exact deadline.*
+
