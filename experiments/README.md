@@ -13022,6 +13022,20 @@ flag, count, projected and revised probabilities, gain and elapsed
 time band (0, 1, 2). A negative gain is a loss. The final exclusion
 of the largest May 20 sheet is a post hoc sensitivity check.
 
+## Do tagged whales share a course?
+
+[Tagged course](../theories/current/tagged-course.md) needs Python 3.12, NumPy and SciPy. `D` holds the 27 `prh` files of [S06](../SOURCES.md#s06-depth-and-posture) v2, for example from the [archive](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2), and the [S19A](../SOURCES.md#s19a-retagged-deployment) table as `s19a.csv`.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/s19a.csv"
+python3 -I experiments/tagged-course/course.py clocks "$D"
+python3 -I experiments/tagged-course/course.py blind "$D"
+python3 -I experiments/tagged-course/course.py score "$D"
+```
+
+Expect [blind.txt](tagged-course/blind.txt) and [score.txt](tagged-course/score.txt): +0.185 on four dates, +0.278 needed. The program writes `pairs.csv` next to itself.
+For the two repaired versions make the files with [`repair.py write`](https://github.com/abarsegov/whales2human/blob/claude/compass-repair/experiments/compass-repair/repair.py), option `mag` or `acc`, and run `score` on that folder. Expect +0.250 and +0.485.
+
 ## T-399 Return shape
 
 [Plan](return-shape-plan.md) · [Influence](return-shape-influence.md) · [Results](../theories/failed/return-shape.md)
@@ -38544,17 +38558,3 @@ log median gap and five predictions. The two-donor line reports near
 and far only. Surrogate 0 and 1 use the primary and stricter screens.
 The three final summary values for exclusions are minimum, median
 and maximum across 99 draws (strict 54, 67, 77).
-
-## Do tagged whales share a course?
-
-[Tagged course](../theories/current/tagged-course.md) needs Python 3.12, NumPy and SciPy. `D` holds the 27 `prh` files of [S06](../SOURCES.md#s06-depth-and-posture) v2, for example from the [archive](https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2), and the [S19A](../SOURCES.md#s19a-retagged-deployment) table as `s19a.csv`.
-
-```sh
-curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/s19a.csv"
-python3 -I experiments/tagged-course/course.py clocks "$D"
-python3 -I experiments/tagged-course/course.py blind "$D"
-python3 -I experiments/tagged-course/course.py score "$D"
-```
-
-Expect [blind.txt](tagged-course/blind.txt) and [score.txt](tagged-course/score.txt): +0.185 on four dates, +0.278 needed. The program writes `pairs.csv` next to itself.
-For the two repaired versions make the files with [`repair.py write`](https://github.com/abarsegov/whales2human/blob/claude/compass-repair/experiments/compass-repair/repair.py), option `mag` or `acc`, and run `score` on that folder. Expect +0.250 and +0.485.
