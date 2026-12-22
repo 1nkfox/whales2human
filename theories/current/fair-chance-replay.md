@@ -21,23 +21,25 @@
 
 A positive gain favours the page's idea. *Found 80%* is the smallest true gain the test would detect four times in five.
 
-| Page | Dates | Gain (95% interval) | Found 80% | Plausible | Verdict of the sheet |
+| Page | Encounters (dates) | Gain (95% interval) | Found 80% | Plausible | Verdict of the sheet |
 | --- | ---: | --- | ---: | ---: | --- |
 | recipient-latency | 7 | .046 (−.238 to .330) | .390 | .158 | Too small, left open and said so |
 | reverse-pace | 6 | .0002 (−.0032 to .0037) | .0047 | .0164 | **Had a chance** |
 | phase-forecast | 6 | −139 (−315 to 38) ms | 240 ms | 18.7 ms | Too small, left open and said so |
-| rejected-rhythm | 20 | −2.0 (−7.7 to 3.8) points | 8.1 | 10 | Had a chance, *but see below* |
+| rejected-rhythm | 10 (20) | −3.3 (−9.7 to 3.1) points | 8.9 | 10 | Had a chance, *but see below* |
 | even-opening | 7 | −.00005 (−.00015 to .00004) | .00013 | .00021 | Had a chance, *but see below* |
-| coda-807 | 5 | −.019 (−.287 to .249) | .359 | .047 | **No fair chance** |
+| coda-807 | 3 (5) | .007 (−.345 to .359) | .439 | .047 | **No fair chance** |
 
-Dropping any one date changes none of these verdicts.
+**Dates and encounters** (*corrected 2026-12-22*). We first counted each date as separate. Dates at most three days apart are now one encounter, with the mean of its dates. That changes two rows and no verdict. By date they read −2.0 (−7.7 to 3.8), 8.1 for rejected-rhythm and −.019 (−.287 to .249), .359 for coda-807. The other four pages have no dates that close.
+
+Dropping any one encounter changes no verdict on five pages. **In rejected-rhythm it does in 7 of 10 cases**, from *had a chance* to *excluded by result*: the size found 80% of the time then passes 10 points, though the interval still leaves out a gain of 10. By date nothing changed, so counting dates made this row look firmer than it is.
 
 - **reverse-pace** is the solid case. Its interval excludes the plausible size. The page also planted 25% following, which gained .0177 on 5 of 6 dates, above the page's shuffle limit. That is about the plausible size.
 - **even-opening could not have shown the plausible size.** The rule may only repeat B's last value or average its two. A cue that chose right every time would have gained .00018 over the even reference, below the plausible .00021. The partner and even rules differ in only 84 of 256 cases, and on two of seven dates in none. The gains therefore hardly vary, which makes the calculated size look good.
 - **rejected-rhythm had almost no room.** Its rival is the lead expected when labels are shuffled within day and duration, 15.9 points. The best of the 23,625 possible placements gives 11.0 points more. A gain of 10 needs a nearly perfect arrangement. On 11 of 20 dates the value is exactly zero. A gain of 3.9 points would reach the page's *p* of .05.
-- **coda-807 is far too small on five dates.** Its pass rule also asks for .18, about four times the plausible .047. The label *no fair chance* rests on one reader's code that the page adds no caution about this comparison. The page does call itself exploratory and its checks "a few dates". The size does not depend on that code.
+- **coda-807 is far too small on three encounters (five dates).** Its pass rule also asks for .18, about four times the plausible .047. The label *no fair chance* rests on one reader's code that the page adds no caution about this comparison. The page does call itself exploratory and its checks "a few dates". The size does not depend on that code.
 
-For the three small tests, a rough scaling asks for 43 dates (recipient-latency), 985 (phase-forecast) and 295 (coda-807). More dates of the same kind will not settle the last two.
+For the three small tests, a rough scaling asks for 43 encounters (recipient-latency), 985 (phase-forecast) and 264 (coda-807). More encounters of the same kind will not settle the last two.
 
 ## The missing values
 
@@ -53,8 +55,8 @@ For the three small tests, a rough scaling asks for 43 dates (recipient-latency)
 ## Checks outside the sheet
 
 - **recipient-latency** without the disputed calls: found 80% of the time .339. Still too small.
-- **phase-forecast** over all 12 dates of its three samples: −117 ms (−211 to −22). This does rule out a gain of 5%. It was not the coded comparison and we chose it after seeing the values.
-- **coda-807** over both panels, 10 dates: found 80% of the time .219. Still too small.
+- **phase-forecast** over all 9 encounters (12 dates) of its three samples: −118 ms (−230 to −6). This does rule out a gain of 5%, which is 18.7 ms. By date it was −117 ms (−211 to −22). Without 31 March and 1 April 2015 the upper end is 20 ms, just past that size. It was not the coded comparison and we chose it after seeing the values.
+- **coda-807** over both panels, 7 encounters (10 dates): found 80% of the time .245 (.219 by date). Still too small.
 - **even-opening:** a second calculation in exact fractions from the source gaps gives the same errors and the same largest possible gain.
 
 ## What this does to T-1467
@@ -99,7 +101,7 @@ We kept the cases, the rival and the fitting of each page and replaced only the 
 ## Limits
 
 - Same recordings, same scripts. This checks arithmetic and size, not biology.
-- Dates are treated as independent, and one date can hold a single case.
+- Encounters are treated as independent, and one can hold a single case. How far apart two dates must be is a choice. We took three days after the values were known.
 - For rejected-rhythm the shuffled lead is computed exactly (15.9 points). The page's 1,999 shuffles averaged 16.05.
 - At the smaller size of T-1467 rejected-rhythm and even-opening become *excluded by result*. At the larger one recipient-latency had a chance and phase-forecast is excluded by result.
 

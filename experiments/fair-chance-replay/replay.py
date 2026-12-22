@@ -16,13 +16,15 @@ import sys
 import tempfile
 from collections import Counter, defaultdict
 from contextlib import redirect_stdout
+from datetime import date
 from itertools import combinations, product
 from pathlib import Path
 from statistics import mean
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parent
-sys.path[:0] = [str(EXP / "fair-chance"), str(EXP)]
+sys.path[:0] = [str(EXP / "fair-chance"), str(EXP), str(EXP.parent / "tools")]
+import encounters  # noqa: E402
 import mde  # noqa: E402
 import rejected_rhythm as rr  # noqa: E402
 import score  # noqa: E402
@@ -46,6 +48,29 @@ def find(pattern, text):
     return [float(x) for x in hit.groups()]
 
 
+with encounters.DEFAULT.open(newline="") as f:
+    DAYS = {view.split(":")[1][:3]: row[0] for view, row in encounters.index(csv.DictReader(f)).items()
+            if view.startswith(("S19A:", "S04:"))}
+
+
+def by_encounter(gains, days=3):
+    """[(date or tag, gain)] to one mean gain per encounter: dates at most `days` apart are joined."""
+    dated = sorted((DAYS[k[:3]] if len(k) < 8 else date.fromisoformat(k), g) for k, g in gains)
+    groups = []
+    for day, gain in dated:
+        if not groups or (day - groups[-1][-1][0]).days > days:
+            groups.append([])
+        groups[-1].append((day, gain))
+    return [mean(g for _, g in v) for v in groups]
+
+
+def outside(name, gains):
+    """The checks outside the sheet, by date and by encounter."""
+    print(f"\n{name}, outside the sheet")
+    for unit, v in (("dates", [g for _, g in gains]), ("encounters", by_encounter(gains))):
+        print("  {} {}: {:.4g} ({:.4g} to {:.4g}), found 80% {:.4g}".format(len(v), unit, *mde.from_units(v)))
+
+
 def recipient_latency(d, tmp):
     out = run("recipient_latency.py", d / "S01/sperm-whale-dialogues.csv")
     rows = re.findall(rf"^(20\S+) \| \d+ \| \S+ \| \S+ \| {NUM} \| {NUM} \| ", out, re.M)
@@ -67,6 +92,8 @@ def phase_forecast(d, tmp):
     out = run("phase-forecast.py", d / "Assayag/roles.csv", d / "S04")
     part = out.split("development")[1].split("\nlater")[0]
     rows = re.findall(rf"^(\d{{3}}) \d+ {NUM} {NUM} {NUM} ", part, re.M)
+    every = re.findall(rf"^(\d{{3}}) \d+ {NUM} {NUM} {NUM} ", out, re.M)
+    outside("phase-forecast", [(k, float(b) - float(c)) for k, _, b, c in every])
     seen = find(rf"'scored': {NUM}", part) + find(rf"lag \(ms\) \[{NUM}, {NUM}, {NUM},", part)
     return ["54", "437", "374", "513"], seen, [(k, float(b), float(c)) for k, a, b, c in rows], None
 
@@ -128,6 +155,8 @@ def coda_807(d, tmp):
     out = run("coda_807.py", d / "Assayag/roles.csv", d / "S06")
     rows = re.findall(rf"^day later main2 (\S+) \d+ {NUM} {NUM} {NUM} {NUM} ", out, re.M)
     seen = find(rf"^later main2 {NUM} {NUM} {NUM} {NUM} {NUM} {NUM} ", out)
+    both = re.findall(rf"^day \w+ main2 (\S+) \d+ {NUM} {NUM} {NUM} {NUM} ", out, re.M)
+    outside("coda-807", [(k, float(w) - float(o)) for k, w, _, _, o in both])
     # A rise, not an error: the gain is wearer minus other.
     return (["168", "5", "0.2146", "0.0000", "-0.1146", "0.2339"], seen,
             [(k, -float(o), -float(w)) for k, w, _, _, o in rows], None)
@@ -167,6 +196,10 @@ def main():
         for i in range(len(gains)):
             _, l, h, s = mde.from_units(gains[:i] + gains[i + 1:])
             dropped[score.verdict(dict(new, low=l, high=h, mde=s))] += 1
+        joined = by_encounter([(k, g) for (k, _, _), g in zip(dates, gains)])
+        mid, l, h, s = mde.from_units(joined)
+        left = [mde.from_units(joined[:i] + joined[i + 1:]) for i in range(len(joined))]
+        apart = Counter(score.verdict(dict(new, low=b, high=c, mde=e)) for _, b, c, e in left)
         row = {"page": page, "headline": "same" if same(published, seen) else "DIFFERS",
                "published": " ".join(published), "replayed": " ".join(f"{x:.6g}" for x in seen),
                "dates": len(gains), "base": f"{float(new['base']):.6g}" if new["base"] else "",
@@ -176,7 +209,11 @@ def main():
                "before": score.verdict(old), "verdict": score.verdict(new),
                "smaller_size": score.verdict(new, 0), "larger_size": score.verdict(new, 2),
                "drop_one_date": "; ".join(f"{v} {n}" for v, n in dropped.most_common()),
-               "gain_per_date": " ".join(f"{k}:{g + 0.0:.6g}" for (k, _, _), g in zip(dates, gains))}
+               "gain_per_date": " ".join(f"{k}:{g + 0.0:.6g}" for (k, _, _), g in zip(dates, gains)),
+               "encounters": len(joined), "effect_by_encounter": f"{mid:.6g}", "low_by_encounter": f"{l:.6g}",
+               "high_by_encounter": f"{h:.6g}", "found_80_by_encounter": f"{s:.6g}",
+               "verdict_by_encounter": score.verdict(dict(new, low=l, high=h, mde=s)),
+               "drop_one_encounter": "; ".join(f"{v} {n}" for v, n in apart.most_common())}
         table.append(row)
         frozen[page + ".md"] = {k: str(v) for k, v in new.items()}
         print(f"\n{page}")

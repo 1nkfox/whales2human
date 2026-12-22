@@ -34552,16 +34552,18 @@ times and a table identical to `replay.csv`. The script stops if a replayed
 headline or the coded comparison differs. Columns: `base` is the rival's level,
 `found_80` the smallest gain found 80% of the time, `most_possible` the
 largest gain any cue could reach where it was worked out, `before` the
-T-1467 verdict. The shuffle line gives 23,625 placements, expected lead .1593,
+T-1467 verdict. The columns from `encounters` on repeat the row with dates at
+most three days apart joined, dated by [tools/encounters.csv](../tools/encounters.csv).
+The page's table uses them. The shuffle line gives 23,625 placements, expected lead .1593,
 *p* = .05 from +.0388 and a largest lead of +.1099. The last lines give the
 T-1467 shares with these six rows, first `not settled` with 6.3% and 18.1%,
 then `uncommon` with 6.3% and 12.7% after adding its opened reports.
 
 For the baseline errors per date run the
-[T-80](#recipient-latency-t-80) command and `reverse_pace.py "$D"`. For the
-checks outside the sheet pass the differences per date to `mde.py units`:
-all 12 date lines of `phase-forecast.py`, or the ten `main2` date lines of
-`coda_807.py`.
+[T-80](#recipient-latency-t-80) command and `reverse_pace.py "$D"`. The
+checks outside the sheet are printed by `replay.py`: phase-forecast -116.8
+(-211.3 to -22.34) on 12 dates and -118.3 (-230.1 to -6.487) on 9 encounters,
+coda-807 found 80% of the time .2192 on 10 dates and .2448 on 7 encounters.
 
 **Largest reachable gain.** Add to the same folder `S01/DominicaCodas.csv`,
 `S02/pacific_coda_data.csv` ([S02](../SOURCES.md#s02-pacific-codas) under this
