@@ -200,5 +200,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1074 · Repeating after three seconds](silent-repeat.md) | Same-type repeats occurred in 11/14 unfilled windows versus 16/19 with a prompt start, all of type 1+1+3. Check continuous localized recordings with multiple initial types. |
 | [T-1075 · Rhythm across three renditions](calf-practice.md) | All three juvenile triples had smaller second steps in normalized L1 distance. One date and no calf triples qualified. Two alternative distances fell in only two triples. Compare identified young callers across dates against matched adult repetition. |
 | [T-1076 · Rhythm in adult repeats](adult-practice.md) | Across eight adults, 23 of 41 runs converged. Weighting types as in Tweak gave a mean distance reduction of 0.002907 versus 0.010211 for Tweak. Omitting Sam changed the adult mean to −0.000017. Match initial variability and type across multiple identified juveniles and adults. |
+| [T-1081 · Listener rule on known wearers](listener-rule.md) | Caller labels that do not rest on pulse intervals, on any remote recording. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
