@@ -24139,3 +24139,83 @@ using all training endings. The second command checks 24 original
 transfers and four additional ones, including the 2019–20 subset,
 using separate readers, exact comparisons and QR.
 
+## Travel time for an overdue click
+
+[T02 / #953 report](../theories/failed/overdue-travel.md) ·
+[Plan and follow-up](overdue-travel-plan.md) · [Python](overdue_travel.py)
+
+Use Python 3.11 or newer, standard library only (tested on 3.14.6).
+Set D to an external directory. Obtain the full clall.txt via the
+authors' [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+Save it as "$D/S429C/clall.txt" without changing line endings. See
+[Isojunno et al. S299R](../SOURCES.md#s299r-regular-search-trains)
+for the other file. Check the terms of both sources. Keep both local.
+
+```sh
+mkdir -p "$D/S429C" "$D/S299R"
+curl -fsSL https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv -o "$D/S299R/Supplement_data.csv"
+python3 -IB experiments/overdue_travel.py "$D" --details
+```
+
+Both SHA-256 checks are automatic. Expect 143 and 158 decisions on
+recording clocks, with 50/60 and 69/74 flags excluded by the latest
+return time. The printed count pairs give exclusions / unknowns, with
+the denominator printed separately as n. Each double line shows B's
+row ID and signed excess in metres with prior and all nearby positions.
+Seven of nine have a positive excess with all nearby positions.
+Omit --details to suppress individual cases. Each case lists clock
+(0 recording, 1 alternate), B device, B row ID, flag, target and
+available margins in metres. An absent margin means abstention.
+
+For the separate [minute-position sensitivity](overdue_minutes.py),
+retain both original files and add [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+With Python 3.14.6 run the following from the repository root.
+
+```sh
+mkdir -p "$D/S148M"
+curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/S148M/Manuscript_mtab_etab.Rd"
+python3 -m venv "$D/minute-env"
+"$D/minute-env/bin/python" -m pip install rdata==1.1.0 xarray==2026.12.0 pandas==3.1.2 numpy==2.5.5
+"$D/minute-env/bin/python" -IB experiments/overdue_minutes.py "$D"
+```
+
+The script verifies the S148M hash. Expect seven positive margins with
+the extra minute and eight without. Row 3671239 switches from −366 to
++234 m. Positions stay local. No manual matching.
+
+For the [common-clock follow-up](overdue-clock-plan.md) run the
+standard-library command with the same S429C and S299R files.
+
+```sh
+python3 -IB experiments/overdue_clock.py "$D"
+```
+
+Expect nine cases, with 9, 9, 8 and 7 exclusions at the expected beat,
+end of the flag window, forecast issue and actual return. D advances
+the source device, in seconds. The two excesses in metres are for
+emission inside the band with arrival by the return, then for arrival
+by 1.2P at D=2. The 40 m rows reproduce the old motion padding.
+The common lower bound is about 1.92333 s. The script alternately
+projects the proposed points onto the distance and depth constraints
+and checks the original inequalities independently of the stopping
+rule. Expect verified paths at 1.925 s and a separate construction
+meeting the second decision deadline at D=2. The slope of a segment
+is bounded in three dimensions. Positions are never printed. A failed
+search would be inconclusive. No manual adjustments.
+
+The [environmental check](overdue-profile-plan.md) uses S429C and
+S299R with [Lam et al. S101T](../SOURCES.md#s101t-paired-tag-times).
+Save the linked TNO 2018 R10958 report unchanged at
+"$D/S101T/TNO-2018-R10958.pdf". Check the labeled right border in
+each upper panel of Figure 3.16, pp. 41–47, and the first and last
+CEE03 times in Table 3.9. These are manual readings. The script checks
+the PDF hash and prints the transcriptions before using them.
+
+```sh
+python3 -IB experiments/overdue_profile.py "$D"
+```
+
+Expect seven right edges of 1495 m/s. At this illustrative speed cap
+the shortfalls are +128.613 m and −558.266 m. Both returns precede
+the first CEE03 profile by more than four hours.
+

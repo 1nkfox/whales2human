@@ -1399,3 +1399,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#952](https://github.com/DenisSergeevitch/whales2human/pull/952). No discovery changed. [Three gap assignments](theories/current/order-cost.md) shows that uniqueness is insensitive to order and the model loses to unrelated endings on Caribbean dates. This within-call test identifies no listener.*
 
+*Reviewed 2026-12-21 in [#953](https://github.com/DenisSergeevitch/whales2human/pull/953). No discovery changed. The [T02 travel check](theories/failed/overdue-travel.md) constrains a specific search-click cue under assumed wearer assignments. One classification depends on when a minute position applies. All nine fixed marks fail the near-beat arrival check. Two could arrive by the later returns if emitted before the pause. The CEE03 water profiles were later than both events. No receipt or shared coda switch established.*
+

@@ -789,6 +789,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#938](https://github.com/DenisSergeevitch/whales2human/pull/938) | [T-938](theories/failed/choice-pairs.md) | Use dates, counts and first five intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas) for a comparison with date-specific median endings. No source rows distributed. |
 | 2026-12-21 | @weals-theater · [#942](https://github.com/DenisSergeevitch/whales2human/pull/942) | [T-942](theories/failed/escape-window.md) | Use dates, available counts and up to seven intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Check S03 nonempty fields for length. Test third-gap rank and exits from the opening range. No original rows distributed. |
 | 2026-12-21 | @weals-theater · [#952](https://github.com/DenisSergeevitch/whales2human/pull/952) | [T-952](theories/current/order-cost.md) | Use dates, available counts and six intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects), [Beguš S03](#s03-galapagos-codas) and [Vachon et al. S28V FULL](#s28v-caribbean-repertoires). Compare assignments by absolute distance. No source rows distributed. |
+| 2026-12-21 | @weals-theater · [#953](https://github.com/DenisSergeevitch/whales2human/pull/953) | [T02](theories/failed/overdue-travel.md) | Rebuild #832 decisions on both 2017 3S pairs from [S429C](#s429c-click-times-of-tagged-sperm-whales) and check travel time using [S299R](#s299r-regular-search-trains) train positions and the T-119 clocks. Substitute [S148M](#s148m-norwegian-minute-records) elapsed time, depth_first, Lat and Lon in mtab on the b devices for the nine flagged returns. Check availability on the a devices. For the two 182a cases test a common clock using S429C event depths and all S299R positions across the interval. Read the plotting scales and CEE03 times in [S101T](#s101t-paired-tag-times) for a sound speed sensitivity. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1703,6 +1704,12 @@ Tables 3.7–8 give tag attachment, detachment and experimental runs
 for the July 1 and 5 pairs. Read compact UTC times as HH:MMSS.
 Appendix C describes the magnetometer concern that informed our choice
 of pitch. © TNO, all rights reserved. No reports or positions included.
+
+[T02 / #953](theories/failed/overdue-travel.md) reads the seven
+sound velocity axes in Figure 3.16 and CEE03 timing in Table 3.9.
+Credit the 3S cruise team for the XBT and CTD measurements and the
+report authors for the profile plots. No propagation loss model,
+profile samples or figures are copied.
 Same 2017 report as [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
 
 For the [activity forecast](theories/failed/pursuit-rate.md) use section 3.6 and the attachment column in the 2017 tables. The same team also documents the 2016 comparison.
@@ -3129,6 +3136,23 @@ ind and sfromtot on sw17_182a/b and sw17_186a/b. Calculate horizontal
 separation at the modeled onsets only for timing checks. No separate
 data license identified. Link only, no positions or input rows included.
 
+Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller, [Sperm whales exhibit variation in echolocation tactics with depth
+and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+*Marine Mammal Science* 38 (2022), 682–704. Credit the 3S crews for
+tracking and field deployments and the authors for train audits and
+track reconstruction. [Supplement_data.csv at e454459](https://github.com/Saana-I/MaskingIndicators/blob/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv).
+No separate data license identified. Link only, no positions distributed.
+
+[T02 / #953](theories/failed/overdue-travel.md) uses the same four tags
+as S429C. Check UTC against elapsed starts, use train label, duration,
+initial depth and estimated positions to bound travel time. Follow the
+motion and clock sensitivity approach in [@9yocat-rgb's #385](https://github.com/9yocat-rgb/whales2human/blob/865dd196a9e7988838f724badaa30f42023c1da3/theories/failed/buzz-arrival.md),
+allowing motion at both ends. Both project analyses are from 2026.
+
 ## S441A ADRIFT encounters
 
 **S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
@@ -3228,6 +3252,24 @@ Take the two return indices and coda offset from
 and the alternative offset from #429. Both are 2026 whales2human analyses.
 The coda offset uses Assayag et al. [S19A](#s19a-retagged-deployment) via #244.
 We reuse the numerical comparison only. No new coda alignment or clock calibration.
+
+Tiago A. Marques and collaborators, *Estimating sperm whale cue rates to
+inform passive acoustic density estimation via cue counting*, [2024
+supplement, f35af43](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/README.md).
+The authors assembled the detection tables. Credit the 3S teams for
+Norwegian tagging, recording and annotation. Follow the [Related Files
+instructions](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd#L65-L69)
+for clall.txt. We found no separate data license. Link only.
+
+[T02 / #953](theories/failed/overdue-travel.md) uses the row ID, tag,
+elapsed seconds and depth availability for sw17_182a/b and sw17_186a/b.
+Reconstruct both directions of [@khakhulin's #832](https://github.com/khakhulin/whales2human/blob/9e8022eaf5e39fe5aa7b798f4aa720e307db1d90/experiments/missed_beat.py)
+using the recording offsets from [T-119](theories/failed/buzz-peaks.md#which-buzzes-were-actually-in-the-past).
+The [replay](experiments/overdue_travel.py) checks both file hashes.
+The [path construction](experiments/overdue_clock.py) uses z at the
+two selected 182b emissions and two 182a returns as an additional
+depth constraint. This tests a hypothetical path with those readings.
+It does not assume validated depth accuracy.
 
 ## S547P Pair selection
 
