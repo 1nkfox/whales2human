@@ -110,3 +110,15 @@ Resegment by fixed start-to-start <6 seconds (roughly 5 plus one series)
 to check dependence on subtracting the prior duration. Still require
 eligible positive gap and same REC. Test the same fully bounded runs
 definition, report all and homogeneous runs. No threshold search.
+
+## After role-specific timing comparison
+
+Role 2 timing alone scored .18105 vs .22351 for the last coda. Test
+chronological transfer using all anchors through 31 March 2015 for
+training, scoring only dates from 2 April 2015 onward to leave a day
+buffer. Exclude test IDs also present in training as a further subset
+for the wearer only. The other local label remains anonymous. Report
+same models with same weights, no tuning. Show raw denominators and
+event rates for prior role 2 age in [0,1], (1,3], (3,5], (5,8] and
+(8,15] on the main anchors. These ages are measured from start,
+not time silent. Bin comparisons are descriptive, no peak test.
