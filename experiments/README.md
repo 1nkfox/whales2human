@@ -16485,3 +16485,25 @@ pooled and row-respecting spreads (ms), common assignment count, possible
 overlap signs and whether the pattern qualifies before removing March.
 The reversible list gives minimum radii and the two first-row lines.
 
+## Level matched distractors
+
+[T-716](../theories/current/matched-distractor.md) ·
+[Plan](matched-distractor-plan.md)
+
+Place the 27 launch workbooks in [inputs.sha256](inputs.sha256) and matching
+mono FLACs in [may-audio.sha256](may-audio.sha256) under `$D/S04` with
+original file names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/matched_distractor.py "$D" --details
+~~~
+
+Expect `all 123 92.0 66.0 81.0 94.0 69.0` followed by rates. Columns give
+credits for shape, louder, level proximity, roughness and shifted
+references. Detail lines give file, sheet row, click index, signed rival
+offset in ms, five credits and indicators for first retained contest, both
+candidates clear of weakness and clipping, and both shifted references clear
+of marks. Omit `--details` for summaries.
+
