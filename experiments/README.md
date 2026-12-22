@@ -23645,3 +23645,13 @@ each archive. A synthetic test in each file format checks that a
 group with two labeled and three unlabeled calls keeps five without
 type, two within type. A separate untyped singleton is excluded.
 
+## Spacing two reference dates
+
+[T-854 results](../theories/current/week-apart.md). Put [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues) and [S782M analyzed codas](../SOURCES.md#s782m-mediterranean-dialects) saved as hvj6k outside the checkout. Set D to their directory.
+
+```sh
+python3 -I experiments/week_apart.py "$D/DominicaCodas.csv" "$D/hvj6k"
+```
+
+The changed rows show unit, target, ordinary older date, latest, replacement, target count, then coverage and overlap percentages. Expect 23 changed Dominica week dates (+7.30 points), 27 fortnight dates (−4.78) and three Hellenic changes (−4.51 for either). No manual assignments.
+
