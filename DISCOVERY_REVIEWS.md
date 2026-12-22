@@ -1012,3 +1012,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#829](https://github.com/DenisSergeevitch/whales2human/pull/829). No discovery changed. [Two transients after a pause](theories/failed/pulse-reset.md) raised log loss on both reused dates. A delayed copy can also activate the detector, and the source remains unknown.*
 
+*Reviewed 2026-12-21 in [#830](https://github.com/DenisSergeevitch/whales2human/pull/830). No discovery changed. [T-830](theories/failed/year-decay.md) tested year weights for reaching six on reused data, outside W04’s seven-click prediction.*
+

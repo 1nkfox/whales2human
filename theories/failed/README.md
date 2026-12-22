@@ -352,5 +352,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-804 · Reassign cues before the third click](cue-timing.md) | A 2 ms saving required 15.89 s of lead. Held-date misses rose from 22.95 to 26.26 ms. | Check available cues before matching. |
 | [T-810 · Extra weight after a restart](restart-repeat.md) | Two of four pairs improved. No common positive increment can meet both the 1% and three-pair thresholds. | Check direct arrivals and individual repeats on new pairs. |
 | [T02 · Two transients after a pause](pulse-reset.md) | Adding the pause raised log loss on both May dates and after every single test clip deletion. | Localize direct arrivals and check for wearer activity. |
+| [T-830 · Prefer recent years](year-decay.md) | At click four, Brier loss for reaching six was .12814 vs .12273 with equal votes and .11962 favoring older years. | Separate donor influence from target influence on new balanced dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

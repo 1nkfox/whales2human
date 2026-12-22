@@ -18518,3 +18518,23 @@ thinned, first and second R times in ms (−1 if absent), probabilities B
 and B+R, and gain in nats. Use `awk '$1=="row" && $6!=$8' scores.txt`
 to inspect all disagreements between R and the target.
 
+## Year decay
+
+[T-830](../theories/failed/year-decay.md) uses the full [S01](../SOURCES.md#s01-dominica-dialogues)
+Dominica table. Python 3.11+, standard library. The script checks SHA-256.
+
+```sh
+D="$HOME/whales2human-inputs/S01"
+mkdir -p "$D"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+python3 -I experiments/year_decay.py "$D/DominicaCodas.csv"
+python3 -I experiments/year_decay.py "$D/DominicaCodas.csv" --misses
+python3 -I experiments/year_decay.py "$D/DominicaCodas.csv" --drop 2009-02-05
+```
+
+Expect 561/3,773 positives on 35 dates. Equal, recent and older Brier loss
+.12273, .12814, .11962. Then 483/3,084 under coarse screening. Misses list
+the target line, Unit, date, outcome, three probabilities and donor lines
+(header line 1). Slopes 0, 0.5 and −0.5 correspond to equal, recent and older.
+The post hoc drop removes one date in both roles (556/3,663 positives).
+
