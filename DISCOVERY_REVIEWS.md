@@ -741,3 +741,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#618](https://github.com/DenisSergeevitch/whales2human/pull/618). No discovery changed. [T-618](theories/failed/level-pitch.md) worsened posture forecasts in development and on a separate spent date. No listener check passed.*
 
+*Reviewed 2026-12-21 in [#620](https://github.com/DenisSergeevitch/whales2human/pull/620). No discovery changed. [T-620 Local motion](theories/failed/local-motion.md) found no spectral gain on B at either clock.*
+

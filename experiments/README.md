@@ -14634,3 +14634,30 @@ line gives both tags, S01 rows, B onset index, two pulse checks,
 current tilt, history, cue update, unconditional reduction, measured
 tilt, contraction and prior flattening flags. Exclusions list both rows.
 
+## T-620 Local motion
+
+[Plan](local-motion-plan.md) · [Influence check](local-motion-check.md)
+· [Report](../theories/failed/local-motion.md).
+Use [Vowel and movement](#vowel-and-movement) inputs with S01 dates,
+S19A marks, S58B codamd.csv and codasp.csv, and ten S06 sensor files
+(119a/b, 078a/c, 090a/b, 091a/b and 133a/b). Skip 078b. The parent
+reader checks the hashes. Tested with Python 3.14.
+
+```sh
+mkdir -p "$D/S58B"
+for f in codamd.csv codasp.csv; do
+  curl -fsSL "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/S58B/$f"
+done
+python -m venv "$D/clock-env"
+"$D/clock-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/clock-env/bin/python" -I experiments/local_motion.py "$D" --rows
+```
+
+Expect 116 reciprocal calls and 33 changes in B sample. Post gains
+are -0.11173, -0.02874 and -0.02513 m² in B, B minus A, A order.
+Cases give mode, S19A rows A/B, local and mapped B samples (zero-based),
+i indicator and three triples in that order for observed changes (m),
+baseline losses and augmented losses (m²). Exchange lines give first A
+row, number omitted, remaining March 31 and overall contrast savings.
+No manual scoring.
+
