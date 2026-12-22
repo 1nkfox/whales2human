@@ -1,15 +1,17 @@
 """Slow clicks on the WhaleSonic bottom recorders (S09), by direction. Usage: slow_groups_sound.py LIST.csv PART OUT [PROCESSES]
 PART is dev or held. One ten-minute file at a time: fetch, check its SHA-256 against the list, read, delete. Needs numpy, scipy
-and the programs curl and flac. Without arguments: a self-test on made-up sound.
+and the programs curl and flac. Without arguments: self-tests on made-up sound and on a broken download, without network.
+If a file fails, the run ends with an error; run it again to fetch only what is missing. The scorer refuses a partial set.
 
 Pulses   0.8-4.5 kHz energy over 8 ms, four times its 3 s median, highest within 50 ms, on each of three recorders.
 Match    the same pulse on the other two recorders of a cluster (A or B) within the sound travel time, fitting one direction.
 Voice    matches whose two delays move by at most 6 ms from one to the next, within 60 s.
 Slow     see lone() and find(). Low: energy at 0.7-3.5 kHz against 5-7.5 kHz, noise removed.
 This program writes the pulses of all seven recorders, one small table per file; find() makes the slow clicks from a table."""
-import csv, hashlib, os, subprocess, sys, urllib.request
+import csv, hashlib, os, subprocess, sys, tempfile, urllib.request, zipfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from unittest import mock
 import numpy as np
 from scipy.ndimage import maximum_filter1d, median_filter, uniform_filter1d
 from scipy.signal import butter, resample_poly, sosfiltfilt
@@ -109,17 +111,81 @@ def sound(path):
     x = np.frombuffer(raw, "<i2").reshape(-1, 7); return [resample_poly(x[:, i].astype("f4"), 2, 25) for i in range(7)]
 
 
+def table(out, name): return out / (name[:-5] + ".npz")
+
+
+def intact(path, digest):
+    """Whether a pulse table is there, whole, and made from the recording in our list."""
+    try:
+        with np.load(path) as z: return str(z["sha256"]) == digest
+    except (OSError, EOFError, KeyError, ValueError, zipfile.BadZipFile): return False
+
+
+def listed(path, part):
+    with open(path) as f: return [(r["file"], r["sha256"]) for r in csv.DictReader(f) if r["part"] == part]
+
+
+def scanned(jobs, out):
+    """Stops unless every listed file has its table: a number from some of them is not the result."""
+    bad = [n for n, digest in jobs if not intact(table(out, n), digest)]
+    if bad or not jobs: sys.exit(f"{len(bad)} of {len(jobs)} files are not scanned (first: {(bad or ['no such part'])[0]}); run slow_groups_sound.py again")
+
+
 def one(job):
-    name, out, digest = job; done = out / (name[:-5] + ".npz")
-    if done.exists(): return name, "have"
-    p = out / name
-    for _ in range(4):
-        subprocess.run(["curl", "-sf", "--retry", "5", "-o", str(p), URL + "BottomHydrophones/flac/" + name])
-        if p.exists() and hashlib.sha256(p.read_bytes()).hexdigest() == digest: break
-    else: return name, "FAILED"
-    x = sound(p); p.unlink(); P = [pulses(y) for y in x]
-    np.savez_compressed(done, seconds=len(x[0]) / FS, **{f"p{i}": q for i, q in enumerate(P)}, **{f"low{i}": low(x[i], P[i][:, 0]) for i in (0, 4)})
-    return name, *map(len, P)
+    name, digest, out = job; done = table(out, name); p = out / name
+    if intact(done, digest): return name, "have"
+    try:
+        for _ in range(4):
+            subprocess.run(["curl", "-sf", "--retry", "5", "-o", str(p), URL + "BottomHydrophones/flac/" + name])
+            if p.exists() and hashlib.sha256(p.read_bytes()).hexdigest() == digest: break
+        else: return name, "FAILED"
+        x = sound(p); P = [pulses(y) for y in x]; part = done.with_suffix(".part.npz")      # a run cut off while writing leaves no table
+        np.savez_compressed(part, seconds=len(x[0]) / FS, sha256=digest, **{f"p{i}": q for i, q in enumerate(P)}, **{f"low{i}": low(x[i], P[i][:, 0]) for i in (0, 4)})
+        part.replace(done); return name, *map(len, P)
+    except Exception as e: return name, "FAILED", repr(e)[:200]
+    finally: p.unlink(missing_ok=True)
+
+
+def scan(jobs, out, procs=1):
+    out.mkdir(parents=True, exist_ok=True); todo = [(*j, out) for j in jobs]
+    if procs == 1:
+        for r in map(one, todo): print(*r, flush=True)
+    else:
+        with ProcessPoolExecutor(procs) as pool:
+            for r in pool.map(one, todo): print(*r, flush=True)
+    scanned(jobs, out)
+
+
+def refusal(step, *args):
+    try: step(*args)
+    except SystemExit as e: return str(e.code)
+    raise AssertionError(f"{step.__name__} accepted a partial set")
+
+
+def broken_download_test():
+    """Of two listed recordings one is missing at the source, a local folder: the scan must end with an error. The real scorer
+    must refuse the real held-out list while tables are missing or from another recording. Those tables are empty stand-ins."""
+    with tempfile.TemporaryDirectory() as folder:
+        work = Path(folder); source = work / "BottomHydrophones/flac"; source.mkdir(parents=True); out = work / "out"
+        raw = np.random.default_rng(2).integers(-900, 900, (200000 * 10, 7)).astype("<i2").tobytes()
+        subprocess.run(["flac", "-s", "--force-raw-format", "--endian=little", "--sign=signed", "--channels=7", "--bps=16", "--sample-rate=200000",
+                        "-o", str(source / "there.flac"), "-"], input=raw, check=True)
+        jobs = [("there.flac", hashlib.sha256((source / "there.flac").read_bytes()).hexdigest()), ("gone.flac", "0" * 64)]
+        with mock.patch.dict(globals(), URL=work.as_uri() + "/"):
+            assert refusal(scan, jobs, out).startswith("1 of 2 files are not scanned (first: gone.flac)")
+            scan(jobs[:1], out)                                             # with every file there it ends without an error
+            assert refusal(scan, [("there.flac", "0" * 64)], out).startswith("1 of 1")      # another recording under the same name
+        done = table(out, "there.flac"); done.write_bytes(done.read_bytes()[:-100]); assert refusal(scanned, jobs[:1], out).startswith("1 of 1")
+        assert refusal(scanned, [], out)
+        here = Path(__file__).resolve().parent; held = listed(here / "slow-groups-files.csv", "held")
+        score = lambda path: subprocess.run([sys.executable, here / "slow_groups_score.py", out, path], capture_output=True, text=True)
+        for n, digest in held[1:]: np.savez(table(out, n), sha256=digest)
+        for n in (1, 2):
+            r = score(here / "slow-groups-files.csv"); assert r.returncode and r.stderr.startswith(f"{n} of {len(held)} files are not scanned (first: {held[0][0]})"), r
+            np.savez(table(out, held[1][0]), sha256="0" * 64)
+        short = work / "short.csv"; short.write_text("".join((here / "slow-groups-files.csv").read_text().splitlines(True)[:-1]))
+        r = score(short); assert r.returncode and "differs" in r.stderr, r
+    print("self-test passes: a partial scan is refused by the scan and by the scorer")
 
 
 def selftest():
@@ -138,8 +204,6 @@ def selftest():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4: selftest(); sys.exit()
-    out = Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True); os.environ["OPENBLAS_NUM_THREADS"] = "1"
-    jobs = [(r["file"], out, r["sha256"]) for r in csv.DictReader(open(sys.argv[1])) if r["part"] == sys.argv[2]]
-    with ProcessPoolExecutor(int(sys.argv[4]) if len(sys.argv) > 4 else 1) as pool:
-        for r in pool.map(one, jobs): print(*r, flush=True)
+    if len(sys.argv) < 4: selftest(); broken_download_test(); sys.exit()
+    os.environ["OPENBLAS_NUM_THREADS"] = "1"
+    scan(listed(sys.argv[1], sys.argv[2]), Path(sys.argv[3]), int(sys.argv[4]) if len(sys.argv) > 4 else 1)

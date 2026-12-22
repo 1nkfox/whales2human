@@ -90,3 +90,13 @@ python3 $E/slow_groups_sound.py $L held HELD 6 && python3 $E/slow_groups_score.p
 ```
 
 Needs numpy, scipy, `curl` and `flac`. The held-out part fetches about 215 GB, one file at a time. The scorer stops if a table is missing.
+
+## Changes before scoring
+
+**22 December 2026, before any held-out sound was opened.** A guard against broken downloads was added. No rule, number, threshold or file of the plan changed.
+
+- Before, a file that failed to download was only printed and the scan ended without an error. The scorer looked for missing tables, but not whether a table was whole or came from the listed recording.
+- Now the scan ends with an error if any file fails. Run it again and it fetches only what is missing. Each table carries the SHA-256 of its recording.
+- The scorer stops unless its list is [slow-groups-files.csv](slow-groups-files.csv) and every listed file has a table made from the recording with the listed SHA-256.
+- The self-test of `slow_groups_sound.py` breaks a download on purpose and checks both refusals, without network. It needs `flac`.
+- The development week, fetched again with the new program, gives the same 84 tables and the same score. A folder with 6 of its 84 tables is refused.
