@@ -178,5 +178,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-440 · Click rate recovery](buzz-rebound.md) | The planned update increased error on both dates. One pursuit accounted for the direct rule's only date gain. | Verify zero bins on paired audio before comparing recoveries. |
 | [T-442 · Feeding buzzes at similar depths](buzz-layer.md) | The cue recovered only part of the error added by the paired model. No reliable gain over B alone. Local timing shifts gave 50.47 joint positives against 56 observed in 2019 and 5.38 against 5 earlier. | Measure arrivals and prey within comparable dives. |
 | [T-471 · Raise the chance of an ending after another buzz ends](buzz-history.md) | Brier error rose on both supported dates. Every positive fraction of remaining probability lost. | Test synchronized arrivals against prior movement on new pairs. |
+| [T-297 · Receiver separation](receiver-bound.md) | Neither day forced over 3 m after one omission under the planned clock. On 119 only two of 74 omissions brought the result to 3 m or less. | Calibrate clock rate changes independently. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

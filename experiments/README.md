@@ -9715,3 +9715,40 @@ averages of the three earlier dates from [#454](https://github.com/DenisSergeevi
 Use optional `--curve FILE` with a new path to export the split
 positions, B gain, Δ and gain over repeating the previous rate.
 
+## Receiver separation
+
+[T-297 sensitivity](../theories/failed/receiver-bound.md) uses Python
+3.11+ and the standard library. From the root, with a directory outside
+the checkout, obtain the [S01](../SOURCES.md#s01-dominica-dialogues)
+dialogue file. The script checks [the parent hash](pair-range.sha256).
+
+~~~sh
+D="$(mktemp -d)"
+mkdir -p "$D/S01"
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/receiver_bound.py "$D" --details
+~~~
+
+Expect 5, 157, 56, 74 and 9 retained links by tag code. The 090 and 119
+minima are 0.14562375 and 2.156475 m. Both miss the 3 m criterion.
+Details list every deletion with its limiting S01 row numbers and each
+recording omission. The straight and parent-union lines are post hoc.
+
+[Rate sensitivity after review](receiver-flex-plan.md) uses the same
+source directory and the [original matching code](receiver_bound.py).
+
+~~~sh
+python3 -I experiments/receiver_flex.py "$D" --details
+~~~
+
+Expect minimum δ after one optimized deletion of 0.14837 and
+36.86391 ppm. At δ = 50 ppm with the total rate capped, expect
+0/157 and 72/74 deletions above 3 m. The printed `total` rows cap
+the actual rate and `center` caps only the fitted central rate.
+`inf` means no solution under the total rate cap. The first and
+second scores use all links and the original omission. The third
+minimizes over single deletions. A deletion outside the binding
+constraints cannot lower a minimum. Details print every omission,
+including ties. Synthetic single-source bounds are zero on both
+dates and alternating emitters give 18.498 and 18.489 m.
+
