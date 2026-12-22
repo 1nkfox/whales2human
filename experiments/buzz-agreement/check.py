@@ -90,7 +90,9 @@ def recount(pair, names, train, tags, rows):
                 delta = A.t[idx[a][ar]] + offset - B.t[0]
                 before = delta // 600 - 1
                 assert 0 <= before < i
-                compare(r, ar=ar, X=x, Y=y, agree=agree, p=p, q=q, updated=g, first=first,
+                early = (A.t[js.min()] - 150 - B.t[0]) // 600 - 1
+                assert 0 <= early <= before
+                compare(r, earlier=B.mark[early], ar=ar, X=x, Y=y, agree=agree, p=p, q=q, updated=g, first=first,
                         pre=B.mark[before], lag=(600*i-delta-600)/10, same_row=js[0] == js[-1],
                         z=log(p/(1-p)), u=(x-q)*agree, gain=losses[-1][0]-losses[-1][1],
                         miss_H=(h >= .5) != y, miss_ungated=(u >= .5) != y,

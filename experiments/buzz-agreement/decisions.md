@@ -20,3 +20,10 @@
    including both directions. Check if the pooled difference in activity
    was already present before either candidate. This is a measurement
    check, with no new hypothesis, threshold or change in verdict.
+4. B was already more active by 14.24 percentage points before either
+   possible minute, compared with 13.70 in the target. Each pair kept
+   its own contrast sign. All 27 original columns of all 8,613 records
+   were unchanged by adding this earlier observation and simplifying
+   the future-mark check. To show the cost of the gate, also summarize
+   the existing unconditional comparator across the same 81 clocks.
+   This extra summary is descriptive and cannot rescue a failed rule.

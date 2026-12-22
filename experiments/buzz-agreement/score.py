@@ -32,11 +32,11 @@ def view(tags, names, train, shift):
     for indices in placement["blocks"](first[:, None]):
         outcomes = y[indices]
         running[indices] = history["running"](z[indices], outcomes)
-        # A triangular batch flips the current outcome and all future ones
-        # at every decision. The selection step already hides later marks.
+        # Truncate after each decision and change its outcome. The selection
+        # step separately checks features with later marks hidden.
         for i, k in enumerate(indices):
-            flipped = np.r_[outcomes[:i], 1-outcomes[i:]]
-            prob = history["running"](z[indices[:i+1]], flipped[:i+1])[-1]
+            flipped = np.r_[outcomes[:i], 1-outcomes[i]]
+            prob = history["running"](z[indices[:i+1]], flipped)[-1]
             np.testing.assert_array_equal(prob, running[k])
     d = pd.DataFrame(list(cases), columns=["B", "br", "A"])
     d["ar"], d["X"], d["Y"], d["q"] = ar, x, y, q
@@ -65,13 +65,22 @@ def forecasts(tags, names, train, group):
     print(group, "worst lead min/max", clearance.min(), clearance.max(),
           "same row / changed row same flag / changed flag",
           same_row.sum(), (~same_row & agree).sum(), (~agree).sum())
+    # Post hoc negative control only. Finish B's minute before even the
+    # older candidate could start, allowing a full 15 s advance.
+    earlier = []
+    times = {b: dict(zip(tags[b].row, tags[b].t)) for b in names}
+    for r in aligned[15].itertuples():
+        b = tags[r.B]
+        j = b.before(times[r.A][r.ar] - 150, 0)
+        assert j >= 0 and b.base[j] and np.isfinite(b.mark[j])
+        earlier.append(int(b.mark[j]))
     frames = {}
     for s in SHIFTS:
         # Positive s delays the second device, whichever role it plays.
         f = aligned[s].where(aligned[s].A == names[1], aligned[-s], axis=0).copy()
         assert f.Y.equals(aligned[0].Y)
         f["pair"], f["shift"], f["agree"] = group, s, agree
-        f["same_row"] = same_row
+        f["same_row"], f["earlier"] = same_row, earlier
         f["z"] = np.log(f.p) - np.log1p(-f.p)
         f["u"] = (f.X-f.q) * agree
         f["ungated"] = logistic(f.z + BETA*(f.X-f.q))
@@ -144,15 +153,15 @@ def report(results, tags):
               counts.get(1, 0), counts.get(0, 0), d.quiet.sum())
         print("H, C, gated, ungated", *losses[-1], "savings by clock", *clocks[-1])
     all_rows = pd.concat([views[0] for views in results.values()], ignore_index=True)
-    for cols in (["agree", "X"], ["B"], ["same_row", "agree"]):
-        print(all_rows.groupby(cols).agg(n=("Y", "size"), pre=("pre", "sum"),
+    for cols in (["agree", "X"], ["B"], ["same_row", "agree"], ["pair", "agree", "X"]):
+        print(all_rows.groupby(cols).agg(n=("Y", "size"), earlier=("earlier", "sum"), pre=("pre", "sum"),
               last=("last", "sum"), starts=("Y", "sum"), C_miss=("miss_C", "sum"),
               new_miss=("miss_updated", "sum"), gain=("gain", "mean")).to_string())
     d = all_rows
     print("pooled", len(d), "starts", d.Y.sum(), "agreed", d.agree.sum(),
           "misses H/C/gated/ungated", *d[["miss_H", "miss_C", "miss_updated", "miss_ungated"]].sum(),
           "fixed/introduced", (d.miss_C & ~d.miss_updated).sum(), (~d.miss_C & d.miss_updated).sum())
-    print("quiet starts / n", d.loc[d.quiet, "Y"].sum(), d.quiet.sum(), "savings", quiet)
+    print("quiet starts / n", d.loc[d.quiet, "Y"].sum(), d.quiet.sum(), "savings", np.array(quiet))
     print(d.loc[[d.gain.idxmin(), d.gain.idxmax()]].to_string(index=False))
     h, base, gated, ungated = np.mean(losses, axis=0)
     gains = np.array(clocks)[:, 1]
