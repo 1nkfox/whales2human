@@ -177,6 +177,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-227 · Follow the caller’s earlier vertical pace](vertical-pace.md) | On 53 paired openings the five-second depth error rose from 0.28119 to 0.28250 m. | Separate shared motion before the first click from a later change by the second animal. |
 | [T-288 · Adult clicks predict contact with a calf](calf-contact.md) | Raising the chance of a new rubbing mark increased error on both test dates. | Match dive phase and distance, then verify contact independently. |
 | [T-216 · Regular activity on a second tag](regular-time.md) | Small gains against motion and feeding context lost to B history on two pairs. | Require measured range and enough low-activity minutes. |
+| [T-1259 · Buzz time after a clear minute](buzz-seconds.md) | Error fell by 0.05% on July 1 and rose by 0.04% on July 5. Even hindsight missed 1% on both. | Check arrivals and prey on new nearby pairs. |
 | [T-308 Rhythm choice](pace-choice.md) | Choosing the closer rhythm raised error against repeating the opening. | Localize both sources. |
 | [T02 · One more mark](next-click-mark.md) | Neither phase nor pace improved continuation forecasts by 0.005. The small pace gain reversed on refitting without one day. | Separate an annotation boundary from an actual stop with independent continuous coverage. |
 | [T-236 Mid-buzz travel](mid-buzz.md) | Reducing the depth change forecast after a rise on another tag worsened error on all three dates. | Measure arrivals and follow movement past the end of the pursuit. |

@@ -1970,3 +1970,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) by @rtalyutin. No discovery changed. The [follower comparison](theories/current/follower-age.md) split 9 to 8 on 19 disagreements with turn order. Two qualifying dates cannot establish a delay effect.*
 
+2026-12-22 · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) · No discovery changed. [T-1259 · Buzz time](theories/failed/buzz-seconds.md) missed the 1% minimum on both reused pairs, even with a separate weight chosen in hindsight. No listener check passed. [Replay](experiments/buzz-seconds/README.md).
+
