@@ -2,6 +2,7 @@
 
   python3 -I rivals.py --synthetic    invented whales
   python3 -I rivals.py DIR            the recordings, as for score.py
+  python3 -I rivals.py DIR --last-look    Note 3
 """
 import argparse
 import importlib.util
@@ -206,6 +207,56 @@ def analyse(codas, draws):
             "rho_later": S.estimate(later, s.offset, draws)}
 
 
+BANDS = ((0, 4), (4, 8), (8, 30))
+
+
+def own_returns(study):
+    """Test E: own next starts by time since the own start, whoever calls between."""
+    o, e = Counter(), defaultdict(float)
+    for k in study.pairs_all:
+        now = k.pair[0].t + 1
+        for role, c in enumerate(k.pair):
+            rate = study.clocks(k.date).curve(1 - c.focal, c.prev, c.recent)
+            begin = float(now - c.t)
+            for i, (lo, hi) in enumerate(BANDS):
+                a, b = max(lo, begin), min(hi, c.span)
+                if b > a:
+                    e[c.focal, role, i] += area(rate, a, b)
+                if c.event and max(lo, begin) < c.span <= hi:
+                    o[c.focal, role, i] += 1
+    return o, e
+
+
+def nearer(codas, seconds):
+    """Non-wearer starts as they would be without the way to the wearer's tag."""
+    shift = S.D(seconds)
+    return [S.Coda(c.line, c.date, c.tag, c.rec, c.focal, c.voice, c.t - shift,
+                   [x - shift for x in c.clicks], c.ipi) if c.focal == 0 else c for c in codas]
+
+
+def last_look(root, draws):
+    codas, _ = S.read_s19a(root)
+    S.mark_disputed(codas)
+    codas = [c for c in codas if c.tag in S.FIRST]
+    s = SharpStudy(codas)
+    s.use(0.2)
+    o, e = own_returns(s)
+    print("E. Own next starts, observed / expected, by time since the own start")
+    for f, who in ((1, "wearer"), (0, "non-wearer")):
+        for role, name in ((0, "opener"), (1, "joiner")):
+            print(f"   {who} {name}: " + ", ".join(
+                f"{lo}-{hi} s {o[f, role, i]}/{e[f, role, i]:.1f} = {o[f, role, i] / e[f, role, i]:.2f}"
+                for i, (lo, hi) in enumerate(BANDS)))
+    print("\nF. Companion's starts moved earlier")
+    for seconds in ("0.1", "0.2", "0.3"):
+        t = S.Study(nearer(codas, seconds))
+        print(f"  {seconds} s")
+        S.table(t.cases, S.ARMS)
+        S.show("   beta", t.beta(draws))
+        S.table(t.pairs, S.SIDES)
+        S.show("   rho ", t.rho(draws))
+
+
 def reading(r):
     if not (r["beta"]["hi"] < 0 and r["rho"]["hi"] < 0):
         return "A not robust to sharper clocks"
@@ -285,11 +336,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("root", nargs="?", type=Path)
     ap.add_argument("--synthetic", action="store_true")
+    ap.add_argument("--last-look", action="store_true", help="Note 3, tests E and F")
     ap.add_argument("--sets", type=int, default=50)
     ap.add_argument("--draws", type=int, default=2000)
     a = ap.parse_args()
     if a.synthetic:
         synthetic(a.sets)
+    elif a.root and a.last_look:
+        last_look(a.root, a.draws)
     elif a.root:
         report(a.root, a.draws)
     else:

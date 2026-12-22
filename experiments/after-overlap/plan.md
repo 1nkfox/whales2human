@@ -272,3 +272,24 @@ rule stays possible" came out 0 of 150 times without one and 36 and 13 of 50 wit
 joiner held back (looser and steady paces). Steady paces alone did not fool the
 planned clocks. Together with a taste for joint starts they pushed ρ below 0 in 9 of
 50. The sharper clocks caught all nine.
+
+## Note 3, 23 December, after the rival tests. Where the rest sits
+
+**Reading of Note 2** ([output](rivals-output.txt)): no turn rule shown. With the
+chosen clocks β stays below 0 (−0.50, −0.85 to −0.15) but ρ reaches it (−0.52, −1.08
+to +0.03). Joiner/opener rate × 0.78 (0.61 to 1.01), for wearers × 0.97. And ρ is no
+smaller when the second whale starts 1 to 2 s later (−0.99). What is left belongs to
+the *other* whale, not to joining.
+
+One last, descriptive look at two dull explanations for a one-sided deficit. It
+changes no verdict and is the last analysis on these dates.
+
+- **E. Later, or not at all?** For opener and joiner of each class, own next starts in
+  the 30 s after the forecast, whoever calls between, observed against the chosen
+  clock in three bands of time since its own start (up to 4 s, 4 to 8, 8 to 30).
+  Missing marks or a departed whale give a deficit in every band. A delay gives a
+  deficit first and a surplus later.
+- **F. Close finishes.** The companion's sound reaches the wearer's tag late, by 0.1 s
+  for each 150 m. When both start together the wearer then seems first. Move all
+  non-wearer starts 0.1, 0.2 and 0.3 s earlier, as if the companion were 150, 300 or
+  450 m away, and repeat cases, clocks (planned), β and ρ from the start.
