@@ -38,7 +38,7 @@ def load(root):
 def at(x, j, minute=0):
     k = j + 20 * minute
     ok = (k >= 0) & (k < x.shape[-1])
-    return np.where(ok, x[np.clip(k, 0, x.shape[-1] - 1)], np.nan)
+    return np.where(ok, x[..., np.clip(k, 0, x.shape[-1] - 1)], np.nan)
 
 
 def rows(z, flat, j, wait=WAIT, ahead=AHEAD, deep=DEEP):
