@@ -217,6 +217,24 @@ def report(preds, truth, aligned, rg, qg, shared, minutes):
             print(g, *stats(rg == g, qg == g)[:3], "omit", stats(rg != g, qg != g)[3:])
 
 
+def distinct_pairs(ref, aligned, baseline, matched_tlsq, group):
+    """Post hoc recount of distinct file-local row pairs at the original quota."""
+    key = {j: (r["name"], *sorted(set(r["rows"]))) for j, r in enumerate(ref) if r["y"]}
+    assert all(len(k) == 3 for k in key.values())
+
+    def recovered(p):
+        return {key[j] for i, j in enumerate(aligned) if j in key and p[i] == ref[j]["y"]}
+
+    available = set(key.values())
+    old, new = recovered(baseline), recovered(matched_tlsq)
+    print("distinct pairs: available old new added lost", len(available), len(old), len(new),
+          len(new-old), len(old-new))
+    for g in sorted(set(group.values())):
+        omitted = {k for k in available if group[k[0]] == g}
+        print("pair omission", g, len(available-omitted), len(old-omitted), len(new-omitted),
+              "gain", len(new-omitted)-len(old-omitted))
+
+
 def main(root, first, second, third):
     h = pinned(first, "7efdfd5c51ec6dbacb2924e787ae886c41458bb83b144f6ea6e6fa97eaaf89e9")
     d = pinned(second, "a2270427d0f65840bf4d3467a1e96924ea0c5196b41a5ad514f853806800cc59")
@@ -245,6 +263,7 @@ def main(root, first, second, third):
     np.testing.assert_array_equal(decisions(old_p, True), baseline)
     np.testing.assert_array_equal(matched(tests, baseline, old_p), baseline)
     tls, tlsq = new
+    distinct_pairs(ref, aligned, baseline, matched(tests, baseline, tlsq), group)
     report(dict(old=baseline, tls=decisions(tls), tlsq=decisions(tlsq),
                 tls80=decisions(tls, True), tlsq80=decisions(tlsq, True),
                 matchedTLS=matched(tests, baseline, tls),

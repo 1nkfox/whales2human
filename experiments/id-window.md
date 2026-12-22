@@ -119,6 +119,15 @@ unsupported alerts and 24 matched Other windows. The ranking result
 cannot rescue the frozen threshold. A follow-up should freeze a quota
 on separate data and adjudicate unmatched detections independently.
 
+A further post hoc recount confirmed the independent check on repeated
+windows. Count each unordered pair of worksheet rows once per file,
+crediting it if any eligible window matched exactly. The 592 positives
+covered 176 distinct pairs. At the same file quotas, #1480 recovered
+56 and TLSQ recovered 69, adding 16 and losing three. The gain ranged
+from 6 to 13 pairs across group deletions. Without 203 it was 31 versus
+25 of 73. Rows may still recur across pairs and recordings may overlap.
+This measures coverage of annotated pairs, without identifying animals.
+
 ## Replay
 
 Run from the repository root with S04 and Remote beneath the input
