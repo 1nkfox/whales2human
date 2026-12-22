@@ -1,4 +1,4 @@
-"""Separate recount of the deciding numbers. Shares no code with deaf_minute.py. Every whole second of turn is tried, no random draws.
+"""Separate recount of the deciding numbers. Shares no code with deaf_minute.py. 5,000 even steps of turn, no random draws.
 
 recount.py S06 retag.csv
 """

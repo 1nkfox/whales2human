@@ -37864,3 +37864,18 @@ P="$D/env/bin/python"; E=experiments/after-tagging
 ```
 
 Expect 6 joint departures from hour 3 on, p .0009.
+
+## Silence before leaving
+
+[Result](../theories/failed/silence-before-leaving.md) · [Plan](deaf-minute/plan.md) · [Expected output](deaf-minute/output.txt) · [Checks](deaf-minute/checks-output.txt) · [Recount](deaf-minute/recount-output.txt).
+Needs the 22 files named in [inputs.sha256](deaf-minute/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, with nothing else there, and `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv`. The first two programs check the hashes. Python 3.13, numpy 2.5.5, scipy 1.18.1. Under a minute in all.
+
+```sh
+P="$D/env/bin/python"; E=experiments/deaf-minute
+"$P" $E/deaf_minute.py "$D/S06" "$D/retag.csv" --plan
+"$P" $E/deaf_minute.py "$D/S06" "$D/retag.csv"
+"$P" $E/checks.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
+```
+
+Expect 19 rests, 0 against 4.97 and 3 against 7.95, and `silence starts long before leaving`. `checks.py` was written after the score. No step is manual.
