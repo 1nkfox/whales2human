@@ -1,9 +1,9 @@
-# T-NEW · Close companions hunted at slightly more similar depths in the same dive than in neighbouring dives
+# T-1566 · Close companions hunted at slightly more similar depths in the same dive than in neighbouring dives
 
 **Yes, a little.** When two of four close companions were under water at the same time, their hunting depths were about 5% nearer to each other than to the companion's dive before or after (201 cases, p = .0001). The test is the one of [T-1528](https://github.com/DenisSergeevitch/whales2human/pull/1528), which found the same direction off Dominica but could not show it (35 cases, p = .16).
 **This is no proof that one whale follows another.** A patch of food that lasts for one dive, or a sloping sea floor under whales that travel together, would do the same. The whales are still 73 m apart in the median.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/same-depth-again/plan.md)
+@Danikanik · [#1566](https://github.com/DenisSergeevitch/whales2human/pull/1566). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/same-depth-again/plan.md)
 · [output](../../experiments/same-depth-again/output.txt) · [replay](../../experiments/README.md#same-depth-again)
 
 ## The test
