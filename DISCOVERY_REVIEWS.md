@@ -779,3 +779,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#648](https://github.com/DenisSergeevitch/whales2human/pull/648). No discovery changed. [The same-role comparison](theories/failed/recent-source.md) lacks independent date support even under generous matching within the preceding two seconds. It does not change the pooled start association or any progress stage.*
 
+*Reviewed 2026-12-21 in [#650](https://github.com/DenisSergeevitch/whales2human/pull/650). No discovery changed. [Two pulse votes](theories/failed/credit-check.md) missed the primary comparison and do not independently assign callers or advance a progress check.*
+

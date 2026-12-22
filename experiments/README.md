@@ -15221,3 +15221,25 @@ A click count and duration (s), first and last delay differences (ms),
 target, history, first and last forecasts. Support lines give REC pairs,
 eligible and switch counts. No manual selection.
 
+## Pulse votes on two tags
+
+[T-650](../theories/failed/credit-check.md) compares agreement with
+one recorder at the same number of answers per date. Use the original
+[Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) CSV.
+Python 3.11+, standard library only.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/credit_check.py "$D/S19A/roles.csv" --details
+~~~
+
+The first block has 308 reciprocal matches, 214 eligible decisions
+and 142 joint answers. Mean date precision is 0.752980 vs 0.704738
+and 0.733684. The two characters in each count give credit and vote
+(A, B, N for neither, dash for abstention). Day keys use year and
+day of year. Each detail row lists the two source lines (header = 1),
+credit, pulse medians and earlier references in ms, two votes, joint
+vote and the two lists of reference lines. Omit `--details` for counts.
+
