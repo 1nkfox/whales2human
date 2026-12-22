@@ -3,11 +3,15 @@
 Written separately: pandas reader for S19A, scipy.io.loadmat for S06, numpy
 weighted least squares. It does not import surface_chorus.py or
 surface_opening.py. It recomputes anchors, the cue, the outcome, the frozen
-fit, the later-date scores, the abstention counts and the verdict.
+fit, the later-date scores, the abstention counts and the verdict. Post hoc,
+after review, it also recomputes the leave-one-date-out folds and, after the
+second review, the exact shift enumeration with ties and the sensitivity
+without codas credited to two wearers.
 
     python3 -I experiments/surface_opening_check.py "$D"
 """
 import hashlib
+from itertools import product
 import math
 import sys
 from pathlib import Path
@@ -30,8 +34,14 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def s19a_file(root):
+    """T-514's layout if present, else the frozen scorer's S01/retag.csv (same file, same SHA-256)."""
+    t514 = root / "S19A" / "dswp-2014-2016-retagged-maor-2025.csv"
+    return t514 if t514.exists() else root / "S01" / "retag.csv"
+
+
 def load_s19a(root):
-    path = root / "S01" / "retag.csv"
+    path = s19a_file(root)
     assert sha(path) == S19A_SHA, "S19A checksum"
     df = pd.read_csv(path, encoding="utf-8-sig", low_memory=False)
     df["line"] = np.arange(len(df)) + 2
@@ -101,7 +111,7 @@ def anchors(tag, fs, d, pitch, calls):
              pitch[i0 - f5 + 1:i0 + 1].mean(),
              math.log1p(((foc >= t0 - 60) & (foc <= t0)).sum()),
              math.log1p(((oth >= t0 - 180) & (oth < t0 - 30)).sum())]
-        out.append({"tag": tag, "line": int(r["line"]), "iv": (tag, int(prev)),
+        out.append({"tag": tag, "line": int(r["line"]), "iv": (tag, int(prev)), "t0": t0,
                     "y": max(dep / fs - t0, 0.0), "x": x, "F": float(r["span"] < 0.5)})
     return out
 
@@ -124,6 +134,56 @@ def score(rows, b, cue):
         x = np.array(a["x"] + ([a["F"]] if cue else []))
         per.setdefault(a["iv"], []).append(abs(math.log(a["y"] + 10) - x @ b))
     return np.mean([np.mean(v) for v in per.values()])
+
+
+def later_gain(lat, b0, b1):
+    gains = []
+    for dt in sorted({DATE[a["tag"]] for a in lat}):
+        t = [a for a in lat if DATE[a["tag"]] == dt]
+        gains.append(score(t, b0, False) - score(t, b1, True))
+    return float(np.mean(gains))
+
+
+def shift_enumeration(lat, b0, b1, G):
+    """Post hoc, after the second review: every nonzero circular offset of F in each later tag."""
+    seqs = {}
+    for a in sorted(lat, key=lambda a: a["t0"]):
+        seqs.setdefault(a["tag"], []).append(a)
+    movable = [t for t, v in seqs.items() if len(v) > 1]
+    orig = {t: [a["F"] for a in v] for t, v in seqs.items()}
+    null = []
+    for ks in product(*[range(1, len(seqs[t])) for t in movable]):
+        for t, k in zip(movable, ks):
+            for a, f in zip(seqs[t], orig[t][k:] + orig[t][:k]):
+                a["F"] = f
+        null.append(later_gain(lat, b0, b1))
+    for t, v in seqs.items():
+        for a, f in zip(v, orig[t]):
+            a["F"] = f
+    null = np.array(null)
+    tie = int((null >= G - 1e-12).sum())
+    print(f"post hoc shift enumeration: {len(null)} offset combinations, gain >= G - 1e-12 in {tie} "
+          f"({tie / len(null):.3f}), above G + 1e-12 in {int((null > G + 1e-12).sum())}, "
+          f"distinct values {np.unique(np.round(null, 9)).size}")
+
+
+def disputed_lines(root):
+    """Post hoc, after the second review: wearer codas on two tags of one date, same nClicks, gaps within 2 ms."""
+    path = s19a_file(root)
+    assert sha(path) == S19A_SHA, "S19A checksum"
+    df = pd.read_csv(path, encoding="utf-8-sig", low_memory=False)
+    df["line"] = np.arange(len(df)) + 2
+    df = df[(df["Focal"] == 1.0) & df["nClicks"].between(2, 41)].copy()
+    df["day"] = df["Tag"].str[2:5]
+    bad = set()
+    for (day, n), g in df.groupby(["day", "nClicks"]):
+        gaps = g[[f"ICI{k}" for k in range(1, int(n))]].to_numpy(float)
+        tags, lines = g["Tag"].to_numpy(), g["line"].to_numpy()
+        diff = np.abs(gaps[:, None, :] - gaps[None, :, :]).max(axis=2)
+        i, j = np.nonzero((diff <= 0.002 + 1e-9) & (tags[:, None] != tags[None, :]))
+        bad.update(lines[i].tolist())
+        bad.update(lines[j].tolist())
+    return bad
 
 
 def main():
@@ -164,7 +224,15 @@ def main():
             print(f"LODO {dt} n={len(te)} fast={sum(a['F'] == 1 for a in te)} gain {g:+.6f} coef {c1[-1]:+.6f}")
         else:
             print(f"LODO {dt} no anchors, coef {c1[-1]:+.6f}")
-    print("recount verdict (shift test not recomputed):",
+    shift_enumeration(lat, b0, b1, G)
+    bad = disputed_lines(root)
+    d2 = [a for a in dev if a["line"] not in bad]
+    l2 = [a for a in lat if a["line"] not in bad]
+    c0, c1 = fit(d2, False), fit(d2, True)
+    print(f"post hoc without disputed credits: dropped {len(dev) - len(d2)} development and "
+          f"{len(lat) - len(l2)} later anchors {sorted(a['line'] for a in rows if a['line'] in bad)}, "
+          f"F coef {c1[-1]:+.4f}, G {later_gain(l2, c0, c1):+.6f}")
+    print("recount verdict (seeded shift draws not recomputed):",
           "INCONCLUSIVE (abstain)" if abstain else
           ("pass on G, dates and sign" if G > 0 and b1[-1] < 0 and
            3 * sum(gains[d] > 0 for d in both) >= 2 * len(both) else "FAILED"))
