@@ -1536,6 +1536,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#624](https://github.com/DenisSergeevitch/whales2human/pull/624). No discovery changed. The [echo timing test](theories/failed/echo-pace.md) lost on later dives by one whale and has no identified listener.*
 *Reviewed 2026-12-21 in [#629](https://github.com/DenisSergeevitch/whales2human/pull/629). No discovery changed. Adding a buzz to the [layer crossing forecast](theories/failed/layer-pass.md) raised error and reception is unverified.*
 *Reviewed 2026-12-21 in [#641](https://github.com/DenisSergeevitch/whales2human/pull/641). No discovery changed. A buzz did not improve the [depth gap forecast for two other whales](theories/failed/third-depth.md) on a later trio.*
+
+2026-12-22 · @weals-theater · [#1109](https://github.com/DenisSergeevitch/whales2human/pull/1109). No discovery changed. [T-1109](theories/failed/coda-1109.md) These are synthetic onsets on reused backgrounds. They cannot establish a timing fault in any natural click or show what another whale heard.
+
 *Reviewed 2026-12-21 in [#645](https://github.com/DenisSergeevitch/whales2human/pull/645). No discovery changed. The [conditional count bound](theories/failed/minute-count.md) limits interpretation of binary flags on one whale with two devices.*
 *Reviewed 2026-12-21 in [#651](https://github.com/DenisSergeevitch/whales2human/pull/651). No discovery changed. [T-651](theories/failed/finish-order.md) concerns the order of two annotated endings. Five clicks showed no reliable advantage over click two. Removing one pair reverses the later ranking. The annotations do not identify a listener.*
 *Reviewed 2026-12-21 in [#670](https://github.com/DenisSergeevitch/whales2human/pull/670). No discovery changed. [Order of two angular paths](theories/failed/axis-order.md) used overlapping data. On 11 dates error rose from 0.370516 to 0.370955 s.*
