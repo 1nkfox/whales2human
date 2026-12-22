@@ -13,13 +13,24 @@ the published scores, then implemented the [replay](floor_windows.py)
 and a separate calculation. These are familiar recordings. The question
 of [shared rhythm](../theories/current/shared-rhythm.md) remains open.
 
+**2026-12-22 · Scope check.** The two plans, forecast code, transfer
+check and report match the corresponding files at `bf5bcc97` in #255.
+[@lemonleks's #343](../theories/failed/identified-floor.md#audit-after-scoring)
+tests a different problem. When no other role has called yet, #255
+assigns an age of 60 seconds. A caller's count can then reveal elapsed
+recording time. Accounting for that changed the S01 development gain
+from +.00097 to −.00041 in their post hoc check. Here we retain that
+60-second convention and ask whether the simulated labels can coexist
+with the scored starts on the three transfer dates. Neither check
+establishes that a recipient heard the cue.
+
 ## What the forecast knew
 
 At the last click of a marked call, predict whether **no other role
 starts a marked call in the next ten seconds**. The baseline uses the
 other roles' recent activity, the cue's duration and its click-count
 class. The added feature counts the cue role's starts in the preceding
-30 seconds. Fit once on seven [S01](../SOURCES.md#s01-dominica-dialogues)
+30 seconds **before cue onset**. Fit once on seven [S01](../SOURCES.md#s01-dominica-dialogues)
 development dates. Of 2,491 calls, 7 had too few clicks or invalid gaps,
 701 failed the other-voice screen and 287 lacked a late enough mark.
 There were 412 positive outcomes in 1,496 training cases. The coefficient
@@ -32,7 +43,9 @@ cue onset. Omit the four alternate `sw140a` sheets, the two disputed
 sheets and eight without binary labels. May pools all nonfocal calls
 into one role. Of 445 calls, 99 failed the other-voice screen and 65
 lacked a late enough mark. A late mark cannot establish continuous
-coverage. All claims below concern the supplied annotations.
+coverage. Eligibility therefore depends on later marks even though
+the predictions use only features through cue end. All claims below
+concern the supplied annotations.
 
 | Date | Cases | No other start | Brier baseline | With count | Gain | Forced returns | Files with forced / scored |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -108,6 +121,7 @@ not identify an independent encounter.
 
 **Next test.** On new, fully marked recordings with localized voices,
 choose forecast times prospectively and keep entire encounters together.
+Measure recording time and distinguish missing history from a long gap.
 To simulate a timeline, generate starts and rebuild the histories and
 eligible decisions they imply. Check calibration on independent encounters
 before interpreting a small tail as evidence about a listener.
