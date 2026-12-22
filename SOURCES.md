@@ -1619,6 +1619,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @ZabelinK · [#1676](https://github.com/DenisSergeevitch/whales2human/pull/1676) | [T02 · A rhythm becomes clearer](theories/current/rhythm-evidence.md) | Reuse Sharma et al. [S01](#s01-dominica-dialogues) catalogue as a historical library and dialogue labels to restore 622 outside entries on 061b in Assayag et al. [S19A](#s19a-retagged-deployment). DSWP and Project CETI. Reuse #1371 end limits from Jacobs et al. [S06](#s06-depth-and-posture) v2. Acoustic feasibility only. |
 | 2026-12-22 | @loglapa · [#1706](https://github.com/DenisSergeevitch/whales2human/pull/1706) | [T-1706 · Shorter sonar intervals](theories/failed/train-braking.md) | Reuse [S429C](SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and [S160W](SOURCES.md#s160w-norway-2019-paired-tags) from [sonar clearance](theories/failed/sonar-clearance.md). Match 241a/b click prefixes, check travel time using S429C z, and compare interval changes to subsequent absolute minute depth changes. Both hashes verified, local analysis only. |
 | 2026-12-22 | @ZabelinK · [#1758](https://github.com/DenisSergeevitch/whales2human/pull/1758) | [T02 · Two overlapping openings](theories/current/prefix-tracks.md) | Reuse NOAA PIFSC [S08](#s08-hawaiian-array), HICEAS 2017, DCLDE Oʻahu and @yesetsissenov's amended #1539 catalogue. Recheck one minute from 19 July, field group 1706-58, with all six phones. Use minute speed from [S1090S](#s1090s-samos-ship-track), Smith and colleagues, COAPS, SAMOS and NOAA Ship *Oscar Elton Sette*. Follow archive attribution guidance. No recordings or tables redistributed. |
+| 2026-12-23 | @ormeilu · [#1812](https://github.com/DenisSergeevitch/whales2human/pull/1812) | [T02 · Second Gulf receiver](theories/failed/gulf-receiver.md) | [S1812G](#s1812g-gulf-receivers) · Reuse the S6 hour and marks in [#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765). Check Canyon deployment fields, clocks and four channels for a second view. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -7733,3 +7734,29 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 - Used by the project so far: both dates of 2007 in [T-1540](theories/failed/dive-in-turns.md).
 - Depth file: [`accessory.csv.zip`](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content) (46,329,250 bytes, SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`). Derived and kept here: the 252 deep dives of four whales in [dives.csv](experiments/dive-in-turns/dives.csv).
 - Also used in [T-1565](theories/failed/together-again.md): the same two dates.
+
+## S1812G Gulf receivers
+
+BOEM, Cornell University and Woods Hole Oceanographic Institution (2023).
+[Audio data from the assessment of ocean ambient sound levels in the northern Gulf of Mexico](https://doi.org/10.25921/5zsb-7z22).
+NOAA National Centers for Environmental Information, accessed 2026-12-23.
+[NCEI citation and constraints](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncei.pad%3ABOEM_NGoMexPAM_Raw_Audio).
+Public access with a requested citation and no warranty. Separate redistribution
+rights for reports and third-party annotations unclear. No source material included.
+
+- Ying-Tsong Lin and WHOI, Canyon SHRU, [2018 deployment report](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/shru_2018/boem_ngomexpam_shru_2018_canyon/ancillary/GOM_PAM_2018_MP_SHRU_Rev_Final_Report_13Dec2019.pdf)
+  (2019), Tables 1 and 3. Four channels of SHRU_2018_0709_083719.flac, file seconds 8400–8692 and deployment JSON.
+- Holger Klinck, Dimitri W. Ponirakis, Peter J. Dugan and Aaron N. Rice,
+  Cornell Lab of Ornithology, [Rockhopper report](https://storage.googleapis.com/noaa-passive-bioacoustic/boem/audio/boem_ngomexpam/rockhopper/dep01_s6/docs/GOM%20PAM%202018%20MP_Rockhopper%2012%20Month%20Report%2013Dec2019.pdf)
+  (2019), Tables 1 and 2. S6 RH401 DEP01, file ending 20180709_105500Z.flac,
+  file seconds 260–310 and deployment JSON.
+- @ponikarovskii (2026), [#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765),
+  [gulf-codas.csv and gulf-codas-second.csv](https://github.com/ponikarovskii/whales2human/tree/14a75d40973ad43a96814f4998e194ea820411a2/experiments).
+  Machine detection and vote cards, encounter 13. Reuse 12 marked rhythms
+  as templates on the same day. Group both receivers and all channels together.
+
+[Exact paths and commands](experiments/gulf-receiver/) · SHA-256 for audio,
+tables and JSON in [audit.py](experiments/gulf-receiver/audit.py), both reports
+in [check.py](experiments/gulf-receiver/check.py). [T02](theories/failed/gulf-receiver.md)
+compares timing and station metadata with the reports and searches for
+pulse groups without copying recordings or publishing positions.

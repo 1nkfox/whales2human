@@ -121,6 +121,16 @@ def plant(data, x, rate, med):
     controls(data, screen(y, rate)[0], 2000 - ORIGIN * 1000)
 
 
+def weak_copy(data, x, rate, med, rh, rh_rate, rh_med):
+    copy = signal.resample_poly(rh, rate, rh_rate)
+    start = (260 + 2 - ORIGIN) * rate
+    for scale in (1, 0.5, 0.25, 0.125):
+        y = x.copy()
+        y[start:start+len(copy)] += copy * (scale * med / rh_med)
+        print("copy", scale)
+        controls(data, screen(y, rate)[0], 2000 - ORIGIN * 1000)
+
+
 def candidates(mask, bins):
     # For every possible shifted start, count the expected clicks supported.
     start = bins[0] - ORIGIN * 1000
@@ -177,8 +187,10 @@ def main():
     data = calls()
     rh, rate, bits = read("rh.flac", 260, 50, 197000, 285, 3601)
     clean(rh[0], rate, bits)
-    for band in ((2000, 4000), (5000, 30000)):
-        controls(data, screen(rh[0], rate, band)[0], -260000)
+    shared, rh_med = screen(rh[0], rate)
+    rh_rate = rate
+    controls(data, shared, -260000)
+    controls(data, screen(rh[0], rate, (5000, 30000))[0], -260000)
     shru, rate, bits = read("shru.flac", ORIGIN + 8261, 292, 9800, 8546, 13744)
     masks = []
     for i, x in enumerate(shru):
@@ -188,6 +200,7 @@ def main():
         if i == 0:
             print("plant")
             plant(data, x, rate, med)
+            weak_copy(data, x, rate, med, rh[0], rh_rate, rh_med)
     jitter = np.random.default_rng(1765).integers(-500, 501, (199, len(data)))
     for n in (4, 5):
         search(data, masks, jitter, n)

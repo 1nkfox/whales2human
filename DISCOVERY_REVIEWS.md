@@ -2880,3 +2880,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
+
+2026-12-23 · [#1812](https://github.com/DenisSergeevitch/whales2human/pull/1812) · No discovery changed. The [Gulf receiver audit](theories/failed/gulf-receiver.md) found no second view above threshold on one previously examined date. No recipient was identified.
