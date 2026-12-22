@@ -2397,3 +2397,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1445](https://github.com/DenisSergeevitch/whales2human/pull/1445). No discovery changed. [A companion's good feeding](theories/failed/stay-for-food.md) did not predict a longer stay: +0.33 min per extra buzz, p .19, on 46 reused hunts, and buzzes not yet heard did as well. No progress check moved.*
 
+*Reviewed 2026-12-22 in [#1492](https://github.com/DenisSergeevitch/whales2human/pull/1492). No discovery changed. [A whale's own feeding](theories/failed/feed-and-stay.md) did not tell how much longer it stays down: +0.24 min per buzz, p .085, on 185 reused hunts, and +0.03 with depth and the first buzz held. No progress check moved.*
+
