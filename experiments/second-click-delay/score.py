@@ -121,7 +121,7 @@ def still_waiting(b, age):
     return b.gap is None or b.gap > age
 
 
-def matches(rows, flow):
+def matches(rows, flow, earlier=False):
     rows = sorted(rows, key=lambda r: (r.t, r.line))
     pool = list(openings(rows, flow))
     for x in pool:
@@ -142,6 +142,7 @@ def matches(rows, flow):
         else:
             # At the control's own deadline there must be no new A or B.
             controls = (y for y in pool if y != x and abs(y.b.t - x.b.t) <= 60*S
+                        and (not earlier or y.b.t < x.b.t)
                         and 5*max(x.pace, y.pace) <= 6*min(x.pace, y.pace)
                         and still_waiting(y.b, age)
                         and not any(y.b.t < r.t <= y.b.t + age for r in rows))
@@ -269,7 +270,7 @@ def run(root, details):
         print("view", tag, len({r.record for r in view}), "records", len(view),
               "starts", sum(r.focal for r in view), "B", sum(len(r.marks) for r in view), "marks")
     for name, tags in PANELS.items():
-        pairs, total = [], Counter()
+        pairs, prior, total = [], [], Counter()
         for tag in tags:
             flow = Counter()
             records = defaultdict(list)
@@ -277,6 +278,9 @@ def run(root, details):
                 if r.tag == tag:
                     records[r.record].append(r)
             for rec, rows in records.items():
+                for x, a, y in matches(rows, Counter(), earlier=True):
+                    if y and x.b.gap is not None and y.b.gap is not None:
+                        prior.append(Pair(x, a, y, ()))
                 for x, a, y in matches(rows, flow):
                     if y is None or x.b.gap is None or y.b.gap is None:
                         if details:
@@ -294,6 +298,8 @@ def run(root, details):
             total.update(flow)
         print(name, sum(total.values()), dict(total))
         summary(name, pairs)
+        show("earlier controls", prior)
+        show("earlier completed", [p for p in prior if p.y.b.marks[1] < p.x.b.t])
 
 
 if __name__ == "__main__":

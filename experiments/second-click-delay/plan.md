@@ -141,3 +141,13 @@ row has already been used, regardless of side. Report precursor
 differences as the signed real minus control differences in m and both
 counts. "Positive in both challenges" refers to the on-time and
 mark-screened subsets separately. An empty subset cannot pass.
+
+## Temporal check, 22 December 2026, before the first data run
+
+A synthetic example exposed a dependency. A short real opening could
+lower a later control's median enough to lose the match. The real
+forecast cannot see B2, but retrospective inclusion could depend on it.
+Keep the original analysis. As a sensitivity only, rematch using B starts
+strictly **earlier** than the real B start, with all other rules unchanged.
+Also show the pairs in that check with control B2 strictly before real B1.
+That last filter is a follow-up audit. Neither check can rescue a failure.
