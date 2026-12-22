@@ -66,6 +66,29 @@ def peaks(signal, times, shift):
     return passes, clipped
 
 
+def equalize(rows, samples):
+    # Synthetic endpoints only, outside the primary sample. Half µs is exact.
+    trial = dict(rows)
+    durations = []
+    for i, delta in [(16, 657.5), (8, -657.5)]:
+        role, original = rows[i]
+        t = original.copy()
+        t[0] += delta
+        t[-1] -= delta
+        assert t == sorted(set(t))
+        assert (2 * (t[2] - t[0]) >= 3 * (t[4] - t[2])) == (i == 16)
+        trial[i] = role, t
+        durations.append(t[-1] - t[0])
+    assert durations[0] == durations[1]
+    for i in [16, 8]:
+        assert (
+            candidates(rows, i, samples, 0)
+            == candidates(trial, i, samples, 0)
+            == ("issued", [i - 1])
+        )
+    print("140a.3 synthetic tie with unchanged eligibility and classes", 16, 8)
+
+
 def check(folder):
     pins = {}
     for file in ("inputs.sha256", "may-audio.sha256"):
@@ -106,6 +129,14 @@ def check(folder):
                     acoustic.append(
                         (*peaks(wave, times, 0), peaks(wave, times, 1800)[0])
                     )
+                    if (tag, n, i + 1) in {
+                        ("140a", 3, 16),
+                        ("140a", 3, 8),
+                        ("140b", 25, 49),
+                    }:
+                        print(stem, i + 1, "original peaks", acoustic[-1][0])
+            if tag == "140a" and n == 3:
+                equalize(rows, len(wave))
             ordinary, compressed = {}, {}
             for i, (b, t) in rows.items():
                 if b or len(t) != 5:

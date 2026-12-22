@@ -41972,3 +41972,25 @@ Expected output:
 
 A second implementation written only from the [plan](voice-quorum-plan.md) reproduced the numbers. It excluded sw078b, sw114a and sw115b for lacking a signature, which changes no cue.
 
+## T-1822
+
+[Five-click shape and duration in May](../theories/current/may-five.md)
+· [Plan and file list](may-five/plan.md). Put the 17 original XLS and
+17 matching mono FLAC files from [S04](../SOURCES.md#s04-may-recordings)
+in `$D/S04` with their original names, e.g. `sw140b_Coda_25.xls`.
+Both scripts verify the [worksheet](inputs.sha256) and [audio](may-audio.sha256)
+hashes. Tested with Python 3.14.6, xlrd 2.0.2, NumPy 2.5.5 and
+soundfile 0.14.0. No manual mark selection.
+
+```sh
+python3 -I experiments/may-five/audit.py "$D/S04"
+python3 -I experiments/may-five/check.py "$D/S04"
+```
+
+Expect 3 and 7 primary issues, 128 and 0 within-clip C/O pairs
+before eligibility, zero after it and zero comparison sets. The
+separate 140a check gives 9 issues and two pairs, neither matched.
+The backward check prints the same prior rows at zero and relaxed
+timing, all 20 inversions using 140b clip 25 row 49, 52 and 65 primary
+peaks against 5 and 0 shifted, and a synthetic tie on 140a clip 3.
+No B returns scored.
