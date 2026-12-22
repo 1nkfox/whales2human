@@ -54,3 +54,8 @@ local rotations. Compare with S01 original role assignment and
 counts, inspect convergence with and without final stretch. Earliest
 plausible external cue is receipt of another call, not its start
 on the tag clock. No claim of intentional adjustment.
+
+After finding only ten spans without another marked role across the
+six-call history, split contributions by depth and count intervening
+roles in the leading episode. Describe the third role, with no
+reassignment of individual identities.

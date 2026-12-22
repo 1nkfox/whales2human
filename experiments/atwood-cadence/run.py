@@ -3,7 +3,7 @@ import csv
 import sys
 from collections import defaultdict,Counter
 from decimal import Decimal as D
-from math import prod,log
+from math import log
 from statistics import fmean
 from pathlib import Path
 
@@ -35,7 +35,7 @@ with (root/'roles.csv').open(encoding='utf-8-sig') as f:
         rate[i] = len(g)/sum(g)
         blocks[rec].append(i)
 before = {}
-old,groups = defaultdict(list),defaultdict(list)
+groups = defaultdict(list)
 for rec,ids in blocks.items():
     ids.sort(key=s.get)
     for r in set(role[i] for i in ids):
@@ -47,23 +47,14 @@ for rec,ids in blocks.items():
         if role[b]!=1 or b not in before:
             continue
         p = before[b]
-        for legacy in (False,):
-            if legacy:
-                if p not in before or before[p] not in before:
-                    continue
-                if len({(k[i],n[i]) for i in (p,before[p],before[before[p]])})>1:
-                    continue
-                valid = [i for i in ids if role[i]!=1 and 0<=e[p]-e[i]<=8]
-            else:
-                valid = [i for i in ids if role[i]!=1 and e[p]<e[i]<s[b]]
-            if not valid:
-                continue
-            valid.sort(key=lambda i:(e[i],i))
-            a = valid[-1]
-            if a not in before or (not legacy and len(valid)>1 and e[a]==e[valid[-2]]):
-                continue
-            dest = old if legacy else groups
-            dest[rec,role[a]].append((before[a],a,p,b))
+        valid = [i for i in ids if role[i]!=1 and e[p]<e[i]<s[b]]
+        if not valid:
+            continue
+        valid.sort(key=lambda i:(e[i],i))
+        a = valid[-1]
+        if a not in before or (len(valid)>1 and e[a]==e[valid[-2]]):
+            continue
+        groups[rec,role[a]].append((before[a],a,p,b))
 
 import hashlib
 import numpy as np
@@ -165,3 +156,10 @@ for r in rows:
     v = values(r)
     ctrl = fmean(loss(values(q),v)[0] for q in rows if q[0]==r[0])
     print('case',r[0][1],*r[1:],s[r[-1]],round(ctrl-loss(v,v)[0],6),*np.round(context(r),4),*np.round(np.exp(v),4))
+for lo,hi in [(0,10),(10,50),(50,1000)]:
+    part = [r for r in rows if lo<=context(r)[0]<hi]
+    if part:
+        compare('band'+str(lo),part,[r[0] for r in part])
+for i in blocks[target]:
+    if s[1153]<=s[i]<=s[1159]:
+        print('episode',i,role[i],s[i],e[i],k[i])

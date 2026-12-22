@@ -8230,6 +8230,10 @@ retained targets touching them (all 2015-03-31). It then applies the
 to S05 and should print 5,731 of 5,731 `SegmentWhale` labels reproduced in 17
 recordings (3,969 label 1), 0 mismatches.
 
+## ATWOOD cadence
+
+[Plan](atwood-cadence/plan.md) and [replay](../theories/failed/atwood-cadence.md#replay). Expect 36 paired trials and 393 of 5,184 short shifts at least as favorable.
+
 ## Duration and shape
 
 The [T02 follow-up](../theories/failed/duration-shape.md#replay) to #1275
