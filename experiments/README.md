@@ -4806,6 +4806,64 @@ for the array. Look for 0/9 wins on 1987 cue cases, zero joint
 passes at true alignment, and 11, 69 and 1,984 verified rows
 including controls and shifts.
 
+## Monterey overlap
+
+[Result](../theories/current/monterey-overlap.md) · [Plan](monterey-overlap-plan.md)
+· [Scorer](monterey_overlap.py) · [Rebuild](monterey_check.py)
+
+Run from the root with Bash, Python 3.14.8 and D set to a new
+directory outside the repository. The [manifest](monterey.sha256)
+pins 89 ranges from [S470M](../SOURCES.md#s470m-monterey-recordings),
+about 2.05 GB. Each row gives month, SHA-256 of 30 seconds of raw
+mono 24-bit signed little-endian PCM, key, WAVE data byte offset,
+elapsed whole seconds, minute rank and count.
+
+To audit the selection count the first 16 characters of each
+[S470O](../SOURCES.md#s470o-monterey-catalogue) time field. Within
+month sort by descending count then ascending UTC minute. Take the next
+minute boundary using nominal object start time from the filename,
+requiring room for all 30 seconds in the same file. Seven first
+choices ran past file end, so use rank two in February 2017, April
+and May 2018, February 2020 and 2021, April and August 2022.
+The catalogue is unnecessary for the replay.
+
+```sh
+set -e
+: "${D:?Set D to an empty external directory}"
+mkdir -p "$D"
+while read -r m hash name start sec rank count; do
+  file="$D/$m.pcm"
+  if [ ! -f "$file" ]; then
+    bucket="pacific-sound-256khz-${m%-*}.s3.us-west-2.amazonaws.com"
+    offset=$((start + 768000 * sec))
+    curl -fsSL --retry 4 --range "$offset-$((offset + 23039999))" \
+      "https://$bucket/$name" -o "$file" || exit 1
+  fi
+  printf '%s  %s\n' "$hash" "$file" | shasum -a 256 -c - || exit 1
+done < experiments/monterey.sha256
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1
+for p in early later; do
+  "$P" -I experiments/monterey_overlap.py "$D" "$p" > "$D/main-$p.log"
+  grep -E '^(mean|tail|pair|omit)' "$D/main-$p.log"
+  "$P" -I experiments/monterey_check.py "$D" "$D/main-$p.log" "$p" > "$D/check-$p.log"
+  tail -2 "$D/check-$p.log"
+done
+```
+
+Clip gives peaks and triples. Flow counts combinations. Mix gives B
+month and three indices, A month and three indices, target, distances
+at alignment, +100 ms, −100 ms, half amplitude at alignment and half
+at +100 ms (641 if beyond 10 ms), then nearest original A distances
+at alignment and +100 ms. All indices and distances are at 64 kHz.
+Unknown stops at the weak target or None for absent. Pair gives first
+month, target count, two miss rates, their difference, earlier minus
+later, half-amplitude difference, differences with 2 and 10 ms
+tolerances, then both original A proximity rates. Mean gives pair
+count and target count followed by equally weighted rates. Expect
+effect .054409 and tail 17/1024 early, .026161 and 488/8192 later.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).

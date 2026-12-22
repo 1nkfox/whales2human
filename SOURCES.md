@@ -736,6 +736,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @bojlahg [#409](https://github.com/DenisSergeevitch/whales2human/pull/409) | [T02 quarter cycles](theories/failed/phase-forecast.md) | Reuse [S19A](#s19a-retagged-deployment) and [S04](#s04-may-recordings) as in [#387](https://github.com/DenisSergeevitch/whales2human/pull/387). Use role labels, bouts, starts and gaps on 14 S19A dates and the 27 launch sheets to screen possible copies and compare forecasts of wearer arrival times. Reuse the same marks for overlap groups, phase shifts and alternate selections. |
 | 2026-12-21 | @vezmenov · [PR #450](https://github.com/DenisSergeevitch/whales2human/pull/450) | [T02 / #450](theories/failed/repay-phase.md) | [S424M](#s424m-martinique) · 36 ICI blocks and IPI means in supplement 11 for two-gap forecasts and phase bounds. [#421](https://github.com/DenisSergeevitch/whales2human/pull/421) supplied the median endpoint comparison and bound. No BOMBYX audio used. |
 | 2026-12-21 | @vezmenov · [PR #459](https://github.com/DenisSergeevitch/whales2human/pull/459) | [T02 / #459](theories/current/paired-cut.md) | [S63W](#s63w-watkins-database). Read the catalog, nine pairs from 83019, 84014 and 87011 and 38 groups of four from [#456](https://github.com/DenisSergeevitch/whales2human/pull/456). Derive waveform delays and next-gap errors. [File list](experiments/paired-cut.sha256). No source files included. |
+| 2026-12-21 | @vezmenov · [PR #470](https://github.com/DenisSergeevitch/whales2human/pull/470) | [T02 / #470](theories/current/monterey-overlap.md) | [S470M](#s470m-monterey-recordings), [S470O](#s470o-monterey-catalogue). Rank UTC minutes from Oestreich et al., extract MBARI ranges and compare recovery of the same original marks after mixing consecutive months. No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2516,6 +2517,31 @@ check. Mark blank or inconsistent title, voyage or file date as date,
 then missing sound pattern or any burst, whistle, ticking or coda
 as other, remaining click clips as plain. Categories are our screens.
 Retain ambient water and engine noise. No individual labels assumed.
+
+## S470M Monterey recordings
+
+Monterey Bay Aquarium Research Institute (MBARI), Ocean Soundscape
+Team. Pacific Ocean Sound Recordings was accessed on 2026-12-21 from
+[https://registry.opendata.aws/pacific-sound](https://registry.opendata.aws/pacific-sound/).
+MARS icListen 256 kHz archive, 2015–2022, CC BY 4.0.
+[Object keys, byte offsets and excerpt hashes](experiments/monterey.sha256).
+Extracted 30 s from each of 89 monthly selections, filtered, decimated
+and mixed pairs on different dates. No recordings redistributed.
+See also @crimeacs in [#296](https://github.com/DenisSergeevitch/whales2human/pull/296)
+for an earlier use of the archive with different cuts and detector.
+
+## S470O Monterey catalogue
+
+William K. Oestreich, Kelly J. Benoit-Bird, Briana Abrahms, Tetyana
+Margolina, John E. Joseph, Yanwu Zhang, Carlos A. Rueda and John P.
+Ryan (2024). [Evidence for seasonal migration by a cryptic top predator
+of the deep sea](https://doi.org/10.1186/s40462-024-00500-x).
+[Automatic detections](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/outputs/files/acoustic_outputs/clicks_soldeg.csv),
+SHA-256 `7c57ec6b599ea4409b9076fd798ace28fcb9fa067e61e8091e1a55955dd14904`.
+Repository MIT, copyright 2023 Will Oestreich. Counted 770,517
+candidate marks by minute for sampling only. See their
+[processing](https://github.com/woestreich/cachalot_seasonal/blob/3b83f194c4cbd3851865e5a922436273975a0b54/code/1_processing/presence.R).
+The original recordings retain the separate S470M terms.
 
 ## S358G Unit labels
 

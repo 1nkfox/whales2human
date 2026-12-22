@@ -1293,3 +1293,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #459](https://github.com/DenisSergeevitch/whales2human/pull/459). No discovery changed. The [longer gap forecast](theories/current/paired-cut.md) lost nine times on one date. No cue case passed the extra microphones on a separate panel. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #470](https://github.com/DenisSergeevitch/whales2human/pull/470). No discovery changed. The [Monterey mixtures](theories/current/monterey-overlap.md) missed the ten-point requirement. Detection losses in recordings from different dates cannot demonstrate a response. No progress check passed.*
+
