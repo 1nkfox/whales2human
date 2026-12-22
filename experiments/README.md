@@ -41774,6 +41774,18 @@ Reproduces the unified 65-test Stage 4 (Listener) overlap suite in [`theories/fa
 
 [T01 · Earlier feeding clicks](../theories/failed/buzz-advance.md) · The five-point adjustment raised error on three of four pairs. See the [replay](../theories/failed/buzz-advance.md#replay).
 
+## Vertical retracing
+
+[T-1774](../theories/current/vertical-retrace.md) · [Plan](vertical-retrace/plan.md). Keep the [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) file outside the checkout. Set DATA to its directory. The first command checks the digest.
+
+```sh
+python3 -I experiments/vertical-retrace/score.py "$DATA/clall.txt"
+python3 -I experiments/vertical-retrace/check.py "$DATA/clall.txt"
+python3 -I experiments/vertical-retrace/verify.py "$DATA/clall.txt"
+```
+
+Expect 16, 20, 0 and 3 complete matches chronologically, equal-date score −1.00378 m. The recount prints tags in prefix order. [Full score output](vertical-retrace/output.txt). The third command checks 56 prefixes and counts 72 unique B minutes. See the [archive queries](vertical-retrace/archives.md).
+
 ## T-1706 · Shortening shared trains
 
 [Plan](train-braking-plan.md) · [Forecast](train_braking.py) · [Independent check](train_braking_check.py) · [Result and commands](../theories/failed/train-braking.md). Norway 241a/b, 18 forecasts. Prior travel beats the braking adjustment.
