@@ -70,6 +70,11 @@ def load_xls(path):
     return codas, ""
 
 
+def overlaps(cue, codas):
+    """Reply tests (corrected after review): another role's coda overlaps the cue at any point."""
+    return any(c.role != cue.role and c.start <= cue.end and c.end > cue.start for c in codas)
+
+
 def busy(cue, codas):
     """Another role starts in [cue start, cue end], or starts before cue end and ends after it."""
     for c in codas:
@@ -116,7 +121,7 @@ def reply_pairs(codas, why):
         if not cue.valid:
             why["cue invalid"] += 1
             continue
-        if busy(cue, codas):
+        if overlaps(cue, codas):
             why["cue busy"] += 1
             continue
         reply = first_other(cue, codas, cue.end, cue.end + 10)
