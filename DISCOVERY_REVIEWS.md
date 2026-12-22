@@ -558,3 +558,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#533](https://github.com/DenisSergeevitch/whales2human/pull/533). No discovery changed. [T-533](theories/failed/overhang.md) found higher average timing error after shifting the wearer's next start by the other voice's unexpected extra clicks. The two May gains did not beat wearer history.*
 
+*Reviewed 2026-12-21 in [#534](https://github.com/DenisSergeevitch/whales2human/pull/534). No discovery changed. [T-534](theories/current/switch-transfer.md) found no eligible switches on the paired May date after searching all timing competitors. Neither the smaller search nor the two single-tag dates validate the callers.*
+

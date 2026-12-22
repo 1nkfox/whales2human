@@ -84,5 +84,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-526 · Changes in spacing](spacing-change.md) | Compare changes in opening CV on fresh localized pairs with motion history. |
 | [T02 · Arrival clarity](arrival-level.md) | Test whether clear openings deserve more weight on new paired tags with several contrasts per bout. |
 | [T-532 · Prolonging an entered coda](prolong.md) | Inconclusive on reused tags: another voice's entry barely changed the wearer's per-click stop odds (0.93, 0.71–1.23). Freeze the same model on new tags with overlapping clicks assigned from audio. |
+| [T-534 · Switch transfer](switch-transfer.md) | Resolve ambiguous links before scoring switches on independent paired dates. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

@@ -10416,3 +10416,40 @@ Negative means a worse forecast. Expect `verified 401 audio files 13
 same pattern 0` from the audit. It checks the timings and repeats
 the [sensitivity calculations](overhang-checks.md#post-hoc-checks).
 
+## Switch transfer
+
+[T-534](../theories/current/switch-transfer.md) · [Plan](switch-transfer-plan.md)
+· [Later checks](switch-transfer-coverage.md). Run from the checkout with
+Python 3.14. Put all 30 first-sheet XLS files from
+[S04](../SOURCES.md#s04-may-recordings) in `$D/S04` with the seven FLACs
+from [sensor-shape.sha256](sensor-shape.sha256). Take the union of those
+names and the 27 May sheets in [inputs.sha256](inputs.sha256). Keep the
+original bytes. Use the [S19A](../SOURCES.md#s19a-retagged-deployment) path
+and version in [pair-range.sha256](pair-range.sha256).
+
+~~~sh
+D="$HOME/whales2human-inputs"
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
+.venv/bin/python -I experiments/switch_transfer.py "$D"
+~~~
+
+The script checks the input hashes. Expect 19 unique timing links,
+six RR and no SS on May 20, plus 121 and 70 single-view comparisons.
+Each decision line lists A rows then B rows, start separations (s),
+credit changes, pulse differences (ms), decision bits in the printed
+order and the 0.05 ms result against the labels. Headers count as row
+1. Summary vectors start with the class size. The audio check uses
+absolute peak within ±2 ms, background from −12 to −4 ms, and
+uncorrected autocorrelation of the demeaned window from −4 to +12 ms.
+Use inclusive peak limits and half-open windows. Three samples equal
+0.05 ms. No manual scoring.
+
+For optional historical context, use the [#497 replay](https://github.com/weals-theater/whales2human/blob/2c952ac4199fb21373bd65ec67a0afbce7a99161/experiments/README.md#speaker-change-on-two-recorders)
+at that exact revision in a separate checkout. Save its `--details`
+stdout to `$D/old.log`, keeping its S01 file in `$D/S01`. Add
+`--old "$D/old.log"` to the command above. Expect 92 old pairs after
+excluding March 31. For the optional annotation check, filter
+[S81A](../SOURCES.md#s81a-april-annotations) AllCodas and S19A on Tag
+sw103a and compare codaNUM2018. Only 8045 is absent from S19A.
+
