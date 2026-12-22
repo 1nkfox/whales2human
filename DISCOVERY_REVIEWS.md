@@ -384,3 +384,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#337](https://github.com/DenisSergeevitch/whales2human/pull/337). No discovery changed. [T-337](theories/failed/stage-lull.md) failed to predict extra quieting in young recipients. [W04](discoveries/fourth-click.md) concerns how long the caller continues.*
 
+*Reviewed 2026-12-20 in [#338](https://github.com/DenisSergeevitch/whales2human/pull/338). No discovery changed. [Predicting the interior clicks](theories/current/within-rhythm.md) missed the early rotation criterion. W03 concerns when the second voice starts.*
+

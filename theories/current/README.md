@@ -29,6 +29,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-158 · Same or different caller](partner-switch.md) | Compare replies to similar openings from two independently localized senders for the same recipient. |
 | [T-176 · Alternating voices](alternating-voices.md) | Check whether pulse intervals distinguish repeated callers on independently localized pairs, with two receiver views. |
 | [T-297 · Pair distance](pair-range.md) | Credits verified independently of timing on two-tag codas, or three synchronized tags. No bout was scored closing during calling (0 of 12), but opposite credits gave nearly equal delays. If one whale made those codas, real closing would be fitted as clock drift. |
+| [T-338 · Within a Caribbean rhythm](within-rhythm.md) | Compare the latest caller with the recipient’s own pace on new paired tags in two dialects. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
 | [T-246 Buzz endings](buzz-ends.md) | New simultaneous tags with measured arrivals and enough matched endings in both directions. |
