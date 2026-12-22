@@ -2,6 +2,10 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T02 · Pace stability
+
+[Plan](pace-stability/plan.md) · [Replay and report](../theories/current/pace-stability.md#replay). Expect 22 triple partitions, 277 matched time comparisons and 1,735 ID predictions.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
