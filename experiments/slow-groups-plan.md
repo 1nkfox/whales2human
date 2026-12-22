@@ -145,12 +145,14 @@ One error was repaired. Values exactly on a limit were decided by floating-point
 
 **The same day, words only.** A second reader, who had not read our program, scored from the steps below. All 210 planted verdicts agreed, but the development week did not: 12,057 slow clicks against 12,818, D +0.40 against +0.33. Steps 4, 5, 15 and 24 left something open, and the three limits of step 6 were easy to misread. They are now exact. With them that reader's own program gives the same clicks in all 84 files, D +0.33 and p .1907, and D +9.07 on 14 July. No number or file changed by this. That reader has now seen our program, so the new words are not yet tested by a fresh one.
 
+**Later, words only, nothing scored.** A third scorer, new to the program, matched everything that is read: the Norway week with D +0.33, p .1907 and 29 voices, 14 July with D +9.07, and 70 of 70 planted verdicts. It found 12,820 slow clicks against 12,818, with 19 of 84 files differing, because step 2 did not say what the noise is between its points. It now does. The program, every number and every file are unchanged.
+
 ### Steps the text left open, now stated
 
 **Sound to pulses**, each of the seven channels, 200 kHz brought to 16 kHz (`resample_poly` 2/25):
 
 1. Band 0.8 to 4.5 kHz, Butterworth of order 3 run both ways, squared. *Energy* is its mean over 128 samples (8 ms), *fine energy* over 32 (2 ms).
-2. Noise is the median of the energy, taken every 160 samples, over 301 such values (3 s).
+2. Noise is the median of the energy, taken every 160 samples, over 301 such values (3 s). Each value holds for the 160 samples that start at its own; the row is mirrored at both ends for the median, the end value itself repeated (… c b a a b c …).
 3. A pulse is a sample whose energy is over 4 times the noise and the highest within 800 samples (50 ms) on both sides. The first 1,600 and last 2,400 samples of a file are not used.
 4. Its time is the onset. Find the *peak*, the highest fine energy within 160 samples of the pulse. The limit is a quarter of the fine energy at the peak or twice the noise **at the peak** (not at the pulse), whichever is higher. From the peak go back at most 240 samples to the last fine energy under the limit. The next sample is the onset, or the one 240 back if there is none. Its level is energy over noise in dB.
 5. Its lowness compares two spectra of 640 samples (Hann, `numpy.hanning`), one starting 16 samples before the onset, one, the noise, starting 1,100 before. **In every frequency bin** (25 Hz apart) the power of the second is subtracted from the first, and a result under 1e-12 is set to 1e-12. Only then is the mean taken over the bins above 700 and below 3,500 Hz, and over those above 5,000 and below 7,500 Hz. **The four edge bins are left out.** Lowness is the first mean over the second, in dB.
