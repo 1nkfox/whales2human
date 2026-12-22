@@ -753,6 +753,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#883](https://github.com/DenisSergeevitch/whales2human/pull/883) | [T-883](theories/failed/duration-tail.md) | Reuse [Hersh et al. S02 V2](#s02-pacific-codas) and [Sharma et al. S01 DominicaCodas](#s01-dominica-dialogues) five-click intervals, type, clan availability, date and Pacific area to compare upper duration thresholds. No source records redistributed. |
 | 2026-12-21 | @weals-theater · [#884](https://github.com/DenisSergeevitch/whales2human/pull/884) | [T-884](theories/current/buzz-cross-time.md) | Reuse Isojunno [S148M](#s148m-norwegian-minute-records) tag, elapsed and UTC clocks, nBUZZ and BUZZ_prop on all 28 records. Verify against ind and sfromtot in Isojunno and Miller [S101B](#s101b-buzz-tables). Compare crossing locators with [T-878](https://github.com/DenisSergeevitch/whales2human/pull/878). No raw data supplied. |
 | 2026-12-22 | @ERuban · [#1368](https://github.com/DenisSergeevitch/whales2human/pull/1368) | [T-1368](theories/current/buzz-leads.md) | Reuse Wensveen et al. and 3S [S160W](#s160w-norway-2019-paired-tags) baseline minute flags on four pairs to construct alternative start orders. Exclude double devices per [S164F](#s164f-double-deployments) via [T-742](theories/failed/buzz-cap.md). Rebin Isojunno and Miller [S101B](#s101b-buzz-tables) elapsed starts on Isojunno et al. [S148M](#s148m-norwegian-minute-records) clocks and compare nBUZZ on the same three deployments as [T-119](theories/failed/buzz-peaks.md), using [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) via [T-216](theories/failed/regular-time.md). No source rows copied. |
+| 2026-12-22 | @ERuban · [#1422](https://github.com/DenisSergeevitch/whales2human/pull/1422) | [T-1422](theories/failed/subdivision.md) | Reuse [S28V](#s28v-caribbean-repertoires) FULL to fit and test closing-gap forecasts, [S01](#s01-dominica-dialogues) for same-call and role-history tests, [S04](#s04-may-recordings) for a masked-pulse check on 27 file pairs from May 2018, [S02](#s02-pacific-codas) v2 for absolute timing transfer without refitting, unlike [T-719](theories/failed/tempo-scale.md). [Versions, credits and use](experiments/subdivision/README.md#credit). |
 | 2026-12-21 | @weals-theater · [#885](https://github.com/DenisSergeevitch/whales2human/pull/885) | [T-885](theories/failed/scale-overlap.md) | Reuse [Sharma et al. S01 DominicaCodas](#s01-dominica-dialogues) and [Hersh et al. S02 V2](#s02-pacific-codas) dates, counts and first five intervals for cross-archive predictions with matched endings. No source records redistributed. |
 | 2026-12-21 | @weals-theater · [#886](https://github.com/DenisSergeevitch/whales2human/pull/886) | [T-886](theories/current/sixth-code.md) | Reuse [Gašper Beguš's S03](#s03-galapagos-codas) dates, automatic autovpkcodastr letters and positive gaps to compare two conditional forecasts of letter six. Transfer to [S58B](#s58b-spectral-labels) codasp and codamd with [S19A](#s19a-retagged-deployment) dates, gaps and focal assignments. Join unique coda numbers and check names, lengths and cross-tag conflicts. No source data bundled. Compare all 24 assignments of the same four within-call gaps to the cue. Select an alternative assignment only on inner training dates and test on each omitted date. |
 | 2026-12-21 | @weals-theater · [#887](https://github.com/DenisSergeevitch/whales2human/pull/887) | [T-887](theories/current/fourth-cross.md) | Use [Assayag et al. S19A](#s19a-retagged-deployment) role, ID, dates, starts, recording keys and intervals and [Gubnitsky et al. S04](#s04-may-recordings) first-sheet marks and roles for a conditional fourth-click forecast. Reuse the same triples to compare the first and third incoming gaps with the middle gap fixed. No source records included. Check alternate S19A tags with a competing credit veto and an all-role copy exclusion. Use the first two S19A wearer gaps to supply a third gap from each training date for S19A and S04 returns. Compare the ordered third gap with the unordered ending, also for T-894. |
@@ -1291,6 +1292,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @ZabelinK · [#1391](https://github.com/DenisSergeevitch/whales2human/pull/1391) | [T02 · Tempo at onset](theories/failed/tempo-window.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) for annotated calls, Sharma et al. [S01](#s01-dominica-dialogues) for the 061b section check. One tag per date in 14 DSWP dates, alternative views of the same encounters. Follow @fatalbazuka's [#473](https://github.com/DenisSergeevitch/whales2human/pull/473). |
 | 2026-12-22 | @ZabelinK · [#1394](https://github.com/DenisSergeevitch/whales2human/pull/1394) | [T02 · Three waits after a marked opening](theories/failed/continuation-time.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) for annotated calls and Sharma et al. [S01](#s01-dominica-dialogues) for 061b section names. Fourteen DSWP dates reused from the [onset study](https://github.com/DenisSergeevitch/whales2human/pull/1391). |
 | 2026-12-22 | @artkruglov with OpenAI Codex · [#1413](https://github.com/DenisSergeevitch/whales2human/pull/1413) | [T02 · Waiting for the last click](theories/current/yield-turn.md) | [Reconstruct starts and endings](experiments/README.md#waiting-for-the-last-click) from all 3,933 marks of [Assayag et al. and DSWP S19A](#s19a-retagged-deployment). Compare [Sharma et al., CETI and DSWP S01](#s01-dominica-dialogues) (dialogues, also sw061b lookup), [Gero and DSWP S81A](#s81a-april-annotations) (AllCodas) and [Gubnitsky et al. S04](#s04-may-recordings) (30 sheets and FLAC lengths, 27 retained). Coverage only for [CETI, DSWP and Haifa S62R](#s62r-remote-codas) (33 WAV and XLS pairs) and [Paradise et al. S07](#s07-wham-clips) (clip lengths). Eligibility from project records only for DominicaCodas, [Hersh et al. S02](#s02-pacific-codas), [Beguš S03](#s03-galapagos-codas), [S05](#s05-birth-encounter), [S506M](#s506m-mauritius-transcripts) and [S1133G](#s1133g-mauritius-dialogue). No inputs distributed. |
+| 2026-12-20 | @vezmenov · [PR #397](https://github.com/DenisSergeevitch/whales2human/pull/397) | [T-397](theories/failed/gulf-presence.md) | [S397G](#s397g-gulf-click-classes) · New 2010–17 monthly archive. Derive fast runs and slow entries, predict a missing fast mark and check effort, annotation and shifting controls. |
+| 2026-12-20 | @vezmenov · [PR #406](https://github.com/DenisSergeevitch/whales2human/pull/406) | [T02 / #406](theories/failed/kaikoura-tracks.md) | [S406K](#s406k-kaikoura-array) · New 2007 Kaikoura encounter. Derive [guarded two-direction counts](theories/failed/kaikoura-tracks.md#locating-the-counts-in-figure-45) from Figure 4.5 on printed p. 71 (PDF p. 85) and test target timing against six plotted delay series. Exclude the May 2008 movie. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6387,6 +6390,56 @@ Use levels, timing, waveform peaks and stereo delay for
 license found. No redistribution. Thanks to @GusevV1987 for
 the examples and detector design in
 [#421](https://github.com/DenisSergeevitch/whales2human/pull/421).
+
+## S397G Gulf click classes
+
+- **John A. Hildebrand**, Scripps Institution of Oceanography
+  (2019), [Sperm whales (Physeter macrocephalus) echolocation clicks recorded at three sites in the Gulf of Mexico from 2010-05-16 to 2017-07-18](https://doi.org/10.7266/n7-qbmn-tq98).
+  C-IMAGE II, Gulf of Mexico Research Initiative. Distributed by
+  GRIIDC, Harte Research Institute, Texas A&M University–Corpus
+  Christi, [R4.x267.180:0012](https://data.griidc.org/data/R4.x267.180:0012),
+  [CC0](https://www.griidc.org/terms-and-conditions/).
+  Use the readme for fields and all 218 Tethys XMLs for five-minute
+  detection times, counts, effort and class flags. No deployment
+  positions or raw files included. Two downloads produced identical
+  contents for all 220 files with different ZIP timestamps.
+  SHA-256 over XML members in sorted filename order, each filename
+  in UTF-8 then a zero byte and the binary SHA-256 of its content,
+  `df0703b558ea9c68c70cd8ce35d6b381145b519450ac861477002f956a071ec0`.
+- **Alba Solsona-Berga, Natalie Posdaljian, John A. Hildebrand
+  and Simone Baumann-Pickering** (2022), [Echolocation repetition
+  rate as a proxy to monitor population structure and dynamics of
+  sperm whales](https://doi.org/10.1002/rse2.278).
+  [Author PDF](https://www.cetus.ucsd.edu/docs/publications/SolsonaBergaRSEC2022.pdf)
+  SHA-256 `438b3a7a620bb66b9f6c1b6103a716fe6bcd5af2028494f0adc1d3d0139bb120`,
+  CC BY-NC, link only. Methods describe the day display and
+  interval groups annotated by Solsona-Berga and Posdaljian.
+  Use these as interpretation limits and note the MC move.
+  No assumption of exact correspondence to the later paper's labels.
+
+## S406K Kaikoura array
+
+**Brian S. Miller**, University of Otago, [Acoustically derived
+growth rates and three-dimensional localisation of sperm whales
+(Physeter macrocephalus) in Kaikoura, New Zealand](https://hdl.handle.net/10523/2173).
+Doctoral thesis dated 28 March 2010. The archive display name
+includes 2012. [Public PDF](https://ourarchive.otago.ac.nz/view/pdfCoverPage?instCode=64OTAGO_INST&filePid=13397087190001891&download=true)
+SHA-256 `e46fc879b7ada5218bbc9f8af4084707c1e12df963960ce07e486b9fc9bda020`.
+Use Chapter 4 pp. 66–71 and 79–80, Figures 4.5 and 4.7 on PDF
+pages 85 and 94, Table 4.1 and Appendix A Table A.1. Read vector
+markers as times, directions and surface delays. Compare to the
+target's delay series for a source check. One stereo deployment
+on 30 October 2007 UTC. Credit Miller for recordings, detection,
+analysis and figures, Stephen Dawson for funding and hydrophones,
+Hamish Bowman for array engineering, Miranda Van Der Linde and
+Elanor Hutchison for field assistance and Ross Vennell for the
+hyperbolic localisation code. See division of labour, p. viii.
+
+The same collection's [multiWhale3d.mpg](https://ourarchive.otago.ac.nz/view/fileRedirect?instCode=64OTAGO_INST&filePid=13397087150001891&download=true)
+SHA-256 `3efeba85bb5d28d0711dae8f3b0bd4884f89278e1d8e1a5fbfde133a527e5328`
+was checked for overlap only. Different date and no audio stream.
+University repository, open access, all rights reserved. No
+recordings, plotted series, movie frames or figures distributed.
 
 ## Adding credit
 

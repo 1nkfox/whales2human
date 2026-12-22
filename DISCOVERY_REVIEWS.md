@@ -1229,6 +1229,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @ERuban in [#1368](https://github.com/DenisSergeevitch/whales2human/pull/1368). No discovery changed. [Buzz order](theories/current/buzz-leads.md) tests the resolution of feeding records, not coda order or a listener response.*
 
+*Reviewed 2026-12-22 by @ERuban in [#1422](https://github.com/DenisSergeevitch/whales2human/pull/1422). No discovery changed. [Fifth-click timing](theories/failed/subdivision.md) conditions on completed fives, not W04 continuation to seven. A partner cue did not improve timing and the Pacific comparison lacked support.*
+
 *Reviewed 2026-12-21 in [#885](https://github.com/DenisSergeevitch/whales2human/pull/885). No discovery changed. [Repeating changes](theories/failed/scale-overlap.md) lost to matched forecasts on both archives.*
 
 *Reviewed 2026-12-21 in [#886](https://github.com/DenisSergeevitch/whales2human/pull/886). No discovery changed. [T-886](theories/current/sixth-code.md) conditions on six marks, tests only catalogue labels and has too few Dominica cases for a transfer decision. The true assignment fell behind one alternative in both collections. Retire the advantage of the observed assignment after nested selection. Timing in general remains open.*
@@ -2279,4 +2281,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1357](https://github.com/DenisSergeevitch/whales2human/pull/1357). No discovery changed. [Dive by dive or only from a common start?](theories/failed/stay-in-step.md) narrows [T-1351](theories/current/hunt-together.md). Six common ends of rests on four of nine dates carry the first-start result. Their own hunts and pauses in another order coincide as much as the real ones (+.31 vs +.29). No dive-by-dive adjustment is shown. No progress check moves.*
 
 *Reviewed 2026-12-22 in [#1413](https://github.com/DenisSergeevitch/whales2human/pull/1413). No discovery changed. [Waiting for the last click](theories/current/yield-turn.md) found no case where substituting an earlier length changed the verdict. This leaves the paired-start arrival result and all progress checks unchanged.*
+
+*Reviewed 2026-12-20 in [PR #397](https://github.com/DenisSergeevitch/whales2human/pull/397). No discovery changed. [The Gulf labels](theories/failed/gulf-presence.md) gave five later warnings. Counting monitored zero-detection outcomes reversed the gain.*
+
+*Reviewed 2026-12-20 in [PR #406](https://github.com/DenisSergeevitch/whales2human/pull/406). No discovery changed. [The Kaikoura drops](theories/failed/kaikoura-tracks.md) had begun in the processing gap and only two adjacent times qualified.*
 
