@@ -59,11 +59,12 @@ def verify(path, key):
         raise ValueError(f"Unexpected digest for {key}")
 
 
-def annotations(path):
-    verify(path, "S01/sperm-whale-dialogues.csv")
+def annotations(path, keep=None, key="S01/sperm-whale-dialogues.csv"):
+    verify(path, key)
     tags = defaultdict(list)
-    keep = {tag for group in DAYS.values() for tag in group if isinstance(tag, str)}
-    with path.open(newline="") as stream:
+    if keep is None:
+        keep = {tag for group in DAYS.values() for tag in group if isinstance(tag, str)}
+    with path.open(newline="", encoding="utf-8-sig") as stream:
         for i, row in enumerate(csv.DictReader(stream), 2):
             rec = row["REC"]
             if rec[2:6] in keep:
@@ -74,14 +75,19 @@ def annotations(path):
     return tags
 
 
-def views(tags, folder):
-    for date, (tag, flag, *siblings) in DAYS.items():
-        name = f"sw{date[2:4]}_{tag}prh10.mat"
+def views(tags, folder, days=DAYS):
+    for date, (tag, flag, *siblings) in days.items():
+        rate = 12.5 if tag in ("133b", "134a") else 10
+        name = f"sw{date[2:4]}_{tag}prh{13 if rate == 12.5 else 10}.mat"
         verify(folder/name, "S06/"+name)
         mat = loadmat(folder/name, squeeze_me=True, variable_names=["fs", "p", "pitch"])
-        assert mat["fs"] == 10
+        assert mat["fs"] == rate
         motion = np.column_stack((mat["p"], mat["pitch"])).astype(float)
-        stop = min(len(motion)*SEC//10, flag*SEC if flag else len(motion)*SEC//10)
+        stop = int(len(motion)*SEC/rate)
+        if flag:
+            stop = min(stop, flag*SEC)
+        if rate == 12.5:
+            motion = motion[np.arange((4*len(motion)+4)//5)*5//4]
         disputed = set()
         for other in [tag, *siblings]:
             rows = tags[other]
@@ -111,14 +117,17 @@ def context(seq, i, motion, shift):
     prev = [c for c in recent[:-1] if c.role == 1]
     n = sum(t <= a.t[1] for t in b.t)
     changed = bool(prev) and sum(t <= a.t[1] for t in prev[-1].t) != n
+    history = (log(n), n == 5, log(b.gap/SEC), log((a.start-b.start)/SEC),
+               len(recent), bool(prev), changed)
+    if motion is None:
+        return history
     bins = []
     for lag in (1, 6):
         end = (a.start-(lag*SEC)+shift)*10//SEC
         if not 4 <= end < len(motion) or not np.isfinite(motion[end-4:end+1]).all():
             return None
         bins.append(np.median(motion[end-4:end+1], axis=0))
-    return (log(n), n == 5, log(b.gap/SEC), log((a.start-b.start)/SEC),
-            len(recent), bool(prev), changed, *bins[0], *(bins[0]-bins[1]))
+    return (*history, *bins[0], *(bins[0]-bins[1]))
 
 
 def select(view, shift=0, guard=SEC//10, separate=False, details=False):
@@ -174,7 +183,7 @@ def select(view, shift=0, guard=SEC//10, separate=False, details=False):
         yield group+" "+reason, None
 
 
-def ridge(train, test, y):
+def fit(train, y):
     """Newton steps with a line search. The 10 below is twice the penalty."""
     sd = train.std(axis=0)
     keep = train.max(axis=0) != train.min(axis=0)
@@ -184,7 +193,7 @@ def ridge(train, test, y):
         return np.column_stack((np.ones(len(z)), centered))
 
     if y.min() == y.max():
-        return np.full(len(test), y.mean()), 0.
+        return lambda test: np.full(len(test), y.mean()), 0.
     x = design(train)
     beta = np.zeros(x.shape[1])
     penalty = np.diag([0.] + [10.]*(len(beta)-1))
@@ -203,7 +212,12 @@ def ridge(train, test, y):
         beta -= delta
     else:
         raise ArithmeticError("No convergence")
-    return expit(design(test)@beta), beta[-1] if keep[-1] else 0.
+    return lambda test: expit(design(test)@beta), beta[-1] if keep[-1] else 0.
+
+
+def ridge(train, test, y):
+    predict, slope = fit(train, y)
+    return predict(test), slope
 
 
 def evaluate(cases, rotate=False, details=False):
