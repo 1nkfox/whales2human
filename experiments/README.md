@@ -10918,3 +10918,76 @@ are fixed readings. The checker also locates the same 3,451 plotted
 observations in Fig. 4E. That plot scales distance by apparent newborn
 length, so its values need not separate at a fixed pixel threshold.
 
+## Turn timing
+
+[T-551 result](../theories/failed/turn-timing.md) ·
+[Original plan](turn-timing-plan.md) · [Later checks](turn-timing-checks.md) ·
+[PR #551](https://github.com/DenisSergeevitch/whales2human/pull/551).
+
+Use [Start with one file](#start-with-one-file) for `$D/S01/sperm-whale-dialogues.csv`
+from [Sharma et al.](../SOURCES.md#s01-dominica-dialogues). From
+[Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) place the seven
+`prh10.mat` files for sw14_106a, sw14_114b, sw14_119a, sw15_061b,
+sw15_078a, sw15_085a and sw15_090a directly in `$D/S06` using their
+original names, e.g. `sw14_106aprh10.mat`. Both programs check
+[SHA-256](inputs.sha256). The [Assayag et al. table](../SOURCES.md#s19a-retagged-deployment)
+is the existing `retag.csv`. Use a directory outside the checkout.
+No manual event selection. Tested with Python 3.12.11.
+
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3.12 -m venv "$D/timing-env"
+P="$D/timing-env/bin/python"
+"$P" -m pip install numpy==2.4.6 scipy==1.15.3
+"$P" -I experiments/turn_timing.py "$D" --details > "$D/timing.txt"
+"$P" -I experiments/turn_timing_check.py "$D" "$D/timing.txt"
+"$P" -I experiments/turn_timing.py "$D" --tag-join --details > "$D/timing-tag.txt"
+"$P" -I experiments/turn_timing_check.py "$D" "$D/timing-tag.txt"
+grep -E '^(timing |date means|multi-pair|post-hoc|flagged |grid |paired without)' "$D/timing.txt"
+awk '$1=="pair" && $9==0 || $1=="trial" && $2!="date" && $5>0 && $10>$9' "$D/timing.txt"
+```
+
+The [scorer](turn_timing.py) uses [T-13](recipient_turn.py) for the
+primary prefix screen, release limits and ridge solver, and
+[T-39](bend.py) for reading the two annotation tables. Lines labelled
+`pair` give date, S01 wearer and incoming rows (header = 1), delay in
+seconds, rates in °/s after each anchor and before the incoming start,
+then the score. `trial` gives date, wearer row, decision lag in seconds,
+incoming row (0 for no qualifying mark), actual rate, both predictions
+and absolute errors. The last command lists paired misses and flagged
+forecasts made worse by the cue.
+
+- Start from 2,491 codas with 13,973 marked clicks. [T-13](#recipient-turns)
+  removes 966 wearer and 268 short incoming rows, 8 with sub-15 ms
+  intervals, 604 with competing marks, 16 with insufficient follow-up
+  and 319 inside the ten-second lockout. Of 310 openings, 200 lacked
+  an immediately preceding wearer coda, 20 crossed REC, one had an
+  earlier coda still running, 44 gaps were under two seconds and six
+  exceeded eight seconds. Of 39 candidates, five had competing marks,
+  three lacked exact REC agreement and none failed sensor coverage.
+- The forecast starts separately from the 966 wearer codas. Remove 95
+  with competing marks, 206 lacking unique agreement and 43 disputed
+  across tags. Of 622 × 7 decisions, 168 lacked coverage. The remaining
+  4,186 came from 598 endings. The 38 flagged rows include the 31 pairs
+  plus seven others because the forecast uses its own coverage rule
+  and no ten-second lockout. Censoring competing earlier codas at the
+  decision changed zero flags. The other 4,148 rows remain in training
+  on their respective folds. Their annotation coverage is unknown.
+- Expect 12/31, date mean 0.271368, date flip tail 62/64 and rotation
+  tail 1,566/1,950. Flagged error is 1.927617 vs 1.926051°/s.
+  The later deployment join gives 12/34 and 5,467 decisions.
+  The [second implementation](turn_timing_check.py) reconstructs both
+  samples with integer nanoseconds, matrix traces and augmented least
+  squares. It checks the pairs, date counts, rates and all main fold
+  predictions and errors to printed precision, and recounts the tails.
+  These calculations reuse the same data.
+
+The [review checks](turn-timing-checks.md#review-revision)
+give a whole-date bootstrap interval of 0.061111–0.510256 from the 2.5th
+and 97.5th percentiles of all six-date draws. The two rotation rows show
+the real value, the mean with every date shifted, the mean when at least
+one date shifts and the mean including the original combination. For long
+gaps these are 0.555556, 0.472222, 0.524155 and 0.525463. Both tails
+include the original. The ratio summaries and hypothetical independent-pair
+calculation have no part in selection or scoring.
+

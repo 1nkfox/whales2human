@@ -582,3 +582,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#550](https://github.com/DenisSergeevitch/whales2human/pull/550). No discovery changed. The [contact forecast by sex](theories/current/contact-split.md) missed its improvement threshold and its gain changed sign with two frame choices. The callers were unknown and only one male was identified.*
 
+*Reviewed 2026-12-21 in [#551](https://github.com/DenisSergeevitch/whales2human/pull/551). No discovery changed. [T-551](theories/failed/turn-timing.md) found no support for the timing prediction in this sample (12/31). The review interval highlights uncertainty on six reused dates. The listener stage stays open.*
+
