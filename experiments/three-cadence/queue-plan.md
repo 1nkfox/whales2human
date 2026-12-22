@@ -26,3 +26,11 @@ both null means and the strongest simple competitor (excluding the end variant)
 to pursue an order effect. A silence interpretation additionally requires end
 to beat start. No individual attribution or behavioral conclusion here.
 Verify observations independently using decimal clocks.
+
+## After the first replay
+
+The shuffled-gap mean was 54.2% vs 59.3% observed. Add a stricter sensitivity
+that shuffles only disjoint adjacent pairs of gaps from each bout's first
+start, fixing every other onset and leaving an unmatched gap unchanged.
+Check the order advantage specifically when the two noncurrent roles compete,
+and count direct disagreements with the end variant. Keep the original gates.
