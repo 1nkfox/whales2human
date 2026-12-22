@@ -142,6 +142,18 @@ Side by side with the parent:
 - **Non-wearer voices are not separated** in S04. A non-wearer onset annotated
   on the wearer's tag need not be what the wearer heard, and the travel time
   from caller to tag is unknown.
+- **The excess vanishes under an audio cue screen** (third-party, post hoc,
+  added after review; not recomputed here). @abarsegov kept only non-wearer
+  cues whose audio pulse interval is at least 0.10 ms from the wearer's, the
+  cue screen of [#1068](remote-join.md)
+  ([comment](https://github.com/DenisSergeevitch/whales2human/pull/1068#issuecomment-7929565658),
+  [results](https://github.com/abarsegov/whales2human/blob/115fed6efd421799ca9014c6c8e9562c4aa6c017/experiments/join-selection.md)).
+  That leaves **6 starts against 5.04 expected, HR 1.08 (0.46–2.17)**, against
+  2.10 with all labelled cues. 15 of 21 pooled exposures lack a reliable
+  interval, so this is imprecise: choosing the same number of onsets at
+  random among reliable calls gives an HR that low or lower in 407 of 999
+  draws. It shows that on these tags the transfer cannot be attributed to
+  cues measured as coming from another whale.
 - **Coverage.** The worksheets are annotated excerpts. An interval with no
   annotated wearer start is not silence, so follow-up stops at cluster ends.
 - **The recordings are reused** by several earlier tests, including our two
