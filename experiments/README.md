@@ -27830,6 +27830,26 @@ done
 
 To trace every original row, add `--audit-rows "$O/$s-audit.csv"` to the checker command (the output path must not already exist). It writes input row number, screening/outcome classification, date where applicable, and trigger position; keep this detailed file outside the repository. The independent checker reads the original rows itself and compares all four outcome counts under all three primary policies on 5, 56 and 8 dates. The two primary control advantages (W01 minus count, placement) are +34.59 and +46.22 percentage points in S01, −1.43 and −1.06 in S02; the auxiliary S03 values are −20.87 and −10.42. Results JSON orders the four per-date outcomes as **advance, terminal, three-or-more, abstain**. Synthetic exhaustive checks enumerate all small placements and all binary patterns up to length ten for rotation. [Audit trail and date summary](runs/2026-12-20-w01-advance-warning/).
 
+## Coda 1147
+
+[How the next minute is divided](../theories/failed/coda-1147.md) · [Plan](https://github.com/weals-theater/whales2human/blob/ba15f12e94f559249a4892b3f899c40df998b433/experiments/gap-fragmentation-plan.md)
+
+Set D to an existing directory outside the checkout containing [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from Marques et al. and the field teams at revision f35af43, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Both programs check the digest. Separate data terms unclear. Keep inputs and logs local. No manual pairing. Offsets from [#775](https://github.com/DenisSergeevitch/whales2human/pull/775) are fixed. Tested with Python 3.14.6 in an isolated environment.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1147.py "$D/clall.txt" --cases > "$D/main.log"
+python3 -IB experiments/coda_1147_check.py "$D/clall.txt" --cases > "$D/check.log"
+grep -vE '^(input|flow)' "$D/main.log" | diff -u - "$D/check.log"
+grep '^panel base warn none ' "$D/main.log"
+```
+
+Expect empty diff and `panel base warn none 0.15034563 0.14176909 0.14745735 0.14311485 0.07968710 0.07356839 -0.00857654 -0.00288827 -0.00723078 -0.00611872`.
+
+The six errors are updated, shared, B only, reverse, updated conditional on observed W and unmodified conditional on W. Panel adds shared, B and reverse minus updated, then conditional shared minus conditional updated. Components gives K and H errors for updated then shared. Train gives windows and warnings. The n lines give subset size then counts with 0 through ≥6 portions. Spaced uses a 60 s minimum between warnings per B. Minus and plus shift the second clock by one second. Omission changes the average over test dates only.
+
+Omit --cases for summaries. Case gives mode, B, q in first-tag seconds, last B key, warning, total W in ns, count capped at six, H, six forecast pairs for normalized count and H and their six joint errors. Input and flow in the main analysis show timing coverage and exclusions.
+
 ## T02 · Whole-track designations
 
 [Method, inputs and commands](track-roles.md) · [Plan](track-plan.md) · [Retraining extension](track-refit-plan.md). On the original 100 ms grid, giving one complete track in each eligible section its own category leaves at least +.002916 nats per occupied cell for one change of penalty. Some refits permit losses under adverse evaluation choices.
