@@ -1485,6 +1485,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#824](https://github.com/DenisSergeevitch/whales2human/pull/824). No discovery changed. [T-824](theories/failed/coda-824.md) Pacific span and spacing gains did not transfer to Dominica.
 
+2026-12-22 · @weals-theater · [#814](https://github.com/DenisSergeevitch/whales2human/pull/814). No discovery changed. [T-814](theories/failed/coda-814.md) Motion did not consistently beat call order. The pulse override could not reach the planned improvement.
+
 2026-12-22 · @weals-theater · [#1094](https://github.com/DenisSergeevitch/whales2human/pull/1094). No discovery changed. [T-1094](theories/failed/coda-1094.md) The proposed specificity failed in two previously examined archives. There is no new evidence of a production clock.
 
 2026-12-22 · @weals-theater · [#811](https://github.com/DenisSergeevitch/whales2human/pull/811). No discovery changed. [T-811](theories/current/coda-811.md) The observed gain persists within rows but using A failed to beat B alone in both windows. Both windows reuse one day.
