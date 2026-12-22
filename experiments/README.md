@@ -41793,3 +41793,19 @@ python3 -I -B experiments/rhythm_evidence.py "$D" --power --detail
 
 The [historical check](rhythm-evidence-history.md) gives 4,109 donors and a Brier advantage of .001655 over the 50 ms timing control. Expect 1,471 earlier and 269 later episodes, plus 87 on the EC2 date. The earlier concentration limit fails. Without flags the last script prints exposure, divergence and classification diagnostics. Add `--power` for the [optimal power calculation](rhythm-evidence-power.md). Primary intervals in hundred-millionths are 21075502 to 21119275 and 15041956 to 15074319. Add `--detail` for concentration, sign and mark-free windows examined after the gate failed.
 
+## Listener plan
+
+[T-NEWPR · Does a heard coda help to forecast the next movement?](listener-plan/plan.md) · @yesetsissenov with Claude. Plan only, nothing scored. Python 3.13, `numpy==2.5.5 scipy==1.18.1 scikit-learn==1.10.0`. The scripts import neighbours, so use `-s -E`, not `-I`. `$D` holds [S19A](../SOURCES.md#s19a-retagged-deployment) as `s19a.csv`, the [S06](../SOURCES.md#s06-depth-and-posture) v2 archive as `v2.zip` and `accessory.csv.zip` of [S1514G](../SOURCES.md#s1514g-gulf-of-california-depths).
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+L=experiments/listener-plan
+python3 -s -E $L/movement.py s06 "$D/v2.zip" "$D/move"
+python3 -s -E $L/movement.py movebank "$D/accessory.csv.zip" "$D/move"
+python3 -s -E $L/forecast.py "$D/move" "$D/models"               # about 10 minutes
+python3 -s -E $L/listener.py counts "$D/s19a.csv" "$D/move"
+python3 -s -E $L/listener.py copies "$D/s19a.csv" "$D/move"
+python3 -s -E $L/listener.py test "$D/s19a.csv" "$D/move" "$D/models"
+```
+
+Expect 1,923 moments on 13 dates, 999 copies on every date, and [test.txt](listener-plan/test.txt) from the last command. All codas in the test are displaced by at least 60 s. The `real` command refuses to run without the hash of the public plan commit. It is to be run once, by the owner of the plan.
