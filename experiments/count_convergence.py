@@ -95,12 +95,14 @@ def load(root):
     return marks
 
 
-def select(seq, dt, skip):
+def select(seq, dt, skip, target=None):
     prior = {}
     returns = []
     for b in seq:
         p = prior.get(b.role)
         prior[b.role] = b
+        if target is not None and b.row != target:
+            continue
         if p is None or b.t-p.t > 60*NS:
             skip["no_recent"] += 1
             continue
@@ -231,6 +233,13 @@ def run(marks, label, threshold=0, dt=0):
             continue
         seq.sort(key=lambda x: (x.t, x.row))
         rows = select(seq, dt, skips[day])
+        if label == "main":
+            for p, a, b in rows:
+                prefix = [x._replace(end=b.t+1, count=0, gaps=())
+                          if x.end is not None and x.end > b.t else x
+                          for x in seq if x.t < b.t]
+                masked = b._replace(end=None, gaps=(), count=0)
+                assert select(prefix+[masked], 0, Counter(), b.row) == [(p, a, masked)]
         windows = list(paths(rows))
         if label == "clear":
             rows = [r for r in rows if clear(seq, *r)]
