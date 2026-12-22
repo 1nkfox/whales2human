@@ -1494,6 +1494,13 @@ python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
 
 ## Paired starts
 
+For the [250 ms comparison](../discoveries/paired-starts.md#what-does-the-second-start-add-at-250-ms),
+run `python3 -I experiments/w03_landmark.py` from the root. Expect 3, 1, 1 and 0
+errors for always no, A waiting, B started and both. No date has both B
+states among waiting pairs. The script checks the published CSV from
+`6d0c3f90566582f755696ef01762554cc5de6648` by SHA-256 after normalizing
+line endings and stripping terminal newlines. No downloads or extra packages.
+
 Run `python3 -I experiments/regular_deadline.py` for the [deadline test](../theories/failed/regular-deadline.md). Expect 3/3 compatible at onset, 1/3 at 200 ms and 0/3 at click two under W03 caller assignments and direct paths. The only voice-separated pair fits the deadline.
 
 ```sh

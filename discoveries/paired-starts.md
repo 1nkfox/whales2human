@@ -43,6 +43,57 @@ Within 250 ms, **3 of 4** pairs both changed to split fives. Farther apart, **0 
 
 The close exception was rows 1796/1797. Widen the boundary to 300 ms and the result becomes **3 of 8**. An unchanged pair starts just 250.6 ms apart. This is an exploratory association after hearing both starts. It does not predict whether the other whale will enter. A [robustness quantification](paired-starts-robustness.md) (T-221, [PR #221](https://github.com/DenisSergeevitch/whales2human/pull/221)) finds the largest joint lag is 235.8 ms. The exact 3/4 vs 0/15 split holds at 240 ms and 250 ms. Wider cutoffs keep all three joint events near and dilute the near fraction. The association rests on two dates and three events (dropping 2015-03-26 leaves 1/1), and five pair-pairs share a call.
 
+## What does the second start add at 250 ms?
+
+A pause in the earlier voice alone correctly classifies **18 of the 19 selected pairs**.
+Adding the second start corrects one error. **No date supplies a comparison
+that isolates this gain.**
+
+Set the clock to zero at the earlier start (A). At 250 ms, ask whether A's
+second marked click is still pending and whether B has started. The table
+gives B's start as `lag_ms` and A's second click as `lag_ms - margin_ms`.
+A click exactly at the deadline counts as arrived. The outcome is whether
+both calls ultimately meet the split-five definition.
+
+| At 250 ms | B started | B still pending |
+| --- | ---: | ---: |
+| A's second click pending | 3 joint / 3 | 0 / 1 |
+| A's second click arrived | 0 / 1 | 0 / 14 |
+
+Always predicting no joint change misses three. Using B's start alone
+misses 1796/1797 (A's second click at 131.5 ms, B at 160.4 ms). Using A's
+pause alone misses 1297/1298 (275.1 ms, 864.2 ms). Requiring both cues
+classifies 19/19, but a long first gap is already part of the target.
+
+| Date | Pairs | A still waiting | Of those, B started | Joint | Errors saved over A alone |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2015-03-19 | 2 | 1 | 0 | 0 | 1 |
+| 2015-03-26 | 10 | 2 | 2 | 2 | 0 |
+| 2015-03-31 | 1 | 0 | 0 | 0 | 0 |
+| 2018-05-20 | 6 | 1 | 1 | 1 | 0 |
+
+Without 19 March, A alone and the combined rule both score 17/17.
+Among four waiting pairs there are four ways to place the three joint
+labels. Fixing the daily totals leaves **one**. A within-date shuffle
+cannot test the gain. This is a lack of comparable cases.
+
+The combined rule fits all rows only from 235.8 ms inclusive (B starts
+in 1784/1785) until 254.4916 ms exclusive (A clicks again in 1917/1918).
+Those are table values. Moving the deadline just 5 ms later loses a hit.
+This checks the deadline, keeping the marks fixed.
+
+[Plan](../experiments/w03-landmark-plan.md) · [Recount](../experiments/w03_landmark.py).
+This exploratory check reuses all 13 [S01](../SOURCES.md#s01-dominica-dialogues)
+and six [S04](../SOURCES.md#s04-may-recordings) pairs in the published
+[table](../experiments/paired-starts.csv), including shared calls across
+pairs. It excludes the additional S01 opportunity in the [public-label
+recount](#public-label-population-check).
+The roles and eligibility come from completed annotations. It establishes
+neither online detection nor a listener response. The extra value of B
+remains unresolved. Seek independent dates with both B states while A is
+waiting, with separately verified sources and complete coverage through
+the deadline. Keep 250 ms fixed and test B against A alone within date.
+
 ## Voice check
 
 A [later check](../experiments/w03-voices-plan.md) compared the pulse interval (IPI) of the two voices in the two decisive March pairs. A reflection from the surface or seabed would repeat the same clicks: same IPI and nearly the same gaps.
