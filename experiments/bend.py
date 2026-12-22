@@ -9,6 +9,7 @@ from decimal import Decimal
 from itertools import accumulate, product
 from math import acos, cos, degrees, log, sin
 from pathlib import Path
+from runpy import run_path
 
 import numpy as np
 from scipy.io import loadmat
@@ -20,22 +21,8 @@ FLAGS = {"106a": 30655, "114b": 23390, "119a": 33470, "061b": 26830,
          "078a": 35600, "085a": 34260}
 TOL = Decimal(".002")
 
-
-def load_hashes():
-    # Other studies enumerate all S06 entries in the launch manifest.
-    hashes = {}
-    for manifest in ("inputs.sha256", "bend.sha256"):
-        for line in Path(__file__).with_name(manifest).read_text().splitlines():
-            if not line.strip() or line.startswith("#"):
-                continue
-            digest, name = line.split()
-            if name in hashes:
-                raise ValueError(f"Duplicate checksum entry for {name}")
-            hashes[name] = digest
-    return hashes
-
-
-HASHES = load_hashes()
+study_manifest = run_path(str(Path(__file__).with_name("check_inputs.py")))["study_manifest"]
+HASHES = study_manifest("bend.sha256")
 
 
 def checked(root, name):
