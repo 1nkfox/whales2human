@@ -10,8 +10,9 @@ The funnel is W03's rule as written: the regular-five opening gate belongs to
 the PREVIOUS calls (already on the clock), not the two new calls (>=2 clicks
 only). The earlier part-1 draft wrongly gated the new calls by regular-five;
 since a split-five coda is never regular-opening, that draft's F0/F1 returned
-0 joint by construction and its "corrected reading (a gate W03 never had) / 1.5% admission" reading was an
-artifact. Corrected F0 admits 14 opportunities (the 13 S01 rows of
+0 joint by construction. Its claims that W03's funnel admits about 1.5% of
+the public pairs and that the new-call gate prunes them 64-fold are
+withdrawn. Corrected F0 admits 14 opportunities (the 13 S01 rows of
 experiments/paired-starts.csv among them): 2/3 close and 0/11 far joint.
 
 1. F2 independence baseline for the "joint close 29/324 vs far 21/583" bucket
@@ -25,8 +26,9 @@ experiments/paired-starts.csv among them): 2/3 close and 0/11 far joint.
    ms): F2 close pairs - negative share, share <= -50 ms, and the close/far
    sign tables. Strict funnel numbers are floors (n=14).
 3. T02 on the usable sample (F2): outcome = later new call split-five;
-   cue A = earlier new call split-five (known before the later start under the
-   frozen rule); cue B = the named rival (previous calls of the two roles
+   cue A = earlier new call split-five (a co-occurrence check, not a
+   forecast: only 24 of the 169 split-five earlier calls finish before the
+   later start); cue B = the named rival (previous calls of the two roles
    ended within 1.0 s). AUC each with AVERAGE RANKS for ties (file-order tie
    ranking manufactures a lead on binary cues), plus the within-REC rotation
    null for cue A (2000x, one-sided HIGH: p = fraction of shuffles with AUC
@@ -35,7 +37,8 @@ experiments/paired-starts.csv among them): 2/3 close and 0/11 far joint.
 4. Population base rates: split-five / regular-opening share of all 3840
    codas, split-five share among nClicks=5, two-voice REC counts.
 
-Same S01 development rows as W01 (read: `Whale` REC-local annotator labels,
+Same S01 rows as W01, development and already scored dates pooled (part 5
+splits them by date) (read: `Whale` REC-local annotator labels,
 no IPI voice check). Not a held test, not a transfer, no post-outcome
 threshold. Stdlib only, deterministic seed.
 """
@@ -160,7 +163,7 @@ ra, rb = split5_rates(f1)
 n_c, n_f = len(c2), len(f2b)
 ea = n_c * ra * rb
 ef = n_f * ra * rb
-print("== part-2: F2 geography, margins, base rates, T02 on n=%d (EXPLORATORY) ==" % (n_c + n_f))
+print("== part-2: F2 geography, margins, base rates, T02 co-occurrence on n=%d (EXPLORATORY) ==" % (n_c + n_f))
 print("F2: n=%d close=%d far=%d obs_joint_close=%d/%d(%.3f) obs_joint_far=%d/%d(%.3f)" % (
     len(f1), n_c, n_f, o_jc, n_c, o_jc / max(1, n_c), o_jf, n_f, o_jf / max(1, n_f)))
 print("F2_independence: rate_a_split5=%.3f rate_b_split5=%.3f E_joint_close=%.2f E_joint_far=%.2f (obs %d / %d)" % (
@@ -218,5 +221,5 @@ pb = cue_rot_ge(1, auc_b)
 print("n=%d cueA_earlier_split5 AUC=%.3f p_rot=%.3f | cueB_prev_ends_1s AUC=%.3f p_rot=%.3f | reading=%s" % (
     len(cue_rows), auc_a, pa, auc_b, pb,
     "cueA_signal" if auc_a > auc_b and pa < 0.05 else ("cueB_rival_ge_cueA_shared_bout_density" if auc_b >= auc_a else "no_clear_order")))
-print("lag_rank_note: on F2 the joint-change lag AUC is 0.358 (one-sided LOW rotation p=0.000 over 2000 within-REC shuffles -- none as low); joint changes carry SHORTER lags (median 206 ms vs 400 ms for non-joint). That is the lag ranking joint changes short. The margin is not extra evidence beyond the lag (a negative margin follows from a short lag plus the split-five first gap; recorded in #778).")
-print("EXPLORATORY_LABEL: part-2 cells (independence baseline, F2 margins, T02 on F2) computed after the corrected part-1 funnel was seen; the opportunity/margin/AUC/rotation rules themselves are the frozen corrected part-1 rules; not a held test, not a transfer; `Whale` = REC-local annotator label, no IPI voice check; same S01 development rows W01 was chosen on; no threshold chosen after outcomes. Scope: 187 of the 907 F2 pairs come from already-scored dates from 2015-04-01 on (not development rows); some exchanges appear on two tags and are counted once per tag here -- separate and deduplicate before any held claim.")
+print("lag_rank_note: part 1 prints the lag AUC (0.358, one-sided LOW, none of 2000 within-REC shuffles as low; joint changes have shorter lags). A negative margin follows from a short lag plus the split-five first gap, so the margin adds no evidence beyond the lag (#778).")
+print("EXPLORATORY_LABEL: computed after the corrected part-1 funnel was seen; rules are the corrected part-1 rules; not a held test, not a transfer; `Whale` = REC-local annotator label, no IPI voice check; development and already scored dates pooled here, split with two-tag copies removed in w03-part5-date-split.py.")

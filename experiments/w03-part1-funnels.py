@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Deep single-topic pass: T02/W03 joint rhythm switch on the PUBLIC S01 table.
 
-FROZEN PLAN (fixed before any number here was computed; nothing below is read
-before the run but the counts in this docstring).
+PLAN. The first version was written before its first run. Review of #1258
+then changed two rules, and every number this file prints comes from the
+corrected version: the regular-five gate moved from the two new calls to the
+previous calls, as W03 states it, and the cue-A comparison became a
+co-occurrence check with average ranks for ties, not a T02 forecast. The
+outcomes of the first version had been seen when these changes were made.
 
 Recon already seen (structure, not test outcomes): schema
 (REC, nClicks, Duration, ICI1..ICI28, Whale, TsTo); 219 RECs; 124 RECs where
@@ -31,7 +35,7 @@ Definitions copied verbatim in spirit from discoveries/paired-starts.md
 STAGES FUNNEL (printed, every gate counted) -- W03's rule plus ONE frozen
 relaxation so a small count cannot hide which gate starves it:
   F0 strict = W03 as written (prev calls regular-five; new calls >=2 clicks).
-  F1 relax = also drop the "previous call opened regular-five" gate (keep
+  F2 relax = also drop the "previous call opened regular-five" gate (keep
   cross-label <=1.5 s adjacency and prev-finished/16 s; new calls >=2 clicks).
   For each funnel: opportunities, joint split-five switches (both new calls
   split-five) by lag bucket (<=0.250 s vs farther), share, and the within-REC
@@ -47,14 +51,11 @@ voice began before click two of the earlier could arrive. Report the
 negative-margin share on the F2 close pairs (the populated bucket) and on the
 F0 strict floor, descriptive.
 
-Co-occurrence check (the repo's T02 question, here scored as co-occurrence, NOT
-a forecast; see frozen note). A "cue known before the outcome" forecast would
-need the earlier new call finished before the later start -- the line-52-53
-claim is conditional on that. On the F2 population only 24 of the 169
-split-five earlier calls finish by the later start (printed below), so cue A
-is generally NOT known before the later start; it is a co-occurrence count,
-not a forecast. Restricted to the 24 already-finished cases it is a forecast
-floor (printed as such, n too small to rank).
+Co-occurrence check (the repo's T02 question, scored here as co-occurrence,
+NOT a forecast). A forecast would need the earlier new call to have finished
+before the later start. On F2 that holds for only 24 of the 169 split-five
+earlier calls (printed below), so cue A is mostly not known before the
+outcome. Those 24 cases are printed separately as a floor.
   outcome = the LATER new call is split-five (joint change).
   cue A = the EARLIER new call opened split-five.
   cue B (named rival in paired-starts.md: "both voices switching at a shared
@@ -198,7 +199,7 @@ def lag_rot_p(opps, auc0):
 
 print("== funnel (W03 rule: prev calls regular-five; new calls >=2 clicks) ==")
 for name, fh in (("F0 strict (W03 as written)", funnel(True)),
-                 ("F1 relax prev-regular gate", funnel(False))):
+                 ("F2 relax prev-regular gate", funnel(False))):
     nopp, nc, nf, jc, jf, auc, jl, nl = joint_stats(fh)
     prow = lag_rot_p(fh, auc)
     medj = statistics.median(jl) * 1000 if jl else 0.0
@@ -244,7 +245,7 @@ def cue_rows(opps):
 data = cue_rows(f2)
 auc_a = midrank_auc([(d[0], d[2]) for d in data])
 auc_b = midrank_auc([(d[1], d[2]) for d in data])
-# restricted to the cases where cue A really was known before the later start
+# restricted to the cases where the earlier call had finished before the later start
 restrict_rows = cue_rows([(a, b) for a, b in f2 if is_split5(a) and end(a) <= to(b)])
 if len(restrict_rows) >= 2 and sum(1 for d in restrict_rows if d[2]) >= 1 and sum(1 for d in restrict_rows if not d[2]) >= 1:
     ra = midrank_auc([(d[0], d[2]) for d in restrict_rows])
@@ -272,4 +273,4 @@ print("n=%d cueA_earlier_split5 AUC=%.3f p_rot=%.3f (co-occurrence, not a foreca
     "cueA_ranks_above_rival" if auc_a > auc_b and pa < 0.05 else
     ("cueB_rival_ge_cueA_shared_bout_density" if auc_b >= auc_a else "no_signal")))
 print("cueA_forecast_note: cue A would only be a forecast where the earlier call finished by the later start (%d of %d split-five earlier calls on F2). Over all F2 it is a co-occurrence count, deliberately NOT labelled a T02 forecast." % (n_finished, n_sp5_earlier))
-print("frozen_note: development-row exploration on the S01 table (same rows W01 was chosen on); `Whale` is a REC-local annotator label, no IPI voice check; not a held test, not a transfer; the funnel rule was corrected after review (regular-five gate belongs to the previous calls, W03 as written) and frozen before this run's counts. Funnel corrected 2026-12-22: the regular-five gate belongs to the PREVIOUS calls (W03 as written), not the new calls -- a split-five coda is never regular-opening, so gating the new calls made joint split-five switches impossible by construction (the old F0/F1 both returned 0). The corrected F0 admits 14 opportunities (all 13 S01 rows of experiments/paired-starts.csv among them): 2/3 close and 0/11 far joint. The lag AUC is one-sided LOW (joint changes carry shorter lags: median 206 ms vs 400 ms; none of 2000 within-REC shuffles as low as 0.358), the lag does rank (joint changes carry shorter lags). T02 uses average ranks for ties (cue A 0.577, not a file-order 0.556). Scope: 187 of the 907 F2 pairs come from already-scored dates from 2015-04-01 on (not development rows); some exchanges appear on two tags and are counted once per tag here -- separate and deduplicate them before any held claim.")
+print("frozen_note: exploratory, development and already scored S01 dates pooled here (see w03-part5-date-split.py for the split); `Whale` is a REC-local annotator label, no IPI voice check; not a held test, not a transfer. Rules corrected after review of #1258: regular-five gate on the previous calls (W03 as written), cue A scored as co-occurrence with average ranks.")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """W03/T02 part 3: W03's OWN 19 opportunities (repo file, read-only) through
 the same frozen lens. REPO IS READ-ONLY HERE (experiments/paired-starts.csv
-is opened, never written); all output goes to stdout and a temp note.
+is opened, never written); all output goes to stdout.
 
 PLAN frozen before the run. The CSV is W03's post-funnel list: date,
 recording, earlier start time, later start time, lag_ms, margin_ms
@@ -16,16 +16,14 @@ is everything the part-1/2 findings need a tag-side answer to:
 1. Reproduce W03's headline count from the file (frozen: close = lag<=250ms,
    far otherwise; joint = both_split==1): close/far totals, joint by bucket.
    Expected verbatim from the paper: 3 of 4 close, 0 of 15 far.
-2. Margin autopsy on the 19 (same frozen sign rule as part 2): negative
-   share overall / close / far; share <= -50 ms; and the association
-   margin<0 <-> joint on the 19 (every joint event's margin, every negative
-   margin's joint flag) - the funnel-local discriminator test.
-3. Contrast number from part 2 (computed earlier, stated here as reference,
-   not recomputed): public F2 close pairs negative margin 84.3% (273/324),
-   75.0% by 50 ms+; that is the population the funnel would have to
-   generalize over, so the contrast is descriptive by design.
-4. Within-REC rotation null (W03's own frozen rule: rotate the joint labels
-   cyclically across each recording's opportunities keeping that
+2. Margin signs on the 19 (same sign rule as part 2), printed descriptively:
+   negative share overall / close / far, share <= -50 ms, and which joint
+   events have negative margins. The 3 negative close margins are the 3 joint
+   events and the only other close pair is positive (+28.9 ms), so the close
+   share (3/4) restates the joint count and supports no margin claim.
+3. Reference number from part 2 (not recomputed here): public F2 close pairs
+   have a negative margin in 84.3% (273/324).
+4. Within-REC null (shuffle the joint labels across each recording's opportunities keeping that
    recording's counts; count rotated arrangements reaching >=3 joint in the
    <=250ms bucket). Report combos and count, next to their published "four
    of 252 rotation combinations reach three" (their null included histories
@@ -98,7 +96,6 @@ for _ in range(nperm):
         hits += 1
 print("rotation_null_ge3_joint_close: hits=%d/%d=%.3f (paper reports 4 of 252 reach three)" % (
     hits, nperm, hits / nperm))
-print("reference_public_F2: close_neg=84.3%%(273/324) le50=75.0%%(243/324) far_neg=14.2%%(83/583), F2_close_joint 29/324=9.0%% vs far 21/583=3.6%%, independence E_close=10.65, Fisher p=0.0008 exploratory no guard (part-2 script).")
-print("verdict_line: funnel-local margin<->joint association on the 19 is perfect (%d/%d joint events negative-margin, %d/%d negative margins are joint events) while the same sign is the close-start DEFAULT on public labels (84%%); the discriminator is therefore funnel-local, not population evidence. W03 headline reproduced exactly from the repo CSV (3/4 vs 0/15). T02 on 19 is a 4-close floor (co-occurrence), not run." % (
-    neg_of_joint, all_joint, joint_of_neg, len(neg_idx)))
+print("reference_public_F2: close_neg=84.3%(273/324) le50=75.0%(243/324) far_neg=14.2%(83/583), F2_close_joint 29/324=9.0% vs far 21/583=3.6%, independence E_close=10.65, Fisher p=0.0008 exploratory no guard (part-2 script).")
+print("verdict_line: W03 headline reproduced exactly from the repo CSV (3/4 vs 0/15). The 3 negative close margins are the 3 joint events, so the margin adds nothing beyond the count and the lag (#778). T02 on 19 is a 4-close floor, not run.")
 print("exploratory_label: post-funnel 19 from the repo file used as-is; rules frozen in parts 1-2; not a held test, not a transfer; divergence of the 252-vs-product combo count is recorded, not matched.")
