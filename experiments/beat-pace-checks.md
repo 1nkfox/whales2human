@@ -85,7 +85,7 @@ READING, converge: undetermined
 
 ## Scored run
 
-`python3 -I experiments/beat_pace.py "$D" --procs 11`, once, from 08:05:45 to 08:13:12 UTC. The first lines repeat the gate.
+`python3 -I experiments/beat_pace.py "$D" --procs 11`, once, from 08:05:45 to 08:13:12 UTC. The first lines repeat the gate. `python3 -I experiments/beat_trains.py --moves 999 --procs 8` repeats everything after the gate from [text in this repository](beat-pace-trains.txt). On [GitHub's Linux machine](https://github.com/lemonleks/whales2human/actions/runs/51030452504) it printed the same lines, except +0.0003 instead of +0.0002 for the moved pairs of following on 28 October.
 
 ```text
 == Whales followed by direction. Nothing here pairs two whales at the same time
@@ -138,9 +138,10 @@ READING, converge: too small to forecast
 
 ## Control: recordings added to themselves
 
-The plan names this control for a beat that is found. `python3 -I experiments/beat_pace_posthoc.py "$D" --control --procs 10`.
+The plan names this control for a beat that is found. `python3 -I experiments/beat_pace_posthoc.py "$D" --control --moves 499 --procs 4`, on [GitHub's machine](https://github.com/lemonleks/whales2human/actions/runs/51030452504).
 
 ```text
+== Tracks with at most 10% of their clicks from the other half
   2017-07-16 plus itself 13 min later: 397 and 434 tracks from the two halves, 338 unclear
   2017-07-16 plus itself 17 min later: 418 and 478 tracks from the two halves, 263 unclear
   2017-07-16 plus itself 21 min later: 436 and 508 tracks from the two halves, 182 unclear
@@ -153,15 +154,37 @@ The plan names this control for a beat that is found. `python3 -I experiments/be
   2017-10-28 plus itself 17 min later: 996 and 980 tracks from the two halves, 671 unclear
   2017-10-28 plus itself 21 min later: 1047 and 967 tracks from the two halves, 495 unclear
   2017-10-28 plus itself 25 min later: 1071 and 982 tracks from the two halves, 406 unclear
-== Whales of different halves at the same time in the mixture, against moves of 2 to 10 minutes
+  Whales of different halves at the same time in the mixture, against moves of 2 to 10 minutes:
   2664 pair-minutes, 10683 pace rows
-  beat: +0.2603; +1.6548 (1.8989); z -0.73, p 0.7640
-  follow: +0.0211; -0.0008 (0.0087); z +2.51, p 0.0200
-  converge: +0.0030; +0.0024 (0.0047); z +0.13, p 0.8870
+  beat: +0.2603; +1.6695 (1.9354); z -0.73, p 0.7580
+  follow: +0.0211; -0.0009 (0.0090); z +2.45, p 0.0220
+  converge: +0.0030; +0.0023 (0.0049); z +0.14, p 0.8660
+  follow by the minutes between the halves: +0.017 +0.026 +0.022 +0.019
+== Tracks with at most 30% of their clicks from the other half
+  2017-07-16 plus itself 13 min later: 471 and 514 tracks from the two halves, 184 unclear
+  2017-07-16 plus itself 17 min later: 468 and 536 tracks from the two halves, 155 unclear
+  2017-07-16 plus itself 21 min later: 490 and 542 tracks from the two halves, 94 unclear
+  2017-07-16 plus itself 25 min later: 448 and 510 tracks from the two halves, 83 unclear
+  2017-09-18 plus itself 13 min later: 607 and 619 tracks from the two halves, 183 unclear
+  2017-09-18 plus itself 17 min later: 603 and 639 tracks from the two halves, 158 unclear
+  2017-09-18 plus itself 21 min later: 609 and 643 tracks from the two halves, 160 unclear
+  2017-09-18 plus itself 25 min later: 636 and 633 tracks from the two halves, 133 unclear
+  2017-10-28 plus itself 13 min later: 1133 and 1086 tracks from the two halves, 572 unclear
+  2017-10-28 plus itself 17 min later: 1112 and 1103 tracks from the two halves, 432 unclear
+  2017-10-28 plus itself 21 min later: 1127 and 1073 tracks from the two halves, 309 unclear
+  2017-10-28 plus itself 25 min later: 1145 and 1069 tracks from the two halves, 245 unclear
+  Whales of different halves at the same time in the mixture, against moves of 2 to 10 minutes:
+  3385 pair-minutes, 13573 pace rows
+  beat: +1.2992; +2.3504 (1.7247); z -0.61, p 0.7100
+  follow: +0.0117; -0.0005 (0.0082); z +1.48, p 0.1420
+  converge: +0.0005; +0.0024 (0.0043); z -0.42, p 0.6680
+  follow by the minutes between the halves: +0.006 +0.003 +0.026 +0.007
+== The same moments with each half processed alone
+  follow -0.0037 over 55270 rows; by the minutes between the halves: -0.006 -0.005 -0.005 +0.002
 ```
 
-- **Beat.** No sign of a push between whales that never heard each other.
-- **Follow.** A slope of +0.022 appears without any listening. The two halves share the noise of the sum, so both whales lose clicks together. A slope of this size in such data is no evidence.
+- **Beat.** No sign of a push between whales that never heard each other. The first round leaves out tracks that mix both halves, so it tests the detector, not the tracker straying onto another whale. The second round lets in tracks with up to 30% of their clicks from the other half.
+- **Follow.** A slope appears without any listening, at all four offsets. The same moments with each half processed alone do not show it, so it comes from two whales sharing one recording. We did not test which step makes it.
 
 ## Independent recount
 
@@ -261,25 +284,55 @@ Detector control requires superposed audio and rerunning the detector; not done 
 
 ## Post hoc
 
-`python3 -I experiments/beat_pace_posthoc.py "$D" --moves 199 --procs 10`
+The parts on few pair-minutes and on the difference of pace were added after an internal review and the maintainer's review. Independent whales with nearly the same pace can look coupled, and a move to other minutes need not keep such pairs. So the last part compares real pairs only with moved pairs of the same encounter and the same difference of pace.
+
+`python3 -I experiments/beat_pace_posthoc.py "$D" --moves 499 --procs 4`, on [GitHub's machine](https://github.com/lemonleks/whales2human/actions/runs/51030452504)
 
 ```text
 == 30 ms instead of 15 ms around coinciding clicks
   1590 pair-minutes, 7492 pace rows
-  beat: +12.5292; +5.1245 (2.5842); z +2.87, p 0.0100
-  follow: +0.0153; +0.0009 (0.0100); z +1.45, p 0.1500
-  converge: -0.0026; +0.0067 (0.0055); z -1.69, p 0.1300
+  beat: +12.5292; +4.8812 (2.7078); z +2.82, p 0.0080
+  follow: +0.0153; +0.0011 (0.0103); z +1.37, p 0.1780
+  converge: -0.0026; +0.0063 (0.0060); z -1.48, p 0.1520
 == whales at least 1 ms apart instead of 0.5
   2012 pair-minutes, 6780 pace rows
-  beat: +8.1059; +4.6173 (2.2244); z +1.57, p 0.0550
-  follow: +0.0109; +0.0011 (0.0105); z +0.93, p 0.3750
-  converge: -0.0062; +0.0058 (0.0057); z -2.10, p 0.0350
+  beat: +8.1059; +4.4442 (2.1030); z +1.74, p 0.0400
+  follow: +0.0109; +0.0013 (0.0110); z +0.87, p 0.3780
+  converge: -0.0062; +0.0054 (0.0061); z -1.89, p 0.0580
 == Echoes: share of B's clicks with a click of A at one common lag, 3 ms wide, up to 15 s either way
   median, 99th percentile and largest: real [0.063 0.143 0.554], moved [0.062 0.138 0.281]
   without the 2 pair-minutes at 0.2 or more: beat +9.12 instead of +9.12
-== How the beat's excess is spread
+== How much the beat rests on a few pair-minutes
   the most informative 1%, 5% and 20% of 2189 pair-minutes hold 36%, 69%, 91% of the information
   score over expectation, median: real 0.63, moved 0.62; rank test z +0.39
+  the largest pair-minute adds 1.82 ms2; its score is 20 times the expected one
+  all pair-minutes: +9.12; +4.27 (2.05); z +2.36, p 0.0080
+  without the largest of each data set: +7.29; +3.28 (1.91); z +2.10, p 0.0140
+  without the five largest: +4.84; +1.14 (1.67); z +2.21, p 0.0120
+  information capped at its 95th percentile: +10.60; +6.41 (2.65); z +1.58, p 0.0660
+  information capped at its 90th percentile: +9.19; +8.01 (3.18); z +0.37, p 0.3580
+== Two whales that share a pace can look coupled: real against moved pairs with the same difference of pace
+  difference of the two paces, real: median 11.8%, quartiles 5.8 and 23.5%
+  difference of the two paces, moved: median 11.5%, quartiles 5.2 and 22.8%
+  beat by that difference, moved: 0-1% +11.9, 1-2% +12.4, 2-3% +16.0, 3-5% +13.2, 5-8% +6.9, 8-12% +4.4, 12-20% +2.0, 20-35% +1.0, over 35% +2.2
+  beat by that difference, real: 0-1% +15.1, 1-2% +42.8, 2-3% +18.1, 3-5% +34.0, 5-8% +36.9, 8-12% +6.4, 12-20% +8.6, 20-35% -2.3, over 35% +3.7
+  moved pairs with the real differences give +3.74
+  excess over them: +5.37; +0.03 (2.13); z +2.51, p 0.0060
+```
+
+## Largest push left
+
+The plan's formula gives 2.98 ms at 95%. It takes the estimate for unbiased and as steady as chance, and the power table above shows that planted pushes are neither. So we planted pushes of several sizes and counted how often they give a beat as small as the real one.
+
+`python3 -I experiments/beat_pace_posthoc.py "$D" --limit --procs 11`
+
+```text
+== Planted pushes, 200 data sets each: how many give a beat no larger than the real +9.1166?
+  3.00 ms: 20.5% (median +11.61)
+  3.25 ms: 13.5% (median +12.68)
+  3.50 ms: 10.5% (median +14.35)
+  3.75 ms: 6.0% (median +15.45)
+  4.00 ms: 2.5% (median +16.93)
 ```
 
 ## Push times (fork activity log)
@@ -289,4 +342,4 @@ Detector control requires superposed audio and rerunning the detector; not done 
 2026-12-22T08:05:45Z push 2eae55fac
 ```
 
-The plan, scorer, tables, gate and power table are `2eae55fac`.
+The plan, scorer, tables, gate and power table are `2eae55fac`. Nothing in them changed afterwards.
