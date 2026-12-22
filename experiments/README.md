@@ -37136,7 +37136,7 @@ Each takes about a minute. Expect 185 hunts, +0.24, p .0852 and `not supported`.
 
 [T02 report](../theories/failed/external-clock.md) · [Plan and file limits](external-clock-plan.md) · [Retrospective checks](external-clock-checks.md) · @ZabelinK with OpenAI Codex
 
-Use CPython 3.13, standard library only. Set D to the directory containing [S01](../SOURCES.md#s01-dominica-dialogues), [S04](../SOURCES.md#s04-may-recordings) first worksheets and 17 matching FLAC files, [S06](../SOURCES.md#s06-depth-and-posture) v2 sensors and [S19A](../SOURCES.md#s19a-retagged-deployment). Use the relative paths in the [pinned manifests](external-clock-plan.md#frozen-file-limits-and-provenance), with the retagged table at `S19A/retagged.csv`. No downloads or installations by the code. Run from the repository root with assertions on.
+Use CPython 3.13, standard library only. Set D to the directory containing [S01](../SOURCES.md#s01-dominica-dialogues), [S04](../SOURCES.md#s04-may-recordings) with all 27 launch worksheets and the 17 selected FLAC files, [S06](../SOURCES.md#s06-depth-and-posture) v2 sensors and [S19A](../SOURCES.md#s19a-retagged-deployment). Use the relative paths in the [pinned manifests](external-clock-plan.md#frozen-file-limits-and-provenance), with the retagged table at `S19A/retagged.csv`. No downloads or installations by the code. Run from the repository root with assertions on.
 
 ```sh
 python3 -I -B experiments/external_clock.py

@@ -42,7 +42,7 @@ python3 -I -B experiments/external_clock_association.py "$D"
 
 ## How much could the clock origin change the answer?
 
-This check is post hoc. Keep the primary forecast trained once on the earlier phase integral. Move the scoring grid together across all test files, with the offset measured from each file’s own zero. Only **9.5848 ms out of 200** gives a positive equal-date mean in both primary panels. In ms these offsets are [61.032, 61.1583), [61.1667, 61.175), [65.688, 65.9834) and [66.0952, 75.25). Requiring both May dates individually positive leaves 7.21928 ms.
+This check is post hoc. The sign bound through λ=1 concerns Δ. Here fix λ=.5 and keep the primary forecast trained once on the earlier phase integral. Move the scoring grid together across all test files, with the offset measured from each file’s own zero. Only **9.5848 ms out of 200** gives a positive equal-date mean in both primary panels. In ms these offsets are [61.032, 61.1583), [61.1667, 61.175), [65.688, 65.9834) and [66.0952, 75.25). Requiring both May dates individually positive leaves 7.21928 ms.
 
 Across the entire first set, the largest later S19A cumulative gain is 0.646236 nats and the largest gain per 1,000 exposed ticks is 0.748825 nats. Both fall short of the planned minima of log 2 and 1. Later passes those two minima with positive rate only on [1.2667, 2.5468), where May fails to gain. Replacing 100a with 100b leaves no common offset with both panels positive, whichever 091 view is used. Thus no common grid passes even the primary sign and size requirements. Phase widths describe these records and carry no significance level.
 
