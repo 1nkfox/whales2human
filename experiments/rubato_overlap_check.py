@@ -12,7 +12,7 @@ import csv
 import hashlib
 import sys
 from collections import defaultdict
-from statistics import median
+from statistics import mean, median
 
 HASH = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
 SHAPE = (0.346, 0.330, 0.166, 0.158)
@@ -32,11 +32,15 @@ DATES = {
 }
 
 # Expected numbers printed by the main script (2026-12-22 conventions).
+# Tuples are (pairs, median, mean): the paper's 0.099 s is a mean, so both are
+# checked beside each other.
 EXPECT = {
     "dev": {"rows": 109, "ties": 1, "hidden": 26,
-            "overlap": (304, 0.1041), "near": (425, 0.1122), "far": (1056, 0.0986)},
+            "overlap": (304, 0.1041, 0.1197), "near": (425, 0.1122, 0.1321),
+            "far": (1056, 0.0986, 0.1187)},
     "reserved": {"rows": 109, "ties": 2, "hidden": 0,
-                 "overlap": (39, 0.0696), "near": (61, 0.0780), "far": (135, 0.0789)},
+                 "overlap": (39, 0.0696, 0.0754), "near": (61, 0.0780, 0.0815),
+                 "far": (135, 0.0789, 0.0901)},
 }
 
 
@@ -112,9 +116,12 @@ def main():
               f"ties {ties} (expect {exp['ties']}), hidden {hidden} (expect {exp['hidden']})")
         ok = (len(bad) == exp["rows"] and ties == exp["ties"] and hidden == exp["hidden"])
         for k in ("overlap", "near", "far"):
-            got_n, got_m = len(got[k]), round(median(got[k]), 4)
-            print(f"  {k:8} n={got_n:4} median={got_m:.4f}  expect {exp[k][0]} / {exp[k][1]:.4f}")
-            ok = ok and (got_n, got_m) == exp[k]
+            got_n = len(got[k])
+            got_m = round(median(got[k]), 4)
+            got_mu = round(mean(got[k]), 4)
+            print(f"  {k:8} n={got_n:4} median={got_m:.4f} mean={got_mu:.4f}  "
+                  f"expect {exp[k][0]} / {exp[k][1]:.4f} / {exp[k][2]:.4f}")
+            ok = ok and (got_n, got_m, got_mu) == exp[k]
         if not ok:
             print(f"  MISMATCH in {split}")
             sys.exit(1)

@@ -19,18 +19,19 @@ Frozen in the [plan](../../experiments/rubato-overlap-plan.md); conventions adde
 
 The rule was written after the development dates were inspected (exploratory); the reserved dates were scored once afterwards.
 
-| Split | Group | Pairs | Median abs difference (s) | Own previous (s) |
-| --- | --- | ---: | ---: | ---: |
-| Development | overlap | 304 | 0.1041 | 0.0234 |
-| Development | near | 425 | 0.1122 | 0.0338 |
-| Development | far | 1,056 | 0.0986 | 0.0277 |
-| Reserved | overlap | 39 | 0.0696 | 0.0204 |
-| Reserved | near | 61 | 0.0780 | 0.0189 |
-| Reserved | far | 135 | 0.0789 | 0.0233 |
+| Split | Group | Pairs | Median abs difference (s) | Mean abs difference (s) | Own previous (s) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Development | overlap | 304 | 0.1041 | 0.1197 | 0.0234 |
+| Development | near | 425 | 0.1122 | 0.1321 | 0.0338 |
+| Development | far | 1,056 | 0.0986 | 0.1187 | 0.0277 |
+| Reserved | overlap | 39 | 0.0696 | 0.0754 | 0.0204 |
+| Reserved | near | 61 | 0.0780 | 0.0815 | 0.0189 |
+| Reserved | far | 135 | 0.0789 | 0.0901 | 0.0233 |
 
 - Development: median(overlap) − median(near) = **−8.1 ms**, permutation p = 0.31 (tag blocks) / 0.29 (date blocks), date bootstrap 95% CI **−16 to +13 ms**, tag bootstrap **−16 to +17 ms**.
-- Reserved: **−8.4 ms**, p = 0.46 / 0.48, date CI **−38 to +20 ms**.
-- Pooled, descriptive: overlap 343 / 0.0980 s, near 486 / 0.1077 s, far 1,191 / 0.0955 s; **−9.7 ms**, p = 0.28 / 0.30, date CI **−17 to +10 ms**.
+- Development means: **0.1197 vs 0.1321 s**, difference **−12.4 ms**, permutation p = 0.097 (tag blocks) / 0.095 (date blocks) — the mean contrast also misses the plan's p < 0.01 rule.
+- Reserved: **−8.4 ms**, p = 0.46 / 0.48, date CI **−38 to +20 ms**; means 0.0754 vs 0.0815 s, **−6.2 ms**, p = 0.51 / 0.57. With 39 overlap pairs this split is **inconclusive** under the plan's 40-pair minimum (see below).
+- Pooled, descriptive: overlap 343 / 0.0980 s (mean 0.1147), near 486 / 0.1077 s (mean 0.1258), far 1,191 / 0.0955 s (mean 0.1154); **−9.7 ms** by median (p = 0.28 / 0.30), **−11.1 ms** by mean (p = 0.088 / 0.091), date CI **−17 to +10 ms**.
 
 By date (overlap and near medians, difference in ms; a date with both groups needs pairs of both kinds):
 
@@ -50,18 +51,18 @@ By date (overlap and near medians, difference in ms; a date with both groups nee
 - On development dates overlap was *worse* than near on four of six dates with both groups (+0.1 to +62.3 ms) and better on two (−20.7 and −18.4 ms).
 - **Without 2015-03-02** the development difference is **+0.8 ms**: the pooled −8.1 ms depends on that one date (198 / 235 pairs remaining).
 
-The overlapping value reproduces the paper's 0.099 s. So does everything else nearby:
+The paper's 0.099 s is a **mean**, while the headline contrast above is a median; the two are not the same statistic. On the development dates the means are 0.120 s for overlap and 0.132 s for near, close to the paper's figures but not a reproduction of its contrast. Values near 0.099–0.13 s appear everywhere nearby:
 
 - Any cross-role same-type pair within 10 s (n = 2,020): median **0.0983 s**.
 - All same-tag cross-role same-type pairs (n = 163,980): median **0.1436 s**.
 - Own previous coda: **0.020–0.034 s**, three to four times closer than any cross-role comparison.
 - Residual correlation after removing each role's own recent median: 0.44 / 0.30 / 0.34 (development overlap/near/far), 0.44 / 0.47 / 0.35 (reserved), so shared drift is present at all three distances.
 
-Overlap-specific matching is not supported. Duration similarity is set by time proximity and by a whale's own recent duration; the 0.099 vs 0.129 s contrast does not separate overlap imitation from those.
+Overlap-specific matching was not detected. Duration similarity is set by time proximity and by a whale's own recent duration; the 0.099 vs 0.129 s contrast does not separate overlap imitation from those. On the development dates the interval still allows an overlap advantage of about 16 ms, and the reserved split is inconclusive rather than negative.
 
 **Counterexamples.** Per-tag medians are in the [per-tag table](../../experiments/rubato-overlap-by-tag.csv); the date table above shows the disagreement is not concentrated in one recording.
 
-**What would change the answer.** An overlap advantage of at least 10 ms with p < 0.01. Neither split showed it; the date bootstrap still allows an advantage below about 15 ms.
+**What would change the answer.** An overlap advantage of at least 10 ms with p < 0.01. The development dates did not detect it; their date bootstrap still allows an advantage of about 16 ms. The reserved dates have 39 overlap pairs, below the plan's 40-pair minimum, so that split is **inconclusive** (not a failed check); its 61 near pairs meet the minimum. A new recording set with at least 40 overlap pairs would settle it.
 
 ## Limits
 
@@ -79,7 +80,12 @@ After the [maintainer's review](https://github.com/DenisSergeevitch/whales2human
 - **Disputed focal credits.** The first version did not screen cross-tag double credits of role 1. 109 rows are flagged and 26 pairs dropped (6 overlap, 2 near, 18 far, all sw090a/sw090b on 2015-03-31).
 - **Date grouping.** The within-tag bootstrap treated the two tags of one date as independent. Uncertainty is now resampled by date; the tag-level CI and the date-level CI are reported side by side, and leave-one-date-out is shown.
 - **Effect of the correction on the headline.** Development: −8.7 ms (311/427/1,074) before → −8.1 ms (304/425/1,056) after. Without 2015-03-02 the first version gave −0.52 ms and the corrected version +0.8 ms. The verdict is unchanged; the point estimate is smaller and clearly carried by one date.
-- **Independent recount.** The second script ([rubato_overlap_check.py](../../experiments/rubato_overlap_check.py)) re-implemented both screens from the description and matches every count and median; it exits non-zero on any mismatch.
+- **Independent recount.** The second script ([rubato_overlap_check.py](../../experiments/rubato_overlap_check.py)) re-implemented both screens from the description and matches every count, median and mean; it exits non-zero on any mismatch.
+
+After the second [review](https://github.com/DenisSergeevitch/whales2human/pull/177#pullrequestreview-6460327988) (CHANGES_REQUESTED, 22 Dec):
+
+- **Inconclusive, not failed.** The reserved split has 39 overlap pairs, below the plan's 40-pair minimum, so it is labelled inconclusive there, in `LOG.md` and in `DISCOVERY_REVIEWS.md`.
+- **Means beside medians.** The claim that our value reproduces the paper's 0.099 s is removed: that figure is a mean, ours a median. Means are now reported beside medians, with the mean permutation test added to the script (−12.4 ms development, p = 0.097 / 0.095).
 
 ## Reproduce
 

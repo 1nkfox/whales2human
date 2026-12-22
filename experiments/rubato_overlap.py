@@ -150,21 +150,28 @@ def diff(a, b):
 
 
 def summarize(pairs):
+    """Per kind: (pairs, median |A-B|, mean |A-B|, median |B - own previous|).
+
+    The source paper's 0.099 s figure is a mean; medians are the headline
+    here, so means are reported beside them.
+    """
     rows = {}
     for kind in ("overlap", "near", "far"):
         vals = [diff(a, b) for a, b, k in pairs if k == kind]
         own = [abs(b["dur"] - b["prev"]) for a, b, k in pairs
                if k == kind and b["prev"] is not None]
         rows[kind] = (len(vals), median(vals) if vals else None,
+                      sum(vals) / len(vals) if vals else None,
                       median(own) if own else None)
     return rows
 
 
 def perm_test(pairs, n_draws=10000, seed=20261220):
-    """Two-sided permutation test of overlap vs near median difference.
+    """Two-sided permutation test of overlap vs near median and mean.
 
     Shuffle the overlap/near labels among pairs, within tag and then within
-    date (date-block permutation), so both views are reported.
+    date (date-block permutation), so both views are reported. The same
+    shuffles give the median and mean contrasts.
     """
     for block in ("tag", "date"):
         groups = defaultdict(list)
@@ -173,28 +180,31 @@ def perm_test(pairs, n_draws=10000, seed=20261220):
                 key = b["tag"] if block == "tag" else DATES[b["tag"]]
                 groups[key].append((diff(a, b), k))
 
-        def stat(assign):
+        def stat(assign, how):
             o = [d for d, k in assign if k == "overlap"]
             n = [d for d, k in assign if k == "near"]
             if not o or not n:
                 return None
+            if how == "mean":
+                return sum(o) / len(o) - sum(n) / len(n)
             return median(o) - median(n)
 
-        obs = stat([(d, k) for items in groups.values() for d, k in items])
-        rng = random.Random(seed if block == "tag" else seed + 1)
-        hits = 0
-        for _ in range(n_draws):
-            assign = []
-            for items in groups.values():
-                labels = [k for _, k in items]
-                rng.shuffle(labels)
-                assign.extend((d, k) for (d, _), k in zip(items, labels))
-            s = stat(assign)
-            if s is None:
-                continue
-            if abs(s) >= abs(obs):
-                hits += 1
-        yield block, obs, (hits + 1) / (n_draws + 1)
+        for how in ("median", "mean"):
+            obs = stat([(d, k) for items in groups.values() for d, k in items], how)
+            rng = random.Random(seed if block == "tag" else seed + 1)
+            hits = 0
+            for _ in range(n_draws):
+                assign = []
+                for items in groups.values():
+                    labels = [k for _, k in items]
+                    rng.shuffle(labels)
+                    assign.extend((d, k) for (d, _), k in zip(items, labels))
+                s = stat(assign, how)
+                if s is None:
+                    continue
+                if abs(s) >= abs(obs):
+                    hits += 1
+            yield block, how, obs, (hits + 1) / (n_draws + 1)
 
 
 def boot_ci(pairs, block="date", n_draws=4000, seed=7):
@@ -279,8 +289,8 @@ def report(calls, label, disputed=frozenset()):
               f"{fmt('overlap'):>16} {fmt('near'):>16} {fmt('far'):>16} {rm_s:>8}")
     print(f"  skipped: {ties} exact start ties, {hidden} pairs touching disputed focal credits")
     print("\noverall:")
-    for k, (n, m, own) in summarize(allpairs).items():
-        print(f"  {k:8} n={n:4} median|A-B|={m:.4f}  own-prev median={own:.4f}")
+    for k, (n, m, mu, own) in summarize(allpairs).items():
+        print(f"  {k:8} n={n:4} median|A-B|={m:.4f}  mean|A-B|={mu:.4f}  own-prev median={own:.4f}")
     by_date = defaultdict(list)
     for p in allpairs:
         by_date[DATES[p[1]["tag"]]].append(p)
@@ -292,8 +302,8 @@ def report(calls, label, disputed=frozenset()):
         d = f"{(o - n) * 1000:+.1f}" if o is not None and n is not None else "-"
         print(f"    {date}  n={rows['overlap'][0]:4}/{rows['near'][0]:4}  "
               f"{o if o is None else round(o, 4)}  {n if n is None else round(n, 4)}  {d}")
-    for block, obs, p in perm_test(allpairs):
-        print(f"  permutation ({block} blocks) median(overlap)-median(near) = {obs:+.4f}  p={p:.4f}")
+    for block, how, obs, p in perm_test(allpairs):
+        print(f"  permutation ({block} blocks) {how}(overlap)-{how}(near) = {obs:+.4f}  p={p:.4f}")
     lo, hi = boot_ci(allpairs, "tag")
     print(f"  tag bootstrap 95% CI [{lo:+.4f}, {hi:+.4f}]")
     lo, hi = boot_ci(allpairs, "date")
