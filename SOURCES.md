@@ -793,6 +793,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Shalimov04 · [#956](https://github.com/DenisSergeevitch/whales2human/pull/956) | [T-956](theories/failed/tempo-return.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison), [S299R](#s299r-regular-search-trains). Reuse [T-127](theories/failed/search-time.md) clock offsets and [T-119](theories/failed/buzz-peaks.md) runs. Pair buzz rates and prior motion with waits to regular trains. Check onset positions for timing. [Prior tests](#s956p-prior-pause-tests). |
 | 2026-12-21 | @weals-theater · [#962](https://github.com/DenisSergeevitch/whales2human/pull/962) | [T-962](theories/current/click-rounding.md) | Compare rounding of gaps and cumulative times on [Beguš S03](#s03-galapagos-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Gubnitsky et al. S04](#s04-may-recordings) first sheets. Use dates, counts, intervals and marked times. No original rows distributed. |
 | 2026-12-21 | @weals-theater · [#963](https://github.com/DenisSergeevitch/whales2human/pull/963) | [T-963](theories/current/foreign-endings.md) | Use dates, counts where available and six intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Compare every eligible training ending with each test opening. Exclude GAL dates in a Pacific sensitivity. No source rows distributed. |
+| 2026-12-21 | @weals-theater · [#969](https://github.com/DenisSergeevitch/whales2human/pull/969) | [T02](theories/failed/early-count.md) | Compare two-second [S429C](#s429c-click-times-of-tagged-sperm-whales) counts on both 2017 3S pairs using [S299R](#s299r-regular-search-trains) travel bounds and [S148M](#s148m-norwegian-minute-records) completed depth means and changes. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3188,6 +3189,12 @@ buzz bounds, order trains, check UTC, count detections and estimate
 nominal travel times from reconstructed tracks. These are additional
 measurements on [S101B](#s101b-buzz-tables) recordings.
 
+[T02 / #969](theories/failed/early-count.md) uses these four tags'
+elapsed train starts, GMT, label, estimated position and initial depth
+to check direct travel under explicit error allowances, following
+[@9yocat-rgb's #385](https://github.com/9yocat-rgb/whales2human/blob/865dd196a9e7988838f724badaa30f42023c1da3/theories/failed/buzz-arrival.md)
+and #953. The three tables describe the same deployments.
+
 ## S441A ADRIFT encounters
 
 **S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
@@ -3305,6 +3312,14 @@ The [path construction](experiments/overdue_clock.py) uses z at the
 two selected 182b emissions and two 182a returns as an additional
 depth constraint. This tests a hypothetical path with those readings.
 It does not assume validated depth accuracy.
+
+[T02 / #969](theories/failed/early-count.md) uses distinct elapsed
+times by tag for sw17_182a/b and sw17_186a/b with recording origins from
+[T-119](theories/failed/buzz-peaks.md#which-buzzes-were-actually-in-the-past).
+See [#953](https://github.com/DenisSergeevitch/whales2human/pull/953)
+for the matching clocks and [the script](experiments/early_count.py)
+for all three input hashes. This reuse includes tags excluded from
+the original cue-rate summaries. The [repeat check](experiments/early_count_repeats.py) also compares row IDs and literal time and depth fields in file order.
 
 ## S547P Pair selection
 

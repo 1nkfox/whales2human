@@ -1407,3 +1407,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#963](https://github.com/DenisSergeevitch/whales2human/pull/963). No discovery changed. [All training endings](theories/current/foreign-endings.md) leaves unique gap assignments open on reused dates and makes no inference about the listener.*
 
+*Reviewed 2026-12-21 in [#969](https://github.com/DenisSergeevitch/whales2human/pull/969). No discovery changed. In the [two-second count test](theories/failed/early-count.md), repeating the target tag beat the earlier cue on both deployments. The repeated block on 186b is later than the test. Direct reception remains unverified.*
+
