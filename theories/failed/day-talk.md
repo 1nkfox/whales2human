@@ -11,6 +11,8 @@ So a strong tie between the form of the calls and the group's state is unlikely 
 @kateryna-che · [#1655](https://github.com/DenisSergeevitch/whales2human/pull/1655) · 22 December 2026 · exploratory. Question, plan, both programs and the checks by Claude through Claude Code.
 [Plan, pushed before the score](../../experiments/day-talk/plan.md) (`9f23be06d`) · [output](../../experiments/day-talk/output.txt) · [replay](../../experiments/README.md#day-talk). Parent: [T01](../current/dive-intention.md).
 
+A [second part](next-move.md) asks the same of tagged pairs, where caller and listener are known.
+
 ## Why we asked
 
 Nearly all listener tests here take the next move from a tag. (The plan says all. That is wrong: [newborn contacts](../../SOURCES.md#s237m-newborn-contacts) came from video.) Notes of what a group was doing had not been used. They also touch a rival that many pages name: the *situation* may shape the calls and the behaviour alike.
