@@ -1,6 +1,6 @@
 # T-1449 · Can the four launch findings be rebuilt from their descriptions?
 
-**Yes, all four, by someone who saw neither our programs nor our numbers.** Of 108 published figures 89 came back exactly. W01 and W03 returned every figure asked for. W04 returned all of its figures outside two samples. W02 returned the same contrast with six more dives. Most of the differences trace to one step the texts name and do not define: **how to leave out a call that is credited to two whales.**
+**Yes, all four, by someone who saw neither our programs nor our numbers.** Of 108 published figures 89 came back exactly. W01 and W03 returned every figure asked for. W04 returned all of its figures outside two samples. W02 returned the same contrast with six more dives. The six extra dives trace to one step that the W02 page names and does not define: **how to leave out a call that is credited to two whales.** The differences in W04 have other causes.
 
 [T-1303](../replay-sample/README.md) replayed our calculations with our own programs. It could not notice a method that is wrong or a text that leaves something out. This page is the next step it asked for.
 
@@ -27,28 +27,31 @@ This says that the texts define the findings well. It does not say that the find
 
 ## Where the numbers part
 
-**W02, 51 excursions in place of 45.** No replay here had selected the excursions again.
+**W02, 51 excursions in place of 45.** [#876](https://github.com/DenisSergeevitch/whales2human/pull/876) by @aklto had selected the excursions again before us, with [rules worked out from the published list](../w02-later-plan.md), and recovered 44 of the 45 rows. We missed that and first wrote that nobody had.
 
 - 40 published excursions start with the same call. All three decisions agree on every one of them.
-- 5 are the same excursions with an earlier first call. In two of these the earlier call is credited to the wearers of two tags. For the other three (rows 1306, 1550 and 2392) we found no stated reason to skip it.
+- 5 are the same excursions with an earlier first call. In two of these the earlier call is credited to the wearers of two tags. The page gives no reason to skip the other three (rows 1306, 1550 and 2392). #876 explains two of them: 1306 and 2392 each share a click with another row within 1 ms. Only 1550 is left without a reason.
 - 6 are extra: three on sw119a, two on sw119b, one on sw090b. **All six start with a call credited to two wearers.**
 
 The page says "exclude ambiguous duplicate assignments". The agent read this as two rows with one start time *on one tag* and could not know that copies on another tag are meant. The rule used in later work here is: the same clicks within 2 ms on two tags of one date, with one clock offset, both copies out.
+
+**A later check by the two reviewers of this PR.** With both copies of every doubly credited call removed and the next call taken instead, the rule returns exactly the published counts: 45 excursions, 19 of 20 and 2 of 25 away, sound right on 42 and movement on 43. So the missing rule explains W02.
 
 One consequence deserves a look. In the published table movement beats sound by 43 to 42. In the rebuild both score 49 of 51. On 31 March a published miss of the sound forecast (row 2552) becomes a hit, because the excursion then starts with an earlier fast call, which is one of the calls credited twice. The one-point lead of movement therefore depends on this exclusion. The page's conclusion, that sound adds nothing shown beyond movement, does not.
 
 **W04, two samples.**
 
-- Dominica: 62 sharp and 362 mild in place of 63 and 368. The page says that disputed duplicates are excluded and gives no rule. The agent aligned the tag clocks and dropped 1 group and 8 pairs. Its other readings give 57 to 68 sharp calls, always with 24 or more of the matched ones reaching seven against 7 to 9 expected.
-- May 2018: 16 sharp and 70 mild in place of 11 and 47. The 23 May date agrees exactly (7, 4, 5, 1). On 20 May five sharp calls are extra, and all five are in worksheet `sw140b_Coda_33`. The 20 extra mild calls are not traced. **The page does not say which May rows were left out.**
+- Dominica: 62 sharp and 362 mild in place of 63 and 368. The page says that disputed duplicates are excluded and gives no rule. The agent aligned the tag clocks and dropped 1 group and 8 pairs. Its other readings give 57 to 68 sharp calls, always with 24 or more of the matched ones reaching seven against 7 to 9 expected. **Calls credited to two wearers are not the reason**, as we first wrote: @DenisSergeevitch finds none among the 448 eligible openings. The published 30/63 and 18/368 come back when the first of two matching tag views is kept (every gap within 2 ms).
+- One matched call less, 29 in place of 30: row 110. The W04 page uses a nine-click reconstruction of it from WhAM clip 1301. As annotated it finds no peer. **Our packet did not mention this row,** so that difference is an omission of ours and not of the page.
+- May 2018: 16 sharp and 70 mild in place of 11 and 47. The 23 May date agrees exactly (7, 4, 5, 1). On 20 May five sharp calls are extra, and all five are in worksheet `sw140b_Coda_33`. **The page does not say which May rows were left out.** @yesetsissenov gets the published 7 of 11 and 3 of 47 by dropping the worksheets without caller roles. That also covers the 20 mild calls we had not traced.
 - Birth: 609 mild in place of 607. Not traced.
 
 The other three samples, and the matched comparison in five of six, are the same or within the Dominica difference.
 
 ## What to change in the texts
 
-1. State the rule for calls credited to two whales on the W02 and W04 pages, as above.
-2. List the May rows left out of W04, or the reason for leaving them out.
+1. State on the W02 page the rules of [#876](../w02-later-plan.md): both copies of a doubly credited call out, the next call taken, and no call that shares a click with another row within 1 ms.
+2. State on the W04 page that the first of two matching tag views is kept, and which May worksheets were left out.
 3. Say on the W01 page two things that the agent had to guess, and guessed as published. A peer whose gap ending at the forecast click is already 100 ms does not qualify; if it did, the Pacific would give 208/218 against 197.5. And a peer must pass the median test of step 3; without that the Pacific gives 137/144 against 117.17.
 
 This PR changes none of these pages. The owner of the launch analysis can say which rows were meant.
