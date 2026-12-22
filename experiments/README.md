@@ -24965,6 +24965,19 @@ python3 -IB experiments/sensor_loss.py "$D"
 Expect 26 of 30 ordered pairs and an inclusive upper tail of 11/286.
 The script checks pairs against midranks. Only Python 3.11+ is needed.
 
+## T-1123 Stereo representation controls
+
+[Report](../theories/failed/coda-1123.md) · [Plan](stereo-damage-plan.md). [S07](../SOURCES.md#s07-wham-clips) by Paradise et al., WhAM and the Dominica Sperm Whale Project. Use the 1,501 numbered WAVs in orrp/DSWP revision a2e5d6dd, CC BY 4.0. Verify aggregate SHA-256 69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea over binary WAV digests in numeric order. Keep inputs outside Git. No source files redistributed.
+
+Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1. Place files directly in the named input folders. From the repository root run
+
+```sh
+python -B experiments/coda_1123.py /path/to/S07
+python -B experiments/coda_1123_check.py /path/to/S07
+```
+
+Expect 369 even and 361 odd eligible files. Primary mono counts are 165/298 and 277/345. Absolute delay error sums are 1299, 1144, 1142 and 1375, 1217, 1257 for raw, local and swapped. Damaged sign hits at amplitude 3 are 24 and 17. The check shares the verified component loader and group reporting. It recomputes waveform eligibility, full-spectrum weighted time correlations, prior lag, score transformations and tuple cutoffs separately. Both logs agree, including rate omissions and counterexamples.
+
 ## One click per Pacific date
 
 [T-691 plan](pivot-stress-plan.md) · [Report](../theories/current/pivot-stress.md).
