@@ -495,5 +495,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-558 · Recover the early May start from worksheet marks](may-deadline.md) | No worksheet location at ±2 ms. Zero triples in the full scan depends on the .01 level floor. [#77](https://github.com/DenisSergeevitch/whales2human/pull/77) found six starts. The wider scan left two splits of one block. | Verify the original sample choices and both sound paths before using the 200 ms bound. |
 | [T-634 · The second match can rule out unfamiliar names](pulse-rival.md) | At the exported values, SAM or TWEAK blocked all five correct returns. In 1,392/3,000 half-step draws one escaped. None admitted three. | Check both mistaken names and abstentions with independent source labels. |
 | [T-673 · Shift toward a marked neighbour](depth-side.md) | 10 m changed none of 24 rank forecasts. | Test continuous margins with better depth data. |
+| [T-720 · Code the next tempo change](change-code.md) | Two changes saved .00704 bits per Pacific prediction against one and .00039 in Galápagos. The Pacific gate was .01. | Test a fixed history model on new dates with blind boundaries. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
