@@ -206,6 +206,25 @@ observed end edge z +0.9225; share of 400 simulated data sets with a z that smal
   joining locked to the start, holding back 0.73 to the end: 0.2600; 5th percentile of z -1.19, median +1.52
 ```
 
+## Post hoc, after review: the excess as it really is
+
+`python3 -I experiments/coda_end_posthoc.py "$D" --profile --procs 10`. Added after [@DenisSergeevitch's review](https://github.com/DenisSergeevitch/whales2human/pull/1085#pullrequestreview-6453544010), which showed that the excess comes early. Each data set keeps the real silences, codas and moments. Every start is given to one of the silences compared with it, with odds from a model fitted to the real data, separately for wearers and for other whales as listeners.
+
+```text
+  wearer listens, 0-0.6 s after a cue coda began: 210 starts against 109.9 expected while it ran, 9 starts against 5.2 expected after it had ended
+  wearer listens, 0.6-1 s after a cue coda began: 71 starts against 40.5 expected while it ran, 21 starts against 11.4 expected after it had ended
+  others listen, 0-0.6 s after a cue coda began: 209 starts against 126.8 expected while it ran, 15 starts against 5.6 expected after it had ended
+  others listen, 0.6-1 s after a cue coda began: 44 starts against 37.7 expected while it ran, 7 starts against 7.5 expected after it had ended
+  both, 0-1 s after a cue coda began: 534 starts against 315.0 expected while it ran, 52 starts against 29.7 expected after it had ended
+observed end edge z +0.9225; share of 400 redrawn data sets per world with more starts
+while the coda runs at p <= 0.05, and share with a z as small as observed or smaller
+  1.9 while it runs: 0.7025 and 0.0175; median z +2.85
+  1.9 while it runs, then 0.73 for 2 s: 0.9500 and 0.0000; median z +3.85
+  every lag as observed, running or not: 0.0175 and 0.7250; median z -0.55
+  the excess of the first second as observed, but only while it runs: 0.2875 and 0.1600; median z +1.83
+  the same, and the shortage as observed for 2 s after its end: 0.4725 and 0.0675; median z +2.29
+```
+
 ## Post hoc: what a listener could hear
 
 `python3 -I experiments/coda_end_posthoc.py "$D" --silence`. Added after @abarsegov's comments on the pull request. The state is "the latest cue coda does not sound over yet", by three rules a listener could use. Whole click patterns are shuffled within the scorer's blocks, 1,999 times.
