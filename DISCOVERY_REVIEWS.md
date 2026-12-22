@@ -1598,3 +1598,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#879](https://github.com/DenisSergeevitch/whales2human/pull/879). No discovery changed. The [gap check](experiments/burst-timing.md) limits what a timing forecast can distinguish on seven later dates. May 20 failed the planned agreement margin.*
 
+*Reviewed 2026-12-21 by @ZabelinK in [#909](https://github.com/DenisSergeevitch/whales2human/pull/909). No discovery changed. The [timing check](experiments/lead-window-bounds.md) constrains the interpretation of a retrospective split on reused annotations.*
+
