@@ -367,6 +367,12 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1427 · Weber's law in call timing](weber/README.md)
 
+[T-1609 · Calls and wind](wind/README.md)
+
+[T-1607 · The last call of an exchange](last-word/README.md)
+
+[T-1605 · Wear in common calls](worn-words/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
@@ -4573,6 +4579,11 @@ and 897 replies. `--closed` removes 459 pairs and leaves 467 replies
 on 559 pairs. Look for 0 and 6 exceedances in `control date`, then
 7 and 345 in `precision date`. The latter runs use 50,000 fresh
 draws each. See `removed` for the CSV lines behind each exclusion.
+
+## Two returns on one clock
+
+[T02 · #1604](https://github.com/DenisSergeevitch/whales2human/pull/1604) · @ERuban · [Report and replay](duet/README.md#replay) · [Original plan](duet/plan.md) · [Lag correction](duet/challenge.md).
+Use the [14 pinned CSV and XLS inputs](duet/inputs.tsv) outside the checkout. With the dependencies in the report, run `python -I experiments/duet/duet.py "$D"`, then `python -I experiments/duet/stress.py "$D"` and `python -I experiments/duet/check.py "$D"`. Expect 120 later pairs, 66 within 500 ms, and a negative May transfer against the basic pace model. The report includes the literal first run and both test scripts.
 
 ## Overlapping return forecasts
 
@@ -40022,4 +40033,19 @@ share the type in 41 forecasts (excess +0.0268) and not in 238
 (peers kept; 39.9% at or below). *Replaced: "matched peers 123/129 vs
 105.17 with the template at 113.17 on the same 129" was listed
 without the caveat.*
+
+## Received dive
+
+[T-1611 report](../theories/failed/received-dive.md) · [plan](received-dive-plan.md) · [Burslem et al. S117A](../SOURCES.md#s117a-azores-audit). Python 3.11+ and FFmpeg for the optional film check. Use a directory outside the checkout. Each input is checked against its v1 SHA-256 before use.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS 'https://osf.io/download/y3htf/?version=1' -o "$D/aco"
+curl -fLsS 'https://osf.io/download/56b7j/?version=1' -o "$D/vis"
+python3 -I experiments/received_dive.py "$D"
+curl -fLsS 'https://osf.io/download/fvwcd/?version=1' -o "$D/film.mp4"
+python3 -I experiments/received_dive.py "$D" --audio
+```
+
+Expect cue, persistence and elapsed errors (1, 5, 0), rotation 42/1050 and recount 85 1 0. The independent recount uses manually transcribed windows. No user labeling required. The audio option checks first-channel transients and does not change predictions.
 

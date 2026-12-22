@@ -6,10 +6,14 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1605 · Common calls wear down like common words](worn-words.md) | One type is not shorter in the clan that uses it more: +6.1% in the Pacific (p .90), −4.3% off Dominica (p .16). | Compare one type with itself between groups, with the group as the unit. |
+| [T-1607 · The last call of an exchange announces the end](last-word.md) | The last call is as long as other late calls of the same whale and type (+0.1%, −3.1 to +3.4). No switch of type (p .97) and no last word for the opener (p .24). | Ask for a listed call after the end, or the end may belong to the annotator. |
+| [T-1609 · Calls change when wind makes the sea loud](wind.md) | From 3 to 10 m/s Pacific calls had +2.2% clicks (p .67), +3.1% length (p .49) and −2.1 points of repeats (p .41). | Take the wind at the place of each day. A small influence stays open. |
 | [T-1479 · Encounters open and close with calls of their own](greeting.md) | The first calls are ordinary (Pacific p .24). The last three are of rarer types (p .011, limit .0125, same sign in the Mediterranean), but not without untyped calls (p .045), so that part is open. More repeats at the end (p .0004) did not repeat in the Mediterranean. | Type the untyped calls blind. Look for fewer callers at the end of encounters. |
 | [T-1481 · Calls change on days of magnetic storms](magnetic.md) | Pacific length +0.1% (p .98) and clicks +1.0% (p .86) from quiet to storm on 206 dates. | High latitudes, where storms disturb the field more, are untested. |
 | [T-1404 · The ending of a call follows events](ending-change.md) | No reset or pull by another call (p .32 and .77). A link with the caller's own descent (p .0025) was not established once its earlier movement was removed (r +.09, −.08 to +.27). | Never score after minus before as a forecast. Control the state before the call. |
 | [T-1582 · Spaced feeding attempts](buzz-spacing-motion.md) | −10.24 m versus +5 required on 79 matches. | Verify arrivals and prior motion. |
+| [T-1611 · Nonfocal coda before a shallow dive](received-dive.md) | One miss versus none for elapsed travel time | Four-second nominal lead on one tag, uncertain order |
 | [T02 · Uneven openings and count repetition](irregular-count-repeat.md) | Error rose from .374125 to .378872 on 38 reused turns. | Inconclusive at this sample size. Verify callers, coverage and enough count changes across dates. |
 | [T-1542 · Choosing between recent paces](pace-bracket.md) | 46.11 ms error versus 35.98 repeating the latest gap. | Anonymous openings on 14 dates. |
 | [T-1540 · Taking turns at the surface](dive-in-turns.md) | Four close whales were up together more than by chance (p = .0008), not less. Without the first six hours after tagging this is not shown (two-sided p = .17). | Score close groups from 12 hours after tagging. |
