@@ -72,3 +72,13 @@ under applicable stress tests and on later dates with at least ten
 opportunities each. Report deletion ranges. Failure retires that rule.
 Sparse later panels leave generalization unresolved. No significance
 or discovery claim from selecting among these three tests.
+
+## Diagnostic added after scoring
+
+The first run gave 502/878 gaps hit (equal dates 58.77% vs 67.07%),
+pooled CV 1.814 vs 1.477 and 1.620, Brier 0.038624 vs 0.038476.
+All three missed. A start can precede a pause yet later clicks may
+land inside it. On the same S01 windows only, replace B starts with
+all B clicks for the hit and displacement. Also measure CV on starts
+alone to separate the two time scales. These are descriptive checks
+of event definition with no fresh sample or change to the verdict.
