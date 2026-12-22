@@ -2,7 +2,7 @@
 
 **The public four-channel recordings from Dominica in the [Watkins database (S63W)](../../SOURCES.md#s63w-watkins-database) cannot settle [W01](../../discoveries/closing.md) against its named rivals: counting, the annotator's cut and mixed callers.** A test that excludes them needs forecasts issued at click 12 or later, on calls cut by a frozen automatic rule from single sources separated by their arrival delays. All the four-channel audio on the six scoring dates (one of them, 15 October 1990, partly used for tuning), 49.4 minutes, yields **1 clean eligible opening (18 separated)**, against about **45** needed for 20 matched forecasts. The limit is the amount and density of the audio. About 98 minutes of four-channel audio exist on 8 dates: 40 on 2 April and 8 on 14 October 1990, the two development dates. In the denser choruses few nine-click openings are free of detections from other sources, and a better separator cannot remove another whale's click from inside a call. This is a gap in the data, not a result about W01. No discovery changes and the progress bar does not move.
 
-@egbred · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR) · [Gate rule](GATE.md) · [Replay](../README.md#w01-on-watkins-audio)
+@egbred · [#1680](https://github.com/DenisSergeevitch/whales2human/pull/1680) · [Gate rule](GATE.md) · [Replay](../README.md#w01-on-watkins-audio)
 
 ## The test this would need
 
