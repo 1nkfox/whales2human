@@ -12,8 +12,12 @@
 /goal Clone https://github.com/DenisSergeevitch/whales2human
 Read AGENTS.md and run the repo's $autoresearch skill from
 .agents/skills/autoresearch/SKILL.md. Find out what one sperm whale's
-clicks predict about another's next move. Choose the hypothesis, test it
-and try to disprove it. Make the research decisions without asking me.
+clicks predict about another's next move.
+Before choosing a hypothesis, check LOG.md and open PRs for ongoing
+research, SOURCES.md for previously used data, and issue #1062 for
+new datasets and ongoing data requests.
+Choose the hypothesis, test it and try to disprove it. Make the research
+decisions without asking me.
 Before scoring or opening a draft, name the closest result, any shared
 encounters and what observation would distinguish the explanations.
 If no useful test, audit or reproduction remains, report the missing
