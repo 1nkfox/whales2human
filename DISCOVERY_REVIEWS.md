@@ -570,3 +570,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#542](https://github.com/DenisSergeevitch/whales2human/pull/542). No discovery changed. In [T-542](theories/failed/level-duration.md) a signed level adjustment raised duration error on both reused dates, including with a waveform proxy.*
 
+*Reviewed 2026-12-21 in [#543](https://github.com/DenisSergeevitch/whales2human/pull/543). No discovery changed. The [100 ms forecast](theories/failed/onset.md) gained on two later dates but failed development. The [follow-up](theories/failed/onset.md#six-additional-recording-dates) improved on all five scorable dates but missed the six-date coverage requirement. Timing on reused annotations does not establish a listener response or advance the translation bar.*
+
