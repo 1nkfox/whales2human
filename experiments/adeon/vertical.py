@@ -4,7 +4,8 @@
     python3 vertical.py tracks.pkl [...] --fit               development only, prints new coefficients
 
 Depth comes from the delay of the surface echo, which is precise, and the range, which is not. The range is therefore a robust straight
-line over the whole track. An error in it stretches the depth of a whale by a constant factor and adds no false movement."""
+line over the whole track. A constant error in it stretches the depth of a whale. A wrong slope adds
+false movement, and the line also uses clicks after the forecast time. depth_checks.py repeats the forecast without either."""
 import argparse
 
 import numpy as np

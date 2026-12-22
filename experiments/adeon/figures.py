@@ -11,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
+import depth_checks  # noqa: E402
 import vertical  # noqa: E402
 from bahamas import CHANNEL, LATE, chains, clicks, grid, join, peaks, segment  # noqa: E402
 from heading import FULL, OWN, between_files, boot, forecasts, pair_windows, read  # noqa: E402
@@ -77,16 +78,17 @@ def depth(dev, test, out):
             m = (z[:, 0] >= lo) & (z[:, 0] < hi)
             rows.append(boot(day[m], z[m, 1], np.ones(m.sum()))[:2])
         points(a, np.arange(5) + 0.09 * dx, rows, colour, label)
-        day, z = vertical.forecasts(files)
-        extra = z[:, 6] - z[:, :6] @ np.linalg.lstsq(z[:, :6], z[:, 6], rcond=None)[0]
-        part = [(z[:, 8] * 500 >= lo) & (z[:, 8] * 500 < hi) for lo, hi in zip(edges[:-1], edges[1:])]
+        day, z = depth_checks.forecasts(files, True)
+        x, y, deeper = z[:, 3:9], z[:, 10], 500 * (z[:, 12] - z[:, 6])
+        extra = y - x @ np.linalg.lstsq(x, y, rcond=None)[0]
+        part = [(deeper >= lo) & (deeper < hi) for lo, hi in zip(edges[:-1], edges[1:])]
         points(b, (edges[:-1] + edges[1:]) / 2 + 9 * dx, [boot(day[m], extra[m], np.ones(m.sum()))[:2] for m in part], colour, label)
     a.set_title("Whales hunt at similar depths\nfor an hour or two", loc="left", fontsize=10)
     a.set_xticks(range(5), ["same\nminute", "to 1 h", "1-2 h", "2-4 h", "4-12 h"])
     a.set_xlabel("Time between the two whales")
     a.set_ylabel("Correlation of depths")
     a.legend(frameon=False, loc="upper right", fontsize=8.5)
-    b.set_title("A whale drifts towards its neighbours' depth,\nand only slightly", loc="left", fontsize=10)
+    b.set_title("Drift towards the neighbours' depth:\nweak and not settled", loc="left", fontsize=10)
     b.set_xlabel("Neighbours are deeper by, m")
     b.set_ylabel("Extra downward speed in the next 2 min, m/s")
     for x in (a, b):
