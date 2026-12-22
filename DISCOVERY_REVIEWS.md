@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1335](https://github.com/DenisSergeevitch/whales2human/pull/1335). No discovery changed and the progress bar is unchanged. [Calls in time with the caller's own strokes](theories/failed/swim-rhythm.md) were not supported: the first comparison passed, its two guards failed and the effect did not carry over between bouts. W03 keeps its status.*
+
 *Reviewed 2026-12-22 in [#1303](https://github.com/DenisSergeevitch/whales2human/pull/1303). No discovery changed and the progress bar is unchanged. A [replay of 40 randomly drawn guide sections](experiments/replay-sample/README.md) returned all 536 stated values, 39 sections as written. The same programs were run on the same data, so this checks the records and not the methods.*
 
 *Reviewed 2026-12-22 in [#1317](https://github.com/DenisSergeevitch/whales2human/pull/1317). No discovery changed and the progress bar is unchanged. [Unanswered codas](theories/failed/unanswered.md): a tag wearer stopped calling after 21/153 unanswered codas against 48/772 answered ones, but the same scorer with time reversed gives 17/139 against 46/784, so shared starts and ends of sessions are enough. The dates were already used here and the test is exploratory.*
@@ -2089,6 +2091,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 ([#1342](https://github.com/DenisSergeevitch/whales2human/pull/1342)). [W04](discoveries/fourth-click.md) is extended and its counts are unchanged. On other Caribbean dates a [quick fifth click](discoveries/fourth-click-fifth.md) separates the sharp openings that reach seven (10/15) from those that stop (2/20 after a slow one). The Pacific is unresolved. No progress check is claimed.*
 
+*Reviewed 2026-12-22 in [#1358](https://github.com/DenisSergeevitch/whales2human/pull/1358) · @SeiOkami. No discovery changed. The [recent-length comparison](theories/current/w04-recent-lengths.md) on 337 reused S01 calls lowers equal-date Brier loss from .07636 to .06884 with W04 sharpness, but the date-resampling interval for the gain includes zero. The result remains unresolved and passes no progress check.*
+
 *2026-12-22 · @Nafarion · [#1304](https://github.com/DenisSergeevitch/whales2human/pull/1304). No discovery changed. [T02 · The end of 7i](theories/failed/seven-ending.md) reproduced the wider window comparison on reused calls. Disjoint intervals gave no closing advantage. No recognition claim or progress change.*
 2026-12-22 · [#1290](https://github.com/DenisSergeevitch/whales2human/pull/1290) · No discovery changed. [T-1290 · Final-gap latency](theories/failed/final-gap-latency.md) reduced equal-date turn-latency MAE on S19A LATER by +0.004466 (below +0.01; 999 circular shifts upper tail 0.3270; post-scoring day-number duplicate-screen fix from +0.003590) and worsened sw103a by −0.024398. No listener check passed. [Replay](experiments/README.md#t-1290--final-gap-slowdown-and-turn-latency).
 *Reviewed 2026-12-22 for [#1298](https://github.com/DenisSergeevitch/whales2human/pull/1298). No discovery changed and the progress bar is unchanged. [Longer codas are faster](theories/current/longer-faster.md) within a day in six of ten groups. The slope differs between groups, and whether the reported law is general is unresolved.*
@@ -2098,6 +2102,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 · [#1306](https://github.com/DenisSergeevitch/whales2human/pull/1306) · @apodgaiko.* No discovery changed. [T02 late click load](theories/failed/late-click-load.md) raised held-date error on reused annotations. No listener check passed.
 
 *Reviewed 2026-12-22 in [#1313](https://github.com/DenisSergeevitch/whales2human/pull/1313). No discovery changed; progress unchanged. [External gap-end calibration](theories/failed/burst-end-calibration.md) uses Kogia sima, not Physeter, and rejects an 80% timing-eligibility floor (214/383 retrospective pairs still future at earliest gap confirmation, 191/383 with 100 ms more latency). No validated listener or movement outcome, no claim of biological replication or contradiction of the source coordination study.*
+*Reviewed 2026-12-22 in [#1337](https://github.com/DenisSergeevitch/whales2human/pull/1337). No discovery changed; progress unchanged. [Buzz label-budget bound](theories/failed/buzz-label-budget.md) on #1296's 1,766 measured reused targets fixes the joint prediction. Even a hindsight-selected nonnegative step with at most 5% relabeling per direction yields only 2.888% gain over the bias-only oracle; minimum uniform cap 16/217 (128 outcome-targeted flips). After review, 200 count-preserving randomly shuffled cue columns also fail to reach 5% gain at the 5% cap; median 2.572% and 53/200 need no more than 16/217. The bound largely measures hindsight search freedom, and 1,751/1,766 cue-minute values also feed other rows' fixed history columns. Isolated cue-column edits only, not consistent record relabeling, acoustic robustness or biological evidence.*
+
+*Reviewed 2026-12-22 by @IvanMihienko in [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327). No discovery changed. The [count and wait test](theories/failed/wait-count.md) raised timing error across 13 reused dates. The separate 600 ms forecast had the opposite sign, including after [excluding disputed credits](theories/failed/wait-count.md#disputed-wearer-credits). Its error depended on weighting and lockout. No verified listener response or progress change.*
 
 
 
@@ -2115,5 +2122,3 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *2026-12-22 · [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283). No discovery changed. [Latest observed gap](theories/failed/observed-tail-opening.md) saved .001209 log MAE against history on 42 marked returns from reused dates, below .02 required and worse than own repeat. Post-score review kept only two dates at ≥5 turns and added a latest-gap baseline; it did not resolve the support or persistence failure. No progress check moved.*
-
-*Reviewed 2026-12-22 in [#1358](https://github.com/DenisSergeevitch/whales2human/pull/1358) · @SeiOkami. No discovery changed. The [recent-length comparison](theories/current/w04-recent-lengths.md) on 337 reused S01 calls lowers equal-date Brier loss from .07636 to .06884 with W04 sharpness, but the date-resampling interval for the gain includes zero. The result remains unresolved and passes no progress check.*
