@@ -89,3 +89,25 @@ history lacked a fourth date. No change to the primary verdict.
 * The catalogue mean may blur different opening families. Repeat
   the two primary contrasts on the same calls using nearest individual
   training call rather than mean templates. Keep original guesses.
+
+## Joint decisions after the separate comparisons
+
+The independent recount confirmed the main scores. Only seven of
+94 raw calls got both the opening count and centered ending ID
+correct with true type supplied at ID classification. Test the
+complete cascade. Use the predicted count's roster and profiles
+even if the count is wrong. Supply a fixed three-gap window with
+no absolute timestamp or true length. Compare opening raw then
+closing shape against opening then opening, closing then closing
+and reversed. Score both labels correct and caller alone. Average
+as above. Compare with independent uniform length choice and a
+uniform name from the selected roster for joint accuracy. A useful
+division of labor should beat every alternative on joint accuracy
+and survive removing any one date (rebuilding both training and
+test rosters). This diagnostic cannot rescue the primary gates.
+
+Check the acoustic proxy once more. Use only cues with an observed
+wearer return and same-role references, match the cue type as
+before and condition on current activity. Remove all cues whose
+first or last click lies within 2 ms of a different role's marked
+click. Repeat with both FORK dates kept together at test time.
