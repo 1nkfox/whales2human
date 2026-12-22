@@ -113,6 +113,69 @@ with waveform support. Inputs are checked against [launch](inputs.sha256),
 [later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
 and [audio](may-audio.sha256) hashes.
 
+## Where click three falls
+
+[T-1704 result](../theories/failed/coda-midpoint.md) · [Plan and input stops](coda-midpoint/plan.md) · [Post hoc shift check](coda-midpoint/shift-check.md)
+
+Use Python 3.12 with `xlrd==2.0.2`. Outside the checkout, place the
+[Assayag et al. CSV](../SOURCES.md#s19a-retagged-deployment) at
+`$D/retagged.csv` and the 27 [Gubnitsky et al. workbooks](../SOURCES.md#s04-may-recordings)
+in `$D/S04` with their [original names](inputs.sha256). Both scripts
+check the inputs. No manual annotation is needed.
+
+```sh
+python3 -I experiments/coda-midpoint/score.py "$D/retagged.csv" "$D/S04" --cases
+python3 -I experiments/coda-midpoint/check.py "$D/retagged.csv" "$D/S04"
+```
+
+Expect 147, 8 and 28 screened starts. Primary absolute errors in points
+are 2.91097329 repeating P, 2.59279092 moving toward Q and 2.99359778
+moving toward A. The checker reconstructs all 183 cases separately and
+finds the minimum primary error 2.811817733 by a weighted median.
+`view` gives the extent of known marks on each recording. `case` gives date,
+tag, record, run, Q/P/A/X line numbers (header = 1), status, direction
+of A relative to P, the four shares and three errors in the order above.
+A dash means missing follow-up. Omit `--cases` for the summary.
+
+### Sam and TBB
+
+[091 result](../theories/failed/coda-midpoint.md#sam-and-tbb-on-1-april-2015) · [Plan and checks](coda-midpoint/pair-plan.md)
+
+Use Python 3.12 with `xlrd==2.0.2`, `scipy==1.16.3` and NumPy
+(tested with 2.5.5). Populate these four [pinned paths](pair-range.sha256)
+under `$D` outside the checkout. The May workbooks are unnecessary here.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) at `S01/sperm-whale-dialogues.csv`
+- The same [S19A](../SOURCES.md#s19a-retagged-deployment) CSV at `S19A/dswp-2014-2016-retagged-maor-2025.csv`
+- [S06 v2](../SOURCES.md#s06-depth-and-posture) pressure files at
+  `S06/sw15_091aprh10.mat` and `S06/sw15_091bprh10.mat`
+  ([file IDs](frame-qc/files.tsv))
+
+```sh
+python3 -I experiments/coda-midpoint/pair.py "$D"
+python3 -I experiments/pair_voice_check.py "$D"
+```
+
+The first command also recounts the original screens by consecutive
+focal triples. Expect 23 agreements, 11/12 screened targets on a/b,
+seven each with all four links and three each after the pulse and
+order checks. Strict errors P/Q/A are 1.772/1.770/1.488 on a and
+0.750/0.792/1.160 on b. The second command independently checks the
+link and pulse counts. Read the 091a–091b line, 24/24 links and
+24/19 pulse agreements out of 24 each.
+
+For the additional source check install `openpyxl==3.1.5` and provide
+[Gero's S81A workbook](../SOURCES.md#s81a-april-annotations) as below.
+
+```sh
+python3 -I experiments/coda-midpoint/pair.py "$D" "$D/S81A/Shane_Annotations.xlsx"
+```
+
+Expect 247 joins and 20 strict views with no differences. Ten differently
+coded missing pulse values occur in three other rows. Check wearer IDs
+against [Table 1](../SOURCES.md#s-t18-tag-wearers) manually. All data
+files are hash-checked. No audio files or new annotation required.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
