@@ -469,3 +469,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #448](https://github.com/DenisSergeevitch/whales2human/pull/448). No discovery changed. The [interleaved forecast](theories/failed/interleaved-start.md) lost on both May dates and on eight of nine later S19A openings. The early advantage over Last was uncertain. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #452](https://github.com/DenisSergeevitch/whales2human/pull/452). No discovery changed. The [signed projection](theories/current/approach-click.md) had three active cases on the second May date and lost there. No progress check passed.*
+
