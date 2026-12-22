@@ -1027,3 +1027,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#841](https://github.com/DenisSergeevitch/whales2human/pull/841). No discovery changed. [T-841](theories/current/five-distances.md) measures the distance to earlier archive examples. No new encounter, caller assignment or recipient test.*
 
+*Reviewed 2026-12-21 in [#842](https://github.com/DenisSergeevitch/whales2human/pull/842). No discovery changed. [T-842](theories/current/fixed-code-budget.md) retests sampling coverage on historical individual codes without independent source or listener evidence.*
+

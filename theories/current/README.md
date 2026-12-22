@@ -154,5 +154,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-833 · Recorder choice](blind-view.md) | Pair simultaneous views without comparing rhythms and annotate endings blind. |
 | [T-835 · Current or previous cue](previous-cue.md) | Recordings where the other whale's tempo switches between consecutive calls at least 20 times on several dates, with the wearer's movement and verified callers. |
 | [T-841 · Five-click reference distances](five-distances.md) | Test duration-normalized matching on equally sampled days with known callers. |
+| [T-842 · Two dates within code](fixed-code-budget.md) | Sample independently assigned callers on common dates to separate IDN and calendar effects. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

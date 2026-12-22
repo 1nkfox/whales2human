@@ -18626,3 +18626,22 @@ python3 -I experiments/five_distances.py "$D/S01/DominicaCodas.csv"
 
 Expect 2,079 targets on 54 dates, 30.32 ms split vs 47.02 latest, 43.90 coin and 29.64 pooled. The substitution comparison covers 47 dates. Lines give donor choices, losses by unit-day and date, and deletion checks. No manual steps beyond obtaining the input.
 
+## Same-code reference samples
+
+[T-842](../theories/current/fixed-code-budget.md) uses the older keys of
+[Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues). From the root
+with Python 3.11+ and no external packages, set D to the input folder.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+python3 -I experiments/fixed_code_budget.py "$D/S01/DominicaCodas.csv"
+```
+
+Triples give split, latest and pooled coverage, first with one code,
+then the whole unit on those dates, finally the original unit calendar.
+Omissions apply to the first two triples only. Expect 37 code-days on
+20 target dates, 83.44% vs 69.55% with pooling at 82.89%. Strict removal
+of repeated vectors gives 36 code-days, 83.20% vs 68.75%. No manual steps.
+
