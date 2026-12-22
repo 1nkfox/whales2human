@@ -85,7 +85,44 @@ def loss(h, truth, prediction):
     return sum((a-b)**2 for a, b in zip(predict(h, [truth]), prediction))
 
 
-def score(data, h):
+def date_check(h, dates, units, gains):
+    """Paired target-date resampling after review. Hold libraries fixed."""
+    from random import Random
+    from statistics import quantiles
+
+    daily = [average(v for (day, u), v in units.items() if day == d) for d in dates]
+    if h < 4:
+        for d, values in zip(dates, daily):
+            print(f"H{h} date", d, *(f"{value:.8f}" for value in values))
+    else:
+        for d, (product, delayed) in zip(dates, daily):
+            names = "/".join(sorted(u for day, u in units if day == d))
+            print("H4 date", d, names, f"{product:.8f}", f"{delayed:.8f}",
+                  f"{product-delayed:.8f}")
+        print("H4 positive vs zero, delayed", sum(a > 0 for a, b in daily),
+              sum(a > b for a, b in daily), "of", len(daily))
+        i = [d.isoformat() for d in dates].index("2005-02-07")
+        other = average(daily[:i] + daily[i+1:])
+        print("H4 2005-02-07 fraction", daily[i][0]/sum(a for a, b in daily),
+              "others", other, "gains", gains(other))
+
+    labels = (("own", "peers", "combined", "equal", "vs_peers", "vs_combined", "vs_equal")
+              if h < 4 else ("product", "delayed", "vs_zero", "vs_delayed"))
+    rng = Random(80600 + h)
+    samples = [[] for label in labels]
+    n = len(daily)
+    for _ in range(100_000):
+        draw = rng.choices(daily, k=n)
+        means = tuple(sum(col)/n for col in zip(*draw))
+        for series, value in zip(samples, means + gains(means), strict=True):
+            series.append(value)
+    result = average(daily)
+    for name, point, series in zip(labels, result + gains(result), samples, strict=True):
+        cuts = quantiles(series, n=40, method="inclusive")
+        print("bootstrap", h, name, f"{point:.8f}", f"{cuts[0]:.8f}", f"{cuts[-1]:.8f}")
+
+
+def score(data, h, check_dates=False):
     history, lag = defaultdict(list), {}
     units, counts, examples = {}, Counter(), []
     for d, u in sorted(data):
@@ -160,9 +197,11 @@ def score(data, h):
     print("support", len(dates) >= 6 and len(whales) >= 2,
           "margins", all(a >= b and a > 0 for a, b in zip(gains(result), margins)),
           "deletions", bool(skips) and all(min(v[:2]) > 0 for v in skips))
+    if check_dates:
+        date_check(h, dates, units, gains)
 
 
 if __name__ == "__main__":
-    for dataset in load(Path(sys.argv[1])):
+    for index, dataset in enumerate(load(Path(sys.argv[1]))):
         for task in range(1, 5):
-            score(dataset, task)
+            score(dataset, task, check_dates=(index == 0))
