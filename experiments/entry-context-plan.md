@@ -10,7 +10,7 @@ after regular gaps. Prior outcomes and feasibility counts (131 broad,
 99 phase matched) already seen. No held-out evidence or fitting.
 
 Use the checksum-pinned original [S01](../SOURCES.md#s01-dominica-dialogues)
-dialogue CSV 7228c8e. One REC per date in order 106a 114b 119a 061b
+dialogue CSV 7228c8e. One deployment view (all its REC excerpts) per date in order 106a 114b 119a 061b
 078a 085a 090a (April 16/24/29 2014 and March 2/19/26/31 2015).
 Exclude all other tags, reannotations including S19A, later, partial and
 uncertain dates. Group by date. At local role B's second click, let x be
