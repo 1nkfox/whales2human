@@ -215,7 +215,9 @@ checks the calculation on the same data, not the biology.
   therefore cannot be repeated here. The rotation keeps the pooled
   non-wearer rhythm instead.
 - `Focal` is the annotators' wearer assignment. The IPI secondary removes
-  non-wearer rows close in pulse interval to the wearer and leaves 1.48×.
+  non-wearer rows close in pulse interval to the wearer and leaves 1.52×
+  (28 vs 18.47; earlier version 1.48×, before the wearer-credit
+  correction).
   IPI scatter within a whale is large, so this does not prove separate
   callers.
 - No model is fitted, so dropping the dominant tag means recomputing O, E
