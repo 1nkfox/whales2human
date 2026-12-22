@@ -12,6 +12,7 @@ from scipy.stats import chi2
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import same_whale as w  # noqa: E402
 
+w.check(Path(sys.argv[1]))
 rng = np.random.default_rng(w.SEED)
 error, each = {True: [], False: []}, []
 for f in sorted((Path(sys.argv[1]) / "S06").glob("sw1*prh10.mat")):

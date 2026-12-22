@@ -8,20 +8,22 @@ This is **two whales from Norway**. No pair of tags on one whale from Dominica i
 @yesetsissenov with Claude Opus 5.6 · [#1514](https://github.com/DenisSergeevitch/whales2human/pull/1514) · [plan, public before the score](../../experiments/two-tags-one-whale/plan.md)
 · [output](../../experiments/two-tags-one-whale/output.txt) · [replay](../../experiments/README.md#two-tags-one-lag). A check of measuring error. It says nothing about whales talking.
 
-## Which published lags need a caveat
+## Which lags need a caveat
 
-| Published | Seconds | Planned rule, error 8.4 s | Caveat? |
+State on 22 December 2026: only T-1442 is merged. T-1384, T-1428, T-1405 and #1274 are open pull requests, so their numbers may still change. The plan calls all of them published, which was wrong.
+
+| Lag used in | Seconds | Planned rule, error 8.4 s | Caveat? |
 | --- | ---: | --- | --- |
-| [T-1428](https://github.com/DenisSergeevitch/whales2human/pull/1428), second whale below 2 m after the first, by pressure | 4.0 | below | **Yes** |
-| T-1428, its limit for "at once" | 3 | below | **Yes** |
-| [T-1384](https://github.com/DenisSergeevitch/whales2human/pull/1384), "within 10 s" | 10 | near | **Yes, for the exact count** |
-| T-1384, "within 60 s" | 60 | above | No |
-| [T-1405](https://github.com/DenisSergeevitch/whales2human/pull/1405), last minute | 60 | above | No |
-| [T-1442](https://github.com/DenisSergeevitch/whales2human/pull/1442), two minutes | 120 | above | No. Its own estimate of the departure is the larger error |
-| [T-1229 in #1274](https://github.com/DenisSergeevitch/whales2human/pull/1274), silence | 180 | above | No |
+| [T-1428](https://github.com/DenisSergeevitch/whales2human/pull/1428) (open), second whale below 2 m after the first, by pressure, a median | 4.0 | below | **Yes** for a single lag. For the median [see below](#the-dominica-departures-with-this-error) |
+| T-1428 (open), its limit for "at once" | 3 | below | **Yes** |
+| [T-1384](https://github.com/DenisSergeevitch/whales2human/pull/1384) (open), "within 10 s" | 10 | near | **Yes, for the exact count.** T-1384 now gives 4 to 8 dives with tag errors, instead of 8 |
+| T-1384 (open), "within 60 s" | 60 | above | No |
+| [T-1405](https://github.com/DenisSergeevitch/whales2human/pull/1405) (open), last minute | 60 | above | No |
+| [T-1442](https://github.com/DenisSergeevitch/whales2human/pull/1442) (merged), two minutes | 120 | above | No. Its own estimate of the departure is the larger error |
+| [T-1229 in #1274](https://github.com/DenisSergeevitch/whales2human/pull/1274) (open), silence | 180 | above | No |
 
 - **The error counts as 8.4 s** by the plan: the larger constant, 5.2 s, plus twice the spread between dives of 248, 1.6 s. With 248 alone it is 5.7 s, and 3.4 s without that whale's one odd departure. Then 4.0 s is "near" instead of "below".
-  Either way it cannot be told from two whales leaving at once. The 10 s limit moves from near to above only at 3.4 s. Lags of a minute or more are above every time.
+  Both words are the plan's labels for **one single lag**: a single lag of 4.0 s cannot be told from two whales leaving at once. They do not cover the median of the 12 departures, which is judged [further down](#the-dominica-departures-with-this-error). The 10 s limit moves from near to above only at 3.4 s. Lags of a minute or more are above every time.
 - **T-1428's main number, 4.3 s, is not tested here.** It comes from pitch, which hardly depends on where a tag sits. No pitch is public for these four tags.
 - **[T-1182](https://github.com/DenisSergeevitch/whales2human/pull/1182) is not affected.** It compares two codas on one tag.
 
@@ -64,14 +66,22 @@ Twelve pairs of departures within a minute of each other, on four dates.
 | Within 10 s, of 12 | 10, then 7 to 10 | 9, then 8 to 10 |
 | The error alone gives a median this large | 19% | 9% |
 | The same with 5 m between tags (3.65 s) instead of 5.2 s | 1.6% | .24% |
+| The same with 248 alone (2.5 s), *added in review* | .03% | under .01% |
 
-- **So "they left at once" is not excluded** by the medians alone.
-- **The lags do vary from dive to dive.** A tag's place adds the same constant to each departure of a pair. Inside one pair the lags spread by 7 s on 061b/c and 12 s on 091a/b (standard deviation), more than four times the 1.6 s on one whale. On 090a/b they do not (1.7 to 2.3 s).
+- **Whether the medians alone exclude "they left at once" depends on the constant we assume.** Not excluded if it can reach about 5 s. Unlikely if it stays within 2.5 to 3.65 s. The 5.2 s is the number we doubt, and the 2.5 s rests on one whale. All rows take the 1.6 s from dive to dive of 248.
+- **The lags do vary from dive to dive.** A clock error adds the same constant to each departure of a pair and cannot cause this. Inside one pair the lags spread by 7 s on 061b/c and 12 s on 091a/b (standard deviation), more than four times the 1.6 s on one whale. On 090a/b they do not (1.7 to 2.3 s).
   That comes from 4, 3 and 4 departures.
-- **That companions leave close together stands.** In 8 of T-1384's 23 dives the companion left within 10 s, where luck gives .2. An error of seconds cannot make that.
+- **A tag's place is not quite a constant** (corrected in review, a point by [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1514#issuecomment-7959575228)). It acts through pitch and speed, so it shifts each dive a little differently. With each tag moved by up to 2.5 m along the body, the spreads stay at 6.7 to 7.6 s on 061b/c and 11.8 to 12.9 s on 091a/b, so they hold.
+  Who left first does not always hold: it is the same at every position in only 7 of the 12 departures.
+- **That companions leave close together stands.** In 8 of T-1384's 23 dives the companion left within 10 s, where luck gives .2, or 1.6 by its stricter count. An error of seconds moves some of them past 10 s but cannot bring them together.
 
 **The Dominica clocks look good where we can check them.** Codas on both lists, some credited to each wearer, give the clock free of travel time. It differs from the clocks in use by 16 ms on 119a/b, 28 ms on 090a/b and 40 ms on 091a/b, if the credits are right.
 So on those dates the clock is not the weak point. The place of the tag and its sensor are. 061 and 078 have no such codas.
+
+## Changed in review, 22 December 2026
+
+After [@DenisSergeevitch's review](https://github.com/DenisSergeevitch/whales2human/pull/1514#pullrequestreview-6464527285): the row for 248 alone, the bold line under it, the note on the word "near", and which of the pull requests are merged. After @abarsegov's comment: the bullet on a tag's place.
+Both checks are in [review.py](../../experiments/two-tags-one-whale/review.py), chosen after the score. Plan, scorer and planned numbers are unchanged. `power.py` now checks its files against the hashes first, with the same output.
 
 ## Limits
 
