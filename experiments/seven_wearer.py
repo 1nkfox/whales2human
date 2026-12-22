@@ -209,7 +209,7 @@ def middle(peaks):
         if v == 5:
             assert simultaneous < F(2025, 1000) and lag > F(501, 10000)
         else:
-            assert simultaneous < F(13, 10)
+            assert simultaneous < F(1267, 1000)
         print('Speed cap, upper simultaneous distance m, lower lag ms',
               float(v), float(simultaneous), float(1000*lag))
 

@@ -154,9 +154,9 @@ The [rigid-offset check](seven_wearer.py) provides two fitted alternatives at **
 | d | Closest simultaneous L–A distance | Minimum for every other pair | L after D |
 | --- | ---: | ---: | ---: |
 | 5 m | 224–225 mm | >1.440 m | 52.11–54.91 ms |
-| 3 m | 192–193 mm | >0.475 m | 50.28–53.30 ms |
+| 3 m | 192–193 mm | >0.475 m | 50.28–53.29 ms |
 
-The times alone permit the two-emitter interpretation with the early emitter moving with B. Both fitted examples require a very close pass by L. We model points, without body dimensions, orientation, occlusion, or dynamics of the tags on the animals. We have no reason to infer that a whale actually made such a pass. Neither example optimizes clearance.
+The times alone permit the two-emitter interpretation with the early emitter moving with B. Both fitted examples require a very close pass by L. We model points, without body dimensions, orientation, occlusion, or dynamics of the tags on the animals. We have no reason to infer that a whale actually made such a pass. The numerical search favored greater separation near rank four. Neither example proves the largest attainable clearance.
 
 For reproducibility, the script contains the fitted parameters from numerical search and checks them independently by rational arithmetic. Use axes x,y,z relative to depth 44 m. Apply the earlier integrated acceleration formula separately to each axis with the grid in the script and 4 ms smoothing half-width. The affine intercept is at .90 s. Tabulated coefficients use units of 10⁻⁵ m, m/s or m/s². Emission offsets use 10⁻⁷ s. Subtract the first AL index from every nominal arrival, subtract 71,350 further samples for B, divide by the corresponding rate and add the listed B origin times 10⁻⁵/1,450 seconds. The last term represents the fitted path correction in units of 10⁻⁵ m divided by sound speed.
 
