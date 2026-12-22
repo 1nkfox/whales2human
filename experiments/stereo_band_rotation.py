@@ -254,13 +254,31 @@ def analyze(setting, lags, focal, spans, events, second):
     targets = [t for t in events if t.focal == focal and t.eligible]
     offers = {t: [(s, flags(lags[t.line], lags[s.line])) for s in events
                   if s.focal != focal and s.cluster == t.cluster] for t in targets}
-    for drop in (None, *sorted({t.rec for t in events})):
+    cases = [('all', (), (), 0)]
+    cases.extend((rec, (rec,), (), 0) for rec in sorted({t.rec for t in events}))
+    if setting == (3, '3') and focal:
+        # Post hoc concentration and annotation checks. Hold cluster spans fixed.
+        a, b = 'sw061b001_124', 'sw061b001_3872'
+        cases.extend([('both', (a, b), (), 0),
+                      ('withhold-110', (), (), 1),
+                      ('124-withhold-110', (a,), (), 1),
+                      ('124-remove-110', (a,), (110,), 0),
+                      ('124-remove-incomplete', (a,), (110, 156, 182), 0)])
+    for name, drop, omit, subtract in cases:
         # Deletions preserve eligibility, acoustic availability and cluster clocks.
-        kept = {t: [(s.time, f) for s, f in offers[t] if s.rec != drop]
-                for t in targets if t.rec != drop}
+        kept = {t: [(s.time, f) for s, f in offers[t] if s.rec not in drop and s.line not in omit]
+                for t in targets if t.rec not in drop and t.line not in omit}
         counts = [sum(any(f[i] and t.time-second < s <= t.time for s, f in cues)
                       for t, cues in kept.items()) for i in range(5)]
-        prefix = (*setting, 'J737' if focal else 'J548', drop or 'all', *counts)
+        if subtract:
+            # Remove only full and opening credit in the observed pairs.
+            a, b = lags[110], lags[111]
+            assert flags(a, b)[1:3] == (True, True)
+            assert (111, 110) in pairs(events, focal, second)
+            assert any(t.line == 111 for t in kept)
+            counts[1] -= 1
+            counts[2] -= 1
+        prefix = (*setting, 'J737' if focal else 'J548', name, *counts)
         outer = None
         for i, label in ((0, 'unrestricted'), (3, 'availability'), (4, 'geometry')):
             grouped = defaultdict(list)

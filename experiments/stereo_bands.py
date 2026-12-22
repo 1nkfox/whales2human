@@ -26,7 +26,7 @@ def helper(name, pin):
 audio = helper("stereo_band_input.py",
                "1a59999b0d04e1607e941ff4ef28db00778b362d15513341893346b861afbe1c")
 clock = helper("stereo_band_rotation.py",
-               "0df0e85f714b8512fa43e932cd1f53455b59c021e4c80bf2ac7199d51b36e7ca")
+               "3999b6474c050fe711ca9bdce900489850a5f9eb4bebe164574da2aa6a8aa6ae")
 proof = helper("stereo_band_certificate.py",
                "00a54e9e1bc1b00f9ae5162d5fd53fec22a778e1e9f6ade831b98c82c9c48579")
 quality = helper("stereo_quality.py",
