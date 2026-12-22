@@ -6837,6 +6837,59 @@ Tested with Python 3.12. The [plan](identity-reply-plan.md) fixes the tags, elig
 - Planned-rule sensitivity (post hoc, printed last): only starts strictly inside the caller's coda exclude. Development: 2,423 rows = 1,198 events + 1,225 excluded, 615 / 329 scored. Leave-one-date-out −0.0005, positive on 5/7, negative coefficients 0/7, shuffle 95th percentile +0.0010 and 343/1,000. Without sw061b −0.0014 (349/1,000). Bound −0.0010. `planned-rule criteria: fails (a False; b True; c False; d False)`. Later dates +0.0002, +0.0027, −0.0000 and +0.0012 (coefficient +0.0194). S05 3,103 events, +0.0003 on 10/17. The checker prints the same split as `already_*` and `extra_*` columns and repeats the planned-rule counts and leave-one-date-out (−0.00048, 5/7).
 
 `--details` lists every development event with its S19A row (header = 1), roles, label and latency or `unknown`. The checker prints the same per-tag counts and mean absolute errors to five decimals.
+## Vowel matching
+
+[Plan](vowel-match-plan.md) · [analysis](vowel_match.py) · [mirror check](vowel_match_check.py) · [results](../theories/current/vowel-match.md).
+Standard library only, tested with Python 3.12. Uses the same
+[S19A](../SOURCES.md#s19a-retagged-deployment) table and
+[S58B](../SOURCES.md#s58b-spectral-labels) `codamd.csv` and `codasp.csv`
+as the [spectral entry test](#spectral-entry-test), placed in subfolders.
+The script checks all three SHA-256 values.
+
+```sh
+mkdir -p "$D/S19A" "$D/S58B"
+f=dswp-2014-2016-retagged-maor-2025.csv
+curl -fLsS "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$f" -o "$D/S19A/$f"
+for f in codamd.csv codasp.csv; do
+  curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$f" -o "$D/S58B/$f"
+done
+python3 -I experiments/vowel_match.py "$D" --details
+python3 -I experiments/vowel_match.py "$D" --auto --details   # save as "$T/auto.txt" for the checker
+python3 -I experiments/vowel_match.py "$D" --gap 1
+python3 -I experiments/vowel_match.py "$D" --details --min-clicks 4   # earlier version
+python3 -I experiments/vowel_match.py "$D" --auto --mirror-first-any # earlier mirror rule
+python3 -I experiments/vowel_match.py --self-test
+T="$(mktemp -d)"
+python3 -I experiments/vowel_match.py "$D" --details > "$T/details.txt"
+python3 -I experiments/vowel_match.py "$D" --auto --details > "$T/auto.txt"
+python3 -I experiments/vowel_match_check.py --self-test
+python3 -I experiments/vowel_match_check.py "$D" "$T/details.txt"
+python3 -I experiments/vowel_match_check.py "$D" "$T/auto.txt" --auto
+```
+
+Expect four clock offsets (−0.161, +3599.162, −3599.715 and +9.798 s)
+from 75, 9, 176 and 60 matched codas (the sw119a/b count was 73 in the earlier
+four-click version, `--min-clicks 4`, which otherwise prints identical output),
+and **584 candidates = 27 retained + 557 excluded**, with the support
+floor not met. Per date: 2 units on sw090 and 25 on sw091. The next
+vowel repeats B's own previous vowel in 27/27 units, takes A's vowel
+in 0/15 disagreements (two exchanges), and the MH odds ratio is undefined.
+Forward, mirror and decoy agreement are 12/27, 9/22 and .071.
+LODO mean saving is −.000432. `--auto` gives 23 units and 0/9,
+with mirror agreement 10/19 (.526); the earlier mirror rule
+(`--mirror-first-any`, first focal coda of any kind, unit dropped when it
+was unlabelled or disputed) gave 10/18 (.556). The manual-label runs are
+identical under both mirror rules. Both self-tests print `self-test passed`.
+The independent mirror check prints `units 27; mirror vowel equals scorer
+column in 27/27; mirror agreement 9/22` and, with `--auto`, `units 23; ...
+23/23; mirror agreement 10/19`.
+`--gap 1` gives 14 units and 0/8. A post hoc line (added after review, not in
+the plan) flags units where A began another coda before b began: one unit
+(sw091b>sw091a, a row 2704, b row 2615, A row 2705 began 0.214 s before b).
+Without it: 26 units, 26/26 and 0/14 in one exchange (`--gap 1`: 13 and 0/7;
+`--auto`: none flagged). `--details` lists the S19A rows
+(counting the header) of p, a and b, the three vowels, the mirror vowel,
+the lag and both coda types.
 
 ## T-956 Return to regular clicks
 

@@ -271,5 +271,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1016 · Unit pairs](unit-pairs.md) | Can relative timing improve on duration within click count across new seasons for A–T and A–F? |
 | [T-1022 · Missing marks on seven dates](hidden-dates.md) | Averaging dates equally, all five rules beat the longest gap in May (160 calls) and lost in March (20 calls). Separate edge and middle omissions on audio. |
 | [T-1023 · Orienting a waveform](wave-arrow.md) | Check absolute first differences on new unclipped recordings. The gain over the fourth alone fails the uncertainty check. |
+| [T-168 · Vowel matching between tagged whales](vowel-match.md) | Evidence gap: 27 units on two dates. More simultaneous tag pairs with both wearers spectrally labelled, blind to the other tag. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
