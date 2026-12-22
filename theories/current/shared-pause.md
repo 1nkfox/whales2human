@@ -69,6 +69,8 @@ The gain fades between 2 and 2.5 s and is gone by 3 s.
 - The arrival is given. Nothing here predicts when the next coda starts.
 - The progress bar does not move. A timing correlation on spent dates passes no listener check.
 
+A [follow-up](pause-floor.md) in [#1340](https://github.com/DenisSergeevitch/whales2human/pull/1340) held the label order and each label's rhythm fixed. Every allowed placement leaves at least 197 of 415 changes after pauses under 2.5 s. This bound concerns the binary rule on all 1,049 eligible starts.
+
 ## What would settle it
 
 Freeze the step at 2.5 s and test it on new, continuously annotated recordings with independently verified callers: the share of role changes should fall across 2 to 2.5 s and stay flat beyond it. To tell a reply from a repeat limit, find each whale's shortest gap between its own codas when no other whale is calling. If replies are timed to the other caller, other-role starts should cluster after the end of the previous coda more tightly than that whale's own repeat limit explains.
