@@ -1,4 +1,13 @@
-"""Bracket every cumulative directional score using integers and fractions."""
+"""Bracket every cumulative directional score using integers and fractions.
+
+T ticks per second for input, S per second after multiplying by the pace ratio.
+Each score row uses the following additive fields.
+0:4       lower/upper bounds for slope and absolute cue displacement
+4:10      three coordinate slope intervals
+10:OFF    five ordered timing perturbation intervals
+OFF:...   12 fields per coordinate, then 4 suffix increments and a witness record.
+The final witness fields are kept per trial for the missing-mark challenge.
+"""
 from collections import Counter, defaultdict
 from csv import DictReader
 from fractions import Fraction as F
@@ -89,7 +98,7 @@ def examples(root):
             g,late,y,missing = v[7]
             k = 3 if late0 or late else (0 if g*5<g0*4 else 2 if g*4>g0*5 else 1)
             terms = bracket(o,a[7][2],y,g,g0,k==3,missing) if tag[:3] in {u[:3] for u in LATE} else ()
-            bank[tag].append((b[4],k,v[4]==b[4],terms))
+            bank[tag].append((b[4],k,v[4]==b[4],terms+(v[1],)))
     return bank,ids
 
 
@@ -122,6 +131,7 @@ def bracket(o,a,y,g,g0,timeout,missing):
     # intervals and five perturbation intervals follow.
     out = [*slope,lo,hi,*(v for pair in dims for v in pair),
            *(q for u in LEVELS for q in ordered(a,y,pace,u*(S//1000000)))]
+    assert len(out)==OFF
     for x,t,(l,h),absent in zip(a,y,pace,missing):
         def square(z):
             return max(0,l-z,z-h)**2,max(abs(z-l),abs(z-h))**2
@@ -131,6 +141,16 @@ def bracket(o,a,y,g,g0,timeout,missing):
                     *(s if t<H else (0,0)),
                     *(s if max(t,h,x)<H else (0,0)),
                     int(absent),int(t==H and not absent)))
+    # Gains from a completion are linear in the change to Y with P held fixed.
+    for suffix in (1,3):
+        start = next((i for i in range(3-suffix,3) if missing[i]),3)
+        floor = y[start-1] if start else 0
+        for side in (0,1):
+            # Lowering the first k unknown marks to the floor, leaving the rest at H.
+            out.append(max((floor-H)*sum(a[i]-pace[i][side] for i in range(start,stop))
+                           for stop in range(start,4)))
+    # For single-mark thresholds, store the available motion and its signed slope.
+    out.extend((H-y[1] if missing[2] else 0,pace[2][0]-a[2],pace[2][1]-a[2]))
     return tuple(out)
 
 
@@ -180,7 +200,7 @@ def separate(score):
             group.append([optimum(((r[i+k],r[i+3-k]) for r in rows),order) for k in (0,1)])
         baseline.append([sum(r[i+4+k] for r in rows) for k in (0,1)])
         for k in (6,8):
-            # Include only tails with remaining variation or a tie.
+            # A tail with no remaining terms contributes zero.
             censored.append([max(sum(r[i+k+d] for r in rows[z:]) for z in range(len(rows)))
                              for d in (0,1)])
     output = []
@@ -191,8 +211,75 @@ def separate(score):
     return output+censored
 
 
+def critical(score,options):
+    # For each threshold compare the most favorable k changes to its original sum.
+    result = []
+    for mode in (0,1):
+        need = []
+        for side in (0,1):
+            best = None
+            initial = 0
+            choices = []
+            for p in sorted(score,reverse=True):
+                initial += score[p][side]
+                choices.extend(v[2*mode+side] for v in options[p] if v[2*mode+side]>0)
+                total = initial
+                for rank,v in enumerate(sorted(choices,reverse=True),1):
+                    total += v
+                    if total>0:
+                        if best is None or rank<best:
+                            best = rank
+                        break
+            need.append(best)
+        assert need[0]==need[1], 'count ambiguous at this precision'
+        result.append(need[0])
+    return tuple(result)
+
+
+def witness(score,options):
+    # Smallest movement of one fifth wait, sufficient under one nonempty upper tail.
+    bounds = []
+    scheduled = []
+    for side in (0,1):
+        choices = []
+        best = []
+        base = 0
+        total = F()
+        improvements = [[],[]]
+        for p in sorted(score,reverse=True):
+            terms = score[p]
+            base += terms[side]
+            choices.extend(options[p])
+            for row in choices:
+                if row[side]+base>0:
+                    shift = F(-base,row[5+side])
+                    assert 0<shift<row[4]
+                    best.append((shift/S,row[7],p,(row[4]-shift)/S))
+            # Fixed 7% times p. Directional positivity need not rescue this update.
+            w = F(7,100)*p
+            square = sum(terms[OFF+12*j+3-side] for j in range(3))
+            total += 2*w*terms[side]-w*w*square
+            for k,items in enumerate(improvements):
+                items.extend(2*w*r[2*k+side] for r in options[p] if r[2*k+side]>0)
+        bounds.append(min(best))
+        ranks = []
+        for items in improvements:
+            value = total
+            rank = 0
+            for v in sorted(items,reverse=True):
+                if value>0:
+                    break
+                value += v
+                rank += 1
+            ranks.append(rank if value>0 else None)
+        scheduled.append(tuple(ranks))
+    assert bounds[1][0]<=bounds[0][0] and scheduled[0]==scheduled[1]
+    return bounds[1][0],bounds[0][0],bounds[0][1:],scheduled[0]
+
+
 def certify(bank,ids,training,testing,exclude):
     score = defaultdict(Counter)
+    options = defaultdict(list)
     days = [t for t in testing if bank[t]]
     den = lcm(*(len(bank[t]) for t in days))
     for day in days:
@@ -201,8 +288,12 @@ def certify(bank,ids,training,testing,exclude):
         p = fitted(train)
         for kind,k,repeats,terms in bank[day]:
             weight = den//len(bank[day])
-            tally = score[p(kind,k)]
-            for j,x in enumerate(terms):
+            level = p(kind,k)
+            tally = score[level]
+            options[level].append((*(weight*v for v in terms[-8:-4]),terms[-4],
+                                   weight*terms[-3],weight*terms[-2],terms[-1]))
+            assert len(terms)==OFF+36+8
+            for j,x in enumerate(terms[:OFF+36]):
                 tally[j] += weight*x
     size = 3*len(days)*den*S*S
     margins = []
@@ -215,10 +306,27 @@ def certify(bank,ids,training,testing,exclude):
         margins.append((F(lo,size),F(hi,size),F(-hi,b*S),F(-lo,a*S),
                         *(F(cumulative[j],size) for j in range(4,10+len(LEVELS)*2))))
     best = [min(v) if j in (2,3) else max(v) for j,v in enumerate(zip(*margins))]
-    return best,separate(score)
+    return best,separate(score),critical(score,options),witness(score,options)
+
+
+def self_test():
+    assert timing([T*3//5,0,T])[1:]==(False,(H,H,H),(True,True,True))
+    assert timing([T*3//5+1,T,T,T])[1]
+    # Explicit enumeration as a check on the ordered-box vertex optimization.
+    y = (3,5,7)
+    for a in ((1,7,9),(3,2,1),(10,9,2)):
+        pace = ((2,2),(4,4),(6,6))
+        lo,hi = ordered(a,y,pace,3)
+        example = max(sum((x-p[0])*(t-p[0]) for x,t,p in zip(a,z,pace))
+                      for z in product(*(range(v-3,v+4) for v in y)) if z[0]<=z[1]<=z[2])
+        assert lo==example==hi
+    assert optimum([(1,1),(0,1)],True)==F(1,2)
+    assert optimum([(1,1),(0,1)],False)==1
+    assert optimum([(-1,1),(-1,1)],True)==0
 
 
 def main(root):
+    self_test()
     bank,ids = examples(root)
     def variants(tags):
         return list(product(*[(d,ALT[d]) if d in ALT else (d,) for d in tags]))
@@ -226,9 +334,14 @@ def main(root):
     assert [sum(len(bank[d]) for d in tags) for tags in
             (train[0],tests[0],train[-1],tests[-1])]==[490,110,465,67]
     for sub in (False,True):
-        panels,split = zip(*(certify(bank,ids,a,b,sub) for a,b in product(train,tests)))
+        panels,split,counts,examples_seen = zip(*(certify(bank,ids,a,b,sub) for a,b in product(train,tests)))
         assert len(panels)==128
         print('exclude known wearers',sub)
+        print('fewest fifth or suffix changes',counts[0],Counter(counts))
+        l,h,(line,p,room),rank = examples_seen[0]
+        print('single fifth primary',float(l),float(h),line,p,'room',float(room),'fixed',rank)
+        print('range',float(min(v[0] for v in examples_seen)),float(max(v[1] for v in examples_seen)),
+              'lines',Counter(v[2][0] for v in examples_seen),'fixed',Counter(v[3] for v in examples_seen))
         for k,name in enumerate(['full','box seconds','third','fourth','fifth',*LEVELS]):
             intervals = [(v[2*k],v[2*k+1]) for v in panels]
             assert all(l<=h for l,h in intervals)
