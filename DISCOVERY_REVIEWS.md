@@ -2314,6 +2314,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#44](https://github.com/DenisSergeevitch/whales2human/pull/44). No discovery changed. In the [Watkins benchmark](discoveries/watkins-pace.md), the constant training median gave the lowest error at 33.58 ms. The timing rule gained 5.62 ms over last-gap persistence, short of the planned threshold. Both fitted rules failed on the [Balearic subset](discoveries/balearic-pace.md). Review found a copied block in that subset: 136 scored rows represent 126 distinct records, and dropping the second copy post hoc leaves both failures unchanged.*
 
+*2026-12-22 · [#1318](https://github.com/DenisSergeevitch/whales2human/pull/1318) · @aaomelchenko. No discovery changed. [Known crop boundaries](theories/current/margin-count.md) helped count peaks on one tag without testing a listener.*
+
 *Reviewed 2026-12-22 ([#1319](https://github.com/DenisSergeevitch/whales2human/pull/1319)). [W04](discoveries/fourth-click.md) is qualified and its counts are unchanged. Sharp sevens on other Caribbean dates [follow the late rhythm](discoveries/fourth-click-tail-transfer.md) of the Dominica development calls (.080 against a limit of .122), which argues against accidental merges as their main source. Mild sevens share it. The calls are unlike ordinary merges and not clearly separated from intact calls of similar tempo (about 24% of sets as close, post hoc). Four of ten birth rows do not fit. Same population, and no progress check is claimed.*
 
 *Reviewed 2026-12-22 in [#1308](https://github.com/DenisSergeevitch/whales2human/pull/1308). No discovery changed. [T03](theories/failed/extra-mark.md) refutes automatic erasure in a synthetic insertion test. It does not establish any real boundary error.*
@@ -2484,6 +2486,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1492](https://github.com/DenisSergeevitch/whales2human/pull/1492). No discovery changed. [A whale's own feeding](theories/failed/feed-and-stay.md) did not tell how much longer it stays down: +0.24 min per buzz, p .085, on 185 reused hunts, and +0.03 with depth and the first buzz held. No progress check moved.*
 
 *Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
+*2026-12-22 · T02, @aaomelchenko, [#1270](https://github.com/DenisSergeevitch/whales2human/pull/1270). No discovery changed. [Gap magnitude](theories/failed/gap-size.md) missed the forecast margin on reused dates. The [boundary and encounter checks](theories/failed/gap-size-checks.md) also missed the margin.*
 
 *Reviewed 2026-12-22 in [#1546](https://github.com/DenisSergeevitch/whales2human/pull/1546). No discovery changed. [Joint departures after tagging](theories/current/after-tagging.md) asks whether companions leave the surface together only as a first reaction to the tags. From hour 3 on there are 6 joint departures against 0.8 by chance (p .0009), as many as in the first three hours. They outlast the first hours. The boat is not ruled out and no signal is claimed. No progress check moves.*
 
@@ -2531,4 +2534,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#784](https://github.com/DenisSergeevitch/whales2human/pull/784). No discovery changed. [T-784 Depth surprise](theories/failed/depth-surprise.md) missed its forecast target despite three small gains on four dates.*
 
 *Reviewed 2026-12-21 in [#792](https://github.com/DenisSergeevitch/whales2human/pull/792). No discovery changed. [T-792 Depth peer](theories/failed/depth-peer.md) is inconclusive after the March clock correction. Only 28 blocks remain, below 50.*
+
+*Reviewed 2026-12-21 in [#799](https://github.com/DenisSergeevitch/whales2human/pull/799). No discovery changed. [T-799 Marked gaps](theories/failed/marked-break.md) found no consistent warning of a long interval on the other tag.*
+*Reviewed 2026-12-21 in [#825](https://github.com/DenisSergeevitch/whales2human/pull/825). No discovery changed. [T-825 Hidden returns](theories/failed/hidden-return.md) found inadequate sensitivity at full sample rate.*
+
+*Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
 
