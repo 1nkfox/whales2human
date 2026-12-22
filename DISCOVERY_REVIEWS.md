@@ -1460,6 +1460,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#1009](https://github.com/DenisSergeevitch/whales2human/pull/1009). No discovery changed. [Fifth peaks](theories/failed/fifth-owner.md) show no stable gain from averaging four spectra. Only four pairs on 23 May avoid PCM rails.*
 *Reviewed 2026-12-21 in [#1022](https://github.com/DenisSergeevitch/whales2human/pull/1022). No discovery changed. [Missing marks](theories/current/hidden-dates.md) tests deliberately masked annotations. The mixed-date losses challenge reconstruction, with no evidence about actual omissions or responses.*
 *Reviewed 2026-12-21 in [#1023](https://github.com/DenisSergeevitch/whales2human/pull/1023). No discovery changed. [Waveform orientation](theories/current/wave-arrow.md) uses a synthetic alternative on two reused dates. Gains fail the uncertainty check.*
+*Reviewed 2026-12-21 in [#1024](https://github.com/DenisSergeevitch/whales2human/pull/1024). No discovery changed. All [turn displacement](theories/failed/turn-displacement.md) forecasts lost to zero correction on the three panels.*
 
 2026-12-22 · @weals-theater · [#817](https://github.com/DenisSergeevitch/whales2human/pull/817). No discovery changed. [T-817](theories/current/coda-817.md) The descriptive ordering survives, but it cannot distinguish continuous trends from blocks. No new listener evidence.
 

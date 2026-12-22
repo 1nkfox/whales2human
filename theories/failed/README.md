@@ -521,5 +521,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1007 · Tempo midpoints](tempo-midpoint.md) | The opening midpoint beat both endpoints in 15 of 80 earlier turns and zero of 34 May turns. | Check the tendency to repeat a gap in new localized exchanges. |
 | [T-1009 · Matching fifth peaks](fifth-owner.md) | On 23 May the fourth click alone matched 52/52 pairs versus 49/52 for the four-click average. | Test unclipped paths. Only four pairs that day avoided PCM rails. |
 | [T-1012 · Gulf dive order](gulf-dive-order.md) | Five dives rank first by depth changes but the gap to a swap is 1.29 m vs 1.71 m required. Zero change predicts the figure better. | Check local time shifts and the best wrong assignment, including swaps. |
+| [T-1024 · Turn displacement](turn-displacement.md) | Predicting zero correction beat all 16 forecasts on the earlier panel and both May dates. | Estimate duration recurrence from localized calls on fresh dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
