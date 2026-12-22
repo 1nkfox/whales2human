@@ -8,7 +8,13 @@
 
 [T-1685](https://github.com/DenisSergeevitch/whales2human/pull/1685) found that the calls of one clan with the same number of clicks resemble each other. That could be a list of like calls, learned one by one. Or it could be a manner of clicking that shapes every call. A manner must carry over to lengths that were not used to learn it. Then a whale could place a stranger by a call it has never heard before.
 
+## What was known before
+
+That clans have a manner of clicking is not our discovery. [Leitão and colleagues 2025](https://doi.org/10.7554/elife.96362.3) describe a *vocal style* inside the calls, from the order of short and long gaps, and find that it sorts whales into the known clans in the Pacific and the Atlantic. What we add: the plain speed of a clan carries over to calls with another number of clicks, a frozen prediction of this in Caribbean groups, no such carry-over for families of one clan, and the hold between eras. We have not found these four in the papers we know. That is no proof that nobody has shown them.
+
 ## Result
+
+The *bands* on this page are the observed r plus and minus the reach of 95% of the renamed sets. They show how far chance alone moves r. They are no confidence intervals.
 
 Calls of 4 to 10 clicks. The dates of every clan are split into two halves that share no day. The value of a clan at one number of clicks in half A is compared with its value at *another* number of clicks in half B. The comparison gives the clans of half B each other's names, all 5,040 orders. So clans are the unit, and seven are few.
 
