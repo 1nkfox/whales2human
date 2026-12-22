@@ -34958,3 +34958,28 @@ earlier update, best and worst gains per link, X and Y gains, best
 stretch and date gains. Check .3572597 history, .3639700 update,
 .0412220 best per link and zero changed truncation decisions.
 
+## T-1372 Sonar clearance
+
+[Plan](sonar-clearance-plan.md) · [Report](../theories/failed/sonar-clearance.md) ·
+[Forecast](sonar_clearance.py) · [Motion checks](sonar_clearance_check.py)
+
+Use the [T-505 staging instructions](#t-505-norwegian-pressure-time)
+for S429C f35af43 and S160W 0a36e4c in an external directory D.
+Use Python 3.14 with numpy 2.5.5 and rdata 1.1.0. No manual event
+selection. Keep assertions enabled and run from the repository root.
+
+```sh
+python3 -I experiments/sonar_clearance.py "$D" "$D/clear.csv"
+python3 -I experiments/sonar_clearance_check.py "$D" "$D/clear.csv"
+```
+
+Expect rdata POSIX warnings as in #505. The first script verifies
+both hashes and writes private run numbers, minute row locators,
+predictions and targets for every case. Expect 50 stretches and
+26 forecasts. Errors in metres are 42.03666 history, 36.88876 away,
+80.32335 hold, 48.19050 toward, 40.59705 shifted, 45.79542 prior
+and 43.80826 prior away. The check verifies the pressure file,
+recomputes the first two errors and prints full speed 19.982872,
+full speed plus away 20.561536, always up 37.824262 and continuing
+direction 35.350297. Expect 24 unique substitute minutes.
+
