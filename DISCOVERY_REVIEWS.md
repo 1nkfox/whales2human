@@ -380,3 +380,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#329](https://github.com/DenisSergeevitch/whales2human/pull/329). No discovery changed. [Regional gap order](theories/failed/dialect-turn.md) raised error for a second whale's turning. W03 concerns arrival order and W04 concerns call length.*
 
+*Reviewed 2026-12-20 in [#330](https://github.com/DenisSergeevitch/whales2human/pull/330). No discovery changed. [T-330](theories/failed/end-decoys.md) finds three disjoint wins and leaves the T-246 question open.*
+

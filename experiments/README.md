@@ -6780,3 +6780,32 @@ squared log errors and subset flags. A larger second loss is a miss.
 On 103a the gain with scores zeroed should be .01223684 vs .01242189
 as recorded. The two fixed-fit rotation lists include the original first.
 
+## T-330 Buzz ending comparisons
+
+[Plan](end-decoys-plan.md) · [Results](../theories/failed/end-decoys.md)
+
+Save [S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables) outside
+the checkout. From the root with Python 3.11+ and no extra packages, run
+
+```sh
+python -m experiments.end_decoys ../sheet.zip --rows
+```
+
+Reuse [T-246](buzz_ends.py) for the checksum, CSV reader, clocks
+and nominal comparison. Only btab enters the shifted decisions.
+Expect 387234724 of 1910641056 disjoint scores at least three.
+Setting lines give date code, translated tag, signed seconds and
+interior margin. Trio lines give the fixed tag and shift for the
+alphabetically first remaining tag with its opposite for the other.
+Both end with decisions, outcome ties, raw wins and losses, disjoint
+wins and losses, counts also excluding positive-length window overlap,
+and maximum disjoint comparisons ignoring direction. Witness lines
+give B/A/age with the positive cue first. Tail lines give margin,
+score type, dates, observed score, hits, total and fraction.
+
+A separate local check parsed decimal btab times, located B decisions
+from each A interval by binary search and enumerated compatible subsets
+directly. It matched the counts for all 3,794 original shifts and
+726 extra trio shifts, the primary total and the no-loss and opportunity
+counts. No manual pairing.
+

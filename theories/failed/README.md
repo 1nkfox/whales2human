@@ -140,5 +140,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-322 Contact clock](contact-clock.md) | Only seven of 16 fast forecasts remained fast throughout ±2 s. | Synchronize video and sound independently. |
 | [T-325 · Paired stay-down](paired-stay.md) | After 8 fast openings by an identified caller, the other tagged whale stayed down 8 times. Its own descent already explained 10 of 12 cases (stratified p = 0.25). | Find recipients that are not yet descending when the call arrives. |
 | [T-329 · A local rhythm predicts more turning](dialect-turn.md) | Adding gap order raised five-second error on four of seven dates. Nearly all the later gain survived masking it. | Require both orders in each community and compare movement before arrival. |
+| [T-330 Disjoint endings](end-decoys.md) | Three disjoint wins. Shifted scores tied or beat three in 20.27% of combinations. | Test unanimity prospectively on new pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
