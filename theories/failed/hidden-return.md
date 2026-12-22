@@ -25,8 +25,10 @@ Keep the [parent detector](../../experiments/hawaii_pace.py), including
 its short and long lag screens, three-click histories, separation
 and shifted-copy veto. In October 3,179 six-phone candidates lost
 494 to rivals and 94 to geometry. Of 2,591 retained arrivals, 88
-were near edges, 1,130 lacked B history, two lacked A, three looked
+were near edges, 1,130 lacked B history, 27 lacked A, three looked
 like copies, one return had started and 78 had no detected return.
+The previous count of two omitted 25 searches that exited at the
+one-second cutoff. We now count those exits as missing A too.
 Among 1,264 scored returns, 197 exceeded 1.5 times B's mean interval.
 All 197 passed the timing guards. The full-rate check uses no new
 recordings. Its reference returns come from the parent detector and
@@ -76,5 +78,5 @@ Minute omissions cannot establish between-encounter uncertainty.
 
 Codex separately enumerated first-phone maxima and used explicit
 centered waveform matrices to verify all 985 window results from
-the FLAC files. Next validate peak selection against marked arrivals
+the FLAC files. Next validate both peak selection and lag checks against marked arrivals
 in separate recordings before testing any timing gain.
