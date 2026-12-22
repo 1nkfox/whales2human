@@ -34,3 +34,22 @@ A separate calculation will use the input files, reconstruct the
 clock with the future removed, then check every primary outcome,
 probability and training cutoff, including the first-order conditions
 of the penalized fits.
+
+## Move issue time one second earlier
+
+The separate peaks still helped after adding age bands. All 121
+switches had at least one second since the preceding marked start.
+The S04 comparison did not lower overall loss. Before scoring a
+longer lead, keep the same rule but move the target and both candidate
+grids one second later relative to the decision. Now the next start
+must be 1.25 to under 2.25 s ahead with follow-up through 3.25 s.
+Any intervening start counts against the forecast. Refit on the same
+early dates and report later S19A and May separately. Compare the
+two issue times again on identical target opportunities, matching
+excerpt and target times and requiring the same two known roles.
+That intersection uses later eligibility retrospectively.
+
+Also compare the original alarms at the same budget as activity,
+ranking all scored ticks by their probability of any switch without
+using actual outcomes. This ranking is descriptive. Keep the original
+thresholds and conclusions. These checks use previously scored dates.
