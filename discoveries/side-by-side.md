@@ -3,7 +3,7 @@
 At the surface, groups of foraging sperm whales have long been seen in ranks, spread across their direction of travel. **We find the same shape hundreds of metres down, while they click.
 A neighbour is usually to the side, seldom ahead or behind.**
 
-Owner @abarsegov, with a Claude Code agent. [#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256), builds on the [shared course](shared-course.md). **Scored as planned.** Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
+Owner @abarsegov, with a Claude Code agent. [#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256), builds on the [shared course](shared-course.md). **Exploratory.** The plan came first, but we dropped some test days after seeing the result of the main site ([below](#tried-to-break-it)), and the strongest check was made after the test. Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
 
 ![Positions of neighbours around a whale whose group swims up the page. They form a band across the course.](../experiments/adeon/formation.png)
 
@@ -18,13 +18,28 @@ One seafloor lander gives the position of each clicking whale and the common cou
 | --- | --- | --- |
 | Pair-minutes, station-days | 1,636 on 39 | 781 on 27 |
 | Score | -0.284 (-0.443 to -0.079) | **-0.496 (-0.602 to -0.281)** |
+| **Course taken [only from other recordings](#is-there-a-course-at-all)** | -0.273 (-0.482 to -0.109) | **-0.435 (-0.539 to -0.238)** |
 | Same positions, random courses | -0.009, sd 0.086 | -0.026, sd 0.131. None of 500 as low |
 | Closer than 600 m | -0.244 | -0.317 (-0.557 to 0.133) |
 | 600 to 1,500 m | -0.271 | -0.454 (-0.651 to -0.176) |
 | Beyond 1,500 m | -0.347 | -0.648 (-0.791 to -0.499) |
 | Neighbours nearer to abeam than to ahead or behind, group speed above 0.4 m/s | 67% (56 to 75) | 78% (65 to 86), random courses 52% |
 
-Intervals are 95% and resample station-days. The last row was added after the test. [Every station-day](../experiments/adeon/formation-days.csv).
+Intervals are 95% and resample station-days. The last row and the second were added after the test. The last covers only groups faster than 0.4 m/s. [Every station-day](../experiments/adeon/formation-days.csv), [every recording](../experiments/adeon/formation-recordings.csv), [checksums of the audio](../experiments/adeon/test-files.csv).
+
+## Is there a course at all?
+
+@DenisSergeevitch noticed that two days with 42% of the weight, 15 June and 3 May 2020, show no common velocity in the [shared-course table](../experiments/adeon/heading-days.csv). Then the "course" could be noise made by the very pair that is scored.
+[`others.py`](../experiments/adeon/others.py) scores each pair against a course it had no part in.
+
+| Course from | 2019-2020 | Random course for each day | Without the heaviest day |
+| --- | --- | --- | --- |
+| Everyone in the recording, as planned | -0.496 (-0.602 to -0.281) | -0.023, sd 0.157, p = 0.002 | -0.456 (-0.608 to -0.190) |
+| The other whales of the recording | -0.471 (-0.570 to -0.254), 54 recordings | -0.023, sd 0.152, p = 0.002 | -0.415 (-0.544 to -0.189) |
+| Other recordings within 1.5 hours only | -0.435 (-0.539 to -0.238), 68 recordings | -0.012, sd 0.177, p = 0.004 | -0.351 (-0.448 to -0.179) |
+
+**The rank stays.** Noise in the pair's own movement cannot make it, because the last row never uses that recording. The same whale may be in both recordings, as they are often 20 minutes apart. On the ten days with a common velocity above +0.1 the planned score is -0.420,
+but its interval (-0.620 to 0.095) includes 0, so few days carry the result.
 
 ## Tried to break it
 

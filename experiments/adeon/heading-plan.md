@@ -103,3 +103,8 @@ make the present neighbours useless. [`earlier.py`](earlier.py) adds that course
 
 Parts 1 to 4 are met. In part 3 the interval at 24-48 h ends at 0.163, below the 0.173 of part 1, by a small margin. The second question got **no verdict**: the four deployments gave no forecast with both neighbours and an earlier recording.
 [Results and weak points](../../discoveries/shared-course.md).
+
+## Fault found after scoring, 2026-12-22
+
+The forecast of part 2 was not blind to the future. Bearings are running medians of 15 clicks and reach a few seconds past the forecast time. The range uses 60 s on both sides of a window.
+[`strict.py`](strict.py) removes both. Gain 4.8% (-0.3 to 8.2) instead of 7.3% (3.1 to 9.7). **Under the rule of part 2 that is a miss, so part 2 counts as not confirmed.** Parts 1, 3 and 4 contain no forecast.

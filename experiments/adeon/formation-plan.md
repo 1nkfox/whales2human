@@ -51,3 +51,6 @@ A rank says nothing about whether calls maintain it.
 
 BLE AMAR705, SAV AMAR679, WIL AMAR532 and CHB AMAR706 entered, VAC, HAT and JAX did not ([table](heading-plan.md#outcome-2026-12-22)). Score -0.496 (-0.602 to -0.281), random courses -0.026, sd 0.131, none of 500 as low.
 **Abreast** by the decision above. [Results and weak points](../../discoveries/side-by-side.md).
+
+**Read it as exploratory.** The second change above was made after the main site had been scored and moved its -0.371 to a pooled -0.496. The condition "the course must exist first" was met by the pooled test of the heading plan, not day by day.
+[`others.py`](others.py) was added on 2026-12-22 for that reason.
