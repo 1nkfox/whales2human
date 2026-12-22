@@ -190,10 +190,86 @@ def run(audio,group,rows):
         print('rows',aa[1],bb[1],int(full[j]),*order,round(joint[j,0]-max(joint[j,1:]),7))
 
 
+def panel(data):
+    true = data[...,0]
+    return np.stack((true,
+                     true-data[...,1:].mean(axis=-1),
+                     true-data[...,1:].max(axis=-1),
+                     (true>=data.max(axis=-1)-1e-12)/
+                     (data>=data.max(axis=-1,keepdims=True)-1e-12).sum(axis=-1)),axis=-1)
+
+
+def contrast(v):
+    assert v.ndim==3 and v.shape[0]==v.shape[1]
+    n = len(v)
+    diag = np.arange(n)
+    means = np.stack([v[diag,(diag+i)%n].mean(axis=0) for i in range(n)])
+    centered = v-v.mean(axis=0,keepdims=True)-v.mean(axis=1,keepdims=True)+v.mean(axis=(0,1))
+    interaction = centered[diag,diag].mean(axis=0)
+    assert np.allclose(interaction,(means[0]-means[1:].mean(axis=0))*(n-1)/n)
+    return interaction,means[0]-means[1:].mean(axis=0),1+(means[1:]>=means[0]).sum(axis=0)
+
+
+def grid(audio,group,rows):
+    shifts = np.arange(-40,41,4)
+    narrow = np.arange(-2,3)
+    fs = FS//1000
+    use = [xy for xy in group if all(t[0]>=40*fs and t[2]+44*fs<=len(audio[name])
+                                     for name,_,t in xy)]
+    print('grid cases',len(use),flush=True)
+    by = {}
+    contaminated = []
+    for z in sorted(set(shifts)|set(narrow)):
+        by[z] = spectrum(snippets(audio,use,int(z*fs)))
+    for z in shifts:
+        contaminated.append([any(-2*fs<=v-u-z*fs<6*fs for name,i,t in pair
+                                for other,k,ts in rows if other==name and k!=i
+                                for u in t[:3] for v in ts) for pair in use])
+    good = ~np.any(contaminated,axis=0)
+    print('common grid, marks from other series, retained',np.sum(contaminated,axis=1).tolist(),int(sum(good)))
+    def score(i,j):
+        return np.stack([panel(s) for s in phase(by[i][0],by[j][1])])
+    full = np.array([[score(i,j) for j in shifts] for i in shifts])
+    area = np.array([[score(i,j) for j in narrow] for i in narrow])
+    # Offsets on tag A, tag B, method, call, metric.
+    assert full.shape==(21,21,2,len(use),4)
+    assert np.allclose(full[10,10],area[2,2])
+    for name,idx in [('all',np.ones(len(use),dtype=bool)),('clear',good)]:
+        if not sum(idx):
+            continue
+        v = full[:,:,:,idx,:].mean(axis=3)
+        for k in (0,1):
+            table = v[:,:,k,:]
+            trace = table[np.arange(21),np.arange(21)]
+            print(name,k,'diagonal mean margin',trace[:,1].round(5).tolist())
+            print(name,k,'diagonal exact',np.round(trace[:,3]*sum(idx),4).tolist())
+            for subset in (np.ones(21,dtype=bool),abs(shifts)>8):
+                out = contrast(table[subset][:,subset])
+                print('matched bins',int(sum(subset)),'interaction gap rank',
+                      *[r.round(6).tolist() for r in out])
+            vals = np.stack([trace[j:j+3].mean(axis=0) for j in range(19)])
+            other = vals[abs(np.arange(19)-9)>=3]
+            print('center minus best disjoint', (vals[9]-other.max(axis=0)).round(6).tolist())
+            gains = []
+            for h in np.where(idx)[0]:
+                leave = idx.copy()
+                leave[h] = False
+                if leave.any():
+                    gains.append(contrast(full[:,:,k,leave,:].mean(axis=2))[0][1])
+            if gains:
+                print('omission range, margin interaction',min(gains),max(gains))
+    print('joint margin narrow')
+    print(area[:,:,0,:,1].mean(axis=-1).round(5))
+    print('full joint mean margin')
+    for row in full[:,:,0,:,1].mean(axis=-1):
+        print(' '.join(format(v,'.6f') for v in row))
+
+
 def main():
     parser = ArgumentParser()
     parser.add_argument('data',type=Path)
     parser.add_argument('--decoder',type=Path,required=True)
+    parser.add_argument('--grid',action='store_true')
     opt = parser.parse_args()
     test()
     selected,rows,pins = roster(opt)
@@ -202,7 +278,7 @@ def main():
         for xy in group:
             assert all(x[2][0]>=30 and x[2][2]+1680<=len(audio[x[0]]) for x in xy)
         print('complete windows',len(group))
-        run(audio,group,rows)
+        (grid if opt.grid else run)(audio,group,rows)
 
 
 if __name__=='__main__':
