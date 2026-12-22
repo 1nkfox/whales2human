@@ -86,8 +86,8 @@ Removing collisions where several 384 tracks selected the same 705
 track left 483, 17, 9 and 80 respectively. Six repeat selections
 occurred on Oct 30. None of the 92 lags was within 5 ms of a search
 edge. Median absolute lag change for 46 adjacent same-track pairs
-was 1 ms. An independent brute-force implementation confirmed both
-time ranges, the screen and the guarded counts.
+was 1 ms. [Derived timing tables](id-twoarrays-replay.md#timing-audit-without-recordings)
+allow replay without the original recordings.
 
 ## Limits
 

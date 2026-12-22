@@ -109,3 +109,33 @@ done
 
 With --extra all twelve pairs are scored in both modes. None supplied
 the coarse timing correction.
+
+## Timing audit without recordings
+
+[Main marks](id-twoarrays-main-marks.tsv) · [Automatic-only marks](id-twoarrays-extra-marks.tsv) · [Exporter and reader](id_twoarrays_marks.py)
+
+These tables contain detector outputs only from the [ADEON recordings](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
+credited above. The main panel contains 74,353 marks in 40 files.
+The extra panel contains 9,073 marks in 24 files, five empty.
+Each row gives a recording, file-local track and comma-separated
+integer sample increments since the preceding mark on that track,
+starting at sample zero. Sum cumulatively and divide by 16,000 for
+elapsed seconds before any clock correction. Dashes mark empty files.
+No waveforms or verified individual IDs are included.
+
+With a new output directory, run the following. Substitute the rebuilt
+folders in the other scoring commands to check guards, clock search
+and specificity. This verifies scoring conditional on extracted
+tracks. Confirming the extraction still requires the source audio.
+
+```sh
+python3 -IB experiments/id_twoarrays_marks.py read ../audit1600
+python3 -IB experiments/id_twoarrays.py ../audit1600/twoarrays --transfer
+python3 -IB experiments/id_twoarrays.py ../audit1600/twoarrays-extra --extra --transfer
+```
+
+To regenerate the two tables from both audio extractions, run
+`python3 -IB experiments/id_twoarrays_marks.py export ../inputs`.
+Export checks exact equality of every restored time and label with
+the extraction caches. All eight nominal and corrected score runs
+with and without the guard reproduced their committed output blocks.
