@@ -56,3 +56,19 @@ and B may already be preparing the call. The estimand is conditional
 on an annotated return. Record observed spans, not continuous coverage.
 Independent recount of primary pairs required. Run python -I
 experiments/return_identity.py ../whales2human-inputs --rows.
+
+## After the primary score
+
+Raw 94/170 vs 642/1031. Conditional difference -7.89 points across
+ten dates, early -13.14 and later zero. This retires the directional
+prediction as specified. The next-label rotation also went negative.
+Do not interpret the opposite direction as a discovery. Check whether
+the conditional difference comes from failing to repeat an existing
+1+1+3 or from reduced adoption. Split the original strata by previous
+B flag. Compare generic exact-type persistence (same guy_coda_type as
+previous B), keeping current strata, then fixing previous exact B type.
+Count informative dates, leave out the truncated sw061b00 REC, require a
+previous B within the same 60 s also before the prior B with identical
+previous type (longer run), and inspect contrary locators. Separately
+match time since A ended in bands [.25,1), [1,3), [3,10), [10,infinity).
+These are exploratory checks on used dates; no additional decision rule.
