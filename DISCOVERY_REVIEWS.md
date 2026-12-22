@@ -1149,3 +1149,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#954](https://github.com/DenisSergeevitch/whales2human/pull/954). No discovery changed. [Last-quarter timing](theories/failed/rear-transfer.md) lost to no change on earlier data and on both May dates.*
 
+*Reviewed 2026-12-21 in [#957](https://github.com/DenisSergeevitch/whales2human/pull/957). No discovery changed. [T-957 · Assigning two pulse estimates](theories/failed/pulse-pairs.md) found a small, uncertain advantage on a masked measurement task. No biological or listener outcome.*
+

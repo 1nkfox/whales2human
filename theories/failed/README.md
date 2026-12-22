@@ -388,5 +388,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-945 · Holding out wearers](wearer-transfer.md) | At fixed model weights the order average edged the first gap on 46 alternate windows. | The ranking reverses with one example per earlier wearer call. |
 | [T-951 · Spectra and gap pairs](duet-shape.md) | Nearest-pair cue lost to timing controls, angle cue to a median. | Require fresh dates with independent role assignments. |
 | [T-954 · Last-quarter timing](rear-transfer.md) | No change beat the cue on ten of twelve earlier dates and both May dates. | Test fresh encounters with longer calls and controls for the final gap. |
+| [T-957 · Assigning two pulse estimates](pulse-pairs.md) | A sum of two estimates gained 1.21 percentage points over flanking values, below five. | Retire the five-point claim. Compare estimates with independent blinded waveform readings. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

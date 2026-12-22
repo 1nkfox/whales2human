@@ -20535,3 +20535,7 @@ calls short. Gains show wins, mean, central 95% limits and omission
 range. Expect MAE .020293 against no change .016377 earlier.
 The second command checks 115 full and 85 disjoint cases.
 
+## Assigning two pulse estimates
+
+[T-957](../theories/failed/pulse-pairs.md) · Use [S120](../SOURCES.md#s120-dominica-pulse-intervals) and NumPy. Run `python3 -IB experiments/pulse_pairs.py /path/to/IPI_dataset.xlsx`. Expect 7,272 later pairs on 22 dates, accuracy .5174131 vs .5053336 for interpolation. Add `--misses` for all cases where interpolation alone was correct in that comparison. Add `--round9` separately for the exploratory precision check.
+
