@@ -1,8 +1,8 @@
 # Inconclusive: only three paired coda-contour observations before a shallow exit
 
-Owner @hey-dmitri with ChatGPT · exploratory T01/T02 follow-up · [PR #1039](https://github.com/DenisSergeevitch/whales2human/pull/1039) (draft, coverage inconclusive). [Frozen plan](../../experiments/coda-exit-contour-plan.md), [plan commit](https://github.com/hey-dmitri/whales2human/commit/53b5203b7fe28b5e7530a0c33eee6cbc99ecdd43) preserved before joining the acoustic and pressure indexes.
+Owner @hey-dmitri with ChatGPT · exploratory T01/T02 follow-up · [PR #1039](https://github.com/DenisSergeevitch/whales2human/pull/1039) (coverage inconclusive). [Frozen plan](../../experiments/coda-exit-contour-plan.md), [plan commit](https://github.com/hey-dmitri/whales2human/commit/53b5203b7fe28b5e7530a0c33eee6cbc99ecdd43) preserved before joining the acoustic and pressure indexes.
 
-**Only 3 of 85 suitable pressure-defined exit windows on seven development dates supplied a complete incoming role-2 coda prefix in both planned intervals. None supplied independently attributed corresponding calls on a second tag for both intervals.** No model was fitted: the frozen minimum was 10 paired windows on four dates. This is an evidence/coverage result, not a negative prediction score or evidence that these other whales did not call.
+**Only 3 of 85 suitable pressure-defined exit windows on seven development dates supplied a complete incoming role-2 coda prefix in both planned intervals. Two pairs cannot be checked on a second tag because S01 has only 061b on that date; the sole testable pair linked only its far call.** No model was fitted: the frozen minimum was 10 paired windows on four dates. This is an evidence/coverage result, not a negative prediction score or evidence that these other whales did not call.
 
 ## What we tested
 
@@ -25,12 +25,16 @@ Of 134 indexed windows, 45 were out of scope and four of 89 development windows 
 
 | Pressure window | Far / near S01 row | Fifth click before crossing, seconds (far / near) | Fourth gap ratio, far / near | Both linked to same alternate focal tag? |
 | --- | --- | --- | --- | --- |
-| R035 | 781 / 793 | 35.235 / 9.715 | .54035 / .43764 | No alternate wearer confirmed |
-| R036 | 921 / 935 | 37.078 / 7.670 | .65823 / .49953 | No alternate wearer confirmed |
+| R035 | 781 / 793 | 35.235 / 9.715 | .54035 / .43764 | Not testable, one tag |
+| R036 | 921 / 935 | 37.078 / 7.670 | .65823 / .49953 | Not testable, one tag |
 | R087 | 2498 / 2507 | 37.106 / 11.629 | .54717 / .50019 | Far links to 090a; near lacks clean link |
 
-All three ratios decreased rather than increased. These three observations cannot establish an opposite effect either. Cross-tag prefix-offset screening detected unique one-second modes on 078a/c (11 matches), 090a/b (188), 119a/b (74); only one of these six selected prefixes linked cleanly to the other focal tag. No pair passed stronger caller attribution. The local role-2 label is not an independently established individual.
+All three ratios decreased rather than increased. These three observations cannot establish an opposite effect either. Cross-tag prefix-offset screening detected unique one-second modes on 078a/c (11 matches), 090a/b (188), 119a/b (74); Only the R087 pair could be tested (one clean far link, no clean near link); R035 and R036 are not testable, one tag. Thus no pair establishes both callers, but two are unavailable for the check rather than failed matches. The local role-2 label is not an independently established individual.
 The index lacks sensor motion history and is conditioned on a known future pressure exit, so the intended classification is retrospective; a successful fit would not demonstrate a real-time recipient movement forecast or distinguish shared motion. The primary models are included for reproducibility but never fitted under the frozen requirement. Do not select different windows or widen the margins after seeing this result.
+
+## Prior movement (post-plan review evidence)
+
+[@abarsegov's frozen check and replay](https://github.com/abarsegov/whales2human/blob/33fb576bb7bc43a058ecbd37c5d8cb450051512f/experiments/contour-motion.md), added after our plan and results, compared median depth over adjacent 5 s intervals ending 1 s before the first near-cue click. The three net changes for rows 793, 935 and 2507 were +1.30, −0.98 and +2.01 m (positive deeper). The [maintainer's independent original-pressure check](https://github.com/DenisSergeevitch/whales2human/pull/1039#pullrequestreview-6453537919) gave +1.30, −0.95 and +2.03 m. Two of three were already moving deeper before the near cue. This is cited external review evidence, not a new sensor analysis by us; it strengthens the prior-movement rival and does not change the frozen support verdict or establish exact turn onset.
 
 ## Source and replay
 
