@@ -47,7 +47,7 @@ def timing(a):
     late = not marks or marks[0]>deadline
     g = deadline if late else marks[0]
     waits = tuple(min(H,(marks[i]-g)*Q) if i<len(marks) else H for i in (1,2,3))
-    return g,late,waits
+    return g,late,waits,tuple(i>=len(marks) for i in (1,2,3))
 
 
 def examples(root):
@@ -85,10 +85,10 @@ def examples(root):
                      and z[2]<=t-T//2),key=lambda z:(z[2],z[1]),default=None)
             if not a or (b[5]==a[5] and all(abs(x-y)<T//500 for x,y in zip(b[6],a[6]))):
                 continue
-            g0,late0,o = b[7]
-            g,late,y = v[7]
+            g0,late0,o,_ = b[7]
+            g,late,y,missing = v[7]
             k = 3 if late0 or late else (0 if g*5<g0*4 else 2 if g*4>g0*5 else 1)
-            terms = bracket(o,a[7][2],y,g,g0,k==3) if tag[:3] in {u[:3] for u in LATE} else ()
+            terms = bracket(o,a[7][2],y,g,g0,k==3,missing) if tag[:3] in {u[:3] for u in LATE} else ()
             bank[tag].append((b[4],k,v[4]==b[4],terms))
     return bank,ids
 
@@ -109,7 +109,7 @@ def ordered(a,y,pace,eps):
     return tuple(map(max,zip(*votes)))
 
 
-def bracket(o,a,y,g,g0,timeout):
+def bracket(o,a,y,g,g0,timeout,missing):
     n = Q if timeout else isqrt(g*Q**2//g0)
     m = n+int(not timeout and n*n*g0!=g*Q**2)
     assert timeout or n*n*g0<=g*Q**2<=m*m*g0
@@ -120,8 +120,18 @@ def bracket(o,a,y,g,g0,timeout):
     hi = sum(max(abs(l-x),abs(h-x)) for x,(l,h) in zip(a,pace))
     # Entries 0..3 are slope and the absolute-magnitude bounds. Three coordinate
     # intervals and five perturbation intervals follow.
-    return (*slope,lo,hi,*(v for pair in dims for v in pair),
-            *(q for u in LEVELS for q in ordered(a,y,pace,u*(S//1000000))))
+    out = [*slope,lo,hi,*(v for pair in dims for v in pair),
+           *(q for u in LEVELS for q in ordered(a,y,pace,u*(S//1000000)))]
+    for x,t,(l,h),absent in zip(a,y,pace,missing):
+        def square(z):
+            return max(0,l-z,z-h)**2,max(abs(z-l),abs(z-h))**2
+        assert h<H or l>=H, 'ambiguous cap'
+        s = product_limits(x,t,(l,h))
+        out.extend((*s,*square(x),*square(t),
+                    *(s if t<H else (0,0)),
+                    *(s if max(t,h,x)<H else (0,0)),
+                    int(absent),int(t==H and not absent)))
+    return tuple(out)
 
 
 def fitted(train):
@@ -136,6 +146,49 @@ def fitted(train):
         base = F(wins[group]+1,stats[group]+2)
         return (wins[kind,k]+5*base)/(stats[kind,k]+5)
     return p
+
+
+OFF = 10+2*len(LEVELS)
+
+
+def optimum(values,ordered):
+    # Maximize sum(2 A w - B w²) for 0 <= w <= 1, pooling violations if ordered.
+    # This maximization is increasing in A and decreasing in B.
+    def weight(a,b):
+        if a<=0:
+            return F(0)
+        return F(a,b) if a<b else F(1)
+    groups = []
+    for a,b in values:
+        groups.append((a,b))
+        while ordered and len(groups)>1 and weight(*groups[-2])>weight(*groups[-1]):
+            u,v = groups.pop()
+            c,d = groups.pop()
+            groups.append((u+c,v+d))
+    return sum((2*a-b*weight(a,b))*weight(a,b) for a,b in groups)
+
+
+def separate(score):
+    rows = [score[k] for k in sorted(score)]
+    ordered_gain = []
+    free_gain = []
+    baseline = []
+    censored = []
+    for j in range(3):
+        i = OFF+12*j
+        for group,order in ((ordered_gain,True),(free_gain,False)):
+            group.append([optimum(((r[i+k],r[i+3-k]) for r in rows),order) for k in (0,1)])
+        baseline.append([sum(r[i+4+k] for r in rows) for k in (0,1)])
+        for k in (6,8):
+            # Include only tails with remaining variation or a tie.
+            censored.append([max(sum(r[i+k+d] for r in rows[z:]) for z in range(len(rows)))
+                             for d in (0,1)])
+    output = []
+    for group in (ordered_gain,free_gain):
+        for which in ((0,),(1,),(2,),(0,1,2)):
+            output.append([sum(group[j][k] for j in which)/sum(baseline[j][1-k] for j in which)
+                           for k in (0,1)])
+    return output+censored
 
 
 def certify(bank,ids,training,testing,exclude):
@@ -162,7 +215,7 @@ def certify(bank,ids,training,testing,exclude):
         margins.append((F(lo,size),F(hi,size),F(-hi,b*S),F(-lo,a*S),
                         *(F(cumulative[j],size) for j in range(4,10+len(LEVELS)*2))))
     best = [min(v) if j in (2,3) else max(v) for j,v in enumerate(zip(*margins))]
-    return best
+    return best,separate(score)
 
 
 def main(root):
@@ -173,7 +226,7 @@ def main(root):
     assert [sum(len(bank[d]) for d in tags) for tags in
             (train[0],tests[0],train[-1],tests[-1])]==[490,110,465,67]
     for sub in (False,True):
-        panels = [certify(bank,ids,a,b,sub) for a,b in product(train,tests)]
+        panels,split = zip(*(certify(bank,ids,a,b,sub) for a,b in product(train,tests)))
         assert len(panels)==128
         print('exclude known wearers',sub)
         for k,name in enumerate(['full','box seconds','third','fourth','fifth',*LEVELS]):
@@ -183,6 +236,22 @@ def main(root):
                   'range',float(min(l for l,h in intervals)),float(max(h for l,h in intervals)),
                   'positive',sum(l>0 for l,h in intervals),
                   'uncertain',sum(l<=0<=h and (l or h)!=0 for l,h in intervals))
+        for j,vals in enumerate(zip(*split)):
+            assert all(l<=h for l,h in vals)
+            pos = sum(l>0 for l,h in vals)
+            assert all(l>0 or h<=0 for l,h in vals)
+            if j<8:
+                print('gain',('ordered' if j<4 else 'free'),(3,4,5,'combined')[j%4],
+                      'primary',list(map(float,vals[0])),'range',
+                      float(min(l for l,h in vals)),float(max(h for l,h in vals)),'positive',pos)
+            else:
+                print('direction',(j-8)//2+3,'exclude',('target cap','any cap')[j%2],
+                      'primary',vals[0][0]>0,'positive',pos)
+    for tags in (tests[0],tests[-1]):
+        for j in range(3):
+            terms = [v for tag in tags for *_,v in bank[tag]]
+            print('missing and late',tags[0],j+3,len(terms),
+                  [sum(v[OFF+12*j+k] for v in terms) for k in (10,11)])
     print('All nonempty upper tails strictly negative on original three waits')
 
 
