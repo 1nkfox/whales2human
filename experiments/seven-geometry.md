@@ -1,6 +1,6 @@
 # Could two callers produce the same four arrival trains?
 
-Post hoc follow-up to the [seven-click comparison](seven-repetition-plan.md) on [S04](../SOURCES.md#s04-may-recordings). @ZabelinK with OpenAI Codex. The peak offsets, a static construction and a motion bound were known before writing this report. These calculations are explanatory checks on one selected event. They do not update the earlier decision rule. The last check asks what a pair of direct arrivals would require if the late peaks really do match across recorders.
+Post hoc follow-up to the [seven-click comparison](seven-repetition-plan.md) on [S04](../SOURCES.md#s04-may-recordings). @ZabelinK with OpenAI Codex. The peak offsets, a static construction and a motion bound were known before writing this report. These calculations are explanatory checks on one selected event. They do not update the earlier decision rule. The direct-arrival check asks what a pair of direct arrivals would require if the late peaks really do match across recorders.
 
 [The earlier timing review](arrival-review.md) showed that an entire annotated train could line up with a delayed sound. It left open closely coordinated production. The [voice check](w03-voices-plan.md) also allows two whales of similar size to have similar spacing between the pulses inside a click. A repeated gap pattern or even equal pulse spacing cannot resolve source count here.
 
