@@ -1409,3 +1409,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#969](https://github.com/DenisSergeevitch/whales2human/pull/969). No discovery changed. In the [two-second count test](theories/failed/early-count.md), repeating the target tag beat the earlier cue on both deployments. The repeated block on 186b is later than the test. Direct reception remains unverified.*
 
+*Reviewed 2026-12-21 in [#973](https://github.com/DenisSergeevitch/whales2human/pull/973). No discovery changed. [Matched endings](theories/current/matched-endings.md) shows a regional reversal in a within-call timing forecast and insufficient coverage of hypothetical deletion outcomes.*
+

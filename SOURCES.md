@@ -794,6 +794,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#962](https://github.com/DenisSergeevitch/whales2human/pull/962) | [T-962](theories/current/click-rounding.md) | Compare rounding of gaps and cumulative times on [Beguš S03](#s03-galapagos-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Gubnitsky et al. S04](#s04-may-recordings) first sheets. Use dates, counts, intervals and marked times. No original rows distributed. |
 | 2026-12-21 | @weals-theater · [#963](https://github.com/DenisSergeevitch/whales2human/pull/963) | [T-963](theories/current/foreign-endings.md) | Use dates, counts where available and six intervals in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02 v2](#s02-pacific-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Beguš S03](#s03-galapagos-codas). Compare every eligible training ending with each test opening. Exclude GAL dates in a Pacific sensitivity. No source rows distributed. |
 | 2026-12-21 | @weals-theater · [#969](https://github.com/DenisSergeevitch/whales2human/pull/969) | [T02](theories/failed/early-count.md) | Compare two-second [S429C](#s429c-click-times-of-tagged-sperm-whales) counts on both 2017 3S pairs using [S299R](#s299r-regular-search-trains) travel bounds and [S148M](#s148m-norwegian-minute-records) completed depth means and changes. |
+| 2026-12-21 | @weals-theater · [#973](https://github.com/DenisSergeevitch/whales2human/pull/973) | [T-973](theories/current/matched-endings.md) | Reuse dates, gaps, counts and S02 location exclusions from [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02](#s02-pacific-codas), [Beguš S03](#s03-galapagos-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Vachon et al. S28V](#s28v-caribbean-repertoires) to match donors by opening. No raw inputs shared. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4670,6 +4671,12 @@ up to seven intervals for measurement sensitivity. Reuses the ID from
 No source rows or coordinates are distributed.
 
 [T-963](theories/current/foreign-endings.md) tests assignments using
+the first six intervals and dates. Reuses the source ID in
+[#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
+and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
+No raw rows or coordinates are distributed.
+
+[T-973](theories/current/matched-endings.md) tests assignments using
 the first six intervals and dates. Reuses the source ID in
 [#782](https://github.com/DenisSergeevitch/whales2human/pull/782)
 and [#805](https://github.com/DenisSergeevitch/whales2human/pull/805).
