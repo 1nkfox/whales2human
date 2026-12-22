@@ -1,4 +1,4 @@
-"""Usage: python3 -s -E experiments/california_review.py DATA_DIR PART [--score]
+"""Usage: python3 -s -E experiments/california_review.py DATA_DIR PART [--score]   or   --test
 
 Draws every likely coda of california_codas.py for a review by eye, shuffled with as many planted codas and as many runs
 that only failed the rhythm rule, under numbers alone. The sheets go to DATA_DIR/PART-review/, the key stays in key.csv
@@ -70,6 +70,12 @@ def draw(items, out):
         plt.close(fig)
 
 
+def usable(key, marks):
+    """The plan's test: at least 80% of the planted codas and at most 5% of the rhythm failures are marked coda."""
+    n, hit = (Counter(r["kind"] for i, r in key.items() if i in marks and (every or marks[i] == "coda")) for every in (1, 0))
+    return 100 * hit["planted"] >= 80 * n["planted"] and 100 * hit["failed"] <= 5 * n["failed"]
+
+
 def score(data, part, out):
     key = {r["number"]: r for r in csv.DictReader((out / "key.csv").open())}
     marks = {r["number"]: r["mark"] for r in csv.DictReader((out / "marks.csv").open())}
@@ -77,6 +83,9 @@ def score(data, part, out):
         raise SystemExit("every number needs one mark")
     for (kind, mark), n in sorted(Counter((key[n]["kind"], m) for n, m in marks.items()).items()):
         print(kind, mark, n)
+    good = usable(key, marks)
+    if not good:
+        print("review unusable by the plan: no encounter qualifies")
     given = {(key[n]["file"], int(key[n]["row"])): m for n, m in marks.items() if key[n]["kind"] == "likely"}
     rows, trials = defaultdict(Counter), []
     for path in sorted((data / part).glob("*.npz")):
@@ -101,16 +110,30 @@ def score(data, part, out):
     print("encounter files minutes likely coda unsure planted planted_likely")
     for k, r in sorted(rows.items()):
         shown = [r[c] for c in ("likely", "coda", "unsure", "planted", "planted_likely")]
-        print(k, r["files"], f"{r['minutes']:.0f}", *shown, "CODAS" if r["coda"] >= ENOUGH else "")
+        print(k, r["files"], f"{r['minutes']:.0f}", *shown, "CODAS" if good and r["coda"] >= ENOUGH else "")
     print("all", *(round(sum(r[c] for r in rows.values())) for c in ("files", "minutes", "likely", "coda", "unsure")))
+
+
+def self_test():
+    kinds = ["planted"] * 10 + ["failed"] * 20
+    key = {i: {"kind": k} for i, k in enumerate(kinds)}
+    for planted, failed, good in ((8, 1, True), (7, 1, False), (8, 2, False)):
+        marks = {i: "coda" if i < planted or 10 <= i < 10 + failed else "no" for i in key}
+        assert usable(key, marks) == good
+    print("self-test passed")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("data", type=Path)
-    ap.add_argument("part")
+    ap.add_argument("data", type=Path, nargs="?")
+    ap.add_argument("part", nargs="?")
     ap.add_argument("--score", action="store_true")
+    ap.add_argument("--test", action="store_true")
     args = ap.parse_args()
+    if args.test:
+        return self_test()
+    if not args.part:
+        ap.error("DATA_DIR and PART are needed")
     out = args.data / f"{args.part}-review"
     if args.score:
         score(args.data, args.part, out)

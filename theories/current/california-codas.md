@@ -1,14 +1,16 @@
 # T-1507 · Are there sperm whale codas on NOAA's drifting buoys off California?
 
-**Not shown: no encounter reached the four accepted codas that the plan asked for.** In 33 hours of recording from 40 encounters, nine clips passed the finder and the eye, at most two in one encounter. They are leads, listed below. This does not mean the whales were silent: the finder and the reviewer together keep about 31% of codas planted in the same files.
+**Not shown: no encounter reached the four accepted codas that the plan asked for.** In 33 hours of recording from 39 encounters, nine clips passed the finder and the eye, at most two in one encounter. They are leads, listed below. This does not mean the whales were silent: the finder and the reviewer together keep about 31% of codas planted in the same files.
 
 **The answer depends on who looks.** A second blind reader accepted 19 clips, and by those marks two encounters would qualify. The plan fixed the first reader's marks as the decision, so the reading stays "not shown". It is a weak one.
 
-2026-12-22 · open · @yesetsissenov · [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507) · [Plan](../../experiments/california-codas-plan.md) public before any held-out recording was opened · [Score](../../experiments/california-codas-held-out.txt) · [Checks](../../experiments/california-codas-held-out-leads.txt) · [Replay](../../experiments/README.md#codas-off-california)
+2026-12-22 · open · @yesetsissenov · [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507) · [Plan](../../experiments/california-codas-plan.md) public before any held-out recording was opened, with a [later note](../../experiments/california-codas-plan-note.md) · [Score](../../experiments/california-codas-held-out.txt) · [Checks](../../experiments/california-codas-held-out-leads.txt) · [Replay](../../experiments/README.md#codas-off-california)
 
 ## What was searched
 
-PASCAL 2016 ([S285P](../../SOURCES.md#s285p-pascal-recordings)) and CCES 2018 ([S279A](../../SOURCES.md#s279a-california-current-audio)) recorded with drifting buoys, each with two hydrophones one above the other. We took files where NOAA's published detections ([S285A](../../SOURCES.md#s285a-adrift-markers)) have sperm whale clicks. Detections less than 24 h and 200 km apart are one encounter. 27 encounters served for development and 40 were held out (997 two-minute files).
+PASCAL 2016 ([S285P](../../SOURCES.md#s285p-pascal-recordings)) and CCES 2018 ([S279A](../../SOURCES.md#s279a-california-current-audio)) recorded with drifting buoys, each with two hydrophones one above the other. We took files where NOAA's published detections ([S285A](../../SOURCES.md#s285a-adrift-markers)) have sperm whale clicks. Detections less than 24 h and 200 km apart are one encounter. 27 encounters served for development and 39 were held out (997 two-minute files).
+
+**Corrected on 2026-12-22 after review: 39 held-out encounters, not 40.** Those numbered 62 and 63 are one by this rule. Our program had compared the mean positions of whole series and missed it. No development encounter is joined to a held-out one, and 62 had no proposed runs, so the result is the same. The numbers in the files stay as they were. [Details](../../experiments/california-codas-plan-note.md#39-held-out-encounters-not-40).
 
 A program proposed runs of 4 to 12 similar clicks at one elevation whose rhythm fits published Pacific codas ([S02](../../SOURCES.md#s02-pacific-codas)). It proposed 245 in 13 encounters. They were shuffled with 70 planted codas and 70 runs whose rhythm did not fit, and marked before the key was opened.
 
@@ -69,7 +71,9 @@ The finder kept 36% of 3,146 planted codas, from 24% of faint ones (9–12 dB ov
 | 38 | 160 | 43% | 14 |
 | 39 | 140 | 34% | 18 |
 | 40 | 160 | 33% | 19 |
-| 63 | 160 | 20% | 31 |
+| 62 and 63 (one) | 181 | 21% | 29 |
+
+**In seven encounters the miss rate is unknown.** Numbers 1, 2, 23, 33, 45, 59 and 66, with 20 files together, had no planted codas. Finding nothing there says even less. Neither reader accepted a clip in them.
 
 Planted codas repeat one waveform exactly, so real ones are probably harder to find. Files were chosen for clicks, so whales that socialise without them may be missed. Rhythms unlike the published Pacific ones, three-click codas and gaps over 0.45 s were not searched.
 

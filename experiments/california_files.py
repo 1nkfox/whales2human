@@ -1,8 +1,12 @@
-"""Usage: python3 -I experiments/california_files.py LISTING DETECTIONS OTHER > experiments/california-codas-files.csv
+"""Usage: python3 -I experiments/california_files.py LISTING DETECTIONS OTHER [--frozen | --check]   or   --test
 
 Which NOAA drifting-buoy recordings (S285P, S279A) are searched for codas, chosen from published sperm whale click times
 (S285A) alone. LISTING has one line per object of the public bucket: name, bytes, MD5, separated by tabs. DETECTIONS is
 AllDetections_wGPS.csv. OTHER lists the files reserved by pull request #1429, which are left out.
+
+--frozen writes the split that was used, california-codas-files.csv. It compared the mean positions of whole series, which
+can miss two buoys that were close. Without it the detections themselves are compared, as the plan says, and the split
+differs. --check lists the encounters of the frozen split that the corrected rule joins. --test runs the self-test.
 """
 
 import bisect
@@ -13,6 +17,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime
+from pathlib import Path
 
 SEED = 20261222
 QUIET, NEAR = 24, 200  # h and km: detections closer than both, on any buoys, are one encounter
@@ -47,7 +52,32 @@ def detections(path):
     return {k: sorted(v) for k, v in out.items()}
 
 
-def encounters(marks):
+def apart(a, b):
+    """km between two (hour, latitude, longitude)."""
+    return math.hypot((a[1] - b[1]) * 111, (a[2] - b[2]) * 111 * math.cos(math.radians((a[1] + b[1]) / 2)))
+
+
+def joined(p, q):
+    """Whether any detection of p lies within QUIET hours and NEAR km of one of q."""
+    times = [r[0] for r in q]
+    for a in p:
+        for b in q[bisect.bisect_right(times, a[0] - QUIET) : bisect.bisect_left(times, a[0] + QUIET)]:
+            if not apart(a, b) >= NEAR:  # an unknown position joins
+                return True
+    return False
+
+
+def joined_by_means(p, q):
+    """The rule of the frozen split: the mean positions of the two series are compared."""
+
+    def mean(rows):
+        good = [r for r in rows if r[1] == r[1] and r[2] == r[2]]
+        return [sum(r[k] for r in good) / len(good) if good else math.nan for k in range(3)]
+
+    return p[0][0] < q[-1][0] + QUIET and q[0][0] < p[-1][0] + QUIET and not apart(mean(p), mean(q)) > NEAR
+
+
+def encounters(marks, joined=joined):
     """Lists of (drift, detections); buoys within NEAR of each other and QUIET hours share an encounter."""
     parts = []
     for drift, rows in marks.items():
@@ -56,29 +86,55 @@ def encounters(marks):
             if b[0] - a[0] > QUIET:
                 parts.append((drift, []))
             parts[-1][1].append(b)
-
-    def place(rows, k):
-        good = [r[k] for r in rows if r[k] == r[k]]
-        return sum(good) / len(good) if good else math.nan
-
-    def joined(p, q):
-        (a, b), (c, d) = [(x[1][0][0], x[1][-1][0]) for x in (p, q)]
-        lat, lon = [[place(x[1], k) for x in (p, q)] for k in (1, 2)]
-        far = math.hypot((lat[0] - lat[1]) * 111, (lon[0] - lon[1]) * 111 * math.cos(math.radians(lat[0])))
-        return a < d + QUIET and c < b + QUIET and not far > NEAR
-
     groups = []
     for p in parts:
-        touching = [g for g in groups if any(joined(p, q) for q in g)]
+        touching = [g for g in groups if any(joined(p[1], q[1]) for q in g)]
         groups = [g for g in groups if g not in touching] + [[p, *(q for g in touching for q in g)]]
     return sorted(groups, key=lambda g: (min(r[0][0] for _, r in g), min(d for d, _ in g)))
 
 
+def check(files, marks, frozen):
+    """Print each group of the corrected rule that holds files of more than one encounter of the frozen split."""
+    at = {name: (drift, start) for drift, rows in files.items() for start, name, *_ in rows}
+    chosen = defaultdict(list)
+    for r in csv.DictReader(open(frozen)):
+        if int(r["published_clicks"]):
+            chosen[at[r["object"]][0]].append((at[r["object"]][1], int(r["encounter"]), r["part"]))
+    groups, mixed = encounters(marks), 0
+    for group in groups:
+        found = {(e, part) for d, rows in group for t, e, part in chosen[d] if rows[0][0] - 1 < t <= rows[-1][0]}
+        if len(found) > 1:
+            print("one encounter:", *(f"{e} ({part})" for e, part in sorted(found)))
+            print("   detections from", ", ".join(sorted({d for d, _ in group})))
+        mixed += len({part for _, part in found}) > 1
+    print("encounters with both development and held-out files:", mixed)
+    print(len(groups), "groups of detections,", len(encounters(marks, joined_by_means)), "by the frozen rule")
+
+
+def self_test():
+    # A buoy drifts 1,110 km north in 20 days. The other passes it on day 1, far from the mean position of the first.
+    long = [(h, 30 + h / 48, -120.0) for h in range(480)]
+    near, far, late = [(24.0, 30.5, -120.0)], [(24.0, 30.5, -117.0)], [(504.0, 40.0, -120.0)]
+    assert joined(long, near) and joined(near, long) and not joined_by_means(long, near)
+    assert not joined(long, far) and not joined(far, long)  # 287 km at every shared time
+    assert not joined(long, late) and joined(long, [(502.0, 40.0, -120.0)])  # 25 h and 23 h after the last
+    assert not joined(long, [(24.0, 39.0, -120.0)])  # a place the buoy reached, 17 days later
+    assert len(encounters({"a": long, "b": near})) == 1 and len(encounters({"a": long, "b": far})) == 2
+    # Two series that do not touch are one encounter through a third.
+    link = {"a": [(0.0, 30.0, -120.0)], "b": [(30.0, 30.0, -120.0)], "c": [(15.0, 31.0, -120.0)]}
+    assert len(encounters(link)) == 1 and len(encounters({k: link[k] for k in "ab"})) == 2
+    print("self-test passed")
+
+
 def main():
+    if "--test" in sys.argv:
+        return self_test()
     files, marks = recordings(sys.argv[1]), detections(sys.argv[2])
+    if "--check" in sys.argv:
+        return check(files, marks, Path(__file__).with_name("california-codas-files.csv"))
     other = {line.split("/")[-1].strip() for line in open(sys.argv[3])}
     chosen = []
-    for group in encounters(marks):
+    for group in encounters(marks, joined_by_means if "--frozen" in sys.argv else joined):
         hit, follow = [], {}
         for drift, rows in group:
             times, own = [r[0] for r in rows], files.get(drift, [])

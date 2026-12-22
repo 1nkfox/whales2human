@@ -85,8 +85,8 @@ def main():
             n = {k: sum(key[i]["kind"] == k for i in use) for k in ("planted", "failed", "likely")}
             hit = {k: sum(key[i]["kind"] == k and marks[i] == "coda" for i in use) for k in n}
             by = Counter(key[i]["file"][:2] for i in use if key[i]["kind"] == "likely" and marks[i] == "coda")
-            usable = hit["planted"] >= 0.8 * n["planted"] and hit["failed"] <= 0.05 * n["failed"]
-            full = sorted(k for k, v in by.items() if v >= cr.ENOUGH)
+            usable = cr.usable(key, {i: marks[i] for i in use})
+            full = sorted(k for k, v in by.items() if usable and v >= cr.ENOUGH)
             shown = ", ".join(f"{k} {hit[k]}/{n[k]}" for k in n)
             print(f"{name}{' without the four clips' if left else ''}: {shown}, usable {usable}, qualify {full},", dict(by))
     for kinds in (("likely", "planted", "failed"), ("likely",)):
