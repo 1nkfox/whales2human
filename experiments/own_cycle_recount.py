@@ -256,7 +256,7 @@ def risk_design(cohort, ends, clock="end", win=(0, 2), cue_sets=None):
     return out
 
 
-def stream_ends(cohort, shift=None, split=None, drop=None):
+def stream_ends(cohort, shift=None, split=None, drop=None, drop_a=False):
     """Per sheet: sorted last clicks of the cue stream(s) and the activity stream 'a'.
 
     shift: {(sheet, cluster): u} applied as a block to unflagged rows, wrapped into the cluster.
@@ -280,9 +280,11 @@ def stream_ends(cohort, shift=None, split=None, drop=None):
                     while first < cl["start"]:
                         first += L
                         last += L
-            d["a"].append(last)
             if drop is not None and id(r) in drop:
+                if not drop_a:
+                    d["a"].append(last)
                 continue
+            d["a"].append(last)
             key = split(r) if split else "all"
             d.setdefault(key, []).append(last)
         for k in d:
@@ -489,6 +491,61 @@ def main():
             bb = fit(sub, [0, 1, 2, 3])
             print("   %s: certified O %d E_own %.2f HR %.3f | other O %d E_own %.2f HR %.3f"
                   % (dt, *counts(sub, 0), math.exp(bb[0]), *counts(sub, 1), math.exp(bb[1])))
+
+    print("\n== Published worksheet-IPI caller checks, recomputed (post hoc comparison, not in the plan)")
+    tenth = Fraction(1, 10)
+    near516, near738 = set(), set()
+    for n, st in co["streams"].items():
+        wrows = sorted([r for r in sheets[n] if r["wearer"] and r["ipi"] is not None and r["times"]],
+                       key=lambda r: r["last"])
+        others = [r for m_, rs in sheets.items() if m_ != n and m_ in co["streams"] and tag_of(m_) == tag_of(n)
+                  for r in rs if r["wearer"] and r["ipi"] is not None]
+        sig = statistics.median([r["ipi"] for r in others]) if len(others) >= 10 else None
+        for r in st["other"]:
+            if r["ipi"] is None:
+                continue
+            prior = [w["ipi"] for w in wrows if w["last"] <= r["last"] and not w["unknown"]][-5:]
+            if prior and abs(r["ipi"] - statistics.median(prior)) <= tenth:
+                near516.add(id(r))
+            if sig is not None and abs(r["ipi"] - sig) <= tenth:
+                near738.add(id(r))
+    for lab, near, da in (("T-516 rule (latest five, same sheet; out of a too)", near516, True),
+                          ("T-738/#1059 rule (tag's other clips; kept in a)", near738, False)):
+        per = {t: sum(1 for n, st in co["streams"].items() if tag_of(n) == t for r in st["other"] if id(r) in near)
+               for t in ("sw140a", "sw140b", "sw143a")}
+        Dn = risk_design(co, stream_ends(co, drop=near, drop_a=da))
+        summary("%s: %d near (%s)" % (lab, len(near), "/".join(str(per[t]) for t in sorted(per))), Dn)
+
+    print("\n== Diagnostics (post hoc, not in the plan)")
+    ev = [c["stop"] - c["E"] for c in cs if c["event"]]
+    print("wearer own gaps (end to next start, events): <=1 s %d, (1,2] %d, (2,4] %d, >4 %d; median %.2f s"
+          % (sum(e <= 1 for e in ev), sum(1 < e <= 2 for e in ev), sum(2 < e <= 4 for e in ev),
+             sum(e > 4 for e in ev), float(statistics.median(ev))))
+    for b in (Fraction(1, 10), Fraction(3, 10)):
+        tot = far = 0
+        for n in co["streams"]:
+            w = [r["ipi"] for r in sheets[n] if r["wearer"] and r["ipi"] is not None]
+            med = statistics.median(w)
+            tot += len(w)
+            far += sum(abs(x - med) > b for x in w)
+        print("wearer rows with worksheet IPI more than %.2f ms from their sheet median: %d of %d" % (float(b), far, tot))
+    for win in ((0, 1), (1, 2), (2, 4)):
+        Dw = risk_design(co, ends0, win=win)
+        print("window (%s, %s] s by tag: " % win + ", ".join(
+            "%s O %d E_own %.2f" % (t, *counts(subset(Dw, lambda c, t=t: c["tag"] == t)))
+            for t in ("sw140a", "sw140b", "sw143a")))
+    print("the %d starts with a cue (sheet/line of the wearer origin, elapsed since own end, lag since the latest other end, certified by overlap):" % counts(D)[0])
+    items = []
+    for s_, c, xe, _ in D:
+        if xe[0] != 1.0:
+            continue
+        t = c["stop"]
+        prev = [r for r in co["streams"][c["sheet"]]["other"] if t - 2 < r["last"] <= t]
+        r = max(prev, key=lambda r: r["last"])
+        items.append("%s/%d e=%.2f lag=%.2f%s" % (c["sheet"].replace("_Coda_", "/"), c["line"], float(c["stop"] - c["E"]),
+                                                 float(t - r["last"]), " cert" if r["cert_overlap"] else ""))
+    for i in range(0, len(items), 4):
+        print("   " + "; ".join(items[i:i + 4]))
 
     print("\n== Structure rival: definitions")
     summary("B2 clock from own last start", risk_design(co, ends0, clock="start"))
