@@ -21,3 +21,17 @@
    losses. A gain confined to one date or also present before onset
    weakens the timing interpretation. This cannot change the verdict,
    establish the callers or confirm an effect on independent animals.
+   The linked gain was positive on all three dates, +0.054718 overall
+   against +0.003690 before onset. Requiring both links gave +0.063491
+   on 23 forecasts against +0.017043 before onset.
+4. **Post hoc challenge to the linked gain.** The model could have
+   improved by adjusting the average prediction for a short excerpt
+   even if the pattern changes were attached to the wrong calls.
+   On the 28 linked current calls, hold the fits fixed and rotate only
+   their change counts in issue order within each REC. Enumerate all
+   combinations of offsets including zero. Report how often the gain
+   equals or exceeds the observed one (tolerance 10⁻¹²), how many
+   forecasts can move and how many have disjoint targets under the
+   original 11 s spacing rule applied within this subset. A rotation
+   that often ties or wins would leave little reason to prefer the
+   actual timing. A rare win would still require fresh recordings.

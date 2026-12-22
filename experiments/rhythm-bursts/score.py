@@ -55,8 +55,10 @@ def check_prefix(calls, current, previous):
     kept = rhythm.openings(truncated, Counter())
     position = next(index for index, call in enumerate(kept) if call["row"] == current["row"])
     earlier = rhythm.previous(kept, position, False)
-    if earlier is None or earlier["row"] != previous["row"]:
-        raise ValueError(f"Predecessor changed at S01 line {current['row']}")
+    for original, replayed in ((previous, earlier), (current, kept[position])):
+        if (replayed is None or original["row"] != replayed["row"]
+                or original["clicks"][:5] != replayed["clicks"][:5]):
+            raise ValueError(f"Opening changed at S01 line {current['row']}")
 
 
 def movement(root, tag):
@@ -91,10 +93,10 @@ def measure(sensors, first, fifth):
     recent = spread(steps[first-110:first-10])
     activity = [rhythm.logsd(magnitude[start:end]) for start, end in (
         (first-210, first-110), (first-110, first-10), (first-10, fifth))]
-    angles = posture[first-110:first-10].reshape(2, 50, 2).mean(axis=1).ravel()
-    if not early or not recent or None in activity or not np.isfinite(angles).all():
+    depth_pitch = posture[first-110:first-10].reshape(2, 50, 2).mean(axis=1).ravel()
+    if not early or not recent or None in activity or not np.isfinite(depth_pitch).all():
         return None, None
-    history = [*recent, *early, *activity, *angles]
+    history = [*recent, *early, *activity, *depth_pitch]
     outcome = spread(steps[fifth+10:fifth+110])
     return history, None if outcome is None else outcome[0]
 
@@ -122,7 +124,7 @@ def build(root, check):
         counts = Counter(rows=len(calls), clicks=sum(len(call["clicks"]) for call in calls),
                          wearer=sum(call["role"] == 1 for call in calls))
         kept = rhythm.openings(calls, counts)
-        credits = [credit(call, labels[tag]) for call in kept]
+        credits = {call["row"]: credit(call, labels[tag]) for call in kept}
         counts["short"] = len(calls) - counts["wearer"] - counts["non-wearer five-click"]
         starts = [sorted(call["clicks"][0] for call in calls if (call["role"] == 1) == wearer)
                   for wearer in (True, False)]
@@ -133,12 +135,13 @@ def build(root, check):
             if prior is None:
                 counts["no previous"] += 1
                 continue
-            earlier = credits[kept.index(prior)]
-            if not credits[index] or not earlier:
+            earlier, now = credits[prior["row"]], credits[current["row"]]
+            if not now or not earlier:
                 counts["unconfirmed pair"] += 1
                 continue
             if check:
                 check_prefix(calls, current, prior)
+                counts["prefix replay"] += 1
             onset, issue = current["clicks"][0], current["clicks"][4]
             first, fifth = int(10 * onset), int(10 * issue)
             pattern = rhythm.contour(prior["clicks"])
@@ -158,7 +161,7 @@ def build(root, check):
                 windows["before" if shift < -5 else shift] = (history + context, target)
             if 0 in windows:
                 counts[f"scored change={change}"] += 1
-                events.append(Forecast(tag, current["row"], prior["row"], credits[index], earlier,
+                events.append(Forecast(tag, current["row"], prior["row"], now, earlier,
                                        current["rec"], issue, pattern, switch, change,
                                        fifth+110 < last_depth, windows))
         print(tag, dict(counts))
@@ -204,7 +207,8 @@ class Comparison:
                                    for model in (self.history, self.augmented))
             print(date, here.sum(), changed, self.better[here].sum(),
                   f"{baseline:.7f} {augmented:.7f} {baseline-augmented:+.7f}")
-        print("Dates with support", supported, "slopes", self.slopes)
+        print("Dates with support", supported, "slopes",
+              " ".join(f"{fold}={value:+.6f}" for fold, value in self.slopes.items()))
         print("Repeat last spread", self.error(self.features[:, 0]))
         return supported
 
@@ -229,20 +233,21 @@ class Comparison:
         print("Rotations, strata, movable, mean gain, tail", len(blocks), movable, np.mean(null), tail)
         return tail
 
-    def save(self, events, path):
+    def save(self, events, path, earlier_gains):
         with path.open("w", encoding="utf-8", newline="") as stream:
             writer = csv.writer(stream)
             writer.writerow("date row previous s19 prior_s19 change observed history augmented "
-                            "history_loss augmented_loss".split())
+                            "history_loss augmented_loss earlier_gain".split())
             for index, event in enumerate(events):
                 observed = self.observed[index]
                 history, augmented = self.history[index], self.augmented[index]
                 writer.writerow([self.dates[index], event.row, event.previous, event.s19,
                                  event.prior_s19, event.change, observed, history, augmented,
-                                 (observed-history)**2, (observed-augmented)**2])
+                                 (observed-history)**2, (observed-augmented)**2,
+                                 earlier_gains.get(event.row)])
 
 
-def challenges(events, primary):
+def challenges(events, primary, path):
     deletions = []
     for fold in sorted(set(primary.folds)):
         remaining = [event for event, group in zip(events, primary.folds) if group != fold]
@@ -255,6 +260,8 @@ def challenges(events, primary):
     forward, earlier = Comparison(common), Comparison(common, "before")
     forward.report("forward on common cases")
     earlier.report("before onset")
+    earlier_gain = (earlier.observed-earlier.history)**2 - (earlier.observed-earlier.augmented)**2
+    primary.save(events, path, {event.row: gain for event, gain in zip(common, earlier_gain)})
     spaced = []
     for event in events:
         if not spaced or event.tag != spaced[-1].tag or event.fifth - spaced[-1].fifth >= 11:
@@ -281,11 +288,10 @@ def main():
     print("Recordings", len({event.recording for event in events}), "changes",
           Counter(event.change for event in events))
     primary = Comparison(events)
-    primary.save(events, arguments.rows)
     primary.report("primary")
     support = primary.by_date()
     tail = primary.rotations(events)
-    robust = challenges(events, primary)
+    robust = challenges(events, primary, arguments.rows)
     negative = sum(slope < 0 for slope in primary.slopes.values())
     verdict = "inconclusive"
     if support >= 4:

@@ -30,6 +30,22 @@ def similar(first, second):
         abs(left - right) <= TOLERANCE for left, right in zip(first.gaps, second.gaps))
 
 
+def breakdown(label, groups):
+    """Evaluate frozen predictions. Each date contributes one mean error."""
+    daily = {}
+    print(label, "tag n wins history augmented gain earlier_gain")
+    for tag, records in sorted(groups.items()):
+        daily[tag] = tuple(mean(float(record[key]) for record in records)
+                           for key in ("history_loss", "augmented_loss", "earlier_gain"))
+        history, augmented, earlier = daily[tag]
+        wins = sum(float(record["history_loss"]) > float(record["augmented_loss"]) for record in records)
+        print(tag, len(records), wins, history, augmented, history-augmented, earlier)
+    for omit in [None, *daily]:
+        history, augmented, earlier = map(mean, zip(*(losses for tag, losses in daily.items() if tag != omit)))
+        print("omit", omit, "history, augmented, gain, earlier gain",
+              history, augmented, history-augmented, earlier)
+
+
 def audit(root, forecast_path):
     run_path(str(EXPERIMENTS / "check_inputs.py"))["verify"](TABLE, root / TABLE)
     calls, marks = {}, defaultdict(list)
@@ -93,20 +109,17 @@ def audit(root, forecast_path):
     panel = list(zip(current, prior))
     print("current/prior/both", counts(panel, matches))
     print("decoys -10..-1,+1..+10", [counts(panel, displaced) for displaced in decoys.values()])
-    errors = defaultdict(list)
+    current_links, both_links = defaultdict(list), defaultdict(list)
     print("S01 current, S19A current/alternate, S19A prior/alternate (0 = no link)")
     for record, now, before in zip(forecasts, current, prior):
         if now in matches or before in matches:
             print(record["row"], now, matches.get(now, 0), before, matches.get(before, 0))
         if now in matches:
-            observed = float(record["observed"])
-            errors[calls[now].tag].append(tuple((observed - float(record[key])) ** 2
-                                                for key in ("history", "augmented")))
-    if errors:
-        daily = [tuple(map(mean, zip(*pairs))) for pairs in errors.values()]
-        pooled = [pair for pairs in errors.values() for pair in pairs]
-        print("linked current date-mean MSE history, augmented", *map(mean, zip(*daily)),
-              "wins", sum(augmented < history for history, augmented in pooled), "of", len(pooled))
+            current_links[calls[now].tag].append(record)
+            if before in matches:
+                both_links[calls[now].tag].append(record)
+    breakdown("current", current_links)
+    breakdown("both", both_links)
 
 
 if __name__ == "__main__":
