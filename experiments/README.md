@@ -32946,4 +32946,10 @@ python -I experiments/neighbour_style.py "$D/figure_4.pdf" "$D/pacific_coda_data
 python -I experiments/neighbour_style_check.py "$D/figure_4.pdf" "$D/pacific_coda_data.csv"
 ```
 
+Without the figure, the main test runs on the table of 42 points read from it (Leitão et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), with Python alone. Added after review.
+
+```sh
+python -I experiments/neighbour_style_table.py experiments/neighbour_style_points.csv
+```
+
 Expect **42 points per panel** with overlaps matching to .000, then **r −0.338, published test p 0.028, relabelling two-sided p 0.315** and **+8.8%, p 0.318**. The control takes about a minute, the rest seconds.
