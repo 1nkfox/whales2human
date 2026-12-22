@@ -13265,3 +13265,29 @@ Each `fit` gives fractions then test errors for entered, weighted,
 second and final gaps. See the [plan](interrupted-opening-plan.md)
 and the [additional checks](interrupted-opening-checks.md).
 
+## Spectral codes at click three
+
+[T-560](../theories/failed/prefix-mix.md) · [Plan](prefix-mix-plan.md)
+· [Checks](prefix-mix-checks.md). Use Gašper Beguš's
+[S03](../SOURCES.md#s03-galapagos-codas) from the repository root.
+Tested with Python 3.12.16 and NumPy 2.3.5. No manual row choices.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S03"
+curl -fLsS 'https://osf.io/download/tgn2u/' -o "$D/S03/codasp.galapagos.20260423.csv"
+python3 -I experiments/prefix_mix.py "$D/S03/codasp.galapagos.20260423.csv" --later --details
+~~~
+
+The script checks the file hash. Omit the download for a local copy.
+Expect 352 and 333 scored rows and prefix Brier gains −.001035373
+and +.001136366. In 21 longer rows both codes first appeared at
+click six or later. Without `--later` only development is scored.
+
+Each `case` gives date, CSV line (header 1), reached six, mixed
+by three, mixed overall, then six probabilities in the `Brier`
+header order. The last two numbers are toy probabilities of mixing
+by three and over the observed length. `full` uses future information.
+The first-switch decomposition and omissions use pooled counts,
+while the forecast averages errors over dates.
+

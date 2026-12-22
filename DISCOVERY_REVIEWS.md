@@ -662,3 +662,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#559](https://github.com/DenisSergeevitch/whales2human/pull/559). No discovery changed. In [T-559](theories/failed/interrupted-opening.md), shifting the forecast toward the gap entered by another role worsened opening error on all six development dates. A smaller fitted move lost on average to using the second gap.*
 
+*Reviewed 2026-12-21 in [#560](https://github.com/DenisSergeevitch/whales2human/pull/560). No discovery changed. [T-560](theories/failed/prefix-mix.md) missed the development gain from spectral variation at click three. Whole-coda variation can first appear after the predicted continuation.*
+
