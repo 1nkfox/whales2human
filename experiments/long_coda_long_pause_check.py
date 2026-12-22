@@ -44,7 +44,7 @@ def score_rec(codas):
         cs, ce = cue["start"], cue["end"]
         others = [c for c in codas if c["role"] != cue["role"]]
         busy = any(
-            (cs <= c["start"] <= ce) or (c["start"] < ce and c["end"] > ce)
+            c["start"] <= ce and c["end"] > cs
             for c in others
         )
         if busy:
