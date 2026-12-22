@@ -1,10 +1,10 @@
-# T-PENDING · Are common coda types short, like common words?
+# T-1750 · Are common coda types short, like common words?
 
 **Not shown in the Pacific.** In human languages common words tend to be short (Zipf's law of brevity). Among the 95 coda types of seven Pacific clans, common types were neither shorter overall (tau −.03, p .44) nor quicker than rare types **with the same number of clicks** (tau +.02, p .66).
 
 A steady tilt toward quick types would usually have been seen. A weak one could have been missed.
 
-2026-12-22 · exploratory, on a table used many times · @makifag with Claude Opus 5.6 · PR pending · [Plan before scoring](../../experiments/zipf-brevity-plan.md) · [Replay](../../experiments/README.md#zipf-brevity) · [S02](../../SOURCES.md#s02-pacific-codas)
+2026-12-22 · exploratory, on a table used many times · @makifag with Claude Opus 5.6 · [#1750](https://github.com/DenisSergeevitch/whales2human/pull/1750) · [Plan before scoring](../../experiments/zipf-brevity-plan.md) · [Replay](../../experiments/README.md#zipf-brevity) · [S02](../../SOURCES.md#s02-pacific-codas)
 
 ## Why the click count has to be held
 
