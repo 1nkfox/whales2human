@@ -359,6 +359,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1421 · Speed of calls over decades](tempo-decades/README.md)
 
+[T-1672 · A pause after another whale's coda, off Hawaii](hawaii-pause/README.md)
+
 [T-1427 · Weber's law in call timing](weber/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
