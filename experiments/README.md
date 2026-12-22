@@ -120,7 +120,7 @@ For the optional May replay, use `xlrd==2.0.2` in a virtual environment. The fir
 - `sw140b` numbers 7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38
 - `sw143a` numbers 1 through 9
 
-We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. The [movement input check](#movement-input-check) covers both names of the retagged table and the 2016 tag for [recipient turns](#recipient-turns) and [pitch motion](#pitch-motion). The scripts do not fetch or execute source code.
+We omit `sw140b` numbers 19, 21 and 26 as overlapping views. The [input checksums](inputs.sha256) are relative to `$D` and cover all 27 spreadsheets, the five source CSVs and the 12 W02 tag files. The [movement inventory](motion-transfer.sha256) and [its check](#movement-input-check) cover both names of the retagged table and the 2016 tag for [recipient turns](#recipient-turns) and [pitch motion](#pitch-motion). The scripts do not fetch or execute source code.
 
 To compare checksums for the files you have, run this from the checkout on macOS or Linux. Change the source prefix to the collection you are checking.
 
@@ -1331,8 +1331,10 @@ python3.12 -m venv "$HOME/whales2human-inputs/bend-env"
 
 Manually download these eight original files from [Jacobs et al. v2](https://data.mendeley.com/datasets/msvscjgtfp/2)
 into the S06 folder above. If using the full archive, extract just these
-files without the enclosing directory. The script checks [SHA-256](inputs.sha256)
-before reading. No manual annotation or matching is required.
+files without the enclosing directory. The script checks the seven development
+sensors against the [launch files](launch-files.txt) in [inputs.sha256](inputs.sha256).
+The [two transfer hashes](bend.sha256) cover `retag.csv` and
+`S06/sw16_103aprh10.mat`. No manual annotation or matching is required.
 
 - `sw14_106aprh10.mat`, `sw14_114bprh10.mat`, `sw14_119aprh10.mat`
 - `sw15_061bprh10.mat`, `sw15_078aprh10.mat`, `sw15_085aprh10.mat`, `sw15_090aprh10.mat`
@@ -1359,6 +1361,53 @@ Expect 41 matched and 8 unmatched windows, with matched errors of
 3.036597°, 3.134721° and 3.145680° for baseline, actual and substitute
 ratios respectively. Each `Target` lists the S19A rows used as substitutes.
 The original command and scores are unchanged.
+
+### Check the shared input list
+
+[Convergence](#vertical-gap) needs exactly the 12 launch sensors. Reading
+every S06 row in [inputs.sha256](inputs.sha256) made later deployments
+mandatory. The [pulse study](#pulse-spacing-and-turns) also stopped on
+a repeated 2016 sensor. [#418](https://github.com/DenisSergeevitch/whales2human/pull/418)
+uses the [44 launch paths](launch-files.txt) from
+[@vicistomin’s #54](https://github.com/DenisSergeevitch/whales2human/pull/54)
+to select hashes. Only [T-39](bend.sha256) and the
+[pulse study](pulse_turn_5s.sha256) add their respective two paths to
+that selection. A later shared path may match a supplement only if the
+hashes agree. Duplicate paths within a file or in the launch selection
+and a supplement still fail.
+
+Keep the full shared list. [Entry timing](entry.py) reads `retag.csv`
+and the 2016 sensor. [Paired stay-down](paired_stay.py),
+[sudden movement](sudden_move.py) and [deep rise](deep_rise.py) also
+need later deployments. Removing the seven rows in the earlier repair
+at `c549e468` now stops the entry transfer with a missing `retag.csv`
+key. The [vowel study](vowel_move.py) has its own four hashes, as
+[@weals-theater checked in #430](https://github.com/DenisSergeevitch/whales2human/pull/430).
+Their [#438](https://github.com/DenisSergeevitch/whales2human/pull/438)
+preserves the [movement checks](#movement-input-check) for #13 and #336.
+
+From the root, the offline tests check the launch selection, both
+supplements, duplicate paths and conflicting hashes. The second check
+compares the selected paths and digests with the original commit in a
+clone that includes it.
+
+```sh
+python3 -I experiments/test_inputs.py
+python3 -I - <<'PY'
+from runpy import run_path
+from subprocess import check_output
+select = run_path("experiments/check_inputs.py")["study_manifest"]
+rows = check_output(["git", "show", "6d0c3f905:experiments/inputs.sha256"], text=True)
+assert select() == {path: digest for digest, path in map(str.split, rows.splitlines())}
+PY
+```
+
+For a data check, run [vertical gap](#vertical-gap) with just the 12
+launch sensors and the two tables. Expect 263 links and 127 forecasts.
+Use the study inputs for [fourth click and turns](#fourth-click-and-turns)
+and [pulse spacing and turns](#pulse-spacing-and-turns). Compare the
+outputs with `c549e468` using the same files, interpreter and flags.
+The repair changes file selection only.
 
 ## Recipient turns
 
@@ -1421,8 +1470,8 @@ Both calculations reuse the published role assignments and recordings.
 Keep the original inputs. Add [Jacobs et al.](../SOURCES.md#s06-depth-and-posture)
 `sw16_103aprh10.mat` from the same archive to `$D/S06` and the
 [S19A table from Assayag et al.](../SOURCES.md#s19a-retagged-deployment).
-Both files use the [same names and checksums](inputs.sha256) as
-[Fourth click and turns](#fourth-click-and-turns).
+The [movement inventory](motion-transfer.sha256) covers both files under
+the same names as [Fourth click and turns](#fourth-click-and-turns).
 
 ```sh
 F=dswp-2014-2016-retagged-maor-2025.csv
@@ -2736,7 +2785,7 @@ Expect 466 development opportunities: 192/243 continuations after a match vs 180
 
 [T-212 report](../theories/current/stretch.md) · [plan](stretch-plan.md)
 · [analysis](stretch.py). Reuse the [vertical gap inputs](#vertical-gap).
-Download the 12 S06 `prh10.mat` files listed in [inputs.sha256](inputs.sha256)
+Download the 12 S06 `prh10.mat` files listed in [launch-files.txt](launch-files.txt)
 from [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) into
 `$D/S06` outside the checkout. This is the only manual step.
 From the repository root, with Python 3.14 (tested on 3.14.6), run
@@ -8516,7 +8565,7 @@ mean squared errors of 0.13595929 and 0.13950681. Both use the same
 
 [Result and misses](../theories/failed/three-click-pitch.md) · [Plan and decisions](three-click-pitch-plan.md) · [Scorer](three_click_pitch.py)
 
-From the repository root with Python 3.12, curl and unzip. The two tables are [SP1](../SOURCES.md#sp1-retagged-openings) and [S01](../SOURCES.md#s01-dominica-dialogues). Use the eight [S06 v2](../SOURCES.md#s06-depth-and-posture) files listed below. Download them individually from [Mendeley](https://data.mendeley.com/datasets/msvscjgtfp/2) or use the archive commands (3.03 GB before extraction). The script checks [SHA-256](inputs.sha256) before parsing. No hand editing needed.
+From the repository root with Python 3.12, curl and unzip. The two tables are [SP1](../SOURCES.md#sp1-retagged-openings) and [S01](../SOURCES.md#s01-dominica-dialogues). Use the eight [S06 v2](../SOURCES.md#s06-depth-and-posture) files listed below. Download them individually from [Mendeley](https://data.mendeley.com/datasets/msvscjgtfp/2) or use the archive commands (3.03 GB before extraction). The script checks the seven development sensors against [inputs.sha256](inputs.sha256) and the retagged table and 2016 sensor against [motion-transfer.sha256](motion-transfer.sha256). No hand editing needed.
 
 ```sh
 D="$HOME/whales2human-inputs"
@@ -9468,7 +9517,7 @@ events change a cue`.
 ## Pace following
 ## Reverse pace
 
-[Partner call and strokes](../theories/current/partner-fluke.md) needs the [S19A table](../SOURCES.md#s19a-retagged-deployment) and eight [S06](../SOURCES.md#s06-depth-and-posture) tag files: `sw14_119a/b`, `sw15_078a/c`, `sw15_090a/b` and `sw15_091a/b`, each `prh10.mat`. Their SHA-256 values are in [inputs.sha256](inputs.sha256). Use NumPy and SciPy as for the [dive replay](#dive-forecasts).
+[Partner call and strokes](../theories/current/partner-fluke.md) needs the [S19A table](../SOURCES.md#s19a-retagged-deployment) and eight [S06](../SOURCES.md#s06-depth-and-posture) tag files: `sw14_119a/b`, `sw15_078a/c`, `sw15_090a/b` and `sw15_091a/b`, each `prh10.mat`. The [pair inventory](pair-range.sha256) covers the table and all eight sensors, including both 091 files. The other six sensors also occur in the [launch selection](launch-files.txt) of [inputs.sha256](inputs.sha256). Use NumPy and SciPy as for the [dive replay](#dive-forecasts).
 
 ```sh
 .venv/bin/python -I experiments/partner_fluke.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06" --onsets
