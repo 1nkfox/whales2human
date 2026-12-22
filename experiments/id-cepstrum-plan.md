@@ -24,3 +24,13 @@ over five percentage points above both R and A and higher than E.
 Require positive C minus A after each score omission. No tuning.
 No inference about listeners, age, or physical source. Failure retires
 this representation on this adult task.
+
+## Additional checks after the primary result
+
+We saw C at 82.05% for 1+1+3 and 70.58% overall. On 1+1+3 compare
+the cepstrum alone, rhythm plus cepstrum with both window ends moved
+0.5 ms each way, and rhythm plus a 30 ms later control. Repeat the
+original four-way comparison excluding every primary clip sharing a
+nonconstant exact 1102-sample aligned block with another primary clip
+(search all offsets on the second clip). Report lost cells. These
+checks cannot turn reused dates into an independent replication.
