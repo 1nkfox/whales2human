@@ -98,3 +98,27 @@ for label,rows in allrows.items():
             np.testing.assert_allclose(result,np.r_[x,y,np.array(preds).T.flatten()],atol=1e-8,rtol=0)
     print('verified',label,len(rows),sum(r[0].year==2018 for r in rows))
 assert not observed
+
+for may in [False,True]:
+    groups = defaultdict(list)
+    for d,k,i,x,y in allrows['main']:
+        if (d.year==2018)==may:
+            groups[d,k].append((np.sign(x[5]),np.sign(y[0])))
+    hits = expected = total = 0
+    for v in groups.values():
+        a,b = np.array(v).T
+        hits += sum(a==b)
+        expected += sum(np.mean(b==s)*sum(a==s) for s in [-1,1])
+        total += len(v)
+    print('all-shifts',may,hits,total,expected)
+    errors = defaultdict(list)
+    for r in records:
+        if r[0]=='row' and r[1] in ('wearer','other') and r[2].startswith('2018')==may:
+            errors[r[1],r[2],r[3]].append((float(r[12])-np.array(r[15:17],float))**2)
+    bydate = defaultdict(list)
+    for role,day,k in errors:
+        if role=='wearer':
+            bydate[day].append([np.mean(errors[t,day,k],0) for t in ('wearer','other')])
+    avg = np.mean([np.mean(v,0) for v in bydate.values()],0)
+    pooled = np.mean([r for v in bydate.values() for r in v],0)
+    print('ratio-of-means',may,1-avg[:,1]/avg[:,0],'block-gain',pooled[:,0]-pooled[:,1])
