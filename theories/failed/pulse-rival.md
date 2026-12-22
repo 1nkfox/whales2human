@@ -1,8 +1,10 @@
 # T-634 · When even the runner-up cannot rule out a stranger
 
-**Two first visits defeat all five correctly ranked returns.** In
+**At the exported values, two first visits block all five correctly
+ranked returns.** Perturbing the pulse intervals by up to half a grid
+step lets one return through in 46.4% of draws. None reaches three. In
 [Assayag et al., S19A](../../SOURCES.md#s19a-retagged-deployment), SAM
-and TWEAK each looked like a different enrolled whale. For **every**
+and TWEAK each looked like a different enrolled whale. For every original
 correct return one of these mistakes had both a closer winner and a
 more distant second choice. An identification rule that favors both
 advantages cannot keep that return while rejecting both mistakes.
@@ -48,10 +50,41 @@ two witnesses suffice even if **every pairwise distance** moves by
 up to 0.001 ms independently. The two ordered distances can each
 move by at most that much, so we required gaps exceeding 0.002 ms
 between first and second and allowed opposite shifts for each comparison.
-This post-score check addresses rounding only. Actual measurement or
-assignment error could be larger.
+This post-score check perturbs derived distances. We overstated its
+scope when we said it covered rounding of the underlying measurements.
 
-## How many false names are unavoidable?
+## What changes when the intervals move?
+
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/634)
+identified a fragile comparison. The gap between the nearest distances
+for TWEAK 078c and TBB 097a is about 0.0021 ms. Half a nominal interval
+step is about 0.0042 ms, or 0.0040 ms on sw134a. We knew the reviewer's
+44–47% escape frequency for TBB 097a before this retrospective check.
+
+Following the [review protocol](../../experiments/pulse-rival-precision.md#review-follow-up-on-pulse-interval-steps),
+move each usable interval independently, uniformly within half a step
+of its export. Rebuild profiles and all comparisons on the same screened
+series. Each cell counts **blocked correct ranks / correct ranks** in
+1,000 draws. The counts agree for blocks by first visits alone and
+blocks by any error, including masked challenges. No return ties.
+
+| Return | Seed 609 | Seed 634 | Seed 1634 |
+| --- | ---: | ---: | ---: |
+| FORK 085a | 1,000/1,000 | 1,000/1,000 | 1,000/1,000 |
+| FORK 090b | 1,000/1,000 | 1,000/1,000 | 1,000/1,000 |
+| TBB 091a | 826/826 | 833/833 | 852/852 |
+| TBB 097a | 531/1,000 | 529/1,000 | 548/1,000 |
+| JOCASTA 133a | Always wrong | Always wrong | Always wrong |
+| LAIUS 134a | 1,000/1,000 | 1,000/1,000 | 1,000/1,000 |
+
+TBB 091a lost the nearest rank in 489 draws. TBB 097a alone could
+be accepted without error in 469, 471 and 452 draws respectively.
+The remaining 1,608 draws admitted none. Thus the universal block at
+the exported values does not survive. No draw admitted two, let alone
+the three required to retain the proposal. These frequencies describe
+the chosen perturbations. They do not estimate real recording errors.
+
+## How many false names are unavoidable at the exported values?
 
 There are six returns from four names, ten first visits with prior
 candidates and six extra challenges deleting the true name on each

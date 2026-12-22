@@ -22,7 +22,8 @@ def mad(a):
     return median(abs(x - center) for x in a)
 
 
-def visits(path):
+def visits(path, batches=None):
+    intervals = {}
     if sha256(path.read_bytes()).hexdigest() != SOURCE:
         raise ValueError('Check S19A file version and line endings')
     counts, marks, groups = Counter(), defaultdict(list), defaultdict(list)
@@ -58,6 +59,8 @@ def visits(path):
                 counts['few IPIs'] += 1
                 continue
             groups[day, tag, name].append((time, i, n, median(p), mad(p)))
+            if batches is not None:
+                intervals[i] = list(map(float, p))
     result = []
     for (day, tag, name), group in sorted(groups.items()):
         rows = sorted(r for r in group if r[1] not in disputed)
@@ -68,6 +71,8 @@ def visits(path):
             print('short', tag, len(rows))
             continue
         _, lines, clicks, centers, spreads = zip(*rows[:10])
+        if batches is not None:
+            batches[day, tag] = [intervals[i] for i in lines]
         profile = (median(centers), mad(centers), median(spreads))
         counts['selected clicks'] += sum(clicks)
         print('use', day, tag, name, *lines)
@@ -155,7 +160,52 @@ def precision(choices):
             print('precision', h.tag, 'stable', h.y-h.x > twice, 'blockers', block)
 
 
-def main(path):
+def jitter(data, batches):
+    """Retrospective sensitivity to the export grid, after reviewer feedback."""
+    from random import Random
+
+    def perturb(visit, rng):
+        day, tag, name, _ = visit
+        rate = 125 if tag == "sw134a" else 120
+        calls = [[v + (rng.random() - 0.5) / rate for v in row]
+                 for row in batches[day, tag]]
+        centers = list(map(median, calls))
+        profile = median(centers), mad(centers), median(map(mad, calls))
+        return day, tag, name, profile
+
+    returns = [q.tag for q in compare(data, 3) if q.kind in ('hit', 'miss')]
+    print("seed tag miss abstain hit blocked_by_new blocked_by_any unblocked")
+    for seed in (609, 634, 1634):
+        rng = Random(seed)
+        counts = defaultdict(Counter)
+        ceilings = Counter()
+        for _ in range(1000):
+            choices = compare([perturb(v, rng) for v in data], 3)
+            errors = [q for q in choices if q.kind != 'hit']
+            free = 0
+            for q in choices:
+                if q.kind not in ('hit', 'miss'):
+                    continue
+                totals = counts[q.tag]
+                totals[q.kind] += 1
+                if q.kind == 'hit':
+                    forced = [e for e in errors if RULES['both'](e, q)]
+                    totals['new'] += any(e.kind == 'new' for e in forced)
+                    totals['any'] += bool(forced)
+                    free += not forced
+            ceilings[free] += 1
+        for tag in returns:
+            c = counts[tag]
+            print(seed, tag, c['miss'], 1000 - c['hit'] - c['miss'], c['hit'],
+                  c['new'], c['any'], c['hit'] - c['any'])
+        print(seed, 'zero-error ceilings', dict(sorted(ceilings.items())))
+
+
+def main(path, stress=False):
+    if stress:
+        batches = {}
+        data = visits(path, batches)
+        return jitter(data, batches)
     data = visits(path)
     for width in [3, 1]:
         print('dimensions', width)
@@ -174,4 +224,7 @@ def main(path):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('table', type=Path)
-    main(ap.parse_args().table)
+    ap.add_argument('--jitter', action='store_true',
+                    help='rebuild three-feature profiles under interval perturbations')
+    args = ap.parse_args()
+    main(args.table, args.jitter)
