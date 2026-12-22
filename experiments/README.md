@@ -25218,6 +25218,23 @@ Recording offsets from [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 are built in. The recording lead line gives date code, n, number below
 30 seconds, number below zero and minimum with cue and target IDs.
 
+## Listener power
+
+For each failed listener test that publishes a two-group proportion comparison, computes the smallest effect it could have resolved at p < 0.05 by a two-sided Fisher exact test. Reads one CSV of page dispositions and quotations: no external material, no network, no third-party package.
+
+```sh
+python3 -I experiments/listener_power.py
+```
+
+Expect **85 pages**, **49 in-scope listener tests**, **6** stating a two-group comparison, and minimum detectable risk ratios of **1.31×, 1.47×, 1.67×, 1.92×** plus **6.22×** for the pre-seen F05, with one undefined. Six is below the plan's threshold of ten, so no median is claimed. That is the first version, kept as the frozen script prints it; its count was wrong.
+
+```sh
+python3 -I experiments/listener_power_review.py
+python3 -I experiments/listener_power_review.py --self-test
+```
+
+The review check, written after the maintainer's review, reads the corrected table `listener-power-rows-reviewed.csv`. Expect dispositions **12 / 57 / 0 / 16** against the first 6 / 43 / 25 / 11, **69** in-scope listener tests, and for each two-group test the MDRR, exact power at that effect (**51% to 67%**), power at 1.25×, 1.5×, 2× and 3×, the true ratio found 80% of the time (**1.11× to 7.23×**) and the observed ratio with its interval (sixth-click **2.74×, 1.72 to 4.36**, with 63% power for a doubling). It then prints the median that is not claimed (MDRR 1.47×), the two paired designs (overlap 0 discordant of 24; trio-effort 17 against 26, p 0.2221) and the two date-level tables (timing-risk 94 vs 83.6 expected, p 0.0490, the other six dates 22/113 vs 17/72; thirdvoice 29 vs 22.9, p 0.0429, the other four dates 3/14 vs 7/29). Under a second. See the [argument](listener-power.md) and the [frozen plan](listener-power-plan.md).
+
 ## Reply and the next coda
 
 Scores [T-1055](../theories/failed/reply-shortening.md): whether a role's coda is shorter than its previous one predicts when another role started a coda in between. Needs only the [quick-start file](#start-with-one-file). Fixed seeds, no third-party package.
