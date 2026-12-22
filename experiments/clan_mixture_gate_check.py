@@ -45,26 +45,37 @@ def main():
                 names.append(c)
         obs = counts(sample)
         w = g.em_fit(P, obs, iters=20000, tol=1e-12)
-        return g.tv_distance(g.mix_pmf(P, w), obs)
+        # POST HOC AFTER REVIEW: TV minimum by T-203's own two-phase simplex
+        wm = g.tv_min_weights(P, obs)
+        return g.tv_distance(g.mix_pmf(P, w), obs), g.tv_distance(g.mix_pmf(P, wm), obs)
 
-    s03_tv = fit(rows, s03)
-    print(f"S03 TV at EM fit {s03_tv:.5f}")
+    def verdict(s, vals):
+        over = sum(t > 0.10 for t in vals)
+        if s > max(vals) and over <= 1:
+            v = "gate supported"
+        elif over >= 3 or s <= max(vals):
+            v = "gate uncalibrated (T-203 qualified)"
+        else:
+            v = "partly calibrated"
+        return f"{over}/{len(vals)} years > 0.10; max {max(vals):.5f}; S03 {s:.5f} -> {v}"
+
+    s03_tv, s03_min = fit(rows, s03)
+    print(f"S03 TV at EM fit {s03_tv:.5f}; TV minimum {s03_min:.5f}")
     years = sorted({y for (y, _, _) in rows if sum(1 for r in rows if r[0] == y) >= 687})
-    tvs = []
+    tvs, mins = [], []
     for y in years:
         ref = [r for r in rows if r[0] != y]
         held = [n for (yy, _, n) in rows if yy == y]
-        t = fit(ref, held)
+        t, m = fit(ref, held)
         tvs.append(t)
-        print(f"{y}: whole year n={len(held)} TV at EM fit {t:.5f}")
-    over = sum(t > 0.10 for t in tvs)
-    if s03_tv > max(tvs) and over <= 1:
-        v = "gate supported"
-    elif over >= 3 or s03_tv <= max(tvs):
-        v = "gate uncalibrated (T-203 qualified)"
-    else:
-        v = "partly calibrated"
-    print(f"whole-year verdict: {over}/{len(tvs)} years > 0.10; max {max(tvs):.5f}; S03 {s03_tv:.5f} -> {v}")
+        mins.append(m)
+        left = {c: sum(1 for r in ref if r[1] == c) for c in g.CLANS}
+        own = {c: sum(1 for r in rows if r[0] == y and r[1] == c) for c in g.CLANS}
+        thin = [f"{c} {left[c]}/{left[c] + own[c]}" for c in g.CLANS if own[c] and left[c] < own[c]]
+        print(f"{y}: whole year n={len(held)} TV at EM fit {t:.5f}; TV minimum {m:.5f}; "
+              f"clans left with fewer reference rows than held out: {', '.join(thin) or '-'}")
+    print("whole-year verdict, EM fit: " + verdict(s03_tv, tvs))
+    print("whole-year verdict, TV minimum (post hoc after review): " + verdict(s03_min, mins))
 
 
 if __name__ == "__main__":

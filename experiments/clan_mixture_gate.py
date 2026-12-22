@@ -185,6 +185,28 @@ def main():
     if a.posthoc:
         posthoc_date_split(gal_len, gal_year, gal_date, gal_clan, s03_len,
                            s03["date"].to_numpy(), years, a.draws, np.random.default_rng(a.seed + 1))
+        posthoc_s03_bootstrap(ref_all, s03_len, s03["date"].to_numpy(), rows, a.draws,
+                              np.random.default_rng(a.seed + 2))
+
+
+def posthoc_s03_bootstrap(ref_all, s03_len, s03_date, rows, draws, rng):
+    """POST HOC AFTER REVIEW. Date bootstrap of S03 (resample its 23 dates with replacement),
+    to show how far the S03 TV moves against the 0.0035 margin to held-out 1999."""
+    dates = np.unique(s03_date)
+    by = {d: np.flatnonzero(s03_date == d) for d in dates}
+    tems, tmins = [], []
+    for _ in range(draws):
+        pick = np.concatenate([by[d] for d in rng.choice(dates, len(dates), replace=True)])
+        e, m, _w = score(ref_all, s03_len[pick])
+        tems.append(e)
+        tmins.append(m)
+    tems, tmins = np.array(tems), np.array(tmins)
+    prim = {r[1]: (r[2], r[3]) for r in rows if r[0] == "primary"}
+    print("\nPOST HOC AFTER REVIEW: S03 date bootstrap (23 dates resampled with replacement):")
+    print(f"  TV at EM fit median {np.median(tems):.5f}, 95% {np.percentile(tems, 2.5):.5f}-{np.percentile(tems, 97.5):.5f}; "
+          f"share of draws below held-out 1999 median {np.mean(tems < prim[1999][0]):.3f}, below 2013 median {np.mean(tems < prim[2013][0]):.3f}")
+    print(f"  TV minimum   median {np.median(tmins):.5f}, 95% {np.percentile(tmins, 2.5):.5f}-{np.percentile(tmins, 97.5):.5f}; "
+          f"share of draws below held-out 1999 median {np.mean(tmins < prim[1999][1]):.3f}")
 
 
 def posthoc_date_split(gal_len, gal_year, gal_date, gal_clan, s03_len, s03_date, years, draws, rng):

@@ -88,10 +88,11 @@ each S02 Galápagos year with ≥687 codas as a pseudo-S03 and refit the clan
 distributions without it. Held-out 1999 scored a median TV of 0.144 (above
 S03's 0.141) and 2013 scored 0.107; a separate whole-year recount gave 0.142
 and 0.133. Under its frozen rule the 0.10 gate is **uncalibrated**: it also
-fires on ordinary unseen Galápagos years. S03 ranks second of eight samples by
-misfit. The "insufficient" verdict above therefore does not show that S03
-differs from S02 more than S02 years differ from each other. Exploratory; same
-recordings.
+fires on unseen Galápagos years. Those two years each hold most of one clan's
+rows (SI in 1999, PALI in 2013). Within S03's own date-bootstrap interval
+(0.081–0.217), S03 cannot be told apart from held-out 1999. It is worse than
+the other five held-out years. A fair reading: S03 fits about as badly as the
+worst held-out S02 year. Exploratory; same recordings.
 
 ## Strongest remaining rivals
 

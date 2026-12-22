@@ -1227,6 +1227,9 @@ python3 -I experiments/clan_mixture_gate_check.py --pacific "$D/S02/pacific_coda
 Expect S03 TV 0.14071 / TV minimum 0.11334; held-out medians 1999 0.14423 and
 2013 0.10663 above 0.10; frozen verdict `gate uncalibrated (T-203 qualified)`.
 The recount prints whole-year 1999 0.14241 and 2013 0.13295 and the same verdict.
+After review (post hoc): the S03 date bootstrap gives TV 0.08059–0.21746, with
+50.5% of draws below held-out 1999. The recount's TV minimum gives 2013 0.12355
+against S03 0.11334, and the same verdict.
 
 ## S03 misfit diagnosis
 
