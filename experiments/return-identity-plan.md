@@ -72,3 +72,18 @@ previous B within the same 60 s also before the prior B with identical
 previous type (longer run), and inspect contrary locators. Separately
 match time since A ended in bands [.25,1), [1,3), [3,10), [10,infinity).
 These are exploratory checks on used dates; no additional decision rule.
+
+## Transfer diagnostic after observing reduced repetition
+
+S19A exact type repetition dropped 15.78 points, 17.12 after fixing
+the previous exact type. Check a narrower proxy on S04 as a descriptive
+transfer. Before scoring the proxy, inspected worksheet format, verified
+27 pinned digests, know S04 timing from #204, #359 and social swaps.
+Keep the two dates separate, binary 0/1 sheets only, >=2 clicks.
+Repeat without the two disputed sheets. Focal is a local annotation,
+not a verified animal. All clocks on one sheet. Never combine panels.
+Use the same time, exclusion and matching rules. Classify exact fives
+as regional-like when min(g1,g2)>max(g3,g4) and g1+g2>=1.4(g3+g4)
+(#204 shape). Count repeat of the previous B click count as a proxy for
+type persistence. Apply both proxy outcomes also to S19A. No claim of
+replication for a different endpoint. Report sparse coverage.
