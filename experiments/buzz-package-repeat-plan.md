@@ -24,8 +24,7 @@ field teams. Archive link only. Use pairs 241a/b, 244a/245a, 255b/c, 259a/b (Aug
 starts), both directions and overnight continuation together. Distinct wearers come from the S164F assignment
 audit (#164/#401). Exclude other tags, including double devices. Only 241 has independent sustained proximity
 evidence. All four pairs are spent. #810 used one A flag and one later B minute conditional on an earlier B
-start. #374 varied recency for one future minute. #179/#508 varied A's count and forecast depth reversal. #1457
-studies stroke transfer between bins. #1466, #1445 and #1396 use strokes, dive duration and vertical speed,
+start. #374 varied recency for one future minute. #179/#508 varied A's count and forecast depth reversal. #1457 compares new starts with carryover at the same exposure. #1466, #1445 and #1396 use strokes, dive duration and vertical speed,
 respectively. No new recordings or holdout.
 
 At B time t choose the latest A minute ending in (t−120, t−60] seconds. Require contiguous native minute
