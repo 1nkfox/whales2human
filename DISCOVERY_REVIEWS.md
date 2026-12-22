@@ -1803,4 +1803,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#383](https://github.com/DenisSergeevitch/whales2human/pull/383). No discovery changed. The [two-tag comparison](theories/failed/click-order.md) found no reliable order reversal or additional excluded cue. It neither assigns the callers nor retests the specific [W03](discoveries/paired-starts.md) pairs.*
 
+*Reviewed 2026-12-20 in [#413](https://github.com/DenisSergeevitch/whales2human/pull/413). No discovery changed. [Return history](theories/failed/return-history.md) improves a timing comparator on reused annotations. Continuing clicks failed and no paired pattern change or hearing was verified.*
+
 *Reviewed 2026-12-20 in [#418](https://github.com/DenisSergeevitch/whales2human/pull/418). No discovery changed. Selecting the [original launch checksums](experiments/README.md#check-the-shared-input-list) restores two replays and leaves the [pulse comparison](discoveries/pulse-views.md) unchanged.*

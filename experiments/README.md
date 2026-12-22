@@ -29890,3 +29890,60 @@ passes. A day with no pair prints empty date totals. `omit` gives
 pairs, surviving reversals and surviving speed exceptions after leaving
 out that date. All output, including source locators, can stay outside
 the checkout.
+
+## Return history
+
+[T02 · Results and misses](../theories/failed/return-history.md) ·
+[Plan and follow-up](return-history-plan.md). Run from this checkout
+with the original [S01](../SOURCES.md#s01-dominica-dialogues) dialogue
+file from [above](#start-with-one-file) and the 27
+[S04](../SOURCES.md#s04-may-recordings) worksheets listed under
+[Other recordings](#other-recordings) in `$D/S04`. Keep the files
+and all outputs outside the checkout. Obtain the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table as
+below. Use the original source terms. No new manual assignments.
+Tested with Python 3.12.14.
+
+```sh
+mkdir -p "$D/retagged"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged/codas.csv"
+R=$(mktemp -d)
+python3.12 -m venv "$R/env"
+P="$R/env/bin/python"
+"$P" -m pip install numpy==2.3.5 scipy==1.17.0 xlrd==2.0.2
+export OPENBLAS_NUM_THREADS=1
+"$P" -IB experiments/return_history.py "$D" --details > "$R/scores"
+"$P" -IB experiments/return_history_checks.py "$D" > "$R/checks"
+"$P" -IB experiments/return_history_audit.py "$D" "$R/scores" --checks "$R/checks"
+grep -E '^(loss primary (earlier|later)|control|changed)' "$R/scores"
+grep -E '^(earlier |later |filtered |example |main |swap )' "$R/checks"
+```
+
+The scorer verifies [launch hashes](inputs.sha256) for just the
+requested inputs and the separate S19A pin. Read `risk` for recording,
+series, interval and return counts. `bin` gives date, recording,
+one-based anchor and next row including the header, B label, zero-based
+step, outcome and seven probabilities in model order. Drop `--details`
+for summary only, skipping the audit. The primary result is 2,057
+earlier and 543 later intervals. Later starts → clicks costs
+3.120726 → 3.123071 nats, with 25/199 rotations at least as favorable.
+The checks print the alternate fits, assignment filters, largest
+misses and the separate F04 sensitivity (411 intervals or 224 using
+alternate tags). The audit independently rebuilds all 54,425 primary
+steps from source, fits by Newton steps and checks all nine F04 tag
+summaries. We saw maximum primary probability error below .000002,
+with tolerance .00001 for the independent fits.
+
+Optional comparison using a separate reviewed checkout of
+[#359 at 44c3028](https://github.com/khakhulin/whales2human/tree/44c3028ad7c2b78efd951f4cee408b4994dcef9c)
+as `$OLD`. Nothing from that branch is required above. Expect 54,425
+rows and identical keys, outcomes and three old probabilities to the
+ten printed decimals.
+
+```sh
+"$P" -IB "$OLD/experiments/recipient_forecast.py" "$D" --details > "$R/old"
+awk '$1=="bin" {print $2,$3,$4,$5,$6,$7,$8,$11,$12,$13}' "$R/old" | LC_ALL=C sort > "$R/old-bins"
+awk '$1=="bin" {print $2,$3,$4,$5,$6,$7,$8,$9,$10,$11}' "$R/scores" | LC_ALL=C sort > "$R/new-bins"
+wc -l "$R/old-bins"
+cmp "$R/old-bins" "$R/new-bins"
+```
