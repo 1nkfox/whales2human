@@ -94,3 +94,15 @@ assert rebuilt == actual
 print('verified', len(actual), 'rows including repeated comparisons')
 for key, values in by_group.items():
     print(key, *(round(mean(v), 6) for v in zip(*values)))
+
+# Compare reference restrictions on identical calls, retaining #1275 weights.
+for mode in ('past', 'paired', 'shared'):
+    rows = [(tag.split('-', 1)[1], i, day, name) for (tag, i), (day, name, _) in rebuilt.items()
+            if tag.startswith(mode+'-')]
+    for source in ('day', mode):
+        by_id = defaultdict(lambda: defaultdict(list))
+        for pair, i, day, name in rows:
+            guess = rebuilt[source+'-'+pair, i][2][1].split(',')
+            by_id[name][day].append(int(name in guess)/len(guess))
+        result = mean(mean(map(mean, daily.values())) for daily in by_id.values())
+        print(mode, len(rows), source, round(result, 6))
