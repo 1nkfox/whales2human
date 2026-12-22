@@ -408,5 +408,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T02 · More similar opening predicts the next of two roles](trio-replies.md) | History 36/52, with similarity 35/52. Only one date supplied any wins for the older role. | Check both source labels and true sound arrivals. Two audio clips align over 38.5 ms. |
 | [T02 · Naming a caller across dates](caller-transfer.md) | Five series gave 65/91 closed choices, but rejection still named 54/139 unfamiliar blocks. | Rank candidate tracks and test against independent video or tag assignment. |
 | [T02 · Stereo pulse matching](channel-abx.md) | Three calibration pulses added one hit out of 906 and lost five of 896 with channels swapped. | Compare synchronous non-target windows across independent receivers. |
+| [T-1054 · Recover F and U from joint recordings](fusion-across-years.md) | 14th of 36 pairs, 0/4 daily wins and 0/3 single controls. | The merger is documented. Rhythm persistence requires repeated known callers and stable controls. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

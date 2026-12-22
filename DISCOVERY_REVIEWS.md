@@ -1215,3 +1215,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @artkruglov in [#1051](https://github.com/DenisSergeevitch/whales2human/pull/1051). No discovery changed. The [T02 stereo comparison](theories/failed/channel-abx.md) missed its correction target in both directions. Matching synchronized windows cannot establish source identity or listener behavior.*
 
+*Reviewed 2026-12-21 in [#1054](https://github.com/DenisSergeevitch/whales2human/pull/1054). No discovery changed. [T-1054 · F and U](theories/failed/fusion-across-years.md) missed all three historical unit controls. The 2019 group labels cannot test individual responses or the existing fourth-click forecast.*
+
