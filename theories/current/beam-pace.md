@@ -8,6 +8,8 @@ a single pulse. Neither animal identity nor hearing is known.
 [T02](array-pace.md) · @vezmenov · [#423](https://github.com/DenisSergeevitch/whales2human/pull/423)
 · [Decisions](../../experiments/beam-pace-plan.md)
 · [Replay](../../experiments/README.md#level-and-pace)
+· [511 screened CCES rows](../../experiments/beam-trials.csv)
+· [Recount without audio](../../experiments/README.md#recount-the-480-cces-forecasts)
 
 ## A level change, then a different train's next interval
 
