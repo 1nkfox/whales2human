@@ -808,6 +808,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#536](https://github.com/DenisSergeevitch/whales2human/pull/536) | [T-536](theories/failed/roll-return.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) on twelve tags for credit, wearer grouping, timing, count, gaps and IPI. Jacobs et al. [S06 v2](#s06-depth-and-posture) p, pitch and roll for movement histories and four-second outcomes. [Exact files](experiments/README.md#roll-and-return). Sharma et al. [S01](#s01-dominica-dialogues) for an onset, count, role, recording and gap cross-check. After [review](https://github.com/DenisSergeevitch/whales2human/pull/536#pullrequestreview-6438938855), reshuffle the same S19A flags within dates and refit on S06 for both time directions. All DSWP records overlap earlier work. No source data included. |
 | 2026-12-21 | @aklto · [#778](https://github.com/DenisSergeevitch/whales2human/pull/778) | [W03 lag check](discoveries/paired-starts.md#does-the-short-lag-pattern-survive-without-the-cutoff) | Reuse the 19 derived opportunities in [paired-starts.csv](experiments/paired-starts.csv), built from [S01](#s01-dominica-dialogues) rows and [S04](#s04-may-recordings) May tracks in [W03](discoveries/paired-starts.md). Recomputed only lag ranks, within-recording reassignments and the earlier call's first gap (`lag_ms − margin_ms`). No new data or external material; no source file was downloaded. |
 | 2026-12-21 | @weals-theater · [#430](https://github.com/DenisSergeevitch/whales2human/pull/430) | [T-244](theories/failed/vowel-move.md) | Correct the [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) input list. Checked Jacobs et al. [S06](#s06-depth-and-posture) v2 hashes against Mendeley metadata and recounted clock matches with [S01](#s01-dominica-dialogues) dates and [S19A](#s19a-retagged-deployment) intervals. The inventory check needed no sensor samples. The subsequent [T-244 replay](experiments/README.md#vowel-and-movement) used ten S06 v2 files and the existing hand and automatic labels from Beguš et al. [S58B](#s58b-spectral-labels). |
+| 2026-12-21 | @weals-theater · [#621](https://github.com/DenisSergeevitch/whales2human/pull/621) | [T-621](theories/failed/azores-buzz-order.md) | [S340A](#s340a-azores-dive-segments) · Use one-minute buzz counts and movement in adjacent segments, training in 2017–18 and evaluating in 2019. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4365,6 +4366,12 @@ SHA-256 `48c17b4e8dc413f1158f98934f13f17986e67b4586e1002bf1a426cf0bfbbd54`.
 IDs 1–12. Use dive ID and time for adjacency, mean depth and
 its change for matching and positive buzz count for presence.
 No source records or locations redistributed.
+
+[T-621](theories/failed/azores-buzz-order.md) uses the UTF-8 text export, SHA-256
+`48c17b4e8dc413f1158f98934f13f17986e67b4586e1002bf1a426cf0bfbbd54`.
+Use the 60 s rows, event, specimen and dive keys, published time, buzz
+counts, mean depth and depth and vertical velocity variances. Window
+selection, models and comparisons are ours. No source rows redistributed.
 
 ## S344L Three-tag distances
 

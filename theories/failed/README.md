@@ -473,5 +473,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1020 · Gulf second clock](gulf-second-clock.md) | Depth alignment left 8.10% of click marks unmatched vs 1.72% using floor. | Check apparent pauses against the underlying detection and coverage rules. |
 | [T03 · Pooling Pacific clans beat restricting to the same clan on 10,348 sixth-click forecasts](sixth-abroad.md) | Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. | Retire the same-clan restriction. Test independent clan assignments and train endings. |
 | [T-536 · Roll and return](roll-return.md) | The four-second roll forecast failed. Real and shuffled flags cost almost the same on average. | The association with less preceding roll was post hoc and remains unexplained. Test independently localized calls and measure tag rotation. |
+| [T-621 · A more recent buzz predicts more variable vertical speed](azores-buzz-order.md) | The slope was negative and error rose on three of five test recordings. | Separate time since the last buzz from ongoing motion. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
