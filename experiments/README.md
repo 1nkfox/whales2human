@@ -11553,6 +11553,17 @@ M1; the best is 0.05741822 at alpha 100. The public-like length-11
 ICI1 sample has 227 rows across 10 dates; current-only LODO MAE is
 0.09583711 and past-plus-current is 0.09973699.
 
+## T-256
+
+[Does an interrupted whale wait longer before its next coda?](../theories/failed/interrupted-yields.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/interrupted_yields.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/interrupted_yields_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00030** (5/7 dates), p = 0.3497 (shuffle) and 0.7333 (rotation), verdict `FAIL`, and −0.00124 on the later dates. The [report](../theories/failed/interrupted-yields.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Age and distance to a newborn
 
 [T-320](../theories/failed/age-distance.md) · [Plan](age-distance-plan.md) ·
@@ -11611,17 +11622,6 @@ uses S8D times directly in plotted order. Only the final 4E point
 lacks a corresponding time and falls outside all scored windows.
 Age grouping, panel labels and approximate audio origins are fixed
 in the plan. No manual marking or original drone tracks needed.
-
-## T-256
-
-[Does an interrupted whale wait longer before its next coda?](../theories/failed/interrupted-yields.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
-
-```sh
-python3 -I experiments/interrupted_yields.py "$D/S01/sperm-whale-dialogues.csv"
-python3 -I experiments/interrupted_yields_check.py "$D/S01/sperm-whale-dialogues.csv"
-```
-
-Expect a corrected equal-date gain of **−0.00030** (5/7 dates), p = 0.3497 (shuffle) and 0.7333 (rotation), verdict `FAIL`, and −0.00124 on the later dates. The [report](../theories/failed/interrupted-yields.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
 
 ## T-322 Contact clock
 
@@ -32587,6 +32587,25 @@ and 58 forecasts respectively at the original grid origin. Audit
 locators are R rows in Norway and zero-based bins per section for
 codas. The half-step rerun uses its own grid.
 
+## Failure map
+
+[Result](../theories/failure-map.md) · [Plan](failure-map-plan.md) ·
+[First codes](failure-map-codes.csv) · [Second codes](failure-map-second.csv) ·
+[Page fields](failure-map-pages.csv) · [Script](failure_map.py) ·
+[Recount](failure_map_check.py). No external material. Standard library only,
+run from the repository root.
+
+```sh
+python3 -I experiments/failure_map.py agree
+python3 -I experiments/failure_map.py draw
+python3 -I experiments/failure_map_check.py
+```
+
+Expect 62/65 matching questions, 53/65 matching reasons, the two published
+tables and `OK: 150 cells, 35 links, all 649 pages reachable from the index`.
+The codes are reading judgments and cannot be recomputed. `pages` and `sheet`
+rebuild what the reader saw. Run them with `theories/failed/` at `c663921778`,
+because a later version adds pages that have no code.
 ## One-second coda warning
 
 [T02 report](../theories/failed/own-start.md) · [Plan](own-start-plan.md)
