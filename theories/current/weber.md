@@ -2,7 +2,7 @@
 
 **Open, because the marks are about as uncertain as the whales.** People and many animals time an interval with an error in proportion to its length. In even sperm whale calls the gaps scatter by about 7 ms around the speed of the call, or 3.4% of a gap in the Pacific. Marking the clicks alone would give about 5 ms. How the whale's own error grows with the gap depends on how much of this we take away.
 
-One thing is usable now: **in these tables the scatter is closer to a fixed number of milliseconds than to a fixed percentage.**
+One thing is usable now: **in most of these calls the scatter is closer to a fixed number of milliseconds than to a fixed percentage.** In the Pacific this rests on one clan.
 
 2026-12-22 · exploratory · @boris-timofeenko · [#1427](https://github.com/DenisSergeevitch/whales2human/pull/1427) · [Plan](../../experiments/weber/plan.md) frozen in [2ec9651](https://github.com/boris-timofeenko/whales2human/commit/2ec9651a7ad68bb4c1fc46a43adc5e9692276610) before any scatter was compared with a gap · [Output](../../experiments/weber/results/)
 
@@ -22,15 +22,27 @@ The plan asked for the same verdict in both seas and from the comparison within 
 
 ## Why it is open
 
-In simulations with the real groups the method names the right story in 60 to 87% of sets and a wrong one in at most 5%. So it could have answered, if the errors were the whale's own. The error of a mark is taken as 2.8 ms from calls marked on two tags off Dominica ([T-1374](inner-clock.md)). It is not known for the Pacific. Removing it moves beta from 0.26 to 0.71, across the whole question.
+The marking error does two things. It moves the answer, and it takes away most of the power to give one. We simulated errors of known beta, added marking error to them and removed it again, as in the real score.
+
+| True beta | Pacific: right, wrong, open | Dominica: right, wrong, open |
+| --- | --- | --- |
+| 0, motor | 27%, 0%, 73% | 61%, 9%, 31% |
+| 0.5, counter | 2%, 8%, 91% | 39%, 14%, 48% |
+| 1, timer | 23%, 1%, 77% | 64%, 4%, 33% |
+
+So the Pacific would mostly have come out open whatever the truth. In 23 of its 181 groups the scatter is no larger than the assumed marking error, and the program sets their remaining error to 5% of the scatter. The error of a mark is taken as 2.8 ms from calls marked on two tags off Dominica ([T-1374](inner-clock.md)). It is not known for the Pacific. Removing it moves beta from 0.26 to 0.71, across the whole question.
 
 ## What to do with it
 
-- **Give a forecast of the next click a tolerance in milliseconds, not in percent**, when it is scored on these tables. For even calls 7 to 9 ms is one standard error around the speed of the call. As marked, Weber's law with beta = 1 is excluded in both seas.
+- **Give a forecast of the next click a tolerance in milliseconds, not in percent**, when it is scored on these tables. For even calls 7 to 9 ms is a typical error around the speed of the call. **This holds for Dominica and for the Regular clan**, which supplies 6,147 of the 6,391 Pacific calls. As marked, beta = 1 is excluded there. Without that clan the Pacific gives +0.63 (+0.12 to +1.17) as marked, which includes 1.
 - Do not read that as a fact about whales. It is a fact about whales and marks together.
-- 3.4% is an upper limit for the unsteadiness of Pacific whales in even calls. It includes the marks.
+- 3.4% is the median over Pacific groups. Weighted by calls the root mean square is 4.2%. Both include the marks, so they are typical values and not limits.
 
 **Next decisive test.** Mark the clicks of even calls again from sound, to a tenth of a millisecond, for slow and fast calls. With marks that good, 200 calls across gaps of 80 to 350 ms should separate 0, 0.5 and 1.
+
+## Corrected after review
+
+The first version claimed the exclusion of beta = 1 for the whole Pacific, called 3.4% an upper limit, and gave a rate of wrong verdicts from a simulation that left the marking error out. [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/1427) pointed out all three.
 
 ## Limits
 
