@@ -88,3 +88,46 @@ give removed and added decisions versus #1407 for outsider errors, known
 errors and correct names respectively.
 
 A separate implementation on the same extracted data reproduced the primary counts.
+
+## Post-review check with one delay
+
+@yesetsissenov [reported 81.8% with a nearest-median rule](https://github.com/DenisSergeevitch/whales2human/pull/1399#issuecomment-7955268312)
+when the correct name was available. This exploratory
+[addendum](id-distance-plan.md#post-review-comparison-with-a-single-delay)
+at 83ba9ca32 tests missing names on the same folds as above.
+Use only the strongest #1399 delay. Choose the closest median over
+all training clips of each remaining ID, breaking ties by lower ID.
+Keep half-sample medians. At 44.1 kHz require distance ≤4.41 samples
+(0.10 ms), then also require the two nearest medians to lie more than
+8.82 samples (0.20 ms) apart. The scales come from
+[#615](../theories/failed/raw-ipi.md) and [#71](../theories/current/voice-marker.md)
+on other recordings. Neither is calibrated for this selection.
+
+| Rule | False names / 190 | Known correct / 393 | Known wrong | Known withheld |
+|---|---:|---:|---:|---:|
+| Forced median |190|334|59|0|
+| Distance alone |99|299|42|52|
+| Both conditions |82|187|14|192|
+
+| Missing ID | False forced | False distance | False both | Known trials | Both correct | Both wrong | Both withheld |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|5560|66|55|39|87|55|4|28|
+|5561|45|41|41|96|68|8|20|
+|5703|49|3|2|66|23|0|43|
+|5727|30|0|0|144|41|2|101|
+
+**Retire the combined rule.** It named 82/190 outsiders (43.16%),
+above both the 10% limit and #1407's 39/190. On known trials it
+achieved 187/201 precision (93.03%) and 187/393 correct (47.58%).
+Omitting each date's scores left 36.61–50.62% false names, more than
+#1407 in every comparison. Known precision ranged from 88.57% to
+95.26% and known correct from 38.99% to 56.52%. With 5561 removed,
+the separation check prevented zero of 41 distance errors. Separation
+among remaining medians cannot rule out a close missing rival.
+
+For the [review replay](id_distance_review.py) substitute
+`experiments/id_distance_review.py` for `experiments/id_distance.py`
+in the command above. It runs the original first. Each review row
+reports outsiders, false names, known trials, known correct, known
+wrong and known withheld. Date rows append the omitted-date false
+count, #1407 false count and three rates in the order above.
