@@ -2496,3 +2496,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#181](https://github.com/DenisSergeevitch/whales2human/pull/181). No discovery changed. [Renewed fast clicks](theories/current/buzz-bin.md#why-can-start-records-disagree) accompanied both disputed starts in the 2005 trio. Scoring starts gave two disagreements and scoring any overlap gave 43. The cause remains uncertain.*
 
+*Reviewed 2026-12-20 in [#289](https://github.com/DenisSergeevitch/whales2human/pull/289) by @Waland2. No discovery changed. [Adult-like clicks and calf ascent](theories/current/calf-ascent.md) tested a different sound and recipient. Holding depth beat the adjustment on four dives from one calf.*
+
