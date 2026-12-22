@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-1564 | [Blind raw-audio W01 test](theories/current/blind-audio-w01.md) · Inconclusive (both rounds) | Pre-register multi-hour calibrated 6-ch array recordings across 6–8 social encounters with boundary-free `h10`; 1-ch detection collapsed under dense overlap across 137 raw files (195.15 min). | @meowfield · [#1564](https://github.com/DenisSergeevitch/whales2human/pull/1564) |
 | T-1331 | [Days a listener test needs](experiments/listener-days/README.md) · Design | Reserve 12 days with at least 10 calls of other whales after 21 s without any coda, or 19 days with at least 5. Then freeze one test of effort on them. | @boris-timofeenko · [#1331](https://github.com/DenisSergeevitch/whales2human/pull/1331) |
 | T-1339 | [Call length and depth](theories/current/pressure-tempo.md) · Inconclusive | Test whether `1+1+3` gets longer with depth below 5 m on new tags that repeat it at 10 and 100 m. | @boris-timofeenko · [#1339](https://github.com/DenisSergeevitch/whales2human/pull/1339) |
 | T02 / #1327 | [T02 · Count and wait](theories/failed/wait-count.md) · Longer wait retired | Preassign B and test the opposite prefix prediction on new localized pairs with multiple counts per date. | @IvanMihienko · [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327) |

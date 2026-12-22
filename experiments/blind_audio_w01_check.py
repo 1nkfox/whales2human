@@ -1,18 +1,26 @@
-"""Independent zero-shared-code verification of blind-audio-w01-rows.tsv.
+"""Independent zero-shared-code verification of blind-audio-w01 derived TSVs.
 
-Does NOT import blind_audio_w01.py or blind_audio_w01_replay_table.py.
-Re-implements from blind-audio-w01-plan.md alone:
+Does NOT import blind_audio_w01.py, blind_audio_w01_replay_table.py, or
+blind_audio_w01_r2_replay.py. Re-implements from the frozen plans alone:
   - W01 opening-screen audit on every derived row
   - 64-hex SHA-256 archive manifest completeness audit
   - Exact matched-peer comparison (pure Python)
   - Nested ridge logistic models using SciPy L-BFGS-B (independent optimizer)
-    for LOCO (S08-1ch, S62R-1ch, S08-6ch) and cross-ocean transfer
-  - Time-reversed W01 net score and exact one-sided sign test
+    for LOCO (Round 1, Round 2, DEV 10-min blocks, and pooled post hoc groups)
+    and cross-ocean transfer
+  - Time-reversed W01 net score, exact one-sided sign test, and suffix perm null
 
-Usage:
+Usage (Round 1):
     python3 -I experiments/blind_audio_w01_check.py \
         --rows experiments/blind-audio-w01-rows.tsv \
         --sha experiments/blind-audio-w01-archives.sha256
+
+Usage (Round 1 + Round 2 + post hoc pooled):
+    python3 -I experiments/blind_audio_w01_check.py \
+        --rows experiments/blind-audio-w01-rows.tsv \
+        --sha experiments/blind-audio-w01-archives.sha256 \
+        --r2-rows experiments/blind-audio-w01-r2-rows.tsv \
+        --r2-sha experiments/blind-audio-w01-r2-archives.sha256
 """
 from __future__ import annotations
 
@@ -51,6 +59,7 @@ def parse_tsv(path: Path):
                     "cond": line["cond"],
                     "enc": line["file_or_enc"],
                     "cl": line["cluster"],
+                    "t0": float(line["t_start_s"]),
                     "n": int(line["n_clicks"]),
                     "pace": float(line["pace_ms"]) / 1000.0,
                     "snr": float(line["median_snr_db"]),
@@ -288,13 +297,38 @@ def rev_check(label, rows):
     print(f"  [check REV {label}] both={n_both} eq_gain={(mean(cg) if cg else float('nan')):+.3f} wins={wins}/{len(nt)} p={p:.4g}")
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--rows", type=Path, default=Path("experiments/blind-audio-w01-rows.tsv"))
-    ap.add_argument("--sha", type=Path, default=Path("experiments/blind-audio-w01-archives.sha256"))
-    args = ap.parse_args()
-    check_sha(args.sha)
-    recs = parse_tsv(args.rows)
+def perm_check(label, rows, seed=20261222, n_perm=1000):
+    sub = [r for r in rows if r["n"] >= 12 and len(r["gaps"]) >= 9]
+    if not sub:
+        return
+    obs_h = obs_i = 0
+    for r in sub:
+        g = r["gaps"]
+        k = next((i + 1 for i in range(7, len(g)) if g[i] >= CUT), None)
+        if k is not None:
+            obs_i += 1
+            obs_h += int((len(g) - k) <= 2)
+    obs_r = obs_h / obs_i if obs_i else float("nan")
+    rng = np.random.default_rng(seed)
+    rates = []
+    for _ in range(n_perm):
+        ph = pi = 0
+        for r in sub:
+            g = r["gaps"]
+            tail = list(g[8:])
+            rng.shuffle(tail)
+            pg = g[:8] + tail
+            k = next((i + 1 for i in range(7, len(pg)) if pg[i] >= CUT), None)
+            if k is not None:
+                pi += 1
+                ph += int((len(pg) - k) <= 2)
+        if pi > 0:
+            rates.append(ph / pi)
+    pval = (1 + sum(1 for x in rates if x >= obs_r - 1e-12)) / (1 + len(rates)) if rates else 1.0
+    print(f"  [check PERM {label}] obs={obs_h}/{obs_i} ({obs_r:.3f}) perm_mean={(mean(rates) if rates else float('nan')):.3f} p={pval:.4g}")
+
+
+def audit_rows(tag, recs):
     bad_open = 0
     bad_hs = 0
     for r in recs:
@@ -304,28 +338,68 @@ def main():
             bad_open += 1
         if r["hs"] >= 0.30:
             bad_hs += 1
-    print(f"Row audit: {len(recs)} rows, bad_open={bad_open}, bad_hs={bad_hs}")
+    print(f"Row audit ({tag}): {len(recs)} rows, bad_open={bad_open}, bad_hs={bad_hs}")
     assert bad_open == 0 and bad_hs == 0
 
-    def get(col, st, cond="primary"):
-        return [r for r in recs if r["col"] == col and r["st"] == st and r["cond"] == cond]
+
+def run_group(label, sub):
+    if not sub:
+        print(f"{label}: empty")
+        return
+    print(f"\n=== {label} ===")
+    peers_check(label, sub, 9)
+    peers_check(label, sub, 12)
+    loco_check(label, sub, "end")
+    loco_check(label, sub, "h10")
+    rev_check(label, sub)
+    perm_check(label, sub)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--rows", type=Path, default=Path("experiments/blind-audio-w01-rows.tsv"))
+    ap.add_argument("--sha", type=Path, default=Path("experiments/blind-audio-w01-archives.sha256"))
+    ap.add_argument("--r2-rows", type=Path, default=None)
+    ap.add_argument("--r2-sha", type=Path, default=None)
+    args = ap.parse_args()
+    check_sha(args.sha)
+    recs = parse_tsv(args.rows)
+    audit_rows("R1", recs)
+
+    def get(src, col, st, cond="primary"):
+        return [r for r in src if r["col"] == col and r["st"] == st and r["cond"] == cond]
 
     for label, col, st in (("S08-1ch", "S08", "1ch"), ("S08-6ch", "S08", "6ch"), ("S62R-1ch", "S62R", "1ch")):
-        sub = get(col, st)
-        if not sub:
-            print(f"{label}: empty")
-            continue
-        print(f"\n=== {label} ===")
-        peers_check(label, sub, 9)
-        peers_check(label, sub, 12)
-        loco_check(label, sub, "end")
-        loco_check(label, sub, "h10")
-        rev_check(label, sub)
+        run_group(label, get(recs, col, st))
     print("\n=== Transfer ===")
-    transfer_check("S08->S62R", get("S08", "1ch"), get("S62R", "1ch"), "end")
-    transfer_check("S62R->S08", get("S62R", "1ch"), get("S08", "1ch"), "end")
-    transfer_check("S08->S62R", get("S08", "1ch"), get("S62R", "1ch"), "h10")
-    transfer_check("S62R->S08", get("S62R", "1ch"), get("S08", "1ch"), "h10")
+    transfer_check("S08->S62R", get(recs, "S08", "1ch"), get(recs, "S62R", "1ch"), "end")
+    transfer_check("S62R->S08", get(recs, "S62R", "1ch"), get(recs, "S08", "1ch"), "end")
+    transfer_check("S08->S62R", get(recs, "S08", "1ch"), get(recs, "S62R", "1ch"), "h10")
+    transfer_check("S62R->S08", get(recs, "S62R", "1ch"), get(recs, "S08", "1ch"), "h10")
+
+    if args.r2_sha is not None:
+        print()
+        check_sha(args.r2_sha)
+    if args.r2_rows is not None:
+        r2 = parse_tsv(args.r2_rows)
+        audit_rows("R2", r2)
+        for label, col, st in (
+            ("S08_R2-6ch", "S08_R2", "6ch"),
+            ("S08_R2-1ch", "S08_R2", "1ch"),
+            ("S62R_R2-1ch", "S62R_R2", "1ch"),
+            ("S04_R2-1ch", "S04_R2", "1ch"),
+        ):
+            run_group(label, get(r2, col, st))
+        dev = get(recs, "S08_DEV", "6ch", "dev_far_groups")
+        if dev:
+            dev_blk = [{**r, "cl": f"b{int(r['t0'] // 600)}"} for r in dev]
+            run_group("POST HOC S08_DEV (10-min blocks)", dev_blk)
+            run_group("POST HOC S08 6ch DEV+R2 (2 dates)", dev + get(r2, "S08_R2", "6ch"))
+        carib10 = get(recs, "S62R", "1ch") + get(r2, "S62R_R2", "1ch", "thr10") + get(r2, "S04_R2", "1ch", "thr10")
+        run_group("POST HOC Caribbean 1ch thr=10", carib10)
+        s08_10 = get(recs, "S08", "1ch") + get(r2, "S08_R2", "1ch", "thr10")
+        run_group("POST HOC S08 1ch thr=10", s08_10)
+
     print("\nIndependent check complete.")
 
 

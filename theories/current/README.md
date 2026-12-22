@@ -9,6 +9,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
+| [T-1564 · Blind raw-audio W01 test](blind-audio-w01.md) · @meowfield [#1564](https://github.com/DenisSergeevitch/whales2human/pull/1564) | Inconclusive in both rounds (137 raw files, zero human boundaries): dense 1-ch overlap merged trains; 6-ch `S08` yielded 5 held-out trains on 1 date. Pre-register multi-hour calibrated 6-ch array recordings across 6–8 social encounters to test `R_count`, `R_gap` and `W_gap` with boundary-free `h10`. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T02 · Near-minimal a/i pairs](minimal-vowels.md) | Seek non-overlapping calls with the same gaps and posture, plus an independently recorded listener. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |

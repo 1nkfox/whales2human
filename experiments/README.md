@@ -4,6 +4,20 @@ Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+## T-1564 · Blind raw-audio W01 test
+
+[Inconclusive report](../theories/current/blind-audio-w01.md) · [Round-1 plan](blind-audio-w01-plan.md) · [Round-2 plan](blind-audio-w01-r2-plan.md) · [#1564](https://github.com/DenisSergeevitch/whales2human/pull/1564)
+
+Runs fully offline from the committed derived burst tables (`blind-audio-w01-rows.tsv`, `blind-audio-w01-r2-rows.tsv`, derived numbers only, zero audio download) in about 1–6 seconds with Python 3.11+, `numpy`, and `scipy` (for the independent checker). Archive provenance is pinned by 64-hex SHA-256 in [blind-audio-w01-archives.sha256](blind-audio-w01-archives.sha256) (60 files) and [blind-audio-w01-r2-archives.sha256](blind-audio-w01-r2-archives.sha256) (77 files).
+
+```sh
+python3 -I experiments/blind_audio_w01_replay_table.py --rows experiments/blind-audio-w01-rows.tsv
+python3 -I experiments/blind_audio_w01_r2_replay.py --r1-rows experiments/blind-audio-w01-rows.tsv --r2-rows experiments/blind-audio-w01-r2-rows.tsv
+python3 -I experiments/blind_audio_w01_check.py --rows experiments/blind-audio-w01-rows.tsv --sha experiments/blind-audio-w01-archives.sha256 --r2-rows experiments/blind-audio-w01-r2-rows.tsv --r2-sha experiments/blind-audio-w01-r2-archives.sha256
+```
+
+Expect Round 1: `S08-1ch` n=7 (raw `5/6`, `>=12` `0/1`, LOCO `R_count-R_gap=-1.51316`, `R_gap-W_gap=-0.23587`), `S08-6ch` n=0, `S62R-1ch` n=3 (raw `0/3`), verdict `H1=INCONCLUSIVE`, `H2=INCONCLUSIVE`. Expect Round 2: `S08_R2-6ch` n=5 on 1 date (raw `3/5`, suffix perm `3/5` vs `0.149`, `p=0.01299`), `S08_R2-1ch` n=8 (`h10` LOCO `R_count-R_gap=-0.21221`), `S62R_R2-1ch` n=0, `S04_R2-1ch` n=2 (raw `0/2`), verdict `H1=INCONCLUSIVE`, `H2=INCONCLUSIVE`. Expect post hoc `S08_DEV` (`2017-07-19`, 1 date): `11/25 vs 4.33` (`>=12 end`), `13/25 vs 3.83` (`>=12 h10`), 10-min-block LOCO `R_gap-W_gap=-0.08543` (`end`) / `-0.04066` (`h10`). The independent SciPy `L-BFGS-B` checker matches every printed metric to 5 decimals with `bad_lines=0`, `bad_open=0`, `bad_hs=0`.
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
