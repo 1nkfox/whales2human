@@ -1,0 +1,31 @@
+# Can two local assignments recover two three-click tracks?
+
+After #1472 and #1470. We saw four-mark results and fifth-mark
+continuation with grouped history. Here the two tracks are unknown.
+Using Remote channel one and six supplied marks through mark six +3 ms,
+can two local assignments be linked without splitting a single row?
+No known caller, receiver, or continuation past the sixth mark is assumed.
+
+Use #1472 at 9690e2b8d with the same S04 training, all 33 S62R
+files, deduplication, 14 groups, features and 0.80 cutoff. Use every
+six consecutive annotated marks for which both windows 1–4 and 3–6
+occur in the 2564-window Remote test set, regardless of the middle
+window. Define a positive as any two worksheet rows three times each
+in any order, including patterns impossible for the rule. Count how
+many positives are representable with both ends ABAB or ABBA.
+
+Emit only if both ends predict a partition. Map 1–4 to ABAB or ABBA,
+then make marks 3 and 4 the local A and B of the second window and
+extend to marks 5 and 6. Compare the entire six-mark partition up to
+label exchange. Row labels and middle windows never enter decisions.
+Compare timing + level + shape to timing + level, timing alone and
+early shape. Count correct, wrong including single-row splits, withheld,
+distinct correctly recovered file/row pairs and F1 = 2 hits divided
+by proposals plus positives. Require at least 30 positives and 20
+full proposals, >=90% precision and >5 percentage points F1 gain
+over timing + level, positive gain on omitting each recording group.
+Report earliest nonoverlapping six-mark windows per file, greedily
+selected before predictions, and gain after restricting to representable
+positives while retaining all negatives. Overlap and unknown independence
+of recording groups preclude clip-level inference. Shared annotation and
+recording conditions may still predict worksheet rows.
