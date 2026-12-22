@@ -1,6 +1,7 @@
 """Are rare Pacific coda types common types with one click missed or added? See rare-types-plan.md.
 
   python -s -E rare_types.py pacific_coda_data.csv --count
+  python -s -E rare_types.py pacific_coda_data.csv --supply              rows that errors at a given rate can make, added after the plan
   python -s -E rare_types.py pacific_coda_data.csv --control [processes] [date|clan]   planted worlds only, no real fit is printed
   python -s -E rare_types.py pacific_coda_data.csv --score [processes] [date|clan]   a rare coda is compared with codas of its date (default) or of its clan
 
@@ -240,6 +241,32 @@ def budget(tab, rng):
     return out, {kind: sum(len(codas[n + d]) for n in range(4, 10)) for kind, d in (("missed", 1), ("added", -1))}
 
 
+def supply(tab, rng, middle=False):
+    """{(kind, type): codas of that rare type expected if every coda of the table had one such error, any click alike}. The error
+    lands on the type of its nearest neighbour among typed codas of the resulting count, or with middle=True on the type with the nearest median. Added clicks: half inside, a quarter at each end."""
+    out = collections.Counter()
+    codas = collections.defaultdict(list)
+    for r in tab.rows:
+        if (r[3] > 0).all():
+            codas[len(r[3]) + 1].append(r[3])
+    for n in range(4, 10):
+        of = [t for t in tab.n if tab.n[t] == n]
+        names = np.repeat(of, [len(tab.index[t]) for t in of])
+        tree = cKDTree(np.log(np.concatenate([tab.gaps[t] for t in of])))
+        if middle:
+            names, tree = np.array(of), cKDTree(np.array([np.median(np.log(tab.gaps[t]), 0) for t in of]))
+        long, short = np.array(codas[n + 1]), codas[n - 1]
+        ways = [("missed", 1 / (n + 1), drop(long, click)) for click in range(n + 1)]
+        ways += [("added", 1 / 2, np.array([extra_inner(x, None, rng) for x in short])),
+                 ("added", 1 / 4, np.array([np.r_[x, rng.choice(x)] for x in short])),
+                 ("added", 1 / 4, np.array([np.r_[rng.choice(x), x] for x in short]))]
+        for kind, weight, g in ways:
+            for t, k in collections.Counter(names[tree.query(np.log(g), p=np.inf)[1]].tolist()).items():
+                if t in tab.rare:
+                    out[kind, t] += weight * k
+    return out
+
+
 # --- same recordings: the parent is chosen on other dates, so that sharing a date is not built in
 
 def far_parent(tab, t):
@@ -338,6 +365,33 @@ def main():
         for t in tab.rare:
             at = tab.index[t]
             print(f"  {t:>4s} {tab.n[t]} clicks {len(at):4d} codas {len(set(tab.date[at])):3d} dates {tab.share[t]:.1%}")
+        return
+    if mode == "--supply":
+        made = supply(tab, rng)
+        size = {t: len(tab.index[t]) for t in tab.rare}
+        print("type, codas | rows made by errors in 5% of all codas: missed, added | share of errors needed to make the whole type: missed, added")
+        for t in tab.rare:
+            m, a = made["missed", t], made["added", t]
+            print(f"  {t:>4s} {size[t]:4d} | {LIMIT * m:5.1f} {LIMIT * a:5.1f} | {size[t] / max(m, 1e-9):8.1%} {size[t] / max(a, 1e-9):8.1%}")
+        rows = sum(size.values())
+        for rule in ("nearest coda", "nearest median"):
+            made = supply(tab, rng, rule == "nearest median")
+            print(rule)
+            for rate in (.027, LIMIT, .1, .2, .3):
+                v = [sum(min(size[t], rate * x[t]) for t in tab.rare) for x in ({t: made[k, t] for t in tab.rare} for k in ("missed", "added"))]
+                most = sum(min(size[t], rate * max(made["missed", t], made["added", t])) for t in tab.rare)
+                print(f"  errors in {rate:.1%} of codas, never more than a type holds: missed {v[0]:.0f} rows ({v[0] / rows:.1%}), added {v[1]:.0f} ({v[1] / rows:.1%}), the worse of the two for each type {most:.0f} ({most / rows:.1%})")
+        for group, types in (("rare", tab.rare), ("common", [t for t in tab.common if 4 <= tab.n[t] <= 9])):
+            for kind in ("missed", "added"):
+                place_of, expected = collections.Counter(), 0
+                for t in types:
+                    s = summary(search(tab, t, tab.key[tab.index[t]], tab.gaps[t], kinds=(kind,)))
+                    if kind in s and s[kind][0] > 0:
+                        last = tab.n[t] - (kind == "added")
+                        click = s[kind][1][1]
+                        place_of["first" if click == 0 else "last" if click == last else "inner"] += 1
+                        expected += 2 / (last + 1)
+                print(f"  {group} types with any match, {kind}: best click {dict(place_of)}, ends expected if any click {expected:.1f}")
         return
     targets = [t for t in tab.common if 4 <= tab.n[t] <= 9]
     types = tab.rare + (targets if mode == "--score" else [])

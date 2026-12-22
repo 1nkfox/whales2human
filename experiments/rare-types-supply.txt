@@ -1,0 +1,46 @@
+type, codas | rows made by errors in 5% of all codas: missed, added | share of errors needed to make the whole type: missed, added
+    41   22 |   3.8   0.5 |    29.0%   237.8%
+   410   37 |  21.5   0.4 |     8.6%   422.9%
+    44   92 |   7.4   5.5 |    62.2%    84.0%
+    46  168 |   3.1   1.6 |   267.5%   516.9%
+    47  111 |   2.3  16.9 |   237.2%    32.8%
+    48  117 |   2.1   1.0 |   285.4%   585.0%
+    49  156 |  20.6   5.3 |    37.8%   146.8%
+   511  176 |  10.8  12.7 |    81.4%    69.5%
+   512  233 |   7.9   6.8 |   148.3%   170.4%
+   513  292 |  34.1  33.9 |    42.9%    43.1%
+   514  244 |   4.4  18.2 |   277.3%    67.1%
+    52  324 |  26.6  39.5 |    60.9%    41.0%
+    53  270 |  10.2  16.9 |   132.6%    79.7%
+    54  149 |  13.9   2.2 |    53.6%   342.5%
+    55  116 |  14.6   7.9 |    39.6%    73.1%
+    56   76 |   1.4   3.1 |   263.6%   124.6%
+    57  237 |   9.2   3.4 |   128.6%   344.7%
+    58  152 |   1.0   3.0 |   741.5%   252.3%
+   612   92 |   7.7   0.7 |    59.6%   634.5%
+    65   43 |   0.2   0.2 |  1254.2%   905.3%
+    67   92 |   6.5  16.9 |    70.3%    27.2%
+    69   96 |   1.1   2.0 |   430.8%   238.5%
+   710  104 |   1.5  14.2 |   355.6%    36.7%
+   713   40 |   0.5   0.6 |   421.1%   355.6%
+   714   55 |   0.6   3.7 |   478.3%    73.6%
+    75    2 |   0.0   0.0 | 200000000000.0%   400.0%
+    76   82 |  16.6  19.9 |    24.7%    20.6%
+    78   57 |   5.5   3.6 |    51.6%    78.6%
+    87   39 |   0.6   4.3 |   319.1%    45.6%
+nearest coda
+  errors in 2.7% of codas, never more than a type holds: missed 127 rows (3.5%), added 133 (3.6%), the worse of the two for each type 175 (4.8%)
+  errors in 5.0% of codas, never more than a type holds: missed 236 rows (6.4%), added 246 (6.7%), the worse of the two for each type 325 (8.8%)
+  errors in 10.0% of codas, never more than a type holds: missed 466 rows (12.7%), added 491 (13.4%), the worse of the two for each type 644 (17.5%)
+  errors in 20.0% of codas, never more than a type holds: missed 894 rows (24.3%), added 982 (26.7%), the worse of the two for each type 1250 (34.0%)
+  errors in 30.0% of codas, never more than a type holds: missed 1304 rows (35.5%), added 1430 (38.9%), the worse of the two for each type 1813 (49.3%)
+nearest median
+  errors in 2.7% of codas, never more than a type holds: missed 147 rows (4.0%), added 151 (4.1%), the worse of the two for each type 210 (5.7%)
+  errors in 5.0% of codas, never more than a type holds: missed 267 rows (7.3%), added 280 (7.6%), the worse of the two for each type 383 (10.4%)
+  errors in 10.0% of codas, never more than a type holds: missed 497 rows (13.5%), added 558 (15.2%), the worse of the two for each type 727 (19.8%)
+  errors in 20.0% of codas, never more than a type holds: missed 958 rows (26.1%), added 1024 (27.9%), the worse of the two for each type 1326 (36.1%)
+  errors in 30.0% of codas, never more than a type holds: missed 1406 rows (38.3%), added 1439 (39.2%), the worse of the two for each type 1874 (51.0%)
+  rare types with any match, missed: best click {'inner': 7, 'last': 4, 'first': 8}, ends expected if any click 5.9
+  rare types with any match, added: best click {'first': 10, 'inner': 8, 'last': 7}, ends expected if any click 9.8
+  common types with any match, missed: best click {'first': 16, 'last': 19, 'inner': 5}, ends expected if any click 10.9
+  common types with any match, added: best click {'last': 21, 'first': 20, 'inner': 3}, ends expected if any click 14.3

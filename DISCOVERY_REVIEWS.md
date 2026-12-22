@@ -2353,6 +2353,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 for [#1489](https://github.com/DenisSergeevitch/whales2human/pull/1489). No discovery changed and the progress bar is unchanged. [Longer codas off three Caribbean islands](theories/current/longer-faster-caribbean.md) is unresolved by its frozen reading: Martinique and Saint Lucia pass, Dominica does not (−.373, p .080), and no island supports the published slope of −1.03. This concerns how codas are built, not listeners.*
 
+*Reviewed 2026-12-22 for [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR). No discovery changed and the progress bar is unchanged. [Marking errors](theories/failed/rare-types.md) at the rate seen off Dominica explain at most 9% of the codas in rare Pacific types. This concerns a table of types, not listeners.*
+
 *Reviewed 2026-12-22 in [#1305](https://github.com/DenisSergeevitch/whales2human/pull/1305). No discovery changed. [T02 opening mismatch](theories/failed/mismatch-risk.md) beat shifted warnings but raised error over B’s own rhythm and turn timing on reused dates. The [later check](theories/failed/mismatch-risk.md#false-alarms-on-other-dates) gave 28 false alarms against 27 expected. [Whole histories](theories/failed/history-warning.md) raised error, with 11 of 13 sign matches already underway. No identified recipient or progress change.*
 
 *Reviewed 2026-12-22 · [#1306](https://github.com/DenisSergeevitch/whales2human/pull/1306) · @apodgaiko.* No discovery changed. [T02 late click load](theories/failed/late-click-load.md) raised held-date error on reused annotations. No listener check passed.
