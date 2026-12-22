@@ -91,9 +91,10 @@ def summarize(label, rows, loss, ref, details):
         take = [r for ok, (_, r, *_) in zip(mask, rows) if ok]
         values = gain[mask]
         leave = (values.sum()-values)/(len(values)-1) if len(values) > 1 else []
+        scores = [f"{z:.9f}" for z in (*loss[mask].mean(axis=0), values.mean())] if take else ["NA"]*3
+        limits = [f"{z:+.9f}" for z in (min(leave), max(leave))] if len(leave) else ["NA"]*2
         print("part", *label, name, len(take), sum(r.mark for r in take), sum(r.stay for r in take),
-              *(f"{z:.9f}" for z in (*loss[mask].mean(axis=0), values.mean())) if take else ("NA",)*3,
-              *(f"{z:+.9f}" for z in (min(leave), max(leave))) if len(leave) else ("NA",)*2)
+              *scores, *limits)
 
     show("all", np.ones(len(rows), dtype=bool))
     show("first", first)
@@ -105,15 +106,44 @@ def summarize(label, rows, loss, ref, details):
             show(reason, np.array([k == reason for _, _, k, _, _ in rows]))
         for b in sorted({b for b, *_ in rows}):
             show("to-"+b, first & enters & np.array([tag == b for tag, *_ in rows]))
-    return keys, (gain.mean(), per_run.mean(), gain[first].mean())
+    return gain.mean(), per_run.mean(), gain[first].mean()
 
 
-def run(path, details):
+def approach(name, rows, loss, tracks, details):
+    """Use one fixed reference for the entire four-minute look back."""
+    split = {"entries": [], "prior": [], "remaining": []}
+    if name == "bd":
+        split["omit-stays"] = []
+    for (b, r, reason, entry, _), (before, after) in zip(rows, loss, strict=True):
+        if reason == "later" or not entry:
+            continue
+        i = (r.time-tracks[b].start)//MINUTE
+        gaps = tracks[b].depth[i-4:i+1]-r.center
+        same = np.all(gaps[:4] > 75) or np.all(gaps[:4] < -75)
+        prior = same and np.all(np.diff(abs(gaps[:4])) < 0)
+        if details:
+            print("path", name, b, r.b, int(prior), *(f"{v:.9f}" for v in gaps))
+        item = r.mark, r.stay, before-after
+        split["entries"].append(item)
+        split["prior" if prior else "remaining"].append(item)
+        if name == "bd" and r.b not in (41923, 42006):
+            split["omit-stays"].append(item)
+    means = {}
+    for kind, group in split.items():
+        if group:
+            means[kind] = np.mean([s for _, _, s in group])
+        print("approach", name, kind, len(group), sum(m for m, _, _ in group),
+              sum(y for _, y, _ in group), f"{means[kind]:+.9f}" if group else "NA")
+    return means
+
+
+def run(path, details, check_approach):
     tracks = clock["load"](path, ("255d",))
     regular = {g: cases(tracks, pair, 0) for g, pair in PAIRS.items()}
     if [len(v[0]) for v in regular.values()] != [226, 26, 23, 84]:
         raise ValueError("Recheck original four pairs")
     checks = {"bd": (29, .009451, -.010249, .014009), "cd": (16, -.016251, -.015276, -.016510)}
+    average = {}
     for name in (*PAIRS, *EXTRA):
         group = 8 if name in EXTRA else name
         train = [r for g, (block, _) in regular.items() if g != group for _, r, *_ in block]
@@ -128,16 +158,27 @@ def run(path, details):
                     raise ValueError("No forecasts in a planned comparison")
                 if not shift:
                     ref = {r.b for _, r, k, v, _ in rows if k != "later" and v}
-                _, scores = summarize(label, rows, losses(train, rows), ref, details)
+                loss = losses(train, rows)
+                scores = summarize(label, rows, loss, ref, details)
                 if name in checks and not trim and not shift:
                     size, *expected = checks[name]
                     if len(rows) != size or max(abs(v-w) for v, w in zip(scores, expected)) > 1e-6:
                         raise ValueError("Check T-481 extra pair results")
+                if check_approach and not trim and not shift:
+                    average[name] = approach(name, rows, loss, tracks, details)
+    if check_approach:
+        for kind in ("entries", "remaining"):
+            for drop in (0, *PAIRS):
+                group = [g for g in PAIRS if g != drop and kind in average[g]]
+                gain = np.mean([average[g][kind] for g in group]) if group else None
+                print("equal", kind, drop, ",".join(map(str, group)) or "-",
+                      f"{gain:+.9f}" if group else "NA")
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("supplement", type=Path)
     cli.add_argument("--details", action="store_true")
+    cli.add_argument("--approach", action="store_true")
     args = cli.parse_args()
-    run(args.supplement, args.details)
+    run(args.supplement, args.details, args.approach)
