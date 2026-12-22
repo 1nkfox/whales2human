@@ -76,6 +76,11 @@ In a [two-tag timing check](../failed/click-order.md), both recorders put click 
 
 The [return history comparison](../failed/return-history.md) found a stronger timing baseline by allowing a peak near the returning role's previous period and including recent starts. Adding the other role's continuing clicks increased average loss. Test the timing baseline on new localized tracks before attributing a switch to the other whale.
 
+[Across a common gap](../failed/quiet-clock.md) close endings and
+restarts each exceeded local timing controls by less than three
+percentage points. A common beat predicted both returns with 925 ms
+error vs 899 ms for a shared period with separate starting times.
+
 ## Does the cue predict reply tempo?
 
 At the marked reply start, adding the cue's tempo reduced error
@@ -94,6 +99,26 @@ reverse the mean at fixed predictions. [Earlier voices](../failed/background-tem
 also failed to improve a separate wearer forecast on later dates.
 The joint change question needs a forecast before the second start,
 with recent tempo and sound arrival checked on new localized pairs.
+
+## Can one return settle several forecasts?
+
+Yes. In [#255](https://github.com/DenisSergeevitch/whales2human/pull/255)
+the forecast estimates the chance that no other role starts a marked call
+within ten seconds of cue end. On 2016-04-12 line 3096 settles both
+3094 and 3095. [@aumkara's #1300](https://github.com/DenisSergeevitch/whales2human/pull/1300)
+[reconstructed 281 forecasts](../../experiments/floor-windows.md).
+In 143 windows a later scored cue itself supplies a return. Holding
+the scored starts fixed, all 1,000 independent baseline simulations
+contradict at least one such return.
+
+Adding the caller's recent count improved the mean Brier score by
+.002558. The planned tail was .02797 against .0125. Among the largest
+sets of disjoint windows, gain ranges from −.005472 to +.012586.
+These bounds use outcomes. The transfer remains inconclusive.
+The [elapsed time check](../failed/identified-floor.md#audit-after-scoring)
+also cautions against attributing the gain to a listener. On new
+recordings, track elapsed coverage and simulate sequences of starts
+so one return counts in every window it reaches.
 
 ## Proposed test
 
@@ -155,6 +180,13 @@ The [two-clock power check](phase-clock.md) asks a different question
 after the second click. On seven reused dates, the two periods limit a
 test of which cycle contains the next wearer start.
 
+## Does 7i have a shared opening?
+
+The [7i comparison](../failed/seven-ending.md) found no advantage
+for the last two intervals in matching a catalogue ID. Only one pair
+shared two dates, leaving too little evidence to test whether the
+opening tracks a shared rhythm.
+
 ## Which number gets its own category?
 
 The [whole-track check](../../experiments/track-roles.md) found a small timing gain even under the least favorable assignment of a single role in each section, with the original training labels and clock fixed. All 59 rapid links in the two-choice sections switch either way. Some refits permit losses under adverse evaluation choices. This leaves the joint change of rhythm open.
@@ -186,3 +218,7 @@ In a [glider example](glider.md), a single pixel changed the only flagged return
 ## Can both timing laws stay the same?
 
 At one decision, a gain in predicting who starts first can coexist with identical distributions for each role's own next start, including when it comes second. The [two-wait comparison](../../experiments/margin-timing.md) keeps 84% of a screened gain that way. Repeating the same rules after each start breaks the equality. Test the complete sequence with independently identified callers, observed second entries and a shared-activity control.
+
+## How much of a co-onset excess needs specific caller labels?
+
+On the selected S01 recordings used in [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002), [bounds over all relabelings](../../experiments/co-onset-limits.md) preserve a pooled half-second excess above the independent shift mean if overlapping codas must have different labels and the number of labels stays limited. The trend across halves can reverse. To distinguish common activity from a response, identify callers independently and forecast the next mark against both callers' recent timing.
