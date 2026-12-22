@@ -54,7 +54,21 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Pooled coefficient** +0.1351 (expected positive).
 - **Later dates** (reuse check): +0.01313, positive on 3/6.
 
-**Reading.** The frozen lead does not survive. It came from cue codas that another role's coda overlapped, which the plan had excluded. Without them the equal-date gain is −0.02901, and single cases dominate the loss: row 648 alone adds 3.4 to its squared error.
+**Reading.** The frozen lead does not survive. Either correction alone turns the gain negative, and `sw061b` (−0.170) and `sw114b` (−0.135, nine cases) carry the loss.
+
+The breakdown below was computed on 2026-12-22 with `--parts`, after the outcomes were known. It is post hoc and does not rescore the verdict.
+
+| Corrections applied | Cases | Gain | Dates better |
+| --- | ---: | ---: | ---: |
+| None (frozen) | 1,018 | +0.00513 | 5/7 |
+| Overlapping codas only | 559 | −0.01011 | 5/7 |
+| Baseline clock only | 1,018 | −0.01033 | 5/7 |
+| Both | 559 | −0.02901 | 5/7 |
+
+- **The overlapped cues did not make the lead.** In the frozen fit the 459 cues dropped by the overlap correction have a mean per-date gain of −0.032. The 559 kept cues have +0.020. Those same 559 cues score −0.01011 once the model is also fitted without the dropped ones.
+- **No single case makes the loss.** On `sw061b` the cue worsens 212 of 336 cases, and their summed squared error rises by 57.2 net. Row 648 adds 3.41 of that. Without scoring row 648 the equal-date gain is still −0.0276.
+
+An earlier version of this paragraph blamed the overlapped cues and single cases. Review showed that both explanations were wrong.
 
 ## Individual cases
 

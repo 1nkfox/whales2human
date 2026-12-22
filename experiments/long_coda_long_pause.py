@@ -1,10 +1,11 @@
 """T-NEW: Is a longer coda followed by a longer pause before the reply? See long-coda-long-pause-plan.md.
 
-Usage: python3 -I experiments/long_coda_long_pause.py PATH/sperm-whale-dialogues.csv [--counts] [--cases]
+Usage: python3 -I experiments/long_coda_long_pause.py PATH/sperm-whale-dialogues.csv [--counts] [--cases] [--parts]
 Needs NumPy. Reads the pinned S01 CSV only; nothing is downloaded or written.
 Corrected after review on 2026-12-22. The version frozen with the plan is this file at eac09dca0;
 its score stays in the report beside the corrected one.
 --counts prints eligibility counts only, without outcomes.
+--parts (post hoc, 2026-12-22) applies each correction alone and shows which cases carry the loss.
 """
 import argparse
 import csv
@@ -24,6 +25,7 @@ LATER = "sw091b sw097a sw100b sw115b sw133b sw134a".split()
 TESTS = 21  # T-240 plus the twenty hypotheses of this series, all on the same dates
 PERMUTATIONS, SEED, RIDGE = 1000, 20261220, 1.0
 REC_START = False  # sensitivity: tell the baseline how long the recording has been annotated
+FIXES = {"overlap", "clock"}  # corrections of 2026-12-22 in force; --parts switches them off one at a time
 
 
 def read(path):
@@ -73,6 +75,8 @@ def others_of(calls, c):
 
 def busy(calls, c):
     """Another role's coda overlaps c at any point, including one that began earlier and ended inside c."""
+    if "overlap" not in FIXES:  # the frozen test
+        return any(c["start"] <= o["start"] <= c["end"] or o["start"] < c["end"] < o["end"] for o in others_of(calls, c))
     return any(o["start"] <= c["end"] and o["end"] > c["start"] for o in others_of(calls, c))
 
 
@@ -158,7 +162,7 @@ def build(calls, freq, counts):
         out.append(dict(row=c["row"], reply_row=r["row"], rec=c["rec"], role=c["role"], clicks=c["n"], tag=c["tag"],
                         k=n_class(c["n"]), f=math.log(c["dur"]),
                         y=math.log(r["start"] - c["end"]),
-                        base=context(calls, c, c["end"]) + classes(n_class(c["n"])) + [math.log(c["start"] - rl["start"])]))
+                        base=context(calls, c, c["end"] if "clock" in FIXES else None) + classes(n_class(c["n"])) + [math.log(c["start"] - rl["start"])]))
     return out
 
 
@@ -323,6 +327,28 @@ def examples(fs):
                       f"cue {f:+.3f}, outcome {c['y']:.3f}, loss {old:.4f} to {new:.4f}, change {-d:+.4f}")
 
 
+def parts(recs, freq):
+    """Post hoc: the score with each correction alone, and which cases carry the change."""
+    global FIXES
+    gains = {}
+    for name, FIXES in (("frozen", set()), ("overlap only", {"overlap"}), ("clock only", {"clock"}), ("both", {"overlap", "clock"})):
+        fs = folds(views_of(recs, freq, collect(recs, DEV, freq, Counter())))
+        gains[name] = {t: {cs[i]["row"]: d for i, d in zip(te, b - losses(cs, tr, te, cue_values(cs)))}
+                       for t, (cs, tr, te, b) in fs.items()}
+        per = [np.mean(list(g.values())) for g in gains[name].values()]
+        print(f"parts, {name}: {sum(map(len, gains[name].values()))} cases, gain {np.mean(per):+.5f} on {sum(x > 0 for x in per)}/{len(per)} dates")
+    both = gains["both"]
+    for name, keep in (("dropped by the overlap correction", False), ("kept", True)):
+        sel = [[d for row, d in g.items() if (row in both[t]) == keep] for t, g in gains["frozen"].items()]
+        print(f"parts, frozen fit, cues {name}: {sum(map(len, sel))}, mean per-date gain {np.mean([np.mean(v) for v in sel if v]):+.5f} "
+              f"over {sum(map(bool, sel))} dates")
+    for t, g in both.items():
+        print(f"parts, both, {t}: summed loss change {-sum(g.values()):+.2f}, worse in {sum(d < 0 for d in g.values())}/{len(g)} cases")
+    t, row = min(((t, row) for t in both for row in both[t]), key=lambda k: both[k[0]][k[1]])
+    per = [np.mean([d for k, d in g.items() if k != row]) for g in both.values()]
+    print(f"parts, both, without scoring row {row} ({t}, change {-both[t][row]:+.2f}): gain {np.mean(per):+.5f}")
+
+
 # ---------------------------------------------------------------- transfer to three new dates (added in a later frozen plan)
 S19A = ("S88A/dswp-2014-2016-retagged-maor-2025.csv", "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856")
 MAY_SKIP = {"sw140b_Coda_27", "sw143a_Coda_8"}  # disputed in earlier PRs
@@ -477,12 +503,15 @@ def main():
     ap.add_argument("--transfer", type=Path, metavar="ROOT", help="score the rule on three new dates under ROOT")
     ap.add_argument("--power-only", action="store_true", help="with --transfer: planned power from features only")
     ap.add_argument("--rec-start", action="store_true", help="with --transfer: baseline knows when the marks began")
+    ap.add_argument("--parts", action="store_true", help="post hoc: each correction alone, and which cases carry the loss")
     a = ap.parse_args()
     recs = read(a.csv)
     freq = frequencies(recs)
     REC_START = a.rec_start
     if a.transfer:
         return transfer(a, recs, freq)
+    if a.parts:
+        return parts(recs, freq)
     counts = {"development": Counter(), "later": Counter()}
     dev = collect(recs, DEV, freq, counts["development"])
     later = collect(recs, LATER, freq, counts["later"])
