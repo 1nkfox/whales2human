@@ -1,4 +1,4 @@
-# A hidden second click defeats all 17 smoothness rules in two additional blocks
+# Hidden click 2 losses survive each omission for 15 of 17 rules on CETI23 and all 17 on S05
 
 T-994 · [#994](https://github.com/DenisSergeevitch/whales2human/pull/994) · @weals-theater with OpenAI Codex
 
@@ -10,9 +10,12 @@ T-994 · [#994](https://github.com/DenisSergeevitch/whales2human/pull/994) · @w
 **When we hide one click, favoring a smoother reconstruction often
 helps locate it. The advantage depends on which click we hide.**
 Twelve of 17 rules passed on Dominica and Pacific tables. Four of
-those twelve then lost on average at one birth encounter. All 17
-lost to picking the longest pause when the second click was hidden
-in either additional block. These are simulated edits. Nothing here
+those twelve then lost on average at one birth encounter. We
+highlighted click 2 **after seeing the scores**. With all files
+included, all 17 rules lost to picking the longest gap at that
+position in both additional blocks. Dropping one file or segment
+at a time preserved the loss for **15/17 on CETI23 and 17/17 on
+S05**. These are simulated edits. Nothing here
 establishes the presence of a missing click in a recording.
 
 ## What can be guessed from six visible marks?
@@ -98,7 +101,9 @@ For the first listed rule, leaving out one date gives gains of
 2 through 6 the gains were +1.47, +8.01, +10.97, +11.30, +4.70
 in S01 and +14.08, +15.97, +9.97, +3.36, −0.95 in S02. On S02
 line 93 with click 5 hidden, only the reference among these two
-choices was correct. A strong mean can hide a vulnerable position.
+choices was correct. On the Pacific table all 17 rules gained at
+click 2 and all 17 lost at click 6. The vulnerable position differs
+between samples.
 
 ## Two additional blocks
 
@@ -155,7 +160,7 @@ skip abs ties after one S05 omission. Three other methods can
 lose after dropping one CETI23 file.
 
 The central three positions favor all rules on both blocks.
-Every rule loses at click 2 on both. For the first listed rule,
+With all files, every rule loses at click 2 on both. For the first rule,
 the S05 losses at clicks 2 and 6 were 5.31 and 1.17 points. In
 CETI23 the 5.14 point loss at click 2 contrasts with a 30.48
 point gain at click 5. One counterexample is CETI23-038, sheet
@@ -187,8 +192,9 @@ whether a whale responded or what the clicks mean.
 · [Run](../../experiments/README.md#hidden-position-after-removing-repeated-locations)
 · [Script](../../experiments/hidden_position_repeats.py)
 
-**All 17 rules still lose at click 2 in both blocks. Two other
-comparisons change sign.** The original 146 and 386 count annotation
+**Removing repeated locations preserves all 17 losses at click 2
+when all files contribute. Leaving one file out can reverse two
+CETI23 losses.** The original 146 and 386 count annotation
 rows. The different-file screen missed shared locations within a
 file. Following the [#986 waveform comparison](https://github.com/DenisSergeevitch/whales2human/pull/986),
 we froze two further remote selections with all earlier scores
@@ -213,7 +219,7 @@ The table shows gains against longest in percentage points, with
 first-rule accuracy and longest accuracy in percent. Mean wins and
 central wins count rules with a strictly positive gain across all
 edits and across the three central edits respectively. Every one of
-the 17 tests loses at click 2 in every row of the table.
+the 17 tests loses at click 2 in every row with all files included.
 
 | Block | Rows | Longest | First rule | Gain at click 2 for first rule | Mean wins | Central wins |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -223,6 +229,45 @@ the 17 tests loses at click 2 in every row of the table.
 | S05 original | 386 | 84.82 | 87.62 | −5.31 | 8 | 17 |
 | S05 complete | 383 | 84.91 | 87.78 | −5.35 | 9 | 17 |
 | S05 any | 379 | 84.75 | 87.65 | −5.41 | 9 | 17 |
+
+### Which click 2 losses survive file omissions?
+
+The second plan asked for omission reversals. Our first report only
+gave the omission minima averaged over positions. Here we hold the
+hidden position at click 2, remove each of the 17 contributing files
+or segments in turn and average over the remaining calls. Ranges
+are percentage point gains over picking the longest gap. Column
+counts identify the three selections above. These are sensitivity
+ranges on the same recordings.
+
+| Rule | S05 386 | S05 383 | S05 379 | CETI23 146 | CETI23 139 | CETI23 136 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Share step abs | -6.048 to -3.973 | -6.098 to -3.994 | -6.164 to -4.039 | -8.482 to -3.147 | -9.048 to -3.309 | -8.333 to -2.632 |
+| Share step sq | -5.242 to -3.425 | -5.285 to -3.444 | -5.342 to -3.482 | -3.125 to +0.495 | -3.333 to +0.532 | -3.431 to +0.549 |
+| Share step max | -4.643 to -2.466 | -4.487 to -2.479 | -4.541 to -2.507 | -1.488 to +0.816 | -1.587 to +0.858 | -1.634 to +0.877 |
+| Share bend abs | -15.995 to -13.014 | -15.583 to -12.810 | -15.753 to -12.953 | -20.089 to -15.035 | -20.476 to -15.074 | -20.098 to -14.662 |
+| Share bend sq | -14.113 to -11.096 | -13.686 to -10.882 | -13.836 to -11.003 | -17.411 to -12.238 | -17.619 to -12.132 | -17.157 to -11.654 |
+| Share bend max | -13.930 to -11.096 | -13.462 to -10.882 | -13.623 to -11.003 | -14.732 to -10.993 | -14.762 to -11.397 | -14.216 to -10.902 |
+| Share skip abs | -4.545 to -3.151 | -4.586 to -3.168 | -4.641 to -3.203 | -5.435 to -3.191 | -4.962 to -3.309 | -5.039 to -3.383 |
+| Share skip sq | -3.372 to -2.507 | -3.402 to -2.522 | -3.443 to -2.537 | -1.449 to -0.446 | -1.527 to -0.476 | -1.562 to -0.490 |
+| Log step abs | -7.478 to -5.616 | -7.544 to -5.647 | -7.635 to -5.710 | -12.054 to -7.692 | -12.381 to -7.721 | -11.765 to -7.143 |
+| Log step sq | -6.305 to -4.521 | -6.361 to -4.545 | -6.437 to -4.596 | -9.375 to -5.245 | -10.000 to -5.515 | -9.314 to -4.887 |
+| Log step max | -5.523 to -3.288 | -5.375 to -3.306 | -5.439 to -3.343 | -5.941 to -2.914 | -5.851 to -2.696 | -6.044 to -2.757 |
+| Log bend abs | -19.208 to -15.753 | -19.083 to -15.840 | -19.311 to -16.017 | -23.661 to -16.667 | -23.333 to -17.279 | -23.039 to -16.917 |
+| Log bend sq | -19.048 to -15.753 | -18.910 to -15.840 | -19.094 to -16.017 | -28.218 to -23.050 | -28.191 to -23.897 | -28.022 to -23.684 |
+| Log bend max | -17.937 to -14.521 | -17.788 to -14.601 | -17.961 to -14.763 | -29.208 to -23.759 | -29.787 to -24.265 | -29.670 to -24.060 |
+| Log skip abs | -11.746 to -9.178 | -11.859 to -9.229 | -11.974 to -9.331 | -13.406 to -9.574 | -12.595 to -9.924 | -12.791 to -10.150 |
+| Log skip sq | -5.714 to -4.318 | -5.769 to -4.342 | -5.825 to -4.391 | -12.376 to -9.574 | -12.234 to -9.926 | -12.637 to -10.150 |
+| Relative | -8.358 to -6.438 | -8.432 to -6.474 | -8.533 to -6.546 | -13.839 to -8.865 | -12.857 to -8.984 | -12.255 to -8.647 |
+
+On the 146 CETI23 rows, share step max loses only a third of a call
+in net tie credit. Its gain becomes +0.47, +0.82 or +0.33 points
+without CETI23-163b, 163c or 223 respectively. Share step sq loses
+1.5 calls and gains +0.35 without 163c or +0.50 without 223. The
+same omissions reverse these two rules on 139 and 136 rows. The
+other 15 CETI23 losses and all 17 S05 losses survive every single
+omission on all three selections. We checked all 102 ranges with
+scalar choices and exact fractional tie credit.
 
 ### Which averages depend on the repeated locations?
 
@@ -257,7 +302,7 @@ nine. The number gaining under every file or segment omission
 moves from seven to six. The worst S05 omission now produces
 a loss for share skip abs and a tie for share skip sq. Log bend
 sq in CETI23 gains under every file omission on 136 rows only.
-No single-position comparison changes direction. The scalar
+Removing repeated locations alone leaves the position signs unchanged. The scalar
 midpoint and vectorized checks agree for all selections.
 
 These are sensitivities to the choice of rows, without new dates

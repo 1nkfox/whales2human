@@ -87,6 +87,17 @@ def evaluate(key, records):
         if x.min()<0:
             row,slot = np.unravel_index(x.argmin(),x.shape)
             print("miss",key,name,names[row],lines[row],int(slot+2),*correct[row,slot,[0,j+1]])
+    # Click 2 was highlighted after looking at the position scores.
+    # Uniform tie credit among up to five choices is a multiple of 1/60.
+    units = np.rint(gains[:,0,:]*60).astype(int)
+    np.testing.assert_allclose(units, gains[:,0,:]*60, atol=1e-10, rtol=0)
+    files = sorted(set(names))
+    without = np.stack([units[np.array(names)!=f].mean(0)/60 for f in files])
+    for j,name in enumerate(main.KEYS):
+        print("second",key,name,round(without[:,j].min(),9),round(without[:,j].max(),9))
+        for f,v in zip(files,without[:,j]):
+            if v>=0:
+                print("second exception",key,name,f,round(v,9))
     return len(records)*5*18
 
 
