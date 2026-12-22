@@ -76,9 +76,12 @@ def census(streams):
     for date, names in sorted(dates(streams).items()):
         by_count, by_open, by_half, by_recent = (Counter() for _ in range(4))
         rows, recs, sides = set(), set(), [set(), set()]
+        empty = 0
         overlap = [0, 0, 0]
         for name, c in prefixes(streams, names):
             assert c.m == len(c.cue)
+            if c.keys[0] == (0, 0, 0):
+                empty += c.weight
             by_count[c.m] += c.weight
             by_open[c.keys[0][1:]] += c.weight
             if c.m:
@@ -100,6 +103,7 @@ def census(streams):
         print(date, "weight, exposed, rows, recordings, late and early gate rows, key overlap",
               round(float(expected), 6), round(float(by_half.total()), 6),
               len(rows), len(recs), *sizes, *(round(float(w), 6) for w in overlap))
+        print("  empty", round(float(empty), 6))
         print("  m", histogram(by_count), "openings", histogram(by_open))
         print("  X", histogram(by_half), "recent", histogram(by_recent))
     later = len(passing.intersection(LATER))
