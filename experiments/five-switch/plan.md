@@ -45,3 +45,11 @@ within shared caller-days. Compare duration and last-gap sign there.
 Check tree labels on both sides of the rare switch, preceding and
 following context and sub-10 ms gaps. Check whether the same REC
 ever contains both wearer labels. No translation or new finding.
+
+## After duration check
+
+The 425 ms duration cutoff got 369/370. Compare within-call gap
+fractions and last/previous ratio on the three shared ID-days.
+Use a simple sign rule (longer last gap implies 5R2) as descriptive
+control only. Compare with a constant label in each cohort. Check
+alternate labels on all eligible incoming cues, excluding tiny gaps.
