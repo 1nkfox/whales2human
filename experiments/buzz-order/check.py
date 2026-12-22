@@ -99,8 +99,12 @@ for shift in (0, -15, 15):
         f = flags[:, order]
         v[:, 15], v[:, 16] = f[:, :4].sum(axis=1), f[:, -2]
         mix.append(sigmoid(h + np.log(1.5)*(f[:, -1]-sigmoid(expected(v)))))
+    mix = np.array(mix)
     d, rev, m = mix[0], mix[-1], np.mean(mix, axis=0)
-    loss = lambda p: -np.log(np.where(y, p, 1-p))
+
+    def loss(p):
+        return -np.log(np.where(y, p, 1-p))
+
     gain = loss(m)-loss(d)
     slope = np.where(y, d/m-1, (1-d)/(1-m)-1)
     rebuilt = np.column_stack([flags.sum(axis=1), flags[:, -1], y, sigmoid(h), c, d, rev, m,

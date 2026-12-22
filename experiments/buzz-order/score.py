@@ -100,9 +100,12 @@ def check_future(tags, members, data, rows):
         selected = rows[rows.b == b]
         r = selected.iloc[len(selected)//2]
         t = tags[b].t[tags[b].row == r.br].item()
-        changed = {n: replace(tags[n], mark=np.where(tags[n].t >= t,
-                                                     1-tags[n].mark, tags[n].mark))
-                   for n in members}
+        changed = {}
+        for n in members:
+            flags = tags[n].mark.copy()
+            flip = (tags[n].t >= t) & np.isfinite(flags)
+            flags[flip] = 1-flags[flip]
+            changed[n] = replace(tags[n], mark=flags)
         with contextlib.redirect_stdout(io.StringIO()):
             alt, other = histories(changed, members, 0)
         key = (b, r.br, r.a)
