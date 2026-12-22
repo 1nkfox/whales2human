@@ -835,3 +835,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#683](https://github.com/DenisSergeevitch/whales2human/pull/683). No discovery changed. [Pitch before an onset](theories/failed/crest.md) used overlapping data. Brier error rose at both signs on 886 pairs.*
 
+*Reviewed 2026-12-21 in [#684](https://github.com/DenisSergeevitch/whales2human/pull/684). No discovery changed. [T-684](theories/failed/opening-memory.md) lost to repetition on reused calls. Neither apparent return verified on separate paired tags and the timer gain reversed without March 2. The [S04 audio audit](theories/failed/opening-voice.md) leaves both disputed calls unresolved. It concerns a different sequence from W03 and does not change the earlier pulse measurements. No progress check changed.*
+
