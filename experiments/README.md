@@ -29800,3 +29800,109 @@ python3 -I experiments/omnibus_near_onsets.py "$D/S19A/retag.csv"               
 
 Expect 7 dates, 13 tags, 151 tag-recordings, 1,116 wearer codas, 1,876 other-voice codas, 991 eligible wearer gaps and 17,417 bins (18 gaps over 30 s excluded). Date-mean gains in bits per wearer gap, with the 95th percentile of 200 nulls (seed 866): omnibus M3−M0 **−0.0002** (4/7 dates, null 95% +0.0031, share 0.105, fails). Timing M2−M1 **+0.0219** (5/7, without 2015-03-02 +0.0192, null 95% +0.0044, share 0.000, supported). Form M3−M2 **−0.0040** (4/7, null 95% −0.0023, share 0.150, fails). With the 358 other-voice codas starting within 0.5 s of a wearer start removed, the three gains are −0.0173, **+0.0043** (share 0.060, fails) and −0.0080. Reused dates (256 gaps): +0.1165, +0.1071 and +0.0087 as planned, and +0.0447, +0.0293 and +0.0167 post hoc with near starts removed. The checker prints the same counts and agrees on every date gain within 0.0003 bits. The null percentiles depend on the seed and NumPy's generator. `--review` (post hoc, after review) prints date-resampled 95% intervals (omnibus −0.1233 to +0.0962, timing −0.0998 to +0.1166, form −0.0232 to +0.0137), the mean without each date (omnibus without 2014-04-24 +0.0550), timing after each removal window (planned +0.0043; 0.5–1.0 s before +0.0096; 4.0–4.5 s before +0.0062; 358 random codas mean +0.0177, 2.5–97.5% +0.0051 to +0.0345), and the nested past-only test: started in the last 0.5 s M1s−M1 +0.0237 (6/7, share 0.000), control 4.0–4.5 s +0.0067 (share 0.005), remaining timing M2s−M1s −0.0031 (share 0.375); reused +0.0926, +0.0461 and +0.0278.
 
+## MBARC_FLIP 4-HARP archive feasibility audit (SMBARC)
+
+PR-PENDING · [exploratory plan](mbarc-flip-audit-plan.md) · [report](../theories/failed/mbarc-flip-array.md) · [core checksums](mbarc-flip-audit.sha256) (53 unmodified GCS files/slices, 165.53 MB) · [optional FLIP07-1N LTSA checksums](mbarc-flip-ltsa.sha256) (7 unmodified files, 401.40 MB). Requires Python 3.11+ with `numpy` and `scipy`, plus `flac` (or `ffmpeg`) on `PATH` to decode mid-file FLAC byte-range slices bit-for-bit without modifying files on disk.
+
+First run the offline synthetic self-test (no downloads required):
+
+```sh
+python3 -I experiments/mbarc_flip_audit.py --selftest
+```
+
+To fetch all 53 pinned core inputs directly from public NOAA/NCEI GCS (`gs://noaa-passive-bioacoustic/mbarc_flip/audio/`) into an external directory `$D`, verify every SHA-256 digest and run the core audit (~20 s):
+
+```sh
+REPO="$(pwd)"
+D="$HOME/whales2human-inputs/SMBARC"
+B="https://storage.googleapis.com/noaa-passive-bioacoustic/mbarc_flip/audio"
+mkdir -p "$D/metadata" "$D/calibration" "$D/headers" "$D/audio"
+
+# 8 official NCEI deployment metadata JSONs (~66 KB)
+curl -fsSL "$B/mbarc_lmr_flip07-1n/metadata/MBARC_LMR_Flip07-1N.json" -o "$D/metadata/MBARC_LMR_Flip07-1N.json"
+curl -fsSL "$B/mbarc_lmr_flip07-2e/metadata/MBARC_LMR_Flip07-2E.json" -o "$D/metadata/MBARC_LMR_Flip07-2E.json"
+curl -fsSL "$B/mbarc_lmr_flip07-3s/metadata/MBARC_LMR_Flip07-3S.json" -o "$D/metadata/MBARC_LMR_Flip07-3S.json"
+curl -fsSL "$B/mbarc_lmr_flip07-4w/metadata/MBARC_LMR_Flip07-4W.json" -o "$D/metadata/MBARC_LMR_Flip07-4W.json"
+curl -fsSL "$B/mbarc_lmr_flip08-1n/metadata/MBARC_LMR_Flip08-1N.json" -o "$D/metadata/MBARC_LMR_Flip08-1N.json"
+curl -fsSL "$B/mbarc_lmr_flip08-2e/metadata/MBARC_LMR_Flip08-2E.json" -o "$D/metadata/MBARC_LMR_Flip08-2E.json"
+curl -fsSL "$B/mbarc_lmr_flip08-3s/metadata/MBARC_LMR_Flip08-3S.json" -o "$D/metadata/MBARC_LMR_Flip08-3S.json"
+curl -fsSL "$B/mbarc_lmr_flip08-4w/metadata/MBARC_LMR_Flip08-4W.json" -o "$D/metadata/MBARC_LMR_Flip08-4W.json"
+
+# 6 unique HARP transfer functions (.tf, ~36 KB)
+curl -fsSL "$B/mbarc_lmr_flip07-1n/ancillary/calibration/427_080729_B_HARP.tf" -o "$D/calibration/427_080729_B_HARP.tf"
+curl -fsSL "$B/mbarc_lmr_flip07-2e/ancillary/calibration/429_080423_A_HARP.tf" -o "$D/calibration/429_080423_A_HARP.tf"
+curl -fsSL "$B/mbarc_lmr_flip07-3s/ancillary/calibration/426_071008_A_HARP.tf" -o "$D/calibration/426_071008_A_HARP.tf"
+curl -fsSL "$B/mbarc_lmr_flip08-1n/ancillary/calibration/478_081001_B_HARP.tf" -o "$D/calibration/478_081001_B_HARP.tf"
+curl -fsSL "$B/mbarc_lmr_flip08-2e/ancillary/calibration/477_081001_B_HARP.tf" -o "$D/calibration/477_081001_B_HARP.tf"
+curl -fsSL "$B/mbarc_lmr_flip08-3s/ancillary/calibration/480_081002_A_HARP.tf" -o "$D/calibration/480_081002_A_HARP.tf"
+
+# 2 extra flip07-4w XWAV headers (Nov 16 actual start + clean Dec cadence, 142 KB)
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-4w/audio/FLIP074W_sit4_071116_185129.x.flac" -o "$D/headers/FLIP074W_sit4_071116_185129.hdr.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-4w/audio/FLIP07S4_sit4_071207_014345.x.flac" -o "$D/headers/FLIP07S4_sit4_071207_014345.hdr.bin"
+
+# FLIP07 quiet baseline + 75.0 s raw-file disk-write bursts (2 dates)
+curl -fsSL -r 0-6947138 "$B/mbarc_lmr_flip07-1n/audio/FLIP07S1_sit1_071123_160230.x.flac" -o "$D/audio/f07_quiet_1123_1602_1n.part.flac"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-1n/audio/FLIP07S1_sit1_071125_034845.x.flac" -o "$D/audio/f07_diskw_1125_0404_1n.hdr.bin"
+curl -fsSL -r 223758041-228408496 "$B/mbarc_lmr_flip07-1n/audio/FLIP07S1_sit1_071125_034845.x.flac" -o "$D/audio/f07_diskw_1125_0404_1n.frames.bin"
+
+# FLIP08 2008-11-13T15:37 close ship (+447.6 ms 4w-1n violation, 2/4 triangles 0.0 ms at peak #1)
+curl -fsSL -r 0-9683499 "$B/mbarc_lmr_flip08-1n/audio/FLIP08N1_sit1_081113_153735.x.flac" -o "$D/audio/f08_ship_1113_1537_1n.part.flac"
+curl -fsSL -r 0-9393230 "$B/mbarc_lmr_flip08-2e/audio/FLIP08E2_FLIP_081113_153734.x.flac" -o "$D/audio/f08_ship_1113_1537_2e.part.flac"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip08-3s/audio/FLIP08S3_stS3_081113_151619.x.flac" -o "$D/audio/f08_ship_1113_1537_3s.hdr.bin"
+curl -fsSL -r 289554603-296290663 "$B/mbarc_lmr_flip08-3s/audio/FLIP08S3_stS3_081113_151619.x.flac" -o "$D/audio/f08_ship_1113_1537_3s.frames.bin"
+curl -fsSL -r 0-8894307 "$B/mbarc_lmr_flip08-4w/audio/FLIP08W4_sit4_081113_153735.x.flac" -o "$D/audio/f08_ship_1113_1537_4w.part.flac"
+
+# FLIP08 2008-11-24T13:18 (ambiguous non-closing 4w-3s peak + 25-60 kHz xcorr chance null)
+curl -fsSL -r 0-7248721 "$B/mbarc_lmr_flip08-1n/audio/FLIP08N1_sit1_081124_131852.x.flac" -o "$D/audio/f08_bio_1124_1318_1n.part.flac"
+curl -fsSL -r 0-7793787 "$B/mbarc_lmr_flip08-2e/audio/FLIP08E2_FLIP_081124_131852.x.flac" -o "$D/audio/f08_bio_1124_1318_2e.part.flac"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip08-3s/audio/FLIP08S3_sit3_081124_125736.x.flac" -o "$D/audio/f08_bio_1124_1318_3s.hdr.bin"
+curl -fsSL -r 313866825-323196125 "$B/mbarc_lmr_flip08-3s/audio/FLIP08S3_sit3_081124_125736.x.flac" -o "$D/audio/f08_bio_1124_1318_3s.frames.bin"
+curl -fsSL -r 0-6872060 "$B/mbarc_lmr_flip08-4w/audio/FLIP08W4_sit4_081124_131852.x.flac" -o "$D/audio/f08_bio_1124_1318_4w.part.flac"
+
+# FLIP07 2007-11-22T18:49 ship cavitation (+174.5 ms JSON / +215.6 ms Wiggins 2e-1n; 4w excluded for internal rf[11] jump)
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-1n/audio/FLIP07S1_sit1_071122_184730.x.flac" -o "$D/audio/f07_ship_1122_1849_1n.hdr.bin"
+curl -fsSL -r 20804251-27831996 "$B/mbarc_lmr_flip07-1n/audio/FLIP07S1_sit1_071122_184730.x.flac" -o "$D/audio/f07_ship_1122_1849_1n.frames.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-2e/audio/FLIP07S2_sit2_071122_184730.x.flac" -o "$D/audio/f07_ship_1122_1849_2e.hdr.bin"
+curl -fsSL -r 20755661-27789764 "$B/mbarc_lmr_flip07-2e/audio/FLIP07S2_sit2_071122_184730.x.flac" -o "$D/audio/f07_ship_1122_1849_2e.frames.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-3s/audio/FLIP07S3_sit3_071122_184730.x.flac" -o "$D/audio/f07_ship_1122_1849_3s.hdr.bin"
+curl -fsSL -r 20569822-27476863 "$B/mbarc_lmr_flip07-3s/audio/FLIP07S3_sit3_071122_184730.x.flac" -o "$D/audio/f07_ship_1122_1849_3s.frames.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-4w/audio/FLIP07S4_sit4_071122_183637.x.flac" -o "$D/audio/f07_ship_1122_1849_4w.hdr.bin"
+curl -fsSL -r 188006609-194902858 "$B/mbarc_lmr_flip07-4w/audio/FLIP07S4_sit4_071122_183637.x.flac" -o "$D/audio/f07_ship_1122_1849_4w.frames.bin"
+
+# FLIP07 2007-11-21T21:49 12 kHz echosounder (7 pings, joint 2e-1n bound + bounce self-cal cross-validation)
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-1n/audio/FLIP07S1_sit1_071121_213230.x.flac" -o "$D/audio/f07_echo_1121_2149_1n.hdr.bin"
+curl -fsSL -r 227221182-234161457 "$B/mbarc_lmr_flip07-1n/audio/FLIP07S1_sit1_071121_213230.x.flac" -o "$D/audio/f07_echo_1121_2149_1n.frames.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-2e/audio/FLIP07S2_sit2_071121_213230.x.flac" -o "$D/audio/f07_echo_1121_2149_2e.hdr.bin"
+curl -fsSL -r 223571640-230382897 "$B/mbarc_lmr_flip07-2e/audio/FLIP07S2_sit2_071121_213230.x.flac" -o "$D/audio/f07_echo_1121_2149_2e.frames.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-3s/audio/FLIP07S3_sit3_071121_213230.x.flac" -o "$D/audio/f07_echo_1121_2149_3s.hdr.bin"
+curl -fsSL -r 222729123-229517854 "$B/mbarc_lmr_flip07-3s/audio/FLIP07S3_sit3_071121_213230.x.flac" -o "$D/audio/f07_echo_1121_2149_3s.frames.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-4w/audio/FLIP07S4_sit4_071121_212854.x.flac" -o "$D/audio/f07_echo_1121_2149_4w.hdr.bin"
+curl -fsSL -r 333209090-340128248 "$B/mbarc_lmr_flip07-4w/audio/FLIP07S4_sit4_071121_212854.x.flac" -o "$D/audio/f07_echo_1121_2149_4w.frames.bin"
+
+# FLIP07 2007-11-21T11:36 30 s 25-60 kHz odontocete xcorr vs circular-shift chance null
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-1n/audio/FLIP07S1_sit1_071121_113230.x.flac" -o "$D/audio/f07_bio_1121_1136_1n.hdr.bin"
+curl -fsSL -r 53121761-60841015 "$B/mbarc_lmr_flip07-1n/audio/FLIP07S1_sit1_071121_113230.x.flac" -o "$D/audio/f07_bio_1121_1136_1n.frames.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-2e/audio/FLIP07S2_sit2_071121_113230.x.flac" -o "$D/audio/f07_bio_1121_1136_2e.hdr.bin"
+curl -fsSL -r 53080570-60308269 "$B/mbarc_lmr_flip07-2e/audio/FLIP07S2_sit2_071121_113230.x.flac" -o "$D/audio/f07_bio_1121_1136_2e.frames.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-3s/audio/FLIP07S3_sit3_071121_113230.x.flac" -o "$D/audio/f07_bio_1121_1136_3s.hdr.bin"
+curl -fsSL -r 48221756-55054940 "$B/mbarc_lmr_flip07-3s/audio/FLIP07S3_sit3_071121_113230.x.flac" -o "$D/audio/f07_bio_1121_1136_3s.frames.bin"
+curl -fsSL -r 0-70779 "$B/mbarc_lmr_flip07-4w/audio/FLIP07S4_sit4_071121_111404.x.flac" -o "$D/audio/f07_bio_1121_1136_4w.hdr.bin"
+curl -fsSL -r 407890053-417456635 "$B/mbarc_lmr_flip07-4w/audio/FLIP07S4_sit4_071121_111404.x.flac" -o "$D/audio/f07_bio_1121_1136_4w.frames.bin"
+
+(cd "$D" && shasum -a 256 -c "$REPO/experiments/mbarc-flip-audit.sha256")
+python3 -I experiments/mbarc_flip_audit.py --audit "$D" --sha256 experiments/mbarc-flip-audit.sha256
+```
+
+Optional single-station `FLIP07-1N` LTSA spectral scan (401.40 MB, `33,264` complete minutes = `554.40 h`, starting `16.91 h` after `flip07-4w`'s first archived file, `127` truncated directory records skipped):
+
+```sh
+mkdir -p "$D/ltsa"
+for k in 03 04 05 06 07 08 09; do
+  curl -fsSL "$B/mbarc_lmr_flip07-1n/ancillary/other/FLIP07_S1_disk${k}_100Hz.ltsa" -o "$D/ltsa/FLIP07_S1_disk${k}_100Hz.ltsa"
+done
+(cd "$D" && shasum -a 256 -c "$REPO/experiments/mbarc-flip-ltsa.sha256")
+python3 -I experiments/mbarc_flip_audit.py --audit "$D" --sha256 experiments/mbarc-flip-audit.sha256 --ltsa-sha256 experiments/mbarc-flip-ltsa.sha256
+```
+
+Expect **53/53** core checksums OK, `FLIP08` `4w-1n` = **+1.416 s** (`+447.6 ms` at 1,475 m/s; `2/4` triangles `0.0 ms` at peak #1, `4/4` within 3 ms with `3s-2e` peak #2), `FLIP07` clean 3-station (`4w` excluded for `rf[11]` `−6.920 s` jump) `2e-1n` = **−1.182 s** (`+174.5 ms` JSON / `+215.6 ms` Wiggins Table I at 1,475 m/s, `0.0 ms` closure; conditional 21 h `δt(2e − 1n) ∈ [−293.0, −177.9] ms` JSON / `[−252.1, −218.8] ms` Wiggins at 1,480 m/s), `FLIP08` Nov 24 `4w-3s` demoted (`ambiguous_non_closing_peak`), bounce self-calibration failing 21 h cross-validation by **+154.4 ms** (7-ping per-station) / **+128.8 ms** (single-plane `835.5 m`), `flip07-4w` starting `2007-11-16T18:51:29` with five **−6.920 s** jumps per Nov XWAV, planar `cond(J)` = **46.9–187.1** (`FLIP07`) / **76.0–4,742.4** (`FLIP08`), `.tf` boost **+22.2–24.0 dB**, `75.0 s` disk-write bursts at `t mod 75 = 3.16–3.52 s` (plus two off-boundary Nov 25 clusters), `25–60 kHz` xcorr **`r = 0.0181–0.0395`** at circular-shift chance, synthetic equalization-pipeline check **4/4** with `.tf` vs **0/4** without at `3.2/4.0 kHz (amp 0.020)` (`0/4` at `0.010`, `4/4` both ways at `8.0 kHz / 0.040`), **0** independently confirmed sperm whale encounters in `196.76 s` pinned `1n` audio (`40` candidates inside ship-cavitation windows), and (with `--ltsa-sha256`) **554.40 h** (`127` truncated records skipped) yielding **106** `25–50 kHz` (`>= 4 dB`) vs **32** `2–12 kHz` (`>= 1.5 dB`) spectral candidates.
+

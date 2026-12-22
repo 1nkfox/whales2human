@@ -1801,3 +1801,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
+*Reviewed 2026-12-22 in PR-PENDING. No discovery changed. Exploratory [MBARC_FLIP 4-HARP archive audit](theories/failed/mbarc-flip-array.md) documents closure-verified raw XWAV speed-of-sound clock violations (+174.5 to +447.6 ms at 1,475 m/s; +215.6 ms on FLIP07 under Wiggins et al. 2013 Table I), `flip07-4w` late start and −6.920 s backward header jumps, planar 3D ill-conditioning (`cond(J) = 46.9–4,742.4`), +22.2–24.0 dB `.tf` pre-whitening, `75.0 s` disk-write bursts and chance-level `25–60 kHz` cross-correlation (`r = 0.0181–0.0395`) in the raw public NCEI/GCS release of [SMBARC](SOURCES.md#smbarc-mbarc-flip-raw-audio); no biological hypothesis scored and no progress-bar check moved.*
+
