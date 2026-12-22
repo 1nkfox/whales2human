@@ -105,14 +105,18 @@ def full(train,test,k):
 
 
 def losses(vb,vs,real,sham,y,alt):
-    # Denominator 4 * 85 * 20.
+    votes = vb[0].sum()
+    assert votes % 12 == 0 and np.all(vb.sum(1)==votes) and np.all(vs.sum(1)==votes)
+    unit = 4*(votes+1)
+    total = 20*unit
     def value(p,k):
-        delta = p-6800*np.eye(4,dtype=int)[k]
-        return (delta*delta).sum(1)/6800**2
+        assert np.all(p.sum(1)==total)
+        delta = p-total*np.eye(4,dtype=int)[k]
+        return (delta*delta).sum(1)/total**2
 
     b,s = (4*vb+1)*20,(4*vs+1)*20
     update = (4*vs+1)*19
-    update[:,0] += 340
+    update[:,0] += unit
     a = np.where(real[:,None],update,s)
     stale = np.where(sham[:,None],update,s)
     return [np.mean(value(p,y)[real]) for p in [a,s,b]]+[

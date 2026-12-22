@@ -29418,13 +29418,23 @@ PYTHONPATH=experiments python3 -B - "$CLICKS" <<'PY'
 from pathlib import Path
 import sys
 import coda_1555 as model
+import coda_1555_check as check
 model.TRAIN = {d:v for d,v in model.TRAIN.items() if d!='sw19_241'}
 model.TEST = {d:v for d,v in model.TEST.items() if not d.startswith('sw17_')}
-model.run(Path(sys.argv[1]),[0],model.trials,model.vote,model.evaluate)
+from contextlib import redirect_stdout
+from io import StringIO
+def scored(*functions):
+    log = StringIO()
+    with redirect_stdout(log):
+        model.run(Path(sys.argv[1]),[0],*functions)
+    return [r for r in log.getvalue().splitlines() if not r.startswith('flow ')]
+rows = scored(model.trials,model.vote,model.evaluate)
+assert rows == scored(check.build,check.full,check.losses)
+print(*[r for r in rows if r.startswith(('day ','mean '))],sep='\n')
 PY
 ```
 
-Dropping the 2019 experiment from training and both 2017 dates from testing gives .483298 versus .476016 shared on the two supported dates.
+Dropping the 2019 training date and both 2017 test dates leaves 72 votes plus one pseudovote. With divisor 73, mean loss on the two supported dates is .478012 updated, .478135 shared and .474888 B only. The update still wins narrowly on 10 August and loses on 16 August. Its mean gain of .000123 over shared falls short of the required .002. The integer check uses denominator 5,840 and agrees on all 3,704 cases. The original seven-date check above still uses 6,800.
 
 ## Missing cue bounds
 

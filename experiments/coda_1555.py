@@ -135,7 +135,8 @@ def vote(train,test,k):
 
 
 def evaluate(vb,vs,real,sham,y,alt):
-    b,s = (vb+.25)/85,(vs+.25)/85
+    # Twelve votes per training date, plus a quarter vote for each class.
+    b,s = ((v+.25)/(v.sum(axis=1,keepdims=True)+1) for v in (vb,vs))
     move = .05*(np.eye(4)[0]-s)
     a,d = s+move*real[:,None],s+move*sham[:,None]
     def error(p,out=y):
