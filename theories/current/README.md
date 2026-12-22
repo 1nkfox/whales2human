@@ -118,5 +118,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-663 Paired endings](paired-ending.md) | Seek several dates with both outcomes in the same direction. Final gap ratio won five of nine comparisons on one date. |
 | [T-677 · Stereo delay and level](stereo-lead.md) | Obtain calibrated stereo recordings with verified timing and at least 12 changed forecasts across independent deployments. |
 | [T-679 · Spectral runs](streak.md) | Test new dates with labels computed on truncated audio. |
+| [T-680 · Opening shapes across areas](crossclan.md) | Test new encounters with clan labels assigned without using target repertoires. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

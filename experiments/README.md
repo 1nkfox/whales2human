@@ -15844,3 +15844,22 @@ Date-average Brier losses for pooled, pair and run predictions are
 149 repeated pairs separately. The shuffle gives a .122 upper tail
 for improvement including the observed assignment.
 
+## Opening shapes across areas and clans
+
+[T-680 plan](crossclan-plan.md) · [Report](../theories/current/crossclan.md).
+Retrieve [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas).
+Set `$F` to `pacific_coda_data.csv` and `$D` to an output directory
+outside the repository. Use a fresh output path. Both programs verify
+SHA-256. Use Python 3.11+ and NumPy (tested 3.14.6 and 2.5.5).
+
+```sh
+python3 -IB experiments/crossclan.py "$F" --details "$D/crossclan.tsv"
+python3 -IB experiments/crossclan_check.py "$F" "$D/crossclan.tsv"
+```
+
+Expect 7,347 calls on 59 dates, loss 4.461663 for clan, 5.535574
+for place and 5.015135 for pooled in bits per call. The checker
+verifies every row, averages analytically over donor subsets and
+enumerates all 3,456 target-label permutations. The integrated gain
+over place is 1.075650 bits and the integrated tail is 64/3,456.
+
