@@ -36784,3 +36784,18 @@ python3 -I -B experiments/cross_phase_coherent.py "$D" --decoder "$DECODER"
 
 Expect 9 and 13 links. Joint phase gives 2 and 5 exact orders. Grid method 0 compares changes of phase, method 1 individual phases. Metrics are true-order score, advantage over the mean and best rival, and exact order. The edge check gives zero always-correct joint orders in both excerpts. Level checks list phase changes, power, energy rank and 12 ms late power, in order. Match lines give wins, ties, links recovered globally and the score gap to the second assignment. Centered fourth-click late comparisons give 34 and 74 wins and recover four links in each excerpt. Per-frequency phase on the supplied fourth marks recovers all 22. With all eligible marks, 6 and 4 are recovered by direction and one in both directions. Timing recovers all 22 in each direction.
 
+## T-1533 content test
+
+[Result](../theories/failed/content-test.md) · [Plan](content-test-plan.md) · Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment), [S04](../SOURCES.md#s04-may-recordings), [Map Task](../SOURCES.md#s1533m-map-task-dialogues), [ICSI](../SOURCES.md#s1533i-icsi-meetings), [AMI](../SOURCES.md#s1533a-ami-meetings).
+
+Needs numpy and xlrd. `$D` holds `S19A/s19a.csv`, the May sheets as `S04/*.xls` and the unpacked AMI annotations as `SAMI/ami`. `$P` holds the unpacked `maptask/maptaskv2-2` and `icsi/ICSI`. The program writes a cache, `people.pkl`, and its tables to `$P`. Open only a cache you made yourself.
+
+```sh
+python3 -s -E experiments/content_test.py counts  --data "$D" --people "$P"
+python3 -s -E experiments/content_test.py whales  --data "$D" --people "$P"
+python3 -s -E experiments/content_test_check.py "$D"
+python3 -s -E experiments/content_test.py build   --data "$D" --people "$P"
+python3 -s -E experiments/content_test.py confirm --data "$D" --people "$P"
+```
+
+Expect 897 pairs on 14 dates and 157 on two, then exactly [content-test-whales.txt](content-test-whales.txt) (p .2220 and .1135). The second program shares no code and needs no human data. It gives [content-test-check.txt](content-test-check.txt): statistics 28.187 and 20.887, p .2360 and .1106. `build` and `confirm` take 10 to 20 minutes each on two processes and write the tables [content-test-build.csv](content-test-build.csv) and [content-test-confirm.csv](content-test-confirm.csv). The plan's 84% for planted answers in 12.5% of calls comes from one extra cell of `build`: `dict(who="S19A", plant=("answers", 0.125))`.

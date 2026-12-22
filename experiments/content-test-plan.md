@@ -1,4 +1,4 @@
-# T-NEW · Can a test of *what* comes next find people, and what does it then say about whales? (plan)
+# T-1533 · Can a test of *what* comes next find people, and what does it then say about whales? (plan)
 
 Owner: @yesetsissenov. Prepared with Claude Code (Claude Opus 5.6). The test below was **chosen on one half of the human data and frozen here before the other half was scored, and before any score on a real whale exchange.** Later changes go under *Revisions*.
 
@@ -141,3 +141,4 @@ python3 -s -E experiments/content_test.py whales  --data "$D" --people "$P"   # 
 ## Revisions
 
 - **2026-12-22.** Added the confirmation result on people. Test, thresholds and readings unchanged. No real whale exchange has been scored. The whale command was tried only on wearers set beside voices of other dates.
+- **2026-12-22, after publication in [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533).** Whales scored once with the unchanged program: S19A p = .2220, S04 p = .1135. [Result](../theories/failed/content-test.md). The heading got its number. A second program was added after the score.

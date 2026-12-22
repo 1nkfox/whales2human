@@ -1,0 +1,63 @@
+# T-1533 · Does the coda just heard go with which coda comes next?
+
+@yesetsissenov with Claude Code (Claude Opus 5.6) · [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533) · 22 December 2026 · Follows [T-896](heard-count.md) and [#1419](https://github.com/DenisSergeevitch/whales2human/pull/1419) · [Plan, public before the whale score](../../experiments/content-test-plan.md) · [Replay](../../experiments/README.md#t-1533-content-test)
+
+**On 14 dates, no dependence as strong as between two people solving a task (S19A, 897 pairs, p = .22).** The two dates of 2018 gave nothing either (S04, 157 pairs, p = .11), but they are too few to say much. The same test found two people talking about a map in 97% of samples of the size of S19A, and strangers in 3%.
+
+**What size this excludes.** Suppose each heard coda type calls for one particular other type. If one call in eight followed such a rule, the test would have found it in 84% of cases.
+
+**What it does not exclude.** Rarer answers: one call in ten would be found in 64% of cases, one in twenty in 16%. Copying, which the test cannot see on purpose. Answers in timing or movement. Looser exchange: the same test finds people in four-person meetings in only 49 to 72% of samples.
+
+## Why a new test
+
+[#1419](https://github.com/DenisSergeevitch/whales2human/pull/1419) ran our earlier test of *what* a whale calls next on people with the words removed. It found them in 0 of 100 samples. A test that misses people cannot tell us much by missing whales. So we looked for one that finds people first, chose it on half of the human recordings, froze it, checked it on the other half, and only then used it on whales, once.
+
+## The test in short
+
+A **pair** is a call by B after its own previous call, with a call of A ending in between. We ask whether A's type goes with B's next type. First we take out what B's last two calls, A's older call, the pauses, the date and the side already tell. Then we take out copies of A and B's own usual next type, because a call credited to the wrong whale looks just like that. Chance comes from turning A's types within blocks of eight calls, so A keeps its order and slow shared changes stay.
+
+For people a "coda" is a run of words between pauses, and its type is the first word, used only as a label.
+
+## Results
+
+| Unused people, not used to choose the test | Pairs | Finds people | Finds strangers |
+| --- | ---: | ---: | ---: |
+| **Two people with a map** (Map Task) | 897 | **97%** | 3% |
+| Same, at the size of S04 | 157 | 21% | |
+| ICSI meetings | 897 | 72% | 5% |
+| AMI meetings | 897 | 49% | 6% |
+
+| Whales, scored once | Dates | Pairs | Statistic | **p** |
+| --- | ---: | ---: | ---: | ---: |
+| **S19A, 2014–2016** (reused dates) | 14 | 897 | 28.2 | **.222** |
+| Without 2 March 2015, the largest date | 13 | 518 | 19.9 | .776 |
+| **S04, May 2018** | 2 | 157 | 20.9 | **.114** |
+| Without 20 May, the larger date | 1 | 50 | 3.6 | .612 |
+
+A second program that shares no code gives the same pairs and statistics, with p = .236, .793, .111 and .606 from its own random turns ([output](../../experiments/content-test-check.txt)).
+
+**Ten cells farthest from chance** in the plain table, before copies and habit are taken out (heard → next, times seen, distance):
+
+- S19A: 5R2 → 5R2 14, +4.1 · 6i → rare types 5, +2.4 · rare → 6i 4, +1.8 · 10i → rare 4, +1.8 · rare → 8R 2, +1.6 · 10i → 10i 4, +1.5 · rare → 5R2 0, −1.5 · 5R3 → 3D 0, −1.4 · 5R3 → 4R2 8, +1.4 · 8R → 6i 0, −1.1
+- S04: 6R → 8D 1, +2.2 · 6i → 5R2 7, +1.9 · 4R2 → 8D 0, −1.7 · 7D1 → 7D1 4, −1.5 · 5R2 → 6i 7, +1.5 · 4R2 → 6R 3, +1.4 · rare → 6i 1, −1.4 · 6R → 6R 0, −1.1 · rare → 5R2 3, +1.1 · 5R2 → rare 1, −1.1
+
+## What points the other way
+
+Nine other statistics were printed beside the frozen one. On S19A three that do not take out copies fall below .05: plain chi-square .045, same type .019, held-out forecast .012. The largest cell is a copy, 5R2 after 5R2. **We do not count these.** With one call in ten credited to the wrong whale, whales that never met give a "find" by plain chi-square in 78% of samples and by same type in 88%. A shared mood gives them too. So some sharing of type may be there, and this test cannot tell copying from a wrong label. That needs callers checked on two tags.
+
+## How the test was chosen
+
+We tried 21 statistics and 7 kinds of symbol on the building half, all listed in the [plan](../../experiments/content-test-plan.md#how-it-was-chosen). Tests on the size, length or rhythm of a run found people in about a third of samples at best. With first words as labels the frozen test reached 94%.
+
+## Limits
+
+- S19A dates have been used for this question many times. S04 had been used for timing, first gaps and copying.
+- "As strong as between two people" refers to one kind of talk. Meetings would need about 1,800 to 3,600 pairs for 80%.
+- Planted answers followed one fixed code for all whales. Answers that differ from whale to whale would be harder to see.
+- A first word is not a coda type. In S04 the types are our own nearest match to S19A.
+- In S04 two types tie for the ninth own symbol. *Checked after the score:* the other choice gives p = .19.
+- People came in 8 groups, so the shares are not from 200 independent trials.
+
+**What would settle more:** about three times as many pairs from new dates, or callers confirmed on two tags so that copying can be tested as well.
+
+[Test](../../experiments/content_test.py) · [Whale output](../../experiments/content-test-whales.txt) · [Building half](../../experiments/content-test-build.csv) · [Confirmation](../../experiments/content-test-confirm.csv) · [Credit](../../SOURCES.md#s1533m-map-task-dialogues) · [Log](../../LOG.md)
