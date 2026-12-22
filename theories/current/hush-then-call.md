@@ -1,11 +1,11 @@
-# T-NEW · Codas come just after a whale leaves the surface, also on dates that did not suggest it
+# T-1442 · Codas come just after a whale leaves the surface, also on dates that did not suggest it
 
 **The planned test held, narrowly.** On seven tags that were not used to find the pattern, 7 of 22 dives had a listed coda only in the two minutes after leaving the surface, and 1 only in the two minutes before (one-sided p = .035).
 **The part that holds is "calls after", not "silence before".** At random times 1.8 of 22 windows would hold a coda. After the dive it is 7 (p = .0008). Before the dive it is 1, no fewer than luck gives (p = .45).
 
 It is weaker than on the five dates that suggested it: 7 of 22 against 17 of 27. This is an order of events. It shows no response and no meaning.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/hush-then-call/plan.md)
+@Danikanik · [#1442](https://github.com/DenisSergeevitch/whales2human/pull/1442). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/hush-then-call/plan.md)
 · [output](../../experiments/hush-then-call/output.txt) · [replay](../../experiments/README.md#hush-then-call)
 
 ## Why it matters here
