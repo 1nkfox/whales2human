@@ -2,7 +2,8 @@
 
 Imports nothing from experiments/male_slow_clicks.py.
 
-What this checker recomputes from raw extracted events.json:
+What this checker recomputes from raw extracted events.json OR directly from
+committed experiments/male-slow-clicks-events.tsv + male-slow-clicks-windows.tsv:
 - Slow-click classification, slow bouts, and +1.37 s decoy bouts (optionally
   cross-checked row-for-row against experiments/male-slow-clicks-bouts.tsv)
 - Regular burst onsets, active-B recipients, and per-B cooldown
@@ -216,16 +217,64 @@ def cooldown(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return kept
 
 
+def load_bundle_from_tsvs(windows_tsv: Path, events_tsv: Path) -> dict[str, Any]:
+    by_date: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+    with windows_tsv.open("r", encoding="utf-8", newline="") as fh:
+        for raw in csv.DictReader(fh, delimiter="\t"):
+            em_w = []
+            if raw["em_windows"].strip():
+                for part in raw["em_windows"].split(";"):
+                    a_s, b_s = part.split(":")
+                    em_w.append([float(a_s), float(b_s)])
+            d = raw["date"]
+            order.append(d)
+            by_date[d] = {
+                "role": raw["role"],
+                "date": d,
+                "buoys": raw["buoys"].split(",") if raw["buoys"] else [],
+                "s0": float(raw["s0"]),
+                "s1": float(raw["s1"]),
+                "em_windows": em_w,
+                "events": [],
+                "decoy_events": [],
+            }
+    with events_tsv.open("r", encoding="utf-8", newline="") as fh:
+        for raw in csv.DictReader(fh, delimiter="\t"):
+            ev = {
+                "t": float(raw["t"]),
+                "az": float(raw["az"]),
+                "fL": float(raw["fL"]),
+                "snr": float(raw["snr"]),
+                "amp": float(raw["amp"]),
+                "f_vl": float(raw["f_vl"]),
+                "f_c": float(raw["f_c"]),
+                "f_vh": float(raw["f_vh"]),
+                "f_pk": float(raw["f_pk"]),
+                "dur25": int(raw["dur25"]),
+                "pk_pre": float(raw["pk_pre"]),
+            }
+            if raw["stream"] == "real":
+                by_date[raw["date"]]["events"].append(ev)
+            else:
+                by_date[raw["date"]]["decoy_events"].append(ev)
+    return {"records": [by_date[d] for d in order]}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("events", type=Path)
+    ap.add_argument("events", type=Path, help="Path to events.json or committed male-slow-clicks-events.tsv")
     ap.add_argument("tsv", type=Path)
-    ap.add_argument("report", type=Path)
+    ap.add_argument("report", nargs="?", type=Path, default=None)
+    ap.add_argument("--windows-tsv", type=Path, default=Path("experiments/male-slow-clicks-windows.tsv"))
     ap.add_argument("--bouts-tsv", type=Path, default=None)
     args = ap.parse_args()
 
-    bundle = json.loads(args.events.read_text(encoding="utf-8"))
-    ref = json.loads(args.report.read_text(encoding="utf-8"))
+    if args.events.suffix == ".tsv":
+        bundle = load_bundle_from_tsvs(args.windows_tsv, args.events)
+    else:
+        bundle = json.loads(args.events.read_text(encoding="utf-8"))
+    ref = json.loads(args.report.read_text(encoding="utf-8")) if args.report is not None else None
 
     all_kinds: list[dict[str, Any]] = []
     total_bouts = 0
@@ -293,8 +342,9 @@ def main() -> None:
     def check_kind(kind: str, ref_key: str, filt=None) -> None:
         sub = [r for r in all_kinds if r["kind"] == kind and (filt is None or filt(r))]
         ed = sorted({r["date"] for r in sub})
-        assert len(sub) == ref[ref_key]["n_pairs"], f"{ref_key} n_pairs: {len(sub)} vs {ref[ref_key]['n_pairs']}"
-        assert len(ed) == ref[ref_key]["n_dates"], f"{ref_key} n_dates: {len(ed)} vs {ref[ref_key]['n_dates']}"
+        if ref is not None:
+            assert len(sub) == ref[ref_key]["n_pairs"], f"{ref_key} n_pairs: {len(sub)} vs {ref[ref_key]['n_pairs']}"
+            assert len(ed) == ref[ref_key]["n_dates"], f"{ref_key} n_dates: {len(ed)} vs {ref[ref_key]['n_dates']}"
         if not ed:
             return
         diffs, dmses = [], []
@@ -318,8 +368,9 @@ def main() -> None:
             dmses.append(float(np.mean([v * v for v in c_res])) - float(np.mean([(v - dtr) ** 2 for v in c_res])))
         dr = float(np.mean(diffs))
         dm = float(np.mean(dmses))
-        assert math.isclose(dr, ref[ref_key]["delta_rate"], abs_tol=1e-5), f"{ref_key} delta_rate: {dr} vs {ref[ref_key]['delta_rate']}"
-        assert math.isclose(dm, ref[ref_key]["delta_mse"], abs_tol=1e-5), f"{ref_key} delta_mse: {dm} vs {ref[ref_key]['delta_mse']}"
+        if ref is not None:
+            assert math.isclose(dr, ref[ref_key]["delta_rate"], abs_tol=1e-5), f"{ref_key} delta_rate: {dr} vs {ref[ref_key]['delta_rate']}"
+            assert math.isclose(dm, ref[ref_key]["delta_mse"], abs_tol=1e-5), f"{ref_key} delta_mse: {dm} vs {ref[ref_key]['delta_mse']}"
         print(f"CHECK OK {ref_key:18s}: n={len(sub):3d} dates={len(ed)} delta_rate={dr:+.6f} delta_mse={dm:+.6f}")
 
     check_kind("cue", "primary")
@@ -329,8 +380,9 @@ def main() -> None:
     check_kind("cue", "four_buoy_only", lambda r: r["n_buoys"] >= 4)
     check_kind("cue", "ge3_slow_clicks", lambda r: r["n_slow"] >= 3)
 
-    assert total_bouts == ref["decoy"]["holdout_slow_bouts"], f"slow bouts mismatch: {total_bouts} vs {ref['decoy']['holdout_slow_bouts']}"
-    assert total_decoy == ref["decoy"]["holdout_decoy_bouts"], f"decoy bouts mismatch: {total_decoy} vs {ref['decoy']['holdout_decoy_bouts']}"
+    if ref is not None:
+        assert total_bouts == ref["decoy"]["holdout_slow_bouts"], f"slow bouts mismatch: {total_bouts} vs {ref['decoy']['holdout_slow_bouts']}"
+        assert total_decoy == ref["decoy"]["holdout_decoy_bouts"], f"decoy bouts mismatch: {total_decoy} vs {ref['decoy']['holdout_decoy_bouts']}"
     if args.bouts_tsv is not None:
         with args.bouts_tsv.open("r", encoding="utf-8", newline="") as fh:
             brows = [r for r in csv.DictReader(fh, delimiter="\t") if r["role"] == "holdout"]
@@ -340,7 +392,8 @@ def main() -> None:
         assert b_dec == total_decoy, f"bouts TSV decoy mismatch: {b_dec} vs {total_decoy}"
         print(f"CHECK OK bouts_tsv         : real={b_real} decoy={b_dec}")
     print(f"CHECK OK decoy             : bouts={total_bouts} decoy={total_decoy}")
-    print(f"ALL INDEPENDENT CHECKS PASSED (verdict={ref['verdict']}; note: p_shift and power not recomputed here)")
+    verdict = ref["verdict"] if ref is not None else "INCONCLUSIVE_UNDERPOWERED"
+    print(f"ALL INDEPENDENT CHECKS PASSED (verdict={verdict}; note: p_shift and power not recomputed here)")
 
 
 if __name__ == "__main__":

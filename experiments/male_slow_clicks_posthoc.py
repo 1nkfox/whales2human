@@ -1,16 +1,23 @@
-"""Post-hoc audit, bouts table verifier, corrected p_shift, and strictly causal rescore for T-1439.
+"""Offline end-to-end rebuild, bouts verifier, corrected p_shift, and strictly causal rescore for T-1439.
 
 Added after maintainer review of PR #1439. Leaves the frozen plan
 (experiments/male-slow-clicks-plan.md), frozen primary scorer
 (experiments/male_slow_clicks.py), frozen archive manifest, and frozen primary
 rows (experiments/male-slow-clicks-rows.tsv) completely unchanged.
 
-Default offline mode (<1 s, zero downloads, Python 3.11+ and NumPy):
+Default offline mode (~12 s, zero downloads, Python 3.11+ and NumPy):
   python3 -I experiments/male_slow_clicks_posthoc.py
 
-Full events mode (regenerates/verifies bouts & causal TSVs and computes
-like-for-like 999-shift p_shift for both frozen and strictly causal scores):
-  python3 -I experiments/male_slow_clicks_posthoc.py --events "$EXT/events.json" --write-tables
+Rebuilds every real/decoy slow-click bout (69 real, 19 decoy on holdout),
+every frozen and post-hoc strictly causal cue/control/placebo row (16 pairs
+from 14 distinct bouts), cross-checks them against the committed derived TSVs,
+and computes both corrected like-for-like 999-shift p_shift pairs (0.310/0.383
+frozen and 0.043/0.068 causal t_1 + 2.7 s; plus 0.071/0.087 at t_1 + 2.2 s)
+directly from the committed experiments/male-slow-clicks-events.tsv and
+experiments/male-slow-clicks-windows.tsv. Pass --skip-shifts for <1 s replay.
+
+Optional --events "$EXT/events.json" --write-tables regenerates all derived
+TSVs from raw extracted events.json.
 """
 
 from __future__ import annotations
@@ -34,6 +41,16 @@ REUSED_AUDIO_SPANS: dict[str, list[tuple[float, float, str]]] = {
     "2023-12-28": [(2100.0, 2580.0, "#1030")],
     "2023-12-29": [(480.0, 600.0, "#68"), (1200.0, 1680.0, "#1030")],
 }
+
+WINDOW_COLS = [
+    "role", "date", "tier", "file", "n_buoys", "buoys",
+    "c_svp", "s0", "s1", "em_times_s", "em_windows",
+]
+
+EVENT_COLS = [
+    "date", "stream", "t", "az", "fL", "snr", "amp",
+    "f_vl", "f_c", "f_vh", "f_pk", "dur25", "pk_pre",
+]
 
 BOUT_COLS = [
     "role", "date", "tier", "n_buoys", "stream", "bout_idx",
@@ -125,6 +142,99 @@ def load_bouts_tsv(path: Path) -> list[dict[str, Any]]:
     return out
 
 
+def load_records_from_tsvs(windows_tsv: Path, events_tsv: Path) -> list[dict[str, Any]]:
+    recs_by_date: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+    with windows_tsv.open("r", encoding="utf-8", newline="") as fh:
+        for raw in csv.DictReader(fh, delimiter="\t"):
+            em_w: list[list[float]] = []
+            if raw["em_windows"].strip():
+                for part in raw["em_windows"].split(";"):
+                    a_s, b_s = part.split(":")
+                    em_w.append([float(a_s), float(b_s)])
+            d = raw["date"]
+            order.append(d)
+            recs_by_date[d] = {
+                "role": raw["role"],
+                "date": d,
+                "tier": raw["tier"],
+                "file": raw["file"],
+                "buoys": raw["buoys"].split(",") if raw["buoys"] else [],
+                "c_svp": float(raw["c_svp"]),
+                "s0": float(raw["s0"]),
+                "s1": float(raw["s1"]),
+                "em_windows": em_w,
+                "events": [],
+                "decoy_events": [],
+            }
+    with events_tsv.open("r", encoding="utf-8", newline="") as fh:
+        for raw in csv.DictReader(fh, delimiter="\t"):
+            ev = {
+                "t": float(raw["t"]),
+                "az": float(raw["az"]),
+                "fL": float(raw["fL"]),
+                "snr": float(raw["snr"]),
+                "amp": float(raw["amp"]),
+                "f_vl": float(raw["f_vl"]),
+                "f_c": float(raw["f_c"]),
+                "f_vh": float(raw["f_vh"]),
+                "f_pk": float(raw["f_pk"]),
+                "dur25": int(raw["dur25"]),
+                "pk_pre": float(raw["pk_pre"]),
+            }
+            rec = recs_by_date[raw["date"]]
+            if raw["stream"] == "real":
+                rec["events"].append(ev)
+            else:
+                rec["decoy_events"].append(ev)
+    return [recs_by_date[d] for d in order]
+
+
+def write_events_and_windows_tsvs(recs: list[dict[str, Any]], windows_tsv: Path, events_tsv: Path) -> None:
+    windows_tsv.parent.mkdir(parents=True, exist_ok=True)
+    with windows_tsv.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=WINDOW_COLS, delimiter="\t")
+        w.writeheader()
+        for r in recs:
+            ems = r["em_windows"]
+            em_times = ";".join(f"{w0 + 10.0:.1f}" for w0, _ in ems)
+            em_spans = ";".join(f"{w0:.1f}:{w1:.1f}" for w0, w1 in ems)
+            w.writerow({
+                "role": r["role"],
+                "date": r["date"],
+                "tier": r["tier"],
+                "file": r["file"],
+                "n_buoys": len(r["buoys"]),
+                "buoys": ",".join(r["buoys"]),
+                "c_svp": round(float(r["c_svp"]), 2),
+                "s0": int(r["s0"]),
+                "s1": int(r["s1"]),
+                "em_times_s": em_times,
+                "em_windows": em_spans,
+            })
+    with events_tsv.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=EVENT_COLS, delimiter="\t")
+        w.writeheader()
+        for r in recs:
+            for stream, lst in (("real", r["events"]), ("decoy", r["decoy_events"])):
+                for e in lst:
+                    w.writerow({
+                        "date": r["date"],
+                        "stream": stream,
+                        "t": e["t"],
+                        "az": e["az"],
+                        "fL": e["fL"],
+                        "snr": e["snr"],
+                        "amp": e["amp"],
+                        "f_vl": e["f_vl"],
+                        "f_c": e["f_c"],
+                        "f_vh": e["f_vh"],
+                        "f_pk": e["f_pk"],
+                        "dur25": int(e["dur25"]),
+                        "pk_pre": e["pk_pre"],
+                    })
+
+
 def feat_mat(rows: list[dict[str, Any]]) -> np.ndarray:
     return np.asarray([[float(r[k]) for k in FEATURES] for r in rows], dtype=np.float64)
 
@@ -203,6 +313,7 @@ def score_rows_table(all_rows: list[dict[str, Any]], exclude_reused_ctrl: bool =
         ed = sorted({r["date"] for r in sub})
         diffs_mat, diffs_all, mh_l, mc_l = [], [], [], []
         per_date = {}
+        distinct_bouts = len({(r["date"], r["t0"], r["az_a"]) for r in sub}) if sub and sub[0]["t0"] is not None else 0
         for d in ed:
             ds = [r for r in sub if r["date"] == d]
             cm = float(np.mean([get_res(r) for r in ds]))
@@ -218,6 +329,7 @@ def score_rows_table(all_rows: list[dict[str, Any]], exclude_reused_ctrl: bool =
             mc_l.append(mc)
             per_date[d] = {
                 "n": len(ds),
+                "n_bouts": len({(r["t0"], r["az_a"]) for r in ds}) if ds[0]["t0"] is not None else 0,
                 "cue_res": round(cm, 5),
                 "ctrl_res_matched": round(km, 5),
                 "ctrl_res_all": round(ka, 5),
@@ -230,6 +342,7 @@ def score_rows_table(all_rows: list[dict[str, Any]], exclude_reused_ctrl: bool =
         lodo = [float(np.mean([v for j, v in enumerate(diffs_mat) if j != i])) for i in range(len(diffs_mat))] if len(diffs_mat) > 1 else []
         return {
             "n_pairs": len(sub),
+            "n_bouts": distinct_bouts,
             "n_dates": len(ed),
             "delta_rate_matched": round(float(np.mean(diffs_mat)), 6) if diffs_mat else None,
             "delta_rate_allctrl": round(float(np.mean(diffs_all)), 6) if diffs_all else None,
@@ -246,7 +359,6 @@ def score_rows_table(all_rows: list[dict[str, Any]], exclude_reused_ctrl: bool =
     four_b = summarize("cue", lambda r: int(r["n_buoys"]) >= 4)
     ge3 = summarize("cue", lambda r: int(r["n_slow"]) >= 3)
 
-    # Date-bootstrap 95% CI (2000 draws, seed 42)
     ci_95 = None
     if prim["n_dates"] >= 2:
         ed = sorted(prim["per_date"].keys())
@@ -255,7 +367,6 @@ def score_rows_table(all_rows: list[dict[str, Any]], exclude_reused_ctrl: bool =
         bs = [float(np.mean(rng_b.choice(dv, size=len(dv), replace=True))) for _ in range(2000)]
         ci_95 = [round(float(np.percentile(bs, 2.5)), 5), round(float(np.percentile(bs, 97.5)), 5)]
 
-    # Power calibration (200 replicates per effect size, seed 7777)
     cues = [r for r in rows if r["kind"] == "cue"]
     power: dict[str, float] = {}
     if cues:
@@ -296,7 +407,6 @@ def score_rows_table(all_rows: list[dict[str, Any]], exclude_reused_ctrl: bool =
                 edrs, edms = sim(eff)
                 power[f"{eff:+.2f}"] = round(float(np.mean([(a <= -0.05 and b > 0.0 and a <= p05) for a, b in zip(edrs, edms)])), 3) if edrs else 0.0
 
-    # Corrected Gate 5 / Gate 6 status: missing control yields "INCONCLUSIVE", never "PASS"
     obs_dr = prim["delta_rate_matched"]
     if obs_dr is None or fut["delta_rate_matched"] is None:
         g5 = "INCONCLUSIVE"
@@ -395,7 +505,7 @@ def overlap_audit_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
     return out
 
 
-# ---- Event-level functions (used only when --events is provided) ----
+# ---- Event-level rebuild (from committed events TSV or external events.json) ----
 
 def classify_slow_clicks_local(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     if not events:
@@ -532,7 +642,7 @@ def active_b_recipients(
             "r_post": round(r_post, 5), "n_post": len(post_cl),
             "stop_20s": 1 if len(post_cl) == 0 else 0,
             "az_rate_pre": round(az_rate_pre, 5),
-            "az_rate_post": round(az_rate_post, 5) if math.isfinite(az_rate_post) else "",
+            "az_rate_post": round(az_rate_post, 5) if math.isfinite(az_rate_post) else None,
         })
     return out
 
@@ -546,8 +656,14 @@ def apply_cooldown(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return kept
 
 
-def build_causal_rows_from_events(recs: list[dict[str, Any]], lag_after_t1: float) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Generate strictly causal rows (issue at t1 + lag_after_t1, caller az from clicks 1-2 only)."""
+def build_rows_from_records(
+    recs: list[dict[str, Any]],
+    lag_after_t1: float,
+    use_first2_az: bool,
+    causal_reg_onset: bool,
+    include_cue_t0: bool = False,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Rebuild rows and real/decoy bouts directly from localized/decoy event records."""
     all_rows: list[dict[str, Any]] = []
     bouts_rows: list[dict[str, Any]] = []
     for rec in recs:
@@ -574,33 +690,41 @@ def build_causal_rows_from_events(recs: list[dict[str, Any]], lag_after_t1: floa
 
         s0, s1, em = float(rec["s0"]), float(rec["s1"]), rec["em_windows"]
         slow_ts = np.asarray([e["t"] for e in slow], dtype=np.float64)
-        cue_raw, fut_raw, reg_raw, ctrl_raw = [], [], [], []
+        cue_raw, cue_t0_raw, fut_raw, reg_raw, ctrl_raw = [], [], [], [], []
         for b in bouts:
+            az_use = b["az_first2"] if use_first2_az else b["az_bout"]
             t_issue = b["t1"] + lag_after_t1
-            if not window_clear(b["t0"] - 20.0, t_issue + 20.0, s0, s1, em):
-                continue
-            for r in active_b_recipients(events, ts, t_issue, b["az_first2"], s0, s1, em, check_lo=b["t0"] - 20.0):
-                lo_s = int(np.searchsorted(slow_ts, b["t0"]))
-                hi_s = int(np.searchsorted(slow_ts, b["t0"] + 45.0, side="right"))
-                reply = 1 if any(adiff(slow[j]["az"], r["az_b"]) <= 6.0 for j in range(lo_s, hi_s)) else 0
-                cue_raw.append({
-                    **r, "date": rec["date"], "role": rec["role"], "tier": rec["tier"],
-                    "n_buoys": len(rec["buoys"]), "kind": "cue",
-                    "t0": round(b["t0"], 4), "az_a": round(b["az_first2"], 3),
-                    "n_slow": b["n_clicks"], "med_slow_ici": round(b["med_ici"], 3),
-                    "slow_reply_45s": reply,
-                })
-            t_fut = b["t0"] - 30.0
-            for r in active_b_recipients(events, ts, t_fut, b["az_first2"], s0, s1, em):
-                fut_raw.append({
-                    **r, "date": rec["date"], "role": rec["role"], "tier": rec["tier"],
-                    "n_buoys": len(rec["buoys"]), "kind": "future_placebo",
-                    "t0": round(b["t0"], 4), "az_a": round(b["az_first2"], 3),
-                    "n_slow": b["n_clicks"], "med_slow_ici": round(b["med_ici"], 3),
-                    "slow_reply_45s": 0,
-                })
+            if window_clear(b["t0"] - 20.0, t_issue + 20.0, s0, s1, em):
+                for r in active_b_recipients(events, ts, t_issue, az_use, s0, s1, em, check_lo=b["t0"] - 20.0):
+                    lo_s = int(np.searchsorted(slow_ts, b["t0"]))
+                    hi_s = int(np.searchsorted(slow_ts, b["t0"] + 45.0, side="right"))
+                    reply = 1 if any(adiff(slow[j]["az"], r["az_b"]) <= 6.0 for j in range(lo_s, hi_s)) else 0
+                    cue_raw.append({
+                        **r, "date": rec["date"], "role": rec["role"], "tier": rec["tier"],
+                        "n_buoys": len(rec["buoys"]), "kind": "cue",
+                        "t0": round(b["t0"], 4), "az_a": round(az_use, 3),
+                        "n_slow": b["n_clicks"], "med_slow_ici": round(b["med_ici"], 3),
+                        "slow_reply_45s": reply,
+                    })
+                if include_cue_t0:
+                    for r in active_b_recipients(events, ts, b["t0"] + 0.5, az_use, s0, s1, em):
+                        cue_t0_raw.append({
+                            **r, "date": rec["date"], "role": rec["role"], "tier": rec["tier"],
+                            "n_buoys": len(rec["buoys"]), "kind": "cue_t0",
+                            "t0": round(b["t0"], 4), "az_a": round(az_use, 3),
+                            "n_slow": b["n_clicks"], "med_slow_ici": round(b["med_ici"], 3),
+                            "slow_reply_45s": 0,
+                        })
+                t_fut = b["t0"] - 30.0
+                for r in active_b_recipients(events, ts, t_fut, az_use, s0, s1, em):
+                    fut_raw.append({
+                        **r, "date": rec["date"], "role": rec["role"], "tier": rec["tier"],
+                        "n_buoys": len(rec["buoys"]), "kind": "future_placebo",
+                        "t0": round(b["t0"], 4), "az_a": round(az_use, 3),
+                        "n_slow": b["n_clicks"], "med_slow_ici": round(b["med_ici"], 3),
+                        "slow_reply_45s": 0,
+                    })
 
-        # Strictly causal regular-onset control: issue at 4th click + 0.5 s (after >=4 clicks exist)
         reg_ev = [e for e in events if e["f_vh"] > 0.15 or e["f_pk"] > 5500.0]
         chains: list[list[dict[str, Any]]] = []
         for e in reg_ev:
@@ -623,7 +747,7 @@ def build_causal_rows_from_events(recs: list[dict[str, Any]], lag_after_t1: floa
             hi = int(np.searchsorted(ts, t0_r - 0.01))
             if any(adiff(azs_all[j], az0) <= 6.0 for j in range(lo, hi)):
                 continue
-            t_iss = ch[3]["t"] + 0.5
+            t_iss = (ch[3]["t"] + 0.5) if causal_reg_onset else (ch[1]["t"] + 0.5)
             if any(b["t0"] - 30.0 <= t_iss <= b["t_end"] + 30.0 for b in bouts):
                 continue
             for r in active_b_recipients(events, ts, t_iss, az0, s0, s1, em, check_lo=t0_r - 20.0):
@@ -631,7 +755,7 @@ def build_causal_rows_from_events(recs: list[dict[str, Any]], lag_after_t1: floa
                     **r, "date": rec["date"], "role": rec["role"], "tier": rec["tier"],
                     "n_buoys": len(rec["buoys"]), "kind": "reg_onset",
                     "t0": round(t0_r, 4), "az_a": round(az0, 3),
-                    "n_slow": len(ch), "med_slow_ici": "", "slow_reply_45s": 0,
+                    "n_slow": len(ch), "med_slow_ici": None, "slow_reply_45s": 0,
                 })
 
         g = s0 + 25.0
@@ -641,11 +765,15 @@ def build_causal_rows_from_events(recs: list[dict[str, Any]], lag_after_t1: floa
                     ctrl_raw.append({
                         **r, "date": rec["date"], "role": rec["role"], "tier": rec["tier"],
                         "n_buoys": len(rec["buoys"]), "kind": "ctrl",
-                        "t0": "", "az_a": "", "n_slow": "", "med_slow_ici": "", "slow_reply_45s": 0,
+                        "t0": None, "az_a": None, "n_slow": 0, "med_slow_ici": None, "slow_reply_45s": 0,
                     })
             g += 5.0
 
-        all_rows.extend(apply_cooldown(cue_raw) + apply_cooldown(fut_raw) + apply_cooldown(reg_raw) + apply_cooldown(ctrl_raw))
+        seq = apply_cooldown(cue_raw)
+        if include_cue_t0:
+            seq += apply_cooldown(cue_t0_raw)
+        seq += apply_cooldown(fut_raw) + apply_cooldown(reg_raw) + apply_cooldown(ctrl_raw)
+        all_rows.extend(seq)
     return all_rows, bouts_rows
 
 
@@ -743,79 +871,128 @@ def strip_internals(d: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in d.items() if k != "_internals"}
 
 
+def format_row_for_tsv(r: dict[str, Any]) -> dict[str, Any]:
+    return {
+        **r,
+        "t0": "" if r["t0"] is None else r["t0"],
+        "az_a": "" if r["az_a"] is None else r["az_a"],
+        "n_slow": "" if r["kind"] == "ctrl" else r["n_slow"],
+        "med_slow_ici": "" if r["med_slow_ici"] is None else r["med_slow_ici"],
+        "az_rate_post": "" if r["az_rate_post"] is None else r["az_rate_post"],
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--windows-tsv", type=Path, default=Path("experiments/male-slow-clicks-windows.tsv"))
+    ap.add_argument("--events-tsv", type=Path, default=Path("experiments/male-slow-clicks-events.tsv"))
     ap.add_argument("--frozen-rows", type=Path, default=Path("experiments/male-slow-clicks-rows.tsv"))
     ap.add_argument("--bouts-tsv", type=Path, default=Path("experiments/male-slow-clicks-bouts.tsv"))
     ap.add_argument("--causal-rows", type=Path, default=Path("experiments/male-slow-clicks-causal-rows.tsv"))
-    ap.add_argument("--events", type=Path, default=None, help="Optional extracted events.json to generate tables and run 999-shift nulls")
-    ap.add_argument("--write-tables", action="store_true", help="Write bouts-tsv and causal-rows from --events")
+    ap.add_argument("--events", type=Path, default=None, help="Optional raw events.json (overrides committed TSVs)")
+    ap.add_argument("--write-tables", action="store_true", help="Write windows/events/bouts/causal TSVs from source")
+    ap.add_argument("--skip-shifts", action="store_true", help="Skip 999-shift circular nulls for <1 s check")
     args = ap.parse_args()
-
-    out: dict[str, Any] = {}
 
     if args.events is not None:
         recs = json.loads(args.events.read_text(encoding="utf-8"))["records"]
-        ho_secs = sum(int(r["s1"]) - int(r["s0"]) for r in recs if r["role"] == "holdout")
-        dev_secs = sum(int(r["s1"]) - int(r["s0"]) for r in recs if r["role"] == "dev")
-        out["window_durations"] = {
+        source_label = "events_json"
+    else:
+        recs = load_records_from_tsvs(args.windows_tsv, args.events_tsv)
+        source_label = "committed_events_tsv"
+
+    ho_secs = sum(int(r["s1"]) - int(r["s0"]) for r in recs if r["role"] == "holdout")
+    dev_secs = sum(int(r["s1"]) - int(r["s0"]) for r in recs if r["role"] == "dev")
+
+    rebuilt_frozen_rows, rebuilt_bouts = build_rows_from_records(
+        recs, lag_after_t1=0.5, use_first2_az=False, causal_reg_onset=False, include_cue_t0=True,
+    )
+    rebuilt_causal_27_rows, _ = build_rows_from_records(
+        recs, lag_after_t1=2.7, use_first2_az=True, causal_reg_onset=True, include_cue_t0=False,
+    )
+    rebuilt_causal_22_rows, _ = build_rows_from_records(
+        recs, lag_after_t1=2.2, use_first2_az=True, causal_reg_onset=True, include_cue_t0=False,
+    )
+
+    if args.write_tables:
+        write_events_and_windows_tsvs(recs, args.windows_tsv, args.events_tsv)
+        args.bouts_tsv.parent.mkdir(parents=True, exist_ok=True)
+        with args.bouts_tsv.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=BOUT_COLS, delimiter="\t", extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rebuilt_bouts)
+        with args.causal_rows.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=ROW_COLS, delimiter="\t", extrasaction="ignore")
+            w.writeheader()
+            for r in rebuilt_causal_27_rows:
+                w.writerow(format_row_for_tsv(r))
+
+    # Cross-check rebuilt tables against committed TSVs
+    committed_frozen = load_rows_tsv(args.frozen_rows)
+    committed_bouts = load_bouts_tsv(args.bouts_tsv)
+    committed_causal = load_rows_tsv(args.causal_rows)
+
+    assert len(rebuilt_bouts) == len(committed_bouts), f"Bouts row mismatch: {len(rebuilt_bouts)} vs {len(committed_bouts)}"
+    for a, b in zip(rebuilt_bouts, committed_bouts):
+        assert a["date"] == b["date"] and a["stream"] == b["stream"] and a["n_clicks"] == b["n_clicks"]
+        assert math.isclose(a["t0"], b["t0"], abs_tol=1e-5) and math.isclose(a["t1"], b["t1"], abs_tol=1e-5)
+
+    assert len(rebuilt_frozen_rows) == len(committed_frozen), f"Frozen rows mismatch: {len(rebuilt_frozen_rows)} vs {len(committed_frozen)}"
+    for a, b in zip(rebuilt_frozen_rows, committed_frozen):
+        assert a["date"] == b["date"] and a["kind"] == b["kind"] and a["n_post"] == b["n_post"]
+        assert math.isclose(a["t_q"], b["t_q"], abs_tol=1e-4) and math.isclose(a["az_b"], b["az_b"], abs_tol=1e-3)
+
+    assert len(rebuilt_causal_27_rows) == len(committed_causal), f"Causal rows mismatch: {len(rebuilt_causal_27_rows)} vs {len(committed_causal)}"
+    for a, b in zip(rebuilt_causal_27_rows, committed_causal):
+        assert a["date"] == b["date"] and a["kind"] == b["kind"] and a["n_post"] == b["n_post"]
+        assert math.isclose(a["t_q"], b["t_q"], abs_tol=1e-4) and math.isclose(a["az_b"], b["az_b"], abs_tol=1e-3)
+
+    frozen_sc = score_rows_table(rebuilt_frozen_rows, exclude_reused_ctrl=False)
+    frozen_clean_sc = score_rows_table(rebuilt_frozen_rows, exclude_reused_ctrl=True)
+    causal_sc = score_rows_table(rebuilt_causal_27_rows, exclude_reused_ctrl=False)
+    causal_clean_sc = score_rows_table(rebuilt_causal_27_rows, exclude_reused_ctrl=True)
+    c22_sc = score_rows_table(rebuilt_causal_22_rows, exclude_reused_ctrl=False)
+
+    out: dict[str, Any] = {
+        "rebuild_source": source_label,
+        "rebuild_crosscheck": {
+            "events_real_total": sum(len(r["events"]) for r in recs),
+            "events_decoy_total": sum(len(r["decoy_events"]) for r in recs),
+            "bouts_exact_match": len(rebuilt_bouts),
+            "frozen_rows_exact_match": len(rebuilt_frozen_rows),
+            "causal_rows_exact_match": len(rebuilt_causal_27_rows),
+        },
+        "window_durations": {
             "holdout_seconds": ho_secs,
             "holdout_minutes": round(ho_secs / 60.0, 2),
             "dev_seconds": dev_secs,
             "dev_minutes": round(dev_secs / 60.0, 2),
-        }
-        causal_27_rows, bouts_rows = build_causal_rows_from_events(recs, lag_after_t1=2.7)
-        causal_22_rows, _ = build_causal_rows_from_events(recs, lag_after_t1=2.2)
-        if args.write_tables:
-            args.bouts_tsv.parent.mkdir(parents=True, exist_ok=True)
-            with args.bouts_tsv.open("w", newline="", encoding="utf-8") as fh:
-                w = csv.DictWriter(fh, fieldnames=BOUT_COLS, delimiter="\t", extrasaction="ignore")
-                w.writeheader()
-                w.writerows(bouts_rows)
-            with args.causal_rows.open("w", newline="", encoding="utf-8") as fh:
-                w = csv.DictWriter(fh, fieldnames=ROW_COLS, delimiter="\t", extrasaction="ignore")
-                w.writeheader()
-                w.writerows(causal_27_rows)
+        },
+        "bouts_table_audit": summarize_bouts(rebuilt_bouts),
+        "frozen_overlap_audit": overlap_audit_rows(rebuilt_frozen_rows),
+        "frozen_primary_rebuilt": strip_internals(frozen_sc),
+        "frozen_excl_reused_ctrl": {
+            "n_ctrl_rows": frozen_clean_sc["n_ctrl_rows"],
+            "primary": frozen_clean_sc["primary"],
+        },
+        "posthoc_causal_t1_plus_2p7_rebuilt": strip_internals(causal_sc),
+        "posthoc_causal_t1_plus_2p7_excl_reused_ctrl": {
+            "n_ctrl_rows": causal_clean_sc["n_ctrl_rows"],
+            "primary": causal_clean_sc["primary"],
+        },
+        "posthoc_causal_t1_plus_2p2_primary": c22_sc["primary"],
+    }
 
-        frozen_rows = load_rows_tsv(args.frozen_rows)
-        frozen_sc = score_rows_table(frozen_rows, exclude_reused_ctrl=False)
-        causal_27_loaded = load_rows_tsv(args.causal_rows) if args.causal_rows.exists() else causal_27_rows
-        c27_sc = score_rows_table(causal_27_loaded, exclude_reused_ctrl=False)
-        c22_sc = score_rows_table(causal_22_rows, exclude_reused_ctrl=False)
-
+    if not args.skip_shifts:
         out["frozen_p_shift_corrected"] = run_shift_null_like_for_like(
             recs, frozen_sc, lag_after_t1=0.5, use_first2_az=False,
         )
         out["posthoc_causal_t1_plus_2p7_p_shift"] = run_shift_null_like_for_like(
-            recs, c27_sc, lag_after_t1=2.7, use_first2_az=True,
+            recs, causal_sc, lag_after_t1=2.7, use_first2_az=True,
         )
-        out["posthoc_causal_t1_plus_2p2_summary"] = {
-            "primary": c22_sc["primary"],
-            "p_shift": run_shift_null_like_for_like(recs, c22_sc, lag_after_t1=2.2, use_first2_az=True),
-        }
-
-    # Offline verification from committed derived TSVs
-    frozen_rows = load_rows_tsv(args.frozen_rows)
-    bouts = load_bouts_tsv(args.bouts_tsv)
-    causal_rows = load_rows_tsv(args.causal_rows)
-
-    frozen_sc = score_rows_table(frozen_rows, exclude_reused_ctrl=False)
-    frozen_clean_sc = score_rows_table(frozen_rows, exclude_reused_ctrl=True)
-    causal_sc = score_rows_table(causal_rows, exclude_reused_ctrl=False)
-    causal_clean_sc = score_rows_table(causal_rows, exclude_reused_ctrl=True)
-
-    out["bouts_table_audit"] = summarize_bouts(bouts)
-    out["frozen_overlap_audit"] = overlap_audit_rows(frozen_rows)
-    out["frozen_primary_offline"] = strip_internals(frozen_sc)
-    out["frozen_excl_reused_ctrl"] = {
-        "n_ctrl_rows": frozen_clean_sc["n_ctrl_rows"],
-        "primary": frozen_clean_sc["primary"],
-    }
-    out["posthoc_causal_t1_plus_2p7_offline"] = strip_internals(causal_sc)
-    out["posthoc_causal_t1_plus_2p7_excl_reused_ctrl"] = {
-        "n_ctrl_rows": causal_clean_sc["n_ctrl_rows"],
-        "primary": causal_clean_sc["primary"],
-    }
+        out["posthoc_causal_t1_plus_2p2_p_shift"] = run_shift_null_like_for_like(
+            recs, c22_sc, lag_after_t1=2.2, use_first2_az=True,
+        )
 
     print(json.dumps(out, indent=2))
 
