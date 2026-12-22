@@ -28533,6 +28533,21 @@ raw detector without attempting completions. Its counts differed on
 review and are not replay targets. No manual scoring. Original
 W03 track assignments remain unverified.
 
+## Coda 1237
+
+[Report](../theories/current/coda-1237.md) · [Plan](https://github.com/weals-theater/whales2human/blob/bb22acb116efc691c7f0082221449848e25a1ca2/experiments/one-mark-certificate-plan.md) · [Amendment](https://github.com/weals-theater/whales2human/blob/a886a155ce6dc03999b8f8efe0aeed11258b7070/experiments/one-mark-certificate-amendment.md) · [S02 v2](../SOURCES.md#s02-pacific-codas) · [S782M](../SOURCES.md#s782m-mediterranean-dialects). Credit Hersh et al. and the Pacific, Hellenic and Balearic survey teams. Set PACIFIC to pacific_coda_data.csv v2 and MED to data_MedSpermWhales_AnalysedCodas.csv (OSF hvj6k, CC BY-SA 4.0). No separate Pacific licence identified. Keep both files outside Git. Both scripts check SHA-256. Use Python 3.11+ standard library and a scratch directory D.
+
+```sh
+python3 -IB experiments/coda_1237.py "$PACIFIC" "$MED" > "$D/stable-main.log"
+python3 -IB experiments/coda_1237_check.py "$PACIFIC" "$MED" > "$D/stable-check.log"
+grep -E '^(day |counts |summary |boundary |limit )' "$D/stable-main.log" | diff -u "$D/stable-check.log" -
+grep -E '^(rows|library|exclusions|counts|summary|range|limit|interval|swap)' "$D/stable-main.log"
+```
+
+Expect 624 matching lines and an empty diff. True drops near copies. Day lists eligible, stable, stable correct, expected correct by margin and random, those two controls matched within type, stable selections displaced and expected survivors of one random shift. Counts gives train and test pools, eligible and stable calls, eligible and selected dates, stable correct, displaced, expected survivors and fraction of survivors unstable. Summary lists date averages in order of stability, margin, random, margin within type and random within type. Primary results are .585673784 vs .585109101 for the Pacific (58 displaced) and .723771611 vs .725107060 in the Mediterranean (9 displaced). Range reports minima then maxima across single-year omissions for stability minus each control. Swap examples show date, click count, one-based CSV line including header, supplied and predicted types, stability and one-trial survival probability.
+
+The first 314 original comparison rows (day, counts and summary) are preserved. Boundary rows list date, expected correct by distance to the nearest boundary at the original and type-matched volumes, then displaced selections. Limit reports boundary and type-matched boundary accuracy, boundary displacements, then attainable gains over the squared margin and boundary controls as proportions. Expect 15 and 8 boundary displacements. Pacific upper bounds are .006799411 and .001142924, Mediterranean .003720260 and .003000715. Interval shows paired 95% percentile limits on stability minus control as proportions for each primary comparison. The 10,000 draws require no manual choices.
+
 ## Timing a hidden click
 
 [T-1008 report](../theories/current/hidden-time.md)

@@ -290,6 +290,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-705 · Return and reversal](onset-race.md) | Inconclusive, exploratory. Brier rose from .028675 to .029107. Of 46 exposed returns, 45 came from 061b. Only two dates had both exposures. Seek independent pairs with both exposures on six dates. |
 | [T-709 · Seconds of low vertical change](still-time.md) | Adding the gap gave .903 s error versus .703 for persistence. Test new paired recordings against persistence. |
 | [T-726 · Can arrival times exclude both wearers?](third-path.md) | Inconclusive. Before scoring, require independently timed references that force travel time above the error allowance. |
+| [T-1237 · Could the 5 ms stability filter have passed?](coda-1237.md) | Check the range of possible gains before scoring independent judgments on new recordings. |
 | [T-745 · Masked spectral label](bridgesound.md) | Test new dates with click labels assigned independently of the rest of the call. |
 | [T-769 · First labels on the same tagged whale and date](dayvoice.md) | Repeat with a local reference fixed on different recording days and separately classified clicks. |
 | [T-772 · Two protocols on the same clock](ipiclock.md) | Keep the dependence check. Audit time origins and processing against original recordings. |
