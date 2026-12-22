@@ -41,7 +41,7 @@ step, and +.41 describes such pairs, not any two whales tagged that day.
 
 ## Trying to break it
 
-All chosen after the score.
+All chosen after the score, except the other depth limits.
 
 | Check on the five known dates | Result |
 | --- | --- |
