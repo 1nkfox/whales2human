@@ -3,8 +3,9 @@
 python3 -B reach.py INPUTS [--out reach.csv]
 
 Uses the page's own functions, checks the published headline and swaps the cue for one that knows the
-answer. INPUTS is the folder of replay.py plus S01/DominicaCodas.csv, S02/pacific_coda_data.csv and the
-sw16_103a and sw16_115b files in S06. Four pages whose inputs are not at hand rest on published numbers.
+answer. INPUTS is the folder of replay.py plus S01/DominicaCodas.csv, S02/pacific_coda_data.csv and eight
+more S06 files: sw14_106a, sw14_114a, sw14_119a, sw15_061b, sw15_090a, sw15_100a, sw16_103a and sw16_115b.
+Four pages whose inputs are not at hand rest on published numbers.
 """
 import argparse
 import contextlib

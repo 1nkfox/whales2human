@@ -34526,6 +34526,13 @@ The codes are reading judgments and cannot be recomputed. Read the pages at
 `cca2fb071353bf94356cc130a207cbd7e9b71d2f`. `mde.py` recalculates any size
 from the values on a page.
 
+The overlaps of three tags come from the unchanged
+[availability check](buzz-history/availability.py) of
+[T-1230](#t-1230-running-feeding-history) and its two Norwegian files. For
+tags recording without a break, the time shared by three is the shortest of
+their three pair overlaps: 665 minutes for sw05_199a/b/c, and 366 for
+sw19_254a with 255b and 255c (418, 366 and 492).
+
 ## Fair chance replay
 
 [Result](../theories/current/fair-chance-replay.md) ·
@@ -34567,7 +34574,10 @@ coda-807 found 80% of the time .2192 on 10 dates and .2448 on 7 encounters.
 
 **Largest reachable gain.** Add to the same folder `S01/DominicaCodas.csv`,
 `S02/pacific_coda_data.csv` ([S02](../SOURCES.md#s02-pacific-codas) under this
-name) and the S06 v2 files `sw16_103aprh10.mat` and `sw16_115bprh10.mat`.
+name) and eight more S06 v2 files in `S06/`: `sw14_106aprh10.mat`,
+`sw14_114aprh10.mat`, `sw14_119aprh10.mat`, `sw15_061bprh10.mat`,
+`sw15_090aprh10.mat`, `sw15_100aprh10.mat`, `sw16_103aprh10.mat` and
+`sw16_115bprh10.mat`. The script needs all 18 files.
 
 ```sh
 python3 -B experiments/fair-chance-replay/reach.py "$D" --out "$D/reach.csv"
@@ -34580,12 +34590,6 @@ own cue, both `not settled`. Columns: `any_cue` and `this_cue` are the largest
 gains of the two readings, `share` is the plausible size divided by `any_cue`.
 The four pages without inputs are echo-pace, buzz-clustering, gap-shrink and
 gulf-ascent. Their bounds use only numbers printed on the page.
-The overlaps of three tags come from the unchanged
-[availability check](buzz-history/availability.py) of
-[T-1230](#t-1230-running-feeding-history) and its two Norwegian files. For
-tags recording without a break, the time shared by three is the shortest of
-their three pair overlaps: 665 minutes for sw05_199a/b/c, and 366 for
-sw19_254a with 255b and 255c (418, 366 and 492).
 
 ## One-second coda warning
 
