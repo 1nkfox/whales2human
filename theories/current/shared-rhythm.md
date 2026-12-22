@@ -48,6 +48,8 @@ In a [two-tag timing check](../failed/click-order.md), both recorders put click 
 
 The [return history comparison](../failed/return-history.md) found a stronger timing baseline by allowing a peak near the returning role's previous period and including recent starts. Adding the other role's continuing clicks increased average loss. Test the timing baseline on new localized tracks before attributing a switch to the other whale.
 
+The [gap-magnitude forecast](../failed/gap-size-checks.md) ([#1270](https://github.com/DenisSergeevitch/whales2human/pull/1270)) tested a different endpoint: the unsigned change in the returning role’s first gap. The other role’s cue raised error on the original and expanded development panels and on a small separate encounter. This retires the fixed 25% update, not the broader joint-switch question.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
