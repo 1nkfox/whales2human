@@ -749,6 +749,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#601](https://github.com/DenisSergeevitch/whales2human/pull/601) | [T-601](theories/failed/early-bend.md) | [S601Z](SOURCES.md#s601z-dominica-movement) · Zaffina et al. v1.0.0. Use DSWP event summaries, the first eleven detector clicks and reconstructed depth to compare ordered and unordered tempos. Compare sign windows and fit held-out probabilities. No raw data or source rows distributed. |
 | 2026-12-21 | @Waland2 · [#605](https://github.com/DenisSergeevitch/whales2human/pull/605) | [T-605](theories/failed/variety-sex.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) from [T-82](theories/failed/later-repertoire.md) for type variety and pace. [S535L](#s535l-clip-links) links [S07](#s07-wham-clips) for second-click order and peaks. [S27G](#s27g-gero-thesis), [S27K](#s27k-konrad-thesis), [S196F](#s196f-unit-f) for historical sex and stage. [S196T](#s196t-tag-inventory), S01 and [S19A](#s19a-retagged-deployment) for the [T-210](theories/current/recipient-sex.md) wearer check plus 085a. [S605F](#s605f-family-records) for A and J controls, including sw106a/b and 79 more clips. [S605H](#s605h-historical-classifications) for the 2005 counts. Reuse S01 and S82R for five-click spacing and matched timing. |
 | 2026-12-21 | @weals-theater · [#616](https://github.com/DenisSergeevitch/whales2human/pull/616) | [T-244](theories/current/receiver-sample.md) | Reuse [#244](https://github.com/DenisSergeevitch/whales2human/pull/244) inputs from the Dominica Sperm Whale Project. [S01](#s01-dominica-dialogues) dates only, [S19A](#s19a-retagged-deployment) click timing and credits for matching and lag histories, [S58B](#s58b-spectral-labels) hand a/i labels (both tables checked), [S06](#s06-depth-and-posture) v2 pressure and pitch for local samples, movement histories and ten-second outcomes. No new source or redistributed rows. |
+| 2026-12-21 | @weals-theater · [#622](https://github.com/DenisSergeevitch/whales2human/pull/622) | [T-622](theories/failed/peak-carry.md) | [S622Z](#s622z-dominica-peak-rates) · Use Zaffina et al. 1.0.0 DSWP and CETI event summaries for the same wearer’s next duration. Rebuild DSWP peak rates from detector times and perturb one click. No source rows distributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4760,6 +4761,36 @@ stage use the same field records as above, including [S196F](#s196f-unit-f).
 Only derived summaries and the facts needed for the history bounds.
 No tables or recordings redistributed. The [manual checks](experiments/README.md#t-605-coda-variety-and-sex)
 do not establish individual call links between catalogues.
+
+## S622Z Dominica peak rates
+
+**Lorenzo Zaffina, Corrado Monti, Simone Poetto, Maxime Lucas,
+Henrique João Machado Borges, Raj Deshpande, Pernille Tønnesen,
+David F. Gruber, Shane Gero, Andrea Santoro and Giovanni Petri**
+(2026). [Sperm whale foraging combines persistent search with
+flexible prey-capture tactics](https://doi.org/10.64898/2026.07.29.741536),
+bioRxiv preprint, and [analysis code and derived data, v1.0.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e).
+Credit the Dominica Sperm Whale Project for the 2014–18 field
+records, Project CETI for the separate 2024 validation data, the
+field and annotation teams and Zaffina et al. for processing and
+release. The derived tables carry [CC BY 4.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/LICENSE-DATA).
+Consulted [peak calculation](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/src/dswp/buzz_thresholds.py#L36-L62)
+and [CETI field mapping](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/src/validation/ceti2024.py#L108-L135)
+in the MIT code. Raw data and original identities remain outside
+the release.
+
+[T-622](theories/failed/peak-carry.md) checks [data/manifest.csv](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/data/manifest.csv),
+SHA-256 `d261f8e68e5da7cdbdac05dbb1954bf3b6c7809cfb0085ccdbb1efb16068f17d`,
+then checks each file below against its recorded digest. Use grouping
+keys, sequence positions, durations, click counts, median rates,
+maxima, ramps, depth and movement in `data/dswp/buzz_events.csv` and
+`data/ceti2024/buzz_features.csv` for adjacent triples. Use relative
+times and click order in `data/dswp/buzz_clicks.csv` for a peak and
+deletion check. Derived forecasts and errors are our calculations.
+Earlier analyses [#590](https://github.com/DenisSergeevitch/whales2human/pull/590),
+[#600](https://github.com/DenisSergeevitch/whales2human/pull/600) and
+[#601](https://github.com/DenisSergeevitch/whales2human/pull/601)
+used overlapping events.
 
 ## Adding credit
 

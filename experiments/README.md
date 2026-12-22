@@ -23279,3 +23279,32 @@ reconstructed displacement. Fixed-target `main depth equal date` gives
 repeat displacement, zero). `--checks` adds the post hoc grid bound
 (maximum seven disagreements), cutoff checks and residual corrections.
 
+## Peak rate and the next buzz
+
+[T-622](../theories/failed/peak-carry.md) ·
+[Plan](peak-carry-plan.md) · [S622Z](../SOURCES.md#s622z-dominica-peak-rates)
+
+Use Python 3.11 or newer with NumPy (tested on 3.14 with NumPy 2.5.5).
+Collect the four files outside the checkout. Run from the repository root.
+
+```sh
+D=$(mktemp -d)
+url=https://raw.githubusercontent.com/nplresearch/sperm-whale-foraging-tactics/8ae26d84773c1748a65d23e0a3a6799161f6f79e
+mkdir -p "$D/data/dswp" "$D/data/ceti2024"
+for f in manifest.csv dswp/buzz_events.csv dswp/buzz_clicks.csv ceti2024/buzz_features.csv
+do
+    curl -fLsS "$url/data/$f" -o "$D/data/$f" || break
+done
+python3 -I experiments/peak_carry.py "$D" --details "$D/peak-results.tsv"
+```
+
+The script checks the manifest and each file digest. Expect 14
+peak differences above .000001 Hz, 1192 peaks lowered by deleting
+one click and 2987 training versus 194 test triples. Mean squared
+log error falls from .232464 to .231771 with the current peak,
+with 123/10000 alignments at least as good. The optional TSV gives
+all 4648 model and control predictions, log durations and squared
+errors, with tag, dive, order and source CSV line numbers (header as
+line 1). Use a fresh output name on rerun. The calculations require
+no manual labels or raw audio.
+

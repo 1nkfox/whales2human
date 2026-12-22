@@ -1319,3 +1319,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#616](https://github.com/DenisSergeevitch/whales2human/pull/616). No discovery changed. On 104 selected [T-244](theories/current/receiver-sample.md) cases the two lag rules differed on just two sensor samples. Neither the assigned direction nor the spectral category established a recipient response.*
 
+*Reviewed 2026-12-21 in [#622](https://github.com/DenisSergeevitch/whales2human/pull/622). No discovery changed. [T-622](theories/failed/peak-carry.md) asks about the next pursuit by the same wearer. A 0.30% gain missed the 1% threshold and the peak slope was negative. No listener evidence or stage change.*
+
