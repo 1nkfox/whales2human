@@ -620,3 +620,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#340](https://github.com/DenisSergeevitch/whales2human/pull/340). No discovery changed. [T-340](theories/current/azores-decoys.md) found a small advantage over Azores substitutes but inconsistent evidence for precise timing.*
 
+*Reviewed 2026-12-20 in [#342](https://github.com/DenisSergeevitch/whales2human/pull/342) by @ildarshidullin-png. No discovery changed. [T-342](theories/current/sonar-restart.md) · Four usable cues do not resolve the post-sonar forecast. The published findings concern different endpoints.*
+
