@@ -1,17 +1,37 @@
-# T-792 Depth did not pick the better search-click forecast
+# T-792 Measured clocks leave 28 blocks for comparing depth neighbors
 
-**Retire the closer-depth rule.** In 381 forecasts from one recording
-date, following the change on the tag closer in depth gave .011400
-mean squared log error, versus .011168 for the furthest and .011274
-from the recipient's own history. The subset with all four trains
-regular went the other way. That subset spans only 22 blocks and
-cannot establish a preference for a particular companion.
+**Inconclusive after clock correction.** The [#429 clock correction](https://github.com/DenisSergeevitch/whales2human/pull/429#issuecomment-7924180692)
+withdraws support for a common four-tag timeline on March 19.
+The 078c record skips an estimated 9–17 seconds at local second
+16,346. The a/c and b/c links hold before the break. The c/d link
+was measured afterward. Linking them across the break can put
+a donor change in the forecast interval. Neither a/d nor b/d has
+a measured offset. Only a/b remains linked throughout.
+
+## Primary comparison after review
+
+Reselect on a/b/c using whole 40 s blocks ending by 16,346 s on c
+(18,812.84 s on a). Later neither connected pair provides two
+alternatives for B. Of 470 blocks, 441 lack three histories and
+one fails the lag screen. Seven of 84 decisions lack regular
+continuation. This reproduces the earlier no-d check. The 77
+forecasts cover 28 blocks, only 19 with opposite changes (37 cases).
+The plan requires 50 and 20 blocks respectively. All three tags
+clear 15 forecasts (23, 28, 26). There is no four-tag comparison.
+
+Squared log errors averaged within block then across blocks are
+.007694 for B alone, .007762 near, .007892 far, .007784 group and
+.007652 centered. Near beats far by 1.65% but loses to B by 0.89%.
+Omitting each occupied hour gives near minus B from −.000099 to
++.000160. A stricter screen leaves 43 forecasts in 16 blocks.
+This is one reused recording date. The original retirement verdict
+is withdrawn. The original location is retained for incoming links.
 
 @TeaOwl with Codex · exploratory · [Plan](../../experiments/depth-peer-plan.md)
 · [Replay](../../experiments/README.md#t-792-depth-peer)
 · [Shared rhythm](../current/shared-rhythm.md)
 
-## One recipient and several simultaneous alternatives
+## Original analysis with an unsupported four-tag clock
 
 [#775](https://github.com/DenisSergeevitch/whales2human/pull/775)
 scored each pair separately. Here each recipient gets one decision
@@ -52,7 +72,7 @@ fitting. Score only when B's fourth bin is regular. Incomplete records
 and actual changes in clicking can both prevent scoring. Never infer
 silence from a missing mark.
 
-## Coverage and losses
+## Original coverage and losses under that unsupported alignment
 
 Of 2,318 grid blocks, 2,183 lacked three usable histories and two
 failed the shared-click screen. The remaining 111 three-tag and 22
@@ -74,7 +94,7 @@ scored blocks. Subsets repeat this weighting on their own rows.
 | Reselect without tag d | 77 | 28 | .007694 | .007762 | .007892 | .007784 | .007652 |
 | Stricter screen | 159 | 57 | .007175 | .007146 | .007171 | .007121 | .007206 |
 
-All support minima passed. Near missed every required 1% gain and
+Only the unsupported analysis passed all support minima. Near missed every required 1% gain and
 lost the opposite-sign contest. Centering also lost to history.
 Deleting each recipient in turn while retaining it as a potential
 source left near worse than far by .000168 to .000283. Omitting
@@ -85,7 +105,7 @@ For B = d at block start 17,880 s, near c beat far b (.05062 vs
 .06107). At 13,760 s, near c lost to far a (.10720 vs .07435).
 These are the largest win and loss by squared error difference.
 
-## What explains the reversals?
+## Exploratory reversals under the unsupported alignment
 
 [Additional checks after scoring](../../experiments/depth-peer-check.md)
 found near beat far on the four-tag subset for every recipient.

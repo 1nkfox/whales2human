@@ -171,6 +171,19 @@ def surrogate(bins, audit, rows):
 
 
 def run(bins, details):
+    print("corrected primary, whole blocks before the 078c break")
+    early = {k: v for k, v in bins.items()
+             if k[1] in "abc" and (k[0]//4+1)*4000-CS["c"] <= 1634600}
+    measured = list(select(early, "abc", False, details))
+    score("measured", measured)
+    score("measured opposite", [r for r in measured if r.opposite])
+    for tag in "abc":
+        score("measured B "+tag, [r for r in measured if r.b == tag])
+        score("measured omit B "+tag, [r for r in measured if r.b != tag])
+    for h in sorted({r.t//3600 for r in measured}):
+        score(f"measured omit hour {h}", [r for r in measured if r.t//3600 != h])
+    score("measured strict", list(select(early, "abc", True, False)))
+    print("original unsupported four-tag alignment")
     audit = {}
     rows = list(select(bins, "abcd", False, details, audit))
     score("all", rows)
