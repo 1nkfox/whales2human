@@ -819,6 +819,8 @@ Keep both arms of each comparison inside one recording window. Compare frozen pa
 
 The optional [encounter register](../tools/encounter-register.md) checks known overlaps and spent dates. Check the original records and open PRs for other views.
 
+The optional [null bench](../tools/null-bench.md) measures how often a chance comparison finds something when nothing is there.
+
 The [Dominica dialogue file](../SOURCES.md#s01-dominica-dialogues) has 13 dates. Its development dates are 2014-04-16, 2014-04-24, 2014-04-29, 2015-03-02, 2015-03-19, 2015-03-26 and 2015-03-31. The six remaining dates from 2015-04-01 onward have already been scored. [F04](../theories/failed/dive-state.md) preserves the result. They cannot provide another unseen test. Do not select settings on them.
 
 One event can appear on multiple tags. W01 keeps the first view of equal-length Dominica or May sequences whose gaps differ by less than 2 ms on different recorders that day. A study assigning calls to wearers must instead exclude disputed credits. Never count multiple views as independent evidence. The dialogue table is a partial annotation. An empty interval cannot establish silence.
@@ -39023,3 +39025,23 @@ P="$D/env/bin/python"; E=experiments/dive-in-turns
 
 Expect +1.23, p .0008, `together`. `after.py` was chosen after the score. `table.py --check` needs no download: it recomputes the score from the committed `dives.csv` and gives the same +1.23, p .0008, and +.50, two-sided p .17 without the first six hours.
 
+## Null bench
+
+[T-NEWPR](../tools/null-bench.md) needs NumPy only (run with Python 3.12.3 and
+NumPy 2.3.5). The first two commands need no data. For the last two, set `D` to a
+folder outside the repository that holds the pinned
+[S01](../SOURCES.md#s01-dominica-dialogues) table as
+`S01/sperm-whale-dialogues.csv` and the pinned
+[S02](../SOURCES.md#s02-pacific-codas) table as `S02/pacific_coda_data.csv`.
+`measure.py` checks both hashes against [inputs.sha256](inputs.sha256).
+
+~~~sh
+python3 tools/null_bench.py                  # 8 minutes; --quick for a tenth
+python3 experiments/null-bench/sweep.py      # 5 minutes
+export D=/path/to/data
+python3 experiments/null-bench/measure.py    # 10 minutes
+python3 experiments/null-bench/recount.py    # 5 minutes
+~~~
+
+Expect [this output](null-bench/output.txt). Seeds are fixed. Another NumPy
+version may move a cell by a few tenths of a point. No manual steps.
