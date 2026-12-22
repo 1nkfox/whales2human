@@ -119,5 +119,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-677 · Stereo delay and level](stereo-lead.md) | Obtain calibrated stereo recordings with verified timing and at least 12 changed forecasts across independent deployments. |
 | [T-679 · Spectral runs](streak.md) | Test new dates with labels computed on truncated audio. |
 | [T-680 · Opening shapes across areas](crossclan.md) | Test new encounters with clan labels assigned without using target repertoires. |
+| [T-690 · Matched donor histories](donorpairs.md) | Determine clans without using the test repertoire on new surveys. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
