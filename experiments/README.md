@@ -36213,6 +36213,20 @@ python3 -IB experiments/pacific_form_tempo_check.py ../inputs/pacific_coda_data.
 
 Run from the repository root. Expect 6,216 supported contrasts out of 12,887 candidates across 184 reused dates. Equal-date absolute log error is **.249967** for exact-pair transfer, **.337418** for length only and **.346838** for zero. SI loses to both baselines. On 2,303 cases with enough same-clan history, that history gives **.187210** against **.240499** for transfer. The [report](../theories/current/pacific-form-tempo.md#replay) gives the optional private rowwise audit flags.
 
+## Agreement scale
+
+[Plan](agreement-scale-plan.md) · [analysis](agreement_scale.py) · [separate check](agreement_scale_check.py) · [result](../theories/current/agreement-scale.md).
+
+Uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV, whose SHA-256 the analysis checks. NumPy for the analysis, standard library for the check. Tested on Python 3.11.0 and NumPy 2.4.6.
+
+```sh
+python3 -I experiments/agreement_scale.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/agreement_scale_check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/agreement_scale.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --simulate 40
+```
+
+Seconds for the first two, about two minutes for the planted worlds. Expect 1,961 calls, agreement .516, .510, .405 and .391, `VERDICT MOSTLY SETTING` and a switching difference of +0.014. `--kinds count`, `--kinds fine`, `--near 3`, `--near 10` and `--far 30` give the other definitions.
+
 ## Two next moves
 
 [T-1398](../theories/failed/stop-or-turn-back.md). Two counts that decided whether a test was possible. Needs numpy and scipy, about 1.3 GB of downloads and one minute of computing. [Recorded outputs](two-next-moves-checks.md).
