@@ -17,7 +17,7 @@ Expect **115 eligible**, 41 without a forecast, **71/74** correct within two cli
 
 ## Other recordings
 
-Keep `D` set as above. Make a folder for each archive you choose. Pass one or more options to [closing.py](closing.py). For the CSV files it checks SHA-256 before reading. Preserve the original bytes and line endings.
+Keep `D` set as above. Make a folder for each archive you choose. Pass one or more options to [closing.py](closing.py). It checks the SHA-256 of each selected CSV or workbook before parsing it. Preserve the original bytes and line endings.
 
 | Option | File or directory under `$D` | Expected within two | Matched vs expected |
 | --- | --- | ---: | ---: |
@@ -46,6 +46,26 @@ To compare checksums for the files you have, run this from the checkout on macOS
 grep '  S04/' experiments/inputs.sha256 | (cd "$D" && shasum -a 256 -c -)
 ```
 
+## Check input versions
+
+The [launch list](launch-files.txt) selects 44 paths relative to `$D` from the [shared checksums](inputs.sha256). Adding later tags or aliases to the shared file leaves this selection unchanged. Check one file, a whole collection or several together with [check_inputs.py](check_inputs.py). It needs only Python 3.11 or newer. It reads local bytes without parsing the data or downloading anything.
+
+```sh
+python3 -I experiments/check_inputs.py "$D" S01/sperm-whale-dialogues.csv
+python3 -I experiments/check_inputs.py "$D" S04
+python3 -I experiments/check_inputs.py "$D" S01/sperm-whale-dialogues.csv S06
+```
+
+With the launch files these checks give **1/1**, **27/27** and **13/13** respectively. Omit the selection to check all 44 launch paths. Files outside that list are ignored, even when they have checksums in the shared file. Missing or changed inputs and unknown selections return a nonzero exit status. Retrieve the cited release from [SOURCES.md](../SOURCES.md) and check again if your copy differs.
+
+**44/44 covers only the launch files.** Selecting `S06` checks the 12 W02 tag files. The [entry and movement replay](#entry-and-movement) checks the additional `sw16_103aprh10.mat` and the [S19A reannotation](../SOURCES.md#s19a-retagged-deployment) for the same deployment separately. The [April vertical array](#vertical-array) has its own [WAV manifest](vertical.sha256). See [which recordings overlap](../SOURCES.md#which-recordings-overlap) before combining data.
+
+W01/F03 and W02 also verify their external inputs automatically. W01/F03 reads four CSVs and 27 workbooks across all five options. W02 with sensors uses the same dialogue CSV and 12 tag files. That makes 43 distinct files. The remaining launch file, `S01/DominicaCodas.csv`, supplied historical data for W04. The W03 and W04 scripts recompute summaries from this checkout. They cannot verify the original audio assignments. The summary scripts and `dive.py` without sensors require no external data.
+
+The [newborn contact](#newborn-contact) and [call endings](#call-endings) readers use the same CSV checks. A local name such as `Haifa.csv` is fine if the bytes match `S05/Haifa_annotations.csv`. The manuscript has its own check.
+
+To run the offline tests with synthetic inputs, use `python3 -I experiments/test_inputs.py`.
+
 ## Moved-boundary replay (T03)
 
 This is an exploratory sensitivity analysis of [W01](../discoveries/closing.md), implementing the frozen plan in [PR #107](https://github.com/DenisSergeevitch/whales2human/pull/107); the result is in [PR #167](https://github.com/DenisSergeevitch/whales2human/pull/167). It reuses the same S01 development encounters and the single S05 birth encounter, so it is **not biological replication**. The scripts use only the standard library and the tracked `closing.py`; raw CSVs remain outside the checkout. The S05 [Haifa annotation CSV](../SOURCES.md#s05-birth-encounter) must be downloaded manually from its credited source and hashed before use.
@@ -70,6 +90,8 @@ One event can appear on multiple tags. W01 keeps the first view of equal-length 
 
 [T-207 · First interval and preceding wearer motion](translator/README.md) reproduces the date splits and conflicting assignments from S19A, S01 and S06. The already scored dates remain exploratory.
 
+
+Check the [source overlap table](../SOURCES.md#which-recordings-overlap) for shared events across archives, partial dates and the limits of the launch list. When linking a wearer to movement, check the tag and time window. For example, [dive.py](dive.py) stops 30 seconds before a suspected release flag when one is available. That pressure cutoff alone cannot establish when a tag detached.
 ## Next-role forecast
 
 [T02](../theories/failed/next-role.md) uses the same [S01](../SOURCES.md#s01-dominica-dialogues) CSV and the seven development dates described above. The six later dates remain excluded. The [frozen plan](next-role-plan.md) defines the cue, four-second horizon, history features, date-wise logistic scoring, deletion sensitivity and cyclic rotation control.
