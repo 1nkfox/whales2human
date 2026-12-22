@@ -6,7 +6,7 @@ In these comparisons the second whale started a buzz in two of three
 minutes after the first whale started anew, and in two of three after it
 continued buzzing. The equal counts come from opposite cases on two dates.
 
-[T-1457 · #1457](https://github.com/DenisSergeevitch/whales2human/pull/1457)
+[T01](dive-intention.md) · [#1457](https://github.com/DenisSergeevitch/whales2human/pull/1457)
 · @SeiOkami with OpenAI Codex · 2026-12-22 ·
 [plan](../../experiments/buzz-start-or-carry/plan.md) ·
 [replay](../../experiments/README.md#buzz-start-versus-carryover)
