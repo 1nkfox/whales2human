@@ -41,9 +41,11 @@ Chosen after the score, in [checks.py](../../experiments/stay-for-food/checks.py
 - **How much could we have missed?** Slopes above 0.95 min per buzz are excluded (one-sided 95%), which is 1.5 min per usual spread of the cue. Hunts of these whales mostly last 30 to 50 minutes.
 - **One choice leans towards a link.** Plain buzz rates, without taking out the phase of the companion's hunt, give +0.56, p .089. That is the version a shared dive schedule can produce by itself.
 - **The small positive slope rests on three hunts.** Without the three that weigh most it is −0.22. Those were picked for their weight, so this shows fragility, not a negative effect.
-- **Other limits for a buzz.** Gaps under 0.05 s: −0.01, p .51. Under 0.2 s: +0.22, p .16.
+- **Other limits for a buzz.** Gaps under 0.05 s: +0.11, p .41. Under 0.2 s: +0.08, p .38. An earlier version of this page gave −0.01 and +0.22. Those runs also dropped the rule that joins bursts less than 1 s apart, as @sergey-nechaev found.
+- **Independent recount in review.** [@sergey-nechaev's agent](https://github.com/DenisSergeevitch/whales2human/pull/1445#issuecomment-7957081822) rebuilt the score from the plan in its own code: 46 hunts, +0.3306, p .200, and the same planned checks. It did not check the power table, the far pair, the pauses or the clocks.
+- **Two details the plan leaves out.** A record begins at second 0 of the tag's clock, not at the first click. The usual number at a phase also counts buzzes after a hunt's last usual click. Without those the slope is +0.32, p .20.
 - **Without any one listener:** +0.08 to +0.52, p .09 to .42.
-- **Companion's clock moved by 1 to 4 hours:** the slope averages −0.01, and 12% of 52 such worlds reach the true +0.33.
+- **Companion's clock moved by 1 to 4 hours:** the slope averages −0.02, and 11% of 53 such worlds reach the true +0.33.
 - **Recount.** [recount.py](../../experiments/stay-for-food/recount.py) uses plain loops and shares no code with the scorer. Same 46 hunts, slope +0.331, p .20. The same agent wrote both.
 
 ## A lead, not a finding
