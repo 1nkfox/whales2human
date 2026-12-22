@@ -156,6 +156,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
 *Reviewed 2026-12-20 in [#302](https://github.com/DenisSergeevitch/whales2human/pull/302). No discovery changed. The [slower restatement test](theories/failed/slower-restatement.md) found one hit per group and no advantage after removing 2 March.*
 
+*Reviewed 2026-12-22 in [#1084](https://github.com/DenisSergeevitch/whales2human/pull/1084) by @rtalyutin. No discovery changed. The [last-rhythm advantage](theories/current/noise-repeats.md) grew after a label shift and reversed on a separate date. Too few equal-count disagreements to test copying reliably.*
+
 
 *Reviewed 2026-12-20 in [#199](https://github.com/DenisSergeevitch/whales2human/pull/199). No discovery changed. [Giving the nearer companion a 10 m advantage](theories/failed/trio-choice.md) after a feeding mark raised error in both trios despite beating the average shifted forecast.*
 
@@ -390,6 +392,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#320](https://github.com/DenisSergeevitch/whales2human/pull/320). No discovery changed. The [age comparison](theories/failed/age-distance.md) lost to recent movement at one birth and tested a different outcome from W02.*
 
 *Reviewed 2026-12-20 in [#322](https://github.com/DenisSergeevitch/whales2human/pull/322). No discovery changed. [T-322](theories/failed/contact-clock.md) qualifies the T-237 clock grid without changing its verdict.*
+*Reviewed 2026-12-22 in [#1083](https://github.com/DenisSergeevitch/whales2human/pull/1083). No discovery changed. [Other whales after the wearer's coda](theories/current/other-shortage.md) asked whether whales that do not carry the tag hold back after the tag wearer's coda ends, with a cue labelled as the tag wearer's and listeners whose pulse interval differs from it. They started 93 codas where their own cycle predicts 140 (hazard ratio 0.63, date interval 0.39–1.02). The frozen rule required the interval to stay below 1, so the result is inconclusive.*
+
 
 *Reviewed 2026-12-20 in [#323](https://github.com/DenisSergeevitch/whales2human/pull/323). No discovery changed. The [T-58 selection audit](theories/current/spectral-selection.md) quantifies what one unknown tagged reply can change and rules out an apparent second data source.*
 
@@ -1249,6 +1253,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1075](https://github.com/DenisSergeevitch/whales2human/pull/1075). No discovery changed. [T-1075](theories/current/calf-practice.md) could not distinguish development from ordinary repetition in one juvenile.*
 
 *Reviewed 2026-12-22 in [#1076](https://github.com/DenisSergeevitch/whales2human/pull/1076). No discovery changed. [T-1076](theories/current/adult-practice.md) found an unstable adult average in within-caller repetitions, without testing listener timing.*
+
+*Reviewed 2026-12-22 in [#1081](https://github.com/DenisSergeevitch/whales2human/pull/1081). No discovery changed. [Listener rule on known wearers](theories/current/listener-rule.md) ran the pulse-interval rule of open PRs #1056 and #1068 blind on the 2014–2016 tags, where the wearer is known. Both frozen readings are undetermined. Neither remote result differs detectably from tags put through the same rule, so their contrast with labelled tags is not evidence that the collections differ. Listeners that are mostly not the wearer show a deeper shortage after other codas end (HR 0.57, 0.35–0.93). By an addendum frozen before it ran, misread callers do not make it, though that test is weak: with callers from the labels it is 0.62 (0.30–1.29).*
 
 *Reviewed 2026-12-22 in [#1088](https://github.com/DenisSergeevitch/whales2human/pull/1088). No discovery changed. [T-1088](theories/failed/buzz-depth-pull.md) raised one-minute depth error on one of two paired deployments and overall. These reused feeding records cannot establish reception. No progress check changed.*
 
