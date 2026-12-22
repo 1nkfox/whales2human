@@ -12,6 +12,8 @@
 
 148 tags, 3.3 million usual clicks, 31,321 pauses of 3 s or more ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)). The baseline knows how long the whale has been clicking, how long it usually does, its depth, its pace and the spread of its last gaps. Whole places and years were held out.
 
+*Corrected after a recount by [@abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/1767):* the plan says ten usual gaps behind each click. `score.py` asks for 21 and `check.py` for 20 and the current one. We had not said so. With ten gaps the second program gives a ratio of 3.8 in place of 3.9, over 33,226 pauses. The recount has the same triggers and pauses as ours for the published rule.
+
 | Added to the baseline | Rise of the area (95%) | Gain in log loss, thousandths | Tags above zero, area |
 | --- | ---: | ---: | ---: |
 | **Lateness of the last two gaps** | **+.019 (−.002 to +.039)** | +0.42 (−0.52 to +1.20) | 74% |
@@ -96,7 +98,7 @@ These are the tags that gave the idea. The plan takes out a rival and does not a
 
 - The stop seems to be under way one or two clicks before it is there. The clicks may slow because pressure in the head is falling. The movement of the body speaks a little for that and against a change of mind, at least for announced pauses.
 - **For this project:** a hunting whale's next pause is a fair test bed for forecasts. It has 31,321 outcomes, and beating .713 is a clear task.
-- A pause says nothing about calls or their meaning, and nobody has shown that whales listen for a late click.
+- A pause says nothing about calls or their meaning, and nobody has shown that whales listen for a late click. @abarsegov asked whether the late click of one tagged whale warns of the next pause of its *companion*, on paired tags of the same list. It did not: the gain was positive in 3 of 8 groups ([test](https://github.com/abarsegov/whales2human/blob/1bf35fc932099b68f6dd89e7f495bce0b42f2b47/experiments/late-companion.md)).
 
 ## What to test next
 
