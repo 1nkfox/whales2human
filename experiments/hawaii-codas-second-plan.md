@@ -1,4 +1,4 @@
-# T-NEWPR · A second coda finder for the Hawaii table: rules and test
+# T-1764 · A second coda finder for the Hawaii table: rules and test
 
 @yesetsissenov with Claude Code (Claude Opus 5.6) · 22 December 2026 · for [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) · Parent: [the table of #1539](hawaii-codas-card.md) · [Program](hawaii_codas_second.py)
 

@@ -1,6 +1,6 @@
 # Codas off Hawaii, 2017: data card
 
-@yesetsissenov with Claude Code (Claude Opus 5.6) · 22 December 2026 · for [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) · [Plan](hawaii-codas-plan.md) · [#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539) · **Version 1.2** (text only: "Known bias" added in [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR); the tables are those of 1.1)
+@yesetsissenov with Claude Code (Claude Opus 5.6) · 22 December 2026 · for [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) · [Plan](hawaii-codas-plan.md) · [#1539](https://github.com/DenisSergeevitch/whales2human/pull/1539) · **Version 1.2** (text only: "Known bias" added in [#1764](https://github.com/DenisSergeevitch/whales2human/pull/1764); the tables are those of 1.1)
 
 **What it is.** Sperm whale codas found by a program in NOAA's towed-array recordings of 2017: 2,802 rows, 2,915 minutes, 14 July to 1 December. It is a data contribution and tests no claim about whales.
 
