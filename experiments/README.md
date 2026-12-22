@@ -29582,6 +29582,19 @@ transfer. The second run checks row identifiers, five date losses
 and slopes for the full and disjoint panels by exact phase arithmetic
 and dual ridge. Run both with assertions enabled.
 
+## Coda 1548
+
+[Report](../theories/failed/coda-1548.md) · [Plan](https://github.com/weals-theater/whales2human/blob/ab27e15115c6557a4737b08741a495db90a09225/experiments/rounded-split-plan.md). Python 3.11+ and NumPy. Set TRAIN to Supplement_data.csv from [S299R](../SOURCES.md#s299r-regular-search-trains) (Isojunno et al. and 3S, e454459), CLICKS to clall.txt from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) (Marques supplement and field teams, f35af43) and D to an existing scratch directory outside Git. No separate data license identified. Keep inputs and case logs local. Both programs check SHA-256 before use. From the root run
+
+```sh
+python3 -IB experiments/coda_1548.py "$TRAIN" "$CLICKS" > "$D/split.log"
+python3 -IB experiments/coda_1548_check.py "$TRAIN" "$CLICKS" > "$D/scan.log"
+grep '^case ' "$D/split.log" | diff -u "$D/scan.log" -
+grep -E '^(rows|flow|score short |score [^ ]+ all |omit |no observed)' "$D/split.log"
+```
+
+Expect no differences on 10,570 rows. Case gives short (250 ms) or observed, tag, two row IDs, two original counts, excluded intervening marks, surviving split counts for spans alone, linear 1 ms, linear 10 ms and nearest rank 1 ms, largest-gap success (−1 tie) and first alternative left count for linear 1 ms (0 if none). Score gives setting, date or all, pairs, span ambiguities, the three quartile rescue counts, largest-gap hits, ties and hits among ambiguous pairs. No-skip excludes intervening marks. Omit gives pooled linear 1 ms rescue extremes on dropping one date. Expect 2,273 of 2,483 rescued at 250 ms and no span ambiguities at observed spacing. The check uses a separate parser, cumulative gap sums and rational interpolation.
+
 ## May arrival order
 
 [Result](../theories/current/may-arrival-order.md) · [Plan](may-arrival-order-plan.md)
