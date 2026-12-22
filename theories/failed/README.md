@@ -123,5 +123,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-73 · One opening change forecasts another](opening-instability.md) | Gain 0.000371 vs 0.005 required. Only one joint change, during overlap. | Seek more contrasts within independently tracked pairs. |
 | [T-103 · Shortening gaps predict a turn back](turn-reversal.md) | 0.76% error reduction vs 2% required. A single case supplied 90% of the saving. | Check turn direction before click one and inspect dates with few cases. |
 | [T-113 · Headbutt rapid impulses](gudbk.md) | One-event check: annotated fast train (`RC nf`, 552–568 s) starts after approaches (547/548 s), and three overlapping detector completions in 81 ms also fire in earlier placebo windows. | Collect independent synchronized agonistic encounters with comparable non-contact approaches. |
+| [T-1079 · Alike codas are followed by alike moves](same-call.md) | Largest of five scores p = .29 against codas swapped inside the exchange, on 2,071 codas and 11 listeners. A lead in belly-down share after dropping one tag did not appear in six other listeners (p = .58). | It covers every rhythm at once. Pushes of 0.1 m/s or 6° set by the kind of coda reached p ≤ .05 in 84–98% of planted trials. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

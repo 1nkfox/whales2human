@@ -182,3 +182,14 @@ A pass keeps the lead open. A miss does not refute it.
 ```sh
 "${P[@]}" "$D" --follow-up
 ```
+
+## Added after that step
+
+Both checks below are post hoc. Their results are on the [result page](../../theories/failed/same-call.md#trying-to-break-the-answer).
+
+- @abarsegov [pointed out](https://github.com/DenisSergeevitch/whales2human/pull/1079#issuecomment-7932502379)
+  that the frozen step fits the first listeners' own past with the second listeners among the others.
+  `--follow-up` now also repeats it with the second listeners, the date in question and the same wearer's
+  other tags left out of every fit behind the expectation.
+- "Fitted on the other listeners" above means the other *scored* listeners, as in the committed scorer.
+  An independent recount showed that the words also allow every tag. `--follow-up` prints that reading too.

@@ -108,8 +108,8 @@ def around(rec, t, k, span, shift):
     return {"after": view(t["end"][k]), "before": view(t["start"][k] - span)}
 
 
-def gather(root, span=SPAN, own=False, second=False, shift=0.0, skip=None):
-    """Scored codas of the tag that has most of them on each date, or of the second such tag."""
+def gather(root, span=SPAN, own=False, rank=0, shift=0.0, skip=None):
+    """Scored codas of one tag per date: the one with most of them, or the next ones by rank."""
     dates = {}
     for tag, t in read_table(root / TABLE).items():
         rec = Record(next((root / "S06").glob(f"sw??_{tag[2:]}prh*.mat")))
@@ -122,12 +122,12 @@ def gather(root, span=SPAN, own=False, second=False, shift=0.0, skip=None):
         ok &= np.bincount(ex[ok], minlength=ex.max() + 1)[ex] >= LEAST
         if ok.any():
             dates.setdefault(DATES[tag[2:5]], []).append(
-                {"tag": tag, "row": k[ok], "table": t, **{q: [v[ok] for v in pair] for q, pair in both.items()}})
+                {"tag": tag, "row": k[ok], "table": t, "spare": rec.until - span - t["end"][k[ok]].max(), **{q: [v[ok] for v in pair] for q, pair in both.items()}})
     out = {}
     for d, tags in sorted(dates.items()):
         tags.sort(key=lambda v: (-len(v["row"]), v["tag"]))
-        if len(tags) > second:
-            out[d] = tags[second]
+        if len(tags) > rank:
+            out[d] = tags[rank]
     return out
 
 
@@ -162,8 +162,13 @@ def surprise(y, x, whale):
     return out
 
 
+def views(data):
+    """What to forecast and the listener's own past, after the coda and before it."""
+    return [[np.concatenate([d[view][q] for d in data.values()]) for q in (0, 1)] for view in ("after", "before")]
+
+
 def both(data, whale):
-    return [surprise(*(np.concatenate([d[view][q] for d in data.values()]) for q in (0, 1)), whale) for view in ("after", "before")]
+    return [surprise(y, x, whale) for y, x in views(data)]
 
 
 def centred(v, ex):
@@ -232,12 +237,12 @@ def rule(after, before, c, draws, rng):
     return r
 
 
-def forecast(e, c, draws, rng):
+def forecast(e, c, draws, rng, dates=None):
     """Share of the error saved on each date by the coda that was heard, learned from the other listeners,
     against codas heard at other moments of the same exchanges. The first column is real, the others are rotations."""
     k, saved = likeness(c.gaps), []
     u = e[np.column_stack([np.arange(len(e)), rotations(c.exchange, draws, rng)])]
-    for d in np.unique(c.date):
+    for d in dates or np.unique(c.date):
         te = c.date == d
         tr = c.whale != c.whale[te][0]
         q = k[np.ix_(te, tr)]
@@ -272,9 +277,8 @@ def planted(data, c, measure, size, lasting, rng, span=SPAN):
         m = np.flatnonzero(c.exchange == q)
         idx[m] = np.roll(m, rng.integers(1, len(m)))
     out, sign = [], {}
-    for view in ("after", "before"):
-        y, x = (np.concatenate([d[view][q] for d in data.values()])[idx] for q in (0, 1))
-        i = 0
+    for view, (y, x) in zip(("after", "before"), views(data)):
+        y, x, i = y[idx], x[idx], 0
         for d in data.values():
             t, w = d["table"], slice(i, i + len(d["row"]))
             at = t["end"][d["row"]] if view == "after" else t["start"][d["row"]] - span
@@ -284,12 +288,29 @@ def planted(data, c, measure, size, lasting, rng, span=SPAN):
             for column, v in ((0, now), (4, push(at - span, at)), (9, push(at - 2 * span, at - span))):
                 x[w, column + measure] += size * v
             i = w.stop
-        out.append(surprise(y, x, c.whale))
+        out.append((y, x))
     return out
 
 
+def transfer(y, x, c, k, strict):
+    """Belly-down change of the second listeners, and the change expected from the first listeners on other dates.
+    If strict, nothing the second listeners did and nothing from the date in question enters the expectation."""
+    def leftover(m):
+        v = np.zeros(len(m))
+        v[m] = steady(surprise(y[m], x[m], c.whale[m])[:, [2]], keep(c, m))[:, 0]
+        return v
+    day, _, late = np.char.partition(c.date, " ").T
+    joint, out = leftover(np.ones(len(day), bool)), []
+    for s in np.unique(c.date[late != ""]):
+        me = c.date == s
+        source = (late == "") & (day != day[me][0]) & (c.whale != c.whale[me][0])
+        real, known = (leftover(source | me), leftover(source)) if strict else (joint, joint)
+        out.append((real[me], k[np.ix_(me, source)] @ known[source]))
+    return [np.concatenate(v) for v in zip(*out)]
+
+
 def who(root):
-    for name, how in (("one listener per date", {}), ("the second listener", {"second": True}), ("the wearer's own codas", {"own": True})):
+    for name, how in (("one listener per date", {}), ("the second listener", {"rank": 1}), ("the wearer's own codas", {"own": True})):
         data = gather(root, **how)
         c = stack(data)
         print(f"{name}: {len(c.date)} codas, {c.exchange.max() + 1} exchanges, {len(data)} dates, {len(set(c.whale))} whales")
@@ -297,7 +318,8 @@ def who(root):
             m = c.date == date
             kind, n = np.unique(c.kind[m], return_counts=True)
             print(f"  {date} {d['tag']} {d['table']['whale']}: {m.sum()} codas, {len(set(c.exchange[m]))} exchanges,",
-                  ", ".join(f"{kind[i]} {n[i]}" for i in np.argsort(-n, kind="stable")[:4]))
+                  ", ".join(f"{kind[i]} {n[i]}" for i in np.argsort(-n, kind="stable")[:4]) + ".",
+                  f"Tag last below 5 m {d['spare'] / 60:.1f} min after the last window")
 
 
 def calibrate(root, reps=50, draws=1000):
@@ -318,11 +340,29 @@ def calibrate(root, reps=50, draws=1000):
         for measure, sizes in ((0, (.05, .1)), (1, (.05, .1)), (2, (.1, .2)), (3, (.1, .2))):
             for size in sizes:
                 show(f"{'lasting' if lasting else 'replaced'} push, {MOVES[measure]} {size}",
-                     [rule(*planted(data, c, measure, size, lasting, rng), c, draws, rng) for _ in range(reps)])
+                     [rule(*(surprise(*v, c.whale) for v in planted(data, c, measure, size, lasting, rng)), c, draws, rng)
+                      for _ in range(reps)])
 
 
 def line(name, values, form="{:15.2f}"):
     print(f"  {name:30}" + "".join(form.format(v) for v in values), flush=True)
+
+
+def kinds(after, c):
+    print("Kinds heard at least 5 times on at least 3 dates: movement against the rest of the exchange, mean of dates (dates above zero)")
+    e = steady(after, c)
+    for q in np.unique(c.kind):
+        v = np.array([e[m].mean(0) for d in np.unique(c.date) if (m := (c.kind == q) & (c.date == d)).sum() >= 5])
+        if len(v) >= 3:
+            line(f"{q}, {len(v)} dates", [f"{a:.2f} ({b})" for a, b in zip(v.mean(0), (v > 0).sum(0))], "{:>15}")
+
+
+def without_one_date(after, before, c, rng):
+    print("After the coda, without one date")
+    for d in np.unique(c.date):
+        m = c.date != d
+        q = test(pairs(keep(c, m)), after[m], before[m], keep(c, m), 4000, rng)
+        line(f"{d}  p {q['p']:.3f}", q["z"])
 
 
 def score(root, draws=20000):
@@ -341,12 +381,7 @@ def score(root, draws=20000):
     print(f"p for the largest of five: {r['p']:.4f} after, {r['p before']:.4f} before, {r['rest']['p']:.4f} after without {LARGEST}")
     print(f"conditions 1 to 3: {[bool(v) for v in r['holds']]}. Verdict: {r['verdict']}")
 
-    print("After the coda, without one date")
-    for d in data:
-        m = c.date != d
-        q = test(pairs(keep(c, m)), after[m], before[m], keep(c, m), 4000, rng)
-        line(f"{d}  p {q['p']:.3f}", q["z"])
-
+    without_one_date(after, before, c, rng)
     saved = forecast(after, c, 2000, rng)
     print("Forecast for each date from other listeners: % of error saved by the coda heard, against swapped codas")
     for d, v in zip(data, 100 * saved[:, 0]):
@@ -355,54 +390,94 @@ def score(root, draws=20000):
     line("  p against swapped codas", tail(saved[:, 0].mean(0), saved[:, 1:].mean(0)), "{:15.3f}")
     line("  dates above zero", (saved[:, 0] > 0).sum(0), "{:15d}")
 
-    print("Kinds heard at least 5 times on at least 3 dates: movement against the rest of the exchange, mean of dates (dates above zero)")
-    e = steady(after, c)
-    for q in np.unique(c.kind):
-        v = np.array([e[m].mean(0) for d in data if (m := (c.kind == q) & (c.date == d)).sum() >= 5])
-        if len(v) >= 3:
-            line(f"{q}, {len(v)} dates", [f"{a:.2f} ({b})" for a, b in zip(v.mean(0), (v > 0).sum(0))], "{:>15}")
-
+    kinds(after, c)
     print("Other checks, none of them decides")
     for name, how in (("10 s windows", {"span": 10.}), ("20 s windows", {"span": 20.}), ("30 s windows", {"span": 30.}),
-                      ("second listener", {"second": True}), ("the wearer's own codas", {"own": True}), ("pairs in one exchange", {})):
+                      ("second listener", {"rank": 1}), ("the wearer's own codas", {"own": True}), ("pairs in one exchange", {})):
         data = gather(root, **how)
         c = stack(data)
         q = test(pairs(c, within=not how), *both(data, c.whale), c, draws, rng)
         line(f"{name}, {len(c.date)}", q["z"])
+        line("  before the coda", q["z before"])
         print(f"    {len(data)} dates, p {q['p']:.3f} after, {q['p before']:.3f} before")
 
 
-def follow_up(root, draws=20000, reps=60):
+def follow_up(root, draws=20000, reps=200):
     rng = np.random.default_rng(3)
+    print("Forecast from other listeners, mean of dates: % of error saved, and p")
+    line("", MOVES, "{:>15}")
+
+    def saved(name, v):
+        v = v.mean(0)
+        line(name, 100 * v[0])
+        line("  p", tail(v[0], v[1:]), "{:15.3f}")
+    data = gather(root)
+    c = stack(data)
+    after, before = both(data, c.whale)
+    saved("after the coda", forecast(after, c, 2000, rng))
+    saved("before the coda", forecast(before, c, 2000, rng))
+    saved("after, means and drift removed", forecast(steady(after, c), c, 2000, rng))
+    (y, x), rows = views(data)[0], []
+    for d, v in data.items():
+        e, others = after.copy(), c.whale != v["table"]["whale"]
+        e[others] = surprise(y[others], x[others], c.whale[others])
+        rows += list(forecast(e, c, 2000, np.random.default_rng(4), [d]))
+    saved("after, fitted without the date", np.array(rows))
+    least = []
+    for minutes in (m for m in range(-60, 61, 3) if abs(m) >= 6):
+        data = gather(root, shift=60.0 * minutes)
+        c = stack(data)
+        v = forecast(both(data, c.whale)[0], c, 2000, rng).mean(0)
+        least.append(tail(v[0], v[1:]).min())
+    print(f"  smallest p of five on {len(least)} shifted clocks: {np.sum(np.array(least) <= .002)} at or below .002")
+
     print(f"Without {UNLABELLED}, the rule of plan.md")
     line("z after the coda", MOVES, "{:>15}")
     for span in (5., 10., 20., 30.):
         data = gather(root, span=span, skip=UNLABELLED)
         c = stack(data)
-        r = rule(*both(data, c.whale), c, draws, rng)
+        after, before = both(data, c.whale)
+        r = rule(after, before, c, draws, rng)
         line(f"{span:.0f} s windows, {len(c.date)} codas", r["z"])
         line(f"  without {LARGEST}", r["rest"]["z"])
         print(f"    p {r['p']:.4f} after, {r['p before']:.4f} before, conditions {[bool(v) for v in r['holds']]}")
+        if span == SPAN:
+            without_one_date(after, before, c, np.random.default_rng(5))
 
+    print("Own past learned from every tag, the same codas scored")
+    for skip in (None, UNLABELLED):
+        data = {d + late: v for rank, late in enumerate(("", " second", " third")) for d, v in gather(root, rank=rank, skip=skip).items()}
+        c = stack(data)
+        first = np.char.find(c.date, " ") < 0
+        r = rule(*(e[first] for e in both(data, c.whale)), keep(c, first), draws, rng)
+        line(f"{len(data)} tags, {len(set(c.whale))} whales", r["z"])
+        print(f"    {f'without {skip}, ' if skip else ''}p {r['p']:.4f} after, {r['p before']:.4f} before, conditions {[bool(v) for v in r['holds']]}")
+
+    print("The second listeners")
+    data = gather(root, rank=1, skip=UNLABELLED)
+    c = stack(data)
+    kinds(both(data, c.whale)[0], c)
     print("Belly down: the second listeners against the pattern of the first listeners on other dates")
     for span in (10., 5., 20.):
-        data = {d + late: v for late in ("", " second") for d, v in gather(root, span=span, second=bool(late), skip=UNLABELLED).items()}
+        data = {d + late: v for rank, late in enumerate(("", " second")) for d, v in gather(root, span=span, rank=rank, skip=UNLABELLED).items()}
         c = stack(data)
-        late, day = np.char.endswith(c.date, "second"), c.date.astype("U10")
+        late = np.char.find(c.date, " ") > 0
         group = np.unique(c.date, return_inverse=True)[1]
         n = 1 / np.sqrt(np.bincount(group)[group])
         k = centred(centred(likeness(c.gaps), c.exchange).T, c.exchange) * n[:, None] * n
-        k = (k * (day[:, None] != day) * (c.whale[:, None] != c.whale))[np.ix_(late, ~late)]
 
-        def match(e, draws):
-            e = steady(e[:, [2]], c)
+        def match(y, x, strict, draws):
+            real, known = transfer(y, x, c, k, strict)
             idx = np.column_stack([np.arange(late.sum()), rotations(keep(c, late).exchange, draws, rng)])
-            a = (e[late][:, 0][idx] * (k @ e[~late])).sum(0)
+            a = (real[idx] * known[:, None]).sum(0)
             return (a[0] - a[1:].mean()) / a[1:].std(), tail(a[0], a[1:])
-        power = [np.mean([match(planted(data, c, 2, size, True, rng, span)[0], 1000)[1] <= .05 for _ in range(reps)]) for size in (.1, .2)]
-        after, before = (match(e, draws) for e in both(data, c.whale))
-        print(f"  {span:.0f} s: {late.sum()} codas, {len(set(day[late]))} dates, after z {after[0]:.2f} p {after[1]:.3f},",
-              f"before z {before[0]:.2f} p {before[1]:.3f}; a lasting push of 0.1 is seen in {power[0]:.0%} of tries, 0.2 in {power[1]:.0%}")
+        print(f"  {span:.0f} s windows, {late.sum()} codas, {len(set(c.date[late]))} dates")
+        for name, strict in (("as frozen", False), ("fitted without them", True)):
+            power = [np.mean([match(*planted(data, c, 2, size, True, rng, span)[0], strict, 1000)[1] <= .05 for _ in range(reps)])
+                     for size in (.1, .2)]
+            after, before = (match(*v, strict, draws) for v in views(data))
+            print(f"    {name:20} after z {after[0]:.2f} p {after[1]:.3f}, before z {before[0]:.2f} p {before[1]:.3f};",
+                  f"a lasting push of 0.1 is seen in {power[0]:.0%} of tries, 0.2 in {power[1]:.0%}")
 
 
 def self_check():
@@ -427,6 +502,10 @@ def self_check():
     ps = [test(pairs(c), noise + extra, noise, c, 1000, rng)["p"] for extra in (0, .8 * kind[:, None], c.start[:, None] / 5)]
     assert ps[1] < .01 < min(ps[0], ps[2]), ps
     assert (ex[rotations(ex, 9, rng)] == ex[:, None]).all()
+    c, x = c._replace(date=np.where(ex < 9, c.date, "a second")), rng.normal(size=(300, 6))
+    moved = noise + (ex >= 9)[:, None] * rng.normal(size=(300, 5))
+    fixed = [np.allclose(*(transfer(y, x, c, pairs(c), strict)[1] for y in (noise, moved))) for strict in (False, True)]
+    assert fixed == [False, True], "only the strict expectation may ignore what the second listener did"
     print("self-check passed")
 
 
