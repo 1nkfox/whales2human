@@ -117,3 +117,19 @@ fwd = score('wearer',[r for k in both for r in main[k]],True)
 rev = score('other',[r for k in both for r in back[k]],True)
 for d in fwd:
     print('direction',d,*(1-v[d][0,1]/v[d][0,0] for v in (fwd,rev)))
+
+for may in [False,True]:
+    diffs = [rev[d][0,1]/rev[d][0,0]-fwd[d][0,1]/fwd[d][0,0]
+             for d in fwd if (d.year==2018)==may]
+    if len(diffs)>1:
+        delete = (sum(diffs)-np.array(diffs))/(len(diffs)-1)
+        print('contrast',may,np.mean(diffs),min(delete),max(delete))
+    for sign in [-1,1]:
+        for col in [5,6]:
+            groups = defaultdict(list)
+            for group in main.values():
+                for d,name,i,x,y in group:
+                    if (d.year==2018)==may and np.sign(x[col])==sign:
+                        groups[d].append(int(np.sign(y[0])==sign))
+            print('agree',may,sign,col,sum(map(sum,groups.values())),sum(map(len,groups.values())),
+                  len(groups),np.mean([np.mean(v) for v in groups.values()]))

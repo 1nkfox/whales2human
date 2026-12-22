@@ -87,3 +87,11 @@ Also compare against adding only the older period instead of the contrast:
 given z this is algebraically identical, so timing cannot isolate acceleration
 from period history. No claim upgrade. For direction average the per-date
 fractional differences and inspect deletions and pooled-loss ratios.
+
+2026-12-22 final descriptive audit on stored predictions only. One-step
+rotation can exaggerate sign differences for alternating intervals.
+Compare raw agreement with its exact expectation over all circular
+shifts including identity in each block (product of sign frequencies).
+For direction compare the observed date contrast with a ratio of
+date-mean losses and with an unweighted mean of paired block gains
+in absolute loss. No new fits, data or hypothesis gates.
