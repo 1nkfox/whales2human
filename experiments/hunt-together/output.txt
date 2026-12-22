@@ -68,3 +68,41 @@ $ pairs.py clall.txt
   sw15_061b/c  clicks on both lists   537, all minutes +0.64, away from them +0.51
   sw15_091a/b  clicks on both lists   602, all minutes +0.34, away from them +0.09
   sw19_241a/b  clicks on both lists  3036, all minutes +0.41, away from them +0.48
+
+$ review.py clall.txt
+clicks on both lists, lone clicks only, against 100 clocks wrong by 1 to 10 min
+  sw14_119a/b    519, wrong clocks  31.4, as many in   0 of 100
+  sw15_061b/c    536, wrong clocks  13.3, as many in   0 of 100
+  sw15_078a/b      0, wrong clocks   3.5, as many in 100 of 100
+  sw15_078a/c     25, wrong clocks  14.0, as many in  14 of 100
+  sw15_078b/c      6, wrong clocks   2.9, as many in  17 of 100
+  sw15_078c/d     42, wrong clocks   6.6, as many in   0 of 100
+  sw15_090a/b    493, wrong clocks   8.4, as many in   0 of 100
+  sw15_091a/b    597, wrong clocks   6.4, as many in   0 of 100
+  sw18_140a/b    202, wrong clocks  10.9, as many in   0 of 100
+  sw21_215a/b     29, wrong clocks   0.3, as many in   0 of 100
+  sw02_254a/b     20, wrong clocks  28.0, as many in  80 of 100
+  sw02_254a/c     85, wrong clocks  76.1, as many in  32 of 100
+  sw02_254b/c     41, wrong clocks  53.8, as many in  78 of 100
+  sw19_241a/b   2319, wrong clocks   4.9, as many in   0 of 100
+  sw17_182a/b      0, wrong clocks   0.3, as many in 100 of 100
+  sw17_186a/b      0, wrong clocks   1.0, as many in 100 of 100
+each pair on its own, all minutes
+  sw14_119a/b +0.14, p 0.26
+  sw15_061b/c +0.64, p 0.00
+  sw15_078a/b -0.37, p 0.97
+  sw15_078a/c +0.47, p 0.09
+  sw15_078b/c -0.36, p 0.91
+  sw15_078c/d +0.25, p 0.26
+  sw15_090a/b +0.79, p 0.00
+  sw15_091a/b +0.34, p 0.07
+  sw18_140a/b +0.29, p 0.11
+  sw21_215a/b +0.27, p 0.13
+  sw02_254a/b +0.45, p 0.01
+  sw02_254a/c +0.63, p 0.00
+  sw02_254b/c +0.74, p 0.01
+  sw19_241a/b +0.41, p 0.00
+without sw19_241, the pair exposed to sonar
+  all minutes              +0.384, chance -0.001, p 0.0005
+  away from shared clicks  +0.267, chance -0.002, p 0.0015
+  of its 172 minutes away from shared clicks 127 precede the first sonar run; 241a hunts in 0 of them
