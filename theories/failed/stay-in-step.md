@@ -19,7 +19,7 @@ The rival is therefore built into the way the data were collected.
 | First start of the day kept | +.291 | +.085 | .0004 |
 | **Every start after a rest of more than 25 min kept too** | **+.291** | **+.311** | **.76** |
 
-Nine dates, 14 pairs, only minutes more than 20 minutes from a click that both tags list. The second row decides. The rule reads "in step only through shared starts".
+Nine dates, only minutes more than 20 minutes from a click that both tags list. 13 of the 14 pairs keep at least 60 such minutes and count. The second row decides. The rule reads "in step only through shared starts".
 
 ## Trying to break it
 
