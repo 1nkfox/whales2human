@@ -36490,7 +36490,7 @@ Expect **62** encounters, then link **+0.616** and **READING: shared rhythm beyo
 The [independent check](../theories/current/count-rhythm.md#independent-check-22-december-2026) needs NumPy 2 and only the Pacific table:
 
 ```sh
-for s in recount attacks followups wrong_counts; do
+for s in recount attacks followups wrong_counts joins; do
   python -s -E experiments/count-rhythm-audit/$s.py "$D/pacific_coda_data.csv"
 done
 ```

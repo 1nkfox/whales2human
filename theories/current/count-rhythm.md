@@ -1,6 +1,6 @@
 # T-1650 · Do codas of five and six clicks share a rhythm?
 
-**Yes, in this table, beyond what the clan explains. Exploratory: every row was already read by many earlier pages.** When the five-click codas of an encounter end on a longer gap than is usual for their clan, its six-click codas tend to do so too. The link is +.62 over 62 Pacific encounters, p .0001. The 95% interval is +.40 to +.77, and +.24 to +.80 when whole place-years are redrawn. In this table, click count and rhythm are not independent. Whether the link goes beyond place is not settled.
+**Yes, in this table, beyond what the clan explains. Exploratory: every row was already read by many earlier pages.** When the five-click codas of an encounter end on a longer gap than is usual for their clan, its six-click codas tend to do so too. The link is +.62 over 62 Pacific encounters, p .0001. The 95% interval is +.40 to +.77, and +.24 to +.80 when whole place-years are redrawn. In this table, click count and rhythm are not independent. A link beyond place is not shown.
 
 This is about how codas are built. It does not show that a rhythm means anything or that a whale responds to it.
 
@@ -20,17 +20,18 @@ For each coda we take the log of its last gap over the mean of its earlier gaps.
 | Without any one encounter | 61 | at least +.567 | at most .0008 |
 | Without any one clan | 43 to 59 | at least +.575 | at most .0040 |
 | Shuffled inside clan and place | 41 | +.656 | **.042** |
+| The same, dates up to 7 days apart joined (added after the score) | 35 | +.590 | **.14** |
 | Dates up to 30 days apart joined | 45 | +.480 | .005 |
 | Tempo of both counts taken off | 62 | +.616 | .0001 |
 | Against worlds with no link and 5% wrong click counts | 62 | false link +.04 to +.09 | at most .0004 |
 
-All pass, so the reading fixed in the plan is "shared rhythm beyond clan". The place test passes only under its rule of at least three encounters in a group. Even 20% wrong counts give a false link of at most +.29 on average (p .011). The link by clan: SI +.92 (three encounters), PO +.85, RI +.70, FP +.66, SH +.60 and **REG +.20**. The Regular clan spaces its clicks evenly nearly everywhere, so it has little to share.
+All planned tests pass, so the reading fixed in the plan is "shared rhythm beyond clan". The place test passes only under its rules: at least three encounters in a group, dates at most 2 days apart joined. Even 20% wrong counts give a false link of at most +.29 on average (p .011). The link by clan: SI +.92 (three encounters), PO +.85, RI +.70, FP +.66, SH +.60 and **REG +.20**. The Regular clan spaces its clicks evenly nearly everywhere, so it has little to share.
 
 ## Checks added after the score
 
 - **A mix of clans?** An FP and an SH encounter of 2014 have evenly spaced fives, as the Regular clan does. A mixed or mislabelled encounter would shift fives and sixes together. If only codas with a last gap over 1.25 times the others are kept, evenly spaced codas cannot make the link. It stays: +.755, p .0001, 32 encounters.
 - **A few odd encounters?** Without the 3 encounters farthest from their clan +.517 (p .002), without 6 +.389 (p .021), without 10 +.340 (p .091). Removing the extremes always weakens a correlation, but much of the evidence is in them.
-- **Place: not settled.** The p of .042 needs groups of three or more encounters. With two or more it is .054, by ranks .34, and without Galápagos 2014 .36. Two Galápagos groups, FP and SH, carry 91% of the link. Leaving out one encounter lifts p above .05 in 7 of 41 cases.
+- **Place.** A link beyond place is not shown. With dates up to 7 days apart joined into one encounter it is .14 (35 encounters, +.590), and with 30 days .15. The p of .042 also needs groups of three or more encounters. With two or more it is .054, by ranks .34, and without Galápagos 2014 .36. Two Galápagos groups, FP and SH, carry 91% of the link. Leaving out one encounter lifts p above .05 in 7 of 41 cases.
 - A second program, standard library only, gives the same +.616. Ranks give +.456 (p .004), medians +.488 (p .006), the share of codas with a slow ending +.419 (p .005).
 - Other pairs of counts, not independent of the main one: 4 and 5 +.50, 5 and 7 +.64, 7 and 8 +.83, 6 and 7 +.38 (p .061).
 
@@ -46,10 +47,10 @@ A separate Claude Code (Opus 5.6) session recounted the link from the words of t
 | Fives and sixes from different dates | +.37, from the same dates +.40, 23 encounters | Too few to decide |
 | Duplicates | Without 71 sixes that match a five of their encounter plus one click +.60 | Holds |
 | Wrong counts aimed at the last or longest gap | Mean false link at most +.06 at 5%, +.21 at 20% | Holds |
-| Shuffled inside clan and place | p .042 in groups of 3 or more encounters, .054 with 2 or more, .059 with 4 or more. Ranks .34 | **Not settled** |
+| Shuffled inside clan and place | p .042 in groups of 3 or more encounters, .054 with 2 or more, .059 with 4 or more. Ranks .34. Dates up to 7 days apart joined .14, 30 days .15. Inside clans alone 30 days still give +.48 (p .005) | **Not shown beyond place** |
 | Few encounters | Without any one year at least +.478 (p .005). Without the five that carry most +.34 (p .045), without eight +.17 (p .31) | Rests on few |
 
-[Recount](../../experiments/count-rhythm-audit/recount.py) · [output](../../experiments/count-rhythm-audit/recount.txt) · [attacks](../../experiments/count-rhythm-audit/attacks.txt) · [follow-ups](../../experiments/count-rhythm-audit/followups.txt) · [wrong counts](../../experiments/count-rhythm-audit/wrong_counts.txt)
+[Recount](../../experiments/count-rhythm-audit/recount.py) · [output](../../experiments/count-rhythm-audit/recount.txt) · [attacks](../../experiments/count-rhythm-audit/attacks.txt) · [follow-ups](../../experiments/count-rhythm-audit/followups.txt) · [wrong counts](../../experiments/count-rhythm-audit/wrong_counts.txt) · [dates joined](../../experiments/count-rhythm-audit/joins.txt)
 
 ## What is already published
 
