@@ -16345,3 +16345,152 @@ again and decodes the two target FLACs with FFmpeg. Expect 22 matches
 on the earlier seven clips, narrow-band Hann differences of 3.8265 and
 10.7605 dB and 10 and 12 pairs of unassigned later peaks. Selection
 requires no manual listening or individual assignment.
+
+## Extra gap
+
+[T-703 · Compare seven and eight clicks](../theories/failed/extra-gap.md) · [plan](extra-gap-plan.md) · [script](extra_gap.py).
+
+[S01](../SOURCES.md#s01-dominica-dialogues) DominicaCodas 2005–2012, Sharma et al., DSWP and CETI at `7228c8e`. [S02](../SOURCES.md#s02-pacific-codas) Pacific v2, Hersh et al. and archive teams. [S03](../SOURCES.md#s03-galapagos-codas) Galápagos, Beguš 2026. Dataset licenses unclear. No input files included. Set `D` to the folder containing `S01/DominicaCodas.csv`, `S02/pacific_coda_data.csv` and `S03/codasp.galapagos.20260423.csv`. Use Python 3.11 or later, standard library. The script checks [pinned input hashes](inputs.sha256). No manual selection.
+
+```sh
+python3 -I experiments/extra_gap.py "$D" --rows
+```
+
+Expect 97,239 Pacific pairs with closing and opening losses 0.19249168 and 0.19795684. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
+
+## Finish lead
+
+[T-706](../theories/failed/finish-lead.md) · [plan](finish-lead-plan.md)
+· [script](finish_lead.py). Python 3.11+ standard library. Use the
+[Assayag et al. S19A table](../SOURCES.md#s19a-retagged-deployment)
+from DSWP recordings. Repository Apache 2.0. Separate data terms
+unclear. Link only and keep inputs outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/finish_lead.py "$D/S19A/roles.csv" --details
+```
+
+The script checks the pinned hash. No manual selection. When B started second and finished first, B led the next pair in 8/20 cases and 6/14 later. Equal-date rates were 41.89% and 39.58%.
+Development runs first. Within each panel the table prints case and
+date counts, then the listed metrics. Row IDs count the header as 1.
+Remove `--details` to omit individual rows. Timing uses rounded
+nanoseconds for arithmetic only.
+
+## Tempo turn
+
+[T-707](../theories/failed/tempo-turn.md) · [plan](tempo-turn-plan.md)
+· [script](tempo_turn.py). Python 3.11+ standard library. Use the
+[Assayag et al. S19A table](../SOURCES.md#s19a-retagged-deployment)
+from DSWP recordings. Repository Apache 2.0. Separate data terms
+unclear. Link only and keep inputs outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/tempo_turn.py "$D/S19A/roles.csv" --details
+```
+
+The script checks the pinned hash. No manual selection. B followed the earlier change in 16/38 turns and the later change in 22. Equal-date earlier agreement was 40.55%, then 60% on 11 later turns.
+Development runs first. Within each panel the table prints case and
+date counts, then the listed metrics. Row IDs count the header as 1.
+Remove `--details` to omit individual rows. Timing uses rounded
+nanoseconds for arithmetic only.
+
+## Shared drift
+
+[T-708](../theories/failed/shared-drift.md) · [plan](shared-drift-plan.md)
+· [script](shared_drift.py). Python 3.11+ standard library. Use the
+[Assayag et al. S19A table](../SOURCES.md#s19a-retagged-deployment)
+from DSWP recordings. Repository Apache 2.0. Separate data terms
+unclear. Link only and keep inputs outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/shared_drift.py "$D/S19A/roles.csv" --details
+```
+
+The script checks the pinned hash. No manual selection. On 77 pairs the mean absolute log error rose from .193413 to .206418. Four later pairs favored the cue, .323292 to .273344.
+Development runs first. Within each panel the table prints case and
+date counts, then the listed metrics. Row IDs count the header as 1.
+Remove `--details` to omit individual rows. Timing uses rounded
+nanoseconds for arithmetic only.
+
+## Study T-710 timing collisions
+
+[T-710](../theories/failed/timing-collisions.md) · [Plan](timing-collisions-plan.md)
+
+Python 3.11+, SciPy 1.17.0. Set `D` to a directory outside the repository.
+Save the linked inputs ([S19A](../SOURCES.md#s19a-retagged-deployment)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/timing_collisions.py "$D/inputs/S19A/roles.csv" --details
+```
+
+Expect 1,774 earlier and 359 later rows. At 5 ms, False (original
+time) gives zero conflicting pairs, True (scaled) gives 192 and 190
+disjoint pairs. The [fixed-endpoint check](timing-collisions-check.md)
+gives 238 and 237. Each matching lists early and later CSV line numbers
+(header is 1), followed by the two sides of a cover of equal size.
+Different optimal solutions can certify the same bound.
+
+## Study T-711 role renaming
+
+[T-711](../theories/current/role-renaming.md) · [Plan](role-renaming-plan.md)
+
+Python 3.11+, openpyxl 3.1.5 and SciPy 1.17.0. Set `D` to a directory outside the repository.
+Save the linked inputs ([S81A](../SOURCES.md#s81a-april-annotations), [S19A](../SOURCES.md#s19a-retagged-deployment)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/role_renaming.py "$D/newCoverage/S81A/Shane_Annotations.xlsx" "$D/inputs/S19A/roles.csv" --details
+```
+
+Expect 3,919 matches, zero raw disagreements and 3,185 returns
+in each filtered file. The [follow-up](role-renaming-check.md)
+restores the full timelines. Expect 3,189 each, with four differences.
+Endpoint lines give archive (A workbook, B CSV), date, original key,
+filtered next key and restored next key. None means no eligible return.
+
+## Study T-712 copy verdict
+
+[T-712](../theories/current/copy-verdict.md) · [Plan](copy-verdict-plan.md)
+
+Python 3.11+, standard library. Set `D` to a directory outside the repository.
+Save the linked inputs ([S19A](../SOURCES.md#s19a-retagged-deployment)) unchanged at
+the paths below. The script checks SHA-256. No manual decisions.
+
+```sh
+python3 -I experiments/copy_verdict.py "$D/inputs/S19A/roles.csv" --details
+```
+
+Expect 224 triples, 47 G decisions and 45 D decisions. Detail lines
+give date, tag, three CSV lines (header is 1), count, G, D, rotated D
+and rotated G verdicts. Summary tables give every change, date and
+omission. The final run excludes rows with positive padding.
+
+## Interior delay
+
+[T-713](../theories/failed/interior-delay.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+. Standard library only.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/interior_delay.py "$D/S19A/roles.csv" --details
+~~~
+
+The script verifies SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+Times are rounded to nanoseconds for arithmetic. Detail locators count
+the CSV header as line 1. Date keys use year and day of year.
+Expect 340 pairs, rigid .3514994 vs elapsed .3382693 ms. Each
+detail line gives A/B rows, click count and MAEs in ms ordered rigid,
+elapsed, rank and reversed. The date summaries include interior counts.
+

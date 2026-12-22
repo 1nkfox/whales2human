@@ -865,3 +865,20 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#702](https://github.com/DenisSergeevitch/whales2human/pull/702). No discovery changed. [Locate a displaced click](theories/failed/offset-site.md) failed its own T03 test. Known synthetic displacements cannot establish the real rate of bad marks or change W01.*
 
 *Reviewed 2026-12-22 by @artkruglov with OpenAI Codex in [#1087](https://github.com/DenisSergeevitch/whales2human/pull/1087). No discovery changed. The [two SNR contrasts](theories/current/paired-snr.md) came from one file pair with no attributable next start in either window. No listener prediction could be scored.*
+
+*Reviewed 2026-12-21 in [#703](https://github.com/DenisSergeevitch/whales2human/pull/703). No discovery changed. [Compare seven and eight clicks](theories/failed/extra-gap.md) failed its own T03 test. No evidence here that one call edits another or that either alignment predicts W04 length.*
+
+*Reviewed 2026-12-21 in [#706](https://github.com/DenisSergeevitch/whales2human/pull/706). No discovery changed. [T-706](theories/failed/finish-lead.md) misses the reversal criterion in both panels.*
+
+*Reviewed 2026-12-21 in [#707](https://github.com/DenisSergeevitch/whales2human/pull/707). No discovery changed. [T-707](theories/failed/tempo-turn.md) misses the 55% criterion. The later check depends on two single cases.*
+
+*Reviewed 2026-12-21 in [#708](https://github.com/DenisSergeevitch/whales2human/pull/708). No discovery changed. [T-708](theories/failed/shared-drift.md) fails the paired tempo prediction in development, with only four later cases.*
+
+*Reviewed 2026-12-21 in [#710](https://github.com/DenisSergeevitch/whales2human/pull/710). No discovery changed. [T-710](theories/failed/timing-collisions.md) tests hypothetical timing errors against existing labels. It measures no actual recording error.*
+
+*Reviewed 2026-12-21 in [#711](https://github.com/DenisSergeevitch/whales2human/pull/711). No discovery changed. [T-711](theories/current/role-renaming.md) compares releases of the same marks. Four different next marks reflect membership in the files.*
+
+*Reviewed 2026-12-21 in [#712](https://github.com/DenisSergeevitch/whales2human/pull/712). No discovery changed. [T-712](theories/current/copy-verdict.md) tests consistency of two fields on shared marks. It cannot establish copying.*
+
+*Reviewed 2026-12-21 in [#713](https://github.com/DenisSergeevitch/whales2human/pull/713). No discovery changed. [T-713](theories/failed/interior-delay.md) tests cross-recorder reconstruction on reused marks without resolving source assignment. No stage check changes.*
+
