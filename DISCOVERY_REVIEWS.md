@@ -2480,3 +2480,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526). No discovery changed. [Who waits?](theories/failed/who-waits.md) asks whether the first of two companions to come up waits or the second hurries. In 19 cases on six reused dates neither is shown (place among its own rests .49, p .55, and .44, p .18). Five pairs left within a minute, where the first had stayed longer and the second had not cut its rest, a lead after the score. No progress check moves.*
 
+*Reviewed 2026-12-22 in PR number pending (caller ground-truth screen). No discovery changed. Stage 1 Hear `settled` was the target check. It does **not** pass. The [screen](experiments/caller-truth-screen.md) found no openly downloadable sperm-whale coda collection whose callers are labelled independently of the coda's own clicks. The newly verified open copy of the Gero et al. identity-cue workbook (S24G) reproduces its published counts. Its callers rest on photo-ID plus IPI, and its rows are already in S01. No progress check moves.*
+

@@ -37775,3 +37775,14 @@ python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.
 
 About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
 
+## Caller ground-truth screen
+
+[Report](caller-truth-screen.md) · [Plan](caller-truth-screen-plan.md). Metadata screen for open coda collections whose callers are labelled independently of the coda's clicks (Stage 1 Hear, `settled`), plus a loader for the [S24G](../SOURCES.md#s24g-identity-cues) workbook. Put `gero2016_identity_cues_ici.xlsx` from [Zenodo 4963528](https://zenodo.org/records/4963528) in `$D/S24G/` and S01 `DominicaCodas.csv` in `$D/S01/` (both hashes in [inputs.sha256](inputs.sha256)). Needs pandas with openpyxl.
+
+```sh
+python3 -I experiments/caller_truth_screen.py "$D/caller-truth-screen"   # network; prints HTTP status and listings
+python3 -I experiments/gero2016_identity_load.py "$D"
+```
+
+The loader prints 21 types once `NOISE` is excluded, 0.650 for 1+1+3 + 5R1 among typed codas, and 4056/4116 rows matched to S01 (1,506 same ID, 0 different). Runs in seconds. No manual decisions. The screen's listings depend on the live endpoints.
+

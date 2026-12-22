@@ -1396,6 +1396,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @Danikanik · [#1502](https://github.com/DenisSergeevitch/whales2human/pull/1502) | [Leaving or hearing?](theories/failed/leaving-or-hearing.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 12 tags (119a/b, 061b, 078a/b/c, 090a/b, 091a/b, 133a/b) and [S19A](#s19a-retagged-deployment) Tag, TsTo and Focal. Hashes in [inputs.sha256](experiments/leaving-or-hearing/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md) in `after.py` only. Counts only. |
 | 2026-12-22 | @artkruglov with OpenAI Codex · [#1513](https://github.com/DenisSergeevitch/whales2human/pull/1513) | [T02 · Following an interval during overlap](theories/failed/follow-gap.md) | [Forecast inter-click intervals](experiments/README.md#following-an-interval-during-overlap) from all 3,933 marks of [Assayag et al. and DSWP S19A](#s19a-retagged-deployment). Compare [Sharma et al., CETI and DSWP S01](#s01-dominica-dialogues) (dialogues, also sw061b lookup), [Gero and DSWP S81A](#s81a-april-annotations) (AllCodas) and [Gubnitsky et al. S04](#s04-may-recordings) (30 sheet and FLAC pairs, 27 retained, peak checks). Check prior movement in all 23 matching files of [Jacobs et al. S06](#s06-depth-and-posture). Coverage only for [CETI, DSWP and Haifa S62R](#s62r-remote-codas) (33 WAV and XLS pairs) and [Paradise et al. S07](#s07-wham-clips) (clip lengths). No source files included. |
 | 2026-12-22 | @Danikanik · [#1526](https://github.com/DenisSergeevitch/whales2human/pull/1526) | [Who waits?](theories/failed/who-waits.md) | Reuse [S06](#s06-depth-and-posture) v2 p and fs of 13 tags (119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b, 133a/b), hashes in [inputs.sha256](experiments/who-waits/inputs.sha256). Pair offsets from [T-1229](theories/current/companion-stop.md), 133b from shared codas of [S19A](#s19a-retagged-deployment) (#1452), skipped seconds of 091a and 078c from [T-429](theories/failed/next-click.md). `output.txt` lists single gaps and rests, credit to Jacobs et al., CC BY 4.0. No traces included. |
+| 2026-12-22 | @aklto · PR number pending | [Caller ground-truth screen](experiments/caller-truth-screen.md) | New file for [S24G](#s24g-identity-cues): the Gero, Whitehead & Rendell interval workbook from its open Zenodo mirror (CC0, SHA-256 in [inputs.sha256](experiments/inputs.sha256)). Uses `CodaName`, `Unit`, `WhaleID`, `Date`, `nClicks`, `Length` and `ICI1`–`ICI9` to reproduce the abstract's 21 types and 65% and to match rows to [S01](#s01-dominica-dialogues) `DominicaCodas.csv` (date, count, duration, ICIs, `IDN`). Metadata-only screen of [S06](#s06-depth-and-posture) v2, [S64D](#s64d-birth-drone-tracks), [S07](#s07-wham-clips) (HF `orrp/DSWP`), [S987A](#s987a-dominica-bearings-and-fluke-positions) (avatars-data), [S1346A](#s1346a-additional-tracking-source-screen) and the leads in [S-CTS](#s-cts-caller-ground-truth-screen). No rows, audio or labels redistributed. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2018,6 +2019,25 @@ Tables S4 and S5 cross-check annual 5R1 totals and ID codes. The
 same authors' [Dryad release](https://datadryad.org/dataset/doi%3A10.5061/dryad.ck4h0)
 of 9 December 2015 lists the interval workbook for this study.
 Metadata only, original archive terms apply. No workbook reused.
+
+The [caller ground-truth screen](experiments/caller-truth-screen.md)
+(22 December 2026) found that the Dryad file download needs a bearer token
+(API) or returns 403 (web). The same workbook is openly mirrored on
+[Zenodo record 4963528](https://zenodo.org/records/4963528) (creators
+Gero, Whitehead, Rendell; CC0 1.0; the record carries the Dryad DOI). The file is `Coda interclick intervals
+from Gero et al Individual, unit, and vocal clan level identity cues in
+sperm whale codas in RSOS.xlsx`, 353,910 bytes, MD5
+`dfc4170c0a63da879c548472ceef8acc` (identical to the Dryad digest), SHA-256
+`832718e7a5802bfcd050b1146c04efff6baa59dd752018847f8c37b57d6ad6bc`, stored
+locally as `S24G/gero2016_identity_cues_ici.xlsx`. It has one sheet: 4,116
+rows, 9 units, 78 dates in 2005–2010, and 1,701 codas with a `WhaleID` (17
+whales). Callers were assigned by photo-ID and acoustic size (IPI), as the
+abstract states. 4,056 rows match S01 `DominicaCodas.csv` exactly, and the IDs
+agree wherever both are set. These are the same recordings and largely the
+same labels, not an independent sample. Credit the Dominica Sperm Whale
+Project field teams for collection and Gero, Whitehead and Rendell for
+annotation and release. Read with
+[gero2016_identity_load.py](experiments/gero2016_identity_load.py). Counts only.
 
 [T-90](theories/failed/alignment.md) audits roles on the same six tags as
 [T-49](theories/current/convergence.md). These are sw119a/b (29 April 2014),
@@ -6980,3 +7000,14 @@ Checked 22 December 2026 for #1337, no source records downloaded or scored.
 - **Letizia Stella Di Mauro, Dídac Diego-Tortosa, Virginia Sciacca, Giorgio Riccobene and Salvatore Viola** (2025), [Acoustic Tracking of Sperm Whales in Central Mediterranean Using NEMO-OνDE](https://doi.org/10.3390/jmse13040682), JMSE 13(4), 682. Credit INFN-LNS / CNR-ISP observatory and collection teams. Published version, Data Availability Statement and abstract checked 2026-12-22: data by request, 49 five-minute recordings in Aug/Oct 2005, 64 estimated tracks; no independently verified receiver movement or hearing supplied in the article. Need synchronized audio and independently validated movements, not figure-derived estimates of a click-trained track. Recording overlap with project data unknown. No data requested or obtained.
 
 Metadata search only; no separate data license obtained. No article text, source data or software redistributed; no scored opportunity from either source. Both are leads, not proof no public copy exists.
+
+## S-CTS Caller ground-truth screen
+
+Checked 22 December 2026 for the [caller ground-truth screen](experiments/caller-truth-screen.md). Metadata and listings only, except the [S24G](#s24g-identity-cues) workbook. The question was whether any open Physeter coda collection labels the caller by evidence other than the coda's own clicks. Answer: none found.
+
+- **Ermis Tatsis** (2026), [Acoustic receiver data and analysis code for "How the forehead shapes echolocation and social clicks in sperm whales"](https://doi.org/10.5281/zenodo.25462167), Zenodo v2.6, CC BY 4.0. Simulated pressure traces, not field recordings. Not downloaded.
+- **NOAA Southeast Fisheries Science Center**, 2025 Gulf of America sperm whale survey on NOAA Ship *Gordon Gunter* (towed array, drones, a tagged whale), described in [NOAA Fisheries science blog posts](https://www.fisheries.noaa.gov/science-blog/diving-deep-sperm-whale-clicks). No data release; analysis pending. Request lead.
+- **Cláudia Oliveira and colleagues** (2016), [Sperm whale codas may encode individuality as well as clan identity](https://doi.org/10.1121/1.4949478), JASA 139(5):2860–2869. 802 codas on five Azores DTags. No data statement found in the abstract or repository record. Attribution is single-tag acoustics.
+- Dryad API search "sperm whale coda" (3 hits), Zenodo search (42 hits), Hugging Face `orrp/DSWP` (S07 material) and the Project CETI GitHub organization (26 repositories) were listed by [caller_truth_screen.py](experiments/caller_truth_screen.py). The Harvard Dataverse search returned HTTP 504 twice and was not completed.
+
+No data requested or obtained. Leads only, not proof that no public copy exists.
