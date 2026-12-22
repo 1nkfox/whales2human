@@ -25,3 +25,15 @@ dates with both, .005 equal-day Brier reduction and improvement on
 most days. Shift other starts ±2 ms. Check exact 8 among 7–9.
 These are association tests. Source selection, shared circumstances,
 clock error and additional time to join can mimic dependence.
+
+## After the first scores
+
+No three-class threshold passed. The selected binary 8i vs 9i
+result rose from 50.88% at four to 76.19% at eight, with positive
+date deletion gains. Check that result with scalar reconstruction
+and transfer fixed historical means without refitting to S01 later
+screened 8i/9i and S19A wearer annotated 8i/9i. Show all physical
+8 or 9 wearer series separately. These samples can overlap. Report
+raw class-balanced accuracy and counts, require both labels on four
+dates and at least 10 per class for a useful check. Reconstruct
+joining counts directly from CSV using decimal time.
