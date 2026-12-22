@@ -15958,3 +15958,78 @@ busy shared machine). The independent checker, written from the plan alone, prin
 the same counts, coefficients, gains, jackknife, placebo and shuffle values (same seed
 and draw order) and 457 flagged rows in both versions. No manual steps.
 
+## Incoming calls and rotation
+
+[T-688 result](../theories/failed/incoming-rotation.md) ·
+[plan](incoming/plan.md) · [decisions](incoming/decisions.md) ·
+[S19A](../SOURCES.md#s19a-retagged-deployment) ·
+[S06](../SOURCES.md#s06-depth-and-posture) ·
+[S688R](../SOURCES.md#s688r-rotation-comparison)
+
+Run from the root in a Python 3.12 virtual environment with curl installed.
+Set `D` to a new directory outside the clone.
+The [fetcher](incoming/fetch.py) verifies the pinned retag.csv and
+12 [sensor files](translator/sensors.sha256), about 520 MiB together.
+It reuses valid local copies. No manual annotation. Use fresh output
+names for the two CSVs on each run.
+
+```sh
+python3 -m pip install numpy==2.2.6 scipy==1.15.3
+python3 -I experiments/incoming/fetch.py "$D"
+python3 -I experiments/incoming/score.py "$D" --rows "$D/development.csv"
+python3 -I experiments/incoming/check.py "$D" --rows "$D/development.csv"
+python3 -I experiments/incoming/score.py "$D" --later --rows "$D/later.csv"
+python3 -I experiments/incoming/check.py "$D" --later --rows "$D/later.csv"
+python3 -I experiments/incoming/audit.py "$D" "$D/development.csv" "$D/later.csv"
+```
+
+[Score](incoming/score.py) reports 984 and 198 primary forecasts.
+History → source error is .252354 → .254260 and .214849 → .214079.
+The external CSVs list every forecast and miss by tag and S19A line
+(header = 1). Incoming = 1 means nonwearer. Observed, history, source
+and repeat use ln(1 + degrees per second). Square the difference between
+each forecast and the observation, average within date, then average the dates.
+[Check](incoming/check.py) independently reconstructs selection,
+orientation by quaternion products and both models by augmented least
+squares. Expect all keys and labels identical and values within 1e−8.
+[Audit](incoming/audit.py) separates who contributed to the gain and
+lists the 3, 3 and 31 matched two-tag cases and displaced-clock counts.
+It reuses the checked CSVs without refitting.
+
+**Selection in order.** Read all same-day tags for competing credits.
+Use only one sensor and its local call times per date. Start from the
+calls on those selected tags. Separate excerpts are not independent.
+The initial rows below give inventories. Subtract exclusions from codas.
+
+| Unit or exclusion | Development | Later |
+| --- | ---: | ---: |
+| Dates | 7 | 5 |
+| Excerpts before / after selection | 99 / 87 | 31 / 30 |
+| Declared clicks / reconstructed marks | 13,938 / 13,923 | 2,373 / 2,373 |
+| Codas | 2,423 | 438 |
+| Invalid opening or third click after one second | 22 | 15 |
+| Disputed credit | 44 | 0 |
+| Another onset within one second | 1,220 | 211 |
+| Competing click by issue | 4 | 2 |
+| Missing history or nonfinite samples | 0 | 0 |
+| Follow-up past the buffered end on 106a | 30 | 0 |
+| Less than two seconds from the last kept onset | 119 | 12 |
+| **Scored, incoming / own** | **655 / 329** | **144 / 54** |
+
+Use sample zero at tag start and floor each endpoint at the file rate
+(10 Hz, 12.5 on 134a). Assumed alignment between local annotation and
+sensor seconds remains unverified. Missing annotations cannot indicate
+silence. Some gap columns contain internal zeroes. Seven retained calls
+have a zero after the first two gaps within the declared train, including
+line 396 with 54 declared clicks and only 40 gap columns. The
+[collision screen](incoming/decisions.md) can miss unlisted marks.
+
+No dates are fresh. [Launch restrictions](#which-recordings-count) apply.
+Fit on other development dates, also blocking the shared wearer across
+078a, 085a and 090b. Predict each later date from development only,
+dropping 119b when scoring 097a for the same reason. On 103a the
+wearer ID is unknown. Different tags or dates cannot guarantee different
+animals. The [source screen](../theories/failed/vowel-move.md) uses full
+annotations offline. We first scored the later motion after the
+[forecast code was frozen](https://github.com/ormeilu/whales2human/commit/3052e8ece4efc271eee2bf3e34953f36d80946d7).
+

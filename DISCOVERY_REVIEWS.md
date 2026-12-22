@@ -838,3 +838,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#684](https://github.com/DenisSergeevitch/whales2human/pull/684). No discovery changed. [T-684](theories/failed/opening-memory.md) lost to repetition on reused calls. Neither apparent return verified on separate paired tags and the timer gain reversed without March 2. The [S04 audio audit](theories/failed/opening-voice.md) leaves both disputed calls unresolved. It concerns a different sequence from W03 and does not change the earlier pulse measurements. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#688](https://github.com/DenisSergeevitch/whales2human/pull/688). No discovery changed. [T-688](theories/failed/incoming-rotation.md) found that the source label worsened rotation forecasts on incoming calls in both panels. The listener stage stays open.*
+

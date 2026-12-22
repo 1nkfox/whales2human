@@ -503,6 +503,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#683](https://github.com/DenisSergeevitch/whales2human/pull/683) | [T-683](theories/failed/crest.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) and [Jacobs et al. S06 v2](#s06-depth-and-posture) for pre-onset reversals at both angle signs and pressure checks. No source files included. |
 | 2026-12-21 | @sotnik000 [#684](https://github.com/DenisSergeevitch/whales2human/pull/684) | [T-684](theories/failed/opening-memory.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts, intervals, durations and counts for length retrieval and rotation on seven development dates. Replay timeouts there and audit four additional paired S01 dates. Reuse [S04](#s04-may-recordings) seven May 20 clips and sheets from [T-202](experiments/sensor-shape.sha256) for click matching, focal credits and transient checks. [Caller audit](theories/failed/opening-voice.md) reuses the same 14 files for waveform correlations, gain sensitivity and within-click lags. No waveform or worksheet redistribution. |
 | 2026-12-21 | @Takexito · [#685](https://github.com/DenisSergeevitch/whales2human/pull/685) | [T-685 Steady pulses and reply](theories/failed/ipi-clarity.md) | Reuse [S19A](#s19a-retagged-deployment) (Assayag, Gero, Paradise and Diamant 2026; DSWP recordings) on all 23 tag views: `Tag`, `TsTo`, `nClicks`, `ICI1`–`ICI40`, `Focal` and `codaNUM2018`, rebuilt as exact click times for wearer silence intervals, other-voice coda ends, cross-view duplicate flags and activity clusters; the stored strings of `IPI1`–`IPI3` read as exact fractions to rate each coda steady (span ≤ 0.09 ms) or unsteady, with `0` and the missing code `65535` leaving a coda unrated (the `65535` rule is a post hoc correction after review, following the convention recorded for [#71](https://github.com/DenisSergeevitch/whales2human/pull/71)); `Whale` only for the descriptive steady share by local voice; `Name` on wearer rows only for the post hoc per-wearer baseline added after review. `REC`, coda types and the prepared pair columns are not used. Reuse only the `Date` column of [S01](#s01-dominica-dialogues) `DominicaCodas.csv` (Sharma et al. 2024), joined on `codaNUM2018`. New citation of [S-OAX](#s-oax-off-axis-pulse-structure) (Zimmer, Madsen, Teloni, Johnson and Tyack 2005) for the premise that off-axis recording distorts the multipulse structure; no data, figures or text from it. Reuse of the own-cycle design from [#465](https://github.com/DenisSergeevitch/whales2human/pull/465). Hashes in [ipi-clarity.sha256](experiments/ipi-clarity.sha256). No source rows are redistributed; only derived counts are published. |
+| 2026-12-21 | @ormeilu · [#688](https://github.com/DenisSergeevitch/whales2human/pull/688) | [T-688](theories/failed/incoming-rotation.md) | Reuse [S19A](#s19a-retagged-deployment) tag, REC, wearer ID, role, start, count and gaps for opening forecasts and conflicting credits. Use [S06](#s06-depth-and-posture) v2 depth, pitch, roll, heading and rate on [12 tags](experiments/incoming/plan.md#cases-and-forecasts) to measure prior movement and later rotation. Reuse the [T-207 hashes](experiments/translator/sensors.sha256), [T-244 clocks](theories/failed/vowel-move.md) and [S688R](#s688r-rotation-comparison) comparison. No source rows or traces included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3601,6 +3602,19 @@ motivated path rotation with reversed pitch. Compare @vezmenov's
 and @KarimovDev's [timing comparison](https://github.com/KarimovDev/whales2human/commit/8f1e6e488b3e3bb56fff40374cc8e38ef3216b63).
 Original project work is MIT. We used the descriptions and wrote our own
 calculation. No PR code, figures or outside tables copied.
+
+## S688R Rotation comparison
+
+@lazarevtill, 2026, [T-429](https://github.com/DenisSergeevitch/whales2human/pull/429),
+[comparison before and after a call](https://github.com/lazarevtill/whales2human/blob/1f3af46cfc2f9a0a3a9555495ee2dbbc77d56487/theories/current/stillness.md)
+and [compass flags](https://github.com/lazarevtill/whales2human/blob/1f3af46cfc2f9a0a3a9555495ee2dbbc77d56487/experiments/heard_call.py#L22-L23).
+Project [MIT license](LICENSE). T-688 used the two-second net rotation
+measure, timing of the earlier dip and list of suspect headings.
+We read the method and implemented a separate forecast. The recordings
+overlap. Credit the Dominica Sperm Whale Project for field collection,
+[Assayag et al.](#s19a-retagged-deployment) for the retagged table and
+[Jacobs et al.](#s06-depth-and-posture) for the sensor archive.
+Original terms remain with each entry.
 
 ## Adding credit
 
