@@ -124,6 +124,43 @@ range of plausible biological effects. They show why one-minute depths
 alone cannot settle the score for visits. The measured **endpoint** score
 is identical under both constructions. [Construction and checks](../../experiments/landing/README.md#path-audit).
 
+## Was the reference already out of date?
+
+[In the PR discussion](https://github.com/DenisSergeevitch/whales2human/pull/1636#issuecomment-7964137056), @abarsegov showed that B could head
+toward the earlier depth but away from A's estimated depth at issue. That
+[retrospective check](https://github.com/abarsegov/whales2human/blob/abe29816fc6b3fadbc55f214b2157741044d0fb1/experiments/moving-depth.md) uses later readings to interpolate. For this
+[exploratory audit](https://github.com/ERuban/whales2human/blob/7bef7c3f770e8a8db89d26a21478106c31dc5b88/experiments/landing/side-plan.md) we instead take A's next sample **after the
+reference but no later than the decision**. No interpolation or new buzz
+flag. Keep the earlier depth as the target.[3]
+
+In 200 windows both readings were ahead of B along its last vertical move.
+In 40 the newer depth was behind B. One lacked the newer reading. These
+counts do not estimate A's actual location when B moved. They use a
+sample up to a minute old, not the interpolated comparison on 239 windows.
+
+| Latest A depth | Short / near / past, marked | Unmarked | Weight | Contribution to C−F (bits) |
+| --- | ---: | ---: | ---: | ---: |
+| Ahead | 59 / 7 / 30 | 31 / 6 / 67 | .771695 | −.02014649 |
+| Behind | 4 / 0 / 9 | 7 / 0 / 20 | .226592 | −.00208928 |
+| Level | 0 / 0 / 0 | 0 / 0 / 0 | 0 | 0 |
+| Unavailable | 1 / 0 / 0 | 0 / 0 / 0 | .001712 | −.00029718 |
+
+**All 13 near endings and 89.4% of the net loss came from the ahead group.**
+Use the buzz adjustment only there and fall back to both histories elsewhere.
+That reduced loss from .897281 to .894894 bits, still worse than .874748
+without the adjustment or .886868 for B plus geometry. It cost .022994,
+.008599, .001556 and .047437 bits against both histories on 241, 244, 255
+and 259. Omitting one pair still cost .011050–.026343 bits. Three pairs
+had both flags among ahead non-passes. On 244 no marked case was ahead:
+its loss came from unmarked updates. The largest miss remains 259b row
+43938, A row 43635, a near ending with no A mark.
+
+Even allowing a separate nonnegative adjustment strength on each side
+cannot beat the unadjusted forecast here. The slopes at zero are negative
+(ahead −.01538332, behind −.00158265) and the log gain is concave. This
+rules out this particular explanation of the loss, not a response to sound.
+[Replay and checks](../../experiments/landing/README.md#last-depth-at-issue).
+
 ## Limits
 
 These are reused [S148M](../../SOURCES.md#s148m-norwegian-minute-records)

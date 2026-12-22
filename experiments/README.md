@@ -31895,6 +31895,8 @@ With the same external directory as below, plus SciPy, run
 endpoints and .874748 to .897281 bits per approach on four pairs.
 The [path audit](landing/README.md#path-audit) checks nine observed returns
 and shows how unsampled movements could reverse the visit score.
+The [last-depth check](landing/README.md#last-depth-at-issue) uses only a
+depth already recorded when the forecast was made.
 
 ## Passing an earlier depth
 

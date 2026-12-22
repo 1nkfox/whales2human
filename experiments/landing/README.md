@@ -133,6 +133,25 @@ short-to-visit relabeling must equal `mark − q` bits by the odds ratio;
 we check that weighted identity overall and within each pair. The script
 prints all H, C and F scores, omissions and `opposite signs on visits: True`.
 
+## Last depth at issue
+
+With the same verified CSV from the original replay, in its original order:
+
+```sh
+"$P" -I experiments/landing/test_side.py
+"$P" -I experiments/landing/side.py "$D" "$D/landing.csv"
+```
+
+[Plan](side-plan.md) · [Result](../../theories/failed/layer-landing.md#was-the-reference-already-out-of-date).
+Expect three tests, 241 matches, `supported pairs 3 rescue failed`. The
+newer depth is exactly one minute after the reference. A separate UTC join
+checks the side on every key. Only the choice between C and F changes.
+Missing, level and behind use C. Both weights and denominators stay fixed.
+The reported 89.4% is the ahead contribution divided by total C−F, not a
+fraction of cases. A finite difference checks each derivative. The second
+derivative for an updated non-pass is `−ln(2) × (mark−q)² × r × (1−r)`
+where r is the updated conditional near probability. Passes contribute zero.
+
 ## Credit and limits
 
 - [S148M](../../SOURCES.md#s148m-norwegian-minute-records): Saana Isojunno
