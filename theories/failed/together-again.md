@@ -22,7 +22,7 @@
 | Within 120 s | 55 | 28.2 | .0005 |
 | Only 60 to 120 s (after the score) | 36 | 14.4 | .0005 |
 
-**The miss counts.** If a companion due within 15 minutes joined in 10% of cases, the test would have found it in 99% of tries. In Dominica 6 of 37 late departures were joint.
+**The miss counts.** If a companion due within 15 minutes joined in 10% of cases, the test would have found it in 99% of tries. That figure takes the clocks as exact and lets the companion join within 30 seconds. A clock error could hide joint departures, see below. In Dominica 6 of 37 late departures were joint.
 
 ## Attempts to turn it round
 
