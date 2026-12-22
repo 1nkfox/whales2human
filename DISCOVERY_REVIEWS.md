@@ -2027,3 +2027,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22, [#1269](https://github.com/DenisSergeevitch/whales2human/pull/1269). No discovery changed. [Peak placement](theories/failed/peak-placement.md) missed the minimum gain over B's history. No progress check changed.*
+
+*Reviewed 2026-12-22 in [#1325](https://github.com/DenisSergeevitch/whales2human/pull/1325). No discovery changed. [Before the final click](theories/current/before-final.md) had only one later start just after the ending. The overlap checks do not establish preparation or revise the paired changes in [W03](discoveries/paired-starts.md).*
