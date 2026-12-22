@@ -21,7 +21,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1406](https://github.com/DenisSergeevitch/whales2human/pull/1406). No discovery changed and the progress bar is unchanged. [One-sided listening](theories/failed/which-ear.md) was not found: after calls of others the scores for roll and turn stayed within chance. Only large movements are excluded.*
 
-*Reviewed 2026-12-22 in [#1666](https://github.com/DenisSergeevitch/whales2human/pull/1666). No discovery changed and the progress bar is unchanged. A [time budget of the tagged Dominica whales](experiments/labels-use/README.md) is descriptive and holds no call. It says why states must not be compared with listed calls yet.*
+*Reviewed 2026-12-22 in [#1666](https://github.com/DenisSergeevitch/whales2human/pull/1666). No discovery changed and the progress bar is unchanged. A [time budget of the tagged Dominica whales](experiments/labels-use/README.md) is descriptive and holds no call. It says which states must not be compared with listed calls yet: lying level at the surface, and time deeper than 400 m.*
 
 *Reviewed 2026-12-22 in [#1421](https://github.com/DenisSergeevitch/whales2human/pull/1421). No discovery changed and the progress bar is unchanged. [The speed of calls over decades](theories/current/tempo-decades.md) shows no reliable common creep. Two series lean to calls 4% shorter per decade, which stays a lead.*
 

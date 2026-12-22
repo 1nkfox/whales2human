@@ -2,7 +2,7 @@
 
 2026-12-22 · descriptive · @yesetsissenov with Claude Code (Opus 5.6) · [#1666](https://github.com/DenisSergeevitch/whales2human/pull/1666) · a worked example for the [behaviour labels of #1632](https://github.com/DenisSergeevitch/whales2human/pull/1632)
 
-**Off Dominica a tagged whale spent about two thirds of its time in deep dives, a quarter at the surface and 4% resting upright.** The dive cycle matches the one published for other seas. The budget needs no call and no test on held-out dates. **It must not be set against the calls listed in the tag tables:** [near the surface those tables miss most calls](#do-not-relate-this-to-calls).
+**Off Dominica a tagged whale spent about two thirds of its time in deep dives, a quarter at the surface and 4% resting upright.** The dive cycle matches the one published for other seas. The budget needs no call and no test on held-out dates. **It must not be set against the calls listed in the tag tables:** [within half a metre of the surface those tables miss most calls](#do-not-relate-this-to-calls).
 
 ![Share of time in deep dives, upright rest, level at the surface and without label, for 18 whales](budget.png)
 
@@ -87,19 +87,34 @@ Share of time, mean over the same 18 whales, if hours the card warns about are l
 | + after release (whole files) | 240.1 | 4.5% | 21.0% | **17.3%** | **53.5%** |
 
 - **A mean hides it, a single whale does not.** Before 106a was on a whale, the rules see 1.6 hours of "upright rest" in a recorder standing upright on the boat or pole. FRUIT would go from no rest to 19%.
-- **After release** 59 hours of floating tags look like whales at the surface. The table of #1632 already leaves out these and the hours before attachment. Files from the archive hold both.
+- **After release** the files hold 59 hours of tags off the whale. The rules label 50.5 of them as time at the surface (41.5 without a label, 8.2 level, 0.8 upright rest), 0.4 as shallow and **8.1 as deep dives** (0.5 descent, 6.3 bottom, 1.3 ascent). The table of #1632 already leaves out these and the hours before attachment. Files from the archive hold both.
 - **The mark for moved tags can also hurt.** 090c keeps 2.1 valid hours without one deep dive. Over all its hours it is 64% in deep dives. So take depth-only shares from all hours on the whale, as in the first half of the budget table. Use valid hours only where posture matters: rest, level, and the parts of a dive.
 
 ## Do not relate this to calls
 
-The obvious next step is calls per hour in each state. **With the public tag tables the answer can be wrong by a factor of ten.**
+The obvious next step is calls per hour in each state. **With the public tag tables the answer can be wrong by a factor of ten for the time spent within half a metre of the surface**, and calls made deeper than 400 m are missing altogether. *Corrected 22 December 2026 after review: the first version put upright rest among the states hit hardest. It is not.*
 
-- [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) compared two tags. A tag at the surface lists 14 of 147 calls that the other lists, at 5 to 50 m 350 of 359. A whale that calls equally everywhere would seem to call **ten times less** at the surface.
-- Whole exchanges are missing: 6 of 8 at the surface have no listed call. So this is no random thinning that more hours would average out.
+- [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) compared two tags. A tag at 0 to 0.5 m lists 14 of 147 calls that the other lists. From 0.5 to 2 m it is 9 of 12, too few to say much, at 2 to 5 m 52 of 55 and at 5 to 50 m 350 of 359. Deeper than 400 m it is 0 of 54. A whale that calls equally everywhere would seem to call **ten times less** at 0 to 0.5 m.
+- Whole exchanges are missing: 6 of 8 with the tag above 2 m have no listed call. So this is no random thinning that more hours would average out.
 - [Our #1630](https://github.com/DenisSergeevitch/whales2human/pull/1630) shows what follows: a test of "calls come after leaving the surface" passes in about 80% of planted worlds with equal calling.
-- Rest and lying level happen at the surface or just under it, so this hits the most interesting states hardest.
 
-**What a correction needs.** For each state, the chance *p* that a call there is listed, measured on a second tag that is under water at the time. Then divide the listed calls per hour by *p*, or put log *p* + log hours into a count model as an offset. *p* must be estimated per exchange, with whole dates drawn again, and its error carried along. Today *p* near the surface rests on 8 exchanges from one or two dates, and no *p* exists for upright rest. That is not enough. The clean way is to mark the sound of the surface hours again.
+So it matters how deep the tag is in each state. Share of valid time by raw depth, which #1487 used ([numbers](state_depth.txt), also for corrected depth and by whale):
+
+| State | Hours | Median of tags | 0 to 0.5 m | 0.5 to 5 m | 5 to 50 m | Deeper |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Upright rest | 7.1 | 11 m | 0% | 0.4% | **97%** | 3% |
+| Level at the surface | 32.1 | 0.1 m | **85%** | 13% | 2% | 0% |
+| Surface, no label | 4.9 | 0.4 m | 50% | 42% | 7% | 0% |
+| Shallow, no label | 7.0 | 15 m | 0% | 0.6% | 86% | 13% |
+| Descent | 20.1 | 396 m | 0% | 0% | 6% | 94% |
+| Bottom | 56.4 | 688 m | 0% | 0% | 0% | 100% |
+| Ascent | 16.1 | 349 m | 0% | 0% | 8% | 92% |
+
+- **Lying level is hit hardest**, and the unlabelled time at the surface by half. A comparison with these two states is not safe.
+- **Upright rest is not hit by the surface loss.** It happens at depths where about 97% of calls are listed. What limits it is its small amount, 7.1 hours on seven whales.
+- **Bottom is hit from below**, and descent and ascent in part.
+
+**What a correction needs.** For each state, the chance *p* that a call there is listed, measured on a second tag that is under water at the time. Then divide the listed calls per hour by *p*, or put log *p* + log hours into a count model as an offset. *p* must be estimated per exchange, with whole dates drawn again, and its error carried along. Today *p* near the surface rests on 8 exchanges from one or two dates. That is not enough. The clean way is to mark the sound of the surface hours again.
 
 ## Limits
 
