@@ -29,6 +29,16 @@ python3 -I experiments/louder/hawaii_check.py experiments/hawaii-codas.csv
 
 It gives +0.11 dB with one-sided p 0.4574, in less than a minute.
 
+**Calls credited to two whales.** `double.py` finds the nine codas that the sheets of sw140a and sw140b both give to their own wearer and leaves both copies out. The page uses these figures (`results/double/`):
+
+```sh
+python3 -I experiments/louder/double.py "$D/PILOT" "$D/pilot.csv" "$D/pilot-once.csv"
+python3 -I experiments/louder/score.py "$D/pilot-once.csv" --real
+python3 -I experiments/louder/check.py "$D/pilot-once.csv"
+```
+
+Expect 18 copies and +1.07 dB with p 0.2701 in the pilot, +1.15 dB with p 0.2558 together. `--as-others` keeps them as calls of another whale.
+
 For all together join the two tables under one header. The tables of levels are not published, because they hold call times of S04, whose terms are not stated. Ours have SHA-256 `3193ffca7a79c1dca62e92f7ca0e624d3f2aee05b884a8489c5276bdbb25f21f` (pilot) and `602be13b942f60ea5fe6722cb4173532c41e64a43e16f5338a56691c519020c6` (new).
 
-Expect +1.31 dB with p 0.2005 in the pilot and +0.57 dB with one-sided p 0.3727 on the new files. Measuring takes a few seconds and each score one to two minutes.
+Before that correction expect +1.31 dB with p 0.2005 in the pilot and +0.57 dB with one-sided p 0.3727 on the new files. Measuring takes a few seconds and each score one to two minutes.
