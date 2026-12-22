@@ -10,6 +10,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1742](https://github.com/DenisSergeevitch/whales2human/pull/1742). No discovery changed and the progress bar is unchanged. [A clan's calls near strangers](theories/current/near-strangers.md) are not more typical of the clan. A difference in manner the other way passed its limit but is not shown among calls of one type.*
 
+*Reviewed 2026-12-22 in [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767). No discovery changed and the progress bar is unchanged. [A late click before a pause](theories/current/late-click.md) of hunting whales held in one new sperm whale as predicted and is undecided in dolphins. Pauses announced by a late click and abrupt pauses differ at the bottom of the dive. The planned forecast is undecided, and no listener is involved.*
+
 *Reviewed 2026-12-22 in [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621). No discovery changed and the progress bar is unchanged. [Rest in step](theories/current/asleep.md) is an exploratory finding on movement, with no call involved. The planned test on a third whale gave no answer.*
 
 *Reviewed 2026-12-22 in [#1685](https://github.com/DenisSergeevitch/whales2human/pull/1685), revised after a review by @RenatBogdanov: shuffle bands are no longer called intervals, the mixing of the shuffle is checked, and the claim is limited to these seven clans. No discovery changed and the progress bar is unchanged. [Calls of one clan](theories/current/contrast.md) resemble each other more than chance in the Pacific. Exploratory, one ocean.*
