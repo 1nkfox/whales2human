@@ -673,3 +673,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#569](https://github.com/DenisSergeevitch/whales2human/pull/569). No discovery changed. [T-569](theories/failed/reciprocal.md) lost to prior timing on spent dates and leaves the W03 paired starts unchanged.*
 
+2026-12-21 · [#570](https://github.com/DenisSergeevitch/whales2human/pull/570) · No discovery changed. The [peak order forecast](theories/failed/peak-order.md) lost on three reused pairs and passes no listener check.
+

@@ -13472,3 +13472,29 @@ scorer runs in about 45 min with two processes (the centred jackknife refits eac
 
 [T-569 plan](reciprocal-plan.md) · [Replay and independent check](../theories/failed/reciprocal.md#replay). Expect 303 marked overlaps in 851 windows on 13 spent S01 dates.
 
+## T-570 Peak order
+
+[Plan](peak-order-plan.md) · [Results](../theories/failed/peak-order.md) ·
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags). From the repository
+root with Python 3.12.8 and curl, use an external temporary directory.
+
+```sh
+work=$(mktemp -d)
+python3 -m venv "$work/env"
+. "$work/env/bin/activate"
+python3 -m pip install numpy==2.3.5 pandas==2.3.3 rdata==1.1.0
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$work/Supplementary_data.Rdata"
+python3 -I experiments/peak_order.py "$work/Supplementary_data.Rdata" > "$work/cases.csv"
+python3 -I experiments/peak_recount.py "$work/Supplementary_data.Rdata" "$work/cases.csv"
+```
+
+Both scripts check SHA-256. POSIX warnings are expected for numeric
+Unix seconds. Standard error gives exclusions by donor and recipient,
+zero and marked outcomes, ties, earliest positives and restricted counts.
+Matrix rows are pairs in report order then mean. Columns are history
+error, gain, three shifted gains, earliest gain and restricted gain.
+Expect .167085 and −.000570 first in the mean row. CSV includes all
+3,892 forecasts with mtab row names and adjusted misses. Recount checks
+both orders and prints counts, misses, gains and omission means. No
+manual labeling. Keep the data and CSV outside the repository.
+
