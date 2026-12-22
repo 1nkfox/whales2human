@@ -100,6 +100,26 @@ also failed to improve a separate wearer forecast on later dates.
 The joint change question needs a forecast before the second start,
 with recent tempo and sound arrival checked on new localized pairs.
 
+## Can one return settle several forecasts?
+
+Yes. In [#255](https://github.com/DenisSergeevitch/whales2human/pull/255)
+the forecast estimates the chance that no other role starts a marked call
+within ten seconds of cue end. On 2016-04-12 line 3096 settles both
+3094 and 3095. [@aumkara's #1300](https://github.com/DenisSergeevitch/whales2human/pull/1300)
+[reconstructed 281 forecasts](../../experiments/floor-windows.md).
+In 143 windows a later scored cue itself supplies a return. Holding
+the scored starts fixed, all 1,000 independent baseline simulations
+contradict at least one such return.
+
+Adding the caller's recent count improved the mean Brier score by
+.002558. The planned tail was .02797 against .0125. Among the largest
+sets of disjoint windows, gain ranges from −.005472 to +.012586.
+These bounds use outcomes. The transfer remains inconclusive.
+The [elapsed time check](../failed/identified-floor.md#audit-after-scoring)
+also cautions against attributing the gain to a listener. On new
+recordings, track elapsed coverage and simulate sequences of starts
+so one return counts in every window it reaches.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
@@ -159,6 +179,13 @@ and measure when each was recognizable.
 The [two-clock power check](phase-clock.md) asks a different question
 after the second click. On seven reused dates, the two periods limit a
 test of which cycle contains the next wearer start.
+
+## Does 7i have a shared opening?
+
+The [7i comparison](../failed/seven-ending.md) found no advantage
+for the last two intervals in matching a catalogue ID. Only one pair
+shared two dates, leaving too little evidence to test whether the
+opening tracks a shared rhythm.
 
 ## Which number gets its own category?
 
