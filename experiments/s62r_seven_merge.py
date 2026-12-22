@@ -84,17 +84,20 @@ def reliable(ms, rate):
 
 def split_test(ms, rate, k):
     """Block split after click k (1-based count k in A). Returns dict with IPI/level parts."""
+    # Amendment 1: rank partitions by mean single-click IPI and mean level.
     n = len(ms)
     idx = range(n)
     block = tuple(range(k))
+    single = [subset_ipi([m], rate)[0] for m in ms]
     ipi_stat, lev_stat = {}, {}
     for S in itertools.combinations(idx, k):
         Sc = tuple(i for i in idx if i not in S)
-        a = subset_ipi([ms[i] for i in S], rate)[0]
-        b = subset_ipi([ms[i] for i in Sc], rate)[0]
-        ipi_stat[S] = abs(a - b) if a is not None and b is not None else None
-        la = float(np.median([ms[i]["level"] for i in S]))
-        lb = float(np.median([ms[i]["level"] for i in Sc]))
+        a = [single[i] for i in S]
+        b = [single[i] for i in Sc]
+        ipi_stat[S] = (abs(float(np.mean(a)) - float(np.mean(b)))
+                       if None not in a and None not in b else None)
+        la = float(np.mean([ms[i]["level"] for i in S]))
+        lb = float(np.mean([ms[i]["level"] for i in Sc]))
         lev_stat[S] = abs(la - lb)
     okA, ipiA = reliable(ms[:k], rate)
     okB, ipiB = reliable(ms[k:], rate)
