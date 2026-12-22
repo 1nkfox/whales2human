@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-1487 · A tag at the surface misses most calls](deaf-surface.md) | The table of a tag at 0 to 0.5 m lists 7% of the calls that a second tag lists, against 92 to 96% at 2 to 200 m. This made a false link of calls and movement with p = .0001. Leave surface moments out of both sides of a comparison. |
+| [T-1487 · A tag at the surface misses most calls](deaf-surface.md) | The table of a tag at 0 to 0.5 m lists 10% of the calls that a second tag lists, against 95 to 97% at 2 to 200 m. This made a false link of calls and movement with p = .0001. Leave surface moments out of both sides of a comparison. |
 | [T-1388 · The last gap of a call](last-gap.md) | Slow endings are loosely tied to the opening in two seas. Separately, in Dominica calls without a slow ending the last gap stays alike within one caller for seconds. Find slow endings with known callers. |
 | [T-1374 · An inner clock in calls](inner-clock.md) | No clock. Long even calls hold one speed, and a slow last gap in the Pacific is only weakly tied to the opening. Test what sets that last gap. |
 | [T-1401 · A shared hunting depth](shared-layer.md) | Pairs tagged on one day in warm water, several kilometres apart. Pairs taken as companions agree (+.36, p .015), apart it is not shown (+.10, p .30), and 7 pairs apart are too few to tell. For two companion pairs nothing shows they were near. |
