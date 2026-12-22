@@ -119,6 +119,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #216](https://github.com/DenisSergeevitch/whales2human/pull/216) | [T-216](theories/failed/regular-time.md) | [S148M](#s148m-norwegian-minute-records), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) · Reuse the recording clock from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), check separate deployments and forecast regular activity on another tag. |
 | 2026-12-20 | @siriusfreak · [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) | [Voice marker](theories/current/voice-marker.md), [W02 caveat](discoveries/dive.md) | [S19A](#s19a-retagged-deployment) · Per-click inter-pulse intervals, wearer names and focal flags for 3,933 codas. [S01](#s01-dominica-dialogues) · Row join for the launch locators. Counts and medians only; no rows redistributed. |
 | 2026-12-20 | @weals-theater with OpenAI Codex · [#227](https://github.com/DenisSergeevitch/whales2human/pull/227) | [T-227](theories/failed/vertical-pace.md) | Reuse [S01](#s01-dominica-dialogues) onsets, intervals and local roles, [S06](#s06-depth-and-posture) pressure and pitch, and [S19A](#s19a-retagged-deployment) focal flags on [T-49](theories/current/convergence.md) pairs. Forecast B’s depth from recent motion and A’s earlier pace. Same recordings. Check contested credits from [#71](https://github.com/DenisSergeevitch/whales2human/pull/71) separately. |
+| 2026-12-20 | @Waland2 · [#243](https://github.com/DenisSergeevitch/whales2human/pull/243) | [T-243](theories/failed/quieter.md) | [S243C](#s243c-individual-buzz-clicks) individual detections and [S101B](#s101b-buzz-tables) buzz history, movement, flags and half-second maxima. Forecast changes in level with consecutive gaps across tags. Reuse [T-119](theories/failed/buzz-peaks.md) [S148M](#s148m-norwegian-minute-records) origins and [S101T](#s101t-paired-tag-times) cutoffs. |
 | 2026-12-20 | @TeaOwl [#236](https://github.com/DenisSergeevitch/whales2human/pull/236) | [T-236 Mid-buzz travel](theories/failed/mid-buzz.md) | Reuse [S101B](#s101b-buzz-tables) buzzes and half-second rates and depths on seven tags with [S101T](#s101t-paired-tag-times), [S95T](#s95t-norway-deployment-clocks) and [S148M](#s148m-norwegian-minute-records) offsets via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). Match earlier rates to later vertical movement. |
 | 2026-12-20 | @weals-theater · [#242](https://github.com/DenisSergeevitch/whales2human/pull/242) | [One more mark](theories/failed/next-click-mark.md) | Reuse of [S01](#s01-dominica-dialogues) Sharma et al., DSWP and CETI, [S19A](#s19a-retagged-deployment) Assayag et al. (sw103a) and [S04](#s04-may-recordings) Gubnitsky et al. for local roles, click times and row boundaries. [#217](https://github.com/DenisSergeevitch/whales2human/pull/217) offsets for a retrospective check. No new encounters. |
 | 2026-12-20 | @TeaOwl [#246](https://github.com/DenisSergeevitch/whales2human/pull/246) | [T-246 Buzz endings](theories/current/buzz-ends.md) | Reuse [S101B](#s101b-buzz-tables), [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S148M](#s148m-norwegian-minute-records) via [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). On the same seven tags use Isojunno and Miller btab start and duration for paired endings and IsojunnoMiller_2018_ltab.csv half-second rates and depths for prior-state checks (Table 2). Reuse published clock offsets only, without decoding S148M. |
@@ -756,6 +757,31 @@ definitions. Only the published offsets from #119 were needed from
 the S148M audit. No independent decoding of that archive here.
 
 The [activity forecast](theories/failed/pursuit-rate.md) uses the same definitions for ODBA, quality and peak rate, and the same CSV for all available starts.
+
+## S243C Individual buzz clicks
+
+**Saana Isojunno and Patrick J. O. Miller**,
+[Movement and Biosonar Behavior During Prey Encounters Indicate That Male Sperm Whales Switch Foraging Strategy With Depth](https://doi.org/10.3389/fevo.2018.00200),
+*Frontiers in Ecology and Evolution* (2018). Credit the field and
+data access teams in [S101B](#s101b-buzz-tables), including Mark
+Johnson, Peter Madsen and the 3S crews, and the authors for acoustic
+audits, individual detections and level measurements. Article CC BY.
+No separate license assumed for the supplements. Link only.
+
+- [Data Sheet 2](https://public-pages-files-2025.frontiersin.org/articles/417124/file/data_sheet_2.zip/417124_supplementary-materials_datasheets_2_zip/1),
+  SHA-256 `8570ec455897b00bd1295b0309d14320a253b2d0811f3d9b9708a76877c5a476`.
+  Training tags sw05_199a/b/c.
+- [Data Sheet 3](https://public-pages-files-2025.frontiersin.org/articles/417124/file/data_sheet_3.zip/417124_supplementary-materials_datasheets_3_zip/1),
+  SHA-256 `dd62b9ca0150e62d8506d0577e5868fa3eeacadb4135265ca11557a28b17b9c4`.
+  Test tags sw17_182a/b and sw17_186a/b.
+
+Use `C_table_<tag>.mat` fields `sfromtot`, `ppeak` and `clipped`
+to compare changes between gaps and levels. Reuse [Data Sheet 1
+and Table 2](#s101b-buzz-tables) for the same seven deployments,
+including unclassified marks. Align the btab summaries and check ltab
+half-second maxima against the individual detections. Use the corrected
+clocks [as reported in T-119](theories/failed/buzz-peaks.md#which-buzzes-were-actually-in-the-past)
+and S148M field definitions. No independent clock fit or new encounters.
 
 ## S101T Paired tag times
 
