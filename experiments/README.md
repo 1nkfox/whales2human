@@ -38697,3 +38697,18 @@ right slope of 1/3. Keep the original inputs outside the repository.
 
 [Two additional checks](../theories/failed/gap-size-checks.md) · [Complete replay](gap-size/README.md#complete-replay-including-both-follow-ups).
 
+## Day talk
+
+[Result](../theories/failed/day-talk.md) · [Plan](day-talk/plan.md) · [Expected output](day-talk/output.txt) · [Hashes](day-talk/inputs.sha256).
+Needs two public files in `$D`, outside the repository. Python 3.13, numpy 2.5.3. No manual steps, seconds each. The scorer checks the SHA-256.
+
+```sh
+curl -fsSo "$D/codas.csv" https://raw.githubusercontent.com/Project-CETI/galapagos-spectral-properties/f573b83c54e771adf37248698f33a1b8e66a15ed/codasp.galapagos.20260423.csv
+curl -fsSo "$D/states.csv" https://raw.githubusercontent.com/anaeguiguren/SpermWhales_Fear/b0f9a9f638680af946a1e3c9b7933016a9f0c66c/Data/Processed_Data/summary_5min_behavioural_state.csv
+python3 -I experiments/day-talk/day_talk.py "$D/codas.csv" "$D/states.csv" --plan
+python3 -I experiments/day-talk/day_talk.py "$D/codas.csv" "$D/states.csv"
+python3 -B experiments/day-talk/checks.py "$D/codas.csv" "$D/states.csv"
+python3 -I experiments/day-talk/recount.py "$D/codas.csv" "$D/states.csv"
+```
+
+Expect p .6335 on 21 days and .1269 on 15. The recount deals its own chance and gives .637 and .114.

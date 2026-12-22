@@ -2542,3 +2542,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
 
+*Reviewed 2026-12-22 in [#1655](https://github.com/DenisSergeevitch/whales2human/pull/1655). No discovery changed. [Day talk](theories/failed/day-talk.md) compares the form of a day's codas off the Galápagos with what people saw the group do. No link on the same day (p = .63, a strong one is unlikely) and an undecided forecast for the next day (p = .13). No progress check moves.*
