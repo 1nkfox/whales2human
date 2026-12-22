@@ -622,3 +622,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#342](https://github.com/DenisSergeevitch/whales2human/pull/342) by @ildarshidullin-png. No discovery changed. [T-342](theories/current/sonar-restart.md) · Four usable cues do not resolve the post-sonar forecast. The published findings concern different endpoints.*
 
+*Reviewed 2026-12-20 in [PR #344](https://github.com/DenisSergeevitch/whales2human/pull/344). No discovery changed. The [measured-distance check](theories/failed/measured-companion.md) changes the companion order in a reused trio but does not rescue the prediction.*
+
