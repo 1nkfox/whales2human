@@ -135,7 +135,7 @@ def select(day, records, histories_by_tag, shift, veto, audit):
     return cases
 
 
-def contrast(cases, mode, rotations):
+def contrast(cases, mode, rotations=False, *, quiet=False):
     groups = defaultdict(list)
     own = mode == "own"
     for case in cases:
@@ -171,6 +171,8 @@ def contrast(cases, mode, rotations):
                            for k in range(size)])
 
     rates = [1000 * value / weight for value in weighted]
+    if quiet:
+        return rates, weight
     print(mode, "late", totals["hits"], "/", totals["late"],
           "on time", totals["other_hits"], "/", totals["other"],
           "unmatched", sum(map(len, groups.values())) - len(matched),
@@ -189,10 +191,28 @@ def summarize(rates, mode):
     return average
 
 
+def split_clock(day, cases, shift, by_delay):
+    """Post hoc check in clock.md. Reuse the two shifted samples."""
+    for position, letter in enumerate(PAIRS[day][0]):
+        tag = day + letter
+        delay = 2 - shift if position == 1 else 2 + shift
+        rows = [r for r in cases if r.cell[1] == tag]
+        rates, weight = contrast(rows, "cross", quiet=True)
+        print(tag, "B, cutoff", delay, "gain", round(rates[0]-rates[1], 6))
+        by_delay[delay][day].append((rates, weight))
+
+
+def pool_directions(directions):
+    total = sum(weight for _, weight in directions)
+    return [sum(rates[k] * weight for rates, weight in directions) / total
+            for k in (0, 1)]
+
+
 def main(source, output):
     records = read(source)
     history = {tag: list(histories(marks)) for tag, marks in records.items()}
     reference = {}
+    by_delay = {delay: defaultdict(list) for delay in (0, 4)}
     with output.open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow("day receiver a_row b_row a_late b_late pause cross own".split())
@@ -215,10 +235,12 @@ def main(source, output):
                 rates, cross, shifts = contrast(cases, "cross", primary)
                 scores["cross"].append(rates)
                 rotations.extend(shifts)
+                if shift:
+                    split_clock(day, cases, shift, by_delay)
                 if primary:
-                    rates, own, _ = contrast(cases, "own", False)
+                    rates, own, _ = contrast(cases, "own")
                     scores["own"].append(rates)
-                    scores["on-time B"].append(contrast(cases, "on-time B", False)[0])
+                    scores["on-time B"].append(contrast(cases, "on-time B")[0])
                     for r in cases:
                         writer.writerow([day, r.cell[1], r.a_row, r.b_row, int(r.a_late),
                                          int(r.b_late), int(r.pause), int(r.b_row in cross),
@@ -233,6 +255,8 @@ def main(source, output):
                     draw = sum(cell[rng.randrange(len(cell))] for cell in rotations) / len(PAIRS)
                     tail += round(draw, 8) >= round(observed, 8)
                 print("rotation tail", tail / 1000)
+    for delay, groups in by_delay.items():
+        summarize([pool_directions(groups[day]) for day in PAIRS], f"cutoff {delay}")
 
 
 if __name__ == "__main__":
