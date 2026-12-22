@@ -110,9 +110,9 @@ inside longer rows. The other two share one incomplete row. Compare
 [both stretches](../../experiments/w01-overlap.md#where-a-marked-ending-falls-inside-a-longer-row)
 against continuous sound before deciding where to cut.
 
-The matched results agree closely. For all 51 matched forecasts in
-@siriusfreak's [#78](https://github.com/DenisSergeevitch/whales2human/pull/78),
-the target click times agree with the original through the end within
+@siriusfreak's [#78](https://github.com/DenisSergeevitch/whales2human/pull/78)
+was still open on 2026-12-22. In each of its 51 matched forecasts,
+all click times in the target call agree with the original within
 1 ms. In 48, every comparison call agrees too. Counting both tables
 together would count most of the same evidence twice.
 
