@@ -336,3 +336,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#150](https://github.com/DenisSergeevitch/whales2human/pull/150). No discovery changed. After [correcting both clocks](theories/current/peak-position.md#recording-origins), the cue lost to rotations on both pairs. The gain fell short of two points per pair.*
 
+*Reviewed 2026-12-21 in [#153](https://github.com/DenisSergeevitch/whales2human/pull/153). No discovery changed. After the clock correction, the [pause forecast](theories/failed/buzz-pause.md) increased error on one date and changed no decision on either date.*
+

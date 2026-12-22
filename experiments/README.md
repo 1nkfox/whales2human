@@ -4474,6 +4474,43 @@ B, A and next B source rows (header = 1), period and delay in ms, two
 densities per ms, gain in bits, potential copy and third-click accuracy.
 A negative gain is a miss. No manual reassignment. Tested on Python 3.13.14.
 
+## Buzz pauses
+
+[T-153](../theories/failed/buzz-pause.md) uses
+[Isojunno and Miller](../SOURCES.md#s101b-buzz-tables), Data Sheet 1.
+Use the recording starts from [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+The [plan](buzz-pause-plan.md#clock-correction-after-review-2026-12-21)
+records the changes to [Teloni et al.](../SOURCES.md#s95t-norway-deployment-clocks)
+and [Lam et al.](../SOURCES.md#s101t-paired-tag-times) attachment times.
+The script includes the corrected values. To verify the seven starts,
+run the [T-119 clock check](#buzz-peaks-and-pitch) through the
+`buzz_clock_check.py` command. No manual matching is needed.
+Use a new external directory
+from the repository root. Tested with Python 3.14.7 and NumPy 2.5.5.
+
+```sh
+D="$(mktemp -d)"
+curl -fLsS 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/feed.zip"
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5
+"$D/env/bin/python" -I experiments/buzz_pause.py "$D/feed.zip" --details
+"$D/env/bin/python" -I experiments/buzz_pause.py "$D/feed.zip" --test --details
+```
+
+[buzz_pause.py](buzz_pause.py) checks the ZIP hash and reads only
+the buzz CSV. The first run fits on 199. The second repeats that fit
+and scores 182 and 186. At zero clock shift expect 251, 50 and 72 cases.
+Context minus updated Brier error is −.00412847, −.01125835 and
++.01819654. Rotation counts are 121/143 and 139/240. The fixed increase
+gives .47356672 and .51195704 on the test dates. At .50 neither
+date changes any decisions. Check that `sw17_182a_31` uses
+`sw17_182b_28` and `sw17_182a_32` uses `sw17_182b_29`. H uses B history,
+C adds context and F adds A's rate change. Each `case` line gives
+the four source keys, change sign, short pause flag, H, C, F and the
+two squared errors. Each `skip` gives the first reason for exclusion.
+Omit `--details` for totals only. No raw audio check is possible from
+this file.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
