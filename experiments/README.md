@@ -4852,6 +4852,30 @@ probabilities, losses and the clarity check. Equal-date loss is 0.167958
 at baseline, 0.168675 with the flag and 0.175879 after rotation.
 No manual labeling is needed.
 
+## Paired spectra and turns
+
+[T-293 and the individual cases](../theories/current/paired-turns.md) · [Plan and dated Git history](paired-turns-plan.md) · [Analysis](paired_turns.py)
+
+Use the original bytes with the names below. Run outside any optimized Python mode. Tested on Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) under `$D/S01` as in [Start with one file](#start-with-one-file).
+- [S06](../SOURCES.md#s06-depth-and-posture) under `$D/S06`. Use both `sw14_119{a,b}prh10.mat`, all three `sw15_078{a,b,c}prh10.mat` and both `sw15_090{a,b}prh10.mat`. The script reads [the repository checksums](inputs.sha256).
+- Save the [S19A table](../SOURCES.md#s19a-retagged-deployment) as `$D/dswp-2014-2016-retagged-maor-2025.csv`, [S58B](../SOURCES.md#s58b-spectral-labels) as `$D/codasp.csv` and [S293P](../SOURCES.md#s293p-paired-click-spectra) as `$D/clickspec.csv`. Their checksums are in the script.
+
+```sh
+python3 -IB experiments/paired_turns.py "$D" "$D/paired-results"
+```
+
+**Expected.** Find 40 and 11 unique onset pairs, 37 and 8 verified matches in date order. Of 25 local transitions at 20 ms, none changes forward-axis separation by 30°. Full relative rotation gives 0/2 reversals at ≥30° vs 2/10 at ≤10°. For all same-segment comparisons, expect 12/31 vs 11/26. The three-tag audit gives five candidate starts, zero spectra and a 56.21° turn on 078c.
+
+**Clocks and joins.** Link by `codaNUM2018` to `codanum`. Start with 59/54 and 141/40 rows with spectral records. Of these, 7115 and 7184 have five spectra for six marks. Keep them in the onset search. Neither survives matching. Use local `TsTo`, requiring A minus B within half a second of 1,870 or 1,450 s respectively. The offsets come from earlier alignment, include travel and drift, and disagree with the March attachment fields by an hour. Repeat at each offset displaced ±1 through ±10 s. Retain one-to-one candidates before checking counts and gaps. Check S01 for any other click within 2 ms on either tag. Missing hand labels and uncertain automated labels are unscorable. Read `handv`, `autovbycoda` and `codatype` from S58B. The candidate Figure S10 subset is a manual cross-reference, 8516–8532 with 8610–8626 in sequence (8 clicks, fourteen fives, two sevens). The block has 92 clicks.
+
+**Outputs.** `pairs.csv` records IDs, seconds, largest same-event gap error, closest competing click, labels, signs and median differences for half-open bands in kHz. `transitions.csv` includes all adjacent matches plus any additional nearest same-type neighbors within 120 s. `within.csv` compares all same-type, same-segment events up to 120 s. Filter on `local` and `same_type` for the primary series, and on `gap_ms` ≤20 for rhythm in both files. Use the larger elapsed time on the two clocks. Counts print as raw reversals / those clearing 100 Hz / those clearing 234.375 Hz / opportunities. The margin is the smaller absolute difference.
+
+**Motion.** Assume sensor sample zero at local zero. Use the five 10 Hz samples strictly before each onset. Normalize the mean forward vector from heading and pitch in radians. `change` measures absolute change in the angle between the two forward vectors. Check each vector against the wearer-frame accelerometer and magnetometer. For `rotation`, use those sensors to build local frames, average the five matrices and take the closest proper rotation by singular value decomposition. Compare B in A's frame across starts using the rotation angle from the matrix trace. Repeat 30 s earlier and with shifts of −2 to +2 s by 0.1 s per tag, independently but fixed across the two starts (1,681 combinations). Require complete finite windows. The 21 unusable ticks on 078b are outside the scored windows.
+
+**Three tags.** `trio.csv` revisits five previously identified S01 triples. A 10 ms window over pairwise onset differences gave the densest A/B and B/C clusters. Intersecting on B and taking median differences to C gave 2,466.8866 and 1,242.6157 s. Reuse these offsets and require ≤5 ms spread across all three adjusted starts. Check S19A for corresponding starts or internal clicks within 10 µs. The final start corresponds to click seven in 6389 and 6412. The alignment was chosen on the same recordings. Do not extrapolate it to source localization or use an absent mark to infer silence.
+
 ## T-199 Trio choice
 
 Use a Python environment with NumPy, Pillow and pypdf (tested with
