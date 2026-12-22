@@ -259,6 +259,115 @@ def audit(bank,dev,test,detail=True):
                     assert sum(abs(z.v.d-z.p.d)<abs(z.v.d-z.f.d) for z in rows)==84
 
 
+def split_delta(rows):
+    (x,y),_ = matrices(rows,rows,5)
+    for lag in (0,10,50):
+        for rank in (0,1,2):
+            def partial(r):
+                if rank==0:
+                    count = 1
+                else:
+                    t = r.f.start+sum(r.f.gaps[:rank-1])-lag*SEC//1000
+                    count = sum(r.v.start+sum(r.v.gaps[:i])<t for i in range(1,len(r.v.gaps)+1))
+                return (sum(r.v.gaps[:count])-sum(r.u.gaps[:count]))/SEC
+            pre = np.array([partial(r) for r in rows])
+            beta = fit(x,np.stack((pre,y-pre),axis=1))
+            components = beta[3]-beta[4]
+            assert abs(sum(components)-delta(rows))<1e-10
+            print('partition',lag,rank,components.round(7).tolist())
+
+
+def selections(bank):
+    from fractions import Fraction
+    original = sample(bank,DEV,'original')
+    old = sample(bank,DEV,('old',4))
+    both = [r for r in original if r in old]
+    switches = [r for r in original+old if r not in both]
+    assert len(both)==163 and len(switches)==5
+    def edges(r):
+        return r.u.line,r.v.line,r.p.line,r.f.line
+    for s in switches:
+        print('change',s.tag,edges(s),'b0 b1 a2 offset',
+              s.u.d/SEC,s.v.d/SEC,(s.f.start-s.v.start)/SEC)
+    cuts = sorted({Fraction(0),Fraction(1)}|{
+        Fraction(r.f.start-r.v.start-r.u.d,r.v.d-r.u.d) for r in switches})
+    assert cuts[0]==0 and cuts[-1]==1
+    for x in sorted(set(cuts+[(u+v)/2 for u,v in zip(cuts,cuts[1:])])):
+        members = [r for r in switches if r.f.start-r.v.start<(1-x)*r.u.d+x*r.v.d]
+        print('fraction',str(x),round(float(x),8),[r.v.line for r in members],
+              round(delta(both+members),8))
+    vals = [delta(both+[r for i,r in enumerate(switches) if mask>>i&1]) for mask in range(32)]
+    print('independent openings',min(vals),max(vals),sum(z>0 for z in vals))
+    for pooled in (original,old):
+        for flag in (1,0):
+            group = [r for r in pooled if (r.v.role=='1')==flag]
+            print('wearer',flag,len(group),delta(group))
+        for shared in (False,True):
+            keys = sorted({i for r in pooled for i in (edges(r) if shared else [r.v.line])})
+            leave = [(delta([r for r in pooled if i not in (edges(r) if shared else [r.v.line])]),i)
+                     for i in keys]
+            print('delete all uses',shared,len(keys),min(leave),max(leave),sum(z>0 for z,i in leave))
+    split_delta(original)
+    split_delta(sample(bank,LATE,'original'))
+
+
+def challenge(root,bank):
+    ids = defaultdict(set)
+    for r in read(root/'S19A/retagged.csv',S19):
+        if r['Focal']=='1.0' and r['IDN']!='9999':
+            ids[r['Tag'][2:5]].add(r['IDN'])
+    train = sample(bank,DEV,'start')
+    for test in (train,sample(bank,LATE,'start')):
+        print('at onset',len(test))
+        def gain_parts(testers,condition):
+            result = []
+            for tag,group,e in testers:
+                hits = np.array([condition(r) for r in group])
+                g = e[:,1]**2-e[:,2]**2
+                result.append([len(group),hits.sum(),g[hits].sum()/len(g),g[~hits].sum()/len(g)])
+            z = np.array(result).sum(axis=0)
+            print('contribution',int(z[1]),(z[2:]/len(result)).round(9).tolist())
+        folds = predictive(train,test,False)
+        gain_parts(folds,lambda r:r.u.count!=r.v.count)
+        gain_parts(folds,lambda r:r.u.count!=r.p.count)
+        for tag,group,e in folds:
+            for r,err in zip(group,e):
+                if r.u.count!=r.p.count or r.v.line in (3232,3901,3906):
+                    print('count mismatch or influential',r.tag,r.v.line,r.u.kind,r.v.kind,
+                          r.u.count,r.p.count,r.v.count,err.round(6).tolist())
+        all_losses = []
+        blocked = []
+        for tag in sorted({z.tag for z in test}):
+            group = [z for z in test if z.tag==tag]
+            known = [z for z in train if z.tag!=tag]
+            (x,y),(a,b) = matrices(known,group,4)
+            count = lambda rows: np.array([(r.u.count-1,r.p.count-r.u.count) for r in rows])
+            def add_counts(m,z):
+                return np.column_stack((m[:,:3],count(z),m[:,3]))
+            xx,aa = add_counts(x,known),add_counts(a,group)
+            losses = []
+            for k in (3,4,5,6):
+                error = b-aa[:,:k]@fit(xx[:,:k],y)
+                losses.append([np.mean(error**2),np.mean(abs(error))])
+            all_losses.append(losses)
+            remain = [z for z in known if ids[z.tag[:3]].isdisjoint(ids[tag[:3]])]
+            _,_,err = predictive(remain,group,False)[0]
+            blocked.append([(err**2).mean(axis=0),abs(err).mean(axis=0)])
+        print('history + count + count difference + past duration',
+              np.mean(all_losses,axis=0).round(9).tolist())
+        print('exclude shared wearers',np.mean(blocked,axis=0).round(9).tolist())
+        for label,valid in [('same count',lambda r:r.u.count==r.p.count),
+                            ('omit 10i',lambda r:r.u.kind!='10i'),
+                            ('valid predictors',lambda r:all(not x.suspect() for x in (r.u,r.p,*r.prior))),
+                            ('valid inputs',lambda r:all(not x.suspect() for x in (r.u,r.p,r.v,*r.prior))),
+                            ('drop earlier 3232',lambda r:r.v.line!=3232),
+                            ('drop later 3906',lambda r:r.v.line!=3906),
+                            ('wearer',lambda r:r.v.role=='1')]:
+            a,b = [[r for r in rows if valid(r)] for rows in (train,test)]
+            print(label,len(a),len(b))
+            score(a,b,False,False)
+
+
 def main(root):
     bank = candidates(dataset(root,False))
     audit(bank,DEV,LATE)
@@ -266,9 +375,15 @@ def main(root):
     fixed = candidates(dataset(root,True))
     for rule in ('original',('old',4),'repeat','start'):
         a,b = [sample(k,DEV,rule) for k in (bank,fixed)]
-        print('REC changes',rule,len(set(a)^set(b)))
-        if set(a)!=set(b):
+        def used(group):
+            return {(r.tag,r.u,r.v,r.p,r.f if rule not in ('start','repeat') else None,r.prior)
+                    for r in group}
+        print('REC changes',rule,len(used(a)^used(b)))
+        if used(a)!=used(b):
             score(b,b,rule in ('original',('old',4)),False)
+
+    selections(bank)
+    challenge(root,bank)
 
 
 if __name__=='__main__':
