@@ -646,3 +646,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [PR #456](https://github.com/DenisSergeevitch/whales2human/pull/456). No discovery changed. The [four-channel forecast](theories/failed/four-channel-pace.md) lacked overlapping trains on enough dates and lost across prior turns. Shifting one channel alone retained many 1995 matches. No progress check passed.*
 
+*Reviewed 2026-12-21 in [PR #462](https://github.com/DenisSergeevitch/whales2human/pull/462). No discovery changed. The [Mariana delay test](theories/current/mariana.md) lost on the only supported event. Directional links leave animal identity open. No progress check passed.*
+

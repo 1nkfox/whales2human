@@ -403,6 +403,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Waland2 · [#371](https://github.com/DenisSergeevitch/whales2human/pull/371) | [T-371](theories/failed/calf-gap.md) | Reuse [S-T18](#s-t18-tag-wearers), Table 1 and Fig. 3, calf A. Match within-click pulse spacing to arrival angles and levels, forecast the next calf-like mark, check surface delays against depth. |
 | 2026-12-21 | @ildarshidullin-png · [#373](https://github.com/DenisSergeevitch/whales2human/pull/373) | [T-373](theories/current/dive-phase.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) as in [#339](https://github.com/DenisSergeevitch/whales2human/pull/339). First depth of each minute and baseline labels for 16 tags on seven dates with separately tagged whales, to find dive starts and cycle lengths. Regular-click time from S148M only to check that clicking is under way at a dive start. Every other tag in each file serves as an unrelated comparison series. Revised at review: Tables 3.1 and 3.8 of [S164F](#s164f-double-deployments) give the experiment, time and place of tagging for sw19_254a, sw19_255b and sw19_255c. Only the distances between tagging sites are reported. Credit @vezmenov for that pointer and for the count of repeated cycles, and @siriusfreak for an independent recount from the source files. No positions, rows or source code redistributed. No new external material. |
 | 2026-12-21 | @vezmenov · [PR #456](https://github.com/DenisSergeevitch/whales2human/pull/456) | [T02 / #456](theories/failed/four-channel-pace.md) | [S63W](#s63w-watkins-database). Reuse the archive from [#63](https://github.com/DenisSergeevitch/whales2human/pull/63). Select all 39 four-channel coda groups on nine dates. Test paths, clocks, timing forecasts and single-channel displacement. [File list](experiments/four-channel.sha256). No archive material bundled. |
+| 2026-12-21 | @vezmenov · [PR #462](https://github.com/DenisSergeevitch/whales2human/pull/462) | [T02 / #462](theories/current/mariana.md) | [S462M](#s462m-mariana-detections). Join two reference lists by UID and score next-gap timing for detector 1 on 14 Pm110 events. Compare angular uncertainty and alternate alignments. [Hashes](experiments/mariana.sha256). No source files included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1985,6 +1986,24 @@ pin the exact files. We derived peak counts, channel delays,
 interval forecasts and displacement checks. No audio or catalog
 rows are included. Some recordings may also underlie
 [S28V](#s28v-caribbean-repertoires).
+
+## S462M Mariana detections
+
+**NOAA Pacific Islands Fisheries Science Center Cetacean Research
+Program** collected the 2018 [Mariana Archipelago Cetacean Survey](https://www.fisheries.noaa.gov/inport/item/12851)
+(SE18-03). For field methods see Jennifer L. K. McCullough, Johanna L. K.
+Wren, Erin M. Oleson, Ann N. Allen, Zachary A. Siders and Erik S. Norris
+(2021), [An Acoustic Survey of Beaked Whales and Kogia spp. in the Mariana Archipelago Using Drifting Recorders](https://doi.org/10.3389/fmars.2021.664292).
+That paper supplies survey context only.
+
+**NOAA SWFSC SAEL** distributes the earlier MACS2018 DS3 Pm reference
+data in its [CalCurCEAS 2024 Drifter Analysis research compendium](https://github.com/SAEL-SWFSC/CalCurCEAS-2024-Drifter-Analysis/tree/8cea7f3b2bb514f81cb1faccc8221a28db4a35f3/_code/PM_analysis/refSpec).
+Kourtney Burger [added the files in 2025](https://github.com/SAEL-SWFSC/CalCurCEAS-2024-Drifter-Analysis/commit/ad6d8fed1584ede6eb22dab4546951ad3ff4a161).
+Individual Pm110 annotation credit unclear. [CC0 1.0 for content](https://github.com/SAEL-SWFSC/CalCurCEAS-2024-Drifter-Analysis/blob/8cea7f3b2bb514f81cb1faccc8221a28db4a35f3/README.md#license).
+[Three hashes](experiments/mariana.sha256) for detections and both
+reference lists. Use only July 12–13, 2018 DS3 events and UID joins.
+Derive directional links, angular bounds and timing errors. No source
+files, positions or 2024 survey events included.
 
 ## S358G Unit labels
 

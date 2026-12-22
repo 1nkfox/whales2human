@@ -4157,6 +4157,45 @@ with ≥3 scores) and 144 prior cases on the seven reserved dates.
 Mean savings −31.479 and −5.821 ms. At 3× expect 74 and 363
 on qualifying dates. All 39 groups must print verified.
 
+## Mariana directions
+
+[Result](../theories/current/mariana.md) · [Plan and decisions](mariana-plan.md)
+· [Scorer](mariana.py) · [Recount](mariana_check.py)
+· [S462M](../SOURCES.md#s462m-mariana-detections)
+
+From the repository root with Python 3.14.8 and D set to a new
+external directory. Read only the [three pinned reference files](mariana.sha256).
+They use RDS storage under an rda suffix. No R code is needed.
+
+```sh
+mkdir -p "$D"
+src="https://raw.githubusercontent.com/SAEL-SWFSC/CalCurCEAS-2024-Drifter-Analysis/8cea7f3b2bb514f81cb1faccc8221a28db4a35f3/_code/PM_analysis/refSpec"
+while read -r hash file; do
+  curl -fsSL --retry 3 "$src/$file" -o "$D/$file" || exit 1
+  printf '%s  %s\n' "$hash" "$D/$file" | shasum -a 256 -c - || exit 1
+done < experiments/mariana.sha256
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+"$P" -I experiments/mariana.py "$D" > "$D/main.log"
+grep -E '^(events|reference|sample|day .* (full0|weak0)|mean full0)' "$D/main.log"
+"$P" -I experiments/mariana_check.py "$D" "$D/main.log"
+```
+
+Expect 14 Pm110 events among 159, 440 IDs shared across detectors,
+and 55 primary cue scores with 14 wins on July 12. July 13 has no
+cue row. Sample gives event, UTC date, counts before and after the
+20 ms rule, then the maximum angle ratio and its two IDs before
+and after. Full and weak label the two separation tests. The digit
+counts quarter rotations. Issue gives A1, A2, B1, B2 and the maximum
+ratio in that history. Target gives B1, B2, B3, gaps in microseconds
+and errors in ms. Flow counts exclusions. Day gives scores, wins,
+both mean errors and saving. Omit drops one event, mean gives date
+count, equal-date saving and sign-flip tail counts. Subset in the
+checker gives scores, wins, mean and total savings. Expect 4/17
+disjoint wins, best extension zero and 6,530 verified target rows
+including sensitivity runs. Keep the entire main log for the checker.
+
 ## Bottom pressure test
 
 [Plan](bottom-pressure-plan.md) · [analysis](bottom_pressure.py) · [results](../theories/current/bottom-pressure.md).
