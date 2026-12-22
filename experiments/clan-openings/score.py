@@ -187,6 +187,18 @@ def credit(case, prediction):
     return [0.5 + 0.5 * truth * value for value in prediction]
 
 
+def day_omissions(predictions):
+    gains = {}
+    for day in sorted({case[4] for case in predictions}):
+        remaining = {case: vote for case, vote in predictions.items() if case[4] != day}
+        arms = Counter(case[:3] for case in {key[:4] for key in remaining})
+        both = {case: vote for case, vote in remaining.items() if arms[case[:3]] == 2}
+        mass = weights(both)
+        gains[day] = sum(mass[case] * (scores[1] - scores[0]) for case, vote in both.items()
+                         for scores in [credit(case, vote)])
+    return gains
+
+
 def summarize(predictions, masks):
     mass = weights(predictions)
     totals = defaultdict(lambda: [0., 0., 0., 0])
@@ -215,7 +227,7 @@ def summarize(predictions, masks):
             "interval": [bootstrap[49], bootstrap[1949]],
             "omit_area": {k: sum(d for j, d in enumerate(differences) if j != i) / (n_area - 1)
                           for i, k in enumerate(area)} if n_area > 1 else {},
-            "mask": sensitivity}
+            "mask": sensitivity, "omit_date": day_omissions(predictions)}
 
 
 def run(args):

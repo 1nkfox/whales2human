@@ -71,6 +71,18 @@ def nested(cases):
     return stage
 
 
+def day_omissions(full):
+    result = {}
+    for day in sorted({case[4] for case in full}):
+        retained = {case: values for case, values in full.items() if case[4] != day}
+        coverage = defaultdict(set)
+        for case in retained:
+            coverage[case[:3]].add(case[3])
+        areas = nested({k: v for k, v in retained.items() if len(coverage[k[:3]]) == 2})
+        result[day] = mean(v[1] - v[0] for v in areas.values()) if areas else 0.
+    return result
+
+
 def run(args):
     load = run_path(str(Path(__file__).with_name("score.py")))["load"]
     groups, counts = load(args.csv, args.include_copies)
@@ -134,7 +146,7 @@ def run(args):
             "interval": [draws[49], draws[1949]] if areas else [],
             "omit_area": {key[0]: mean(d for j, d in enumerate(differences) if j != i)
                           for i, key in enumerate(sorted(areas))} if len(areas) > 1 else {},
-            "mask": masks,
+            "mask": masks, "omit_date": day_omissions(full),
             "cases": [[list(case), values[:2]] for case, values in sorted(full.items())],
             "audit": dict(counts)}
 
