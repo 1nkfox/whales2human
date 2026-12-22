@@ -365,6 +365,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1421 · Speed of calls over decades](tempo-decades/README.md)
 
+[T-1730 · A neighbouring clan before and after](foreign-accent/README.md)
+
 [T-1427 · Weber's law in call timing](weber/README.md)
 
 [T-1609 · Calls and wind](wind/README.md)
