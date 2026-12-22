@@ -82,3 +82,16 @@ for drop in (False,True):
     selected = [v for v in results if not (drop and v[2])]
     print('omit steep',drop,len(selected),
           [mean(mean(v[k] for v in selected if v[0]==d) for d in (3,4)) for k in range(3,7)])
+
+# The absolute loss is convex until the first forecast hits the cap.
+slopes = []
+limits = []
+for d in (3,4):
+    signs = []
+    for dive,i in events:
+        if d==dive:
+            prediction = roll(i-50)
+            signs.append(1 if prediction>=roll(i) else -1)
+            limits.append(180-prediction)
+    slopes.append(mean(signs))
+print('dive slopes, mean, first cap',slopes,mean(slopes),min(limits))

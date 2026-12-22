@@ -1662,3 +1662,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1136](https://github.com/DenisSergeevitch/whales2human/pull/1136). No discovery changed. [T-1136](theories/current/calf-path.md) could not verify direct arrivals on one reused pair. No braking in five comparable windows or their controls.*
 
+
+*Reviewed 2026-12-22 in [#1163](https://github.com/DenisSergeevitch/whales2human/pull/1163). No discovery changed. The [calf roll update](theories/failed/calf-bank.md) increased error in one reused encounter and was sensitive to timing.*
