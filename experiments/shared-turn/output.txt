@@ -80,3 +80,18 @@ the same pairs by distance
   4405883-4405910, 10 km and more      -0.10 (-0.44 to +0.22), chance to +0.25, p 0.7420; 28 pair-hours, 10 blocks, 2 encounters
   largest tenth of the news left out   +0.63 (+0.51 to +0.71), chance to +0.20, p 0.0005; 159 pair-hours, 45 blocks, 5 encounters
 directions only, sizes ignored: +0.62, p 0.0005
+
+$ review.py   (after an internal review)
+sets of whales that share no whale and no near hour with each other
+  from 2007-03-27, 4 whales: +0.82, p 0.0005, 83 pair-hours, 6 pairs
+     without it: +0.53, p 0.0005, 104 pair-hours, 8 pairs
+  from 2007-04-02, 4 whales: +0.45, p 0.0010, 61 pair-hours, 6 pairs
+     without it: +0.78, p 0.0005, 126 pair-hours, 8 pairs
+  from 2008-04-20, 2 whales: +0.65, p 0.0005, 34 pair-hours, 1 pairs
+     without it: +0.71, p 0.0005, 153 pair-hours, 13 pairs
+  from 2008-06-28, 2 whales: +0.66, p 0.0290, 9 pair-hours, 1 pairs
+     without it: +0.70, p 0.0005, 178 pair-hours, 13 pairs
+5 to 10 km
+  4405883-4405910 alone: +0.27, p 0.0010, 58 pair-hours, 1 pairs
+  the others: +0.44, p 0.0130, 29 pair-hours, 9 pairs
+  48 h after the first fix of its own set: +0.49, p 0.0005, 73 pair-hours, 5 pairs
