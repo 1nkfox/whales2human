@@ -191,7 +191,7 @@ def main(root, power):
     donor = local('recognition_donors.py')
     model = donor.Observer(donor.load(root)[0])
     roster = trials(root, donor)
-    if power:
+    if power or '--earlier' in sys.argv[2:]:
         calculator = local('rhythm_evidence_power.py')
     for minimum in (1,7):
         paths = score(roster, model, minimum)
@@ -208,6 +208,15 @@ def main(root, power):
                 assert 0<lo<=hi<F(4,5)
                 print('Power bounds in hundred-millionths',index,lo*10**8//1,-(-hi*10**8//1),flush=True)
 
+        # Retrospective review check. The earlier series helped set up the test.
+        if minimum==1 and '--earlier' in sys.argv[2:]:
+            for label,tags,n in [('early', EARLY, 1471), ('combined', EARLY+LATE, 1740)]:
+                for index in (0,1):
+                    episodes = [v[index] for t,v,_,_ in paths if t.tag in tags]
+                    assert len(episodes)==n
+                    lo,hi = calculator.bracket(episodes,2048,32)
+                    print('Retrospective bounds in hundred-millionths',label,index,
+                          lo*10**8//1,-(-hi*10**8//1),flush=True)
 
 if __name__=='__main__':
     main(Path(sys.argv[1]), '--power' in sys.argv[2:])
