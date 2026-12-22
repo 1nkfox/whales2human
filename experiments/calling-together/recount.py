@@ -45,7 +45,7 @@ for date, spec in LAG.items():
             for b in R[w]:
                 lo, hi = max(a[0], b[0]), min(a[1], b[1])
                 if hi - lo >= 60:
-                    S.append((date, lo, hi, abs(a[1] - b[1]) < 60, sorted(c for c in C[x] + C[w] if lo <= c <= hi)))
+                    S.append((date, lo, hi, abs(a[1] - b[1]) < 60, sorted(c for c in C[x] + C[w] if lo <= c <= hi), C[x] + C[w]))
 for name, use in (("known", [s for s in S if s[0] not in NEW]), ("new", [s for s in S if s[0] in NEW])):
     for j in (True, False):
         g = [s for s in use if s[3] is j]
@@ -61,3 +61,10 @@ for s in old:
         if d:
             part.append(sum(d) / len(d))
 print(f"equal time, first minutes: {sum(part) / len(part):+.3f} over {len(part)} joint stays with an apart stay on their date")
+
+# second test: a coda from 600 s before both are up to 60 s after
+for name, use in (("known", [s for s in S if s[0] not in NEW]), ("new", [s for s in S if s[0] in NEW])):
+    for j in (True, False):
+        g = [s for s in use if s[3] is j]
+        n = sum(any(s[1] - 600 <= c <= s[1] + 60 for c in s[5]) for s in g)
+        print(f"window, {name} dates, {'together' if j else 'apart'}: {n} of {len(g)} with a coda")
