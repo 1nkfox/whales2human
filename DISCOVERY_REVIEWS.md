@@ -543,3 +543,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#522](https://github.com/DenisSergeevitch/whales2human/pull/522). No discovery changed. [T-522](theories/failed/buzz-step.md) raised mean loss against ordinary depth on reused tags. No progress check passed.*
 
+*Reviewed 2026-12-21 in [#523](https://github.com/DenisSergeevitch/whales2human/pull/523). No discovery changed. Only one deployment met the long-cue minimum in [T-523](theories/failed/buzz-surprise.md). No progress check passed.*
+

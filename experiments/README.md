@@ -10167,3 +10167,21 @@ After the summary, CSV locators are zero-based within each tag in source
 order. A_start is the selected minute, t and end are B depth boundaries.
 The four miss columns flag wrong directions.
 
+## Buzz surprise
+
+[T-523](../theories/failed/buzz-surprise.md) · [Plan](buzz-surprise.md).
+Use Python 3.12 from the repository root and the original
+[S101B Data Sheet 1 ZIP](../SOURCES.md#s101b-buzz-tables) outside the checkout.
+The T-246 reader verifies the hash and parses both tables. Only btab
+enters the model. No manual labeling or external packages.
+
+```sh
+python3 -m experiments.buzz_surprise ../sheet.zip
+```
+
+Rows give B, A, long flag, observed seconds, history prediction and
+absolute errors for cue, history, own median and rotation. Summaries
+give day, minimum lead, displaced donor and seconds, counts and mean
+errors in the same order. Expect 10, 6 and 21 primary rows for
+182, 186 and 199 with cue errors 3.630, 19.317 and 3.500 s.
+

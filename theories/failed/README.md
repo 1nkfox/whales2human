@@ -5,6 +5,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-483 · Buzzes predict more variable strokes](stroke-range.md) | Error rose on average and all four slopes were negative. | Time individual strokes around verified arrivals. |
+| [T-523 · Unusually long buzz](buzz-surprise.md) | Inconclusive. Only one deployment had three long cues. | Compare within-wearer changes on new pairs. |
 | [F01 · A fast repeat brings the other whale in](rapid-invitation.md) | Similar break rates after ordinary clicks. One apparent reply reached another buoy before the proposed cue. | Verify arrival order and compare the other whale's own pace. |
 | [F01 · Could either December 29 pulse be a reply?](s09-arrival-order.md) | If both marks are the same first arrivals across buoys, their opposite orders rule out both directions. | The path assignments remain uncertain. |
 | [T-512 · Stretching the end of a repeat](repeat-emphasis.md) | No positive forecast gain on 130 development or 30 later repeats. All four starts inside the last gap preceded its expected end. | Test the current ending and the change separately. Time the other role before interpreting a response. |
