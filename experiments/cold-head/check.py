@@ -63,3 +63,26 @@ for name, days in effect.items():
     v = [st.fmean(x) for x in days.values()]
     half = {3: 4.303, 4: 3.182, 5: 2.776, 6: 2.571, 7: 2.447, 8: 2.365}.get(len(v), 2.3) * st.stdev(v) / math.sqrt(len(v))
     print(f"{name:20} dates {len(v)}: {100 * st.fmean(v):+.2f}% ({100 * (st.fmean(v) - half):+.2f} to {100 * (st.fmean(v) + half):+.2f}), below zero on {sum(x < 0 for x in v)}")
+
+# promised in the plan and first forgotten: ranks inside the tag, and time since the dive
+import scipy.stats
+print("ranks inside the tag")
+for tag, codas in tags.items():
+    m = scipy.io.loadmat(glob.glob(os.path.join(sys.argv[2], f"sw??_{tag[2:]}prh*.mat"))[0], variable_names=["p", "fs"])
+    p, fs = m["p"][:, 0], float(m["fs"][0][0])
+    rows = []
+    for t, v in sorted(codas):
+        i = int(t * fs)
+        if i < len(p):
+            past = np.flatnonzero(p[max(0, i - int(1800 * fs)):i:max(1, int(fs))] > 300)
+            n = len(p[max(0, i - int(1800 * fs)):i:max(1, int(fs))])
+            rows.append((st.median(v), p[i], (n - past[-1]) / 60 if len(past) else math.inf))
+    a = np.array(rows)
+    after, rested = a[:, 2] < 15, np.isinf(a[:, 2])
+    line = f"  {tag}: "
+    if rested.sum() >= 10:
+        line += f"IPI and depth, rested {scipy.stats.spearmanr(a[rested, 0], a[rested, 1])[0]:+.2f} (n {rested.sum()}); "
+    if after.sum() >= 10:
+        line += f"IPI and minutes since the dive {scipy.stats.spearmanr(a[after, 0], a[after, 2])[0]:+.2f} (n {after.sum()})"
+    if len(line) > 12:
+        print(line)
