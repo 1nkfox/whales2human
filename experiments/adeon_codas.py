@@ -1,9 +1,11 @@
 """Usage: python3 -s -E experiments/adeon_codas.py WORK_DIR [--frame | --scan S | --plant | --report S | --power | --test]
 
 Codas with a direction in ADEON's four-channel bottom recordings (SADEON, 16 kHz). Plan: adeon-codas-plan.md.
+Changed after review on 22 December 2026, after the held-out score: encounters that also have a development date
+are no longer scored ("shared"), and a run needs its quiet time inside the searched part of the file.
 
---frame picks the hours from the public presence worksheets (SADEONP), splits the weeks and writes hours.csv and
-files.csv. --scan streams the files of one split, checks their MD5 and keeps clicks and short clips, never the audio.
+--frame picks the hours from the public presence worksheets (SADEONP), splits the weeks and writes hours.csv,
+files.csv and adeon-codas-files.csv (names, sizes and MD5 of the files we open). --scan streams the files of one split, checks their MD5 and keeps clicks and short clips, never the audio.
 --plant hides codas in development files of Blake Spur and looks for them, --report counts codas, voices and pairs,
 --power simulates the timing question, --test runs self-tests on made-up clicks.
 Clicks and directions: adeon-onsets/acoustic.py (T-1152). Generic runs of clicks: array_codas.py (T-1090).
@@ -49,8 +51,10 @@ ECHO = (0.012, 2.5, 0.007)  # s: delays of a copy (two trips to the surface take
 FIRST, EVEN, GROW, LONGEST = (0.08, 0.20), 0.08, (0.93, 1.9), 0.45  # s; share; next gap over last gap; s
 END, LEAST, MOST, SWING, SPREAD = 1.2, 6, 12, 8.0, 3.0  # last gap over the first three; clicks; dB; dB (SD)
 BEFORE, AFTER = 0.3, 0.45  # s without a click from the same direction
+START = 5.0  # s; acoustic.detect reports no click before this
 APART = 20.0  # degrees of azimuth between two voices
 WINDOWS = (10, 60)  # s between the starts of two codas that count as a pair
+HELD, PINNED = ("held", "shared"), "adeon-codas-files.csv"  # parts opened by --scan held; list of files with MD5
 MAIN, SKIP = "BLE", {"VAC"}  # the recorder pair that is scored; held-out weeks of VAC stay unopened (plan)
 NEXT, TURNS, CASES = 5.0, 4999, (5, 3, 3)  # s; rotations; files with two voices, codas per voice, encounters needed
 PLANTS, LEVELS = 60, (15.0, 35.0)  # files; dB of a planted click over the noise
@@ -111,6 +115,28 @@ def week(day):
     return "{}-W{:02d}".format(*day.isocalendar()[:2])
 
 
+def mixed(split):
+    """Encounters of one site that have both development and held-out dates. split: {date: part}"""
+    met, parts = encounters(split), defaultdict(set)
+    for day, part in split.items():
+        parts[met[day]].add(part)
+    return {e for e, p in parts.items() if {"dev", "held"} <= p}
+
+
+def unshare(split):
+    """Held-out dates of an encounter that also has a development date become "shared". They are not scored."""
+    met, bad = encounters(split), mixed(split)
+    return {d: "shared" if part == "held" and met[d] in bad else part for d, part in split.items()}
+
+
+def by_site(hours):
+    """{site: {date: part}} from the rows of hours.csv, all marked dates, with or without files."""
+    out = defaultdict(dict)
+    for r in hours:
+        out[r["site"]][r["hour"][:10]] = r["split"]
+    return out
+
+
 def frame(work):
     """The split is drawn over all weeks of the archive, then hours and files follow from the worksheets."""
     hours = positive()
@@ -126,6 +152,10 @@ def frame(work):
         near = any(week(day + timedelta(s)) in dev for s in (-1, 1))
         return "buffer" if near else "held"
 
+    marked = defaultdict(dict)
+    for site, _, hour in hours:
+        marked[site][f"{hour:%Y-%m-%d}"] = split(hour.date())
+    marked = {site: unshare(v) for site, v in marked.items()}
     files = []
     with (work / "hours.csv").open("w", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
@@ -139,13 +169,18 @@ def frame(work):
                 lo, hi = np.searchsorted(
                     starts, np.array([hour - timedelta(minutes=1), hour + timedelta(minutes=59)], "datetime64[s]")
                 )
-                part = split(hour.date())
+                part = marked[key[0]][f"{hour:%Y-%m-%d}"]
                 out.writerow([*key, f"{hour:%Y-%m-%dT%H:%M}", why, part, hi - lo])
                 files += [[*key, f"{hour:%Y-%m-%dT%H:%M}", part, *x[1:]] for x in have[lo:hi]]
     with (work / "files.csv").open("w", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
         out.writerow(["site", "dep", "hour", "split", "path", "size", "md5"])
         out.writerows(files)
+    with (work / PINNED).open("w", newline="") as f:
+        out = csv.writer(f, lineterminator="\n")
+        out.writerow(["site", "dep", "split", "file", "size", "md5"])
+        opened = [r for r in files if r[3] == "dev" or (r[3] in HELD and r[0] not in SKIP)]
+        out.writerows([*r[:2], r[3], Path(r[4]).name, *r[5:]] for r in opened)
     total = defaultdict(lambda: [0, 0])
     for site, dep, _, part, _, size, _ in files:
         for k in ((part, site, dep), (part, "all", "")):
@@ -247,8 +282,14 @@ def quiet(c, r, m):
     return (t[0] - before[-1] if len(before) else 9.0), (after[0] - t[-1] if len(after) else 9.0)
 
 
-def codas(c):
-    """One dict per coda: at least LEAST successive clicks of one direction, evenly spaced and slowing at the end."""
+def searched(seconds):
+    """Start and end (s) of the part of a file in which acoustic.detect can report a click."""
+    return START, (round(seconds * FS) - acoustic.LOOK) // acoustic.FRAME * acoustic.FRAME / FS
+
+
+def codas(c, span):
+    """One dict per coda: at least LEAST successive clicks of one direction, evenly spaced and slowing at the end.
+    span: the searched part of the file on the clock of c. The quiet time around a coda must lie inside it."""
     t, level, u, found, out, used = c[:, 0], c[:, 1], c[:, 4:], [], [], set()
     for i in range(len(c)):
         js = np.arange(i + 1, np.searchsorted(t, t[i] + LONGEST * MOST))
@@ -270,6 +311,8 @@ def codas(c):
     for r in sorted(found, key=len, reverse=True):
         m = middle(u[r])
         before, after = quiet(c, r, m)
+        if t[r[0]] - BEFORE < span[0] or t[r[-1]] + AFTER > span[1]:
+            continue
         if used & set(r) or level[r].std() >= SPREAD or before <= BEFORE or after <= AFTER:
             continue
         used |= set(r)
@@ -287,6 +330,12 @@ def backwards(c, seconds):
     b = c[::-1].copy()
     b[:, 0] = seconds - b[:, 0]
     return b
+
+
+def both_ways(c, seconds):
+    """Codas of a file and codas of the same clicks in reversed time, each with its quiet time covered."""
+    lo, hi = searched(seconds)
+    return codas(c, (lo, hi)), codas(backwards(c, seconds), (seconds - hi, seconds - lo))
 
 
 def pairs(q):
@@ -316,7 +365,7 @@ def scan_one(job):
         return Path(r["path"]).name, None
     x = audio(r)
     c = clicks(x)
-    found = codas(c)
+    found = codas(c, searched(len(x) / FS))
     for q in found:
         a, b = max(0, int((q["t0"] - 2) * FS)), int((q["t1"] + 2) * FS)
         name = f"{out.stem}_{q['t0']:07.2f}.flac"
@@ -326,8 +375,15 @@ def scan_one(job):
 
 
 def rows(work, split):
+    """Files of a split, only if they are the files we opened. "held" includes the shared encounters."""
+    parts = HELD if split == "held" else (split,)
     with (work / "files.csv").open(newline="") as f:
-        return [r for r in csv.DictReader(f) if r["split"] == split and (split == "dev" or r["site"] not in SKIP)]
+        out = [r for r in csv.DictReader(f) if r["split"] in parts and (split == "dev" or r["site"] not in SKIP)]
+    with Path(__file__).with_name(PINNED).open(newline="") as f:
+        ours = {r["file"]: (r["split"], r["size"], r["md5"]) for r in csv.DictReader(f) if r["split"] in parts}
+    if ours != {Path(r["path"]).name: (r["split"], r["size"], r["md5"]) for r in out}:
+        raise SystemExit(f"files.csv differs from {PINNED}")
+    return out
 
 
 def scan(work, split, procs):
@@ -380,7 +436,8 @@ def plant_one(job):
     r, seed = job
     x, rng, true = audio(r), np.random.default_rng([SEED, seed]), []
     h = acoustic.sosfilt(acoustic.butter(3, [1900, 7400], fs=FS, btype="bandpass", output="sos"), x[:, 0])
-    before = codas(clicks(x))
+    span = searched(len(x) / FS)
+    before = codas(clicks(x), span)
     for t in np.arange(10, len(x) / FS - 25, 40):
         floor = np.median(np.abs(h[int(t * FS) : int((t + 10) * FS)])) / 0.67449
         turn, lag = rng.uniform(-180, 180), rng.uniform(0, 10)
@@ -392,7 +449,7 @@ def plant_one(job):
                 add(x, floor, s, u, level + rng.normal(0, 1))
             true.append((start, len(gaps) + 1, u, level, lag))
     c = clicks(x)
-    found = [q for q in codas(c) if q["echo"] is None]
+    found = [q for q in codas(c, span) if q["echo"] is None]
     dense = np.histogram(c[:, 0], np.arange(0, len(x) / FS + 10, 10))[0]
     hit = [any(abs(q["t0"] - t) < 0.5 and angle(q["u"], u) < 10 for q in found) for t, _, u, _, _ in true]
     return [(h, lv, lag, dense[int(t // 10)] / 10) for h, (t, _, _, lv, lag) in zip(hit, true)], len(before)
@@ -426,34 +483,37 @@ def report_one(job):
     with np.load(work / "clicks" / (Path(r["path"]).stem + ".npz")) as z:
         c, s = z["c"], float(z["seconds"])
     generic = sum(q["kind"] == "coda" for q in table(c))
-    return r, s, len(c), generic, codas(c), codas(backwards(c, s))
+    return r, s, len(c), generic, *both_ways(c, s)
 
 
 def report(work, split, procs, out):
     """Counts per recorder, one line per coda in OUT/adeon-codas-SPLIT.csv, and every pair of two directions."""
+    with (work / "hours.csv").open(newline="") as f:
+        if any(mixed(v) for v in by_site(csv.DictReader(f)).values()):
+            raise SystemExit("an encounter has development and held-out dates")
     jobs = [(work, r) for r in rows(work, split)]
     missing = [r["path"] for _, r in jobs if not (work / "clicks" / (Path(r["path"]).stem + ".npz")).exists()]
     print(f"{split}: {len(jobs)} files, {len(missing)} not scanned")
     jobs = [j for j in jobs if j[1]["path"] not in missing]
     with ProcessPoolExecutor(procs) as pool:
         got = list(pool.map(report_one, jobs, chunksize=4))
-    print("recorder files hours clicks generic-runs codas copies reversed-codas pairs<10s pairs<60s reversed-pairs<60s")
+    print("recorder split files hours clicks generic-runs codas copies reversed-codas pairs<10s pairs<60s reversed-pairs<60s")
     sums, days = defaultdict(lambda: np.zeros(10)), defaultdict(lambda: np.zeros(3))
     with (out / f"adeon-codas-{split}.csv").open("w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["file", "start_s", "clicks", "azimuth", "elevation", "level_db", "echo_s", "gaps_ms"])
+        w.writerow(["file", "start_s", "clicks", "azimuth", "elevation", "level_db", "echo_s", "gaps_ms", "split"])
         for r, s, n, generic, fwd, rev in got:
             near = [sum(b["t0"] - a["t0"] < k for a, b in pairs(q)) for q, k in zip((fwd, fwd, rev), (*WINDOWS, 60))]
             own = [q for q in fwd if q["echo"] is None]
             back = sum(q["echo"] is None for q in rev)
             row = [1, s / 3600, n, generic, len(own), len(fwd) - len(own), back, *near]
-            sums[r["site"], r["dep"]] += row
-            days[r["site"], r["hour"][:10]] += [s / 3600, len(own), back]
+            sums[r["site"], r["dep"], r["split"]] += row
+            days[r["site"], r["hour"][:10], r["split"]] += [s / 3600, len(own), back]
             for q in fwd:
                 echo = "" if q["echo"] is None else f"{q['echo']:.3f}"
                 shown = f"{azimuth(q['u']):.0f}", f"{np.degrees(np.arcsin(q['u'][2])):.0f}", f"{q['level']:.0f}", echo
                 gaps = " ".join(f"{1000 * g:.0f}" for g in q["gaps"])
-                w.writerow([Path(r["path"]).stem, f"{q['t0']:.2f}", q["n"], *shown, gaps])
+                w.writerow([Path(r["path"]).stem, f"{q['t0']:.2f}", q["n"], *shown, gaps, r["split"]])
             for a, b in pairs(fwd):
                 if b["t0"] - a["t0"] < WINDOWS[1]:
                     print("  pair", Path(r["path"]).stem, *(f"{q['t0']:.1f}s n{q['n']} {azimuth(q['u']):.0f}deg" for q in (a, b)))
@@ -462,7 +522,12 @@ def report(work, split, procs, out):
     for k, v in sorted(days.items()):
         if v[1] or v[2]:
             print("day", *k, f"{v[0]:.1f} h, {int(v[1])} codas, {int(v[2])} reversed")
-    decide([(r, fwd, rev) for r, _, _, _, fwd, rev in got if r["site"] == MAIN])
+    main = [(r, fwd, rev) for r, _, _, _, fwd, rev in got if r["site"] == MAIN]
+    if split == "held":
+        print("\nSCORED: encounters without a development date")
+        decide([q for q in main if q[0]["split"] == "held"])
+        print("\nFOR COMPARISON: with the shared encounters, the set scored before the review")
+    decide(main)
 
 
 # ---------------------------------------------------------------- the two decisions
@@ -519,6 +584,9 @@ def decide(got):
     total = np.array(list(count.values())).sum(0)
     p = flip([a - b for a, b, _ in count.values()])
     print(f"{MAIN}: {len(count)} encounters, codas {total[0]}, reversed {total[1]}, sign-flip p = {p:.4f}")
+    top = max(count, key=lambda e: count[e][0])
+    rest = [a - b for e, (a, b, _) in count.items() if e != top]
+    print(f"largest encounter {top}: {count[top][0]} codas; without it p = {flip(rest):.4f}")
     print(f"files with two directions within {WINDOWS[1]} s: {total[2]} of {len(got)}")
     cases = [(met[r["hour"][:10]], v) for r, fwd, _ in got if (v := voices(fwd))]
     seen = len({e for e, _ in cases})
@@ -574,25 +642,41 @@ def self_test():
         return [t, level, 20, 0, *u]
 
     a, b, far = np.array([1.0, 0, 0]), np.array([0, 1.0, 0]), np.array([0, 0, 1.0])
+    span = searched(30)
+    assert span == (5, 29.75)
     at = lambda t0, u: [row(t, u) for t in t0 + np.r_[0, np.cumsum(RHYTHMS[0])] / 1000]  # noqa: E731
     c = np.array(sorted(at(10, a) + at(14, b) + [row(t, far) for t in np.arange(0, 30, 0.7)]))
-    q = codas(c)
+    q = codas(c, span)
     assert [(round(x["t0"], 3), x["n"]) for x in q] == [(10, 8), (14, 8)]
     c = np.array(sorted(at(10, a) + at(10.9, b)))  # the same clicks again 0.9 s later are a copy
-    assert [x["echo"] is None for x in codas(c)] == [True, False] and not pairs(codas(c))
+    assert [x["echo"] is None for x in codas(c, span)] == [True, False] and not pairs(codas(c, span))
     c = np.array(sorted(at(10, a) + [row(t, b) for t in 13 + np.r_[0, np.cumsum(RHYTHMS[3])] / 1000]))
-    assert len(pairs(codas(c))) == 1 and not codas(backwards(c, 30))
+    assert len(pairs(both_ways(c, 30)[0])) == 1 and not both_ways(c, 30)[1]
+    length = sum(RHYTHMS[0]) / 1000
+    for t0, n in ((5.2, 0), (5.31, 1), (29.75 - length - 0.46, 1), (29.75 - length - 0.4, 0)):  # quiet time covered?
+        c = np.array(at(t0, a))
+        assert [len(q) for q in both_ways(c, 30)] == [n, 0]
+    for t0, n in ((0.5, 0), (0.6, 1), (25 - length - 0.46, 1), (25 - length - 0.4, 0)):  # and in reversed time
+        c = backwards(np.array(at(t0, a)), 30)
+        assert [len(q) for q in both_ways(c, 30)] == [0, n]
+    # 7 June is development, 8 June the one-day buffer; 9 and 11 June belong to the same encounter
+    june = {"2020-06-07": "dev", "2020-06-08": "buffer", "2020-06-09": "held", "2020-06-11": "held", "2020-06-15": "held"}
+    assert mixed(june) == {"2020-06-07"} and not mixed(unshare(june))
+    assert [d for d, p in unshare(june).items() if p == "shared"] == ["2020-06-09", "2020-06-11"]
+    with Path(__file__).with_name("adeon-codas-hours.csv").open(newline="") as f:
+        sites = by_site(csv.DictReader(f))
+    assert len(sites) == 7 and not any(mixed(v) for v in sites.values())  # the published split
     assert flip([3, 2, 1]) == 1 / 8 and flip([0, 0]) == 1
     assert encounters({"2019-01-01", "2019-01-03", "2019-01-06"})["2019-01-03"] == "2019-01-01"
     both = np.array(sorted(x for k in range(3) for x in at(10 + 9 * k, a) + at(13 + 9 * k, b)))
-    assert [len(v) for v in voices([{**q, "echo": None} for q in codas(both)])] == [3, 3]
+    assert [len(v) for v in voices([{**q, "echo": None} for q in codas(both, (0, 99))])] == [3, 3]
     assert followed(np.array([1.0, 20]), np.array([4.0, 30])) == 1
-    assert not codas(np.array([row(t, a) for t in np.arange(0, 30, 0.15)]))
+    assert not codas(np.array([row(t, a) for t in np.arange(0, 30, 0.15)]), span)
     x = np.random.default_rng(1).normal(0, 1e-3, (20 * FS, 4)).astype("f4")
     u = np.array([0.6, 0.5, np.sqrt(1 - 0.61)])
     for t in 8 + np.r_[0, np.cumsum(RHYTHMS[1])] / 1000:
         add(x, 7e-4, t, u, 30)
-    q = codas(clicks(x))
+    q = codas(clicks(x), searched(20))
     assert len(q) == 1 and q[0]["n"] == 9 and angle(q[0]["u"], u) < 3
     print("self-tests passed")
 

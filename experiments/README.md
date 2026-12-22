@@ -36654,9 +36654,11 @@ python3 -s -E experiments/adeon_codas.py "$D" --report held --procs 8 --out "$D"
 python3 -s -E experiments/adeon_codas_check.py "$D"
 ```
 
-`--frame` rebuilds [adeon-codas-hours.csv](adeon-codas-hours.csv) and a list of files with sizes and MD5 sums, whose SHA-256 was `4c68c8205be03addb1198e388a39ae5f20f6b177992c2b533d7b5446dccef601`. Expect 58 codas, 10 backwards and p = 0.0244 for BLE, then 65, 13 and p = 0.0232 from the second program. For the development weeks use `--scan dev` and `--report dev`. `--plant` hides codas in development files, and `--power` runs the simulations.
+**Corrected after review on 22 December 2026.** Expect 43 runs, 9 backwards and p = 0.1641 for BLE in 52 encounters, then 49, 11 and p = 0.141 from the second program. The report also prints the set with the shared encounters: 57, 10 and p = 0.0269. The first score (58, 10, p = 0.0244) is kept at the end of [the output](adeon-codas-held.txt). To repeat it, use the script and the hours of commit `44ec5c2da`. The plan is unchanged since that commit. Its split counts 1,026 files for Blake Spur, of which 228 are now `shared`: their encounter also has a development date, so they are not scored. `--test` checks that no encounter of the published split has both kinds of dates.
 
-[adeon-codas-held.csv](adeon-codas-held.csv) and [adeon-codas-dev.csv](adeon-codas-dev.csv) list every run: file, start in seconds, clicks, azimuth and elevation in the recorder's own frame, level over the noise, delay if it is an echo, and gaps. Rows from VAC and JAX are mostly false alarms. [adeon-codas-look.csv](adeon-codas-look.csv) holds the verdicts by eye, one manual step.
+`--frame` rebuilds [adeon-codas-hours.csv](adeon-codas-hours.csv) and [adeon-codas-files.csv](adeon-codas-files.csv), the names, sizes and MD5 sums of the 3,705 files we opened. The report stops if the list differs, and the scan checks each file against its MD5. For the development weeks use `--scan dev` and `--report dev`. `--plant` hides codas in development files, and `--power` runs the simulations.
+
+[adeon-codas-held.csv](adeon-codas-held.csv) and [adeon-codas-dev.csv](adeon-codas-dev.csv) list every run: file, start in seconds, clicks, azimuth and elevation in the recorder's own frame, level over the noise, delay if it is an echo, gaps and, in the held-out list, whether the encounter is scored (`held`) or `shared`. Rows from VAC and JAX are mostly false alarms. [adeon-codas-look.csv](adeon-codas-look.csv) holds the verdicts by eye, one manual step.
 
 ## ADEON single-hydrophone click attribution
 

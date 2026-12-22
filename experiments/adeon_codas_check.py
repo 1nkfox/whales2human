@@ -2,11 +2,13 @@
 
 python3 -s -E adeon_codas_check.py WORK_DIR [--out held.csv]
 WORK_DIR holds files.csv and clicks/<stem>.npz. VAC is left out.
+Changed after review on 22 December 2026: encounters are formed from the development dates too, and those that have
+one are not scored. A run needs its quiet time inside the searched part of the file (5 s to about 0.25 s before the end).
 """
 import argparse
 import csv
 import os
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import date
 
 import numpy as np
@@ -45,19 +47,19 @@ def is_copy(t, xyz, run):
     return False
 
 
-def codas(t, level, xyz):
-    """All codas as (start, clicks, azimuth in degrees, copy), in order of time."""
+def codas(t, level, xyz, begin, stop):
+    """All codas as (start, clicks, azimuth in degrees, copy), in order of time. Searched from begin to stop."""
     found = []
     first = np.searchsorted(t, t - 0.3)
     last = np.searchsorted(t, t + 11 * 0.45 + 0.5)
     for i in range(len(t)):
-        if last[i] - i < 6 or np.any(xyz[first[i]:i] @ xyz[i] >= COS8):
+        if t[i] - 0.3 < begin or last[i] - i < 6 or np.any(xyz[first[i]:i] @ xyz[i] >= COS8):
             continue
         train = i + np.flatnonzero(xyz[i:last[i]] @ xyz[i] >= COS8)
         if len(train) < 6:
             continue
         n = run_end(t[train], level[train])
-        if n:
+        if n and t[train[n - 1]] + 0.45 <= stop:
             found.append(train[:n])
     kept, used = [], set()
     for run in sorted(found, key=lambda r: (-len(r), r[0])):
@@ -94,22 +96,39 @@ def main():
     ap.add_argument("--split", default="held")
     args = ap.parse_args()
 
-    total, files, by_day, pairs, two_voices, rows = {}, Counter(), {}, [], [], []
+    total, files, by_day, pairs, two_voices, rows, dropped = {}, Counter(), {}, [], [], [], defaultdict(set)
     with open(os.path.join(args.work, "files.csv")) as f:
-        listing = [r for r in csv.DictReader(f) if r["split"] == args.split and r["site"] != "VAC"]
+        every = list(csv.DictReader(f))
+    listing = [r for r in every if r["site"] != "VAC" and (r["split"] == "dev") == (args.split == "dev")
+               and r["split"] != "buffer"]
+    # dates of a site at most two days apart are one encounter, buffer dates included
+    label, spoiled = {}, set()
+    for site in {r["site"] for r in every}:
+        first = previous = None
+        for day in sorted({date.fromisoformat(r["hour"][:10]) for r in every if r["site"] == site}):
+            if previous is None or (day - previous).days > 2:
+                first = day
+            label[site, day], previous = first, day
+    if args.split != "dev":
+        spoiled = {(r["site"], label[r["site"], date.fromisoformat(r["hour"][:10])]) for r in every if r["split"] == "dev"}
     for r in listing:
         stem = os.path.splitext(os.path.basename(r["path"]))[0]
         with np.load(os.path.join(args.work, "clicks", stem + ".npz")) as z:
             c, seconds = z["c"], float(z["seconds"])
-        fwd = codas(c[:, 0], c[:, 1], c[:, 4:7])
-        rev = codas(seconds - c[::-1, 0], c[::-1, 1], c[::-1, 4:7])
+        day = date.fromisoformat(r["hour"][:10])
+        if (r["site"], label[r["site"], day]) in spoiled:
+            dropped[r["site"]].add(label[r["site"], day])
+            continue
+        # the detector works in frames of 0.25 s and needs 16 ms after the last one
+        stop = np.floor((seconds - 0.016) / 0.25 + 1e-6) * 0.25
+        fwd = codas(c[:, 0], c[:, 1], c[:, 4:7], 5, stop)
+        rev = codas(seconds - c[::-1, 0], c[::-1, 1], c[::-1, 4:7], seconds - stop, seconds - 5)
         real = [k for k in fwd if not k[3]]
         n_rev = sum(not k[3] for k in rev)
         key = r["site"] + r["dep"]
         files[key] += 1
         total[key] = total.get(key, 0) + np.array([len(real), len(fwd) - len(real), n_rev, len(rev) - n_rev])
         if r["site"] == "BLE":
-            day = date.fromisoformat(r["hour"][:10])
             by_day[day] = by_day.get(day, 0) + np.array([len(real), n_rev])
         rows += [(stem, f"{k[0]:.3f}", k[1], "yes" if k[3] else "no") for k in fwd]
         pairs += [(key, stem, a, b) for i, a in enumerate(real) for b in real[i + 1:]
@@ -119,6 +138,7 @@ def main():
         if any(apart(a, b) >= 20 for a in full for b in full):
             two_voices.append(stem)
 
+    print("encounters left out because of a development date:", {k: len(v) for k, v in sorted(dropped.items())})
     print("1. recorder files codas copies reversed reversed_copies")
     for key in sorted(total):
         print("  ", key, files[key], *total[key])
