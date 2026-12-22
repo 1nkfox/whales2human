@@ -33,6 +33,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-395 · Roles and arrival difference](role-arrival.md) | In one two-tag recording the arrival difference went with the role label, for calls numbered 1 on one tag. One pair clears the allowance for tag motion and 37 of 41 recordings gave no contrast. Localize the same calls independently on an array. |
 | [T-451 · Approaching clicks](approach-click.md) | Independently assigned calls and enough signed projections on several tags to check the sparse May result. |
 | [T-998 · Which closing gaps have a local peer?](closing-support.md) | Exploratory. Check retained pairs per hour and independent groups before a new passive trial. |
+| [T-1028 · Which half-second?](half-second.md) | Test whether B follows the arrival time at B more closely than emission at A. Require continuous coverage and within-recording contrasts at the same elapsed time. |
 | [T-1036 · Can the absolute waits rule out a planned power target?](sign-ceiling.md) | Test support before revealing pilot signs. No population or field inference. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
