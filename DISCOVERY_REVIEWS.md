@@ -1389,3 +1389,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#915](https://github.com/DenisSergeevitch/whales2human/pull/915). No discovery changed. [Majority above the first gap](theories/failed/trio-majority.md) conditions on eight marked clicks and has no assigned recipient.*
 
+*Reviewed 2026-12-21 in [#923](https://github.com/DenisSergeevitch/whales2human/pull/923). No discovery changed. [Four timing patterns](theories/failed/trio-shape.md) fail broad transfer on calls already known to reach eight clicks. There is no assigned recipient.*
+
