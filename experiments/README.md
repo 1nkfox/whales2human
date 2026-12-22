@@ -28430,3 +28430,7 @@ test prediction, outcome and last history row on both tags.
 
 [Results and replay](recurrence-power.md) · [Plan](recurrence-plan.md). Even the best disjoint schedule on the screened [#980](https://github.com/DenisSergeevitch/whales2human/pull/980) histories falls below 32% power to detect the specified recurrence effect at fixed timing distributions. This is a fixed-history calculation. No observed association was scored.
 
+## Guarded wearer-start excess by prior URN label
+
+[PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046) · [plan](noise-wearer-join-plan.md) · [report and exact replay](../theories/failed/noise-wearer-join.md). Pinned S82R Results.xlsx, run `python3 experiments/noise_wearer_join.py "$D/Results.xlsx" --events "$D/events.csv"` then `python3 experiments/noise_wearer_join_verify.py "$D/Results.xlsx" "$D/events.csv"`. Expect 630 eligible, 491 matched cases, 4,752 control uses, prior-label difference +.0116253 vs .05 floor, earlier-window difference −.0808290, descriptive sign-flip 62/128. No actual received-noise inference or biological replication.
+
