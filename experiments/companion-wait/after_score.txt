@@ -1,7 +1,6 @@
 stays that begin or end on clicks two lists share: 15, with all companions clicking 0, silent 13, unclear 2
   of the silent ones 13 began within 5 min of a companion's and 11 ended within 5 min of one; middle +1.7 min against the whale's own
 the stay of 54 min, sw21_215a: 19 of the last 20 clicks before it are also in the list of b, within 10 ms, and there the two whales' own depths differ by 0.5 m at most
-  last click at 208 m, next click 57 min later at 36 m
 silences of an hour or more beside clicking companions: 6, on tags with pressure 0
 stay from clicks minus the same stay from pressure, middle: -0.7 min beside clicking companions (20), -0.0 min beside silent companions (19)
 
