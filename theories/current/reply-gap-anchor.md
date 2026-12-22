@@ -1,6 +1,6 @@
 # T-138 · Is the reply gap timed from the end of a coda or from its start?
 
-**Update after a preregistered follow-up.** After a coda, another voice is unusually unlikely to start for about two seconds. It is then unusually likely to start 2.5–3.5 s later. Pooled over three dates that were new to this test (2016 and 2018), the shortage was 0.59 and the delayed excess 1.43 times chance. Two of the 2018 sheets have disputed roles. Without them the pooled excess is 1.40 [1.11, 1.74] and both decisions stand, but **one of the three dates, 23 May 2018, no longer shows an excess** (0.93). Whether this rhythm counts from the coda's last click or its first click is still unresolved. See [the follow-up](#follow-up-a-delayed-reply-on-three-other-dates).
+**Update after a preregistered follow-up.** After a coda, another voice is unusually unlikely to start for about two seconds. It is then unusually likely to start 2.5–3.5 s later. Pooled over three dates that were new to this test (2016 and 2018), the shortage was 0.59 and the delayed excess 1.43 times chance. Two of the 2018 sheets have disputed roles. Without them the pooled excess is 1.40 [1.11, 1.74]: **two dates are above chance (1.79 and 1.43) and one, 23 May 2018, is not (0.93)**. The prediction that the excess is tied to the last click failed. After a [correction to the code](#correction-the-start-window-was-cut-too-late) the data lean toward the first click, but the interval includes zero, so the anchor is still unresolved. See [the follow-up](#follow-up-a-delayed-reply-on-three-other-dates).
 
 **Original short answer: we could not tell.** After one whale's coda, another voice starts less often than chance for a second or two. On 13 Dominica dates, that shortage was about as deep whether we measured it from the coda's last click or from its first click. The two halves of the data pointed in opposite directions. A 2023 encounter annotated by a different team showed no shortage, but its voice numbers can be rebuilt from overlap alone ([#159](https://github.com/DenisSergeevitch/whales2human/pull/159)), so it only checks the annotation and says nothing about whales.
 
@@ -90,29 +90,45 @@ The post hoc profile above suggested a delayed excess 2.5–3.5 s after the last
 | 4.5–5.5 s (post hoc) | 57 / 75.00 | 0.760 |
 | 6–8 s (post hoc) | 161 / 143.38 | 1.123 |
 
-This table is the frozen run, unchanged. **P1 supported. P2 fails.** The end-only part gave 25/24.85 and the start-only part 20/18.07, so D = −0.101 [−0.764, +0.307]. The excess fits the first click as well as the last.
+This table is the first scoring, unchanged. **P1 supported. P2 fails.** For P2 the first scoring gave 25/24.85 in the end-only part and 20/18.07 in the start-only part, D = −0.101 [−0.764, +0.307]. That start-only count used a wrong cut. The corrected P2 is 25/24.85 against 33/24.80, D = −0.325 [−1.055, +0.110], also a failure.
+
+### Correction: the start window was cut too late
+
+The [plan](../../experiments/reply-peak-plan.md) cuts both windows to times after A's last click. The first version of the code cut the start window at the last click **plus 2.5 s**. For codas longer than the median that removed part of the start window, and for codas more than a second longer it removed all of it. Our recount had copied the same cut, so it could not catch the error. @RenatBogdanov found it in review.
+
+We [recorded the correction](../../experiments/reply-peak-plan.md#correction-22-december-2026-committed-before-the-corrected-holdout-run), tested it on synthetic codas shorter and longer than the median, and committed it before running the holdout again. The first result was already known by then. P1 and all other end-window numbers are unaffected. The first part of T-138 is unaffected too, because its plan does set the cut at the start of the end window.
+
+| P2 | First scoring, wrong cut | Corrected, as planned |
+| --- | ---: | ---: |
+| All 21 recordings: end-only · start-only | 25/24.85 · 20/18.07 | 25/24.85 · **33/24.80** |
+| D [95%] | −0.101 [−0.764, +0.307] | **−0.325 [−1.055, +0.110]** |
+| Without the two disputed sheets: end-only · start-only | 22/22.43 · 20/16.74 | 22/22.43 · **33/22.49** |
+| D [95%] | −0.214 [−1.053, +0.194] | **−0.487 [−1.436, +0.006]** |
+| Decision | P2 fails | **P2 fails** |
+
+The part of the window that only the last click predicts shows no excess (1.01, or 0.98 without the disputed sheets). The part that only the first click predicts shows one (1.33, or 1.47). That leans toward the first click. It is not a finding: both intervals include zero, and by date D is −1.49, +0.13 and −0.80. A start anchor needs its own planned test on new recordings.
 
 ### Without the two sheets with disputed roles (added after review)
 
 The planned check dropped only `sw140b_Coda_27`. The maintainer pointed out that `sw143a_Coda_8` also has disputed roles, and that [#108](https://github.com/DenisSergeevitch/whales2human/pull/108) excludes both. They supply 9 and 8 of the 107 starts. The second one alone gives 8 of the 20 on 23 May. We reran the same frozen rule without both. `m` is recomputed from the remaining codas, as the plan defines it.
 
-| | Frozen run, 21 recordings | Without both sheets, 19 recordings |
+| | All 21 recordings | Without both sheets, 19 recordings |
 | --- | ---: | ---: |
 | Codas · `m` | 588 · 1.1609 s | 472 · 1.1674 s |
 | **P1, 2.5–3.5 s** | 107/74.70 = 1.432 [1.171, 1.725] | **90/64.34 = 1.399 [1.111, 1.742]** |
 | 2016-04-12 | 23/12.84 = 1.79 | 23/12.84 = 1.79 |
 | 2018-05-20 | 64/44.83 = 1.43 | 55/38.61 = 1.43 |
 | 2018-05-23 | 20/17.04 = 1.17 | **12/12.89 = 0.93** |
-| P2, D | −0.101 [−0.764, +0.307] | −0.214 [−1.053, +0.194] |
-| End-only · start-only | 25/24.85 · 20/18.07 | 22/22.43 · 20/16.74 |
+| P2, D (corrected cut) | −0.325 [−1.055, +0.110] | −0.487 [−1.436, +0.006] |
+| End-only · start-only (corrected cut) | 25/24.85 · 33/24.80 | 22/22.43 · 33/22.49 |
 | Shortage, 0.25–2.0 s | 79/134.79 = 0.586 [0.386, 0.726] | 68/116.05 = 0.586 [0.354, 0.747] |
 | Decisions | P1 supported, P2 fails | **P1 supported, P2 fails** |
 
-**Both decisions are unchanged, and the support for P1 is weaker.** The excess now rests on two dates. Leaving out one date at a time gives 1.30, 1.36 and 1.52. The two May 2018 dates alone give 67/51.50 = 1.301 [0.935, 1.697], which is inconclusive under the same rule. The shortage stays below chance on all three dates (0.29, 0.68, 0.62). In 100 synthetic sets on this smaller sample the rule still found an end-anchored excess in 100 (P1 and P2 in 99) and a start-anchored one in 100, with 2 false calls. The independent recount gives 90/64.34 and the same three dates.
+**Both decisions are unchanged, and the support for P1 is weaker.** The excess now rests on two dates. Leaving out one date at a time gives 1.30, 1.36 and 1.52. The two May 2018 dates alone give 67/51.50 = 1.301 [0.935, 1.697], which is inconclusive under the same rule. The shortage stays below chance on all three dates (0.29, 0.68, 0.62). In 100 synthetic sets on this smaller sample the rule still found an end-anchored excess in 100 and a start-anchored one in 100, with 1 false "P1 and P2 supported" and 1 "P1 supported, P2 inconclusive" (corrected cut). The independent recount gives 90/64.34, D −0.487 and the same three dates.
 
 ### What it means
 
-**What this shows.** Relative to another voice's coda, a second voice's starts follow an alternating pattern in the pooled data from dates outside S01: fewer than chance for about two seconds, more than chance around three seconds, fewer again around five. Rotating one voice against the other removes this structure, but a voice's own regular calling can also survive such a comparison ([#359](https://github.com/DenisSergeevitch/whales2human/pull/359), below). This pattern matches the roughly two-second turn gaps reported for sperm whales in the cross-species review by [Pika et al. 2018](https://doi.org/10.1098/rspb.2018.0598). It is a **timing association between local voices**. It does not show who responds to whom. The same profile would arise if A were timing its codas from B's. It is not tied to the end of the coda.
+**What this shows.** Relative to another voice's coda, a second voice's starts follow an alternating pattern in the pooled data from dates outside S01: fewer than chance for about two seconds, more than chance around three seconds, fewer again around five. Rotating one voice against the other removes this structure, but a voice's own regular calling can also survive such a comparison ([#359](https://github.com/DenisSergeevitch/whales2human/pull/359), below). This pattern matches the roughly two-second turn gaps reported for sperm whales in the cross-species review by [Pika et al. 2018](https://doi.org/10.1098/rspb.2018.0598). It is a **timing association between local voices**. It does not show who responds to whom. The same profile would arise if A were timing its codas from B's. The prediction that it is tied to the end of the coda failed.
 
 **Limits.** Three dates, one of which shows no delayed excess without its disputed sheet. The S04 sheets pool all non-wearers into one role. Annotation coverage can still shape what counts as a start. The first S01 pattern was found post hoc, and only this follow-up counts as a test.
 
@@ -144,8 +160,10 @@ python3 -I experiments/reply_peak_check.py "$D"
 # without the two disputed sheets (add --sample may for the May dates alone)
 python3 -I experiments/reply_peak.py "$D" --skip sw140b_Coda_27 sw143a_Coda_8
 python3 -I experiments/reply_peak_check.py "$D" --skip sw140b_Coda_27 sw143a_Coda_8
+python3 -I experiments/reply_peak_test.py                    # synthetic windows, no inputs
+python3 -I experiments/reply_peak.py "$D" --first-run         # the first scoring, wrong cut
 ```
 
-Standard library only, Python 3.11+ (run with 3.12.10 on Windows). Inputs are SHA-256 checked. The independent recount uses its own parser and brute-force loops. It reproduces every observed count exactly and every expected count to within 0.01. Run time is under a minute per sample. The power runs take a few minutes.
+Standard library only, Python 3.11+ (run with 3.12.10 on Windows). Inputs are SHA-256 checked. The independent recount uses its own parser and brute-force loops. It reproduces every observed count exactly and every expected count to within 0.01. The follow-up recount hashes all its inputs itself, including skipped sheets, and also covers P2. Run time is under a minute per sample. The power runs take a few minutes.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
