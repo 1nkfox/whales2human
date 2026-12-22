@@ -6,6 +6,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #8](https://github.com/DenisSergeevitch/whales2human/pull/8). No discovery changed. The [fixed adjustment to another voice](theories/failed/quarter-step.md) worsened the next opening forecast: on 282 recorded returns, equal-date mean absolute error was 34.47 ms versus 28.58 ms for the baseline and 24.57 ms for repeating the wearer’s previous opening gap.*
 
+*Reviewed 2026-12-21 in [#203](https://github.com/DenisSergeevitch/whales2human/pull/203). No discovery changed. The [clan-mixture check](discoveries/galapagos-clan-mixture.md) reports TV 0.141 at the seven-clan likelihood fit and 0.113 when TV is minimized directly. The date interval keeps S02 fixed, and the multinomial p-value treats calls as independent. The comparison concerns these seven empirical distributions.*
+
 *Reviewed 2026-12-20 in [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). No discovery changed. The [T03 follow-up check](theories/current/endings.md#first-check-on-existing-annotations) found no early same-label resumption after W01 endings, the [floor comparison](theories/current/endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers) was withdrawn because S05 labels are reproduced by overlap order, and the [W01 rescore](theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) kept the birth result under an end-only sensitivity.*
 
 *Reviewed 2026-12-20 in [#306](https://github.com/DenisSergeevitch/whales2human/pull/306). No discovery changed. The [order-preserving check](discoveries/closing-gap-order.md) uses existing annotations and does not resolve the boundary explanation.*
@@ -339,5 +341,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#153](https://github.com/DenisSergeevitch/whales2human/pull/153). No discovery changed. After the clock correction, the [pause forecast](theories/failed/buzz-pause.md) increased error on one date and changed no decision on either date.*
 
 *Reviewed 2026-12-20 in [#182](https://github.com/DenisSergeevitch/whales2human/pull/182). No discovery changed. The [caller classifier](theories/failed/acoustic-id.md) issued 21 names on later dates and all were wrong.*
+
+*Reviewed 2026-12-20 in [#190](https://github.com/DenisSergeevitch/whales2human/pull/190). No discovery changed. [Early renewal](theories/current/renew.md) occurred in 33 buzzes, none among 40 forecast targets.*
 
 *Reviewed 2026-12-21 in [#597](https://github.com/DenisSergeevitch/whales2human/pull/597). No discovery changed. [T-597](theories/current/coarticulation-depth-audit.md) audited the published S58B coda-vowel coarticulation model (`PhonologyCodaVowel.R`, `n = 760`) against whale concentration, S06 hydrostatic depth and posture, subtype sensitivity checks, paired Last-Click and anticipatory checks, and within-bout fixed effects; the coarticulation claim is inconclusive and not robust on S58B + S06.*
