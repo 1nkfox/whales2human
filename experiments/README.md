@@ -29774,6 +29774,101 @@ on 23 May the median Brier loss rises .014887 to .021743. In loss
 order the columns are history, flag, smooth, combined, prevalence
 and replacement. Bounds use all controls in order except combined.
 
+## Coda 1521
+
+[Report](../theories/failed/coda-1521.md) · [Plan](https://github.com/weals-theater/whales2human/blob/9fb729d9e38d4d6b885fa45a625f6edb40b9eca3/experiments/second-short-interval-plan.md)
+
+Use Python 3.11+ with NumPy. Set CLICKS to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from f35af43. Both paths check SHA-256 266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2. Terms unclear, keep source and case logs in a scratch directory D outside Git. From the root run
+
+```sh
+python3 -IB experiments/coda_1521.py "$CLICKS" > "$D/recovery.log"
+python3 -IB experiments/coda_1521_check.py "$CLICKS" > "$D/scan.log"
+grep '^case ' "$D/recovery.log" | diff -u "$D/scan.log" -
+grep -E '^(outcomes 0 0|risk 0 0|mean|omissions|rotate)' "$D/recovery.log"
+```
+
+Expect 7,622 matching case lines. A second calculation uses clock strings, a forward scan and augmented least squares. Cases give A shift, copy veto, date, A and B suffixes, nominal ns, outcome, number of regular intervals and losses for constant, B, context, gap and rotation. Flow counts candidates, span, depth, sparse A, copy exclusions and kept. Outcomes counts decisions, immediate, later short, long and timeout. Rotate gives cases, blocks, singleton blocks and unchanged values. Mean gives supported dates and five losses, nominal gap .07486626. Omissions gives minimum and maximum gap minus each alternative in the same order.
+
+To check sonar timing after scoring, set TRAIN to [S299R](../SOURCES.md#s299r-regular-search-trains) Supplement_data.csv from e454459 and FFI to the [S164F](../SOURCES.md#s164f-double-deployments) cruise report PDF. From the repository root run
+
+```sh
+PYTHONPATH=experiments python3 -B - "$CLICKS" "$TRAIN" "$FFI" <<'PY'
+"""T-1521. Sensitivity to experimental periods, added after scoring."""
+from collections import defaultdict
+from csv import DictReader
+from datetime import datetime
+from pathlib import Path
+from runpy import run_path
+import sys
+
+import numpy as np
+
+model = run_path('experiments/coda_1521.py')
+S = model['S']
+# S164F, Table 3.4, pp. 24–25. CEE01 first run, CEE09 test signals.
+TEST = {'19_241': (16*3600+43*60)*S, '19_255': (15*3600+27*60)*S}
+
+
+def limits(trains):
+    model['pin'](trains, '6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d')
+    # S299R GMTtime includes the date. Keep the next day's times above 86400.
+    starts = {'17_182': datetime(2017, 7, 1), '17_186': datetime(2017, 7, 5)}
+    by_tag = defaultdict(list)
+    with trains.open(newline='') as f:
+        for row in DictReader(f):
+            tag = row['ind'][2:]
+            kind = row['ExposureType']
+            if tag[:-1] in starts and kind != 'BP':
+                t = datetime.fromisoformat(row['GMTtime']) - starts[tag[:-1]]
+                by_tag[tag].append((int(t.total_seconds())*S, kind))
+    first, active = {}, {}
+    for day in starts:
+        tags = [day+a for a in model['GROUPS'][day]]
+        rows = [r for tag in tags for r in by_tag[tag]]
+        first[day] = min(t for t, _ in rows)
+        # NS is the no-sonar control. Each of the four tags also has active rows.
+        active[day] = min(min(t for t, k in by_tag[tag] if k in ('MPS','HPS','CAS'))
+                          for tag in tags)
+        print('limits', day, first[day]//S, active[day]//S)
+    return first, active
+
+
+def check(rows, label, cutoff):
+    sample = [r for r in rows if r[0] not in cutoff or r[2] < cutoff[r[0]]]
+    # Check that no 12 s follow-up from a retained decision crosses a cutoff.
+    assert all(r[2]+12*S < cutoff[r[0]] for r in sample if r[0] in cutoff)
+    loss = model['scores'](sample)
+    result = []
+    ntrain = 0
+    for day in model['GROUPS']:
+        ids = [i for i,r in enumerate(sample) if r[0] == day]
+        if day.startswith('17'):
+            ntrain += len(ids)
+            print('train', label, day, len(ids))
+            continue
+        immediate = sum(sample[i][5]=='short' and sample[i][6]==0 for i in ids)
+        assert len(ids)>=20 and 0<immediate<len(ids)
+        base, gap = loss[ids, 2:4].mean(axis=0)
+        result.append((base, gap, gap-base))
+        print('test', label, day, len(ids), immediate,
+              *(f'{v:.8f}' for v in result[-1]))
+    print('mean', label, ntrain, len(sample)-ntrain,
+          *(f'{v:.8f}' for v in np.mean(result,axis=0)))
+
+
+if __name__ == '__main__':
+    clicks, trains, report = map(Path, sys.argv[1:])
+    model['pin'](report, '204ab773f3a29f212563e7c801afc54b4640a433c03f39f147d762a3b3a0ec07')
+    first, active = limits(trains)
+    rows = model['sample'](dict(model['tracks'](clicks)), 0, 0)
+    check(rows, 'test-only', TEST)
+    check(rows, 'before-experiment', TEST | first)
+    check(rows, 'before-active', TEST | active)
+PY
+```
+
+Restricting test dates by experiment timing gives −.000062. Also restricting training gives −.000059. Both still lose on 255 and 259.
+
 ## Deviations from running pace
 
 [T-977 plan](online-pace-plan.md) · [Report](../theories/failed/online-pace.md)
