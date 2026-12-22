@@ -14,6 +14,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1351 · Hunting together](hunt-together.md) | Whales tagged side by side hunt in the same minutes, +.39 against .00 by chance, though two of 14 pairs do not. Two far pairs do not. Find moments when only one whale could have known that the other was leaving. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
+| [T03 · W01 ninth-click prefix order](w01-prefix-rise.md) | Timing order raised equal-date loss on reused S02, with an inconclusive interval at the planned gain. Try the frozen comparison on new continuous audio with blinded boundaries. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T02 · Near-minimal a/i pairs](minimal-vowels.md) | Seek non-overlapping calls with the same gaps and posture, plus an independently recorded listener. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
