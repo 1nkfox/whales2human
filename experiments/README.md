@@ -6865,6 +6865,59 @@ python3 -I "$F/check.py" "$D/Manuscript_mtab_etab.Rd" "$D/Supplementary_data.Rda
 
 58 dives in seven field experiments. Equal-experiment MAE 210.72 m from B history, 223.37 m using A’s time at depth and 237.46 m using buzzes. On the 29 dives where the layer choices differed, errors were 243.94 m with buzzes and 214.08 m with time at depth.
 
+## Next coda spectrum
+
+[T-56](../theories/failed/next-vowel.md) joins [Assayag et al. (S19A)](../SOURCES.md#s19a-retagged-deployment)
+to [Beguš et al. (S58B)](../SOURCES.md#s58b-spectral-labels) on the same recordings.
+From the repository root, download the pinned CSVs outside the checkout.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/vowel" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/vowel/dswp-2014-2016-retagged-maor-2025.csv"
+for name in codamd codasp; do
+  curl -fLsS "https://raw.githubusercontent.com/Project-CETI/coda-vowel-phonology/be751b8761c87813754dba10ad7068a9e71367c0/$name.csv" -o "$D/vowel/$name.csv"
+done
+```
+
+In the [Jacobs et al. v2 archive](https://data.mendeley.com/datasets/msvscjgtfp/2),
+download these individual files to `$D/S06`. This is the only manual data
+step. The [script](vowel.py) verifies 11 files for the full replay. It uses
+[the shared input checker](check_inputs.py) to select the [44 launch paths](launch-files.txt)
+from [inputs.sha256](inputs.sha256). Seven of those paths supply the development tags.
+The [four additional checksums](vowel.sha256) cover the three CSVs and the
+transfer tag `sw16_103aprh10.mat`. The [shared list](#check-the-shared-input-list)
+also contains that tag. Its two checksums must agree. All paths are relative to `$D`.
+
+```text
+sw14_106aprh10.mat  sw14_114bprh10.mat  sw14_119aprh10.mat
+sw15_061bprh10.mat  sw15_078aprh10.mat  sw15_085aprh10.mat  sw15_090aprh10.mat
+sw16_103aprh10.mat
+```
+
+Tested with Python 3.13.14. Use a fresh environment.
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install numpy==2.4.6 scipy==1.15.3
+.venv/bin/python -I experiments/vowel.py "$D" --events --transfer
+.venv/bin/python -I experiments/vowel.py "$D" --events --transfer --automated
+```
+
+Expect `all 104 5 0.026433 0.026861 -0.000428` for manual labels and
+`all 90 6 0.015631 0.018813 -0.003182` for the automated sensitivity check.
+Columns give cases, dates, baseline and augmented Brier scores, then gain.
+The manual run also rescores the same predictions against 91 unambiguous
+automatic targets. The separate automated run changes both labels and training.
+Both print `sw103a no scored forecast`. That date has been examined. Omit
+`--transfer` for development only.
+
+Each `event` gives tag, three coda IDs (prior, cue, target), long-gap flag,
+prior and target labels, automated target, delay from cutoff in ms, overlap,
+two probabilities of *i* and gain. Negative gain means the gap increased
+error. A `miss` marks an incorrect category from persistence or either model.
+The [plan](vowel-plan.md) distinguishes original tests from later checks.
+
 ## Shared foraging
 
 [Plan](shared-foraging-plan.md) · [analysis](shared_foraging.py) · [results](../theories/failed/shared-foraging.md).
