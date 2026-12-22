@@ -19419,6 +19419,27 @@ verifies every scored row to 1e−9 and checks 37 provisional source
 links across three dates. The CSVs contain both forecasts and all
 errors for local review. This is a new analysis of known dates.
 
+## Braking during vertical travel
+
+[T01 report](../theories/failed/vertical-braking.md) · [Plan](vertical-braking/plan.md)
+· [#1494](https://github.com/DenisSergeevitch/whales2human/pull/1494).
+
+Use Python 3.11, NumPy 1.26.4 and SciPy 1.16.2 from the repository root.
+Set `D` to a writable directory outside the worktree with the same pinned
+`retag.csv` and 12 MAT files as [the turning direction test](#turning-in-heading-versus-pitch).
+Both programs verify the input versions. Numerical processing uses one thread.
+
+```sh
+python3 -IB experiments/vertical-braking/score.py "$D" --out "$D/braking.csv"
+python3 -IB experiments/vertical-braking/check.py "$D" "$D/braking.csv"
+```
+
+Expect 351 earlier and 85 later forecasts. Equal-date MSE (m/s)² rises from
+.00845830 to .00876370 earlier, and from .01128323 to .01152535 later. The
+checker reconstructs all 436 keys and refits both forecasts independently.
+The local CSV includes each row's predictions and loss difference. Both
+panels reuse previously studied dates.
+
 ## Turning between endpoints
 
 [T-1307 result](../theories/failed/turn-excess.md) · [Plan](turn-excess/plan.md)
@@ -22502,6 +22523,28 @@ Expect 251 informative files and excess TV 0.123971. Holding published
 position fixed leaves 177 and 0.108809. The checker independently
 identifies all 254 and 180 eligible splits including those without
 within-length exchanges. Keep input and per-file output local.
+
+## Feeding-start spacing and repeated starts
+
+[T01 · Report](../theories/failed/feeding-start-spacing.md) · [Plan](buzz-package-repeat-plan.md)
+· [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+
+Use the pinned S160W `Supplementary_data.Rdata` linked in the source ledger.
+Set DATA to its path and OUT to a writable directory outside the checkout.
+The scripts limit NumPy to one thread. Tested with Python 3.11.9 and NumPy 1.26.4.
+
+```sh
+python3 -IB experiments/buzz_package_repeat.py "$DATA" --details "$OUT/feeding-start-spacing.csv"
+python3 -IB experiments/check_buzz_package_repeat.py "$DATA" "$OUT/feeding-start-spacing.csv"
+```
+
+Expected 368 issued, 366 scored and 274 with a matched preceding outcome.
+The full equal-pair Brier losses are .136188153 (B history), .168062493
+(joint history) and .167936476 (joint plus spacing). On the 274 common
+windows, joint-minus-augmented savings are −.000868190 after and
+−.003796026 before the A pattern. The checker reconstructs outcomes and
+independently refits and verifies every forecast. Keep the detail file local.
+
 
 ## Repeat after a restart
 
@@ -29366,6 +29409,21 @@ and aggregation separately. The file lines identify the largest
 excess error and the sheet rows losing to copying. No raw input
 is distributed.
 
+## Coda 1549
+
+[Report](../theories/failed/coda-1549.md) · [Plan](https://github.com/weals-theater/whales2human/blob/9565c27838aa753e163ad18727341194e6cf5d54/experiments/opposed-medians-plan.md)
+
+Use Python 3.11+ with xlrd 2.0.2. From the repository root set DIALOG to [S01](../SOURCES.md#s01-dominica-dialogues) sperm-whale-dialogues.csv at 7228c8e and MAY to the directory containing the 27 [S04](../SOURCES.md#s04-may-recordings) launch XLS files. Set D to a scratch directory. Both scripts verify [SHA-256 pins](inputs.sha256). Separate data terms unclear. Keep inputs and case logs outside Git.
+
+```sh
+python3 -IB experiments/coda_1549.py "$DIALOG" "$MAY" > "$D/signs"
+python3 -IB experiments/coda_1549_check.py "$DIALOG" "$MAY" > "$D/forward"
+grep -E '^(case|day) ' "$D/signs" | diff -u - "$D/forward"
+grep -E '^(counts|means|omit) ' "$D/signs"
+```
+
+Expect 563 matching lines. The check scans forward with a role history, reads decimal times and computes fractions exactly. Case gives source, restricted B opening flag, date code, record, older A and B row numbers, latest B, A and returning B rows (header included), median rise flags B, A and rotated A, longer B opening, tied opening, then probabilities for history, history with A, history with rotated A and always reversing B. Day gives n and four Brier losses. Counts includes disagreements per date. Omit gives the range of mean gains over history (0) or rotation (2) on dropping a date score. The full-panel means with A are .25825862 for 238 S01 returns and .26139384 for 57 S04 returns.
+
 ## Projected beats
 
 [T-990](../theories/failed/phase-landing.md) uses Python 3.11+, NumPy
@@ -29837,6 +29895,19 @@ python -I experiments/reply_profile_check.py "$D" "$D/replay.txt"
 ```
 
 Expect 1,184 rows, 877 usable, 312 issued, 58 scored across four blocks. The scorer prints the per-view inventory, exclusion counts, comparisons, flags, miss ledger and follow-up checks. Times cover each full file from zero to the printed duration in seconds. `?` means date unknown. The ledger lists 1-based sheet rows A0, A, B0, B, target. `nan` denotes a relative error with zero denominator. The separate checker uses WAV PCM, transfer-function filtering, Fourier autocorrelation and a different history search. It checks the 58 row tuples, 580 case comparisons and 60 mean errors and tests slope signs by finite differences. It uses the four recorded contributing groups, so it checks the arithmetic on these observations only.
+
+## Coda 1490
+
+[Report](../theories/failed/coda-1490.md) · [Plan](https://github.com/weals-theater/whales2human/blob/91f4a355953f24ffa948a3cf7cff9f2391126bae/experiments/interval-left-edge-plan.md). Use Python 3.11+ and NumPy. TRAIN is Supplement_data.csv (local train.csv) from [S299R](../SOURCES.md#s299r-regular-search-trains) at e454459, Isojunno et al. with the 3S teams. CLICKS is clall.txt from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) at f35af43, Marques supplement and field teams. Both programs verify both SHA-256 hashes. Keep inputs and logs outside Git, see ledger for terms. Set D to an existing scratch directory and run from the repository root.
+
+```sh
+python3 -IB experiments/coda_1490.py "$TRAIN" "$CLICKS" > "$D/join.log"
+python3 -IB experiments/coda_1490_check.py "$TRAIN" "$CLICKS" > "$D/join-check.log"
+grep '^case ' "$D/join.log" | diff -u - "$D/join-check.log"
+grep -E '^(rate|grid|example|rows|score .* all |fields|replacement|locator)' "$D/join.log"
+```
+
+Expect no diff on 7,703 cases. Case gives tag, CSV ID from the first column, ClickN, label and joint match flags for leading, internal and trailing. The second calculation independently reads the two tables, slices a global gap array and computes central ranks directly. Score gives window, group, tolerance in ticks, denominator and three hit counts in the same order. Closed all at 1 tick gives 3, 747 and 5,441. Fields shows internal first, internal median and trailing median match flags. Replacement shows joint flags for trailing, zero and high. Locator gives ID, ClickN, two reported intervals in seconds then first internal gap, appended gap, internal and trailing medians and time from window end to next detection in ns.
 
 ## Order of shared gaps
 
@@ -37002,3 +37073,18 @@ The scorer checks all three SHA-256 values. Python 3.12, numpy 2.2.6, rdata 0.11
 
 Each takes under a minute. Expect 46 hunts, +0.33, p .1944 and `not supported`. The recount gives +0.3305.
 
+## Feed and stay
+
+[Result](../theories/failed/feed-and-stay.md) · [Plan](feed-and-stay/plan.md) · [Expected output](feed-and-stay/output.txt).
+A directory `D` outside the checkout needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)),
+`Manuscript_mtab_etab.Rd` of [S148M](../SOURCES.md#s148m-norwegian-minute-records) and `Supplementary_data.Rdata` of [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).
+The scorer checks all three SHA-256 values. Python 3.12, numpy 2.2.6, rdata 0.11.2. No manual steps. No script prints a click time.
+
+```sh
+"$P" -I experiments/feed-and-stay/feed_and_stay.py "$D" --plan
+"$P" -I experiments/feed-and-stay/feed_and_stay.py "$D"
+"$P" -I experiments/feed-and-stay/checks.py "$D"
+"$P" -I experiments/feed-and-stay/recount.py "$D"
+```
+
+Each takes about a minute. Expect 185 hunts, +0.24, p .0852 and `not supported`. The recount gives +0.2434.
