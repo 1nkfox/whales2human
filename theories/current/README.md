@@ -6,6 +6,9 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
+| [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
+| [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
 | [T-525 · Sustained roll](side-roll.md) | New paired recordings with both opening rhythms and enough banks from near level. |
 | [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
 | [T-667 · Long pauses and speaker credits](long-gap-support.md) | Localize both callers around a 4–8 s gap. None of the ten cases from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) has reciprocal wearer credits on two tags. |
@@ -63,6 +66,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-513 · Fifth arrival](fifth-arrival.md) | Four-mark pairing preserved 310/321 fifth arrivals within 1 ms. Check direct paths and independent annotations on a new pair. |
 | [T-541 · Companion clocks](companion-links.md) | Two independent caller assignments with the companion level across both wearer states. All seven original pairings crossed dates. |
 | [T-493 · Joining at the onset, May 2018](may-join.md) | On independent 2018 tags, non-wearer onsets in the first second after a wearer onset were 1.40× the rotation expectation (45 vs 32.1, p 0.021; first published 1.37×), but 23 May went the other way (0.76×). Needs a third set of voice-separated encounters. |
+| [T-737 · Wearer joining](wearer-join.md) | The tag wearer starts into other voices' just-begun codas 2.5× as often as its own cycle predicts (supported, exploratory), much of it within 0.2 s. Freeze it with #548 on new, audio-checked recordings, and separate onsets the wearer could and could not have heard. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
 | [T-362 · Deep rise](deep-rise.md) | Coda marks from continuous tag audio while the wearer is level at depth. On the 13 frozen tags, annotated codas at 50 m or deeper fell only in descents and ascents, so 0/384 cases rose. Post hoc, 061b adds 40 cued level times and 12 rises in three 40 s runs on one tag and one date, with no uncued comparison. On all 19 tags (755 retained, 12/346 vs 0/409, 1 scorable date) still an evidence gap. |
@@ -79,6 +83,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T03 · Audio after the ending](post-ending-audio.md) | After no W01 forecast did a peak pass the similarity rule (0/18, 0.00 expected), but the frozen minimum was 20, and on these clips the rule recovered known clicks in only 13/18. Need more independently annotated audio with padding after the end. |
 | [T02 · Warning expiry](warning-expiry.md) | Test both sides of the projected return time repeatedly within independently localized pairs. |
 | [T-352 · Descent reinforcement](descent-reinforcement.md) | Independently located callers and isolated openings with enough earlier motion comparisons. |
+| [T-1013 · Companion age and spectrum coverage](age-spectrum.md) | Same adult following independently localized callers from multiple age classes on several dates. |
 | [T01 · Partner call and strokes](partner-fluke.md) | Two-tag days on which the caller is still and the listener is gliding, with callers checked by voice. |
 | [T-124 · Reply gap](reply-gap.md) | The direction split of reply timing, frozen, on tags outside S19A, with caller–listener distance. |
 | [T-165 · Same caller, different companion](companion-addressee.md) | An expanded identity-verified archive with recording-level companion rosters clearing ≥20 informative whole-date permutations and ≥50% power, or synchronized two-recipient (`P` vs `Q`) encounters clearing the arrival-gap separation floor. |
@@ -207,9 +212,11 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1072 · Posture at the last click](head-hold.md) | Of 966 wearer codas, 20 holds preceded clean switches and no eligible switch followed a return toward horizontal. Seek localized exchanges spanning both postures. |
 | [T-1074 · Repeating after three seconds](silent-repeat.md) | Same-type repeats occurred in 11/14 unfilled windows versus 16/19 with a prompt start, all of type 1+1+3. Check continuous localized recordings with multiple initial types. |
 | [T-1075 · Rhythm across three renditions](calf-practice.md) | All three juvenile triples had smaller second steps in normalized L1 distance. One date and no calf triples qualified. Two alternative distances fell in only two triples. Compare identified young callers across dates against matched adult repetition. |
+| [T-1077 · Expanding the adult rhythm reference](rhythm-stability.md) | Inconclusive. Expanding 82 adult pairs to 177 left both means below the same six Tweak distances on average. Fork exceeded Tweak’s maximum for 1+1+3. The only 5R1 run from Tweak cannot be omitted. Seek multiple juveniles across dates at overlapping tempos. |
 | [T-1076 · Rhythm in adult repeats](adult-practice.md) | Across eight adults, 23 of 41 runs converged. Weighting types as in Tweak gave a mean distance reduction of 0.002907 versus 0.010211 for Tweak. Omitting Sam changed the adult mean to −0.000017. Match initial variability and type across multiple identified juveniles and adults. |
 | [T-1081 · Listener rule on known wearers](listener-rule.md) | Caller labels that do not rest on pulse intervals, on any remote recording. |
 | [T-1083 · Other whales after the wearer's coda](other-shortage.md) | Inconclusive, narrowly (HR 0.63, 0.39–1.02). Recordings with labelled voices on dates that nobody has scored. |
+| [T-1132 · Own-cycle recount, 2018](own-cycle-recount.md) | Exploratory recount of [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516) with a separate worksheet reader: every published number reproduces (O 31 vs E_own 39.77, HR 0.676). A bout-preserving 3–10 s shift of the other codas removes the shortage like a full rotation (p 0.006), so it is tied to coda ends. Point estimates put the shortage 1–2 s after the end (0.51), not 0–1 s (0.99), but the counts are small and the 0–1 s interval (0.60–1.55) includes 0.68: a direction, not a finding. Codas that overlap a wearer coda, so cannot be its own, give 5 vs 7.6 (0.63), too few to read. Next: identify callers on new paired tags without pulse intervals. |
 | [T-324 · Age and rhythm](age-direction.md) | Follow age-known pairs across dates, separating a pace change from a change of rhythm. |
 | [T-350 Search endings](search-stop.md) | Compare buzz and regular starts after the same previous activity on A with verified arrival times on B. |
 | [T-396 Sustained buzzing](buzz-five.md) | Test five seconds of buzzing against shorter buzzes on pairs with measured arrivals and enough matched short cases. |
@@ -219,9 +226,11 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-590 · Tempo and the next pause](tempo-pause.md) | Can a detector that closes a feeding buzz in real time retain the small gain in pause prediction on unseen deployments? |
 | [T-244 · Locating the receiver sample](receiver-sample.md) | Two different sample predictions in 104 cases. Seek independently timed and localized switches. |
 | [T-639 Opening order and spectral change](spectral-step.md) | Test new dates with independently assigned click spectra and blinded timing labels. |
+| [T-1135 · Template choice after a missing season](coda-1135.md) | Find repeated same-tempo recordings in two areas with verified effort during absences and at least three matched gap years. |
 | [T-678 · Sparring clock resolution](sparring-clock.md) | Both plots are too coarse for a robust switch within 50 ms. Test the next track and delayed long gaps on validated times. |
 | [T02 · Two return clocks](phase-clock.md) | Check power on new, independently assigned pairs with divergent periods before scoring starts. |
 | [T-840 · Two model flags](type-flags.md) | Confidence tracked type agreement within files. Removing flagged training calls lost to a count-matched control. Test with independent labels. |
+| [T-1130 · Gap length and within-day spread](coda-1130.md) | Use independently identified whales, separate stereo click times and repeated dates to separate timing error from within-form variation. |
 | [T-845 · Hellenic samples](hellenic-budget.md) | Compare equal-time sampling on new groups with a frozen type dictionary. |
 | [T-854 · Spacing reference dates](week-apart.md) | Match field effort and independently identify participants across days. |
 | [T-1128 · Rare forms and the next week’s yield](coda-1128.md) | Use new surveys with multiple days in each week and sample independently timed recording blocks in more areas. |
@@ -279,10 +288,13 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1016 · Unit pairs](unit-pairs.md) | Can relative timing improve on duration within click count across new seasons for A–T and A–F? |
 | [T-1022 · Missing marks on seven dates](hidden-dates.md) | Averaging dates equally, all five rules beat the longest gap in May (160 calls) and lost in March (20 calls). Separate edge and middle omissions on audio. |
 | [T-1023 · Orienting a waveform](wave-arrow.md) | Check absolute first differences on new unclipped recordings. The gain over the fourth alone fails the uncertainty check. |
+| [T-1017 · Immediate spectral copying](spectral-imitation.md) | Inconclusive. Seek independent dates with category changes at fixed rhythm and a common receiver. |
 | [T-168 · Vowel matching between tagged whales](vowel-match.md) | Evidence gap: 27 units on two dates. More simultaneous tag pairs with both wearers spectrally labelled, blind to the other tag. |
 | [T-1027 · Dependence between voices](voice-dependence.md) | Voices start together twice as often as rhythm explains, half as often 1–3 s apart and 1.4× as often 3–4 s apart. Most of that is what one voice's own rhythm does to a co-onset. Test the remainder with each voice's own-cycle hazard plus a co-onset term, fixed before new dates. |
 | [T-1034 · Ornaments and chorus change](ornament-change.md) | The published result reproduces, and pooled over dates position does not explain it: more changes after an ornament (p near 0.03 after a review repair), none before. Inside one recording date it is not established (93 vs 86.5, p = 0.26). It is not yet another whale's response: p = 0.16 once a pair must be two roles, the change is first marked on the caller's role, and the responder is not identified. Second recount after [#115](https://github.com/DenisSergeevitch/whales2human/pull/115). Test with a two-role flag and a recomputable label rule on recordings outside S01. |
 | [T01 / #1039 · Coda contour before shallow exit](coda-exit-contour.md) | 3 matched windows on two dates, two not testable (one tag), one only far-linked; need new synchronized calls, earlier motion and sufficient windows. |
 
+| [T-445 · Vowel switch after another voice](vowel-switch.md) | Inconclusive: no held-out gain on 498 wearer codas; no detectable effect, cue OR 1.16 (95% CI 0.52–2.64), only OR ≈ 2.5 detectable (switches only 6%; earlier version said "power 20%"). Bring at least 100 wearer vowel switches from five or more wearers and add depth change. |
+| [T-737 · Wearer joining, May 2018](may-wearer-join.md) | On the 2018 tags (new dates and recordings; wearer identity not checked), the wearer started a coda within 1 s after a non-wearer first click at HR 2.10, at equal own elapsed time (O 53 vs E_own 28.1, E_rot 32.1; rotation p 0.002). Unlike 2014–2016, there was no excess within 0.2 s. With a third-party audio cue screen (callers measured unlike the wearer) it was 6 vs 5.04, HR 1.08 (0.46–2.17). Needs callers with known positions to measure the latency. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
