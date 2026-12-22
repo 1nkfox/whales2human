@@ -25,7 +25,8 @@ sw143a on 23 May; [S04](../../SOURCES.md#s04-may-recordings), Gubnitsky et al. 2
 starts its next coda less often in the 2 s after another whale's coda ends than its own calling
 rhythm predicts: hazard ratio (HR) 0.676. T-1059 then showed that a caller check based on
 pulse intervals measured from the audio moves the HR to 0.937, but that removing as many
-random codas often does the same.
+random codas reaches 0.937 in 12 of 100 draws (31 of 100 when drawn only from the codas with
+an audio pulse interval). In this recount, 20 of 200 random draws reach it.
 
 Here I asked three things:
 
@@ -79,6 +80,8 @@ Here I asked three things:
 | Without sw140b | 124 starts, O 10, E_own 15.66, 0.591 | identical |
 | Without w | 0.690 | 0.690 |
 
+By tag, the plan's O vs E_own: sw140a 0 vs 3.13, sw140b 21 vs 24.11, sw143a 10 vs 12.52.
+
 Every count, coefficient and rotation statistic I compared agrees at the printed precision.
 The case tables themselves were not compared row by row, because T-516's is not committed. The plan's "reproduces exactly" criterion is met. No discrepancy needed a row-level
 explanation.
@@ -95,7 +98,10 @@ T-1059's audio-IPI variant (125 removed, O 23 vs 22.48, HR 0.937) is not recompu
 the 60 kHz FLAC audio and a FLAC decoder outside the Python standard library, and no per-coda
 list of its audio IPIs is committed. My first, uncommitted draft of the T-516 variant left the
 89 codas in the background count and gave 0.608 (0.551 / 0.766). T-516's text says they leave
-the background count. With that reading the numbers match.
+the background count. With that reading the numbers match. For contrast, T-516's own page
+reports that its 89 IPI-near codas alone as cues give O 12 vs E_own 11.37, HR 1.032
+(0.557–1.761): no shortage, but a post hoc row with E_own under its rule's minimum of 20. I
+did not recompute that row.
 
 ## Result 2: the shortage is tied to coda ends, not to bouts
 
@@ -107,6 +113,9 @@ the background count. With that reading the numbers match.
 Moving the other whales' codas by only a few seconds keeps which stretches of each wearer
 silence have other whales calling. It removes the shortage as completely as a full rotation.
 By the plan's rule (p ≤ 0.05), **the bout-structure rival does not explain the shortage.**
+One deviation: the scorer wraps a shifted coda back into its cluster as many times as needed,
+while the plan wraps once by the cluster length. This touches only the 3 of 233 shifted codas
+in clusters shorter than 10 s and does not change the B1 result.
 
 The definitions barely matter (B2, B4):
 
@@ -121,16 +130,19 @@ The definitions barely matter (B2, B4):
 
 The cue windows (B3, reported, no gate) show where the shortage sits:
 
-| Time after the other coda's end | O vs E_own | HR | 20 May / 23 May |
-| --- | --- | ---: | --- |
-| 0–1 s | 19 vs 18.10 | 0.989 | 0.878 / 1.157 |
-| 1–2 s | 13 vs 23.16 | 0.513 | 0.573 / 0.434 |
-| 2–4 s | 72 vs 59.29 | 1.286 | 1.823 / 0.659 |
-| 0.25–2 s | 26 vs 35.65 | 0.632 | 0.650 / 0.616 |
+| Time after the other coda's end | O vs E_own | HR | Profile 95% (post hoc, not in the plan) | 20 May / 23 May |
+| --- | --- | ---: | --- | --- |
+| 0–1 s | 19 vs 18.10 | 0.989 | 0.599–1.552 | 0.878 / 1.157 |
+| 1–2 s | 13 vs 23.16 | 0.513 | 0.288–0.851 | 0.573 / 0.434 |
+| 2–4 s | 72 vs 59.29 | 1.286 | 0.951–1.725 | 1.823 / 0.659 |
+| 0.25–2 s | 26 vs 35.65 | 0.632 | 0.410–0.943 | 0.650 / 0.616 |
 
-The whole shortage is in the second second after the end. In the first second the wearer
-starts as often as its own rhythm predicts. On 20 May the 2–4 s window then has an excess, as
-[T-929](catch-up.md) reported. On 23 May it does not.
+The point estimates put the shortage in the second second after the end (13 vs 23.16, HR
+0.513), not in the first (19 vs 18.10, HR 0.989). This is a direction, not a finding. The
+split was planned, but with no reading attached, and the counts are small. The interval for
+0–1 s (0.599–1.552) still includes the overall HR of 0.676. I computed the window intervals
+after a review asked for them, with the same profile method as P0. On 20 May the 2–4 s window
+has an excess, as [T-929](catch-up.md) reported. On 23 May it does not.
 
 ## Result 3: the caller rival is not resolved
 
@@ -141,6 +153,8 @@ starts as often as its own rhythm predicts. On 20 May the 2–4 s window then ha
 | A3 secondary: overlap, or worksheet IPI > 0.30 ms from the wearer's | 151 of 241 | 19 vs 23.94 | 0.682 (0.412–1.078) | 15 vs 18.22, 0.678 | 4 vs 5.72, 0.677 |
 | A3, the other 90 codas | 90 | 14 vs 17.21 | 0.775 (0.440–1.272) | 8 vs 10.41, 0.766 | 6 vs 6.80, 0.847 |
 
+- **A1.** Without the two sheets with uncertain caller assignment: 191 starts, 25 vs 30.17,
+  HR 0.702 (0.446–1.069); 0.649 on 20 May and 0.816 on 23 May.
 - **A2**, the caller check that uses no pulse interval, points the same way (0.632), but its
   expected count is 7.59, under the plan's minimum of 8. By the plan this is **unresolved**.
 - **A3** clears the plan's reading for "the caller rival does not explain it": HR 0.682,
@@ -158,9 +172,12 @@ starts as often as its own rhythm predicts. On 20 May the 2–4 s window then ha
 - **Reproduction:** exact (plan criterion met).
 - **Structure rival:** does not explain the shortage (B1 p 0.006).
 - **Caller rival:** unresolved under the primary check (A2: E_own 7.59 < 8). The secondary
-  check (A3) and the first-second result do not support it, but they do not exclude it.
+  check (A3) and the imprecise first-second result do not support it, but they do not exclude
+  it.
 - **Overall, by the plan's literal rule:** "reproduces and survives the tested rivals
-  (exploratory)". The rule counts "unresolved" as "not explaining". In the plan I should have
+  (exploratory)". HR is below 1 on each date in P0 (0.648 / 0.745), A1 (0.649 / 0.816) and
+  B4 (without sw140a 0.742 / 0.745, without sw140b 0.300 / 0.745). The rule counts
+  "unresolved" as "not explaining". In the plan I should have
   made the overall reading "rivals inconclusive" when a primary check is unreadable. The
   accurate summary is: **reproduces, survives the bout-structure null, and the caller rival
   remains open.**
@@ -170,8 +187,9 @@ starts as often as its own rhythm predicts. On 20 May the 2–4 s window then ha
 - **It shows** that T-516's numbers are an exact function of the public worksheets and the
   frozen rule. A reader bug shared by the earlier `xlrd`-based scripts is unlikely to explain
   them.
-- **It shows** that the shortage is locked to the end of the other coda at the scale of a
-  second or two, not to bouts of other-whale calling. Changing the own-cycle clock or the
+- **It shows** that the shortage is locked to the end of the other coda within a few seconds
+  (3–10 s shifts remove it), not to bouts of other-whale calling. Changing the own-cycle clock
+  or the
   follow-up cap, or dropping one tag of the 20 May pair, keeps the HR between 0.59 and 0.74.
 - **It does not show** who made the cue codas. Only 93 of 241 can be shown not to be the
   wearer without pulse intervals, and they give 5 starts against 7.6 expected.
@@ -185,7 +203,8 @@ starts as often as its own rhythm predicts. On 20 May the 2–4 s window then ha
 - A point against pure mislabelling, which I noticed only after scoring: in the scored data,
   8 of 234 wearer starts come within 1 s of the wearer's *own* previous coda end. If most cue
   codas were the wearer's own, starts 0–1 s after them should be rare. Instead the observed
-  count equals the expected one (19 vs 18.10). This is post hoc and not a test.
+  count equals the expected one (19 vs 18.10). This is post hoc and not a test, and it rests
+  on the same imprecise 0–1 s estimate (HR 0.989, profile 0.599–1.552).
 
 ## Individual cases
 
@@ -205,4 +224,5 @@ scoring.
 ## Reproduce
 
 See [the replay](../../experiments/README.md#t-new-own-cycle-recount). Already seen before the
-plan: T-516's, T-738's, T-888's, T-929's and T-1059's reported numbers, as listed in the plan.
+plan: T-516's, T-738's, T-888's and T-1059's reported numbers, as listed in the plan. T-929's
+page was read after scoring, only to compare the 2–4 s window.

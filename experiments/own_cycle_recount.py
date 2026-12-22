@@ -554,6 +554,12 @@ def main():
         summary("B2 follow-up cap %d s" % cap, risk_design(c2, stream_ends(c2)))
     for win in ((Fraction(1, 4), 2), (0, 1), (1, 2), (2, 4)):
         summary("B3 cue window (%s, %s] s" % (float(win[0]), win[1]), risk_design(co, ends0, win=win))
+    print("  B3 profile 95% intervals, same method as P0 (post hoc, not in the plan):")
+    for win in ((Fraction(1, 4), 2), (0, 1), (1, 2), (2, 4)):
+        Dw = risk_design(co, ends0, win=win)
+        bw = fit(Dw, [0, 1, 2])
+        lo, hi = profile(Dw, [0, 1, 2], bw)
+        print("   (%s, %s] s  HR %.3f (profile %.3f-%.3f)" % (float(win[0]), win[1], math.exp(bw[0]), lo, hi))
     for keep, lab in (({"sw140b", "sw143a"}, "B4 without sw140a"), ({"sw140a", "sw143a"}, "B4 without sw140b")):
         c4 = build(load_cache(sheets), keep_tags=keep)
         summary(lab, risk_design(c4, stream_ends(c4)))
