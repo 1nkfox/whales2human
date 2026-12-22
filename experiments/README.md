@@ -19628,3 +19628,39 @@ Direct losses .284579, .018645 and .005674 beat .320679, .036671
 and .007056 respectively. A separate row reader uses integer pulses,
 an augmented least-squares solver and alternate target formulas.
 
+## T-912 · Arrival and bank onset
+
+[Plan and decisions](arrival-bank-plan.md). Use Python 3.14 in an
+isolated environment with curl. From the repository root
+
+```sh
+D=$(mktemp -d)
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -I experiments/arrival_bank_inputs.py "$D"
+python3 -I experiments/arrival_bank.py "$D" > "$D/results"
+grep -v '^case ' "$D/results"
+python3 -I experiments/arrival_bank_check.py "$D" "$D/results"
+```
+
+The optional downloader uses the [#162 manifests](lead-runs/)
+for S01 and S19A (save the latter as
+`dswp-2014-2016-retagged-maor-2025.csv` under D), S07 WAVs 1414
+through 1418 and S06 prh10 files for 106a, 114b, 061b, 085a and
+103a. If range requests time out, rerun or copy the five MAT files
+from [Jacobs v2](../SOURCES.md#s06-depth-and-posture) to D/S06.
+Both routes verify hashes. Keep all data and output outside Git.
+
+Case lines give tag, S01 line (S19A for 103a), zero-based start
+and decision indices, then actual and earlier window results.
+Positive integers mark the first sample of the qualifying run in
+tenths of a second after decision. Zero means no qualifying run.
+Other codes identify exclusions. Score lines give tag, alignment
+shift and control lag in samples, then counts. The independent
+check shares the selected rows, reads source timestamps again and
+recomputes both flags by scalar circular differences. No manual picks.
+
+Expect [T-912](../theories/current/arrival-bank.md) to give 17 vs
+14 among 80 pairs on two dates, mean difference .03738644, shared
+sample 12011 on 085a and zero of 20 shifted triples beating or
+matching each of the five audio triples on either channel.
+

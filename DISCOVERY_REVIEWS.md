@@ -1095,3 +1095,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#911](https://github.com/DenisSergeevitch/whales2human/pull/911). No discovery changed. [T-911](theories/failed/pulse-check.md) retires three forecasts of measured pulse spacing on reused dates. The paired pulse discrepancy stands.*
 
+*Reviewed 2026-12-21 in [#912](https://github.com/DenisSergeevitch/whales2human/pull/912). No discovery changed. [T-912](theories/current/arrival-bank.md) found five waveform matches during an ongoing ascent. None qualified for the bank test and direct paths remain unverified.*
+
