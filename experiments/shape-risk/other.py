@@ -21,7 +21,7 @@ other = "S19A/dswp-2014-2016-retagged-maor-2025.csv"
 def read_other(root, manifest):
     hashes = {k: v for v, k in (r.split() for r in manifest.read_text().splitlines())}
 
-    def checked(name):
+    def checked_file(name):
         p = root / name
         if name == other and not p.exists():
             p = root / name.replace("S19A/", "S88A/")
@@ -31,7 +31,7 @@ def read_other(root, manifest):
 
     seq = []
     alt = []
-    with checked(other).open(encoding="utf-8-sig", newline="") as f:
+    with checked_file(other).open(encoding="utf-8-sig", newline="") as f:
         for i, r in enumerate(csv.DictReader(f), 2):
             if r["Tag"] != "sw103a":
                 continue
@@ -46,7 +46,7 @@ def read_other(root, manifest):
     assert len(names) == 27
     selected = 0
     for name in names:
-        path = checked(name)
+        path = checked_file(name)
         sh = xlrd.open_workbook(str(path)).sheet_by_index(0)
         if path.stem in {"sw140b_Coda_27", "sw143a_Coda_8"} or not set(sh.col_values(1, 1)) <= {
             0,

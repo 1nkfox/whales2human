@@ -119,6 +119,11 @@ error exactly at 30 ms. A further microsecond flips the label. All
 133 probabilities stay unchanged, yet that day's gain falls to .004388.
 This sensitivity calculation supplies no evidence the mark was wrong.
 
+## What to carry forward
+
+Use the last two completed intervals of the returning role as a
+low-cost control whenever a timing warning appears to work. It takes
+one ratio and one comparison once the baseline forecast is available.
 For the next test, choose the recorder and empty-date policy in advance.
 Keep the P and neighbour controls. Have annotators mark third clicks
 blind to A's timing, especially near the 30 ms boundary. Independent

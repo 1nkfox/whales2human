@@ -37,7 +37,10 @@ and [#898](../../theories/failed/pair-ratio.md) already tested timing
 ratios. [#247](https://github.com/DenisSergeevitch/whales2human/pull/247)
 checks repetition before an interruption. [#269](../../theories/current/tempo-following.md)
 illustrates the shared-tempo alternative. A bout, repertoire or group
-can affect both roles.
+can affect both roles. The contemporaneous [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388)
+by @boris-timofeenko examines the final gap of a call and how endings
+carry over. Our forecast is due at B2, before we know how many clicks
+the call will have. No last-gap or completed-length feature enters.
 
 ### How much of #1305 is the same?
 
@@ -99,10 +102,10 @@ isolates the extra updates and cannot measure all information in A.
 In #1305 a warning could have been issued on **88/133** of our main
 rows. Of the other 45, 28 lacked the same consecutive predecessor,
 nine failed the start-lag limit and eight had competing marks.
-For row 2823 the predecessor differs. Using P alone on the 45
-gives .019204 gain with .005572 minimum. Using the ungated step
-with P on those rows gives .021102 with .007545 minimum. We keep
-all 133 in both checks.
+For row 2823 the predecessor differs. Reverting to the P control on
+the 45 gives .019204 overall gain with .005572 minimum. Reverting
+to the step with P regardless of mismatch on those rows gives
+.021102 overall with .007545 minimum. Both checks score all 133.
 
 ### Controls and counterexamples
 
