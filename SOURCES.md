@@ -201,6 +201,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Takexito · [#426](https://github.com/DenisSergeevitch/whales2human/pull/426), review by @vezmenov | [T-426 later dates](theories/current/stroke-pause.md#correction-adding-sw103a-to-the-later-dates) | [S06](#s06-depth-and-posture) `sw16_103aprh10.mat` (SHA-256 `5a6a8e10…171d`, same file as the [main manifest](experiments/inputs.sha256)), [S19A](#s19a-retagged-deployment) `sw103a` rows. @vezmenov identified the file as recoverable and supplied an independent recount (1/16 vs 79/1,091). Our two scripts recount the same values. Use as above, later-date secondary only. No new external material. |
 | 2026-12-21 | @Takexito · [#426](https://github.com/DenisSergeevitch/whales2human/pull/426) | [T-426 coda-end rule](theories/current/stroke-pause.md#correction-coda-end-unknown-only-above-40-clicks) | Same [S19A](#s19a-retagged-deployment), [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) files and hashes as the T-426 rows above. Coda ends now follow the plan (`TsTo` + ICI sum, unknown only above 40 clicks). Post hoc and descriptive only, S19A `Duration` was compared with the summed ICIs for the 14 rows of uncertain end; it does not enter any score. No new external material and no literature cited. |
 | 2026-12-21 | @Takexito · [#426](https://github.com/DenisSergeevitch/whales2human/pull/426), review by @siriusfreak | [T-426 concentration diagnostics](theories/current/stroke-pause.md#post-hoc-diagnostics-after-the-second-review) | Same [S19A](#s19a-retagged-deployment), [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) files and hashes as the T-426 rows above. Additionally reads the S06 v2 `Aw` (whale-frame acceleration) array from the 9 development `prh` files with retained cues, band-passed forward only, for a post hoc stroke-crossing check; S06 depth also defines dives (runs at ≥ 10 m). @siriusfreak reviewed #426 with independent code and proposed the direction, depth, matched, dive, own-coda, outcome-window and accelerometer checks; we recomputed every number with our own code under the plan rule. No new external material and no literature cited. Only aggregate counts are published. |
+| 2026-12-20 | @vezmenov · [PR #400](https://github.com/DenisSergeevitch/whales2human/pull/400) | [T01 / #400](theories/failed/gulf-turn.md) | [S174G](#s174g-gulf-trio), [S344L](#s344l-three-tag-distances), [S180C](#s180c-gulf-clocks), [S400M](#s400m-air-gun-timing). Match Hildebrand Figure 8 rows to LATTE Figure 1 depth, test 254a timing against Ward, Miller and Madsen and forecast a rise following a companion’s last marked period. |
 | 2026-12-20 | @pafs · [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149) | [T03 follow-up check](theories/current/endings.md#first-check-on-existing-annotations) | [S01](#s01-dominica-dialogues) · Same release and checksum. Call start times, gaps and local whale labels on the seven development dates, with a later descriptive interval count over all 13 dates. No settings chosen on the spent dates. |
 | 2026-12-20 | @pafs · [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149) | [T03 floor check, withdrawn](theories/current/endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter) · Same releases and checksums. Call start times, gaps and local labels in all 17 S05 recordings; aggregate counts only, per the CC BY-NC-ND notice. |
 | 2026-12-20 | @pafs · [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149) | [W01 rescore on S05](theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) | [S05](#s05-birth-encounter) · Same release and checksum. W01 replay with call ends flagged when the next same-label call starts within 0.3 s; aggregate counts only. |
@@ -2592,6 +2593,21 @@ Author copyright, DalSpace distribution licence. Facts only.
   only. Researcher and publisher terms apply. No separate license
   identified. No figures or tag series included.
 
+- **Ann E. Jochens and Douglas C. Biggs** (2004), [Sperm Whale Seismic
+  Study in the Gulf of Mexico, Annual Report, Year 2](https://espis.boem.gov/final%20reports/3005.pdf),
+  OCS Study MMS 2004-067. Credit SWSS 2003 D-tag and visual teams.
+  Tables 3.2.6 and 3.2.8 with §3.2 text for the 14 June pair, release
+  notes and initial association. SHA-256
+  `e83acec155f7d1a2d080ae07022168100d26d3f245fa28a5d46cee2b23008c11`.
+- **Jessica Ward et al.** (2012), [Passive acoustic density estimation
+  of sperm whales in the Tongue of the Ocean, Bahamas](https://doi.org/10.1111/j.1748-7692.2011.00560.x),
+  *Marine Mammal Science* 28, [Table 1, p. E451](https://www.academia.edu/22760087/Passive_acoustic_density_estimation_of_sperm_whales_in_the_Tongue_of_the_Ocean_Bahamas).
+  Compare tag-on times for the Gulf reference records 254a/b/c and
+  165a. No Bahamas hydrophone records used.
+- [T-180](https://github.com/DenisSergeevitch/whales2human/pull/180) uses published times
+  only. Researcher and publisher terms apply. No separate license
+  identified. No figures or tag series included.
+
 ## S187D Aspect of coda clicks
 
 **Tyler M. Schulz, Hal Whitehead and Luke Rendell**. [Off-axis effects on
@@ -3985,6 +4001,13 @@ the clock, geometry and relative motion. No separate license found
 for the underlying data. Download the report from the repository.
 No original chart or reconstructed track files distributed.
 
+[The match to the SWSS field team](https://github.com/DenisSergeevitch/whales2human/pull/344)
+is our inference from the depth series. See [S174G](#s174g-gulf-trio)
+for original field and creak work. We read plotted points and check
+the clock, geometry and relative motion. No separate license found
+for the underlying data. Download the report from the repository.
+No original chart or reconstructed track files distributed.
+
 ## S344J Simultaneous tags
 
 **M. Johnson, P. Miller and P. L. Tyack** (Woods Hole Oceanographic
@@ -4399,6 +4422,18 @@ or copied. External inputs keep their original terms.
 - @vezmenov, [position comparison on #385](https://github.com/DenisSergeevitch/whales2human/pull/385#issuecomment-7895524065),
   20 December 2026 UTC. Cite the limits of the S148M cross-check
   on the b tags only. No positions taken from that comment.
+
+## S400M Air-gun timing
+
+**P. T. Madsen, M. Johnson, P. J. O. Miller, N. Aguilar Soto,
+J. Lynch and P. Tyack** (2006), [Quantitative measures of air-gun
+pulses recorded on sperm whales (Physeter macrocephalus) using
+acoustic tags during controlled exposure experiments](https://doi.org/10.1121/1.2229287).
+[Table I, PDF page 3](https://cetaceos.webs.ull.es/papers/2006/Madsen%20et%20al%202006.pdf#page=3)
+SHA-256 `323a3a9731fb1e4b5b35eafd8b5f6342d12f7e4aee646a7c897f9a7e6c081d13`.
+Check reported 254a times against [S174G](#s174g-gulf-trio).
+Same SWSS encounter. Publisher terms apply. No separate data
+license identified. Link only.
 
 ## Adding credit
 
