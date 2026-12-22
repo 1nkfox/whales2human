@@ -696,6 +696,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @artkruglov · [#1051](https://github.com/DenisSergeevitch/whales2human/pull/1051) | [T02 stereo matching](theories/failed/channel-abx.md) | Reuse [S07](#s07-wham-clips) pinned by T-83 for duplicate components, five delayed pulse windows and non-target offsets. [SABX](#sabx-speech-comparisons) inspired the choice and channel normalization. No audio redistributed. |
 | 2026-12-21 | @AlexVolkov31 · [#1054](https://github.com/DenisSergeevitch/whales2human/pull/1054) | [T-1054 · F and U](theories/failed/fusion-across-years.md) | [S28V](#s28v-caribbean-repertoires) FULL date, FVUnit, count and four gap fractions in 2005–10 and 2019, Table S2 for joint labels. [S358G](#s358g-unit-labels) EC1 references. [S1054K](#s1054k-unit-association-history) association history. [S01](#s01-dominica-dialogues) DominicaCodas date and code coverage only. |
 | 2026-12-21 | @lemonleks · [#1056](https://github.com/DenisSergeevitch/whales2human/pull/1056) | [T-1056 Remote shortage](theories/current/remote-shortage.md) | Reuse the 33 [S62R](#s62r-remote-codas) remote worksheets (click times) and WAV files, checked against `experiments/paired-opening.sha256`, to measure a pulse interval per coda, tell listeners apart and score T-465's own-cycle model. Reuse the 19 [S04](#s04-may-recordings) sample clips and worksheets (`Focal`, `IPI [ms]`, click times), checked against `inputs.sha256`, `sensor-shape.sha256` and `may-audio.sha256`, for a reported-only check of the interval estimator. Post hoc, after an internal review: reuse [S120](#s120-dominica-pulse-intervals)'s `IPI_dataset.xlsx` (SHA-256 `8e54f3e2…`), columns `Date` and `Name` and the unit sheet, to date S62R recordings by exact name. T-465's `own_cycle.py` from #465 at `82356744`, fetched and checked by SHA-256. No source files redistributed. |
+| 2026-12-21 | @artkruglov with OpenAI Codex · [#1057](https://github.com/DenisSergeevitch/whales2human/pull/1057) | [T02 · Acoustic rivals](theories/failed/shortlist.md) | Reuse [S19A](#s19a-retagged-deployment) for wearer IPI and timing, [S58B](#s58b-spectral-labels) for focal/name and duration checks, [S01](#s01-dominica-dialogues) for 2005–2012 histories only. [SVW](#svw-varying-speaker-lists) motivated varying candidate lists. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4141,6 +4142,14 @@ and the authors for the association and kinship analysis.
 units F and U on pages 15–16 to specify the historical pair, timing of
 increasing association and relatedness. No figure, individual histories
 or genetic data copied. Acoustic measurements are from [S28V](#s28v-caribbean-repertoires).
+
+## SVW Varying speaker lists
+
+**Raghuveer Peri, Seyed Omid Sadjadi and Daniel Garcia-Romero** (2023).
+[VoxWatch, an open-set speaker recognition benchmark on VoxCeleb](https://arxiv.org/abs/2307.00169v1).
+The effect of changing the candidate list motivated the [shortlist test](theories/failed/shortlist.md).
+Citation only. The authors retain their rights. No human recordings, code
+or other material from the paper are used.
 
 ## Adding credit
 

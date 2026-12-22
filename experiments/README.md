@@ -21795,3 +21795,28 @@ Tested with Python 3.13.3. The scorer and the recount each take about 20 s, the 
   - `--overlap`: overlaps 69. Without the 11 listeners with ≥ 2: HR 0.591873 (0.322943 to 1.084753). Without the 2 lag-edge listeners: HR 0.449047.
   - `--ipi-agree`: codas 1184, max |difference| 8.882e-16 ms, over 0.001 ms 0.
 
+## Shortlist
+
+[Plan](shortlist-plan.md) · [Historical follow-up](shortlist-history-plan.md) · [Result](../theories/failed/shortlist.md).
+
+Use Python 3.12.12. From the [source ledger](../SOURCES.md), put S19A at
+`$D/S19A/retagged.csv`, S58B [codamd.csv](https://osf.io/download/8jmp7/)
+at `$D/S58B/codamd.csv` and the S01 catalogue at `$D/S01/DominicaCodas.csv`.
+Use a data directory outside the checkout. The first two commands use only
+the standard library, check SHA-256 and write all rates, locators, misses
+and signed margins. Positive margin favors the correct member. The separate
+check uses NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -I experiments/shortlist.py "$D" > "$D/lists.json"
+python3 -I experiments/shortlist_history.py "$D" > "$D/years.json"
+python3 -I experiments/shortlist_check.py "$D" "$D/lists.json" "$D/years.json"
+```
+
+Expect 6,221 IPIs before taking windows, 12 primary queries, scores
+0.84014 and 0.37153 for random and closest pairs, and contrast 0.48597.
+The checker counts possible lists using combinations of more distant
+rivals and checks the historical distances as weighted matrices. The
+initial check assumed 100 ns precision for inter-click gaps. That assertion
+failed before scoring. The check now reads gaps as rational numbers.
+
