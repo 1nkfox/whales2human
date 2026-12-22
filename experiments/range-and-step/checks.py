@@ -48,3 +48,14 @@ for name, use in (("nearer half", ok & near), ("farther half", ok & ~near), ("al
     null = np.array([level(np.roll(zb, s), use) for s in shifts])
     print(f"  {name:12s} {far[use].min():.0f} to {far[use].max():.0f} m  median {level(zb, use):+.2f}, moved {np.median(null):+.2f}, "
           f"as high in {(null >= level(zb, use)).mean():.1%} of {len(shifts)}")
+
+import missed  # noqa: E402  the tolerant rule, from ../click-maker
+
+r.m.breaks = missed.tolerant
+when, away, _, _ = r.ranges(clicks)
+t, each = r.blocks(when, away)
+far, step = np.median(each, 1), r.in_step(t, a, b)
+ok = np.isfinite(step)
+q, p = r.score(far[ok], step[ok])
+print(f"makers named by the tolerant rule: {len(when)} stretches, {ok.sum()} blocks with depth, Spearman {q:+.2f}, p {p:.3f}, "
+      f"range changes by at least {np.ptp(each, axis=0).min():.0f} m")

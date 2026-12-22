@@ -25,6 +25,7 @@ A true link of -.6 would have passed 93% of the time, one of -.4 only 55%. So a 
 | 30, 90, 120 minutes of depth instead of 60 | -.17, -.11, -.19 | .26, .35, .26 |
 | Only the 17 blocks without sonar exposure around them | -.11 | .41 |
 | Each of the 99 clocks by itself | -.17 to -.03 | none passes |
+| Makers named by the tolerant rule of #1338 (40 stretches, 26 blocks) | -.15 | .21 |
 | A second program with its own clocks, ranges and ranks | -.11 | .33 |
 
 ## Do not read it as contact at a distance
@@ -37,7 +38,7 @@ When one whale's depths are moved by 2 to 10 hours, the farther half looks as mu
 - One pair on one day, part of it during a sonar experiment.
 - Ranges exist only when both tags heard the same clicks, so the farthest hours may be missing.
 - A block's range moves by about 370 m (median) between the clocks that fit. The clock is assumed to drift in a straight line, and sound to travel at 1500 m/s.
-- The names of the makers come from T-1338, which was checked on this same pair. If they are wrong, so are the ranges.
+- The names of the makers come from T-1338, which was checked on this same pair. If they are wrong, so are the ranges. That rule can also give a name to a third whale's clicks. With its tolerant version the range still changes by at least 2.0 km.
 
 ## What would settle it
 

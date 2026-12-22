@@ -27,6 +27,7 @@ in step more than two whales diving at unrelated times? The other whale's depth 
   nearer half  199 to 863 m  median +0.39, moved -0.04, as high in 9.9% of 203
   farther half 871 to 2379 m  median +0.32, moved +0.05, as high in 9.9% of 203
   all          199 to 2379 m  median +0.32, moved +0.02, as high in 8.4% of 203
+makers named by the tolerant rule: 40 stretches, 26 blocks with depth, Spearman -0.15, p 0.212, range changes by at least 2036 m
 
 $ recount.py D
 45 stretches, 30 blocks, 99 clocks, 27 with depth
