@@ -23858,3 +23858,44 @@ For daily losses add `--dates` to the primary with a new output path.
 The checker compares every prediction and all 25 donor lines per
 test row. The donor median has lower overall error in every transfer.
 
+## Search clicks around the April crossing
+
+[T-577 report](../theories/failed/nearby-search-runs.md) ·
+[First plan and clarification](nearby-search-runs-plan.md) ·
+[Subsequent depth checks](nearby-search-depth.md) ·
+[Step correction](nearby-search-skip.md) ·
+[Script and SHA-256 pins](nearby_search_runs.py).
+
+Use an external directory `D`. From the authors' supplement linked in
+[Marques et al. S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+obtain the original click list and place it at `$D/S429C/clall.txt` without
+changing line endings. Keep that table local. Put
+[sw15_091aprh10.mat](https://data.mendeley.com/datasets/msvscjgtfp/2/files/f002e98a-51bc-4a7e-adf4-414984bdb90b)
+and [sw15_091bprh10.mat](https://data.mendeley.com/datasets/msvscjgtfp/2/files/d93e9108-2c46-4301-b5cc-4563c22951cf)
+under `$D/S06`. See [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture)
+and the [download loop](#vowel-and-movement), using only those two files.
+
+Tested with Python 3.14.6. No manual matching or external analysis programs.
+
+```sh
+python3 -m venv "$D/check-env"
+"$D/check-env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1
+"$D/check-env/bin/python" -IB experiments/nearby_search_runs.py "$D"
+"$D/check-env/bin/python" -IB experiments/nearby_search_skip.py "$D"
+```
+
+Expect crossing indices 150506 and 130500. The filtered A to B comparison
+on 091 has 452 matches in the strongest band, 12 overlap groups and
+three stretches. Before/after at one hour gives (0, 2) against (0, 0) for
+all 120 shifted controls. Nearest full window gives the radius needed to
+contain all nine clicks on both clocks. Depth lines give median absolute
+errors in metres for pressure on A and B and the mean. The last two stretches
+have 222 and 31 paired positions, with continuous lower bounds 3.05955
+and 2.54358 m under the competing split. Raw skips the initial endpoint filter.
+
+The second script applies [#429’s updated step](https://github.com/DenisSergeevitch/whales2human/pull/429)
+and checks recovery of 11.2 s on 091a. Expect 59/108 at the fixed seam,
+51/127 searching locally, and 169 and 15 later windows with corrected
+minimum B margins +.299 and +.302 s before additional uncertainty.
+The original unadjusted margin is on click clocks only.
+

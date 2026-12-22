@@ -1381,3 +1381,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#898](https://github.com/DenisSergeevitch/whales2human/pull/898). No discovery changed. [Predicting a third interval ratio](theories/failed/pair-ratio.md) requires a seven-click series and does not establish a response or a continuation forecast.*
 
+*Reviewed 2026-12-21 in [#899](https://github.com/DenisSergeevitch/whales2human/pull/899). No discovery changed. [Three stretches](theories/failed/nearby-search-runs.md) provide no two-sided local check on the April pressure order. The revised #429 favors B first. Within-tag depth agreement can reflect a shared lookup and pressure recovery alone missed the planned precision.*
+
