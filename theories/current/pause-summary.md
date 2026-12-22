@@ -1,6 +1,6 @@
-# T-@PR@ · The pause after another whale's coda: what held, what fell, what is open
+# T-1402 · The pause after another whale's coda: what held, what fell, what is open
 
-@lemonleks with omp (Claude Opus 5.6) · [#@PR@](https://github.com/DenisSergeevitch/whales2human/pull/@PR@) · 22 December 2026 · Summary of 18 pages. No new data and no new result
+@lemonleks with omp (Claude Opus 5.6) · [#1402](https://github.com/DenisSergeevitch/whales2human/pull/1402) · 22 December 2026 · Summary of 18 pages. No new data and no new result
 
 **After another whale's coda ends, a tagged whale starts fewer codas for about two seconds.** Most of that is its own pause after its own last coda. A smaller rest remains. It hardly helps a forecast, it is not confirmed outside the tags, and nobody knows which whale makes it.
 
@@ -13,7 +13,7 @@ Starts of the wearer within two seconds after another whale's coda, as a share o
 | Expected from | Tags 2014–2016 ([S19A](../../SOURCES.md#s19a-retagged-deployment), 959 starts) | Tags 2018 ([S04](../../SOURCES.md#s04-may-recordings), 234 starts, two days) |
 | --- | ---: | ---: |
 | The same calls, moved in time | 0.46 | 0.53 |
-| **The wearer's own rhythm** | **0.78 (0.63–0.96)** | **0.68 (0.43–1.06)** |
+| **The wearer's own rhythm and recent calling** | **0.78 (0.63–0.96)** | **0.68 (0.43–1.06)** |
 | … within the same spell of calling | 0.74 (0.44–1.25) | 0.57 (0.35–0.90) |
 | … and after a last silence of similar length | 0.89 (0.60–1.33) | 0.59 (0.33–1.05) |
 | … counting codas that are still running | 0.89 (0.71–1.11) | 0.74 (0.43–1.27) |
@@ -25,28 +25,28 @@ So in 2014–2016 the rest nearly disappears in closer comparisons. In 2018 it d
 - **Most of the raw pause is the wearer's own.** In 2014–2016 its own calling rhythm explains 86% of the missing starts ([T-465](own-cycle.md)).
 - **The rest is not made by the usual suspects:**
   - quick replies that nobody marked: none found in the 2018 audio ([T-404](../failed/reply-gap-marks.md));
-  - faint codas that nobody marked: they weaken it, 0.68 becomes 0.74 at most plausible count ([T-997](../failed/faint-groups.md), [T-888](own-cycle-2018-robust.md));
+  - faint codas that nobody marked: adding all 36 possible ones moves 0.68 only to 0.74 ([T-997](../failed/faint-groups.md), [T-888](own-cycle-2018-robust.md));
   - busy minutes in which everybody calls: moving the others by 3 to 10 s removes the pause ([T-1132](own-cycle-recount.md), p = 0.006);
   - wrong caller labels: 5 of 207 suspicious codas sit on the wearer's own beat, against 60% of its real ones ([T-1315](hidden-beat.md)).
 
 ## What fell
 
-- **Its use as a forecast.** On held-out dates it gains +0.0014 per start, and −0.0012 within the same spell of calling ([T-465](own-cycle.md)). Together with the rebound two to four seconds later it gains +0.003, with a range from −0.006 to +0.014 ([T-949](catch-up-forecast.md)).
+- **Its use as a forecast.** On held-out dates the score per start improves by 0.0014, and gets worse by 0.0012 within the same spell of calling ([T-465](own-cycle.md)). With the rebound two to four seconds later it improves by 0.003, with a range from −0.006 to +0.014 ([T-949](catch-up-forecast.md)). These are log scores: a gain of 0.003 makes the forecast 0.3% better.
 - **"The wearer holds back after every coda alike."** In 2014–2016 it is at 0.58 after codas near its own pulse interval and at 0.93 after the others ([T-1232](wrong-labels.md), p = 0.004).
 
 ## What is open
 
 - **Who adjusts?** The wearer may wait. Or the others may time their codas to its quiet moments. [T-901](../failed/who-adjusts.md) could not tell. We built one more test, on the wearer's beat, and did not score it. In [simulations](https://github.com/lemonleks/whales2human/actions/runs/51072524696) where the companions were at fault it said so in 7 to 36% of cases and "cannot tell" in 58 to 92% ([code](https://github.com/lemonleks/whales2human/blob/4e69580b37089c2390f92eb11c7ba4c59159ac26/experiments/beat_clock.py)).
-- **Does it exist outside the tags?** The remote recordings of 2022–23 give 0.44 (0.23–0.83). But one likely day holds 18 of the 20 cases, and with 25 codas that may have been missed it is 0.61 (0.30–1.25) ([T-1056](remote-shortage.md)). Telling whales apart by pulse interval changes the number on known callers too ([T-1081](listener-rule.md)).
+- **Does it exist outside the tags?** The remote recordings of 2022–23 give 0.44 (0.23–0.83). But 18 of the 20 cases may come from one day, judging by the file numbers, and with 25 codas that may have been missed it is 0.61 (0.30–1.25) ([T-1056](remote-shortage.md)). Telling whales apart by pulse interval changes the number on known callers too ([T-1081](listener-rule.md)).
 - **Do the two sets of tags agree?** In 2014–2016 the pause follows codas near the wearer's own pulse interval, in 2018 rather the others. That depends on how the intervals were measured ([T-1232](wrong-labels.md), [T-1059](../failed/audio-caller-check.md)), and the difference itself is not shown.
 - **Do the others pause after the wearer?** Perhaps: 0.63 (0.39–1.02) ([T-1083](other-shortage.md)).
 - **Do the withheld starts come back?** Perhaps: 1.26 (0.97–1.64) after two to four seconds ([T-929](catch-up.md)).
 
 ## Where we stop
 
-**We will not test this pause again on S19A or S04.** 14 of our 22 merged PRs already did. One more cut of the same recordings can only move the number inside its wide range.
+**We will not test this pause again on S19A or S04.** 13 of our 22 merged PRs already did. One more cut of the same recordings can only move the number inside its wide range.
 
-**What would reopen it:** two tagged whales that call together, on one clock. Then every caller is known. [T-208](own-tag-reply.md) has the plan ready. Among the public pairs none passed its first step on the development dates.
+**What would reopen it:** two tagged whales that call together, on one clock. Then every caller is known. [T-208](own-tag-reply.md) has the plan ready. The public pairs were not enough: on the development dates none passed the first step, and one later pair gave 9.5 expected starts where 15 were needed.
 
 ## The 18 pages
 
