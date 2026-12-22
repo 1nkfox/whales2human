@@ -77,10 +77,13 @@ def errors(train, test):
 
     def residual(x, target, penalties):
         design = np.vstack([x[:n], np.diag(np.sqrt(penalties))])
-        values = np.vstack([target[:n], np.zeros((len(penalties), 2))])
+        values = np.vstack([target[:n], np.zeros((len(penalties), target.shape[1]))])
         return target - x @ np.linalg.lstsq(design, values, rcond=None)[0]
 
-    outcomes = np.column_stack([y, y + 10 * np.cos(2 * np.pi * phase)])
+    angle = 2 * np.pi * phase
+    # Post-score calibration.md: average over four offsets after fitting.
+    small = y[:, None] + 2.2 * np.cos(angle[:, None] + np.arange(4) * np.pi / 2)
+    outcomes = np.column_stack([y, y + 10 * np.cos(angle), small])
     base = residual(np.column_stack([np.ones(len(a)), a, b]), outcomes, [0, 10, 10])
 
     def update(turns):
@@ -88,7 +91,9 @@ def errors(train, test):
         return residual(z - z[:n].mean(axis=0), base, [50, 50])
 
     new = update(phase)
-    return np.column_stack([base[:, 0], new[:, 0], update(clock)[:, 0], base[:, 1], new[:, 1]])[n:] ** 2
+    mse = np.column_stack([base[:, 0], new[:, 0], update(clock)[:, 0], base[:, 1], new[:, 1]]) ** 2
+    small_gain = (base[:, 2:]**2 - new[:, 2:]**2).mean(axis=1)
+    return np.column_stack([mse, small_gain])[n:]
 
 
 def recount(t, z):
@@ -113,10 +118,17 @@ def recount(t, z):
             yield from errors(train, list(rows(best, b, 30, 58)))
 
 
-if __name__ == "__main__":
-    print("date minutes forecasts base phase clock planted_base planted_phase (MSE in ms^2)")
+def main(folder):
+    print("date minutes forecasts base phase clock planted_base planted_phase small_gain (ms^2)")
+    means = []
     for date in ("2017-07-16", "2017-09-18", "2017-10-28"):
-        blocks = [list(recount(t, z)) for t, z in minutes(Path(sys.argv[1]) / "S08K", date)]
+        blocks = [list(recount(t, z)) for t, z in minutes(folder, date)]
         nonempty = [block for block in blocks if block]
-        squared = np.vstack(nonempty)
-        print(date, len(nonempty), len(squared), *(f"{x:.10f}" for x in squared.mean(axis=0)))
+        values = np.vstack(nonempty)
+        means.append(values.mean(axis=0))
+        print(date, len(nonempty), len(values), *(f"{x:.10f}" for x in means[-1]))
+    print("equal-date", *(f"{x:.10f}" for x in np.mean(means, axis=0)))
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]) / "S08K")

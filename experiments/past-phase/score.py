@@ -76,8 +76,9 @@ def possible_echo(a, b):
 
 def eligible(a, b, ix):
     j = a.t.searchsorted(b.t[ix], side="right") - 1
+    ix, j = ix[j >= 5], j[j >= 5]
     age = b.t[ix] - a.t[j]
-    ok = ((j >= 0) & b.regular[ix] & a.regular[j] & (age >= 30 * MS)
+    ok = (b.regular[ix] & a.regular[j] & (age >= 30 * MS)
           & (4 * age <= 5 * a.pace[j]) & (abs(b.d[ix] - a.d[j]) >= 5000))
     return ix[ok], j[ok]
 
@@ -162,21 +163,20 @@ def issue(data, lo, counts):
 
 
 def prefix_check(data, lo, batches):
-    """Truncate at the median decision in the minute. Compare every forecast so far."""
-    times = np.concatenate([b.t[i] for _, b, i, _, _ in batches])
-    t = np.sort(times)[len(times) // 2]
-
+    """Truncate the input at each decision and repeat tracking, nomination and forecast."""
     def decisions(groups):
-        return {(b.row[k], a.row[l]): p for a, b, i, j, pred in groups
-                for k, l, p in zip(i, j, pred) if b.t[k] <= t}
+        return {(b.t[k], b.row[k], a.row[l]): p for a, b, i, j, pred in groups
+                for k, l, p in zip(i, j, pred)}
 
-    before = decisions(batches)
-    after = decisions(issue(data[data[:, 0] <= t], lo, Counter()))
-    if before.keys() != after.keys():
-        raise ValueError("later marks changed eligibility")
-    for k in before:
-        np.testing.assert_allclose(before[k], after[k], rtol=0, atol=1e-9)
-    return len(before)
+    full = decisions(batches)
+    for t in sorted({key[0] for key in full}):
+        past = decisions(issue(data[data[:, 0] <= t], lo, Counter()))
+        if past.keys() != {key for key in full if key[0] <= t}:
+            raise ValueError("later marks changed eligibility")
+        for key in past:
+            if key[0] == t:
+                np.testing.assert_allclose(full[key], past[key], rtol=0, atol=1e-9)
+    return len(full)
 
 
 def evaluate(folder, day, rng):
@@ -212,7 +212,8 @@ def evaluate(folder, day, rng):
     print(day, dict(counts))
     if not cases:
         raise ValueError(f"no support on {day}")
-    rows = np.rec.fromrecords(cases, names="day,minute,A,B,t_s,age,sep,pace,next_ms,clean,y,baseline,move,clock,plant_err,plant_move")
+    rows = np.rec.fromrecords(cases, names=(
+        "day,minute,A,B,t_s,age,sep,pace,next_ms,clean,y,baseline,move,clock,plant_err,plant_move"))
     return rows, rotations / len(rows)
 
 
@@ -240,7 +241,8 @@ def summary(groups, rotations):
     cross = np.mean([np.mean((d.y - d.baseline) * d.move) for d in groups])
     square = np.mean([np.mean(d.move**2) for d in groups])
     scale = max(cross, 0) / square if square else 0
-    print(f"gain for scale s = {2*cross:.8f} s - {square:.8f} s^2, best s {scale:.8f}, gain {scale*cross:.8f}")
+    print(f"gain for scale s = {2*cross:.8f} s - {square:.8f} s^2, "
+          f"best s {scale:.8f}, gain {scale*max(cross, 0):.8f}")
     null = np.mean(rotations, axis=0)
     p95 = np.percentile(null, 95)
     print(f"rotation mean {null.mean():.8f} p95 {p95:.8f} >= observed {sum(null >= base-phase)}/{DRAW}")
