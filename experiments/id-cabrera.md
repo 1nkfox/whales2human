@@ -39,6 +39,15 @@ a reference calculation conditional on symmetric independent differences.
 These are neither caller trials nor direct replications of the annotated
 coda results in #1399. S300G discusses glider data availability.
 
+## Per-clip audit
+
+[All 24 selections](id-cabrera-clips.csv) include selection ID, date,
+label, primary status, four lags in samples, byte ranges and SHA-256.
+Odd and even refer to temporal order among the eight retained peaks.
+First and last refer to the first and last groups of four. Agreement
+requires an absolute difference at most 24 samples. The pinned output
+lags are for comparison only. The scorer recomputes them from audio.
+
 ## Replay
 
 Follow [loading instructions](id-cabrera-data.md) for Jankauskaite et al.

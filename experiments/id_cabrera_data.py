@@ -42,6 +42,11 @@ MEMBERS = {
 }
 
 
+def pins():
+    with Path(__file__).with_name("id-cabrera-clips.csv").open() as f:
+        return {int(r["id"]): r for r in csv.DictReader(f)}
+
+
 def stamp(filename):
     return datetime.strptime(filename[7:22], "%Y%m%d_%H%M%S")
 
@@ -111,6 +116,8 @@ def read(root, row, zip_path=None):
             data = z.read(matches[0])
     if (len(data), zlib.crc32(data)) != MEMBERS[k]:
         raise ValueError(f"Clip size or CRC mismatch for selection {k}")
+    if hashlib.sha256(data).hexdigest() != pins()[k]["sha256"]:
+        raise ValueError(f"Clip SHA-256 mismatch for selection {k}")
     x, fs = sf.read(io.BytesIO(data), dtype="float64")
     if fs != 240000 or x.ndim != 1 or abs(len(x)/fs-row["duration"]) > .001:
         raise ValueError(f"Unexpected format or duration for selection {k}")

@@ -6,6 +6,19 @@ Use Jankauskaite et al., [Zenodo 20702261](https://doi.org/10.5281/zenodo.207022
 `3_CESCAB-clips-flac.zip` beside it or put original selection FLACs
 at `../inputs/Cabrera/{id}.flac` using unpadded integer IDs.
 The [loader](id_cabrera_data.py) uses local files only.
+The [per-clip table](id-cabrera-clips.csv) pins the uncompressed
+ZIP member bytes (the FLAC file itself) by SHA-256. It gives the
+inclusive byte ranges of the deflated entries in the original ZIP.
+
+For a smaller download, the optional [fetch script](id_cabrera_fetch.py)
+uses curl with HTTP ranges to read just the Raven table and 24 members.
+Run in an empty input folder. It checks the table hash before selection
+and each clip hash before saving. Existing inputs are checked in place.
+
+```sh
+python3 -IB experiments/id_cabrera_fetch.py ../inputs
+```
+
 
 ```sh
 python3 -IB experiments/id_cabrera_data.py ../inputs
@@ -14,7 +27,7 @@ python3 -IB experiments/id_cabrera_data.py ../inputs --check
 
 The first command prints CSV from the SHA-256 checked table alone.
 The second requires SoundFile and validates each selected FLAC against
-the archive member size and CRC32, mono 240 kHz format and annotated
+the archive member size, CRC32 and SHA-256, mono 240 kHz format and annotated
 duration within 1 ms. Extracted files take precedence. Use
 `--zip /path/to/3_CESCAB-clips-flac.zip` to force archive validation.
 
