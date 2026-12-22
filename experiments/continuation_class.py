@@ -91,6 +91,90 @@ def selftest():
     assert miss.all() and np.allclose(a[0,2:7],.4**2)
 
 
+def replacement(training,test,ref_cases,test_cases):
+    # The same training cells and shrinkage as forecast(). For the last
+    # level reuse the actual trained table under each changed cue.
+    cells = [defaultdict(list) for _ in range(3)]
+    types = defaultdict(list)
+    bank = defaultdict(dict)
+    for e,r in zip(ref_cases,training,strict=True):
+        types[r.typ].append(r.truth)
+        bank[r.typ][e.a.i] = r.cue
+        for t,k in zip(cells,r.keys()[1:]):
+            t[k].append(r.truth)
+    subset = [r.truth for r in training]
+    out,local = [],[]
+
+    def update(y,p):
+        return (sum(y)+5*p)/(len(y)+5)
+
+    for e,r in zip(test_cases,test,strict=True):
+        source = types[r.typ] or subset
+        p0 = (1+sum(source))/(2+len(source))
+        kc,kb,ka = r.keys()[1:]
+        c = update(cells[0][kc],p0)
+        b = update(cells[1][kb],c)
+        a = update(cells[2][ka],b)
+        twin_c = update(cells[0][kc],c)
+        twin_b = update(cells[1][kb],b)
+
+        def predict(cue):
+            return update(cells[2][kb+(cue,)],b)
+
+        def loss(v):
+            return (v-r.truth)**2
+
+        values = {cue:predict(cue) for cue in set(bank[r.typ].values())}
+        donors = np.array([values[k] for k in bank[r.typ].values()] or [b])
+        out.append([loss(b),loss(a),loss(c)-loss(twin_c),loss(twin_c)-loss(b),
+                    loss(b)-loss(twin_b),loss(twin_b)-loss(a),
+                    loss(donors).mean()-loss(a),loss(donors.mean())-loss(a),
+                    np.any(abs(donors-a)>1e-12)])
+        if e.older:
+            alt = predict((fast(e.older),quick(e.older)))
+            local.append([loss(alt)-loss(a),abs(alt-a)>1e-12])
+    return np.array(out),np.array(local).reshape(-1,2)
+
+
+def diagnostics(groups):
+    print('replacement: twin C over C, B over twin C, twin B over B, A over twin B, '
+          'A over donor, A over donor mean, A over local, changed donor n, local n, changed local n, local dates')
+    dev = cal['choices'](api['DEV'])
+    later = cal['choices'](api['LATER'])
+    for j in (0,1):
+        print('diagnostic target',('label','wait')[j])
+        byday = {t:[collect(e,j) for e in es] for t,es in groups.items()}
+        runs = defaultdict(list)
+        for i,train in enumerate(dev):
+            for test in [train]+later:
+                panel = 'earlier' if train==test else 'later'
+                full,local = [],[]
+                for t in test:
+                    if not byday[t]:
+                        continue
+                    ref = [d for d in train if d[:3]!=t[:3]]
+                    events = [e for d in ref for e in groups[d]]
+                    training = [r for d in ref for r in byday[d]]
+                    f,h = replacement(training,byday[t],events,groups[t])
+                    initial,_ = forecast(training,byday[t])
+                    assert np.max(abs(initial[:,5:7]-f[:,:2]))<1e-12
+                    full.append(f)
+                    if len(h):
+                        local.append(h)
+                scores = np.mean([v.mean(0) for v in full],axis=0)[2:-1]
+                extra = np.mean([v[:,0].mean() for v in local]) if local else np.nan
+                runs[panel].append([*scores,extra,sum(v[:,-1].sum() for v in full),
+                                    sum(len(v) for v in local),sum(v[:,1].sum() for v in local),len(local)])
+                if (train==dev[0] and test in (dev[0],later[0])) or (train==dev[-1] and test in (dev[-1],later[-1])):
+                    print('choice',panel,i,api['fmt'](runs[panel][-1]))
+        for panel,values in runs.items():
+            m = np.array(values)
+            print('diagnostic',panel,len(m))
+            print('range low',api['fmt'](m.min(0)))
+            print('range high',api['fmt'](m.max(0)))
+            print('gain counts',*(m[:,:7]>1e-12).sum(0))
+
+
 def main(root):
     selftest()
     _,groups,names = api['build'](root)
@@ -144,6 +228,8 @@ def main(root):
             print('min',api['fmt'](a.min(0)))
             print('max',api['fmt'](a.max(0)))
             print('positive',*(a>1e-12).sum(0))
+
+    diagnostics(groups)
 
 
 if __name__=='__main__':
