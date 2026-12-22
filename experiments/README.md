@@ -29449,6 +29449,41 @@ grep -E '^(score|fit|mean|omit|added-all)' "$D/clock"
 
 Expect 5,387 identical cases. Case gives date, A/B suffixes, nominal ns, outcome, stable and B selection flags, probability bounds, joint, B and shifted probabilities. A missing bound means changing availability. Flow gives candidates, start, depth, A, follow-up exclusions and kept. Score gives nominal rows, breaks, missing ranges, stable rows, shared selections and common shift support, then joint, selected B, same-row B and the two common-support losses. Mean and omit give joint minus selected B, same-row B and shifted control. Expect −.00077461, −.00066335 and −.00083151. Added-all reports full nominal joint and B and B on rejected rows after the primary test.
 
+Run the added check from the repository root. Set TRAIN to [S299R](../SOURCES.md#s299r-regular-search-trains) Supplement_data.csv, revision e454459. To reproduce the active-only cutoff, remove the NS label from the filter and change the two expected seconds to 89693 and 117172.
+
+```sh
+PYTHONPATH=experiments python3 -B - "$CLICKS" "$TRAIN" <<'PY'
+from pathlib import Path
+import csv,sys
+from datetime import datetime
+from hashlib import file_digest
+import numpy as np
+from coda_1550 import sample, tracks, S, score
+path = Path(sys.argv[2])
+with path.open('rb') as f:
+    assert file_digest(f,'sha256').hexdigest()=='6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d'
+first = {}
+with path.open(newline='') as f:
+    for r in csv.DictReader(f):
+        if r['ind'] not in ('sw17_182a','sw17_182b','sw17_186a','sw17_186b'):
+            continue
+        if r['ExposureType'] in ('CAS','HPS','MPS','NS'):
+            d = r['ind'][2:-1]
+            start = datetime.strptime('20'+d,'%Y_%j')
+            t = int((datetime.fromisoformat(r['GMTtime'])-start).total_seconds())*S
+            first[d] = min(t,first.get(d,t))
+assert first=={'17_182':80562*S,'17_186':101679*S}
+data = dict(tracks(Path(sys.argv[1])))
+rows = sample(data)
+for cut in [{'19_241':60180*S,'19_255':55620*S}, {'19_241':60180*S,'19_255':55620*S,**first}]:
+    keep = [r for r in rows if r[0] not in cut or r[2]<cut[r[0]]]
+    print('restricted',len(keep),sorted(cut))
+    score(keep)
+PY
+```
+
+Restricting both training and test decisions by protocol times leaves the same two losing dates.
+
 ## Remote bin separation
 
 [T-991 plan](echo-shape-remote-plan.md)
