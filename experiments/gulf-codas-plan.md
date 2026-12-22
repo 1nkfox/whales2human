@@ -9,7 +9,7 @@ Whales tagged off Dominica start codas more often 0.15–1 s after another whale
 1. **Join or wait.** After one caller starts, do others start sooner than they would by sharing the same bout?
 2. **Run or coda first.** Whales here also make rapid runs: six or more clicks about 50 ms apart, usually slowing at the end. When one whale makes a run and another a coda, does either sound come first?
 
-Both intervals are 97.5%, so that both together keep 5%.
+Both intervals are 97.5%, so that both together keep 5%. A third question on how runs end was added later, below.
 
 ## Data
 
@@ -46,6 +46,18 @@ Take every run and coda of two callers whose starts lie 0.15–10 s apart. The s
 | **The run comes first** (or **the coda**) | the interval lies beyond both 0.5 and the control, and the share stays on that side of 0.5 without any one encounter |
 | **No order** | otherwise, if the interval lies within 0.4–0.6 |
 | **Undetermined** | anything else |
+
+## Test 3, added on 22 December while the hours were still downloading
+
+[W01](../discoveries/closing.md) says: in a rapid run, the first gap of 100 ms or more from click nine on leaves at most two clicks. It held on annotated calls from the Caribbean and the Pacific. One rival is that people cut recordings into calls by a similar pause. Here a program cuts the calls, by silence and by the shape of clicks, and the ocean is new. `gulf_codas_closing.py` applies [the frozen rule](closing.py) without change to all runs, with or without a clear spacing. The score is the share of right forecasts minus the share of up to three peers of the same date that ended at the same click, pace and elapsed time. The interval is 95% and leaves out dates in turn. This question stands apart from the first two.
+
+| Reading 3 | Condition |
+| --- | --- |
+| **Holds** | the interval above 0, and the gain above 0 without any one date |
+| **Fails** | gain of 0 or less |
+| **Undetermined** | anything else, or matched forecasts on fewer than three dates |
+
+A click that the program misses near a run's end doubles a gap and looks like a slowdown. So the gain is also reported without gaps 1.8 to 2.2 times the one before. On 7 July: 22 runs, 5 of 6 forecasts right; matched 5 of 5 against 3.00.
 
 ## Is the table real?
 
