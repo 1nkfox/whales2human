@@ -17,7 +17,9 @@ SHIFTS = np.r_[-40:-4:1.0, 5:41:1.0]
 # The old and the new lander of a site recorded side by side for up to three weeks, so the first dates of a test
 # deployment hold the same whales as the development data. First independent date of each test deployment:
 START = {"ble/adeon_ble_amar705.1-2-3-4.16": "20191117", "sav/adeon_sav_amar679.1-2-3-4.16": "20191027",
-         "wil/adeon_wil_amar532.1-2-3-4.16": "20191025", "hat/adeon_hat_amar378.1-2-3-4.16": "20191024"}
+         "wil/adeon_wil_amar532.1-2-3-4.16": "20191025", "hat/adeon_hat_amar378.1-2-3-4.16": "20191024",
+         # first season: the day after the change of recorder
+         "ble/adeon_ble_amar508": "20180611", "sav/adeon_sav_amar505": "20180615", "wil/adeon_wil_amar379": "20180616"}
 
 # The 2017-2018 recorders stopped when the development recorders started. Last date used, two days before the change:
 LAST = {"ble/adeon_ble_amar508": "20181103", "wil/adeon_wil_amar379": "20181107"}
