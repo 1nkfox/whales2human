@@ -13208,3 +13208,20 @@ the 31 receiving brackets and each strict example. All rules run
 automatically. For a spot check read rows 7015 and 7306 with their
 neighbours in local onset order, as shown in the report.
 
+## W04 equal alarm counts
+
+[Plan](fourth-budget-plan.md) · [Result](../theories/failed/fourth-budget.md).
+Use the unmodified [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues)
+from [Start with one file](#start-with-one-file). Python standard library only.
+
+```sh
+python3 -I experiments/fourth_budget.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect `total 362 42 56 26 28 28 28 9 17.2800`. In order these
+are eligible calls, sevens, alarms per rule, sharp hits, short-gap
+hits, least and most short-gap hits under ties, replacements and
+mean shifted hits. Add `--details` for CSV line numbers and the
+two predictions and outcome (1 means seven predicted or observed)
+on every error or disagreement. No manual relabeling.
+

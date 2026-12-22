@@ -658,3 +658,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#556](https://github.com/DenisSergeevitch/whales2human/pull/556). No discovery changed. [T-556](theories/failed/noise-brackets.md) found that copying a ship-noise class between tags can disagree with the second tag’s nearest labels. The comparison measures neither exposure nor behavior.*
 
+*Reviewed 2026-12-21 · PR [#557](https://github.com/DenisSergeevitch/whales2human/pull/557) · @apodgaiko. No discovery changed. [Equal alarm counts](theories/failed/fourth-budget.md) gave 26/56 versus 28/56 for the shortest third gaps. W04 compared sharp with matched mild calls, a different question on reused annotations.*
+
