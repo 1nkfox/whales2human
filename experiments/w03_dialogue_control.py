@@ -90,6 +90,52 @@ def check_selection(pairs):
         raise ValueError("Selection differs from #1258")
 
 
+def summarize(pairs):
+    # Cell values are [joint outcomes, opportunities].
+    started, pending = [0, 0], [0, 0]
+    errors = [0] * 4
+    for a, b in pairs:
+        wait, early = a.gaps[0] > .25, b.start - a.start <= .25
+        joint = a.split() and b.split()
+        for i, pred in enumerate((False, wait, early, wait and early)):
+            errors[i] += pred != joint
+        if wait:
+            cell = started if early else pending
+            cell[0] += joint
+            cell[1] += 1
+    diff = None
+    if started[1] and pending[1]:
+        diff = 100 * (started[0] / started[1] - pending[0] / pending[1])
+    return started, pending, errors, diff
+
+
+def report(label, pairs):
+    by_date = defaultdict(list)
+    for a, b in pairs:
+        by_date[a.date].append((a, b))
+    print(label, "n, B started and pending while A waits, errors [no, A, B, both], diff (pp)")
+    diffs = []
+    for day, rows in sorted(by_date.items()):
+        s, p, errors, diff = summarize(rows)
+        print(day, len(rows), s, p, errors, "NA" if diff is None else f"{diff:+.2f}")
+        if diff is not None:
+            diffs.append(diff)
+    s, p, errors, _ = summarize(pairs)
+    print("All", len(pairs), s, p, errors, "false alarms removed", p[1] - p[0],
+          "joint outcomes lost", p[0])
+    misses = [(a.row, b.row) for a, b in pairs if a.gaps[0] > .25
+              and b.start - a.start > .25 and a.split() and b.split()]
+    print("First lost joint pair (header is row 1):", next(iter(misses), None))
+    n = len(diffs)
+    if n < 2:
+        print(n, "comparable dates, insufficient")
+        return
+    mean = sum(diffs) / n
+    loo = [(sum(diffs) - d) / (n - 1) for d in diffs]
+    print(f"{n} comparable dates, mean {mean:+.2f} pp, omit one {min(loo):+.2f} to "
+          f"{max(loo):+.2f} pp, positive throughout: {mean > 0 and min(loo) > 0}")
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit("Pass the path to the pinned S01 sperm-whale-dialogues.csv")
@@ -101,6 +147,24 @@ def main():
     if len(pairs) != 907 or len(kept) != 867:
         raise ValueError("Unexpected opportunity count")
     check_selection(kept)
+    dev = [(a, b) for a, b in kept if a.date < CUTOFF]
+    late = [(a, b) for a, b in kept if a.date >= CUTOFF]
+    print(len({a.rec for a, _ in kept}), "recordings represented,",
+          len({c.row for pair in kept for c in pair}), "distinct call rows")
+    report("Already scored", late)
+    report("Development", dev)
+    report("Development without 2 March", [(a, b) for a, b in dev if a.date != "2015-03-02"])
+
+    # Post hoc: equal timestamps do not establish which voice led.
+    # Remove tied rows only after deduplication. Never re-pair their neighbours.
+    print("Equal-start pairs across both periods:",
+          sum(a.start == b.start for a, b in kept))
+    for a, b in late:
+        if a.gaps[0] > .25 and a.split() and b.split():
+            print("Later joint while A waits:", a.row, b.row, a.date,
+                  "first gaps (ms)", round(1000 * a.gaps[0], 4), round(1000 * b.gaps[0], 4),
+                  "lag (ms)", round(1000 * (b.start - a.start), 4))
+    report("Later, strict order (post hoc)", [(a, b) for a, b in late if a.start < b.start])
 
 
 if __name__ == "__main__":

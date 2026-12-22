@@ -94,6 +94,63 @@ remains unresolved. Seek independent dates with both B states while A is
 waiting, with separately verified sources and complete coverage through
 the deadline. Keep 250 ms fixed and test B against A alone within date.
 
+### Does B help when the earlier rhythm can vary?
+
+**The only hit on the six later dates has tied starts.** The 250 ms rule
+flagged 24 of 172 pairs. One flag was correct, 23 were false alarms and
+eight of nine joint outcomes were missed. The 19/19 result above does
+not carry over to this broader sample.
+
+This [follow-up plan](https://github.com/ctre10k/whales2human/blob/f2e47ddcd0a422a3fda0448bd9c324ea9c5dc6ef/experiments/w03-landmark-plan.md)
+uses [S01](../SOURCES.md#s01-dominica-dialogues) only. It relaxes the
+regular-prior-rhythm requirement, so the outcome is now two split fives,
+even if a voice was already using that rhythm. This is a different sample
+and target. We rebuilt [#1258](https://github.com/DenisSergeevitch/whales2human/pull/1258)
+from 3,840 annotated calls in 219 recordings. Of 907 eligible pairs,
+40 matched earlier tag views. The remaining 867 pairs cover 1,658 distinct
+call rows in 107 recordings on 13 dates. Both periods were already studied.
+
+**Hold A's pause fixed.** Among pairs with no second A mark by 250 ms,
+compare the joint rate with and without a B start by then. Counts pool
+pairs. The difference gives equal weight to each date with both groups.
+The range drops one such date at a time. Values are percentage points.
+
+| Sample | Joint / B started | Joint / B pending | Comparable dates | Mean difference | Omit one date |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development | 17/162 | 12/350 | 6/7 | +4.91 | +2.77 to +5.89 |
+| Without 2 March 2015 | 6/88 | 2/159 | 5/6 | +3.97 | +1.05 to +4.96 |
+| Later, already scored | 1/24 | 2/36 | 4/6 | −6.46 | −11.11 to +2.50 |
+
+The planned positive difference failed on the later dates. On 1 April
+2015 and 12 May 2016 both rates were zero. On 10 April 2015 the contrast
+was 1/8 versus 1/20. On 13 May 2016 it was 0/1 versus 1/3. Dropping that
+small last date changes the sign. On 7 April 2015 and 24 April 2016 no
+pair had A waiting. Those dates still count in the error totals.
+
+| All eligible pairs | Always no | A waiting | B started | Both |
+| --- | ---: | ---: | ---: | ---: |
+| Development errors / 695 | 41 | 495 | 225 | 169 |
+| Later errors / 172 | 9 | 63 | 79 | 31 |
+
+Adding B to the pause rule removes 34 false alarms but costs two hits
+on the later dates. With the CSV header counted as row 1, pairs 3022/3023
+and 3810/3811 are joint outcomes where B starts at 331 and 504.1 ms.
+Always predicting no joint outcome makes fewer errors at the cost of
+missing every joint pair.
+
+**Post hoc timing check.** The one true alert, rows 3020/3021 on 10 April
+2015, has equal recorded starts. Both first gaps exceed 250 ms, so either
+role order gives a hit. The marks cannot tell us which voice led. Five
+pairs have equal starts, three in the later period. Excluding those three
+after duplicate removal, without re-pairing neighbours, leaves zero hits
+in 22 alerts and eight missed joint outcomes in 169 pairs. The date mean
+is −9.58 points. The planned count above keeps the ties.
+
+These are retrospective roles and shared calls. The result cannot isolate a
+listener response or establish a reversed effect. A useful next comparison
+would keep verified first arrivals and both B states on new dates, separating
+tied starts before scoring. [Replay](../experiments/README.md#paired-starts).
+
 ## Voice check
 
 A [later check](../experiments/w03-voices-plan.md) compared the pulse interval (IPI) of the two voices in the two decisive March pairs. A reflection from the surface or seabed would repeat the same clicks: same IPI and nearly the same gaps.
