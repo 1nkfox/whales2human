@@ -1,5 +1,7 @@
 # T02 · Do both pauses explain the change of voice?
 
+22 December 2026 · @unomat20b · [#1294](https://github.com/DenisSergeevitch/whales2human/pull/1294) · [Shared rhythm](shared-rhythm.md)
+
 **The timing gain almost vanished when we refitted on starts with a
 past comparison.** On 521 starts, allowing different timing effects
 after a repeated role lowered date-mean Brier loss by .002462.
@@ -172,7 +174,7 @@ The one-tag check chooses the tag with the most raw rows on each date.
 The S01 reuses and simultaneous tag views stay on the same side of each
 split. Date grouping cannot remove duplicates within a date. Tags and
 local roles do not independently identify callers. The filters inspect
-the quality of the target mark retrospectively. The models use X's onset
+the quality of the target mark retrospectively. The real-time features use X's onset
 but no later click or target label as a feature. Partial annotation
 cannot establish silence. No waveform, attachment, clock drift, echo,
 direct-path or sound-travel check establishes what a listener heard.

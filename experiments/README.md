@@ -12,14 +12,13 @@ table](https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-an
 as `retagged.csv` outside the checkout. Point D to its directory.
 The checked-in [Dominica extension](galapagos-ocean/extensions/DOMINICA.md)
 supplies the day and eligibility screens. Both scripts check all three
-SHA-256 values before scoring. For the optional third command save
-[the parent date scores](https://raw.githubusercontent.com/kolascoco/whales2human/8928c1c76dcb325bf543c8856604df29993577a7/experiments/pause-and-role-dates.csv)
-as `parent.csv` in the same directory.
+SHA-256 values before scoring. The optional third command uses
+[the parent date scores](pause-and-role-dates.csv) already in the checkout.
 
 ```sh
 python3 -I experiments/role_clocks.py "$D/retagged.csv"
 python3 -I experiments/role_clocks_check.py "$D/retagged.csv"
-python3 -I experiments/role_clocks.py "$D/retagged.csv" --parent-dates "$D/parent.csv" --parent-only
+python3 -I experiments/role_clocks.py "$D/retagged.csv" --parent-dates experiments/pause-and-role-dates.csv --parent-only
 ```
 
 Expect 401/970 parent changes and 265/521 on 13 two-role dates.

@@ -173,8 +173,13 @@ def main():
             lag.append((*item[:-1], item[-1][:1] + keyed[before][-1][1:]))
             own.append((*item[:-1], item[-1][:1]))
     print("past-only", len(current), "starts", sum(r[2] for r in current), "switches")
-    for group, model in [(own, "base"), (lag, "base"), (current, "base"), (current, "same")]:
-        print("loss", f"{mean(risk(group, True, model).values()):.9f}")
+    expected = (.133480380, .134409842, .133595757, .133521191)
+    tests = [(own, "base"), (lag, "base"), (current, "base"), (current, "same")]
+    for (group, model), target in zip(tests, expected, strict=True):
+        loss = mean(risk(group, True, model).values())
+        print("loss", f"{loss:.9f}")
+        if len(current) != 344 or abs(loss-target) > 1e-8:
+            raise ValueError("Past-only comparison failed to reproduce")
 
 
 if __name__ == "__main__":
