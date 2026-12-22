@@ -34145,6 +34145,62 @@ Without `--minutes` the same two commands fetch and rebuild whole tables (167 GB
 - **Largest push left.** Data sets with a beat no larger than the real one: 20.5% at 3.00 ms, 13.5% at 3.25 ms, 10.5% at 3.50 ms, 6.0% at 3.75 ms, 2.5% at 4.00 ms.
 - **Audio.** 111 clicks in the first three minutes of 16 July, identical to the table.
 
+## After another whale's coda
+
+[Plan](hawaii-coda-effect-plan.md) · [scorer](hawaii_coda_effect.py) · [second scorer](hawaii_coda_effect_check.py) · [held-out clicks as text](hawaii-coda-effect-clicks.txt) and their [reader](hawaii_coda_effect_tables.py) · [detections, encounters, wiring and what was left out](hawaii-coda-effect-detections.csv) · [minutes with MD5](hawaii-coda-effect-minutes.txt) · [clicks from audio](hawaii_coda_effect_clicks.py) · [by encounter](hawaii_coda_effect_encounters.py) · [recorded outputs](hawaii-coda-effect-checks.md) · [result](../theories/current/hawaii-coda-effect.md).
+
+**Held-out dates, from this repository alone.** The text holds the time and direction of every click on the 26 dates, no audio. With `D` an absolute path outside the repository:
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.3.5 scipy==1.16.3
+P="$D/env/bin/python"
+"$P" -I experiments/hawaii_coda_effect.py "$D/coda" --test
+"$P" -I experiments/hawaii_coda_effect_check.py "$D/coda" --test
+"$P" -I experiments/hawaii_coda_effect_tables.py "$D/coda"
+"$P" -I experiments/hawaii_coda_effect.py "$D/coda" --held-out --gate
+"$P" -I experiments/hawaii_coda_effect.py "$D/coda" --held-out
+"$P" -I experiments/hawaii_coda_effect_check.py "$D/coda" --held-out
+```
+
+Expect 42 tables and 101,428 clicks, 4.5 expected bouts, then 2 bouts and "READING: too few cases". Each command takes under a minute.
+
+**By encounter, post hoc.** `DetectionData.xlsx` is the [survey workbook](https://storage.googleapis.com/noaa-pifsc-bioacoustic/metadata/DCLDE2020%20DetectionData.xlsx) of [S08](../SOURCES.md#s08-hawaiian-array).
+
+```sh
+"$P" -I experiments/hawaii_coda_effect_encounters.py --workbook "$D/DetectionData.xlsx"
+"$P" -I experiments/hawaii_coda_effect_encounters.py "$D/coda"
+"$P" -I experiments/hawaii_coda_effect_encounters.py "$D/coda" --check
+"$P" -I experiments/hawaii_coda_effect_encounters.py "$D/coda" --controls
+```
+
+Expect 63 detections in 30 encounters, same as the list; 37 tables in 24 held-out encounters, 4.4 expected bouts, 2 bouts and "READING: too few cases"; then +0.0137 from the second scorer. `--controls` has the corrected choice of ordinary clicks and bursts, and with `--development "$D/S08K"` it does the development dates.
+
+**Development dates.** Fetch the click tables into `$D/S08K` as in [Side by side](#side-by-side), then:
+
+```sh
+"$P" -I experiments/hawaii_coda_effect.py "$D/S08K" --procs 2
+"$P" -I experiments/hawaii_coda_effect.py "$D/S08K" --power 200 --procs 2
+"$P" -I experiments/hawaii_coda_effect.py "$D" --mix --moves 499 --procs 2
+"$P" -I experiments/hawaii_coda_effect_check.py "$D/S08K" --moves 499
+```
+
+Expect 77 bouts, 152 pairs, −0.0019 and p 0.8410. A few minutes each.
+
+**From NOAA's audio.** Needs the `flac` command. For the smallest table, about 0.4 GB passes through:
+
+```sh
+"$P" -I experiments/hawaii_coda_effect_clicks.py "$D/audio" --fetch --only 1706-172
+"$P" -I experiments/hawaii_coda_effect_clicks.py "$D/audio" --only 1706-172
+```
+
+Expect 50 clicks, "same as the published table". Without `--only` the second command makes all 42 tables. They need about 280 GB of downloads, of which some 30 GB stay at 50 kHz; `--fetch` without `--only` takes every detection. The wiring needs that too, because detections with few loud clicks borrow the ratio of others: about 500 GB, then
+
+```sh
+"$P" -I experiments/hawaii_coda_effect_clicks.py "$D/audio" --wiring --procs 8
+```
+
+**What was tested.** This code was written after the score, from the scripts that made the scored tables. From the 50 kHz audio it gives all 42 tables again, with every hash the same. `--fetch` was tested on two detections (four minutes). The choice of wiring repeats the list for all 51 detections that it decides, starting from the lags and noise that the first scripts had measured. Measuring those again from audio was tested on four detections only, not on the whole set. The 11 published wirings are taken over, and detection 236 is skipped.
 ## Forecasting the second half
 
 [T02 result](../theories/current/past-phase.md) · [Plan](past-phase/plan.md) · [Inputs, counts and case columns](past-phase/README.md)
