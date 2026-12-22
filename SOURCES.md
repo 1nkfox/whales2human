@@ -366,6 +366,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Waland2 · [#546](https://github.com/DenisSergeevitch/whales2human/pull/546) | [T-546](theories/current/variety-next.md) | Reuse [S01](#s01-dominica-dialogues) catalogue types, recording sections and disputed credits, [S19A](#s19a-retagged-deployment) local roles, times, gaps and type check, and [S06](#s06-depth-and-posture) v2 depth and pitch on [15 tags](experiments/README.md#variety-in-four-calls) for a switch forecast. [S27G](#s27g-gero-thesis) via [#26](theories/failed/listener-tempo.md) identifies Tweak for a coverage check only. Adapt [#27](https://github.com/DenisSergeevitch/whales2human/pull/27)'s variety measure. No source files included. |
 | 2026-12-21 | @Waland2 · [#547](https://github.com/DenisSergeevitch/whales2human/pull/547) | [T-547](theories/current/buzz-within.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) via [T-368](theories/failed/buzz-direction.md) for [minute histories and baseline masks](experiments/README.md#where-forecasts-were-excluded). Split the [S368P](#s368p-buzz-direction-comparison) forward comparison by depth stretches. [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) for wearer assignments and exclusions. [S547P](#s547p-pair-selection) motivated the focus on 241. No raw records redistributed. |
 | 2026-12-21 | @zelibobi4 · [#549](https://github.com/DenisSergeevitch/whales2human/pull/549) | [T-549](theories/current/search-pitch.md) | Reuse [S148M](#s148m-norwegian-minute-records) as in [T-216](theories/failed/regular-time.md). Same seven tags and fields, align baseline minutes by Start_UTC, derive pitch magnitudes and histories, predict search duration and posture. Reuse [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) for distinct animals and timing via T-216. No raw records redistributed. |
+| 2026-12-21 | @Waland2 · [#550](https://github.com/DenisSergeevitch/whales2human/pull/550) | [T-550](theories/current/contact-split.md) | Reuse [T-237](theories/failed/newborn-contact.md) inputs. [S05](#s05-birth-encounter) Fig. 2 for sex and kinship, Fig. 6 for approximate origins, workbook and CSV for CETI23-282/283 timings, five-click shapes and competing marks. [S237M](#s237m-newborn-contacts) Figs. S8B/D and 4E for individual contacts, times and distance checks. [S24G](#s24g-identity-cues) for rhythm context only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -487,6 +488,12 @@ marks. No separate workbook license assumed. No source rows included.
 The fractional clock check follows @TeaOwl’s
 [T-322](https://github.com/DenisSergeevitch/whales2human/pull/322)
 timing question with a separate implementation for relative distance.
+
+[T-550](theories/current/contact-split.md) also uses the family history
+and synchronization methods from [Aluma et al. 2026, PMC13022504.1](https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/PMC13022504.1.pdf),
+SHA-256 `3885f619b8f3d084bed29b8b6d3d0c1abf8f3e3619941f39a1756eb15040b0d8`.
+Use the same workbook and annotation export as T-237. Credits and
+terms above. The rhythm test and clock comparisons are ours.
 
 ## S06 Depth and posture
 

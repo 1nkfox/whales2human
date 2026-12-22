@@ -10866,3 +10866,55 @@ A negative gain is a larger squared miss after the adjustment.
 The check reconstructs eligibility, refits and tests the scores without
 importing the main scorer. No manual matching.
 
+## T-550 Contact by sex
+
+[Plan and follow-ups](contact-split-plan.md) · [Result](../theories/current/contact-split.md)
+· [Aluma et al., S05](../SOURCES.md#s05-birth-encounter)
+· [Maalouf, DelPreto et al., S237M](../SOURCES.md#s237m-newborn-contacts).
+One birth, reused from [T-237](#newborn-contact). Run from the root
+with Python 3.14 (tested on 3.14.6), curl and a POSIX shell or Git Bash.
+The source files and line-by-line output stay in the temporary directory.
+
+```sh
+D="$(mktemp -d)"
+python -m venv "$D/env"
+P="$D/env/bin/python"
+if [ -f "$D/env/Scripts/python.exe" ]; then P="$D/env/Scripts/python.exe"; fi
+"$P" -m pip install pymupdf==2.3 openpyxl==3.1.5 pypdf==7.4.2
+curl -fsSL --retry 2 'https://nul.repository.guildhe.ac.uk/id/eprint/2887/1/Science_Maalouf_sperm-whale-birth-nonkin-cooperation.pdf' -o "$D/birth-accepted.pdf"
+curl -fsSL --retry 2 'https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/41598_2025_27438_MOESM1_ESM.xlsx' -o "$D/birth.xlsx"
+"$P" -I - "$D" <<'PY'
+import csv, hashlib, openpyxl, sys
+from pathlib import Path
+root = Path(sys.argv[1])
+path = root / "birth.xlsx"
+if hashlib.sha256(path.read_bytes()).hexdigest() != "b186685bc3d0eee0c188c21e47a23f57044bf6b973e6759e2e2777db8ddf4625":
+    raise ValueError("Unexpected workbook")
+book = openpyxl.load_workbook(path, read_only=True, data_only=True)
+with (root / "Haifa.csv").open("x", encoding="utf-8", newline="") as out:
+    csv.writer(out).writerows(book.active.iter_rows(min_row=2, values_only=True))
+book.close()
+PY
+"$P" -I experiments/contact_split.py "$D/birth-accepted.pdf" "$D/Haifa.csv" --details > "$D/results.txt"
+"$P" -I experiments/check_contact_split.py "$D/birth-accepted.pdf" "$D/birth.xlsx" "$D/results.txt"
+```
+
+Expect 49 times, 15 split openings, 296 whale predictions. Mean squared
+error .109297679 from history, .107240665 with the sex rule and
+.092562175 with firmer persistence. The independent check uses workbook
+rows and PDF path coordinates, exact rational scores and a separate
+sweep of clock intervals. Expect 33/390 rotations at least as good,
+514 and 836 file patterns, and .008354 to .027691 excess error over
+firmer persistence. Short lead gives 52 times and .115252 → .113307.
+
+The `case` lines in `$D/results.txt` give issue seconds, recording,
+CSV line (header = 1), lead, split and competing-mark flags, three
+frame times, gain and bounds after omitting a possible caller.
+The `whale` lines give time, name, earlier and latest contact, target,
+group fraction, two probabilities and squared errors. Fruit and Lady
+abbreviate Fruit Salad and Lady Oracle. No manual tracing. The
+[roster and assumed audio origins](contact-split-plan.md#before-joining-sound-and-behavior)
+are fixed readings. The checker also locates the same 3,451 plotted
+observations in Fig. 4E. That plot scales distance by apparent newborn
+length, so its values need not separate at a fixed pixel threshold.
+
