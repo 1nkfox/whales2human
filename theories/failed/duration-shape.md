@@ -1,6 +1,6 @@
 # T02 · Is coda duration a reliable clue to caller identity?
 
-2026-12-22 · @Nafarion with OpenAI Codex · [Plan and later diagnostic](../../experiments/duration-shape/plan.md)
+2026-12-22 · @Nafarion with OpenAI Codex · [#1360](https://github.com/DenisSergeevitch/whales2human/pull/1360) · [Plan and later diagnostic](../../experiments/duration-shape/plan.md)
 
 **The 5R1 duration result reproduces but depends on the calls available for testing.** The planned robustness check failed. Too few peers share dates for a decision on matched recording conditions. On longer calls, the advantage of the last five clicks failed to survive removal of average log pace.
 
