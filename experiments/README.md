@@ -18787,3 +18787,20 @@ absolute error of substitution over base and own.
 
 Rebuild the May #737 association and check alternate views. Then compare a detector using only sound up to each frame against prior wearer marks and background activity on 4,756 clocks. The detector missed its target.
 
+## Pacific five of six
+
+[T-868](../theories/failed/pacific-edges.md). Use Python 3.11+ and
+[Hersh et al. S02 version 2](../SOURCES.md#s02-pacific-codas).
+Set D to a directory outside the checkout. No manual scoring or packages.
+
+```sh
+curl -fLsS 'https://osf.io/download/9hwmj/?version=2' -o "$D/pacific_coda_data.csv"
+python3 -I experiments/pacific_edges.py "$D/pacific_coda_data.csv" --details > "$D/edges.txt"
+python3 -I experiments/pacific_edges_check.py "$D/pacific_coda_data.csv" "$D/edges.txt"
+```
+
+Expect 48.71% vs 59.90% reversed, then 48.18% vs 59.45% screened.
+The checker reports 2,823 and 2,812 cases. Case lines list target line,
+location, target date, reference date, first/reversed/raw scores and
+the two best distance and source line pairs.
+

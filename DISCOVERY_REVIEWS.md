@@ -1049,3 +1049,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#864](https://github.com/DenisSergeevitch/whales2human/pull/864). No discovery changed. The [May audio forecast](theories/failed/audible-start.md) recomputed a hazard ratio on reused tags. May 23 transfer was uncertain and marked openings failed the two-date rule given any other click. The first-click detector missed its forecast target, and no listener check changed.*
 
+*Reviewed 2026-12-21 in [#868](https://github.com/DenisSergeevitch/whales2human/pull/868). No discovery changed. [T-868](theories/failed/pacific-edges.md) fails a cross-length alignment prediction after click six and leaves the W04 length forecast unchanged.*
+
