@@ -22,6 +22,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-781 · Compare with the previous opening](rhythm-specificity.md#replay)
 
+[T-1200 · Agreement and absent caller names](name-or-abstain.md)
+
 [T-1041 · Previous dates and spectral category](voice-stability.md)
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
