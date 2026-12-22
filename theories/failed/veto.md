@@ -8,6 +8,11 @@ a predicted change made the next click harder to time. The rule improved
 rose from **16.74 to 17.30 ms** with each of six dates weighted equally.
 A deliberately misplaced cue scored **16.82 ms**.
 
+[Follow-up before the return](reversal.md). We also tested whether A
+predicts the direction of the change, before hearing any of B's next
+clicks. The motion-adjusted rule failed. The gain over local history
+needs new observations.
+
 ## What was known by the second click?
 
 Take three consecutive annotated starts B, A, B in the same recording.
