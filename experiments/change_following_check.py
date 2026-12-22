@@ -61,7 +61,7 @@ def busy(cue, codas):
     for o in codas:
         if o.role == cue.role:
             continue
-        if cue.start <= o.start <= cue.end or (o.start < cue.end and o.end > cue.end):
+        if o.start <= cue.end and o.end > cue.start:
             return True
     return False
 

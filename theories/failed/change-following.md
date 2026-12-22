@@ -1,8 +1,8 @@
 # T-250 · When a whale lengthens its coda, does the reply lengthen too?
 
-**Retire this cue.** Equal-date gain **−0.00005** on seven development dates (positive on 5/7). Shuffled cue p = 0.4036 against the series threshold 0.0024. Frozen rule on six later dates: −0.00004 (2/6).
+**Retire this cue.** Corrected after review: equal-date gain **−0.00001** on seven development dates (positive on 5/7), p = 0.2268 for a shuffled cue and 0.3746 for a rotated one, against the series threshold 0.0024. Six later dates: −0.00006 (2/6).
 
-[@yesetsissenov](https://github.com/yesetsissenov) · [PR #250](https://github.com/DenisSergeevitch/whales2human/pull/250) · [Frozen plan](../../experiments/change-following-plan.md) · [Replay](../../experiments/README.md#t-250) · Series of 21 tests after [T-240](../failed/final-slowdown.md)
+[@yesetsissenov](https://github.com/yesetsissenov) · [PR #250](https://github.com/DenisSergeevitch/whales2human/pull/250) · [Frozen plan](../../experiments/change-following-plan.md) · [Replay](../../experiments/README.md#t-250) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
 ## The idea
 
@@ -10,49 +10,72 @@ Rather than matching a level, the recipient might follow the direction of change
 
 - **Cue.** ln(cue duration / caller's previous coda duration within 60 s).
 - **Outcome.** ln(reply duration / recipient's last coda duration). Score: mean squared error.
-- Full definitions, baseline and decision rule are in the [frozen plan](../../experiments/change-following-plan.md). The plan and code were committed before any outcome was computed.
+- Full definitions, baseline and decision rule are in the [frozen plan](../../experiments/change-following-plan.md). The plan and code were committed before any outcome was computed. The code was corrected afterwards, as listed below.
+
+## Corrected after review
+
+The frozen score came first. Review then found errors, and the corrections below were made on 2026-12-22 **after the outcomes were known**. They can withdraw a claim but cannot confirm one. The [frozen report](https://github.com/DenisSergeevitch/whales2human/blob/ed5c531fd6b6d2515b4ba85145e6f109db240896/theories/failed/change-following.md) and [frozen code](https://github.com/DenisSergeevitch/whales2human/blob/ed5c531fd6b6d2515b4ba85145e6f109db240896/experiments/change_following.py) stay available.
+
+- **Overlapping codas.** The plan excludes cues with another role calling during them. The code missed codas that began before the cue and ended inside it. All overlaps are now excluded, in this script and in the recount, which had repeated the error.
+- **Second control.** Each caller's cue sequence is also rotated within its own recording. This keeps recording, role and serial dependence, which the shuffle breaks. Support now needs both.
+- **Power claim withdrawn.** The planted-effect check treated outcomes that share the same later onset as independent and reused one cutoff for every simulated data set. It cannot support a detection rate, so `--power` and its numbers are removed. A failure here does not exclude a modest effect.
+- **Missing link.** The frozen plan points to a report on the first test of this series that is not in this tree. That test is [PR #240](https://github.com/DenisSergeevitch/whales2human/pull/240). Together with the twenty plans it makes the 21 tests behind the threshold of 0.05/21. The plan itself is unchanged.
+
+| Score | Cases | Gain | Dates better | Coefficient | Shuffle p | Rotation p | Later dates | Verdict |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Frozen, 2026-12-20 | 939 | −0.00005 | 5/7 | +0.0122 | 0.4036 | not run | −0.00004 (2/6) | fail |
+| **Corrected, 2026-12-22** | 515 | −0.00001 | 5/7 | +0.0168 | 0.2268 | 0.3746 | −0.00006 (2/6) | fail |
+| Corrected, baseline knows when the recording's marks began | 515 | +0.00001 | 5/7 | +0.0139 | 0.2258 | not run | not run | sensitivity |
 
 ## Result
 
-Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). Development counts: `{'calls': 2491, 'eligible': 939, 'no caller history': 79, 'no reply within 10 s': 615, 'no valid recipient history or reply': 150, 'other voice already calling': 701, 'short or invalid gaps': 7}`. Later counts: `{'calls': 592, 'eligible': 222, 'no caller history': 23, 'no reply within 10 s': 176, 'no valid recipient history or reply': 34, 'other voice already calling': 136, 'short or invalid gaps': 1}`.
+Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). Development counts: `{'calls': 2491, 'eligible': 515, 'no caller history': 44, 'no reply within 10 s': 569, 'no valid recipient history or reply': 134, 'other voice already calling': 1222, 'short or invalid gaps': 7}`. Later counts: `{'calls': 592, 'eligible': 149, 'no caller history': 14, 'no reply within 10 s': 168, 'no valid recipient history or reply': 32, 'other voice already calling': 228, 'short or invalid gaps': 1}`.
 
 | Tag | Date | Cases | Mean outcome | Baseline error | With cue | Gain |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| sw106a | 2014-04-16 | 33 | 0.046 | 0.08299 | 0.08352 | −0.00053 |
-| sw114b | 2014-04-24 | 16 | -0.014 | 0.00198 | 0.00196 | +0.00002 |
-| sw119a | 2014-04-29 | 9 | 0.450 | 0.97670 | 0.97641 | +0.00028 |
-| sw061b | 2015-03-02 | 544 | 0.016 | 0.05979 | 0.05979 | +0.00000 |
-| sw078a | 2015-03-19 | 70 | 0.075 | 0.03951 | 0.03963 | −0.00013 |
-| sw085a | 2015-03-26 | 177 | 0.026 | 0.01763 | 0.01762 | +0.00001 |
-| sw090a | 2015-03-31 | 90 | 0.010 | 0.04179 | 0.04178 | +0.00001 |
-| sw091b | later | 50 | -0.010 | 0.01539 | 0.01541 | −0.00002 |
-| sw097a | later | 13 | -0.008 | 0.00478 | 0.00485 | −0.00007 |
-| sw100b | later | 76 | -0.039 | 0.08025 | 0.08005 | +0.00020 |
-| sw115b | later | 17 | -0.003 | 0.00714 | 0.00717 | −0.00003 |
-| sw133b | later | 51 | -0.003 | 0.10972 | 0.11012 | −0.00040 |
-| sw134a | later | 15 | 0.020 | 0.01769 | 0.01762 | +0.00007 |
+| sw106a | 2014-04-16 | 23 | 0.084 | 0.11704 | 0.11805 | −0.00101 |
+| sw114b | 2014-04-24 | 9 | −0.018 | 0.00463 | 0.00455 | +0.00007 |
+| sw119a | 2014-04-29 | 6 | 0.670 | 1.53202 | 1.53128 | +0.00073 |
+| sw061b | 2015-03-02 | 312 | 0.021 | 0.09517 | 0.09518 | −0.00001 |
+| sw078a | 2015-03-19 | 44 | 0.097 | 0.04827 | 0.04826 | +0.00001 |
+| sw085a | 2015-03-26 | 81 | 0.042 | 0.02939 | 0.02935 | +0.00004 |
+| sw090a | 2015-03-31 | 40 | 0.051 | 0.06939 | 0.06933 | +0.00006 |
+| sw091b | later | 38 | 0.003 | 0.01443 | 0.01453 | −0.00011 |
+| sw097a | later | 8 | −0.021 | 0.01339 | 0.01342 | −0.00004 |
+| sw100b | later | 48 | −0.085 | 0.10323 | 0.10280 | +0.00044 |
+| sw115b | later | 12 | −0.008 | 0.00825 | 0.00827 | −0.00002 |
+| sw133b | later | 32 | −0.005 | 0.11833 | 0.11914 | −0.00082 |
+| sw134a | later | 11 | 0.027 | 0.01235 | 0.01218 | +0.00017 |
 
-- **Equal-date gain** −0.00005, positive on 5/7 development dates. Dropping each date gives −0.00010 to +0.00003.
-- **Shuffled cue** (1,000 permutations within date and class): median −0.00009, 95th percentile +0.00227, 99.76th percentile +0.00996. p = 0.4036.
-- **Pooled coefficient** +0.0122 (expected positive).
-- **Later dates** (frozen rule, reuse check): −0.00004, positive on 2/6.
+- **Equal-date gain** −0.00001, positive on 5/7 development dates. Dropping each date gives −0.00014 to +0.00015.
+- **Shuffled cue** (1,000 permutations within date and stratum): median −0.00056, 95th percentile +0.00560. p = 0.2268.
+- **Rotated cue** (1,000 rotations within recording and caller): median −0.00012, 95th percentile +0.00095. p = 0.3746.
+- **Pooled coefficient** +0.0168 (expected positive).
+- **Later dates** (reuse check): −0.00006, positive on 2/6.
 
-**Reading.** Lengthening or shortening a coda was not passed on. The gain is essentially zero, and the shuffled cue does as well.
+**Reading.** The caller's change in length did not improve the forecast of the recipient's change. This is a failed forecast, not evidence that lengthening or shortening is never passed on.
 
-## Could the test have missed a real effect?
+## Individual cases
 
-- planted residual SD 0.00 per SD of cue -> SUPPORT in 0/100
-- planted residual SD 0.10 per SD of cue -> SUPPORT in 0/100
-- planted residual SD 0.20 per SD of cue -> SUPPORT in 4/100
+Held-out cases where adding the cue changed the loss most, at most one per date. Rows count the header as 1. Negative means a better forecast. Every role is a local label, so which animal called, and whether it heard the cue, is unresolved in all of them.
+
+| Cue | Row | Tag, role, clicks | Cue value | Outcome | Loss change |
+| --- | ---: | --- | ---: | ---: | ---: |
+| hurt | 1097 | sw061b, role 2, 5 | +0.662 | −0.784 | +0.0347 |
+| hurt | 3145 | sw106a, role 2, 5 | −0.319 | 1.038 | +0.0169 |
+| hurt | 2204 | sw090a, role 2, 12 | −0.668 | 0.507 | +0.0024 |
+| helped | 923 | sw061b, role 2, 5 | −0.620 | −0.678 | −0.0329 |
+| helped | 3142 | sw106a, role 2, 4 | −0.328 | −0.261 | −0.0051 |
+| helped | 1801 | sw085a, role 2, 5 | +0.453 | 0.411 | −0.0046 |
 
 ## Independent check
 
-[change_following_check.py](../../experiments/change_following_check.py) is a standard-library recount. A separate agent wrote it from the plan text alone, without seeing this code. The second implementation counted 941 development cues, 939 of them with a defined outcome, which is exactly the 939 scored here. The two extra cues have a single-click reply or recipient coda, so no duration ratio exists. Later dates match: 222. It repeats the arithmetic on the same recordings and is not a replication.
+[change_following_check.py](../../experiments/change_following_check.py) is a standard-library recount. A separate agent wrote it from the plan text alone, without seeing this code. After the corrections it counts 517 development cues, 515 of them with a defined outcome, which are the 515 scored here. Later dates match (149). It repeats the arithmetic on the same recordings and is not a replication. Both versions once shared the overlap error, so their agreement had not exposed it.
 
 ## What this cannot settle
 
-Roles are local labels, not identified animals. The partial annotation cannot prove silence. Click count stands in for rhythm type. The seven development dates have been reused by many studies, and the six later dates are spent. The outcome is conditional on a reply within 10 s, so it describes replies that happened, not whether one happens. This is one of 21 tests by one owner on the same data. Treat any nominal success as a lead for new recordings, not as a finding.
+Roles are local labels, not identified animals. The partial annotation cannot prove silence, so a missing start may be an unmarked one. Click count stands in for rhythm type. The seven development dates have been reused by many studies, and the six later dates are spent. The outcome is conditional on a reply within 10 s, so it describes replies that happened, not whether one happens. This is one of 21 tests by one owner on the same data. Treat any nominal success as a lead for new recordings, not as a finding.
 
 ## Next decisive test
 
-Freeze this rule and score it once on independent encounters with localized, fully marked voices. For reply tests, include the shared tempo or activity of the preceding minute in the baseline.
+Freeze the corrected rule and score it once on independent encounters with localized, fully marked voices. For reply tests, include the shared tempo or activity of the preceding minute in the baseline.
