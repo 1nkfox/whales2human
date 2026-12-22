@@ -29847,13 +29847,17 @@ the checkout.
 [Result](../theories/current/w01-rhythm-template.md) · [Plan](w01-rhythm-template-plan.md).
 Inputs: [S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv`
 and, for the secondary, [S01](../SOURCES.md#s01-dominica-dialogues)
-`sperm-whale-dialogues.csv`, both checked against `inputs.sha256`.
+`sperm-whale-dialogues.csv`. The scorer and the post hoc script read
+them through `closing.py`, which checks each file against
+`inputs.sha256` and stops on a mismatch. The recount checks S02
+against the same hash, written into the script.
 Pure Python with no extra packages. Tested with Python 3.14.
 
 ```sh
 python3 -I experiments/w01_rhythm_template.py --pacific "$D/S02/pacific_coda_data.csv" --groups
 python3 -I experiments/w01_rhythm_template.py --dominica "$D/S01/sperm-whale-dialogues.csv" --groups
 python3 -I experiments/w01_rhythm_template_check.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/w01_rhythm_template_posthoc.py "$D/S02/pacific_coda_data.csv"
 ```
 
 Expect 354 eligible, 285 forecasts and 279 scored: `PRIMARY observed
@@ -29862,8 +29866,25 @@ bootstrap -0.0095 to +0.1170)`, contrast +0.1966 and `VERDICT
 (pre-declared): INCONCLUSIVE`. S01 gives 64/67 against 39.85. The
 recount prints the same primary numbers, a one-way interval of −0.0060
 to +0.1168 with its own seed, and the post hoc two-way interval of
-+0.0190 to +0.2595. The main run takes about a minute. Post hoc lines
++0.0190 to +0.2595 (contrast +0.0586 to +0.5083). Post hoc lines
 added after the blind review print 6 abstentions, the twelve per-year
 counts, +0.0670 for the wider drop, +0.0897 without 1985 (+0.0577 to
-+0.1265) and `251/264 vs 255.31, excess -0.0163` for peers that also
-slowed.
++0.1265) and `251/264 vs 255.31, difference -0.0163` for other-year W01
+forecasts at the same click (peers that also crossed 100 ms at the
+trigger gap; a check of W01's hit rate across years, not a rival).
+The Pacific run takes about 4 s, the S01 run under 1 s, the recount
+about 17 s and the post hoc script about 5 s. *Replaced: "The main run
+takes about a minute."*
+
+The post hoc script (written after independent review) reuses the
+scorer's functions unchanged. Its output is saved in
+[w01-rhythm-template-posthoc-output.txt](w01-rhythm-template-posthoc-output.txt):
+excess +0.0344, +0.0538 and +0.1279 by thirds of distance to the peers
+(92/93 vs 88.80 closest, 82/93 vs 70.10 farthest); 222/222 vs 204.30
+in codas of 11 clicks or fewer and 41/57 vs 38.60 in longer ones;
+316 distinct peers in 2779 slots; two-way intervals for the contrast
+of +0.0586 to +0.5083 (peers re-selected) and +0.0305 to +0.4315
+(peers kept); matched peers 123/129 vs 105.17 with the template at
+113.17 on the same 129; and 262/278 vs 241.90 (INCONCLUSIVE) without
+either of the near-identical rows 19537 and 19539. `coda_type` and
+`clan_name` are read only to describe the peers.
