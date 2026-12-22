@@ -72,5 +72,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-485 · Competing sound paths](echo-assignments.md) | Check two overlapping series against synchronized recorders and independent source positions. |
 | [T-486 · Contact calls](contact-calls.md) | Independent three-whale encounters to test whether a caller copies one specific listener’s rhythm. |
 | [T-486 · Borrowed rhythm](borrowed-rhythm.md) | Three independently attributed voices with earlier 5R1 profiles and continuous timing across the next turn. |
+| [T-429 · April coda clock](coda-clock.md) | Revised #429 favors unshifted codas with pressure. No four-click coda opening was recovered. Check the 091a search-click correction against independently timed audio. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

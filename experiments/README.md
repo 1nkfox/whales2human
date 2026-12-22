@@ -9623,3 +9623,95 @@ In `identity.csv` filter `both=1` for the same-day pair comparison. Multiple row
 
 [Replay the three-voice test](borrow-replay.md) with historical signatures, local roles and an audio check. [Check the disputed historical links](borrow-replay.md#check-the-historical-links) before using any fragment timings.
 
+## April coda clock
+
+[T-429 report](../theories/current/coda-clock.md) · [Plan](coda-clock-plan.md) · [Post hoc checks](coda-clock-check.md)
+
+Use an external directory `D` and Python 3.11 or newer. The replay used
+Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1. Place these four files
+manually under `D`, preserving their names.
+
+- [S01](../SOURCES.md#s01-dominica-dialogues) at `7228c8e` supplies
+  `S01/sperm-whale-dialogues.csv`.
+- [S06](../SOURCES.md#s06-depth-and-posture) v2 supplies
+  `S06/sw15_091aprh10.mat` and `S06/sw15_091bprh10.mat`.
+- [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+  supplies `S429C/clall.txt`. Use the file link under “Related Files” in
+  the [pinned supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd).
+  No R code needs to run.
+
+From the repository root with `D` set, run
+
+```sh
+python3 -m venv "$D/clock-env"
+"$D/clock-env/bin/python" -m pip install numpy scipy
+"$D/clock-env/bin/python" -I experiments/coda_clock.py "$D" --details
+```
+
+The [script](coda_clock.py) verifies the S429C hash and uses
+[pair_range.py](pair_range.py) with [its existing hashes](pair-range.sha256)
+for S01 and S06. It runs the exact and double-use fixtures automatically.
+No other manual steps. Expect `controls False one-tag test abstain`.
+The main counts and decoys are zero on all six tags. The unrestricted
+3 ms search also gives zero on each tag. At 5 ms only 090a and 090b give
+any rows (two and one). For the 15 and 33 links in the two April bouts,
+each proposed shift gives 15/15 and 33/33 gaps changed by at least 1 m.
+The split check gives minima of 7.4524 and 7.2852 m for the absolute
+difference from the unshifted gap.
+
+For the [geometry follow-up](coda-depth-plan.md), the same environment
+and just S01 and the two S06 files suffice.
+
+~~~sh
+"$D/clock-env/bin/python" -I experiments/coda_depth.py "$D"
+~~~
+
+Expect original lower bounds of zero, split minima of 5.237 and
+5.417 m, and 15/15 and 33/33 rotations above the 3 m contrast.
+
+For the [within-tag pressure comparison](click-pressure-plan.md)
+also put the S06 v2 files for `sw14_119a`, `sw14_119b`, `sw15_090a`
+and `sw15_090b` in `$D/S06`, each with suffix `prh10.mat`. Use
+the same S429C and 091 files above. The [script](click_pressure.py)
+checks all seven inputs with the existing S06 and S429C hashes.
+Use the same environment from the repository root.
+
+~~~sh
+"$D/clock-env/bin/python" -I experiments/click_pressure.py "$D" --details
+~~~
+
+Expect 328, 202, 296, 266, 274 and 273 common minutes, in order
+119a/b, 090a/b and 091a/b. All six pass the long-shift comparison.
+Details give the minute number, rank in the sorted unique detection
+list (one-based) and signed differences p minus z. The 119b affine
+comparison fails. The chosen +0.4 s gives a later median error of
+0.404 m versus 0.459 m without the shift. No manual selections.
+
+## Paired April clock
+
+[Plan](paired-clock-plan.md) · [Result](../theories/current/coda-clock.md#do-both-april-turn-gains-survive-the-clock-choice) · [Scorer](paired_clock.py)
+
+Use the [April environment](#april-coda-clock) and the two S06 v2
+091 files only for movement. Add the Assayag et al. [S19A table](../SOURCES.md#s19a-retagged-deployment)
+from aab40e2. D is an external directory. From the repository root
+with Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1 run
+
+~~~sh
+mkdir -p "$D/S19A"
+file=dswp-2014-2016-retagged-maor-2025.csv
+curl -fsSL --retry 2 "https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/$file" -o "$D/S19A/$file"
+"$D/clock-env/bin/python" -I experiments/paired_clock.py "$D" --details
+~~~
+
+The script verifies all three hashes by basename against
+[recipient-pace.sha256](recipient-pace.sha256), where the S19A file
+has the legacy S14 path. Expect 48 links, seven recent starts excluded,
+41 cases and 25,131 split evaluations. Each detail line gives the
+join, A and B CSV lines (header line 1), then prior, observed and
+matched rates for each in degrees per second, then Δ. Expect Δ
++.006951 originally and −.024450 and +.004808 at the two endpoints.
+The approximate four-date means use the published six-decimal
+averages of the three earlier dates from [#454](https://github.com/DenisSergeevitch/whales2human/pull/454).
+Use optional `--curve FILE` with a new path to export the split
+positions, B gain, Δ and gain over repeating the previous rate.
+
