@@ -1,8 +1,8 @@
-# T-1278 · Four listener tests could see the following they looked for
+# T-1278 · All four listener tests see a planted pull at w = 0.5; two miss it at their own step
 
 [#1278](https://github.com/DenisSergeevitch/whales2human/pull/1278) · @Volodymyr4K with Claude Code · Exploratory audit · [Plan](../../experiments/listener-power-plan.md), committed before any planted score
 
-**The four failures hold up.** Each test asks whether B moves toward A. We planted that movement, at a share `w` of the difference the test's own cue carries, into its scored targets and reran its scoring. At the authors' proposed step every primary gain cleared its planned size. On the real data all four gains are negative.
+**At w = 0.5 all four tests pass. At their authors' own step, two do not.** Each test asks whether B moves toward A. We planted that movement, at a share `w` of the difference the test's own cue carries, into its scored targets and reran its scoring. At the proposed step every primary gain cleared its planned size, but quarter step and third gap each failed one planned condition. On the real data all four gains are negative.
 
 | Test | Real data (w = 0) | Gain at the author's step | All planned conditions at that step | Smallest tried w passing all |
 | --- | ---: | ---: | --- | ---: |
@@ -11,7 +11,7 @@
 | [T-271 shape](partner-shape.md) | −0.001994 | no size proposed | | 0.25 |
 | [T-384 third gap](third-gap.md) | −0.576 ms | +2.931 ms (w 0.25, needs 1) | Fail: 3 of 7 dates improved, needs half | 0.5 |
 
-By the plan's definition, quarter step and third gap are **blind at their own hypothesis**: one condition each failed, narrowly. Their gains would still have been large and positive, so neither would have been recorded as a loss like the one observed. All four reproduce their published primary numbers at w = 0.
+By the plan's definition, quarter step and third gap are **blind at their own step**. Third gap's plan retires the forecast when the base gain is positive on fewer than half of scored dates. With the 0.25 step planted only 106a, 078a and 085a improve, so it would have been retired with the effect present in every usable update. Its retirement is therefore not evidence against a pull of that size. Quarter step missed its sign-flip limit narrowly (.055 against .05). All four reproduce their published primary numbers at w = 0.
 
 ## Limits
 
