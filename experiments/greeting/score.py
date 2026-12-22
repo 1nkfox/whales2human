@@ -1,7 +1,8 @@
 """Are the first and last calls of a day special? See plan.md.
 
-Usage: python3 -I experiments/greeting/score.py S02.csv S782M.csv --planted | --real [--typed]
+Usage: python3 -I experiments/greeting/score.py S02.csv S782M.csv --planted | --real [--typed | --counts] [--ranks]
 --typed leaves out calls without a catalogue type. Otherwise they count as one more type.
+--counts gives them their number of clicks as type, --ranks takes ranks of typicality inside a day. See plan-2.md.
 Needs NumPy and pandas.
 """
 import collections
@@ -32,6 +33,10 @@ def read(paths, typed=False):
     b = b[b.codacontam == "clean"]
     d = pd.concat([pd.DataFrame(dict(sea="Pacific", day=a["loc"] + a.date, clan=a.clan_name, kind=a.coda_type, n=a.nclicks, at=number(a.coda_number))),
                    pd.DataFrame(dict(sea="Mediterranean", day=b["loc"] + b.date, clan=b.dialectname, kind=b.codatype, n=b.nclicks, at=b.codanum))]).dropna(subset=["at"])
+    if "--counts" in sys.argv:
+        empty = d.kind.isna()
+        d["kind"] = d.kind.astype(object)
+        d.loc[empty, "kind"] = d.n[empty].astype(int).astype(str) + " clicks"
     if typed:
         d = d.dropna(subset=["kind"])
     d["clan"], d["kind"] = d.clan.fillna("none").astype(str), d.kind.astype(object).where(d.kind.notna(), "none").astype(str)
@@ -61,7 +66,8 @@ class Typical:
         """ln share of each call's type in its clan on other days. `before` holds the types before planting."""
         own = collections.Counter(zip(clan, kind if before is None else before))
         many = collections.Counter(clan)
-        return np.array([np.log((self.all[sea, c][k] - own[c, k] + .5) / (self.size[sea, c] - many[c] + 1)) for c, k in zip(clan, kind)])
+        v = np.array([np.log((self.all[sea, c][k] - own[c, k] + .5) / (self.size[sea, c] - many[c] + 1)) for c, k in zip(clan, kind)])
+        return pd.Series(v).rank().values / len(v) if "--ranks" in sys.argv else v
 
 
 def four(v, kind):
