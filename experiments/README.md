@@ -1755,6 +1755,49 @@ Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs 
 
 With `--cases`, the final table gives the recording, row numbers, timings in microseconds and displaced cue where available. For May, rows refer to sheet one. The last 20 cases (`sw140a`) are the separate alternate view. They never enter the primary score or its rotation. `within` is the weakest within-call waveform correlation and `margin` is P–B similarity minus the larger of P–A and A–B. Blank cells mean no comparison. No manual reassignment of marks is required.
 
+## Historical coda pace
+
+The [historical archive benchmark](../discoveries/watkins-pace.md) fits one coefficient and a calibration median on the seven S01 development dates. It evaluates both on IDcall's 1981–1995 Caribbean subset. The [protocol and lock record](watkins/LOCK.md) describe what was saved before scoring.
+
+Download the pinned [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) and the [S19 IDcall v2 annotation CSV](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) into an external input directory as shown below. The IDcall file SHA-256 is `9386f61bfe74cee4165578c5e8eac72eacee59613f7d54581c1a7d4395e5e7c4`. The script verifies both input hashes and reads only the needed columns. The replay used Python 3.12.16 and NumPy 2.3.5. Install `numpy==2.3.5` in an isolated Python environment.
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S01" "$D/IDcall"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fLsS 'https://osf.io/download/y5nrv/?version=2' -o "$D/IDcall/IDcallR_SpermWhaleCodas.csv"
+
+(cd experiments/watkins && shasum -a 256 -c PLAN.sha256 TRAINING.sha256)
+python3 -I experiments/watkins/within_coda.py "$D/S01/sperm-whale-dialogues.csv" --train-only > "$D/watkins-training.txt"
+diff -u experiments/watkins/training-expected.txt "$D/watkins-training.txt"
+
+python3 -I experiments/watkins/within_coda.py "$D/S01/sperm-whale-dialogues.csv" "$D/IDcall/IDcallR_SpermWhaleCodas.csv" --csv "$D/watkins-aggregate.csv" > "$D/watkins-replay.txt"
+diff -u experiments/watkins/expected.txt "$D/watkins-replay.txt"
+diff -u experiments/watkins/aggregate.csv "$D/watkins-aggregate.csv"
+```
+
+Expect 1,485 scoreable codas and mean absolute errors of 120.8906 ms for the trained rule, 126.5109 ms for the second gap, 134.2220 ms for the early mean and 33.5760 ms for the constant training median. The planned verdict is **inconclusive incremental transfer**. The aggregate CSV contains scores by year and day. NumPy or platform differences may affect the final printed digits of the full-precision CSV.
+
+## Balearic coda pace
+
+The [Balearic follow-up](../discoveries/balearic-pace.md) reuses the fitted Watkins timing rule and trains one new alternative using the seven S01 development dates. It evaluates both on Balearic Islands recordings from the same IDcall release. Their [separate plan and source-only fit](balearic/LOCK.md) were frozen before opening the Balearic outcomes.
+
+Reuse the two pinned CSVs in `$D` from the preceding example. Use Python 3.12.16 with `numpy==2.3.5` and `scipy==1.17.0` in an isolated environment. Reproduce the training lock before running the archive replay. The scoring command checks that lock before loading target outcomes.
+
+```sh
+(cd experiments/balearic && shasum -a 256 -c PLAN.sha256 TRAINING.sha256)
+python3 -I experiments/balearic/balearic.py "$D/S01/sperm-whale-dialogues.csv" --train-only > "$D/balearic-training.json"
+diff -u experiments/balearic/training-lock.json "$D/balearic-training.json"
+
+python3 -I experiments/balearic/balearic.py "$D/S01/sperm-whale-dialogues.csv" "$D/IDcall/IDcallR_SpermWhaleCodas.csv" --csv "$D/balearic-aggregate.csv" > "$D/balearic-replay.txt"
+diff -u experiments/balearic/expected.txt "$D/balearic-replay.txt"
+diff -u experiments/balearic/aggregate.csv "$D/balearic-aggregate.csv"
+```
+
+Expect 136 scoreable codas on 13 days in 10 components. The new model gives 93.7671 ms error versus 80.9523 ms for the constant training median, averaging the connected date groups equally. The unchanged historical rule gives 66.6720 ms error, versus 60.9438 ms for the second gap and 60.9228 ms for the early mean, using the original equal-year weighting. Both transfer tests failed their prespecified rules.
+
+On a second environment with the documented Python, NumPy and SciPy versions, five per-date `new intercept` training errors differed from the frozen JSON by at most 2.5 × 10⁻¹⁴ ms. The strict comparison therefore stopped before scoring. As a diagnostic only, passing that environment's regenerated S01 output with `--training-lock` reproduced the expected score report and aggregate CSV byte for byte. This does not establish an exact match to the original training lock. The archived lock and strict check remain unchanged.
+
 ## Audit preliminary decisions at B1
 
 [T02 check and limits](prefix-audit.md) · [#141](https://github.com/DenisSergeevitch/whales2human/pull/141). 194 candidates vs 174 scored pairs. All retained row IDs match #62.
@@ -32296,3 +32339,8 @@ also print a scouting reading that screens only the latest opening: 850
 forecasts, G −0.73105% by default and −0.75071% with `--half 25`. Every
 reading fails. Each run takes under a minute. There are
 no manual steps.
+
+## T02 · Two waits behind one first start
+
+[Result and replay](margin-timing.md) · [Plan and later controls](margin-plan.md). Two predictions for a single history can share the full timing distribution of each role and keep 84% of the gain on the screened comparison. Using the fitted rules again after each start breaks this equality. Replay uses four pinned helpers from [#980](https://github.com/DenisSergeevitch/whales2human/pull/980).
+
