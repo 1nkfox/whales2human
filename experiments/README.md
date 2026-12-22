@@ -28019,6 +28019,31 @@ python3 -I experiments/test_obs403.py "$D" "$O"
 
 Expect both parsers to agree on 2,510 decisions, MH −0.146021951, 0/162 certified and 199 paired links outside the target check. CSV outputs include per-window evidence, intervals, arm and date counts, counterexamples, directional matches, bounds, hypothetical onsets and conditional priorities. Header counts as row 1. Use operator.csv to request 5 s of context either side. Hold it separately from rater.csv. Rater times are seconds from clip start, target (5,8]. No recordings have been rated.
 
+## Coda 1141
+
+[Whole multiples after a gap](../theories/current/coda-1141.md) · [Plan](https://github.com/weals-theater/whales2human/blob/29078efaa785a010e6911b5f580d964c4d9c93bd/experiments/integer-gap-plan.md)
+
+Set D to an existing directory outside the checkout containing [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt from Marques et al. and the field teams at revision f35af43, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Both programs check the digest. Separate data terms unclear. Keep inputs and logs local. No manual pairing. Offsets from [#775](https://github.com/DenisSergeevitch/whales2human/pull/775) are fixed. Tested with Python 3.14.6 in an isolated environment.
+
+```sh
+python3 -m pip install numpy==2.5.5
+python3 -IB experiments/coda_1141.py "$D/clall.txt" --cases > "$D/main.log"
+python3 -IB experiments/coda_1141_check.py "$D/clall.txt" --cases > "$D/check.log"
+grep -vE '^(input|flow)' "$D/main.log" | diff -u - "$D/check.log"
+grep '^panel base .* none ' "$D/main.log"
+```
+
+Expect empty diff and these panel summaries.
+
+```text
+panel base reference none 0.00398756 0.00013780 0.00384976 0.00933965 0.00134477 0.00799488
+panel base comparison none -0.00078622 0.00277750 -0.00356372 0.00686031 0.00231643 0.00454388
+```
+
+Input gives counts before and after deduplication and timestamp extent in ns. Flow gives shift, stricter screen flag, directed grids and exclusions. Support gives matched warnings, distinct in-band interval starts, in-band, above and absent counts, positive and negative scores. Values and panel give warning mean, matched mean and difference, then the same for substituted periods. Panel also names the omitted date. Minus and plus change the second clock by one second. Spaced retains warnings at least 25 s apart per B.
+
+Omit --cases for summaries. Cases give mode, B, first-tag Q in seconds, last B key, twice its median period in ns, interval class, interval start key (zero when absent), actual warning and matched scores, substituted warning and matched scores and the five control Q values. The spaced check reuses base cases.
+
 ## May later-mark check
 
 [Method and observed example](../theories/failed/obs403.md#may-clicks-and-coda-starts) · [plan](obs403-may-plan.md) · [S890M](../SOURCES.md#s890m-may-benchmark-exports). Python 3.12 standard library. Run from the project root. Only the three pinned data files are needed from #296. The script verifies SHA-256 and checks the manifest's 13 XLS and FLAC hash pairs against this project's inventories. It does not retrieve those source files or run an external model.
@@ -28038,6 +28063,19 @@ python3 -I experiments/test_obs403_may.py "$D"
 Read may_windows.csv for the file-clock locators and may_summary.csv for per-file results. The cue rows restrict anchors to detected starts. The all rows retain every reference anchor. The full rows require nominal coverage through the deadline. On sw143a expect 6/87 contradictions with a later mark and 1/8 on fully represented targets. On sw140a expect 6/38 (five strict) and 0/2. These are coda-start labels with no attribution to a particular wearer.
 
 The [post hoc click check](../theories/failed/obs403.md#click-predictions-in-all-six-cases) prints two crop views for each of six sw143a reference starts. Times are file seconds. Click offsets are milliseconds from the reference start in that crop. Expect five cases with a click within 0.7 ms in both views. At 47.4914 s neither view has one within the benchmark's 15 ms tolerance. Both detect the next four marked clicks. The original two CSVs still count coda starts only.
+
+## T-1140 Stereo measurement uncertainty
+
+[Report](../theories/failed/coda-1140.md) · [Plan](stereo-repair-plan.md). [S07](../SOURCES.md#s07-wham-clips) by Paradise et al., WhAM and the Dominica Sperm Whale Project. Use the 1,501 numbered WAVs in orrp/DSWP revision a2e5d6dd, CC BY 4.0. Verify aggregate SHA-256 69315b65931c9075e6c6fc0040f745825bfaf19fcbe0377202300ec74f7571ea over binary WAV digests in numeric order. Keep inputs outside Git. No source files redistributed.
+
+Use Python 3.14, NumPy 2.5.5 and SciPy 1.18.1. Place files directly in the named input folders. From the repository root run
+
+```sh
+python -B experiments/coda_1140.py /path/to/S07
+python -B experiments/coda_1140_check.py /path/to/S07
+```
+
+Expect 717 retained stereo components and 435 repair cases. Lag sums with echo are 142 and 126. Sign sums average two signs per file, so multiply 17, 16 and 11.5 by two. Subtraction totals are 147, 148 and 117. The separate calculation shares component selection, random inputs and normalization. It recomputes lag scores, centering, repair, gain errors and subtraction independently and sorts cutoff pairs directly. All reported primary totals agree.
 
 ## Matched replies and the tag wearer
 
@@ -28281,3 +28319,51 @@ reader, checks each retained row against the first implementation
 and traces the six late movements back. Expect one still late, zero
 nearer wins among those. Both readers assume the same panel mapping.
 
+
+## T03 · Same-label ending-silence audit
+
+[Post-hoc audit plan](ending_silence_audit_plan.md) · [S01 results](ending_silence_audit_s01.md) · [S05 results](ending_silence_audit_s05.md). This is an annotation-level methodological audit, not a biological test. Keep downloaded source files outside the checkout.
+
+The [original frozen analysis plan](https://github.com/RenatBogdanov/whales2human/blob/e3759c7a9e43f7a378cf29425aca0d850cd96017/experiments/ending_silence-plan.md#L147-L149) describes 2,381 as the **total S01 coda count across seven development dates**, not as a same-label-successor count. On the pinned S01 source the audit sees 3,030 raw rows, 2,759 after the package's first cross-tag shape filter, and 2,748 after the disputed second shape filter (sensitivity only). The corresponding arithmetic differences from 2,381 are +649, +378 and +367. The original selection worksheet / row manifest does not exist, so the historical origin of the 2,381 estimate remains undocumented. The 93 difference (2,474 same-label successors minus 2,381) is only an alternative reading that treats the plan total as a linked-row eligibility count; it is not the primary discrepancy.
+
+The primary S01 analysis retains the 11 same-tag/different-window shape matches because none of their absolute annotated intervals overlaps. It scores 62 W01-hit pairs with a median hit/baseline ratio of 0.862; the role-window median is 0.965 and the date-first, role-window-second bootstrap interval is 0.712–1.781. The result does not support a longer same-label inter-annotation interval after a W01 hit.
+
+S05 reproduces 79/84 W01 hits and scores 77 hit/baseline pairs with a coda-weighted median ratio of 1.019. The 1.230 segment/label median and 1.914 length-matched sensitivity are descriptive and post hoc. All 17 recording segments belong to one birth encounter, and SegmentWhale labels are reconstructed from temporal overlap rather than independently verified caller identity.
+
+With Python 3.11+ and the project environment, download and verify the source bytes, then run both audits and their independent checks:
+
+```sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D"
+curl -fLsS 'https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv' -o "$D/s01.csv"
+echo '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2  '"$D/s01.csv" | sha256sum -c -
+curl -fLsS 'https://drive.google.com/uc?export=download&id=15y5Yt0IKtH9wzFNWkyzNdDUnhp-a62Kn' -o "$D/s05-haifa.csv"
+echo 'a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7  '"$D/s05-haifa.csv" | sha256sum -c -
+curl -fLsS 'https://pmc-oa-opendata.s3.amazonaws.com/PMC13022504.1/41598_2025_27438_MOESM1_ESM.xlsx' -o "$D/s05-supplement.xlsx"
+echo 'b186685bc3d0eee0c188c21e47a23f57044bf6b973e6759e2e2777db8ddf4625  '"$D/s05-supplement.xlsx" | sha256sum -c -
+python3 -I experiments/closing.py --dominica "$D/s01.csv"
+python3 -I experiments/ending_silence_audit_s01.py "$D/s01.csv" --json "$D/s01-audit.json"
+python3 -I experiments/ending_silence_audit_s01_check.py "$D/s01.csv"
+python3 -I experiments/closing.py --birth "$D/s05-haifa.csv"
+python3 -I experiments/ending_silence_audit_s05.py "$D/s05-haifa.csv" --supplement-sha256 b186685bc3d0eee0c188c21e47a23f57044bf6b973e6759e2e2777db8ddf4625 --json "$D/s05-audit.json"
+python3 -I experiments/ending_silence_audit_s05_check.py "$D/s05-haifa.csv"
+```
+
+No source audio, CSV or supplementary workbook is redistributed. The machine-readable outputs are aggregate summaries only.
+
+## T-1144 Stroke count return
+
+Put the original [S160W Supplementary_data.Rdata](../SOURCES.md#s160w-norway-2019-paired-tags)
+in an external directory D. Both scripts check SHA-256. Tested with Python
+3.14, numpy 2.5.5, pandas 3.1.2 and rdata 1.1.0 (POSIX warnings expected,
+timestamps are numeric Unix seconds). No supplied code runs.
+
+```sh
+python3 -I experiments/stroke_break.py "$D" "$D/errors.csv"
+python3 -I experiments/stroke_break_check.py "$D" "$D/errors.csv"
+```
+
+Expect [552 cases](../theories/failed/stroke-break.md), 385 away,
+equal-pair Brier .180958226 to .180457497. The private CSV gives every
+forecast, R row pair, outcome and error. The independent join checks
+247, 97, 132 and 76 cases. No manual scoring.

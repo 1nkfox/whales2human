@@ -5,6 +5,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
+| [T-1144 · Staying away from an earlier stroke count](stroke-break.md) | Buzz update lost on three of four pairs. | Verify pre-cue pace and arrivals. |
 | [T02 · Disagreement cancels a change of pace](veto.md) | Third-click error rose from 16.74 to 17.30 ms. | Measure arrivals and prior movement independently. |
 | [T02 · Disagreement predicts reversal](reversal.md) | No common cue weight met both motion-adjusted criteria on 48 later turns. | Test the gain over B's recent reversal rate on localized pairs. |
 | [T-1042 · Partner switches and spectrum](voice-context.md) | Of 121 eligible replies, only two of 65 groups had both transitions (three manual switches). Neither showed a change. No verified change of partner qualified. | Seek independently localized trios with repeated turns. |
@@ -546,6 +547,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1001 · Gulf wear limits](gulf-wear-limits.md) | A 16:06 origin puts 3,774 deep marks past 06:19 plus 15 min. All depend on the last deep hour. | Distinguish a bound on coverage from identification of a clock. |
 | [T-1007 · Tempo midpoints](tempo-midpoint.md) | The opening midpoint beat both endpoints in 15 of 80 earlier turns and zero of 34 May turns. | Check the tendency to repeat a gap in new localized exchanges. |
 | [T-1009 · Matching fifth peaks](fifth-owner.md) | On 23 May the fourth click alone matched 52/52 pairs versus 49/52 for the four-click average. | Test unclipped paths. Only four pairs that day avoided PCM rails. |
+| [T-1140 · Stereo measurement uncertainty](coda-1140.md) | With a planted second path, competing peak separation left 126 gross errors versus 142 among 537 accepted estimates. The 2.9795-point gain fell below three. Repair recovered the peak order in 258/435 cases versus 249 for interpolation. | Use independently clocked pulses and recorded calibration changes on new instruments. Freeze abstention cutoffs before new dates. |
 | [T-1012 · Gulf dive order](gulf-dive-order.md) | Five dives rank first by depth changes but the gap to a swap is 1.29 m vs 1.71 m required. Zero change predicts the figure better. | Check local time shifts and the best wrong assignment, including swaps. |
 | [T-1139 · Distinctive intervals and timing precision](coda-1139.md) | Year-balanced success was 37.69% in S02 and 47.22% in S782M, below 50% and the earlier-stability rules at 47.30% and 53.70%. | Test new dates with labels fixed without the scored positions and with independent estimates of marking error. |
 | [T-1024 · Turn displacement](turn-displacement.md) | Predicting zero correction beat all 16 forecasts on the earlier panel and both May dates. | Estimate duration recurrence from localized calls on fresh dates. |
