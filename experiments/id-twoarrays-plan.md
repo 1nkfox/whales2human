@@ -39,3 +39,13 @@ gain after omitting each date. Also count hits at the chosen lag
 against any other 705 track. Shared detection, multipath, source
 movement, timing offsets and unknown hardware drift limit inference.
 No matching names or independent species labels are available.
+
+## Selection-boundary sensitivity
+
+Before scoring, while extracting audio. Although a fixed lag separates
+train and test by a second, the search over alternative lags may have
+inspected some early 705 test marks. Repeat using [11.02,13) for 384
+test marks. The latest possible training match on 705 is 9.005 s and
+the earliest possible test match becomes 9.010 s. Report support and
+direction regardless of whether the original date floor survives.
+Repeat the controls, with no change to the primary test.
