@@ -29736,6 +29736,23 @@ python3 -IB experiments/crest-limit_check.py "$D/S04"
 
 Against two earlier peaks, log crest gave .10048 and .17079 Brier loss. Adding just a flag for a near-full-scale second peak gave .08055 and .14728.
 
+## Coda 1448
+
+[Report](../theories/failed/coda-1448.md) · [Plan](https://github.com/weals-theater/whales2human/blob/c37bdb4bb37e6feb183daee15b75b3fbb325dffc/experiments/return-end-order-plan.md)
+
+From the repository root use Python 3.11 or later and NumPy. TRAIN is the train.csv used in [S299R](../SOURCES.md#s299r-regular-search-trains), revision e454459 (Isojunno et al., 3S). CLICKS is clall.txt from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), f35af43 (Marques). Both programs check the full hashes. Keep the two inputs outside Git and set D to a scratch directory. The main program calls the neighboring T-1120 and T-1223 readers and clock diagnostic.
+
+```sh
+python3 -IB experiments/coda_1448.py "$TRAIN" "$CLICKS" > "$D/order.log"
+python3 -IB experiments/coda_1448_check.py "$TRAIN" "$CLICKS" > "$D/other.log"
+grep '^case ' "$D/order.log" > "$D/reference"
+grep '^case ' "$D/other.log" | diff -u "$D/reference" -
+grep -E '^(gate|score|retained)' "$D/order.log"
+grep '^secondary . 0' "$D/other.log"
+```
+
+Expect 3,949 identical case lines across controls and shifts. Columns give deletion flag, shift of B in seconds, A tag, decision in nominal ns from midnight, outcome (0 B first, 1 A first, 2 neither or tie) and losses for B, context and gap. Score gives deletion, shift, day, total, three counts and three mean losses. Retained gives shared decisions and how many outcomes changed. Expect 256 and 356 observed returns at zero shift and losses .62336140 and .77286527 with gap. The second implementation independently parses the tables, finds run boundaries and containing trains, uses augmented least squares and a bisection projection. Secondary rows add the constant before the three fitted losses. Endpoint 2 is order, 3 is B ending and 4 is A ending. The last two and the constant were added after primary scoring.
+
 ## Repeat registration in other areas
 
 [T-782 plan](typeexpiry-plan.md) · [Report](../theories/current/typeexpiry.md).
