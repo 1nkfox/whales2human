@@ -19791,3 +19791,26 @@ and number of dates with positive gain. The first script also
 prints the standardized slope, the largest miss and the maximum
 difference between the two unpenalized forecasts.
 
+## Paired cues before wearer entry
+
+[T-762 check](../theories/failed/pre-entry-cues.md) · [Plan](pre-entry-cues-plan.md)
+· [Onset control](pre-entry-cues-check.md). Python 3.11+ standard library.
+Use Assayag et al. and DSWP [S19A](../SOURCES.md#s19a-retagged-deployment).
+Run from the checkout, with a separate input directory.
+
+```sh
+mkdir -p ../entry-input
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o ../entry-input/roles.csv
+python3 -I experiments/pre_entry_cues.py ../entry-input/roles.csv --details
+```
+
+The script verifies SHA-256
+`17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+Expect 140 targets, 32 entries, 21 full matches, 12 reciprocal credits.
+Of 21, recover 16 by onset, eight by two clicks, six by three, 21 with
+later marks. A last-start control also gets 16. The CSV header is line
+one. Positive leads in ms precede the entry. Each leads line gives the
+A entry ID, then marks 1, 2, 3 and last on A followed by B. The last two
+prediction columns are post hoc. Omit `--details` for totals. No manual
+decisions or external code required.
+

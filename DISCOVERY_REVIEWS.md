@@ -1101,3 +1101,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#916](https://github.com/DenisSergeevitch/whales2human/pull/916). No discovery changed. [First gaps and acceleration](theories/current/step-radius.md) leaves the timing forecast open and retires the ratio interpretation. No independent recipient response established.*
 
+*Reviewed 2026-12-21 in [#917](https://github.com/DenisSergeevitch/whales2human/pull/917). No discovery changed. [Only six of 21 complete links](theories/failed/pre-entry-cues.md) had the three marks in time on both tags. This limits a retrospective cue test on reused records.*
+
