@@ -23433,7 +23433,7 @@ and E reads 1.34 against 1.35; the rejected variants print three DIFF
 lines and one CLOSE line. A last post hoc line counts shifted cue windows that hold an
 annotated start: 5696 of 21364 (26.7%). The output is in
 `joint-quiet-thirdparty-output.txt`.
-Post hoc after the maintainer's review, `python3 -I
+Post hoc after @DenisSergeevitch's review, `python3 -I
 experiments/joint_quiet_posthoc3.py "$D/retagged.csv" "$D/S06"` also
 compares with wearer rows on other tags (≤ 2 ms on every interval, any
 coda on another tag of the same date) and prints checks (l)–(n). Expect

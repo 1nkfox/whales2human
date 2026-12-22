@@ -28,5 +28,5 @@ rebuilt: matched 111, aligned 92, disjoint 51
    counts {'all': 164, 'taken': 95, 'scored': 94, 'abstain': 1}
    per date (n, cue rate, matched control) {'2014119': (12, 0.417, 0.372), '2015078': (3, 0.0, 0.276), '2015090': (46, 0.543, 0.365), '2015091': (33, 0.394, 0.338)}
    equal-date 0.3385 vs 0.3375, gain +0.0010; per-date gains {'2014119': 0.04503, '2015078': -0.27555, '2015090': 0.17816, '2015091': 0.05637}
-  2015-03-31: corrected (d) 0.431 vs 0.379, gain +0.0525 (n 102); check (c) of joint_quiet_posthoc.py at the joint cues: 0.488 vs 0.406, +0.082 (80 tag-cues)
+  2015-03-31: corrected (d) 0.431 vs 0.379, gain +0.0525 (n 102); quoted from check (c) of joint_quiet_posthoc.py, not recomputed here: at the joint cues 0.488 vs 0.406, +0.082 (80 tag-cues)
   equal-date gain: original (d) +0.0452, corrected (d) +0.0452

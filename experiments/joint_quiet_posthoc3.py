@@ -3,10 +3,10 @@ the planned verdict.
 
 Usage: python3 -I experiments/joint_quiet_posthoc3.py RETAGGED_CSV S06_DIR
 
-The maintainer found that checks (d) and (k) compared each external coda
-only with other external codas. They missed codas that another tag
-logged as its own wearer's (Whale 1, Focal 1). Example: row 2315 on
-090b and wearer row 2030 on 090a.
+The maintainer, @DenisSergeevitch, found that checks (d) and (k)
+compared each external coda only with other external codas. They missed
+codas that another tag logged as its own wearer's (Whale 1, Focal 1).
+Example: row 2315 on 090b and wearer row 2030 on 090a.
 
 Rule here: a coda is "logged on another tag" when a coda on a different
 tag of the same date, wearer or external, has the same number of clicks
@@ -202,8 +202,9 @@ def main(csv_path, folder):
     dres = score(dual, tr, lambda c: False)
     show("the %d Test 2 candidates that do match a coda on another tag (same scoring)" % len(dual), dres)
     o90, c90 = new[0][MARCH31], new[1][MARCH31]
-    print("  2015-03-31: corrected (d) %.3f vs %.3f, gain %+.4f (n %d); check (c) of"
-          " joint_quiet_posthoc.py at the joint cues: 0.488 vs 0.406, +0.082 (80 tag-cues)"
+    print("  2015-03-31: corrected (d) %.3f vs %.3f, gain %+.4f (n %d); quoted from check (c)"
+          " of joint_quiet_posthoc.py, not recomputed here: at the joint cues 0.488 vs 0.406,"
+          " +0.082 (80 tag-cues)"
           % (np.mean(o90), np.mean(c90), np.mean(o90) - np.mean(c90), len(o90)))
     print("  equal-date gain: original (d) %+.4f, corrected (d) %+.4f" % (g_old, g_new))
 

@@ -62,16 +62,20 @@ change, since 16.2 is still at least 10.
 
 After **other** external codas on the same eight tags, no gain over
 matched controls was detected (planned Test 2: +4.9 points, not
-excluding 10). Many of these codas are not single-tag. The maintainer
-found that 164 of the 475 Test 2 candidates match a coda on another tag
-of the same date, almost all logged there as that tag's wearer's (check
-(l), post hoc). Codas logged on one tag only also show no detected gain:
-+4.5 points, and +5.3 on 2015-03-31, the only date with many cues in
-both checks (check (m)). Each tag alone at the joint cues gains +8.2 on
-that date (check (c)). Whether codas logged on two tags differ stays
-open. The earlier comparison mixed the two groups. The 164 codas also
-logged on another tag gain +0.1 points with equal dates, but +17.8 on
-2015-03-31 (46 codas; descriptive, check (n)).
+excluding 10). Many of these codas are not single-tag. The maintainer,
+@DenisSergeevitch, found that 164 of the 475 Test 2 candidates match a
+coda on another tag of the same date, almost all logged there as that
+tag's wearer's (check (l), post hoc). Codas logged on one tag only also
+show no detected gain: +4.5 points, and +5.3 on 2015-03-31, the only
+date with many cues in both checks (check (m)). Each tag alone at the
+joint cues gains +8.2 on that date (check (c)). Whether codas logged on
+two tags differ stays open. The earlier comparison mixed the two
+groups. 161 of the 164 match a wearer row, so they are mostly the other
+tagged whale's own codas, which #1112's selector removes from the joint
+cues. They gain +17.8 points on 2015-03-31 (46 codas) and +0.1 with
+equal dates, pulled down by three 2015-03-19 codas at −27.6 (+9.3
+without that date; descriptive, check (n)). This says nothing about
+third-party codas heard on two tags.
 
 Three of the 17 merged hits (rows 2196, 2200 and 2207) do look like
 regression cases. Their second-tag pre levels (1.05, 0.73 and 0.85 rad)
@@ -221,12 +225,12 @@ rescores the windows with new numpy code.
   *Corrected after the maintainer's review:* (d) did not compare with
   codas that another tag logged as its wearer's. So its 237 codas are
   not strictly single-tag: 75 of them match a wearer row on another tag.
-  Check (m) repeats (d) with wearer rows. *Replaced:* "strictly
-  single-tag" in the script's output line; "Only 7 of the 475 Test 2
-  candidates, and 5 of the 245 it took, had a match on another tag
-  (check (k)). So the planned Test 2 pool was already almost entirely
-  single-tag, and (d) changes it very little. Compare (c) and (d) on the
-  same date: +8.2 vs +4.8 on 2015-03-31."
+  Check (m) repeats (d) with wearer rows. *Replaced:* the label
+  "strictly single-tag", which the script still prints; "Only 7 of the
+  475 Test 2 candidates, and 5 of the 245 it took, had a match on
+  another tag (check (k)). So the planned Test 2 pool was already almost
+  entirely single-tag, and (d) changes it very little. Compare (c) and
+  (d) on the same date: +8.2 vs +4.8 on 2015-03-31."
 
 Pitch values are sums of absolute 10 Hz differences in the S06 `pitch`
 variable, read as radians.
@@ -404,8 +408,9 @@ level.
 ## Post hoc checks after the maintainer's review
 
 Run with [`joint_quiet_posthoc3.py`](joint_quiet_posthoc3.py). None of
-it enters the planned verdict. The maintainer found that checks (d) and
-(k) compared each external coda only with external codas on other tags.
+it enters the planned verdict. The maintainer, @DenisSergeevitch, found
+that checks (d) and (k) compared each external coda only with external
+codas on other tags.
 They missed codas that another tag logged as its own wearer's. For
 example, row 2315 on 090b is wearer row 2030 on 090a: every interval
 agrees within 0.1 ms, and the two tag clocks differ by 1,449.8 s there.
@@ -437,9 +442,21 @@ pitch trace here. Windows are scored with the (d) code.
   (check (c), 80 tag-cues). The 164 candidates also logged on another
   tag, scored the same way (95 taken, 94 scored), gain +17.8 points on
   that date (46 codas, 54.3% vs 36.5%) and +0.1 with equal dates. Three
-  of them fall on 2015-03-19, where they gain −27.6. The earlier
-  comparison of (c) with (d) mixed the two groups. These records do not
-  settle whether codas logged on two tags differ.
+  of them fall on 2015-03-19, where they gain −27.6; without that date
+  the other three give +4.5, +17.8 and +5.6, mean +9.3. This is a
+  different group from the joint cues: 161 of the 164 match a wearer row
+  on the other tag, so they are mostly the other tagged whale's own
+  codas, and #1112's selector removes exactly such codas from the joint
+  cues. So +17.8 says nothing about third-party codas heard on two tags.
+  Four pairs among the 164 also match each other. One pair, rows 2284
+  (090a) and 2579 (090b), lies 0.07 s from the clock offset: one
+  external coda logged on both tags, which the merged selector dropped
+  because 2579 also matches 2228. (n) scores it once on each tag. The
+  other three pairs (2228–2579, 2613–2769, 2614–2820) lie 1 to 6 hours
+  off the offset, so they are chance matches. Both effects are
+  negligible here. The earlier comparison of (c) with (d) mixed the two
+  groups. These records do not settle whether codas logged on two tags
+  differ.
 
 ## Units and what this cannot exclude
 

@@ -84,15 +84,19 @@ out. The matching itself adds about one point. With March 19 counted at
 zero gain, the matched gain without April 1 is 16.2 points.
 
 After other external codas on the same tags, no gain over matched
-shifts was detected (+4.9 points). *Corrected after the maintainer's
+shifts was detected (+4.9 points). *Corrected after @DenisSergeevitch's
 review of #1179 (post hoc).* The recheck had called 237 of them
 strictly single-tag, but its match ignored codas that the other tag
 logged as its own wearer's. 164 of the 475 candidates match a coda on
-another tag, almost all a wearer row. The 171 codas logged on one tag
-only gain 4.5 points (5.3 on March 31, against 8.2 for each tag alone
-at the joint cues). Whether codas logged on two tags differ stays open:
-the 164 gain 0.1 points with equal dates and 17.8 on March 31 (46
-codas, descriptive).
+another tag, almost all a wearer row. 311 codas logged on one tag only,
+171 scored, gain 4.5 points (5.3 on March 31, against 8.2 for each tag
+alone at the joint cues). Whether codas logged on two tags differ stays
+open. 161 of the 164 match a wearer row, so they are mostly the other
+tagged whale's own codas, which #1112's selector removes from the joint
+cues. They gain 17.8 points on March 31 (46 codas, descriptive) and 0.1
+with equal dates, pulled down by three March 19 codas at −27.6 (9.3
+without March 19). This says nothing about third-party codas heard on
+two tags.
 
 *Added after #1179 was opened (post hoc).* @abarsegov with OpenAI Codex
 ran three exploratory checks on the same records
