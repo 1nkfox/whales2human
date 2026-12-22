@@ -50,3 +50,31 @@ predictions on precisely the 83 prior-eligible calls, the 36
 fully date-matched calls and the 87 with common reference days.
 Compare these to their restricted-reference predictions. Do not
 change the thresholds or treat these comparisons as new data.
+
+## After the centered comparison · challenge the 8i exception
+
+We selected 8i after seeing 9.33% opening and 35.28% closing.
+We already saw positive differences after deleting each date or ID.
+No change to the primary verdict. Same roster, date split, weights
+and centered log gaps. These are exploratory stress tests.
+
+1. Is the end informative beyond the shared fourth gap? Compare
+   disjoint centered triples 5–7 vs 1–3, then drop each gap in
+   4–7 and recenter. Require the last triple to beat opening and
+   guessing by five points and remain above guessing when any ID
+   is removed. Report adjacent log ratios without selecting a winner.
+2. Does a common opening explain poor identification? Change from
+   mean profiles to nearest observed call from another date. Compare
+   opening and closing. Compare same-unit daily mean shapes between
+   two IDs sharing at least two dates, same vs crossed dates. Require
+   smaller same-day distances for openings than crossed, a greater
+   benefit than at closing, three pairs across four dates. Otherwise
+   collective timing is unresolved. Check whether the opening remains
+   below chance with the alternative classifier.
+3. Do other types identify 8i callers? Use the same last four centered
+   log gaps from each of 6i, 7i and 9i separately. Exclude the test
+   date. Keep only names with both 8i eligibility and at least two
+   source dates. Compare with 8i-trained matches on identical contests.
+   Require two source types with at least three candidates, 15 targets
+   over five dates and five points above guessing in each supported
+   type. Report within-unit checks. No new recordings or identity claim.
