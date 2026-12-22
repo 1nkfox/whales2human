@@ -18674,3 +18674,19 @@ python3 -I experiments/code_spread.py "$D/S01/DominicaCodas.csv"
 
 Expect 45 target cells and 21 dates. Errors (own, others, both) are .010296, .014497, .009663. Cell lines give date, unit, type, code, count, observed spread and three predictions. Day lines give date, count and three errors. Omission lines give excluded date or unit, remaining cells and two savings (others or both minus own). The minimum-five, duplicate-restored and 1+1+3 checks follow. No manual steps.
 
+## Which mark moved
+
+[T-847](../theories/failed/copied-mark.md) uses the pinned S01 file from
+[Start with one file](#start-with-one-file). Python 3.11+, standard library.
+
+```sh
+python3 -I experiments/copied_mark.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+The first block gives 192 pairs. At 0, 5, 10 and 20 ms each pair of
+columns gives donor then midpoint accuracy. Read `omit score None`
+for equal dates (10 ms 0.666872 vs 0.526906). The next block removes
+2 March from training and scoring. The final two hold onset times fixed
+and show 9 and 29 pairs. Details give CSV lines, click numbers, signed
+errors and pair scores. No manual choices.
+

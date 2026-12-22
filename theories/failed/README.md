@@ -357,5 +357,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-803 · Predicting the third spectrum on another tag](third-across.md) | Across-tag gain was +2.35 and −0.85 points in two May windows. | Compare the same clicks on calibrated receivers with independent arrival marks. |
 | [T-839 · Trim the largest pulse change](pulse-trim.md) | The typical value from other dates gave .215930 ms vs .232303 trimmed. Shifting the block reversed the gain over the mean. | Preserve both the original improvement and three-date limit of the separate check. |
 | [T-846 · Own history predicts shape spread better](code-spread.md) | Error .01030 vs .00966 for the pooled history across 21 dates. | Compare with unit peers and equalize observation effort. |
+| [T-847 · Rhythm identifies a moved shared mark](copied-mark.md) | 66.69% at 10 ms versus 52.69% for midpoint, below 70% on six dates. | Check signed offsets against independently resolved clicks. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

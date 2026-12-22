@@ -1033,3 +1033,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#846](https://github.com/DenisSergeevitch/whales2human/pull/846). No discovery changed. [T-846](theories/failed/code-spread.md) lost to pooled history on known type and code combinations, without identifying a listener.*
 
+*Reviewed 2026-12-21 in [#847](https://github.com/DenisSergeevitch/whales2human/pull/847). No discovery changed. [T-847](theories/failed/copied-mark.md) tested synthetic timing changes only and could not assign real shared marks.*
+
