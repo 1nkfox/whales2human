@@ -10,6 +10,9 @@ Each minute still produced 4.78 alerts without an exact worksheet match.
 Some may be unlisted calls, as illustrated by
 [#579](../theories/failed/quiet-overlap.md).
 
+A [post hoc repeated-delay check](id-clutter-echo.md) raised precision
+to 31.59%. Short gaps alone reached 31.84% at the same rejection count.
+
 ## Offline search and split
 
 Reuse Project CETI, DSWP and University of Haifa annotations and recordings
