@@ -47,14 +47,14 @@ but its interval (-0.620 to 0.095) includes 0, so few days carry the result.
 - **Whales close together in direction.** Without CHB, and with pairs at least 15 degrees apart, the score is -0.574 (-0.653 to -0.396).
 - **One heavy day.** Without it the score is -0.456 (-0.608 to -0.190).
 - **Course seen along one axis only.** When whales surround the lander and the course is well fixed on both axes, the score is -0.437 (-0.638 to 0.114). The sign holds, the interval does not exclude 0.
-- **Files of [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060).** Without its 15 files, and without CHB, the score is -0.482 (-0.608 to -0.263).
+- **Files of [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060).** Three of its recordings are in this test. Without them, and without CHB, the score is -0.482 (-0.608 to -0.263).
 - **A change after the first look.** We removed the days on which the old and new landers recorded side by side, after scoring the first test site with them. That earlier score was -0.371 (-0.517 to -0.250).
 
 ## Where it did not show
 
 - Of 27 station-days, 15 score below 0, ten above and two have no usable course. The ten carry 14% of the weight. The heaviest of them, 7 June 2020, scores +0.09 over 43 pair-minutes.
 - The weighting by squared group speed was chosen on the 2018-2019 data. There, without weights, the score was -0.100 (-0.27 to 0.06).
-- BLE gives almost all of the weight. SAV agrees on four days (-0.593, -0.851 to 0.285). WIL has five pair-minutes. CHB has three, from one recording, and scores the other way (+0.44). Its vertical is doubtful. Without CHB the score is -0.504 (-0.614 to -0.272).
+- BLE gives almost all of the weight. SAV gives -0.593 on four days, but with an interval from -0.851 to 0.285, and only **-0.189 (-0.694 to 0.856)** with the course taken from other recordings. **It does not support the finding as a second site.** WIL has five pair-minutes. CHB has three, from one recording, and scores the other way (+0.44). Its vertical is doubtful. Without CHB the score is -0.504 (-0.614 to -0.272).
 - **[Bahamas, 2002](../experiments/adeon/bahamas-plan.md): unresolved.** Three whales on one course scored -0.185, which random courses reach 43% of the time. The two nearest, 1.3 km apart, were side by side (-0.95). The others, 4 to 5 km apart, were not.
   One way of joining the tracks gave -0.63. We rejected it because it glued two whales together.
 
