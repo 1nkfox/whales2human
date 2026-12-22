@@ -44,6 +44,10 @@ Each cue is compared with the mean of up to 10 moments on the same tag, within 5
 
 **Amended before any result.** The 90th percentile uses the time from 10 minutes before a tag's first cue to 10 minutes after its last, because some tags keep recording after they come off. sw134a is sampled at 12.5 Hz and is read at the nearest sample on a 10 Hz grid. Windows with missing orientation are skipped.
 
+## Changed after review
+
+The first programs added a planted reaction to the score of each call. Calls come in bunches, so a real reaction would also reach the windows of neighboring calls. Reactions are now written into the record before the windows are computed: Effort and Dive for 10 s, Turn as a lasting step, Voice as an added coda. Everything runs on a one-second grid. Two readings were added after the review: calls that follow at least 21 s without another call, and repeated runs with other random seeds.
+
 ## Checks
 
 - A second program with its own reading and matching code, a different random generator and a sign-flip test in place of the t test. `N80` must agree within 25%, or within 2 days when it is below 8.

@@ -1,0 +1,13 @@
+Days needed (N80) at one call in 10, 5 and 3, by random seed. Every date reacts.
+power.py all calls    seed 1: Turn 17 7 5  Effort 52 17 9
+power.py all calls    seed 2: Turn 16 7 5  Effort 55 17 9
+power.py all calls    seed 3: Turn 17 7 5  Effort 44 16 9
+power.py quiet before seed 1: Turn 62 15 7  Effort 37 10 5
+power.py quiet before seed 2: Turn 58 14 7  Effort 33 10 5
+power.py quiet before seed 3: Turn 43 14 7  Effort 29 9 5
+check.py all calls seed 1: all calls: dates 14 false alarms {'Voice': 0.111, 'Dive': 0.094, 'Turn': 0.064, 'Effort': 0.063} Turn 18 7 6 Effort 64 17 8
+check.py quiet before seed 1: calls after 21 quiet seconds: dates 9 false alarms {'Voice': 0.059, 'Dive': 0.061, 'Turn': 0.062, 'Effort': 0.054} Turn 44 13 8 Effort 26 9 7
+check.py all calls seed 2: all calls: dates 14 false alarms {'Voice': 0.153, 'Dive': 0.083, 'Turn': 0.064, 'Effort': 0.053} Turn 14 7 6 Effort 33 12 7
+check.py quiet before seed 2: calls after 21 quiet seconds: dates 9 false alarms {'Voice': 0.059, 'Dive': 0.052, 'Turn': 0.079, 'Effort': 0.049} Turn 52 13 7 Effort 36 10 7
+check.py all calls seed 3: all calls: dates 14 false alarms {'Voice': 0.187, 'Dive': 0.087, 'Turn': 0.049, 'Effort': 0.053} Turn 14 7 6 Effort 32 12 7
+check.py quiet before seed 3: calls after 21 quiet seconds: dates 9 false alarms {'Voice': 0.08, 'Dive': 0.055, 'Turn': 0.077, 'Effort': 0.051} Turn 68 17 8 Effort 40 10 7

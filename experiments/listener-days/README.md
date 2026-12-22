@@ -1,61 +1,81 @@
 # T-1331 · How many recording days would a listener test need?
 
-**Two or three days are not enough, and short days are expensive.** Suppose one call in five made the listener clearly change how much it moves. A simple test would need about **6 or 7 independent days** if every day held many calls, and about **26** if each day held only ten. With three days that test would notice the reaction 41% of the time.
+**About ten days, if the calls are chosen well.** Suppose one call in five made the listener briefly move much more. A simple test would need 11 to 18 independent days when it scores every call. It would need 9 to 10 when it scores only calls that follow at least 21 quiet seconds. Three days would show such a reaction about 20% of the time.
 
 This is a design calculation for [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062). It does not show that whales react, or that they do not. No real response was scored.
 
-[Plan](plan.md), frozen in [`0218bab`](https://github.com/boris-timofeenko/whales2human/commit/0218bab4d16936e33b0dd0d2178c4cd6c3c6e6bc) before any power was computed, with one [amendment](plan.md#checks) made before the first result · [Output](results/)
+[Plan](plan.md), frozen in [`0218bab`](https://github.com/boris-timofeenko/whales2human/commit/0218bab4d16936e33b0dd0d2178c4cd6c3c6e6bc) before any power was computed · [Output](results/) · **[Corrected after review](#corrected-after-review).** The first version said 6 or 7 days, which was too few.
+
+## Why bunched calls cost so much
+
+Calls come in bouts, a few seconds apart. We compare 10 s after a call with 10 s before it. If the whale reacts to one call, that reaction also fills the "before" window of the next call and hides part of the effect. A call after a silence has a clean "before".
+
+This holds for a reaction that fades. A lasting change, such as a new course, stays visible, and then it helps to use every call.
 
 ## What to ask a partner for
 
-Days needed for an 80% chance to notice the reaction in **effort**, the change in how fast the body rotates over 10 s. "Calls" are codas of other whales heard on the tag.
+Days needed for an 80% chance to notice the reaction. **Any figure above 14 is an extrapolation** that draws again from the same 14 dates. Ranges cover both programs and several random seeds. Single numbers come from one run of `power.py`.
 
-| Calls used per day | 1 call in 10 | 1 call in 5 | 1 call in 3 |
-| --- | ---: | ---: | ---: |
-| First 10 | 116 | 27 | 11 |
-| First 20 | 53 | 14 | 6 |
-| First 40 | 28 | 9 | 5 |
-| First 80 | 20 | 7 | 4 |
-| All (median 88) | 15 | 6 | 4 |
+| Reaction | Calls scored | 1 call in 10 | 1 in 5 | 1 in 3 |
+| --- | --- | ---: | ---: | ---: |
+| **Effort**, a brief rise in body rotation | All | 32–64 | 11–18 | 7–10 |
+| | Only after 21 quiet seconds | 25–40 | **9–10** | 5–7 |
+| | First 40 of a date | 84 | 23 | 12 |
+| | First 10 of a date | 187 | 53 | 25 |
+| **Turn**, a lasting change of course | All | 14–18 | **7** | 5–6 |
+| | Only after 21 quiet seconds | 43–68 | 13–17 | 7–8 |
+| | First 40 of a date | 42 | 12 | 6 |
+| | First 10 of a date | 200 | 41 | 17 |
 
-The curve flattens between 40 and 80 calls. **A useful target is at least 40 calls of other whales per day on at least 9 independent days.** That covers a reaction to one call in five. If only half of the days show the reaction, at twice the rate, 14 days are needed even with every call used.
+**A useful target is 10 or more independent days, each with at least 5 calls of other whales that follow 21 quiet seconds, and continuous movement around them.** On our dates that means long recordings. Only 9 of 14 dates reach 5 such calls, and those 9 have a median of 16. If only half of the days show the reaction, at twice the rate, Effort needs 19 days in place of 9.
 
-The rows by number of calls were added after the first result. The first row differs slightly from the planned run (99, 26 and 11) because the random draws differ.
+"Calls" are codas of other whales marked on a tag. They are counted per tag, so a call heard on two tags counts twice.
 
 ## Which reaction to measure
 
-| Reaction | False alarms at 14 days | Days at 1 in 10 | Days at 1 in 5 | Second program | Usable? |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Effort | 3.7% | 15 | 6 | 13 and 7 | Yes |
-| Turn | 4.9% | 28 | 9 | 33 and 9 | Yes |
-| Dive speed | 5.4% | 78 | 15 | over 160 and 57 | No, the programs disagree |
-| Voice | 8.5% | 7 | 4 | 7 and 6 | No, too many false alarms |
+| Reaction | False alarms at 14 days, all calls | Second program | Usable? |
+| --- | ---: | ---: | --- |
+| Effort | 4.1% | 4.8 to 6.3% | Yes |
+| Turn | 5.1% | 4.9 to 6.4% | Yes |
+| Dive speed | 5.0% | 8.3 to 9.8% | No. The second program raises too many false alarms, and the need is far above 14 days |
+| Voice | 9.4% | 9.6 to 19% | No, too many false alarms |
 
-Voice, meaning the wearer starts a coda within 10 s, looks cheapest. It failed the guard we set in advance, and the second program gave 14% false alarms. A test of replies on shifted or matched moments can therefore raise false alarms by itself. We did not find the cause. Calls come in bunches, which is one candidate.
+Voice, meaning the wearer starts a coda within 10 s, fails the guard we set in advance. A test of replies on shifted or matched moments can raise false alarms by itself. We did not find the cause.
 
 ## Result against the plan
 
-| Prediction | Observed | |
+| Prediction | Observed after the correction | |
 | --- | --- | --- |
-| P1. One call in 10 is out of reach with today's 14 dates | Effort has 78.7% power at 14 dates. It needs 15 days in one program and 13 in the other | Undecided. The answer sits on the threshold |
-| P2. One call in 3 is within reach | Effort and Turn need 4 and 5 days | Held |
-| P3. Movement needs fewer days than Voice | Voice is uncalibrated. Its raw figure is lower, against the prediction | Cannot be judged |
-| P4. Using all calls instead of the first 10 saves less than half of the days | 26 falls to 6, a saving of 77% | **Failed** |
+| P1. One call in 10 is out of reach with today's 14 dates | Effort has 32% power at 14 dates and Turn 71%. Some runs of the second program put Turn at 14 days | Held, close to the limit for Turn |
+| P2. One call in 3 is within reach | Effort needs 10 days and Turn 5 | Held |
+| P3. Movement needs fewer days than Voice | Voice is uncalibrated | Cannot be judged |
+| P4. Using all calls instead of the first 10 saves less than half of the days | Turn falls from 41 to 7, Effort from 53 to 18 | **Failed** |
 
-P4 is the useful surprise. We expected independent days to matter and the length of a day to matter little. Below about 40 calls a day, more calls help a great deal.
+The two programs share no code. At one call in five they agree within the planned 25% for Turn and for quiet calls. For Effort on all calls they give 16 to 18 and 11 to 17 days, so read that cell as a range. At one call in ten they scatter widely. Without 2 March 2015, the date with the most calls, Effort needs 16 days with all calls and 10 with quiet ones.
 
-The two programs share no code. They agree within the planned margin for Effort at every rate and for Turn at one call in ten or more. They disagree for Dive speed except at one call in three, and for Turn at one in twenty. Without 2 March 2015, the date with the most calls, Effort needs 17 and 6 days in place of 15 and 6.
+## Corrected after review
+
+[@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/1331) found that both programs added a separate reaction to each call's score. That ignored the overlap of windows, and the agreement of the programs could not reveal it. Reactions are now written into the movement record itself, before any window is computed, and matched moments see them too.
+
+| Effort, 1 call in 5 | First version | Now |
+| --- | ---: | ---: |
+| All calls | 6 days | 11–18 |
+| First 40 | 9 | 23 |
+| First 10 | 26 | 53 |
+
+The earlier advice of 9 days with 40 calls has 39% power, not 80%. Scoring only calls after a silence was added after the review and was not in the plan.
 
 ## Limits
 
-- **These are lower bounds.** The planted reaction has a known direction and moment and reaches the top tenth of the animal's own movement. A weaker, later or varied reaction needs more days.
-- **A day is not a new group.** The 14 dates come from a few Dominica social units and some whales recur. Days with different whales are worth more.
+- **These are still lower bounds.** The planted reaction has a known direction and moment and reaches the top tenth of the animal's own movement. A weaker, later or varied reaction needs more days.
+- Effort is planted as a rise that ends after 10 s and Turn as a step that stays. A real reaction may lie between them.
+- **A day is not a new group.** The 14 dates come from a few Dominica social units and some whales recur.
 - The noise comes from calls moved by 30 to 600 s. If a real reaction exists, a little of it remains in that noise.
-- "Clear" is relative to each tag. Partial annotation affects how many calls are found and makes Voice hard to interpret.
-- The result does not transfer to males in Norway or the Azores, whose movement differs.
-- All dates are spent. Nothing here is a test of a biological claim.
+- A silence means no marked coda. Annotation is partial, so some quiet seconds were not quiet.
+- The result does not transfer to males in Norway or the Azores.
+- All dates are spent. Nothing here tests a biological claim.
 
-**Next decisive step.** Before accepting a recording, count the calls of other whales with continuous movement 5 minutes either side. Freeze one Effort test and reserve 9 or more days that pass.
+**Next decisive step.** Before accepting a recording, count the calls of other whales that follow 21 quiet seconds. Freeze one test of Effort on those calls and reserve 10 or more days that qualify.
 
 ## Repeat it
 
@@ -63,9 +83,10 @@ Python 3.11 or newer with NumPy, SciPy and pandas. Tested on 3.14.11, 2.5.5, 1.1
 
 ```sh
 python3 -I experiments/listener-days/power.py "$D/retagged/codas.csv" "$D/S06"
-python3 -I experiments/listener-days/power.py "$D/retagged/codas.csv" "$D/S06" --cues
+python3 -I experiments/listener-days/power.py "$D/retagged/codas.csv" "$D/S06" --lead
+python3 -I experiments/listener-days/power.py "$D/retagged/codas.csv" "$D/S06" --first 40
 python3 -I experiments/listener-days/power.py "$D/retagged/codas.csv" "$D/S06" --drop 2015-03-02
 python3 -I experiments/listener-days/check.py "$D/retagged/codas.csv" "$D/S06"
 ```
 
-Expect 14 dates, false alarms of 0.085, 0.0535, 0.0492 and 0.0372, and an Effort `N80` of 48, 15, 6 and 4. The last command prints 51, 13, 7 and 6. Each takes under half a minute. Compare with [the saved output](results/).
+Expect Effort `N80` at one call in five of 18, 9, 23 and 16 for the first four commands. Add `--seed N` to `power.py`, or a number after the folder to `check.py`, for the [other runs](results/seeds.txt). Each takes one to two minutes.

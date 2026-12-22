@@ -1,8 +1,11 @@
 """Recording days needed to notice a reaction to another whale's coda.
 
-Usage: python3 -I experiments/listener-days/power.py S19A.csv S06_DIR [--drop DATE] [--cues]
+Usage: python3 -I experiments/listener-days/power.py S19A.csv S06_DIR [--drop DATE] [--first N] [--lead] [--seed N]
 Needs NumPy and SciPy. See plan.md. The real response to a call is never scored:
-all noise comes from cues moved away from their true times.
+all noise comes from cues moved away from their true times. Reactions are planted in
+the movement record itself, so a reaction to one call also reaches the windows of its
+neighbors. --first uses the first N calls of a date. --lead scores only calls with no
+other call in the 21 s before; every call can still provoke a reaction.
 """
 import collections
 import csv
@@ -46,80 +49,120 @@ def frames(pitch, roll, head):
                      np.stack([-cr * sp * ch - sr * sh, -cr * sp * sh + sr * ch, cr * cp], -1)], -2)
 
 
-def measures(mat, own):
-    """Every measure at every 0.1 s time zero of one tag. NaN where a window is incomplete."""
+def record(mat, own):
+    """One tag at one value a second: depth, body axis, rotation, the wearer's calls."""
     m = scipy.io.loadmat(mat)
     fs = float(m["fs"].squeeze())
     near = np.round(np.arange(int(len(m["p"]) / fs * HZ)) * fs / HZ).astype(int)
     near = near[near < len(m["p"])]
+    near = near[:len(near) // HZ * HZ]
     p, pitch, roll, head = (m[k].astype(float).ravel()[near] for k in ("p", "pitch", "roll", "head"))
-    n, k = len(p), W * HZ
     bad = ~np.isfinite(p + pitch + roll + head)
     R = frames(*(np.where(bad, 0, a) for a in (pitch, roll, head)))
-    t = np.arange(k, n - k)
-    voice = np.full(n, np.nan)
-    voice[t] = np.searchsorted(own, t / HZ + W, "right") > np.searchsorted(own, t / HZ, "right")
-    dive = np.full(n, np.nan)
-    dive[t] = (p[t + k] - 2 * p[t] + p[t - k]) / W
-    total = np.vstack([np.zeros(3), np.cumsum(R[:, 0], 0)])
-    a, b = total[t] - total[t - k], total[t + k] - total[t]
-    turn = np.full(n, np.nan)
-    turn[t] = np.degrees(np.arccos(np.clip((a * b).sum(1) / np.linalg.norm(a, axis=1) / np.linalg.norm(b, axis=1), -1, 1)))
     cos = (np.einsum("nij,nij->n", R[:-HZ], R[HZ:]) - 1) / 2
-    rate = np.concatenate([[0], np.cumsum(np.degrees(np.arccos(np.clip(cos, -1, 1))))])
-    effort = np.full(n, np.nan)
-    span = k - HZ
-    effort[t] = np.log((rate[t + span] - rate[t] + 1e-6) / (rate[t - HZ] - rate[t - k] + 1e-6))
-    holes = np.concatenate([[0], np.cumsum(bad)])
-    out = np.stack([voice, dive, turn, effort])
-    out[:, t[holes[t + k + 1] > holes[t - k]]] = np.nan
-    return p, out
+    rate = np.concatenate([np.degrees(np.arccos(np.clip(cos, -1, 1))), np.zeros(HZ)])
+    second = lambda v: v.reshape(-1, HZ).mean(1)
+    level = second(R[:, 0, 0]) + 1j * second(R[:, 0, 1])
+    holes = np.concatenate([[0], np.cumsum(bad.reshape(-1, HZ).any(1))])
+    n = len(holes) - 1
+    t = np.arange(W, n - W - 1)
+    fine = np.zeros(n, bool)
+    fine[t] = holes[t + W + 1] == holes[t - W]
+    return dict(p=np.where(bad, 0, p)[::HZ], level=level, up=second(R[:, 0, 2]), rate=second(rate), own=own, fine=fine)
 
 
-def shifted(rng, p, Y, cues, offset):
-    """Outcomes and matched means of cues moved by one offset. Returns (4, cues) arrays."""
-    n = len(p)
-    z = np.round((cues + offset) * HZ).astype(int)
-    z = z[(z >= W * HZ) & (z < n - W * HZ)]
-    z = z[np.isfinite(Y[:, z]).all(0)]
-    gap = rng.integers(10 * HZ, 300 * HZ + 1, (len(z), 60)) * rng.choice([-1, 1], (len(z), 60))
-    c = z[:, None] + gap
-    inside = (c >= W * HZ) & (c < n - W * HZ)
-    c = np.where(inside, c, 0)
-    ok = inside & (np.abs(p[c] - p[z][:, None]) <= np.maximum(5, .25 * np.abs(p[z]))[:, None])
-    values = Y[:, c]
-    ok &= np.isfinite(values).all(0)
+def sums(v):
+    return np.concatenate([np.zeros(1, v.dtype), np.cumsum(v)])
+
+
+def measure(rec, t):
+    """The four measures at times t (whole seconds) of a record."""
+    voice = np.searchsorted(rec["own"], t + W, "right") > np.searchsorted(rec["own"], t, "right")
+    dive = (rec["p"][t + W] - 2 * rec["p"][t] + rec["p"][t - W]) / W
+    ha, hb, va, vb = halves(rec, t)
+    size = np.sqrt((abs(ha) ** 2 + va ** 2) * (abs(hb) ** 2 + vb ** 2))
+    turn = np.degrees(np.arccos(np.clip(((ha * np.conj(hb)).real + va * vb) / size, -1, 1)))
+    total = rec["sum_rate"]
+    effort = np.log((total[t + W - 1] - total[t] + 1e-6) / (total[t - 1] - total[t - W] + 1e-6))
+    return np.stack([voice, dive, turn, effort])
+
+
+def halves(rec, t):
+    level, up = rec["sum_level"], rec["sum_up"]
+    return level[t] - level[t - W], level[t + W] - level[t], up[t] - up[t - W], up[t + W] - up[t]
+
+
+def totals(rec):
+    return dict(rec, sum_level=sums(rec["level"]), sum_up=sums(rec["up"]), sum_rate=sums(rec["rate"]))
+
+
+def react(rng, rec, z, y, top):
+    """The record after clear reactions to the calls at z, whose undisturbed outcomes are y."""
+    n = len(rec["p"])
+    late = z[:, None] + np.arange(W)
+    factor, extra = np.ones(n), np.zeros(n)
+    np.maximum.at(factor, late, np.exp(np.maximum(top[3] - y[3], 0))[:, None])
+    np.maximum.at(extra, late, np.maximum(top[1] - y[1], 0)[:, None])
+    ha, hb, va, vb = halves(rec, z)
+    size = np.sqrt((abs(ha) ** 2 + va ** 2) * (abs(hb) ** 2 + vb ** 2))
+    want = np.clip((np.cos(np.radians(top[2])) * size - va * vb) / np.maximum(abs(ha) * abs(hb), 1e-9), -1, 1)
+    now = np.angle(hb * np.conj(ha))
+    step = np.where(y[2] < top[2], np.arccos(want) * np.where(now >= 0, 1, -1) - now, 0)
+    swing = np.zeros(n)
+    np.add.at(swing, z, step)
+    own = np.sort(np.concatenate([rec["own"], z + rng.uniform(1e-3, W, len(z))]))
+    return totals(dict(rec, p=rec["p"] + np.concatenate([[0], np.cumsum(extra)[:-1]]), own=own,
+                       rate=rec["rate"] * factor, level=rec["level"] * np.exp(1j * np.cumsum(swing))))
+
+
+def places(rng, rec, cues, offset):
+    """Times of moved calls and up to 10 matched moments for each."""
+    p, n = rec["p"], len(rec["p"])
+    z = np.round(cues + offset).astype(int)
+    z = z[(z >= W) & (z < n - W - 1)]
+    z = z[rec["fine"][z]]
+    c = z[:, None] + rng.integers(10, 301, (len(z), 60)) * rng.choice([-1, 1], (len(z), 60))
+    inside = (c >= W) & (c < n - W - 1)
+    c = np.where(inside, c, W)
+    ok = inside & rec["fine"][c] & (np.abs(p[c] - p[z][:, None]) <= np.maximum(5, .25 * np.abs(p[z]))[:, None])
     ok &= np.cumsum(ok, 1) <= 10
     has = ok.any(1)
-    mean = np.where(ok, values, 0).sum(2)[:, has] / ok.sum(1)[has]
-    return Y[:, z[has]], mean, z[has]
+    return z, has, c[has], ok[has]
 
 
-def library(tags, rng, first=None):
+def library(tags, rng, first=None, lead=False):
     """Date scores (dates, offsets, measures, rates, uniform or half reacting twice as often)."""
-    rates = np.array(RATES)
+    chances = sorted({q for r in RATES for q in (r, 2 * r)})
     out, dates, used = [], sorted({k[0] for k in tags}), {}
     for date in dates:
         rows, counts = [], []
         for _ in range(OFFSETS):
             got = []
-            for (d, _tag), (p, Y, top, cues) in tags.items():
-                if d == date and len(cues):
-                    y, mean, z = shifted(rng, p, Y, cues, rng.uniform(30, 600) * rng.choice([-1, 1]))
-                    got.append((y, mean, np.repeat(top[:, None], y.shape[1], 1), z))
-            y, mean, top = (np.concatenate([g[i] for g in got], 1) for i in range(3))
-            if first:
-                order = np.argsort(np.concatenate([g[3] for g in got]), kind="stable")[:first]
-                y, mean, top = y[:, order], mean[:, order], top[:, order]
-            counts.append(y.shape[1])
-            if y.shape[1] < 5:
-                rows.append(np.full((4, len(rates), 2), np.nan))
+            for (d, _tag), (rec, top, cues) in tags.items():
+                if d != date:
+                    continue
+                z, has, c, ok = places(rng, rec, cues, rng.uniform(30, 600) * rng.choice([-1, 1]))
+                if not has.any():
+                    continue
+                if lead:
+                    quiet = np.concatenate([[True], np.diff(z) >= 21])[has]
+                    c, ok = c[quiet], ok[quiet]
+                    has = np.flatnonzero(has)[quiet]
+                at, y, u = z[has], measure(rec, z), rng.random(len(z))
+                scores = []
+                for q in chances:
+                    now = react(rng, rec, z[u < q], y[:, u < q], top) if (u < q).any() else rec
+                    scores.append(measure(now, at) - np.where(ok, measure(now, c), 0).sum(2) / ok.sum(1))
+                got.append((np.array(scores), at))
+            each = np.concatenate([g[0] for g in got], 2) if got else np.empty((len(chances), 4, 0))
+            if first and got:
+                each = each[:, :, np.argsort(np.concatenate([g[1] for g in got]), kind="stable")[:first]]
+            counts.append(each.shape[2])
+            if each.shape[2] < 5:
+                rows.append(np.full((4, len(RATES), 2), np.nan))
                 continue
-            u = rng.random(y.shape[1])
-            gain = np.maximum(top - y, 0)
-            base = (y - mean).mean(1)
-            hit = np.stack([u[None] < rates[:, None], u[None] < 2 * rates[:, None]], -1)
-            rows.append(base[:, None, None] + np.einsum("mc,rch->mrh", gain, hit) / y.shape[1])
+            mean = dict(zip(chances, each.mean(2)))
+            rows.append(np.stack([np.stack([mean[r], mean[2 * r]], -1) for r in RATES], 1))
         used[date] = int(np.median(counts))
         out.append(rows)
     out = np.array(out)
@@ -161,40 +204,32 @@ def n80(power):
 def load(table, folder):
     tags = {}
     for (date, tag), (cues, own) in codas(table).items():
-        p, Y = measures(next(pathlib.Path(folder).glob(f"sw??_{tag[2:]}prh*.mat")), own)
         if not len(cues):
             continue
-        on = slice(max(0, int((cues[0] - 600) * HZ)), int((cues[-1] + 600) * HZ))
-        top = np.nanpercentile(Y[:, on], 90, axis=1)
+        rec = totals(record(next(pathlib.Path(folder).glob(f"sw??_{tag[2:]}prh*.mat")), own))
+        near = np.arange(max(W, int(cues[0]) - 600), min(len(rec["p"]) - W - 1, int(cues[-1]) + 600))
+        top = np.percentile(measure(rec, near[rec["fine"][near]]), 90, axis=1)
         top[0] = 1
-        tags[date, tag] = p, Y, top, cues
+        tags[date, tag] = rec, top, cues
     return tags
 
 
 def main():
-    drop = sys.argv[sys.argv.index("--drop") + 1] if "--drop" in sys.argv else None
-    tags = {k: v for k, v in load(*sys.argv[1:3]).items() if k[0] != drop}
-    rng = np.random.default_rng(20261222)
-    if "--cues" in sys.argv:  # added after the first result
-        for first in (10, 20, 40, 80, 160):
-            power = curves(library(tags, rng, first)[0], rng)
-            print("first", first, "cues", {n: [n80(power[:, i, j]) for j in (2, 3, 4)] for i, n in enumerate(NAMES)})
-        return
-    lib, dates, used = library(tags, rng)
+    option = lambda name: sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
+    tags = {k: v for k, v in load(*sys.argv[1:3]).items() if k[0] != option("--drop")}
+    rng = np.random.default_rng(int(option("--seed") or 20261222))
+    lib, dates, used = library(tags, rng, int(option("--first") or 0), "--lead" in sys.argv)
     have = len(dates)
-    print("cues per date", {d: used[d] for d in dates}, "left out", {d: c for d, c in used.items() if d not in dates})
+    print("calls scored per date", {d: used[d] for d in dates}, "left out", {d: c for d, c in used.items() if d not in dates})
     print("dates", have)
     alarm = curves(lib, rng, signed=False)[have - 1, :, 0]
     print("false alarms", dict(zip(NAMES, alarm.round(4).tolist())))
-    print("noise SD of a date score", dict(zip(NAMES, np.nanstd(lib[:, :, :, 0, 0], (0, 1)).round(4).tolist())))
-    ten, _, _ = library(tags, rng, 10)
-    for label, power in (("all cues", curves(lib, rng)), ("half of dates react", curves(lib, rng, True)),
-                         ("first 10 cues", curves(ten, rng))):
+    for label, power in (("every date reacts", curves(lib, rng)), ("half of dates react", curves(lib, rng, True))):
         print(label)
         for i, name in enumerate(NAMES):
             for j, q in enumerate(RATES[1:], 1):
-                print(f"  {name:6} q {q:.2f}  N80 {n80(power[:, i, j])}  power at 3 6 {have} 30 dates",
-                      *power[[2, 5, have - 1, 29], i, j].round(3))
+                print(f"  {name:6} q {q:.2f}  N80 {n80(power[:, i, j])}  power at 3 6 9 {have} 30 dates",
+                      *power[[2, 5, 8, have - 1, 29], i, j].round(3))
 
 
 if __name__ == "__main__":
