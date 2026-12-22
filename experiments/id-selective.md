@@ -4,8 +4,8 @@
 selective rule issued 17 names, 10 matching the catalogue and seven
 wrong. On those same opportunities the agreement baseline issued 24
 names with nine matches and 15 errors. The new rule trades coverage for
-precision. Its 58.8% precision misses the 90% requirement and both
-missing-name error rates exceed 10%. Do not assign field identities.
+precision. Its 58.8% precision misses the 90% requirement and the forced error
+rate exceeds 10%. Six natural absences are descriptive only. Do not assign field identities.
 
 @alitsvin with Codex · [Plan 7245bc941](id-selective-plan.md) ·
 [Implementation](id_selective.py). Exploratory on reused dates.
@@ -77,6 +77,40 @@ Shared callers, training days and small numbers limit interpretation.
 Next require independently localized, photo-identified tracks and
 unfamiliar callers on new days before assessing individual recognition.
 
+## Review addendum, 22 December 2026
+
+The original baseline also pools codas. The [dated addendum](id-selective-plan.md)
+was written after the original results and before this extra comparison.
+Here precision includes **every** wrong name on natural absences. The
+forced panel remains separate. For six independent absences even zero
+false names gives a one-sided 95% exact binomial upper limit of 39.3%.
+For 2/6 it is 72.9%. Dependence makes this a benchmark only. This small
+panel cannot verify the 10% target. The original failure stands on
+precision and forced errors alone. Date deletion is a robustness check,
+not a new decision threshold.
+
+### Does bundling alone help?
+
+Use the same 50 bundles, same median references, .10 cap and two-thirds
+distance ratio. For a single random coda, enumerate every choice with
+weight 1/n within its bundle. Compare the median bundle with and without
+requiring two thirds of individual calls to vote for its winner.
+
+| Query | Expected names per 50 | Precision | Precision at equal coverage |
+|---|---:|---:|---:|
+| One random call | 15.447 | 50.3% | 50.3% |
+| Median without voting | 19 | 63.2% | 64.7% |
+| Median with voting | 17 | 58.8% | 61.2% |
+
+Match the smallest decision mass (30.9% coverage) by keeping the closest
+accepted distances, prorating the last tie. Values are ratios of expected
+counts. Fractional decisions describe a diagnostic across queries, not a
+deployable rule. At matched coverage voting beat a single call by 1.6 to
+16.6 percentage points across 32 date deletions with full refits. The
+median alone scored higher on the full sample. Evidence favors pooling
+on these records, with no demonstrated benefit from the extra vote.
+The retrospective comparison cannot validate an operational threshold.
+
 ## Replay
 
 Save the [pinned table](https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv)
@@ -84,9 +118,14 @@ outside the checkout. Run from the root with Python 3.11+.
 
 ```sh
 python3 -IB experiments/id_selective.py ../inputs/S01/DominicaCodas.csv
+python3 -IB experiments/id_single_check.py ../inputs/S01/DominicaCodas.csv
 ```
 
 The loader verifies SHA-256. Output includes every bundle, both decisions,
 reasons for abstention, controls and deletion scores. A separate agent
 used the #1200 selection and an independent NumPy implementation to
 reproduce primary and baseline counts, matched count and deletion range.
+
+The [additional check](id_single_check.py) reports every omission and
+exact limits. An independent NumPy reconstruction from #1200 reproduced
+all three matched precision estimates.
