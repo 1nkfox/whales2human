@@ -1,0 +1,7 @@
+$ new_pair.py - retag.csv --clock
+9 codas on both tags, 133a minus 133b 109.28 s, spread 0.066 s
+
+$ new_pair.py S06 retag.csv --old
+left together: 10; a coda in the last 2 min 0, in the 2 min after the first departure 9
+left apart: 9; a coda in the last 2 min 0, in the 2 min after the first departure 0
+stays outside the hours with listed codas: 6
