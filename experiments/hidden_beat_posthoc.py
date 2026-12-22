@@ -242,6 +242,32 @@ def edges(tags):
     return out
 
 
+def six(data):
+    """The six near codas of sw061b that T-1232 found in the wearer's direction, by their line in the table of S19A."""
+    import catch_up as cu
+
+    m, oc = cu.load(data)
+    cohorts, _, clip_of = cu.cohorts(m, oc, data)
+    _, flagged, _, _, ctx = cohorts["S19A"]
+    c = ctx["sw061b"]
+    far = mc.distant("S19A", "sw061b", c, cu.signatures(cohorts, clip_of), clip_of)
+    line = [r["line"] for r in c["group"] if r["focal"] == 0 and r["complete"]]
+    known = {
+        line[int(k)]: (x, y)
+        for _, x, y, k in places(mc.Tag(oc.U, c["group"], c["clusters"], c["blocks"], flagged, far))
+    }
+    print("== sw061b, near codas from the wearer's direction: beats since its last coda and to its next")
+    for n in (105, 106, 152, 153, 154, 155):
+        print(
+            f"  line {n}: "
+            + (
+                "not between two of its codas with a known beat"
+                if n not in known
+                else "{:.2f} and {:.2f}".format(*known[n])
+            )
+        )
+
+
 def describe(cohorts):
     for name, tags in cohorts.items():
         near = [p[p[:, 0] == 0] for p in map(places, tags)]
@@ -345,6 +371,7 @@ def main():
     if args.companions:
         return companions(cohorts, args.procs)
     describe(cohorts)
+    six(args.data)
 
 
 if __name__ == "__main__":
