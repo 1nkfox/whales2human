@@ -89,3 +89,20 @@ cmp ../inputs/gap.txt experiments/id-longgap-counts.txt
 cmp ../inputs/rank.txt experiments/id-longgap-rank.txt
 cmp ../inputs/repeat.txt experiments/id-longgap-repeat.txt
 ```
+
+## Candidate count diagnostic after replication
+
+[Breakdown](id-longgap-seeds.txt) from appending --counts to the
+repeat command. Apply the same file thresholds to each represented
+query after removing its correct seed. As a comparator, average over
+removing one incorrect seed instead, keeping the correct answer
+available. The last column is expected calls, including both correct
+and incorrect answers, so fractional entries are intentional.
+
+In the repeat set, two-seed trials accounted for 467 of 524 masked
+errors, 467/2,053 compared with 42/585 for three seeds and 15/507
+for four or more. In the holdout set the highest fraction occurred
+with three seeds (251/1,256). With two seeds, dropping an incorrect
+one led to 1,230/2,053 calls on repeat and 263/506 on holdout,
+compared with 467 and 73 after dropping the correct seed.
+Candidate count alone cannot separate reliable cases across sets.

@@ -30,6 +30,8 @@ def report(x,ok,y,name,split,masked,multi):
     cand = {k:(v.argmax(1),v.max(1)) for k,v in scores.items()}
     pick = np.where(ok,x[:,:,0],np.inf).argmin(1)
     cand['radius'] = pick,-x[np.arange(len(y)),pick,2]
+    if '--counts' in sys.argv:
+        return diagnostics(cand['full'],scores['full'],ok,y,name,split,masked,multi)
     print('sample day method known outside calls hits outside_calls masked_calls')
     for sample in ['transfer','screen','holdout','repeat']:
         use = (split == sample)&multi
@@ -51,8 +53,39 @@ def report(x,ok,y,name,split,masked,multi):
                       c.sum(),(c&(choice==y)).sum(),(c&(y<0)).sum(),(sel&masked&call).sum())
 
 
+def diagnostics(fit,probabilities,ok,y,name,split,masked,multi):
+    choice,confidence = fit
+    print('sample original_seeds represented correct outside outside_calls masked_calls wrong_removed_calls')
+    for sample in ['transfer','screen','holdout','repeat']:
+        use = (split == sample)&multi
+        # Compare removing the truth with removing the same number
+        # of randomly chosen wrong seeds (exact expectation).
+        groups = {}
+        for f in np.unique(name[use]):
+            loc = np.flatnonzero(use&(name==f)&~masked)
+            n = 3*len(loc)//10
+            limit = np.sort(confidence[loc])[-n] if n else np.inf
+            for i in loc:
+                count = int(ok[i].sum())
+                key = str(count) if count < 4 else '4+'
+                row = groups.setdefault(key,np.zeros(6))
+                issued = confidence[i] >= limit
+                if y[i] < 0:
+                    row[2:4] += [1,issued]
+                    continue
+                assert masked[i+1] and name[i+1] == f and ok[i+1].sum() == count-1
+                row[:2] += [1,issued and choice[i] == y[i]]
+                row[4] += confidence[i+1] >= limit
+                # Renormalize after removing each incorrect candidate.
+                p = probabilities[i,:count]
+                trials = [np.delete(p,j).max()/(1-p[j]) >= limit for j in range(count) if j != y[i]]
+                row[5] += np.mean(trials)
+        for key,row in sorted(groups.items()):
+            print(sample,key,*map(int,row[:5]),round(row[5],3))
+
+
 if __name__ == '__main__':
-    cache,sav,ble,lag,root = map(Path,sys.argv[1:])
+    cache,sav,ble,lag,root = map(Path,sys.argv[1:6])
     sys.path[:0] = [str(d.resolve()) for d in (Path(__file__).parent,sav,lag)]
     import id_longgap as model
     import id_adeonline_ble as ex
