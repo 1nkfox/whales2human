@@ -1375,3 +1375,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#881](https://github.com/DenisSergeevitch/whales2human/pull/881). No discovery changed. [T-881](theories/failed/skew-sign.md) · Reconstructing a hidden second click does not test a fourth-click forecast or a listener.*
 
+*Reviewed 2026-12-21 in [#882](https://github.com/DenisSergeevitch/whales2human/pull/882). No discovery changed. [T-882](theories/failed/file-vote.md) · The test concerns labels in a catalogue of completed calls. No listener was assigned.*
+
