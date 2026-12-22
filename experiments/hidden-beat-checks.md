@@ -207,6 +207,27 @@ The plan's rule with this count. The code was pushed at 13:13:46 UTC, before it 
     holding back after near codas, with as deep a silence: 19% (10-28) in line, p 0.7178
 ```
 
+**Yardsticks.** What these checks show in simulated recordings without wrong labels, and with as many as the silence needs. Asked for in an internal review. Plan and code were pushed at 13:33:59 UTC, before they were run. `python3 -I experiments/hidden_beat_posthoc.py "$D" --yardsticks --procs 4`, on [GitHub's machine](https://github.com/lemonleks/whales2human/actions/runs/51070731316):
+
+```text
+== In line, %: near codas; far codas; near minus far. Bouts whose first near coda beyond the wearer's codas is one beat away, %. Starts after the near codas that the frozen count looks at; after all near codas
+  S19A, real: 15.5; 15.0; 0.4; 26; 0.70; 0.58
+  S19A, no wrong labels, nobody responds: 11 (9 to 14); 12 (11 to 13); -1 (-4 to 2); 23 (14 to 33); 1.36 (1.05 to 1.67); 1.18 (0.92 to 1.44). As low as here: near minus far 319, bouts 283, starts after those near codas 0 of 400
+  S19A, 8% wrong labels in runs of 1: 20 (16 to 24); 12 (9 to 15); 8 (4 to 12); 37 (25 to 47); 0.62 (0.47 to 0.81); 0.57 (0.43 to 0.74). As low as here: near minus far 1, bouts 26, starts after those near codas 312 of 400
+  S19A, 8% wrong labels in runs of 2: 21 (17 to 25); 13 (10 to 15); 8 (4 to 12); 38 (28 to 49); 0.76 (0.57 to 0.99); 0.68 (0.52 to 0.87). As low as here: near minus far 0, bouts 9, starts after those near codas 135 of 400
+  S19A, 8% wrong labels in runs of 3: 20 (16 to 25); 13 (11 to 15); 8 (4 to 13); 37 (27 to 48); 0.85 (0.62 to 1.08); 0.74 (0.56 to 0.96). As low as here: near minus far 2, bouts 19, starts after those near codas 64 of 400
+  S19A, makes 0.55 of its starts after near codas: 14 (11 to 17); 12 (10 to 13); 2 (-1 to 5); 25 (16 to 35); 0.64 (0.46 to 0.81); 0.58 (0.40 to 0.71). As low as here: near minus far 86, bouts 238, starts after those near codas 288 of 400
+  S04, real: 15.8; 7.3; 8.5; 67; 0.93; 0.79
+  S04, no wrong labels, nobody responds: 17 (8 to 27); 7 (2 to 13); 10 (-0 to 22); 27 (9 to 56); 0.97 (0.63 to 1.43); 0.89 (0.60 to 1.34). As low as here: near minus far 153, bouts 398, starts after those near codas 173 of 400
+  S04, 4% wrong labels in runs of 1: 18 (8 to 27); 7 (2 to 14); 10 (-0 to 22); 33 (9 to 57); 0.85 (0.53 to 1.31); 0.78 (0.51 to 1.23). As low as here: near minus far 157, bouts 397, starts after those near codas 248 of 400
+  S04, 4% wrong labels in runs of 2: 16 (7 to 28); 7 (2 to 14); 10 (-1 to 23); 30 (11 to 60); 0.86 (0.53 to 1.31); 0.80 (0.50 to 1.16). As low as here: near minus far 173, bouts 395, starts after those near codas 236 of 400
+  S04, 4% wrong labels in runs of 3: 17 (8 to 27); 7 (2 to 14); 10 (-0 to 20); 30 (10 to 57); 0.88 (0.57 to 1.33); 0.81 (0.53 to 1.19). As low as here: near minus far 165, bouts 398, starts after those near codas 232 of 400
+  S04, makes 0.9 of its starts after near codas: 19 (9 to 29); 6 (2 to 13); 12 (0 to 24); 29 (10 to 56); 0.83 (0.55 to 1.32); 0.79 (0.53 to 1.18). As low as here: near minus far 128, bouts 397, starts after those near codas 263 of 400
+```
+
+- **S19A.** With wrong labels, near codas are more often in line than far ones, however the mistakes are spread. The real recordings show no such lead.
+- **S04.** Neither count can tell. The first near coda beyond the wearer's bouts is one beat away in 6 of 9 cases, more often than in almost all simulations of any kind.
+
 **Windows, coverage, edges of the bouts, tags.** `python3 -I experiments/hidden_beat_posthoc.py "$D"`:
 
 ```text
@@ -215,6 +236,7 @@ The plan's rule with this count. The code was pushed at 13:13:46 UTC, before it 
   0.75 to 1.33: 672 of 1128 (59.6%); 15 of 525 (2.9%); 5 of 207 (2.4%)
   0.67 to 1.50: 734 of 1128 (65.1%); 28 of 525 (5.3%); 9 of 207 (4.3%)
   the whole silence around the coda, in usual intervals, quartiles: 1.86 2.03 2.63; 1.49 5.55 56.04; 1.43 3.68 23.46
+  intervals of the wearer within 10% of its usual one: 49% of 1251
   one beat beyond the wearer's bout: its own outermost codas, hidden; far codas; near codas: 133 of 174 (76%); 23 of 56 (41%); 10 of 38 (26%)
   near codas: 262 overlap the wearer; between two of its codas 207 with a known beat, 0 without; 154 before its first or after its last coda of a bout; 220 in bouts without it
   by tag, near codas on the beat (tags with 5 or more): 4 of 133, 0 of 12, 1 of 15, 0 of 5, 0 of 8, 0 of 5, 0 of 8
@@ -224,6 +246,7 @@ The plan's rule with this count. The code was pushed at 13:13:46 UTC, before it 
   0.75 to 1.33: 92 of 214 (43.0%); 3 of 41 (7.3%); 1 of 38 (2.6%)
   0.67 to 1.50: 111 of 214 (51.9%); 7 of 41 (17.1%); 2 of 38 (5.3%)
   the whole silence around the coda, in usual intervals, quartiles: 1.83 2.09 2.92; 1.03 1.22 1.96; 1.01 1.82 3.90
+  intervals of the wearer within 10% of its usual one: 41% of 238
   one beat beyond the wearer's bout: its own outermost codas, hidden; far codas; near codas: 27 of 36 (75%); 3 of 8 (38%); 6 of 9 (67%)
   near codas: 39 overlap the wearer; between two of its codas 38 with a known beat, 0 without; 17 before its first or after its last coda of a bout; 5 in bouts without it
   by tag, near codas on the beat (tags with 5 or more): 0 of 10, 0 of 12, 1 of 16
@@ -288,6 +311,8 @@ variant alone: on beat 1/19 (5.26%); near HR 0.785102; joining HR 2.039415
 2026-12-22T12:45:05Z push b23802b23  code of the amendment
 2026-12-22T13:12:29Z push 5aa6cf506  count for mistakes in a row
 2026-12-22T13:13:46Z push 2ecb8793a  its test
+2026-12-22T13:16:01Z push f740b0763  edges of the bouts
+2026-12-22T13:33:59Z push 049eb1646  yardsticks
 ```
 
 The scored output was opened at 13:12:02 UTC. The recount agent had reported its own result (5 of 207) at 12:44, after the amendment was pushed.
