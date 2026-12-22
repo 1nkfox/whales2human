@@ -158,7 +158,30 @@ def predict(x, y, day):
     return prob.clip(0, 1)
 
 
-def score(rows, name, model="both", *, advance=False, return_b=False, full=False, details=False):
+def deletion_gains(day, y, base, extra):
+    """Drop a date before refitting all remaining folds, including their scaling."""
+    for i in np.unique(day):
+        keep = day != i
+        _, subday, counts = np.unique(day[keep], return_inverse=True, return_counts=True)
+        loss = []
+        for x in (base, extra):
+            e = (predict(x[keep], y[keep], subday) - y[keep]) ** 2
+            loss.append(np.mean(np.bincount(subday, weights=e) / counts))
+        yield loss[0] - loss[1]
+
+
+def rotated(repeat, groups):
+    """Right shifts in sorted tag/REC order. Constant groups consume no draws."""
+    rng = random.Random(1246)
+    for _ in range(199):
+        other = repeat.copy()
+        for g in groups:
+            other[g] = np.roll(repeat[g], rng.randrange(len(g)))
+        yield other
+
+
+def score(rows, name, model="both", *, advance=False, return_b=False, full=False,
+          rotate=False, details=False):
     dates, day, n = np.unique([w.day for w in rows], return_inverse=True, return_counts=True)
     y = np.array([w.x.role == w.b.role if advance or return_b else w.switch for w in rows], float)
     repeat = np.array([w.repeat for w in rows], float)
@@ -178,24 +201,19 @@ def score(rows, name, model="both", *, advance=False, return_b=False, full=False
     print(name, "n yes repeat days", len(y), int(y.sum()), int(repeat.sum()), len(n),
           "losses gain wins pooled_gain", f"{daily(err0).mean():.8f} {daily(err1).mean():.8f}",
           f"{gain.mean():+.8f}", sum(gain > 0), f"{(err0 - err1).mean():+.8f}")
-    if not full:
+    if full:
+        # Post hoc. Duplicate timing columns to halve their effective ridge penalty.
+        dup_loss = daily((expanded(np.ones_like(repeat)) - y) ** 2)
+        dup_gain = daily(err0) - dup_loss
+        print("diagnostic", name, "duplicate timing only, loss gain wins",
+              f"{dup_loss.mean():.8f} {dup_gain.mean():+.8f}", sum(dup_gain > 0))
+        extra = np.column_stack((base, timing * repeat[:, None]))
+        for i, omit in enumerate(deletion_gains(day, y, base, extra)):
+            test = day == i
+            print("day", name, dates[i], n[i], int(y[test].sum()), f"{err0[test].mean():.7f}",
+                  f"{err1[test].mean():.7f} {gain[i]:+.7f} omit_refit {omit:+.7f}")
+    if not (full or rotate):
         return
-    # Post hoc diagnostic. Repeating the timing columns with no modifier
-    # halves their effective ridge penalty without adding information.
-    duplicate = expanded(np.ones_like(repeat))
-    dup_gain = daily(err0 - (duplicate - y) ** 2)
-    print("diagnostic", name, "duplicate timing only, loss gain wins",
-          f"{daily((duplicate - y) ** 2).mean():.8f} {dup_gain.mean():+.8f}", sum(dup_gain > 0))
-    for i, d in enumerate(dates):
-        keep = day != i
-        subday = np.unique(day[keep], return_inverse=True)[1]
-        loss = []
-        for x in (base, np.column_stack((base, timing * repeat[:, None]))):
-            e = (predict(x[keep], y[keep], subday) - y[keep]) ** 2
-            loss.append(np.mean(np.bincount(subday, weights=e) / n[np.arange(len(n)) != i]))
-        print("day", name, d, n[i], int(y[~keep].sum()), f"{err0[~keep].mean():.7f}",
-              f"{err1[~keep].mean():.7f} {gain[i]:+.7f} omit_refit {loss[0]-loss[1]:+.7f}")
-
     groups = defaultdict(list)
     for i, w in enumerate(rows):
         groups[w.tag, w.rec].append(i)
@@ -204,13 +222,8 @@ def score(rows, name, model="both", *, advance=False, return_b=False, full=False
                   w.b.row if w.b else "-", w.x.row, int(w.repeat), int(y[i]),
                   f"{p0[i]:.15f} {p1[i]:.15f} {err0[i]-err1[i]:+.12f}")
     movable = [g for g in groups.values() if np.ptp(repeat[g])]
-    rng = random.Random(1246)
-    shifts = []
-    for _ in range(199):
-        other = repeat.copy()
-        for g in movable:
-            other[g] = np.roll(repeat[g], rng.randrange(len(g)))
-        shifts.append(daily(err0 - (expanded(other) - y) ** 2).mean())
+    shifts = [daily(err0 - (expanded(other) - y) ** 2).mean()
+              for other in rotated(repeat, movable)]
     print("rotate", name, "groups movable_groups movable_rows",
           len(groups), len(movable), sum(map(len, movable)),
           "mean gain", f"{np.mean(shifts):+.8f}", "tail",
@@ -243,6 +256,10 @@ def main(path, details):
         score(sample, label, advance=advance, full=True, details=details)
         score([w for w in sample if w.tag in first], label + "_one_tag", advance=advance)
         score([w for w in sample if min(w.pauses) >= .1], label + "_clear", advance=advance)
+        # Post hoc. The logged final gap can be just a fraction of a millisecond.
+        print("sub_ms_A", label, [w.a.row for w in sample if w.a.last_gap < .001])
+        score([w for w in sample if w.a.last_gap >= .001], label + "_gap_check",
+              advance=advance, rotate=True)
 
 
 if __name__ == "__main__":
