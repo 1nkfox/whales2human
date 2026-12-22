@@ -1,0 +1,6 @@
+Pacific: beta 0 verdicts {'counter': 5, 'motor': 149, 'open': 46}
+Pacific: beta 0.5 verdicts {'counter': 120, 'motor': 9, 'open': 62, 'timer': 9}
+Pacific: beta 1 verdicts {'counter': 8, 'open': 50, 'timer': 142}
+Dominica: beta 0 verdicts {'counter': 1, 'motor': 168, 'open': 31}
+Dominica: beta 0.5 verdicts {'counter': 172, 'motor': 1, 'open': 26, 'timer': 1}
+Dominica: beta 1 verdicts {'open': 27, 'timer': 173}
