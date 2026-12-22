@@ -4232,6 +4232,80 @@ all guesses. A dash means unknown. PTR shifts spectra within
 tags. Read `remove` on enrolled queries only. A missing rate
 or score (`nan`) means a group has no eligible cases.
 
+## Buzzes and tail strokes
+
+[T-148 plan](buzz-strokes-plan.md) · [result](../theories/failed/buzz-strokes.md) ·
+[forecast](buzz_strokes.py) · [independent check](buzz_check.py) ·
+[clock audit](buzz_clock.py) · [seven tag offsets](#norwegian-tag-clocks)
+
+Run from the root with Python 3.14 (tested on 3.14.6). Only
+[Isojunno 2020](../SOURCES.md#s148m-norwegian-minute-records) is needed
+for the forecasts. The clock audit also uses the original
+[2018 ZIP](../SOURCES.md#s101b-buzz-tables). Both inputs are hash checked.
+On Windows use the environment's `Scripts/python.exe` and save the output
+as UTF-8 or ASCII. No R installation, manual pairing or source scripts.
+
+```sh
+D="$HOME/whales2human-inputs/strokes"
+mkdir -p "$D"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pandas==3.1.2 pyreadr==0.5.9 rdata==1.1.0
+M="$D/Manuscript_mtab_etab.Rd"
+curl -fsSL --retry 2 https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$M"
+curl -fsSL --retry 2 https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1 -o "$D/feed1.zip"
+"$P" -I experiments/buzz_clock.py "$M" "$D/feed1.zip"
+"$P" -I experiments/buzz_strokes.py "$M" --details > "$D/dev.txt"
+"$P" -I experiments/buzz_strokes.py "$M" --transfer --details > "$D/test.txt"
+"$P" -I experiments/buzz_check.py "$M" "$D/dev.txt" "$D/test.txt"
+```
+
+Compare the clock output with the [table below](#norwegian-tag-clocks). The two logs give
+608 fitted and 574 test minutes. Test mean squared errors for shared
+history and the buzz update are 3.2103094 → 3.2602281 and
+2.9951561 → 3.0270855. Pooled rotation tail .3015. Each `trial`
+line gives B tag and row, A tag and row, seconds from A minute end
+to forecast, buzz flag, observed strokes, B-only prediction, shared
+prediction, cue minus expected cue, updated prediction and squared
+error saved. Negative values in the last column identify every loss.
+Rows count from one in mtab file order, ignoring R row names.
+
+The independent checker expects both logs unchanged and matches each
+pair to within 1e−8. Its reader can warn about missing POSIXct/POSIXt
+constructors. The check deliberately uses the underlying epoch seconds.
+It also prints the raw stroke totals by wearer and cue.
+
+### Norwegian tag clocks
+
+For each tag, subtract elapsed seconds (`mtab.sfromtot`) from
+[`mtab.Start_UTC`](../SOURCES.md#s148m-norwegian-minute-records) to obtain
+the recording origin. Add [`btab.sfromtot`](../SOURCES.md#s101b-buzz-tables)
+to that origin to place a buzz start on the minute table's clock.
+Leave existing `Start_UTC` values unchanged.
+
+The offset is recording origin minus published attachment
+([2005 Table 1](../SOURCES.md#s95t-norway-deployment-clocks),
+[2017 Table 3.7](../SOURCES.md#s101t-paired-tag-times)). The last two
+columns give matched / covered buzz starts for each choice of origin.
+
+| Tag | Date | Attachment time | Recording origin | Offset (s) | Using recording | Using attachment |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| sw05_199a | 2005-07-18 | 13:05:47 | 11:05:47 | −7200 | 126/126 | 7/130 |
+| sw05_199b | 2005-07-18 | 14:43:15 | 12:43:15 | −7200 | 191/191 | 43/165 |
+| sw05_199c | 2005-07-18 | 16:57:12 | 14:57:12 | −7200 | 215/215 | 43/237 |
+| sw17_182a | 2017-07-01 | 17:00:35 | 16:55:53 | −282 | 141/141 | 21/141 |
+| sw17_182b | 2017-07-01 | 17:17:16 | 17:17:16 | 0 | 87/87 | 87/87 |
+| sw17_186a | 2017-07-05 | 17:03:51 | 17:03:51 | 0 | 182/182 | 182/182 |
+| sw17_186b | 2017-07-05 | 23:08:53 | 23:08:58 | +5 | 278/278 | 264/278 |
+
+[buzz_clock.py](buzz_clock.py) counts starts in each half-open minute
+`[start, start + 60 s)` with a recorded `nBUZZ`. Coverage can change with
+the origin. Sum the smaller of the two counts in each covered minute
+to get the numerator. Both archives describe the same observations.
+**Agreement is at minute resolution.** The offsets come from the time
+fields. Counts alone cannot establish exact UTC or sub-minute synchrony.
+See [how this affects forecast order](../theories/failed/buzz-strokes.md#why-the-clock-matters).
+
 ## Close lead
 
 [Plan](close-lead-plan.md) · [analysis](close_lead.py) · [result](../theories/current/close-lead.md).

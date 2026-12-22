@@ -96,6 +96,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Waland2 · [#179](https://github.com/DenisSergeevitch/whales2human/pull/179) | [T-179](theories/failed/repeated-buzz.md) | Reuse [S148M](#s148m-norwegian-minute-records) from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148), [S95T](#s95t-norway-deployment-clocks) for 2005 clock context and [S101T](#s101t-paired-tag-times) for 2017 cutoffs. Train on prior movement and buzz starts. Test vertical reversals and nearby matches on the four pairs in [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160) and [#163](https://github.com/DenisSergeevitch/whales2human/pull/163). Use mtab row names, ind, datetime, depth_first, fluken, BUZZ_pres and fitBool_baseline. We classified repeats, matched minutes and computed forecasts and controls. |
 | 2026-12-20 | @vezmenov · [PR #129](https://github.com/DenisSergeevitch/whales2human/pull/129) | [T-129](theories/current/role-free.md) | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter), [S62R](#s62r-remote-codas) · Recount [#104](https://github.com/DenisSergeevitch/whales2human/pull/104) on development views. Compare uniform starts and whole-train shifts. Use [#62](https://github.com/DenisSergeevitch/whales2human/pull/62) birth and Remote timestamps without labels. |
 | 2026-12-20 | @astandrik · [PR #2](https://github.com/DenisSergeevitch/whales2human/pull/2) | [T01 · One minute](theories/current/one-minute-departure.md) · [Coverage](theories/current/dive-windows.md) · [Blind audit](theories/current/annotation-coverage.md) | Reuse [S01](#s01-dominica-dialogues) and [S06](#s06-depth-and-posture) from [W02](experiments/README.md#dive-forecasts), adding ten files for the pressure audit. Forecast depth, check [S19A](#s19a-retagged-deployment) and [S2B](#s2b-click-spectra) labels, add 103a separately and locate [S07](#s07-wham-clips) audio using timing and spectra. Check overlap with [S94](#s94-departure-keys), [S2D](#s2d-dive-eligibility) and [S2L](#s2l-listener-events). |
+| 2026-12-20 | @Waland2 · [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) | [T-148](theories/failed/buzz-strokes.md) | [S148M](#s148m-norwegian-minute-records) · Forecast another wearer’s strokes from a prior feeding buzz. Compare the [seven recording origins](experiments/README.md#norwegian-tag-clocks) at minute resolution. Check timing with [S95T](#s95t-norway-deployment-clocks) from [#95](https://github.com/DenisSergeevitch/whales2human/pull/95) and [S101T](#s101t-paired-tag-times) and [S101B](#s101b-buzz-tables) from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101). |
 | 2026-12-20 | @vezmenov · [PR #151](https://github.com/DenisSergeevitch/whales2human/pull/151) | [T-151](theories/failed/duration-before-entry.md) | [S19A](#s19a-retagged-deployment), [S04](#s04-may-recordings) · Audit linked pair availability, predict duration from earlier openings and history. Reuse T-58 views and T02 sheets. |
 | 2026-12-20 | @eugeneasib · [PR #271](https://github.com/DenisSergeevitch/whales2human/pull/271) | [T-271](theories/failed/partner-shape.md) | Reuse the seven [S01](#s01-dominica-dialogues) development dates for local roles, onsets, first-five shape and history. Check only [S19A](#s19a-retagged-deployment) sw103a for eligible turns using REC, onset, role, count and first four gaps. No tables redistributed. Reused [W02 release flags](experiments/dive.py#L37-L47) for a [post hoc refit](theories/failed/partner-shape.md#suspected-tag-release) with 0 and 30 s margins on S01. No flag assigned to sw103a. |
 | 2026-12-20 | @vezmenov · [PR #226](https://github.com/DenisSergeevitch/whales2human/pull/226) | [T03](theories/current/birth-layers.md) | [S05](#s05-birth-encounter) · Export all rows of Supplementary Material 1 and compare to the pinned CSV. Recount W01 successor gaps on recorded and timing-only tracks including @GusevV1987’s [#159](https://github.com/DenisSergeevitch/whales2human/pull/159) rule after review. |
@@ -1108,6 +1109,14 @@ The [activity forecast](theories/failed/pursuit-rate.md) uses the same definitio
 - `IsojunnoMiller_2018_btab.csv` · audited boundaries, tag IDs, quality and prior mean depths. SHA-256 `23bf8dd42abd08d3535e000504d25b77a7b0f4cd8f226d878baa098356c44c57`.
 - `IsojunnoMiller_2018_ltab.csv` · time, duration, quality and click rate by bin, added here to locate the first fastest qualifying half-second and check tied maxima. SHA-256 `623afc548c5e3ae0bfad6b2129717fbb5e7b89437df3d12d94f52f9d0352572d`.
 
+[T-148](theories/failed/buzz-strokes.md#why-the-clock-matters) uses only
+tag and elapsed start from `IsojunnoMiller_2018_btab.csv`, including
+starts without a model classification. Table 2 defines `sfromtot`.
+The [seven recording origins](experiments/README.md#norwegian-tag-clocks)
+align these starts with [S148M](#s148m-norwegian-minute-records).
+The two archives share observations. The check compares counts at
+one-minute resolution.
+
 ## S243C Individual buzz clicks
 
 **Saana Isojunno and Patrick J. O. Miller**,
@@ -1333,6 +1342,15 @@ tag ID, Start_UTC, first depth, fl_rate and nBUZZ for sw05_199a/b/c
 and sw17_182a/b and 186a/b. We aligned minutes, coded buzz starts as
 present or absent, derived histories and reversals and fitted the three
 training models.
+
+[T-148](theories/failed/buzz-strokes.md) uses `mtab` minutes from
+sw05_199a/b/c and sw17_182a/b and 186a/b. We matched UTC times, derived
+click classes and movement histories and predicted stroke counts.
+We checked timing against `etab`, exposure levels and the [2017
+schedule](#s101t-paired-tag-times), cutting off forecasts before planned
+sonar. We inventoried all tags and checked field ranges on 196a, 179a
+and 180a. No positions used. The pairings, scores, timing comparisons
+and summaries are our reanalysis.
 
 ## S101C Clock comparison
 

@@ -592,3 +592,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#120](https://github.com/DenisSergeevitch/whales2human/pull/120). No discovery changed. The [pulse-spacing forecast](theories/failed/pulse-order.md) still raised absolute error by 5.633 ms across 23 dates with the source-aligned 4.5 ms cap.*
 
+*Reviewed 2026-12-20 in [#148](https://github.com/DenisSergeevitch/whales2human/pull/148). No discovery changed. A [feeding buzz](theories/failed/buzz-strokes.md) did not improve the forecast of another whale’s tail strokes on either test day.*
+
