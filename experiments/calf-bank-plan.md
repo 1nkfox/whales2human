@@ -43,3 +43,15 @@ clock shifts. Report pre-onset motion, ±5 s, steep pitch (any
 absolute pitch ≥70 degrees during last or next 5 s), counterexamples
 and independent calculation. Run python3 -I experiments/calf_bank.py D.
 Next test on other calibrated calf tags with verified direct paths.
+
+## After seeing five matched cases
+
+History error 42.31° rose to 43.98°. Two cases reached steep pitch,
+including 165° apparent roll. Keep the failed score. To test whether
+this reading necessarily reflects a large change relative to gravity,
+compare the maximum angle between initial and subsequent vertical
+vectors in body coordinates from pitch and roll (standard yaw-pitch-roll
+convention). This loses rotation around vertical and is only a
+diagnostic. Recount from source locators, omit steep target cases,
+and check if blue angle marks are already present by the decision.
+Do not use those checks to select or refit a replacement rule.
