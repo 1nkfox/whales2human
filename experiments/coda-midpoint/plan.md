@@ -157,3 +157,18 @@ is counted if P is strictly nearer A than Q is. Use the same convention
 for wins against both baselines individually. For the shift tail treat
 losses within 1e-12 points as equal. Report the smallest minimizing
 weight in the hindsight check. No change to panels, forecast or verdict.
+
+## 2026-12-22 precision check, before seeing scores
+
+The first run stopped at the line-number assertion. The checker built
+a candidate set in memory but stopped at the same assertion before
+reporting any count, locator or score. Fourteen rows fail on raw fields.
+At the planned microsecond precision, five additional rows (106, 1843,
+3137, 3165, 3462) have a positive gap that rounds to zero. On 555,
+1644 and 2860 truncation moves earlier. Validate all 19 truncated rows
+on this grid. The original accumulation rule and all gates stand.
+
+Since tiny intervals can distort the share even when positive, also
+report a diagnostic dropping screened quartets where any of the first
+four gaps of any series is under 15 ms, the floor used by
+[T-817](../../theories/current/coda-817.md). It cannot rescue the test.

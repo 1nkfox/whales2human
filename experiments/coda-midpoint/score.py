@@ -20,8 +20,8 @@ LATER = '097a 100a 103a 115b 133a 134a'.split()
 MAY = {'sw140b': {11, 12, 13, 14, 25}, 'sw143a': {1, 2, 3, 4, 5, 6, 7, 9}}
 GROUP = {'2015-04-10': '2015-04-07', '2016-05-13': '2016-05-12',
          '2018-05-23': '2018-05-20'}
-INCOMPLETE = {110, 156, 182, 396, 465, 555, 1637, 1644, 1645, 1802, 2860,
-              3313, 3368, 3641}
+INCOMPLETE = {106, 110, 156, 182, 396, 465, 555, 1637, 1644, 1645, 1802, 1843,
+              2860, 3137, 3165, 3313, 3368, 3462, 3641}
 S = 1_000_000
 
 
@@ -166,6 +166,7 @@ class Case:
     x: Fraction
     before: bool
     complete_run: bool
+    gap_floor: bool
 
     def losses(self):
         return (abs(self.p-self.x), abs((3*self.p+self.q)/4-self.x),
@@ -199,7 +200,8 @@ def issue(key, rows, flags, counts, detail):
             reason = 'no_fifth'
         else:
             c = Case((*key, runs[x.line]), (*ids, x.line), q, p, a, share(x.marks),
-                     series[1].marks[4] < series[2].t, runs[x.line] not in bad)
+                     series[1].marks[4] < series[2].t, runs[x.line] not in bad,
+                     all(min(r.gaps[:4]) >= 15000 for r in series))
             if any(len(r.marks) != r.n for r in series):
                 reason = 'incomplete'
             elif any(r.b and (key, r.line) in flags for r in series):
@@ -288,6 +290,7 @@ def report(name, records, flags, detail):
               sum(a > b for a,b in pairs))
     score('prior fifth before A', [c for c in cases if c.before])
     score('complete runs', [c for c in cases if c.complete_run])
+    score('15 ms floor', [c for c in cases if c.gap_floor])
     for g in sorted({GROUP.get(c.block[0], c.block[0]) for c in cases}):
         score('omit '+g, [c for c in cases if GROUP.get(c.block[0], c.block[0]) != g])
     challenge(cases, values[2])
