@@ -7,6 +7,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T01 Peak placement](peak-placement.md) | Buzz timing saved .000050 vs own history, below .0005 | Test against verified arrival times. |
 | [T-515 · Size of the repeat adjustment](buzz-ceiling.md) | Even the best common symmetric adjustment in hindsight gained .000396 against .001 required. | Compare against B alone on new pairs. |
 | [T01 · Clock agreement and feeding buzzes](buzz-agreement.md) | Gain .000817 against .001 required. All 81 clock settings fell short. | Measure arrivals, prey and B's activity before either candidate minute. |
+| [T-1265 · Later buzz and vertical backtracking](buzz-retrace.md) | Timing improved two of four forecasts by deployment and lost overall to B's history. | The difference in rates was already present before both cue minutes. |
 | [T-1241 Recent buzz and a brief stroke peak](buzz-pulse.md) | 37/319 vs 28/319 but Brier loss rose from .094643 to .094793. | Check actual arrivals and ongoing effort. |
 | [T-1248 Earlier stroke peak](same-buzz.md) | 10 first vs 22 second after a marked minute. Timing raised error on all three deployments. | Check B’s prior pursuit and verify arrivals. |
 | [T02 · Start order at click four](onset-order.md) | Shortening the later starter's gap and lengthening the earlier one's raised error from 37.21 to 39.01 ms in 137 forecasts. | [Opening classes](../../experiments/onset-order/shape.md) helped for ≥20% drops on S01 only. Test new localized pairs. |
