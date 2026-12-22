@@ -65,3 +65,14 @@ features and independently recount from source locators. Run python3
 -I experiments/same_buzz.py on external Manuscript_mtab_etab.Rd and
 an external CSV destination. Preserve errors, exclusions and plan.
 Next seek paired arrivals and prey echoes on the same dives.
+
+## After the primary score
+
+10 first vs 22 second, H/C/F .154427/.157596/.158231. Retire.
+The restricted contrast was +.00405 vs −.06839 overall. To describe
+what the restriction removes, split by any B buzz time over the last
+two minutes and rising last stroke count. Also keep just the first
+decision per A row (earliest t, then B name) to check trio reuse.
+Both are descriptive checks on the same data. No new rule or refit.
+Full overnight groups include July 2 on both 182 tags as planned
+under the July 1 deployment start.
