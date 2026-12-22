@@ -937,6 +937,39 @@ one negative frozen B1 margin. A negative A2 margin also vetoes an alarm.
 
 Repeat the S01 opening-change forecast, enumerate the decisive omission with exact rational scores and check conditional gain limits for related alert rules.
 
+## Typical pace
+
+[T02 · #1267](../theories/current/typical-pace.md) · [Plan and challenges](typical-pace/plan.md).
+From the root with Python 3.12, curl and xlrd 2.0.1. Use the
+[29 pinned originals](onset-sources.tsv), [historical S01](../SOURCES.md#s01-dominica-dialogues)
+and [S782M](../SOURCES.md#s782m-mediterranean-dialects). The scripts
+verify SHA-256 hashes. No manual label changes.
+
+```sh
+D=$(mktemp -d)
+python3 -I experiments/onset_download.py "$D"
+curl -fsSL --retry 2 https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/DominicaCodas.csv"
+curl -fsSL --retry 2 https://osf.io/download/hvj6k/ -o "$D/med.csv"
+python3 -I experiments/typical-pace/run.py "$D" --details > "$D/results"
+python3 -I experiments/typical-pace/check.py "$D" "$D/results"
+```
+
+Expect 343/477 S01 returns (77.77% vs 76.86% shuffled by date).
+The separate CSV reconstruction checks all 477 row triples and
+prints peer / self errors 39.47 / 29.20 ms, outside / home unit
+32.13 / 39.93 ms and matched other-year peer / self 44.93 / 46.92.
+The main run also gives Hellenic outside / home 25.99 / 34.94 ms.
+
+In results, next and change rows give excerpt, role, three row
+numbers (header = 1), current and next periods and training center
+in ms. Scores are closer, shuffle rate, repeat, center and halfway
+absolute errors, observed and shuffled gains over repetition.
+Focal rows show target, reference and outside medians then errors.
+Cell rows show test, date, unit, ID where available, type, actual,
+baseline and proposed pace in ms, matched donors and comparison
+groups. Error rows give date, target count, baseline, proposed
+error and gain. Keep the detailed output outside the checkout.
+
 ## Recipient pace
 
 [T02 · next marked opening](../theories/failed/recipient-pace.md) tests the
