@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+*Reviewed 2026-12-22 in [#1739](https://github.com/DenisSergeevitch/whales2human/pull/1739), @SeiOkami. No discovery changed. The [T-1428 clock bounds](experiments/who-bends-first/clock-bounds.md) find 3–5 of 10 within 3 s and 3–4 of 10 before the first tag's 2 m departure mark under a constant ±1 s relative offset per deployment. The first count can reach the parent threshold and the second stays below it. No progress check moved.*
