@@ -415,5 +415,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-1066 · Body pitch and spectral category](spectrum-posture.md) | Across six dates, adding pitch increased Brier error from .080855 to .081747 on 804 manual cases and from .079059 to .079681 on 697 automated cases. | Use independent beam and receiver orientation measurements. |
 | [T-1067 · Vertical motion and spectral category](spectrum-phase.md) | On 804 manual series, Brier gain was .000111 versus .002 required. It reversed to −.000353 on 697 automated series. | Seek independently observed behavior across comparable depths. |
 | [T-1069 · Which end has the unusual gap?](late-surprise.md) | On 95 windows with 90 observed returns across seven dates, mean squared error rose from 1.7724 to 1.8425 s² against 1.7805 for a rotated cue. | Test departures from learned rhythms on new localized exchanges. |
+| [T-1073 · Spectrum before a longer gap](click-accent.md) | On 291 and 100 interior clicks the slopes were +1.799 and +1.056 ms/kHz. Each date had a clip whose removal reversed its sign. | Check new dates with paired calibrated receivers. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
