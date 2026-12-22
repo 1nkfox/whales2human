@@ -38,3 +38,16 @@ more recoveries than reversal after omitting every date. Report
 losses vs no filtering, raw counts by date and unique-pair results.
 SW membership shares detection hardware with the inputs and is a
 proxy for annotation quality. A selection does not verify a whale.
+
+## Score ranking after the threshold result
+
+Use the identical unfiltered late picks for each query. Freeze each
+query's budget to the smaller retained count under the two original
+cutoffs, after the four-pick minimum. Rank those raw picks within
+that same query independently by each model's logit. Break ties
+by earlier time. No query labels or reference count enter the
+budget. Compare correct marks, discordant hits and recovered queries.
+Also report per-date outcomes and the fraction of correct-vs-incorrect
+raw pick comparisons won within each mixed query (half on ties,
+equal queries). Separate direction and clock screen. This diagnoses
+ordering versus rejection, not an independent fitted model.
