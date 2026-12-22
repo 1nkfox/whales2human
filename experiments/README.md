@@ -17146,3 +17146,15 @@ and long rows, total and usable marks, then eligible intervals. Bound lines
 give best weight, error, hold error, slope at zero, best error with per-file
 weights and percent gains. Omit `--details` for summaries.
 
+## Hydroaxis
+
+[T-758 · Axes of rotation](../theories/failed/hydroaxis.md) · [Plan](hydroaxis-plan.md) · [Script](hydroaxis.py)
+
+Python 3.12.16 with NumPy 2.3.5 and SciPy 1.17.0. Place [S19A](../SOURCES.md#s19a-retagged-deployment) from aab40e2 unchanged at `$D/S19A/roles.csv` and [S06 v2](../SOURCES.md#s06-depth-and-posture) in `$D/S06` outside the checkout. The script checks SHA-256 against the table digest and both [original](inputs.sha256) and [additional](recipient-pace.sha256) manifests. Use sw14_114b, sw14_119b, sw15_078a, sw15_085a, sw15_090b, sw15_091a, sw15_097a, sw15_100b, sw16_133a and sw16_134a. Append `prh10.mat` except `prh13.mat` on the last one.
+
+~~~sh
+python3 -I experiments/hydroaxis.py "$D/S19A/roles.csv" "$D" --details
+~~~
+
+Expect 499 and 189 starts. H3 savings −0.1049% and +0.5309%. Cases show tag, CSV line and cue followed by H1–H3 triples for actual, prior, history, augmented and rotated values. Date rows show count, mean cue, slopes, losses and individual wins. Summary rows give counts, four losses, percent saving and its omission range. No manual scoring. Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). The first sample corresponds to time zero. Intervals include their left edge and exclude the right, at 10 Hz except 12.5 Hz for 134a. Avoid the first sample, the last minute and time from 30 s before possible release on development. Annotation precision does not establish clock accuracy.
+

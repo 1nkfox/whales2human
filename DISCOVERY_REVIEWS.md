@@ -940,3 +940,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#757](https://github.com/DenisSergeevitch/whales2human/pull/757). No discovery changed. [T-757](theories/failed/coupled-levels.md) finds no reliable shared modulation at the specified margins. No progress change.*
 
+*Reviewed 2026-12-21 in [#758](https://github.com/DenisSergeevitch/whales2human/pull/758). No discovery changed. [T-758](theories/failed/hydroaxis.md) · The run indicator missed all three rotation criteria. No progress change.*
+
