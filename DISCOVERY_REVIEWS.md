@@ -2415,6 +2415,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1357](https://github.com/DenisSergeevitch/whales2human/pull/1357). No discovery changed. [Dive by dive or only from a common start?](theories/failed/stay-in-step.md) narrows [T-1351](theories/current/hunt-together.md). Six common ends of rests on four of nine dates carry the first-start result. Their own hunts and pauses in another order coincide as much as the real ones (+.31 vs +.29). No dive-by-dive adjustment is shown. No progress check moves.*
 
+*Reviewed 2026-12-22 by @SeiOkami in [#1506](https://github.com/DenisSergeevitch/whales2human/pull/1506). No discovery changed. The [conditional near-peer forecast](theories/failed/triad-buzz-choice.md) saved less than the planned Brier threshold after the cue and gained more before it on the same reused encounter.*
+
 *Reviewed 2026-12-22 in [#1413](https://github.com/DenisSergeevitch/whales2human/pull/1413). No discovery changed. [Waiting for the last click](theories/current/yield-turn.md) found no case where substituting an earlier length changed the verdict. This leaves the paired-start arrival result and all progress checks unchanged.*
 *Reviewed 2026-12-22 in [#1403](https://github.com/DenisSergeevitch/whales2human/pull/1403). No discovery changed. [T02 · Click positions across receivers](theories/failed/cross-phase.md) retires the opening phase rule. The fourth-click result depended on the candidate set. Timing selected the reference labels. No new caller, reception or response identified.*
 
