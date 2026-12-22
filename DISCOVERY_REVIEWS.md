@@ -1203,3 +1203,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1036](https://github.com/DenisSergeevitch/whales2human/pull/1036). No discovery changed. [T-1036](theories/current/sign-ceiling.md) tests a statistical protocol on synthetic panels and three previously reported magnitudes. No new recipient evidence.*
 
+*Reviewed 2026-12-21 in [#1041](https://github.com/DenisSergeevitch/whales2human/pull/1041). No discovery changed. [T-1041](theories/failed/voice-stability.md) This tests forecasting categories, not the paired-start result.*
+
+*Reviewed 2026-12-21 in [#1043](https://github.com/DenisSergeevitch/whales2human/pull/1043). No discovery changed. [T-1043](theories/failed/sensor-bias.md) This tests spectral shape, a different measurement from the published pulse spacing.*
+
+*Reviewed 2026-12-21 in [#1044](https://github.com/DenisSergeevitch/whales2human/pull/1044). No discovery changed. [T-1044](theories/failed/fifth-rank.md) found that a fifth-click timing rank raised three-second roll forecast error by 4.08% on later dates. The failed prediction leaves the listener stage unchanged.*
+
