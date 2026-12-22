@@ -15569,3 +15569,22 @@ B-next indicator, history and augmented predictions. Rank levels
 add REC pair, caller, recent B presence and click count in order.
 No manual scoring.
 
+## Opening width
+
+[T-664](../theories/failed/opening-width.md) · [plan](opening-width-plan.md).
+Set `CSV` to the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged
+table from Assayag et al. The script checks its hash, uses only the
+standard library and needs no manual decisions.
+
+```sh
+python3 -I experiments/opening_width.py "$CSV"
+python3 -I experiments/opening_width.py "$CSV" --rows
+```
+
+Expect 736 development and 144 later cases. Baseline and update losses
+are 16.563346 and 17.491858 ms early, 12.639193 and 12.820831 ms later.
+The detailed rows give two B and three A history lines then the target
+line (header 1), binary focal separation, no cross-tag copy and disjoint
+selection, x, v, absolute error of repeating B, four losses (history,
+update, reverse, shift), two half-widths and two coverage flags.
+

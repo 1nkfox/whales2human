@@ -805,3 +805,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#663](https://github.com/DenisSergeevitch/whales2human/pull/663). No discovery changed. [T-663 Paired endings](theories/current/paired-ending.md) had one informative date and lost its fitted gain after controlling for turns.*
 
+*Reviewed 2026-12-21 in [#664](https://github.com/DenisSergeevitch/whales2human/pull/664). No discovery changed. [Opening width](theories/failed/opening-width.md) lost in both samples and conditions on a return already started. It cannot explain W03 coordination.*
+
