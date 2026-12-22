@@ -1,0 +1,84 @@
+# Earlier recordings help predict catalogue labels, with little margin over one peak
+
+T-1411 · @alitsvin with Codex · [Plan c9aed5638](id-block-plan.md) · [Code](id_block.py)
+
+On four reused dates, fitting only on earlier dates gave **67.64%**
+mean daily accuracy for timing plus the delay profile versus **56.85%**
+for timing alone. The planned rule passed narrowly. A single peak
+reached **67.48%**. The 0.16 percentage point margin over that simpler
+model disappears if February 17 is dropped. Channel effects and acoustic
+criteria for the catalogue labels could explain agreement. The test
+cannot establish who produced the calls.
+
+## Errors on the same 103 clips
+
+Each row holds out a whole date in 2005 and excludes all later dates
+from training. Timing includes count and intervals. Other models add
+the strongest delay, a profile 30 ms earlier or the 2–5 ms delay
+profile at each click averaged before bin maxima. All use the same
+training clips, training-only scaling and balanced logistic regression.
+The final column gives profile gain over timing after dropping that
+date from the mean while keeping other fits unchanged.
+
+| Date | Train | Test | Timing | Peak | Earlier window | Profile | Omit gain (pp) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Feb 3 |127|47|33|21|32|20|+5.16|
+| Feb 7 |174|12|5|2|7|7|+19.93|
+| Feb 17 |186|16|8|11|13|4|+6.05|
+| Feb 18 |202|28|3|0|10|1|+12.00|
+| Pooled errors | |103|49|34|62|32| |
+
+Pooled profile accuracy was 71/103 versus 54/103 for timing. All seven
+profile errors on February 7 were ID 5560, including clips 288–292
+assigned 5703. Dates share training histories. Four dates give little
+precision, and the 27 examples of 5703 among 28 on February 18 make
+an unbalanced day easy to score well on.
+
+| Mean accuracy (%) | Timing | Peak | Earlier window | Profile |
+|---|---:|---:|---:|---:|
+| Earlier dates only |56.85|67.48|39.15|67.64|
+| Equal ID weight within date |43.23|73.89|45.78|78.19|
+| All other dates, same tests |43.95|64.25|36.70|62.98|
+
+The final row replays [#1399](https://github.com/DenisSergeevitch/whales2human/pull/1399)
+on this subset. Different training sizes and class mixes prevent attributing
+the difference to time direction alone.
+
+## Coverage outside the primary score
+
+Of 362 mono clips, 105 failed matching and 26 lacked a usable IDN.
+All 231 labelled clips enter later training as available. Primary scoring
+requires at least two prior dates for each scored ID and two qualifying
+IDs on the held date. The remaining 128 clips break down below. Counts
+in model columns are errors. Prior support is an audit using the true
+label after prediction.
+
+| Date | Train | Prior dates for label | Clips | Timing | Peak | Earlier window | Profile |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Jan 23 |0|None, abstain|78|–|–|–|–|
+| Jan 26 |78|One|9|8|2|9|1|
+| Feb 1 |87|None, ID 5130|12|12|12|12|12|
+| Feb 1 |87|One|17|17|12|16|9|
+| Feb 2 |116|One|11|9|4|5|7|
+| Mar 2 |230|Multiple, one test ID|1|1|0|0|0|
+
+Only one new ID arrived after training began. Forced predictions always
+missed it. A useful next test would include multiple previously unseen
+callers localized independently on new receivers and allow abstention.
+
+## Replay
+
+Follow the [#1395 setup](https://github.com/alitsvin/whales2human/blob/c9ee6374f7b2403bd139ad3f46ed9d5989c07e68/experiments/id-waveform.md)
+for Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) and Paradise
+et al. [S07](../SOURCES.md#s07-wham-clips), DSWP mono clips 1–362,
+revision a2e5d6dd, CC BY 4.0. Use Python 3.8.1, NumPy 1.18.4, SciPy
+1.4.1 and scikit-learn 0.22.2.post1. With sibling checkouts of #1395
+at c9ee6374f and #1399 at 4a8b4ddde run from the repository root.
+
+```sh
+python3 -IB experiments/id_block.py ../inputs ../research-id-waveform/experiments/id_waveform.py ../research-id-pulse/experiments/id_pulse.py
+```
+
+The pinned scripts check both input hashes and replay earlier analyses
+before fitting chronological models. The frozen matching and decoys use
+the whole archive. Only the classifier fits simulate forward prediction.
