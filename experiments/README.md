@@ -30226,3 +30226,5 @@ awk '$1=="bin" {print $2,$3,$4,$5,$6,$7,$8,$9,$10,$11}' "$R/scores" | LC_ALL=C s
 wc -l "$R/old-bins"
 cmp "$R/old-bins" "$R/new-bins"
 ```
+
+Dominica replay (2026-12-22): the [W01](../discoveries/closing.md) development counts above reproduced exactly from the public table with the tracked script on a machine outside this repository - [note and verbatim output](w01-replay-20261222.md).
