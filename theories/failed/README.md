@@ -53,6 +53,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Opening mismatch](mismatch-risk.md) | Third-click risk error rose from .060890 to .062086 over seven dates. | [Later dates](mismatch-risk.md#false-alarms-on-other-dates) gave 28 false alarms vs 27 expected. [Whole histories](history-warning.md) gave 15/54 vs 38/139 departures. Seek localized bouts with varied openings. |
 | [T02 · Wait until regular is impossible](regular-deadline.md) | The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. | The distinct pair fits. Test shorter expectations. |
 | [T-1156 · Faster endings predict earlier vertical travel](early-travel.md) | Equal travel beat the cue across three earlier dates. | Check timing on new synchronized pairs. |
+| [T-1163 · Larger calf roll after a buzz](calf-bank.md) | Error rose 1.67° on five matches, as at decoys. | Verify direct arrivals and motion clocks. |
 | [T02 · Replacing marked openings with pauses](burst-timing.md) | On May 20 four openings in one clip moved the gain outside the agreement margin. | On seven later dates the recent flag is recoverable from the same annotated clicks. |
 | [T02 · Complementary rhythms](complementary.md) | Fewer gaps filled than shifted, less regular pooled clicks and no gain forecasting a pause at click three. | Check localized pairs at matched activity. |
 | [T-1144 · Staying away from an earlier stroke count](stroke-break.md) | Buzz update lost on three of four pairs. | Verify pre-cue pace and arrivals. |
