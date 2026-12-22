@@ -40217,7 +40217,7 @@ Expect 100 against 95.0 after, p .70, `not repeated`.
 
 [Result](../theories/current/vowel-length.md) · [Plan](vowel-length-plan.md) · [Expected output](vowel-length-output.txt)
 
-Keep the inputs outside the checkout in `D`: `S19A/retag.csv` (the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table), `S58B/codamd.csv` and `S58B/codasp.csv` ([S58B](../SOURCES.md#s58b-spectral-labels) at revision `be751b87`) and eight [S06](../SOURCES.md#s06-depth-and-posture) `prh10.mat` files in `S06/`. The program checks every file against [vowel-length.sha256](vowel-length.sha256). Python 3.12 with NumPy, SciPy and, for the second program, pandas. No manual steps.
+Keep the inputs outside the checkout in `D`: `S19A/retag.csv` (the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table), `S58B/codamd.csv` and `S58B/codasp.csv` ([S58B](../SOURCES.md#s58b-spectral-labels) at revision `be751b87`) and eight [S06](../SOURCES.md#s06-depth-and-posture) `prh10.mat` files in `S06/`. The programs check every file they read against [vowel-length.sha256](vowel-length.sha256). Python 3.12 with NumPy, SciPy and, for the second program, pandas. No manual steps.
 
 ```sh
 python -I experiments/vowel_length.py "$D" control   # made-up lengths, 15 s

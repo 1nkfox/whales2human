@@ -140,6 +140,8 @@ J. Section B again on fixed sets of changes
 5 changes with 4 or more codas on both sides: -0.0707 -0.0625 -0.0918 -0.0963
 
 # second program
+verified 17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856 S19A/retag.csv
+verified e3fc6b402eeafa94a168ed215255255ed3d3acbeef2d65abe54312526b42a899 S58B/codamd.csv
 628 codas, 98 bouts
 published model: -0.1318 s, t = -6.84
 inside a bout: -0.0504 s [-0.1009, +0.0000], p = 0.0039, 25 bouts, 227 codas

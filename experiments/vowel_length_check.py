@@ -5,6 +5,9 @@ the mixed model by maximising the full REML likelihood, and finds the dip by lin
 
 python experiments/vowel_length_check.py INPUTS
 """
+import hashlib
+import io
+import pathlib
 import sys
 
 import numpy as np
@@ -13,11 +16,27 @@ from scipy.optimize import linprog, minimize
 from scipy.stats import t as student
 
 root = sys.argv[1]
-s19 = pd.read_csv(f"{root}/S19A/retag.csv", encoding="utf-8-sig", usecols=["Tag", "TsTo", "Duration", "Focal", "codaNUM2018"], low_memory=False)
+
+
+def source(name):
+    """The bytes of one input, refused if missing or not the listed version. Written apart from the first program."""
+    listed = dict(reversed(line.split()) for line in pathlib.Path(__file__).with_name("vowel-length.sha256").read_text().splitlines())
+    path = pathlib.Path(root) / name
+    if name not in listed or not path.is_file():
+        sys.exit(f"refused, missing or not listed: {name}")
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != listed[name]:
+        sys.exit(f"refused, not the listed version: {name} {digest}")
+    print("verified", digest, name)
+    return io.BytesIO(data)
+
+
+s19 = pd.read_csv(source("S19A/retag.csv"), encoding="utf-8-sig", usecols=["Tag", "TsTo", "Duration", "Focal", "codaNUM2018"], low_memory=False)
 own = s19[s19.Focal == 1].sort_values(["Tag", "TsTo"]).copy()
 end = (own.TsTo + own.Duration).groupby(own.Tag).shift()
 own["bout"] = (~(own.TsTo - end < 10)).cumsum()
-lab = pd.read_csv(f"{root}/S58B/codamd.csv", encoding="utf-8-sig")
+lab = pd.read_csv(source("S58B/codamd.csv"), encoding="utf-8-sig")
 d = lab[(lab.codatype == "1+1+3") & lab.handv.isin(["a", "i"]) & lab.whale.isin(["ATWOOD", "FORK", "PINCHY", "TBB"])]
 d = d.merge(own[["codaNUM2018", "Tag", "TsTo", "bout"]], left_on="codanum", right_on="codaNUM2018", validate="1:1").sort_values(["Tag", "TsTo"]).reset_index(drop=True)
 d["i"] = (d.handv == "i").astype(float)

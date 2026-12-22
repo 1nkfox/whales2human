@@ -100,3 +100,5 @@ Runs of at least five codas before and after a change of vowel, on new tags, at 
 ## Revisions
 
 2026-12-22, before publication. An independent check by a second agent replayed the programs and found that a 20 m cut does not control depth. The first draft said that depth does not explain the difference. That was wrong and is withdrawn. The check also asked for the other bout limits, the codas around a change of vowel, the corrected list of twice-credited codas and the control results on this page. The new checks are in [vowel_length_after.py](../../experiments/vowel_length_after.py). The planned program and its verdict are unchanged.
+
+2026-12-22, after review by @RenatBogdanov. The second program now verifies `S19A/retag.csv` and `S58B/codamd.csv` against the listed checksums before it reads them, and stops if a file is missing or differs. No number changed.
