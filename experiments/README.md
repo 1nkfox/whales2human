@@ -29277,7 +29277,7 @@ The outputs of the earlier commands are unchanged by this addition. For the call
 
 ## W02 held test on unreleased tags
 
-[Package and holder instructions](w02-steward/README.md) · [plan](w02-steward/plan.md) · @egbred · [#PR](https://github.com/DenisSergeevitch/whales2human/pull/PR)
+[Package and holder instructions](w02-steward/README.md) · [plan](w02-steward/plan.md) · @egbred · [#1576](https://github.com/DenisSergeevitch/whales2human/pull/1576)
 
 A data holder runs the frozen [later-date W02 rule](#w02-on-the-later-dates) on unreleased tags with `w02-steward/w02_steward.py`, which prints only counts per date and the verdict. The verdict is #876's frozen rule on all trips; the count with shared descents counted once is printed beside it. The self-test converts that check's public inputs into the holder's input schema and must reproduce its counts. Set `D` as for the later-date check (a folder with the files of `w02-later.sha256`) and `W` to an empty folder outside the checkout. We used Python 3.10.4, NumPy 2.2.6 and SciPy 1.15.3.
 
