@@ -26,25 +26,32 @@ photographed whale: 371 dates
     31 to 75   days    2427 pairs  0.18 (0.09 to 0.28)
    300 to 9999 days   60436 pairs  0.16 (0.12 to 0.20)
 
-date, unit (of the recorded codas, else from the field log), whales photographed, also photographed on an earlier listed date
-  2014-04-16 A 7 0
-  2014-04-24 J 8 5
-  2014-04-29 S 3 0
-  2015-03-02 A 14 3
-  2015-03-19 F+U+N 8 6
-  2015-03-26 F+U 7 7
-  2015-03-31 F+U 7 7
-  2015-04-01 S 3 3
-  2015-04-07 S 4 3
-  2015-04-10 J 4 4
-  2016-04-24 A 5 4
-  2016-05-12 J 4 3
-  2016-05-13 J 4 4
-  2016-04-12 not named 0 0
-  2018-05-20 A+F+U 0 0
-  2018-05-23 A 0 0
-seven development dates: 7 encounters at 3 days, 4 by unit, 2 by photographed whale
-thirteen dates of S01: 10 encounters at 3 days, 4 by unit, 1 by photographed whale
+date, unit (of the recorded codas, else from the field log), units in the field log, whales photographed, also photographed on an earlier listed date
+  2014-04-16 A / A+D / 7 0
+  2014-04-24 J / A+D+J / 8 5
+  2014-04-29 S / S / 3 0
+  2015-03-02 A / A+F+U / 14 3
+  2015-03-19 F+U+N / F+U / 8 6
+  2015-03-26 F+U / F+U / 7 7
+  2015-03-31 F+U / F+U / 7 7
+  2015-04-01 S / S / 3 3
+  2015-04-07 S / R+S / 4 3
+  2015-04-10 J / J+S / 4 4
+  2016-04-24 A / A / 5 4
+  2016-05-12 J / J / 4 3
+  2016-05-13 J / J / 4 4
+  2016-04-12 not named / none / 0 0
+  2018-05-20 A+F+U / A+F+U / 0 0
+  2018-05-23 A / A / 0 0
+  2023-03-04 A / A / 0 0
+  2023-03-07 A / A / 0 0
+  2023-03-10 A / A / 0 0
+  2023-03-13 R / none / 0 0
+  2023-03-15 F+U / F+U / 0 0
+seven development dates: 7 encounters at 3 days, 4 by recorded unit, 2 by any unit in the field log, 2 by photographed whale
+thirteen dates of S01: 10 encounters at 3 days, 4 by recorded unit, 1 by any unit in the field log, 1 by photographed whale
+seven development dates, one left out: 6 of 7 share a unit of the field log with another
+six later dates: 13 different whales photographed, 10 of them also on a development date
 
 page, design, held-out dates, of them with a unit that training holds, unit not named
    endings.md | none | - open question and sensitivity checks
@@ -67,7 +74,7 @@ page, design, held-out dates, of them with a unit that training holds, unit not 
    dive.md | later dates | 7 6 1
    buzz-mean.md | Norway | - 2005 and 2017 pairs; identities not looked up
    two-tags.md | none | - one whale with two tags
-   remote-shortage.md | transfer | 4 4 0
+   remote-shortage.md | transfer | 5 4 0
    stroke-pause.md | leave one date out | 7 5 0
 
 share of tests that say 'found' at .05 with nothing there, by how much of a date's score its unit sets

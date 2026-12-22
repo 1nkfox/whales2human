@@ -38832,7 +38832,7 @@ Needs Python 3.11 or later with NumPy and openpyxl. From the repository root:
 python -s -E experiments/encounter-gap/encounter_gap.py
 ```
 
-It downloads three public tables (about 3 MB) to `data/encounter-gap`, checks their SHA-256 and takes under a minute. Expect output identical to `output.txt`: 630, 96 and 371 dates, 4 groups by unit among the 13 dates of S01.
+It downloads four public tables (about 9 MB) to `data/encounter-gap`, checks their SHA-256 and takes under a minute. Expect output identical to `output.txt`: 630, 96 and 371 dates, and for the 13 dates of S01 4 groups by recorded unit and 1 by field log or photographed whale.
 
 ## Last minute
 

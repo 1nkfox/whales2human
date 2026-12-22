@@ -1,7 +1,7 @@
 """How often do two dates off Dominica hold the same whales, by days between them, and what does that do to a p value?
 
     python -s -E experiments/encounter-gap/encounter_gap.py [DATA_DIR]
-Fetches three public tables into DATA_DIR (default data/encounter-gap) if they are not there and checks their SHA-256.
+Fetches four public tables into DATA_DIR (default data/encounter-gap) if they are not there and checks their SHA-256.
 Prints everything; writes curve.csv beside this file. Python 3.11+, NumPy, openpyxl. About two minutes.
 """
 import collections
@@ -24,15 +24,20 @@ FILES = {  # name: (address, SHA-256)
                 "e51b2361abfebf0857cee7e579634df2d68068fe67d6e52c778bc6ec3283a664"),
     "codas.csv": (RAW + "sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv",
                   "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"),
+    "ipi.xlsx": (RAW + "Predicting-Mesoscale-Movements-of-Sperm-Whale-Units-in-the-Caribbean-Through-Social-Dynamics/"
+                 "547f93d41a4d0c8fc4fa2dc1bd36a9dd1d3aef0c/IPI_dataset.xlsx",
+                 "8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e"),
     "photo.xlsx": ("https://zenodo.org/api/records/4937636/files/Konrad_Sperm_Whale_PhotoID_Dominica_2005_2016.xlsx/content",
                    "10b03068bc973250912de0b312e4845053d4be6cf3f2c62ac65d247fe7d1a30f")}
 BINS = [(1, 1), (2, 3), (4, 7), (8, 14), (15, 30), (31, 75), (300, 9999)]
 SETS = {"seven": "2014-04-16 2014-04-24 2014-04-29 2015-03-02 2015-03-19 2015-03-26 2015-03-31",
         "later": "2015-04-01 2015-04-07 2015-04-10 2016-04-24 2016-05-12 2016-05-13",
         "april16": "2016-04-12", "may": "2018-05-20 2018-05-23", "birth": "2023-07-08",
-        "remote": "2023-03-04 2023-03-07 2023-03-10 2023-03-15"}
+        "remote": "2023-03-04 2023-03-07 2023-03-10 2023-03-13 2023-03-15"}
 SETS = {k: [dt.date.fromisoformat(x) for x in v.split()] for k, v in SETS.items()}
 SETS["ten"] = [d for d in SETS["seven"] + SETS["later"] if d.isoformat() not in ("2014-04-29", "2016-05-12", "2016-05-13")]
+
+LISTENED = {f"CETI23-{n}" for n in (109, 157, 184, 205, 225, 232)}  # dated recordings with a listener, remote-shortage.md
 
 
 def fetch(folder):
@@ -52,8 +57,9 @@ def one(unit):
 
 
 def tables(folder):
-    """{date: units in the field log}, {date: unit of the recorded codas}, {date: whales photographed, no mature males}"""
-    log, codas, photo = (collections.defaultdict(set) for _ in range(3))
+    """{date: units in the field log}, {date: unit of the recorded codas}, {date: whales photographed, no mature males}
+    and {date: units of the remote recordings with a listener}"""
+    log, codas, photo, remote = (collections.defaultdict(set) for _ in range(4))
     with open(folder / "log.csv", newline="") as f:
         for r in csv.DictReader(f):
             for unit, there in r.items():
@@ -70,7 +76,13 @@ def tables(folder):
         r = dict(zip(head, r))
         if str(r["IDN"]).isdigit() and int(r["IDN"]) and r["Class"] != "M":
             photo[dt.date(r["Year"], r["Month"], r["Day"])].add(int(r["IDN"]))
-    return dict(log), dict(codas), dict(photo)
+    for sheet in openpyxl.load_workbook(folder / "ipi.xlsx", read_only=True).worksheets:
+        rows = sheet.iter_rows(values_only=True)
+        head = next(rows)
+        for r in (dict(zip(head, r)) for r in rows):
+            if str(r.get("Name")) in LISTENED:
+                remote[r["Date"].date()].add(one(sheet.title))
+    return dict(log), dict(codas), dict(photo), dict(remote)
 
 
 def curve(name, who, rng, draws=2000):
@@ -108,17 +120,22 @@ def groups(days, together):
     return n
 
 
-def splits(log, codas, photo):
-    unit = lambda d: codas.get(d) or log.get(d, set())
+def splits(log, codas, photo, remote):
+    unit = lambda d: codas.get(d) or remote.get(d) or log.get(d, set())
     share = lambda a, b: bool(unit(a) & unit(b))
-    days = SETS["seven"] + SETS["later"] + SETS["april16"] + SETS["may"]
-    print("\ndate, unit (of the recorded codas, else from the field log), whales photographed, also photographed on an earlier listed date")
+    days = SETS["seven"] + SETS["later"] + SETS["april16"] + SETS["may"] + SETS["remote"]
+    print("\ndate, unit (of the recorded codas, else from the field log), units in the field log, whales photographed, also photographed on an earlier listed date")
     for n, d in enumerate(days):
         old = set().union(*(photo.get(x, set()) for x in days[:n]))
-        print(" ", d, "+".join(sorted(unit(d))) or "not named", len(photo.get(d, ())), len(photo.get(d, set()) & old))
+        print(" ", d, "+".join(sorted(unit(d))) or "not named", "/", "+".join(sorted(log.get(d, ()))) or "none", "/", len(photo.get(d, ())), len(photo.get(d, set()) & old))
     for name, some in (("seven development dates", SETS["seven"]), ("thirteen dates of S01", days[:13])):
         print(f"{name}: {groups(some, lambda a, b: abs((a - b).days) <= 3)} encounters at 3 days,",
-              f"{groups(some, share)} by unit,", f"{groups(some, lambda a, b: bool(photo.get(a, set()) & photo.get(b, set())))} by photographed whale")
+              f"{groups(some, share)} by recorded unit,", *(f"{groups(some, lambda a, b: bool(who.get(a, set()) & who.get(b, set())))} by {what}{end}"
+              for who, what, end in ((log, "any unit in the field log", ","), (photo, "photographed whale", ""))))
+    met = sum(any(log.get(d, set()) & log.get(t, set()) for t in SETS["seven"] if t != d) for d in SETS["seven"])
+    print(f"seven development dates, one left out: {met} of 7 share a unit of the field log with another")
+    known, later = (set().union(*(photo.get(d, set()) for d in SETS[k])) for k in ("seven", "later"))
+    print(f"six later dates: {len(later)} different whales photographed, {len(later & known)} of them also on a development date")
     print("\npage, design, held-out dates, of them with a unit that training holds, unit not named")
     with open(HERE / "pages.csv", newline="") as f:
         for r in csv.DictReader(f):
@@ -141,13 +158,13 @@ def false_alarms(sizes, rho, rng, runs=20000):
 def main():
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/encounter-gap")
     fetch(folder)
-    log, codas, photo = tables(folder)
+    log, codas, photo, remote = tables(folder)
     rng = np.random.default_rng(1)
     rows = [r for name, who in (("unit in the field log", log), ("unit of the recorded codas", codas), ("photographed whale", photo))
             for r in curve(name, who, rng)]
     with open(HERE / "curve.csv", "w", newline="") as f:
         csv.writer(f, lineterminator="\n").writerows([["shared", "from_days", "to_days", "pairs", "share", "low", "high"], *rows])
-    splits(log, codas, photo)
+    splits(log, codas, photo, remote)
     print("\nshare of tests that say 'found' at .05 with nothing there, by how much of a date's score its unit sets")
     for name, sizes in (("14 separate dates", [1] * 14), ("14 dates, 4 repeat one other date each", [2] * 4 + [1] * 6),
                         ("14 dates, 4 repeat the same date", [5] + [1] * 9), ("seven dates as recorded: units 3, 2, 1, 1", [3, 2, 1, 1]),
