@@ -58,7 +58,7 @@ What this page adds to T-1384 is the comparison with random minutes of the same 
 - Touch, sight, faint sounds and single clicks are not covered.
 - A second program sharing no code finds the same 10 and 15 stays and the same 0, 10 and 9.
 
-**Followed up in [#1710](https://github.com/DenisSergeevitch/whales2human/pull/1710).** The count of codas in whole rests, 8 of 10 together and 2 of 15 apart, was [tested over equal time](../current/calling-together.md): +.23, p .19. Longer joint rests can explain much of it.
+**Followed up in [#1710](https://github.com/DenisSergeevitch/whales2human/pull/1710).** The count of codas in whole rests, 8 of 10 together and 2 of 15 apart, was [tested over equal time](calling-together.md): +.23, p .19. Longer joint rests can explain much of it. A coda while coming up did not forecast it either, p .30.
 
 ## What would settle it
 

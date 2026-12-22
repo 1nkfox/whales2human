@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1710 · A call before leaving tells that two whales leave together](calling-together.md) | Within known dates p = .30 (6 of 10 joint rests with a coda, 2 of 15 apart). On four other dates 5 calling rests, none ended together, 4 from one pair. | Longer rests can explain much of the 8 of 10 against 2 of 15 for codas in the whole rest. Use sound through whole rests, and beat "they came up together". |
 | [T-1479 · Encounters open and close with calls of their own](greeting.md) | The first calls are ordinary (Pacific p .24). The last three are of rarer types (p .011, limit .0125, same sign in the Mediterranean), but not without untyped calls (p .045), so that part is open. More repeats at the end (p .0004) did not repeat in the Mediterranean. | Type the untyped calls blind. Look for fewer callers at the end of encounters. |
 | [T-1481 · Calls change on days of magnetic storms](magnetic.md) | Pacific length +0.1% (p .98) and clicks +1.0% (p .86) from quiet to storm on 206 dates. | High latitudes, where storms disturb the field more, are untested. |
 | [T-1404 · The ending of a call follows events](ending-change.md) | No reset or pull by another call (p .32 and .77). A link with the caller's own descent (p .0025) was not established once its earlier movement was removed (r +.09, −.08 to +.27). | Never score after minus before as a forecast. Control the state before the call. |
