@@ -1535,6 +1535,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#621](https://github.com/DenisSergeevitch/whales2human/pull/621). No discovery changed. The [Azores order test](theories/failed/azores-buzz-order.md) lost on later recordings and concerns the same wearer.*
 *Reviewed 2026-12-21 in [#624](https://github.com/DenisSergeevitch/whales2human/pull/624). No discovery changed. The [echo timing test](theories/failed/echo-pace.md) lost on later dives by one whale and has no identified listener.*
 *Reviewed 2026-12-21 in [#629](https://github.com/DenisSergeevitch/whales2human/pull/629). No discovery changed. Adding a buzz to the [layer crossing forecast](theories/failed/layer-pass.md) raised error and reception is unverified.*
+
+2026-12-22 · @weals-theater · [#1110](https://github.com/DenisSergeevitch/whales2human/pull/1110). No discovery changed. [T-1110](theories/failed/coda-1110.md) The buzz update lost to shared history, B’s history and the older flag across four held-out experiments.
+
 *Reviewed 2026-12-21 in [#641](https://github.com/DenisSergeevitch/whales2human/pull/641). No discovery changed. A buzz did not improve the [depth gap forecast for two other whales](theories/failed/third-depth.md) on a later trio.*
 
 2026-12-22 · @weals-theater · [#1109](https://github.com/DenisSergeevitch/whales2human/pull/1109). No discovery changed. [T-1109](theories/failed/coda-1109.md) These are synthetic onsets on reused backgrounds. They cannot establish a timing fault in any natural click or show what another whale heard.

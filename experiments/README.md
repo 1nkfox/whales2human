@@ -27107,6 +27107,28 @@ row (R row names). Both show cue and outcome. The primary then prints
 prevalence, straight projection, base, update and weighted gain. The
 checker prints base and update. No manual decisions. Keep cases local.
 
+## Coda 1110
+
+[When two feeding depths disagree](../theories/failed/coda-1110.md) · [Plan](https://github.com/weals-theater/whales2human/blob/86d6af4bb2a9ec6f0324adbdedb714c9243009f9/experiments/buzz-opposite-plan.md)
+
+Set D to a directory outside the checkout. Manually obtain the following files under D. Both programs verify SHA-256 before decoding the R tables. Original terms apply.
+
+- [S148M](../SOURCES.md#s148m-norwegian-minute-records) · Isojunno 2020 and field teams · CC BY 4.0 · `S148M/Manuscript_mtab_etab.Rd` · `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`.
+- [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) · Wensveen et al. 2025 and 3S-2019-OPS · revision 0a36e4c · `S160W/Supplementary_data.Rdata` · `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`. Article CC BY 4.0. No separate data license assumed. Link only.
+- The [S101T](../SOURCES.md#s101t-paired-tag-times) and [S164F](../SOURCES.md#s164f-double-deployments) cruise reports informed the fixed cutoffs and track list in both programs. No PDF input needed. Their original terms apply.
+
+Tested with Python 3.14.6 in an isolated environment. Use the following commands from the checkout. The R reader may warn that POSIXct and POSIXt lack constructors. We use the underlying numeric Unix seconds and verify consecutive minute grids.
+
+```sh
+python3 -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+python3 -IB experiments/coda_1110.py "$D" --all > "$D/main.log"
+python3 -IB experiments/coda_1110_check.py "$D" --all > "$D/check.log"
+grep -vE '^(track|exclusions)' "$D/main.log" | diff -u - "$D/check.log"
+grep '^equal main' "$D/main.log"
+```
+
+Expect empty diff and `equal main 0.17993205 0.17942589 0.17571120 0.17933212`. Omit --all for summaries or use --cases for primary cases. Track and exclusion lines in the first program show grid coverage and the first reason for dropping a boundary. Counts give mode, group, N, marked, A side, B side, neither and min/max lead in seconds. Case gives mode, group, B tag and boundary row, A tag and boundary row, lead in tenths of seconds, first side, cue and older flags, then four probabilities. These rows are the original table index values. The cue belongs to the minute ending at A's boundary. Probabilities and Brier errors use updated, shared, B history and older order. Equal weights the four experiments equally. Omit gives the three rival errors minus updated after dropping that group.
+
 ## Echo delay and click pace
 
 [T-624](../theories/failed/echo-pace.md) · [Plan and checksums](echo-pace-plan.md)
