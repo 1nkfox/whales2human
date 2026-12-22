@@ -79,7 +79,8 @@ def build(recordings):
                 "y": math.log(new["open"] / b1["open"]),
                 "own": [math.log(b1["open"]), math.log(b1["open"] / b2["open"]),
                         math.log(pause_b), recent, math.log(max(delay, 0.001))],
-                "partner": [math.log(a1["open"] / a2["open"]), math.log(pause_a)]})
+                "partner": [math.log(a1["open"] / a2["open"]), math.log(pause_a)],
+                "match": math.log(a1["open"] / b1["open"])})
     return rows, dict(skipped)
 
 

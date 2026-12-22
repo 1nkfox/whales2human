@@ -31583,7 +31583,7 @@ The two CSV outputs should match the committed files (SHA-256 `71aa89c7…ac60` 
 
 ## T-1264 Partner timing under a matched loss
 
-[Result and limits](../theories/failed/partner-loss-audit.md) · [Plan](partner-loss-plan.md) · [Script](partner-loss.py) · [Output](partner-loss-output.txt)
+[Result and limits](../theories/failed/partner-loss-audit.md) · [Plan](partner-loss-plan.md) · [Script](partner-loss.py) · [Output](partner-loss-output.txt) · Planted effects: [plan](partner-power-plan.md), [script](partner-power.py), [output](partner-power-output.txt)
 
 Needs NumPy and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV.
 
