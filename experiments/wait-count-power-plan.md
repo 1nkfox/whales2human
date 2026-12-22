@@ -116,3 +116,15 @@ correction on seen results, not a second preregistration.
   samples with a rank-deficient training fold; keep them in the original
   denominator and bound passes by treating them all as failures. No
   substitution of a new test, data set or power target.
+
+## Review diagnostic · 2026-12-22
+
+After seeing [the independent recount](https://github.com/DenisSergeevitch/whales2human/pull/1586#pullrequestreview-6466505588),
+check the disputed 6 × 20 arithmetic at β = −0.10 on the original
+fitted noise scale. Use the second reader and direct fits to count passes
+on the exact original draws, then 20,000 additional draws with NumPy
+seed 1586, drawing indices and then noise per trial. Compare the three
+reported 400-trial counts to that run using the expected spread of 400
+trials. This post hoc diagnostic cannot alter the stop or select a design.
+Add binomial Monte Carlo standard errors to the null flags. The plan did
+not specify how to break a tie in total decisions.
