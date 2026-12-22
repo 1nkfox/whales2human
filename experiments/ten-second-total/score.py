@@ -11,12 +11,13 @@ from statistics import mean
 
 records = runpy.run_path(str(Path(__file__).with_name('records.py')))
 S = records['S']
+Mark = records['Mark']
 
 
 @dataclass
 class History:
     anchor: int
-    last: object
+    last: Mark
     a: int
     b: int
 
@@ -84,15 +85,17 @@ def measures(times):
 
 
 def compare(x, y):
-    pre, lead, early, later, edge, trim = measures(x)
+    pre, lead, early, later, _, trim = measures(x)
     base, prior, first, rest, extra, kept = measures(y)
     # If a control starts late, bring its first start forward into second one.
     # This changes its ten-second total only for a first start in (10,11].
-    moved = int(early > 0 and first+rest == 0 and extra > 0)
+    move = early > 0 and first == 0 and rest+extra > 0
+    moved = int(move and rest == 0)
     a, b = early+later, first+rest
     return dict(cue=a, control=b, net=a-b, early=early-first, later=later-rest,
+                cue_first=early, control_first=first,
                 pre=pre-base, lead=lead-prior, mimic=a-b-moved, bound=a-b-extra,
-                trim=trim-kept)
+                trim=trim-kept, move=move)
 
 
 def collect(pieces, audit, details):
@@ -123,13 +126,17 @@ def collect(pieces, audit, details):
             x, y = p.offsets(t), q.offsets(u)
             scores = compare(x, y)
             scores['backed'] = p.backed(t) and q.backed(u)
+            scores['same_piece'] = p is q
+            scores['exact'] = (h.a, h.b) == (k.a, k.b)
+            scores['separate'] = abs(t-u) > 21*S
+            scores['overlap'] = abs(t-u) < 20*S  # positive duration, ignoring endpoint contact
             scores['disjoint'] = all(abs(a-b) >= 10*S for a in (t, u) for b in used)
             if scores['disjoint']:
                 used.extend([t, u])
             if details:
                 print('PAIR', m.day, m.tag, m.rec, m.line, t, u, h.last.line, k.last.line,
                       h.a, k.a, *measures(x), *measures(y), int(scores['backed']),
-                      int(scores['disjoint']))
+                      int(scores['disjoint']), int(scores['same_piece']))
             yield scores
 
 
@@ -147,14 +154,27 @@ def report(panel, rows, audit):
           sum(x['cue'] for x in all_rows), sum(x['control'] for x in all_rows),
           'wins/ties/losses', *(sum((x['net'] > 0)-(x['net'] < 0) == v for x in all_rows)
                                 for v in [1, 0, -1]))
-    print('Equal-date means', {key: round(mean(mean(x[key] for x in g)
-                                               for g in by_day.values()), 6)
-                               for key in all_rows[0] if key not in ('backed', 'disjoint')})
-    for check in ['backed', 'disjoint']:
+    for key in ('cue', 'control', 'net', 'early', 'later', 'pre', 'lead', 'mimic', 'bound', 'trim'):
+        estimate = mean(mean(x[key] for x in g) for g in by_day.values())
+        print(key, 'equal-date', round(estimate, 6), 'sum', sum(x[key] for x in all_rows))
+    print('First-second totals', sum(x['cue_first'] for x in all_rows),
+          sum(x['control_first'] for x in all_rows), 'timing moves', sum(x['move'] for x in all_rows))
+    print('Post hoc history overlap <20 s', sum(x['overlap'] for x in all_rows))
+    for check in ['backed', 'disjoint', 'same_piece', 'exact', 'separate']:
         kept = [[x['net'] for x in g if x[check]] for g in by_day.values()]
         values = [mean(g) for g in kept if g]
         print(check, sum(map(len, kept)), len(values), round(mean(values), 6) if values else None)
     means = {d: mean(x['net'] for x in g) for d, g in by_day.items()}
+    retained = [d for d, g in by_day.items() if any(x['separate'] for x in g)]
+    if retained:
+        print('Before separation on retained dates', sum(len(by_day[d]) for d in retained),
+              round(mean(means[d] for d in retained), 6))
+    print('Post hoc pooled per pair', round(mean(x['net'] for x in all_rows), 6))
+    for minimum in (2, 3):
+        days = [d for d in means if len(by_day[d]) >= minimum]
+        print('Post hoc dates with at least', minimum, 'pairs:', len(days), 'dates,',
+              sum(len(by_day[d]) for d in days), 'pairs,',
+              round(mean(means[d] for d in days), 6) if days else None)
     if len(means) > 1:
         print('Omit date', {d: round(mean(v for k, v in means.items() if k != d), 6)
                             for d in means})
@@ -173,7 +193,9 @@ def run(args):
     if args.details:
         print('PAIR day tag recording A_line cue_us control_us previous_B_line reference_B_line',
               'A_before A_reference',
-              'B_pre10 B_pre1 B_early B_later B_edge B_trim '*2, 'backed disjoint')
+              'cue_pre10 cue_pre1 cue_early cue_later cue_edge cue_trim',
+              'ref_pre10 ref_pre1 ref_early ref_later ref_edge ref_trim',
+              'backed disjoint same_piece')
     for panel in ['S19A', 'S04']:
         rows, audit = defaultdict(list), Counter()
         for (day, tag, rec), pieces in grouped.items():

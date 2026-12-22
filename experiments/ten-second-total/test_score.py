@@ -1,6 +1,8 @@
 """Synthetic boundary and history checks. Run from any directory."""
 
+import hashlib
 import runpy
+import sys
 from decimal import Decimal
 from pathlib import Path
 
@@ -52,7 +54,23 @@ def test_matching():
     assert match(h, endings)[-1].anchor == 30*S
 
 
+def check_recount(path):
+    # Independent calculation from the plan. Only a digest leaves the workspace.
+    records = []
+    for line in path.read_text('utf-8').splitlines():
+        if line.startswith('PAIR 2'):
+            fields = line.split()
+            row = fields[1:9] + fields[11:24] + fields[25:26]
+            records.append(' '.join(row)+'\n')
+    digest = hashlib.sha256(''.join(sorted(records)).encode()).hexdigest()
+    if digest != 'a073b824d1228432ee15ec66b82b04798a6aa392720102dd81d6ec480bf3c029':
+        raise ValueError(f'Recount mismatch, {len(records)} pairs, {digest}')
+    print('Independent count digest matched', len(records), 'pairs')
+
+
 if __name__ == '__main__':
     test_windows()
     test_matching()
     print('Timing, insertion, boundaries, matching and censoring passed')
+    if len(sys.argv) == 2:
+        check_recount(Path(sys.argv[1]))

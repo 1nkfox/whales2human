@@ -34,3 +34,52 @@
    rows fixed and never search for replacement controls. Report both
    panels. These checks diagnose sparse dates and differences between
    comparison windows. They cannot replace the main estimate.
+5. **Review diagnostic.** A further Codex reviewer noticed that when
+   anchors are less than 20 s apart the earlier follow-up can influence
+   the later history. Report the subset with distance over 21 s, along
+   with the unfiltered result on those same dates. This also removes
+   both high singleton dates. [All results](../../theories/current/ten-second-total.md).
+
+## Coverage
+
+Use [S19A](../../SOURCES.md#s19a-retagged-deployment) 3,933 rows.
+Keep 3,080 on the 14 selected tags, including the one with no final
+match. Use the other 853 for screening only. The [S01](../../SOURCES.md#s01-dominica-dialogues)
+join recovers 74, 724 and 40 rows for sections 002, 003 and 004.
+Use the [S04](../../SOURCES.md#s04-may-recordings) sheet and source
+screen from [#33](https://github.com/DenisSergeevitch/whales2human/pull/33).
+Of 30 sheets, three overlapping views, eight with missing roles and
+two with disputed assignments stay out of scoring. The 17 retained
+sheets contain 399 rows. Check all available same-date tags for
+competing wearer credits using complete trains. Arrival gaps in a
+train are distinct from pulse spacing within a click.
+
+| First exclusion or outcome for each A onset | S19A | S04 |
+| --- | ---: | ---: |
+| A onsets on selected views | 1,899 | 171 |
+| Insufficient time on either side | 614 | 61 |
+| Flagged in history or at onset | 63 | 1 |
+| Another A start in the preceding second | 148 | 4 |
+| No recent B start | 481 | 6 |
+| B still calling or ending exactly at cue | 192 | 18 |
+| No matched control | 73 | 12 |
+| Flag in cue follow-up only | 11 | 0 |
+| Flag in control follow-up only | 15 | 0 |
+| Flag in both follow-ups | 0 | 0 |
+| Scored | 302 | 69 |
+
+The [inventory command](../README.md#t-1239-ten-second-totals) prints
+every tag, recording, date, first and last onset in microseconds, row
+and flag counts and scoring status by piece. Times are local to each
+annotation stream. The nominal May audio rate is 60 kHz. Rounding
+the tables to microseconds cannot recover waveform precision.
+No filtering, arrival correction or inference of physiological order.
+The 200 ms exclusion is a stress test only. The envelope of marks
+does not certify continuous observation. Windows with no marks can
+include missed activity and other voices are incompletely annotated.
+
+The main score uses whole dates, with replacement and equal weight,
+sorted draws 250 and 9,750 of 10,000. The 2018 check has just two
+dates. The same physical start can enter multiple windows.
+Neither the number of comparisons nor the number of starts counts
+independent animals.

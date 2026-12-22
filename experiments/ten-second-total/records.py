@@ -2,11 +2,11 @@
 
 import csv
 import hashlib
-from itertools import accumulate, combinations, pairwise
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
+from itertools import accumulate, combinations, pairwise
 from pathlib import Path
 
 import xlrd
@@ -35,8 +35,8 @@ def checked(path, sha):
 
 
 def manifest(name):
-    return {p: h for h, p in (line.split() for line in
-            (MANIFESTS / name).read_text('utf-8').splitlines() if line.strip())}
+    lines = (MANIFESTS / name).read_text('utf-8').splitlines()
+    return {path: sha for sha, path in (line.split() for line in lines if line.strip())}
 
 
 def day_of(year, tag):
@@ -100,7 +100,7 @@ def streams(root, inventory=False):
     rows = list(tag_rows(root))
     volumes = Counter((m.day, m.tag) for m in rows if m.role is not None)
     chosen = {d: min((t for day, t in volumes if d == day), key=lambda t: (-volumes[d, t], t))
-              for d, _ in volumes}
+              for d in {day for day, _ in volumes}}
     sheets = set()
     rows.extend(may_rows(root, sheets))
     # Check disputed identity even against tags or sheets omitted from scoring.
