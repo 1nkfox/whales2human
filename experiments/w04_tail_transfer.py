@@ -26,7 +26,7 @@ HASH = {"dialogues": "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953
         "birth": "a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7"}
 DATES = {"sw106": "2014-04-16", "sw114": "2014-04-24", "sw119": "2014-04-29", "sw061": "2015-03-02",
          "sw078": "2015-03-19", "sw085": "2015-03-26", "sw090": "2015-03-31"}
-SETS = ("natural", "shuffled", "smooth")
+SETS = ("natural", "shuffled", "other", "smooth")
 
 
 def sharp(g):
@@ -105,6 +105,14 @@ def references(rows, rng):
                 if usable(g) and not any(d == a["date"] and all(abs(x - y) < 2 for x, y in zip(g, h))
                                          for d, h in natural):
                     natural.append((a["date"], g))
+    # Intact calls of 7-8 clicks that open differently: a different rhythm, not a merge.
+    other = []
+    for r in rows:
+        g = r["gaps"]
+        if len(g) in (6, 7) and not gated(g) and not any(
+                d == r["date"] and t != r["tag"] and len(g) == len(h) and all(abs(x - y) < 2 for x, y in zip(g, h))
+                for d, t, h in other):
+            other.append((r["date"], r["tag"], g))
     shuffled, even = [], []
     while len(even) < 300:
         g = join(rng.choice(parts)["gaps"], rng.choice(parts)["gaps"], rng.choice(offsets))
@@ -113,7 +121,7 @@ def references(rows, rng):
                 shuffled.append(g)
             if smooth(g):
                 even.append(g)
-    return dict(natural=[g for _, g in natural], shuffled=shuffled, smooth=even)
+    return dict(natural=[g for _, g in natural], other=[g for *_, g in other], shuffled=shuffled, smooth=even)
 
 
 def near(g, lib):
@@ -135,8 +143,8 @@ def limits(ref, lib, n, rng, reps):
 
 def verdict(value, without, lim, lim_without):
     """TRANSFERS, FAILS or UNRESOLVED. The smooth merges never enter: calibration
-    showed that intact calls would clear them only about one time in twelve."""
-    ordinary = ("natural", "shuffled")
+    showed that intact calls would clear them only about one time in twenty."""
+    ordinary = ("natural", "shuffled", "other")
     if value < min(lim[k]["one"] for k in ordinary) and without < min(lim_without[k]["five"] for k in ordinary):
         return "TRANSFERS"
     elif value >= min(lim[k]["five"] for k in ordinary):
@@ -210,16 +218,13 @@ def main():
         # Known development calls scored against the other dates' library.
         own = [near(r["gaps"], [k for k in lib if k["date"] != r["date"]]) for r in lib]
         print("development calls against other dates, median", round(median(own), 3))
-        other = [r["gaps"] for r in rows if 7 <= len(r["gaps"]) + 1 <= 8 and not gated(r["gaps"])]
-        print("ordinary 7-8 click calls with other openings, median", round(median(near(g, lib) for g in other), 3),
-              "on", len(other), "views")
         every = {k: [near(g, lib) for g in ref[k]] for k in SETS}
         for n in (12, 10):
             lim = limits(ref, lib, n, rng, a.reps)
             for k in SETS:
                 print(f"n={n} {k:9s} 1/5/50%: {lim[k]['one']:.3f} {lim[k]['five']:.3f} {lim[k]['mid']:.3f}")
-            low = min(lim[k]["one"] for k in SETS[:2])
-            five = min(lim[k]["five"] for k in SETS[:2])
+            low = min(lim[k]["one"] for k in SETS[:3])
+            five = min(lim[k]["five"] for k in SETS[:3])
             for share in (0, .25, .5, 1):
                 k = round(share * n)
                 v = [median(rng.sample(own, n - k) + rng.sample(every["natural"], k)) for _ in range(a.reps)]

@@ -24,12 +24,12 @@ W04 outcomes in all three groups are published and known. **When this plan was c
 
 For each new sharp seven, take the largest absolute log ratio of gaps 4–6 to a library call, and keep the nearest of the 30. **T** is the median over the group.
 
-References are merges made from S01 calls: *natural*, neighboring calls of different roles at their real offset, and *shuffled*, calls and offsets drawn at random. Both must pass as sharp sevens. For each, draw 2,000 sets of the group's size.
+References are merges made from S01 calls: *natural*, neighboring calls of different roles at their real offset, and *shuffled*, calls and offsets drawn at random. Both must pass as sharp sevens. A third reference, *other*, is 70 intact S01 calls of 7–8 clicks that open differently. It asks whether any regular call would fit the library. For each, draw 2,000 sets of the group's size.
 
 **Verdict, for each group separately.**
 
-- **TRANSFERS**: T is below the 1st percentile of both references, and below the 5th percentile of both after leaving out the date whose removal hurts most.
-- **FAILS**: T is at or above the lower 5th percentile.
+- **TRANSFERS**: T is below the 1st percentile of all three references, and below the 5th percentile of all three after leaving out the date whose removal hurts most.
+- **FAILS**: T is at or above the lowest 5th percentile. This would mean a different rhythm. It would not by itself show merging, so then compare T with the two merged references.
 - **UNRESOLVED**: anything else.
 
 The primary group decides. Birth is one date, so its second condition is the same as its first and its verdict stays descriptive. Stop if the sharp and mild counts differ from the published 8/24 and 11/712, 4/11 and 6/271, 10/22 and 7/607.
@@ -40,14 +40,16 @@ Calibrated on S01 only. Development calls scored against the other dates' librar
 
 | Natural merges among 12 | Below the 1% limit | At or above the 5% limit |
 | ---: | ---: | ---: |
-| 0 | 1.000 | .000 |
-| 3 | .991 | .000 |
-| 6 | .684 | .120 |
-| 12 | .006 | .955 |
+| 0 | .954 | .004 |
+| 3 | .533 | .204 |
+| 6 | .037 | .879 |
+| 12 | .000 | 1.000 |
 
-So it can reject "all are merges". It **cannot** tell none from a quarter, and half would usually pass.
+For the ten birth calls the first row is .897 and .018. So half merges would rarely pass, while a quarter would pass about every second time.
 
-**A control that we do not use as a gate.** Merges selected to slow smoothly are close to the library too (median .13). Intact calls would clear their 5th percentile only 8% of the time with 12 cases, so the comparison is printed and decides nothing. Selective merging stays open whatever the result.
+**Change before any new data.** The first version of this plan (`2b9af3c16`) had only the merged references. Ordinary calls with other openings lie at a median of .30 from the library, just inside its 1% limit, so almost any regular call could have passed. We added *other* before downloading the scored files.
+
+**A control that we do not use as a gate.** Merges selected to slow smoothly are close to the library too (median .13). Intact calls would clear their 5th percentile only about 5% of the time with 12 cases, so the comparison is printed and decides nothing. Selective merging stays open whatever the result.
 
 Report every call, including those that do not fit. Recount T, the baselines and the references with a second script.
 
