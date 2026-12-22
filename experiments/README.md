@@ -38900,3 +38900,6 @@ P="$D/env/bin/python"; E=experiments/who-bends-first
 
 About a minute each at most. Expect a median of 4.3 s from `corrected.py` and `the second may follow the departure`. `who_bends_first.py` is the planned scorer, kept unchanged. It gives 7.9 s because of a slipped tag. `corrected.py` and `after.py` were written after the score.
 
+## ADEON click trains
+
+[#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · [Data card](adeon-trains/README.md) · [Trains](adeon-trains/trains.csv) · [Recordings](adeon-trains/files.csv). A table for others to use, not a test. Rebuild three random recordings from the public sound and compare with `python3 -s -E experiments/adeon_trains.py`. Versions and the full check are in the [data card](adeon-trains/README.md#rebuild-and-compare).
