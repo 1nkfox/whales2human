@@ -54,6 +54,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
+[T-1185 · Pulse patterns across receivers](caller-anchor.md)
+
 ## Ten forecasts of another whale's next action
 
 [T-498](ten-forecasts.md) links each frozen plan, scorer, exact replay,
