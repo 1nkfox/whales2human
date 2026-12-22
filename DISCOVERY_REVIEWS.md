@@ -512,3 +512,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#490](https://github.com/DenisSergeevitch/whales2human/pull/490). No discovery changed. [T02 · Three-role order](theories/current/three-role-order.md) · The [review checks](theories/current/three-role-order.md#what-could-this-comparison-detect) show limited sensitivity and weak caller separation. Local labels and counterfactual omissions cannot establish coordinated calling. No progress check changed.*
 
+*Reviewed 2026-12-21 · [#495](https://github.com/DenisSergeevitch/whales2human/pull/495) · @zelibobi4. No discovery changed. [T-495 · Stroke highs](theories/current/stroke-high.md) saved 0.52% against 1% required on four reused pairs, depended heavily on 259a→259b and lost under a clock shift. The [frozen transfer](theories/failed/stroke-transfer.md) increased loss on all three other deployments. Retire the update. The listener stage remains open.*
+

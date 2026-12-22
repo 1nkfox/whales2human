@@ -9754,3 +9754,62 @@ constraints cannot lower a minimum. Details print every omission,
 including ties. Synthetic single-source bounds are zero on both
 dates and alternating emitters give 18.498 and 18.489 m.
 
+## Stroke highs
+
+[Question and result](../theories/current/stroke-high.md) ·
+[Plan and subsequent checks](stroke-high-plan.md) ·
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) ·
+[S164F](../SOURCES.md#s164f-double-deployments).
+
+Run from the root with Python 3.12 (tested 3.12.16). Keep the input
+and the per-case output outside the checkout.
+
+```sh
+D=$(mktemp -d)
+f=Supplementary_data.Rdata
+curl -fLsS "https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/$f" -o "$D/$f"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -I -m pip install rdata==1.1.0 numpy==2.3.5 pandas==3.1.2 xarray==2026.12.0
+"$P" -I experiments/stroke_high.py "$D/$f" --cases > "$D/scores.txt"
+"$P" -I experiments/stroke_high_check.py "$D/$f" "$D/scores.txt"
+```
+
+Both programs check the SHA-256. The rdata time-class warnings are
+expected. Times are numeric epoch seconds, with a checked 60 s cadence.
+The only manual choice of tags is recorded in the plan. Look for 25/122
+vs 235/1,372 and mean C .425013 vs F .422797 in scores.txt. The case
+table lists the A and B row names (ar and br), lag in seconds, start
+indicator, earlier high, non-increasing last stroke count flag, target,
+probabilities, cue propensity q and gain. The checker should match 1,494
+rows and bound savings near .002652. Omit --cases for summaries only.
+
+## Stroke transfer
+
+[Failed transfer](../theories/failed/stroke-transfer.md) ·
+[Frozen plan](stroke-transfer-plan.md) · [2019 direction check](../theories/current/stroke-high.md#direction-check-after-review).
+
+Run the [stroke highs commands](#stroke-highs) above with --cases. Keep the
+same shell, D, P and f. Add [S148M](../SOURCES.md#s148m-norwegian-minute-records)
+from Isojunno and the 3S teams. No manual joins or sensor files are needed.
+
+```sh
+g=Manuscript_mtab_etab.Rd
+curl -fLsS --retry 2 "https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/$g" -o "$D/$g"
+"$P" -I -m pip install scipy==1.17.0
+"$P" -I experiments/stroke_transfer.py "$D/$f" "$D/$g" --cases > "$D/transfer.txt"
+"$P" -I experiments/stroke_refit.py "$D/$f" "$D/$g" "$D/scores.txt" "$D/transfer.txt"
+```
+
+[Transfer](stroke_transfer.py) checks both hashes, audits 2019, prints
+the primary and reverse-cycle funnels, checks 1,375 primary links forward
+from A and reports C .433585 vs F .436843. The final CSV uses the
+columns above for all primary decisions. The 'pair' field denotes an
+entire deployment group, including the 2005 trio. In the direction
+breakdowns each nested list gives [highs, decisions] for each observed
+flag in ascending order. The primary table labels both flags explicitly.
+The [BFGS check](stroke_refit.py) independently rebuilds features and
+refits C and q from row locators. Expect differences below 1e-6 for
+both archives, mean 2019 saving +.000345 without 259a as donor, and
+transfer saving −.003259. The old and new tables share no deployments.
+

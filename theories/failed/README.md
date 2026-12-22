@@ -179,5 +179,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-442 · Feeding buzzes at similar depths](buzz-layer.md) | The cue recovered only part of the error added by the paired model. No reliable gain over B alone. Local timing shifts gave 50.47 joint positives against 56 observed in 2019 and 5.38 against 5 earlier. | Measure arrivals and prey within comparable dives. |
 | [T-471 · Raise the chance of an ending after another buzz ends](buzz-history.md) | Brier error rose on both supported dates. Every positive fraction of remaining probability lost. | Test synchronized arrivals against prior movement on new pairs. |
 | [T-297 · Receiver separation](receiver-bound.md) | Neither day forced over 3 m after one omission under the planned clock. On 119 only two of 74 omissions brought the result to 3 m or less. | Calibrate clock rate changes independently. |
+| [T-495 · A new buzz predicts a stroke high](stroke-transfer.md) | The inconclusive 2019 gain reversed on all three earlier deployments. Every positive weight on this fixed adjustment increases loss in each group. | Test individual stroke timing against confirmed arrivals and prior movement. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
