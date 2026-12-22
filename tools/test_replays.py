@@ -2,11 +2,12 @@
 
 import runpy
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 
-guide_errors = runpy.run_path(str(Path(__file__).with_name("check_replays.py")))[
-    "guide_errors"
-]
+checker = runpy.run_path(str(Path(__file__).with_name("check_replays.py")))
+guide_errors = checker["guide_errors"]
 GUIDE = """## Spectral entry test
 ```sh
 python3 -I experiments/spectral_entry.py
@@ -21,6 +22,31 @@ FILES = {
     "experiments/paired_opening.py",
     "experiments/waveforms.py",
 }
+
+
+class TestSources(unittest.TestCase):
+    ledger = "## S-AZORES-ECHO Surface returns\n## S-AZORES-ECHO Foraging clicks\n"
+
+    def test_strict_reports_duplicate_with_multiple_hyphens(self):
+        with self.assertRaisesRegex(SystemExit, "S-AZORES-ECHO"):
+            checker["check_sources"](self.ledger)
+
+    def test_base_allows_existing_count_but_not_another_copy(self):
+        with redirect_stdout(StringIO()) as output:
+            checker["check_sources"](self.ledger, self.ledger)
+        self.assertIn("S-AZORES-ECHO", output.getvalue())
+        with self.assertRaisesRegex(SystemExit, "S-AZORES-ECHO"):
+            checker["check_sources"](self.ledger + "## S-AZORES-ECHO\n", self.ledger)
+        checker["check_sources"]("## S-AZORES-ECHO\n", self.ledger)
+
+    def test_fixing_one_duplicate_cannot_hide_a_different_one(self):
+        for key in ("S01", "SP1", "S-LR", "S-Schulz-2008"):
+            with self.subTest(key=key), self.assertRaisesRegex(SystemExit, key):
+                checker["check_sources"](f"## {key} First\n## {key}\n", self.ledger)
+
+    def test_missing_ids_fail_even_with_base(self):
+        with self.assertRaisesRegex(SystemExit, "Missing"):
+            checker["check_sources"]("## Use log\n## Adding credit\n", self.ledger)
 
 
 class TestGuide(unittest.TestCase):

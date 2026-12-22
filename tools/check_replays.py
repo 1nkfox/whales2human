@@ -4,6 +4,7 @@ import argparse
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,14 +91,33 @@ def guide_errors(text, files=None):
     return errors | {"Missing command under " + s for s in needed}
 
 
-def check(guide, base):
-    ids = re.findall(
-        r"^## (S(?:[0-9]+[A-Z]*|-[A-Z0-9]+)) ",
-        (ROOT / "SOURCES.md").read_text(),
-        re.MULTILINE,
+def source_counts(text):
+    # Same heading format as tools/cards.py. Keep counts so a third copy
+    # of an already duplicated ID cannot slip through the base comparison.
+    return Counter(
+        re.findall(r"^## ([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)*)(?= |$)", text, re.MULTILINE)
     )
-    if not ids or len(ids) != len(set(ids)):
-        raise SystemExit("Missing or repeated source IDs in SOURCES.md")
+
+
+def check_sources(text, baseline=""):
+    current = source_counts(text)
+    if not current:
+        raise SystemExit("Missing source IDs in SOURCES.md")
+    previous = source_counts(baseline)
+    errors = []
+    for key, count in sorted(current.items()):
+        if count < 2:
+            continue
+        message = f"Repeated source ID {key} in SOURCES.md ({count} headings)"
+        if count > previous[key]:
+            errors.append(message)
+        else:
+            print("Already present on base:", message)
+    if errors:
+        raise SystemExit("\n".join(errors))
+
+
+def check(guide, base):
     for name, expected in EXPECTED.items():
         out = subprocess.check_output(
             [sys.executable, "-I", str(ROOT / "experiments" / name)],
@@ -124,6 +144,12 @@ def check(guide, base):
     if problems:
         raise SystemExit("\n".join(sorted(problems)))
     print("No new guide errors" if base else "Guide OK")
+    baseline = ""
+    if base:
+        baseline = subprocess.check_output(
+            ["git", "show", f"{base}:SOURCES.md"], cwd=ROOT, text=True
+        )
+    check_sources((ROOT / "SOURCES.md").read_text(), baseline)
 
 
 if __name__ == "__main__":

@@ -22,8 +22,8 @@ checker targets the current guide conventions, not general Markdown.
 Strict mode correctly fails on the interleaved guide at 2512cb3. To verify
 the original independent repair, save just the public guide text from
 [the #136 revision](https://github.com/vezmenov/whales2human/blob/cee2d24b568d7d443ce36eaaa92e20f7bdc6fdb3/experiments/README.md)
-outside the checkout and pass its path to --guide. Expect three successful
-summaries and Guide OK. Only the guide text is read from #136.
+outside the checkout and pass its path to --guide. Only the guide text
+is read from #136. The source check still reads the local ledger.
 
 The pull_request job uses Python 3.12 and the first parent of the test
 merge as its base. Existing guide messages remain visible. New messages
@@ -39,20 +39,38 @@ the manual review and isolated original-file replay in REVIEW.md.
 python3 -I tools/check_replays.py --base origin/main
 ```
 
-The command rejects duplicate source headings (numeric IDs with optional
-uppercase suffixes and hyphenated IDs such as S-LR) in SOURCES.md. It cannot resolve aliases or conflicts across
-unmerged branches.
+## Repeated source IDs
+
+The checker counts the first token of each level-two heading in
+[SOURCES.md](../SOURCES.md) using the heading format from
+[the card helper](../tools/cards.py). An ID begins with an uppercase
+letter, followed by uppercase letters or digits and any number of
+hyphenated alphanumeric parts. Examples include S01, SP1, S-Schulz-2008
+and S-AZORES-ECHO. A ledger with no recognised IDs fails in both modes.
+
+Without `--base`, any repeated ID fails. With `--base`, the checker
+prints existing duplicates and fails when the count for a repeated ID
+exceeds its count on the base. For example, two S-AZORES-ECHO headings
+on both sides give a warning. A third heading fails, as does a newly
+duplicated ID even if another duplicate disappears. Removing one of
+the two headings clears the warning.
+
+Only counts are compared. A change to a credit under the same ID still
+requires manual review. The checker cannot resolve aliases or conflicts
+across unmerged branches.
 
 ## Check against the updated guide
 
 After #136 merged, the guide at 9fd51e0 still had bare commands in
 Positive control and Voice marker audit. This PR puts both command
-sequences in shell blocks. It also checks the script path in an inline
+sequences in shell blocks. The T-1278 command also needs a closing fence
+before the heading for T-1264. The checker verifies the script path in an inline
 example such as the WhAM details command without treating that example
 as an unfenced shell block. This includes commands wrapped across two lines. Inline examples cannot satisfy the two
 required section checks.
 
-The optional guide tests use `python3 -I tools/test_replays.py`. The strict
-check on this branch should print three successful summaries and
-`Guide OK`. It reads the examples as text and runs only the three
-summary scripts listed in the checker.
+Run the optional tests with `python3 -I tools/test_replays.py`.
+On the reviewed branch the three summaries and guide pass. The strict
+command then reports the two S-AZORES-ECHO headings and exits with an
+error while both are present. The base comparison above passes when
+that duplicate is inherited and there are no other regressions.
