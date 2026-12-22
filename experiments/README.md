@@ -26344,6 +26344,21 @@ omission means. Panel lines list earlier, May 20 and May 23
 in order. All 17 fail at least once. Expect four checked panels
 of 14 dates for two outcomes under both row policies.
 
+## T-1127 Channel permutations and phase ambiguity
+
+[Report](../theories/failed/coda-1127.md) · [Plan](array-permutation-plan.md). [S08](../SOURCES.md#s08-hawaiian-array) by NOAA PIFSC HICEAS 2017. Use five nominal distance configurations from pacific_arrival.py under the archive attribution guidance. [S09](../SOURCES.md#s09-whalesonic) by Rychen et al., WhaleSonic, ETH Zurich, CC BY 4.0. Use the nominal array model in #68 at .50 m and its .40 m sensitivity. Only simulated directions and arrivals. No audio. Keep inputs outside Git. No source files redistributed.
+
+Use Python 3.14 and NumPy 2.5.5. No external files required. From the repository root run
+
+```sh
+python -B experiments/coda_1127.py
+python -B experiments/coda_1127_check.py
+```
+
+Expect 75/75 line swaps, six abstentions per tetrahedron without direction and six correct with direction. Held angular errors in 10, 10+17 and 10+10.5 kHz order are 105, 0, 0 and 126, 0, 0. The check shares the geometry and grid generator. It fits the line by matrix least squares, recovers a direction vector on the tetrahedron and computes all six phase discrepancies through a coherent sum. All printed residual examples, ties and counts agree.
+
+The five nominal distance rows are embedded in both scripts. The repository references are [pacific_arrival.py](pacific_arrival.py) SHA-256 54a36d1042ace10a1a80e9013d173ef9c4a83b3792b3b8caf8984e9ab43ff920 and [s09_order_reversal.py](s09_order_reversal.py) SHA-256 28169b2b6785a5f1799d68d3787730f4eeb790be105a17f970ce2c2de1347b5a. The simulation does not execute them.
+
 ## One pulse on a straight array
 
 [T-960](../theories/failed/array-chord.md) · Run `python3 -IB experiments/array_chord.py` with Python 3.11+ and the standard library. Use the four lags and weak rival from the [file 005 table](../theories/failed/vertical-order.md#try-one-file), [S06](../SOURCES.md#s06-depth-and-posture). No waveform download or manual input. Expect 1,327.80 → 726.17 → 667.44 m/s at 72 kHz with 1 ms allowance. At 1,400 m/s expect minimum allowances of 2.553571 and 2.546627 ms. The alternate’s strict bound is 2381/384 ms.
