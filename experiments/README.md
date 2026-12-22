@@ -6442,3 +6442,22 @@ python3 -I experiments/check_phase_witness.py "$D/witness.tsv" "$D/other.tsv"
 
 Expect 37 B pairs, 17 matched A prefixes and 16 full recoveries. The first log lists every failure by row, counts by recording, clock perturbations, controls and mean absolute errors in ms. Both headerless tables give left and right B rows, k, left A row and j, left sign, right local A row and j, right sign, matched A flag, full match flag and left and right next B gaps in ns. Rows count the header and click indices start at one. Positive means late. NA means the right local gate failed or the following mark was unavailable. Optionally pass the [#242 pairs.txt file](https://github.com/weals-theater/whales2human/blob/717942eee96888c376759d7b9f6ca59cef028a72/experiments/README.md#one-more-mark) as the third argument to check_phase_witness.py to check all B keys and continuation flags.
 
+## Signed turns
+
+[T-309](../theories/failed/turn-sign.md) predicts the signed change in
+heading over five seconds. Use the [vertical gap setup](#vertical-gap)
+with Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0. Keep the S01 file
+at `$D/S01/sperm-whale-dialogues.csv`, all 12 manually obtained S06
+`prh10.mat` files under `$D/S06` and S19A at `$D/Assayag/roles.csv`.
+The T-49 loader verifies their hashes.
+
+```sh
+"$D/gap-env/bin/python" -I experiments/turn_sign.py "$D" --details --check
+```
+
+Expect 31 cases, 29 active. The equal-date absolute circular error is
+9.304583° against 9.054200° for repeating the previous change and
+7.771335° for holding course. The 576 shifts include 144 ties and
+no improvement. See the [plan](turn-sign-plan.md) and
+[checks before and after scoring](turn-sign-checks.md).
+
