@@ -25141,6 +25141,16 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Gulf wear limits
+
+[T-1001](../theories/failed/gulf-wear-limits.md) · [script](wear_limits.py) · Python 3.14.6, standard library. Get [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt through the supplement, outside the checkout. The script checks SHA-256. Verify local starts and ends in [Madsen Table I](../SOURCES.md#s400m-air-gun-timing). Other constants are [secondary readings](../SOURCES.md#s180c-gulf-clocks) from #180. No image measurement required.
+
+~~~sh
+python3 -I experiments/wear_limits.py "$D/clall.txt"
+~~~
+
+Starts and latest feasible origins are minutes from local midnight. Last minus off and span minus duration are in minutes. Buffer columns give distinct times and occupied minutes beyond the end plus the indicated allowance, first for all marks, then over 100 m, over 200 m and over 100 m without the last occupied deep hour. Expect 165a at 966 min with buffer 15 to give 3774/33 three times then 0/0. At 815 min all four are 0/0. Bound lines minimize missed times and affected minutes separately with the same allowance on **each** edge. Expect 3774 and 33 without trimming, 0 and 0 after. The final pass means detection of the predicted conflict.
+
 ## Locating one hidden mark
 
 [T-994](../theories/current/hidden-position.md) · [Initial plan](hidden-position-plan.md)

@@ -889,6 +889,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#985](https://github.com/DenisSergeevitch/whales2human/pull/985) | [T-985](theories/failed/coda-ensemble.md) | Use dates, first six gaps, counts where given and Pacific location filter in [Sharma et al. S01](#s01-dominica-dialogues), [Hersh et al. S02](#s02-pacific-codas), [Beguš S03](#s03-galapagos-codas), [Hersh et al. S782M](#s782m-mediterranean-dialects) and [Vachon et al. S28V](#s28v-caribbean-repertoires). Score predictive distributions from matched calls. No rows included. |
 | 2026-12-21 | @weals-theater · [#988](https://github.com/DenisSergeevitch/whales2human/pull/988) | T02 · [May arrival order](theories/current/may-arrival-order.md) | Reused [S04](#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber and Diamant (2025). Used 27 first sheets and corresponding mono recordings for timing bounds and three-click energy checks. Rechecked all offsets and shifted controls. [Added delayed copies](experiments/may-arrival-echo.md) to the same audio in memory for a synthetic sensitivity check. No mixes distributed. Three overlapping sw140b sheets only screen duplicates. [Inputs and commands](experiments/README.md#may-arrival-order). Original folder terms apply. No source files included. |
 | 2026-12-21 | @weals-theater · [#992](https://github.com/DenisSergeevitch/whales2human/pull/992) | [T-992](theories/current/cue-envelope.md) | [Assayag et al. S19A](#s19a-retagged-deployment) timing, roles, IPI and [Beguš et al. S58B](#s58b-spectral-labels) automatic and hand codes for training. [Gubnitsky et al. S04](#s04-may-recordings) May worksheet timings for bounds. [Beguš S03](#s03-galapagos-codas) automatic five-click code frequencies for sensitivity. [Mevorach et al. S120](#s120-dominica-pulse-intervals) header audit. Pinned inputs, no source rows distributed. |
+| 2026-12-21 | @weals-theater · [#1001](https://github.com/DenisSergeevitch/whales2human/pull/1001) | [T-1001](theories/failed/gulf-wear-limits.md) | [S429C](#s429c-click-times-of-tagged-sperm-whales) sss and z vs [S400M](#s400m-air-gun-timing) wear times, [S180C](#s180c-gulf-clocks) alternative origins and the first 165a period in [S174G](#s174g-gulf-trio) via #180. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2872,6 +2873,8 @@ distribution terms. Individual facts only. ID follows
 
 The competing time for 254a comes from the reading of Jessica Ward et al. (2012), [Passive acoustic density estimation of sperm whales in the Tongue of the Ocean, Bahamas](https://doi.org/10.1111/j.1748-7692.2011.00560.x), Table 1, in [#180](https://github.com/DenisSergeevitch/whales2human/pull/180) and [#400](https://github.com/DenisSergeevitch/whales2human/pull/400) by @vezmenov. Secondary citation for the Gulf times. Compare [Miller et al., Table 1](https://www.marinebioacoustics.com/files/2009/Miller_et_al_2009.pdf#page=4) in [S174G](#s174g-gulf-trio). No Bahamas data used. Publisher terms apply.
 
+[T-1001](theories/failed/gulf-wear-limits.md) uses Ward Table 1 starts of 16:06 and 11:09 as reported by @vezmenov in [#180](https://github.com/DenisSergeevitch/whales2human/pull/180). The first black mark near 19:14 for sw03_165a in Hildebrand et al. Figure 8 is also [the reading in #180](https://github.com/vezmenov/whales2human/blob/a1290bc4f1737efcd4d23120afeb696c915b34c9/theories/failed/gulf-click-clock.md#can-these-periods-share-a-clock). Both are secondary readings. No Bahamas data used.
+
 ## S187D Aspect of coda clicks
 
 **Tyler M. Schulz, Hal Whitehead and Luke Rendell**. [Off-axis effects on
@@ -3458,6 +3461,8 @@ uses detection times and tag codes on the same ten deployments as
 [#509](https://github.com/Waland2/whales2human/blob/ec87e784771ac92645f314f6af04aee2b113fd36/SOURCES.md#s509c-search-pace-and-surface-time)
 (S509C there). Retain the ID from [#429](https://github.com/DenisSergeevitch/whales2human/pull/429).
 The click data and S06 traces can share sensor errors.
+
+[T-1001](theories/failed/gulf-wear-limits.md) uses sw03_165a/b and sw02_254a/b/c. Credit the SWSS field, DTAG and annotation teams. See [#996](https://github.com/DenisSergeevitch/whales2human/pull/996) for previous use on the trio. Terms unclear. No source rows redistributed.
 
 ## S547P Pair selection
 
@@ -5131,6 +5136,8 @@ SHA-256 `323a3a9731fb1e4b5b35eafd8b5f6342d12f7e4aee646a7c897f9a7e6c081d13`.
 Check reported 254a times against [S174G](#s174g-gulf-trio).
 Same SWSS encounter. Publisher terms apply. No separate data
 license identified. Link only.
+
+[T-1001](theories/failed/gulf-wear-limits.md) uses the June 2003 and September 2002 local tag-on and tag-off times in [Table I, page 3 of the author copy](https://www.marinebioacoustics.com/files/2006/Madsen_et_al_2006b.pdf#page=3). See [#400](https://github.com/DenisSergeevitch/whales2human/pull/400). Publisher terms apply.
 
 ## S590Z Dominica feeding buzzes
 
