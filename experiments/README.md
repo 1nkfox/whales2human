@@ -10276,6 +10276,27 @@ and one transfer case. Primary mean errors (repeat/baseline/full):
 .034541/.037825/.035491. The direct Decimal recount matches every
 primary row set. No manual labels or unscored cases treated as silence.
 
+## T-401 Norwegian paired-tag separation audit
+
+[Plan](norway-pair-separation-plan.md) - [Results](../theories/failed/norway-pair-separation.md)
+
+Save the five primary inputs (and optionally [S299R](../SOURCES.md#s299r-regular-search-trains) and the Wensveen et al. 2025 open-access PDF) in a local directory `$D` outside the repository:
+- [S148M](../SOURCES.md#s148m-norwegian-minute-records) `Manuscript_mtab_etab.Rd` (SHA-256 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`)
+- [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) `Supplementary_data.Rdata` (SHA-256 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`)
+- [S101T](../SOURCES.md#s101t-paired-tag-times) `TNO-2018-R10958.pdf` (SHA-256 `1a3e36322a4ab6c0104925e7a4bc829a7347bf060e8b95fb05a7310462c50889`)
+- [S164F](../SOURCES.md#s164f-double-deployments) `3s2019_report.pdf` (SHA-256 `204ab773f3a29f212563e7c801afc54b4640a433c03f39f147d762a3b3a0ec07`)
+- [S95T](../SOURCES.md#s95t-norway-deployment-clocks) `teloni_et_al_2008a.pdf` (SHA-256 `2ff54b9186b8a87b1600a0ccba0c48468d2ebc3167c266f7e14f37c262860d5f`)
+- Optional [S299R](../SOURCES.md#s299r-regular-search-trains) `Supplement_data.csv` (SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`)
+- Optional [Wensveen et al. (2025) PDF](../SOURCES.md#s160w-norway-2019-paired-tags) `Wensveen_2025.pdf` (SHA-256 `79b7477fa872103c6572354977cbdf8e1d91480e5de35b80b6b72685c80d3002`)
+
+From the repository root in a Python 3.11+ environment with `numpy`, `pandas`, `scipy`, `rdata`, and `pypdf`, run:
+
+```sh
+python3 -I experiments/norway_pair_separation.py   --s148m "$D/Manuscript_mtab_etab.Rd"   --s160w "$D/Supplementary_data.Rdata"   --s101t-pdf "$D/TNO-2018-R10958.pdf"   --s164f-pdf "$D/3s2019_report.pdf"   --s95t-pdf "$D/teloni_et_al_2008a.pdf"   --s299r "$D/Supplement_data.csv"   --wensveen-pdf "$D/Wensveen_2025.pdf"   --details
+```
+
+The script verifies all input SHA-256 digests, parses Table 1 (`S95T`), Table 3.7 (`S101T`), and Table 3.8 (`S164F`) directly from the local PDFs at runtime (zero coordinates embedded in code or history), asserts exact parity with merged [T-174](gulf_ascent.py) (`0.156799 -> 0.153353`) and [T-179](repeated_buzz.py) (`0.372745 -> 0.374465`), and asserts zero violations on both same-whale controls (`248a/b`, `250a/b`) under direct window-guaranteed triangle-inequality bounds. Expected key outputs: 2017 exposure max `SPLmax`/`SELmax` gaps `+48.3/+40.4` (`182 MPAS`), `+47.9/+47.2` (`182 CAS`), `+40.4/+41.3` (`182 HPAS`), `+42.1/+40.2` (`186 HPAS`), `+49.4/+53.1 dB` (`186 CAS`); `S299R` model-reconstructed mutual-nearest Baseline onset separations `5.32 / 15.92 / 22.79 km` (`n = 45`, `<= 5 s` `14.81 km`) on `182a/b` and `40.36 / 47.50 / 54.13 km` (`n = 76`, `<= 5 s` `47.60 km`) on `186a/b`, and non-BP `51.29-64.02 km` / `64.46-65.16 km`; 2019 direct `SL_hrange_min` window-guaranteed bounds `22.86/23.56 km` (`244a/245a`) and `5.28 km` (`255b/c`, nearest `5.55 km`); unique-whale cross-day surrogates `5/71 >= 0.80` (`q95 = +0.8155`, max `+0.8893`); T-174 LOO mean gains `+0.003446` (all 4), `+0.001824` (omit 244), `+0.000441` (omit 259), `+0.003920` (omit 241), `+0.005316` (omit 255); T-179 `C - F` gains `-0.001720` (all 4), `-0.003990` (omit 244), `+0.001358` (omit 259), `-0.002330` (omit 241), `-0.001920` (omit 255). Track-map checks (`S101T` Figs 2.1, 3.4, 3.5; `S164F` Figs 3.5, 3.7, 3.12, 3.14) are manual visual inspections of the published cruise reports.
+
 ## T-377 Rate direction
 
 [Plan](rate-direction-plan.md) · [Results](../theories/failed/rate-direction.md)

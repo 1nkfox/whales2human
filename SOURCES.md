@@ -730,6 +730,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @TeaOwl [#350](https://github.com/DenisSergeevitch/whales2human/pull/350) | [T-350 Search endings](theories/current/search-stop.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison). Reuse [#299](https://github.com/DenisSergeevitch/whales2human/pull/299) clocks and train boundaries on the two July 2017 pairs. Check previous activity and onset labels on eleven other tags. |
 | 2026-12-21 | @9yocat-rgb · [#385](https://github.com/DenisSergeevitch/whales2human/pull/385) | [T-385](theories/failed/buzz-arrival.md) | [S299R](#s299r-regular-search-trains) for search histories, endings and path estimates. Reuse [S101T](#s101t-paired-tag-times) for field checks and [T-119](theories/failed/buzz-peaks.md) offsets from [S148M](#s148m-norwegian-minute-records) and [S101C](#s101c-clock-comparison). [S-LR](#s-lr-coverage-search) for nominal travel. [S101B](#s101b-buzz-tables) and [S243C](#s243c-individual-buzz-clicks) for opening rates. [S385P](#s385p-paired-search-comparisons) for earlier comparisons and fixed lags. |
 | 2026-12-21 | @TeaOwl [#396](https://github.com/DenisSergeevitch/whales2human/pull/396) | [T-396 Sustained buzzing](theories/current/buzz-five.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison). Reuse [#350](https://github.com/DenisSergeevitch/whales2human/pull/350) train reader and clocks for two July 2017 pairs. Compare durations after regular search and bound matched counts. |
+| 2026-12-21 | @antonakulov, [#401](https://github.com/DenisSergeevitch/whales2human/pull/401) | [T-401 Norwegian pair separation](theories/failed/norway-pair-separation.md) | Reuse [S95T](#s95t-norway-deployment-clocks) (Table 1 UTC times and p. 124 visual tracking limits), [S101T](#s101t-paired-tag-times) (Table 3.7 times/positions, Figures 2.1/3.4/3.5, pp. 10-13 & 90), [S148M](#s148m-norwegian-minute-records) (`mtab`/`etab` focal `Lat`/`Lon`, `Bathy_First`, `SPLmax`, `SELmax`, `UPAS_tsince`, `GMOO_tsince`, `depth_first`), [S299R](#s299r-regular-search-trains) (`Supplement_data.csv` model-reconstructed onset positions for 2017 `182a/b` and `186a/b`, flagged by `@vezmenov` from `#385`), [S164F](#s164f-double-deployments) (Tables 3.2/3.4/3.8, Figures 3.5/3.7/3.12/3.14, printed p. 110 / PDF p. 112 tagging plan), and [S160W](#s160w-norway-2019-paired-tags) (`Supplementary_data.Rdata` `SL_hrange_min`, `SEL_max_incr`, `DW_2h`, `UPAS_2h`, `BUZZ_pres`, `depth_first`, plus Wensveen et al. 2025 article PDF field definitions). Script parses coordinates locally from SHA-256-verified PDFs and CSV; no raw positions, tables, or third-party data redistributed in code or commit history. Credits [#164](theories/failed/two-tags.md), [#339](https://github.com/DenisSergeevitch/whales2human/pull/339), [#333](https://github.com/DenisSergeevitch/whales2human/pull/333), [#299](https://github.com/DenisSergeevitch/whales2human/pull/299), and [#385](https://github.com/DenisSergeevitch/whales2human/pull/385). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2045,6 +2046,10 @@ deployment check in [#164](https://github.com/DenisSergeevitch/whales2human/pull
 Use fitBool_baseline and `mtab` ind, datetime, depth_first, fluken,
 BUZZ_pres. Compare the observed placement to shifted flags and block counts.
 Read field mapping and time convention only. No R code executed.
+- [Wensveen et al. (2025) open-access article PDF](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/31812/Wensveen_2025_MPB_Distance-matters-to-sperm-whales_CC.pdf?sequence=1)
+  SHA-256 `79b7477fa872103c6572354977cbdf8e1d91480e5de35b80b6b72685c80d3002`, CC BY 4.0.
+  Verified in [T-401](theories/failed/norway-pair-separation.md) for Sections 2.3-2.4 track-reconstruction scope and field definitions (`SL_hrange_min`, `SEL_max_incr`, `BF_2h`/`DW_2h`, repeat-tagged `253b/c`).
+
 ### T-442 paired minutes
 
 [T-442](theories/failed/buzz-layer.md) · [#442](https://github.com/DenisSergeevitch/whales2human/pull/442). Reuse the versions, terms and field-team credits
@@ -2924,6 +2929,29 @@ allows five. No source rows, positions or third-party code included.
   labels, initial depths and detection counts on sw17_182a/b and
   sw17_186a/b. No separate data license identified. No tables,
   locations, upstream code or PDF redistributed.
+
+**Saana Isojunno, Alexander M. von Benda-Beckmann, Paul J. Wensveen,
+Petter H. Kvadsheim, Frans-Peter A. Lam, Kalliopi C. Gkikopoulou,
+Viivi Pöyhönen, Peter L. Tyack, Benjamin Benti, Ilias Foskolos,
+Jacqueline Bort, Miguel Neves, Nicoletta Biassoni and Patrick J. O.
+Miller**, [Sperm whales exhibit variation in echolocation tactics with depth and sea state but not naval sonar exposures](https://doi.org/10.1111/mms.12890),
+*Marine Mammal Science* 38 (2022), 682-704, online 2021. Credit the
+3S field crews for deployments and tracking, and the authors for
+acoustic audits, detection and review, tag movement processing, and
+track reconstruction. Article copyright remains with its rightsholders.
+
+- [Isojunno, MaskingIndicators](https://github.com/Saana-I/MaskingIndicators/tree/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a),
+  [Supplement_data.csv](https://raw.githubusercontent.com/Saana-I/MaskingIndicators/e45445912aa1e1ed5793fa9ff62fbbcaf1c6232a/Supplement_data.csv),
+  SHA-256 `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d`.
+  No separate data license identified. Link only; no raw rows, positions,
+  or upstream code redistributed. Same file used in open [#292](https://github.com/DenisSergeevitch/whales2human/pull/292),
+  [#299](https://github.com/DenisSergeevitch/whales2human/pull/299),
+  [#350](https://github.com/DenisSergeevitch/whales2human/pull/350), and
+  [#385](https://github.com/DenisSergeevitch/whales2human/pull/385).
+  Used in [T-401](theories/failed/norway-pair-separation.md) (following
+  `@vezmenov`'s review check) for model-reconstructed `Lat_whale`/`Lon_whale`
+  at `RC`/`BUZZ` onsets on `sw17_182a/b` and `sw17_186a/b` and endpoint
+  parity against [S101T](#s101t-paired-tag-times) Table 3.7.
 
 ## S441A ADRIFT encounters
 
