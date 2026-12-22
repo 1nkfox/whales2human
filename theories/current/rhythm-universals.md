@@ -1,8 +1,8 @@
 # T-1762 · Do sperm whales of three oceans share their rhythms?
 
-**They share an outline. Shared separate rhythms are not shown.** Calls from the Pacific, the Caribbean and the Mediterranean are far more alike in rhythm than chance allows, with speed taken out (p = .00025, all four frozen tests passed). But when we tried to break this, one plain thing explained most of it. **In all three seas calls tend to slow down, and the last gap is the longest**: 1.9 to 4.8 times as often as chance in the two Mediterranean dialects, all seven Pacific clans and both named Caribbean clans. People lengthen the end of a phrase in speech and music. So our rule said "shared rhythms", and we claim less than the rule allows.
+**They share an outline. Shared separate rhythms are not shown.** Calls from the Pacific, the Caribbean and the Mediterranean are far more alike in rhythm than chance allows, with speed taken out (p = .00025, all four frozen tests passed). But when we tried to break this, one plain thing explained most of it. **In all three seas calls tend to slow down, and the last gap is the longest**: 1.9 to 4.8 times as often as chance in the two Mediterranean dialects, all seven Pacific clans and both named Caribbean clans. People lengthen the end of a phrase in speech and music. So our rule said "shared rhythms", and we claim less than the rule allows. **Hunting clicks, which no one has to answer, end late too, by about 7%** in seven seas or coasts. So part of the habit may come from the body. It is much smaller there than in most calls. It is no law either: a clan off southern Brazil is reported to *shorten* its gaps.
 
-2026-12-23 · planned test, then exploration · @boris-timofeenko · [#1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/rhythm-universals/plan.md) in [e91a5bf](https://github.com/boris-timofeenko/whales2human/commit/e91a5bf29c12e8d918063f375996ed6fa3eda567), before the rhythms of two seas were compared · [Output](../../experiments/rhythm-universals/results/)
+2026-12-23 · planned test, then exploration · @boris-timofeenko · [#1762](https://github.com/DenisSergeevitch/whales2human/pull/1762) · [Plan](../../experiments/rhythm-universals/plan.md) in [e91a5bf](https://github.com/boris-timofeenko/whales2human/commit/e91a5bf29c12e8d918063f375996ed6fa3eda567), before the rhythms of two seas were compared · [Second plan](../../experiments/rhythm-universals/plan-2.md) in [944a56d](https://github.com/boris-timofeenko/whales2human/commit/944a56d39310b2516def602c74bd8d69b7d10485), before the end of any hunting series was measured · [Output](../../experiments/rhythm-universals/results/)
 
 ## Why ask
 
@@ -52,17 +52,43 @@ By group, against chance: Pacific clans 2.2 to 4.8 times, Mediterranean dialects
 
 **This was partly known.** [Weilgart and Whitehead 1993](http://whitelab.biology.dal.ca/hw/Weilgart_Coda_communication_1993.pdf) saw longer last gaps than expected in some call types and thought they may tell listeners that the call is about to end. This repository uses a long gap to forecast an ending ([a slowdown near the end](../../discoveries/closing.md)). New here is the count across three oceans, by clan, with a chance level.
 
+**A known exception.** [Amorim and colleagues 2020](https://doi.org/10.1016/j.dsr.2020.103254) describe a clan off southern Brazil whose long calls of 10 to 13 clicks have *descending* gaps. We read the abstract only and have no gaps from there. We found it after the first version of this page.
+
+## Do hunting clicks end late as well?
+
+Clicks are driven by air inside the head. If a series slows because air runs short, hunting clicks should slow before a pause too, though no answer is expected. A second plan was frozen for the click times of 148 tagged whales off the Azores, Norway, New Zealand, Delaware and Dominica, in the Gulf of Mexico and the Mediterranean ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)). 31,612 series of 20 clicks or more end in a pause of 3 s or more.
+
+| Against the five gaps before | Change (95% over tags) |
+| --- | ---: |
+| Last gap, end minus middle, **planned** | **+6.2% (+5.4 to +7.0)** |
+| The same, tags of one place and year together | +6.2% (+4.8 to +7.5) |
+| A gap in the middle, alone | +0.3% (+0.1 to +0.5) |
+
+The plan asked for more than 10% to say that the body slows every series, and for less than 5% to say that it does not. **By that rule it is undecided.** But the effect itself is plain. A second program counts signs: the last gap is longer than the one before in 73% of series, in the middle in 48%. 138 of 147 tags point the same way.
+
+Looked at afterwards, gap by gap toward the pause, against gaps 16 to 11 before the end:
+
+| Gap before the end | 8th | 6th | 5th | 4th | 3rd | 2nd | Last |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Before a pause | +0.2% | −0.1% | −0.1% | −0.1% | +0.5% | **+2.1%** | **+6.9%** |
+| At random places without a pause | +0.4% | +0.3% | +0.2% | +0.1% | +0.1% | −0.1% | −0.1% |
+
+The beat is even until two gaps before the end. That does not look like air running out little by little. It looks like a stop that is already under way. It is there at all depths (+3% above 200 m, +7% below 500 m) and before short and long pauses (+10% and +3 to +5%). By sea it is +3.7% to +10.3% off the Azores, Dominica, New Zealand and Norway and in the Gulf of Mexico. It is not there off Delaware (−0.8%, 7 tags) and in the Mediterranean (−1.4%, 7 tags).
+
+**What it adds.** A late last click needs no listener. In calls the last gap is 10 to 90% longer than the mean gap, so 7% can be a root of the habit and not the whole of it. A pause of hunting clicks may also come from the target and not from the whale's plan.
+
 ## What could make it
 
-- **A sign for the listener.** A long last gap says "I am done". Then it should steer the moment at which others answer.
-- **The body.** Clicks are made with air that moves inside the head. A series may slow as air runs short, whoever listens.
+- **A sign for the listener.** A long last gap says "I am done". Then it should steer the moment at which others answer. Tests in this repository do not support that: a slower last click did not help to forecast another voice ([T-240](../failed/final-slowdown.md)), and the direction differs between rhythms ([punctuation](../failed/punctuation.md)).
+- **The body.** Clicks are made with air that moves inside the head. A series may slow as air runs short, whoever listens. Hunting clicks do end late, but suddenly and by little, see above.
 - **An old inheritance.** Males travel between oceans. A habit older than the clans would look the same.
 - **Recording.** A lost click makes one gap long, but at any place and not at the end. Those calls were left out in the second row above. A stray click of another whale could be added at either end. The first gap is not long, so that is not the main cause.
 
 ## What to test next
 
 1. Frozen for a sea that is not used here: in every clan or group with 5 dates or more, the last gap of calls of 5 to 8 clicks is the longest at least 1.5 times as often as chance.
-2. Body or listener: do other click series of the same whales, made with no one to answer, also end with a longer gap? If yes, it is the body.
+   The report from Brazil already speaks against "every". Long calls there are outside 5 to 8 clicks, so the prediction stays as it is.
+2. Frozen for tags that are not in S429C: the last usual gap before a pause of 3 s is 3 to 11% longer than the five before it, and the fourth from the end is within 1%.
 
 ## Limits
 
@@ -73,4 +99,4 @@ By group, against chance: Pacific clans 2.2 to 4.8 times, Mediterranean dialects
 
 ## Credit
 
-Hersh and colleagues, [S02](../../SOURCES.md#s02-pacific-codas) and [S782M](../../SOURCES.md#s782m-mediterranean-dialects), Vachon and colleagues, [S28V](../../SOURCES.md#s28v-caribbean-repertoires). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Hersh and colleagues, [S02](../../SOURCES.md#s02-pacific-codas) and [S782M](../../SOURCES.md#s782m-mediterranean-dialects), Vachon and colleagues, [S28V](../../SOURCES.md#s28v-caribbean-repertoires). Click times: Marques and colleagues, [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.

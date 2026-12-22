@@ -15,3 +15,15 @@ python3 -I experiments/rhythm-universals/check.py "$D/S02.csv" "$D/S28V.xlsx" "$
 `--planted` shows what the test can find, `--count` the numbers of calls. Written after the score, same three files: `after.py` (one clan, pair of seas or number of clicks at a time) and `profile.py` (outline against separate rhythms). The score takes about two minutes on eight cores, the others less than one.
 
 Expect closeness −4.071 against −5.195 and −4.342 for all calls, −4.123 against −5.188 and −4.328 without lost clicks, each with p 0.00025. The second program gives 0.821 against 0.445 with p 0.00005.
+
+## Hunting clicks
+
+[Second plan](plan-2.md). `clall.txt` and `ListOfTagsUsed.txt` of [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), checksum in `series.py`.
+
+```sh
+python3 -I experiments/rhythm-universals/series.py "$D/clall.txt" "$D/ListOfTagsUsed.txt" --real
+python3 -I experiments/rhythm-universals/series_check.py "$D/clall.txt"
+python3 -I experiments/rhythm-universals/series_after.py "$D/clall.txt"
+```
+
+Expect 148 tags, 31,612 series and +6.2% (+5.4 to +7.0), 72.8% against 47.9% in the second program. `series_after.py` was written after the score and shows the last gaps one by one.
