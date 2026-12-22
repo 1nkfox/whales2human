@@ -15,6 +15,11 @@ eligibility and counts from the scorer's row_record(), and prints:
   E. resampling groups that follow the documented recording day;
   F. rows annotated twice (shared clicks) and the counts without the later row.
 
+Replaced post hoc after a third review: E's third grouping ("203..205, 213 and 221..225")
+puts 203, 203b and 203c on 13 March against their file numbers (S120 dates their
+neighbours 202 and 204 to 11 March). s62r_seven_ceiling_review3.py, section H, gives the
+grouping by file number (205, 213 and 221..225). This script is left as it was run.
+
 The DOMINICA_CODAS_CSV is S01's DominicaCodas.csv (checked by SHA-256).
 """
 import csv
@@ -204,6 +209,7 @@ def groupings(recs):
         ("as scored (recording numbers at most 5 apart)", lambda e: base[e]),
         ("CETI23-205 joined to 221..225 (documented day)",
          lambda e: "CETI23-205+221..225" if e == "CETI23-205" or base[e] == "CETI23-221..225" else base[e]),
+        # Replaced (third review): see the docstring and s62r_seven_ceiling_review3.py, section H.
         ("203..205, 213 and 221..225 as one day (inferred dates)",
          lambda e: "CETI23-13-March" if base[e] in (DAY, "CETI23-213", "CETI23-221..225") else base[e]),
     )
