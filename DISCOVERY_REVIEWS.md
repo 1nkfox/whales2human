@@ -1375,3 +1375,15 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#877](https://github.com/DenisSergeevitch/whales2human/pull/877). No discovery changed. On the current annotation coverage, [depth-bound credits](theories/current/depth-credit.md) could not test any `Focal` credit with a depth-implied travel time. All 333 codas annotated on both tags of four aligned pairs came while the wearers were within 8.7 m in depth. These data cannot separate annotation coverage from depth gap. None of the 31 credited codas made at depth gaps of 150 m or more falls inside the other tag's annotated span. Five map to before 091b's tag was probably on its whale, which leaves 26 usable. After review, the clock line is recorded as not independent of the credits. D4 rests on one cue on 119a/b, spans zero across cues on 090a/b and cannot be split by cue on 078a/c. The next test needs the audio confirmed and a clock reference that does not come from the credited codas. The listener stage gains no check, so the progress bar is unchanged. (Earlier version of this entry: "All 333 codas annotated on both tags … came while the wearers were within 8.7 m", without the coverage qualifier.)*
 
+*Reviewed 2026-12-21 in [#881](https://github.com/DenisSergeevitch/whales2human/pull/881). No discovery changed. [T-881](theories/failed/skew-sign.md) · Reconstructing a hidden second click does not test a fourth-click forecast or a listener.*
+
+*Reviewed 2026-12-21 in [#882](https://github.com/DenisSergeevitch/whales2human/pull/882). No discovery changed. [T-882](theories/failed/file-vote.md) · The test concerns labels in a catalogue of completed calls. No listener was assigned.*
+
+*Reviewed 2026-12-21 in [#893](https://github.com/DenisSergeevitch/whales2human/pull/893). No discovery changed. [Five transfer rules](theories/failed/crossings.md) condition on click six and provide no evidence about an ending or a listener.*
+
+*Reviewed 2026-12-21 in [#898](https://github.com/DenisSergeevitch/whales2human/pull/898). No discovery changed. [Predicting a third interval ratio](theories/failed/pair-ratio.md) requires a seven-click series and does not establish a response or a continuation forecast.*
+
+*Reviewed 2026-12-21 in [#899](https://github.com/DenisSergeevitch/whales2human/pull/899). No discovery changed. [Three stretches](theories/failed/nearby-search-runs.md) provide no two-sided local check on the April pressure order. The revised #429 favors B first. Within-tag depth agreement can reflect a shared lookup and pressure recovery alone missed the planned precision.*
+
+*Reviewed 2026-12-21 in [#900](https://github.com/DenisSergeevitch/whales2human/pull/900). No discovery changed. [Following a change in feeding clicks](theories/failed/within-pursuit.md) lost to the wearer's own trend on all three deployments. The modeled timing check left no eligible 2017 case. These reused records do not establish a listener response.*
+
