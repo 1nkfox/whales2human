@@ -27,3 +27,33 @@ Require ≥5 decisions per window, strictly higher supported fraction than
 both baselines in each and fewer than half as many decisions on each
 control pooled. Otherwise retire or call insufficient coverage. Report
 both windows separately and every miss. No animal precision estimate.
+
+## 2026-12-22 · Post hoc review addendum
+
+We saw the [review](https://github.com/DenisSergeevitch/whales2human/pull/1205)
+after scoring (12/16 versus 10/16). This records new diagnostics before
+running them. The reviewer already reported 5/9 and 9/13 for median offsets,
+two possible a15 queries on b21, and a16 rows 2–6 outside coverage.
+No thresholds or original denominators change.
+
+- Original implementation uses all local maxima (no minimum distance,
+  plateau midpoint rounded down), first peak itself, ±1 ms for peaks two
+  and three. Only consensus survivors outside ±2 ms compete as runners-up.
+- Rebuild unique equal-count worksheet links with each gap within 2 ms,
+  in each window, without the 15 ms residual filter. Predict B times by
+  median onset offset of other links only. This calibrated comparator uses
+  no peaks. Report known links, all queries and the original joint subset.
+  Check full-series recording bounds and possible annotation matches under
+  any constant offset, keeping uncovered rows in original denominators.
+- Also rerun the original search excluding each query in turn. Use the
+  median offset of other joint decisions (at least two), without snapping
+  to a query peak. For a stricter control remove donor triples whose three
+  centers come within 2 ms of any center of any viable target triple before
+  re-voting. This screen uses candidate locations for exclusion only.
+  Compare on all queries and joint rows. If offset alone equals or beats
+  joint support on its rows in either window, withhold a claim that own
+  peaks help in both. Report each swap separately and check the effect of
+  treating all three centers as ±1 ms windows on swap viability only.
+- [#919](https://github.com/DenisSergeevitch/whales2human/pull/919) used
+  earlier calibration. Our primary search assumes none. [#1185](caller-anchor.md)
+  reports the same prior link inventory used by the local audit.
