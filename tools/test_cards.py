@@ -31,6 +31,52 @@ class TestCards(unittest.TestCase):
         with self.assertRaises(ValueError):
             json.loads('{"pr":1,"pr":2}', object_pairs_hook=cards["unique"])
 
+    def test_source_headings(self):
+        ledger = (cards["ROOT"] / "SOURCES.md").read_text()
+        known = cards["source_ids"](ledger)
+        self.assertTrue({"SP1", "SP2", "SP3", "S-Schulz-2008", "GAL-OISST"} <= known)
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            card = sample | {"sources": ["SP1", "SP2", "SP3"], "use": "Check tags"}
+            (folder / "144.json").write_text(json.dumps(card))
+            self.assertEqual(cards["read"](folder), [card])
+        self.assertEqual(
+            cards["source_ids"](
+                "## Use log\n## SP1 First\n## SP1 Second\n## S01 Other"
+            ),
+            {"S01"},
+        )
+
+    def test_entry_locations(self):
+        url = "(https://github.com/DenisSergeevitch/whales2human/pull/144)"
+        files = {
+            "DISCOVERY_REVIEWS.md": "*Reviewed 2026-12-20 in [#144]" + url,
+            "LOG.md": "## Contributions\n| 2026-12-20 | T | @a | [#144]" + url + " |",
+            "SOURCES.md": "## Use log\n| 2026-12-20 | @a [#144]" + url + " |",
+        }
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            for name, text in files.items():
+                (root / name).write_text(text)
+            cards["check_entries"](144, root)
+            for name, bad in [
+                ("DISCOVERY_REVIEWS.md", ""),
+                (
+                    "DISCOVERY_REVIEWS.md",
+                    "*Reviewed 2026-12-20 in [#1](other) citing [#144]" + url,
+                ),
+                ("LOG.md", files["LOG.md"].replace("Contributions", "Open tracks")),
+                ("SOURCES.md", files["SOURCES.md"].replace("log\n", "log\n## S01\n")),
+                (
+                    "LOG.md",
+                    "## Contributions\n| 2026-12-20 | T | @a | other | [#144]" + url,
+                ),
+            ]:
+                (root / name).write_text(bad)
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):
+                    cards["check_entries"](144, root)
+                (root / name).write_text(files[name])
+
     def test_drafts_do_not_publish(self):
         names = ["DISCOVERY_REVIEWS.md", "LOG.md", "SOURCES.md"]
         paths = [cards["ROOT"] / name for name in names]

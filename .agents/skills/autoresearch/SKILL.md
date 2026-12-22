@@ -22,11 +22,15 @@ Prioritize situations where two plausible explanations predict different outcome
 
 A stronger new question or a counterexample is welcome. When a track lacks the necessary recordings, look for a usable independent source or switch to another discriminating test. Do not have the contributor pick a track or referee a result.
 
+## Before using a recording
+
+Use [whale-data-audit](../whale-data-audit/SKILL.md) to check reused encounters and prior outcomes. For claims about two voices or an identifiable listener, apply [whale-acoustic-validation](../whale-acoustic-validation/SKILL.md) before scoring. Include unresolved cases and any narrower timing claim in the report.
+
 ## Run and submit
 
 1. Follow the [bundled loop](references/commands/classic.md). Preserve the plan commit, alternatives tried, failures and independent check. Keep one coherent question per PR.
 2. With the contributor's explicit submission instruction, use their fork and a new branch. After the plan commit, open a draft against `DenisSergeevitch/whales2human:main` or update your existing draft. Follow the [title and ownership rules](../../../AGENTS.md#start-here). Use the real PR number in all records.
-3. Put the result in the relevant [finding](../../../discoveries/), [current theory](../../../theories/current/) or [failed theory](../../../theories/failed/). Include the smallest reproducible analysis and cite the original teams. Update [all three records](../../../AGENTS.md#what-must-change-in-every-merged-pr) in the public files even when using a [drafting card](../../../tools/evidence-cards.md) and fill the [PR template](../../../.github/pull_request_template.md).
+3. Put the result in the relevant [finding](../../../discoveries/), [current theory](../../../theories/current/) or [failed theory](../../../theories/failed/). Include the smallest reproducible analysis and cite the original teams. Update [all three records](../../../AGENTS.md#what-must-change-in-every-merged-pr) and fill the [PR template](../../../.github/pull_request_template.md).
 4. Check the diff for private files, credentials, local paths and third-party data. Independently verify the key count or prediction. Mark a complete contribution ready for maintainer review, even if the hypothesis failed. Keep an unresolved proposal in draft and identify the missing evidence. Never merge your submission.
 5. Without GitHub write access or submission authority, finish locally on a branch. Return the patch and PR body with the exact remaining publication steps. Leave the owner or PR number unassigned if unknown. Never report a submission you cannot verify.
 

@@ -4,6 +4,7 @@ import argparse
 import html
 import json
 import re
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -81,24 +82,52 @@ def validate(record, path, known):
         or not all(isinstance(s, str) and s in known for s in ids)
         or len(set(ids)) != len(ids)
     ):
-        raise ValueError("Expected distinct existing source IDs")
+        raise ValueError("Expected distinct, unambiguous source IDs")
     if (not ids) != (record["use"] == "No new data or external material."):
         raise ValueError("Specify existing sources and use, or declare no material")
 
 
-def read(folder):
+def source_ids(text):
+    # Source headings include SP1, S-Schulz-2008 and GAL-OISST.
+    # An ambiguous key cannot identify a credit. Leave other keys usable.
     headings = re.findall(
-        r"^## (S(?:[0-9]+[A-Z]*|-[A-Z0-9]+)) ",
-        (ROOT / "SOURCES.md").read_text(),
-        re.MULTILINE,
+        r"^## ([A-Z][A-Z0-9]*(?:-[A-Za-z0-9]+)*)(?= |$)", text, re.MULTILINE
     )
-    if len(set(headings)) != len(headings):
-        raise ValueError("Repeated source heading")
+    return {key for key, count in Counter(headings).items() if count == 1}
+
+
+def check_entries(pr, root=ROOT):
+    """Check the PR link in the expected locations, without judging the text."""
+    link = f"(https://github.com/DenisSergeevitch/whales2human/pull/{pr})"
+    reviews = (root / "DISCOVERY_REVIEWS.md").read_text().splitlines()
+    if not any(
+        line.startswith("*Reviewed ") and line.partition("]")[2].startswith(link)
+        for line in reviews
+    ):
+        raise ValueError(f"Missing review for #{pr} in DISCOVERY_REVIEWS.md")
+    for name, section, column in (
+        ("LOG.md", "Contributions", 4),
+        ("SOURCES.md", "Use log", 2),
+    ):
+        text = (root / name).read_text()
+        section_text = text.partition(f"## {section}\n")[2]
+        block = re.split(r"^## ", section_text, maxsplit=1, flags=re.MULTILINE)[0]
+        for line in block.splitlines():
+            if re.match(r"^\| \d{4}-\d{2}-\d{2} \|", line):
+                cells = re.split(r"(?<!\\)\|", line)
+                if len(cells) > column and link in cells[column]:
+                    break
+        else:
+            raise ValueError(f"Missing row for #{pr} in {name} under {section}")
+
+
+def read(folder):
+    known = source_ids((ROOT / "SOURCES.md").read_text())
     records = []
     for path in sorted(folder.glob("*.json")):
         try:
             record = json.loads(path.read_text(), object_pairs_hook=unique)
-            validate(record, path, set(headings))
+            validate(record, path, known)
         except ValueError as exc:
             raise ValueError(f"{path.name}: {exc}") from exc
         records.append(record)
@@ -141,9 +170,15 @@ def render(records):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--records", type=Path, default=ROOT / "records")
+    options = p.add_mutually_exclusive_group()
+    options.add_argument("--check-entries", type=int, metavar="PR")
+    options.add_argument("--records", type=Path, default=ROOT / "records")
     args = p.parse_args()
     try:
-        render(read(args.records))
+        if args.check_entries is None:
+            render(read(args.records))
+        else:
+            check_entries(args.check_entries)
+            print(f"Found all three PR links for #{args.check_entries}")
     except ValueError as exc:
         p.error(str(exc))
