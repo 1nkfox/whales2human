@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-22 | @ponikarovskii · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) | [T-NNNN A coda table from the Gulf of Mexico](theories/current/gulf-codas.md) | BOEM, Cornell and WHOI via NOAA [SRHGOM](#srhgom-gulf-rockhopper-recordings): the first 20 MB of 3,064 hourly files and 42 files whole. Click times, gaps, levels and pulse spacings are our own measurements and are published. No audio and no position included. The ratio on the Dominica tags, 3.58, was counted for [#1437](https://github.com/DenisSergeevitch/whales2human/pull/1437) from [S19A](#s19a-retagged-deployment). |
 | 2026-12-22 | @boris-timofeenko · [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) | [T-1487 Whole exchanges missing from the tag tables at the surface](theories/current/deaf-surface.md) | Reuse start times, durations, click gaps and `Focal` of [S19A](#s19a-retagged-deployment) without sw133b and depth, posture and acceleration of [S06](#s06-depth-and-posture) for the 2014 to 2016 tags. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493) | [T-1493 A silent listener after a silence is broken](theories/current/woken.md) | Reuse start times, durations and `Focal` of [S19A](#s19a-retagged-deployment) without sw133b, depth and acceleration of [S06](#s06-depth-and-posture) for the 2014 to 2016 tags. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599) | [T-1388 correction](theories/current/last-gap.md) | Same table of [S02](#s02-pacific-codas) as in #1388, now with 55 days whose call numbers start with letters. No new source and no source rows published. |
@@ -7548,3 +7549,12 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 - Used by the project so far: both dates of 2007 in [T-1540](theories/failed/dive-in-turns.md).
 - Depth file: [`accessory.csv.zip`](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content) (46,329,250 bytes, SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`). Derived and kept here: the 252 deep dives of four whales in [dives.csv](experiments/dive-in-turns/dives.csv).
 - Also used in [T-1565](theories/failed/together-again.md): the same two dates.
+
+## SRHGOM Gulf Rockhopper recordings
+
+**BOEM, Cornell University and Woods Hole Oceanographic Institution** (2023). [Audio data from the assessment of ocean ambient sound levels in the northern Gulf of Mexico](https://doi.org/10.25921/5zsb-7z22). NOAA National Centers for Environmental Information. Accessed 21 and 22 December 2026. Scientists named in the metadata: Holger Klinck, Dimitri Ponirakis, Peter Dugan and Aaron Rice. Funded by the Bureau of Ocean Energy Management, report OCS Study BOEM 2022-074. Use the public collection under the [NCEI citation, distribution and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/BOEM_NGoMexPAM_Raw_Audio.xml). Link only. No audio redistributed.
+
+- One Rockhopper recorder near the bottom at site S6, first deployment, 20 May to 25 September 2018: one channel, 197,368 samples per second, 24 bits, 3,064 FLAC files of an hour. The file names say 197K.
+- Files: `boem/audio/boem_ngomexpam/rockhopper/dep01_s6/audio/` in the public bucket `noaa-passive-bioacoustic`. [Name, size and MD5](experiments/gulf-codas-sources.csv) of the 42 files read whole.
+- [T-NNNN](theories/current/gulf-codas.md) has used the first 50 seconds of every hour, 40 hours whole and 7 July 2018 for development. Treat all of these as seen. While looking for a recorder we also drew 20 four-minute pieces from the first deployment at each of S1, S3 and S7. No other file of the archive was opened.
+- A NOAA recorder about 10 km away heard the same exchange on 7 July 2018. Keep recorders of this area and season together by date.
