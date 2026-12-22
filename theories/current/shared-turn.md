@@ -25,7 +25,8 @@
 ## Trying to break it
 
 - **The place** ([second plan](../../experiments/shared-turn/place-plan.md), pushed before its score). In 3,140 pairs of visits to one spot on one course, at least a day apart, the agreement was +0.057 (p = .0002). A lasting slope or feeding ground has a small part. A place that made 20% of the news would have given about +0.21.
-- **Wind, tide, or errors of the satellites** would reach whales 10 to 80 km away too. Nothing is seen there. A tidal current that differs over a few kilometres is not excluded.
+- **Wind, tide, or errors of the satellites** would reach whales 10 to 80 km away too. Nothing is seen there.
+- **A current that carries both** ([current.py](../../experiments/shared-turn/current.py)) is too weak an explanation. It would have to change by 0.43 m/s on each axis from one hour to the next, in a way the last hours do not foretell. A change of 0.1 m/s gives an agreement of only +0.04, 0.2 m/s gives +0.15. The large changes agree best: where both whales changed by more than 0.8 m/s, 88% of the pairs of changes point within 45 degrees of each other (26 pair-hours, by luck 25%). With a tide fitted to each set and taken away the agreement is +0.69. Only the set of June 2008 shows a tide at all (0.13 m/s, p = .001). The current itself was not measured.
 - **One pair or group.** Every pair with at least 8 hours is above zero, from +0.37 to +0.94. There are only **four** sets of whales that share neither a whale nor a near hour: +0.82, +0.45, +0.65 and +0.66. Without any one it stays between +0.53 and +0.78. (An earlier version counted six groups by date. One pair was in two of them, and one had no near hour.)
 - **The day of tagging.** Later than 48 hours after the first fix of its own set it is lower but there: +0.49, p = .0005, 73 pair-hours of five pairs. (Corrected from +0.44, where the clock of one set began anew.)
 - **5 to 10 km** rests mostly on one pair, 58 of 87 pair-hours, at +0.27. The other nine pairs give +0.44, p = .013.
@@ -34,7 +35,7 @@
 - Four or six satellites, shorter gaps between fixes, steps of two hours: +0.64 to +0.77.
 - A second program sharing no code, with another kind of chance: +0.699, p = .0005.
 
-The checks on tagging, turning, single pairs and size were chosen after the score.
+The checks on tagging, turning, single pairs, size and currents were chosen after the score.
 
 ## What this means for the question of the project
 

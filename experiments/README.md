@@ -39515,6 +39515,7 @@ P="$D/env/bin/python"; E=experiments/shared-turn; G="$D/GOC/gps.csv"
 "$P" $E/place.py "$G" --plan
 "$P" $E/place.py "$G"
 "$P" $E/attack_turn.py "$G"
+"$P" $E/current.py "$G"
 ```
 
 Each takes under a minute. Expect agreement +0.699, p .0001, `they change together`, and +0.057 for the same place on another day. `attack_turn.py` was written after the score.

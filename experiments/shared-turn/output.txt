@@ -95,3 +95,20 @@ sets of whales that share no whale and no near hour with each other
   4405883-4405910 alone: +0.27, p 0.0010, 58 pair-hours, 1 pairs
   the others: +0.44, p 0.0130, 29 pair-hours, 9 pairs
   48 h after the first fix of its own set: +0.49, p 0.0005, 73 pair-hours, 5 pairs
+
+$ current.py gps.csv   (after the score)
+within 5 km: agreement +0.70; the news is 1.84 km/h on each axis (0.51 m/s), its common part 1.53 km/h (0.43 m/s)
+agreement that a common current alone would make, if its unforeseen change from hour to hour were, on each axis:
+  0.05 m/s: +0.01, 0.10 m/s: +0.04, 0.15 m/s: +0.09, 0.20 m/s: +0.15, 0.30 m/s: +0.35
+speed over an hour, all whales: tenth 0.35, quarter 0.60, middle 0.92 m/s; under 0.2 m/s in 3% of 1639 hours
+size of the change, both whales together (mean of the two): agreement as the angle between the two, which a small current cannot turn
+  the smaller of the two changes 0.0 to 0.2 m/s: mean cosine +0.47, within 45 degrees 44% (by luck 25%), 36 pair-hours, 22 blocks, p 0.0010
+  the smaller of the two changes 0.2 to 0.4 m/s: mean cosine +0.43, within 45 degrees 57% (by luck 25%), 65 pair-hours, 33 blocks, p 0.0005
+  the smaller of the two changes 0.4 to 0.8 m/s: mean cosine +0.77, within 45 degrees 82% (by luck 25%), 60 pair-hours, 27 blocks, p 0.0005
+  the smaller of the two changes 0.8 to 9.0 m/s: mean cosine +0.91, within 45 degrees 88% (by luck 25%), 26 pair-hours, 10 blocks, p 0.0005
+  tide fitted to the news of 27 Mar 2007: 0.13 m/s on each axis, by chance 0.15 (to 0.19), p 0.804, 172 whale-hours
+  tide fitted to the news of 2 Apr 2007: 0.09 m/s on each axis, by chance 0.08 (to 0.10), p 0.363, 301 whale-hours
+  tide fitted to the news of 7 Apr 2007: 0.13 m/s on each axis, by chance 0.12 (to 0.15), p 0.318, 193 whale-hours
+  tide fitted to the news of 20 Apr 2008: 0.06 m/s on each axis, by chance 0.08 (to 0.10), p 0.838, 207 whale-hours
+  tide fitted to the news of 28 Jun 2008: 0.13 m/s on each axis, by chance 0.07 (to 0.09), p 0.001, 232 whale-hours
+  agreement within 5 km after taking the fitted tide away: +0.69, p 0.0005
