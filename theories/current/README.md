@@ -238,5 +238,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1008 · Hidden time](hidden-time.md) | Three of five timing candidates beat all controls in mean error on all nine transfers. None clears every lower bound. Test natural omissions. |
 | [T-531 · Flat pressure before a dive](last-ascent.md) | Independent attachment or release times for shallow recipients. Flat pressure preceded 26 of 89 crossings at the first eligible minute. The 061c magnetic signal turns 14.85 times. Both complete warning losses survive the clock correction. Attachment remains unknown. |
 | [T-699 · Next buzz roll speed](buzz-roll.md) | Compare roll extraction on synchronized calibration recordings before testing the same forecast on new tags. |
+| [T-705 · Return and reversal](onset-race.md) | Inconclusive, exploratory. Brier rose from .028675 to .029107. Of 46 exposed returns, 45 came from 061b. Only two dates had both exposures. Seek independent pairs with both exposures on six dates. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
