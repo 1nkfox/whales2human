@@ -4018,6 +4018,24 @@ Expect 281 `case` rows and 1,000 `draw` rows. The last field of
 `disjoint` counts are 31, 34 and 39. The `bounds` line gives minimum,
 earliest-finish and maximum gain at that sample size.
 
+## One displaced click on two tags
+
+[T02 · #1343](https://github.com/DenisSergeevitch/whales2human/pull/1343) ·
+@aumkara · [Plan](prefix-timing-plan.md) · [Results](prefix-timing.md) ·
+[Code](prefix_timing.py). Set `S01` to the external
+[dialogue CSV](../SOURCES.md#s01-dominica-dialogues). Python 3.11+,
+standard library only. The script checks SHA-256.
+
+```sh
+python3 -I experiments/prefix_timing.py "$S01" --details
+```
+
+Expect 779 lines. `all 12 11 0 1 4 7` means 12 interval failures
+on 11 distinct A pairs. Zero fit the reported drift scales, one
+fits an unrestricted rate, four fit one shifted interior click and
+seven fail both tests separately. The eight `inspect` rows give the
+[four locations on both tags](prefix-timing.md#what-to-inspect-in-the-audio).
+
 ## Background tempo
 
 [Plan](background-tempo-plan.md) · [Results and checks](../theories/failed/background-tempo.md)
@@ -15952,6 +15970,23 @@ python3 -I experiments/w04_tail_repeat_check.py "$D/S01/sperm-whale-dialogues.cs
 ```
 
 The first uses controls only. Expect `S = 0.0854` on all dates, `S = 0.0971` without 2015-03-02, `verdict REPEATS`, and `9/62 vs 2.1667` with `rescore HOLDS`. The check repeats those counts, then prints the post hoc controls.
+
+## W04 fifth click
+
+[Plan](w04-fifth-click-plan.md) · [analysis](w04_fifth_click.py) · [separate check](w04_fifth_click_check.py) · [result](../discoveries/fourth-click-fifth.md).
+
+Uses both [S01](../SOURCES.md#s01-dominica-dialogues) CSVs, the [S28V](../SOURCES.md#s28v-caribbean-repertoires) workbook, the [S05](../SOURCES.md#s05-birth-encounter) CSV and the [S02](../SOURCES.md#s02-pacific-codas) Pacific table. The analysis checks their SHA-256. Standard library only, tested on Python 3.11.0, under a minute for each command.
+
+```sh
+python3 -I experiments/w04_fifth_click.py --dialogues "$D/S01/sperm-whale-dialogues.csv" \
+  --vachon "$D/S28V/rsos211737_si_002.xlsx" --older "$D/S01/DominicaCodas.csv" \
+  --birth "$D/S05/Haifa_annotations.csv" --pacific "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/w04_fifth_click_check.py "$D/S01/sperm-whale-dialogues.csv" \
+  "$D/S28V/rsos211737_si_002.xlsx" "$D/S01/DominicaCodas.csv" \
+  "$D/S05/Haifa_annotations.csv" "$D/S02/pacific_coda_data.csv"
+```
+
+The first prints an adjusted odds ratio of 11.9 and `HOLDS` for the other Caribbean dates. The check repeats the counts and prints the post hoc comparisons. Add `--calibrate` to the first, with only `--dialogues`, to see how the rule was set.
 
 ## W04 equal alarm counts
 
@@ -31538,6 +31573,25 @@ python3 -I experiments/last_buzz_review.py "$D"         # post hoc checks after 
 Expect `dev`: 3,685 complete buzzes, 243 last, gain +0.002831, 16 of 20 whales. Expect `test`: 231 complete of 336 rows, 19 dives, 10 tags, 19 last buzzes, log loss 0.741226 vs 0.779567, gain −0.038341, bootstrap −0.147312 to +0.022953, 6 of 10 tags, `VERDICT: failed`. The recount uses Newton steps instead of BFGS. It prints a gain of −0.038381 with the same tag signs and the same verdict. The small difference comes from optimizer tolerance. After review, the recount also prints the post hoc results. Without U006 it gives +0.014333 (+0.003277 to +0.026858, 6/9). The event-weighted gain is +0.004028. It then lists the excluded tags U002 (63 buzzes), U003 (19) and U007 (23).
 Post hoc, after the second review, `last_buzz_review.py` reuses the frozen reader and models. Expect: DSWP last buzz longer, faster or deeper than the median of the dive's other buzzes in 160, 77 and 28 of 243 dives (159 longer on the complete rows); 177 of 243 last buzzes with direction code −1 (rising), and 30 of 243 with a code above the others' median, the source of the plan's mistaken "88 %"; 27 of 243 DSWP dives with missing buzz orders (32 missing, 3 not starting at 1) and none in CETI 2024; U006|V009 and U011|V022 as the tested dives without `depth_max_dive_m`, with pauses of 2.23 s and 8.09 s after their last buzz; without those two dives a gain of +0.014671 (+0.003827 to +0.027025, 6/9); and, at the exact optimum of the frozen objective, 0.741159 vs 0.779541, gain −0.038381. The frozen scorer's BFGS stops slightly short of that optimum, so its printed six decimals are not all exact.
 
+## Unanswered codas
+[Result](../theories/failed/unanswered.md) · [Frozen plan](unanswered-plan.md). The input is the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table, kept outside the checkout as `$R`. Both scripts check its SHA-256. Tested with Python 3.13 and NumPy 2.4. The second scorer needs no packages.
+```sh
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$R"
+python3 -I experiments/unanswered.py --self-test
+python3 -I experiments/unanswered.py "$R" --census      # counts and fading, no cue against outcome
+python3 -I experiments/unanswered.py "$R" --simulate    # the bar for D, about two minutes
+python3 -I experiments/unanswered.py "$R"               # frozen score
+python3 -I experiments/unanswered.py "$R" --variants    # other windows, each date left out
+python3 -I experiments/unanswered.py "$R" --post-hoc    # planted reactions, what the others did
+python3 -I experiments/unanswered_check.py "$R"         # second scorer, paired tags
+```
+Expect 925 forward and 923 backward codas, 21/153 and 48/772 stops forward, 17/139 and 46/784 backward, `F` +0.0793 (p 0.0107), `R` +0.0689, `D` +0.0104 (p 0.7743). The simulation prints a bar of +0.0829. The second scorer prints the same effects and p(D) 0.785 from its own random draws. Without sw061b both give `F` +0.0537 and `R` +0.0737. With dates equal the first scorer prints `F` +0.0209, `R` +0.1224 and `D` −0.1015.
+
+To repeat the coverage check, take `clall.txt` from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) and compare each tag's last click with its last coda. Only sw106a has a later coda (31,397 s) than click (27,395 s).
+```sh
+awk '{gsub(/"/,"",$3); if ($3 ~ /^sw1[456]_/ && $2 > m[$3]) m[$3] = $2} END {for (t in m) print t, m[t]}' clall.txt | sort
+```
+
 ## Heard coda and surfacing
 [Result](../theories/failed/heard-coda-surfacing.md) · [Frozen plan](heard-coda-surfacing-plan.md). Inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` (fetched below from GitHub at `aab40e2`) and 21 [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files in `$D/S06`. All are listed in [heard-coda-surfacing.sha256](heard-coda-surfacing.sha256), with paths relative to `$D`. The prh hashes match the Mendeley API listing. The S19A table is not on Mendeley; its hash matches [inputs.sha256](inputs.sha256) and the S19A ledger entry. Python 3.13, NumPy, SciPy, pandas.
 ~~~sh
@@ -32576,6 +32630,36 @@ P="$D/env/bin/python"
 Expect RETIRE, 65/638 peaks, H/C/F .089251/.094643/.094793, rotation
 tail .180. The independent checker should exit successfully with 41
 older and 39 recent earlier peaks, then the same primary scores.
+
+## T-1320 Stroke peak transfer
+
+[Plan](peak-transfer-plan.md) · [Results, misses and limits](../theories/failed/peak-transfer.md)
+· [#1320](https://github.com/DenisSergeevitch/whales2human/pull/1320). Fit [T-1241](buzz_pulse.py) on [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+and transfer to [S148M](../SOURCES.md#s148m-norwegian-minute-records).
+Run from the root with uv, curl and Python 3.12 (tested 3.12.16).
+Both scripts verify the ledger SHA-256s before parsing. No manual labels.
+Keep the inputs and per-decision CSV outside git. Use a fresh directory;
+the scorer refuses to overwrite the CSV. Numeric UTC seconds are intended
+when rdata warns about POSIXct/POSIXt.
+
+```sh
+D="$(mktemp -d)"
+curl -fsSL https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+curl -fsSL https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd -o "$D/Manuscript_mtab_etab.Rd"
+uv venv --python 3.12 "$D/env"
+P="$D/env/bin/python"
+uv pip install --python "$P" numpy==2.5.5 scipy==1.18.1 pandas==3.1.2 rdata==1.1.0 xarray==2026.12.0
+"$P" -I experiments/peak_transfer.py "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd" "$D/peak-transfer.csv"
+"$P" -I experiments/peak_transfer_check.py "$D/Supplementary_data.Rdata" "$D/Manuscript_mtab_etab.Rd" "$D/peak-transfer.csv"
+```
+
+Expect 638 training windows, then 8/157 vs 14/165 peaks. H/C/F Brier
+.065088/.064950/.065931, upper bound on saving over C below .000001,
+rotation tail .7995, RETIRE. The checker must match all 322 test decisions
+and probabilities within .000001 and separately bound the gain below .001.
+The CSV gives the second A minute and first future B minute by R row name,
+cue, outcome, probabilities and squared errors. The clock and trio changes
+are diagnostics with fixed training, not new tests.
 
 ## T-643 · Overlap phase reset
 
@@ -33961,6 +34045,15 @@ Needs NumPy, the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV and the 
 
 ```sh
 python3 -I experiments/listener-power.py "$D/S01/sperm-whale-dialogues.csv" "$D/Assayag/roles.csv"
+
+## T-1264 Partner timing under a matched loss
+
+[Result and limits](../theories/failed/partner-loss-audit.md) · [Plan](partner-loss-plan.md) · [Script](partner-loss.py) · [Output](partner-loss-output.txt) · Planted effects: [plan](partner-power-plan.md), [script](partner-power.py), [output](partner-power-output.txt)
+
+Needs NumPy and the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV. Add `--dedup` for the one-view correction ([main](partner-loss-dedup-output.txt), [planted](partner-power-dedup-output.txt)).
+
+```sh
+python3 -I experiments/partner-loss.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
 ## Silence or schedule

@@ -24,6 +24,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Time since the earlier follower](follower-age.md) · @rtalyutin [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) | Only 19 of 274 forecasts differed from turn order. Seek independent days with verified sources and different delays within a fixed turn order. |
 | [T02 · Overlap and reply tempo](shared-rhythm.md#does-the-cue-predict-reply-tempo) | The result at reply onset depends on overlap screening. Predict before the return with recent tempo and independently verified arrivals. |
 | [T02 · Overlapping return forecasts](shared-rhythm.md#can-one-return-settle-several-forecasts) | A later call can settle several ten-second forecasts. Preserve shared returns when testing against simulated starts. |
+| [T02 · One displaced click on two tags](shared-rhythm.md#could-one-displaced-click-explain-the-disagreement-between-tags) | Re-mark the four candidate clicks on both receivers blind to the expected shifts. Check direct paths and competing pulses. |
 | [T02 · Two wearer starts](twin-start.md) | Find paired tags with both hits and misses at the same time since a recipient started. All 12 comparisons tied here. |
 | [T02 · Pause warning](end-warning.md) | A recent pause helped rank returns on both May dates. With a 250 ms lead it hurt on one. Test continuous coverage. |
 | [T02 · Two-tag pause](two-tag-pause.md) | Separate the warning from B’s own call. The three remaining exclusive warnings fit inside 5 ms of a boundary. |
