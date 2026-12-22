@@ -3,7 +3,7 @@
 At the surface, groups of foraging sperm whales have long been seen in ranks, spread across their direction of travel. **We find the same shape hundreds of metres down, while they click.
 A neighbour is usually to the side, seldom ahead or behind.**
 
-Owner @abarsegov, with a Claude Code agent. Branch `claude/adeon-abreast`, pull request pending, builds on the [shared course](shared-course.md). **Scored as planned.** Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
+Owner @abarsegov, with a Claude Code agent. [#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256), builds on the [shared course](shared-course.md). **Scored as planned.** Four of the seven test deployments met the [entry rule](../experiments/adeon/heading-plan.md#outcome-2026-12-22). Nearly all data come from one of them.
 
 ![Positions of neighbours around a whale whose group swims up the page. They form a band across the course.](../experiments/adeon/formation.png)
 
