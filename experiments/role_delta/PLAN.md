@@ -118,3 +118,32 @@ physical clicks. The 13 S01 dates above are reused. No holdout remains.
 * Use equal weight per target for the comparisons above. Separately
   report the original gain averaged equally over recording segments.
   The 0.02 criterion and all original decisions stay fixed.
+
+## Implementation details recorded after scoring
+
+An acoustic opening requires four marked clicks and three positive
+initial intervals. Count ties across all starts in a tag and literal
+REC before applying any screen. The independent check and Glimmer's
+version counting ties only among acoustic openings yielded identical
+367 histories. Validate all nClicks minus one declared intervals after
+selecting the history. Missing fields count as invalid, including row
+396 with 54 marks and only 40 interval columns. Focal must equal 1 for
+role 1 and 0 otherwise. Apply view_risk to all four rows only for the
+sensitivity check. Use the S19A tag to look up the date. No offset.
+
+For the rival and mean use all fully completed, untied, quality-passing
+openings in the literal recording. The rival's earlier window ends at
+B0's start. The newer window starts at the later of B0's end and B's
+start minus 120 s. Include boundaries. The future control takes the
+last two clean, untied A openings in its window and rejects an overlap.
+For the interval, draw as many dates as observed with replacement in
+sorted date order using Python Random(20261222).choices. Pool the
+selected targets each draw and take ranks 250 and 9750 of 10,000.
+
+After seeing the paired comparison, we checked the complete declared
+gap vectors on the seven differing cues. Require both complete and
+positive. Omit gaps at most 0.001 s from S19A and compare to S01 by
+exact decimal equality. This check never enters the forecast. We also
+checked local role labels on paired cues and whether all four starts,
+matched by unique tag and onset regardless of gap quality, share
+one S01 REC. These diagnostics leave the primary 367 cases unchanged.

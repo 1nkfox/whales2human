@@ -280,6 +280,111 @@ def run(source, context, show=False):
     return cases
 
 
+DIALOGUES = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
+LIMIT = Decimal("0.001")
+
+
+def gap_index(rows):
+    """Count all starts before checking the first three gaps, including short rows."""
+    index, vectors = {}, {}
+    for i, row in enumerate(rows, 2):
+        key = (row.get("Tag") or row["REC"][:6], Decimal(row["TsTo"]))
+        index[key] = None if key in index else i
+        if int(row["nClicks"]) >= 4:
+            values = tuple(Decimal(row.get(f"ICI{k}") or "0") for k in range(1, int(row["nClicks"])))
+            if min(values[:3]) > 0:
+                vectors[i] = values
+    return index, vectors
+
+
+def cue_links(index, vectors, other, alternatives):
+    return {
+        i: other[key] for key, i in index.items()
+        if i in vectors and other.get(key) in alternatives
+    }
+
+
+def short_opening(values):
+    return min(values[:3]) <= LIMIT
+
+
+def gap_audit(cases, source, dialogues):
+    """Post hoc. Never filter on B's outcome or rematch the histories."""
+    s19 = list(read_table(source, SOURCE))
+    s01 = list(read_table(dialogues, DIALOGUES))
+    index, gaps = gap_index(s19)
+    alt_index, alt = gap_index(s01)
+    links = cue_links(index, gaps, alt_index, alt)
+    tiny = {i for i, v in gaps.items() if short_opening(v)}
+
+    def cue(c):
+        return {c.a1.row, c.a0.row}
+
+    flagged = [c for c in cases if tiny & cue(c)]
+    clean = [c for c in cases if not tiny & cue(c)]
+    locators = {i for c in flagged for i in cue(c) if i in tiny}
+    print("cue rows at most 1 ms:", sorted(locators))
+    print("affected target rows:", sorted(c.b.row for c in flagged))
+    summary("flagged cue", flagged)
+    summary("other cues", clean)
+    summary("all predictors above 1 ms", [c for c in clean if c.b0.row not in tiny])
+    excess = -math.fsum(c.gain for c in cases)
+    part = -math.fsum(c.gain for c in flagged)
+    print("excess flagged / total:", f"{part:.7f} {excess:.7f}", "share", part / excess if excess else None)
+    recordings = defaultdict(list)
+    for c in cases:
+        recordings[c.key].append(c.gain)
+    print("equal recording gain:", len(recordings), f"{fmean(map(fmean, recordings.values())):.7f}")
+
+    pairs = [c for c in cases if cue(c) <= links.keys()]
+    used = {i for c in pairs for i in cue(c)}
+    changed = {i for i in used if gaps[i][:3] != alt[links[i]][:3]}
+    print("unpaired starts:", len(cases) - len(pairs), "paired distinct cues:", len(used))
+    print("changed S19A/S01 row pairs:", [(i, links[i]) for i in sorted(changed)])
+
+    # Follow-up after seeing the paired scores. No filtering or score changes.
+    print("different cue role numbers:", sum(
+        int(s19[i-2]["Whale"]) != int(s01[links[i]-2]["Whale"]) for i in used
+    ))
+    # Unlike three-gap matching, the REC diagnostic accepts short B rows too.
+    rec = {i: s01[alt_index[key]-2]["REC"] for key, i in index.items()
+           if i is not None and alt_index.get(key) is not None}
+    records = Counter()
+    for c in cases:
+        names = [rec.get(x.row) for x in c.marks]
+        if None in names:
+            records["unmatched"] += 1
+        else:
+            records["one REC" if len(set(names)) == 1 else "crossing"] += 1
+    print("S01 recording check:", dict(records))
+    for i in sorted(changed):
+        complete = min(gaps[i]) > 0 and min(alt[links[i]]) > 0
+        same = complete and tuple(g for g in gaps[i] if g > LIMIT) == alt[links[i]]
+        distance = max(abs(x - y) for x, y in zip(gaps[i][:3], alt[links[i]][:3]))
+        print("cue", i, "matches after removing short gaps:", same, "max opening difference:", distance)
+    print("unpaired by tag:", dict(Counter(c.key[1] for c in cases if not cue(c) <= links.keys())))
+
+    def replacement_error(c):
+        def opening(i):
+            return fmean(map(math.log, alt[links[i]][:3]))
+        return abs(c.truth - 0.25 * (opening(c.a1.row) - opening(c.a0.row)))
+
+    for label, subset in [
+        ("paired", pairs),
+        ("changed", [c for c in pairs if cue(c) & changed]),
+    ]:
+        summary(label, subset)
+        if subset:
+            print(label, "update using S01 cues:", f"{fmean(map(replacement_error, subset)):.7f}")
+    loss = -math.fsum(c.gain for c in pairs)
+    reduction = math.fsum(c.test - replacement_error(c) for c in pairs)
+    print("fraction of paired excess removed:", reduction / loss if loss else None)
+    for c in pairs:
+        if cue(c) & changed:
+            print("changed B", c.b.row, "repeat, update, S01 update:",
+                  f"{c.repeat:.7f} {c.test:.7f} {replacement_error(c):.7f}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -287,5 +392,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--cases", action="store_true", help="print every target and its history by source row"
     )
+    parser.add_argument("--dialogues", type=Path, help="run the post hoc S01 and short-gap audit")
     args = parser.parse_args()
-    run(args.source, args.context, args.cases)
+    cases = run(args.source, args.context, args.cases)
+    if args.dialogues and cases:
+        gap_audit(cases, args.source, args.dialogues)

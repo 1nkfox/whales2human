@@ -69,5 +69,24 @@ class History(unittest.TestCase):
         self.assertIsNone(first.rotation)
 
 
+class CueAudit(unittest.TestCase):
+    def test_exact_starts_and_tied_short_calls(self):
+        row = dict(REC="sw100a001", nClicks="4", TsTo="9.100", ICI1="1", ICI2="2", ICI3="1")
+        alt = dict(row, REC="sw100a00", TsTo="9.1")
+        index, link = mod["gap_index"], mod["cue_links"]
+        self.assertEqual(link(*index([row]), *index([alt])), {2: 2})
+        self.assertEqual(link(*index([row]), *index([dict(alt, nClicks="5")])), {2: 2})
+        bad = dict(row, nClicks="2")
+        self.assertFalse(link(*index([row, bad]), *index([alt])))
+        self.assertFalse(link(*index([row]), *index([alt, bad])))
+        self.assertFalse(link(*index([row]), *index([dict(alt, TsTo="9.10001")])))
+        self.assertFalse(link(*index([row]), *index([dict(alt, ICI3="0")])))
+
+    def test_only_first_three_and_include_boundary(self):
+        short = mod["short_opening"]
+        self.assertTrue(short([D("1"), D("2"), D("0.001")]))
+        self.assertFalse(short([D("1"), D("2"), D("0.0010001"), D("0.000001")]))
+
+
 if __name__ == "__main__":
     unittest.main()
