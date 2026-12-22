@@ -18,6 +18,7 @@ SURFACE, BEGUN, DEEP, TURN = (
     300,
     150,
 )  # m: top layer; a descent has begun; a hunting dive; called off before this
+JUMP = 5  # m/s
 SLOWEST = 5  # percent of the hunting dives that start more slowly than the limit
 
 
@@ -31,6 +32,8 @@ def descents(p, fs):
         back = np.argmax(~down[a:])
         part = p[a : a + back] if back else p[a:]
         if not back or part.max() <= BEGUN:  # the record ends below the surface, or the whale stayed shallow
+            continue
+        if np.argmax(part > BEGUN) < fs * (BEGUN - SURFACE) / JUMP:  # no whale is that fast: a jump of the sensor
             continue
         far = np.argmax(part > TURN) if part.max() > TURN else part.argmax()
         out.append((a / fs, (a + np.argmax(part > BEGUN)) / fs, (a + far) / fs, part.max()))
