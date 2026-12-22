@@ -18259,3 +18259,27 @@ also printed an auxiliary movement score with missing traces for both
 alternate tags. The program now omits that score. No timing or primary
 movement score changed.
 
+## Regular clicking on both sides
+
+[T-795 plan](split-budget-plan.md) · [Report](../theories/current/split-budget.md).
+Set `$D` to a private directory outside the checkout. Use
+[S101B Data Sheet 1](../SOURCES.md#s101b-buzz-tables) and
+[S148M mtab](../SOURCES.md#s148m-norwegian-minute-records).
+Only the named buzz CSV is read from the ZIP. Both implementations
+check the SHA-256 pins. Tested with Python 3.14.6, NumPy 2.5.5,
+pandas 3.1.2 and rdata 1.1.0. Neither script uses a calendar-time
+join. A POSIXct warning during R table conversion does not affect
+the elapsed seconds used here.
+
+```sh
+curl -fLsS 'https://public-pages-files-2025.frontiersin.org/articles/417124/file/Data_Sheet_1.ZIP/417124_supplementary-materials_datasheets_1_zip/1' -o "$D/buzz.zip"
+curl -fLsS 'https://pure.st-andrews.ac.uk/ws/portalfiles/portal/266434262/Manuscript_mtab_etab.Rd' -o "$D/Manuscript_mtab_etab.Rd"
+python3 -IB experiments/split_budget.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd" --details "$D/budget.tsv"
+python3 -IB experiments/split_budget_check.py "$D/buzz.zip" "$D/Manuscript_mtab_etab.Rd" "$D/budget.tsv"
+```
+
+Expect 933/1,742 in the screen and 883/1,633 after the eleven-minute
+checks, or 818/1,633 at the larger margin. Neither one-minute shift
+passes any original window. The independent script checks all 1,742
+margins, decisions and shift diagnostics.
+

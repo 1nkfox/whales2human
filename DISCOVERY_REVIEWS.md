@@ -992,3 +992,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#794](https://github.com/DenisSergeevitch/whales2human/pull/794). No discovery changed. The [fixed-clock forecast](theories/failed/marked-grid.md) improved on six later dates but lost on May 23. A marked start does not identify a listener or a response.*
 
+*Reviewed 2026-12-21 in [#795](https://github.com/DenisSergeevitch/whales2human/pull/795). No discovery changed. [Time on both sides of one buzz](theories/current/split-budget.md) is bounded under disjoint annotation and alignment assumptions. No identified recipient or independent field confirmation.*
+
