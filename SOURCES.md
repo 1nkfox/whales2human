@@ -431,7 +431,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @Waland2 · [#547](https://github.com/DenisSergeevitch/whales2human/pull/547) | [T-547](theories/current/buzz-within.md) | Reuse [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags) via [T-368](theories/failed/buzz-direction.md) for [minute histories and baseline masks](experiments/README.md#where-forecasts-were-excluded). Split the [S368P](#s368p-buzz-direction-comparison) forward comparison by depth stretches. [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) for wearer assignments and exclusions. [S547P](#s547p-pair-selection) motivated the focus on 241. No raw records redistributed. |
 | 2026-12-22 | @SeiOkami · [#1180](https://github.com/DenisSergeevitch/whales2human/pull/1180) | [T-1180](theories/current/buzz-order.md) | Extend @ormeilu's [T-613](theories/failed/buzz-order.md) two-minute order test on the same deployments. Reuse [T-547](theories/current/buzz-within.md) with [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags). Rebuild [baseline histories](experiments/buzz-order/README.md#split-and-coverage) from time, depth, strokes and marked starts. Refit on 2005/2017, average over five-minute orders and vary alignment on four 2019 pairs. Inherit [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times) and [S164F](#s164f-double-deployments) assignments and exclusions via the parent. No new recordings or raw rows shared. |
 | 2026-12-22 | @SeiOkami · [#1208](https://github.com/DenisSergeevitch/whales2human/pull/1208) | [T-1208](theories/current/buzz-placement.md) | Reuse [T-547](theories/current/buzz-within.md)'s [minute fields and masks](experiments/README.md#where-forecasts-were-excluded) from [S148M](#s148m-norwegian-minute-records) and [S160W](#s160w-norway-2019-paired-tags). Refit on 199/182/186, split held-pair loss into count and placement on 241/245/255/259 and test clock shifts. Wearer and duplicate checks via [#401](theories/failed/norway-pair-separation.md) using [S95T](#s95t-norway-deployment-clocks), [S101T](#s101t-paired-tag-times), [S164F](#s164f-double-deployments). Derived summaries and locators only. |
-| 2026-12-22 | @storozhukkk · [#1230](https://github.com/DenisSergeevitch/whales2human/pull/1230) | [T-1230](theories/current/buzz-history.md) | Reuse [#547's minute fields](experiments/README.md#where-forecasts-were-excluded) and [#1208's screen](experiments/buzz-placement/score.py). Fit movement and start histories on Isojunno and teams' [S148M](#s148m-norwegian-minute-records) (199, 182, 186). Score running forecasts, rotations and relative clocks using Wensveen et al. and crews' [S160W](#s160w-norway-2019-paired-tags) (241, 244/245, 255b/c, 259). Use field assignments via [#401](theories/failed/norway-pair-separation.md) and the [S164F](#s164f-double-deployments) exclusions via [#164](theories/failed/two-tags.md). [Coverage and versions](experiments/buzz-interval-plan.md#freeze-the-recordings). Original minute tables checked, no rows redistributed. |
+| 2026-12-22 | @storozhukkk · [#1230](https://github.com/DenisSergeevitch/whales2human/pull/1230) | [T-1230](theories/current/buzz-history.md) | Reuse [#547's minute fields](experiments/README.md#where-forecasts-were-excluded) and [#1208's screen](experiments/buzz-placement/score.py). Fit movement and start histories on Isojunno and teams' [S148M](#s148m-norwegian-minute-records) (199, 182, 186). Score running forecasts, rotations and relative clocks using Wensveen et al. and crews' [S160W](#s160w-norway-2019-paired-tags) (241, 244/245, 255b/c, 259). Use field assignments via [#401](theories/failed/norway-pair-separation.md) and the [S164F](#s164f-double-deployments) exclusions via [#164](theories/failed/two-tags.md). [Coverage and versions](experiments/buzz-interval-plan.md#freeze-the-recordings). Original minute tables checked, no rows redistributed. [Search for new pairs](experiments/buzz-history/availability.md) using [S1230A](#s1230a-alaska-tag-overlaps), [S1230J](#s1230j-nemuro-tag-schedule), [S1230D](#s1230d-dataset-search) and [earlier field records](#other-sources-checked-for-t-1230). |
 | 2026-12-21 | @zelibobi4 · [#549](https://github.com/DenisSergeevitch/whales2human/pull/549) | [T-549](theories/current/search-pitch.md) | Reuse [S148M](#s148m-norwegian-minute-records) as in [T-216](theories/failed/regular-time.md). Same seven tags and fields, align baseline minutes by Start_UTC, derive pitch magnitudes and histories, predict search duration and posture. Reuse [S95T](#s95t-norway-deployment-clocks) and [S101T](#s101t-paired-tag-times) for distinct animals and timing via T-216. No raw records redistributed. |
 | 2026-12-21 | @Waland2 · [#550](https://github.com/DenisSergeevitch/whales2human/pull/550) | [T-550](theories/current/contact-split.md) | Reuse [T-237](theories/failed/newborn-contact.md) inputs. [S05](#s05-birth-encounter) Fig. 2 for sex and kinship, Fig. 6 for approximate origins, workbook and CSV for CETI23-282/283 timings, five-click shapes and competing marks. [S237M](#s237m-newborn-contacts) Figs. S8B/D and 4E for individual contacts, times and distance checks. [S24G](#s24g-identity-cues) for rhythm context only. |
 | 2026-12-21 | @KarimovDev · [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) | [T-551](theories/failed/turn-timing.md) | Reuse [T-13](theories/failed/recipient-turn.md) development data on seven dates. [S01](#s01-dominica-dialogues) supplied clicks, local roles and activity. [S19A](#s19a-retagged-deployment) supplied onset, REC, intervals, focal and IDN checks across deployments. [S06 v2](#s06-depth-and-posture) supplied 10 Hz heading, pitch, roll and pressure for net rotation and forecast history on seven tags. [S90M](#s90m-orientation-methods) gives orientation caveats. Timing and angle convention follow [@lazarevtill's #429](https://github.com/DenisSergeevitch/whales2human/pull/429). [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/551#pullrequestreview-6438652301) independently recounted the results and identified shared openings. No new dataset. [Inputs](experiments/inputs.sha256) unchanged. No traces or source tables included. |
@@ -5257,6 +5257,57 @@ used the reported proximity concern to specify a separate check on
 ## S1028J Timing resolution
 
 **Asohan Amarasingham, Matthew T. Harrison, Nicholas G. Hatsopoulos and Stuart Geman**. [Conditional modeling and the jitter method of spike resampling](https://doi.org/10.1152/jn.00633.2011), *Journal of Neurophysiology* 107, 517–531 (2012). Copyright American Physiological Society. The published discussion of conditioning on coarse counts motivates [T-1028](theories/current/half-second.md). Our label shifts offer a sensitivity check only. Citation only, no article content, software or neural data reproduced.
+
+## S1230A Alaska tag overlaps
+
+**Delphine Mathias** (2012), [Studies of depredating sperm whales
+(Physeter macrocephalus) off Sitka, AK, using videocameras, tags,
+and long-range passive acoustic tracking](https://escholarship.org/uc/item/04g834md),
+UC San Diego dissertation. Credit the SEASWAP field teams and crews
+of F/V Ocean Prowler and F/V Cobra. [Published thesis](https://escholarship.org/content/qt04g834md/qt04g834md.pdf#page=135),
+§§III.3.1–4 and III.10.1.b–h, Figs III.20–26. [T-1230](experiments/buzz-history/availability.md)
+intersects seven reported tag intervals manually transcribed from
+18 and 20 July 2007, checks sensors and distinguishes the chapter V
+array clocks. Copyright retained. No figures or sensor data included.
+
+## S1230J Nemuro tag schedule
+
+**Masao Amano et al.** and the Nemuro field teams (2023),
+[Stereotypical diel movement and dive pattern of male sperm whales in
+a submarine canyon revealed by land-based and bio-logging surveys](https://doi.org/10.3389/fmars.2023.1150308),
+Frontiers in Marine Science, published version, CC BY.
+[Table 1 and methods](https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1150308/full#T1).
+[T-1230](experiments/buzz-history/availability.md) compared the three
+Acousonde 3B deployments (23 and 27 July 2013 and 16 July 2014,
+16.6, 14.3 and 9.9 h). This checks overlap only for those devices.
+
+## S1230D Dataset search
+
+**DataCite** (2026), [public DOI metadata API](https://api.datacite.org/dois).
+[T-1230 queries](experiments/buzz-history/availability.md#repeat-the-checks)
+on 22 December 2026 returned 457 and 37 dataset records. SHA-256 of
+sorted lowercase DOI strings, UTF-8 with LF after each, in query order
+
+* `9a8a180569466dd1df68ea13be545842035f65cb49182575bb9ad929ce46d4a0`
+* `2abd9e59e531389dab8311f9f1f61553f0444d58efad564aff6dcc0c95595b44`
+
+Used to find candidate field studies. No metadata dump included.
+The catalogue confers no rights to the underlying recordings.
+
+### Other sources checked for T-1230
+
+Recount all [S148M](#s148m-norwegian-minute-records) and
+[S160W](#s160w-norway-2019-paired-tags) clock overlaps. Compare
+[S300T](#s300t-time-and-depth-at-clicks) tag names with the
+[S06](#s06-depth-and-posture) v2 file inventory. Check the
+[S600Z](#s600z-dominica-movement) manifest, data policy, deployment
+summary and two event tables for coverage and clock fields.
+[Hashes and counting method](experiments/buzz-history/availability.py).
+Use [S174G](#s174g-gulf-trio) Table 3.2.2 and §4.3.4 for dates, hours
+on animal and the 2003 archive description, [S344J](#s344j-simultaneous-tags)
+for simultaneous dives and [S344L](#s344l-three-tag-distances) via
+the earlier range analysis. [Further exclusions](experiments/buzz-history/availability.md#checks-against-public-releases)
+link to the original records. No new outcome labels or shared data.
 
 ## S-PAIR-RECORDS Deployment inventories
 

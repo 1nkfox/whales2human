@@ -13488,7 +13488,8 @@ and includes shallow targets, following [T-368](#feeding-buzzes-after-a-gap).
 
 [Report](../theories/current/buzz-history.md) · [plan](buzz-history/plan.md)
 · [decisions and exclusions](buzz-history/decisions.md)
-· [tag times and hashes](buzz-interval-plan.md#freeze-the-recordings).
+· [tag times and hashes](buzz-interval-plan.md#freeze-the-recordings)
+· [independent recording search and replay](buzz-history/availability.md).
 
 Use the original [S148M](../SOURCES.md#s148m-norwegian-minute-records)
 and [S160W](../SOURCES.md#s160w-norway-2019-paired-tags) tables.

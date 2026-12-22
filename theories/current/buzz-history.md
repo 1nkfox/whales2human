@@ -123,3 +123,13 @@ and verify direct arrivals on synchronized audio. Freeze the F versus C
 comparison before scoring. Require gains across measured clock
 uncertainty and when B has yet to begin a pursuit. No inference about
 intent or meaning follows from this test.
+
+## Independent recording search
+
+The [follow-up search](../../experiments/buzz-history/availability.md)
+found no new pair with the synchronized feeding and movement histories
+needed for a rerun. The strongest lead is the [Gulf trio](../../SOURCES.md#s344j-simultaneous-tags)
+on 11 September 2002. Three tags overlapped for more than 11 hours
+in one encounter. The published summaries leave clock drift, stroke
+counts and coverage of buzz starts unresolved. No new forecasts were
+scored. The original result remains inconclusive.
