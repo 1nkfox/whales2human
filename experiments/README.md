@@ -32662,3 +32662,104 @@ To regenerate after the CCES run above, use its cache and cces.log.
 cmp "$D/beam-trials.csv" experiments/beam-trials.csv
 ```
 
+## Stereo drift
+
+[Evidence](../theories/current/shared-drift.md) · [Plan and decisions](stereo-drift-plan.md)
+· [Detector](shared_audio.py) · [Forecast](stereo_drift.py) ·
+[Independent recount](stereo_check.py) · [Quarter-step comparison](shared_quarter.py).
+
+Use Python 3.14.8 at the repository root. Set D to a new external
+directory. Allow about 20 GB for original files plus several GB
+for extracted features. Checksums are verified on input. A partial
+download must be replaced with its complete pinned object before
+rerunning. No manual annotation. [Source credits](../SOURCES.md#s285p-pascal-recordings).
+
+```sh
+mkdir -p "$D"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+curl -fsSL --retry 3 https://raw.githubusercontent.com/SAEL-SWFSC/Adrift/b2a26508f8e19e3606fb503770e9b51c05ca07d9/data/AllDetections_wGPS.csv -o "$D/markers.csv"
+base=https://storage.googleapis.com/noaa-passive-bioacoustic/swfsc/audio
+for m in drift repeat; do
+  list=experiments/shared-$m.sha256
+  while read -r s d n g bytes sha; do
+    if ! test -f "$D/$n"; then
+      curl -fsSL --retry 3 "$base/$s/swfsc-${s}_$d/audio/$n?generation=$g" -o "$D/$n"
+    fi
+  done < "$list"
+  "$P" -m experiments.shared_audio "$D" "$D" "$list" > "$D/$m-detect.log"
+done
+for test in pascal cces repeat; do
+  s=$test
+  list=experiments/shared-drift.sha256
+  if test "$test" = repeat; then
+    s=cces
+    list=experiments/shared-repeat.sha256
+  fi
+  log="$D/$test.log"
+  "$P" -m experiments.stereo_drift "$D" "$list" "$s" > "$log"
+  "$P" -I experiments/stereo_check.py "$D" "$D" "$log" "$list" "$D/markers.csv" "$s" > "$D/$test-check.log"
+  "$P" -m experiments.shared_quarter "$D" "$log" > "$D/$test-quarter.log"
+  grep -E '^(summary|empty|omit)' "$log"
+  cat "$D/$test-check.log"
+  grep -E '^(quarter|rotation only)' "$D/$test-quarter.log"
+done
+```
+
+Look for 232 PASCAL files with zero paired trials. CCES scores
+32 new and 9,784 reused cases. Summary fields are waveform screen,
+scored, unknown, wins and losses over Base, contributing dates and
+dates helped, then seven errors in µs (Base, change, opposite, hold,
+B median, B change, simple step), gain, rotation tail and bounds.
+Date lines give screen, date, files, scored, unknown, summed saving,
+unresolved radius and errors. Trial lines give file stem, zero-based
+pulse indices for A, B and first return (−1 missing), status,
+waveform flag, four internal peaks in samples, observed increment
+and forecasts. See synthetic lines for fixed-direction periods.
+
+The check reads cached detections, reselects histories, verifies
+every trial and remeasures the delays from FLAC. Expect 99/101 and
+21,683/22,939 native matches, and 27 and 8,324 complete cases.
+Quarter lines report subset, rows, dates, dates beating hold, then
+hold, simple step, own, earlier, opposite and rotation-adjusted
+errors and the least favorable per-date saving.
+
+### Recount stereo errors
+
+Run `python3 -I experiments/stereo_review.py` from the root. Only the
+standard library is needed. The [reader](stereo_review.py) checks
+[SHA-256 values](stereo-review.sha256) for both tables and rosters,
+then rebuilds all seven date-weighted errors from the trial values.
+Expect 0 scores for PASCAL, 32 on two dates for new CCES (Base
+24.477, Change 21.911, Hold 21.886 µs) and 9,784 on 15 dates
+for reused CCES (15.969, 15.776, 14.439 µs).
+
+- [Dates](stereo-dates.csv) includes all 19 / 5 / 23 panel dates
+  twice. Shape 0 includes every issued forecast, Shape 1 restricts
+  to the waveform subset. Empty errors mean no scores. Gain sum is
+  total Base error minus Change error. Radius sums absolute forecast
+  corrections for unresolved cases. All error columns are in µs.
+- [New trials](stereo-new.csv) and [reused trials](stereo-reused.csv) include issued forecasts after excluding
+  returns already underway. The 33 new rows cover all 32 new scores
+  and one missing return. Row is a one-based line in the [new](shared-drift.sha256)
+  or [repeat](shared-repeat.sha256) roster. A4, B4 and hit are zero-based
+  detector indices (−1 for missing). Shape 1 marks a passing pair.
+  Six lag changes in µs are scaled by median B interval divided by
+  the corresponding interval. Simple is one quarter of A's final
+  unscaled change. Actual is the measured B increment, blank if
+  unresolved. Values are rounded to seven decimals.
+- NOAA SWFSC [S285P](../SOURCES.md#s285p-pascal-recordings) and
+  [S279A](../SOURCES.md#s279a-california-current-audio) supply the
+  original recordings. The tables check scoring conditional on
+  detection. Signal extraction and assignment require the FLACs.
+
+Regenerate after the three runs above, keeping the logs and cache.
+
+```sh
+for table in dates new reused; do
+  "$P" -I experiments/stereo_review.py "$D" "$table" > "$D/stereo-$table.csv"
+  cmp "$D/stereo-$table.csv" "experiments/stereo-$table.csv"
+done
+```
+

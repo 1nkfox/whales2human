@@ -1122,6 +1122,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #410](https://github.com/DenisSergeevitch/whales2human/pull/410) | [T02 / #410](theories/failed/paired-drifters.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers) · 31 new stereo files from drifts 23–28, fractional start logs, Pm marker timing and one inter-drifter distance. |
 | 2026-12-21 | @vezmenov · [PR #415](https://github.com/DenisSergeevitch/whales2human/pull/415) | [T02 / #415](theories/failed/late-arrivals.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · 39 PASCAL and 117 CCES stereo recordings, Pm times and survey geometry. |
 | 2026-12-21 | @vezmenov · [PR #423](https://github.com/DenisSergeevitch/whales2human/pull/423) | [T02 / #423](theories/current/beam-pace.md) | [S2BM](#s2bm-bombyx), [S382B](#s382b-bleik-stereo), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · Stereo arrival times, waveform structure and level changes in two BOMBYX clips, 95 min at Bleik, 102 new CCES recordings and 117 busier minutes from #415. [Derived CCES rows](experiments/beam-trials.csv) give sample indices, internal peak delays and changes in level. No audio or marker table included. |
+| 2026-12-21 | @vezmenov · [PR #443](https://github.com/DenisSergeevitch/whales2human/pull/443) | [T02 / #443](theories/current/shared-drift.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) for first-minute Pm screening, hydrophone separation and direct checks of stereo arrival lags in 250 additional and 219 reused files. [Derived errors by date](experiments/stereo-dates.csv) and trial values for [new](experiments/stereo-new.csv) and [reused](experiments/stereo-reused.csv) files omit audio and source annotations. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -6076,6 +6077,17 @@ No audio, locations or report content redistributed.
 [39 recordings](experiments/late-arrivals.sha256) for 13
 September dates under the same terms.
 
+Accessed 21 December
+2026. Principal investigator Shannon Rankin. Use the
+[public collection under NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-PASCAL_Raw_Audio.xml).
+The [new roster](experiments/shared-drift.sha256) for
+[shared drift](theories/current/shared-drift.md) includes 232 PASCAL
+stereo recordings, disjoint in file from
+[#285](https://github.com/DenisSergeevitch/whales2human/pull/285),
+[#410](https://github.com/DenisSergeevitch/whales2human/pull/410) and
+[#415](https://github.com/DenisSergeevitch/whales2human/pull/415).
+The roster pins generation, size and SHA-256.
+
 ## S285A Adrift markers
 
 **S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
@@ -6105,6 +6117,10 @@ CCES files. Thanks to @GusevV1987 for the compendium lead
 in [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
 No table or locations included.
 
+In [#443](https://github.com/DenisSergeevitch/whales2human/pull/443)
+reuse UTC, DriftName and species for both surveys. Require 25 Pm
+marks in the first nominal minute. No locations or raw data included.
+
 ## S279A California Current audio
 
 **NOAA Southwest Fisheries Science Center** (2025).
@@ -6123,6 +6139,16 @@ Accessed
 file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
 Stereo arrival times on drifts 4 and 17. No audio redistributed.
 
+Accessed
+21 December 2026 under the [NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml).
+[18 new files](experiments/shared-drift.sha256) from four drifts,
+plus [219 files](experiments/shared-repeat.sha256) on drifts 4
+and 17 from [#415](https://github.com/DenisSergeevitch/whales2human/pull/415)
+and [#423](https://github.com/DenisSergeevitch/whales2human/pull/423),
+disjoint in file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+[Shared drift](theories/current/shared-drift.md) measures stereo
+delays and internal waveform peaks. No audio redistributed.
+
 ## S279R California Current field methods
 
 **Anne E. Simonis, Jennifer S. Trickey, Jay Barlow, Shannon
@@ -6137,6 +6163,11 @@ no report material included.
 
 Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
 separation and travel time limit in [level and pace](theories/current/beam-pace.md).
+Credit the survey teams and analysts. No separate license assumed,
+no report material included.
+
+Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
+separation and receiver geometry for [shared drift](theories/current/shared-drift.md).
 Credit the survey teams and analysts. No separate license assumed,
 no report material included.
 
