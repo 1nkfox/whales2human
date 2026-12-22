@@ -3,7 +3,8 @@
 @SeiOkami with Codex · [PR #1358](https://github.com/DenisSergeevitch/whales2human/pull/1358) · 2026-12-22 · [W04](../../discoveries/fourth-click.md)
 
 Adding the fourth-click cue lowered the mean Brier loss from **0.07636 to
-0.06884** across six scored Dominica dates. The estimated gain was
+0.06884** across six scored dates from the seven reused [W04 development
+dates](../../experiments/README.md#which-recordings-count). The estimated gain was
 **+0.00752**, with a descriptive date-resampling interval from
 **−0.00245 to +0.01822**. The [frozen plan](../../experiments/w04-recent-lengths-plan.md)
 calls this **unresolved**. W04's published association remains in place.
@@ -19,6 +20,10 @@ how often recent calls reached seven, both within the local caller label
 and across labels. It also used whether the latest call with that local
 label reached seven. The second forecast added only W04's sharp flag.
 Both fits withheld the whole test date.
+
+The competing-mark guard stops at click four. Excluding a call because
+a nearby competing mark arrives after click four would make eligibility
+depend on information unavailable when the forecast is made.
 
 The history was built from marks before the current onset. We counted
 only the marks visible by then for prior starts within 30 s, and treated
@@ -60,6 +65,26 @@ squared loss was at S01 line 1229 (header is line 1). That mild call
 reached seven, while its predicted chance fell from .410 to .260. The
 replay gives every locator and both decisions.
 
+## Post hoc checks after review
+
+The frozen history and pace model uses log gaps 1 and 2 and omits gap 3.
+Following the timing comparison in [#557](../failed/fourth-budget.md), we
+refit on the same 337 calls with the same held-out dates and ridge penalty.
+Adding log gap 3 in place of the sharp flag gave equal-date Brier loss
+**.068978**, close to **.068835** with the sharp flag alone. Adding the
+sharp flag on top of log gap 3 lowered loss to **.067555**, an additional
+gain of **+.001423**. The primary result does not isolate sharpness from
+the third-gap duration. Keep the log-gap-3 control in the next test.
+
+The history model had at least one prior same-role proxy with seven or
+more visible marks for **51/337** calls, including **31** on 2 March.
+Among the 37 calls that reached seven, **18** had no such proxy.
+
+Deleting each date from both training and testing before fitting gave
+the frozen contrast a gain of **+.007148** without 2 March (the planned
+check) and **+.002877** without 31 March (post hoc). The original
+unresolved verdict still applies.
+
 ## Once the fifth mark arrives
 
 On the 322 calls that also had a fifth mark and passed its competing-mark
@@ -88,6 +113,7 @@ CC BY 4.0 [Zenodo archive](https://doi.org/10.5281/zenodo.10817697).
 The model scores reused annotations. To distinguish a cue from a bout's
 mix of coda types, repeat the frozen comparison on new encounters with
 continuous audio and source labels and boundaries resolved independently
-of the opening and length test. Include both sharp and mild calls with
+of the opening and length test. Include the log-gap-3 comparison from
+the start. Include both sharp and mild calls with
 recent same-caller history and report whether gains persist within
 matched repeated openings.
