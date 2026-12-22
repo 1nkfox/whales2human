@@ -309,11 +309,31 @@ def transfer(y, x, c, k, strict):
     return [np.concatenate(v) for v in zip(*out)]
 
 
+def second_tag(data, tags):
+    """Heard codas that another whale's tag recorded too, and how many of those it credits to its own wearer."""
+    seen, theirs = 0, 0
+    for date, d in data.items():
+        t, credit = d["table"], {}
+        for tag, o in tags.items():
+            if DATES[tag[2:5]] == date and tag != d["tag"]:
+                i, j = np.nonzero(np.abs(t["gaps"][:, None] - o["gaps"]).max(2) < .002)
+                ahead = o["start"][j] - t["start"][i]
+                near = np.abs(ahead[:, None] - ahead) < 1
+                if len(i) and near.sum(1).max() >= 5:         # the clock offset that most equal rhythms share
+                    best = near[near.sum(1).argmax()]
+                    credit.update(zip(i[best], o["own"][j[best]]))
+        named = [credit[k] for k in d["row"] if k in credit]
+        seen, theirs = seen + len(named), theirs + sum(named)
+    return seen, theirs
+
+
 def who(root):
     for name, how in (("one listener per date", {}), ("the second listener", {"rank": 1}), ("the wearer's own codas", {"own": True})):
         data = gather(root, **how)
         c = stack(data)
         print(f"{name}: {len(c.date)} codas, {c.exchange.max() + 1} exchanges, {len(data)} dates, {len(set(c.whale))} whales")
+        if "own" not in how:
+            print("  {} of the codas are on another tag too, which credits {} to its own wearer".format(*second_tag(data, read_table(root / TABLE))))
         for date, d in data.items():
             m = c.date == date
             kind, n = np.unique(c.kind[m], return_counts=True)

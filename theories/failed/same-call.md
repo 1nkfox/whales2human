@@ -119,6 +119,12 @@ p = .30. It also found the open choice above. Its five scores match ours within 
 0.89 against 1.16. Two tags store 12.5 readings per second. We rounded a second to 12 readings
 and it used 12 or 13. With our rounding it gets 1.12.
 
+**Right caller, right time?** The table's authors decided who called. On five dates another whale
+wore a tag too. It recorded 211 of our 2,071 codas and credits 107 to its own wearer, which confirms
+the caller. The rest rely on the labels. Codas and movement come from the same tag, so no clocks
+had to be matched. [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) found two tags
+that skip some seconds. On 091a the coda table skips them too. On 078c our 32 codas come earlier.
+
 **Was the tag still on the whale?** Every scored window comes before the last time the tag was
 deeper than 5 m. A loose tag floats. The margin is at least 32 minutes on 12 of the 14 tags,
 1.6 on sw106a and 2.3 on sw103a. Without either of those two dates p is .35 and .33.
