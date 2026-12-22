@@ -156,6 +156,27 @@ merged runs removed
     began 3-15 min earlier     3 vs  1.96  p 0.201
     every listener together   31 vs 27.11  p 0.134
     best of the four gaps, against the best by chance: p 0.143
+complete dives that begin beside a shared click
+  sw14_119a 1, sw14_119b 1, sw15_061b 2, sw15_061c 1, sw15_078c 1, sw15_078d 1, sw15_090a 3, sw15_090b 2, sw15_091a 3, sw15_091b 3, sw18_140a 1, sw18_140b 1, sw19_241a 10, sw19_241b 4
+those dives removed. Later starts left: sw02_254 5, sw14_119 1, sw15_061 2, sw15_078 3, sw15_090 1, sw15_091 2, sw18_140 1, sw21_215 2, sw19_241 2, sw17_186 2
+  near pairs (decides)               before   3 vs  3.16 (p 0.562)  after  10 vs  6.56 (p 0.022)  both p 0.069  after-before p 0.076  -> no early quitting
+  reused dates                       before   3 vs  3.16 (p 0.571)  after  10 vs  6.44 (p 0.017)  both p 0.060  after-before p 0.060  -> no early quitting
+  new near pair                      before   0 vs  0.00 (p 1.000)  after   0 vs  0.12 (p 1.000)  both p 1.000  after-before p 1.000  -> no early quitting
+  far pair                           before   0 vs  0.00 (p 1.000)  after   1 vs  0.25 (p 0.244)  both p 0.244  after-before p 0.244  -> no early quitting
+  reused dates, every gap
+    began 3-15 min later      10 vs  6.44  p 0.017
+    began 0-3 min later        4 vs  3.16  p 0.305
+    began 0-3 min earlier      1 vs  1.00  p 0.835
+    began 3-15 min earlier     3 vs  1.84  p 0.173
+    every listener together   18 vs 12.44  p 0.005
+    best of the four gaps, against the best by chance: p 0.019
+  nine near dates, every gap
+    began 3-15 min later      10 vs  6.56  p 0.023
+    began 0-3 min later        4 vs  3.16  p 0.309
+    began 0-3 min earlier      1 vs  1.00  p 0.835
+    began 3-15 min earlier     3 vs  1.84  p 0.161
+    every listener together   18 vs 12.56  p 0.012
+    best of the four gaps, against the best by chance: p 0.034
 
 $ recount.py D
 near pairs     before 3 vs 2.45  after 13 vs 8.82  p before, after, both, after-before: 0.380 0.035 0.041 0.108
@@ -163,3 +184,8 @@ reused dates   before 3 vs 2.36  after 10 vs 4.78  p before, after, both, after-
 new near pair  before 0 vs 0.09  after 3 vs 4.04  p before, after, both, after-before: 1.000 0.744 0.763 0.720
 far pair       before 0 vs 0.00  after 1 vs 0.25  p before, after, both, after-before: 1.000 0.240 0.240 0.240
 reused dates, began 0-3 min later: before 6 vs 9.28, after 8 vs 10.28
+without dives that begin beside a shared click
+  near pairs: before 3 vs 3.16, after 10 vs 6.56
+  reused dates: before 3 vs 3.16, after 10 vs 6.44
+  new near pair: before 0 vs 0.00, after 0 vs 0.12
+  reused dates, began 0-3 min later: before 1 vs 1.18, after 4 vs 3.16

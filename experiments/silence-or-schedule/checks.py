@@ -32,8 +32,27 @@ def surfaced(folder, clicks):
     return out
 
 
+def shared_starts(clicks):
+    """Dives that begin within 60 s of a click both tags list, so the start may be the other whale's. After #1284.
+
+    The scorer, like T-1229, checks only the end of a dive for this."""
+    print("complete dives that begin beside a shared click")
+    out = {}
+    for date in [*s.REUSED, *s.NORWAY]:
+        for g in (cs.DEPTH | cs.SHARED_CLICKS | s.NORWAY)[date]:
+            whale = {t: cs.Whale(*clicks[t]) for t in g}
+            for a in g:
+                w, hit = whale[a], np.zeros(len(whale[a].start), bool)
+                for b in g:
+                    if b != a:
+                        hit |= cs.beside(w.start, cs.shared(w.t + g[a], whale[b].t + g[b]) - g[a])
+                out[a] = [*out.get(a, []), *w.start[w.whole & hit]]
+    print("  " + ", ".join(f"{t} {len(set(v))}" for t, v in out.items() if v))
+    return out
+
+
 def without_merged(date, bad):
-    """The same date with merged runs removed as listener's dives, as companion's dives and from the comparison."""
+    """The same date with the runs in bad removed as listener's dives, as companion's dives and from the comparison."""
     for tag in list(date.start):
         keep = ~np.isin(date.start[tag], bad[tag])
         number = np.cumsum(keep) - 1
@@ -102,6 +121,15 @@ def main():
         s.tell(name, [dates[d] for d in days], rng, 4999)
     print("  nine near dates, every gap")
     after([dates[d] for d in near], rng, 4999)
+    begin = shared_starts(clicks)
+    dates = {k: without_merged(v, begin) for k, v in s.load(folder).items()}
+    print("those dives removed. Later starts left:",
+          ", ".join(f"{d} {sum(s.NEAR <= x[1] < s.FAR for t in v.tags for x in v.link[t])}" for d, v in dates.items()))
+    for name, days in s.SETS.items():
+        s.tell(name, [dates[d] for d in days], rng, 4999)
+    for name, days in (("reused dates", s.REUSED), ("nine near dates", near)):
+        print(f"  {name}, every gap")
+        after([dates[d] for d in days], rng, 4999)
 
 
 if __name__ == "__main__":

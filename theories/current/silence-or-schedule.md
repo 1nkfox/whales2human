@@ -1,18 +1,19 @@
 # Does the second whale stop hunting because the first fell silent, or because they come up together?
 
-**Unclear, and the lead did not carry over to the one new date.** [T-1229](companion-stop.md) found that a whale which begins its dive
-3 to 15 minutes after a companion tends to stop clicking early once the companion has stopped. We looked at the minutes
-**before** the companion stopped as well. A whale that reacts to silence has nothing to react to yet. A whale on a shared schedule may already be leaving.
+**Unclear.** [T-1229](companion-stop.md) found that a whale which begins its dive 3 to 15 minutes after a companion tends to stop clicking
+early once the companion has stopped. We looked at the minutes **before** the companion stopped as well. A whale that reacts to silence
+has nothing to react to yet. A whale on a shared schedule may already be leaving.
 
 On nine dates, 13 of these dives ended in the ten minutes after the companion's last click, where the whale's own other dives predict 8.8.
 In the ten minutes before it 3 ended, against 2.5. The excess after is not clearly larger than the one before (p = .11), so the rule we wrote down gives no verdict.
 
-**Two facts speak against a simple reaction to silence.**
+**The click table itself is in the way.** Some dives in it begin with clicks that both tags list, so the start may belong to the other whale.
+Our rule, like T-1229's, checked only how a dive ends. Dropping those dives, a check made after the score, removes the two facts that first seemed to speak against a reaction to silence:
 
-- On the new date, two whales off Norway that could hear each other, 3 dives ended after the stop where 4.0 were expected.
-- On the dates T-1229 used, whales that began **under** 3 minutes later heard the same silence. They stopped early no more often than usual, 8 against 10.3.
+- **The new date.** Off Norway 3 dives ended after the stop where 4.0 were expected. Only two of its seven later starts are free of shared clicks, so that date says next to nothing.
+- **Whales that began under 3 minutes later.** They heard the same silence and seemed not to respond, 8 ends against 10.3. Without doubtful starts it is 4 against 3.2.
 
-Plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/silence-or-schedule/plan.md)
+@Danikanik · [#PR](PRURL). Plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/silence-or-schedule/plan.md)
 · [full output](../../experiments/silence-or-schedule/output.txt) · [replay](../../experiments/README.md#silence-or-schedule).
 Exploratory on eight reused dates. The ninth was new to this question, though other tests here have used it.
 
@@ -37,9 +38,22 @@ A window of 15 minutes instead of 10 would have given "silence", one of 5 minute
 
 ## Trying to break it
 
-Chosen after the score, in [checks.py](../../experiments/silence-or-schedule/checks.py).
+**Doubtful starts, the check that matters most.** @tutaf's open [#1284](https://github.com/DenisSergeevitch/whales2human/pull/1284) showed that seven apparent joint starts in this table are
+clicks listed on two tags. We then dropped every dive that begins within 60 s of a shared click: 14 dives on the new date and 20 on the reused ones.
 
-- **The same silence, another listener.** Ends in the ten minutes after the stop, by when the listener began:
+| Ends in the 10 min after the stop | As scored | Without doubtful starts |
+| --- | ---: | ---: |
+| Began 3–15 min later, eight reused dates | 10 vs 4.78 | 10 vs 6.44 (p .017) |
+| Began 3–15 min later, new date | 3 vs 4.04 | 0 vs 0.12 |
+| Began 0–3 min later, eight reused dates | 8 vs 10.28 | 4 vs 3.16 (p .31) |
+| Every listener within 15 min, nine dates | 31 vs 27.56 | 18 vs 12.56 (p .012) |
+
+The nine dates then give 3 vs 3.16 before and 10 vs 6.56 after. The combined p is .069 and the rule would read "no early quitting". The last row leans towards the silence instead.
+A verdict that turns on which dives are trusted is not one to build on. Dropping is also crude: one of the two whales did make those clicks, and close pairs lose the most dives.
+
+Also chosen after the score, in [checks.py](../../experiments/silence-or-schedule/checks.py).
+
+- **The same silence, another listener.** Ends in the ten minutes after the stop, by when the listener began, with all dives kept:
 
   | Listener began | Eight reused dates | Nine near dates |
   | --- | ---: | ---: |
@@ -55,21 +69,23 @@ Chosen after the score, in [checks.py](../../experiments/silence-or-schedule/che
 - **Runs that are not one dive.** Six Norwegian runs of clicks hold a visit to the surface, because those whales kept clicking. Two on 241b last 88 and 125 minutes, and
   gave two listeners a companion's "stop" that was no such thing. Without them the nine dates give 13 vs 9.03 after the stop (combined p .046, after minus before p .118) and the new pair 3 vs 4.25. Same verdict.
 - **Drift over the day.** Rotating a whale's dives instead of shuffling them gives p .044 and .090.
-- **Recount.** [recount.py](../../experiments/silence-or-schedule/recount.py) shares no code with the scorer or T-1229 and uses plain loops. Every count and expected value agrees. The same agent wrote both.
+- **Recount.** [recount.py](../../experiments/silence-or-schedule/recount.py) shares no code with the scorer or T-1229 and uses plain loops. Every count and expected value agrees, with and without doubtful starts. The same agent wrote both.
 
 ## What this does not say
 
-- **It does not refute T-1229.** The new date has seven cases. If seven listeners in ten truly reacted, it would have shown that only 35% of the time.
+- **It neither confirms nor refutes T-1229.** Even with all seven cases, the new date would have shown a reaction by seven listeners in ten only 35% of the time.
   With all nine dates a strong reaction gets the verdict "silence" in 62% of simulated worlds, and one of four in ten in 20%.
-- Few dives could have ended before the stop at all (2.5 expected), so "no excess before" is weak evidence too.
+- Few dives could have ended before the stop at all (2.5 to 3.2 expected), so "no excess before" is weak evidence too.
 - Shared prey stays open. Two whales may leave a spent patch a few minutes apart.
 - Nothing shows that a listener heard a particular stop. On the new date the two tags share 2,319 clicks, so sound passed between the whales that day.
 - The new date is from Norway, six of the eight reused ones from Dominica. A difference in habit could hide a real effect.
 
 ## What would settle it
 
-A date where the companion stops and **stays down**, or surfaces while still clicking. Silence and surfacing then come apart, which no larger count of ordinary dives achieves.
-Failing that, new close pairs scored with this rule unchanged, and with listeners that began 0 to 3 minutes later named in advance as the control.
+First, decide from the sound which whale made the clicks that two tags share. Without that, dive starts on close pairs, the very pairs this question needs, cannot be trusted.
+
+Then a date where the companion stops and **stays down**, or surfaces while still clicking. Silence and surfacing then come apart, which no larger count of ordinary dives achieves.
+Failing that, new close pairs with checked starts, and with listeners that began 0 to 3 minutes later named in advance as the control.
 
 Data: click times from [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales), Marques and colleagues, no licence stated, read for local analysis. Baseline minutes from
 [S148M](../../SOURCES.md#s148m-norwegian-minute-records), Isojunno and the 3S teams, CC BY 4.0, and [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags), Wensveen and colleagues. No source rows included.

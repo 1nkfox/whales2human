@@ -92,8 +92,9 @@ def span(date, group, tag, a, b):
 
 raw, base = clicks(), minutes()
 found = {k: dives(v) for k, v in raw.items()}
-kept = {}
+kept, sure = {}, {}  # sure: dives that do not begin beside a shared click either
 for tag, (use, ds) in found.items():
+    doubt = []
     for date, g in SETS:
         if tag in g and date != "sw02_254":
             for other in g:
@@ -101,12 +102,14 @@ for tag, (use, ds) in found.items():
                     shift = g[other] - g[tag]
                     hits = twice(use, [x + shift for x in found[other][0]])
                     ds = [d for d in ds if not close(d[1], hits)]
+                    doubt.append(hits)
     if tag in LOCAL:
         ds = [d for d in ds if d[0] + LOCAL[tag] >= 15 * 3600 + 20 * 60]
     if tag[:4] in ("sw17", "sw19"):
         o = next(g[tag] for _, g in SETS if tag in g)
         ds = [d for d in ds if all(ok for t, ok in base[tag] if d[0] - 60 < t - o < d[1])]
     kept[tag] = ds
+    sure[tag] = [d for d in ds if not any(close(d[0], hits) for hits in doubt)]
 
 
 def tally(name, length, low=180, high=900):
@@ -151,3 +154,9 @@ for label, name in (("near pairs", reused + ["sw19_241"]), ("reused dates", reus
     print(f"{label:14s} before {b} vs {eb:.2f}  after {a} vs {ea:.2f}  p before, after, both, after-before:",
           *(f"{(1 + n) / 2000:.3f}" for n in worse))
 print("reused dates, began 0-3 min later: before %d vs %.2f, after %d vs %.2f" % tally(reused, true, 0, 180))
+kept = sure
+true = {t: [b - a for a, b in ds] for t, ds in kept.items()}
+print("without dives that begin beside a shared click")
+for label, name in (("near pairs", reused + ["sw19_241"]), ("reused dates", reused), ("new near pair", ["sw19_241"])):
+    print(f"  {label}: before %d vs %.2f, after %d vs %.2f" % tally(name, true))
+print("  reused dates, began 0-3 min later: before %d vs %.2f, after %d vs %.2f" % tally(reused, true, 0, 180))
