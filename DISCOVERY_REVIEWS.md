@@ -1586,5 +1586,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1052](https://github.com/DenisSergeevitch/whales2human/pull/1052). No discovery changed. The [paired comparison](experiments/ornament-time.md) favors later changes on the pooled annotations but leaves a listener's response untested.*
 
-*2026-12-22 · @aklto · PR pending. No discovery changed. The [joint settling recheck](experiments/joint-quiet-recheck.md) reuses the four #1112 dates: a pre-level-matched null leaves a +24.3-point gain without April 1, and other single-tag external codas show none. Joint settling is not in the discovery table and no progress check passes, since nothing was tested on new recordings.*
+*2026-12-22 · @aklto · PR pending. No discovery changed. The [joint settling recheck](experiments/joint-quiet-recheck.md) reuses the four #1112 dates: a pre-level-matched null leaves a +24.3-point gain without April 1 (significance uncalibrated, 30 of 36 cues in one bout). No gain was detected after other single-tag external codas. Joint settling is not in the discovery table and no progress check passes, since nothing was tested on new recordings.*
 

@@ -22949,6 +22949,10 @@ Expect "rebuilt: matched 111, aligned 92, disjoint 51", Test 1 gain
 0.4951 (0.2426 without 2015-04-01, verdict survives) and Test 2 gain
 0.0487 (no single-tag settling). The second command is the post hoc
 factor-1.5 sensitivity: gain 0.4266, 0.1875 without 2015-04-01.
+Post hoc after review, `python3 -I experiments/joint_quiet_posthoc.py
+"$D/retagged.csv" "$D/S06"` (cues from the merged selector, separate
+scoring) asserts the 17 hits and prints single-tag gain 0.2763 at joint
+cues and 0.0452 for strictly single-tag codas.
 
 ## Two listeners
 

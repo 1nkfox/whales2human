@@ -60,17 +60,20 @@ All 51 were usable. These controls overlap and are descriptive. Two
 implementations agreed on daily counts. There is no independent split
 or calibrated significance test.
 
+Seek repeated events on several new dates with verified source and
+wearer clocks. Match on prior pitch trend, swimming phase and activity
+before the call. Require the margin after removing any one date.
+
 ## Third-party check (@aklto, same dates)
 
 A [separately coded recheck](../../experiments/joint-quiet-recheck.md)
 rebuilt the same 51 cues and 17 hits. Against shifts matched on each
 tag's pre-window level, the gain without April 1 is 24.3 points
-(36.7% vs 12.4%), so regression to the mean from a busy pre-window does
-not explain it. Three hits (2196, 2200, 2207) do look like regression
-cases. The single-tag rule after 242 other external codas on the same
-tags shows no gain over matched shifts (+4.9 points, p ≈ 0.12). The
-effect belongs to codas logged on both tags. Why remains open.
-
-Seek repeated events on several new dates with verified source and
-wearer clocks. Match on prior pitch trend, swimming phase and activity
-before the call. Require the margin after removing any one date.
+(36.7% vs 12.4%; 33.3% vs 16.2% in the March 31 bout that holds 30 of
+36 scored cues). So regression to the mean from a busy pre-window does
+not explain it on these dates. Significance is not calibrated. Three
+hits (2196, 2200, 2207) do look like regression cases. After 237
+strictly single-tag external codas on the same tags, no gain over
+matched shifts was detected (+4.5 points). That is close to each tag's
+own +8 at the joint cues on March 31. So there is no evidence yet that
+codas logged on both tags differ.

@@ -9,20 +9,36 @@
 sensitivity check of one rival explanation, written with separate
 code. It is not an independent replication.
 
-## Result in one paragraph
+## Result in one paragraph (revised post hoc after review)
 
-The joint settling rate is not explained by regression to the mean
-from a busy pre-window. Against shifts of both tags that match each
-tag's pre-window level within a factor 1.25, the cue rate stayed above
-the control rate on all three dates that kept cues. Without the single
-2015-04-01 cue the gain is **24.3 points** (36.7% vs 12.4%). But the same
-single-tag rule after **other** external codas on the same eight tags
-shows no effect beyond matched controls (+4.9 points, p = 0.11–0.12).
-So the effect is tied to the 51 codas logged on both tags, not to
-external codas in general. Three of the 17 merged hits (rows
-2196, 2200, 2207) do look like regression cases: their second-tag pre
-levels (1.05, 0.73, 0.85) are among the highest on the date and matched controls pass 60–70% of the time
-(post hoc, factor 1.5).
+On these dates the joint gain is not explained by regression to the
+mean from a busy pre-window. We compared each cue with shifts of both
+tags whose pre-window level matched each tag's level within a factor
+of 1.25. The cue rate was higher than the control rate on all three
+dates that kept cues.
+
+Without the single 2015-04-01 cue, the gain is **24.3 points** (36.7% vs
+12.4%). 30 of the 36 scored cues come from one bout on 2015-03-31. Taken
+alone, that bout gives 33.3% vs 16.2%. The significance is therefore
+not calibrated, and the planned "survives" means only that the gain
+clears the planned margins.
+
+After **other**, strictly single-tag external codas on the same eight
+tags, no gain over matched controls was detected (+4.5 to +4.9 points,
+not excluding 10). That is about the size of each tag's own gain at the
+joint cues on 2015-03-31 (+8 points). So this check gives no evidence
+that codas logged on both tags differ.
+
+Three of the 17 merged hits (rows 2196, 2200 and 2207) do look like
+regression cases. Their second-tag pre levels (1.05, 0.73 and 0.85 rad)
+are among the highest on the date. Matched controls pass 60–70% of the
+time (post hoc, factor 1.5).
+
+*Earlier wording, replaced after review:* "shows no effect beyond
+matched controls … So the effect is tied to the 51 codas logged on both
+tags, not to external codas in general." This overstated a null.
+Problem 3 of the review also showed that the Test 2 pool could contain
+dual-logged codas.
 
 ## Reproduction
 
@@ -76,12 +92,45 @@ the eight tags, 245 taken at ≥ 8 s spacing per tag, 0 invalid windows,
 | 2015-03-31 | 136 | 0.434 | 0.373 | 0.357 |
 | 2015-04-01 | 68 | 0.397 | 0.305 | 0.279 |
 
-Equal-date 38.8% vs 34.0%, gain 4.9 points; p = 0.1196 in the first run
-and 0.1135 after the post hoc lines changed the random stream. Against
-unmatched ±12 s shifts, −0.7 points. Planned verdict: **no single-tag
-settling beyond matched shifts.** By contrast, at the 51 joint cues each
-tag alone passed about 60% of the time (the merged re-paired rate
-35.6% is the product of the two).
+Equal-date 38.8% vs 34.0%, gain 4.9 points. p = 0.1196 in the first
+run, before the post hoc lines were added. The committed script prints
+0.1135, because those lines consume the random stream first. Against
+unmatched ±12 s shifts the gain is −0.7 points. The script's verdict
+label is "no single-tag settling beyond matched shifts". Read it as
+"not detected" (see the revised paragraph). *Removed after review:* an
+unprinted "about 60% per tag" figure. It is replaced by check (c) below.
+
+## Post hoc checks after review
+
+Run with `joint_quiet_posthoc.py`, a second implementation. It takes
+the cues from the merged #1112 selector, not from my selector, and
+rescores the windows with new numpy code.
+
+- (a) It reproduces the 17 merged hits by row number (asserted).
+- (b) Test 1 rescored gives the same per-date values and gain
+  (0.4951; 0.2426 without April 1). On 2015-03-31, 10 of 30 cues hit,
+  against a mean control rate of 0.162. Shift steps of 6 s (windows
+  that do not overlap, at least 3 matches) leave only 15 cues on two
+  dates (gain 0.56), which is too few to inform.
+- (c) Each tag alone at the joint cues, against single-tag matched
+  shifts:
+
+  | Date | Tag-cues | Rate | Matched |
+  | --- | ---: | ---: | ---: |
+  | 2014-04-29 | 16 | 0.438 | 0.323 |
+  | 2015-03-19 | 3 | 0.333 | 0.166 |
+  | 2015-03-31 | 80 | 0.488 | 0.406 |
+  | 2015-04-01 | 2 | 1.000 | 0.258 |
+
+  The equal-date gain is 27.6 points, but on the only well-sampled date
+  it is +8.
+- (d) Test 2 restricted to external codas with no ≤ 2 ms pattern match
+  on another tag of the same day: 694 codas, 226 removed as possible
+  dual-logged, 237 scored, 3 abstained. The result is 38.4% vs 33.9%
+  (+4.5 points). Per-date gains are +4.3, −0.2, +4.8 and +9.1.
+
+Pitch values are sums of absolute 10 Hz differences in the S06 `pitch`
+variable, read as radians.
 
 ## Units and what this cannot exclude
 
@@ -92,9 +141,14 @@ tag alone passed about 60% of the time (the merged re-paired rate
   Only three dates contribute, one with a single cue.
 - Pre-level matching does not match pitch trend, stroke phase, dive
   phase or the wearer's own clicking.
-- Why codas heard on both tags differ from codas heard on one is open.
-  Reception on both tags may select moments of particular posture or
-  low flow noise, which could also shape the next 4 s of pitch.
+- Whether codas heard on both tags differ from codas heard on one is
+  untested at this sample size (see check (c)).
+- Matched shifts step by 1 s over 2 s windows, so a cue's 5+ matches
+  can come from one or two control episodes. Control windows may also
+  fall on other cues or wearer codas in the dense bout; nothing excludes
+  them.
+- The script was committed together with the results, so the commit
+  history does not show it was fixed before scoring. The plan was.
 - Abstention removed the cues with the most extreme pre levels under
   the planned factor; the post hoc 1.5 run shows the verdict does not
   depend on that.
@@ -108,7 +162,10 @@ From the repository root, with inputs verified by SHA-256 in the script
 ```sh
 python3 -I experiments/joint_quiet_recheck.py "$D/retagged.csv" "$D/S06"
 python3 -I experiments/joint_quiet_recheck.py "$D/retagged.csv" "$D/S06" 1.5
+python3 -I experiments/joint_quiet_posthoc.py "$D/retagged.csv" "$D/S06"
 ```
+
+The third command (post hoc, after review) prints checks (a)–(d).
 
 The first prints the Test 1 and Test 2 numbers above; the second is the
 post hoc factor-1.5 sensitivity. Random seed 20261222. Python 3,
