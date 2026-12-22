@@ -2411,3 +2411,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1492](https://github.com/DenisSergeevitch/whales2human/pull/1492). No discovery changed. [A whale's own feeding](theories/failed/feed-and-stay.md) did not tell how much longer it stays down: +0.24 min per buzz, p .085, on 185 reused hunts, and +0.03 with depth and the first buzz held. No progress check moved.*
 
+*Reviewed 2026-12-22 in [#1551](https://github.com/DenisSergeevitch/whales2human/pull/1551). No discovery changed. [Predicting B’s last click](theories/failed/partner-ending.md) from A’s first two gaps increased later error. This tests a different forecast from the within-call slowdown and fourth-click findings. No progress check changes.*
