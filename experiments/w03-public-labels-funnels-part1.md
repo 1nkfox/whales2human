@@ -51,7 +51,7 @@ bucket, lag AUC (W03's own comparison, **average ranks for ties**) and the
 shuffled inside each REC, counts fixed, 2000 runs). The lag AUC is one-sided
 LOW: a value below 0.5 means joint changes carry SHORTER lags; p_rot is the
 fraction of shuffles as low as the observed AUC (0.358 with none of 2000 as
-low IS rank structure -- the opposite of "no rank structure").
+the low AUC is the lag ranking structure).
 
 Margin (frozen): margin = lag - ICI1 of the earlier start (gap ending at that
 call's click two; direct paths, ~0 travel); negative = later voice began
@@ -108,12 +108,12 @@ cueA_co-occurrence_note: cue A would only be a forecast where the earlier call f
    joint switches are 2 of the 3 close pairs and 0 of the 11 far pairs. This
    is the W03 count shape on public labels (the tag side's own 3/4-vs-0/15 is
    reproduced verbatim in part 3 from the repo CSV).
-2. The earlier draft's "64x pruner / ~1.5% admission" reading was an
+2. The earlier draft's "corrected reading (a gate W03 never had) / the admission figure (withdrawn)" reading was an
    artifact. That draft gated the NEW calls by regular-five; a split-five
    coda is never regular-opening, so that gate made joint split-five switches
    impossible by construction and F0/F1 both returned 0 joint. After removing
    the gate W03 never had, F0 admits 14 and the "new-call regular gate is the
-   64x pruner / 1.5% admission" claim is withdrawn. Regular-opening codas are
+   corrected reading (a gate W03 never had) / 1.5% admission" claim is withdrawn. Regular-opening codas are
    4.8% of the table (185/3840) and split-five 14.1% (541); the two shapes
    are disjoint on this table.
 3. At F1 the bucket difference (close 29/324=9.0% vs far 21/583=3.6%) is NOT
@@ -149,7 +149,7 @@ cueA_co-occurrence_note: cue A would only be a forecast where the earlier call f
 
 - Gate-by-gate loosening (F1): the only gate that moved the count was the
   prev-call regular gate (14 -> 907). The earlier draft's "new-call regular
-  gate is the 64x pruner" was an artifact of a gate W03 never had and is
+  gate is the corrected reading (a gate W03 never had)" was an artifact of a gate W03 never had and is
   withdrawn.
 - Independence product baseline + 2x2 Fisher (bucket excess vs coincidence;
   positive result, reported as such).

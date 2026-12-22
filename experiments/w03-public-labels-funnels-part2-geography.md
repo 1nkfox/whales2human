@@ -39,7 +39,7 @@ n=907 cueA_earlier_split5 AUC=0.577 p_rot=0.247 | cueB_prev_ends_1s AUC=0.499 p_
 2. The autopsy is corrected: regular-opening codas are 4.8% of the table
    (185/3840) vs split-five 14.1% (541); the two shapes are disjoint on this
    table (a split-five coda is never regular-opening), so the "new-call
-   regular gate" that the earlier draft called the "64x pruner" and "~1.5%
+   regular gate" that the earlier draft called the "corrected reading (a gate W03 never had)" and "~1.5%
    admission" is not W03's gate at all and both claims are withdrawn.
    Dropping the prev-call regular gate moves 14 -> 907 (the only gate that
    moves the count).
@@ -86,8 +86,8 @@ n=907 cueA_earlier_split5 AUC=0.577 p_rot=0.247 | cueB_prev_ends_1s AUC=0.499 p_
 ## Disproof attempts run (all frozen before these outcomes)
 
 - F1 gate loosening (which gate starves it; answer: the prev-call regular
-  gate, 14 -> 907). The earlier "new-call regular gate is the 64x pruner /
-  1.5% admission" was an artifact and is withdrawn.
+  gate, 14 -> 907). The earlier "new-call regular gate is the corrected reading (a gate W03 never had) /
+  the ~14-opportunity corrected figure was an artifact and is withdrawn.
 - Independence product baseline + 2x2 Fisher (bucket excess vs coincidence;
   positive result, not a kill -- reported as such).
 - Within-REC rotation nulls on lag-AUC (part 1) and cue A F2 (part 2): lag

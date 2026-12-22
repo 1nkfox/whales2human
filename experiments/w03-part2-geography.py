@@ -10,7 +10,7 @@ The funnel is W03's rule as written: the regular-five opening gate belongs to
 the PREVIOUS calls (already on the clock), not the two new calls (>=2 clicks
 only). The earlier part-1 draft wrongly gated the new calls by regular-five;
 since a split-five coda is never regular-opening, that draft's F0/F1 returned
-0 joint by construction and its "64x pruner / 1.5% admission" reading was an
+0 joint by construction and its "corrected reading (a gate W03 never had) / 1.5% admission" reading was an
 artifact. Corrected F0 admits 14 opportunities (the 13 S01 rows of
 experiments/paired-starts.csv among them): 2/3 close and 0/11 far joint.
 
@@ -218,5 +218,5 @@ pb = cue_rot_ge(1, auc_b)
 print("n=%d cueA_earlier_split5 AUC=%.3f p_rot=%.3f | cueB_prev_ends_1s AUC=%.3f p_rot=%.3f | reading=%s" % (
     len(cue_rows), auc_a, pa, auc_b, pb,
     "cueA_signal" if auc_a > auc_b and pa < 0.05 else ("cueB_rival_ge_cueA_shared_bout_density" if auc_b >= auc_a else "no_clear_order")))
-print("lag_rank_note: on F2 the joint-change lag AUC is 0.358 (one-sided LOW rotation p=0.000 over 2000 within-REC shuffles -- none as low); joint changes carry SHORTER lags (median 206 ms vs 400 ms for non-joint). That is rank structure in the lag, the opposite of 'no rank structure'. The margin is not extra evidence beyond the lag (a negative margin follows from a short lag plus the split-five first gap; recorded in #778).")
+print("lag_rank_note: on F2 the joint-change lag AUC is 0.358 (one-sided LOW rotation p=0.000 over 2000 within-REC shuffles -- none as low); joint changes carry SHORTER lags (median 206 ms vs 400 ms for non-joint). That is the lag ranking joint changes short. The margin is not extra evidence beyond the lag (a negative margin follows from a short lag plus the split-five first gap; recorded in #778).")
 print("EXPLORATORY_LABEL: part-2 cells (independence baseline, F2 margins, T02 on F2) computed after the corrected part-1 funnel was seen; the opportunity/margin/AUC/rotation rules themselves are the frozen corrected part-1 rules; not a held test, not a transfer; `Whale` = REC-local annotator label, no IPI voice check; same S01 development rows W01 was chosen on; no threshold chosen after outcomes. Scope: 187 of the 907 F2 pairs come from already-scored dates from 2015-04-01 on (not development rows); some exchanges appear on two tags and are counted once per tag here -- separate and deduplicate before any held claim.")
