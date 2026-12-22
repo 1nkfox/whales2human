@@ -251,9 +251,103 @@ def test_mode(d):
     print("VERDICT:", "held" if held else ("weakened" if obs > 0 else "failed"))
 
 
+def summary(label, u):
+    g = u["gain"].to_numpy()
+    lo, hi = boot_ci(g)
+    print(f"  {label}: tags {len(u)}, n {int(u['n'].sum())}, MSLE R {u['msle_R'].mean():.6f}, "
+          f"gain {g.mean():+.6f} [{lo:+.6f}, {hi:+.6f}], positive {(g > 0).sum()}/{len(g)}")
+
+
+def perm_gain(x, pb, m, full, groups, obs, n=NPERM):
+    rng = np.random.default_rng(SEED)
+    cue = x[PRIMARY].to_numpy(float)
+    idx = [np.flatnonzero((x[groups] == k).to_numpy()) for k in x[groups].unique()]
+    ge = 0
+    for _ in range(n):
+        perm = cue.copy()
+        for ii in idx:
+            perm[ii] = cue[rng.permutation(ii)]
+        ge += per_unit(x, pb, predict(m, x, full, (PRIMARY, perm)))["gain"].mean() >= obs
+    return (1 + ge) / (1 + n)
+
+
+def posthoc_mode(d):
+    """Post hoc attempts to break the frozen result. Added after the verdict was printed."""
+    print("POST HOC (not part of the frozen verdict)")
+    raw_dev, raw_test = load(d / "buzz_events.csv"), load(d / "buzz_features.csv")
+    dev = eligible(features(dswp(raw_dev)), "DSWP")
+    x = eligible(features(ceti(raw_test)), "CETI")
+    med = dev["log_prev_wait_raw"].median()
+    dev, x = fill_prev(dev, med), fill_prev(x, med)
+    full = RIVAL + [PRIMARY]
+    mR, mF = fit(dev, RIVAL), fit(dev, full)
+    pb, pf = predict(mR, x, RIVAL), predict(mF, x, full)
+    obs = per_unit(x, pb, pf)["gain"].mean()
+    # 1. within-dive permutation: is it the buzz's own rate or the dive's average rate?
+    print(f"  1. within-dive permutation p = {perm_gain(x, pb, mF, full, 'key', obs):.4f}")
+    # 2. rival refit on CETI itself (leave-one-tag-out), removing collection miscalibration
+    summary("2. CETI leave-one-tag-out refit of both models", per_unit(x, lowo(x, RIVAL), lowo(x, full)))
+    # 3. outcome without the post-buzz pause: next echolocation event to the next buzz
+    pause = raw_test.set_index(["unit_id", "buzz_order_in_dive", "dive_id"])["post_buzz_pause_s"]
+    xp = x.copy()
+    xp["pause"] = pause.reindex(list(zip(x["unit"], x["order"], x["key"].str.split("|").str[1]))).to_numpy()
+    xp["y"] = np.log((np.exp(xp["y"]) - xp["pause"]).where(lambda s: s > 0))
+    xp = xp.dropna(subset=["y"])
+    devp = dev.copy()
+    devp["pause"] = raw_dev.set_index(["deployment_id", "dive_id", "buzz_order_in_dive"])[
+        "post_buzz_pause_s"].reindex(list(zip(dev["key"].str.split("|").str[0],
+                                              dev["key"].str.split("|").str[1], dev["order"]))).to_numpy()
+    devp["y"] = np.log((np.exp(devp["y"]) - devp["pause"]).where(lambda s: s > 0))
+    devp = devp.dropna(subset=["y"])
+    summary("3. wait minus post-buzz pause, refit on DSWP",
+            per_unit(xp, predict(fit(devp, RIVAL), xp, RIVAL), predict(fit(devp, full), xp, full)))
+    # 4. add the post-buzz pause itself to the rival (uses the pause: not available at the last click)
+    devp["log_pause"], xp["log_pause"] = np.log(devp["pause"]), np.log(xp["pause"])
+    r4 = RIVAL + ["log_pause"]
+    summary("4. original wait, rival + log pause (needs the pause to end)",
+            per_unit(xp.assign(y=np.log(np.exp(xp["y"]) + xp["pause"])),
+                     predict(fit(devp.assign(y=np.log(np.exp(devp["y"]) + devp["pause"])), r4), xp, r4),
+                     predict(fit(devp.assign(y=np.log(np.exp(devp["y"]) + devp["pause"])), r4 + [PRIMARY]),
+                             xp, r4 + [PRIMARY])))
+    # 5. add during-buzz 3-D speed and peak rate to the rival (tactic proxies)
+    dev5 = dev.assign(speed=raw_dev.set_index(["deployment_id", "dive_id", "buzz_order_in_dive"])[
+        "pitch_adaptive_speed_3d_m_s"].reindex(list(zip(dev["key"].str.split("|").str[0],
+                                                        dev["key"].str.split("|").str[1],
+                                                        dev["order"]))).to_numpy())
+    x5 = x.assign(speed=raw_test.set_index(["unit_id", "dive_id", "buzz_order_in_dive"])[
+        "speed_3d_mps"].reindex(list(zip(x["unit"], x["key"].str.split("|").str[1], x["order"]))).to_numpy())
+    dev5, x5 = dev5.dropna(subset=["speed"]), x5.dropna(subset=["speed"])
+    r5 = RIVAL + ["speed", "log_dur", "log_ramp"]
+    summary("5. rival + 3-D speed, log duration, log ramp",
+            per_unit(x5, predict(fit(dev5, r5), x5, r5), predict(fit(dev5, r5 + [PRIMARY]), x5, r5 + [PRIMARY])))
+    # 6. acoustic-only rival keeps the 100 rows without movement data
+    r6 = ["log_order", "log_elapsed", "log_prev_wait", "first"]
+    z = features(ceti(raw_test))
+    z = z[z["y"].notna() & z["complete_hist"] & z["log_elapsed"].notna()
+          & ~((z["order"] > 1) & z["log_prev_wait_raw"].isna())].copy()
+    z = fill_prev(z, med)
+    summary("6. acoustic-only rival, all rows with a next buzz",
+            per_unit(z, predict(fit(dev, r6), z, r6), predict(fit(dev, r6 + [PRIMARY]), z, r6 + [PRIMARY])))
+    nok = z[z["depth"].isna()]
+    summary("6b. same, only rows without movement data",
+            per_unit(nok, predict(fit(dev, r6), nok, r6), predict(fit(dev, r6 + [PRIMARY]), nok, r6 + [PRIMARY])))
+    # 7. first buzz of the dive only / later buzzes only
+    for lab, m in [("7a. first buzz of dive", x["order"] == 1), ("7b. order >= 2", x["order"] >= 2)]:
+        summary(lab, per_unit(x[m], pb[m.to_numpy()], pf[m.to_numpy()]))
+    # 8. direction check: CETI-only slope of the residual on rate, by tag
+    r = x["y"].to_numpy() - pb
+    s = [np.polyfit(x.loc[x["unit"] == w, PRIMARY], r[(x["unit"] == w).to_numpy()], 1)[0]
+         for w in x["unit"].unique()]
+    print(f"  8. per-tag slope of rival residual on rate (log s per Hz): negative {sum(v < 0 for v in s)}/{len(s)},"
+          f" median {np.median(s):+.4f}")
+    # 9. collection shift in the cue
+    print(f"  9. median rate DSWP {dev[PRIMARY].median():.2f} Hz, CETI {x[PRIMARY].median():.2f} Hz;"
+          f" mean rival residual on CETI {r.mean():+.4f}")
+
+
 def main():
     d = Path(sys.argv[1])
-    {"dev": dev_mode, "test": test_mode}[sys.argv[2]](d)
+    {"dev": dev_mode, "test": test_mode, "posthoc": posthoc_mode}[sys.argv[2]](d)
 
 
 if __name__ == "__main__":

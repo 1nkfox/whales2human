@@ -33264,6 +33264,17 @@ python3 -I experiments/last_buzz_review.py "$D"         # post hoc checks after 
 Expect `dev`: 3,685 complete buzzes, 243 last, gain +0.002831, 16 of 20 whales. Expect `test`: 231 complete of 336 rows, 19 dives, 10 tags, 19 last buzzes, log loss 0.741226 vs 0.779567, gain −0.038341, bootstrap −0.147312 to +0.022953, 6 of 10 tags, `VERDICT: failed`. The recount uses Newton steps instead of BFGS. It prints a gain of −0.038381 with the same tag signs and the same verdict. The small difference comes from optimizer tolerance. After review, the recount also prints the post hoc results. Without U006 it gives +0.014333 (+0.003277 to +0.026858, 6/9). The event-weighted gain is +0.004028. It then lists the excluded tags U002 (63 buzzes), U003 (19) and U007 (23).
 Post hoc, after the second review, `last_buzz_review.py` reuses the frozen reader and models. Expect: DSWP last buzz longer, faster or deeper than the median of the dive's other buzzes in 160, 77 and 28 of 243 dives (159 longer on the complete rows); 177 of 243 last buzzes with direction code −1 (rising), and 30 of 243 with a code above the others' median, the source of the plan's mistaken "88 %"; 27 of 243 DSWP dives with missing buzz orders (32 missing, 3 not starting at 1) and none in CETI 2024; U006|V009 and U011|V022 as the tested dives without `depth_max_dive_m`, with pauses of 2.23 s and 8.09 s after their last buzz; without those two dives a gain of +0.014671 (+0.003827 to +0.027025, 6/9); and, at the exact optimum of the frozen objective, 0.741159 vs 0.779541, gain −0.038381. The frozen scorer's BFGS stops slightly short of that optimum, so its printed six decimals are not all exact.
 
+## A buzz and the caller's next buzz
+[Result](../discoveries/next-buzz.md) · [Plan](next-buzz-plan.md) · [Development choice](next-buzz-dev.md) · [Output](next-buzz-results.md). Place `buzz_events.csv` (from `data/dswp/`) and `buzz_features.csv` (from `data/ceti2024/`) of the [Zaffina et al. release 8ae26d8](../SOURCES.md#s590z-dominica-feeding-buzzes) in an external directory `D`. The scripts check the SHA-256 digests. Tested with Python 3, NumPy and pandas.
+```sh
+python3 -I experiments/next_buzz_defcheck.py "$D"      # CETI time_to_next_buzz_s is start-to-start
+python3 -I experiments/next_buzz.py "$D" dev           # DSWP leave-one-whale-out, picks the cue
+python3 -I experiments/next_buzz.py "$D" test          # frozen verdict on CETI 2024
+python3 -I experiments/next_buzz.py "$D" posthoc       # post hoc attempts to break it
+python3 -I experiments/next_buzz_recount.py "$D"       # separately written recount
+```
+Expect DSWP 3,253 scored buzz ends on 20 whales; dev selects `rate` (+0.010155, 12/20). CETI: 212 buzz ends on 9 tags, MSLE 0.600472 → 0.561932, gain +0.038540, tag bootstrap +0.020901 to +0.063400, 9/9 tags, permutation p 0.0010, `VERDICT: held`. The recount prints the same gain and per-tag values. Post hoc, the three tags without movement data lose under an acoustic-only rival (−0.024301, 1/3).
+
 ## Unanswered codas
 [Result](../theories/failed/unanswered.md) · [Frozen plan](unanswered-plan.md). The input is the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table, kept outside the checkout as `$R`. Both scripts check its SHA-256. Tested with Python 3.13 and NumPy 2.4. The second scorer needs no packages.
 ```sh
