@@ -20481,3 +20481,31 @@ If #465, #738 or #929 has moved on, fetch the commits by hash from the owners' f
 
 No manual steps.
 
+## Spectra and gap pairs
+
+[T-951 plan](duet-shape-plan.md) · [Results](../theories/failed/duet-shape.md)
+
+Under external directory D put [S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment),
+[S58B/codasp.csv and S58B/codamd.csv](../SOURCES.md#s58b-spectral-labels)
+and [S182C/clickspec.csv](../SOURCES.md#s182c-click-spectra).
+The reader checks SHA-256. Tested with Python 3.14 and NumPy 2.5.5.
+
+```sh
+python3 -IB experiments/duet_shape.py "$D"
+python3 -IB experiments/duet_shape_check.py "$D"
+```
+
+The screen repeats the earlier 198 triples. Next expect 198 original
+and 219 pooled triples, 134 and 151 without row reuse. Summaries
+show cases, dates, tags, distinct source rows, varying dates,
+nonmodal cues and date-mean losses for history, plus cue, training
+median, displaced cues and cyclic shifts. Last come slope and
+verdict. Day rows give all five losses. Gains show control minus
+augmented mean, central 95% limits, omission range, wins and best
+day. Misses give maximum excess over history, date, CSV lines, target
+and losses. The second command reports original-only, disjoint and
+screen flags, counts and maximum discrepancy. Expect 530 mean losses
+agreeing within 1e−9. The checker shares reading and history and
+independently selects triples, constructs both geometry outcomes,
+new controls and spectral contrasts and fits in unscaled units.
+

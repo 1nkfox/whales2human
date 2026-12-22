@@ -1145,3 +1145,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#949](https://github.com/DenisSergeevitch/whales2human/pull/949). No discovery changed. [T-949](theories/current/catch-up-forecast.md) scored T-929's catch-up shape as a held-out forecast. It gained +0.003 nats per start on held-out dates (bootstrap −0.006 to +0.014) and −0.0007 within activity clusters (+0.0077 without 2 March 2015, sw061b), "weak or mixed" as frozen. Exploratory with respect to encounters: the held-out dates are the ones T-929 used. This forecast did not hold, so the progress bar does not move.*
 
+*Reviewed 2026-12-21 in [#951](https://github.com/DenisSergeevitch/whales2human/pull/951). No discovery changed. [Spectra and gap pairs](theories/failed/duet-shape.md) loses to timing controls or training medians on reused dates. No identified listener.*
+
