@@ -36347,6 +36347,22 @@ Expect 401 switches in 970 arrivals. Adding repeat interactions to the model wit
 
 Each `day` gives date, starts, positives, the two losses, gain and gain after dropping that date and refitting. With `--details`, `view` gives date, tag, REC, earliest and latest marked start in seconds, marks and first exclusion reasons. These times do not guarantee coverage. Each `case` gives test, date, tag, REC, S19A rows P Q A B X (header is 1, missing B is `-`), repeat, outcome, two held-out probabilities and reduction in squared error. Keep these local.
 
+### Checking multiple views of a start
+
+[T-1262 follow-up](../theories/current/role-recovery.md#multiple-views-of-the-same-start) · [#1678](https://github.com/DenisSergeevitch/whales2human/pull/1678) · [Script](role_recovery_views.py) · [Synthetic checks](test_role_recovery_views.py)
+
+Use the same environment and pinned S19A file [above](#repetition-and-the-next-voice). The script reuses the original scorer and both committed Dominica tables. No manual matching or new data are needed.
+
+```sh
+python3 -I -B -m unittest discover -s experiments -p 'test_role_recovery*.py'
+python3 -I -B experiments/role_recovery_views.py "$D/retagged.csv"
+python3 -I -B experiments/role_recovery_views.py "$D/retagged.csv" --matches > "$D/view-check.txt"
+```
+
+Expect nine tests. `first_arrival` retains 874 starts with gain +.00349738 and `first_advance` retains 646 with +.00075283. Look for negative `omit_refit` on 2016-04-12 and 2016-05-13. `last` reverses retention priority. `advance_only` applies the 250 ms eligibility rule before matching. The add-one rotation fractions for the first two comparisons are 47/200 and 154/200.
+
+With `--matches`, each `match` gives the selection, excluded and retained S19A rows (header is 1) and largest interval difference in milliseconds. Each pair of `view` lines gives row, date, tag, REC, start on that tag's clock in seconds, pause since A in milliseconds and B availability. Check rows 2522 and 2761 in the first selection. Keep the detailed output local.
+
 ## T02 · External gap-end calibration (Kogia)
 
 [Report and exact acquisition commands](../theories/failed/burst-end-calibration.md#replay). Download the four pinned source CSVs outside the checkout; SHA-256 checks in the scorer. Python standard library, verified 3.12.16.

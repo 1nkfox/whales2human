@@ -4,6 +4,8 @@
 
 **Inconclusive at both prediction times.** Once the next call starts, the length of the pause helps predict a change of voice. That reproduces [@kolascoco’s #1246](https://github.com/DenisSergeevitch/whales2human/pull/1246). The harder question is whether the timing means something different after the same voice calls twice. Moving the repeat labels to other moments within the same recording often worked just as well, especially when predicting **before** the next call.
 
+[Follow-up on possible shared views](#multiple-views-of-the-same-start) · The gain at 250 ms changed sign after leaving out one date under one choice of tag.
+
 ## Two chances to predict
 
 Take four consecutive annotated calls P, Q, A, X. A repeat means Q and A share a role label. Pick B as the most recent earlier call from a role other than A in this stretch, without looking at X. A long run by A gives B more time to return. Following [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) and the [turn-order test](../failed/turn-memory.md), give both models the elapsed times since A and B finished. Does allowing different timing effects after repeats help?
@@ -103,4 +105,29 @@ These are local labels and recorder times. We add the active intervals to each `
 
 **Post hoc audit, 22 December 2026.** On the same [14 recording dates](../../experiments/role-recovery-plan.md#what-counts) as [#1262](https://github.com/DenisSergeevitch/whales2human/pull/1262), check the [maintainer's observation](https://github.com/DenisSergeevitch/whales2human/pull/1262#pullrequestreview-6459703493) that the advance gain can reverse after dropping one date when each likely shared start counts once. The original scores, review and local follow-up results were known before this audit was committed. All [encounters](../../tools/encounter-register.md) are reused.
 
-**Replay plan.** Reconstruct the reported 874 starts and 646 advance cases by screening only the next start X. Keep the first matching view in the original analysis order. Reverse that order to check whether the choice of tag matters. Also repeat the match within the advance sample alone, where a second view may be the only one eligible. Preserve earlier calls and the [original comparisons](../../experiments/role-recovery-plan.md#comparisons-fixed-before-scoring), including the 250 ms deadline, date refits and 199 rotations. A change of sign after dropping a date would contradict a stable gain. Keep the original verdict and show any disagreement with the review.
+**Replay plan.** Reconstruct the reported 874 starts and 646 advance cases by screening only the next start X. Keep the first matching view in the original analysis order. Reverse that order to check whether the choice of tag matters. Also repeat the match within the advance sample alone, where a second view may be the only one eligible. Preserve earlier calls and the [original comparisons](../../experiments/role-recovery-plan.md#comparisons-fixed-before-scoring), including the 250 ms deadline, date refits and 199 rotations. A change of sign after dropping a date would contradict a stable gain. Report any disagreement with the review alongside the original verdict.
+
+[#1678](https://github.com/DenisSergeevitch/whales2human/pull/1678) · @vicistomin with OpenAI Codex · [Audit plan](https://github.com/vicistomin/whales2human/blob/5c9cb6e8e567ab2214efbeba62c9dccc9fa64e66/theories/current/role-recovery.md#multiple-views-of-the-same-start) · [Replay](../../experiments/README.md#checking-multiple-views-of-a-start)
+
+**The advance gain is sensitive to which view we keep.** We reproduced the reviewer's counts and rounded gains. Keeping the first eligible view reduced the gain from .001705 to .000753. Dropping 12 April 2016 and refitting gave −.000190. Dropping 13 May 2016 instead gave −.000018. Giving the other tag priority kept the gain positive under every date omission. All four advance estimates using the full set of dates were below the planned .002. Both original tests remain inconclusive.
+
+| Prediction and priority | Outcomes / starts | Baseline loss | With interactions | Gain | Dates better | Worst gain after dropping a date | Shifts as good / 199 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Switch at X, first view | 369/874 | .132745 | .129248 | +.003497 | 11/14 | +.001810 | 46 |
+| Switch at X, reverse | 373/873 | .135062 | .131636 | +.003427 | 12/14 | +.001360 | 32 |
+| B next at 250 ms, first view | 275/646 | .178316 | .177563 | +.000753 | 7/13 | −.000190 | 153 |
+| B next at 250 ms, reverse | 279/644 | .179939 | .178288 | +.001651 | 8/13 | +.000472 | 142 |
+| Match only at 250 ms, first view | 278/651 | .178825 | .177552 | +.001273 | 8/13 | +.000077 | 140 |
+| Match only at 250 ms, reverse | 280/650 | .179939 | .178164 | +.001424 | 8/13 | +.000236 | 140 |
+
+Each row uses equal-date Brier loss and the original shifted-label check. Even the smallest add-one fraction, 33/200, exceeds .05. In every advance comparison, leaving out 12 April 2016 gave the smallest gain. Counting a call twice is one possible explanation for the change. The two tags can also have different histories and therefore different predictions.
+
+### How we matched possible shared calls
+
+The review gave summary results. We reconstructed a rule using the [Dominica cross-tag screen](../../experiments/galapagos-ocean/extensions/DOMINICA.md#assess-dependence-before-analysis) on the same Assayag et al. [S19A](../../SOURCES.md#s19a-retagged-deployment) rows. In tag, REC and start order, omit X if an already retained X on another tag that day has the same click count and every corresponding interval differs by strictly less than 2 ms. Priority is a processing choice. The two tag clocks do not establish which heard the call first. Reversing priority leaves the order for scoring and rotations intact.
+
+The source-wide `view_risk` flag marks 211/970 starts because it includes both sides of a match and peers outside the sample. With first-view priority we omitted 96 starts, 62 after repeats. Of the 96, 93 had one retained candidate and three had two. **One example rules out treating every match as a unique identification.** Row 2522 on sw090b matches rows 2233 and 2235 on sw090a. Their largest interval differences are 1.4975 and 0.1238 ms. Those two starts on sw090a are 12.0265 seconds apart.
+
+Applying this selection to the 714 advance cases omitted 68, including 39 after repeats. Five of those 68 had no retained candidate eligible at 250 ms. For example, on 1 April 2015, row 2691 starts 248.5 ms after A ends on its tag and row 2761 starts 253.6 ms after A ends on its tag. Keeping 2691 excludes 2761, but 2691 has already started by 250 ms. The final two rows of the table match within the advance sample to address this difference.
+
+Matching uses the completed X call only to select the sample retrospectively. Its intervals never enter the predictors. Histories can still share calls. Testing for an actual response would require evidence that the cue reached the other whale before it started. A separate Codex calculation using decimal intervals and an augmented least-squares solver reproduced all six comparisons, 80 date omissions and 1,194 shifts to the displayed precision.
