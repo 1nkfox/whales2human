@@ -71,6 +71,10 @@ the wearer's own cycle and an unheard placebo.
   sw061b) supplies 39% of starts. Leaving it out moves the ratio from 1.10 to 0.78; leaving out
   any other date gives 1.04–1.21. On May (2 dates, 3 tags), leaving out a tag gives 0.95, 1.27
   and 1.60 (sw140a, sw140b, sw143a; @siriusfreak's recount).
+- **Grouping by wearer instead of date** (post hoc audit, [planned first](../../experiments/content-match-plan.md#audit-addendum-2026-12-22-written-before-running-it-post-hoc)).
+  Some S19A whales wore tags on several dates (FORK on three, TBB on three). A
+  leave-one-wearer-out jackknife over 15 wearers gives 1.10 (0.52–2.33), against 0.53–2.27 by
+  date. The verdict does not change.
 - **A 15% first-gap match only loosely tracks coda type.** A random other-voice coda on the same
   tag matches the wearer's opening 28% of the time. P(match | same type) is about 0.60 and
   P(match | different type) about 0.27 (@siriusfreak's recount). A true same-type effect of 1.5×

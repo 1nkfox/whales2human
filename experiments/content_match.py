@@ -7,7 +7,7 @@
 # Plan: experiments/content-match-plan.md.
 """Usage: python3 -I experiments/content_match.py DIR | --test"""
 
-__version__ = "1.1"
+__version__ = "1.2"
 
 import bisect
 import collections
@@ -107,8 +107,9 @@ def by_unit(rows, cls):
     return {u: cls(rs) for u, rs in d.items()}
 
 
-def score(label, rows, ivs, date, interval_fn, min_dates_all):
-    """Fit content and placebo models; return verdict. interval_fn(sets, k, stat) -> (lo, hi)."""
+def score(label, rows, ivs, date, interval_fn, min_dates_all, wearer=None):
+    """Fit content and placebo models; return verdict. interval_fn(sets, k, stat) -> (lo, hi).
+    wearer (tag -> IDN), if given, adds a leave-one-wearer-out jackknife (audit addendum)."""
     fn = "score"
     tags = by_unit(rows, L.Tag)
     gw = {(w.unit, w.end): w.gaps[0] for w in rows if w.focal == 1 and w.complete}
@@ -166,6 +167,10 @@ def score(label, rows, ivs, date, interval_fn, min_dates_all):
         b = L.fit([s for s in sc if date[s[0]] != d], 7)
         drops.append(f"{d} {math.exp(b[0] - b[1]):.2f}")
     log(fn, f"{label} heard ratio leaving out one date: " + ", ".join(drops))
+    if wearer:
+        se = L.jackknife(sc, wearer, 7, lambda b: b[0] - b[1])
+        log(fn, f"{label} wearer jackknife ({len({wearer[s[0]] for s in sc})} wearers): "
+            f"{math.exp(dc):.2f} [{math.exp(dc - 1.96 * se):.2f}, {math.exp(dc + 1.96 * se):.2f}]")
 
     for band in (0.10, 0.25):
         _, _, _, _, d1, d2, _ = models(on, band, with_ci=False)
@@ -194,7 +199,15 @@ def run(d):
         b = stat(L.fit(sets, k))
         se = L.jackknife(sets, date, k, stat)
         return b - 1.96 * se, b + 1.96 * se
-    score("S19A", rows, ivs, date, jk, min_dates_all=False)
+    import csv
+    with open(os.path.join(d, "S19A/dswp-2014-2016-retagged-maor-2025.csv"),
+              newline="", encoding="utf-8-sig") as fh:
+        idn = {i + 2: r["IDN"].strip() for i, r in enumerate(csv.DictReader(fh))}
+    wearer = {}
+    for w in rows:
+        if w.focal == 1:
+            wearer.setdefault(w.tag, idn[w.line])
+    score("S19A", rows, ivs, date, jk, min_dates_all=False, wearer=wearer)
 
     try:
         import xlrd  # noqa: F401
