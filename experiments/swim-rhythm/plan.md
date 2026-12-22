@@ -33,6 +33,13 @@ Frozen before any coda was compared with a stroke. Owner @boris-timofeenko.
 
 Move the calls off their true times, then shift a share `q` of them to the nearest moment of one chosen phase. Run the full test on 200 such sets for `q` of 0, 10, 20, 33 and 50%. Report the smallest `q` found at least 80% of the time. At `q` = 0 the test must pass in 2 to 8% of sets, or the result is inconclusive.
 
+## Amended before any real score
+
+The planted test ran first and showed two faults. No true call time had been compared with a phase.
+
+1. The main pitch frequency fell on the lower edge, 0.088 Hz, on most tags. That is slow posture change, not strokes. The stroke rate is now the peak of the pitch spectrum above its log-log trend between 0.1 and 0.3 Hz, taken in minutes of steady descent or ascent below 20 m. It gives 0.155 to 0.235 Hz on the 10 Hz tags. The filter runs from two thirds to one and a half times that rate.
+2. The test passed in only 1% of sets without locking. P1 to P3 now compare the mean `u` with 1,000 sets of calls moved off their true times, 400 in the planted test, instead of uniform numbers.
+
 ## Checks
 
 A second program without the filter: phase from successive pitch peaks, interpolated between them. It must give the same verdict on P1 and a mean `u` within 0.1. Both results are reported either way.
