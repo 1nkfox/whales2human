@@ -1333,3 +1333,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @yes-i-like-pina-coladas in [#686](https://github.com/DenisSergeevitch/whales2human/pull/686). No discovery changed. The [temperature prediction](theories/failed/galapagos-sst.md) failed on held-out years. [Date-level photo and ocean matches](experiments/galapagos-ocean/context/) identify neither a caller nor a recipient response. [Added Pacific survey days and Dominica noise and movement links](experiments/galapagos-ocean/extensions/) document coverage and reuse of observations. No new outcome was tested. No progress check changed.*
 
+*Reviewed 2026-12-21 in [#744](https://github.com/DenisSergeevitch/whales2human/pull/744). No discovery changed. [Click count dispersion](theories/failed/count-dispersion.md) used overlapping data. Error rose from .330895 to .331913 on 289 acoustic triples.*
+
+*Reviewed 2026-12-21 in [#744](https://github.com/DenisSergeevitch/whales2human/pull/744). The [external check](theories/failed/count-dispersion.md) on one Azores deployment also lost. No discovery changed.*
+

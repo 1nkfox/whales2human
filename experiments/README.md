@@ -23432,3 +23432,45 @@ Expect 2,987 training and 194 test cases. Primary errors are
 32.892955 and 32.782051 metres. Disjoint errors are 32.187372 and
 32.273084. Augmented least squares checks all predictions.
 
+## Click count dispersion
+
+[Plan](count-dispersion-plan.md) · [Report](../theories/failed/count-dispersion.md) ·
+[Credit and terms](../SOURCES.md#s744c-buzz-counts).
+Use Python 3.11+ with NumPy (tested 3.14.6 and 2.5.5).
+Run from the repository root. Keep the source tables outside the checkout.
+
+```sh
+set -eu
+D=$(mktemp -d)
+url=https://raw.githubusercontent.com/nplresearch/sperm-whale-foraging-tactics/8ae26d84773c1748a65d23e0a3a6799161f6f79e
+mkdir -p "$D/data/dswp" "$D/data/ceti2024"
+for f in manifest.csv dswp/buzz_events.csv ceti2024/buzz_features.csv
+do
+    curl -fLsS "$url/data/$f" -o "$D/data/$f"
+done
+python3 -IB experiments/count_dispersion.py "$D"
+```
+
+The program checks all file pins and prints each tag. Expect 194
+original test triples and 289 acoustic triples. Wider-panel errors
+for history, added peak and rotated peak are .330895, .331913 and
+.330445. The program also checks disjoint triples, verifies the
+outcomes via adjacent sorted rows and solves the fit twice.
+
+### Count dispersion on the Azores tag
+
+[External plan](count-dispersion-transfer-plan.md) · [Source](../SOURCES.md#s744a-azores-click-trains).
+Keep the same D and url as above. In addition to the original events
+and manifest obtain the DSWP click table and the Dryad deposit from
+its Zenodo mirror. Add SciPy (tested 1.18.1). Run from repository root.
+
+```sh
+curl -fLsS "$url/data/dswp/buzz_clicks.csv" -o "$D/data/dswp/buzz_clicks.csv"
+curl -fLsS 'https://zenodo.org/records/3981161/files/sw17_196a_data.mat?download=1' -o "$D/sw17_196a_data.mat"
+python3 -IB experiments/count_dispersion_azores.py "$D"
+```
+
+Expect 108 trains and 62 triples, .4679815 and .4730157 mean errors,
+and seven of 18 dives helped. The script checks the input hashes,
+count lists, two rate calculations, two fits, controls and omissions.
+

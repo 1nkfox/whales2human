@@ -756,6 +756,8 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#678](https://github.com/DenisSergeevitch/whales2human/pull/678) | [T-678](theories/current/sparring-clock.md) | Reuse [Berkenbaum et al. v1, S130](#s130-mauritius-sparring) and T-137 extraction of scene 3 and 8 stem columns. Bound timing choices under half-pixel uncertainty. No author CSV obtained or source data included. |
 | 2026-12-21 | @weals-theater · [#682](https://github.com/DenisSergeevitch/whales2human/pull/682) | [T-682](theories/failed/layer-gap.md) | Reuse [Zaffina et al. S682D](#s682d-buzz-depth) for depth forecasts at buzz end on 194 CETI triples after DSWP fitting. No source files included. |
 | 2026-12-21 | @yes-i-like-pina-coladas with Codex · [#686](https://github.com/DenisSergeevitch/whales2human/pull/686) | T-686 · [GAL-SST](theories/failed/galapagos-sst.md) and [context](experiments/galapagos-ocean/context/) | [S02](#s02-pacific-codas) daily lengths and distances with [GAL-OISST](#gal-oisst) anomalies, held-out years and shifts. Post-analysis [GAL-PHOTO, GAL-GODAS, GAL-ERA5, GAL-ETOPO, GAL-NINO, GAL-MOON, GAL-CCI](#t-686-context-sources) supply dated observations and estimates. [Extensions](experiments/galapagos-ocean/extensions/) link more S02 dates and align [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment), [S82R](#s82r-recording-identifiers) noise and [S06](#s06-depth-and-posture) movement. No new outcome test. |
+| 2026-12-21 | @weals-theater · [#744](https://github.com/DenisSergeevitch/whales2human/pull/744) | [T-744](theories/failed/count-dispersion.md) | Reuse [Zaffina et al. S744C](#s744c-buzz-counts) for the acoustic count forecast. No source files included. |
+| 2026-12-21 | @weals-theater · [#744](https://github.com/DenisSergeevitch/whales2human/pull/744) | [T-744](theories/failed/count-dispersion.md) | External transfer on [Tønnesen et al.](#s744a-azores-click-trains) with [Zaffina et al.](#s744c-buzz-counts) DSWP click checks. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -4883,6 +4885,42 @@ The [extension source register](experiments/galapagos-ocean/extensions/SOURCES.m
 - **GAL-NINO** · NOAA CPC [ERSSTv5 indices](https://www.cpc.ncep.noaa.gov/data/indices/index.shtml), preceding month anomalies.
 - **GAL-MOON** · U.S. Naval Observatory [primary phases](https://aa.usno.navy.mil/data/api), approximate lunar cycle at noon UT.
 - **GAL-CCI** · European Space Agency [Ocean Colour CCI v6.0](https://climate.esa.int/en/projects/ocean-colour/data/) via Plymouth Marine Laboratory. Satellite chlorophyll and four optical properties.
+
+## S744C Buzz counts
+
+**Lorenzo Zaffina, Corrado Monti, Simone Poetto, Maxime Lucas,
+Henrique João Machado Borges, Raj Deshpande, Pernille Tønnesen,
+David F. Gruber, Shane Gero, Andrea Santoro and Giovanni Petri**
+(2026). [Sperm whale foraging combines persistent search with
+flexible prey-capture tactics](https://doi.org/10.64898/2026.07.29.741536),
+bioRxiv preprint, and [analysis code and derived data, v1.0.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/tree/8ae26d84773c1748a65d23e0a3a6799161f6f79e).
+Credit the Dominica Sperm Whale Project for the 2014–18 field
+records, Project CETI for the separate 2024 validation data, the
+field and annotation teams and Zaffina et al. for processing and
+release. The derived tables carry [CC BY 4.0](https://github.com/nplresearch/sperm-whale-foraging-tactics/blob/8ae26d84773c1748a65d23e0a3a6799161f6f79e/LICENSE-DATA).
+
+[T-744](theories/failed/count-dispersion.md) checks data/manifest.csv
+(SHA-256 `d261f8e68e5da7cdbdac05dbb1954bf3b6c7809cfb0085ccdbb1efb16068f17d`)
+and verifies data/dswp/buzz_events.csv and data/ceti2024/buzz_features.csv
+using the manifest. We derived consecutive log count changes and
+forecast errors under two availability rules on the same releases as
+[#682](https://github.com/DenisSergeevitch/whales2human/pull/682).
+
+## S744A Azores click trains
+
+**Pernille Tønnesen**, [Dryad v1](https://doi.org/10.5061/dryad.tqjq2bvwg),
+12 August 2020, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+**Pernille Tønnesen, Cláudia Oliveira, Mark Johnson and Peter Teglberg
+Madsen**, [The long-range echo scene of the sperm whale biosonar](https://doi.org/10.1098/rsbl.2020.0134),
+Biology Letters (2020). [Archive](https://zenodo.org/records/3981161),
+sw17_196a_data.mat, SHA-256
+`8cd541c121e667bb77ff988c332929bd520c47cedf5d3e270acf3921d006e004`.
+[T-744](theories/failed/count-dispersion.md) reconstructs acoustic
+features from the within-dive buzz click lists and compares out-of-sample
+count forecasts. Same tag as [#503](https://github.com/DenisSergeevitch/whales2human/pull/503).
+Training and rate checks reuse [S744C](#s744c-buzz-counts), also reading
+data/dswp/buzz_clicks.csv verified by the same manifest. No source data
+redistributed.
 
 ## Adding credit
 
