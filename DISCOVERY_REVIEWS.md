@@ -1014,3 +1014,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#830](https://github.com/DenisSergeevitch/whales2human/pull/830). No discovery changed. [T-830](theories/failed/year-decay.md) tested year weights for reaching six on reused data, outside W04’s seven-click prediction.*
 
+
+*Reviewed 2026-12-21 in [#831](https://github.com/DenisSergeevitch/whales2human/pull/831). No discovery changed. The [duration order test](theories/failed/duration-cycle.md) missed the whole-date reversal threshold and identifies no recipient.*
+

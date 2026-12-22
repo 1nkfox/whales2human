@@ -353,5 +353,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-810 · Extra weight after a restart](restart-repeat.md) | Two of four pairs improved. No common positive increment can meet both the 1% and three-pair thresholds. | Check direct arrivals and individual repeats on new pairs. |
 | [T02 · Two transients after a pause](pulse-reset.md) | Adding the pause raised log loss on both May dates and after every single test clip deletion. | Localize direct arrivals and check for wearer activity. |
 | [T-830 · Prefer recent years](year-decay.md) | At click four, Brier loss for reaching six was .12814 vs .12273 with equal votes and .11962 favoring older years. | Separate donor influence from target influence on new balanced dates. |
+| [T-831 · Stretch and reset](duration-cycle.md) | 58.76% by date vs 50%, but 12/128 date reversals reached that score. | Keep the count fixed and segment localized calls blindly. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

@@ -18538,3 +18538,17 @@ the target line, Unit, date, outcome, three probabilities and donor lines
 (header line 1). Slopes 0, 0.5 and −0.5 correspond to equal, recent and older.
 The post hoc drop removes one date in both roles (556/3,663 positives).
 
+
+## T-831 · Duration order
+
+Use the S01 input from [Start with one file](#start-with-one-file).
+Python 3.11+ needs no extra packages or manual choices.
+
+```sh
+python3 -I experiments/duration_cycle.py "$D/S01/sperm-whale-dialogues.csv" --details
+```
+
+Expect 190/357, date mean 0.587632 and tail 12/128, then 79/154
+disjoint. The flag prints source lines with hits, misses and abstentions.
+[Plan](duration-cycle-plan.md) · [Failed reversal test](../theories/failed/duration-cycle.md).
+
