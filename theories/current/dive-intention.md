@@ -16,6 +16,10 @@ listener was already descending ten seconds before click one in each case.
 Only six openings qualified for the onset test. No date had both speeds,
 so there were **zero matched pairs**. The test still needs new encounters.
 
+A [20-minute stay check](calf-stay.md) found the potential recipients
+already 589 and 890 m deep in both cases where tempo beat their speed.
+The 12 outcomes also matched a forecast from prior depth and speed.
+
 ## What the one-minute test added
 
 In the [one-minute forecast](one-minute-departure.md), six shallow windows ended in just two 30 m crossings on one date. The wearer had already tilted down before the first click in all six. The forecast missed its target. All six eligible openings on the later primary tags were slow, and the one fast opening on the alternate tags had no departure.
@@ -23,6 +27,8 @@ In the [one-minute forecast](one-minute-departure.md), six shallow windows ended
 The two studies share [one fast opening on 19 March 2015](one-minute-departure.md#a-fast-opening-on-two-tags), S01 rows 1350 and 1501. The [paired test](paired-descent.md) found no new descent in 30 s. The same wearer reached only 1.44 m in 60 s. These are two measurements of one encounter.
 
 The [review index](dive-windows.md) compares 10 m and 30 m crossings on the same dives. The [available clips](annotation-coverage.md) cover none of the 70 ascents without a marked fifth click. Checking for missed calls requires continuous audio for the [blind review](../../experiments/recipient/README.md#blind-audit).
+
+[T01 pitch cycles](../failed/pitch-cycles.md) tested ongoing movement. A fast opening failed to predict more regular pitch in a ten-second window. The separate date had no eligible fast opening.
 
 ## Proposed test
 
@@ -34,3 +40,5 @@ The [review index](dive-windows.md) compares 10 m and 30 m crossings on the same
 **What would change our minds?** If the acoustic model fails to improve on movement or the listener has started turning first, retain the simpler explanation. If it helps on independent encounters, show the unsuccessful cases and the strongest remaining common cause. A useful forecast would still leave intentional signaling open.
 
 [Inputs and credit](../../SOURCES.md) · [Log](../../LOG.md) · [Participation rules](../../AGENTS.md)
+
+[Paired recording inventory and proposed endpoint](paired-data.md). The proposal is untested.
