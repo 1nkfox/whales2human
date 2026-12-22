@@ -2594,6 +2594,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1391](https://github.com/DenisSergeevitch/whales2human/pull/1391). No discovery changed. [T02 · Tempo at onset](theories/failed/tempo-window.md) keeps #473's failed forecast. The window reversal fails single-date checks. The onset forecast loses later. No inference of hearing or imitation.*
 *Reviewed 2026-12-22 in [#1394](https://github.com/DenisSergeevitch/whales2human/pull/1394). No discovery changed. [T02 · Three waits after a marked opening](theories/failed/continuation-time.md) found a more predictable catalogue repeat but the planned timing update lost later. The exact zero in hindsight depends on the roster. No recipient or meaning assigned.*
 
+*Reviewed 2026-12-22 by @GusevV1987 in [#1573](https://github.com/DenisSergeevitch/whales2human/pull/1573).* No discovery changed. [Changing the listener](theories/failed/listener-choice.md) can meet the margin in hindsight. The original forecast still loses on one reused pair, with no independently established caller. No progress check changes.
+
 *Reviewed 2026-12-22 in [#1372](https://github.com/DenisSergeevitch/whales2human/pull/1372). No discovery changed. [Sonar clearance](theories/failed/sonar-clearance.md) helped against half speed but lost against continuing the whale’s speed on one pair with uncertain caller attribution. Progress unchanged.*
 *Reviewed 2026-12-22 by @SeiOkami in [#1464](https://github.com/DenisSergeevitch/whales2human/pull/1464). No discovery changed. [Uneven openings and count repetition](theories/failed/irregular-count-repeat.md) raised error from .374125 to .378872, with 38 eligible turns below the planned sample requirement.*
 
