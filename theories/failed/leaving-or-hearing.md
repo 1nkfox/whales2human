@@ -13,6 +13,9 @@ This limits our own [T-1405](https://github.com/DenisSergeevitch/whales2human/pu
 @boris-timofeenko showed in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487) that a tag at the surface lists about 7% of the calls that a second tag lists, against 92 to 96% under water.
 Any comparison of "before leaving" with "after leaving" therefore compares a tag that hardly records calls with one that does. A fair comparison needs two moments under water. The end of the ascent offers one, at much the same depth: the whale is at most about 165 m deep in both windows (medians).
 
+**We counted this again with our own program**, written from the page of #1487, and it holds in the main. The first tag lists 12 of 258 codas (5%) when it is above 0.5 m, 54 of 74 at 2 to 5 m, 381 of 426 at 5 to 50 m and 371 of 385 at 50 to 200 m.
+Two things narrow it. 186 of the 258 come from 19 March 2015 (078), where the tags share few codas at any depth, so distance plays a part there. And 090b lists 11 of 12 at the surface, so **not every tag is deaf there**. All of this is one count of the same tables, not a new sample.
+
 ## The test
 
 Twelve tags have pressure and codas, nine have dives within the hours with listed codas. 38 dives below 200 m, five dates. Everything is read on one tag, so no clock between tags is needed.
@@ -36,7 +39,7 @@ Bold rows were planned, the others were added after the score.
 ## What it does not say
 
 - **It does not show that the two ends are equal.** The difference is +11% of dives, with a rough 95% range from −8% to +30%. The plan reckoned with codas in 60% of descents, and they came in 39%. At that level the test finds a fall to 10% on the way up in 81% of tries, and a fall to 20% in only 38%.
-- **It does not explain everything by the deaf tag.** At the surface the tag hears equally badly before leaving and after coming up, yet the counts are 0 and 5 (two-sided p = .06, after the score). Whether whales are quieter before a dive stays open.
+- **It does not explain everything by the deaf tag.** At the surface the tag hears equally badly before leaving and after coming up, yet the counts are 0 and 5 (two-sided p = .06, after the score). Whether whales are quieter before a dive stays open. 090b, the one tag that did hear at the surface, has no coda before any of its 5 dives either, which is too few to count.
 - We tried to look through a second tag that was under water while its companion left. Before leaving there are only 3 such cases, none with a coda, so this says nothing.
 
 ## Limits

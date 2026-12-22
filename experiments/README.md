@@ -36439,6 +36439,7 @@ P="$D/env/bin/python"; E=experiments/leaving-or-hearing
 "$P" -I $E/checks.py "$D/S06" "$D/retag.csv"
 "$P" -I $E/recount.py "$D/S06" "$D/retag.csv"
 "$P" -I $E/after.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/deaf.py "$D/S06" "$D/retag.csv"
 ```
 
-Expect 38 dives, 9 against 5 and `no difference shown`. `after.py` was written after the score.
+Expect 38 dives, 9 against 5 and `no difference shown`. `after.py` and `deaf.py` were written after the score.

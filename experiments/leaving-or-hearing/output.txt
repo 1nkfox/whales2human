@@ -42,3 +42,28 @@ power at the share seen on the way down: 40% against 10% on the way up: 81%
 power at the share seen on the way down: 40% against 5% on the way up: 95%
 way down less way up: +11% of dives, rough 95% range -8% to +30%, dives taken as independent
 at the surface: only after coming up 5, only before leaving 0, two-sided p 0.0625
+
+$ deaf.py S06 retag.csv
+codas on the second tag that the first tag lists too, by the shallowest depth of the first during the coda
+  0 to 0.5 m: 12 of 258, 5%
+  0.5 to 1 m: 15 of 63, 24%
+  1 to 2 m: 7 of 16, 44%
+  2 to 5 m: 54 of 74, 73%
+  5 to 50 m: 381 of 426, 89%
+  50 to 200 m: 371 of 385, 96%
+  200 to 9999 m: 37 of 193, 19%
+by ordered pair, listed at the surface (under 0.5 m) and at 2 to 200 m
+  14_119a hears 14_119b: 0 of 0, 94 of 94
+  14_119b hears 14_119a: 0 of 0, 91 of 91
+  15_078a hears 15_078b: 0 of 0, 3 of 5
+  15_078a hears 15_078c: 0 of 17, 16 of 23
+  15_078b hears 15_078a: 0 of 74, 3 of 24
+  15_078b hears 15_078c: 0 of 6, 5 of 26
+  15_078c hears 15_078a: 0 of 89, 6 of 8
+  15_078c hears 15_078b: 0 of 0, 4 of 4
+  15_090a hears 15_090b: 1 of 39, 231 of 246
+  15_090b hears 15_090a: 11 of 12, 222 of 229
+  15_091a hears 15_091b: 0 of 0, 60 of 63
+  15_091b hears 15_091a: 0 of 21, 63 of 64
+  16_133a hears 16_133b: 0 of 0, 1 of 1
+  16_133b hears 16_133a: 0 of 0, 7 of 7
