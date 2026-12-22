@@ -98,3 +98,8 @@ No reading changes either frozen verdict, and none is a discovery.
 
 - An independent recount, written from this plan and the parents' plans without reading the scorer, must match every count and coefficient of rows B, C and D.
 - The scorer runs once after the gate is pushed. Any later check is labelled post hoc.
+
+## Changes after freezing, before scoring
+
+- **One anchor, 00:56 UTC.** The gate table quotes HR 2.14 for row A′ of T-737 from its page. Its recorded output says 2.1350 ([README line 4263](https://github.com/Takexito/whales2human/blob/28335894da6c8dbdbe50eab38778edda45f5e80a/experiments/README.md?plain=1#L4263)), which the page rounds to 2.14. The scorer gave 2.134990 with the same O and E_own, so its first gate run failed on the rounding. It now compares with the recorded value. No row, model or reading rule changed.
+- **Counts under "Already seen", 00:57 UTC.** They came from a quick look in floating point, which put codas exactly 0.05 or 0.10 ms from a centre on the wrong side. The rule above is exact and inclusive, so the gate's counts differ slightly: for example 1,191 instead of 1,181 own wearer codas in row C, and 94 listeners instead of 92 in D. The gate's counts are the ones that hold.
