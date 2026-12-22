@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-22 in [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN). No discovery changed and the progress bar is unchanged. [Coda vowels and depth](theories/current/two-kinds.md): whether clicks jump or slide between `i` and `a` as depth changes is undetermined. The `a` sound itself seems to rise with depth. This repeated in six other whales by a rule fixed beforehand, but narrowly: without three shallow codas of one whale it is undetermined. No cause, control or meaning is shown.*
+*Reviewed 2026-12-22 in [#1783](https://github.com/DenisSergeevitch/whales2human/pull/1783). No discovery changed and the progress bar is unchanged. [Coda vowels and depth](theories/current/two-kinds.md): whether clicks jump or slide between `i` and `a` as depth changes is undetermined. The `a` sound itself seems to rise with depth. This repeated in six other whales by a rule fixed beforehand, but narrowly: without three shallow codas of one whale it is undetermined. No cause, control or meaning is shown.*
 
 *Reviewed 2026-12-22 in [#1621](https://github.com/DenisSergeevitch/whales2human/pull/1621). No discovery changed and the progress bar is unchanged. [Rest in step](theories/current/asleep.md) is an exploratory finding on movement, with no call involved. The planned test on a third whale gave no answer.*
 

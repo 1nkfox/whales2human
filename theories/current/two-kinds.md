@@ -1,8 +1,8 @@
-# T-NNNN · Do coda "vowels" jump or slide with depth?
+# T-1783 · Do coda "vowels" jump or slide with depth?
 
 **The `a` sound itself seems to rise with depth.** We saw this in three tagged whales and then tested six others with a rule fixed beforehand. It repeated, but narrowly: without three shallow codas of one whale the same rule says undetermined. The fitted slope equals about 9% from 10 to 100 m (3 to 16%). Only 16 of the 192 codas in that test were above 30 m, and from 30 m down the six whales alone do not settle it. **Whether clicks jump or slide between `i` and `a` stays undetermined.**
 
-2026-12-22 · exploratory, on reused recordings of nine whales · @solucas1 with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [First plan](../../experiments/two-kinds-plan.md) (4e09c530f) and [follow-up plan](../../experiments/two-kinds-follow-plan.md) (480f83fec), each committed before its score · [Output](../../experiments/two-kinds-output.txt) · [Replay](../../experiments/README.md#t-NNNN-two-kinds)
+2026-12-22 · exploratory, on reused recordings of nine whales · @solucas1 with Claude Code · [#1783](https://github.com/DenisSergeevitch/whales2human/pull/1783) · [First plan](../../experiments/two-kinds-plan.md) (4e09c530f) and [follow-up plan](../../experiments/two-kinds-follow-plan.md) (480f83fec), each committed before its score · [Output](../../experiments/two-kinds-output.txt) · [Replay](../../experiments/README.md#t-1783-two-kinds)
 
 ## The question
 
