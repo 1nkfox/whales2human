@@ -16507,3 +16507,24 @@ offset in ms, five credits and indicators for first retained contest, both
 candidates clear of weakness and clipping, and both shifted references clear
 of marks. Omit `--details` for summaries.
 
+## Rejecting two recent tracks
+
+[T-717](../theories/current/track-rejection.md) ·
+[Plan](track-rejection-plan.md)
+
+Place the 27 launch workbooks in [inputs.sha256](inputs.sha256) and matching
+mono FLACs in [may-audio.sha256](may-audio.sha256) under `$D/S04` with
+original file names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/track_rejection.py "$D" --details
+~~~
+
+Expect `all 134 8908 0.78431 0.69087 0.86612 0.66066`. These are matched
+outside marks, comparisons and equal-event win rates in shape, level, rhythm
+and age order. Each event line gives clip, worksheet row and click index,
+age in samples, comparisons and four rates. Omit `--details` to suppress
+event lines.
+
