@@ -33775,3 +33775,13 @@ The output also prints the per-criterion pass rates and realized changes.
 The second script is the independent implementation by Codex. It matches
 every pass rate and reads two scales differently, as described on the
 theory page. No manual steps.
+
+## T-1278 Planted following in four listener tests
+
+[Result and limits](../theories/failed/listener-power.md) · [Plan](planted-following-plan.md) · [Script](listener-power.py) · [Output](listener-power-output.txt)
+
+Needs NumPy, the pinned [S01](../SOURCES.md#s01-dominica-dialogues) CSV and the [S19A](../SOURCES.md#s19a-retagged-deployment) table.
+
+```sh
+python3 -I experiments/listener-power.py "$D/S01/sperm-whale-dialogues.csv" "$D/Assayag/roles.csv"
+```

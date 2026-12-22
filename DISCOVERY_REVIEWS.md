@@ -2069,3 +2069,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1313](https://github.com/DenisSergeevitch/whales2human/pull/1313). No discovery changed; progress unchanged. [External gap-end calibration](theories/failed/burst-end-calibration.md) uses Kogia sima, not Physeter, and rejects an 80% timing-eligibility floor (214/383 retrospective pairs still future at earliest gap confirmation, 191/383 with 100 ms more latency). No validated listener or movement outcome, no claim of biological replication or contradiction of the source coordination study.*
 
+
+
+
+*Reviewed 2026-12-22 in [#1278](https://github.com/DenisSergeevitch/whales2human/pull/1278). No discovery changed and the bar stays. [Planted following](theories/failed/listener-power.md) in four retired listener tests: all pass at w = 0.5. At the authors' step quarter step and third gap miss one condition each, so they were blind there, and third gap would still have been retired with a 0.25 pull present.*
