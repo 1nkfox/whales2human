@@ -6,6 +6,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-525 · Sustained roll](side-roll.md) | New paired recordings with both opening rhythms and enough banks from near level. |
+| [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
 | [T01 · Dive intentions](dive-intention.md) | New recordings before either whale turns. Our [two-tag check](paired-descent.md) found only one eligible fast opening. The [one-minute test](one-minute-departure.md) also needs new encounters. Continuous audio would let us [check for missed calls](annotation-coverage.md). |
 | [T01 · Prior depth and a long stay](calf-stay.md) | Match recipient depth, motion and recorded arrivals. The two speed errors occurred at 589 and 890 m. |
 | [T02 · Shared rhythm](shared-rhythm.md) | A timing prediction that works before the second voice enters. Test [starts before click two](first-beat.md) with both whales localized. Check the [two-buoy test](array-pace.md) with independent locations. Check [near arrivals](pacific-arrival.md) on assigned pairs. Check [quick second clicks](paired-opening.md) independently. Check the [level test](bottom-pressure.md) with independent pulse labels. Separate [Guadeloupe paths](guadeloupe.md) on an array. Verify [Bahamas echoes](bahamas-echo.md) across receivers. Check [short leads](close-lead.md) with known source locations. Check the [return clock](return-clock.md) on new encounters. See [Hawaii pace](hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused. |
@@ -43,6 +45,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-451 · Click avoidance](click-avoidance.md) | Clicks assigned to whales independently of timing, and at least 500 near collisions from five or more wearers. The wearer did not move its click away from another whale's projected click (wrong sign in 14 of 14 folds), and 13 near cases shared clicks between two roles. |
 | [T-495 · Stroke highs](stroke-high.md) | The [minute rule failed transfer](../failed/stroke-transfer.md). Can confirmed arrivals predict individual strokes on new synchronized tags? |
 | [T-513 · Fifth arrival](fifth-arrival.md) | Four-mark pairing preserved 310/321 fifth arrivals within 1 ms. Check direct paths and independent annotations on a new pair. |
+| [T-541 · Companion clocks](companion-links.md) | Two independent caller assignments with the companion level across both wearer states. All seven original pairings crossed dates. |
 | [T03 · May waveform audit](may-boundaries.md) | A search missed a marked continuation. Test recovery on independently localized calls. |
 | [T-71 · Voice marker](voice-marker.md) | Pulse intervals measured from raw tag audio of new deployments, to check who made each call before any listener test. |
 | [T-362 · Deep rise](deep-rise.md) | Coda marks from continuous tag audio while the wearer is level at depth. On the 13 frozen tags, annotated codas at 50 m or deeper fell only in descents and ascents, so 0/384 cases rose. Post hoc, 061b adds 40 cued level times and 12 rises in three 40 s runs on one tag and one date, with no uncued comparison. On all 19 tags (755 retained, 12/346 vs 0/409, 1 scorable date) still an evidence gap. |
@@ -79,5 +82,15 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-497 · Speaker changes](switch-flag.md) | Test the pulse flag on independently localized calls. One flagged repeat survives the 2 ms screen. Only one primary date has both classes. |
 | [T-514 · Surface calls and departure](surface-chorus.md) | Surface audio with known annotation coverage, so that a wearer calling alone can be observed. In the annotated tags, 186 of 193 shallow wearer calls already had another whale's coda within 30 s. |
 | [T-516 · Own-cycle shortage, May 2018](may-own-cycle.md) | On independent 2018 tags, the wearer started a coda within 2 s after a non-wearer coda ended at HR 0.68 at equal own elapsed time (O 31 vs E_own 39.8, E_rot 58.2; rotation p 0.006; earlier version before the duplicate-screen correction 0.64). Weak: the test was underpowered, one tag dominates, and without two uncertain-assignment sheets the interval includes 1 (HR 0.70). Needs a third collection with separated other voices. |
+| [T-526 · Changes in spacing](spacing-change.md) | Compare changes in opening CV on fresh localized pairs with motion history. |
+| [T02 · Arrival clarity](arrival-level.md) | Test whether clear openings deserve more weight on new paired tags with several contrasts per bout. |
+| [T-532 · Prolonging an entered coda](prolong.md) | Inconclusive on reused tags: another voice's entry barely changed the wearer's per-click stop odds (0.93, 0.71–1.23). Freeze the same model on new tags with overlapping clicks assigned from audio. |
+| [T-534 · Switch transfer](switch-transfer.md) | Resolve ambiguous links before scoring switches on independent paired dates. |
+| [T02 · Paired tempo](paired-pull.md) | Separate the other opening from a wearer-only rule on synchronized tags with localized callers. |
+| [T-540 · Next opening order](coda-order.md) | Test the previous order beyond recent pace and repetition on new dates with independent caller assignments. |
+| [T-546 · Variety in four calls](variety-next.md) | Only four changes, all fixed under the timing control. Seek recordings in which the control can move the cue on actual changes. |
+| [T-547 · Within-dive buzz timing](buzz-within.md) | The planned forecast lost to B alone on four pairs. Test the alternative update with measured arrivals on new pairs hunting in the same layer. |
+| [T-549 · Search time and pitch](search-pitch.md) | Test sustained level posture on new paired tags with measured arrivals. B’s history beat the click adjustment on all three deployments. |
+| [T-550 · Contact by sex](contact-split.md) | Localize callers and follow several age-matched males and females. Two frame choices reversed the small gain at one birth. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
