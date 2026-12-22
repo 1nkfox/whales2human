@@ -79,3 +79,35 @@ if __name__ == "__main__":
     evaluate(data, data["keep"] & data["same"], features)
     print("all R A E C")
     evaluate(data, data["keep"], features)
+
+    print("post hoc C alone, R+C earlier/later 22 samples, R+C later 1323 samples")
+    extra = [matrix]
+    for offset in (-110, -66, 1235):
+        extra.append(np.c_[r, [profile(p, i, offset) for i in p["g"]["idx"]]])
+    primary = data["keep"] & data["same"] & np.isin(data["y"], ["5560", "5561"])
+    dates = set.intersection(*(set(data["days"][primary & (data["y"] == a)])
+                               for a in ("5560", "5561")))
+    primary &= np.isin(data["days"], list(dates))
+    assert primary.sum() == 50
+    evaluate(data, primary, extra)
+    g = p["g"]
+    ids = set(np.array(g["idx"])[primary])
+    shared = set()
+    for i in ids:
+        x = g["audio"][i]
+        w = g["w"]
+        s = np.r_[0, np.cumsum(x*x)]
+        energy = s[w:] - s[:-w]
+        pos = np.searchsorted(g["keys"], energy)
+        for k in np.flatnonzero(np.r_[g["keys"], -1][pos] == energy):
+            for j, h in g["blocks"][energy[k]]:
+                if j in ids and i != j and np.array_equal(x[k:k+w], g["audio"][j][h:h+w]):
+                    shared.update([i, j])
+    print("excluded", sorted(shared))
+    reduced = primary & ~np.isin(g["idx"], list(shared))
+    for day in sorted(dates):
+        print(day, np.unique(data["y"][reduced & (data["days"] == day)], return_counts=True))
+    if all(sum(reduced & (data["days"] == d) & (data["y"] == y))
+           for d in dates for y in ("5560", "5561")):
+        print("reduced R A E C")
+        evaluate(data, reduced, features)
