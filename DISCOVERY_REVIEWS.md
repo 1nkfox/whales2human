@@ -2114,3 +2114,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *2026-12-22 · [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283). No discovery changed. [Latest observed gap](theories/failed/observed-tail-opening.md) saved .001209 log MAE against history on 42 marked returns from reused dates, below .02 required and worse than own repeat. Post-score review kept only two dates at ≥5 turns and added a latest-gap baseline; it did not resolve the support or persistence failure. No progress check moved.*
+
+*Reviewed 2026-12-22 in [#1361](https://github.com/DenisSergeevitch/whales2human/pull/1361). No discovery changed. [Pitch alignment](theories/failed/even-pitch.md) worsened the forecast on all four reused dates. Direct arrivals remain unresolved. Progress unchanged.*

@@ -4,6 +4,7 @@ A failed prediction rules out a particular explanation under particular conditio
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1361 · Pitch alignment](even-pitch.md) | Moving toward the caller’s pitch after regular openings raised error on four dates. | Seek direct arrivals and more irregular openings in matched dive phases. |
 | [T-177 · Overlap does not make duration matching specific](rubato-overlap.md) | Within 10 s, any cross-role same-type pair matches coda duration as closely as an overlapping one (0.104 vs 0.112 s on development dates); a whale’s own previous coda is three to four times closer. | Duration similarity is proximity and own-history, not evidence of overlap imitation. |
 | [T-1284 · A companion's sonar moves the start of clicking](sonar-on.md) | +11.7 m on 149 dives, p = .60, interval −25 to +44 m. No gain in forecast error. | Seven of eight starts within 1 s on two tags were one whale's clicks listed twice. Drop shared runs before testing synchrony, and separate callers in raw audio. |
 | [T-1317 · A whale stops calling when nobody answers](unanswered.md) | It stopped after 21/153 unanswered codas and 48/772 answered ones. Read backwards in time the contrast was nearly the same, 17/139 against 46/784 (forward minus backward +.010, p = .77). | Run any "one stops, the other stops" result backwards. Quitting after 5 to 10% of unanswered codas is still possible. Test on synchronized tags with pauses checked in the audio. |
