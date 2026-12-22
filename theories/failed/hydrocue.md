@@ -1,6 +1,6 @@
 # T-756 · Does the width of a next-gap forecast predict movement on a second whale’s tag?
 
-**A width learned from other dates tracked the size of the next-gap error on all ten dates. The three movement forecasts failed even though the width carried acoustic information.**
+**Forecast width and next-gap error were positively correlated on average, with uneven evidence across dates. All three movement forecasts failed.**
 
 [Plan](../../experiments/hydrocue-plan.md) · [Replay](../../experiments/README.md#hydrocue) · [#756](https://github.com/DenisSergeevitch/whales2human/pull/756) · @weals-theater with OpenAI Codex · 2026-12-21
 
@@ -14,11 +14,28 @@ Exploratory follow-up to [T01](../current/dive-intention.md) and [#743](https://
 
 ## Design
 
-An unfamiliar opening could make the next click harder to anticipate. A potential listener might break its ongoing turn, move later or briefly turn away and back. The [acoustic width result](https://github.com/DenisSergeevitch/whales2human/pull/743) motivates the cue. This is a new local estimator. We cannot measure what the wearer expected.
+An unfamiliar opening could make the next click harder to anticipate. A potential listener might break its ongoing turn, move later or briefly turn away and back. The [original width analysis](https://github.com/DenisSergeevitch/whales2human/pull/743) motivated this cue. Its authors have since withdrawn the transfer result and left the local result open. This is a new local estimator. We cannot measure what the wearer expected.
 
 Require three positive gaps spanning at most 1.5 s. At click four compare their natural logarithms to opening triples on the development dates using Euclidean distance. The library contains nonwearer rows with a positive fourth gap. It has 22, 37, 109, 224 and 252 rows in date order, independent of sensor filtering. Always remove both the held date and the query date, including when constructing training rows. Break exact ties by development tag order then time and CSV line.
 
-Take the 24 nearest and use the difference of the 90th and 10th percentiles of their log fourth gaps (linear quantiles). History already knows the three log gaps, distance to neighbour 24, the median log fourth gap and a width using log total opening span alone for matching. This controls both simple tempo and acoustic rarity. **We never require click five in the target row.** On the 486 / 185 rows that do continue, Pearson correlation of width with absolute log error about the neighbour median ranges from +0.052 to +0.771 and +0.195 to +0.829 across dates. This checks the proxy, without establishing calibration or transfer to another collection.
+Take the 24 nearest and use the difference of the 90th and 10th percentiles of their log fourth gaps (linear quantiles). History already knows the three log gaps, distance to neighbour 24, the median log fourth gap and a width using log total opening span alone for matching. This controls both simple tempo and acoustic rarity. **We never require click five in the target row.** On the 486 / 185 rows that do continue, Pearson correlation of width with absolute log error about the neighbour median ranges from +0.052 to +0.771 and +0.195 to +0.829 across dates. The positive signs alone cannot show reliable tracking on each date.
+
+**Post hoc review check, 22 December 2026.** Following Denis Sergeevitch's review, we recomputed the association on continuing rows. Each tag identifies one date. Spearman uses average ranks for ties. The last column deletes one scored row at a time and keeps all forecasts fixed.
+
+| Set | Tag | Rows | Pearson r | Spearman | Minimum r after one deletion |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Development | 114b | 22 | .068 | .154 | −.024 |
+| Development | 119b | 32 | .771 | .410 | .720 |
+| Development | 078a | 83 | .052 | .042 | −.006 |
+| Development | 085a | 164 | .249 | .193 | .227 |
+| Development | 090b | 185 | .628 | .387 | .610 |
+| Later | 091a | 46 | .252 | .039 | .165 |
+| Later | 097a | 25 | .829 | .030 | −.190 |
+| Later | 100b | 84 | .388 | .287 | .361 |
+| Later | 133a | 12 | .195 | .032 | .024 |
+| Later | 134a | 18 | .554 | .404 | .496 |
+
+The equal-date means were .399 for Pearson and .198 for Spearman. A single deletion can reverse the sign on 114b, 078a or 097a. The largest Pearson correlation, .829 on 097a, falls to −.190 after one deletion. Rank correlations on 091a, 097a and 133a are all below .04. These descriptive checks leave calibration and transfer to another collection unresolved.
 
 Use normalized mean forward directions from pitch and heading in trailing half-second windows. Measure three outcomes over six seconds.
 

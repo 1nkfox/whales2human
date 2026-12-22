@@ -214,6 +214,17 @@ def display(values):
     return ' '.join(f'{v:.10f}' for v in values)
 
 
+def review_width(tag, width, miss):
+    # Post hoc descriptive checks. The forecast stays fixed during deletions.
+    from scipy.stats import rankdata
+    pearson = np.corrcoef(width, miss)[0, 1]
+    rank = np.corrcoef(rankdata(width), rankdata(miss))[0, 1]
+    weakest = min(np.corrcoef(np.delete(width, i), np.delete(miss, i))[0, 1]
+                  for i in range(len(miss)))
+    print('review', tag, len(miss), 'Pearson Spearman min-Pearson',
+          display([pearson, rank, weakest]))
+
+
 def score(events, donors, tags, mode, details):
     losses, counts = [], Counter()
     for tag in tags:
@@ -247,6 +258,7 @@ def score(events, donors, tags, mode, details):
               'wins', *(error[2] < error[1]).sum(axis=0))
         if diagnostic is not None:
             keep = np.isfinite(diagnostic)
+            review_width(tag, widths[-1][keep], diagnostic[keep])
             print('check', tag, sum(keep), f'{np.corrcoef(widths[-1][keep], diagnostic[keep])[0, 1]:.6f}')
         if details:
             for i, e in enumerate(test):
