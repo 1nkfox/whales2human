@@ -55,7 +55,7 @@ for a, b in itertools.permutations(sorted(depth), 2):
         apart = np.hypot(o1[w] - on[k], o2[w] - off[k]) if len(o1) else np.inf
         deep_b = depth[b][min(int(y.TsTo.values[k]), len(depth[b]) - 1)]
         rows.append((a, b, a[:-1], y.Focal.values[k] == 1, kind, strict[k], loose[k], z.max(), deep_b, apart, on[k]))
-r = pd.DataFrame(rows, columns="a b day own kind strict loose depth other apart at".split())
+r = pd.DataFrame(rows, columns="a b day own kind strict loose depth other apart time".split())
 low = r[r.depth <= 200]
 g = low[~low.own & (low.kind == "covered")]
 for name, q in (("listed", g[g.loose]), ("missing", g[~g.loose])):
@@ -99,5 +99,5 @@ hours = sum(h for h, _ in total.values())
 for (lo, hi), (h, n) in total.items():
     print(f"  {max(lo, 0)} to {hi} m: {h:.1f} h ({100 * h / hours:.0f}%), listed calls {n}, {n / h:.1f} per hour")
 w = {t: np.flatnonzero(z > 20)[[0, -1]] for t, z in depth.items()}
-k = r[r.own & (r.depth <= 200) & [w[a][0] <= t <= w[a][1] for a, t in zip(r.a, r.at)]]
+k = r[r.own & (r.depth <= 200) & [w[a][0] <= t <= w[a][1] for a, t in zip(r.a, r.time)]]
 print("Calls of the second wearer while the first tag was surely worn:", ", ".join(f"{q} {int(v.loose.sum())}/{len(v)}" for q, v in k.groupby("kind")))
