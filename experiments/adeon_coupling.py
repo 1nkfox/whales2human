@@ -1,0 +1,315 @@
+"""Usage: python3 -s -E experiments/adeon_coupling.py --supply CLICKS_DIR FILES.csv [--split dev] [--procs N] [--out TABLE.pkl]
+       python3 -s -E experiments/adeon_coupling.py --moved CLICKS_DIR FILES.csv [--moves N] [--sizes MS ...] [--real] --out ROWS.npz
+       python3 -s -E experiments/adeon_coupling.py --scan CLICKS_DIR FILES.csv [--split held]  # needs adeon_codas.py
+       python3 -s -E experiments/adeon_coupling.py --test
+
+Can ADEON's four-channel bottom recorders test the 2 ms push of T-1171? Counts of tracks, whale-minutes, pair-minutes and
+their statistical information. The clicks and their directions come from the tables of T-1152's detector, one per file
+(NAME.npz with rows of time, level, middle over high band, low over middle band, unit vector). Whales are followed by
+direction in space and then measured by the unchanged beat_pace.py of T-1171.
+
+Without --real no score of two whales at the same time leaves this script: for them only the information is kept, which
+depends on their click phases and on how steady each is alone, not on whether one pushes the other.
+"""
+
+import argparse
+import csv
+import multiprocessing
+import pickle
+import sys
+from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import beat_pace as bp
+
+GATE, KEEP = 6.5, 0.85  # degrees to a track's running direction, and the weight of its past (both as in T-1060)
+bp.APART = 15.0  # degrees between two whales, more than twice the gate
+SPERM = 6.0  # dB, least median of 1-4.5 over 6.5-7.8 kHz for a track, the sperm whale rule of T-1060
+ECHO, REACH, SHARE = 0.005, 3.0, 0.2  # s, s, share of clicks: a track that repeats another at one lag is its echo,
+SLOPES = np.arange(-2.0, 2.01, 0.1) / 1000  # also if the lag drifts by up to 2 ms/s, as it can when a whale dives
+
+
+def angle(a, b):
+    return np.degrees(np.arccos(np.clip(np.sum(np.asarray(a) * b, axis=-1), -1, 1)))
+
+
+def gap(A, B, first, bins, move):
+    """bp.gap for directions in space: mean angle over some bins of B, or zero if A, once moved, is not there."""
+    d = [angle(A.way[b - move], B.way[b]) for b in range(first, first + bins) if b in B.way and b - move in A.way]
+    return float(np.mean(d)) if d else 0.0
+
+
+bp.gap = gap
+
+
+def start(row, later=0):
+    """Start of a file, to the nearest 20 minutes counted in seconds, because starts wander by a second or two."""
+    at = datetime.strptime(row["path"].split(".")[-2], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+    return round((at.timestamp() + later) / 1200)
+
+
+def date(row):
+    d = row["path"].split(".")[-2]
+    return f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+
+
+def follow(time, u):
+    """Chain clicks by direction alone."""
+    alive, done = [], []
+    for i, t in enumerate(time):
+        done += [k for k in alive if t - k[0] > bp.FORGET]
+        alive = [k for k in alive if t - k[0] <= bp.FORGET]
+        off = angle(np.array([k[1] for k in alive]), u[i]) if alive else np.array([np.inf])
+        j = int(np.argmin(off))
+        if off[j] < GATE:
+            k = alive[j]
+            v = KEEP * k[1] + (1 - KEEP) * u[i]
+            k[0], k[1] = t, v / np.linalg.norm(v)
+            k[2].append(i)
+        else:
+            alive.append([t, u[i], [i]])
+    return [np.array(k[2]) for k in done + alive if len(k[2]) >= bp.LEAST]
+
+
+def train(name, c, start=0.0):
+    """A bp.Train whose direction is a unit vector per bin."""
+    x = bp.Train(name, c[:, 0] + start, np.zeros(len(c)))
+    bins = ((c[:, 0] + start) // bp.BIN).astype(int)
+    x.way = {int(b): (m := np.median(c[bins == b, 4:], 0)) / np.linalg.norm(m) for b in np.unique(bins)}
+    x.up, x.level, x.ratio = float(np.median(c[:, 6])), float(np.median(c[:, 1])), float(np.median(c[:, 2]))
+    return x
+
+
+def share(a, b):
+    """Largest share of the clicks of the sparser train that have a click of the other at one, steadily drifting lag."""
+    if min(len(a), len(b)) < 5:
+        return 0.0
+    lag, at = (b[:, None] - a[None]).ravel(), np.repeat(b - b.mean(), len(a))
+    near = np.abs(lag) <= REACH
+    lag = np.sort(lag[near][None] - SLOPES[:, None] * at[near][None], axis=1)
+    most = max((np.searchsorted(x, x + ECHO, "right") - np.arange(len(x))).max(initial=0) for x in lag)
+    return float(most / min(len(a), len(b)))
+
+
+def echoes(A, B, w):
+    """Does one of two tracks repeat the other in this window?"""
+    lo, hi = w * bp.WINDOW * bp.BIN, (w + 1) * bp.WINDOW * bp.BIN
+    return share(A.t[(A.t >= lo) & (A.t < hi)], B.t[(B.t >= lo) & (B.t < hi)]) >= SHARE
+
+
+def without_echoes(x):
+    """Drop every track that repeats a longer one in at least half of the windows they share."""
+    kept = []
+    for B in sorted(x, key=lambda q: -len(q.t)):
+        for A in kept:
+            both = sorted({w[0] for w in A.windows} & {w[0] for w in B.windows})
+            if both and np.mean([echoes(A, B, w) for w in both]) >= 0.5:
+                break
+        else:
+            kept.append(B)
+    return kept
+
+
+def tracks(c, start=0.0):
+    out = [train(n, c[i], start) for n, i in enumerate(follow(c[:, 0], c[:, 4:]))]
+    return without_echoes([x for x in out if x.ratio >= SPERM and x.windows])
+
+
+def supply(job):
+    """One file: whale-minutes, and for each usable ordered pair-minute its information and whether it is an echo."""
+    path, row = job
+    z = np.load(path)
+    x = tracks(z["c"])
+    mem = np.zeros(bp.LAGS + 1)  # only the expectation needs it, and that is not kept
+    named = {t.name: t for t in x}
+    rows = []
+    for A, B in bp.pairs(x, 0):
+        for r in bp.beat_terms(A, B, mem, 0):
+            rows.append((r[2], r[3], r[4], echoes(A, B, r[6]), bp.copy(A, B), A.name, B.name, r[6]))
+    solo = [(w[0], t.name, w[3], t.up, t.level, len(w[1])) for t in named.values() for w in t.windows]
+    return {**row, "seconds": float(z["seconds"]), "clicks": len(z["c"]), "tracks": len(x), "solo": solo, "pairs": rows}
+
+
+def scan(job):
+    """Stream one file, check its MD5 and keep only its clicks."""
+    import base64
+    import hashlib
+    import io
+    import urllib.parse
+
+    import adeon_codas as codas
+    import soundfile as sf
+
+    folder, row = job
+    out = folder / f"{Path(row['path']).stem}.npz"
+    if out.exists():
+        return ""
+    try:
+        raw = codas.get(codas.BUCKET + urllib.parse.quote(row["path"]))
+        if base64.b64encode(hashlib.md5(raw).digest()).decode() != row["md5"]:
+            return f"MD5 mismatch {row['path']}"
+        x, fs = sf.read(io.BytesIO(raw), dtype="float32", always_2d=True)
+        if fs != codas.FS or x.shape[1] != 4:
+            return f"format {row['path']}"
+        np.savez_compressed(out, c=codas.clicks(x).astype("f8"), seconds=len(x) / fs)
+    except Exception as e:
+        return f"{e!r} {row['path']}"
+    return ""
+
+
+# ---------------------------------------------------------------- pairs that are minutes apart, with and without a push
+
+
+def turned(A, by, bins):
+    """A's clicks moved by some bins inside the file, those past its end put at its start."""
+    long = bins * bp.BIN
+    t = A.t[A.t < long]
+    t = np.sort((t + by * bp.BIN) % long)
+    if len(t) < bp.LEAST:
+        return None
+    new = bp.Train(A.name, t, np.zeros(len(t)))
+    seam = np.searchsorted(t, by * bp.BIN) - 1  # the interval across the seam never happened
+    if 0 <= seam < len(new.ok):
+        new.ok[seam] = False
+    new.way = {(b + by) % bins: v for b, v in A.way.items() if b < bins}
+    return new
+
+
+def moves(seconds):
+    """Turns of at least two minutes either way."""
+    bins = int(seconds // bp.BIN)
+    return bins, range(bp.MOVES[0], bins - bp.MOVES[0] + 1)
+
+
+def apart(job):
+    """Rows of (file, turn, size, day, excess, information, spread, window, B) with every A turned by 2 minutes or more.
+    Only with real, turn -1 holds the pairs at the same moment."""
+    n, path, day, mem, count, sizes, real = job
+    z, out = np.load(path), []
+    x = tracks(z["c"])
+    bins, able = moves(float(z["seconds"]))
+    rng = np.random.default_rng([bp.SEED, n])
+    turns = [(k, int(by)) for k, by in enumerate(rng.permutation(able)[:count])]
+    for k, by in [(-1, 0)] * real + turns:
+        others = [a for t in x if (a := turned(t, by, bins)) is not None] if by else x
+        for size in sizes:
+            for B in x:
+                heard = [A for A in others if A.name != B.name and A.t[0] < B.t[-1] and A.t[-1] > B.t[0]]
+                if not heard:
+                    continue
+                C = bp.couple("beat", B, heard, 0, size, rng) if size else B
+                units = {w[0]: w[3] for w in C.windows}
+                for A in heard:
+                    for r in bp.beat_terms(A, C, mem, 0):
+                        if not echoes(A, C, r[6]):
+                            out.append((n, k, size, day, r[0] - r[1], r[2], units[r[6]], r[6], B.name))
+    return out
+
+
+def alone(job):
+    """Sums behind bp.memory for one file."""
+    path, day = job
+    total = np.zeros((2, bp.LAGS + 1))
+    for t in tracks(np.load(path)["c"]):
+        for _, k, e, _ in t.windows:
+            full = np.full(k[-1] - k[0] + 1, np.nan)
+            full[k - k[0]] = e
+            for g in range(bp.LAGS + 1):
+                two = full[: len(full) - g] * full[g:]
+                total[:, g] += np.nansum(two), (~np.isnan(two)).sum()
+    return day, total
+
+
+def moved(jobs, args):
+    """The recorder and day is the encounter, so its whales share one memory of their own changes."""
+    days = sorted({(r["site"], r["dep"], date(r)) for _, r in jobs})
+    number = {d: i for i, d in enumerate(days)}
+    todo = [(p, number[r["site"], r["dep"], date(r)]) for p, r in jobs]
+    total = defaultdict(lambda: np.zeros((2, bp.LAGS + 1)))
+    with multiprocessing.get_context("fork").Pool(args.procs) as pool:
+        for day, x in pool.imap_unordered(alone, todo, chunksize=4):
+            total[day] += x
+        todo = [
+            (n, p, d, total[d][0] / np.maximum(total[d][1], 1), args.moves, args.sizes, args.real)
+            for n, (p, d) in enumerate(todo)
+        ]
+        rows = [r for part in pool.imap_unordered(apart, todo, chunksize=2) for r in part]
+    np.savez_compressed(args.out, rows=np.array(rows), days=np.array([" ".join(d) for d in days]), real=args.real)
+    print(f"{len(rows)} rows of {len(days)} recorder-days")
+
+
+def report(done):
+    total = defaultdict(lambda: np.zeros(9))
+    for r in done:
+        good = [p for p in r["pairs"] if not p[3] and not p[4]]
+        crowd = np.unique([s[0] for s in r["solo"]], return_counts=True)[1]
+        v = [1, r["seconds"] / 60, crowd.sum(), (crowd > 1).sum(), len(r["pairs"]), len(good)]
+        v += [sum(p[0] for p in r["pairs"]), sum(p[0] for p in good), 0]
+        for k in ((r["site"], r["dep"]), (r["site"], r["dep"], r["hour"][:7]), ("all",)):
+            total[k] += v
+    print("where: files, minutes; whale-minutes, minutes with 2+; pair-minutes, without echoes; information, without echoes")
+    for k, v in sorted(total.items(), key=str):
+        print(f"  {' '.join(k)}: {v[0]:.0f}, {v[1]:.0f}; {v[2]:.0f}, {v[3]:.0f}; {v[4]:.0f}, {v[5]:.0f}; {v[6]:.3f}, {v[7]:.3f}")
+
+
+def self_test():
+    rng = np.random.default_rng(0)
+    a = np.cumsum(0.8 * np.exp(0.03 * rng.normal(size=300)))
+    b = np.cumsum(0.9 * np.exp(0.03 * rng.normal(size=280)))
+    e = a[rng.random(300) < 0.9] + 0.4
+
+    def rows(t, u):
+        u = np.array(u) + 0.01 * rng.normal(size=(len(t), 3))
+        return np.column_stack([t, np.full((len(t), 3), 10.0), u / np.linalg.norm(u, axis=1)[:, None]])
+
+    c = np.concatenate([rows(a, (1, 0, 0)), rows(b, (0, 1, 0)), rows(e, (0.7, 0, 0.7))])
+    got = tracks(c[np.argsort(c[:, 0])])
+    assert sorted(len(x.t) for x in got) == [280, 300]  # the echo is gone
+    one, two = (next(x for x in got if abs(x.t[0] - s[0]) < 1e-9) for s in (a, b))
+    assert not echoes(one, two, 1) and abs(gap(one, two, 1, 6, 0) - 90) < 2
+    far = turned(one, 13, 25)
+    assert len(far.t) == (one.t < 250).sum() and not far.ok[np.searchsorted(far.t, 130) - 1] and 11 in far.way
+    print("self-tests passed")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--supply", nargs=2, type=Path, metavar=("CLICKS_DIR", "FILES"))
+    ap.add_argument("--moved", nargs=2, type=Path, metavar=("CLICKS_DIR", "FILES"))
+    ap.add_argument("--scan", nargs=2, type=Path, metavar=("CLICKS_DIR", "FILES"))
+    ap.add_argument("--moves", type=int, default=12)
+    ap.add_argument("--sizes", type=float, nargs="+", default=[0.0])
+    ap.add_argument("--real", action="store_true", help="with --moved, also pairs at the same moment")
+    ap.add_argument("--second", action="store_true", help="take the second recorder of dates that two recorders heard")
+    ap.add_argument("--split", default="dev")
+    ap.add_argument("--procs", type=int, default=1)
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    if a.test:
+        return self_test()
+    folder, files = a.supply or a.moved or a.scan
+    with files.open(newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["split"] == a.split and (r["view"] == "second") == a.second]
+    if a.scan:
+        folder.mkdir(parents=True, exist_ok=True)
+        with multiprocessing.get_context("fork").Pool(a.procs) as pool:
+            bad = [b for b in pool.imap_unordered(scan, [(folder, r) for r in rows]) if b]
+        return print(f"{len(rows)} files, {len(bad)} failed", *bad, sep="\n")
+    jobs = [(p, r) for r in rows if (p := folder / f"{Path(r['path']).stem}.npz").exists()]
+    print(f"{len(jobs)} of {len(rows)} files of the split {a.split}")
+    if a.moved:
+        return moved(jobs, a)
+    with multiprocessing.get_context("fork").Pool(a.procs) as pool:
+        done = pool.map(supply, jobs, chunksize=4)
+    if a.out:
+        a.out.write_bytes(pickle.dumps(done))
+    report(done)
+
+
+if __name__ == "__main__":
+    main()
