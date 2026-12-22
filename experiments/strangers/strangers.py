@@ -46,11 +46,11 @@ def altered(x, d, long, how, rng):
     return np.c_[a, a + size][o], np.roll(d, rng.integers(n)) if how == "slide" else d[o]
 
 
-def scores(x, d, y, e, end):
+def scores(x, d, y, e, end, wrap=None):
     """five scores of a pair over the minutes 0 to `end` of the first whale's clock"""
     m = np.arange(0, end) + .5
     f = lambda v: (np.searchsorted(np.sort(v[:, 0]), m) - np.searchsorted(np.sort(v[:, 1]), m) > 0).astype(float)
-    a, b = f(x), f(y)
+    a, b = f(x), f(y if wrap is None else np.r_[y, wrap])       # a hunt slid over the end of the record goes on at its start
     same = np.corrcoef(a, b)[0, 1] if a.std() and b.std() else 0
     near = lambda p, q, lo, hi: np.mean([((p - s >= lo) & (p - s <= hi)).any() for s in q]) if len(p) and len(q) else np.nan
     start = near(x[:, 0], y[(y[:, 0] > 0) & (y[:, 0] < end), 0], -2, 2)
@@ -78,7 +78,7 @@ def make(tags, rng, n, apart):
         if end < SHARED:
             continue
         real.append(scores(A.x, A.d, B.x + o, B.d, end))
-        null.append([[scores(A.x, A.d, (v := altered(B.x, B.d, B.long, h, rng))[0] + o, v[1], end) for _ in range(DRAWS)] for h in NULLS])
+        null.append([[scores(A.x, A.d, (v := altered(B.x, B.d, B.long, h, rng))[0] + o, v[1], end, np.maximum(v[0] - B.long, 0) + o) for _ in range(DRAWS)] for h in NULLS])
     return np.array(real), np.array(null)
 
 

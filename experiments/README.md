@@ -40858,3 +40858,22 @@ python3 -I -B experiments/external_clock_phase.py "$D"
 
 The first invocation runs only synthetic checks. Expect 7 later and 2 May dates with prefix support. The timing prediction loses .017213 and .944806 nats per clock hour respectively. The association program keeps the original weights when splitting paired terms by shared marks. The phase check holds the trained forecast fixed while changing the test clock. Positive mean gain in both panels covers only 9.5848 ms of a 200 ms period. No common offset meets the required size as well.
 
+## Strangers
+
+[Result](../theories/current/strangers.md) · [Plan](strangers/plan.md) · [Expected output](strangers/output.txt).
+Needs `clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)) in `$D`. Uses `experiments/companion-stop/` and `experiments/hunt-together/`. Python 3.12.16, numpy 2.2.6.
+
+```sh
+E=experiments/strangers
+python $E/strangers.py "$D/clall.txt" --plan
+for a in 10 180; do
+  python $E/strangers.py "$D/clall.txt" $a
+  python $E/strangers.py "$D/clall.txt" $a 7
+  python $E/checks.py "$D/clall.txt" six $a
+  python $E/checks.py "$D/clall.txt" warm $a
+done
+python $E/recount.py "$D/clall.txt"
+python $E/replay_1351.py "$D/clall.txt"
+```
+
+About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.

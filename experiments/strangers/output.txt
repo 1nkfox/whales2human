@@ -1,4 +1,4 @@
-$ strangers.py clall.txt --plan
+$ strangers.py clall.txt --plan   (as published with the plan; "same minutes" of slide and short held an error, see below)
 50 tags, each the only one of its date, 527 hunts, records of 12.1 h (median)
 made-up whales without memory, first hunts up to 3 h apart: share of studies that pass .05 and .01
                     same minutes      start together     stop after stop          same depth  nearer in one dive
@@ -6,3 +6,100 @@ made-up whales without memory, first hunts up to 3 h apart: share of studies tha
    shuffle           2.5%   0.5%         4.2%   0.5%         5.2%   0.9%         5.3%   0.9%         5.8%   1.1%
    slide             4.2%   0.6%         7.0%   1.4%         6.7%   0.9%         5.1%   1.1%         4.9%   1.4%
    short             5.1%   1.3%         8.2%   1.6%         6.8%   1.1%        10.2%   3.8%        11.2%   4.3%
+
+$ strangers.py clall.txt --plan   (corrected after the score: a hunt slid over the end of the record goes on at its start)
+50 tags, each the only one of its date, 527 hunts, records of 12.1 h (median)
+made-up whales without memory, first hunts up to 3 h apart: share of studies that pass .05 and .01
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter           7.6%   2.6%         8.5%   1.6%         7.4%   1.6%         3.4%   0.4%         3.4%   0.7%
+   shuffle           2.5%   0.5%         4.2%   0.5%         5.2%   0.9%         5.3%   0.9%         5.8%   1.1%
+   slide             3.7%   0.7%         7.0%   1.4%         6.7%   0.9%         5.1%   1.1%         4.9%   1.4%
+   short             4.5%   1.1%         8.2%   1.6%         6.8%   1.1%        10.2%   3.8%        11.2%   4.3%
+
+$ strangers.py clall.txt 10
+50 tags, each the only one of its date, 527 hunts, records of 12.1 h (median)
+strangers, first hunts within 10 minutes of each other: share of 2000 studies of 14 pairs that pass .05 and .01
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter          52.3%  30.4%        20.0%   6.2%        13.9%   4.0%         2.9%   0.4%         1.1%   0.1%
+   shuffle           4.9%   1.1%         5.2%   0.9%         6.6%   1.6%         5.9%   1.2%         4.1%   0.7%
+   slide            30.4%  11.5%        18.3%   5.9%        12.2%   3.4%         4.6%   0.6%         3.3%   0.3%
+   short            34.1%  13.2%        21.3%   7.0%        13.2%   3.5%         5.7%   1.1%         7.6%   2.2%
+
+$ strangers.py clall.txt 10 7   (second seed)
+strangers, first hunts within 10 minutes of each other: share of 2000 studies of 14 pairs that pass .05 and .01
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter          51.7%  29.5%        16.4%   5.6%         6.8%   1.4%         2.8%   0.3%         1.8%   0.4%
+   shuffle           5.6%   1.1%         5.7%   1.2%         2.8%   0.3%         6.9%   1.2%         4.2%   0.9%
+   slide            29.0%  11.5%        15.7%   4.3%         6.4%   1.1%         4.0%   0.5%         5.0%   0.9%
+   short            29.9%  13.7%        16.8%   5.4%         6.6%   1.2%         9.2%   2.5%        10.4%   3.2%
+
+$ checks.py clall.txt six 10
+six pairs in place of 14, first hunts up to 10 minutes apart
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter          33.2%  16.2%        12.9%   3.3%         7.8%   1.8%         2.9%   0.4%         1.5%   0.1%
+   shuffle           6.8%   1.2%         4.8%   1.5%         5.5%   1.0%         6.2%   1.5%         4.0%   0.9%
+   slide            18.7%   7.0%        11.7%   3.2%         7.5%   1.2%         3.4%   0.4%         5.3%   0.9%
+   short            22.3%   9.8%        12.3%   4.3%         8.0%   2.6%         8.3%   2.4%        11.3%   5.1%
+
+$ checks.py clall.txt warm 10
+without the Norwegian tags, 34 whales, first hunts up to 10 minutes apart
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter          55.9%  36.6%        19.2%   6.5%        13.0%   3.1%         3.3%   0.7%         6.0%   1.3%
+   shuffle           7.7%   2.3%         5.0%   1.1%         6.0%   1.2%         7.3%   1.8%         6.9%   2.6%
+   slide            30.0%  12.6%        19.2%   5.9%        10.9%   2.8%         4.0%   0.7%        12.4%   4.3%
+   short            33.0%  14.9%        20.3%   7.3%        11.5%   2.9%        12.7%   4.0%        17.2%   8.0%
+
+$ strangers.py clall.txt 180
+50 tags, each the only one of its date, 527 hunts, records of 12.1 h (median)
+strangers, first hunts up to 3 hours apart: share of 2000 studies of 14 pairs that pass .05 and .01
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter           6.9%   2.5%         3.8%   0.5%         9.5%   2.8%         4.9%   0.8%         2.1%   0.1%
+   shuffle           7.1%   1.6%         3.3%   0.8%         7.2%   1.8%         7.2%   1.9%         3.6%   0.5%
+   slide             5.7%   1.2%         3.5%   0.5%         8.5%   2.6%         5.9%   1.1%         6.5%   1.2%
+   short             6.3%   1.3%         4.0%   0.8%         8.6%   2.5%         7.0%   1.9%         9.2%   3.4%
+
+$ strangers.py clall.txt 180 7   (second seed)
+strangers, first hunts up to 3 hours apart: share of 2000 studies of 14 pairs that pass .05 and .01
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter           7.5%   2.4%         4.6%   0.8%         6.0%   1.6%         3.6%   0.3%         1.8%   0.3%
+   shuffle           5.3%   0.9%         3.1%   0.4%         5.0%   0.7%         5.9%   1.2%         4.5%   0.7%
+   slide             6.1%   1.7%         4.5%   0.6%         5.0%   1.1%         5.1%   1.1%         6.5%   1.4%
+   short             8.5%   2.5%         4.6%   0.9%         5.9%   1.6%         5.3%   1.9%        10.4%   3.4%
+
+$ checks.py clall.txt six 180
+six pairs in place of 14, first hunts up to 180 minutes apart
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter           8.8%   2.7%         4.7%   0.7%         7.4%   1.8%         4.2%   0.5%         1.6%   0.4%
+   shuffle           6.5%   1.7%         4.6%   1.2%         5.9%   1.4%         5.9%   1.8%         2.4%   0.4%
+   slide             7.2%   1.8%         4.7%   0.8%         6.7%   1.1%         5.2%   1.2%         3.9%   0.8%
+   short             8.2%   2.5%         4.1%   1.2%         6.9%   1.8%         8.1%   2.6%         7.6%   2.5%
+
+$ checks.py clall.txt warm 180
+without the Norwegian tags, 34 whales, first hunts up to 180 minutes apart
+                    same minutes      start together     stop after stop          same depth  nearer in one dive
+   scatter          11.7%   5.0%         4.2%   0.6%         7.6%   2.4%         4.0%   0.5%         1.8%   0.1%
+   shuffle           5.5%   1.2%         5.1%   0.5%         4.3%   0.9%         6.2%   1.2%         3.3%   0.6%
+   slide             8.6%   1.8%         4.3%   0.6%         6.4%   1.3%         4.8%   0.4%         6.2%   1.1%
+   short            10.9%   2.5%         4.2%   0.8%         7.0%   1.7%         7.2%   1.1%        12.3%   4.4%
+
+$ recount.py clall.txt
+50 tags
+slide, same minutes, first hunts up to 10 min apart: mean score +0.048, passes .05 in 29.0%
+slide, same minutes, first hunts up to 180 min apart: mean score -0.030, passes .05 in 8.1%
+  first line with three other seeds and 1,500 pairs: 31.8%, 29.1%, 24.7%
+
+$ replay_1351.py clall.txt   (after the score)
+52 whales alone on their date
+  sw14_119: first hunts in the common record begin 0 min apart
+  sw15_061: first hunts in the common record begin 59 min apart
+  sw15_078: first hunts in the common record begin 29 min apart, 45 min apart, 36 min apart, 28 min apart
+  sw15_090: first hunts in the common record begin 62 min apart
+  sw15_091: first hunts in the common record begin 0 min apart
+  sw18_140: first hunts in the common record begin 35 min apart
+  sw21_215: first hunts in the common record begin 27 min apart
+  sw02_254: first hunts in the common record begin 0 min apart, 0 min apart, 0 min apart
+  sw19_241: first hunts in the common record begin 44 min apart
+  the strangers' first hunts, all minutes: real +0.386, strangers +0.008 (95% to +0.095), p 0.0002
+  the strangers' first hunts, away from shared clicks: real +0.291, strangers -0.016 (95% to +0.094), p 0.0002
+  any of the strangers' hunts, all minutes: real +0.386, strangers +0.025 (95% to +0.124), p 0.0002
+  any of the strangers' hunts, away from shared clicks: real +0.291, strangers -0.005 (95% to +0.106), p 0.0002
