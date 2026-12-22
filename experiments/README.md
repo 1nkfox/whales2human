@@ -15886,3 +15886,31 @@ python3 -IB experiments/shape-return_check.py "$D" "$D/shape-return.txt"
 
 Mean absolute error was 0.0282608 from history and 0.0282622 with the cue. All 11 fitted coefficients were negative.
 
+## Pitch before an onset
+
+[Plan](crest-plan.md) · [Report](../theories/failed/crest.md) ·
+[Assayag et al.](../SOURCES.md#s19a-retagged-deployment) and
+[Jacobs et al.](../SOURCES.md#s06-depth-and-posture).
+
+Run from the repository root in Python 3.11+ with NumPy and SciPy
+(tested on 3.14.6, 2.5.5 and 1.18.1). Reuse a private input folder
+or download the table and twelve files from the 3 GB archive.
+The script checks SHA-256 against the table pin and translator manifest.
+
+```sh
+set -eu
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fsSL https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fsSL https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/v2.zip"
+for t in 14_106a 14_114a 14_119a 15_061b 15_078a 15_085a 15_090a 15_091a 15_097a 15_100a 16_103a 16_115b
+do
+    unzip -j "$D/v2.zip" "*/sw${t}prh10.mat" -d "$D/S06"
+done
+python3 -IB experiments/crest.py "$D"
+```
+
+Expect 886 pairs. The post and reverse rows retain the planned rotation
+and opposite signs. Expect 96 and 84 crests, respectively. Both labels
+and the two fits are checked in the script.
+

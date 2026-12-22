@@ -833,3 +833,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#681](https://github.com/DenisSergeevitch/whales2human/pull/681). No discovery changed. [Intervening starts and spectral drift](theories/failed/shape-return.md) failed the stated direction and accuracy tests on reused days.*
 
+*Reviewed 2026-12-21 in [#683](https://github.com/DenisSergeevitch/whales2human/pull/683). No discovery changed. [Pitch before an onset](theories/failed/crest.md) used overlapping data. Brier error rose at both signs on 886 pairs.*
+

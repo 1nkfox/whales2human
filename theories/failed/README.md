@@ -296,5 +296,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-675 · Steadier movement above two marked tracks](upper-smooth.md) | Reducing every forecast beat waiting for both marks, 33.83 vs 36.41 m error. | Compare equal-length windows on independent trios. |
 | [T-676 · Unfamiliar openings](unseen.md) | Adding entropy reduced absolute error from .102057 to .100020 on 43 later dates. Excluding GAL it rose from .096365 to .098735. | Collect balanced, independently dated inventories across sites. |
 | [T-681 · Intervening starts and spectral drift](shape-return.md) | Mean absolute error was 0.0282608 from history and 0.0282622 with the cue. All 11 fitted coefficients were negative. | Use new localized encounters with source angle measured independently and match prior spectral movement before forecasting. |
+| [T-683 · Pitch before an onset](crest.md) | Brier error rose at both signs on 886 pairs. Retire the cue and check calibrated axes on independent tags. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
