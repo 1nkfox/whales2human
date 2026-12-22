@@ -2615,3 +2615,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+2026-12-22 · @SeiOkami · [#1716](https://github.com/DenisSergeevitch/whales2human/pull/1716) · No discovery changed. The [W03 history audit](experiments/w03-history-audit/README.md) retained both March 26 changes and margins in the retagged view. A farther non-joint pair leaves and another enters. No progress check passed.
