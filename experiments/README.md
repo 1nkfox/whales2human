@@ -34442,3 +34442,26 @@ Tested with Python 3.13 on Linux and macOS. The processes need `fork`. On four c
 - **`--audio`.** Unmeasured codas as near: p 0.3900 and 0.4413. As far: p 0.4785 and 0.0605. Both "not separable".
 - **Direction.** 6 of 11 near codas and 4 of 31 far ones from the wearer's direction; about 5.3 wrong labels, limits 2 to 7; "undecided".
 - **Recount.** The same hazard ratios and readings, S19A near 0.5764 and far 0.9299, S04 0.7851 and 0.6402.
+
+## T-1367 Shared sonar
+
+[Plan and corrections](received-run-plan.md) · [Report](../theories/failed/received-run.md)
+· [Forecast](received_run.py) · [Independent reconstruction](received_run_check.py)
+
+Use Python 3.14, numpy 2.5.5 and scipy 1.18.1 with assertions enabled.
+In an external directory D put clall.txt from the S429C supplement
+f35af43 per [T-775](#t-775-pace-transfer) and the eight S06 v2 MAT
+files per [paired swing](#paired-swing). Skip the annotation CSV.
+Both programs check SHA-256. No manual scoring. From repo root run
+
+```sh
+python3 -I experiments/received_run.py "$D/clall.txt" "$D" "$D/run.csv"
+python3 -I experiments/received_run_check.py "$D/clall.txt" "$D" "$D/run.csv"
+```
+
+Expect 35, 3, 32 and 43 cases. Keep run.csv private. It gives first
+click row IDs and both forecasts, outcomes and gains for every case.
+Overall output columns are history, update, rotation, earlier history,
+earlier update, best and worst gains per link, X and Y gains, best
+stretch and date gains. Check .3572597 history, .3639700 update,
+.0412220 best per link and zero changed truncation decisions.

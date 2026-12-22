@@ -52,14 +52,24 @@ def quick(t):
     return int(t[4]-t[2] < t[2]-t[0])
 
 
+def index(t, april):
+    if april and t >= 6444*S:
+        t -= 11_230_000_000
+    return int(t//(S//10))
+
+
 def select(day, tracks, sensors, pairs, offset, shift):
     counts = Counter()
     last = [-1000,-1000]
     residuals = []
     for u,v in pairs:
         times = [track[0][n:n+5] for track,n in zip(tracks,(u,v))]
-        starts = [int(t[0]//(S//10))+shift for t in times]
-        issues = [int(t[4]//(S//10))+40+shift for t in times]
+        april = day == 'sw15_091'
+        starts = [index(t[0], april and h==0)+shift for h,t in enumerate(times)]
+        issues = [index(t[4], april and h==0)+40+shift for h,t in enumerate(times)]
+        if april and starts[0]-160 <= 64320 <= issues[0]+50:
+            counts['skip'] += 1
+            continue
         if any(s<160 or k>=len(x) or not np.isfinite(x[s-160:k+1]).all()
                for x,s,k in zip(sensors,starts,issues)):
             counts['history'] += 1
@@ -78,7 +88,7 @@ def select(day, tracks, sensors, pairs, offset, shift):
             row[name+'k'] = k
             row[name+'base'] = base
             row[name+'cue'] = base+flag*log(.8)
-            row[name+'old'] = prediction(x,s-10)
+            row[name+'old'] = prediction(x,s-60)
             row[name+'pre'] = movement(x,s-10)
         if any(k+50>=len(x) or not np.isfinite(x[k+1:k+51]).all()
                for x,k in zip(sensors,issues)):
@@ -86,11 +96,11 @@ def select(day, tracks, sensors, pairs, offset, shift):
             continue
         for name,x,k,n,track in zip('xy',sensors,issues,(u,v),tracks):
             row[name+'target'] = movement(x,k+50)
-            residuals.append([abs(track[1][n]-x[k-40+j,3]) for j in (-10,0,10)])
+            residuals.append([abs(track[1][n+4]-x[k-40+j,3]) for j in (-10,0,10)])
         counts['kept',flag] += 1
         yield row
     if not shift:
-        print(day,counts,'depth',np.nanmedian(residuals,axis=0) if residuals else None)
+        print(day,counts,'depth',np.nanmedian(np.array(residuals).reshape(-1,2,3),axis=0) if residuals else None)
 
 
 def report(rows, shift):
@@ -110,7 +120,11 @@ def report(rows, shift):
                 r[p+'gain'] = losses[-1][0]-losses[-1][1]
             gains = [r[p+'gain'] for p in 'xy']
             scores.append([*np.mean(losses,axis=0),max(gains),min(gains),*gains])
-        dates[day] = np.mean(scores,axis=0)
+        blocks = np.cumsum(np.diff([r['xk'] for r in g],prepend=g[0]['xk'])>600)
+        gains = np.array(scores)[:,-2:]
+        bound = sum(gains[blocks==k].sum(axis=0).max() for k in set(blocks))/len(g)
+        dates[day] = np.r_[np.mean(scores,axis=0),bound,gains.mean(axis=0).max()]
+        print('stretches',len(set(blocks)))
         print(shift,day,len(g),sum(r['flag'] for r in g),sum(r['agree'] for r in g),
               Counter(sum(r[p+'gain']>0 for p in 'xy') for r in g if r['flag']),
               dates[day].round(6))
@@ -140,6 +154,7 @@ if __name__ == '__main__':
         rows = [r for day,args in runs.items() for r in select(day,*args,shift)]
         report(rows,shift)
         if not shift:
+            report([r for r in rows if abs(r['lag'])<=.1], 'tight')
             with open(sys.argv[3],'w',newline='') as f:
                 w = csv.DictWriter(f,fieldnames=rows[0])
                 w.writeheader()
