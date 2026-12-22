@@ -22,7 +22,7 @@ In the 39 sections with a numeric pass rule in the plan, the published verdict f
 
 ## Would we have noticed a wrong number?
 
-Before the replay we changed one expected number in each of five sampled sections, for example 56.61 to 56.16. The replaying agents were not told. All five were reported as mismatches. The plan asked for four. With five trials the 95% interval for the detection rate still starts at 48%.
+Before the replay we changed one expected number in each of five sampled sections, for example 56.61 to 56.16. The replaying agents were not told. All five were reported as mismatches. The plan asked for four. With five trials the exact 95% interval for the detection rate still starts at 48%.
 
 The blinding was imperfect. An unaltered copy of the guide was left in the shared work folder. One agent compared the two copies after it had reported its own planted case and then saw the other four, which belonged to other agents. We removed the copy when we learned of this. The other agents had no reported contact with it, but we cannot prove that.
 
@@ -37,7 +37,6 @@ Both runs use the original programs. This is reproduction with the same code and
 ## What could still break
 
 - [An overdue search click](../README.md#an-overdue-search-click) depends on a file behind a personal link that its author calls temporary.
-- Three sampled plans exist only in a contributor's fork: Coda 1251, Coda 1221 and Coda 1095. If the fork is deleted, the frozen plan is lost.
 - Two sections name their inputs without a download address: Wearer codes and Searching by two relative offsets. The source ledger leads to them.
 - One section writes into the current folder and needs a writable checkout: Overlap and the wearer's tempo.
 

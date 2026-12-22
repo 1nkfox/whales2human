@@ -8,7 +8,7 @@ rank,heading,class,values,printed,counted,verdict_follows,note
 7,Date transfer,A,5,5,0,yes,
 8,Finish order,A,8,8,0,yes,
 9,T-340 Azores controls,A,5,4,1,yes,
-10,Coda 1251,A,8,8,0,yes,Plan is linked in a contributor fork
+10,Coda 1251,A,8,8,0,yes,
 11,T-1127 Channel permutations and phase ambiguity,A,9,9,0,yes,
 12,Three spectral forecasts,A,5,4,1,yes,
 13,An overdue search click,A,12,12,0,yes,One input comes from a personal link that its author calls temporary
@@ -18,13 +18,13 @@ rank,heading,class,values,printed,counted,verdict_follows,note
 17,Chorus before a dive,B,47,47,0,yes,"The guide downloads a 3 GB archive. We read the 23 needed members by byte range, so this is B under the 2 GB limit"
 18,T-190 Early renewal,A,6,6,0,yes,
 19,Rounding click times,A,7,6,1,yes,
-20,Coda 1221,A,8,6,2,yes,Plan is linked in a contributor fork
+20,Coda 1221,A,8,6,2,yes,
 21,Searching by two relative offsets,A,7,7,0,yes,No download command. Files found through the source entry
 22,Click permutation,A,26,26,0,yes,
 23,Keeping the nearest depth neighbour,A,8,8,0,yes,
 24,Three gap assignments,A,12,12,0,yes,
 25,T-15 · Copy the early click count,A,6,6,0,yes,
-26,Coda 1095,A,12,12,0,yes,Plan is linked in a contributor fork
+26,Coda 1095,A,12,12,0,yes,
 27,Study T-767 unit memory,A,3,3,0,yes,
 28,Competing crop placements,A,7,7,0,yes,
 29,Opening ratio after a pause,A,11,11,0,yes,
