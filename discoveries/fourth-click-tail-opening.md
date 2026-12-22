@@ -2,9 +2,11 @@
 
 @makifag · [#1323](https://github.com/DenisSergeevitch/whales2human/pull/1323) · parent [W04](fourth-click.md) · follows [#1319](https://github.com/DenisSergeevitch/whales2human/pull/1319) · 2026-12-22
 
-**Caribbean calls that open slowly, quicken at click four and reach seven clicks go on in one shared rhythm.** That rhythm is closer among them than in other Caribbean calls with an equally quick third gap. **Pacific calls with the same opening do not share it.** Their late gaps lie as far from the Caribbean rhythm as those of two merged voices.
+**Caribbean calls that open slowly, quicken at click four and reach seven clicks go on in one shared rhythm.** They lie closer to it than other Caribbean calls with a third gap in the same 15–160 ms range. **Closer matching of the third gap leaves a much weaker difference:** the chance of lying nearer than a control falls from .768 to .654, where .5 is no difference. **Pacific calls with the same opening do not share it.** Their late gaps lie as far from the Caribbean rhythm as those of two merged voices.
 
-This fits W04's own scores: it works in the Caribbean and barely in the Pacific (5/19 vs 4). There may be one long Caribbean call type behind W04 and no single counterpart in the Pacific.
+This fits W04's own scores: it works in the Caribbean and barely in the Pacific (5/19 vs 4). One long Caribbean call type behind W04 is possible and not shown.
+
+Of the 29 Caribbean calls, 19 (8 sharp, 11 mild) come from S28V, outside W04's launch set. The other 10 (4 sharp, 6 mild) are from `DominicaCodas.csv` 2005–2012, the "Older Dominica" row of W04's launch table. The 19 alone have T = .082, the 10 alone .101.
 
 ## The test
 
@@ -28,7 +30,7 @@ The plan warned that NOT SPECIAL would be weak evidence in the Pacific, because 
 
 ## Checks made after scoring
 
-1. **Part of the Caribbean effect is the third gap itself.** Against controls whose third gap is within 10%, the chance of lying nearer drops from .768 to **.654 [.564, .748]**. The opening still adds something, but less than the main table suggests.
+1. **Part of the Caribbean effect is the third gap itself.** Against controls whose third gap is within 10%, the chance of lying nearer drops from .768 to **.654 [.564, .748]**. The median third gap is 126 ms in the cases and 103 ms in the quick-third controls, so the planned controls were not equally quick. **With matched controls the planned SPECIAL rule is not clearly met.** Drawn by date, their 1% and 5% limits are .081 and .092, against T = .084 and .092 without the worst date. The maintainer's separate draw in review gave .084 and .092. Drawing one control per case regardless of date gives .091 and .096.
 2. **The Pacific cases have no shared rhythm of their own.** Their median distance to each other across dates is .416. Same-size sets of quick-third controls have .204 (95% of sets are below .333). Caribbean cases have .110.
 3. **Their late gaps are uneven.** The largest of gaps 4–6 is more than twice the smallest in 11 of 18 Pacific cases. The same holds for 1 of 29 Caribbean cases, 3 of 30 library calls and 49 of 66 merges.
 

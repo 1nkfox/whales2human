@@ -132,6 +132,33 @@ for name, (case, short, d) in data.items():
           f" {st.median(st.median(d(q)) for _, q in tight):.3f}, mean chance of lying nearer {st.mean(share):.3f}"
           f" [{boot[50]:.3f}, {boot[1949]:.3f}]")
 
+print("  third gap, median ms, cases and quick-third controls:",
+      {k: [round(float(st.median(r[2][2] for r in v)) * 1000) for v in x[:2]] for k, x in data.items()})
+print("  T by Caribbean source:", {s: (len(v), round(st.median(data["Caribbean"][2](v)), 4)) for s in ("S28V", "older")
+                                   for v in [[r for r in data["Caribbean"][0] if r[4] == s]]})
+for name, (case, short, d) in data.items():
+    # Controls with a third gap within 10% of their case, as asked for in review. "separate" draws one per
+    # case. "by date" replaces a case date with one control date that has a match for every case on it.
+    fits = {id(r): [q for q in short if D(1) / D("1.1") <= q[2][2] / r[2][2] <= D("1.1")] for r in case}
+    worst = max({r[0] for r in case}, key=lambda x: st.median(d([r for r in case if r[0] != x])))
+    alone = {id(r): d(fits[id(r)]) for r in case}
+    plan = {}
+    for day in {r[0] for r in case}:
+        group = []
+        for r in (r for r in case if r[0] == day):
+            table = {}
+            for q, x in zip(fits[id(r)], alone[id(r)]):
+                table.setdefault((q[4], q[0]), []).append(x)
+            group.append(table)
+        plan[day] = [[t[k] for t in group] for k in set.intersection(*(set(t) for t in group))]
+    print(f"  {name}: control dates per case date, fewest {min(map(len, plan.values()))}")
+    for label, v in (("all", case), ("worst date out", [r for r in case if r[0] != worst])):
+        days = sorted({r[0] for r in v})
+        one = sorted(st.median(rng.choice(alone[id(r)]) for r in v) for _ in range(20000))
+        two = sorted(st.median(rng.choice(x) for day in days for x in rng.choice(plan[day])) for _ in range(20000))
+        print(f"  {name}, {label}: T {st.median(d(v)):.4f}; matched limits 1/5/50%: separate"
+              f" {one[200]:.4f} {one[1000]:.4f} {one[10000]:.4f}, by date {two[200]:.4f} {two[1000]:.4f} {two[10000]:.4f}")
+
 print("POST HOC 2: do the cases repeat among themselves on other dates?")
 merged = []
 quiet = [r for r in raw if not (gate(r[3] + [D(0)] * 3) and len(r[3]) >= 6)]
