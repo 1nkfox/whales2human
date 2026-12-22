@@ -349,5 +349,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Glider overlap](glider.md) | Match native marks to independently estimated angles. One pixel changes the only flagged outcome. |
 | [T-429 · Heard call](heard-call.md) | Inconclusive by its frozen rule, retired when counted by whole dates. New paired tags with continuous audio. Match calls to moments when the listener was already moving the same way, and score only the change at the call. |
 | [T-429 · Stillness](stillness.md) | Two frozen tests on reused dates found slightly less rotation 2 to 4 s after another whale's call, but a similar dip comes before it. On new paired tags, require a deeper dip after the call, and only for calls the listener received. |
+| [Do neighbouring clans copy each other's style?](neighbour-style.md) | The published link (p = .03 on 42 points) gives p = .32 with the seven clans as units. More clans, or one clan before and after another moves in. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
