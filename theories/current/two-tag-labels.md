@@ -284,9 +284,12 @@ differences of 0.4–2.7 m.
   recordings. Its level-only twin scores the same on the eight decided
   views. Both are provisional on open #748.
 - The same limit appears on the 2015 tag pairs, from annotated marks
-  only: open [#395](https://github.com/DenisSergeevitch/whales2human/pull/395)
+  only: [roles and arrival difference](role-arrival.md)
+  ([#395](https://github.com/DenisSergeevitch/whales2human/pull/395))
   finds no two shared calls more than 2 ms apart in arrival difference
-  in 37 of 41 recordings, and [two tags, one start](two-tag-order.md)
+  in 37 of 41 recordings. In its one recording where the difference
+  follows the role labels, one pair clears a worst-case allowance for
+  tag motion. [Two tags, one start](two-tag-order.md)
   ([#81](https://github.com/DenisSergeevitch/whales2human/pull/81)) needs
   independently assigned tags for the same reason.
 
@@ -315,6 +318,11 @@ Any one of these, on two simultaneously tagged whales:
 
 All counts reuse recordings that T-202,
 [#389](https://github.com/DenisSergeevitch/whales2human/pull/389),
-[#81](https://github.com/DenisSergeevitch/whales2human/pull/81) and the
-caller-from-audio check analysed; this is a measurement on one date,
-not a new encounter.
+[#81](https://github.com/DenisSergeevitch/whales2human/pull/81),
+[paired-tag SNR](paired-snr.md) ([#1087](https://github.com/DenisSergeevitch/whales2human/pull/1087))
+and the caller-from-audio check analysed; this is a measurement on one
+date, not a new encounter. Merged work citing this PR:
+[depth-bound credits](depth-credit.md) ([#877](https://github.com/DenisSergeevitch/whales2human/pull/877))
+tests credits with a depth bound on the 2014–2015 pairs instead, and
+[focal band](../failed/focal-band.md) ([#787](https://github.com/DenisSergeevitch/whales2human/pull/787))
+reads the same 22 links to check that no coda is scored twice.
