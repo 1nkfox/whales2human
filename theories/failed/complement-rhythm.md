@@ -1,6 +1,6 @@
 # T-1779 · Did a listener exchange long and short gaps?
 
-**No. The frozen complement-rhythm forecast lost to the listener's own previous coda, an unchanged copy, a time reversal and matched decoys.** This was an exploratory reanalysis of 205 annotated S01 exchanges on seven dates.
+**No. The frozen complement-rhythm forecast lost to the listener's own previous coda, an unchanged copy, a time reversal and matched decoys.** This was an exploratory reanalysis of 177 strict role-2 S01 exchanges on seven dates.
 
 2026-12-23 · @siriusfreak · [PR #1779](https://github.com/DenisSergeevitch/whales2human/pull/1779) · [plan before outcomes](../../experiments/complement-rhythm-plan.md) (`3a089e0b98`) · [scores and commands](../../experiments/complement-rhythm-results.md) · [scorer](../../experiments/complement_rhythm.py) · parent control [T-1775](https://github.com/DenisSergeevitch/whales2human/pull/1775).
 
@@ -14,21 +14,27 @@ The prediction is issued at A's final click. B is the next annotated opposite-ro
 
 | Equal-date error, lower better | Value |
 | --- | ---: |
-| B's own previous coda | **0.001011** |
-| A unchanged | **0.003159** |
-| A time-reversed | 0.058975 |
-| A rank-inverted | **0.058115** |
-| Matched decoys, also rank-inverted | 0.054690 |
+| B's own previous coda | **0.001041** |
+| A unchanged | **0.003134** |
+| A time-reversed | 0.059072 |
+| A rank-inverted | **0.058223** |
+| Matched decoys, also rank-inverted | 0.054552 |
 
-The primary combined contrast was **−0.038495**, against the required +0.003. Forward minus complement was −0.054956, history minus complement −0.057104 and decoys minus complement −0.003425. Six of seven dates were negative; the positive date had five exchanges and still favored history and decoys. Exact sign-flip p = 1.0.
+The primary combined contrast was **−0.038647**, against the required +0.003. Forward minus complement was −0.055089, history minus complement −0.057182 and decoys minus complement −0.003671. Six of seven dates were negative; the positive date had five exchanges and still favored history and decoys. Exact sign-flip p = 1.0.
 
-Every leave-one-date-out combined value remained negative, from −0.045082 to −0.035413. Removing the dominant 2015-03-02 group of 85 exchanges left −0.038280. Thus the failure is not supplied by one date.
+Every leave-one-date-out combined value remained negative, from −0.045259 to −0.035591. Removing the dominant 2015-03-02 group of 73 exchanges left −0.038375. Thus the failure is not supplied by one date.
 
-A separate full S19A 2016-04-12 panel gave 312 eligible exchanges on one date and combined −0.027942. It is negative but underpowered for transfer under the frozen two-date requirement, and it is not a set of new independent encounters.
+A separate strict-role full S19A 2016-04-12 panel gave 277 eligible exchanges on one date and combined −0.027422. It is negative but underpowered for transfer under the frozen two-date requirement. Several cross-recording A→B assignments lack a frozen tie-break, so it remains secondary and is not used for the primary verdict.
+
+## Review correction
+
+The first implementation admitted non-role-1 A codas, contrary to the plan. Its 205-row result (combined −0.038494982) remains in branch history but is not the primary result. An independent reconstruction identified the mismatch; the strict role-2 rerun gives the 177 rows above. It also clarified that the shape interpolates at quarter click-index positions. No threshold or outcome formula was changed.
+
+Across both files and 7,338 valid codas, the independent implementation found exact preservation of the sorted-gap multiset and maximum span drift 4.44×10⁻¹⁶. Strict S01 agreement was complete: **177/177 rows**, every A/B/history/decoy locator and click count, all eligibility counts, and zero row-score difference at 12-decimal output precision. Independent combined was −0.038647089367; aggregate differences were below 4.9×10⁻¹⁰, consistent with nine-decimal reporting. Strict S19A had 275/277 identical rows and two contested-B assignments; independent combined −0.027524074 versus published −0.027422251, both negative.
 
 ## What survives
 
-The strongest quantity remains **B's own rhythm history**. A forward copy is closer than either strange transformation. Complement is not a compact explanation of these replies.
+The strongest quantity remains **B's own rhythm history**. A forward copy is closer than either strange transformation. Rank inversion is slightly worse than time reversal and worse than matched decoy inversions. Complement is not a compact explanation of these replies.
 
 This rules out only the specified rank-inversion rule on these annotations. Other kinds of rhythmic contrast remain possible. Retesting alternative permutations chosen after these outcomes would be a new exploratory hypothesis, not confirmation.
 
@@ -36,6 +42,6 @@ The marks do not independently establish two localized callers, hearing, recepti
 
 ## Verification and next test
 
-The pinned S01 and S19A SHA-256s match. The scorer has a planted-complement synthetic test and emits every scored row and decoy set. The full replay after the parser's malformed-row abstention fix completed with 205 S01 and 312 S19A rows. An independent implementation rebuilt the eligibility and scores without importing the scorer.
+The pinned S01 and S19A SHA-256s match. The scorer has planted-complement synthetic tests and emits every scored row and decoy set. The full strict replay completed with 177 S01 and 277 S19A rows; repeated output and row manifests were byte-identical. An independent implementation rebuilt eligibility and scores without importing the scorer and caught the role-selection error before publication.
 
 A materially new test should start with independently localized callers and an untouched encounter, then freeze one biologically motivated contrast before seeing the reply. Retrying these tables with another permutation would add selection pressure, not independent evidence.

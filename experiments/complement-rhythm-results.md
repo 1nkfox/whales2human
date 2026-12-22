@@ -1,10 +1,10 @@
 # T-1779 · Complement-rhythm result
 
-**The frozen contrast code failed.** Exchanging the previous coda's longest and shortest gaps did not predict the next coda. On seven reused S01 dates the equal-date combined contrast was **−0.038494982**; all three required component gains were negative. The exact date sign-flip p-value was 1.0.
+**The frozen contrast code failed.** Exchanging the previous coda's longest and shortest gaps did not predict the next coda. On seven reused S01 dates the strict role-2 equal-date combined contrast was **−0.038647089**; all three required component gains were negative. The exact date sign-flip p-value was 1.0.
 
 - Owner: @siriusfreak · [PR #1779](https://github.com/DenisSergeevitch/whales2human/pull/1779)
 - [Frozen plan](complement-rhythm-plan.md), commit `3a089e0b98`, before any complement score
-- Scorer committed in `b0c93a8989` after a gate of 205 exchanges and before reading outcomes
+- Scorer committed in `b0c93a8989` after a gate and before reading outcomes
 - Parent control: [T-1775](https://github.com/DenisSergeevitch/whales2human/pull/1775), which tested time reversal rather than rank inversion
 - Reused exploratory annotations, not independent biological replication
 
@@ -23,6 +23,12 @@ python3 -I experiments/complement_rhythm.py --s01 /tmp/complement/S01.csv \
 
 Expected SHA-256s are `1856c8bf…15da2` for S01 and `17b37605…69856` for S19A. The first full command stopped on an S19A row whose click count exceeded the available ICI columns; the parser was changed only to abstain on that malformed row (`KeyError`), and the complete command was rerun. No selection threshold or outcome formula changed.
 
+## Review correction before publication
+
+The first implementation admitted every non-role-1 A, although the frozen plan specifies role 2. An independent reconstruction caught this after scoring. That variant produced 205 S01 exchanges and combined −0.038494982. It is preserved in the branch history but **is not the primary result**. Restricting A to role 2 as planned gives 177 exchanges and the table below. The verdict is unchanged. The independent checker then repeated the strict comparison.
+
+The shape text is also clarified without changing numbers: normalized cumulative click time is interpolated at quarter **click-index positions**, not at absolute-time quarters. The sign-flip implementation uses a directional upper tail doubled and capped at one; for the observed signs this equals the stated two-sided p = 1.0.
+
 ## Main result
 
 Errors are mean squared differences of normalized cumulative click positions; lower is better. `E_C` is the proposed complement. `E_D` averages equally complemented decoys from the same recording and role.
@@ -32,21 +38,23 @@ Errors are mean squared differences of normalized cumulative click positions; lo
 | 2014-04-16 | 5 | 0.002176 | 0.006786 | 0.002702 | 0.001397 | 0.001424 | +0.001027 |
 | 2014-04-24 | 9 | 0.082757 | 0.000373 | 0.083579 | 0.000074 | 0.079319 | −0.056168 |
 | 2014-04-29 | 1 | 0.084589 | 0.002402 | 0.084589 | 0.000062 | 0.080346 | −0.056986 |
-| 2015-03-02 | 85 | 0.061756 | 0.004076 | 0.063289 | 0.002071 | 0.059770 | −0.039784 |
-| 2015-03-19 | 18 | 0.062207 | 0.002183 | 0.062476 | 0.000995 | 0.056155 | −0.042429 |
-| 2015-03-26 | 58 | 0.059839 | 0.004411 | 0.059605 | 0.002176 | 0.053177 | −0.039917 |
+| 2015-03-02 | 73 | 0.062419 | 0.004316 | 0.063774 | 0.002092 | 0.060016 | −0.040278 |
+| 2015-03-19 | 11 | 0.064327 | 0.001733 | 0.064570 | 0.001121 | 0.057900 | −0.044076 |
+| 2015-03-26 | 49 | 0.057811 | 0.004449 | 0.057709 | 0.002237 | 0.050220 | −0.038842 |
 | 2015-03-31 | 29 | 0.053481 | 0.001879 | 0.056582 | 0.000302 | 0.052640 | −0.035207 |
-| **Equal date** | **205** | **0.058115** | **0.003159** | **0.058975** | **0.001011** | **0.054690** | **−0.038495** |
+| **Equal date** | **177** | **0.058223** | **0.003134** | **0.059072** | **0.001041** | **0.054552** | **−0.038647** |
 
-The component contrasts are forward − complement **−0.054956**, history − complement **−0.057104**, and decoys − complement **−0.003425**. Complement also loses to reverse. Six of seven dates have negative combined contrast. The only positive date has five exchanges and still favors history and decoys over complement.
+The component contrasts are forward − complement **−0.055089**, history − complement **−0.057182**, and decoys − complement **−0.003671**. Complement also loses to reverse. Six of seven dates have negative combined contrast. The only positive date has five exchanges and still favors history and decoys over complement.
 
-Every leave-one-date-out value is negative: **−0.045082, −0.035549, −0.035413, −0.038280, −0.037839, −0.038258, −0.039043**. Thus no single date creates the failure. The largest group is 85 exchanges on 2015-03-02; removing it leaves combined −0.038280.
+Every leave-one-date-out value is negative: **−0.045259, −0.035727, −0.035591, −0.038375, −0.037742, −0.038615, −0.039220**. Removing the dominant 2015-03-02 group of 73 exchanges leaves −0.038375. Thus no single date creates the failure.
 
 ## Eligibility and transfer
 
-S01 supplied 2,491 selected-tag rows and 2,359 valid codas. Scored exchanges by date were **5, 9, 1, 85, 18, 58, 29 = 205**. Exclusions were printed for delay, intervening codas, duplicate B, missing/old history, indistinguishable forward/complement shapes and too few decoys. One date has one exchange; equal-date weighting prevents it from dominating the total but does not make it an independent encounter estimate.
+S01 supplied 2,491 selected-tag rows and 2,359 valid codas. Scored exchanges by date were **5, 9, 1, 73, 11, 49, 29 = 177**. Exclusions were printed for delay, intervening codas, duplicate B, missing/old history, indistinguishable forward/complement shapes and too few decoys. One date has one exchange; equal-date weighting prevents it from dominating the total but does not make it an independent encounter estimate.
 
-The full S19A 2016-04-12 table supplied **312** eligible exchanges on one date. Its equal-date errors were E_C 0.044390, E_F 0.004527, E_R 0.045292, E_H 0.002395 and E_D 0.042420; combined **−0.027942**. This is a negative sensitivity panel, not transfer: the plan requires at least two dates, and S19A also reuses annotation decisions and overlapping encounters.
+The full strict-role S19A 2016-04-12 panel supplied **277** eligible exchanges on one date. Its errors were E_C 0.043503, E_F 0.004438, E_R 0.044445, E_H 0.002480 and E_D 0.041324; combined **−0.027422**. This is a negative sensitivity panel, not transfer: the plan requires at least two dates, and S19A also reuses annotation decisions and overlapping encounters.
+
+The independent checker found that two strict S19A B codas can be claimed by A candidates from different recordings. The plan does not specify a cross-recording tie-break, so those assignments can vary with iteration order. The other **275/277 rows** match exactly. Independent combined is −0.027524074 versus published −0.027422251; both resolutions remain negative. This panel is therefore secondary and not used for the primary verdict.
 
 ## Interpretation and limits
 
@@ -54,4 +62,4 @@ The data strongly prefer B's own previous coda. Forward A is second. Rank invers
 
 Roles, callers, reception, echoes and annotation completeness are not independently verified. Repeated exchanges on one recording are correlated. S01 and S19A have been extensively examined, so even a positive result would have required untouched encounters. No hearing, intention, grammar or translation is inferred.
 
-The synthetic self-test verifies exact planted-complement recovery, preservation of sorted gaps and separation from forward/history/decoys. An independent second implementation checked the primary rows and aggregates; see the theory page for its final agreement.
+The synthetic self-test verifies exact planted-complement recovery, preservation of sorted gaps and separation from forward/reverse/history/decoys. Across both raw files the independent checker verified gap-multiset preservation exactly and span preservation to 4.44×10⁻¹⁶. Strict S01 agreement was **177/177 rows**, with zero score difference at 12-decimal manifest precision; independent combined −0.038647089367. Per-date, equal-date and leave-one-out differences were below 4.9×10⁻¹⁰.

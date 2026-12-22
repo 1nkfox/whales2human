@@ -134,7 +134,7 @@ def select_exchanges(all_codas):
         counts[date + "_valid"] = len(panel)
         used_b = set()
         for a in sorted(panel, key=lambda c: (c.end, c.start, c.row)):
-            if a.role == 1:
+            if a.role != 2:
                 continue
             counts[date + "_A"] += 1
             following = [b for b in panel if b.role == 1 and b.start > a.end]
