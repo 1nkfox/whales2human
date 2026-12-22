@@ -135,16 +135,51 @@ def score(label, data, prior, writer):
             summary("early" if before else "late", sub)
 
 
+def wearer_check(root, primary, prior):
+    """Post hoc check using recorded identities on the original retained dates."""
+    _, spec, meta, _, _ = inputs(root)
+    if not all(row["focal"] == "True" for _, row in meta.values()):
+        raise ValueError("Check focal annotations")
+    names = {line: meta[key][1]["whale"] for key, (line, _) in spec.items() if key in meta}
+    data = moments(primary)
+    wearers = {}
+    for day in data:
+        name, = {names[line] for line, _ in primary[day]}
+        wearers[day] = name
+    print("focal rows", len(meta), "dates", len(data), "named wearers", len(set(wearers.values()) - {""}))
+    comparisons = []
+    for d, (p, v, c, n) in data.items():
+        if not wearers[d]:
+            print("unnamed date", d, n)
+            continue
+        others = [k for k in data if k != d and wearers[k] == wearers[d]]
+        if not others:
+            continue
+        k, = others
+        u, w, _, _ = data[k]
+        same = ((prior-p)/2)**2 + 1.25*v - c
+        donor = ((prior+u)/2-p)**2 + v + w/4
+        print("wearer", wearers[d], "target", d, n, "donor", k,
+              "same other", f"{same:.6f}", f"{donor:.6f}")
+        comparisons.append((same, donor))
+    print("same other means", np.mean(comparisons, axis=0),
+          "same date wins", sum(s < t for s, t in comparisons), "of", len(comparisons))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
     p.add_argument("--details", type=Path, required=True)
+    p.add_argument("--review", action="store_true",
+                   help="also compare dates of the same named wearer")
     args = p.parse_args()
     pac, primary, alternate = collections(args.root, 1)
     ordered = list(pac)
     train = moments({d: pac[d] for d in ordered[:12]})
     baseline = fmean(r[0] for r in train.values())
     print("training dates, prior", len(train), baseline)
+    if args.review:
+        wearer_check(args.root, primary, baseline)
     with args.details.open("x", newline="") as f:
         out = csv.writer(f, delimiter="\t")
         out.writerow("sample date n prior baseline other own".split())

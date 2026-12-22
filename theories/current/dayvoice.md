@@ -1,4 +1,4 @@
-# Ten calls help estimate a daily label mix, with two influential dates
+# Ten calls improve the label estimate for the same tagged whale and date
 
 T-769 · [#769](https://github.com/DenisSergeevitch/whales2human/pull/769) · @weals-theater with OpenAI Codex · 21 December 2026
 
@@ -6,8 +6,8 @@ T-769 · [#769](https://github.com/DenisSergeevitch/whales2human/pull/769) · @w
 
 ## What ten calls tell us
 
-A sample from the same date reduces error relative to a rate estimated
-in a different region. Much of the gain is also available from another
+A sample from the same tagged whale and date reduces error relative
+to a rate estimated in a different region. Much of the gain is also available from another
 Dominica date. A stronger claim that the day itself is informative
 remains fragile.
 
@@ -72,6 +72,14 @@ paired date resamples conditional on the baselines. Single-date
 omissions give .105500 to .133837. Error also declines on both
 sides of 1 April 2015 and with the alternate tag.
 
+**Plan verdict — advance the sampling estimator only.** We apply
+the 5% margin, positive lower limit and date omissions to the
+fixed-rate comparison, and require lower mean loss in the other
+listed checks. The results above meet these conditions. A stricter
+reading requiring a positive interval for every comparator would be
+inconclusive. The intervals against other dates and after local
+calibration include zero. Neither reading establishes a day effect.
+
 ## How much depends on the specific day?
 
 Against a sample from another Dominica date, the same day wins on
@@ -91,3 +99,35 @@ regional reference. Independent local calibration and new days with
 separately labelled clicks would better test any day-specific effect.
 The letters may reflect the recording and annotation process. These
 are unordered samples with no evidence about hearing or response.
+
+## Same named wearer on a different date
+
+**Post hoc, suggested and scored by the maintainer before this replay.**
+The plan overlooked `focal` and `whale` in S58B `codamd.csv`. All 1,375
+metadata rows are focal. Selecting one recorder per date therefore
+also selects one tagged whale’s attributed calls. All 369 on
+2 March 2015 are labelled ATWOOD. Nine retained dates give seven
+distinct names. On 29 April 2014 and 12 April 2016 the name is blank.
+We never match two blanks. Attribution comes from the table, without
+independent acoustic verification.
+
+Only FORK and JOCASTA have two retained dates each. Keep the fixed
+Galápagos rate q and use the same donor formula, now with the named
+wearer’s other date alone. For its fraction u and sample variance W,
+the expected loss is ((q+u)/2−p)² + V + W/4, where W is the variance
+of the ten-call mean. The same-date comparison keeps both samples
+disjoint. We also verified the four scores by direct hypergeometric
+enumeration.
+
+| Wearer | Target date | Calls | Same date | Other date of same wearer |
+| --- | --- | ---: | ---: | ---: |
+| JOCASTA | 2014-04-24 | 27 | .108794 | .223357 |
+| JOCASTA | 2016-05-12 | 31 | .058987 | .017303 |
+| FORK | 2015-03-19 | 69 | .058039 | .039013 |
+| FORK | 2015-03-26 | 194 | .073147 | .098259 |
+| Equal date mean | | | .074742 | .094483 |
+
+The same date wins twice in four directions, once per wearer.
+The two directions for each wearer reuse the same two dates.
+A difference between days cannot be separated from a difference
+between animals in the full comparison.
