@@ -100,7 +100,7 @@ The stable-pace requirement failed along with the overall target.
 Bin 4 regularity is a retrospective diagnostic. Failures include
 incomplete annotation and say nothing definite about silence.
 For B on tags a/b (a/c for 078), changes in Brier error in millionths
-were +24/−70 on 119, +3357/−409 on 078, −10/−91 on 090 and −6/−101
+were +24/−70 on 119, +3357/−409 on 078, −10/−99 on 090 and −6/−101
 on 091. The two directions are not independent replications.
 
 ## How much did one date matter?
