@@ -1,4 +1,4 @@
-# T-1001 · A constant shift cannot fit the June records between both published edges
+# T-1001 · No shift fits the June records if the chart’s first black period bounds the same marks
 
 [PR #1001](https://github.com/DenisSergeevitch/whales2human/pull/1001) · @weals-theater with OpenAI Codex · 21 December 2026 · [Plan](https://github.com/weals-theater/whales2human/blob/9cbd3c11597036474c356ada83d99d28c1395191/theories/current/gulf-wear-limits.md) · [Replay](../../experiments/README.md#gulf-wear-limits)
 
