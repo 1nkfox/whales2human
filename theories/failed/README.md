@@ -490,5 +490,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-670 · Order of two angular paths](axis-order.md) | On 11 dates error rose from 0.370516 to 0.370955 s. | Retire the added cue. Check independent sources and calibrated axes. |
 | [T-850 · Two changes on return](two-opening-changes.md) | Both forecasts lost to substitute openings on May 20 and to constants on 12 earlier dates. | Test independent callers with verified arrival times. |
 | [T-878 · Time within a feeding minute](buzz-second.md) | Error rose 0.22 and 0.29 m on the two pairs. Repeating the last depth change won. | Verify arrivals and movement on both wearers. |
+| [W01 advance-warning sensitivity](advance-warning.md) | The slowdown beat the counting comparison for one or two remaining clicks in the Dominica development data, not in the main Pacific sample. The original inclusive zero-to-two result stands. | Test advance warnings on new encounters with independently marked endings. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
