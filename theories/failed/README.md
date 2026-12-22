@@ -340,5 +340,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-770 · Which features carry into a wearer reply?](repeat-transfer.md) | Matching counts, opening range and a stretched ending all increased wearer error. After count changes the turn update saved .03095 Brier points on 25 but lost .01194 without March 19. | Test new localized exchanges with changed and unchanged counts matched on prior activity. |
 | [T-777 · Signed pitch lead](sweep-lag.md) | On ten dates signed error rose from .036663 to .036783. Zero gave .021192. | Count both transitions, calibrate motion timing and require independent source attribution. |
 | [T-779 · Keeping the nearest depth neighbour](triad-rank.md) | Giving every nearer animal the same retention bonus beat choosing by recent feeding marks in both trios. | Test a separately calibrated forecast with real event times on another trio. |
+| [T-780 · Locating a missing click](splice-slot.md) | After removing shared dates the library located 137/184 deletions and flagged 16/817 unedited fives. | Test blind against independent audible marks and unaltered controls at a measured omission rate. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

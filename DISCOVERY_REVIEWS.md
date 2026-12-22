@@ -972,3 +972,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#779](https://github.com/DenisSergeevitch/whales2human/pull/779). No discovery changed. [Depth neighbour retention](theories/failed/triad-rank.md) improved more with a blanket adjustment on both reused dates. There is no verified listener.*
 
+*Reviewed 2026-12-21 in [#780](https://github.com/DenisSergeevitch/whales2human/pull/780). No discovery changed. [Locating a missing click](theories/failed/splice-slot.md) failed the low-rate stress test after excluding shared material. No listener claim.*
+

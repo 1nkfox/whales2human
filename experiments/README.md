@@ -17509,3 +17509,24 @@ in 0 and 2 cases. In the local file, minute 1 is the first sample
 of tag a or the top panel, and role indices 0, 1, 2 denote a/b/c
 or the top, middle and bottom panels.
 
+## Locating a missing click
+
+[T-780 report](../theories/failed/splice-slot.md) · [Plan after initial screening](splice-slot-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for 2005–12 historical dates and intervals. Place DominicaCodas.csv in `$D/S01/`.
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for 2014–16 role, date, click count and interval evaluation. Place retag.csv in `$D/S19A/`.
+
+Use the full original DominicaCodas release. The programs select 2005–12 after reading it. Rename the retagged release to retag.csv. Add `--details` to the first command to print every missed or extra edit by data row, excluding the header. Label 0 leaves the five marks untouched. Labels 1–4 point to the gap containing a proposed edit. The first prediction is the library and the second the threshold.
+
+```sh
+python3 -IB experiments/splice-slot.py "$D"
+python3 -IB experiments/splice-slot_check.py "$D"
+```
+
+After removing shared dates the library located 137/184 deletions and flagged 16/817 unedited fives.
+
