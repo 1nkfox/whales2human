@@ -671,3 +671,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#564](https://github.com/DenisSergeevitch/whales2human/pull/564). No discovery changed. [Close starts](theories/current/join-order.md) found an unstable lead at equal elapsed time. The post hoc comparison (127 vs 108.73 expected among 275) on reused local labels does not test the W03 rhythm switches or establish a listener.*
 
+*Reviewed 2026-12-21 in [#569](https://github.com/DenisSergeevitch/whales2human/pull/569). No discovery changed. [T-569](theories/failed/reciprocal.md) lost to prior timing on spent dates and leaves the W03 paired starts unchanged.*
+

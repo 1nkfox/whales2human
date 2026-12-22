@@ -13468,3 +13468,7 @@ the per-date, per-tag, audit, placebo and sensitivity tables on the result page.
 scorer runs in about 45 min with two processes (the centred jackknife refits each rotation
 14 times). The checker reproduces every number above, and its 3,784 retained rows equal the scorer's step table feature by feature. No manual steps.
 
+## Reversed overlap
+
+[T-569 plan](reciprocal-plan.md) · [Replay and independent check](../theories/failed/reciprocal.md#replay). Expect 303 marked overlaps in 851 windows on 13 spent S01 dates.
+
