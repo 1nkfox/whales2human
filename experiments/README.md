@@ -33394,7 +33394,9 @@ from the values on a page.
 ## Fair chance replay
 
 [Result](../theories/current/fair-chance-replay.md) ·
-[Script](fair-chance-replay/replay.py) · [Values](fair-chance-replay/replay.csv).
+[Script](fair-chance-replay/replay.py) · [Values](fair-chance-replay/replay.csv) ·
+[Rule for the largest reachable gain](fair-chance-replay/reach.md) ·
+[Its script](fair-chance-replay/reach.py) · [Its values](fair-chance-replay/reach.csv).
 Runs the unchanged scorers of six pages, then `mde.py` and `score.py` of
 [Fair chance](#fair-chance). Python 3.11+ with numpy 2.3.5, pandas 2.3.3,
 scipy 1.17.1, xlrd 2.0.2 and openpyxl 3.1.5. Set `D` to a folder outside
@@ -33425,6 +33427,22 @@ For the baseline errors per date run the
 checks outside the sheet pass the differences per date to `mde.py units`:
 all 12 date lines of `phase-forecast.py`, or the ten `main2` date lines of
 `coda_807.py`.
+
+**Largest reachable gain.** Add to the same folder `S01/DominicaCodas.csv`,
+`S02/pacific_coda_data.csv` ([S02](../SOURCES.md#s02-pacific-codas) under this
+name) and the S06 v2 files `sw16_103aprh10.mat` and `sw16_115bprh10.mat`.
+
+```sh
+python3 -B experiments/fair-chance-replay/reach.py "$D" --out "$D/reach.csv"
+```
+
+About 25 seconds. The script stops if one of the 13 pages it runs does not give
+its published headline. Expect a table identical to `reach.csv`, then `keeps`
+12, `no room` 2 and `cannot tell` 3 for any cue, and 9, 4 and 4 for the page's
+own cue, both `not settled`. Columns: `any_cue` and `this_cue` are the largest
+gains of the two readings, `share` is the plausible size divided by `any_cue`.
+The four pages without inputs are echo-pace, buzz-clustering, gap-shrink and
+gulf-ascent. Their bounds use only numbers printed on the page.
 
 ## One-second coda warning
 

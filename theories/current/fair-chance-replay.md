@@ -1,8 +1,8 @@
 # T-1488 · Six replays that fill the gaps in the fair chance audit
 
-2026-12-22 · @yesetsissenov with Claude Opus 5.6 (Claude Code) · [#1488](https://github.com/DenisSergeevitch/whales2human/pull/1488) · follows [T-1467](fair-chance.md) · [Values](../../experiments/fair-chance-replay/replay.csv) · [Script](../../experiments/fair-chance-replay/replay.py) · [Replay](../../experiments/README.md#fair-chance-replay)
+2026-12-22 · @yesetsissenov with Claude Opus 5.6 (Claude Code) · [#1488](https://github.com/DenisSergeevitch/whales2human/pull/1488) · follows [T-1467](fair-chance.md) · [Values](../../experiments/fair-chance-replay/replay.csv) · [Script](../../experiments/fair-chance-replay/replay.py) · [Largest reachable gain](../../experiments/fair-chance-replay/reach.csv) · [Replay](../../experiments/README.md#fair-chance-replay)
 
-**All six published headlines replay exactly. Only one of the six tests, reverse-pace, clearly had a fair chance.** Three were too small by a factor of 2.5 to 13. Two pass the calculator, but one of them could not have shown an effect of the plausible size and the other had almost no room for it.
+**All six published headlines replay exactly. Only one of the six tests, reverse-pace, clearly had a fair chance.** Three were too small by a factor of 2.5 to 13. Two pass the calculator, but one of them could not have shown an effect of the plausible size and the other had almost no room for it. **Of the 17 tests that T-1467 counts as able to find that size, 12 keep their chance when we ask how much their forecast could gain at best.** Two had no room and three cannot be told.
 
 [T-1467](fair-chance.md) could not judge these pages because each lacked one number. We ran each page's own script on its pinned inputs, took that number and applied the T-1467 [sheet](../../experiments/fair-chance/sheet.md) and calculator unchanged. The comparison, plausible size and wording codes are those of its first reader, fixed before this replay. No held-out data are used and no verdict on the six pages changes. This is exploratory: all the outcomes were already public.
 
@@ -61,7 +61,40 @@ For the three small tests, a rough scaling asks for 43 dates (recipient-latency)
 
 Its published result stands. With these six rows in place of the first reader's, and its one [corrected row](../../experiments/fair-chance/corrected.csv), 20 tests had a chance, 3 had none, 4 were excluded by result, 15 were left open and 7 stay unclear. That is 6% without a fair chance (2 to 17%), or 18% with the unclear pages (10 to 31%). The reading stays **not settled**. With its later codes from opened reports added, the second figure is 13% (6.0 to 24.9%), which falls inside *uncommon* by a tenth of a point. As T-1467 said of the same margin, that is not a result.
 
-**A gap in the sheet:** it never asks how large a gain the forecast could reach at best. Two of the three new *had a chance* verdicts depend on that. The other tests that T-1467 counts as able to find the size were not checked for it, so its 35% is an upper bound here too.
+**A gap in the sheet:** it never asks how large a gain the forecast could reach at best. Two of the three new *had a chance* verdicts depend on that. The next section fills this cell for the 17 tests that T-1467 counts as able to find the size.
+
+## The largest gain the 17 tests could reach
+
+We kept the cases, the rival and the fitting of each page and replaced only the cue, by one that knows the answer. The [rule](../../experiments/fair-chance-replay/reach.md) was committed before any of these values was computed. **Any cue** may take whatever value helps most in each case. **This cue** keeps the values it really had on each date, dealt to the best cases. All 13 pages that could be run gave their published headline first.
+
+| Page | Plausible size | Any cue | This cue | Verdict, any cue | This cue |
+| --- | ---: | ---: | ---: | --- | --- |
+| [before-both](../failed/before-both.md) | .0155 | .171 | .128 | Keeps | Keeps |
+| [final-slowdown](../failed/final-slowdown.md) | .0130 | .145 | .128 | Keeps | Keeps |
+| [depth-order](../failed/depth-order.md) | .0139 m² | .147 | .066 | Keeps | Keeps |
+| [count-order](../failed/count-order.md) | .070 bits | .395 | .183 | Keeps | Keeps |
+| [speedup-invites](../failed/speedup-invites.md) | .0136 | .151 | .106 | Keeps | Keeps |
+| [fixed-roles](../failed/fixed-roles.md) | .236 | .528 | .265 | Keeps | Keeps |
+| [turns-motion](../failed/turns-motion.md) | .0055 m/s | .057 | .031 | Keeps | Keeps |
+| [count-direction](../failed/count-direction.md) | .0135 | .144 | .111 | Keeps | Keeps |
+| [turn-length](../failed/turn-length.md) | .0099 | .099 | .062 | Keeps | Keeps |
+| [dialect-clock](../failed/dialect-clock.md) | 67 ms | 295 | 20 | Keeps | **No room** |
+| [calling-listener](../failed/calling-listener.md) | .00026 | .00158 | .00007 | Keeps | **No room** |
+| [echo-pace](../failed/echo-pace.md) | .0009 | By form | – | Keeps | Cannot tell |
+| [pitch-delay](../failed/pitch-delay.md) | .30 | .113 | .062 | **No room** | **No room** |
+| [fourth-budget](../failed/fourth-budget.md) | 10 points | 7.1 | 7.1 | **No room** | **No room** |
+| [gulf-ascent](../failed/gulf-ascent.md) | .0083 | 0 to .0100 | – | Cannot tell | Cannot tell |
+| [buzz-clustering](../failed/buzz-clustering.md) | .048 | At most .078 | – | Cannot tell | Cannot tell |
+| [gap-shrink](../failed/gap-shrink.md) | 1.87 m/min | – | – | Cannot tell | Cannot tell |
+
+**12 of 17 keep *had a chance* with any cue and 9 of 17 with their own cue.** Among the 49 whale tests of T-1467 that is 25% (15 to 38%) or 19% (11 to 32%), instead of 35%. No test moves to *no fair chance*, because all the pages without room say that an effect may remain. The reading stays **not settled** both ways.
+
+- **pitch-delay** may only delay its forecast by 300 ms or leave it. Choosing the better of the two in every case gains .113 in correlation. A real delay of 300 ms, planted by the page, gains .058.
+- **fourth-budget** fixes the number of alarms per recording and voice. The best choice of alarms gives 32 hits against the rival's 28 of 56. The page set its own bar at ten points, which nothing could reach.
+- **dialect-clock** has room if the regional estimate may take any value in its range. Its real estimates vary too little. The page reports a similar ceiling, 40 ms.
+- **calling-listener** scores only cases in which the cue is on, so the cue can only shift all of them. With the fitted size, taken only on the dates where it helped, that gains .00007. A shift of the best size for each date, known afterwards, would gain .00076, so this verdict depends on the rule.
+- **The first reading is generous.** For a cue with a fitted weight it allows one that is the answer itself. Keeping a chance there says that the form had room, not that a real cue could fill it.
+- **Four pages were not run,** because their Norwegian, Gulf and Azores files are not in our collection. For three of them the published numbers leave both verdicts open. With a fitted weight, the values in the table are gains that can be reached, not proven maxima.
 
 ## Limits
 
@@ -70,4 +103,4 @@ Its published result stands. With these six rows in place of the first reader's,
 - For rejected-rhythm the shuffled lead is computed exactly (15.9 points). The page's 1,999 shuffles averaged 16.05.
 - At the smaller size of T-1467 rejected-rhythm and even-opening become *excluded by result*. At the larger one recipient-latency had a chance and phase-forecast is excluded by result.
 
-**Next test.** Add one cell to the sheet, the largest gain the forecast could reach on the same cases, and fill it for the tests that T-1467 counts as able to find the size.
+**Next test.** Add buzz-clustering, gap-shrink and gulf-ascent to [reach.py](../../experiments/fair-chance-replay/reach.py) with their public input files. That would settle the three open verdicts. For new tests, work out the largest reachable gain before scoring.
