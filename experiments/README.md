@@ -29683,6 +29683,24 @@ python -B experiments/coda_806_check.py /path/to/Results.xlsx
 
 Expect 1,282, 774, 485 and 38 targets respectively, with H4 product .02886 vs −.00751 delayed. Every one-date omission keeps positive gains. The first script also prints primary date scores and 95% paired date intervals. Expect H2 gains of .0858 to .5111 over pooled peers and −.0129 to .2766 over combined history. Removing 7 February 2005 leaves H4 gains of .00157 over zero and .00418 over delayed, both below .01. A separate script refilters each earlier history directly, uses a count identity for multiclass Brier and reconstructs per-row weights. It caught an initial H4 coding error that restricted the calculation to 1+1+3 (10 pairs, both means zero). Applying the planned all-length rule gives matching means to eight decimals on all four tests. No thresholds changed.
 
+## Acceleration at the first click
+
+[T02 · #1820](../theories/failed/click-edge.md) · [Plan and subsequent checks](click-edge/plan.md).
+Use Python 3.11+ (tested with 3.12.13, NumPy 2.5.5 and SciPy 1.18.1).
+Point D to an external directory and OUT to a writable file outside Git.
+Use these original inputs with paths relative to D.
+
+* [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment) as named in [wearer-join.sha256](wearer-join.sha256).
+* [S06](../SOURCES.md#s06-depth-and-posture) v2 under S06/ with the [sensor manifest](translator/sensors.sha256) files for 106a/b, 114b, 119a, 061b, 078a/b, 085a, 090a/b, 091b, 097a, 100a/b, 103a, 115b and 134a.
+* [S1639B](../SOURCES.md#s1639b-wear-intervals-for-surface-crossings) deployments.csv directly in D. No behavior labels needed.
+
+```sh
+python3 -IB experiments/click-edge/score.py "$D" --detail > "$OUT"
+python3 -IB experiments/click-edge/check.py "$D" "$OUT"
+```
+
+The [scorer](click-edge/score.py) checks SHA-256 before use. Omit --detail and redirection for summaries. Expect 860 main, 591 clear, 482 drop and 428 full returns. X0 and X30 are gains from acceleration immediately before the mark and .3 s earlier (+.10663 and +.07086 in main). Event lines give panel, S19A line, set size, baseline log probability and gains in printed column order. Click lines list line, click number, tag, role/position, clear and near flags and the six log steps. Pair lines list B and A lines and their rises at .3 s then zero. Keep this output local. The [second calculation](click-edge/check.py) reads the same verified inputs and checks 16,401 clicks, 192 pairs and both gains per return within 1e−5.
+
 ## Coda 807
 
 [What moves in the second before a wearer mark?](../theories/failed/coda-807.md) · [Plan](https://github.com/weals-theater/whales2human/blob/140ade57969c524c7fe7d4f2540d2149747b7763/experiments/motionband-plan.md)
