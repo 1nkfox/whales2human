@@ -13,7 +13,7 @@ DEV = ["sw106a", "sw114b", "sw119a", "sw061b", "sw078a", "sw085a", "sw090a"]
 LATER = ["sw091b", "sw097a", "sw100b", "sw115b", "sw133b", "sw134a"]
 ALL = DEV + LATER
 KIND = "binary"
-INTERP = ("INTERPRETATION: recipient = first other-role coda in (cue end, cue end+10]; it needs its own coda in [TsTo-60, TsTo); cue = 1 if the caller previous coda in [TsTo-60, TsTo) has a different click count, else 0 (no previous = 0); outcome = reply click count differs from recipient own last coda; valid = nClicks>=3 and gaps in (0,1.0].")
+INTERP = ("INTERPRETATION: recipient = first other-role coda in (cue end, cue end+10]; it needs its own coda in [TsTo-60, TsTo); cue = 1 if the caller previous coda in [TsTo-60, TsTo) has a different click count, else 0 (no previous = not eligible); outcome = reply click count differs from recipient own last coda; valid = nClicks>=3 and gaps in (0,1.0].")
 
 
 def evaluate(cue, codas):
@@ -24,7 +24,9 @@ def evaluate(cue, codas):
     if own is None:
         return None
     prev = last_before(codas, cue.role, cue.start)
-    return int(prev is not None and prev.n != cue.n), int(rp.n != own.n)
+    if prev is None:  # no caller history: the cue is undefined, as in the main script
+        return None
+    return int(prev.n != cue.n), int(rp.n != own.n)
 
 
 def load(path):
@@ -50,9 +52,9 @@ def load(path):
 
 
 def busy(cue, codas):
-    """Another role starts in [cue start, cue end], or starts before cue end and ends after it."""
+    """Another role's coda overlaps the cue at any point (corrected after review: earlier starts count too)."""
     for o in codas:
-        if o.role != cue.role and (cue.start <= o.start <= cue.end or o.start < cue.end < o.end):
+        if o.role != cue.role and o.start <= cue.end and o.end > cue.start:
             return True
     return False
 
