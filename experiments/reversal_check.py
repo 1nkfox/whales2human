@@ -126,15 +126,29 @@ def check(lines, tags, label):
     print("mixed dates", len(mixed), np.average(gain, weights=w*np.isin(dates, mixed)))
     people = [wearers[k] for k in dates]
     print("wearer mean", np.average(gain, weights=[1/people.count(k) for k in people]))
+    # g(a) = 2*a*B - a*a*C. At any positive a, deletion requires a < 2*B/C.
+    B = w @ ((d-p)*(y-p))
+    C = w @ ((d-p)**2)
+    roots = np.roots([C, -2*B, .005])
+    print("full gain B,C and .005 roots", B, C, roots)
+    limits = {}
     for k in sorted(counts):
         keep = dates != k
         slope = w[keep] @ ((d-p)*(y-p))[keep]
         curvature = w[keep] @ ((d-p)**2)[keep]
+        limits[k] = 2*slope/curvature
         opt = np.clip(slope/curvature, 0, 1)
         bound = (2*opt*slope-opt*opt*curvature)/sum(w[keep])
         on = dates == k
         print(k, "reversed/total by D", [(int(y[on & (d==i)].sum()), int(sum(on & (d==i))))
               for i in (0, 1)], "best gain without date", bound)
+    key = min(limits, key=limits.get)
+    print("strict deletion upper bound", key, limits[key])
+    if np.isrealobj(roots) and 0 < limits[key] < min(roots) < 1:
+        a = (limits[key]+min(roots))/2
+        delta = (p-y)**2 - ((1-a)*p+a*d-y)**2
+        print("separating weight, full gain, deletion gain", a, w@delta,
+              np.average(delta, weights=w*(dates != key)))
     print("worst/best lines and raw gain", [(list(data)[i], gain[i])
                                             for i in (gain.argmin(), gain.argmax())])
 
