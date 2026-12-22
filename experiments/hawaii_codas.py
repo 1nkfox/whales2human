@@ -1,0 +1,211 @@
+"""Usage: python3 -I experiments/hawaii_codas.py DATA_DIR [--fetch] [--only ENCOUNTER ...] [--procs N] [--out DIR]
+
+An open table of the sperm whale codas in NOAA's 2017 towed-array recordings off Hawaii (S08, HICEAS 2017), described in
+hawaii-codas-card.md. The detector is array_codas.py of #1090, unchanged. The columns extend far-groups-codas.csv.
+
+--fetch downloads the encounters' minutes, checks each against its published checksum, and keeps them at 50 kHz in
+DATA_DIR/S08C. It also downloads the ship's track (S1090S) to DATA_DIR/samos. Without it, the script writes
+hawaii-codas.csv (one row per coda) and hawaii-codas-minutes.csv (one row per recorded minute) to --out.
+Needs numpy, scipy and the flac command.
+"""
+
+import argparse
+import csv
+import hashlib
+import multiprocessing
+import sys
+import urllib.request
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import numpy as np
+from scipy.io import netcdf_file
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import array_codas as ac  # noqa: E402
+import far_groups as fg  # noqa: E402
+
+SAMOS = "https://tds.coaps.fsu.edu/thredds/fileServer/samos/data/research/"
+SHIP = {"1706": "WTEE", "1705": "WTEG"}  # Oscar Elton Sette, Reuben Lasker
+KINDS = ("coda", "three")
+STRAY, END, EDGE = 8, 0.4, 10.0  # loose clicks; ms from the largest delay; s to a gap in the recording
+ECHO = (0.025, 0.25, 0.001)  # s: shortest and longest lag of an echo inside a coda, and how steady it must be
+CODA = ["encounter", "start", "end", "clicks", "delay_ms", "level_db", "kind", "stray", "gaps_ms"]
+CODA += ["angle_deg", "noise_db", "flags"]
+MINUTE = ["encounter", "start", "file", "clicks", "clicks_other_species", "directions", "noise_db", "noise_db_max"]
+MINUTE += ["speed_ms", "course", "heading", "array_heading", "array_turn"]
+
+
+def encounters():
+    """{encounter: its row, with the wiring in array_codas' form and its files as {name without extension: (hash, name)}}."""
+    with (HERE / "hawaii-codas-encounters.csv").open(newline="") as f:
+        out = {r["encounter"]: r | {"files": {}} for r in csv.DictReader(f)}
+    for r in out.values():
+        r["wire"] = (tuple(int(k) for k in r["pair"].split()), int(r["far"]), float(r["ratio"]))
+        r["full"], r["ahead"] = float(r["delay_full_ms"]), int(r["ahead"])
+    for name in ("far-groups.sha256", "beat-clicks.md5", "hawaii-codas.md5"):
+        for line in (HERE / name).read_text().splitlines() if (HERE / name).exists() else ():
+            digest, file, group = line.split(maxsplit=2)
+            key = {"19 July": "2017-07-19"}.get(group, group)
+            if key in out:
+                out[key]["files"][Path(file).stem] = (digest, file)
+    return out
+
+
+def midnight(name):
+    return datetime.fromisoformat(name)
+
+
+def fetch(job):
+    data, stem, digest, name = job
+    out = data / "S08C" / f"{stem}.flac"
+    if out.exists():
+        return
+    raw = urllib.request.urlopen(ac.BUCKET + name).read()
+    if hashlib.new("md5" if len(digest) == 32 else "sha256", raw).hexdigest() != digest:
+        raise SystemExit(f"checksum mismatch for {name}")
+    # written at 50 kHz as array_codas.fetch does, which only knows its own list of files
+    y = np.stack([ac.resample_poly(c, 1, 10) for c in ac.samples(raw).astype(np.float32)])
+    y = np.clip(np.rint(y), -32768, 32767).astype("<i2").T
+    flags = ["--force-raw-format", "--endian=little", "--sign=signed", "--channels=6", "--bps=16"]
+    command = ["flac", "-s", "-3", *flags, f"--sample-rate={ac.FS}", "-o", str(out), "-"]
+    ac.subprocess.run(command, input=y.tobytes(), check=True)
+
+
+def track_files(e):
+    """The ship's daily files that cover an encounter and the half hour before it."""
+    w = [ac.when(s) for s in e["files"]]
+    day, last, out = (min(w) - timedelta(minutes=30)).date(), (max(w) + timedelta(minutes=15)).date(), []
+    while day <= last:
+        out.append(f"{SHIP[e['cruise']]}/2017/{SHIP[e['cruise']]}_{day:%Y%m%d}v30001.nc")
+        day += timedelta(days=1)
+    return out
+
+
+def ship(data, e, seconds):
+    """Speed, course, heading, and heading and turn of the array at times in seconds after the encounter's midnight.
+
+    The array is far_groups.Array: it follows the ship's path through the water. NaN where the ship's track is missing.
+    """
+    parts = []
+    for name in track_files(e):
+        path = data / "samos" / Path(name).name
+        if path.exists():
+            f = netcdf_file(path, "r", mmap=False)
+            parts.append(np.column_stack([f.variables[k][:].astype(float) for k in ("time", "PL_SPD", "PL_CRS", "PL_HD")]))
+        else:
+            print(f"{e['encounter']}: {path.name} is missing, so some headings and turns stay empty", file=sys.stderr)
+    if not parts:
+        return np.full((5, len(seconds)), np.nan)
+    first = min(ac.when(s) for s in e["files"]).replace(second=0)
+    q = np.concatenate(parts)
+    minute = q[:, 0] - (first - datetime(1980, 1, 1)).total_seconds() / 60  # minutes since the first recorded one
+    at = seconds / 60 - (first - midnight(e["encounter"])).total_seconds() / 60
+    use = (q[:, 1:] > -99).all(1) & (np.abs(q[:, 1:]) < 1000).all(1) & (minute >= -30) & (minute <= at.max() + 15)
+    q, minute = q[use], minute[use]
+    fg.CABLE = (float(e["cable_front_m"]), float(e["cable_rear_m"]))
+    array = fg.Array((minute, q[:, 1], q[:, 2], q[:, 3]))
+    turn = lambda k: np.degrees(np.interp(at, minute + 0.5, np.unwrap(np.radians(q[:, k])))) % 360  # noqa: E731
+    out = np.array([np.interp(at, minute + 0.5, q[:, 1]), turn(2), turn(3), array.at(at)[1], array.turning(at)])
+    out[:, np.abs(minute[:, None] + 0.5 - at).min(0) > 1] = np.nan
+    return out
+
+
+def echoed(gaps):
+    """Does every second click follow the one before it at one steady short lag, as an echo of it would?"""
+    lag, rest = gaps[::2], gaps[1::2]
+    low, high, same = ECHO
+    return bool(
+        len(gaps) > 2 and len(gaps) % 2 and np.ptp(lag) < 2 * same and low < np.median(lag) < high
+        and np.abs(rest / np.median(lag) - 1).min() > 0.2
+    )  # fmt: skip
+
+
+def directions(delay):
+    """How many directions sent at least five clicks: the fullest 0.5 ms is taken out with 1 ms around it, repeatedly."""
+    d, n = np.sort(delay), 0
+    while len(d):
+        inside = np.searchsorted(d, d + 0.5, "right") - np.arange(len(d))
+        k = int(inside.argmax())
+        if inside[k] < 5:
+            break
+        n, d = n + 1, d[(d < d[k] - 1) | (d > d[k] + 1.5)]
+    return n
+
+
+def build(data, e, pool):
+    """The rows of one encounter for both tables."""
+    ac.wiring = lambda stem: e["wire"]
+    zero, codas, minutes = midnight(e["encounter"]), [], []
+    for part in ac.segments(e["files"]):
+        base = (ac.when(part[0]) - zero).total_seconds()
+        found = pool.map(minute, [(data, e["wire"], x) for x in ac.neighbours(part)], chunksize=2)
+        for i, (c, level) in enumerate(found):
+            c[:, 0] += base + ac.MINUTE * i
+            good = c[:, 3] < ac.HIGH
+            minutes.append([base + ac.MINUTE * i, part[i], good.sum(), (~good).sum(), directions(c[good, 2]), level])
+        noise, end = np.concatenate([level for _, level in found]), base + ac.MINUTE * len(part)
+        for r in ac.table(np.concatenate([c for c, _ in found])):
+            if r[5] in KINDS:
+                near = noise[int((r[0] - base) * 2) : int((r[1] - base) * 2) + 1]
+                codas.append((*r, np.median(near), min(r[0] - base, end - r[1])))
+    sail = ship(data, e, np.array([m[0] + 30 for m in minutes]))
+    turn = ship(data, e, np.array([r[0] for r in codas]))[4] if codas else []
+    rows = []
+    for (t0, t1, n, delay, level, kind, stray, gaps, noise, edge), t in zip(codas, turn, strict=True):
+        full = e["full"]
+        flags = {"loose": stray > STRAY, "endfire": abs(delay) > full - END, "turning": t >= fg.TURN,
+                 "edge": edge < EDGE, "echo": echoed(gaps)}  # fmt: skip
+        angle = np.degrees(np.arccos(np.clip(e["ahead"] * delay / full, -1, 1)))
+        rows.append([e["encounter"], f"{t0:.4f}", f"{t1:.4f}", n, f"{delay:.3f}", f"{level:.1f}", kind, stray,
+                     " ".join(f"{1000 * g:.1f}" for g in gaps), f"{angle:.0f}", f"{noise:.1f}",
+                     " ".join(k for k, v in flags.items() if v)])  # fmt: skip
+    show = lambda v, f: "" if np.isnan(v) else f"{v:{f}}"  # noqa: E731
+    table = [
+        [e["encounter"], f"{t:.0f}", *some, f"{np.median(level):.1f}", f"{level.max():.1f}"]
+        + [show(v, f) for v, f in zip(s, (".2f", ".1f", ".1f", ".1f", ".1f"), strict=True)]
+        for (t, *some, level), s in zip(minutes, sail.T, strict=True)
+    ]
+    return rows, table
+
+
+def minute(job):
+    data, wire, x = job
+    ac.wiring = lambda stem: wire
+    return ac.one_minute((data, *x))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("data", type=Path)
+    ap.add_argument("--fetch", action="store_true")
+    ap.add_argument("--only", nargs="+", metavar="ENCOUNTER")
+    ap.add_argument("--procs", type=int, default=1)
+    ap.add_argument("--out", type=Path, default=HERE)
+    args = ap.parse_args()
+    chosen = {k: e for k, e in encounters().items() if not args.only or k in args.only}
+    codas, minutes = [], []
+    with multiprocessing.get_context("fork").Pool(args.procs) as pool:
+        if args.fetch:
+            for folder in ("S08C", "samos"):
+                (args.data / folder).mkdir(parents=True, exist_ok=True)
+            jobs = [(args.data, s, *x) for e in chosen.values() for s, x in e["files"].items()]
+            pool.map(fetch, jobs, chunksize=1)
+            for name in sorted({x for e in chosen.values() for x in track_files(e)}):
+                path = args.data / "samos" / Path(name).name
+                if not path.exists():
+                    path.write_bytes(urllib.request.urlopen(SAMOS + name).read())
+            return
+        for e in chosen.values():
+            a, b = build(args.data, e, pool)
+            codas, minutes = codas + a, minutes + b
+            print(f"{e['encounter']}: {len(b)} minutes, {sum(r[6] == 'coda' for r in a)} codas, "
+                  f"{sum(r[6] == 'coda' and not r[-1] for r in a)} without a flag", flush=True)  # fmt: skip
+    for name, head, rows in (("hawaii-codas.csv", CODA, codas), ("hawaii-codas-minutes.csv", MINUTE, minutes)):
+        with (args.out / name).open("w", newline="") as f:
+            csv.writer(f, lineterminator="\n").writerows([head, *rows])
+
+
+if __name__ == "__main__":
+    main()
