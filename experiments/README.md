@@ -36377,7 +36377,7 @@ python -s -E $U/power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv"
 python -s -E $U/convergence_power.py "$D/rsos211737_si_002.xlsx" "$D/DominicaCodas.csv" $U/association.csv
 ```
 
-Expect eight yearly values for F and U equal to the published ones, a table identical to `association.csv`, and outputs identical to the saved ones. The last two take up to a minute each. No coda gap after 2010 is printed or compared.
+Expect eight yearly values for F and U equal to the published ones, a table identical to `association.csv`, and outputs identical to the saved ones. The last two take a few minutes at most. No coda gap after 2010 is printed or compared.
 
 <a id="longer-faster-transfer"></a>
 

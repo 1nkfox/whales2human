@@ -3,8 +3,9 @@
     python -s -E convergence_power.py rsos211737_si_002.xlsx DominicaCodas.csv association.csv
 Simulated codas only. Sizes come from 2005-2010. Later years supply only their unit-date layout.
 Score: association of a pair in 2005-2012 times the change of its distance from 2005-2010 to 2014-2019,
-summed over pairs. Chance: units renamed. "Closed" is the share of the way to its associates that a unit moves
-for an index of 1. The form of the score was picked from five on simulated codas: in six settings it found
+summed over pairs. Gaps are scaled by their day-to-day spread, and the squared distance that noise alone adds is
+taken off. Chance: units renamed. "Closed" is the share of its gap that the closest pair loses: at 1 the two
+units end with the same rhythm, and pairs with a lower index lose less. The form of the score was picked from five on simulated codas: in six settings it found
 most, or within .08 of the most.
 """
 import collections
@@ -26,7 +27,8 @@ def association(path):
     with open(path) as f:
         for r in csv.DictReader(f):
             if int(r["year"]) <= 2012:
-                got[frozenset((r["unit_1"], r["unit_2"]))].append(float(r["index"]))
+                index = 2 * int(r["days_together"]) / (int(r["days_1"]) + int(r["days_2"]))
+                got[frozenset((r["unit_1"], r["unit_2"]))].append(index)
     return {k: np.mean(v) for k, v in got.items()}
 
 
@@ -51,8 +53,8 @@ def found(rng, layouts, units, a, day, unit, mult, closed):
     orders = np.array(list(itertools.permutations(range(len(units))))) if len(units) < 7 else \
         np.array([range(len(units)), *(rng.permutation(len(units)) for _ in range(RENAMED))])
     renamed = a[orders[:, i], orders[:, j]]
-    move = np.eye(len(names)) + closed * whole
-    move /= move.sum(1, keepdims=True)
+    move = np.eye(len(names)) + whole / whole.max()
+    move = (1 - closed) * np.eye(len(names)) + closed * move / move.sum(1, keepdims=True)
     hits = 0
     for _ in range(RUNS):
         old = rng.standard_normal((len(names), 4)) @ size.T
@@ -79,6 +81,7 @@ def main():
             got = [found(np.random.default_rng(1), days, units, a, day, unit, mult, c) for c in (0, .5, 1)]
             print(f"  dates as they are, differences x{mult}: found {got[0]:.2f} if none closed, "
                   f"{got[1]:.2f} if half, {got[2]:.2f} if all", flush=True)
+        even = [np.eye(4) * np.trace(c) / 4 for c in (day, unit)]
         for n in (len(units), 8, 12, 16):
             us = units if n == len(units) else [f"u{k:02}" for k in range(n)]
             m = a if n == len(units) else matrix(us, {frozenset(us[k:k + 2]): .6 for k in range(0, n, 2)})
@@ -88,6 +91,10 @@ def main():
                 got = [found(np.random.default_rng(1), plan, us, m, day, unit, 1, c) for c in (0, .5, 1)]
                 print(f"  {label}, {k} dates each in both periods: found {got[0]:.2f} if none closed, "
                       f"{got[1]:.2f} if half, {got[2]:.2f} if all", flush=True)
+                if n > len(units):
+                    got = [found(np.random.default_rng(1), plan, us, m, *even, 1, c) for c in (0, .5, 1)]
+                    print(f"    the same spreads, even over the four gaps: {got[0]:.2f}, {got[1]:.2f}, {got[2]:.2f}",
+                          flush=True)
 
 
 if __name__ == "__main__":
