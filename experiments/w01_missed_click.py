@@ -120,7 +120,7 @@ def sensitivity(path):
         "one or two missed clicks (+/-20%)": lambda r: r[3] or (
             0.8 <= r[4] / (2 + r[5]) <= 1.2 and r[5] <= 1.25 if r[5] is not None
             else 0.8 <= r[4] / 3 <= 1.2),
-        "worst case: any T/B >= 1.6": lambda r: r[4] >= 1.6,
+        "drop any T/B >= 1.6": lambda r: r[4] >= 1.6,
     }
     for name, rule in variants.items():
         kept = [r for r in rows if not rule(r)]
@@ -131,6 +131,73 @@ def sensitivity(path):
               f"({ret[3] / full[3]:.2f} of full), bootstrap [{lo:.2f}, {hi:.2f}] on {nd} dates")
 
 
+def trigger(g):
+    return next((i + 1 for i in range(7, len(g)) if g[i] >= .100), None)
+
+
+def posthoc(path):
+    """Post hoc after review: positive control, lattice test, date omission."""
+    import math
+    calls = list(W01["calls"]("pacific", path))
+    # 1. Plant one omission in calls that never trigger: fuse gaps i and i+1
+    # (the deleted click is click i+2, at least click ten, never the last).
+    planted = 0
+    fired = defaultdict(list)  # after-click (True/False) -> [(flag, T/B)]
+    for day, g, pace in calls:
+        if trigger(g) is not None:
+            continue
+        for i in range(8, len(g) - 1):
+            h = g[:i] + [g[i] + g[i + 1]] + g[i + 2:]
+            planted += 1
+            k = trigger(h)
+            if k == i + 1:
+                flag, tb, _ = consistent(h, k)
+                fired[len(h) > k].append((flag, tb))
+    n_f = sum(map(len, fired.values()))
+    print(f"  posthoc control: {planted} planted omissions in {sum(trigger(g) is None for _, g, _ in calls)} "
+          f"untriggered calls, {n_f} create a trigger at the fused gap")
+    for after, xs in sorted(fired.items()):
+        print(f"    {'click follows' if after else 'fused gap is last'}: flag fires "
+              f"{sum(f for f, _ in xs)}/{len(xs)}, median T/B {median(t for _, t in xs):.2f}")
+    # 2. Intermittent dropout puts T and N on multiples of the local pace L
+    # (median of the three gaps before the trigger). Mean cos(2 pi r) is near 1
+    # on a lattice and near 0 for a continuous ratio.
+    by = defaultdict(list)
+    for day, g, pace in calls:
+        k = trigger(g)
+        if k is None:
+            continue
+        lp = median(g[k - 4:k - 1])
+        by[day].append(("T", g[k - 1] / lp))
+        if len(g) > k:
+            by[day].append(("N", g[k] / lp))
+    for kind in ("T", "N"):
+        vals = [(d, math.cos(2 * math.pi * r)) for d, xs in by.items() for t, r in xs if t == kind]
+        days = sorted({d for d, _ in vals})
+        rng = random.Random(1)
+        per = {d: [c for e, c in vals if e == d] for d in days}
+        stats = []
+        for _ in range(2000):
+            pick = [c for d in (rng.choice(days) for _ in days) for c in per[d]]
+            stats.append(mean(pick))
+        stats.sort()
+        near = sum(abs(r - round(r)) <= .1 for xs in by.values() for t, r in xs if t == kind)
+        print(f"  posthoc lattice {kind}/L: n {len(vals)}, mean cos {mean(c for _, c in vals):+.3f} "
+              f"[{stats[50]:+.3f}, {stats[1949]:+.3f}], within 0.1 of an integer {near} (uniform 20%)")
+    # 3. Leave one date out, kept set; share of O-E from forecasts ending on the trigger.
+    rows = forecasts("pacific", path)
+    kept = [r for r in rows if not r[3]]
+    full = summary(rows)
+    worst = min((summary([r for r in kept if r[0] != d])[3], d)
+                for d in sorted({r[0] for r in kept if r[6] is not None}))
+    print(f"  posthoc leave-one-date-out, kept set: lowest advantage/case {worst[0]:.4f} "
+          f"without {worst[1]} ({worst[0] / full[3]:.2f} of full)")
+    m = [r for r in rows if r[6] is not None]
+    z = [r for r in m if r[2] == 0]
+    print(f"  posthoc matched forecasts ending on the trigger: {len(z)}/{len(m)}, "
+          f"sum(O-E) {sum(r[1] - r[6] for r in z):.2f} of {sum(r[1] - r[6] for r in m):.2f}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pacific", type=Path, required=True)
@@ -138,10 +205,14 @@ if __name__ == "__main__":
     ap.add_argument("--dominica", type=Path)
     ap.add_argument("--sensitivity", action="store_true",
                     help="exploratory variants added after the frozen result")
+    ap.add_argument("--posthoc", action="store_true",
+                    help="checks added after the blind review")
     a = ap.parse_args()
     report("pacific", a.pacific, True)
     if a.sensitivity:
         sensitivity(a.pacific)
+    if a.posthoc:
+        posthoc(a.pacific)
     if a.galapagos:
         report("galapagos", a.galapagos, False)
     if a.dominica:

@@ -2,7 +2,7 @@
 
 @aklto · Claude Opus 5.5 (Claude Code) · [plan](w01-missed-click-plan.md) committed before any statistic was computed · scorer committed before it was run · track [T03](../theories/current/endings.md), parent [W01](../discoveries/closing.md).
 
-**By the frozen rule, a click nobody marked does not account for the W01 matched advantage on the Pacific collection.** The rule was chosen on Dominica and S02 did not choose it, but S02's W01 outcomes were already public, so this is a test of a new rival on reused annotations, not new recordings.
+**By the frozen rule, an isolated unmarked click, the kind that fuses two gaps and lets the train snap back, does not account for the W01 matched advantage on the Pacific collection.** The test removes only the forecasts meeting the stated tolerance, and a [post hoc control](#after-review-post-hoc) shows that tolerance catches about six in ten planted omissions when a click follows and three in ten when the fused gap is the last one. The rule was chosen on Dominica and S02 did not choose it, but S02's W01 outcomes were already public, so this is a test of a new rival on reused annotations, not new recordings.
 
 ## The rival
 
@@ -39,7 +39,16 @@ These variants were not in the plan.
 | --- | ---: | ---: | ---: | ---: | --- |
 | Looser: within 30%, snap back `N <= 1.5 B` | 111 | 85/91 | 69.83 | 1.21 | 2.00 to 35.00 (21 dates) |
 | One or two missed clicks (`T ≈ 2B + N` or `3B`) | 66 | 108/114 | 92.33 | 0.99 | 1.67 to 35.67 (23 dates) |
-| Worst case: any trigger at least 1.6 `B` | 79 | 106/111 | 90.33 | 1.02 | 2.67 to 34.67 (23 dates) |
+| Drop any trigger at least 1.6 `B` | 79 | 106/111 | 90.33 | 1.02 | 2.67 to 34.67 (23 dates) |
+
+## After review (post hoc)
+
+A blind review of the branch said the test had no positive control, that the signature cannot see a fading train with several misses, that the headline claimed more than the flag covers, and that the recount skipped the sensitivity rows. These checks were added afterwards (`--posthoc`; the recount now repeats the breakdown, the three variants and the control). None changes the frozen verdict.
+
+* **Planted omissions.** In the 69 eligible S02 calls that never trigger, removing one interior click from click ten onward (176 ways) creates a trigger at the fused gap 95 times. The flag fires on **38 of 61** when a click follows and **11 of 34** when the fused gap is last. Planted triggers have median `T/B` 2.05 and 2.51; real triggers 1.40. Among the 90 real forecasts with a click after the trigger only 2 are flagged. With a recall of 38/61, that points to about 3 omission-like forecasts among those 90; a Poisson upper bound of 6.3 for 2 flagged gives at most about 11%. This uses untriggered calls, whose gaps stay short, so recall on real triggered calls may differ.
+* **Forecasts ending on the trigger** make up 82 of 129 matched forecasts and 8.17 of the 17.83 summed excess. There the flag catches only about a third of planted omissions, so that half of the advantage is weakly tested. The real triggers are still short for a doubled gap (median `T/B` 1.40 against 2.51 planted).
+* **Several misses.** If a fading train drops clicks intermittently, `T` and `N` should sit near multiples of the local pace `L` (median of the three gaps before the trigger). Mean `cos(2πT/L)` is −0.164 (date bootstrap −0.239 to −0.074), 41 of 285 within 0.1 of a whole multiple; for `N/L` it is +0.148 (+0.020 to +0.271), 23 of 90. The trigger avoids whole multiples, but this mostly reflects ratios piling up near 1.5, and the null of a spread-out ratio is not calibrated; the slight pull of `N` towards multiples is not explained.
+* **Leave one date out** of the kept set: the lowest advantage per case is 0.0858 without 2013-02-11, 0.62 of the full one.
 
 ## Secondary collections (descriptive)
 
@@ -52,7 +61,8 @@ These variants were not in the plan.
 * The 195 forecasts that end on the trigger click cannot show snap back. For them the rival is tested only by doubling, and removing every doubled one leaves the advantage intact, but whether more faint clicks followed is unknown.
 * It does not test the rival the [discovery page](../discoveries/closing.md) names first, consistent rules for cutting a recording into calls, nor a detector that stops at a fixed gap.
 * Peers are matched on the same date only; dates are not independent encounters, and the Pacific advantage already concentrates in two clan groups (see W01).
-* The dropout tolerance (20%, 1.25) was set without data but not calibrated against known omissions; [T-786](../theories/failed/w01-missed-tenth.md) shows a planted omission at click ten can create false alarms, which is a different question.
+* The dropout tolerance (20%, 1.25) was set without data. The post hoc control puts its recall at 38/61 and 11/34 on planted omissions in untriggered calls, not on known real omissions. [T-786](../theories/failed/w01-missed-tenth.md) shows a planted omission at click ten can create false alarms, a different question. [#1045](https://github.com/DenisSergeevitch/whales2human/pull/1045) (open) asks how often a missed click creates a false pause across microphones; this test reads one train at a time.
+* Removing ten matched forecasts moves `sum(O − E)` only from 17.83 to 17.17, so the 50% rule had little room to fail once few forecasts were flagged. The control above is what speaks to whether that few is real.
 
 ## Progress
 

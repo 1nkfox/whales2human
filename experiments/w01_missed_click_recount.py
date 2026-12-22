@@ -65,8 +65,42 @@ def main(path):
         if cand:
             cand.sort(key=lambda c: c[0])
             ref = float(np.mean([c[1] for c in cand[:3]]))
-        rows.append((d, left <= 2, flag, ref))
-    t = pd.DataFrame(rows, columns=["date", "hit", "flag", "ref"])
+        nb = g[k] / B if left > 0 else np.nan
+        rows.append((d, left <= 2, flag, ref, left, T / B, nb))
+    t = pd.DataFrame(rows, columns=["date", "hit", "flag", "ref", "left", "tb", "nb"])
+    # Post hoc after review: breakdown, sensitivity variants, planted control.
+    print("flagged by remaining (0,1,2,3+):",
+          [f"{int(t.flag[t.left.clip(upper=3) == j].sum())}/{int((t.left.clip(upper=3) == j).sum())}"
+           for j in range(4)])
+    has_n = t.nb.notna()
+    looser = np.where(has_n, (t.tb / (1 + t.nb)).between(0.7, 1.3) & (t.nb <= 1.5),
+                      (t.tb / 2).between(0.7, 1.3))
+    two = t.flag | np.where(has_n, (t.tb / (2 + t.nb)).between(0.8, 1.2) & (t.nb <= 1.25),
+                            (t.tb / 3).between(0.8, 1.2))
+    m_all = t.dropna(subset=["ref"])
+    base = (m_all.hit.sum() - m_all.ref.sum()) / len(m_all)
+    for name, drop in (("looser", looser), ("two missed", two), ("T/B>=1.6", t.tb >= 1.6)):
+        m = t[~np.asarray(drop, dtype=bool)].dropna(subset=["ref"])
+        adv = (m.hit.sum() - m.ref.sum()) / len(m)
+        print(f"variant {name}: dropped {int(np.asarray(drop, dtype=bool).sum())}, "
+              f"kept {int(m.hit.sum())}/{len(m)} vs {m.ref.sum():.2f}, share {adv / base:.2f}")
+    fired = {True: [0, 0], False: [0, 0]}
+    for d, g, p in calls:
+        if np.any(g[7:] >= 0.1):
+            continue
+        for i in range(8, len(g) - 1):
+            h = np.concatenate([g[:i], [g[i] + g[i + 1]], g[i + 2:]])
+            hit_idx = np.nonzero(h[7:] >= 0.1)[0]
+            if not len(hit_idx) or int(hit_idx[0]) + 7 != i:
+                continue
+            T, B = h[i], h[i - 1]
+            after = len(h) > i + 1
+            f = (h[i + 1] <= 1.25 * B and 0.8 <= T / (B + h[i + 1]) <= 1.2) if after \
+                else 0.8 <= T / (2 * B) <= 1.2
+            fired[after][0] += int(f)
+            fired[after][1] += 1
+    print("planted control flag fires: click follows %d/%d, fused gap last %d/%d"
+          % (*fired[True], *fired[False]))
     print("forecasts", len(t), "hits", int(t.hit.sum()), "flagged", int(t.flag.sum()))
     rng = np.random.default_rng(20261222)
     out = {}

@@ -149,11 +149,14 @@ the pace, close to the 100 ms trigger, and the train should then snap
 back to its old pace. On the [Pacific collection](../../SOURCES.md#s02-pacific-codas)
 none of the 73 forecasts with one or two clicks left did so; the gap
 after the trigger stayed long (median 1.62 times the gap before).
-Removing all 56 forecasts that could fit a missed click, including every
-doubled trigger with no click after it, left 113/119 matched against
-95.83 expected, 104% of the full advantage per case, date bootstrap
-above zero. See the [result](../../experiments/w01-missed-click-results.md)
-and [plan](../../experiments/w01-missed-click-plan.md). This reads only
+Removing the 56 forecasts whose gaps fit one missed click within the
+frozen tolerance left 113/119 matched against 95.83 expected, 104% of
+the full advantage per case, date bootstrap above zero. Post hoc, that
+tolerance caught 38 of 61 planted omissions when a click followed, but
+only 11 of 34 when the fused gap was last, and forecasts ending on the
+trigger carry about half the advantage. See the
+[result](../../experiments/w01-missed-click-results.md) and
+[plan](../../experiments/w01-missed-click-plan.md). This reads only
 the marked intervals: clicks that faded after the last mark, and the
 cutting-rule rival, remain untested.
 
