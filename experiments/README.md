@@ -32263,3 +32263,43 @@ the two T-1248 commands above in the same shell.
 Expect 145, 103 and 61 matched pairs with equal-group differences
 −.090347, −.110219 and +.043651. Both matching methods must agree.
 
+## Rhythm disruption
+
+[T-874](../theories/failed/rhythm-disruption.md) asks whether a break in the
+incoming rhythm, counted against the incoming opening just before it, raises
+the wearer's activity over the next 10 s. The plan is
+[rhythm-disruption-plan.md](rhythm-disruption-plan.md) (frozen at `10daa623`,
+erratum `f52d361a` before scoring). `$D` holds the S01 dialogue CSV and the
+seven primary S06 v2 `prh10.mat` files (106a, 114b, 119a, 061b, 078a, 085a,
+090a), checked against [inputs.sha256](inputs.sha256). Python 3.11+ with
+NumPy and SciPy (we used 3.12, NumPy 2.2.2, SciPy 1.15.2).
+
+~~~sh
+"$D/env/bin/python" -I experiments/rhythm_disruption.py "$D"
+"$D/env/bin/python" -I -B experiments/rhythm_disruption_check.py "$D"
+"$D/env/bin/python" -I -B experiments/rhythm_disruption_check.py "$D" --half 25
+~~~
+
+The first script prints the exclusions per tag, then 916 forecasts on seven
+dates, 665 with disruption above zero (at least 40 on four dates). The
+date-equal MSE is 0.322648 without the cue and 0.324014 with it, so
+G = −0.001367 (−0.4235%). Five of six fold slopes are positive. The
+conditional rotation tail is 0.641, G without 2015-03-02 is +0.003023, and
+the pre-onset placebo gives −0.2627%. Same local role: 829 forecasts,
+−0.8006%. Non-overlapping: 329 forecasts, −0.5168%. Verdict: failed.
+`--details` lists every forecast by S01 row (header = row 1).
+
+The second script is the independent implementation written by Codex from
+the plan alone. With the erratum's posture windows (the default) it matches
+every count, error, gain and slope above. Its rotation tail is 0.659,
+because it draws the rotations in a different order. `--half 25` uses the
+literal frozen 5 s posture windows (G −0.44232%, tail 0.666). Both runs
+also print a scouting reading that screens only the latest opening: 850
+forecasts, G −0.73105% by default and −0.75071% with `--half 25`. Every
+reading fails. Each run takes under a minute. There are
+no manual steps.
+
+## T02 · Two waits behind one first start
+
+[Result and replay](margin-timing.md) · [Plan and later controls](margin-plan.md). Two predictions for a single history can share the full timing distribution of each role and keep 84% of the gain on the screened comparison. Using the fitted rules again after each start breaks this equality. Replay uses four pinned helpers from [#980](https://github.com/DenisSergeevitch/whales2human/pull/980).
+
