@@ -186,3 +186,7 @@ In a [glider example](glider.md), a single pixel changed the only flagged return
 ## Can both timing laws stay the same?
 
 At one decision, a gain in predicting who starts first can coexist with identical distributions for each role's own next start, including when it comes second. The [two-wait comparison](../../experiments/margin-timing.md) keeps 84% of a screened gain that way. Repeating the same rules after each start breaks the equality. Test the complete sequence with independently identified callers, observed second entries and a shared-activity control.
+
+## How much of a co-onset excess needs specific caller labels?
+
+On the selected S01 recordings used in [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002), [bounds over all relabelings](../../experiments/co-onset-limits.md) preserve a pooled half-second excess above the independent shift mean if overlapping codas must have different labels and the number of labels stays limited. The trend across halves can reverse. To distinguish common activity from a response, identify callers independently and forecast the next mark against both callers' recent timing.

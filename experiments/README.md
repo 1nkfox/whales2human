@@ -33318,6 +33318,10 @@ The first run displayed the previous study's 21 s S07 screen. Only
 the 2.5 s screen in the audio script applies to this question.
 Do not publish individual decisions or the source files.
 
+## T02 · Near starts under reassignment
+
+[Result and replay](co-onset-limits.md) · [Plan and sensitivity](co-onset-plan.md). On the retained starts from [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002), measured overlaps and a cap on local labels suffice to force a pooled excess over the half-second shift mean in each half. The early-to-late contrast can reverse.
+
 ## Injected listener responses
 
 [T-891](../theories/current/injected-response.md) injects synthetic
