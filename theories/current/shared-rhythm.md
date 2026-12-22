@@ -42,6 +42,11 @@ Moving the decision to the [first click](../failed/first-click-clock.md) allowed
 
 A [related forecast on development dates](../failed/quarter-step.md) moved the next opening toward another voice after its second click. That raised error by 5.90 ms. It leaves the earlier joint switch question open.
 
+[Moving halfway toward a typical period](typical-pace.md) cut
+timing error by 192 ms after an extreme. Shuffling the periods
+gave almost as many returns toward center. Within a series, the
+individual advantage reversed across years with matched donor days.
+
 The [turn and call forecast](../failed/section-support.md) lost on four of five later dates. A [methods note](../../experiments/section-support.md) checks whether an association can be tested within sections.
 
 In a [two-tag timing check](../failed/click-order.md), both recorders put click three after the other start in 19 of 28 pairs. One date supplied 26 pairs. The second tag ruled out no additional clicks. Order alone missed every simulated shift of 10 ms or less.

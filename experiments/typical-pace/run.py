@@ -81,8 +81,8 @@ def sequences(data, focal=False):
     return runs, {d: median(p) for d, p in periods.items()}
 
 
-def returns(runs, centers, ref=None, omit=(), details=False):
-    result = defaultdict(list)
+def returns(runs, centers, ref=None, omit=(), details=False, outward=False):
+    result, excluded = defaultdict(list), Counter()
     for d, rec, role, steps in runs:
         if d in omit:
             continue
@@ -91,7 +91,11 @@ def returns(runs, centers, ref=None, omit=(), details=False):
         for k, ((i, j, x), (_, h, y)) in enumerate(pairwise(steps)):
             if abs(x-c)*5 < c:
                 continue
-            alt = [z for l, (_, _, z) in enumerate(steps) if l != k]
+            if outward and (not k or abs(steps[k-1][2]-c) >= abs(x-c)):
+                excluded['no earlier' if not k else 'not outward'] += 1
+                continue
+            alt = [z for l, (_, _, z) in enumerate(steps) if l != k and not (outward and l == k-1)]
+
             def closer(z):
                 return int(abs(z-c) < abs(x-c))
             def gain(z):
@@ -100,8 +104,10 @@ def returns(runs, centers, ref=None, omit=(), details=False):
                       abs(y-(x+c)/2), gain(y), fmean(map(gain, alt)))
             result[d, 'fast' if x < c else 'slow'].append(scores)
             if details:
-                print('next', rec, role, i, j, h, x, y, c, *scores)
-    for part in (['all'] if omit else ['all', 'fast', 'slow']):
+                print('change' if outward else 'next', rec, role, i, j, h, x, y, c, *scores)
+    if outward:
+        print('outward', omit, excluded)
+    for part in (['all'] if omit and not outward else ['all', 'fast', 'slow']):
         days = defaultdict(list)
         for (d, side), rows in result.items():
             if side == part or part == 'all':
@@ -221,9 +227,13 @@ if __name__ == '__main__':
     returns(runs, centers, details=args.details)
     for omit in [(key,) for key in sorted(centers)]+[('078', '085')]:
         returns(runs, centers, omit=omit)
+    for omit in [()]+[(key,) for key in sorted(centers)]:
+        returns(runs, centers, omit=omit, outward=True, details=args.details and not omit)
     for name, data in [('103a', read(root/'roles.csv', ['103a'])), ('May', may(root))]:
         print(name)
-        returns(*sequences(data), ref=centers, details=args.details)
+        later = sequences(data)
+        returns(*later, ref=centers, details=args.details)
+        returns(*later, ref=centers, details=args.details, outward=True)
     direct(root)
     dom, greek = catalogues(root)
     for src, test in [(dom, 'personal'), (dom, 'unit'), (greek, 'unit')]:
