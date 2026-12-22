@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-NEW · Codas and staying, nine other tags](next-move-again.md) | The frozen coda forecast of T-1577 did not repeat (+.0002 bits, p = .196). With a coda in 6 of 48 rests and 0.2 departures expected, these tags could not show it. | Use recordings with many codas at the surface and count the cue moments first. |
 | [T02 · Uneven openings and count repetition](irregular-count-repeat.md) | Error rose from .374125 to .378872 on 38 reused turns. | Inconclusive at this sample size. Verify callers, coverage and enough count changes across dates. |
 | [T-1406 · A listener favors one ear](which-ear.md) | Roll changed by −0.3 degrees (p .67) and heading by −1.5 (p .23) after calls of others. | Only a lean of 15 or a turn of 10 degrees after every call is excluded. Use single calls from callers of known direction. |
 | [T-1443 · The type a wearer just heard](wearer-heard-type.md) | Holding out whole wearer-date groups, adding the heard type to the wearer's own last type lost 0.0286 bits on 155 opportunities (shuffle p .62). | Test many more opportunities on new encounters; this one reliably detects only a copy rate near 30% or more. |

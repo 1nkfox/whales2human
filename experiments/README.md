@@ -37458,3 +37458,16 @@ for f in checks whose hearing posture false_alarms recount; do "$P" $E/$f.py "$D
 ```
 
 Training rewrites `model.json` with the same numbers. Expect movement +0.0199, p .0875, `not transferred`, and a coda +0.2115, p .023, `sound adds`. `whose`, `hearing`, `posture`, `false_alarms` and the end of `checks` were chosen after the score. The 300 s row of `recount` is not evidence, `false_alarms` shows why.
+
+## Next move again
+
+[Result](../theories/failed/next-move-again.md) · [Plan](next-move-again/plan.md) · [Expected output](next-move-again/output.txt).
+Needs the ten files named in [inputs.sha256](next-move-again/inputs.sha256) and, for the frozen weights, power and `why`, the 13 of [next-move](next-move/inputs.sha256), all from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv`. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/next-move-again
+"$P" $E/again.py --freeze "$D/S06" "$D/retag.csv"
+for f in power again checks why recount; do "$P" $E/$f.py "$D/S06" "$D/retag.csv"; done
+```
+
+Expect +0.0002, p .196, `not repeated`, and 0 departures after a coda against 0.2 expected. `--freeze` rewrites `frozen.json` with the same numbers. `why` was chosen after the score.

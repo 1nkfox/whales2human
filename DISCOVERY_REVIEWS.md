@@ -2455,3 +2455,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1577](https://github.com/DenisSergeevitch/whales2human/pull/1577). No discovery changed. [A forecast of the next move](theories/current/next-move.md) fits a forecast of leaving the surface and turning up on the Gulf of California and scores it on Dominica. The companion's movement does not transfer (p .09). A coda in the last minute forecasts that a whale stays (+.21 bits per departure, p .023, planned limit .025, six of six dates). The codas include the whale's own, and for another whale's codas alone it is not shown (p .06 to .09), so no listener check moves. No progress check moves.*
+
+*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Codas and staying, nine other tags](theories/failed/next-move-again.md) scores the frozen coda forecast of T-1577 on nine tags that did not suggest it. Not repeated (+.0002 bits, p .196), but the test was blind there: a coda in 6 of 48 rests, 0.2 departures expected after a coda, power about 1%. T-1577 is neither supported nor refuted. No progress check moves.*
