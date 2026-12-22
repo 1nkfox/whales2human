@@ -104,3 +104,13 @@ Depth plus unit supported 127 rows. On these same queries and same names
 in unit compare type vs depth-matched training. Remove roster singletons
 in the catalogue. Both are post-score. Report the worst influence of one
 date. ID accuracies reported as means over dates, not raw pooled counts.
+
+## After time and context controls
+
+Short lags can capture temporary conditions. To check identity directly,
+take each old catalogue target ID/day/unit/type/count median. In each
+day bin choose the latest earlier day with both that ID and at least one
+other ID of that same unit/type/count. Compare absolute log errors from
+the target ID and median of other ID medians from that identical day.
+Report wins, dates, influence and signs as above. Also score the same
+targets across bins where both exist. This extends #1267, no new sample.
