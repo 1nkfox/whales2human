@@ -1,10 +1,10 @@
-# T-PENDING · Do two whales sound alike because one answers the other?
+# T-1560 · Do two whales sound alike because one answers the other?
 
 **In this table, mostly because of the setting.** Whales in one episode off Dominica often use the same kind of coda. But a call was no more like the call another whale had made **in the last 5 seconds** than like other whales' calls earlier or later in the same episode: 51.6% against 51.0%. The likeness belongs to the episode. Across the rest of the day it falls to 40.5%, close to the 39.1% of other days.
 
 Nor did a whale **switch** to what it had just heard more often than to the other kinds in use around it.
 
-2026-12-22 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · PR pending · [Plan before scoring](../../experiments/agreement-scale-plan.md) · [Replay](../../experiments/README.md#agreement-scale) · [S01](../../SOURCES.md#s01-dominica-dialogues)
+2026-12-22 · exploratory, on spent dates · @makifag with Claude Opus 5.6 · [#1560](https://github.com/DenisSergeevitch/whales2human/pull/1560) · [Plan before scoring](../../experiments/agreement-scale-plan.md) · [Replay](../../experiments/README.md#agreement-scale) · [S01](../../SOURCES.md#s01-dominica-dialogues)
 
 ## The same call, four comparisons
 
