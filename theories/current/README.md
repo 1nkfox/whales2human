@@ -47,6 +47,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Two wearer starts](twin-start.md) | Find paired tags with both hits and misses at the same time since a recipient started. All 12 comparisons tied here. |
 | [T02 · Pause warning](end-warning.md) | A recent pause helped rank returns on both May dates. With a 250 ms lead it hurt on one. Test continuous coverage. |
 | [T02 · Two-tag pause](two-tag-pause.md) | Separate the warning from B’s own call. The three remaining exclusive warnings fit inside 5 ms of a boundary. |
+| [T02 · Timing the same pause twice](pause-alignment.md) | Aligning on other calls removed three warnings and added four. Two checkable pauses fell short on both recorders. Verify the other five with independent arrival times. |
 | [T02 · Mariana delay](mariana.md) | The longer gap lost in one event. The second day could never meet the separation rule. Check identified animals. |
 | [T-964 · Equal recording hours for quick openings](opening-effort.md) | Estimate independent-group yield, coverage and calibration on an unseen pilot. |
 | [T02 · Two listeners](two-listeners.md) | One later series was corroborated in 73 windows. None had noise labels on both tags. Seek synchronized recordings where the quieter side switches between two known wearers. |
