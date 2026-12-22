@@ -1214,6 +1214,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#932](https://github.com/DenisSergeevitch/whales2human/pull/932). No discovery changed. [T-932 · Reweighting the third-click warning](theories/failed/risk-bound.md) strengthens the failure in #156 within a specified family of weights. No listener effect or new finding.*
 
+*Reviewed 2026-12-22 in [#1301](https://github.com/DenisSergeevitch/whales2human/pull/1301). No discovery changed. The [third-click risk warning](theories/failed/risk-availability.md) missed its main target. The apparent success on alternate tags lost a test date and adds no independent encounter.*
+
 *Reviewed 2026-12-21 in [#933](https://github.com/DenisSergeevitch/whales2human/pull/933). No discovery changed. [Retaining long pauses](theories/failed/retained-pauses.md) failed to transfer an onset advantage. An empty training band made two rapid returns sensitive to the solver.*
 
 *Reviewed 2026-12-21 in [#934](https://github.com/DenisSergeevitch/whales2human/pull/934). No discovery changed. [T-934](theories/current/paired-gates.md) bounds score gains of existing forecasts. Neither the reused recordings nor the artificial label changes establish a new biological pattern.*
@@ -1973,6 +1975,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305). No discovery changed. The [calf depth forecast](theories/failed/jocasta.md) failed against existing motion. The 133a time discrepancy concerns a different deployment from the five-click discovery.*
 *Reviewed 2026-12-20 in [PR #365](https://github.com/DenisSergeevitch/whales2human/pull/365). No discovery changed. [The Azores break forecast](theories/failed/azores-angles.md) lost on four dates after restricting inputs to earlier columns.*
 *Reviewed 2026-12-20 in [PR #378](https://github.com/DenisSergeevitch/whales2human/pull/378). No discovery changed. [The five-minute forecast](theories/failed/slow-ascent.md) worsened after a male slow click, including with a full symbol of delay.*
+*Reviewed 2026-12-20 in [PR #410](https://github.com/DenisSergeevitch/whales2human/pull/410). No discovery changed. [The 20 matches on two drifters](theories/failed/paired-drifters.md) could all come from one source. No pair passed the prediction screen.*
+*Reviewed 2026-12-21 in [PR #415](https://github.com/DenisSergeevitch/whales2human/pull/415). No discovery changed. [A late arrival](theories/failed/late-arrivals.md) failed to predict a delayed return on nine well-sampled dates. Neither path establishes caller identity.*
+*Reviewed 2026-12-21 in [PR #423](https://github.com/DenisSergeevitch/whales2human/pull/423). No discovery changed. [The level rise test](theories/current/beam-pace.md) changed only 19 of 480 forecasts and lost to repeating the previous interval. Caller identity is uncertain.*
 
 *Reviewed 2026-12-22 in [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) by @rtalyutin. No discovery changed. The [follower comparison](theories/current/follower-age.md) split 9 to 8 on 19 disagreements with turn order. Two qualifying dates cannot establish a delay effect.*
 
@@ -1985,5 +1990,3 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#874](https://github.com/DenisSergeevitch/whales2human/pull/874). No discovery changed. [T-874](theories/failed/rhythm-disruption.md) asked whether a break in the incoming rhythm, counted against the opening heard just before, raises the wearer's activity over the next 10 s. Adding the cue raised date-averaged error by 0.42% (frozen threshold: a 2% gain), the rotation tail that kept the previous rhythm fixed was 0.641, and the pre-onset placebo was no worse than the real forecast. An independent second implementation matched the result. Exploratory reuse of the development dates already scored by [T-18](theories/failed/acceleration.md). A failed prediction moves no progress check.*
 
 *Reviewed 2026-12-20 in [#44](https://github.com/DenisSergeevitch/whales2human/pull/44). No discovery changed. In the [Watkins benchmark](discoveries/watkins-pace.md), the constant training median gave the lowest error at 33.58 ms. The timing rule gained 5.62 ms over last-gap persistence, short of the planned threshold. Both fitted rules failed on the [Balearic subset](discoveries/balearic-pace.md). Review found a copied block in that subset: 136 scored rows represent 126 distinct records, and dropping the second copy post hoc leaves both failures unchanged.*
-
-*Reviewed 2026-12-22 in [#1301](https://github.com/DenisSergeevitch/whales2human/pull/1301). No discovery changed. The [third-click risk warning](theories/failed/risk-availability.md) missed its main target. The apparent success on alternate tags lost a test date and adds no independent encounter.*

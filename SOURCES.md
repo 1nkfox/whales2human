@@ -718,6 +718,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater with OpenAI Codex · [#930](https://github.com/DenisSergeevitch/whales2human/pull/930) | [T-930 · Persistence of shipping-noise labels](theories/current/noise-runs.md) | Reuse [S01](#s01-dominica-dialogues) and [S82R](#s82r-recording-identifiers) by Sharma et al. and Diamant et al. Compare focal labels at exact REC, onset, count and gap keys. Use date, tag, wearer grouping and URN from allcodas for runs, missingness bounds and a separate full-workbook check. No binary series or raw rows distributed. |
 | 2026-12-21 | @Waland2 · [#931](https://github.com/DenisSergeevitch/whales2human/pull/931) | [T-931](theories/failed/lull-timing.md) | Reuse [S19A](#s19a-retagged-deployment) local credits, IDN, REC, tag, starts, counts and ICI1–4 for timing and alternate views. Reuse [S06 v2](#s06-depth-and-posture) pressure, orientation, fs, Aw and Mw for 13 tags in the [replay](experiments/README.md#timing-a-lull-in-turning). Score turns, check field directions and [vary the issue clock](experiments/README.md#all-clock-origins-in-t-931) on those same dates. [S90M](#s90m-orientation-methods) for background. Credit @lazarevtill [#429](https://github.com/DenisSergeevitch/whales2human/pull/429) for the interval and @weals-theater [#453](https://github.com/DenisSergeevitch/whales2human/pull/453) for the pitch check. No new dataset, source files or third-party code included. |
 | 2026-12-21 | @weals-theater with OpenAI Codex · [#932](https://github.com/DenisSergeevitch/whales2human/pull/932) | [T-932 · Reweighting the third-click warning](theories/failed/risk-bound.md) | Reuse [S01](#s01-dominica-dialogues) by Sharma et al. for the [#156](https://github.com/DenisSergeevitch/whales2human/pull/156) selection, held-date risk estimates, rotations, later and alternate views. Use [S82R](#s82r-recording-identifiers) by Diamant et al. for a same-wearer tag grouping only. No source rows distributed. |
+| 2026-12-22 | @astandrik with OpenAI Codex · [#1301](https://github.com/DenisSergeevitch/whales2human/pull/1301) | [T-1301](theories/failed/risk-availability.md) | Reused [S01](#s01-dominica-dialogues) as in [#156](theories/failed/timing-risk.md) and [#932](theories/failed/risk-bound.md). Rebuilt 509 earlier, 133 later and 74 alternate cases from the dialogue CSV to test risk, cue availability and eight view choices. Method context from [S804M](#s804m-monotone-regression) and [S1301M](#s1301m-probability-calibration). |
 | 2026-12-21 | @weals-theater · [#933](https://github.com/DenisSergeevitch/whales2human/pull/933) | [T-866](theories/failed/retained-pauses.md) | Fit [S933C](#s933c-timing-code) on [S19A](#s19a-retagged-deployment), score wearer returns on [S04](#s04-may-recordings) using worksheet marks and FLAC lengths. Audit the first half second. |
 | 2026-12-21 | @weals-theater · [#934](https://github.com/DenisSergeevitch/whales2human/pull/934) | [T-934](theories/current/paired-gates.md) | Reuse [S01](#s01-dominica-dialogues) development times, roles, REC and gaps for paired forecasts and synthetic label tests, [S19A](#s19a-retagged-deployment) for #390 assignments and #204 recoding, [S06](#s06-depth-and-posture) only via [F05 aggregates](theories/failed/fast-listener.md). Use [S934T](#s934t-level-and-pace-summary) for #423 counts and reported errors. No new field data. |
 | 2026-12-21 | @weals-theater · [#935](https://github.com/DenisSergeevitch/whales2human/pull/935) | [T-935](theories/current/role-horizon.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) dates, roles, marks, gaps, credits, pulse intervals and coda identifiers, [Beguš et al. S58B](#s58b-spectral-labels) labels and [Beguš and Sprouse S182C](#s182c-click-spectra) 2–10 kHz spectra to compare horizons and predict changes in the next recorded series. No inputs included. |
@@ -1119,7 +1120,9 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @vezmenov · [PR #305](https://github.com/DenisSergeevitch/whales2human/pull/305) | [T-305](theories/failed/jocasta.md) | [S-T18](#s-t18-tag-wearers), [S06](#s06-depth-and-posture), [S01](#s01-dominica-dialogues), [S19A](#s19a-retagged-deployment) · Align 12 May 2016 plotted buzzes and coda spans to pressure using both files and nine matched coda shapes. Test the one-minute depth forecast. |
 | 2026-12-20 | @vezmenov · [PR #365](https://github.com/DenisSergeevitch/whales2human/pull/365) | [T01](theories/failed/azores-angles.md) | [S365O](#s365o-azores-arrival-angles). Compare printed clocks, extract dive breaks and test earlier acoustic marks on five tags with two readers. |
 | 2026-12-20 | @vezmenov · [PR #378](https://github.com/DenisSergeevitch/whales2human/pull/378) | [T01](theories/failed/slow-ascent.md) | [S378O](#s378o-male-slow-clicks), [S23](#s23-norway-sonar-states), [S95T](#s95t-norway-deployment-clocks) · Extract male slow-click groups, check elapsed time and forecast another tag’s five-minute depth from earlier motion. Reuse 18 July 2005 and train on other S23 baselines. Consult [S148M](#s148m-norwegian-minute-records) elapsed coverage and [#157](https://github.com/DenisSergeevitch/whales2human/pull/157) only to consider alternate clocks for a reported audio gap. |
-| 2026-12-22 | @astandrik with OpenAI Codex · [#1301](https://github.com/DenisSergeevitch/whales2human/pull/1301) | [T-1301](theories/failed/risk-availability.md) | Reused [S01](#s01-dominica-dialogues) as in [#156](theories/failed/timing-risk.md) and [#932](theories/failed/risk-bound.md). Rebuilt 509 earlier, 133 later and 74 alternate cases from the dialogue CSV to test risk, cue availability and eight view choices. Method context from [S804M](#s804m-monotone-regression) and [S1301M](#s1301m-probability-calibration). |
+| 2026-12-20 | @vezmenov · [PR #410](https://github.com/DenisSergeevitch/whales2human/pull/410) | [T02 / #410](theories/failed/paired-drifters.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers) · 31 new stereo files from drifts 23–28, fractional start logs, Pm marker timing and one inter-drifter distance. |
+| 2026-12-21 | @vezmenov · [PR #415](https://github.com/DenisSergeevitch/whales2human/pull/415) | [T02 / #415](theories/failed/late-arrivals.md) | [S285P](#s285p-pascal-recordings), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · 39 PASCAL and 117 CCES stereo recordings, Pm times and survey geometry. |
+| 2026-12-21 | @vezmenov · [PR #423](https://github.com/DenisSergeevitch/whales2human/pull/423) | [T02 / #423](theories/current/beam-pace.md) | [S2BM](#s2bm-bombyx), [S382B](#s382b-bleik-stereo), [S285A](#s285a-adrift-markers), [S279A](#s279a-california-current-audio), [S279R](#s279r-california-current-field-methods) · Stereo arrival times, waveform structure and level changes in two BOMBYX clips, 95 min at Bleik, 102 new CCES recordings and 117 busier minutes from #415. [Derived CCES rows](experiments/beam-trials.csv) give sample indices, internal peak delays and changes in level. No audio or marker table included. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2706,6 +2709,10 @@ No PR code run or copied. The separate copying bound was not retested.
   SHA-256 `8ea2a3d05a85d8c017b97dd34ac8a6beeb3ca0f990acb53bfa4d11a245224eea`.
   Figure 7 for the vessel's two-receiver context. No transfer of
   a geometry calibration to 2011. Both articles linked only.
+
+[Level and pace](theories/current/beam-pace.md) reuses the same recording,
+field context and method references on file seconds 0–3300 and 6000–8400.
+Use the usual-click description to set the windows. No audio redistributed.
 
 ## S363P Buzz gap forecast
 
@@ -5075,6 +5082,10 @@ implemented the tests separately.
 
 **Christine M. Konrad**. *Kinship in sperm whale society: Effects on association, alloparental care and vocalizations*. MSc thesis, Dalhousie University (December 2017). Dominica Sperm Whale Project field observations. [DalSpace PDF, pp. 40–41 and Table 2.7](https://dalspaceb.library.dal.ca/server/api/core/bitstreams/78e4d6c0-0daf-4367-a254-b824921836e7/content#page=55), SHA-256 `b7b5a71ccaa267a36a8c89c6703be819f3c317786e7d0713a0d78239171518ed`. © Christine M. Konrad, 2017. No open licence identified. [T-800](theories/failed/intervening.md) cites the 2015 association index of units F and U to explain why unit membership alone cannot assign unfamiliar partners. No material reproduced or used to fit forecasts.
 
+## S1301M Probability calibration
+
+**Timo Dimitriadis, Tilmann Gneiting and Alexander I. Jordan**. [Evaluating probabilistic classifiers: Reliability diagrams and score decompositions revisited](https://arxiv.org/abs/2008.03033v1), 2020 preprint, introduction and description of isotonic regression for calibration. [T-1301](theories/failed/risk-availability.md) in [#1301](https://github.com/DenisSergeevitch/whales2human/pull/1301) cites the method to put its probability controls in context. Reference only, original terms apply. No material from the paper is redistributed.
+
 ## S804M Monotone regression
 
 [T-804](theories/failed/cue-timing.md) in [#804](https://github.com/DenisSergeevitch/whales2human/pull/804) uses the following work to distinguish the timing bound from existing methods.
@@ -6035,9 +6046,121 @@ wearer slow clicks by arrival angle. Use Tables I and II and Figure
 © 2013 Acoustical Society of America. No separate reuse license
 assumed. Link only. No figure, waveform or original series included.
 
-## S1301M Probability calibration
+## S285P PASCAL recordings
 
-**Timo Dimitriadis, Tilmann Gneiting and Alexander I. Jordan**. [Evaluating probabilistic classifiers: Reliability diagrams and score decompositions revisited](https://arxiv.org/abs/2008.03033v1), 2020 preprint, introduction and description of isotonic regression for calibration. [T-1301](theories/failed/risk-availability.md) in [#1301](https://github.com/DenisSergeevitch/whales2human/pull/1301) cites the method to put its probability controls in context. Reference only, original terms apply. No material from the paper is redistributed.
+**NOAA Southwest Fisheries Science Center** (2025). [Passive Acoustics
+Survey of Cetacean Abundance Levels (PASCAL-2016) Raw Audio](https://doi.org/10.25921/nbme-wn64).
+NOAA National Centers for Environmental Information. Accessed 20 December
+2026. Principal investigator Shannon Rankin. Use the
+[public collection under NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-PASCAL_Raw_Audio.xml).
+[Station, file, generation, size and SHA-256](https://github.com/vezmenov/whales2human/blob/059e1dfc9295593c99e0e051eb18501238b95a0d/experiments/pascal-files.sha256)
+for 21 stereo recordings from August and September 2016.
+[T02](https://github.com/vezmenov/whales2human/blob/059e1dfc9295593c99e0e051eb18501238b95a0d/theories/current/pascal-directions.md) measures relative
+arrival times, including independent comparisons at native rate.
+
+[Paired drifters](theories/failed/paired-drifters.md) adds
+[31 recordings](experiments/paired-drifters.sha256) for two
+dates in September 2016, same archive and terms. Consult
+companion instrument logs for channel start metadata only.
+For the 17:45 example the SHA-256 values are
+`4395622dee14fe958ca3baf229b0ca5bb0f369c5f84cd59b672163d2c7c43acc`
+at drift 24 and
+`77791d325c5cd4a8b78a43b9dafdd972f0dbf71ecb5461f62dd3a4c37fed3671`
+at drift 25. [Retrieval](experiments/README.md#paired-drifters).
+
+**Jennifer L. Keating, Jay Barlow, Emily T. Griffiths and Jeffrey E.
+Moore** (2018). [PASCAL-2016 final report](https://www.boem.gov/sites/default/files/environmental-stewardship/Environmental-Studies/Pacific-Region/Studies/BOEM-2018-025.pdf),
+OCS Study BOEM 2018-025, SHA-256
+`4a1e5653c007b4d82b3e71a2fc228ed052a252ab9210cabae91a55f8d1312adb`.
+Credit the DASBR crews and reviewers. Sections 2.1, 2.3, 3.1 and
+discussion of multipath on pp. 20–21 inform geometry, screening
+and limitations. US government report, no separate license assumed.
+No audio, locations or report content redistributed.
+
+[Late arrivals](theories/failed/late-arrivals.md) adds
+[39 recordings](experiments/late-arrivals.sha256) for 13
+September dates under the same terms.
+
+## S285A Adrift markers
+
+**S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
+A. Simonis** (2024). [Final Report for Adrift in the California
+Current Survey](https://github.com/SAEL-SWFSC/Adrift/tree/b2a26508f8e19e3606fb503770e9b51c05ca07d9),
+OCS Study BOEM 2024-047 per the compendium citation.
+[CC0 1.0](https://github.com/SAEL-SWFSC/Adrift/blob/b2a26508f8e19e3606fb503770e9b51c05ca07d9/LICENSE).
+AllDetections_wGPS.csv SHA-256
+`4722f87af5fb01470adfab5a3a988a8ac84a95f44df38029fee2d720b0698386`.
+In [#285](https://github.com/DenisSergeevitch/whales2human/pull/285) use UTC, species and DriftName only, PASCAL Pm rows for
+[selection and subsequent clock checks](https://github.com/vezmenov/whales2human/blob/059e1dfc9295593c99e0e051eb18501238b95a0d/experiments/pascal_check.py).
+Thanks to @GusevV1987 for the compendium lead in
+[#279](https://github.com/DenisSergeevitch/whales2human/pull/279),
+which uses a separate 2018 survey. No original table included.
+
+In [#410](https://github.com/DenisSergeevitch/whales2human/pull/410)
+use those same fields to select overlaps and compare marker
+times with raw audio. Use two positions internally to estimate
+a separation for the travel time check. No coordinates included.
+
+In [#415](https://github.com/DenisSergeevitch/whales2human/pull/415)
+use those same fields for the PASCAL and CCES activity screen
+and subsequent marker checks.
+
+Use UTC, species and DriftName to [select](experiments/beam_select.py)
+CCES files. Thanks to @GusevV1987 for the compendium lead
+in [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+No table or locations included.
+
+## S279A California Current audio
+
+**NOAA Southwest Fisheries Science Center** (2025).
+[California Current Ecosystems Survey - Passive Acoustics Survey Raw Audio](https://doi.org/10.25921/dyh7-sb91).
+NOAA National Centers for Environmental Information. Accessed
+20 December 2026 under the [NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml).
+[117 further recordings](experiments/late-cces.sha256) for
+[late arrivals](theories/failed/late-arrivals.md), disjoint in
+file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+Stereo arrival times on drifts 4 and 17. No audio redistributed.
+
+Accessed
+21 December 2026 under the [NCEI distribution, citation and liability terms](https://data.noaa.gov/waf/NOAA/NESDIS/NGDC/MGG/passive_acoustic/iso/xml/SWFSC-CCES_Raw_Audio.xml).
+[102 further recordings](experiments/beam-cces.sha256) and [117 reused recordings](https://github.com/vezmenov/whales2human/blob/f659e155fdd8fe8f9500be3399173cad2dc64ecf/experiments/late-cces.sha256) for
+[level and pace](theories/current/beam-pace.md), disjoint in
+file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
+Stereo arrival times on drifts 4 and 17. No audio redistributed.
+
+## S279R California Current field methods
+
+**Anne E. Simonis, Jennifer S. Trickey, Jay Barlow, Shannon
+Rankin, Jorge Urbán, Lorenzo Rojas-Bracho and Jeffrey E. Moore**
+(2020). [Passive Acoustic Survey of Deep-Diving Odontocetes in the California Current Ecosystem 2018](https://doi.org/10.25923/w5xx-jz73).
+NOAA-TM-NMFS-SWFSC-630. [PDF](https://repository.library.noaa.gov/view/noaa/27223/noaa_27223_DS1.pdf)
+SHA-256 `b05bd19882a042c6ab646a7ad4269685438bdc2b12e525205e8737ef7d82bad0`.
+Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
+separation and declination screen in [late arrivals](theories/failed/late-arrivals.md).
+Credit the survey teams and analysts. No separate license assumed,
+no report material included.
+
+Tables 1–2, Figure 2 and §2.2.1 for deployments, 9.1 m
+separation and travel time limit in [level and pace](theories/current/beam-pace.md).
+Credit the survey teams and analysts. No separate license assumed,
+no report material included.
+
+## S2BM BOMBYX
+
+**Marion Poupard, Maxence Ferrari, Paul Best and Hervé Glotin**
+(2022). [Passive acoustic monitoring of sperm whales and anthropogenic noise using stereophonic recordings in the Mediterranean Sea, North West Pelagos Sanctuary](https://doi.org/10.1038/s41598-022-05917-1).
+Scientific Reports. Article [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[Supplement p. 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM3_ESM.pdf)
+SHA-256 `0c6e6b8fc809540c980573bfeec132754ac637360c231ce7faeb12335d0911f2`.
+[One-whale](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM1_ESM.wav)
+and [two-whale](https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-022-05917-1/MediaObjects/41598_2022_5917_MOESM2_ESM.wav)
+examples according to the authors. Stereo PCM16, 50 kHz.
+[Audio pins and measurements](experiments/beam_audio.py).
+Use levels, timing, waveform peaks and stereo delay for
+[level and pace](theories/current/beam-pace.md). No separate WAV
+license found. No redistribution. Thanks to @GusevV1987 for
+the examples and detector design in
+[#421](https://github.com/DenisSergeevitch/whales2human/pull/421).
 
 ## Adding credit
 

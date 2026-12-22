@@ -431,6 +431,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-927 · Return phase geometry](phase-geometry.md) | A zero advantage forecast beat two rhythm cues on 99 triples after every date omission. | Match the feasible return window when comparing two grids. |
 | [T-931 · A lull two to four seconds after a call](lull-timing.md) | The later score was .529 after vs .594 before. The early/late forecast remains inconclusive. [No clock setting passed](lull-timing.md#does-any-clock-setting-pass). | Require both timings on each date. One call reversed the apparent gain. |
 | [T-932 · Reweighting the third-click warning](risk-bound.md) | Even with known answers the flag and cell-size bound is .001462 on the original 509 forecasts, short of .005. | Retire reweighting with fixed neighbors. Test a separately calibrated forecast on new localized calls. |
+| [T-1301 · Third-click risk and a missing date](risk-availability.md) | The step saved .003156 Brier on 133 cases. No six-date view cleared .005. | Keep test dates fixed and compare against the same adjustment without the current A3. |
 | [T-866 · Retaining long pauses](retained-pauses.md) | Onset age lost by .02417 bits per window across two dates. Two early returns exposed an unbounded intercept. | Test continuously reviewed encounters with known callers and support for rapid returns. |
 | [T-940 · Timing and tilt-pressure agreement](tilt-side.md) | A 1.11% gain became a 5.72% loss on alternate tags. | Five of seven 134a outcomes depend on resampling. Check native-rate agreement. |
 | [T-941 · Sound at the tag](sound-at-the-tag.md) | Exposure saved 1.1 cm against schedule over seven deployments. Repeating the last depth change beat it by 1.20 m. | Align individual transmissions with local measurements and movement before the sound. |
@@ -641,6 +642,7 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-305 · Calf depth after a buzz](jocasta.md) | A deeper forecast lost on non-descents and hurt full-speed estimates. | Match the two panel origins separately and test the circle displacement against pressure. |
 | [T01 · A nearby coda predicts a longer break](azores-angles.md) | Earlier marks raised error on all four Azores dates. | Compare the plotted clocks using the wearer’s own calls. |
 | [T01 · Rise after a slow click](slow-ascent.md) | Predicting a shallower recipient depth raised error by 2.77 m, by 7.62 m with a timing margin. | Seek exact slow-click times and measured arrivals before recipients start to turn. |
-| [T-1301 · Third-click risk and a missing date](risk-availability.md) | The step saved .003156 Brier on 133 cases. No six-date view cleared .005. | Keep test dates fixed and compare against the same adjustment without the current A3. |
+| [T02 · Paired drifters](paired-drifters.md) | No forecast possible. Twenty matches on four channels could be a single train. | Test clock alignment separately and reject drifting echoes. |
+| [T02 · Late arrivals](late-arrivals.md) | After a late click, adding 20 ms made forecasts worse on all nine supported 2018 dates. | Resolve earlier competing returns and identify callers independently. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
