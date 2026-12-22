@@ -1,8 +1,8 @@
-# T-NNNN · The order of calls holds information beyond repeats, and it reads the same backward
+# T-1805 · The order of calls holds information beyond repeats, and it reads the same backward
 
 **In all seven Pacific clans the next call is easier to guess than repeats alone allow.** Order takes 0.28 to 0.69 bits off the 1.9 to 3.2 bits of a call. With every repeat cut out, the true order is still 0.10 bits a call below shuffled ones (z = 11, second program z = 10.5). **But nothing in it points forward as a grammar would.** Read backward, the records look the same.
 
-2026-12-23 · exploratory, on spent tables · test 1 passed, test 2 did not · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/call-entropy/plan.md) in [6bdcd1e](https://github.com/boris-timofeenko/whales2human/commit/6bdcd1e377f68fc234fbee69ff69a8f54db96731), before any order was scored · [Output](../../experiments/call-entropy/results/)
+2026-12-23 · exploratory, on spent tables · test 1 passed, test 2 did not · @boris-timofeenko · [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805) · [Plan](../../experiments/call-entropy/plan.md) in [6bdcd1e](https://github.com/boris-timofeenko/whales2human/commit/6bdcd1e377f68fc234fbee69ff69a8f54db96731), before any order was scored · [Output](../../experiments/call-entropy/results/)
 
 ## Why ask
 

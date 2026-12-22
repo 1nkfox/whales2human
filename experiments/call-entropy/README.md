@@ -1,4 +1,4 @@
-# T-NNNN · How much entropy does the order of calls take away?
+# T-1805 · How much entropy does the order of calls take away?
 
 [Result](../../theories/current/call-entropy.md) · [Plan](plan.md) · [Saved output](results/)
 
