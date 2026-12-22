@@ -524,3 +524,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#512](https://github.com/DenisSergeevitch/whales2human/pull/512). No discovery changed. [T-512](theories/failed/repeat-emphasis.md) found no gain from predicting more returns after a stretch. The current ending alone lost on later repeats with similar openings.*
 
+*Reviewed 2026-12-21 in [#513](https://github.com/DenisSergeevitch/whales2human/pull/513). No discovery changed. [Fifth arrival](theories/current/fifth-arrival.md) tests correspondence between reused annotations. Agreement on 310/321 cannot establish who made or heard the sound.*
+
