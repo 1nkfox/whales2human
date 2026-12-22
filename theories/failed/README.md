@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T02 · Seven early and seven late clicks](seven-repetition.md) | The phase test failed. Timing at .10 ms fits both two moving emitters and one with six fixed scattering sites. | Check competing paths before crediting a second call. |
 | [T-1335 · Calls in time with the caller's strokes](swim-rhythm.md) | Beat shifted calls (p .015), but so did other whales' calls, and the preferred phase did not carry over between bouts (.576, p .19). | Score bouts, not calls, when comparing two regular rhythms. |
 | [T-1348 · Stereo swing](stereo-swing.md) | A 2° increase after a delay change raised error from 2.940° to 3.077°. | Correct for prior tag rotation on independent pairs. |
 | [T-177 · Overlap does not make duration matching specific](rubato-overlap.md) | Within 10 s, any cross-role same-type pair matches coda duration as closely as an overlapping one (0.104 vs 0.112 s on development dates); a whale’s own previous coda is three to four times closer. | Duration similarity is proximity and own-history, not evidence of overlap imitation. |
