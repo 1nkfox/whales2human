@@ -1966,6 +1966,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #321](https://github.com/DenisSergeevitch/whales2human/pull/321). No discovery changed. The [glider example](theories/current/glider.md) had one projected collision and no independent source identities. Moving one centre a pixel changed the outcome.*
 *Reviewed 2026-12-22 ([#1289](https://github.com/DenisSergeevitch/whales2human/pull/1289)). No discovery changed. In Dominica, the late gaps of [W04](discoveries/fourth-click.md)’s sharp sevens [repeat across bouts](discoveries/fourth-click-tails.md) (.085 against .225 for real neighboring calls merged). Accidental merging is an unlikely main source. Selective merging and a longer coda type remain open, and the recordings are reused.*
+
 2026-12-22 · [#1248](https://github.com/DenisSergeevitch/whales2human/pull/1248) · No discovery changed. [T-1248 Two minutes after one buzz](theories/failed/same-buzz.md) increased error on three deployments separate from #1241. The later-peak contrast reversed in a small separated-window check. No verified listener response or progress change.
 
 *Reviewed 2026-12-22 in [#1249](https://github.com/DenisSergeevitch/whales2human/pull/1249) by @rtalyutin. No discovery changed. The [follower comparison](theories/current/follower-age.md) split 9 to 8 on 19 disagreements with turn order. Two qualifying dates cannot establish a delay effect.*
