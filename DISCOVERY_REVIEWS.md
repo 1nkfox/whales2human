@@ -2859,3 +2859,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
+
+*Reviewed 2026-12-23 in PR pending (search travel). No discovery changed. The [search-time adjustment](theories/failed/search-travel.md) increased error on two of three reused Norwegian groups and lost to the potential recipient’s history on all three. No progress check advanced.*
