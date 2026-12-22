@@ -269,6 +269,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1194 · Change toward the home unit](unit-convergence.md)
 
+[T-1438 · Pulse delay after resampling](id-grid.md)
+
 [T-1074 · Repeating after three seconds](silent-repeat.md)
 
 [T-1193 · Change in resemblance to the mother](maternal-rhythm.md)

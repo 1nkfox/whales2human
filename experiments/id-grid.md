@@ -155,3 +155,38 @@ Replay the [screen](id_grid_screen.py) with the setup above.
 ```sh
 python3 -IB experiments/id_grid_screen.py ../inputs
 ```
+
+## Additional files from the same dates
+
+We retrieved all remaining files from the public S04 folders and checked
+their hashes. The [extension](id-grid-plan.md) at 3a02d1e43 preceded
+scoring on ten more launch files. As planned we excluded the overlapping
+b26 view. These files supply more examples from the same encounters.
+Of 359 rows, 253 qualified. The margin screen left 9 errors above 50 µs
+versus 18 by height and 2 versus 10 above 100 µs, both retaining 193 rows.
+All errors above these cutoffs occurred on May 20. The single May 23 file
+cannot establish transfer. A second implementation of the summary
+confirmed the counts.
+
+| File | Eligible | Integer → refined mean µs | Retained | Height >50 / >100 | Margin >50 / >100 |
+|---|---:|---:|---:|---:|---:|
+|140b-7|8|31.81 → 28.51|6|2/1|2/1|
+|140b-8|6|116.54 → 112.36|5|0/0|0/0|
+|140b-27|73|78.18 → 74.01|55|3/2|1/1|
+|140b-28|51|26.12 → 23.15|39|5/3|2/0|
+|140b-30|17|22.48 → 17.78|13|1/1|0/0|
+|140b-31|19|12.48 → 6.87|15|1/1|0/0|
+|140b-33|20|24.32 → 20.02|15|2/1|1/0|
+|140b-36|48|20.78 → 17.22|36|4/1|3/0|
+|140b-38|3|0.73 → 0.20|3|0/0|0/0|
+|143a-8|8|5.45 → 0.64|6|0/0|0/0|
+
+Equal-file error fell from 33.89 to 30.08 µs (May 20 from 37.05
+to 33.35). The count over 100 µs stayed at 15. Dropping any file
+left gains of 3.61–4.18 µs and 6–9 fewer misses above 50 µs for the
+margin versus height. At 100 µs the advantage was 5–8 fewer.
+No source assignment follows from the numerical check.
+
+```sh
+python3 -IB experiments/id_grid_extra.py ../inputs
+```
