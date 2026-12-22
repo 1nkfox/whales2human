@@ -20993,3 +20993,22 @@ source and direct and common rounding rates. The two checks
 of the ridge probabilities and all clock offsets run inline.
 The S120 name lookup follows the earlier remote waveform test.
 
+## Where was the next fluke?
+
+[T-987](../theories/failed/bearing-to-sighting.md) uses [S987A](../SOURCES.md#s987a-dominica-bearings-and-fluke-positions), four 2024 tracks from Jadhav et al. All four dates were scored. Keep them together for future validation because two involve the same animal. Python 3.11+ standard library only. Run from the repository root. For a fresh local copy outside the checkout use
+
+```sh
+D=$(mktemp -d)
+URL=https://raw.githubusercontent.com/Project-CETI/avatars-code/d57146125560941802ca8684df3a4af91b2ce1a6/Autonomy_module/Feb24_Dominica_Data
+for day in 2024-02-29 2024-03-01 2024-03-02 2024-03-04
+do
+  for suffix in aoa.csv ground_truth.csv
+  do
+    curl -fLsS "$URL/$day$suffix" -o "$D/$day$suffix" || exit 1
+  done
+done
+python3 -I experiments/fluke.py "$D"
+```
+
+[The scorer](fluke.py) verifies all eight hashes and prints one line per pair with dates and ordinal numbers, coverage, errors and clipping flags. Expect 8 pairs, 4 dates, date-mean errors of 1484.500 m for the projected point and 551.012 m for the receiver. The angular check gives 38.486° and 38.525° with 105 of 359 rotations as good. Both robustness decisions are false. No source coordinates are printed.
+

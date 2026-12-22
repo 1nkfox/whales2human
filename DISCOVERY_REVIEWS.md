@@ -1171,3 +1171,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#986](https://github.com/DenisSergeevitch/whales2human/pull/986). No discovery changed. [Retiming](theories/current/remote-peaks.md) found one detector-dependent tie and no direct changes on a panel below the minimum size. The [four short gaps](theories/current/remote-peaks.md#four-short-gaps-survive-either-peak-rule) survive timing jitter with unchanged event counts. [Additional undated files](theories/current/remote-peaks.md#retiming-the-additional-worksheets) show rounding changes after removing overlap. In [waveform forecasts](theories/current/remote-peaks.md#forecasts-at-native-peak-times), nearest openings beat the model on uniqueness and merger gains depend on the training archive or rival peaks. No new cross-date test.*
 
+*Reviewed 2026-12-21 in [#987](https://github.com/DenisSergeevitch/whales2human/pull/987). No discovery changed. The [last bearing projection](theories/failed/bearing-to-sighting.md) lost to the tracking receiver at the next fluke fix. No confirmed source or listener.*
+
