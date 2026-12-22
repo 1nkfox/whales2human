@@ -1,7 +1,10 @@
 """Independent verification script for experiments/final-gap-latency/score.py.
 
 Re-parses S19A from scratch without importing score.py, uses an independent
-Cholesky solver for ridge regression, and checks every reported count and metric.
+Cholesky solver for ridge regression, and cross-checks retained/disputed counts,
+all 6 per-date LATER gains, LODO bounds, binary >=1.5 variant, focal-B/nonfocal-A
+subset, sw103a gain, and the 999-draw circular-shift control (both exact seed 2026
+and an independent second seed stream).
 
 Usage:
     python3 -I experiments/final-gap-latency/check.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
@@ -11,6 +14,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import math
+import random
 import statistics
 import sys
 from collections import defaultdict
@@ -22,11 +26,28 @@ LATER = ("sw091b", "sw097a", "sw100b", "sw115b", "sw133b", "sw134a")
 SEP = ("sw103a",)
 
 EXPECTED_COUNTS = {"dev": 268, "later": 112, "sep": 11, "disputed": 93}
+EXPECTED_PER_TAG = {
+    "sw091b": (29, -0.003113),
+    "sw097a": (10, +0.001755),
+    "sw100b": (28, +0.000670),
+    "sw115b": (13, +0.012530),
+    "sw133b": (21, +0.000248),
+    "sw134a": (11, +0.009448),
+}
 EXPECTED_SLOPE = -0.044842
+EXPECTED_BIN_SLOPE = -0.091169
 EXPECTED_EQ_H = 0.952551
 EXPECTED_EQ_A = 0.948961
 EXPECTED_EQ_GAIN = 0.003590
+EXPECTED_BIN_GAIN = 0.002779
+EXPECTED_LODO_MIN = 0.001802
+EXPECTED_LODO_MAX = 0.004930
+EXPECTED_FOCAL_N = 32
+EXPECTED_FOCAL_GAIN = 0.003837
 EXPECTED_SEP_GAIN = -0.017055
+EXPECTED_SEP_BIN_GAIN = -0.008253
+EXPECTED_SHIFT_P95 = 0.004577
+EXPECTED_SHIFT_TAIL = 0.3270
 
 
 def cholesky_solve(a: list[list[float]], b: list[float]) -> list[float]:
@@ -35,10 +56,7 @@ def cholesky_solve(a: list[list[float]], b: list[float]) -> list[float]:
     for i in range(n):
         for j in range(i + 1):
             s = sum(l[i][k] * l[j][k] for k in range(j))
-            if i == j:
-                l[i][j] = math.sqrt(a[i][i] - s)
-            else:
-                l[i][j] = (a[i][j] - s) / l[j][j]
+            l[i][j] = math.sqrt(a[i][i] - s) if i == j else (a[i][j] - s) / l[j][j]
     y = [0.0] * n
     for i in range(n):
         y[i] = (b[i] - sum(l[i][k] * y[k] for k in range(i))) / l[i][i]
@@ -48,7 +66,7 @@ def cholesky_solve(a: list[list[float]], b: list[float]) -> list[float]:
     return x
 
 
-def fit_and_predict(train_x: list[list[float]], train_y: list[float], test_x: list[list[float]]) -> tuple[list[float], float]:
+def fit_ridge(train_x: list[list[float]], train_y: list[float]) -> tuple[list[float], list[float], list[float]]:
     n = len(train_x)
     p = len(train_x[0])
     mu = [sum(r[j] for r in train_x) / n for j in range(p)]
@@ -60,8 +78,51 @@ def fit_and_predict(train_x: list[list[float]], train_y: list[float], test_x: li
         gram[j][j] += 1.0
     rhs = [sum(z[i][r] * train_y[i] for i in range(n)) for r in range(d)]
     w = cholesky_solve(gram, rhs)
-    preds = [w[0] + sum(w[j + 1] * ((r[j] - mu[j]) / sd[j]) for j in range(p)) for r in test_x]
-    return preds, w[-1]
+    return mu, sd, w
+
+
+def predict_ridge(model: tuple[list[float], list[float], list[float]], test_x: list[list[float]]) -> list[float]:
+    mu, sd, w = model
+    p = len(mu)
+    return [w[0] + sum(w[j + 1] * ((r[j] - mu[j]) / sd[j]) for j in range(p)) for r in test_x]
+
+
+def eq_date_gain(rows: list[dict], pred_h: list[float], pred_a: list[float], tags: tuple[str, ...]) -> tuple[dict[str, tuple[int, float]], float, float, float]:
+    per = {}
+    mh_list, ma_list = [], []
+    for t in tags:
+        idxs = [i for i, r in enumerate(rows) if r["tag"] == t]
+        mh = sum(abs(rows[i]["y"] - pred_h[i]) for i in idxs) / len(idxs)
+        ma = sum(abs(rows[i]["y"] - pred_a[i]) for i in idxs) / len(idxs)
+        per[t] = (len(idxs), mh - ma)
+        mh_list.append(mh)
+        ma_list.append(ma)
+    eq_h = sum(mh_list) / len(mh_list)
+    eq_a = sum(ma_list) / len(ma_list)
+    return per, eq_h, eq_a, eq_h - eq_a
+
+
+def run_shifts(rows: list[dict], pred_h: list[float], model_a: tuple, tags: tuple[str, ...], seed: int) -> tuple[int, int, float, float]:
+    blocks: dict[tuple[str, str, int], list[int]] = defaultdict(list)
+    for i, r in enumerate(rows):
+        blocks[(r["tag"], r["rec"], r["a_role"])].append(i)
+    movable = [idxs for idxs in blocks.values() if len(idxs) >= 2]
+    rng = random.Random(seed)
+    gains = []
+    for _ in range(999):
+        shuf = [r["lr"] for r in rows]
+        for idxs in movable:
+            k = len(idxs)
+            step = rng.randrange(1, k)
+            vals = [rows[i]["lr"] for i in idxs]
+            for pos, orig in enumerate(idxs):
+                shuf[orig] = vals[(pos + step) % k]
+        preds = predict_ridge(model_a, [r["x"] + [shuf[i]] for i, r in enumerate(rows)])
+        _, _, _, g = eq_date_gain(rows, pred_h, preds, tags)
+        gains.append(g)
+    gains.sort()
+    p95 = gains[int(math.ceil(0.95 * len(gains))) - 1]
+    return sum(len(b) for b in movable), len(movable), p95, gains
 
 
 def main() -> None:
@@ -83,6 +144,10 @@ def main() -> None:
                     role = None
             except ValueError:
                 role = None
+            try:
+                focal = float(r["Focal"]) if (r.get("Focal") or "").strip() else None
+            except ValueError:
+                focal = None
             try:
                 k = int(float(r["nClicks"])) if (r.get("nClicks") or "").strip() else None
                 if k is not None and float(r["nClicks"]) != k:
@@ -108,14 +173,13 @@ def main() -> None:
                     gaps.append(g)
             t0_r = round(t0, 9) if t0 is not None and math.isfinite(t0) else None
             end_r = round(math.fsum([t0, *gaps]), 9) if ok else None
+            lr = math.log(gaps[-1] / statistics.median(gaps[:-1])) if ok else 0.0
             records.append({
-                "line": lineno, "tag": tag, "date": date, "rec": rec, "role": role,
+                "line": lineno, "tag": tag, "date": date, "rec": rec, "role": role, "focal": focal,
                 "k": k, "t0": t0_r, "end": end_r, "dur": math.fsum(gaps) if ok else 0.0,
-                "gaps": gaps, "ok": ok, "dup": False,
-                "lr": math.log(gaps[-1] / statistics.median(gaps[:-1])) if ok else 0.0,
+                "gaps": gaps, "ok": ok, "dup": False, "lr": lr, "ge15": 1.0 if lr >= math.log(1.5) else 0.0,
             })
 
-    # Independent duplicate check
     buckets = defaultdict(list)
     for rec in records:
         if rec["ok"] and rec["role"] == 1 and rec["date"]:
@@ -123,10 +187,9 @@ def main() -> None:
     for grp in buckets.values():
         for i in range(len(grp)):
             for j in range(i + 1, len(grp)):
-                if grp[i]["tag"] != grp[j]["tag"]:
-                    if all(abs(x - y) <= 0.002 for x, y in zip(grp[i]["gaps"], grp[j]["gaps"])):
-                        grp[i]["dup"] = True
-                        grp[j]["dup"] = True
+                if grp[i]["tag"] != grp[j]["tag"] and all(abs(x - y) <= 0.002 for x, y in zip(grp[i]["gaps"], grp[j]["gaps"])):
+                    grp[i]["dup"] = True
+                    grp[j]["dup"] = True
 
     n_dup = sum(1 for r in records if r["dup"])
     assert n_dup == EXPECTED_COUNTS["disputed"], f"disputed={n_dup}"
@@ -182,40 +245,71 @@ def main() -> None:
                     1.0 if hist[-1]["line"] == b_prev["line"] else 0.0, b_iti, b_miss,
                 ]
                 dt = round(nxt["t0"] - a["end"], 9)
-                out.append({"tag": tag, "y": math.log(dt + 0.1), "lr": a["lr"], "x": feats})
+                out.append({
+                    "tag": tag, "rec": rec_id, "a_role": a["role"],
+                    "a_focal": a["focal"], "b_focal": b_prev["focal"], "nxt_focal": nxt["focal"],
+                    "y": math.log(dt + 0.1), "lr": a["lr"], "ge15": a["ge15"], "x": feats,
+                })
         return out
 
-    dev = collect(DEV)
-    later = collect(LATER)
-    sep = collect(SEP)
+    dev, later, sep = collect(DEV), collect(LATER), collect(SEP)
     assert len(dev) == EXPECTED_COUNTS["dev"], f"dev={len(dev)}"
     assert len(later) == EXPECTED_COUNTS["later"], f"later={len(later)}"
     assert len(sep) == EXPECTED_COUNTS["sep"], f"sep={len(sep)}"
 
-    pred_h, _ = fit_and_predict([r["x"] for r in dev], [r["y"] for r in dev], [r["x"] for r in later])
-    pred_a, slope = fit_and_predict([r["x"] + [r["lr"]] for r in dev], [r["y"] for r in dev], [r["x"] + [r["lr"]] for r in later])
+    mod_h = fit_ridge([r["x"] for r in dev], [r["y"] for r in dev])
+    mod_a = fit_ridge([r["x"] + [r["lr"]] for r in dev], [r["y"] for r in dev])
+    mod_b = fit_ridge([r["x"] + [r["ge15"]] for r in dev], [r["y"] for r in dev])
 
-    assert abs(slope - EXPECTED_SLOPE) < 1e-6, f"slope={slope}"
-    mae_h_list, mae_a_list = [], []
-    for t in LATER:
-        idxs = [i for i, r in enumerate(later) if r["tag"] == t]
-        mae_h_list.append(sum(abs(later[i]["y"] - pred_h[i]) for i in idxs) / len(idxs))
-        mae_a_list.append(sum(abs(later[i]["y"] - pred_a[i]) for i in idxs) / len(idxs))
-    eq_h = sum(mae_h_list) / len(mae_h_list)
-    eq_a = sum(mae_a_list) / len(mae_a_list)
-    eq_g = eq_h - eq_a
-    assert abs(eq_h - EXPECTED_EQ_H) < 1e-6, f"eq_h={eq_h}"
-    assert abs(eq_a - EXPECTED_EQ_A) < 1e-6, f"eq_a={eq_a}"
-    assert abs(eq_g - EXPECTED_EQ_GAIN) < 1e-6, f"eq_g={eq_g}"
+    assert abs(mod_a[2][-1] - EXPECTED_SLOPE) < 1e-6
+    assert abs(mod_b[2][-1] - EXPECTED_BIN_SLOPE) < 1e-6
 
-    sp_h, _ = fit_and_predict([r["x"] for r in dev], [r["y"] for r in dev], [r["x"] for r in sep])
-    sp_a, _ = fit_and_predict([r["x"] + [r["lr"]] for r in dev], [r["y"] for r in dev], [r["x"] + [r["lr"]] for r in sep])
-    sep_g = (sum(abs(r["y"] - p) for r, p in zip(sep, sp_h)) - sum(abs(r["y"] - p) for r, p in zip(sep, sp_a))) / len(sep)
-    assert abs(sep_g - EXPECTED_SEP_GAIN) < 1e-6, f"sep_g={sep_g}"
+    pred_h = predict_ridge(mod_h, [r["x"] for r in later])
+    pred_a = predict_ridge(mod_a, [r["x"] + [r["lr"]] for r in later])
+    pred_b = predict_ridge(mod_b, [r["x"] + [r["ge15"]] for r in later])
+
+    per, eq_h, eq_a, eq_g = eq_date_gain(later, pred_h, pred_a, LATER)
+    _, _, _, bin_g = eq_date_gain(later, pred_h, pred_b, LATER)
+    for t, (exp_n, exp_g) in EXPECTED_PER_TAG.items():
+        got_n, got_g = per[t]
+        assert got_n == exp_n and abs(got_g - exp_g) < 1e-6, f"{t}: {got_n}, {got_g}"
+    assert abs(eq_h - EXPECTED_EQ_H) < 1e-6
+    assert abs(eq_a - EXPECTED_EQ_A) < 1e-6
+    assert abs(eq_g - EXPECTED_EQ_GAIN) < 1e-6
+    assert abs(bin_g - EXPECTED_BIN_GAIN) < 1e-6
+
+    lodos = [sum(per[k][1] for k in LATER if k != drop) / (len(LATER) - 1) for drop in LATER]
+    assert abs(min(lodos) - EXPECTED_LODO_MIN) < 1e-6
+    assert abs(max(lodos) - EXPECTED_LODO_MAX) < 1e-6
+
+    focal_idx = [i for i, r in enumerate(later) if r["b_focal"] == 1.0 and r["a_focal"] == 0.0 and r["nxt_focal"] == 1.0]
+    assert len(focal_idx) == EXPECTED_FOCAL_N
+    f_g = sum(abs(later[i]["y"] - pred_h[i]) - abs(later[i]["y"] - pred_a[i]) for i in focal_idx) / len(focal_idx)
+    assert abs(f_g - EXPECTED_FOCAL_GAIN) < 1e-6
+
+    sp_h = predict_ridge(mod_h, [r["x"] for r in sep])
+    sp_a = predict_ridge(mod_a, [r["x"] + [r["lr"]] for r in sep])
+    sp_b = predict_ridge(mod_b, [r["x"] + [r["ge15"]] for r in sep])
+    sep_g = sum(abs(r["y"] - ph) - abs(r["y"] - pa) for r, ph, pa in zip(sep, sp_h, sp_a)) / len(sep)
+    sep_bg = sum(abs(r["y"] - ph) - abs(r["y"] - pb) for r, ph, pb in zip(sep, sp_h, sp_b)) / len(sep)
+    assert abs(sep_g - EXPECTED_SEP_GAIN) < 1e-6
+    assert abs(sep_bg - EXPECTED_SEP_BIN_GAIN) < 1e-6
+
+    # Independent verification of 999 circular-shift null (frozen seed 2026 + second stream 7777)
+    m_rows, m_blks, p95, gains_2026 = run_shifts(later, pred_h, mod_a, LATER, seed=2026)
+    tail_2026 = (sum(1 for g in gains_2026 if g >= eq_g) + 1) / 1000.0
+    assert (m_rows, m_blks) == (98, 33)
+    assert abs(p95 - EXPECTED_SHIFT_P95) < 1e-6, f"p95={p95}"
+    assert abs(tail_2026 - EXPECTED_SHIFT_TAIL) < 1e-6, f"tail={tail_2026}"
+
+    _, _, p95_alt, gains_alt = run_shifts(later, pred_h, mod_a, LATER, seed=7777)
+    tail_alt = (sum(1 for g in gains_alt if g >= eq_g) + 1) / 1000.0
+    assert tail_alt > 0.20, f"unexpected alt shift tail={tail_alt}"
 
     print(
         f"Independent check passed: dev={len(dev)}, later={len(later)}, 103a={len(sep)}, "
-        f"slope={slope:+.6f}, eq_gain={eq_g:+.6f}, 103a_gain={sep_g:+.6f}"
+        f"slope={mod_a[2][-1]:+.6f}, eq_gain={eq_g:+.6f}, focal={f_g:+.6f}, 103a={sep_g:+.6f}, "
+        f"shift_p95={p95:+.6f}, tail={tail_2026:.4f} (alt_seed_tail={tail_alt:.4f})"
     )
 
 

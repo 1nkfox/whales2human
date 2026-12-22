@@ -56,7 +56,7 @@ python3 -I experiments/final-gap-latency/score.py "$D/S19A/dswp-2014-2016-retagg
 python3 -I experiments/final-gap-latency/check.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 ```
 
-`check.py` re-parses S19A without importing `score.py`, solves ridge via Cholesky decomposition, and verifies every count, slope, and MAE gain to `1e-6`.
+`check.py` re-parses S19A without importing `score.py`, solves ridge via Cholesky decomposition, and independently verifies disputed/retained counts, all 6 per-date LATER gains, LODO bounds, binary `>=1.5` and focal-B/nonfocal-A subsets, `sw103a`, and the 999-draw circular-shift null (`p95` and upper tail under both frozen seed `2026` and an independent second seed stream `7777`) to `1e-6`.
 
 ## Limits and next test
 
