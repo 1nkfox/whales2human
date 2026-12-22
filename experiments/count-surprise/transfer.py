@@ -2,7 +2,7 @@
 import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 from math import log
 from pathlib import Path
 
@@ -114,8 +114,10 @@ def fit(training, sound):
     models = [base.fit(x[:, :n], y) for n in (-2, -1, None)]
     print("repeat fit", "audio" if sound else "full", len(y), sum(y), "slope", models[-1][1])
 
-    def predict(cases, rotate):
+    def predict(cases, rotate, neutral=False):
         z = features(cases, sound, rotate)
+        if neutral:
+            z[:, -1] = x[:, -1].mean()
         return np.column_stack([np.ones(len(z)), np.full(len(z), y.mean())] +
                                [model(z[:, :n]) for (model, _), n in zip(models, (-2, -1, None))])
     return predict
@@ -169,6 +171,49 @@ def report(name, cases, predict, details=False, rotate=False):
             print("omit one, chronological", ((gains.sum()-gains)/(len(gains)-1)).round(8))
 
 
+def challenge(cases, predict):
+    """Post hoc. Which associations within the same recording and count matter?"""
+    p = predict(cases, False)[:, -2:]
+    y = np.array([1-c.change for c in cases])
+    dates = np.array([c.day for c in cases])
+    recs = np.array([c.a.rec for c in cases])
+    day_list = sorted(set(dates))
+    ablated = predict(cases, False, neutral=True)[:, -1]
+    gains = (p[:, 0]-y)**2 - (p[:, 1]-y)**2
+    for date in day_list:
+        i = dates == date
+        print("neutral", date, round(np.mean((ablated[i]-y[i])**2), 8))
+    groups = defaultdict(list)
+    for i, c in enumerate(cases):
+        groups[c.a.rec, len(c.b.t)].append(i)
+    totals = np.array([0.])
+    movable = 0
+    for group in groups.values():
+        hits = int(y[group].sum())
+        if 0 < hits < len(group):
+            movable += len(group)
+        weight = 1/(len(day_list)*sum(dates == dates[group[0]]))
+        values = []
+        for pos in combinations(range(len(group)), hits):
+            truth = np.zeros(len(group))
+            truth[list(pos)] = 1
+            base_loss, full_loss = ((p[group].T-truth)**2).sum(axis=1)
+            values.append(weight*(base_loss-full_loss))
+        totals = np.add.outer(totals, values).ravel()
+    actual = np.mean([gains[dates == day].mean() for day in day_list])
+    print("placements", movable, sum(totals >= actual-1e-12), len(totals),
+          "min/mean/max", totals.min(), totals.mean(), totals.max())
+    for rec in sorted(set(recs)):
+        keep = recs != rec
+        ds = sorted(set(dates[keep]))
+        if ds:
+            delta = np.mean([gains[keep & (dates == d)].mean() for d in ds])
+            print("omit REC", rec, len(ds), round(delta, 8))
+    j = gains.argmin()
+    c = cases[j]
+    print("largest loss", c.a.rec, c.a.row, len(c.b.t), len(c.y.t), p[j])
+
+
 def main(s01, sensors, s19, may):
     train = collect(base.views(base.annotations(s01), sensors))
     assert len(train) == 116 and sum(c.change for c in train) == 16
@@ -180,6 +225,8 @@ def main(s01, sensors, s19, may):
         print("sample", title)
         cases = collect(views, trace=True)
         report(title, cases, model, details=True)
+        if cases:
+            challenge(cases, model)
         report("outside paired audit", [c for c in cases if c.day in OUTSIDE], model)
         report("rotate", cases, model, rotate=True)
         report("500ms", collect(views, guard=SEC//2), model)
