@@ -1,7 +1,7 @@
 # T-558 · Can we locate the early May start on the recording?
 
-**The worksheet test failed.** In the recording alone, one group of
-pulses at **24.5475 s** comes close to the published timings. Both
+**The worksheet test failed.** The wider search under our level
+rule found one qualifying block at **24.5475 s**. Both
 ways to divide that group into two qualifying calls give the same
 first three peaks. The group misses our original tolerance and
 cannot verify which whale called.
@@ -66,12 +66,32 @@ gave 3, 2, 2 and 3 unclipped locations at ±2 ms. Mark-based
 recovery failed. W03 used an acoustic reassessment, so missing
 marks cannot exclude the calls.
 
+## What the earlier May search found
+
+**Correction after review, 22 December 2026.** We overlooked the
+[May addendum](../../experiments/w03-voices-may-plan.md) to [#77](https://github.com/DenisSergeevitch/whales2human/pull/77).
+On 20 December @siriusfreak reported **14,937 candidate trains at six
+start times** on this same recording for A6/b6 at ±2 ms, also noted
+in [W03](../../discoveries/paired-starts.md#voice-check). The earlier
+detector used a 2–20 kHz bandpass and Hilbert envelope peaks above
+eight times the median envelope, separated by at least 20 ms.
+Multiple trains can reuse a single start.
+
+Our unanchored scan uses median-centered sample magnitudes, local
+dominance within ±5 ms, a local noise test, a .01 full-scale floor
+and a clipping screen. Denis Sergeevitch checked the six earlier
+starts (244.35, 322.02, 323.33, 446.11, 446.50 and 453.74 s).
+All six fail our level or noise screen. At 244.35 and 323.33 s
+the three peaks pass the other checks and miss only the level floor
+(about .006–.008 of full scale). **Our zero at ±2 ms depends on
+that floor.** Neither detector identifies a unique source sequence.
+
 ## Remove the worksheet anchor
 
 We then [searched the whole clip](../../experiments/may-deadline-plan.md#after-the-anchored-search).
 The first pass on absolute raw samples with a distance prefilter
-returned 35,230 peaks and 2,957 possible triples at ±2 ms. We
-stopped during the first completion search. The clip median alone
+produced thousands of candidate triples at ±2 ms. The raw counts
+differed on review. We stopped during the first completion search. The clip median alone
 has magnitude .07193, above the .01 floor. With the
 [median removed](../../experiments/may-deadline-plan.md#detector-failure-and-correction-before-retry)
 and exact maxima over ±5 ms, 1,337 peaks passed the same level and
@@ -95,7 +115,7 @@ W03 split fives using ten distinct peaks, initially allowing extras.
 The large counts reuse peaks many times. The displaced triples
 show how easily unrelated clicks can complete a pattern.
 
-## One place to inspect, found after seeing the misses
+## One block surviving our wider search, selected after scoring
 
 After noticing a group near 24.55 s among the wider matches, we
 [specified one last search](https://github.com/weals-theater/whales2human/blob/46c3abe29d8992d65d52da17c48175016b2e7c4d/experiments/may-deadline-plan.md#last-sensitivity-after-the-unanchored-count).

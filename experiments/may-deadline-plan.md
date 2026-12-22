@@ -125,3 +125,16 @@ the orders under independent bounded marking errors, the amplitude
 ranges for each putative sequence, and the nearest original worksheet
 mark. Do not infer identity from level. Check exact assignment counts
 with an independent decoder and enumeration.
+
+## Correction after review, 22 December 2026
+
+The opening paragraph incorrectly says that #77 left out May.
+On 20 December, before this plan, @siriusfreak reported a
+[May addendum](w03-voices-may-plan.md) in [#77](https://github.com/DenisSergeevitch/whales2human/pull/77)
+searching this same recording for A6/b6. It found 14,937 candidate
+trains at six start times. We missed that search when describing
+prior work. Our zero at ±2 ms for the centered scan depends on the
+.01 full-scale floor. The [report](../theories/failed/may-deadline.md)
+compares the detectors. The abandoned raw pass above records the
+original run only. A reviewer obtained different raw counts. No
+criterion or score was changed.
