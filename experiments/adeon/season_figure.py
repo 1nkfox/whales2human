@@ -54,9 +54,9 @@ def main():
     r.set_xticks(x, names + ["all three"])
     r.set_xlim(-0.5, 5.6)
     r.set_ylabel("Partial correlation with a whale's\nnext two minutes")
-    r.set_title("Neighbours tell where a whale goes next,\nbecause the group keeps the course it had", loc="left", fontsize=10)
+    r.set_title("Neighbours go with a whale's next two minutes, but add\nnothing we can detect to the course heard before", loc="left", fontsize=10)
     for y, colour, text in ((0.225, OWN, "Neighbours now,\ngiven the whale's\nown movement"),
-                            (0.013, POOLED, "Same, given also\nthe group's course over\nthe last hour and a half")):
+                            (0.013, POOLED, "Same, given also the\ncourse of whales heard in\nthe last hour and a half")):
         r.plot([3.42, 3.62], [y, y], color=colour, lw=4, solid_capstyle="round", zorder=4)
         r.text(3.75, y, text, va="center", fontsize=8.5, zorder=5, bbox=dict(fc="white", ec="none", pad=1.5))
     for ax in (l, r):

@@ -37371,7 +37371,7 @@ Expect +0.3503 for real pairs, +0.2144 for strangers and +0.1358 (-0.1251 to 0.5
 
 ## Neighbours and the course of the group
 
-**Without the audio**, half a minute. [`season_tables.py`](adeon/season_tables.py) reads [every whale and minute](adeon/season-windows.csv), the [pairs](adeon/season-pairs.csv), the [depths](adeon/season-minutes.csv) and both sets of forecasts ([course](adeon/season-forecasts.csv), [depth](adeon/season-dives.csv)).
+**Without the audio**, half a minute. [`season_tables.py`](adeon/season_tables.py) reads [every whale and minute](adeon/season-windows.csv), the [pairs](adeon/season-pairs.csv), the [depths](adeon/season-minutes.csv) and the forecasts ([course](adeon/season-forecasts.csv), [depth](adeon/season-dives.csv), [course in 2018-2020](adeon/later-forecasts.csv)).
 
 ```sh
 cd experiments/adeon
@@ -37379,10 +37379,11 @@ python3 season_tables.py replay
 ```
 
 Expect +0.1135 (0.0446 to 0.2853) with p 0.0325 for A, +0.0228 given the pooled course, +0.0448 (-0.0322 to 0.2649) for B, a common velocity of +0.4217 and a shared depth of +0.2372.
+For all three seasons together, 1,297 forecasts: +0.2251 (0.1404 to 0.3165) given own movement, +0.0999 (0.0490 to 0.1560) given the older course and +0.0129 (-0.0299 to 0.0555) given the pooled course.
 
 Shared depth against strangers at the same range: `python3 same_range.py season`. Expect +0.2390 for real pairs, +0.0123 for strangers and +0.2267 (0.1630 to 0.5703) for the difference.
 
-**From the audio.** [Group keeps its course](../discoveries/group-keeps-course.md) reads the 2017-2018 season, four 8 kHz files per recording ([SHA-256](adeon/season-files.csv)). [`scan.py`](adeon/scan.py) sees this from the name of the recorder. Six recorders take several hours on four cores.
+**From the audio.** [Neighbours and the older course](../discoveries/group-keeps-course.md) reads the 2017-2018 season, four 8 kHz files per recording ([SHA-256](adeon/season-files.csv)). [`scan.py`](adeon/scan.py) sees this from the name of the recorder. Six recorders take several hours on four cores.
 
 ```sh
 cd experiments/adeon
@@ -37395,6 +37396,7 @@ python3 season.py $T
 python3 season.py $T --decoy
 python3 season_tables.py write $T
 python3 season_checks.py $T --table season-recordings.csv
+python3 season_tables.py later "$D"/ble384.pkl "$D"/sav509.pkl "$D"/wil504.pkl "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
 ```
 
 The last command holds the simulated whales and takes 15 to 25 minutes. `season_figure.py` draws the figure. Expect the simulated whales to pass test A in 4, 40, 44 and 64 of 100 runs. Add the six track files of 2018-2020 from BLE, SAV and WIL and `--draws 0` for all three seasons: +0.0129 (-0.0299 to 0.0555) given the pooled course, 1,297 forecasts.

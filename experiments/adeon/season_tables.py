@@ -2,11 +2,13 @@
 
     python3 season_tables.py replay                              read the tables and score again
     python3 season_tables.py write tracks.pkl [tracks.pkl ...]   make them from the tracks of scan.py
+    python3 season_tables.py later tracks.pkl [tracks.pkl ...]   later-forecasts.csv, from the tracks of 2018-2020
 
 season-windows.csv    one row per whale and minute: sideways speed (m/s), its error, bearing (rad), range and depth (m)
 season-pairs.csv      whales of one recording that count as a pair, with the difference of their bearings
 season-minutes.csv    one row per whale and minute: depth and the whale's median range (m), a different fit than in season-windows.csv
 season-forecasts.csv  test A: own last, own mean, older course, next two minutes, pooled course, neighbours' velocity (x, y), axis of the whale (x, y)
+later-forecasts.csv   the same columns for 2018-2019 and 2019-2020, for the comparison over three seasons
 season-dives.csv      test B: last rate, rate before, depth, older depth, next rate, neighbours' depth"""
 import argparse
 import csv
@@ -24,22 +26,28 @@ from strict import swap
 
 HERE = course.HERE
 course.WINDOWS, course.PAIRS, course.FORECASTS = (HERE / f"season-{x}.csv" for x in ("windows", "pairs", "forecasts"))
+LATER = HERE / "later-forecasts.csv"
 deep.MINUTES, deep.PAIRS, DIVES = HERE / "season-minutes.csv", course.PAIRS, HERE / "season-dives.csv"
 A = "own_last,own_mean,older,next,pooled,neighbours_x,neighbours_y,axis_x,axis_y"
 B = "last_rate,rate_before,depth_m,older_depth_m,next_rate,neighbours_depth_m"
+
+
+def forecasts(files, path):
+    short = [f["name"].split("/")[-1] for f in files]
+    day, z = season.rows(files)
+    where, pooled = season_checks.table(files)[1:3]
+    assert (where[:, 0] == z[:, 0]).all() and np.allclose(pooled[:, 1], np.clip(z[:, 2], -2.5, 2.5))
+    with open(path, "w") as g:
+        g.write(f"recording,station_day,second,{A}\n")
+        for d, r, t, p in zip(day, z, where[:, 1], pooled[:, 3]):
+            g.write(f"{short[int(r[0])]},{d},{t}," + ",".join(f"{x:.5f}" for x in (*r[1:5], p, *r[5:9])) + "\n")
 
 
 def write(files):
     course.write(files)                                                    # its forecasts belong to another test and are replaced below
     deep.write(files)
     short = [f["name"].split("/")[-1] for f in files]
-    day, z = season.rows(files)
-    where, pooled = season_checks.table(files)[1:3]
-    assert (where[:, 0] == z[:, 0]).all() and np.allclose(pooled[:, 1], np.clip(z[:, 2], -2.5, 2.5))
-    with open(course.FORECASTS, "w") as g:
-        g.write(f"recording,station_day,second,{A}\n")
-        for d, r, t, p in zip(day, z, where[:, 1], pooled[:, 3]):
-            g.write(f"{short[int(r[0])]},{d},{t}," + ",".join(f"{x:.5f}" for x in (*r[1:5], p, *r[5:9])) + "\n")
+    forecasts(files, course.FORECASTS)
     day, z = season.dives(files)
     with open(DIVES, "w") as g:
         g.write(f"recording,station_day,{B}\n")
@@ -53,8 +61,23 @@ def read(path):
     return np.array([x["station_day"] for x in r]), rec, {k: np.array([float(x[k]) for x in r]) for k in r[0] if k not in ("recording", "station_day")}
 
 
+def clip(v):
+    return np.clip(v, -2.5, 2.5)
+
+
+def three_seasons():
+    """What the neighbours add to own movement, to the older whales and to one course pooled from both. Made after scoring."""
+    for title, paths in (("2017-2018", [course.FORECASTS]), ("2018-2020", [LATER]), ("all three seasons", [course.FORECASTS, LATER])):
+        parts = [read(x) for x in paths]
+        day, v = np.concatenate([x[0] for x in parts]), {k: np.concatenate([x[2][k] for x in parts]) for k in parts[0][2]}
+        now = clip(v["neighbours_x"] * v["axis_x"] + v["neighbours_y"] * v["axis_y"])
+        own = clip(np.c_[v["own_last"], v["own_mean"]])
+        print(f"D neighbours' movement and the next two minutes, {title}, partial r")
+        for name, x in (("own movement", own), ("the older course", np.c_[own, clip(v["older"])]), ("the pooled course", np.c_[own, clip(v["pooled"])])):
+            partial("given " + name, day, x, clip(v["next"]), now)
+
+
 def replay():
-    clip = lambda v: np.clip(v, -2.5, 2.5)
     print("A neighbours' course and the next two minutes, partial r")
     day, rec, v = read(course.FORECASTS)
     near, q = np.c_[v["neighbours_x"], v["neighbours_y"]], np.c_[v["axis_x"], v["axis_y"]]
@@ -92,12 +115,15 @@ def replay():
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("what", choices=("replay", "write"))
+    p.add_argument("what", choices=("replay", "write", "later"))
     p.add_argument("tracks", nargs="*")
     a = p.parse_args()
     if a.what == "write":
         write(vertical.load(a.tracks))
+    if a.what == "later":
+        forecasts(vertical.load(a.tracks), LATER)
     replay()
+    three_seasons()
 
 
 if __name__ == "__main__":
