@@ -244,6 +244,40 @@ length for identifying a source.
   No other date supplied a candidate for waveform testing. The release
   supplies no verified recording clock for these files.
 
+## Checks against later work, 2026-12-22
+
+These are checks after scoring. The detector and its failed control
+are unchanged.
+
+- **One duplicate.** The roster above used the original gap-only
+  rule. [The timing review of #348](https://github.com/DenisSergeevitch/whales2human/pull/348#discussion_r4995539131)
+  prompted a second requirement. To check it, pair all `090a` and
+  `090b` rows with equal click count (at least four) and every gap
+  differing by less than 2 ms. Of 179 pairs, 176 start differences
+  round to −1,450 s (`090b` minus `090a`). For lines 2556 and 2261
+  the difference is −1,449.6488 s, within the 1.5 s tolerance.
+  The one exclusion stands. It says nothing about which animal called.
+- **Two ways of linking clips.** Following
+  [#914](../theories/current/stereo-caller-label.md), order S19A
+  lines 2–219 by recording in order of first appearance, numeric
+  `Whale` and line. Pair with 1204–1422, skipping 1390. All 16
+  length candidates agree. [#1011](s07-join-audit/README.md)
+  warns about other sample rates. Its [catalogue](s07-join-audit/clip-rows.csv)
+  links control 1219 to `DominicaCodas.csv` line 4945, the ID on
+  S19A line 28. None of the 16 candidate rows has a matching ID
+  in that catalogue of calls up to ten clicks long. All twelve files
+  inspected here are 120 kHz stereo. Agreement on order cannot verify
+  a recording clock or rescue the failed control.
+- **Shared audio.** Six of the seven provisional clips (1204, 1205,
+  1224, 1226, 1227, 1228) are among the 18 forecasts in
+  [#619](../theories/current/post-ending-audio.md). That test found
+  no qualifying continuation after the annotated **last click**.
+  Here we asked about clicks **inside** the annotation, after its
+  first long gap from click nine. These analyses reuse one encounter.
+  [#1318](https://github.com/DenisSergeevitch/whales2human/pull/1318)
+  tests counting with known crop boundaries on 20 different clips
+  from the same tag and date.
+
 ## Reproduce
 
 Keep data outside the checkout. Use [Sharma et al., S01](../SOURCES.md#s01-dominica-dialogues)
