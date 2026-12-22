@@ -32576,6 +32576,19 @@ and next-calendar-day outcome for the current companion.
 
 [Source check and replay](ornament-agreement.md) · [Plan and known evidence](ornament-agreement-plan.md). Of 407 S01 candidate links between recordings, 11 have either ornament flag positive and seven disagree. All five unequal-count disputes admit a timing match at 2 ms only with interior omissions. One equal-count dispute survives matching the caller's count sequence and local role pattern.
 
+## hawaii-two-voices
+
+[T-311](../theories/failed/hawaii-two-voices.md) screens 23 [S08](../SOURCES.md#s08-hawaiian-array) minutes for two simultaneous regular sonar trains. Download the 23 FLAC files named in [hawaii-two-voices.sha256](hawaii-two-voices.sha256) from the public NOAA bucket (folders `1705_FLAC` and `1706_FLAC` of `noaa-pifsc-bioacoustic`, about 4.3 GB) into `$D/S08/audio`. Needs `numpy`, `scipy` and `soundfile`. The script checks every hash and runs about 8 minutes.
+
+```sh
+for f in $(grep -v '^#' experiments/hawaii-two-voices.sha256 | awk '{print $2}'); do
+  curl -fLsS -o "$D/S08/audio/$f" "https://storage.googleapis.com/noaa-pifsc-bioacoustic/${f%%_*}_FLAC/$f"
+done
+python3 -I experiments/hawaii_two_voices.py "$D/S08/audio"
+```
+
+Expect `strict: minutes with >=2 simultaneous trains 0/23; of those beating shuffles at p<=0.05 0; planted train found 19/23` and `relaxed: minutes with >=2 simultaneous trains 5/23; of those beating shuffles at p<=0.05 0; planted train found 22/23`. The count in brackets on each line is the number of trains at any time in the minute. The full output is in [hawaii-two-voices-output.txt](hawaii-two-voices-output.txt).
+
 ## T-1280 · Repeat dose
 
 [T-1280](../theories/failed/repeat-dose.md) follows its [frozen plan](repeat-dose-plan.md). Input: Assayag et al.'s
@@ -37139,3 +37152,33 @@ The scorer checks all three SHA-256 values. Python 3.12, numpy 2.2.6, rdata 0.11
 ```
 
 Each takes about a minute. Expect 185 hunts, +0.24, p .0852 and `not supported`. The recount gives +0.2434.
+
+## Pulse risk
+
+[Plan](pulse-risk-plan.md) · [Results](../theories/failed/pulse-risk.md)
+· [S08](../SOURCES.md#s08-hawaiian-array). Run from the repository root
+with D set to an empty external directory. Python 3.14.8 and libsndfile
+1.2.2 tested. The [manifest](pulse-risk.sha256) lists 6.49 GB in
+analysis order. No manual labels. For the October-only calculation
+read just the first nine manifest lines and add `--october` to the
+Python command.
+
+```sh
+python3 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0
+while read -r sha name; do
+  curl -fLsS --retry 3 "https://storage.googleapis.com/noaa-pifsc-bioacoustic/${name%%_*}_FLAC/$name" -o "$D/$name" || exit 1
+done < experiments/pulse-risk.sha256
+"$D/env/bin/python" -m experiments.pulse_risk "$D" --details
+```
+
+The script verifies the hashes. Expect 1,343 training forecasts,
+919 later with 232 misses. Of the 27 other files, two reuse August
+19 from #55 and one on September 1 has only three channels. Expect
+24 six-channel transfer files on 12 dates, 93 accepted marks and
+zero forecasts. The two reused files have zero accepted marks.
+Case fields are file, A and B ticks (10 µs), miss on phones 1 and 4,
+clear of masking and returned flags, 12 features in plan order and
+five probabilities (constant, Own, Context, Risk, mean replacement).
+Loss vectors follow those five with the mean rotation loss and
+Context and Risk on phone 4. Smaller is better.

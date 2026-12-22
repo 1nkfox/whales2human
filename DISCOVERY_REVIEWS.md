@@ -2011,6 +2011,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1198](https://github.com/DenisSergeevitch/whales2human/pull/1198). No discovery changed. [T-1198](theories/failed/coda-1198.md) The first-day tempo correction failed against unchanged historical medians. Reused catalogue labels give no independent listener evidence.
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #311](https://github.com/DenisSergeevitch/whales2human/pull/311). No discovery changed and the progress bar is unchanged. None of 23 screened [Hawaiian survey minutes](theories/failed/hawaii-two-voices.md) held two simultaneous regular sonar trains above chance. The one candidate minute reported first did not survive the overlap correction.*
+
 *Reviewed 2026-12-21 in [#959](https://github.com/DenisSergeevitch/whales2human/pull/959). No discovery changed. [T-959](theories/failed/matched-wearer.md) asked T-131's question with the tag wearer as the copied whale, against the wearer's own cycle. No difference was detected between its start rate after a copied and an uncopied reply (ratio 0.86, permutation p 0.58). Shuffled labels alone give 0.90. A placebo gave 0.81 (post hoc permutation p 0.72), consistent with shared repertoire. Wearer coverage on the S19A tags is undocumented, so this does not supply the coverage T-131 lacked. The prediction is retired for timing.*
 
 2026-12-22 · @weals-theater · [#1143](https://github.com/DenisSergeevitch/whales2human/pull/1143). No discovery changed. The [post hoc comparison in T-1143](theories/current/coda-1143.md#post-hoc-check-against-the-worksheet-interval) points to the ordinary next pulse of the same click. The worksheet cannot establish pulse identity ([T-615](theories/failed/raw-ipi.md)). No other caller or biological response is established.
@@ -2412,3 +2414,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1492](https://github.com/DenisSergeevitch/whales2human/pull/1492). No discovery changed. [A whale's own feeding](theories/failed/feed-and-stay.md) did not tell how much longer it stays down: +0.24 min per buzz, p .085, on 185 reused hunts, and +0.03 with depth and the first buzz held. No progress check moved.*
 
 *Reviewed 2026-12-22 in [#1553](https://github.com/DenisSergeevitch/whales2human/pull/1553). No discovery changed. The [feeding click order forecast](theories/failed/buzz-speed-change.md) raised speed-change error on both deciding deployments. A failed rule on reused tags leaves the listener stage unchanged.*
+
+*Reviewed 2026-12-20 in [PR #241](https://github.com/DenisSergeevitch/whales2human/pull/241). No discovery changed. The [irregularity warning](theories/failed/pulse-risk.md) increased error within one encounter. No two eligible paths on 12 testable transfer dates after separating August 19 reuse and excluding a three-channel recording.*
+
