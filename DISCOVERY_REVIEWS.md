@@ -8,6 +8,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#203](https://github.com/DenisSergeevitch/whales2human/pull/203). No discovery changed. The [clan-mixture check](discoveries/galapagos-clan-mixture.md) reports TV 0.141 at the seven-clan likelihood fit and 0.113 when TV is minimized directly. The date interval keeps S02 fixed, and the multinomial p-value treats calls as independent. The comparison concerns these seven empirical distributions.*
 
+*Reviewed 2026-12-21 in [#229](https://github.com/DenisSergeevitch/whales2human/pull/229). No discovery changed. The [S03 subset fits](discoveries/s03-misfit-diagnosis.md) give TV 0.179 on 374 classified codas and TV 0.110 on 313 unclassified codas, with overlapping bootstrap intervals. Separate fits do not partition the pooled error or establish its cause.*
+
 *Reviewed 2026-12-20 in [PR 149](https://github.com/DenisSergeevitch/whales2human/pull/149). No discovery changed. The [T03 follow-up check](theories/current/endings.md#first-check-on-existing-annotations) found no early same-label resumption after W01 endings, the [floor comparison](theories/current/endings.md#second-check-withdrawn-birth-encounter-labels-are-not-callers) was withdrawn because S05 labels are reproduced by overlap order, and the [W01 rescore](theories/current/endings.md#third-check-w01-on-the-birth-encounter-without-quick-same-layer-follow-ups) kept the birth result under an end-only sensitivity.*
 
 *Reviewed 2026-12-20 in [#306](https://github.com/DenisSergeevitch/whales2human/pull/306). No discovery changed. The [order-preserving check](discoveries/closing-gap-order.md) uses existing annotations and does not resolve the boundary explanation.*
@@ -343,5 +345,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#182](https://github.com/DenisSergeevitch/whales2human/pull/182). No discovery changed. The [caller classifier](theories/failed/acoustic-id.md) issued 21 names on later dates and all were wrong.*
 
 *Reviewed 2026-12-20 in [#190](https://github.com/DenisSergeevitch/whales2human/pull/190). No discovery changed. [Early renewal](theories/current/renew.md) occurred in 33 buzzes, none among 40 forecast targets.*
+
+*Reviewed 2026-12-20 in [#283](https://github.com/DenisSergeevitch/whales2human/pull/283). No discovery changed. The [overlap search](theories/failed/overlap-pulse.md) missed seven of 15 marked continuations on May 20. An empty single-channel search cannot establish a true ending.*
+
+*Reviewed 2026-12-20 in [#287](https://github.com/DenisSergeevitch/whales2human/pull/287). No discovery changed. [Click speed and tilt](theories/current/young-tilt.md) increased error on both young recipients. Only two juvenile calls cleared the source checks.*
 
 *Reviewed 2026-12-20 in [#345](https://github.com/DenisSergeevitch/whales2human/pull/345), author @antonakulov. No discovery changed. The [S58B vowel depth and S82R URN audit](theories/current/ship-noise-vowel-audit.md) documents a depth transition of a/i vowels strictly within 1+1+3 across both development dates (169/446 shallow to 164/171 deep, p = 5.52e-45), already-scored later dates (0/30 to 24/26, p = 7.46e-14), and excluding sw061b (166/352 to 65/71, p = 3.70e-13; 78.4% pooled / 83.4% equal-date 12-date LODO CV accuracy), severe depth/speed confounding of S82R URN labels (82.7 vs 15.9 m; 1.077 vs 0.253 m/s), 51 BOTH_1 vs 50 distinct cross-tag URN splits, and 1-hour TagOnTime offsets on sw078a/c and sw090a/b.*
