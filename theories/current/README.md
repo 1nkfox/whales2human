@@ -9,6 +9,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
 | [T-1137 · First vertical burst](first-burst.md) | Check whether the nearer companion moves first with independently timed direct arrivals. |
+| [T-1152 · ADEON onsets](adeon-onsets.md) · @weals-theater [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) | Additional independent dates with stable paired directions and continuous coverage after a speed-up. Only two exposed outcomes could be scored. |
 | [T-525 · Sustained roll](side-roll.md) | New paired recordings with both opening rhythms and enough banks from near level. |
 | [T-528 Rapid repeats](doublets.md) | New paired deployments with enough prior clusters on each date. |
 | [T-667 · Long pauses and speaker credits](long-gap-support.md) | Localize both callers around a 4–8 s gap. None of the ten cases from [#551](https://github.com/DenisSergeevitch/whales2human/pull/551) has reciprocal wearer credits on two tags. |
@@ -283,6 +284,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1162 · Does a deep buzz predict revisiting B’s older feeding layer?](coda-1162.md) | Use new pairs with verified arrivals, observed returns and no-cue controls at comparable depths. |
 | [T-920 · Prefix and timing type](prefix-order.md) | Independently localized revisits with personal transition histories before changes of type. |
 | [T-947 · Third-gap thresholds](threshold-transfer.md) | Median crossing helped earlier pooled forecasts. The 58 additions were inconclusive. Test on independent dates with competing voices assigned. |
+| [T-1150 · Array sensitivity to angular alignment](coda-1150.md) | Freeze the search step and thresholds on a separate calibration pass. Test paired sources at independently surveyed bearings with measured receiver positions and timing errors. |
 | [T-972 · Rounding May sound](sound-grid.md) | Zero to 20 later matches on 491 waveform-linked calls. Test independently identified direct arrivals on fresh dates. |
 | [T-975 · Rounding and order](round-order.md) | On mixed-precision data nine passed, two stayed open and six failed. With fractional precision the split was 11/4/2. Check tied ranks separately from strict reversals on new recordings. |
 | [T-981 · Fourth click on May peaks](peak-returns.md) | All 16 end-gate returns on 23 May agree under two peak methods. Adding the median flag still loses. Check fresh dates with per-click pulses and spectral labels. |
@@ -290,6 +292,8 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · May arrival order](may-arrival-order.md) | Check the 20.575 ms gap in sw143a clip 8 with independent direct-path times and caller assignments. |
 | [T-1145 · Faster and smaller periodic movements](coda-1145.md) | Check cycles against independently marked fluke strokes, continuous audio and stable mount calibration on new paired dives. |
 | [T-992 · Missing cue bounds](cue-envelope.md) | Even the best flag assignment on all 16 May 23 returns scores .016176 vs .014887 for timing. Five unmeasured cues remain unresolved. Seek role-linked per-click labels and pulses on fresh dates. |
+| [T-1143 · What predicts the late peak](coda-1143.md) | On independent synchronized recordings, compare the late peak with blind marks of the next pulse of the same click and with the predicted delay of a reflected path. |
+| [T-1196 · Which direct switches happen during the wait?](coda-1196.md) | On new pairs use independent arrival bounds, one warning per train and equal observation times before and after arrival. |
 | [T-994 · Hidden position](hidden-position.md) | Twelve smoothness rules passed a synthetic omission screen. At click 2, highlighted after scoring, 15/17 CETI23 losses and 17/17 S05 losses survive each single file or segment omission, including [after filtering repeats](hidden-position.md#sensitivity-to-repeated-locations). Compare with blind audio labels. |
 | [T-1142 · Two files on one date or two](coda-1142.md) | In independent deployments match observation duration and compare equally frequent forms with different earlier concentration. |
 | [T-1004 · Excluded wearers and units](role-holdout.md) | Delay loses to the training median. Holding out units gives −.0019 over history on all trials and +.0104 on agreeing annotations. Median improves over history, but only four dates vary jointly. Need new linked calls and labels. |
