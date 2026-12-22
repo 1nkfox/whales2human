@@ -163,6 +163,14 @@ audio without seeing the pause field, then test on new deployments.
 
 ## Reproduce
 
+Source ledger for [#1116](https://github.com/DenisSergeevitch/whales2human/pull/1116):
+[2005 times](../SOURCES.md#s95t-norway-deployment-clocks),
+[2017 times](../SOURCES.md#s101t-paired-tag-times),
+[clock comparison](../SOURCES.md#s101c-clock-comparison),
+[buzz tables](../SOURCES.md#s101b-buzz-tables),
+[minute records](../SOURCES.md#s148m-norwegian-minute-records) and
+[regular trains](../SOURCES.md#s299r-regular-search-trains).
+
 Use the [S101B and S148M files, clocks and credits](buzz-clock-order.md#reproduce).
 Set `D` to the external directory containing the three source folders.
 The replay used Python 3.14.11, NumPy 2.5.5 and rdata 1.1.0.
