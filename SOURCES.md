@@ -1410,6 +1410,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @TeaOwl [#312](https://github.com/DenisSergeevitch/whales2human/pull/312) | [T-312 Zero pauses](theories/failed/zero-pause.md) | [S101B](#s101b-buzz-tables), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison), [S299R](#s299r-regular-search-trains). Reuse btab and Table 2, paired windows and reported origins. Match buzz ends to regular marks on 15 tags and score rate changes on two July pairs. |
 | 2026-12-20 | @Anarh2404 · [#348](https://github.com/DenisSergeevitch/whales2human/pull/348) | [T03 / #348](theories/current/closing-voice.md) | Reuse [S19A](#s19a-retagged-deployment) at `aab40e2`, all 23 tag streams: the W01 opening and trigger on the retagged rows, the per-click `IPI1…IPIn` columns as the voice cue, `Focal`, `Whale`, `Name` and `codaNUM2018`. Reuse the [S01](#s01-dominica-dialogues) dialogue CSV at `7228c8e` only to recover the S01 recording labels: 3,747 retagged rows are matched by exact start time so that voices are grouped per S01 recording, because the retagged REC `sw061b00` pools three of them. Seven development dates carry the verdict; six spent dates and `sw103a` are sensitivity. Also fetched all 1,501 [S07](#s07-wham-clips) clips at `a2e5d6d` (digest verified) and failed to locate the events' audio by click pattern; the [S07 join](theories/current/caller-audio.md#which-public-audio-can-be-joined-to-labels) of #748 shows that clips 1204–1422 hold 13 focal events and line 52, which were not measured. No audio, source rows or measurements redistributed. |
 | 2026-12-21 | @TeaOwl [#360](https://github.com/DenisSergeevitch/whales2human/pull/360) | [T-360 Joint search](theories/failed/joint-search.md) | [S299R](#s299r-regular-search-trains), [S101T](#s101t-paired-tag-times), [S101C](#s101c-clock-comparison). Reuse [#299](https://github.com/DenisSergeevitch/whales2human/pull/299) paired intervals and clocks to compare switches with ongoing regular trains. |
+| 2026-12-21 | @TeaOwl [#367](https://github.com/DenisSergeevitch/whales2human/pull/367) | [T-367 Stroke halving](theories/current/halving.md) | [S160W](#s160w-norway-2019-paired-tags), [S164F](#s164f-double-deployments). Reuse [#164](https://github.com/DenisSergeevitch/whales2human/pull/164) device assignments and minutes for paired stroke forecasts and a separate instrument agreement check. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -3027,6 +3028,12 @@ For [#181](https://github.com/DenisSergeevitch/whales2human/pull/181), credit th
   Use mtab datetime, ind, depth_first, BUZZ_pres and fluken with
   fitBool_baseline for 241a/b, 244a, 245a, 255b/c and 259a/b.
   Also checked the GMT setting in Supplementary_code.R.
+
+For [#367](https://github.com/DenisSergeevitch/whales2human/pull/367) credit the original study team for stroke detection.
+  Use mtab datetime, ind, depth_first, BUZZ_pres, fluken and
+  fitBool_baseline on 241a/b, 244a, 245a, 255b/c and 259a/b.
+  Check depth and stroke counts on 248a/b and 250a/b in all phases
+  using the assignments in [S164F](#s164f-double-deployments).
 
 ## S368P Buzz direction comparison
 
