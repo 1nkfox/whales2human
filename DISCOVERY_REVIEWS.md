@@ -2691,4 +2691,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @loglapa in [#1611](https://github.com/DenisSergeevitch/whales2human/pull/1611).* No discovery changed. [T-1611](theories/failed/received-dive.md) lost to elapsed travel time on one previously inspected dive. No progress check passed.
 
-2026-12-22 · [#1741](https://github.com/DenisSergeevitch/whales2human/pull/1741) · No discovery changed. [T-1741](theories/current/count-surprise.md) missed the gain target on reused dates. A positive mismatch warning received zero weight in every fold. No listener check passed.
+2026-12-22 · [#1741](https://github.com/DenisSergeevitch/whales2human/pull/1741) · No discovery changed. [T-1741](theories/current/count-surprise.md) missed the gain target on reused dates. The [reverse test](theories/current/count-repeat-transfer.md) missed its movement and matched-count guards. Neither direction passed a listener check.

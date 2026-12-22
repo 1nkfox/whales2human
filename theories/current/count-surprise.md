@@ -10,6 +10,10 @@ inconclusive under the [original rule](https://github.com/sotnik000/whales2human
 @sotnik000 with Codex · 2026-12-22 · [#1741](https://github.com/DenisSergeevitch/whales2human/pull/1741)
 · [Shared rhythm](shared-rhythm.md) · [Replay](../../experiments/README.md#opening-mismatch-and-count-change)
 
+**Follow-up.** [The opposite prediction on later recordings](count-repeat-transfer.md)
+improved forecasts on two 2018 dates but did not clear the movement
+comparison or the within-count checks. The original results below stand.
+
 ## What could the second click tell us?
 
 B makes a call. A starts the next one. At A's second click, compare its
