@@ -8453,6 +8453,40 @@ motion scores and direct B lookup. Truncating each REC at B3 preserved
 all 966 eligibility decisions and the selected prefix features. These
 are computation checks on the same dates.
 
+## Returning partner and pair partitions
+
+[T02 / #1086](../theories/failed/returning-partner.md) tests whether the
+first three clicks tell us to change a prediction of the next marked
+role. Read [S19A](../SOURCES.md#s19a-retagged-deployment), Python 3.11+
+standard library. Run from the checkout root. Keep the CSV outside it.
+
+```sh
+D="$HOME/whales2human-inputs/S19A"
+mkdir -p "$D"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retag.csv"
+python3 -I experiments/returning_partner.py "$D/retag.csv" --cases
+python3 -I experiments/returning_partner_check.py "$D/retag.csv"
+python3 -I experiments/pair_partitions.py "$D/retag.csv" --cases
+python3 -I experiments/check_pair_partitions.py
+```
+
+The [plan](returning-partner-plan.md) was fixed locally before scoring
+and mirrored publicly afterwards. [Frequency controls](returning-partner-checks.md)
+and the simple order alternative followed the original scores. The
+[additional plan](pair-partitions-plan.md) separates earlier counts
+from the publicly specified tests and subsequent checks.
+
+Expect 103/144 vs 111 for the previous follower, and 1/3 vs 2 on replay.
+The second command uses [a separate implementation](returning_partner_audit.py)
+to verify all 147 choices. Both readers check the original digest.
+The third command gives 104/209 vs 89.01 expected adjacent repeats in
+mixed chains, with only two dates contributing. Four of 15 windows have
+a unique alternating partition, one of six after dropping shared rows.
+It prints the source rows, local labels, number of fits, exact control
+numerator and denominator, disjoint flag and pulse check. The fourth
+command checks all 2,520 four-role orders against a second enumeration.
+No manual matches or fitted quantities.
+
 ## Third role after two starts
 
 [T-51](../theories/failed/thirdvoice.md) · [Plan](thirdvoice-plan.md) ·
