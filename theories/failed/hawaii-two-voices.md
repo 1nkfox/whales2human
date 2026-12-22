@@ -30,11 +30,24 @@ The NOAA [detection workbook](../../SOURCES.md#s08-hawaiian-array) (SHA-256 `ab8
 | strict | 0/23 | 0 | 1/23 | 19/23 |
 | relaxed | 5/23 | 0 | 9/23 | 22/23 |
 
+The [output for each minute](../../experiments/hawaii-two-voices-output.txt) gives the counts, shuffled mean, p and planted result behind these totals. It is the unedited output of a full rerun on 2026-12-22, and all four totals match. The strict screen missed the planted train on 15 July 15:57, 24 July 01:26, 23 August 18:31 and 19 September 00:51. The relaxed screen missed it only on 19 September.
+
 The relaxed screen's simultaneous trains occur as often with shuffled bearings, so they are consistent with chance alignments of scattered clicks.
 
-**The former candidate is gone.** The frozen screen reported 19 July 2017 00:41:46 UTC (encounter 60). Its two strict clusters are not simultaneous: the run at 124° lasts from 37.0 to 39.2 s and the run at 112° from 45.9 to 47.2 s. Whether they come from one animal, two animals or a surface reflection is **unresolved**. The earlier report excluded a reflection because the click times had no constant offset. That was wrong, because the delay of a reflection can change with range and depth.
+**The former candidate is gone.** The frozen screen reported 19 July 2017 00:41:46 UTC (encounter 60). Its two strict clusters are not simultaneous: the run at 124° lasts from 37.0 to 39.2 s and the run at 112° from 45.9 to 47.2 s. [#313](https://github.com/DenisSergeevitch/whales2human/pull/313) by @vezmenov had already found the same two runs 6.7 s apart ([Hawaiian receiver check](hawaii-witness.md)). Whether they come from one animal, two animals or a surface reflection is **unresolved**. The earlier report excluded a reflection because the click times had no constant offset. That was wrong, because the delay of a reflection can change with range and depth.
 
 The control limits the conclusion. It inserts one train at one bearing (50°), one period and the median click level, and it does not measure the miss rate for quieter or irregular trains, or for bearings close to another train. A minute without two trains does not show that a whale was alone. In the pilot minute of 23 July, the front triplet confirmed the bearing of only the loudest train (about 125°). Weaker clicks near 90–100° were masked by tow noise on the front phones.
+
+## Distances
+
+The NOAA workbook gives the first distance and the beam distance from the ship's trackline, both from crossed bearings. We keep its detection numbers.
+
+- **First distance** is listed for 15 of the 21 detections and runs from 0.7 to 28 km. Only detection 392 (26 November) is closer than 6 km, at 700 m.
+- **Beam distance** is listed for 13 and runs from 0.37 to 27.5 km. Detection 392 is again the closest, at 370 m, followed by 79 (23 July) at 1.1 km and 181 (28 September) at 4.1 km.
+- **No distance at all** for six: 35 (14 July), 45 (15 July), 58 (18 July), 90 (24 July), 187 (23 August, 18:31 minute) and 304 (6 November).
+- **No beam distance** for two more: 60 (19 July, 00:41 minute) and 293 (19 September).
+
+An earlier version gave the range as 6–30 km. That was wrong.
 
 ## Corrected after review
 
@@ -51,7 +64,7 @@ Changed on 2026-12-22 after the outcomes were known. The [first report and code]
 
 ## What would change this
 
-- Closer, slower approaches (focal follows) or a fixed or drifting array instead of a survey line at 6–30 km.
+- Closer, slower approaches (focal follows) or a fixed or drifting array instead of a survey line, where the whales were usually kilometres away (see [Distances](#distances)).
 - A detector with a validated miss rate per bearing and level, so that silence at a bearing can be told from a missed train.
 - A path or waveform check that can recognize a reflection with a changing delay, before two bearings are called two whales.
 
