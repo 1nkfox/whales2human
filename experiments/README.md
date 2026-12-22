@@ -18283,3 +18283,27 @@ checks, or 818/1,633 at the larger margin. Neither one-minute shift
 passes any original window. The independent script checks all 1,742
 margins, decisions and shift diagnostics.
 
+## Opening tempo at equal catalogue spacing
+
+[T-797 plan](footprint-plan.md) · [Report](../theories/current/footprint.md).
+Set `$F` to the OSF [Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas)
+file `pacific_coda_data.csv` in its original order. Use a fresh private
+directory `$D` outside the checkout. Both scripts check SHA-256. Use
+Python 3.11+ and NumPy, tested with 3.14.6 and 2.5.5.
+
+```sh
+python3 -IB experiments/footprint.py "$F" --details "$D/footprint.tsv"
+python3 -IB experiments/footprint_check.py "$F" "$D/footprint.tsv"
+```
+
+Expect an initial difference .039745 on 30 dates, followed by
+545 triples on 27 dates. Same-site and other-site errors are
+.111340 and .134265. The separate checker directly enumerates
+the original pairs and verifies all matching indices, dates and
+errors by looking for midpoints. No coordinates are output.
+The location checks print one mixed-label cell among 110 with no mixed
+GAL status, zero mixed triples and zero changed centers. Expect 41 cells
+on 14 dates (.037897) in the original outside-GAL screen. Both scripts
+give 252 triples on 13 dates (.033793, 11 wins) after checking all three
+calls. Use a fresh details path for each run.
+

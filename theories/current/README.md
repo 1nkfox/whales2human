@@ -148,5 +148,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-790 · Rounding neighboring gaps](tempoalias.md) | Use independently timed raw clicks and compare openings closely matched on total duration with a separate timing-error model. |
 | [T-791 · Editing swapped intervals](arrows.md) | Blindly audit an independently annotated sample for actual transpositions before estimating any benefit from edits. |
 | [T-795 · Regular clicks around one buzz](split-budget.md) | Check the forced minimum on both sides against independently annotated regular intervals on another tag. |
+| [T-797 · Same-site opening tempo](footprint.md) | Separate same-site recordings by actual session, recorder and independently identified caller. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
