@@ -1199,3 +1199,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1035](https://github.com/DenisSergeevitch/whales2human/pull/1035). No discovery changed. [T-1035](theories/current/pair-span.md) repartitions existing comparisons without changing W01 or identifying new calls.*
 
+*Reviewed 2026-12-21 in [#1036](https://github.com/DenisSergeevitch/whales2human/pull/1036). No discovery changed. [T-1036](theories/current/sign-ceiling.md) tests a statistical protocol on synthetic panels and three previously reported magnitudes. No new recipient evidence.*
+
