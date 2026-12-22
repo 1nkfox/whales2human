@@ -1,10 +1,10 @@
-# T-1773 · The heart of a sleeping sperm whale, seen in its tag
+# T-1773 · The heart of a sperm whale at rest and gliding, seen in its tag
 
-**Every sleeping whale we could look at carries a beat of 11 to 16 a minute, and it behaves like a heart.** It is there in all 28 rests of seven tags that were kept apart, by a method built on an eighth tag. Each beat pushes the body by about a thousandth of g, in a shape that repeats. Two whales that sleep side by side at the same moment beat at different rates. The beat is not in the water pressure, not in the compass of the tag, and it does not run on at that rate when the whale is awake. A paper of 2026 calls the heart rate of diving sperm whales unknown. We found no earlier measurement. **This is indirect.** It is a push on the skin and no electrocardiogram, on five whales, by one method on one kind of tag.
+**Every sleeping whale we could look at carries a beat of 11 to 16 a minute, and it behaves like a heart.** It is there in all 28 rests of seven tags that were kept apart, by a method built on an eighth tag. Each beat pushes the body by about a thousandth of g, in a shape that repeats. Two whales that sleep side by side at the same moment beat at different rates. The beat is not in the water pressure, not in the compass of the tag, and it does not run on at that rate when the whale is awake. A paper of 2026 calls the heart rate of diving sperm whales unknown. We found no earlier measurement. **The same tags show no beat once they have come off the whale** (2 of 89 windows). It is there again in 22 of 27 silent glides up from 130 to 520 m, about 11 a minute at depth and 14 to 15 near the surface. **This is indirect.** It is a push on the skin and no electrocardiogram, on eight whales, by one method on one kind of tag.
 
 ![Push on the body in 40 s of a rest, and the rate of every rest by tag](../../experiments/sleeping-heart/results/heart.png)
 
-2026-12-23 · planned on held-out tags · @boris-timofeenko · [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773) · follows [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Plan](../../experiments/sleeping-heart/plan.md) in [420b947](https://github.com/boris-timofeenko/whales2human/commit/420b9474f11f9ee1207f3b4398e4eeb3ba92a4a6), after one tag and before the other seven were looked at · [Output](../../experiments/sleeping-heart/results/)
+2026-12-23 · planned on held-out tags · @boris-timofeenko · [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773) · follows [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Plan](../../experiments/sleeping-heart/plan.md) in [420b947](https://github.com/boris-timofeenko/whales2human/commit/420b9474f11f9ee1207f3b4398e4eeb3ba92a4a6), after one tag and before the other seven were looked at, [second plan](../../experiments/sleeping-heart/plan-2.md) in [1bc83e7](https://github.com/boris-timofeenko/whales2human/commit/1bc83e777a76f2870e129cf99e4b42fde4956e64), before a beat was looked for off the whale or in glides · [Output](../../experiments/sleeping-heart/results/)
 
 ## Why look
 
@@ -36,7 +36,7 @@ The plan asked for 1, 3 and 4 and one of 2 and 5 to speak of a heartbeat. That i
 | 090a, 31 March 2015 | PINCHY | 5 | 13.9 to 14.9 |
 | 100a, 10 April 2015 | LAIUS | 6 | 14.5 to 16.3 |
 
-**Eight tags are five whales.** Four of them are new against the first tag. The rate of one whale changes from day to day: FORK has 11, 12 and 13.
+**These eight tags are five whales.** Four of them are new against the first tag. The rate of one whale changes from day to day: FORK has 11, 12 and 13.
 
 ## Trying to break it
 
@@ -47,9 +47,42 @@ The plan asked for 1, 3 and 4 and one of 2 and 5 to speak of a heartbeat. That i
 
 **Size.** In mammals larger bodies have slower hearts. The spacing of pulses in clicks tells the size of a sperm whale. The largest of the five, NALGENE (3.9 ms), has the slowest beat, 10.9, the smallest, LAIUS (3.2 ms), the fastest, 15.7. The rank correlation is −.70. With five whales that is a hint (p = .19).
 
+## The same tags without a whale
+
+At the end of most records the tag has come off and floats up for 13 to 43 minutes, upright and nearly still. That is the same electronics in the same sea with no whale. A second plan asked for a beat in at most 15% of such windows of 4 minutes.
+
+| | With a beat |
+| --- | ---: |
+| Asleep, rests of the first plan | 28 of 28 |
+| **Off the whale, 13 tags** | **2 of 89 windows** |
+| Off the whale, second program | 2 of 68 windows |
+
+On the three tags that recorded a sleep and a rise without the whale, none of 25 windows keeps the rate of the sleep. **So the beat belongs to the whale.** Both exceptions are on one tag, 106b. The plan says 12 tags, the program found 13.
+
+## Gliding up from the deep
+
+Whales sometimes rise for minutes without a stroke and without a click. We found 27 such glides on seven tags, at 1.2 to 1.6 m/s.
+
+- **The beat is there in 22 of 27** (the plan asked for half). It is not only a thing of sleep.
+- **Is it the same push?** On FORK's three tags the push in glides is more like that of the same tag asleep (r .48) than like those of other tags (.35), but p = .066 misses the limit of .05. Not shown.
+
+Looked at afterwards, in pieces of a minute: **the heart is slower at depth.**
+
+| Depth | Beats a minute, mean of tags | Tags |
+| --- | ---: | ---: |
+| below 400 m | 11.2 | 7 |
+| 300 to 400 m | 11.4 | 6 |
+| 200 to 300 m | 12.6 | 5 |
+| 100 to 200 m | 13.7 | 5 |
+| above 100 m | 15.4 | 3 |
+
+In all 14 glides that are long enough, the upper third is faster than the lower, 13.8 against 10.9 on average. The rate falls by 7% for each 100 m deeper, in 6 of 7 tags (p = .047 by sign flips over tags). Many divers speed up their heart before they reach the surface. That a sperm whale does so was to be expected and is one more sign that this is a heart. It is an exploration on the same glides.
+
+Seven tags are four whales here: FORK, TBB, SALLY and SAM. With the sleepers that makes eight.
+
 ## What it means
 
-- A female or young sperm whale asleep at 10 to 20 m, holding its breath, beats at 11 to 16 a minute. The guess of 6 was for deep dives and larger males. The two do not contradict each other.
+- A female or young sperm whale asleep at 10 to 20 m, holding its breath, beats at 11 to 16 a minute, and one that glides up from below 400 m at about 11. The lowest minute was 9. The guess of 6 for dives is not reached here. Our whales are smaller than males, and the bottom of the dive itself cannot be read, because the whale strokes and clicks there.
 - **It can be measured from tags that exist.** Old records of resting whales may hold more hearts. Faster sampling than 10 a second should show them better.
 - For this project: the movement of a resting whale is not silence. Small regular pushes of 1 mg are its own body. Tests that look for a reaction in the accelerometer must reckon with them.
 
@@ -57,15 +90,16 @@ The plan asked for 1, 3 and 4 and one of 2 and 5 to speak of a heartbeat. That i
 
 1. Tags of other teams, on resting sperm whales, by the program as it stands: a beat between 8 and 20 a minute in 80% of rests of 500 s.
 2. An electrode and an accelerometer on one whale. Only that would prove it.
-3. The heart in a deep dive, during the still glides on the way down. If it falls to about 6, the guess of 2026 was right.
+3. Faster near the surface: on new glides of 4 minutes or more the upper third should beat faster than the lower in four of five.
 
 ## Limits
 
-- Indirect, five whales, one place, one kind of tag, 10 samples a second. What the heart does faster than 4.6 times a second is lost.
+- Indirect, eight whales, one place, one kind of tag, 10 samples a second. What the heart does faster than 4.6 times a second is lost.
 - The rests were chosen by posture. Whether the whales sleep is not measured.
 - The rule of the peak and the test of shape were changed on the first tag, before the others were opened. The plan says so.
+- In glides a stroke or a swing of the body could make a rhythm too. Glides were chosen by a small sway, not by eye.
 - We searched for earlier measurements and found popular pages without a source. Old whaling or stranding records may hold one that we missed.
 
 ## Credit
 
-Tags and movement data: Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen, [S06](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0. Names of whales and pulse intervals: [S19A](../../SOURCES.md#s19a-retagged-deployment). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Tags and movement data: Jacobs, Gero, Malinka, Tønnesen, Beedholm, DeRuiter and Madsen, [S06](../../SOURCES.md#s06-depth-and-posture), CC BY 4.0. Names of whales and pulse intervals: [S19A](../../SOURCES.md#s19a-retagged-deployment). Click times, to find silent glides: [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
