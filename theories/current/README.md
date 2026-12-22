@@ -222,6 +222,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-678 · Sparring clock resolution](sparring-clock.md) | Both plots are too coarse for a robust switch within 50 ms. Test the next track and delayed long gaps on validated times. |
 | [T02 · Two return clocks](phase-clock.md) | Check power on new, independently assigned pairs with divergent periods before scoring starts. |
 | [T-840 · Two model flags](type-flags.md) | Confidence tracked type agreement within files. Removing flagged training calls lost to a count-matched control. Test with independent labels. |
+| [T-1130 · Gap length and within-day spread](coda-1130.md) | Use independently identified whales, separate stereo click times and repeated dates to separate timing error from within-form variation. |
 | [T-845 · Hellenic samples](hellenic-budget.md) | Compare equal-time sampling on new groups with a frozen type dictionary. |
 | [T-854 · Spacing reference dates](week-apart.md) | Match field effort and independently identify participants across days. |
 | [T-1128 · Rare forms and the next week’s yield](coda-1128.md) | Use new surveys with multiple days in each week and sample independently timed recording blocks in more areas. |
