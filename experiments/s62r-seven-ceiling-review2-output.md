@@ -4,6 +4,8 @@
 
 Section C counts, per click count and side, the rows with at least one match and, of those, the rows with a match at 0.85–1.15 times the adjacent gap (the last gap after the end, the first gap before the start). "If spread evenly" is the expected number of such rows if each row's matches fell uniformly over its window. Section E repeats the scorer's bootstrap (seed 20261222, 10,000 draws) with other group labels; with other labels the random draws differ, so the first line reproduces the scorer exactly and the others are Monte Carlo estimates of the same kind. Section F treats two kept rows in one sheet that list four or more of the same click times (within 2 ms) as one coda annotated twice.
 
+*Replaced post hoc after a third review:* section E's second grouping is labelled "documented day", but only 205 and 225 are dated; 221–224 join by file number and 213 is left out. Its third grouping ("203..205, 213 and 221..225 as one day (inferred dates)", 69 of 92 sevens) puts 203, 203b and 203c on 13 March, against their file numbers: S120 dates their neighbours 202 and 204 to 11 March. The grouping by file number (205, 213 and 221..225 together, 203 files apart) is in [the third-review output](s62r-seven-ceiling-review3-output.md), section H. The lines below are left as printed.
+
 ```text
 $ python3 -I experiments/s62r_seven_ceiling_review2.py "$D/S62R" "$D/S62R/wav" "$D/S01/DominicaCodas.csv"
 A. rows in the 33 sheets: 1184; by click count {3: 2, 4: 164, 5: 730, 6: 120, 7: 162, 9: 5, 10: 1}; rows with >= 9 clicks 6
