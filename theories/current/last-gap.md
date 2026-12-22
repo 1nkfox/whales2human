@@ -55,7 +55,7 @@ Inside a date the last gap varies by 11% in the Mediterranean and 7% in the Paci
 - In those Dominica calls, a test of the ending as a signal should first remove the caller's previous ending. Otherwise a run of calls by one whale looks like many independent cues.
 - Two whales with the same opening speed are weak evidence of copying, because whales in one recording share it anyway.
 
-**Next decisive test.** Slow endings of identified callers. That needs a collection with this call type and known callers, which none of the three used here is. For the Dominica calls, [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404) asks whether the ending changes with events.
+**Next decisive test.** Slow endings of identified callers. That needs a collection with this call type and known callers, which none of the three used here is. The [historical Dominica screen](slow-ending-caller.md) found zero slow endings among 51 adequately sampled date groups of the same unit, coda type and click count. For the Dominica calls, [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404) asks whether the ending changes with events.
 
 ## Limits
 
