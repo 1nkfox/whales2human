@@ -6758,6 +6758,17 @@ Expect 182a offset −282 s, 141/141 versus 21/141, and 186b
 classes and returns numeric seconds. The script checks the implied
 origin on every minute against the reported offsets.
 
+## T-253
+
+[Does the reply copy the caller's final slowdown?](../theories/failed/ending-following.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/ending_following.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/ending_following_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **+0.00091** (5/7 dates), p = 0.8262 (shuffle) and 0.9481 (rotation), verdict `INCONCLUSIVE`, and −0.00730 on the later dates. The [report](../theories/failed/ending-following.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## May waveform audit
 
 For [T03](../theories/current/may-boundaries.md) put the 27 May worksheets from [Other recordings](#other-recordings) and the [matching FLAC files](may-audio.sha256) from [S04](../SOURCES.md#s04-may-recordings) together under `$D/S04`. Use the same stems and skip the three duplicate excerpts. The script checks SHA-256. From the root with Python 3.14.8 run
