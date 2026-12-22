@@ -38787,6 +38787,38 @@ recomputes the first two errors and prints full speed 19.982872,
 full speed plus away 20.561536, always up 37.824262 and continuing
 direction 35.350297. Expect 24 unique substitute minutes.
 
+## T-1573 Listener choice
+
+[Question](../theories/failed/listener-choice.md) ·
+[Plan](listener-choice/plan.md) · [Bounds and controls](listener-choice/checks.md) ·
+[Replay](listener-choice/replay.py)
+
+Use the [T-505 staging instructions](#t-505-norwegian-pressure-time).
+Set `D` to the directory outside the checkout holding
+`S429C/clall.txt` at f35af43 and
+`S160W/Supplementary_data.Rdata` at 0a36e4c.
+Use a fresh environment. Tested on Python 3.12.3. From the project root, with
+assertions enabled, run
+
+```sh
+python3 -m pip install numpy==2.5.5 rdata==1.1.0 pandas==3.1.2
+python3 -IB experiments/listener-choice/selftest.py
+python3 -IB experiments/listener-choice/replay.py "$D"
+```
+
+No manual event selection or output files. Expect the T-505 POSIXct
+and POSIXt warnings. The replay runs synthetic checks, verifies
+[both digests](pressure-time.sha256) before parsing, reconstructs
+T-1372 and checks both assignments with later observations hidden.
+Expect 50 stretches, 2,050 pairs, 30 opening votes, 26 retained per
+direction, 52 verified issues and 136 conflicting choices. The printed
+letters name callers in stretch order. First compare the full-speed
+errors 19.982872 → 20.561536 m. The best of 2,372 lists under one
+clock gives 19.777616 → 16.417440 m. Of those lists, 53 reach the 2 m
+margin. None keeps A on stretch 33. With A there expect 20.008312 →
+18.663899 m. The extra direct-path check on 30–31 separates those
+53 into groups of 12 and 41. See the checks for all assumptions.
+
 ## Dive memory
 
 [Result](../theories/current/dive-memory.md) · [Plan](dive-memory/plan.md) · [Expected output](dive-memory/output.txt).
