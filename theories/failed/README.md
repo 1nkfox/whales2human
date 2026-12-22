@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1642 · A whale hunts on when a companion starts to click below](company-below.md) | Hunts were 1.25 min longer (p = .006), but long already before the clicks. The lead chosen after the score, few hunts ending just after them (20 against 28.7), was frozen and failed on four whales of another sea: 100 against 95.0, p = .70. | The new whales have no sound and shorter hunts. An effect of the first size would have been found in 97% of tries. |
 | [T-1404 · The ending of a call follows events](ending-change.md) | No reset or pull by another call (p .32 and .77). A link with the caller's own descent (p .0025) was not established once its earlier movement was removed (r +.09, −.08 to +.27). | Never score after minus before as a forecast. Control the state before the call. |
 | [T02 · Uneven openings and count repetition](irregular-count-repeat.md) | Error rose from .374125 to .378872 on 38 reused turns. | Inconclusive at this sample size. Verify callers, coverage and enough count changes across dates. |
 | [T-1542 · Choosing between recent paces](pace-bracket.md) | 46.11 ms error versus 35.98 repeating the latest gap. | Anonymous openings on 14 dates. |

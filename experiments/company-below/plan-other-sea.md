@@ -2,7 +2,7 @@
 
 Written on 2026-12-22, before any hunt of these whales was scored against a companion's. Claude (Opus 5.6) through Claude Code, for @kateryna-che.
 
-**The lead.** [T-1642](../../theories/current/company-below.md): in the 10 minutes after a companion's first click fewer hunts ended than the whale's own hunts predict (20 against 28.7), and in the 10 minutes before it the usual number (17 against 16.2). It was chosen after the score. The pairs left in the click table cannot test it: on the near ones with a clock about 3 ends are expected in the window that matters.
+**The lead.** [T-1642](../../theories/failed/company-below.md): in the 10 minutes after a companion's first click fewer hunts ended than the whale's own hunts predict (20 against 28.7), and in the 10 minutes before it the usual number (17 against 16.2). It was chosen after the score. The pairs left in the click table cannot test it: on the near ones with a clock about 3 ends are expected in the window that matters.
 
 **New whales.** Four sperm whales tagged in the Gulf of California on 27 March 2007, by Irvine, Mate, Palacios and Follett ([Movebank](https://doi.org/10.5441/001/1.rj857167), CC0). Three travelled within about 1 km of each other for two days, 4405843 stayed near for 14 hours. `dives.csv` is the table of their 252 deep dives made by @Danikanik in [#1540](https://github.com/DenisSergeevitch/whales2human/pull/1540). There is **no sound**. So this tests the timing, not hearing.
 
