@@ -2,7 +2,7 @@
 
 @weals-theater with OpenAI Codex · 2026-12-22 · [#812](https://github.com/DenisSergeevitch/whales2human/pull/812) · [Original plan](https://github.com/weals-theater/whales2human/blob/698caca2dbba91465382c984e7b9c553aa34c00c/experiments/ipisplit-plan.md) · [Replay](../../experiments/README.md#t-812-doubled-pulse-estimates)
 
-**Can one estimator resolve a two-to-one ambiguity between two others?** On 436 and 1,620 C/A doubles, folding A toward C yielded phase errors of .7934 and .6454 ms against .7948 and .6406 ms for C alone. None of the four tests cleared both periods.
+**Can one estimator resolve a two-to-one ambiguity between two others?** Doubles were less frequent than under shifts in both periods. The vote missed its five-point margin and the repeat excess reached three points only in 2015–16. Retire H1, H2 and H4. The H3 comparison with C was uninformative because its early gain could not reach 5%.
 
 ## Scope and decisions
 
@@ -27,7 +27,20 @@ H1 compares P/A doubles with [1.75, 1.85], [2.15, 2.25] and all 31 nonzero shift
 | H3 absolute ms | 436 / 65 / 17 | .79338 vs A 1.98451, C .79478 | 1,620 / 123 / 34 | .64542 vs A 2.25868, C .64057 |
 | H4 repeat % | 420 / 68 / 16 | 7.012 vs 3.454 | 1,388 / 123 / 34 | 4.700 vs 3.516 |
 
-H1 needed +.5 percentage points over every rival. Against the shifted A, leave-date gains stayed negative at −.172 to −.014 and −.094 to −.007 points. H2 cleared 65% but missed +5 points either way. Against preceding C the omission ranges were −.293 to +5.189 and −1.449 to +.700 points. H3 improved on A by 60.02% and 71.42% but missed 5% against C, ranging −.059 to +.318% and −.868 to −.605% under omission. Only H4 cleared its +3 points in the early period. Omission gains were +1.107 to +3.903 and +.679 to +1.329 points.
+H1 needed +.5 percentage points over every rival. Against the shifted A, leave-date gains stayed negative at −.172 to −.014 and −.094 to −.007 points. H2 cleared 65% but missed +5 points either way. Against preceding C the omission ranges were −.293 to +5.189 and −1.449 to +.700 points. Only H4 cleared its +3 points in the early period. Omission gains were +1.107 to +3.903 and +.679 to +1.329 points.
+
+### Why H3 cannot test the planned improvement over C
+
+[Review](https://github.com/DenisSergeevitch/whales2human/pull/812) identified this limit after scoring. The plan requires at least 5% lower absolute error than C in **both** periods. Folding A gives an estimate F. Selecting larger/smaller ratios from 1.95 to 2.05 already forces F within 2.57% of C. When A is larger, F/C ranges from 1.95/2 to 2.05/2. Otherwise it ranges from 2/2.05 to 2/1.95.
+
+For every mark, the reduction in absolute error against P is at most the distance from F to C. With the same file and date weights, divide the mean of that distance by C’s mean absolute error to bound the relative gain.
+
+| Period | Marks | Mean distance from F to C (ms) | C error (ms) | Upper bound on gain |
+| --- | ---: | ---: | ---: | ---: |
+| 2015–16 | 436 | .03682845 | .79478394 | 4.63% |
+| 2022–23 | 1,620 | .03523469 | .64057089 | 5.50% |
+
+Even moving toward P on every early mark could not clear 5%. The later bound alone does not rule out 5%. The cross-period test against C was therefore uninformative. The original errors for F were .79338 and .64542 ms. Gains over C ranged from −.059 to +.318% and −.868 to −.605% under date omission. The 60.02% and 71.42% reductions relative to unadjusted A concern a different comparison.
 
 Examples by one-based complete set include CETI23-107 set 15 with 1 double versus 17 lower-band cases, CETI22-081 set 1 with H2 votes 0 vs 100% shifted, CETI22-014 set 45 with adjusted error 4.39 ms vs 1.38 untouched, and CETI23-111 set 13 with zero repeats vs 19.35% expected.
 
