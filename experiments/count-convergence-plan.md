@@ -94,3 +94,15 @@ the same three resolutions. No change of primary endpoint or decision.
 Check that timing-only eligibility is unchanged after hiding later
 onsets and the target's gaps. Compare every primary and resolution row
 with the pinned #1170 parser and separately enumerated controls.
+
+### Last descriptive check
+
+Of 38 paths that started apart, 12 narrowed and 11 of those never
+widened. Only one narrowed in at least two steps without a widening.
+Tabulate this definition against the matched paths, with no new
+hypothesis test. Among single returns starting apart, 158 moved closer
+and 83 farther. An initial subset summary kept decoys with equal
+starting counts (+.01354 early, +.01190 later, +.03254 May). This
+gives decoys fewer chances to approach. Restrict decoys as well and
+retain the comparison including ties as primary. Repeat after merging
+close marks. Stop after these checks.
