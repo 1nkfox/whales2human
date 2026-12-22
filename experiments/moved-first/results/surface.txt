@@ -1,0 +1,20 @@
+Calls of another whale
+  at the surface (shallower than 2 m within 10 s): starts 0.18 quiet moments 0.47
+  never above  0 m, depth within 100 m           +19.6 (p 0.0002, n 125) dates above zero 11/12
+  never above  0 m, depth within a factor of 1.5  +0.8 (p 0.8183, n 70) dates above zero 4/10
+  never above  2 m, depth within 100 m            -3.7 (p 0.2244, n 86) dates above zero 2/12
+  never above  2 m, depth within a factor of 1.5  -2.8 (p 0.4494, n 61) dates above zero 3/10
+  never above  5 m, depth within 100 m            -2.8 (p 0.3847, n 80) dates above zero 2/12
+  never above  5 m, depth within a factor of 1.5  -2.3 (p 0.5431, n 60) dates above zero 4/10
+  never above 10 m, depth within 100 m            -5.1 (p 0.1285, n 72) dates above zero 1/12
+  never above 10 m, depth within a factor of 1.5  -2.8 (p 0.4576, n 56) dates above zero 3/10
+Calls of the wearer
+  at the surface (shallower than 2 m within 10 s): starts 0.09 quiet moments 0.40
+  never above  0 m, depth within 100 m           +20.3 (p 0.0002, n 74) dates above zero 12/13
+  never above  0 m, depth within a factor of 1.5  +1.7 (p 0.7053, n 44) dates above zero 7/11
+  never above  2 m, depth within 100 m            -3.3 (p 0.3967, n 57) dates above zero 6/12
+  never above  2 m, depth within a factor of 1.5  -0.2 (p 0.9593, n 41) dates above zero 7/11
+  never above  5 m, depth within 100 m            -1.6 (p 0.6791, n 53) dates above zero 6/12
+  never above  5 m, depth within a factor of 1.5  +0.8 (p 0.8563, n 39) dates above zero 7/11
+  never above 10 m, depth within 100 m            -2.0 (p 0.6236, n 49) dates above zero 6/12
+  never above 10 m, depth within a factor of 1.5  +2.1 (p 0.6388, n 38) dates above zero 7/11
