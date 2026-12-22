@@ -1,6 +1,6 @@
-# T-1577 · A coda forecasts that a whale stays at the surface a little longer. A companion's dive forecasts little
+# T-1577 · After a coda a whale did not start a deep dive within the minute. Against alike moments this is open. A companion's dive forecasts little
 
-**A coda in the last minute forecast that a whale would not start a deep dive.** On six Dominica dates a forecast that already knew the whale's own movement and its companion's got better when told of codas (+.21 bits per departure, p = .023, planned limit .025). None of 60 departures followed a listed coda within the minute.
+**A coda in the last minute forecast that a whale would not start a deep dive.** On six Dominica dates a forecast that already knew the whale's own movement and its companion's got better when told of codas (+.21 bits per departure, p = .023, planned limit .025). None of 61 departures followed a listed coda within the minute. (Corrected on 22 December 2026: we had counted 60. The scores do not change.)
 **How surprising that is depends on the comparison.** The forecast expected about 8. Rests of the same date and age give 5.6, and 3.1 without joint departures. Moments that are also alike in how long the whale had been near the surface give 1.8, and then none is no surprise (chance .17).
 **Corrected after review.** @yesetsissenov [found](https://github.com/DenisSergeevitch/whales2human/pull/1577#issuecomment-7963054843) that an 11 s gap in one record counted as a surfacing. Without this error the gain is +.19 bits, p = .001. It is positive on five dates, but only four dates had a coda in a rest at all, and one of those four is slightly negative.
 **This is not yet a listener.** The codas include the whale's own. For another whale's codas alone, while the whale itself was silent, it is not shown (p = .17 to .31). Whales in a calling bout at the surface may simply not be about to dive, whoever calls.
@@ -57,7 +57,7 @@ That fits what we knew. Companions often leave **within ten seconds** of each ot
 
 ## Limits
 
-- Six reused dates, 60 departures, codas in the rests of four of them, mostly two. The planned p-value is just inside its limit, and it is one of three planned tests on Dominica.
+- Six reused dates, 61 departures, codas in the rests of four of them, mostly two. The planned p-value is just inside its limit, and it is one of three planned tests on Dominica.
 - A coda that falls when the whale has just been under water says little by itself: a whale then stays up to breathe, coda or not. Alike moments leave 1.8 expected departures, too few to tell.
 - Silence before a dive was already seen in part: before joint departures ([T-1405](https://github.com/DenisSergeevitch/whales2human/pull/1405)), and not beyond luck on seven other tags ([T-1442](hush-then-call.md)), where departures were only estimated from clicks. New are the forecast, the whale's own movement as a rival, and measured departures.
 - Codas of both tags of a date are pooled, and one coda can be listed twice.
@@ -65,5 +65,5 @@ That fits what we knew. Companions often leave **within ten seconds** of each ot
 
 ## What would settle it
 
-**Ten other tags were tried and could not tell** ([#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593)). The frozen forecast did not gain from codas there (p = .196), but a coda fell in only 6 of 48 rests, with 0.2 departures expected after one. So this result is still unrepeated.
+**Nine other tags were tried and could not tell** ([#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593)). The frozen forecast did not gain from codas there (p = .196), but a coda fell in only 6 of 48 rests, with 0.2 departures expected after one. So this result is still unrepeated.
 Needed are recordings with depth and many codas at the surface, among them many of another whale while the wearer is silent. That last part decides whether a listener is involved.

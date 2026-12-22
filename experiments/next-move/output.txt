@@ -279,3 +279,8 @@ another whale's coda while the wearer is silent, without 061c, whose own codas a
   itself silent for 5 min, another whale's coda in the last 60 s, moved: inside the rest  x0.60, +0.004 bits, by chance -0.007 (to +0.029), p 0.238, better on 4 dates; 0 of 59 departures in 3% of rows
   itself silent for 5 min, another whale's coda in the last 120 s, moved: slid             x0.54, +0.010 bits, by chance -0.002 (to +0.029), p 0.184, better on 4 dates; 0 of 59 departures in 4% of rows
   itself silent for 5 min, another whale's coda in the last 120 s, moved: inside the rest  x0.54, +0.010 bits, by chance -0.009 (to +0.030), p 0.166, better on 4 dates; 0 of 59 departures in 4% of rows
+
+$ events.py S06   (after the review, 22 December 2026)
+Note: "60 events" above counts only the last companion of each whale. sw15_078a has 3 departures beside 078b and 2 of them beside 078c. There are 61 different departures. Turns are 76 as printed. No score uses this number.
+leave different events 61 {'sw14_119a': 8, 'sw14_119b': 7, 'sw15_061b': 5, 'sw15_061c': 5, 'sw15_078a': 3, 'sw15_078b': 1, 'sw15_078c': 1, 'sw15_090a': 5, 'sw15_090b': 5, 'sw15_091a': 8, 'sw15_091b': 6, 'sw16_133a': 6, 'sw16_133b': 1}
+turn different events 76 {'sw14_119a': 9, 'sw14_119b': 8, 'sw15_061b': 6, 'sw15_061c': 6, 'sw15_078a': 3, 'sw15_078b': 2, 'sw15_078c': 2, 'sw15_090a': 7, 'sw15_090b': 7, 'sw15_091a': 9, 'sw15_091b': 7, 'sw16_133a': 7, 'sw16_133b': 3}
