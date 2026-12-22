@@ -19926,6 +19926,10 @@ python3 -I experiments/tempo_scale.py "$D" --rows
 
 Expect 1,756 typed Pacific pairs on 167 dates and errors 0.25739738, 0.22725129 and 0.20662673. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
 
+## Fifth-click timing without refitting
+
+[T-1422 · Fixed finish](../theories/failed/subdivision.md) · [plans, credits and replay](subdivision/README.md#reproduce) · [Pacific comparison](subdivision/transfer-results.txt). From `experiments/subdivision`, run `python -I transfer.py "$D"` with S01, S28V and S02 inputs. Expect 12 fives over nine Pacific dates, below 30 required. The earlier Caribbean analysis and masked S04 pulse test use `python -I meter.py "$D"`; `python -I check.py "$D" --transfer` checks both timing analyses.
+
 ## Pause anchor
 
 [T-721](../theories/failed/pause-anchor.md) · [plan](pause-anchor-plan.md) · [additional check](pause-anchor-check.md)
