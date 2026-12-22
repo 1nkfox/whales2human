@@ -23554,3 +23554,13 @@ python3 -I experiments/closing_clock.py "$D/S01/sperm-whale-dialogues.csv"
 
 Expect 71/74 originally. Of these 74 triggers, 71, 64 and 56 retain their click at every phase for 1, 5 and 10 ms. [T-826](../theories/failed/closing-clock.md) lists the misses and date deletions.
 
+## One displaced click (T-827)
+
+Use the unchanged [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV from [Start with one file](#start-with-one-file). Python standard library only.
+
+```sh
+python3 -I experiments/adjacent_distortion.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Expect 1,866 rows, 470 in the largest quarter by date, mean contrast 0.005972 and `retire`. Each case gives group, CSV line and donor line (header 1), squared distance, best repair and reorder mean. Omit `--cases` for just the summary. No manual assignments. [Interpretation](../theories/failed/adjacent-distortion.md).
+
