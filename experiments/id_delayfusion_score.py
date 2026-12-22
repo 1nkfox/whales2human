@@ -4,14 +4,21 @@ import sys
 import numpy as np
 
 
-def score(x,ok,y,masked,names,split,local):
+def score(x,ok,y,masked,names,split,local,extra=None):
     day = np.array([s.split('.')[1][:8] for s in names])
     original = split == 'transfer'
     print('set rule day method represented outside calls correct outsider_calls masked_calls')
     for sample in ['interior','transfer']:
         use = split == sample
         days = sorted(set(day[use]))
-        for method,columns in [('full',[0,1,2]), ('local',[0]), ('shift',[0,1,3]), ('sav',[])]:
+        methods = [('full',[0,1,2]), ('local',[0]), ('shift',[0,1,3]), ('sav',[])]
+        if extra is not None:
+            methods = [(m+'_'+n,c+list(range(j,j+5)))
+                       for m,c in methods[:2]
+                       for n,j in [('wave',4),('magnitude',9),('background',14)]]
+            if x.shape[-1] == 4:
+                x = np.concatenate([x,extra],axis=2)
+        for method,columns in methods:
             prob = np.zeros_like(local)
             fixed = np.zeros(len(y),bool)
             for d in (days if sample == 'transfer' else [None]):

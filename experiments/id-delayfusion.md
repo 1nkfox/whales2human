@@ -78,3 +78,38 @@ python3 -IB experiments/id_delayfusion_rotate.py "$src" ../inputs "$data" > ../i
 cmp ../inputs/fusion.txt experiments/id-delayfusion-counts.txt
 cmp ../inputs/rotate.txt experiments/id-delayfusion-rotate.txt
 ```
+
+## Pulse shape after the timing test
+
+[Plan](id-delayfusion-wave-plan.md) at 05a438d23 · [Daily counts](id-delayfusion-wave.txt)
+
+On the first receiver use 128 demeaned, Hann-windowed samples on
+channel 2, scaled to unit norm. Compute maximum signed correlation
+over ±16 samples for each pair. Summarize the median, maximum and
+last similarity to the seed, plus median and maximum within it.
+Replace correlations with cosine of the magnitude spectra to
+discard phase, or take waveforms 50 ms earlier as a control.
+Add these five features to the second fit. Compare the same file
+budgets with the same held dates as above.
+
+| Additional dates | Correct / 408 | Outside / 118 | Masked / 1,267 |
+|---|---:|---:|---:|
+| Original delay model | 375 | 9 | 138 |
+| With pulse correlation | 381 | 8 | 131 |
+| With magnitude | 379 | 10 | 136 |
+| With earlier background | 372 | 11 | 128 |
+| Local with pulse correlation | 359 | 17 | 225 |
+
+Removing November 1 leaves 144/151 for pulse correlation,
+144 for magnitude and 146 for the original delay model. Both
+false-call criteria failed overall. At the training cutoff, pulse
+correlation gave 296/308 but only 296/1,267 represented marks.
+On the original dates with whole dates held out, pulse correlation
+gave 397/409, 4/146 outside and 44/1,236 masked. Of those 44
+errors, 23 came from just 126 cases on October 28. This exploratory
+gain did not transfer reliably. Reusing the replay variables run
+
+```sh
+python3 -IB experiments/id_delayfusion_wave.py "$src" ../research-id-twoarrays/experiments ../research-id-lagtag/experiments ../inputs "$data" ../inputs/wave1648.npy > ../inputs/wave1648.txt
+cmp ../inputs/wave1648.txt experiments/id-delayfusion-wave.txt
+```
