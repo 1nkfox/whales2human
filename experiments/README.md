@@ -17158,3 +17158,25 @@ python3 -I experiments/hydroaxis.py "$D/S19A/roles.csv" "$D" --details
 
 Expect 499 and 189 starts. H3 savings −0.1049% and +0.5309%. Cases show tag, CSV line and cue followed by H1–H3 triples for actual, prior, history, augmented and rotated values. Date rows show count, mean cue, slopes, losses and individual wins. Summary rows give counts, four losses, percent saving and its omission range. No manual scoring. Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). The first sample corresponds to time zero. Intervals include their left edge and exclude the right, at 10 Hz except 12.5 Hz for 134a. Avoid the first sample, the last minute and time from 30 s before possible release on development. Annotation precision does not establish clock accuracy.
 
+## Braided paths
+
+[T-759](../theories/current/braided-paths.md) uses [S19A](../SOURCES.md#s19a-retagged-deployment).
+Python 3.11+. Standard library only.
+
+~~~sh
+D="$HOME/whales2human-inputs"
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/roles.csv"
+python3 -I experiments/braided_paths.py "$D/S19A/roles.csv" --details
+~~~
+
+The script verifies SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`.
+Times are rounded to nanoseconds for arithmetic. Detail locators count
+the CSV header as line 1. Date keys use year and day of year.
+Expect 26 pairs and H1 counts 3 raw, 3 robust, 23 planted,
+26 individually feasible. H2 lists opposite, common, constant and
+drift-adjusted MSE. H3 lists 26 trials, 14 and 6 exact hits, expected
+uniform hits and 4,111 assignments. Details show four source lines,
+opposite-credit flag, H1 indicators and bound, H2 losses, then H3
+choice count and ranks counting ties against recovery.
+
