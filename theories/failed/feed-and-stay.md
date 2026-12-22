@@ -18,6 +18,9 @@ Exploratory: every date was used in this project before, for other questions. Pa
 [#1445](https://github.com/DenisSergeevitch/whales2human/pull/1445) asked if a **companion's** buzzes keep a whale down, and found no sign of it. One of its side checks leaned the other way for the whale's **own** buzzes: +0.48 min each, p = .033, one of about twenty checks.
 That was a lead. If true, buzzes would tell a listener when the feeding whale is about to leave, and every listener test would have to allow for the whale's own success. So we tested it on the 20 other dates that qualify.
 
+**Correction to the plan.** It says we found no earlier test of this question on these dates. There is a close one. As a side row, [#1387](https://github.com/DenisSergeevitch/whales2human/pull/1387) compared buzzes per hour over a **whole** hunt with that hunt's length, on 29 dates that include ours, and saw +.08, p .20.
+It used no forecast at a fixed minute and did not leave out sonar hunts. We noticed it after the score. It points the same way as our result: a weak lean, not shown.
+
 ## The score
 
 Hunts come from click times ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)). Minutes left at minute 20, per buzz made by then, each whale compared with its own other hunts.
