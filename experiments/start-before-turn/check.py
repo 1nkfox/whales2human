@@ -149,6 +149,28 @@ def check(root, path):
         ids = sum(groups, [])
         base = [data["primary", i] for i in ids]
         print("outcomes (start, turn, start first)", Counter((bool(a[4]), a[6] <= 4, a[7]) for a in base))
+        main = {i: saved["primary", i] for i in ids}
+        print("misses H C F", [sum((float(r[k]) >= .5) != int(r["y"])
+                                    for r in main.values()) for k in ("H", "C", "F")])
+        print("switches", sum((float(r["C"]) >= .5) != (float(r["F"]) >= .5)
+                              for r in main.values()))
+        for label in ("original", "any start", "exclude quick", "exclude tags"):
+            per_date = []
+            total = 0
+            for group in groups:
+                gains = []
+                for i in group:
+                    r = main[i]
+                    if label == "exclude quick" and float(r["delay"]) <= .2:
+                        continue
+                    if label == "exclude tags" and r["tag"] in {"090b", "114b", "119b", "134a"}:
+                        continue
+                    hit = int(r["brow"]) > 0 if label == "any start" else int(r["y"])
+                    gains.append((float(r["C"])-hit)**2 - (float(r["F"])-hit)**2)
+                if gains:
+                    per_date.append(np.mean(gains))
+                    total += len(gains)
+            print(label, total, len(per_date), np.mean(per_date))
         for run in ("minus", "plus"):
             print(run, "turn times and labels changed", *(sum(
                 data[run, i][k] != data["primary", i][k] for i in ids) for k in (6, 7)))

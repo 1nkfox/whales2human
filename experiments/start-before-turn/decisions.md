@@ -38,3 +38,15 @@ start-only label. Compare both sensor shifts on the original rows.
 Reconstruct cases and predictions independently from the pinned
 files and check prefix stability with later marks withheld.
 No new prediction, tuning or promotion on these recordings.
+
+## What that diagnostic showed
+
+The second calculation matched 2,773 predictions including controls.
+S19A row 3083 started only 7.4 ms after issue. Only 12 labels differed
+from counting any B start. As post hoc diagnostics, score the unchanged
+probabilities against any B start, then score the original outcome
+after separately excluding starts within 200 ms and excluding tags
+with disputed wearer credits or prior compass concerns (090b, 114b,
+119b, 134a). Compare gains without refitting. Also check how often
+the decision at probability .5 changes. The order shuffle preserved
+nearly all the mean development saving in the subset with both events.
