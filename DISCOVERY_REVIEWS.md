@@ -775,3 +775,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#646](https://github.com/DenisSergeevitch/whales2human/pull/646). No discovery changed. [T-646](theories/failed/buzz-concentration.md) raised movement forecast error on both Norwegian pairs. The listener stage stays open.*
 
+*Reviewed 2026-12-21 in [#647](https://github.com/DenisSergeevitch/whales2human/pull/647). No discovery changed. [T-647 Prior delay](theories/current/prior-delay.md) lacked within-record outcome variation and gained on one example only.*
+

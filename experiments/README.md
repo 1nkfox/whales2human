@@ -15175,3 +15175,24 @@ Expect 1,220 compatible covered starts, 275 training cases and 76 and
 `--rows` includes the source keys and errors for every unshifted forecast
 and the first reason for each abstention. Use `--train-only` for 2005.
 
+## T-647 Prior delay
+
+[Plan](prior-delay-plan.md) · [Coverage check](prior-delay-check.md)
+· [Report](../theories/current/prior-delay.md).
+Follow [Pair distance](#pair-distance) for all eleven inputs including
+the eight S06 files. The parent checks [hashes](pair-range.sha256).
+Tested with Python 3.14, NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python -I experiments/prior_delay.py "$D" --rows
+```
+
+Expect 31 cases, 19 switches, equal-date Brier 0.76858 vs 0.76214,
+150/499 rotations matching or beating the gain. Case lines give date,
+S01 row pairs in current A/B tag order for earlier B, current A and
+next link, then depth and ten-second change (m) and 30-second count
+for A then B, elapsed seconds since B, previous link credited to B,
+A click count and duration (s), first and last delay differences (ms),
+target, history, first and last forecasts. Support lines give REC pairs,
+eligible and switch counts. No manual selection.
+

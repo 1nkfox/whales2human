@@ -112,5 +112,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-638 · Reply delay curvature](reply-bend.md) | Resolve pulse picks and test the smooth track on independently localized sources with calibrated clocks and matched spacings. |
 | [T-640 Vertical path](vertical-path.md) | Test independently localized switches with measured source offsets. Depth added no exclusions on 27 switches. |
 | [T-642 · Expected returns and turning](expected-turn.md) | Identify both whales on continuously annotated recordings. Check whether a marked return improves the turn forecast on the returns themselves. |
+| [T-647 Prior delay](prior-delay.md) | Seek switches and repeats in the same paired recordings on several dates. None of six retained recordings had both. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
