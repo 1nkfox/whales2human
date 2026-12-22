@@ -1701,4 +1701,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 by @ZabelinK in [#1040](https://github.com/DenisSergeevitch/whales2human/pull/1040). No discovery changed. The [recurrence study](experiments/recurrence-power.md) bounds power over disjoint schedules for a specified recurrence comparison. The design failed before scoring the association.*
 
+*Reviewed 2026-12-22 in [PR #1046](https://github.com/DenisSergeevitch/whales2human/pull/1046). No discovery changed. [Guarded wearer-start prior-label screen](theories/failed/noise-wearer-join.md) missed the frozen effect and date criteria (D +.01163 vs +.05; 2/7 dates). Reused marks, uncertain source assignment and prior-label proxy, not actual received sound; no progress check changed.*
+
 *Reviewed 2026-12-22 by @aklto, [#1177](https://github.com/DenisSergeevitch/whales2human/pull/1177). No discovery changed. A stopping model that already sees the current gap's length gained nothing stable from W01's 100 ms threshold on held-out Pacific dates ([T-1177](theories/failed/w01-count-clock.md), planned test failed). [closing.md](discoveries/closing.md) gains a short paragraph; the progress bar is unchanged.*
