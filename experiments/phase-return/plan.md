@@ -44,3 +44,12 @@ For a sensitivity to missed marks define quiet as no other role starting
 strictly after B's last start up through issue except A. Also isolate cases
 with a third role seen in the preceding eight seconds. REC coverage uses
 any role. Shuffle only the tested pair in both analyses.
+
+## After pooled tempo scores
+
+Acceleration rose 14.2 points but reversed without 061b. To challenge
+regression from a long own interval, match each exposed start to an ordinary
+start of the same role in the same REC. Require both preceding own intervals
+separately within a factor 1.20. Greedy lowest sum of absolute log ratios
+then source line numbers, no reuse within each comparison. Report discordant
+outcomes and coverage. Descriptive only.
