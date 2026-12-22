@@ -2514,6 +2514,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 ([#1530](https://github.com/DenisSergeevitch/whales2human/pull/1530)). No discovery changed. [Wearing away a pattern](theories/failed/call-memory.md) asked if calls of other whales weaken a caller’s habit of repeating itself. The prediction failed on reused dates, and a moderate effect could have been missed. The listener stage remains open.*
 
+*Reviewed 2026-12-22 (PR pending). No discovery changed. [Short common codas](theories/failed/zipf-brevity.md) finds that common coda types of seven Pacific clans are neither shorter nor quicker than rare ones. Reused table, exploratory. No finding used this idea.*
+
 *Reviewed 2026-12-22 in [#1371](https://github.com/DenisSergeevitch/whales2human/pull/1371). No discovery changed. [T02 · Movement at a call and a delayed copy](theories/failed/scheduled-copy.md) did not isolate an advantage at the real opening. Changes to gap coding can affect the size of the gain. No inference of hearing or deliberate response.*
 *Reviewed 2026-12-22 in [#1391](https://github.com/DenisSergeevitch/whales2human/pull/1391). No discovery changed. [T02 · Tempo at onset](theories/failed/tempo-window.md) keeps #473's failed forecast. The window reversal fails single-date checks. The onset forecast loses later. No inference of hearing or imitation.*
 *Reviewed 2026-12-22 in [#1394](https://github.com/DenisSergeevitch/whales2human/pull/1394). No discovery changed. [T02 · Three waits after a marked opening](theories/failed/continuation-time.md) found a more predictable catalogue repeat but the planned timing update lost later. The exact zero in hindsight depends on the roster. No recipient or meaning assigned.*

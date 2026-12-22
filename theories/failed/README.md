@@ -7,6 +7,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
 | [T-1605 · Common calls wear down like common words](worn-words.md) | One type is not shorter in the clan that uses it more: +6.1% in the Pacific (p .90), −4.3% off Dominica (p .16). | Compare one type with itself between groups, with the group as the unit. |
+| [T-PENDING · Common coda types are short, like common words](zipf-brevity.md) | Tau −.03 over all types (p .44) and +.02 among types with equal clicks (p .66) in seven Pacific clans. | Hold the click count when asking if whales economize. A weak tilt stays open. |
 | [T-1607 · The last call of an exchange announces the end](last-word.md) | The last call is as long as other late calls of the same whale and type (+0.1%, −3.1 to +3.4). No switch of type (p .97) and no last word for the opener (p .24). | Ask for a listed call after the end, or the end may belong to the annotator. |
 | [T-1609 · Calls change when wind makes the sea loud](wind.md) | From 3 to 10 m/s Pacific calls had +2.2% clicks (p .67), +3.1% length (p .49) and −2.1 points of repeats (p .41). | Take the wind at the place of each day. A small influence stays open. |
 | [T-1644 · Rhythms of calls are built on simple ratios, like music](ratios.md) | 15% of unequal neighboring gaps stand near 3:2, 2:1 or 3:1 in the Pacific, 24% on a grid moved at random. 24% against 23% in two other seas. | Move the whole grid when types are not independent. |
