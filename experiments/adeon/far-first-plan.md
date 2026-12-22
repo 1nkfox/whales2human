@@ -19,7 +19,7 @@ So either the test days were unusual or the other days were. No table we already
 From the dates on the right the recorders of the earlier test were running. Four hydrophones in separate files at 8 kHz, so clicks are found between 1.4 and 3.7 kHz with the detector of the [first season at BLE](season-plan.md).
 Hours enter with at least 30 clicks in the first 45 s, as before. When this was written, VAC had 390 such hours of 3,478 and the other recorders were still being counted.
 
-**AMAR375 added at 22:52 UTC, before any direction was computed at any of these recorders.** The first version left it out, because its archive has no channel 4. Its channel 5 holds files of the same seconds and the same length as channels 1 to 3, so it should be the fourth hydrophone.
+**AMAR375 added at 22:45 UTC, before any direction was computed at any of these recorders.** The first version left it out, because its archive has no channel 4. Its channel 5 holds files of the same seconds and the same length as channels 1 to 3, so it should be the fourth hydrophone.
 We take it only if the clicks agree: at least 80% of the loud ones must fit one array shape, the lowest value among the recorders of the earlier test. If not, AMAR375 stays out. Its recordings last 5 minutes, against 19 at AMAR506.
 
 ## Measure
