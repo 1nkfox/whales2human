@@ -366,11 +366,13 @@ No rule, threshold or unit above was changed to rescue a result.
    +7.2 ms) and 24 dB (b, −11.3 ms) below. S2 was rescored with `f1`
    relative to the credited codas, a post hoc change. Loud decided
    trains: 1 on a (the clipped link at 38.5–39.9 s, other side, 1/1)
-   and 0 on b, so S2 is inconclusive. Under the plan's wording, tag a
-   reads 3/11 on the other side, which meets the frozen "fails" bar.
-   Those three trains are that clipped link and two trains 35 and
-   38 dB below the credited codas, so that reading does not test
-   "loudest = wearer" and is reported, not used. The frozen 1/4 and
+   and 0 on b, so S2 is inconclusive against that reference. Under the
+   plan's wording, tag a reads 3/11 on the other side, the frozen
+   "fails" outcome, and tag b 3/7 (fewer than 10 decided). That is the
+   plan's result as written and is recorded. Those three trains are
+   that clipped link and two trains 35 and 38 dB below the credited
+   codas, so it is not read as evidence against "loudest = wearer".
+   The frozen 1/4 and
    0/2 stay in the score output and are superseded. `--stage levels`
    prints all three references and each S2 version. It does not
    change the score stage, whose output is byte-identical. S3 and the

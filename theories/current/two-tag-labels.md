@@ -189,12 +189,14 @@ one was 16.5 dB below. Against the credited codas only one decided train
 is loud on tag a: the clipped link at 38.5–39.9 s, on b's side. It is the
 train of a15 row 5, one of the three clipped S1 contradictions below. No decided
 train is loud on tag b, and without clipped trains none is loud on
-either tag. S2 stays inconclusive. The plan's wording puts the
-reference 26–36 dB below the credited codas. Under it, tag a would read
-3/11 on the other side, which meets the frozen "fails" bar. Those three
-trains are the same clipped link and two trains 35 and 38 dB below the
-credited codas, which are not the loudest sounds on the tag. That reading
-does not test "loudest = wearer", so it is reported here and not used.
+either tag. Against the credited codas S2 is inconclusive. The plan's
+own wording puts the reference 26–36 dB below the credited codas. Under
+it, tag a reads 3/11 on the other side, which is the frozen "fails"
+outcome, and tag b reads 3/7, short of the 10 decided units the rule
+needs. That is the plan's result as written and we record it. Those three
+trains on a are the same clipped link and two trains 35 and 38 dB below
+the credited codas, which are not the loudest sounds on the tag, so we do
+not read the failure as evidence against "loudest = wearer".
 The frozen 1/4 and 0/2 are superseded because their reference was not
 a wearer level. Relative to the credited codas, the louder tag disagrees
 with the arrival side in 5/20 (a15/b19) and 6/14 (a16/b21) decided
