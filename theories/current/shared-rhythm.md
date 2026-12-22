@@ -18,6 +18,8 @@ Moving the decision to the [first click](../failed/first-click-clock.md) allowed
 
 A [related forecast on development dates](../failed/quarter-step.md) moved the next opening toward another voice after its second click. That raised error by 5.90 ms. It leaves the earlier joint switch question open.
 
+The [turn and call forecast](../failed/section-support.md) lost on four of five later dates. A [methods note](../../experiments/section-support.md) checks whether an association can be tested within sections.
+
 ## Proposed test
 
 1. Choose a new encounter with independent evidence for two callers. Identify tracks by direction, waveform or tags, without using the timing match you want to test.
@@ -73,3 +75,7 @@ The [order test](join-order.md) was inconclusive. A later timing check
 found 127 of 275 cued returns before click two against about 109 expected
 at equal elapsed time. Check the order with independently assigned starts
 and measure when each was recognizable.
+
+The [two-clock power check](phase-clock.md) asks a different question
+after the second click. On seven reused dates, the two periods limit a
+test of which cycle contains the next wearer start.
