@@ -8607,3 +8607,62 @@ python3 -I experiments/audience_identity_sections.py "$D"
 
 The self-tests run first. They check that a coda ending after t0 cannot enter any feature, that a coda still running or with an unknown end excludes or abstains, that a flagged row anywhere in the history blocks the case, that flags mark both sides, the selection count, and that a planted reverse effect or an unknown p cannot return "supported", and that the post hoc REACH bound blocks an unknown-end wearer row only within 10 s of its first click, and that zero-gap recovery needs nClicks − 1 positive gaps summing to Duration and leaves complete rows untouched, and that the post hoc diagnostic's half-open overlap treats touching intervals as not overlapping. The checker runs its own REACH and recovery self-tests. The run then prints 457 flagged rows and the primary table: 1,423 candidates = 47 + 281 + 315 + 67 + 57 + 77 + **579 retained**, and 331 cases removed by the duplicate rule. Held-out log loss is **0.3032428915** without the cue and **0.3067064653** with it (gain −3.464e-03). The voices coefficient is +0.015920, positive in 9 of 13 folds. Rotation p = 0.6710. Without 2015-04-10 the gain is −2.097e-03. Power is 15% and the reverse effect is supported in 0 of 20 runs, giving `Verdict: inconclusive`. The sensitivity block (120 s step 3) prints 812 retained cases, gain −1.756e-03, p = 0.3787, power 10% and `Sensitivity verdict: inconclusive`. The post hoc REACH block (added after review: an unknown end is bounded at the first click + 10 s) prints 1,423 = 47 + 281 + 4 + 83 + 119 + 77 + **812 retained**, with the same numbers as the 120 s block (gain −1.756e-03, p = 0.3787, power 10%), and `REACH sensitivity verdict: inconclusive`. The post hoc section check also reads `$D/S01/sperm-whale-dialogues.csv` (SHA-256 `1856c8bf…15da2`). It prints `sw061b002 74, sw061b003 724, sw061b004 40`, gaps of 629.0 s and 2735.0 s, and `Split changes no history or window (every gap > 120 s): True`. The post hoc zero-gap recovery block prints `Recovered rows 11`, with 3 rows (396, 1637, 1802) still without a known end and 457 flagged rows. With plan step 3 as written, 1,423 = 47 + 281 + 225 + 70 + 13 + 77 + **710 retained**, gain −2.356e-03, coefficient −0.032293 (2 of 13 folds), p = 0.6745 and power 5%. With REACH added, 1,423 = 47 + 281 + 2 + 83 + 20 + 77 + **913 retained**, gain −1.708e-03, coefficient +0.082458 (12 of 13 folds), p = 0.3154, power 25%, and without 2015-03-02 the gain is −5.956e-03. Both print an `inconclusive` verdict. Every `cmp` is silent. After the primary verdict, the scorer prints a post hoc diagnostic (added after a third-party review comment by @vezmenov; descriptive, no model and no gate): 364 exact strata of tag and base predictors, `voices varies in 7 strata / 19 cases; voices and outcome both vary in 1 / 4` (sw078a lines 1439, 1441, 1444, 1445), then for `voices = 2` 74 cases with two labels overlapping on [first, last) in 25 (1+1+3 20/25) and no overlap in 49 (43/49), 11 distinct overlapping row pairs, and for `voices = 3` 9 cases with overlap in 8 (0/8), 3 pairs, and at most 2 labels calling at one instant. All other output and every case table are unchanged. After it, a post hoc wording check (review 5, @siriusfreak) lists the 12 rows with a non-zero stored ICI beyond gap n − 1 (line 3608 on sw119b is the only one whose first n − 1 gaps are all positive) and prints `Flagged rows: first n-1 gaps 457, all 40 columns 455; rows that change: 3513, 3608`, `duplicate in target 281 -> 280; duplicate in history 77 -> 78` and `Retained cases identical: True`. A second post hoc block (review 5) prints what each step of the pooled gradient measures: `corr(voices, oth_log) 0.6932`, `voices = 0 exactly when oth_log = 0: True`, held-out log loss 0.3032428915 vs 0.3033530614 with `oth_log` replaced by `voices`, 51 of 78 zero-voice cases outside the other-voice span of their section and 12 in sections without other-voice codas, 1+1+3 by voices inside the span `0: 15/27 (55.6%); 1: 260/404 (64.4%); 2: 63/71 (88.7%); 3: 0/4 (0.0%)`, Mantel–Haenszel odds ratios 2 vs 1 voices `crude: 3.34 (1.71 to 6.53)`, `within own_prev: 3.17 (1.11 to 9.10)`, `plus other voices' 1+1+3 share (0 / between / 1): 2.08 (0.71 to 6.11)`, `plus date: 1.11 (0.27 to 4.61)`, unpenalised voices coefficients +0.6313, −0.0773 and +0.0234, and `3 voices: 0/9 1+1+3; by tag and S19A Bout: sw061b bout 11: 1; sw106a bout 2: 4; sw106a bout 8: 4`. A third post hoc block (review 5) prints `voices >= 2 cases with two window labels whose median IPIs differ by < 0.05 ms: 41 of 83 (1+1+3 27/41; others 36/42)` and the median IPI by label on sw106a (`1 2.8375, 2 2.8500, 3 3.0375, 4 2.8312`) and sw106b (`1 2.8292, 2 2.8396, 3 2.8167`). A fourth post hoc block (review 5) prints `Unpenalised full M1, odds ratio per extra voice 1.024, CR1 95% CI 0.48 to 2.20 (13 date clusters)` and `... no small-sample factor 95% CI 0.49 to 2.13`. The checker prints the same coverage counts and odds ratios (3.3409, 3.1714, 2.0817, 1.1106) from its own code. Each reading also prints a post hoc 200-replicate power line (review 5; the first 20 replicates are the plan's 20, so the lines above are unchanged): `supported in 7.5%; each gate alone G1 70.0%, G2 32.5%, G3 12.5%, G4 38.0%; reverse supported in 1 of 200` (primary), `9.0%` with `G3 20.5%` and `0 of 200` (120 s and REACH), `15.0%` with `G3 24.5%` (recovery) and `19.0%` with `G3 42.0%` (recovery + REACH). The scorer takes about 30–50 minutes, almost all of it the 200 power replicates per reading (earlier version: about three minutes with 20). The checker prints the same primary counts, coefficients and log losses to 10 decimals, and its case table is byte-identical (`cmp` silent).
 
+## Click avoidance
+
+[T-451](../theories/current/click-avoidance.md) follows the
+[frozen plan](click-avoid-plan.md). It uses the
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged table and only the
+`Date` column of [S01](../SOURCES.md#s01-dominica-dialogues)
+`DominicaCodas.csv`, both checked against
+[click-avoid.sha256](click-avoid.sha256) with paths relative to `$D`. It
+needs Python 3.11+ and the standard library only.
+
+~~~sh
+python3 -I experiments/click_avoid.py "$D" --test --cases scorer.tsv
+python3 -I experiments/click_avoid.py "$D" --posthoc
+python3 -I experiments/click_avoid_check.py "$D" --cases check.tsv --posthoc
+cmp scorer.tsv check.tsv
+~~~
+
+The first command takes about 10 s and prints `self-tests passed`.
+Then it reports 5,275 candidate wearer clicks: 58 with unknown clicks,
+889 duplicate in target, 126 duplicate in history, 0 echo, 36 with a
+second wearer row running, 50 with unknown other-voice clicks and
+**4,116 retained** (reconciled True). The duplicate rule removed 1,015
+opportunities, 34 of them near collisions. Of the 123 near collisions
+(77 with `x > 0`, 46 with `x < 0`), 62 come from sw061b. The output
+continues with the mean clipped outcome by side, date and tag, and the
+all-date `x` coefficient −0.503657, positive in 0 of 14 folds. Held-out
+MSE is M0 346.3394082168 and M1 346.1100311343 (gain +2.2938e-01).
+Three of four eligible dates improve. The sign-flip p is 0.9681.
+Without 2015-03-02 the gain is +3.6046e-02 and the coefficient −0.473073.
+The gates are G1 fail, G2 pass, G3 fail and G4 fail. Power is 5% of 20,
+and the reverse case is supported in 0 of 20. Then come the four planned
+sensitivity lines, ending `Verdict: inconclusive`. `--posthoc` prints
+the attraction tail (p = 0.0320), the raw coefficient (−5.046 ms per
+unit `x`), the shared-click screen (13 of 123; without them and
+2015-03-02, gain −8.2672e-02 and coefficient −0.367392) and the 12 nearest cases.
+It also prints the post hoc leverage checks added at review. Starting
+from that 2,411-case set, P5 drops the three near cases of wearer coda
+S19A line 2605 (`k` = 1, 5, 10). That leaves 2,408 cases and 45 near,
+with MSE 349.317500 → 349.100649 and gain +0.216851. Dropping the whole
+coda gives 2,398 cases and gain +0.218854. P6 drops cases whose wearer
+or cue row has a stored gap ≤ 1 ms, which leaves 2,365 cases, 45 near
+and gain +0.509235. The coefficient is −0.767018 in 0 of 13 positive
+folds. The same screen on all retained cases leaves 4,066 cases and
+gain +0.210603. The checker prints the same counts, MSEs, coefficients,
+S = −194.744598 and the G4 refit. With `--posthoc` it also prints the
+same five post hoc lines to six decimals. `--posthoc` also prints P7
+(post hoc, added after an automated review). P7 reruns the selection
+with "second wearer row running" computed only from clicks at or before
+`t0`. The counts are again 58, 889, 126, 0, 36, 50 and 4,116 retained,
+with 0 added, 0 removed and 4,116 identical. MSE is 346.3394082168 vs
+346.1100311343 (gain +2.2938e-01), the coefficient is −0.503657 in 0 of
+14 folds and p is 0.9681. Without 2015-03-02 the gain is +3.6046e-02.
+G1 fails, G2 passes, G3 and G4 fail, power is 5%, reverse is 0 of 20
+and the verdict is inconclusive. The four sensitivity lines are the same
+as above. The checker's `--posthoc` ends with three `prefix rule 5`
+lines that match: retained 4116 (frozen 4116), identical 4116,
+S = −194.744597680, gain 0.2293770825 and G4 gain 0.0360459271.
+`cmp` reports no difference. No manual steps.
+
