@@ -64,8 +64,12 @@ So the table gets four measured columns and a grade, chosen by looking at the fi
 
 ## An error in version 0.1, found and repaired before the third sample was judged
 
-On 28 October a file of 55 s is followed 59 s later by the next. The program took it for a full minute, so its clock ran one second ahead of the file names for the last 50 minutes. The codas were right, but `sharp_db` and `likely` were measured one second off, and the pictures of 29 marked groups and 4 windows showed the wrong second.
+On 28 October a file of 55 s is followed 59 s later by the next. The program took it for a full minute, so its clock ran one second ahead of the file names for the last 50 minutes. The codas were right, but `sharp_db` and `likely` were measured one second off, and the pictures of 31 marked groups and 4 windows showed the wrong second.
 
 - **Repair.** A file that stops early now ends its stretch, and times come from the file names. Clicks of a coda that runs over the end of a file are now measured in both files. Outside those 50 minutes 25 of 2,163 rows change in `sharp_db`, 22 of them also in `likely`. Among the 182 rows of those minutes 65 are now likely.
 - **Not changed.** The detector, the flags, the weights of `likely` and its limit. 13 of the 140 rows that the weights were fitted to had wrong values.
 - **Scores.** Those pictures are left out of the first two samples. The third sample shows the 16 coda rows among them again, and ten likely rows of those minutes that nobody has judged.
+
+## A count that should not have been run
+
+The score script of version 0.1 counted, for the flag `double`, how often two codas close in time had the same rhythm, also when they came from different directions. For phase 2 we had ruled out any such count on any date. The script was run once on the full table on 22 December 2026 before this was noticed, so the counts were printed for the new dates and seen by the agent that builds the table, after the third sample was drawn and committed. They were used for nothing: no rule, flag, weight or sample changed after it. The count is removed from the script and the card. A later test of answers between whales on these dates should know this.

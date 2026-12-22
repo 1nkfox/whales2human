@@ -32,7 +32,7 @@ def share(k, n):
     p, z = k / n, 1.96
     middle, half = p + z * z / 2 / n, z * np.sqrt(p * (1 - p) / n + z * z / 4 / n / n)
     low, high = ((middle + s * half) / (1 + z * z / n) for s in (-1, 1))
-    return f"{k} of {n} = {p:.2f} ({low:.2f} to {high:.2f})"
+    return f"{k} of {n} = {p:.2f} ({max(low, 0):.2f} to {high:.2f})"
 
 
 def kappa(a, b):
@@ -78,6 +78,8 @@ def judged(sample=""):
           f"{np.mean([a == b for a, b in good.values()]):.2f}, kappa {kappa(*zip(*good.values())):.2f}")  # fmt: skip
 
     def line(name, ks):
+        if not ks:
+            return
         both, one = sum(all(good[k]) for k in ks), sum(any(good[k]) for k in ks)
         clean = sum(v[k] == ["C", "C"] for k in ks)
         each = " ".join(f"{np.mean([good[k][i] for k in ks]):.2f}" for i in (0, 1))
@@ -170,23 +172,8 @@ def windows():
               f"{share(sum(any(near(x, r) for r in rows) for x in both), len(both))}")
 
 
-def spread_and_echoes():
-    codas = [r for r in read("hawaii-codas.csv") if r["kind"] == "coda"]
-    t = np.array([float(r["start"]) for r in codas])
-    clicks = [np.concatenate([[0], np.cumsum([float(g) for g in r["gaps_ms"].split()])]) / 1000 for r in codas]
-    print("\n== Echo doubles: pairs of codas with the same rhythm, 25 ms to 1.5 s apart, and 5 to 60 s apart for chance")
-    for name in sorted({r["encounter"] for r in codas}):
-        at = [i for i, r in enumerate(codas) if r["encounter"] == name]
-        n = {(k, side): [0, 0] for k in ("close", "far") for side in (True, False)}
-        for i in at:
-            for j in at:
-                lag = t[j] - t[i]
-                if 0.025 < lag < 1.5 or 5 < lag < 60:
-                    side = abs(float(codas[j]["delay_ms"]) - float(codas[i]["delay_ms"])) < 1
-                    cell = n["close" if lag < 1.5 else "far", side]
-                    cell[0], cell[1] = cell[0] + hc.copied(clicks[i], clicks[j]), cell[1] + 1
-        print(f"{name}:", "; ".join(f"{k}, {'within 1 ms of delay' if side else 'other directions'} {a} of {b}"
-                                    for (k, side), (a, b) in n.items()))  # fmt: skip
+def spread_and_flags():
+    codas = read("hawaii-codas.csv")
     plain = [r for r in codas if set(r["flags"].split()) <= {"turning"}]
     print("== Spread of the delay within unflagged codas (ms), median and 90%, by loudness")
     for low, high in ((7, 12), (12, 16), (16, 22), (22, 60)):
@@ -194,11 +181,15 @@ def spread_and_echoes():
         print(f"{low}-{high} dB: {np.median(q):.3f}, {np.percentile(q, 90):.3f} (n {len(q)})")
     for flag in ("loose", "endfire", "echo", "double", "edge", "turning"):
         print(f"flag {flag}: {sum(flag in r['flags'].split() for r in codas)} of {len(codas)} codas")
+    print("== Rows and likely rows")
+    for old in (True, False):
+        some = [r for r in codas if (r["encounter"] in hq.DEVELOPMENT) == old]
+        print(f"{'development' if old else 'new'}: {len(some)} rows, {sum(float(r['likely']) >= 0.5 for r in some)} likely")
 
 
 def main():
     missed()
-    spread_and_echoes()
+    spread_and_flags()
     if (HERE / "hawaii-codas-judge-2.csv").exists():
         judged()
         windows()
