@@ -70,3 +70,19 @@ using id_twoarrays_specificity.py. Collision exclusion removes all
 links to a multiply selected track in that window. Adjacent changes
 use identical track indices on each side in two successive windows
 of the same file pair.
+
+## Later timing audit
+
+Run the following on the same extracted times for the six diagnostic
+pairs. Output gives date, anchors, winning lag in ms, hit count and
+best count in the original range.
+
+```sh
+python3 -IB experiments/id_twoarrays_clock.py ../inputs/twoarrays
+```
+
+Append `--transfer` to each original, guard and specificity command
+to omit the six screening pairs and shift the 705 time axis. A file
+offset of 380 s becomes 329 s. The local search is still ±2 s.
+The analysis starts at the same AMAR384 time and uses a different
+part of the AMAR705 file.
