@@ -27,3 +27,13 @@ Expected: if the dip is real, wrong headings on three tags only blurred it, and 
 [Heard call](../../theories/current/heard-call.md) gets the same treatment (its score after and before the call).
 
 All dates are spent. This is a correction of inputs, not new evidence.
+
+## Which sensor has the wrong sign? Written 2026-12-22, before the placement of the three tags was looked at
+
+The angle cannot tell a wrong magnetometer from a wrong accelerometer. How a tag sits on the whale can. Tags are placed from a boat with a pole, and their long axis (x) should point towards the head.
+
+- **Seen so far, sound tags only.** In the first ten minutes the long axis points forward on all 23 sound tags: its forward component is positive on 23, above 0.5 on 21, median 0.97.
+- **On the three faulty tags** the published conversion holds this number too. If the *magnetometer* is wrong, the conversion is right and the number is the true forward component. If the *accelerometer* is wrong, the authors' fit gives the mirror image and the true component is the opposite of the number.
+- **Rule.** All three numbers above +0.5: the magnetometer. All three below -0.5: the accelerometer. Anything else: undecided. The three tags are the "b" tags of April 2014 and may well be one device, so they should agree.
+
+**What we had already seen.** With the same three files we scored whether two tagged companions swim the same way ([tagged course](https://github.com/abarsegov/whales2human/tree/claude/tagged-course)). With the magnetometer turned the three pairs give -0.31, +0.25 and -0.06, with the accelerometer turned +0.63, +0.68 and +0.54. So we know which answer would suit that result. That is why the rule uses only the placement of the tags.

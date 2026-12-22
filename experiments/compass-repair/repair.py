@@ -1,10 +1,12 @@
 """Find and undo a wrong sign on one magnetometer axis in three S06 files.
 
   repair.py check DATA            dip of every file, and the best of 48 axis changes
-  repair.py write DATA OUT [mag|acc]   copies of the 27 files, three of them repaired
+  repair.py write DATA OUT [mag|acc]   three repaired files, links to the other 24
+  repair.py patch DATA OUT COPY        put the checksums of the repaired files into a copy of experiments/
 DATA holds the 27 sw*prh*.mat files of Jacobs et al. v2. Needs NumPy and SciPy.
 """
 import sys
+from hashlib import sha256
 from itertools import permutations, product
 from pathlib import Path
 
@@ -75,35 +77,63 @@ def check(files):
               f"{now[0]:6.1f} ({now[1]:4.1f})      axes {b[2]} signs {b[3]}: {b[1]:6.1f} ({b[0]:4.1f})   ({r[0]:4.1f})")
 
 
+def repair(d, axis="mag"):
+    """Turn the first magnetometer axis and compute Mw and heading again. With axis "acc" blame the accelerometer instead."""
+    C, miss = conversion(d)
+    old = [d[k].ravel().copy() for k in ("pitch", "roll", "head")]
+    same = max(np.nanpercentile(abs(np.angle(np.exp(1j * (u - v)))), 99.9) for u, v in zip(old, angles(d["Aw"], d["Mw"])))
+    d["Mw"] = np.einsum("nij,nj->ni", C, d["M"] * [-1, 1, 1])
+    if axis == "mag":
+        d["M"] = d["M"] * [-1, 1, 1]
+    else:
+        # The authors fitted C to make pitch and roll look right. With a wrong sign in A
+        # that fit can only succeed for the whale's mirror image, so exchange left and right.
+        d["A"] = d["A"] * [-1, 1, 1]
+        d["Aw"], d["Mw"] = d["Aw"] * [1, -1, 1], d["Mw"] * [1, -1, 1]
+    for k, v in zip(("pitch", "roll", "head"), angles(d["Aw"], d["Mw"])):
+        d[k] = v.reshape(d[k].shape)
+    return old[2], np.nanmax(miss), same
+
+
 def write(files, out, axis):
+    """Repaired copies of the three files and links to the others, so that OUT can stand in for DATA"""
     out.mkdir(parents=True, exist_ok=True)
     for f in files:
+        new = out / f.name
+        new.unlink(missing_ok=True)
+        if f.name[:9] not in BROKEN:
+            new.symlink_to(f.resolve())
+            continue
         d = {k: v for k, v in loadmat(f).items() if not k.startswith("__")}
-        if f.name[:9] in BROKEN:
-            C, miss = conversion(d)
-            old = [d[k].ravel().copy() for k in ("pitch", "roll", "head")]
-            again = angles(d["Aw"], d["Mw"])
-            same = max(np.nanpercentile(abs(np.angle(np.exp(1j * (u - v)))), 99.9) for u, v in zip(old, again))
-            d["Mw"] = np.einsum("nij,nj->ni", C, d["M"] * [-1, 1, 1])
-            if axis == "mag":
-                d["M"] = d["M"] * [-1, 1, 1]
-            else:
-                # The authors fitted C to make pitch and roll look right. With a wrong sign in A
-                # that fit can only succeed for the whale's mirror image, so exchange left and right.
-                d["A"] = d["A"] * [-1, 1, 1]
-                d["Aw"], d["Mw"] = d["Aw"] * [1, -1, 1], d["Mw"] * [1, -1, 1]
-            new = angles(d["Aw"], d["Mw"])
-            for k, v in zip(("pitch", "roll", "head"), new):
-                d[k] = v.reshape(d[k].shape)
-            turned = np.degrees(abs(np.angle(np.exp(1j * (new[2] - old[2])))))[d["p"].ravel() > 50]
-            print(f.name[:9], f"conversion misses {np.nanmax(miss):.1e}, published angles reproduced to {same:.1e} rad, "
-                  f"heading moved by a median {np.nanmedian(turned):.0f} degrees, over 90 in {np.nanmean(turned > 90):.0%}")
-        savemat(out / f.name, d)
+        head, miss, same = repair(d, axis)
+        savemat(new, d)
+        deep = (d["p"].ravel() > 50) & (abs(d["pitch"].ravel()) < np.radians(60))
+        turned = np.degrees(abs(np.angle(np.exp(1j * (d["head"].ravel() - head)))))[deep]
+        print(f.name[:9], f"conversion misses {miss:.0e}, published angles reproduced to {same:.0e} rad, "
+              f"heading moved by a median {np.nanmedian(turned):.0f} degrees, over 90 in {np.nanmean(turned > 90):.0%}")
+
+
+def patch(files, scripts):
+    """Give a COPY of the experiments folder the checksums of the repaired files, so that its programs accept them"""
+    pairs = {sha256(old.read_bytes()).hexdigest(): sha256(new.read_bytes()).hexdigest() for old, new in files}
+    n = 0
+    for f in scripts.rglob("*"):
+        if f.suffix in (".py", ".sha256", ".tsv", ".json", ".txt", ".csv") and f.is_file():
+            text = f.read_bytes()
+            new = text
+            for a, b in pairs.items():
+                new = new.replace(a.encode(), b.encode())
+            if new != text:
+                f.write_bytes(new)
+                n += 1
+    print(f"{n} files with checksums changed in {scripts}")
 
 
 if __name__ == "__main__":
     data = sorted(Path(sys.argv[2]).glob("sw*prh*.mat"))
     if sys.argv[1] == "check":
         check(data)
-    else:
+    elif sys.argv[1] == "write":
         write(data, Path(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else "mag")
+    else:
+        patch([(f, Path(sys.argv[3]) / f.name) for f in data if f.name[:9] in BROKEN], Path(sys.argv[4]))
