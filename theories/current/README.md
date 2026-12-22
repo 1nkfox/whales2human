@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
@@ -371,5 +372,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-891 · Listener sensitivity](injected-response.md) | Report a synthetic detectable effect beside each new listener pass rule. #13 needed a 40° injected turn and #18 missed its own +25% effect. Calibrate other reused designs the same way. |
 | [Longer codas, faster clicks?](longer-faster.md) | Within a day longer codas are faster in six of ten groups, flat in the Regular clan and reversed off Greece, there unsurely. New recordings of these two groups. |
 | [T-1232 · Wrong labels and the silence](wrong-labels.md) | The silence after another whale's coda may come from wrong labels in the 2014–2016 recordings. It follows mostly codas that match the wearer's own pulse interval, and about one wrong label in ten would be enough. A wearer that holds back only after whales of its own size would look the same. The 2018 recordings lean the other way but do not settle it. Test whether those codas sit on the wearer's own beat ([#1315](https://github.com/DenisSergeevitch/whales2human/pull/1315)). |
+| [T-1315 · Hidden beat](hidden-beat.md) | In 2014–2016 whales fall silent after codas that match their own pulse interval. Are those really their own, with a wrong label? Only 5 of 207 sit on the wearer's beat, against 60% of its own when hidden. So scattered wrong labels are not the main reason. Mistakes in a row fit badly too (added after scoring). Who adjusts is open. Test two tagged whales of similar size that call together. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
