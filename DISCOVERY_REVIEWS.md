@@ -628,6 +628,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#547](https://github.com/DenisSergeevitch/whales2human/pull/547). No discovery changed. [T-547](theories/current/buzz-within.md) found a within-dive association on a selected pair, but the planned forecast lost to the recipient’s history alone on all four pairs. No listener check passed.*
 
+*Reviewed 2026-12-22 by @SeiOkami in [#1180](https://github.com/DenisSergeevitch/whales2human/pull/1180). No discovery changed. [Ordering five buzz flags](theories/current/buzz-order.md) beat their count on three reused pairs, but the mean gain reversed under the planned clock shift. No verified arrival or listener check.*
+
 *Reviewed 2026-12-21 in [#549](https://github.com/DenisSergeevitch/whales2human/pull/549). No discovery changed. The [search-time adjustment](theories/current/search-pitch.md) saved 0.066% against context, below the planned 1%, and lost to the recipient’s history in all three groups. No listener check passed.*
 
 *Reviewed 2026-12-21 in [#550](https://github.com/DenisSergeevitch/whales2human/pull/550). No discovery changed. The [contact forecast by sex](theories/current/contact-split.md) missed its improvement threshold and its gain changed sign with two frame choices. The callers were unknown and only one male was identified.*

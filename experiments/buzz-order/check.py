@@ -20,7 +20,7 @@ tags = reader["records"](directory)
 samples = [s.split() for s in reader["SAMPLES"]]
 
 
-def rebuild(groups, shift):
+def rebuild(groups, shift, audit=None):
     data = {}
     for names in groups:
         for a, b in itertools.permutations(names, 2):
@@ -40,6 +40,9 @@ def rebuild(groups, shift):
                 lag = round(dst.t[i] - time - shift - 60, 1)
                 assert 30 <= lag < 90
                 key = (b, int(dst.row[i]), a, int(src.row[j]))
+                if audit is not None:
+                    prior = np.searchsorted(dst.t + 60, time + shift + 1e-5, side="right") - 1
+                    audit[key] = (lag, dst.x[prior], int(not marks[-2:].any()))
                 data[key] = [sum(marks), marks[-2], marks[-1], z, z-bz[0], z-bz[-1],
                              bst[-1], sum(bst)/5, lag, abs(z-az[-1]), ast[-1], sum(ast)/5,
                              az[-1], az[-1]-az[0], az[-1]-az[-2], sum(flags[:-1]), flags[-2],
@@ -85,10 +88,13 @@ with report.open(encoding="utf-8-sig", newline="") as stream:
 assert set(int(r["offset"]) for r in rows) == {0, -15, 15}
 orders = np.array(list(itertools.permutations(range(5))))
 for shift in (0, -15, 15):
-    tests = rebuild(samples[3:], shift)
+    audit = {}
+    tests = rebuild(samples[3:], shift, audit)
     subset = [r for r in rows if int(r["offset"]) == shift]
     keys = [(r["b"], int(r["br"]), r["a"], int(r["ar"])) for r in subset]
     assert len(keys) == len(tests) and set(keys) == set(tests)
+    checks = np.array([[r[name] for name in ("lag", "pre", "clear")] for r in subset], dtype=float)
+    np.testing.assert_allclose(checks, [audit[key] for key in keys], rtol=0, atol=1e-9)
     data = np.array([tests[key] for key in keys])
     flags, y = data[:, 17:22], data[:, -1]
     h, c = own(data), sigmoid(joint(data))
@@ -108,8 +114,9 @@ for shift in (0, -15, 15):
     gain = loss(m)-loss(d)
     slope = np.where(y, d/m-1, (1-d)/(1-m)-1)
     rebuilt = np.column_stack([flags.sum(axis=1), flags[:, -1], y, sigmoid(h), c, d, rev, m,
-                               loss(mix).mean(axis=0), gain, slope])
-    fields = "k x y h c d rev m random_loss gain slope".split()
+                               loss(mix).mean(axis=0), gain, slope, loss(sigmoid(h)), loss(c),
+                               loss(d), loss(rev), loss(m)])
+    fields = "k x y h c d rev m random_loss gain slope h_loss c_loss d_loss rev_loss m_loss".split()
     observed = np.array([[r[name] for name in fields] for r in subset], dtype=float)
     np.testing.assert_allclose(rebuilt, observed, rtol=0, atol=1e-9)
     means = []
