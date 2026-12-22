@@ -31623,3 +31623,18 @@ python3 -I experiments/w04_recount_locate.py --vachon "$D/S28V/rsos211737_si_002
 ```
 
 Each prints a `SENSITIVITY (post-freeze, not the frozen rule)` first line. Only the 90039 lines change. Own codas located stay at `90039: 6/33 (0, 27)`. The 5-click decoys read `5c 604/4389 (652)` with the forced rate and `5c 602/4389 (648)` with the cut omitted, against 599 (650) in the default run. Both still print `Hits located: 0/7`, `Matched cases located: 0/19` and `Clip plan: 0 codas`. With `--whole-file` added, 90039's own codas read `8/33 (12, 13)` and `5/33 (0, 28)`, against `11/33 (15, 7)` by default, and the 5-click decoys 1,638 and 460 against 1,655 of 4,389. With `--explore-scale` added, 90039 stays at scale 1.055 with 27/30 against 58/400. Run without these options, the script's output is byte-identical to the previous version (checked with `cmp`, default and `--whole-file`).
+
+**Sensitivity: S07 clip classes (after @egbred, #1011).** *Exploratory, added after the freeze; the frozen score and the default output above are unchanged.* [@egbred noted](https://github.com/DenisSergeevitch/whales2human/pull/63#issuecomment-7922474161) that [#1011](https://github.com/DenisSergeevitch/whales2human/pull/1011) found the joined DominicaCodas codas in the 44.1 kHz mono and 120 kHz S07 clips but not in the 48 kHz and 44.1 kHz stereo clips. `--s07-classes` groups the scout's frozen 1,200-coda positive control by the block of each row's joined clip, using #1011's per-clip `classes.csv`. It runs no new search. Build that file with the first steps of the [S07 clip crops](#s07-clip-crops) replay (about 4 minutes; it reads `$D/S07/` and `$D/S01/DominicaCodas.csv` and checks both). We ran it with the Python, numpy and scipy versions above, and it reproduced #1011's published hashes for `tune.csv`, `score.csv`, `summary.txt` and `classes.csv`. Use a fresh folder `$O`.
+
+```bash
+S=experiments/s07-join-audit
+export OPENBLAS_NUM_THREADS=1
+python3 -I $S/tune.py "$D" "$O" && python3 -I $S/score.py "$D" "$O"
+python3 -I $S/summarize.py "$O" > "$O/summary.txt"
+echo "ac5e3f10c2a4efc594bdc3112cdd1ddf065d8ef2246f848e8e7b2c612cb4e540  $O/classes.csv" | sha256sum -c -
+python3 -I experiments/w04_recount_scout.py --vachon "$D/S28V/rsos211737_si_002.xlsx" \
+  --dominica "$D/S01/DominicaCodas.csv" --hf "$D/S07/" --cases experiments/w04-transfer-cases.csv \
+  --s07-classes "$O/classes.csv"
+```
+
+The frozen lines print unchanged. Then come `SENSITIVITY (post-freeze, not the frozen rule; after @egbred, #1011)`, the kept rows (`--s07-keep`, default `44.1k mono,120k`) at **43/69** found (`120k: 19/20`, `44.1k mono: 24/49`), and the other rows at 101/1131 (`44.1k stereo: 0/2`, `48k: 9/92`, `96k: 1/2`, `no S07 clip: 91/1035`). Without `--s07-classes`, the output is byte-identical to the previous version (checked with `cmp`).

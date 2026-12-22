@@ -18,6 +18,15 @@ max(median + 6 MAD, 0.15 x max), at least 15 ms apart.
               (PR #28), SHA-256
               71aa89c761d3f69995dafb7bbffcacdb37212b0186289ee23790bb9ee556ac60
 
+Post-freeze sensitivity (exploratory, after @egbred on #63 and #1011), off by default:
+  --s07-classes  classes.csv written by experiments/s07-join-audit/summarize.py (#1011):
+                 one row per S07 clip with its block and its DominicaCodas file line
+  --s07-keep     comma-separated blocks to keep (default "44.1k mono,120k", the
+                 blocks #1011 found to hold their joined codas)
+With --s07-classes, the frozen lines print unchanged and extra lines follow: the
+same found/not-found result for the frozen 1,200-coda control, restricted to rows
+joined to a clip of a kept block, and by block. No new search is run.
+
 Needs numpy and scipy. Run with python3 -I. Takes about 4 minutes.
 """
 import argparse
@@ -115,6 +124,8 @@ def main():
     ap = argparse.ArgumentParser()
     for a in ("--vachon", "--dominica", "--hf", "--cases"):
         ap.add_argument(a, type=Path, required=True)
+    ap.add_argument("--s07-classes", type=Path)
+    ap.add_argument("--s07-keep", default="44.1k mono,120k")
     args = ap.parse_args()
 
     files = sorted(args.hf.glob("*.wav"), key=lambda p: int(p.stem))
@@ -138,20 +149,47 @@ def main():
         elif n in (5, 6) and r["coda#"] not in sharp and day in days_ord:
             ordinary.append((r["coda#"], day, gaps))
 
-    control = []
+    control, line_of = [], {}
     with args.dominica.open(encoding="utf-8-sig", newline="") as f:
-        for r in csv.DictReader(f):
+        for line, r in enumerate(csv.DictReader(f), start=2):  # file line, header = line 1
+            line_of.setdefault(r["codaNUM2018"], []).append(line)
             n = int(r["nClicks"])
             if n in (5, 6):
                 control.append((r["codaNUM2018"], re.split(r"[/-]", r["Date"])[2],
                                 [float(r[f"ICI{i}"]) for i in range(1, n)]))
     control = random.Random(1).sample(control, 1200)
 
+    found_control = search(snippets, control)
     report("Positive control, S01 DominicaCodas 5-6-click codas (sample of 1,200, seed 1), by year",
-           control, search(snippets, control))
+           control, found_control)
     report("S28V 5-6-click codas other than the 24 sharp cases, by day (1990 = background)",
            ordinary, search(snippets, ordinary))
     report("S28V 2018 sharp cases of #28 and their peers, by day", targets, search(snippets, targets))
+    if args.s07_classes:
+        s07_sensitivity(args.s07_classes, args.s07_keep, control, found_control, line_of)
+
+
+def s07_sensitivity(path, keep, control, found, line_of):
+    """Post-freeze: the frozen control's result restricted by #1011's per-clip blocks."""
+    keep = [k.strip() for k in keep.split(",") if k.strip()]
+    with path.open(newline="") as f:
+        pairs = [(int(r["line"]), r["block"]) for r in csv.DictReader(f) if r["line"]]
+    block_of = dict(pairs)
+    if len(block_of) != len(pairs):
+        raise SystemExit(f"{path.name}: a DominicaCodas line is joined to more than one clip")
+    if any(len(line_of[c]) != 1 for c, _, _ in control):
+        raise SystemExit("codaNUM2018 is not unique for a control row")
+    unknown = set(keep) - set(block_of.values())
+    if unknown:
+        raise SystemExit(f"--s07-keep: no such block in {path.name}: {sorted(unknown)}")
+    labelled = [(c, block_of.get(line_of[c][0], "no S07 clip"), g) for c, _, g in control]
+    kept = [x for x in labelled if x[1] in keep]
+    rest = [x for x in labelled if x[1] not in keep]
+    print("SENSITIVITY (post-freeze, not the frozen rule; after @egbred, #1011)")
+    report(f"Positive control above, rows joined to S07 clips of blocks {', '.join(keep)}, by block",
+           kept, found & {c for c, _, _ in kept})
+    report("Positive control above, other rows (not kept), by block",
+           rest, found & {c for c, _, _ in rest})
 
 
 if __name__ == "__main__":
