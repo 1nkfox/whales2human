@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1388 · The last gap of a call](last-gap.md) | Slow endings are loosely tied to the opening in two seas. Separately, in Dominica calls without a slow ending the last gap stays alike within one caller for seconds. Find slow endings with known callers. |
 | [T-1374 · An inner clock in calls](inner-clock.md) | No clock. Long even calls hold one speed, and a slow last gap in the Pacific is only weakly tied to the opening. Test what sets that last gap. |
 | [T-1339 · Call length and depth](pressure-tempo.md) | No common effect: +.025 per tenfold pressure, 95% −.079 to +.130. Test `1+1+3` below 5 m on new tags. |
 | [T-1376 · Does the last dive count more?](dive-memory.md) | On 43 single-tag dates neighbouring dives are alike in depth and in the silence before them, not clearly in length. Do not shuffle a whale's dives freely in companion tests. |
@@ -298,6 +299,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-811 · Can the receiver level difference carry to the next click?](coda-811.md) | Repeat on separate synchronized deployments with calibrated hydrophones and verified direct arrivals. Compare against a gain estimated from the full earlier part of the row. |
 | [T-815 · Local continuity in the Dominica catalogue](coda-815.md) | Recover original timestamps and repeat the same tests on independently ordered recordings, holding whole excerpts out of training. |
 | [T-820 · Time direction inside a pulse](coda-820.md) | Try the unchanged rule on new equipment and independent dates with peak locations selected blind to time direction. |
+| [T-1440 · Duration order on one extra date](coda-1440.md) | Collect ten disjoint comparisons on at least two new dates with independently tracked callers. |
 | [T-823 · Locating a hidden third mark](coda-823.md) | On fresh clips compare lists matched for spacing, count and tolerance, then test a single choice against the stronger flank. |
 | [T-269 · Does the reply follow the caller's tempo across coda types?](tempo-following.md) | Not established. Test the coda against the shared tempo of the last 30 s on independent encounters. Corrected gain +0.01282 (7/7 dates), p = 0.0070 vs 0.0024. |
 | [T-1095 · Which opening matches the return after an overlap?](coda-1095.md) | Collect new synchronized views with independently localized callers, confirmed breaks in production and follow-up beyond the mark. Keep the same opposition and return rules. |
@@ -307,6 +309,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-506 · Opening pace after a return](rhythm-return.md) | Seek independently attributed returns and audio coverage. Only three control pairs qualified. A single interval reversed the forecast comparison on six shared histories. [Workbook match, unresolved waveform](rhythm-return.md#where-is-the-disputed-mark). |
 | [T-1118 · Two common types in one recording file](coda-1118.md) | Repeat in independent continuous recordings split into equal durations before assigning types or dialects. |
 | [T-672 · Double interval midpoints](midpoint.md) | Obtain at least 20 doubles on six paired dates with synchronized recordings and blind independent click assignments. |
+| [T-1389 · Which role gives the longer coda next?](coda-1389.md) | Check independent roles on new dates with enough changes in call size. |
 | [T-691 · Timing error in Pacific ending controls](pivot-stress.md) | One interior 1 ms shift per matched date leaves 11.29 points. Estimate joint timing and segmentation errors from independent annotations. |
 | [T-1106 · Weak stereo neighbours](coda-1106.md) | Use new recordings with timed two-channel injections at known levels and establish sensitivity before revisiting any field candidate. |
 | [T-704 · Motion coverage and rate](sensor-loss.md) | Available units ranked higher in 26 of 30 pairs. Upper tail 11/286. Check selection on independent instruments and dates. |
