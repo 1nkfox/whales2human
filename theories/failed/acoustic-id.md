@@ -144,7 +144,7 @@ The replay deficit to P persists under every single deletion, though
 removing LAIUS drops the false-name rate to 8.65%. These are
 influence ranges.
 
-**Correction to [#182](https://github.com/DenisSergeevitch/whales2human/pull/182).**
+**Correction [#1167](https://github.com/DenisSergeevitch/whales2human/pull/1167) to [#182](https://github.com/DenisSergeevitch/whales2human/pull/182).**
 As [@DenisSergeevitch noted in review](https://github.com/DenisSergeevitch/whales2human/pull/182#pullrequestreview-6451439284),
 the original lower endpoint .5245 is the score without ATWOOD.
 Omitting FRUIT gives .5238. All 17 eligible calls on 29 April 2014
