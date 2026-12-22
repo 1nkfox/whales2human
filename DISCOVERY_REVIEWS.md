@@ -1796,6 +1796,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#756](https://github.com/DenisSergeevitch/whales2human/pull/756). No discovery changed. [T-756](theories/failed/hydrocue.md) · The acoustic width signal did not yield reliable movement forecasts. No progress change.*
 *Reviewed 2026-12-21 in [#769](https://github.com/DenisSergeevitch/whales2human/pull/769). No discovery changed. The [first-label estimator](theories/current/dayvoice.md) compares two disjoint samples on the same tagged whale and date. Two named wearers recur, too few to separate day and wearer effects. It has no identified listener, time order or subsequent behavior.*
 *Reviewed 2026-12-21 in [#772](https://github.com/DenisSergeevitch/whales2human/pull/772). No discovery changed. [Two protocols on the same clock](theories/current/ipiclock.md) · A repeated time key cannot establish an acoustic source or change an existing biological finding.*
+
+2026-12-22 · @weals-theater · [#1386](https://github.com/DenisSergeevitch/whales2human/pull/1386). No discovery changed. [T-1386](theories/failed/coda-1386.md) The frozen directions lost to a single gap under both survey weightings. This limits transfer from #1261 without changing its local scores.
+
 *Reviewed 2026-12-21 in [#796](https://github.com/DenisSergeevitch/whales2human/pull/796). No discovery changed. [Predicting near full scale](theories/failed/crest-limit.md) lost to an earlier threshold flag on both dates. No converter or behavior inference.*
 
 2026-12-22 · @weals-theater · [#1382](https://github.com/DenisSergeevitch/whales2human/pull/1382). No discovery changed. [T-1382](theories/failed/coda-1382.md) Synthetic mixtures give a negative label recovery result under known edges. No caller or receiver was assigned.
@@ -2231,3 +2234,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1378](https://github.com/DenisSergeevitch/whales2human/pull/1378). No discovery changed. The [switch forecast](theories/failed/turns-motion.md) failed and [both qualifying windows](theories/current/turns-onset.md) share one descent. The [boundary comparison](theories/current/turns-boundaries.md) reuses the same recordings. No progress check changed.*
 
 *Reviewed 2026-12-22 in [#1436](https://github.com/DenisSergeevitch/whales2human/pull/1436). No discovery changed. The [T-1383 clarification](theories/failed/shape-risk.md) separates the paired comparison from the gain on two dates without misses or warnings. All forecasts are unchanged.*
+*Reviewed 2026-12-22 in [#1387](https://github.com/DenisSergeevitch/whales2human/pull/1387). No discovery changed. [Back to the depth of a good hunt?](theories/failed/good-hunt.md) finds no return on 29 dates. More feeding buzzes did not bring the next hunt nearer in depth (-.18, one-sided p .997). The opposite sign is not stable. It concerns single whales, not communication. No progress check moves.*
+
