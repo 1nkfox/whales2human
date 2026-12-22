@@ -541,6 +541,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1427 · Weber's law in call timing](weber/README.md)
 
+[T-1671 · The pulse interval of one whale, depth and the last dive](cold-head/README.md)
+
 [T-1616 · Loudness in company](louder/README.md)
 
 [T-1512 · When silence in a tag table means silence](covered/README.md)
