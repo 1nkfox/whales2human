@@ -72,6 +72,8 @@ should print `All common rows and forecasts checked.` and 81 positive
 settings. None reaches .001. Reusing these deployments tests calculation
 and sensitivity only.
 
+[T02 · Third click after another role enters](../theories/failed/entry-half.md#replay) · 282 openings.
+
 ## T01 · Audit the paired-follow claim
 
 This exploratory audit checks whether W05's fast/slow movement contrast is
