@@ -8400,6 +8400,17 @@ Expect 966 wearer starts, 284 candidate triples and **282 scored** after two dis
 
 Omit `--cases` for summaries. Otherwise the final table lists S01 row numbers (header = 1) for the prior wearer, incoming and next wearer calls. For all 178 misses select disputed = 0 and gain_ms < 0. This reproduces the annotation analysis without manual edits. It cannot verify the original acoustic assignments.
 
+## T-254
+
+[Does a faster coda invite a quicker reply?](../theories/failed/fast-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/fast_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/fast_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00074** (5/7 dates), p = 0.9091 (shuffle) and 0.5524 (rotation), verdict `FAIL`, and −0.00078 on the later dates. The [report](../theories/failed/fast-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Recipient roll
 
 [T-31](../theories/failed/recipient-roll.md) tests the [frozen forecast](roll-plan.md) and [subsequent checks](roll-checks.md). Use the S01 download in [Start with one file](#start-with-one-file). From [Jacobs et al., S06 v2](https://doi.org/10.17632/msvscjgtfp.2) place eleven `prh10.mat` files in `$D/S06` outside the clone. Use `sw14_` with 106a, 106b, 114b, 119a and 119b, and `sw15_` with 061b, 078a, 078c, 085a, 090a and 090b. The script verifies [SHA-256](inputs.sha256) for these files and the S01 CSV. There are no manual scores or downloads by the script.
