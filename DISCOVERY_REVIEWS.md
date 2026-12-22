@@ -1498,6 +1498,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#812](https://github.com/DenisSergeevitch/whales2human/pull/812). No discovery changed. [T-812](theories/failed/coda-812.md) Two-to-one ratios failed against nearby ratios and shifting controls. The early H3 margin against C was out of reach. No physical reference was available.
 
+2026-12-22 · @weals-theater · [#1134](https://github.com/DenisSergeevitch/whales2human/pull/1134). No discovery changed. [T-1134](theories/failed/coda-1134.md) The gap update increased error against shared history and B alone on the three-date average.
+
 2026-12-22 · @weals-theater · [#824](https://github.com/DenisSergeevitch/whales2human/pull/824). No discovery changed. [T-824](theories/failed/coda-824.md) Pacific span and spacing gains did not transfer to Dominica.
 
 2026-12-22 · @weals-theater · [#814](https://github.com/DenisSergeevitch/whales2human/pull/814). No discovery changed. [T-814](theories/failed/coda-814.md) Motion did not consistently beat call order. The pulse override could not reach the planned improvement.
@@ -1630,6 +1632,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#531](https://github.com/DenisSergeevitch/whales2human/pull/531). No discovery changed. [Last ascent](theories/current/last-ascent.md) tests pressure as a reason to exclude a window. A later cross-date comparison found no acceleration advantage over pitch. The magnetic check reproduces 14.85 turns on 061c without establishing detachment. The corrected pressure and click grids keep both complete warning losses. The W02 flags and the #509 forecasts remain unchanged.*
 
+
+*Reviewed 2026-12-22 in [#1132](https://github.com/DenisSergeevitch/whales2human/pull/1132). No discovery changed. [T-1132](theories/current/own-cycle-recount.md) recounted [T-516](https://github.com/DenisSergeevitch/whales2human/pull/516) on the same S04 May 2018 worksheets with an independent standard-library reader and reproduced it exactly (244 cases, O 31 vs E_own 39.77, HR 0.676). A bout-preserving 3–10 s shift removes the shortage (median HR 1.057, p 0.006); the check for wearer codas without pulse intervals is unresolved (E_own 7.59, below the planned 8). It is not an independent confirmation: same 19 clips, 2 dates, 3 tags. The progress bar does not change.*
 *2026-12-21 · [#890](https://github.com/DenisSergeevitch/whales2human/pull/890) · @weals-theater. No discovery changed. [T-403 follow-up](theories/failed/obs403.md) reproduces the annotation score. Missing quality and review masks leave 0/162 negatives certified. A separate May 23 check found six cases with clicks detected, coda start not labelled. One appeared among eight negatives with full crop support and a later detection. No new recipient claim or progress check.*
 
 *Reviewed 2026-12-21 in [#959](https://github.com/DenisSergeevitch/whales2human/pull/959). No discovery changed. [T-959](theories/failed/matched-wearer.md) asked T-131's question with the tag wearer as the copied whale, against the wearer's own cycle. No difference was detected between its start rate after a copied and an uncopied reply (ratio 0.86, permutation p 0.58). Shuffled labels alone give 0.90. A placebo gave 0.81 (post hoc permutation p 0.72), consistent with shared repertoire. Wearer coverage on the S19A tags is undocumented, so this does not supply the coverage T-131 lacked. The prediction is retired for timing.*
@@ -1656,6 +1660,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 by @ZabelinK in [#944](https://github.com/DenisSergeevitch/whales2human/pull/944). No discovery changed. The [support calculation](experiments/tempo-support.md) sets aside a confirmation on these panels. The association of arrival and rhythm remains untested.*
 
 *Reviewed 2026-12-22 in [#1115](https://github.com/DenisSergeevitch/whales2human/pull/1115). No discovery changed. [T-1115](theories/failed/company-signals.md) found no passing prediction across ten company tests. Daily field records do not establish who heard a call or forecast an individual response.*
+
+*Reviewed 2026-12-21 by @ZabelinK in [#1053](https://github.com/DenisSergeevitch/whales2human/pull/1053). No discovery changed. The [source comparison](experiments/ornament-agreement.md) finds disagreements in the ornament indicators on candidate views, including one at a deployment boundary.*
 
 *Reviewed 2026-12-22 in [#1136](https://github.com/DenisSergeevitch/whales2human/pull/1136). No discovery changed. [T-1136](theories/current/calf-path.md) could not verify direct arrivals on one reused pair. No braking in five comparable windows or their controls.*
 
