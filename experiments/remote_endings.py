@@ -274,23 +274,43 @@ def compare(src,dst,data,details):
 
 
 HERE = Path(__file__).resolve().parent
-MANIFESTS = {
-    'S04': ('inputs.sha256','1adef0b722b52b61235717c3a09cc25107e02c18f135b1fc55a821721643c78b'),
-    'S62R': ('coda-sonar.sha256','b8602b645191ec6ba4e144e53002d84f91c0eab565dc659f308a61a7a120b3ce')}
+MANIFESTS = {'S04': 'inputs.sha256', 'S62R': 'coda-sonar.sha256'}
 IPI = '8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e'
 
 
+def pinned_sheets(manifest, source):
+    # Hash selected worksheet entries only, in path order.
+    clips = {
+        'sw140a': (2, 3, 15, 16),
+        'sw140b': (7, 8, 11, 12, 13, 14, 25, 27, 28, 30, 31, 33, 36, 38),
+        'sw143a': range(1, 10),
+    }
+    if source == 'S04':
+        wanted = {f'S04/{tag}_Coda_{i}.xls' for tag in clips for i in clips[tag]}
+        expected = '95773d4471f83667d20babb1b9ce86c4fd0092492261ef60872dd8bbdd0ee47c'
+    else:
+        numbers = (70, 86, 104, 109, 116, 157, 184, 192, 205, 221, 225, 232)
+        wanted = {f'Remote/CETI23-{i:03}.xls' for i in numbers}
+        expected = 'f13194dcd9a6dfe526a1fa247723ca2c55b8fa0a4d55007e36ed60c6fbf5d57b'
+    rows = []
+    for line in manifest.read_text(encoding='utf-8').splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1] in wanted:
+            rows.append((parts[1], parts[0]))
+    rows.sort()
+    canonical = ''.join(f'{h}  {path}\n' for path, h in rows)
+    if sha256(canonical.encode()).hexdigest() != expected:
+        raise ValueError(f'Changed or missing entries in {manifest.name}')
+    return [(h, path) for path, h in rows]
+
+
 def worksheets(root, source):
-    name, pin = MANIFESTS[source]
-    manifest = HERE/name
-    assert sha256(manifest.read_bytes()).hexdigest()==pin
     files = []
-    for line in manifest.read_text().splitlines():
-        digest, key = line.split()
-        if key.endswith('.xls'):
-            path = root/Path(key).name
-            assert sha256(path.read_bytes()).hexdigest()==digest
-            files.append(path)
+    for digest, key in pinned_sheets(HERE/MANIFESTS[source], source):
+        path = root/Path(key).name
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(path.name)
+        files.append(path)
     assert len(files)==(27 if source=='S04' else 12)
     return sorted(files)
 
