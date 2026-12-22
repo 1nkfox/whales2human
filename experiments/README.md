@@ -269,6 +269,8 @@ and sensitivity only.
 
 [T02 · Third click after another role enters](../theories/failed/entry-half.md#replay) · 282 openings.
 
+[T02 · Recovery of the beat by click four](../theories/failed/gap-payback.md#replay) · 208 matched pairs and a separate reconstruction.
+
 ## T01 · Audit the paired-follow claim
 
 This exploratory audit checks whether W05's fast/slow movement contrast is
@@ -370,6 +372,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
 
+[T-1535 · Absent names on a different recorder](id-outsiders.md)
+
 [T-1410 · Similarity on two dates](id-distance.md)
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
@@ -389,6 +393,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1465 · Overlapping endings on May recordings](id-overlap.md)
 
 [T-1071 · Repeat speed after a gap](slower-retries.md)
+
+[T-1544 · Two adult labels within one coda type](id-cepstrum.md)
 
 [T-1411 · Predicting catalogue labels on later dates](id-block.md)
 
@@ -5670,6 +5676,27 @@ per-row, pooled and uniform pooled gains, actual pooled warnings
 and events with a pooled contrast. Delete gives those three gains
 for the remaining clips on that date. Expect −.004254 per row
 on May 23 with 250 ms advance.
+
+## Timing the same pause twice
+
+[T02 · #1529](https://github.com/DenisSergeevitch/whales2human/pull/1529) ·
+[Result](../theories/current/pause-alignment.md) ·
+[Arrival plan](pause-alignment-plan.md) · [Local plan](pause-local-plan.md) ·
+[Code](pause_alignment.py)
+
+Set `CSV` to the external [S19A](../SOURCES.md#s19a-retagged-deployment)
+table at `aab40e2`. From the root with Python 3.11+:
+
+```sh
+python3 -I experiments/pause_alignment.py "$CSV" --local
+python3 -I experiments/pause_alignment.py "$CSV" --local --details
+```
+
+Expect 94 and 17,160 lines. Of 552 exclusive warnings in
+[the original test](#two-tag-pauses), three survived the credit screen.
+Fitting first arrivals outside two minutes on either side removed
+those three and added four. Check the seven cases on each recorder
+separately. Five lack a consistent block.
 
 ## Two-tag pauses
 
@@ -29267,6 +29294,21 @@ full-scale-free mean. Expect 206 and 104 decisions. Independent
 checking uses the same file list and compares against a second
 calculation. Expect primary totals of 192 and 99.
 
+## Coda 1588
+
+[Report](../theories/failed/coda-1588.md) · [Plan](https://github.com/weals-theater/whales2human/blob/ba809b94f88d1d1c2b4c81db8adcd83adb4e5fdb/experiments/clock-regret-plan.md)
+
+Use Python 3.11+ with NumPy at repository root. Set CLICKS to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt f35af43 and TRAIN to [S299R](../SOURCES.md#s299r-regular-search-trains) Supplement_data.csv e454459. Set D to an existing scratch directory. The main script checks both SHA-256 pins. The check verifies S429C and uses the two pairs of UTC cutoffs directly. Separate terms unclear. Keep data and logs local.
+
+```sh
+python3 -IB experiments/coda_1588.py "$CLICKS" "$TRAIN" > "$D/choice"
+python3 -IB experiments/coda_1588_check.py "$CLICKS" > "$D/rebuilt"
+grep -E '^(case|weight|masked|loss) ' "$D/choice" | diff -u - "$D/rebuilt"
+grep -E '^(fit|weight|n full|loss [a-z]+ all|masked [a-z]+ all)' "$D/choice"
+```
+
+Expect 7,491 identical lines, including 2,480 cases per training regime. Fit gives total, recent and older counts. Weight gives availability flag, count and tenths. Case gives date, direction, ns, outcome, flag, B probability and five each of joint, chosen and older. N gives test cases, breaks, complete coverage and missing nominal. Loss gives nominal Brier then worst excess, each in order of learned, B, half, joint and older. Full means .20413445, .20874899, .20637877, .20413445, .20379212. Masked shows joint minus availability-only losses by shift.
+
 ## Missing marks on seven dates
 
 [T-1022 plan](hidden-dates-plan.md) · [Report](../theories/current/hidden-dates.md)
@@ -29729,6 +29771,38 @@ dates. Miss lines give true label then model and matched forecasts.
 Rare lines give both opening flags, both ending flags and minimum
 ending gap in ms. Worksheet rows start at one including headers.
 The check should end at 3,467,940 pairings and 3,231 predictions.
+
+## Coda 1536
+
+[A quick roll return or none at all?](../theories/failed/coda-1536.md) · [Plan before scoring](https://github.com/weals-theater/whales2human/blob/ab7624058828e06d65901d18dae2ae17d640e86b/experiments/small-roll-return-plan.md)
+
+Use Python 3.12+ from the repository root in a fresh environment. Tested with 3.14.6. Keep the original files and all case logs outside Git. Both calculations check SHA-256 before use. Set the four shell variables to existing local paths.
+
+- `CLICKS` points to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt, revision f35af43, from the Marques supplement and original field teams, SHA-256 `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate terms unclear.
+- `ROLES` points to [S19A](../SOURCES.md#s19a-retagged-deployment) dswp-2014-2016-retagged-maor-2025.csv by Assayag et al., revision aab40e2, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. Separate dataset terms unclear.
+- `MOTION` contains [S06](../SOURCES.md#s06-depth-and-posture) v2 MAT files by Jacobs et al. and DSWP, CC BY 4.0. Append `prh10.mat` to sw14_119a, sw14_119b, sw15_078b, sw15_078c, sw15_090a and sw15_090b. See the six hashes in [TAGS](coda_1219.py) and [inputs.sha256](inputs.sha256).
+- `D` is an existing output directory. There is no manual selection step.
+
+```sh
+python3 -m pip install numpy==2.5.5 scipy==1.18.1
+python3 -IB experiments/coda_1536.py experiments/coda_1219.py "$CLICKS" "$ROLES" "$MOTION" > "$D/main.log"
+python3 -IB experiments/coda_1536_check.py experiments/coda_1536.py experiments "$CLICKS" "$ROLES" "$MOTION" > "$D/check.log"
+grep -v '^flow ' "$D/main.log" | diff -u "$D/check.log" -
+grep -E '^(input|flow|direction|day|mean) ' "$D/main.log"
+```
+
+
+Expect an empty diff over 13,653 case lines across five settings. Both implementations use [T-1219](coda_1219.py) input verification and share fold assembly and printing. The check uses [alternate binning and copy checks](coda_1219_check.py), walks crossings one at a time, computes neighbors with a tree and uses integer votes for the three losses.
+
+* Flow gives clock shift, rolling mean width, B, grid size after first mark bounds, survivors after recent marks, regular A, possible-copy filter and past motion. Then come missing and retained counts for triggered and other windows respectively.
+* Case gives shift, width, B, second, trigger, sign of five-step depth change, past crossing count, past class, future crossing count, outcome, rotated flag, three shared and three B votes out of 27, and the updated, shared and B losses. Classes are 0 small quick excursion, 1 other complete excursions only and 2 no complete excursion. Use each loss on its respective triggers.
+* Direction gives triggered class counts by B. Day gives usable and triggered windows, classes on triggers then on the remaining windows, overlap with rotated triggers, the three losses above and the rotated gain over shared. Mean averages dates equally. Expect nominal values .61980984 versus .61869558 shared and .61664753 B only.
+
+To display every nominal trigger without the predicted outcome, run
+
+```sh
+awk '$1=="case" && $2==0 && $3==4 && $6==1 && $11!=0' "$D/main.log"
+```
 
 ## Choosing among peak trains
 
@@ -37686,3 +37760,62 @@ P="$D/env/bin/python"; E=experiments/leaving-or-hearing
 
 Expect 38 dives, 9 against 5 and `no difference shown`. `after.py` and `deaf.py` were written after the score.
 
+## Who waits
+
+[Result](../theories/failed/who-waits.md) · [Plan](who-waits/plan.md) · [Expected output](who-waits/output.txt).
+Needs the 13 files named in [inputs.sha256](who-waits/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/who-waits
+"$P" -I $E/who_waits.py "$D/S06" --plan
+"$P" -I $E/who_waits.py "$D/S06"
+"$P" -I $E/checks.py "$D/S06"
+"$P" -I $E/recount.py "$D/S06"
+"$P" -I $E/after.py "$D/S06"
+```
+
+Expect 19 cases, .49 and .44, both `not shown`. `after.py` and the end of `checks.py` were chosen after the score.
+
+## Call memory
+
+[Plan](call-memory-plan.md) · [analysis](call_memory.py) · [separate check](call_memory_check.py) · [result](../theories/failed/call-memory.md).
+
+Uses the [S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV, whose SHA-256 the analysis checks. NumPy for the analysis, standard library for the check. Tested on Python 3.11.0 and NumPy 2.4.6.
+
+```sh
+python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --turns 400
+python3 -I experiments/call_memory_check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --turns 200 --kinds count
+python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --turns 200 --kinds fine
+python3 -I experiments/call_memory.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --simulate 12 --turns 40 --part 8
+```
+
+About two minutes for the first and one for each of the next three. Expect 3,115 targets on 13 dates, bits 1.539, 1.565, 1.442, 1.442, 1.436 and 1.432, then `NOT SHOWN` for both `WEAR` and `PULL`. The check prints the same bits and the direct count, +0.039. The last command runs one planted world (0 to 10) in about three minutes. Number 8 gives `WEAR` 12 of 12.
+
+
+## Pace bracket
+
+[T-1542](../theories/failed/pace-bracket.md) · [plan](pace-bracket-plan.md). Download the linked [S19A](../SOURCES.md#s19a-retagged-deployment) CSV outside the checkout as retagged.csv. Set D to that directory. Standard library only.
+
+```sh
+python3 -I experiments/pace_bracket.py "$D/retagged.csv"
+python3 -I experiments/pace_bracket_check.py "$D/retagged.csv"
+python3 -I experiments/pace_bracket_check.py "$D/retagged.csv" --unique
+```
+
+Run in order for checksum verification. Views give annotated start ranges in microseconds. Cases give tag, A and X CSV lines including header, lead in microseconds and absolute errors in ms (midpoint, latest, cue). Expect 173 starts, 14 dates, 46.81 / 35.98 / 46.11 ms before the stricter guard. Independent recount agrees. Excluding records with tied starts leaves 113.
+
+## After tagging
+
+[Result](../theories/current/after-tagging.md) · [Plan](after-tagging/plan.md) · [Expected output](after-tagging/output.txt).
+Needs the 13 files named in [inputs.sha256](after-tagging/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, checked by hash. Python 3.12.16, numpy 2.2.6, scipy 1.18.1.
+
+```sh
+P="$D/env/bin/python"; E=experiments/after-tagging
+"$P" $E/after_tagging.py "$D/S06" --plan
+"$P" $E/after_tagging.py "$D/S06"
+"$P" $E/checks.py "$D/S06"
+"$P" $E/recount.py "$D/S06"
+```
+
+Expect 6 joint departures from hour 3 on, p .0009.
