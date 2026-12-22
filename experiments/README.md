@@ -39345,4 +39345,4 @@ python -I experiments/vowel_length_after.py "$D"     # checks added after the sc
 python -I experiments/vowel_length_check.py "$D"     # second program, 20 s
 ```
 
-Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes.
+Expect −0.1318 s and t = −6.84 for the published model, −0.0504 s inside a bout and −0.0173 s where the vowel changes. The checks after the score give −0.0699 s with log depth and 29 codas credited twice.

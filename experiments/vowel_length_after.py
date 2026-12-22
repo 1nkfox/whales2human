@@ -2,6 +2,7 @@
 
 python experiments/vowel_length_after.py INPUTS
 """
+import csv
 import math
 import pathlib
 import sys
@@ -99,3 +100,85 @@ for w in V.FOUR:
 print("days with both labels, i minus a:", {rows[g[0]]["tag"]: round(float(y[g][lab[g]].mean() - y[g][~lab[g]].mean()), 3) for g in V.groups(rows, "tag") if 0 < lab[g].sum() < len(g)})
 within = sum(((y[g] - y[g].mean()) ** 2).sum() for g in gs)
 print(f"share of the spread of all lengths that lies between bouts: {1 - within / ((y - y.mean()) ** 2).sum():.2f}")
+
+
+def fixed(y, x, unit, block, more=()):
+    """Least squares slope on x with a level per unit and extra columns, leaving out one block at a time."""
+    X = np.column_stack([x, *more, *[(unit == u) for u in sorted(set(unit))]]).astype(float)
+    fit = lambda k: np.linalg.lstsq(X[k], y[k], rcond=None)[0][0]
+    b, names = fit(np.ones(len(y), bool)), sorted(set(block))
+    left = np.array([fit(block != u) for u in names])
+    n = len(names)
+    half = stats.t.ppf(.975, n - 1) * math.sqrt((n - 1) / n * ((left - left.mean()) ** 2).sum())
+    return f"{b:+.4f} s [{b - half:+.4f}, {b + half:+.4f}]"
+
+
+print("\nE. Depth as a smooth term, one level per whale, leaving out one bout at a time")
+depth = np.array([max(r["depth"], 0) for r in rows])
+deep = np.log1p(depth / 10)
+name = lambda key: np.array([str(r[key]) for r in rows])
+block = name("bout")
+for title, k in ("all depths", depth >= 0), ("above 20 m", depth < 20), ("under 10 m", depth < 10), ("10 to 20 m", (depth >= 10) & (depth < 20)):
+    a = lab[k], who[k], block[k]
+    print(f"{title}, {k.sum()} codas ({lab[k].sum()} i): no depth {fixed(y[k], *a)}; log depth {fixed(y[k], *a, [deep[k]])}; and its square {fixed(y[k], *a, [deep[k], deep[k] ** 2])}")
+print("above 20 m, a and i by whale:", {w: (int((~lab[(who == w) & (depth < 20)]).sum()), int(lab[(who == w) & (depth < 20)].sum())) for w in V.FOUR})
+for title, key in ("inside bouts of 10 s", "bout"), ("inside bouts of 60 s", "wide"):
+    u = name(key)
+    print(f"{title}: no depth {fixed(y, lab, u, u)}; log depth {fixed(y, lab, u, u, [deep])}")
+
+print("\nF. Inside a bout, by the silence that ends it")
+clock = [r for r in csv.DictReader(open(pathlib.Path(sys.argv[1]) / "S19A/retag.csv", encoding="utf-8-sig")) if r["Focal"] == "1.0"]
+calls = {}
+for r in clock:
+    calls.setdefault(r["Tag"], []).append((float(r["TsTo"]), float(r["Duration"]), r["codaNUM2018"].split(".")[0]))
+for gap in 8, 10, 12, 15, 20, 30, 60:
+    at, n = {}, 0
+    for x in calls.values():
+        x.sort()
+        n += 1
+        for i, (t, _, k) in enumerate(x):
+            n += i > 0 and t - x[i - 1][0] - x[i - 1][1] >= gap
+            at[k] = n
+    u = np.array([at[r["k"]] for r in rows])
+    g = [np.flatnonzero(u == v) for v in sorted(set(u))]
+    r = V.test1(y, lab.astype(float), g, rng, 20000)
+    print(f"{gap} s: {r['b']:+.4f} s [{r['lo']:+.4f}, {r['hi']:+.4f}], p = {r['p']:.4f}, {r['bouts']} bouts")
+in_bout = np.concatenate([g for g in gs if 0 < lab[g].sum() < len(g)])
+print("10 s, leaving out one tag at a time:", fixed(y[in_bout], lab[in_bout], block[in_bout], name("tag")[in_bout]))
+
+print("\nG. Codas credited to two wearers, matched by the day in the tag name")
+twice = set()
+for i, a in enumerate(clock):
+    for b in clock[:i]:
+        if a["Tag"] != b["Tag"] and a["Tag"][2:5] == b["Tag"][2:5] and a["nClicks"] == b["nClicks"] and int(a["nClicks"]) > 2:
+            if max(abs(float(a[f"ICI{j}"]) - float(b[f"ICI{j}"])) for j in range(1, 41)) < .002:
+                twice |= {a["codaNUM2018"].split(".")[0], b["codaNUM2018"].split(".")[0]}
+keep = np.array([r["k"] not in twice for r in rows])
+part = [r for r, k in zip(rows, keep) if k]
+r = V.test1(y[keep], lab[keep].astype(float), V.groups(part), rng, 20000)
+print(f"{(~keep).sum()} of {len(rows)} codas left out (the scored program found {sum(r['twice'] for r in rows)})")
+print(f"inside a bout: {r['b']:+.4f} s [{r['lo']:+.4f}, {r['hi']:+.4f}], p = {r['p']:.4f}, {r['bouts']} bouts, {r['codas']} codas | {V.verdict(r)}")
+print("published model: %+.4f s, t = %.2f" % V.model(y[keep], lab[keep].astype(float), who[keep])[:2])
+print("where the label changes:", ratio([jumps(g, lab[g], keep[g]) for g in gs if len(g) > 1]))
+
+print("\nH. Dip values as in Table 3")
+print({v: {w: round(V.dip(y[(who == w) & (lab == (v == "i"))]), 4) for w in V.FOUR} for v in "ai"})
+whale_mean = {w: y[who == w].mean() for w in V.FOUR}
+total = sum((v - whale_mean[w]) ** 2 for v, w in zip(y, who))
+print(f"share of the spread within whales that lies between bouts: {1 - within / total:.2f}")
+
+print("\nI. One length of i again, with neighbours in a bout alike (correlation .72, the independent check's estimate)")
+for w in "ATWOOD", "FORK":
+    v = y[(who == w) & lab]
+    part = V.groups([r for r in rows if r["whale"] == w and r["i"]])
+    size, (between, inner), d = [len(g) for g in part], V.spread(v, part), V.dip(v)
+    for shape in "normal", "uniform":
+        null = []
+        for _ in range(3000):
+            z = V.one_length(size, between, 0, shape, rng)
+            e = rng.standard_normal(len(z)) * math.sqrt(inner)
+            for g in part:
+                for a, b in zip(g, g[1:]):
+                    e[b] = .72 * e[a] + math.sqrt(1 - .72 ** 2) * e[b]
+            null.append(V.dip(z + e))
+        print(f"{w}, {shape} bouts: p = {V.share(np.array(null), d):.4f}")

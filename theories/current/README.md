@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-NNNN · Coda vowel and call length](vowel-length.md) | Inconclusive. The published 0.13 s gap between `a` and `i` codas is about 0.05 s inside a bout and 0.02 s between neighbours. Seek long runs around a change of vowel on new tags. |
+| [T-NNNN · Coda vowel and call length](vowel-length.md) | Inconclusive. The published 0.13 s gap between `a` and `i` codas is about 0.02 s between neighbours and 0.05 to 0.11 s inside a bout, and depth may explain part of it. Seek long runs around a change of vowel at a steady depth. |
 | [T-1507 · Codas off California](california-codas.md) | Not shown. Nine blind-marked leads in 33 hours, at most two in one encounter. A second reader accepted 19 and would count two encounters. Listen to encounter 63 first. |
 | [T-1572 · Caller depth from one coda](caller-depth.md) | The same codas recorded by the caller's tag and by a distant receiver on new dates, to test whether the depth cue reaches a listener. |
 | [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
