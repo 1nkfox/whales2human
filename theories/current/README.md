@@ -66,6 +66,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
 | [W03 · A missed direct peak](w03-delayed-pick.md) | One of two pairs on one reused date withstands any one late A1 or A2 pick under the split-five constraints. Seek new synchronized views with blind first arrivals and independent source identities. |
+| [W03 · Partially shared marks](w03-shared-marks.md) | 3/166 flagged, +0.86 percentage points vs shifted prefixes, below the five-point target. Both March W03 switches survive. Annotate the three flagged pairs on synchronized channels. |
 | [T-357 · What follows a shorter reply?](clarification-repeat.md) | Slow repeats occurred after 0/21 shorter and 2/35 equal-count replies on development. No comparable pairs met all criteria. Inconclusive. Seek independently tracked alternating turns with both reply types close in time and observed fifth turns. |
 | [T-1199 · Can both speakers be traced?](reply-source.md) | Two tags give a–b–b and b–b–a. Seek uninterrupted alternating turns on new dates. |
 | [T-1035 · Can a recording contain both sides of a comparison?](pair-span.md) | Log both arms and empty visits. Retrospective window effects cannot identify a response. |
@@ -301,7 +302,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-855 · Two Hellenic recordings](hellenic-files.md) | Obtain multiple equal-duration recordings per date with independently assigned callers. |
 | [T-867 · Six deletions](six-deletions.md) | Check whether endpoint matches persist with independent blind annotation of continuous recordings. |
 | [T-877 · Depth-bound credits](depth-credit.md) | On the current annotation coverage, depth cannot check a credit: all 333 shared views had the wearers within 8.7 m, and all 31 far credited codas fall outside the other tag's annotated span. Confirm with the Dominica Sperm Whale Project that audio exists at the 26 usable predicted times, then annotate it blind and score it with a clock reference that does not come from the credited codas. |
-| [T-1125 · Replacing the matched quarter of distinctive Pacific coda occurrences](coda-1125.md) | Repeat on new surveys with independently assigned memberships and label changes forced on both sides. |
+| [T-1125 · Replacing the matched quarter of distinctive Pacific coda occurrences](coda-1125.md) | [Opening rhythm improved catalogue recovery](../../experiments/clan-openings/README.md) with full donors. Masking dates reduced support. Repeat on new surveys with independently assigned membership. |
 | [T-952 · Three gap assignments](order-cost.md) | Minimum spacing helped against history but lost to unrelated training endings in the Caribbean. Check that comparison on new Galápagos dates. |
 | [T-962 · Rounding click times](click-rounding.md) | New matches depend on grid offset. Compare both rounding methods using independent sample-level click picks. |
 | [T-963 · All training endings](foreign-endings.md) | On new dates compare against endings from training calls matched by opening pace and shape. |
