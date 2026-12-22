@@ -5,10 +5,10 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from random import Random
-from statistics import fmean
+from statistics import fmean, median
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from advance import form, previous, sample
+from advance import Case, form, previous, sample
 from score import DEV, MS, contested, groups, read
 
 HORIZONS = (2, 4, 6, 8)
@@ -34,7 +34,7 @@ def count_rounds(rows, case):
 
 @dataclass(frozen=True)
 class Trial:
-    c: object
+    c: Case
     length: int
     boundary: str
     next_forms: str
@@ -102,7 +102,7 @@ def forecasts(x, train):
     exits = distribution(breaks) if breaks else repeat
     update = tuple(v+.2*base[0]*(b-r) for v, b, r in zip(base, exits, repeat))
     rival = tuple(.8*v+.2*r for v, r in zip(base, repeat))
-    return base, update, rival, repeat
+    return base, update, rival, repeat, distribution(train)
 
 
 def loss(x, prediction):
@@ -157,8 +157,8 @@ def report(label, test, train, paired=False, full=False, details=False):
         return tuple(map(fmean, zip(*errors)))
     def overall(j):
         return tuple(map(fmean, zip(*(metrics(d, j) for d in days.values()))))
-    scores = [overall(j) for j in range(4)]
-    print(label, len(scored), len(days), 'base/update/reverse/repeat triples',
+    scores = [overall(j) for j in range(5)]
+    print(label, len(scored), len(days), 'base/update/reverse/repeat/pooled triples',
           *map(rounded, scores), 'gain', rounded(a-b for a, b in zip(*scores[:2])))
     if not full:
         return
@@ -175,6 +175,28 @@ def report(label, test, train, paired=False, full=False, details=False):
     print('breaks by horizon', [sum(x.vector()[i] for x, _ in scored) for i in range(3, 7)])
     print('excerpts, distinct targets', len({x.c.rec for x, _ in scored}),
           len({frozenset(x.c.targets) for x, _ in scored}))
+    # Several forecasts can point at one changed row. Count the earliest
+    # decision per such row as a retrospective check on the time histogram.
+    first = {}
+    for x, _ in scored:
+        if x.result:
+            row = x.c.targets[x.waits.index(x.delay)]
+            first[row] = max(x.delay, first.get(row, 0))
+    print('unique target rows, changed rows, cumulative from earliest decision',
+          len({i for x, _ in scored for i in x.c.targets}), len(first),
+          [sum(v <= h*1000*MS for v in first.values()) for h in HORIZONS])
+    print('prior boundary, flag, break', Counter(
+        (x.boundary, x.length >= 2, bool(x.result)) for x, _ in scored))
+    for flag in (False, True):
+        group = [x for x, _ in scored if (x.length >= 2) == flag]
+        events = [x.delay/MS for x in group if x.result]
+        print('flag, count, cumulative breaks, median ms among breaks', flag, len(group),
+              [sum(x.vector()[i] for x in group) for i in range(3, 7)],
+              median(events) if events else None)
+    for i, horizon in enumerate(HORIZONS, 3):
+        print('seconds', horizon, 'base/update/pooled Brier',
+              rounded(fmean(fmean((x.vector()[i]-p[j if j != 1 or x.length >= 2 else 0][i])**2
+                                  for x, p in d) for d in days.values()) for j in (0, 1, 4)))
     for x, _ in scored:
         if x.result == 1:
             print('joint switch', x.c.a, x.c.b, x.c.targets, x.length,
@@ -202,6 +224,9 @@ def main(args):
         print('S19A', tags)
         alt = collect(read(args.s19a, tags, retagged=True, collapse_zeros=True), details=args.details)
         report('alternate', alt, rows, full=True, details=args.details)
+        if tags == DEV:
+            incomplete = {'sw061b002_14375', 'sw085a001_1109', 'sw085a002_9376'}
+            report('alternate reduced', [x for x in alt if x.c.rec not in incomplete], rows)
 
 
 if __name__ == '__main__':

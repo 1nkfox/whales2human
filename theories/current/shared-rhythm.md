@@ -15,6 +15,11 @@ already had two split prefixes. In both changes from regular openings
 both tracks stretched their fourth gap. Seek new cases with a stretch
 on just one independently localized track.
 
+[Counting shared repetitions](../../experiments/onset-order/phrase.md)
+gave a timing gain that reversed without March 19. Both switches to
+the other named form occurred on March 26. The same transition had
+one visible prior round in one annotation and six in another.
+
 [A related first-gap forecast](../failed/latest-gap.md) lost to the last opening assigned to the wearer. Whether both voices will change together remains open.
 
 In [#1089](../failed/reversal.md), the cue improved on B's recent reversal

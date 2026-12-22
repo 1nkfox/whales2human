@@ -115,6 +115,20 @@ from .004428 to .004909. The final grouping check uses 085a twice as
 two views of the same observations. It reports the four collapsed zero
 gaps and all matched row positions.
 
+[Do shared rhythms predict their own end?](onset-order/phrase.md) ·
+[Plan](onset-order/phrase-plan.md). Use the same two files.
+
+```sh
+python3 -I experiments/onset-order/phrase.py "$D/S01.csv" "$D/S19A.csv" --details
+```
+
+Expect 47 scores, 27 repeats and two named switches. Timing error
+falls from .219174 to .210215, but removing March 19 reverses the
+gain. The three losses are break, timing and summed outcome errors.
+The detailed probabilities list repeat, named switch, other break and
+cumulative break by 2, 4, 6 and 8 seconds. S19A gives zero scores on
+103a and 44 on the reannotated development views.
+
 ## Ten forecasts of another whale's next action
 
 [T-498](ten-forecasts.md) links each frozen plan, scorer, exact replay,

@@ -139,6 +139,10 @@ sw103a. The early fourth-click test lacked enough contrasting cues.
 raising the joint split forecast after an earlier stretch also lost.
 Both apparent successes from regular prefixes came from one day.
 
+[Following those repetitions forward](../../experiments/onset-order/phrase.md)
+gave 27 repeats and just two switches between named forms on 47
+forecasts. The count did not reliably time the break.
+
 ## What remains open
 
 The planned support floors passed. Both panels missed the required

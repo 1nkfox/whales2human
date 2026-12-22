@@ -25,7 +25,11 @@ def read(path, tags, *, collapse_zeros=False, retagged=False):
         for row, r in enumerate(csv.DictReader(data), 2):
             if r["REC"][2:6] not in tags:
                 continue
-            keys = ["TsTo"] + [f"ICI{i}" for i in range(1, int(r["nClicks"]))]
+            n = int(r["nClicks"])
+            if retagged and n > 41:
+                print("incomplete alternate marks", row, n)
+                n = 41
+            keys = ["TsTo"] + [f"ICI{i}" for i in range(1, n)]
             ticks = [round(float(r[k]) * MS * 1000) for k in keys]
             if collapse_zeros and 0 in ticks[1:]:
                 print("zero gap in alternate view", row)

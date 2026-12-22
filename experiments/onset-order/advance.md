@@ -33,6 +33,9 @@ forward analysis across all history classes. Two had no qualifying
 decision (420/421 and 779/780) and 1787/1788 had a competing return mark.
 The original study screened fewer target clicks.
 
+[How the repetitions ended](phrase.md) uses the same decisions and
+asks whether each role kept its opening on the next marked return.
+
 ## Look forward from the preceding series
 
 At the fifth arrival of the latest series A, choose the most recently
