@@ -6,6 +6,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#221](https://github.com/DenisSergeevitch/whales2human/pull/221). The [W03 cutoff check](discoveries/paired-starts-robustness.md) finds the largest joint lag is 235.8 ms. The exact 3/4 vs 0/15 split holds at 240 ms and 250 ms. Wider cutoffs keep all three joint events near and dilute the near fraction. W03 remains a timing bound in selected cases.*
 
+*Reviewed 2026-12-21 in [#197](https://github.com/DenisSergeevitch/whales2human/pull/197). [Leaving out the birth encounter](discoveries/fourth-click-birth-robust.md) leaves the W04 Caribbean matched result at 38/78 vs 10.33. Manual Dominica development +0.354 and automatic birth +0.397 are two estimates from different encounters; annotation inflation stays open. Launch counts unchanged.*
+
 *Reviewed 2026-12-20 in [PR #34](https://github.com/DenisSergeevitch/whales2human/pull/34). No discovery changed. A [tempo-following test](theories/failed/rubato-following.md) (T-34) did not detect an advantage for the heard coda over the other voice's later coda on six Dominica dates; weak or mutual following is still possible. Its run on the 2023 birth encounter is a [descriptive check on annotation lanes](theories/failed/rubato-following.md#descriptive-check-on-annotation-roles-the-2023-birth-encounter), not a replication: `SegmentWhale` is rebuilt from timing, not caller identity. None of the four [launch findings](LOG.md#launch) changes.*
 
 *Reviewed 2026-12-20 in [PR #8](https://github.com/DenisSergeevitch/whales2human/pull/8). No discovery changed. The [fixed adjustment to another voice](theories/failed/quarter-step.md) worsened the next opening forecast: on 282 recorded returns, equal-date mean absolute error was 34.47 ms versus 28.58 ms for the baseline and 24.57 ms for repeating the wearer’s previous opening gap.*
@@ -1425,3 +1427,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#1048](https://github.com/DenisSergeevitch/whales2human/pull/1048). No discovery changed. [T03 · sixth-abroad](theories/failed/sixth-abroad.md) — Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. The target is a sixth click within 300 ms, separate from W01's late slowdown and W04's length forecast.*
 
+2026-12-22 · @weals-theater · [#1096](https://github.com/DenisSergeevitch/whales2human/pull/1096). No discovery changed. [T-1096](theories/failed/coda-1096.md) The release contains no qualifying adjacent copies at these lengths. Zero runs lack annotations and cannot identify the cause or explain marked clicks.

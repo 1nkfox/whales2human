@@ -1040,6 +1040,31 @@ The check prints `OK: independent recount agrees on every decisive count.`
 per-clan trivial/long matched counts and expectations. No manual steps; no
 source rows republished.
 
+## W04 birth robustness
+
+[Plan](w04-birth-robust-plan.md) · [analysis](w04_birth_robust.py) · [independent check](w04_birth_robust_check.py) · [result](../discoveries/fourth-click-birth-robust.md).
+[T-197](https://github.com/DenisSergeevitch/whales2human/pull/197) asks whether the
+[W04](../discoveries/fourth-click.md) Caribbean advantage survives leaving out the
+birth encounter. The W04 rule and launch matching are unchanged. Counts come from
+the published derived [fourth-by-day.csv](fourth-by-day.csv); the birth counts are
+independently regenerated from raw [S05](../SOURCES.md#s05-birth-encounter) under
+the external `D` (SHA-256 checked). Standard library only, Python 3.11+.
+
+```sh
+python3 -I experiments/w04_birth_robust.py --birth "$D/S05/Haifa_annotations.csv" \
+    --csv experiments/w04-birth-robust-by-date.csv --boot 10000 --seed 197
+python3 -I experiments/w04_birth_robust_check.py --birth "$D/S05/Haifa_annotations.csv"
+```
+
+Expect `launch Caribbean guard PASS` (sharp 51/107, matched 48/99 vs 12.00).
+Caribbean excluding birth: matched 38/78 vs 10.3333 (O−E +27.6667). Manual
+Dominica per-case advantage +0.3545; automatic birth +0.3968. Those are two
+estimates from different encounters. Raw S05 birth with strict W04 boundaries
+reproduces the derived row exactly (sharp 10/22, mild 7/607); a +1e-9 tolerance
+would admit rows 418 and 1581 (gap3 == 160 ms), giving mild 609. The check prints
+`OK: independent recount agrees on every decisive count.` No manual steps; no
+source rows republished.
+
 ## Fourth click
 
 [W04](../discoveries/fourth-click.md) comes with [counts by source and day](fourth-by-day.csv). Each row records the number of sharp and mild openings, the number in each group reaching seven, the matched subset and its reference. The reference is stored in sixths because a case can have one, two or three comparison calls. Divide the sum of `expected_sixths` by six.
@@ -24544,3 +24569,15 @@ python3 -I experiments/sixth_abroad.py "$D/S02/pacific_coda_data.csv"
 
 Equal-date Brier loss 0.20667 for the same clan, 0.24271 for other clans and 0.17171 pooled on 127 dates. Retire the same-clan restriction. Test independent clan assignments and train endings.
 
+## T-1096 Adjacent digital copies
+
+[Report](../theories/failed/coda-1096.md) · [Plan](repeat-blocks-plan.md) · [S04](../SOURCES.md#s04-may-recordings) by Gubnitsky, Mevorach, Gero, Gruber & Diamant (2025), with fieldwork by DSWP and CETI. Obtain `S04` (2018 May launch inventory) from the ledger. All 27 launch FLACs on 20 and 23 May 2018 and first worksheets of the five files with exact matches. Both dates reused. Place the original FLAC and XLS files directly in the S04 directory. The pinned audio list is [may-audio.sha256](may-audio.sha256) with manifest SHA-256 `79b905ad4ea01a7eb9f2bc1d3777592b3ef12242848f2f08089458058c8f8a86`. Obtain the matching worksheets for sw140b_Coda_12, _25, _27, _30 and _36 per [inputs.sha256](inputs.sha256). No separate data license established. Use the original links and keep inputs outside the repository.
+
+From repository root with Python 3.14, NumPy 2.5.5, xlrd 2.0.2 and soundfile 0.14.0 (libsndfile 1.2.2) run
+
+```sh
+python -B experiments/coda_1096.py /path/to/S04
+python -B experiments/coda_1096_check.py /path/to/S04
+```
+
+Expect six zero spans, zero eligible repeats, 189/189 insertions found and zero echo alarms in 189 controls. At L = 64 a separate implementation decoded to floats and recovered signed integers, screened all boundaries by equality of rolling sums, then compared complete arrays. Of 289,125 equal sums, 5,349 were exact and all zero, with none eligible. Counts agreed file by file. Both scripts use libsndfile.
