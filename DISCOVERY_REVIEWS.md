@@ -753,3 +753,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#628](https://github.com/DenisSergeevitch/whales2human/pull/628). No discovery changed. [T-628](theories/failed/marker-crossing.md) failed its within-coda prediction. The [stereo follow-up](experiments/crossing-audio.md) leaves interference unresolved. Two channels on one receiver cannot independently assign a source. No stage change.*
 
+*Reviewed 2026-12-21 in [#631](https://github.com/DenisSergeevitch/whales2human/pull/631). No discovery changed. [T-631](theories/failed/calling-listener.md) missed its 1% threshold, expected direction and earlier-motion checks on reused dates. No stage change.*
+

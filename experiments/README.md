@@ -14836,3 +14836,34 @@ Inspect timing.tsv for each test and estimates.tsv for the two
 methods. A blank means unavailable. The last command gives 13
 rank and energy comparisons, with ranks 1 and 10 on line 80.
 
+## Another voice during the wearer's opening
+
+[T-631](../theories/failed/calling-listener.md) ·
+[Plan](calling-listener-plan.md) · [S06](../SOURCES.md#s06-depth-and-posture)
+· [S19A](../SOURCES.md#s19a-retagged-deployment)
+
+Use Python 3.11 or later with NumPy and SciPy. Tested on 3.14 with
+NumPy 2.5.5 and SciPy 1.18.1. From the repository root, put the
+retagged CSV and 12 pressure files outside the checkout. The following
+uses the Jacobs et al. version 2 archive (about 3 GB). Skip the
+archive download if the original files are already available.
+
+```sh
+D=$(mktemp -d)
+mkdir -p "$D/S19A" "$D/S06"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/retag.csv"
+curl -fLsS https://data.mendeley.com/public-api/zip/msvscjgtfp/download/2 -o "$D/S06-v2.zip"
+for tag in sw14_106a sw14_114a sw14_119a sw15_061b sw15_078a sw15_085a sw15_090a sw15_091a sw15_097a sw15_100a sw16_103a sw16_115b
+do
+    unzip -jn "$D/S06-v2.zip" "*/${tag}prh10.mat" -d "$D/S06"
+done
+python3 -I experiments/calling_listener.py "$D" --details "$D/calling-listener.tsv"
+```
+
+The script checks the CSV hash and the [sensor hashes](translator/sensors.sha256)
+before parsing. Expect 1037 eligible wearer calls and 188 cued cases.
+Their mean squared log error is .002848945 without and .002843785
+with the cue. The optional new TSV lists S19A lines, entry lines,
+targets and forecasts in ln(1 + m/s) for all three fits. No manual
+annotation or raw audio required.
+
