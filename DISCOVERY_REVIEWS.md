@@ -1047,3 +1047,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#863](https://github.com/DenisSergeevitch/whales2human/pull/863). No discovery changed. The [same-whale check](theories/current/depth-device.md) lacked a sufficient depth forecast gain on the original instrument. Transfer is unresolved.*
 
+*Reviewed 2026-12-21 in [#864](https://github.com/DenisSergeevitch/whales2human/pull/864). No discovery changed. The [May audio forecast](theories/failed/audible-start.md) recomputed a hazard ratio on reused tags. May 23 transfer was uncertain and marked openings failed the two-date rule given any other click. The first-click detector missed its forecast target, and no listener check changed.*
+

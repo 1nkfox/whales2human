@@ -18781,3 +18781,9 @@ one-based positions for B now, B next, B previous and A cue, own and A
 flags, signed outcome, the seven forecasts in header order, then excess
 absolute error of substitution over base and own.
 
+## May first-click audio verification
+
+[T02 study](../theories/failed/audible-start.md) · [Inputs, commands and checks](audible-start/README.md) · [#864](https://github.com/DenisSergeevitch/whales2human/pull/864)
+
+Rebuild the May #737 association and check alternate views. Then compare a detector using only sound up to each frame against prior wearer marks and background activity on 4,756 clocks. The detector missed its target.
+

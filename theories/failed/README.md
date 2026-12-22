@@ -362,5 +362,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-852 · Six gap correlations](gap-covariance.md) | Year-weighted agreement with Pacific types was 61.82% vs 62.46% with a single shared correlation. | Keep the shared control. Freeze labels before testing independent recordings. |
 | [T-853 · Bounds at the fifth mark](pulse-range.md) | The upper bound and training median beat the added cues on 832 rows from 12 dates. | Recover pulse estimates on both receivers on new dates. |
 | [T-857 · Recorded participant mix](recording-mix.md) | 76.44% vs 74.55% with codes fixed, below the two-point criterion. Preserving runs gave 75.12%. | Use independent caller locations and fixed recording windows. |
+| [T02 · Recognizing a first click in time](audible-start.md) | Audio lost on May 20 and gained too little on May 23. | Compare with supplied opening labels and prior click activity on the same clocks. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
