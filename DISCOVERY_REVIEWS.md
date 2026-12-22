@@ -944,3 +944,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#759](https://github.com/DenisSergeevitch/whales2human/pull/759). No discovery changed. [T-759](theories/current/braided-paths.md) limits one smooth delay model in three selected overlaps without proving separate animals or a response. No stage check changes.*
 
+*Reviewed 2026-12-21 in [#760](https://github.com/DenisSergeevitch/whales2human/pull/760). No discovery changed. [T-760](theories/failed/hydrotime.md) · All four directional timing predictions failed on a different, return-conditioned comparison from #737. The date refits and H4 decomposition qualify the development loss without rescuing the prediction. No progress change.*
+

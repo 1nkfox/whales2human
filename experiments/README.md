@@ -17180,3 +17180,17 @@ uniform hits and 4,111 assignments. Details show four source lines,
 opposite-credit flag, H1 indicators and bound, H2 losses, then H3
 choice count and ranks counting ties against recovery.
 
+## Hydrotime
+
+[T-760 · Matched return times](../theories/failed/hydrotime.md) · [Plan](hydrotime-plan.md) · [Script](hydrotime.py)
+
+Python 3.12.16 with NumPy 2.3.5 and SciPy 1.17.0. Place [S19A](../SOURCES.md#s19a-retagged-deployment) from aab40e2 unchanged at `$D/S19A/roles.csv` and [S06 v2](../SOURCES.md#s06-depth-and-posture) in `$D/S06` outside the checkout. The script checks SHA-256 against the table digest and both [original](inputs.sha256) and [additional](recipient-pace.sha256) manifests. Use sw14_114b, sw14_119b, sw15_078a, sw15_085a, sw15_090b, sw15_091a, sw15_097a, sw15_100b, sw16_133a and sw16_134a. Append `prh10.mat` except `prh13.mat` on the last one.
+
+~~~sh
+python3 -I experiments/hydrotime.py "$D/S19A/roles.csv" "$D" --details
+~~~
+
+Expect 300 and 139 races. Mean full losses 2.907835 and 2.184579. Each case shows tag, target CSV line, number of candidates, target H1–H4 features, then losses in header order. Each audit line gives tag, zero-based version in report table order, H3 slope, full and omission losses. No manual scoring. Use TsTo directly ([133a check](../theories/failed/recipient-pace.md#may-12-clock-check)). The first sample corresponds to time zero. Intervals include their left edge and exclude the right, at 10 Hz except 12.5 Hz for 134a. Avoid the first sample, the last minute and time from 30 s before possible release on development. Annotation precision does not establish clock accuracy.
+
+Add `--refits` to replay the [date and masking checks](hydrotime-audit.md#date-refits-after-review). Also tested on Python 3.14.6 with `python3 -m pip install numpy==2.5.5 scipy==1.18.1` in a fresh environment. Rows give H3, delayed H3 and H4 mean gains in nats. The negative H3 count is over scored dates, with one common fit for all later dates. Expect the 114b development H4 result to be +0.005459 after deleting scores and +0.008169 after refitting. H4 parts give masked minus full, then omitted minus masked. Expect development means +0.009658 and −0.018957. Last digits can vary with the optimizer.
+
