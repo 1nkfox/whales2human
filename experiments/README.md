@@ -41342,7 +41342,7 @@ python3 -I -B experiments/prefix_tracks.py
 python3 -I -B experiments/prefix_tracks.py "$D/H1539"
 file="$D/S08/1706_20170719_004046_861.flac"
 test "$(shasum -a 256 "$file" | cut -d' ' -f1)" = d6aa4d1a59d6a85b56dd614fe906b9cfc8798fae9b5cea145563c48f79a0dbda || exit 1
-for step in phones mirror partners echo
+for step in phones mirror partners echo center
 do
   python3 -I -B "experiments/prefix_$step.py" || exit 1
   flac -d -c -s --force-raw-format --endian=little --sign=signed --skip=18500000 "$file" |
@@ -41350,4 +41350,4 @@ do
 done
 ```
 
-The first pair of commands needs only the standard library. The screen prints deletion count, fields, disjoint pairs, fields with at least three, all pairs, episodes and seconds. Expect primary 3, 1, 3, 1, 4, 3, .7634. Each audio replay reads the last 23 seconds in six-channel sample order and checks both original and decoded hashes. The no-argument runs test synthetic inputs or arithmetic only. Expect one pair at all widths, opposite hearing orders across the sound-speed interval, two of six target windows and minimum missing counts of six, six and four. An audio or catalogue change requires a new analysis.
+The first pair of commands needs only the standard library. The screen prints deletion count, fields, disjoint pairs, fields with at least three, all pairs, episodes and seconds. Expect primary 3, 1, 3, 1, 4, 3, .7634. Each audio replay reads the last 23 seconds in six-channel sample order and checks both original and decoded hashes. The no-argument runs test synthetic inputs or arithmetic only. Expect one pair at all widths, opposite hearing orders across the sound-speed interval, two of six target windows and minimum missing counts of six, six and four. The additional [phone 2 check](prefix-checks.md#phone-2-search-center) prints own and unique decisions for both centers. Row 421 loses uniqueness on click two only at the widest lookup when centered on the prediction. An audio or catalogue change requires a new analysis.

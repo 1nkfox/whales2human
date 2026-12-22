@@ -37,6 +37,16 @@ The [second plan](prefix-phones-plan.md) preceded decoding. It uses the one-minu
 
 In the primary lookup, 37 of 42 marks pass, including 16 of 21 opening marks. At −.25, +.25, −.5, +.5, −1 and +1 seconds the respective totals are 2, 4, 2, 5, 1, 2 and opening counts 1, 3, 1, 4, 0, 2. No three-mark opening survives. Half-amplitude planting at −.25 s recovers 42/42. The first two proposed echo matches give phone 6 correlations .6648 and .7264 after optimizing within ±2 ms. Matching each train's first pulse to all its later pulses gives .9217–.9657 within A and .8708–.9478 within B. This waveform check allows the peaks to shift. The partner search keeps the original phone 6 times.
 
+## Phone 2 search center
+
+**Post hoc reviewer check, 22 December 2026.** The planned search tests phone 2 minus phone 1 within ±.8 ms of zero. Recenter those same 801 trial lags on each hypothesis's rounded short-delay prediction, keeping the lookup widths for phones 6 and 1 and every acceptance test fixed. The original table above still applies to the zero-centered search.
+
+- Both openings 420 and 421 remain 111 / 111 at ±.75 and **±1.5 ms**. At ±3 ms, row 421 becomes 111 / 101. Its second click also passes at row 420's delay. No pair retains both complete, unique openings there.
+- Under that alternative delay at ±3 ms, the phone 2 prediction is −284 µs. The selected lag remains −252 µs and similarity stays .75807. Moving the search window from [−800,800] to [−1084,516] µs removes a competitor. The margin rises from .00741 to .17830, clearing .04. At the primary width the phone 6 to 1 margin for this rival is already too small (.02846).
+- No own-delay pass changes. Row 418 click two also loses uniqueness at ±1.5 and ±3 ms, changing its opening from 011 / 011 to 011 / 001. Outside the openings, 431 click four at ±.75 ms and 421 click five at ±1.5 ms lose uniqueness. A pass at one delay does not prove a direct path.
+
+[Replay](prefix_center.py) the same decoded samples at all three widths. The zero-centered decisions are checked against the original detector before interpreting the alternative.
+
 ## Six additional arrivals predicted by a loud echo
 
 [Third plan](prefix-partners-plan.md), after the ten marks above. Suppose A1 and A2 are also visible as B1 and B3. Search on the other route for A3, A4, B2, B4, B5 and B6. Use both anchor pairs to bound each missing arrival separately. The six-RMS screen compares absolute peak height to six times local root-mean-square amplitude.
