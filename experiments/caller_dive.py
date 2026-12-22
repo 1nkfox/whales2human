@@ -316,16 +316,23 @@ def main():
     known = known_hashes(args[2] if len(args) > 2 else None)
     rows, meta = load_rows(retag)
     tags = DEV_TAGS + HELD_TAGS
-    excluded = cross_duplicates(rows, meta, tags)
+    # Post hoc after review: --no-exclusions skips both exclusion rules (sensitivity).
+    noex = "--no-exclusions" in mode
+    excluded = set() if noex else cross_duplicates(rows, meta, tags)
     log = defaultdict(int)
     ev = {}
     for tag in tags:
         rec = load_tag(tagdir, tag, known)
-        ex = excluded | conflicts(rows[tag])
-        ev[tag] = events(tag, rows[tag], rec, ex, log)
+        ex = excluded if noex else excluded | conflicts(rows[tag])
+        tlog = defaultdict(int)
+        ev[tag] = events(tag, rows[tag], rec, ex, tlog)
+        for k, v in tlog.items():
+            log[k] += v
         print(f"{meta[tag][0]} {tag} {rec['file']} fs={rec['fs']:g} window {rec['end'] / rec['fs']:.0f} s "
-              f"wearer rows {sum(c['wearer'] for c in rows[tag])} scored codas {len(ev[tag])}")
-    print("funnel (all tags): " + "; ".join(f"{k} {v}" for k, v in log.items()))
+              f"wearer rows {sum(c['wearer'] for c in rows[tag])} scored codas {len(ev[tag])}"
+              f" | eligible {tlog['eligible (>=5 clicks, fifth click deeper than 10 m, in window)']}, excluded "
+              f"{tlog['excluded: conflict or cross-tag double credit']}")  # per-tag funnel: post hoc
+    print("funnel (all tags): " + "; ".join(f"{k} {v}" for k, v in log.items() if v))
     dev = [e for t in DEV_TAGS for e in ev[t]]
     rival = fit(dev, RIVAL)
     full = fit(dev, RIVAL + ["fast"])
@@ -358,6 +365,13 @@ def main():
     else:
         v = "INCONCLUSIVE"
     print(f"  VERDICT: {v}")
+    # Post hoc after review: leave one held-out date out, and the rival's ceiling.
+    lr0, lf0 = exc_mean(held, loss(rival, held)), exc_mean(held, loss(full, held))
+    for d in sorted(per):
+        ks = [k for k in lr0 if meta[k[0]][0] != d]
+        print(f"  post hoc, without {d}: gain {np.mean([lr0[k] - lf0[k] for k in ks]):+.5f} "
+              f"({len(ks)} excursions)")
+    print(f"  post hoc: largest possible gain (rival loss) {np.mean(list(lr0.values())):.5f}")
     nd = [e for e in held if e["vz"] < 0.9]
     if nd:
         score(rival, full, nd, meta, "held-out, codas not descending at >= 0.9 m/s (not deciding)")

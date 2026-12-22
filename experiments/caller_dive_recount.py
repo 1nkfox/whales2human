@@ -20,7 +20,14 @@ FLAG = dict(sw061b=26830, sw078a=35600, sw085a=34260, sw090b=32485, sw106a=30655
 HEB = {"מרץ": "3", "אפר": "4", "אפר׳": "4", "אפריל": "4", "מאי": "5"}
 
 retag, s06 = Path(sys.argv[1]), Path(sys.argv[2])
-assert hashlib.sha256(retag.read_bytes()).hexdigest().startswith("17b37605e56a")
+# Post hoc after review: full checksums for every input (retag and each prh).
+HERE = Path(__file__).resolve().parent
+HASH = {}
+for lst in (HERE / "inputs.sha256", HERE / "w02-later.sha256"):
+    for ln in lst.read_text().splitlines():
+        if len(ln.split()) == 2:
+            HASH[Path(ln.split()[1]).name] = ln.split()[0]
+assert hashlib.sha256(retag.read_bytes()).hexdigest() == HASH["retag.csv"], "retag hash"
 df = pd.read_csv(retag, low_memory=False).copy()
 df["line"] = np.arange(len(df)) + 2
 df["n"] = df["nClicks"].astype(float).astype(int)
@@ -39,6 +46,7 @@ df["foc"] = df["Focal"] == 1
 def prh(tag):
     f = [p for p in s06.glob(f"sw1?_{tag[2:]}prh*.mat")]
     assert len(f) == 1, tag
+    assert hashlib.sha256(f[0].read_bytes()).hexdigest() == HASH[f[0].name], f[0].name
     m = loadmat(f[0], squeeze_me=True, variable_names=["p", "pitch", "fs"])
     fs = float(m["fs"])
     p = pd.Series(np.where(m["p"] > 2500, np.nan, m["p"]).astype(float))
@@ -89,12 +97,15 @@ for a in tags:
                         bad.update([i, j])
 
 recs = []
+n_elig = n_bad = 0
 for tag in tags:
     fs, z, pitch, end, shallow, vstart = prh(tag)
     for i, r in df[(df.Tag == tag) & df.foc & (df.n >= 5)].iterrows():
         f5 = int(np.floor(fs * clicks[i][4]))
         if f5 >= end or not (z[f5] > 10):
             continue
+        n_elig += 1
+        n_bad += i in bad
         if i in bad or f5 + round(1205 * fs) > end:
             continue
         t = r.TsTo
@@ -118,7 +129,8 @@ E = pd.DataFrame(recs)
 E["w"] = 1 / E.groupby("exc")["exc"].transform("size")
 dev, held = E[E.tag.isin(DEV)], E[E.tag.isin(HELD)]
 print(f"scored codas: dev {len(dev)} ({dev.exc.nunique()} excursions), held {len(held)} "
-      f"({held.exc.nunique()} excursions); excluded rows {len(bad)}")
+      f"({held.exc.nunique()} excursions); excluded rows {len(bad)} (any row), "
+      f"eligible wearer codas {n_elig}, of them excluded {n_bad}")
 R = ["depth", "vz", "pitch", "hs", "el", "mx"]
 
 
@@ -170,5 +182,13 @@ reps = [np.concatenate([groups[j] for j in rng.integers(0, len(groups), len(grou
         for _ in range(4000)]
 lo = np.percentile(reps, 2.5)
 print(f"clusters {len(groups)}; bootstrap 2.5% {lo:+.5f}, 97.5% {np.percentile(reps, 97.5):+.5f}")
+# Post hoc after review: development leave-one-date-out, recomputed here.
+dg = []
+for d in sorted(dev.date.unique()):
+    tr, te = dev[dev.date != d], dev[dev.date == d]
+    r_, _ = newton(tr, R)
+    f_, _ = newton(tr, R + ["fast"])
+    dg.append(te.assign(g=r_(te) - f_(te)).groupby("exc").g.mean().mean())
+print(f"dev LODO mean {np.mean(dg):+.5f}, positive {sum(g > 0 for g in dg)}/{len(dg)}")
 ok = bf[-1] > 0 and gain > 0 and lo > 0 and (per > 0).sum() > len(per) / 2
 print("RECOUNT VERDICT:", "HELD" if ok else "FAILED" if gain <= 0 else "INCONCLUSIVE")
