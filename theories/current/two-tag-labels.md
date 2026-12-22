@@ -30,13 +30,19 @@ exchanged:
   calling within a few metres of each other, or credits that do not
   separate two sources; these recordings cannot tell which.
 
-Every frozen test is **inconclusive**: the focal flags (S1, 4 decided
-focal views in one window, 20 needed across both), the "loudest =
-wearer" rule (S2, 4 and 2 decided loud trains, 10 needed; 1 and 0 after
-the post hoc level correction) and the
+The focal flags (S1, 4 decided focal views in one window, 20 needed
+across both) and the
 [caller-from-audio tool](https://github.com/DenisSergeevitch/whales2human/pull/748)
 (S3, 8 decided views, not scorable; provisional, because the tool and
-its features come from open #748). This is an evidence gap, not a
+its features come from open #748) are **inconclusive**. The "loudest =
+wearer" rule (S2), scored as the plan was written, **fails on tag a**:
+3/11 loud trains on the other side; tag b has too few decided trains
+(3/7). We do not read that failure as evidence against "loudest =
+wearer", because every side label rests on a clock zero set by other whales, and the
+planned level reference sits 26–36 dB below the codas credited to the
+wearers, so its "loud" trains include trains 35 and 38 dB below them.
+As run, with a different reference, S2 gave 1/4 and 0/2; against the
+credited codas (post hoc) 1/1 and 0/0. This is an evidence gap, not a
 negative result about the labels. [What data would settle it](#what-would-settle-it).
 
 [Plan and every attempt](../../experiments/two-tag-labels-plan.md) ·
@@ -177,7 +183,8 @@ unrelated clips. Per-pair counts are printed by `--stage recheck`.
 | Test | Decided units | Result | Verdict |
 | --- | --- | --- | --- |
 | S1 · focal flag on the other side | 4 focal views, a15/b19 only; a16/b21 decided none | 3/4 | inconclusive (one window, fewer than 20) |
-| S2 · loud on a tag, other side (frozen; superseded, see below) | 4 trains on a (3 a15/b19, 1 a16/b21), 2 on b (a15/b19) | 1/4, 0/2 | inconclusive (fewer than 10) |
+| S2 as planned · loud on a tag (75th percentile of all its clicks), other side | 11 trains on a, 7 on b | 3/11, 3/7 | **fails on a** (27 %, Wilson lower bound 10 %); b inconclusive (fewer than 10). Not read as evidence against "loudest = wearer" (see below) |
+| S2 as run · script's reference, not the plan's (superseded, see below) | 4 trains on a (3 a15/b19, 1 a16/b21), 2 on b (a15/b19) | 1/4, 0/2 | inconclusive (fewer than 10) |
 | S2 rescored post hoc · level relative to credited codas | 1 train on a (a15/b19, 38.5–39.9 s, clipped), 0 on b | 1/1, 0/0 | inconclusive (fewer than 10) |
 | S3 · tool vs physics side (provisional on open [#748](https://github.com/DenisSergeevitch/whales2human/pull/748)) | 8 views, a15/b19 only | tool 0.333 abstaining, 0.533 forced; level only 0.375 and 0.533 | not scorable |
 
