@@ -1,6 +1,6 @@
 # Can smoothing remove a false interior mark safely?
 
-T03 · PR TBD · @apodgaiko with OpenAI Codex · 2026-12-22 · Stage 1
+T03 · [#1308](https://github.com/DenisSergeevitch/whales2human/pull/1308) · @apodgaiko with OpenAI Codex · 2026-12-22 · Stage 1
 
 At the sixth mark, decide whether to erase one interior mark or leave
 the row alone. A split interval may produce two short gaps between

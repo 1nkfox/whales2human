@@ -1,7 +1,7 @@
 # Smoothing erased too many marks from unaltered sixes
 
-T03 · PR TBD · @apodgaiko with OpenAI Codex · 2026-12-22 · exploratory
-· [Plan 502c8afed](../../experiments/extra-mark-plan.md)
+T03 · [#1308](https://github.com/DenisSergeevitch/whales2human/pull/1308) · @apodgaiko with OpenAI Codex · 2026-12-22 · exploratory
+· [Plan 502c8afed](https://github.com/apodgaiko/whales2human/blob/502c8afed73e4081c560838f74e414d9762213dc/experiments/extra-mark-plan.md)
 · [Replay](../../experiments/README.md#extra-mark)
 · [Boundary question](../current/endings.md)
 
