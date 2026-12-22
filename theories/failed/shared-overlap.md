@@ -19,7 +19,10 @@ We tested this artefact explanation directly. On the [S19A](../../SOURCES.md#s19
 tags, other voices started inside the wearer's codas **313 times against 179.2 expected** (1.75×).
 Removing every row that shares at least two clicks (within 1 ms) with a wearer coda, or copies one,
 removed only **4.7%** of that excess. The excess remains **1.72×** (304 vs 176.5) among other-voice rows
-whose clicks are independent of the wearer's. So the double-annotation explanation fails, and the
+that share fewer than two clicks with a wearer coda and copy none. These screened rows are not fully
+separate from the wearer's clicks: 53 of the 304 screened onsets inside wearer codas still have at least one
+click within 1 ms of a wearer click (earlier version: "whose clicks are independent of the wearer's").
+So the double-annotation explanation fails, and the
 excess is **consistent with** genuine overlap by other whales. This result refutes only the
 shared-click explanation. Much of the excess is already present when onsets are moved by just 2 s
 (post hoc, below), so other voices clustering around an ongoing exchange and deliberately joining a
@@ -101,6 +104,10 @@ share clicks with a wearer row and none is an echo-like copy.
 
 ### Post hoc checks (added after scoring)
 
+- **One shared click left after the screen** (added after review of #457). The screen removes rows that
+  share at least two clicks. Of the 304 screened onsets inside wearer codas, 53 still have at least one
+  click within 1 ms of a wearer click (the 62 coinciding inside onsets minus the 9 removed by the
+  screen). Removing these as well is the 1-click sensitivity (251 vs 160.88, 1.56×, F 0.33).
 - **Lagged copies.** A row that repeats at least 3 of a wearer coda's clicks (each within 1 ms) after
   a constant lag of up to 50 ms would be a surface echo with a different click count. There were 8
   such cases. 2 were not already screened, and 1 of them lies inside a wearer coda. Removing them too

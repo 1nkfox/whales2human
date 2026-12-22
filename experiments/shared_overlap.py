@@ -732,6 +732,9 @@ def posthoc(rows, flagged):
           f"still inside a wearer coda:")
     for k, (b, m) in shp.items():
         print(f"    shifting {k:10s} cases: {b}/{m} = {b / m:.3f}")
+    scr_in = [c for c in cs if screened(c) and c["inside"]]
+    print(f"  Screened onsets inside wearer codas with >= 1 click within 1 ms of a wearer click: "
+          f"{sum(c['line'] in coin for c in scr_in)}/{len(scr_in)}")
     print("  Local time scale (review of #457; a description, not a null): onset moved within "
           "0.25 s to w s on either side, clipped to the cluster, no wrap, blocked time removed")
     scr = [c for c in cs if screened(c)]
