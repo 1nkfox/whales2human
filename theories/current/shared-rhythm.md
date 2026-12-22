@@ -86,6 +86,9 @@ A [quick second click test](paired-opening.md) at the next start missed the deve
 
 The [bottom pressure test](bottom-pressure.md) found two apparent breaks that depended on peak selection. Independent pulse marks remain essential.
 
+[Sound or beat](off-beat-join.md) ([#@@PR@@](https://github.com/DenisSergeevitch/whales2human/pull/@@PR@@)) finds that starting together does not depend on whether
+the caller kept its own beat. This is about any close start, not the joint switch to a split five.
+
 The [short lead test](close-lead.md) isolated only two close pairs with human species marks. Its January order reversal failed a waveform check.
 
 The [Bahamas echo check](bahamas-echo.md) found two late peaks that each fit two candidate tracks. No pair passed the assignment test.
