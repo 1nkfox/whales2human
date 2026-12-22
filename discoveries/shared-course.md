@@ -65,7 +65,8 @@ course, and the group's course forecasts the recipient. Any test of a response i
 - **Three deployments did not enter.** VAC and HAT failed the calibration (83% and 72% of loud clicks on the ellipsoid, 90% needed). JAX had no whale with enough surface echoes to find the vertical. CHB entered by the letter of the rule with 13 pair-windows from one recording.
   Its vertical is not trustworthy, because two ways of finding it disagree by 90 degrees, and the rule did not check this. Without CHB the value is +0.165 (0.045 to 0.250) and the gain 7.0% (2.9 to 9.4).
 - **A change after the first look.** The old and new landers recorded side by side for some days. We noticed after scoring the first test site and removed those dates. Before that, this site alone gave +0.218 (0.137 to 0.311) and a gain of 6.6%.
+- **The Bahamas tracks have no outside check yet.** Another team published five tracks of the same encounter ([S185B](../SOURCES.md#s185b-bahamas-tracks)). We could not reach them from here and have not compared.
 - **Overlap with earlier work.** [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) by @rskvazh was the first recipient test on these landers. It asked whether a whale's direction bends after a neighbour speeds up or pauses, and found no bend.
-  Fifteen of its files are in this test. Without them, and without CHB, the value is +0.162 (0.031 to 0.244) and the gain 7.2% (2.9 to 9.6).
+  Fifteen of its files are in this test ([T-1060](../theories/failed/adeon-3d-listener.md)). Without them, and without CHB, the value is +0.162 (0.031 to 0.244) and the gain 7.2% (2.9 to 9.6).
 
-[Commands](../experiments/README.md#shared-course) · [Sources](../SOURCES.md#sadeon-adeon-four-channel-landers) · [Three-whale clock study in Norway, T-95](../theories/failed/shared-foraging.md)
+[Commands](../experiments/README.md#shared-course) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) · [Three-whale clock study in Norway, T-95](../theories/failed/shared-foraging.md)

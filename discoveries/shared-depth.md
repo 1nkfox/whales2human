@@ -43,4 +43,4 @@ We first asked whether the group's depth *around* the time explains the effect, 
 - Old and new landers recorded side by side for some days. Those days were dropped before this question was asked.
 - Without the 15 files of [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) by @rskvazh, and without CHB: +0.29 (0.14 to 0.59) and +0.11 (0.04 to 0.22).
 
-[Commands](../experiments/README.md#shared-depth) · [Sources](../SOURCES.md#sadeon-adeon-four-channel-landers) · [Three whales with depth tags in Norway, T-95](../theories/failed/shared-foraging.md)
+[Commands](../experiments/README.md#shared-depth) · [Sources](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) · [Three whales with depth tags in Norway, T-95](../theories/failed/shared-foraging.md)
