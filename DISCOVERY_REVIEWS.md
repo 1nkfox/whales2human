@@ -1801,3 +1801,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1173](https://github.com/DenisSergeevitch/whales2human/pull/1173). No discovery changed. The [buzz order forecast](theories/failed/buzz-travel-order.md) lost to the second whale’s history on all four reused pairs. No reception was verified and no progress check changed.*
 
+*Reviewed 2026-12-22 in [#1209](https://github.com/DenisSergeevitch/whales2human/pull/1209). No discovery changed. [Ongoing click rhythm](theories/current/ongoing-rhythm.md) measures continuing peaks across two possible outside codas on one day. Neither source identity nor arrival at a listener was established. The comparison does not revise [W03](discoveries/paired-starts.md).*
