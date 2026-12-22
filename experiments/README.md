@@ -17657,3 +17657,491 @@ sizes and all four errors. In order of near, far, more recent and
 all earlier medians, the errors are .037943, .036388, .035238
 and .029544. No coordinates are written.
 
+## Longest gaps with fixed endpoints
+
+[T-789 plan](quietjoin-plan.md) · [Report](../theories/current/quietjoin.md).
+Download [Berkenbaum et al. S130 v1](../SOURCES.md#s130-mauritius-sparring).
+Set `$F` to the [PDF](https://arxiv.org/pdf/2609.12593v1) and
+`$D` to a fresh private directory. Keep both outside the repository.
+The scripts verify SHA-256 for the PDF and the existing
+[sparring_level.py](sparring_level.py) detector. Use Python 3.11+
+with NumPy, SciPy and pypdf (tested with 3.14.6, 2.5.5, 1.18.1
+and 7.4.2 respectively).
+
+```sh
+python3 -IB experiments/quietjoin.py "$F" --details "$D/quietjoin.tsv"
+python3 -IB experiments/quietjoin_check.py "$F" "$D/quietjoin.tsv"
+```
+
+Expect 16 of 34 windows on four panels, means 147.611 and
+167.211 ms and six of 9,999 random draws as short or shorter.
+The separate pixel calculation verifies 2,686 local rotations and
+computes the exact overall fraction .00020604. The final reversal
+comparison is post hoc. The prior circular test remains in the
+[screen](https://github.com/weals-theater/whales2human/tree/a71fabdbc766bb13d2e644805f23e63ad7711af3/experiments/fresh-50/pac).
+
+With the same S130 PDF and environment, run
+`python3 -IB experiments/quietjoin_review.py "$F"` to substitute only
+the four published times from the [T-130 review](https://github.com/DenisSergeevitch/whales2human/pull/130#pullrequestreview-6431604142).
+Expect 147.611 and 167.182 ms, with no change to the 16 primary windows.
+
+## T-789 on Dominica codas
+
+Use the [S19A table](../SOURCES.md#s19a-retagged-deployment) from
+Assayag et al., saved as RETAG.csv, and Python 3.10+ with the standard
+library. The output file must be new.
+
+```sh
+python3 -I experiments/quietjoin_transfer.py RETAG.csv --details transfer.tsv
+python3 -I experiments/quietjoin_audit.py RETAG.csv transfer.tsv
+```
+
+Expect 323 primary windows on 14 dates, 244.066892 against 249.499855 ms.
+The second script parses decimal times and translates each mark around
+a doubled sequence. It checks windows, both subsets of source evidence,
+overlap and both controls for all 2,658 rows across the eight grids.
+The local file gives row locators and comparisons, including losses.
+Keep the table and local output outside the public tree.
+
+## T-789 May coda transfer
+
+[Plan](quietjoin_may_plan.md) · [Report](../theories/current/quietjoin.md#a-transfer-to-coda-recordings-off-dominica).
+From [Gubnitsky et al. S04](../SOURCES.md#s04-may-recordings)
+put the 27 [sheets](inputs.sha256) and matching 27 [FLACs](may-audio.sha256)
+in `$D/S04` following [Other recordings](#other-recordings).
+Both scripts check the file hashes. Use a fresh private directory
+`$R` outside the checkout. Tested with Python 3.14.6, NumPy 2.5.5,
+xlrd 2.0.2, SoundFile 0.14.0 and libsndfile 1.2.2.
+
+```sh
+python3 -IB experiments/quietjoin_may.py "$D" --details "$R/may.tsv"
+python3 -IB experiments/quietjoin_may_check.py "$D" "$R/may.tsv"
+```
+
+Expect 40 windows in 12 clips, 256.472 vs 272.226 ms. In the
+private TSV each window has a clip name, start in seconds, two
+one-based worksheet rows including the header and the observed
+maximum in samples. Divide the rotation sum by the rotation count
+and then by 60 for the expected maximum in ms. The remaining
+columns report the interpulse separation check and peak-based
+scores. The checker independently extracts from both file types,
+then checks all primary windows and reports extra controls.
+
+## T-789 intact rhythm substitution
+
+Use the S19A CSV and S04 folder above, and a new private output
+directory. The following commands also write private timing files.
+Do not commit them.
+
+```sh
+python3 -IB experiments/quietjoin_may.py "$D" --details "$R/selected.tsv" --marks "$R/marks.tsv"
+python3 -IB experiments/quietjoin_donor.py RETAG.csv "$R/dominica.tsv" "$R/marks.tsv"
+```
+
+The exact count gives 225 and 40 usable same-date windows,
+228.641 vs 228.257 ms and 256.472 vs 265.996 ms for the two
+collections. The other-day counts are 275 and 21. The two files
+dominica.tsv and marks.tsv are also inputs to the [larger comparison
+plan](https://github.com/weals-theater/whales2human/tree/ff9670debe3c948ea4f1abb9b37c82a9af52d2dd/experiments/interval-atlas/paired).
+
+## T-789 same ordinals on the other tag
+
+With the same [S19A](../SOURCES.md#s19a-retagged-deployment)
+file and Python 3.10+ run the following from the repository root.
+
+```sh
+python3 -IB experiments/quietjoin_receiver.py RETAG.csv
+```
+
+The six pairs reproduce the [two-receiver table](../theories/current/quietjoin.md#does-the-sign-survive-on-the-other-receiver).
+Expect two overlaps and four ties in both views. The second view
+never enters the 14-date mean.
+
+For an independent exact-arithmetic check, reuse the private
+transfer.tsv generated by quietjoin_transfer.py and checked by
+quietjoin_audit.py. Run the following from the same folder.
+
+```sh
+python3 -IB experiments/quietjoin_receiver_check.py RETAG.csv transfer.tsv
+```
+
+Expect paired means of 211.556 / 216.316 ms on A and 213.204 /
+218.120 ms on B over six windows each. This verifies the ordinals
+and rotation sums conditional on the cross-tag matches.
+
+## T-789 whole-coda search
+
+[Plan](quietjoin_pairs_plan.md) · [Report](../theories/current/quietjoin.md#another-wearer-pair-gives-a-longer-maximum-on-both-receivers)
+
+Use Python 3.10+ with xlrd 2.0.2. Set A to the
+[S19A CSV](../SOURCES.md#s19a-retagged-deployment), B to the
+[S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues), M to a
+directory of all 30 [S04](../SOURCES.md#s04-may-recordings) XLS
+worksheets and W to [S81A](../SOURCES.md#s81a-april-annotations)
+Shane_Annotations.xlsx. Include the 27 first-sheet files from
+[launch](inputs.sha256) and sw140b clips 19, 21, 26 from
+[T-202](sensor-shape.sha256). No audio is needed for these counts.
+Use the original files unchanged. Both scripts verify their inputs.
+
+```sh
+python3 -IB experiments/quietjoin_pairs.py "$A" "$B" "$M"
+python3 -IB experiments/quietjoin_pairs_check.py "$A" "$W"
+```
+
+Expect 329, 335 and 22 unique links, with 4, 4 and 0 reciprocal
+overlaps surviving. S19A 3509/3510 and 3604/3605 give 350.411
+vs 333.015 and 350.417 vs 332.686 ms. The independent decimal
+calculation rebuilds the four S19A pairs and extends the search
+to the AllCodas sheet using cached values. It reads no formula
+as code. The two catalogues describe the same observations.
+
+## T-789 April 29 audio retrieval
+
+[Plan](quietjoin_audio_plan.md) · [Report](../theories/current/quietjoin.md#can-the-april-29-audio-be-located-in-wham).
+Reuse A and B from the preceding section. Follow the
+[WhAM instructions](../SOURCES.md#s07-wham-clips) for the original
+1.wav through 1501.wav in folder V. The existing reader verifies
+the ordered digest. Use Python 3.11+ with NumPy, SciPy and xlrd.
+
+```sh
+python3 -IB experiments/quietjoin_audio.py "$A" "$B" "$V"
+```
+
+Expect zero complete matches at 0.15 ms. At 1 ms the A and B
+patterns match 46 and 44 files across all rates. The two positive
+control clips give 2 and 2 candidate offsets for 1258, 11 and 7
+for 1260 at 0.15 ms. The code checks nearest-peak distances by
+intersecting inclusive integer sample ranges at each anchor.
+Both calculations share the detector.
+
+## T-789 annotation limits
+
+Use Python 3.10+ with xlrd 2.0.2 as above. A points to the original
+[S19A](../SOURCES.md#s19a-retagged-deployment) retag.csv. V points to
+the unchanged [S28V](../SOURCES.md#s28v-caribbean-repertoires)
+rsos211737_si_002.xlsx. Omit V to skip the separate workbook audit.
+
+```sh
+python3 -IB experiments/quietjoin_limits.py "$A" "$V"
+```
+
+[Plan](quietjoin_limits_plan.md) · [Report](../theories/current/quietjoin.md#how-close-was-a-third-date).
+Both inputs are hash checked. For each pair the script prints tag day,
+two row numbers per receiver, four focal flags, minimum edits, signed
+gap in ms and veto witnesses. Rows include the header. Decimal
+endpoints and both assignments check the integer margins directly.
+Expect 329 links, 47 close pairs, 29 overlaps and five reciprocal
+overlaps before further exclusions. Four remain. No new date passes
+on timing alone. Allowing one flag edit gives an upper bound of one
+additional date after fixed exclusions. No edits are applied.
+
+## March overlap audio search
+
+[T-789 plan](quietjoin_march_plan.md) · [Report](../theories/current/quietjoin.md#could-wham-locate-the-march-overlaps)
+· [Clock locators](quietjoin_march_locators.py)
+
+Set S19A to the [retagged CSV](../SOURCES.md#s19a-retagged-deployment)
+and S01 to [sperm-whale-dialogues.csv](../SOURCES.md#s01-dominica-dialogues).
+WAV is the directory containing 1.wav through 1501.wav from
+[S07](../SOURCES.md#s07-wham-clips). Under D/S06 put
+sw15_090aprh10.mat and sw15_090bprh10.mat from
+[S06 v2](../SOURCES.md#s06-depth-and-posture), with the
+[pinned hashes](translator/sensors.sha256). Python 3.11+ with
+NumPy, SciPy, SoundFile and xlrd. Tested on Python 3.14.6 with
+NumPy 2.5.5, SciPy 1.18.1, SoundFile 0.14.0 and xlrd 2.0.2.
+
+```sh
+python3 -IB experiments/quietjoin_march_locators.py "$S19A" "$D/S06"
+python3 -IB experiments/quietjoin_march.py "$S19A" "$S01" "$WAV"
+```
+
+The first command checks both sensor files at 10 Hz and prints
+nine deployment-clock windows per tag. The second verifies the
+WhAM digest, checks distinct-peak assignment and inclusive endpoints
+on synthetic cases, then scans all 2,634 channels. Expect both
+positive controls on both channels, zero complete 150 µs matches
+and 73, 86 and 73 matching files at 1 ms for the observed, reversed
+and delayed templates respectively. No manual audio assignments.
+
+## March single coda search
+
+T-789 · [Plan](quietjoin_anchor_plan.md) · [Result](../theories/current/quietjoin.md#can-one-coda-identify-a-march-clip)
+
+Set D to an external folder with the original
+[S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment),
+[S01/sperm-whale-dialogues.csv](../SOURCES.md#s01-dominica-dialogues)
+and 1.wav to 1501.wav directly under [S07](../SOURCES.md#s07-wham-clips).
+The [earlier search](#march-overlap-audio-search) lists dependencies.
+Use Python 3.11+ with NumPy, SciPy, SoundFile and xlrd.
+The script checks both CSV hashes and the combined WAV digest.
+
+```sh
+python3 -IB experiments/quietjoin_anchor.py "$D/S19A/retag.csv" "$D/S01/sperm-whale-dialogues.csv" "$D/S07"
+```
+
+Expect 332 and 293 eligible rows. Each complete match prints S19A row,
+direction, length, file number, sampling rate, channel, anchor sample
+and counts of covered and matched companion marks. Only forward fits
+test companion marks. The summaries count unique rows, files,
+row–file–channel combinations and disputed rows. Expect 19/16/22/2
+for whole forward calls and 28/18/28/2 reversed. Neither yields a
+two-channel fit. Both known controls pass on both channels.
+
+## Clip 493 spectral check
+
+T-789 · [Plan](quietjoin_spectra_plan.md) · [Result](../theories/current/quietjoin.md#does-the-spectrum-support-clip-493)
+
+Under an external folder D place [S07](../SOURCES.md#s07-wham-clips)
+493.wav, 494.wav, 1258.wav and 1260.wav inside S07, plus
+[S19A/retag.csv](../SOURCES.md#s19a-retagged-deployment),
+[S58B/codasp.csv](../SOURCES.md#s58b-spectral-labels) and
+[S182C/clickspec.csv](../SOURCES.md#s182c-click-spectra).
+The script checks each SHA-256. Tested with Python 3.14,
+NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python3 -IB experiments/quietjoin_spectra.py "$D"
+```
+
+Expect both controls to rank first before and after resampling,
+493 to score .78034413 and rank 94/1316 overall and 79/299 within
+the same first five labels. Clip 494 has no reference for 7263.
+Direct Fourier sums and an equivalent distance calculation must
+agree within 1e−10 per click, with identical ranks.
+
+## Competing crop placements
+
+T-789 · [Edges](quietjoin-audit-plan.md) · [Neighbor plan](quietjoin-rival-plan.md)
+· [Offset plan](quietjoin-offset-plan.md) · [Results](../theories/current/quietjoin.md#are-clips-493-and-494-centred-on-the-proposed-march-calls)
+
+Set C to the original [S01 DominicaCodas.csv](../SOURCES.md#s01-dominica-dialogues),
+A to the [S19A retagged table](../SOURCES.md#s19a-retagged-deployment),
+and W to the [S07 directory](../SOURCES.md#s07-wham-clips) containing
+1.wav through 1501.wav. Python 3.14 with NumPy 2.5.5 and SciPy 1.18.1.
+Run with the repository's recipient modules alongside the scripts.
+
+```sh
+python3 -IB experiments/quietjoin_edges.py "$C" "$A" "$W"
+python3 -IB experiments/quietjoin_rival.py "$C" "$W"
+python3 -IB experiments/quietjoin_offset.py "$C" "$W"
+```
+
+Expect 345 unique placements under the two-sample allowance, none
+for 31 March. The sequence check prints ten matches. Each rank tuple
+shows the number of permutations, rank and mean score. Columns give
+pooled power, channel one and channel two. Use log(1 + peak power
+divided by median power plus machine epsilon in the denominator).
+The shared origin .1602 s gives pooled ranks 386 and 105 of 720.
+
+Integer timing and floating-point duration checks agree. Direct
+moving averages check the filtered energy. Explicit windows check
+each neighboring curve. In the permutation check the first numerical
+agreement guard of 1e−8 failed on a control score of 18.31571531
+versus 18.31571529. We allowed 1e−6 between the two floating-point
+implementations and repeated all scores. Rank ties still use 1e−10.
+Both implementations must return identical ranks.
+
+## Which clips share a recording?
+
+[Plan](quietjoin-tail-plan.md) · [Results](../theories/current/quietjoin.md#which-clips-share-a-recording)
+
+Use C, W and the Python environment from [competing crop placements](#competing-crop-placements).
+Set V to the original [S28V workbook](../SOURCES.md#s28v-caribbean-repertoires)
+`rsos211737_si_002.xlsx`. Its digest, the S01 digest and the S07
+ordered digest are checked before the corresponding joins.
+
+```sh
+python3 -IB experiments/quietjoin_tail.py "$C" "$W" "$V"
+```
+
+The sample lines show file numbers, sample rate, frame counts,
+T02 relative start and all exact (offset, length) pairs found by
+searching both starts as byte strings on frame boundaries. Require
+at least 50 ms, 16 distinct left-channel values and full agreement
+on both channels. Expect offsets +46088 and −64368 and no partner
+for 494. Length lines show signed frame errors and hits. The lookup
+lines compare Decimal and floating-point joins, listing tolerances
+in microseconds, S01 numbers and FULL lines with REC. Expect one
+row per historical number and 276 of 276 pairs sharing a label at
+each tolerance. Summary keys 0, 1 and 2 mean zero, one and multiple
+rows per historical query. Empty categories are omitted.
+
+## Searching by two relative offsets
+
+[Plan](quietjoin-relative-plan.md) · [Report](../theories/current/quietjoin.md#searching-by-two-relative-offsets)
+
+Set R to [S19A retag.csv](../SOURCES.md#s19a-retagged-deployment)
+and W to the [S07 WAV directory](../SOURCES.md#s07-wham-clips) from
+the [earlier search](#competing-crop-placements). Use Python 3.14,
+NumPy 2.5.5 and SciPy 1.18.1. Both source digests are checked.
+
+```sh
+python3 -IB experiments/quietjoin_relative.py "$R" "$W"
+```
+
+Expect 484 stereo pairs. For each tolerance (µs), summary rows
+give start and joint matches, joint matches after swapping call
+durations, unique leads, disputed subset and lead groups. Window
+and swapped lines give tag, table lines, files, Hz and signed start
+and actual end errors (µs). Lead lines give tag, table lines,
+files, component, Hz and mean total padding in seconds. Expect
+68 sw061b and zero sw090a and sw090b leads at both tolerances.
+
+## Which dates fit consecutive clip lengths?
+
+[Order plan](quietjoin-order-plan.md) · [Follow-up plan](quietjoin-outside-plan.md)
+· [Results](../theories/current/quietjoin.md#which-dates-fit-consecutive-clip-lengths)
+
+Use the Python environment and C, A, W paths from [competing crop
+placements](#competing-crop-placements), plus V from [the FULL
+workbook check](#which-clips-share-a-recording). Both commands check
+input digests. Run from the repository root.
+
+```sh
+python3 -IB experiments/quietjoin_order.py "$C" "$A" "$W"
+python3 -IB experiments/quietjoin_outside.py "$C" "$A" "$W" "$V"
+```
+
+Run lines give direction, first and last file, corresponding catalogue
+numbers or worksheet lines, date, Hz and count. Expect 43 forward S01
+runs, 1,369 placements and 1,197 correct centre predictions. Range
+queries on exact fractions are checked by integer frame arithmetic.
+A second calculation groups matches by common offset and tests the
+four flanks without consulting the centre length. The union of its
+completed five-file windows must equal the maximal-run placements.
+
+For FULL expect 41 forward runs and 1,260 placements. Neither search
+has a reverse run. Of 321 shared waveform groups, expect no date
+contradictions in 287 testable with S01 and 276 with FULL. The direct
+checks print the partner, its signed start offset in frames and
+shared frame count. Expect two direct links for 1492, one for 1494
+and none for 1499.
+
+## Can a different start place the two undated clips?
+
+[Timing plan](quietjoin-slide-plan.md) · [Spectral follow-up](quietjoin-envelope-plan.md)
+· [Results](../theories/current/quietjoin.md#can-a-different-start-place-the-two-undated-clips)
+
+Use the previous clip 493 Python environment with NumPy and SciPy.
+Under `$D` supply S19A/retag.csv, S58B/codasp.csv, S182C/clickspec.csv
+and S07/{1258,1260,1492,1494,1499}.wav as described in [SOURCES](../SOURCES.md).
+Both scripts check the input digests. Run from the repository root.
+
+```sh
+python3 -IB experiments/quietjoin_slide.py "$D"
+python3 -IB experiments/quietjoin_envelope.py "$D"
+```
+
+The first command reuses quietjoin_edges.py for band power and
+quietjoin_spectra.py for library ranks. Expect zero forward timing
+starts passing 100 in 1492, 1494 and 1499 and all four control rows
+passing. Full-window maxima by direct convolution and separate
+channel intersections agree on winning locations, order ranks and
+every threshold decision in all 168 searches. A first relative
+tolerance of 1e−7 failed on control 1260 (maximum difference 1.39e−7).
+Print the discrepancy and check those decisions directly. No acceptance
+threshold changed. The spectral helper also needed Python integers
+for sample positions in its decimal calculation.
+
+In the second command, check all eligible spectral comparisons with
+direct Fourier sums and distances between unit vectors. Expect 20
+and 47 forward scores ≥.85 for 1499 with the same maximum .86069479.
+The two audit rows give zero passing both rank requirements. Excluded
+edge windows equal total minus complete. Controls pass in both grids
+before and after conversion.
+
+## Four stereo hits and an alternative date
+
+[Search plan](quietjoin-return-plan.md)
+· [Follow-up plan](quietjoin-return-check-plan.md)
+· [Report](../theories/current/quietjoin.md#four-stereo-hits-and-an-alternative-date)
+
+Use Python with NumPy and SciPy as for the previous T-789 searches.
+Under D place S19A/retag.csv and the 1,501 original numbered S07
+WAVs in S07. Use S01 for DominicaCodas.csv and FULL for S28V
+rsos211737_si_002.xlsx. See [sources](../SOURCES.md). Both commands
+check the original input hashes.
+
+```sh
+python3 -IB experiments/quietjoin_return.py "$D"
+python3 -IB experiments/quietjoin_return_check.py "$D" "$S01" "$FULL"
+```
+
+The first command reports every passing file. Order 0 is forward,
+1 reversed, then left rotations starting at one interval. Expect
+904, zero and 1,254 passing forward starts. For all three patterns
+specific is false. Uniform filtering and explicit convolution agree
+on per-frame eligibility. Separate backward intersections and direct
+minima give the same start sets. The second command uses those four
+forward files. Expect 269,651 identical stereo frames between 1392
+and 1404 and zero sample discrepancy with the sw061b lag.
+
+## Can the preceding call identify the recording?
+
+[Plan](quietjoin-precursor-plan.md)
+· [Report](../theories/current/quietjoin.md#can-the-preceding-call-identify-the-recording)
+
+Use Python with NumPy and SciPy. In the [source](../SOURCES.md)
+tree D use S19A/retag.csv, S58B/codasp.csv, S182C/clickspec.csv
+and S07/1.wav through S07/1501.wav. Input hashes are checked.
+
+```sh
+python3 -IB experiments/quietjoin_precursor.py "$D"
+```
+
+Read the two rows per spectral test as forward then reversed.
+The spectrum summary gives clip, reference, anchors, complete
+windows and passes in those two orders. Only controls 1258 and
+1260 pass exclusively forward. In the precursor scan expect
+1,203 and 1,194 passing native positions for order 0.
+Order 1 reverses gaps, orders 2–4 rotate by 1–3 gaps. Expect
+zero projected coverage in every return group. Two calculations
+verify power and passing starts in quietjoin_return. Direct
+Fourier sums and distances verify affinities and ranks in
+quietjoin_spectra. The last line gives zero specific components.
+
+## Simultaneous mark check
+
+[Plan](quietjoin-joint-plan.md)
+· [Report](../theories/current/quietjoin.md#can-the-simultaneous-marks-distinguish-the-dates)
+
+Use Python, NumPy and SciPy. As for the preceding call above,
+supply S19A/retag.csv and S07/1.wav through S07/1501.wav
+under D. The script verifies the same hashes. Keep assertions on.
+
+```sh
+python3 -IB experiments/quietjoin_joint.py "$D"
+```
+
+Case fields give primary pattern, order, clip, primary starts,
+distinct neighbour marks, covered starts, passing starts, best
+weakest ratio and most passing marks. Order 0 is original,
+1 reversed, 2 through 4 left rotations by one to three gaps.
+Expect both fixed controls true. In the four nonempty forward
+searches 904, 1,254, 1,203 and 1,191 starts have full coverage.
+No joint hits. All specific flags are false.
+The format audit after #1011 reports nine files at 120000 Hz.
+
+## Checking other simultaneous trains
+
+[T-789 plan](quietjoin-calibration-plan.md)
+· [Report](../theories/current/quietjoin.md#how-often-does-a-second-train-survive-the-same-check)
+
+Use Python 3.10+ with NumPy and SciPy. Supply the same S01
+DominicaCodas.csv, S19A retag.csv and 1,501 S07 WAVs as above,
+each under its source ID in D. Keep assertions on. The command
+verifies hashes and reconstructs the forward length runs.
+
+```sh
+python3 -IB experiments/quietjoin_calibration.py "$D"
+```
+
+Pair fields give proposed date, clip, shared-sound group, both
+catalogue numbers, both Focal flags, exact-five and old-group
+indicators, then five binary masks for the neighbour in recorded,
+reversed and three rotated orders. Day fields give subset, date,
+pairs, clips, forward hits, cuts admitting any altered order,
+groups, specific groups and minimum and maximum fractions after
+one omission. Expect 15, 15, 15, 1, 10 and 9 before omissions
+in the full panel. The old group contributes only to the checks.
+
