@@ -1,11 +1,11 @@
-# T-NEW · Companions share the depth of the day, but no match in the single dive was shown
+# T-1528 · Companions share the depth of the day, but no match in the single dive was shown
 
 **Not shown.** When two companions were under water at the same time, their hunting depths were only 3% nearer to each other than to the companion's dive just before or after (35 cases, seven pairs of tags, one-sided p = .16).
 Over the whole day they do agree: 23% apart in the same dive, 31% against any other dive of the day (p = .003, after the score).
 
 So the shared depth of [T-1401](../current/shared-layer.md) can come from a common, slowly moving layer of food. We have no sign that a whale takes its depth from its companion dive by dive. **A small effect stays possible:** if one whale closed a quarter of the distance, we would have found it in only 28% of tries, half of the distance in 89%.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/same-depth/plan.md)
+@Danikanik · [#1528](https://github.com/DenisSergeevitch/whales2human/pull/1528). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/same-depth/plan.md)
 · [output](../../experiments/same-depth/output.txt) · [replay](../../experiments/README.md#same-depth)
 
 ## The test
