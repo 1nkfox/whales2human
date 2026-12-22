@@ -562,3 +562,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#537](https://github.com/DenisSergeevitch/whales2human/pull/537). No discovery changed. [T-537](theories/failed/short-return.md) missed the required B-time gain and worsened the return margin on every scored development date. The workbook check leaves click counts unresolved.*
 
+*Reviewed 2026-12-21 in [#538](https://github.com/DenisSergeevitch/whales2human/pull/538). No discovery changed. [T02 paired tempo](theories/current/paired-pull.md) has two trials in one window, neither with a unique recipient match in the expanded search. The proposed caller rule missed 11/11. No listener check passed.*
+
