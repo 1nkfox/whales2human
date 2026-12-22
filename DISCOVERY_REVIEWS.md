@@ -182,6 +182,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #185](https://github.com/DenisSergeevitch/whales2human/pull/185). No discovery changed. [Two late peaks](theories/current/bahamas-echo.md) each fit two proposed paths in the Bahamas.*
 
+*Reviewed 2026-12-20 in [#144](https://github.com/DenisSergeevitch/whales2human/pull/144). No discovery changed. The optional helper drafts records and checks PR links without changing the evidence or publication rules. [Evidence](tools/evidence-cards.md).*
+
 *Reviewed 2026-12-20 in [PR #188](https://github.com/DenisSergeevitch/whales2human/pull/188). No discovery changed. All 27 [recent pairs](theories/current/guadeloupe.md) off Guadeloupe reused an arrival.
 
 *Reviewed 2026-12-20 in [#80](https://github.com/DenisSergeevitch/whales2human/pull/80), author @zom-2018. No discovery changed. The [retrospective recipient-latency replay](theories/failed/recipient-latency.md) and [disputed-wearer sensitivity](theories/failed/recipient-latency.md#post-freeze-disputed-wearer-sensitivity) remain inconclusive: the original 127 starts and filtered 126 starts do not establish a reliable forecast, so no launch finding changes.*
