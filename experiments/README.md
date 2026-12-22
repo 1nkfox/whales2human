@@ -9965,3 +9965,19 @@ by repeating B's gap across the five groups. Both shifts have zero
 links. The output includes each miss, the [additional checks](fifth-arrival-plan.md)
 and two single-excerpt failures on day 133. No manual matching.
 
+## Surface calls and departure (T-514)
+
+[T-514](../theories/current/surface-chorus.md) · [plan](surface-chorus-plan.md) · [#514](https://github.com/DenisSergeevitch/whales2human/pull/514). Standard library only, tested with Python 3.13.15 on Windows. Inputs stay outside the checkout. Fetch the 14 verified [S06](../SOURCES.md#s06-depth-and-posture) files with the repository helper, then save the [S19A table](../SOURCES.md#s19a-retagged-deployment) under its original name. Both scripts check every SHA-256 before reading.
+
+```sh
+D="$HOME/whales2human-inputs"
+python3 -I experiments/lead-runs/fetch.py "$D" sensors
+mkdir -p "$D/S19A"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/surface_chorus.py "$D" --details
+cp "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S19A/retagged.csv"
+python3 -I experiments/surface_chorus_check.py "$D"
+```
+
+The first command may need a retry if Mendeley refuses a request. Expect **193** development anchors in **13** surface intervals, **186** with the cue and **7** without, and **0** dates with ten anchors in each arm. The primary gain is **+0.004407** (0.756111 → 0.751704, 2/5 scored dates, cue coefficient negative in 6/7 folds). The circular shift gives **207/1000** (seed 20261221). The placebo gives −0.077416 and the movement screen +0.245982 on 73 anchors. The later dates give +0.017661, and the verdict is **INCONCLUSIVE**. The main script runs in about 16 s. `--details` lists every anchor with its S19A line (the header is line 1). `--dedupe-across-classes` applies the 10 ms duplicate rule across `Focal` classes as a sensitivity check: expect 192 anchors, G +0.004969 and 203/1000, still inconclusive. The independent check reproduces every development count, date score and fold coefficient to six decimals. It runs 50 shifts and does not include the post hoc start-up fix, so its later-date mean is +0.008262. The first scored version (+0.004406, 208/1000) and the two review corrections are on the [results page](../theories/current/surface-chorus.md#checks-and-corrections).
+

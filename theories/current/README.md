@@ -77,5 +77,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-486 · Borrowed rhythm](borrowed-rhythm.md) | Three independently attributed voices with earlier 5R1 profiles and continuous timing across the next turn. |
 | [T-429 · April coda clock](coda-clock.md) | Revised #429 favors unshifted codas with pressure. No four-click coda opening was recovered. Check the 091a search-click correction against independently timed audio. |
 | [T-497 · Speaker changes](switch-flag.md) | Test the pulse flag on independently localized calls. One flagged repeat survives the 2 ms screen. Only one primary date has both classes. |
+| [T-514 · Surface calls and departure](surface-chorus.md) | Surface audio with known annotation coverage, so that a wearer calling alone can be observed. In the annotated tags, 186 of 193 shallow wearer calls already had another whale's coda within 30 s. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

@@ -526,3 +526,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#513](https://github.com/DenisSergeevitch/whales2human/pull/513). No discovery changed. [Fifth arrival](theories/current/fifth-arrival.md) tests correspondence between reused annotations. Agreement on 310/321 cannot establish who made or heard the sound.*
 
+*Reviewed 2026-12-21 in [#514](https://github.com/DenisSergeevitch/whales2human/pull/514). No discovery changed. [T-514](theories/current/surface-chorus.md) asked whether another whale's coda changes how soon a tagged whale leaves the surface. The test was inconclusive: 186 of 193 shallow wearer calls already had another whale's coda within 30 s, and the forecast gain (+0.004407 vs +0.03 required, shift p 0.207) did not separate coordination from socializing. After review, the duplicate rule and the seven-fold coefficient gate were corrected to match the frozen plan. The verdict did not change (first scored: +0.004406, p 0.208). No progress-bar check passes, and the listener stage stays at 0 of 4.*
+
