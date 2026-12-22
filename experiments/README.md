@@ -41479,22 +41479,6 @@ A second implementation written only from the [plan](matched-rate-plan.md) gave 
 
 Expect 12 tags and 154 other-voice cues: X −0.515, p 0.5715. The own-call decoy gives 154 cues, p 0.3766. Verdict *FAIL*. `--onset-exclusion` reruns the earlier onset-based reference exclusion as a sensitivity: 150 cues, p 0.5720. A second implementation written from the [plan](other-voice-strokes-plan.md) gave p 0.539.
 
-## Dive-anchored voices
-
-[Calls were not more common just before a dive](../theories/failed/dive-anchored.md) needs the S19A table and the S06 `prh10.mat` files of the 21 tags listed in the script; their checksums are in [inputs.sha256](inputs.sha256).
-
-```sh
-.venv/bin/python -I experiments/dive_anchored.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
-```
-
-Expect:
-
-- 78 scored dives, 12 voices against 8.77 expected, S +3.23, upper p 0.2718, lower p 0.7817;
-- any voice: 2 against 2.75;
-- verdict *B (no excess beyond surface time)*;
-- `DESCRIPTIVE (post hoc)`: 5 own codas vs 27.18 expected (0.35 per window), lower p 0.0840; 67 of 78 dives with no annotated other voice in any window.
-
-A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
 ## Disagreeing clocks
 
 [T02 result](../theories/current/divergent-clock.md) · [plan](divergent-clock-plan.md).
@@ -41556,3 +41540,20 @@ python3 -I experiments/overlap-suite/core.py --selftest
 python3 -I experiments/overlap-suite/run_all.py /path/to/inputs
 python3 -I experiments/overlap-suite/verify_50.py /path/to/inputs
 ```
+
+## Dive-anchored voices
+
+[Calls were not more common just before a dive](../theories/failed/dive-anchored.md) needs the S19A table and the S06 `prh10.mat` files of the 21 tags listed in the script; their checksums are in [inputs.sha256](inputs.sha256).
+
+```sh
+.venv/bin/python -I experiments/dive_anchored.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" "$D/S06"
+```
+
+Expect:
+
+- 78 scored dives, 12 voices against 8.77 expected, S +3.23, upper p 0.2718, lower p 0.7817;
+- any voice: 2 against 2.75;
+- verdict *B (no excess beyond surface time)*;
+- `DESCRIPTIVE (post hoc)`: 5 own codas vs 27.18 expected (0.35 per window), lower p 0.0840; 67 of 78 dives with no annotated other voice in any window.
+
+A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
