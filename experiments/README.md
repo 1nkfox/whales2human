@@ -24590,3 +24590,14 @@ number, scored observations, excerpts, dates and scores in report
 order. The strict panel removes excerpts with cross-role marks
 within 2 ms. The first script reports H3 gains as ratios minus
 one. Add --dates to it for daily scores.
+
+**22 December 2026 amendment.** The same two scripts also give eight additional
+means rows. Screen 5 compares opener matches at last and penultimate
+start. Screen 6 gives the final extension, zero and the revised
+earlier-only extension. Expect 39 and 21 main excerpts in screen 6
+with extensions of 8.6102523 and 10.2622805 ms.
+
+```sh
+python3 -IB experiments/coda_816.py "$RETAG" --dates
+python3 -IB experiments/coda_816_check.py "$RETAG"
+```

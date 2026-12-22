@@ -116,3 +116,71 @@ N applies to H1–H3 and M to H4. Same score order as above.
 | 2016-05-13 | 3 | 2 | 0.000 / 0.451 / 0.179 | 0.500 / 0.821 | 3896.2 / 3281.2 / 3095.2 | 0.8 / 0.0 / -0.1 |
 
 **Next test.** Repeat with starts and stops selected independently of the annotations in long continuous recordings.
+
+
+## Amendment of 22 December 2026
+
+The [review of the plan](https://github.com/DenisSergeevitch/whales2human/pull/816#pullrequestreview-6453495356) reached this analysis after the
+original scores had been calculated. The initial plan and scores
+above stand. The following rules were recorded locally before
+running these additional exploratory comparisons.
+
+Repeat H4 with at least two earlier same-role, same-count matches.
+Contrast the final duration minus the earlier mean with the first
+matched duration minus the mean of all other **earlier** matches.
+The control can no longer use the final call. Also compare the H1
+opener–last match with opener–penultimate match, paired by excerpt.
+Retain the original thresholds and require a positive additional H1
+advantage. Repeat the 2 ms exclusion for both checks.
+
+### Additional results
+
+For H1, **interior pairs** mean (2,3), (3,4), …, (n−2,n−1)
+in onset order. This excludes the two edge transitions. It can
+give a low match rate under alternating roles. The new comparison
+holds the first role fixed. It asks whether that opener returns
+more often at n than at n−1 within these same files.
+
+- On 50 early excerpts the last and penultimate match rates are
+  .34082 and .30408. The difference ranges from −.01270 to +.06667
+  dropping one date. On 32 later files they are .37738 and .31429,
+  with differences from −.00972 to +.18472. Neither advantage is
+  stable. In sw091b002_13142 the penultimate role matches and the
+  last one does not. The original permutation test still fails.
+- In H4 ten of the original 70 cases had only one earlier match.
+  Their old control was exactly the negative of the target. The
+  new control removes that dependence by excluding the final call
+  from its comparison set in every excerpt. This removes five
+  cases in each period, including all H4 support on 7 April 2015.
+  The remaining pairs of contrasts still share earlier calls.
+- On 39 early files over seven dates, the final extension averages
+  **+8.61 ms** vs −21.17 ms for the earlier control. The difference
+  ranges from −20.60 to +65.94 ms after dropping one date. On 21
+  late files over six dates the values are **+10.26 vs +28.29 ms**,
+  with a difference of −22.60 to −11.05 ms across omissions. Neither
+  final extension clears 50 ms. In sw103a002_11740 the final call
+  gives −106.10 ms vs +64.86 for the revised control.
+
+| Date | H1 files | Last / penultimate matches | H4 files | Final / earlier extension, ms |
+|---|---:|---|---:|---|
+| 2014-04-16 | 3 | 0.333 / 0.000 | 2 | -131.86 / 55.28 |
+| 2014-04-24 | 2 | 0.500 / 0.500 | 2 | -40.90 / 78.87 |
+| 2014-04-29 | 2 | 0.000 / 0.000 | 1 | 57.85 / -274.21 |
+| 2015-03-02 | 10 | 0.500 / 0.500 | 6 | -47.68 / 2.92 |
+| 2015-03-19 | 4 | 0.500 / 0.500 | 3 | 175.60 / -13.79 |
+| 2015-03-26 | 14 | 0.286 / 0.429 | 14 | 16.83 / 5.41 |
+| 2015-03-31 | 15 | 0.267 / 0.200 | 11 | 30.43 / -2.68 |
+| 2015-04-01 | 6 | 0.333 / 0.333 | 5 | -4.10 / 15.21 |
+| 2015-04-07 | 2 | 0.500 / 0.000 | 0 | — |
+| 2015-04-10 | 5 | 0.600 / 0.200 | 3 | -2.85 / 4.98 |
+| 2016-04-12 | 8 | 0.375 / 0.500 | 4 | 2.23 / 55.11 |
+| 2016-04-24 | 2 | 0.000 / 0.000 | 2 | 16.53 / 11.66 |
+| 2016-05-12 | 6 | 0.833 / 0.500 | 5 | 48.93 / 82.27 |
+| 2016-05-13 | 3 | 0.000 / 0.667 | 2 | 0.84 / 0.48 |
+
+Removing cross-role marks within 2 ms at file level gives H1 .466
+vs .163 and .298 vs .321, with 29 and 17 files. H4 gives 36.34
+vs −28.70 and 20.52 vs 37.64 ms, with 23 and 12 files. Neither
+late diagnostic reaches 20 files. The independent calculation
+reproduces all eight new rows to seven decimals. The interpretation
+remains limited to excerpt boundaries in previously studied periods.

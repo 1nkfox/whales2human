@@ -106,7 +106,7 @@ def report(data,label,score):
             summaries[period,k].append((d,rec,line,vals))
     for period in ('early','late'):
         print('REC',label,period,totals[period])
-        for k in range(1,5):
+        for k in range(1,7):
             rows = summaries[period,k]
             files = set()
             days = defaultdict(list)
@@ -157,6 +157,11 @@ def score(seq,label):
         end_gain = (matches[-1]-mean(matches[:-1]))/10_000
         start_gain = (matches[0]-mean(matches[1:]))/10_000
         yield 4,last.line,(end_gain,0,start_gain)
+    # Additional tests after the plan review. Keep H1 through H4 intact.
+    yield 5,last.line,(int(last.role==seq[0].role),int(seq[-2].role==seq[0].role))
+    if len(matches)>=3:
+        first_earlier = (matches[0]-mean(matches[1:-1]))/10_000
+        yield 6,last.line,(end_gain,0,first_earlier)
 
 
 if __name__=='__main__':

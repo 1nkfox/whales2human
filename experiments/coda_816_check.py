@@ -82,6 +82,11 @@ def compare(calls,label):
     if m>1:
         dev = [(m*x-sum(durations))/((m-1)*10_000) for x in durations]
         yield 4,[dev[-1],0,dev[0]]
+    yield 5,[int(who[0]==i) for i in reversed(who[-2:])]
+    if m>2:
+        earlier = durations[:-1]
+        control = ((m-1)*durations[0]-sum(earlier))/((m-2)*10_000)
+        yield 6,[dev[-1],0,control]
 
 
 table = list(read())
