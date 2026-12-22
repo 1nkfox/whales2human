@@ -12,4 +12,8 @@ python3 -I experiments/near-strangers/check.py "$D/S02.csv"
 python3 -I experiments/near-strangers/after.py "$D/S02.csv"
 ```
 
-Expect −0.33 usual spreads (p 0.1890) for choice and −0.60 (p 0.0067) for manner. `after.py` was written after the score, without shared code. It gives −0.60 for manner and −0.11 with the call type held.
+Expect −0.33 usual spreads (p 0.1890) for choice and −0.60 (p 0.0067) for manner. `after.py` was written after the score, without shared code. It gives −0.60 for manner. Its line *call type held* (−0.11) compares averages over different calls and is replaced by `same_calls.py`: +0.20 (p 0.45) on the 10,538 calls with both distances, against −0.52 (p 0.024) with only the number of clicks held.
+
+```sh
+python3 -I experiments/near-strangers/same_calls.py "$D/S02.csv"
+```

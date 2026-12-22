@@ -1,7 +1,7 @@
 manner again, other code      -0.60 usual spreads, p 0.0087  (near 33, far 49)
   distance to the own clan    +0.43 usual spreads, p 0.1290  (near 33, far 49)
   distance to the others      -0.18 usual spreads, p 0.4719  (near 33, far 49)
-call type held                -0.11 usual spreads, p 0.6351  (near 33, far 49)
+call type held                -0.11 usual spreads, p 0.6351  (near 33, far 49)   <- averages over different calls, replaced by same-calls.txt
 own center from other places  -0.56 usual spreads, p 0.0200  (near 33, far 49)
 inside clan and place         -0.50 usual spreads, p 0.3212  (near 14, far 11)
 without clan FP               -0.55 usual spreads, p 0.0290  (near 27, far 38)
