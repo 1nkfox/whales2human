@@ -298,6 +298,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1186 · Timing at an overlapped gap](repair-turn.md)
 
+[T-1424 · Pulse deviations across tags](id-retag.md)
+
 [T-1070 · Entry near the expected start](entry-deferral.md) · [Source and window sensitivity](deferral/README.md)
 
 [T-1152 · ADEON acceleration forecast](adeon-onsets/) · [#1152](https://github.com/DenisSergeevitch/whales2human/pull/1152) · [All test dates and losses of the second track](adeon-onsets/results/days.csv)
@@ -330,11 +332,15 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
 
+[T-1410 · Similarity on two dates](id-distance.md)
+
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
 
 [T-1441 · Returning a set of possible names](id-candidates.md)
 
 [T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
+
+[T-1423 · Counting calls and matching types](id-presence.md)
 
 [T-1067 · Vertical motion and spectral category](spectrum-phase.md)
 
