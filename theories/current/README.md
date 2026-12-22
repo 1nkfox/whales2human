@@ -25,6 +25,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1362 · Can the first click tell a companion to leave?](first-click-cue.md) | Of 38 joint starts, 14 second whales left before the first click of the pair (a third whale had clicked before in 3, 6 cannot be checked, 5 had no earlier click on any tag) and 24 could have heard one. Find when those 24 turned down, on tags with sound and pressure. |
 | [T02 · Both roles' pauses](role-clocks.md) | The gain fell from .002462 on 521 starts to .000075 after refitting on 344 with earlier controls. Test on localized pairs with a decision before the next start. |
 | [T03 · W01 from both ends](w01-both-ends.md) | Blind annotators to time direction on new recordings and test which way the gain follows. |
+| [T03 · W01 ninth-click prefix order](w01-prefix-rise.md) | Timing order raised equal-date loss on reused S02, with an inconclusive interval at the planned gain. Try the frozen comparison on new continuous audio with blinded boundaries. |
 | [T-1136 · Calf ascent](calf-path.md) | Check whether a fourth click arrives before new slowing using continuous synchronized tags and independent source positions. |
 | [T02 · Near-minimal a/i pairs](minimal-vowels.md) | Seek non-overlapping calls with the same gaps and posture, plus an independently recorded listener. |
 | [T-1065 · Depth and spectral category](spectrum-depth.md) | Compare depths at matched dive stages with calibrated receivers on new dates. |
@@ -340,7 +341,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-506 · Opening pace after a return](rhythm-return.md) | Seek independently attributed returns and audio coverage. Only three control pairs qualified. A single interval reversed the forecast comparison on six shared histories. [Workbook match, unresolved waveform](rhythm-return.md#where-is-the-disputed-mark). |
 | [T-1118 · Two common types in one recording file](coda-1118.md) | Repeat in independent continuous recordings split into equal durations before assigning types or dialects. |
 | [T-672 · Double interval midpoints](midpoint.md) | Obtain at least 20 doubles on six paired dates with synchronized recordings and blind independent click assignments. |
-| [T-1389 · Which role gives the longer coda next?](coda-1389.md) | Check independent roles on new dates with enough changes in call size. |
+| [T-1389 · Which role gives the longer coda next?](coda-1389.md) | Check independent roles on new dates with enough changes in call size and [separated onset reversals](coda-1389.md#when-the-roles-reverse-onset-order). |
 | [T-691 · Timing error in Pacific ending controls](pivot-stress.md) | One interior 1 ms shift per matched date leaves 11.29 points. Estimate joint timing and segmentation errors from independent annotations. |
 | [T-1106 · Weak stereo neighbours](coda-1106.md) | Use new recordings with timed two-channel injections at known levels and establish sensitivity before revisiting any field candidate. |
 | [T-704 · Motion coverage and rate](sensor-loss.md) | Available units ranked higher in 26 of 30 pairs. Upper tail 11/286. Check selection on independent instruments and dates. |
