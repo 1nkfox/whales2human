@@ -657,6 +657,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#941](https://github.com/DenisSergeevitch/whales2human/pull/941) | [T-941](theories/failed/sound-at-the-tag.md) | Reuse [S148M](#s148m-norwegian-minute-records) exposure periods, tag measurements and minute histories. Train on 2016, forecast signed depth changes in 2017 and swap receivers. |
 | 2026-12-21 | @weals-theater · [#945](https://github.com/DenisSergeevitch/whales2human/pull/945) | [T-945](theories/failed/wearer-transfer.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) roles, onset times, IDs and intervals with [Jacobs et al. S06 v2](#s06-depth-and-posture) pressure, angles and acceleration for 22 tags. Check clocks and counts in [Sharma et al. S01](#s01-dominica-dialogues) and compare ID, REC, Tag, onset and count against [Gero and DSWP S81A](#s81a-april-annotations) after a [WhaleLM](#s945w-whalelm) source search. No data redistributed. |
 | 2026-12-21 | @weals-theater · [#946](https://github.com/DenisSergeevitch/whales2human/pull/946) | [T-946](theories/current/role-transfer.md) | Use dates, recording keys, roles, credits, timing, gaps and pulse spacing in [Assayag et al. S19A](#s19a-retagged-deployment), joined by coda number to [Beguš et al. S58B](#s58b-spectral-labels) labels and durations. Compare local roles with no data redistribution. |
+| 2026-12-21 | @lemonleks · [#949](https://github.com/DenisSergeevitch/whales2human/pull/949) | [T-949 Catch-up forecast](theories/current/catch-up-forecast.md) | Reuse the [S19A](#s19a-retagged-deployment), [S01](#s01-dominica-dialogues) `Date` and [S04](#s04-may-recordings) inputs of open PR [#929](https://github.com/DenisSergeevitch/whales2human/pull/929) (T-929) through its `catch_up.py` at `d1959e3a`, which imports the code of open PRs [#465](https://github.com/DenisSergeevitch/whales2human/pull/465) and [#738](https://github.com/DenisSergeevitch/whales2human/pull/738). T-929's code checks the S19A and S01 files against its `catch-up.sha256` (the same two entries as `experiments/catch-up-forecast.sha256`); T-738's code checks the S04 worksheets against `experiments/inputs.sha256` and `experiments/sensor-shape.sha256`. Leave-one-date-out forecast scores only. No new data or external material. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -696,6 +697,8 @@ The paper's contribution statement credits Shane Gero and the Dominica Sperm Wha
 
 [T-435](theories/failed/overlap-tempo.md) reads only `codaNUM2018` and `Date` from `DominicaCodas.csv` to date each S19A tag by the most common date of its codas. Its [prior-work section](theories/failed/overlap-tempo.md#prior-work) also cites the Sharma et al. paper for "rubato" and its matching between whales in exchanges. That section names it as a rival the test does not address (citation only, added after review by @siriusfreak; no further data used).
 [T-446](theories/current/audience-identity.md) reads only `codaNUM2018`, `Date` and `Clan` from `DominicaCodas.csv`. It dates each S19A tag and assigns its clan by the most common value among the tag's joined codas. Its post hoc section check reads only `REC` and `TsTo` from `sperm-whale-dialogues.csv`, for the sw061b002/003/004 rows, to show that S19A's truncated `sw061b00` label does not affect the analysis.
+
+[T-949](theories/current/catch-up-forecast.md) uses only the `Date` column of `DominicaCodas.csv`, joined to S19A rows by `codaNUM2018` in T-465's code (open PR [#465](https://github.com/DenisSergeevitch/whales2human/pull/465)), to date each 2014–2016 tag for the leave-one-date-out split. No source rows are redistributed.
 
 ## S02 Pacific codas
 
@@ -749,6 +752,8 @@ tables redistributed.
 [T-901](theories/failed/who-adjusts.md) pools T-738's S04 cohort with T-465's S19A cohort and splits the post-coda cue by whether the other coda began before the wearer's own coda ended. It reads the same first worksheets and uses no audio. No workbooks included.
 
 [T-929](theories/current/catch-up.md) reuses T-738's S04 cohort (244 silences, 234 starts) and scores the wearer's start rate by time since the latest other-voice coda end in its silence. It reads the same first worksheets and uses no audio. No workbooks included.
+
+[T-949](theories/current/catch-up-forecast.md) reuses the 2018 tag cohort of open PR [#738](https://github.com/DenisSergeevitch/whales2human/pull/738) (T-738), as rebuilt by open PR [#929](https://github.com/DenisSergeevitch/whales2human/pull/929), to score held-out forecasts of the wearer's next start. T-738's code checks the worksheets against [inputs.sha256](experiments/inputs.sha256) and [sensor-shape.sha256](experiments/sensor-shape.sha256). No audio or workbooks included.
 
 ## S05 Birth encounter
 
@@ -1099,6 +1104,9 @@ For [T-103](theories/failed/turn-reversal.md) we selected sw106a, sw114b and sw1
 [T-901](theories/failed/who-adjusts.md) reuses T-465's cohort (1,002 intervals on 14 dates, post hoc duplicate rule) and splits its post-coda cue by whether the other coda began before the wearer's own coda ended. Pulse intervals (IPI1–IPI40) enter only a reported caller check. No source rows are redistributed.
 
 [T-929](theories/current/catch-up.md) reuses T-465's cohort (1,002 silences, 959 starts on 14 dates, post hoc duplicate rule) and scores the wearer's start rate by time since the latest other-voice coda end in its silence. Pulse intervals (IPI1–IPI40) enter only the caller check. No source rows are redistributed.
+
+[T-949](theories/current/catch-up-forecast.md) reuses the 2014–2016 tag cohort that open PR [#929](https://github.com/DenisSergeevitch/whales2human/pull/929) builds with the code of open PR [#465](https://github.com/DenisSergeevitch/whales2human/pull/465), to score held-out forecasts of the wearer's next start. No source rows are redistributed.
+
 ## S24G Identity cues
 
 **Shane Gero, Hal Whitehead and Luke Rendell**. [Individual, unit and vocal clan level identity cues in sperm whale codas](https://doi.org/10.1098/rsos.150372), *Royal Society Open Science* 3: 150372 (2016), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Field recordings by the Dominica Sperm Whale Project. [T-189](theories/failed/identity-reply.md) cites the paper's identification of 1+1+3 as the EC1 clan identity coda as the premise of the test. No data, figures or code from the paper are used. It is also cited for context under [S82R](#s82r-recording-identifiers).

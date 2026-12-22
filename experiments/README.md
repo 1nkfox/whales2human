@@ -20438,3 +20438,46 @@ The independent checker prints panel, question, nonreuse flag,
 case count, date losses checked and maximum difference. Expect
 880 losses within 1e−9.
 
+## Catch-up forecast
+
+[T-949](../theories/current/catch-up-forecast.md) · [Plan](catch-up-forecast-plan.md) · [Counts before scoring and scored output](catch-up-forecast-checks.md) · [#949](https://github.com/DenisSergeevitch/whales2human/pull/949).
+
+The analysis imports T-929's `catch_up.py` (open PR [#929](https://github.com/DenisSergeevitch/whales2human/pull/929)), which imports T-465's `own_cycle.py` (open PR [#465](https://github.com/DenisSergeevitch/whales2human/pull/465)) and T-738's `own_cycle_2018.py` (open PR [#738](https://github.com/DenisSergeevitch/whales2human/pull/738)). Each is fetched by commit, checked by SHA-256 and imported unchanged. Put the S04 worksheets from [Other recordings](#other-recordings) and the overlapping views sw140b 19, 21 and 26 ([sensor-shape.sha256](sensor-shape.sha256)) under `$D/S04`. No audio is needed. T-738's code checks them against [inputs.sha256](inputs.sha256) and [sensor-shape.sha256](sensor-shape.sha256). T-929's code checks the S19A and S01 files against `catch-up.sha256`, which has the same two entries as [catch-up-forecast.sha256](catch-up-forecast.sha256). From the repository root, with `D` set to an absolute path, run
+
+```sh
+mkdir -p "$D/S19A" "$D/S01" "$D/t465" "$D/t738" "$D/t929"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+(cd "$D" && shasum -a 256 -c "$OLDPWD/experiments/catch-up-forecast.sha256")
+git fetch https://github.com/DenisSergeevitch/whales2human pull/465/head pull/738/head pull/929/head
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own_cycle.py > "$D/t465/own_cycle.py"
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own-cycle.sha256 > "$D/t465/own-cycle.sha256"
+git show b9d73c0ab9e337f28db918db73f612f02e9b163f:experiments/own_cycle_2018.py > "$D/t738/own_cycle_2018.py"
+cp experiments/inputs.sha256 experiments/sensor-shape.sha256 "$D/t738/"
+git show d1959e3a00f24e68be9ceb4f3b61f05c4da987f8:experiments/catch_up.py > "$D/t929/catch_up.py"
+git show d1959e3a00f24e68be9ceb4f3b61f05c4da987f8:experiments/catch-up.sha256 > "$D/t929/catch-up.sha256"
+python3 -m venv "$D/cu-env"
+P="$D/cu-env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+"$P" -I experiments/catch_up_forecast.py "$D" --test
+"$P" -I experiments/catch_up_forecast.py "$D" --gate
+"$P" -I experiments/catch_up_forecast.py "$D"
+"$P" -I experiments/catch_up_forecast_check.py "$D" --test
+"$P" -I experiments/catch_up_forecast_check.py "$D" --gate
+"$P" -I experiments/catch_up_forecast_check.py "$D"
+python3 -I experiments/catch_up_forecast_compare.py   # keyed comparison of the two recorded outputs
+```
+
+If #465, #738 or #929 has moved on, fetch the commits by hash from the owners' forks (`https://github.com/Takexito/whales2human` for #465, `https://github.com/lemonleks/whales2human` for #738 and #929). Tested with Python 3.13.3 and xlrd 2.0.2.
+
+- **`--test`** takes about 30 s. The synthetic K-over-B gains are −0.002664 (null) and +0.430291 (postponement).
+- **`--gate`** takes under 1 s: 1,246 intervals, 1,193 starts, 16 dates (14 scored), 99 activity clusters with starts and 73 starts alone in their same-cluster risk set.
+- **The scored run** takes about 40 s. Its full output, with every per-date gain, is [recorded verbatim](catch-up-forecast-checks.md#scored-run-verbatim). Main lines:
+  - bands over base: +0.003028 nats per start (date bootstrap −0.005726 to +0.014477), 10 of 14 dates positive, +0.008265 without 2015-03-02; same-cluster −0.000742, 9 of 14 dates positive, +0.007734 without 2015-03-02: "PRIMARY (bands over base): weak or mixed";
+  - bands over window: +0.001424 (−0.004903 to +0.009954), same-cluster −0.000869: "SECONDARY …: weak or mixed";
+  - window over base: +0.001604 (−0.002961 to +0.007296), +0.003700 without 2015-03-02, same-cluster +0.000127;
+  - transfer: fit S19A, score S04, +0.010024 for bands over base.
+- **The recount** takes about 11 s. It prints the same 90 pooled and per-date gains (three comparisons, two kinds of risk set), the bootstrap intervals, by-cohort gains, transfer gains and decisions. It does not print the without-2015-03-02 gains for window over base or for same-cluster risk sets. Its `--test` uses its own synthetic worlds and prints −0.006261 (null) and +0.251025 (postponement). Its `--gate` prints the same counts. All three outputs are [recorded verbatim](catch-up-forecast-checks.md#recount-verbatim).
+
+No manual steps.
+
