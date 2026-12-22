@@ -366,6 +366,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1183 · Within-day rhythm dispersion](juvenile-support.md)
 
+[T-1472 · Starting two tracks from four ungrouped marks](id-bootstrap.md)
+
 [T-1076 · Rhythm in adult repeats](adult-practice.md)
 
 [T-1185 · Pulse patterns across receivers](caller-anchor.md)
