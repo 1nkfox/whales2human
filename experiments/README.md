@@ -4264,8 +4264,8 @@ Expect three whales at 1.03, 1.02 and 0.96 m/s, mean cos +0.986 with p 0.0038, a
 ```sh
 cd experiments/adeon
 D="$HOME/whales2human-inputs/adeon"
-python3 formation.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
-python3 figures.py ranks formation-days.csv --test "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl
+python3 formation.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
+python3 figures.py ranks formation-days.csv --test "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706.pkl
 ```
 
-Expect 778 pair-minutes on 26 station-days, a score of -0.504 (-0.614 to -0.272) and random courses at -0.014, sd 0.137. [Every station-day](adeon/formation-days.csv).
+Expect 781 pair-minutes on 27 station-days, a score of -0.496 (-0.602 to -0.281) and random courses at -0.026, sd 0.131. [Every station-day](adeon/formation-days.csv).

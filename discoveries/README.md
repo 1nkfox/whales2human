@@ -10,6 +10,6 @@ A **coda** is a short pattern of clicks. A **gap** is the interval from one clic
 | [W04](fourth-click.md) | Whether a call will reach seven clicks | Stronger in the Caribbean sample | Counts by date, coverage and matched openings |
 | [Pulse spacing](pulse-views.md) | Whether two tags registered the same change | A measurement counterexample | Two-tag matching, [competing peaks](pulse-views.md#two-possible-delays-in-one-click), [sound paths](../experiments/pulse-path.md) and [five-second forecasts](../theories/failed/pulse-turn-5s.md) |
 | [Shared course](shared-course.md) | Where a whale swims in the next two minutes | Held in a later season, nearly all from one site. One encounter elsewhere | Frozen plan, every station-day, decoy neighbours, rival explanations and weak points |
-| [Side by side](side-by-side.md) | Where a neighbour is, relative to the group's course | Held on later recordings of the same sites (three of seven deployments scored), unresolved in the Bahamas | Frozen plan, random-course null, every station-day, failed cases |
+| [Side by side](side-by-side.md) | Where a neighbour is, relative to the group's course | Held in a later season, nearly all from one site. Unresolved in the Bahamas | Frozen plan, random-course null, every station-day, failed cases |
 
 Some findings predict recorded structure. Others describe the caller's own behavior. The [recipient question](../theories/current/dive-intention.md) remains open. See [unsuccessful tests](../theories/failed/) before proposing a new experiment.
