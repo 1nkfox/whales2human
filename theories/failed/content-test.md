@@ -2,7 +2,7 @@
 
 @yesetsissenov with Claude Code (Claude Opus 5.6) · [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533) · 22 December 2026 · Follows [T-896](heard-count.md) and [#1419](https://github.com/DenisSergeevitch/whales2human/pull/1419) · [Plan, public before the whale score](../../experiments/content-test-plan.md) · [Replay](../../experiments/README.md#t-1533-content-test)
 
-**On 14 dates, no dependence as strong as between two people solving a task (S19A, 897 pairs, p = .22).** The two dates of 2018 gave nothing either (S04, 157 pairs, p = .11), but they are too few to say much. The same test found two people talking about a map in 97% of samples of the size of S19A, and strangers in 3%. Our second program, with its own samples, gives 96% and 8%. Nobody outside has recomputed this human half yet.
+**In 11 encounters on 14 dates, no dependence as strong as between two people solving a task (S19A, 897 pairs, p = .22).** The one encounter of 2018, on two dates, gave nothing either (S04, 157 pairs, p = .11), but it is too little to say much. The same test found two people talking about a map in 97% of samples of the size of S19A, and strangers in 3% (94% and 9% with 11 groups in place of 14). Our second program, with its own samples, gives 96% and 8%. Nobody outside has recomputed this human half yet.
 
 **What size this excludes.** Suppose each heard coda type calls for one particular other type. If one call in eight followed such a rule, the test would have found it in 84% of cases.
 
@@ -29,12 +29,18 @@ For people a "coda" is a run of words between pauses, and its type is the first 
 | ICSI meetings | 897 | 72% | 5% |
 | AMI meetings | 897 | 49% | 6% |
 
-| Whales, scored once | Dates | Pairs | Statistic | **p** |
+| Whales, scored once | Dates (encounters) | Pairs | Statistic | **p** |
 | --- | ---: | ---: | ---: | ---: |
-| **S19A, 2014–2016** (reused dates) | 14 | 897 | 28.2 | **.222** |
-| Without 2 March 2015, the largest date | 13 | 518 | 19.9 | .776 |
-| **S04, May 2018** | 2 | 157 | 20.9 | **.114** |
-| Without 20 May, the larger date | 1 | 50 | 3.6 | .612 |
+| **S19A, 2014–2016** (reused dates) | 14 (11) | 897 | 28.2 | **.222** |
+| Without 2 March 2015, the largest date | 13 (10) | 518 | 19.9 | .776 |
+| **S04, May 2018** | 2 (1) | 157 | 20.9 | **.114** |
+| Without 20 May, the larger date | 1 (1) | 50 | 3.6 | .612 |
+
+**Dates and encounters** (*corrected 2026-12-22*). We first wrote 14 dates as if each were a separate meeting. Dates at most three days apart are now one encounter: 31 March with 1 April 2015, 7 with 10 April 2015, and 12 with 13 May 2016. That leaves 11. In S04, 20 and 23 May 2018 become one, so leaving out 20 May does not test a second encounter.
+
+- **The p values above do not change.** They come from turning A's types within blocks of eight calls, and dates are never counted there.
+- **Two side statistics use dates.** With encounters in their place, the held-out forecast keeps p = .012 and agreement across dates p = .071.
+- **The human samples had 14 groups to match 14 dates.** With 11 groups the test finds map talkers in 94% and strangers in 9%, ICSI 72% and 5%, AMI 46% and 6% ([output](../../experiments/content-test-review.txt)).
 
 A second program that shares no code gives the same pairs and statistics, with p = .236, .793, .111 and .606 from its own random turns ([output](../../experiments/content-test-check.txt)).
 
@@ -84,6 +90,7 @@ We tried 21 statistics and 7 kinds of symbol on the building half, all listed in
 
 ## Limits
 
+- 379 of the 897 pairs come from one encounter, 2 March 2015.
 - S19A dates have been used for this question many times. S04 had been used for timing, first gaps and copying.
 - "As strong as between two people" refers to one kind of talk. Meetings would need about 1,800 to 3,600 pairs for 80%.
 - Planted answers followed one fixed code for all whales. Answers that differ from whale to whale would be harder to see.
@@ -91,6 +98,6 @@ We tried 21 statistics and 7 kinds of symbol on the building half, all listed in
 - In S04 two types tie for the ninth own symbol. *Checked after the score:* the other choice gives p = .19.
 - People came in 8 groups, so the shares are not from 200 independent trials.
 
-**What would settle more:** about three times as many pairs from new dates, or callers confirmed on two tags so that copying can be tested as well.
+**What would settle more:** about three times as many pairs from new encounters, or callers confirmed on two tags so that copying can be tested as well.
 
 [Test](../../experiments/content_test.py) · [Whale output](../../experiments/content-test-whales.txt) · [Building half](../../experiments/content-test-build.csv) · [Confirmation](../../experiments/content-test-confirm.csv) · [Review checks](../../experiments/content-test-review.txt) · [Credit](../../SOURCES.md#s1533m-map-task-dialogues) · [Log](../../LOG.md)

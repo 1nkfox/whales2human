@@ -4,6 +4,7 @@ content_test_review.py codas   --data D             codas left out before the pa
 content_test_review.py intake  --data D --people P  what the reader finds in the human files, group by group (counts only)
 content_test_review.py samples --data D --people P  each of the 200 samples behind the headline: statistic and p
 content_test_review.py order   --data D --people P  planted answers again, each to the call as it finally stands
+content_test_review.py encounters --data D --people P  whales and people again with dates at most three days apart joined
 """
 import argparse
 import csv
@@ -11,11 +12,15 @@ import glob
 import multiprocessing as mp
 import os
 from collections import Counter
+from datetime import date
 
 import numpy as np
 
 import content_data as cd
 import content_test as ct
+
+DATES = os.path.join("galapagos-ocean", "extensions", "dominica", "deployments.csv")
+MAY = {"sw140": date(2018, 5, 20), "sw143": date(2018, 5, 23)}
 
 
 def codas(data):
@@ -105,9 +110,54 @@ def in_order(recs, share, rng):
     return out
 
 
+def joined(data, who):
+    """Encounter of each date index of ct.whales: dates of one place at most three days apart are one encounter."""
+    table, shape = cd.s19a(os.path.join(data, "S19A", "s19a.csv"))
+    if who == "S04":
+        table = cd.s04(os.path.join(data, "S04"), shape)
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), DATES), newline="") as f:
+        when = {r["tag"][:5]: date.fromisoformat(r["date"]) for r in csv.DictReader(f)} | MAY
+    names = sorted({tag[:5] for tag, _ in table})                  # the numbering of ct.whales
+    used = sorted({d for d, _, _ in ct.whales(data, who)}, key=lambda d: when[names[d]])
+    out, last = {}, None
+    for d in used:
+        day = when[names[d]]
+        out[d] = max(out.values(), default=-1) + (last is None or (day - last).days > 3)
+        last = day
+    return out, {d: str(when[names[d]]) for d in used}
+
+
+def encounters(data):
+    """The whale score with encounters in place of dates in the two side statistics that use them.
+    The frozen statistic takes a date only as something to allow for, so its value and p cannot move."""
+    shapes = {}
+    for who in ("S19A", "S04"):
+        group, day = joined(data, who)
+        recs = ct.whales(data, who)
+        size = Counter()
+        for d, a, b in recs:
+            size[group[d]] += len(ct.cues(a, b)) + len(ct.cues(b, a))
+        print(who, len(group), "dates,", len(size), "encounters:",
+              "; ".join("+".join(day[d] for d in group if group[d] == g) + " %d pairs" % n for g, n in size.items()))
+        shapes[who] = ct.shape_of([(group[d], a, b) for d, a, b in recs])
+        big = size.most_common(1)[0][0]
+        for name, part in ((who, recs), (who + " without its largest encounter", [r for r in recs if group[r[0]] != big])):
+            if not part:
+                print(name, "nothing left")
+                continue
+            e, rng = ct.Events(part), np.random.default_rng(20261222)
+            e.day = np.array([group[d] for d in e.day])
+            real, beat = ct.scores(e, np.zeros(len(e.size), int)), Counter()
+            for _ in range(1999):
+                s = ct.scores(e, e.shift(rng))
+                beat.update(x for x in real if s[x] >= real[x] - 1e-12)
+            print(name, "pairs", e.n, " ".join("%s p %.4f |" % (x, (1 + beat[x]) / 2000) for x in (ct.FROZEN, "across dates", "held-out bits")))
+    return shapes["S19A"]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("what", choices=["codas", "intake", "samples", "order"])
+    p.add_argument("what", choices=["codas", "intake", "samples", "order", "encounters"])
     p.add_argument("--data", required=True)
     p.add_argument("--people")
     p.add_argument("--draws", type=int, default=200)
@@ -121,7 +171,8 @@ def main():
     if o.what == "intake":
         print("corpus,half,group,conversations,speakers,runs,pairs")
         return intake()
-    jobs = [(i, dict(who=w, shape=shape["S19A"], strangers=s)) for w in ("map2", "icsi2", "ami2") for s in (False, True) for i in range(o.draws)]
+    size = encounters(o.data) if o.what == "encounters" else shape["S19A"]
+    jobs = [(i, dict(who=w, shape=size, strangers=s)) for w in ("map2", "icsi2", "ami2") for s in (False, True) for i in range(o.draws)]
     if o.what == "order":
         ct.answers = in_order
         shares = (0.05, 0.1, 0.125, 0.15)
@@ -132,6 +183,11 @@ def main():
         print("people,strangers,sample,pairs,statistic,p")
         for (i, cell), (q, n, real) in zip(jobs, got):
             print(cell["who"][:-1], int(cell["strangers"]), i, n, "%.3f" % real[ct.FROZEN], "%.2f" % q[ct.FROZEN], sep=",")
+    elif o.what == "encounters":
+        for k in range(0, len(got), o.draws):
+            r, cell = got[k:k + o.draws], jobs[k][1]
+            print(cell["who"][:-1], "strangers" if cell["strangers"] else "talking", "in %d groups:" % len(size), "found in %.1f%% of %d samples"
+                  % (100 * np.mean([q[ct.FROZEN] <= 0.05 for q, _, _ in r]), len(r)))
     else:
         for x in shares:
             r = [g for (_, cell), g in zip(jobs, got) if cell["plant"][1] == x]

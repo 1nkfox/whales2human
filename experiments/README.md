@@ -37765,7 +37765,7 @@ python3 -s -E experiments/content_test.py build   --data "$D" --people "$P"
 python3 -s -E experiments/content_test.py confirm --data "$D" --people "$P"
 ```
 
-Expect 897 pairs on 14 dates and 157 on two, then exactly [content-test-whales.txt](content-test-whales.txt) (p .2220 and .1135). The second program shares no code and needs no human data. It gives [content-test-check.txt](content-test-check.txt): statistics 28.187 and 20.887, p .2360 and .1106. `build` and `confirm` take 10 to 20 minutes each on two processes and write the tables [content-test-build.csv](content-test-build.csv) and [content-test-confirm.csv](content-test-confirm.csv). The plan's 84% for planted answers in 12.5% of calls comes from one extra cell of `build`: `dict(who="S19A", plant=("answers", 0.125))`.
+Expect 897 pairs on 14 dates (11 encounters) and 157 on two (one encounter), then exactly [content-test-whales.txt](content-test-whales.txt) (p .2220 and .1135). The second program shares no code and needs no human data. It gives [content-test-check.txt](content-test-check.txt): statistics 28.187 and 20.887, p .2360 and .1106. `build` and `confirm` take 10 to 20 minutes each on two processes and write the tables [content-test-build.csv](content-test-build.csv) and [content-test-confirm.csv](content-test-confirm.csv). The plan's 84% for planted answers in 12.5% of calls comes from one extra cell of `build`: `dict(who="S19A", plant=("answers", 0.125))`.
 
 **Added in review**, to check the exclusions and the human half ([expected output](content-test-review.txt)):
 
@@ -37774,6 +37774,7 @@ python3 -s -E experiments/content_test_review.py codas   --data "$D"
 python3 -s -E experiments/content_test_review.py intake  --data "$D" --people "$P"   # content-test-intake.csv
 python3 -s -E experiments/content_test_review.py samples --data "$D" --people "$P"   # content-test-samples.csv
 python3 -s -E experiments/content_test_review.py order   --data "$D" --people "$P"
+python3 -s -E experiments/content_test_review.py encounters --data "$D" --people "$P"   # 14 dates as 11 encounters
 python3 -s -E experiments/content_test_check.py "$D" --people "$P"                   # own reader, own samples
 ```
 
