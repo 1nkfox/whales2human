@@ -115,6 +115,7 @@ def rotate(d):
     # Eight directions carry equal weight. Only X moves inside each local block.
     rng = np.random.default_rng(581)
     null = np.zeros(1999)
+    joint_null = np.zeros_like(null)
     size = d.groupby("B").size()
     movable = 0
     for (b, _), g in d.groupby(["B", "block"], sort=True):
@@ -125,10 +126,36 @@ def rotate(d):
         r = g.x.to_numpy()[ix] - g.q.to_numpy()
         gain = .5*g.slope.to_numpy()*r - (g.scale.to_numpy()*r)**2
         null += gain.sum(axis=1)/(size[b]*len(size))
+        # Post hoc. Does the smaller 11 error require the right minute?
+        error = (g.y.to_numpy() == 3) - g.C3.to_numpy()
+        update = .5*g.scale.to_numpy()*r
+        joint_null += (error**2 - (error-update)**2).sum(axis=1)/(size[b]*len(size))
     hits = (null >= pairs(d).gain.mean()-1e-12).sum()
     print("mixed-block cases, null mean, p95, hits, tail", movable, null.mean(),
           np.quantile(null, .95), hits, (hits+1)/2000)
+    count = (joint_null >= pairs(d).joint_gain.mean()-1e-12).sum()
+    print("post hoc 11 null mean, hits, tail", joint_null.mean(), count, (count+1)/2000)
     return (hits+1)/2000
+
+
+def diagnose(d):
+    """Post hoc after the two scores disagreed. No new forecast or threshold."""
+    print("post hoc 11 gain deleting each pair",
+          {k: pairs(d).drop(k).joint_gain.mean() for k in TEST})
+    loss = {}
+    for i in range(4):
+        y = (d.y == i).astype(float)
+        loss[i] = (d[f"C{i}"]-y)**2 - (d[f"F{i}"]-y)**2
+    print("gain by cell", pd.DataFrame(loss).groupby(d.B).mean().mean().to_dict())
+    # Average the forecast over all local rotations. This uses future X.
+    local = d.groupby(["B", "block"]).x.transform("mean")
+    prob = d.C3 + .5*(local-d.q)*d.scale
+    gain = d.Cjoint - (prob - (d.y == 3).astype(float))**2
+    print("11 gain with block mean replacing X", gain.groupby(d.B).mean().mean())
+    print("choices", pd.crosstab(d.Cmiss, d.Fmiss), sep="\n")
+    for data in [d[d.x == 1], d[d.y == 3]]:
+        cols = ["A", "ar", "B", "br", "x", "y", "Cpick", "Fpick", "C3", "F3", "gain"]
+        print(data.nsmallest(1, "gain")[cols].to_string(index=False))
 
 
 def stress(d, alt, shift, out):
@@ -173,6 +200,7 @@ def run(folder, out):
     steady = d[d.recent == 0]
     print("no recent slowdown", len(steady), pairs(steady).gain.to_dict(), pairs(steady).gain.mean())
     tail = rotate(d)
+    diagnose(d)
     shifts = [stress(d, forecast(train, cases(tags, TEST, s)), s, out) for s in (-15, 15)]
     if avg.F >= min(avg.H, avg.C) or (p.gain > 0).sum() < 3 or avg.joint_gain <= 0:
         print("Retire")
