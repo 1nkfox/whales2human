@@ -1,0 +1,10 @@
+limit 0.07 broken  : short first 5 of 10, one-sided p 0.6230, two-sided 1.0000, days 5, median pause short first 4.3 s, full first 5.0 s
+limit 0.07 ornament: short first 17 of 30, one-sided p 0.2923, two-sided 0.5847, days 8, median pause short first 3.2 s, full first 2.8 s
+limit 0.07 back    : short first 2 of 5, one-sided p 0.8125, two-sided 1.0000, days 3, median pause short first 3.9 s, full first 4.1 s
+limit 0.10 broken  : short first 8 of 16, one-sided p 0.5982, two-sided 1.0000, days 6, median pause short first 4.8 s, full first 3.6 s
+   upper 95% limit 0.46 short-first broken pairs in 100 calls (8 in 3433)
+limit 0.10 ornament: short first 32 of 59, one-sided p 0.3015, two-sided 0.6029, days 14, median pause short first 3.2 s, full first 3.1 s
+limit 0.10 back    : short first 6 of 10, one-sided p 0.3770, two-sided 0.7539, days 6, median pause short first 3.1 s, full first 3.3 s
+limit 0.15 broken  : short first 6 of 14, one-sided p 0.7880, two-sided 0.7905, days 6, median pause short first 3.2 s, full first 2.9 s
+limit 0.15 ornament: short first 44 of 82, one-sided p 0.2906, two-sided 0.5811, days 13, median pause short first 2.7 s, full first 3.1 s
+limit 0.15 back    : short first 6 of 12, one-sided p 0.6128, two-sided 1.0000, days 5, median pause short first 3.3 s, full first 3.1 s
