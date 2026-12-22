@@ -1,6 +1,6 @@
 """Usage: python3 -I experiments/hawaii_codas_quality.py DATA_DIR TASK [--procs N] [--out DIR]
 
-How good is hawaii-codas.csv? Development encounters only. The rules are in hawaii-codas-plan.md. Tasks:
+How good is hawaii-codas.csv? Hidden codas and the first two samples use the development encounters. The rules are in hawaii-codas-plan.md. Tasks:
   plant   hides codas in the recordings and counts what the finder returns: --out/hawaii-codas-planted.csv
   draw    draws the blind sample as pictures: --out/pictures/*.png, and the answers: --out/key.csv
   draw-second  the same for the second sample, which tests the column `likely`
