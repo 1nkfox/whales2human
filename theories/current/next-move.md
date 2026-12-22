@@ -28,6 +28,8 @@ The project asks what one whale tells us about another's next move, beyond that 
 | Leave, movement, whales kilometres apart | +.001 | −.004 | .29 | no decision | not affected |
 | Leave, movement, over 20 km apart | −.008 | −.009 | .48 | no decision | not affected |
 
+**What is scored, which the plan does not say.** Departures are forecast from 1 to 40 minutes into a rest, the turn from 5 to 90 minutes into a dive. Later moments are left out. @YevgeniyMovsesov [noticed this](https://github.com/DenisSergeevitch/whales2human/pull/1593#pullrequestreview-6466607393) in the repeat.
+
 **The correction.** The record of 091a skips 11 seconds deep in a dive. The planned program read them as 0 m, which made a dive end and a new one begin. The last depth is now held ([gap.py](../../experiments/next-move/gap.py)). The planned files are unchanged, and the corrected runs are at the end of the output.
 
 **By date, corrected.** Moments after a coda: 251 on 2 March 2015, 206 on 31 March, 42 on 1 April, 26 on 12 May 2016, none on 29 April 2014 and 19 March 2015. The small gains of the last two come from the fitted level alone. Gains where there were codas: +.55, +.49, +.07 and −.01.
