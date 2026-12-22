@@ -11,6 +11,12 @@ came from six distinct row pairs. Precision reached 90%, but recall
 was 9/77 (11.69%), below the 20% requirement. Even perfect naming on
 the 15 partitions would have recovered only 19.48%.
 
+A [post hoc comparison of levels and cutoffs](id-joint-levels.md)
+improved coverage. A Remote-trained timing and level model got 24/26
+assignments right, but issued 9/70 false assignments after grouping
+when one true name was hidden. All twelve variants exceeded 10%
+conditional false acceptance. The original plan used all attempts.
+
 ## Where the other windows went
 
 The comparison model TL uses timing and level. The oracle supplies the
