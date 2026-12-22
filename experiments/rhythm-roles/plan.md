@@ -91,3 +91,32 @@ Sparse checks leave generalization open. No biological discovery claim.
 Use [pinned sources](../onset-sources.tsv) and [hashes](../inputs.sha256).
 Run `python3 -I experiments/rhythm-roles/run.py "$D" --details` for
 locators, scores and misses. Independently reconstruct key counts.
+
+## Additional diagnostics after the primary tests
+
+Full calls got 51.27% vs 46.65% on the opening and 57.53% on
+the last five. Joint return Brier worsened from .239769 to .243012.
+5R1 gained 6.71 points at entries but only 3.04 with local controls.
+No change to the rules or verdict. Check three alternatives on the
+already studied recordings.
+
+* A single type or caller may drive the closing advantage. Omit each
+  type and each candidate ID, rebuilding profiles and reporting gains.
+* Coordinated movement could differ from coordinated vocal returns.
+  Reuse the existing [joint settling](../../theories/current/joint-quiet.md)
+  selection and pitch flags for three development dates only. Exclude
+  April 1 before joining pitch. Require five clicks and agreement of
+  the two supplied guy_coda_type labels, compare 1+1+3 to other named
+  five-click marks within day. Both pitch traces must vary at least
+  20% less at 2–4 s than in the two seconds before onset (strict
+  inequality as in the original). Show ±12 s controls, −4 s precheck
+  and sample shifts. Require at least three mixed dates with both
+  classes represented at least five times each for interpretation.
+  Otherwise report the precise support gap.
+* Test whether conditioning on five clicks drives entry prevalence.
+  Repeat the eight-second comparison on all starts regardless of
+  type, using exact five-click 5R1 as the outcome. Also restrict
+  first appearances to preceding eight seconds with two or more
+  other starts. Do not count unannotated animals as absent.
+
+All three diagnostics are exploratory. No replication claim.
