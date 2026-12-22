@@ -37840,6 +37840,19 @@ python -I experiments/longer_faster_check.py "$D/DominicaCodas.csv" "$D/pacific_
 
 Expect **−0.269**, then **6 faster, 1 slower, 10 groups -> unresolved**, and the same slopes from the third line. Each takes seconds.
 
+<a id="table-overlap"></a>
+
+## T-1662 · Which coda tables hold the same codas?
+
+[Counts](table-overlap.md) · [output](table-overlap.txt). Needs Python 3.10 or later with NumPy, SciPy and openpyxl. Put the seven tables in one folder `$D` under the names in `FILES`, from
+[S01](../SOURCES.md#s01-dominica-dialogues) (two), [S19A](../SOURCES.md#s19a-retagged-deployment), [S28V](../SOURCES.md#s28v-caribbean-repertoires), [S02](../SOURCES.md#s02-pacific-codas), [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) and [S782M](../SOURCES.md#s782m-mediterranean-dialects). The program checks every checksum.
+
+```sh
+python -I experiments/table_overlap.py "$D"
+```
+
+Expect **7,455** codas shared by S01 history and S28V and **0** left in S19 at the end, and 1,485 codas of Watkins pace, all in S28V. About 20 seconds.
+
 <a id="longer-faster-transfer"></a>
 
 ## T-1489 · Longer codas off three Caribbean islands
