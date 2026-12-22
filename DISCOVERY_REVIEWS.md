@@ -19,7 +19,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @SeiOkami in [#1458](https://github.com/DenisSergeevitch/whales2human/pull/1458).* No discovery changed. The [historical Dominica screen](theories/current/slow-ending-caller.md) found zero qualifying slow-ending cells among 51 evaluable cells with caller IDs, so there was no caller comparison. Removing only the IDN screen post hoc yielded three qualifying cells among 130 evaluable cells. Every retained call in those three cells had `IDN=0`.
 
-*Reviewed 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654). No discovery changed and the progress bar is unchanged. On 21 of our set-aside or unestablished S01 tests, the check on later dates counted 1 April 2015, one day after the last development date. It is recomputed without that date. No verdict changes.*
+*Reviewed 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654). No discovery changed and the progress bar is unchanged. On 21 of our set-aside or unestablished S01 tests, the score on the six later dates now has post hoc sensitivity checks: by calendar gap, by recorded unit and by identified whale. All three recorded units of those dates also occur on development dates. No verdict changes.*
 
 *Reviewed 2026-12-22 in [#1406](https://github.com/DenisSergeevitch/whales2human/pull/1406). No discovery changed and the progress bar is unchanged. [One-sided listening](theories/failed/which-ear.md) was not found: after calls of others the scores for roll and turn stayed within chance. Only large movements are excluded.*
 

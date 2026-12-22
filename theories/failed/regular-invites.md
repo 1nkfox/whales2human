@@ -1,6 +1,6 @@
 # T-263 · Does a more regular coda invite a quicker reply?
 
-**Retire this cue.** Corrected after review: equal-date gain **−0.00047** on seven development dates (positive on 1/7), p = 0.9101 for a shuffled cue and 0.9221 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00089 (4/6), or +0.00119 (4/5) without 1 April 2015, the day after the last development date.
+**Retire this cue.** Corrected after review: equal-date gain **−0.00047** on seven development dates (positive on 1/7), p = 0.9101 for a shuffled cue and 0.9221 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00089 (4/6).
 
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #263](https://github.com/DenisSergeevitch/whales2human/pull/263) · [Frozen plan](../../experiments/regular-invites-plan.md) · [Replay](../../experiments/README.md#t-263) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
@@ -55,7 +55,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00010, 95th percentile +0.00058. p = 0.9101.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.00014, 95th percentile +0.00030. p = 0.9221.
 - **Pooled coefficient** +1.6792 (expected positive).
-- **Later dates** (reuse check): +0.00089, positive on 4/6. *Corrected 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00119, 4/5. With dates at most three days apart joined, three encounters remain: +0.00180, 2/3. The verdict comes from the development dates and stays.
+- **Later dates** (reuse check): +0.00089, positive on 4/6. *Post hoc sensitivity checks, added 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* +0.00119, 4/5 without 1 April 2015, and +0.00180, 2/3 with those dates also joined when at most three days apart. Both use calendar gaps only and do not show that 31 March and 1 April are one encounter: the first has codas of units F and U, the second of unit S, with no identified whale in common. Six dates joined by recorded unit (S, J, A): +0.00169, 1/3. Joined by an identified whale in common: +0.00128, 2/4. All three units were also recorded on development dates ([units and whales by date](../../experiments/README.md#1654-s01-later-dates)). The verdict comes from the development dates and stays.
 
 **Reading.** The regularity of the cue coda did not improve the forecast on held-out dates, despite a large in-sample coefficient.
 

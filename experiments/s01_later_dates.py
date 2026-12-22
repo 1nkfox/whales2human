@@ -1,10 +1,13 @@
-"""T-240 and T-250 to T-274: the later-date line without 1 April 2015, one day after the last development date.
+"""T-240 and T-250 to T-274: post hoc sensitivity checks of the score on the six later dates of S01.
 
-Usage: python3 -s experiments/s01_later_dates.py PATH/sperm-whale-dialogues.csv
-Needs NumPy. Imports the 21 scorers unchanged. Fits on the seven development dates, as they do, and scores the later
-dates three ways: six dates as published, five without sw091b, and those five as three encounters. Dates at most three
-days apart are one encounter: 7 and 10 April 2015, 12 and 13 May 2016. An encounter counts once, by the mean of its cases.
+Usage: python3 -s experiments/s01_later_dates.py PATH/sperm-whale-dialogues.csv PATH/DominicaCodas.csv
+Needs NumPy. Imports the 21 scorers unchanged. Fits on the seven development dates, as they do, and scores the later dates
+five ways. Published: six dates. Two checks on calendar gaps alone: without 1 April 2015, one day after 31 March, and those
+five dates with dates at most three days apart joined. Two on who was recorded: six dates joined by the unit of their codas,
+or by an identified whale in common. A group counts once, by the mean of its cases. None of them defines an encounter: a gap
+in days does not say whether the same whales were met, and one unit or whale can be met again in another year.
 """
+import csv
 import sys
 from collections import Counter, defaultdict
 from datetime import date
@@ -52,23 +55,44 @@ def line(groups):
     return f"{np.mean(g):+.5f} {sum(x > 0 for x in g)}/{len(g)}"
 
 
+def recorded(path):
+    """{date: units} and {date: identified whales} of the codas in DominicaCodas.csv. IDN 0 is an unidentified whale."""
+    units, whales = defaultdict(Counter), defaultdict(Counter)
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            d, m, y = map(int, r["Date"].replace("-", "/").split("/"))
+            units[date(y, m, d)][r["Unit"]] += 1
+            if r["IDN"] != "0":
+                whales[date(y, m, d)][r["IDN"]] += 1
+    return units, whales
+
+
+def joined(gains, together):
+    """Cases of each group of dates. Two dates are in one group if they are together, directly or through others."""
+    groups = []
+    for t in gains:
+        near = [g for g in groups if any(together(LATER[t], LATER[o]) for o in g)]
+        groups = [g for g in groups if g not in near] + [[o for g in near for o in g] + [t]]
+    return [np.concatenate([gains[t] for t in g]) for g in groups]
+
+
 def main():
     path = Path(sys.argv[1])
-    days = sorted([(date.fromisoformat(d), t) for t, d in final_slowdown.DEV.items()] + [(d, t) for t, d in LATER.items()])
-    print("neighbouring dates:", ", ".join(f"{a[1]} to {b[1]} {(b[0] - a[0]).days} d"
-                                           for a, b in zip(days, days[1:]) if (b[0] - a[0]).days <= 5))
-    print(f"{'scorer':28}{'six dates':>15}{'without 1 April':>18}{'as encounters':>16}   cases, gain on each date")
+    units, whales = recorded(sys.argv[2])
+    first = [date.fromisoformat(d) for d in final_slowdown.DEV.values()]
+    print("date, codas by unit, codas by identified whale (* also on a development date)")
+    for d in sorted({*first, *LATER.values()}):
+        old = set() if d in first else {k for x in first for k in (*units[x], *whales[x])}
+        print(" ", d, "development" if d in first else "later      ", *(
+            ", ".join(f"{k}{'*' * (k in old)} {n}" for k, n in sorted(c[d].items())) + end for c, end in ((units, " |"), (whales, ""))))
+    rules = dict(gap=lambda a, b: abs((a - b).days) <= 3, unit=lambda a, b: bool(units[a].keys() & units[b].keys()),
+                 whale=lambda a, b: bool(whales[a].keys() & whales[b].keys()))
+    print(f"\n{'scorer':28}{'six dates':>15}{'no 1 April':>15}{'and 3-day gap':>15}{'by unit':>15}{'by whale':>15}   cases, gain on each date")
     for name in ["final_slowdown", *SERIES]:
         g = slowdown_gains(path) if name == "final_slowdown" else series_gains(name, path)
         five = {t: x for t, x in g.items() if t != "sw091b"}
-        joined, last = [], None
-        for t, x in five.items():
-            if last and (LATER[t] - last).days <= 3:
-                joined[-1] = np.concatenate([joined[-1], x])
-            else:
-                joined.append(x)
-            last = LATER[t]
-        print(f"{name:28}{line(g.values()):>15}{line(five.values()):>18}{line(joined):>16}   "
+        rows = (g.values(), five.values(), joined(five, rules["gap"]), joined(g, rules["unit"]), joined(g, rules["whale"]))
+        print(f"{name:28}" + "".join(f"{line(r):>15}" for r in rows) + "   "
               + " ".join(f"{t} {len(x)} {x.mean():+.5f}" for t, x in g.items()))
 
 

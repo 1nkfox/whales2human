@@ -1,6 +1,6 @@
 # T-265 · When a whale speeds up a repeated coda, does another reply sooner?
 
-**Retire this cue.** Corrected after review: equal-date gain **−0.00024** on seven development dates (positive on 4/7), p = 0.6953 for a shuffled cue and 0.6973 for a rotated one, against the series threshold 0.0024. Six later dates: −0.00145 (0/6), or −0.00153 (0/5) without 1 April 2015, the day after the last development date.
+**Retire this cue.** Corrected after review: equal-date gain **−0.00024** on seven development dates (positive on 4/7), p = 0.6953 for a shuffled cue and 0.6973 for a rotated one, against the series threshold 0.0024. Six later dates: −0.00145 (0/6).
 
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #265](https://github.com/DenisSergeevitch/whales2human/pull/265) · [Frozen plan](../../experiments/speedup-invites-plan.md) · [Replay](../../experiments/README.md#t-265) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
@@ -55,7 +55,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00012, 95th percentile +0.00045. p = 0.6953.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.00011, 95th percentile +0.00051. p = 0.6973.
 - **Pooled coefficient** −0.4090 (expected positive).
-- **Later dates** (reuse check): −0.00145, positive on 0/6. *Corrected 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: −0.00153, 0/5. With dates at most three days apart joined, three encounters remain: −0.00160, 0/3. The verdict comes from the development dates and stays.
+- **Later dates** (reuse check): −0.00145, positive on 0/6. *Post hoc sensitivity checks, added 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* −0.00153, 0/5 without 1 April 2015, and −0.00160, 0/3 with those dates also joined when at most three days apart. Both use calendar gaps only and do not show that 31 March and 1 April are one encounter: the first has codas of units F and U, the second of unit S, with no identified whale in common. Six dates joined by recorded unit (S, J, A): −0.00139, 0/3. Joined by an identified whale in common: −0.00153, 0/4. All three units were also recorded on development dates ([units and whales by date](../../experiments/README.md#1654-s01-later-dates)). The verdict comes from the development dates and stays.
 
 **Reading.** Knowing that a repeated coda was faster did not improve the forecast of an annotated start within 2 s. The fitted association is negative, and all six later dates lost. Neither shows that speeding up changes what another whale does.
 

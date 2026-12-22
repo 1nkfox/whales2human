@@ -1,6 +1,6 @@
 # T-251 · When the recipient changes its coda length, does it move toward the caller's?
 
-**Retire this cue.** Corrected after review: equal-date gain **−0.00532** on seven development dates (positive on 2/6), p = 0.7562 for a shuffled cue and 0.0340 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00840 (4/6), or +0.00928 (3/5) without 1 April 2015, the day after the last development date.
+**Retire this cue.** Corrected after review: equal-date gain **−0.00532** on seven development dates (positive on 2/6), p = 0.7562 for a shuffled cue and 0.0340 for a rotated one, against the series threshold 0.0024. Six later dates: +0.00840 (4/6).
 
 [@yesetsissenov](https://github.com/yesetsissenov) · [PR #251](https://github.com/DenisSergeevitch/whales2human/pull/251) · [Frozen plan](../../experiments/count-direction-plan.md) · [Replay](../../experiments/README.md#t-251) · Series of 21 tests after [T-240](https://github.com/DenisSergeevitch/whales2human/pull/240)
 
@@ -52,7 +52,7 @@ Data: [Sharma et al. dialogue table](../../SOURCES.md#s01-dominica-dialogues). D
 - **Shuffled cue** (1,000 permutations within date and stratum): median −0.00209, 95th percentile +0.00611. p = 0.7562.
 - **Rotated cue** (1,000 rotations within recording and caller): median −0.01354, 95th percentile −0.00620. p = 0.0340.
 - **Pooled coefficient** +0.8125 (expected positive).
-- **Later dates** (reuse check): +0.00840, positive on 4/6. *Corrected 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* 1 April 2015 follows the last development date, 31 March, by one day, so it is not a separate encounter. Without it: +0.00928, 3/5. With dates at most three days apart joined, three encounters remain: −0.00001, 2/3. The sign depends on this choice. The verdict comes from the development dates and stays.
+- **Later dates** (reuse check): +0.00840, positive on 4/6. *Post hoc sensitivity checks, added 2026-12-22 in [#1654](https://github.com/DenisSergeevitch/whales2human/pull/1654):* +0.00928, 3/5 without 1 April 2015, and −0.00001, 2/3 with those dates also joined when at most three days apart. Both use calendar gaps only and do not show that 31 March and 1 April are one encounter: the first has codas of units F and U, the second of unit S, with no identified whale in common. Six dates joined by recorded unit (S, J, A): +0.00934, 2/3. Joined by an identified whale in common: +0.00282, 2/4. All three units were also recorded on development dates ([units and whales by date](../../experiments/README.md#1654-s01-later-dates)). The sign depends on the grouping. The verdict comes from the development dates and stays.
 
 **Reading.** The caller's length did not improve the forecast of which way the recipient's click count would move. Rotated cues did even worse (median gain −0.01354), so the comparison is unstable with only 149 cases. The later-date gain came from a rule that had already failed and is not counted as support.
 
