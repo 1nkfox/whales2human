@@ -142,6 +142,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1187](https://github.com/DenisSergeevitch/whales2human/pull/1187). No discovery changed. [All 51 matched targets in the retagged table](experiments/w01-overlap.md) share their click times with W01 within 1 ms, and 48 also share every control. The [maintainer's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/1187#pullrequestreview-6457038681) confirmed both counts. Different cuts elsewhere leave the original annotation counts intact. No new encounter or progress check.*
 
+*Reviewed 2026-12-22 in [#1450](https://github.com/DenisSergeevitch/whales2human/pull/1450). No discovery changed. [The stereo control](experiments/closing-audio-results.md#the-frozen-gate-and-its-failure) matched even at +25 ms. None of seven placements qualified to check who clicked after the gap. This leaves [W01](discoveries/closing.md)'s counts of annotated endings and the progress bar unchanged.*
+
 *Reviewed 2026-12-20 in [#169](https://github.com/DenisSergeevitch/whales2human/pull/169). No discovery changed. The [listener audit](theories/failed/listener-clock.md) found an extra forecast built on a 0.3 µs interval. Counting close marks once left the result of [#1](https://github.com/DenisSergeevitch/whales2human/pull/1) unchanged.*
 
 *Reviewed 2026-12-20 in [#119](https://github.com/DenisSergeevitch/whales2human/pull/119). No discovery changed. The [corrected pursuit forecast](theories/failed/buzz-peaks.md) missed the required improvement on both dates.*
