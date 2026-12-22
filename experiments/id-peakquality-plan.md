@@ -51,3 +51,28 @@ Also report per-date outcomes and the fraction of correct-vs-incorrect
 raw pick comparisons won within each mixed query (half on ties,
 equal queries). Separate direction and clock screen. This diagnoses
 ordering versus rejection, not an independent fitted model.
+
+## Source-conditioned ranking after both failures
+
+Keep every raw dense two-interval issue in each direction without
+relaxing any timing threshold. Construct a spectral prototype from
+the median of earlier receiver peaks matched by the same dense
+two-interval algorithm. Do not query receiving track labels or the
+earlier reference lag. Rank late picks by negative Euclidean distance
+to this 12-band shape. Compare the same ordering by absolute deviation
+from early median relative level, and the two frozen SAV logits.
+Use only extracted channel 2 data. Also compare absolute timing residual
+around the median late lag as a non-acoustic comparator.
+
+Primary descriptive measure is mean within-query AUC on mixed raw
+queries. Require >=20 mixed queries per direction, >=0.65 AUC and
+>0.05 gain over each acoustic comparator in each direction. Require
+positive gain over full SAV after omitting each date. As a secondary
+measure keep the best 75% of each query's raw picks rounded down
+with a minimum of four. Report precision and recovery at this fixed
+budget (ties by earlier peak). Compare to timing and the original
+threshold results without calling the ranking a threshold replication.
+For a mismatched template control use the next issued query in
+chronological order on the same date, cycling through all such queries.
+This may include repeated sources. Report days, first occurrences
+and separate clock-screen cases. This is post-score.
