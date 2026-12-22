@@ -32175,3 +32175,13 @@ the two T-1248 commands above in the same shell.
 Expect 145, 103 and 61 matched pairs with equal-group differences
 −.090347, −.110219 and +.043651. Both matching methods must agree.
 
+## T-1290 · Final-gap slowdown and turn latency
+
+[Plan](final-gap-latency/plan.md) · [Results](../theories/failed/final-gap-latency.md) · [#1290](https://github.com/DenisSergeevitch/whales2human/pull/1290). Standard library only (Python 3.11+). Keep [S19A](../SOURCES.md#s19a-retagged-deployment) outside the checkout.
+
+```sh
+python3 -I experiments/final-gap-latency/score.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python3 -I experiments/final-gap-latency/check.py "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect 268 DEV, 112 LATER and 11 sw103a retained non-overlapping B returns, DEV slope −0.044842, LATER equal-date MAE 0.952551 → 0.948961 (gain +0.003590; 999 circular shifts upper tail 0.3270), and sw103a gain −0.017055. `check.py` must print `Independent check passed`.

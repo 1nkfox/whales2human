@@ -1972,3 +1972,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1259](https://github.com/DenisSergeevitch/whales2human/pull/1259) · No discovery changed. [T-1259 · Buzz time](theories/failed/buzz-seconds.md) missed the 1% minimum on both reused pairs, even with a separate weight chosen in hindsight. No listener check passed. [Replay](experiments/buzz-seconds/README.md).
 
+2026-12-22 · [#1290](https://github.com/DenisSergeevitch/whales2human/pull/1290) · No discovery changed. [T-1290 · Final-gap latency](theories/failed/final-gap-latency.md) reduced equal-date turn-latency MAE on S19A LATER by +0.003590 (below +0.01; 999 circular shifts upper tail 0.3270) and worsened sw103a by −0.017055. No listener check passed. [Replay](experiments/README.md#t-1290--final-gap-slowdown-and-turn-latency).

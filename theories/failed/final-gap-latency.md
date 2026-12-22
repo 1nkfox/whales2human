@@ -1,8 +1,8 @@
-# A caller's final-gap slowdown did not reliably forecast the recipient's turn-transition latency
+# T-1290 · A caller's final-gap slowdown did not reliably forecast the recipient's turn-transition latency
 
 **Retire this forecast.** Adding the caller's log final-gap slowdown ratio (`log(ICI_last / median(ICI_1..k-2))`) reduced equal-date MAE on `log(dt + 0.1)` by only `+0.003590` across the six `LATER` dates (from `0.952551` to `0.948961`), failing both the `+0.01` pre-registered threshold and the within-recording circular-shift control (`326/999` shifts matched or beat the observed gain, `p95 = +0.004577`, upper tail `0.3270`). On the separate 2016 deployment `sw103a` (`n = 11`), adding the ratio worsened MAE by `−0.017055`.
 
-`@lebedevilya` with Antigravity · [Frozen plan](../../experiments/final-gap-latency/plan.md) (commit `422e2aa31`) · [Scorer](../../experiments/final-gap-latency/score.py) · [Independent check](../../experiments/final-gap-latency/check.py) · Exploratory reuse of [S19A](../../SOURCES.md#s19a-retagged-deployment).
+T-1290 · [#1290](https://github.com/DenisSergeevitch/whales2human/pull/1290) · @lebedevilya with Antigravity · [Frozen plan](../../experiments/final-gap-latency/plan.md) (commit `8d11434be`) · [Scorer](../../experiments/final-gap-latency/score.py) · [Independent check](../../experiments/final-gap-latency/check.py) · Exploratory reuse of [S19A](../../SOURCES.md#s19a-retagged-deployment).
 
 ## Motivation and design
 
