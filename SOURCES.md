@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-22 | @boris-timofeenko · [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481) | [T-1481 Magnetic storms](theories/failed/magnetic.md) | New source [S1481K](#s1481k-magnetic-index), daily Ap index. Reuse dates, length and click counts of [S02](#s02-pacific-codas), [S782M](#s782m-mediterranean-dialects) and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` as in T-1365. No source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388) | [T-1388 The last gap](theories/current/last-gap.md) | Reuse dates, places, clan and type labels, catalogue order and click intervals from Hersh et al. [S782M](#s782m-mediterranean-dialects) (`clean` rows) and Hersh et al. [S02](#s02-pacific-codas), with 4-click calls included. Assayag et al. [S19A](#s19a-retagged-deployment) gives marking error from calls on two tags, and local callers and times for the caller test, without sw133b and 51 codas credited to two wearers. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1409](https://github.com/DenisSergeevitch/whales2human/pull/1409) | [T-1409 Calls at the weekend](theories/failed/weekend.md) | Reuse dates, places, clan labels, click counts and durations from `DominicaCodas.csv` of Sharma et al. [S01](#s01-dominica-dialogues), Hersh et al. [S02](#s02-pacific-codas) and Hersh et al. [S782M](#s782m-mediterranean-dialects). The repeat uses Vachon et al. [S28V](#s28v-caribbean-repertoires), sheet `FULL`, 1981 to 1995 and 2018 to 2020 only. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1365](https://github.com/DenisSergeevitch/whales2human/pull/1365) | [T-1365 Calls and the moon](theories/failed/moon.md) | Reuse dates, places, clan labels, click counts and durations from Hersh et al. [S02](#s02-pacific-codas), Hersh et al. [S782M](#s782m-mediterranean-dialects) and `DominicaCodas.csv` of Sharma et al. [S01](#s01-dominica-dialogues). The moon's phase is computed, not downloaded. No new source and no source rows published. |
@@ -6624,6 +6625,14 @@ Manuscript marked CC BY-NC-ND 4.0. Cite only for the reported use of
 click gaps in detection, pulse timing in attribution and visual checks.
 Figure 2 includes the same GX011684 event as SM20. No independent
 event or model output added.
+
+## S1481K Magnetic index
+
+**GFZ Helmholtz Centre for Geosciences, Geomagnetic Observatory Niemegk.** J. Matzka, O. Bronkalla, K. Tornow, K. Elger and C. Stolle (2021), [Geomagnetic Kp index, V. 1.0](https://doi.org/10.5880/Kp.0001). Described by J. Matzka, C. Stolle, Y. Yamazaki, O. Bronkalla and A. Morschhauser (2021), [The geomagnetic Kp index and derived indices of geomagnetic activity](https://doi.org/10.1029/2020SW002641), *Space Weather*.
+
+- File [Kp_ap_Ap_SN_F107_since_1932.txt](https://kp.gfz.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt), retrieved 22 December 2026, SHA-256 `57cb12b589b7c1d2755a122e341dae583cf5731932d12c0258a5020eb834ae46`. It is updated daily.
+- CC BY 4.0. The sunspot numbers in the same file are CC BY-NC 4.0 and were not used.
+- [T-1481](theories/failed/magnetic.md) uses the daily Ap and the eight three-hour ap values from 1932 to 2025. Nothing from the file is published here.
 
 ## Adding credit
 
