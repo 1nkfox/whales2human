@@ -118,7 +118,7 @@ These are local labels and recorder times. We add the active intervals to each `
 | B next at 250 ms, first view | 275/646 | .178316 | .177563 | +.000753 | 7/13 | −.000190 | 153 |
 | B next at 250 ms, reverse | 279/644 | .179939 | .178288 | +.001651 | 8/13 | +.000472 | 142 |
 | Match only at 250 ms, first view | 278/651 | .178825 | .177552 | +.001273 | 8/13 | +.000077 | 140 |
-| Match only at 250 ms, reverse | 280/650 | .179939 | .178164 | +.001424 | 8/13 | +.000236 | 140 |
+| Match only at 250 ms, reverse | 280/650 | .179588 | .178164 | +.001424 | 8/13 | +.000236 | 140 |
 
 Each row uses equal-date Brier loss and the original shifted-label check. Even the smallest add-one fraction, 33/200, exceeds .05. In every advance comparison, leaving out 12 April 2016 gave the smallest gain. Counting a call twice is one possible explanation for the change. The two tags can also have different histories and therefore different predictions.
 
