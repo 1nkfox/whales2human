@@ -1520,6 +1520,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-22 · @weals-theater · [#1106](https://github.com/DenisSergeevitch/whales2human/pull/1106). No discovery changed. [T-1106](theories/current/coda-1106.md) The control failure prevents a source or absence claim. No independently identified listener, hearing or behavior was tested.
 
 *Reviewed 2026-12-21 in [#704](https://github.com/DenisSergeevitch/whales2human/pull/704). No discovery changed. [Motion coverage and rate](theories/current/sensor-loss.md) used overlapping data. Available units ranked higher in 26 of 30 pairs. Upper tail 11/286.*
+
+2026-12-22 · @weals-theater · [#1108](https://github.com/DenisSergeevitch/whales2human/pull/1108). No discovery changed. [T-1108](theories/failed/coda-1108.md) The search screens shared sound, supplies no independent encounter count and makes no claim about hearing or behavior.
+
 *Reviewed 2026-12-21 in [#850](https://github.com/DenisSergeevitch/whales2human/pull/850). No discovery changed. [Two changes on return](theories/failed/two-opening-changes.md) failed the planned controls. Both forecasts lost to openings from other retained triples on May 20 and to constants on 12 earlier dates. The review clarified donor eligibility. Scores unchanged.*
 *Reviewed 2026-12-21 in [#878](https://github.com/DenisSergeevitch/whales2human/pull/878). No discovery changed. [Timing within feeding minutes](theories/failed/buzz-second.md) increased depth forecast error against both histories on each 2017 pair. Reception remains unknown.*
 *Reviewed 2026-12-21 in [#1008](https://github.com/DenisSergeevitch/whales2human/pull/1008). No discovery changed. [Deliberate masking](theories/current/hidden-time.md) conditions on a known missing slot. The primary timing rule loses on Caribbean recordings.*
