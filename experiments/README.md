@@ -9874,3 +9874,15 @@ rates with the mean J over dates having both classes. An independent
 implementation rebuilt the links from both CSVs and matched all 372
 rule comparisons to the precision shown.
 
+## T02 · An early return during a predicted pause lost to a shifted cue
+
+[Plan](phase-entry-plan.md) · [Method](phase_entry.py) · [Results](../theories/failed/phase-entry.md) · @AlexVolkov31 · [#500](https://github.com/DenisSergeevitch/whales2human/pull/500)
+
+Python 3.12 with xlrd 2.0.2. Use the [27 May files](README.md#other-recordings) and S01 as pinned in [inputs.sha256](inputs.sha256). Set `D` to the input root. No manual scoring.
+
+```sh
+python3 -I experiments/phase_entry.py "$D/S01/sperm-whale-dialogues.csv" "$D/S04"
+```
+
+3/70 vs 2/70. Equal-date gain 1.25 points vs 1.28 at −5 s. May 0/15 vs 0/15. Retire this one-second warning. Seek isolated callers and shared support for the time shifts.
+

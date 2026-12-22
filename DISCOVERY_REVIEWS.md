@@ -518,3 +518,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#499](https://github.com/DenisSergeevitch/whales2human/pull/499). No discovery changed. [Monotone adjustments](theories/failed/third-shape.md) miss the 2 ms target even with hindsight on the original seven dates. The limit does not extend to the three later dates. No progress stage changes.*
 
+*Reviewed 2026-12-21 in [#500](https://github.com/DenisSergeevitch/whales2human/pull/500). No discovery changed. [T02 · phase-entry](theories/failed/phase-entry.md) — 3/70 vs 2/70. Equal-date gain 1.25 points vs 1.28 at −5 s. May 0/15 vs 0/15. This tests starts inside a pause, not the joint switches in W03.*
+
