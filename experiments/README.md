@@ -19971,3 +19971,52 @@ check prints an uneven synthetic example then task, panel,
 loss count and maximum discrepancy. All 432 errors must agree
 to within 1e−9.
 
+## Catch-up
+
+[T-929](../theories/current/catch-up.md) · [Plan](catch-up-plan.md) · [Counts before scoring](catch-up-checks.md) · [#929](https://github.com/DenisSergeevitch/whales2human/pull/929).
+
+Inputs are those of [Who adjusts](https://github.com/DenisSergeevitch/whales2human/pull/901): put the S04 worksheets from [Other recordings](#other-recordings) and the overlapping views sw140b 19, 21 and 26 ([sensor-shape.sha256](sensor-shape.sha256)) under `$D/S04`. No audio is needed. The analysis imports T-465's `own_cycle.py` at commit `82356744` and T-738's `own_cycle_2018.py` at commit `b9d73c0a` unchanged, and checks both by SHA-256. The recount needs neither. From the repository root, with `D` set to an absolute path, run
+
+```sh
+mkdir -p "$D/S19A" "$D/S01" "$D/t465" "$D/t738"
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+curl -fLsS https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/DominicaCodas.csv -o "$D/S01/DominicaCodas.csv"
+(cd "$D" && shasum -a 256 -c "$OLDPWD/experiments/catch-up.sha256")
+git fetch https://github.com/DenisSergeevitch/whales2human pull/465/head pull/738/head
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own_cycle.py > "$D/t465/own_cycle.py"
+git show 82356744f9dd2a83442171f62051976493ed624e:experiments/own-cycle.sha256 > "$D/t465/own-cycle.sha256"
+git show b9d73c0ab9e337f28db918db73f612f02e9b163f:experiments/own_cycle_2018.py > "$D/t738/own_cycle_2018.py"
+cp experiments/inputs.sha256 experiments/sensor-shape.sha256 "$D/t738/"
+python3 -m venv "$D/cu-env"
+P="$D/cu-env/bin/python"
+"$P" -m pip install xlrd==2.0.2
+"$P" -I experiments/catch_up.py "$D" --test
+"$P" -I experiments/catch_up.py "$D" --gate
+"$P" -I experiments/catch_up.py "$D"
+"$P" -I experiments/catch_up_check.py "$D" --test
+"$P" -I experiments/catch_up_check.py "$D" --gate
+"$P" -I experiments/catch_up_check.py "$D"
+"$P" -I experiments/catch_up_rivals.py "$D"
+"$P" -I experiments/catch_up_posthoc.py "$D"
+"$P" -I experiments/catch_up_posthoc.py "$D" --per-tag
+```
+
+If #465 or #738 has moved on, fetch the commits by hash from the owners' forks (`https://github.com/Takexito/whales2human` and `https://github.com/lemonleks/whales2human`). Tested with Python 3.13.3 and xlrd 2.0.2.
+
+- **`--test`** takes about 12 s. The synthetic worlds give: null β_b1 0.032 and β_b2 0.035; postponement β_b1 −4.949, β_b2 0.463 and C 0.628; caller timing β_b1 −3.714 and C −1.163. The recount's own worlds differ but pass the same conditions.
+- **`--gate`** takes about 3 s. Expect 1,002 intervals and 959 events on S19A, 244 and 234 on S04, pooled E_rot 300.657315 for b1 and 198.300601 for b2, "evidence floor … met", and no risk row on a band edge.
+- **The scored run** takes about 15 minutes, almost all of it the 499 rotation refits. It reproduces T-465's hazard ratio 0.775679 on S19A and T-738's 0.676369 on S04. The pooled primary gives:
+  - b1: O 121, E* 156.461499, HR 0.791865 (date jackknife 0.635704 to 0.986386);
+  - b2: O 287, E* 242.760184, HR 1.259970 (0.967516 to 1.640825);
+  - C 1.247545 (−0.225936 to 2.721026), C_8 1.562377;
+  - rotation p_lower(b1) 0.0020, p_upper(b2) 0.0220;
+  - "VERDICT: withheld starts return".
+- **The recount** takes about 3 minutes and prints the same numbers, together with the profile (3–3.5 s HR 1.545984, 3.5–4 s 1.736509).
+- **`catch_up_rivals.py`** (post hoc) takes about 40 s. It prints three seeds for each of the shared-tempo, foresight, unmarked and mislabelled worlds. Only the foresight world gives C above 0.5 (1.234–1.260); its band hazard ratios (b1 0.014–0.017, b2 4.183–4.604) are far from the observed ones.
+- **`catch_up_posthoc.py`** (post hoc) takes about 25 s. It refits the frozen model with same-cluster risk sets: b1 HR 0.725278 (date jackknife 0.496161 to 1.060197), b2 HR 1.176933 (0.924002 to 1.499099), C 0.875938 (0.099758 to 1.652118). The tag version prints the frozen numbers again.
+- **`catch_up_posthoc.py --per-tag`** (post hoc, added after review) takes about 4 s. Per tag it prints its date, its starts, its part of the pooled O − E* and the frozen model fitted on that tag alone. Expect sw061b (2015-03-02) with 378 starts, alone b1 HR 0.798, b2 HR 1.018 and C 0.22, and "sum over tags: O-E* b1 -35.46, b2 +44.24".
+
+All recorded outputs are in [catch-up-checks.md](catch-up-checks.md#added-after-scoring-following-review-21-december-2026).
+
+No manual steps.
+
