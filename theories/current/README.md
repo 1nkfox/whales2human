@@ -2,7 +2,7 @@
 
 These are open questions. Each page proposes a test. No result has been counted from the proposed future sample.
 
-For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records.
+For T01, check the [blinded inventory proposal](paired-data.md) before requesting new paired records. The [six paired-descent source assignments](paired-descent-sources.md) agree between the two annotation exports.
 
 | Track | What a new contributor could bring |
 | --- | --- |
