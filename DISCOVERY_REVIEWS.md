@@ -1002,6 +1002,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#613](https://github.com/DenisSergeevitch/whales2human/pull/613). No discovery changed. [Feeding buzz order](theories/failed/buzz-order.md) improved on context on only one of four reused pairs. The post hoc gain over B alone reversed without 259. Listener remains open.*
 
+*Reviewed 2026-12-21 in [#614](https://github.com/DenisSergeevitch/whales2human/pull/614), updated 2026-12-23. No discovery changed. [T-614](theories/failed/sparring-pull.md#what-the-timestamp-review-changed) missed the pace target in both scenes. The timestamp review leaves the 95% rotation comparison unresolved.*
+
 *Reviewed 2026-12-21 in [#615](https://github.com/DenisSergeevitch/whales2human/pull/615). No discovery changed. [T-615](theories/failed/raw-ipi.md) missed the worksheet IPI target on both May dates. Different pulse choices remain possible, and this comparison does not resolve the two-recorder discrepancy. No progress check changed.*
 
 *Reviewed 2026-12-21 in [#617](https://github.com/DenisSergeevitch/whales2human/pull/617). No discovery changed. [T-617 Vertical rate gap](theories/failed/gap-shrink.md) lost to movement and buzz history on all four pairs.*
@@ -2886,7 +2888,10 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1603](https://github.com/DenisSergeevitch/whales2human/pull/1603). No discovery changed. [One depth at a distance?](theories/failed/far-depth.md) tests the main rival of T-1566. Whales 3 to 20 km apart do not hunt nearer in depth in the same dive (166 cases, +.014 log units, p .91), nor over 20 km (143 cases, p .55). So no wide shared movement was found in April. That weakens a wide food layer as the reason for the close companions of March (T-1566), without excluding it then. Local food, sea floor and attention to each other remain. No progress check moves.*
 
 
+2026-12-23 · [#1822](https://github.com/DenisSergeevitch/whales2human/pull/1822) · No discovery changed. [May five-click shapes](theories/current/may-five.md) gave no within-clip comparison at prediction time. The audit evaluates neither a listener outcome nor W03 timing. Progress unchanged.
+
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
 *Reviewed 2026-12-20 in [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), author @siriusfreak. No discovery changed. A [voice-quorum test](theories/failed/voice-quorum.md) found no dives after several voices, with low sensitivity.*
 
-2026-12-23 · [#1822](https://github.com/DenisSergeevitch/whales2human/pull/1822) · No discovery changed. [May five-click shapes](theories/current/may-five.md) gave no within-clip comparison at prediction time. The audit evaluates neither a listener outcome nor W03 timing. Progress unchanged.
+*Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
+
