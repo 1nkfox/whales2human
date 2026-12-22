@@ -2230,4 +2230,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1378](https://github.com/DenisSergeevitch/whales2human/pull/1378). No discovery changed. The [switch forecast](theories/failed/turns-motion.md) failed and [both qualifying windows](theories/current/turns-onset.md) share one descent. The [boundary comparison](theories/current/turns-boundaries.md) reuses the same recordings. No progress check changed.*
 
-*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Ending together](theories/failed/end-together.md) asks whether dives begun together also end together. In 12 pairs the ends lay a median 4.9 min apart, 6.0 by chance (p .22). Not shown. A weak pull stays possible. No progress check moves.*
+*Reviewed 2026-12-22 in [#1434](https://github.com/DenisSergeevitch/whales2human/pull/1434). No discovery changed. [Ending together](theories/failed/end-together.md) asks whether dives begun together also end together. In 12 pairs the ends lay a median 4.9 min apart, 6.0 by chance (p .22). Not shown. A weak pull stays possible. No progress check moves.*

@@ -1,9 +1,9 @@
-# T-NEW · Dives that two companions began together were not shown to end together
+# T-1434 · Dives that two companions began together were not shown to end together
 
 **Not shown.** In 12 pairs of dives begun within a minute of each other, the whales came back to the surface a median of 4.9 minutes apart.
 Their own dive times, dealt out in another order, give 6.0 minutes (p = .22). The test would have found ends half as far apart as by chance in about 75% of tries, and a weaker pull in far fewer. So a weak pull stays possible.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/end-together/plan.md)
+@Danikanik · [#1434](https://github.com/DenisSergeevitch/whales2human/pull/1434). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, committed before the score](../../experiments/end-together/plan.md)
 · [output](../../experiments/end-together/output.txt) · [replay](../../experiments/README.md#end-together). Exploratory: five dates that have been used here before.
 
 ## Why
