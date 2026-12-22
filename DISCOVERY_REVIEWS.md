@@ -1709,6 +1709,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#838](https://github.com/DenisSergeevitch/whales2human/pull/838). No discovery changed. [Three spectral forecasts](theories/current/spectral-forecast.md) failed to clear every guard. These are receiver measurements without listener evidence.*
 *Reviewed 2026-12-21 in [#918](https://github.com/DenisSergeevitch/whales2human/pull/918). No discovery changed. [W02 measurement check](discoveries/dive-measurement.md) kept all five disagreements under the tested pressure shifts. Two second views also preserve the March 31 classes. [Two exchanges](discoveries/dive-overlap.md) can produce a tie. Pulse intervals favor the original grouping. No verified target audio or new encounter. The progress bar stays put.*
 *Reviewed 2026-12-21 in [#967](https://github.com/DenisSergeevitch/whales2human/pull/967). No discovery changed. [Gap distributions](theories/failed/gap-domains.md) did not transfer reliably to either May recording date.*
+
+2026-12-22 · @weals-theater · [#1252](https://github.com/DenisSergeevitch/whales2human/pull/1252). No discovery changed. [T-1252](theories/failed/coda-1252.md) Observation policy only. Provisional alerts cannot establish that B received a particular sound.
+
 *Reviewed 2026-12-21 in [#971](https://github.com/DenisSergeevitch/whales2human/pull/971). No discovery changed. [T-971 · Timing given the previous noise class](theories/failed/noise-carry.md) keeps #591 as a reproducible failure and tests prior label information separately. No response to noise established.*
 
 2026-12-22 · @weals-theater · [#1251](https://github.com/DenisSergeevitch/whales2human/pull/1251). No discovery changed. [T-1251](theories/current/coda-1251.md) A first-day difference predicts relative ordering on nine of eleven selected pairs. The only later check comes from an old pair. The two later file views overlap.

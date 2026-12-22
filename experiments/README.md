@@ -28637,6 +28637,20 @@ PY
 
 Expect 7 upper and 17 lower decisions, with one switch at minute 867.
 
+## Coda 1252
+
+Use Python 3.11+ with NumPy from the repository root. Set D to an external output directory. Both programs reuse [T-1223](coda_1223.py) input validation and [T-1120](coda_1120.py) clock origins. Set TRAIN to [S299R](../SOURCES.md#s299r-regular-search-trains) Supplement_data.csv e454459 (Isojunno et al. with 3S) and CLICKS to [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt f35af43 (Marques et al. and field teams). SHA-256 values in order are `6727f0d724cfdc52c54b620380b85d944ce3f41bfdc4be2b305550523005587d` and `266067769bb2265945480ff9ab85028fa4ed2055f4a096410525f5f87a808eb2`. Separate table terms unclear. Keep inputs and logs outside Git.
+
+```sh
+python3 -IB experiments/coda_1252.py "$TRAIN" "$CLICKS" > "$D/retract.log"
+python3 -IB experiments/coda_1252_check.py "$TRAIN" "$CLICKS" > "$D/direct.log"
+grep '^score ' "$D/retract.log" > "$D/issued"
+grep '^score ' "$D/direct.log" | diff -u "$D/issued" -
+grep '^date 0 ' "$D/retract.log"
+```
+
+Expect an empty diff across 60 rows. Fields give shift in ms, tag or date, policy, initial notices, withdrawals, final false alerts, hits, provisional leads and confirmed leads. Nominal tempo false counts are 10 and 136 against first-resumption counts 8 and 132.
+
 ## Pulse rival
 
 [T-634](../theories/failed/pulse-rival.md) tests if the second reference
