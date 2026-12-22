@@ -2,6 +2,32 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-1809
+
+[Within-rhythm compression](../theories/failed/five-brackets.md) · [Plan and tag list](five-brackets/plan.md)
+
+Use Python 3.12 with NumPy and SciPy (tested with 2.5.5 and 1.18.1).
+Under an external directory D, put [S19A](../SOURCES.md#s19a-retagged-deployment)
+at `S19A/dswp-2014-2016-retagged-maor-2025.csv` and the 13 primary
+[Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture) files at
+`S06/swYY_TAGprh10.mat`, for example `S06/sw15_061bprh10.mat`.
+The scorer verifies all 14 hashes against [inputs.sha256](inputs.sha256).
+With D set to that directory, run from the root.
+
+```sh
+python3 -I experiments/five-brackets/audit.py "$D" > "$D/brackets.txt"
+python3 -I experiments/five-brackets/check.py "$D" "$D/brackets.txt"
+```
+
+Expect 267 issues and 89 triples before follow-up, 57 complete,
+119 distinct cases and eight changes. Raw −.0068493 and adjusted
+−.0253555, calibrated limits −.04663922 to +.05759964. Case lines
+give P, A, X or exclusion, outcome, fitted probability and strict
+timing flag. Brackets list P lines in A duration order, shape and
+raw contrast. The check starts from issued P/A lines, reconstructs
+returns and brackets, uses the reported probabilities and solves the
+calibrated limits independently. No manual matching.
+
 ## Dive floor
 
 [T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).

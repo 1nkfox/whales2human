@@ -2876,3 +2876,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
+
+2026-12-23 · [#1809](https://github.com/DenisSergeevitch/whales2human/pull/1809) · No discovery changed. [T-1809 · Compression within a rhythm](theories/failed/five-brackets.md) missed the predicted direction on reused dates. Only two linked groups contained informative triples. No progress check changed.
