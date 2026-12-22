@@ -1,47 +1,46 @@
-# Can another archive tell us when the hidden click occurred?
+# Reconstruct the time of a known missing click
 
-21 December 2026 · @weals-theater with OpenAI Codex · exploratory
+@weals-theater with OpenAI Codex · 2026-12-21 · [T03](../theories/current/endings.md).
+[#586](https://github.com/DenisSergeevitch/whales2human/pull/586)
+asked **whether** a click was hidden. Here we always remove click four
+of seven and supply its index. [#635](https://github.com/DenisSergeevitch/whales2human/pull/635)
+hid the start instead. At mark seven use earlier and later timings,
+with no caller, recipient, hearing or behavioral inference.
 
-#994 found every tested smoothness rule lost at click two on two
-additional panels. Those rules chose a gap after midpoint insertion.
-Here give the method the correct gap and ask for a time within it.
-#780 located slots with a library and #586 screened for edits.
-Neither question estimates a fractional position given the slot.
-Keep the original S01 and S02 panels and dropped GAL/unknown date
-sensitivity from #994. Previously studied calls and positions.
-No scores seen for this comparison.
+## Frozen test
 
-Hide each interior mark 2 to 6 of the first seven in turn. Within
-the known merged interval predict the fraction before the hidden
-mark. For each training date take one nearest opening with the
-same slot masked. Use only the five visible positive gaps. Equal
-ties go to the earliest file row. Predict the median of the
-selected fractions over dates. Reverse training and test archives
-as a separate transfer requirement. Exclude every shared calendar
-date from both sides, discard later exact six-gap copies per day
-and require two retained calls per date. No speaker or recipient
-claims. The omission is simulated and always present.
+The observer gets gaps a, b, S, e, f with S spanning clicks 3 to 5.
+Estimate the time from click 3 to 4. If the six intervals follow a
+linear trend, fitting the four visible single gaps at positions
+1, 2, 5, 6 gives **S/2 + [5(a−f) + 3(b−e)]/68**. Both outer gaps
+should help stabilize the slope. Compare:
 
-Fifteen tests cross slot and three Euclidean donor choices
-- Log duration of the merged gap alone.
-- All five log gap durations (click two primary).
-- Five log gap shares after dividing by total visible duration.
-For each of two edge slots also use the log ratio of the merged
-gap to its adjacent gap alone. Seventeen tests total. A common
-slot-specific asymmetry rather than local shape could explain
-any gain. Compare with midpoint and with the median over training
-dates of the within-date median fraction at that slot. As a
-negative control rotate the intact answers one place forward in
-file order inside each training date before retrieving them.
+- Midpoint S/2. A steady interior or a long final pause can defeat a slope.
+- Local linear spacing S/2 + (b−e)/6, using only the immediate flanks.
+- Reverse the four visible gaps in the full rule, preserving their scale.
 
-Average absolute fractional error within test dates then equally
-over dates. Report millisecond errors as a secondary description.
-Require 30 calls on five dates on both sides. Nonpositive mean
-gain versus any rival in either supported direction fails this
-test. For support require all gains positive after every single
-test date omission, in both no-GAL reruns and above zero at
-one-sided bootstrap percentile .05/102 (17 tests, three controls,
-two directions), 19,999 paired date resamples with seed 4821.
-Otherwise open. Keep training libraries fixed for intervals.
-Check independently. This is offline imputation in marked calls,
-not a prescription for altering raw records.
+Clip all estimates to [0,S]. One score per row. Average absolute
+error as a fraction of S within date then across dates, also report
+ms. Require at least 5% lower fractional error than **each** rival in
+[S02 Pacific v2](../SOURCES.md#s02-pacific-codas), positive gain over
+midpoint leaving out each year and a positive lower 2.5th percentile
+for paired gain over midpoint (10,000 date bootstrap draws, seed 278).
+Also beat midpoint and local on both [S01](../SOURCES.md#s01-dominica-dialogues)
+DominicaCodas 2005–2012 and [S03](../SOURCES.md#s03-galapagos-codas).
+Any miss retires the rule.
+
+Separately ask if the **nearer flanks alone** indicate which side
+of midpoint the mark occupies. Predict later if b > e. Score a tie
+in prediction or target as half. Require 55% by date in S02 and above
+50% in both other archives. Also show scores excluding actual offsets
+under 2 ms, diagnostic only. Localization error and direction can differ.
+
+Exploratory reuse after seeing these archives, #586 and #635. No fitting.
+Keep complete consistent dates, exactly seven marks in order, visible
+single gaps ≥15 ms and S ≥30 ms. No selection on the hidden split or
+long pauses. Within a date discard copies within strictly 2 ms on each
+visible single gap and 4 ms on S of a retained row. Require 100 rows on
+20 dates each for S01 and S02, 25 on five for S03, else inconclusive.
+Check largest dates, exclusions, hits and misses. Independently rebuild
+from timestamps and test synthetic ramps. Run
+`python3 -I experiments/hidden_time.py "$D" --rows` with the pinned CSVs.

@@ -1,162 +1,161 @@
-"""T-1008. Reconstruct the fractional time of a deliberately hidden mark."""
+"""Replace the missing middle mark of seven from the five observed gaps."""
 import argparse
-from collections import Counter
 import csv
-from fractions import Fraction
-from datetime import datetime
-from hashlib import sha256
+import hashlib
+import random
+from collections import Counter, defaultdict
+from datetime import date, datetime
+from fractions import Fraction as F
 from pathlib import Path
+from statistics import mean
 
-import numpy as np
-
-FILES = {
-    "S01": ("%d/%m/%Y", "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"),
-    "S02": ("%Y-%m-%d", "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"),
-}
-KEYS = [f'split-{j}-{name}' for j in range(2,7) for name in
-        ('gap','all','shares')]+['split-2-ratio','split-6-ratio']
+FILES = {"S01": "DominicaCodas.csv", "S02": "pacific_coda_data.csv",
+         "S03": "codasp.galapagos.20260423.csv"}
 
 
-def read(key,path):
-    fmt,pin = FILES[key]
-    assert sha256(path.read_bytes()).hexdigest()==pin
-    rows,days,omit,tally = [],set(),set(),Counter()
-    with path.open(encoding='utf-8-sig',newline='') as stream:
-        for line,r in enumerate(csv.DictReader(stream),2):
-            tally['total']+=1
-            try:
-                s = r['Date'].replace('-','/') if key=='S01' else r['date']
-                day = datetime.strptime(s.strip(),fmt).date().isoformat()
-            except ValueError:
-                tally['invalid']+=1
-                continue
-            days.add(day)
-            if key=='S02' and r['loc'].strip() in ('','GAL'):
-                omit.add(day)
-            if int(r['nClicks' if key=='S01' else 'nclicks'])<7:
-                tally['short']+=1
-                continue
-            try:
-                g = tuple(Fraction(r[f'ICI{i}']) for i in range(1,7))
-                if min(g)<=0:
-                    raise ValueError
-            except (ValueError,ZeroDivisionError):
-                tally['bad']+=1
-                continue
-            rows.append((day,line,g))
-    return rows,days,omit,tally
-
-
-def data(paths):
-    raw = {k:read(k,p) for k,p in zip(FILES,paths,strict=True)}
-    blocked = raw['S01'][1]&raw['S02'][1]
-    print('shared',sorted(blocked))
-    table = {}
-    for name in ('S01','S02','noGAL'):
-        rows,_,omit,tally = raw['S02' if name=='noGAL' else name]
-        t = tally.copy()
-        seen,eligible = set(),[]
-        for day,line,g in rows:
-            if day in blocked or (name=='noGAL' and day in omit):
-                t['excluded']+=1
-            elif (day,g) in seen:
-                t['copy']+=1
+def inputs(root, src, counts):
+    relative = src + "/" + FILES[src]
+    file = root / relative
+    manifest = Path(__file__).with_name("inputs.sha256").read_text().splitlines()
+    if hashlib.sha256(file.read_bytes()).hexdigest() + "  " + relative not in manifest:
+        raise ValueError(f"Check version of {relative}")
+    seen = defaultdict(list)
+    with file.open(encoding="utf-8-sig", newline="") as f:
+        for line, r in enumerate(csv.DictReader(f), 2):
+            counts["raw"] += 1
+            if src == "S01":
+                day = datetime.strptime(r["Date"].replace("/", "-"), "%d-%m-%Y").date()
+                if not 2005 <= day.year <= 2012:
+                    counts["other years"] += 1
+                    continue
+                n = int(r["nClicks"])
+            elif src == "S02":
+                if len(r["date"]) != 10 or r["date"][:4] != r["year"]:
+                    counts["bad date"] += 1
+                    continue
+                day = date.fromisoformat(r["date"])
+                n = int(r["nclicks"])
             else:
-                seen.add((day,g))
-                eligible.append((day,line,g))
-        freq = Counter(day for day,_,_ in eligible)
-        keep = [row for row in eligible if freq[row[0]]>=2]
-        t['singleton'] = len(eligible)-len(keep)
-        d,i,g = zip(*keep)
-        print('panel',name,dict(t),len(keep),len(set(d)))
-        assert len(keep)>=30 and len(set(d))>=5
-        table[name] = np.array(d),np.array(i),g
-    return table
+                day = datetime.strptime(r["date"], "%Y%m%d").date()
+                n = 1 + max(int(k[3:]) for k, v in r.items()
+                            if k.startswith("ICI") and F(v or 0))
+            if n != 7:
+                counts["other length"] += 1
+                continue
+            a, b, c, d, e, last = (F(r[f"ICI{i}"] or 0)*1000 for i in range(1, 7))
+            if min(c, d) <= 0 or min(a, b, e, last) < 15 or c+d < 30:
+                counts["short or unordered"] += 1
+                continue
+            obs = a, b, c+d, e, last
+            if any(all(abs(x-y) < m for x, y, m in zip(obs, prev, (2, 2, 4, 2, 2)))
+                   for prev in seen[day]):
+                counts["near copy"] += 1
+                continue
+            seen[day].append(obs)
+            yield day.isoformat(), line, obs, c
 
 
-def visible(gaps,j):
-    joined = [g[j]+g[j+1] for g in gaps]
-    d = np.array(joined,float)
-    y = np.array([float(g[j]/x) for g,x in zip(gaps,joined)])
-    v = [g[:j]+(x,)+g[j+2:] for g,x in zip(gaps,joined)]
-    return y,d,np.array(v,float)
+def predict(obs):
+    a, b, span, e, last = obs
+    mid = span / 2
+    shift = (5*(a-last) + 3*(b-e)) / 68
+    values = mid+shift, mid, mid+(b-e)/6, mid-shift
+    return tuple(min(span, max(F(0), x)) for x in values)
 
 
-def features(v,j,rule):
-    if rule=='gap':
-        return np.log(v[:,j:j+1])
-    if rule=='all':
-        return np.log(v)
-    if rule=='shares':
-        return np.log(v/v.sum(1,keepdims=True))
-    assert rule=='ratio' and j in (0,4)
-    return np.log(v[:,j:j+1]/v[:,1:2] if j==0 else v[:,4:5]/v[:,3:4])
+def averages(rows):
+    return tuple(map(mean, zip(*rows)))
 
 
-def predict(train,test,key):
-    _,slot,rule = key.split('-')
-    j = int(slot)-2
-    day,_,g = train
-    y,_,v = visible(g,j)
-    truth,d,u = visible(test[2],j)
-    x,z = features(v,j,rule),features(u,j,rule)
-    votes,decoys,priors = [],[],[]
-    for k in sorted(set(day)):
-        group = np.flatnonzero(day==k)
-        loss = np.zeros((len(z),len(group)))
-        for col in range(x.shape[1]):
-            loss += (z[:,col,None]-x[group,col])**2
-        # Compare at double-precision resolution before file-order ties.
-        best = loss.min(1,keepdims=True)
-        pick = (loss<=best+1e-14*np.maximum(np.sqrt(best),1e-12)).argmax(1)
-        votes.append(y[group[pick]])
-        decoys.append(np.roll(y[group],1)[pick])
-        priors.append(np.median(y[group]))
-    ans = np.c_[np.median(votes,axis=0),np.full(len(z),.5),
-                np.full(len(z),np.median(priors)),np.median(decoys,axis=0)]
-    return ans,truth,d
+def fmt(seq):
+    return " ".join(f"{float(x):.8f}" for x in seq)
 
 
-def evaluate(src,dst,train,test,key,details,comparisons=102):
-    pred,t,duration = predict(train,test,key)
-    err = abs(pred-t[:,None])
-    days,lines,_ = test
-    labels = sorted(set(days))
-    scores = np.array([err[days==day].mean(0) for day in labels])
-    ms = np.mean([(err[days==day]*duration[days==day,None]).mean(0)
-                  for day in labels],0)*1000
-    diff = scores[:,1:]-scores[:,:1]
-    omit = (diff.sum(0)-diff)/(len(labels)-1)
-    idx = np.random.default_rng(4821).integers(len(labels),size=(19999,len(labels)))
-    lower = np.quantile(diff[idx].mean(1),.05/comparisons,axis=0)
-    print('test',src,dst,key,*np.round(np.r_[scores.mean(0),diff.mean(0),
-          omit.min(0),lower,ms],9))
-    n = (err[:,0]-err[:,1]).argmax()
-    print('miss',src,dst,key,days[n],lines[n],round(t[n],9),*np.round(pred[n],9))
+def interval(gains):
+    rng = random.Random(278)
+    data = list(map(float, gains))
+    n = len(data)
+    draws = sorted(sum(rng.choices(data, k=n))/n for _ in range(10000))
+    return fmt((mean(data), draws[249], draws[9749]))
+
+
+def controls(days, signs):
+    """Post hoc: constant direction and the other rows on the same date."""
+    always, own, swapped = {}, [], []
+    n = 0
+    for day, pairs in sorted(signs.items()):
+        always[day] = mean(F(1-y, 2) for x, y in pairs)
+        if len(pairs) > 1:
+            own.append(days[day][-1])
+            n += len(pairs)
+            swapped.append(mean(F(1+x*y, 2) for i, (x, _) in enumerate(pairs)
+                                for j, (_, y) in enumerate(pairs) if i != j))
+    print("always early", fmt([mean(always.values())]), "direction gain and limits",
+          interval(days[d][-1]-always[d] for d in days))
+    print("multi-row dates", n, len(own), "own vs other", fmt([mean(own), mean(swapped)]))
+    print("local gain vs mid and limits", interval(r[1]-r[2] for r in days.values()))
+
+
+def test(src, records, details):
+    by_day, clear, results = defaultdict(list), defaultdict(list), []
+    signs = defaultdict(list)
+    clipped = [0]*4
+    for day, line, obs, target in records:
+        _, b, span, e, _ = obs
+        predicted = predict(obs)
+        errors = [abs(x-target) for x in predicted]
+        for i, estimate in enumerate(predicted):
+            clipped[i] += estimate in (0, span)
+        product = (b-e) * (target-span/2)
+        direction = F(1, 2) if product == 0 else F(product > 0)
+        signs[day].append(((b > e)-(b < e), (2*target > span)-(2*target < span)))
+        if abs(target-span/2) >= 2:
+            clear[day].append(direction)
+        row = [x/span for x in errors] + errors + [direction]
+        by_day[day].append(row)
+        results.append(row)
+        if details:
+            print("row", src, day, line, fmt(row))
+    days = {d: averages(by_day[d]) for d in sorted(by_day)}
+    print(src, "rows and dates", len(results), len(days), "scores", fmt(averages(days.values())))
+    print("boundary estimates", *clipped)
+    for i, label in enumerate(("midpoint", "local", "reversed"), 1):
+        print("full wins/ties/losses vs", label, sum(r[0] < r[i] for r in results),
+              sum(r[0] == r[i] for r in results), sum(r[0] > r[i] for r in results))
+    print("direction hit/tie/miss", *(sum(x[-1] == v for x in results) for v in (1, .5, 0)))
+    print("clear", sum(map(len, clear.values())), len(clear), float(mean(map(mean, clear.values()))))
+    largest = max(days, key=lambda d: len(by_day[d]))
+    print("omit largest", largest, len(by_day[largest]),
+          fmt(averages(v for d, v in days.items() if d != largest)))
+    controls(days, signs)
     if details:
-        for label,row in zip(labels,scores):
-            print('date',src,dst,key,label,*np.round(row,9))
-    return diff.mean(0),omit.min(0),lower
+        for day, r in days.items():
+            print("date", src, day, len(by_day[day]), fmt(r))
+    if src == "S02":
+        gains = {d: row[1]-row[0] for d, row in days.items()}
+        years = sorted(set(d[:4] for d in gains))
+        drop = [mean(g for d, g in gains.items() if d[:4] != y) for y in years]
+        print("omit year gain range", len(drop), fmt((min(drop), max(drop))))
+        print("gain and 95% limits", interval(gains.values()))
 
 
-def arguments():
-    p = argparse.ArgumentParser()
-    p.add_argument('paths',nargs=2,type=Path)
-    p.add_argument('--dates',action='store_true')
-    return p.parse_args()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--rows", action="store_true")
+    args = parser.parse_args()
+    for change in range(-10, 11):
+        g = [F(100 + change*i) for i in range(6)]
+        x, _, z, _ = predict((g[0], g[1], g[2]+g[3], g[4], g[5]))
+        if x != g[2] or z != g[2]:
+            raise ArithmeticError("Check linear reconstruction")
+    print("21 ramps OK. Columns: full mid local reversed (fraction, then ms), direction")
+    for src in FILES:
+        counts = Counter()
+        data = list(inputs(args.folder, src, counts))
+        print(src, dict(counts))
+        test(src, data, args.rows)
 
 
-DIRECTIONS = [('S01','S02'),('S02','S01'),('S01','noGAL'),('noGAL','S01')]
-
-
-if __name__=='__main__':
-    args = arguments()
-    table = data(args.paths)
-    for key in KEYS:
-        scores = np.array([evaluate(a,b,table[a],table[b],key,args.dates) for a,b in DIRECTIONS])
-        status = 'open'
-        if np.min(scores[:2,0])<=0:
-            status = 'fail'
-        elif min(np.min(scores[:2]),np.min(scores[2:,0]))>0:
-            status = 'candidate'
-        print('status',key,status)
+if __name__ == "__main__":
+    main()
