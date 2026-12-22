@@ -1085,3 +1085,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#905](https://github.com/DenisSergeevitch/whales2human/pull/905). No discovery changed. [T-50 effort](theories/current/offset-effort.md) bounds the improvement available to two fixed forecasts on reused inputs and compares hypothetical collection designs. No independent test occurred.*
 
+*Reviewed 2026-12-21 in [#906](https://github.com/DenisSergeevitch/whales2human/pull/906). No discovery changed. [T-906](theories/failed/far-edge.md) failed on two Norwegian pairs and the small gain reversed with a clock shift.*
+

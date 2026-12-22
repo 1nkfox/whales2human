@@ -19487,3 +19487,27 @@ The original forecasts are 3.555 ms apart by date, short of the 5 ms
 target even under perfect endpoint alignment. The simulation compares
 one, two and four recorded hours per visit, including empty visits.
 
+## T-906 · Far edge
+
+[Plan](far-edge-plan.md) · [result](../theories/failed/far-edge.md).
+Download only the pinned [Wensveen et al. S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+Supplementary_data.Rdata to an external directory D. The #179 reader
+checks its SHA-256. Use Python 3.14 in an isolated environment.
+
+```sh
+python3 -m pip install numpy==2.5.5 pandas==3.1.2 rdata==1.1.0
+R=$(mktemp -d)
+python3 -I experiments/far_edge.py "$D" "$R/events.csv"
+python3 -I experiments/far_edge_check.py "$D" "$R/events.csv"
+```
+
+POSIX warnings are expected. The reader checks the numeric Unix
+times for minute spacing and deployment day. No manual labeling.
+Output includes exclusions, then number of wearers, cases, crossings
+and totals for zero and one, history and updated Brier errors and
+gain. The external CSV lists R row names cue and row, labels, log
+odds s and u, predictions and errors. The check independently joins
+from A forward and rebuilds labels and losses from saved log odds,
+sharing the file parser and fits. Expect 1955, .070316261 and
+.070162579. Do not publish the CSV.
+
