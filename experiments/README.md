@@ -2,6 +2,21 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Earlier pace agreement and wearer persistence
+
+[Result](../theories/current/wearer-pace-persistence.md) · [Frozen plan](wearer-pace-persistence-plan.md).
+Use the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) CSV and Python 3.11
+or later, with no external packages.
+
+```sh
+python3 -I experiments/wearer-pace-persistence.py RETAG_CSV
+```
+
+Expect 35 primary targets on 9 dates, 6 distinguishing cases, and date-mean
+squared error .139940 ordered, .137878 base and .138418 crossed. Add
+`--details` for row locators, forecasts and errors. Keep detailed output
+local.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
