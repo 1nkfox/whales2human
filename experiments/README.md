@@ -478,6 +478,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1660 · Cross-date waveform agreement](id-pulseshape.md)
 
+[T-1683 · When the two adults reverse order](id-rolecontrol.md)
+
 [T-1407 · Rejecting omitted catalogue IDs](id-unknown.md)
 
 [T-1510 · Sensitivity to passband changes](id-response.md)
@@ -37542,6 +37544,26 @@ Expect 401 switches in 970 arrivals. Adding repeat interactions to the model wit
 
 Each `day` gives date, starts, positives, the two losses, gain and gain after dropping that date and refitting. With `--details`, `view` gives date, tag, REC, earliest and latest marked start in seconds, marks and first exclusion reasons. These times do not guarantee coverage. Each `case` gives test, date, tag, REC, S19A rows P Q A B X (header is 1, missing B is `-`), repeat, outcome, two held-out probabilities and reduction in squared error. Keep these local.
 
+### Checking multiple views of a start
+
+[T-1262 follow-up](../theories/current/role-recovery.md#multiple-views-of-the-same-start) · [#1678](https://github.com/DenisSergeevitch/whales2human/pull/1678) · [Script](role_recovery_views.py) · [Synthetic checks](test_role_recovery_views.py) · [Independent replay](role_recovery_views_check.py) · [Expected output](role-recovery-views-check.txt)
+
+Use the same environment and pinned S19A file [above](#repetition-and-the-next-voice). The script reuses the original scorer and both committed Dominica tables. No manual matching or new data are needed.
+
+```sh
+python3 -I -B -m unittest discover -s experiments -p 'test_role_recovery*.py'
+python3 -I -B experiments/role_recovery_views.py "$D/retagged.csv" --shifts > "$D/view-shifts.txt"
+python3 -I -B experiments/role_recovery_views_check.py "$D/retagged.csv" "$D/view-shifts.txt" > "$D/replay.txt"
+diff -u experiments/role-recovery-views-check.txt "$D/replay.txt"
+python3 -I -B experiments/role_recovery_views.py "$D/retagged.csv" --matches > "$D/view-check.txt"
+```
+
+Expect 12 tests and an empty diff. In `view-shifts.txt`, `first_arrival` retains 874 starts with gain +.00349738 and `first_advance` retains 646 with +.00075283. Look for negative `omit_refit` on 2016-04-12 and 2016-05-13. `last` reverses tag priority while preserving REC and start order within each tag. `advance_only` applies the 250 ms eligibility rule before matching. The add-one rotation fractions for the first two comparisons are 47/200 and 154/200.
+
+The checker reads the three pinned inputs itself. Run it with just the CSV to compute the six rows independently. With the saved report it also checks the losses, timing controls, daily results, omission refits, rotation summaries and each of the 199 gains per comparison in draw order. It requires exact counts and fractions and allows rounding of seven-decimal daily scores and eight-decimal aggregate and shift gains. A missing row or disagreement fails the run. `min_omit` is the smallest gain after dropping one date and refitting. `shifts_ge` counts shifts at least as good as the observed gain, before adding one.
+
+With `--matches`, each `match` gives the selection, excluded and retained S19A rows (header is 1) and largest interval difference in milliseconds. Each pair of `view` lines gives row, date, tag, REC, start on that tag's clock in seconds, pause since A in milliseconds and B availability. Check rows 2522 and 2761 in the first selection. Keep the detailed output local.
+
 ## T02 · External gap-end calibration (Kogia)
 
 [Report and exact acquisition commands](../theories/failed/burst-end-calibration.md#replay). Download the four pinned source CSVs outside the checkout; SHA-256 checks in the scorer. Python standard library, verified 3.12.16.
@@ -37841,6 +37863,19 @@ python -I experiments/longer_faster_check.py "$D/DominicaCodas.csv" "$D/pacific_
 ```
 
 Expect **−0.269**, then **6 faster, 1 slower, 10 groups -> unresolved**, and the same slopes from the third line. Each takes seconds.
+
+<a id="table-overlap"></a>
+
+## T-1662 · Which coda tables hold the same codas?
+
+[Counts](table-overlap.md) · [output](table-overlap.txt). Needs Python 3.10 or later with NumPy, SciPy and openpyxl. Put the seven tables in one folder `$D` under the names in `FILES`, from
+[S01](../SOURCES.md#s01-dominica-dialogues) (two), [S19A](../SOURCES.md#s19a-retagged-deployment), [S28V](../SOURCES.md#s28v-caribbean-repertoires), [S02](../SOURCES.md#s02-pacific-codas), [S19](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) and [S782M](../SOURCES.md#s782m-mediterranean-dialects). The program checks every checksum.
+
+```sh
+python -I experiments/table_overlap.py "$D"
+```
+
+Expect **7,455** codas shared by S01 history and S28V and **0** left in S19 at the end, and 1,485 codas of Watkins pace, all in S28V. About 20 seconds.
 
 <a id="longer-faster-transfer"></a>
 
@@ -38659,6 +38694,24 @@ fast run length, break and history risk. Three errors compare history,
 +.10 and −.10. The four all-decision errors compare history, warning,
 always add and opposite warning. Switch rows give class, returns
 and denominators at one and three bins.
+
+## Gulf visits
+
+[Result](gulf-visits/README.md) · [S397G](../SOURCES.md#s397g-gulf-click-classes).
+Same ZIP as [Gulf presence](#gulf-presence), checked by hash. Python 3.12 with
+numpy 2.3.5. The scripts import a neighbour, so use `-s -E`, not `-I`.
+
+```sh
+E=experiments/gulf-visits
+"$P" -s -E $E/unlabelled.py "$D/gulf.zip"
+"$P" -s -E $E/labels.py "$D/gulf.zip"
+"$P" -s -E $E/gulf_visits.py "$D/gulf.zip"
+"$P" -s -E $E/power.py "$D/gulf.zip"
+```
+
+A few minutes each. Expect `large 40 visits 63%` and `large 85 visits 64%`, and
+the T-397 counts under four treatments. `unlabelled.py` prints no visit length
+for 2014 to 2017. Do not use `--later` of `gulf_visits.py`: it opens those lengths.
 
 ## Kaikoura tracks
 
@@ -40954,3 +41007,42 @@ python3 -I -B experiments/external_clock_phase.py "$D"
 
 The first invocation runs only synthetic checks. Expect 7 later and 2 May dates with prefix support. The timing prediction loses .017213 and .944806 nats per clock hour respectively. The association program keeps the original weights when splitting paired terms by shared marks. The phase check holds the trained forecast fixed while changing the test clock. Positive mean gain in both panels covers only 9.5848 ms of a 200 ms period. No common offset meets the required size as well.
 
+## W01 on Watkins audio
+
+[Evidence gap](w01-watkins-gap/README.md) · [Gate rule](w01-watkins-gap/GATE.md) · [Inputs](w01-watkins-gap/inputs.sha256) · [Replay script](w01-watkins-gap/replay.sh) · [Second implementation of the counting stage](w01-watkins-gap/check.py) · [Front-end recount](w01-watkins-gap/check_mono.py)
+
+Asks whether the public four-channel [S63W](../SOURCES.md#s63w-watkins-database) audio from Dominica can test [W01](../discoveries/closing.md) against counting, annotator cuts and mixed callers, and checks the time base of those cuts. The S63W terms allow personal and academic use only: keep `$D` outside the checkout and do not repost the audio or the catalogue. [inputs.sha256](w01-watkins-gap/inputs.sha256) gives SHA-256 and URL for 159 files, about 853 MB:
+
+- the catalogue `raw-source.csv` and 157 FLACs of the Internet Archive item `wmmsdb`: the 148 channel cuts of the 37 four-channel groups in [groups.txt](w01-watkins-gap/groups.txt), and 9 Kay-rate cuts for the clock check;
+- the [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv` at `7228c8e`.
+
+Tested with Python 3.10.4, NumPy 2.2.6, SciPy 1.15.3 and soundfile 0.14.0 only, on x86-64 macOS; not on Python 3.11 or newer. `replay.sh` runs every step with at most 3 processes and stops if any of them fails: about 30 min on a 2019 laptop, plus 30–50 min of network time for `--all-headers`. `headers.py` needs the network: it reads the first kilobyte of each FLAC by range request, 682 for Dominica and 15,245 for the whole item. Nothing else is fetched and there are no manual steps. `$O` must be a new or empty folder.
+
+```sh
+D=/path/outside/the/checkout; O=/new/empty/folder
+E=experiments/w01-watkins-gap
+python3.10 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.2.6 scipy==1.15.3 soundfile==0.14.0
+"$D/env/bin/python" -I $E/fetch.py $E/inputs.sha256 "$D"   # every file SHA-256 checked
+PY="$D/env/bin/python" bash $E/replay.sh "$D" "$O" --all-headers
+```
+
+**Input versions.** `fetch.py` keeps a download only if its SHA-256 matches the manifest, and `replay.sh` starts with `fetch.py --check-only`, which stops on a missing or changed file. `headers.py` and `s01_ratio.py` check the catalogue and S01 hashes again. The catalogue has the same SHA-256 as in [#456](four-channel.sha256) and [#459](paired-cut.sha256), and 150 of the 157 FLACs are the same bytes as their pins. The S01 table has the hash in the [shared checksums](inputs.sha256). `wmmsdb` has no versions. If a file there changes, record its new hash separately and keep these.
+
+Expected output in `$O`:
+
+- `fetch.py`: `verified 159/159 (downloaded 0, copied from seed 0, failed 0)`.
+- `selftest.txt`: `self-test rule cases ok | agreement with sep.opening on 20000 random openings: 20000 | on 13 sample-grid boundary cases: 13`.
+- `s01_ratio.txt`: 115 eligible openings on 5 dates; 71 forecasts issued at click 12 or later, 51 of them matched, 49 matched and within two against 30.00; ratio 51/115 = 0.4435.
+- `by_date.csv` and `aggregate.txt`: the table on the result page. `aggregate.txt` gives, per date, the rate of attributed detections and the free share of a 0.37 s span, and ends with `SCORING DATES: clean eligible 1 any-overlap eligible 18 strict 1 dates>=5 0 dates>=1 1 proj matched (clean) 0.4 clean extrapolated to all catalogue minutes at each date's own rate 20.8`. `aggregate_k12.txt`: 2 April 1990 gives 32 eligible and 11 clean at K = 12.
+- `inject.txt`: of 118 injected trains, 58 fully detected; v4 separator 36 intact and 29 clean, first tracker 12 and 9.
+- `ceilings.txt` (estimates, not bounds; the file name is historical): about 25 clean openings on the scoring dates at the 2 April rate, 34 at the 20 March 1984 rate, 40 for a perfect separator with every scoring minute as sparse as 2 April, 12 at each date's own density (27 with 1995 as sparse as 2 April); with the second gate's exploratory 5 ms detector spacing (×21/17, not replayed) about 49 and about 15; the attributed rate of each scoring date relative to 2 April (×3.90 and ×2.76 on 19 and 22 October 1990, ×19.85 in 1995); and 59 separated openings, about 3 of them clean at the scoring dates' clean share, with perfect detection too.
+- `hum_groups.csv`: the hum table on the result page.
+- `humcheck.txt`: 87011001, 87011002 and 93591002 at 60.05 Hz at their header rates (plateau centres, 0.125 Hz resolution), 10.8–18.0 dB at 60 Hz against 1.0–3.8 dB at 80 Hz; 90039002 at 68.87 Hz at its 43,900 Hz header, 90039003 at 62.76 Hz.
+- `headers.txt`: 683 Dominica rows, 682 FLACs read, 0 fetch errors; `HEADER_RATE_WRONG` 90039001 and 90039002, `CAT_RATE_AGGREGATE` 84018007–9; `CAT_DUR_x4/3` 116 of the 122 Kay-rate cuts, 2 more within 15 ms; 12 other length errors.
+- `headers_all.txt`: 15,245 FLACs read, 0 fetch errors; `CAT_DUR_x4/3` 2,243 (2,206 of the 2,476 Kay-rate cuts, by rate on the `Kay-rate cuts` line, plus 37 at 15–30 kHz), 51 near; 73 rate mismatches, each listed with its class: `HEADER_RATE_WRONG` 2 (90039001–2), `CAT_RATE_AGGREGATE` 3 (84018007–9), `CAT_RATE_WRONG` 18, `RATE_AMBIGUOUS` 3 (5802100M, R, S), `RATE_AND_DUR_DIFFER` 47 (tape 64005); the 1,377 4/3 files of at least 1 s give catalogue ÷ file 1.3297–1.3355. The archive is live, so these counts can change if `wmmsdb` changes.
+- `check.txt` ends with `agreement with the main scripts: 8 of 8 dates`, and `check_mono.txt` with `mono agreement with the main scripts: 8 of 8 dates`.
+
+SHA-256 prefixes of the outputs: `by_date.csv` cc66ae0d (byte-identical to the gate's), `by_date_k12.csv` c3b6e185, `aggregate.txt` 91494243, `aggregate_k12.txt` 5ccf3eeb, `inject.txt` daf16f89, `ceilings.txt` 4c41c2ae, `hum_groups.csv` 603cf728, `hum.csv` 68f1f4e4, `humcheck.txt` 3ea72a73, `check.txt` 52e83c48, `check_mono.txt` bae90d2c, `s01_ratio.txt` c6b5005d, `selftest.txt` 5736ad90; `headers.txt` 0b5ee055 and `headers_all.txt` 9d433e39 read the live archive. After internal review, `aggregate*.txt` gained the density lines and a renamed last label, `humcheck.txt` reports plateau centres, `headers*.txt` list every rate mismatch by class, `selftest.txt` adds the boundary cases, and `ceilings.txt` and `check_mono.txt` are new; the other hashes, `by_date*.csv` among them, did not change. `$O/SHA256SUMS` lists every output. The per-group files in `runs/` can differ between runs in a last digit or by one detection; we did not trace why, most likely the order of floating-point sums. No count moved: `by_date.csv` was byte-identical in the gate run, a replay from the original copies and four replays on freshly downloaded files (two downloads; the last two after the fixes from our internal reviews, the last one from an empty folder producing every output listed here). On another CPU or with other wheels, compare the last lines of `aggregate.txt`, `check.txt` and `check_mono.txt` rather than the hashes.
+
+**Rebuilt from source files.** Every Watkins count is recomputed from the original FLACs and catalogue in `$D`, and the S01 ratio from the S01 table; nothing is read from a published summary or from an earlier output. The exception is the per-date catalogue minutes (four-channel and all cuts), which are constants in `aggregate.py`, summed from the catalogue by our scout. The gate's counts came from the same separator, runner, aggregate and injection code before packaging, which changed only how input files are found, usage lines and comments; the replays from files downloaded anew gave the gate's `by_date.csv` byte for byte and its injection totals. The hum table, header classes and projections on the result page come from the packaged `hum.py`, `headers.py` and `ceilings.py` in this replay. `check.py` takes the separator's click labels from `sep.py` and recomputes trains, the W01 opening rule from the text of [closing.md](../discoveries/closing.md), cleanness and the per-date sums by its own code: it checks the counting stage, not the separator. `check_mono.py`, written separately by an internal reviewer (a separate Claude session for the same owner, not independent of us), imports nothing from the folder and recounts the front end (40 kHz read, detector, reference channel, mono trains). The delay-based separation itself is checked only by the injection control.
