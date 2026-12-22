@@ -1,0 +1,190 @@
+"""Bracket every cumulative directional score using integers and fractions."""
+from collections import Counter, defaultdict
+from csv import DictReader
+from fractions import Fraction as F
+from hashlib import sha256
+from itertools import product, takewhile
+from math import isqrt, lcm
+from pathlib import Path
+import sys
+
+
+EARLY = '106a 114b 119b 061b 078a 085a 090b'.split()
+LATE = '091b 097a 100b 115b 133b 134a 103a'.split()
+ALT = {'106a':'106b','119b':'119a','078a':'078c','090b':'090a',
+       '091b':'091a','100b':'100a','133b':'133a'}
+S01 = '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2'
+S19A = '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'
+T = 10**18
+Q = 10**15
+S = T*Q
+H = 3*S//2
+LEVELS = (100,1000,5000,10000,50000)  # microseconds
+
+
+def table(path,pin):
+    if not __debug__ or path.is_symlink() or path.stat().st_size>5000000:
+        raise ValueError('Check flags and path')
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest()!=pin:
+        raise ValueError('Check source')
+    return DictReader(raw.decode().splitlines())
+
+
+def tick(value):
+    v = F(value)*T
+    assert v.denominator==1
+    return v.numerator
+
+
+def timing(a):
+    t = 0
+    marks = []
+    for gap in takewhile(lambda x:x>0,a):
+        t += gap
+        marks.append(t)
+    deadline = T*3//5
+    late = not marks or marks[0]>deadline
+    g = deadline if late else marks[0]
+    waits = tuple(min(H,(marks[i]-g)*Q) if i<len(marks) else H for i in (1,2,3))
+    return g,late,waits
+
+
+def examples(root):
+    sections = defaultdict(set)
+    for r in table(root/'S01/sperm-whale-dialogues.csv',S01):
+        if r['REC'].startswith('sw061b'):
+            sections[tick(r['TsTo'])].add(r['REC'])
+    groups,ids = defaultdict(list),defaultdict(set)
+    restored = 0
+    for i,r in enumerate(table(root/'S19A/retagged.csv',S19A),2):
+        tag,rec = r['Tag'][2:],r['REC']
+        if r['Focal']=='1.0' and r['IDN']!='9999':
+            ids[tag[:3]].add(r['IDN'])
+        start = tick(r['TsTo'])
+        if rec=='sw061b00':
+            rec, = sections[start]
+            restored += 1
+        n = int(r['nClicks'])
+        raw = [tick(r[f'ICI{j}']) for j in range(1,max(5,min(n,41)))]
+        gaps = raw[:n-1]
+        groups[tag,rec].append((start,i,start+sum(gaps),r['Whale'],r['guy_coda_type'],
+                                n,gaps,timing(raw[:4])))
+    assert restored==838
+    bank = defaultdict(list)
+    for (tag,_),seq in groups.items():
+        seen = []
+        for v in sorted(seq):
+            t,role = v[0],v[3]
+            own = [z for z in seen if z[3]==role]
+            seen.append(v)
+            if not own or not 0<t-own[-1][0]<=15*T or max(z[2] for z in own)>t-T//2:
+                continue
+            b = own[-1]
+            a = max((z for z in seen if z[3]!=role and z[4]==b[4] and z[0]>=b[0]
+                     and z[2]<=t-T//2),key=lambda z:(z[2],z[1]),default=None)
+            if not a or (b[5]==a[5] and all(abs(x-y)<T//500 for x,y in zip(b[6],a[6]))):
+                continue
+            g0,late0,o = b[7]
+            g,late,y = v[7]
+            k = 3 if late0 or late else (0 if g*5<g0*4 else 2 if g*4>g0*5 else 1)
+            terms = bracket(o,a[7][2],y,g,g0,k==3) if tag[:3] in {u[:3] for u in LATE} else ()
+            bank[tag].append((b[4],k,v[4]==b[4],terms))
+    return bank,ids
+
+
+def product_limits(a,y,pace):
+    # Independent enclosures of the two differences are conservative.
+    data = [(a-p)*(y-q) for p in pace for q in pace]
+    return min(data),max(data)
+
+
+def ordered(a,y,pace,eps):
+    # With censored entries fixed, enumerate vertices of the ordered wait box.
+    box = [(max(0,t-eps),min(H,t+eps)) if t<H else (H,H) for t in y]
+    cuts = {v for interval in box for v in interval}
+    options = [[v for v in cuts if lo<=v<=hi] for lo,hi in box]
+    votes = [tuple(sum(col) for col in zip(*(product_limits(x,t,p)
+               for x,t,p in zip(a,z,pace)))) for z in product(*options) if z[0]<=z[1]<=z[2]]
+    return tuple(map(max,zip(*votes)))
+
+
+def bracket(o,a,y,g,g0,timeout):
+    n = Q if timeout else isqrt(g*Q**2//g0)
+    m = n+int(not timeout and n*n*g0!=g*Q**2)
+    assert timeout or n*n*g0<=g*Q**2<=m*m*g0
+    pace = [(min(H,u//Q*n),min(H,u//Q*m)) if u<H else (H,H) for u in o]
+    dims = [product_limits(v,t,p) for v,t,p in zip(a,y,pace)]
+    slope = tuple(map(sum,zip(*dims)))
+    lo = sum(max(0,l-x,x-h) for x,(l,h) in zip(a,pace))
+    hi = sum(max(abs(l-x),abs(h-x)) for x,(l,h) in zip(a,pace))
+    # Entries 0..3 are slope and the absolute-magnitude bounds. Three coordinate
+    # intervals and five perturbation intervals follow.
+    return (*slope,lo,hi,*(v for pair in dims for v in pair),
+            *(q for u in LEVELS for q in ordered(a,y,pace,u*(S//1000000))))
+
+
+def fitted(train):
+    stats = Counter()
+    wins = Counter()
+    for kind,k,repeats,_ in train:
+        for index in (None,kind,(kind,k)):
+            stats[index] += 1
+            wins[index] += repeats
+    def p(kind,k):
+        group = kind if stats[kind] else None
+        base = F(wins[group]+1,stats[group]+2)
+        return (wins[kind,k]+5*base)/(stats[kind,k]+5)
+    return p
+
+
+def certify(bank,ids,training,testing,exclude):
+    score = defaultdict(Counter)
+    days = [t for t in testing if bank[t]]
+    den = lcm(*(len(bank[t]) for t in days))
+    for day in days:
+        train = [r for t in training if not exclude or ids[t[:3]].isdisjoint(ids[day[:3]])
+                 for r in bank[t]]
+        p = fitted(train)
+        for kind,k,repeats,terms in bank[day]:
+            weight = den//len(bank[day])
+            tally = score[p(kind,k)]
+            for j,x in enumerate(terms):
+                tally[j] += weight*x
+    size = 3*len(days)*den*S*S
+    margins = []
+    cumulative = Counter()
+    for p in sorted(score,reverse=True):
+        cumulative.update(score[p])
+        lo,hi,a,b = (cumulative[j] for j in range(4))
+        assert lo<=hi<0 and 0<a<=b
+        # Times in seconds. Divide by the common evaluation weights only here.
+        margins.append((F(lo,size),F(hi,size),F(-hi,b*S),F(-lo,a*S),
+                        *(F(cumulative[j],size) for j in range(4,10+len(LEVELS)*2))))
+    best = [min(v) if j in (2,3) else max(v) for j,v in enumerate(zip(*margins))]
+    return best
+
+
+def main(root):
+    bank,ids = examples(root)
+    def variants(tags):
+        return list(product(*[(d,ALT[d]) if d in ALT else (d,) for d in tags]))
+    train,tests = variants(EARLY),variants(LATE)
+    assert [sum(len(bank[d]) for d in tags) for tags in
+            (train[0],tests[0],train[-1],tests[-1])]==[490,110,465,67]
+    for sub in (False,True):
+        panels = [certify(bank,ids,a,b,sub) for a,b in product(train,tests)]
+        assert len(panels)==128
+        print('exclude known wearers',sub)
+        for k,name in enumerate(['full','box seconds','third','fourth','fifth',*LEVELS]):
+            intervals = [(v[2*k],v[2*k+1]) for v in panels]
+            assert all(l<=h for l,h in intervals)
+            print(name,'primary',list(map(float,intervals[0])),
+                  'range',float(min(l for l,h in intervals)),float(max(h for l,h in intervals)),
+                  'positive',sum(l>0 for l,h in intervals),
+                  'uncertain',sum(l<=0<=h and (l or h)!=0 for l,h in intervals))
+    print('All nonempty upper tails strictly negative on original three waits')
+
+
+if __name__=='__main__':
+    main(Path(sys.argv[1]))
