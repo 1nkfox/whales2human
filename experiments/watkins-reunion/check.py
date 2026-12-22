@@ -1,6 +1,6 @@
 """Report reproducibility, separating exact discrete results from rounded numeric comparisons."""
 from pathlib import Path
-import json,sys
+import json,sys,math
 def reduce(primary,energy,control=None,stress=None):
     s={'four_receiver_lengths':list(primary['demultiplexed_sample_counts'].values()),
        'fit_clock':primary['combined_clock_offset_rate'],
@@ -23,18 +23,25 @@ def reduce(primary,energy,control=None,stress=None):
 
 def compare(a,b,p=''):
     if isinstance(a,dict):
+        assert isinstance(b,dict),p
+        allowed_missing={'long_hidden_center','random_controls','clock_uncertainty'} if not p else set()
+        assert set(a).issubset(b) and (set(b)-set(a)).issubset(allowed_missing),(p,set(a)^set(b))
         for k in a: compare(a[k],b[k],p+'/'+k)
     elif isinstance(a,list):
         assert isinstance(b,list) and len(a)==len(b),p
         for i,(x,y) in enumerate(zip(a,b)):compare(x,y,p+'/'+str(i))
     elif type(a) is float:
-        assert abs(a-b)<=1e-4,(p,a,b)
+        assert math.isfinite(a) and abs(a-b)<=1e-4,(p,a,b)
     else:assert a==b,(p,a,b)
 if __name__=="__main__":
     q=list(map(Path,sys.argv[1:]));v=[json.loads(x.read_text()) for x in q]
     assert 2<=len(v)<=4,"pass primary.json energy.json optionally clock-controls.json sensitivity.json"
     out=reduce(*v);exp=json.loads((Path(__file__).parent/'expected.json').read_text())
     compare(out,exp)
+    assert all(x==2342014 for x in out['four_receiver_lengths']) and len(out['four_receiver_lengths'])==4
+    assert len(out['independent_energy_ms'])==4 and len(out['per_setting_disparity_ms'])==3
+    if len(v)>=3: assert 'long_hidden_center' in out and 'random_controls' in out
+    if len(v)==4: assert 'clock_uncertainty' in out
     assert all(out['pre_change_order_all_four_leave_one_outs_per_setting'])
     for scores in out['per_setting_disparity_ms']+out['independent_energy_ms']:
         assert scores[0]>scores[1]>scores[2]>scores[3]>max(scores[6:]) and scores[4:6]==[None,None]

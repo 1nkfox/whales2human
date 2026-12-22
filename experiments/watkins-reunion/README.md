@@ -34,3 +34,5 @@ Quick version: omit `--long-check` in the first two commands and omit `controls.
 4. `stress.py` changes the common clock, reruns peak selection and scoring and compares each candidate clock with the actual early/late sound on each microphone. These are engineering sensitivity checks, not confidence intervals. Poorly fitting clocks can reverse the measured ordering, particularly at the edge of overlapping bars. Report that failure rather than using this calculation on unregistered recordings.
 
 All field descriptions and later reuses are credited in the [result page](../../theories/current/watkins-reunion.md). Nothing in this experiment proves a recipient heard a particular click, assigns an intended addressee, or translates a coda.
+
+[Run report and point of continuation](runs/2026-12-22/REPORT.md).
