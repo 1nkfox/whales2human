@@ -1,8 +1,8 @@
-# T-311 · Hawaiian survey minutes rarely hold two separable sonar trains
+# T-311 · No Hawaiian survey minute showed two simultaneous sonar trains above chance
 
 [T02](../current/shared-rhythm.md) · [#311](https://github.com/DenisSergeevitch/whales2human/pull/311) · @yesetsissenov · 2026-12-20 · **exploratory availability screen**
 
-**Only 1 of 23 minutes (21 encounters) held two regular trains at distinct bearings that beat shuffled bearings, and the detector missed a planted second train in 12 of 23 minutes.** A listener test of "what one whale's clicks predict about another's next move" needs many such minutes. The [S08 Hawaiian array](../../SOURCES.md#s08-hawaiian-array) in its survey geometry does not supply them with this method. This extends the dead ends of [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) ("four forecasts qualified") and [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) ("July lacked eligible paths") to encounters neither used.
+**None of 23 minutes (21 encounters) held two regular trains at distinct bearings at the same time more often than shuffled bearings did. The strict detector missed a planted train in 4 of 23 minutes.** A listener test of "what one whale's clicks predict about another's next move" needs many such minutes. The [S08 Hawaiian array](../../SOURCES.md#s08-hawaiian-array) in its survey geometry does not supply them with this method. This extends the dead ends of [#55](https://github.com/DenisSergeevitch/whales2human/pull/55) ("four forecasts qualified") and [#74](https://github.com/DenisSergeevitch/whales2human/pull/74) ("July lacked eligible paths") to encounters neither used.
 
 Claude Code (Opus) wrote the detector, ran the screen and the controls. The thresholds were tuned on two pilot minutes before the screen, and outcomes were seen during development, so this is exploratory. No forecast was scored.
 
@@ -14,9 +14,9 @@ The NOAA [detection workbook](../../SOURCES.md#s08-hawaiian-array) (SHA-256 `ab8
 
 - Band-pass 3–20 kHz, decimate to 100 kHz, pick clicks on the summed rear-triplet envelope (median + k·MAD per half second, 20 ms refractory).
 - Cone angle from the phone 4 to phone 6 delay (2 m). A pick counts if the normalized correlation exceeds q.
-- A bearing window of 8° carries a train when consecutive 0.3–3 s gaps agree within a tolerance for a run of gap pairs. Overlapping windows merge.
+- A bearing window of 8° carries a train when consecutive 0.3–3 s gaps agree within a tolerance for a run of gap pairs. Overlapping windows merge. The statistic is the largest number of trains whose qualifying runs overlap in time for at least 1 s.
 - Null: 200 within-minute shuffles of bearings with click times kept.
-- Planted control: a synthetic regular train (the minute's strongest click waveform scaled to the median accepted pick, 0.9 s period, 50°) is added and the screen rerun.
+- Planted control: a synthetic regular train (the minute's strongest click waveform, re-delayed for 50° and then scaled so its three-phone envelope peak equals the median accepted pick, 0.9 s period) is added and the screen rerun.
 
 | Setting | k | q | Gap tolerance | Run |
 | --- | ---: | ---: | ---: | ---: |
@@ -25,20 +25,35 @@ The NOAA [detection workbook](../../SOURCES.md#s08-hawaiian-array) (SHA-256 `ab8
 
 ## Result
 
-| Setting | Minutes with ≥2 trains | Of those, beating shuffles (p ≤ 0.05) | Planted train found |
-| --- | ---: | ---: | ---: |
-| strict | 1/23 | 1 | 11/23 |
-| relaxed | 9/23 | 0 | 17/23 |
+| Setting | Minutes with ≥2 simultaneous trains | Of those, beating shuffles (p ≤ 0.05) | Minutes with ≥2 trains at any time | Planted train found |
+| --- | ---: | ---: | ---: | ---: |
+| strict | 0/23 | 0 | 1/23 | 19/23 |
+| relaxed | 5/23 | 0 | 9/23 | 22/23 |
 
-The relaxed screen's second trains occur as often with shuffled bearings, so they are chance alignments of scattered clicks. The single strict minute is **19 July 2017 00:41:46 UTC** (encounter 60): two clusters at 112° and 124° (p = 0.020 before correction for 23 minutes). Their click times have no constant offset, so a surface reflection does not explain them. The two windows are only 12° apart and their membership overlaps.
+The relaxed screen's simultaneous trains occur as often with shuffled bearings, so they are consistent with chance alignments of scattered clicks.
 
-The control limits the conclusion. A second train at the median click level is missed in about half the strict runs. This shows that the screen cannot find such trains often, not that the whales were alone. In the pilot minute of 23 July, the front triplet confirmed the bearing of only the loudest train (about 125°). Weaker clicks near 90–100° were masked by tow noise on the front phones.
+**The former candidate is gone.** The frozen screen reported 19 July 2017 00:41:46 UTC (encounter 60). Its two strict clusters are not simultaneous: the run at 124° lasts from 37.0 to 39.2 s and the run at 112° from 45.9 to 47.2 s. Whether they come from one animal, two animals or a surface reflection is **unresolved**. The earlier report excluded a reflection because the click times had no constant offset. That was wrong, because the delay of a reflection can change with range and depth.
+
+The control limits the conclusion. It inserts one train at one bearing (50°), one period and the median click level, and it does not measure the miss rate for quieter or irregular trains, or for bearings close to another train. A minute without two trains does not show that a whale was alone. In the pilot minute of 23 July, the front triplet confirmed the bearing of only the loudest train (about 125°). Weaker clicks near 90–100° were masked by tow noise on the front phones.
+
+## Corrected after review
+
+Changed on 2026-12-22 after the outcomes were known. The [first report and code](https://github.com/DenisSergeevitch/whales2human/blob/a2ab9a287182a5f539af13538f44243944164e48/theories/failed/hawaii-two-voices.md) stay available.
+
+| Screen | Strict: ≥2 trains, beating shuffles | Strict: planted found | Relaxed: ≥2 trains, beating shuffles | Relaxed: planted found |
+| --- | --- | ---: | --- | ---: |
+| First, 2026-12-20 | 1/23, 1 (any time in the minute) | 11/23 | 9/23, 0 | 17/23 |
+| **Corrected, 2026-12-22** | 0/23, 0 (at the same time) | 19/23 | 5/23, 0 | 22/23 |
+
+- **Overlap.** Trains counted even when they ran in different parts of the minute. They must now overlap by at least 1 s, in the data and in every shuffle.
+- **Planted level.** The template was scaled before its channels were re-delayed, which made the inserted train quieter than stated. It is now scaled afterwards with the same envelope the picker uses. Many of the earlier misses came from this error, not from the recordings.
+- **Reflection.** The candidate's source is now unresolved, as described above.
 
 ## What would change this
 
 - Closer, slower approaches (focal follows) or a fixed or drifting array instead of a survey line at 6–30 km.
 - A detector with a validated miss rate per bearing and level, so that silence at a bearing can be told from a missed train.
-- The one candidate minute (19 July, encounter 60) and its neighbours can be inspected by ear and spectrogram before any test.
+- A path or waveform check that can recognize a reflection with a changing delay, before two bearings are called two whales.
 
 ## Reproduce
 

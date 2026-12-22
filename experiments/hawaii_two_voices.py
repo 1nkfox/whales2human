@@ -5,9 +5,12 @@ Exploratory availability screen. For each six-channel FLAC minute:
 2. bearing (cone angle) from the phone 4 to phone 6 delay; keep picks with normalized correlation > Q;
 3. a bearing cluster carries a "train" if, inside an 8-degree window, consecutive gaps of
    0.3-3 s agree within a tolerance for RUN consecutive gap pairs;
-4. compare the cluster count with 200 within-minute shuffles of bearings (times kept);
-5. planted control: insert a synthetic regular train (real click waveform, 0.9 s period,
-   bearing 50 degrees, level of the median accepted pick) and ask whether a cluster appears there.
+4. the statistic is the largest number of trains, at separate bearings, whose qualifying runs overlap in
+   time for at least OVERLAP seconds (sequential runs do not count);
+5. compare that number with 200 within-minute shuffles of bearings (times kept);
+6. planted control: insert a synthetic regular train (real click waveform, 0.9 s period,
+   bearing 50 degrees, envelope peak scaled to the median accepted pick
+   after the channels are re-delayed) and ask whether a cluster appears there.
 
 Usage: python3 -I experiments/hawaii_two_voices.py DIR [DIR ...] (FLACs listed in hawaii-two-voices.sha256)
 Needs numpy, scipy, soundfile.
@@ -20,7 +23,7 @@ from scipy import signal
 FS0, DEC = 500_000, 5
 FS, C, SPACING = FS0 // DEC, 1500.0, 2.0          # m/s; phones 4 and 6 are 2 m apart
 SETTINGS = {"strict": dict(k=6, q=.6, tol=.2, run=3), "relaxed": dict(k=4, q=.45, tol=.35, run=2)}
-SHUFFLES, PLANT_DEG, PLANT_PERIOD = 200, 50.0, 0.9
+SHUFFLES, PLANT_DEG, PLANT_PERIOD, OVERLAP = 200, 50.0, 0.9, 1.0
 MANIFEST = pathlib.Path(__file__).with_name("hawaii-two-voices.sha256")
 
 
@@ -31,8 +34,12 @@ def load(path):
     return signal.sosfiltfilt(sos, x, axis=0)[::DEC].astype(np.float32)
 
 
+def envelope(y):
+    return signal.convolve(np.abs(signal.hilbert(y, axis=0)).sum(1), np.ones(20) / 20, "same")
+
+
 def picks(y, k, refr=0.02):
-    env = signal.convolve(np.abs(signal.hilbert(y, axis=0)).sum(1), np.ones(20) / 20, "same")
+    env = envelope(y)
     blk = FS // 2; nb = len(env) // blk
     b = env[: nb * blk].reshape(nb, blk); med = np.median(b, 1)
     thr = np.repeat(med + k * 1.4826 * np.median(np.abs(b - med[:, None]), 1), blk)
@@ -69,38 +76,48 @@ def accepted(y, s):
 
 
 def clusters(r, s):
+    """Bearing clusters that carry a train: (centre, [(first, last) time of every qualifying run])."""
     hits = []
     for b0 in range(0, 180, 4):
         t = np.sort(r[(r[:, 1] >= b0) & (r[:, 1] < b0 + 8), 0])
-        g = np.diff(t); best = run = 0
-        for a, b in zip(g[:-1], g[1:]):
+        g = np.diff(t); run, spans = 0, []
+        for i, (a, b) in enumerate(zip(g[:-1], g[1:])):
             run = run + 1 if (.3 <= a <= 3 and abs(b - a) <= s["tol"] * a) else 0
-            best = max(best, run)
-        if best >= s["run"]:
-            hits.append(b0 + 4)
-    centres = []
-    for h in hits:
-        if centres and h - centres[-1][-1] <= 8:
-            centres[-1].append(h)
+            if run >= s["run"]:
+                spans.append((t[i + 1 - run], t[i + 2]))
+        if spans:
+            hits.append((b0 + 4, spans))
+    groups = []
+    for h, spans in hits:
+        if groups and h - groups[-1][0][-1] <= 8:
+            groups[-1][0].append(h); groups[-1][1].extend(spans)
         else:
-            centres.append([h])
-    return [float(np.mean(c)) for c in centres]
+            groups.append(([h], list(spans)))
+    return [(float(np.mean(c)), spans) for c, spans in groups]
+
+
+def simultaneous(cl):
+    """Most clusters with runs in progress together for at least OVERLAP seconds."""
+    if len(cl) < 2:
+        return len(cl)
+    starts = [a for _, spans in cl for a, _ in spans]
+    return max(sum(any(a <= t and b >= t + OVERLAP for a, b in spans) for _, spans in cl) for t in starts) or 1
 
 
 def plant(y, r):
     """Add a regular train at PLANT_DEG built from the minute's strongest accepted click."""
     i = int(r[np.argmax(r[:, 2]), 0] * FS); n = int(.0015 * FS)
     snip = y[i - n: i + n].copy()
-    snip *= np.median(r[:, 2]) / r[:, 2].max()
     f = np.fft.rfftfreq(len(snip), 1 / FS)
     tau = np.cos(np.radians(PLANT_DEG)) / C          # per metre of spacing
     own = np.array([0, 1, 2]) * (SPACING / 2) * tau   # phone 4 waveform, re-delayed for phones 5 and 6
     base = np.fft.rfft(snip[:, 0])
+    train = np.column_stack([np.fft.irfft(base * np.exp(-2j * np.pi * f * d), len(snip)) for d in own])
+    train *= np.median(r[:, 2]) / envelope(np.pad(train, ((n, n), (0, 0)))).max()  # same measure as picks()
     z = y.copy()
     for t in np.arange(0.5, len(y) / FS - 0.5, PLANT_PERIOD):
         k = int(t * FS)
-        for ch in range(3):
-            z[k - n: k + n, ch] += np.fft.irfft(base * np.exp(-2j * np.pi * f * own[ch]), len(snip))
+        z[k - n: k + n] += train
     return z
 
 
@@ -111,15 +128,16 @@ def minute(path):
     rng = np.random.default_rng(20171028)
     res = {"channels": full.shape[1]}
     for name, s in SETTINGS.items():
-        r = accepted(y, s); obs = clusters(r, s)
+        r = accepted(y, s); obs = clusters(r, s); trains = simultaneous(obs)
         null = []
         for _ in range(SHUFFLES):
-            sh = r.copy(); sh[:, 1] = rng.permutation(sh[:, 1]); null.append(len(clusters(sh, s)))
+            sh = r.copy(); sh[:, 1] = rng.permutation(sh[:, 1]); null.append(simultaneous(clusters(sh, s)))
         null = np.array(null)
         pl = clusters(accepted(plant(y, r), s), s) if len(r) else []
-        res[name] = dict(picks=len(r), trains=len(obs), null_mean=null.mean(),
-                         p=(1 + (null >= len(obs)).sum()) / (1 + SHUFFLES),
-                         planted_found=any(abs(c - PLANT_DEG) <= 8 for c in pl))
+        res[name] = dict(picks=len(r), trains=trains, anytime=len(obs), null_mean=null.mean(),
+                         p=(1 + (null >= trains).sum()) / (1 + SHUFFLES),
+                         planted_found=any(abs(c - PLANT_DEG) <= 8 for c, _ in pl),
+                         found=[(c, round(float(min(a for a, _ in v)), 1), round(float(max(b for _, b in v)), 1)) for c, v in obs])
     return res
 
 
@@ -136,7 +154,7 @@ if __name__ == "__main__":
     missing = sorted(set(want) - set(found))
     if missing:
         sys.exit(f"missing {len(missing)} manifest files, e.g. {missing[0]}")
-    print("file | ch | strict picks, trains, shuffled mean, p, planted | relaxed picks, trains, shuffled mean, p, planted")
+    print("file | ch | strict picks, simultaneous trains (at any time), shuffled mean, p, planted | relaxed picks, trains, shuffled mean, p, planted")
     tot = {k: [0, 0, 0] for k in SETTINGS}
     for name in sorted(want):
         h = hashlib.sha256(found[name].read_bytes()).hexdigest()
@@ -144,8 +162,10 @@ if __name__ == "__main__":
             sys.exit(f"hash mismatch {name}")
         r = minute(found[name]); cells = []
         for k in SETTINGS:
-            v = r[k]; cells.append(f"{v['picks']} {v['trains']} {v['null_mean']:.2f} {v['p']:.3f} {'yes' if v['planted_found'] else 'no'}")
+            v = r[k]; cells.append(f"{v['picks']} {v['trains']} ({v['anytime']}) {v['null_mean']:.2f} {v['p']:.3f} {'yes' if v['planted_found'] else 'no'}")
             tot[k][0] += v["trains"] >= 2; tot[k][1] += v["trains"] >= 2 and v["p"] <= .05; tot[k][2] += v["planted_found"]
+        if r["strict"]["anytime"] >= 2:
+            print(f"  strict clusters (bearing, first, last second of runs) {r['strict']['found']}")
         print(f"{name[:19]} | {r['channels']} | " + " | ".join(cells), flush=True)
     for k, (two, sig, pl) in tot.items():
-        print(f"{k}: minutes with >=2 trains {two}/{len(want)}; of those beating shuffles at p<=0.05 {sig}; planted train found {pl}/{len(want)}")
+        print(f"{k}: minutes with >=2 simultaneous trains {two}/{len(want)}; of those beating shuffles at p<=0.05 {sig}; planted train found {pl}/{len(want)}")
