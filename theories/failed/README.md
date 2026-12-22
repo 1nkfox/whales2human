@@ -901,5 +901,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T02 · Gap-size checks](gap-size-checks.md) | Both checks missed the margin | Keep 2016 separate. |
 | [T-178 · A late cue pushes back the listener’s next coda](phase-response.md) | No lengthening on 16 reused dates. Cycles were shorter than the matched null. | Natural perturbations of the caller’s own rhythm on paired tags, with a future-cue control. |
 | [Several voices precede a listener's dive](voice-quorum.md) | 0 of 21 quorum moments were followed by a dive within 2 min (0.67 expected). A failed prediction with low sensitivity; passing needed an observed-to-expected ratio of about 4.5. | Anchor on dives rather than calls; quorum cues fall early in surface intervals. |
+| [A partner's call makes the listener swim](partner-strokes.md) | 32 calls consistent with the partner's pulse interval: no excess stroking beyond the matched situation (p = 0.70), with a design that detected a known response from 10 cues. | Untagged whales' calls preceded more stroking (exploratory, 9 calls, one day). |
+| [Other whales' calls precede more stroking](other-voice-strokes.md) | Frozen confirmation of #106's exploratory signal on 12 new tags: 154 calls, −0.003 per call (p = 0.57); own-call decoy also null. | Exploratory signals from one day need a frozen test elsewhere. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
