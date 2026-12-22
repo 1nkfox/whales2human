@@ -24870,6 +24870,47 @@ also reads `experiments/dive-events.csv`. It prints, in order:
 
 The outputs of the earlier commands are unchanged by this addition. For the caller notes it also reads the sw103a rows' `Whale`, `overlap_pair` and `IPI1`–`IPI40` columns.
 
+## Depth order in the Gulf
+
+[T-673 plan](depth-side-plan.md) · [Report](../theories/failed/depth-side.md).
+Download the [S174G report](../SOURCES.md#s174g-gulf-trio) as
+`$D/3041.pdf` outside the checkout. Both scripts call
+[gulf_ascent.py](gulf_ascent.py) and check the report and image hashes.
+Tested with Python 3.14.6, NumPy 2.5.5, SciPy 1.18.1, Pillow 13.0.0,
+pypdf 7.4.2 and rdata 1.1.0.
+
+```sh
+python3 -IB experiments/depth_side.py "$D/3041.pdf" --details
+python3 -IB experiments/depth_side_check.py "$D/3041.pdf"
+```
+
+Expect 24 decisions, 3/5 upper and 8/19 lower hits for all four
+rules. The independent calculation finds a 12 m minimum margin and
+switches only on the −1 minute repeat, at minutes 775 and 867.
+
+At the original timing, sum the two sides of the `exposure=True` and
+`exposure=False` lines to get 2 + 3 hits out of 10 and 1 + 5 out of 14.
+For the separate check after review, keep the timing and change only
+the T-174 symbol threshold from 31 to 36. The reader verifies SHA-256
+`d63abe59950191c69c88b3d9500b35614ffcc755d3626155e0e7b362204ed8e3`
+for the PDF and
+`9502e0911167d043dd2e4a719bbc9123f0108d2c0b50a43028877f582d7ba528`
+for Figure 5.7.6.
+
+```sh
+python3 -IB - "$D/3041.pdf" <<'PY'
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path("experiments").resolve()))
+from depth_side import extract, gulf, score
+rows, _ = extract(gulf(Path(sys.argv[1]), threshold=36))
+score("strict", rows)
+print([r.minute for r in rows if r.guesses[0] != r.guesses[1]])
+PY
+```
+
+Expect 7 upper and 17 lower decisions, with one switch at minute 867.
+
 ## Pulse rival
 
 [T-634](../theories/failed/pulse-rival.md) tests if the second reference
