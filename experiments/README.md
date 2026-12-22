@@ -2,6 +2,10 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T02 · Pace triangles
+
+[Plan](pace-triangles/plan.md) · [Replay and report](../theories/failed/pace-triangles.md#replay). Expect 2/11 three-date wins and 133 primary context windows.
+
 ## W04 with one endpoint missing
 
 [Results](../theories/failed/w04-first-mark.md) ·
