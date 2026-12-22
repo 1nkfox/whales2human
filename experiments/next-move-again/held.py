@@ -45,8 +45,12 @@ def main():
     (HERE / "frozen-held.json").write_text(json.dumps(W, indent=1) + "\n")
     tags = sorted(k[:9] for k in new if k.startswith("sw"))
     T = [r for r in g.table({t: g.depth(folder, t, new) for t in tags}, g.codas(table, tags)) if len(r["y"])]
+    days = sorted({r["date"] for r in T})                              # again.test walks a set, so its p moves a little from run to run
     for k, name in (("any", "a coda in the last minute"), ("other", "another whale's, the wearer silent for five minutes")):
-        real, null, p, by = g.test(T, W, k, np.random.default_rng(1))
+        rng = np.random.default_rng(1)
+        real = g.score(T, W, k)[0]
+        null = np.array([g.score(T, W, k, {d: rng.choice([-1, 1]) * rng.integers(300, 2401) for d in days})[0] for _ in range(9999)])
+        p = (1 + (null >= real).sum()) / 10000
         print(f"{name}: weight x{np.exp(W[k]['with'][-1]):.2f}, adds {real:+.4f} bits per departure, p {p:.4f}")
     print(f"expected after a coda from rests of the same date and age: {alike(T, 60):.2f} (one-minute steps), {alike(T, 120):.2f} (two minutes)")
 

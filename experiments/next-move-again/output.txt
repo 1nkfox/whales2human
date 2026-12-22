@@ -56,6 +56,6 @@ a coda in the last 120 s before leaving: 0 of 7 rests with codas, by chance 1.5,
 === Correction after the review by @yesetsissenov: weights with the last depth held through the 11 s gap of sw15_091a ===
 
 $ held.py S06 retag.csv
-a coda in the last minute: weight x0.28, adds +0.0046 bits per departure, p 0.2045
-another whale's, the wearer silent for five minutes: weight x0.53, adds -0.0018 bits per departure, p 0.4580
+a coda in the last minute: weight x0.28, adds +0.0046 bits per departure, p 0.2298
+another whale's, the wearer silent for five minutes: weight x0.53, adds -0.0018 bits per departure, p 0.4676
 expected after a coda from rests of the same date and age: 0.63 (one-minute steps), 0.57 (two minutes)

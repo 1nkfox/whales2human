@@ -4,7 +4,7 @@
 **This is no evidence against it either.** The nine whales had a listed coda in only 6 of 48 rests. The forecast expected 0.2 departures right after a coda. None came. Even a true effect as strong as before would have passed this test in about 1% of tries.
 **We promised more than the data could give.** The plan named a power of 54%, measured on the old tags as stand-ins. The new tags hold a fifth of the moments after a coda (88 against 397).
 
-**Corrected after review.** The frozen weights carried an error from T-1577: an 11 s recording gap on one old tag was read as a surfacing. @yesetsissenov [found it](https://github.com/DenisSergeevitch/whales2human/pull/1593#issuecomment-7963055361). With weights fitted again the result is +.0046 bits, p = .20, still not repeated.
+**Corrected after review.** The frozen weights carried an error from T-1577: an 11 s recording gap on one old tag was read as a surfacing. @yesetsissenov [found it](https://github.com/DenisSergeevitch/whales2human/pull/1593#issuecomment-7963055361). With weights fitted again the result is +.0046 bits, p = .23, still not repeated.
 
 @Danikanik · [#1593](https://github.com/DenisSergeevitch/whales2human/pull/1593). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan and frozen weights, public before the download](../../experiments/next-move-again/plan.md)
 · [output](../../experiments/next-move-again/output.txt) · [replay](../../experiments/README.md#next-move-again)
@@ -22,7 +22,7 @@ Depth is S06 (Jacobs et al., CC BY 4.0), codas are S19A (link only). Ten tags we
 
 41 departures, seven dates.
 
-**With the corrected weights,** chosen after the score: any coda x0.28 instead of x0.18, +.0046 bits, p = .20. Another whale's x0.53 instead of x0.45, −.0018 bits, p = .46. No verdict changes. The other checks below use the frozen weights and were not run again.
+**With the corrected weights,** chosen after the score: any coda x0.28 instead of x0.18, +.0046 bits, p = .23. Another whale's x0.53 instead of x0.45, −.0018 bits, p = .47. No verdict changes. The other checks below use the frozen weights and were not run again. The planned scorer draws its slides in an order that Python changes from run to run, so its p-value moves a little (.196 as published, .20 to .21 in four more runs). The correction script does not have this fault.
 
 ## Why these tags cannot answer
 
