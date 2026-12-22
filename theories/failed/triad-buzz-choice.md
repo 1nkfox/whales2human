@@ -22,7 +22,7 @@ count of starts in A's minute.
 Use [S148M](../../SOURCES.md#s148m-norwegian-minute-records) baseline
 minutes from Isojunno and the 2005 field team. Separate wearers and the
 coarse alignment follow [Teloni et al.](../../SOURCES.md#s95t-norway-deployment-clocks)
-and [the clock comparison](shared-foraging.md#correction-to-clock-labels).
+and [the clock comparison](shared-foraging.md#three-clocks-on-one-day).
 The archive starts minus elapsed seconds reproduce all three origins.
 The common two-hour convention difference does not change relative
 alignment. The decision is 60 seconds after A's minute ends. Each peer's
