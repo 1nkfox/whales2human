@@ -23902,6 +23902,28 @@ Expect 108 trains and 62 triples, .4679815 and .4730157 mean errors,
 and seven of 18 dives helped. The script checks the input hashes,
 count lists, two rate calculations, two fits, controls and omissions.
 
+## Ipibudget
+
+[T-773 · A budget of 16 clicks](../theories/current/ipibudget.md) · [plan](ipibudget-plan.md) · [script](ipibudget.py)
+
+[S120](../SOURCES.md#s120-dominica-pulse-intervals) · Mevorach et al. (2025), Project CETI and DSWP. Gero and Mevorach collected the observations. The authors used the CETI detector and manual detection where necessary. Separate workbook terms unclear. No data distributed. Use Python 3.12, NumPy 2.3.5 and openpyxl 3.1.5. Set `D` to a local directory containing the original workbook at `S120/IPI_dataset.xlsx` from commit `547f93d`. SHA-256 `8e54f3e28d422e004c0f9be8ede57bc4be7744584ef63f45cf6561229749927e`. The script verifies the input. No manual choices after download.
+
+```sh
+python3 -I experiments/ipibudget.py "$D/S120/IPI_dataset.xlsx" --details
+```
+
+Expected result. A regular sample reduced phase profile error by 42.39% and 40.76% vs blocks. Coverage survived a disjoint check. Omit `--details` to skip individual date tables.
+
+After review, repeat the spacing comparison with 12,288 splits per file. This command runs only the new comparison.
+
+```sh
+python3 -I experiments/ipibudget.py "$D/S120/IPI_dataset.xlsx" --review --details
+```
+
+Use the same files. The script uses NumPy generators seeded 77312288 for splits and offsets at step six, 77312289 for step eight and 773 for paired date resampling. Expect grid gains of .001788 and .001469 ms (0.94% and 0.83%) against random sampling within strata on 32 held-out marks. Simulation standard errors are .000138 and .000075 ms. With the full 128-mark reference the date intervals remain positive at step six and include zero at the original step eight.
+
+Run the first command above, **without** `--review`, for [@artkruglov’s review](https://github.com/DenisSergeevitch/whales2human/pull/773#pullrequestreview-6448154834). In `reference98` lines, expect grid/block errors of .16490/.28076 ms (16/17 dates favor the grid) and .15444/.25685 ms (33/33). The exception is 2015-03-10. The [additional plan](ipibudget-plan.md#reproduce-the-reviewers-disjoint-reference-at-stride-eight) records the known results as a retrospective comparison. Also verified with Python 3.14.6, NumPy 2.5.5 and openpyxl 3.1.5.
+
 ## T-775 Pace transfer
 
 [Plan](pace-transfer-plan.md) · [Further checks](pace-transfer-check.md) · [Report](../theories/failed/pace-transfer.md)

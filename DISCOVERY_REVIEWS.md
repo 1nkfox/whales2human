@@ -1429,6 +1429,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#996](https://github.com/DenisSergeevitch/whales2human/pull/996). No discovery changed. [T-996](theories/failed/gulf-tag-depth-clock.md) found the best of twelve profile matches on one reused day, but one tag missed the depth limit twice. Fitted offsets cannot establish arrival order.*
 
+*Reviewed 2026-12-21 in [#773](https://github.com/DenisSergeevitch/whales2human/pull/773). No discovery changed. [A budget of 16 clicks](theories/current/ipibudget.md) · The 98-mark check supports broad coverage within known files. At step six exact spacing reduced error by under 1% against random sampling within strata on 32 held-out marks. At step eight with the full profile, both date intervals include zero. No independent source attribution, hearing or listener evidence.*
+
 *Reviewed 2026-12-21 in [#1005](https://github.com/DenisSergeevitch/whales2human/pull/1005). No discovery changed. [Simulated omissions](theories/current/held-marks.md) show position-specific errors. The retagged comparison has no independent S01-free dates.*
 
 *Reviewed 2026-12-21 in [#1014](https://github.com/DenisSergeevitch/whales2human/pull/1014). No discovery changed. [T03 endpoint losses](theories/failed/edge-types.md) missed the five-point criterion. The ordering depends on knowing the original count. Artificial losses cannot measure actual omissions.*
