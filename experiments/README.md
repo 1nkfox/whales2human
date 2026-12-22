@@ -19928,6 +19928,10 @@ python3 -I experiments/tempo_scale.py "$D" --rows
 
 Expect 1,756 typed Pacific pairs on 167 dates and errors 0.25739738, 0.22725129 and 0.20662673. Omit `--rows` for a summary. Row numbers count the CSV header as 1.
 
+## Fifth-click timing without refitting
+
+[T-1422 · Fixed finish](../theories/failed/subdivision.md) · [plans, credits and replay](subdivision/README.md#reproduce) · [Pacific comparison](subdivision/transfer-results.txt). From `experiments/subdivision`, run `python -I transfer.py "$D"` with S01, S28V and S02 inputs. Expect 12 fives over nine Pacific dates, below 30 required. The earlier Caribbean analysis and masked S04 pulse test use `python -I meter.py "$D"`; `python -I check.py "$D" --transfer` checks both timing analyses.
+
 ## Pause anchor
 
 [T-721](../theories/failed/pause-anchor.md) · [plan](pause-anchor-plan.md) · [additional check](pause-anchor-check.md)
@@ -35719,3 +35723,62 @@ P="$D/env/bin/python"; E=experiments/stay-in-step
 
 Up to two minutes each. Expect p 0.0004 with the first start kept and p 0.7648 with the starts after rests kept too, `in step only through shared starts`.
 
+## Gulf presence
+
+[Plan and decisions](gulf-presence-plan.md) · [Results and controls](../theories/failed/gulf-presence.md)
+· [S397G](../SOURCES.md#s397g-gulf-click-classes).
+Python 3.14.8 at the repository root, D an empty external directory.
+The public ZIP is about 680 MB. The script pins XML contents
+because ZIP timestamps change. No extraction to disk needed.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 https://data.griidc.org/download/dataset/2324 -o "$D/gulf.zip"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5
+"$P" -I experiments/gulf_presence.py "$D/gulf.zip" > "$D/dev.log"
+"$P" -I experiments/gulf_presence.py "$D/gulf.zip" --later > "$D/later.log"
+"$P" -I experiments/gulf_presence_check.py "$D/gulf.zip" "$D/dev.log" "$D/later.log"
+grep -v '^trial ' "$D/dev.log" "$D/later.log"
+```
+
+Expect 122,940 and 89,119 decisions, 22 and 5 warnings. The separate
+reader verifies every warning. Trial rows give station, UTC date,
+zero-based five-minute start slot, previous, current and next class
+codes (add 1 fast, 2 middle, 4 slow), previous and current counts,
+fast run length, break and history risk. Three errors compare history,
++.10 and −.10. The four all-decision errors compare history, warning,
+always add and opposite warning. Switch rows give class, returns
+and denominators at one and three bins.
+
+## Kaikoura tracks
+
+[Plan and revisions](kaikoura-tracks-plan.md) · [Results and controls](../theories/failed/kaikoura-tracks.md)
+· [S406K](../SOURCES.md#s406k-kaikoura-array).
+Python 3.14.8 at the repository root with D an empty external
+directory. The main script checks the thesis hash. No hand tracing.
+
+```sh
+mkdir -p "$D"
+curl -fsSL --retry 2 'https://ourarchive.otago.ac.nz/view/pdfCoverPage?instCode=64OTAGO_INST&filePid=13397087190001891&download=true' -o "$D/miller.pdf"
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 pymupdf==2.3 pypdf==7.4.2
+"$P" -I experiments/kaikoura_tracks.py "$D/miller.pdf" > "$D/counts.log"
+"$P" -I experiments/kaikoura_check.py "$D/miller.pdf" "$D/counts.log"
+cat "$D/counts.log"
+```
+
+Expect 6,846 bearings and paired issues at 2740 and 2760 s UTC.
+Error vectors are persistence, own trend, shared, adjusted,
+opposite and recipient decline. Trials give time, direction
+(0 steeper), old and recent centers and counts, outcome, own
+and shared forecasts, black delay matches now and at −300
+and +300 s, grey matches, mirror marks, gap count, donor loss,
+prediction and saved absolute error. Strict applies the −5°
+boundary to all counts, False to cluster selection alone.
+The separate reader checks both and prints Figure 4.7 matches
+at 0, −30, −20, −10, +10, +20 and +30 s. The separate movie
+is unnecessary for scoring. To check its exclusion, inspect
+the first frame date and absence of an audio stream.
