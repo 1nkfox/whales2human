@@ -1,122 +1,154 @@
-# T-746 Later feeding marks did not rank the other whale's slowdown
+# T-95 · More weight on recent buzzes helped one pair and hurt three
 
-**Retire this ranking rule.** Holding the number of buzz-positive
-minutes fixed, the later pattern picked the smaller change in travel
-47 times in 104 comparisons. Giving the four deployments equal weight
-yields **42.45%**, below 50% and the 60% target. Even choosing pairs
-with knowledge of the answers reached at most 43.01% when retaining
-the largest possible number of comparisons.
+**Retire the fixed update.** We predicted the start of a
+feeding buzz on B's tag from the order of earlier buzzes on A's.
+Even choosing the timing weights after seeing the answers cannot
+improve our fixed paired forecast on all four experiments. One pair
+rules out every weighting favoring recent marks. Another rules out
+the reverse.
 
-Matching broad dive phases left large depth differences. Only one of
-175 possible comparisons matched both depths within 100 m and both
-one-minute steps within 10 m. Whether timing helps when both animals
-are closely matched in movement and depth remains open.
+**The comparison matters.** Starting from B's history alone gave
+lower average loss and leaves room for a gain on all four pairs.
+Removing one training animal or either of two individual
+forecast minutes can change what is possible. This is a limit on one family of predictions on existing
+recordings. It cannot tell us whether a whale heard or responded to
+another.
 
-@TeaOwl with Codex · exploratory · [Plan](../../experiments/buzz-recency-plan.md)
-· [Replay](../../experiments/README.md#t-746-buzz-recency)
-· [T01](../current/dive-intention.md)
+[Plan](../../experiments/buzz-recency-plan.md) · [Replay](../../experiments/README.md#feeding-buzz-recency) · [Shared foraging](shared-foraging.md) · [PR #374](https://github.com/DenisSergeevitch/whales2human/pull/374) · @GusevV1987
 
-## What changed from earlier tests?
+## What could B do in the next minute?
 
-[#191](https://github.com/DenisSergeevitch/whales2human/pull/191)
-looked at surface departures and
-[#621](https://github.com/DenisSergeevitch/whales2human/pull/621)
-at ordering on one wearer. After the simultaneous comparison in
-[#739](https://github.com/DenisSergeevitch/whales2human/pull/739)
-we asked whether later feeding activity predicts less vertical travel
-by a submerged companion. A persistent prey patch could sustain
-feeding. Shared dive phase could explain both records.
+The 3S teams identified tagged whales in Norway independently
+of their timing. Wensveen et al. marked rapid terminal clicks
+associated with feeding on the wearer's tag. We used their
+[S160W](../../SOURCES.md#s160w-norway-2019-paired-tags) start
+indicators and motion records and the
+[S164F](../../SOURCES.md#s164f-double-deployments) deployment check.
+A zero means no marked start. A burst already underway need not
+produce a new start. The minute table cannot resolve individual
+pulses, echoes, the travel time to B or whether B heard A.
 
-Use the four 2019 pairs from [T-368](../failed/buzz-direction.md)
-and [Wensveen et al., S160W](../../SOURCES.md#s160w-norway-2019-paired-tags).
-Use distinct wearers, excluding [double deployments](../../SOURCES.md#s164f-double-deployments).
-All deployments were previously examined. No training. Keep overnight
-minutes and both directions together by deployment. Rely on the team's
-attribution of buzz starts to wearers. These flags contain no individual
-pulses for checking echoes, distance or receipt. Zero denotes a recorded
-negative flag. No missing label is treated as silence.
+At B's first depth in each minute, use B's earlier depth, strokes,
+buzz starts and exposure history. Train on 3,499 minutes from
+248b, 250a, 253b and 253c. Both 253b and 253c were on one
+animal. For the paired baseline, add A's ten-minute fraction marked,
+motion and depth relative to B, fitting only on the other three
+experiments. Keep both directions and the whole night together.
+Treat each `datetime` as its minute's start. A's last included
+minute ended 66.2–113.8 s before the decision on the reported
+clocks. No clock was adjusted to improve a score.
 
-## Predict at B's minute boundary
+Of 8,774 recipient minutes, 1,669 were outside the study's baseline
+mask, 252 lacked valid B history and 3,015 lacked a complete eligible
+A window. Of 3,838 scored, 1,142 had a B start. Only 2,175 had
+both marked and unmarked A minutes. The others contribute zero
+difference. These overlapping histories come from four groups on
+six UTC dates. They are dependent. Shared dive stage or prey could
+affect both animals.
 
-Use A's last four fully completed minutes. The latest ends between
-zero and just under 60 seconds before prediction. Compare histories
-with more flagged minutes in the last half (recent) against more
-in the first half (older), within the same ordered pair and total
-flag count. This measures timing at fixed occupied-minute count.
-A positive minute could contain multiple starts.
+## A fixed prediction
 
-Use B depth at least 20 m. Require baseline masks and finite depths
-in both four-minute histories, known history flags and baseline depth
-samples at prediction and one minute later. Future coverage enters
-only retrospective eligibility. Match B's previous flag and both
-vertical directions. Steps within ±20 m are level. For B take depth
-at prediction minus one minute earlier. For A use the start depths
-of the last two completed minutes. Keep times 5–60 minutes apart.
-Minimize mismatch greedily by total absolute depth difference plus
-twice the total absolute signed-step difference, breaking ties by
-recent then older target time. Never reuse a B target within direction.
+Subtract A's ten-minute mean from its newest indicator. Multiply
+by log(1.25) and add the result to B's log odds.
+Compare with no change and the opposite sign. Lower natural-log loss
+is better. Average minutes within each experiment, then weight the
+four experiments equally.
 
-Travel is absolute change between consecutive depth samples in metres.
-Predict that next travel minus previous travel is smaller on the recent
-side. The placebo compares previous travel minus the travel before
-that. It shares a term with the main score and can overlap the cue.
-This is a retrospective ranking of two forecasts made from local
-histories. Finding a counterpart later in the record is not available
-to a live predictor.
+| Experiment and tags | Minutes | Starts | Paired baseline | Recent | Opposite |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 · 241a/b | 1,906 | 521 | .335157 | .335614 | .335466 |
+| 3 · 244a and 245a | 546 | 108 | .411609 | .411796 | .412102 |
+| 8 · 255b/c | 925 | 309 | .346174 | .344110 | .348667 |
+| 9 · 259a/b | 461 | 204 | .399728 | .401411 | .399224 |
+| Equal experiments | 3,838 | 1,142 | **.373167** | .373233 | .373865 |
 
-## Coverage and scores
+The corresponding Brier errors are .125379, .125406 and .125615.
+Omitting one experiment at a time gives log-loss savings from
+−.000776 to +.000473. We required a win against both alternatives
+on every experiment.
 
-Of 8,774 B rows, 3,450 lacked grid coverage, 1,380 failed the baseline
-mask, zero further rows lacked valid measurements, 1,063 were shallow
-and 1,959 had equal half counts. Of 462 recent and 460 older histories,
-714 could not be paired by the greedy rule. The 104 selected comparisons
-include 20 with one flagged minute, eight with two and 76 with three.
-No ties. Direction entries name B and give wins over comparisons.
+## Why changing the weights fails
 
-| Pair | Direction 1 | Direction 2 | Main | Next travel alone | Placebo | Disjoint windows |
-| --- | --- | --- | ---: | ---: | ---: | ---: |
-| 241 | 241a 11/23 | 241b 15/23 | 26/46 | 24/46 | 18/46 | 10/22 |
-| 245 | 244a 4/10 | 245a 2/7 | 6/17 | 10/17 | 10/17 | 4/10 |
-| 255 | 255b 4/10 | 255c 4/6 | 8/16 | 7/16 | 4/16 | 2/7 |
-| 259 | 259a 3/12 | 259b 4/13 | 7/25 | 9/25 | 12/25 | 5/10 |
-| Equal deployments | | | 42.45% | 47.69% | 42.74% | 41.01% |
+Let z(k) be A's fraction marked in its most recent k minutes minus
+the fraction in all ten. Allow any nonnegative combination of
+z(1)…z(9) added to the paired log odds. This covers every set of
+nonincreasing linear weights from newest to oldest that sum to zero.
+To recover such weights, multiply each successive drop by its
+position k and put that much on z(k). Total activity is already in
+the paired baseline. We hold it and the fitted coefficients fixed.
 
-All four cleared ten comparisons. Only 241 exceeded half. The score
-missed the required five-point margin over placebo. Leaving out one
-deployment gave 37.76–47.27%. Disjoint means keeping greedy matches
-in cost order only when neither six-sample B window touches another
-selected window within that direction, including its partner. These
-remain four groups. Repeated minutes cannot support binomial precision.
+For outcome y and baseline probability p, the slope of the saving
+at zero for z(k) is the mean of (y−p)z(k). Here are the two decisive
+rows, multiplied by 10,000. The script prints integer numerators
+using the planned millionth-rounded probabilities.
 
-For B on 241b, recent row 29250 increased travel by 12.72 m while
-older row 29198 reduced it by 9.15 m. Conversely rows 30044 and 30088
-gave −11.16 and +8.41 m. These are original mtab row names.
+| Experiment | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 102.1 | 92.6 | 80.0 | 69.4 | 49.1 | 32.3 | 17.5 | 8.2 | 7.2 |
+| 9 | −49.0 | −92.7 | −22.5 | −4.6 | −11.4 | −14.2 | −1.6 | −1.2 | −4.3 |
 
-## Could another matching rescue the rule?
+**Every slope on 9 is negative. Reversing the signs makes every
+slope on 8 negative.** Any nonzero combination in the corresponding
+direction therefore starts downhill somewhere. Log-loss saving is
+concave in the added log odds, so taking a larger step cannot rescue
+it. Both rows keep their signs without rounding. A direction starting
+uphill everywhere would improve all four at a sufficiently small
+positive step.
 
-[After scoring](../../experiments/buzz-recency-check.md) we joined
-eligible recent and older times as a bipartite graph. Within each
-connected component recursively skip each recent target or use any
-free older neighbor. Keep the largest pair count, then the smallest
-and largest possible wins at that count. Components and directions
-have separate target sets, so these extrema add within deployments.
+## Where that argument stops
 
-| Deployment | Candidate pairs | Maximum retained | Wins at maximum |
-| --- | ---: | ---: | ---: |
-| 241 | 83 | 47 | 19–29 |
-| 245 | 24 | 17 | 5–6 |
-| 255 | 31 | 17 | 7–8 |
-| 259 | 37 | 25 | 5–7 |
+- **B alone.** Mean log loss was .369451, better than the paired
+  baseline. The fixed update gave .368972 but still lost on 3 and 9.
+  In hindsight adding 0.125 times z(4) to B alone reduced loss in
+  all four groups, by .000004 to .001007. Choosing that example on
+  the answers makes it unsuitable as a confirmation.
+- **Different windows.** Moving A back one minute also permits a
+  hindsight gain. The fixed update still lost overall on 3,824
+  minutes (.372520 to .372782). When B was at least 100 m deep after
+  two minutes without a marked start, average loss fell from .454736
+  to .452688 on 1,106 minutes but both common directions still fail
+  the all-four test.
+- **After scoring**, we omitted one target at a time, keeping the
+  forecasts fixed. Only removing 259a at 11:45:23.2 or 13:43:23.2 UTC
+  on 16 September 2019 made a favorable weighting possible. Neither
+  had a marked B start. The update raised probabilities from .730 to
+  .747 and .777 to .792. Removing both wearers' forecasts in a
+  single UTC block made a favorable weighting possible for 2 of 200
+  ten-minute blocks and 2 of 41 hours. None rescued the fixed update.
+- **Also after scoring**, we blended B alone with the paired forecast.
+  Choose the share on the other three experiments, leaving each out
+  in turn during training. This too allows a favorable weighting.
+  Loss before reweighting was .370160.
 
-Equal-weight scores range from 32.75% to 43.01%. This bound applies
-to maximum-size matchings only. A separate local implementation used
-decimal clock arithmetic, rebuilt all 104 greedy decisions and checked
-the extrema by minimum-cost flow on the same records.
+## Does it matter which animals supplied training data?
 
-Median absolute depth mismatches were 190.7 m for A and 243.8 m for
-B. Median signed-step mismatches in absolute value were 21.7 m on
-each. The only close comparison by the additional thresholds above
-was 245a rows 33777 and 33771. Travel changed by +5.36 and −5.96 m
-respectively. It was already selected. For a new test, collect enough
-independent close comparisons with measured sound arrival to separate
-timing from a change in feeding depth.
+Yes. [Vezmenov’s independent check](https://github.com/DenisSergeevitch/whales2human/pull/374#issuecomment-7895336769)
+reproduced the primary losses and proposed dropping each training
+animal. The [3S cruise report, Table 3.11](../../SOURCES.md#s164f-double-deployments)
+links 253b and 253c to the same whale. We repeated the check after
+the initial result. We kept every evaluation minute, fitted
+B's model again after standardizing on the remaining training
+records and refitted the paired comparison in every fold.
+
+Omitting both 253 deployments removes 477 + 902 training minutes,
+leaving 2,120. In experiment 9, the slopes for the newest four,
+seven and eight minutes turn positive. Adding 0.01 times z(7)
+saves 0.00000011, 0.00001020, 0.00001096 and 0.00000108 nats per
+minute in experiments 1, 3, 8 and 9 respectively. These tiny gains
+were found in hindsight. Dropping 248b alone or 250a alone leaves
+all nine slopes on 9 negative. The fixed update still loses on
+1, 3 and 9 in all three refits.
+
+The result concerns monotone, count-preserving adjustments to fixed
+log odds. It leaves delayed peaks, nonlinear effects and a change of
+baseline open. On new simultaneous tags, test the four-minute
+example unchanged against both B alone and a calibrated comparison
+with shared conditions. Check reception and clocks independently.
+
+Codex designed and scored this exploratory check. An independent
+Grok implementation matched both clocks, start flags and baseline
+probabilities for every primary row and the three planned variants,
+12,606 rows including repeated observations. Another check challenged
+the slope argument on constructed examples. These are checks on the
+same recordings. [The first public commit](https://github.com/GusevV1987/whales2human/commit/82a39f0a3f64cf871a13495d313d386c38ca34a4)
+records the plan after local scoring.
