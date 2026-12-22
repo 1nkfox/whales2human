@@ -36607,10 +36607,20 @@ git diff --exit-code experiments/near-join-calls.csv
 
 `near_join_checks.py "$D" --plant` also needs the first 20 minutes of 28 October in `$D/S08C`: `"$P" -I experiments/beat_clicks.py "$D" --only 2017-10-28 --minutes 20 --fetch`.
 
+**The 20 joins in NOAA's original files.** Added in review of [#1437](https://github.com/DenisSergeevitch/whales2human/pull/1437). [This check](near_join_sources.py) needs the `flac` command. `--fetch` gets 44 one-minute files (8.2 GB) into `$D/S08R` and compares them with [beat-clicks.md5](beat-clicks.md5). The second run takes two minutes and rewrites [near-join-sources.csv](near-join-sources.csv) with the same bytes.
+
+```sh
+"$P" -I experiments/near_join_sources.py "$D" --fetch --procs 6
+"$P" -I experiments/near_join_sources.py "$D" --procs 5
+git diff --exit-code experiments/near-join-sources.csv
+```
+
+One row is one call. `offset_s` is its first click, in seconds from the start of `noaa_file`, and `delay_ms` its direction. `redetected` counts the clicks that the detector finds again there. `direct_agree` counts those whose delay is the same, within 0.15 ms, when the two ends of the array are matched on the 500 kHz sound over all possible delays. `direct_match` is the median correlation of that match. Expect `clicks of the 20 joins: 193; found again by the detector: 193; same delay on the original sound: 151`.
+
 **Expected output.**
 - **Calls after the echo rule.** 151, 244, 321 and 330.
 - **Question 1.** 1.19 (0.63 to 2.25), 20 joins and 40 waits; far groups 1.05 (0.81 to 1.35); quotient 1.14 (0.57 to 2.27); without one encounter 1.40, 0.89, 1.78, 1.02; `UNDETERMINED`.
-- **Question 2.** −0.0181 (−0.0326 to −0.0037) over 706 starts; by encounter −0.034, −0.002, −0.037, −0.006; `FAILS`. Far groups −0.0620 ± 0.0191 over 716 starts.
+- **Question 2.** −0.0181 (−0.0326 to −0.0037) over 706 starts; by encounter −0.034, −0.002, −0.037, −0.006. The scorer prints `FAILS`, but the plan counts question 2 only if question 1 succeeds, so there is no verdict. Far groups −0.0620 ± 0.0191 over 716 starts.
 - **Tags.** 1,215 starts, weights 1.003, −0.373, 0.120, −0.162 and 0.174, −0.135. Join over wait 3.58 (1.88 to 6.79); the plan's 6.83 counts three dates twice because S19A spells March in two ways.
 - **Checks.** `--mix`: chance runs 4.2, 2.2, 5.0 and 6.4% of calls. `--plant`: 346 planted calls, 93.4% found, no stray call.
 - **Recount.** The same counts and readings; 1.19 (0.62 to 2.29); −0.0181 (−0.0328 to −0.0035). Moving each caller by 10–30 s leaves 19.3 joins on average, p 0.46.
