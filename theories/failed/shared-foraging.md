@@ -10,6 +10,10 @@ ordinary when allowing all six comparisons.
 
 [Plan, thresholds and challenges](../../experiments/shared-foraging-plan.md) · [analysis](../../experiments/shared_foraging.py) · [replay](../../experiments/README.md#shared-foraging)
 
+[Follow-up on four new 2019 pairs](delayed-buzz.md). The older window
+helped two and hurt two. A recent-error correction on B beat the same
+correction with the donor cue. The original 2005 result follows.
+
 ## Three clocks on one day
 
 [Isojunno et al., S23](../../SOURCES.md#s23-norway-sonar-states)
@@ -188,3 +192,12 @@ probabilities within 0.0000002 and the joint tail.
 Retire this positive update on this day. Test another simultaneous
 deployment with independent clocks, pair distances, movement and
 foraging marks before drawing conclusions about coordination.
+
+## Which deployments have already been used?
+
+The [Norway audit](../../experiments/norway-overlap.md) groups 14 PRs by deployment
+and checks the [delayed forecast](delayed-buzz.md) against the
+[depth forecast](https://github.com/DenisSergeevitch/whales2human/pull/163).
+Both used the same four 2019 pairs. Of 1,737 recipient minutes in the
+depth study, 1,606 were also scored for a buzz. Keep both outcomes
+with their original deployment when reserving new observations.
