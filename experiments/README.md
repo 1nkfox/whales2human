@@ -34068,3 +34068,19 @@ P="$D/env/bin/python"; E=experiments/click-maker
 
 Under a minute each. Expect 45 of 50 stretches named, the named maker first in 100.0%, p .0001, and 0 of 9 named on the double-tagged whale.
 The last block of the output also needs `silence_or_schedule.py` of [#1328](https://github.com/DenisSergeevitch/whales2human/pull/1328) and its inputs: add that script's folder, next to a copy of `companion-stop`, as a second argument to `apply.py`.
+
+## Range and step
+
+[Result](../theories/failed/range-and-step.md) · [Plan](range-and-step/plan.md) · [Expected output](range-and-step/output.txt).
+Needs `clall.txt` of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) ([how to get it](#depth-at-click-times)) and `Supplementary_data.Rdata` of S160W ([link](#dive-rhythm)) in one directory `D` outside the checkout.
+Both SHA-256 sums are checked. Python 3.12.16 with numpy 2.2.6, rdata 0.11.2 and pandas 2.2.3. No script prints a click time.
+
+```sh
+P="$D/env/bin/python"; E=experiments/range-and-step
+"$P" -I $E/range_and_step.py "$D" --plan
+"$P" -I $E/range_and_step.py "$D"
+"$P" -I $E/checks.py "$D"
+"$P" -I $E/recount.py "$D"
+```
+
+Under a minute each. Expect Spearman -0.12, p 0.296, `no such link shown`, and a change of range of at least 2038 m. The recount reads depth at slightly different moments and gives -0.11, p 0.333.
