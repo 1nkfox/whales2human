@@ -719,3 +719,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#599](https://github.com/DenisSergeevitch/whales2human/pull/599). No discovery changed. [T-599 Vertical speed matching](theories/failed/pace-adjustment.md) lost to the mean rotation within directed pairs.*
 
+*Reviewed 2026-12-21 in [#603](https://github.com/DenisSergeevitch/whales2human/pull/603). No discovery changed. [Click permutation](theories/failed/click-permutation.md) recovered 2 of 19 whole four-click orders on two receivers. Both hits are compatible with uniform ordering. The review check shows low power and sensitivity to snippet offsets. This tests measurement consistency on one day and provides no new caller or recipient evidence.*
+
