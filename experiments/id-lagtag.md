@@ -21,7 +21,9 @@ October 31 and November 5, 2019. The corresponding most frequent
 early seed got 20, 46 and 65 right. All three methods beat that
 baseline after each day omission. Ties use the smaller local ID.
 Cycling preserves the exact accepted set. Shifting does not.
-An independent implementation reproduced the pooled daily counts.
+The 0.5 s shift accepted 37/122 pooled outsiders among 124 calls
+on 408 marks. With dense and sparse input the corresponding counts
+were 52/122 and 40/122. See the [day breakdown](id-lagtag-check.txt).
 
 Only 19 windows across five files in the 14 transfer pairs qualified.
 No screen window qualified. Tracks repeat within files and November
@@ -76,11 +78,11 @@ id_lagtag.py with id_lagtag_gate.py and compare to id-lagtag-veto.txt.
 
 ## Removing the answer
 
-An independent calculation reproduced the pooled spectral veto and
-daily baseline counts. On removing the correct seed and recomputing
+On removing the correct seed and recomputing
 both choices for every represented mark, pooled calls fell from
 33/286 without veto to 8/286 with it, dense from 166 to 51 and sparse
-from 37 to 5. All remaining calls are wrong. This changes choice set
+from 37 to 5. All remaining calls are wrong. **Dense input failed
+the masked 5% limit even with the veto (51/286, 17.8%).** This changes choice set
 size and tests rejection, not detection of a genuinely new whale.
 
 With just one eligible seed before any masking, other transfer
@@ -112,8 +114,7 @@ limited support for rejection. The answers represent eight local
 file-track combinations. In an additional mask check the wrong
 seed was accepted 4/99 times with veto and 6/99 without.
 Singleton veto results were 311/324 with 501 represented and
-460 outside. An independent calculation reproduced the multi-seed
-results and checked file hashes and eligibility. No positive
+460 outside. No positive
 human species flag is available for this extension. Neither
 perfect agreement on 39 calls nor zero errors on 25 outsiders
 establishes reliable identification.
@@ -129,4 +130,40 @@ paths and environment, use the fixed extra geometry without fitting
 for mode in fetch first second score; do
   python3 -IB experiments/id_lagtag_extension.py ../research-id-twoarrays/experiments ../research-id-relink/experiments ../inputs "$mode"
 done
+```
+
+## Audit without recordings
+
+[Derived observations](id-lagtag-windows.jsonl) cover all 19 transfer
+and eight automatic-only competing windows. The [standard-library
+checker](id_lagtag_check.py) rebuilds the early links from the marks,
+checks the recorded spectral choices and recomputes timing, shift,
+cycle, veto and masked decisions. Compare with [daily totals](id-lagtag-check.txt).
+
+```sh
+python3 -IB experiments/id_lagtag_check.py | diff -u experiments/id-lagtag-check.txt -
+```
+
+Each JSON line identifies the file pair and zero-based 20 s block.
+Times are seconds relative to that block. Subtract the recorded
+offset from AMAR705 file times before subtracting 20 times the block
+index. All times in the table already include these corrections.
+
+- `early` gives AMAR384 track and [2,7) marks. `receiver` gives AMAR705
+  track and marks throughout the block. Only marks before 10 s enter
+  the links. Transfer rows also give unlabelled dense and sparse peaks.
+- `seeds` gives AMAR384 track, AMAR705 partner, signed delay in ms,
+  anchor count and spectral radius, ordered by AMAR384 track ID.
+- `queries` gives [12.02,16) mark time, AMAR384 track, nearest
+  spectral track, inside-radius flag and spectral distances in seed
+  order. Masking removes the true seed before both choices.
+
+The checker starts at the selected windows and supplied distances.
+It cannot verify source labels, recover missing windows or validate
+spectral extraction. To rebuild the table from both sets of caches
+and AMAR384 audio, use the same environment as the full replay.
+
+```sh
+python3 -IB experiments/id_lagtag_export.py ../research-id-twoarrays/experiments ../research-id-relink/experiments ../inputs > ../inputs/lagtag-windows.jsonl
+cmp ../inputs/lagtag-windows.jsonl experiments/id-lagtag-windows.jsonl
 ```
