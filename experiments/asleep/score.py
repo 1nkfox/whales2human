@@ -17,7 +17,7 @@ spec.loader.exec_module(rest)
 folder = sys.argv[1]
 rng = np.random.default_rng(1)
 # seconds of the first tag = seconds of the second + offset
-CLOCK = {("sw090a", "sw090b"): 1449.7, ("sw100a", "sw100b"): 2751.0, ("sw078a", "sw078b"): 1283.0}
+CLOCK = {("sw090a", "sw090b"): 1449.7, ("sw100a", "sw100b"): 2751.0, ("sw078a", "sw078b"): 1224.22}
 NEAR = 30
 
 

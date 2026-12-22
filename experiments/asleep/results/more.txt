@@ -13,9 +13,9 @@ sw100a and sw100b
   calls listed on sw100b: 30 min before the first rest 0, during its rest dives 0, between them 48, 30 min after the last 73
       last call before 43 min, first call after 15 min, the series lasts 244 min
 sw078a and sw078b
-  rest  dives of sw078a  3: partner leaves within 30 s  1 (moved 0.1), median distance 70 s; partner is back within 30 s  0, median 501 s
-  other dives of sw078a  3: partner leaves within 30 s  0 (moved 0.2), median distance 102 s; partner is back within 30 s  0, median 89 s
-  deep  dives of sw078a  3: partner leaves within 30 s  1 (moved 0.0), median distance 1575 s; partner is back within 30 s  0, median 1594 s
+  rest  dives of sw078a  3: partner leaves within 30 s  1 (moved 0.1), median distance 69 s; partner is back within 30 s  0, median 442 s
+  other dives of sw078a  4: partner leaves within 30 s  1 (moved 0.3), median distance 78 s; partner is back within 30 s  0, median 52 s
+  deep  dives of sw078a  3: partner leaves within 30 s  0 (moved 0.0), median distance 1516 s; partner is back within 30 s  0, median 1565 s
   calls listed on sw078a: 30 min before the first rest 71, during its rest dives 0, between them 55, 30 min after the last 0
   calls listed on sw078b: 30 min before the first rest 5, during its rest dives 0, between them 0, 30 min after the last 0
-      last call before 13 min, first call after 55 min, the series lasts 107 min
+      last call before 14 min, first call after 55 min, the series lasts 106 min

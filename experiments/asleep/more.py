@@ -13,7 +13,7 @@ spec = importlib.util.spec_from_file_location("rest", pathlib.Path(__file__).wit
 rest = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rest)
 folder, table = sys.argv[1], pd.read_csv(sys.argv[2])
-PAIRS = {("sw090a", "sw090b"): 1449.7, ("sw100a", "sw100b"): 2751.0, ("sw078a", "sw078b"): 1283.0}
+PAIRS = {("sw090a", "sw090b"): 1449.7, ("sw100a", "sw100b"): 2751.0, ("sw078a", "sw078b"): 1224.22}
 
 
 def dives(tag):

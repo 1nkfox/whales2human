@@ -9,7 +9,7 @@ sw100a and sw100b: both ran 5.1 h, rest dives 5 and 4, shaking against other sha
    sw100b: error of its next rest dive, from its own cycle 180 s, from the partner's start 25 s
    in step within 30 s: 3, with the partner's cycles reordered 2.3, as good in 2 of 6 orders
 sw078a and sw078b: both ran 5.3 h, rest dives 3 and 3, shaking against other shallow time 0.27 and 0.39
-   leaves the surface, partner minus whale: [1618, -10, 199] s
+   leaves the surface, partner minus whale: [1559, -69, 140] s
 sw078a and sw078c: both ran 11.4 h, rest dives 3 and 0, shaking against other shallow time 0.27 and nan
 sw114a and sw114b: both ran 10.2 h, rest dives 1 and 0, shaking against other shallow time 0.52 and nan
 sw106a and sw106b: both ran 5.6 h, rest dives 0 and 1, shaking against other shallow time nan and 0.30
