@@ -1,6 +1,6 @@
 # T-1512 · When does silence in a tag table mean silence?
 
-**Only inside an exchange that was annotated on that tag.** There, at 2 to 200 m and for a whale close by, even a call that overlaps the wearer's own is listed: 30 of 30. So in such exchanges the scarcity of overlapping calls is not made by the wearer's clicks hiding them. Away from listed calls an empty table says nothing, at any depth.
+**Only inside an exchange that was annotated on that tag.** There, at 2 to 200 m and for a whale close by, even a call that overlaps the wearer's own is listed: 30 of 30. These are 15 overlaps in four short runs, each seen from both tags. So in such exchanges the scarcity of overlapping calls is not made by the wearer's clicks hiding them. Away from listed calls an empty table says nothing, at any depth.
 
 2026-12-22 · exploratory · @boris-timofeenko · [#1512](https://github.com/DenisSergeevitch/whales2human/pull/1512) · [Plan](../../experiments/covered/plan.md) frozen in [b2a023b](https://github.com/boris-timofeenko/whales2human/commit/b2a023b2337806594be422e4b01b9e9d9e50272c) before any listed or missing call was compared with the wearer's calls · [Output and commands](../../experiments/covered/README.md)
 
@@ -16,7 +16,7 @@ Whales seldom start a call while another one calls or just after ([T-465](own-cy
 
 The pairs of tags entered this test because they already share five calls or more. Some agreement is therefore built in, and the result holds for *jointly annotated exchanges of close whales* only.
 
-The planned test asked for the same number of clicks. The difference is −4 points (−13 to +5), one-sided p = .35, on three dates. By the plan, a loss of 20 points is excluded, so **overlaps are listed well**. With 30 of 30, the share listed is at least 88% (95% interval, if calls were independent).
+The planned test asked for the same number of clicks. The difference is −4 points, one-sided p = .35, on three dates. The first interval, −13 to +5, treated calls as separate trials. They are not. The 30 calls are **15 overlaps, each counted from both tags**: three on 090, nine in two runs on 091 and three on 119. Drawing whole runs of calls gives −16 to +5 points if calls less than 5 s apart stay together, and −14 to +4 with 60 s ([runs.py](../../experiments/covered/runs.py), after [review](https://github.com/DenisSergeevitch/whales2human/pull/1512)). A loss of 20 points stays outside. With 15 of 15 overlaps the share listed is at least 78% (95%, if overlaps were independent).
 
 A second program with its own clock finds 26 of 26 overlapping calls and 155 of 155 others on the same three dates. A fourth pair in it, 078a and 078b, has no reliable clock and is not used.
 
@@ -57,13 +57,13 @@ All 22 tags of 2014 to 2016. *Worn* is the time between the first and the last m
 
 ## What to do with it
 
-- Inside an annotated exchange at 2 to 200 m, turn-taking and overlap can be studied without fear that overlapped calls of a nearby whale are lost.
+- Inside an annotated exchange at 2 to 200 m, calls of a nearby whale that start **almost together** with the wearer's are not lost. In all 15 overlaps the two calls start within 0.40 s of each other. For later starts there is only a hint, looked at afterwards: of the calls of other whales that overlap and start more than 0.5 s apart, 16 of 16 are listed.
 - "No call was heard" needs listed calls of the same tag close by, before and after. Depth alone does not make a silence safe.
 - A comparison of calls with random moments of a whole recording compares annotated minutes with hours that may never have been annotated. Draw the random moments from the same exchanges.
 
 ## Limits
 
-- Three dates, and one of them, 091, gives 18 of the 30 overlapping calls. [T-208](own-tag-reply.md) found that its two tags cannot be told apart from one source. Without 091 it is 12 of 12, which allows a loss of up to a quarter.
+- Three dates, and one of them, 091, gives 9 of the 15 overlaps. [T-208](own-tag-reply.md) found that its two tags cannot be told apart from one source. Without 091 it is 6 of 6 overlaps, which allows a loss of almost half.
 - The two whales were close. Faint calls of distant whales under the wearer's clicks were not tested.
 - One team listed both tags. If one table was filled in with the help of the other, the agreement is too good. That the same tables miss most calls at the surface speaks against it.
 - Tables were compared, not sound.

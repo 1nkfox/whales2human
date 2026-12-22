@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-1512 · When silence in a tag table means silence](covered-calls.md) | In exchanges annotated on both tags, calls of a close whale that overlap the wearer's own are listed (30 of 30). Away from listed calls an empty table says nothing, at any depth: annotation is often missing. |
+| [T-1512 · When silence in a tag table means silence](covered-calls.md) | In exchanges annotated on both tags, calls of a close whale that overlap the wearer's own are listed (30 of 30, 15 overlaps in four runs, starts within 0.4 s). Away from listed calls an empty table says nothing, at any depth: annotation is often missing. |
 | [T01 · Buzz start versus carryover](buzz-start-or-carry.md) | One matched comparison on each of three reused deployment groups. Seek more paired bouts with comparable buzz time and independently measured arrivals. |
 | [T-1546 · Joint departures after tagging](after-tagging.md) | From hour 3 after tagging, companions left the surface within a minute of each other 6 times against 0.8 by chance (p = .0009), as often as in the first three hours. | Test a day after tagging, or with a log of the boat. |
 | [T02 · Crop boundaries](margin-count.md) | Test counting without crop information on a fresh continuous recording. |
