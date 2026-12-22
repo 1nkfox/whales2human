@@ -25021,3 +25021,21 @@ The new TSV gives S19A lines (header = 1), zero-based 10 Hz anchors,
 cue, observed log measure, three forecasts and per-pair gain. Negative
 values in the gain column indicate larger squared error after adding
 the flag. No raw data or per-case outcomes are distributed.
+
+## T-1103
+
+[Partner bearing](../theories/failed/partner-bearing.md) · [Plan](partner-bearing-plan.md) · [Code](partner_bearing.py)
+
+Download the [S272S thesis](../SOURCES.md#s272s-duet-transitions) outside the checkout.
+The script checks its SHA-256, then extracts Table 8.1 from PDF page 179.
+Use Python 3.12 and pypdf 5.6.1. Set `D` to the input directory.
+
+```sh
+python -I experiments/partner_bearing.py "$D/schulz.pdf"
+```
+
+The two sessions have 14 and 8 marks, none scorable for recipient choice.
+Verify the manual read-offs in the script against Figs. 8.3, 9.4 and 9.6
+(PDF pages 183, 202 and 204) and the second pair on page 184.
+Expect offsets 12.3° and 173.8° with a 16.69° bearing stress.
+These are reused session views, with no unexamined test set.

@@ -818,6 +818,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#672](https://github.com/DenisSergeevitch/whales2human/pull/672) | [T-672](theories/current/midpoint.md) | Reuse [Assayag et al. S19A](#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. [Sharma et al. S01](#s01-dominica-dialogues) for exact REC, onset and role checks. No source data redistributed. |
 | 2026-12-21 | @weals-theater · [#691](https://github.com/DenisSergeevitch/whales2human/pull/691) | [T-691](theories/current/pivot-stress.md) | Reuse [Hersh et al. S02 v2](#s02-pacific-codas) dates and click intervals. Perturb one interior click, then rebuild W01 eligibility, issuance and peer comparisons. No data redistributed. |
 | 2026-12-21 | @weals-theater · [#704](https://github.com/DenisSergeevitch/whales2human/pull/704) | [T-704](theories/current/sensor-loss.md) | Reuse [Zaffina et al. S704C](#s704c-ceti-coverage) for the unit coverage audit. No source files included. |
+| 2026-12-22 | @AlexVolkov31 · [#1103](https://github.com/DenisSergeevitch/whales2human/pull/1103) | [T-1103](theories/failed/partner-bearing.md) | [S272S](#s272s-duet-transitions) · Table 8.1 marker and timing audit. Figs. 8.3–4 and 9.4–6 for positions, course and bearing checks on the 2004 Sargasso array. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -2820,6 +2821,14 @@ rules](experiments/README.md#other-recordings) and
 [existing audio inventory](experiments/early-audio.sha256).
 See the [plan](experiments/duet-history-plan.md) for role, timing,
 pulse and waveform checks. No redistribution.
+
+[T-1103](theories/failed/partner-bearing.md) uses the Sargasso Sea field
+team's 2004 four-receiver array in the same thesis. Table 8.1 (p. 160)
+supplies times, pulse intervals and localization uncertainty for sessions
+051403 and 061703. Read relative positions in Figures 8.3–4 (pp. 164–165)
+and estimated orientations in Figures 9.4–6 (pp. 183–185). Compute angles
+to the other source. Credit Schulz and the field team for the recordings,
+synchronization and localization. No source graphics or raw audio included.
 
 ## PR14 Opening match
 
