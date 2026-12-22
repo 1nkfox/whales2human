@@ -8,6 +8,8 @@ evidence, and the frozen scorer counted both. This script finds those groups,
 rescores every way of keeping one view per group with the frozen instrument,
 and prints two things the first report left out: the result without the
 largest exchange, and the effect of the role filter the scorer applied.
+After the maintainer's review it also prints both corrections together:
+one view per exchange with every role counted, as the plan is worded.
 
 Plan and page: experiments/sync-buildup-plan.md, theories/failed/sync-buildup.md
 """
@@ -59,10 +61,10 @@ def duplicate_groups(exchanges, eligible):
     return groups
 
 
-def summary(rows, pooled):
+def summary(rows, pooled, seed=sb.SEED):
     values = [r["d"] for r in rows]
     mean = sum(values) / len(values)
-    p = sb.sign_flip(values)
+    p = sb.sign_flip(values, seed)
     halves = {}
     for name in ("early", "late"):
         obs, null = pooled[name]
@@ -83,6 +85,27 @@ def summary(rows, pooled):
     else:
         reading = "other"
     return mean, p, halves, negative, len(dates), reading
+
+
+def combined(exchanges, groups, seeds):
+    """One view per exchange AND every role counted, as the plan is worded.
+    Added after the maintainer's review of PR #1002."""
+    keep = sb.keep_active
+    sb.keep_active = sb.as_streams
+    out = {}
+    try:
+        for seed in seeds:
+            found = []
+            for choice in itertools.product((0, 1), repeat=len(groups)):
+                drop = {g[c] for g, c in zip(groups, choice)}
+                kept = {k: v for k, v in exchanges.items() if k not in drop}
+                rows, _, pooled = sb.score(kept, 0.5, seed)
+                rest = [r["d"] for r in rows if r["date"] != sb.LARGEST_DATE]
+                found.append(summary(rows, pooled, seed) + (len(rows), sum(rest) / len(rest)))
+            out[seed] = found
+    finally:
+        sb.keep_active = keep
+    return out
 
 
 def main() -> int:
@@ -148,6 +171,22 @@ def main() -> int:
           f"p {pv2:.4f}, {neg2} of {n_dates} dates negative, reading {reading2}")
     print(f"   as scored (roles with under {sb.MIN_ROLE_CODAS} codas in a half dropped): "
           f"early {halves['early'][0]} late {halves['late'][0]}, mean D {mean:+.3f}, p {p:.4f}")
+
+    print("\n   Both corrections together: one view per exchange and every role counted")
+    for seed, found in combined(exchanges, groups, (sb.SEED, sb.SEED + 1, sb.SEED + 2)).items():
+        means, ps = [x[0] for x in found], [x[1] for x in found]
+        early, late = [x[2]["early"] for x in found], [x[2]["late"] for x in found]
+        rests = [x[7] for x in found]
+        print(f"   seed {seed}: {found[0][6]} exchanges, early {min(e[0] for e in early)}-"
+              f"{max(e[0] for e in early)} late {min(e[0] for e in late)}-{max(e[0] for e in late)}, "
+              f"mean D {min(means):+.3f} to {max(means):+.3f}, p {min(ps):.4f} to {max(ps):.4f}, "
+              f"without {sb.LARGEST_DATE} {min(rests):+.3f} to {max(rests):+.3f}")
+        print("      dates with a negative mean: " + ", ".join(
+            f"{k} of {found[0][4]} in {v}" for k, v in sorted(Counter(x[3] for x in found).items()))
+            + "; readings: " + ", ".join(
+            f"{k} {v}" for k, v in sorted(Counter(x[5] for x in found).items())))
+    print("   The plan as worded (every role) reads decay; the scorer as run (sparse roles\n"
+          "   dropped) reads standing. The early-late difference is unresolved.")
 
     print("\n5. Exclusion counts depend on the order of the two checks")
     def reasons(codas, sparse_first):

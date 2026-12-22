@@ -2,7 +2,7 @@
 
 **No. The prediction failed.** If voices align because they entrain to each other, alignment should be weaker early in an exchange than late. It was not: cross-voice onsets within half a second ran at **1.93 times** the rate their rhythms explain in the first half and **1.66 times** in the second.
 
-**Corrected after review: the opposite pattern is not established either.** The first report counted 39 recordings, and the frozen rule read them as *decay*. Four of those 39 are the same exchange heard on a second tag. With one view per exchange, 35 remain, the difference is no longer significant (p = 0.07 to 0.10), and the frozen rule reads **standing**: an excess in both halves and no reliable difference between them. [What changed](#correction-after-review).
+**Corrected after two reviews: the difference between the halves is unresolved.** The first report counted 39 recordings, and the frozen rule read them as *decay*. Four of those 39 are the same exchange heard on a second tag. With one view per exchange, 35 remain, and the reading then depends on a filter that the scorer applied and the plan did not contain. As the plan is worded, with every role counted, the rule reads **decay** (mean D −0.18 to −0.21, p = 0.018 to 0.039). As the scorer ran, with sparse roles dropped, it reads **standing** (p = 0.07 to 0.10). This is no reason to claim decay: it rests on one date, one window and the start of the annotation. [What changed](#correction-after-review).
 
 What does hold in both halves is the co-onset excess itself, which [#902](https://github.com/DenisSergeevitch/whales2human/pull/902) reported on another annotation of these recordings.
 
@@ -37,7 +37,7 @@ Mean D = **−0.195** over 39 exchanges; 15 positive, 24 not; sign-flip p = **0.
 | 2015-03-26 | 8 | −0.127 |
 | 2015-03-31 | 10 | −0.473 |
 
-Five of seven dates are negative, and without 2015-03-02 the mean is −0.334 (p = 0.0005). Those are the three conditions the plan set for *decay*, so that was the frozen reading on 39 views; with one view per exchange it is *standing* ([correction](#correction-after-review)). **Build-up, the prediction under test, is rejected**: it needed a positive mean and got a negative one.
+Five of seven dates are negative, and without 2015-03-02 the mean is −0.334 (p = 0.0005). Those are the three conditions the plan set for *decay*, so that was the frozen reading on 39 views; with one view per exchange the reading depends on the role filter ([correction](#correction-after-review)). **Build-up, the prediction under test, is rejected**: it needed a positive mean and got a negative one.
 
 ## Correction after review
 
@@ -57,9 +57,12 @@ All eight views are negative, so each of these exchanges voted twice for decay. 
 | | Exchanges | Mean D | Sign-flip p | Early, late co-onsets | Reading |
 | --- | ---: | ---: | ---: | ---: | --- |
 | First report, both views | 39 | −0.195 | 0.030 | 232, 180 | decay |
-| **One view per exchange, all 16 choices** | **35** | **−0.158 to −0.175** | **0.072 to 0.097** | **216, 173–174** | **standing, 16 of 16** |
+| One view per exchange, scorer as run (sparse roles dropped), all 16 choices | 35 | −0.158 to −0.175 | 0.072 to 0.097 | 216, 173–174 | standing, 16 of 16 |
+| **One view per exchange, plan as worded (every role counted), all 16 choices, three seeds** | **35** | **−0.176 to −0.208** | **0.018 to 0.039** | **221, 180** | **decay, 16 of 16 for each seed** |
 
-Both halves stay above their null (97.5% values 149–153 and 131–132), and five of seven dates stay negative. Build-up is rejected either way.
+Both halves stay above their null in the filtered run (97.5% values 149–153 and 131–132), and five of seven dates stay negative in both. Build-up is rejected either way.
+
+**The two corrections had not been applied together.** The first version of this correction scored the plan's wording only on the 39 views that still held duplicates, and called the filtered result "the frozen reading". The [maintainer's review](https://github.com/DenisSergeevitch/whales2human/pull/1002#pullrequestreview-6453524378) recounted both together and found decay in all 16 choices. My recount agrees: 35 exchanges, 221 early and 180 late co-onsets, five of seven dates negative, and a mean of −0.28 to −0.32 without 2015-03-02, for seeds 1002, 1003 and 1004. So the plan as written reads decay, the filtered scorer reads standing, and the difference between the halves is unresolved. The cautions below are unchanged and still argue against claiming decay.
 
 **A statistic the plan required was missing.** Without the largest exchange (sw061b003, 731 codas, 34% of all co-onsets): mean D −0.198, 23 of 38 negative, p = 0.026, on the 39 views.
 
@@ -73,7 +76,7 @@ Reported by reviewers and not recomputed here:
 
 ## Why the decay reading should not be leaned on
 
-- **It does not survive counting each exchange once.** See the correction above.
+- **It depends on a filter the plan did not contain.** Counted once per exchange, the plan's wording gives p = 0.018 to 0.039 and the scorer as run gives p = 0.07 to 0.10. See the correction above.
 
 - **It depends on one date.** Leaving out 2015-03-31 gives mean D −0.099, p = 0.34, with 15 exchanges positive and 14 not. Leaving out 2014-04-29 or 2015-03-19 gives p ≈ 0.07.
 - **It depends on the window.** At 0.25 s the mean is −0.136 (p = 0.31) and at 1 s it is −0.096 (p = 0.32). Only the pre-set 0.5 s window crosses 0.05. The ratios stay above 1 in both halves at every window (2.10 and 2.00; 1.45 and 1.34).
@@ -104,6 +107,6 @@ python3 -I experiments/sync_buildup.py --dialogues "$D/S01/sperm-whale-dialogues
 python3 -I experiments/sync_buildup_review.py --dialogues "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-Fixed seed, no third-party package, a few seconds each. Expect 39 recordings, ratios 1.93 and 1.66, mean D −0.195, sign-flip p 0.0295. `--self-test` runs the synthetic check alone. The second command, written after review, lists the four duplicate groups and prints mean D −0.175 to −0.158 and p 0.0718 to 0.0973 over the 16 ways of keeping one view per exchange.
+Fixed seed, no third-party package, a few seconds each. Expect 39 recordings, ratios 1.93 and 1.66, mean D −0.195, sign-flip p 0.0295. `--self-test` runs the synthetic check alone. The second command, written after review, lists the four duplicate groups and prints mean D −0.175 to −0.158 and p 0.0718 to 0.0973 over the 16 ways of keeping one view per exchange. Under section 4 it prints both corrections together: 35 exchanges, 221 and 180 co-onsets, mean D −0.192 to −0.181 and p 0.0249 to 0.0343 for seed 1002, and `decay 16` for each of three seeds. It takes about half a minute.
 
 [Plan](../../experiments/sync-buildup-plan.md) · [Replay](../../experiments/README.md#synchrony-build-up) · [Log](../../LOG.md) · [Source](../../SOURCES.md#s01-dominica-dialogues)
