@@ -1804,3 +1804,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#383](https://github.com/DenisSergeevitch/whales2human/pull/383). No discovery changed. The [two-tag comparison](theories/failed/click-order.md) found no reliable order reversal or additional excluded cue. It neither assigns the callers nor retests the specific [W03](discoveries/paired-starts.md) pairs.*
 
 *Reviewed 2026-12-20 in [#413](https://github.com/DenisSergeevitch/whales2human/pull/413). No discovery changed. [Return history](theories/failed/return-history.md) improves a timing comparator on reused annotations. Continuing clicks failed and no paired pattern change or hearing was verified.*
+*Reviewed 2026-12-22 in [#491](https://github.com/DenisSergeevitch/whales2human/pull/491). No discovery changed. [Deadline test](theories/failed/regular-deadline.md) · The 200 ms wait fails only if W03’s caller assignments and direct paths hold. Both misses have unresolved callers. The only voice-separated pair fits.*
+
