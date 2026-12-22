@@ -13772,3 +13772,46 @@ the split. With --events each date includes rows in this order.
 
 The JSON also includes all 999 rotation scores. Keep it outside Git.
 
+## A second click table
+
+[T02 · #582](../theories/current/second-table.md) ·
+[plan and ordered checks](second-table-plan.md) · [code](second_table.py).
+Run from the repository root. This reuses the detector functions of
+[@storozhukkk's #579](https://github.com/DenisSergeevitch/whales2human/pull/579)
+on one file. Use external directories `$D` for data and `$Q` for the
+two reviewed Python files. Keep source files and row logs local.
+
+- Put the original [WAV](https://drive.google.com/file/d/15OuSVCHmlw1MgkM3IlT2IoKH--bFK6EP/view)
+  and [worksheet](https://drive.google.com/file/d/1ba7HumlzdCc6MaOj4xbdtQDegutNIzoX/view)
+  from [S62R](../SOURCES.md#s62r-remote-codas) at
+  `$D/Remote/CETI23-225.WAV` and `$D/Remote/CETI23-225.xls`.
+  [Pins](coda-sonar.sha256) match #126. Use all 12,480,001 samples
+  for detection and a half-open 130 s interval for S120.
+- Put the [S120 workbook](../SOURCES.md#s120-dominica-pulse-intervals)
+  from Project CETI at `547f93d` in `$D/IPI_dataset.xlsx`.
+- Save [quiet_detect.py](https://raw.githubusercontent.com/storozhukkk/whales2human/45724424a0884a73d4ac19bf0831be9cc3a3cdd0/experiments/quiet_detect.py)
+  and [quiet_spectral.py](https://raw.githubusercontent.com/storozhukkk/whales2human/45724424a0884a73d4ac19bf0831be9cc3a3cdd0/experiments/quiet_spectral.py)
+  under their original names in `$Q`. Review both before running.
+  The script checks SHA-256 for each input before use and executes
+  these two pinned files locally. The detector CLIs for the full
+  33 files are unnecessary.
+
+Tested with CPython 3.14.6. No manual scoring.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy==2.5.5 scipy==1.18.1 xlrd==2.0.2 openpyxl==3.1.5
+env -i "$PWD/.venv/bin/python" -I experiments/second_table.py "$D" "$Q" --details
+```
+
+Expect 61 A trains and 63 B trains. Fixed clock wins 80/87 and
+86/92. A at 5 ms gives 13/127 matching clicks, 1/27 qualifying
+trains, 40 clock shifts and 422/999 rolls beaten. B gives 9/127
+clicks and 0/28 trains. The last comparison matches 86 ungrouped B
+events. `--details` lists every screened train including misses,
+linked clicks, sheet R lines, raw and filtered sample indices and
+each shift. Trains and clicks begin at 1, samples at 0. B's six
+pass flags are lag, level and spectral compatibility, each relative
+to the running group then the first event. The first three links of
+A26 pick R rows 21842, 21832 and 21837 in arrival order.
+
