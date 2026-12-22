@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-22 in [#1365](https://github.com/DenisSergeevitch/whales2human/pull/1365). No discovery changed and the progress bar is unchanged. Call length and click count [did not follow the moon](theories/failed/moon.md) in the Pacific, and the Mediterranean and Dominica gave nothing clearer.*
+
 *Reviewed 2026-12-22 in [#1303](https://github.com/DenisSergeevitch/whales2human/pull/1303). No discovery changed and the progress bar is unchanged. A [replay of 40 randomly drawn guide sections](experiments/replay-sample/README.md) returned all 536 stated values, 39 sections as written. The same programs were run on the same data, so this checks the records and not the methods.*
 
 *Reviewed 2026-12-22 in [#1317](https://github.com/DenisSergeevitch/whales2human/pull/1317). No discovery changed and the progress bar is unchanged. [Unanswered codas](theories/failed/unanswered.md): a tag wearer stopped calling after 21/153 unanswered codas against 48/772 answered ones, but the same scorer with time reversed gives 17/139 against 46/784, so shared starts and ends of sessions are enough. The dates were already used here and the test is exploratory.*
