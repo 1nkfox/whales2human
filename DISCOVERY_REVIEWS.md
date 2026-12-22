@@ -699,3 +699,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#585](https://github.com/DenisSergeevitch/whales2human/pull/585). No discovery changed. [T-585](theories/failed/noise-weight.md) found that using the prior focal noise class to weight another opening failed to improve the next gap forecast. The test leaves shared starts and actual noise exposure unresolved.*
 
+*Reviewed 2026-12-21 in [#586](https://github.com/DenisSergeevitch/whales2human/pull/586). No discovery changed. [T-586](theories/failed/hidden-fourth.md) scored 54.65% against a 60% target for identifying simulated omissions at four visible clicks. It does not measure actual losses or rescore W01. No progress check changed.*
+

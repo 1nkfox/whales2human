@@ -246,5 +246,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-577 · First to 30 m](first-down.md) | On 241, .098240 to .096466 Brier on four orders. One deletion reverses the gain. At 10 m earlier arrival picked 16/17 vs 15/17 with feeding in a post hoc check. | Seek synchronized pressure, feeding marks and varied leaders across close pairs. |
 | [T-578 · Two donors, one recipient](buzz-switch.md) | Norway 0/20 vs 0/20 matched uses, 0/14 vs 0/14 with tighter matches. Inconclusive. Gulf measurement sensitivity only, symbol identity unverified. | Seek ordered donor marks while B is deep and in a comparable dive phase. |
 | [Two matching minutes](buzz-clustering.md) | With each minute’s start probability fixed, the cue raised error on four of four pairs. | Measure arrivals and prey before testing dependence on new pairs. |
+| [T-586 · A gap closer to two beats identifies a hidden click](hidden-fourth.md) | 54.65% across 49 Pacific dates, below 60%. Two matched prefixes differed by just 1 ms and the rule chose the wrong row. | Check losses against a synchronized second channel. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

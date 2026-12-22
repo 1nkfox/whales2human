@@ -13906,3 +13906,26 @@ rotated class, stricter screen flag, three opening gaps and six
 absolute errors in the order of the MAEs line. The final panel
 excludes sub-ms openings. No manual decisions required.
 
+## Hidden fourth click
+
+[T-586](../theories/failed/hidden-fourth.md) · [Plan](hidden-fourth-plan.md)
+· [Python replay](hidden_fourth.py). Put the original
+[Hersh et al. S02 v2](../SOURCES.md#s02-pacific-codas) CSV at
+`$D/S02/pacific_coda_data.csv` and [Beguš S03](../SOURCES.md#s03-galapagos-codas)
+at `$D/S03/codasp.galapagos.20260423.csv`. Both hashes are checked.
+Standard library only, tested with Python 3.12.16.
+
+```sh
+python3 -I experiments/hidden_fourth.py "$D"
+python3 -I experiments/hidden_fourth.py "$D" --pairs
+```
+
+Expect 217 matched unchanged S02 rows, 4,031 comparisons, 49 dates
+and a date mean of 0.546486. S03 has no matches. The second command
+also lists each comparison with mode, date, original and donor CSV
+lines (header = 1), proportional errors from two beats in that order,
+and outcome. `steady` restricts the two joined intervals, `fifth`
+requires both visible prefixes to continue, and `unique` removes
+same-date repeats after scoring. The two smallest maximum differences
+across the three visible gaps are both 1 ms. No manual choices.
+
