@@ -41374,3 +41374,22 @@ A second implementation written only from the [plan](matched-rate-plan.md) gave 
 ```
 
 Expect 12 tags and 154 other-voice cues: X −0.515, p 0.5715. The own-call decoy gives 154 cues, p 0.3766. Verdict *FAIL*. `--onset-exclusion` reruns the earlier onset-based reference exclusion as a sensitivity: 150 cues, p 0.5720. A second implementation written from the [plan](other-voice-strokes-plan.md) gave p 0.539.
+
+## Disagreeing clocks
+
+[T02 result](../theories/current/divergent-clock.md) · [plan](divergent-clock-plan.md).
+Use the inputs and environment from [the other voice's own timing](#the-other-voices-own-timing).
+No manual steps.
+
+~~~sh
+"$P" -I experiments/divergent_clock.py "$D"
+~~~
+
+The synthetic line comes first: 7 Disagree cases for B with 7 observed vs 0.00.
+On Disagree, expect 2,462 development cases with 271 observed vs 189.405
+expected (ratio 1.431) and 236 later cases with 50 vs 46.311 (1.080).
+Each line gives pool, class, date or `all`, cases, observed delayed starts,
+the same-elapsed expectation and the ratio. The classes add back to
+3,350 and 396 matched cases. `early-overdue`, `early-ahead` and
+`disagree-not-overdue` were added after scoring. Expect 184 vs 147.614
+and 36 vs 33.910 on the last.
