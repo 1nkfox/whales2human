@@ -45,19 +45,36 @@ def state(sp, pitch, steep_up=False):
     return None
 
 
+def duplicate_calls(rows, tol=1.0):
+    """Wearer calls annotated on two tags of the same date: same click count, first four gaps within 1 ms,
+    and a clock offset between the two tags shared by at least one other such pair (within 1 s). Returns ids of both copies."""
+    by = {}
+    for c in rows:
+        if c["Whale"] == "1": by.setdefault(c["REC"][2:5], []).append(c)
+    pairs = {}
+    for cs in by.values():
+        for a in cs:
+            for b in cs:
+                if a["REC"][:6] >= b["REC"][:6] or a["nClicks"] != b["nClicks"]: continue
+                if all(abs(float(a["ICI%d" % k]) - float(b["ICI%d" % k])) < .001 for k in range(1, 5)):
+                    pairs.setdefault((a["REC"][:6], b["REC"][:6]), []).append((float(a["TsTo"]) - float(b["TsTo"]), a, b))
+    dup = set()
+    for ps in pairs.values():
+        for o, a, b in ps:
+            if sum(abs(o - o2) < tol for o2, _, _ in ps) >= 2: dup |= {id(a), id(b)}
+    return dup
+
+
 def wearer_calls(rows, tags_dir):
     import numpy as np
-    carriers = {}
-    for c in rows:
-        if c["Whale"] == "1": carriers.setdefault((c["REC"], round(float(c["TsTo"]), 1)), set()).add(c["REC"][:6])
+    dup = duplicate_calls(rows)
     out = []
     for name in TAGS:
         tag = "sw" + name[5:]
         depth, pitch = depth_series(Path(tags_dir) / (name + "prh10.mat"))
         for c in rows:
-            # one tag wearer per call: drop calls attributed to two carriers at the same time
             if c["Whale"] != "1" or c["REC"][:6] != tag or int(c["nClicks"]) < 5: continue
-            if len(carriers.get((c["REC"], round(float(c["TsTo"]), 1)), ())) != 1: continue
+            if id(c) in dup: continue  # one tag wearer per call: copies on two tags are dropped on both
             t = float(c["TsTo"]); i = round(t * 10)
             if i - 60 < 4 or i >= len(depth): continue
             sp = float((depth[i - 10] - depth[i - 60]) / 5); p = float(np.nanmean(pitch[i - 50:i]))
@@ -83,7 +100,7 @@ def companion_rows(rows, wear, states=("desc", "level"), drop_near=None):
             if drop_near and any(abs(to - x) < drop_near for x in wear_t.get(w["rec"], [])): continue
             key = (w["rec"], k)
             if key not in best or dt < best[key][0]:
-                best[key] = (dt, {"tag": w["tag"], "name": w["name"], "st": st, "reg": is_regular(o), "anchor": (w["rec"], w["t"])})
+                best[key] = (dt, {"tag": w["tag"], "name": w["name"], "st": st, "reg": is_regular(o), "anchor": (w["rec"], w["t"]), "before": to < w["t"]})
     return [v[1] for v in best.values()]
 
 
@@ -124,6 +141,7 @@ def main():
     with a.dialogues.open(encoding="utf-8-sig", newline="") as s:
         rows = list(csv.DictReader(s))
     wear = wearer_calls(rows, a.tags)
+    print("DUP wearer calls annotated on two tags (both copies dropped): %d" % len(duplicate_calls(rows)))
 
     o = companion_rows(rows, wear)
     for st in ("desc", "level"):
@@ -161,6 +179,14 @@ def main():
     tagd = [diff([x for x in o if x["tag"] == t])[0] for t in tags]
     flips = [sum(d * (1 if (m >> i) & 1 else -1) for i, d in enumerate(tagd)) / len(tagd) for m in range(2 ** len(tagd))]
     print("R1  exact sign flip of the %d tag contrasts: %d of %d, p = %.4f" % (len(tagd), sum(abs(f) >= abs(sum(tagd) / len(tagd)) - 1e-12 for f in flips), len(flips), sum(abs(f) >= abs(sum(tagd) / len(tagd)) - 1e-12 for f in flips) / len(flips)))
+
+    print("R2  per tag: " + ", ".join("%s %+.2f" % (t, d) for t, d in zip(tags, tagd)))
+    days = {}
+    for t, d in zip(tags, tagd): days.setdefault(next(x["name"] for x in o if x["tag"] == t)[2:8], []).append(d)
+    dayd = [sum(v) / len(v) for v in days.values()]; m0 = abs(sum(dayd) / len(dayd))
+    fl = [abs(sum(d * (1 if (m >> i) & 1 else -1) for i, d in enumerate(dayd)) / len(dayd)) >= m0 - 1e-12 for m in range(2 ** len(dayd))]
+    print("R2  tags averaged within date: %d of %d dates positive; exact sign flip %d of %d, p = %.4f" % (sum(d > 0 for d in dayd), len(dayd), sum(fl), len(fl), sum(fl) / len(fl)))
+    print("R2  companion codas that start before their assigned wearer call: %d of %d" % (sum(x["before"] for x in o), len(o)))
 
     pr = paired(rows, a.tags, wear)
     print("D2  companion calls that match another tag wearer's own calls on the same date: %d" % len(pr))

@@ -4238,4 +4238,4 @@ depth separations. No manual steps.
 python3 -I experiments/w02_companions.py --dialogues "$D/S01/sperm-whale-dialogues.csv" --tags "$D/S06"
 ```
 
-Expect `+0.411 over 8 tags, p = 0.0001` for H8, `8 of 8` leave-one-out runs, `174` and `296` distinct wearer calls and `2 of 256` in R1, and `0` same-date companion calls in D2.
+Expect `102` duplicate wearer calls dropped, `+0.392 over 8 tags, p = 0.0001` for H8, `8 of 8` leave-one-out runs, `170` and `290` distinct wearer calls and `2 of 256` in R1, `6 of 6 dates positive` and `2 of 64` in R2, and `0` same-date companion calls in D2.
