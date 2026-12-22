@@ -29,7 +29,7 @@ The forecast already holds the listener's own past movement and clicks. For depa
 | Moves more or less | 9 of 9 |
 | Towards the caller's depth | 7 of 9 |
 
-These are individual 95% intervals. With one common limit for all 27 cells, @abarsegov [counts](https://github.com/DenisSergeevitch/whales2human/pull/1667#issuecomment-7965127740) 16 of 27. We did not repeat that count.
+These are individual 95% intervals. With one common limit for all 27 cells, @abarsegov [counts](https://github.com/DenisSergeevitch/whales2human/pull/1667#issuecomment-7964709033) 16 of 27. We did not repeat that count.
 
 The open cells are the caller's own coda (deeper; towards) and another whale's coda (towards). For "clicking now", "began to click within 5 min", "a pause" and "faster clicks", all three measures stay within 8 m without any one date. For the other five cues the limit reaches 10–37 m in at least one measure (widest for codas), so those lean on single dates. A second program gives p = .38 for these 27 cells and 25 of 27 within 10 m.
 
