@@ -44,6 +44,11 @@ DSWP field data). The two files had not been joined here before.
 | **Reserved 2010 – 2015-03-31** | 47 | 3 | 4 | 0 | **40** | **22** |
 | Spent, from 2015-04-01 (F04 rule) | 7 | 1 | 0 | 0 | 6 | 3 |
 
+Deviation from the plan: the scorer's reserved window starts on 2010-01-01, the frozen plan's on
+2010-01-20. The only coda date in between, 2010-01-16, has no qualifying unit and no log row, so no
+scored date changes. Under the plan's own range the reserved row reads 46 coda dates and 3 without a
+qualifying EC1 unit, instead of 47 and 4.
+
 The date strings are day/month/year: 100 of 101 then match a log row, and the four dates written in
 two formats merge into 97 dates. Every scored date has a log row. Each date is one forecast. Units
 recorded on the same date stay together, and the outcome excludes all of them.
@@ -61,11 +66,21 @@ Gain = baseline log loss − cue log loss, mean per date (positive favours the c
 | Training dates, in sample (27) | +0.0097 |
 
 The baseline beat the training base rate on the reserved dates (log loss 0.751 against 0.827), partly
-because the two splits have different base rates. The shuffled and wrong-date cues did as well as or better than the real one, which is what
-no link looks like. Every support condition failed: gain below 0.02, p above 0.05, the interval
+because the two splits have different base rates. 3,630 of 10,000 within-year shuffles (36 %) scored
+at least as well as the real cue, and the wrong-date control scored +0.0315, above it. That is what no
+link looks like. The wrong-date cue carries no real link, yet its +0.0315 exceeds the plan's 0.02 bar:
+a gain of that size is within noise on 40 dates. The plan did not say which cue to substitute on dates
+with several units; an independent recount that used the other date's whole-date cue got +0.0226.
+Every support condition failed: gain below 0.02, p above 0.05, the interval
 includes zero, training b negative and the reverse-time gain higher than the forward gain. The sample
 met the planned minimum (≥ 25 dates, ≥ 5 of each outcome), so the verdict is **failed**, not
 underpowered. The interval still reaches +0.035, so a small true gain cannot be ruled out at this size.
+
+A second implementation, written from the frozen plan alone, matched the cue and outcome on all 73
+scored dates (27 training, 40 reserved, 6 spent) and gave the same verdict under three other readings
+of the plan: ridge scaled to the mean loss (G = −0.0033), baseline next-day rows capped at 2009
+(identical) and the "usual share" taken from training dates only (28 reserved dates, G = −0.0255).
+This is a recount of the same data, not a replication.
 
 By year: 2010 +0.0109 (34 dates), 2014 −0.0654 (2), 2015 −0.1116 (4). By the main caller unit, from
 A −0.0813 (7 dates) to V +0.0879 (3). No unit has more than 9 dates.
@@ -96,7 +111,8 @@ Mean cue was +0.035 on the 22 dates followed by another unit and +0.041 on the 1
 | `-NOISE` codas kept in the share | 40 | +0.0014 |
 | Spent dates from 2015-04-01, frozen rule | 6 | +0.0251 |
 
-No variant reaches the 0.02 bar except the six spent dates. Their gain comes from a cue pointing the
+No variant reaches the 0.02 bar except the six spent dates. The wrong-date control above shows that
+0.02 is within noise at this sample size. Their gain comes from a cue pointing the
 opposite way from the prediction, and they cannot serve as a test. Leave-one-year-out b was negative
 in 5 of 6 folds.
 A first run of the leave-one-year-out check wrongly put the three spent April 2015 dates into the
@@ -116,6 +132,12 @@ report. Both numbers are kept here.
 - Coda types and unit labels are retrospective annotations, assigned to the recording rather than to
   each whale. The 2014–2016 rows come from tag recordings in which one coda can appear on two tags.
   This weights the share but cannot change which dates are scored.
+- The log changes how it codes units F and U: separate `F` and `U` columns end in 2011-04, and a
+  merged `F&U` column starts in 2012-05. The plan's structure audit listed 2015-03-19, 2015-03-26 and
+  2015-03-31 as coda dates whose units the log lacked. Reading `F&U` as F and U, only 2015-03-19
+  (unit N) is a real mismatch. On 2015-03-26 (caller U, log `F&U`) the same-day "another unit
+  present" baseline feature is set only by the merged column. That is one feature on one date; the
+  outcome is unaffected.
 - One clan only. EC2 dates (units K, P and an unnamed unit) were excluded because the ledger does not
   establish their identity coda.
 
@@ -131,7 +153,8 @@ judgement calls in the plan.
 ## What to preserve
 
 In the baseline fit, the caller's run of consecutive logged days had the largest weight (log-odds −2.45
-at five or more days, scaled linearly below): the longer the team had followed a unit, the less often another unit appeared next. A decisive new test needs coda catalogues from field days
+at five or more days, scaled linearly below). As a coefficient of the in-sample 2004–2009 baseline
+fit, it reads: the longer the team had followed a unit, the less often another unit appeared next. A decisive new test needs coda catalogues from field days
 not yet annotated, ideally 2017–2024 when the log continues. It also needs a within-day design: codas
 recorded **before** a second unit was first sighted that day, timed from the field log, rather than a
 whole-day share. The 40 scored reserved dates and the 6 scored spent dates are now used for this outcome.
