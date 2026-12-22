@@ -37,3 +37,13 @@ retire the claim. Report equal-cluster scores and greedy no-row-reuse
 sensitivity ordered by earlier ending then row numbers. This one-date
 diagnostic cannot establish generalization. A useful cue should next
 transfer across independent arrays and localized callers.
+
+## Post-score level check
+
+After 35/35 level assignments, count how often one row is credited to
+the wearer and the other to another source. Measure how often the
+wearer-labelled track is louder in the prefix and at the end. Report
+the absolute dB differences and repeat the ranking on each channel
+separately using the same peak centers and pairs. Recount how many
+correct lag decisions have prefix separation above 4 µs, a descriptive
+#914 control only. Keep the primary decision unchanged.
