@@ -130,5 +130,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-724 · Which disputed rhythm label fits the earlier library?](older-templates.md) | Collect independent disagreements on several dates for each disputed class pair. |
 | [T-729 · Sound between paired clicks](interclick-floor.md) | Between-click energy changes correlated .772 and .853 across two tag windows, yet rotating whole rows still gave .750 in the second. Test unique matches on new synchronized records after removing the typical post-click profile. |
 | [T-730 · Lead order in mixtures](superposed-lead.md) | At equal energy and a half-millisecond separation, two templates recovered both orders in 100 of 115 constructed pairs versus 85 for the better single template. Repeat with measured mixtures and independent component times at several level ratios. |
+| [T-731 · Third click timing](hidden-third.md) | On 20 row pairs linked without click three, its median timing disagreement was 0.00942 ms at a 30% crossing versus 0.04359 at peaks and 0.04228 at worksheet marks. Compare against calibrated arrivals on new tag pairs without local mark centers. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).

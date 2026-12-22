@@ -908,3 +908,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#730](https://github.com/DenisSergeevitch/whales2human/pull/730). No discovery changed. [T-730](theories/current/superposed-lead.md) uses synthetic mixtures with limited second-date coverage. No progress change.*
 
+*Reviewed 2026-12-21 in [#731](https://github.com/DenisSergeevitch/whales2human/pull/731). No discovery changed. [T-731](theories/current/hidden-third.md) measures agreement on one reused date without known arrivals. No progress change.*
+

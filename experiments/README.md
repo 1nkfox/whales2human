@@ -16701,3 +16701,24 @@ actual-component scores. Each pair line gives clip, A and B sheet rows and
 two five-bit correctness strings for A first and B first in that column
 order. Omit `--details` for summaries.
 
+## Third click timing
+
+[T-731](../theories/current/hidden-third.md) · [Plan](hidden-third-plan.md)
+· [Challenge](hidden-third-checks.md)
+
+Place the seven paired-tag sheets and mono FLACs in
+[sensor-shape.sha256](sensor-shape.sha256) under `$D/S04` with original file
+names. Get the files from [Gubnitsky et al.,
+S04](../SOURCES.md#s04-may-recordings). The script checks SHA-256. Python
+3.11+, NumPy, xlrd and ffmpeg on PATH. No manual labels.
+
+~~~sh
+python3 -I experiments/hidden_third.py "$D"
+~~~
+
+Expect `all 20 median ms 0.04228 0.04359 0.00942 0.01447 0.01176` followed
+by counts within 0.5 ms. Columns are worksheet, peak, 30%, 15%, 50%. Signed
+rows give file and worksheet row on A and B, observed minus interpolated lag
+in ms, and the joint quality flag. B shifts are samples. Better and worse
+count reductions and increases exceeding one sample.
+
