@@ -500,3 +500,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#482](https://github.com/DenisSergeevitch/whales2human/pull/482). No discovery changed. [T02 · Skipped turns](theories/current/skipped-turns.md) · The nine gaps test waiting for a recorded return. They cannot establish who heard an omission or change the earlier timing findings. No progress check changed.*
 
+*Reviewed 2026-12-20 in [#483](https://github.com/DenisSergeevitch/whales2human/pull/483). No discovery changed. [T-483](theories/failed/stroke-range.md) increased stroke range forecast error on average on four reused pairs. No listener check passed.*
+

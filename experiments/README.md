@@ -9572,3 +9572,28 @@ Rows 42006–42008 reuse checks 42008 and 42009. Their summed gain is
 .259115 of .274068 net. Giving only these three a combined weight of
 one leaves +.003753. All these comparisons are post hoc.
 
+## T-483 stroke range
+
+[Plan](stroke-range-plan.md) · [results](../theories/failed/stroke-range.md)
+· [S160W terms and hash](../SOURCES.md#s160w-norway-2019-paired-tags).
+From the root with uv, curl and Python 3.12.8, no manual matching.
+The [T-179 reader](repeated_buzz.py) checks SHA-256 and minute spacing.
+Only the 2019 file from the T-368 setup is needed. Expected POSIX class
+warnings leave numeric seconds intact.
+
+```sh
+D=$(mktemp -d)
+uv venv --python 3.12.8 "$D/env"
+P="$D/env/bin/python"
+uv pip install --python "$P" rdata==1.1.0 numpy==2.5.5 pandas==3.1.2 xarray==2026.12.0
+curl -fsSL --retry 2 https://raw.githubusercontent.com/PaulWens/sperm-whale-RL-v-Distance/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_data.Rdata -o "$D/Supplementary_data.Rdata"
+"$P" -I experiments/stroke_range.py "$D" > "$D/run"
+"$P" -I experiments/check_stroke_range.py "$D" "$D/run"
+grep -v '^case ' "$D/run"
+```
+
+Expect 1,482 cases, 120 starts, losses 3.58438528 and 3.58858036,
+340 shifts matching or beating the cue. Each case lists group, caller
+and source row, recipient and source row, cue, steady flag, observed
+range, both predictions and signed errors (prediction minus observation).
+
