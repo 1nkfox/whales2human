@@ -80,6 +80,10 @@ In all 14 glides that are long enough, the upper third is faster than the lower,
 
 Seven tags are four whales here: FORK, TBB, SALLY and SAM. With the sleepers that makes eight.
 
+## Three tags never opened: no answer
+
+The archive holds three more tags, 061a, 061c and 115a. A [third plan](../../experiments/sleeping-heart/plan-3.md), committed in [0a0331f](https://github.com/boris-timofeenko/whales2human/commit/0a0331fc8594d9d3a57214ea748b82aee0184b39) before their files were downloaded, predicted a beat in 80% of rests and in half of the glides. None of the three whales rested for 3 minutes or made a silent glide that we could find (for 115a there is no list of clicks to find one). So there is **no answer**, neither for nor against. No other open sperm whale record with raw acceleration turned up on Zenodo.
+
 ## What it means
 
 - A female or young sperm whale asleep at 10 to 20 m, holding its breath, beats at 11 to 16 a minute, and one that glides up from below 400 m at about 11. The lowest minute was 9. The guess of 6 for dives is not reached here. Our whales are smaller than males, and the bottom of the dive itself cannot be read, because the whale strokes and clicks there.
