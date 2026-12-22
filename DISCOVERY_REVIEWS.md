@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-22 in [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767). No discovery changed and the progress bar is unchanged. [A late click before a pause](theories/current/late-click.md) of hunting whales is a lead on used data. The planned forecast is undecided, and no listener is involved.*
+*Reviewed 2026-12-22 in [#1767](https://github.com/DenisSergeevitch/whales2human/pull/1767). No discovery changed and the progress bar is unchanged. [A late click before a pause](theories/current/late-click.md) of hunting whales held in one new sperm whale as predicted and is undecided in dolphins. The planned forecast is undecided, and no listener is involved.*
 
 *Reviewed 2026-12-22 in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487). No discovery changed and the progress bar is unchanged. [At the surface, whole exchanges are missing from the tag tables](theories/current/deaf-surface.md), most likely because they were not annotated. A silence there is not evidence of silence, and comparisons of calls with random moments need to leave the surface out.*
 

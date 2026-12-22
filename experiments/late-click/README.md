@@ -12,3 +12,17 @@ python3 -I experiments/late-click/after.py "$D/clall.txt" "$D/ListOfTagsUsed.txt
 ```
 
 Expect 148 tags, area .713 to .733 (+0.019, −0.002 to +0.039) and a median ratio of 3.9 in the second program. `curve.py` (chance of a pause by size of the delay) and `after.py` (delay against the whale's own jitter) were written after the score. Each takes 10 to 20 seconds.
+
+## New whales
+
+[Second plan](plan-2.md). Three open files, checksums in `species.py`, sources in [S1767C](../../SOURCES.md#s1767c-click-times-outside-s429c).
+
+```sh
+curl -fLsS https://zenodo.org/api/records/3981161/files/sw17_196a_data.mat/content -o "$D/sw17.mat"
+curl -fLsS https://zenodo.org/api/records/4992260/files/Grampus_griseus_pulsed_sound_discrimination.xlsx/content -o "$D/risso.xlsx"
+curl -fLsS https://zenodo.org/api/records/6536875/files/mb_data.zip/content -o "$D/mb.zip"
+python3 -I experiments/late-click/species.py "$D/sw17.mat" "$D/risso.xlsx" "$D/mb.zip" --real "$D/clall.txt"
+python3 -I experiments/late-click/species_check.py "$D/sw17.mat" "$D/risso.xlsx" "$D/mb.zip"
+```
+
+Expect 5.71 times (4.16 to 8.02) for the new sperm whale, 1.77 (0.93 to 3.40) for nine dolphins. After the score one fix was made: dolphin tag 14 was meant to be left out, but the program looked for an exact copy of tag 13 and missed one with 60 more rows. With it the dolphins stood at 1.74 (1.00 to 3.07), which is undecided as well.

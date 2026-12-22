@@ -27,13 +27,9 @@ def read(paths):
     d = pd.read_excel(paths[1], sheet_name="Click_classification").iloc[:, :2].apply(pd.to_numeric, errors="coerce")
     d.columns = ["tag", "gap"]
     d = d[d.tag.notna()]
-    seen = {}
     for tag, q in d.groupby("tag"):
-        key = q.gap.dropna().values.tobytes()
-        if key in seen:
-            print(f"gg{int(tag)} repeats gg{seen[key]} number for number and is left out")
+        if tag == 14:  # the record of tag 13 with 60 more rows, see plan-2.md
             continue
-        seen[key] = int(tag)
         # a missing or impossible gap breaks the stretch
         v = q.gap.values
         cut = np.flatnonzero(~(v > 0))
@@ -120,7 +116,7 @@ def main():
             late, even = w * ((ratio >= 1.05) & (ratio < 1.4)), w * ((ratio >= .98) & (ratio < 1.02))
             a, b = (late * stop).sum() / max(late.sum(), 1), (even * stop).sum() / max(even.sum(), 1)
             draws.append(a / b if b else np.inf)
-        lo, hi = np.quantile(draws, [.025, .975])
+        lo, hi = np.quantile(draws, [.025, .975], method="nearest")
         print(f"{species:23} {tag:10} usual gap {m:.3f} s, pauses {stop.sum():5} | after 5 to 40% late against within 2%: {now[0]:5.2f} times ({lo:.2f} to {hi:.2f}) | last gap, end minus middle {100 * now[1]:+.1f}%")
     for kind, v in summary.items():
         v = np.array(v)
