@@ -9,7 +9,8 @@ minute and checks which signals change roles across analyses.
 
 @aumkara · 2026-12-20 · [plan before joining](norway-overlap-plan.md) ·
 [replay](norway_overlap.py) · [parent question](../theories/failed/shared-foraging.md).
-Exploratory source audit. No models fitted or new biological result.
+Exploratory source audit · [PR #1091](https://github.com/DenisSergeevitch/whales2human/pull/1091).
+No models fitted or new biological result.
 
 ## What to group when reviewing the evidence
 
@@ -33,6 +34,7 @@ the exact intersections below are for 2019 only.
 ## One recipient, one decision time
 
 Use [Wensveen et al. (2025)](https://doi.org/10.1016/j.marpolbul.2025.117742)
+([S160W](../SOURCES.md#s160w-norway-2019-paired-tags))
 and the primary selections in [#160](https://github.com/vezmenov/whales2human/blob/a4600e6740a4fc2352f59c9b82d8ca85814f4324/experiments/delayed_buzz.py)
 and #163. Match **wearer tag and exact minute start in the same release**.
 The R row labels used by #163 differ from the one-based table positions
@@ -48,7 +50,9 @@ one decision. Position 167 qualifies only for #160; 558 only for #163.
 | 9 · 259a/b | 436 | 285 | 275 | 446 | 96.49% |
 | **Total** | **3,644** | **1,737** | **1,606** | **3,775** | **92.46%** |
 
-This is 44.07% of #160. The extra 131 decisions in #163 come from the
+The [2019 deployment dates](../theories/failed/delayed-buzz.md#a-distinct-source-of-paired-observations)
+are August 29, September 1–2, September 12 and September 16 respectively.
+The shared minutes account for 44.07% of #160. The extra 131 decisions in #163 come from the
 same four groups. Removing any one group leaves 91.12–95.30% of #163
 decisions shared. By recipient the range is 71.94% (244a) to 99.55%
 (255c). The units are tag-minutes: simultaneous minutes on different
@@ -83,7 +87,9 @@ python3 -I experiments/norway_overlap.py "$D/S160W/Supplementary_data.Rdata" --d
 
 The script checks the file hash, 17,710 rows and exact 60 s steps.
 `rdata` warns about POSIXct/POSIXt and returns numeric epoch seconds;
-all eight clocks are exact at millisecond resolution. On these tags
+all eight sets of stored timestamps convert exactly to integer milliseconds.
+This checks table keys. It cannot establish physical synchronization
+between instruments to that precision. On these tags
 all six required fields are complete inside the baseline mask.
 The [frozen windows](norway-overlap-plan.md) reduce to contiguous
 coverage checks. No nearest-neighbor joins, manual matches or tuning.
@@ -110,8 +116,9 @@ exposure and motion processing, and the linked contributors for the
 questions and methods. The article is CC BY 4.0; no separate data
 license assumed. Earlier sources: [Isojunno et al.](../SOURCES.md#s23-norway-sonar-states),
 [Teloni et al.](../SOURCES.md#s95t-norway-deployment-clocks),
-[Isojunno & Miller](https://doi.org/10.3389/fevo.2018.00200) and
-[Lam et al., 3S-2017](https://github.com/vezmenov/whales2human/blob/433e8b39bf2fc4bec77afd03d6480b9bdd97ba6f/SOURCES.md#s101t-paired-tag-times).
+[Isojunno & Miller](../SOURCES.md#s101b-buzz-tables),
+[Lam et al., 3S-2017](../SOURCES.md#s101t-paired-tag-times) and
+[Isojunno's minute records](../SOURCES.md#s148m-norwegian-minute-records).
 Only derived counts and locators are included. A zero flag cannot
 establish silence. The tags identify wearers; neither this join nor
 distance to a sonar source establishes distance between animals, a

@@ -1268,3 +1268,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#102](https://github.com/DenisSergeevitch/whales2human/pull/102). No discovery changed. [Hour labels](theories/current/recipient-contrast.md#hour-labels) clarified after #157. See [recipient contrast](theories/current/recipient-contrast.md). The #100 forecast failed overall. Its 199c subgroup remains inconclusive because one stretch supplied 16 of 20 forecasts for 199c.*
 
+*Reviewed 2026-12-22 in [#1091](https://github.com/DenisSergeevitch/whales2human/pull/1091). No discovery changed. The [Norway audit](experiments/norway-overlap.md) found 1,606 shared recipient minutes in two failed forecasts on the same four pairs. It adds no independent listener observations.*
+

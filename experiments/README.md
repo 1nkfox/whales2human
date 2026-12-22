@@ -3460,6 +3460,20 @@ both sets of bands together. Expect 606 and 200 screened role-1
 intervals. Alternative lines compare eight and 15 intervals on
 two tags with one six-date fit.
 
+## Shared Norway observations
+
+[T-95 audit, PR #1091](norway-overlap.md) · [plan](norway-overlap-plan.md) ·
+[script](norway_overlap.py). Use the same [S160W](../SOURCES.md#s160w-norway-2019-paired-tags)
+file and Python environment as in [Delayed buzz transfer](#delayed-buzz-transfer).
+From the repository root, with `P` and `D` as defined there:
+
+```sh
+"$P" -I experiments/norway_overlap.py "$D/Supplementary_data.Rdata"
+```
+
+Expect 1,606 shared tag-minutes out of 3,644 delayed buzz and 1,737 depth
+decisions, 3,775 in the union. Add `--details` for local row checks.
+
 ## Delayed buzz transfer
 
 [T-95, PR #160](../theories/failed/delayed-buzz.md) ·
