@@ -33802,6 +33802,20 @@ The second script is the independent implementation by Codex. It matches
 every pass rate and reads two scales differently, as described on the
 theory page. No manual steps.
 
+## Turn speed
+
+[Finding](../theories/failed/turn-speed.md) · [plan](turn-speed-plan.md). Needs Python 3 with NumPy and
+[sperm-whale-dialogues.csv](../SOURCES.md#s01-dominica-dialogues) (SHA-256 `1856c8bf…15da2`). Run from the repository root.
+
+```sh
+python -I experiments/turn_speed.py sperm-whale-dialogues.csv --control normal
+python -I experiments/turn_speed.py sperm-whale-dialogues.csv --score
+python -I experiments/turn_speed_check.py sperm-whale-dialogues.csv
+```
+
+The first line also takes `chorus` or `quick`. Expect **ratio 2.080, without replies 2.047, rhythm is enough** from the second line
+and **2.080 against 2.049** from the third. Each takes under a minute.
+
 ## T-1278 Planted following in four listener tests
 
 [Result and limits](../theories/failed/listener-power.md) · [Plan](planted-following-plan.md) · [Script](listener-power.py) · [Output](listener-power-output.txt)

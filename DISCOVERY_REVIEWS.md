@@ -2075,3 +2075,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1278](https://github.com/DenisSergeevitch/whales2human/pull/1278). No discovery changed and the bar stays. [Planted following](theories/failed/listener-power.md) in four retired listener tests: all pass at w = 0.5. At the authors' step quarter step and third gap miss one condition each, so they were blind there, and third gap would still have been retired with a 0.25 pull present.*
+*Reviewed 2026-12-22 for [#1288](https://github.com/DenisSergeevitch/whales2human/pull/1288). No discovery changed and the progress bar is unchanged. A published [2.08× faster reply](theories/failed/turn-speed.md) comes out at 2.05× with every reply removed.*
+
