@@ -30,6 +30,6 @@ The verified S117A film soundtrack starts at zero (44.1 kHz). For a diagnostic o
 
 Two post hoc checks limit the interpretation. The strongest transients in successive seconds 194 through 198 are separated by 946, 933, 935 and 938 ms (rounded). That rhythm extends across the marked onset. Choosing one peak per second favors near-second spacing, so this is a competing explanation only. The peaks alone cannot confirm a new caller at 197 or rule out quieter overlapping clicks.
 
-The alarm assumes an annotator supplies the nonfocal label immediately. Waiting for the marked block to finish at 198 gives warnings at 198–200 and two misses. Even this assumes no further classification delay. At the level of dive events, both the elapsed rule and the coda alarm warned before the sole dive. The one-second error difference measures warning time.
+The alarm assumes an annotator supplies the nonfocal label immediately. Starting each warning at block completion gives two misses before the dive (warnings at 198–200). It also brings the earlier 9–21 s block into the scoring window, adding five false alarms at 21–25 s. That makes seven errors overall. Even this assumes no further classification delay. At the level of dive events, both the elapsed rule and the coda alarm warned before the sole dive. The one-second error difference measures warning time.
 
 Next, freeze both rules on new dates with independent caller localization, continuous tag pitch and pressure, and blinded video onset marks. Match group travel duration and pre-cue tilt before comparing dive risk.
