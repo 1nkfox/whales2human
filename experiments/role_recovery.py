@@ -83,7 +83,8 @@ def windows(path, details):
             gaps = [float(r[f"ICI{k}"] or 0) for k in range(1, min(n, 41))]
             reason = next((name for name, bad in (
                 ("tie", freq[t] != 1), ("role", r["Focal"] not in ("0.0", "1.0")),
-                ("motion", c["motion"] != "ok"), ("dual", c["dual_credit"] != "0"),
+                ("motion", c["motion"] != "ok"), ("dual_unknown", not c["dual_credit"]),
+                ("dual", c["dual_credit"] != "0"),
                 ("gap", not 2 <= n <= 41 or min(gaps, default=0) <= 0),
                 ("duration", abs(sum(gaps) - float(r["Duration"])) > .0001),
             ) if bad), None)
