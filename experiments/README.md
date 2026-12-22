@@ -3996,6 +3996,24 @@ on 559 pairs. Look for 0 and 6 exceedances in `control date`, then
 7 and 345 in `precision date`. The latter runs use 50,000 fresh
 draws each. See `removed` for the CSV lines behind each exclusion.
 
+## Overlapping return forecasts
+
+[T02 · #1300](https://github.com/DenisSergeevitch/whales2human/pull/1300) ·
+@aumkara · [Plan](floor-windows-plan.md) · [Results and inputs](floor-windows.md#replay) ·
+[Code](floor_windows.py). Use Python 3.14.11, NumPy 2.4.4 and xlrd 2.0.2.
+Set `D` to the external directory with S01, the 27 S04 worksheets and
+S19A. For the latter, #255 uses `S88A` as the directory name. A file
+in `S19A` works with the explicit path below.
+
+```sh
+python3 -I experiments/floor_windows.py "$D" --details --retag "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+```
+
+Expect 281 `case` rows and 1,000 `draw` rows. The last field of
+`case` identifies a later scored return in 143 windows. The three
+`disjoint` counts are 31, 34 and 39. The `bounds` line gives minimum,
+earliest-finish and maximum gain at that sample size.
+
 ## Background tempo
 
 [Plan](background-tempo-plan.md) · [Results and checks](../theories/failed/background-tempo.md)
