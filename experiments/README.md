@@ -807,6 +807,27 @@ independent; the date interval keeps S02 fixed. The first command also
 prints `Direct TV minimum = 0.11334`. The check prints TV 0.14071. No
 source rows republished.
 
+## S03 misfit diagnosis
+
+[Plan](s03-misfit-diagnosis-plan.md) · [analysis](s03_misfit_diagnosis.py) · [independent check](s03_misfit_diagnosis_check.py) · [result](../discoveries/s03-misfit-diagnosis.md).
+[T-229](https://github.com/DenisSergeevitch/whales2human/pull/229) fits separate
+clan mixtures to [S03](../SOURCES.md#s03-galapagos-codas) classified and
+unclassified subsets, using [S02](../SOURCES.md#s02-pacific-codas) GAL clan
+lengths. SHA-256 checked. Standard library only.
+
+```sh
+python3 -I experiments/s03_misfit_diagnosis.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv" \
+    --csv experiments/s03-misfit-diagnosis.csv --boot 300 --seed 229
+python3 -I experiments/s03_misfit_diagnosis_check.py --pacific "$D/S02/pacific_coda_data.csv" \
+    --galapagos "$D/S03/codasp.galapagos.20260423.csv"
+```
+
+Expect classified n=374 TV 0.179 and unclassified n=313 TV 0.110. The
+date-bootstrap intervals are [0.108, 0.269] and [0.060, 0.206]. Each subset
+has its own fitted mixture and a fixed bootstrap seed. The check prints `OK: independent recount agrees on
+every decisive count.` No source rows republished.
+
 ## Fourth click and turns
 
 [T-39 report](../theories/current/fourth-turn.md) · [Plan](bend-plan.md) · [Checks and timing of decisions](bend-audit.md) · [Replay](bend.py)
