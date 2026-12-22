@@ -852,3 +852,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#695](https://github.com/DenisSergeevitch/whales2human/pull/695). No discovery changed. The [early-share update](theories/failed/stroke-share.md) lost on every pair.*
 
+*Reviewed 2026-12-21 in [#696](https://github.com/DenisSergeevitch/whales2human/pull/696). No discovery changed. [Rotation and mixed labels](theories/failed/label-motion.md) failed the prespecified direction and Brier test.*
+

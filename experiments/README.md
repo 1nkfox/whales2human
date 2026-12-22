@@ -16177,3 +16177,26 @@ Expect 915, 290, 455 and 341 decisions. Equal-pair mean absolute
 errors for base, cue, always adding and older mark are .0902625,
 .0938012, .0973035 and .0940012.
 
+## Rotation and mixed labels
+
+[T-696 report](../theories/failed/label-motion.md) · [Original plan](label-motion-plan.md)
+
+Use a private directory `$D` outside this checkout. Obtain each original
+release from its ledger entry. Run from the repository root with Python
+3.11+, NumPy and SciPy (tested on 3.14.6, 2.5.5 and 1.18.1). The main
+script checks SHA-256 digests. Leave all data and results outside Git.
+
+- [Assayag et al. S19A](../SOURCES.md#s19a-retagged-deployment) for retagged deployment timing, role and coda IDs. Place retag.csv in `$D/S19A/`.
+- [Sharma et al. S01](../SOURCES.md#s01-dominica-dialogues) for exact REC, onset and role checks. Place sperm-whale-dialogues.csv in `$D/S01/`.
+- [Jacobs et al. S06](../SOURCES.md#s06-depth-and-posture) for heading, depth and pitch before onset. Place swYY_TAGprh10.mat in `$D/S06/`.
+- [Beguš et al. S58B](../SOURCES.md#s58b-spectral-labels) for autovbycoda and per-click strings on focal rows. Place codasp.csv in `$D/S58B/`.
+
+Use the twelve S06 v2 files matching the [plan](label-motion-plan.md) with original names in the [sensor manifest](translator/sensors.sha256). The log records row, angular cue, mixed status, predictions and history. The checker reconstructs angles and categories independently, then refits both forecasts.
+
+```sh
+python3 -IB experiments/label-motion.py "$D" > "$D/label-motion.txt"
+python3 -IB experiments/label-motion_check.py "$D" "$D/label-motion.txt"
+```
+
+181 of 952 codas had mixed labels. Adding recent rotation raised Brier loss from 0.233303 to 0.233779.
+

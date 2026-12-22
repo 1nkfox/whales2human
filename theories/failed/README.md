@@ -303,5 +303,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-689 Last other role](last-voice.md) | Adding the final gap ratio raised Brier error on all six dates for the return of the most recent other role. | Test latency with independent caller tracks. |
 | [T-693 · Vertical backtracking after openings](depth-retrace.md) | Mean error was 0.020795 from history, 0.020852 with acceleration and 0.014172 predicting zero. | Compare independently located calls during active vertical reversals using calibrated depth noise on separate dates. |
 | [T-695 · Early stroke share](stroke-share.md) | Adding four points after a feeding mark raised error on all four pairs. | Calibrate stroke measurements on independent pairs. |
+| [T-696 · Rotation and mixed labels](label-motion.md) | 181 of 952 codas had mixed labels. Adding recent rotation raised Brier loss from 0.233303 to 0.233779. | Compare the same calls on independently oriented receivers and score blinded labels on separate dates. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
