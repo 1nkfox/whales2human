@@ -79,6 +79,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-998 · Which closing gaps have a local peer?](closing-support.md) | Exploratory. Check retained pairs per hour and independent groups before a new passive trial. |
 | [T-1028 · Which half-second?](half-second.md) | Test whether B follows the arrival time at B more closely than emission at A. Require continuous coverage and within-recording contrasts at the same elapsed time. |
 | [T-1036 · Can the absolute waits rule out a planned power target?](sign-ceiling.md) | Test support before revealing pilot signs. No population or field inference. |
+| [T02 · Shorter-wait calibration](wait-count-power.md) | No sample size recommended: 4/24 null scenarios exceeded the stop. Calibrate the complete test on simulated encounters with shared conditions and missing follow-up. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
 | [W03 · A missed direct peak](w03-delayed-pick.md) | One of two pairs on one reused date withstands any one late A1 or A2 pick under the split-five constraints. Seek new synchronized views with blind first arrivals and independent source identities. |

@@ -169,6 +169,8 @@ Row numbers count the header as 1. Keep the case file private.
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
 
+[T02 · Shorter-wait calibration, #1586](wait-count-power/README.md) · [Plan](wait-count-power-plan.md) · [Report](../theories/current/wait-count-power.md). Four of 24 null scenarios exceeded the 10% stop for the simplified rule. No sample size recommended.
+
 ## Scheduled copy
 
 [T02 report](../theories/failed/scheduled-copy.md) · [Plan](scheduled-copy-plan.md) ·

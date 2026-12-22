@@ -2433,6 +2433,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 by @IvanMihienko in [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327). No discovery changed. The [count and wait test](theories/failed/wait-count.md) raised timing error across 13 reused dates. The separate 600 ms forecast had the opposite sign, including after [excluding disputed credits](theories/failed/wait-count.md#disputed-wearer-credits). Its error depended on weighting and lockout. No verified listener response or progress change.*
 
+*Reviewed 2026-12-22 by @IvanMihienko in [#1586](https://github.com/DenisSergeevitch/whales2human/pull/1586). No discovery changed. The [simplified shorter-wait test](theories/current/wait-count-power.md) exceeded its false-pass limit in four null scenarios. Sample-size advice withdrawn. No new recordings or change to [#1327](https://github.com/DenisSergeevitch/whales2human/pull/1327) or the progress bar.*
+
 
 
 
