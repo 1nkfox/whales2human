@@ -1494,7 +1494,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1183](https://github.com/DenisSergeevitch/whales2human/pull/1183). No discovery changed. [T-1183](theories/current/juvenile-support.md) The descriptive contrast held. Scar reversed under higher minimum counts. No learning inference.*
 
-*Reviewed 2026-12-22 in [#1472](https://github.com/DenisSergeevitch/whales2human/pull/1472). No discovery changed. [T-1472](theories/current/id-bootstrap.md) Shape helped on supplied marks.*
+*Reviewed 2026-12-22 in [#1472](https://github.com/DenisSergeevitch/whales2human/pull/1472). No discovery changed. [T-1472](theories/current/id-bootstrap.md) The gain depended on cutoff and level contrast.*
 
 *Reviewed 2026-12-22 in [#1076](https://github.com/DenisSergeevitch/whales2human/pull/1076). No discovery changed. [T-1076](theories/current/adult-practice.md) found an unstable adult average in within-caller repetitions, without testing listener timing.*
 

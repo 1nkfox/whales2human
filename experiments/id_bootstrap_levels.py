@@ -112,6 +112,18 @@ def main(root):
         predictions["quota", model] = pred
         print("quota boundary", model, score[ranked[335:337]])
 
+    draws = np.random.default_rng(1472).multinomial(len(keys), [1/len(keys)]*len(keys), size=20000)
+
+    def resample(pred):
+        # Paired sampling of full groups after fixing all decisions.
+        contributions = np.array([
+            [sum((groups == k) & (pred > 0) & (pred == actual)),
+             sum((groups == k) & (pred > 0)), sum((groups == k) & (actual > 0))]
+            for k in keys])
+        correct, proposals, positives = (draws @ contributions).T
+        assert np.all(proposals + positives > 0)
+        return 2*correct/(proposals+positives), contributions[contributions[:, 2] > 0, 0]
+
     for setting in ("fixed", "quota", "S04-held", "S04-fit"):
         omissions = {}
         for model in MODELS:
@@ -124,6 +136,10 @@ def main(root):
                   "hits by dB", [sum(hit & b) for b in bins])
             omissions[model] = np.array([f1(pred[groups != k], actual[groups != k]) for k in keys])
         for rival in ("L", "TL"):
+            a, ah = resample(predictions[setting, "TLS"])
+            b, bh = resample(predictions[setting, rival])
+            print(setting, rival, "F1 bootstrap", np.percentile(a-b, [2.5, 50, 97.5]),
+                  "hit wins ties losses", sum(ah > bh), sum(ah == bh), sum(ah < bh))
             diff = omissions["TLS"]-omissions[rival]
             print(setting, "omit TLS minus", rival, diff.min(), diff.max(),
                   "positive", sum(diff > 0), "negative", sum(diff < 0))

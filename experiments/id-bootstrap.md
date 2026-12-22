@@ -1,8 +1,8 @@
-# Four ungrouped marks yielded 305 correct pairings and 31 false starts
+# Pulse shape helped pair annotated clicks at similar levels
 
 T-1472 · @alitsvin with Codex · [Plan 7a39bc55c](id-bootstrap-plan.md) · [Code](id_bootstrap.py)
 
-**The shape test passed on the remote recordings.** At the frozen 0.80
+**The planned comparison passed at its fixed cutoff.** At the frozen 0.80
 threshold, timing, level and shape together proposed two tracks for
 336 of 2,564 four-mark windows. Of those proposals 305 agreed exactly
 with the worksheet (90.77% precision). This recovered 51.52% of 592
@@ -10,6 +10,13 @@ annotated interleavings. Timing and level alone recovered 26.35% at
 similar precision. **Twenty-one false starts split a single worksheet
 row.** Neither the rows nor the predictions establish how many animals
 called.
+
+The [review follow-up](id-bootstrap-levels.md) narrows this result.
+At equal coverage, level alone got 306/336 versus 305/336 with all
+features. Among 173 true windows below 3 dB contrast, the full model
+recovered 56 and level alone none. Above 6 dB level alone recovered
+264/269 versus 184. These are post hoc strata. Resampling recording
+groups includes zero in the fixed-cutoff F1 gain over timing and level.
 
 ## What the classifier saw
 

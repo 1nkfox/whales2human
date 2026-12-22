@@ -112,6 +112,23 @@ are spent limit the pooled comparison. The present evidence supports
 a dependence on operating point and level contrast. Generalization
 requires new annotated encounters and independently established sources.
 
+For a complementary check, draw 14 groups with replacement 20,000
+times (NumPy default generator, seed 1472). Resample the same groups
+for both models with predictions and cutoffs fixed. These percentile
+ranges describe group composition sensitivity. They assume exchangeable
+groups and omit training variation and quota reselection.
+
+| Rule | TLS minus L, 2.5–97.5% | TLS minus TL, 2.5–97.5% |
+|---|---:|---:|
+| 0.80 |−.083 to +.316|−.003 to +.323|
+| 336 |−.284 to +.079|−.236 to +.097|
+| Held dates |−.017 to +.126|+.103 to +.250|
+| In fit |−.041 to +.094|+.063 to +.168|
+
+At 0.80, TLS had more hits than TL in eight of the twelve groups
+with positives, tied in one and had fewer in three. The interval
+includes zero despite every single group omission remaining positive.
+
 Use the [original replay setup](id-bootstrap.md#replay) and the original
 script at cb5466deb. The addendum checks its SHA-256 and all manifests.
 

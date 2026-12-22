@@ -4,7 +4,7 @@ T-1472 · [#1472](https://github.com/DenisSergeevitch/whales2human/pull/1472) ·
 
 Does pulse shape help identify interleaved rows when no grouping is supplied?
 
-A May-trained model proposed 336 starts on remote recordings. It matched 305 of 592 annotated interleavings. Exact F1 rose from 40.78% to 65.73% with shape. **Shape helped on supplied marks.** Test the full recording without supplied marks.
+At 0.80, adding shape raised F1 from .408 to .657. At 336 proposals level alone matched 306 versus 305 with all features. **The gain depended on cutoff and level contrast.** Validate low-contrast pairs on independent recordings.
 
 Exploratory analysis of reused recordings. Related work [#587](https://github.com/DenisSergeevitch/whales2human/pull/587) · [#636](https://github.com/DenisSergeevitch/whales2human/pull/636) · [#1435](https://github.com/DenisSergeevitch/whales2human/pull/1435) · [#1468](https://github.com/DenisSergeevitch/whales2human/pull/1468) · [#1470](https://github.com/DenisSergeevitch/whales2human/pull/1470).
 
