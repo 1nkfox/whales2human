@@ -7,7 +7,7 @@ import math
 import zipfile
 from bisect import bisect_left
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from itertools import pairwise
 from pathlib import Path
 from statistics import mean
@@ -69,10 +69,10 @@ def read(path):
         for tag, start, width, row in rows("btab"):
             index = bisect_left(times[tag], start)
             prefix = []
-            for offset, time in enumerate(times[tag][index:index + 9]):
-                if time + 500 > start + width or time >= start + 500 * (offset + 1):
+            for time in times[tag][index:index + 9]:
+                if time + 500 > start + width or (not prefix and time >= start + 500):
                     break
-                if offset and time != prefix[-1].start + 500:
+                if prefix and time != prefix[-1].start + 500:
                     break
                 prefix.append(bins[tag][time])
             groups[tag[5:8]].append(Mark(row[""], tag, start, start + width, tuple(prefix)))
@@ -110,9 +110,10 @@ class Decision:
     lead: float
 
 
-def decide(marks, recipient, history, window, shift):
+def decide(marks, recipient, window, shift):
     """Use B's onset and completed prefix. Shift only the other tags, in ms."""
     lower, upper = window
+    history = recipient.bins[:5]
     if not lower <= recipient.start <= upper:
         return "outside"
     if not usable(history, 5) or history[4].start + 500 > upper:
@@ -131,7 +132,7 @@ def decide(marks, recipient, history, window, shift):
     earlier = sender.bins[:8]
     first_speed = history[2].depth - history[0].depth
     last_speed = history[4].depth - history[2].depth
-    rates = [item.rate for item in history[:5]]
+    rates = [item.rate for item in history]
     own = (history[4].depth, first_speed, last_speed, abs(last_speed - first_speed),
            abs(first_speed + last_speed), *rates, roughness(rates))
     other_rates = [item.rate for item in earlier]
@@ -139,8 +140,25 @@ def decide(marks, recipient, history, window, shift):
                (earlier[-1].depth - earlier[0].depth) / 3.5,
                abs(earlier[-1].depth - history[4].depth), *sorted(other_rates))
     return Decision(sender.key, recipient.key, own, context, roughness(other_rates),
-                    all(item.fine for item in earlier + history[:5]),
+                    all(item.fine for item in earlier + history),
                     (recipient.start - earlier[-1].start - 500 - shift) / 1000)
+
+
+def check_prefix(marks, recipient, window, shift, decision):
+    """Censor all views at issue, even when the decision was to abstain."""
+    prefix = recipient.bins[:5]
+    if len(prefix) < 5:
+        return
+    issue = prefix[-1].start + 500
+    visible = []
+    for mark in marks:
+        cutoff = issue if mark.tag == recipient.tag else issue - shift
+        if mark.start <= cutoff:
+            visible.append(replace(mark, end=min(mark.end, cutoff),
+                                   bins=tuple(item for item in mark.bins if item.start + 500 <= cutoff)))
+    truncated = replace(recipient, end=issue, bins=prefix)
+    if decision != decide(visible, truncated, window, shift):
+        raise ValueError(f"Future data changed the decision at {recipient.key}")
 
 
 def select(marks, group, shift, details):
@@ -148,27 +166,26 @@ def select(marks, group, shift, details):
     counts = Counter()
     cases = []
     for recipient in marks:
-        history = recipient.bins[:5]
-        decision = decide(marks, recipient, history, window, shift)
+        decision = decide(marks, recipient, window, shift)
+        if not shift:
+            check_prefix(marks, recipient, window, shift, decision)
         if isinstance(decision, str):
             counts[decision] += 1
             if details:
                 print("skip", recipient.key, decision)
             continue
-        if decision != decide(marks, recipient, recipient.bins, window, shift):
-            raise ValueError("Later B bins changed decision")
         side = "high" if decision.cue >= 1 else "low"
         counts["issued_" + side] += 1
         future = recipient.bins[5:9]
         if (len(future) != 4 or future[-1].start + 500 > window[1]
                 or not all(math.isfinite(item.depth) for item in future)):
             counts["lost_" + side] += 1
-            if details:
-                print("lost", recipient.key, decision.sender, side)
-            continue
-        change = abs(future[-1].depth - 2 * history[-1].depth + history[0].depth) / 2
+            change = None
+        else:
+            change = abs(future[-1].depth - 2 * recipient.bins[4].depth + recipient.bins[0].depth) / 2
         cases.append((decision, change))
-    print("selection", shift, group, "marks", len(marks), dict(counts), "scored", len(cases))
+    print("selection", shift, group, "marks", len(marks), dict(counts),
+          "scored", sum(target is not None for _, target in cases))
     return cases
 
 
@@ -191,22 +208,38 @@ def ridge(training, test, include_context):
     return np.maximum(0, targets.mean() + standardized(features(test)) @ slopes)
 
 
-def forecasts(training, test, marks, details):
+def forecasts(training, test, marks, details, check_missing=False):
     own = ridge(training, test, False)
     context = ridge(training, test, True)
     center = mean(case.cue for case, _ in training)
     lookup = {mark.key: mark for mark in marks}
     # Across nonzero cyclic shifts each other distinct cue appears once.
     cues = defaultdict(dict)
-    for case, _ in test:
-        cues[lookup[case.sender].tag][case.sender] = case.cue
+    for case, target in test:
+        if target is not None:
+            cues[lookup[case.sender].tag][case.sender] = case.cue
     results = []
+    margins = []
+    counts = Counter()
+    prior = defaultdict(list)
     if details:
         print("B A target own context adjusted Q context_SE adjusted_SE lead_s fine")
     for (case, target), baseline, reference in zip(test, own, context, strict=True):
         sender = lookup[case.sender]
         direction = reference * (case.cue - center)
         adjusted = reference + 0.25 * direction
+        side = "up" if adjusted > reference else "down" if adjusted < reference else "flat"
+        counts["issued_" + side] += 1
+        if check_missing:
+            # Maximize the 2% margin for each unobserved outcome. No imputation in scoring.
+            value = target if target is not None else max(0, (adjusted - 0.98 * reference) / 0.02)
+            margins.append((case, 0.98 * (reference - value)**2 - (adjusted - value)**2))
+        if target is None:
+            counts["lost_" + side] += 1
+            if details:
+                print("lost", case.recipient, case.sender, side, reference, adjusted)
+            continue
+        prior[side].append(case.own[3])
         alternatives = [cue for key, cue in cues[sender.tag].items() if key != sender.key]
         rotated = mean((reference * (1 + 0.25 * (cue - center)) - target)**2
                        for cue in (alternatives or [case.cue]))
@@ -218,6 +251,10 @@ def forecasts(training, test, marks, details):
             print(case.recipient, case.sender, *(f"{value:.12f}" for value in
                   (target, baseline, reference, adjusted, case.cue, *errors[3:], case.lead)),
                   int(case.fine))
+    if check_missing:
+        print("training_mean_Q", center, dict(counts), "mean_prior_by_update",
+              {side: mean(values) for side, values in prior.items()})
+        print("max_2pct_margin", average(margins))
     return results
 
 
@@ -234,11 +271,17 @@ def report(label, values):
     print(label, *(f"{value:.9f}" for value in values[:6]),
           "gain_pct", round(100 * (1 - values[4] / values[3]), 4),
           "best_k", round(best, 6), "max_gain_pct",
-          round(100 * best * (linear - best * quadratic) / values[3], 4))
+          round(100 * max(0, best * (linear - best * quadratic)) / values[3], 4))
 
 
-def audit(results, marks):
+def audit(results, marks, group):
     distinct = {case.sender for case, _ in results}
+    recipients = {case.recipient for case, _ in results}
+    lookup = {mark.key: mark for mark in marks}
+    detections = sum(item.rate / 2 for key in distinct for item in lookup[key].bins[:8])
+    print("distinct_A_bins", 8 * len(distinct), "A_detections", detections,
+          "marks_in_both_roles", len(distinct & recipients),
+          "wins", sum(values[4] < values[3] for _, values in results))
     gains = []
     for key in distinct:
         losses = average([row for row in results if row[0].sender != key])
@@ -260,10 +303,18 @@ def audit(results, marks):
         if subset:
             print(label, len(subset), "mean_prior", mean(case.own[3] for case, _ in subset))
             report(label, average(subset))
-    print("min_lead", min(case.lead for case, _ in results),
-          "cross_tag_onsets_within_1s", sum(
-              left.tag != right.tag and abs(left.start - right.start) <= 1000
-              for index, left in enumerate(marks) for right in marks[:index]))
+    close = [(left, right) for index, left in enumerate(marks) for right in marks[:index]
+             if left.tag != right.tag and abs(left.start - right.start) <= 1000]
+    print("min_lead", min(case.lead for case, _ in results), "near_onsets", len(close),
+          "both_edges_near", sum(abs(left.end - right.end) <= 1000 for left, right in close))
+    disputed = {mark.key for pair in close for mark in pair}
+    lower, upper = WINDOWS[group]
+    screened = [row for row in results
+                if row[0].sender not in disputed and row[0].recipient not in disputed]
+    interior = [row for row in results if lookup[row[0].sender].start >= 1000 * (lower + 300)
+                and lookup[row[0].recipient].bins[8].start + 500 <= 1000 * (upper - 300)]
+    report(f"separate_{len(screened)}", average(screened))
+    report(f"interior_{len(interior)}", average(interior))
 
 
 def main():
@@ -279,20 +330,37 @@ def main():
         scores = {}
         print("group zero repeat own context adjusted rotated")
         for group, test in samples.items():
-            training = [row for other, rows in samples.items() if group != other for row in rows]
-            results = forecasts(training, test, groups[group], details)
+            training = [row for other, rows in samples.items() if group != other
+                        for row in rows if row[1] is not None]
+            results = forecasts(training, test, groups[group], details, check_missing=not shift)
             scores[group] = average(results)
             report(group, scores[group])
-            keys = {(case.recipient, case.sender) for case, _ in test}
+            keys = {(case.recipient, case.sender) for case, _ in results}
             if not shift:
                 nominal[group] = keys
-                audit(results, groups[group])
+                audit(results, groups[group], group)
+                if group != "186":
+                    restricted = [row for row in training if not row[0].recipient.startswith("sw17_186")]
+                    report("refit_without_186", average(forecasts(restricted, test, groups[group], False)))
             else:
                 print("removed_pairs", len(nominal[group] - keys), "added_pairs", len(keys - nominal[group]))
         report("all", np.mean(list(scores.values()), axis=0))
         for omitted in scores:
             report("omit_" + omitted, np.mean([score for group, score in scores.items()
                                                if group != omitted], axis=0))
+        if not shift:
+            deciding = ("199", "182")
+            support = all(len(nominal[group]) >= 20
+                          and len({sender for _, sender in nominal[group]}) >= 10
+                          and len({key.rsplit("_", 1)[0] for key, _ in nominal[group]}) >= 2
+                          for group in deciding)
+            if not support:
+                print("Inconclusive: insufficient support")
+            elif any(scores[group][4] > 0.98 * scores[group][3]
+                     or scores[group][4] >= scores[group][2] for group in deciding):
+                print("Retire the update: failed the primary comparison")
+            else:
+                print("Primary comparison passed. Inspect the remaining guards in plan.md")
 
 
 if __name__ == "__main__":
