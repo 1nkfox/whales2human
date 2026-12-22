@@ -270,6 +270,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @Takexito · [#386](https://github.com/DenisSergeevitch/whales2human/pull/386) (third review revision) | [T-386](theories/failed/voice-reply.md) | Same pinned [S19A](#s19a-retagged-deployment) table and [S01](#s01-dominica-dialogues) `Date` join as the rows above. Changed use: a stored `ICI1`–`ICI40` value of exactly 0 within the first `nClicks` − 1 gaps is read as missing (14 rows, row 396 included), so that coda's end is unknown (post hoc, contributor self-review after the sibling result #403). No new external source or literature. No source rows redistributed. |
 | 2026-12-20 | @Takexito · [#386](https://github.com/DenisSergeevitch/whales2human/pull/386) (fourth review revision) | [T-386](theories/failed/voice-reply.md) | Same pinned [S19A](#s19a-retagged-deployment) table and [S01](#s01-dominica-dialogues) `Date` join as the rows above. Changed use: a non-reply (y = 0) now needs another annotated S19A coda (any `Focal` value) on the same `Tag` and `REC` whose `TsTo` lies within 30 s after the 3 s horizon; otherwise the outcome is unknown (post hoc, contributor self-review after the sibling result #403). One development outcome changes (row 1176). No new external source or literature. No source rows redistributed. |
 | 2026-12-21 | @TeaOwl [#390](https://github.com/DenisSergeevitch/whales2human/pull/390) | [T-390 Timely assignments](theories/failed/timely.md) | [S19A](#s19a-retagged-deployment). Reuse [#384](https://github.com/DenisSergeevitch/whales2human/pull/384) development views and reader. Use Tag, REC, Focal, Whale, TsTo, nClicks and ICI fields to reconstruct deadlines, swap constraints and third-gap errors. No new external material. |
+| 2026-12-21 | @9yocat-rgb [#391](https://github.com/DenisSergeevitch/whales2human/pull/391) | [T-391 Delayed movement](theories/failed/delayed-motion.md) | [S391P](#s391p-delayed-movement-comparison) timing profile. Reuse [T-37](theories/current/entry-motion.md) and [T-132](theories/failed/pitch-delay.md) sources. Align [S01](#s01-dominica-dialogues) roles, starts and click gaps and [S19A](#s19a-retagged-deployment) focal flags, gaps and pulse intervals with [S06](#s06-depth-and-posture) v2 acceleration, depth and pitch. Use [S18](#s18-tag-fields) for fields. Recount four windows and forecast spikes on separate dates. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -1689,6 +1690,25 @@ for field work, annotation and reuse.
   [time-shift tests](https://doi.org/10.1371/journal.pbio.3002758)
   (2024), Figure 2B on calibration. Method citations only. No article
   text, figures or code from those papers are bundled.
+
+## S391P Delayed movement comparison
+
+**@Takexito with Claude Opus 5.5**, 2026.
+[A listener made no sudden movement locked to the end of another whale's coda](https://github.com/DenisSergeevitch/whales2human/pull/286).
+[Method at dc8bb202](https://github.com/Takexito/whales2human/blob/dc8bb202eb689d9435f0f69fae44dd5284de63bf/experiments/sudden_move.py),
+[project MIT license](LICENSE) for original project work.
+For [T-391](theories/failed/delayed-motion.md) we read the
+four-window profile and the spike, coverage, duplicate and spacing
+rules. We reconstructed the counts from the original observations.
+We did not run the PR code or reuse its fitted forecasts.
+
+Field and annotation credits remain with the teams in
+[S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) and
+[S19A](#s19a-retagged-deployment). Use 12 S06 development views and
+103a for the recount, one view per date for forecasting, and same-day
+wearer labels to check credits. Retain the source terms above.
+[Input versions and transformations](experiments/README.md#delayed-movement).
+No source tables or traces included.
 
 ## Adding credit
 

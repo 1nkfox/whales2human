@@ -416,3 +416,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#390](https://github.com/DenisSergeevitch/whales2human/pull/390). No discovery changed. [T-390](theories/failed/timely.md) missed the planned gain against timely substitutions.*
 
+*Reviewed 2026-12-21 in [#391](https://github.com/DenisSergeevitch/whales2human/pull/391). No discovery changed. The [four-second warning](theories/failed/delayed-motion.md) worsened recipient movement forecasts on all four test dates. The existing dive finding concerns the caller.*
+
