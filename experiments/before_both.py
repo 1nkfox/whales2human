@@ -109,7 +109,7 @@ def target(future):
     return 0
 
 
-def sample(name, rows, ends, offset=0):
+def sample(name, rows, ends, offset=0, lead=0):
     groups = defaultdict(list)
     marked = [m for m, _ in rows]
     weak = {m for m, missing in rows if missing} | src.disputed(marked)
@@ -157,7 +157,7 @@ def sample(name, rows, ends, offset=0):
                 continue
             labels, past = memo
             cnt["issued"] += 1
-            stop = tick + 9 * Q
+            stop = tick + 9 * Q + lead * T
             if end < stop:
                 cnt["edge"] += 1
                 continue
@@ -173,7 +173,7 @@ def sample(name, rows, ends, offset=0):
             )
             fut = [
                 (
-                    starts[k] - tick,
+                    starts[k] - tick - lead * T,
                     labels.index(g[k].role) if g[k].role in labels else 2,
                 )
                 for k in range(mid, hi)
@@ -202,7 +202,7 @@ BIN = (B[:, None] >= np.array([0.25, 0.75, 1.25, 1.75])).sum(axis=1) - 1
 WEIGHTS = np.eye(4)[BIN] / np.bincount(BIN)
 
 
-def features(ticks, typical):
+def features(ticks, typical, lead=0):
     """Eight alternatives. Columns 0:4 have X second, 4:8 have Y second."""
     phase = np.tile(np.arange(4), 2) / 3
     x = np.array([np.bincount([w for _, w in e.past], minlength=2) for e in ticks])
@@ -237,7 +237,7 @@ def features(ticks, typical):
         first = 1 - second
 
         def peak(j, grid, p):
-            return np.exp(-2 * (age[j, :, None] + grid - p[:, None]) ** 2)
+            return np.exp(-2 * (age[j, :, None] + grid + lead - p[:, None]) ** 2)
 
         pa = peak(first, A, period[first])
         pb = peak(second, B, period[second])
@@ -374,9 +374,9 @@ def rotate(test, features, z, y, reference):
     )
 
 
-def evaluate(name, test, model, audit=None):
+def evaluate(name, test, model, audit=None, lead=0):
     typical, weights, cuts = model
-    x = features(test, typical)
+    x = features(test, typical, lead)
     y = np.array([e.y for e in test])
     p = np.stack([probs(x @ b) for b in weights], axis=1)
     err = np.column_stack([losses(pm, y) for pm in p.transpose(1, 0, 2)])

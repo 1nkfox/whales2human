@@ -146,12 +146,53 @@ def coverage(d):
     )
 
 
+def earlier(raw, ends, late, model):
+    rows = m.sample("long", raw["S19A"], ends, lead=1)
+    train = [e for e in rows if e.date in m.EARLY]
+    test = [e for e in rows if e.date not in m.EARLY]
+    print("long training", len(train), sum(e.y > 0 for e in train))
+    alternative = m.fit(train, lambda v, t: m.features(v, t, lead=1))
+    m.evaluate("long", test, alternative, lead=1)
+    later = {(e.rec, e.time, frozenset(e.labels)): e for e in late}
+    matched = []
+    for e in test:
+        other = later.get((e.rec, e.time + m.T, frozenset(e.labels)))
+        if other is not None:
+            matched.append((e, other))
+    print(
+        "same target times",
+        len(matched),
+        "switch status changed",
+        sum(bool(a.y) != bool(b.y) for a, b in matched),
+    )
+    m.evaluate("same-long", [a for a, b in matched], alternative, lead=1)
+    m.evaluate("same-near", [b for a, b in matched], model)
+    if "S04" in raw:
+        may = m.sample("May-long", raw["S04"], ends, lead=1)
+        m.evaluate("May-long", may, alternative, lead=1)
+    x = m.features(late, model[0])
+    y = np.array([e.y for e in late])
+    budget = sum(1 - m.probs(x @ model[1][1])[:, 0] > model[2][1])
+    for name, b in zip(m.NAMES[1:], model[1][1:]):
+        p = m.probs(x @ b)
+        top = np.argsort(p[:, 0], kind="stable")[:budget]
+        print(
+            "budget",
+            name,
+            budget,
+            "real",
+            sum(y[top] > 0),
+            "exact",
+            sum(p[top, 1:].argmax(axis=1) + 1 == y[top]),
+        )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("--coverage", action="store_true")
     args = parser.parse_args()
-    raw, ends = m.inputs(args.data, False)
+    raw, ends = m.inputs(args.data, args.coverage)
     rows = m.sample("S19A", raw["S19A"], ends)
     dev = [e for e in rows if e.date in m.EARLY]
     late = [e for e in rows if e.date not in m.EARLY]
@@ -160,5 +201,6 @@ if __name__ == "__main__":
     examples(late, model, raw["S19A"])
     m.evaluate("no061", late, m.fit([e for e in dev if e.date != "sw061"]))
     m.evaluate("pause", [e for e in late if e.past[0][0] >= 1], model)
+    earlier(raw, ends, late, model)
     if args.coverage:
         coverage(args.data)
