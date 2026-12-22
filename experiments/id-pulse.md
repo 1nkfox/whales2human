@@ -2,13 +2,19 @@
 
 @alitsvin with Codex · exploratory · [Plan](id-pulse-plan.md) at 17f542e48
 
-**Review update.** A nearest single delay matches the profile on pooled
-fractional hits. See the [tie audit](#stronger-single-delay-comparison-after-review).
+**One delay was enough to match the profile.** On six held dates the
+2–5 ms profile plus timing scored 72.12%. The [nearest single delay](#stronger-single-delay-comparison-after-review)
+scored 73.64% with half credit for ties, and shifting the profile to
+5–8 ms gave 72.49%. Neither the added complexity nor the chosen window
+has a demonstrated advantage.
 
-
-Adding a within-click delay profile to timing raised mean held-date
-accuracy from 38.84% to 72.12%. The strongest delay alone with timing
-gave 55.58%. Moving the profile window 30 ms earlier gave 35.29%.
+The original linear timing baseline scored 38.84%, close to 37.86% for
+always guessing 5560. Adding the profile gained 33.28 percentage points
+in that model. The [post-score checks](#nonlinear-timing-models-after-review)
+gave smaller gains of 9.39 points with one nearest neighbor and
+9.16–12.15 with random forests. The original linear model with timing
+and one delay scored 55.58%. Moving the profile window 30 ms earlier
+gave 35.29%.
 These are forced choices at clip end. Acoustic variables including
 pulse spacing contributed to the catalogue assignment itself. This
 does not establish who emitted a click or which whale heard it.
@@ -164,3 +170,50 @@ that post-selected subset gives 66. See #1414 for their direct comparison
 and #1410 for why the nearest median still needs an outsider test.
 Pulse spacing agrees with labels it helped assign. Only the frozen
 alignment convention is tested here.
+
+## Nonlinear timing models after review
+
+@DenisSergeevitch reproduced the original and nearest-delay scores
+and suggested stronger timing controls. We recorded the [post-score
+plan](id-pulse-plan.md#post-score-nonlinear-timing-checks-after-review)
+at 7c3d73680 after seeing the review. The [replay](id_pulse_nonlinear.py)
+uses the same 190 clips, six folds and timing features. Each model
+uses training-only standardization. Compare timing alone with timing
+plus the 2–5 ms profile within each model. Counts are correct clips.
+The fixed 5560 column uses no training data.
+
+| Date in 2005 | Clips | Fixed 5560 | One neighbor | Forest 1 | Forest 2 | Forest 3 |
+|---|---:|---:|---:|---:|---:|---:|
+| Jan 23 |78|22|48 → 61|51 → 67|51 → 68|51 → 69|
+| Jan 26 |9|0|1 → 5|2 → 2|2 → 2|2 → 2|
+| Feb 3 |47|23|29 → 36|32 → 37|32 → 37|32 → 37|
+| Feb 7 |12|9|7 → 7|9 → 11|8 → 12|9 → 12|
+| Feb 17 |16|12|9 → 7|10 → 10|10 → 10|10 → 10|
+| Feb 18 |28|0|27 → 25|26 → 28|26 → 28|26 → 28|
+
+The final column drops one date score at a time without refitting.
+
+| Model | Timing | With profile | Gain (pp) | Omit range (pp) |
+|---|---:|---:|---:|---:|
+| One nearest neighbor |57.56%|66.95%|+9.39|+2.38 to +13.77|
+| Forest seed 1 |64.34%|73.50%|+9.16|+6.89 to +10.99|
+| Forest seed 2 |62.95%|75.10%|+12.15|+7.92 to +14.58|
+| Forest seed 3 |64.34%|75.32%|+10.98|+8.17 to +13.17|
+
+The nearest-neighbor result agrees with the review. The reviewer's
+forest timing range of 64.7–66.0% and gains of 7.1–11.5 points differ
+from our replay. We used scikit-learn 0.22.2.post1 defaults except
+300 trees, square-root feature sampling, one worker, no class weights
+and seeds 1, 2 and 3. We did not tune to match the review. All models
+reuse the same dates. The seeds do not supply independent evidence.
+
+Use the same input directory and environment as above. The merged
+#1395 script matches the pinned SHA-256. With that script in
+experiments/ run
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_pulse_nonlinear.py ../inputs experiments/id_waveform.py
+```
+
+For a checkout predating the merge, pass the temporary #1395 runner
+from the replay section as the last argument.
