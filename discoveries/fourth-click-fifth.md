@@ -1,6 +1,6 @@
 # W04 · A quick fifth click tells which sharp openings go on
 
-@makifag · PR pending · parent [W04](fourth-click.md) · follows [#1323](https://github.com/DenisSergeevitch/whales2human/pull/1323) · 2026-12-22
+@makifag · [#1342](https://github.com/DenisSergeevitch/whales2human/pull/1342) · parent [W04](fourth-click.md) · follows [#1323](https://github.com/DenisSergeevitch/whales2human/pull/1323) · 2026-12-22
 
 **W04 says at click four that a Caribbean call may run long. The fifth click says much more.** After a sharp opening, a fifth click within 130 ms of the fourth was followed by seven or more clicks in **10 of 15** calls on other Caribbean dates. After a slower fifth click it was **2 of 20**. The same rule gave 10 of 11 against 0 of 11 at the 2023 birth.
 
