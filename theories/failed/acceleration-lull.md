@@ -71,8 +71,24 @@ Post hoc we treated each 10 Hz sample nearest any marked click as suspect. If it
 * Interpolating all nearest samples between adjacent unmasked values removed four detections. Line **1112** on 061b, the only overlap between the detectors, has three other starts within the next five seconds. The magnitude test tolerates ±2% there. Interpolation changed one value by 9.58% and erased the dip.
 * Across the 163 earlier and 52 later windows offering both types of sample, the date-balanced difference of within-window median absolute deviations from immediate-neighbor interpolation was +.172% and +.063% of window median at marked versus unmarked interior ticks. The upper tails differ too. These deviations include real motion. They do not measure sensor error, and interpolation can remove genuine activity.
 
+### Which call supplies the influential sample?
+
+In a [follow-up](../../experiments/acceleration-lull-masks.md) we interpolated the samples nearest only the opening train. This removed **one** detection, line 266. Leaving those samples alone and interpolating the other trains removed **three** (675, 1112, 2923). The two sets of ticks were disjoint in all 14 windows. Four windows, including 2923, lacked a tick from the opening train in the scored span. Interpolating all marked samples also **created** two detections (1585, 2166). So the 14 became 12.
+
+For line 1112, only one of the 50 single-sample interpolations erased the dip. That sample, number 40, is nearest the first click of **another** train, line 1114, 4.5352 seconds after the opening. The edit was 7.70% of the window median. It lowered the recovery bin from .0038073 to .0012552, below twice the larger middle bin (.0012794). The largest edit was elsewhere. Interpolating all the marks of line 1115 alone also erased the dip. These are post hoc perturbations. They cannot identify which train, if any, physically disturbed the tag.
+
+We then compared the actual marked samples with other placements of the same ordered lengths of runs of adjacent ticks. The [replay](../../experiments/acceleration_masks.py) counts all placements, then checks up to 8,192 per positive window and 512 per negative window. Keep runs in their original bins and margins, or let each run shift up to five ticks. Disjoint means no original marked tick may be edited. The last comparison permits partial overlap. The table shows the change in erasure rate (actual minus alternatives), averaging equally across dates with eligible positives.
+
+| Matched placements | Earlier coverage | Later coverage | Earlier difference | Later difference |
+|---|---:|---:|---:|---:|
+| Same bins, disjoint | 2/9 | 2/5 | −.211 | −.159 |
+| Within five ticks, disjoint | 6/9 | 4/5 | −.202 | −.252 |
+| Same bins, overlap allowed | 8/9 | 4/5 | −.098 | −.068 |
+
+**None of the four removed dips had a disjoint alternative in the same bins.** The five-tick rule covered only one of the four. The overlapping comparison covered all four but can edit the same samples. On 1112, 15,739 of the 79,119 alternatives erased the dip, including 14 of 207 sharing just two ticks, the smallest possible overlap. A separate exhaustive calculation for all positives confirmed the six directions. The three comparisons share data and only two or three dates support each cell. They give no evidence that interpolation at marked ticks is especially likely to erase a dip. They cannot settle that question where suitable controls are missing.
+
 A stronger test needs synchronized signals at a higher sample rate and independently scored fluke movement, with a verified caller and listener. The current evidence does not justify interpreting these events as pauses to listen.
 
 ## Replay
 
-From the repository root with CPython 3.11 or later run `python3 -I -B experiments/acceleration_lull.py DATA`. DATA contains `S19A/retagged.csv` and the twelve [pinned 10 Hz MAT files](../../experiments/translator/sensors.sha256) for the tags above under `S06/`. The program checks hashes. It prints per-date exclusions, cases, outcomes, omission tests, artifact checks and examples by S19A line. The post-hoc diagnostics never update the forecast. No source traces are redistributed.
+From the repository root with CPython 3.11 or later run `python3 -I -B experiments/acceleration_lull.py DATA`. DATA contains `S19A/retagged.csv` and the twelve [pinned 10 Hz MAT files](../../experiments/translator/sensors.sha256) for the tags above under `S06/`. The program checks hashes. It prints per-date exclusions, cases, outcomes, omission tests, artifact checks and examples by S19A line. The post-hoc diagnostics never update the forecast. Run `python3 -I -B experiments/acceleration_masks.py DATA` with CPython 3.13 for the matched controls and attribution. No source traces are redistributed.
