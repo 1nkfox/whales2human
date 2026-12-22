@@ -20,6 +20,43 @@ Expect 16,654 primary donor rows, intact 4/6 versus 5 expected, right-deleted
 seven and none matching. The intact result with four-click rows restored is
 5/19 versus 4, and the three newcomers still have no qualifying mild peers.
 
+## Codas off California
+
+[Results](../theories/current/california-codas.md) · [Plan](california-codas-plan.md) and
+[later note](california-codas-plan-note.md) ·
+[files and split](california-codas-files.csv) · [SHA-256](california-codas-held-out-files.sha256).
+Needs numpy 2.3.5, scipy 1.16.3, matplotlib and the `flac` command. `DATA` is a folder outside
+the checkout with the [S02 v2](../SOURCES.md#s02-pacific-codas) CSV as `S02.csv`. The search
+streams 44 GB from NOAA's public bucket and keeps click tables and short clips.
+
+```sh
+python3 -s -E experiments/california_codas.py DATA --test
+python3 -s -E experiments/california_codas.py DATA --search held-out --procs 6
+python3 -s -E experiments/california_review.py DATA held-out
+cp experiments/california-codas-held-out-marks.csv DATA/held-out-review/marks.csv
+python3 -s -E experiments/california_review.py DATA held-out --score
+python3 -s -E experiments/california_leads.py DATA
+```
+
+Expect 385 clips with the key in [this file](california-codas-held-out-key.csv), then the
+[score](california-codas-held-out.txt) with 9 of 245 proposed runs marked coda and no encounter
+that qualifies, and the [checks and reader comparison](california-codas-held-out-leads.txt).
+`california_leads.py` was written after the score. The score lists encounters 62 and 63 apart;
+they are one, so 39 encounters were held out. For the development table, copy
+[its key](california-codas-development-key.csv) and [its marks](california-codas-development-marks.csv)
+to `DATA/development-review/` as `key.csv` and `marks.csv`, search `development` and score it: 64 of
+69 planted codas. The counts of marks need only these two files.
+
+```sh
+python3 -I experiments/california_files.py --test
+python3 -I experiments/california_files.py LISTING DETECTIONS OTHER --check
+python3 -I experiments/california_files.py LISTING DETECTIONS OTHER --frozen
+```
+
+The three inputs are described in the program. `--check` joins 62 and 63 and finds no encounter with both
+development and held-out files. `--frozen` gives the split that was used. To mark anew, use the sheets before
+opening any of these files.
+
 ## Click boundaries
 
 [Results](../theories/current/turns-boundaries.md) · [Plan and amendments](turns-boundaries-plan.md).
@@ -625,6 +662,25 @@ Expect 90 scored continuations on 28 dates, 195 triggers without a next
 mark, and a difference of -0.254594612 in equal-date absolute log error
 (halfway return minus immediate return). The independent check agrees
 on all 24,237 row decisions and 90 errors per model.
+
+## W01 ninth-click prefix order
+
+[Plan](w01-prefix-rise-plan.md) · [Result](../theories/current/w01-prefix-rise.md).
+Use the pinned [S02 v2 CSV](../SOURCES.md#s02-pacific-codas), Python 3.11
+or later and NumPy. The independent replay also uses SciPy. Tested with
+Python 3.11.9, NumPy 1.26.4 and SciPy 1.16.2. Set `D` to an input
+directory outside the checkout and choose a new local filename for the audit.
+
+```sh
+python3 -IB experiments/w01_prefix_rise.py "$D/pacific_coda_data.csv" --audit-output "$D/prefix-audit.csv"
+python3 -IB experiments/w01_prefix_rise_check.py "$D/pacific_coda_data.csv" --audit "$D/prefix-audit.csv"
+```
+
+Expect 354 eligible prefixes on 56 dates, 258 with at most two later marks.
+The equal-date loss is 0.726148 at baseline and 0.751358 adding the order
+feature. The gain is −0.025211 bits per row. The date interval is
+[−0.076195, +0.020155] and the planned decision is inconclusive.
+The checker verifies every audit row and reports the recomputed scores.
 
 ## Two edges of a gap
 
@@ -37879,6 +37935,25 @@ python3 -I experiments/birth_specificity.py "$HOME/whales2human-inputs" --out /t
 ```
 
 Expect `5,727` usable S05 calls (`625` in the delivery window, `723` excluded by the two-minute buffer, `4,379` in other retained phases), `2,746` deduplicated S01 calls across the seven development dates (after removing `270` cross-tag duplicates), `760` comparison rows written to `--out`, and `0` of `40` rules passing the specificity criteria (best supported rule: W03 split five with `177/625` delivery hits, `10.06%` equal-date S01 flag rate, `2.77%` modeled PPV at 1% prevalence).
+
+## Two tags, one lag
+
+[Result](../theories/current/two-tags-one-lag.md) · [Plan](two-tags-one-whale/plan.md) · [Before the score](two-tags-one-whale/development.txt) · [Expected output](two-tags-one-whale/output.txt).
+Python 3.13. In an empty folder D outside the tree put `Supplementary_data.Rdata` ([S160W](../SOURCES.md#s160w-norway-2019-paired-tags)), `clall.txt` ([S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)),
+the [S19A](../SOURCES.md#s19a-retagged-deployment) table as `s19a.csv` and a folder `S06` with **every** 2014 and 2015 file `sw1*prh10.mat` used here ([S06](../SOURCES.md#s06-depth-and-posture)). The scorer checks the [hashes](two-tags-one-whale/inputs.sha256) of all 20 files, and so does `power.py`, which reads all 17 in `S06`: 106a/b, 114a/b, 119a/b, 061b/c, 078a/b/c, 090a/b, 091a/b and 100a/b.
+
+```sh
+python3 -m venv "$D/env"; P="$D/env/bin/python"; E=experiments/two-tags-one-whale
+"$P" -m pip install rdata==1.1.0 numpy==2.5.5 scipy==1.18.1 pandas==3.1.2
+"$P" -I -W ignore $E/same_whale.py "$D" --dev
+"$P" -I -W ignore $E/power.py "$D"
+"$P" -I -W ignore $E/same_whale.py "$D"
+"$P" -I -W ignore $E/recount.py "$D"
+"$P" -I -W ignore $E/after.py "$D"
+"$P" -I -W ignore $E/review.py "$D"
+```
+
+Under a minute each and 1.3 GB of memory. Expect −2.50 s on 248a/b and +5.17 s on 250a/b. `recount.py` shares no code and gives −2.51 and +5.17. `after.py` was chosen after the score and `review.py` in review: the error alone gives the Dominica medians in .033% and .002% of draws with a constant of up to 2.50 s. The wearers come from the field report, by hand. No other manual step.
 
 ## First click cue
 
