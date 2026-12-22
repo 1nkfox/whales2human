@@ -378,6 +378,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#554](https://github.com/DenisSergeevitch/whales2human/pull/554) | [T-554](theories/failed/two-depth.md) | Wensveen et al. and the 3S team [S160W](#s160w-norway-2019-paired-tags) released UTC minute starts, first depth and mask counts on 248a/b and 250a/b. Compare paired crossing intervals and shallow counts in all phases. Kvadsheim et al. [S164F](#s164f-double-deployments), Table 3.1 note 1 and Figures 3.8–9 for device assignment following [#164](https://github.com/DenisSergeevitch/whales2human/pull/164). [Replay](experiments/README.md#two-depth-records-on-one-whale). No tracks or report pages included. |
 | 2026-12-20 | @SeiOkami · [#120](https://github.com/DenisSergeevitch/whales2human/pull/120) | [T-120](theories/failed/pulse-order.md) | [S120](#s120-dominica-pulse-intervals), also used in [#126](https://github.com/DenisSergeevitch/whales2human/pull/126) · Compare phase IPI order and next arrival times within 2022–23 systematic recordings. Compare the source-aligned 4.5 ms cap with the original 5.5 ms limit. Check estimator agreement and singleton-targeted first clicks separately. |
 | 2026-12-20 | @ildarshidullin-png · [#228](https://github.com/DenisSergeevitch/whales2human/pull/228) | [T-228](theories/failed/stroke-dip.md) | Reuse [S160W](#s160w-norway-2019-paired-tags) from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160). Score brief stroke dips on four pairs, rotate earlier buzz cues and bound positive adjustments. |
+| 2026-12-20 | @Waland2 · [#291](https://github.com/DenisSergeevitch/whales2human/pull/291) | [T-291](theories/failed/calf-sonar.md) | Reuse [S-T18](#s-t18-tag-wearers) Table 1 and Figs. 1 and 3 for calf ages, adult sonar, prior activity, pulse spacing and one-minute depth forecasts. Check [S06](#s06-depth-and-posture) pressure on two dates. Screened [S01](#s01-dominica-dialogues) and [S19A](#s19a-retagged-deployment) timing and role metadata for feasibility only. |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -520,6 +521,14 @@ The [W03 array test](theories/failed/vertical-order.md) uses the same team's sep
 [T-362](theories/current/deep-rise.md) uses 10 Hz pressure from 13 S06 v2 tags for trailing depth, vertical speed and rise outcomes. A post hoc extension adds 061b, 085a and 114b with W02 release flags, and a second one adds `sw15_097aprh10.mat`, `sw16_115bprh10.mat` (SHA-256 as pinned in [recipient-pace.sha256](experiments/recipient-pace.sha256)) and `sw14_114aprh10.mat` (SHA-256 `f01720a148eed19fbffafa9a29f5d683de84a584b377b4bb96771f73d7bb6d51`, first pinned in [inputs.sha256](experiments/inputs.sha256) by #362), same v2 archive. No traces included.
 
 [T-58](theories/current/spectral-entry.md) uses pressure and pitch at 10 Hz for seven W02 development tags and `sw16_103aprh10.mat` from the same v2 archive, SHA-256 `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`. We computed levels and two-second changes, aligned by file time.
+
+[T-291](theories/failed/calf-sonar.md) reuses the same v2 archive.
+Check `p` and `fs` for the two presumed calf profiles on 24 April and
+12 May 2016. [File names and SHA-256](experiments/calf_check.py).
+Screened the same dates and 19 March 2015 for simultaneous deployments.
+We compare plot vertices to tag pressure and recalculate the J forecast.
+No A pressure score after an alignment failure. The J deployment also
+appears in [#238](https://github.com/DenisSergeevitch/whales2human/pull/238).
 
 The [pitch-motion replay](experiments/README.md#pitch-motion) uses pressure, pitch, roll and heading on seven of those tags and [`sw16_103aprh10.mat`](https://data.mendeley.com/datasets/msvscjgtfp/2/files/7afdebfe-4510-4aac-b3ce-c891c653445e) from the same version. [Checksums](experiments/inputs.sha256) cover all eight. We calculated the movement summaries and forecasts.
 
@@ -1270,6 +1279,17 @@ The [pressure check](experiments/README.md#calf-contact) reuses
 `p` and `fs` for 115a, 115b and 133b. [Input hashes and calculations](experiments/calf_contact.py).
 The last file and graph alignment idea overlap [#238](https://github.com/DenisSergeevitch/whales2human/pull/238).
 We estimated offsets and scale on the initial 2400 s. No new recordings.
+
+[T-291](theories/failed/calf-sonar.md) uses the same
+[author-hosted article](https://marinebioacoustics.wordpress.com/wp-content/uploads/2018/09/tonnesen-et-al-2018.pdf),
+SHA-256 `01387e071c0ba05f8888f8b0b9d69d581d850291fb56a184e8ef9ebfa49ea0cf`.
+Credit the Dominica Sperm Whale Project and the authors for fieldwork,
+tagging and processing, and Pernille Tønnesen for visual checks of click
+detections. Table 1 and the field account supply dates and presumed
+life stages for calves R, A and J. We read vector paths for depth and
+sound periods in Fig. 1a–c and compare the same A dives with Fig. 3a–h,
+including the pulse spacing within clicks. Only original code and
+derived comparisons are included. The copyright above remains in force.
 
 ## S-Schulz-2008
 

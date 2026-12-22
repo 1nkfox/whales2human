@@ -604,3 +604,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#273](https://github.com/DenisSergeevitch/whales2human/pull/273). No discovery changed. The [feeding depth forecast](theories/failed/buzz-locality.md) lost to the recipient's own history on four pairs averaged equally.*
 
+*Reviewed 2026-12-20 in [#291](https://github.com/DenisSergeevitch/whales2human/pull/291). No discovery changed. The [calf forecast](theories/failed/calf-sonar.md) failed for adult echolocation. W02 concerns the caller’s own dive after a coda.*
+
