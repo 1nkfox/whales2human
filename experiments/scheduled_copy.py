@@ -163,6 +163,12 @@ def schedule(root):
     print('stages',dict(counts))
     assert [sum(e.tag==t for e in trials) for t in ALL]==[3,3,9,129,17,36,40,14,6,18,15,8,6]
     assert sum(e.free for e in trials)==260 and sum(abs(e.x) for e in trials)==106
+    for panel in [EARLY,LATE]:
+        group = [e for e in trials if e.tag in panel]
+        print('diagnostic',panel[0],'P0 and P history overlap with real target',
+              sum(e.d<=D('6.7') for e in group),sum(e.h<=D('6.7') for e in group))
+        print('other series through B+1.4',sum(not free(sorted(marks[e.tag]),e.b.t+1,e.b.i)
+                                              for e in group))
     return starts,names,trials
 
 
@@ -232,6 +238,11 @@ def measure(trials,starts,root):
     variants = {s:([],[]) for s in (0,-1,1)}
     for tag in ALL:
         rate,p,pitch = sensor(tag,root)
+        group = [e for e in trials if e.tag==tag]
+        print('diagnostic',tag,'earliest, latest times and final pressure above five',
+              min(e.positions()[3]-D('5.4') for e in group),
+              max(e.positions()[2]+D('1.4') for e in group),
+              float(np.flatnonzero(p>5)[-1])/float(rate))
         lists = [sorted(a.t for a in starts[tag] if (a.role==1)==wearer)
                  for wearer in (True,False)]
         for e in trials:
@@ -323,6 +334,78 @@ def scores(label,panel,tags,x,res,subset,free,full=False):
     return rel>=.01 and min(omit)>0, gain[0]>max(0,max(gain[1:])) and diff>0
 
 
+def refit_check(root,trials,tags,names,z,y,r):
+    # After-score check, only the two first gaps can change. See derivation.
+    step = D('.002')
+    err = float(step)
+    source = checked(root/'S19A/retagged.csv',RETAG)
+    selected = {c.i for e in trials for c in (e.a,e.b)}
+    assert len(selected)==2*len(trials)
+    gap0 = {i:D(row['ICI1']) for i,row in enumerate(DictReader(source.decode().splitlines()),2)
+            if i in selected}
+    assert min(gap0.values())>step
+    choices,greedy = [],[]
+    witness = z.copy()
+    for i,e in enumerate(trials):
+        a,b = gap0[e.a.i],gap0[e.b.i]
+        opts = {}
+        for change in (D(0),-step,step):
+            aa,bb = min(CUT,a+change),min(CUT,b-change)
+            opts.setdefault(update(aa,bb),float(aa))
+        assert e.x in opts and max(opts)-min(opts)<=1
+        choices.append(list(opts))
+        x = max(opts,key=lambda k:2*STEP*k*r[i,0]-(STEP*k)**2)
+        greedy.append(x)
+        witness[i,:,-1] = opts[x]
+
+    norm = np.linalg.norm
+    contrast = np.array([1.,0.,-1.,-1.,1.])
+    limits = []
+    for tag in LATE:
+        test = tags==tag
+        train = [k for k in EARLY if names[k[:3]].isdisjoint(names[tag[:3]])]
+        select = np.isin(tags,train)
+        w = np.array([1/(len(train)*np.count_nonzero(tags==t)) for t in tags[select]])
+        # X excludes the A gap. A is centered and weighted but unscaled.
+        x = z[select,0,:-1]
+        sd = np.sqrt(w@((x-w@x)**2))
+        a = z[select,0,-1]
+        A = np.sqrt(w)*(a-w@a)
+        assert np.min(sd)>1e-10 and norm(A)>err+1e-10
+        X = np.sqrt(w[:,None])*(x-w@x)/sd
+        Y = np.sqrt(w)*(y[select,0]-w@y[select,0])
+        K = np.linalg.solve(X.T@X+.05*np.eye(len(sd)),X.T)
+        M = np.eye(len(w))-X@K
+        Q = M+.05*np.eye(len(w))
+        g = M@Y
+        den = A@Q@A
+        gamma = (A@g)/den
+        H = np.einsum('ijk,j->ik',z[test,:,:-1],contrast)/sd
+        L = H@K
+        q = r[test]@contrast
+        assert np.allclose(q,y[test]@contrast-L@(Y-A*gamma),atol=1e-10,rtol=0.)
+        lower = den-2*err*norm(Q@A)
+        assert lower>0
+        G = (err*norm(g)+abs(gamma)*(2*err*norm(Q@A)+1.05*err**2))/lower
+        slack = err*norm(L,axis=1)*(abs(gamma)+G)+np.abs(L@A)*G
+        limits.append(np.mean([max(k*v+abs(k)*m for k in choices[i])
+                              for i,v,m in zip(np.flatnonzero(test),q,slack,strict=True)]))
+        print('refit',tag,'A scale %.8f denominator floor %.8f upper %.10f'%
+              (norm(A),lower,2*STEP*limits[-1]))
+    print('later upper B-P-R+S %.10f'%(2*STEP*np.mean(limits)))
+
+    # An attainable, outcome-selected example. Refit all slopes and intercepts.
+    new = y-predict(tags,names,witness,y,False)
+    k = np.array(greedy)[:,None]
+    for panel in [EARLY,LATE]:
+        def mean(v):
+            return np.mean([np.mean(v[tags==t],axis=0) for t in panel],axis=0)
+        gain = mean(new**2-(new-STEP*k)**2)
+        changed = sum(v!=e.x and e.tag in panel for v,e in zip(greedy,trials))
+        print('selected',panel[0],'changed',changed,'real %.8f%% B-P %.10f B-P-R+S %.10f'%
+              (100*gain[0]/mean(new[:,0]**2),gain[0]-gain[2],gain@contrast))
+
+
 def main(root,rows=False):
     starts,names,trials = schedule(root)
     tags = np.array([e.tag for e in trials])
@@ -366,6 +449,8 @@ def main(root,rows=False):
         drop = '061b' if panel==EARLY else '134a'
         scores('omit '+drop,panel,tags,x,r,tags!=drop,free)
     print('passes',all(passed))
+    print('after-score gap checks')
+    refit_check(root,trials,tags,names,np.array(variants[0][0]),persistence,results[0])
 
 
 if __name__=='__main__':
