@@ -1,11 +1,14 @@
 """Cross-check W02 selections, outcomes and bounds with shallow intervals."""
 import math
+import sys
 from bisect import bisect_left
 from collections import Counter
 from fractions import Fraction
+from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from w02_right_edge import Decision, arguments, load_raw, read_inputs, report
 
 
