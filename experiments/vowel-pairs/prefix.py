@@ -5,8 +5,7 @@ from itertools import accumulate
 import numpy as np
 
 import spectral_entry as entry
-from spectral_change import MS
-from spectral_change import rows
+from spectral_change import MS, rows
 
 
 def prefix(root, cues, edges):

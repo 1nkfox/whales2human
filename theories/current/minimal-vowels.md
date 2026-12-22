@@ -137,3 +137,15 @@ unmixed spectra on both receivers, continuous follow-up and B's prior
 behavior. Freeze the same rhythm limits before looking at responses.
 Test whether changing only the spectral class predicts a different
 response beyond B's recent behavior and shared activity.
+
+## Three follow-ups on the same calls
+
+[The additional checks](../../experiments/vowel-pairs/README.md) keep
+the original limits and verdict. For 1683/1717 the first-click distance
+exceeded all three eligible same-label controls before the other marked
+voice began. For 1691/1721 all 14 local references were a. Templates
+from three other dates recovered both labels, with 86.2% balanced
+accuracy on the remaining 82 eligible 1+1+3 calls from Fork's date.
+That measures agreement with spectral annotations. In 1,440 tolerance
+settings, at most one comparison without marked overlap had different
+next roles and matched histories. It favored a, opposite the prediction.

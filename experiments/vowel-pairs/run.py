@@ -8,6 +8,7 @@ import minimal_vowels as parent
 from prefix import prefix
 from neighbors import neighbors
 from limits import sweep
+from transfer import transfer
 
 
 if __name__ == '__main__':
@@ -16,4 +17,5 @@ if __name__ == '__main__':
     edges = list(parent.contrasts(cues))
     prefix(root, cues, edges)
     neighbors(cues)
+    transfer(cues)
     sweep(cues, edges, Path(sys.argv[2]))
