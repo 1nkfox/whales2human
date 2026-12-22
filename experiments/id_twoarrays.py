@@ -54,7 +54,7 @@ def count(times, marks):
     return int(np.any(abs(times[:, None]-marks[None, :]) <= .010+EPS, axis=1).sum())
 
 
-def evaluate(a, b):
+def evaluate(a, b, test_start):
     total = np.zeros(len(COLUMNS), int)
     total[:2] = len(a), len(b)
     used = set()
@@ -62,7 +62,7 @@ def evaluate(a, b):
         train = marks[(marks >= 2) & (marks < 7)]
         if len(train) < 5:
             continue
-        test = marks[(marks >= 8) & (marks < 13)]
+        test = marks[(marks >= test_start) & (marks < 13)]
         total[2] += 1
         total[5] += len(test)
         choice = best_match(train, b)
@@ -78,14 +78,14 @@ def evaluate(a, b):
     return total
 
 
-def pairs(folder):
+def pairs(folder, test_start):
     with (HERE/'id-twoarrays.csv').open() as f:
         for r in csv.DictReader(f):
             offset = int(r['offset'])
             assert 0 < offset < 540 and float(r['seconds']) >= 150
             a = windows(folder, r['first'], 0)
             b = windows(folder, r['second'], offset)
-            scores = np.stack([sum(evaluate(a[i], b[(i+s) % 10]) for i in range(10))
+            scores = np.stack([sum(evaluate(a[i], b[(i+s) % 10], test_start) for i in range(10))
                                for s in range(10)])
             yield r['first'].split('.')[1], scores
 
@@ -118,4 +118,4 @@ def report(rows):
 
 
 if __name__ == '__main__':
-    report(pairs(Path(sys.argv[1])))
+    report(pairs(Path(sys.argv[1]), 11.02 if '--guard' in sys.argv else 8))
