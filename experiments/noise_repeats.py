@@ -411,15 +411,21 @@ def shape_test(rows, groups, cases):
     # Require each decoy to disagree with the real A, as the real B did.
     for scope in ("date", "group"):
         pairs = defaultdict(list)
+        coverage = Counter()
         for x in choices:
             alternatives = [y.b for y in choices if y.day == x.day and y.b.line != x.b.line
                             and (scope == "date" or y.trial.group == x.trial.group)
                             and len(y.b.gaps) == len(x.b.gaps)
                             and not matches(index[x.trial.a], y.b)]
+            coverage[len(alternatives), x.copy] += 1
+            if cases:
+                print("  audit", scope, x.day, "C", x.c.line, "B matches C / P",
+                      x.copy, matches(x.b, index[x.trial.p]), "other Bs", [b.line for b in alternatives])
             if alternatives:
                 for name, target in (("C", x.c), ("P", index[x.trial.p])):
                     hits = sum(matches(b, target) for b in alternatives)
                     pairs[x.day, name].append((matches(x.b, target), Fraction(hits, len(alternatives))))
+        print("  coverage by (donors, actual hit)", scope, dict(coverage))
         print("  post-score decoys", scope, "day and target N, observed, expected",
               {d: (len(v), sum(o for o, _ in v), round(float(sum(e for _, e in v)), 3))
                for d, v in pairs.items()})
@@ -443,8 +449,8 @@ def check_rows(rows, expected):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workbook", type=Path)
-    parser.add_argument("--cases", action="store_true")
-    parser.add_argument("--challenge", action="store_true")
+    parser.add_argument("--cases", action="store_true", help="print worksheet line IDs and flags")
+    parser.add_argument("--challenge", action="store_true", help="run extra interaction diagnostics")
     args = parser.parse_args()
     groups, alternate = read(args.workbook)
     all_rows = trials(groups, alternate)
