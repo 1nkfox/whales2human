@@ -15071,6 +15071,17 @@ are fixed readings. The checker also locates the same 3,451 plotted
 observations in Fig. 4E. That plot scales distance by apparent newborn
 length, so its values need not separate at a fixed pixel threshold.
 
+## T-258
+
+[Does the first coda after a silence draw a reply?](../theories/failed/opener-invites.md) uses the [S01 file above](#start-with-one-file). Python 3.11+ with NumPy (tested with 3.13.5 and NumPy 2.5.3). The check needs only the standard library.
+
+```sh
+python3 -I experiments/opener_invites.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/opener_invites_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect a corrected equal-date gain of **−0.00011** (1/7 dates), p = 0.4785 (shuffle) and 0.4186 (rotation), verdict `FAIL`, and +0.00012 on the later dates. The [report](../theories/failed/opener-invites.md#corrected-after-review) keeps the frozen score and links the code that produced it. It runs in under a minute. `--counts` prints the eligibility counts only, and `--cases` prints every scored row. No manual decisions.
+
 ## Turn timing
 
 [T-551 result](../theories/failed/turn-timing.md) ·

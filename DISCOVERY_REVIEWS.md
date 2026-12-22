@@ -739,6 +739,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#552](https://github.com/DenisSergeevitch/whales2human/pull/552). No discovery changed. [T-552](theories/failed/before-joining.md) missed its frozen criterion in 38 pairs. The [review](https://github.com/DenisSergeevitch/whales2human/pull/552#pullrequestreview-6438825768) prompted an uncued comparison and an explicit uncertainty qualification. A ten-point shift remains unresolved. The nine-click stereo example does not establish two callers or change the existing timing findings.*
 
+*Reviewed 2026-12-20 and revised 2026-12-22 in [PR #258](https://github.com/DenisSergeevitch/whales2human/pull/258). No discovery changed and the progress bar is unchanged. [Does the first coda after a silence draw a reply?](theories/failed/opener-invites.md) is retired as a rule on S01, with too few openers (50, 40 on one date) to judge the idea: corrected gain −0.00011 on 1/7 dates (frozen −0.00015 on 2/7) after review corrections, one of 21 tests by @yesetsissenov on the same dates.*
+
 *Reviewed 2026-12-21 in [#553](https://github.com/DenisSergeevitch/whales2human/pull/553). No discovery changed. In [T-553](theories/failed/surface-budget.md), adding a buzz adjustment increased shallow-reading forecast error on the primary pair. Overlapping windows and unverified arrivals limit interpretation.*
 
 *Reviewed 2026-12-21 in [#554](https://github.com/DenisSergeevitch/whales2human/pull/554). No discovery changed. [T-554](theories/failed/two-depth.md) found one incompatible exit on two devices attached to the same whale. These deployments are excluded from the paired-animal forecast.*
