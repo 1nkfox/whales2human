@@ -101,10 +101,10 @@ ending or competing marks are retrospective.
 | Check | Pairs | Context ms | Both ms |
 | --- | ---: | ---: | ---: |
 | B still had time left, at least 100 ms in each case | 245 | 78.16 | 84.85 |
-| A's third click before B began | 152 | 93.67 | 102.19 |
+| A's third click before B began | 152 | 93.67 | 102.18 |
 | B had begun before A's third click | 101 | 76.42 | 89.98 |
 | Any overlap of the two calls | 149 | 72.02 | 83.12 |
-| Forecast at B's second click | 200 | 118.60 | 139.09 |
+| Forecast at B's second click | 200 | 118.60 | 139.08 |
 | Forecast at B's fourth click | 266 | 75.94 | 75.90 |
 | No limit on time between adjacent starts | 397 | 111.48 | 108.06 |
 | Require 100 ms after A's third click | 235 | 89.72 | 104.50 |
@@ -124,7 +124,7 @@ A and 110.92 with it. These variants cannot rescue the planned test.
 For 232 cases, we could substitute another opening from the same
 section and ordered role pair while respecting the 50 ms budget.
 Averaging 901 such substitutions first within target, then date,
-gave 84.19 ms compared with 82.69 ms using the actual A. The real
+gave 84.19 ms compared with 82.68 ms using the actual A. The real
 opening did slightly better than a borrowed one. Context alone
 scored 80.44 ms on these cases. The donors can come from later in
 the recording and serve only as a check.
