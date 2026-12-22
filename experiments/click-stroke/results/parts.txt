@@ -9,11 +9,3 @@ swing 3 to 6 degrees       tags 21 gaps  39600 | once 1.35% (moved 0.34) at 99 |
 swing over 6 degrees       tags 19 gaps  19601 | once 1.37% (moved 0.51) at 100 | twice 1.86% (moved 0.39) at 118
 usual gap 0.2 to 0.6 s     tags 21 gaps  62742 | once 1.36% (moved 0.27) at 98 | twice 0.82% (moved 0.19) at 106
 usual gap 0.6 to 0.9 s     tags 13 gaps   3745 | once 0.90% (moved 0.77) at 108 | twice 0.34% (moved 0.65) at 122
-Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/047649814472/scratchpad/wt/click-stroke/experiments/click-stroke/attack.py", line 91, in <module>
-    report(f"usual gap {a} to {b} s", [(p, u, i[(m >= a) & (m < b)], y[(m >= a) & (m < b)]) for p, u, i, y, m, h, w in every])
-    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/private/tmp/claude-501/s/047649814472/scratchpad/wt/click-stroke/experiments/click-stroke/attack.py", line 58, in report
-    print(f"{name:26s} tags {len(sets):2d} gaps {sum(u[i].sum() for _, u, i, _ in sets):6d} | once {100 * abs(v[0]):.2f}% (moved {100 * lim[0]:.2f}) at {np.degrees(-np.angle(v[0])) % 360:.0f} | twice {100 * abs(v[1]):.2f}% (moved {100 * lim[1]:.2f}) at {np.degrees(-np.angle(v[1])) % 360 / 2:.0f}")
-                                                                                                              ~^^^
-IndexError: invalid index to scalar variable.

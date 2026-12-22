@@ -4,7 +4,7 @@ Frozen after the first score and the attacks on it, before any gap of these reco
 
 **New records**
 
-- **A.** `sw17_196a`, a sperm whale off northern Norway, 27 dives, clicks and pitch from one recorder, so one clock ([S1767C](../../theories/current/late-click.md), Tønnesen and colleagues). Known: its last gap before a pause. Its pitch was compared here with the pitch listed at each click, to test clock and sign: they are the same at lag 0. No gap was used.
+- **A.** `sw17_196a`, a sperm whale off northern Norway, 27 dives, clicks and pitch from one recorder, so one clock (Tønnesen and colleagues, [data](https://doi.org/10.5061/dryad.tqjq2bvwg)). Known: its last gap before a pause. Its pitch was compared here with the pitch listed at each click, to test clock and sign: they are the same at lag 0. No gap was used.
 - **B.** Four tags off Dominica that the first plan left out, `sw15_061a`, `sw15_061c`, `sw16_115b`, `sw16_134a`. Same sea and maybe the same whales as before, so weaker evidence than A. Clocks good to about a second.
 
 **Frozen prediction:** the wave points to the same moments. For each record the wave is projected on 98 degrees (once) and on 106 (twice), same band, limits and gaps as in the first plan. Chance as before, clicks moved by 30 to 300 s, in A inside each dive. One-sided p < .025.
