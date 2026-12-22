@@ -41,3 +41,21 @@ for who, label in ((0, "another whale"), (1, "the wearer")):
                 days.setdefault(n[:-1], []).append(ph.rank(*rows[-1]))
             up = [np.mean(v) for v in days.values()]
             print(f"  never above {floor:2} m, {'depth within a factor of 1.5' if near else 'depth within 100 m':28}", line(rows), f"dates above zero {sum(x > 0 for x in up)}/{len(up)}")
+
+print("All three measures of the plan with starts and quiet moments never above 2 m")
+for who, label in ((0, "another whale"), (1, "the wearer")):
+    for when in ("before", "after"):
+        rows = [[], [], []]
+        for t in tags.values():
+            for a, end in zip(*t.starts(who)):
+                if not t.ranks(a) or top(t, a) < 2:
+                    continue
+                m = t.matched(a)
+                m = m[top(t, m) >= 2]
+                here = t.window([a - 9 if when == "before" else end + 1])
+                there = t.window(m + (-9 if when == "before" else 1))
+                there = there[:, np.isfinite(there).all(0)]
+                if there.shape[1] >= 15 and np.isfinite(here).all():
+                    for i in range(3):
+                        rows[i].append((here[i, 0], there[i]))
+        print(f"  {when:6} the call of {label:13}", " | ".join(f"{n} {line(r)}" for n, r in zip(ph.s.NAMES, rows)))
