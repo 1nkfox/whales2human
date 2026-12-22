@@ -39007,6 +39007,22 @@ python3 -I -B experiments/answer_order_specificity.py "$D"
 
 Look for 152 later slots, 13 opportunities and 96 admissible paths. None changes an eligible reply sign. The second script should find both cue directions on 8/19 earlier and 0/7 later excerpts with opportunities. It also checks a synthetic case in which the influence runs backwards. A second implementation used counts of positives and switches with fixed endpoints, another counted the support directly. Stop at calibration. Neither the agreement of the real path nor a tail for that path is needed.
 
+## Calls after leaving
+
+[Result](../theories/failed/calls-after-leaving.md) · [Expected output](calls-after-leaving/output.txt).
+`count` needs the 27 files named in [inputs.sha256](calls-after-leaving/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, and the coda table of [S19A](../SOURCES.md#s19a-retagged-deployment) as `$D/retag.csv`, checked by hash. `cover.py` needs the same files. The other two commands read no recording. Python 3 with numpy 2.3.5, scipy 1.16.3.
+
+```sh
+P="$D/env/bin/python"; E=experiments/calls-after-leaving
+(cd "$D" && sha256sum -c) < $E/inputs.sha256
+"$P" -I $E/supply.py count "$D/S06" "$D/retag.csv" tools/encounters.csv
+"$P" -I $E/cover.py "$D/S06" "$D/retag.csv"
+"$P" -I $E/supply.py plant
+"$P" -I $E/recount.py
+```
+
+Expect 60 dives on dates already scored and 0 on the others, 6 of 20 windows shown at the surface, and 80% for equal calling at .25 with 32 dives. An ear at 2 to 5 m before and 50 to 200 m after passes by mistake in 20% of worlds at 13 dates, and in 1% with the correction. Under a minute.
+
 ## Leaving or hearing
 
 [Result](../theories/failed/leaving-or-hearing.md) · [Plan](leaving-or-hearing/plan.md) · [Expected output](leaving-or-hearing/output.txt).
