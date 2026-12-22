@@ -2611,3 +2611,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · [#1582](https://github.com/DenisSergeevitch/whales2human/pull/1582) · No discovery changed. [T-1582 · Spaced feeding attempts](theories/failed/buzz-spacing-motion.md) missed the predicted increase on the only nearby pair. No listener check passed.
 
+2026-12-22 · [#1688](https://github.com/DenisSergeevitch/whales2human/pull/1688) · No discovery changed and the progress bar is unchanged. The 95% range of [T-737](theories/current/wearer-join.md), an exploratory result outside the discovery table, was [too narrow](theories/current/wearer-join-interval.md): 2.06–3.13 replaces 2.24–2.87. Its direction and verdict stand.

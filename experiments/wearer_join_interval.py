@@ -233,6 +233,8 @@ def main():
     ap.add_argument("root", type=Path)
     ap.add_argument("--studies", type=int, default=2000)
     ap.add_argument("--procs", type=int, default=8)
+    ap.add_argument("--recheck", type=int, metavar="N",
+                    help="post hoc: only world 0 for the published method, N studies, new seeds")
     a = ap.parse_args()
     m, D, tags, whales = build(a.root)
     dates = [d for d, _, _ in D]
@@ -249,7 +251,17 @@ def main():
     if (M.n, f"{beta[0]:.6f}", f"{se:.6f}", f"{lo:.4f}", f"{hi:.4f}") != (
             959, "0.931412", "0.062694", "2.2446", "2.8699"):
         raise SystemExit("GATE FAILED")
-    print("gate PASS\n\nPart A")
+    print("gate PASS")
+    if a.recheck:
+        _S.update(M=M, beta=beta)
+        r = np.array(spread(simulate, [(10, 0.0, k, min(50, a.recheck - k))
+                                       for k in range(0, a.recheck, 50)], a.procs))
+        k = int((np.abs(r[:, 0] - beta[0]) <= Z * r[:, 1]).sum())
+        x, y = wilson(k, len(r))
+        print(f"recheck of world 0, {len(r)} new studies: published method covers "
+              f"{100 * k / len(r):.2f}% ({100 * x:.2f} to {100 * y:.2f})")
+        return
+    print("\nPart A")
 
     b = beta[0]
     sm, ss = M.errors(sums, beta)
