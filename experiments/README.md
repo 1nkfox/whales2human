@@ -13511,6 +13511,13 @@ against .473854 after averaging all orders. A +15 s shift reversed
 the gain. [Recount](buzz-order/check.py) all three clocks and
 [swap the clock direction](buzz-order/clocks.py) with the tags.
 
+## Weighting recent feeding buzzes
+
+[T-1226](../theories/failed/buzz-weights.md) · [plan](buzz-weights/plan.md) · [replay, checks and proof](buzz-weights/README.md).
+On 2,871 common targets, recent marks helped under all 81 clock settings.
+Only six gains met the .001 minimum. Even allowing any order of the
+five bounded weights left the worst gain below .000886.
+
 ## Within-dive buzz timing
 
 [T-547](../theories/current/buzz-within.md) · [plan](buzz-within/plan.md)
