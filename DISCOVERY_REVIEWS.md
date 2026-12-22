@@ -319,3 +319,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#64](https://github.com/DenisSergeevitch/whales2human/pull/64). No discovery changed. The [birth-encounter turning test](theories/current/birth-listeners.md) remains unscored. Its 44 onsets in files that roughly overlap the video are not aligned cases until the file that starts at 15:29 is identified and the audio and drone clocks are aligned independently.*
 
+*Reviewed 2026-12-20 in [#73](https://github.com/DenisSergeevitch/whales2human/pull/73). No discovery changed. The [opening-change forecast](theories/failed/opening-instability.md) gained 0.000371 against a planned minimum of 0.005. The only joint change occurred during overlapping calls.*
+

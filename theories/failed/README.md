@@ -118,5 +118,6 @@ A failed prediction rules out a particular explanation under particular conditio
 | [T-276 Fast openings and movement](later-motion.md) | Raising expected activity after five fast clicks raised error on four of six later dates. | Identify callers independently and check prior activity. |
 | [T-31 · A slow opening predicts the wearer's roll](recipient-roll.md) | Adding tempo raised five-second Brier error from .26790 to .27296. All eight openings supported by a second tag were slow. | Compare with earlier roll and verify both tempos on independently assigned pairs. |
 | [T-59 · A change within clicks predicts more turning](cumulative-turn.md) | Adding the pulse change to movement and call history increased error on six of seven dates. | Compare with previous turns and verify caller bearings. See the [measurement check](../../experiments/turn-measurement.md) and [F02 timing check](descent-command.md#timing-check). |
+| [T-73 · One opening change forecasts another](opening-instability.md) | Gain 0.000371 vs 0.005 required. Only one joint change, during overlap. | Seek more contrasts within independently tracked pairs. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)

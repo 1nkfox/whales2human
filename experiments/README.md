@@ -4326,6 +4326,26 @@ starts at 15:29 (Table S1, 276 min after 10:53, versus about 261 min in Fig. 6) 
 also counted file-start marks and gives 121 and 45. Only `CETI23-278` and
 `CETI23-288` differ. The output gives per-recording counts only.
 
+## Opening changes
+
+For [T-73](../theories/failed/opening-instability.md), use the unchanged
+[S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues) from
+[Start with one file](#start-with-one-file). Python 3.11+ standard library
+only, checked with Python 3.13.14. No manual annotation steps.
+
+```sh
+python3 -I experiments/instability.py "$D/S01/sperm-whale-dialogues.csv" --cases
+```
+
+Expect 89 forecasts, 1/6 changes after a flag vs 10/83 otherwise.
+Equal-date gain +0.000371 missed the [planned minimum](instability-plan.md)
+of +0.005. Shifted gain was −0.000204. The post hoc overlap check left 79
+forecasts with a gain of −0.001030.
+Omit `--cases` for summaries only. Case rows start with REC then five CSV
+line numbers including the header in the count. The two miss columns use
+0.5 for the baseline and updated forecasts. A suspect match compares
+openings across roles. Overlap uses the end of the triggering call.
+
 ## Contributions
 
 When reporting a discrepancy, give the source release, command, environment, observed value and comparison. Include the failing case in your PR. Preserve the public launch result when proposing a correction and link the two records in [LOG.md](../LOG.md).
