@@ -34716,6 +34716,8 @@ Expect for development: 1 exclusion, 29 recordings under 20 s, 107 tag-recording
 
 [Plan](far-groups-plan.md) · [instrument](array_codas.py) · [analysis](far_groups.py) · [independent recount](far_groups_check.py) · [post hoc checks](far_groups_posthoc.py) · [recorded outputs](far-groups-checks.md) · [result](../theories/failed/distant-groups.md).
 
+The [opening comparison](far-groups-opening.md) asks whether first gaps already resemble each other before a response could arrive. Run `python -IB experiments/far_groups_opening.py` with the [planned settings](far-groups-opening-plan.md). The apparent cue beat its predecessor in 12 of 24 comparisons. Its mean advantage reversed without the largest leg.
+
 The two small tables here, [codas with directions](far-groups-codas.csv) and [the ship's minutes](far-groups-ship.csv), are enough for every number except the gate's audio checks. The [S19A](../SOURCES.md#s19a-retagged-deployment) table gives the comparison. From the repository root, with `D` an absolute path outside it:
 
 ```sh
