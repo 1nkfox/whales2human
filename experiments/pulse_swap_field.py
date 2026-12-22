@@ -11,7 +11,7 @@ import numpy as np
 
 def library():
     file = Path(__file__).with_name("pulse_swap.py")
-    digest = "a338c9156699809abfe1e0683210de8e5d31b1da1fc37b623bc21ba6c845657f"
+    digest = "a95de47b5e6d2ce0bbb75a9baa0465de32f2169c686f990591d2b8cda6f33cd3"
     if not __debug__ or file.is_symlink() or not file.is_file() or file.stat().st_size > 100_000:
         raise ValueError("Check interpreter flags and module path")
     if sha256(file.read_bytes()).hexdigest() != digest:

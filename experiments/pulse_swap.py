@@ -269,6 +269,9 @@ def display(tables, levels):
         total = np.sum([row for values in files.values() for row in values], axis=0)
         n = sum(map(len, files.values()))
         print(*prefix, "total", n, *total)
+        if mode == "other":
+            first_only = [rows[0] for rows in files.values()]
+            print(*prefix, "without-reuse", len(first_only), *np.sum(first_only, axis=0))
         if mode == "base":
             for name, results in sorted(files.items()):
                 subtotal = np.sum(results, axis=0)
@@ -279,6 +282,26 @@ def display(tables, levels):
         print(*group, *np.median(values, axis=0).round(6))
 
 
+def disjoint(pairs, rows):
+    """Check all ordinary cuts, shifted cuts, unique spares and noise per panel."""
+    windows, seen = defaultdict(list), set()
+    for day, role, clean, file, a, b, bg, k, spare in pairs:
+        panel = day, role, clean
+        main = windows[panel, file]
+        windows[panel, bg].append((k, k+30000))
+        ref = [rows[file][i] for i in (a, b)]
+        pos = [t for row in ref for t in row["pos"]]
+        if all(r["shifted"] for r in ref):
+            pos.extend(t for row in ref for t in row["shifted"])
+        if (panel, file) not in seen and len(spare) >= 2:
+            pos.extend(rows[file][i]["pos"][1] for i in spare[:2])
+            seen.add((panel, file))
+        main.extend((t-120, t+120) for t in pos)
+    for intervals in windows.values():
+        intervals.sort()
+        assert all(end <= start for (_, end), (start, _) in zip(intervals, intervals[1:]))
+
+
 def main():
     reader, release = inputs()
     pairs, rows, stats = release.assemble()
@@ -287,6 +310,7 @@ def main():
     digest = sha256(json.dumps(pairs, separators=(",", ":")).encode()).hexdigest()
     print("roster", len(pairs), digest)
     assert digest == "1e4a4e86970a5d78784c27d04709b3c99420efbe711401b63894f18356785f68"
+    disjoint(pairs, rows)
     groups = defaultdict(list)
     for p in pairs:
         groups[p[3], p[6]].append(p)
