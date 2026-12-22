@@ -167,6 +167,13 @@ reciprocally unique links, with support from other arrivals at similar
 directions. Five pairs passed timing and direction. One failed far-side
 isolation. Shifting the support by 50 ms left no qualifying comparison.
 
+The [four primary rows](../../experiments/receiver-overlap/buoy-cases.csv)
+give both arrival times on each buoy and both sets of delay picks.
+The [short replay](../../experiments/receiver-overlap/README.md#check-the-four-norwegian-cases)
+checks the arithmetic offline and can retrieve just the target windows
+from ETH. We derived these measurements from Rychen et al., WhaleSonic
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
 | Date | Close buoy | Arrival separations, close / far (ms) | Measured delay, close / far (ms) |
 | --- | --- | ---: | ---: |
 | 2023-12-01 | B | 9.22 / 39.32 | 1.99 / 6.60 |

@@ -3,6 +3,50 @@
 [Interpretation](../../theories/current/receiver-overlap.md) · [Plan by stage](plan.md)
 · T02 · @yes-i-like-pina-coladas with Codex
 
+## Check the four Norwegian cases
+
+The [four primary rows](buoy-cases.csv) are derived from Jörg Rychen et al.,
+[WhaleSonic, ETH Zurich (2026)](https://doi.org/10.3929/ethz-b-000722140)
+([S09](../../SOURCES.md#s09-whalesonic), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+We matched arrivals and estimated pulse delays. The CSV contains only
+the primary rows of the full replay, in order, with LF line endings.
+The two rows from the relaxed rule reuse events and are excluded here.
+
+Run the first command offline with Python 3.11 or later. It checks the
+[file hashes](buoy-cases.sha256) and recomputes gaps, picks in milliseconds
+and the equal-date contrast. The second command also checks the picks
+against short windows from ETH using curl, h5py, NumPy and SciPy.
+
+```sh
+python3 -I experiments/receiver-overlap/check_buoys.py
+python3 -I experiments/receiver-overlap/check_buoys.py --source
+```
+
+- `day` and `start` identify the recording and minute offset in seconds
+  in the [original manifest](../array-pace.sha256). Buoy order is A/B
+  on December 1 and B/D otherwise. `side` is the zero-based index of the
+  buoy with the closer arrivals. It says nothing about distance to a whale.
+- `near` and `far` locate the target on the two buoys. `near2` and
+  `far2` locate the competing arrival. All are zero-based Tetra-A sample
+  indices within the minute at 100 kHz. Use absolute differences because
+  arrival order reverses in the second row. Divide samples by 100 for ms.
+- `near12`, `far12`, `near6` and `far6` are delay picks in samples
+  for the ±12 and ±6 ms windows. In the primary ±12 ms comparison
+  expect 0/4 versus 1/4 above 7 ms and −4.283333 ms close minus far,
+  averaging within each date first.
+
+On 22 December 2026 the [original ETH download](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/Recordings/2023-12-15--21-24-43--00-50-34.hdf5)
+accepted byte ranges. We retrieved all 32 minute arrays from the six
+recordings and verified them against the pinned sample hashes. The
+optional `--source` check reads just the relevant HDF5 chunks and
+metadata. It checks [eight window hashes](buoy-slices.sha256) from
+those verified arrays, each covering 6,401 little-endian float32
+samples centered on the target, then remeasures both picks by FFT.
+This tests the picks conditional on the supplied arrivals. The full
+replay below also reconstructs event selection, links and controls.
+
+## Full replay
+
 Use an external working directory with at least 12 GB free. Run from
 the repository root with Python 3.12, FFmpeg and curl on the path.
 We tested versions 3.12.14, NumPy 2.3.5, SciPy 1.17.0, xlrd 2.0.1
@@ -71,6 +115,7 @@ python3 -I experiments/array_download.py "$I/buoys" --transfer
 
 ```sh
 sh experiments/receiver-overlap/replay.sh "$I" "$O"
+python3 -I experiments/receiver-overlap/check_buoys.py --replay "$O/buoy-cases.csv"
 cat "$O/pairs.txt" "$O/recount.txt" "$O/mix.txt"
 tail -21 "$O/array.txt"
 cat "$O/stress.txt" "$O/buoys.txt" "$O/transfer.txt"
