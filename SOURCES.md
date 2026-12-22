@@ -11,6 +11,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @boris-timofeenko · [#1471](https://github.com/DenisSergeevitch/whales2human/pull/1471) | [T-1409 correction](theories/failed/weekend.md) | Same rows of [S28V](#s28v-caribbean-repertoires) as in #1409, now with 223 calls that have no `LocName` counted to Dominica by unit and day. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1479](https://github.com/DenisSergeevitch/whales2human/pull/1479) | [T-1479 First and last calls of a day](theories/failed/greeting.md) | Reuse catalogue order, dates, places, clan and type labels from Hersh et al. [S02](#s02-pacific-codas) and Hersh et al. [S782M](#s782m-mediterranean-dialects) (`clean` rows). Nine days that look sorted by click count are left out. No new source and no source rows published. |
 | 2026-12-22 | @boris-timofeenko · [#1481](https://github.com/DenisSergeevitch/whales2human/pull/1481) | [T-1481 Magnetic storms](theories/failed/magnetic.md) | New source [S1481K](#s1481k-magnetic-index), daily Ap index. Reuse dates, length and click counts of [S02](#s02-pacific-codas), [S782M](#s782m-mediterranean-dialects) and [S01](#s01-dominica-dialogues) `DominicaCodas.csv` as in T-1365. The dates and ap values of S1481K are published as a table under CC BY 4.0 with credit. No whale data published. |
+| 2026-12-22 | @yesetsissenov · [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507) | [T-1507 Codas off California](theories/current/california-codas.md) | NOAA SWFSC audio of PASCAL 2016 [S285P](#s285p-pascal-recordings) and CCES 2018 [S279A](#s279a-california-current-audio): 1,618 two-minute files streamed, 621 for development and 997 held out, none redistributed. Rankin et al. [S285A](#s285a-adrift-markers) for species, time, drift and position to choose encounters, no position published. Click intervals and clan labels of Hersh et al. [S02](#s02-pacific-codas) for the rhythm rule, the planted codas and the clan check. |
 | 2026-12-22 | @boris-timofeenko · [#1449](https://github.com/DenisSergeevitch/whales2human/pull/1449) | [T-1449 From words](experiments/from-words/README.md) | Rebuild W01 to W04 from the inputs of the launch: [S01](#s01-dominica-dialogues) dialogues and `DominicaCodas.csv`, [S02](#s02-pacific-codas), [S03](#s03-galapagos-codas), 27 [S04](#s04-may-recordings) worksheets, [S05](#s05-birth-encounter) annotations and [S06](#s06-depth-and-posture) depth for the 2014 and 2015 tags. The credits and terms of those entries apply. No new source. Published are programs, counts and row numbers, no source rows. |
 | 2026-12-22 | @boris-timofeenko · [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404) | [T-1404 Endings and events](theories/failed/ending-change.md) | Reuse Assayag et al. [S19A](#s19a-retagged-deployment) times, click intervals, types, local callers and `Focal` on one tag per date, without sw133b and 51 codas credited to two wearers, and [S06](#s06-depth-and-posture) depth of the same tags. All dates are spent. No new source and no source rows published. |
 | 2026-12-22 | @SeiOkami · [#1456](https://github.com/DenisSergeevitch/whales2human/pull/1456) | [T01 · Paired-descent source assignments](theories/current/paired-descent-sources.md) | Reuse the pinned Sharma et al. / Project CETI / DSWP [S01](#s01-dominica-dialogues) dialogue CSV for six published #14 pairs and Assayag, Gero, Paradise and Diamant / DSWP [S19A](#s19a-retagged-deployment) revision aab40e2 for the same recordings. Use deployment tags, starts, first four intervals, click counts, wearer flags, local roles and a within-table IDN check. Both hashes are in the [plan](experiments/paired-descent-sources-plan.md). The [post hoc archive replay](experiments/README.md#paired-descent-source-assignments) uses both full tables for the same-tag onset and prefix checks, including the five case credits already covered by [#66](https://github.com/DenisSergeevitch/whales2human/pull/66). No raw rows or movement traces redistributed. |
@@ -6543,6 +6544,11 @@ stereo recordings, disjoint in file from
 [#415](https://github.com/DenisSergeevitch/whales2human/pull/415).
 The roster pins generation, size and SHA-256.
 
+[Files with size and MD5](experiments/california-codas-files.csv) and
+[SHA-256 of the held-out ones](experiments/california-codas-held-out-files.sha256) for the
+[search for codas](theories/current/california-codas.md), same terms. File names, times and
+click intervals of leads are published. No audio redistributed.
+
 ## S285A Adrift markers
 
 **S. Rankin, K. Burger, C. Hom-Weaver, K. Palmer, T. Sakai and
@@ -6576,6 +6582,10 @@ In [#443](https://github.com/DenisSergeevitch/whales2human/pull/443)
 reuse UTC, DriftName and species for both surveys. Require 25 Pm
 marks in the first nominal minute. No locations or raw data included.
 
+In [#1507](https://github.com/DenisSergeevitch/whales2human/pull/1507)
+use UTC, species, DriftName and position of the Pm rows of both surveys
+to group detections into encounters. No table or locations included.
+
 ## S279A California Current audio
 
 **NOAA Southwest Fisheries Science Center** (2025).
@@ -6603,6 +6613,11 @@ and [#423](https://github.com/DenisSergeevitch/whales2human/pull/423),
 disjoint in file from [#279](https://github.com/DenisSergeevitch/whales2human/pull/279).
 [Shared drift](theories/current/shared-drift.md) measures stereo
 delays and internal waveform peaks. No audio redistributed.
+
+[Files with size and MD5](experiments/california-codas-files.csv) and
+[SHA-256 of the held-out ones](experiments/california-codas-held-out-files.sha256) for the
+[search for codas](theories/current/california-codas.md), same terms. File names, times and
+click intervals of leads are published. No audio redistributed.
 
 ## S279R California Current field methods
 
