@@ -62,3 +62,21 @@ reversal within both intervals and shifting both to the same wrong
 20 s window. Retain all criteria. This is post-score exploration on
 a subset selected by an early four-channel match. It cannot measure
 performance on arbitrary query trains.
+
+## Delayed mark verification after the two-interval result
+
+Freeze the dense two-interval channel 2 links, all 47 issued rows.
+A candidate peak should share the delay of other marks on its track.
+Within the later interval compute each selected peak's observed delay
+from its nearest anchor at the fitted lag. Retain the peak only if
+its delay is within 1 ms of the median of the remaining observed
+delays for that query. Keep at least four surviving picks or abstain.
+Do not rerun or alter lag selection. The omitted peak still influences
+initial shared lag estimation, so this is a consistency check only.
+
+Compare with retaining only peaks in the previously defined top eight
+per receiving-file second after fitting the dense lag. Include their
+intersection. Primary is the median rule alone. Use the same precision,
+recovery, reversal, omission and shift goals and report the change in
+correct picks, unseen screen subset and unique pairs. The screen set
+has already been scored by previous rules. It is not a new holdout.
