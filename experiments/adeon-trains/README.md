@@ -8,6 +8,7 @@
 - [files.csv](files.csv): one row per recording, also the 71 without a train, with its path, MD5 and a checksum of its clicks.
 - [SHA256SUMS](SHA256SUMS): checksums of both.
 - [adeon_trains.py](../adeon_trains.py) rebuilds rows from the public sound and compares.
+- [Pulse spacing](../adeon-spacing/README.md), a measure of whale size, for 692 of these trains. Same `file` and `train`.
 
 ## Which rows to use
 
