@@ -245,3 +245,5 @@ At one decision, a gain in predicting who starts first can coexist with identica
 ## How much of a co-onset excess needs specific caller labels?
 
 On the selected S01 recordings used in [#1002](https://github.com/DenisSergeevitch/whales2human/pull/1002), [bounds over all relabelings](../../experiments/co-onset-limits.md) preserve a pooled half-second excess above the independent shift mean if overlapping codas must have different labels and the number of labels stays limited. The trend across halves can reverse. To distinguish common activity from a response, identify callers independently and forecast the next mark against both callers' recent timing.
+
+The [fixed-landmark latest-gap forecast](../failed/observed-tail-opening.md) in [#1283](https://github.com/DenisSergeevitch/whales2human/pull/1283) missed its gain target and lost to own-opening persistence. Direct arrivals and movement remain unverified.

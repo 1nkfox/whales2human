@@ -33,6 +33,13 @@ from Marques et al. and the tag teams. We forecast when B passes 50 m, from whet
 clicked in the previous 60 s. Each onset is compared with the same whale's other dives, nearer ones
 counting more. The [plan](../../experiments/sonar-on/plan.md) has the exact rules.
 
+**Closest earlier test.** [A5 in T-429](thirty-checks.md#result) asked about time where we ask about
+depth: does a silent listener start clicking within 5 minutes of a partner's first clicks of a dive? It
+did not do so more often than expected (24 cases on eight dates, p = .95). Seven of those dates are
+among our nine, so the two failures are not independent. A5 had already left out starts near shared
+clicks. Our plan said no earlier test of the time or depth of sonar onset against a companion had been
+found. That was wrong: it missed A5, which the maintainer pointed out in review.
+
 ## The score
 
 | Set | Dives (clicking / silent) | Tags, dates | Effect | 95% interval | p |
