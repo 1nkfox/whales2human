@@ -11,7 +11,7 @@ This also bears on the main rival explanation of the shared course. If the group
 ## Measurement
 
 The delay of the surface echo is precise and the range is not. The range is a robust straight line over a whole track, so an error in it stretches a whale's depth by a constant
-factor and adds no false movement. Whales within 3.5 km only. A first version with click-by-click range gave a false lead (neighbours' depth, gain 2.0%). Its own-history forecast explained only 1.5% of the variance, which exposed the noise.
+factor and adds no false movement (wrong, see the [faults](#faults-found-in-review-2026-12-22)). Whales within 3.5 km only. A first version with click-by-click range gave a false lead (neighbours' depth, gain 2.0%). Its own-history forecast explained only 1.5% of the variance, which exposed the noise.
 
 ## Decision, on all entering 2019-2020 deployments pooled
 
@@ -67,3 +67,10 @@ Of the four deployments only CHB AMAR706 entered ([table](heading-plan.md#outcom
 | 2 | 2-4 h +0.044, 4-12 h +0.017 | met |
 | 3a | +0.084 (-0.082 to 0.301) | **not met** |
 | 3b | +0.130 (0.056 to 0.263), 656 forecasts on 17 station-days. Frozen forecast gains 1.7% (0.8 to 3.0) | met |
+
+## Faults found in review, 2026-12-22
+
+- **Part 3 used the future.** `depths()` in [`vertical.py`](vertical.py) fits the range over the whole track. [`depth_checks.py`](depth_checks.py) uses earlier clicks only. 3b becomes +0.131 (0.063 to 0.245), gain 1.5% (0.9 to 2.6). In 2018-2019 it becomes +0.035 (-0.080 to 0.128).
+- **A wrong slope of the range does add movement**, about 0.3 m/s for a level whale 500 m deep at 1,500 m when the slope is off by 1 m/s.
+- **3b does not separate neighbours from the depth of the day.** Neighbours borrowed from another recording of the same day give +0.037, sd 0.051 (p = 0.051). We therefore call 3b exploratory and unsettled.
+- The first version of the page reported a swap and a split by dive phase without their code. That swap exchanged single forecasts, not recordings, and its p of 0.05 was too optimistic. Both now come from `depth_checks.py`.
