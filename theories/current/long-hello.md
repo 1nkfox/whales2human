@@ -1,10 +1,26 @@
 # T-1985 · Do sperm whales open a conversation with a long call?
 
-**Off Dominica yes, and no sign of it in other seas.** On tags of 2014 to 2016 the first call of an exchange has 1.3 clicks more than the calls that follow. We foretold the same for recordings from the Mediterranean, another clan. **That failed:** −0.14 clicks (95% from −0.28 to +0.01, p = .96). So it is no rule of the species. It did come back off Dominica on two days of 2018 that had no part in the idea (+1.3 clicks, p = .036), but those had no vote. What stays is a lead on how the whales of one clan begin to talk.
+**Off Dominica yes, and it held on recordings of other years. In other seas there is no sign of it.** On tags of 2014 to 2016 the first call of an exchange has 1.3 clicks more than the calls that follow. We foretold it for 33 recordings that others had made from boats in 2022 and 2023. **It held: +0.78 clicks (95% from +0.37 to +1.21), in 13 of 17 encounters,** one-sided p = .0013 over encounters. Only the very first call is longer. The second is not, and neither is the last. We had also foretold it for the Mediterranean, another clan. **That failed:** −0.14 clicks (−0.28 to +0.01, p = .96). So it looks like a habit of one clan and no rule of the species.
 
-2026-12-23 · planned vote failed, lead for one clan · @boris-timofeenko · [#1985](https://github.com/DenisSergeevitch/whales2human/pull/1985) · [Plan and power](../../experiments/long-hello/plan.md) in [eb47114](https://github.com/boris-timofeenko/whales2human/commit/eb47114755e947591db62dd5b8796a9d60c562e2), after the look at Dominica and before the other sets · [Output](../../experiments/long-hello/results/)
+2026-12-23 · held on new recordings of the same clan, failed in another clan · @boris-timofeenko · [#1985](https://github.com/DenisSergeevitch/whales2human/pull/1985) · [Plan and power](../../experiments/long-hello/plan.md) in [eb47114](https://github.com/boris-timofeenko/whales2human/commit/eb47114755e947591db62dd5b8796a9d60c562e2), after the look at Dominica and before the other sets · [second plan](../../experiments/long-hello/plan-2.md) in [e94ced3](https://github.com/boris-timofeenko/whales2human/commit/e94ced3b9b93f0181ee961927eb107714d87ff47), before the recordings of 2022 and 2023 were scored · [Output](../../experiments/long-hello/results/)
 
-## The vote and the sets beside it
+## The test on 2022 and 2023
+
+Boats of Project CETI recorded these exchanges, and a team in Haifa marked every click ([S62R](../../SOURCES.md#s62r-remote-codas)). They had no part in the idea. 32 exchanges of 6 calls or more, 1,179 calls, 17 encounters. The number of clicks of the first call less the mean of the others, averaged over encounters:
+
+| | Clicks | Encounters above zero | p, calls dealt anew | p, sign flips over encounters |
+| --- | ---: | ---: | ---: | ---: |
+| **The vote, first call** | **+0.78 (+0.37 to +1.21)** | 13 of 17 | **.0002** | **.0013** |
+| The second call against those after it | +0.02 | 11 of 17 | .42 | .46 |
+| The last call | −0.11 | | .72 | |
+
+Of the first calls 25% have 7 clicks, and of the later ones 11% have 7 or more. A first call half a click longer would have been found in 80% of made-up sets.
+
+**What was not as we had asked.** The page wanted exchanges that begin after a minute of silence. These recordings all begin within 16 s of their first call, so some may start in the midst of an exchange. That would thin out the effect and not make it. Nor can we rule out that whoever cut the recordings began them at a striking call.
+
+**Trying to break it** (`later_attack.py`). Calls one click longer than the usual one left out, which [Sharma and colleagues (2024)](https://doi.org/10.1038/s41467-024-47221-8) had found at the start of sequences: +0.79, p = .001. Longer exchanges alone: +0.97. Marks close together taken as one or two clicks in other ways: +0.56 to +0.74, all p below .025. Encounters drawn wider or narrower: +0.62 to +1.09. Exchanges of fewer than 20 calls are the weakest, +0.44, p = .037. The long first calls are quick ones. In nine of the eleven with 6 clicks or more no gap reaches 0.25 s, so they are no runs of usual clicks.
+
+## The first vote and the sets beside it
 
 The number of clicks of the first call less the mean of the others, in each unit with 6 calls or more. Chance: the calls of the unit dealt anew.
 
@@ -45,11 +61,12 @@ An exchange is a run of calls of any whale without a silence of 60 s, 6 calls or
 
 A listener could tell from a long call that a conversation begins. A long call may carry farther in the sense that some of its clicks get through, or say more of who calls. Nothing here tests that, and no listener was looked at.
 
-**Next decisive test.** Tags of the same clan from other years with times of all calls. Frozen: first call of an exchange as defined here, at least 30 exchanges on 5 dates, longer than the others with one-sided p < .025, dates as units. And one clan elsewhere with times, for the rule.
+**Next decisive test.** What it does to a listener. Frozen: after a silence of a minute another whale joins sooner after a first call of 7 clicks or more than after a shorter one, one-sided p < .025, dates as units, with the place of the wearer taken out. And one clan elsewhere with times of all calls, for the rule.
 
 ## Limits
 
-- One clan. 2018 gives two dates, and its worksheets were cut around calls by others.
+- One clan. The recordings of 2018 and of 2022 and 2023 were cut around calls by others.
+- Dates are not known for most recordings of 2022 and 2023. Encounters were told by the numbers of the files.
 - A tag hears whales near it. An exchange may have begun before, out of its hearing.
 - At the start of a dive usual clicks set in, and a run of them could be marked as a call. It is not so here: 8 of the 10 opening calls of 8R have gaps near 0.05 s, very even, where usual clicks come at 0.5 s. All 8 of 9i and 11 of 10i are as fast.
 - Two tags of one day may hear the same exchange, and it then counts twice. The dates take care of that, 10 of 14 above zero.
@@ -57,9 +74,9 @@ A listener could tell from a long call that a conversation begins. A long call m
 
 ## What to preserve
 
-- Test a pattern of one clan on another before giving it to the species. This is the third from Dominica that did not travel.
+- Test a pattern of one clan on another before giving it to the species. This one held in its own clan and did not travel.
 - The place in the exchange belongs in models of the next call.
 
 ## Credit
 
-Mediterranean: [S782M](../../SOURCES.md#s782m-mediterranean-dialects). Pacific: [S02](../../SOURCES.md#s02-pacific-codas). Dominica: [S19A](../../SOURCES.md#s19a-retagged-deployment), [S04](../../SOURCES.md#s04-may-recordings), [S06](../../SOURCES.md#s06-depth-and-posture), with the Dominica Sperm Whale Project and Project CETI. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Mediterranean: [S782M](../../SOURCES.md#s782m-mediterranean-dialects). Pacific: [S02](../../SOURCES.md#s02-pacific-codas). Dominica: [S19A](../../SOURCES.md#s19a-retagged-deployment), [S04](../../SOURCES.md#s04-may-recordings), [S62R](../../SOURCES.md#s62r-remote-codas), [S06](../../SOURCES.md#s06-depth-and-posture), with the Dominica Sperm Whale Project and Project CETI. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.

@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-1985 · A long call to begin with](long-hello.md) | Off Dominica the first call of an exchange has 1.3 clicks more than the others. Not so in Mediterranean files. Fails if new tags of the same clan do not show it on 5 dates. |
+| [T-1985 · A long call to begin with](long-hello.md) | Off Dominica the first call of an exchange has about one click more than the others, on tags of 2014 to 2016 and, foretold, on recordings of 2022 and 2023. Not so in the Mediterranean. Fails if new recordings of the clan that begin before the talk do not show it. |
 | [T-1894 · An even step from click to click](scan-step.md) | Sideways, a searching sperm whale turns by about 0.4 degrees from click to click, however fast it clicks. Fails if the tie goes once the distance of the echoes is taken out, or if whales elsewhere show a slope above −0.5. |
 | [T-1850 · The side of rolling killer whales](orca-side.md) | No common side shown, vote undecided. Tags differ more than chance. Fails as a trait of the whale if two tags of one whale differ as much as tags of two whales. |
 | [T-1905 · Can an intervening direction help predict the rhythm of a returning direction off Hawaii?](island-returns.md) | Only six returns on three dates qualified against 30 required on four. One survived both delay shifts, while leaving echoes in gave seven returns. Seek verified click-by-click directions on independently localized recordings before testing the rhythm forecast. |
