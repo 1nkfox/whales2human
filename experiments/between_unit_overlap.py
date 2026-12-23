@@ -7,6 +7,7 @@ import math
 import random
 import statistics
 from collections import defaultdict
+from pathlib import Path
 
 
 def date_key(value):
@@ -99,6 +100,7 @@ def metrics(rows, units, scale):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", required=True)
+    parser.add_argument("--details-dir", help="write pair and null CSVs into this existing directory")
     args = parser.parse_args()
     rows, duplicates = load(args.input)
     units = sorted({r["unit"] for r in rows})
@@ -136,14 +138,20 @@ def main():
     for omitted in units:
         ps = [p for p in pairs if omitted not in p[:2]]
         leave.append((omitted, corr([p[2] for p in ps], [p[3] for p in ps])))
-    with open("experiments/between-unit-overlap-pairs.csv", "w", newline="", encoding="utf-8") as out:
-        w = csv.writer(out)
-        w.writerow(("unit_a", "unit_b", "type_jaccard", "negative_scaled_median_log_ici_distance"))
-        w.writerows(pairs)
-    with open("experiments/between-unit-overlap-null.csv", "w", newline="", encoding="utf-8") as out:
-        w = csv.writer(out)
-        w.writerow(("permutation", "rho"))
-        w.writerows(enumerate(null, 1))
+    if args.details_dir:
+        outdir = Path(args.details_dir)
+        if not outdir.is_dir():
+            raise SystemExit("details directory must already exist")
+        with (outdir / "between-unit-overlap-pairs.csv").open(
+                "w", newline="", encoding="utf-8") as out:
+            w = csv.writer(out)
+            w.writerow(("unit_a", "unit_b", "type_jaccard", "negative_scaled_median_log_ici_distance"))
+            w.writerows(pairs)
+        with (outdir / "between-unit-overlap-null.csv").open(
+                "w", newline="", encoding="utf-8") as out:
+            w = csv.writer(out)
+            w.writerow(("permutation", "rho"))
+            w.writerows(enumerate(null, 1))
     print(f"rows={len(rows)} units={len(units)} dates={len(groups)} pairs={len(pairs)} duplicates={duplicates}")
     print(f"mixable_dates={len(mixed)} movable_rows={movable}")
     print(f"rho={observed:.8f} p_one_sided={p:.6f} null_ge={sum(x >= observed for x in null)}")
@@ -152,4 +160,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

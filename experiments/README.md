@@ -27,11 +27,21 @@ python3 -I experiments/between_unit_overlap.py --input "$D/S01/DominicaCodas.csv
 python3 -I experiments/check_between_unit_overlap.py "$D/S01/DominicaCodas.csv"
 ```
 
+The default scorer prints its summary without changing files. The small,
+derived [pair table](between-unit-overlap-pairs.csv) is committed. To save the
+full frozen permutation output, create a private directory `$OUT` outside the
+checkout and run:
+
+```sh
+python3 -I experiments/between_unit_overlap.py \
+  --input "$D/S01/DominicaCodas.csv" --details-dir "$OUT"
+```
+
 Expect 5,467 rows, 10 units, 86 dates, 45 pairs and 9 mixable dates. The primary
 estimate is `rho = −0.07041059`, one-sided reassignment `p = 1.0000` (`9,999/9,999`
 null values at least as large). The independent implementation, using another
-permutation seed, reproduces the rho and verdict. The scripts write pair scores
-and null draws to two CSVs under `experiments/`; they contain derived summaries only.
+permutation seed, reproduces the rho and verdict. The optional private output
+contains derived pair and null summaries only.
 
 ## Mirror-rhythm reply
 
