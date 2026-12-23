@@ -6,7 +6,7 @@
 
 ## Choice of encounters and comparisons
 
-The pinned [S28V workbook](../../SOURCES.md#s28v-caribbean-codas) is from Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal Whitehead (2022) and the Dominica Sperm Whale Project field and annotation teams. We verified the Figshare v1 workbook SHA-256 against the plan. Use is under CC BY 4.0. The study analyzes completed catalogued codas from 2 through 11 clicks. The table was released with a coda length cap and a day-level minimum for inclusion.
+The pinned [S28V workbook](../../SOURCES.md#s28v-caribbean-repertoires) is from Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal Whitehead (2022) and the Dominica Sperm Whale Project field and annotation teams. We verified the Figshare v1 workbook SHA-256 against the plan. Use is under CC BY 4.0. The study analyzes completed catalogued codas from 2 through 11 clicks. The table was released with a coda length cap and a day-level minimum for inclusion.
 
 FULL has 18,063 rows, of which 2,434 are on 29 dates in 2010. Four dates lacked an unambiguous single-letter unit label. On the remaining dates, 1,866 DOM rows had valid click counts and REC identifiers. Nine recordings had fewer than ten codas. Ten dates lacked two qualifying recordings. Among the 15 qualifying dates, grouping within three days left 14 encounter blocks spanning A (4), F (3), N (1), T (2), U (2) and V (2). D and J had no qualifying blocks, and N had only one. No recording label crossed calendar dates. The ten selected dates supplied 705 eligible codas across 25 recording labels. The expected score balances to two recordings and ten codas per recording per encounter.
 
