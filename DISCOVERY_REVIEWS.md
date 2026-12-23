@@ -74,6 +74,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1813](https://github.com/DenisSergeevitch/whales2human/pull/1813). No discovery changed and the progress bar is unchanged. [Same company in different clans](theories/failed/same-company.md): the planned vote passed and the claim was withdrawn after checks.*
 
+2026-12-23 · @weals-theater · [#1882](https://github.com/DenisSergeevitch/whales2human/pull/1882) · No discovery changed. [Different coda types ranked files by speed alike 64% of the time after balancing dates](theories/current/file-tempo.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
+
 *Reviewed 2026-12-23 in [#1817](https://github.com/DenisSergeevitch/whales2human/pull/1817). No discovery changed and the progress bar is unchanged. [Jolts of sleeping whales](theories/failed/dreams.md): the planned prediction failed, the reverse is exploratory.*
 
 *2026-12-22 · @Nafarion · [#1759](https://github.com/DenisSergeevitch/whales2human/pull/1759). No discovery changed. [Onset cycle](theories/failed/cycle-surprise.md) failed the type, identity and correction gates.*
@@ -123,6 +125,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-22 · @Nafarion · [#1708](https://github.com/DenisSergeevitch/whales2human/pull/1708). No discovery changed. [Relative pace](theories/failed/relative-role.md) failed across type switches. Within-type rank persistence does not establish coordination.*
 
 *Reviewed 2026-12-22 in [#1699](https://github.com/DenisSergeevitch/whales2human/pull/1699). No discovery changed and the progress bar is unchanged. [A map of dialects inside clans](theories/failed/dialect-map.md) shows no clear change with distance.*
+
+2026-12-23 · @weals-theater · [#1887](https://github.com/DenisSergeevitch/whales2human/pull/1887) · No discovery changed. [An intervening opening cut error in the returning role’s unevenness by 6% on seven reused dates](theories/current/uneven-return.md). A post hoc earlier-role control weakens the case for a specific current opening. No listener response is established.
 
 *Reviewed 2026-12-23 in [#1712](https://github.com/DenisSergeevitch/whales2human/pull/1712). No discovery changed. [T-1712 · Vertical course](theories/current/course-error.md) had fewer than five comparisons per date and no verified arrivals. No progress check changed.*
 

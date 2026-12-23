@@ -626,6 +626,17 @@ windows and selected passes at 2 ms, then 122/76/7/1 at 1 ms.
 
 [Plan](pace-triangles/plan.md) · [Replay and report](../theories/failed/pace-triangles.md#limits-and-replay). Expect 2/11 three-date wins and 133 primary context windows.
 
+## T-1882 · Does the faster recording stay faster across coda types?
+
+[Result and input versions](../theories/current/file-tempo.md) · [Plan](file-tempo/plan.md) · [Analysis](file-tempo/run.py) · [Check](file-tempo/check.py)
+
+File order by speed agreed across types on 64.35% of comparisons after balancing 57 dates, versus 50% under independent signs. It was 59.17% across click counts, and 53.51% when pooling all primary comparisons. Use the external paths in the report.
+
+```sh
+python3 -I experiments/file-tempo/run.py "$D/S782M/med.csv"
+python3 -I experiments/file-tempo/check.py "$D/S782M/med.csv"
+```
+
 ## Turns and motion
 
 The [T01 report](../theories/failed/turns-motion.md) compares one and two
@@ -1266,6 +1277,18 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1511 · Ordering supplied names on simultaneous calls](id-coincident.md)
 
 [T-1185 · Pulse patterns across receivers](caller-anchor.md)
+
+## T-1887 · After a different role starts, does its uneven rhythm forecast the returning role’s spacing?
+
+[Result and input versions](../theories/current/uneven-return.md) · [Plan](uneven-return/plan.md) · [Analysis](uneven-return/run.py) · [Check](uneven-return/check.py)
+
+On 90 returns the date-balanced absolute error was 0.02558 with the intervening opening, 0.02723 with own history and 0.02810 with recent emphasis. One date supplied 51 returns. A post hoc control favored earlier A on 75 matched returns by date (.02082 versus .02579), reversing without three singleton dates. Use the external paths in the report.
+
+```sh
+python3 -I experiments/uneven-return/run.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/uneven-return/check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/uneven-return/extra.py "$D/S01/sperm-whale-dialogues.csv"
+```
 
 ## Onset order at click four
 
