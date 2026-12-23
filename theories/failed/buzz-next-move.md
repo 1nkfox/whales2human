@@ -20,7 +20,7 @@ Minute records of [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags). Both 
 | Ends the way up | 1,199 | 138 | ×1.07 | 0.95 to 1.19 | .23 |
 | **All four** | | | | | **.22** |
 
-**These are one-step slopes, as planned.** The scorer takes one step of a logistic fit instead of running it to the end. [Full fits](../../experiments/buzz-next-move/full_fit.py), added after review, give ×1.17 (0.98 to 1.39, p .08), ×1.01, ×0.91 and ×1.07, and p = .22 for all four.
+**These are one-step slopes.** The scorer, set before the score, takes one step of a logistic fit instead of running it to the end. The plan did not say so. [Full fits](../../experiments/buzz-next-move/full_fit.py), added after review, give ×1.17 (0.98 to 1.39, p .08), ×1.01, ×0.91 and ×1.07, and p = .22 for all four.
 
 **The verdict leans on one date.** Leaving out one date at a time gives p .20 (29 August), .36 (1–2 September), **.04 (12 September)** and .29 (16 September), or .20, .36, **.054** and .29 with full fits. Without 12 September the result sits at the planned bar of .05, driven by leaving the surface. That date holds a pair at least 5 km apart at one point, measured during a later sonar trial and not in the minutes scored here. This is one of seven planned variants, and the rule was set for all four dates, so the verdict stays. The other three give p .16 to .31.
 
@@ -37,7 +37,7 @@ Minute records of [S160W](../../SOURCES.md#s160w-norway-2019-paired-tags). Both 
 | 255b/c/d, b and c far | 34 | ×0.90, p .26 | ×0.90, p .23 | 0.76 to 1.10 |
 | 259a/b, unknown | 10 | ×1.54, p .40 | ×1.16, p .67 | 0.10 to 73 |
 
-- **It is the best of 16 cells,** four moves on four dates. Sixteen times .011 is .18. This page first said .05, from the one-step number. The one-step slope overstates a link when a cell has few cases.
+- **It is the best of 16 cells,** four moves on four dates. Sixteen times .011 is .18. This page first said .05, from the one-step number. Here the one-step slope overstated the link.
 - **The sender's dive phase explains part of it.** With its state and its time in that state held, ×1.39, p = .06.
 - **Buzzes not yet heard,** of the next five minutes, held the same way: ×1.24, p = .22. The past ones are not shown to tell more.
 - **Uneven.** 241a as the listener ×1.31 (p .22), 241b ×2.11 (p .02). First half of the record ×0.85, second ×1.45.
