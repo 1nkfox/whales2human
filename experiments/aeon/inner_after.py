@@ -62,7 +62,7 @@ D, U, H, B, Z = map(np.array, zip(*W))
 i, j = np.nonzero((U[:, None] == U) & (H[:, None] > H) & (abs(F.turn(B[:, None] - B)) >= F.APART))
 g, C = H[i] - H[j], np.cos(np.radians(B[i] - B[j]))
 later_behind = F.turn(B[i] - B[j]) * Z[j] < 0
-for name, k in (("up to 1.5 hours, later whale behind, surely another", (g < 1.5) & later_behind), ("up to 1.5 hours, later whale ahead, may be the same", (g < 1.5) & ~later_behind),
+for name, k in (("up to 1.5 hours, later whale behind", (g < 1.5) & later_behind), ("up to 1.5 hours, later whale ahead, maybe the same", (g < 1.5) & ~later_behind),
                 ("1.5 to 5 hours", (g >= 1.5) & (g < 5)), ("5 to 7.5 hours, the tide turned round", (g >= 5) & (g < 7.5)), ("11 to 14 hours, the tide back again", (g >= 11) & (g < 14)), ("1 to 3 days", (g >= 24) & (g < 72))):
     score(name, D[i[k]], C[k], Z[i[k]], Z[j[k]])
 far = g >= 72

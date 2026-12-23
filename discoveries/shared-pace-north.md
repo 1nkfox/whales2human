@@ -1,8 +1,10 @@
-# T-2022 · In the Gulf of Maine, too, whales heard within hours share a click pace
+# T-2022 · At the entrance to the Gulf of Maine, too, whales heard within hours share a click pace
 
 At the entrance to the Gulf of Maine we heard sperm whales for three years. **Whales heard together clicked at a similar pace in every year**: +0.39, +0.26 and +0.36, on a scale where 1 is always the same pace and 0 no relation. Each year was a planned test, and each held. The rule had been fixed on recorders 1,000 km and more to the south.
 
-**We found nothing else they share there.** A common course was not confirmed in any year. And a whale's neighbours do not tell what it does next:
+**Inside the Gulf it is not confirmed.** In a fourth planned test at four places inside, whales of one recording gave +0.24 (-0.08 to +0.46). The value is close to the others, but the interval includes 0 ([below](#inside-the-gulf)).
+
+**At the entrance we found nothing else they share.** A common course was not confirmed in any year. And a whale's neighbours do not tell what it does next:
 
 - The pace a whale just had is the guide. **Its neighbours add nothing we can measure**: 0 to 1.5% less error, even with weights chosen on these whales.
 - When one whale speeds up or slows down, its neighbours do not (+0.03, -0.08 to 0.13).
@@ -31,6 +33,18 @@ AEON is a network of seafloor recorders with four hydrophones, which tell the di
 
 **No verdict elsewhere.** The Wilmington recorder of 2021 gave 14 recordings with two whales and the second AEON site 36. We had judged the supply by clicks, not by whales.
 
+## Inside the Gulf
+
+[Plan](../experiments/aeon/inner-plan.md) frozen in e7de3f6cc before any whale at these places was tracked. Five recorders in Georges, Jordan and Wilkinson Basin and 85 km inside the Northeast Channel, January 2022 to April 2025. 1,757 whales, programs unchanged, scored once ([output](../experiments/aeon/inner.txt)).
+
+| All five together | Likeness | Whales of other days as high | We expected |
+| --- | --- | --- | --- |
+| Pace | +0.24 (-0.08 to +0.46), 208 pairs | 0.1% | to hold. **Not confirmed** |
+| Course | **+0.37 (+0.24 to +0.56)**, 238 pairs | 0.05% | not to hold. **Held** |
+
+- **Pace.** Jordan Basin gives two thirds of the pairs and shows none, +0.01 (-0.45 to +0.48), on 11 station-days. The recorder nearest to the entrance gives +0.46 and +0.34 in its two years.
+- **Course.** So a common course is seen in the Gulf after all, away from the entrance. It gets a [test of its own](https://github.com/abarsegov/whales2human/blob/claude/gulf-course/experiments/aeon/course-plan.md) on other seasons.
+
 ## A lead that fell
 
 In 2023 only whales on the same side of the recorder were alike, not those on opposite sides. That would have ruled out noise, season and time of day as the cause. We wrote a plan and tested it twice on other years. **It failed twice**: near minus far +0.26 (-0.01 to 0.55), then +0.05 (-0.26 to 0.31). The first failure was narrow. It was decided by 13 pairs of the second site, and the Northeast Channel alone gave +0.32 (0.05 to 0.61). So dropping the lead rests on the last year. In the last year whales on opposite sides were alike too, +0.31 (0.12 to 0.49). By the rule of the plan we drop it, also for the older recordings where it had shown. All three years pooled give +0.26 (0.10 to 0.42), but they contain the year in which we found it.
@@ -47,7 +61,7 @@ All after the scores, three years together. [Output](../experiments/aeon/after.t
 
 ## Weak points
 
-- One place. Whales may come back within a year and between years.
+- One place holds the finding, and four places inside the Gulf did not confirm it. Whales may come back within a year and between years.
 - **Course is a weaker test here.** Far whales drift slowly past a recorder, 0.22 degrees a minute in the middle, against 0.5 to 0.9 at Vacapes. We [planted a common course](../experiments/aeon/plant.txt) to see what it would score. In half of the recordings it would give +0.25 to +0.31, outside our interval. In a third +0.17 to +0.21, which we cannot exclude.
 - In 2024 to 2025 all whales were near the horizon and the usual fit of the array failed. We used [one that needs only the horizon](../experiments/aeon/flat.py). On the other recorders it gives the same bearings within a degree. We chose it after the first test of the two sides had just missed, so that year is judged alone.
 - **Species was told by pitch and rhythm**, not seen, and no sample was checked by ear or eye. The check for pilot whales drops only 15% of the whales, so it is weak. Beaked and bottlenose whales live on this slope too and are not excluded.
