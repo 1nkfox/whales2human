@@ -439,7 +439,7 @@ def slot(date, minute, pair=True, pins=None):
     files = {105: (pins[105][0], *file)}
     t, level, a, ping = hear(x)
     spec = spectra(x, t)
-    t, level = t.astype("f4").astype(float), level.astype("f4").astype(float)
+    exact, t, level = t, t.astype("f4").astype(float), level.astype("f4").astype(float)  # trains are sought in rounded times
     alone, knocks = lone(t, level, spec, len(x) / FS)
     row = dict(train_105=int(alone), knocking_105=int(knocks), noise_db=round(float(noise(x)), 1))
     if not pair:
@@ -447,7 +447,7 @@ def slot(date, minute, pair=True, pins=None):
     y, later, *file = read(*pins[110])
     files[110] = (pins[110][0], *file)
     y = line_up(y, later - late)
-    got = delays(t, a, analytic(y, *BAND)).astype("f4").astype(float)
+    got = delays(exact, a, analytic(y, *BAND)).astype("f4").astype(float)
     fit = clock(ping, x, y)
     trains, knocking = whales(t, level, spec, got, fit)
     n = minutes(trains, len(x) / FS)

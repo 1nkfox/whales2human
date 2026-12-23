@@ -1,6 +1,6 @@
 """Stream files again, check their SHA-256 against inputs.csv, and compare every value with files.csv.
 
-check.py              six slots: three read on both hydrophones, three on 105 alone (0.35 GB, about two minutes)
+check.py              six slots: three read on both hydrophones, three on 105 alone (0.35 GB, a few minutes)
 check.py --files N    N more, drawn at random
 check.py --all OUT    all 2,540 slots, 142 GB; writes the new values to OUT. Sound is not stored.
 

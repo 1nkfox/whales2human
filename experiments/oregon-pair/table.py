@@ -148,7 +148,11 @@ def main():
         print(f"  {s['sample']}, {s['rule']} rule, {s['noise']}: {n} in {s['hours']} h, {10 * n / hours:.2f} per 10 h", end="")
         print(f", 95% interval {low:.2f} to {high:.2f} if independent", end="")
         if s["rule"] == "corrected":
-            q = [r for r in rows if r["sample"] == s["sample"] and r["whale"] == "0" and (r["dense"] == "1") == s["noise"].startswith("dense")]
+            q = [
+                r
+                for r in rows
+                if r["sample"] == s["sample"] and r["whale"] == "0" and (r["dense"] == "1") == s["noise"].startswith("dense")
+            ]
             q = [(int(r["false_trains"]), 20 * float(r["seconds"]) / 3600) for r in q]
             assert (len(q), sum(k for k, _ in q)) == (int(s["files"]), n)
             if n:
@@ -157,7 +161,9 @@ def main():
             print(f"; from {sum(k > 0 for k, _ in q)} of {len(q)} files, most from one {max(k for k, _ in q)}", end="")
         print()
     print("== blind judges: label by judge A / judge B")
-    for (kind, a, b), k in sorted(Counter((r["set"] + ", " + r["drawn_as"], r["judge_a"], r["judge_b"]) for r in load("judges.csv")).items()):
+    for (kind, a, b), k in sorted(
+        Counter((r["set"] + ", " + r["drawn_as"], r["judge_a"], r["judge_b"]) for r in load("judges.csv")).items()
+    ):
         print(f"  {kind}: {a} / {b}: {k}")
 
 
