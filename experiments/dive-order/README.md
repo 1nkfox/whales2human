@@ -12,6 +12,8 @@ E=experiments/dive-order
 python3 -I $E/order.py photographs.xlsx --planted          # planted.txt, a minute
 python3 -I $E/order.py photographs.xlsx --score            # output.txt, ten seconds
 python3 -I $E/clocks.py photographs.xlsx retagged.csv S06/ # clocks.txt, half a minute
+python3 -I $E/depth_check.py photographs.xlsx retagged.csv S06/  # depth-check.txt, after a comment
+python3 -I $E/two_cameras.py photographs.xlsx retagged.csv S06/  # two-cameras.txt, after a comment
 ```
 
 Expect 63.7% right of 303 joint dives, p .0004, and 51.3% of 195 without Knife and without 2015.

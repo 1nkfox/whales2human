@@ -6624,6 +6624,7 @@ Credit the Dominica Sperm Whale Project for the field work and identifications.
 [rsos180914_si_002.xlsx](https://doi.org/10.1098/rsos.180914), SHA-256
 `705d73a1af8801c5d916b5f822e1d307fc2b8b52cc15e8ba292feaabf9e54103`. Only days seen and days together by pair and year are published.
 [T-2023](theories/current/dive-order.md) reads the fluke photographs as times of dives and compares their clock with tags. Counts only.
+**Before use:** in February and March 2015 two cameras were in use whose clocks were 142 to 157 s apart, and the table does not say which took a photograph ([how we know](theories/current/dive-order.md#camera-clocks-for-ten-tag-days)).
 
 ## SLEAD Who begins a dive
 

@@ -31,6 +31,7 @@ Konrad and colleagues published 25,001 photographs of named whales with their ti
 - The order is that of the photographs, from one boat. If the photographer tends to take one whale first when several leave within seconds, we cannot see it.
 - Half of the gaps are under 10 s. With gaps of 10 s and more it is 68.9% of 90, p = .015. With gaps from 1 s on it is 58.9%, p = .009.
 - In 2015 another team took the photographs than in most other years. Year, team and whales cannot be told apart.
+- **For part of 2015 the order can be wrong,** because two cameras with clocks about 150 s apart were in use (see below). With gaps of 3 to 60 s only, which that cannot make from whales that left within 80 s of each other, the reading stays: 63.4% of 247, p = .0015. Without Knife and without 2015 it is 51.1% of 175, p = .43. Knife is first in 33 of 37.
 
 ## Camera clocks for ten tag days
 
@@ -41,9 +42,9 @@ The same photographs give what tag data here lacked: a second clock. When the we
 | 16 April 2014 | 106a, 106b | 3 of 3, 2 of 2 | −4 to −2 s |
 | 24 April 2014 | 114a, 114b | 1 of 2, 1 of 1 | −8 and −6 s |
 | 29 April 2014 | 119a, 119b | 1 of 1, 3 of 3 | +4 to +6 s |
-| 2 March 2015 | 061b | 3 of 4 | +39 to +40 s |
-| 19 March 2015 | 078a, 078b, 078c | **0 of 3,** 2 of 6, 1 of 3 | 078b +251 to +252 s, 078c +195 s |
-| 26 March 2015 | 085a | 2 of 3 | +196 to +197 s |
+| 2 March 2015 | 061b | 3 of 4, and 1 by the other camera | +39 to +40 s |
+| 19 March 2015 | 078a, 078b, 078c | **0 of 3,** 2 of 6 and 1 by the other camera, 1 of 3 | 078b +251 to +252 s, 078c +195 s |
+| 26 March 2015 | 085a | 2 of 3, and 1 by the other camera | +196 to +197 s |
 | 31 March 2015 | 090a, 090b | 3 of 3, 3 of 3 | +159 to +166 s, 090b an hour less |
 | **1 April 2015** | 091a, 091b | 6 of 6, 1 of 1 at the edge | **an hour less,** −3,440 to −3,436 s |
 | **7 April 2015** | 097a | 5 of 6 | **an hour less,** −3,436 to −3,434 s |
@@ -53,11 +54,13 @@ The same photographs give what tag data here lacked: a second clock. When the we
 - **Three pairs whose clocks no shared sound could confirm** now have a check: 106a and b agree within 2 s, 100a and b within 5 s, 114a and b within 2 s from one dive each. [T-1363](dive-in-step.md) uses all three, and [#2003](https://github.com/DenisSergeevitch/whales2human/pull/2003) the last.
 - **1 April was corrected** after [a check by @abarsegov](https://github.com/DenisSergeevitch/whales2human/pull/2023#issuecomment-7986429467). The depth record of 091a leaves out 11.23 s after 6,432 s ([T-429](../failed/next-click.md)). With them added, all seven dives fit and not five. The one of 091b lies about 5 s from the rest, at the edge of the rule.
 - **What rests on what,** as [@siriusfreak asked](https://github.com/DenisSergeevitch/whales2human/pull/2023#issuecomment-7986658032). Tags of 29 April 2014, 19 and 31 March and 1 April 2015 are tied to each other by sounds that both recorded (T-1229), and share one hour and one camera shift. So 078a has no fit of its own and stands on 078b and 078c. 091b has one dive at the edge, and its hour stands mainly on 091a. The sun decides 7 and 10 April only. For 1 April the hour follows from the days around it: the camera is 160 s behind the tags on 31 March, and the same 160 s less an hour on 1 April and nearly so on 7 and 10 April.
+- **In February and March 2015 there were two cameras, and their clocks were two and a half minutes apart.** @abarsegov found [two photographs taken while the tag was deeper than 100 m](https://github.com/DenisSergeevitch/whales2human/pull/2023#issuecomment-7987265549). They led us to this. A whale cannot dive twice within three minutes, but in the photographs of this team 31 times the same whale lifts its flukes twice 140 to 159 s apart, and only 9 times at any other gap from 20 s to four minutes. The gap grows evenly, from 142 s on 13 February to 151 s on 9 March. Carried on, that gives 148, 154 and 156 s for the three days on which one photograph did not fit. They are off by 149, 154 and 157 s ([output](../../experiments/dive-order/two-cameras.txt)). **The table does not say which camera took a photograph.** Whoever uses its times of February and March 2015 should allow for this.
+- **How often is a fluke photograph a dive?** 58 were taken of tagged whales while the depth record ran. With both cameras, 49 fall within 10 s of the start of a dive to 100 m. In 9 no such dive begins ([check](../../experiments/dive-order/depth-check.txt)).
 - `TagOnTime` of 078b is about a minute off against its own day, as shared sounds had shown (T-1229).
 
 ## A listener test that we did not run
 
-On tag days other whales without a tag were photographed as they dived. Do they leave less often after calls, as [#1606](https://github.com/DenisSergeevitch/whales2human/pull/1606) saw on tagged whales? 49 departures of companions could be used. An effect as strong as in #1606 would be found in 70% of tries, and we ask for 80%. **We stopped there and never set the calls against the departures,** so the question is still open for these days. More tag days with photographs would settle it. The programs of that sizing are not part of this PR.
+On tag days other whales without a tag were photographed as they dived. Do they leave less often after calls, as [#1606](https://github.com/DenisSergeevitch/whales2human/pull/1606) saw on tagged whales? 49 departures of companions could be used. An effect as strong as in #1606 would be found in 70% of tries, and we ask for 80%. **We stopped there and never set the calls against the departures,** so the question is still open for these days. @abarsegov adds that another tag cannot stand in for the photographed whale: in 24 departures the diving whale had been at the surface for the five minutes before in all 24, another tagged whale in 7. More tag days with photographs would settle it. The programs of that sizing are not part of this PR.
 
 ## Sources
 
