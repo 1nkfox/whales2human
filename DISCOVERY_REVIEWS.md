@@ -1,5 +1,7 @@
 # Discovery review history
 
+*Reviewed 2026-12-23 in [#2048](https://github.com/DenisSergeevitch/whales2human/pull/2048) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. In [T-2048](theories/failed/rareform-effort.md), within-Unit type richness remains positively associated with catalogue count after exact effort rarefaction (median Spearman +0.834 raw, +0.206 rarefied; all whole-date omissions remain positive). This is reused catalogue structure, not evidence of meaning. Candidate interval matches do not establish duplicate recorder views because S01 lacks `REC` and onset times.*
+
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
