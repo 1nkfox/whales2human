@@ -3,6 +3,7 @@
 T-1894 says that the gap shortens when the nose turns faster sideways. #1993 says that on a side the nose turns faster sideways. Then the 2.7% of
 rolled.py should shrink when the turning is taken out. Exploratory, on the same windows, with the clicks of sw16_134ad for sw16_134a.
 """
+import itertools
 import pathlib
 import sys
 
@@ -53,8 +54,9 @@ def rolled(w, extra=()):
 
 def say(word, b):
     k = [np.mean(b[np.concatenate([day[i] for i in rng.integers(len(day), size=len(day))])]) for _ in range(4000)]
-    z = (rng.choice([-1, 1], (40000, len(b))) * b).mean(1)
-    print(f"{word}: {100 * b.mean():+.2f}% (95% by date {100 * np.quantile(k, .025):+.1f} to {100 * np.quantile(k, .975):+.1f}), shorter on {(b < 0).sum()} of {len(b)} tags, two-sided p {np.mean(np.abs(z) >= abs(b.mean())):.4f}")
+    e = np.array([b[d].mean() for d in day])  # tags of one date are flipped together
+    z = (np.array(list(itertools.product((-1, 1), repeat=len(e)))) * e).mean(1)
+    print(f"{word}: {100 * b.mean():+.2f}% (95% by date {100 * np.quantile(k, .025):+.1f} to {100 * np.quantile(k, .975):+.1f}), shorter on {(b < 0).sum()} of {len(b)} tags, exact sign flips over dates two-sided p {np.mean(np.abs(z) >= abs(e.mean()) - 1e-12):.4f}")
 
 
 x = np.array([rolled(w) for w in D.values()])

@@ -3,6 +3,7 @@
 In clall.txt the name sw16_134a stands for a male off Norway. The whale of Dominica with that name is sw16_134ad there.
 A. Both votes with that list. B. Clear postures as groups (roll 0 to 60 degrees, 60 to 120, 120 to 180), the covariates as planned.
 """
+import itertools
 import pathlib
 import sys
 
@@ -50,5 +51,6 @@ day = [[keep[i] for i in d if i in keep] for d in day]
 day = [d for d in day if d]
 x = np.array(list(v.values()))
 for word, y in (("on a side against back up", x[:, 0]), ("belly up against back up", x[:, 1]), ("belly up against on a side", x[:, 1] - x[:, 0]), ("rolled, side or belly, against back up", x.mean(1))):
-    z = (rng.choice([-1, 1], (40000, len(y))) * y).mean(1)
-    print(f"{word}: gap {band(y, 100)}, sign flips over tags two-sided p {np.mean(np.abs(z) >= abs(y.mean())):.4f}")
+    e = np.array([y[d].mean() for d in day])  # tags of one date are flipped together
+    z = (np.array(list(itertools.product((-1, 1), repeat=len(e)))) * e).mean(1)
+    print(f"{word}: gap {band(y, 100)}, mean of dates {100 * e.mean():+.2f}%, below zero on {(e < 0).sum()} of {len(e)}, exact sign flips over dates two-sided p {np.mean(np.abs(z) >= abs(e.mean()) - 1e-12):.4f}")
