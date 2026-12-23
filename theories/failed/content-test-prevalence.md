@@ -16,6 +16,14 @@ The prevalence-only counterfactual found 1,294/19,800 significant scores (6.535%
 
 The independent arithmetic check, which shares no scoring or permutation code, reproduced 194/200 and 6/200, confirmed the 200×99 denominator, recalculated 1,294/19,800, and returned the same threshold decision. This checks the reported arithmetic and decision; it does not independently reproduce every pseudo-sample score. The prior T-1533 second implementation independently found 96%/8% in its own sample, providing a separate baseline check.
 
+## Independent review (23 December 2026)
+
+@YevgeniyMovsesov rebuilt the test from the written method. The pair and date totals matched (897 and 14), but the reconstruction used 76 recordings. It found 198/200 speaking samples and 13/200 stranger samples at baseline, and 924/19,800 (4.667%) after the speaking label shuffle. Both versions clear the baseline gate and the shuffled speaking rate falls below 80% in both. The exact sample construction still differs. [Independent review](https://github.com/DenisSergeevitch/whales2human/pull/1989#pullrequestreview-6480549989).
+
+The pinned replay confirms 75 recordings before cutting them into 84 pieces. On 1 April 2015, the two-wearer screen compares gap vectors across all recordings from different tags on the date. Both tags have 41 pairs after the screen. The lexicographic tie chooses `sw091a` with seven positive-pair recordings. The revised replay specification gives the gap rule, record and draw order, and exact score formula. [Dated plan appendix](../../experiments/content-test-prevalence-plan.md#replay-specification-after-review-23-december-2026).
+
+For the requested prevalence-only stranger diagnostic, we kept the original 200 stranger samples and used 99 first-word label shuffles per sample, separately within each side and window. **1,222/19,800 (6.172%)** reached p ≤ .05, below the 10% diagnostic threshold. Every pseudo-sample kept 897 pairs. These shuffled strangers estimate the rate under this specific counterfactual. The shuffles also break serial label order within a side. [Diagnostic replay](../../experiments/content_test_prevalence_strangers.py).
+
 ## Limits
 
 - These are the same eight Map Task groups previously used for confirmation. The 200 generated samples and 19,800 label permutations are not independent group replications.
