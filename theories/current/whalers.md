@@ -1,8 +1,8 @@
-# T-NNNN · Did sperm whales teach each other to escape whalers?
+# T-1834 · Did sperm whales teach each other to escape whalers?
 
 **Whalers' success did fall, but 70 logbooks that list no harpooning at all made the fall look larger and faster.** Without them, whalers still struck about 1.8 times as many whales per sighting day in the first 2.4 years on a ground as 5 to 26 years after its first sighting (95% 1.3 to 2.2). The best estimate of the time scale goes from 2.4 to about 9 years, but it is loose: 2.4 is not excluded. **The model of learning between family units no longer fits better than the others:** learning from own experience, or losing the easy victims first, fits as well. Learning is not excluded.
 
-2026-12-23 · check of a published claim on its own data · @solucas1 with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/whalers-plan.md), programs and controls committed before the score (635033a2a) · [Output](../../experiments/whalers-output.txt) · [Replay](../../experiments/README.md#t-NNNN-whalers)
+2026-12-23 · check of a published claim on its own data · @solucas1 with Claude Code · [#1834](https://github.com/DenisSergeevitch/whales2human/pull/1834) · [Plan](../../experiments/whalers-plan.md), programs and controls committed before the score (635033a2a) · [Output](../../experiments/whalers-output.txt) · [Replay](../../experiments/README.md#t-1834-whalers)
 
 ## The question
 
