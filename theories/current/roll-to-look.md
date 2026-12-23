@@ -1,6 +1,6 @@
 # T-1993 · Do sperm whales lie on a side to look sideways?
 
-**They lean to it.** At the bottom of a dive a sperm whale bends more toward back and belly than toward its flanks: 59% of the turning of its nose goes that way, on 22 of 22 tags. So its nose swings 1.29 times as fast from left to right when it lies on a side as when it is upright (18 of 22 tags, p = .0001). It also seems to swing less up and down (0.84 times, not certain). Both votes of the plan passed. But the plan asked for more than 60% before it would say "mostly", so this is **a leaning and not the way** they look sideways. Killer whales, from which the prediction came, do not show the same parts.
+**Only when it is rolled over does a sperm whale bend more toward back and belly than toward its flanks. Upright it does not.** On a side 64% of the turning of its nose goes toward back or belly, on 22 of 22 tags, and upright 49%, on 10 of 22. Over all postures it is 59%. The nose swings 1.29 times as fast from left to right on a side as upright (18 of 22 tags, p = .0001). Both votes of the plan passed. But the plan supposed a back that bends more easily up and down in any posture, and **that reason is not borne out**. The split by posture was made after the score, by @sergey-nechaev in review. So whether whales lie down *in order to* look sideways stays open. Killer whales, from which the prediction came, do not show the same parts.
 
 2026-12-23 · planned test, both votes passed, below the mark for a strong claim · @boris-timofeenko · [#1993](https://github.com/DenisSergeevitch/whales2human/pull/1993) · [Plan](../../experiments/roll-to-look/plan.md) in [653a94a](https://github.com/boris-timofeenko/whales2human/commit/653a94af5d28a68cdb3ef125b6f0ab1e6d3baddb), before any turning was split along the axes of the body · [Output](../../experiments/roll-to-look/results/)
 
@@ -19,7 +19,21 @@ Sperm whales off Dominica are on a side for 45% of the time below 400 m, left an
 | The sharper half: turning up and down, on a side against upright | × 0.84 | 17 of 22 below one | .05 |
 | Second program, the same three | 60%, × 1.35, × 0.85 | 22, 20, 16 of 22 | |
 
-**It is not only more movement.** A whale that rolls near prey and is busy would turn more in every direction. Here one direction grows and the other shrinks, as it must if the bend stays with the body and the body lies down. The shrinking is the weaker part (p = .05, in the second program p = .014 two-sided).
+## Upright the leaning is absent
+
+@sergey-nechaev recounted both votes with a program of their own and then split the first by roll. We get the same (`bands.py`). Exploratory, after the score:
+
+| Roll | Time | Toward back or belly, share | Tags above half | Toward back or belly, degrees a second | Toward a flank |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **0 to 30, upright** | 26% | **49.1%** | **10 of 22** | 0.91 | 0.95 |
+| 30 to 60 | 17% | 56.7% | 20 of 22 | 1.08 | 0.82 |
+| 60 to 120, on a side | 29% | 64.1% | 22 of 22 | 1.28 | 0.71 |
+| 120 to 150 | 14% | 61.8% | 21 of 21 | 1.26 | 0.78 |
+| 150 to 180, belly up | 15% | 61.0% | 22 of 22 | 1.24 | 0.79 |
+
+If the back simply bent more easily up and down, upright whales should show it. They turn as much toward the flanks. Two readings are left. Upright whales may steer to the sides more, which hides the supple direction. Or the leaning belongs to what whales do when they roll over, such as hunting. These data do not tell them apart. From upright to a side the one part grows by 40% and the other shrinks by 25%, so it is not only more movement in every direction.
+
+**The two votes are not two confirmations.** Both measure how the split changes with posture.
 
 **The nose swings toward the belly.** On a side a third of the turning seen from above is net turning to one hand, the side of the belly. So as the whale rocks from one side to the other the nose goes to and fro. The tie of side and swing is there on 22 of 22 tags, and it is weak (r = −.18 from second to second).
 
@@ -42,10 +56,10 @@ Sperm whales off Dominica are on a side for 45% of the time below 400 m, left an
 
 ## What it means
 
-- A part of the rolling at depth has a plain use: it hands the supple direction of the back to the horizontal. How much of the rolling this explains we cannot say. A gain of 30% is small for a whale that lies down half of the time.
+- A whale on its side does sweep its nose faster from left to right. That this is why it lies down is not shown: the supple back that would explain it is not seen upright, and a gain of 30% is small for a whale that lies down half of the time.
 - For [T-1894](scan-step.md), the even step sideways: the sweep it measures is made partly by bending on a side. Models of the turning need the posture.
 
-**Next decisive test.** Tags from other seas with acceleration and compass. Frozen: share above 55% and ratio above 1.15, each with one-sided p < .025, on at least 8 tags. And a tag on the head, which would show whether the head turns on the neck.
+**Next decisive test.** Tags from other seas with acceleration and compass. Frozen: on a side a share above 57% and upright one that is lower by 8 points or more, each with one-sided p < .025, on at least 8 tags. And a tag on the head, which would show whether the head turns on the neck.
 
 ## Limits
 
@@ -56,4 +70,4 @@ Sperm whales off Dominica are on a side for 45% of the time below 400 m, left an
 
 ## Credit
 
-The question: Eva Hartvig (2011). Movement: [S06](../../SOURCES.md#s06-depth-and-posture), with the Dominica Sperm Whale Project. Killer whales: [S1850K](../../SOURCES.md#s1850k-killer-whale-tags). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+The question: Eva Hartvig (2011). Movement: [S06](../../SOURCES.md#s06-depth-and-posture), with the Dominica Sperm Whale Project. Killer whales: [S1850K](../../SOURCES.md#s1850k-killer-whale-tags). The split by roll and the limit that follows from it: @sergey-nechaev, in review. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
