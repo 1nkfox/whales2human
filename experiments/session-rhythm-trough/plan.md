@@ -15,7 +15,7 @@ Require exactly five reported clicks and the first four ICIs finite and strictly
 
 ## Contrast
 
-For gaps a,b,c,d, use z = ln((a+b)/(c+d)). Compare half-open bands [−.12,.12), [.20,.44), [.52,.76). Zero is the equal-span ratio by construction. The third center .64 is the two-decimal log of the 1.883 proportional slope already reported for label-selected Dominica 1+1+3 by [T-1097](../../theories/failed/coda-1097.md). .32 bisects those centers. Width .24 leaves .08 between bands and is fixed without seeing their occupancy. No small-integer grid or type clustering is tested.
+For gaps a,b,c,d, use z = ln((a+b)/(c+d)). Compare half-open bands [−.12,.12), [.20,.44), [.52,.76). Zero is the equal-span ratio by construction. The proportional slope of 1.883 already reported for label-selected Dominica 1+1+3 by [T-1097](../../theories/failed/coda-1097.md) has a log of about .633, which rounds to .63. Half that log rounds to .32. Doubling this midpoint gives the fixed third center .64. Width .24 leaves .08 between bands and is fixed without seeing their occupancy. No small-integer grid or type clustering is tested.
 
 Let L,M,R be band counts and N all eligible calls in a stratum, including calls outside the three bands. Score min(L−M,R−M)/N. Average strata equally within date and dates equally within archive. Show both margins, pooled comparison, signs by date and weaker shoulder. Resample the observed ISO year-week blocks with replacement 9,999 times, including each block's dates with multiplicity, and report central 95% percentile intervals (linear interpolation, RNG seed 176265, reset per archive). Describe support and the sign after omitting each date, block, and Unit or grpvar. Re-average over remaining strata and dates under omission.
 
