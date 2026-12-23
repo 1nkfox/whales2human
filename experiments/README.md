@@ -41110,7 +41110,9 @@ cmp "$D/hawaii-codas-minutes.csv" $E/hawaii-codas-minutes.csv
 
 Expect 2,802 codas, 881 of them likely, in 2,915 minutes. In the third blind sample 20 of 46 likely rows of new encounters are real, 18 of 18 without `endfire`. By date, as planned, it is 33 of 60. The score script stops if a row called new shares an encounter with development.
 
-**Conditional Hawaii coda error modes** · [Plan](hawaii-codas-error-mode-plan.md) · [Result](../theories/failed/hawaii-error-mode.md). This is a reanalysis of the aggregate planted-coda counts above, not new encounters. Replay from the repository root:
+### Conditional Hawaii coda error modes
+
+[Plan](hawaii-codas-error-mode-plan.md) · [Result](../theories/failed/hawaii-error-mode.md). This is a reanalysis of the aggregate planted-coda counts above, not new encounters. Replay from the repository root:
 
 ```sh
 python -I experiments/hawaii_codas_error_mode.py
