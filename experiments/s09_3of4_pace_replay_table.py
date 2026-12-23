@@ -1,10 +1,16 @@
-"""Fast (<5 s) offline forecast replay script for T-1469 (S09 3-of-4 pace coupling).
+"""Fast (<5 s) offline forecast and click-to-window replay script for T-1469 (S09 3-of-4 pace coupling).
 
 Recomputes every reported forecast score, baseline, circular-shift permutation p-value,
 reverse-time future-A placebo, leave-one-date-out jackknife, dominant-pair deletion,
 trimmed-tail sensitivity, 4-of-4 vs 3-of-4 split, date-cluster bootstrap 95% CI, and
 cluster-robust OLS beta_A directly from the committed derived summary table
 experiments/s09-3of4-pace-rows.tsv without downloading any S09 audio.
+
+When experiments/s09-3of4-pace-clicks.tsv (and optionally experiments/s09-3of4-pace-buoys.tsv)
+are present, also rebuilds all 202 window pace features (a1, a2, b1, b2, b3, da, y, da_fut,
+3-of-4 counts/fractions, track tails, TDOA separation) and 3D closure / dual-solver causal
+lags (res_a_ms, res_b_ms, d_ab_m, dcausal_trf_s, dcausal_lbfgs_s, causal_verified) directly
+from the tracked clicks without downloading audio.
 
 Pass --power to also recompute the 500-draw synthetic power calibration curve.
 """
@@ -16,12 +22,18 @@ import math
 from pathlib import Path
 
 import numpy as np
+from scipy import optimize
 from scipy.stats import t as student_t
 
 WEIGHT_CAP = 10.0
 RIDGE_LAMBDA = 20.0
 CAUSAL_MAX_S = 4.0
 SOLVER_AGREE_S = 0.5
+C_SOUND = 1469.1
+BUOYS = ("A", "B", "C", "D")
+W_SEC = 10
+G_SEC = 4
+CLIP_DA = 0.5
 
 
 def load_rows(tsv_path):
@@ -32,6 +44,7 @@ def load_rows(tsv_path):
             da_fut_raw = r["da_fut_raw"].strip()
             da_fut = r["da_fut"].strip()
             rows.append({
+                "wave": r["wave"],
                 "date": r["date"],
                 "file": r["file"],
                 "seg_start": int(r["seg_start"]),
@@ -340,10 +353,211 @@ def score_subset(rows, run_power=False):
     }
 
 
+def _win_stats_clicks(ts, t_start, t_end, min_n=3):
+    dts = np.diff(ts)
+    m = ((ts[1:] >= t_start) & (ts[1:] < t_end)
+         & (ts[:-1] >= t_start - 2.0) & (dts >= 0.25) & (dts <= 2.0))
+    n_ok = int(m.sum())
+    if n_ok < min_n:
+        return None
+    return float(np.log(np.median(dts[m]))), n_ok
+
+
+def _win_frac4_clicks(ts, is3, t_start, t_end):
+    m = (ts >= t_start) & (ts < t_end)
+    n_tot = int(m.sum())
+    if n_tot == 0:
+        return 0.0, 0, 0
+    n4 = int(np.sum(is3[m] == 0))
+    return n4 / n_tot, n4, n_tot
+
+
+def _loc3d_both(taus_ms, pb):
+    pinv = np.linalg.pinv(pb[1:] - pb[0])
+    mean_p = pb.mean(axis=0)
+    td = np.asarray(taus_ms, dtype=np.float64) / 1000.0 * C_SOUND
+    u = pinv @ (-td)
+    un = float(np.linalg.norm(u))
+    u = (u / un) if un > 1e-6 else np.array([1.0, 0.0, 0.0])
+    x0 = mean_p + 1500.0 * np.array([u[0], u[1], -abs(u[2]) - 0.1])
+    x0[2] = float(np.clip(x0[2], -500.0, -5.0))
+    lb = np.array([mean_p[0] - 25000.0, mean_p[1] - 25000.0, -600.0])
+    ub = np.array([mean_p[0] + 25000.0, mean_p[1] + 25000.0, -1.0])
+    p0, pi = pb[0], pb[1:]
+
+    def fun(x):
+        return (np.linalg.norm(pi - x, axis=1) - np.linalg.norm(p0 - x)) - td
+
+    def jac(x):
+        d0 = x - p0
+        r0 = np.linalg.norm(d0) + 1e-9
+        di = x[None, :] - pi
+        ri = np.linalg.norm(di, axis=1)[:, None] + 1e-9
+        return (di / ri) - (d0 / r0)[None, :]
+
+    sol_trf = optimize.least_squares(fun, x0, jac=jac, bounds=(lb, ub), max_nfev=40)
+    res_trf = float(np.linalg.norm(sol_trf.fun) / C_SOUND * 1000.0)
+
+    def obj(x):
+        d0 = x - p0
+        r0 = math.sqrt(float(np.dot(d0, d0))) + 1e-9
+        di = x[None, :] - pi
+        ri = np.sqrt(np.sum(di * di, axis=1)) + 1e-9
+        diff = (ri - r0) - td
+        grad = 2.0 * np.sum(diff[:, None] * ((di / ri[:, None]) - (d0 / r0)[None, :]), axis=0)
+        return float(np.dot(diff, diff)), grad
+
+    sol_lb = optimize.minimize(
+        obj, x0, jac=True, method="L-BFGS-B",
+        bounds=[(lb[0], ub[0]), (lb[1], ub[1]), (lb[2], ub[2])],
+        options={"ftol": 1e-13, "gtol": 1e-10},
+    )
+    res_lb = float(math.sqrt(max(sol_lb.fun, 0.0)) / C_SOUND * 1000.0)
+    return sol_trf.x, res_trf, sol_lb.x, res_lb
+
+
+def verify_clicks_and_closure(rows, clicks_tsv, buoys_tsv=None):
+    """Rebuild all 202 window pace features and (if buoys_tsv given) 3D closure / causal lags."""
+    clicks_by_tr = {}
+    n_clicks = 0
+    with clicks_tsv.open("r", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            n_clicks += 1
+            key = (r["wave"], r["date"], r["file"], int(r["seg_start"]), int(r["tid"]))
+            ref = r["ref"]
+            others = [b for b in BUOYS if b != ref]
+            taus = [float(r[f"tau_{b}_ms"]) if r[f"tau_{b}_ms"] != "" else math.nan for b in others]
+            clicks_by_tr.setdefault(key, []).append(
+                (float(r["t_rel_s"]), taus[0], taus[1], taus[2], int(r["is_3of4"]))
+            )
+    tr_arrs = {}
+    for k, lst in clicks_by_tr.items():
+        lst.sort(key=lambda z: z[0])
+        tr_arrs[k] = np.array(lst, dtype=np.float64)
+
+    buoys_map = {}
+    buoy_sha = None
+    if buoys_tsv is not None and buoys_tsv.exists():
+        buoy_sha = hashlib.sha256(buoys_tsv.read_bytes()).hexdigest()
+        with buoys_tsv.open("r", encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t"):
+                key = (r["wave"], r["date"], r["file"], int(r["seg_start"]), int(r["t0_rel"]))
+                ref = r["ref"]
+                order = [ref] + [b for b in BUOYS if b != ref]
+                buoys_map[key] = np.array(
+                    [[float(r[f"{b}_x"]), float(r[f"{b}_y"]), float(r[f"{b}_z"])] for b in order],
+                    dtype=np.float64,
+                )
+
+    max_pace_err = 0.0
+    max_sep_err = 0.0
+    max_tail_err = 0.0
+    max_closure_err = 0.0
+    max_dc_err = 0.0
+    n_closure_checked = 0
+
+    for r in rows:
+        ka = (r["wave"], r["date"], r["file"], r["seg_start"], r["tid_a"])
+        kb = (r["wave"], r["date"], r["file"], r["seg_start"], r["tid_b"])
+        ra = tr_arrs[ka]
+        rb = tr_arrs[kb]
+        t0 = r["t0_rel"]
+        pa = ra[ra[:, 0] < t0]
+        pb = rb[rb[:, 0] < t0]
+
+        a1 = _win_stats_clicks(pa[:, 0], t0 - 2 * W_SEC, t0 - W_SEC)[0]
+        a2 = _win_stats_clicks(pa[:, 0], t0 - W_SEC, t0)[0]
+        b1 = _win_stats_clicks(pb[:, 0], t0 - 2 * W_SEC, t0 - W_SEC)[0]
+        b2 = _win_stats_clicks(pb[:, 0], t0 - W_SEC, t0)[0]
+        b3 = _win_stats_clicks(rb[:, 0], t0 + G_SEC, t0 + G_SEC + W_SEC)[0]
+        da_raw = a2 - a1
+        da = float(np.clip(da_raw, -CLIP_DA, CLIP_DA))
+        y = b3 - b2
+        max_pace_err = max(
+            max_pace_err,
+            abs(a1 - r["a1"]), abs(a2 - r["a2"]),
+            abs(b1 - r["b1"]), abs(b2 - r["b2"]), abs(b3 - r["b3"]),
+            abs(da_raw - r["da_raw"]), abs(da - r["da"]), abs(y - r["y"]),
+        )
+        if r["da_fut_raw"] is not None:
+            af1 = _win_stats_clicks(ra[:, 0], t0 + G_SEC + W_SEC, t0 + G_SEC + 2 * W_SEC)[0]
+            af2 = _win_stats_clicks(ra[:, 0], t0 + G_SEC + 2 * W_SEC, t0 + G_SEC + 3 * W_SEC)[0]
+            daf = af2 - af1
+            max_pace_err = max(max_pace_err, abs(daf - r["da_fut_raw"]),
+                               abs(float(np.clip(daf, -CLIP_DA, CLIP_DA)) - r["da_fut"]))
+
+        f4_a1, n4_a1, na1 = _win_frac4_clicks(pa[:, 0], pa[:, 4], t0 - 2 * W_SEC, t0 - W_SEC)
+        f4_a2, n4_a2, na2 = _win_frac4_clicks(pa[:, 0], pa[:, 4], t0 - W_SEC, t0)
+        f4_b1, n4_b1, nb1 = _win_frac4_clicks(pb[:, 0], pb[:, 4], t0 - 2 * W_SEC, t0 - W_SEC)
+        f4_b2, n4_b2, nb2 = _win_frac4_clicks(pb[:, 0], pb[:, 4], t0 - W_SEC, t0)
+        f4_b3, n4_b3, nb3 = _win_frac4_clicks(rb[:, 0], rb[:, 4], t0 + G_SEC, t0 + G_SEC + W_SEC)
+        if (n4_a1 + n4_a2 != r["n4_a_win"] or na1 + na2 != r["n_a_win"]
+                or n4_b1 + n4_b2 + n4_b3 != r["n4_b_win"] or nb1 + nb2 + nb3 != r["n_b_win"]):
+            raise ValueError(f"3-of-4 click count mismatch at {(r['date'], r['t0_abs'], r['tid_b'])}")
+        f4_min = min(f4_a1, f4_a2, f4_b1, f4_b2, f4_b3)
+        strict4 = int((n4_a1 + n4_a2) == (na1 + na2) and (n4_b1 + n4_b2 + n4_b3) == (nb1 + nb2 + nb3))
+        if abs(f4_min - r["frac4_min"]) > 1e-12 or strict4 != r["strict_4of4"]:
+            raise ValueError(f"frac4/strict4 mismatch at {(r['date'], r['t0_abs'], r['tid_b'])}")
+        max_tail_err = max(
+            max_tail_err,
+            abs((ra[-1, 0] - t0) - r["a_tail_s"]),
+            abs((rb[-1, 0] - (t0 + G_SEC + W_SEC)) - r["b_tail_s"]),
+        )
+
+        p4a = pa[pa[:, 4] == 0]
+        p4b = pb[pb[:, 4] == 0]
+        med_ta = np.median(p4a[-7:, 1:4], axis=0)
+        med_tb = np.median(p4b[-7:, 1:4], axis=0)
+        sep = float(np.linalg.norm(med_ta - med_tb))
+        max_sep_err = max(max_sep_err, abs(sep - r["sep_ms"]))
+
+        bkey = (r["wave"], r["date"], r["file"], r["seg_start"], t0)
+        if bkey in buoys_map:
+            pb_xyz = buoys_map[bkey]
+            r_ref = pb_xyz[0]
+            xa_trf, res_a, xa_lb, _ = _loc3d_both(med_ta, pb_xyz)
+            xb_trf, res_b, xb_lb, _ = _loc3d_both(med_tb, pb_xyz)
+            d_ab = float(np.linalg.norm(xa_trf - xb_trf))
+            dc_trf = float((d_ab + np.linalg.norm(xb_trf - r_ref) - np.linalg.norm(xa_trf - r_ref)) / C_SOUND)
+            dc_lb = float((np.linalg.norm(xa_lb - xb_lb) + np.linalg.norm(xb_lb - r_ref)
+                           - np.linalg.norm(xa_lb - r_ref)) / C_SOUND)
+            cv = int(max(dc_trf, dc_lb) <= CAUSAL_MAX_S and abs(dc_trf - dc_lb) <= SOLVER_AGREE_S)
+            if cv != r["causal_verified"]:
+                raise ValueError(f"causal_verified mismatch at {(r['date'], r['t0_abs'], r['tid_b'])}")
+            max_closure_err = max(max_closure_err, abs(res_a - r["res_a_ms"]), abs(res_b - r["res_b_ms"]))
+            max_dc_err = max(max_dc_err, abs(dc_trf - r["dcausal_trf_s"]), abs(dc_lb - r["dcausal_lbfgs_s"]),
+                             abs(d_ab - r["d_ab_m"]) * 1e-6)
+            n_closure_checked += 1
+
+    if max_pace_err > 1e-11 or max_sep_err > 1e-11 or max_tail_err > 1e-11:
+        raise ValueError(f"Click rebuild error too large: pace={max_pace_err} sep={max_sep_err} tail={max_tail_err}")
+    if n_closure_checked and (max_closure_err > 1e-6 or max_dc_err > 1e-5):
+        raise ValueError(f"3D closure rebuild error too large: closure={max_closure_err} dc={max_dc_err}")
+    return {
+        "clicks_sha256": hashlib.sha256(clicks_tsv.read_bytes()).hexdigest(),
+        "buoys_sha256": buoy_sha,
+        "n_tracks": len(tr_arrs),
+        "n_clicks": n_clicks,
+        "n_windows_rebuilt": len(rows),
+        "n_closure_checked": n_closure_checked,
+        "max_pace_err": max_pace_err,
+        "max_sep_err": max_sep_err,
+        "max_tail_err": max_tail_err,
+        "max_closure_err_ms": max_closure_err,
+        "max_dc_err_s": max_dc_err,
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("table", nargs="?", type=Path,
                     default=Path(__file__).with_name("s09-3of4-pace-rows.tsv"))
+    ap.add_argument("--clicks-tsv", type=Path,
+                    default=Path(__file__).with_name("s09-3of4-pace-clicks.tsv"))
+    ap.add_argument("--buoys-tsv", type=Path,
+                    default=Path(__file__).with_name("s09-3of4-pace-buoys.tsv"))
+    ap.add_argument("--no-verify-clicks", action="store_true",
+                    help="Skip rebuilding pace and 3D closure from tracked clicks")
     ap.add_argument("--power", action="store_true", help="Also run 500-draw synthetic power calibration")
     opts = ap.parse_args()
 
@@ -355,6 +569,15 @@ def main():
     print(f"Table: {opts.table.name} | SHA-256: {digest}")
     print(f"Rows: {len(rows)} eligible, {len(causal)} causally verified "
           f"across {len({r['date'] for r in causal})} dates | max_arith_err={max_arith:.2e}")
+    if not opts.no_verify_clicks and opts.clicks_tsv.exists():
+        ck = verify_clicks_and_closure(rows, opts.clicks_tsv, opts.buoys_tsv)
+        print(f"Clicks rebuild: {ck['n_clicks']} clicks across {ck['n_tracks']} tracks -> "
+              f"{ck['n_windows_rebuilt']} windows ({ck['n_closure_checked']} 3D closure checked) | "
+              f"max_pace_err={ck['max_pace_err']:.2e} max_sep_err={ck['max_sep_err']:.2e} "
+              f"max_closure_err={ck['max_closure_err_ms']:.2e} ms max_dc_err={ck['max_dc_err_s']:.2e} s")
+        print(f"Clicks SHA-256: {ck['clicks_sha256']}")
+        if ck["buoys_sha256"]:
+            print(f"Buoys  SHA-256: {ck['buoys_sha256']}")
     res_c = score_subset(causal, run_power=opts.power)
     print("\n=== CAUSALLY VERIFIED (PRIMARY) ===")
     print(json.dumps(res_c, indent=2))
