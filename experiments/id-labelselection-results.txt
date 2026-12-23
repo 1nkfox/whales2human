@@ -24,4 +24,10 @@ through 2010 79 0.1015492 0.1011465 0.0004028
 positive missing unit 57 different unit 0
 unit members original historical 55 16
 2010-static train 1814 test 2549 test days 36 base full 0.1422128 0.1379206
+matched 36 base full swap 0.1422128 0.1379206 0.1386709
+rival 0 omit gain range 0.0010412 0.0069313
+rival 2 omit gain range -0.0009203 0.0026213
 2010-earlier train 1814 test 2549 test days 36 base full 0.1422128 0.1279546
+matched 36 base full swap 0.1422128 0.1279546 0.1235923
+rival 0 omit gain range 0.008004 0.0210234
+rival 2 omit gain range -0.0096506 -0.0001806

@@ -96,7 +96,7 @@ def run(records, writer, panel, calendar=False, mapping=unit):
         a,b = loss(base),loss(full)
         control = np.full(len(a),np.nan)
         movable = 0
-        for k in ([] if calendar else sorted(set(groups_arr[test]))):
+        for k in sorted(set(groups_arr[test])):
             cell = groups_arr[test]==k
             choices = [visible[d,k] for d,g in cells if g==k and d.year==held.year and d!=held]
             if choices:
@@ -115,6 +115,12 @@ def run(records, writer, panel, calendar=False, mapping=unit):
     if calendar:
         print(panel,'train',int(train.sum()),'test',int((~train).sum()),'test days',len(scores),
               'base full',*np.round(np.mean(scores,axis=0)[1:],7))
+        matched = np.array(matched_scores)
+        print('matched',len(matched),'base full swap',*np.round(matched.mean(0),7))
+        for index in (0,2):
+            gain = matched[:,index]-matched[:,1]
+            omit = (gain.sum()-gain)/(len(gain)-1)
+            print('rival',index,'omit gain range',*np.round([omit.min(),omit.max()],7))
         return
     print(panel,'rows',len(y),'days',len(scores),'positive',int(y.sum()),'matched dates',len(matched_scores),
           'units',len(matched_units))
