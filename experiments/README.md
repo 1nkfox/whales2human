@@ -2,6 +2,18 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-2445 · Hunting whale course straightness alone vs in company
+
+[Result](../theories/failed/adeon-company-straightness.md) · [Frozen plan](adeon-company-straightness/plan.md) · [Scorer](adeon-company-straightness/score.py) · [Independent checker](adeon-company-straightness/check.py). Runs offline directly on `experiments/adeon/season-windows.csv` and `experiments/adeon/heading-windows.csv` (no external downloads required). Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
+
+```sh
+python3 -I experiments/adeon-company-straightness/score.py --self-test
+python3 -I experiments/adeon-company-straightness/score.py --json-out "$D/t2445.json"
+python3 -I experiments/adeon-company-straightness/check.py --compare-json "$D/t2445.json"
+```
+
+Expect 98 tracks / 31 station-days, unfiltered `P1_dv_sq = +1.1016` m²/s² (*p* = .0129) collapsing to `+0.0657` (*p* = .7976) on `error <= 0.15` m/s (44 tracks / 25 days), `P2_rev = +0.0609` (*p* = .5186; low-error `−0.0112`, *p* = .9148), and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 

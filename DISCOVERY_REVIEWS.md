@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-24 in [#2445](https://github.com/DenisSergeevitch/whales2human/pull/2445). No discovery changed and the progress bar is unchanged. [T-2445](theories/failed/adeon-company-straightness.md) tested whether hunting sperm whales swim straighter in company vs. alone across 98 tracks on 31 ADEON station-days (plan `23e2c26e9`). Well-resolved 30 s reversals showed no drop (+0.0609, *p* = .519; `error <= 0.15` m/s −0.0112, *p* = .915), and an unfiltered `dv_sq` jump (+1.1016 m²/s², *p* = .0129, opposite sign) collapsed by 94% on `error <= 0.15` m/s (+0.0657, *p* = .798) and vanished inside both error strata (`> 0.15` m/s: 3.8965 vs 3.8869). Independent stdlib checker agrees to `< 1e-9`.*
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
