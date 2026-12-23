@@ -43665,3 +43665,25 @@ null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
 beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
+
+## T-2029 · Paired feeding-start alignment
+
+[T-2029 finding](../theories/failed/feeding-start-alignment.md) ·
+[Plan](paired-feeding-start-alignment/plan.md) · [PR #2029](https://github.com/DenisSergeevitch/whales2human/pull/2029).
+Reuse the pinned S148M `mtab.Rd` and S160W `Supplementary_data.Rdata`
+files; hashes and credit are in the plan. Keep both files outside the
+checkout in `$D`. Use Python 3.11.9 with `rdata==1.0.0`, `numpy==1.26.4`, and
+`pandas==2.2.3`.
+
+```sh
+python -I experiments/paired-feeding-start-alignment/score.py "$D/mtab.Rd" "$D/Supplementary_data.Rdata" > "$D/t2029-score.txt"
+python -I experiments/paired-feeding-start-alignment/check.py "$D/mtab.Rd" "$D/Supplementary_data.Rdata" --score-output "$D/t2029-score.txt"
+```
+
+Expect 81 matching `SUMMARY` and `GROUP` lines. At the published clocks, the
+2019 equal-pair onset-minus-within-bout contrasts are −8.60, −12.78, and
+−13.96 percentage points for 1, 3, and 5 permitted empty minutes. The three
+registered clock settings keep all contrasts nonpositive. The scorer can
+write row-locator audit cases with `--case-out`; keep that output outside the
+checkout, as done for the independent case-level recount. No source rows or
+row-level result table are included.
