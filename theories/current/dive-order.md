@@ -1,6 +1,6 @@
-# T-PRNUM · When two sperm whales dive together, does the same one always go first?
+# T-2023 · When two sperm whales dive together, does the same one always go first?
 
-@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 23 December 2026 · exploratory, plan not public before the score · [Plan](../../experiments/dive-order/plan.md) · [Replay](../../experiments/dive-order/README.md)
+@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023) · 23 December 2026 · exploratory, plan not public before the score · [Plan](../../experiments/dive-order/plan.md) · [Replay](../../experiments/dive-order/README.md)
 
 **One whale does. A general rule is not shown.** Off Dominica the adult female Knife (5562) was photographed diving first in **44 of 49** joint dives with other whales. On all 20 days on which this was seen, she went first more often than not, from 2008 to 2016.
 
