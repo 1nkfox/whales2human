@@ -1,5 +1,5 @@
-"""T-1616 pooled stereo level sensitivity; writes aggregate JSON only."""
-import csv, json, pathlib, sys
+"""T-1616 stereo level sensitivity; aggregate JSON plus private derived table."""
+import csv, json, pathlib, sys, hashlib
 import numpy as np
 import pandas as pd
 import scipy.io.wavfile
@@ -8,6 +8,8 @@ import scipy.signal
 
 table, clips, outdir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
 outdir.mkdir(parents=True, exist_ok=True)
+digest=hashlib.sha256(table.read_bytes()).hexdigest()
+if digest != "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856": raise ValueError(f"unexpected S19A SHA-256: {digest}")
 d = pd.read_csv(table).iloc[:218].copy()
 order = d.assign(line=np.arange(218), part=d.REC.map({r:i for i,r in enumerate(d.REC.unique())})).sort_values(["part","Whale","line"]).line.to_numpy()
 nums = dict(zip(order, [c for c in range(1204,1423) if c != 1390]))
@@ -24,11 +26,11 @@ def anchor(y, train, fs, pooled):
     fit=np.mean([loud[np.minimum(k+tries,len(y)-1)] for k in at],0)
     return train[0]-int(tries[np.argmax(fit)])/fs
 def lev(raw,y,fs,clicks,others):
-    v=[]; tail=[]; sat=[]; rail=[]; tsat=[]; trail=[]; kept=0
+    v=[]; tail=[]; sat=[]; rail=[]; tsat=[]; trail=[]; kept=0; overlapped=0; boundary=0
     for t in clicks:
-        if len(others) and np.abs(others-t).min()<.020: continue
+        if len(others) and np.abs(others-t).min()<.020: overlapped+=1; continue
         i=int(t*fs); a=max(i-int(.003*fs),0); b=min(i+int(.003*fs),len(y))
-        if b-a<int(.004*fs): continue
+        if b-a<int(.004*fs): boundary+=1; continue
         top=a+int(np.argmax(np.abs(y[a:b]).max(1)))
         s=max(top-int(.001*fs),0); e=min(top+int(.004*fs),len(y))
         rawseg=raw[s:e]; v.append(10*np.log10((y[s:e]**2).mean()+1e-12))
@@ -38,22 +40,25 @@ def lev(raw,y,fs,clicks,others):
             rawseg=raw[s2:e2]; tail.append(10*np.log10((y[s2:e2]**2).mean()+1e-12)); tsat.append(bool((np.abs(rawseg)>=.999).any())); trail.append(bool(((np.rint(rawseg*32768)==32767)|(np.rint(rawseg*32768)==-32768)).any()))
         else: tail.append(np.nan); tsat.append(False); trail.append(False)
         kept+=1
-    if kept<2:return (np.nan,np.nan,np.nan,np.nan,0,0,0,0)
+    if kept<2:return (np.nan,np.nan,0,0,0,0,kept,int(sum(np.isfinite(tail))),len(clicks),overlapped,boundary)
     pv=np.asarray(v); tv=np.asarray(tail); pv[np.asarray(sat)]=np.inf; tv[np.asarray(tsat)]=np.inf
-    return (float(np.median(pv)),float(np.nanmedian(tv)),int(sum(sat)),int(sum(rail)),int(sum(tsat)),int(sum(trail)),kept,int(sum(np.isfinite(tail))))
+    return (float(np.median(pv)),float(np.nanmedian(tv)),int(sum(sat)),int(sum(rail)),int(sum(tsat)),int(sum(trail)),kept,int(sum(np.isfinite(tail))),len(clicks),overlapped,boundary)
 
 def lev_shift(raw,y,fs,clicks,others):
-    v=[]
+    v=[]; tail=[]; overlapped=0; boundary=0
     for t in clicks:
-        if len(others) and np.abs(others-t).min()<.020:continue
+        if len(others) and np.abs(others-t).min()<.020: overlapped+=1;continue
         i=int(t*fs); a=max(i-int(.003*fs),0); b=min(i+int(.003*fs),len(y))
-        if b-a<int(.004*fs) or not np.isfinite(y[a:b]).all():continue
+        if b-a<int(.004*fs) or not np.isfinite(y[a:b]).all():boundary+=1;continue
         top=a+int(np.argmax(np.abs(y[a:b]).max(1))); s=max(top-int(.001*fs),0); e=min(top+int(.004*fs),len(y))
-        if not np.isfinite(y[s:e]).all():continue
+        if not np.isfinite(y[s:e]).all():boundary+=1;continue
+        pv=10*np.log10((y[s:e]**2).mean()+1e-12)
+        rawseg=raw[s:e]
+        if np.isfinite(rawseg).all() and (np.abs(rawseg)>=.999).any(): pv=np.inf
         s2=top+int(.005*fs); e2=min(top+int(.014*fs),len(y))
-        if e2<=s2 or e2-s2<=int(.005*fs) or not np.isfinite(y[s2:e2]).all():continue
-        v.append(10*np.log10((y[s2:e2]**2).mean()+1e-12))
-    return float(np.median(v)) if len(v)>=2 else np.nan
+        if e2<=s2 or e2-s2<=int(.005*fs) or not np.isfinite(y[s2:e2]).all():boundary+=1;continue
+        v.append(pv);tail.append(10*np.log10((y[s2:e2]**2).mean()+1e-12))
+    return (float(np.median(v)) if len(v)>=2 else np.nan,float(np.median(tail)) if len(tail)>=2 else np.nan,len(v),len(tail),len(clicks),overlapped,boundary)
 
 records=[]
 for idx,tr in enumerate(trains):
@@ -132,6 +137,7 @@ def permutation(v,rng):
                 if near.any():got.append(float(y[k]-y[near].mean()))
         return float(np.mean(got)) if len(got)>=5 else np.nan
     base=[(g[2],g[3]) for g in groups]; real=one(base)
+    if not np.isfinite(real): return None
     per=[]
     for a,y,mark,drop in groups:
         sums=[]; counts=[]
@@ -157,16 +163,42 @@ def sat_summary(field,totalfield,ch):
     n=[r[ch][totalfield] for r in records if r['focal']]
     return {"hits":sum(a),"windows":sum(n),"fraction":sum(a)/sum(n) if sum(n) else None}
 
+def coverage(key,values):
+    co=al=co_click=al_click=foc_click=foc_tail=0
+    for i,r in enumerate(records):
+        q=(r[key] if key!='offset' else r['offsets'][coverage.oi][1])
+        pk,tw=(q[6],q[7]) if key!='offset' else (q[2],q[3])
+        if r['focal']: foc_click+=pk; foc_tail+=tw
+        if not r['focal'] or not np.isfinite(values[i]):continue
+        marked=any((o['on']<r['off'] and o['off']>r['on']) or (0<=r['on']-o['off']<5) for o in records if not o['focal'])
+        if marked: co+=1; co_click+=pk
+        else: al+=1; al_click+=pk
+    if key=='offset': counts=[r['offsets'][coverage.oi][1] for r in records]
+    else: counts=[r[key] for r in records]
+    cand_idx=8 if key!='offset' else 4
+    return {"candidate_click_windows":int(sum(x[cand_idx] for x in counts)),"eligible_click_windows":int(sum(x[6] if key!='offset' else x[2] for x in counts)),"eligible_tail_windows":int(sum(x[7] if key!='offset' else x[3] for x in counts)),"eligible_coda_levels":int(sum(np.isfinite(v) for v in values)),"eligible_focal_click_windows":int(foc_click),"eligible_focal_tail_windows":int(foc_tail),"eligible_focal_coda_levels":int(sum(r['focal'] and np.isfinite(values[i]) for i,r in enumerate(records))),"company_codas":co,"alone_codas":al,"company_click_windows":co_click,"alone_click_windows":al_click,"overlap_excluded_clicks":int(sum(x[9] if key!='offset' else x[5] for x in counts)),"boundary_excluded_clicks":int(sum(x[10] if key!='offset' else x[6] for x in counts))}
+
 result={"n_rows":len(records),"n_focal":sum(r['focal'] for r in records),"channels":{},"offsets":[]}
 rng=np.random.default_rng(1)
 for name,key in [('pooled','pooled'),('ch1','ch1'),('ch2','ch2')]:
-    vals=[r[key][1] for r in records]; c,n=score(vals); result['channels'][name]={"company_contrast_db":c,"marked_n":n,"focal_n":sum(r['focal'] for r in records),"permutation":permutation(vals,rng),"threshold_tail_sat":sat_summary(4,7,key),"rail_tail":sat_summary(5,7,key),"threshold_peak_sat":sat_summary(2,6,key),"rail_peak":sat_summary(3,6,key)}
+    vals=[r[key][1] for r in records]; peaks=[r[key][0] for r in records]; c,n=score(vals); pc,pn=score(peaks); result['channels'][name]={"company_contrast_db":c,"marked_n":n,"permutation":permutation(vals,rng),"peak_contrast_db":pc,"peak_marked_n":pn,"peak_permutation":permutation(peaks,rng),"coverage":coverage(key,vals),"threshold_tail_sat":sat_summary(4,7,key),"rail_tail":sat_summary(5,7,key),"threshold_peak_sat":sat_summary(2,6,key),"rail_peak":sat_summary(3,6,key)}
 for oi in range(81):
-    vals=[r['offsets'][oi][1] for r in records]; c,n=score(vals); result['offsets'].append({"offset_ms":round(-10+oi*.25,2),"contrast_db":c,"marked_n":n,"permutation":permutation(vals,rng)})
+    vals=[r['offsets'][oi][1][1] for r in records]; peaks=[r['offsets'][oi][1][0] for r in records]; c,n=score(vals); pc,pn=score(peaks); coverage.oi=oi; result['offsets'].append({"offset_ms":round(-10+oi*.25,2),"contrast_db":c,"marked_n":n,"permutation":permutation(vals,rng),"peak_contrast_db":pc,"peak_marked_n":pn,"peak_permutation":permutation(peaks,rng) if pn>=5 else None,"coverage":coverage('offset',vals)})
 diff=[abs(r['ch1'][1]-r['ch2'][1]) for r in records if r['focal'] and np.isfinite(r['ch1'][1]) and np.isfinite(r['ch2'][1])]
-result['paired']={"n":len(diff),"median_abs_db":float(np.median(diff)) if diff else None,"p90_abs_db":float(np.quantile(diff,.9)) if diff else None,"share_ge_1db":float(np.mean(np.array(diff)>=1)) if diff else None}
+signed=[r['ch1'][1]-r['ch2'][1] for r in records if r['focal'] and np.isfinite(r['ch1'][1]) and np.isfinite(r['ch2'][1])]
+result['paired']={"n":len(diff),"median_signed_ch1_minus_ch2_db":float(np.median(signed)) if signed else None,"ch1_greater":sum(x>0 for x in signed),"ch2_greater":sum(x<0 for x in signed),"ties":sum(x==0 for x in signed),"median_abs_db":float(np.median(diff)) if diff else None,"p90_abs_db":float(np.quantile(diff,.9)) if diff else None,"share_ge_1db":float(np.mean(np.array(diff)>=1)) if diff else None}
 path=outdir/'stereo_level_sensitivity.json'; path.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
 with (outdir/'stereo_level_sensitivity_private.tsv').open('w',newline='',encoding='utf-8') as f:
-    w=csv.writer(f,delimiter='\t'); w.writerow(['idx','focal','on','off','pooled_tail','ch1_tail','ch2_tail']+[f'offset_{i}' for i in range(81)])
-    for r in records: w.writerow([r['idx'],int(r['focal']),format(r['on'],'.12g'),format(r['off'],'.12g'),r['pooled'][1],r['ch1'][1],r['ch2'][1]]+[q[1] for q in r['offsets']])
+    w=csv.writer(f,delimiter='\t')
+    extras=[]
+    for tag in ('pooled','ch1','ch2'):
+        extras += [f'{tag}_{s}' for s in ('candidate','overlap_excluded','boundary_excluded','eligible_peak','eligible_tail')]
+    for i in range(81): extras += [f'offset{i}_{s}' for s in ('candidate','overlap_excluded','boundary_excluded','eligible_peak','eligible_tail')]
+    w.writerow(['idx','focal','on','off','pooled_tail','ch1_tail','ch2_tail']+extras+[name+str(i) for i in range(81) for name in ('offset_','peak_')])
+    for r in records:
+        extras=[]
+        for tag in ('pooled','ch1','ch2'):
+            q=r[tag]; extras += [q[8],q[9],q[10],q[6],q[7]]
+        for ms,q in r['offsets']: extras += [q[4],q[5],q[6],q[2],q[3]]
+        w.writerow([r['idx'],int(r['focal']),format(r['on'],'.12g'),format(r['off'],'.12g'),r['pooled'][1],r['ch1'][1],r['ch2'][1]]+extras+[x for ms,q in r['offsets'] for x in (q[1],q[0])])
 print(json.dumps({"n_rows":result['n_rows'],"n_focal":result['n_focal'],"channels":result['channels'],"paired":result['paired'],"offset_range":[min(x['contrast_db'] for x in result['offsets'] if x['contrast_db'] is not None),max(x['contrast_db'] for x in result['offsets'] if x['contrast_db'] is not None)]},indent=2))
