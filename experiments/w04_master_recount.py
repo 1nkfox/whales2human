@@ -15,6 +15,13 @@ This script never counts clicks of a located coda and prints no clip ID.
   --check-only     stop after that check
   --cache    optional directory for detected peak times (speeds up reruns)
   --clips, --key   optional: write blind clips and the sealed key
+  --tapes          optional: search only these tapes. Every tape is scored on its own, so its
+                   lines equal those of the full run, and tapes can run side by side
+  --peaks          read detected peaks from text files (experiments/w04-master-recount-peaks/)
+                   instead of audio; replaces --masters. No clip can be cut
+  --write-peaks    write the peaks of the searched tapes as such text files, and stop
+(--tapes, --peaks and --write-peaks were added on 2026-12-23 after the maintainer's second review;
+the detector, the fit, the gate and the calibration are unchanged.)
 
 Needs numpy and scipy. Run with python3 -I. Takes about 80 minutes for the 39 files of 11 tapes
 on one laptop core (about 20 for peaks, which --cache keeps for reruns).
@@ -108,6 +115,27 @@ def peaks(path):
     return sr, len(x) / sr, t[keep]
 
 
+def write_peaks(path, name, sr, n, t):
+    """Peak times as whole sample positions, which reproduce the times exactly."""
+    pos = np.round(t * sr).astype(np.int64)
+    assert np.array_equal(pos / sr, t), name
+    with path.open("w") as f:
+        f.write(f"# {name} | {sr} Hz | {n} samples | {len(pos)} peaks\n")
+        f.write("# sample position of each detected peak (0 = first sample); one line per 10 s of tape\n")
+        block = pos // int(BLOCK * sr)
+        for b in np.unique(block):
+            f.write(" ".join(map(str, pos[block == b])) + "\n")
+
+
+def read_peaks(path):
+    lines = path.read_text().splitlines()
+    name, sr, n, count = [x.strip() for x in lines[0].lstrip("# ").split("|")]
+    sr = int(sr.split()[0])
+    pos = np.array([int(v) for line in lines if not line.startswith("#") for v in line.split()], dtype=np.int64)
+    assert len(pos) == int(count.split()[0]), path
+    return name, sr, int(n.split()[0]), pos / sr
+
+
 def fits(t, gaps):
     """Start times and max gap errors of every chain reproducing all gaps within TOL (as #63)."""
     if len(t) < len(gaps) + 1:
@@ -177,13 +205,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vachon", type=Path, required=True)
     ap.add_argument("--cases", type=Path, required=True)
-    ap.add_argument("--masters", type=Path, required=True)
+    ap.add_argument("--masters", type=Path)
+    ap.add_argument("--tapes", nargs="+")
+    ap.add_argument("--peaks", type=Path)
+    ap.add_argument("--write-peaks", type=Path)
     ap.add_argument("--manifest", type=Path)
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--cache", type=Path)
     ap.add_argument("--clips", type=Path)
     ap.add_argument("--key", type=Path)
     args = ap.parse_args()
+    if bool(args.masters) == bool(args.peaks):
+        ap.error("give either --masters or --peaks")
+    if args.peaks and (args.clips or args.manifest or args.write_peaks):
+        ap.error("--clips, --manifest and --write-peaks need the audio (--masters)")
     if args.manifest:
         check_manifest(args.masters, args.manifest)
     if args.check_only:
@@ -202,12 +237,26 @@ def main():
     peers = sorted({p for c in matched for p in c["peer_codas"].split()})
     case_ids = {c["coda"] for c in cases} | set(peers)
 
-    tapes = sorted(d.name for d in args.masters.iterdir() if d.is_dir() and any(d.glob("*.wav")))
+    if args.peaks:
+        source = {}
+        for path in sorted(args.peaks.glob("*.txt")):
+            source.setdefault(path.name[:5], []).append(path)
+    else:
+        source = {d.name: sorted(d.glob("*.wav")) for d in args.masters.iterdir()
+                  if d.is_dir() and any(d.glob("*.wav"))}
+    if args.tapes:
+        assert set(args.tapes) <= set(source), f"no input for {set(args.tapes) - set(source)}"
+    tapes = sorted(args.tapes or source)
     print("Master files: tape: channel file (rate Hz, minutes, peaks)")
     tp, files, rates = {}, {}, {}
     for tape in tapes:
         tp[tape], files[tape], rates[tape] = [], [], []
-        for path in sorted((args.masters / tape).glob("*.wav")):
+        if args.peaks:
+            got = [read_peaks(path) for path in source[tape]]
+            tp[tape], rates[tape] = [g[3] for g in got], [g[1] for g in got]
+            print(f"  {tape}: " + "; ".join(f"{name} ({sr}, {n / sr / 60:.2f}, {len(t)})" for name, sr, n, t in got))
+            continue
+        for path in source[tape]:
             cache = args.cache / f"{path.stem}.npz" if args.cache else None
             if cache and cache.exists():
                 z = np.load(cache)
@@ -222,6 +271,13 @@ def main():
             rates[tape].append(sr)
         print(f"  {tape}: " + "; ".join(f"{p.name} ({sr}, {len(pcm(p)[1]) / sr / 60:.2f}, {len(t)})"
                                         for p, sr, t in zip(files[tape], rates[tape], tp[tape])))
+
+    if args.write_peaks:
+        args.write_peaks.mkdir(parents=True, exist_ok=True)
+        for tape in tapes:
+            for path, sr, t in zip(files[tape], rates[tape], tp[tape]):
+                write_peaks(args.write_peaks / f"{path.stem}.txt", path.name, sr, len(pcm(path)[1]), t)
+        return
 
     years = {tape: Counter(r["year"] for r in rows if r["rec"] == tape).most_common(1)[0][0] for tape in tapes}
     foreign = {tape: [r for r in rows if r["year"] != years[tape]] for tape in tapes}
@@ -275,7 +331,7 @@ def main():
     def st(reading, cid):
         r = by_id[cid]
         if r["rec"] not in tapes:
-            return "NO MASTER", [], None
+            return ("NOT IN THIS RUN" if args.tapes or args.peaks else "NO MASTER"), [], None
         return status.get((reading, cid), ("READING NOT USED", [], None))
 
     print("\n19 matched cases (hits marked *): reading A | reading B")
