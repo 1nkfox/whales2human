@@ -21,8 +21,8 @@ SHARED COURSE, two whales of one recording, at least two minutes at once
   without echoes and trains with too few steady clicks       +0.36 (+0.20 to +0.54)  207 pairs, 37 station-days, 22 weeks
   middle drift 0.21 degrees a minute
 WHALES OF DIFFERENT RECORDINGS, 12 degrees apart or more
-  up to 1.5 hours, later whale behind, surely another        +0.06 (-0.06 to +0.20)  1106 pairs, 73 station-days, 41 weeks
-  up to 1.5 hours, later whale ahead, may be the same        +0.39 (+0.33 to +0.47)  1619 pairs, 91 station-days, 49 weeks
+  up to 1.5 hours, later whale behind                        +0.06 (-0.06 to +0.20)  1106 pairs, 73 station-days, 41 weeks
+  up to 1.5 hours, later whale ahead, maybe the same         +0.39 (+0.33 to +0.47)  1619 pairs, 91 station-days, 49 weeks
   1.5 to 5 hours                                             +0.10 (+0.02 to +0.22)  5282 pairs, 101 station-days, 49 weeks
   5 to 7.5 hours, the tide turned round                      -0.10 (-0.17 to +0.04)  2935 pairs, 82 station-days, 41 weeks
   11 to 14 hours, the tide back again                        -0.03 (-0.19 to +0.05)  1631 pairs, 60 station-days, 30 weeks
