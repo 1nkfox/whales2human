@@ -337,6 +337,17 @@ Expect 16,654 primary donor rows, intact 4/6 versus 5 expected, right-deleted
 seven and none matching. The intact result with four-click rows restored is
 5/19 versus 4, and the three newcomers still have no qualifying mild peers.
 
+## T-1879 · Does the background drop after a strong click?
+
+[Result and input versions](../theories/current/floor-dip.md) · [Plan](floor-dip/plan.md) · [Analysis](floor-dip/run.py) · [Check](floor-dip/check.py)
+
+The median change after a loud rather than a quiet click was +1.17 and +2.12 dB across two bands on 20 May, against a predicted drop of at least 1 dB. Only 5 of the required 20 pairs qualified on 23 May. Use the external paths in the report.
+
+```sh
+python3 -I experiments/floor-dip/run.py "$S04"
+python3 -I experiments/floor-dip/check.py "$S04"
+```
+
 ## T02 · Personal cycle
 
 [Plan](personal-cycle/plan.md) · [Replay](../theories/failed/personal-cycle.md#replay). Expect 26 autonomy cells, 209 returns, 23 memory cells and 84 eligible fixed-fit updates.
