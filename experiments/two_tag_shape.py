@@ -3,13 +3,14 @@ import csv
 import hashlib
 import sys
 from collections import Counter, defaultdict
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from vowel_move import Coda, HASH, TIMES, flags, same
+from vowel_move import HASH, TIMES, Coda, flags, same
 
 PAIRS = {"119a": ("119b", -1870.161), "078a": ("078c", -2466.838),
          "090a": ("090b", -1449.715), "091a": ("091b", -2000.202)}
@@ -48,7 +49,7 @@ def load(root):
         rows = csv.reader(f)
         hz = np.array(next(rows)[2:], float)
         edges = 1500 * 2**(np.arange(7)/2)
-        bins = [(hz >= l) & (hz < h) for l, h in zip(edges, edges[1:])]
+        bins = [(hz >= lo) & (hz < hi) for lo, hi in pairwise(edges)]
         for num, i, *powers in rows:
             assert int(i) == len(clicks[num])+1
             p = np.array(powers, float)
@@ -65,7 +66,7 @@ def load(root):
     return tags, rec, wear, shape
 
 
-def attempts(tags, rec, wear, shape, a, b, offset):
+def attempts(tags, rec, wear, shape, a, b, offset, delayed):
     claims = {k: [c for c in tags[k] if c.claimed] for k in (a, b)}
     counts = Counter()
     pending = []
@@ -74,13 +75,16 @@ def attempts(tags, rec, wear, shape, a, b, offset):
         if cue not in shape:
             counts["unusable"] += 1
             continue
-        links = [c for c in tags[b] if abs(c.start-cue.start-offset) <= .5 and same(c, cue)]
+        window = [c for c in tags[b] if abs(c.start-cue.start-offset) <= .5]
+        close = cue.start+offset+.5
+        available = max([cue.end+offset, close] + [c.end for c in window])+.05
+        links = [c for c in window if same(c, cue)]
         if (len(links) != 1 or links[0].focal_field != "0.0"
                 or int(links[0].whale) < 2 or min(links[0].gaps) <= 0):
             counts["copy"] += 1
             continue
         copy = links[0]
-        t = max(copy.end, cue.end+offset)+.05
+        t = available if delayed else max(copy.end, cue.end+offset)+.05
         if not (wear[b][0] <= copy.start and t+10 <= wear[b][1] and t-offset <= wear[a][1]):
             counts["wear"] += 1
             continue
@@ -105,14 +109,13 @@ def attempts(tags, rec, wear, shape, a, b, offset):
     assert counts["claims"] == sum(counts.values())-counts["claims"]
     print(a, "to", b, dict(counts))
 
-def run(root):
-    data = load(root)
+def run(data, delayed):
     tags, rec, _, shape = data
     bad = flags(tags, {tag: tag[:3] for tag in tags})
     losses, misses, targets = [], Counter(), set()
     for first, (second, lag) in PAIRS.items():
         for a, b, offset in [(first, second, lag), (second, first, -lag)]:
-            trials = list(attempts(*data, a, b, offset))
+            trials = list(attempts(*data, a, b, offset, delayed))
             scored = []
             for cue, copy, x, y, t in trials:
                 mean_a, mean_b = (np.mean([shape[c] for c in h], axis=0) for h in (x, y))
@@ -179,4 +182,7 @@ def report(rows):
 
 
 if __name__ == "__main__":
-    report(run(Path(sys.argv[1])))
+    data = load(Path(sys.argv[1]))
+    for delayed in (False, True):
+        print("delayed" if delayed else "original")
+        report(run(data, delayed))
