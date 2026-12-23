@@ -101,7 +101,7 @@ def derived(source):
         tag = {t: median(v)-.5 for t,v in tag_effect[name].items()}
         bycluster = defaultdict(list)
         for t,v in tag.items(): bycluster[clusters(t)].append(v)
-        vals = [sum(v)/len(v) for v in bycluster.values()]
+        vals = [sum(bycluster[k])/len(bycluster[k]) for k in sorted(bycluster)]
         result[name] = {"effects": tag, "n":len(vals), "mean":sum(vals)/len(vals) if vals else None,
                         "p":flip(vals) if vals else None,"ci":ci_boot(vals) if vals else [None,None],
                         "controls":{t:median(v)-.5 for t,v in controls[name].items()}}

@@ -29,3 +29,5 @@ Percentile ties use the empirical midrank `(count below + 0.5 × count equal) / 
 ### Scorer correction · 2026-12-23
 
 The first exploratory execution of `onset_selection.py` did not enforce the already frozen requirement that all five pre-start rows share one label. The independent implementation rejected that output: its eligible-exposure total disagreed. The scorer now rejects any pre-onset window whose labels change. The first output was discarded and is not evidence. This is a code correction to the frozen eligibility rule, not a threshold or feature change; the corrected scorer and independent checker must agree before interpretation.
+
+The first independent-check rerun matched eligible counts and ranks but not the seeded bootstrap interval because source-order and checker-order cluster arrays differed. Both now sort cluster keys before resampling. This only fixes deterministic replay order; the first run's interval is discarded. Re-score and verify from the corrected implementations below.

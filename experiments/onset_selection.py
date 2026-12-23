@@ -139,7 +139,7 @@ def summarize(path):
             if rs:
                 by_tag[tag] = median(rs) - .5
                 per_cluster[cluster(tag)].append(by_tag[tag])
-        vals = [sum(v) / len(v) for v in per_cluster.values()]
+        vals = [sum(per_cluster[key]) / len(per_cluster[key]) for key in sorted(per_cluster)]
         ci = bootstrap_ci(vals) if vals else [None, None]
         endpoints[feat_name] = {
             "n_clusters": len(vals), "n_tags": len(by_tag),
