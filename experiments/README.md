@@ -43511,3 +43511,23 @@ exclude 0 — the leave-one-date-out range [+2.67, +5.67], a 36-setting
 matching-sensitivity grid, and the ≤11-click forecast peer-weight from ≥12-click
 codas (0.210). The derived [per-date table](w01-long-by-date.csv) holds Pacific long
 matched counts and expectations. No manual steps; no source rows are republished.
+
+## T01 deeper endpoint
+
+[Plan](t01-deeper-endpoint-plan.md) · [analysis](listener_dive.py) · [independent check](listener_dive_check.py) · [result](../discoveries/t01-deeper-endpoint.md).
+[T-239](https://github.com/DenisSergeevitch/whales2human/pull/239) reuses F05's
+37 shallow-listener windows and asks whether depth crosses 30 m within 60 s of
+click five. Requires the seven F05 primary [S06](../SOURCES.md#s06-depth-and-posture)
+files and [S01](../SOURCES.md#s01-dominica-dialogues); NumPy and SciPy.
+
+```sh
+python3 -I experiments/listener_dive.py "$D" --details
+python3 -I experiments/listener_dive_check.py "$D"
+```
+
+Expect 37 windows, 0 crossings within 60 s, max depth 27.2 m, 3 windows reaching
+30 m within 120 s and 4 within 300 s. Those later reaches are one shared sw061b
+crossing at file second 17404.6. 32 of the 37 windows overlap the screened
+openings of [#2](../theories/current/one-minute-departure.md). The check prints
+`OK: independent recount agrees on every decisive count.`
+
