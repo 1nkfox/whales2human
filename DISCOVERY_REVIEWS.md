@@ -2890,4 +2890,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1930](https://github.com/DenisSergeevitch/whales2human/pull/1930). No discovery changed. [Strangers](theories/current/strangers.md) sets whales of different dates side by side: when their first hunts begin together, scattering hunts calls them partners in 52% of studies and sliding the record in 30%, shuffling hunts and pauses in 5%. T-1351, which used the slide, is more than cycles that begin together (+.39 against +.02 for strangers; T-1357 traces it to common starts after rests), and T-1546 holds too (6 of 37 joint departures against 1.4). No progress check moves.*
 
-*Reviewed 2026-12-24 in [#PR](PRURL). A check of the rule that reads dives from click gaps. No discovery and no progress check changes.*
+*Reviewed 2026-12-24 in [#2438](https://github.com/DenisSergeevitch/whales2human/pull/2438). A check of the rule that reads dives from click gaps. No discovery and no progress check changes.*

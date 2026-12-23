@@ -4,7 +4,7 @@
 
 **But the list can lose a whole dive.** Three dives to 843, 871 and 937 m, 41 to 61 minutes long, have no listed click at all. Two of the 119 gaps hide them, and their length does not give them away: 66 and 154 minutes, while gaps with a single rest last up to 175.
 
-T-NEW · [#PR](PRURL) · @Danikanik with Claude · 24 December 2026 · Check of a rule, no result about whales
+T-2438 · [#2438](https://github.com/DenisSergeevitch/whales2human/pull/2438) · @Danikanik with Claude · 24 December 2026 · Check of a rule, no result about whales
 
 ## Why
 
