@@ -84,18 +84,19 @@ def score(root):
         if abs(len(raw)/FS-1-r["dur"])>2/FS: raise ValueError(f"duration mismatch at {clip}")
         y=sosfiltfilt(sos,raw.astype(float),axis=0)
         amp=np.abs(y[:,0])+np.abs(y[:,1])
+        magnitude=np.abs(raw.astype(np.int32))
         marks=[]
         for t in r["t"]:
             counts["marked"]+=1; k=round((t-r["t"][0]+.5)*FS)
             if any(abs(t-u)<=.003 for rr in joined if rr[0]==clip and rr[1]["line"]!=r["line"] for u in rr[1]["t"]): counts["ambiguous"]+=1; continue
             lo=max(0,k-240); hi=min(len(y),k+241); j=lo+int(np.argmax(amp[lo:hi]))
             if j<60 or j+60>len(y): counts["edge"]+=1; continue
-            if np.max(np.abs(raw[max(0,j-60):j+61]))>=.999*32767: counts["clipped"]+=1; continue
+            if np.max(magnitude[j-60:j+61])>=.999*32767: counts["clipped"]+=1; continue
             marks.append((j,float(amp[j]),corr(y[j-60:j+60,0],y[j-60:j+60,1]),t))
         peaks,_=find_peaks(amp,distance=240)
         dec=[]
         for j in peaks:
-            if j<60 or j+60>len(y) or np.max(np.abs(raw[j-60:j+61]))>=.999*32767: continue
+            if j<60 or j+60>len(y) or np.max(magnitude[j-60:j+61])>=.999*32767: continue
             if any(abs(j-round((u-r["t"][0]+.5)*FS))<360 for rr in joined for u in rr[1]["t"] if rr[0]==clip): continue
             dec.append((int(j),float(amp[j]),corr(y[j-60:j+60,0],y[j-60:j+60,1])))
         counts["decoy_candidates"]+=len(dec)

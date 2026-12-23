@@ -47,8 +47,13 @@ def main():
     sos=butter(4,[2000,45000],fs=FS,btype='bandpass',output='sos')
     cache={}; groups=defaultdict(list); err=0.0; polyerr=0.0
     for (clip,mark,decoy),(cm,cd,delta,component) in expected.items():
-        if clip not in cache: cache[clip]=sosfiltfilt(sos,load_pcm(a.root/'S07'/f'{clip}.wav'),axis=0)
-        z=cache[clip]
+        if clip not in cache:
+            raw=load_pcm(a.root/'S07'/f'{clip}.wav')
+            cache[clip]=(raw,sosfiltfilt(sos,raw,axis=0))
+        raw,z=cache[clip]
+        for center in (mark,decoy):
+            if np.max(np.abs(raw[center-60:center+61])) >= .999*32767:
+                raise SystemExit('clipped sample in a selected candidate window')
         am=independent_ncc(z[mark-60:mark+60,0],z[mark-60:mark+60,1])
         ad=independent_ncc(z[decoy-60:decoy+60,0],z[decoy-60:decoy+60,1])
         pam=polyphase_sensitivity(z[mark-60:mark+60,0],z[mark-60:mark+60,1])
