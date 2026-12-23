@@ -183,13 +183,20 @@ def main(root, case_path=None):
         counts[k.date][2] += int(k.cue == .5)
     # LOO duration-clock offset, then fixed-offset logistic coefficient.
     def coefficient(rows, drop=None, details=False):
-        train = [c for c in codas if c.date != drop]
-        tcases = [k for k in study.all if k.date != drop]
         info = completion_intervals(codas)
-        clock = EndClock(train, info, tcases)
         fitrows = []
         probs = {}
+        clocks = {}
         for k in rows:
+            excluded = {k.date}
+            if drop is not None:
+                excluded.add(drop)
+            key = frozenset(excluded)
+            if key not in clocks:
+                train = [c for c in codas if c.date not in excluded]
+                tcases = [q for q in study.all if q.date not in excluded]
+                clocks[key] = EndClock(train, info, tcases)
+            clock = clocks[key]
             p = clock.race(k.home, k)
             probs[id(k)] = p
             fitrows.append((1, k.y, k.cue, score.logit(p)))

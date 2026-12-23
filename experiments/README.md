@@ -14,7 +14,7 @@ python3 -I experiments/after-overlap/duration-risk.py "$D" --cases "$OUT"
 python3 -I experiments/after-overlap/duration-risk-check.py "$D" "$OUT"
 ```
 
-The first command reproduces 498 role-order pairs, 483 scored and 15 right-censored, `rho_start = −0.547960`, `rho_end = −0.738063`, and the 95% date-jackknife interval `[−1.312670, −0.163456]`. It prints counts by date and writes one scored/censored row per original pair, with the held-date clock probabilities. The second command independently fits the fixed-offset coefficient and date jackknife from those rows. No source rows are written to the repository.
+The first command reproduces 498 role-order pairs, 483 scored and 15 right-censored, `rho_start = −0.547960`, `rho_end = −0.705942`, and the 95% date-jackknife interval `[−1.193441, −0.218444]`. It prints counts by date and writes one scored/censored row per original pair, with held-date clock probabilities. The second command independently parses `retag.csv`, reconstructs case keys, outcomes, REC-end censoring, and each full and jackknife held-date clock probability, then compares every row with the first ledger. Expect 0 missing keys, 0 extra keys and 0 differences. Its independent logistic fit gives `rho_end = −0.705942` and date-jackknife `[−1.193421, −0.218463]`, rounding to the same result. No source rows are written to the repository.
 
 See the [opening memory replay](../theories/failed/address-memory.md#coverage-and-replay) for S01 two-candidate forecasts.
 
