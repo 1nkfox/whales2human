@@ -1,0 +1,77 @@
+# Plan · Does a fast call go with diving in Pacific whales too?
+
+@Tenischev with Claude Code (Claude Opus 5.6) · 24 December 2026 · fixed before the depth of any caller outside Ladd Seamount 2009 was read
+
+## Question
+
+Off Dominica a caller whose first five clicks take less than half a second goes on a long dive: on 19 of 20 trips against 2 of 25 it stayed down for 20 minutes or more ([W02](../../discoveries/dive.md)). Such calls are made on the way down, 98% of 281 ([T-1947](https://github.com/DenisSergeevitch/whales2human/pull/1947)). On two more dates the caller was deeper within a minute after 5 of 5 fast starts and 1 of 6 slower ones ([T-2054](https://github.com/DenisSergeevitch/whales2human/pull/2054)). All of it is one population. [T-1895](https://github.com/DenisSergeevitch/whales2human/pull/1895), T-1947 and T-2054 wait for new whales whose depth is known.
+
+**Does the same clue tell that a caller goes down in the open Pacific?** Nobody tagged these whales. But a microphone on the seabed hears each click twice, straight and off the sea surface. The second comes later the deeper the whale is, so the delay follows its depth.
+
+## Closest results
+
+W02, T-1947 and T-2054 use tags, or a tag's sound, from Dominica. [T-2084](https://github.com/DenisSergeevitch/whales2human/pull/2084) asked the same of 24 boat recordings from Dominica and read an angle, not a depth (6 of 11 against 4 of 8, failed). None shares a recording with this test. The Pacific recordings below are not in [SOURCES.md](../../SOURCES.md) or in any pull request up to #2443. Of T-1947, T-2054 and T-2084 we could read the pull request texts, not every file.
+
+## What was seen before this plan
+
+- **Development: Ladd Seamount, deep recorder, May to August 2009** (`laddsm_d_03`). Every rule below was set there: 1,085 h searched with an earlier detector, and these programs run on the 70 recordings (44 h) where it found calls. They give four encounters. No caller sank after a fast start (0 of 2) or after a slower one (0 of 3). In both fast cases the caller kept its level. So our own bet is that the clue does **not** carry over. An earlier idea, that calls with a pulse spacing of 6 to 9 ms come from large males, died on the same recordings: the spacing drifts by up to a fifth within half an hour, because it is the echo off the seabed.
+- **Counts only**: how many groups of clicks an earlier detector found at `laddsm_s_01`, `laddsm_s_02`, `phr_b_08`, `phr_b_09` and `wake_01`. Nothing about their rhythm or echo.
+- **Left out**: `wake_08` and `wake_03`, where click numbers and gaps were looked at, and 68 recordings that were opened to learn the format ([left_out.txt](left_out.txt)).
+
+## Data
+
+NOAA Pacific Islands Fisheries Science Center, *Pacific Islands Passive Acoustic Network (PIPAN) 10kHz Data*, [doi:10.25921/Z787-9Y54](https://doi.org/10.25921/Z787-9Y54): the 75 other deployments, 2005 to 2019, from Saipan to Hawaii and Palmyra, 4.3 TB. [deployments.txt](deployments.txt) lists them, smallest first. They are read in that order. **Reading stops** when 40 encounters with a fast start and 40 with a slower one can be scored, or at 04:30 UTC on 24 December 2026, or at the end of the list. A deployment that is not finished by then is dropped. While reading we look only at `score.py --count`, which prints how many encounters can be scored and not which way callers went.
+
+## Method in full
+
+Everything a reader needs to reach the counts without our programs.
+
+**Clicks.** Decode the first channel at 10 kHz in pieces of 2,250 s. Pass 1.8 to 4.8 kHz (Butterworth, order 4, forward only). Average the energy over 0.6 ms. A click is the highest point within 6 ms either way, at least 10 dB above the median energy of the second before and after (taken every 0.25 s and interpolated).
+
+**Calls.** Take clicks of 16 dB or more and cut them at gaps over 0.55 s. Skip clusters of more than 120 clicks. The level of a cluster is the median of its four loudest clicks. Keep clicks within 10 dB of it, and of two less than 30 ms apart the louder. A call has 5 to 20 clicks, no gap over 0.55 s, a median gap of 50 to 300 ms, a median level of 17 dB or more with a spread (SD) of at most 4.5 dB, and no other click of 16 dB within 10 dB of its level for 0.6 s before and after. Neighbouring gaps change by a factor below e^0.35, with one exception allowed. Whale clicks have more than one pulse: with each click scaled to its peak and averaged over the call, the energy 2 to 10 ms after the peak and 2 to 3 ms before it, less the noise, must exceed 12% of that within 1 ms of the peak.
+
+**Fast start**: the first four gaps add up to less than 500 ms. This is W02's cutoff, unchanged. **Bout**: another call at the same recorder within 120 s. Calls without one are not scored, because a lone group may be a piece of ordinary clicking.
+
+**Echo.** Take the energy in bins of 2 ms, in dB above the median of its 2 s, at most 12. For each click and each delay from 30 to 1,200 ms: the mean of three bins less the mean of the bins 16 to 5 before and 14 to 25 after. Bins from 3 before to 15 after another click are left out if that click is louder than 8 dB below this one. At least 2 of the three bins and 8 of the others must remain. Shorter delays are not used, since the echo off the seabed lies there.
+
+**Line.** A caller at a steady pace gives delays d + v·t, where t is the recorder's clock from the mean time of the call's clicks. The score of (d, v) is the sum of the values along the line over the root of their number and over the root mean square of all values. v runs from −2.5 to 2.5 ms/s in steps of 0.1. Two things must agree. The call's own clicks score 3.5 or more at d, or one bin beside it, with v = 0. And the clicks of the next minute (3 to 60 s after, 14 dB or more, the loudest within 30 ms, at most 250 evenly thinned) follow a line from d. A line needs 40% of the call's clicks and 30% of the minute's. We take the line with the highest score.
+
+**Readable**: that score is 6 or more, from at least 20 clicks whose 90th percentile in time is 20 s or later. The same reading with delays *before* the clicks, where no echo can be, must stay below 6. At Ladd this gave 24 lines, and 2 when looking backwards, both from one half minute. The recorder's clock comes from the header of each file, because many recorders pause every few minutes.
+
+**The caller goes down**: v is 0.3 ms/s or more. That is 0.22 m/s seen from straight below. A dive at 1 m/s gives 0.35 to 1.35 ms/s, for a whale 15 to 90 degrees above the horizon, and refraction keeps distant shallow whales above about 15 degrees. A whale 200 m deep that swims level at 1.5 m/s changes the delay by at most 0.17 ms/s over a recorder at 1,100 m, and by 0.34 at 650 m, as often up as down.
+
+**Encounter**: scored calls less than 6 h apart at one place. Saipan, Tinian and Pagan count as one place, and so do the two recorders at Ladd and all at Palmyra, Pearl and Hermes, or Hawaii.
+
+## Test
+
+In each encounter take the first scored call with a fast start and the first with a slower one. One-sided Fisher test, exact 95% limits (Clopper–Pearson).
+
+| Verdict | Condition |
+| --- | --- |
+| **Carries over** | the caller goes down after at least 2/3 of fast starts and at most 1/3 of slower ones, p ≤ .05. These are the bars of T-2084 |
+| **Does not carry over** | otherwise, if the upper limit for fast starts is below 2/3, even with every sinking caller counted 1.4 times (rounded up) |
+| **Undecided** | anything else |
+
+The factor 1.4 is there because the reader misses some dives. [planted.py](planted.py) puts calls with a made-up line into real noise from Ladd. Of 2,800 it read 654, every one within 0.2 ms/s of the truth. After a fast start it read 24% of level callers and 18% of sinking ones, after a slower start 27% and 28%.
+
+With 15 fast and 30 slower encounters, a tie as strong as on the tags (.9 against .2) would pass in 97% of tries. If 15% go down after either start, the verdict is "does not carry over" in 94%.
+
+**Second prediction, from Ladd.** Fast calls come from callers that keep their level, with v between −0.3 and 0.3. It holds if the lower limit of that share is above one half. Ordinary clicking gives the base rate: in two fixed minutes of every 37.5 (57 s from 600 and 1,500 s, with 25 or more clicks of 14 dB) we take the strongest line of all, score 7 or more.
+
+**Recount.** A second program, written from this text and not from the first, reads every call that enters the test again. The page reports each difference.
+
+## What could fool it
+
+| Rival | Guard |
+| --- | --- |
+| The reader cannot see a dive, or a diving whale turns its beam away from the surface | The planted lines above, and the share of sinking lines in ordinary clicking, where whales do dive |
+| The whale swims towards the recorder | It would also swim away: rising lines are counted beside sinking ones |
+| Echo off the seabed taken for the surface | Delays under 30 ms are not used. Repeat with 60 ms and more |
+| Fast calls are made at another depth, or are pieces of hunting buzzes | Counts within bands of delay |
+| The caller was already going down | The same line read 3 to 60 s before the call. Which forecasts better, the start or the movement before? |
+| Another whale at the caller's depth is followed | Cannot be excluded. It blurs both groups |
+| One place or one long encounter decides | One vote per encounter, results by place, intervals from resampled encounters |
+| Not a whale | More than one pulse, a surface echo and a bout are all required |
+| Cutoffs | Going down from 0.2 and 0.5 ms/s, fast below 400 and 600 ms, score 8, calls outside bouts |
+
+The result stands whatever it is. Callers in the top 20 m or so cannot be read, which leaves out the calls least likely to come from a dive. If the clue carries over, whether *transferred* is passed for CALLER is a question for the maintainer, since *held* is still open. A call that goes with a dive does not announce it, and nothing here is about a listener.
