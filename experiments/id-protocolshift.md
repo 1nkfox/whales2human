@@ -68,3 +68,10 @@ python3 -IB experiments/id_protocolshift.py ../inputs | cmp - experiments/id-pro
 git diff --exit-code -- experiments/id-protocolshift-days.csv
 python3 -IB experiments/id_protocolshift_repeat.py ../inputs | cmp - experiments/id-protocolshift-repeat.txt
 ~~~
+
+[Separate aggregation](id-protocolshift-check.txt) reweights the daily
+scores and recalculates the date omission ranges.
+
+~~~sh
+python3 -IB experiments/id_protocolshift_check.py | cmp - experiments/id-protocolshift-check.txt
+~~~
