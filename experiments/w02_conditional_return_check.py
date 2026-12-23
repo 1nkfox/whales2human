@@ -20,9 +20,9 @@ def source_rows(dialogues,tags):
         if len(bits)==2:index[bits[1]]=bits[0]
     with dialogues.open(encoding="utf-8-sig",newline="") as f: calls={n:r for n,r in enumerate(csv.DictReader(f),2)}
     with (HERE/"dive-events.csv").open(encoding="utf8",newline="") as f: m=list(csv.DictReader(f))
-    raw={}
-    for tag in {r["tag"] for r in m}:
-        fn=f"sw{tag[2:4]}_{tag[2:]}prh10.mat"; path=tags/fn
+    raw={}; dates={a["tag"]:a["date"] for a in m}
+    for tag in dates:
+        fn=f"sw{dates[tag][2:4]}_{tag[2:]}prh10.mat"; path=tags/fn
         if sha(path)!=index["S06/"+fn]: raise AssertionError("tag SHA mismatch "+fn)
         x=loadmat(path,squeeze_me=True,variable_names=["p","fs"]); p=np.asarray(x["p"],dtype=np.float64).reshape(-1)
         if float(x["fs"])!=10:raise AssertionError("fs")

@@ -28,8 +28,9 @@ def reconstruct(dialogues,tags):
     with dialogues.open(encoding="utf-8-sig",newline="") as f: calls={i:r for i,r in enumerate(csv.DictReader(f),2)}
     with manifest.open(encoding="utf-8",newline="") as f: rows=list(csv.DictReader(f))
     depths={}
-    for tag in sorted({r["tag"] for r in rows}):
-        year=tag[2:4]; path=tags/f"sw{year}_{tag[2:]}prh10.mat"; key=f"S06/{path.name}"
+    tag_dates={r["tag"]:r["date"] for r in rows}
+    for tag in sorted(tag_dates):
+        year=tag_dates[tag][2:4]; path=tags/f"sw{year}_{tag[2:]}prh10.mat"; key=f"S06/{path.name}"
         if key not in expected or digest(path)!=expected[key]: raise ValueError(f"S06 hash mismatch/missing {key}")
         m=loadmat(path,squeeze_me=True,variable_names=["p","fs"]); fs=float(m["fs"]); raw=np.asarray(m["p"],float).copy()
         if fs!=10: raise ValueError(f"{tag}: expected 10 Hz")
