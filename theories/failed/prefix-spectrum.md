@@ -4,7 +4,12 @@
 [Shared rhythm](shared-rhythm.md) · [Plan](../../experiments/prefix-spectrum-plan.md)
 b10e1c869 · [Replay](../../experiments/README.md#predicting-another-spectrum).
 
-**Exploratory lead.** Giving the most recent four-click prefix
+**The time-direction check failed.** In [the follow-up](#time-order)
+the later voice was at least as useful under one of two assignments.
+The forecast below measures local similarity. It does not show
+that the earlier whale's sound elicits a change in the next one.
+
+**Initial exploratory lead.** Giving the most recent four-click prefix
 10% of the forecast weight lowered error by 4.57% and 2.12% under
 two different ways of separating apparent voices. Both passed the
 planned within-data checks. The methods selected only 12 of the
@@ -102,3 +107,42 @@ animals. Echoes or masking can move the strongest peak. A shared
 recording channel, motion and the recent noise field can shape
 consecutive spectra. A gain on two proxy assignments says nothing
 about intent or hearing. These same cases cannot confirm the lead.
+
+## Time order
+
+L030 · [Follow-up plan](../../experiments/reverse-spectrum-plan.md)
+57da171b1, frozen after L029. Keep each spectrum intact and reverse
+the order of the four-click prefixes. Run both rules anew. In
+each file subtract updated error from context error. Compare only
+files with estimates both ways, averaging first by file then group.
+Reversed predictions are offline diagnostics.
+
+| Assignment | Forward selected / measured | Reverse selected / measured | Common files / groups | Gain forward | Gain backward | Difference |
+|---|---:|---:|---:|---:|---:|---:|
+| Primary | 264 / 105 | 265 / 105 | 14 / 7 | 2.804 | 2.650 | +.154 |
+| Second | 203 / 57 | 203 / 62 | 10 / 6 | 1.116 | 2.119 | −1.004 |
+
+Common files contained 103 forward and 104 reversed forecasts,
+then 56 and 61 under the other estimator. The sign tails were
+61/128 and 35/64. Omitting one group left differences from −1.615
+to 1.294 and −1.757 to .743. For example, CETI23-190..192 favored
+reverse by 9.735 under the second assignment. CETI23-104..109
+favored forward by 10.765 under the first. The rule needed an
+advantage of at least .50 in both analyses.
+
+The stronger comparison fixes B2, the baseline and all weights,
+and substitutes the later spectrum of an A-like voice with a
+similar lag. Later minus original error was −.496 in 25 pairs
+(eight files, four groups) and −1.198 in eight (five files, three
+groups). The latter misses the ten-pair minimum. In CETI22-027
+after B1 row 90 and A row 88, forecasting row 84 with later row
+78 gave 96.75 against 104.15 with row 88. No future value is
+available for a real forecast. A second implementation rebuilt
+all 935 direction-specific attempts, the pairing and all losses.
+
+The planned primary comparison has enough support and fails.
+The small shared subset and many unmeasured endpoints limit the
+conclusion. A shared short-term recording condition or slow motion
+remains possible. A definitive test needs fresh synchronized
+encounters, independent assignment of both callers and a direct
+check of the changing sound path. No discovery or progress change.
