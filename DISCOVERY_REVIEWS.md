@@ -2159,6 +2159,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-22 · @weals-theater · [#1124](https://github.com/DenisSergeevitch/whales2human/pull/1124). No discovery changed. [T-1124](theories/failed/coda-1124.md) The corrected distance advantage changes sign after omitting one clan. No stable temporal interpretation follows.
 
+*Reviewed 2026-12-23 in [#1906](https://github.com/DenisSergeevitch/whales2human/pull/1906) by @mussolene. No discovery changed. [T-1906](theories/failed/echo-onset.md) checks one previously used tag. The apparent shortening depends on the control. No listener or progress claim.*
+
 *Reviewed 2026-12-21 in [#624](https://github.com/DenisSergeevitch/whales2human/pull/624). No discovery changed. The [echo timing test](theories/failed/echo-pace.md) lost on later dives by one whale and has no identified listener.*
 
 2026-12-22 · @weals-theater · [#1123](https://github.com/DenisSergeevitch/whales2human/pull/1123). No discovery changed. [T-1123](theories/failed/coda-1123.md) All targets were planted. The known pulse, noiseless prior, paired cutoffs and reused components cannot establish natural audibility or a rate of missed biological events.
