@@ -18,7 +18,7 @@ Of the first calls 25% have 7 clicks, and of the later ones 11% have 7 or more. 
 
 **What was not as we had asked.** The page wanted exchanges that begin after a minute of silence. These recordings all begin within 16 s of their first call, so some may start in the midst of an exchange. That would thin out the effect and not make it. Nor can we rule out that whoever cut the recordings began them at a striking call.
 
-**Trying to break it** (`later_attack.py`). Calls one click longer than the usual one left out, which [Sharma and colleagues (2024)](https://doi.org/10.1038/s41467-024-47221-8) had found at the start of sequences: +0.79, p = .001. Longer exchanges alone: +0.97. Marks close together taken as one or two clicks in other ways: +0.56 to +0.74, all p below .025. Encounters drawn wider or narrower: +0.62 to +1.09. Exchanges of fewer than 20 calls are the weakest, +0.44, p = .037. The long first calls are quick ones. In nine of the eleven with 6 clicks or more no gap reaches 0.25 s, so they are no runs of usual clicks.
+**Trying to break it** (`later_attack.py`). Calls one click longer than the usual one left out, which [Sharma and colleagues (2024)](https://doi.org/10.1038/s41467-024-47221-8) had found at the start of sequences: +0.79, p = .001. Longer exchanges alone: +0.97. Marks close together taken as one or two clicks in other ways: +0.56 to +0.74, all p below .025. Encounters drawn wider or narrower: +0.62 to +1.09. Exchanges of fewer than 20 calls are the weakest, +0.44, p = .037. The long first calls are quick ones. In ten of the eleven with 6 clicks or more no gap is longer than 0.25 s, and usual clicks come at about 0.5 s, so they are no runs of usual clicks.
 
 ## The first vote and the sets beside it
 
