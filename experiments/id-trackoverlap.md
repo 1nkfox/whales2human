@@ -8,6 +8,9 @@ had variation in both binary flags. A directional train span often
 covered a minute with no qualifying depth pair. The two methods
 cannot independently validate source counts on these tables.
 
+A [post hoc saturation check](id-trackoverlap-saturation.md) limits
+the possible excess to 0.75 and 1.96 percentage points at these margins.
+
 ## Which files actually overlap?
 
 The [#1857 description](https://github.com/DenisSergeevitch/whales2human/blob/e58f251788759d6118959f4e68bd093876fbbdf1/experiments/adeon-trains/README.md)
