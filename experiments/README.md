@@ -14,6 +14,11 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## Opening order and errors within recordings
+
+[Plan](opening-contrast/plan.md) · [Replay](opening-contrast/opening_replay.py) · [Result and commands](../theories/failed/opening-contrast.md)
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
