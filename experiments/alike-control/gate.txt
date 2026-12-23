@@ -1,0 +1,4 @@
+unplanted kind                    yes   1 of 40  steps   1   7   7  p>.05  38  calls   1537  exchanges 74.5  largest measure [ 7 10  8  8  7]
+planted   kind                    yes  40 of 40  steps  40  40  40  p>.05   0  calls   1487  exchanges 73.6  largest measure [38  0  0  0  2]
+unplanted form                    yes   2 of 40  steps   2  10   8  p>.05  36  calls   1537  exchanges 74.5  largest measure [14  5  3  7 11]
+planted   form                    yes  38 of 40  steps  39  38  40  p>.05   0  calls   1487  exchanges 73.6  largest measure [38  0  0  0  2]
