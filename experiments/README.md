@@ -980,6 +980,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1066 · Body pitch and spectral category](spectrum-posture.md)
 
+[T-1615 · Single receiving channel without supplied marks](id-crossmono.md)
+
 [T-1441 · Returning a set of possible names](id-candidates.md)
 
 [T-1184 · Training-only shrinkage and spectrum](depth-shrink.md)
