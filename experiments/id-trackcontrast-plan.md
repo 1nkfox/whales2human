@@ -37,3 +37,15 @@ equal-date spectral accuracy, >=5 points above level, envelope, both
 timing rules and background, positive margins dropping every date,
 component tail <=.05 against random assignment and >50% accuracy
 after envelope normalization. Date swaps are descriptive. No tuning.
+
+## Diagnostic after both order and spectrum reached 15/15
+
+Orient every doublet contrast by which track starts that doublet
+first. Keep early contrasts fixed. Permute late contrasts across
+components within each date preserving the observed start order.
+Enumerate 5! × 3! × 5! × 2! assignments including fixed points.
+Compare the same equal-date success statistic for positive dot
+products. Show off-diagonal win rate and per-date counts for the
+spectrum, normalized spectrum, level and earlier spectrum. This
+tests whether the sign can transfer to unrelated pairs with the
+same order. It does not create missing order reversals.
