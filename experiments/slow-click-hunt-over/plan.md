@@ -2,7 +2,7 @@
 
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Pushed before any slow click of the six test whales was set beside what the whale did next. The question, the rules and the programs are by Claude Code (Opus 5.6).
 
-> **Result, 23 December 2026: held by rule 8, by a small margin.** 4 of 35 against 6.5 expected, chance .040. The check on regular clicking leaves nothing of it. See the [page](../../discoveries/slow-click-hunt-over.md). The text below is the plan as it stood before the score.
+> **Result, 23 December 2026: the threshold of rule 8 is met, by a small margin.** 4 of 35 against 6.5 expected, chance .040. On 24 December the maintainer decided that this does not pass the check *held*, and the bar is unchanged. The check on regular clicking leaves nothing of it. See the [page](../../discoveries/slow-click-hunt-over.md). The text below is the plan as it stood before the score.
 
 ## Question
 

@@ -46316,7 +46316,7 @@ python3 -I $E/after.py $E p106.svg Manuscript_mtab_etab.Rd pages > after.txt
 mkdir in && cp p106.svg Manuscript_mtab_etab.Rd in/ && python3 -I $E/second.py score > second.txt
 ```
 
-Expect [4 of 35 dives, 6.5 expected, chance .040, HELD](slow-click-hunt-over/test.txt) and the same from the [second program](slow-click-hunt-over/second.txt). The numbers after the score are in [after.txt](slow-click-hunt-over/after.txt). How many males the [next test](slow-click-hunt-over/next.md) needs, in two minutes ([output](slow-click-hunt-over/next.txt)):
+Expect [4 of 35 dives, 6.5 expected, chance .040](slow-click-hunt-over/test.txt), where HELD means the threshold of the plan, and the same from the [second program](slow-click-hunt-over/second.txt). The numbers after the score are in [after.txt](slow-click-hunt-over/after.txt). How many males the [next test](slow-click-hunt-over/next.md) needs, in two minutes ([output](slow-click-hunt-over/next.txt)):
 
 ```sh
 python3 -I $E/next.py $E p106.svg Manuscript_mtab_etab.Rd 2019.Rdata pages > next.txt
