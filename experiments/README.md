@@ -14962,7 +14962,7 @@ prints [post hoc review comparisons](buzz-layer/README.md#review-checks).
 
 [T-446](../theories/current/audience-identity.md) · @Takexito · [#446](https://github.com/DenisSergeevitch/whales2human/pull/446) · [Plan](audience-identity-plan.md)
 
-Use the external directory `D` above with [S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` at `$D/S01/`. Both scripts refuse files that do not match [audience-identity.sha256](audience-identity.sha256). Standard library only (tested with Python 3.12). No manual steps. 
+Use the external directory `D` above with [S19A](../SOURCES.md#s19a-retagged-deployment) at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` at `$D/S01/`. Both scripts refuse files that do not match [audience-identity.sha256](audience-identity.sha256). Standard library only (tested with Python 3.12). No manual steps.
 
 ```sh
 python3 -I experiments/audience_identity.py "$D" --test --cases scorer.tsv
@@ -43665,3 +43665,14 @@ null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
 beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
+
+## Paired depth boundary audit (#2062)
+
+On the already examined T-49 pairs, recompute the unclipped and zero-floored absolute depth-gap change, symmetric participant contributions, and 25 tag-specific sample-bracketing shifts. Inputs stay outside the repository; the script checks their pinned hashes. The independent checker rereads source rows and sensor traces and checks every nominal gap and contribution identity.
+
+```sh
+python3 -I experiments/pair_depth_boundary.py "$D"
+python3 -I experiments/pair_depth_boundary_check.py "$D"
+```
+
+Expected: 127 pairs, 3,175 bracket configurations, one zero-floor sign reversal, and 25 pairs whose gap-change sign varies across the bracket grid. These are exploratory diagnostics on three spent dates, not sensor-accuracy estimates.

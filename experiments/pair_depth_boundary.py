@@ -95,6 +95,7 @@ def main():
     dest.mkdir(exist_ok=True)
     base, grid = [], []
     summary = defaultdict(list)
+    bracketing_by_date = defaultdict(list)
     grid_signs = defaultdict(lambda: [set(), set(), set()])
     offsets = range(-2, 3)
     for a, b, overlap, agreed in kept:
@@ -119,6 +120,7 @@ def main():
                              "a_offset_samples": da, "b_offset_samples": db,
                              "gap_change": val[0], "a_contribution": val[1],
                              "b_contribution": val[2]})
+                bracketing_by_date[day].append(val)
                 for j, x in enumerate(val):
                     grid_signs[a.line, b.line][j].add(sign(x))
     if len(base) != 127 or len(grid) != 127 * 25:
@@ -136,7 +138,15 @@ def main():
               sum(sign(x) == 0 for x in unclipped), sum(sign(x) < 0 for x in unclipped),
               "clipped_signs", sum(sign(x) > 0 for x in clipped),
               sum(sign(x) == 0 for x in clipped), sum(sign(x) < 0 for x in clipped),
-              "floor_sign_flips", sum(sign(v[0][0]) != sign(v[1][0]) for v in vals))
+              "floor_sign_flips", sum(sign(v[0][0]) != sign(v[1][0]) for v in vals),
+              "bracket_gap_minmax", min(v[0] for v in bracketing_by_date[day]),
+              max(v[0] for v in bracketing_by_date[day]),
+              "bracket_noninvariant_pairs", sum(len(grid_signs[(r["a_row"], r["b_row"])][0]) > 1
+                                                 for r in base if r["date"] == day))
+    print("equal_date_mean_unclipped", np.mean([np.mean([v[0][0] for v in summary[d]])
+                                                   for d in sorted(summary)]),
+          "equal_date_mean_clipped", np.mean([np.mean([v[1][0] for v in summary[d]])
+                                                 for d in sorted(summary)]))
     for omitted in sorted(summary):
         vals = [v for day, rows in summary.items() if day != omitted for v in rows]
         print("omit", omitted, "n", len(vals), "unclipped_mean", np.mean([v[0][0] for v in vals]),
