@@ -3213,6 +3213,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1774](https://github.com/DenisSergeevitch/whales2human/pull/1774) · No discovery changed. [Vertical retracing](theories/current/vertical-retrace.md) lacked three sufficiently sampled dates and verified arrivals. No progress check passed.
 
+2026-12-23 · [#1823](https://github.com/DenisSergeevitch/whales2human/pull/1823) · No discovery changed. [T02 · Late confirmations](theories/failed/pulse-origin.md) · Eight frames started after B’s mark, making the two-date criterion impossible. All four testable frames on May 20 passed at the mark and one at −2 ms. May 23 had none. The post hoc rescan identified no source. No progress check changes.
+
 *Reviewed 2026-12-22 in [#1583](https://github.com/DenisSergeevitch/whales2human/pull/1583). No discovery changed. [T02 · Stereo separation of rapid joins](theories/current/stereo-bands.md) finds robust whole-call delay differences on one deployment. The planned opening comparison falls short. These measurements do not establish caller identities or a reply.*
 
 2026-12-22 · @SeiOkami · [#1740](https://github.com/DenisSergeevitch/whales2human/pull/1740) · No discovery changed. [Earlier pace agreement](theories/current/wearer-pace-persistence.md) raised error against both baselines, with only 6 of 15 required distinguishing cases on reused tag dates.
