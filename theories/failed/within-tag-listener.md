@@ -61,7 +61,7 @@ Rows 932, 935, 938 and 940 are four cues that precede **one** crossing at
 17,404.60 s, as [the one-minute test already shows](../current/one-minute-departure.md).
 The wearer had already tilted down before their first clicks (−7.5°, −12.5°,
 −25.4°, −33.1° pitch), so the apparent "response" may have been underway
-[F02](failed/descent-command.md) style. Only row 223 marks a second, separate
+[F02](descent-command.md) style. Only row 223 marks a second, separate
 dive. Two events cannot estimate a tempo effect.
 
 ## No power on the only date with departures
