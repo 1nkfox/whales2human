@@ -3221,3 +3221,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-23 in [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896). No discovery changed. [Delaware braking](theories/failed/delaware-braking.md) lost to shared pace on both reused dates without verified callers or arrivals. No progress check passed.*
+
+*2026-12-23 · @apodgaiko · PR TBD. No discovery changed. [Early buzz dispersion](theories/failed/buzz-depth-band.md) worsened the caller's depth forecast on reused tracks. No Stage 3 check passed or was withdrawn.*
