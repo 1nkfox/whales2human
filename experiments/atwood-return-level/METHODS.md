@@ -100,7 +100,16 @@ Of **68 original wearer-marked starts**, 62 had both 1+1+3 labels; **59** also h
 
 In the original section `sw061b003` select the same >10 m dive and 59 confirmed wearer starts. Split all annotations inside that dive into bouts at a gap >12 s from the latest preceding annotated end; preserve labels with unusable duration as onset-only. Keep a wearer start and its end at least 10 s from each edge of its bout. This retains 54 of the 59 starts in two adequately long bouts. Leave every wearer-labelled train and its motion fixed. Displace **all** nonwearer trains together by each whole-second offset −8 through −2 and +2 through +8 (no wrapping); keep durations, roles, spacing among the nonwearer trains, cohort, and the clean overlap rule above unchanged. This is a local timing sensitivity on one selected encounter, not a permutation significance test or genuine silence control.
 
-At the true alignment **15 of 54** starts fell inside a five without a third marked train. Delaying the other tracks by 4 s gives **22** and by 8 s **23**, *more*, not fewer. The 14 shifted counts range from 1 to 23. The result is not peculiar to excluding third-party marks: with that exclusion lifted true/+4/+8 are 23/28/26, on the same 54 starts. At 8 versus 20 s to split bouts, the corresponding clean counts are 14/20/20 of 49 and 17/24/23 of 59. Source and receiver can both make repeated sounds; a displaced copy can place **more** markings inside another series than the original time order. This does not establish that real-time coordination is absent or that one of those arbitrary shifted clocks is more valid. Angle, association and actual hearing by a named partner are not measured here.
+At the true alignment **15/54** starts overlapped another five without a third marked train. The 14 displaced counts (offset in seconds: count, each of the same 54) are −8: 9, −7: 6, −6: 1, −5: 14, −4: 10, −3: 5, −2: 2, +2: 1, +3: 7, +4: 22, +5: 5, +6: 6, +7: 4, +8: 23. Twelve are below the true count (1–14; median of all shifts 6); +4 and +8 are above it. Atwood’s median start-to-start interval among the 59 eligible class-a trains in that dive is 4.3103 s (58 intervals), so those two offsets are near one and two repeats. **The control is mixed:** it does not identify which real overlaps were replies, and does not show that real alignment is indistinguishable from every shift.
+
+| Alignment (seconds) | -8 | -7 | -6 | -5 | -4 | -3 | -2 | 0 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Strict, gap 12 s (54 starts) | 9 | 6 | 1 | 14 | 10 | 5 | 2 | 15 | 1 | 7 | 22 | 5 | 6 | 4 | 23 |
+| Any overlap, gap 12 s (54) | 12 | 7 | 1 | 16 | 17 | 5 | 3 | 23 | 3 | 10 | 28 | 7 | 8 | 5 | 26 |
+| Strict, gap 8 s (49) | 8 | 6 | 1 | 12 | 10 | 5 | 1 | 14 | 1 | 6 | 20 | 5 | 5 | 4 | 20 |
+| Strict, gap 20 s (59) | 9 | 6 | 1 | 15 | 11 | 5 | 3 | 17 | 1 | 7 | 24 | 7 | 6 | 4 | 23 |
+
+The alternate overlap rule and bout-gap checks are shown without selective offsets. The periodicity observation is descriptive, not a significance test. This is one dive with repeated starts, so it neither excludes real-time coordination nor makes any shifted clock physically more valid. Angle, association and actual hearing by a named partner are not measured here.
 
 ## Transfer to an observer-identified two-adult recording
 

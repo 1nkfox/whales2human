@@ -46,10 +46,10 @@ def main(root,fetch,full):
     summaries=[json.loads(row.split('|',2)[2])for row in s.splitlines()if '| one dive:' in row]
     require(len(summaries)==5 and all((v['original_wearer_marks'],v['broad_fives'],v['labels:a/aaaaa'],v['descending'],v['ascending'],v['ambiguous'])==(68,62,59,37,16,6) for v in summaries),'dive denominator')
     require([v['inside_other:descending']for v in summaries]==[11,12,12,12,12] and all(v['inside_other:ascending']==3 and v['inside_other:ambiguous']==2 for v in summaries),'precision sensitivity')
-    for args,expected in [([],(15,22,23)),(['--allow-other-overlaps'],(23,28,26))]:
+    for args,expected in [([],{0: 15, -8: 9, -7: 6, -6: 1, -5: 14, -4: 10, -3: 5, -2: 2, 2: 1, 3: 7, 4: 22, 5: 5, 6: 6, 7: 4, 8: 23}),(['--allow-other-overlaps'],{0: 23, -8: 12, -7: 7, -6: 1, -5: 16, -4: 17, -3: 5, -2: 3, 2: 3, 3: 10, 4: 28, 5: 7, 6: 8, 7: 5, 8: 26})]:
         lines=run('clock_shift',args).splitlines()
         counts=ast.literal_eval('{'+next(l.split('{',1)[1]for l in lines if l.startswith('offset seconds:')))
-        require((counts[0],counts[4],counts[8])==expected,'clock displacement did not reproduce')
+        require(counts==expected,'complete clock displacement table did not reproduce')
     s=run('two_adults',['--detail'],True);require('32 original excerpts; 14 disjoint sample-identical pairs' in s,'historical transfer')
     s=run('may_windows',can_fetch=True);require('forward all pairs 39 cue 3 control 4' in s and 'without-uncertain-B27 pairs 26 cue 2 control 1' in s,'May controls')
     s=run('receiver_motion_rivals',['--detail'],True)
