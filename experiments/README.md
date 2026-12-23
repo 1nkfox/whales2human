@@ -2010,6 +2010,19 @@ python3 -I experiments/paired_starts.py
 
 The script rotates outcomes cyclically within each recording, preserving their order. Expect **3/4 versus 0/15**, a mean of 0.98 among the four under rotation, and **3/8** at 300 ms. The rotation replay takes the acoustic analysis as input. A new interpretation of the tracks should preserve the original scoring alongside the proposed change.
 
+## T-1987 · Exact IPI-vector ties
+
+[Result](../theories/failed/ipi-vector-ties.md) · [Plan](w03-ipi-vector-plan.md) · [#1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) · [runner](w03-ipi-vector.py) · [independent checker](w03-ipi-vector-check.py).
+
+This is a table-dependence audit of reused S19A views, not a new W03 listener test. With the pinned S19A `retag.csv` staged outside the checkout as `$D/retag.csv`, run from the repository root:
+
+```sh
+python3 -I experiments/w03-ipi-vector.py --retag "$D/retag.csv"
+python3 -I experiments/w03-ipi-vector-check.py --retag "$D/retag.csv"
+```
+
+The source `Date` field is `dd-mm-yyyy`; 1 April 2015 is stored as `01-04-2015`. An initial ISO-date filter returned zero candidate edges and no score. After correcting the date parser, the frozen run found 26 reciprocal-unique same-coda matches and 25 same-count cyclic decoys. Exact full-vector ties were **0/25** in both groups; the independent checker agrees. Only one paired deployment was examined.
+
 The [lag check](w03-lag-plan.md) reads the same table without a cutoff:
 
 ```sh
