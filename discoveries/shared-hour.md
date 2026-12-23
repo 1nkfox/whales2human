@@ -1,4 +1,4 @@
-# NEW · What hunting whales share lasts an hour or two
+# T-2097 · What hunting whales share lasts an hour or two
 
 **Sperm whales that hunt near one seafloor recorder resemble each other in four ways: course, depth, click pace, and whether they are going down or up.** The likeness fades over some six hours and is gone after three days.
 
