@@ -38,3 +38,20 @@ Without a vote: both spacings below 3.4 ms (no grown males), each site.
 - Length in metres is uncertain by some 5 to 10%. We report milliseconds.
 - Why whales of one size hunt together. Families and groups of young males are well known.
 - That what remains of the common pace is food. It could also be anything else the whales share.
+
+## Outcome
+
+Written on 2026-12-23 after the [score](length-test.txt). The rules are unchanged since commit 144d23433. Afterwards only two wrong DOIs were corrected.
+The list of files of AMAR509 and AMAR504 was empty in our working folder, so their audio was fetched after the plan was frozen and before anything was scored.
+
+| Rule | Result | |
+| --- | --- | --- |
+| 1. Similar length | +0.29 (**-0.03** to 0.61), 0.15% of draws as high | **not confirmed**, one of two conditions met |
+| 2. Longer whales click more slowly | +0.3% (-1.8 to 3.0) per 10% of spacing | **not confirmed** |
+| 3. Length does not explain the whole likeness of pace | +0.37 (0.11 to 0.60) with length taken out, +0.39 before | **met** |
+| 4. At least 10 station-days | 46, 140 pairs | met |
+
+**Rule 3 is met, but weakly tested here.** Measured length told nothing about pace at these sites, so taking it out could change little. If only 20% of the spread in measured length were true, size could still carry the whole likeness. At Blake Escarpment that limit is 45%. We thought of this only after the score.
+
+The whales of the test are longer, middle spacing 4.05 ms against 3.07 ms at Blake Escarpment. Only 10 pairs have both spacings below 3.4 ms, so the line without grown males says nothing.
+By site, no vote: VAC +0.65 (0.30 to 0.84), SAV +0.14 (-0.37 to 0.80), JAX and WIL have few days ([checks](length-after.txt)).

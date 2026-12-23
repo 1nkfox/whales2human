@@ -3,7 +3,7 @@
 A hunting sperm whale clicks once every half second to second. **Whales heard at the same time keep a similar pace.** On a scale where 1 means always the same pace and 0 as different as whales of other days, they score **+0.49** in recordings kept for the tests (0.28 to 0.65), exactly as in the recordings where we found it.
 In company two whales typically differ by 10%, whales of different days by 18%.
 
-**The likeness lasts for hours, not days.** So the clicks of one whale tell roughly how another nearby will click, but this is a shared situation and **no evidence that they listen to each other**.
+**The likeness lasts for hours, not days. Body length, as far as the clicks show it, does not explain all of it.** So the clicks of one whale tell roughly how another nearby will click, but this is a shared situation and **no evidence that they listen to each other**.
 
 **One of three planned tests did not confirm it**, the first and main one, at Blake Escarpment. The other two, at four other sites, did.
 
@@ -38,11 +38,30 @@ All of this came after the scores. [Output](../experiments/adeon/pace-after.txt)
 
 ## Where it may come from
 
-- **Size.** In the Gulf of Mexico larger whales click more slowly ([Solsona-Berga et al. 2022](https://doi.org/10.1002/rse2.278)). Companies of young males and families of females would then differ. Inside families size did [not matter](../theories/failed/size-pace.md).
+- **Similar size.** [Tested](#is-it-size) under a plan of its own. Measured length does not explain all of it. Errors in that measure leave some room.
 - **The same food.** At Blake Escarpment whales within 75 m of depth of each other are most alike, +0.58 in 2018-2020 and +0.57 in 2017-2018. More than 200 m apart in depth it is +0.34 and +0.28. The usual pace at each depth is taken out. Size alone would not do this, unless whales of one size also keep to one depth.
 - **Listening.** Neighbours of the same moment tell a little more than whales heard 1 to 24 hours before (weight 0.37 and 0.31, both above 0). But whales did [not follow a neighbour's change of pace](../theories/failed/neighbour-clicks.md) when we tested it, though that test was blunt.
 
-We cannot separate these yet. Body length can be read from the pulses inside a click. That is the next step.
+Food and listening are not separated yet.
+
+## Is it size?
+
+In the Gulf of Mexico larger whales click more slowly ([Solsona-Berga et al. 2022](https://doi.org/10.1002/rse2.278)). Companies of young males and families of females would then differ in pace. Inside families size did [not matter](../theories/failed/size-pace.md).
+Each click is a series of pulses, and their spacing grows with the body ([Gordon 1991](https://doi.org/10.1111/j.1469-7998.1991.tb04807.x), [Growcott et al. 2011](https://doi.org/10.1121/1.3578455)). We read it from the same recordings where it was clear, and took from the pace all that a curve in length can take. [Plan](../experiments/adeon/length-plan.md), frozen before any length outside Blake Escarpment was computed.
+
+| | Blake Escarpment 2018-2020, looked at first | Other sites 2018-2020, planned test |
+| --- | --- | --- |
+| Pairs, station-days | 615 on 48 | 140 on 46 |
+| Likeness of pace | +0.44 (0.29 to 0.58) | +0.39 (0.13 to 0.60) |
+| **Likeness of pace, length taken out** | +0.31 (0.13 to 0.47) | **+0.37 (0.11 to 0.60), rule met** |
+| Likeness of length | +0.46 (0.28 to 0.63) | +0.29 (-0.03 to 0.61), **not confirmed** |
+| Click interval when the spacing is 10% longer | +2.2% (1.6 to 2.9) | +0.3% (-1.8 to 3.0), **not confirmed** |
+
+- At Blake Escarpment whales of one company are of similar length, and longer whales click more slowly. Neither was confirmed at the other sites, where most whales are longer (middle spacing 4.05 against 3.07 ms).
+- The spacing there does not go with a whale's angle, distance or depth, so it is no reflection from the sea floor.
+- **What an imperfect measure leaves open.** Errors in length make size look weaker than it is. Size could carry the whole likeness if no more than 45% of the spread in our measured length were true at Blake Escarpment, or 20% at the other sites. Two halves of a whale's clicks agree within 0.08 ms, but a wrong peak would repeat in both.
+- At the other sites measured length told almost nothing about pace. Taking it out could change little there, so that test alone is a weak trial of size.
+- The spacing is clear for 38% of the whales at Blake Escarpment. The others may differ.
 
 ## Weak points
 
@@ -54,4 +73,4 @@ We cannot separate these yet. Body length can be read from the pulses inside a c
 
 Anyone who tests whether one whale answers another by its click pace has to beat the common pace of the company first, as with [course](shared-course.md) and [depth](shared-depth.md).
 
-[Commands and tables](../experiments/README.md#shared-click-pace) · [Source](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
+[Commands and tables](../experiments/README.md#shared-click-pace) · [Checks of the length](../experiments/adeon/length-after.txt) · [Source](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
