@@ -13030,6 +13030,27 @@ of C's label, clearance in ms, two probabilities, two squared errors
 and an earlier outside click flag. Recount by averaging each error
 column within deployment, then averaging the five means.
 
+### Shared-opportunity audit (#1934)
+
+[Plan](thirdvoice-components-plan.md) · [result](thirdvoice-components.md).
+Using the same pinned S01 table and seven date prefixes, independently
+rebuild shared-call/history and overlapping-outcome-window components:
+
+```sh
+python -I experiments/thirdvoice_component_audit.py "$D/S01/sperm-whale-dialogues.csv"
+python -I experiments/thirdvoice_component_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Both should report 188 scored nodes, 26 components, 19 mixed components,
+and an equal-component difference of +0.106467217 against the pooled
++0.154220779. The separate source-level checker must agree on each mixed
+component difference and all leave-one-component-out values. Post-score
+checks: 13 Mar 2 components average +0.170990548, the other six −0.033333333;
+the median component difference is 0; dropping the two +100 pp 1-vs-1
+components leaves +0.001345713; the MH size-weighted difference is
++0.161621344. These are sensitivity diagnostics, not part of the frozen
+verdict. 22 of 26 components contain multiple outcome nodes.
+
 ## Three-minute returns
 
 [T-53](../theories/failed/resurfacing.md) uses the original

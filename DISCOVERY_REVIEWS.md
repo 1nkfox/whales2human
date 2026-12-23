@@ -58,6 +58,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856). No discovery changed and the progress bar is unchanged. [A heartbeat in the tags of killer whales](theories/failed/orca-heart.md): no claim. The planned chance level was invalid, and tags off the whale show the rhythm too. No call between whales involved.*
 
+*Reviewed 2026-12-23 in [#1934](https://github.com/DenisSergeevitch/whales2human/pull/1934), @SeiOkami. No discovery changed. The [T-51 shared-opportunity audit](experiments/thirdvoice-components.md) retains its planned sign under equal component weighting and all deletions, but post-score sensitivities show 13/19 mixed components from 2 March averaging +17.10 pp vs −3.33 pp for the other six; two +100 pp 1-vs-1 components leave only +0.13 pp when removed. This does not isolate shared-call duplication or change the failed forecast.*
+
 2026-12-23 · @weals-theater · [#1898](https://github.com/DenisSergeevitch/whales2human/pull/1898) · No discovery changed. [On later dates the other opening failed to beat a recent-history forecast](theories/failed/later-returns.md). The forecast missed its predeclared margin against recent history on later dates.
 
 *Reviewed 2026-12-23 in [#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838). No discovery changed and the progress bar is unchanged. [Hunting whales roll over by the left side](theories/current/left-roll.md): planned test passed on 18 whales of one island. Movement, no call involved.*
