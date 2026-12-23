@@ -13957,6 +13957,21 @@ python3 -s -E experiments/lead_placebo_interval_check.py "$D" --tau 0.3 --procs 
 
 The first program uses `lead_placebo.py` to build the silences and stops unless it finds the published 1.57, 1.12 to 2.19 and 1.06 to 2.31. Expect `replacement range: whale jackknife, t, 1.0243 to 2.3937`, `spread used: 0.3` and `VERDICT on directional: FRAGILE (largest calibrated p 0.0555)`. Seeds are fixed. No manual steps.
 
+## Two ranges close to 1
+
+[Result](../theories/current/one-whale-ranges.md) · [plan](one-whale-ranges-plan.md) · [first program](one_whale_ranges.py), [output](one-whale-ranges.txt) · [second program](one_whale_ranges_check.py), [output](one-whale-ranges-check.txt). Inputs in `$D` as for [the own-cycle shortage](#own-cycle-shortage). Python 3.12 and numpy 2.3.5.
+
+```sh
+python3 -s -E experiments/one_whale_ranges.py "$D" T-465 --ranges           # 2 s, the ranges alone
+python3 -s -E experiments/one_whale_ranges.py "$D" T-548 --ranges           # 3 s
+python3 -s -E experiments/one_whale_ranges.py "$D" T-465 --procs 5          # with 2,000 studies per world, minutes
+python3 -s -E experiments/one_whale_ranges.py "$D" T-548 --procs 5
+python3 -s -E experiments/one_whale_ranges.py "$D" T-548 --null --studies 1000 --drop 2015-03-02
+python3 -s -E experiments/one_whale_ranges_check.py "$D" T-548 --days --tau 0.6    # the same with T-465 --tau 0
+```
+
+The first program builds its cases with `own_cycle.py` and `join_cycle.py` and stops unless it finds the published ratios and ranges. Expect `replacement range: wearer jackknife, t, 0.5967 to 1.0220, INCLUDES 1` for T-465 and `date jackknife, t, 0.9651 to 3.8329, INCLUDES 1` for T-548.
+
 ## May wearer joining
 
 [T-737](../theories/current/may-wearer-join.md) · [plan](may-wearer-join-plan.md). Inputs: the 27 launch [S04](../SOURCES.md#s04-may-recordings) worksheets in `$D/S04` (checked against [inputs.sha256](inputs.sha256); sw140b 19, 21 and 26 are not used). The date check also needs [S01](../SOURCES.md#s01-dominica-dialogues) `$D/S01/DominicaCodas.csv` and [S19A](../SOURCES.md#s19a-retagged-deployment) `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv`. Both are hash-checked in the scripts and used only for the day-of-year date check. Both scripts need `xlrd==2.0.2` and otherwise use only the standard library. Tested with Python 3.12.
@@ -44330,6 +44345,44 @@ python3 -I experiments/form_profile_transfer_check.py --input "$F" > "$D/form-pr
 ```
 
 Expected: 22,793 retained rows; 76 target cells/dates in 9 areas; delta `+1.378443` nats/coda (date-bootstrap 95% `1.196097` to `1.567013`); 72/76 dates favor same-clan cross-area profiles. The independent output should match these values and independently reconstruct the delta from weighted per-form contributions.
+
+## W01 previous-coda template against the counting rival
+
+[Result](../theories/current/w01-previous-template.md) · [Plan](w01-previous-template-plan.md) (committed before any fit).
+Inputs: [S01](../SOURCES.md#s01-dominica-dialogues) `sperm-whale-dialogues.csv`
+and [S02](../SOURCES.md#s02-pacific-codas) `pacific_coda_data.csv` v2, checked
+against `inputs.sha256` by `closing.py`. Python 3.10+ with NumPy; the checker
+also needs SciPy. No manual steps. S02 row order is taken as recording order
+(an assumption; S02 has no times).
+```sh
+python3 -I experiments/w01_previous_template.py --dominica "$S01" --pacific "$S02"
+python3 -I experiments/w01_previous_template_check.py "$S01" "$S02" 50
+python3 -I experiments/w01_previous_template_diag.py --dominica "$S01" --pacific "$S02"   # post hoc
+python3 -I experiments/w01_previous_template_check.py "$S01" "$S02" 50 --extra             # post hoc, after review
+python3 -I experiments/w01_previous_template_review.py --dominica "$S01" --pacific "$S02" # post hoc, after independent review
+```
+The `--extra` run (added after review) also recomputes P0, W, PW, R3 and P3,
+the template-state table, dates won and lost (26/30, 25/31) and the 1989
+split (+0.13492 and +0.11926; without 1989 −0.02347 and +0.02587).
+The scorer takes about a minute with 200 placebo draws (`--placebo 0` skips
+them). Expect 115 Dominica and 354 Pacific codas, R2 3.00358 and P 2.89003
+(gain +0.11355, year interval −0.17102 to +0.53163) in A, R2 2.59794 and P
+2.45512 (gain +0.14282, −0.00955 to +0.44503) in B, placebo shares 0.035 and
+0.165, and `INCONCLUSIVE`. The checker prints the same losses and gains to five
+decimals, its own year intervals (−0.17358 to +0.53367, −0.00970 to +0.45172),
+placebo shares 0.040 and 0.180 from 50 draws, and `INCONCLUSIVE`. The diagnostic
+shows 1989 contributing +0.1349 (A) and +0.1193 (B) to the gains.
+The last command (post hoc, after the independent review) runs in seconds and
+matches the saved [output](w01-previous-template-review-output.txt). Expect the
+largest coda shares +0.0433 (1987-03-09, template features all zero), +0.0409
+and +0.0345 in A and +0.0773, +0.0325 and +0.0321 in B, leaving −0.00512 and
++0.00092 when set to zero. In S01, 19 of 103 previous codas end after the
+current coda starts, and 151 of 804 forecast clicks (0 of 230 rhythm-matched)
+come before the previous coda ends. Split A gives +0.11264 with the latest coda
+that had ended and +0.11355 with none. The probe recount gives 23,284 of 23,980
+`coda_number` steps of +1, 7,914 same-type neighbours (4,459 in random order),
+17,872 nondecreasing click counts (16,496), 75/75/83 dates not increasing / not
+contiguous / either, and 24 of 56 test dates with one or two codas.
 
 ## No reply within 3 s and the listener's turn
 
