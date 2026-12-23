@@ -44,3 +44,10 @@ exclude each in turn, reranking the surviving global list at the surviving
 budget. Require strictly more primary episodes than both equal-volume
 rankings overall and under every deletion. A tie fails. No threshold
 change or assertion of source identity.
+
+## Before scoring, descriptive random review
+
+Also compute the expected number of recovered episodes under uniform
+sampling without replacement at the fixed per-segment quotas and the
+global cap. Sum one minus the hypergeometric probability of zero hits
+for each episode. This is a review baseline, not a significance test.
