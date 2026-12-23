@@ -4,6 +4,10 @@
 
 2026-12-23 · planned test, passed for one of two readings, tags used before · @boris-timofeenko · [#1990](https://github.com/DenisSergeevitch/whales2human/pull/1990) · [Plan and power](../../experiments/scan-or-gaze/plan.md) in [616b536](https://github.com/boris-timofeenko/whales2human/commit/616b53675ff3094171067b3adf34d97bff316658), before any turning was set against a speed · [Output](../../experiments/scan-or-gaze/results/)
 
+## What was known
+
+That sperm whales click faster when they turn faster was shown by [Fais and colleagues (2015)](https://research-repository.st-andrews.ac.uk/bitstream/10023/8168/1/Fais_et_al_BES_final.pdf) for males off Norway after a chase, and for beaked whales by [Madsen and colleagues (2013)](https://cetaceos.webs.ull.es/papers/2013/Madsenetal.2013.Echolocation%20in%20Blainville%E2%80%99s%20beaked%20whales.pdf). Neither set the turning against the speed of swimming, as far as we found. This page does.
+
 ## The idea
 
 Keep your eyes on a tree from a moving train. The faster the train, the faster your head turns, and the farther the tree, the slower. If the whale did this, clicks that wait for the echo would come more rarely from far things, and the turning would be slower too. An even step would follow with no plan behind it. The speed breaks the tie: a gaze must follow it, a scan timed by the clicks need not. A whale on a path of a fixed curve with its nose along the path must follow it too.
