@@ -296,8 +296,13 @@ def plant(outs):
 
 
 # ------------------------------------------------------------------ from the audio
+FOLDER = dict(AMAR511="aeon1/aeon_aeon1_amar511", AMAR700="aeon1-nec/aeon_aeon1-nec_amar700", AMAR370="aeon1-nec/aeon_aeon1-nec_amar370")
+
+
 def clicks(a):
-    name, target = a
+    recording, target = a
+    amar = recording.split(".")[0]
+    name = f"aeon/audio/{FOLDER[amar]}.1-2-3-4.16000/audio/{recording}.{'wav' if amar == 'AMAR511' else 'flac'}"
     if not target.exists():
         x = lander.load(name)
         silent, nf = lander.quiet(x, lander.SOS)
@@ -313,7 +318,7 @@ if __name__ == "__main__":
     if what == "clicks":
         (Path(a[1]) / "clicks").mkdir(parents=True, exist_ok=True)
         with Pool(4) as p:
-            p.map(clicks, [(r["file"], Path(a[1]) / "clicks" / (r["recording"] + ".npz")) for r in csv.DictReader(open(a[0]))], chunksize=4)
+            p.map(clicks, [(r["recording"], Path(a[1]) / "clicks" / (r["recording"] + ".npz")) for r in csv.DictReader(open(a[0]))], chunksize=4)
     elif what in ("table", "false"):
         table(a[0], a[1], a[2] if what == "table" else None, what == "false")
     else:

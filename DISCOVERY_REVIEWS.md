@@ -1389,6 +1389,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#740](https://github.com/DenisSergeevitch/whales2human/pull/740). No discovery changed. [T-737 Order of starts](theories/current/onset-direction.md) reproduced the positive timing association in [#737](https://github.com/DenisSergeevitch/whales2human/pull/737). On 812 identical targets the preference for an earlier over a later onset reversed when we restricted the comparison moments. Both designs use retrospective labels.*
 
+*Reviewed 2026-12-23 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/slow-click-listeners). **One finding added**: [hunting whales go on hunting when another whale begins to make slow clicks](discoveries/slow-click-listeners.md). First test with hundreds of cases, frozen on one year and held on two others. It limits what slow clicks can do to a listener within a minute and shows no listener that uses them, so the progress bar is unchanged.*
+
 *Reviewed 2026-12-22 in [#1113](https://github.com/DenisSergeevitch/whales2human/pull/1113). No discovery changed. [T02 · Hidden starter](theories/failed/hidden-starter.md) by @eugeneasib. The timing contrast assigned direction to all 200 shared-drive panels.*
 
 *Reviewed 2026-12-21 in [#742](https://github.com/DenisSergeevitch/whales2human/pull/742). No discovery changed. [Binary feeding flags](theories/failed/buzz-cap.md) bound possible event counts on one wearer per deployment. T-95's uncapped compatibility stands. Two simulated clocks on earlier annotations missed the half-recovery target. A post hoc check on one Azores tag varied with the grid origin.*
