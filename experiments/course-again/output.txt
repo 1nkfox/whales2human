@@ -72,3 +72,51 @@ weights [ 0.94 -0.25] sum 0.69
   change of direction only, length one          20-300 km: -0.077, p 0.8806, 181 pair-hours
   change of speed only                          0-5 km: +0.711, p 0.0001, 187 pair-hours
   change of speed only                          20-300 km: -0.047, p 0.7068, 181 pair-hours
+
+$ forecast.py S06 --old   (after the score)
+own past alone: last 10, 30, 90 min [0.409 0.349 0.032]
+own past: last 10, 30, 90 min [0.375 0.26  0.026]
+companion: last 10, 30, 90 min [ 0.095  0.103 -0.026]
+  15_061, weights from the other dates: error less by +3.0%; with the companion's course of another time -1.2% (to +5.5%), p 0.1525; by date {'15_061': '+3.0%'}, 130 forecasts
+  15_078, weights from the other dates: error less by -9.9%; with the companion's course of another time -14.6% (to -7.8%), p 0.1390; by date {'15_078': '-9.9%'}, 294 forecasts
+  15_090, weights from the other dates: error less by +5.9%; with the companion's course of another time +6.7% (to +9.2%), p 0.7160; by date {'15_090': '+5.9%'}, 202 forecasts
+  15_091, weights from the other dates: error less by +6.4%; with the companion's course of another time +1.9% (to +5.9%), p 0.0345; by date {'15_091': '+6.4%'}, 182 forecasts
+  mean of the dates +1.3%
+
+$ forecast.py S06 --plan   (after the score)
+{'106b for 106a': 52, '106a for 106b': 52, '114b for 114a': 70, '114a for 114b': 70, '100b for 100a': 53, '100a for 100b': 53}
+companions of other dates, 0 times the frozen weights planted: yes in 0%, gain -24.3%
+companions of other dates, 0.5 times the frozen weights planted: yes in 1%, gain -14.4%
+companions of other dates, 1 times the frozen weights planted: yes in 28%, gain -3.9%
+companions of other dates, 1.5 times the frozen weights planted: yes in 86%, gain +4.6%
+companions of other dates, 2 times the frozen weights planted: yes in 100%, gain +12.1%
+
+$ forecast.py S06    (after the score)
+three new dates: error less by +6.8%; with the companion's course of another time -10.2% (to -2.4%), p 0.0001; by date {'14_106': '+9.8%', '14_114': '+6.8%', '15_100': '+3.8%'}, 350 forecasts
+-> it helps
+  106b for 106a: error less by +3.0%; with the companion's course of another time -17.4% (to +10.1%), p 0.1380; by date {'14_106': '+3.0%'}, 52 forecasts
+  106a for 106b: error less by +16.4%; with the companion's course of another time -23.4% (to +8.7%), p 0.0005; by date {'14_106': '+16.4%'}, 52 forecasts
+  114b for 114a: error less by +2.5%; with the companion's course of another time -12.8% (to +7.4%), p 0.0845; by date {'14_114': '+2.5%'}, 70 forecasts
+  114a for 114b: error less by +10.1%; with the companion's course of another time -5.0% (to +6.5%), p 0.0085; by date {'14_114': '+10.1%'}, 70 forecasts
+  100b for 100a: error less by +7.3%; with the companion's course of another time +2.0% (to +8.1%), p 0.0640; by date {'15_100': '+7.3%'}, 53 forecasts
+  100a for 100b: error less by +0.3%; with the companion's course of another time -4.6% (to +9.0%), p 0.2540; by date {'15_100': '+0.3%'}, 53 forecasts
+
+$ forecast.py S06 --mag   (after the score)
+three new dates: error less by -0.6%; with the companion's course of another time -13.0% (to -6.8%), p 0.0003; by date {'14_106': '+7.0%', '14_114': '-12.5%', '15_100': '+3.8%'}, 350 forecasts
+-> not shown to help
+  106b for 106a: error less by +2.4%; with the companion's course of another time -22.2% (to -6.2%), p 0.0005; by date {'14_106': '+2.4%'}, 52 forecasts
+  106a for 106b: error less by +11.6%; with the companion's course of another time -15.8% (to +9.6%), p 0.0360; by date {'14_106': '+11.6%'}, 52 forecasts
+  114b for 114a: error less by -13.2%; with the companion's course of another time -25.3% (to -17.3%), p 0.0005; by date {'14_114': '-13.2%'}, 70 forecasts
+  114a for 114b: error less by -12.0%; with the companion's course of another time -13.1% (to -3.2%), p 0.4895; by date {'14_114': '-12.0%'}, 70 forecasts
+  100b for 100a: error less by +7.3%; with the companion's course of another time +2.0% (to +8.1%), p 0.0640; by date {'15_100': '+7.3%'}, 53 forecasts
+  100a for 100b: error less by +0.3%; with the companion's course of another time -4.6% (to +9.0%), p 0.2540; by date {'15_100': '+0.3%'}, 53 forecasts
+
+$ forecast.py S06 --all   (after the score)
+  14_106: error less by +10.3%; with the companion's course of another time -32.8% (to -4.3%), p 0.0065; by date {'14_106': '+10.3%'}, 104 forecasts
+  14_114: error less by +7.5%; with the companion's course of another time -12.1% (to -0.8%), p 0.0055; by date {'14_114': '+7.5%'}, 140 forecasts
+  15_061: error less by +3.9%; with the companion's course of another time -4.9% (to +6.1%), p 0.0990; by date {'15_061': '+3.9%'}, 130 forecasts
+  15_078: error less by -13.5%; with the companion's course of another time -19.3% (to -11.3%), p 0.1170; by date {'15_078': '-13.5%'}, 294 forecasts
+  15_090: error less by +6.6%; with the companion's course of another time +6.1% (to +9.5%), p 0.4065; by date {'15_090': '+6.6%'}, 202 forecasts
+  15_091: error less by +7.5%; with the companion's course of another time -0.8% (to +5.7%), p 0.0275; by date {'15_091': '+7.5%'}, 182 forecasts
+  15_100: error less by +4.2%; with the companion's course of another time -2.6% (to +7.2%), p 0.1715; by date {'15_100': '+4.2%'}, 106 forecasts
+  mean of the seven dates +3.8% (-3.6 to +11.1)

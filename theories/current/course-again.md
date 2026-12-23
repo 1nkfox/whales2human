@@ -47,7 +47,7 @@ All of this was chosen after the score, except the second program.
 ## What this means for the question of the project
 
 - **One of the few things about pairs here that held on dates it was not found on.** It is about swimming together. It says nothing about who leads or whether they listen.
-- A forecast of a whale's course gains from knowing the companion's course now. A test of sounds has to beat that.
+- **Does the companion's course now help to forecast a whale's next ten minutes?** Perhaps. This is another question than agreement at one time, and [forecast.py](../../experiments/course-again/forecast.py) asked it after the score, without a public plan. Weights were fixed on the old pairs. On the three new dates the companion takes 6.8% off the error left by the whale's own last 10, 30 and 90 minutes (+9.8, +6.8 and +3.8%). Its course at another time of the day adds 10% of error, p = .0001. But over all seven dates, each forecast from the other six, it is **+3.8% (−3.6 to +11.1)**, with −13.5% on 19 March 2015. With the magnetometer blamed the new dates give −0.6%. So it is a lead, and not yet a forecast that a test of sounds would have to beat.
 
 ## Limits
 
