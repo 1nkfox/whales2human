@@ -118,5 +118,5 @@ if __name__ == "__main__":
     print(f"\nFirst coda at 40 m or deeper: {len(was)}. Slower than the silent neighbours down to that coda: {was.sum()}. "
           f"Slower below 200 m: {then[was].sum()} of {was.sum()} of these and {then[~was].sum()} of {(~was).sum()} of the others.")
     print()
-    for day in sorted({d.whale[:7] for d in fine}):
-        show(f"Without {day[2:]}", [d for d in fine if d.whale[:7] != day])
+    for day in sorted({d.whale[:8] for d in fine}):
+        show(f"Without {day[2:]}", [d for d in fine if d.whale[:8] != day])

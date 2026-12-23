@@ -3,6 +3,8 @@
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Pushed before any Azores coda was set beside the speed of its own descent. The question, the rules and the programs are by Claude Code (Opus 5.6).
 
 > **Result, added after scoring.** Not held: 9 of 17 slower, mean change −0.5%, p .44. A second program from this text gives the same. See the [result page](../../theories/failed/coda-then-slower.md). The text below is unchanged.
+>
+> **Correction, 23 December, after scoring.** The row "Without any one date" in the Dominica table left out blocks of ten days. By single dates: 25 to 31 descents, 22 to 27 slower, by 11.2 to 14.4%, .0005 or less. The rules of the Dominica count that this text lacks are on the result page.
 
 ## Question
 
