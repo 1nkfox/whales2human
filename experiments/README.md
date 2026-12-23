@@ -281,6 +281,17 @@ coded missing pulse values occur in three other rows. Check wearer IDs
 against [Table 1](../SOURCES.md#s-t18-tag-wearers) manually. All data
 files are hash-checked. No audio files or new annotation required.
 
+## T-1878 · Do impulses repeat at a fixed fraction of a recorder second?
+
+[Result and input versions](../theories/failed/buoy-second.md) · [Plan](buoy-second/plan.md) · [Analysis](buoy-second/run.py) · [Check](buoy-second/check.py)
+
+Neither the five dates at flagged stations nor the five comparison dates met the fixed-phase screen. The best flagged recording put 7 of 120 later peaks in its predicted window, against 4 on a drifting clock and a requirement of 24. Use the external paths in the report.
+
+```sh
+python3 -I experiments/buoy-second/run.py "$FLAC"
+python3 -I experiments/buoy-second/check.py "$FLAC"
+```
+
 ## T02 Opening changes
 
 [Report](../theories/failed/role-delta.md) · [Plan and audit](role_delta/PLAN.md) · [#1771](https://github.com/DenisSergeevitch/whales2human/pull/1771)
