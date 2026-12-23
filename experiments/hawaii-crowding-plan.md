@@ -21,3 +21,7 @@ A differential crowding penalty is supported descriptively only if the primary i
 ## Replay
 
 After the Draft is opened, implement the aggregate-only scorer with assertions that `whole + changed + other_run <= hidden`, preserve leftover/lost counts as `hidden - whole - changed - other_run`, and verify per-row status partition in `hide()` / `write_planted()` in the pinned generator. Exact commands: `python -I experiments/hawaii_crowding.py --self-test`; `python -I experiments/hawaii_crowding.py --score`; independent check: `python -I experiments/hawaii_crowding_recount.py`. Expected input version is repository base `9b36b8795455466e849256a180491bbad66f1998`; no downloaded inputs. Do not calculate the comparison before clearance.
+
+## Planting-level correction, 2026-12-24
+
+The original provenance paragraph above gives the real-transplant range for both classes. The parent [Hawaii coda plan](hawaii-codas-plan.md) and [generator](hawaii_codas_quality.py) specify 6–24 dB for real-path transplants. Made codas use 9–22 dB via `plant()` in [array_codas.py](array_codas.py). The shared 21-dB bin therefore covers 21–22 dB for made and 21–24 dB for real. The 6-dB bin contains real transplants only. Matching on the bin label leaves different level support in the 21-dB bin. This correction was made after scoring. The frozen comparison still uses its four prespecified bins. The [result page](../theories/current/hawaii-crowding.md#result) reports a separate sensitivity excluding the 21-dB bin.
