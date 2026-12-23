@@ -10,4 +10,3 @@ Commands from the worktree root:
 python -I experiments/close-start-precision/score.py ../private/sperm-whale-dialogues.csv
 python -I experiments/close-start-precision/check.py ../private/sperm-whale-dialogues.csv
 ```
-

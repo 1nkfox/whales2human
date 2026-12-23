@@ -56,4 +56,3 @@ for ms in (0,.1,1,2,5,10,20,50):
   else:z[2]+=int(j);z[3]+=1
  ds=[(v[0]/v[1]-v[2]/v[3]) for v in g.values() if v[1] and v[3]]
  print('q_ms',ms,'mean_pp',round(sum(ds)/len(ds)*100,5),'ties',ties,'reversals',rev,'date_counts',dict((d,tuple(v)) for d,v in sorted(g.items())))
-
