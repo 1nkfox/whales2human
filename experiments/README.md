@@ -811,6 +811,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1767 · A late click before a pause](late-click/README.md)
 
+[T-1829 · The beat of resting whales after they turn head up](heart-turn/README.md)
+
 [T-1817 · Jolts of sleeping whales](dreams/README.md)
 
 [T-1762 · Rhythms of three oceans](rhythm-universals/README.md)
