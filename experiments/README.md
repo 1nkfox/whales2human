@@ -1979,6 +1979,9 @@ python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
 
 ## Paired starts
 
+The [prior-history audit](w03-history-audit/README.md) replays W03 under S01
+and S19A boundaries, using the same 13 tagged anchors and a native replay.
+
 For the [250 ms comparison](../discoveries/paired-starts.md#what-does-the-second-start-add-at-250-ms),
 run `python3 -I experiments/w03_landmark.py` from the root. Expect 3, 1, 1 and 0
 errors for always no, A waiting, B started and both. No date has both B
