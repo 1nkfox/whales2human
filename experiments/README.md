@@ -431,6 +431,10 @@ target on A, optionally fourth and target on B, switch count, observed
 speed, rival, augmented, carry, zero, previous and next rotations.
 Row numbers count the header as 1. Keep the case file private.
 
+## T02 · Relative pace across types
+
+[Plan](relative-role/plan.md) · [Replay and report](../theories/failed/relative-role.md#replay). Expect 12 switched and 73 unchanged forecasts.
+
 ## Seven early and seven late clicks
 
 [T02 report](../theories/failed/seven-repetition.md) · [First plan](seven-repetition-plan.md) · [Channel checks](seven-control-plan.md) · [Spectral choices](seven-shape-plan.md) · [Delay audit](seven-delay.md) · [Geometry](seven-geometry.md)
