@@ -1,7 +1,8 @@
 """Do saved Monterey click times hold coda-like groups? Then the same search with real coda rhythms planted.
 usage: python3 codas.py monterey_clicks.parquet sperm-whale-dialogues.csv"""
 import sys,numpy as np,pandas as pd
-d=pd.read_parquet(sys.argv[1]); g=np.random.default_rng(0)
+d=pd.read_parquet(sys.argv[1]); d=d[d.start_s==60]   # without the five trial windows, see search.py
+g=np.random.default_rng(0)
 def groups(t):   # joined by gaps up to 600 ms, 4-20 clicks, 600 ms clear on both sides, middle gap 80-400 ms
     return sum(4<=len(x)<=20 and x[0]>.6 and x[-1]<59.4 and .08<=np.median(np.diff(x))<=.4 for x in np.split(t,np.flatnonzero(np.diff(t)>.6)+1))
 def look(t,n=10):

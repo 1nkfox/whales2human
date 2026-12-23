@@ -768,7 +768,6 @@ band,year,s3_bucket,source_file,start_s,sample_rate_hz,sample_offset,clicks,ping
 4-49,2022,pacific-sound-256khz-2022,11/MARS_20221125_040455.wav,60.0,256000,15360000,6,49,0,0.0,0,False,False
 4-49,2022,pacific-sound-256khz-2022,11/MARS_20221127_120455.wav,60.0,256000,15360000,6,68,0,0.0,0,False,False
 4-49,2022,pacific-sound-256khz-2022,11/MARS_20221130_200455.wav,60.0,256000,15360000,7,48,0,0.0,0,False,False
-4-49,2022,pacific-sound-256khz-2022,11/MARS_20221130_211455.wav,7.0,256000,1792000,32,48,0,0.0,0,False,False
 4-49,2022,pacific-sound-256khz-2022,12/MARS_20221201_000455.wav,60.0,256000,15360000,6,58,0,0.0,0,False,False
 4-49,2022,pacific-sound-256khz-2022,12/MARS_20221222_120208.wav,60.0,256000,15360000,4,87,1,1.0,1,False,False
 4-49,2022,pacific-sound-256khz-2022,12/MARS_20221223_080208.wav,60.0,256000,15360000,5,57,0,0.0,0,False,False

@@ -8,6 +8,13 @@ A 60 s window is flagged by:
 
 Usage:
   python3 experiments/monterey-codas/search.py <monterey_clicks.parquet> <sperm-whale-dialogues.csv>
+  python3 experiments/monterey-codas/search.py experiments/monterey-codas/click_times_4_49.csv <sperm-whale-dialogues.csv>
+
+The second form needs no download: the committed click times give the same 4-49 numbers. Every band has its own
+random seed, so a band does not depend on the others.
+
+Five trial windows from `mars_scan.py --trial` are in the published table. They are not the first file of their
+slot at 60 s, so they are left out here. Every regular window starts at 60 s and no trial window in the table does.
 """
 import sys
 import numpy as np
@@ -16,7 +23,14 @@ import pandas as pd
 N_REAL_SHUF = 50
 N_PLANT_SHUF = 20
 
-d = pd.read_parquet(sys.argv[1])
+if sys.argv[1].endswith(".csv"):
+    d = pd.read_csv(sys.argv[1])
+    d["click_times_s"] = [np.array(x.split(), float) / 1000 for x in d.click_times_ms]
+else:
+    d = pd.read_parquet(sys.argv[1])
+    print("trial windows left out:", int((d.start_s != 60).sum()))
+    d["click_times_s"] = [np.round(np.asarray(x, float), 3) for x in d.click_times_s]
+d = d[d.start_s == 60].reset_index(drop=True)
 c = pd.read_csv(sys.argv[2])
 g = np.random.default_rng(0)
 
@@ -71,11 +85,14 @@ def plant(t, k):
     return np.sort(np.r_[t, np.concatenate([a + np.r_[0, np.cumsum(PL[g.integers(len(PL))])] for a in s])])
 
 
-for name, q in (
+for band, (name, q) in enumerate((
     ("0-3 clicks", d[d.clicks < 4]),
     ("4-49 clicks", d[d.clicks.between(4, 49)]),
     ("50-399 clicks", d[d.clicks.between(50, 399)]),
-):
+)):
+    if q.empty:
+        continue
+    g = np.random.default_rng([0, band])
     print(f"=== {name} (n={len(q)}) ===")
     if len(q) < 5000:
         T_all = [np.asarray(t, float) for t in q.click_times_s]
