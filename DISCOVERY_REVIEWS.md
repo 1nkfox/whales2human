@@ -1,7 +1,5 @@
 # Discovery review history
 
-*Reviewed 2026-12-23 in [#2048](https://github.com/DenisSergeevitch/whales2human/pull/2048) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. In [T-2048](theories/failed/rareform-effort.md), within-Unit type richness remains positively associated with catalogue count after exact effort rarefaction (median Spearman +0.834 raw, +0.206 rarefied; all whole-date omissions remain positive). This is reused catalogue structure, not evidence of meaning. Candidate interval matches do not establish duplicate recorder views because S01 lacks `REC` and onset times.*
-
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
@@ -14,6 +12,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @weals-theater · [#1904](https://github.com/DenisSergeevitch/whales2human/pull/1904) · No discovery changed. [Pitch peaked in one of four Azores double intervals and three controls](theories/current/azores-beat.md). The separate encounter supplied four pitch comparisons and no three-axis acceleration.
 
 *Reviewed 2026-12-23 in [#184](https://github.com/DenisSergeevitch/whales2human/pull/184). The [length split](discoveries/closing-ceiling.md) of the W01 matched rows uses the final annotated length, which is unknown at forecast time: Pacific ≤11-click forecasts give 105/105 vs 89.83 and ≥12-click forecasts 18/24 vs 15.33. Grouped by trigger click, which is known at forecast time, Pacific forecasts at clicks 9–11 give 109/112 vs 95.83 and at click 12 or later 14/17 vs 9.33. The restricted Pacific long-coda estimate is inconclusive. Dominica development rows give 3/3 vs 2.67 at clicks 9–11 and 49/51 vs 30.00 at click 12 or later. Birth rows give 1/2 vs 0.00 and 71/74 vs 42.17. Annotation effects and a regional difference remain open. Launch counts unchanged.*
+
+*Reviewed 2026-12-23 in [#2048](https://github.com/DenisSergeevitch/whales2human/pull/2048) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. In [T-2048](theories/failed/rareform-effort.md), within-Unit type richness remains positively associated with catalogue count after exact effort rarefaction (median Spearman +0.834 raw, +0.206 rarefied; all whole-date omissions remain positive). This is reused catalogue structure, not evidence of meaning. Candidate interval matches do not establish duplicate recorder views because S01 lacks `REC` and onset times.*
 
 2026-12-23 · @weals-theater · [#1903](https://github.com/DenisSergeevitch/whales2human/pull/1903) · No discovery changed. [Recorded alignment gave steadier dip on seven of eight Pacific dates](theories/current/northeast-dip.md). The shallow test concerns sensor alignment on killer whales. Only one date qualified at depth.
 
