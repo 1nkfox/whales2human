@@ -37,3 +37,16 @@ including after deleting each 2005 test date from evaluation while
 both target labels remain. Show date and name counts, omissions, every
 alternative grouping and the no-group baseline. No model selection or
 inference about independent caller localization or listener behavior.
+
+## 2026-12-23 after observing one masked issue
+
+With only two labels left, the .05 cutoff may be below the smallest
+attainable negative rank. Print minimum ranks and acceptance counts
+per winner after removing 5560 and 5561 together. Recount paired
+targets and the two same-size deletion controls with the same member
+gate and (a) rank no greater than the larger of the original cutoff
+and the minimum attainable for the winner, (b) unadjusted .10, and
+(c) no negative gate. For each rule report known 5703/5727 retained
+performance in the exact same reduced gallery. Also count full-roster
+exact errors and natural absence calls by proposed name. No changes
+to the primary analysis. No threshold selection.
