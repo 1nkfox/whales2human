@@ -76,7 +76,7 @@ Chosen after the first score, in [after.py](../../experiments/towards-buzz/after
 - **Forecast learned from the listener's other hunts only.** The planned one had seen the tested minutes. This gives +1.58 m, p .070.
 - **Other limits for a buzz.** Gaps under 0.05 s: +1.85 m, p .069. Under 0.2 s: +1.63 m, p .052, and .050 against the minute before. The closest any variant with all dates comes.
 - **Clocks.** Moving each later tag by −20 s changes little (+1.24 m). By +20 s leaves +0.16 m. The clocks rest on earlier work here, not on this test.
-- **Recount.** [recount.py](../../experiments/towards-buzz/recount.py), written from the plan before the score was seen, shares no code with the scorer. Same 823 buzzes, +1.26 m, p .124. On the other dates the same 484 buzzes, −1.69 m, p .917. The same agent wrote both.
+- **Recount.** [recount.py](../../experiments/towards-buzz/recount.py), written from the plan before the score was seen, shares no code with the scorer. Same 823 buzzes, +1.26 m, p .124. On the other dates the same 484 buzzes, −1.69 m, p .917. The same agent wrote both. The recount takes the recovered clocks as given, so it does not check them. The fit to 1 or 2 cm does.
 
 ## What this does not say
 
