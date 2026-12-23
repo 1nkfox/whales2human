@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in PR pending (@rskvazh). No discovery changed and the progress bar is unchanged. [ADEON `375–512 kHz` demography and within-encounter size coherence](theories/current/adeon-wideband-ipi.md): characterizes body-size (`IPI`) structure across `138` blind ADEON station-days (`H1`, `H2b`, `H3a` passed; `H2a` mixed; `H3b` null; `H4` underpowered) from an unused HF channel paired with published `8–16 kHz` track tables. Not a listener-response claim, so the discovery table and progress bar stay unchanged.*
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*

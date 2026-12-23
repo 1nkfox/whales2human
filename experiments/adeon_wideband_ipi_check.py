@@ -303,6 +303,8 @@ def _load_coord() -> dict[str, dict]:
             out[r["station_day"]]["course_weight"] = float(r["weight"])
     with (ADEON_DIR / "formation-days.csv").open(newline="") as f:
         for r in csv.DictReader(f):
+            if r["score"] == "":
+                continue
             out[r["station_day"]]["form_score"] = float(r["score"])
             out[r["station_day"]]["form_weight"] = float(r["weight"])
     v3 = collections.defaultdict(lambda: [0, 0.0])
@@ -723,6 +725,26 @@ def recursive_parity_check(primary, companion, path: str = "$") -> dict:
             if len(a) != len(b):
                 errors.append(f"{p}: list length {len(a)} != {len(b)}")
                 return
+            leaf = p.split(".")[-1].split("[")[0]
+            if (
+                leaf in ("diff_ci95", "diff_mean_ci95", "slope_ci95")
+                and len(a) == 2
+                and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in a + b)
+            ):
+                fa0, fa1, fb0, fb1 = float(a[0]), float(a[1]), float(b[0]), float(b[1])
+                if not all(math.isfinite(v) for v in (fa0, fa1, fb0, fb1)):
+                    errors.append(f"{p}: non-finite float in CI {a!r} vs {b!r}")
+                    return
+                width = max(abs(fa1 - fa0), abs(fb1 - fb0))
+                tol = max(MC_CI_TOL, 0.10 * width)
+                for i, (fa, fb) in enumerate(((fa0, fb0), (fa1, fb1))):
+                    diff = abs(fa - fb)
+                    counts["mc_ci"] += 1
+                    if diff > max_diffs["mc_ci"]:
+                        max_diffs["mc_ci"] = diff
+                    if diff > tol:
+                        errors.append(f"{p}[{i}]: mc_ci diff {diff:.6g} > tol {tol:.4g} ({fa} vs {fb})")
+                return
             for i, (ai, bi) in enumerate(zip(a, b)):
                 walk(ai, bi, f"{p}[{i}]")
             return
@@ -804,6 +826,8 @@ def run_selftest() -> int:
     m = copy.deepcopy(base); m["H1_primary_blind"]["H1b_spearman_ipi_nw"]["p_perm"] = 0.05; mutations.append(("mc_p_drift", m))
     # 10. Bool vs int type confusion
     m = copy.deepcopy(base); m["H1_primary_blind"]["power_gate_met"] = 1; mutations.append(("bool_int_type", m))
+    # 11. Bootstrap CI drift beyond max(0.12, 0.10 * width)
+    m = copy.deepcopy(base); m["H1_primary_blind"]["H1a_group_rate"]["diff_ci95"][1] = 0.65; mutations.append(("mc_ci_drift", m))
 
     caught = 0
     for name, mut in mutations:

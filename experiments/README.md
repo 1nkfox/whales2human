@@ -14,6 +14,48 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## ADEON 375–512 kHz demography and size coherence
+
+[ADEON wideband IPI report](../theories/current/adeon-wideband-ipi.md) ·
+[plan frozen before blind extraction](adeon-wideband-ipi-plan.md). Replays all
+pre-registered blind tables, sensitivity checks (`S1–S7`), and the independent
+companion parity check offline in pure Python 3.12 stdlib using committed
+[adeon-wideband-ipi-days.csv](adeon-wideband-ipi-days.csv) and existing
+`experiments/adeon/*.csv` tables (no external packages or network needed).
+
+```sh
+python3 -I experiments/adeon_wideband_ipi_score.py --out-json /tmp/adeon_ipi_primary.json
+python3 -I experiments/adeon_wideband_ipi_check.py --selftest
+python3 -I experiments/adeon_wideband_ipi_check.py --primary-json /tmp/adeon_ipi_primary.json
+```
+
+Expect `138/229` qualifying blind station-days (`91` abstained, `20` `DEV`
+excluded, `130/219` strictly untouched, `103` `>= 3`-day encounters): `H1`
+`LARGE` vs `SMALL` mean `n_whales` `2.4186` vs `3.9125` (`p = 0.0156`),
+`IPI(nw>=3)` vs `IPI(nw<=2)` medians `3.1328` vs `4.0391 ms` (`p = 0.0415`),
+partial Spearman `r = -0.2408` (`p = 0.0047`; `S2` encounters `r = -0.2172`,
+`p = 0.0365`; `S3` strict `Z >= 5.5` raw `r = -0.3436`, `p = 0.0002`); `H2a`
+`SMALL` weight share `86.63%` (`shared-course`, `r = -0.3465`, `p = 0.0283`),
+`88.34%` (`side-by-side`), `86.91%` (`shared-depth`); `H2b` `n_whales >= 2`
+median `|ΔIPI| = 0.0937 ms` vs `0.3984 ms` stranger null (`p = 0.0001`,
+`r = 0.9234`); `H3a` Kruskal-Wallis `H = 26.3198` (`p = 0.0001`, `BLE 3.0781`
+vs `SAV 3.9922` `p = 0.0041` and `WIL 4.3125 ms` `p = 0.0002`); `H3b` partial
+depth `r = -0.0506` (`p = 0.5722`); `H4` underpowered (`n = 3`); `S7` quiet
+false-positive rate `21/458` at `Z >= 4.5` (`5/458` at `Z >= 5.5`) and `0/47`
+hidden non-harmonic large-whale peaks. The companion verifier prints
+`SELFTEST PASS: 11/11` and `"passed": true` with `max_diffs.det_float = 0.0`
+across `456` deterministic floats and `241` exact fields.
+
+To re-extract [adeon-wideband-ipi-days.csv](adeon-wideband-ipi-days.csv) and
+[adeon-wideband-ipi.sha256](adeon-wideband-ipi.sha256) from the public NOAA
+NCEI GCS mirror (`498` `375/512 kHz` FLAC prefixes, `<= 20 MiB` each; requires
+`numpy`, `scipy`, `ffmpeg`, and network access):
+
+```sh
+python3 -I experiments/adeon_wideband_ipi_extract.py --workers 6
+```
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·

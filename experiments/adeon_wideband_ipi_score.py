@@ -307,6 +307,8 @@ def load_coordination_tables() -> dict[str, dict]:
             coord[sd]["course_weight"] = float(r["weight"])
     with (ADEON_DIR / "formation-days.csv").open(newline="") as f:
         for r in csv.DictReader(f):
+            if r["score"] == "":
+                continue
             sd = r["station_day"]
             coord[sd]["form_score"] = float(r["score"])
             coord[sd]["form_weight"] = float(r["weight"])
