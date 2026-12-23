@@ -176,7 +176,7 @@ def run(rows):
                             "n_scored": sum(c["n"] for c in cs),
                             "n_excluded": sum(c["excluded"] for c in cs),
                             "types_mean": sum(c["types"] for c in cs) / len(cs),
-                            "date_accuracy": da, "unit_accuracy": ua, "difference": da - ua})
+                            "date_balanced_macro_accuracy": da, "unit_balanced_macro_accuracy": ua, "difference": da - ua})
     effect = sum(d["difference"] for d in day_results) / len(day_results)
     rng = random.Random(SEED)
     diffs = [d["difference"] for d in day_results]
@@ -187,8 +187,8 @@ def run(rows):
     for unit in sorted(by_unit):
         cs = by_unit[unit]
         unit_results.append({"unit": unit, "cells": len(cs), "n_scored": sum(c["n"] for c in cs),
-                             "date_accuracy": sum(c["date_acc"] for c in cs) / len(cs),
-                             "unit_accuracy": sum(c["unit_acc"] for c in cs) / len(cs),
+                             "date_balanced_macro_accuracy": sum(c["date_acc"] for c in cs) / len(cs),
+                             "unit_balanced_macro_accuracy": sum(c["unit_acc"] for c in cs) / len(cs),
                              "difference": sum(c["date_acc"] - c["unit_acc"] for c in cs) / len(cs)})
     loo = []
     for unit in sorted(by_unit):
@@ -209,13 +209,13 @@ def write_outputs(result, counts, digest, support, outdir):
     outdir.mkdir(parents=True, exist_ok=True)
     with (outdir / "date_scores.csv").open("w", encoding="utf-8", newline="") as f:
         fields = ("date", "cells", "n_scored", "n_excluded", "types_mean",
-                  "date_accuracy", "unit_accuracy", "difference")
+                  "date_balanced_macro_accuracy", "unit_balanced_macro_accuracy", "difference")
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         for row in result["date_results"]:
             w.writerow({k: (f"{row[k]:.12g}" if isinstance(row[k], float) else row[k]) for k in fields})
     with (outdir / "unit_scores.csv").open("w", encoding="utf-8", newline="") as f:
-        fields = ("unit", "cells", "n_scored", "date_accuracy", "unit_accuracy", "difference")
+        fields = ("unit", "cells", "n_scored", "date_balanced_macro_accuracy", "unit_balanced_macro_accuracy", "difference")
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         for row in result["unit_results"]:
@@ -224,8 +224,8 @@ def write_outputs(result, counts, digest, support, outdir):
                "cells": len(result["cell_results"]), "dates": len(result["date_results"]),
                "units": len(result["unit_results"]), "scored_codas": sum(x["n"] for x in result["cell_results"]),
                "excluded_codas": sum(x["excluded"] for x in result["cell_results"]),
-               "date_accuracy": sum(x["date_accuracy"] for x in result["date_results"]) / len(result["date_results"]),
-               "unit_accuracy": sum(x["unit_accuracy"] for x in result["date_results"]) / len(result["date_results"]),
+               "date_balanced_macro_accuracy": sum(x["date_balanced_macro_accuracy"] for x in result["date_results"]) / len(result["date_results"]),
+               "unit_balanced_macro_accuracy": sum(x["unit_balanced_macro_accuracy"] for x in result["date_results"]) / len(result["date_results"]),
                "difference": result["effect"], "bootstrap_95": result["ci95"],
                "bootstrap_replicates": BOOTSTRAPS, "bootstrap_seed": SEED,
                "candidate_count_histogram": result["candidate_count_histogram"],

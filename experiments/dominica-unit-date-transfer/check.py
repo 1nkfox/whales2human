@@ -148,8 +148,8 @@ def main():
     for day, expected in daily.items():
         got = listed.get(day)
         if got is None: raise SystemExit(f"missing date {day}")
-        numerical = (int(got["cells"]), int(got["n_scored"]), float(got["date_accuracy"]),
-                     float(got["unit_accuracy"]), float(got["difference"]))
+        numerical = (int(got["cells"]), int(got["n_scored"]), float(got["date_balanced_macro_accuracy"]),
+                     float(got["unit_balanced_macro_accuracy"]), float(got["difference"]))
         if numerical[:2] != expected[:2] or any(abs(x-y) > 2e-11 for x,y in zip(numerical[2:],expected[2:])):
             raise SystemExit(f"date mismatch {day}: {numerical} != {expected}")
     diff = [v[4] for v in daily.values()]
@@ -158,7 +158,7 @@ def main():
     unit_acc = sum(v[3] for v in daily.values()) / len(daily)
     if abs(observed - summary["difference"]) > 2e-11:
         raise SystemExit("overall paired difference differs")
-    if abs(date_acc - summary["date_accuracy"]) > 2e-11 or abs(unit_acc - summary["unit_accuracy"]) > 2e-11:
+    if abs(date_acc - summary["date_balanced_macro_accuracy"]) > 2e-11 or abs(unit_acc - summary["unit_balanced_macro_accuracy"]) > 2e-11:
         raise SystemExit("overall accuracies differ")
     rng = random.Random(16)
     differences = [v[4] for _, v in sorted(daily.items())]
@@ -181,7 +181,7 @@ def main():
                  sum(z[0] - z[1] for z in cells) / len(cells))
         if int(got["cells"]) != len(cells) or int(got["n_scored"]) != sum(z[2] for z in cells):
             raise SystemExit(f"per-unit counts differ for {unit}")
-        if any(abs(float(got[k]) - v) > 2e-11 for k, v in zip(("date_accuracy", "unit_accuracy", "difference"), means)):
+        if any(abs(float(got[k]) - v) > 2e-11 for k, v in zip(("date_balanced_macro_accuracy", "unit_balanced_macro_accuracy", "difference"), means)):
             raise SystemExit(f"per-unit metrics differ for {unit}")
     if dict(sorted(candidate_hist.items())) != {int(k): v for k, v in summary["candidate_count_histogram"].items()}:
         raise SystemExit("training-defined class counts differ")
