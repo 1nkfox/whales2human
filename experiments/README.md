@@ -121,6 +121,17 @@ train matches, and independent endpoint contrasts with envelope peaks
 at +1191 and −18275 ms. Expect recovery of 8/9 and 13/13 annotated
 sequences, falling to 0/9 and 1/13 when shifted.
 
+## T-1877 · Does a closer acoustic neighbor predict losing a track?
+
+[Result and input versions](../theories/failed/bearing-loss.md) · [Plan](bearing-loss/plan.md) · [Analysis](bearing-loss/run.py) · [Check](bearing-loss/check.py)
+
+Across 64 evaluation decisions the equal-date Brier loss rose from 0.251533 to 0.255691 with angle, against 0.255100 after shifting angles within files. The fitted slope also had the wrong sign. Use the external paths in the report.
+
+```sh
+python3 -I experiments/bearing-loss/run.py
+python3 -I experiments/bearing-loss/check.py
+```
+
 ## Opening mismatch and count change
 
 [T-1741](../theories/current/count-surprise.md) · [Plan](count-surprise/plan.md)
