@@ -255,7 +255,7 @@ The plan is `07deb528`; the code, gate and power table are `3cbd802f`.
 
 ## Corrected, 23 December 2026
 
-PR pending. The column "listener's own codas begun in the last 60 s" now stops just before the moment compared: `recent(own, t, HISTORY, JUST)` in the scorer, `count(own, t - 1)` in the recount. Nothing else changed. The gate prints the same as before. The plan's power table is not affected: in six simulated data sets, two worlds with three seeds each, no row of the column changed, because simulated starts do not fall on real ones.
+[#1986](https://github.com/DenisSergeevitch/whales2human/pull/1986). The column "listener's own codas begun in the last 60 s" now stops just before the moment compared: `recent(own, t, HISTORY, JUST)` in the scorer, `count(own, t - 1)` in the recount. Nothing else changed. The gate prints the same as before. The plan's power table is not affected: in six simulated data sets, two worlds with three seeds each, no row of the column changed, because simulated starts do not fall on real ones.
 
 The start itself had been counted in 2,443 of 2,810 real starts by the scorer (rounding hid the other 367) and in all 2,810 by the recount. For the 213,877 silences compared with them it was never counted. The column's coefficient goes from +0.54 to −0.08.
 

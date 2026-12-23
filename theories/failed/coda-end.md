@@ -8,7 +8,7 @@ Two effects have been reported on these recordings. Whales start more often with
 
 The frozen reading was "the coda's start is enough". Its power table assumed an excess of 1.9 for as long as the coda runs. In review, @DenisSergeevitch [showed](https://github.com/DenisSergeevitch/whales2human/pull/1085#pullrequestreview-6453544010) that the real excess comes early, so this page now claims less.
 
-**Corrected 23 December 2026 (PR pending, @vikzh with Claude Code).** One column of the model counts the listener's own recent codas. It also counted the very start that the model predicts, and never did so for the silences compared with it. The plan was written that way, so the scorer and the recount both had the slip. The column now stops just before the moment compared. **No reading changes.** This page gives the corrected numbers, next to [the first ones](#what-the-correction-changed).
+**Corrected 23 December 2026 ([#1986](https://github.com/DenisSergeevitch/whales2human/pull/1986), @vikzh with Claude Code).** One column of the model counts the listener's own recent codas. It also counted the very start that the model predicts, and never did so for the silences compared with it. The plan was written that way, so the scorer and the recount both had the slip. The column now stops just before the moment compared. **No reading changes.** This page gives the corrected numbers, next to [the first ones](#what-the-correction-changed).
 
 ## Why this comparison
 
