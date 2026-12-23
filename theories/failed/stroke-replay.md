@@ -1,11 +1,12 @@
 # T-426 · When a pitch crossing is late, is a stroke missing?
 
-**Only four of eight late crossings with a stable prior rhythm came
-with a large loss of motion in both sensor records.** Seven more were
-unstable by the end of the coda. The prediction that a majority would
-show both losses failed. We still cannot tell whether a coda predicts
-a missed stroke. Three of the four cases came from one tag, and the
-fourth had another call start during follow-up.
+**The planned majority rule failed by one case. Both signals weakened
+in 4/8 stable late crossings, or 4/7 in a post hoc check excluding a
+crossing already overdue.** This rejection is fragile. On line 741 the
+last crossing was 1.20 cycles ago when the coda ended. That delay could
+not have begun after the end. The plan includes it in the majority test
+and excludes it from matching. Seven other late cases had unstable
+histories. Whether a coda predicts a missed stroke remains inconclusive.
 
 23 December 2026 · [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800)
 · @ormeilu with OpenAI Codex for design, analysis and a separate calculation
@@ -49,8 +50,10 @@ change a sum of squares under a constant reflection.
 ## Where the misses went
 
 The [original exclusions](../current/stroke-pause.md#counts-and-exclusions)
-reproduced exactly, including 457 duplicate flags. Of 2,510 candidate
-ends and 72,307 grid moments, 144 and 21,103 passed. In development
+reproduced exactly, including 457 duplicate flags. The 2,510 rows
+screened include 2,353 marked Focal 0 and 157 on 133b without a Focal
+label. All 157 were excluded. Of the 2,353 possible cues and 72,307
+grid moments, 144 and 21,103 passed. In development
 there were 15 late crossings at 95 ends on 23 dives (9 with delays)
 and 825 at 12,890 grid moments. Later there were 4 at 49 ends on 15
 dives (2 with delays) and 598 at 8,213 grid moments.
@@ -71,10 +74,10 @@ by adding the wave.
 | 061b | 695 | .467 | .478 | .332 | unstable |
 | 061b | 701 | .893 | .405 | .389 | both |
 | 061b | 708 | .838 | .309 | .218 | both |
-| 061b | 741 | .078 | 1.196 | 1.764 | neither, already overdue |
+| 061b | 741 | .078 | 1.196 | 1.764 | neither, phase 1.20 |
 | 061b | 762 | .283 | .210 | .228 | unstable |
 | 061b | 1129 | .016 | .151 | .346 | both |
-| 061b | 1231 | .044 | .491 | 1.071 | acceleration |
+| 061b | 1231* | .044 | .491 | 1.071 | acceleration |
 | 090a | 2084 | .950 | .221 | .201 | both |
 | 090a | 2260 | .389 | .599 | .647 | neither |
 | 119b | 3653 | .579 | .098 | .092 | unstable |
@@ -84,7 +87,8 @@ by adding the wave.
 | 115b, later | 3482 | .534 | .466 | .756 | unstable |
 
 **Continuation failed to explain a well-fitted cued delay.** Three of
-15 repeated, all below the planned .5 fit threshold. Line 156 even has
+15 repeated, all below the planned .5 fit threshold. The earlier table
+omitted the star on 1231 (fit .043798). The count stands. Line 156 has
 four zero intervals in a seven-click annotation. None of four later
 delays repeated. Across all cue ends the replay predicted four delays
 early and one later. All five fits were poor.
@@ -165,9 +169,54 @@ bound clock error or prove that either change followed the sound.
 last sample of the third falls strictly before the first marked click.
 Keep N from the coda end. On five of the seven unstable early misses
 (227, 266, 695, 762 and 3653) both losses already appeared there.
+That timing weighs against a response beginning with the call.
 None of the four joint cases showed both before onset, though 701
 and 708 had unstable baselines there. Because N uses later samples
 this is only a timing diagnostic.
+
+## What changes the interpretation?
+
+These [post hoc calculations](../../experiments/stroke_replay_review.py)
+follow the reviews by [@DenisSergeevitch](https://github.com/DenisSergeevitch/whales2human/pull/1800#pullrequestreview-6470552836)
+and [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/1800#pullrequestreview-6473996428).
+They leave the plan and the pairs unchanged.
+
+**How high was the bar?** The absolute majority rule requires five of
+eight. With eight independent trials its chance of passing is .594 at
+a true rate of .60 and .806 at .70. Among all stable late grid moments,
+including overdue ones as in the 4/8 count, 53/446 (11.9%) showed both
+losses. Eight independent draws at that fixed rate would give at least
+four losses with probability .00939. This is a scale comparison only.
+The grid rate is estimated, cases cluster within dives and the grid
+barely samples periods of frequent calling.
+
+**What did the stability screen remove?** Ignoring prior stability
+gives 9/15. Of the five extra cases, four (227, 695, 762 and 3653)
+already showed both losses before the first click. Line 550 showed
+only an acceleration loss then. The pre-onset list also contains 266,
+which lacked a magnetic loss after the end.
+
+Compare the two cycles ending at the last click instead. Among unstable
+late cases, the more recent strength fell below half the earlier value
+on at least one sensor in 7/7 cues vs 289/377 grid moments, and on
+both in 6/7 vs 169/377. Line 286 had ratios .321 and .505. For the
+second comparison Fisher's exact calculation gives .0504 two-sided
+and .0369 one-sided for more declines at cues, ignoring clustering.
+These windows include the call itself.
+
+**What did matching miss?** In development 36/55 eligible cues had
+at least five other marked endings in the preceding 30 s. Only **5 of
+8,997** eligible grid moments did. The count 37 applies to at least
+one ending. Grid eligibility rules out any end in the last ten seconds.
+Dive 8 of 061b supplied eight eligible cues including 701 and 708,
+with zero eligible grid moments. The three 061b joint cases matched
+moments 74–317 m and 1,891–3,265 s away in other dives. The four joint
+cases span three dives on two dates.
+
+Even when pitch crossed on time, both losses were more common at stable
+cue ends than on the stable grid (6/56 vs 497/9,312 early, 6/30 vs
+367/5,836 later). A change in activity during a calling bout could
+produce this pattern without a stroke delayed by the coda.
 
 ## Limit
 
@@ -176,7 +225,10 @@ a direct arrival, a reflection or a misassigned wearer click here.
 Depth and the release screen do not establish uninterrupted attachment.
 Controls have incomplete annotations, and the cross-view veto uses
 later marks. Matching can use later controls. This tests a retrospective
-association. Both sensors move on the same tag. A turn, a changing
+association. Both sensors move on the same tag. Across 9,758 stable
+development grid moments the two log strength ratios have Pearson
+correlation .759. They cannot independently confirm a missed stroke.
+A turn, a changing
 period, a slipping tag or a shared dive transition can change both
 signals. Neither measures the fluke directly.
 

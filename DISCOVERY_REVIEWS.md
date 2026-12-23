@@ -3268,4 +3268,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
-2026-12-23 · [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800) · No discovery changed. [T-426 · Stroke replay](theories/failed/stroke-replay.md) found both signals weakened in four of eight stable cases. Two dates supplied those cases and neither signal independently records the fluke.
+2026-12-23 · [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800) · No discovery changed. [T-426 · Stroke replay](theories/failed/stroke-replay.md) found both losses in 4/8 stable cases (4/7 post hoc without overdue line 741). The rejection is fragile and neither sensor independently records the fluke.

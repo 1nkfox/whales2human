@@ -14842,17 +14842,23 @@ Choose a new output name. Keep the case file private.
 ```sh
 python -I experiments/stroke_replay.py "$D" --cases "$D/replay.csv"
 python -I experiments/stroke_replay_check.py "$D" "$D/replay.csv"
+python -I experiments/stroke_replay_review.py "$D"
 ```
 
 The scorer verifies the hashes, runs synthetic checks and reconstructs
 the parent cohort. Expect 15/95 early and 4/49 later pitch delays.
-Of eight stable early misses, four show both losses. Matched joint
+Both losses occur in 4/8 stable early misses. Matched joint
 counts are 4 vs 0 in 55 early pairs and 0 vs 1 in 26 later pairs.
 The checker reconstructs all 21,247 cases via the separate #426
 reader, fits the waves by direct least squares, steps the filter
 recurrence and selects the primary pairs again. It checks fitting,
 replay and loss labels, including time shifts on late cues. It does
 not redo the interpolation or the secondary matching.
+The [review script](stroke_replay_review.py) reruns the original cohort
+for the [post hoc checks](../theories/failed/stroke-replay.md#what-changes-the-interpretation).
+Expect 4/7 without overdue line 741, 9/15 ignoring stability, 53/446
+on the stable late grid and at least five recent endings at 36/55
+eligible cues vs 5/8,997 grid moments.
 
 ## Stroke pause after a coda
 

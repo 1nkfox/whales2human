@@ -523,8 +523,9 @@ plan rule p is 0.013, see the
 [Two sensors](../failed/second-sensor.md) checked magnetic crossings
 under the earlier end rule. [Stroke replay](../failed/stroke-replay.md)
 checked all 15 delays under the corrected rule. Seven had unstable
-earlier amplitudes. Both acceleration and magnetic oscillations weakened
-by more than half in four of the other eight. The stroke interpretation
+earlier amplitudes. Both oscillations weakened by more than half in
+4/8 stable cases. The rejection of a majority is fragile. Excluding
+already overdue line 741 post hoc gives 4/7. The stroke interpretation
 remains open.
 
 ## Next test
