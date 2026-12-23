@@ -2888,4 +2888,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 in [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), author @siriusfreak. No discovery changed. A [voice-quorum test](theories/failed/voice-quorum.md) found no dives after several voices, with low sensitivity.*
 
 
-*Reviewed 2026-12-22 in [#PR](PRURL). No discovery changed. [Shared turn](theories/current/shared-turn.md) finds that whales within 5 km of each other change course and speed in the same hour (agreement +0.70, p .0001), up to 10 km apart, and that the place explains little of it (+0.06). No signal is shown. No progress check moves.*
+*Reviewed 2026-12-22 in [#1929](https://github.com/DenisSergeevitch/whales2human/pull/1929). No discovery changed. [Shared turn](theories/current/shared-turn.md) finds that whales within 5 km of each other change course and speed in the same hour (agreement +0.70, p .0001), up to 10 km apart, and that the place explains little of it (+0.06). No signal is shown. No progress check moves.*

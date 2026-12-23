@@ -1,11 +1,11 @@
-# T-NEW · Whales up to 10 km apart change course and speed in the same hour
+# T-1929 · Whales up to 10 km apart change course and speed in the same hour
 
 **They change together.** What a whale's own last three hours do not foretell about its next hour, we call its news. For whales within 5 km of each other the news of the same hour agreed at **+0.70** on a scale from -1 to 1 (187 pair-hours, 14 pairs, p = .0001).
 **It fades with distance:** +0.87 within 1 km, +0.33 at 5 to 10 km, not detected beyond 10 km. From 10 to 20 km there are only 27 pair-hours.
 **It is not a lasting feature of the place.** Whales that passed the same spot on the same course on another day agreed at only +0.06.
 **What it is not:** proof of a signal. That groups of sperm whales turn together, slowly, was described from a boat by [Whitehead (2016)](https://doi.org/10.1111/mms.12338). New here are the distances, the timing within an hour, and the test against the place.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/shared-turn/plan.md) · [output](../../experiments/shared-turn/output.txt) · [replay](../../experiments/README.md#shared-turn)
+@Danikanik · [#1929](https://github.com/DenisSergeevitch/whales2human/pull/1929). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, public before the score](../../experiments/shared-turn/plan.md) · [output](../../experiments/shared-turn/output.txt) · [replay](../../experiments/README.md#shared-turn)
 
 ## The test
 
