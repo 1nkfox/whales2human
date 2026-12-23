@@ -91,6 +91,12 @@ A listener that goes toward what it hears should do so more in those minutes. Th
 - A second count from the plan gives −2.47 m and p .836, and −5.31 m and p .962 for the difference.
 - Usual clicks are louder than buzzes. A minute in which they passed does not prove that a buzz did.
 
+## After review, 23 December 2026
+
+- **False buzzes at the surface do not touch this test.** @sergey-nechaev [found](https://github.com/DenisSergeevitch/whales2human/pull/2066) that many listed "buzzes" of sw19_255c and some of sw19_259b begin above 10 m. Here the sender must be at 200 m or deeper, so none of them could count. Leaving out all that begin above 100 m gives the same 823 and 484 cases and the same means.
+- **Recounted from the plan's text.** @YevgeniyMovsesov wrote a program without reading ours, for the first plan without Norway: the same 457 cases in all ten directions, +2.14 m and p .038 (ours +2.15 and .040). The other parts were not recounted.
+- **A reading the plan leaves open,** noted there: "from 70 s after both lists have begun" is taken for each pair, not for all tags of a date.
+
 ## Trying to break the first "no"
 
 Chosen after the first score, in [after.py](../../experiments/towards-buzz/after.py).
