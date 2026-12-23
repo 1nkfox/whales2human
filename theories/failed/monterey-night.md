@@ -8,7 +8,7 @@ This does not show that night and day are alike. A drop of up to 11 points still
 
 ## The test
 
-A program finds trains of evenly spaced clicks in the daily detections of the Monterey hydrophone ([S470O](../../SOURCES.md#s470o-monterey-catalogue)). For each night hour with a train we ask whether its pace is slow, and take away the share of slow hours among the day hours of the same visit within 14 hours. The visit is the unit. The 160 reserved visits were scored once. 59 were usable, 54 were expected.
+A program finds trains of evenly spaced clicks in the daily detections of the Monterey hydrophone ([S470O](../../SOURCES.md#s470o-monterey-catalogue), [SHA-256 of each table](../../experiments/monterey-tables.sha256)). For each night hour with a train we ask whether its pace is slow, and take away the share of slow hours among the day hours of the same visit within 14 hours. The visit is the unit. The 160 reserved visits were scored once. 59 were usable, 54 were expected.
 
 | Night minus day, share of slow hours | 2015 to 2018, rule chosen here | 2019 to 2022, scored once |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ These lines were in the plan, decide nothing, and come from our program alone.
 - **Trains of clicks, not whales.** [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) could not establish what share of the listed clicks are sperm whales, and no person who knows the sound has checked a sample. No size or sex was measured.
 - **One hydrophone** cannot tell a whale that is absent or silent from one that is harder to hear.
 - One place, and visits close in time may be the same animals.
-- **The p value and range count on two assumptions.** The visits are independent, though they are only runs of detection dates, not 59 known encounters. And without a night effect a visit's difference is as likely to be up as down, which uneven numbers of day hours do not guarantee. Turning the sun's phase within visits, which assumes something else, gives p = .354 (1,000 turns).
+- **The p value and range count on two assumptions.** The visits are independent, though they are only runs of detection dates, not 59 known encounters. And without a night effect a visit's difference is as likely to be up as down, which uneven numbers of day hours do not guarantee. Turning the sun's phase within visits, which assumes something else, gives p = .354 (1,000 turns). After the score, the maintainer joined visits whose first dates are up to 7 or 14 days apart: 51 or 34 groups, −0.028 (−0.098 to +0.038) or −0.030 (−0.113 to +0.042). The reading stays.
 
 ## Two scorers
 
