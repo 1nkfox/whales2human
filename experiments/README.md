@@ -36407,6 +36407,80 @@ held-date count policy and three scores. Exclusions name the direction
 that passed when only one did. Zero exclusions are omitted. Drops give
 the paired gain without each date or clan.
 
+## Four-buoy pace coupling
+
+[T-1030](../theories/current/array-pace-coupling.md) tests whether a 10 s log-ICI
+change on one 4-buoy-localized sperm whale predicts another's 10 s log-ICI
+change after a 4 s causal guard on [S09 WhaleSonic](../SOURCES.md#s09-whalesonic).
+The [plan](pace-coupling-plan.md) freezes both Cycle 1
+([`pace_coupling.py`](pace_coupling.py), global-argmax seeder, 12 reserved
+dates + `2023-12-15` dev) and Cycle 2 ([`pace_coupling_v2.py`](pace_coupling_v2.py),
+Top-K 3D-closure seeder calibrated on `2024-01-01`, 9 previously unscored dates).
+Full 64-character official archive HDF5 SHA-256 checksums for all 15 recordings,
+`Recordings/recording_overview.xlsx`, `BottomHydrophones/bottom_hydrophones.yaml`,
+and the derived 36-window table [`pace-coupling-windows.tsv`](pace-coupling-windows.tsv)
+are pinned in [`pace-coupling-archives.sha256`](pace-coupling-archives.sha256);
+all 120 extracted `Tetra-Top` 100 kHz audio and 1 Hz GPS slice hashes are pinned
+in [`pace-coupling.sha256`](pace-coupling.sha256).
+
+Tested with Python 3.13.12, NumPy 2.5.5, SciPy 1.18.1, and h5py 3.16.0 in an
+isolated virtual environment outside the checkout (`$D/s09-env`).
+
+### Offline forecast verification (< 1 second, no audio download)
+
+Replays every Cycle 1 and Cycle 2 LODO ridge, persistence, permutation, future-A
+placebo, well-constrained causal, and post-hoc combined number directly from
+[`pace-coupling-windows.tsv`](pace-coupling-windows.tsv) using the untouched
+frozen scoring functions (requires NumPy and SciPy; also imports the primary
+scripts when `h5py` is installed):
+
+~~~sh
+"$D/s09-env/bin/python" -I experiments/pace_coupling_replay_table.py
+~~~
+
+### Full audio tracking replay (requires ETH WebDAV HTTP Range access)
+
+Keep raw slices outside the checkout (`$D/S09/pace-coupling`). Rather than
+downloading multi-gigabyte whole HDF5 files, `pace_coupling_v2.py --stream-clean`
+uses persistent HTTP/1.1 keep-alive range requests to fetch only the 480 s
+excerpt chunks (~768 MB per date), verifies hashes against
+`pace-coupling.sha256`, and deletes raw `*_top.npy` after each date (< 1 GB
+peak disk). No faster official S09 mirror exists beyond the ETH Research
+Collection record (`10.3929/ethz-b-000722140`).
+
+~~~sh
+# Cycle 2 primary test (9 previously unscored S09 dates, < 1 GB peak disk)
+"$D/s09-env/bin/python" -I experiments/pace_coupling_v2.py "$D/S09/pace-coupling" \
+  --stream-clean --decoy --manifest experiments/pace-coupling.sha256 \
+  --json-out "$D/S09/pace-coupling/c2_out.json"
+
+# Cycle 2 independent second implementation (score from saved rows or local slices)
+"$D/s09-env/bin/python" -I experiments/pace_coupling_v2_check.py "$D/S09/pace-coupling" \
+  --from-rows-json "$D/S09/pace-coupling/c2_out.json"
+
+# Cycle 1 frozen protocol (12 reserved dates; ~9.5 GB if kept simultaneously)
+"$D/s09-env/bin/python" -I experiments/pace_coupling.py "$D/S09/pace-coupling" \
+  --download --decoy --manifest experiments/pace-coupling.sha256 \
+  --json-out "$D/S09/pace-coupling/c1_out.json"
+
+# Cycle 1 independent second implementation
+"$D/s09-env/bin/python" -I experiments/pace_coupling_check.py "$D/S09/pace-coupling" \
+  --from-rows-json "$D/S09/pace-coupling/c1_out.json"
+~~~
+
+Expected Cycle 1 output (12 reserved dates): 30,998 sperm-whale peaks, 43
+verified tracks, 26 scored windows across 5 dates (18 no-outcome abstentions, 0
+shared-click exclusions, 0 decoy tracks / 0 decoy windows), equal-date LODO
+ridge MSE 0.211011 -> 0.235223 (saving −0.024212, 2/5 dates, shift p = 0.904,
+persistence 0.135187, future-A placebo +0.042583 vs −0.000328). Expected Cycle
+2 output (9 unscored dates): 20,544 sperm-whale peaks, 51 verified tracks
+(50 on independent L-BFGS-B checker), 10 scored windows across 3 dates (20
+no-outcome abstentions, 0 shared-click exclusions, 0 decoy scored windows on
+both; 0 vs 1 decoy track on `2023-12-19`), capped-weight LODO ridge MSE
+0.056497 -> 0.059248 (saving −0.002751, lost on all 3 dates, shift p = 0.768,
+persistence 0.051570). Both checkers match every scored window (`max |dy| = 0`,
+`max |dda| = 0`) and every LODO metric to 15 decimal places. No manual steps.
+
 ## Ongoing click rhythm
 
 [T02 report](../theories/current/ongoing-rhythm.md) · [Plan](ongoing-rhythm-plan.md)

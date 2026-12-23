@@ -526,5 +526,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [Would our listener tests notice a language?](human-control.md) | T-866 finds people talking in 99 of 100 samples, T-896 in none. A test of what comes next that first works on people. |
 | [T-736 · Changes in spacing](spacing-transfer.md) | Resolve travel time with independent source positions and direct arrivals at the recipient on multiple dates. |
 | [T02 · Closing leads](arrival-rebound.md) | Measure travel time to identified recipients and test the rebound on new dates with qualifying leads. |
+| [T-1030 · Ten-second pace coupling on four buoys](array-pace-coupling.md) | Across 15 sampled S09 dates (1 dev + 14 held-out test dates), only 8 test dates produced a scored window (26 windows on 5 dates in Cycle 1; 10 on 3 unscored dates in Cycle 2), and both cycles lost to recipient history and persistence. Scan full multi-hour wide-baseline S09 recordings with 3-of-4 continuation after 4-buoy seeding, or test synchronized multi-whale tags. |
 
 Check [current ownership](../../LOG.md#open-tracks) and [open PRs](https://github.com/DenisSergeevitch/whales2human/pulls) before claiming a track. A draft can propose a new track. Follow the [rules](../../AGENTS.md).
