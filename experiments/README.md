@@ -2,6 +2,18 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-2446 · Cross-whale search-click irregularity coupling
+
+[Result](../theories/failed/search-irregularity-coupling.md) · [Frozen plan](search-irregularity-coupling/plan.md) · [Scorer](search-irregularity-coupling/score.py) · [Independent checker](search-irregularity-coupling/check.py). Place pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` in an external directory `$D`. Both programs verify the SHA-256 digest before scoring. Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
+
+```sh
+python3 -I experiments/search-irregularity-coupling/score.py --self-test
+python3 -I experiments/search-irregularity-coupling/score.py --data-dir "$D" --json-out "$D/t2446.json"
+python3 -I experiments/search-irregularity-coupling/check.py --data-dir "$D" --compare-json "$D/t2446.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, 6,958 directed opportunities on 8 dates, primary LODO `+1.90%` (`ΔMSE = +0.002792`, exact *p* = .00781, 8/8 folds, 500-shift *p*_shift = .0020), concurrent placebo `A_{k+1}` `+27.41%` vs past `A_k` `+2.14%`, and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 

@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-24 in [#2446](https://github.com/DenisSergeevitch/whales2human/pull/2446). No discovery changed and the progress bar is unchanged. [T-2446](theories/failed/search-irregularity-coupling.md) tested whether companion A's 30 s search-click irregularity (`IQR(ln ICI)`) forecasts B's next 30 s irregularity across 6,958 directed opportunities on 8 paired S429C dates (plan `0878f2238`). Past `A_k` passed LODO (+1.90%, exact *p* = .0078, 8/8 folds, circular-shift *p*_shift = .0020), but the pre-registered concurrent placebo `A_{k+1}` was 13× stronger (+27.41%, *p* = .0039) and a post hoc strictly-future placebo `A_{k+2}` was 2.4× stronger (+4.52% vs +1.85%), refuting a directed listener response. Independent stdlib checker agrees to `< 1e-9`.*
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
