@@ -63,7 +63,9 @@ The dives are missing for `sw14_119b` (9,653 to 17,300 s on its tag) and `sw15_0
 
 T-1376 and T-1387 do not use the two tags. T-1376 has pauses of up to 14 hours, though, where dives may be missing too. T-1577 uses no clicks of this table. For T-1667 the planned map no longer passes .05. Its page already took that pass back after trimming, so its conclusion stands. **Not rerun:** [T-1328](../../theories/current/silence-or-schedule.md), whose second file we do not hold.
 
-**With six minutes in place of eight** four merged results keep their verdicts. T-1376: silence and depth p .0002, length p .022, where its rule asks for .017. T-1387: still not shown. T-1362: the same 14 of 38. T-1930: strangers in step pass for companions in 55% (scatter), 32% (slide) and 4% (shuffle) of studies, before 52, 30 and 5%. [six_minutes.py](six_minutes.py) runs them.
+**With six minutes in place of eight** four merged results that read hunts from this table keep their verdicts. T-1376: silence and depth p .0002, length p .022, where its rule asks for .017. T-1387: still not shown. [T-1229](../../theories/current/companion-stop.md): 1.27 minutes both times, p .035 after .038. T-1930: strangers in step pass for companions in 55% (scatter), 32% (slide) and 4% (shuffle) of studies, before 52, 30 and 5%. T-1362 waits for five silent minutes, not eight. With six it is 14 of 37. T-1351 uses no such limit. [six_minutes.py](six_minutes.py) runs them.
+
+**Corrected:** an earlier version of this page said that T-1362 gave the same 14 of 38 with six minutes. Our program had not changed the limit which that test uses.
 
 ## How sure
 
@@ -87,7 +89,7 @@ python experiments/click-gaps/without.py experiments/hunt-together/hunt_together
 python experiments/click-gaps/without.py experiments/first-click-cue/first_click_cue.py "$D/clall.txt"  # T-1362
 python experiments/click-gaps/norway.py "$D/clall.txt" "$D/Supplementary_data.Rdata"          # 206 of 209, 80 of 128
 python experiments/click-gaps/norway_recount.py "$D/clall.txt" "$D/Supplementary_data.Rdata"
-python experiments/click-gaps/six_minutes.py 360 experiments/dive-memory/dive_memory.py "$D/clall.txt"   # also good-hunt, first-click-cue
+python experiments/click-gaps/six_minutes.py 360 experiments/dive-memory/dive_memory.py "$D/clall.txt"   # also good-hunt, companion-stop, first-click-cue, strangers
 ```
 
 For T-1667, copy `experiments/listener-map`, set `END` in its `data.py` to `{"sw15_078c": 16346, "sw14_119b": 9600}` and run `gap.py listener_map` and `gap.py trimmed` as in its [replay](../README.md#listener-map).

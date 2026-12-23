@@ -98,48 +98,6 @@ gaps of 360 s or more: 263 of 267, mean of whales 0.988
 gaps of 120 to 360 s: 23 of 70, mean of whales 0.276
 rests, and those without a gap of that length: {480: [222, 40], 360: [222, 10]}
 
-six_minutes.py 480 experiments/dive-memory/dive_memory.py:
-  43 tags on 43 dates, 421 dives; 15 tags off Norway
-  length  neighbours -0.078, own dives in random order -0.162, p 0.0524  -> not shown
-  pause   neighbours +0.056, own dives in random order -0.163, p 0.0002  -> the last dive counts more
-  depth   neighbours +0.136, own dives in random order -0.164, p 0.0002  -> the last dive counts more
-
-six_minutes.py 360 experiments/dive-memory/dive_memory.py:
-  44 tags on 44 dates, 473 dives; 16 tags off Norway
-  length  neighbours -0.047, own dives in random order -0.145, p 0.0220  -> not shown
-  pause   neighbours +0.110, own dives in random order -0.145, p 0.0002  -> the last dive counts more
-  depth   neighbours +0.200, own dives in random order -0.146, p 0.0002  -> the last dive counts more
-
-six_minutes.py 480 experiments/good-hunt/good_hunt.py:
-  35 tags on 29 dates, 379 whole hunts; 21 tags off Norway
-  buzz rate against nearness of the next hunt: -0.176 over 29 dates, p 0.9968  -> not shown
-
-six_minutes.py 360 experiments/good-hunt/good_hunt.py:
-  37 tags on 31 dates, 448 whole hunts; 23 tags off Norway
-  buzz rate against nearness of the next hunt: -0.148 over 31 dates, p 0.9952  -> not shown
-
-six_minutes.py 480 experiments/first-click-cue/first_click_cue.py:
-  all               at 2 m/s: already gone in 14 of 38 (37%, dates resampled at least 21%)  -> it may be
-  all               at 3 m/s: already gone in 12 of 38 (32%, dates resampled at least 17%)
-  on both lists     at 2 m/s: already gone in 9 of 13 (69%, dates resampled at least 43%)
-  on both lists     at 3 m/s: already gone in 8 of 13 (62%, dates resampled at least 38%)
-  on one list only  at 2 m/s: already gone in 5 of 25 (20%, dates resampled at least 12%)
-  on one list only  at 3 m/s: already gone in 4 of 25 (16%, dates resampled at least 6%)
-  one whale's day moved by 20 to 90 min: 19 joint starts instead of 38 (as many in 0 of 199), already gone in 18% (as often in 9 of 199)
-  second whale's depth at its first click: median 216 m; delay: median 172 s
-  the 24 that could have heard it first left at the earliest within 1 min 5, 1 to 3 min 7, later 12
-
-six_minutes.py 360 experiments/first-click-cue/first_click_cue.py:
-  all               at 2 m/s: already gone in 14 of 38 (37%, dates resampled at least 21%)  -> it may be
-  all               at 3 m/s: already gone in 12 of 38 (32%, dates resampled at least 17%)
-  on both lists     at 2 m/s: already gone in 9 of 13 (69%, dates resampled at least 43%)
-  on both lists     at 3 m/s: already gone in 8 of 13 (62%, dates resampled at least 38%)
-  on one list only  at 2 m/s: already gone in 5 of 25 (20%, dates resampled at least 12%)
-  on one list only  at 3 m/s: already gone in 4 of 25 (16%, dates resampled at least 6%)
-  one whale's day moved by 20 to 90 min: 19 joint starts instead of 38 (as many in 0 of 199), already gone in 18% (as often in 9 of 199)
-  second whale's depth at its first click: median 216 m; delay: median 172 s
-  the 24 that could have heard it first left at the earliest within 1 min 5, 1 to 3 min 7, later 12
-
 six_minutes.py 360 experiments/strangers/strangers.py CLALL.TXT 10:
 strangers, first hunts within 10 minutes of each other: share of 2000 studies of 14 pairs that pass .05 and .01
                     same minutes      start together     stop after stop          same depth  nearer in one dive
@@ -147,3 +105,187 @@ strangers, first hunts within 10 minutes of each other: share of 2000 studies of
    shuffle           4.0%   1.0%         5.4%   1.5%         6.0%   1.1%         7.3%   1.2%         2.9%   0.2%
    slide            31.6%  11.6%        14.0%   4.2%        10.8%   2.5%         3.5%   0.5%         3.5%   0.4%
    short            35.6%  17.4%        14.9%   4.3%        11.4%   2.5%         6.2%   1.4%         7.0%   2.1%
+
+six_minutes.py 480 experiments/dive-memory/dive_memory.py:
+companion_stop.py: SILENCE 480 -> 480
+  43 tags on 43 dates, 421 dives; 15 tags off Norway
+  length  neighbours -0.078, own dives in random order -0.162, p 0.0524  -> not shown
+  pause   neighbours +0.056, own dives in random order -0.163, p 0.0002  -> the last dive counts more
+  depth   neighbours +0.136, own dives in random order -0.164, p 0.0002  -> the last dive counts more
+
+six_minutes.py 360 experiments/dive-memory/dive_memory.py:
+companion_stop.py: SILENCE 480 -> 360
+  44 tags on 44 dates, 473 dives; 16 tags off Norway
+  length  neighbours -0.047, own dives in random order -0.145, p 0.0220  -> not shown
+  pause   neighbours +0.110, own dives in random order -0.145, p 0.0002  -> the last dive counts more
+  depth   neighbours +0.200, own dives in random order -0.146, p 0.0002  -> the last dive counts more
+
+six_minutes.py 480 experiments/good-hunt/good_hunt.py:
+companion_stop.py: SILENCE 480 -> 480
+  35 tags on 29 dates, 379 whole hunts; 21 tags off Norway
+  buzz rate against nearness of the next hunt: -0.176 over 29 dates, p 0.9968  -> not shown
+
+six_minutes.py 360 experiments/good-hunt/good_hunt.py:
+companion_stop.py: SILENCE 480 -> 360
+  37 tags on 31 dates, 448 whole hunts; 23 tags off Norway
+  buzz rate against nearness of the next hunt: -0.148 over 31 dates, p 0.9952  -> not shown
+
+six_minutes.py 360 experiments/first-click-cue/first_click_cue.py:
+first_click_cue.py: SILENT 300 -> 360
+  all               at 2 m/s: already gone in 14 of 37 (38%, dates resampled at least 22%)  -> it may be
+  all               at 3 m/s: already gone in 12 of 37 (32%, dates resampled at least 17%)
+  on both lists     at 2 m/s: already gone in 9 of 12 (75%, dates resampled at least 50%)
+  on both lists     at 3 m/s: already gone in 8 of 12 (67%, dates resampled at least 44%)
+  on one list only  at 2 m/s: already gone in 5 of 25 (20%, dates resampled at least 12%)
+  on one list only  at 3 m/s: already gone in 4 of 25 (16%, dates resampled at least 6%)
+  one whale's day moved by 20 to 90 min: 18 joint starts instead of 37 (as many in 0 of 199), already gone in 19% (as often in 10 of 199)
+  second whale's depth at its first click: median 219 m; delay: median 152 s
+  the 23 that could have heard it first left at the earliest within 1 min 5, 1 to 3 min 7, later 11
+
+six_minutes.py 480 experiments/companion-stop/companion_stop.py:
+companion_stop.py: SILENCE 480 -> 480
+150 tags, 7549433 distinct click times
+reference: 44 whales without a tagged companion, 314 dives
+  minute of the dive         5     10     15     20     25     30     35     40     45
+  dives still hunting      295    280    273    266    236    196    115     52     28
+  forecast error, min    +0.07  -0.07  -0.06  +0.03  -0.30  -0.55  -0.70  -0.38  -0.58
+hunting dives with a seen end, and how many end at 100 m or deeper
+  dates used here 205 198
+  Norway 2019      72   1
+companion stops: listener not in a hunting dive, dive cut by the record, under 5 min in or 10 s left,
+  shallow or climbing, doubtful click, left as cases (from this many dives of the listeners)
+  sw02_254  26:  14   2   0   2   0   8 (7)
+  sw14_119  12:   6   0   0   0   0   6 (6)
+  sw15_061  11:   7   0   0   1   0   3 (3)
+  sw15_078  50:  30   2   2   1   5  10 (8)
+  sw15_090  10:   5   0   0   4   0   1 (1)
+  sw15_091  14:   6   0   2   1   0   5 (5)
+  sw18_140  15:   6   1   1   2   0   5 (5)
+  sw21_215  13:   5   0   1   1   0   6 (6)
+  pm10_222  12:   5   0   1   1   0   5 (5)
+  pm10_228  30:  16   1   1   5   0   7 (7)
+minutes from the forecast end to the real one, negative = sooner
+  measured clocks (decides)               7 dates  43 cases  true  -1.04  shifted  +0.23  effect  -1.27  chance -1.15 to +1.06  p 0.0376
+  dates D3 did not score                  3 dates  20 cases  true  -0.66  shifted  +0.38  effect  -1.04  chance -1.89 to +1.83  p 0.1721
+  both sets                               9 dates  55 cases  true  -0.94  shifted  -0.09  effect  -0.86  chance -0.97 to +0.93  p 0.0720
+  measured, dives begun 3 min apart       6 dates  29 cases  true  -1.10  shifted  +0.46  effect  -1.56  chance -1.29 to +1.21  p 0.0251
+each date
+  sw02_254                                1 dates   8 cases  true  -0.78  shifted  +3.47  effect  -4.25  chance -4.43 to +3.48  p 0.0556
+  pm10_222                                1 dates   5 cases  true  +0.26  shifted  -0.90  effect  +1.16  chance -3.71 to +3.93  p 0.7250
+  pm10_228                                1 dates   7 cases  true  -1.46  shifted  -1.47  effect  +0.01  chance -1.72 to +1.61  p 0.4897
+  sw14_119                                1 dates   6 cases  true  +0.69  shifted  +1.46  effect  -0.77  chance -5.71 to +4.23  p 0.3681
+  sw15_061                                1 dates   3 cases  true  -3.17  shifted  -0.85  effect  -2.32  chance -2.40 to +2.15  p 0.0546
+  sw15_078                                1 dates  10 cases  true  +0.24  shifted  -0.22  effect  +0.46  chance -2.05 to +1.76  p 0.6357
+  sw15_091                                1 dates   5 cases  true  +0.23  shifted  -0.47  effect  +0.70  chance -1.97 to +1.77  p 0.7458
+  sw18_140                                1 dates   5 cases  true  -2.38  shifted  +0.56  effect  -2.94  chance -2.16 to +1.85  p 0.0234
+  sw21_215                                1 dates   6 cases  true  -2.12  shifted  -2.36  effect  +0.24  chance -2.25 to +2.29  p 0.5636
+measured clocks without one date or one tag
+  without sw02_254                        6 dates  35 cases  true  -1.08  shifted  -0.31  effect  -0.77  chance -1.17 to +1.08  p 0.1351
+  without sw14_119                        6 dates  37 cases  true  -1.33  shifted  +0.02  effect  -1.35  chance -1.04 to +0.96  p 0.0180
+  without sw15_061                        6 dates  40 cases  true  -0.69  shifted  +0.41  effect  -1.09  chance -1.31 to +1.18  p 0.0828
+  without sw15_078                        6 dates  33 cases  true  -1.25  shifted  +0.30  effect  -1.56  chance -1.31 to +1.19  p 0.0251
+  without sw15_091                        6 dates  38 cases  true  -1.25  shifted  +0.34  effect  -1.60  chance -1.32 to +1.20  p 0.0235
+  without sw18_140                        6 dates  38 cases  true  -0.82  shifted  +0.17  effect  -0.99  chance -1.31 to +1.17  p 0.1034
+  without sw21_215                        6 dates  37 cases  true  -0.86  shifted  +0.66  effect  -1.52  chance -1.31 to +1.17  p 0.0266
+  without sw02_254a                       6 dates  35 cases  true  -1.08  shifted  -0.30  effect  -0.79  chance -1.14 to +1.01  p 0.1205
+  without sw02_254b                       7 dates  38 cases  true  -0.88  shifted  +0.41  effect  -1.29  chance -1.22 to +1.13  p 0.0445
+  without sw02_254c                       7 dates  38 cases  true  -1.13  shifted  +0.47  effect  -1.60  chance -1.33 to +1.09  p 0.0225
+  without sw14_119a                       6 dates  37 cases  true  -1.33  shifted  +0.03  effect  -1.36  chance -1.06 to +0.97  p 0.0185
+  without sw14_119b                       6 dates  37 cases  true  -1.33  shifted  +0.03  effect  -1.36  chance -0.99 to +0.95  p 0.0185
+  without sw15_061b                       6 dates  40 cases  true  -0.69  shifted  +0.40  effect  -1.09  chance -1.28 to +1.21  p 0.0815
+  without sw15_061c                       6 dates  40 cases  true  -0.69  shifted  +0.41  effect  -1.10  chance -1.31 to +1.18  p 0.0865
+  without sw15_078a                       7 dates  38 cases  true  -0.86  shifted  +0.18  effect  -1.04  chance -1.15 to +1.10  p 0.0665
+  without sw15_078b                       7 dates  38 cases  true  -1.21  shifted  +0.24  effect  -1.45  chance -1.14 to +1.08  p 0.0215
+  without sw15_078c                       7 dates  36 cases  true  -0.88  shifted  +0.39  effect  -1.27  chance -1.15 to +1.04  p 0.0355
+  without sw15_078d                       7 dates  40 cases  true  -1.12  shifted  +0.24  effect  -1.36  chance -1.25 to +1.10  p 0.0350
+  without sw15_091a                       6 dates  38 cases  true  -1.25  shifted  +0.34  effect  -1.60  chance -1.29 to +1.21  p 0.0190
+  without sw15_091b                       6 dates  38 cases  true  -1.25  shifted  +0.34  effect  -1.59  chance -1.30 to +1.21  p 0.0240
+  without sw18_140a                       6 dates  38 cases  true  -0.82  shifted  +0.19  effect  -1.01  chance -1.32 to +1.21  p 0.0955
+  without sw18_140b                       6 dates  38 cases  true  -0.82  shifted  +0.18  effect  -0.99  chance -1.31 to +1.23  p 0.1085
+  without sw21_215a                       6 dates  37 cases  true  -0.86  shifted  +0.63  effect  -1.50  chance -1.26 to +1.24  p 0.0300
+  without sw21_215b                       6 dates  37 cases  true  -0.86  shifted  +0.65  effect  -1.51  chance -1.36 to +1.17  p 0.0310
+share of listeners that end within 130 s
+  measured clocks                         7 dates  43 cases  true  +0.12  shifted  +0.03  effect  +0.09  chance -0.03 to +0.06  p 0.0189
+  dates D3 did not score                  3 dates  20 cases  true  +0.04  shifted  +0.02  effect  +0.02  chance -0.02 to +0.09  p 0.2030
+dates D3 did not score, second Azores clock moved
+  by -120 s                               3 dates  25 cases  true  -0.48  shifted  +0.33  effect  -0.81  chance -1.85 to +1.81  p 0.2251
+  by -60 s                                3 dates  24 cases  true  -0.98  shifted  +0.37  effect  -1.35  chance -1.86 to +1.82  p 0.1126
+  by +60 s                                3 dates  19 cases  true  -1.14  shifted  +0.37  effect  -1.51  chance -1.88 to +1.79  p 0.0897
+  by +120 s                               3 dates  21 cases  true  -1.63  shifted  +0.38  effect  -2.02  chance -1.86 to +1.80  p 0.0384
+measured clocks: 23 of 43 ended sooner than forecast, median -0.7 min
+dates D3 did not score: 13 of 20 ended sooner than forecast, median -0.7 min
+rule: p at most .05 True, dates outside D3 sooner True, dives apart sooner with p at most .10 True, sooner without any one date True,
+
+six_minutes.py 360 experiments/companion-stop/companion_stop.py:
+companion_stop.py: SILENCE 480 -> 360
+150 tags, 7549433 distinct click times
+reference: 46 whales without a tagged companion, 319 dives
+  minute of the dive         5     10     15     20     25     30     35     40     45
+  dives still hunting      302    287    277    270    240    200    117     54     27
+  forecast error, min    +0.06  -0.05  -0.03  +0.06  -0.27  -0.55  -0.56  -0.23  -0.48
+hunting dives with a seen end, and how many end at 100 m or deeper
+  dates used here 205 200
+  Norway 2019      75   1
+companion stops: listener not in a hunting dive, dive cut by the record, under 5 min in or 10 s left,
+  shallow or climbing, doubtful click, left as cases (from this many dives of the listeners)
+  sw02_254  26:  14   2   0   2   0   8 (7)
+  sw14_119  12:   6   0   0   0   0   6 (6)
+  sw15_061  11:   7   0   0   1   0   3 (3)
+  sw15_078  50:  30   2   2   1   5  10 (8)
+  sw15_090  10:   5   0   0   4   0   1 (1)
+  sw15_091  14:   6   0   2   1   0   5 (5)
+  sw18_140  15:   6   1   1   2   0   5 (5)
+  sw21_215  13:   5   0   1   1   0   6 (6)
+  pm10_222  14:   6   0   1   1   0   6 (6)
+  pm10_228  30:  16   1   1   5   0   7 (7)
+minutes from the forecast end to the real one, negative = sooner
+  measured clocks (decides)               7 dates  43 cases  true  -1.00  shifted  +0.27  effect  -1.27  chance -1.15 to +1.03  p 0.0350
+  dates D3 did not score                  3 dates  21 cases  true  -0.98  shifted  +0.07  effect  -1.06  chance -1.65 to +1.47  p 0.1374
+  both sets                               9 dates  56 cases  true  -1.03  shifted  -0.19  effect  -0.84  chance -0.94 to +0.87  p 0.0697
+  measured, dives begun 3 min apart       6 dates  29 cases  true  -1.11  shifted  +0.49  effect  -1.61  chance -1.25 to +1.20  p 0.0196
+each date
+  sw02_254                                1 dates   8 cases  true  -0.67  shifted  +3.81  effect  -4.48  chance -4.44 to +3.37  p 0.0488
+  pm10_222                                1 dates   6 cases  true  -0.80  shifted  -2.07  effect  +1.27  chance -2.07 to +2.11  p 0.7806
+  pm10_228                                1 dates   7 cases  true  -1.48  shifted  -1.55  effect  +0.07  chance -1.62 to +1.50  p 0.5258
+  sw14_119                                1 dates   6 cases  true  +0.72  shifted  +1.49  effect  -0.78  chance -5.69 to +4.23  p 0.3642
+  sw15_061                                1 dates   3 cases  true  -3.06  shifted  -0.82  effect  -2.24  chance -2.34 to +2.12  p 0.0560
+  sw15_078                                1 dates  10 cases  true  +0.31  shifted  -0.19  effect  +0.50  chance -2.02 to +1.74  p 0.6536
+  sw15_091                                1 dates   5 cases  true  +0.27  shifted  -0.45  effect  +0.72  chance -1.95 to +1.77  p 0.7509
+  sw18_140                                1 dates   5 cases  true  -2.46  shifted  +0.39  effect  -2.85  chance -1.95 to +1.91  p 0.0213
+  sw21_215                                1 dates   6 cases  true  -2.10  shifted  -2.34  effect  +0.25  chance -2.25 to +2.30  p 0.5653
+measured clocks without one date or one tag
+  without sw02_254                        6 dates  35 cases  true  -1.05  shifted  -0.32  effect  -0.73  chance -1.15 to +1.04  p 0.1421
+  without sw14_119                        6 dates  37 cases  true  -1.29  shifted  +0.06  effect  -1.35  chance -1.02 to +0.96  p 0.0164
+  without sw15_061                        6 dates  40 cases  true  -0.66  shifted  +0.45  effect  -1.11  chance -1.28 to +1.17  p 0.0750
+  without sw15_078                        6 dates  33 cases  true  -1.22  shifted  +0.35  effect  -1.56  chance -1.30 to +1.17  p 0.0234
+  without sw15_091                        6 dates  38 cases  true  -1.21  shifted  +0.39  effect  -1.60  chance -1.29 to +1.18  p 0.0224
+  without sw18_140                        6 dates  38 cases  true  -0.76  shifted  +0.25  effect  -1.00  chance -1.28 to +1.15  p 0.0969
+  without sw21_215                        6 dates  37 cases  true  -0.82  shifted  +0.70  effect  -1.52  chance -1.28 to +1.14  p 0.0276
+  without sw02_254a                       6 dates  35 cases  true  -1.05  shifted  -0.31  effect  -0.75  chance -1.13 to +1.00  p 0.1325
+  without sw02_254b                       7 dates  38 cases  true  -0.85  shifted  +0.41  effect  -1.25  chance -1.22 to +1.07  p 0.0455
+  without sw02_254c                       7 dates  38 cases  true  -1.07  shifted  +0.56  effect  -1.63  chance -1.24 to +1.07  p 0.0165
+  without sw14_119a                       6 dates  37 cases  true  -1.29  shifted  +0.07  effect  -1.36  chance -1.03 to +0.96  p 0.0175
+  without sw14_119b                       6 dates  37 cases  true  -1.29  shifted  +0.07  effect  -1.36  chance -1.00 to +0.92  p 0.0165
+  without sw15_061b                       6 dates  40 cases  true  -0.66  shifted  +0.45  effect  -1.10  chance -1.25 to +1.20  p 0.0755
+  without sw15_061c                       6 dates  40 cases  true  -0.66  shifted  +0.45  effect  -1.11  chance -1.32 to +1.17  p 0.0815
+  without sw15_078a                       7 dates  38 cases  true  -0.81  shifted  +0.22  effect  -1.04  chance -1.14 to +1.06  p 0.0670
+  without sw15_078b                       7 dates  38 cases  true  -1.16  shifted  +0.28  effect  -1.44  chance -1.16 to +1.06  p 0.0210
+  without sw15_078c                       7 dates  36 cases  true  -0.84  shifted  +0.43  effect  -1.27  chance -1.10 to +1.07  p 0.0315
+  without sw15_078d                       7 dates  40 cases  true  -1.08  shifted  +0.28  effect  -1.37  chance -1.20 to +1.16  p 0.0315
+  without sw15_091a                       6 dates  38 cases  true  -1.21  shifted  +0.39  effect  -1.60  chance -1.27 to +1.17  p 0.0210
+  without sw15_091b                       6 dates  38 cases  true  -1.21  shifted  +0.39  effect  -1.60  chance -1.27 to +1.19  p 0.0200
+  without sw18_140a                       6 dates  38 cases  true  -0.76  shifted  +0.27  effect  -1.02  chance -1.30 to +1.18  p 0.0930
+  without sw18_140b                       6 dates  38 cases  true  -0.76  shifted  +0.25  effect  -1.01  chance -1.27 to +1.21  p 0.1025
+  without sw21_215a                       6 dates  37 cases  true  -0.82  shifted  +0.68  effect  -1.50  chance -1.23 to +1.21  p 0.0285
+  without sw21_215b                       6 dates  37 cases  true  -0.82  shifted  +0.70  effect  -1.51  chance -1.34 to +1.15  p 0.0290
+share of listeners that end within 130 s
+  measured clocks                         7 dates  43 cases  true  +0.12  shifted  +0.03  effect  +0.09  chance -0.03 to +0.06  p 0.0188
+  dates D3 did not score                  3 dates  21 cases  true  +0.04  shifted  +0.02  effect  +0.02  chance -0.02 to +0.09  p 0.2264
+dates D3 did not score, second Azores clock moved
+  by -120 s                               3 dates  26 cases  true  -0.92  shifted  +0.05  effect  -0.97  chance -1.65 to +1.47  p 0.1532
+  by -60 s                                3 dates  25 cases  true  -1.28  shifted  +0.08  effect  -1.36  chance -1.68 to +1.50  p 0.0860
+  by +60 s                                3 dates  20 cases  true  -1.09  shifted  +0.06  effect  -1.15  chance -1.67 to +1.47  p 0.1176
+  by +120 s                               3 dates  22 cases  true  -1.53  shifted  +0.07  effect  -1.60  chance -1.65 to +1.47  p 0.0544
+measured clocks: 23 of 43 ended sooner than forecast, median -0.8 min
+dates D3 did not score: 14 of 21 ended sooner than forecast, median -0.7 min
+rule: p at most .05 True, dates outside D3 sooner True, dives apart sooner with p at most .10 True, sooner without any one date True,
