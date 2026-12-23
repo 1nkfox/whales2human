@@ -1,6 +1,6 @@
 # T-1869 · Resident killer whales on a side below 30 m lie mostly on the right, held narrowly
 
-**Tagged, fish-eating resident killer whales often swim on their side at depth, and then mostly on the right one.** On 18 tags of 2009 to 2014 the right side holds 71% of the time on a side below 30 m, on 16 of 18 tags. We found this by looking, wrote the prediction down, and opened a table of eleven killer whales tagged in 2020 by another team with other instruments. **There it is 72%, on 6 of 7 whales with enough readings. The prediction held narrowly** (exact one-sided p = .023, limit .025). **The planned second program did not confirm it:** with one voice for each dive it gives 57% over 8 whales, p = .26. Below 100 m the share is 83 and 84%, looked at afterwards. None of the whales of 2020 is among those of the older tags, by a match of @siriusfreak from the publications. We found no report of the side for killer whales at depth.
+**Tagged, fish-eating resident killer whales often swim on their side at depth, and then mostly on the right one.** On 18 tags of 2009 to 2014 the right side holds 71% of the time on a side below 30 m, on 16 of 18 tags. We found this by looking, wrote the prediction down, and opened a table of eleven killer whales tagged in 2020 by another team with other instruments. **There it is 72%, on 6 of 7 whales with enough readings. The prediction held narrowly** (exact one-sided p = .023, limit .025). **The planned second program did not confirm it:** with one voice for each dive it gives 57% over 8 whales, p = .26. Below 100 m the share is 83 and 84%, looked at afterwards. **These are other whales:** the published tables name the wearers of all 25 older tags, 25 different animals, and none of them is among the eleven of 2020. We found no report of the side for killer whales at depth.
 
 ![Share of the time on the right side by depth, two sets of tags](../../experiments/orca-right/results/side.png)
 
@@ -8,7 +8,7 @@
 
 ## Why ask
 
-Killer whales that hunt salmon keep a roll of about 90 degrees for long stretches of some deep dives ([Wright and colleagues 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5319153/)). The papers we read give the size of the roll and not its side. Seen from the surface, resident killer whales lunged to the right in 75% of cases when foraging ([Karenina and colleagues 2016](https://doi.org/10.1007/s10071-015-0899-4), abstract only read). Hunting sperm whales go onto their back by the left ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). We came to the question while we checked the rolls of killer whales in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850).
+Killer whales that hunt salmon keep a roll of about 90 degrees for long stretches of some deep dives ([Wright and colleagues 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5319153/)). The papers we read give the size of the roll and not its side. Near the surface off Kamchatka, resident killer whales chasing fish lunged on the right side in 75% of first recorded sideways lunges, one for each whale ([Karenina and colleagues 2016](https://doi.org/10.1007/s10071-015-0899-4), of which we read the abstract and the first two pages). [A later study](https://www.nature.com/articles/s41598-021-00635-6) reads that as right side down. Hunting sperm whales go onto their back by the left ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). We came to the question while we checked the rolls of killer whales in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850).
 
 ## The prediction and the score
 
@@ -74,7 +74,7 @@ From the heading in the files, over single spells of 10 s or more, the right sid
 
 ## What it may mean
 
-- **It goes with depth.** The bottom is below, the light above. On its right side a whale has the left eye up and the right one down, and turns its jaw and its sound beam by a quarter. Which of these matters, the records cannot tell.
+- **It goes with depth.** The bottom is below, the light above. On its right side a whale has the left eye up and the right one down, and turns its jaw and its sound beam by a quarter. Which of these matters, the records cannot tell. Sight is not the first guess at that depth. In the nearby Strait of Georgia light falls to 1% of that at the surface within 4 to 23 m in summer ([Loos and colleagues](https://dspace.library.uvic.ca/bitstreams/1afbe3a4-f426-425a-ab55-e82876ca0fca/download)), so little can be left at 100 m, where the side is strongest. No light was measured where these whales swam.
 - **Not all toothed whales do it.** Sperm whales off Dominica are on a side for 45% of the time below 400 m, and as often on the left as on the right (49%, 23 tags). They seem to take the sides in turn: at the bottom of their dives 19 of 20 tags lie between 46 and 54% right, and after a spell on one side the next one is on the other in 61% of 6,104 cases (over half on 22 of 23 tags, `sperm_rock.py`). One kind rocks from side to side, the other keeps to the right.
 - The difference between Southern and Northern Residents of #1850 is about how they roll over, not about how they lie. Here both go right.
 
@@ -85,7 +85,7 @@ From the heading in the files, over single spells of 10 s or more, the right sid
 ## Limits
 
 - The p of the vote is just under its limit, over seven whales.
-- The older files name no whales. @siriusfreak recovered the names from the publications and found none of the 25 older wearers among the eleven of 2020. We have not repeated that match. The animals are new, but they come from the same two populations and waters, and kin may be among them.
+- The older files name no whales, but the publications do, by the name of the deployment: 20 Northern Residents in [Wright and colleagues 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5319153/), Table 1, and five Southern Residents in [Holt and colleagues 2021](https://www.frontiersin.org/articles/10.3389/fmars.2020.582182/full), Table 1. @siriusfreak found this first, and we looked it up again. All 25 differ, so here a tag is a whale. None is among the eleven of 2020. L88 had worn a tag in 2010 too, but that record is not in this archive. The animals of 2020 are new, yet they come from the same two populations and waters, and kin may be among them.
 - Both sets are fish-eating residents off British Columbia and Washington.
 - Records of a side in shallow water are few, and there single whales lie far to one side or the other.
 
