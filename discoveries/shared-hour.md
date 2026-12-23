@@ -2,15 +2,15 @@
 
 **Sperm whales that hunt near one seafloor recorder resemble each other in four ways: course, depth, click pace, and whether they are going down or up.** The likeness fades over some six hours and is gone after three days.
 
-**So one whale tells how another will hunt.** Whales heard up to an hour and a half later, and too far away to be the same animal, still kept its course (+0.53, 0.34 to 0.74), its depth (+0.38, 0.15 to 0.63) and its pace (+0.28, 0.15 to 0.43).
+**So whales heard earlier foretell a little how the next one will hunt.** We foretold a whale from those heard 12 to 90 minutes before it. The squared error fell by 13% for its course, 18% for its depth and 15% for its pace. With only those that are too far away to be the same animal at 2 m/s it fell by 10%, 4% and 6% ([forecast](#a-forecast-that-looks-only-back)).
 
-**Nothing here needs listening.** Whales heard in the very same minutes are not clearly more alike than whales heard an hour apart. A place and an hour are enough to explain it.
+**This is no sign that they listen.** It fits a cause that all whales of a place and an hour share, and we do not know which. Whales heard in the same minutes are a little more alike than whales half an hour apart in one set of seasons and not in the other.
 
-Owner @abarsegov, with a Claude Code agent. The sharing of "down or up" is new and was a [planned test](../experiments/moves-together/plan.md). The comparison of the four was made after it and is **exploratory**. All these recordings had been used before for other questions, and most come from one site, Blake Escarpment. No second person has checked it.
+Owner @abarsegov, with a Claude Code agent. The sharing of "down or up" is new and was a [planned test](../experiments/moves-together/plan.md). The comparison of the four and the forecast were made after it and are **exploratory**. All these recordings had been used before for other questions. Blake Escarpment gives 86 to 88% of the weight, and 92 to 96% among whales too far apart to be one. @siriusfreak and @sergey-nechaev recomputed the test and the tables from our published values on 23 December 2026, each with a program of their own, and got the same numbers. The wording was narrowed after that.
 
-![Likeness of two whales in course, depth, going down or up, and click pace. High in the same recording, somewhat lower up to 1.5 hours, near 0.1 to 0.2 up to 6 hours, zero after three days. Whales that are certainly different animals show the same.](../experiments/moves-together/hour.png)
+![Likeness of two whales in course, depth, going down or up, and click pace. High in the same recording, somewhat lower up to 1.5 hours, near 0.1 to 0.2 up to 6 hours, zero after three days. Whales too far apart to be one animal show the same.](../experiments/moves-together/hour.png)
 
-*Seasons 2017-2018 and 2019-2020. Each point is the likeness of a whale and its partners, 0 for none, 1 for the same.*
+*Seasons 2017-2018 and 2019-2020. Each point is the likeness of a whale and its partners, a mean product: 0 for none, about 1 for the same. It can pass 1.*
 
 ## The planned test: going down or up
 
@@ -54,7 +54,7 @@ So an hour or two looks like a common length in both oceans. Hatteras is the exc
 
 ## What tagged whales say
 
-There the two are certainly different animals, and near each other.
+There each whale is known, and the two are near each other.
 
 - **Pace agrees.** @AndreyBobrov ([#2003](https://github.com/DenisSergeevitch/whales2human/pull/2003)) finds that the pace of a companion goes along almost as well one hunt earlier or later (+0.36) as in the same hunt (+0.45), on six pairs.
 - **Depth goes further.** Four companions in the Gulf of California hunt at more similar depths in the same dive than in the dives beside it, found by @Danikanik ([#1566](https://github.com/DenisSergeevitch/whales2human/pull/1566)). @katymyk ([#2040](https://github.com/DenisSergeevitch/whales2human/pull/2040)) puts about half of the agreement into the single dive. The rest fades within some hours.
@@ -64,12 +64,26 @@ There the two are certainly different animals, and near each other.
 ## Tried to break it
 
 - **The same whale heard twice.** An hour later the "second" whale may be the first one again, and it surely resembles itself. So we kept only partners further away than a whale could swim at 2 m/s in the time between. The likeness an hour apart stays: course +0.53, depth +0.38, pace +0.28. Down or up gets too weak to tell, +0.09 (-0.08 to 0.24). At 2.5 m/s nothing changes.
-- **Then the same moment may count a little.** Among these certain strangers, whales of the same recording are more alike than whales an hour apart by 0.15 to 0.22 in all four, but every interval includes 0, and in 2018-2019 two of the four turn round. A part of up to about 0.4 for course and depth is not ruled out. This is the open end for a listener.
+- **Position errors.** @sergey-nechaev set the limit 1 km beyond what a whale could swim. The likeness an hour apart stays: course +0.69, depth +0.52, pace +0.30.
+- **Does the same moment add anything?** Taken one by one, every interval includes 0. @sergey-nechaev averaged the four. For whales too far apart to be one, the same recording less 0.2 to 1.5 hours is **+0.21 (0.08 to 0.41)** in 2017-2018 and 2019-2020 by our count and **-0.04 (-0.19 to 0.09)** in 2018-2019. Their own count gives +0.17 (0.06 to 0.38) and -0.03. So it is a lead that did not repeat. This is the open end for a listener.
 - **A group that nears the recorder** could fake a common descent, because depth is worked out from the echo and the distance. With one constant distance for each whale the planned score is +0.18.
 - **Single days.** Without any of the three heaviest it stays between +0.18 and +0.19.
 - **Whales at the same distance** from the recorder could share an error in depth. What distance explains was taken out of depth, vertical speed and pace before the comparison.
 
 **Turns.** Do two whales turn in the same minutes? We see no sign of it, -0.06 (-0.20 to +0.08) of their own variance on 19 station-days. The measure is blunt and a weak tie would be missed.
+
+## A forecast that looks only back
+
+The tables above treat earlier and later whales alike, as @siriusfreak pointed out. So we asked for a real forecast. The guess for a whale is the mean of the whales heard 0.2 to 1.5 hours **before** it, times one weight for each measure. The weights were fitted on 2018-2019. The rival guesses what is usual at the site.
+
+| Squared error, 2017-2018 and 2019-2020 | All earlier whales | Only those too far away to be the same one |
+| --- | --- | --- |
+| Course | **-13%** (-16 to -9) | **-10%** (-13 to -7) |
+| Depth | **-18%** (-24 to -10) | **-4%** (-6 to -1) |
+| Down or up | -5% (-8 to -3) | -2% (-5 to 0) |
+| Pace | **-15%** (-21 to -11) | **-6%** (-12 to -2) |
+
+Made after the likeness was known, so a gain was expected. The left column includes whales that came back. The right one leaves out near companions too, and its weights come from few days. No sound enters beyond where, how deep and how fast a whale clicks.
 
 ## Is the pace only a shared depth, or the clock?
 
@@ -89,7 +103,7 @@ Whales of an hour share a depth, and a deeper whale clicks faster. That alone co
 
 ## What it means for finding a listener
 
-A forecast of a whale from its neighbours can look good only because they share the hour. **The fair rival is another whale of the same place, heard an hour earlier or later.** That whale can be known without any contact at the moment in question. We advise it as a standard control for every claim about neighbours.
+A forecast of a whale from its neighbours can look good only because they share the hour. **The fair rival is another whale of the same place, heard 12 to 30 minutes earlier.** That whale can be known without any contact at the moment in question. A whale from an hour away is a little too easy to beat, as @sergey-nechaev found: the mean of the four measures falls from 0.33 at 0.2 to 0.5 hours to 0.25 after that. We advise this control for every claim about neighbours.
 
 ## Limits
 
@@ -98,6 +112,6 @@ A forecast of a whale from its neighbours can look good only because they share 
 - What the hour brings is not known. For pace, hunting depth is not the main reason and the clock hardly one. Left are the prey of the hour, the kind of company, or both.
 - Recordings last 5 to 9 minutes, about three an hour. Ties that need a longer view are not seen.
 
-**What would refute it:** at another site with distances, certain strangers an hour apart that are no more alike than whales of other days.
+**What would refute it:** at another site with distances, whales an hour apart, too far away to be one, that are no more alike than whales of other days.
 
 [Replay](../experiments/README.md#an-hour-not-a-moment) · Source: [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)
