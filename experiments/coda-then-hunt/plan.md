@@ -3,6 +3,8 @@
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Pushed before any Azores coda was compared with a start of hunting. The question, the rules and the programs are by Claude Code (Opus 5.6).
 
 > **Result, added after scoring.** Not held: 13 starts right after a coda, 8.49 expected, p .074. A second program from this text gives the same. The first corner of every line lies .004 units before hour 0 and is left out by rule 1. With it kept: 14 against 8.83, p .051. See the [result page](../../theories/failed/coda-then-hunt.md). The text below is unchanged.
+>
+> **Correction, 23 December, after scoring.** The row "Without any one date" in the Dominica table left out blocks of ten days. By single dates: 112 to 127 starts, 19 to 24 against 6.3 to 8.1, .00001 or less. The rules of the Dominica count that this text lacks are on the result page.
 
 ## Question
 

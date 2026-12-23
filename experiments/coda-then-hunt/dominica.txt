@@ -30,13 +30,16 @@ Grid 0, older codas only, none in the last 52.5 m           128    10     11.34 
 Grid 0, own coda, none heard                                128     6      2.73     0.054
 Grid 0, coda heard, none of its own                         128     4      2.90      0.33
 Grid 0, both                                                128    18      5.21   1.4e-06
-Grid 0, without 14_10                                       115    22      6.92     2e-07
-Grid 0, without 14_11                                        99    21      7.56   3.5e-06
-Grid 0, without 15_06                                       121    20      6.30   1.2e-06
-Grid 0, without 15_07                                       114    23      7.99   6.5e-07
-Grid 0, without 15_08                                       121    23      7.05   6.7e-08
-Grid 0, without 15_09                                        91    14      5.30   0.00045
-Grid 0, without 15_10                                       118    24      7.91   1.6e-07
-Grid 0, without 16_10                                       123    23      7.05   7.8e-08
-Grid 0, without 16_11                                       127    24      7.73   1.1e-07
-Grid 0, without 16_13                                       121    22      7.91   2.9e-06
+Grid 0, without 14_106                                      115    22      6.92     2e-07
+Grid 0, without 14_114                                      115    23      7.48     2e-07
+Grid 0, without 14_119                                      112    22      8.00     3e-06
+Grid 0, without 15_061                                      121    20      6.30   1.2e-06
+Grid 0, without 15_078                                      114    23      7.99   6.5e-07
+Grid 0, without 15_085                                      121    23      7.05   6.7e-08
+Grid 0, without 15_090                                      114    20      6.61   2.5e-06
+Grid 0, without 15_091                                      112    19      6.49     8e-06
+Grid 0, without 15_097                                      121    23      8.06     1e-06
+Grid 0, without 15_100                                      118    24      7.91   1.6e-07
+Grid 0, without 16_103                                      123    23      7.05   7.8e-08
+Grid 0, without 16_115                                      127    24      7.73   1.1e-07
+Grid 0, without 16_133                                      121    22      7.91   2.9e-06

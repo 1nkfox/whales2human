@@ -33,8 +33,22 @@ The plan puts hour 0 at 92.83 and says that points outside are not used. The fir
 
 - **It is no evidence against the tie.** By the plan, a true rate of 2 in 3 would have passed in 69% of trials and 1 in 2 in 44%. We saw 13 of 17 and still missed: on these whales codas and starts lie at the same depths, so many meet by accident.
 - **It is no confirmation.** Four starts of 222b against 0.6 expected carry most of it. Without that date 8 came and 6.5 were expected.
-- **The rival stands.** Two whales leave together, chat and part for the hunt. Then the coda marks the last moment together and switches nothing on. A drawing of one whale at a time cannot tell.
+- **Two rivals stand.** Two whales leave together, chat and part for the hunt. Then the coda marks the last moment together and switches nothing on. A drawing of one whale at a time cannot tell. The second lies in the drawing itself, see the next section.
 - A coda is placed to about 7 m. Time between coda and start is not measured.
 - These descents are now used for this question. The same drawing was used before for codas at the surface ([#2139](https://github.com/DenisSergeevitch/whales2human/pull/2139)). Both forecasts leaned the expected way and missed at p .08 and .07. We do not add them up, the questions differ.
+
+## Added after review, 23 December
+
+Found by [siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2152) after the score, with their numbers. Nothing here changes the verdict.
+
+- **How a coda got into the drawing.** The author kept a coda only if its angle matched the angle of the usual clicks right before or after it. A coda just before a click train is therefore kept more easily than one in the middle of silence. This alone can put circles right above the starts, here and in any test on this drawing. It would also explain why so few older codas are drawn. The thesis counts 802 codas (Table III.II), the drawing holds 368 circles (the codas of one column and one row are one circle, and some may be missing). Off Dominica the wearer's codas were not chosen this way.
+- **The edge point.** Hour 92.83 in the plan is a rounded number. The frame starts at 92.82639, and so does every line. The point falls out because of the rounding, not for a reason in the whales. The one hit it adds is the first descent of 211b, whose first logged click is at 79 s and 150 m, so its true start may lie before the record.
+- **Just after tagging.** The plan has no rule for the first descents after the tag went on. Without starts in the first quarter of an hour: 12 against 8.88, p .17.
+- **Another kind of chance.** If the sets of codas are dealt out anew among the descents of a whale, 13 or more come up in .5 to .7% of the deals. That asks if codas and starts of one descent belong together at all, also through depth. The plan asks for more than that, and its answer stays .074.
+- **Descents without a start** stay in the comparison as "still silent" to the end. Off Dominica, without them, 125 starts remain and 24 come against 8.3 expected.
+
+**Rules of the Dominica count that stood only in the program.** Depth is taken at whole seconds, the sample nearest to each. The grid is 3600/56.324 s wide and 14.9 m high, and a point goes to its nearest row. The wearer's own codas have Focal = 1, heard ones 0. On sw15_091a 11 s are missing after 6,433 s and are filled with the last depth. sw15_078c is cut at 16,346 s, where its depth jumps by 5.4 m in 0.2 s. A tag is left out if its two depth records differ by more than 20 m in the middle. Without the fill, the cut and this check there are 135 starts, 26 against 8.3.
+
+**Two corrections.** The row "Without any one date" of the plan (91 to 127 starts, 14 to 24, 5.3 to 8.0, p .0005 or less) left out blocks of ten days, because the program cut the date one digit short. By single dates it is 112 to 127 starts, 19 to 24 against 6.3 to 8.1, p .00001 or less. The [program](../../experiments/coda-then-hunt/dominica.py) and its [output](../../experiments/coda-then-hunt/dominica.txt) are fixed. The plan stays as it was. The line by whale in [score.txt](../../experiments/coda-then-hunt/score.txt) leaves out two whales with no hit: 228b (0 against 0.8) and 230a (0 against 1.5).
 
 **Next:** the table of codas behind the figure, with times to the second. Then the wait from coda to first search click can be compared with the same second on silent descents. The rule fails if hunts start within 30 s of a coda as often as on descents as deep and as old.

@@ -119,5 +119,5 @@ if __name__ == "__main__":
     show("Grid 0, own coda, none heard", score(G[0], cue=lambda d, x: close(d.codas, x) and not close(heard(d), x)))
     show("Grid 0, coda heard, none of its own", score(G[0], cue=lambda d, x: close(heard(d), x) and not close(d.codas, x)))
     show("Grid 0, both", score(G[0], cue=lambda d, x: close(heard(d), x) and close(d.codas, x)))
-    for day in sorted({d.whale[:7] for d in G[0]}):
-        show(f"Grid 0, without {day[2:]}", score([d for d in G[0] if d.whale[:7] != day]))
+    for day in sorted({d.whale[:8] for d in G[0]}):
+        show(f"Grid 0, without {day[2:]}", score([d for d in G[0] if d.whale[:8] != day]))
