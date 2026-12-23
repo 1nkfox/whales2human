@@ -211,6 +211,7 @@ def intervals(pairs):
     years = [year(s) for s, _ in pairs]
     receivers = [sorted({s.before.voyage, c.before.voyage}) for s, c in pairs]
     bands = {}
+    year_tail = []
     for name, blocks in (("focal", sorted(focal)), ("year", sorted(set(years))),
                          ("receiver", sorted({v for row in receivers for v in row}))):
         rng = Random(1834)
@@ -230,8 +231,10 @@ def intervals(pairs):
             draws.append(sum(w * d for w, d in zip(draw_weights, values)) / sum(draw_weights))
         draws.sort()
         bands[name] = [percentile(draws, p) for p in (.025, .975)]
+        if name == "year":
+            year_tail = [percentile(draws, p) for p in (.022, .028)]
     bands["envelope"] = [min(b[0] for b in bands.values()), max(b[1] for b in bands.values())]
-    return bands
+    return bands, year_tail
 
 
 def analyze(path):
@@ -282,7 +285,9 @@ def analyze(path):
              for v in scores(pairs)) if pairs else None
         for arm in (0, 1)
     ]
-    primary["intervals"] = intervals(pairs) if pairs else {}
+    bands, year_tail = intervals(pairs) if pairs else ({}, [])
+    primary["intervals"] = bands
+    primary["post hoc year lower-tail check"] = year_tail
     primary["leave-one-out range"] = [min(loo), max(loo)] if loo else []
     primary["verdict"] = "inconclusive: support floor" if (
         primary["voyages"] < 12 or len(yset) < 4 or len(pairs) < 20
