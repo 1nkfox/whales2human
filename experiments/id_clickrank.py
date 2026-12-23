@@ -48,7 +48,7 @@ def intervals(remote):
                 continue
             end = hi
             used.update(labels)
-            yield name,x[lo:hi+1,0],fs,np.array(t)-lo
+            yield name,x[lo:hi+1,0],fs,np.array(t)-lo,np.array(labels)
 
 
 def peaks(x,fs):
@@ -76,12 +76,12 @@ def features(z,p,fs):
                            [ratio(rms(a,b),noise) for a,b in [(-8,-2),(-2,0),(0,2),(2,8)]])
 
 
-def fit():
+def fit(panels=(False,True)):
     blocks,targets = [],[]
-    for remote in (False,True):
+    for remote in panels:
         n = pos = neg = 0
         files = set()
-        for name,x,fs,t in intervals(remote):
+        for name,x,fs,t,_ in intervals(remote):
             files.add(name)
             n += 1
             z,p = peaks(x,fs)
@@ -114,17 +114,23 @@ def fit():
                 design.T@(w*(expit(h)-y))+np.r_[0,b[1:]])
 
     model = minimize(loss,np.zeros(design.shape[1]),method='BFGS',jac=True,tol=1e-8)
-    assert abs(model.jac).max()<1e-4
     b = model.x
+    # Finish a stalled fit using the exact logistic Hessian.
+    if abs(model.jac).max()>=1e-4:
+        prob = expit(design@b)
+        H = design.T@((w*prob*(1-prob))[:,None]*design)
+        H[1:,1:] += np.eye(x.shape[1])
+        b = b-np.linalg.solve(H,model.jac)
+    assert abs(loss(b)[1]).max()<1e-4
     for name,vec in [('mean',mu),('sd',sd),('coef',b)]:
         print(name,np.round(vec,6))
     return lambda v: b[0]+((v-mu)/sd)@b[1:]
 
 
-def select(p,score):
+def select(p,score,spacing=441):
     picked = []
     for q in p[np.argsort(-score,kind='stable')]:
-        if all(abs(q-other)>441 for other in picked):
+        if all(abs(q-other)>spacing for other in picked):
             picked.append(q)
             if len(picked)==7:
                 break
@@ -187,14 +193,15 @@ def report(label,data):
               len(doubles),sum(r['matches']==7 for r in doubles),*rates,*counts)
 
 
-predict = fit()
-data = list(evaluate(predict))
-print('subset method n marks full doubles full_doubles quiet loud S04_issued correct Remote_issued correct')
-report('all',data)
-for day in sorted({r['day'] for r in data}):
-    report(day,[r for r in data if r['day']==day])
-    report('omit'+day,[r for r in data if r['day']!=day])
-with (here/'id-clickrank-decisions.csv').open('w') as f:
-    out = csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n')
-    out.writeheader()
-    out.writerows(data)
+if __name__=='__main__':
+    predict = fit()
+    data = list(evaluate(predict))
+    print('subset method n marks full doubles full_doubles quiet loud S04_issued correct Remote_issued correct')
+    report('all',data)
+    for day in sorted({r['day'] for r in data}):
+        report(day,[r for r in data if r['day']==day])
+        report('omit'+day,[r for r in data if r['day']!=day])
+    with (here/'id-clickrank-decisions.csv').open('w') as f:
+        out = csv.DictWriter(f,fieldnames=list(data[0]),lineterminator='\n')
+        out.writeheader()
+        out.writerows(data)
