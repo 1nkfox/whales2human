@@ -2,7 +2,7 @@
 
 **Sperm whales that hunt near one seafloor recorder resemble each other in four ways: course, depth, click pace, and whether they are going down or up.** The likeness fades over some six hours and is gone after three days.
 
-**So whales heard earlier foretell a little how the next one will hunt.** We foretold a whale from those heard 12 to 90 minutes before it. The squared error fell by 13% for its course, 18% for its depth and 15% for its pace. With only those that are too far away to be the same animal at 2 m/s it fell by 10%, 4% and 6% ([forecast](#a-forecast-that-looks-only-back)).
+**So whales heard earlier foretell a little how the next one will hunt.** We foretold a whale from those heard 12 to 90 minutes before it. The squared error fell by 13% for its course, 18% for its depth and 15% for its pace. With only those that are too far away to be the same animal at 2 m/s it fell by 10%, 4% and 6% ([forecast](#a-forecast-that-looks-only-back)). **The forecast tells the hour and not the whale:** one common value for all whales of a recording does as well.
 
 **This is no sign that they listen.** It fits a cause that all whales of a place and an hour share, and we do not know which. Whales heard in the same minutes are a little more alike than whales half an hour apart in one set of seasons and not in the other.
 
@@ -56,7 +56,7 @@ So an hour or two looks like a common length in both oceans. Hatteras is the exc
 
 There each whale is known, and the two are near each other.
 
-- **Pace agrees.** @AndreyBobrov ([#2003](https://github.com/DenisSergeevitch/whales2human/pull/2003)) finds that the pace of a companion goes along almost as well one hunt earlier or later (+0.36) as in the same hunt (+0.45), on six pairs.
+- **Pace fits.** @AndreyBobrov ([#2003](https://github.com/DenisSergeevitch/whales2human/pull/2003)) finds on 16 tag pairs that a companion's pace goes along in the same hunt (+0.35) and about two thirds as well in the hunt before or after (+0.22), about an hour away. Whether the same hunt adds anything is open for pace, +0.13 (-0.01 to +0.28). For depth it does, +0.28 (+0.10 to +0.49). Corrected by @AndreyBobrov on 23 December 2026, we had cited +0.45 and +0.36.
 - **Depth goes further.** Four companions in the Gulf of California hunt at more similar depths in the same dive than in the dives beside it, found by @Danikanik ([#1566](https://github.com/DenisSergeevitch/whales2human/pull/1566)). @katymyk ([#2040](https://github.com/DenisSergeevitch/whales2human/pull/2040)) puts about half of the agreement into the single dive. The rest fades within some hours.
 
 **So "not the moment" does not hold for the depth of close companions.** Our pairs are 15 degrees apart or more, usually more than a kilometre, and miss them.
@@ -85,6 +85,16 @@ The tables above treat earlier and later whales alike, as @siriusfreak pointed o
 
 Made after the likeness was known, so a gain was expected. The left column includes whales that came back. The right one leaves out near companions too, and its weights come from few days. No sound enters beyond where, how deep and how fast a whale clicks.
 
+**It does not tell the whales of one recording apart.** @lwroo [gave all whales of a recording the same forecast](https://github.com/DenisSergeevitch/whales2human/pull/2097#issuecomment-7992184979), the mean of theirs, and it did better. We get the same with a [program of our own](../experiments/moves-together/scene.txt).
+
+| Squared error | Own forecast, all / far ones | One for the recording, all / far ones |
+| --- | --- | --- |
+| Depth | -18.0% / -3.9% | -18.6% / -4.2% |
+| Down or up | -5.1% / -1.6% | -4.8% / -2.2% |
+| Pace | -15.4% / -6.4% | -16.2% / -7.3% |
+
+So the whole gain lies between recordings. Course is left out here, because its forecast is turned to the line of sight of each whale.
+
 ## Is the pace only a shared depth, or the clock?
 
 Whales of an hour share a depth, and a deeper whale clicks faster. That alone could make them click alike. Or prey rises and sinks with the light, and the hour of the day sets the pace. We [planned a test](../experiments/moves-together/cause-plan.md) on 2018-2019 and scored it once on the two other seasons, 999 whales on 107 station-days.
@@ -97,7 +107,7 @@ Whales of an hour share a depth, and a deeper whale clicks faster. That alone co
 | Pace of whales on other days, same time of day | 0.00 (-0.06 to 0.05) | **+0.07 (0.00 to 0.14), undecided** |
 | Depth of whales on other days, same time of day | +0.03 (-0.03 to 0.08) | **-0.03 (-0.08 to 0.01), held** |
 
-**The shared pace is not just the shared depth.** Our depths have errors. Even if only 40% of their spread were true, a shared depth would explain about +0.12 of the +0.45.
+**The shared pace is not just the shared depth.** Our depths have errors. Even if only 40% of their spread were true, a shared depth would explain about +0.12 of the +0.45. Tags agree: with the depth of each hunt held, @AndreyBobrov's link of pace falls from +0.36 to +0.24 (p = .066, [16 pairs](https://github.com/DenisSergeevitch/whales2human/pull/2097#issuecomment-7993352189)).
 
 **The clock is at most a small part.** It does nothing for depth that we can see. For pace the upper end, +0.14, is just over the limit of our plan, +0.12.
 

@@ -23715,7 +23715,7 @@ python3 review.py
 python3 figure.py
 ```
 
-`review.py` holds the forecast from earlier whales and the mean of the four measures ([output](moves-together/review.txt)).
+`review.py` holds the forecast from earlier whales and the mean of the four measures ([output](moves-together/review.txt)). `scene.py` gives one forecast to all whales of a recording ([output](moves-together/scene.txt)).
 
 `cause.py` is the [second planned test](moves-together/cause-plan.md): [test seasons](moves-together/cause-test.txt), [development](moves-together/cause-development.txt).
 
