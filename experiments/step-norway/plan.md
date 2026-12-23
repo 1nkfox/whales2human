@@ -25,3 +25,7 @@ Written on 2026-12-23 by an AI coding agent under the direction of @boris-timofe
 **Power, before the score:** 10 tags on 8 dates, 2,092 trains, median gap 0.62 s, 52 s between headings, a turn of 10 degrees in the median. A true slope of −0.3 is found in 84% of made-up sets, −0.5 in 99%, with 2% false alarms.
 
 **Second program.** No shared code: pairs of trains of one dive with like depth, like time between and like pitch, and gaps that differ by 10% or more. How often does the one with the longer gap go with the smaller turn a second?
+
+---
+
+**Note of 2026-12-23, after the score,** asked for by @YevgeniyMovsesov. The trial on Dominica was run before this plan with a program that was not in the commit. It is `coarse.py` now, unchanged in what it does: stretches one after the other, deeper than 200 m and than *half* the greatest depth of the dive (the later programs use 70%), the net change of bearing *not* reduced by the tilt, 8 clicks or more, and no gap below 0.25 or above 4 s that starts within. Depth, place, its square, and the tilt with and without sign are taken out within dives. The interval draws tags and not dates.

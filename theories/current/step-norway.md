@@ -19,7 +19,7 @@ The rule is to leave out a tag if more than half of its steps show no turn at al
 
 Isojunno and colleagues give for each train of usual clicks the median gap and the heading of the whale at its start. The turn from the start of one train to the start of the next takes some 50 s, with the train and a pause in it and no chase. Only rows from before any sonar are used.
 
-This is coarser than off Dominica, where the nose was followed second by second. So we tried the coarse way there first. Between moments 20, 40 and 60 s apart it gave −0.70, −0.72 and −1.16. The plan asked for a slope between −0.4 and −1.6 to call the tie of the same size.
+This is coarser than off Dominica, where the nose was followed second by second. So we tried the coarse way there first. Between moments 20, 40 and 60 s apart it gave −0.70, −0.72 and −1.16 (`coarse.py`, which was missing from the first version). @YevgeniyMovsesov filled in what the plan had not said in another way and got −0.73, −0.81 and −0.54, the last with a very wide interval (−1.80 to +0.90) on 13 tags. So the tie is there at 20 and 40 s, and 60 s is not to be leaned on. The plan asked for a slope between −0.4 and −1.6 to call the tie of the same size.
 
 | Slope of the turning on the gap, within dives | Value | 95% over dates | Below zero | One-sided p |
 | --- | ---: | ---: | ---: | ---: |
@@ -55,9 +55,9 @@ A whale that keeps its nose on one thing while it swims past must turn faster wh
 
 So a gaze on one thing at rest and paths of one fixed curve are out here too. Changing targets and curves that widen with the speed are not. **The slope is well below 0:** these whales turn less when they swim faster, as if they had two ways to swim, to travel straight and fast or to look around slowly. That was not foretold. The second program finds too few like pairs to say anything (one tag). A gaze on prey that moves is still open.
 
-## One size of step for all? No
+## One size of step for all? It cannot be told
 
-Measured in the same coarse way at the bottom of dives (`size.py`, after the scores), males off Norway turn by 0.27 degrees a click (0.23 to 0.32) and the whales of Dominica by 0.21 (0.19 to 0.23). The males click more slowly (0.60 against 0.49 s) and turn as fast (0.44 against 0.42 degrees a second). **So from sea to sea it is the speed of turning that stays the same and not the step.** The tie holds within the dives of one whale. A fixed angle that belongs to the species is not seen. These steps are smaller than the 0.4 degrees of T-1894, since turns to and fro cancel over 50 s.
+Exploratory, with no plan (`size.py`). By the coarse measure the males off Norway turn by 0.27 degrees a click (0.23 to 0.32). For the whales of Dominica we get 0.21 (0.19 to 0.23), and @YevgeniyMovsesov, who cut the dives in another way, gets 0.28 to 0.29. **So the answer hangs on how the moments are chosen.** A first version said that the step is not of one size. That is withdrawn. Ours are moments 50 s apart, one after the other, deeper than 200 m and than 70% of the greatest depth, with pitch within 60 degrees at both ends, 8 clicks or more, and no gap below 0.25 or above 4 s that starts within.
 
 ## What it means
 
@@ -73,6 +73,7 @@ Measured in the same coarse way at the bottom of dives (`size.py`, after the sco
 
 ## Limits
 
+- The band from −0.4 to −1.6 in the plan came from our trial and is no sharp limit.
 - 7 whales on 5 dates. Two pairs swam on the same day, so these are not seven independent trials.
 - The table was used here for other questions, and gives trains as its authors cut them.
 - `BP` marks the time before the exposures of the experiment. The whales wore a tag and a ship was near.
