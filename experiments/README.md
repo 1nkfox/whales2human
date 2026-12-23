@@ -1,5 +1,17 @@
 # Reproduce the findings
 
+## T-2047 Surface-event latency and following-dive coverage
+
+[Result](../theories/failed/surface-event-latency.md) · [plan](surface-event-latency-plan.md) · [S06 hashes](surface-event-latency-inputs.sha256).
+Place the pinned S19A retag CSV at `$D/retag.csv` and the 21 checksum-matched S06 v2 10 Hz files in `$D/S06`. The programs verify S06 checksums. Python 3.11+, NumPy and SciPy are required.
+
+```sh
+python -I experiments/surface_event_latency.py --retag "$D/retag.csv" --tags "$D/S06" --details
+python -I experiments/surface_event_latency_check.py --retag "$D/retag.csv" --tags "$D/S06"
+```
+
+Expect 173 following-full-dive surfacings, 0 edge-adjacent, 0 with less than 120 s follow-up and 26 long tails, unchanged at −11.23 s and +11.23 s. No edge group exists, so the first-listed-coda latency contrast is not estimable. The independent check recounts 173 / 0 / 0 / 26. S06 is a pressure-coverage proxy, not evidence of acoustic continuity.
+
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
 
