@@ -43048,6 +43048,21 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREAD
 
 Check the synthetic controls before the measured counts. At 3 ms, budget 3, J737 gives 29 full and 22 opening, J548 gives 13 and 7. A switch tuple lists zero-based gain indices in lexicographic low, unity, high order, gap in doubled ticks and minimum weighted correlation. The counts under one common weighting use fixed original acceptance. The last table gives rotation bounds. Filter to `omitted=all` for the whole deployment. Omitted labels with more than a REC name describe retrospective credit or roster changes in the report.
 
+## T-2026 Window-padding sensitivity
+
+[Result](../theories/current/window-padding.md) · [Plan](s07-window-edge-plan.md) ·
+[Aggregate conditions](s07-window-edge-summary.csv) · [PR #2026](https://github.com/DenisSergeevitch/whales2human/pull/2026).
+
+This reuses the S07 WhAM stereo release `a2e5d6dd02fc60343e1288c33314e14e8b7aa5be` and the S19A sw061b table, as in [#2001's public plan](https://github.com/SeiOkami/whales2human/blob/6e4dd6793309ddc88d18a95ed9eba68b8f35c359/experiments/s07-pulse-shape-plan.md). Set `D` to a directory containing `S07/1204.wav` through `S07/1422.wav` and `S19A/dswp-2014-2016-retagged-maor-2025.csv`. The scripts verify every WAV hash in `stereo-caller-label.sha256` and the S19A SHA-256 recorded in the plan. They need only those pinned files and NumPy and SciPy. No source files or rows are included here.
+
+```sh
+python -I experiments/s07_window_edge.py "$D" --details > "$D/window-edge-result.csv"
+python -I experiments/s07_window_edge_check.py "$D" "$D/window-edge-result.csv"
+python -I experiments/s07_window_edge_summary.py "$D/window-edge-result.csv" > experiments/s07-window-edge-summary.csv
+```
+
+Expect 218 mapped rows, 1,310 annotated marks, no ambiguous, edge or clipped exclusions, 148,251 local maxima, 289 matched pairs and 76 exact-overlap components. The detailed output has 1,520 component-condition rows and is written beside the source inputs, outside the checkout. The independent checker rebuilds the pair set and directly evaluates the interpolated correlation; maximum numeric difference is `1.78e−15`. At full context the median marked-minus-decoy component contrast is `−0.004298` (`30` positive, `46` nonpositive). Nine of 20 cut conditions cross the planned sensitivity rule: all four at `16.67 μs`, all four at `125 μs`, and right-side reflection at `250 μs`. None do at `375` or `500 μs`. Dropping the largest-change component in each sensitive condition leaves its classification unchanged. This is a diagnostic of local window padding after full-file filtering, not a test of actual clip-edge filtering or a biological claim.
+
 ## Next move again
 
 [Result](../theories/failed/next-move-again.md) · [Plan](next-move-again/plan.md) · [Expected output](next-move-again/output.txt).
