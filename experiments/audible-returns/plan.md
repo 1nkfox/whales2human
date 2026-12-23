@@ -83,3 +83,20 @@ and [B](../quiet_spectral.py) S62R detectors from #579 in place of XLS,
 using their times columns in place of rows. Detectors use later samples
 and are retrospective reannotations only. Independently rebuild principal
 decisions. No raw files committed.
+
+### 2026-12-23 · Resolution before accuracy
+
+[Support code](run.py) gives n=69 as the first possible 80% crossing
+(discrete sawtooth, not a guarantee for every larger n). In May only
+32 choices differ in 66 attempts, 21 row-disjoint, 11 and 10 by date.
+In dated Remote 29/52, only 17 disjoint, 3,5,1,8 on four dates.
+Idealized powers .357 and .235. Undated 118/230 with 74 disjoint cannot
+rescue the split. No abstentions or missing targets in these panels.
+Both dated panels fail the floor. Proceed as measurement only.
+
+Use natural log of floored RMS and earlier shifted spectra for all
+three marks together. Count A wins, C wins and third classes separately
+on changes. Rotate with positive roll, one draw per file with cases.
+Add a collision check for #636 and #1470. Drop a quartet if any OTHER
+row's marked click lies within 5 ms inclusive of A, C or D opening.
+This uses later labels for sensitivity only.
