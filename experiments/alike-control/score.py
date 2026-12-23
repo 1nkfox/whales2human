@@ -89,20 +89,22 @@ def load(path):
         if f != "words" or m not in heads:
             continue
         q = {"calls": runs(read("words", m, w), read("dialogueActs", m, w)), "acts": (("dialogueActs", m, w) in files)}
-        head, hand, move = (read(k, m, w) for k in ("headGesture", "handGesture", "movement"))
+        head, move = (read(k, m, w) for k in ("headGesture", "movement"))
         h = list(timed(head)) if head is not None else []
-        q["complete"] = bool(h) and hand is not None and move is not None
+        q["complete"] = bool(h) and move is not None
         if q["complete"]:
-            def pick(ok):
-                return [(a, b) for a, b, k in h if ok(k)]
+            body = list(timed(move))
+
+            def pick(ok, events=h):
+                return [(a, b) for a, b, k in events if ok(k)]
             q["layers"] = [pick(lambda k: k == "concord_signal"),
                            pick(lambda k: k not in ("concord_signal", "no_comm_head", "off_camera")),
                            pick(lambda k: k == "no_comm_head"),
-                           [(a, b) for a, b, k in timed(hand) if k != "off_camera"],
-                           [(a, b) for a, b, k in timed(move) if k != "off_camera"]]
-            q["blind"] = pick(lambda k: k == "off_camera")
+                           pick(lambda k: k == "take_notes", body),
+                           pick(lambda k: k not in ("take_notes", "sit", "off_camera"), body)]
+            q["blind"] = pick(lambda k: k == "off_camera") + pick(lambda k: k == "off_camera", body)
             q["lo"], q["hi"] = min(a for a, _, _ in h), max(b for _, b, _ in h)
-            q["types"] = [collections.Counter(k for _, _, k in v) for v in (h, timed(hand), timed(move))]
+            q["types"] = [collections.Counter(k for _, _, k in v) for v in (h, body)]
         P[m, w] = q
 
 
@@ -301,9 +303,11 @@ def count():
     done = {k: q for k, q in P.items() if q["complete"]}
     print(f"{len({m for m, _ in P})} meetings with head gestures, {len(P)} people-meetings, {len(done)} with all layers,",
           f"{len({m[:-1] for m, _ in done})} groups; dialogue acts for {sum(q['acts'] for q in P.values())}")
-    for i, name in enumerate(("head", "hand", "movement")):
+    for i, name in enumerate(("head", "movement")):
         print(name, dict(sum((q["types"][i] for q in done.values()), collections.Counter())))
     n = [usable(q, heard(m, w)).sum() for (m, w), q in done.items()]
+    reach = [sum(len(r) for d in draw(np.random.default_rng([SEED, s, 0])) for r in d["rows"]) / 2071 for s in range(100)]
+    print(f"share of 2,071 calls reached by a sample: mean {np.mean(reach):.2f}, {min(reach):.2f} to {max(reach):.2f}")
     print("usable calls per listener and meeting: median", np.median(n), "least", min(n), "most", max(n))
     kinds = np.bincount(np.concatenate([q["calls"][:, 3] for q in P.values()]).astype(int), minlength=6)
     print("calls by kind", kinds)

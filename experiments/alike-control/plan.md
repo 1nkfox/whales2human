@@ -96,3 +96,14 @@ on average, fewer than 11 groups can serve, or both gates fail. Then the counts 
 People see each other, and the annotators named a nod after its use. Shares of labelled events have less noise than a tag's
 sensors, so people are the easy case. "Sees" would not show that whales do not listen, only that an answer as regular as
 people's would have shown. "Blind" means the failure of T-1079 says little about listeners.
+
+## Settled after counting elements, before any join
+
+2026-12-23. The counts are of files, types and usable calls. No gesture was set beside a call.
+
+- Hand gestures exist for 61 people in few meetings, so only 4 groups would qualify. That layer is dropped.
+- The movement layer covers all 46 meetings. Its commonest type is `sit`, the resting state. So the five measures are:
+  (1) `concord_signal`, (2) other head gestures, (3) `no_comm_head`, (4) `take_notes`, (5) any other movement except `sit`.
+- `off_camera` in the movement layer also makes a call unusable.
+- 170 people in the 46 meetings have both layers, from 15 groups. Dialogue acts exist for all. A sample reaches 83% of the 2,071 calls on average
+  (55 to 100%), above the limit of half.
