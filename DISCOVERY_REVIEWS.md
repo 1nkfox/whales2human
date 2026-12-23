@@ -624,7 +624,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-23 · @ERuban · [#1753](https://github.com/DenisSergeevitch/whales2human/pull/1753). No discovery changed. [Familiar openings](experiments/reunion/README.md) worsened forecasts of matching return types. The count alone cannot establish coordination; this does not change W03’s observation about when the two voices began.*
 
-*2026-12-23 · @ERuban · [#2093](https://github.com/DenisSergeevitch/whales2human/pull/2093). No discovery changed. [Matching whole sequences](experiments/whole-turns/README.md) did not establish joint changes of opening pace. The selection of roles was sensitive to section boundaries. This does not test the arrival order in W03.*
+*2026-12-23 · @ERuban · [#2093](https://github.com/DenisSergeevitch/whales2human/pull/2093). No discovery changed. At 1.5 s every later step was forced. [Splitting an excerpt](experiments/whole-turns/README.md#what-sets-the-sign) changed the selected roles and reversed the small signed mean even before subtracting the reference. This does not establish joint pace changes or test the arrival order in W03.*
 
 *2026-12-22 · @ERuban · [#1604](https://github.com/DenisSergeevitch/whales2human/pull/1604). No discovery changed. [Paired return times](experiments/duet/README.md) tests when both labels start again, not the initial switch in W03. The gain over a stricter shared clock depended on one date and the planned update failed in May.*
 

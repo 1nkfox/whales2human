@@ -26,7 +26,7 @@ Both tables contain these four calls. The **opposite** directions were invisible
 
 ## Planned result: fail
 
-[Full scores, exclusion counts and omissions](scores.txt). The main panel met support: 86 steps (40 required), four groups with at least three, 33 movable on the canonical path (20 required). All 144 admissible links coexist, so even a global solution has no choice. The absolute lag veto on near copies removed no later links. No sign reversal between the local and canonical scores in either native later panel.
+[Full scores, exclusion counts and omissions](scores.txt). The main panel met support: 86 steps (40 required), four groups with at least three, 33 movable on the canonical path (20 required). At the planned 1.5 s limit all 144 admissible links in later S01 coexist. Every later step was forced in both native tables (86/86 S01, 87/87 S19A). The local count, the greedy alignment and every maximum alignment gave the same score within each table. These panels cannot tell us which method works better when partners are ambiguous. The near-copy veto removed no later links.
 
 | View | Local steps | Whole: same / opposite / neutral | Expected signed sum, pooled | Local mean | Whole mean | All maximum paths, means |
 |---|---:|---:|---:|---:|---:|---:|
@@ -36,6 +36,20 @@ Both tables contain these four calls. The **opposite** directions were invisible
 | S19A later | 87 | 1 / 1 / 85 | 0.305495 | −0.004456 | −0.004456 | −0.004456 |
 
 The earlier mean falls to +0.013799 without the two-step 119a group. Later, 115b has only two steps and the weakest S01 group contrast. Omitting 133b+134a leaves −0.001727. Only two-role excerpts give +0.001300; ignoring the two history classes gives +0.001648. The threshold, omission and reannotation conditions fail. Most steps do not involve two large changes. These scores neither rule out smaller changes nor measure whether the other whale answered.
+
+### What sets the sign?
+
+[Review by @YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/2093#pullrequestreview-6478944908) prompted this breakdown of the existing scores. **Forced** means a step is in every maximum alignment. **Movable** means that rotating the changes can alter the product at that step, not that another partner is available.
+
+For each group divide the observed signed sum (same minus opposite) and the reference sum by that group's local step count, then average each column equally across groups. The pooled reference above is not the quantity subtracted from the observed mean.
+
+| Later S01 | Observed mean | Reference mean | Excess |
+|---|---:|---:|---:|
+| Original five groups | +0.006250 | +0.003951 | +0.002299 |
+| Omit 133b+134a | 0 | +0.001727 | −0.001727 |
+| Split sw100b003 (post hoc), all five groups | −0.001442 | +0.001844 | −0.003286 |
+
+The two negative scores have different explanations. In [the original panel](scores.txt), the only joint acceleration contributes `(1/32)/5`. Omit its group and every remaining step is neutral: the negative excess comes entirely from subtracting the reference. In [the split panel](challenge.txt), 100b goes from 23 to 26 steps, including one opposing change. The two nonzero observations cancel in the pooled count, but their groups have different sizes: `(1/32 − 1/26)/5` is already negative before the reference is subtracted.
 
 ## What could overturn the sign? Retrospective checks only
 
