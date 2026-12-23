@@ -1,10 +1,10 @@
-# T-NNNN · Killer whales have no common side, but each tag seems to keep one of its own
+# T-1850 · Killer whales have no common side, but each tag seems to keep one of its own
 
 **Sperm whales roll onto their back by the left side ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). Killer whales as a kind show no side:** 46% of the rolls go by the left (95% from 36 to 57%, 16 tags, 298 rolls, p = .52). By the frozen plan that is undecided. **But the tags differ far more than chance allows,** from 12 to 90% by the left (p = .005), and one half of a tag's dives foretells the other (r = .72). It looks as if some killer whales are left-sided and some right-sided, as people are. That part was named in the plan without a vote, so it is exploratory.
 
 ![Share of rolls by the left side for each tag](../../experiments/orca-side/results/side.png)
 
-2026-12-23 · main vote undecided, own side exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/orca-side/plan.md) in [2ed7eb9](https://github.com/boris-timofeenko/whales2human/commit/2ed7eb91d5322964904fe16027c831bfe09bed25), with 8 of 25 files here, power added in [e810f5f](https://github.com/boris-timofeenko/whales2human/commit/e810f5fa7c1a0b21e5aa82c437ce144d03e2cebf) with all of them, both before any side was looked at · [Output](../../experiments/orca-side/results/)
+2026-12-23 · main vote undecided, own side exploratory · @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) · [Plan](../../experiments/orca-side/plan.md) in [2ed7eb9](https://github.com/boris-timofeenko/whales2human/commit/2ed7eb91d5322964904fe16027c831bfe09bed25), with 8 of 25 files here, power added in [e810f5f](https://github.com/boris-timofeenko/whales2human/commit/e810f5fa7c1a0b21e5aa82c437ce144d03e2cebf) with all of them, both before any side was looked at · [Output](../../experiments/orca-side/results/)
 
 ## Why ask
 
