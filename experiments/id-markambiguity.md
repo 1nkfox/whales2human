@@ -101,3 +101,14 @@ agreement errors. All five queries had unique timing matches. The
 finalist pair stayed fixed. Three leading names changed and two
 unchanged leaders crossed 0.80. Four errors concerned the same new
 label on Feb 1.
+
+### Sensitivity to individual recordings
+
+[Single edits](id-marktrace.md) show how changing the feature curve of
+a third label can alter the decision between two others. No single edit
+both produced and reversed the same extra error.
+[Requiring unanimous refits](id-markvote.md) retained three of 34
+answers, including one error. [Component 161](id-mark161.md) explains
+25 withdrawals on February 18 alone. Omitting it from verifier training
+eliminated all 21 cross-day positive pairs for 5703. All 28 first choices
+on that date stayed correct, but only three passed the gate instead of 27.

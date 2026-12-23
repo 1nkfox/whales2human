@@ -240,4 +240,4 @@ for stage in ('fit','gallery','both','full'):
     for i in sorted(focus):
         a,b = [{r['edit'] for r in details if r['direction']==v and r['stage']==stage and r['query']==i
                 and r['focal_change'] and r['edit']!='all'} for v in ('insert','restore')]
-        print(stage,i,'common',','.join(map(str,sorted(a&b))))
+        print(stage,i,'common',','.join(map(str,sorted(a&b))) or 'none')

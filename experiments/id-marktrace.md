@@ -29,8 +29,8 @@ Insertion changes gated decisions on 185 (error removed), 216 (hit gained) and 2
 
 ## Replay
 
-Use markfactor e278f37f9 inputs and environment. The fifth argument is its decisions CSV. Both whole-history endpoints are verified against prior decisions. The stage called both changes verifier and gallery while leaving direct training fixed. The changes CSV includes every focal and whole-history comparison plus other single-edit cases with a leader, direct or gate change. Query totals include unchanged cases too.
+Use [markfactor](id-markfactor.md) inputs and environment. The fifth argument is its decisions CSV. Both whole-history endpoints are verified against prior decisions. The stage called both changes verifier and gallery while leaving direct training fixed. The changes CSV includes every focal and whole-history comparison plus other single-edit cases with a leader, direct or gate change. Query totals include unchanged cases too.
 
 ```
-OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_marktrace.py D ../research-id-markambiguity/experiments/id-markambiguity-sets.csv D/id-pcmfolds-edges.csv R ../research-id-markfactor/experiments/id-markfactor-decisions.csv | cmp - experiments/id-marktrace-results.txt
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python -IB experiments/id_marktrace.py ../inputs experiments/id-markambiguity-sets.csv ../inputs/id-pcmfolds-edges.csv ../research-id-runoff/experiments/id-markfactor-decisions.csv | cmp - experiments/id-marktrace-results.txt
 ```

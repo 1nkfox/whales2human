@@ -54,8 +54,8 @@ with the proposed catalogue label.
 
 ## Replay
 
-As in [#2221](../../research-id-runoff/experiments/id-runoff.md)
-at 72e6cb5dc, place id-pcmfolds-edges.csv, id-shortlist-decisions.csv
+As in [#2221](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoff.md)
+at 72e6cb5dc, keep its experiments directory in ../research-id-runoff and place id-pcmfolds-edges.csv, id-shortlist-decisions.csv
 and id-frontier-witnesses.csv in ../inputs. Use Python 3.11,
 NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2. The script checks
 both original source hashes before import and verifies all 449

@@ -29,7 +29,7 @@ retain their original features.
 
 In 111 the forced rerank mislabels 327 as 5560 but the score is
 0.549, below threshold. Only 329, 350 and 351 are issued. The
-[unanimity check](../../research-id-markvote/experiments/id-markvote.md)
+[unanimity check](id-markvote.md)
 cannot retain 329 because it was originally withheld. Across 15
 other historical components carrying 5703 and seven nonempty
 interventions each, agreement gives 27–28 correct calls and no
@@ -57,8 +57,8 @@ gives 15–28 (median 28, component mean 27.03). The exchange with
 depend on the specific features assigned to the rare date.
 
 This follows the earlier [#1729](id-coloration.md) finding on
-a different verifier and [#2207](../../research-id-refit161/experiments/id-refit161.md)
-under held-date masks. [#2320](../../research-id-galleryjack/experiments/id-galleryjack.md)
+a different verifier and [#2207](https://github.com/DenisSergeevitch/whales2human/pull/2207)
+under held-date masks. [#2320](https://github.com/DenisSergeevitch/whales2human/pull/2320)
 changed historical scoring days while keeping the fitted model.
 Only one evaluation date and one previous singleton date support
 the present diagnosis. The 27 queries share a catalogue label.
@@ -67,8 +67,8 @@ provide independent source confirmation.
 
 ## Replay
 
-As in [#2221](../../research-id-runoff/experiments/id-runoff.md)
-at 72e6cb5dc, place id-pcmfolds-edges.csv, id-shortlist-decisions.csv
+As in [#2221](https://github.com/alitsvin/whales2human/blob/72e6cb5dc720b636fbfd242a615eecc3fb029f7b/experiments/id-runoff.md)
+at 72e6cb5dc, keep its experiments directory in ../research-id-runoff and place id-pcmfolds-edges.csv, id-shortlist-decisions.csv
 and id-frontier-witnesses.csv in ../inputs. Use Python 3.11,
 NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2. The script
 checks the original 28 predictions and probabilities. For swap
