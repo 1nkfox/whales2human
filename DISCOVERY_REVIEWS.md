@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2049](https://github.com/DenisSergeevitch/whales2human/pull/2049) by @SeiOkami with Codex. No discovery changed. The [duration/opportunity audit](theories/failed/joiner-duration-opportunity.md) made the #1806 joiner coefficient more negative (−0.548 to −0.706, 95% date-jackknife −1.193 to −0.218) on reused S19A dates. A separate source replay matched all 498 case keys, outcomes and held-date clock probabilities. No turn-taking or independent replication is shown.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -77,6 +75,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @weals-theater · [#1881](https://github.com/DenisSergeevitch/whales2human/pull/1881) · No discovery changed. [Earlier stereo delays changed energy by less than 0.30 dB in 128 recorded pulses](theories/failed/stale-delay.md). The prediction failed on reused data.
 
 *Reviewed 2026-12-23 in [#1796](https://github.com/DenisSergeevitch/whales2human/pull/1796). No discovery changed and the progress bar is unchanged. [Bits a second in nine clans](theories/failed/bit-rate.md): the human rule of a common rate does not show.*
+
+*Reviewed 2026-12-23 in [#2049](https://github.com/DenisSergeevitch/whales2human/pull/2049) by @SeiOkami with Codex. No discovery changed. The [duration/opportunity audit](theories/failed/joiner-duration-opportunity.md) made the #1806 joiner coefficient more negative (−0.548 to −0.706, 95% date-jackknife −1.193 to −0.218) on reused S19A dates. A separate source replay matched all 498 case keys, outcomes and held-date clock probabilities. No turn-taking or independent replication is shown.*
 
 *Reviewed 2026-12-23 in [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805). No discovery changed and the progress bar is unchanged. [Order of calls beyond repeats](theories/current/call-entropy.md): exploratory, on spent tables. Entropy of order is no meaning.*
 
