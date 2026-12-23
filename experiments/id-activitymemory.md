@@ -80,3 +80,37 @@ curl -fsSL "$base/cbdc0af41655b8b630cd8851dcf17b6ff61c961c/experiments/id-gapemp
 python3 -IB experiments/id_activitymemory.py "$tmp/seconds.csv"
 git diff --exit-code -- experiments/id-activitymemory-*.csv
 ```
+
+## Post hoc mirror and longer interval
+
+[Plan 03b4a6e92](id-activitymemory-direction-plan.md) · [Code](id_activitymemory_direction.py) · [Decisions](id-activitymemory-direction-decisions.csv) · [Groups and omissions](id-activitymemory-direction-summary.csv)
+
+**The temporal specificity test failed.** Restrict both panels
+to common support by dropping the first four and last two complete
+seconds per file and refit on the other panel. The diagnostic using
+audio two seconds later performed slightly better than the earlier
+one in pooled Brier error and after every date-group omission.
+It cannot be used at the original prediction time. The primary
+test and its permutation control are unchanged.
+
+| Target | Current | Plus t−2 | Plus t+2 | Plus t−4 |
+|---|---:|---:|---:|---:|
+| Remote, 3504 seconds |.23141|.22778|.22713|.23205|
+| S04, 3550 seconds |.14573|.14345|.14150|.14628|
+
+The additional standardized slopes for t−2, t+2 and t−4 respectively
+were −.237, −.334 and +.109 when trained on S04, and −.247, −.227
+and +.083 when trained on Remote. Equal file and date weighting
+slightly favored t−2 over t+2 on Remote (by .00009 and .00013),
+with the opposite order on S04. No model recovered more than 0/12
+and 2/15 dense seconds at .5. A Newton check confirmed all eight
+BFGS fits within 1e-6 on predicted probabilities. This pattern is
+consistent with nearby structure in audio or worksheet coverage and
+does not identify a directional interaction.
+
+Use the same shell after the primary replay.
+
+```bash
+python3 -IB experiments/id_activitymemory_direction.py "$tmp/seconds.csv"
+git diff --exit-code -- experiments/id-activitymemory-direction-*.csv
+```
