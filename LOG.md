@@ -8,7 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
-| T-1908 | [Searching clicks belly up](theories/failed/belly-up.md) · Passed as planned, withdrawn | Tilt of the nose and the click gap: which distance does the whale listen to? | @boris-timofeenko · [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908) |
+| T-1908 | [Searching clicks belly up](theories/failed/belly-up.md) · Passed as planned, not confirmed | Tilt of the nose and the click gap: which distance does the whale listen to? | @boris-timofeenko · [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908) |
 | T-1850 | [The side of rolling killer whales](theories/current/orca-side.md) · Main vote undecided, a side of its own exploratory | Killer whales tagged twice, with names: does the side belong to the whale or to the day? | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) |
 | T-1862 | [Resting before a longer hunt](theories/failed/breath-ahead.md) · Not supported | Count breaths and not minutes, on tags with sound or a clear blow in the depth record | @boris-timofeenko · [#1862](https://github.com/DenisSergeevitch/whales2human/pull/1862) |
 | T-1856 | [A heartbeat in the tags of killer whales](theories/failed/orca-heart.md) · Passed as planned, withdrawn | Killer whales at rest for five minutes or more, or the full record at hundreds of samples a second | @boris-timofeenko · [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856) |
