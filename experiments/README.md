@@ -2,6 +2,18 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## T-2415 · Coda impact on active echolocation
+
+[Result](../theories/failed/coda-echolocation-pause.md) · [Frozen plan](coda-echolocation-pause/plan.md) · [Scorer](coda-echolocation-pause/score.py) · [Independent checker](coda-echolocation-pause/check.py). Place the pinned [S19A](../SOURCES.md#s19a-retagged-deployment) CSV as `S19A.csv`, [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `clall.txt`, and [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` in an external directory `$D`. Both programs verify all three SHA-256 digests before scoring. Scorer requires `numpy` and `pandas`; checker uses only the Python standard library.
+
+```sh
+python3 -I experiments/coda-echolocation-pause/score.py --self-test
+python3 -I experiments/coda-echolocation-pause/score.py --data-dir "$D" --json-out "$D/t2415.json"
+python3 -I experiments/coda-echolocation-pause/check.py --data-dir "$D" --compare-json "$D/t2415.json"
+```
+
+Expect `VERDICT: NOT_SUPPORTED`, 36 events across 7 dates and 11 bouts, P1 pause excess `−0.0741` (0/36 vs 10.8% controls, exact *p* = 1.0000), P2 log-ICI pace excess `+0.0277` (exact *p* = 0.2891), tiers `{1: 17, 2: 9, 3: 9, 4: 1}`, 16 cross-tag shared-click flags, and `INDEPENDENT_CHECK PASS (exact agreement < 1e-9)`.
+
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 

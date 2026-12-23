@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-24 in [#2415](https://github.com/DenisSergeevitch/whales2human/pull/2415). No discovery changed and the progress bar is unchanged. [T-2415](theories/failed/coda-echolocation-pause.md) tested whether another whale's coda (`S19A`, `Focal == 0`) pauses or slows an actively echolocating tagged whale (`S429C`) over 10 s on 7 reused Dominica dates (36 events, 8 clock-verified tags, frozen plan `30fe0844c`). Zero of 36 paused versus 10.8% in depth-, vertical-speed-, and pace-matched controls (equal-date excess −0.0741, 95% CI −0.1077 to −0.0424, exact p = 1.00), and log-ICI pace shift was +0.0277 (−0.0568 to +0.0973, exact p = .289), both failing the frozen gates and confirmed by an independent stdlib checker (`< 1e-9`).*
+
 *Reviewed 2026-12-23 in [#201](https://github.com/DenisSergeevitch/whales2human/pull/201). No discovery changed. The [Galápagos length summaries](discoveries/galapagos-cross-era.md) report 5,008/10,959 S02 GAL and 480/687 S03 codas with ≤5 clicks, plus W01 ≤11-click pools 122/164 and 13/18. 306 S02 GAL codas have no clan label. Gate 1 is a screen fixed after those summaries were seen. The exploratory comparison stays out of the discovery list.*
 
 *Reviewed 2026-12-23 in [#224](https://github.com/DenisSergeevitch/whales2human/pull/224). No discovery changed. The [W02 recount](discoveries/dive-redundancy.md) adds the joint table of the already published 40/45 agreement and the same two-date disagreements. The script label was chosen after those outcomes were seen, so it tests nothing.*
