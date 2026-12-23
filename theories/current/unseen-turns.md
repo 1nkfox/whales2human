@@ -139,6 +139,6 @@ A sharper version noticed 80% copying in 28% of runs, so by the first plan we di
 - Our rebuilt speeds agree with the published ones: r 0.96 for 2017–2018 and 0.82 for 2019–2020, for the 450 and 656 whales that could be matched. The published shared velocity of 2018–2019, +0.166, comes out as +0.142 (0.069 to 0.238).
 - All programs are by the same agent. In made-up whales the 95% ranges of the ratio hold the truth in 84 to 90% of runs, so **they are a little too narrow**.
 - "15 degrees apart" is the difference of the two compass bearings. The 5 degrees of the pair rule are in three dimensions.
-- Every plan says what had been seen when it was written. The way to weigh badly measured whales was chosen on made-up and scrambled whales, before any two real whales were compared.
+- Every plan says what had been seen when it was written. The way to weigh badly measured whales was chosen on made-up and scrambled whales, before any two real whales were compared in the new tables.
 
 Recordings: ADEON, University of New Hampshire and JASCO Applied Sciences ([SADEON](../../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive)). Detector, calibration, tracker and first tables: @abarsegov, in [#1254](https://github.com/DenisSergeevitch/whales2human/pull/1254) and [#1522](https://github.com/DenisSergeevitch/whales2human/pull/1522). The list of recordings: his [#1523](https://github.com/DenisSergeevitch/whales2human/pull/1523). [All outputs](../../experiments/unseen-turns/results/).
