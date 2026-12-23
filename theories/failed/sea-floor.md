@@ -6,7 +6,7 @@
 
 **The chart alone could not settle it.** 53 of the 219 dives go below the charted floor, 11 of them by more than 100 m. In a made-up sea where the floor is everything and the chart is wrong by 150 m, the floor takes out as little as here in 18% of tries.
 
-**A check that needs no chart says the same.** If the floor set the depth, two hunts at one place would be alike at any hour. Two whales at one place at the same time hunt 81 m apart in depth. At one place 1 to 6 hours apart they hunt 214 m apart, no nearer than chance (197 m, 19 pairs of hunts).
+**A check that needs no chart says the same.** If the floor set the depth, two hunts at one place would be alike at any hour. Two whales at one place at the same time hunt 81 m apart in depth. At one place 1 to 6 hours apart they hunt 214 m apart, no nearer than chance (197 m, 19 pairs of hunts). A planned test by @Danikanik on visits a day or more apart says the same ([#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931), open).
 
 **What stays open:** do the whales attend to each other, or do they share a patch of food that is not tied to the floor? On 29 March, over deeper water, they do not follow the floor at all (.00) and still agree (+.50). There is no sound in these records, so this says nothing about communication.
 
@@ -67,9 +67,11 @@ Chosen after the score:
 | Under 1 km apart, over 6 h apart, any whales | 46 | 202 m | 170 m | 10 m |
 | Over 3 km apart, at the same time | 17 | 114 m | 138 m (p .37) | 111 m |
 
+- **The same place on other days, planned by another contributor.** @Danikanik asked this of nine whales of the same archive in [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931), open and not merged. We saw it after our score. Two dives within 1 km and at least a day apart are hardly nearer in depth than neighbouring dives: -.004 log units (p = .21, 1,260 pairs of visits), against -.048 for companions in one dive ([T-1566](../current/same-depth-again.md)). No chart is used. Its rule excludes whatever stays in its place for days, with features half a kilometre wide or wider, as the whole reason. Finer features stay possible there too.
+
 ## Limits
 
 One group, three dates, 219 hunts. The chart is wrong under at least 11 of them by more than 100 m. The place of a hunt lies on a straight line between two fixes, so "the same place" may be some hundred metres off. The check of the same place has 19 and 9 pairs of hunts and was chosen after the score.
 Food can gather near the floor, so "the floor" and "a patch of food" are not fully apart. Before the score we expected "not the sea floor".
 
-**What would settle it:** tags with sound on a group over a slope. The echo of a whale's own clicks from the floor gives its height above it, with no chart. For food against attending to each other: when one whale changes depth by a large step, does its companion change in the same dive or only in the next?
+**What would settle it:** tags with sound on a group over a slope. The echo of a whale's own clicks from the floor gives its height above it, with no chart. For food against attending to each other: when one whale changes depth by a large step, does its companion change in the same dive or only in the next? On these whales [#1931](https://github.com/DenisSergeevitch/whales2human/pull/1931) answers most of it. A whale's next dive did not go towards the depth where its companion had just hunted: +2% of the way (423 dives, p = .48), and +7% after a jump of the companion by over 100 m (137 dives, p = .20). In the same dive the depths go together (+25%). So what brings companions to one depth acts within the dive or just before both go down. A patch of food does that, and so does a whale that attends to its companion during the dive.
