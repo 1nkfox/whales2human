@@ -6,7 +6,7 @@
 
 **So a slowdown before the end does not by itself show a signal to listeners.** The plan kept a stronger sentence, "W01 is no evidence of punctuation", for a pass of the main form. Seen only after the score: these buzzes slow down in much the same way whether the whale then pauses or clicks on within a second. And as a lead, long calls may slow down more steadily than buzzes.
 
-2026-12-23 · planned test, then exploration · @OWNER with Claude Opus 5.6 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parent: [W01](../../discoveries/closing.md) · Closest, both by @boris-timofeenko: [T-1762](rhythm-universals.md), which showed with slow hunting clicks that a late last click needs no listener, and [T-1767](late-click.md), which hears a pause coming from a late click · [Plan](../../experiments/ending-without-listener/plan.md) · [Replay and notes](../../experiments/ending-without-listener/README.md) · [Output](../../experiments/ending-without-listener/results/)
+2026-12-23 · planned test, then exploration · @maksim201242 with Claude Opus 5.6 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parent: [W01](../../discoveries/closing.md) · Closest, both by @boris-timofeenko: [T-1762](rhythm-universals.md), which showed with slow hunting clicks that a late last click needs no listener, and [T-1767](late-click.md), which hears a pause coming from a late click · [Plan](../../experiments/ending-without-listener/plan.md) · [Replay and notes](../../experiments/ending-without-listener/README.md) · [Output](../../experiments/ending-without-listener/results/)
 
 ## The test
 
