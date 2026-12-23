@@ -43,7 +43,17 @@ The seven whales are A113, D21, D26, I107, I129 and I145 of the Northern Residen
 
 ## When they do it
 
-Looked at after the score, on the older tags only (`when.py`). The table of the authors marks dives with a catch.
+Looked at after the score. **It is the posture at the bottom of a dive,** in both sets alike (`phase.py`, dives deeper than 60 m, bottom means below 85% of the greatest depth):
+
+| On the right, of the time on a side | 2009 to 2014 | 2020 |
+| --- | ---: | ---: |
+| Way down | 60%, 11 of 16 tags, p = .17 | 59%, 4 of 6 whales |
+| **Bottom** | **82%, 15 of 16, p = .0001** | **92%, 6 of 6, p = .03** |
+| Way up | 63%, 8 of 13, p = .07 | 57%, 3 of 4 |
+
+At the bottom the whales are on a side for 40 and 35% of the time. Single dives are mostly of one kind: with 20 s or more on a side, 55 and 64% of them are on the right in more than 80% of that time, and only 5 and 2% on the left.
+
+On the older tags the table of the authors also marks dives with a catch (`when.py`).
 
 - **It is not the catch.** In deep dives with a catch 78% of the time on a side is on the right, in the others 69%. Within tags the difference is 5 points (12 tags, p = .59). The time spent on either side does not differ within tags (p = .69).
 - **It is a posture and not a turn.** Spells of 10 s or more hold 84% right (7,576 s against 1,453), spells under 5 s 68%. The longest on the right lasted 224 s.

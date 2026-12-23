@@ -13,6 +13,7 @@ python3 -I $E/score.py case_study_2_data.csv case_study_1_data.csv --real       
 python3 -I $E/check.py case_study_2_data.csv                                      # second program, by dive
 python3 -I $E/attack.py DIR case_study_2_data.csv case_study_1_data.csv           # zero, depth, lean, single whales
 python3 -I $E/start.py DIR                                                        # without the first minutes
+python3 -I $E/phase.py DIR case_study_2_data.csv case_study_1_data.csv            # way down, bottom, way up
 python3 -I $E/when.py DIR foraging_data.csv                                       # catches, and the length of spells
 python3 -I $E/turns.py DIR                                                        # which way the path bends
 python3 -I $E/turn_attack.py DIR                                                  # tilted axes, edges of spells
