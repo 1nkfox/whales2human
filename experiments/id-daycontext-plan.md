@@ -37,3 +37,12 @@ points gain over both frequency and historical-photo rules, positive
 against frequency on every omission and with both sensitivities.
 A shared roster, habituation and selective labeling can mimic success.
 No new independent acoustic truth. No tuning.
+
+## 2026-12-23 after scoring
+
+The full panel changed on just one unit-day. Count ambiguous IDN
+strings (nonempty, nonzero but not digits), training vs held, multi-unit
+numeric IDs and distinct new labels. For each primary or expanded
+unit-day show the number of frequency and photo winners. Recheck
+unpictured entries against the DateTime column as an alternate calendar.
+No reclassification of ambiguous labels or replacement of failed gates.
