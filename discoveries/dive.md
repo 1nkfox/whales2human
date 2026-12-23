@@ -87,3 +87,12 @@ The half-second rule and the 20-minute horizon were specified after earlier expl
 [Applying the same rule to another whale's calls](../theories/failed/long-return.md)
 gave 30/34 correct for the tag wearer against 32/34 from its own earlier
 descent. Twenty-five trips also appear in the caller sample above.
+
+An exploratory [previous-dive memory check](../theories/failed/w02-cycle-memory.md)
+used the 41 W02 trips with a complete earlier dive in the sensor record.
+Carrying forward the previous dive's 20-minute class got 25/41 right,
+against 38/41 for the opening and 39/41 for pre-coda descent. Equal-date
+opening-minus-memory accuracy was +0.233 (`p = 0.125`); removing 31 March
+left 27/29, 22/29 and 28/29 respectively. This does not show that sound
+adds information beyond movement or history, and does not change W02's
+status or the progress bar ([#1917](https://github.com/DenisSergeevitch/whales2human/pull/1917)).

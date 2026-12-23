@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-1917 | [Previous dive memory and W02](theories/failed/w02-cycle-memory.md) · Inconclusive on reused dates | On 41/45 history-complete events, the prior dive got 25 right; opening got 38 and movement 39. Equal-date opening-minus-memory +0.233, exact p=.125; without 31 March +0.160, p=.25. New independent dates are needed. | @SeiOkami · [#1917](https://github.com/DenisSergeevitch/whales2human/pull/1917) |
 | T-1850 | [The side of rolling killer whales](theories/current/orca-side.md) · Main vote undecided, a side of its own exploratory | Killer whales tagged twice, with names: does the side belong to the whale or to the day? | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) |
 | T-1862 | [Resting before a longer hunt](theories/failed/breath-ahead.md) · Not supported | Count breaths and not minutes, on tags with sound or a clear blow in the depth record | @boris-timofeenko · [#1862](https://github.com/DenisSergeevitch/whales2human/pull/1862) |
 | T-1856 | [A heartbeat in the tags of killer whales](theories/failed/orca-heart.md) · Passed as planned, withdrawn | Killer whales at rest for five minutes or more, or the full record at hundreds of samples a second | @boris-timofeenko · [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856) |
