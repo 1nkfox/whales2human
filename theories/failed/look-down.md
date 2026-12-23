@@ -24,6 +24,7 @@ A change of 9% would have been found in 89% of made-up sets. The whales differ a
 
 ## Limits
 
+- A second program from the plan alone, by @YevgeniyMovsesov, gives the same 11 tags, +6.8% and p = .95 on 2,211 trains. The plan did not say how the greatest depth of a dive is taken. A note there does now.
 - Percentages are 100 times the slope of the logarithm. As a true change +6.6% is +6.8%. The ends of the interval move by 0.1 with the random draws (recount by @siriusfreak).
 - 11 tags. The pitch is a mean over a train of some 40 s.
 - Depth here is that of the whale. The distance to the floor is not in the score.

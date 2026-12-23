@@ -17,3 +17,7 @@ Written on 2026-12-23 by an AI coding agent under the direction of @boris-timofe
 **Power, before the score:** a change of 9%, as off Dominica, is found in 89% of made-up sets, 5% in 38%. False alarms were 6% in 300 sets where 2.5% are due, so the limit is loose, and the second p over dates guards against it.
 
 **Second program.** No shared code: pairs of trains of one dive close in depth and time, pitch apart by 15 degrees or more: how often has the one that points lower the longer gap?
+
+---
+
+**Note of 2026-12-23, after the score,** asked for by @YevgeniyMovsesov. What the plan left open is so in the program frozen with it. A dive ends where more than 300 s pass from the end of one row to the start of the next. Its greatest depth is the largest `depth_last` over all rows of the dive, chases and sonar periods too. `depth_first` is not used for it. A chase right before or after is a neighbouring row with another label than `RC`. Place in the dive runs from 0 at the start of the first row below 70% of that depth to 1 at the start of the last such row, and depth is the mean of `depth_first` and `depth_last`. Rows with `Focal` false are kept. A tag weighs within its date as the square root of its trains, and dates weigh alike.
