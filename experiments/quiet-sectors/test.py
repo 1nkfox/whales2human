@@ -7,6 +7,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run
+import steer
 
 
 def marks(times, angle, level=10):
@@ -14,6 +15,19 @@ def marks(times, angle, level=10):
 
 
 class Audit(unittest.TestCase):
+    def test_steered_pulses(self):
+        # Up = +z, so zero azimuth points along +y and 90 points along -x.
+        grid = steer.steering_grid({"up": np.array([0., 0., 1.]), "T": np.eye(3)})
+        rays = ([0, 1, 0], [-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, .8, .6])
+        signals = []
+        for u in rays:
+            t = np.arange(-24, 25) + (steer.lander.VERT @ u * 16000 / 1500)[:, None]
+            signals.append(np.exp(-.16*t*t)*np.cos(1.4*t))
+        idx = steer.bearings(np.stack(signals, axis=1), grid)
+        np.testing.assert_array_equal(steer.AZ[idx], [0, 90, -90, -180, 0])
+        np.testing.assert_array_equal(steer.EL[idx], [0, 0, 0, 0, 36])
+        self.assertEqual(steer.bearings(np.zeros((4, 1, 49)), grid)[0], -1)
+
     def test_order_and_angles(self):
         # Exactly 90 degrees, 55 s. Drop a near direction, a steep event and a tie.
         row = {"events": "1:175:stop:60:0:16 2:-95:start:71:1:15 3:-96:start:71:1:15 "
