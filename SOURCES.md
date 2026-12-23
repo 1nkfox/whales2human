@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-23 | @AlexandrYZ · [#2101](https://github.com/DenisSergeevitch/whales2human/pull/2101) | [T-2101 · Recorder clock](theories/failed/harp-clock.md) | [S2101H](#s2101h-california-harp-clocks) · Eight CINMS waveform excerpts, two annotation tables for selection, compare two fixed clocks with shifted windows. |
 | 2026-12-23 | @loglapa · [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896) | T-1896 · [Delaware braking](theories/failed/delaware-braking.md) | Reuse Tiago A. Marques and R/V Delaware DTAG field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales) f35af43 clall.txt, hash checked, local analysis only. Compare gap spreads and depth changes on sw03_197a/b and sw03_206a/c. Rechecked Palka and Johnson (eds.) [S300C](#s300c-which-tags-overlapped) report hash, Table 2 and §4.1 for clocks, attachment and sensor specifications. Stress Ward start discrepancy and consult [S300D](#s300d-atlantic-archives-and-azores-tags) for coverage. [Archive checks](experiments/delaware-braking/archives.md) include the NEFSC index, [DataCite](#s1230d-dataset-search) and Engelhaupt et al. [S300E](#s300e-virginia-pair) via the [VACAPES catalogue](https://doi.org/10.82144/a2e917eb). Public metadata only. |
 | 2026-12-23 | @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) | [T-1894 An even step from click to click](theories/current/scan-step.md) | Click times of [S429C](#s429c-click-times-of-tagged-sperm-whales) and posture of the same 23 tags in [S06](#s06-depth-and-posture). No new source and no source rows published. |
 | 2026-12-23 | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) | [T-1850 The side of rolling killer whales](theories/current/orca-side.md) | Depth, body angles and raw axes of 25 killer whale tags of Tennessen, Holt, Wright and colleagues, [S1850K](#s1850k-killer-whale-tags). New source. No source rows published. |
@@ -8161,3 +8162,25 @@ Abstracts read, results cited, no data used.
 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
 - [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes of all 25 files, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-side/inputs.sha256) and [inputs.md5](experiments/orca-side/inputs.md5).
+
+## S2101H California HARP clocks
+
+Scripps Institution of Oceanography, Simone Baumann-Pickering, Kait
+Frasier, John A. Hildebrand and Sean M. Wiggins, collection and
+DCLDE workshop annotation teams (2015). [DCLDE 2015 Datasets](https://doi.org/10.25921/shcg-1p67),
+NOAA NCEI passive acoustic archive. Same archive as SDCLDE15 in
+[#1425](https://github.com/DenisSergeevitch/whales2human/pull/1425).
+Credit [the DCPP-C audit](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7985744739)
+for the proposed phase and period. NCEI attribution and liability
+terms apply. No separate CC grant identified. No audio or annotations
+redistributed.
+
+- [Eight HF FLAC keys, lengths and object MD5s](experiments/harp-clock/files.tsv)
+  relative to the [NOAA bucket](https://storage.googleapis.com/noaa-passive-bioacoustic/).
+  T-2101 scores the first 450 seconds of each for periodic transients.
+- Selection only, HF development annotations, SHA-256 for
+  [CINMS-B](https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2015/products/detections/dclde_2015_cinms-b_annotations_hf_dev/data/CINMS-B.csv)
+  `c19d2992fe1331e316367cfaa874c6dd8012f9f1a83c38f533e463f3ed8ed482`
+  and [CINMS-C](https://storage.googleapis.com/noaa-passive-bioacoustic/dclde/2015/products/detections/dclde_2015_cinms-c_annotations_hf_dev/data/CINMS-C.csv)
+  `61d7bb8372eaa8e7782635bfb37503452fd4252c794650e002e407ccc7d4ed49`.
+  [Five dates overlap #1425, zero shared audio files](experiments/harp-clock/README.md#selection-audit).
