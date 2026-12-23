@@ -136,3 +136,22 @@ revealing just the latest bin, adding the preceding one, adding the
 rest, and scoring the joint distribution instead of the product of its
 marginals. Report by date and equal-date averages as before. All outcomes
 already seen. No criterion change or biological interpretation.
+
+## 2026-12-23 · Attribution correction after review
+
+[Denis's review](https://github.com/DenisSergeevitch/whales2human/pull/1837#pullrequestreview-6471911442)
+identified sw133b with no labelled wearer and shared views. He supplied
+a partial exclusion comparison of 701 forecasts, 1.28693 vs 1.23586.
+Keep the initial output reproducible as original and that comparison
+as review (exclude sw133b, sw119b, sw090b and sw091b only). Also show
+removing only sw133b as labelled. Replace the main analysis with one
+tag per S19A date, alphabetically first among tags with a Whale 1
+label. Last is a sensitivity. Before selecting views, flag both sides
+of all equal-length, 3–41 click, positive-gap Whale 1 matches on
+different tags that date with every gap strictly within .002 s using
+decimal inputs. Drop those starts from the selected tag before building
+segments. Report how many original starts are lost. Also exclude
+sw140b_Coda_27 and sw143a_Coda_8 as disputed in S04 as in #1839.
+Keep otherwise eligible, distinct May launch sheets (no repeated
+exchanges found by reviewer). Recompute everything. No change to
+original criteria. A deleted mark can lower measured activity.
