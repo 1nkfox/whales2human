@@ -1,7 +1,5 @@
 # Discovery review history
 
-2026-12-23 · @SeiOkami · [#2030](https://github.com/DenisSergeevitch/whales2human/pull/2030) · No discovery changed. On reused S19A records, local-density label discordance was +0.635 points (95% interval −0.266 to +1.725); the planned association criterion failed. [T02 label-density audit](theories/failed/label-density.md) does not measure confidence or control received level.
-
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
@@ -38,6 +36,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @weals-theater · [#1899](https://github.com/DenisSergeevitch/whales2human/pull/1899) · No discovery changed. [Different coda types ranked recordings alike on 58.90% of date-balanced comparisons in Dominica](theories/current/dominica-tempo.md). The result depends on date weighting, with no identified listener or independent form assignment.
 
 *Reviewed 2026-12-23 in [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856). No discovery changed and the progress bar is unchanged. [A heartbeat in the tags of killer whales](theories/failed/orca-heart.md): no claim. The planned chance level was invalid, and tags off the whale show the rhythm too. No call between whales involved.*
+
+2026-12-23 · @SeiOkami · [#2030](https://github.com/DenisSergeevitch/whales2human/pull/2030) · No discovery changed. On reused S19A records, local-density label discordance was +0.635 points (95% interval −0.266 to +1.725); the planned association criterion failed. [T02 label-density audit](theories/failed/label-density.md) does not measure confidence or control received level.
 
 2026-12-23 · @weals-theater · [#1898](https://github.com/DenisSergeevitch/whales2human/pull/1898) · No discovery changed. [On later dates the other opening failed to beat a recent-history forecast](theories/failed/later-returns.md). The forecast missed its predeclared margin against recent history on later dates.
 
