@@ -146,6 +146,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-23 · @Nafarion · [#1837](https://github.com/DenisSergeevitch/whales2human/pull/1837). No discovery changed. [Shared activity](theories/failed/shared-activity.md) lost to separate histories. No reliable switch cue. After credit and view corrections the latest-bin gain depends on tag selection.*
 
+*Reviewed 2026-12-23 by @SeiOkami with Codex in [#1989](https://github.com/DenisSergeevitch/whales2human/pull/1989). No discovery changed and the progress bar is unchanged. A prevalence-only first-word shuffle passed the T-1533 test's p ≤ .05 threshold in 1,294/19,800 pseudo-samples (6.535%), below its 80% Map Task speaking criterion. It does not explain the original human-confirmation decision by marginal prevalence alone on the same eight groups; it is not an independent group replication or new whale evidence. See the [follow-up](theories/failed/content-test-prevalence.md).*
+
 2026-12-23 · @weals-theater · [#1888](https://github.com/DenisSergeevitch/whales2human/pull/1888) · No discovery changed. [Magnetic dip was most stable at the recorded alignment on all 21 tags](theories/current/dip-lag.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
 *Reviewed 2026-12-22 in [#1756](https://github.com/DenisSergeevitch/whales2human/pull/1756). No discovery changed and the progress bar is unchanged. [Occasions of calls](theories/current/topic-words.md) shared by clans are not shown and not ruled out.*
@@ -213,8 +215,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1427](https://github.com/DenisSergeevitch/whales2human/pull/1427). No discovery changed and the progress bar is unchanged. [Weber's law](theories/current/weber.md) could not be tested on the catalogues, because marking errors are nearly as large as the scatter of the gaps.*
 
 *Reviewed 2026-12-22 in [#1533](https://github.com/DenisSergeevitch/whales2human/pull/1533). No discovery changed and the progress bar is unchanged. A test chosen on people, which finds two people talking in 97% of samples, [found no link](theories/failed/content-test.md) between the coda just heard and the next one in 11 encounters on 14 reused Dominica dates (p = .22) or in one encounter on two dates of 2018 (p = .11). It cannot see copying or rare answers.*
-
-*Reviewed 2026-12-23 by @SeiOkami with Codex in [#1989](https://github.com/DenisSergeevitch/whales2human/pull/1989). No discovery changed and the progress bar is unchanged. A prevalence-only first-word shuffle passed the T-1533 test's p ≤ .05 threshold in 1,294/19,800 pseudo-samples (6.535%), below its 80% Map Task speaking criterion. It does not explain the original human-confirmation decision by marginal prevalence alone on the same eight groups; it is not an independent group replication or new whale evidence. See the [follow-up](theories/failed/content-test-prevalence.md).*
 
 *Reviewed 2026-12-22 in [#1388](https://github.com/DenisSergeevitch/whales2human/pull/1388). No discovery changed and the progress bar is unchanged. [The last gap of a call](theories/current/last-gap.md) is loosely tied to the opening on fresh Mediterranean and Pacific calls with a slow ending. A separate result covers Dominica calls without a slow ending: there it stays alike for some seconds within one caller. Both are exploratory.*
 
