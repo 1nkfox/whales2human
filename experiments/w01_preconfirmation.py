@@ -227,6 +227,9 @@ def main():
     pre=[c for c in cases if c.get("preconfirmation_start")]
     print("pre-confirmation source locators: "+(", ".join(str(c["line"]) for c in pre) if pre else "none"))
     if args.cases:
-        args.cases.write_text(json.dumps(cases,indent=2)+"\n",encoding="utf-8",newline="\n")
+        artifact = {"summary": dict(summary),
+                    "by_click": {str(k): dict(v) for k, v in sorted(byk.items())},
+                    "cases": cases}
+        args.cases.write_text(json.dumps(artifact,indent=2)+"\n",encoding="utf-8",newline="\n")
 
 if __name__ == "__main__": main()
