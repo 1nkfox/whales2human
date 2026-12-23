@@ -37,4 +37,4 @@ The script must emit one row per retained pair, a date summary, all 25 bracketin
 
 ## Dated input checksum correction (2026-12-23, before scoring)
 
-A pre-score reread of `experiments/inputs.sha256` found transcription errors in the two 090 sensor hashes in the plan. This correction does not change the selected files or method: `sw15_090aprh10.mat` is `3ea8e4faaeaba078b3497b354ee3f0212bd42bd3a08940d435ce816a0d1ec371` and `sw15_090bprh10.mat` is `277e832d6a0729ed0b7a0fae3a1127c0dbfc4d0a2aebe724612671b1613c7ff8`, matching the pinned manifest. No outcomes were inspected during this correction.
+A pre-score reread of `experiments/inputs.sha256` found transcription errors in the two 090 sensor hashes in the plan. This correction does not change the selected files or method: `sw15_090aprh10.mat` is `3ea8e4faaeaba078b3497b354ee3f0212bd42bd3a08940d435ce816a0d1ec371` and `sw15_090bprh10.mat` is `277e832d6a0729ed0b7a0fae3a1127c0dbfc4d0a2aebe724612671b1613c7ff8`, matching the pinned manifest. No outcomes were inspected during this correction. A second transcription error in the 078c hash was corrected to `88f7fb43f9a8c70a68f669f66cdd297755e5afd86631bfeb2da7005da54e9704`.
