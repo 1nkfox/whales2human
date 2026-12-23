@@ -993,6 +993,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#528](https://github.com/DenisSergeevitch/whales2human/pull/528). No discovery changed. [T-528](theories/current/doublets.md) missed support on one date and the improvement threshold on both.*
 
+*Reviewed 2026-12-23 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/starts-and-stops). No discovery changed. [Do hunting whales start and stop together?](theories/failed/start-stop.md) They do so independently, within about 1 in 100, on 33 seafloor deployments. A small excess of starts after another whale's stop was found on one site and not confirmed on 30 others. It sharpens the inconclusive [T-1523](theories/failed/dive-follow.md). No progress check passed.*
+
 *Reviewed 2026-12-21 in [#530](https://github.com/DenisSergeevitch/whales2human/pull/530). No discovery changed. [T02 clarity](theories/current/arrival-level.md) saved 1.15 ms but 21/25 rotations did at least as well. No listener check passed.*
 
 *Reviewed 2026-12-21 in [#533](https://github.com/DenisSergeevitch/whales2human/pull/533). No discovery changed. [T-533](theories/failed/overhang.md) found higher average timing error after shifting the wearer's next start by the other voice's unexpected extra clicks. The two May gains did not beat wearer history.*

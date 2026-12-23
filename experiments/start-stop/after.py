@@ -1,7 +1,6 @@
 """Checks made after the score. Needs the clicks from start_stop.py clicks.
 
     python3 after.py true WORK YEAR [WORK YEAR ...]      how many of the starts and stops can be the ends of a hunt
-    python3 after.py strict WORK YEAR [WORK YEAR ...]    the score with two minutes of silence and two of clicking
     python3 after.py swap YEAR [YEAR ...]                a stop, then another whale's start: other ways to work out chance, and the reverse"""
 import json
 import sys
@@ -44,29 +43,7 @@ def true(args):
             lo, hi = T.MINUTE, steps - T.MINUTE
             hours += k[lo:hi].sum() * T.BIN / 3600
             starts += sum(n[i] >= 2 and not (n[i - T.MINUTE:i] >= 2).any() and (n[i:i + T.MINUTE] >= 2).sum() >= 5 for i in range(lo, hi))
-    print(f"{starts} starts in {hours:.0f} h of clicking, {starts / hours:.1f} an hour. A whale makes about 1.65 (Watwood et al. 2006), so at most {1.65 * hours / starts:.0%} are the start of a hunt")
-
-
-def strict(args, long=24):
-    import re
-    R = []
-    for name, steps, W in load(args):
-        e = []
-        for i, n in enumerate(W):
-            for k in range(long, steps - long):
-                a, b = slice(k - long, k), slice(k, k + long)
-                if n[k] >= 2 and not n[a].any() and (n[b] >= 2).sum() >= 10:                    # not a single click before
-                    e.append((i, "start", k))
-                if n[k - 1] >= 2 and not n[b].any() and (n[a] >= 2).sum() >= 10:
-                    e.append((i, "stop", k))
-        if len(W) > 1 and e:
-            d = re.search(r"(\d{4})(\d\d)(\d\d)T", name).groups()
-            R.append((int(np.datetime64("-".join(d)).astype(int)) // 7, steps, e))
-    T.MINUTE, w = long, 12
-    print("Two minutes without a single click, two minutes with clicks. Pairs within a minute")
-    for a, b, name in T.KINDS:
-        s, c, seen, chance, n, weeks = T.excess(R, a, b, w)
-        print(f"  {name:38s} {100 * s:+.1f} in 100  95% [{100 * c[0]:+.1f}, {100 * c[1]:+.1f}]  {seen:.0f} pairs, {chance:.0f} by chance, {n} {a}s, {weeks} weeks")
+    print(f"{starts} starts in {hours:.0f} h of clicking, {starts / hours:.1f} an hour. A whale makes about 1.65 (Watwood et al. 2006), so at most about {1.65 * hours / starts:.0%} are the start of a hunt")
 
 
 def swap(years):
@@ -113,4 +90,4 @@ def swap(years):
 
 
 if __name__ == "__main__":
-    {"true": true, "strict": strict, "swap": swap}[sys.argv[1]](sys.argv[2:])
+    {"true": true, "swap": swap}[sys.argv[1]](sys.argv[2:])
