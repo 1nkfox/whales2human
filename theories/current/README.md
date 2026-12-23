@@ -6,7 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T-2020 · S02 same-date near-collisions](s02-collision.md) · Exploratory concentration remains unexplained | Independent source and observer provenance for S02 annotations, with original recordings to tell genuine repeated forms from duplicated or coarsened catalogue entries. |
+| [T-2020 · S02 same-date near-collisions](s02-collision.md) · Exploratory excess larger among rows with ≤3 printed ICI decimals; cause unresolved | Independent source and observer provenance for S02 annotations, with original recordings to tell genuine repeated forms from duplicated or coarsened catalogue entries. |
 | [T-1894 · An even step from click to click](scan-step.md) | Sideways, a searching sperm whale turns by about 0.4 degrees from click to click, however fast it clicks. Fails if the tie goes once the distance of the echoes is taken out, or if whales elsewhere show a slope above −0.5. |
 | [T-1850 · The side of rolling killer whales](orca-side.md) | No common side shown, vote undecided. Tags differ more than chance. Fails as a trait of the whale if two tags of one whale differ as much as tags of two whales. |
 | [T-1905 · Can an intervening direction help predict the rhythm of a returning direction off Hawaii?](island-returns.md) | Only six returns on three dates qualified against 30 required on four. One survived both delay shifts, while leaving echoes in gave seven returns. Seek verified click-by-click directions on independently localized recordings before testing the rhythm forecast. |
