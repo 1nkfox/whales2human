@@ -31,6 +31,24 @@ Of 3,840 rows, drop 1,349 outside the seven selected tags. In 103 exact excerpts
 
 A and B are local codes. The rule uses only initial marks for each prediction, but their grouping and roles were assigned retrospectively. Calls may continue after click three. One tag cannot resolve source confusion, direct paths, a common change of activity or whether either animal heard the other. The next test needs independent caller locations, measured arrivals and complete follow-up on fresh encounters.
 
+## Does the current A opening matter?
+
+**Post hoc review, 23 December 2026.** We independently reproduced the earlier-A control [proposed by @abarsegov with OpenAI Codex](https://github.com/DenisSergeevitch/whales2human/pull/1887#issuecomment-7981141502) on the same seven [S01](../../SOURCES.md#s01-dominica-dialogues) dates. Replace only the 25% A term with the median or latest unevenness of earlier openings by the same A role in the same REC. Each needs a unique start and a valid third click strictly before current A starts. No subsequent return is required for those earlier openings. Prior A was available for 110 of 140 decisions and 75 of 90 scored returns.
+
+| Equal-date mean absolute error on identical targets | Current A | Earlier A median | Latest earlier A | B history |
+| --- | ---: | ---: | ---: | ---: |
+| 75 with prior A | 0.02579 | 0.02082 | 0.02109 | 0.02608 |
+| 72 after removing three singleton dates | 0.02673 | 0.02770 | 0.02614 | 0.03083 |
+| All 90, earlier-A alternatives fall back to B history | 0.02558 | 0.02233 | 0.02279 | 0.02723 |
+
+Current A beat the earlier median on 47 of 75 returns. With dates weighted equally the earlier median won even after deleting any one date. On this subset 16, 24 and 29 April 2014 supplied one return each and together carried three sevenths of the weight. Removing all three reversed that comparison. The original gain over the two B baselines stands. These data leave open whether the current opening adds information beyond A's earlier rhythm.
+
+```sh
+python3 -I experiments/uneven-return/extra.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+The [later-date test](https://github.com/DenisSergeevitch/whales2human/pull/1898) missed the threshold against recent B. The [Hawaii direction test](https://github.com/DenisSergeevitch/whales2human/pull/1905) had too few stable returns. Keep the present result specific to its seven dates and original baselines.
+
 ## Replay
 
 [S01](../../SOURCES.md#s01-dominica-dialogues) · Sharma, Gero, Payne, Gruber, Rus, Torralba and Andreas (2024), Project CETI and Dominica Sperm Whale Project, revision 7228c8eed2cc27ddd23b74c51aeccec9d762389e. Article CC BY 4.0, no separate table licence identified. Save the linked CSV outside the checkout as `$D/S01/sperm-whale-dialogues.csv`. Both programs verify the [planned](../../experiments/uneven-return/plan.md) SHA-256 before parsing. Python 3.11 or newer from the repository root.
@@ -40,4 +58,4 @@ python3 -I experiments/uneven-return/run.py "$D/S01/sperm-whale-dialogues.csv"
 python3 -I experiments/uneven-return/check.py "$D/S01/sperm-whale-dialogues.csv"
 ```
 
-Codex designed the comparison, wrote both implementations and ran them. An independent rational-time scan recomputed the 140 decisions, 90 scores and all three mean errors using the expanded forecast weights. Add `--cases` after the CSV path in the first command for individual comparisons. Row numbers count the header as 1. These are reused annotations. The six exploratory questions in this series share some recordings and cannot establish independent replication.
+Codex designed the comparison, wrote both implementations and ran them. An independent rational-time scan recomputed the 140 decisions, 90 scores and all three mean errors using the expanded forecast weights. Add `--cases` after the CSV path in the first command for individual comparisons. Row numbers count the header as 1. These are reused annotations. This was one of six catalogue questions within an 18-question campaign. The recordings overlap across questions.
