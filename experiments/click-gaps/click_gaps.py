@@ -45,7 +45,7 @@ def main():
         z = p[np.round(np.arange(int((len(p) - 1) / fs)) * fs).astype(int)]        # one depth a second
         c = c[c[:, 0] < len(z) - 1]
         apart = np.median(np.abs(z[c[:, 0].round().astype(int)] - c[:, 1]))
-        if apart > CLOCK:                                                          # the two records do not share a clock
+        if apart > CLOCK:                                                          # another clock, or another scale of depth
             left.append(f"{tag} ({apart:.0f} m)")
             continue
         seen.append(tag)

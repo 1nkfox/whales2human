@@ -66,7 +66,7 @@ def main():
     if "--plan" in sys.argv:
         return
     rng = np.random.default_rng(20261224)
-    for top in (SHALLOW, 10):
+    for top in (SHALLOW, 10, 5):                                                    # 5 m was added after the score, asked for by @siriusfreak
         for name, low, high in ((f"{LONG} s or more", LONG, np.inf), (f"{SHORT} to {LONG} s", SHORT, LONG)):
             by, may = {}, 0
             for k, (u, z, *_) in A.items():

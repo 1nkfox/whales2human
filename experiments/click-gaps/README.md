@@ -25,6 +25,8 @@ Many tests here read dives from the click table [S429C](../../SOURCES.md#s429c-c
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Visits | 5 of 36 | 6 of 13 | 12 of 21 | **57 of 58** | 47 of 48 | 132 of 134 | 27 of 27 |
 
+**The plan used 20 m, while Dominica was read at 5 m.** @siriusfreak pointed this out before seeing the Norway score, which was already made. At 5 m, added afterwards, the numbers are 203 of 209 (mean .969, limit .937) and 70 of 128, the same as at the planned 10 m. The rule holds at each depth.
+
 One depth a minute can miss a short visit. In 10 of the 48 short gaps without one there was time for it at 4 m/s. No Norwegian dive below 250 m lacks its clicks (228 dives).
 
 ## Dominica, looked at without a plan
@@ -67,9 +69,9 @@ T-1376 and T-1387 do not use the two tags. T-1376 has pauses of up to 14 hours, 
 
 - **Six minutes is a choice after the score.** Another place with depth has to test it. Dominica has no gap between five and eight minutes, so it cannot tell the two limits apart.
 - **Norway 2019 was a trial with sonar.** That can change how long whales stay up. It does not change whether a gap was a visit.
-- **Do the records share a clock?** Dominica: for 21 tags the depth listed with a click and the depth of the tag at that second differ by 1.4 m or less (median of each tag). `sw16_115b` (8 m) and `sw16_134a` (309 m, two deployments with one name) were left out. Norway: 0.08 to 0.24 m after one shift for each tag.
+- **Do the records fit together?** Dominica: for 21 tags the depth listed with a click and the depth of the tag at that second differ by 1.4 m or less (median of each tag). Two tags were left out. `sw16_134a` (309 m) holds two deployments under one name. `sw16_115b` (8 m) shares the clock but has another scale of depth: times .987 the difference is 0.5 m, as @siriusfreak found. It has no gap over 120 s, so nothing changes with it. Norway: 0.08 to 0.24 m after one shift for each tag.
 - **The errors known in S06 do not matter.** The raw files and those repaired with [#2428](https://github.com/DenisSergeevitch/whales2human/pull/2428) give the same Dominica gaps.
-- **Second programs** ([Dominica](recount.py), [Norway](norway_recount.py)) work from the depth to the clicks and give the same counts. Claude wrote all of them.
+- **Second programs** ([Dominica](recount.py), [Norway](norway_recount.py)) work from the depth to the clicks and give the same counts. Claude wrote all of them. @siriusfreak [rebuilt the Dominica counts](https://github.com/DenisSergeevitch/whales2human/pull/2438) from the full records with separate code and got the same.
 - The Azores, the Gulf of Mexico and the other places of the table are not checked.
 
 ## Run

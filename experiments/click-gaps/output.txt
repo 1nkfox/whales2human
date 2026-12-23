@@ -77,6 +77,8 @@ above 20 m, gaps of 480 s or more: 206 of 209; mean of 12 whales 0.981, one-side
 above 20 m, gaps of 120 to 480 s: 80 of 128; mean of 9 whales 0.561, one-sided 95% limits 0.422 and 0.679; no shallow mark but a visit between two marks possible 10 -> often surfacings
 above 10 m, gaps of 480 s or more: 203 of 209; mean of 12 whales 0.969, one-sided 95% limits 0.937 and 0.996; no shallow mark but a visit between two marks possible 4
 above 10 m, gaps of 120 to 480 s: 70 of 128; mean of 9 whales 0.488, one-sided 95% limits 0.354 and 0.616; no shallow mark but a visit between two marks possible 20
+above 5 m, gaps of 480 s or more: 203 of 209; mean of 12 whales 0.969, one-sided 95% limits 0.938 and 0.996; no shallow mark but a visit between two marks possible 4
+above 5 m, gaps of 120 to 480 s: 70 of 128; mean of 9 whales 0.488, one-sided 95% limits 0.350 and 0.613; no shallow mark but a visit between two marks possible 18
   gaps of 2 to 3 min: surfaced in 5 of 36
   gaps of 3 to 4 min: surfaced in 6 of 13
   gaps of 4 to 6 min: surfaced in 12 of 21
