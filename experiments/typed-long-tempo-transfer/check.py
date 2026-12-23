@@ -2,6 +2,7 @@
 """Independent direct-sum recount for the typed-to-long tempo analysis."""
 import csv
 import hashlib
+import hashlib
 import math
 import random
 import statistics
@@ -19,10 +20,23 @@ def read_data(filename):
         if hashlib.sha256(f.read()).hexdigest() != INPUT_SHA256:
             raise SystemExit("input SHA-256 does not match S02 Pacific v2")
     ordinary, long_calls = defaultdict(list), defaultdict(list)
+    audit = defaultdict(int)
     with open(filename, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             try:
                 count = int(row["nclicks"])
+                kind = row["coda_type"].strip()
+                group, place = row["clan_name"].strip(), row["loc"].strip()
+                if 3 <= count <= 10:
+                    audit["typed"] += 1
+                    if kind in MISSING:
+                        raise SystemExit("S02 boundary check failed: a 3–10-click call lacks coda_type")
+                if 11 <= count <= 29:
+                    audit["long"] += 1
+                    if kind not in MISSING:
+                        raise SystemExit("S02 boundary check failed: an 11–29-click call has coda_type")
+                    audit["long_missing_clan"] += int(group in MISSING)
+                    audit["long_missing_area"] += int(place in MISSING)
                 stamp = date.fromisoformat(row["date"])
                 if stamp.isoformat() != row["date"] or stamp.year != int(row["year"]):
                     continue
@@ -32,14 +46,14 @@ def read_data(filename):
                 y = math.log(sum(values) / (count - 1))
             except (ValueError, KeyError, TypeError, ZeroDivisionError):
                 continue
-            group, place, typ = row["clan_name"].strip(), row["loc"].strip(), row["coda_type"].strip()
+            typ = kind
             if group in MISSING or place in MISSING:
                 continue
             if 3 <= count <= 10 and typ not in MISSING:
                 ordinary[(place, group, stamp.isoformat(), count)].append(y)
             elif 11 <= count <= 29 and typ in MISSING:
                 long_calls[(place, stamp.isoformat(), group)].append((count, y))
-    return ordinary, long_calls
+    return ordinary, long_calls, audit
 
 
 def line(xs, ys, ws):
@@ -67,7 +81,7 @@ def quantile(items, q):
 
 
 def main(filename, diagnostic_file=None):
-    ordinary, long_calls = read_data(filename)
+    ordinary, long_calls, audit = read_data(filename)
     targets = []
     for (place, day, clan), calls in sorted(long_calls.items()):
         old = [(key, vals) for key, vals in ordinary.items() if key[0] == place and key[2] < day]
@@ -109,9 +123,13 @@ def main(filename, diagnostic_file=None):
         if item[0] == "GAL": gal[item[1]].append(item[5] - item[4])
     gal_gain = statistics.mean(statistics.mean(v) for v in gal.values())
     majority = statistics.mean(item[7] for item in targets)
+    majority_correct = sum(item[7] for item in targets)
+    state_hash = hashlib.sha256(repr(random.Random(33033).getstate()).encode("ascii")).hexdigest()
+    print(f"catalogue_boundary typed_3_10={audit['typed']} with_type={audit['typed']} long_11_29={audit['long']} missing_type={audit['long']} missing_clan={audit['long_missing_clan']} missing_area={audit['long_missing_area']}")
     print(f"independent rows: target_dates={len(days)} target_cells={len(targets)} target_calls={sum(len(x[3]) for x in targets)}")
     print(f"primary_mae_gain={score:.9f} date_bootstrap95=[{quantile(bootstrap,.025):.9f},{quantile(bootstrap,.975):.9f}]")
-    print(f"frequency_balanced_gain={even:.9f} GAL_gain={gal_gain:.9f} majority_accuracy={majority:.9f}")
+    print(f"frequency_balanced_gain={even:.9f} GAL_gain={gal_gain:.9f} majority_earlier_typed_same_area={majority_correct}/{len(targets)} ({majority:.9f})")
+    print(f"bootstrap_rng=Python random.Random/MT19937 version=3 seed=33033 initial_state_sha256={state_hash} draw_order=lexicographically_sorted_dates")
     if diagnostic_file:
         print("cell metric agreement:")
         with open(diagnostic_file, encoding="utf-8", newline="") as f:

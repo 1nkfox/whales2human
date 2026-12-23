@@ -19,10 +19,25 @@ def load(path):
         if hashlib.sha256(f.read()).hexdigest() != INPUT_SHA256:
             raise SystemExit("input SHA-256 does not match S02 Pacific v2")
     rows = []
+    audit = Counter()
     with open(path, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             try:
                 n = int(row["nclicks"])
+                coda_type = row["coda_type"].strip()
+                clan_value = row["clan_name"].strip()
+                loc_value = row["loc"].strip()
+                if 3 <= n <= 10:
+                    audit["typed_clicks"] += 1
+                    if coda_type in NA:
+                        raise SystemExit("S02 boundary check failed: a 3–10-click call lacks coda_type")
+                    audit["typed_missing_type"] += int(coda_type in NA)
+                if 11 <= n <= 29:
+                    audit["long_clicks"] += 1
+                    if coda_type not in NA:
+                        raise SystemExit("S02 boundary check failed: an 11–29-click call has coda_type")
+                    audit["long_missing_clan"] += int(clan_value in NA)
+                    audit["long_missing_loc"] += int(loc_value in NA)
                 d = date.fromisoformat(row["date"])
                 if d.isoformat() != row["date"] or int(row["year"]) != d.year:
                     continue
@@ -32,17 +47,17 @@ def load(path):
                 speed = math.log(math.fsum(gaps) / len(gaps))
             except (ValueError, KeyError, TypeError, ZeroDivisionError):
                 continue
-            clan, loc = row["clan_name"].strip(), row["loc"].strip()
+            clan, loc = clan_value, loc_value
             if clan in NA or loc in NA:
                 continue
-            if 3 <= n <= 10 and row["coda_type"].strip() not in NA:
+            if 3 <= n <= 10 and coda_type not in NA:
                 kind = "typed"
-            elif 11 <= n <= 29 and row["coda_type"].strip() in NA:
+            elif 11 <= n <= 29 and coda_type in NA:
                 kind = "long"
             else:
                 continue
             rows.append((loc, clan, d.isoformat(), n, speed, kind))
-    return rows
+    return rows, audit
 
 
 def fit(points, weights):
@@ -69,7 +84,7 @@ def pct(v, q):
 
 
 def main(path, details_path=None):
-    rows = load(path)
+    rows, audit = load(path)
     typed = defaultdict(list)
     longs = defaultdict(list)
     for loc, clan, d, n, y, kind in rows:
@@ -123,10 +138,15 @@ def main(path, details_path=None):
     for c in gal_cells:
         gal_date[c["date"]].append(c)
     gal = statistics.mean(statistics.mean(v["freq_rate_mae"] - v["typed_mae"] for v in cs) for cs in gal_date.values())
-    majority = statistics.mean(c["majority"] for c in cells)
+    majority_correct = sum(c["majority"] for c in cells)
+    majority = majority_correct / len(cells)
+    state = random.Random(33033).getstate()
+    state_hash = hashlib.sha256(repr(state).encode("ascii")).hexdigest()
+    print(f"catalogue_boundary typed_3_10={audit['typed_clicks']} with_type={audit['typed_clicks']-audit['typed_missing_type']} long_11_29={audit['long_clicks']} missing_type={audit['long_clicks']-audit['long_missing_type']} missing_clan={audit['long_missing_clan']} missing_area={audit['long_missing_loc']}")
     print(f"rows={len(rows)} raw_target_cells={len(longs)} excluded_for_prior_support={sum(excluded.values())} target_dates={len(dates)} target_cells={len(cells)} target_calls={sum(c['calls'] for c in cells)}")
     print(f"primary_mae_gain={main:.9f} date_bootstrap95=[{pct(boot,.025):.9f},{pct(boot,.975):.9f}]")
-    print(f"frequency_balanced_gain={bal:.9f} GAL_gain={gal:.9f} majority_accuracy={majority:.9f}")
+    print(f"frequency_balanced_gain={bal:.9f} GAL_gain={gal:.9f} majority_earlier_typed_same_area={majority_correct}/{len(cells)} ({majority:.9f})")
+    print(f"bootstrap_rng=Python random.Random/MT19937 version=3 seed=33033 initial_state_sha256={state_hash} draw_order=lexicographically_sorted_dates")
     print("area cells/calls:", dict(sorted((loc, (sum(c['loc']==loc for c in cells), sum(c['calls'] for c in cells if c['loc']==loc))) for loc in {c['loc'] for c in cells})))
     print("clan cells/calls:", dict(sorted((clan, (sum(c['clan']==clan for c in cells), sum(c['calls'] for c in cells if c['clan']==clan))) for clan in {c['clan'] for c in cells})))
     if details_path:
