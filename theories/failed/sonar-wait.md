@@ -53,6 +53,16 @@ The verdict stays. With all 12 left out the second test finds a delay of 40 s in
 - **114a** has pressure, clicks and one coda, and the plan does not mention it. We had carried over the tag list of [T-1606](https://github.com/DenisSergeevitch/whales2human/pull/1606), which dropped it for having almost no codas. Its one coda is the wearer's own, made far down with the sonar already on, so it cannot be a cue in any of these tests.
 - 061c has no listed codas. On 115b and 134a clicks and whole depth records disagree by 8.3 and 200.5 m. These reasons stand.
 
+## Two questions from a second review
+
+@YevgeniyMovsesov [rebuilt the test from the plan's text](https://github.com/DenisSergeevitch/whales2human/pull/1623) and got the same 114 dives and the same answers. The review asked about two tags ([our check](../../experiments/sonar-wait/second-review-output.txt), 23 December 2026).
+
+**Why 11.23 s come off the clicks of 091a after 6432 s.** The sound record of this tag counts seconds that its depth and coda times skip ([T-429](next-click.md#a-clock-that-is-11-seconds-off)). Between 091a and 091b shared codas give 2000.20 s and shared clicks 2011.47 s, and at 6432 s the depth jumps by 7.0 m within one second. No other second below 20 m has more than 2.2 m.
+The review found that the depths listed with the clicks fit the pressure without the shift, to 0.06 m. That is true, and it does not test the clock: those depths fit because they were read from the same pressure record at the same second number, so after 6432 s they were read 11 s late. Our 2 m check compares the two before the shift, so 091a passes it.
+**We keep the shift. It decides nothing:** without it the answers are −8 s (p = .61) and +3 s (p = .44) again. Without 091a they are −8 s (p = .60) and +6 s (p = .39).
+
+**Sonar already on at 60 s.** That left out 9 dives, 5 of them of 106b, which has 8. The other three of 106b do not follow another whale's coda, so this tag adds nothing to either comparison, and without it both stay the same. In 1 of the 5 another whale had called in that minute. For whales that start this early a forecast at 60 s comes too late, and the test says nothing about them.
+
 ## Trying to turn it round
 
 This section and the next give the numbers as first scored, with the shared starts in.
