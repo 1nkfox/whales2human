@@ -12,7 +12,7 @@ analyze = core['analyze']
 root = Path(sys.argv[1])
 data = core['inputs'](root)
 for panel in core['panels']:
-    for event in ['end','pair','flat']:
+    for event in ['end','pair','flat','fixed']:
         analyze(data[panel],'main',panel+'-'+event,event=event,detail=True)
 
 
@@ -64,9 +64,39 @@ def catalogue(path,sha,med):
         for clan in sorted(set.union(*labels.values())):
             subsets['omit-'+clan.replace(' ','_')] = {k:v for k,v in blocks.items() if clan not in labels[k]}
     for name,items in subsets.items():
-        for event in ['cycle','end','pair','flat']:
+        for event in ['cycle','end','pair','flat','fixed']:
+            if name=='all' and event in ('pair','fixed'):
+                for mode in ('short','counts','trim'):
+                    analyze(items,mode,label+'-'+name+'-'+event,event=event)
             analyze(items,'main',label+'-'+name+'-'+event,event=event,detail=name=='all')
 
 
 catalogue(root/'med.csv','67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71',True)
 catalogue(root/'pacific_coda_data.csv','96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf',False)
+
+
+for panel,blocks in data.items():
+    for event in ('pair','fixed'):
+        tag = panel+'-'+event
+        for mode in ('short','counts','trim','split'):
+            analyze(blocks,mode,tag,event=event)
+        if panel=='S19A':
+            for mode in ('role1','role2'):
+                analyze(blocks,mode,tag,event=event)
+            for animal in sorted({x[4] for v in blocks.values() for x in v if x[4]}):
+                analyze(blocks,'main',tag,drop=animal,event=event)
+        if panel in ('S05','undated'):
+            for k in sorted(blocks):
+                analyze({b:v for b,v in blocks.items() if b!=k},'main',tag+'-omit-'+k[1],event=event)
+
+roles = Counter()
+for block in data['S19A'].values():
+    index = {x[1]:str(x[3]) for x in block}
+    for s in core['pieces'](block,'main',Counter()):
+        for j in range(0,len(s),24):
+            piece = s[j:j+24]
+            for i in range(len(piece)-3):
+                values,ids = zip(*piece[i:i+4])
+                if core['score'](values,'pair'):
+                    roles[''.join(index[k] for k in ids)] += 1
+print('role patterns',roles)

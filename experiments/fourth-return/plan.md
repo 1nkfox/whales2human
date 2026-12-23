@@ -187,3 +187,34 @@ file 22 and each clan. These are descriptive explanations. Several
 outcomes and data cuts are already known. Improve numerical stability
 of the optional power diagnostic by tilting before convolution because
 final tilting underflowed for S02 end matches. No change of primary rule.
+
+## 2026-12-23 · Corrected views and role mixing
+
+[Denis's review](https://github.com/DenisSergeevitch/whales2human/pull/1841#pullrequestreview-6471747927)
+identified duplicated tags and independently located the sole movable
+S19A piece. Preserve the original but use one view per date going
+forward. Choose the first tag alphabetically per date before eligibility,
+also repeat with the last. In May use the tag prefix before underscore,
+retaining all its eligible sheets. Where a role is assigned, mark
+both S19A Whale 1 rows uncertain whenever another tag the same date
+has a Whale 1 mark with equal count and every gap within .002 s
+(strict, Decimal), valid trains only. Count cross-tag matches across
+roles too. Omit sw140b_Coda_27 and sw143a_Coda_8 from May role
+analyses. Break at disputed marks rather than bridging. Repeat pooled
+cycle and both XYYX checks on single views, also with disputed calls
+breaking the stream, and recheck isolated roles, overlap and ID drops.
+
+In the initial S19A result 50 of 78 XYYX have role order ABBA or BAAB.
+Test the rival of independent persistent streams interleaved by the
+observed start schedule. On corrected S19A and S04 (first and last
+views separately, no disputed marks), keep pieces and role slots fixed.
+Within each 24-or-shorter piece rotate each role's shape sequence by
+every possible cyclic offset independently, including identity, with
+equal weights. A missing role contributes one offset. Convolve the
+XYYX count per piece as before. Also score only windows in which
+the outer roles coincide and the two inner roles share the other label.
+Report how many XYYX hits came from such windows and their observed
+denominator. These rotations preserve each role's circular shape order
+and the role schedule, not pooled triples. This is a separate rival,
+not a new success criterion. For S19A also repeat dropping any block
+with a third raw role. Role restrictions cannot show true identity.

@@ -4,7 +4,7 @@ import csv
 from decimal import Decimal as D
 from functools import lru_cache
 import hashlib
-from itertools import product
+from itertools import product, groupby
 from pathlib import Path
 from runpy import run_path
 import sys
@@ -116,7 +116,7 @@ def hit(a,b,c,d,event='cycle'):
         return a==d
     if event=='flat':
         return a==b==c==d
-    if event=='pair':
+    if event in ('pair','fixed'):
         return a==d and b==c and a!=b
     assert event=='cycle'
 
@@ -127,30 +127,51 @@ def score(s,event="cycle"):
     return sum(hit(*w,event) for w in zip(s,s[1:],s[2:],s[3:]))
 
 
-def key(s):
-    return s[:2],s[-2:],tuple(sorted(Counter(zip(s,s[1:],s[2:])).items()))
+def key(s,event='cycle'):
+    constraints = None
+    if event=='fixed':
+        runs = [(a,len(list(g))) for a,g in groupby(s)]
+        q = tuple(sum(max(0,n-3) for x,n in runs if x==a) for a in range(3))
+        constraints = len(s),runs[0][1],runs[-1][1],q
+    return s[:2],s[-2:],tuple(sorted(Counter(zip(s,s[1:],s[2:])).items())),constraints
 
 
 @lru_cache(maxsize=20000)
-def histogram(start,finish,counts,event="cycle"):
+def histogram(start,finish,counts,constraints,event="cycle"):
     edges,initial = zip(*counts)
     choices = defaultdict(list)
     for j,(a,b,c) in enumerate(edges):
         choices[a,b].append((c,j))
 
+    def allowed(j,d):
+        n,first,last,_ = constraints
+        if j<=first and (d==start[0])!=(j<first):
+            return False
+        if j>=n-last-1 and (d==finish[-1])!=(j>=n-last):
+            return False
+        return True
+
     @lru_cache(None)
-    def paths(a,b,c,left):
+    def paths(a,b,c,left,remain):
         if not any(left):
-            return ((0,1),) if (b,c)==finish else ()
+            return ((0,1),) if (b,c)==finish and not any(remain) else ()
         out = Counter()
         for d,j in choices[b,c]:
             if left[j]:
+                q = remain
+                if constraints:
+                    if not allowed(constraints[0]-sum(left),d):
+                        continue
+                    if a==b==c==d:
+                        if not remain[d]:
+                            continue
+                        q = remain[:d]+(remain[d]-1,)+remain[d+1:]
                 after = left[:j]+(left[j]-1,)+left[j+1:]
                 add = int(a>=0 and hit(a,b,c,d,event))
-                for k,n in paths(b,c,d,after):
+                for k,n in paths(b,c,d,after,q):
                     out[k+add] += n
         return tuple(sorted(out.items()))
-    result = paths(-1,*start,initial)
+    result = paths(-1,*start,initial,constraints[3] if constraints else ())
     paths.cache_clear()
     return dict(result)
 
@@ -162,6 +183,17 @@ def selftest():
             groups[key(s)][score(s)] += 1
         for k,g in groups.items():
             assert histogram(*k)==g
+    # Group independently by the complete run histogram and edge lengths.
+    for n in range(4,10):
+        exact = defaultdict(Counter)
+        for seq in product(range(3),repeat=n):
+            sizes = [(x,len(list(v))) for x,v in groupby(seq)]
+            label = (key(seq,'fixed'),tuple(sorted(sizes)))
+            exact[label][score(seq,'pair')] += 1
+        for (base,_),h in exact.items():
+            g = histogram(*base,'fixed')
+            assert set(h)==set(g)
+            assert all(g[i]*sum(h.values())==h[i]*sum(g.values()) for i in h)
     print('exhaustive through length 9 passed')
 
 
@@ -169,6 +201,8 @@ def analyze(blocks,mode,panel,rng=None,drop=None,event="cycle",detail=False):
     audit = Counter()
     # Each piece contributes a probability polynomial in the hit count.
     dist = np.ones(1)
+    tilt = np.ones(1)
+    logmax = 0.
     draws = np.zeros(9999,int)
     details = defaultdict(lambda: np.zeros(7))
     width = 12 if mode=='short' else 24
@@ -185,12 +219,15 @@ def analyze(blocks,mode,panel,rng=None,drop=None,event="cycle",detail=False):
                     audit['tail'] += len(chunk)
                     continue
                 s,indices = zip(*chunk)
-                h = histogram(*key(s),event)
+                h = histogram(*key(s,event),event)
                 obs = score(s,event)
                 assert obs in h
                 prob = np.array([h.get(i,0)/sum(h.values()) for i in range(max(h)+1)])
                 mu = prob @ np.arange(len(prob))
                 dist = np.convolve(dist,prob)
+                alt = prob*np.exp2(np.arange(len(prob)))
+                tilt = np.convolve(tilt,alt/alt.sum())
+                logmax += np.log10(prob[-1])
                 details[k[0]] += (len(s)-3,1,int(len(h)>1),min(h),max(h),mu,obs)
                 if rng is not None:
                     cdf = prob.cumsum()
@@ -202,7 +239,7 @@ def analyze(blocks,mode,panel,rng=None,drop=None,event="cycle",detail=False):
     windows,num,var,low,high,mean,actual = totals
     assert np.isclose(dist.sum(),1) and np.isclose(dist @ np.arange(len(dist)),mean)
     tail = dist[::-1].cumsum()[::-1]
-    tilt = dist * np.exp2(np.arange(len(dist))-float(high))
+    assert np.isclose(tilt.sum(),1)
     power = tilt[tail<=.05].sum()/tilt.sum()
     movable = [r[6]-r[5] for r in details.values() if r[2]>0]
     if rng is not None or detail:
@@ -212,7 +249,7 @@ def analyze(blocks,mode,panel,rng=None,drop=None,event="cycle",detail=False):
     if rng is not None:
         print('simulated',panel,(1+sum(draws>=actual))/10000,draws.mean())
     print('score',panel,drop or mode,*totals,actual-mean,len(movable),
-          sum(x>1e-10 for x in movable),tail[int(actual)],dist[-1],power,dist[:int(actual)+1].sum(),min((sum(movable)-m for m in movable),default=0),max((sum(movable)-m for m in movable),default=0))
+          sum(x>1e-10 for x in movable),tail[int(actual)],dist[-1],power,dist[:int(actual)+1].sum(),min((sum(movable)-m for m in movable),default=0),max((sum(movable)-m for m in movable),default=0),logmax)
 
 
 if __name__=='__main__':

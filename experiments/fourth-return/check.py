@@ -1,11 +1,13 @@
 """Independent decimal clocks, reverse enumeration and exact count convolution."""
 import csv
 import hashlib
+import re
 import sys
+from datetime import datetime
 from collections import Counter, defaultdict
 from decimal import Decimal as D
 from fractions import Fraction
-from itertools import product
+from itertools import groupby, product
 from pathlib import Path
 import xlrd
 
@@ -26,6 +28,12 @@ remote = manifest('paired-opening.sha256', 'Remote/', 33)
 pins = {'roles.csv': '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856',
         'dialogues.csv': '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2',
         'birth.csv': 'a5be2fc8c5f35efd3b5f815de7c9fcd4791e1e1e1e7eda8c116e399372f1e5b7'}
+if sys.argv[2:] not in ([], ['--catalogues']):
+    raise SystemExit('check.py DATA [--catalogues]')
+catalogues = len(sys.argv) > 2
+if catalogues:
+    pins['med.csv'] = '67148f6eed6d8373755eabe9409941e4fc033d34c365949d3a77897f5ebe2d71'
+    pins['pacific_coda_data.csv'] = '96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf'
 for name, digest in {**pins, **may, **remote}.items():
     if hashlib.sha256((root/name).read_bytes()).hexdigest() != digest:
         raise ValueError(f'Unexpected input {name}')
@@ -92,11 +100,27 @@ for i, r in enumerate(read(root/'birth.csv'), 2):
     blocks['S05', '2023-07-08', r['Recording']].append((D(r['TfS']), i, symbol(gaps)))
 
 
-def pieces(events):
+if catalogues:
+    for panel, file, field in [('S02','pacific_coda_data.csv','coda_number'), ('S782M','med.csv','codanum')]:
+        for i, r in enumerate(read(root/file), 2):
+            if len(r['date']) == 4 or r.get('file') == '18':
+                continue
+            day = r['date']
+            if panel == 'S782M':
+                day = datetime.strptime(day, '%m/%d/%Y').date().isoformat()
+            prefix, suffix = re.fullmatch(r'(.*?)([0-9]+)', r[field]).groups()
+            key = panel, day, (r['loc'], r.get('file',r['grpvar']), prefix)
+            gaps = [D(r['ICI'+str(j)]) for j in range(1,int(r['nclicks']))]
+            blocks[key].append((int(suffix), i, symbol(gaps)))
+
+
+def pieces(events, numbered):
+    if numbered and len({t for t,_,_ in events}) != len(events):
+        raise ValueError('Nonunique suffixes')
     seq = []
     previous = None
     for t, i, s in sorted(events):
-        if s is None or (previous is not None and t-previous > 10):
+        if s is None or (previous is not None and t-previous > (1 if numbered else 10)):
             if len(seq) >= 4:
                 yield tuple(seq)
             seq.clear()
@@ -111,7 +135,15 @@ def pieces(events):
 
 
 def hits(seq):
-    return sum(a == d and len({a,b,c}) == 3 for a,b,c,d in zip(seq,seq[1:],seq[2:],seq[3:]))
+    windows = list(zip(seq,seq[1:],seq[2:],seq[3:]))
+    cycle = sum(a == d and len({a,b,c}) == 3 for a,b,c,d in windows)
+    double = sum(a == d and b == c and b != a for a,b,c,d in windows)
+    return cycle, double, double
+
+
+def runs(seq):
+    lengths = [(s,len(list(g))) for s,g in groupby(seq)]
+    return lengths[0], lengths[-1], tuple(sorted(lengths))
 
 
 def enumerate_back(seq):
@@ -120,22 +152,36 @@ def enumerate_back(seq):
     heads = defaultdict(list)
     for a,b,c in edges:
         heads[b,c].append(a)
-    hist = Counter()
+    cycle, double, matched = Counter(), Counter(), Counter()
+    first, last, lengths = runs(seq)
+    closed = []
 
-    def visit(b,c,d,left,total):
+    def visit(b, c, d, left, ncycle, ndouble, length):
         if not left:
             if (b,c) == seq[:2]:
-                hist[total] += 1
+                cycle[ncycle] += 1
+                double[ndouble] += 1
+                if ((b,length) == first and (not closed or closed[0] == last)
+                        and sorted(closed+[(b,length)]) == list(lengths)):
+                    matched[ndouble] += 1
             return
         for a in heads[b,c]:
             edge = (a,b,c)
             if edges[edge]:
                 edges[edge] -= 1
-                visit(a,b,c,left-1,total+int(a==d and a!=b and b!=c and c!=a))
+                if a != b:
+                    closed.append((b,length))
+                hit = a == d and a != b
+                visit(a, b, c, left-1, ncycle+(hit and b!=c and c!=a),
+                      ndouble+(hit and b==c), length+1 if a==b else 1)
+                if a != b:
+                    closed.pop()
                 edges[edge] += 1
 
-    visit(*seq[-2:], None, len(seq)-2, 0)
-    return hist
+    if seq[-2] != seq[-1]:
+        closed.append((seq[-1],1))
+    visit(*seq[-2:], None, len(seq)-2, 0, 0, 1 if closed else 2)
+    return cycle, double, matched
 
 
 def combine(rows):
@@ -154,6 +200,7 @@ def summary(label, rows):
     obs = sum(v for _,v,_ in rows)
     expectation = Fraction(sum(k*v for k,v in hist.items()), n)
     tail = sum(v for k,v in hist.items() if k >= obs)
+    lower = sum(v for k,v in hist.items() if k <= obs)
     tilted = sum(v << k for k,v in hist.items())
     rejected = running = 0
     for k in sorted(hist, reverse=True):
@@ -162,7 +209,8 @@ def summary(label, rows):
             rejected += hist[k] << k
     print(label, 'pieces', len(rows), 'movable', sum(len(h)>1 for _,_,h in rows),
           'windows', sum(w for w,_,_ in rows), 'observed', obs, 'expected', float(expectation),
-          'range', min(hist), max(hist), 'tail', tail/n, 'best', hist[max(hist)]/n, 'power', rejected/tilted)
+          'range', min(hist), max(hist), 'tail', tail/n, 'lower', lower/n,
+          'best', format(D(hist[max(hist)])/D(n), '.12E'), 'power', rejected/tilted)
     return obs-expectation
 
 
@@ -170,22 +218,26 @@ def summary(label, rows):
 short = defaultdict(Counter)
 for seq in product(range(3), repeat=7):
     key = seq[:2], seq[-2:], tuple(sorted(zip(seq,seq[1:],seq[2:])))
-    short[key][hits(seq)] += 1
+    for k, v in enumerate(hits(seq)):
+        short[k, key, runs(seq) if k == 2 else None][v] += 1
 for seq in product(range(3), repeat=7):
     key = seq[:2], seq[-2:], tuple(sorted(zip(seq,seq[1:],seq[2:])))
-    if enumerate_back(seq) != short[key]:
-        raise ValueError(seq)
+    for k, h in enumerate(enumerate_back(seq)):
+        if h != short[k, key, runs(seq) if k == 2 else None]:
+            raise ValueError(seq)
 
 panels = defaultdict(lambda: defaultdict(list))
 for (panel, day, block), events in sorted(blocks.items()):
     rows = panels[panel][day]  # Retain sampled dates without eligible pieces.
-    for seq in pieces(events):
-        h = enumerate_back(seq)
-        if not h[hits(seq)]:
+    for seq in pieces(events, panel in ('S02','S782M')):
+        scores = list(zip(hits(seq), enumerate_back(seq)))
+        if any(not h[v] for v,h in scores):
             raise ValueError((day, block, seq))
-        rows.append((len(seq)-3, hits(seq), h))
-for panel, dates in panels.items():
-    delta = [summary(day, rows) for day, rows in dates.items()]
-    total = summary(panel, [r for rows in dates.values() for r in rows])
-    if len(delta)>1:
-        print('date deletion range', float(total-max(delta)), float(total-min(delta)))
+        rows.append([(len(seq)-3, v, h) for v,h in scores])
+for k, kind in enumerate(('XYZX', 'XYYX', 'XYYX-matched')):
+    print(kind)
+    for panel, dates in panels.items():
+        delta = [summary(day, [r[k] for r in rows]) for day, rows in dates.items()]
+        total = summary(panel, [r[k] for rows in dates.values() for r in rows])
+        if len(delta)>1:
+            print('date deletion range', float(total-max(delta)), float(total-min(delta)))
