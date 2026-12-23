@@ -689,6 +689,17 @@ The program verifies its inputs and reports cases before and after the wider wea
 
 For the [matched interpolation controls](acceleration-lull-masks.md) use CPython 3.13 and `python3 -I -B experiments/acceleration_masks.py DATA` on the same inputs. Expect four losses and two new detections. No erased dip has a disjoint control with bin counts and ordered run lengths fixed. With overlap allowed on line 1112 expect 15,739 erasures among 79,119 placements.
 
+## T-1886 · Does catalogue order hide changes of role in a timed exchange?
+
+[Result and input versions](../theories/current/switch-keys.md) · [Plan](switch-keys/plan.md) · [Analysis](switch-keys/run.py) · [Check](switch-keys/check.py)
+
+Within 104 identical blocks, role changed on 1,215 of 1,965 steps by start time and 104 by catalogue key. The date-balanced fractions were 62.73% and 6.50%. Use the external paths in the report.
+
+```sh
+python3 -I experiments/switch-keys/run.py "$D/S19A/roles.csv"
+python3 -I experiments/switch-keys/check.py "$D/S19A/roles.csv"
+```
+
 ## Two role pauses at an observed start
 
 [T02 report](../theories/current/role-clocks.md) · [Local plan](role-clocks-plan.md) ·
