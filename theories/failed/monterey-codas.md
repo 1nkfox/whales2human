@@ -46,7 +46,7 @@ Our first rule asked for three or more groups well above the same minute with sh
 
 ## Archive traceability and limits
 
-- [sample_windows.csv](../../experiments/monterey-codas/sample_windows.csv) lists the exact MBARI `pacific-sound-256khz-{year}` S3 bucket, WAV object key, `start_s`, and `256 kHz` sample offset for all `64` flagged busy minutes plus `20` `4–49` click candidates so individual windows can be audited against MBARI's originals.
+- [sample_windows.csv](../../experiments/monterey-codas/sample_windows.csv) lists the exact MBARI `pacific-sound-256khz-{year}` S3 bucket, WAV object key, `start_s`, and `256 kHz` sample offset for **all `1,326` minutes with `4–49` clicks** (including unflagged minutes, so missed clicks can be checked) plus all `64` flagged busy (`50–399` click) minutes (`1,390` rows total).
 - The original `2–20 kHz` click-picking script (`mars_scan.py`) is not yet committed in this repository, so click extraction from raw MBARI WAVs is not yet end-to-end replayable here.
 - Codas were planted as click times, not as acoustic waveforms; faint codas missed by the click picker would not appear. No caller, listener, or behavior is involved.
 

@@ -71,6 +71,6 @@ None of the public 2023–2026 releases we checked adds new, independent sperm w
 | Pérez-Jorge, Oliveira et al. 2024, Azores dive metrics, [PANGAEA 964726](https://doi.org/10.1594/PANGAEA.964726) | CC BY 4.0, open | 12 tags, none overlapping in time |
 | CETI birth video, [doi:10.7910/DVN/SWIHAN](https://doi.org/10.7910/DVN/SWIHAN) | CC BY-NC-ND 4.0, guestbook | The S05 encounter again, with listener positions |
 | Mine, Hatt, Ram et al. 2026, [Zenodo 24194869](https://doi.org/10.5281/zenodo.24194869) | CC BY 4.0, open | A subset of S09; callers unknown |
-| MBARI Pacific Ocean Sound Recordings, Monterey Bay, [open archive](https://registry.opendata.aws/pacific-sound/) | CC BY 4.0, open | One hydrophone, so no caller or listener. One-minute samples showed [no more coda-like patterns than chance](theories/failed/monterey-codas.md) |
+| MBARI Pacific Ocean Sound Recordings, Monterey Bay, [open archive](https://registry.opendata.aws/pacific-sound/) | CC BY 4.0, open | One hydrophone, so no caller or listener. One-minute samples with `4–49` clicks showed [no more coda-like patterns than chance](theories/failed/monterey-codas.md); busy (`50–399` click) minutes remain open |
 
 **What would unlock a real test:** raw CETI 2024 multi-tag data, the WhaleLM release, or caller localisation on the WhaleSonic array. A contributor who finds any of these public should add it here and in [SOURCES.md](SOURCES.md).

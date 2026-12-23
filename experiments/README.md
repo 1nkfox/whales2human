@@ -37292,7 +37292,7 @@ Context and Risk on phone 4. Smaller is better.
 
 [Results](../theories/failed/monterey-codas.md) · [search](monterey-codas/search.py) ·
 [first search, which was blind](monterey-codas/first_search.py) ·
-[84 sample MBARI keys & offsets](monterey-codas/sample_windows.csv). No plan was
+[1,390 MBARI keys & offsets (all 1,326 4–49 click + 64 busy flagged)](monterey-codas/sample_windows.csv). No plan was
 committed before the score, so this is exploratory. Set D to an external
 directory. Python 3.11+, numpy, pandas and pyarrow.
 
