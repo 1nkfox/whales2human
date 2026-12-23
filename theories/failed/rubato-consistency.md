@@ -56,6 +56,45 @@ excerpt before the target while supplying only its role and start left
 all decisions unchanged. A separate last-start scan found the same 630
 and date counts.
 
+## Does the forecast need the latest call?
+
+**The latest duration beats an earlier one on all six dates, yet the
+simpler forecast has lower average error.** This additional [audit](../../experiments/rubato-consistency/plan.md#2026-12-23-utc--audit-of-cue-order-after-the-onset-result)
+was planned after seeing the 630-start result and published in
+[`08ba463cf`](https://github.com/Arseniy3221/whales2human/commit/08ba463cfbd176d1db9e32328882af1158730a4c)
+before calculating the comparisons. No new data or refitting on the subset.
+
+Keep both original date-held-out models. Give the richer one three
+versions of the same input, leaving everything else fixed. Use the latest
+duration H, an older duration O from the same role with the same click
+count ending before P started, or the mean of their logs. Only 273 of 630
+starts remain. At 296 H began before P ended, and at another 61 no older
+mark qualified. The [output by date](../../experiments/rubato-consistency/order.txt)
+splits exclusions by cue length and gives the largest misses.
+
+With dates weighted equally, mean squared log error was **.034725 with
+history and timing alone**, .036803 with H, .042476 with O and .039142
+with their mean. The latest duration beat history on three dates. It beat
+O by .005673 on average and by .004159 to .006449 after dropping each
+date in turn. For H versus either substitute only one of 64 whole-date
+sign patterns matched the observed advantage. This reference assumes
+symmetry and cannot account for repeated animals or shared training.
+The simpler model still wins on average, so the planned verdict is
+**inconclusive**.
+
+Two dates have just two examples each, while March 2 has 172.
+H did worse than O on 124 individual starts. At line 969 (P 961,
+H 967, O 956) using the latest duration added .085913 squared error.
+A [second implementation](../../experiments/rubato-consistency/order_check.py)
+rebuilt the 630 and 273 cases from CSV, solved the regressions by QR
+and matched the three main mean errors to nine decimal places.
+
+A stale duration could fit the current situation poorly even without
+a response. This substitution changes one model input and leaves both
+clocks fixed. It tests the forecast's reliance on that input, with no
+new evidence of identity or arrival. Stop here until fresh paired
+recordings can separate shared tempo drift from a response.
+
 ## Why try to break the earlier test?
 
 The [parent calculation](../../experiments/rubato_bound.py) restricts B's

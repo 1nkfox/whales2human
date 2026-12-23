@@ -14,11 +14,15 @@ python3 -I experiments/check_inputs.py "$D" S01/sperm-whale-dialogues.csv
 python3 -I experiments/rubato_bound.py "$F"
 python3 -I experiments/rubato-consistency/run.py "$F"
 python3 -I experiments/rubato-consistency/recount.py "$F"
+python3 -I experiments/rubato-consistency/order.py "$F"
+python3 -I experiments/rubato-consistency/order_check.py "$F"
 ```
 
 Expect 546 targets, D −.124495, then +.156628 vs +.056652 at .25.
 First passes .25 and .35. At .3 s, 630 forecasts, four winning dates of six.
-Add `--details` after the scorer's filename argument for individual squared errors.
+On the [273 ordered starts](rubato-consistency/order.txt), expect history .034725448,
+latest .036802987 and earlier .042475875. Add `--details` after the input
+argument of `run.py` or `order.py` for individual squared errors.
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
