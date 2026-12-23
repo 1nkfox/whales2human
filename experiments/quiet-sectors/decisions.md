@@ -153,3 +153,31 @@ one, as in the geometric part of the original check. No replacement
 times or votes. Amplitude ratios and competing correlation lobes can
 affect both methods. This is a check on identification at the array,
 not an independent observation of a whale.
+
+**23 December, interpretation checks after both searches.** The fixed
+time [recheck](agreement.txt) supported all four peaks in one of
+five first steered quartets at B and one of eight in rotated
+directions. These checks concern each method's first quartet. They
+do not rescind the earlier quartet at line 1092, which the primary
+search found at different times. Plot that original case and the
+one agreeing first steered case (1248). Show both original detection
+lists over −120 to +60 s from q and ±9° about B, irrespective of
+elevation. Refit the first loud 5 s the same way. This illustration
+is selected after inspection.
+
+A difficulty with the implant test is that four distinct strong peaks
+inside B need not satisfy the tighter span or height tests even before
+attenuation. We inspected this while tracing losses. Only 27 of 57
+source quartets met all the angular requirements. Tabulate recovery
+also in those 27 × 3 placements at each level, using the original
+strong angles and the unchanged limits. We calculated this breakdown
+after seeing recovery, before adding it to the replay. Do not drop
+the remaining placements from the main diagnostic.
+
+**Reproducibility.** Added native frames, rate and channel count to
+the pinned recording list after decoding. These are now checked
+against every file header. Added an audio-free replay of both
+post-score summaries. The 86 primary votes, 342 placements and 86
+steering votes are unchanged. The latest parent revision checked,
+`f637f7632`, compressed a separate table. Its five inputs here
+are unchanged from the pinned revision.

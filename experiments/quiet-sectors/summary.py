@@ -90,5 +90,57 @@ def report(path):
         print(d, nf, nb, len(m), f"{hit:.0f}", f"{null:.5f}")
 
 
+def implants(path):
+    with path.open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    print("level, placements, visible, flagged, recovered, clipped, still quiet, recovered while quiet")
+    for level in ("10", "16"):
+        g = [r for r in rows if r["level"] == level]
+        q = [r for r in g if not int(r["visible"])]
+        print(level, len(g), *(sum(int(r[k]) for r in g) for k in
+                               ("visible", "flagged", "recovered", "clipped")),
+              len(q), sum(int(r["recovered"]) for r in q))
+        for start in sorted({float(r["placement"]) for r in g}):
+            s = [r for r in g if float(r["placement"]) == start]
+            print(" ", start, "recovered", sum(int(r["recovered"]) for r in s), "/", len(s))
+        print("  largest added level error (dB)", max(float(r["error_dB"]) for r in g))
+        for k in ("picked", "usable"):
+            print(" ", k, sum(int(r[k]) for r in g), "peaks, all four in",
+                  sum(r[k] == "4" for r in g), "placements")
+
+
+def steering(root):
+    with (root / "steered.csv").open(newline="") as f:
+        results = list(csv.DictReader(f))
+    with (root / "sensitivity.csv").open(newline="") as f:
+        plants = list(csv.DictReader(f))
+    if len(results) != 86 or len(plants) != 342:
+        raise ValueError("incomplete checks")
+    for level in ("10", "16"):
+        g = [r for r in plants if r["level"] == level]
+        quiet = [r for r in g if r["visible"] == "0"]
+        print(level, "dB recovered", sum(int(r["steered"]) for r in g), "/", len(g),
+              "still quiet", sum(int(r["steered"]) for r in quiet), "/", len(quiet))
+        fits = [r for r in g if int(r["fits"])]
+        print("  source angles qualify", len(fits), "original", sum(int(r["recovered"]) for r in fits),
+              "steered", sum(int(r["steered"]) for r in fits))
+    for sign in (1, -1):
+        group = [r for r in results if int(r["lag"]) * sign > 0]
+        print("after" if sign == 1 else "before", sum(int(r["prior"]) for r in group), "/", len(group))
+        if sign == 1:
+            print("forward hits at line/A/B",
+                  *("/".join((r["line"], r["A"], r["B"])) for r in group if int(r["prior"])))
+            matched = [r for r in group if int(r["controls"]) >= 3]
+            print("matched rotated hits", sum(r["rotated"].count("1") for r in matched),
+                  "/", sum(int(r["controls"]) for r in matched))
+            estimate(matched, "prior")
+
+
 if __name__ == "__main__":
-    report(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("cases.csv"))
+    here = Path(__file__).resolve().parent
+    if sys.argv[1:] == ["--implants"]:
+        implants(here / "sensitivity.csv")
+    elif sys.argv[1:] == ["--steered"]:
+        steering(here)
+    else:
+        report(Path(sys.argv[1]) if len(sys.argv) > 1 else here / "cases.csv")

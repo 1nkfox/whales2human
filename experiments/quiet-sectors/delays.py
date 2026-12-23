@@ -1,4 +1,4 @@
-"""Post-score remeasurement of line 1092. Positive lag means channel j is later."""
+"""Remeasure fixed peaks from raw sound. Positive lag means channel j is later."""
 import sys
 from itertools import combinations
 from pathlib import Path
@@ -34,7 +34,7 @@ def delays(x, t, half):
     return np.array(tau), max(rivals)
 
 
-def reconstruct(tau, cal):
+def reconstruct(tau, cal, center=-177):
     # Same geometry as lander.py. Fit all six lags by least squares.
     v = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]])
     design = np.array([v[i] - v[j] for i, j in PAIRS]) * .589 * FS / (2*np.sqrt(2)*1500)
@@ -45,7 +45,9 @@ def reconstruct(tau, cal):
     a = np.cross(axis, [1, 0, 0] if abs(axis[0]) < .9 else [0, 1, 0])
     b = np.cross(axis, a)
     az = np.degrees(np.arctan2(direction @ b, direction @ a))
-    return (az + 177 + 180) % 360 - 180, residual, np.linalg.norm(direction)
+    length = np.linalg.norm(direction)
+    height = np.degrees(np.arcsin(np.clip(direction @ axis / length, -1, 1)))
+    return (az - center + 180) % 360 - 180, residual, length, height
 
 
 def analyze(root):
@@ -78,7 +80,7 @@ def analyze(root):
             offsets, residuals, norms, competitors, readings = [], [], [], [], []
             for t in group:
                 lag, rival = delays(x, t, half)
-                angle, err, length = reconstruct(lag, cal)
+                angle, err, length, _ = reconstruct(lag, cal)
                 readings.append(lag)
                 offsets.append(angle)
                 residuals.append(err)
@@ -93,5 +95,45 @@ def analyze(root):
             print("  median lags", " ".join(f"{v:+.3f}" for v in np.median(readings, axis=0)))
 
 
+def agreement(root):
+    import run
+    import steer
+
+    files, targets = extract.inputs(root)
+    cals = extract.calibration(root)
+    hunts = extract.rows(root / "hunts.csv")
+    counts = {"B": [], "rotated": []}
+    print("line rotation agreed/4 peak_s az_offset el_offset rms length rival (repeated four times)")
+    for r in extract.rows(root / "steered.csv"):
+        flags = [r["prior"], *r["rotated"].split()]
+        if int(r["lag"]) < 0 or int(r["controls"]) < 3 or "1" not in flags:
+            continue
+        line, p, name = int(r["line"]), int(r["p"]), r["recording"]
+        _, b = next((a, b) for a, b in run.pairs(hunts[line-2])
+                    if a.index == int(r["A"]) and b.index == int(r["B"]))
+        if len(files[name]) != 1:
+            raise ValueError("this check requires native 16 kHz")
+        cal = cals[targets[name]]
+        x = extract.sound(files[name])
+        peaks = steer.steer(x[:, (p-70)*FS:p*FS], steer.steering_grid(cal), False)
+        for k, flag in enumerate(flags):
+            if flag != "1":
+                continue
+            center = b.az + 15*k
+            times = steer.quartets(peaks, center, b.height)[0] + p - 70
+            if k == 0 and not np.allclose(times, list(map(float, r["first_s"].split())), atol=1e-7, rtol=0):
+                raise ValueError("first quartet changed")
+            good, details = 0, []
+            for t in times:
+                lag, rival = delays(x, t, 32)
+                az, err, length, el = reconstruct(lag, cal, center)
+                good += int(abs(az) < 6 and abs(el-b.height) <= 8 and err < .5 and abs(length-1) < .12)
+                details.append(f"{t:.6f} {az:+.2f} {el-b.height:+.2f} {err:.3f} {length:.3f} {rival:.3f}")
+            counts["rotated" if k else "B"].append(good)
+            print(line, k*15, good, *details, sep="  ")
+    for label, n in counts.items():
+        print(label, sum(n), "/", 4*len(n), "peaks,", n.count(4), "/", len(n), "all four")
+
+
 if __name__ == "__main__":
-    analyze(Path(sys.argv[1]))
+    (agreement if "--steered" in sys.argv else analyze)(Path(sys.argv[1]))

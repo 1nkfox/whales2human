@@ -84,7 +84,10 @@ def quartets(peaks, center, height):
 def compare(root):
     paths, targets = inputs(root)
     cals = calibration(root)
-    key = lambda r: tuple(r[k] for k in ("line", "A", "B", "p", "q"))
+
+    def key(r):
+        return tuple(r[k] for k in ("line", "A", "B", "p", "q"))
+
     base = {key(r): r for r in rows(root / "cases.csv")}
     plants = {(*key(r), r["level"], r["placement"]): r for r in rows(root / "implants.csv")}
     results = []
@@ -110,7 +113,9 @@ def compare(root):
                                 first_s=" ".join(f"{t+a.time-70:.7f}" for t in found[0]) if found else ""))
             if b.time < a.time:
                 continue
-            four = plant.template(strong, b)
+            four = np.array(plant.template(strong, b))
+            fits = (np.ptp(run.wrap(four[:, 1]-b.az)) <= 4 and np.ptp(four[:, 2]) <= 6
+                    and np.max(abs(four[:, 2]-b.height)) <= 8)
             for level in (10, 16):
                 for start in plant.STARTS:
                     times = start + .75*np.arange(4)
@@ -118,6 +123,7 @@ def compare(root):
                     hits = quartets(steer(y, grid, low), b.az, b.height)
                     entry = plants[(*ids, str(level), str(start))]
                     entry["steered"] = int(any(np.max(abs(g-times)) <= .004 for g in hits))
+                    entry["fits"] = int(fits)
         if len(results) % 10 == 0:
             print(len(results), "pairs", file=sys.stderr, flush=True)
     if base or len(plants) != 342 or not all("steered" in v for v in plants.values()):
@@ -127,20 +133,7 @@ def compare(root):
             w = csv.DictWriter(f, fieldnames=list(table[0]), lineterminator="\n")
             w.writeheader()
             w.writerows(table)
-    for level in ("10", "16"):
-        g = [r for r in plants.values() if r["level"] == level]
-        quiet = [r for r in g if r["visible"] == "0"]
-        print(level, "dB recovered", sum(r["steered"] for r in g), "/", len(g),
-              "still quiet", sum(r["steered"] for r in quiet), "/", len(quiet))
-    for sign in (1, -1):
-        group = [r for r in results if int(r["lag"]) * sign > 0]
-        print("after" if sign == 1 else "before", sum(r["prior"] for r in group), "/", len(group))
-        if sign == 1:
-            print("forward hits at line/A/B", *(("/".join(key(r)[:3])) for r in group if r["prior"]))
-            matched = [r for r in group if int(r["controls"]) >= 3]
-            print("matched rotated hits", sum(r["rotated"].count("1") for r in matched),
-                  "/", sum(int(r["controls"]) for r in matched))
-            summary.estimate(matched, "prior")
+    summary.steering(root)
 
 
 if __name__ == "__main__":

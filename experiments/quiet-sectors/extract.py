@@ -39,7 +39,8 @@ def inputs(root):
     with gzip.open(root / "inputs-recordings.txt.gz", "rt") as f:
         parent = {tuple(row.split()) for row in f}
     folders = {r["recorder"]: r["folder"].split("|") for r in rows(root / "inputs.csv")}
-    targets = {r["recording"]: r["deployment"] for r in rows(HERE / "recordings.csv")}
+    inventory = {r["recording"]: r for r in rows(HERE / "recordings.csv")}
+    targets = {name: r["deployment"] for name, r in inventory.items()}
     sources = defaultdict(list)
     for r in rows(HERE / "audio.csv"):
         name, dep, key = r["recording"], r["deployment"], r["object"]
@@ -50,6 +51,10 @@ def inputs(root):
         if path.stat().st_size != int(r["bytes"]):
             raise ValueError(f"wrong byte count for {path.name}")
         verify(path, r["sha256"])
+        info = sf.info(path)
+        fields = ("frames_per_channel", "native_hz", "channels_per_file")
+        if (info.frames, info.samplerate, info.channels) != tuple(int(inventory[name][k]) for k in fields):
+            raise ValueError(f"unexpected audio header for {name}")
         sources[name].append(path)
     if sources.keys() != targets.keys():
         raise ValueError("incomplete inventory")

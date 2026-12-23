@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import extract
 import run
+import summary
 
 FS = extract.FS
 STARTS = (15.4, 35.4, 55.4)  # relative to p-70
@@ -99,24 +100,6 @@ def generate(root):
         raise ValueError("missing forward cases")
 
 
-def report(path):
-    rows = extract.rows(path)
-    print("level, placements, visible, flagged, recovered, clipped, still quiet, recovered while quiet")
-    for level in ("10", "16"):
-        g = [r for r in rows if r["level"] == level]
-        q = [r for r in g if not int(r["visible"])]
-        print(level, len(g), *(sum(int(r[k]) for r in g) for k in
-                               ("visible", "flagged", "recovered", "clipped")),
-              len(q), sum(int(r["recovered"]) for r in q))
-        for start in STARTS:
-            s = [r for r in g if float(r["placement"]) == start]
-            print(" ", start, "recovered", sum(int(r["recovered"]) for r in s), "/", len(s))
-        print("  largest added level error (dB)", max(float(r["error_dB"]) for r in g))
-        for k in ("picked", "usable"):
-            print(" ", k, sum(int(r[k]) for r in g), "peaks, all four in",
-                  sum(r[k] == "4" for r in g), "placements")
-
-
 if __name__ == "__main__":
     root = Path(sys.argv[1])
     path = root / "implants.csv"
@@ -128,4 +111,4 @@ if __name__ == "__main__":
             w.writerow(case)
             if i % 60 == 0:
                 print(i, "placements", file=sys.stderr, flush=True)
-    report(path)
+    summary.implants(path)
