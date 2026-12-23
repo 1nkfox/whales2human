@@ -1074,6 +1074,17 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1185 · Pulse patterns across receivers](caller-anchor.md)
 
+## T-1887 · After a different role starts, does its uneven rhythm forecast the returning role’s spacing?
+
+[Result and input versions](../theories/current/uneven-return.md) · [Plan](uneven-return/plan.md) · [Analysis](uneven-return/run.py) · [Check](uneven-return/check.py)
+
+On 90 returns the date-balanced absolute error was 0.02558 with the intervening opening, 0.02723 with own history and 0.02810 with recent emphasis. One date supplied 51 returns. Use the external paths in the report.
+
+```sh
+python3 -I experiments/uneven-return/run.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/uneven-return/check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
 ## Onset order at click four
 
 [Plan](onset-order/plan.md) · [Results and exclusions](../theories/failed/onset-order.md).
