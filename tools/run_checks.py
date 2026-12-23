@@ -18,6 +18,8 @@ CURATED_CHECKS = (
     "tools/check_skill_sources.py",
     "tools/test_cards.py",
     "tools/test_ledger_pilot.py",
+    "tools/test_pr_hygiene.py",
+    "tools/test_replays.py",
     "experiments/test_inputs.py",
     "experiments/test_dive_equal_date.py",
 )
