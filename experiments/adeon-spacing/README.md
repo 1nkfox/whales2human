@@ -1,6 +1,6 @@
 # Pulse spacing of sperm whale clicks, for the ADEON click trains
 
-@yesetsissenov with Claude Code (Opus 5.6) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 23 December 2026 · more columns for [the click trains](../adeon-trains/README.md), a by-product of [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545)
+@yesetsissenov with Claude Code (Opus 5.6) · [#1857](https://github.com/DenisSergeevitch/whales2human/pull/1857) · 23 December 2026 · more columns for [the click trains](../adeon-trains/README.md), a by-product of [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545)
 
 **942 click trains now have a pulse spacing in milliseconds, on which two programs agree.** A sperm whale click is a row of pulses, and the gap between them grows with the whale's head. So the spacing sorts whales by size. **It is given in ms, not in metres:** we found no stated prediction error for any equation that turns it into a length.
 

@@ -1,6 +1,6 @@
 # Click trains of sperm whales in 624 ADEON recordings
 
-@yesetsissenov with Claude Code (Opus 5.6) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 23 December 2026 · a by-product of [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545)
+@yesetsissenov with Claude Code (Opus 5.6) · [#1857](https://github.com/DenisSergeevitch/whales2human/pull/1857) · 23 December 2026 · a by-product of [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545)
 
 **8,719 click trains with time, direction, pace and level, from 79.5 hours of public four-channel sound off the south-eastern United States.** If you need to know when sperm whales were heard and from where, you can start here and skip 14.7 GB of audio. A train is a chain of clicks from one direction. It is a piece of one whale's clicking at best, and often less.
 
