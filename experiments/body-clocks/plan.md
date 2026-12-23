@@ -220,3 +220,21 @@ Also compare the original maximum matching with shifts using only
 marks with a 2 ms reciprocal candidate, filtering both sides first.
 This asks whether both marks also have support elsewhere in the
 catalogue. The catalogue may share annotations across devices.
+
+## Repeated coincidences · exploratory, 2026-12-23
+
+After inspecting the March 31 triplet and the 14 matches, count runs
+of at least three. Scan the same 152 eligible first-tag anchors. Form
+all matches again at 0 and ±1 through 9 s. Require consecutive credited
+in-wear starts on each tag with both successive gaps in 1.25–10 s
+(inclusive), skipping no intervening eligible credits on either side.
+Count maximal runs and distinct dates, show both acoustic labels and
+2 ms support. Repeat with tags reversed. As a stronger timing control,
+align each possible triple on its first start and ask whether the
+other two onsets are within 250 ms of one another after alignment.
+Pair first-tag triples with all second-tag triples on the same pair
+whose initial starts are within 10 s before alignment. Separate
+initially close (≤250 ms) from the others. This is descriptive and
+does not control for the shared phase of an ongoing conversation.
+Watch out for overlapping triples and delayed arrival. No selection
+of label or motion class for inclusion.
