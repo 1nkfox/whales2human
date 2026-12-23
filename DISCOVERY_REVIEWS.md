@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2071](https://github.com/DenisSergeevitch/whales2human/pull/2071), @SeiOkami with Codex. No discovery changed. On the reused [T-296](theories/current/phasehunter-coda-benchmark.md) May 23 table, seed-137 `v3` recall is 83.93% per distinct start (any hit across its crops) and 74.89% per crop occurrence; `v4` is 97.62% and 91.34%. The gap reflects both multiple crop opportunities under the any-hit rule and occurrence weighting; it does not isolate weighting alone. Missing cross-window prediction IDs leave unique-start F1 unknown, and the result is not an independent detector benchmark.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -147,6 +145,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1747](https://github.com/DenisSergeevitch/whales2human/pull/1747). No discovery changed and the progress bar is unchanged. [Coda vowel and call length](theories/current/vowel-length.md): the published 0.13 s difference between `a` and `i` codas is reproduced, but it is about 0.02 s between neighbours, 0.05 s inside bouts ended by 10 s of silence and 0.11 s with 60 s. Depth may explain part of it. The planned rule reads inconclusive.*
 
 *2026-12-23 · @Nafarion · [#1837](https://github.com/DenisSergeevitch/whales2human/pull/1837). No discovery changed. [Shared activity](theories/failed/shared-activity.md) lost to separate histories. No reliable switch cue. After credit and view corrections the latest-bin gain depends on tag selection.*
+
+*Reviewed 2026-12-23 in [#2071](https://github.com/DenisSergeevitch/whales2human/pull/2071), @SeiOkami with Codex. No discovery changed. On the reused [T-296](theories/current/phasehunter-coda-benchmark.md) May 23 table, seed-137 `v3` recall is 83.93% per distinct start (any hit across its crops) and 74.89% per crop occurrence; `v4` is 97.62% and 91.34%. The gap reflects both multiple crop opportunities under the any-hit rule and occurrence weighting; it does not isolate weighting alone. Missing cross-window prediction IDs leave unique-start F1 unknown, and the result is not an independent detector benchmark.*
 
 2026-12-23 · @weals-theater · [#1888](https://github.com/DenisSergeevitch/whales2human/pull/1888) · No discovery changed. [Magnetic dip was most stable at the recorded alignment on all 21 tags](theories/current/dip-lag.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
