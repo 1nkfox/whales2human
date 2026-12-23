@@ -43089,6 +43089,23 @@ row gives tag, REC, the four S01 or S19A row numbers (header is row
 one), local role, I1–I3 in seconds, the cue and the outcome (1 if
 another role started within 10 s). No manual choices.
 
+## Claims and multiplicity
+
+[W01 and W04 recounted, and the tests counted](claims-multiplicity/README.md). Needs Python 3.12 with `numpy`, `scipy` and `xlrd`, and a folder `$D` with the launch inputs of S01 to S05. The first three commands read source data and take about four minutes in all. The rest read only this repository.
+
+```sh
+P=experiments/claims-multiplicity
+.venv/bin/python -I $P/w01.py "$D"
+.venv/bin/python -I $P/w04.py "$D"
+.venv/bin/python -I $P/check.py "$D"
+git worktree add /tmp/log-base 15e5f526d
+.venv/bin/python -I $P/extract.py /tmp/log-base /tmp/log-rows.csv
+.venv/bin/python -I $P/multiplicity.py /tmp/log-base /tmp/log-rows.csv
+.venv/bin/python -I $P/reuse.py /tmp/log-base /tmp/log-rows.csv show
+```
+
+Expect W01 154/162 and 268/285, W04 47/98 vs 12.00, and an estimate of 104 held rows (87 to 156), or 145 (99 to 242) from the blind labels only. The hand labels use row numbers of the log at `15e5f526d`, so the last three read that version.
+
 ## T-1783 Two kinds
 
 [Result](../theories/current/two-kinds.md) · [First plan](two-kinds-plan.md) · [Follow-up plan](two-kinds-follow-plan.md) · [Expected output](two-kinds-output.txt)
