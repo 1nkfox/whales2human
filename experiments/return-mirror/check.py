@@ -147,7 +147,7 @@ def summarize(groups, filtered):
     support = n >= 10 and len(active) >= 3
     positives = sum(x > 0 for x in delta)
     avg = sum(delta) / len(delta) if delta else None
-    pattern = bool(support and avg > 0 and obs_only > mir_only and positives >= 3)
+    pattern = bool(filtered and support and avg > 0 and obs_only > mir_only and positives >= 3)
     return {"screen": "echo-filtered" if filtered else "no-echo-filter", "dates": daily,
             "eligible_dates": len(active), "eligible_total": n,
             "date_equal_observed_minus_mirror": avg, "date_differences": dict(zip(active, delta)),
@@ -156,7 +156,8 @@ def summarize(groups, filtered):
             "largest_date_share_of_net_excess": largest_share,
             "pattern_gate": pattern,
             "verdict": "exploratory pattern present" if pattern else
-            ("inconclusive" if not support else "specificity pattern not supported")}, case_rows
+            ("sensitivity only" if not filtered else
+             "inconclusive" if not support else "specificity pattern not supported")}, case_rows
 
 
 def main():

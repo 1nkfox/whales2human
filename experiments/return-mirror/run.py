@@ -148,9 +148,10 @@ def summarize(days, echo_enabled):
                      / net_excess if net_excess > 0 else None)
     support = eligible_n >= 10 and len(active) >= 3
     positive_dates = sum(x > 0 for x in diffs)
-    pattern = bool(support and equal > 0 and observed_only > mirror_only and positive_dates >= 3)
-    verdict = "exploratory pattern present" if pattern else (
-        "inconclusive" if not support else "specificity pattern not supported")
+    pattern = bool(echo_enabled and support and equal > 0 and observed_only > mirror_only and positive_dates >= 3)
+    verdict = ("exploratory pattern present" if pattern else
+               "sensitivity only" if not echo_enabled else
+               "inconclusive" if not support else "specificity pattern not supported")
     return {
         "screen": "echo-filtered" if echo_enabled else "no-echo-filter",
         "dates": by_day, "eligible_dates": len(active), "eligible_total": eligible_n,
