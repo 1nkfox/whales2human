@@ -91,7 +91,7 @@ for name, pairs in arms.items():
     for group in ("all", "March", "April"):
         use = {k: w for k, w in pairs.items() if group in ("all", one(*k)) and min(len({i for i, _ in w}), len({j for _, j in w})) >= 3}
         if use:
-            got, more, whales = value(use, dev), 0, {t for k in use for t in k}
+            got, more, whales = value(use, dev), 0, sorted({t for k in use for t in k})
             for _ in range(1999):
                 v = {t: dev[t][(r := rnd.randrange(len(dev[t]))):] + dev[t][:r] for t in whales}
                 more += value(use, v) >= got - 1e-12
