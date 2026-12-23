@@ -33,3 +33,5 @@ For each retained exact REC, define `t0` as its earliest reconstructed click ove
 A row has a valid role only when `Whale` parses as an integer in {1,2,3,4,5}. To prevent an unlabeled click from being silently counted as no-entry, omit an entire REC from scoring if any source row in it has a missing or nonbinary Whale label; report excluded REC and row counts. Do not infer roles from timing. This structural rule was fixed before computing any outcome statistic.
 
 Exact command after implementation: `python -I experiments/entry_exposure.py --s01 ../private/sperm-whale-dialogues.csv --shifts 9999 --seed 26122304 --details`.
+
+**Quantile convention (2026-12-23, before scoring):** sort the 9,999 null statistics ascending; report nearest-rank quantiles at indices `ceil(q * 9999) - 1` for q=0.50 and q=0.95 (zero-based). Keep exact rational/int statistics through comparison; convert only for display.
