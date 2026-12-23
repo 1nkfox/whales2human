@@ -1,6 +1,6 @@
 # T02 · Does an entry length-bias the next-gap residual?
 
-**No positive residual was observed.** On 13 previously examined S01 date groups, the next gap after a gap containing another-role click was shorter relative to the host gap than after a gap with no other-role click: equal-date mean residual contrast **−21.604 ms**. A circular-shift null that preserves every B gap and B cadence had median **−19.217 ms** and 95th percentile **−12.957 ms**; the one-sided upper-tail p-value for a positive excess was **0.7366**. This audit does not support a longer next gap after entry.
+**Original shift-null summary corrected after review.** On 13 previously examined S01 date groups, the observed entry-minus-no-entry residual remains **−21.604 ms**. The corrected 9,999-shift null median is **−19.413 ms**, p95 **−13.026 ms**, and upper-tail p **.7155**. The observed excess over the null median is **−2.191 ms**. The previously reported median −19.217 ms and p .7366 were produced by treating a date with no entry/no-entry contrast in a shift as zero; those null summaries are superseded.
 
 @SeiOkami with Codex · [#1911](https://github.com/DenisSergeevitch/whales2human/pull/1911) ·
 [frozen plan](../../experiments/entry-exposure-plan.md) ·
@@ -22,7 +22,7 @@ The date statistic is the mean signed residual among entry gaps minus the mean a
 
 ## Results
 
-The pinned file has 3,840 rows. The 13 chosen views account for 2,977 rows; 863 rows from other same-date tag views were excluded. Four REC excerpts containing 12 rows with missing role labels were excluded. No exact duplicate REC/role/timing source rows were found among the chosen views. The retained 2,741 rows yield 9,755 scored gap pairs across 13 estimable dates. The entry group contains 2,538 pairs and the no-entry group 7,217. Their pooled mean residuals are −61.590 and −28.249 ms; the date-equal contrast is −21.604 ms.
+The pinned file has 3,840 rows. The 13 chosen views account for 2,977 rows; 863 rows from other same-date tag views were excluded. Four REC excerpts containing 12 rows with missing role labels were excluded in full (236 rows total). No exact duplicate REC/role/timing source rows were found among the chosen views. The retained 2,741 rows yield 9,755 scored gap pairs across 13 estimable dates. The entry group contains 2,538 pairs and the no-entry group 7,217. Their pooled mean residuals are −61.590 and −28.249 ms; the date-equal contrast is −21.604 ms.
 
 | Date | Entry | No entry | Difference (ms) |
 | --- | ---: | ---: | ---: |
@@ -40,7 +40,7 @@ The pinned file has 3,840 rows. The 13 chosen views account for 2,977 rows; 863 
 | 2016-05-12 | 36 | 126 | +19.091 |
 | 2016-05-13 | 35 | 150 | −19.504 |
 
-The null median is −19.217 ms, its 95th percentile is −12.957 ms, and 7,365 of 9,999 shifts are at least as large as the observed statistic. The result is a negative observed contrast, not evidence that the circular null caused a positive effect. There were 2,737 terminal host gaps with no same-row following gap; these were not scored and do not imply silence. Deleting any one date leaves the equal-date difference negative (−25.0 to −19.4 ms, rounded).
+The corrected null median is −19.413 ms, its 95th percentile is −13.026 ms, and 7,154 of 9,999 shifts are at least as large as the observed statistic. The observed excess is −2.191 ms. The prior summary (median −19.217 ms, p95 −12.957 ms, 7,365 exceedances, p .7366) is preserved here as a superseded calculation: it imputed zero when a shifted date lacked both classes. The corrected calculation averages only dates estimable in each replicate, as specified by the plan. There were 2,737 terminal host gaps with no same-row following gap; these were not scored and do not imply silence. Deleting any one date leaves the equal-date difference negative (−25.0 to −19.4 ms, rounded).
 
 ## Reproduction and limits
 
@@ -51,9 +51,23 @@ python3 -I experiments/entry_exposure.py --s01 "$D/S01/sperm-whale-dialogues.csv
 python3 -I experiments/entry_exposure_check.py --s01 "$D/S01/sperm-whale-dialogues.csv" --shifts 9999 --seed 26122304
 ```
 
-Both implementations agree exactly on checksum, 2,741 retained rows, four excluded RECs, 9,755 scored gaps, each date count and difference, observed statistic, null median, 95th percentile and p-value. `--details` prints every scored source locator and the full null distribution; it does not reproduce source rows.
+Both implementations agree exactly on checksum, 2,741 retained rows, four excluded RECs (236 rows total, including 12 invalid-label rows), 9,755 scored gaps, date values, observed statistic and corrected null summary. `--details` prints every scored source locator and the full null distribution; it does not reproduce source rows.
 
 This is an audit of a timing association on old, reused annotations, not a biological replication. `Whale` labels are local retrospective roles; S01 does not localize these events or show that B heard an entry. A circular shift cannot represent unrecorded calls, audibility, changing source distance or every possible shared context. S01 reuse terms are described in [the source ledger](../../SOURCES.md#s01-dominica-dialogues); no source table or audio is redistributed.
+
+## Corrected original shift null (2026-12-23; post-score audit)
+
+This correction follows [second owner review 6474661810](https://github.com/DenisSergeevitch/whales2human/pull/1911#pullrequestreview-6474661810), which the coordinator read after the original score. The review comment’s creation time relative to that score is unknown. The correction is post-score in the work sequence.
+
+The original scorer and its independent checker had counted a date with no entry and no-entry cases after a shift as a zero contribution. This did not match the plan's equal-date statistic over estimable dates. Both implementations now recompute the estimable date set inside every shift. The observed result is unchanged; the original null median and p-value above are superseded. In 1,254 date-replicate instances across 9,999 full null draws, a date lacked both classes and was omitted for that draw.
+
+| Panel | Dates | Observed O (ms) | Null median M (ms) | Excess E=O−M (ms) | Null p95 (ms) | Upper p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| All eligible dates | 13 | −21.604 | −19.413 | −2.191 | −13.026 | .7155 |
+| Original development | 7 | −33.316 | −29.908 | −3.408 | −20.839 | .7418 |
+| Later dates from April 1 | 6 | −7.941 | −6.686 | −1.254 | +1.544 | .5907 |
+
+A raw-positive gate requires an excess over the full null median of about +19.413 ms; exceeding the full null's 95th percentile requires about +6.387 ms. Neither criterion is met. Development and later results are separate views of the same reused S01 source, not independent confirmation. Whole-REC shifts disrupt cross-role turn-taking and do not isolate a local interruption.
 
 ## Owner-review exploratory correction (2026-12-23)
 

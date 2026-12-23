@@ -207,6 +207,15 @@ def run(path: Path, shifts: int, seed: int, details: bool):
     eligible_dates = sorted(by_date)
     rng = random.Random(seed)
     null: list[Fraction] = []
+    dev_dates = [d for d in eligible_dates if d < "2015-04-01"]
+    later_dates = [d for d in eligible_dates if d >= "2015-04-01"]
+    panel_cases = {"development": [c for c in cases if c.date in dev_dates],
+                   "later": [c for c in cases if c.date in later_dates]}
+    panel_observed = {name: contrast(subset, observed_events)[0]
+                      for name, subset in panel_cases.items()}
+    panel_null = {name: [] for name in panel_cases}
+    panel_missing_dates = {name: 0 for name in panel_cases}
+    null_missing_dates = 0
     for _ in range(shifts):
         offsets = {}
         for key in sorted(strata):
@@ -217,8 +226,13 @@ def run(path: Path, shifts: int, seed: int, details: bool):
             else:
                 offsets[key] = 0
         state = classify(strata, trains, t0_t, offsets)
-        value, _, _ = contrast(cases, state, eligible_dates)
+        value, shifted_dates, _ = contrast(cases, state)
         null.append(value)
+        null_missing_dates += len(eligible_dates) - len(shifted_dates)
+        for name, subset in panel_cases.items():
+            pvalue, pdates, _ = contrast(subset, state)
+            panel_null[name].append(pvalue)
+            panel_missing_dates[name] += len((dev_dates if name == "development" else later_dates)) - len(pdates)
     ordered = sorted(null)
     ge = sum(x >= observed for x in null)
     p = Fraction(1 + ge, 1 + shifts)
@@ -240,7 +254,22 @@ def run(path: Path, shifts: int, seed: int, details: bool):
         print("MISSING", date, len(missing_followup[date]))
     print("observed_equal_date_difference_ms", fmt_ms(observed))
     print("null_replicates", shifts, "median_ms", fmt_ms(q50), "p95_ms", fmt_ms(q95),
-          "upper_p", f"{float(p):.6f}", "ge", ge)
+          "upper_p", f"{float(p):.6f}", "ge", ge,
+          "missing_date_draws", null_missing_dates)
+    print("excess_over_null_median_ms", fmt_ms(observed - q50),
+          "null_p95_excess_ms", fmt_ms(q95 - q50),
+          "raw_positive_gate_excess_required_ms", fmt_ms(-q50))
+    for name in ("development", "later"):
+        vals = panel_null[name]
+        ordered_panel = sorted(vals)
+        med = ordered_panel[(50 * shifts + 99) // 100 - 1]
+        p95 = ordered_panel[(95 * shifts + 99) // 100 - 1]
+        ge_panel = sum(v >= panel_observed[name] for v in vals)
+        print("PANEL", name, "dates", len(dev_dates if name == "development" else later_dates),
+              "O_ms", fmt_ms(panel_observed[name]), "M_ms", fmt_ms(med),
+              "E_ms", fmt_ms(panel_observed[name] - med), "p95_ms", fmt_ms(p95),
+              "upper_p", f"{(1 + ge_panel) / (1 + shifts):.6f}", "ge", ge_panel,
+              "missing_date_draws", panel_missing_dates[name])
     if len(eligible_dates) < 4:
         verdict = "INCONCLUSIVE: fewer than four estimable dates"
     elif observed <= 0:

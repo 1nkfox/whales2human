@@ -165,6 +165,14 @@ def main():
     yes = flags(strata, other, windows)
     observed, by, per = score(cases, yes)
     eligible = sorted(by)
+    dev_dates = [d for d in eligible if d < "2015-04-01"]
+    later_dates = [d for d in eligible if d >= "2015-04-01"]
+    panels = {"development": [r for r in cases if r[0] in dev_dates],
+              "later": [r for r in cases if r[0] in later_dates]}
+    panel_observed = {name: score(subset, yes)[0] for name, subset in panels.items()}
+    panel_null = {name: [] for name in panels}
+    panel_missing = {name: 0 for name in panels}
+    missing_dates = 0
     rng = random.Random(args.seed)
     null = []
     for _ in range(args.shifts):
@@ -172,7 +180,14 @@ def main():
         for key in sorted(strata):
             span = windows[key[0]][1]
             offset[key] = rng.randrange(1, span) if span >= 2 else 0
-        null.append(score(cases, flags(strata, other, windows, offset), eligible)[0])
+        shifted = flags(strata, other, windows, offset)
+        val, shifted_by, _ = score(cases, shifted)
+        null.append(val)
+        missing_dates += len(eligible) - len(shifted_by)
+        for name, subset in panels.items():
+            panel_value, panel_by, _ = score(subset, shifted)
+            panel_null[name].append(panel_value)
+            panel_missing[name] += len(dev_dates if name == "development" else later_dates) - len(panel_by)
     exceed = sum(v >= observed for v in null)
     q = sorted(null)
     i50 = (50 * len(q) + 99) // 100 - 1
@@ -186,7 +201,19 @@ def main():
     print("observed_equal_date_ms", f"{float(observed / 1_000_000):.6f}")
     print("null_median_ms", f"{float(q[i50] / 1_000_000):.6f}",
           "null_p95_ms", f"{float(q[i95] / 1_000_000):.6f}",
-          "upper_p", f"{(1 + exceed) / (1 + args.shifts):.6f}", "ge", exceed)
+          "upper_p", f"{(1 + exceed) / (1 + args.shifts):.6f}", "ge", exceed,
+          "missing_date_draws", missing_dates)
+    print("excess_over_null_median_ms", f"{float((observed-q[i50])/1_000_000):.6f}",
+          "null_p95_excess_ms", f"{float((q[i95]-q[i50])/1_000_000):.6f}",
+          "raw_positive_gate_excess_required_ms", f"{float(-q[i50]/1_000_000):.6f}")
+    for name in ("development", "later"):
+        vals=sorted(panel_null[name]); med=vals[(50*args.shifts+99)//100-1]; p95=vals[(95*args.shifts+99)//100-1]
+        ge_panel=sum(x>=panel_observed[name] for x in panel_null[name])
+        print("PANEL",name,"dates",len(dev_dates if name=="development" else later_dates),
+              "O_ms",f"{float(panel_observed[name]/1_000_000):.6f}",
+              "M_ms",f"{float(med/1_000_000):.6f}","E_ms",f"{float((panel_observed[name]-med)/1_000_000):.6f}",
+              "p95_ms",f"{float(p95/1_000_000):.6f}","upper_p",f"{(1+ge_panel)/(1+args.shifts):.6f}",
+              "ge",ge_panel,"missing_date_draws",panel_missing[name])
     print("DATE date entry_n no_entry_n residual_difference_ms")
     for day in sorted(per):
         non, yesn = per[day]
