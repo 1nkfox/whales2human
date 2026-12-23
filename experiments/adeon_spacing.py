@@ -14,7 +14,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import adeon_trains as at
-from adeon_clicks import FS, clicks
+from adeon_clicks import FS, clicks, encounters
 
 HERE = Path(__file__).resolve().parent / "adeon-spacing"
 BLOCK, FREE, TURNS = 12, 0.018, 400  # clicks per block; s without another click on either side; random sets
@@ -225,15 +225,55 @@ def agreement(t):
     print("  large values by recorder and date:", {k: where.count(k) for k in sorted(set(where))})
 
 
+def released(t):
+    """What the 692 rows of the first recorder are, and the trains on which the programs disagree."""
+    known = {(r["file"], r["train"]): r for r in at.read("trains.csv")}
+    use = [r for r in t if r["spacing_ms"] and r["train"]]
+    where = [r["recorder"] for r in use]
+    day = [r["file"].split(".")[1][:8] for r in use]
+    close = lambda q: sum(k["near_15"] == "1" for k in q)  # noqa: E731
+    all_no = [k for k in known.values() if k["echo"] == "no"]
+    print(f"\n{len(use)} rows with a spacing in adeon-trains/trains.csv: {({k: where.count(k) for k in sorted(set(where))})}, on {len(set(day))} dates, "
+          f"{sum('20191028' <= d <= '20191104' for d in day)} from 28 October to 4 November 2019")  # fmt: skip
+    print(f"  another train within 15 deg: {close(known[r['file'], r['train']] for r in use)} of {len(use)}; of all rows with echo = no {close(all_no)} of {len(all_no)}")
+    both = [(num(r, "first_ms"), num(r, "second_ms"), r) for r in t if r["first_ms"] and r["second_ms"]]
+    apart = [(min(a, b) / max(a, b), r) for a, b, r in both if abs(a - b) > AGREE]
+    half = [r for q, r in apart if 0.45 <= q <= 0.55]
+    print(f"  of {len(apart)} trains apart by more than {AGREE} ms, one value is half the other (0.45 to 0.55) in {len(half)}: rows {', '.join(r['row'] for r in half)}; "
+          f"both programs grade B: {sum(r['first_grade'] == r['second_grade'] == 'B' for r in half)}")  # fmt: skip
+
+
+def bottom(t):
+    """A bottom echo comes 2 * height * sin(elevation) / c after its click. Does one spacing or one height fit a group better?"""
+    known = {(r["file"], r["train"]): r for r in at.read("trains.csv")}
+    date = lambda r: "{}-{}-{}".format(*(r["file"].split(".")[1][i:j] for i, j in ((0, 4), (4, 6), (6, 8))))  # noqa: E731
+    met = {s: encounters({date(r) for r in known.values() if r["recorder"][:3] == s}) for s in ("BLE", "SAV")}
+    group = {}
+    for r in t:
+        if r["train"] and r["second_grade"] == "A":
+            v, up = num(r, "second_ms"), np.sin(np.radians(num(known[r["file"], r["train"]], "elevation_deg")))
+            group.setdefault((r["recorder"][:3], met[r["recorder"][:3]][date(r)], (v > 3.5) + (v > 5.5)), []).append((v, max(up, 0.05)))
+    miss = []
+    for v, up in (np.array(g).T for g in group.values() if len(g) >= 12):
+        miss.append((np.median(np.abs(v - np.median(v))), np.median(np.abs(v - np.median(v / up) * up))))
+    one, height = np.array(miss).T
+    print(f"\nbottom echo: {len(miss)} groups of 12 or more trains (encounter and size, second program, grade A); one spacing fits better in {sum(one < height)}, "
+          f"median miss {one.min():.2f} to {one.max():.2f} ms, against {height.min():.2f} to {height.max():.2f} ms for one height")  # fmt: skip
+
+
 def recorders(t):
     row = {r["row"]: r for r in t}
     p = [(row[r["first_recorder"]], row[r["second_recorder"]]) for r in read("pairs.csv")]
+    whale = {}  # rows that a chain of pairs joins are one whale
+    for a, b in p:
+        one = whale.get(a["row"], {a["row"]}) | whale.get(b["row"], {b["row"]})
+        whale |= dict.fromkeys(one, one)
     print(f"\n{len(p)} trains heard by both recorders, all in one encounter")
     for key, grades, what in (("first", "AB", "first program, accepted at both"), ("second", "AB", "second program, accepted at both"), ("second", "A", "second program, grade A at both")):
-        q = [(num(a, f"{key}_ms"), num(b, f"{key}_ms"), a["file"].split(".")[1][:8]) for a, b in p if a[f"{key}_grade"] in grades and b[f"{key}_grade"] in grades]
-        near([a - b for a, b, _ in q], what)
-        near([a[0] - b[1] for a in q for b in q if a is not b and a[2] == b[2]], "   other whales of the day")
-        print(f"     mean over 3.5 ms: {sum((a + b) / 2 > 3.5 for a, b, _ in q)}")
+        q = [(num(a, f"{key}_ms"), num(b, f"{key}_ms"), a["file"].split(".")[1][:8], a["row"], b["row"]) for a, b in p if a[f"{key}_grade"] in grades and b[f"{key}_grade"] in grades]
+        near([a - b for a, b, *_ in q], what)
+        near([a[0] - b[1] for a in q for b in q if a[2] == b[2] and b[4] not in whale[a[3]]], "   other whales of the day")
+        print(f"     mean over 3.5 ms: {sum((a + b) / 2 > 3.5 for a, b, *_ in q)}")
 
 
 def planted():
@@ -249,6 +289,8 @@ def planted():
         near([num(r, f"{k}_ms") - num(r, "whale_ms") for r in real if r[f"{k}_ms"]], f"{k} program alone")
     far = [mid(r) for r in real if r["far_exit"] == "1" and ok(r)]
     print(f"  far exit, median error of those within 0.3 ms: {np.median([x for x in far if abs(x) < 0.3]):+.2f} ms")
+    twice = [((num(r, "first_ms") + num(r, "second_ms")) / 2) / num(r, "whale_ms") for r in real if ok(r)]
+    print(f"  agreed values at half or double the whale's spacing (within 10%): {sum(abs(q - 0.5) <= 0.05 or abs(q - 2) <= 0.2 for q in twice)}")
     print("  false finds:", {"first": sum(bool(r["first_ms"]) for r in bare), "second": sum(bool(r["second_ms"]) for r in bare), "agree": sum(map(ok, bare))})
 
 
@@ -274,8 +316,8 @@ def self_test():
         if r["train"]:
             k = known[r["file"], r["train"]]
             assert k["echo"] == "no" and k["recorder"] == r["recorder"] and float(k["start_s"]) <= float(r["start_s"]) + 0.1 and float(r["end_s"]) <= float(k["end_s"]) + 0.1
-    at.none_reserved([(r["recorder"][:3], Path(r["path"]).stem) for r in read("second-files.csv")])
-    print("self-tests passed: both programs find a made-up spacing; no recording shares an encounter with a reserved date; every train number leads to its row in adeon-trains/trains.csv\n")
+    at.none_reserved([(r["recorder"][:3], Path(r["path"]).stem) for r in read("second-files.csv") + read("planted-hosts.csv")])
+    print("self-tests passed: both programs find a made-up spacing; no recording, also none that hosts planted whales, shares an encounter with a reserved date; every train number leads to its row in adeon-trains/trains.csv\n")
     return t
 
 
@@ -287,6 +329,8 @@ def main():
     if not a.check:
         t = self_test()
         agreement(t)
+        released(t)
+        bottom(t)
         recorders(t)
         planted()
         print()
