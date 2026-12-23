@@ -1,6 +1,6 @@
 # T-1838 · Hunting sperm whales roll onto their back by the left side
 
-**When a sperm whale turns upside down on the hunt, it goes over its left side in 62% of cases and over its right side in 38%.** 16 of 18 whales off Dominica do so (p = .0001, 1,769 rolls). In full turns about the long axis, which no crooked tag can fake, it is 66%. The test was planned before the side of any roll was looked at, and a second program gives the same. Blue whales and humpbacks have a preferred side when they feed, mostly the right. We found no such report for the sperm whale or any other deep-diving toothed whale.
+**When a sperm whale turns upside down on the hunt, it goes over its left side in 62% of cases and over its right side in 38%.** 16 of 18 whales off Dominica do so (p = .0001, 1,769 rolls). In full turns about the long axis, which no crooked tag can fake, it is 66%. The test was planned before the side of any roll was looked at, and a second program gives the same. Blue whales, humpbacks, bottlenose dolphins and Risso's dolphins have a preferred side when they feed, mostly the right. We found no such report for the sperm whale.
 
 ![Share of rolls by the left side for each whale](../../experiments/right-handed/results/side.png)
 
@@ -8,7 +8,7 @@
 
 ## Why ask
 
-The head of a sperm whale is the most lopsided among animals its size. The one blowhole sits on the left, and the right nasal passage is given over to sound. On the hunt the whale often lies on its side or back: below 100 m these 25 spent 23% of the time upside down. [Fais and colleagues 2016](https://doi.org/10.1038/srep28562) studied this roll and asked whether the whale does it to see. They used the size of the angle without its sign, so the side was left open. Blue whales roll to the right in two cases of three ([Friedlaender and colleagues 2017](https://doi.org/10.1016/j.cub.2017.10.023)).
+The head of a sperm whale is the most lopsided among animals its size. The one blowhole sits on the left, and the right nasal passage is given over to sound. On the hunt the whale often lies on its side or back: below 100 m these 25 spent 23% of the time upside down. [Fais and colleagues 2016](https://doi.org/10.1038/srep28562) studied this roll and asked whether the whale does it to see. They used the size of the angle without its sign, so the side was left open. Others have a side. Blue whales roll to the right in two cases of three ([Friedlaender and colleagues 2017](https://doi.org/10.1016/j.cub.2017.10.023)). Bottlenose dolphins off Bimini put the right side down in 99% of their turns to the sand ([Kaplan and colleagues 2019](https://doi.org/10.1098/rsos.190929)). Risso's dolphins, which dive deep for squid as sperm whales do, begin their spinning dives to the right, always ([Visser and colleagues 2021](https://doi.org/10.1098/rsos.202320)). **So a preferred side is nothing new among whales. That the sperm whale has one, and that it is the left, is.**
 
 ## The planned test
 
@@ -32,7 +32,7 @@ A roll over is a passage from upright (within 45 degrees) to upside down (more t
 
 ## Left, or right?
 
-A sign is easy to confuse, so we worked it out from the raw vectors (`side.py`). `Aw` points up, for it reads nose down in every descent. The magnetic field dips below the horizon by 38 degrees, as it should there. The second axis lies to the right of the nose by the compass of the file, in 24 of 24. With a positive roll this right side is up, so the whale lies on its left. The [handbook of the tag programs](https://animaltags.r-universe.dev/tagtools/doc/manual.html) says the same: right side up is positive.
+A sign is easy to confuse, so we worked it out from the raw vectors (`side.py`). `Aw` points up, for it reads nose down in every descent. The magnetic field dips below the horizon by 38 degrees, as it should there. The second axis lies to the right of the nose by the compass of the file, in 24 of 24. With a positive roll this right side is up, so the whale lies on its left. The [handbook of the tag programs](https://animaltags.r-universe.dev/tagtools/doc/manual.html) says the same: right side up is positive. And Visser and colleagues, who used the same kind of tag, state that positive values are rotation to the left.
 
 **This rests on the convention that the heading in the files grows clockwise.** If all files were mirrored, left would be right, and the preference itself would stay.
 
@@ -40,6 +40,7 @@ A sign is easy to confuse, so we worked it out from the raw vectors (`side.py`).
 
 - **The hunt has a handedness.** After going over the left side the whale mostly goes on round, 70% of the time, and comes up by the right one. After the right side it does so in 59%. So hunting whales screw through the water, counterclockwise as seen from behind.
 - **The lopsided head** is the first thing to think of. A beam that points a little to one side, or a jaw that closes better on one side, would favor one way round. We have no test of that.
+- **Risso's dolphins turn the other way,** and their heads are lopsided too. So a lopsided head alone does not say which way.
 - It need not be about prey. A body that swims slightly crooked would turn one way by itself. But then slow drift would do it as well as quick rolls, and we have not looked.
 
 **Next decisive test.** Tags from another sea, by the program as it stands. Frozen: more than half of the rolls by the left side in at least 8 of 10 whales. Males of the high north would tell whether it belongs to the kind.
