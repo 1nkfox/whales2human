@@ -9921,6 +9921,10 @@ tag data, mean absolute error rose from 1.2122 to 1.2162 seconds.
 
 [Plan](three-cadence/plan.md) and [replay](../theories/failed/three-cadence.md#replay). Expect 66 bin pairs and 124 matched forecasts. [Queue extension](three-cadence/queue-plan.md) uses the same replay and checks 108/182 against 58.2% under adjacent gap shuffling and 21/45 vs 65/97 on consecutive forecasts.
 
+## Does a shift toward a third voice predict its return?
+
+T02 · @ERuban · [#2108](https://github.com/DenisSergeevitch/whales2human/pull/2108) · [Plan](floor-transfer/plan.md) · [Results and replay](floor-transfer/README.md#reproduce). History alone did better over 203 forecasts. Reassigning 38 of 87 waits could leave all retained outcomes unchanged.
+
 ## Duration and shape
 
 The [T02 follow-up](../theories/failed/duration-shape.md#replay) to #1275

@@ -163,6 +163,8 @@ also cautions against attributing the gain to a listener. On new
 recordings, track elapsed coverage and simulate sequences of starts
 so one return counts in every window it reaches.
 
+In [#2108](https://github.com/DenisSergeevitch/whales2human/pull/2108), @ERuban asked whether [a shift toward a third role](../failed/third-role-shift.md) predicts that role starting next. It raised the error. The 136 forecasts with a measurable wait shared just 87 waits. Preserving every opportunity forces all 49 nonfinal forecasts within those waits to be misses. [Reassignment bounds](../../experiments/floor-transfer/bounds.txt) describe this control, not a response.
+
 ## When two rows share a pulse spacing
 
 An arriving click that was late by its own clock barely helped predict the other role’s next mark. The [timing update](../../experiments/click-bend/README.md#what-failed-before-that-observation) missed its target and hurt on both May dates. But the marks themselves raise a question. When two click times nearly coincide, are we measuring one peak twice?
