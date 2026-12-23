@@ -330,6 +330,10 @@ seven and none matching. The intact result with four-click rows restored is
 
 [Plan](personal-cycle/plan.md) · [Replay](../theories/failed/personal-cycle.md#replay). Expect 26 autonomy cells, 209 returns, 23 memory cells and 84 eligible fixed-fit updates.
 
+## Second Gulf receiver
+
+[Replay and inputs](gulf-receiver/) · [T02 result](../theories/failed/gulf-receiver.md). Check the station fields and four channels against 12 S6 rhythms on 9 July 2018.
+
 ## Codas off California
 
 [Results](../theories/current/california-codas.md) · [Plan](california-codas-plan.md) and
