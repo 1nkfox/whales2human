@@ -39138,6 +39138,20 @@ The recount reads *change of pitch* differently, as the plan's last section
 explains. The random draws are seeded. No step
 needs a manual decision.
 
+## Turn continuity
+
+[T-429](../theories/current/turn-continuity.md) · [Plan](turn-continuity/plan.md).
+With Python 3.11+, NumPy, SciPy and the verified inputs in external `$D`, run
+both the score and its independent locator recount from the repository root:
+
+```sh
+python3 -IB experiments/turn-continuity/score.py "$D" --out "$D/turn-continuity.csv"
+python3 -IB experiments/turn-continuity/check.py "$D" "$D/turn-continuity.csv"
+```
+
+The initial screen excluded 15 starts at or after the release cutoff and 178
+for steep pitch. The result is limited to the retained pitch range.
+
 ## Stillness
 
 [T-429](../theories/current/stillness.md) · [Plan](stillness-plan.md) ·

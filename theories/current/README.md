@@ -532,6 +532,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Forecasting the second half](past-phase.md) | The direction of the forecast difference changed with the track reconstruction. Only 6, 8 and 7 minutes qualified in the per-file replay. Check sensitivity to 2.2 ms with longer tracks and verified arrivals. |
 | [T02 · Glider overlap](glider.md) | Match native marks to independently estimated angles. One pixel changes the only flagged outcome. |
 | [T-429 · Heard call](heard-call.md) | Inconclusive by its frozen rule, retired when counted by whole dates. New paired tags with continuous audio. Match calls to moments when the listener was already moving the same way, and score only the change at the call. |
+| [T-429 · Turn continuity](turn-continuity.md) | Pre-cue direction suppressed apparent turns and some same-direction planted turns. Support was below the planned number of dates. |
 | [T-429 · Stillness](stillness.md) | Two frozen tests on reused dates found slightly less rotation 2 to 4 s after another whale's call, but a similar dip comes before it. On new paired tags, require a deeper dip after the call, and only for calls the listener received. |
 | [T02 · Level and pace](beam-pace.md) | Look for a 6 dB rise on different animals with known geometry. Keep one forecast per source pulse. |
 | [T02 · Shared drift](shared-drift.md) | Measure receiver rotation. A common tilt mimics an improvement when predicting the delay of one train from another. |
