@@ -1,7 +1,7 @@
 """Chosen after the scores, after a review of #2066: the same two scores without buzzes that begin near the surface.
 
 python -I surface.py D
-A buzz has the depth listed for its first click. 1,999 turns with another seed, so p differs a little from the main output."""
+A buzz has the depth listed for its first click. 1,999 turns with another seed, so means and p differ a little from the main output."""
 import sys
 from pathlib import Path
 
