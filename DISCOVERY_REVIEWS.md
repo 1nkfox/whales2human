@@ -481,6 +481,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-23 · @ERuban · [#1766](https://github.com/DenisSergeevitch/whales2human/pull/1766). No discovery changed. [One apparent overlap](experiments/click-bend/README.md) gives two different pulse spacings across tags. It does not identify the peaks in [the earlier case](discoveries/pulse-views.md) or establish a listener forecast.*
 
+*2026-12-23 · @ERuban · [#1831](https://github.com/DenisSergeevitch/whales2human/pull/1831). No discovery changed. [A spectral comparison](theories/failed/spectral-pairs.md) failed to verify both arrivals under matched substitutions. This tests one array method, not source identity, a listener or the published tag measurements.*
+
 *2026-12-22 · @Nafarion · [#1360](https://github.com/DenisSergeevitch/whales2human/pull/1360). No discovery changed. [Duration and shape](theories/failed/duration-shape.md) failed the planned robustness tests on reused recordings. The selected 8i exception lacks independent replication. No listener or progress check changes.*
 
 *2026-12-22 · @Nafarion · [#1571](https://github.com/DenisSergeevitch/whales2human/pull/1571). No discovery changed. Seven further sensitivity checks left the listener question unresolved. [Length and voice](theories/failed/length-and-voice.md) failed the joint and timing comparisons. The broader prefix check does not retest W04 under matched conditions.*
