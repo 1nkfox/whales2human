@@ -310,10 +310,11 @@ python3 -I experiments/s09_buzz_approach_check.py --mode offline
 
 Expect `Rows verified: total=1 buzz=0 nonbuzz=1 max_arith_err=5.55e-17`, `REPLAY VERDICT: INCONCLUSIVE (underpowered)`, `Auxiliary tables verified: heldout_dates=10 (555.4 min, 315 tracks) | buzz_candidates=17 (4/4=9) | rejected_pairs=15 (0 passing)`, and `OFFLINE CHECK: buzzes=17 (4/4=9) rejected_pairs_confirmed=15/15 passing_buzz_pairs=0 scored_nonbuzz=1`.
 
-Direct raw-audio independent verification of all 17 buzzes, 15 rejected pairs, and the 1 control row from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (streams only the merged candidate excerpts, zero primary-script cache used; requires `numpy`, `scipy`, `h5py`):
+Direct raw-audio check on merged candidate excerpts from [S09 WhaleSonic](../SOURCES.md#s09-whalesonic) (zero primary-script cache used; requires `numpy`, `scipy`, `h5py` — finds `9 of 17` buzzes again, `B17/P15` not confirmed by the FFT buzz detector, control not reproduced [`-0.132` → `+1.182 m/s`], `0` passing buzz pairs; `P15`'s shared-click exclusion in the frozen run rests on the primary clicks, while `--mode p15-audio` directly checks the `5060.302 s` `Rec-D` arrival in a `5 s` raw-audio slice):
 
 ```sh
 python3 -I experiments/s09_buzz_approach_check.py --mode raw-audio
+python3 -I experiments/s09_buzz_approach_check.py --mode p15-audio
 ```
 
 Full 10-date streaming replay from S09 (`~2.3 h`, single persistent HTTP/1.1 connection, `< 50 MB` peak disk):
@@ -348,6 +349,7 @@ python3 -I experiments/quorum_descent_check.py --s19a "$D/S19A.csv" --stream-s06
 ```
 
 Expect `189` all-depth anchors (`92` shallow `< 20 m`, `8` dates, `7` informative, `38` dives, `21/92` failing not-descending; `97` at `>= 20 m`, `72` already inside `>= 300 m` dives), primary shallow LODO `LL 0.86445 → 0.87551` (`ΔLL = −0.01106`, `0/8` positive folds, verdict `INCONCLUSIVE (LOW POWER, EXPLORATORY)`), all-depth `LL 0.42706 → 0.44597` (`ΔLL = −0.01891`, no forecast gain in a mixed cohort), and `0` checker mismatches.
+
 [T02 · Shorter-wait calibration, #1586](wait-count-power/README.md) · [Plan](wait-count-power-plan.md) · [Report](../theories/current/wait-count-power.md). Four of 24 null scenarios exceeded the 10% stop for the simplified rule. No sample size recommended.
 
 ## Scheduled copy

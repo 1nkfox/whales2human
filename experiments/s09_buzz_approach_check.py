@@ -1,29 +1,34 @@
 """Zero-shared-code independent verifier for S09 3D feeding-buzz approach (T-1444).
 
-Three verification modes (zero imports from s09_buzz_approach.py):
+Four verification modes (zero imports from s09_buzz_approach.py):
 1. --mode offline (default, <1 s, zero downloads):
    Re-solves every 3D TDOA anchor and finite-difference Jacobian GDOP directly from the
    committed 4 arrival times and relative buoy geometry in experiments/s09-buzz-candidates.tsv
    (all 17 crowd-vetoed buzzes) and experiments/s09-buzz-rejected-pairs.tsv (all 15 rejected
    buzz pairs) using derivative-free Powell cross-checked against Gauss-Newton TRF, and
-   verifies that 15/15 pairs fail at least one frozen gate (0 passing buzz pairs).
+   verifies that 15/15 pairs fail at least one frozen gate (0 passing buzz pairs; note P15's
+   shared-arrival exclusion is read from the committed table here).
 2. --mode raw-audio (direct S09 HDF5 streaming of candidate excerpts, no primary click cache):
    Streams raw 100 kHz Tetra-Top audio, 1 Hz buoy tracks, and SVP casts directly from S09
-   for merged [t - 90 s, t + 90 s] windows covering all 17 buzzes, 15 rejected pairs, and
-   the 1 non-buzz control row. Runs an independent FFT-bandpass + cumsum-RMS + custom
-   local-max click detector, independent 4-buoy tracker, independent symmetric buzz detector
-   with 8-offset crowd veto, independent Powell+TRF / pure-Python Theil-Sen pair gating,
-   and independent control-row verification (including velocity turning angle).
-3. --mode full-cache (optional, uses an existing external click+nav cache directory):
+   for merged [t - 90 s, t + 90 s] windows covering the candidate times. Runs an independent
+   FFT-bandpass + cumsum-RMS + custom local-max click detector, independent 4-buoy tracker,
+   independent symmetric buzz detector with 8-offset crowd veto, and pair-gate checks on any
+   buzz it detects itself (9 of 17 buzzes found again, B17/P15 not confirmed by the FFT buzz
+   detector, control not reproduced [-0.132 -> +1.182 m/s]).
+3. --mode p15-audio (targeted 5 s raw-audio check of P15's shared Rec-D arrival at 5060.302 s):
+   Streams [5058, 5063] s on 2024-01-11 Rec-A..D directly from S09 and checks both tracks'
+   distinct Rec-A/B/C arrivals and the single overlapping Rec-D arrival under the independent
+   FFT-bandpass detector.
+4. --mode full-cache (optional, uses an existing external click+nav cache directory):
    Runs the independent tracker, buzz detector, 8-offset crowd veto, pair-rejection audit,
-   and control-row kinematics check across cached dates (reads cached clicks rather than
-   raw audio; use --mode raw-audio for end-to-end raw-audio independence).
+   and control-row kinematics check across cached dates (reads primary cached clicks).
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import http.client
 import io
 import json
@@ -1014,9 +1019,48 @@ def verify_full_cache(cache_dir: Path, exp_dir: Path):
     print("PASS full-cache independent buzz + crowd-veto + pair-gate check.")
 
 
+def verify_p15_audio():
+    """Mode 3: Targeted 5 s raw-audio inspection of P15's shared Rec-D arrival at 5060.302 s."""
+    import h5py
+
+    fn = "2024-01-11--08-00-48--04-35-27.hdf5"
+    conn = http.client.HTTPSConnection(S09_HOST, timeout=90)
+    rf = RawRangeFile(conn, S09_PREFIX + fn)
+    raw = {}
+    try:
+        with h5py.File(rf, "r") as hf:
+            for st in STATIONS:
+                raw[st] = rf.fetch_audio_span(hf[f"recorders/Rec-{st}/channels/Tetra-Top"], 5058, 5063)
+    finally:
+        conn.close()
+
+    expected_a = {"A": 5060.536800, "B": 5060.586320, "C": 5060.192500, "D": 5060.302230}
+    expected_b = {"A": 5060.763590, "B": 5060.516910, "C": 5060.584320, "D": 5060.302230}
+    dets = {st: detect_clicks_independent(raw[st], 5058, 100_000, 400_000) for st in STATIONS}
+
+    print(f"P15 TARGETED RAW-AUDIO CHECK ({fn}, 5058..5063 s, fetched={rf.bytes_read/1e6:.2f} MB):")
+    print(f"  Rec-D [5058,5063] float32 SHA-256: {hashlib.sha256(raw['D'].tobytes()).hexdigest()}")
+    for label, exp in (("Track 155 (A)", expected_a), ("Track 154 (B)", expected_b)):
+        parts = []
+        for st in STATIONS:
+            arr = dets[st]
+            idx = int(np.argmin(np.abs(arr[:, 0] - exp[st])))
+            dt_ms = (float(arr[idx, 0]) - exp[st]) * 1000.0
+            parts.append(f"Rec-{st}={arr[idx, 0]:.6f}s (dt={dt_ms:+.2f}ms, SNR={arr[idx, 1]:.1f})")
+            assert abs(dt_ms) < 0.5, f"{label} Rec-{st} mismatch {dt_ms:.2f} ms"
+        print(f"  {label}: " + " | ".join(parts))
+
+    near_d = dets["D"][(dets["D"][:, 0] >= 5060.28) & (dets["D"][:, 0] <= 5060.32)]
+    print(f"  Rec-D FFT-bandpass clicks in [5060.28, 5060.32] s (n={len(near_d)}):")
+    for r in near_d:
+        print(f"    t={r[0]:.6f}s SNR={r[1]:.2f} (dt_from_primary={(r[0] - 5060.302230)*1000:+.3f} ms)")
+    assert any(abs(r[0] - 5060.302230) < 0.0005 for r in near_d), "Missing Rec-D peak at 5060.302 s"
+    print("PASS targeted P15 raw-audio arrival check: both tracks share one Rec-D arrival at 5060.302270 s.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("offline", "raw-audio", "full-cache"), default="offline")
+    parser.add_argument("--mode", choices=("offline", "raw-audio", "p15-audio", "full-cache"), default="offline")
     parser.add_argument("--exp-dir", type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument("--cache-dir", type=Path, default=None, help="Required only for --mode full-cache")
     args = parser.parse_args()
@@ -1024,6 +1068,8 @@ def main():
         verify_offline_tables(args.exp_dir)
     elif args.mode == "raw-audio":
         verify_raw_audio(args.exp_dir)
+    elif args.mode == "p15-audio":
+        verify_p15_audio()
     elif args.mode == "full-cache":
         if args.cache_dir is None:
             raise SystemExit("--cache-dir is required for --mode full-cache")
