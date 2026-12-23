@@ -61,6 +61,8 @@ A [learned stopping model](../theories/failed/w01-count-clock.md) that already s
 
 A [per-clan length split](closing-clan-ceiling.md) (T-193, [PR #193](https://github.com/DenisSergeevitch/whales2human/pull/193)) of the 129 matched cases gives PALI 9/9 vs 9.00 and SH 5/9 vs 1.00 on ≥12-click forecasts. The SH excess includes +2 on 2007-10-11 and 2008-09-23 and −1 on 2013-05-22. That split describes these samples and does not establish the cause of the clan difference. See also the [ceiling algebra](https://github.com/DenisSergeevitch/whales2human/pull/93).
 
+A [length split](closing-ceiling.md) (T-184, [PR #184](https://github.com/DenisSergeevitch/whales2human/pull/184)) of the matched rows uses the final annotated length, which is unknown at forecast time: Pacific ≤11-click forecasts give 105/105 vs 89.83 and ≥12-click forecasts 18/24 vs 15.33. Grouped by trigger click, Pacific forecasts at clicks 9–11 give 109/112 vs 95.83 and at click 12 or later 14/17 vs 9.33. The restricted Pacific estimate is inconclusive. Annotation effects and a regional difference remain open.
+
 A [timing stress test](../theories/current/pivot-stress.md) moved at most one interior click by 1 ms on each of the 28 matched Pacific dates. Rebuilding the matches left 11.29 percentage points of the 15.53-point advantage, counting any lost date as zero. A single change to a reused comparison call could affect six forecasts. This checks the same table under simulated errors.
 
 [Run this from original tables](../experiments/README.md#start-with-one-file) · [Why the exact prediction failed](../theories/failed/one-click-left.md) · [Test the boundary](../theories/current/endings.md) · [Clan length-split qualification](closing-clan-ceiling.md)

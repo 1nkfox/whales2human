@@ -275,8 +275,8 @@ def test_audit_subcommand() -> None:
             f.write("| 2026-12-22 | T-501 | @b | [#501](https://example.com/pull/501) | Follows [#500](https://example.com/pull/500) | R | V | S01 |\n")
         src_txt = (repo / "SOURCES.md").read_text(encoding="utf-8")
         src_txt = src_txt.replace(
-            "For a new entry use the date,",
-            "| 2026-12-22 | @a · [#500](https://example.com/pull/500) | T-500 | S01 |\n"
+            "\n\nFor a new entry use the date,",
+            "\n| 2026-12-22 | @a · [#500](https://example.com/pull/500) | T-500 | S01 |\n"
             "| 2026-12-22 | @b · [#501](https://example.com/pull/501) | T-501 | Reuses [#500](https://example.com/pull/500) S01 |\n\n"
             "For a new entry use the date,",
         )
@@ -296,8 +296,8 @@ def test_audit_subcommand() -> None:
             with (repo / "LOG.md").open("a", encoding="utf-8") as f:
                 f.write(f"| 2026-12-22 | T-{num} | @a | [#{num}](https://example.com/pull/{num}) | Q | R | V | S01 |\n")
             st = (repo / "SOURCES.md").read_text(encoding="utf-8").replace(
-                "For a new entry use the date,",
-                f"| 2026-12-22 | @a · [#{num}](https://example.com/pull/{num}) | T-{num} | S01 |\n\nFor a new entry use the date,",
+                "\n\nFor a new entry use the date,",
+                f"\n| 2026-12-22 | @a · [#{num}](https://example.com/pull/{num}) | T-{num} | S01 |\n\nFor a new entry use the date,",
             )
             (repo / "SOURCES.md").write_text(st, encoding="utf-8")
             vr = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "audit", "--pr", str(num)])
@@ -327,7 +327,40 @@ def test_audit_subcommand() -> None:
         assert "broken relative link 'missing-ref.md'" in bad.stderr and "README.md" not in bad.stderr
         bad_base = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "audit", "--pr", "500", "--base", "nonexistent-ref"])
         assert bad_base.returncode == 1 and "could not resolve --base ref 'nonexistent-ref'" in bad_base.stderr
-    print("PASS: audit verifies real PR #1290 and catches misplaced rows and broken links")
+
+        # 3. Verify audit catches blank-line-detached rows (even when preceded by another orphan pipe row)
+        run(["git", "checkout", "-b", "pr-501", "main"], cwd=repo)
+        with (repo / "DISCOVERY_REVIEWS.md").open("a", encoding="utf-8") as f:
+            f.write("\n2026-12-23 · [#501](https://example.com/pull/501) · No discovery changed.\n")
+        with (repo / "LOG.md").open("a", encoding="utf-8") as f:
+            f.write(
+                "\n| 2026-12-23 | T-499 | @z | [#499](https://example.com/pull/499) | Q | R | V | S01 |\n"
+                "| 2026-12-23 | T-501 | @a | [#501](https://example.com/pull/501) | Q | R | V | S01 |\n"
+            )
+        st501 = (repo / "SOURCES.md").read_text(encoding="utf-8").replace(
+            "For a new entry use the date,",
+            "\n| 2026-12-23 | @z · [#499](https://example.com/pull/499) | T-499 | S01 |\n"
+            "| 2026-12-23 | @a · [#501](https://example.com/pull/501) | T-501 | S01 |\n\nFor a new entry use the date,",
+        )
+        (repo / "SOURCES.md").write_text(st501, encoding="utf-8")
+        ft501 = (repo / "theories" / "failed" / "README.md").read_text(encoding="utf-8").replace(
+            "[Live questions](../current/)",
+            "\n| [T-499 · Orphan](t499.md) | R | N |\n"
+            "| [T-501 · Detached](t501.md) | R | N |\n\n[Live questions](../current/)",
+        )
+        (repo / "theories" / "failed" / "README.md").write_text(ft501, encoding="utf-8")
+        run(["git", "add", "."], cwd=repo)
+        run(["git", "commit", "-m", "PR 501 with detached multi-row table blocks"], cwd=repo)
+        det = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "audit", "--pr", "501", "--base", "main"])
+        assert det.returncode == 1, det.stdout
+        assert "LOG.md: PR #501 row is detached from the table" in det.stderr, det.stderr
+        assert "SOURCES.md: PR #501 row is detached from the table" in det.stderr, det.stderr
+        assert "theories/failed/README.md: PR #501 row is detached from the table" in det.stderr, det.stderr
+        det_nobase = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "audit", "--pr", "501"])
+        assert det_nobase.returncode == 1, det_nobase.stdout
+        assert "LOG.md: PR #501 row is detached from the table" in det_nobase.stderr, det_nobase.stderr
+        assert "SOURCES.md: PR #501 row is detached from the table" in det_nobase.stderr, det_nobase.stderr
+    print("PASS: audit verifies real PR #1290 and catches misplaced/detached rows and broken links")
 
 
 def main() -> None:
