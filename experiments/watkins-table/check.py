@@ -15,21 +15,23 @@ for m in('short','long'):
         q['forward y seen backward too']+=sum(c[2]=='y' and any(abs(c[1]-d[1])<.35 for d in b) for c in f)
         q['same count']+=sum(c[2]=='y' and any(abs(c[1]-d[1])<.35 and c[0]==d[0] for d in b) for c in f)
     r['twice seen']=dict(q); R[m]=r
+near=lambda c,z:any(abs(c[1]-d[1])<.4 for d in z); sure=lambda z:[d for d in z if d[2]=='y']
 for m in('short','long'):
-    K=json.load(open(O/f'key_{m}.json')); L=read(O/f'eye_{m}.txt'); S=read(O/f'eye_{m}_2.txt'); q=collections.Counter()
-    for j in K:
-        a=L.get(j['n'],[]); b=S.get(j['n'],[]); near=lambda c,z:any(abs(c[1]-d[1])<.4 for d in z)
-        if j['kind']=='plant':
-            for w,z in(('first',a),('second',b)): q[f'planted {j["db"]} dB found by {w}']+=any(j['t'][0]-.1<=c[1]<=j['t'][-1]+.1 for c in z); q[f'planted {j["db"]} dB found by {w} y']+=any(c[2]=='y' and j['t'][0]-.1<=c[1]<=j['t'][-1]+.1 for c in z)
-            q[f'planted {j["db"]} dB']+=1
-        if j['kind']=='real':
-            q['real first y']+=sum(c[2]=='y' for c in a); q['real first y, second too']+=sum(c[2]=='y' and near(c,b) for c in a); q['real first y, second y']+=sum(c[2]=='y' and near(c,[d for d in b if d[2]=='y']) for c in a); q['real first u']+=sum(c[2]=='u' for c in a); q['real first u, second too']+=sum(c[2]=='u' and near(c,b) for c in a); q['real second any']+=len(b); q['real second only']+=sum(not near(c,a) for c in b)
-        if j['kind'] in('few','back'): q[f'{j["kind"]} second any']+=len(b)
-    R[f'second reader {m}']=dict(q)
+    K=json.load(open(O/f'key_{m}.json')); L=read(O/f'eye_{m}.txt')
+    for who,f in(('reader 2','2'),('earlier reader 2, Haiku','2_haiku')):
+        S=read(O/f'eye_{m}_{f}.txt'); q=R[m,who]=collections.Counter()
+        for j in K:
+            a=L.get(j['n'],[]); b=S.get(j['n'],[])
+            if j['kind']=='plant': h=next((c for c in b if j['t'][0]-.1<=c[1]<=j['t'][-1]+.1),None); q[j['db'],'any']+=bool(h); q[j['db'],'y']+=bool(h and h[2]=='y'); q[j['db'],'count']+=bool(h and h[0]==len(j['t']))
+            if j['kind']=='few': q['few']+=bool(sure(b))
+            if j['kind']!='real': continue
+            q['y']+=len(sure(a)); q['y any']+=sum(near(c,b) for c in sure(a)); q['y y']+=sum(near(c,sure(b)) for c in sure(a)); q['own']+=len(sure(b)); q['own only']+=sum(not near(c,a) for c in sure(b)); q['own, first unsure']+=sum(near(c,a) and not near(c,sure(a)) for c in sure(b)); q['panel',bool(sure(a)),bool(sure(b))]+=1
+        n=sum(v for k,v in q.items() if k[0]=='panel'); x=q['panel',1,1]+q['panel',1,0]; y=q['panel',1,1]+q['panel',0,1]; e=(x*y+(n-x)*(n-y))/n/n; q['kappa']=((q['panel',1,1]+q['panel',0,0])/n-e)/(1-e)
 for m in('short','long'):
     r=R[m]; print(m,'panels'); print('  shown',{k:r[k]['panels'] for k in('real','few','back','plant')},'| real panels with a coda',r['real']['with_y'],'| few-click panels with a coda',r['few']['with_y'])
-    for db in(18,24): p=r[f'planted {db} dB']; q=R[f'second reader {m}']; print(f'  planted {db} dB: {p["n"]}, reader 1 found {p["any"]} (sure {p["y"]}, count right {p["count_right"]}), reader 2 found {q[f"planted {db} dB found by second"]}')
-    q=R[f'second reader {m}']; print('  sure codas of reader 1',q['real first y'],'also marked by reader 2',q['real first y, second too'],'(sure',f'{q["real first y, second y"]})'); t=r['twice seen']; print('  same window backward: sure forward',t['forward y'],'marked again',t['forward y seen backward too'],'same count',t['same count'])
+    for db in(18,24): p=r[f'planted {db} dB']; print(f'  planted {db} dB: {p["n"]}, reader 1 found {p["any"]} (sure {p["y"]}, count right {p["count_right"]})',*(f'{w} found {R[m,w][db,"any"]} (sure {R[m,w][db,"y"]}, count right {R[m,w][db,"count"]})' for w in('reader 2','earlier reader 2, Haiku')),sep=', ')
+    for w in('reader 2','earlier reader 2, Haiku'): q=R[m,w]; print(f'  {w}: of',q['y'],'sure codas of reader 1 marks',q['y any'],'(sure',f'{q["y y"]});',q['own'],'sure marks, reader 1 unsure of',q['own, first unsure'],'and silent on',q['own only'],'| real panels with a sure coda: both',q['panel',1,1],'only reader 1',q['panel',1,0],'only this one',q['panel',0,1],'neither',q['panel',0,0],f'kappa {q["kappa"]:.2f}','| few-click panels with a coda',q['few'])
+    t=r['twice seen']; print('  same window backward: sure forward',t['forward y'],'marked again',t['forward y seen backward too'],'same count',t['same count'])
 A=list(csv.DictReader(open(O/'codas.csv'))); Q=list(csv.DictReader(open(O/'recuts.csv'))); by={(c['cut'],c['at_seconds']):c for c in A}; bad=[]
 for c in A:   # a mark called the same coda must lie within .35 s of its partner on the common clock
     if c['same_as']: k,t=c['same_as'].split('@'); d=by.get((k,t)); bad+=[c] if not d or d['same_as'] or d['stretch']!=c['stretch'] or abs(float(c['stretch_s'])-float(d['stretch_s']))>=.35 else []
@@ -49,5 +51,6 @@ C=[c for c in A if c['confidence']!='unsure' and not c['same_as']]; n=collection
 B=list(csv.DictReader(open(O/'by_tape.csv'))); bad+=[b['tape'] for b in B if n[b['tape']]!=int(b['codas']) or sum(k[:5]==b['tape'] for k in cuts)!=int(b['moments_with_coda'])]
 for f in('decade','place','tape'):
     b=list(csv.DictReader(open(O/f'by_{f}.csv'))); s={k:sum(int(r[k]) for r in b) for k in('cuts','moments','moments_with_coda','codas','of_these_high','unsure','note_mentions','both','sound_only')}; print(f,s)
-print('different codas',len(C),'in',len(cuts),'different moments; second reader sure',sum(c['second_reader']=='yes' for c in C),'unsure',sum(c['second_reader']=='unsure' for c in C),'; clicks',dict(sorted(collections.Counter(int(c['clicks']) for c in C).items()))); r=collections.Counter(c['rhythm'] for c in C if c['rhythm']); print('rhythm, long cuts:',r.most_common(6),'| 1+1+3 against its mirror 3+1+1:',r['1+1+3'],r['3+1+1'])
+two=lambda f:' '.join(f'{w} {sum(c[f]==v for c in C)}' for w,v in(('sure','yes'),('unsure','unsure'),('silent','')))
+print('different codas',len(C),'in',len(cuts),'different moments; reader 2:',two('second_reader'),'; earlier reader 2, Haiku:',two('haiku_reader'),'; clicks',dict(sorted(collections.Counter(int(c['clicks']) for c in C).items()))); r=collections.Counter(c['rhythm'] for c in C if c['rhythm']); print('rhythm, long cuts:',r.most_common(6),'| 1+1+3 against its mirror 3+1+1:',r['1+1+3'],r['3+1+1'])
 print('tape totals agree with codas.csv:',not bad); sys.exit(bool(bad))
