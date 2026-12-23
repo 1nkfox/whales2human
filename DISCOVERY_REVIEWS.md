@@ -3334,3 +3334,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 2026-12-23 · [#1800](https://github.com/DenisSergeevitch/whales2human/pull/1800) · No discovery changed. [T-426 · Stroke replay](theories/failed/stroke-replay.md) found both losses in 4/8 stable cases (4/7 post hoc without overdue line 741). The rejection is fragile and neither sensor independently records the fluke.
+
+*Reviewed 2026-12-24 in [#2416](https://github.com/DenisSergeevitch/whales2human/pull/2416). No discovery changed. The [two-tag forecast](theories/current/two-tag-shape.md) missed its planned gain and lost to an older change on reused encounters after a release-time correction.*
