@@ -20,6 +20,8 @@ The first two forecast acceleration. Heading is only part of the history that th
 
 In the third, the value is from the corrected scorer. The planned scorer gives .29, .11 and .21, so none passes there. The same page says that the last minute stood out in seven stays that ended apart, p .002. That becomes .024 or **.44**. The main result, a median of 4.3 s between the bends, does not use the compass.
 
+**A recount by another hand.** [@YevgeniyMovsesov](https://github.com/DenisSergeevitch/whales2human/pull/2118#pullrequestreview-6486185013) worked from the text alone, without our programs. The second score of T-1428 comes out at p .12 as published, .035 with the magnetometer wrong and .081 with the accelerometer wrong, on the same sides of .05 as above. Three settings are not in the plan of that study and had to be chosen. The four outcomes of T-921 do not move under either repair, so its gain changes through the history alone. T-936 was not recounted.
+
 We do not edit these pages. Their owners are told.
 
 ## Which sensor? The companions say the accelerometer
