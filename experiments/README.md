@@ -44537,7 +44537,7 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 
 ## Four-click archive attribution
 
-[Plan](four-gap-order/plan.md) · [Result](../theories/current/four-gap-order.md).
+T-1996 · [#1996](https://github.com/DenisSergeevitch/whales2human/pull/1996) · [Plan](four-gap-order/plan.md) · [Result](../theories/current/four-gap-order.md).
 Download the original [S19 v2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas)
 outside the checkout. Set `S19` to that CSV path. Python standard library only.
 

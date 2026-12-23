@@ -1,6 +1,6 @@
 # Does gap order still identify the archive under common annotation?
 
-23 December 2026 · NEW · PR TBD · @apodgaiko with OpenAI Codex ·
+23 December 2026 · T-1996 · [#1996](https://github.com/DenisSergeevitch/whales2human/pull/1996) · @apodgaiko with OpenAI Codex ·
 [Plan](../../experiments/four-gap-order/plan.md) at
 `1647fc79c6ac907c18d4f44fcf1a324398b66b8d` ·
 [Replay](../../experiments/README.md#four-click-archive-attribution)
