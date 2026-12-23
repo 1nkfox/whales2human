@@ -55,6 +55,11 @@ def audit(recs, calls):
                         if calls[t]["t0"] + math.exp(q["y"]) >= calls[f]["t0"]:
                             early.append(t)
                     print("H overrun / F overlap at .25, target lines", late, early)
+                    restored = [dict(q, f=r["f"]) for q, r in zip(sample, rows)]
+                    alt = parent.decide(restored, reps=2000)
+                    print("post hoc recorded F only", f'D {alt["b"][2]:+.6f}',
+                          f'[{alt["ci"][0]:+.6f},{alt["ci"][1]:+.6f}]',
+                          "omissions+", alt["pos"], "wins", alt["better"], "pass", alt["passed"])
         print(mode, "first pass", first)
 
 
