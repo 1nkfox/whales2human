@@ -103,3 +103,7 @@ We tried 21 statistics and 7 kinds of symbol on the building half, all listed in
 **What would settle more:** about three times as many pairs from new encounters, or callers confirmed on two tags so that copying can be tested as well.
 
 [Test](../../experiments/content_test.py) · [Whale output](../../experiments/content-test-whales.txt) · [Building half](../../experiments/content-test-build.csv) · [Confirmation](../../experiments/content-test-confirm.csv) · [Review checks](../../experiments/content-test-review.txt) · [Credit](../../SOURCES.md#s1533m-map-task-dialogues) · [Log](../../LOG.md)
+
+### Map Task drawing follow-up
+
+[Directional words and drawing starts](maptask-pen-starts.md) uses the same human corpus with a separately timed drawing endpoint. The fixed word list did not improve forecasts beyond activity history in any of four quads ([#2346](https://github.com/DenisSergeevitch/whales2human/pull/2346)).
