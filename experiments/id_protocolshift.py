@@ -39,7 +39,7 @@ def read(root):
     return data
 
 
-def prepare(data):
+def prepare(data,with_names=False):
     multiplicity = Counter(k[-1] for k in data)
     assert len(data)==465 and sum(m>1 for m in multiplicity.values())==8
     groups = defaultdict(list)
@@ -62,7 +62,8 @@ def prepare(data):
         if rows[-16][0]-rows[15][0]<1:
             c['close']+=1
             continue
-        groups[key,d,sheet].append((rows[:16],rows[-16:]))
+        blocks = (rows[:16],rows[-16:])
+        groups[key,d,sheet].append((n,blocks) if with_names else blocks)
     return counts,groups
 
 
