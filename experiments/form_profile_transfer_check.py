@@ -27,13 +27,22 @@ for key in sorted(grouped):
  if len(same_place)<50 or len(same_clan)<50:continue
  targets.append((key,target,same_place,same_clan))
 rng=random.Random(20261223); perdate=collections.defaultdict(list)
+formweights=collections.defaultdict(lambda:collections.defaultdict(list))
+formcontrib=collections.defaultdict(lambda:collections.defaultdict(list))
 for (d,area,clan),target,pool_a,pool_c in targets:
- m=min(200,len(pool_a),len(pool_c)); accum=[0.,0.]
+ m=min(200,len(pool_a),len(pool_c)); accum=[0.,0.]; counts_target=collections.Counter(target); fd=collections.Counter()
  for draw in range(200):
   for arm,pool in enumerate((pool_a,pool_c)):
    sample=rng.sample(pool,m); counts=collections.Counter(sample)
    accum[arm]+=sum(math.log((m+.5*k)/(counts[t]+.5)) for t in target)/len(target)
+   if arm==0: ca=counts
+   else: cc=counts
+  for form in counts_target:
+   fd[form]+=-math.log((ca[form]+.5)/(m+.5*k))+math.log((cc[form]+.5)/(m+.5*k))
  perdate[d].append((accum[0]-accum[1])/200)
+ for form,n in counts_target.items():
+  weight=n/len(target); contribution=weight*fd[form]/200
+  formweights[d][form].append(weight);formcontrib[d][form].append(contribution)
 dates=sorted(perdate); ds=[sum(perdate[d])/len(perdate[d]) for d in dates]; observed=sum(ds)/len(ds)
 brng=random.Random(20261224); bs=[]
 for _ in range(10000):
@@ -42,4 +51,13 @@ bs.sort()
 def pct(q):
  pos=(len(bs)-1)*q;i=int(pos);j=min(i+1,len(bs)-1);w=pos-i;return bs[i]*(1-w)+bs[j]*w
 omit=[sum(v for i,v in enumerate(ds) if i!=j)/(len(ds)-1) for j in range(len(ds))]
-print(json.dumps({'sha256':EXPECTED,'retained_rows':len(records),'forms':k,'cells':len(targets),'dates':len(dates),'areas':len({x[0][1] for x in targets}),'mean_delta':observed,'ci':[pct(.025),pct(.975)],'omit_range':[min(omit),max(omit)],'positive_dates':sum(x>0 for x in ds),'negative_dates':sum(x<0 for x in ds)},indent=2))
+summary={}
+for form in forms:
+ weight=sum(sum(formweights[d].get(form,[]))/len(perdate[d]) for d in dates)/len(dates)
+ contribution=sum(sum(formcontrib[d].get(form,[]))/len(perdate[d]) for d in dates)/len(dates)
+ summary[form]={'weight':weight,'conditional_delta':contribution/weight if weight else None,'contribution':contribution}
+reconstructed=sum(v['contribution'] for v in summary.values())
+weight_total=sum(v['weight'] for v in summary.values())
+assert math.isclose(weight_total,1.0,rel_tol=1e-12,abs_tol=1e-12),weight_total
+assert math.isclose(reconstructed,observed,rel_tol=1e-12,abs_tol=1e-12),(reconstructed,observed)
+print(json.dumps({'sha256':EXPECTED,'retained_rows':len(records),'forms':k,'cells':len(targets),'dates':len(dates),'areas':len({x[0][1] for x in targets}),'mean_delta':observed,'ci':[pct(.025),pct(.975)],'omit_range':[min(omit),max(omit)],'positive_dates':sum(x>0 for x in ds),'negative_dates':sum(x<0 for x in ds),'form_weight_sum':weight_total,'form_reconstruction':reconstructed,'form_summary':summary},indent=2))
