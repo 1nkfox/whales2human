@@ -1,6 +1,6 @@
-# T-1869 · Killer whales lie on their right side when they hunt deep
+# T-1869 · Resident killer whales on a side below 30 m lie mostly on the right, held narrowly
 
-**Salmon-eating killer whales often swim on their side at depth. They do it on the right side.** On 18 tags of 2009 to 2014 the right side holds 71% of the time on a side below 30 m, on 16 of 18 tags. We found this by looking, wrote the prediction down, and opened a table of eleven killer whales tagged in 2020 by another team with other instruments. **There it is 72%, on 6 of 7 whales** (exact one-sided p = .023, limit .025). The deeper, the stronger: below 100 m it is 83 and 84%. We found no report of the side for killer whales at depth.
+**Tagged, fish-eating resident killer whales often swim on their side at depth, and then mostly on the right one.** On 18 tags of 2009 to 2014 the right side holds 71% of the time on a side below 30 m, on 16 of 18 tags. We found this by looking, wrote the prediction down, and opened a table of eleven killer whales tagged in 2020 by another team with other instruments. **There it is 72%, on 6 of 7 whales with enough readings. The prediction held narrowly** (exact one-sided p = .023, limit .025). **The planned second program did not confirm it:** with one voice for each dive it gives 57% over 8 whales, p = .26. Below 100 m the share is 83 and 84%, looked at afterwards. We found no report of the side for killer whales at depth.
 
 ![Share of the time on the right side by depth, two sets of tags](../../experiments/orca-right/results/side.png)
 
@@ -74,7 +74,7 @@ From the heading in the files, over single spells of 10 s or more, the right sid
 
 ## What it may mean
 
-- **It goes with deep hunting.** The bottom is below, the light above. On its right side a whale has the left eye up and the right one down, and turns its jaw and its sound beam by a quarter. Which of these matters, the records cannot tell.
+- **It goes with depth.** The bottom is below, the light above. On its right side a whale has the left eye up and the right one down, and turns its jaw and its sound beam by a quarter. Which of these matters, the records cannot tell.
 - **Not all toothed whales do it.** Sperm whales off Dominica are on a side for 45% of the time below 400 m, and as often on the left as on the right (49%, 23 tags). They seem to take the sides in turn: at the bottom of their dives 19 of 20 tags lie between 46 and 54% right, and after a spell on one side the next one is on the other in 61% of 6,104 cases (over half on 22 of 23 tags, `sperm_rock.py`). One kind rocks from side to side, the other keeps to the right.
 - The difference between Southern and Northern Residents of #1850 is about how they roll over, not about how they lie. Here both go right.
 

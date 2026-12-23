@@ -9,6 +9,7 @@ E=experiments/orca-right
 python3 -I $E/reduce.py oo09_234aprh50.mat DIR/oo09_234aprh50.npz
 python3 -I $E/lean.py oo09_234aprh50.mat DIR/oo09_234aprh50.lean.json
 python3 -I $E/first.py DIR                                                        # where it was found
+python3 -I $E/power.py                                                            # power of the vote for 6 and 7 whales
 python3 -I $E/score.py case_study_2_data.csv case_study_1_data.csv --real         # the vote
 python3 -I $E/check.py case_study_2_data.csv                                      # second program, by dive
 python3 -I $E/attack.py DIR case_study_2_data.csv case_study_1_data.csv           # zero, depth, lean, single whales
