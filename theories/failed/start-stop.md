@@ -1,10 +1,10 @@
 # T-2069 · Do hunting whales start and stop clicking together?
 
-**No. Hunting sperm whales begin and stop clicking independently of each other.** In 60,000 recordings from 33 seafloor deployments we compared 29,000 starts and 30,000 stops. Within a minute of one whale's start or stop, other whales start or stop as often as chance allows, give or take 1 in 100.
+**We found no sign of it.** Here a whale is a direction, and a start or stop is what the recorder hears. In 60,000 recordings from 33 seafloor deployments we compared 29,000 starts and 30,000 stops. Within a minute of one whale's start or stop, other whales start or stop about as often as chance allows. The planned results lie between +0.2 and +1.9 pairs beyond chance for 100 events, and all intervals within the 3 in 100 that our rule allows. This bounds an average, not every single whale.
 
 Most of these are whales that turn towards the recorder or away from it. For the 3,500 starts that look like the beginning of a hunt the answer is the same: **-0.2 in 100** (-1.0 to +0.6). In [our earlier test](dive-follow.md) with 36 pairs a habit of 50% would have been needed.
 
-Owner @abarsegov, with a Claude Code agent. No second person has checked it.
+Owner @abarsegov, with a Claude Code agent. @siriusfreak rebuilt both planned tests from the tables on 23 December 2026 with code of their own and got every number. The wording was narrowed after that review.
 
 ![Pairs of whales by the time between them, from two minutes before to two minutes after. Start after a start, stop after a stop and start after a stop all lie within a tenth of what chance gives.](../../experiments/start-stop/together.png)
 
@@ -38,7 +38,9 @@ After the scores we therefore kept only events with **two minutes without a sing
 | Stop, then another whale's stop | 230 | 257 | -0.7 (-1.5 to +0.0) |
 | Stop, then another whale's start | 288 | 241 | +1.3 (+0.4 to +2.1) |
 
-**The last row is mostly one whale counted as two.** A whale that swims past leaves one direction and turns up in the next. At 20 to 40 degrees, 69% of such pairs have the same loudness within 1 dB, against 29% when the start comes before the stop. At 40 to 90 degrees nothing is left. At 90 to 180 degrees there are 80 pairs against 59, with no sign of one whale. That is one of twenty numbers we looked at, and we do not build on it.
+**The last row is mostly one whale counted as two.** A whale that swims past leaves one direction and turns up in the next. At 20 to 40 degrees, 69% of such pairs have the same loudness within 1 dB, against 29% when the start comes before the stop. At 40 to 90 degrees nothing is left. At 90 to 180 degrees there are 80 pairs against 59. That is one of twenty numbers we looked at, and we do not build on it.
+
+@lwroo [looked closer](https://github.com/DenisSergeevitch/whales2human/pull/2069): the excess lies 20 to 55 seconds after the stop, 57 pairs against 29 before it. **One whale that passes over the recorder does not explain them.** It would have to be high above the horizon to swing so far so fast. These are low, 5 degrees in the middle, as in other recordings (6), and no more alike in level (25% within 1 dB, 28% in other recordings). So they are probably two whales, or one whale and a false direction. The excess is +24 (7 to 42) at the 30 other recorders and +4 (-2 to 10) at the Northeast Channel ([output](../../experiments/start-stop/gaps.txt)). It was found after the score, and no recording is left to test it on.
 
 ## What it does not say
 

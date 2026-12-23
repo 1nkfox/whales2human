@@ -15470,6 +15470,7 @@ python3 others.py score
 python3 others.py plant
 python3 twice.py
 python3 hunts.py score
+python3 gaps.py
 python3 together.py table
 python3 together.py figure together.png
 ```
@@ -15478,7 +15479,7 @@ The first two are the planned tests. Expect **+0.2 (-0.6 to +1.1)**, **+0.5 (-0.
 
 - [first test](start-stop/test.txt), [the year of the plan](start-stop/development.txt), [followers planted in the test years](start-stop/plant.txt), [checks](start-stop/after.txt)
 - [second test](start-stop/others-test.txt), [number of events counted before it](start-stop/others-supply.txt), [planted followers](start-stop/others-plant.txt), [the angle between the whales](start-stop/twice.txt)
-- [likely hunt starts](start-stop/hunts.txt), [all deployments together](start-stop/together.txt)
+- [likely hunt starts](start-stop/hunts.txt), [their pairs 90 to 180 degrees apart](start-stop/gaps.txt), [all deployments together](start-stop/together.txt)
 
 Tables hold one line for each event ([2022](start-stop/2022-events.csv), [2023](start-stop/2023-events.csv), [2024](start-stop/2024-events.csv)) and recording ([2022](start-stop/2022-recordings.csv), [2023](start-stop/2023-recordings.csv), [2024](start-stop/2024-recordings.csv)), and one line for each recording with events in the [other deployments](start-stop/others.csv) and for the [likely hunts](start-stop/hunts.csv). In these an event reads `whale:direction:kind:step of 5 s:degrees above the horizon`, with the level in dB at the end for the hunts.
 

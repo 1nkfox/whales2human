@@ -993,7 +993,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#528](https://github.com/DenisSergeevitch/whales2human/pull/528). No discovery changed. [T-528](theories/current/doublets.md) missed support on one date and the improvement threshold on both.*
 
-*Reviewed 2026-12-23 on [#2069](https://github.com/DenisSergeevitch/whales2human/pull/2069). No discovery changed. [Do hunting whales start and stop together?](theories/failed/start-stop.md) They do so independently, within about 1 in 100, on 33 seafloor deployments. A small excess of starts after another whale's stop was found on one site and not confirmed on 30 others. It sharpens the inconclusive [T-1523](theories/failed/dive-follow.md). No progress check passed.*
+*Reviewed 2026-12-23 on [#2069](https://github.com/DenisSergeevitch/whales2human/pull/2069). No discovery changed. [Do hunting whales start and stop together?](theories/failed/start-stop.md) No sign of it: starts and stops heard from different directions agree with chance within 3 in 100 events on 33 seafloor deployments. A small excess of starts after another whale's stop was found on one site and not confirmed on 30 others. It sharpens the inconclusive [T-1523](theories/failed/dive-follow.md). No progress check passed.*
 
 *Reviewed 2026-12-21 in [#530](https://github.com/DenisSergeevitch/whales2human/pull/530). No discovery changed. [T02 clarity](theories/current/arrival-level.md) saved 1.15 ms but 21/25 rotations did at least as well. No listener check passed.*
 
