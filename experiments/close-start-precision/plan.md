@@ -19,8 +19,8 @@
 **Implementation and independent check (after Draft only).** Create an isolated standard-library scorer and a separately written check from the same frozen definitions; both verify input SHA and print decisive counts and every changed/tied event locator without source rows. Planned commands from worktree root:
 
 ```sh
-python -I experiments/close-start-precision/score.py ../private/sperm-whale-dialogues.csv
-python -I experiments/close-start-precision/check.py ../private/sperm-whale-dialogues.csv
+python -I experiments/close-start-precision/score.py "$D/sperm-whale-dialogues.csv"
+python -I experiments/close-start-precision/check.py "$D/sperm-whale-dialogues.csv"
 ```
 
 No outcome scoring, control evaluation or implementation that emits event lists is authorized until a real Draft PR or explicit local-mode clearance.
