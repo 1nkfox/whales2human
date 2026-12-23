@@ -10,7 +10,7 @@ Endpoint (pre-registered in t01-listener-plan.md): the wearer DEPARTS if, within
 60 s of the non-wearer's fifth click, its depth exceeds 30 m. The recipient must
 be near the surface (<= 10 m) at the cue.
 
-Revision after review of PR #172 (the pre-registered plan is preserved):
+Revision 1 after review of PR #172 (the pre-registered plan is preserved):
 - Overlap screen: abstain when the cue's fifth click falls inside another call's
   [TsTo, TsTo + Duration] on the same REC — the plan's "the cue overlaps another
   call". The fifth-click time is used, per the maintainer's check.
@@ -21,6 +21,17 @@ Revision after review of PR #172 (the pre-registered plan is preserved):
 - Shared encounters (same tag, same nClicks, first clicks within 2 ms) are
   grouped, keeping the first view (the W01 rule).
 
+Revision 2 after the maintainer's 2026-12-22 recomputation (the plan is kept):
+- Shared encounters are now grouped ACROSS tags too. The same physical call can
+  be recorded on two tags of one date. Events on different tags of the same
+  recording date with the same nClicks and every opening gap within 2 ms are
+  one encounter; one view per cluster is kept (the lowest dialogue row). The
+  first-click offsets are constant per tag pair, as the maintainer reported.
+- The trivial "always stays" baseline is reported beside sound and motion, so
+  the motion rival is not credited with departures it does not explain.
+- The per-date power of the fast/slower contrast is reported: under the
+  within-tag shuffle, the probability that no fast cue departs.
+
 Usage:
     python t01-listener.py --dialogues <sperm-whale-dialogues.csv> --tags <S06 dir>
 """
@@ -28,7 +39,7 @@ import argparse
 import csv
 import hashlib
 from collections import Counter, defaultdict
-from itertools import product
+from itertools import combinations, product
 from math import comb, floor
 from pathlib import Path
 from statistics import mean
@@ -224,6 +235,7 @@ def main():
             "date": TAG_DATE[tag], "tag": tag,
             "dialogue_row": row["dialogue_row"], "rec": row["REC"],
             "whale": row["Whale"], "nClicks": int(row["nClicks"]), "t": t,
+            "gaps": [float(row[f"ICI{k}"]) for k in range(1, int(row["nClicks"]))],
             "fast": fast, "overlap": overlap, "departed": departed,
             "desc_fifth": int(speed_fifth >= 0.9),
             "desc_onset": int(speed_onset >= 0.9),
@@ -243,23 +255,66 @@ def main():
                 kept_tag.append(e)
         kept.extend(kept_tag)
 
+    # Revision 2: group shared encounters ACROSS tags. The same physical call can
+    # be recorded on two tags of one date. Among the screened events, match on
+    # same recording date, same nClicks and every opening gap within 2 ms; keep
+    # one view per cluster (the lowest dialogue row). The first-click offsets are
+    # constant per tag pair, which marks them as one source, not two callers.
+    screened = [e for e in kept if e["overlap"] == 0]
+    parent = {e["dialogue_row"]: e["dialogue_row"] for e in screened}
+
+    def find(row):
+        while parent[row] != row:
+            parent[row] = parent[parent[row]]
+            row = parent[row]
+        return row
+
+    cross_offsets = defaultdict(list)
+    for a, b in combinations(screened, 2):
+        if a["tag"] == b["tag"] or a["date"] != b["date"]:
+            continue
+        if a["nClicks"] != b["nClicks"] or len(a["gaps"]) != len(b["gaps"]):
+            continue
+        if max(abs(x - y) for x, y in zip(a["gaps"], b["gaps"])) > DUP_TOL:
+            continue
+        ra, rb = find(a["dialogue_row"]), find(b["dialogue_row"])
+        if ra != rb:
+            parent[rb] = ra
+        cross_offsets[tuple(sorted((a["tag"], b["tag"])))].append(
+            round(b["t"] - a["t"], 4))
+
+    clusters = defaultdict(list)
+    for e in screened:
+        clusters[find(e["dialogue_row"])].append(e)
+    cross_dup = {}
+    xdropped = 0
+    for members in clusters.values():
+        members.sort(key=lambda e: e["dialogue_row"])
+        keeper = members[0]["dialogue_row"]
+        for e in members[1:]:
+            cross_dup[e["dialogue_row"]] = keeper
+            xdropped += 1
+
     # Write the event table for review (per-call, per AGENTS.md unit rule).
     out = HERE / "t01-listener-events.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["date", "tag", "dialogue_row", "rec", "whale", "fast",
-                         "overlap", "departed", "descending", "away", "speed"])
+                         "overlap", "cross_tag_dup", "departed", "descending",
+                         "away", "speed"])
         for e in kept:
             writer.writerow([e["date"], e["tag"], e["dialogue_row"], e["rec"],
-                             e["whale"], e["fast"], e["overlap"], e["departed"],
+                             e["whale"], e["fast"], e["overlap"],
+                             cross_dup.get(e["dialogue_row"], 0), e["departed"],
                              e["desc_fifth"], "" if e["away"] is None else e["away"],
                              e["speed"]])
 
     # ---- Report ----
     overlap_events = [e for e in kept if e["overlap"] == 1]
-    primary = [e for e in kept if e["overlap"] == 0]
+    primary = [e for e in kept
+               if e["overlap"] == 0 and e["dialogue_row"] not in cross_dup]
 
-    print("T01 within-tag listener test (overlap-screened)")
+    print("T01 within-tag listener test (overlap-screened, cross-tag deduplicated)")
     print(f"Eligible non-wearer calls before the overlap screen: {len(kept)} on "
           f"{len(grouped(kept, 'date'))} dates from {len(grouped(kept, 'tag'))} tags")
     print(f"Overlap screen (fifth click inside another same-REC call): "
@@ -267,7 +322,13 @@ def main():
           f"({sum(e['fast'] for e in overlap_events)} fast, "
           f"{sum(e['departed'] for e in overlap_events)} departures)")
     print(f"Shared encounters grouped (same tag/nClicks/<2 ms): {dropped} dropped")
-    print(f"Eligible after screen: {len(primary)}")
+    print(f"Shared encounters grouped ACROSS tags (same date/nClicks/all gaps <2 ms): "
+          f"{xdropped} dropped, keeping one view per cluster")
+    for key in sorted(cross_offsets):
+        offs = cross_offsets[key]
+        print(f"  {key[0]}/{key[1]}: {len(offs)} matched pairs, first-click "
+              f"offsets {min(offs):.4f} to {max(offs):.4f} s")
+    print(f"Eligible after screen and cross-tag dedup: {len(primary)}")
 
     cov20 = sum(1 for e in primary if e["away"] is not None)
     print(f"Coverage: 60 s horizon {len(primary)}/{len(primary)}, "
@@ -280,10 +341,24 @@ def main():
 
     expected, by_date, reach = hypergeometric_null(primary)
     sound, motion, ndiff, swins = score(primary, "fifth")
+    n_dep = sum(e["departed"] for e in primary)
+    always_stay = len(primary) - n_dep
     print(f"Correct: sound {sound}, prior motion (fifth-click anchor) {motion}, "
-          f"within-tag expectation {expected:.2f}")
+          f"always-stays baseline {always_stay}, within-tag expectation "
+          f"{expected:.2f}")
     print(f"Disagreements: {ndiff}, sound wins {swins}, motion wins {ndiff - swins}")
     print(f"Share of the within-tag null reaching {sound}: {reach:.6f}")
+
+    # Per-date power: under the within-tag shuffle, how surprising is it that no
+    # fast cue departs? P(all departures avoid fast cues) per tag with departures.
+    for tag, group in sorted(grouped(primary, "tag").items()):
+        n = len(group)
+        n_fast = sum(e["fast"] for e in group)
+        n_dep_t = sum(e["departed"] for e in group)
+        if n_dep_t and n_fast:
+            p = comb(n - n_fast, n_dep_t) / comb(n, n_dep_t)
+            print(f"Power check {tag} ({group[0]['date']}): {n_fast} fast of {n}, "
+                  f"{n_dep_t} departures; P(no fast departure | shuffle) = {p:.4f}")
     flips = sign_flips(by_date, primary)
     if flips:
         print(f"Whole-date sign flips as favorable: {flips[0]}/{flips[1]}")

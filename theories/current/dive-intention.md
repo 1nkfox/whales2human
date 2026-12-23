@@ -2,7 +2,7 @@
 
 **Question.** When two animals are at similar stages of a surface interval, does one whale's fast five-click opening help predict the other one's departure?
 
-A within-tag test found no listener effect: the fast opening did not predict the recipient's departure beyond the recipient's own prior motion ([T01 listener test](../../discoveries/t01-listener.md)). That design records only the tagged whale's movement, so it cannot exclude a common cause. The two-tag test below stays open.
+A within-tag test was inconclusive: the fast opening did not predict the recipient's departure, but the whole positive signal was two dives on one date, zero fast departures had probability 0.56 under the test's own shuffle, and the caller's own behaviour was never measured ([within-tag listener test](../failed/within-tag-listener.md)). That design records only the tagged whale's movement, so it cannot exclude a common cause. The two-tag test below stays open.
 
 [W02](../../discoveries/dive.md) tested the caller after it was already submerged. [F02](../failed/descent-command.md) shows why even a listener whose depth is nearly constant might already be turning. A useful next test needs observations before departure.
 

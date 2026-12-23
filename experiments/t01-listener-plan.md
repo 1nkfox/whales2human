@@ -114,7 +114,8 @@ The maintainer and an independent auditor asked us to operationalise the
 abstention rule, anchor the rival at the cue, separate the coverage counts, use
 source row locators and group shared encounters. None of these changed the
 pre-registered prediction, endpoint or split; they refine the measurement. The
-original score is kept visible below and in `discoveries/t01-listener.md`.
+original score is kept visible below and in `theories/failed/within-tag-listener.md`
+(the page was `discoveries/t01-listener.md` until the 2026-12-23 correction moved it).
 
 - **Overlap convention.** "The cue overlaps another call" is implemented as: the
   cue's fifth-click time (`TsTo + span`) falls within `[TsTo, TsTo + Duration]`
@@ -145,3 +146,47 @@ within-tag expectation of **267.07**; prior motion **327** correct and wins all
 **Original score (kept visible, no overlap screen).** Fast **0/92** versus slower
 **6/383**; sound **377**, prior motion **470**, within-tag expectation **378.05**;
 prior motion wins all **93** disagreements.
+
+## Second revision after the maintainer's 2026-12-22 recomputation
+
+The maintainer recomputed the test from S01 and S06 and confirmed all 475
+manifest rows, the 144-cue overlap screen, 0/60 versus 5/271 and the 266 and 327
+correct counts. Four corrections follow. None changes the pre-registered
+prediction, endpoint or split; they correct the measurement and the interpretation.
+The first revision's text above is preserved, including its now-superseded
+"shared encounters: none found" statement.
+
+1. **The prior-motion explanation is withdrawn.** On the 331-cue set, forecasting
+   "stays" on every cue scores 326/331 against prior motion's 327/331. The motion
+   rule flags one cue (row 223, a departure) and misses the other four departures.
+   The earlier claim that prior motion explained the departures better than the
+   sound did is retracted; the trivial baseline is now reported beside both.
+2. **The verdict is inconclusive, not negative.** The five departures are two
+   dives: rows 932, 935, 938 and 940 precede one crossing at 17,404.60 s, as
+   `theories/current/one-minute-departure.md` already shows, and the wearer had
+   already tilted down before those cues. On sw061b, 12 of 112 cues are fast, so
+   zero fast departures has probability C(100,5)/C(112,5) = 0.5612 under the
+   within-tag shuffle. The data cannot separate the tempos.
+3. **Shared encounters are grouped across tags.** The first revision grouped only
+   within one tag and found none. The same physical call can be recorded on two
+   tags of one date. Among the screened cues, 12 pairs match on every opening gap
+   within 2 ms at a near-constant first-click offset per tag pair (sw090a/sw090b:
+   10 pairs near −1449.76 s; sw078a/sw078c: 1 pair; sw119a/sw119b: 1 pair; e.g.
+   rows 2170/2455 and 1396/1509). The matching rule in full: same recording date,
+   same `nClicks`, and every gap `ICI1..ICI(nClicks−1)` within 0.002 s between the
+   two rows; connected pairs form one cluster and the cluster keeps its lowest
+   `dialogue_row`. Keeping one view per pair gives the corrected
+   primary result: fast **0/58** versus slower **5/261** on 319 cues; sound 256,
+   prior motion 315, always-stays 314, within-tag expectation 257.07. The
+   always-stays baseline is `319 − 5 = 314` because only five cues depart; the
+   motion rule flags row 223 alone, which departs, and misses the other four
+   departures, giving `319 − 4 = 315`.
+4. **The README discovery row is removed and the page moved.** The test measured
+   no caller, so it cannot support a statement about the caller's departure. The
+   result now lives in `theories/failed/within-tag-listener.md` as an
+   inconclusive test; T01 stays open.
+
+The script `t01-listener.py` implements all four corrections and prints the
+baselines, the cross-tag offsets and the per-date power check. The manifest
+` t01-listener-events.csv` gains a `cross_tag_dup` column holding the kept row of
+each dropped duplicate view (0 when none).
