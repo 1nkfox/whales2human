@@ -36516,6 +36516,10 @@ Expect 47 candidate focal pairs, 90 distinct marked rows, two disputed opportuni
 
 The original PR #9 plan is preserved byte-for-byte as `tempo-pr9-plan.md` because another contributor's `tempo-plan.md` already exists on main. The old filename in the frozen scorer's docstring refers to this relocated plan.
 
+## Cutoff controls and missing inputs
+
+[#2338](https://github.com/DenisSergeevitch/whales2human/pull/2338) · [Reproduce two missing fields, apply the fix and replay the S19A cohort](cutoff-audit/README.md).
+
 ## Joining beyond the own cycle
 
 [T-548](../theories/current/join-cycle.md) follows the
