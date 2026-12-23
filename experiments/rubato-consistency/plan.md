@@ -110,3 +110,16 @@ python3 -I experiments/check_inputs.py "$D" S01/sperm-whale-dialogues.csv
 python3 -I experiments/rubato_bound.py "$D/S01/sperm-whale-dialogues.csv"
 python3 -I experiments/rubato-consistency/run.py "$D/S01/sperm-whale-dialogues.csv"
 ```
+
+## 2026-12-23 UTC · post-score diagnostic
+
+After seeing .25 versus .35 first passes, 459 reused targets and a
+4/6 onset result, test my proposed explanation for the attenuation.
+At k=.25, freeze the consistent run, restoring **only F** to its recorded
+value in every tuple. If updating later calls as mirrors is sufficient
+to explain the lost pass conditional on the other changes, the lower
+limit should return above zero. P, H and target outcomes stay consistent,
+so forecast errors cannot change. Keep the other gates and the same
+2000 bootstrap draws. This is a mechanism check using intentionally
+inconsistent values. It cannot replace the main result or establish
+how whales behave. No further fitting or threshold choice.
