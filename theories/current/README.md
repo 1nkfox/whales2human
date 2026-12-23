@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1793 · Hunting click gaps and the phase of the stroke](click-stroke.md) | A whale tagged with floor echoes in the sound: the tie stays in midwater, or the gap does not follow the echo within a stroke. Then aim is not the cause. |
 | [T-1789 · How recent do the neighbours’ clicks have to be?](depth-refresh.md) · @ormeilu [#1789](https://github.com/DenisSergeevitch/whales2human/pull/1789) | Compare updated and projected depths with the same identified neighbour and an independent measure of the feeding layer. |
 | [T-1801 · Keeping five clicks](keep-five.md) · @ormeilu [#1801](https://github.com/DenisSergeevitch/whales2human/pull/1801) | Inconclusive. Seek compressed and other five-click calls of equal duration in one caller and bout, with independent recipient tracks. |
 | [T-1805 · Order of calls beyond repeats, no direction in the Pacific](call-entropy.md) | In single callers of another clan the true order is no easier to guess than shuffles once repeats are out. Or a record that differs from itself read backward, which would point to a rule. |
