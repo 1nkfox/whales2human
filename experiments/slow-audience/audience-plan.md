@@ -46,3 +46,8 @@ Odds of slow clicks for each other whale: **x1.02 (0.87 to 1.21)**, 421 recordin
 - The two seasons differ: 2023 x0.90 (0.75 to 1.08), 2024 to 2025 x1.23 (0.90 to 1.60). The second alone is undecided. [Each season](audience-seasons.txt).
 - [Planted rows](audience-planted.txt): 88 and 89% found, 84 to 91% with one to six others.
 - [Power](audience-power.txt), computed after the score on the same sets: with no effect the test says so in 86% of trials, a true x1.25 is found in 90% and missed as "no effect" in 2%.
+
+**Two definitions that the plan leaves out**, found by @YevgeniyMovsesov, who [recounted both tests](https://github.com/DenisSergeevitch/whales2human/pull/2122#pullrequestreview-6482360703) from the plan and the tables with a program of their own and got every point, count and mean.
+
+- A week is a block of seven days counted from 1 January 1970, a Thursday, for each recorder. It is no calendar week.
+- The table of shares, which has no vote, takes only recordings longer than 400 s, so that a short one does not look silent.
