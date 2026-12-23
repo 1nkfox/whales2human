@@ -1,9 +1,9 @@
 """Replay the registered Map Task listener-question forecasts."""
 
 import argparse
-from bisect import bisect_left, bisect_right
+from bisect import bisect_right
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import json
@@ -32,14 +32,12 @@ QUESTIONS = {"check", "query_yn", "query_w"}
 
 @dataclass
 class Stream:
-    bounds: list
     words: dict
     starts: list
     ends: list
     coverage: list
     references: dict
     moves: dict
-    denials: set
 
 
 @dataclass(frozen=True)
@@ -146,18 +144,18 @@ def load_stream(archive, dialogue, role, shift, landmarks, counts):
                 corroboration = sum(bool(indices & span) for span in denials)
                 for i in indices:
                     moves[i].append((onset, flags, label, corroboration))
-    return Stream(bounds, speech, sorted((s, i) for i, (s, e) in speech.items()),
-                  sorted(e for s, e in speech.values()), coverage, references, moves, set())
+    return Stream(speech, sorted((s, i) for i, (s, e) in speech.items()),
+                  sorted(e for s, e in speech.values()), coverage, references, moves)
 
 
-def issue_candidates(giver, follower, map_table, counts, as_of=None):
+def issue_candidates(giver, follower, map_table, counts):
     candidates = defaultdict(list)
     for landmark, references in giver.references.items():
         attr = map_table[landmark]
         design = (attr["sim"], attr["giver_map_appears"], attr["follower_map_appears"])
         if attr["name"] in {"start", "finish"} or design not in {("same", "1", "1"), ("dif_f01", "1", "0")}:
             continue
-        timed = [(e, s) for s, e in references if as_of is None or e <= as_of]
+        timed = [(e, s) for s, e in references]
         if not timed:
             continue
         (t, s), *later = sorted(timed)
@@ -181,6 +179,21 @@ def issue_candidates(giver, follower, map_table, counts, as_of=None):
         else:
             scheduled.append((t, *cues[0]))
     return scheduled
+
+
+def prefix(stream, t):
+    # The only fact retained about a word crossing t is that it has not ended.
+    return replace(
+        stream,
+        words={i: (s, e if e <= t else D("Infinity"))
+               for i, (s, e) in stream.words.items() if s <= t},
+        starts=[pair for pair in stream.starts if pair[0] <= t],
+        ends=[end for end in stream.ends if end <= t],
+        references={key: [(s, e) for s, e in intervals if e <= t]
+                    for key, intervals in stream.references.items()},
+        moves={},
+        coverage=[],
+    )
 
 
 def timing_features(eye, t, duration, streams, prefix_only=False):
@@ -242,9 +255,10 @@ def analyze(archive, shift):
         for i, (t, landmark, duration, missing) in enumerate(scheduled):
             counts["issued"] += 1
             # Guard the schedule independently of coverage and outcome for every issue.
-            assert issue_candidates(giver, follower, map_table, Counter(), as_of=t) == scheduled[: i + 1]
+            past = (prefix(giver, t), prefix(follower, t))
+            assert issue_candidates(*past, map_table, Counter()) == scheduled[: i + 1]
             features = timing_features(eye, t, duration, (giver, follower))
-            assert timing_features(eye, t, duration, (giver, follower), prefix_only=True) == features
+            assert timing_features(eye, t, duration, past, prefix_only=True) == features
             problem = None
             question = spoken = denial_count = 0
             if not all(any(lo <= t - 10 and t + HORIZON <= hi for lo, hi in stream.coverage)
