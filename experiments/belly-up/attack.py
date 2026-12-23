@@ -51,7 +51,6 @@ def say(word, b):
 say("as scored", [s.fit(w)[0] for w in D.values()])
 for lo in (40, 60, 90, 120):
     say(f"more than {lo} s from any buzz", [s.fit(w[k])[0] for t, w in D.items() if (k := np.minimum(T[t][1], T[t][2]) > lo).sum() >= 50])
-say("a buzz comes within 60 s", [s.fit(w[k])[0] for t, w in D.items() if (k := T[t][2] < 60).sum() >= 50])
 say("no buzz comes within 60 s", [s.fit(w[k])[0] for t, w in D.items() if (k := T[t][2] >= 60).sum() >= 50])
 
 

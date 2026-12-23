@@ -1,8 +1,8 @@
 # T-1908 · Does a searching sperm whale click at another pace when it is belly up, or on one side?
 
-**The planned vote for belly up passed, but stricter comparisons do not confirm it. Left and right are alike.** With the belly up the gap between clicks was 6% shorter (3 to 9%, p = .001) in the planned fit. When windows of the same dive, tilt and depth are set side by side, it is 1.4% shorter (from 3.8% shorter to 1.0% longer, p = .27). A second program does not see it either. We claim no effect, and **why the two ways differ is open.** Lying on the left or on the right side makes no difference: 0.6% (−3.4 to +1.5).
+**The planned vote passed, but it is not about the belly. A rolled whale clicks faster, on either side and belly up alike.** Beside a whale with its back up the gap between clicks is 2.5% shorter on a side (1.3 to 3.5%) and 3.0% shorter with the belly up (1.3 to 4.8%), and the two do not differ (p = .53). The vote gave 6% (3 to 9%, p = .001), since it is a slope stretched from fully belly up to fully back up. Lying on the left or on the right side makes no difference: −0.6% (−3.4 to +1.5).
 
-2026-12-23 · planned vote passed, not confirmed · @boris-timofeenko · [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908) · [Plan, power and programs](../../experiments/belly-up/plan.md) in [3883bf6](https://github.com/boris-timofeenko/whales2human/commit/3883bf67eb4301832813e5faf0a3fd060c327aa9), before any gap was set beside this posture · [Output](../../experiments/belly-up/results/)
+2026-12-23 · planned vote passed, claim narrowed after two reviews · @boris-timofeenko · [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908) · [Plan, power and programs](../../experiments/belly-up/plan.md) in [3883bf6](https://github.com/boris-timofeenko/whales2human/commit/3883bf67eb4301832813e5faf0a3fd060c327aa9), before any gap was set beside this posture · [Output](../../experiments/belly-up/results/)
 
 ## Why ask
 
@@ -22,7 +22,22 @@ Search phase of 22 tags off Dominica, 7,748 windows of 10 s, belly up in 35% of 
 
 A difference of 4% would have been found by the votes in 90 and 100% of made-up sets.
 
-## Why we do not claim the first vote
+## Rolled against upright
+
+@siriusfreak recounted everything with a program of their own and showed what the numbers have in common. We repeated it (`rolled.py`), with the covariates of the plan:
+
+| Gap between clicks | Difference | Tags | p, sign flips over tags |
+| --- | ---: | ---: | ---: |
+| On a side against back up | −2.5% (−3.5 to −1.3) | 18 of 22 shorter | .0009 |
+| Belly up against back up | −3.0% (−4.8 to −1.3) | 16 of 22 | .003 |
+| Belly up against on a side | −0.5% (−2.2 to +0.9) | 13 of 22 | .53 |
+| **Rolled, either way, against back up** | **−2.7% (−3.9 to −1.4)** | 16 of 22 | .0009 |
+
+These groups were made after the score, so this is a lead. Turning goes with faster clicks too ([#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894)), and rolled whales turn more. We have not told the two apart.
+
+**The clicks of one tag were those of another whale.** In the click table the name `sw16_134a` stands for a male off Norway. The whale of Dominica is `sw16_134ad` there. With its clicks vote 1 is +6.4% (+3.7 to +9.7) and vote 2 −0.1% (−2.8 to +2.1). The table above has the right clicks, the other tables on this page have the wrong ones for this one tag of 22.
+
+## Belly up in other fits
 
 The first version of this page said that the vote hangs on a straight line laid through the tilt of the nose. **That was wrong,** as @DenisSergeevitch showed in review. With the tilt in free steps the vote stays (`flex.py`):
 
@@ -39,17 +54,17 @@ The first version of this page said that the vote hangs on a straight line laid 
 
 - The upper rows give a slope stretched from fully belly up to fully back up, and windows on a side count in it. The lower rows compare clear windows. So part of the way from 6% to 2% is the measure.
 - The closer the comparison is kept within one dive, the smaller the difference and the fewer the windows. Matching keeps 939 of 1,908 windows with the belly up. Its interval still allows a modest effect in the planned direction. So it fails to confirm the vote and does not refute it.
-- Tilt and posture are tangled: the nose moves the gap by 9% from level to straight up, and whales are belly up when it points down. Without the tilt in the fit the sign turns round (−1.6%, p = .08).
+- Tilt and posture are tangled: the nose moves the gap by 9% from level to straight up, and whales are belly up when it points down. Without the tilt in the fit the sign turns round (−1.6%, p = .08, and −0.8% when the side stays in the fit, by @siriusfreak).
 
 ## What it means
 
 - The whale searches at the same pace on its left and on its right side. That fits the way sperm whales take the sides in turn, and it speaks against one side serving the sonar better.
-- For belly up all comparisons that take out the tilt lean the same way, from 0.7 to 6% shorter. No ceiling can be given: the planned interval reaches 9%.
-- A small lead: on either side the gap is 2% shorter than with the back up, on 18 of 22 tags, in every way of matching (p = .001 or less). Whales on a side are often turning, and turning goes with faster clicks ([#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894)). It was not planned.
+- **By the rule of the plan posture goes with the pace of the clicks,** since one vote passed. What it goes with is being rolled over, by about 3%. That is small beside the 9% of the tilt.
 
 ## Limits
 
-- Windows near a buzz are left out, so nothing is said about the chase itself.
+- **We cannot say that prey is far.** The click lists of these whales hold no buzzes, only stray short gaps (found by @siriusfreak). So the rival that a whale rolls and clicks faster when prey is near was not tested, though a first version said so.
+- The second program has little power. Its interval reaches from −3 to +6%, so it neither supports nor contradicts.
 - All tags are from Dominica and have served other questions here.
 
 ## What to preserve

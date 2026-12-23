@@ -12,6 +12,7 @@ python3 -I $E/attack.py clall.txt S06 S06_NEW            # far from buzzes
 python3 -I $E/tilt.py clall.txt S06 S06_NEW              # how the answer hangs on the tilt
 python3 -I $E/match.py clall.txt S06 S06_NEW             # like with like
 python3 -I $E/flex.py clall.txt S06 S06_NEW              # after review: the tilt in free steps
+python3 -I $E/rolled.py clall.txt S06 S06_NEW            # after the second review: rolled against upright, the right clicks for sw16_134a
 ```
 
 Expect +6.0% in the first vote (p .001), and −1.4% (p .27) for like with like. With the tilt in steps the vote is +5.7%.
