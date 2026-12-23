@@ -1,0 +1,95 @@
+# T02 · Can one activity state forecast both roles?
+
+2026-12-23 · @Nafarion with OpenAI Codex · exploratory, before scores.
+[#1828](https://github.com/DenisSergeevitch/whales2human/pull/1828)
+found a small post-score period gain. [#1830](https://github.com/DenisSergeevitch/whales2human/pull/1830)
+failed to transfer signed changes. [#1810](https://github.com/DenisSergeevitch/whales2human/pull/1810)
+examined wearer state and [#135](../../theories/failed/type-switch.md)
+examined copying. Here we ask whether **one latent process** predicts
+the next joint activity pattern better than two independent processes,
+then forecast transitions and test a specific possible cue. Common
+recording quality, block selection and long-lived role imbalance compete
+with a common behavioral state. No new localized corpus in issue #1062.
+
+## Observation and timing
+
+Same exploratory data, clock and assignment as #1830. All S19A dates
+dm106,114,119,061,078,085,090,091,097,100,103,115,133,134 including spent
+days. Group by tag and REC, split sw061b00 by unique sw061b S01 REC
+characters 7–9 within .0001 s of TsTo. Use Whale 1 and 2 starts, ignore
+other roles. May 20 and 23 2018 S04 transfer uses 27 launch files per
+inputs.sha256 excluding sw140b 19,21,26. First sheet rows from 2,
+exclude sheets with any column B outside 0/1, earliest nonempty click
+from E onward, skip blank trains. Focal 1 maps to wearer, 0 to other.
+One block per sheet. All clocks in recorder seconds, no offset.
+Other labels may combine callers. No proof of audibility or perception.
+
+Sort pooled marks within block by time then row. Split on gaps >30 s
+as in [May joining](../may-wearer-join-plan.md). From first onset,
+take complete nonoverlapping 8 s bins [left,right) with right <= last
+onset. At least three bins per segment. Include empty bins. Counts are
+annotation activity only. High = >=2 starts per role per bin (roughly
+one 4 s cycle per call). Joint code 2*wearer-high + other-high.
+At the end of bin j (from second bin onwards) forecast j+1. A later
+mark determines sample inclusion only. Recheck 1 and 2 with grid shifted
+4 s, and separately in blocks with no S19A third roles. No silence claim.
+
+## 1 · Shared mode
+
+Fit two-state hidden Markov models. Shared model has two independent
+Bernoulli emissions conditional on one state. Independent model fits
+one two-state chain per role. Start state prior fixed half, transition
+matrix diagonal .85 off-diagonal .15, initial high probabilities .2
+and .8 per role. Perform 20 Baum-Welch updates with one pseudocount
+per transition and per Bernoulli outcome per state, reset each segment,
+pool training counts without date weighting. Use forward filtering only
+for forecasts. Compare joint negative log probability in nats to
+independent chains, constant empirical joint distribution and first-order
+four-symbol Markov chain (add one to each cell of each frequency table).
+Challenge: replace other role history by cyclic one-bin forward shift
+within segment, freeze fitted shared parameters and score real outcomes.
+Placebo can use future data. Require both high probabilities larger in
+the same state in all fits. Inspect role marginal Brier losses.
+
+## 2 · Transitions
+
+Observable transition = next joint code differs from current. Use
+1 minus predicted probability of current code, Brier loss. Test whether
+shared filter beats independent, Markov, shifted and a constant training
+transition fraction (add one success and one failure, same forecastable
+bins). Separately report moves from and into code 3. This observable
+test avoids scoring against model-generated state labels.
+
+## 3 · Possible signal
+
+At same boundaries with a wearer mark in current bin, take latest by
+onset and row. Require valid completed train by boundary. S19A use
+3–41 clicks and first n−1 positive ICIs summed from onset. S04 require
+3–41 listed times matching column A, last strictly before boundary.
+Require S19A end strictly before boundary too. Target both roles flip
+their high/low status next bin (code becomes 3-current). Also count
+co-directional flips (0 to 3 or 3 to 0) vs swaps.
+Fit linear ridge baseline on current and previous two high flags per
+bin (4 flags total), two raw counts in current bin, time since wearer
+onset, duration and current both-high flag. Add five-click indicator,
+a portable class across annotations. Separately test S19A exact
+guy_coda_type 1+1+3 and 5R1 jointly vs baseline plus five-click flag,
+using same windows. No S04 type labels. Control rotates added features
+forward one opportunity per segment, wrap singleton unchanged, train
+and test. Also check dropping singleton segments. Center and scale
+by weighted training population SD (below 1e-10 use 1), date weights
+sum to one per date, minimize summed weighted squared error plus .5
+times squared slopes, free intercept, clip to [0,1]. Brier vs baseline,
+rotated and constant training date mean. Expect lower error, no
+direction chosen for coefficients. Report rare outcomes explicitly.
+
+## Decision
+
+Leave each S19A date and its calendar neighbors out of training.
+Apply all S19A fits unchanged to S04. Each date gets equal weight in
+scores. Require >=5 S19A dates, lower loss than every control, majority
+date wins against each, positive gain deleting any single evaluation
+date (fixed fits), and wins on both May dates. For signals require
+>=20 events across >=5 S19A dates, >=1 per May date. Exact labels
+remain exploratory without transfer. Missing support is inconclusive.
+Report counterexamples and deletion ranges. No independent replication.
