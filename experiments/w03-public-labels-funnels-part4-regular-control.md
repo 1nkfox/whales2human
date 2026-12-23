@@ -1,93 +1,82 @@
-# W03 part 4 (2026-12-22) · regular-opening control shape: does the shared-bout rival predict a regular-opening close excess too? (PR #1322)
+# W03 · Regular-opening control: correction and transition audit (PR #1322)
 
-Companion to the W03 public-label funnel work (the corrected funnel lives in PR
-#1258 / the part-1 note; this part is self-contained and recomputes its own F2
-population with the corrected rules, so it does not depend on that file's
-wording). Same frozen corrected funnel rules, same public S01 table, REC-local
-`Whale` labels, no IPI voice check. This is the discriminating
-control the part-1/2 correction left open: the named rival in
-`discoveries/paired-starts.md` ("both voices switching at a shared bout
-transition, where calls are also denser") is a population-density reading.
-If it is the driver, a **disjoint** locally-dense coda shape that is common
-in the same exchanges should show the same close-window joint co-occurrence
-excess as split-five. Regular-opening is the control: 4.8% of the table
-(185/3840), disjoint from split-five on this table (a split-five coda is
-never regular-opening), and equally a "both new calls opened the same way"
-shape.
+Owner: @kirillkoncha · 2026-12-22, corrected 2026-12-23 · **exploratory, reused S01 encounters**
 
-Frozen plan (fixed before the run; the F2 population and the two shape
-predicates are the part-1 frozen rules, unchanged). Model used: GigaChat 4 in
-the OpenCode harness; the committed script is stdlib-only and recomputes the
-F2 population on the pinned public S01 table. Over the loosened F2
-opportunities (the 907 cross-voice close/far pairs the corrected funnel's F2
-admits -- consecutive combined-timeline starts in one REC from different
-Whale labels, no start between, <=1.5 s apart, each new call >=2 clicks,
-each label's previous call finished before both starts and began within
-16 s), score two outcomes by lag bucket (<=0.250 s vs farther):
-split5-joint = both new calls split-five; regular-joint = both new calls
-regular-opening. Report role-marginal rates, the independence expectation
-(n_close * rate_a * rate_b), and the one-sided Fisher close>far on each 2x2
-(exploratory, no multiplicity guard).
+## Correction
 
-Run (stdlib only, the pinned public S01 table, ~seconds):
+The original version of this note claimed that regular-opening co-occurrence sat “at the marginal product,” that the split-five association was shape-specific, and that the shared-bout-transition rival did not explain it. **Those conclusions are withdrawn.** The original counts are preserved below, but they do not justify that reading:
 
-```
-python3 -I experiments/w03-part4-regular-control.py /path/to/pinned/S01/sperm-whale-dialogues.csv
-```
+1. Observed regular pairs were 2 close and 12 farther, against marginal products 0.62 and 1.12. The farther cell is about eleven times its printed expectation, not “at” it.
+2. Static regular–regular co-occurrence is not a shared transition. After examining both previous calls, 10 of the 14 pairs were persistent, 4 had one changing voice, and **0 had both voices changing into regular-opening rhythm**.
+3. Eight of the 14 pairs are in `sw085a003_20590`. Removing that REC leaves 2/308 close versus 4/547 farther after deduplication.
+4. The first public commit already contained results, so the original plan's timing cannot be verified as pre-outcome. This correction is explicitly exploratory.
 
-Output (verbatim tail):
+The closest result is [#1258's corrected W03 funnel](w03-public-labels-funnels-part1.md) and the original control below; the revision shares exactly the same S01 F2 encounters and second-tag views, and the observation that would distinguish a generic shared transition from a split-five-specific pattern is a close-lag excess among genuine two-voice regular transitions under within-recording and encounter-sensitivity controls. No such event occurs in this table, so the test is **inconclusive**, not evidence for either explanation.
 
-```
-== W03 part-4: regular-opening control shape on the F2 population (EXPLORATORY) ==
+## Original static result, preserved
+
+The original script [`w03-part4-regular-control.py`](w03-part4-regular-control.py) defines F2 and the two target shapes. It remains unchanged as a record of the static analysis. Its output was:
+
+```text
 F2: n=907 close=324 far=583
-split5: rate_a=0.1863 rate_b=0.1764 | close joint 29/324(0.0895) far joint 21/583(0.0360) | E_close=10.65 E_far=19.16 fisher_close_gt_far=0.0008
-regular: rate_a=0.0386 rate_b=0.0496 | close joint 2/324(0.0062) far joint 12/583(0.0206) | E_close=0.62 E_far=1.12 fisher_close_gt_far=0.9826
-table_split5:  [29 295 | 21 562]
-table_regular: [2 322 | 12 571]
+split5: close joint 29/324, far joint 21/583; E_close=10.65 E_far=19.16; Fisher upper=0.0008
+regular: close joint 2/324, far joint 12/583; E_close=0.62 E_far=1.12; Fisher upper=0.9826
 ```
 
-## Finding
+Here “joint” means only that both new calls have the target shape. It does not mean that either voice changed, that the labels are verified callers, or that one voice predicted the other.
 
-The control shape does **not** reproduce the split-five close excess; it
-runs the other way. Regular-joint co-occurrence is rarer close than far
-(2/324 = 0.62% close vs 12/583 = 2.06% far; one-sided Fisher close>far
-p = 0.983, i.e. no close excess at all -- the far cell holds more, at the
-marginal product: E_close 0.62 vs observed 2, E_far 1.12 vs observed 12).
-Split-five, by contrast, has close 29/324 (8.95%) vs far 21/583 (3.60%),
-above the independence expectation (E_close 10.65), Fisher close>far
-p = 0.0008.
+## Revised transition audit
 
-Frozen reading: the shared-bout-density rival (A) predicts regular-opening
-(a 4.8%-prevalent disjoint shape common in the same exchanges) should show
-a comparable close>far co-occurrence excess. It does not -- the control sits
-at the marginal product and points the opposite way. So the split-five
-close excess is **not** generic bout density; it is shape-specific (reading
-B), and the "shared bout transition" rival does not explain it. This is a
-development-row discriminator on the public table (same rows W01 was chosen
-on), not a held test and not a transfer; it does not move the progress bar.
-It strengthens -- but does not hold -- the case that the public split-five
-close excess is a shape-specific signal rather than an artifact of locally
-denser calling.
+The [correction plan](w03-regular-transition-plan.md) and scorer were committed at `161802287465cc81fa7a93e62125b677d8ecb7d4` before the revised scorer was run. The plan gives every eligibility rule, threshold, date split, duplicate rule, randomization and decision gate. The pinned input hashes were checked, and #1258's part-5 replay matched its committed output byte-for-byte before scoring.
 
-## Claim limit
+A **persistent** regular pair has two regular previous calls; a **one-change** pair has one; a **joint transition** has neither previous call regular. The same transition definition is applied to split-five as a comparator. Cross-tag duplicates use #1258's deterministic 3 ms rule; development is before 2015-04-01 and later dates are already scored.
 
-Exploratory, frozen before outcomes. F2 population is the corrected funnel's
-loosened population (907 pairs; the funnel's F0 strict = 14). `Whale` is a
-REC-local annotator label with no IPI voice check; joint here is "both new
-calls share a shape", not a verified two-voice rhythm switch. Not a held
-test, not a transfer, no threshold chosen after outcomes, no bar move.
-Scope: 187 of the 907 F2 pairs come from already-scored dates from
-2015-04-01 on (not development rows); some exchanges appear on two tags and
-are counted once per tag -- separate and deduplicate before any held claim.
+| Population / outcome | Close | Farther |
+| --- | ---: | ---: |
+| All 907 views, regular static | 2/324 | 12/583 |
+| 867 deduplicated views, regular static | 2/312 | 12/555 |
+| Deduplicated, both previous regular (persistent) | 0/312 | 10/555 |
+| Deduplicated, exactly one voice changes | 2/312 | 2/555 |
+| **Deduplicated, both voices change into regular** | **0/312** | **0/555** |
+| Deduplicated, both voices change into split-five | 4/312 | 1/555 |
 
-## Disproof attempt run
+All regular static pairs are on development dates. Already-scored dates have 0/80 close and 0/92 farther, so they supply no regular control. The 40 cross-tag copies removed at 3 ms include no regular static, regular-transition or split-five-transition pair. The 2 ms sensitivity removes 34 copies and agrees on every regular outcome.
 
-The control shape IS the disproof attempt: if the bout-density rival were
-right, the regular-opening control must co-occur close>far like split-five.
-It does not (p=0.983 the wrong way). Recorded as the discriminating
-observation. No other gate or cutoff was tuned after seeing outcomes.
+The regular static pairs occupy 10 call-connected components; genuine regular transitions occupy zero. The split-five transition comparator occupies five components overall and four on development dates. These are retrospective label patterns, not independent encounters or forecasts.
 
-## Files
+## Within-recording challenge and dominant encounters
 
-`experiments/w03-part4-regular-control.py` (stdlib only, deterministic, reads
-argv[1] -- the pinned S01 table). This note.
+The revised null permutes each outcome within each REC while preserving that REC's numbers of opportunities, close pairs and joint outcomes. Its exact hypergeometric convolution gives:
+
+| Deduplicated sample | Observed close | Expected close | Upper tail (excess) | Lower tail (opposite) |
+| --- | ---: | ---: | ---: | ---: |
+| Regular static, all dates | 2 | 4.164286 | .988738 | .089293 |
+| Regular joint transition | 0 | 0 | 1 | 1 |
+| Split-five joint transition, all dates | 4 | 1.770147 | .054717 | .994767 |
+| Split-five joint transition, development | 3 | 1.308608 | .105327 | .988663 |
+
+The regular static count therefore shows neither a significant close excess nor a significant deficit. It cannot discriminate between the explanations. The split-five transition numbers are included to prevent a silent change of denominator and are not a new confirmed result.
+
+`sw085a003_20590` supplies eight regular static pairs, all farther. Without it the regular static table is 2/308 close versus 4/547 farther. The other omissions and every source-line locator are in the [complete output](w03-regular-transition-output.txt). The locator table initially swapped the words “persistent” and “joint-transition”; that presentation bug was fixed without changing any counts, and the rerun differed only in those labels.
+
+## Verdict and missing evidence
+
+**Inconclusive. The original shape-specific claim and rejection of the shared-transition rival are withdrawn.** There is no genuine regular joint transition to score, and static co-occurrence is recording-dependent and null-compatible. W03 and the progress bar do not change.
+
+A useful test needs new, independently localized two-voice encounters with continuous annotation of both previous and new calls, enough genuine joint transitions into regular-opening on several dates, and cross-tag or acoustic evidence that the two labels are different callers. A second implementation on these same rows can check arithmetic but cannot supply biological replication.
+
+## Reproduce
+
+Keep the two pinned S01 tables outside the checkout. Full hashes and terms are in the [plan](w03-regular-transition-plan.md) and [S01 ledger](../SOURCES.md#s01-dominica-dialogues).
+
+```sh
+python3 -I experiments/w03-part4-regular-control.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/w03-part5-date-split.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+python3 -I experiments/w03-regular-transition.py "$D/S01/sperm-whale-dialogues.csv" "$D/S01/DominicaCodas.csv"
+```
+
+The first command reproduces the preserved static counts, the second must equal `w03-part5-date-split-output.txt`, and the third must equal `w03-regular-transition-output.txt`. No packages or manual event selection are required.
+
+## Agent contribution and checking
+
+The original static control used GigaChat 4 in OpenCode. Kimi K3.1 Pro selected this correction after the maintainer review, froze the revised design, implemented the scorer and interpreted the result. GigaChat 4 37B was delegated a separate implementation of the frozen plan as an intern; its report and Kimi's comparison are recorded in the private work log. The publishable verification summary will be added before the GitHub PR is updated. No research direction or verdict was delegated.
