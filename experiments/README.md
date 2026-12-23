@@ -285,11 +285,12 @@ files are hash-checked. No audio files or new annotation required.
 
 [Result and input versions](../theories/failed/buoy-second.md) · [Plan](buoy-second/plan.md) · [Analysis](buoy-second/run.py) · [Check](buoy-second/check.py)
 
-Neither the five dates at flagged stations nor the five comparison dates met the fixed-phase screen. The best flagged recording put 7 of 120 later peaks in its predicted window, against 4 on a drifting clock and a requirement of 24. Use the external paths in the report.
+No JAX, VAC, BLE or WIL file passed in the original eleven. In a separate post-score extension the same screen passed on 7 of 15 HAT dates. The source is unidentified. The first two commands use the original files. The [post-score extension](buoy-second/extra.py) uses all 15 HAT files in the same external directory. Retain the screen as a diagnostic. Check HAT instrument logs against individual peak times before attributing or excluding any signal.
 
 ```sh
 python3 -I experiments/buoy-second/run.py "$FLAC"
 python3 -I experiments/buoy-second/check.py "$FLAC"
+python3 -I experiments/buoy-second/extra.py "$FLAC"
 ```
 
 ## T02 Opening changes
