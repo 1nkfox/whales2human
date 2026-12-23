@@ -5,13 +5,20 @@ T-535 · [#535](https://github.com/DenisSergeevitch/whales2human/pull/535)
 · [Plan and changes](../../experiments/sex-turn-plan.md)
 · [Replay](../../experiments/README.md#t-535-third-click-and-sex)
 
-**Retire the rule that follows changes of pace only within sex.**
-It missed the next click by 49.74 ms on average, against 48.95 ms
-when using the other whale's timing regardless of sex. Omitting one
-mixed pair reverses the difference. We still cannot tell if whales coordinate
-differently by sex. All 21 cases where matching sex and matching life
-stage gave different predictions involved the same young female on
-one day. None passed our audio check.
+**Repeating B’s pace beat the same-sex rule in 2005.** On 18 forecasts
+over three dates, mean absolute error rose from **43.97 to 46.10 ms**.
+Following every companion gave 46.59 ms. The rule had to beat both
+alternatives. We retire it on the 2005 evidence alone.
+
+**Correction, 23 December 2026.** [T-1011](../../experiments/s07-join-audit/README.md)
+showed why a clip can have the expected length yet contain the wrong
+clicks. The [maintainer’s independent check](https://github.com/DenisSergeevitch/whales2human/pull/535#pullrequestreview-6471483812)
+found the expected pattern at the crop position in 210 of 236 clips
+from 2005 and only one of 279 from 2010. We retain the original
+calculations. **All 37 decisions from 2010 and every comparison that
+includes them are sensitivity checks only.** On the 2005 calls, sex
+and life stage always select the same update. These data cannot tell
+us whether whales coordinate differently by sex.
 
 ## The forecast
 
@@ -33,21 +40,33 @@ Average within each date, then give dates equal weight.
 | 23 Jan 2005 | 5 / 11 | 20.44 | 22.71 | 25.31 | 22.71 | 20.44 |
 | 3 Feb 2005 | 3 / 5 | 32.58 | 37.22 | 36.10 | 37.22 | 28.30 |
 | 7 Feb 2005 | 2 / 2 | 78.90 | 78.36 | 78.36 | 78.36 | 204.35 |
-| 11 Feb 2010 | 6 / 33 | 17.61 | 17.74 | 17.09 | 17.25 | 41.08 |
-| 4 Mar 2010 | 3 / 4 | 103.00 | 92.65 | 87.92 | 92.65 | 11.88 |
-| **All dates** | **19 / 55** | **50.50** | **49.74** | **48.95** | **49.64** | **61.21** |
+| **2005** | **10 / 18** | **43.97** | **46.10** | **46.59** | **46.10** | **84.36** |
+| 11 Feb 2010 (sensitivity) | 6 / 33 | 17.61 | 17.74 | 17.09 | 17.25 | 41.08 |
+| 4 Mar 2010 (sensitivity) | 3 / 4 | 103.00 | 92.65 | 87.92 | 92.65 | 11.88 |
+| All dates (sensitivity) | **19 / 55** | **50.50** | **49.74** | **48.95** | **49.64** | **61.21** |
 
 The [original plan](https://github.com/Waland2/whales2human/blob/6db6d9acd029b786eebc5b77b43a2f2e90555d96/experiments/sex-turn-plan.md)
-required beating both repeat and everyone. There were 19 same-sex decisions
-on five dates and 36 mixed on four. Both cleared the coverage floor.
-On the 2005 development dates the sex rule lost
-to repeat (46.10 vs 43.97). On the [separately scored](https://github.com/Waland2/whales2human/commit/29cf7e0d3d9826c9a784f61aaaf65597234f022b)
-2010 dates it lost to everyone (55.19 vs 52.50). Updating history by
-sex increased error overall from 61.21 to 62.65.
+required beating both repeat and everyone. The 2005 decisions alone
+clear the planned minimum of eight per group on two or more dates
+each. There are ten same-sex decisions on three dates and eight
+mixed decisions on two. Against repeat, two improved, eight worsened
+and eight tied. Dropping any date still leaves the sex rule worse
+by 0.87–3.46 ms. These are development data. The restriction to
+2005 follows the later audit of the recordings.
 
-## A single decision reverses the comparison
+## Sensitivity only, including 2010
 
-On 4 March, Scar's gaps shortened from 412.2 to 300.0 ms. Fingers
+Across all five dates there were 19 same-sex decisions on five dates
+and 36 mixed on four. On the [separately scored](https://github.com/Waland2/whales2human/commit/29cf7e0d3d9826c9a784f61aaaf65597234f022b)
+2010 dates the rule lost to everyone (55.19 vs 52.50). Updating
+history by sex increased error overall from 61.21 to 62.65.
+
+**The apparent reversal depends on two unsupported clips.** Neither
+655 nor 727 has the indexed clicks at the expected position. Exact
+overlap locates the recordings relative to one another but cannot
+put Scar before Fingers. The following calculation assumes that order.
+
+On 4 March 2010, Scar's gaps shortened from 412.2 to 300.0 ms. Fingers
 started with 240.4 ms. The sex rule stayed there. Following Scar moved
 the forecast to 221.46 ms, closer to 165.3 ms. This is the only mixed
 pair among four decisions that day. Remove just this decision
@@ -92,7 +111,8 @@ from field accounts. We combine calves and juveniles as younger
 whales. This can hide both age differences and maturation.
 
 In unit F all younger whales in the test are male and all adults
-female. In unit U, Canopener (6058) is a younger female. On 11
+female. The 21 disagreements all come from the 2010 sensitivity
+check. None passed the five-input peak screen. In unit U, Canopener (6058) is a younger female. On 11
 February she features in six forecasts with Knife (5562, adult
 female) and 15 with Spoon (6035, younger male). Sex and stage
 select opposite updates in these 21 cases. Sex won 11 but had
