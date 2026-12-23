@@ -11,7 +11,7 @@ python3 -I experiments/pacific_campaign_measurement.py --input "$D/S02/pacific_c
 python3 -I experiments/pacific_campaign_measurement_check.py "$D/S02/pacific_coda_data.csv"
 ```
 
-Expect 24,237 rows; 22,829 eligible; 177 matched cells across 26 blocks/574 cell-blocks. Duration sums match exactly. Median between/within date differences in interval grid share: `0.375/0.01314` at 1 ms, `0.3593/0.05682` at 0.1 ms and `0.2963/0.075` at 0.01 ms. The independent Decimal recount reproduces these figures. These are catalogue precision associations, not recovered clock precision.
+Expect 24,237 rows, 22,829 eligible calls and 177 matched cells across 26 blocks and 574 cell-blocks. Duration sums match exactly. At 1, 0.1 and 0.01 ms, the planned median cell ratios are `5.40`, `4.20` and `2.30` over `103`, `125` and `126` nonzero denominators. The original ratios of aggregate medians were `28.53`, `6.32` and `3.95`. The independent Decimal recount reproduces both statistics and all location omissions. See the [result](../theories/current/pacific-campaign-measurement.md) for both omission conventions and their ranges.
 
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.

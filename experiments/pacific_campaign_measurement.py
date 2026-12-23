@@ -7,7 +7,9 @@ import csv
 import hashlib
 from collections import defaultdict
 from decimal import Decimal, InvalidOperation
+from itertools import combinations
 from pathlib import Path
+from statistics import median
 
 EXPECTED = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
 META = ("clan_name", "coda_type", "date", "loc", "year", "nclicks")
@@ -24,6 +26,44 @@ def dec(token: str) -> Decimal | None:
 
 def mean(values: list[Decimal]) -> Decimal:
     return sum(values, Decimal(0)) / Decimal(len(values))
+
+
+def cell_differences(blocks: dict[tuple[str, str], list[Decimal]], omitted: str | None = None):
+    dates = [ds for block, ds in blocks.items() if block[0] != omitted and ds]
+    if len(dates) < 2:
+        return None
+    between = [abs(a - b) for a, b in combinations(map(mean, dates), 2)]
+    within = [abs(a - b) for ds in dates for a, b in combinations(ds, 2)]
+    return mean(between), mean(within) if within else Decimal(0)
+
+
+def ratio(numerator: Decimal, denominator: Decimal) -> Decimal | None:
+    return numerator / denominator if denominator else None
+
+
+def upper_median(values: tuple[Decimal, ...]) -> Decimal:
+    return sorted(values)[len(values) // 2]
+
+
+def summarize(pairs: list[tuple[Decimal, Decimal]]) -> dict[str, Decimal | int | None]:
+    between, within = zip(*pairs)
+    cell_ratios = [b / w for b, w in pairs if w]
+    return {
+        "cells": len(pairs),
+        "median_difference": median(b - w for b, w in pairs),
+        "median_between": median(between),
+        "median_within": median(within),
+        "median_cell_ratio": median(cell_ratios) if cell_ratios else None,
+        "ratio_cells": len(cell_ratios),
+        "ratio_of_medians": ratio(median(between), median(within)),
+        "historical_ratio_of_upper_medians": ratio(upper_median(between), upper_median(within)),
+    }
+
+
+def format_value(value: Decimal | int | None) -> str:
+    if value is None:
+        return "NA"
+    return f"{value:.6f}" if isinstance(value, Decimal) else str(value)
 
 
 def read_rows(path: Path) -> tuple[list[dict[str, str]], str]:
@@ -114,46 +154,22 @@ def audit(path: Path) -> None:
         n_rows = sum(x["block"] == block and x["cell"] in matched for x in candidates)
         print("BLOCK", *block, n_rows, n_dates, *(str(v.quantize(Decimal("0.000001"))) for v in vals))
     for j, label in enumerate(labels):
-        between_cells: list[Decimal] = []
-        within_cells: list[Decimal] = []
-        larger = equal = smaller = 0
-        for cell in matched:
-            if len(by_cell_metric[cell]) <= j:
-                continue
-            blocks = by_cell_metric[cell][j]
-            block_values = {b: mean(ds) for b, ds in blocks.items() if ds}
-            if len(block_values) < 2:
-                continue
-            between = [abs(a - b) for idx, a in enumerate(block_values.values()) for b in list(block_values.values())[idx + 1:]]
-            within = [abs(a - b) for ds in blocks.values() for idx, a in enumerate(ds) for b in ds[idx + 1:]]
-            bval = mean(between)
-            wval = mean(within) if within else Decimal(0)
-            between_cells.append(bval)
-            within_cells.append(wval)
-            larger += bval > wval
-            equal += bval == wval
-            smaller += bval < wval
-        if between_cells:
-            bmed, wmed = sorted(between_cells)[len(between_cells) // 2], sorted(within_cells)[len(within_cells) // 2]
-            ratio = "NA" if wmed == 0 else str((bmed / wmed).quantize(Decimal("0.000001")))
-            print(f"{label} cells={len(between_cells)} median_between={bmed} median_within={wmed} ratio={ratio} larger/equal/smaller={larger}/{equal}/{smaller}")
-            locs = sorted({b[0] for cell in matched for b in by_cell_metric[cell][j]})
-            loo_ratios: list[Decimal] = []
-            for loc in locs:
-                lb, lw = [], []
-                for cell in matched:
-                    blocks = by_cell_metric[cell][j]
-                    vals = {b: mean(ds) for b, ds in blocks.items() if b[0] != loc and ds}
-                    if len(vals) < 2:
-                        continue
-                    lb.append(mean([abs(a - b) for idx, a in enumerate(vals.values()) for b in list(vals.values())[idx + 1:]]))
-                    w = [abs(a - b) for b, ds in blocks.items() if b[0] != loc for idx, a in enumerate(ds) for b in ds[idx + 1:]]
-                    lw.append(mean(w) if w else Decimal(0))
-                if lb and sorted(lw)[len(lw)//2] != 0:
-                    loo_ratios.append(sorted(lb)[len(lb)//2] / sorted(lw)[len(lw)//2])
-            print("LOO_LOCATION_RATIO_RANGE", label, min(loo_ratios) if loo_ratios else "NA", max(loo_ratios) if loo_ratios else "NA", len(loo_ratios))
-        else:
+        cells = [metrics[j] for metrics in by_cell_metric.values() if len(metrics) > j]
+        pairs = [pair for blocks in cells if (pair := cell_differences(blocks)) is not None]
+        if not pairs:
             print(f"{label} cells=0")
+            continue
+        larger = sum(b > w for b, w in pairs)
+        equal = sum(b == w for b, w in pairs)
+        stats = summarize(pairs)
+        print(label, *(f"{k}={format_value(v)}" for k, v in stats.items()),
+              f"larger/equal/smaller={larger}/{equal}/{len(pairs) - larger - equal}")
+        locs = sorted({b[0] for blocks in cells for b in blocks})
+        for loc in locs:
+            retained = [pair for blocks in cells if (pair := cell_differences(blocks, loc)) is not None]
+            stats = summarize(retained) if retained else {"cells": 0, "ratio_cells": 0}
+            print("LOO_LOCATION", label, loc, *(f"{k}={format_value(stats.get(k))}" for k in (
+                "cells", "median_cell_ratio", "ratio_cells", "ratio_of_medians", "historical_ratio_of_upper_medians")))
     print("DATE JACKKNIFE: date-weighted pooled metric min/max after deleting one date, by metric")
     for j, label in enumerate(labels):
         date_values: dict[str, list[Decimal]] = defaultdict(list)

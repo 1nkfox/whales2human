@@ -6,6 +6,7 @@ import sys
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
+from statistics import median
 
 EXPECTED = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
 P = Path(sys.argv[1])
@@ -65,23 +66,56 @@ for (cell, block, date), series in daily.items():
     for j, vals in enumerate(series):
         block_dates[cell][block][j].append(avg(vals))
 
-for j, name in enumerate(names):
+def compare(j, omitted=None):
     between, within, cmp = [], [], [0, 0, 0]
-    for cell, blocks in block_dates.items():
+    for blocks in block_dates.values():
         bv, wv = [], []
         for block, series in blocks.items():
             ds = series[j]
-            if ds:
+            if block[0] != omitted and ds:
                 bv.append(avg(ds))
                 wv.extend(abs(ds[a] - ds[b]) for a in range(len(ds)) for b in range(a + 1, len(ds)))
         if len(bv) < 2:
             continue
         b = avg([abs(bv[a] - bv[b]) for a in range(len(bv)) for b in range(a + 1, len(bv))])
         w = avg(wv) if wv else Decimal(0)
-        between.append(b); within.append(w)
+        between.append(b)
+        within.append(w)
         cmp[0 if b > w else 1 if b == w else 2] += 1
-    medb, medw = sorted(between)[len(between)//2], sorted(within)[len(within)//2]
-    print(name, len(between), medb, medw, "NA" if medw == 0 else (medb/medw).quantize(Decimal("0.000001")), *cmp)
+    ratios = [b / w for b, w in zip(between, within) if w]
+    values = {"cells": len(between), "ratio_cells": len(ratios),
+              "median_cell_ratio": median(ratios) if ratios else None}
+    if between:
+        medb, medw = median(between), median(within)
+        upper_b = sorted(between)[len(between) // 2]
+        upper_w = sorted(within)[len(within) // 2]
+        values.update(
+            median_between=medb, median_within=medw,
+            median_difference=median(b - w for b, w in zip(between, within)),
+            ratio_of_medians=medb / medw if medw else None,
+            historical_ratio_of_upper_medians=upper_b / upper_w if upper_w else None,
+        )
+    return values, cmp
+
+
+def labeled(values, keys):
+    for key in keys:
+        value = values.get(key)
+        shown = f"{value:.6f}" if isinstance(value, Decimal) else value
+        yield f"{key}={'NA' if shown is None else shown}"
+
+
+locations = sorted({block[0] for blocks in block_dates.values() for block in blocks})
+for j, name in enumerate(names):
+    whole, cmp = compare(j)
+    print(name, *labeled(whole, ("cells", "median_difference", "median_between", "median_within",
+                                "median_cell_ratio", "ratio_cells", "ratio_of_medians",
+                                "historical_ratio_of_upper_medians")),
+          "larger/equal/smaller=" + "/".join(map(str, cmp)))
+    for loc in locations:
+        subset, _ = compare(j, loc)
+        print("LOO_LOCATION", name, loc, *labeled(subset, ("cells", "median_cell_ratio", "ratio_cells",
+                                                         "ratio_of_medians", "historical_ratio_of_upper_medians")))
 
 print("INDEPENDENT CHECK PASS", len(raw), len(usable), "exact_duration_sums", exact_sum,
       len(cells), len({b for x in cells.values() for b in x}), sum(len(x) for x in cells.values()))
