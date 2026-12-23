@@ -15,3 +15,7 @@ original checks of other annotations within 12 ms of annotated time.
 Also show requiring all selected peaks themselves 12 ms away from
 other annotations by adding that screen to original eligibility.
 Rebuild all targets for these last two variants. No confirmatory claim.
+
+After seeing quarter-weight gains for all three choices, also report
+recent and uniform expected losses at the same weight for every variant
+to check generic averaging.
