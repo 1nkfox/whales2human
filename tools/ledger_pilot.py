@@ -394,11 +394,46 @@ def leading_review_pr(line: str) -> int | None:
     return None
 
 
+def is_attached_to_table(lines: list[str], row_idx: int, base_lines: set[str] | None = None) -> bool:
+    """Confirm row_idx is attached to a real table block (not a newly detached 1- or multi-row orphan block)."""
+    if row_idx == 0 or not lines[row_idx - 1].strip().startswith("|"):
+        return False
+    top = row_idx
+    while top > 0 and lines[top - 1].strip().startswith("|"):
+        top -= 1
+    # Valid GFM table block starting with header + separator
+    if row_idx >= top + 2:
+        sep_cols = split_markdown_row(lines[top + 1])
+        if sep_cols and all(re.fullmatch(r":?-{3,}:?", c) for c in sep_cols):
+            return True
+    # Without --base we cannot distinguish a pre-existing historical break on main from a multi-row orphan block
+    if base_lines is None:
+        return True
+    # With --base: attached if the contiguous block's top row already existed on merge-base
+    return lines[top].strip() in base_lines
+
+
 def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
     """Read-only PR hygiene audit for required ledger rows, column counts, placement, and optional local links."""
     errors: list[str] = []
     pr_url = f"/pull/{pr_num}"
     pr_pat = re.compile(rf"(?:/pull/{pr_num}\b|\[#{pr_num}\]|\[PR #{pr_num}\]|(?<![\w/])#{pr_num}\b)")
+
+    merge_base: str | None = None
+    if base:
+        mb = run_git(root, ["merge-base", base, "HEAD"])
+        if mb.returncode != 0:
+            errors.append(f"could not resolve --base ref '{base}': {mb.stderr.strip()}")
+        else:
+            merge_base = mb.stdout.strip()
+
+    def base_line_set(rel: str) -> set[str] | None:
+        if not merge_base:
+            return None
+        res = run_git(root, ["show", f"{merge_base}:{rel}"])
+        if res.returncode != 0:
+            return set()
+        return {ln.strip() for ln in res.stdout.splitlines() if ln.strip().startswith("|")}
 
     # 1. DISCOVERY_REVIEWS.md (match only the leading PR link of a review entry, not later citations)
     dr_path = root / "DISCOVERY_REVIEWS.md"
@@ -412,7 +447,7 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
         if len(dr_hits) != 1:
             errors.append(f"DISCOVERY_REVIEWS.md: expected 1 entry led by PR #{pr_num}, found {len(dr_hits)}")
 
-    # 2. LOG.md (match PR column 4 only in Contributions table, require 8 columns)
+    # 2. LOG.md (match PR column 4 only in Contributions table, require 8 columns & table attachment)
     log_path = root / "LOG.md"
     if not log_path.exists():
         errors.append("LOG.md missing")
@@ -434,10 +469,10 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
             row_idx, row_cols = log_rows[0]
             if len(row_cols) != 8:
                 errors.append(f"LOG.md: PR #{pr_num} row has {len(row_cols)} columns (expected 8)")
-            if row_idx == 0 or not contrib_lines[row_idx - 1].strip().startswith("|"):
-                errors.append(f"LOG.md: PR #{pr_num} row is detached from the table (preceded by a blank or non-table line)")
+            if not is_attached_to_table(contrib_lines, row_idx, base_line_set("LOG.md")):
+                errors.append(f"LOG.md: PR #{pr_num} row is detached from the table (not connected to a GFM header/separator or base table)")
 
-    # 3. SOURCES.md (match Owner and PR column 2 only inside ## Use log, require 4 columns & table continuity)
+    # 3. SOURCES.md (match Owner and PR column 2 only inside ## Use log, require 4 columns & table attachment)
     src_path = root / "SOURCES.md"
     if not src_path.exists():
         errors.append("SOURCES.md missing")
@@ -459,44 +494,41 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
             row_idx, row_cols = src_rows[0]
             if len(row_cols) != 4:
                 errors.append(f"SOURCES.md: PR #{pr_num} row has {len(row_cols)} columns (expected 4)")
-            if row_idx == 0 or not use_log_lines[row_idx - 1].strip().startswith("|"):
-                errors.append(f"SOURCES.md: PR #{pr_num} row is detached from the table (preceded by a blank or non-table line)")
+            if not is_attached_to_table(use_log_lines, row_idx, base_line_set("SOURCES.md")):
+                errors.append(f"SOURCES.md: PR #{pr_num} row is detached from the table (not connected to a GFM header/separator or base table)")
 
     # 4. If base is supplied, check branch-changed non-ledger Markdown files for broken local links
-    #    and check theories/failed/README.md row column count & table continuity if modified
-    if base:
-        mb = run_git(root, ["merge-base", base, "HEAD"])
-        if mb.returncode != 0:
-            errors.append(f"could not resolve --base ref '{base}': {mb.stderr.strip()}")
+    #    and check theories/failed/README.md row column count & table attachment if modified
+    if merge_base:
+        diff = run_git(root, ["diff", "--name-only", merge_base, "HEAD"])
+        if diff.returncode != 0:
+            errors.append(f"git diff against '{base}' failed: {diff.stderr.strip()}")
         else:
-            diff = run_git(root, ["diff", "--name-only", mb.stdout.strip(), "HEAD"])
-            if diff.returncode != 0:
-                errors.append(f"git diff against '{base}' failed: {diff.stderr.strip()}")
-            else:
-                changed_files = [ln.strip() for ln in diff.stdout.splitlines() if ln.strip()]
-                for rel in changed_files:
-                    if rel == "theories/failed/README.md":
-                        flines = (root / rel).read_text(encoding="utf-8").splitlines()
-                        t_pat = re.compile(rf"\bT-{pr_num}\b")
-                        for fidx, row in enumerate(flines):
-                            if not row.strip().startswith("|") or not (t_pat.search(row) or pr_url in row):
-                                continue
-                            cols = split_markdown_row(row)
-                            if len(cols) != 3:
-                                errors.append(f"theories/failed/README.md: row for PR #{pr_num} has {len(cols)} columns (expected 3)")
-                            if fidx == 0 or not flines[fidx - 1].strip().startswith("|"):
-                                errors.append(f"theories/failed/README.md: PR #{pr_num} row is detached from the table (preceded by a blank or non-table line)")
-                    if rel in SHARED_LEDGERS or not rel.endswith(".md"):
-                        continue
-                    md_path = root / rel
-                    if not md_path.exists():
-                        continue
-                    for target in extract_markdown_targets(md_path.read_text(encoding="utf-8")):
-                        if target.startswith(("http://", "https://", "mailto:")):
+            changed_files = [ln.strip() for ln in diff.stdout.splitlines() if ln.strip()]
+            for rel in changed_files:
+                if rel == "theories/failed/README.md":
+                    flines = (root / rel).read_text(encoding="utf-8").splitlines()
+                    f_base = base_line_set(rel)
+                    t_pat = re.compile(rf"\bT-{pr_num}\b")
+                    for fidx, row in enumerate(flines):
+                        if not row.strip().startswith("|") or not (t_pat.search(row) or pr_url in row):
                             continue
-                        resolved = (md_path.parent / target).resolve()
-                        if not resolved.is_relative_to(root) or not resolved.exists():
-                            errors.append(f"{rel}: broken relative link '{target}'")
+                        cols = split_markdown_row(row)
+                        if len(cols) != 3:
+                            errors.append(f"theories/failed/README.md: row for PR #{pr_num} has {len(cols)} columns (expected 3)")
+                        if not is_attached_to_table(flines, fidx, f_base):
+                            errors.append(f"theories/failed/README.md: PR #{pr_num} row is detached from the table (not connected to a GFM header/separator or base table)")
+                if rel in SHARED_LEDGERS or not rel.endswith(".md"):
+                    continue
+                md_path = root / rel
+                if not md_path.exists():
+                    continue
+                for target in extract_markdown_targets(md_path.read_text(encoding="utf-8")):
+                    if target.startswith(("http://", "https://", "mailto:")):
+                        continue
+                    resolved = (md_path.parent / target).resolve()
+                    if not resolved.is_relative_to(root) or not resolved.exists():
+                        errors.append(f"{rel}: broken relative link '{target}'")
 
     if errors:
         for err in errors:
