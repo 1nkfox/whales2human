@@ -1,3 +1,0 @@
-  as recorded: 652 lines with a steady rhythm, 438 with four tenths steady intervals or more
-  delays shuffled among the clicks: 47 lines with a steady rhythm, 16 with four tenths steady intervals or more
-  10 of 1762 pairs share half of their clicks at a drifting delay, 0 after moving one whale by 13.7 s

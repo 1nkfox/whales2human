@@ -1,8 +1,8 @@
 """Checks made after the review of #1979.
 
     python3 review.py scores held-out.csv files.csv          from the tables, two minutes
-    python3 review.py lines held-out.csv clicks.npz          from the kept clicks, ten minutes: are the lines whales, is a pair one whale and its echo?
-    python3 review.py clicks held-out.csv OUT clicks.npz     makes clicks.npz. OUT: the click tables of buoys.py detect"""
+    python3 review.py echoes held-out.csv whale-clicks.csv          five minutes: the pace of every whale from its clicks, and is a pair one whale and its echo?
+    python3 review.py clicks held-out.csv OUT whale-clicks.csv      makes whale-clicks.csv. OUT: the click tables of buoys.py detect"""
 import csv
 import sys
 from pathlib import Path
@@ -66,47 +66,34 @@ def scores(table, files):
 
 
 def clicks(table, out, to):
-    """The clicks from which whales were built, of every recording with a whale: time in s, delay between the hydrophones in ms"""
-    files, t, y, n = np.unique(Q.read([table])["file"]), [], [], []
-    for f in files:
-        d = np.load(Path(out) / (f + ".npz"))["d"]
-        g = (d[:, 4] < 0.35) & (d[:, 3] > 0.6) & (d[:, 2] > 9)
-        t.append(d[g, 0])
-        y.append(d[g, 1])
-        n.append(g.sum())
-    np.savez_compressed(to, name=files, clicks=np.array(n), time=np.concatenate(t), delay=np.concatenate(y))
-    print(len(files), "recordings,", sum(n), "clicks,", Path(to).stat().st_size // 1000, "kB")
+    """One row for each whale of the table: recording, whale, times of its clicks in ms"""
+    import buoys as B
+    d, rows = Q.read([table]), list(csv.DictReader(open(table)))
+    with open(to, "w") as f:
+        f.write("file,whale,clicks_ms\n")
+        for name in np.unique(d["file"]):
+            x = np.load(Path(out) / (name + ".npz"))["d"].astype(float)
+            g = (x[:, 4] < 0.35) & (x[:, 3] > 0.6) & (x[:, 2] > 9)
+            t = x[g, 0]
+            lines = [t[k[np.r_[True, np.diff(t[k]) > 0.12]]] for k in B.follow(t, x[g, 1])]
+            for q in np.flatnonzero(d["file"] == name):
+                c = next(k for k in lines if abs(k[0] - d["start"][q]) < 0.06 and abs(k[-1] - d["end"][q]) < 0.06 and len(k) == int(rows[q]["clicks"]))
+                f.write(f"{name},{rows[q]['whale']},{' '.join(str(round(v * 1000)) for v in c)}\n")
 
 
-def lines(table, extract):
-    """Two checks of after.py from the kept clicks: whales with the delays shuffled, and pairs that are a whale and its drifting echo"""
+def echoes(table, times):
+    """From the click times: the pace of every whale again, and pairs that are one whale and its drifting echo"""
     import after as A
     import buoys as B
-    z = np.load(extract)
-    cut = np.cumsum(z["clicks"])[:-1]
-    click = dict(zip(z["name"].tolist(), zip(np.split(z["time"].astype(float), cut), np.split(z["delay"].astype(float), cut))))
     d, rows = Q.read([table]), list(csv.DictReader(open(table)))
-    found, share = [], []
-    for t, y in click.values():
-        for m, delay in enumerate((y, np.random.default_rng(1).permutation(y))):
-            for k in B.follow(t, delay):
-                k = k[np.r_[True, np.diff(t[k]) > 0.12]]
-                i = B.steady(t[k])
-                if len(i) >= B.LEAST:
-                    found.append((m, len(k), len(i)))
-    found = np.array(found)
-    for m, name in enumerate(("as recorded", "delays shuffled among the clicks")):
-        x = found[found[:, 0] == m]
-        print(f"  {name}: {len(x)} lines with a steady rhythm, {(x[:, 2] >= 0.4 * x[:, 1]).sum()} with four tenths steady intervals or more")
+    when = {(r["file"], r["whale"]): np.array(r["clicks_ms"].split(), float) / 1000 for r in csv.DictReader(open(times))}
+    t = [when[r["file"], r["whale"]] for r in rows]
+    again = np.array([np.median(B.steady(x)) for x in t])
+    print(f"  {len(t)} whales, {sum(map(len, t))} clicks. Largest difference from the pace in the table {1000 * np.max(abs(again - d['pace'])):.1f} ms")
     p = Q.pairs(d)
-    for i, j in p:
-        t, y = click[d["file"][i]]
-        all_lines = [k[np.r_[True, np.diff(t[k]) > 0.12]] for k in B.follow(t, y)]
-        a, b = (t[next(k for k in all_lines if abs(t[k[0]] - d["start"][q]) < 0.06 and abs(t[k[-1]] - d["end"][q]) < 0.06 and len(k) == int(rows[q]["clicks"]))] for q in (i, j))
-        share.append([max(A.moving(a, b + m), A.moving(b + m, a)) for m in (0, 13.7)])
-    share = np.array(share)
+    share = np.array([[max(A.moving(t[i], t[j] + m), A.moving(t[j] + m, t[i])) for m in (0, 13.7)] for i, j in p])
     print(f"  {(share[:, 0] >= 0.5).sum()} of {len(p)} pairs share half of their clicks at a drifting delay, {(share[:, 1] >= 0.5).sum()} after moving one whale by 13.7 s")
 
 
 if __name__ == "__main__":
-    dict(scores=scores, clicks=clicks, lines=lines)[sys.argv[1]](*sys.argv[2:])
+    dict(scores=scores, clicks=clicks, echoes=echoes)[sys.argv[1]](*sys.argv[2:])

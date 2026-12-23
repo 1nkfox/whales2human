@@ -13095,10 +13095,10 @@ python3 score.py development.csv
 python3 score.py held-out.csv
 python3 figure.py held-out.csv pacific-pace.png
 python3 review.py scores held-out.csv files.csv
-python3 review.py lines held-out.csv clicks.npz
+python3 review.py echoes held-out.csv whale-clicks.csv
 ```
 
-Expect +0.81 (0.50 to 0.96) and **+0.53 (0.32 to 0.74)** in the line "whales heard together". Outputs: [development](pacific-pace/development.txt), [test](pacific-pace/held-out.txt), [checks made after the score](pacific-pace/after.txt), [after review](pacific-pace/review.txt). The last command takes five minutes and rebuilds the whales from [the kept clicks](pacific-pace/clicks.npz), time and delay only: 652 lines, 47 with shuffled delays, 10 pairs that are a whale and its echo ([output](pacific-pace/review-lines.txt)). Tables: one row per whale and file, [development](pacific-pace/development.csv) and [test](pacific-pace/held-out.csv). [`files.csv`](pacific-pace/files.csv) names every file, its encounter and its part.
+Expect +0.81 (0.50 to 0.96) and **+0.53 (0.32 to 0.74)** in the line "whales heard together". Outputs: [development](pacific-pace/development.txt), [test](pacific-pace/held-out.txt), [checks made after the score](pacific-pace/after.txt), [after review](pacific-pace/review.txt). The last command uses [the clicks of every whale](pacific-pace/whale-clicks.csv) and finds the 10 pairs that are a whale and its echo ([output](pacific-pace/review-echoes.txt)). Only the shuffled delays (47 lines instead of 652) need the audio. Tables: one row per whale and file, [development](pacific-pace/development.csv) and [test](pacific-pace/held-out.csv). [`files.csv`](pacific-pace/files.csv) names every file, its encounter and its part.
 
 **From the audio**, about an hour on four cores, with scipy, soundfile and requests. `D` is a folder outside the repository:
 
