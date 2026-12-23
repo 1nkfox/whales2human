@@ -2016,6 +2016,8 @@ terms above. The rhythm test and clock comparisons are ours.
 
 **Known errors in the v2 files.** `sw14_106b`, `sw14_114b` and `sw14_119b` have the wrong sign on the first axis of one sensor, so their `head` and `Mw` are wrong. `sw16_133b` has an unsteady magnetometer that we cannot repair. Depth and pitch are not affected. [How we know and a repair](discoveries/compass-repair.md) (@abarsegov, 2026-12-22). Not confirmed by the authors.
 
+**Six tags came off at depth and float up for 6 to 45 minutes**, which looks like a slow ascent: `sw14_106a` at 30,625 s, `sw14_114b` at 23,360, `sw14_119a` at 33,440, `sw15_061b` at 26,800, `sw15_078a` at 35,570, `sw15_085a` at 34,230. For `sw14_106a` S19A lists 25 calls of the wearer after that. [Check and a program that cuts them](experiments/tag-off/README.md) (@boris-timofeenko, 2026-12-23). Other tags were not searched. Not confirmed by the authors.
+
 We aligned 10 Hz pressure and orientation measurements with S01. We filtered depth, estimated earlier descent speed and coded future shallow visits. [Dive decisions](experiments/dive-events.csv) are our derived classifications. No original sensor traces are included. The [replay instructions](experiments/README.md#dive-forecasts) identify the files and processing.
 
 [T-37](theories/current/entry-motion.md) uses tag-frame acceleration A, pitch and pressure for the seven selected S01 wearers and adds `sw16_103aprh10.mat` from the same v2 archive, SHA-256 `5a6a8e10032a2e332dacbd10a29df5ffca0023308f6287500fb1381a1717171d`. We computed short-window movement summaries, aligned by file seconds, without redistributing measurements.

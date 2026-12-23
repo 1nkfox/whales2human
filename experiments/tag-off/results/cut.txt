@@ -1,0 +1,97 @@
+== before-speaking/score.py --real
+own calls: 55, tags 17
+   M1 tilt       +3.4 rank points (-4.2 to +11.1)  p 0.3756  dates above zero 7/13  without sw061b +4.3 one-sided p 0.1557
+   M2 slow push  +6.4 rank points (-1.1 to +13.8)  p 0.0986  dates above zero 9/13  without sw061b +7.9 one-sided p 0.0327
+calls of others, guard: 581, tags 16
+   M1 tilt       +0.7 rank points (-1.7 to +3.1)  p 0.5548  dates above zero 3/11  without sw061b +2.9 one-sided p 0.0274
+   M2 slow push  +1.3 rank points (-1.1 to +3.7)  p 0.2663  dates above zero 5/11  without sw061b +3.4 one-sided p 0.0121
+
+== moved-first/score.py --real
+wearer codas credited to two wearers 109 rows
+before another whale's call: starts 124, tags 16, dates 11
+   M1 turning  +2.4 rank points (-2.7 to +7.5)  p 0.3597   dates above zero 8/11   without sw061b +5.1 p 0.0955
+   M2 effort  -11.7 rank points (-16.7 to -6.6)  p 0.0001   dates above zero 2/11   without sw061b -10.5 p 0.0007
+   M3 depth   +18.1 rank points (+13.1 to +23.2)  p 0.0001   dates above zero 11/11   without sw061b +16.9 p 0.0001
+after another whale's call: starts 124, tags 16, dates 11
+   M1 turning  +3.0 rank points (-2.1 to +8.1)  p 0.2399   dates above zero 6/11   without sw061b +5.8 p 0.0528
+   M2 effort   -8.3 rank points (-13.3 to -3.2)  p 0.0016   dates above zero 3/11   without sw061b -4.9 p 0.1021
+   M3 depth   +18.8 rank points (+13.7 to +23.9)  p 0.0001   dates above zero 11/11   without sw061b +20.1 p 0.0001
+before the wearer's own call: starts 71, tags 20, dates 13
+   M1 turning  +0.8 rank points (-6.0 to +7.6)  p 0.8152   dates above zero 6/13   without sw061b -1.5 p 0.6867
+   M2 effort  -10.5 rank points (-17.2 to -3.8)  p 0.0017   dates above zero 3/13   without sw061b -9.2 p 0.0132
+   M3 depth   +17.9 rank points (+11.1 to +24.8)  p 0.0001   dates above zero 11/13   without sw061b +13.1 p 0.0006
+after the wearer's own call: starts 71, tags 20, dates 13
+   M1 turning +11.5 rank points (+4.8 to +18.1)  p 0.0008   dates above zero 11/13   without sw061b +10.7 p 0.0050
+   M2 effort   +4.0 rank points (-2.6 to +10.6)  p 0.2474   dates above zero 7/13   without sw061b +7.1 p 0.0583
+   M3 depth   +18.4 rank points (+11.7 to +25.0)  p 0.0001   dates above zero 10/13   without sw061b +14.6 p 0.0003
+
+== woken/score.py --real
+silent listener  starts 33  +8.0 rank points (-1.8 to +17.7)  p 0.1124  effort x1.27  dates above zero 4/9  without sw061b +13.2 one-sided p 0.0133 (n 23)
+wearer replies   starts 25  +29.3 rank points (+18.1 to +40.5)  p 0.0001  effort x2.10  dates above zero 8/8  without sw061b +31.0 one-sided p 0.0001 (n 19)
+
+== moved-first/deaf.py
+sw078a sw078b no copies
+sw078a hears sw078c: copies   9, offset   +2466.8 s, same gaps             surface   0/ 17  below   9/ 23
+sw078a hears sw078c: copies   9, offset   +2466.8 s, same number of clicks surface   0/ 17  below  16/ 23
+sw078b sw078a no copies
+sw078b sw078c copies on one clock 4 - left out
+sw078c hears sw078a: copies   9, offset   -2466.8 s, same gaps             surface   6/118  below   3/  8
+sw078c hears sw078a: copies   9, offset   -2466.8 s, same number of clicks surface  11/118  below   6/  8
+sw078c sw078b copies on one clock 4 - left out
+sw090a hears sw090b: copies 176, offset   +1449.7 s, same gaps             surface   1/ 42  below 104/141
+sw090a hears sw090b: copies 176, offset   +1449.7 s, same number of clicks surface   4/ 42  below 133/141
+sw090b hears sw090a: copies 176, offset   -1449.7 s, same gaps             surface  11/ 21  below  93/123
+sw090b hears sw090a: copies 176, offset   -1449.7 s, same number of clicks surface  18/ 21  below 119/123
+sw091a hears sw091b: copies  60, offset   +2000.2 s, same gaps             surface   0/ 18  below   1/  1
+sw091a hears sw091b: copies  60, offset   +2000.2 s, same number of clicks surface   0/ 18  below   1/  1
+sw091b hears sw091a: copies  60, offset   -2000.2 s, same gaps             surface   0/ 49  below   1/  1
+sw091b hears sw091a: copies  60, offset   -2000.2 s, same number of clicks surface   0/ 49  below   1/  1
+sw100a sw100b copies on one clock 1 - left out
+sw100b sw100a copies on one clock 1 - left out
+sw106a sw106b no copies
+sw106b sw106a no copies
+sw114a sw114b no copies
+sw114b sw114a no copies
+sw119a hears sw119b: copies  74, offset   +1870.2 s, same gaps             surface   0/  0  below  53/ 73
+sw119a hears sw119b: copies  74, offset   +1870.2 s, same number of clicks surface   0/  0  below  73/ 73
+sw119b hears sw119a: copies  74, offset   -1870.2 s, same gaps             surface   1/  2  below  51/ 71
+sw119b hears sw119a: copies  74, offset   -1870.2 s, same number of clicks surface   1/  2  below  71/ 71
+same gaps: pairs 4, loss at the surface +42 points, shifted +2, excess +39 (+19 to +59), one-sided p 0.0002
+same number of clicks: pairs 4, loss at the surface +58 points, shifted +1, excess +57 (+33 to +83), one-sided p 0.0002
+
+== right-handed/score.py --real
+tags 25, whales 18, rolls over 1769, dives 164, by tag 106a 66, 106b 72, 114a 66, 114b 80, 119a 89, 119b 85, 061a 64, 061b 64, 061c 72, 078a 115, 078b 42, 078c 104, 085a 88, 090a 90, 090b 66, 090c 68, 091a 63, 091b 82, 097a 60, 100a 25, 100b 71, 103a 66, 115a 13, 133a 106, 134a 52
+1. all whales: 62.3% by the positive side, whales over half 16 of 18, two-sided p 0.0001
+2. own side: spread of the tags 9.5 points, dives dealt at random 6.8, p 0.0010
+   by tag, % positive: 106a FRUIT 70 (66), 106b SOURSOP 49 (72), 114a SOPH 65 (66), 114b JOCASTA 40 (80), 119a SALLY 64 (89), 119b TBB 46 (85), 061a ? 62 (64), 061b ATWOOD 62 (64), 061c ? 65 (72), 078a FORK 57 (115), 078b NALGENE 67 (42), 078c TWEAK 50 (104), 085a FORK 60 (88), 090a PINCHY 63 (90), 090b FORK 70 (66), 090c ? 74 (68), 091a TBB 65 (63), 091b SAM 74 (82), 097a TBB 50 (60), 100a LAIUS 60 (25), 100b SOPH 80 (71), 103a UNID 59 (66), 115a ? 62 (13), 133a JOCASTA 67 (106), 134a LAIUS 58 (52)
+   the same whale on two tags (9 pairs): differ by 12.1 points, any two tags 10.5, p 0.7290
+
+== roll-to-look/score.py --real, #1993
+22 tags on 14 dates, 66 hours; on a side 29%, upright 22%, rolling faster than 2 degrees a second 64%
+VOTE 1, share of the turning toward back or belly: 59%, above one half on 22 of 22 tags, one-sided p over dates 0.00006
+VOTE 2, turning seen from above, on a side against upright: x1.29, above one on 18 of 22 tags, one-sided p over dates 0.00012
+   turning up and down, on a side against upright: x0.85, below one on 17 of 22, one-sided p for smaller 0.04993
+   on a side, net turning to one hand as a share of all turning seen from above: +32%
+
+== scan-or-gaze/score.py --real, #1990
+18 tags on 13 dates, 739 windows; speed 1.55 m/s, scatter within dives 24%, trust of the speed 0.92
+turning sideways on the gap -0.44 (-0.87 to -0.10); on the speed as measured -0.21 (-0.37 to -0.06)
+THE VOTE, error of the speed allowed for: -0.23 (95% over dates -0.41 to -0.07) -> not the speed: no gaze, no curved path; above zero on 4 of 18 tags
+   14_106a -0.05 (41), 14_114a +0.07 (32), 14_119a -0.34 (72), 15_061b -0.12 (33), 15_078a -0.96 (63), 15_078b -0.41 (36), 15_078c -0.51 (29), 15_085a -0.16 (27), 15_090a +0.21 (52), 15_090c -0.78 (28), 15_091a -0.04 (47), 15_091b -0.17 (35), 15_097a -0.48 (63), 15_100b -0.13 (40), 16_103a -0.47 (27), 16_133a +0.12 (33), 16_134a -0.24 (30), 15_061c +0.31 (51)
+
+== belly-up/rolled.py, #1908
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/047649814472/scratchpad/wt/unlisted-tags/experiments/tag-off/replay.py", line 44, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "experiments/belly-up/rolled.py", line 17, in <module>
+    D, fit, moved = g["load"](), g["fit"], g["moved"]
+                    ~~~~~~~~~^^
+  File "score.py", line 21, in load
+    out = {}
+    
+KeyError: 'sw16_134ad'
+
