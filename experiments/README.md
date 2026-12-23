@@ -81,6 +81,17 @@ Expect [the season counts](gulf-codas-minutes.csv), [the hours](gulf-codas-hours
 | [gulf-codas-second.csv](gulf-codas-second.csv) | the 740 cards of the second look | what it shows, call, and how many of its two judges said yes |
 | [gulf-codas-7july.csv](gulf-codas-7july.csv) | the development day | as the table |
 
+## T-1905 · Can an intervening direction help predict the rhythm of a returning direction off Hawaii?
+
+[Result and input versions](../theories/current/island-returns.md) · [Plan](island-returns/plan.md) · [Analysis](island-returns/run.py) · [Check](island-returns/check.py)
+
+Only six returns on three dates qualified against 30 required on four. One survived both delay shifts, while leaving echoes in gave seven returns. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/island-returns/run.py experiments/near-join-calls.csv
+python3 -I experiments/island-returns/check.py experiments/near-join-calls.csv
+```
+
 ## Dive floor
 
 [T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).
@@ -100,6 +111,18 @@ Expect nominal MAEs 126.45, 125.20 and 125.45 m (prior, recent,
 earlier). The final attribution check retains 18 dives (142.58, 140.99,
 141.25 m). The second script prints comparisons, dives and differing classes
 by group (15 13 2, 1 1 0, 5 5 0). No manual event selection.
+
+## T-1904 · Is there a pitch peak at an empty beat in Azores sonar?
+
+[Result and input versions](../theories/current/azores-beat.md) · [Plan](azores-beat/plan.md) · [Analysis](azores-beat/run.py) · [Check](azores-beat/check.py)
+
+Pitch peaked in 1 of 4 Azores double intervals versus 3 controls, opposite to 18 versus 14 in 54 Dominica pairs. One independent encounter falls short of the six required and lacks three-axis acceleration. See the report for inputs and expected counts.
+
+```sh
+python3 -IB experiments/azores-beat/run.py "$D" "$D/S-AZORES-ECHO"
+python3 -IB experiments/azores-beat/check.py "$D" "$D/S-AZORES-ECHO"
+python3 -IB experiments/azores-beat/extra.py "$D/S-AZORES-ECHO"
+```
 
 ## T-1712 Vertical course
 
@@ -203,6 +226,21 @@ with waveform support. Inputs are checked against [launch](inputs.sha256),
 [later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
 and [audio](may-audio.sha256) hashes.
 
+## T-1903 · Does a tenth of a second still matter to dip on other tags?
+
+[Result and input versions](../theories/current/northeast-dip.md) · [Plan](northeast-dip/plan.md) · [Analysis](northeast-dip/run.py) · [Check](northeast-dip/check.py)
+
+On eight Pacific killer whale dates at ≥5 m, recorded dip beat both ±0.1 s shifts on 7/8 and both ±0.5 s shifts on 8/8. Only one date met the original ≥100 m rule. See the report for inputs and expected counts.
+
+```sh
+for tag in 09_237c 09_245b 10_261a 10_265a 11_224b 11_244b 11_248a 14_264m
+do
+  f="oo${tag}prh50.mat"
+  python3 -IB experiments/northeast-dip/run.py "$f" "$D/S1850K/$f"
+done | python3 -IB experiments/northeast-dip/extra.py
+python3 -IB experiments/northeast-dip/run.py sw16_134aprh13.mat "$D/S06/sw16_134aprh13.mat"
+```
+
 ## T-1809
 
 [Within-rhythm compression](../theories/failed/five-brackets.md) · [Plan and tag list](five-brackets/plan.md)
@@ -228,6 +266,17 @@ timing flag. Brackets list P lines in A duration order, shape and
 raw contrast. The check starts from issued P/A lines, reconstructs
 returns and brackets, uses the reported probabilities and solves the
 calibrated limits independently. No manual matching.
+
+## T-1902 · Do later recordings show the same bias toward the first of two close clicks?
+
+[Result and input versions](../theories/current/pulse-rivals.md) · [Plan](pulse-rivals/plan.md) · [Analysis](pulse-rivals/run.py) · [Check](pulse-rivals/check.py)
+
+The forward waveform search matched neither end in all six pairs from one day. In 65,536 later systematic records from 34 dates, even the shortest positive gap was 25.083 ms, outside the 2–10 ms test. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/pulse-rivals/run.py "$S04" "$IPI"
+python3 -I experiments/pulse-rivals/check.py "$S04" "$IPI"
+```
 
 ## Where click three falls
 
@@ -315,9 +364,31 @@ dates, affected rows and both controls. Add `--cases` for all S19A
 rows B, B0, A1 and A0 (header 1) and both errors. Omit `--dialogues`
 and its argument to run the original comparison alone.
 
+## T-1901 · Does worksheet order also suppress changes of label outside the retagged catalogue?
+
+[Result and input versions](../theories/failed/export-runs.md) · [Plan](export-runs/plan.md) · [Analysis](export-runs/run.py) · [Check](export-runs/check.py)
+
+In May 2018 start order gave 272 changes in 389 steps against 260 in worksheet order. Across qualifying birth segments in July 2023 both orders gave 72 changes in 239 steps. Both losses were under ten percentage points. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/export-runs/run.py "$S04" "$BIRTH"
+python3 -I experiments/export-runs/check.py "$S04" "$BIRTH"
+```
+
 ## T02 · Period changes
 
 [Plan](period-change/plan.md) · [Replay](../theories/failed/period-change.md#replay). Expect 378 matched histories and 65 May histories. [Review checks](period-change/review.py) enumerate the paired date bootstrap.
+
+## T-1899 · Do different coda types rank recordings by speed alike in Dominica?
+
+[Result and input versions](../theories/current/dominica-tempo.md) · [Plan](dominica-tempo/plan.md) · [Analysis](dominica-tempo/run.py) · [Check](dominica-tempo/check.py)
+
+On 29 eligible Dominica dates, ranking agreed for 58.90% of date-balanced comparisons versus 50% and 57.48% across click counts. Both pass the original thresholds, though the date resampling ranges include 50%. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/dominica-tempo/run.py "$D/S82R/Results.xlsx"
+python3 -I experiments/dominica-tempo/check.py "$D/S82R/Results.xlsx"
+```
 
 ## W04 with one endpoint missing
 
@@ -351,6 +422,17 @@ python3 -I experiments/floor-dip/check.py "$S04"
 ## T02 · Personal cycle
 
 [Plan](personal-cycle/plan.md) · [Replay](../theories/failed/personal-cycle.md#replay). Expect 26 autonomy cells, 209 returns, 23 memory cells and 84 eligible fixed-fit updates.
+
+## T-1898 · Does the uneven opening forecast survive six later dates?
+
+[Result and input versions](../theories/failed/later-returns.md) · [Plan](later-returns/plan.md) · [Analysis](later-returns/run.py) · [Check](later-returns/check.py)
+
+Across 30 returns on five later dates the update reduced absolute error by 9.34% versus two-opening history but increased it by 0.15% versus emphasizing the latest opening. The rule required a 5% reduction against both. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/later-returns/run.py "$D"
+python3 -I experiments/later-returns/check.py "$D"
+```
 
 ## Second Gulf receiver
 
@@ -1500,6 +1582,17 @@ The [newborn contact](#newborn-contact) and [call endings](#call-endings) reader
 
 To run the offline tests with synthetic inputs, use `python3 -I experiments/test_inputs.py`.
 
+## T-1891 · Does an outside opening forecast movement along a single axis?
+
+[Result and input versions](../theories/failed/motion-axis.md) · [Plan](motion-axis/plan.md) · [Analysis](motion-axis/run.py) · [Check](motion-axis/check.py)
+
+Across 296 matched pairs, predicting a 0.05 increase in concentration raised mean squared error from 0.02883 to 0.03312. All 11 dates favored zero change in the contrast. Use the external paths in the report.
+
+```sh
+python3 -IB experiments/motion-axis/run.py "$D"
+python3 -IB experiments/motion-axis/check.py "$D"
+```
+
 ## T-998 Which closing gaps have a local peer?
 
 [Plan](closing-support/plan.md) · [Reproduction](closing-support/) · [Results](../theories/current/closing-support.md)
@@ -1531,6 +1624,18 @@ The unjoined baseline must match W01: Dominica **71/74**, **52/54 vs 32.67**, O�
 
 For S05, `SegmentWhale` is an **overlap index**, not a proven caller; any-voice joining is a sensitivity control, and a recurring number does not establish continuity of caller. The independent checker reproduces the full report, including coverage, short-call, planted-cut, hit-to-miss, deletion, sweep and verdict logic, without importing either project module. The [results record](moved-boundary-results.md#review-comparison) includes both implementations’ counts, all 18 changed cases and all 24 date/recording omissions with omitted-forecast counts. These are calculation checks on reused encounters, not independent biological replication or uncertainty intervals.
 
+## T-1892 · Do the decimals of a click depth give away the lookup rule?
+
+[Result and input versions](../theories/failed/pressure-decimals.md) · [Plan](pressure-decimals/plan.md) · [Analysis](pressure-decimals/run.py) · [Check](pressure-decimals/check.py)
+
+Interpolation matched zero of 461,842 click depths to a micrometre. The previous sample and interpolation one sample earlier each matched one row, nearest rounding none. Use the external paths in the report.
+
+```sh
+python3 -IB experiments/pressure-decimals/run.py "$D"
+python3 -IB experiments/pressure-decimals/check.py "$D"
+python3 -IB experiments/pressure-decimals/extra.py "$D"
+```
+
 ## Blind endings (T03)
 
 [Plan](blind-endings-plan.md) · [Result](../theories/current/post-ending-audio.md) · [PR #619](https://github.com/DenisSergeevitch/whales2human/pull/619). Looks for same-call clicks in the half second of [WhAM](../SOURCES.md#s07-wham-clips) audio after each annotated coda end, blind to whether the call is a W01 forecast. Put the 1,501 WAVs from revision `a2e5d6dd` in `$D/S07` as `1.wav` … `1501.wav`. The script checks the T-133 inventory digest and reuses `window_check.py` for duplicate groups and `closing.py` for W01. Use Python 3.11+ with NumPy and SciPy. It runs in about 30 s.
@@ -1561,6 +1666,17 @@ One event can appear on multiple tags. W01 keeps the first view of equal-length 
 
 
 Check the [source overlap table](../SOURCES.md#which-recordings-overlap) for shared events across archives, partial dates and the limits of the launch list. When linking a wearer to movement, check the tag and time window. For example, [dive.py](dive.py) stops 30 seconds before a suspected release flag when one is available. That pressure cutoff alone cannot establish when a tag detached.
+## T-1893 · Does rapid tag motion coincide with disagreement on coda vowels?
+
+[Result and input versions](../theories/failed/vowel-shake.md) · [Plan](vowel-shake/plan.md) · [Analysis](vowel-shake/run.py) · [Check](vowel-shake/check.py)
+
+Among 317 pairs, the human and automatic labels disagreed on 13 higher-motion and 14 lower-motion calls. The equal-group difference was −1.85 percentage points. Use the external paths in the report.
+
+```sh
+python3 -IB experiments/vowel-shake/run.py "$D"
+python3 -IB experiments/vowel-shake/check.py "$D"
+```
+
 ## Next-role forecast
 
 [T02](../theories/failed/next-role.md) uses the same [S01](../SOURCES.md#s01-dominica-dialogues) CSV and the seven development dates described above. The six later dates remain excluded. The [frozen plan](next-role-plan.md) defines the cue, four-second horizon, history features, date-wise logistic scoring, deletion sensitivity and cyclic rotation control.
@@ -44054,3 +44170,22 @@ null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
 beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
+
+## Delaware braking
+
+[T-1896 result](../theories/failed/delaware-braking.md) · [plan](delaware-braking/plan.md)
+· [full output](delaware-braking/output.txt) · [archive queries](delaware-braking/archives.md). Obtain the unchanged clall.txt
+from [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+via the [supplement link](../SOURCES.md#s300t-time-and-depth-at-clicks).
+Set CLALL to its path outside the checkout. Standard library only.
+
+```sh
+python3 -I experiments/delaware-braking/score.py "$CLALL"
+python3 -I experiments/delaware-braking/check.py "$CLALL"
+```
+
+The first verifies SHA-256 and replays every clock and control.
+The second independently buckets the same input and checks the missing
+outcome bound. Expect 42 and 151 scored ticks, updated MAE 1.177494 and
+2.216121 versus shared 0.982015 and 1.873233 m. Minimum excess including
+all missing ticks is 0.117237 and 0.126001 m. No manual decisions in scoring.
