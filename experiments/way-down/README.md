@@ -12,7 +12,8 @@ python3 -I $E/company.py S19A.csv S06 S06_NEW         # calls of others, dives a
 python3 -I $E/fast_opening.py S19A.csv S06 S06_NEW    # the fast start of W02 and the types
 python3 -I $E/opener.py S19A.csv S06 S06_NEW          # does 5R1 open exchanges
 python3 -I $E/steep.py S19A.csv S06 S06_NEW           # steep or gentle sinking
+python3 -I $E/by_whale.py S19A.csv S06 S06_NEW        # after review: the two contrasts whale by whale
 python3 -I $E/figure.py S19A.csv S06 S06_NEW calls.png
 ```
 
-Expect 96% of 201 calls of 5R1 on the way down, and between 60 and 250 m 55% of the calls going down and none of 91 going up.
+Expect 98% of 196 calls of 5R1 on the way down, and between 60 and 250 m 55% of the calls going down and none of 91 going up.
