@@ -8,7 +8,7 @@
 
 ## Why ask
 
-The head of a sperm whale is the most lopsided among animals its size. The one blowhole sits on the left, and the right nasal passage is given over to sound. On the hunt the whale often lies on its side or back: below 100 m these 25 spent 23% of the time upside down. [Fais and colleagues 2016](https://doi.org/10.1038/srep28562) studied this roll and asked whether the whale does it to see. They used the size of the angle without its sign, so the side was left open. Others have a side. Blue whales roll to the right in two cases of three ([Friedlaender and colleagues 2017](https://doi.org/10.1016/j.cub.2017.10.023)). Bottlenose dolphins off Bimini put the right side down in 99% of their turns to the sand ([Kaplan and colleagues 2019](https://doi.org/10.1098/rsos.190929)). Risso's dolphins, which dive deep for squid as sperm whales do, begin their spinning dives to the right, always ([Visser and colleagues 2021](https://doi.org/10.1098/rsos.202320)). **So a preferred side is nothing new among whales. That the sperm whale has one, and that it is the left, is.**
+The head of a sperm whale is the most lopsided among animals its size. The one blowhole sits on the left, and the right nasal passage is given over to sound. On the hunt the whale often lies on its side or back: below 100 m these 25 spent 23% of the time upside down. [Fais and colleagues 2016](https://doi.org/10.1038/srep28562) studied this roll and asked whether the whale does it to see. They used the size of the angle without its sign, so the side was left open. Others have a side. In their common quarter roll 66% of blue whales go to the right, but in full rolls of 360 degrees 73% of them go to the **left** ([Friedlaender and colleagues 2017](https://doi.org/10.1016/j.cub.2017.10.023)). Bottlenose dolphins off Bimini put the right side down in 99% of their turns to the sand ([Kaplan and colleagues 2019](https://doi.org/10.1098/rsos.190929)). Risso's dolphins, which dive deep for squid as sperm whales do, begin their spinning dives to the right, always ([Visser and colleagues 2021](https://doi.org/10.1098/rsos.202320)). **So a preferred side is nothing new among whales. That the sperm whale has one, and that it is the left, is.**
 
 ## The planned test
 
@@ -54,7 +54,7 @@ A list of buzzes for these tags would settle it.
 
 ## Does it unwind? No
 
-Turns pile up to the left through a dive, about one more in every 18 minutes than to the right. A [fourth plan](../../experiments/right-handed/plan-4.md), frozen in [028b9e0](https://github.com/boris-timofeenko/whales2human/commit/028b9e0fc1495870c9609cffdfbcbf7d3d00bc61), asked if a roll by one side makes the next by the other side more likely, as in a swimmer who feels the turns.
+Turns pile up to the left through a dive, about one more in every 19 minutes than to the right. A [fourth plan](../../experiments/right-handed/plan-4.md), frozen in [028b9e0](https://github.com/boris-timofeenko/whales2human/commit/028b9e0fc1495870c9609cffdfbcbf7d3d00bc61), asked if a roll by one side makes the next by the other side more likely, as in a swimmer who feels the turns.
 
 **It does not. If anything the whale runs on:** 56.6% of 1,605 next rolls go by the same side, 53.7% by chance (p = .013). The effect is small, and part of it may be that whole dives lean to one side: with the sides dealt within each dive it is 56.6 against 54.7% (p = .08), and by whale +3.0 points (12 of 18, p = .13). A second program that adds up all turning in blocks of three minutes finds the same sign (r = .07, p < .001). An unwinding of 5 points would have been found in 96% of made-up sets.
 
@@ -62,6 +62,7 @@ Turns pile up to the left through a dive, about one more in every 18 minutes tha
 
 - **The hunt has a handedness.** After going over the left side the whale mostly goes on round, 70% of the time, and comes up by the right one. After the right side it does so in 59%. So hunting whales screw through the water, counterclockwise as seen from behind.
 - **The lopsided head** is the first thing to think of. A beam that points a little to one side, or a jaw that closes better on one side, would favor one way round. We have no test of that.
+- **Blue whales do the same in their full rolls,** though they have another head and another prey. Friedlaender and colleagues suggest that a whale which rolls left keeps the prey in view of the right eye. At the depths where sperm whales hunt there is little to see, so for them this would have to be another sense.
 - **Risso's dolphins turn the other way,** and their heads are lopsided too. So a lopsided head alone does not say which way.
 - **It is not a matter of the catch alone.** Away from breaks in the clicks the left side leads as well, 60% (14 of 17 whales, p = .004) and 64.5% in the second program.
 
