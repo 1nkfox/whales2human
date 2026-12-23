@@ -1,8 +1,8 @@
-# T-NNNN · Do sperm whales spin to the left on the way down and up?
+# T-1845 · Do sperm whales spin to the left on the way down and up?
 
 **No side is shown there.** Hunting sperm whales roll onto their back by the left side in 62% of cases ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). On the steep way down the same whales also turn about their long axis, nearly three turns in a dive, but to the left in only 52% of 139 ways (95% from 39 to 64%). On the way up it is 52% of 125. So by the plan the left side belongs to the hunt and not to every turn of the body.
 
-2026-12-23 · planned prediction failed · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/corkscrew/plan.md) in [e98a82e](https://github.com/boris-timofeenko/whales2human/commit/e98a82e9210e10691f8c296f6986dc1ec3d9c27c), before the direction of any spin was looked at · [Output](../../experiments/corkscrew/results/)
+2026-12-23 · planned prediction failed · @boris-timofeenko · [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845) · [Plan](../../experiments/corkscrew/plan.md) in [e98a82e](https://github.com/boris-timofeenko/whales2human/commit/e98a82e9210e10691f8c296f6986dc1ec3d9c27c), before the direction of any spin was looked at · [Output](../../experiments/corkscrew/results/)
 
 ## Why ask
 
