@@ -44534,3 +44534,17 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+
+
+## T-1663 follow-up · Unit-held versus date-held type recovery
+
+[Result](../theories/failed/unit-date-transfer.md) · [Plan](dominica-unit-date-transfer/plan.md) · [Scorer](dominica-unit-date-transfer/score.py) · [Independent check](dominica-unit-date-transfer/check.py)
+
+Across 3,197 eligible five-click S01 codas in 82 unit/date cells, date-balanced macro type-recovery accuracy was 98.7825% for date-held and 98.8372% for unit-held training (paired difference −0.0547 percentage points; 95% date bootstrap −0.8496 to +0.5137 points). No same-unit advantage was demonstrated; this is not evidence of equivalence. All five classes were supported in all folds. This is exploratory catalogue-label recovery, not independent validation or population transfer.
+
+```text
+python -I experiments/dominica-unit-date-transfer/score.py ../private/DominicaCodas.csv
+python -I experiments/dominica-unit-date-transfer/check.py ../private/DominicaCodas.csv
+```
+
+`date_scores.csv`, `unit_scores.csv`, and `summary.json` contain aggregate results only. S01's separate table license is unclear; no source rows are redistributed.
