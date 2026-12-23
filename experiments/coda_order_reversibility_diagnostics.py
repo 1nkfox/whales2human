@@ -15,6 +15,9 @@ from pre-registered primary outcomes:
       S28V 2018-2020, and S03.
   D5. Exact single-whale vs cross-whale decomposition of A-B-A triples inside
       S19A All-pooled sequences (`strict_no_pm1`, `COUNT no_repeat`, `RHYTHM_DET`).
+  D6. Audit of all 13 days dropped by the `down/shuf < 0.50` repetition-sensitive
+      screen (n_down vs n_up counts) and Primary Test 1 & Test 2b sensitivity
+      restoring the 12 unsorted days (dropping only BAL 2005-07-22) and all 13 days.
 """
 
 from __future__ import annotations
@@ -695,6 +698,230 @@ def run_d5_s19a_pooled_triple_origin(s19a_path: Path) -> None:
         )
 
 
+def _load_unfiltered_candidates(paths: dict[str, Path]) -> tuple[list[dict], list[dict], list[dict]]:
+    """Load all >=20-coda candidate day sequences for S782M, S28V 2018-2020, and S03 WITHOUT down/shuf exclusion."""
+    # 1. S782M
+    s782m_by_day: dict[tuple, list[dict]] = defaultdict(list)
+    with paths["S782M/mediterranean_codas.csv"].open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            if r.get("codacontam") != "clean":
+                continue
+            try:
+                n = int(float(r["nclicks"]))
+                cnum = int(float(r["codanum"]))
+            except (ValueError, TypeError):
+                continue
+            if n < 3:
+                continue
+            gaps = primary._extract_ici_gaps(r, n, prefix="ICI")
+            if gaps is None:
+                continue
+            key = (str(r["loc"]).strip(), str(r["date"]).strip())
+            s782m_by_day[key].append(
+                dict(order=cnum, day=key, n_clicks=n, rhythm=primary.rhythm_det_symbol(n, gaps))
+            )
+    s782m_all = []
+    for key in sorted(s782m_by_day):
+        codas = sorted(s782m_by_day[key], key=lambda x: x["order"])
+        if len(codas) >= primary.MIN_RAW:
+            s782m_all.append(
+                dict(
+                    seq_id=key,
+                    day=key,
+                    COUNT=[c["n_clicks"] for c in codas],
+                    RHYTHM_DET=[c["rhythm"] for c in codas],
+                )
+            )
+
+    # 2. S28V 2018-2020
+    s28v_by_day: dict[tuple, list[dict]] = defaultdict(list)
+    for row_idx, r in enumerate(primary._read_xlsx_sheet(paths["S28V/rsos211737_si_002.xlsx"], "FULL"), 2):
+        y_s, m_s, d_s, n_s = (
+            r.get("Year", "").strip(),
+            r.get("Month", "").strip(),
+            r.get("Day", "").strip(),
+            r.get("NumClicks", "").strip(),
+        )
+        if not (y_s and m_s and d_s and n_s):
+            continue
+        try:
+            yr, mo, dy, n = int(float(y_s)), int(float(m_s)), int(float(d_s)), int(float(n_s))
+        except ValueError:
+            continue
+        if not (2018 <= yr <= 2020) or n < 3:
+            continue
+        gaps = primary._extract_ici_gaps(r, n, prefix="ICI")
+        if gaps is None:
+            continue
+        loc = r.get("LocName", "").strip() or "no_place"
+        dt = f"{yr:04d}-{mo:02d}-{dy:02d}"
+        key = (loc, dt)
+        s28v_by_day[key].append(
+            dict(order=row_idx, day=key, n_clicks=n, rhythm=primary.rhythm_det_symbol(n, gaps))
+        )
+    s28v_all = []
+    for key in sorted(s28v_by_day):
+        codas = s28v_by_day[key]
+        if len(codas) >= primary.MIN_RAW:
+            s28v_all.append(
+                dict(
+                    seq_id=key,
+                    day=key,
+                    COUNT=[c["n_clicks"] for c in codas],
+                    RHYTHM_DET=[c["rhythm"] for c in codas],
+                )
+            )
+
+    # 3. S03
+    s03_by_day: dict[tuple, list[dict]] = defaultdict(list)
+    with paths["S03/codasp.galapagos.20260423.csv"].open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        ici_cols = sorted(
+            [c for c in (reader.fieldnames or []) if c.startswith("ICI") and c[3:].isdigit()],
+            key=lambda c: int(c[3:]),
+        )
+        for row_idx, r in enumerate(reader, 2):
+            day_str = str(r.get("date", "")).strip()
+            if not day_str:
+                continue
+            gaps = []
+            for c in ici_cols:
+                v = r.get(c, "")
+                if v is None or str(v).strip() in ("", "NA", "0", "0.0"):
+                    continue
+                g = float(v)
+                if math.isfinite(g) and g > 0.0:
+                    gaps.append(g)
+            n = len(gaps) + 1
+            if n < 3:
+                continue
+            strict_gaps = primary._extract_ici_gaps(r, n, prefix="ICI")
+            if strict_gaps is None:
+                continue
+            pref, cnum = primary._num_suffix(r.get("codanum", str(row_idx)))
+            s03_by_day[(day_str, pref)].append(
+                dict(order=(cnum, row_idx), day=day_str, n_clicks=n, rhythm=primary.rhythm_det_symbol(n, strict_gaps))
+            )
+    s03_all = []
+    for key in sorted(s03_by_day):
+        codas = sorted(s03_by_day[key], key=lambda x: x["order"])
+        if len(codas) >= primary.MIN_RAW:
+            s03_all.append(
+                dict(
+                    seq_id=key,
+                    day=codas[0]["day"],
+                    COUNT=[c["n_clicks"] for c in codas],
+                    RHYTHM_DET=[c["rhythm"] for c in codas],
+                )
+            )
+    return s782m_all, s28v_all, s03_all
+
+
+def run_d6_restored_days_sensitivity(
+    paths: dict[str, Path],
+    excl_s782m: list[tuple],
+    excl_s28v: list[tuple],
+    excl_s03: list[tuple],
+) -> None:
+    print("\n================ D6. AUDIT OF 13 DROPPED DAYS & RESTORED-DAYS SENSITIVITY ================")
+    s782m_all, s28v_all, s03_all = _load_unfiltered_candidates(paths)
+
+    dropped_sets = [
+        ("S782M", s782m_all, {k for k, _, _ in excl_s782m}),
+        ("S28V 2018-2020", s28v_all, {k for k, _, _ in excl_s28v}),
+        ("S03 Galápagos", s03_all, {k for k, _, _ in excl_s03}),
+    ]
+
+    print("  Step counts (down vs up vs same) on all 13 days dropped by down/shuf < 0.50:")
+    for cname, recs, dkeys in dropped_sets:
+        for rec in recs:
+            if rec["seq_id"] not in dkeys:
+                continue
+            arr = np.asarray(rec["COUNT"], dtype=np.int64)
+            n = len(arr)
+            n_dn = int(np.sum(arr[1:] < arr[:-1]))
+            n_up = int(np.sum(arr[1:] > arr[:-1]))
+            n_eq = int(np.sum(arr[1:] == arr[:-1]))
+            cnts = Counter(arr.tolist())
+            same_pairs = sum(v * (v - 1) for v in cnts.values())
+            exact_shuf = (n * (n - 1) - same_pairs) / (2.0 * n * (n - 1))
+            r_dn = (n_dn / (n - 1)) / exact_shuf
+            r_up = (n_up / (n - 1)) / exact_shuf
+            dn_share = n_dn / (n_dn + n_up) if (n_dn + n_up) > 0 else float("nan")
+            print(
+                f"    {cname:15s} {str(rec['seq_id']):28s}: n={n:3d} | down={n_dn:2d}, up={n_up:2d}, same={n_eq:3d} "
+                f"| down/(down+up)={dn_share:.3f} | down/shuf={r_dn:.3f}, up/shuf={r_up:.3f}"
+            )
+
+    # Sensitivity A: Restore the 12 unsorted days (drop ONLY BAL 7/22/2005 which has 0 down steps)
+    # Sensitivity B: Restore all 13 days (zero exclusion)
+    for label, drop_bal05 in [
+        ("RESTORE 12 UNSORTED DAYS (drop only BAL 7/22/2005)", True),
+        ("RESTORE ALL 13 DAYS (no down/shuf exclusion)", False),
+    ]:
+        print(f"\n  --- {label} ---")
+        s7_use = [r for r in s782m_all if not (drop_bal05 and r["seq_id"] == ("BAL", "7/22/2005"))]
+        colls = [
+            ("S782M Mediterranean", s7_use, lambda r: _s782m_iso_day(r["day"][1])),
+            ("S28V Caribbean 2018-2020", s28v_all, lambda r: r["day"][1]),
+            ("S03 Galápagos", s03_all, lambda r: r["day"]),
+        ]
+        p1_list = []
+        for idx, (cname, recs, day_fn) in enumerate(colls):
+            res = primary.evaluate_order(
+                recs, "COUNT", "strict_no_pm1", block=primary.BLOCK_PRIMARY, n_shuf=primary.N_SHUF, seed=primary.SEED + 600 + idx
+            )
+            p1_list.append((cname, res))
+            print(
+                f"    P1 {cname:24s}: days={res['n_days']:2d}, seqs={res['n_seqs']:2d}, syms={res['n_sym']:3d}, triples={res['n_triples']:3d} | "
+                f"ABA={res['obs_aba']:.4f} vs {res['null_aba']:.4f} (exc={res['aba_excess']:+.4f}, z={res['aba_z']:+.2f}, p={res['p_aba']:.4f}, L1O_min={res['l1o_aba_min']:+.4f}) | "
+                f"LZ_gain={res['lz_gain']:+.4f} (z={res['lz_z']:+.2f}, p={res['p_lz']:.4f}, L1O_min={res['l1o_lz_min']:+.4f}) | "
+                f"H2_gain={res['bi_gain']:+.4f} (p={res['p_bi']:.4f})"
+            )
+
+        # Equal-collection pool across all 3 collections
+        obs_aba_pool = float(np.mean([r["obs_aba"] for _, r in p1_list]))
+        null_aba_pool = np.mean([r["null_aba_draws"] for _, r in p1_list], axis=0)
+        exc_aba_pool = obs_aba_pool - float(null_aba_pool.mean())
+        p_aba_pool = (1 + int(np.sum(null_aba_pool >= obs_aba_pool - 1e-12))) / (primary.N_SHUF + 1)
+
+        obs_lz_pool = float(np.mean([r["obs_lz"] for _, r in p1_list]))
+        null_lz_pool = np.mean([r["null_lz_draws"] for _, r in p1_list], axis=0)
+        gain_lz_pool = float(null_lz_pool.mean()) - obs_lz_pool
+        p_lz_pool = (1 + int(np.sum(null_lz_pool <= obs_lz_pool + 1e-12))) / (primary.N_SHUF + 1)
+
+        indiv_pass = sum(
+            1
+            for _, r in p1_list
+            if r["aba_excess"] > 0 and r["lz_gain"] > 0 and r["p_aba"] <= 0.025 and r["p_lz"] <= 0.025
+        )
+        all_l1o = all(r["l1o_aba_min"] > 0 and r["l1o_lz_min"] > 0 for _, r in p1_list)
+        if exc_aba_pool > 0 and p_aba_pool <= 0.01 and gain_lz_pool > 0 and p_lz_pool <= 0.01 and indiv_pass >= 2 and all_l1o:
+            verdict = "Reversible order holds"
+        elif (exc_aba_pool <= 0 and gain_lz_pool <= 0) or all(r["p_aba"] > 0.05 and r["p_lz"] > 0.05 for _, r in p1_list):
+            verdict = "Order fails"
+        else:
+            verdict = "Inconclusive"
+        print(
+            f"    P1 EQUAL-COLLECTION POOL    : ABA_exc={exc_aba_pool:+.4f} (p={p_aba_pool:.4f}) | "
+            f"LZ_gain={gain_lz_pool:+.4f} (p={p_lz_pool:.4f}) | indiv_pass={indiv_pass}/3 | Verdict={verdict}"
+        )
+
+        # Primary Test 2b direction checks with restored days
+        for idx, (cname, recs, day_fn) in enumerate(colls):
+            dc_nr = primary.evaluate_direction(recs, "COUNT", "no_repeat", seed=primary.SEED + 620 + 3 * idx)
+            dc_st = primary.evaluate_direction(recs, "COUNT", "strict_no_pm1", seed=primary.SEED + 621 + 3 * idx)
+            dr_nr = primary.evaluate_direction(recs, "RHYTHM_DET", "no_repeat", seed=primary.SEED + 622 + 3 * idx)
+            rr_st = raw_reversal_direction_test(
+                [(day_fn(r), r["COUNT"]) for r in recs], mode="strict_no_pm1", n_rev=10000, seed=primary.SEED
+            )
+            print(
+                f"    P2b {cname:23s}: COUNT_nr p={dc_nr['p_dir']:.4f} (d={dc_nr['n_days']}) | "
+                f"COUNT_strict p={dc_st['p_dir']:.4f} (d={dc_st['n_days']}, rawrev p={rr_st['p_rawrev']:.4f}) | "
+                f"RHYTHM_DET p={dr_nr['p_dir']:.4f} (d={dr_nr['n_days']}, L1O_max={dr_nr['l1o_p_range'][1]:.4f} -{dr_nr['most_inf_day']})"
+            )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Post-hoc reproducible diagnostics for T-1852.")
     ap.add_argument("inputs_dir", type=Path, help="Directory with verified pinned archives.")
@@ -703,9 +930,9 @@ def main() -> int:
     paths = primary.verify_all_inputs(args.inputs_dir)
     print("SHA-256 verification passed for all 31 pinned inputs.")
 
-    s782m_day, _, _, _ = primary.load_s782m(paths["S782M/mediterranean_codas.csv"])
-    s28v_18, _, _, _, _ = primary.load_s28v(paths["S28V/rsos211737_si_002.xlsx"])
-    s03_day, _, _ = primary.load_s03(paths["S03/codasp.galapagos.20260423.csv"])
+    s782m_day, _, _, excl_s782m = primary.load_s782m(paths["S782M/mediterranean_codas.csv"])
+    s28v_18, _, _, _, excl_s28v = primary.load_s28v(paths["S28V/rsos211737_si_002.xlsx"])
+    s03_day, _, excl_s03 = primary.load_s03(paths["S03/codasp.galapagos.20260423.csv"])
     s19a_whale, s19a_focal, _, _ = primary.load_s19a(paths["S19A/dswp-2014-2016-retagged-maor-2025.csv"])
 
     run_d1_greedy_pm1_bias(s782m_day, s28v_18, s03_day)
@@ -713,6 +940,7 @@ def main() -> int:
     run_d3_s782m_rhythm_decomp(s782m_day)
     run_d4_empirical_power(s19a_whale, s19a_focal, s782m_day, s28v_18, s03_day)
     run_d5_s19a_pooled_triple_origin(paths["S19A/dswp-2014-2016-retagged-maor-2025.csv"])
+    run_d6_restored_days_sensitivity(paths, excl_s782m, excl_s28v, excl_s03)
     return 0
 
 
