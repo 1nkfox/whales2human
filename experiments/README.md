@@ -45403,3 +45403,27 @@ python -I experiments/identity_near_check.py "$D/pacific_coda_data.csv" "$D/Figu
 ```
 
 Expect **r −0.499, one-sided 0.0409, two-sided 0.0720**, **1.41% near and 1.95% far, one-sided p 0.2167** and **difference −0.422, one-sided 0.0911**. The second program also prints 1.68% and 1.45% with every repertoire counted once, and 26 of 32 types that meet the rule. `--power` finds a halving in 67% of worlds. It takes about three minutes, the rest up to a minute each.
+
+## Tilt after a break in search clicks
+
+[T-429 · #2413](../theories/failed/restart-tilt.md) · [Plan](restart-tilt-plan.md) · [Program](restart_tilt.py)
+
+Use Python 3.11+ with NumPy and SciPy (tested with 3.12.10, 2.5.1 and 1.18.1).
+Keep the original files outside the repository. Set `D` to their parent directory.
+
+1. Obtain `clall.txt` under Related Files in the Marques [S429C supplement](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales).
+   Keep the original bytes. The [reader](pace_transfer.py) checks the SHA-256 and prints counts for other tags it knows. Only the ten below enter this score.
+2. From Jacobs et al. [S06 v2](../SOURCES.md#s06-depth-and-posture) put the ten
+   `prh10.mat` files for sw14_119a/b, sw15_061b/c, sw15_078a/b, sw15_090a/b and
+   sw15_091a/b in `$D/S06`. The program checks the [SHA-256 list](after-tagging/inputs.sha256)
+   for these files.
+
+```sh
+python -I experiments/restart_tilt.py "$D/clall.txt" "$D/S06"
+```
+
+Expect 228, 235, 87, 365 and 312 matched pairs. Equal-date squared error
+on restarts rises from 0.11492038 to 0.12547830. Removing later marks
+preserves 2,454 feature vectors. The stricter copy screen and −1 and +1 s
+clock shifts give 1,101, 1,220 and 1,218 pairs. The program prints the
+largest miss and gain on each date by the seventh mark's source row.
