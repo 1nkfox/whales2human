@@ -85,3 +85,32 @@ the checkout:
 python3 -I experiments/coda_profile_transfer.py "$D/S02/pacific_coda_data.csv"
 python3 -I experiments/coda_profile_transfer_check.py "$D/S02/pacific_coda_data.csv"
 ```
+
+## Post-score clarification, 2026-12-23
+
+The frozen count-only forecast uses the **median of form-cell median slopes
+within each donor date × location × clan context**, then averages locations
+within donor clan-date, donor dates equally within clan and donor clans
+equally. Its equal-date MAE is `.205440`. Two predictor sensitivities keep the
+same target set and outer donor exclusions: averaging the form-cell medians
+inside each donor context gives equal-date MAE `.207110`; pooling all unique
+raw coda slopes at the target count within each donor context (then using the
+same location, date and clan averaging) gives `.212274`. The frozen baseline
+is the context median; these alternatives did not change target eligibility.
+
+The first bootstrap implementation averaged the year-specific date-average
+gains, giving each year equal weight. Since the primary loss weights dates
+equally, the corrected primary interval resamples the 21 target years with
+replacement 10,000 times using Python `random.Random(52052)`. For each draw,
+concatenate all eligible target dates in every sampled year (including
+repeated dates when a year is drawn repeatedly), calculate paired baseline
+minus exact-form loss per date, and average those date gains equally. Sort
+10,000 gains and use zero-based positions 249 and 9749. The earlier equal-year
+bootstrap remains a sensitivity: its count-only gain interval is
+`.083837–.113722`, and its zero gain interval is `.085657–.120275`. The
+corrected equal-date intervals are `.086382–.108274` and `.065354–.115317`.
+This clarification changes neither the frozen forecasts nor target
+eligibility. The main scorer's `--audit PATH`
+option writes one aggregate line per eligible cell with its target slope,
+forecasts and absolute errors. The 3,304-line audit used here is private and
+not included in the repository; it contains no source rows.

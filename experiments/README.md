@@ -44267,15 +44267,22 @@ included. Standard library only, Python 3.11+.
 
 ```sh
 python3 -I experiments/coda_profile_transfer.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/coda_profile_transfer.py --audit "$D/coda-profile-audit.jsonl" "$D/S02/pacific_coda_data.csv"
 python3 -I experiments/coda_profile_transfer_check.py "$D/S02/pacific_coda_data.csv"
 ```
 
 Expect 22,068 retained unique vectors from 24,237 rows, 3,304 eligible target
 cells across 195 dates, 21 years and 7 clans; equal-date MAE 0.109747 for
-exact-form donors, 0.205440 count-only, 0.198527 zero. Both paired whole-year
-bootstrap intervals for baseline-minus-exact gain are above zero. The second
-program independently rebuilds validity, target cells, forecasts, losses and
-intervals; no manual steps.
+exact-form donors, 0.205440 count-only, 0.198527 zero. Equal-date year-bootstrap
+intervals for baseline-minus-exact gain are 0.086382 to 0.108274 against
+count-only and 0.065354 to 0.115317 against zero. Replacing the donor-context
+median with a mean gives count-only MAE 0.207110; pooling unique raw coda
+slopes within donor contexts at that count gives 0.212274. The previous
+equal-year bootstrap intervals were 0.083837 to 0.113722 and 0.085657 to
+0.120275. The audit option writes one aggregate line per target cell to a path
+outside the checkout; it includes errors for every cell and no source rows.
+The second program independently rebuilds validity, target cells, forecasts,
+losses and both bootstrap intervals; no manual steps.
 
 ## S01/S06 audit and NTP rangefinder
 

@@ -124,7 +124,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1784](https://github.com/DenisSergeevitch/whales2human/pull/1784). No discovery changed and the progress bar is unchanged. [Which way sleeping whales face](theories/failed/sleepers-face.md): neither the companion nor the compass is shown.*
 
-*Reviewed 2026-12-23 in [#2018](https://github.com/DenisSergeevitch/whales2human/pull/2018) by @SeiOkami. No discovery changed and the progress bar is unchanged. The [within-coda profile test](theories/current/coda-profile-transfer.md) passes its frozen descriptive comparison in reused S02: exact-form donors predict slope better than count-only and zero. Retrospective `coda_type` labels may encode the same timing, so the result is not independent evidence or biological replication.*
+*Reviewed 2026-12-23 in [#2018](https://github.com/DenisSergeevitch/whales2human/pull/2018) by @SeiOkami. No discovery changed and the progress bar is unchanged. The [within-coda profile test](theories/current/coda-profile-transfer.md) passes its frozen descriptive comparison in reused S02: exact-form donors improve equal-date MAE by .095693 vs the planned count-only median and .088780 vs zero; corrected equal-date-weight year-resampling intervals are above zero. Retrospective `coda_type` labels may encode the same timing, so this is not independent evidence or biological replication.*
 
 2026-12-23 · @weals-theater · [#1886](https://github.com/DenisSergeevitch/whales2human/pull/1886) · No discovery changed. [Sorting by catalogue key reduced 1,215 role changes to 104](theories/current/switch-keys.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 

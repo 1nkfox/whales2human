@@ -26,11 +26,22 @@ Across 3,304 supported date × location × clan × form cells on 195 dates, 21
 years and all seven Pacific clans, the exact-form donor forecast had equal-date
 mean absolute error **0.109747**. The count-only forecast had **0.205440** and
 zero had **0.198527**. The exact-form loss was 46.5% lower than count-only and
-44.7% lower than zero. Paired whole-year bootstrap intervals for the gains
-were 0.083837–0.113722 and 0.085657–0.120275. Exact-form and count-only
-direction agreement were 81.3% and 75.5%. Omitting any one target year, clan
-or date kept both gains positive. This passes the plan's frozen threshold for
+44.7% lower than zero. Paired year-resampling intervals weighted equally by
+sampled target dates were 0.086382–0.108274 and 0.065354–0.115317 for the two
+gains. The earlier equal-year bootstrap sensitivity gave 0.083837–0.113722
+and 0.085657–0.120275. Exact-form and count-only direction agreement were
+81.3% and 75.5%. The exact-form forecast had lower cell error than count-only
+in 2,434/3,304 cells, tied in none, and lost in 870; it beat zero in
+2,235/3,304 and lost in 1,069. Omitting any one target year, clan or date
+kept both gains positive. This passes the plan's frozen threshold for
 within-catalogue profile transfer.
+
+The planned count-only baseline is the median of form-cell median slopes
+within each donor date × location × clan context, then averaged across
+locations, dates and clans in the frozen order. Replacing the context median
+with a mean gives equal-date MAE 0.207110. Pooling all unique raw coda slopes
+of the target count within each donor context gives 0.212274. The primary
+count-only result remains 0.205440.
 
 ## Limits and next test
 

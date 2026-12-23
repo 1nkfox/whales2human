@@ -10,7 +10,17 @@
   "score": {
     "dates": 195,
     "eligible_cells": 3304,
-    "gain_ci95_year_bootstrap": {
+    "gain_ci95_year_resampling_equal_date_weight": {
+      "count_only_minus_exact": [
+        0.08638158340039435,
+        0.10827434846304652
+      ],
+      "zero_minus_exact": [
+        0.06535436891852102,
+        0.11531658808540692
+      ]
+    },
+    "gain_ci95_year_resampling_equal_year_sensitivity": {
       "count_only_minus_exact": [
         0.08383660505829778,
         0.11372193048201358
@@ -20,12 +30,10 @@
         0.12027402922645138
       ]
     },
-    "gain_over_exact_form": {
-      "count_only_minus_exact": 0.0956929409535856,
-      "zero_minus_exact": 0.08878019068308224
-    },
-    "loss_mae": {
-      "count_only": 0.20543979390394468,
+    "loss_mae_equal_date": {
+      "count_only_mean_form_cells_per_context_sensitivity": 0.20711032043826616,
+      "count_only_median_form_cells_per_context": 0.20543979390394468,
+      "count_only_pooled_unique_vectors_sensitivity": 0.21227355297564202,
       "exact_form": 0.10974685295035908,
       "zero": 0.1985270436334413
     },
@@ -47,8 +55,20 @@
         "n": 21
       }
     },
+    "paired_cell_wins": {
+      "count_only": {
+        "exact_losses": 870,
+        "exact_wins": 2434,
+        "ties": 0
+      },
+      "zero": {
+        "exact_losses": 1069,
+        "exact_wins": 2235,
+        "ties": 0
+      }
+    },
     "sign_agreement": {
-      "count_only": 0.7551452784503632,
+      "count_only_median_form_cells_per_context": 0.7551452784503632,
       "exact_form": 0.8126513317191283
     },
     "target_clans": 7,
