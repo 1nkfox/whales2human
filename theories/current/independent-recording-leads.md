@@ -179,3 +179,59 @@ python3 -I experiments/independent-recording-leads/witness_audit.py "$D"
 
 **Decision:** zero added eligible groups, no behavior fitted or scored, no change to published discoveries. Preserve the original four ranked acquisition routes. Add Saya de Malha as an unranked promising retrieval lead (seek original RHIB/towed-array coda recordings, flight logs and original video, photo-ID associations, independent continuous motion and clock evidence; the existing [#1062](https://github.com/DenisSergeevitch/whales2human/issues/1062) coordination applies before any outreach). SY Witness metadata is a lower-priority lead unless the group and independent track data can be demonstrated. No source rows, media, or other original materials republished; no outreach or access request made.
 
+## Follow-up Sri Lanka 1982–2013 — actual acoustic excerpts, no individual motion join
+
+**Exploratory source screen, 23 December 2026.** A new geography/field programme, not another comparison on the Norwegian tag pair recordings or a biological test. The frozen T-1575 gate remains unchanged: independently identified source A, distinct recipient B, bounded clock and B's motion before/after a specific cue, with verified coverage and independent encounters. We inspected published descriptions before writing this audit; no result was reserved or scored. Sources [S1575L](../../SOURCES.md#s1575l-sri-lanka-mir-and-tulip), [S1575O](../../SOURCES.md#s1575o-odyssey-2003-and-public-excerpts) and reutilized metadata [S1575W](../../SOURCES.md#s1575w-dominica-transponder-cruise).
+
+### Mir, 11–19 April 2013
+
+Retrieved the nine-page [Alling et al. paper](https://doi.org/10.4038/rjs.v14i1.134) from both publisher PDF links; byte-identical SHA-256 `6d15a1a87c8647be5715d0208dfb3f7158c4287594b23977bff37f34ba26ea23`. Issue date is 2023, the PDF front page notes publication June 2024. The other publisher host returned HTTP 503. Also downloaded the field programme's [2013 newsletter](https://biospherefoundation.org/pdfs/BN-final%202013.pdf), which corroborates the voyage and encounter with a male and smaller whales; treat it as the same acquisition, not replication.
+
+Methods §§2.1–2.2 describe a four-hydrophone towed streamer, PAMGuard recording and vessel GPS, acoustic monitoring for five minutes every half hour and selective recording when clear cetacean sounds were heard. Thus the nominal acoustic listening fraction is 1/6, not verified actual recording effort, and cessation in rough weather/near other vessels matters. No inference of silence between samples. Visual observations logged time, position, species, group size and behavior, with photography for identification; no original log, time-stamped photo sequence or source-specific audio retrieved.
+
+Figure 3 (printed page 70) reports 36 sperm-whale positive monitoring observations (33.0%). The five printed count/percentage pairs sum to 111 and 101.8%, respectively; 109 is the unique integer denominator from 1–10,000 compatible with all five percentages to their shown nearest tenth. Overlap or reporting inconsistency could explain the sum; do not force mutually exclusive stations or derive recording duration. Direct image inspection and separate Tesseract OCR of the embedded chart agree.
+
+The report describes four dates with vocal/visual notes (April 12, 14, 15, 16; respectively 2, 7, 2, 2 printed clock labels in §3.3). Three dates have some visual contact (April 12, 14, 15); April 16 acoustic tracking only. On April 12 multiple animals (reported group size ~35) were followed, with juvenile breaches and other whales passing below a driftnet. April 14 reports 11 hours of combined following, distinctive slow clang click trains, a later sighting of a large male near smaller whales, subsequent group dives and the male's later jaw-clapping. The authors associate the distinctive call with the male, an unverified report-level caller attribution, not per-click source ground truth. On this day, the first printed clang and male sighting labels are 466 minutes apart; the male sighting and later jaw-clap sighting labels are 32 minutes apart, even though the text describes the interaction as approximately one hour. Do not infer a precise dive or interaction duration from these notes, or align the early clang to a later individual movement. Reported 06:29 contact is earlier than the nominal 08:00 survey onset; not proof of full recording coverage. Figure 5 maps observation notes and illustrative photos, not permanent individual trajectories. The same pod may have been encountered repeatedly on different dates. The driftnet, group activity, and male's own movement are obvious rival context; the description does not establish an identified B's prior behavior, time of response, or adequate matched non-call opportunities.
+
+### Odyssey, 29 March–17 June 2003
+
+Downloaded [De Vos et al. (2012)](https://doi.org/10.47536/jcrm.v12i2.576) from the [IWC journal original](https://journal.iwc.int/index.php/jcrm/article/download/576/300/4263); independently checked the copy hosted by Arabian Sea Whale Network (different bytes, matching counts). This is a distinct vessel/field period under Ocean Alliance's 2000–05 global voyage. Two towed hydrophones and Rainbow Click bearing/time tracking are described; researchers also logged visual sightings and photo-identification. The paper's 1,106 acoustic stations/624 h aggregate includes 126 sperm-whale detections (11.39% of stations under that simple quotient, not percentage of independent animals); Table 1 reports 10 sperm-whale visual group sightings, 128 summed estimated individuals (not unique identified whales). No individual identity, call-level recipient motion or exact cross-sensor clock relationship in these summary tables.
+
+Actual public audio retrieved from [PBS Sounds of the Sea](https://www.pbs.org/odyssey/interactive/soundsofsea.html). Three linked MP3 files were downloaded and hash-checked, not republished or used for feature scoring. FFprobe finds two channels, 32 kHz and no format tags in all three:
+
+| Public excerpt | Duration | Encounter linkage |
+| --- | ---: | --- |
+| generic sperm-whale clicks | 34.488 s | No date/location/whale assignment established from page or file |
+| generic coda | 23.328 s | Same gap |
+| sperm-whale group | 29.232 s | Page identifies Bismarck Sea, Papua New Guinea; not the Sri Lanka 2003 leg |
+
+Two audio channels do not establish two callers; compression and lack of calibrated waveform/clock/track metadata prevent use as paired measurements. The page supplies no synchronized recipient motion. The provider's [historical acoustic request page](https://whale.org/acoustic-requests/) describes the separate 1953–97 archive; do not assume it holds the 2003 voyage recordings. Ocean Alliance's [2021 programme note](https://whale.org/blog/no-land-in-sight/) documents data sharing on request, without assuring any specific original audio or individual track survived. No request sent. Public broadcast excerpts are not a public reuse grant.
+
+### Historical context and archive search
+
+Gordon's 1982–84 Tulip project (1987 *Report of the IWC* 37:205–217; 1987 Cambridge thesis cited in the Mir article and later literature) used acoustic group follows. [WWF's historical report](https://assets.worldwildlife.org/www-prd/documents/4mcqmmkdiv_wwf_turning_the_tide_041019_1_cetaceans_report.pdf) corroborates the programme, not an original recording inventory. Neither thesis nor the original paired audiovisual files were acquired. The same-region bounds are deliberately broad (4–11°N, 77–84°E inclusive); the area is a search window, not evidence of encounter identity. Three direct complete GBIF species queries on 1982–84, the precise Odyssey 2003 dates and Mir 2013 dates returned 1/0/0 occurrence rows respectively. The sole early row is from Smithsonian NMNH Extant Specimen Records (human observation, no organismID/media/behavior), not established as a Tulip research observation. The zero-result JSON for the two later ranges has identical bytes, as expected for the same empty response; no missing records outside that index are ruled out. No occurrence coordinates exported. The pinned whole 2019 Watkins catalogue reused from S1575W (15,254 distinct entries previously counted) has zero region-name/note regex hits and zero numeric coordinates in the same broad box, across all taxa/time periods; this excludes only these metadata matches, not unlabelled Sri Lanka files or other archives.
+
+**Reproduction** (Python 3.12.16, pdftotext 25.03.0, Tesseract 5.5.0, ffprobe 7.1.6). Exact source snapshots guarded by SHA-256 in [audit script](../../experiments/independent-recording-leads/sri_lanka_audit.py); [aggregate output](../../experiments/independent-recording-leads/sri-lanka-output.txt). Commands below reproduce acquisition without writing any source media into the repository. The two regional empty responses contain the same bytes; retrieval is independently issued for each interval. Manual recount from the PDFs, figure OCR, Decimal rounding with denominator 109, separate jq parse/filters of the Watkins and GBIF inputs, and repeated script execution agree; changed response bytes rejected. Parser fixes: corrected mistyped hash from actual SHA; adjusted the regex for oldest paper's column layout; first attempts aborted before any eligibility result. Font-weight warnings from the newsletter PDF do not alter output. The printed time arithmetic and fraction are diagnostics, not effect estimates.
+
+```sh
+D=$(mktemp -d)
+curl -fsSL 'https://rjs.sljol.info/articles/134/files/671f186553de3.pdf' -o "$D/paper.pdf"
+curl -fsSL 'https://biospherefoundation.org/pdfs/BN-final%202013.pdf' -o "$D/newsletter.pdf"
+curl -fsSL 'https://journal.iwc.int/index.php/jcrm/article/download/576/300/4263' -o "$D/odyssey-official.pdf"
+curl -fsSL 'https://www.pbs.org/odyssey/interactive/soundsofsea.html' -o "$D/pbs.html"
+for f in spermwhale_group_mp3.mp3 spermwhale_coda_mp3.mp3 2spermwhale_clicks_mp3.mp3; do
+  curl -fsSL "https://www.pbs.org/odyssey/mp3/$f" -o "$D/$f"
+done
+for spec in 'early 1982-01-01,1984-12-31' 'odyssey 2003-03-29,2003-06-17' 'mir 2013-04-11,2013-04-19'; do
+  set -- $spec
+  curl -fsSG 'https://api.gbif.org/v1/occurrence/search' \
+    --data-urlencode 'scientificName=Physeter macrocephalus' \
+    --data-urlencode 'geometry=POLYGON((77 4,84 4,84 11,77 11,77 4))' \
+    --data-urlencode 'limit=300' --data-urlencode "eventDate=$2" -o "$D/gbif-$1-region.json"
+done
+curl -fsSL 'https://marine-mammal.soundwave.cl/wmmsdb.20190601.b32a76a.json.xz' -o "$D/watkins.json.xz"
+python3 -I experiments/independent-recording-leads/sri_lanka_audit.py "$D"
+```
+
+**Decision:** zero eligible new groups, no behavioral forecast or evidence against any putative whale meaning. A promising additional *unranked* lead is the Mir April 14, 2013 male-group encounter: obtain original PAMGuard waveform/click and GPS logs plus synchronized individual photo/video/visual observations and uncertainty, then verify candidate B before and after calls and independent encounters. Odyssey 2003 raw Rainbow Click/visual logs are a lower priority; 1982–84 Tulip originals not found. Four ranked acquisition routes above remain unchanged. No known overlap with Norwegian tags, but no new split assigned. No raw source media or observation rows redistributed, no external outreach.
+
