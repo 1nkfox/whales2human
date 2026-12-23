@@ -3893,6 +3893,22 @@ and −1.069429°, and prints `young rotation tail 13 / 20`.
 
 [Plan](audible-returns/plan.md) · [Replay and results](../theories/failed/audible-returns.md#replay). Expect 32/66 and 29/52 vs recency 30 and 24. Two alternative segmentations, level and role controls, separate reconstruction.
 
+## Recipient depth trend
+
+[T-49 follow-up](../theories/failed/recipient-depth-trend.md) ·
+[frozen plan](recipient-depth-trend-plan.md) · [script](recipient-depth-trend.py).
+Use the pinned dialogue, S19A and six S06 files listed in the plan. With
+NumPy and SciPy, run from the repository root.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -I experiments/recipient-depth-trend.py DATA --details
+```
+
+Expect 53 openings and equal-date errors .322412049 m using only the
+recipient's prior depth trend and .332287538 m after blending in the
+other tag's prior trend. The detail lines list the source row IDs,
+signed changes and predictions, including every loss.
+
 ## Vertical gap
 
 [T-49 evidence](../theories/current/convergence.md) · [plan](convergence-plan.md) ·
