@@ -42,3 +42,16 @@
    Norway: 1145 of 4143 fast series of 60 clicks or more qualify
    pace of a Dominica buzz in its middle third, median whale: 17.5 ms
    Azores with a limit of 0.154 s in place of 0.2785 s: 27 buzzes, 17 of them with the last four gaps growing
+8. What ends a buzz: the cut of the release at the first gap of 0.2785 s, or a pause
+   all 3,619 Dominica buzzes with the end at a pause of 1 s. The release has no clicks after the cut, so this is the least: nobody of the 783 stops within two clicks
+      100 ms: 71% / 40%, 0.513 (0.435 to 0.581) | pieces of 12 clicks or more: 68% / 47%, 0.401 (0.327 to 0.469)
+      units of the pace: 46% / 29%, 0.236 (0.189 to 0.291) | pieces of 12 clicks or more: 33% / 31%, 0.021 (-0.032 to 0.085)
+   other limits, Dominica, end at the cut: 60 ms 65% / 40% | 80 ms 81% / 47% | 100 ms 91% / 52% | 120 ms 96% / 55% | 150 ms 99% / 57% | 200 ms 99% / 59%
+   other limits, the 115 calls: 60 ms 41% / 35%, 0.10 | 80 ms 85% / 50%, 0.70 | 100 ms 96% / 62%, 0.89 | 120 ms 100% / 70%, 1.00 | longest gap inside a call 289 ms
+   the first gap of 100 ms or more in the last 25 clicks: 125 ms at the median. Growth over the last three steps, median: 1.23 1.31 1.50
+   Norway, pieces of 12 clicks or more, counting by all calls | by the calls of that length
+      100 ms: 61% / 49%, 0.250 (0.130 to 0.384) | 61% / 47%, 0.268 (0.152 to 0.397)
+      units of the pace: 45% / 40%, 0.094 (0.012 to 0.193) | 45% / 38%, 0.116 (0.039 to 0.210)
+   Norway with its 22 days as units: 100 ms 69% / 46%, 0.425 (0.302 to 0.555) | units of the pace 59% / 37%, 0.342 (0.257 to 0.438)
+   Norway, skill averaged whale by whale: 100 ms 0.44, units of the pace 0.37 | 100 ms after an opening by the pace of W01: 66% / 44%, 0.382 (0.257 to 0.514)
+   Norway, 4140 series with one audited buzz: the audited end lies within 0.3 s of the cut in 2266, of which 1145 are followed by 1 s of silence, over 0.3 s later in 1873, by 0.8 s at the median of these, and earlier in 1

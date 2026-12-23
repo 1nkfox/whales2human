@@ -182,7 +182,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1821](https://github.com/DenisSergeevitch/whales2human/pull/1821). No discovery changed. [Pressure before a marked reply](theories/current/before-answer.md) gave 11 crossings against 13 controls on five reused dates. No listener check passed.*
 
-*Reviewed 2026-12-23 in [#2436](https://github.com/DenisSergeevitch/whales2human/pull/2436). No discovery changed and the progress bar is unchanged. [A gap of 100 ms also forecasts the end of hunting buzzes off Dominica (main form and Norway did not pass)](theories/current/ending-without-listener.md): the verdict is in between. A slowdown before the end does not by itself show a signal to listeners. W01 stands as a forecast and its page has a note.*
+*Reviewed 2026-12-23 in [#2436](https://github.com/DenisSergeevitch/whales2human/pull/2436). No discovery changed and the progress bar is unchanged. [Off Dominica a gap of 100 ms also forecasts where the 0.2785 s cut ends a hunting buzz (main form and Norway did not pass)](theories/current/ending-without-listener.md): the verdict is in between, and the one pass is mostly about the release's cut at a gap of 0.2785 s. What is left is a caveat: a slowdown before the end does not by itself show a signal to listeners. W01 stands as a forecast and its page has a note.*
 
 *Reviewed 2026-12-22 in [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599). No discovery changed and the progress bar is unchanged. 3,077 Pacific calls on 55 days were restored to [the last-gap test](theories/current/last-gap.md). Its answers are the same.*
 

@@ -1,9 +1,10 @@
 """After the score: what the ending rule can and cannot tell about hunting buzzes. Nothing here was planned.
-Most of it answers other agents who read the drafts, see the result page.
+Most of it answers other agents who read the drafts, and section 8 the review of the pull request. See the result page.
 
 Usage: python3 -I experiments/ending-without-listener/after.py INPUTS     (needs NumPy)
 """
 import csv
+import io
 import itertools
 import sys
 import zipfile
@@ -200,3 +201,66 @@ print(f"   pace of a Dominica buzz in its middle third, median whale: {1000 * np
 buzzes.SPLIT = .154  # the limit of the authors of the Azores tag
 own = [np.diff(t) for _, t in buzzes.azores(D / "sw17_196a_data.mat")]
 print(f"   Azores with a limit of 0.154 s in place of 0.2785 s: {len(own)} buzzes, {sum(map(steady, own))} of them with the last four gaps growing")
+buzzes.SPLIT = .2785
+
+print("8. What ends a buzz: the cut of the release at the first gap of 0.2785 s, or a pause")
+
+
+def cell2(series, version, limit=None, least=9, own_lengths=False, goes_on=(), unit=lambda w: w, step2=False):
+    """Right / counting, skill with its interval, units equally. In a buzz of goes_on neither the limit nor counting can be right."""
+    base, col = version
+    by, lengths = defaultdict(list), [n for n in score.LENGTHS if n >= (least if own_lengths else 9)]
+    count = {k: np.mean([n <= k + 2 for n in lengths if n >= k]) for k in range(9, score.LONGEST + 1)}
+    for miss, group in ((False, series), (True, goes_on)):
+        for w, t in group:
+            for row in score.lay(t, len(t) - 1):
+                n, k, opens = row[0], row[col], base is None or row[base]
+                if limit or step2:
+                    s = np.diff(t)[-(n - 1):]
+                    k = next((i + 2 for i in range(7, n - 1) if s[i] >= (limit or .1) - 1e-9), 0)
+                    if step2:  # the pace of W01, which passes over a long first gap
+                        j = 1 if s[1] > s[0] else 0
+                        opens = np.median(s[j + 1:j + 7] if s[j] >= .1 - 1e-9 else s[:6]) <= .060
+                if n >= least and k and opens:
+                    by[unit(w)].append((n - k <= 2 and not miss, 0 if miss else count[k]))
+    v = np.array([np.mean(x, 0) for x in by.values() if len(x) >= 20])
+    lo, hi = interval(v, skill)
+    return f"{v[:, 0].mean():.0%} / {v[:, 1].mean():.0%}, {skill(v):.3f} ({lo:.3f} to {hi:.3f})", v
+
+
+print("   all 3,619 Dominica buzzes with the end at a pause of 1 s. The release has no clicks after the cut, so this is the least: nobody of the 783 stops within two clicks")
+for name, version in (("100 ms", MS), ("units of the pace", PACE)):
+    print(f"      {name}: {cell2(quiet, version, goes_on=goes)[0]} | pieces of 12 clicks or more: {cell2(quiet, version, least=12, goes_on=goes)[0]}")
+print("   other limits, Dominica, end at the cut:", " | ".join(f"{1000 * x:.0f} ms {cell2(quiet, MS, x)[0].split(',')[0]}" for x in (.06, .08, .1, .12, .15, .2)))
+last = []
+for x in (.06, .08, .1, .12):
+    f = [(next((i + 2 for i in range(7, len(g)) if g[i] >= x - 1e-9), 0), len(g) + 1) for g, _ in score.CALLS]
+    f = [(k, n) for k, n in f if k]
+    a, b = np.mean([n - k <= 2 for k, n in f]), np.mean([score.COUNT[k] for k, _ in f])
+    last.append(f"{1000 * x:.0f} ms {a:.0%} / {b:.0%}, {(a - b) / (1 - b):.2f}")
+print("   other limits, the 115 calls:", " | ".join(last), f"| longest gap inside a call {1000 * max(max(g) for g, _ in score.CALLS):.0f} ms")
+tail = [np.diff(t)[-24:] for _, t in quiet]
+first = [next((x for x in g[7:] if x >= .1), None) for g in tail if np.median(g[:6]) <= .060]
+grow = np.array([g[-3:] / g[-4:-1] for g in tail])
+print(f"   the first gap of 100 ms or more in the last 25 clicks: {1000 * np.median([x for x in first if x]):.0f} ms at the median. Growth over the last three steps, median:", " ".join(f"{x:.2f}" for x in np.median(grow, 0)))
+print("   Norway, pieces of 12 clicks or more, counting by all calls | by the calls of that length")
+for name, version in (("100 ms", MS), ("units of the pace", PACE)):
+    print(f"      {name}: {cell2(nor, version, least=12)[0]} | {cell2(nor, version, least=12, own_lengths=True)[0]}")
+day = lambda w: w[:8]  # sw05_196a and sw05_196b are two tags of one day
+print(f"   Norway with its {len({day(w) for w, _ in nor})} days as units:", " | ".join(f"{name} {cell2(nor, version, unit=day)[0]}" for name, version in (("100 ms", MS), ("units of the pace", PACE))))
+own_skill = lambda v: np.mean((v[:, 0] - v[:, 1]) / (1 - v[:, 1]))
+print(f"   Norway, skill averaged whale by whale: 100 ms {own_skill(cell2(nor, MS)[1]):.2f}, units of the pace {own_skill(cell2(nor, PACE)[1]):.2f} | 100 ms after an opening by the pace of W01: {cell2(nor, MS, step2=True)[0]}")
+marks, off = defaultdict(list), []
+for r in csv.DictReader(io.TextIOWrapper(zipfile.ZipFile(D / "ds1.zip").open("IsojunnoMiller_2018_btab.csv"))):
+    if r["ind"] not in ("NA", "") and r["pausedurl"] not in ("NA", ""):
+        marks[r["ind"]].append((float(r["sfromtot"]), float(r["sfromtot"]) + float(r["duration"])))
+for f in ("ds2.zip", "ds3.zip"):
+    z = zipfile.ZipFile(D / f)
+    for n in z.namelist():
+        t = np.unique(buzzes.load(z.read(n))["sfromtot"].ravel())
+        for a, b in buzzes.series(t):
+            own = [m for m in marks[n[8:-4]] if m[0] - .05 <= (t[a] + t[b]) / 2 <= m[1] + .05]
+            if b - a + 1 >= buzzes.SHORTEST and len(own) == 1:
+                off.append(own[0][1] - t[b])
+off = np.array(off)
+print(f"   Norway, {len(off)} series with one audited buzz: the audited end lies within 0.3 s of the cut in {np.sum(abs(off) <= .3)}, of which {len(nor)} are followed by 1 s of silence, over 0.3 s later in {np.sum(off > .3)}, by {np.median(off[off > .3]):.1f} s at the median of these, and earlier in {np.sum(off < -.3)}")
