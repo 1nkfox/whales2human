@@ -25,6 +25,8 @@ a single model, preserving its original choice. All inputs are
 scores with all four references available. The decision never uses
 the query label. The data and original raw outcomes were already known.
 
+A [post hoc past-only comparison](id-cohortnorm-forward.md) found the same 32 correct of 43 issued names in the natural chronology using either shared ranking. Six errors moved from absent to enrolled queries.
+
 ## What changes before applying a budget
 
 Forced choice includes nonpositive margins. For a real proposal the
