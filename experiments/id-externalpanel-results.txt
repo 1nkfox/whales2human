@@ -1,0 +1,12 @@
+9 10 offset_ms r 5 0.38631 other 12 -1021 0.04992 anchors 178 counts {'aligned': 34, 'utc': 8, 'minus1000': 2, 'minus500': 3, 'plus500': 0, 'plus1000': 2, 'other': 3}
+calibration peaks median_samples 15 115.0
+peak rotate median profile rotate 0.17647 0.02941 0.05882 0.84089 0.76265 pass True
+11 12 offset_ms r 6 0.50806 other 16 -57 0.06562 anchors 124 counts {'aligned': 34, 'utc': 0, 'minus1000': 2, 'minus500': 0, 'plus500': 2, 'plus1000': 1, 'other': 1}
+calibration peaks median_samples 18 130.5
+peak rotate median profile rotate 0.32353 0.17647 0.02941 0.86301 0.83483 pass True
+15 16 offset_ms r -304 0.87306 other 10 1537 0.04203 anchors 80 counts {'aligned': 33, 'utc': 0, 'minus1000': 0, 'minus500': 0, 'plus500': 3, 'plus1000': 2, 'other': 1}
+calibration peaks median_samples 33 212.0
+peak rotate median profile rotate 0.33333 0.09091 0.09091 0.92355 0.85741 pass True
+date coverage peak rotate median profile rotate
+May 12 0.2326 0.25 0.10294 0.04412 0.85195 0.79874
+Jun 13 0.4125 0.33333 0.09091 0.09091 0.92355 0.85741

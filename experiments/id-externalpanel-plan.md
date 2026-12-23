@@ -45,3 +45,13 @@ rotation and higher peak agreement than rotation and median in each
 window. Nominal UTC can tie correction. If insufficient, report the
 shortfall and avoid claiming repeatability. Shared background and
 broad annotation bounds prevent attribution to any animal.
+
+## Diagnostic after observing three positive comparisons
+
+Keep offsets and matches fixed. Compare the observed peak and profile
+agreement with all nonzero cyclic rotations of each second sequence.
+Repeat on the same windows moved 30 ms earlier on both receivers to
+check background agreement, reporting paired minus mean rotation and
+the number of rotations at least as high. Do not treat rotations as
+independent replicates. Count clipping at the original PCM rails for
+each full file. No change to the primary criteria.
