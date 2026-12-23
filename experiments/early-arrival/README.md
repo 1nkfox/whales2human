@@ -2,6 +2,34 @@
 
 T-2015 · [#2015](https://github.com/DenisSergeevitch/whales2human/pull/2015) · [Study and verdict](../../theories/failed/early-arrival.md) · @astandrik with OpenAI Codex · 23 December 2026
 
+## Primary forecast from labels
+
+This is the short route for reviewing the original 200 ms forecast, the
+H → H+G step and the eight-second displacement. [primary.py](primary.py)
+rebuilds the eligible ticks from annotations and fits the three models.
+It shares the reader, features and optimizer with [clock.py](clock.py).
+It reads the regression values only after computing the estimates.
+
+Use Python 3.12 with NumPy and SciPy as below. Put **30 files** under D,
+using the paths in [Inputs](#inputs). The two CSVs are S01 and S19A.
+Add the [27 launch XLS files](../inputs.sha256) from S04 and a copy of
+[deployments.csv](../behaviour-labels/deployments.csv). The 17 usable
+sheets use the final eligible grid indices from the verified file lengths.
+The full run rechecks those bounds from the recordings. This route needs no
+audio, movement files, FFmpeg, Lean, or second Python environment.
+
+```sh
+python3 -IB experiments/early-arrival/primary.py "$D"
+python3 -IB experiments/early-arrival/primary.py "$D" --forward-only
+```
+
+The first command uses the original symmetric due flag and prints both
+comparisons for 26,211 older ticks and 4,756 May ticks. In the columns
+for adding E expect +.000920850 and −.000259204 Brier gain on the two dates.
+The second uses the post-review alternative for B's predicted repeat time.
+The 23 May log gain moves from +.000032384 to −.000129156. Neither command
+changes the data or requires any other analysis to have run first.
+
 ## Fast check without the recordings
 
 From the repository root, using Python 3.12 and its standard library, run
@@ -25,6 +53,10 @@ run the full replay below.
   The final five fields give the day **without** that clip, first on published
   labels, then over three offsets and over continuous offsets. The sum of
   `local_checks` counts separate evaluations, their product counts combinations.
+  `sum_gain` and `sum_log_gain` are paired loss sums on the original ticks.
+  The fast check enumerates the clip bootstrap exactly for both losses, using
+  integer weights and the recorded decimal sums. It also checks the tag split.
+  [Interpretation and limits](../../theories/failed/early-arrival.md#uncertainty-within-each-encounter).
 * [Roles](results/readings.csv) holds aggregate sums for the 27 unshifted
   assignments of the three accepted finds on 23 May. `-` means absent.
   At weight w the gain is w × (linear_sum − w × quadratic_sum) / ticks.
@@ -75,7 +107,7 @@ python3.12 -m venv "$RUN/audit"
 ```
 
 After installation the replay works offline. Do not use Python optimization flags.
-The full pass prints `PASS 301 files 28 steps 661 checks`. Omitting the optional
+The full pass prints `PASS 301 files 29 steps 805 checks`. Omitting the optional
 `--lean-bin` skips the formal check. It does not verify any proofs. Source readers
 write temporary candidate labels and times only to an OS temporary directory.
 After a failed attempt use a new output path. No script edits the checkout or data.
@@ -84,10 +116,15 @@ tolerance on scalar floats is 10⁻⁷, with tighter or one-sided assertions in 
 individual checks. Some decoder and optimization details can vary by platform.
 Counts and the sign in the four/five certificate must agree. Do not bypass a failed check.
 
-The replay verifies the 661 fields before stripping individual diagnostics.
+The replay verifies the original 661 fields and 144 additional fields before stripping individual diagnostics.
 It also regenerates the three public CSVs, checks every cell, verifies the
 signed bounds in a fresh certificate and checks the inputs again. Executing
 `check_summary.py` alone cannot establish that a candidate is real.
+
+The full replay compares both steps in the short run with the original run
+on the real and displaced clocks. It also compares the nonpositive counts
+and endpoints with an independent second fit and ordered-draw computation.
+Dates and tag membership are specified in [the clarified plan](forward-plan.md#exact-b-history).
 
 ## How to audit the result
 
@@ -97,11 +134,11 @@ signed bounds in a fresh certificate and checks the inputs again. Executing
 | Wrong clock or shared activity? | [Challenges](challenges.md), [separate](stress.py) and [joint](joint.py) error bounds, [pressure](pressure.py), [independent readers](independent.py). | `stress.json`, `joint.json`, `pressure.json`, `independent.json` |
 | Did the later click arrive in time? | [Peak check](acoustics.py), [exact shared PCM](wavecheck.py), [alternative estimator](views.py). | `acoustics.json`, `wavecheck.json`, `views.json` |
 | Is there a train on the other recorder? | [Plan](train-plan.md), [suffix alignment](other_mic.py), [shifts](dense.py), [search](trains.py), [order](permutation.py), [earlier search](overlap.py). | `other-mic.json`, `dense.json`, `trains.json`, `permutation.json`, `overlap1647.json` |
-| Does an early mark forecast a start? | [Clock plan](forward-plan.md), [clock](clock.py), [calibration](calibration.py). | `clock.json`, `calibration.json` |
+| Does an early mark forecast a start? | [Clock plan](forward-plan.md), [clock](clock.py), [calibration](calibration.py). | `clock.json`, `calibration.json`, `forward-only.json` |
 | What if the sheets missed calls? | [Omission plan](omission-plan.md), [recovery](pool.py), [role assignments](omissions.py), [continuous bounds](continuous.py), [speaker checks](roles.py), [triage](triage.py). | `omissions.json`, `continuous.json`, `roles.json` |
 | What could unknown omissions do? | [Coverage](budget.py), [tighter weights](sharp.py), [independent rational check](certificate.py). | `budget.json`, `sharp.json`, `certificate.json` |
 | Do the omissions interact with losing one file? | [Influence plan](influence-plan.md), [deletions and joint case](influence.py). | `influence.json`, `interaction.json`, [file scores](results/influence.csv) |
-| What was verified? | [18 synthetic tests](test_controls.py), [21 algebraic lemmas](Arrival.lean), [signatures](CheckArrival.lean), [runner](replay.py). | `controls.txt`, `kernel.txt`, `axioms.txt`, `receipt.json` |
+| What was verified? | [22 synthetic tests](test_controls.py), [21 algebraic lemmas](Arrival.lean), [signatures](CheckArrival.lean), [runner](replay.py). | `controls.txt`, `kernel.txt`, `axioms.txt`, `receipt.json` |
 
 ## Optional blind annotation, separate from scoring
 

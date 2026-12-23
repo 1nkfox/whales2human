@@ -1,20 +1,25 @@
-# Can missed calls explain a warning that helps on one day and hurts on another?
+# Can missed calls explain why a 200 ms warning failed to improve the forecast on 23 May?
 
 T-2015 · [#2015](https://github.com/DenisSergeevitch/whales2human/pull/2015) · Exploratory reanalysis · 23 December 2026 · @astandrik with OpenAI Codex · [T02](../current/shared-rhythm.md) · [Plans and replay](../../experiments/early-arrival/README.md) · [Date scores](../../experiments/early-arrival/results/dates.csv)
 
-**The warning fails its two-day test.** Before another whale has finished its
-first two click intervals, does the start of that series help predict a new call
-by the whale carrying the recorder in the next 200 ms? A rule trained on older
-Dominica recordings reduced mean squared probability error by .000921 on 20 May
-2018 and increased it by .000259 on 23 May. Pooling the days hides the failure.
+**The warning failed to improve Brier loss on 23 May.** We asked whether a
+marked start by another whale, before its third click was available, helped
+predict a wearer-labelled start in the next 200 ms. The observed gain was
++.000921 on 20 May 2018 and −.000259 on 23 May. The second day's
+[clip bootstrap](#uncertainty-within-each-encounter) includes zero. We retire
+the rule because it required improvement on both days. We cannot establish
+that the warning makes forecasts worse in another encounter.
 
-We let each of 16 possible unlisted calls belong to either role or neither.
-If a call belongs to the wearer, it changes the history, which forecasts qualify
-and sometimes the answer. **Both daily signs hold on the full recordings** even
-with a separate time offset of up to 20 ms per additional call. Dropping any one
-recording alone also preserves the signs on the published labels. But dropping
-one file **and** adding two calls in another can turn the second day's loss
-into a small gain. We retain the full sample.
+On the complete set of clips, both observed Brier signs survive every assignment
+of 16 possible missing calls to either role or neither, with a separate offset
+of up to 20 ms per added call. That check holds the set of recordings fixed.
+A different sample of clips can change the result. Dropping one file and
+adding two calls in another gives a small positive score on 23 May. We retain
+all eligible files.
+
+[Short replay from labels](../../experiments/early-arrival/README.md#primary-forecast-from-labels) ·
+[Paired clip sums](../../experiments/early-arrival/results/influence.csv) ·
+[Independent recount by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2015#pullrequestreview-6477220219)
 
 ## What this adds
 
@@ -30,7 +35,7 @@ no priority for conditional choice models, interval covering or Brier algebra.
 | [#737](https://github.com/DenisSergeevitch/whales2human/pull/737) · @Takexito | Matched pauses on the older tags and the two May dates. Its review withdrew a reaction-time inference from a short lag alone. | Can altering only the options with two intervals available reproduce early and total counts together? |
 | [#1647](https://github.com/DenisSergeevitch/whales2human/pull/1647) · @yesetsissenov | The detector, corrected second-judge decisions and overlapping May recordings. | Which of its finds can change the **forecast** when their sender and presence are unknown? |
 | [#1810](https://github.com/DenisSergeevitch/whales2human/pull/1810) and [#1820](https://github.com/DenisSergeevitch/whales2human/pull/1820) · @ormeilu | The 860 older returns, earlier wearer state and acceleration ending .3 s before the mark. | Does an opening still help on an operating clock that includes misses and false alarms? |
-| [#1887](https://github.com/DenisSergeevitch/whales2human/pull/1887) · @weals-theater | Its two intervals predict the **shape** of a listed return. The [later comparison](https://github.com/DenisSergeevitch/whales2human/pull/1898) missed one benchmark. All seven dates occur in our older panel. | How much of an *onset* excess remains beyond what a model waiting for that prefix can match? We do not rescore its shape task. |
+| [#1887](https://github.com/DenisSergeevitch/whales2human/pull/1887) · @weals-theater | It uses two intervals to predict the **shape** of a listed return. The [later comparison](https://github.com/DenisSergeevitch/whales2human/pull/1898) missed one benchmark. All seven dates occur in our older panel. | How much of an *onset* excess remains beyond what a model waiting for that prefix can match? We do not rescore its shape task. |
 | [#1895](https://github.com/DenisSergeevitch/whales2human/pull/1895) · @AndreyBobrov | Whole exchanges rank current dive situations. This motivates a past-only vertical trend in our older controls. | We keep phase ahead of the prediction deadline. May has no equivalent sensor adjustment. |
 | [#1994](https://github.com/DenisSergeevitch/whales2human/pull/1994) · @storozhukkk | Its [simulation](https://github.com/DenisSergeevitch/whales2human/blob/6896eae47817ed16b4a7ac4c79ecbba1d7e5fc31/theories/failed/content-loss.md) deletes calls after planting type dependence in S19A. It uses S04 to motivate masks. | We insert candidates measured on S04 audio, regenerate eligible forecasts and test their signs without planting an answer. |
 
@@ -131,7 +136,8 @@ G requires A3 before t−.02. The 20 ms recognition assumption and the use of
 annotated roles are optimistic. The availability of a labelled first click at
 that latency has not been demonstrated. Compare B history plus G with the same
 design plus E. Logistic coefficients for both May days come solely from older
-data. The older scores leave out linked dates together.
+data. The older scores leave out linked dates together. H denotes B history. The
+comparison in the first table below adds E to H+G.
 Brier gain is mean squared error before the extra feature minus the error
 afterwards. Positive is better. The [forecast plan](../../experiments/early-arrival/forward-plan.md)
 requires improvement in **both** losses on **each** May date among other checks.
@@ -150,19 +156,99 @@ follow-up after the matched comparison. Neither study was registered on new data
 Eight of 13 older dates improved on Brier, nine with movement. Excluding all 54 ticks
 within a 16 s look-back intersecting [#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)
 and refitting gives +.000221. Four ticks use an implicated pressure sample. No
-matched older position intersects such a window. The two May Brier signs also
+matched older position intersects such a window. The two observed May Brier signs also
 hold for 0, 100 and 300 ms assumed lags on the original labels. A separate causal
 impulse detector using past B labels and matching recent acoustic activity loses
 .0000104 Brier overall, worsening both days. It finds 79.84% of ticks with E at
 9.49% precision. [The earlier waveform attempt](audible-start.md) is relevant.
 
-## Why the second date fails
+### Uncertainty within each encounter
 
-On 20 May, 26 of 159 exposed ticks had a start (16.35%). Mean predictions moved
+We added this diagnostic after [@siriusfreak's independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2015#pullrequestreview-6477220219).
+Each May date represents [one encounter](../../tools/encounters.csv).
+The nine clips on 20 May come from two tags, the eight clips on 23 May from
+one tag. Keep the older fits and all original labels fixed. Sample whole clips
+uniformly with replacement within a day, drawing as many clips as that day
+contains. Use the **same draw for both models**. For multiplicities kᵢ, clip
+gain sums dᵢ and eligible tick counts nᵢ, the score is Σkᵢdᵢ / Σkᵢnᵢ.
+This weights each scored tick equally within a draw.
+
+| Day and loss | Observed gain | 2.5th percentile | 97.5th percentile | Fraction ≤ 0 |
+|---|---:|---:|---:|---:|
+| 20 May · Brier | +.00092085 | +.00008888 | +.00190860 | .013685 |
+| 20 May · log | +.00481278 | +.00046253 | +.01028327 | .009000 |
+| 23 May · Brier | −.00025920 | −.00056927 | +.00004155 | .942610 |
+| 23 May · log | +.00003238 | −.00076325 | +.00083545 | .461553 |
+
+For m clips each composition represents m! / ∏kᵢ! ordered draws. We enumerated
+all 24,310 compositions for 20 May (9⁹ draws) and 6,435 for 23 May (8⁸ draws).
+Use the first ordered value whose cumulative mass reaches each percentile.
+[The aggregate check](../../experiments/early-arrival/check_summary.py) works
+with exact fractions of the published decimal sums. [An independent reader](../../experiments/early-arrival/independent.py)
+rebuilds the tick features, fits by BFGS and counts ordered draws by extending
+the multiplicity vectors one draw at a time. All four nonpositive counts agree.
+The largest endpoint difference between our two implementations is below
+4×10⁻¹¹ in the reference runs.
+
+The reviewer quoted [.00007, .00193] for 20 May. Our enumerated endpoints
+differ slightly, with the same conclusion. Both computations include zero
+for 23 May. The finite enumeration has no Monte Carlo error.
+The intervals describe
+variation in the mix of clips. Adjacent clips can share activity. The procedure
+does not estimate variation across training samples, independent encounters
+or whales, and its tail fractions are not test p-values. Holding the number
+of draws per tag fixed on 20 May (four and five) gives Brier percentiles
+[+.00009842, +.00192218]. That still samples only one encounter.
+
+### The history comparison and displaced control
+
+H contains B's own history. G marks an opening with a third click already
+available. E marks a recent opening without any ready third click. The
+[planned first step](../../experiments/early-arrival/forward-plan.md) adds G
+to H. The main step adds E to H+G. For the control, recompute both outside
+indicators as of t−8 s, refit on the same training dates and leave history,
+eligibility and targets at t. Each entry is **Brier gain / log gain** per tick.
+
+| Panel | H → H+G | Add E | H → H+G displaced | Add E displaced |
+|---|---:|---:|---:|---:|
+| Older | −.000007 / +.000059 | +.000299 / +.001643 | −.000008 / −.000018 | −.000060 / −.000365 |
+| May pooled | +.000024 / +.000180 | +.000398 / +.002694 | −.000014 / −.000003 | +.000010 / +.000029 |
+| 20 May | +.000064 / +.000306 | +.000921 / +.004813 | −.000023 / −.000027 | −.000001 / −.000057 |
+| 23 May | −.000026 / +.000022 | −.000259 / +.000032 | −.000002 / +.000003 | **+.000023 / +.000137** |
+
+The real early indicator beats displacement on both pooled cohorts.
+**On 23 May the displaced indicator does better on both losses.** The
+small positive log gain alone therefore cannot establish that the opening
+time matters. The stated requirement of positive gains on each May day
+already fails on Brier. These clock scores have a different denominator
+from the retrospective comparison above.
+
+### Timing convention and plan history
+
+We knew the [#864 May panel](audible-start.md) before writing the
+[original local forecast plan, a781265f4](https://github.com/astandrik/whales2human/blob/a781265f44587e41219eec6f0ce2de14f2718b0d/experiments/early-arrival/forward-plan.md).
+After scoring we [added the pressure screen, be59144a5](https://github.com/astandrik/whales2human/commit/be59144a525aea1b15f7265dab9697e5f157fcde).
+The [public copy at af16fa2be](https://github.com/astandrik/whales2human/blob/af16fa2bec98f0c0f38405758e609bb3be89ba07/experiments/early-arrival/forward-plan.md)
+also updates a commit reference. The first public push followed scoring. These are
+exploratory results on reused dates.
+
+The original phrase “due within .5 s” was ambiguous. The [published implementation](https://github.com/astandrik/whales2human/blob/a02c9f6786a13da749314ab4373ab641f31e6f99/experiments/early-arrival/clock.py#L23-L46)
+used |t − due| ≤ 0.5 with exact times, where due repeats the latest gap
+between starts. One older tick on sw061b lies on the boundary. A floating-point
+subtraction can change its flag. In the post-review alternative due falls
+in [t,t+.5). Refitting after that change gives Brier and log gains of
++.000888 and +.004885 on 20 May, −.000302 and **−.000129** on 23 May.
+This changes the sign of the small second-day log gain. The original rule
+remains primary. [Exact features, tags and bounds](../../experiments/early-arrival/forward-plan.md#exact-b-history).
+
+## Calibration on the second date
+
+On 20 May, 26 of 159 exposed ticks had a start (16.35%). Those 159 ticks
+account for 83% of the observed Brier gain. Mean predictions moved
 from 5.26% to 10.73%. On 23 May, 7 of 84 did (8.33%), while predictions went from
 7.26% to 14.48%. On the latter day, the mean shift loses .000146 Brier and
 variation around the mean loses .000269. Refit changes on other ticks save
-.000156. The model overshoots and allocates larger changes poorly. Even a step
+.000156. On these clips the model overshoots and allocates larger changes poorly. Even a step
 of .97224 fixed from older out-of-fold predictions loses .000243 on 23 May.
 
 A different question is how much any repair **confined to E ticks** could save.
@@ -229,6 +315,17 @@ Omitting one group at a time from those issued forecasts gives +.000140 to +.000
 The group sign-flip diagnostic gives .0542 for that score. Dependence between
 nearby days and reuse of training data limit this diagnostic.
 
+There are **two minimum deletion sets per day**. In the table a plus joins
+the files omitted together. File stems use `sw<tag>_Coda_<number>`.
+
+| Date | Set 1 | Set 2 |
+|---|---|---|
+| 20 May | sw140a_Coda_2 + sw140a_Coda_15 + sw140b_Coda_11 + sw140b_Coda_13 | sw140a_Coda_2 + sw140b_Coda_11 + sw140b_Coda_13 + sw140b_Coda_25 |
+| 23 May | sw143a_Coda_1 + sw143a_Coda_5 + sw143a_Coda_7 | sw143a_Coda_1 + sw143a_Coda_6 + sw143a_Coda_7 |
+
+We recompute the remaining tick count and error sums after each deletion. The [deletion check](../../experiments/early-arrival/influence.py)
+retains both sets per date in `influence.json` alongside the original example.
+
 Only sw143a clip 7 can reverse a daily sign in combination with reannotation
 and one file deletion. It contributes 65 of 84 E ticks and 72.36% of the second
 day's net loss. In sw143a clip 2 take the three accepted finds in corrected
@@ -254,7 +351,7 @@ Replacing p by p+λ(q−p) saves
 λ(L−λQ) in summed squared error, L=2Σ(y−p)(q−p), Q=Σ(q−p)². In the original
 23 May table the hindsight optimum is .10725, saving .0000038. Two of the three accepted
 candidates suffice for L<0. No single candidate suffices.
-For at least one allowed reading *every* positive step hurts.
+For at least one allowed reading *every* positive step has negative sample gain.
 The counterexample survives requiring no overlapping B trains and requiring
 added B calls to be within 6 dB below the faintest labelled B or louder.
 The three candidates are 3.48–5.59 dB above that reference. These filters
@@ -347,6 +444,14 @@ Our two-band screen checks temporal order and leaves source attribution unresolv
 
 ## Practical use and credit
 
+Thanks to [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2015#pullrequestreview-6477220219)
+for the independent recount with Claude Opus 5.5 and a second analyst.
+They reproduced the label-only forecasts, the file contributions and the May
+bound on the original labels. The review prompted the bootstrap, exact clock
+description, omitted controls, history and deletion clarifications, and
+[short label replay](../../experiments/early-arrival/primary.py). It did not
+validate the sensor variants, candidate-insertion bounds or audio attribution.
+
 For a reviewer with only the public summaries, [the short audit](../../experiments/early-arrival/check_summary.py)
 recombines date and file sums. For a dataset curator, keep clip 7, check the
 three candidates in clip 2 and monitor false alarms before claiming an early
@@ -368,7 +473,8 @@ with the original recordings.
 
 @astandrik owns this contribution. OpenAI Codex designed, implemented, ran and
 wrote the study. OpenResearch checked the attainable region, uncertain categories
-and window costs on synthetic inputs. A second implementation checked 110,875
+and window costs on synthetic inputs. It also checked the bootstrap weights
+on synthetic clips. A second implementation checked 110,875
 positions and cropped histories at 30,967 ticks. Lean checks abstract rational
 identities. The field calculations, animal identities and biological interpretation
 are outside those proofs. There has been no human blind review of these candidates
