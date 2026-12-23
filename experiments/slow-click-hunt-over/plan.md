@@ -40,7 +40,7 @@ A climb is not always the way home. Whales often rise for a while, sink again an
 **What I already know of the test whales.**
 - The thesis and the paper give totals for the 755 slow clicks of these six whales: 52% at the surface, 37% on the ascent, 11% in the bottom phase, none on the way down. 26 of 755, from two whales, lay between the first and the last buzz of a dive. The authors let an ascent begin when the nose points up for good, and it ends at the surface. **So it can be foreseen that few of these whales sink again or buzz after a slow click on a climb.** The number seen should be low, and I expect it to be.
 - What no source tells is the other half of the comparison: how often the same whales hunt again from the same depth and the same climb. If their climbs nearly always lead home, a slow click adds nothing and the test fails. This half is the open question here, and a reader should weigh a held result with that in mind.
-- [blind.py](blind.py) ([output](blind.txt)): axes, clocks, the number of circles, dives, moments and cases. I wrote it so that outcomes are wiped before anything is counted. Knowing the 33 cases, I kept the minimum numbers of rule 8 as they were.
+- [blind.py](blind.py) ([output](blind.txt)): axes, clocks, the number of circles, dives, moments and cases. I wrote it so that outcomes are wiped before anything is counted. Knowing the 33 cases (35 after the correction below), I kept the minimum numbers of rule 8 as they were.
 - I have not looked at the drawing as a picture and not printed a single circle beside the depth curve.
 - Others here have used depths, buzzes and strokes of these tags. T01 published the depth of other whales five minutes after slow clicks of 199a, 199b and 199c.
 
@@ -52,14 +52,25 @@ A climb is not always the way home. Whales often rise for a while, sink again an
 
 Checksums are in [inputs.sha256](inputs.sha256). `pdftocairo -svg -f 106 -l 106 thesis.pdf p106.svg` (poppler 26.04.0). The figure has six panels. Each panel is drawn with its own scale and offset (first and last number of the transform of its paths), and these tell the panels apart: 196a 0.190161 and 373.41, 199a 0.189949 and 373.41, 199b 0.190207 and 522.29, 199c 0.190205 and 522.29, 147a 0.190461 and 671.18, 149a 0.190464 and 671.18. All lengths below are in units of the drawing before this transform.
 
-- **Axes.** Black lines 0.14 wide. The short upright ones at the foot of a panel are the time ticks, 5 hours apart (2 hours in 199b). The short level ones at its left side are the depth ticks, 500 m apart. The lowest is 0 m. On sw10_149a the printed numbers (600 to 1200) do not fit the known depths of that tag (42 m apart). 500 m a tick does (5 m apart).
-- **Curve.** Grey lines, all corners of all pieces, sorted by time.
-- **Slow click.** A red closed curve with a line 0.14 wide. Its place is the middle of its box. Four thick red lines on sw10_147a and a circle in the legend are not slow clicks. Many slow clicks lie on top of each other in the drawing, so there are fewer circles (402) than slow clicks in the thesis (755).
-- **One step of the drawing** is one of these units: 41 to 64 s wide and 3.6 m high. The width is the time between two ticks divided by their distance, see `s/column` in the output of blind.py.
+- **Axes.** Black lines 0.14 wide. The short upright ones at the foot of a panel are the time ticks, 5 hours apart (2 hours in 199b). The short level ones at its left side are the depth ticks, 500 m apart. The one at the surface, uppermost on the page, is 0 m. In the panels of 2010 one more short line at the frame, 13 units above it, is not a tick. On sw10_149a the printed numbers (600 to 1200) do not fit the known depths of that tag (43 m apart). 500 m a tick does (3 m apart).
+- **Curve.** Lines of 50% grey, all corners of all pieces, sorted by time, in the order of the drawing if equal. The rings of 31% grey are buzzes and not part of it.
+- **Slow click.** A red closed curve with a line 0.14 wide. Its place is the middle of its box. A thick red circle in the panel of 196a belongs to the legend and is not one. Many slow clicks lie on top of each other in the drawing, so there are fewer circles (402) than slow clicks in the thesis (755).
+- **One step of the drawing** is one of these units: 41 to 64 s wide and 3.6 m high. The width is the time from the first tick to the last one divided by their distance, and the height likewise. See `s/column` in the output of blind.py.
 
-**One clock.** The table starts at the tagging and has one row a minute: `sfromtot` (seconds), `depth_first` (depth at the start of the minute), `pitch_mean`, `RC_prop` (share with regular clicks), `nBUZZ`, `Session`. For every shift from −300 to 300 s in steps of 5 s I compare its depths with the drawn curve, straight between corners, and take the shift with the smallest median difference (the first one if equal). At least a fifth of the rows must fall inside the curve.
+**One clock.** The table has one row a minute, the first one 26 to 57 minutes after tagging: `sfromtot` (seconds after tagging), `depth_first` (depth at the start of the minute), `pitch_mean` (radians), `RC_prop` (seconds of the minute with regular clicks), `nBUZZ`, `Session`. For every shift from −300 to 300 s in steps of 5 s I compare its depths with the drawn curve, straight between corners, and take the shift with the smallest median difference (the first one if equal). At least a fifth of the rows must fall inside the curve.
 
-**The second of a circle.** A circle can stand up to one step away from the real time. I look at every second second from one step before to one step after its middle, within the table. The depth there is taken straight between rows. I take the second with the smallest |table depth − circle depth| + 0.02 × |seconds from the middle|. If the depth differs by more than 15 m at every one of them, the circle is not used. 378 of 402 circles are placed.
+**The second of a circle.** A circle can stand up to one step away from the real time. I look at every second second from one step before to one step after its middle, within the table. The depth there is taken straight between rows. I take the second with the smallest |table depth − circle depth| + 0.02 × |seconds from the middle|. If the depth differs by more than 15 m at every one of them, the circle is not used. Nor is one that lies before the first row or after the last. 389 of 402 circles are placed, and the other 13 lie before the first row.
+
+## Corrected before scoring
+
+**23 December 2026, 18:03 CET.** The agent that writes the second program from this text counted circles and cases first, blind to every outcome. Its counts differed from ours, and it was right. No outcome had been looked at by then. The [first version](https://github.com/DenisSergeevitch/whales2human/blob/042a1bdafb7713f1f9e55273396db08361a037bb/experiments/slow-click-hunt-over/plan.md) of this text stays in the history.
+
+- **The time scale of the drawing.** I had taken it from the first two ticks. The ticks are not quite evenly spaced, so on the tags of 2010 the clock ran off by 100 s after 15 hours. Now the scale comes from the whole axis. The curves lie closer to the tables on both (2.5 m instead of 3.2 m, 2.7 m instead of 5.2 m), and 389 instead of 378 circles are placed. **Cases: 35 instead of 33**, 11 instead of 9 of them on sw10_147a. With this both programs agree on every number of [blind.txt](blind.txt).
+- **Regular clicking** is given in seconds of the minute and not as a share. "More than 10%" is therefore more than 6 s. Only one of the checks uses it, and on the tags of 2016 and 2017 its expected number changes from 14.5 to 14.1.
+- **Wrong words**, right in the program: where 0 m lies, which grey is the curve, when the table starts, and four thick red lines that do not exist.
+- **Now said:** what happens to circles outside the table, and that a turn by 0 places counts.
+
+The rules did not change.
 
 ## Rules
 
@@ -79,7 +90,7 @@ the earliest if equal. The mean outcome over these dives is what we **expect** a
 
 **6. Case.** The first marked moment of each dive. If it has no moment alike in another dive, the dive gives no case. Score: the expected number of "hunts again" over all cases minus the number seen.
 
-**7. Chance.** For each whale, put its moments in order of time and turn the marks along this list by a random number of places, the end joined to the start. This keeps groups of marks together, and it never mixes whales. Take the first marked moment of each dive again and score again. 200,000 turns, each whale turned by itself. The chance is the share of turns with a score as high as ours or higher (1 is added above and below). Seed 1, one after the other in the order of the drawing.
+**7. Chance.** For each whale, put its moments in order of time and turn the marks along this list by a random number of places, the end joined to the start. This keeps groups of marks together, and it never mixes whales. Take the first marked moment of each dive again and score again. 200,000 turns, each whale turned by itself (0 places is one of the turns). The chance is the share of turns with a score as high as ours or higher (1 is added above and below). Seed 1, one after the other in the order of the drawing.
 
 **8. Decision.**
 - **No decision** with fewer than 10 cases or fewer than 5 whales with a case.
@@ -87,9 +98,9 @@ the earliest if equal. The mean outcome over these dives is what we **expect** a
 - **Not held** otherwise.
 
 **Also reported, whatever comes out.** None of it decides.
-- 2005 and 2010 apart, and all without sw05_196a, which has 18 of the 33 cases.
+- 2005 and 2010 apart, and all without sw05_196a, which has 18 of the 35 cases.
 - Each half of the outcome alone.
-- Two moments are alike only if they also share: regular clicking or not in that minute (more than 10% of it); the time since the last buzz (difference in ln(1 + minutes) up to 0.7, one hour at most); the minutes into the dive, within 10; the climb so far from the deepest row, within 100 m; the pitch in the minute before, within 20 degrees; the pitch in the same minute, within 20 degrees. A missing value is no obstacle.
+- Two moments are alike only if they also share: regular clicking or not in that minute (more than 6 s of it); the time since the last buzz (difference in ln(1 + minutes) up to 0.7, one hour at most); the minutes into the dive, within 10; the climb so far from the deepest row, within 100 m; the pitch in the minute before, within 20 degrees; the pitch in the same minute, within 20 degrees. A missing value is no obstacle.
 - Without minutes of a sound session (sonar, silent pass, noise, killer whales), treated like minutes without sound.
 - Circles placed at their middle, by the clock alone.
 - Whales with a lower and a higher share than expected, and the exact chance if each whale's mean difference could as well have the other sign.
@@ -110,7 +121,7 @@ the earliest if equal. The mean outcome over these dives is what we **expect** a
 | Only 2019 | 40 | 10 | 0 | 7.0 | .0002 |
 | Only going down again | 88 | 20 | 0 | 10.1 | .0001 |
 | Only a buzz | 88 | 20 | 0 | 15.4 | < .0001 |
-| Alike also in regular clicking | 82 | 19 | 0 | 14.5 | < .0001 |
+| Alike also in regular clicking | 82 | 19 | 0 | 14.1 | < .0001 |
 | Alike also in the last buzz | 86 | 20 | 0 | 16.2 | < .0001 |
 | Alike also in time into the dive | 85 | 20 | 0 | 14.0 | < .0001 |
 | Alike also in climb so far | 73 | 17 | 0 | 14.7 | < .0001 |

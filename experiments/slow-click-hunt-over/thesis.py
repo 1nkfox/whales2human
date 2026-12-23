@@ -42,7 +42,7 @@ def read(svg):
         x = sorted({q[0, 0] for q in ends if q[0, 0] == q[1, 0] and abs(q[0, 1] - q[1, 1]) < 20 and abs(q[0, 1] - lo[1]) < 2})
         y = sorted({q[0, 1] for q in ends if q[0, 1] == q[1, 1] and abs(q[0, 0] - q[1, 0]) < 20 and abs(q[0, 0] - lo[0]) < 2})
         y = y[:-1] if y[-1] - y[-2] < 50 else y              # the frame just above the zero tick
-        sec, met = h * 3600 / (x[1] - x[0]), m / (y[-1] - y[-2])
+        sec, met = h * 3600 * (len(x) - 1) / (x[-1] - x[0]), m * (len(y) - 1) / (y[-1] - y[0])
         real = lambda q: np.c_[(q[:, 0] - x[0]) * sec, (y[-1] - q[:, 1]) * met]
         out[n] = dict(line=[real(q) for q in o["line"]], slow=real(np.array(o["slow"])), column=sec, row=met, ticks=(x, y))
     return out

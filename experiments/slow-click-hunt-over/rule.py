@@ -101,7 +101,7 @@ def checks(T):
     start, top = np.zeros(len(T["t"])), np.zeros(len(T["t"]))
     for a, b in dives(T["t"], T["z"]):
         start[a:b], top[a:b] = np.arange(b - a), np.maximum.accumulate(T["z"][a:b]) - T["z"][a:b]
-    ago, pitch, on = np.log1p(since(T)), T["pitch"], T["clicking"] > .1
+    ago, pitch, on = np.log1p(since(T)), T["pitch"], T["clicking"] > 6      # seconds of 60
     near = lambda x, d, back=0: lambda i, j: not abs(x[i - back] - x[j - back]) > d       # a missing value is no obstacle
     return {"and clicking regularly or not in that minute": lambda i, j: on[i] == on[j], "and as long after the last buzz": near(ago, .7),
             "and as long into the dive, within 10 min": near(start, 10), "and climbed as far, within 100 m": near(top, 100),

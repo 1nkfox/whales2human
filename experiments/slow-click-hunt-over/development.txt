@@ -7,7 +7,7 @@ THE RULE                                                       88     20     0  
 2019                                                           40     10     0      7.0   0.0002     7 to 0   0.0078
 only going down again by more than 10 m                        88     20     0     10.1   0.0001    11 to 0   0.0005
 only a buzz                                                    88     20     0     15.4   0.0000    14 to 0   0.0001
-and clicking regularly or not in that minute                   82     19     0     14.5   0.0000    12 to 0   0.0002
+and clicking regularly or not in that minute                   82     19     0     14.1   0.0000    11 to 0   0.0005
 and as long after the last buzz                                86     20     0     16.2   0.0000    14 to 0   0.0001
 and as long into the dive, within 10 min                       85     20     0     14.0   0.0000    13 to 0   0.0001
 and climbed as far, within 100 m                               73     17     0     14.7   0.0000    12 to 0   0.0002
