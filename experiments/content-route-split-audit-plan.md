@@ -1,4 +1,4 @@
-# [NEW] Route and speaker-group split audit for the T-1533 human control
+# T-2045 · Route and speaker-group split audit for the T-1533 human control
 
 Owner: @SeiOkami with Codex. Exploratory structural audit of the reused HCRC Map Task v2.2 archive. It does not rerun T-1533’s transition test or establish a new positive control.
 
@@ -40,3 +40,7 @@ python -I experiments/content_route_split_audit.py --archive "$MAPTASK_ZIP"
 ```
 
 `MAPTASK_ZIP` is the caller-supplied path to the pinned archive; the command must not print it. The script must use only the Python standard library. Expected structural check before vocabulary output: 16 groups, 16 map IDs, 4 components of 4 groups, and original split route overlap 16/16. A mismatch stops the replay and is reported without changing the frozen rules.
+
+## Revision
+
+2026-12-23: After the Draft was registered as [#2045](https://github.com/DenisSergeevitch/whales2human/pull/2045), the provisional `[NEW]` title was replaced with `T-2045`. No rule, input, or comparison changed.
