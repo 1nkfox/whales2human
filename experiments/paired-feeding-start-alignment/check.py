@@ -167,9 +167,10 @@ def main():
             directions = {}
             for label, (left, right), modern in PAIRS:
                 a, b = data[left], data[right]
+                shifted_a = [{**r, "t": r["t"] + shift} for r in a]
                 shifted_b = [{**r, "t": r["t"] + shift} for r in b]
                 vals = []
-                for src, dst, x, y in ((left, right, a, shifted_b), (right, left, shifted_b, a)):
+                for src, dst, x, y in ((left, right, a, shifted_b), (right, left, b, shifted_a)):
                     result = score_direction(x, y, gap)
                     directions[(label, src, dst)] = result
                     if result:

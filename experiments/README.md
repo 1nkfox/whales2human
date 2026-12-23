@@ -44318,7 +44318,9 @@ python -I experiments/paired-feeding-start-alignment/check.py "$D/mtab.Rd" "$D/S
 Expect 81 matching `SUMMARY` and `GROUP` lines. At the published clocks, the
 2019 equal-pair onset-minus-within-bout contrasts are −8.60, −12.78, and
 −13.96 percentage points for 1, 3, and 5 permitted empty minutes. The three
-registered clock settings keep all contrasts nonpositive. The scorer can
+registered clock settings keep all contrasts nonpositive. A dated review correction
+shifts the second tag separately in each ordered direction; see the experiment
+README for corrected sensitivities and the superseded convention audit. The scorer can
 write row-locator audit cases with `--case-out`; keep that output outside the
 checkout, as done for the independent case-level recount. No source rows or
 row-level result table are included.

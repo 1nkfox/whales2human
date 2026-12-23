@@ -192,9 +192,10 @@ def main():
                 base = old if source == "S148M" else new
                 A = base[ta]
                 B0 = base[tb]
+                # Shift the second tag of the ordered pair in each direction.
                 B = [Row(r.tag, r.sec + shift, r.positive, r.valid, r.depth, r.source_row) for r in B0]
-                # Both directions use the same relative clock shift in B's clock frame.
-                dirs = [(ta, tb, direction(A, B, gap)), (tb, ta, direction(B, A, gap))]
+                A_shifted = [Row(r.tag, r.sec + shift, r.positive, r.valid, r.depth, r.source_row) for r in A]
+                dirs = [(ta, tb, direction(A, B, gap)), (tb, ta, direction(B0, A_shifted, gap))]
                 nonempty = [x[2] for x in dirs if x[2]["n"]]
                 per_group[label] = {
                     "n": sum(d["n"] for _, _, d in dirs),

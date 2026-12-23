@@ -62,17 +62,14 @@ The earlier groups are also shown, but they are not a transfer sample:
 
 | Gap rule | B shifted −30 s | Published clocks | B shifted +30 s |
 | ---: | ---: | ---: | ---: |
-| 1 empty minute | −10.03 pp | −8.60 pp | −6.10 pp |
-| 3 empty minutes | −3.57 pp | −12.78 pp | −10.28 pp |
-| 5 empty minutes | −3.54 pp | −13.96 pp | −11.46 pp |
+| 1 empty minute | −10.45 pp | −8.60 pp | −5.68 pp |
+| 3 empty minutes | −10.97 pp | −12.78 pp | −2.88 pp |
+| 5 empty minutes | −11.53 pp | −13.96 pp | −3.47 pp |
 
 The sign is stable across the registered gap and clock grid: there is no
 onset-specific excess in the 2019 pairs. The three earlier groups are
-exploratory. Their equal-group contrasts under −30/0/+30 s shifts were
-`−7.54/−0.99/−0.99`, `−5.65/−2.78/+7.54`, and
-`−5.45/+0.45/+11.76 pp` for gap rules 1, 3 and 5. The scorer and checker
-print each group's results for every clock setting; these earlier pairs are
-not transfer evidence.
+exploratory. The corrected scorer and checker print each group's results for
+every clock setting; these earlier pairs are not transfer evidence.
 
 ## Limits and nearest work
 
@@ -94,3 +91,7 @@ The next decisive test needs nearby paired tags with independently verified
 source and arrival timing, finer event-resolved feeding starts, and continuous
 movement through the same bouts. Reused one-minute tables cannot resolve
 reception or distinguish communication from shared hunting conditions.
+
+## Dated clock-sensitivity correction · 2026-12-23
+
+Following [review comment #7987640013](https://github.com/DenisSergeevitch/whales2human/pull/2029#issuecomment-7987640013), the ±30-second sensitivity now shifts the second tag of each ordered pair separately. The published-clock estimates are unchanged. The former sensitivity shifted one fixed tag as B in both directions and is superseded. Against that former convention, 0 of 1,161 case outcomes differed at 0 s and 70 differed across nonzero shifts; the number of eligible paired anchors did not change. Under the corrected shifts, the 2019 contrasts at −30/+30 s are −10.451389/−5.682870, −10.970395/−2.878289, and −11.527778/−3.472222 pp for gap rules 1, 3 and 5. Both implementations were rerun and independently matched.

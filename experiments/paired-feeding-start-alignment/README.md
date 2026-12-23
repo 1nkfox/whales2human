@@ -39,5 +39,4 @@ contribution. No source records or row-level result tables are redistributed.
 At the published clocks the equal-pair 2019 onset-minus-control contrasts
 were −8.60, −12.78 and −13.96 percentage points at the three gap rules. All
 four 2019 groups had eligible paired anchors under each rule, and the contrast
-stayed negative in every ±30-second clock sensitivity. The earlier 2005/2017
-panel varied with clock setting and is not independent confirmation.
+stayed negative in every corrected ±30-second clock sensitivity. Relative to the superseded convention, case outcomes differ for 0 of 1,161 cases at 0 s and 70 cases across nonzero shifts; eligible anchor counts are unchanged. At −30/+30 s, corrected contrasts are −10.451389/−5.682870, −10.970395/−2.878289, and −11.527778/−3.472222 pp. The earlier 2005/2017 panel varied with clock setting and is not independent confirmation.
