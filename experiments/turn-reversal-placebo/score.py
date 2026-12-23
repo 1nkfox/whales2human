@@ -152,8 +152,8 @@ def main():
               "relative_G_real": equal("G_real") / Lreal,
               "C": equal("C"), "C_without_2014-04-16": c_drop, "rows": rows}
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(json.dumps({k: v for k, v in result.items() if k != "rows"}, indent=2))
+    a.out.write_bytes((json.dumps(result, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+    print(json.dumps({k: v for k, v in result.items() if k not in ("rows", "unmatched_real")}, indent=2))
     if a.details:
         for r in rows:
             print(r)
