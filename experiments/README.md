@@ -1075,6 +1075,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1856 · A heartbeat in the tags of killer whales](orca-heart/README.md)
 
+[T-1963 · The tempo of a call and the depth of the caller](depth-gauge/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)

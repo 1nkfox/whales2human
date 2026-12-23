@@ -19,7 +19,7 @@ d["long"] = d[["ICI1", "ICI2", "ICI3", "ICI4"]].sum(axis=1)
 d["day"] = d.Tag.str[:-1]
 twin = np.zeros(len(d), bool)
 for _, q in d.groupby(["day", "nClicks"]):
-    v, t = q[["ICI1", "ICI2", "ICI3", "ICI4"]].fillna(0).values, q.Tag.values
+    v, t = q[["ICI1", "ICI2", "ICI3", "ICI4"]].fillna(0).values, q.Tag.to_numpy(object)
     same = (np.abs(v[:, None] - v[None]).max(2) < .002) & (t[:, None] != t[None])
     twin[q.index[same.any(1)]] = True
 d = d[~twin]

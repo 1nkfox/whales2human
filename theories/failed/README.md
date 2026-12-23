@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-1963 · The tempo of a call tells how deep the caller is](depth-gauge.md) | Within a dive 5R1 changes by +0.8% for each 100 m (−2.0 to +3.5, p .59). | Compare calls within a dive. That takes the whale and the day out. The beat holds while the pressure doubles. |
 | [T-1896 · Delaware braking](delaware-braking.md) | Reducing vertical travel after more irregular spacing on the other tag raised error on both dates. | Even best-case missing outcomes cannot erase the losses. Verify arrivals and continuous pressure. |
 | [T-1862 · A sperm whale rests longer before a longer hunt](breath-ahead.md) | Not supported as planned: slope −0.07 (−0.28 to +0.17) over 875 rests on 87 tags, p .75. With a shorter silence as the end of a hunt +0.15 to +0.17. | The rest grows with the depth of the last hunt, not with its length at a given depth. Try several limits for the end of a hunt. |
 | [T-1856 · Tags of gliding killer whales show a heartbeat of 11 to 29 a minute](orca-heart.md) | The planned chance level was invalid, noise without a beat passes it. With a better one little is left (by tag p .12), and tags that had come off show more. | Try the test on noise and on a tag without a whale first. Copies with random phases find rhythm in gusty noise. |
