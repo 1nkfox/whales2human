@@ -8,7 +8,7 @@ both spent trios**. In 2005 Brier error went from .079534 to .080294
 on 1,989 target minutes. The direct donor-exchange comparison had only
 four positive target minutes over two hours, below the planned support
 floor. The model lost on these records. The question of donor-specific
-response remains open.
+response remains open. The donor-depth feature uses the latest available depth without an age limit. A reviewer-only post hoc check of the four 1989 forecasts in 2005 (two each for 199a and 199c) found one donor depth 92–177 seconds old; omitting it changed the pooled Brier saving from -.000760 to -.000762. This limitation and sensitivity were identified after the frozen analysis.
 
 ## Hold one target fixed
 
