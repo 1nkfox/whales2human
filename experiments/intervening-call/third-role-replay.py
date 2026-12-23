@@ -197,7 +197,7 @@ def main(rp,dp,outdir):
     outdir.mkdir(parents=True,exist_ok=True)
     (outdir/'third-role-result.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     with (outdir/'third-role-triples.csv').open('w',newline='',encoding='utf-8') as f:
-        w=csv.DictWriter(f,fieldnames=list(details[0]) if details else ['panel','treatment','date','tag','REC','part','rowB','rowC','rowD','role_order','B','C','D','hit'])
+        w=csv.DictWriter(f,fieldnames=list(details[0]) if details else ['panel','treatment','date','tag','REC','part','rowB','rowC','rowD','role_order','B','C','D','hit'],lineterminator='\n')
         w.writeheader(); w.writerows(details)
     for p,po in result['panels'].items():
         print(p)
