@@ -35,9 +35,8 @@ def window(t, clicks, second, opening, triples, guard=0):
         return np.log1p(bisect_left(seq, cut) - bisect_left(seq, lo))
 
     r = sum(
-        x >= lo
-        for x in triples[: bisect_left(opening, cut)]
-        if x is not None and x < cut
+        lo <= start < cut and third is not None and third < cut
+        for start, third in zip(opening, triples, strict=True)
     )
     return p, count(opening), count(second), np.log1p(r)
 
@@ -63,6 +62,9 @@ def assemble(root):
         second = sorted(y[1] for y in trains if len(y) > 1)
         openings = [y[0] for y in trains]
         streams[tag] = marks, second, openings, trains
+    outside = {
+        tag: sorted({u for y in data[3] for u in y}) for tag, data in streams.items()
+    }
     features = []
     for i, end in enumerate(np.r_[first[1:], len(base)]):
         a = first[i]
@@ -92,7 +94,8 @@ def assemble(root):
                         guard,
                     )
                     assert test[:3] == expected[:3] and (guard or test[3] == r)
-            features.append([*p, c, d, r, *early, e, f])
+            external = window(t, outside[index[lines[i]]["tag"]], [], [], [])[0]
+            features.append([*p, c, d, r, *early, e, f, *external])
     z = np.array(features)
     np.testing.assert_allclose(z[:, 9], X[use, state.C], atol=1e-14)
     return base, z, first, dates, lines, origins
@@ -104,6 +107,9 @@ def summarize(base, z, first, dates, lines, origins, drop):
     sel = np.repeat(take, n)
     first = np.cumsum(sel)[first[take]] - 1
     dates, lines, origins, z = dates[take], lines[take], origins[sel], z[sel]
+    # State 0:17, recent clicks 17:26, opening/second/third 26:29,
+    # early clicks 29:37, early opening/second 37:39, outside clicks 39:48.
+    assert base.shape[1] == 17 and z.shape[1] == 31
     S = list(range(base.shape[1]))
     P = S + list(range(17, 26))
     early = S + list(range(29, 37))
@@ -140,6 +146,15 @@ def summarize(base, z, first, dates, lines, origins, drop):
                 print("match", dates[i], lines[i], origins[a], origins[j], matched[i])
         if "--detail" in sys.argv:
             print("return", int(drop), lines[i], b - a, *scores[i])
+        if not drop and matched[i] and dates[i] != "2015-03-02":
+            print(
+                "post pair",
+                lines[i],
+                origins[a],
+                origins[j],
+                np.expm1(z[[a, j], 2:7]).round().astype(int).tolist(),
+                np.expm1(c[[a, j]]).round().astype(int).tolist(),
+            )
     wins = matched > 0
     hits = z[first, 9:12] > 0
     print("drop", drop, "date n varies matched wins C D R", *NAMES)
@@ -167,6 +182,41 @@ def summarize(base, z, first, dates, lines, origins, drop):
         "equal", np.mean(daily[:-1], 0), "positive", (np.array(daily[:-1]) > 0).sum(0)
     )
     print("omit", omit.min(0), omit.max(0), flush=True)
+    challenge(model, S, P, dates, hits[:, 0], scores)
+
+
+def challenge(model, S, P, dates, hit, scores):
+    """Post hoc comparisons in challenge.md."""
+    alt = S + list(range(39, 48))
+    muted = np.empty(len(dates))
+    external = np.empty((len(dates), 2))
+    for day in sorted(set(dates)):
+        test = dates == day
+        for k, cols in enumerate((alt, alt + [26])):
+            external[test, k], _ = state.fit(model, cols, ~test, test)
+        cols = P + [26]
+        beta = model.fit(cols, ~test)
+        beta[-1] = 0
+        muted[test] = model.terms(cols, beta)[-1][test]
+    diff = scores[:, 3] - muted
+    print(
+        "post external",
+        (external[:, 0] - scores[:, 0]).mean(),
+        (external[:, 1] - external[:, 0]).mean(),
+    )
+    print(
+        "post unmute mean and positive dates",
+        diff.mean(),
+        sum(diff[dates == d].mean() > 0 for d in set(dates)),
+    )
+    for select in (hit, ~hit):
+        print(
+            "post actual C",
+            bool(hit[select][0]),
+            select.sum(),
+            diff[select].sum(),
+            (diff[select] > 1e-10).sum(),
+        )
 
 
 if __name__ == "__main__":

@@ -12480,6 +12480,25 @@ python3 -I experiments/onset-and-form.py /path/to/retagged.csv
 
 755/3,923 bins contained a focal start. Brier rose from 0.121324 to 0.121485. Own history beat other history on 12 dates for each form measure.
 
+## Opening credit
+
+[T02 · #2170](../theories/current/opening-credit.md) · [Plan](opening-credit/plan.md)
+· [Post hoc checks](opening-credit/challenge.md). Use the same 20 files, versions,
+directory layout and Python environment as [#1810](#state-before-joining).
+The first command verifies the hashes. Keep inputs unchanged for the second.
+
+```sh
+python3 -IB experiments/opening-credit/score.py "$D" --detail > "$D/credit.log"
+python3 -IB experiments/opening-credit/check.py "$D" "$D/credit.log"
+```
+
+Expect 860 returns in 98,058 places, 14 matches and 9 with the higher
+opening count at the return. G, P, J and K give +.045874, +.037110,
++.003900 and −.001875 nats. The refit drops March 2 (482 returns).
+The independent reader checks the matched lines and all nine log
+probabilities per return in both runs within .00001. Lines beginning
+with `post` are separate diagnostics outside that solver check.
+
 ## State before joining
 
 [T02 · #1810](../theories/failed/earlier-state.md) · [Plan](before-joining/plan.md).
