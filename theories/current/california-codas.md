@@ -98,17 +98,25 @@ What the surroundings show, also read afterwards. The last column is our own rea
 
 | Clip | Fresh reader | Measured rule | Around it | Our reading |
 | --- | --- | --- | --- | --- |
-| 132 | coda | pass | Quiet file. Ten even clicks that fade, none at this elevation for 34 s after | Best single candidate. A short fast train is not excluded |
-| 181 | coda | pass | Clip 330, four clicks 0.27 s apart, ends 2.9 s earlier at a delay 5.9 ms away | A place to listen for two whales. Not shown by the rule |
+| 132 | coda | pass | No other row within 3 s. Ten even clicks that fade, none at this elevation for 34 s after. **NOAA lists 32 detections of Cuvier's beaked whale on this buoy 55 to 60 min after** | Candidate. A short fast train or a beaked whale is not excluded |
+| 181 | coda | pass | Clip 330, four clicks 0.27 s apart, ends 2.9 s earlier at a delay 5.9 ms away. Cuvier's beaked whale listed 5.4 h after | A place to listen for two whales. Not shown by the rule |
 | 68 | coda | pass | Loud. Three clicks 0.23 s apart follow 4.8 s later at nearly the same elevation. Other whales click throughout | Candidate, possibly repeated |
 | 249 | coda | fail | Similar short rows 1.0 and 2.8 s after it | A repeated coda or a broken train |
-| 328 | coda | fail | A row with 0.07 s steps 7.3 s later at this elevation. Strong sound up to 30 kHz | Doubtful |
-| 99 | unsure | pass | Rows with 0.15–0.20 s steps at two or three other elevations. NOAA lists Baird's beaked whales on this buoy 99 min before and 112 min after | Probably a piece of such a train |
+| 328 | coda | fail | A row with 0.07 s steps 7.3 s later at this elevation. Strong sound up to 30 kHz. Cuvier's beaked whale listed 2.6 h before and 3.4 h after | Doubtful |
+| 99 | unsure | pass | Rows with 0.15–0.20 s steps at two or three other elevations. NOAA lists Baird's beaked whale on this buoy 100 min before and 110 min after | Probably a piece of such a train |
 | 232 | unsure | pass | Rows with 0.22–0.23 s steps at nearly this elevation 15 s before and 30 s after | Probably a piece of a train |
-| 379 | unsure | fail | Steps of about 0.07 s, or multiples of it, at this elevation for much of the file | Looks like a fast train |
+| 379 | unsure | fail | Steps of about 0.07 s, or multiples of it, at this elevation for much of the file. Dolphin whistles listed by NOAA over this time | Looks like a fast train, perhaps of dolphins |
 | 223 | no | fail | Dolphin whistles listed by NOAA over this time, more short rows with 0.06 s steps | Looks like a dolphin burst |
 
-NOAA lists sperm whale clicks within half an hour of all nine. That shows whales were near, not that they made these rows. No lead has a clear surface copy. The check found copies we had planted at 19 dB and more, and missed the two planted at 9 to 13 dB.
+NOAA lists sperm whale clicks within half an hour of all nine. That shows whales were near, not that they made these rows. For 68, 232 and 249 it lists no other toothed whale within 6 h. No lead has a clear surface copy. The check found copies we had planted at 19 dB and more, and missed the two planted at 9 to 13 dB.
+
+**Corrected on 23 December 2026 after review.** The table called 132 a "quiet file" and the "best single candidate" and left out the beaked whales that our own output listed. We checked all nine rows again. Other species were also missing for 181, 328 and 379. [The list](../../experiments/california-codas-leads-species.txt) now comes from a program that stops if a row leaves one out.
+
+**132 stays second in the listening order, but it is no longer called the best.** This reading is post hoc:
+
+- **Against Cuvier's beaked whale:** its clicks come 0.40 to 0.43 s apart and centre near 42 kHz ([Zimmer et al. 2005](https://doi.org/10.1121/1.1910225), two tagged whales). Clip 132 has steps of 0.22 to 0.24 s, most of its sound below 15 kHz and nothing over the noise above 30 kHz. The other clicks in the file look the same.
+- **Not excluded:** Baird's beaked whale. Its usual step is 0.23 s, with peaks near 9, 16, 25 and 40 kHz ([Baumann-Pickering et al. 2013](https://doi.org/10.1121/1.4804316)). So the step of 132 fits it, and so does that of 181 (0.21 to 0.25 s), whose clicks peak at 9.4 kHz. NOAA's nearest on this buoy is 43 h before 181 and over 12 days before 132. A listener should have this whale in mind for both.
+- 68 and 249 have no other toothed whale listed within 6 h, but they stay behind 132. Other whales click all through 68, and 249 fails the measured rule.
 
 **What this changes.** By the rule all nine stay open. By their surroundings 223 and 379 are candidates for fast trains, and 99 and 232 are weak, so we put these four last. A person should listen first to 181 together with 330, then to 132, 68 and 249.
 

@@ -1,4 +1,5 @@
 """Usage: python3 -s -E experiments/california_second_look_around.py DATA_DIR AllDetections_wGPS.csv
+       python3 -s -E experiments/california_second_look_around.py --species AllDetections_wGPS.csv
 
 What lies around the nine leads: the source of the table "What the surroundings show" in california-codas.md. Descriptive, read
 after the marks, and it classifies nothing. Run california_second_look.py DATA_DIR S19A.csv first: this reads its item sounds,
@@ -9,6 +10,10 @@ its recordings, the finder's tables in DATA_DIR/held-out and NOAA's published de
 - the energy of its clicks by band at the recorder's own rate, over the noise, beside other clicks of like level;
 - whether its clicks have a surface copy: a companion at one lag (4 to 400 ms) and one other delay, against 400 random places.
 The last check is repeated on the planted codas, where the copies are known. Needs numpy, scipy and the flac command.
+
+--species needs no sound. For each lead it prints all of NOAA's detections of other toothed whales within 6 h, in minutes from
+the lead, and the nearest one of each kind in the whole record of the buoy. It ends with an error if the table of the
+surroundings in california-codas.md does not name a kind found within 6 h in the row of that lead.
 """
 
 import csv
@@ -24,6 +29,14 @@ import numpy as np
 import california_second_look as sl
 
 BANDS = [(2, 5), (5, 10), (10, 15), (15, 20), (20, 30), (30, 45), (45, 60), (60, 100)]  # kHz
+PAGE = Path(__file__).parents[1] / "theories/current/california-codas.md"
+NOT_OTHER = ("Pm", "Bp", "Bm")  # sperm, fin and blue whales
+BALEEN = ("Mn", "Ba", "Er", "B. borealis")
+NAMES = {  # as the page calls them
+    "BB": "Baird's beaked whale", "ZC": "Cuvier's beaked whale", "MS": "Stejneger's beaked whale", "MC": "Hubbs' beaked whale",
+    "BW": "beaked whale, kind unknown", "BW43": "beaked whale BW43", "BWC": "beaked whale BWC", "UO": "dolphin whistles",
+    "Lo": "Pacific white-sided dolphin", "Gg": "Risso's dolphin", "NBHF": "porpoise or like",
+}
 
 
 def when(stem):
@@ -63,12 +76,63 @@ def spectrum(flac, times):
     return out
 
 
+def detections(path):
+    with open(path, newline="") as f:
+        return [r for r in csv.DictReader(f) if r["DriftName"][:4] in ("PASC", "CCES")]
+
+
+def here(noaa, file):
+    """NOAA's detections on the buoy of this file: kind, start and end (None if not given), min from the start of the file."""
+    drift, number = file.split("-")[2].split("_")
+    name, at = f"{drift.upper()}_{int(number):03d}", when(file)
+    for r in noaa:
+        if r["DriftName"] == name:
+            a, b = (None if v in ("", "NA") else (datetime.fromisoformat(v[:19]) - at).total_seconds() / 60 for v in (r["UTC"], r["end"]))
+            yield r["species"], a, b
+
+
+def listed(noaa, file):
+    near, nearest = Counter(), {}
+    for kind, gap, end in here(noaa, file):
+        if -30 <= gap <= 32 or (end is not None and gap <= 0 <= end):
+            near[kind] += 1
+        if kind not in NOT_OTHER and abs(gap) < 360:
+            nearest.setdefault(kind, []).append(gap)
+    sides = {s: [f"{x:+.0f}" for x in (max((g for g in v if g <= 0), default=None), min((g for g in v if g > 0), default=None)) if x is not None] for s, v in nearest.items()}
+    return f"  NOAA within 30 min or spanning the file: {dict(near)}", f"  NOAA, other species, nearest start before and after within 6 h, min: {sides or 'none'}"
+
+
+def species(noaa):
+    rows = dict(re.findall(r"^\| (\d+) (\|.*)$", PAGE.read_text().split("What the surroundings show")[1].split("\n\n")[1], re.M))
+    unnamed = []
+    for it in sorted((r for r in sl.rd(sl.ITEMS) if r["kind"] == "lead"), key=lambda r: int(r["lead"])):
+        kinds, lead = {}, float(it["start_s"]) / 60
+        for kind, a, b in here(noaa, it["file"]):
+            if kind not in NOT_OTHER + BALEEN:
+                kinds.setdefault(kind, []).append((a - lead, (a if b is None else b) - lead))
+        print(f"clip {it['lead']}, {it['file']}")
+        close = {k: [(a, b) for a, b in v if a < 360 and b > -360] for k, v in kinds.items()}
+        for k in sorted(k for k, v in close.items() if v):
+            before, over, after = ([x for x in close[k] if t(x)] for t in (lambda x: x[1] < 0, lambda x: x[0] <= 0 <= x[1], lambda x: x[0] > 0))
+            parts = [f"{len(v)} {w}, {min(a for a, _ in v):+.1f} to {max(b for _, b in v):+.1f} min" for w, v in (("before", before), ("over the lead", over), ("after", after)) if v]
+            print(f"  within 6 h: {NAMES[k]}: " + "; ".join(parts))
+            if NAMES[k].lower() not in rows[it["lead"]].lower():
+                unnamed.append(f"{it['lead']}: {NAMES[k]}")
+        if not any(close.values()):
+            print("  within 6 h: none")
+        print("  nearest in the whole record, h:", "; ".join(f"{NAMES[k]} {min((0 if a <= 0 <= b else a if a > 0 else b for a, b in v), key=abs) / 60:+.1f}" for k, v in sorted(kinds.items())) or "none")
+    if unnamed:
+        raise SystemExit("not named on the page: " + ", ".join(unnamed))
+    print("every kind found within 6 h is named in the row of its lead on the page")
+
+
 def main():
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
+    if sys.argv[1] == "--species":
+        return species(detections(sys.argv[2]))
     data, rng = Path(sys.argv[1]), np.random.default_rng(3)
-    with open(sys.argv[2], newline="") as f:
-        noaa = [r for r in csv.DictReader(f) if r["DriftName"][:4] in ("PASC", "CCES")]
+    noaa = detections(sys.argv[2])
     items = [r for r in sl.rd(sl.ITEMS) if r["kind"] in ("lead", "real")]
     print("bands of the energy line, kHz:", *(f"{a}-{b}" for a, b in BANDS), end="\n\n")
     for it in sorted(items, key=lambda r: (r["kind"], int(r["lead"]), int(r["number"]))):
@@ -98,19 +162,7 @@ def main():
             ("in the file at this elevation", [r for r in runs if abs(r[0][3] - d) <= 0.3 and abs(r[0][0] - a) > 0.1]),
         ):
             print(f"  finder runs {name}:", "; ".join(f"{q[0] - a:+.2f} s, {q[3]:.2f} ms, gaps {g}" for q, g in some) or "none")
-        drift, number = it["file"].split("-")[2].split("_")
-        at, near, nearest = when(it["file"]), Counter(), {}
-        for r in noaa:
-            if r["DriftName"] == f"{drift.upper()}_{int(number):03d}":
-                gap = (datetime.fromisoformat(r["UTC"][:19]) - at).total_seconds() / 60
-                spans = r["end"] not in ("", "NA") and gap <= 0 and datetime.fromisoformat(r["end"][:19]) >= at
-                if -30 <= gap <= 32 or spans:
-                    near[r["species"]] += 1
-                if r["species"] not in ("Pm", "Bp", "Bm") and abs(gap) < 360:
-                    nearest.setdefault(r["species"], []).append(gap)
-        print("  NOAA within 30 min or spanning the file:", dict(near))
-        sides = {s: [f"{x:+.0f}" for x in (max((g for g in v if g <= 0), default=None), min((g for g in v if g > 0), default=None)) if x is not None] for s, v in nearest.items()}
-        print("  NOAA, other species, nearest start before and after within 6 h, min:", sides or "none")
+        print("\n".join(listed(noaa, it["file"])))
         level = float(it["level_found_db"])
         like = c[(np.abs(c[:, 1] - level) < 4) & (np.abs(c[:, 2] - d) > 0.3), 0][:400]
         flac = next(q for q in (data / "second-look").glob("*.flac") if it["file"].endswith(q.stem))
