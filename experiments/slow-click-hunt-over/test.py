@@ -12,10 +12,10 @@ from tables import s148m
 GAP = {"sw05_199c": (2 * 3600 + 46, 2 * 3600 + 29 * 60 + 36)}       # seconds after tagging without sound
 
 
-def tables(svg, depths, fit=True):
+def tables(svg, depths, fit=True, drawing=None):
     """Whale -> table with slow clicks, and what the reading can tell without them."""
     A, out, info = s148m(depths), {}, {}
-    for w, o in thesis.read(svg).items():
+    for w, o in (drawing or thesis.read(svg)).items():
         T = A[w]
         if w in GAP:
             T = dict(T, heard=T["heard"] & ~((T["t"] + 60 > GAP[w][0]) & (T["t"] < GAP[w][1])))

@@ -2,6 +2,8 @@
 
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Pushed before any slow click of the six test whales was set beside what the whale did next. The question, the rules and the programs are by Claude Code (Opus 5.6).
 
+> **Result, 23 December 2026: held by rule 8, by a small margin.** 4 of 35 against 6.5 expected, chance .040. The check on regular clicking leaves nothing of it. See the [page](../../discoveries/slow-click-hunt-over.md). The text below is the plan as it stood before the score.
+
 ## Question
 
 Male sperm whales in the north hunt with regular clicks and buzzes. Now and then they make a **slow click**, a loud single click that is thought to be a call to other whales and not a way to find food ([Oliveira et al. 2013](../../SOURCES.md#s378o-male-slow-clicks)). They make many of them on the way up.
