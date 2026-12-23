@@ -76,6 +76,8 @@ Fifteen more programs of mine on S06 were run in the same way ([output with the 
 
 **With the nine added** all 26 programs were run again ([output](results/cut-25.txt)). Twenty-two give what they gave with sixteen. Four move in the third digit and keep their verdicts: `corkscrew` on the way up +0.02 turns, p .78, `swim-rhythm` own calls 0.663, p .014, `which-ear` −0.34 degrees, p .62, and the calls lost at the surface +38 points, p .0002.
 
+**One result sits on the limit** (count by @sergey-nechaev, [#2403](https://github.com/DenisSergeevitch/whales2human/pull/2403)). It was not among the 26: the second plan of T-1894, `scan-step/sideways.py --held`. Uncut its slope is −0.57, p .003, and it holds. Cut at the times of T-1632 it is −0.38, p .043, between holding and not. Cut where the tag starts to rise, about a minute later, it is −0.52, p .007, and holds. All of the change comes from 3 of 508 windows on sw14_106b, the whale that carries this result anyway. So a minute more or less matters where few windows decide.
+
 *A first version of this page knew six tags and said that no roll falls after them. With sixteen, one of 1,769 does.*
 
 ```sh
