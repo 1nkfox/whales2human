@@ -356,6 +356,10 @@ def test_audit_subcommand() -> None:
         assert "LOG.md: PR #501 row is detached from the table" in det.stderr, det.stderr
         assert "SOURCES.md: PR #501 row is detached from the table" in det.stderr, det.stderr
         assert "theories/failed/README.md: PR #501 row is detached from the table" in det.stderr, det.stderr
+        det_nobase = run([sys.executable, "-I", str(TOOL), "--root", str(repo), "audit", "--pr", "501"])
+        assert det_nobase.returncode == 1, det_nobase.stdout
+        assert "LOG.md: PR #501 row is detached from the table" in det_nobase.stderr, det_nobase.stderr
+        assert "SOURCES.md: PR #501 row is detached from the table" in det_nobase.stderr, det_nobase.stderr
     print("PASS: audit verifies real PR #1290 and catches misplaced/detached rows and broken links")
 
 
