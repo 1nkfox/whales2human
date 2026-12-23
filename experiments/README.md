@@ -42777,6 +42777,10 @@ Expect [blue-output.txt](independent-recording-leads/blue-output.txt): four exac
 
 [Report](../theories/current/independent-recording-leads.md#follow-up-decaf-bahamas-archive--identifiers-are-station-like-not-motion-tracks) · [script](independent-recording-leads/decaf_audit.py) · [expected output](independent-recording-leads/decaf-output.txt). Follow-up T-1575, [S1575D](../SOURCES.md#s1575d-decaf-bahamas-samples), run the exact curl and Python commands in the report on the original JSON outside the checkout (Python 3.11+). Expect 49 rows, 5 dates, 13 timestamp labels, 20 station-like identifiers and 20 station coordinate pairs; 12 recur, every ID has one coordinate pair. Check case-sensitive fields, exact strings/numeric coordinates, clock offset modulo 86400, no independent motion; replay is not a score. Separate SQLite aggregation agrees. Reject changed input by default, keep source rows private.
 
+## Greenpeace survey coverage audit
+
+[T-1575 report and acquisition commands](../theories/current/independent-recording-leads.md#follow-up-greenpeace-survey-series--synchronous-recordings-reported-independent-motion-unverified) · [audit](independent-recording-leads/witness_audit.py) · [expected output](independent-recording-leads/witness-output.txt). Python 3.12.16 standard library, pdftotext 25.03.0. Six exact input files, hashes guarded; all originals remain outside the checkout. Expect 22/8 acoustic/visual 2024, 42/6 2026, 310+134 sperm occurrence rows with zero organismID and media, no movement linkage. Exact printed-minute comparisons are not clock alignment; no biological outcome scored. Credits [S1575Y](../SOURCES.md#s1575y-witness-nordic-seas) and [S1575I](../SOURCES.md#s1575i-arctic-sunrise-saya-de-malha).
+
 ## T-792 Depth peer
 
 [Plan](depth-peer-plan.md) · [After scoring](depth-peer-check.md) · [Report](../theories/failed/depth-peer.md)
