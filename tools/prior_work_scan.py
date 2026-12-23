@@ -1,22 +1,18 @@
-"""Read-only prior-work and clone finder for whales2human.
+"""Strictly read-only prior-work and Python-clone finder for whales2human.
 
-Standard library only (Python 3.9+). Optionally delegates large code-clone scans
-to Apache-2.0 `fastscan` (https://github.com/crimeacs/fastscan) when installed.
+Python 3.9+ standard library only; never writes to disk or executes external programs.
 
 Usage:
     python3 -I tools/prior_work_scan.py --query theories/current/dive-intention.md --top 8
     python3 -I tools/prior_work_scan.py --query "coda tempo matching within 5 seconds" --top 8
     python3 -I tools/prior_work_scan.py --clones experiments/my_script.py --against experiments/
-    python3 -I tools/prior_work_scan.py --export-jsonl /tmp/w2h_corpus.jsonl
 """
 from __future__ import annotations
 
 import argparse
-import json
+import math
 import re
-import shutil
-import subprocess
-import sys
+from collections import Counter
 from pathlib import Path
 
 WORD_RE = re.compile(r"[a-z0-9_]+")
@@ -70,12 +66,20 @@ def jaccard(a: set, b: set) -> float:
     return inter / (len(a) + len(b) - inter)
 
 
-def query_prior_work(root: Path, query_arg: str, top_k: int = 8) -> list[dict]:
-    q_path = Path(query_arg)
+def _safe_is_file(arg: str) -> Path | None:
+    try:
+        p = Path(arg)
+        return p if p.is_file() else None
+    except OSError:
+        return None
+
+
+def query_prior_work(root: Path, query_arg: str, top_k: int = 8) -> tuple[list[dict], str, int]:
+    q_file = _safe_is_file(query_arg)
     exclude_resolved: Path | None = None
-    if q_path.is_file():
-        q_text = q_path.read_text(encoding="utf-8", errors="replace")
-        exclude_resolved = q_path.resolve()
+    if q_file is not None:
+        q_text = q_file.read_text(encoding="utf-8", errors="replace")
+        exclude_resolved = q_file.resolve()
     else:
         q_text = query_arg
 
@@ -83,20 +87,34 @@ def query_prior_work(root: Path, query_arg: str, top_k: int = 8) -> list[dict]:
     q_sh3 = shingles(q_toks, 3)
     q_uni = set(q_toks)
     if not q_uni:
-        return []
-    short_query = (exclude_resolved is None) and (len(q_toks) < 30)
+        return [], "empty", 0
 
-    scored: list[dict] = []
+    docs: list[tuple[Path, str, list[str], set[str], set[tuple[str, ...]]]] = []
+    df: Counter[str] = Counter()
     for p in iter_corpus_files(root):
         if exclude_resolved is not None and p.resolve() == exclude_resolved:
             continue
         text = p.read_text(encoding="utf-8", errors="replace")
         toks = tokenize(text)
-        sh3 = shingles(toks, 3)
         uni = set(toks)
+        sh3 = shingles(toks, 3)
+        docs.append((p, extract_title(text, p.stem), toks, uni, sh3))
+        for w in uni:
+            df[w] += 1
+
+    n_docs = len(docs)
+    short_query = (exclude_resolved is None) and (len(q_toks) < 30)
+    mode = "0.5*3-gram containment + 0.5*IDF-weighted token containment" if short_query else "0.7*3-gram Jaccard + 0.3*token Jaccard"
+
+    idf = {w: math.log((n_docs + 1.0) / (df[w] + 1.0)) + 1.0 for w in q_uni}
+    q_idf_sum = sum(idf.values()) or 1.0
+
+    scored: list[dict] = []
+    for p, title, _toks, uni, sh3 in docs:
         if short_query:
-            j1 = len(q_uni & uni) / len(q_uni)
-            j3 = len(q_sh3 & sh3) / len(q_sh3) if q_sh3 else 0.0
+            matched_idf = sum(idf[w] for w in (q_uni & uni))
+            j1 = matched_idf / q_idf_sum
+            j3 = (len(q_sh3 & sh3) / len(q_sh3)) if q_sh3 else 0.0
             score = 0.5 * j3 + 0.5 * j1
         else:
             j3 = jaccard(q_sh3, sh3)
@@ -105,27 +123,19 @@ def query_prior_work(root: Path, query_arg: str, top_k: int = 8) -> list[dict]:
         if score > 0.0:
             scored.append({
                 "path": str(p.relative_to(root)),
-                "title": extract_title(text, p.stem),
+                "title": title,
                 "score": round(score, 4),
-                "shingle3_jaccard": round(j3, 4),
-                "token_jaccard": round(j1, 4),
+                "shingle3": round(j3, 4),
+                "token_score": round(j1, 4),
             })
 
-    scored.sort(key=lambda r: (-r["score"], -r["shingle3_jaccard"], r["path"]))
-    return scored[:top_k]
-
-
-def export_jsonl(root: Path, out_path: Path) -> int:
-    files = iter_corpus_files(root)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w", encoding="utf-8") as f:
-        for p in files:
-            rec = {
-                "id": str(p.relative_to(root)),
-                "text": p.read_text(encoding="utf-8", errors="replace"),
-            }
-            f.write(json.dumps(rec) + "\n")
-    return len(files)
+    scored.sort(key=lambda r: (-r["score"], -r["shingle3"], r["path"]))
+    top = scored[:top_k]
+    ties_at_cutoff = 0
+    if top and len(scored) > top_k:
+        cutoff = top[-1]["score"]
+        ties_at_cutoff = sum(1 for r in scored[top_k:] if r["score"] == cutoff)
+    return top, mode, ties_at_cutoff
 
 
 def _norm_lines(path: Path) -> list[str]:
@@ -139,7 +149,9 @@ def _norm_lines(path: Path) -> list[str]:
 
 def stdlib_clone_scan(target: Path, against: Path, threshold: float = 0.5, top_k: int = 10) -> list[dict]:
     if not target.is_file():
-        raise SystemExit(f"Stdlib fallback requires a single file for --clones (got {target}); install fastscan for directory scans.")
+        raise SystemExit(f"Error: --clones target must be an existing file (got {target}).")
+    if not against.exists():
+        raise SystemExit(f"Error: --against path does not exist ({against}).")
     t_lines = _norm_lines(target)
     t_sh = shingles(t_lines, 5)
     if not t_sh:
@@ -158,55 +170,32 @@ def stdlib_clone_scan(target: Path, against: Path, threshold: float = 0.5, top_k
     return hits[:top_k]
 
 
-def run_clones(target: Path, against: Path, min_lines: int, threshold: float, fastscan_bin: str | None) -> int:
-    exe = fastscan_bin or shutil.which("fastscan")
-    if exe:
-        cmd = [
-            exe, "clones", str(target),
-            "--against", str(against),
-            "--min-lines", str(min_lines),
-            "-s", str(threshold),
-            "--reporters", "console",
-        ]
-        proc = subprocess.run(cmd, check=False)
-        return proc.returncode
-
-    hits = stdlib_clone_scan(target, against, threshold=threshold)
-    print(f"[stdlib fallback; install fastscan for sub-second Type-3 clone search] {len(hits)} matches >= {threshold}:")
-    for h in hits:
-        print(f"  {h['line5_jaccard']:.4f}  {h['file']}")
-    return 0
-
-
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Find closest prior studies or code clones in whales2human.")
+    ap = argparse.ArgumentParser(description="Read-only prior-work and Python-clone finder for whales2human.")
     ap.add_argument("--root", type=Path, default=Path("."), help="Repository root (default: .)")
     ap.add_argument("--query", help="Draft markdown path or free-text query to match against discoveries/ and theories/")
     ap.add_argument("--top", type=int, default=8, help="Number of closest prior studies to display (default: 8)")
-    ap.add_argument("--export-jsonl", type=Path, help="Export discoveries/ and theories/ to JSONL for fastscan dedup")
-    ap.add_argument("--clones", type=Path, help="Script or directory to check for code clones")
-    ap.add_argument("--against", type=Path, default=Path("experiments"), help="Reference directory for --clones (default: experiments)")
-    ap.add_argument("--min-lines", type=int, default=15, help="Minimum clone lines for fastscan (default: 15)")
-    ap.add_argument("--threshold", type=float, default=0.75, help="Similarity threshold for --clones (default: 0.75)")
-    ap.add_argument("--fastscan-bin", default=None, help="Optional explicit path to fastscan binary")
+    ap.add_argument("--clones", type=Path, help="Python file to check for 5-line shingle overlap")
+    ap.add_argument("--against", type=Path, default=Path("experiments"), help="Reference file or directory for --clones (default: experiments)")
+    ap.add_argument("--threshold", type=float, default=0.5, help="Similarity threshold for --clones (default: 0.5)")
     args = ap.parse_args(argv)
 
     did_work = False
     if args.query:
         did_work = True
-        hits = query_prior_work(args.root, args.query, top_k=args.top)
-        print(f"Top {len(hits)} closest prior studies (score = 0.7*3-gram + 0.3*token Jaccard):")
+        hits, mode, ties = query_prior_work(args.root, args.query, top_k=args.top)
+        print(f"Top {len(hits)} closest prior studies ({mode}):")
         for h in hits:
-            print(f"  {h['score']:.4f} (3g={h['shingle3_jaccard']:.4f}, tok={h['token_jaccard']:.4f})  {h['path']}  |  {h['title']}")
-
-    if args.export_jsonl:
-        did_work = True
-        n = export_jsonl(args.root, args.export_jsonl)
-        print(f"Exported {n} documents to {args.export_jsonl}")
+            print(f"  {h['score']:.4f} (3g={h['shingle3']:.4f}, tok={h['token_score']:.4f})  {h['path']}  |  {h['title']}")
+        if ties:
+            print(f"  (+{ties} additional page(s) tied at score {hits[-1]['score']:.4f})")
 
     if args.clones:
         did_work = True
-        return run_clones(args.clones, args.against, args.min_lines, args.threshold, args.fastscan_bin)
+        hits = stdlib_clone_scan(args.clones, args.against, threshold=args.threshold)
+        print(f"5-line shingle matches >= {args.threshold} ({len(hits)} shown):")
+        for h in hits:
+            print(f"  {h['line5_jaccard']:.4f}  {h['file']}")
 
     if not did_work:
         ap.print_help()
