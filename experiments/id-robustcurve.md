@@ -67,6 +67,10 @@ gallery dates may be in the future, and catalogue labels may depend
 on pulse spacing. The experiment cannot measure natural label errors,
 independent animal identity or whether a real source changed.
 
+## Does changing the reference representation help?
+
+After seeing the primary outcome, we [crossed training and query pooling](id-matchedcurve.md) under a separate [plan](id-matchedcurve-plan.md). At a common 133 answers on unchanged data, training with medians added four errors for either query representation. Matching the two representations did not repair the loss.
+
 ## Replay
 
 Credit Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues),
