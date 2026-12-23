@@ -68,3 +68,8 @@ Written on 2026-12-23 after all three scores. Everything above is unchanged sinc
 | Test 3, Savannah Deep and Wilmington | +0.59 (0.36 to 0.76), 0.05% of draws | met |
 
 CHB had no pair in 2017-2018. [Page](../../discoveries/shared-pace.md), [tests 1 and 2](pace-test.txt), [test 3](pace-test-3.txt), [checks after the scores](pace-after.txt).
+
+**Two corrections after review**, 2026-12-23, on [#1978](https://github.com/DenisSergeevitch/whales2human/pull/1978). No verdict changes.
+
+- The text above says "within a fifth of the one before". The code frozen in the same commit takes a fifth of the later interval. As worded, test 1 would give +0.40 (0.04 to 0.66) and pass rule 1, and the forecast would still fail. The verdict stays with the code that was scored.
+- "Every station-day counts once" is not exact. Days on which whales differ more from the mean weigh more in the ratio. "0 if they are as different as whales of different days" holds for many days. With few days those draws lie below 0 (test 2 -0.34, test 3 -0.21).
