@@ -7,6 +7,7 @@ Python 3.11 or newer with NumPy and pandas. Inputs: `clall.txt` and `ListOfTagsU
 ```sh
 python3 -I experiments/click-budget/score.py clall.txt ListOfTagsUsed.txt --real      # also --count --planted
 python3 -I experiments/click-budget/check.py clall.txt                                # second program
+python3 -I experiments/click-budget/named.py clall.txt ListOfTagsUsed.txt             # after review: named tags alone, other silences
 ```
 
 Expect −0.05 (−0.27 to +0.10) and −0.18 (−0.32 to −0.03). 0 is time, 1 is count.
