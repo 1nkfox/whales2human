@@ -93,3 +93,24 @@ print(f"slow fifth after a sharp opening: 7/9 here, 2/20 in #1342, exact two-sam
 for cut in (110, 120, 130, 140, 150):
     s = [c for c in calls if sharp(c)]
     print(cut, "ms: sharp quick", sum(long(c) for c in s if c[2][3] < cut), "/", sum(c[2][3] < cut for c in s))
+
+if len(sys.argv) > 2:
+    # The same team's May 2018 sheets (S04): the 19 behind W04's launch row, without sw143a_Coda_8.
+    pins = {pathlib.PurePosixPath(n).name: d for d, n in
+            (x.split() for x in (here / "inputs.sha256").read_text().splitlines() if x.strip())}
+    may = []
+    for path in sorted(pathlib.Path(sys.argv[2]).glob("sw14*.xls")):
+        if path.stem == "sw143a_Coda_8" or path.name not in pins:
+            continue
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != pins[path.name]:
+            sys.exit(f"{path.name} is not the listed file")
+        sheet = xlrd.open_workbook(file_contents=data).sheet_by_index(0)
+        if not any(sheet.cell_value(i, 1) != "" for i in range(1, sheet.nrows)):
+            continue  # no caller roles, left out at launch
+        for i in range(1, sheet.nrows):
+            t = [c for c in sheet.row_values(i)[4:] if isinstance(c, float)]
+            g = tuple(round(1000 * (b - a)) for a, b in zip(t, t[1:]))
+            if len(g) > 3 and min(g[:2]) >= 220 and 15 <= g[2] < 160 and min(g) > 0:
+                may.append((path.stem, i, g))
+    print("\nMay 2018, same team:", len(may), "calls on", len({c[0][:5] for c in may}), "dates;", table(may))

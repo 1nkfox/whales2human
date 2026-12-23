@@ -62,6 +62,8 @@ Added 23 December 2026 in [#2174](https://github.com/DenisSergeevitch/whales2hum
 
 **Why the sharp calls differ is open.** Only 2 of the 9 sharp sevens here have a quick fifth click, against 10 of 12 on the other Caribbean dates. They may be another kind of call or other whales, or two calls written in one row: the [audio check](../theories/current/remote-sevens.md) could not tell one voice from two in 7 of these 9.
 
+**The marking team alone does not explain it.** The same team's sheets of 20 and 23 May 2018 ([S04](../SOURCES.md#s04-may-recordings), W04's launch row) lean the old way: sharp calls reach seven in 5 of 6 after a quick fifth click and 2 of 5 after a slow one, mild calls in 1 of 22 and 2 of 24. This was counted after the score and is far too few to confirm the rule.
+
 The test was weak from the start: with a rule as strong as above, it would say HOLDS in about half of simulated cases.
 
 ## How much of this was blind
