@@ -110,7 +110,9 @@ Another model (GPT-6.2 in omp) wrote [recount.py](recount.py) from this plan up 
 
 ## What a holder would send back
 
-Holders can run the program themselves. It prints counts per day, two results with their ranges, and the verdict. The day can be any label, so it need not be a date. It prints no times and no film names.
+Holders can run the program themselves. It prints counts per day, two results with their ranges, and the verdict. With `--counts` it also writes one small table: the seconds and starts of every filming day and class, for both counts. The days in it are numbered, so it gives no dates, no times and no film names. That table is all we need, also for putting logs together (`--together`). The self-test checks that this gives the same answer as putting the films themselves together.
+
+After a yes, one step has to happen where the films are: the check of 30 approaches.
 
 ## Several logs
 

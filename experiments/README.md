@@ -42170,7 +42170,8 @@ No data are needed for these commands. They use made-up logs. Python 3.11 or new
 E=experiments/next-approach
 python3 -I $E/next_approach.py --self-test
 python3 -I $E/next_approach.py --example "$D/example"
-python3 -I $E/next_approach.py --log "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
+python3 -I $E/next_approach.py --log "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv" --counts "$D/counts.csv"
+python3 -I $E/next_approach.py --together "$D/counts.csv"
 python3 -I $E/recount.py "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
 python3 -I $E/next_approach.py --simulate
 python3 -I $E/late_check.py
