@@ -117,7 +117,8 @@ def train(train_cases, model):
         for j, col in enumerate(zip(*standardized)):
             if variance[j] == 0:
                 continue
-            change = sum(a * b for a, b in zip(col, residuals)) / (sum(a * a for a in col) + 1)
+            change = (sum(a * b for a, b in zip(col, residuals)) - coefs[j])
+            change /= sum(a * a for a in col) + 1
             coefs[j] += change
             residuals = [res - change * value for res, value in zip(residuals, col)]
             largest = max(largest, abs(change))
