@@ -1740,6 +1740,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*
 
+*Reviewed 2026-12-23 in [#2326](https://github.com/DenisSergeevitch/whales2human/pull/2326). No discovery changed. [T-2326](theories/failed/id-delayreplica.md) Fractional offsets resolve ties but the original gain depends on one date. Delay groups cannot establish source identity.*
+
 *Reviewed 2026-12-23 in [#1814](https://github.com/DenisSergeevitch/whales2human/pull/1814). No discovery changed. [T-1814](theories/failed/id-sequence.md) Nearest acoustic triples also left total known hits unchanged at 105/132.*
 
 *Reviewed 2026-12-22 in [#1446](https://github.com/DenisSergeevitch/whales2human/pull/1446). No discovery changed. [T-1446](theories/failed/id-margin.md) The measurement screen did not improve label selection.*

@@ -79,3 +79,39 @@ git diff --exit-code -- experiments/id-delayreplica-pairs.csv
 python3 -IB experiments/id_delayreplica_score.py "$@" | cmp - experiments/id-delayreplica-results.txt
 git diff --exit-code -- experiments/id-delayreplica-scores.csv
 ```
+
+## What happens to tied pairs?
+
+[Fractional delays](id-delayties.md) increased both panel means,
+but reversing the fractional correction produced the same original
+mean. In [permutations](id-delayplacebo.md) the gains exceeded
+the 95th percentile on each full panel. Removing April 15 erased
+the original gain. [Moving the window](id-delayjitter.md) changed
+one of 104 pair scores. Robustness to window placement does not
+resolve the dependence on recording date.
+
+### Preparing the original panel for the supplements
+
+For the optional waveform replays, follow the [pilot audio instructions](id-delayreplicate.md)
+and fetch the original marks, manifest and five marked prefixes
+with the commands below. The destination paths match the commands
+in the three supplements. Run from the repository root in a fresh
+workspace.
+
+```bash
+set -eo pipefail
+out=../research-id-channelcheck/experiments
+mkdir -p "$out" ../inputs/channelcheck
+src=https://raw.githubusercontent.com/alitsvin/whales2human/e05f1981fdcfcc36319676256b8d53cd7f02142d/experiments
+for table in id-channelcheck-marks.csv id-channelcheck-prefixes.sha256; do
+  curl -fsSL "$src/$table" -o "$out/$table"
+done
+base=https://storage.googleapis.com/noaa-passive-bioacoustic/adeon/audio/ble
+tail -n +2 "$out/id-channelcheck-marks.csv" | cut -d, -f1 | sort -u |
+while read -r name; do
+  device=$(printf '%s' "$name" | cut -c1-7 | tr '[:upper:]' '[:lower:]')
+  curl -fsSL --range 0-1048575 --max-filesize 1048576 \
+    "$base/adeon_ble_${device}.1-2-3-4.16/audio/$name" \
+    -o "../inputs/channelcheck/$name.prefix"
+done
+```
