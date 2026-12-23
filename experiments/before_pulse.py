@@ -65,7 +65,7 @@ def peak(x, lo, hi, cut=None):
     return max(peak(x, u, v) for u, v in [(lo, a), (b, hi)] if v - u >= 2)
 
 
-def measure(audio, sheet, remote, flow):
+def measure(audio, sheet, remote, flow, symmetric=False):
     y, fs = sf.read(str(audio), dtype="float64", always_2d=True)
     x = y.mean(axis=1)
     half = round(fs * 0.5)
@@ -98,7 +98,10 @@ def measure(audio, sheet, remote, flow):
             assert peak(x[:hi], lo, hi) == value
         clipped = any(np.max(abs(y[lo:hi])) >= 0.999 for lo, hi in windows)
         l, r = windows[1]
-        cuts = [(i - round(0.010 * fs), i + guard) for i in (a, round((a + b) / 2))]
+        mid = round((a + b) / 2)
+        first_cut = (a - round(0.010 * fs), a + guard)
+        before, after = (0.015, 0.015) if symmetric else (0.010, 0.020)
+        cuts = [first_cut, (mid - round(before * fs), mid + round(after * fs))]
         removed = []
         if all(l <= u < v <= r and max(u - l, r - v) >= 2 for u, v in cuts):
             removed = [credit(levels[0], peak(x, l, r, c)) for c in cuts]
@@ -178,12 +181,14 @@ def report(name, groups, flow):
     )
 
 
-def main(remote, may):
+def main(remote, may, symmetric=False):
     panels = defaultdict(lambda: defaultdict(list))
     flows = defaultdict(Counter)
     for panel, block, root, sheet, audio in inputs(remote, may):
         rows = list(
-            measure(root / audio, root / sheet, panel == "Remote", flows[panel])
+            measure(
+                root / audio, root / sheet, panel == "Remote", flows[panel], symmetric
+            )
         )
         panels[panel][block].extend(rows)
         if "--detail" in sys.argv:
@@ -194,4 +199,4 @@ def main(remote, may):
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:3]))
+    main(*map(Path, sys.argv[1:3]), symmetric="--symmetric-midpoint" in sys.argv[3:])

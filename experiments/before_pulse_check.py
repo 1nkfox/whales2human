@@ -32,7 +32,7 @@ def recordings(remote, may):
             yield name[:3], stem, may / "S04" / (stem + ".xls")
 
 
-def measure(p, is_remote):
+def measure(p, is_remote, symmetric=False):
     if is_remote:
         rate, samples = wavfile.read(p.with_suffix(".WAV"), mmap=True)
         assert samples.dtype == np.int16
@@ -77,9 +77,12 @@ def measure(p, is_remote):
                 amplitudes.append(int(diffs.max()))
                 if time == second and not older:
                     right = np.arange(low + 1, high)
-                    for mid in (first, round((first + second) / 2)):
-                        if low <= mid - 10 * ms and mid + 20 * ms <= high:
-                            ok = (right < mid - 10 * ms) | (right > mid + 20 * ms)
+                    midpoint = round((first + second) / 2)
+                    offset = 15 if symmetric else 10
+                    for start in (first - 10 * ms, midpoint - offset * ms):
+                        stop = start + 30 * ms
+                        if low <= start and stop <= high:
+                            ok = (right < start) | (right > stop)
                             if ok.any():
                                 cut_levels.append(int(max(diffs[ok])))
         a, c, b, d = amplitudes
@@ -98,7 +101,7 @@ def measure(p, is_remote):
         yield num, tuple(values), amplitudes
 
 
-def check(remote, may, path):
+def check(remote, may, path, symmetric=False):
     expected = {}
     for line in path.read_text().splitlines():
         if line.startswith("row "):
@@ -108,7 +111,7 @@ def check(remote, may, path):
             )
     groups = defaultdict(list)
     for panel, block, p in recordings(remote, may):
-        for number, values, peaks in measure(p, panel == "Remote"):
+        for number, values, peaks in measure(p, panel == "Remote", symmetric):
             assert expected.pop((panel, block, p.stem, number)) == values, (
                 p,
                 number,
@@ -132,4 +135,4 @@ def check(remote, may, path):
 
 
 if __name__ == "__main__":
-    check(*map(Path, sys.argv[1:]))
+    check(*map(Path, sys.argv[1:4]), symmetric="--symmetric-midpoint" in sys.argv[4:])

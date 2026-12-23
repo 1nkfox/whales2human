@@ -73,9 +73,10 @@ These checks describe sensitivity to the sample.
 
 Skip every adjacent difference touching the 30 ms around the known
 first mark (10 ms before through 20 ms after) in the history of the
-second. This diagnostic uses the answer. Remove the same duration around
-the midpoint instead as a location control. Compare only rows supporting
-both cuts, with no new difference across the deleted interval.
+second. This diagnostic uses the answer. For the location control, the
+original code shifted the same offsets to the midpoint m of the two marks,
+rounded to the nearest sample. It removed [m−10 ms, m+20 ms). Compare
+only rows supporting both cuts, with no new difference across the gap.
 
 | Subset | Rows | Uncut | First pulse removed | Midpoint removed |
 | --- | ---: | ---: | ---: | ---: |
@@ -83,7 +84,20 @@ both cuts, with no new difference across the deleted interval.
 | May 20 | 229 | .897 | .699 | .893 |
 | May 23 | 103 | .966 | .748 | .966 |
 
-In Remote the first cut left 335 wins, 312 ties and 341 losses. Moving
+The [review](https://github.com/DenisSergeevitch/whales2human/pull/2181#pullrequestreview-6482143863)
+flagged the word “centered” in the frozen plan. A literal symmetric
+control removes [m−15 ms, m+15 ms). We reran that reading after review,
+keeping the first cut fixed. Requiring both cuts to fit admits 20 more
+Remote rows and one more May 20 row. Scores below use the new eligible
+sets for all three columns.
+
+| Symmetric control | Rows | Uncut | First pulse removed | Midpoint removed |
+| --- | ---: | ---: | ---: | ---: |
+| Remote | 1,008 | .828 | .498 | .825 |
+| May 20 | 230 | .896 | .698 | .889 |
+| May 23 | 103 | .966 | .748 | .966 |
+
+With the original offsets in Remote the first cut left 335 wins, 312 ties and 341 losses. Moving
 the cut to the midpoint left 755 wins. The residual on tags might include
 a longer tail or other nearby clicks. The cut also removes any overlapping
 pulse from another source. It cannot prove the identity of the peak.
@@ -92,9 +106,12 @@ When the first mark lay outside the second window, Remote gave .583
 vs .548 on 42 rows. On May 20 it gave .727 vs .864 on 11 and on May 23
 .750 vs .778 on 18. The general ordering rule has little support there.
 
-Examples from the first sheet of CETI22-027, counting from one, in raw
-PCM units. Row 1 gives recent differences of 1,238 and 1,783, correctly
-ordering the clicks. Row 3 reverses them at 541 and 497. Row 7 scores
+Examples from the first sheet of CETI22-027, counting from one. The
+integer checker sums both PCM channels. The scorer averages them, so
+the peaks in sample units are half as large and the ranks agree.
+Row 1 gives 1,238 and 1,783 by sum (619 and 891.5 by mean), correctly
+ordering the clicks. Row 3 reverses them at 541 and 497 by sum
+(270.5 and 248.5 by mean). Row 7 scores
 one point before deletion, zero after cutting the first pulse and one
 after the midpoint cut.
 
