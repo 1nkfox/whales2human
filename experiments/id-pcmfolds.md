@@ -15,7 +15,11 @@ correct under either fit. Keep the 0.80 gate retired.
 
 Join two of the 231 [#1754 clips](id-pooledlag.md) on any exact
 nonconstant 1102-sample window aligned to multiples of 1102 in
-either clip. Follow chains transitively. No component crosses a date.
+either clip. Every contiguous exact match of at least 2203 samples
+contains such an aligned full window, detected if that window is
+nonconstant. Silent or constant windows are ignored, and shorter
+shared fragments can be missed. Follow chains transitively. No
+component crosses a date.
 There are 126 singletons, 38 pairs, four triples, three groups of
 four and one of five. Of 69 direct links, 61 connect different catalog
 labels. Of 46 larger components, 45 contain multiple labels (103
@@ -60,7 +64,9 @@ mask. For 5561+5727 false issues rose from 21 to 34.
 
 ## Why did purging help when both 5560 and 5561 were absent?
 
-Under that mask, false issues dropped from 43 to 20 of 111, correct
+Before purging, weighting increased correct answers from 67 to 68 and
+false issues to 5130 from 38 to 39. Both fits made 43 false issues.
+Purging the weighted fit reduced false issues from 43 to 20 of 111, correct
 answers from 68 to 55 of 79. Of the 43 and 20 false issues, 39 and
 18 went to 5130. Only three of its 16 references remained. In the
 [post-score control d8cd6f357](id-pcmfolds-control-plan.md) we matched
@@ -74,13 +80,44 @@ produce large swings. The mask was selected after scoring and the
 purge still fails the false-issue limit. Test the influence of which
 5130 clips remain before attributing the difference to shared audio.
 
+## Exhausting the 72 ways to keep three 5130 references
+
+[Additional plan 7752127a6](id-pcmfolds-5130-plan.md) · [Grid](id-pcmfolds-5130.csv) · [Summary](id-pcmfolds-5130.txt)
+
+Each selection uses one of 12 clips from February 1 and two of four
+from February 2. Neither date is tested. For each combination refit
+each fold with all other names held at either their purged or their
+original membership. Among the 84 missing and 68 retained components
+the following sensitivity depends on which 5130 examples remain.
+
+| Other names | False range | Correct coverage range | Passing all three | Variance Feb 1 / Feb 2 / interaction |
+|---|---:|---:|---:|---:|
+| Purged |0–59.76%|32.84–70.59%|20/72|79.79% / 4.07% / 16.14%|
+| All |6.55–66.79%|47.30–83.82%|2/72|70.38% / 5.60% / 24.02%|
+
+The variance shares divide population variance of row and column
+means by total grid variance in false rates. The February 1 choice
+dominates even after dropping each test day (minimum 66.76% across
+both backgrounds). In each grid three selections tied or beat the
+unique unlinked set on both false rate and correct coverage, counting
+that set itself. That set gave 17.26% false with other names purged
+and 42.26% without purging them. Among the six choices using the one
+unlinked February 1 example the mean false rates were 7.24% and
+20.44% versus 26.05% and 41.06% over the other 66. Keeping unlinked
+February 2 examples went in the opposite direction. One February 1
+example cannot separate a clip effect from sharing. These are
+dependent sensitivity fits. Selecting a passing subset would use
+the test labels. A new enrollment day for 5130 would help assess
+whether this degree of dependence on the reference set recurs.
+Undefined daily rates appear as nan when the denominator is zero.
+
 ## Replay
 
 Credit Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues),
 Paradise et al. and DSWP [S07](../SOURCES.md#s07-wham-clips), CC BY 4.0.
 Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.
 Optional first command rebuilds edges from the [#1399 inputs](id-pulse.md#replay).
-Both scoring scripts regenerate the decision table from the committed
+All scoring scripts regenerate the decision table from the committed
 edges and [features](id-pooledlag-features.csv).
 
 ```sh
@@ -90,5 +127,7 @@ python3 -IB experiments/id_pcmfolds.py > ../blocks.txt
 cmp ../blocks.txt experiments/id-pcmfolds-results.txt
 python3 -IB experiments/id_pcmfolds_control.py > ../thin.txt
 cmp ../thin.txt experiments/id-pcmfolds-control.txt
+python3 -IB experiments/id_pcmfolds_5130.py > ../grid.txt
+cmp ../grid.txt experiments/id-pcmfolds-5130.txt
 git diff --exit-code -- 'experiments/id-pcmfolds*.csv'
 ```
