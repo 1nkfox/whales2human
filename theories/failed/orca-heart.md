@@ -1,6 +1,6 @@
 # T-1856 · Can the heartbeat of a killer whale be read from its tag?
 
-**Not from these records, and the planned test was no good.** Its chance level, copies with random phases, finds a rhythm in gusty noise that has none, in 28 to 65% of cases. So "both planned tests passed, p = .002" says nothing. Against a better chance level the still stretches on the whale stand 0.9 spreads above it, about two standard errors, carried by two tags of ten. Two tags that had come off and floated up stand 1.4 and 1.8 above it. **We make no claim of a heartbeat.**
+**Not from these records, and the planned test was no good.** Its chance level, copies with random phases, finds a rhythm in gusty noise that has none, in 28 to 65% of cases when the gusts last up to 4 s. So "both planned tests passed, p = .002" says nothing. Against a better chance level the still stretches on the whale stand 0.9 spreads above it, about two standard errors, carried by two tags of ten. Two tags that had come off and floated up stand 1.4 and 1.8 above it. **We make no claim of a heartbeat.**
 
 2026-12-23 · planned tests passed, claim withdrawn · @boris-timofeenko · [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856) · [Plan](../../experiments/orca-heart/plan.md) in [0518f50](https://github.com/boris-timofeenko/whales2human/commit/0518f502f14db2f6fd8fe707e567b1ecbb7c7910), before the rhythm of any test tag was looked at · [Output](../../experiments/orca-heart/results/)
 
@@ -16,7 +16,7 @@ Killer whales hardly rest on these tags. Still stretches of 30 s or more are gli
 | --- | --- | ---: |
 | 1. There is a rhythm | 1.83 spreads above copies with random phases | .002 |
 | 2. The rhythm of a tag is one | seven of ten tags with p < .05, at 11 to 29 a minute | .002 |
-| Second program, other chance level | 0.36 spreads above chance (1.8 standard errors) | |
+| Second program, other chance level | 0.36 spreads above chance (1.8 standard errors if the scatter is one, so less) | |
 
 ## Why we withdraw it
 
