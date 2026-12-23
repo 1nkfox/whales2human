@@ -21,3 +21,5 @@ Written on 2026-12-23 by an AI coding agent under the direction of @boris-timofe
 ---
 
 **Note of 2026-12-23, after the score,** asked for by @YevgeniyMovsesov. What the plan left open is so in the program frozen with it. A dive ends where more than 300 s pass from the end of one row to the start of the next. Its greatest depth is the largest `depth_last` over all rows of the dive, chases and sonar periods too. `depth_first` is not used for it. A chase right before or after is a neighbouring row with another label than `RC`. Place in the dive runs from 0 at the start of the first row below 70% of that depth to 1 at the start of the last such row, and depth is the mean of `depth_first` and `depth_last`. Rows with `Focal` false are kept. A tag weighs within its date as the square root of its trains, and dates weigh alike. Rows without a depth are kept when the record is cut into dives and left out as trains.
+
+**Note of 2026-12-24, after the score.** `BP` rows are not all from before sonar. With each tag cut at its first row of sonar (`before_sonar.py` of #2002) the same programs give `results/before-sonar.txt`.
