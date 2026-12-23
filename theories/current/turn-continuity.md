@@ -2,7 +2,7 @@
 
 2026-12-22 · [T-429](heard-call.md) · @SeiOkami with OpenAI Codex · [#1714](https://github.com/DenisSergeevitch/whales2human/pull/1714) · exploratory
 
-The frozen directional screen was **inconclusive**. At matched earlier anchors it suppressed 29.1% of conventional turn alerts and kept 83.3% of detectable planted turns, compared with 63.4% retained by a speed-only screen. Those are equal-date rates on three dates, one fewer than required. The rule also suppressed turns that we deliberately planted in the direction of the ongoing movement. [Plan](../../experiments/turn-continuity/plan.md) · [Dated decisions](../../experiments/turn-continuity/decisions.md).
+The frozen directional screen was **inconclusive**. At matched earlier anchors it suppressed 29.1% of conventional turn alerts and kept 83.3% of detectable planted turns, compared with 63.4% retained by a speed-only screen. Those are equal-date rates on three dates, one fewer than required. Restricting the tally to detectable plants in the direction of the last pre-cue heading step (post hoc) gives 66.1% equal-date retention: 127/144 on 061b, 17/20 on 090b and 1/4 on 115b. [Plan](../../experiments/turn-continuity/plan.md) · [Dated decisions](../../experiments/turn-continuity/decisions.md).
 
 We paired 286 annotated outside coda starts with earlier moments in the same excerpt, matched on recent heading speed, pressure, pitch and annotated activity. The conventional rule flags at least 10° of net compass-heading change between +0.5 and +3 s. The directional screen checks for two preceding one-second steps of at least 2° each in the alert's direction, both ending before the 0.5 s guard. The comparison uses artificial origins where no annotated series starts within 1 s. The recording can contain other sounds at those times.
 
@@ -19,9 +19,23 @@ We paired 286 annotated outside coda starts with earlier moments in the same exc
 | 115b | 12 | 5 / 5 / 4 | 6 / 3 / 3 | 8 / 3 / 6 |
 | **Sum** | **286** | **25 / 8 / 7** | **28 / 7 / 7** | **453 / 25 / 64** |
 
-The unscreened fraction was 25/286 at marked starts and 28/286 at earlier anchors. The speed-only rule would suppress 14 of each. Seven of eight flagged call alerts kept the same direction in the aggregate heading step across the guard, one left timing ambiguous. There were 337 scheduled calls. Three lacked follow-up at the call, 46 had no matching anchor, and two lacked follow-up at the selected anchor. All nominal anchors were distinct. The selection summaries report earlier exclusions and comparison reuse for each clock variant.
+The unscreened fraction was 25/286 at marked starts and 28/286 at earlier anchors. The speed-only rule would suppress 14 of each. Seven of eight flagged call alerts kept the same direction in the aggregate heading step across the guard, one left timing ambiguous. All nominal anchors were distinct. The nominal selection funnel is below. Each excluded row is counted at the first failed screen. Scheduled rows then enter one of the three follow-up exclusions or the paired sample.
 
-All 25 plants missed by the screen were among the 230 detected plants added in the direction of the latest pre-cue step. The opposite-direction figure was 0/223. On 115b, it suppressed three of four detectable same-direction plants. Continued pre-arrival motion therefore cannot exclude a superposed movement in the same direction. Leaving out one informative date put anchor suppression between 18.6% and 38.6%, and planted retention between 78.0% and 93.6%. Dropping 061b, the largest date, left 30.0% suppression and 78.0% retention.
+| Tag | Focal or disputed | Prefix | Duplicate credit | Competing marks | Excerpt | Sensor history | Spacing | Scheduled | Call follow-up | No anchor | Anchor follow-up | Pairs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 106a | 50 | 2 | 0 | 27 | 1 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 061b | 407 | 9 | 0 | 432 | 16 | 80 | 141 | 185 | 3 | 17 | 0 | 165 |
+| 078a | 70 | 2 | 0 | 52 | 13 | 0 | 19 | 26 | 0 | 3 | 0 | 23 |
+| 085a | 199 | 2 | 0 | 153 | 19 | 1 | 17 | 36 | 0 | 10 | 0 | 26 |
+| 090b | 40 | 5 | 0 | 120 | 33 | 21 | 23 | 53 | 0 | 11 | 2 | 40 |
+| 097a | 15 | 2 | 0 | 9 | 3 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 100b | 55 | 0 | 0 | 63 | 8 | 14 | 12 | 21 | 0 | 2 | 0 | 19 |
+| 103a | 47 | 11 | 0 | 27 | 10 | 37 | 0 | 2 | 0 | 1 | 0 | 1 |
+| 115b | 7 | 1 | 0 | 11 | 4 | 0 | 8 | 14 | 0 | 2 | 0 | 12 |
+
+On 106a all 55 rows remaining after the focal/disputed screen were excluded: 27 for competing marks, 25 for missing sensor history, two for the click prefix and one for excerpt bounds. On 097a all 29 remaining rows were excluded: 15 for missing sensor history, nine for competing marks, three for excerpt bounds and two for the click prefix. On tags with pairs, zero alerts mean no qualifying ≥10° movement at the corresponding moments.
+
+Plants were added only at earlier anchors below the conventional alert threshold. Across all tags, direction suppressed 25 of 230 detectable same-direction plants. Opposite-direction plants cannot be suppressed by this rule (0 of 223 suppressed), which raises the equal-date retention for the mixed set to 83.3%. The directional suppressions are a subset of the speed suppressions, so the informative comparison is the size of the retention gain (19.9 percentage points at the nominal guard). Continued pre-arrival motion therefore cannot exclude a superposed movement in the same direction. Leaving out one informative date put anchor suppression between 18.6% and 38.6%, and planted retention between 78.0% and 93.6%. Dropping 061b, the largest date, left 30.0% suppression and 78.0% retention.
 
 | Pre/post guard or sensor shift | Pairs | Informative dates | Earlier alerts suppressed | Detected plants retained | Retention gain over speed |
 | --- | ---: | ---: | ---: | ---: | ---: |
