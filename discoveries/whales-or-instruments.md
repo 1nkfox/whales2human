@@ -1,4 +1,4 @@
-# NEW · Earlier whales foretell the next whale's course, instruments do not
+# T-2135 · Earlier whales foretell the next whale's course, instruments do not
 
 **Whales heard 12 to 90 minutes earlier tell something about where the next one is heading. An echosounder, a thermometer and a clock at the same spot do not.** In a frozen test on two seasons the earlier whales took a further **16%** (6 to 26) off the squared error. All instruments together took off nothing (0%, -3 to +3).
 
