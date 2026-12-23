@@ -33,7 +33,7 @@ You give it your own function that turns an event table into the inputs of the f
 | Add it one clock tick before t | the history inputs you name do move |
 | Add a cue at t that your plan allows | that cue is seen, and the predicted event beside it still moves nothing |
 
-The fourth row catches a test that passes only because the history is never read. Every input that breaks a rule is printed with its value before and after.
+The fourth row catches a test that passes only because the history is never read. An input that vanishes in the last two rows counts as not seen, a gap that @eugeneasib [found and closed](https://github.com/DenisSergeevitch/whales2human/pull/2338). Every input that breaks a rule is printed with its value before and after.
 
 ```python
 from cutoff_check import check, report
@@ -57,7 +57,7 @@ T-548 allows a call of the tag wearer at t as a cue. It stays visible with both 
 
 ## Times kept as fractions
 
-Forecast times are often rebuilt: end of the last call plus the silence. With ordinary floating-point numbers the sum can miss the real start by a hair, to either side. In 2,000 made-up cases with times to the millisecond:
+Forecast times are often rebuilt: end of the last call plus the silence. With ordinary floating-point numbers the sum can miss the real start by a hair, to either side. In 2,000 made-up cases:
 
 | Rule | Predicted event counted |
 | --- | ---: |
@@ -65,12 +65,14 @@ Forecast times are often rebuilt: end of the last call plus the silence. With or
 | `start < t` | 258 |
 | `start < t - 0.000001` | 0 |
 
+The cases: the last call ends at a random time from 0 to 30,000 s, the silence is 1 to 60 s, both uniform and rounded to the millisecond. t is their sum, and the predicted start is that sum rounded to the millisecond. Python's `random.Random(1)`, end first, then silence. [The test](test_cutoff_check.py) checks these three counts. Other ranges give other counts and the same order, as @YevgeniyMovsesov [found with a generator of their own](https://github.com/DenisSergeevitch/whales2human/pull/2098#pullrequestreview-6482311607).
+
 So one example is not enough, and `<` alone is no cure. Use whole-number ticks, or stop a hair before t. `sweep` runs the check over many cases.
 
 ## Check from the repository root
 
 ```sh
-python3 -I tools/test_cutoff_check.py         # 11 tests, under a second
+python3 -I tools/test_cutoff_check.py         # 12 tests, under a second
 python3 -I experiments/cutoff_join_cycle.py
 ```
 
@@ -81,4 +83,4 @@ Standard library only. On `main` without #1961 the last block of the second comm
 - It tests the examples you give it. A slip that needs a rare situation stays hidden unless a case has it.
 - It cannot tell whether an allowed cue really came first. That is a question of [source and clock](../.agents/skills/whale-acoustic-validation/SKILL.md).
 - An event that carries information about the future in another column, such as a label made afterwards, is outside this test.
-- One adapter exists so far. No other study was checked with it.
+- One adapter exists here. @eugeneasib has run the check on a second study, #1986, with real call times: the old window counted 1,394 of 1,617 predicted starts, the corrected one none ([#2338](https://github.com/DenisSergeevitch/whales2human/pull/2338), not rerun by us).

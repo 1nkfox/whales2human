@@ -67,6 +67,15 @@ class Check(unittest.TestCase):
         self.assertEqual(self.run_on(counter(before, upto), cues=cue), [])
         self.assertEqual([p[0] for p in self.run_on(counter(before, before), cues=cue)], ["an allowed cue at the forecast time is not seen"])
 
+    def test_an_input_that_vanishes_is_caught(self):
+        """Found by @eugeneasib (#2338): the builder drops the name instead of moving the value."""
+        def build(events, t):
+            out = counter(before, upto)(events, t)
+            return {k: v for k, v in out.items() if not (k == "own" and v == 3 or k == "cue" and v)}
+        self.assertEqual(self.run_on(build), [("an event one tick earlier is not seen", "own", 2, None)])
+        found = self.run_on(build, history=(), cues={"cue": at(100, voice="A")[0]})
+        self.assertEqual(found, [("an allowed cue at the forecast time is not seen", "cue", False, None)])
+
     def test_leak_only_beside_a_cue(self):
         def build(events, t):
             now = {e["voice"] for e in events if e["start"] == t}
@@ -98,9 +107,9 @@ class Rounding(unittest.TestCase):
     def test_sweep(self):
         options = dict(tick=1e-3, history=("own",), times=("start",))
         n, found = sweep(counter(upto), self.cases(), **options)
-        self.assertTrue(0 < found[AT_T, "own"] < n, found)
+        self.assertEqual((n, found[AT_T, "own"]), (2000, 1760))      # the table in cutoff-check.md
         n, found = sweep(counter(before), self.cases(), **options)
-        self.assertGreater(found[AT_T, "own"], 0)
+        self.assertEqual((n, found[AT_T, "own"]), (2000, 258))
         self.assertEqual(sweep(counter(lambda s, t: s < t - 1e-6), self.cases(), **options), (n, {}))
 
 

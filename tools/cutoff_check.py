@@ -13,7 +13,7 @@ events                the table before the forecast, a list of dicts
 target                the event the model predicts, placed exactly at the forecast time
 query                 passed to build unchanged (voice, forecast time, fitted model, seed ...)
 tick                  the smallest step of your clock, in the units of the table
-history               names of the inputs that must react to a genuine earlier event
+history               names of the inputs that must react to a genuine earlier event, and still be there
 cues                  {input: event}: events at the forecast time that your plan allows
 later                 more events after the forecast time
 
@@ -55,11 +55,11 @@ def check(build, events, target, query, *, tick, history=(), cues=None, later=()
         same("later events", list(later))
     early = dict(build([*events, shift(target, -tick, times)], query))
     out.extend(("an event one tick earlier is not seen", k, base[k], early.get(k))
-               for k in history if early.get(k) == base[k])
+               for k in history if k not in early or early[k] == base[k])
     for k, cue in cues.items():
         table = [*events, cue]
         seen = dict(build(list(table), query))
-        if seen.get(k) == base[k]:
+        if k not in seen or seen[k] == base[k]:
             out.append(("an allowed cue at the forecast time is not seen", k, base[k], seen.get(k)))
         same("the predicted event beside an allowed cue", [target], seen, table)
     return out
