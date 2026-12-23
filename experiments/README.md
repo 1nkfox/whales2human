@@ -41359,6 +41359,36 @@ The [check against sound](behaviour-labels/README.md#checked-against-sound-22-de
 "$P" $E/sound.py "$D/S06" "$D/clall.txt" "$D/s19a.csv" "$D/sperm-whale-foraging-tactics" "$D/S07" | diff - $E/sound.txt
 ```
 
+## Recipient phase at a coda onset
+
+The [frozen plan](recipient-phase-plan.md) tests whether the S06 full-record phase at a matched S19A non-wearer coda onset was available from sensor samples before that onset. It uses the 17 S06 v2 files listed by hash in [the behaviour-label input manifest](behaviour-labels/inputs.sha256) and the pinned S19A retag CSV (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`). Put only those S06 files in `$D/S06` and the retag table in `$D/retag.csv`. Labels use the absolute S19A recorder time; `known_at` cuts at `floor(TsTo)` before comparing the last completed second.
+
+```sh
+python -I experiments/recipient-phase/score.py "$D/S06" "$D/retag.csv"
+python -I experiments/recipient-phase/check.py "$D/S06" "$D/retag.csv"
+```
+
+Expect 2,133 eligible events across 12 dates and 11 encounters, 468/2,133 phase mismatches (0.219409), equal-date mismatch 0.451508, equal-encounter mismatch 0.424325, and an identical transition matrix from the independent row extraction. Per-date mismatches / eligible events:
+
+| Date | Mismatches / events |
+| --- | ---: |
+| 2014-04-16 | 26 / 54 |
+| 2014-04-24 | 20 / 22 |
+| 2014-04-29 | 20 / 76 |
+| 2015-03-02 | 122 / 863 |
+| 2015-03-19 | 14 / 153 |
+| 2015-03-26 | 15 / 228 |
+| 2015-03-31 | 97 / 446 |
+| 2015-04-07 | 25 / 29 |
+| 2015-04-10 | 35 / 118 |
+| 2016-04-12 | 49 / 87 |
+| 2016-04-24 | 32 / 38 |
+| 2016-05-13 | 13 / 19 |
+
+As an exploratory clock sensitivity, excluding the four sw15_078c S19A onsets after the known 16,346 s skipped-clock step leaves 465/2,129 mismatches (21.8412%); 2015-03-19 is 11/149. This does not replace the frozen primary. Run `python -I experiments/recipient-phase/clock_sensitivity.py "$D/S06" "$D/retag.csv"` to inspect the four transitions. The known pressure-fault intervals at sw15_078b 3,524.0–3,527.6 s and at the start of sw14_114b, sw16_103a and sw16_134a contained no eligible onset.
+
+This is a retrospective label-availability audit on already examined recordings, not a response forecast.
+
 ## Stroke restart
 
 [T-170](../theories/current/stroke-restart.md) uses [S160W](../SOURCES.md#s160w-norway-2019-paired-tags).

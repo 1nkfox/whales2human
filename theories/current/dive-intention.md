@@ -66,6 +66,8 @@ next rule with the recipient's speed and the sender's own motion on synchronized
 
 The [search pace audit](pace-before-tilt.md) found 25 decisions with late movement inputs on revised clocks. At the first eligible warning before detectable tilt, only one date supplied departures, one after each pace.
 
+The signal-aligned [phase availability audit](../../experiments/recipient-phase-plan.md) compared S06 full-record phase with prefix-only phase at 2,133 matched S19A non-wearer coda onsets: 468 differed (21.9%), across 12 dates and 11 joined encounters (equal-date 45.2%, equal-encounter 42.4%). Full-record descent was still shallow in the prefix for 340 events, ascent was still bottom for 53, and shallow was still surface for 73; the remaining transition table and replay are in [the experiment log](../../experiments/README.md#recipient-phase-at-a-coda-onset). This is a retrospective label audit, not evidence that a listener received a call or changed movement. As a post-hoc clock check, removing the four sw15_078c onsets after its known 16,346 s skipped-clock step leaves 465/2,129 mismatches (21.8%); the primary stays unchanged. No eligible onset fell in the flagged sw15_078b interior or initial pressure-fault intervals from [#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927).
+
 ## Proposed test
 
 - Find independently identifiable callers and listeners with synchronized clocks and movement records. Document the uncertainty in role and propagation time. Use an existing observational recording.
