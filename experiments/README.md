@@ -1178,6 +1178,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1657 · When only one hourly detector fires](id-asymmetric.md)
 
+[T-2148 · Identifying only one of two simultaneous callers](id-partialpair.md)
+
 [T-1519 · Grouping four marks and naming both tracks](id-joint.md)
 
 [T-1660 · Cross-date waveform agreement](id-pulseshape.md)
