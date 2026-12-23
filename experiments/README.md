@@ -431,6 +431,10 @@ target on A, optionally fourth and target on B, switch count, observed
 speed, rival, augmented, carry, zero, previous and next rotations.
 Row numbers count the header as 1. Keep the case file private.
 
+## T02 · Relative pace across types
+
+[Plan](relative-role/plan.md) · [Replay and report](../theories/failed/relative-role.md#replay). Expect 12 switched and 73 unchanged forecasts.
+
 ## Seven early and seven late clicks
 
 [T02 report](../theories/failed/seven-repetition.md) · [First plan](seven-repetition-plan.md) · [Channel checks](seven-control-plan.md) · [Spectral choices](seven-shape-plan.md) · [Delay audit](seven-delay.md) · [Geometry](seven-geometry.md)
@@ -449,6 +453,10 @@ python3 -I -B experiments/seven_wearer.py "$D" --decoder "$DECODER"
 Expect phase rank 87, phase-change rank 3,541, nominal shape rank 2 with 2,486 orders able to reach it using two disjoint cut positions, and measured delay rank 1 with 513 earlier substitute sets. The geometry run checks a stationary equal-rate minimum of 91/3 samples. At six ticks it verifies a two-emitter trajectory and a six-site single-emitter alternative. None establishes a response.
 
 [T02 · Count and wait, #1327](wait-count/README.md) · [Results and misses](../theories/failed/wait-count.md). Two implementations check 1,281 conditional transitions and the 600 ms forecasts before and after the [credit screen](../theories/failed/wait-count.md#disputed-wearer-credits).
+
+## T02 · Return to earlier timing
+
+[Plan](phase-return/plan.md) · [Pinned inputs, commands and report](../theories/failed/phase-return.md#replay). Expect 3/9 old-offset wins and 242 tempo forecasts.
 
 ## Level-invariant physical wearer-vs-other attribution
 
@@ -1263,6 +1271,15 @@ To run the offline tests with synthetic inputs, use `python3 -I experiments/test
 [Plan](closing-support/plan.md) · [Reproduction](closing-support/) · [Results](../theories/current/closing-support.md)
 
 Rebuild the S01 and S19A match graph, verify the exact wait range and compare equal recording budgets with uneven group yields.
+
+## IDcall W04 broad-group sensitivity
+
+Use S19 version 2. The ordinary command reproduces the frozen **3/9 versus 1/3** result and underpowered verdict. Add `--group` to require each mild peer to share the sharp case's `grpvar`; all ten peer lists and the score remain unchanged.
+
+```sh
+python3 -I experiments/idcall_w04.py "$D/idcall/IDcallR_SpermWhaleCodas.csv" --csv experiments/idcall-w04-cases.csv
+python3 -I experiments/idcall_w04.py "$D/idcall/IDcallR_SpermWhaleCodas.csv" --group --csv experiments/idcall-w04-group-cases.csv
+```
 
 ## Moved-boundary replay (T03)
 
@@ -2871,6 +2888,29 @@ now been scored. A separate calculation used pairwise chord lengths
 to check all 157 paths and augmented least squares to check all three
 additional forecast tables. The values agreed to six decimal places.
 
+## Historical IDcall fourth-click check
+
+[T-72](../discoveries/fourth-click-idcall.md) applies the frozen W04 rule and PR #28 decision thresholds to the historical Caribbean IDcall annotations. Download [IDcall version 2](../SOURCES.md#s19-idcall-watkins-and-balearic-codas) into `$D/idcall`; the replay checks its hash and uses only the Python standard library. The full-ICI crosswalk shows that all ten sharp cases are likely shared with PR #28, so this is a cross-release reanalysis, not an independent encounter sample.
+
+```sh
+python3.11 -I experiments/idcall_w04.py \
+  "$D/idcall/IDcallR_SpermWhaleCodas.csv" \
+  --csv experiments/idcall-w04-cases.csv --details
+```
+
+Expect **3/9 versus 0.3333 expected**, verdict **underpowered**. The manifest contains every sharp case, outcome, ordered peers and exact expectation, including the one abstention. The [plan](idcall-w04-plan.md) was committed before eligible length outcomes were read.
+
+Download the [S28V workbook](../SOURCES.md#s28v-caribbean-repertoires) into `$D/vachon`. With `openpyxl==3.1.5`, reproduce the forward and reverse crosswalk:
+
+```sh
+python3.11 -I experiments/idcall_w04_crosswalk.py \
+  "$D/idcall/IDcallR_SpermWhaleCodas.csv" \
+  "$D/vachon/rsos211737_si_002.xlsx" \
+  --csv experiments/idcall-w04-s14-crosswalk.csv \
+  --reverse-csv experiments/idcall-w04-s14-missing.csv
+```
+
+Expect **10 unique, 0 ambiguous, 0 unmatched** forward matches at 0.1 ms on every ICI, and one previous S28V sharp hit absent from IDcall. The manifests identify the earlier **4/10** versus current **3/9** comparison.
 ## Retagged Dominica ending reproduction
 
 [T-78](../discoveries/closing-retagged.md) applies the original W01 rule to the [Assayag et al. retagged table](../SOURCES.md#s19a-retagged-deployment). The replay imports the launch opening rule, checks the pinned CSV hash and otherwise uses only the Python standard library.
@@ -42091,6 +42131,23 @@ share the type in 41 forecasts (excess +0.0268) and not in 238
 (peers kept; 39.9% at or below). *Replaced: "matched peers 123/129 vs
 105.17 with the template at 113.17 on the same 129" was listed
 without the caveat.*
+
+## After a coda, an approach
+
+[Page](../theories/current/next-approach.md) · [Plan](next-approach/plan.md) · [What the rule says on made-up logs](next-approach/simulation.txt).
+No data are needed for these commands. They use made-up logs. Python 3.11 or newer and numpy.
+
+```sh
+E=experiments/next-approach
+python3 -I $E/next_approach.py --self-test
+python3 -I $E/next_approach.py --example "$D/example"
+python3 -I $E/next_approach.py --log "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
+python3 -I $E/recount.py "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
+python3 -I $E/next_approach.py --simulate
+python3 -I $E/late_check.py
+```
+
+Expect `self-test passed: 600 films counted twice`. For the example, expect 2,981 seconds with 111 starts after a fresh coda, 2,974 seconds with 63 starts after an older one, the results 1.82 and 3.02, and `verdict: yes`. The example has a tripling built in. The recount gives the same counts, 1.8183 and 3.0192. The last two commands take about 15 and 6 minutes. The second of them compares ways to check a yes against the films ([output](next-approach/late_check.txt)). Add `--runs 50` to either for a quick look, or `--scale 5` to `--simulate` for the [larger logs](next-approach/simulation-5x.txt). With a real log, `--log` is run once.
 
 ## Received dive
 
