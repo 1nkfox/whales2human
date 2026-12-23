@@ -36210,6 +36210,28 @@ they exist, and `--posthoc-split`. All frozen and earlier post hoc lines are
 unchanged, including `VERDICT: supported`. The two case tables still agree on
 all 1,774 intervals, apart from the 47 `target_line` blanks.
 
+## T-548 one-cue-per-event cap
+
+The exploratory [opportunity-cap audit](../theories/current/join-cycle-opportunity-cap.md)
+reuses the exact T-548 S01 and S19A inputs. The scorer and independent
+Hopcroft–Karp checker use only the standard library. Keep the private edge graph
+outside the checkout because it contains source row locators.
+
+```sh
+python3 -I experiments/join_cycle_opportunity_cap.py "$D" --private-edges "$D/cap-edges.json"
+python3 -I experiments/join_cycle_opportunity_cap_check.py "$D/cap-edges.json"
+```
+
+Expect 275 binary cue-positive events, 270 one-to-one cue/event matches,
+rotation mean 147.905812 and add-one upper-tail `p = 0.002000` across 499
+original seeded within-cluster rotations. The checker uses a separate Hopcroft–Karp
+implementation and must reproduce all three values. Rotated positive event
+endpoints overlap actual cue windows on average 25.9%; report that limitation
+without filtering rotations. Public code and results contain aggregate counts
+only, per coordinator instruction; no source row, tag or date identifiers are
+printed. The frozen plan's requested date/tag breakdown was withheld without
+changing eligibility or scoring.
+
 ## In step through the last round
 
 [Plan](in-step-plan.md) · [scorer](in_step.py) · [independent recount](in_step_check.py) · [post hoc checks](in_step_posthoc.py) · [recorded outputs](in-step-checks.md) · [result](../theories/failed/last-round.md).
