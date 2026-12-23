@@ -1,8 +1,8 @@
-# T-NNNN · Is anybody heard while a sperm whale rests?
+# T-2447 · Is anybody heard while a sperm whale rests?
 
 **Nobody, in 8.6 hours.** On eight tags of five whales we have 31 rests in the upright posture that is taken for sleep. No call was marked in any of them, neither of the resting whale nor of another. The same tags carry some 1,000 calls from the same depths while the whale is awake. If talks fell anywhere in the shallow time of a tag, about 530 calls would lie in the rests. **This is exploratory: we saw the zero first and worked out its odds afterwards.** It rests on four dates off one island. It says that talk and rest exclude each other. It does not say that whales keep quiet *for* a sleeper.
 
-2026-12-24 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · uses the rests of [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Programs and output](../../experiments/silent-sleep/)
+2026-12-24 · exploratory · @boris-timofeenko · [#2447](https://github.com/DenisSergeevitch/whales2human/pull/2447) · uses the rests of [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Programs and output](../../experiments/silent-sleep/)
 
 ## Why look
 
