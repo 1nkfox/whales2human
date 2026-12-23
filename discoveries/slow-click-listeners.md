@@ -36,6 +36,10 @@ After the score. [Output](../experiments/slow-listeners/after.txt).
 - **Another pace?** The listeners' pace changed by -0.8% (-3.3 to +1.7), 145 whales.
 - **Hours later?** Slightly more hunting whales 1 to 2 hours after a bout, +0.12 (-0.01 to 0.24), nothing later. Not clear in either set.
 
+## A lead that fell
+
+When two whales make slow clicks in one recording, do they keep one pace? In 2023 it looked so: 65% of the pairs lay within 5% of each other, against 25% by chance. We froze [a second plan](../experiments/slow-listeners/match-plan.md) and compared 35 new pairs of the other years. **27% against 23%, p .29. Not confirmed**, and dropped.
+
 ## Weak points
 
 - **We do not know the distance** between caller and listener, nor whether the listener heard anything. It is likely: the recorder heard both, and slow clicks are thought to carry for tens of kilometres.

@@ -33,3 +33,7 @@ It would show that two whales within hearing of one recorder make slow clicks at
 - **An echo.** It would keep one delay to the caller. In 2023 no pair did.
 - **The same hour, not the other caller.** Then recordings 20 and 40 minutes apart should match as well.
 - **Whales of one size.** The pace may go with size, and whales of one size may travel together. This test cannot tell.
+
+## Outcome
+
+Scored once on 2026-12-23, 08:55 UTC ([output](match-test.txt)). **Not confirmed.** In 27% of the pairs the paces lie within 5% (12 to 45%), against 23% with a bout from another day (p .29). Nor do 58 pairs that include less steady bouts match, 26 against 22%. The 65% of 2023 came from picking what stood out. We drop it.
