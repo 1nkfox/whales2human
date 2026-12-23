@@ -60,6 +60,12 @@ The calls of *other* whales tell the same story from the side of the listener (`
 
 In 146 dives deeper than 300 m the wearer makes 5R1 in the first five minutes in 21 of the 34 in which another whale is heard, and in 3 of the 112 in which none is. In 11 of its 24 dives with 5R1 another whale makes 5R1 too. **So 5R1 looks like a call between whales that go down in company, and hardly like news for those left above.** Whales near the surface hardly ever have it in their record, so whether they would answer it cannot be tested here.
 
+## The call that tells who is diving
+
+5R1 is also the call in which whales of this clan differ from each other. [Antunes and colleagues (2011)](https://doi.org/10.1016/j.anbehav.2010.12.019) found individual ways of making five regular clicks that held from one recording day to the next, and hardly any in other types (abstract only read). In [Gero and colleagues (2016)](https://doi.org/10.1098/rsos.150372) the caller of a 5R1 was told right in 46% of cases among 12 whales, against 21% by chance. Here [T-1275](caller-by-type.md) named the caller from one call on another day in 28% against 12.5%, and could not do so from 1+1+3.
+
+Set beside this page, that gives a plain idea: **the call that says who I am is made at the moment the whale goes out of sight.** We found nobody who had put the two together, in a search of ten minutes. It is a guess about use, and nothing here tests it. The authors of 2016 call the difference a cue, since nobody has shown that whales attend to it. A rival is at hand: [Weilgart and Whitehead (1993)](https://doi.org/10.1139/z93-098) report that five regular clicks tend to open an exchange (summary only read), and an exchange may simply begin at the start of a dive.
+
 ## What was known
 
 - **Here.** [F04](../failed/dive-state.md) found that the types of a wearer's calls go with descent, ascent and surface on seven dates, and missed its strict limit on six later ones (p = .027, limit .01). It pooled all types. [T-539](companion-regular.md) found that companions make regular calls four times as often while the wearer goes down. This page does not rescue F04. It takes the one type that carries most of it. On the later dates of F04, from 1 April 2015, four whales use both types, JOCASTA, SAM, SOPH and TBB, and all four show the difference.
