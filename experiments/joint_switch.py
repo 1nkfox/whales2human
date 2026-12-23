@@ -66,7 +66,7 @@ class Steps:
             w += np.linalg.solve((X * (p * (1 - p))[:, None]).T @ X + 1e-3 * np.eye(len(w)), X.T @ (change - p) - 1e-3 * w)
         return 1 / (1 + np.exp(-X @ w))
 
-    def score(self, code):
+    def score(self, code, each=False):
         """Correlation of unexpected changes in paired steps, first over all pairs, then by date, and how often two voices that
         both change arrive at the same kind."""
         c = (code[self.a] != code[self.b]) * 1.
@@ -76,6 +76,8 @@ class Steps:
         both = (c[i] * c[j]) > 0
         same = code[self.b[i]] == code[self.b[j]]
         z = z[i] * z[j] / np.sqrt((p[i] * (1 - p[i])).mean() * (p[j] * (1 - p[j])).mean())
+        if each:
+            return z
         r = np.array([z.mean()] + [z[self.date == d].mean() for d in self.dates])
         return r, (same & both).sum() / max(both.sum(), 1), c[j][c[i] > 0].mean() - c[j][c[i] == 0].mean(), int(both.sum())
 
@@ -135,15 +137,25 @@ def main():
     a.add_argument("--simulate", type=int, default=0)
     a.add_argument("--world", help="simulate only worlds whose name contains this")
     a.add_argument("--kinds", choices=("plan", "count", "fine"), default="plan")
+    a.add_argument("--dates", action="store_true", help="post hoc: the seven other dates with 20 pairs or more, and the five with fewer")
     a.add_argument("--two-voices", action="store_true", help="post hoc: only episodes with exactly two voices, each with 4 calls or more")
     a = a.parse_args()
     rows = load(a.dialogues, a.kinds)
+    if a.dates:
+        many = set(Steps(rows).dates) - {"sw061"}
+        for name, keep in (("dates with 20 pairs or more", lambda d: d in many), ("dates with fewer", lambda d: d not in many and d != "sw061")):
+            s = Steps(rows)                            # the model is fitted to all dates, as in the planned test
+            on = np.array([keep(d) for d in s.date])
+            z = s.score(np.unique([r["kind"] for r in rows], return_inverse=True)[1], True)
+            print(f"{name}: {', '.join(sorted(set(s.date[on])))}: {on.sum()} pairs, correlation {z[on].mean():+.3f}")
+        return
     if a.two_voices:
         who = defaultdict(Counter)
         for r in rows:
             who[r["rec"]][r["who"]] += 1
         rows = [r for r in rows if len(who[r["rec"]]) == 2 and min(who[r["rec"]].values()) >= MIN_CALLS]
-        for name, part in (("twelve other dates", [r for r in rows if r["date"] != "sw061"]), ("2 March 2015", [r for r in rows if r["date"] == "sw061"]), ("all dates", rows)):
+        many = set(Steps(load(a.dialogues, a.kinds)).dates) - {"sw061"}
+        for name, part in (("seven dates with 20 pairs or more", [r for r in rows if r["date"] in many]), ("twelve other dates", [r for r in rows if r["date"] != "sw061"]), ("2 March 2015", [r for r in rows if r["date"] == "sw061"]), ("all dates", rows)):
             s = Steps(part)
             real, m, p = s.test([r["kind"] for r in part], 2000, np.random.default_rng(1))
             print(f"{name}: {len({r['rec'] for r in part})} episodes, {s.pairs.shape[1]} pairs, correlation {real[0][0]:+.3f}, rotated {m[:, 0].mean():+.3f}, p {p[0]:.4f}")
