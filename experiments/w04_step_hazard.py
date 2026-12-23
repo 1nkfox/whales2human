@@ -54,7 +54,7 @@ def screen(rows):
             f[2] += 1
             continue
         prefix = r["marks"][:4]
-        if any(abs(x-y) < EPS for other in by_rec[r["rec"]] if other["line"] != r["line"] for x in prefix for y in other["marks"]):
+        if any(abs(x-y) < EPS for other in by_rec[r["rec"]] if other["line"] != r["line"] for x in prefix for y in other["marks"] if y <= prefix[-1]):
             f[3] += 1
             continue
         r["sharp"] = 6*c < a+b

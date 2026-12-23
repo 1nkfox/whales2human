@@ -59,7 +59,7 @@ def tally(groups):
                     continue
                 for x in prefix:
                     for y in other_times:
-                        if abs(x-y) < Fraction(2, 1000):
+                        if y <= prefix[-1] and abs(x-y) < Fraction(2, 1000):
                             conflict = True
                             break
                     if conflict:
