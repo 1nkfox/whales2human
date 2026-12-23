@@ -1,0 +1,16 @@
+planted +32%: right word in 100%
+planted +0%: right word in 93%
+5 days: our effect 70%, half of it 28%, none 4% read HOLDS
+6 days: our effect 89%, half of it 42%, none 4% read HOLDS
+8 days: our effect 99%, half of it 56%, none 5% read HOLDS
+10 days: our effect 98%, half of it 67%, none 4% read HOLDS
+selftest passed
+
+The data the prediction came from, not a test:
+day 1: rising +28% against sinking (143 codas sinking, 180 rising)
+day 2: rising +47% against sinking (5 codas sinking, 9 rising)
+day 3: rising +67% against sinking (13 codas sinking, 19 rising)
+day 4: rising +44% against sinking (5 codas sinking, 35 rising)
+day 5: rising +114% against sinking (18 codas sinking, 10 rising)
+mean over 5 days +57%, longer on 5, p = 0.031
+VERDICT: HOLDS

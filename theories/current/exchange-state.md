@@ -84,7 +84,11 @@ Our own simulation had said that a medium link would be found only 72% of the ti
 
 ## Next decisive test
 
-Tags with depth and codas credited to callers, from days or whales outside this collection. **Prediction: on one tag, `1+1+3` codas last longer while the whale rises than while it sinks, at equal depth.** It fails if that is not so on most tags that have both. Then ask of a second whale: does it go down more often after fast ones, given that it had not yet begun?
+**Prediction: on one tag, `1+1+3` lasts longer while the whale rises than while it sinks.** The [plan](../../experiments/exchange-state/plan-new-tags.md) is fixed now, before any new data, with a [program](../../experiments/exchange-state/new_tags.py) that a holder of tags can run at home. It prints totals by day and a verdict, and no times, depths or names. Six new days would find an effect of a third in 89% of tries.
+
+Open data do not allow it yet. We tried the May 2018 clips, the minutes before a dive and pairs of tags that moved differently, and closed each [by a rule written first](../../experiments/exchange-state/plan-new-tags.md#what-we-tried-first-on-open-data).
+
+After that: does the tempo change *before* the whale moves, and does a second whale follow?
 
 ## Sources
 

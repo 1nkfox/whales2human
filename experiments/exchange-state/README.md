@@ -21,6 +21,13 @@ Expect 64 exchanges and 95.6% of pairs ranked right, 30 held-out exchanges and 9
 
 [situations.csv](situations.csv) has one row for each stretch in which the tagged whale did one thing, for 22 tags: `sinking_shallow`, `rising_shallow`, `stay`, `rest`, `deep_descent`, `deep_bottom`, `deep_ascent` or `none`. It comes from S06 (CC BY 4.0) and the labels of [#1632](../behaviour-labels/README.md). No sound was used.
 
+**For new tags**, by [a plan fixed before any new data](plan-new-tags.md):
+
+```sh
+python3 -I experiments/exchange-state/new_tags.py --selftest
+python3 -I experiments/exchange-state/new_tags.py CODAS.csv DEPTH.csv   # prints totals by day and a verdict
+```
+
 The recount reads its inputs from a folder `in/` beside the programs:
 
 ```sh
