@@ -14,11 +14,11 @@ We read the authors' posted copy, supplement and code. The journal page was clos
 
 Their data join two compilations of logbooks. **In 70 of the 194 voyages from Maury's (1851), no strike of any species is recorded**, over 13 to 183 days with whales. The analysis counts these days as failures. The paper, supplement, code and the workbook's own notes do not mention these voyages. They are almost certainly gaps in the record, not failures. Three things say so, all counted after the score.
 
-**The ships came home with cargo.** The list of American voyages gives the oil and bone landed. Of the 70, 69 are in it, and all 69 landed some. 62 landed sperm oil, median 308 barrels. Part of it may come from other seas.
+**The ships came home with cargo.** The list of American voyages gives the oil and bone landed. Of the 70, 69 are in it, and all 69 landed some. 40 of the 70 met sperm whales in the area studied. All 40 are in the list, and 37 of them landed sperm oil, median 825 barrels over the 40. Part of it may come from other seas.
 
-**The archive warns of it.** [whalinghistory.org](https://whalinghistory.org/av/logs/maury/about/) says that one of the people who made the abstracts for Maury did not separate whales struck from whales only seen, above all for ships from Sag Harbor. All 6 ships from Sag Harbor in the data are among the 70. So are all 4 from Mystic, all 4 from Cold Spring Harbor and 9 of 10 from New London, but only 28 of 113 from New Bedford.
+**The archive warns of it.** [whalinghistory.org](https://whalinghistory.org/av/logs/maury/about/) says that one of the original indexers did not separate whales struck from whales only seen, above all for voyages from Sag Harbor. All 6 of Maury's voyages from Sag Harbor are among the 70. So are all 4 from Mystic, all 4 from Cold Spring Harbor and 9 of 10 from New London, but only 28 of 113 from New Bedford.
 
-**No species was ever struck:**
+**No species is ever recorded as struck:**
 
 | Encounters with a strike | 70 voyages | Other voyages from Maury | Census of Marine Life voyages |
 | --- | ---: | ---: | ---: |
@@ -51,7 +51,7 @@ The rule asked for b of at least 0.37, an interval above 0, and the same after l
 | --- | ---: | ---: |
 | Fall | 59% | 54% |
 | Time scale | 2.4 years | **8.9 years** |
-| Voyages drawn 2,000 times, 95% | 0.5 to 6.5 years | 0.5 years to no limit |
+| Voyages drawn 2,000 times, 95% | under 1 to 6.5 years | 0.5 years to no limit |
 | AIC, learning between units (HX) | −14.4 | −24.5 |
 | AIC, learning within a unit (H3) | −9.7 | −25.2 |
 | AIC, easy victims taken first (H2) | −9.5 | −25.1 |
@@ -85,14 +85,16 @@ By lag, without the 70 (after the score): 0.99 whales a day in year 1, 1.02 from
 
 ## What would decide it
 
-Maury's abstracts are scanned at the US National Archives, with links by voyage in the archive's list, and some original logbooks survive. Reading the strikes of the 70 voyages there would fill the gap. Then ships that worked the same ground both in its first years and later. And other oceans or species where the first years are on record.
+Maury's abstracts are scanned at the US National Archives, with links by voyage in the archive's list, and some original logbooks survive. First check whether the scanned abstracts of the 70 voyages show the strikes. If the abstracts themselves left them out, the original logbooks are needed. Then ships that worked the same ground both in its first years and later. And other oceans or species where the first years are on record.
 
 ## Limits and choices
 
 - The limit of 0.37 was half the published size. Before the score we noted that the paper's curve and the later days alone already pointed to a raw value near 0.4. The raw value is +0.48. So the verdict was not a full surprise. The adjusted value, its interval, the leave-one-out runs and the model comparison were not known.
-- **Our AIC values and the paper's.** With all voyages ours are 0.4 to 3.1 higher than in its Table 1. The checking agent found why. On three days with three rows the authors' code drops the strike in the third row. With those left out, the usual AIC is −14.55, −10.14, −14.71 and −9.95 for the exponential, H3, HX and H2. The table has −17.55, −12.14, −16.71 and −9.95: the first three are lower by exactly the number of fitted parameters, H2 is not. The order of the first three does not change. Adjusted R² agrees (.42, .28, .40).
+- **Our AIC values and the paper's.** With all voyages ours are 0.4 to 3.1 higher than in its Table 1. The checking agent found why. On three days with three rows the authors' code drops the strike in the third row. With those left out, the usual AIC is −14.55, −10.14, −14.71 and −9.95 for the exponential, H3, HX and H2. The table has −17.55, −12.14, −16.71 and −9.95: the first three are lower by exactly the number of fitted parameters, H2 is not, perhaps because their last fit of it also frees the chance for easy victims, which we hold at 1. The order of the first three does not change. Adjusted R² agrees (.42, .28, .40).
 - The plan names the models but not their formulas. They are below.
 - The first version of the draws used one starting value and gave a lower end of 1.2 years. The checking agent saw that it depended on the start. The scale is now searched on a grid.
+- The plan let the 70 voyages still date the first sighting of a region.
+- Without the 70, year 5 of the curve has a single day.
 
 ## The models
 
@@ -105,9 +107,6 @@ One point per whole year of lag, 0 to 25, counted as in the authors' code (the f
 - **H2, easy victims first:** y = g · (A + v·B)/(A + B), A = p·(1 − s)^(365x), B = (1 − p)·(1 − s·v)^(365x). p is the share of easy victims, which are always struck, v the chance for the others.
 - **AIC** = m·ln(2π) + m + m·ln(S/m) − Σ ln(weight) + 2·(number of parameters), m points, S the weighted sum of squares. Parameters: 3, 2, 2, 2.
 
-Without the 70, year 5 has a single day.
-- The plan let the 70 voyages still date the first sighting of a region.
-
 ## How this came about
 
-A separate agent (Claude Fable 5.2) chose the question, found the 70 voyages from counts alone and designed the test. Claude Opus 5.6 wrote both programs and ran them. A third agent checked the branch before publication and found five errors, now fixed. This is not an outside review. We have not written to the authors.
+A separate agent (Claude Fable 5.2) chose the question, found the 70 voyages from counts alone and designed the test. Claude Opus 5.6 wrote both programs and ran them. A third agent checked the branch twice before publication. Its corrections are included. This is not an outside review. We have not written to the authors.

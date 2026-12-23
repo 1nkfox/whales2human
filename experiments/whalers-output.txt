@@ -163,7 +163,8 @@ added: the calendar years of the sightings-only days, share of the paper's days
 # oil
 no strike recorded: 70 voyages, 69 in the voyage list, landed oil or bone 69, landed sperm oil 62, median 308 barrels of sperm oil
 other Maury voyages: 124 voyages, 124 in the voyage list, landed oil or bone 124, landed sperm oil 122, median 592 barrels of sperm oil
-home port: no strike recorded, all Maury voyages
+no strike recorded and sperm whales met in the area studied: 40 voyages, 40 in the list, landed sperm oil 37, median 825 barrels
+home port of Maury voyages: no strike recorded, all Maury voyages
    New Bedford, MA: 28 of 113
    Nantucket, MA: 5 of 21
    Fairhaven, MA: 3 of 11
@@ -171,8 +172,8 @@ home port: no strike recorded, all Maury voyages
    Edgartown, MA: 1 of 8
    Sag Harbor, NY: 6 of 6
    Warren, RI: 4 of 5
-   Mystic, CT: 4 of 4
    Cold Spring Harbor, NY: 4 of 4
+   Mystic, CT: 4 of 4
 
 # second program
 verified a7b23351d555c43bb43b784a42fae5785cdd9696beffc4633408d1cd891a2d70 W21/si_002.xlsx
