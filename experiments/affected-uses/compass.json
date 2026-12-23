@@ -1,0 +1,12 @@
+{
+  "name": "Three compass records with a sign error (#1613)",
+  "evidence": "discoveries/compass-repair.md",
+  "source": "S06",
+  "recordings": {
+    "sw14_106b": ["sw106b", "106b"],
+    "sw14_114b": ["sw114b", "114b"],
+    "sw14_119b": ["sw119b", "119b"]
+  },
+  "wrong_fields": ["head", "Mw"],
+  "words": ["heading", "compass", "headings", "turn", "turns", "course", "rotation"]
+}
