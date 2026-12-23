@@ -29432,6 +29432,12 @@ The last six give losses per case. Group rows by variant and unit
 before averaging. The speed and reverse-time diagnostics are printed
 separately. Do not interpret a missing field as a zero or a new whale.
 
+## Buzz ramp and vertical direction
+
+[T-600 follow-up report and replay](../theories/failed/ramp-direction.md#replay) ·
+[frozen plan](ramp-direction/plan.md). Use the three hash-checked S590Z
+CSVs. Expect 3,413 DSWP and 212 CETI cases in separate grouped comparisons.
+
 ## Tempo changes between buzzes
 
 [T-600](../theories/failed/tempo-step.md) · [Frozen plan](tempo-step-plan.md)
