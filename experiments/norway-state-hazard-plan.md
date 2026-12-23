@@ -31,3 +31,7 @@ The strongest rival is a state trajectory already in progress: matching current 
 ## Seen data and replay
 
 Before this plan, the source columns and timing regularity, previous S23 summaries in #89/#449, the source's known gap locations, and the #1945 S160W result were inspected. No new outcome was scored for this plan; all S23 exposure outcomes were already examined in prior work, so this audit is exploratory. Input SHA-256 above is checked against the ledger. Intended replay after verified Draft: `python -I experiments/norway_state_hazard.py "$D/S23/spermwhale_sonar_state_series.csv"` and an independent checker `python -I experiments/norway_state_hazard_check.py "$D/S23/spermwhale_sonar_state_series.csv"`. No external source rows, audio, or raw records will be committed.
+
+## Dated clarification before scoring · 2026-12-23
+
+The primary window necessarily includes the cue row `k`: its `state[k]` is the reference categorical label for both exposure and pseudo-start outcome. Eligibility therefore requires one nonempty state at every minute key `k−5…k+10`, inclusive; only outcome minutes `k+1…k+10` are tested. For the no-vote sensitivity, test `k+1…k+9` (the stated `k…k+9` interval contains an uninformative identical state at k). Candidate pseudo-start distance is absolute key distance ≥11 from every period-start key on that tag. These clarifications are fixed before opening outcome counts; they alter no threshold, strata or comparison.
