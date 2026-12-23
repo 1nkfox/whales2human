@@ -14,6 +14,19 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## T-2459 · Tempo-vs-rhythm invariance across three oceans and single callers
+
+[Failed prediction](../theories/failed/tempo-rhythm-invariance.md) · [Plan](tempo-rhythm-invariance/plan.md) · [Primary scorer](tempo-rhythm-invariance/score.py) · [Independent stdlib checker](tempo-rhythm-invariance/check.py). Place the pinned [S02](../SOURCES.md#s02-pacific-codas) (`pacific_coda_data.csv`), [S01](../SOURCES.md#s01-dominica-dialogues) (`DominicaCodas.csv`), [S782M](../SOURCES.md#s782m-mediterranean-dialects) (`med.csv`), and [S19A](../SOURCES.md#s19a-retagged-deployment) (`S19A.csv` or `dswp-2014-2016-retagged-maor-2025.csv`) files in `$DATA` outside the checkout. Both scripts verify all four SHA-256 digests before scoring.
+
+```sh
+python3 -I experiments/tempo-rhythm-invariance/score.py --self-test
+python3 -I experiments/tempo-rhythm-invariance/score.py --data-dir "$DATA" --out results.json
+python3 -I experiments/tempo-rhythm-invariance/check.py --data-dir "$DATA" --primary-json results.json
+```
+
+Expect equal-date uneven `mean_rho`: `S02` `−0.3195` (`p = .0001`, 90 dates), `S782M` `−0.1946` (`p = .0037`, 52 dates), `S01` `+0.1653` (`p = .0090`, 62 dates), `S19A` `+0.1860` (`p = .319`, 10 dates), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·

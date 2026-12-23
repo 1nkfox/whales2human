@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-24 · @kviz781 · [#2459](https://github.com/DenisSergeevitch/whales2human/pull/2459) · No discovery changed and the progress bar is unchanged. [Tempo-vs-rhythm invariance across three oceans and single callers](theories/failed/tempo-rhythm-invariance.md) (follow-up to [T-1644](theories/failed/ratios.md)): both exact isometric scaling and a universal cross-ocean departure sign failed. Uneven-coda `rho(tempo, SD(ln ICI))` was strongly negative in `S02` Pacific (`−0.3195`, `p = .0001`, 90 d) and `S782M` Mediterranean (`−0.1946`, `p = .0037`, 52 d), yet positive in `S01` Caribbean (`+0.1653`, `p = .0090`, 62 d) and `S19A` Dominica single wearers (`+0.1860`, `p = .319`, 10 d). Post hoc gap elasticities show scaling is coda-type-specific (`S782M` `43` `−0.838` vs `47` `+0.647`; `S01` `1+1+3` `+0.326` vs `4D` `−0.496`). Independent pure-Python checker agreed to `5.551e-17`. Reused catalogues only; no listener claim.
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
