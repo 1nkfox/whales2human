@@ -64,6 +64,8 @@ Added 23 December 2026 in [#2174](https://github.com/DenisSergeevitch/whales2hum
 
 **The marking team alone does not explain it.** The same team's sheets of 20 and 23 May 2018 ([S04](../SOURCES.md#s04-may-recordings), W04's launch row) lean the old way: sharp calls reach seven in 5 of 6 after a quick fifth click and 2 of 5 after a slow one, mild calls in 1 of 22 and 2 of 24. This was counted after the score and is far too few to confirm the rule.
 
+**Nor are these simply recordings full of long calls**, as far as so few calls can say. A second [plan](../experiments/w04-long-days-plan.md), written after the score above, compares calls after a slow fifth click with older calls from days where long calls without W04's opening are equally common (within .05). Seven S62R calls could be compared: 5 went on, 0.8 were expected. By the plan the dull reason is not enough. But two of the three recordings are matched to only 6 and 2 older calls. Days may still matter: within one source, calls that go on come from days with more long calls in 90% of 98 pairs (one-sided p .02, mostly five days of 2014–2015).
+
 The test was weak from the start: with a rule as strong as above, it would say HOLDS in about half of simulated cases.
 
 ## How much of this was blind
