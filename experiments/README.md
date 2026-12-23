@@ -504,6 +504,17 @@ python3 -I experiments/gap-budget/check.py "$S04"
 
 [Plan](cycle-surprise/plan.md) · [Replay](../theories/failed/cycle-surprise.md#replay). Expect 637 type cases, 22 matched cells and 630 returns.
 
+## T-1924 · If one coda type starts faster, does another finish faster?
+
+[Result and input versions](../theories/failed/tempo-edges.md) · [Plan](tempo-edges/plan.md) · [Analysis](tempo-edges/run.py) · [Check](tempo-edges/check.py)
+
+First-to-last agreement across forms reached 57.14% in the Mediterranean and 50.36% in Dominica against a 55% target. Removing both end gaps still gave 59.72% and 57.98%, failing the single-boundary alternative too. See the report for inputs and expected counts.
+
+```sh
+python3 -IB experiments/tempo-edges/run.py "$D/S782M/med.csv" "$D/S82R/Results.xlsx" --dates
+python3 -IB experiments/tempo-edges/check.py "$D/S782M/med.csv" "$D/S82R/Results.xlsx"
+```
+
 ## Click boundaries
 
 [Results](../theories/current/turns-boundaries.md) · [Plan and amendments](turns-boundaries-plan.md).
@@ -44263,6 +44274,18 @@ beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
 
+
+### T-680 categorical form-profile follow-up
+
+The [frozen comparison](form-profile-area-vs-clan-plan.md) and [result](../theories/current/crossclan.md#follow-up-categorical-form-profiles-2026-12-23) compare same-clan other-area donors with same-area other-clan donors. Put the S02 v2 CSV at `$F`; use Python 3.11+ and an output directory `$D` outside the checkout. The scorer verifies the pinned SHA and writes target-cell and per-form weights, conditional log-loss differences, and weighted contributions. Form weights sum to one and weighted form contributions sum to the fixed overall delta (both are asserted by the two programs).
+
+```sh
+python3 -I experiments/form_profile_transfer.py --input "$F" > "$D/form-profile-result.json"
+python3 -I experiments/form_profile_transfer_check.py --input "$F" > "$D/form-profile-check.json"
+```
+
+Expected: 22,793 retained rows; 76 target cells/dates in 9 areas; delta `+1.378443` nats/coda (date-bootstrap 95% `1.196097` to `1.567013`); 72/76 dates favor same-clan cross-area profiles. The independent output should match these values and independently reconstruct the delta from weighted per-form contributions.
+
 ## Delaware braking
 
 [T-1896 result](../theories/failed/delaware-braking.md) · [plan](delaware-braking/plan.md)
@@ -44281,3 +44304,22 @@ The second independently buckets the same input and checks the missing
 outcome bound. Expect 42 and 151 scored ticks, updated MAE 1.177494 and
 2.216121 versus shared 0.982015 and 1.873233 m. Minimum excess including
 all missing ticks is 0.117237 and 0.126001 m. No manual decisions in scoring.
+
+## Shared turn
+
+[Result](../theories/current/shared-turn.md) · [Plan](shared-turn/plan.md) · [Expected output](shared-turn/output.txt).
+Needs `gps.csv` from the [Movebank archive](https://doi.org/10.5441/001/1.rj857167) in `$D/GOC`, checked by hash. Python 3.12.16, numpy 2.2.6, pandas.
+
+```sh
+P="$D/env/bin/python"; E=experiments/shared-turn; G="$D/GOC/gps.csv"
+"$P" $E/shared_turn.py "$G" --plan
+"$P" $E/shared_turn.py "$G" --extra
+"$P" $E/recount_turn.py "$G"
+"$P" $E/place.py "$G" --plan
+"$P" $E/place.py "$G"
+"$P" $E/attack_turn.py "$G"
+"$P" $E/current.py "$G"
+```
+
+Each takes under a minute. Expect agreement +0.699, p .0001, `they change together`, and +0.057 for the same place on another day. `attack_turn.py` was written after the score.
+
