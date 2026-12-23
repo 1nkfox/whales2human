@@ -642,6 +642,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#297](https://github.com/DenisSergeevitch/whales2human/pull/297). No discovery changed. In [pair distance](theories/current/pair-range.md), no bout of codas linked between two tags was scored as closing (0 of 12). Opposite caller credits gave nearly equal delays, so timing cannot confirm which tagged whale called. If one whale made those codas, a real approach would be fitted as clock drift, so the score does not exclude closing and does not show fixed geometry. (Earlier version of this entry: "showed the whales closing in (0 of 12)".)*
 
+*Reviewed 2026-12-23 in [#2372](https://github.com/DenisSergeevitch/whales2human/pull/2372). No discovery changed. [Roll and rhythm](theories/failed/roll-and-rhythm.md) uses earlier Dominica dates. Roll-specific timing slopes lost to both the additive model and holding direction.*
+
 *Reviewed 2026-12-23 in [#1825](https://github.com/DenisSergeevitch/whales2human/pull/1825). No discovery changed. [Keeping two local examples fixed](theories/failed/voice-recorder.md) tests attribution with published S19A readings. The [post hoc recount](experiments/voice-id/README.md#replaying-the-review-23-december-post-hoc) flags possible measurement error but does not settle the pulse paths or turning forecast in [the two-tag case](discoveries/pulse-views.md).*
 
 *2026-12-23 · @ERuban · [#1840](https://github.com/DenisSergeevitch/whales2human/pull/1840). No discovery changed. [A third hydrophone](theories/failed/third-hydrophone.md) failed to verify both matches. Digital substitutions on reused array recordings test a method, not a whale's response or the published tag measurements.*
