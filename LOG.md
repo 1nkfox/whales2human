@@ -8,6 +8,7 @@
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
 | --- | --- | --- | --- |
+| T-1940 | [Two views, one caller](theories/current/cross-view-callers.md), frozen gates met but not diagnostic | Score arrival order on a new synchronized tag pair, counting only comparisons beyond the motion allowance of #81 and setting them against the same rule with the signatures swapped. Use caller labels or positions that do not come from loudness. | @aklto · [#1940](https://github.com/DenisSergeevitch/whales2human/pull/1940) |
 | T-1896 | [Delaware braking](theories/failed/delaware-braking.md) · Retired | Test verified arrivals against continuous pressure over multiple dives. | @loglapa · [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896) |
 | T-1894 | [An even step from click to click](theories/current/scan-step.md) · A tie holds, the even step sideways is a strong lead | Distance from echoes on tags with sound: a scan or a gaze? New whales off other coasts, slope sideways below −0.5 | @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) |
 | T-1850 | [The side of rolling killer whales](theories/current/orca-side.md) · Main vote undecided, a side of its own exploratory | Killer whales tagged twice, with names: does the side belong to the whale or to the day? | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) |
@@ -1496,7 +1497,6 @@ T-42 tested whether another role's entry predicted an early coda ending. [PR #42
 
 T-72 checked W04 in historical IDcall annotations. [PR #72](https://github.com/DenisSergeevitch/whales2human/pull/72) found the same direction but missed the frozen support floor; @siriusfreak has no live track on that archive.
 T-78 reproduced W01 on retagged Dominica annotations in [PR #78](https://github.com/DenisSergeevitch/whales2human/pull/78); @siriusfreak has no live threshold search on these outcomes. The next boundary test needs new encounters and blind annotation.
-| T-1940 | [Two views, one caller](theories/current/cross-view-callers.md), frozen gates met but not diagnostic | Score arrival order on a new synchronized tag pair, counting only comparisons beyond the motion allowance of #81 and setting them against the same rule with the signatures swapped. Use caller labels or positions that do not come from loudness. | @aklto · [#1940](https://github.com/DenisSergeevitch/whales2human/pull/1940) |
 
 Before a PR merges, the draft PR is the live ownership record. Put the track ID at the start of its title. Two contributors may deliberately test the same claim independently. Link the related work and say how the samples differ.
 
