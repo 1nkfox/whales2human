@@ -1,0 +1,136 @@
+# T02 · Does a tightening sequence precede slower vertical movement?
+
+2026-12-23 · @Nafarion with OpenAI Codex · exploratory plan.
+
+[Listener map](../../theories/current/listener-map.md) tested nine
+cues on six dates. [#1816](https://github.com/DenisSergeevitch/whales2human/pull/1816)
+proposes movement forecasts at grid points. [#1706](../../theories/failed/train-braking.md)
+tested a single hunting train and a one-minute rule on other data.
+[#1658](../third_contour.py) found an interaction in three social
+openings could be expressed in pairs. Here test a signed difference,
+without claiming irreducible syntax. [#1839](https://github.com/DenisSergeevitch/whales2human/pull/1839)
+found no reliable gain for another marked ending. Change the outcome
+to tag motion, including when there is no further marked train.
+
+After local non-wearer openings a,b,c in that order, predict at
+t = c onset + .8 s. Does a **shorter** first-to-third click span
+in b than a forecast a decrease in the magnitude of the tag's
+vertical speed, beyond momentum, recent surrounding marks, c, the
+two earlier spans without order and timing? Compare against reversing
+the earlier two spans with everything else fixed. This tests additional
+prediction conditional on the available movement. A response may have
+already started before t. Pressure measures net movement and misses
+within-window turns. Surface constraints, smooth changes in dive stage,
+common activity, variable detection and identity are strong rivals.
+
+## Sources and roster
+
+All dates have been used. No reservation or independent confirmation.
+Use Assayag et al. S19A with S01 for REC repair on the same Gero/DSWP
+tags, Jacobs et al. S06 v2 (27 PRH hashes from frame-qc/files.tsv),
+S1639B on_whale_s and off_whale_s only as retrospective quality
+bounds. No other S1639B labels. S04 and S62R lack paired on-animal
+motion on the same verified clocks. S05 has no independent exchange
+replicates. S02 and S782M lack clock order.
+
+- Use one tag per date. Follow #1658's 106a,114b,119a,061b,078a,
+  085a,090a in development, then 091a,097a,100b,103a,115b,134a
+  on already spent later dates. Include S19A's additional 133a
+  between 115b and 134a in transfer. Calendar from tools/encounters.csv.
+  Keep all simultaneous views on a date out of training. Ignore onset
+  gaps to other tags. No travel or alignment correction. Treat S19A
+  TsTo as recorder seconds on the matching S06 clock. S01 only
+  restores parts of sw061b00 by unique REC characters 7–9 on sw061b
+  within .0001 s of TsTo. No bridge across REC or part.
+- Within each (tag, REC, restored part, Whale integer >1), sort by
+  onset then source row, header at 1. Use every three consecutive
+  rows. No skipping a failed middle call. Each onset unique in its
+  stream. Adjacent onset lags both inclusive 1–10 s, each ICI1
+  and ICI2 at least .01 and sum <=.8 s. Missing fails. Only these
+  first two gaps of each call are used. Ignore other values and
+  future clicks, type labels, total length and inferred ends. Role
+  labels and boundaries are retrospective. These are local groups
+  on a recorder. No verified speaker, direct arrival, recipient,
+  hearing or cause. No reliance on assigning role 1 calls to a wearer.
+- Require t−31 >= on_whale_s and t+11 <= off_whale_s−30
+  (buffer following experiments/README.md). Use sample j at j/fs
+  from MAT with zero-based j and actual fs. Define p(s) by the last
+  sample at or before s. Decimal comparisons and floors. Last feature
+  time u=t−1. Require finite p,pitch and three A components from
+  floor((u−30)fs) through floor(u fs) inclusive. Require finite
+  target pressure endpoints. Log eligibility before outcome checks.
+  Input PRH processing may itself smooth the trace. This is a forecast
+  with archived values as released, not an online acquisition claim.
+- Take v(d)=[p(u)−p(u−d)]/d in m/s, depth positive down. Outcome
+  y=abs((p(t+11)−p(t+1))/10)−abs(v(5)). A negative outcome means
+  lower absolute net vertical speed. No restriction on direction,
+  initial speed, future activity or movement. Carry-forward predicts 0.
+
+## Models
+
+Each row at t. Define z(i)=ln(ICI1+ICI2 in seconds), lags h=b−a
+and k=c−b in onset seconds. Use the following nested predictors.
+
+1. Motion M: p(u), ln(1+max(0,p(u))), indicator p(u)<10, v(d)
+   and its absolute value for d=2,5,15,30, v(5) minus the speed in
+   the preceding five seconds (signed), abs(v(5)) squared, v(5)
+   squared times the surface indicator, pitch at u in radians and
+   change from u−5, root mean squared Euclidean deviation of A
+   from its three-axis mean on (u−5,u]. No compass or roll.
+2. Context C adds h,k, number of all onsets and number of distinct
+   non-wearer role labels in [t−10,t) within this REC and part,
+   z(c) and ln(ICI2/ICI1) of c. Counts include c, no gap validation
+   on context marks. Labels describe annotated activity, never group size.
+3. Unordered U adds (z(a)+z(b))/2 and abs(z(b)−z(a)).
+4. Ordered O adds z(b)−z(a). Expected coefficient positive. R reverses
+   only this last column at evaluation before standardization, same fit.
+5. Interaction I also adds that signed contrast times abs(v(5)), the
+   indicator p(u)<10, and the indicator for two or more non-wearer
+   labels in the context, separately. Exploratory counterpart to O.
+
+Training weighted so each date totals 1, rows equal within dates.
+Center and population-standardize features in training (SD below
+1e−9 becomes 1). Ridge minimizes weighted squared error plus 1 times
+squared slope norm, unpenalized intercept. Predict without clipping.
+Hold out a development date and all dates within one calendar day.
+Transfer only from development excluding any such neighbors of each
+test date, including March 31 on April 1. No tuning. Also give the
+unadjusted persistence score and fit all models with every single
+training/evaluation date removed in turn. No overlapping samples
+across train and test.
+
+## Decision and falsification
+
+Score mean absolute error in m/s by date then equal dates. Show squared
+errors too. Require >=4 dates with at least one opportunity in each
+panel, otherwise insufficient. For O require a positive signed
+coefficient on a majority of distinct training sets, lower average
+error than U,C,M,0 and R on both panels, more than half the dates
+in each panel beating U, and positive average gain over U after any
+single date deletion with refitting where at least three dates in
+each panel remain. Also require O to beat at least 950 of 999 random
+order versions on each panel. I must beat O,U,C,M,0 and its own
+reversal in both, majority-date wins over O, and pass the same
+deletion and swap gates over O. These cannot establish causality.
+Report accumulation U vs C descriptively even if O fails.
+
+Randomly reverse a,b for each whole (tag,REC,part,role) group with
+probability half. Use sorted group keys and NumPy default_rng(2303)
+uniform draws in (999,groups) order, reverse if below .5. Refit O
+and I on each draw. Shared rows retain a common orientation perturbation.
+Also replace signed terms by the previous eligible contrast in the
+same group circularly, refit as a diagnostic only. No future inputs
+in real forecasts. Reference draws assume no meaningful orientation
+and do not establish exchangeability.
+
+Repeat with matching test IDN excluded in training, separately exclude
+matching Unit. Each tag's unique Whale 1 IDN and Unit define this proxy,
+unknowns 9999 and ZZZ treated as own categories. These labels do not
+establish group composition. Check exclusion of 061b and 106a in
+particular. Evaluate fixed predictions on disjoint windows greedily
+by t then source row of c within date, retaining only when t exceeds
+last accepted t by >42 seconds. Report onsets with one vs multiple
+other labels in context and shallow vs deeper at u. Verify feature
+invariance when future sensor samples and marks from t onward are
+removed. Independently reconstruct main events and scores. Do not
+declare replication from two readings of the same tags.
