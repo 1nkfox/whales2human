@@ -64,7 +64,7 @@ In sperm whales the same test shows no side of their own once three faulty tags 
 ## What to preserve
 
 - Zenodo 13308835 holds 25 calibrated records of killer whales at 50 samples a second, with a table of catches. It can serve other questions here, but the roll of five tags needs a new zero.
-- `reduce.py` cuts it from 2.1 GB to 40 MB.
+- `reduce.py` cuts it from 2.1 GB to about 60 MB.
 
 ## Credit
 

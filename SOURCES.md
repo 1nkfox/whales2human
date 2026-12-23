@@ -7871,3 +7871,9 @@ Read 22 December 2026 for [#1540](https://github.com/DenisSergeevitch/whales2hum
 - Used by the project so far: both dates of 2007 in [T-1540](theories/failed/dive-in-turns.md).
 - Depth file: [`accessory.csv.zip`](https://datarepository.movebank.org/server/api/core/bitstreams/a5dc3831-4e4e-44b3-b02b-a7caa129af9e/content) (46,329,250 bytes, SHA-256 `6189e85a2c33d2a70dde7e7e1666cbbc0c2d52c9218fcbd075e5893dce0fc36c`). Derived and kept here: the 252 deep dives of four whales in [dives.csv](experiments/dive-in-turns/dives.csv).
 - Also used in [T-1565](theories/failed/together-again.md): the same two dates.
+
+## S1850K Killer whale tags
+
+**Jennifer Beissinger Tennessen, Marla Holt and Brianna Wright** (2024), [Males miss and females forgo: auditory masking from vessel noise impairs foraging efficiency and success in killer whales, calibrated movement data and variables supporting analyses](https://doi.org/10.5281/zenodo.13308835), Zenodo, CC BY 4.0. The study: Jennifer B. Tennessen, Marla M. Holt, Brianna M. Wright, M. Bradley Hanson, Candice K. Emmons, Deborah A. Giles, Jeffrey T. Hogan, Sheila J. Thornton and Volker B. Deecke (2024), [Males miss and females forgo](https://doi.org/10.1111/gcb.17490), *Global Change Biology*.
+
+25 calibrated files `oo*prh50.mat` of tags on fish-eating killer whales of the northeast Pacific, 2009 to 2014, 99 hours, and `foraging_data.csv` with sex, population and catches but no names of whales. MD5 of all 26 files in [inputs.md5](experiments/orca-side/inputs.md5). [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes, cut to 5 samples a second. No source rows are published. Another species, so nothing here overlaps with the sperm whale recordings.
