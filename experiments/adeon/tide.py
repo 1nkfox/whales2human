@@ -6,6 +6,7 @@ is at the same phase and opposite ways half a period later. Hunting habits can f
     python3 tide.py score heading-windows.csv [season-windows.csv]     one season per file, a few minutes
     python3 tide.py careful heading-windows.csv [season-windows.csv]   the limit for M2, with negative values counted as 0. Added after the score
     python3 tide.py lags heading-windows.csv [season-windows.csv]      common course against the hours between two whales
+    python3 tide.py same WINDOWS PAIRS                                 shared velocity of whales heard together, this recorder alone. Added after review
     python3 tide.py power WINDOWS                                      plant tides of known strength
     python3 tide.py windows TRACKS.pkl OUT.csv                         a table like heading-windows.csv from the tracks of scan.py
 
@@ -105,7 +106,7 @@ def limit(parts, name, reps=400, seed=1, least=-1.0):
 
 
 def near(parts, first=0):
-    """whales of different recordings within one run of days in a row: hours apart, run, and the two sums of the shared velocity"""
+    """any two whales within one run of days in a row, of one recording or of two: hours apart, run, and the two sums of the shared velocity"""
     rows = []
     for n, q in enumerate(parts):
         x = q.x
@@ -146,6 +147,25 @@ def rhythm(rows, reps=4000):
     print(f"  12.4 h minus 6.2 h  {full[0] - full[1]:+.3f} ({lo:+.3f} to {hi:+.3f}), {use.sum()} runs of days")
 
 
+def same(path, pairs, station="ble"):
+    """whales of one recording, window by window, as in heading.py"""
+    whales, day, sums = {}, {}, {}
+    for r in csv.DictReader(open(path)):
+        if r["station_day"].startswith(station):
+            whales.setdefault((r["recording"], r["whale"]), {})[r["window"]] = float(r["speed"]), 1 / (float(r["error"]) ** 2 + SPREAD ** 2), float(r["bearing"])
+            day[r["recording"]] = r["station_day"]
+    for r in csv.DictReader(open(pairs)):
+        a, b = (whales.get((r["recording"], r[k]), {}) for k in ("whale_a", "whale_b"))
+        for k in a.keys() & b.keys():
+            c, w, s = np.cos(a[k][2] - b[k][2]), a[k][1] * b[k][1], sums.setdefault(day[r["recording"]], [0, 0])
+            s[0] += w * c * a[k][0] * b[k][0]
+            s[1] += w * c * c
+    N, M = np.array(list(sums.values())).T
+    z = np.random.default_rng(0).integers(len(N), size=(4000, len(N)))
+    lo, hi = np.percentile(N[z].sum(1) / M[z].sum(1), [2.5, 97.5])
+    print(f"{path}: whales of one recording at {station.upper()} {N.sum() / M.sum():+.3f} ({lo:+.3f} to {hi:+.3f}), {len(N)} station-days")
+
+
 def windows(tracks, out):
     import heading
     with open(out, "w") as f:
@@ -160,6 +180,8 @@ def main():
     what, *paths = sys.argv[1:]
     if what == "windows":
         return windows(*paths)
+    if what == "same":
+        return same(*paths)
     everything = []
     for path in paths:
         parts = [Pairs(x) for x in load(path).values()]

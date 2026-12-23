@@ -15305,9 +15305,11 @@ python3 tide.py score heading-windows.csv season-windows.csv
 python3 tide.py lags heading-windows.csv season-windows.csv
 python3 tide.py careful tide-development.csv heading-windows.csv season-windows.csv
 python3 tide.py power tide-development.csv
+python3 tide.py same heading-windows.csv heading-pairs.csv
+python3 tide.py same season-windows.csv season-pairs.csv
 ```
 
-Expect for M2 -0.0121 in 2019-2020 and +0.0166 in 2017-2018, tides excluded from 0.01 and 0.12 up, and with the careful rule from 0.04 and 0.12. The difference between 12.4 and 6.2 hours is -0.012 (-0.153 to 0.079). No step needs a manual decision.
+Expect for M2 -0.0121 in 2019-2020 and +0.0166 in 2017-2018, tides excluded from 0.01 and 0.12 up, and with the careful rule from 0.04 and 0.12. The difference between 12.4 and 6.2 hours is -0.012 (-0.153 to 0.079). Whales heard together at this site alone: +0.167 and +0.412. The +0.166 for 2018-2019 is the value of [`heading.py`](adeon/heading.py) for all sites and needs the tracks. No step needs a manual decision.
 
 ## Overlap and the wearer's tempo
 

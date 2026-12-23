@@ -45,4 +45,6 @@ Tides inside the ocean can lose their phase within days. Rule 1 does not see the
 1. **The regular tide is ruled out as the main cause.** Excluded from 0.01 up in 2019-2020 and from 0.12 up in 2017-2018, both below half of the shared velocity ([scores](tide-score.txt)). With negative values counted as 0, a rule added after the score, 0.04 and 0.12.
 2. **The rhythm within a visit did not repeat.** -0.012 (-0.153 to 0.079) from 12 runs of days ([output](tide-lags.txt)).
 
+**Added on 23 December after review.** "The regular tide" in rule 1 means M2 and nothing else. The daily tides K1 and O1 are not excluded in 2017-2018. The thresholds 0.087 and 0.211 come from all sites. BLE alone gives 0.084 and 0.206, with the same verdict. The plan and the score are minutes apart, by our own clock.
+
 [Page](../../theories/failed/tide-carries-whales.md)
