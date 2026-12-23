@@ -58,7 +58,7 @@ The verdict that changes is one half of a finding whose own page says that it is
 ## Limits
 
 - All dates were used before. This corrects inputs and adds no new evidence about listeners.
-- We planned only the first page of the table. The other tests were chosen because they ran with these files and one command. About 40 more programs and recounts name one of the three tags and read a heading. We did not run them. Results on the *side* of a turn deserve a second look first.
+- We planned only the first page of the table. The other tests were chosen because they ran with these files and one command. About 40 more programs and recounts name one of the three tags and read a heading. We did not run them. Results on the *side* of a turn deserve a second look first. They [have been run since](../experiments/compass-audit/README.md): three more verdicts depend on which sensor is wrong.
 - Our plan first quoted only a part of the rule for prediction 1. By that part it would have passed. The [plan](../experiments/compass-repair/plan.md#outcome-2026-12-22) says so.
 - We have not asked the authors of the data. The error may lie in the public files only, and we say nothing about their paper.
 

@@ -1,0 +1,265 @@
+id,program,arguments,result,note,page
+0005,experiments/age_spectrum.py,$D,not tested,no compass of the three tags read,
+0006,experiments/alignment.py,$D --details,differs,,theories/failed/alignment.md
+0007,experiments/alignment.py,$D --details --stress,not tested,no compass of the three tags read,
+0008,experiments/alignment.py,$D --details --audit,differs,,
+0016,experiments/axis_order.py,$D,not tested,no compass of the three tags read,
+0032,experiments/behaviour-labels/build.py,$D/S06 $O/bouts.csv,differs,"the program already turns 114b, see README",
+0033,experiments/behaviour-labels/labels.py,$D/S06 --seconds $O/seconds,not tested,error or input missing,
+0034,experiments/behaviour-labels/labels.py,$D/S06 --at sw15_091a 9000,not tested,no compass of the three tags read,
+0035,experiments/behaviour-labels/lookahead.py,$D/S06,differs,"the program already turns 114b, see README",
+0036,experiments/behaviour-labels/lookahead.py,--sum $O/cuts.txt,not tested,error or input missing,
+0037,experiments/bend.py,$D --transfer --events,differs,,
+0038,experiments/bend.py,$D,differs,,
+0060,experiments/caller_own_turn.py,--retag $D/S01/retag.csv --tags $D/S06 --dev,differs,,theories/current/caller-own-turn.md
+0061,experiments/caller_own_turn.py,--retag $D/S01/retag.csv --tags $D/S06 --held,differs,,theories/current/caller-own-turn.md
+0062,experiments/caller_own_turn_check.py,$D/S01/retag.csv $D/S06,differs,,theories/current/caller-own-turn.md
+0063,experiments/caller_own_turn_posthoc.py,--retag $D/S01/retag.csv --tags $D/S06,differs,,theories/current/caller-own-turn.md
+0064,experiments/caller_own_turn_review.py,--retag $D/S01/retag.csv --tags $D/S06,differs,,theories/current/caller-own-turn.md
+0088,experiments/clan_depth_check.py,$D $O/dates.txt $O/transfer.txt,not tested,error or input missing,
+0102,experiments/coda_1134.py,$D/clall.txt $D/retag.csv $D/S06 --cases,differs,,
+0103,experiments/coda_1134_check.py,$D/clall.txt $D/retag.csv $D/S06 --cases,differs,,theories/failed/coda-1134.md
+0104,experiments/coda_1145.py,$D/clall.txt $D/retag.csv $D/S06 --cases,differs,,theories/current/coda-1145.md
+0105,experiments/coda_1145_check.py,$D/clall.txt $D/retag.csv $D/S06 --cases,differs,,
+0106,experiments/coda_1146.py,$D/clall.txt $D/retag.csv $D/S06 --cases,differs,,theories/failed/coda-1146.md
+0107,experiments/coda_1146_check.py,$D/clall.txt $D/retag.csv $D/S06 --cases,differs,,
+0108,experiments/coda_1189.py,$D/clall.txt $D/retag.csv $D/S06,differs,,theories/failed/coda-1189.md
+0109,experiments/coda_1189.py,--summary,not tested,no compass of the three tags read,
+0110,experiments/coda_1219.py,$D/clall.txt $D/retag.csv $D/S06,differs,,
+0111,experiments/coda_1219.py,--summary,not tested,no compass of the three tags read,
+0114,experiments/coda_807.py,$D/retag.csv $D/S06,same,,
+0115,experiments/coda_807_check.py,$D/retag.csv $D/S06,same,,
+0116,experiments/coda_809.py,$D/retag.csv $D/S06,same,,
+0117,experiments/coda_809_check.py,$D/retag.csv $D/S06,same,,
+0118,experiments/coda_814.py,$D/retag.csv $D/S06,same,,
+0119,experiments/coda_814_check.py,$D/retag.csv $D/S06,same,,
+0131,experiments/compass-repair/repair.py,check $D/S06,not tested,repairs the files itself,discoveries/compass-repair.md
+0132,experiments/compass-repair/repair.py,turns $D/S06,not tested,repairs the files itself,
+0133,experiments/compass-repair/repair.py,placement $D/S06,not tested,repairs the files itself,
+0140,experiments/corkscrew/check.py,S06 S06_NEW,not tested,no compass of the three tags read,
+0141,experiments/corkscrew/score.py,S06 S06_NEW --real,not tested,error or input missing,
+0142,experiments/corkscrew/share.py,S06 S06_NEW,not tested,no compass of the three tags read,
+0155,experiments/crest.py,$D,not tested,no compass of the three tags read,theories/failed/crest.md
+0156,experiments/cumulative_turn.py,$D --events --transfer,differs,,
+0160,experiments/deferral/check.py,$D $D,not tested,error or input missing,
+0163,experiments/depth-context/compare.py,$D $O/depth,same,same printed text; its files differ between two equal runs too,
+0186,experiments/depth_trail.py,$D,not tested,no compass of the three tags read,theories/failed/depth-trail.md
+0187,experiments/depth_trail.py,$D --spent,not tested,no compass of the three tags read,
+0197,experiments/dialect_turn.py,$D --regional-only,not tested,error or input missing,
+0198,experiments/dialect_turn.py,$D --later --details,not tested,error or input missing,
+0199,experiments/dialect_turn.py,$D --details,not tested,error or input missing,
+0200,experiments/dip-lag/check.py,$D,not tested,repairs the files itself,
+0201,experiments/dip-lag/run.py,$D,not tested,repairs the files itself,
+0223,experiments/early_travel.py,$D $O/cases.csv,not tested,no compass of the three tags read,theories/failed/early-travel.md
+0236,experiments/even_pitch.py,$D $O/pitch.csv,same,,
+0237,experiments/expected_turn.py,$D --details --check-roles,differs,,theories/current/expected-turn.md
+0238,experiments/expected_turn.py,$D --later --details --check-roles,differs,,theories/current/expected-turn.md
+0239,experiments/expected_turn.py,$D --details,differs,,theories/current/expected-turn.md
+0240,experiments/expected_turn.py,$D --later --details,differs,,theories/current/expected-turn.md
+0241,experiments/expected_turn_check.py,$D $O/dev.csv $O/later.csv,not tested,input missing after reading,
+0244,experiments/fair-chance-replay/reach.py,$D --out $O/reach.csv,not tested,error or input missing,
+0245,experiments/fifth_rank.py,$D --details,same,,
+0246,experiments/fifth_rank.py,$D --details,same,,
+0250,experiments/follow_gap_controls.py,$D $O/predictions.json --other --sensors --coverage,not tested,error or input missing,
+0253,experiments/gap-sweep/score.py,$D,differs,,theories/failed/gap-sweep.md
+0268,experiments/head_hold.py,$D,same,,theories/current/head-hold.md
+0269,experiments/heading_audit.py,$D/S19A/roles.csv $D --details --later,differs,,theories/failed/heading-audit.md theories/failed/recipient-pace.md
+0270,experiments/heard_call.py,$D --calibrate,differs,,theories/current/heard-call.md theories/current/stillness.md theories/current/turn-path.md
+0271,experiments/heard_call.py,$D --details,differs,,theories/current/heard-call.md theories/current/stillness.md theories/current/turn-path.md
+0272,experiments/heard_call.py,$D --followup,differs,,theories/current/heard-call.md theories/current/stillness.md theories/current/turn-path.md
+0273,experiments/heard_call.py,$D --review,differs,,theories/current/heard-call.md theories/current/stillness.md theories/current/turn-path.md
+0274,experiments/heard_call.py,$D --orientation,differs,,theories/current/heard-call.md theories/current/stillness.md theories/current/turn-path.md
+0279,experiments/heart-turn/swing.py,S06,not tested,error or input missing,
+0288,experiments/hydroaxis.py,$D/S19A/roles.csv $D --details,differs,,theories/failed/hydroaxis.md
+0289,experiments/hydrocue.py,$D/S19A/roles.csv $D --details,differs,,theories/failed/hydrocue.md theories/failed/recipient-pace.md
+0305,experiments/incoming/check.py,$D --rows $O/development.csv,differs,,theories/failed/incoming-rotation.md theories/failed/listener-tempo.md theories/failed/rhythm-disruption.md theories/failed/turn-timing.md
+0306,experiments/incoming/check.py,$D --later --rows $O/later.csv,differs,,theories/failed/incoming-rotation.md theories/failed/listener-tempo.md theories/failed/rhythm-disruption.md theories/failed/turn-timing.md
+0307,experiments/incoming/score.py,$D --rows $O/development.csv,differs,,theories/failed/incoming-rotation.md
+0308,experiments/incoming/score.py,$D --later --rows $O/later.csv,differs,,theories/failed/incoming-rotation.md
+0309,experiments/incoming/score.py,$D,differs,,theories/failed/incoming-rotation.md
+0310,experiments/incoming/score.py,$D --later,differs,,theories/failed/incoming-rotation.md
+0311,experiments/injected_response.py,$D,not tested,longer than 10 minutes,
+0312,experiments/injected_response_check.py,$D --reps 200,not tested,its built-in check stops on repaired files,
+0313,experiments/intervening.py,$D --panel early --details,differs,,theories/failed/intervening.md
+0314,experiments/intervening.py,$D --panel later --details,differs,,theories/failed/intervening.md
+0315,experiments/intervening_check.py,$D $O/early.out $O/later.out,same,,
+0325,experiments/label-motion.py,$D,not tested,no compass of the three tags read,
+0350,experiments/level_pitch.py,$D,not tested,no compass of the three tags read,
+0351,experiments/level_pitch.py,$D --spent,not tested,no compass of the three tags read,
+0353,experiments/listener-days/check.py,$D/retagged/codas.csv $D/S06,differs,,experiments/listener-days/README.md
+0354,experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06,differs,,experiments/listener-days/README.md
+0355,experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --quiet,differs,,experiments/listener-days/README.md
+0356,experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --quiet --pick 5,differs,,experiments/listener-days/README.md
+0357,experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --quiet --pick 10,same,,experiments/listener-days/README.md
+0358,experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --first 40,differs,,experiments/listener-days/README.md
+0359,experiments/listener-days/power.py,$D/retagged/codas.csv $D/S06 --drop 2015-03-02,differs,,experiments/listener-days/README.md
+0376,experiments/lull-timing/check.py,$D $O/dev.txt $O/later.txt --origins $O/origins.csv,differs,,
+0377,experiments/lull-timing/origins.py,$D --table $O/origins.csv,same,,
+0378,experiments/lull-timing/score.py,$D dev --rows,same,,
+0379,experiments/lull-timing/score.py,$D later --rows,same,,
+0381,experiments/matched_phase.py,$D,same,,
+0383,experiments/matched_turn.py,$D --development,differs,,
+0384,experiments/matched_turn.py,$D --details,differs,,
+0402,experiments/motion_context.py,$D,differs,,theories/current/motion-context.md
+0403,experiments/motion_context_check.py,$D,differs,,theories/current/motion-context.md
+0404,experiments/motion_links.py,$D,not tested,no compass of the three tags read,
+0405,experiments/motion_links.py,$D --omit-maximum,not tested,no compass of the three tags read,
+0406,experiments/motion_links_check.py,$D,not tested,no compass of the three tags read,
+0407,experiments/motion_links_check.py,$D --omit-maximum,not tested,no compass of the three tags read,
+0408,experiments/motion_transfer_test.py,$D $D/S01/sperm-whale-dialogues.csv,differs,,theories/current/motion-transfer-test.md
+0409,experiments/motion_transfer_test_check.py,$D $D/S01/sperm-whale-dialogues.csv,differs,,theories/current/motion-transfer-test.md
+0418,experiments/northeast-dip/extra.py,,not tested,no compass of the three tags read,
+0419,experiments/northeast-dip/run.py,oo${tag}prh50.mat $O/oo${tag}prh50.mat,not tested,error or input missing,
+0420,experiments/northeast-dip/run.py,$D/S06/sw16_134aprh13.mat $D/S06/sw16_134aprh13.mat,not tested,error or input missing,
+0428,experiments/onset_race.py,$D,not tested,no compass of the three tags read,
+0435,experiments/own_start.py,$D --other --audit $O/decisions.jsonl,not tested,error or input missing,
+0436,experiments/own_start_checks.py,$D --other,not tested,error or input missing,
+0437,experiments/own_start_verify.py,$D $O/decisions.jsonl,not tested,error or input missing,
+0450,experiments/pair_motion.py,$D --other --audit $O/events.jsonl,not tested,error or input missing,
+0451,experiments/pair_motion_check.py,$D $O/events.jsonl,not tested,error or input missing,
+0460,experiments/paired-turn-cue/check.py,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,not tested,its built-in check stops on repaired files,
+0461,experiments/paired-turn-cue/turn.py,$D/S01/sperm-whale-dialogues.csv $D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06 --details,differs,,
+0462,experiments/paired_clock.py,$D --details,not tested,no compass of the three tags read,
+0466,experiments/paired_pitch_rhythm.py,$D,same,,
+0467,experiments/paired_pitch_rhythm.py,$D --details,same,,
+0470,experiments/paired_swing.py,$D,differs,,theories/failed/paired-swing.md
+0471,experiments/paired_swing.py,$D --later,differs,,theories/failed/paired-swing.md
+0472,experiments/paired_swing_check.py,$D $O/all.log,not tested,error or input missing,
+0473,experiments/partner_ending_controls.py,$D $O/events.json --other --sensors --coverage,not tested,error or input missing,
+0475,experiments/path_rivals.py,$D,not tested,no compass of the three tags read,
+0476,experiments/path_rivals_check.py,$D,not tested,no compass of the three tags read,
+0489,experiments/prefix-overlap/coverage_check.py,$D,same,,theories/failed/prefix-overlap.md
+0490,experiments/prefix-overlap/coverage_check.py,$D $O/sides.csv,same,,
+0496,experiments/previous_cue_check.py,$D,differs,,theories/current/previous-cue.md
+0497,experiments/previous_cue_check.py,$D --mode scouting,differs,,theories/current/previous-cue.md
+0502,experiments/pulse_turn_5s.py,$D --audit --details,differs,,discoveries/pulse-views.md theories/failed/pulse-turn-5s.md
+0503,experiments/pulse_turn_5s.py,$D --transfer --details,differs,,discoveries/pulse-views.md theories/failed/pulse-turn-5s.md
+0504,experiments/pulse_turn_5s.py,$D --paired $O/views.txt,same,,
+0511,experiments/rare_turn.py,$D --details,differs,,
+0512,experiments/rare_turn.py,$D --grid,differs,,
+0513,experiments/rare_turn.py,$D --tags original,differs,,
+0514,experiments/rare_turn.py,$D --tags original --rarity as-scored,differs,,
+0515,experiments/rare_turn.py,$D --collision mark,differs,,
+0516,experiments/rare_turn.py,$D --s19a-dates,differs,,
+0517,experiments/rare_turn.py,$D --by-end,differs,,
+0518,experiments/rare_turn.py,$D --log-depth,differs,,
+0519,experiments/rare_turn.py,--selftest,not tested,no compass of the three tags read,
+0520,experiments/rare_turn_check.py,--selftest,not tested,no compass of the three tags read,
+0521,experiments/rare_turn_check.py,$D,differs,,theories/failed/rare-turn.md
+0522,experiments/rare_turn_check.py,$D --grid,differs,,theories/failed/rare-turn.md
+0523,experiments/received_run.py,$D/clall.txt $D $O/run.csv,not tested,no compass of the three tags read,
+0536,experiments/recipient_sex.py,$D --details,not tested,no compass of the three tags read,theories/current/recipient-sex.md
+0537,experiments/recipient_sex.py,$D --spent --details,not tested,no compass of the three tags read,
+0541,experiments/recipient_turn.py,$D --details,differs,,
+0542,experiments/recipient_turn.py,$D --followup --details,differs,,
+0543,experiments/recipient_turn.py,experiments/three_click_pitch.py $D,not tested,error or input missing,
+0549,experiments/response/audit.py,$D $O/may.txt,not tested,error or input missing,
+0555,experiments/reversal.py,$D --later --rows,not tested,error or input missing,
+0556,experiments/reversal_check.py,$D ../turn-both.txt --later,not tested,error or input missing,
+0567,experiments/rhythm_specificity.py,$DPUT,not tested,error or input missing,
+0568,experiments/right-handed/attack.py,S06 S06_NEW,not tested,error or input missing,
+0571,experiments/right-handed/circle.py,S06 S06_NEW,not tested,error or input missing,
+0572,experiments/right-handed/mirrored.py,S06 S06_NEW,not tested,error or input missing,
+0575,experiments/right-handed/side.py,S06,not tested,error or input missing,
+0579,experiments/same-call/check.py,$D,differs,,theories/failed/same-call.md
+0580,experiments/same-call/same_call.py,--self-check,not tested,no compass of the three tags read,
+0581,experiments/same-call/same_call.py,$D --score,differs,,theories/failed/same-call.md
+0582,experiments/same-call/same_call.py,$D --follow-up,differs,,theories/failed/same-call.md
+0587,experiments/scan-step/attack.py,$D/clall.txt S06 S06_NEW,not tested,no compass of the three tags read,
+0588,experiments/scan-step/check.py,$D/clall.txt S06 S06_NEW,not tested,error or input missing,
+0589,experiments/scan-step/score.py,$D/clall.txt S06 S06_NEW --real,not tested,error or input missing,
+0590,experiments/scan-step/sideways.py,$D/clall.txt S06 S06_NEW,not tested,error or input missing,
+0591,experiments/scan-step/sideways.py,$D/clall.txt S06 S06_NEW --held,not tested,error or input missing,
+0594,experiments/search-return/check.py,$D $O/dev.csv $O/april.csv,not tested,error or input missing,
+0595,experiments/search-return/score.py,$D --out $O/dev.csv,differs,,
+0596,experiments/search-return/score.py,$D --later --out $O/april.csv,differs,,
+0601,experiments/second_sensor.py,$D,same,,
+0602,experiments/second_sensor.py,$D --later,same,,
+0605,experiments/shallow-search/influence.py,$D $O/april.csv,same,,
+0612,experiments/shared-search/check.py,$D $O/development.csv,same,,
+0613,experiments/shared-search/check.py,$D $O/april.csv --april,not tested,error or input missing,
+0614,experiments/shared-search/score.py,$D --rows $O/development.csv,differs,,theories/current/shared-search.md
+0615,experiments/shared-search/score.py,$D --april --rows $O/april.csv,not tested,no compass of the three tags read,
+0617,experiments/side_roll.py,$D,same,,
+0631,experiments/spectral_glide.py,$D --rows,not tested,error or input missing,
+0632,experiments/spectral_glide.py,$D --clock 091a,not tested,error or input missing,
+0633,experiments/spectral_glide.py,$D --clock 091b,not tested,error or input missing,
+0635,experiments/spectral_order_turn.py,$D --rows,not tested,error or input missing,
+0636,experiments/spectrum_depth.py,$D --details,same,,
+0637,experiments/spectrum_phase.py,$D --details,same,,
+0638,experiments/spectrum_posture.py,$D --details,same,,
+0643,experiments/start-before-turn/check.py,$D $O/race.csv,not tested,error or input missing,
+0646,experiments/steering/score.py,$D,differs,,theories/failed/steering.md
+0647,experiments/step_radius.py,$D,not tested,no compass of the three tags read,
+0648,experiments/step_radius_check.py,$D,not tested,no compass of the three tags read,
+0649,experiments/stereo_swing.py,$D $O/cases.csv,not tested,error or input missing,
+0650,experiments/stereo_swing_check.py,$D $O/cases.csv $D/clall.txt,not tested,error or input missing,
+0651,experiments/still_time.py,$D,not tested,no compass of the three tags read,
+0652,experiments/stillness.py,$D --calibrate,differs,,theories/current/stillness.md
+0653,experiments/stillness.py,$D,differs,,theories/current/stillness.md
+0654,experiments/stillness.py,$D --followup,differs,,theories/current/stillness.md
+0655,experiments/stillness.py,$D --slide 1 24,differs,,theories/current/stillness.md
+0656,experiments/stillness_check.py,$D,differs,,theories/current/stillness.md
+0658,experiments/stretch.py,$D --details,differs,,theories/current/stretch.md
+0659,experiments/stretch.py,$D --details,differs,,theories/current/stretch.md
+0672,experiments/sweep_lag.py,$D $O/forecasts.tsv,not tested,no compass of the three tags read,theories/failed/sweep-lag.md
+0681,experiments/tagged-course/course.py,clocks $D,not tested,no compass of the three tags read,
+0682,experiments/tagged-course/course.py,blind $D,differs,,theories/current/tagged-course.md
+0683,experiments/tagged-course/course.py,score $D,differs,,theories/current/tagged-course.md
+0684,experiments/tagged-course/one_repair.py,$D $D-mag $D-acc,not tested,input missing after reading,
+0686,experiments/test_heard_call.py,,not tested,no compass of the three tags read,
+0688,experiments/test_paired_pitch_rhythm.py,,not tested,no compass of the three tags read,
+0689,experiments/test_stillness.py,,not tested,no compass of the three tags read,
+0690,experiments/thirty/c4_bottom.py,$D,not tested,input missing after reading,
+0691,experiments/thirty/e6.py,$D --selftest,not tested,no compass of the three tags read,
+0692,experiments/thirty/e6.py,$D --calibrate OUT/e2.txt OUT/e4.txt,not tested,error or input missing,
+0693,experiments/thirty/e6.py,$D --score OUT/e2.txt OUT/e4.txt,not tested,error or input missing,
+0694,experiments/thirty/test_common.py,,not tested,no compass of the three tags read,
+0695,experiments/three_click_pitch.py,$D --events,differs,,theories/current/expected-turn.md theories/failed/three-click-pitch.md
+0696,experiments/three_click_pitch.py,$D --transfer --events,differs,,theories/current/expected-turn.md theories/failed/three-click-pitch.md
+0697,experiments/tilt-mismatch/check.py,$D $O/tilt-dev.csv $O/tilt-later.csv,not tested,input missing after reading,
+0698,experiments/tilt_side.py,$D,differs,,theories/failed/tilt-side.md
+0699,experiments/tilt_side_check.py,$D,differs,,theories/failed/tilt-side.md
+0701,experiments/turn-excess/check.py,$D $O/early.csv $O/later.csv,not tested,input missing after reading,
+0703,experiments/turn_path.py,$D --cases $O/first.tsv,not tested,no compass of the three tags read,
+0704,experiments/turn_path.py,$D --reverse-pitch --diagnostics --cases $O/corrected.tsv,not tested,no compass of the three tags read,
+0705,experiments/turn_path_check.py,$D --cases $O/check.tsv,not tested,no compass of the three tags read,
+0706,experiments/turn_path_check.py,$D --reverse-pitch --cases $O/repeat.tsv,not tested,no compass of the three tags read,
+0707,experiments/turn_reversal.py,$D/retag.csv $D/S06 --details --transfer,differs,,theories/failed/turn-reversal.md
+0708,experiments/turn_screen.py,$D --cases $O/screen.tsv,same,,
+0709,experiments/turn_screen_check.py,$D --cases $O/rescreen.tsv,same,,
+0710,experiments/turn_sign.py,$D --details --check,differs,,theories/failed/turn-sign.md
+0711,experiments/turn_timing.py,$D --details,differs,,theories/failed/turn-timing.md
+0712,experiments/turn_timing.py,$D --tag-join --details,differs,,theories/failed/turn-timing.md
+0713,experiments/turn_timing_check.py,$D $O/timing.txt,not tested,error or input missing,
+0714,experiments/turn_timing_check.py,$D $O/timing-tag.txt,not tested,error or input missing,
+0715,experiments/turn_window.py,$D,differs,,theories/failed/turn-window.md
+0716,experiments/turn_window.py,$D --april,differs,,theories/failed/turn-window.md
+0717,experiments/turn_window_check.py,$D $O/earlier.log,not tested,error or input missing,
+0718,experiments/turn_window_check.py,$D $O/all.log --april,not tested,error or input missing,
+0719,experiments/turn_window_check.py,$D $O/all.log --april --clocks,not tested,error or input missing,
+0731,experiments/two_kinds.py,$D counts,not tested,no compass of the three tags read,
+0732,experiments/two_kinds.py,$D ends,not tested,error or input missing,
+0733,experiments/two_kinds.py,$D control slide,not tested,error or input missing,
+0734,experiments/two_kinds.py,$D blend,not tested,error or input missing,
+0735,experiments/two_kinds.py,$D score,not tested,error or input missing,
+0736,experiments/two_kinds_checks.py,$D,not tested,error or input missing,
+0737,experiments/two_kinds_follow.py,$D control,not tested,no compass of the three tags read,theories/current/two-kinds.md
+0738,experiments/two_kinds_follow.py,$D score,not tested,error or input missing,
+0739,experiments/two_kinds_follow_all.py,$D,not tested,error or input missing,
+0740,experiments/two_kinds_follow_checks.py,$D,not tested,error or input missing,
+0748,experiments/unanswered_turn.py,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,differs,,theories/failed/unanswered-turn.md
+0749,experiments/unanswered_turn_check.py,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,differs,,theories/failed/unanswered-turn.md
+0750,experiments/unanswered_turn_latency.py,$D/S19A/dswp-2014-2016-retagged-maor-2025.csv $D/S06,differs,,theories/failed/unanswered-turn.md
+0787,experiments/wearer_transfer.py,$D $D,not tested,error or input missing,
+0788,experiments/wearer_transfer_check.py,$D $D,not tested,error or input missing,
+0790,experiments/which-ear/under.py,$D/retagged/codas.csv $D/S06,differs,,theories/failed/which-ear.md
+0791,experiments/who-bends-first/after.py,$D/S06,same,,
+0792,experiments/who-bends-first/checks.py,$D/S06,differs,,theories/current/who-bends-first.md
+0793,experiments/who-bends-first/corrected.py,$D/S06 --plan,same,,theories/current/who-bends-first.md
+0794,experiments/who-bends-first/corrected.py,$D/S06,differs,,theories/current/who-bends-first.md
+0796,experiments/who-bends-first/review.py,$D/S06,same,,theories/current/who-bends-first.md
+0797,experiments/who-bends-first/table_061.py,--check experiments/who-bends-first/departures-061.csv,not tested,no compass of the three tags read,
+0798,experiments/who-bends-first/who_bends_first.py,$D/S06 --plan,same,,theories/current/who-bends-first.md
+0799,experiments/who-bends-first/who_bends_first.py,$D/S06,differs,,
+0809,experiments/without_091.py,$D,differs,,theories/current/heard-call.md theories/current/stillness.md theories/failed/next-click.md
