@@ -754,6 +754,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1605 · Wear in common calls](worn-words/README.md)
 
+[T-1805 · Order of calls beyond repeats, no direction in the Pacific](call-entropy/README.md)
+
 [T-1742 · A clan's calls near strangers](near-strangers/README.md)
 
 [T-1756 · Occasions of calls](topic-words/README.md)
