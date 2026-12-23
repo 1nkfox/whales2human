@@ -28,3 +28,7 @@ Whales of other days at the same distances: 0.00 to +0.02. [Planted](reach-plant
 **Known before.** Course, pace and their likeness in these seasons were scored for other questions, over all distances. Whales more than 2.4 km apart were found alike in [#2097](https://github.com/DenisSergeevitch/whales2human/pull/2097) in course (+0.53), pace (+0.28), so for course and pace "reaches 3 km" is likely. New is the comparison with close whales.
 
 **Limits known now.** Nearly all data are from one site, Blake Escarpment. A distance beyond about 5 km is rough. Whales closer than 15 degrees as seen from the recorder are missing, which thins out the closest pairs.
+
+## Outcome
+
+Scored once on 2026-12-23, 13:15 UTC, nothing changed ([output](reach-test.txt)). **Both measures reach 3 km**: course +0.96 (+0.24 to +1.76), pace +0.41 (+0.15 to +0.92). **Closer whales are not shown to be more alike**: near less far -0.50 (-1.32 to +0.26) and -0.05 (-0.46 to +0.25). As predicted.

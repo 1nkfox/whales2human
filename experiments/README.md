@@ -22473,6 +22473,21 @@ gives 238 and 237. Each matching lists early and later CSV line numbers
 (header is 1), followed by the two sides of a cover of equal size.
 Different optimal solutions can certify the same bound.
 
+## How far apart whales are still alike
+
+[Page](../discoveries/shared-reach.md), [plan](moves-together/reach-plan.md). **Without the audio**, three minutes with Python 3.11, numpy and matplotlib:
+
+```sh
+cd experiments/moves-together
+python3 reach.py test-whales.csv
+python3 reach.py development-whales.csv --plant
+python3 reach_after.py
+python3 place.py
+python3 reach_figure.py
+```
+
+The first command is the planned test. Expect for whales 3 km apart or more **+0.96 (+0.24 to +1.76)** in course and **+0.41 (+0.15 to +0.92)** in pace, near less far -0.50 and **-0.05 (-0.46 to +0.25)** ([output](moves-together/reach-test.txt), [2018-2019](moves-together/reach-development.txt), [planted](moves-together/reach-planted.txt), [checks](moves-together/reach-after.txt)). `place.py` puts whales of other days at the same places in the stead of each pair of the shared depth ([output](moves-together/place.txt)). The tables come from `hour.py` [above](#an-hour-not-a-moment). No step needs a manual decision.
+
 ## Study T-711 role renaming
 
 [T-711](../theories/current/role-renaming.md) · [Plan](role-renaming-plan.md)

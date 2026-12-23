@@ -2301,6 +2301,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#756](https://github.com/DenisSergeevitch/whales2human/pull/756). No discovery changed. [T-756](theories/failed/hydrocue.md) · The acoustic width signal did not yield reliable movement forecasts. No progress change.*
 
+*Reviewed 2026-12-23 on [NEW, @abarsegov](https://github.com/abarsegov/whales2human/tree/claude/shared-reach). **One finding added**: [hunting whales kilometres apart are as alike as close neighbours](discoveries/shared-reach.md). A frozen test on two seasons at one site: course +0.96 and pace +0.41 for whales 3 km apart or more, +0.47 and +0.36 for whales within 1.5 km. It qualifies [shared course](discoveries/shared-course.md) and adds a check of [shared depth](discoveries/shared-depth.md) against whales of other days at the same places. It shows no listener, so the progress bar is unchanged.*
+
 2026-12-22 · @weals-theater · [#1393](https://github.com/DenisSergeevitch/whales2human/pull/1393). No discovery changed. [T-1393](theories/failed/coda-1393.md) The start lists disagree on 145 recorded windows without establishing the right clock, a caller, an arrival or an action. T-1196 remains open.
 
 *Reviewed 2026-12-21 in [#769](https://github.com/DenisSergeevitch/whales2human/pull/769). No discovery changed. The [first-label estimator](theories/current/dayvoice.md) compares two disjoint samples on the same tagged whale and date. Two named wearers recur, too few to separate day and wearer effects. It has no identified listener, time order or subsequent behavior.*
