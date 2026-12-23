@@ -43623,6 +43623,17 @@ python3 -I experiments/raw-final-gap-within-type/check.py "$D/S02/pacific_coda_d
 
 Expect 15,413 deduplicated codas (121 dropped), 59 supported panels (12,098 codas), equal-panel MAE M0=0.196515, M0.5=0.187252, M1=0.217461, Mfit=0.164284 (499-shuffle p95 +0.013958, tail 0.0020). `check.py` must print `Independent check passed`.
 
+## T-2051 · Pre-arrival ambient context
+
+The [plan](s07-ambient-context-plan.md) tests whether a fixed pre-coda ambient window predicts S07 `Focal` labels beyond training-fold prevalence. This is a one-encounter negative control. Inputs: S07 `1204.wav`–`1422.wav` except unmatched `1390.wav`, and S19A lines 2–219. Keep these source files outside the checkout under `$D/S07` and `$D/S19A`.
+
+```sh
+python3 -I experiments/s07_ambient_context.py "$D"
+python3 -I experiments/s07_ambient_context_check.py "$D"
+```
+
+Both programs verify input hashes, the S19A join, 149 exact-PCM groups, eligibility after excluding annotated clicks from fixed ambient windows and the component-wise Brier comparison. The primary result is 164 eligible rows, 149 eligible components, equal-component Brier gain `−0.005844493495`, and 89/149 components with lower ambient-model loss. The independent calculation agrees to at most `4.74e−7` per component. The frozen rule failed. See the [result and limits](../theories/failed/ambient-context.md).
+
 ## S01/S06 audit and NTP rangefinder
 
 [T-295](../theories/current/ntp-rangefinder-controls.md) (plan:
