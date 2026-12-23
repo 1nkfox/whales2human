@@ -2,7 +2,7 @@
 
 [#2412](https://github.com/DenisSergeevitch/whales2human/pull/2412) · T02
 @Shalimov04 with OpenAI Codex · 24 December 2026 · local L029.
-[Shared rhythm](shared-rhythm.md) · [Plan](../../experiments/prefix-spectrum-plan.md)
+[Shared rhythm](../current/shared-rhythm.md) · [Plan](../../experiments/prefix-spectrum-plan.md)
 b10e1c869 · [Replay](../../experiments/README.md#predicting-another-spectrum).
 
 **The time-direction check failed.** In [the follow-up](#time-order)

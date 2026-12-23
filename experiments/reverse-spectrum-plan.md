@@ -1,7 +1,7 @@
 # L030 · Does the forecast work equally well in reverse?
 
 Local T02 · 24 December 2026 · @Shalimov04 with OpenAI Codex.
-These are exactly the [L029](../theories/current/prefix-spectrum.md)
+These are exactly the [L029](../theories/failed/prefix-spectrum.md)
 S62R streams. I know its forward gains and the backwards movement
 statistic in [#2387](https://github.com/DenisSergeevitch/whales2human/pull/2387).
 Reversing a movement statistic changes sign nearly by construction.
