@@ -41894,6 +41894,18 @@ python3 -I experiments/odd_calls.py "$D/S01/DominicaCodas.csv" --name dominica
 python3 -I experiments/odd_calls_check.py pacific "$D/S02/pacific_coda_data.csv"
 ```
 
+The second plan uses `rsos211737_si_002.xlsx` of [S28V](../SOURCES.md#s28v-caribbean-repertoires) and the analyzed codas of [S782M](../SOURCES.md#s782m-mediterranean-dialects):
+
+```sh
+python3 -I experiments/odd_calls.py "$D/S28V/rsos211737_si_002.xlsx" --name caribbean --deals 20
+python3 -I experiments/odd_calls.py "$D/S782M/codas.csv" --name mediterranean --deals 20
+python3 -I experiments/odd_calls.py "$D/S28V/rsos211737_si_002.xlsx" --name caribbean --days 20
+python3 -I experiments/odd_calls_check.py caribbean "$D/S28V/rsos211737_si_002.xlsx"
+python3 -I experiments/odd_calls_check.py mediterranean "$D/S782M/codas.csv"
+```
+
+Expect excess means of 0.260 and −0.002. The check uses the first way of splitting the dates and gives 711 calls with 0.368 and 521 calls with 0.056.
+
 Up to five minutes each on eight cores (`--jobs`), the check about a minute. Expect 2,437 calls, with a twin 0.192, slips mean 0.100, dates shuffled mean 0.136, and the same first two numbers from the check.
 
 ## Zipf brevity

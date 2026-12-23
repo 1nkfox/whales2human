@@ -223,6 +223,24 @@ def other_deal(args):
     return np.r_[out[0], out[1:].mean(0), out[1:].max(0)]
 
 
+def by_day(args):
+    """Post hoc: excess on days where few and where many of the calls are unfamiliar."""
+    path, name, limit, deal = args
+    c = Calls(path, name, limit, deal)
+    size, odd = np.zeros(len(c.cells)), np.zeros(len(c.cells))
+    for n, b in c.by.items():
+        if n in SCORED:
+            size += np.bincount(b["cell"], minlength=len(size))
+            odd += np.bincount(b["cell"][b["odd"]], minlength=len(size))
+    part, out = odd / np.maximum(size, 1), []
+    for k in range(11):
+        t = c.twins(c.real() if k == 0 else c.slips(np.random.default_rng(9000 + 100 * deal + k)), True)
+        h, p = c.has(t), part[t[0]]
+        out.append([(m.sum(), h[m].sum()) for m in (p < .1, (p >= .1) & (p < .3), p >= .3)])
+    out = np.array(out, float)
+    return np.concatenate([out[0], out[1:].mean(0)], 1)
+
+
 def worlds(a, copied, clean, count, first):
     jobs = [(a.table, a.name, a.limit, list(range(first + k, first + count, a.jobs)), copied, clean) for k in range(a.jobs)]
     with ProcessPoolExecutor(a.jobs) as pool:
@@ -238,7 +256,16 @@ def main():
     p.add_argument("--jobs", type=int, default=8)
     p.add_argument("--planted", action="store_true", help="50 worlds with 30%% copies instead of the score")
     p.add_argument("--deals", type=int, help="post hoc: this many other deals of the dates into halves")
+    p.add_argument("--days", type=int, help="post hoc: excess by the unfamiliar part of the day, over this many deals")
     a = p.parse_args()
+    if a.days:
+        with ProcessPoolExecutor(a.jobs) as pool:
+            x = np.array(list(pool.map(by_day, [(a.table, a.name, a.limit, d) for d in range(a.days)])))
+        for k, what in enumerate(("under 10%", "10 to 30%", "30% or more")):
+            e = x[:, k, 1] / x[:, k, 0] - x[:, k, 3] / x[:, k, 2]
+            print(f"{a.name}, days with {what} unfamiliar: {x[:, k, 0].mean():.0f} calls, with a twin {(x[:, k, 1] / x[:, k, 0]).mean():.3f}, "
+                  f"slips {(x[:, k, 3] / x[:, k, 2]).mean():.3f}, excess {e.mean():+.3f}, {e.min():+.3f} to {e.max():+.3f}")
+        return
     if a.deals:
         with ProcessPoolExecutor(a.jobs) as pool:
             x = np.array(list(pool.map(other_deal, [(a.table, a.name, a.limit, d) for d in range(a.deals)])))
