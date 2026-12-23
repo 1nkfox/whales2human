@@ -218,6 +218,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *2026-12-23 · @Nafarion · [#1839](https://github.com/DenisSergeevitch/whales2human/pull/1839). No discovery changed. [Three calls before an ending](theories/failed/sequence-cue.md) lost to persistence. Excluding disputed credits also failed the swap gate.*
 
+*2026-12-23 · @Nafarion · [#1841](https://github.com/DenisSergeevitch/whales2human/pull/1841). No discovery changed. [A return on the fourth call](theories/current/fourth-return.md) has just one movable development date. Return after repeats was sensitive to role order.*
+
 *Reviewed 2026-12-20 in [#166](https://github.com/DenisSergeevitch/whales2human/pull/166). No discovery changed. The [three-click rule](theories/failed/remote-voice.md) exceeded the limit on false names for callers absent from the library.*
 
 *Reviewed 2026-12-20 in [#192](https://github.com/DenisSergeevitch/whales2human/pull/192). No discovery changed. A [pulse spacing difference](theories/failed/pulse-repeat.md) repeated in 60 of 127 measurable pairs. The majority prediction depended on one date with one pair. These differences alone cannot justify reassigning callers.*
