@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-23 | @AlexandrYZ · [#2107](https://github.com/DenisSergeevitch/whales2human/pull/2107) | [T-2107 · Click bandwidth](theories/current/click-bandwidth.md) | [S2107C](#s2107c-california-click-bandwidth) Scripps DCLDE eight FLACs and HF encounter labels for interval selection. [S2107A](#s2107a-svalbard-click-examples) Pöyhönen et al. five WAVs from supplementary ZIP. Compare three filter bands; publish derived counts only. |
 | 2026-12-23 | @loglapa · [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896) | T-1896 · [Delaware braking](theories/failed/delaware-braking.md) | Reuse Tiago A. Marques and R/V Delaware DTAG field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales) f35af43 clall.txt, hash checked, local analysis only. Compare gap spreads and depth changes on sw03_197a/b and sw03_206a/c. Rechecked Palka and Johnson (eds.) [S300C](#s300c-which-tags-overlapped) report hash, Table 2 and §4.1 for clocks, attachment and sensor specifications. Stress Ward start discrepancy and consult [S300D](#s300d-atlantic-archives-and-azores-tags) for coverage. [Archive checks](experiments/delaware-braking/archives.md) include the NEFSC index, [DataCite](#s1230d-dataset-search) and Engelhaupt et al. [S300E](#s300e-virginia-pair) via the [VACAPES catalogue](https://doi.org/10.82144/a2e917eb). Public metadata only. |
 | 2026-12-23 | @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) | [T-1894 An even step from click to click](theories/current/scan-step.md) | Click times of [S429C](#s429c-click-times-of-tagged-sperm-whales) and posture of the same 23 tags in [S06](#s06-depth-and-posture). No new source and no source rows published. |
 | 2026-12-23 | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) | [T-1850 The side of rolling killer whales](theories/current/orca-side.md) | Depth, body angles and raw axes of 25 killer whale tags of Tennessen, Holt, Wright and colleagues, [S1850K](#s1850k-killer-whale-tags). New source. No source rows published. |
@@ -8161,3 +8162,42 @@ Abstracts read, results cited, no data used.
 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
 - [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes of all 25 files, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-side/inputs.sha256) and [inputs.md5](experiments/orca-side/inputs.md5).
+
+## S2107C California click bandwidth
+
+**Scripps Institution of Oceanography**, DCLDE workshop and field teams,
+[DCLDE 2015 Datasets](https://doi.org/10.25921/shcg-1p67), NOAA NCEI
+archive (2024 release). Credit Ana Širović and Simone Baumann-Pickering
+for providing the workshop data and the trained analysts for the HF
+encounter annotations. Same collection as [#1425](https://github.com/DenisSergeevitch/whales2human/pull/1425).
+NCEI attribution and liability terms apply. No separate audio
+redistribution license identified. Audio and annotation data stay
+with the original archive.
+
+[T-2107](https://github.com/DenisSergeevitch/whales2human/pull/2107)
+filters windows from eight mono FLACs, individually versioned by
+[initial](experiments/click-bandwidth/inputs.tsv) and
+[extension](experiments/click-bandwidth/extension.tsv) length and MD5.
+Uses HF development annotations at SOCAL-E/R and DCPP-C and the HF
+evaluation table at DCPP-C to select intervals. See
+[annotation digests](experiments/click-bandwidth/implementation.md#versioned-inputs)
+and the [extension audit](experiments/click-bandwidth/extension.md).
+The [phase lead](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-7985744739)
+from @antonakulov and the [prior phase audit](https://github.com/DenisSergeevitch/whales2human/pull/2037)
+supply the DCPP-C exclusion interval.
+
+## S2107A Svalbard click examples
+
+**Viivi Pöyhönen, Karolin Thomisch, Kit M. Kovacs, Christian Lydersen
+and Heidi Ahonen**, [High Arctic “hotspots” for sperm whales](https://doi.org/10.1038/s41598-024-56287-9),
+*Scientific Reports* 14, 5825 (2024). Credit Norwegian Polar Institute
+and Alfred Wegener Institute mooring teams for the field recordings,
+and the study team for detector and manual verification. The article is
+CC BY 4.0. We link the supplementary audio in its original archive.
+
+[T-2107](https://github.com/DenisSergeevitch/whales2human/pull/2107)
+uses all five mono WAVs from the hashed
+[audio supplement](experiments/click-bandwidth/implementation.md#versioned-inputs)
+and the figure captions for clip categories. Date and animal IDs are
+unavailable in the audio package. Treat all excerpts as one conservative
+group. Only project-derived measurement counts and locators appear here.
