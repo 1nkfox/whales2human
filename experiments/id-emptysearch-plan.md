@@ -16,7 +16,7 @@ attribution, independent caller, listener or behavioral outcome.
 
 [Support plan 0d4472309](id-emptysearch-support-plan.md) fixes the
 translation, gap exclusion and interval order before waveform scoring.
-Use [#2247 positions](https://github.com/alitsvin/whales2human/blob/6374e5529c15d437a964fc56a020207200583e1e/experiments/id-detecttransfer-decisions.csv).
+Use [#2247 positions](https://github.com/alitsvin/whales2human/blob/6374e5529c15d437a964fc56ef5e5f9cfcfab905/experiments/id-detecttransfer-decisions.csv).
 In each recording keep original contexts by earliest finish, then
 start, then integer index, discarding overlaps. Round outer marks
 outward to 50 ms grid points and extend 45 ms both sides inclusive
@@ -40,7 +40,7 @@ vectors. Abstain on missing, constant or degenerate spectra. Flag
 absolute clipping >=.999, keep trials. Verify original search picks,
 scores and issued masks, independently check control positions.
 
-Use [the identical #2247 parameters and classifier](https://github.com/alitsvin/whales2human/blob/6374e5529c15d437a964fc56a020207200583e1e/experiments/id_detecttransfer.py)
+Use [the identical #2247 parameters and classifier](https://github.com/alitsvin/whales2human/blob/6374e5529c15d437a964fc56ef5e5f9cfcfab905/experiments/id_detecttransfer.py)
 on all 63 unordered bipartitions. Inputs are explained fraction,
 centroid distance, gap between best two residual costs and agreement
 with the unique log RMS grouping. Ties within 1e-10 use zero distance
