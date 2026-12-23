@@ -403,6 +403,7 @@ def main() -> None:
     subsets: list[tuple[str, list[dict]]] = [
         ("ALL_7_CLANS", groups),
         ("REG_ONLY", [g for g in groups if g["clan"] == "REG"]),
+        ("REG_EVEN", [g for g in groups if g["clan"] == "REG" and g["is_even"]]),
         ("NON_REG_6_CLANS", [g for g in groups if g["clan"] != "REG"]),
         ("EVEN_ALL", [g for g in groups if g["is_even"]]),
         ("UNEVEN_ALL", [g for g in groups if not g["is_even"]]),

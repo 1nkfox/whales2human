@@ -144,6 +144,16 @@ def main() -> None:
 
     m_ms, m_pct, d_reg = lodo_delta_pct_minus_ms(reg)
     assert abs(d_reg - 0.06165) < 1e-4, d_reg
+    reg_even = [g for g in reg if g["is_even"]]
+    assert len(reg_even) == 164 and sum(g["n"] for g in reg_even) == 6116
+    _, _, d_reg_even = lodo_delta_pct_minus_ms(reg_even)
+    assert abs(d_reg_even - 0.04492) < 1e-4, d_reg_even
+
+    non_reg_even = [g for g in non_reg if g["is_even"]]
+    assert len(non_reg_even) == 17 and sum(g["n"] for g in non_reg_even) == 238
+    _, _, d_nr_even = lodo_delta_pct_minus_ms(non_reg_even)
+    assert abs(d_nr_even - (-0.52374)) < 1e-4, d_nr_even
+
     m_ms_nr, m_pct_nr, d_nr = lodo_delta_pct_minus_ms(non_reg)
     assert abs(d_nr - 0.00201) < 1e-4, d_nr
 

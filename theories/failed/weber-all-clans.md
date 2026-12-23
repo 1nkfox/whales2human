@@ -1,6 +1,6 @@
 # Fixed-ms click-timing tolerance does not generalize beyond Regular to the other six Pacific clans
 
-**Verdict:** Retired for a Pacific-wide fixed-ms tolerance rule. On [S02](../../SOURCES.md#s02-pacific-codas) (402 `(date, clan, coda_type, nclicks)` groups, 10,581 calls of 5–10 clicks, 130 dates), [T-1427](../current/weber.md)'s practical recommendation — use a fixed-millisecond tolerance instead of a fixed percentage — replicates in **Regular (`REG`)** (`delta NLL = +0.06165 [+0.01999, +0.10729]`, median scatter `7.96 ms`), but **fails in the other six Pacific clans combined** (`delta NLL = +0.00201 [-0.09302, +0.10622]`, 3–3 clan split, median scatter `19.97 ms`).
+**Verdict:** Mixed (extends [T-1427](../current/weber.md)'s scope limit; retires no T-1427 claim). [T-1427](../current/weber.md) already limited its fixed-millisecond tolerance recommendation to Dominica and Pacific Regular (`REG`) even codas and noted that non-Regular Pacific even calls were compatible with a fixed percentage. Extending that test on [S02](../../SOURCES.md#s02-pacific-codas) to all 402 `(date, clan, coda_type, nclicks)` groups (10,581 calls of 5–10 clicks, 130 dates, including uneven rhythms) reproduces the fixed-ms advantage in `REG` overall (`delta NLL = +0.06165 [+0.01999, +0.10729]`, including 8 uneven groups; even `REG` alone is `+0.04492 [-0.00164, +0.08011]`, median `7.82 ms`), while showing that across the **other six Pacific clans combined** fixed-ms and fixed-% tie (`delta NLL = +0.00201 [-0.09302, +0.10622]`, 3–3 clan split, median scatter `19.97 ms`).
 
 2026-12-23 · exploratory (reanalysis on reused S02; as-marked catalogue tolerance) · @lebedevilya · [#1843](https://github.com/DenisSergeevitch/whales2human/pull/1843) · [Plan](../../experiments/weber-all-clans/plan.md) frozen in `0484b25b4` before scoring · [Score](../../experiments/weber-all-clans/score.py) · [Check](../../experiments/weber-all-clans/check.py)
 
@@ -15,10 +15,12 @@
 | Subset | Dates | Groups | Calls | `M_ms` | `M_pct` | `M_fit` | `delta` (`M_pct - M_ms`) | LODO `beta` | Between-group RMS `beta` | Median error |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | --- |
 | **All 7 clans** | 130 | 402 | 10,581 | 4.40357 | 4.46816 | 4.32185 | `+0.06459 [-0.02804, +0.17430]` | +0.422 | `+0.317 [-0.058, +0.619]` | 12.52 ms (7.46%) |
-| **Regular (`REG`)** | 46 | 172 | 6,288 | 3.72970 | 3.79135 | 3.73081 | **`+0.06165 [+0.01999, +0.10729]`** | +0.229 | `+0.234 [-0.227, +0.389]` | 7.96 ms (4.10%) |
+| **Regular (`REG`, all)** | 46 | 172 | 6,288 | 3.72970 | 3.79135 | 3.73081 | **`+0.06165 [+0.01999, +0.10729]`** | +0.229 | `+0.234 [-0.227, +0.389]` | 7.96 ms (4.10%) |
+| **Regular (`REG`, even only)** | 46 | 164 | 6,116 | 3.55134 | 3.59626 | 3.54894 | `+0.04492 [-0.00164, +0.08011]` | +0.288 | `+0.409 [-0.217, +0.620]` | 7.82 ms (3.98%) |
 | **Non-Regular (6 clans)** | 84 | 230 | 4,293 | 4.74418 | 4.74619 | **4.61908** | **`+0.00201 [-0.09302, +0.10622]`** | +0.489 | `+0.372 [+0.198, +0.562]` | 19.97 ms (11.96%) |
-| Even (`ratio < 1.3`) | 61 | 181 | 6,354 | 3.64251 | 3.66039 | 3.62470 | `+0.01788 [-0.04688, +0.07360]` | +0.397 | `+0.367 [-0.293, +0.565]` | 8.10 ms (4.17%) |
-| Uneven (`ratio >= 1.3`) | 82 | 221 | 4,227 | 4.75757 | 4.75323 | **4.63354** | `-0.00433 [-0.10740, +0.09602]` | +0.496 | `+0.351 [+0.170, +0.522]` | 20.56 ms (12.27%) |
+| Even (`ratio < 1.3`, all) | 61 | 181 | 6,354 | 3.64251 | 3.66039 | 3.62470 | `+0.01788 [-0.04688, +0.07360]` | +0.397 | `+0.367 [-0.293, +0.565]` | 8.10 ms (4.17%) |
+| Uneven (`ratio >= 1.3`, all) | 82 | 221 | 4,227 | 4.75757 | 4.75323 | **4.63354** | `-0.00433 [-0.10740, +0.09602]` | +0.496 | `+0.351 [+0.170, +0.522]` | 20.56 ms (12.27%) |
+| Non-Reg even | 15 | 17 | 238 | 5.17436 | 4.65062 | 4.85811 | `-0.52374 [-1.47256, +0.02148]` | +0.690 | `+0.316 [-0.303, +1.099]` | 12.19 ms (7.44%) |
 | Non-Reg uneven | 78 | 213 | 4,055 | 4.75405 | 4.75786 | **4.62869** | `+0.00381 [-0.09703, +0.11069]` | +0.487 | `+0.332 [+0.139, +0.506]` | 20.39 ms (12.17%) |
 
 ### Per-clan LODO NLL split (non-Regular clans split 3–3)
@@ -33,6 +35,6 @@
 
 ## Practical takeaway and limits
 
-- **Do not apply a single 7–9 ms fixed tolerance across the Pacific.** Fixed-ms works for `REG` even codas (~8 ms), but outside `REG` typical scatter is ~20 ms, fixed-ms and fixed-% tie (`+0.00201`), clans split 3–3 (`RI` significantly favors fixed-%), and an intermediate power-law (`sigma ~ gap^0.5`, `M_fit = 4.61908`) beats both extremes by ~0.125 nats/gap out-of-sample.
+- **Do not apply a single 7–9 ms fixed tolerance across the Pacific.** Fixed-ms beats fixed-% across all `REG` codas (`+0.06165 [+0.01999, +0.10729]`, including 8 uneven groups), while in even `REG` codas alone the point estimate favors fixed-ms (`+0.04492`, median `7.82 ms`) with a 95% CI that narrowly spans zero (`[-0.00164, +0.08011]`). Outside `REG`, typical scatter is ~20 ms, fixed-ms and fixed-% tie (`+0.00201`), clans split 3–3 (`RI` significantly favors fixed-%), and an intermediate power-law (`sigma ~ gap^0.5`, `M_fit = 4.61908`) beats both extremes by ~0.125 nats/gap out-of-sample.
 - **As-marked only (not a biological clock claim):** Marking error on `S02` is unknown and may vary with gap length, clan, or recording quality. Separating whale timing variance from annotation error still requires sub-millisecond audio re-marking, as noted in [T-1427](../current/weber.md).
 - **Reused catalogue:** `S02` has been used across prior timing analyses here; pre-registration (`0484b25b4`) prevents p-hacking on this test but does not make `S02` an independent fresh ocean.
