@@ -47,6 +47,19 @@ So for calls only sw14_106a matters. For depth, posture and quiet moments all si
 
 **No main verdict changes.** One side result does: that a whale on its side swings the nose less up and down no longer passes 5% in the first program. In the second program of #1993 nothing changes (p .014), since it never used these stretches. The third row was already explained by the surface on its page.
 
+Fifteen more programs of mine on S06 were run in the same way ([output with the cut](results/cut-more.txt)). Seven give the same output: `asleep/stir`, `covered`, `heart-turn`, `heart-wake`, `sleepers-face`, `sleep-spin` ([#1900](https://github.com/DenisSergeevitch/whales2human/pull/1900)) and `dreams` ([#1817](https://github.com/DenisSergeevitch/whales2human/pull/1817)). Eight move a little and keep their verdicts:
+
+| Program | As published | Cut |
+| --- | --- | --- |
+| `scan-step/score` ([T-1894](../../theories/current/scan-step.md)) | slope −0.51, p .0020 | −0.51, p .0020 |
+| `scan-step/sideways` | −0.99, 19 of 20 tags | −0.99, 19 of 20 |
+| `corkscrew` | way up +0.01 turns, p .84 | +0.01, p .84 |
+| `pressure-tempo` | slope +0.025, p .60 | −0.002, p .98 |
+| `ending-change`, reset | +0.264, p .32 | +0.282, p .29 |
+| `cold-head`, after a deep dive | +0.14%, p .66, 5 tags | −0.10%, p .70, 4 tags |
+| `which-ear`, calls of others | −0.28 degrees, p .67 | −0.32, p .64 |
+| `swim-rhythm`, own calls | 0.661, p .015 | 0.663, p .012 |
+
 *A first version of this page knew six tags and said that no roll falls after them. With sixteen, one of 1,769 does.*
 
 ```sh
