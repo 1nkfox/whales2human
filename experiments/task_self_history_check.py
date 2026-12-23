@@ -1,13 +1,13 @@
 """Independent aggregate recount for task_self_history.py; never emits text."""
 import argparse
+from bisect import bisect_left, bisect_right
 import csv
 import hashlib
 import itertools
-import math
 import re
 import zipfile
 import xml.etree.ElementTree as ET
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import numpy as np
 
@@ -78,6 +78,126 @@ def recount_groups(path):
     return names, rows, sum(len(ds) for ds in groups.values())
 
 
+def labeled_runs(blob):
+    """Separate source reader for the independent ridge refit."""
+    chunks = []
+    for x in ET.fromstring(blob):
+        if x.tag.rsplit("}", 1)[-1] not in ("tu", "w") or x.get("punc") == "true" or x.get("c") in (".", "CD"):
+            continue
+        try:
+            a = float(x.get("starttime") or x.get("start"))
+            b = float(x.get("endtime") or x.get("end"))
+        except (TypeError, ValueError):
+            continue
+        label = "".join(c for c in (x.text or "").lower() if c.isascii() and (c.isalpha() or c == "'"))
+        if b < a or not label:
+            continue
+        if chunks and a - chunks[-1][1] < 0.5:
+            chunks[-1][1] = max(chunks[-1][1], b)
+        else:
+            chunks.append([a, b, label])
+    return [(x[0], x[1], x[2]) for x in chunks]
+
+
+def labeled_group_data(path):
+    groups = defaultdict(lambda: defaultdict(dict))
+    with zipfile.ZipFile(path) as zf:
+        for member in zf.namelist():
+            if not member.lower().endswith(".xml") or member.split("/")[-2:-1] != ["timed-units"]:
+                continue
+            parts = member.rsplit("/", 1)[-1].rsplit(".", 1)[0].split(".")
+            if len(parts) < 2:
+                continue
+            convo, speaker = parts[:2]
+            seq = labeled_runs(zf.read(member))
+            if len(seq) >= 20:
+                groups[convo[:4]][convo][speaker] = seq
+    return {g: dict(ds) for g, ds in groups.items()}
+
+
+def refit_events(dialogues, category):
+    rows = []
+    for speakers in dialogues.values():
+        sides = sorted(speakers)
+        if len(sides) != 2:
+            continue
+        for q, (bside, aside) in enumerate(((sides[0], sides[1]), (sides[1], sides[0]))):
+            own, other = speakers[bside], speakers[aside]
+            ends = [r[1] for r in other]
+            own_cat = [category(r[2]) for r in own]
+            other_cat = [category(r[2]) for r in other]
+            for k in range(1, len(own)):
+                before, decision = own[k - 1][1], own[k][0]
+                cue_index = bisect_left(ends, decision) - 1
+                if decision - before <= 0 or decision - before > 30 or cue_index < 0 or ends[cue_index] <= before:
+                    continue
+                prior_a = bisect_right(ends, before) - 1
+                self_history = [own_cat[k - lag] if k >= lag else -1 for lag in range(1, 9)]
+                rows.append((own_cat[k], self_history, other_cat[prior_a] if prior_a >= 0 else -1,
+                             other_cat[cue_index], np.log(decision - before + 0.05),
+                             np.log(decision - ends[cue_index] + 0.05), q))
+    return rows
+
+
+def refit_matrix(rows, mode):
+    history_n = 2 if mode == "short" else 8
+    extra_cue = mode == "cue"
+    width = history_n * 10 + 10 + 2 + 2 + (10 if extra_cue else 0)
+    x = np.zeros((len(rows), width), dtype=float)
+    y = np.empty(len(rows), dtype=int)
+    for i, row in enumerate(rows):
+        target, history, prior_a, cue, gap1, gap2, side = row
+        y[i] = target
+        for j, lab in enumerate(history[:history_n]):
+            if lab >= 0:
+                x[i, 10 * j + lab] = 1.0
+        offset = history_n * 10
+        if prior_a >= 0:
+            x[i, offset + prior_a] = 1.0
+        offset += 10
+        x[i, offset:offset + 2] = (gap1, gap2)
+        offset += 2
+        x[i, offset + side] = 1.0
+        offset += 2
+        if extra_cue:
+            x[i, offset + cue] = 1.0
+    return x, y
+
+
+def least_squares_ridge(train_x, train_y, test_x, test_y):
+    # Augmented least squares is algebraically ridge(alpha=1), independent of
+    # the primary program's normal-equation solve.
+    penalty = np.eye(train_x.shape[1])
+    design = np.vstack((train_x, penalty))
+    targets = np.vstack((np.eye(10)[train_y], np.zeros((train_x.shape[1], 10))))
+    coefficients, _, _, _ = np.linalg.lstsq(design, targets, rcond=None)
+    prediction = test_x @ coefficients
+    return float(np.mean(np.mean((prediction - np.eye(10)[test_y]) ** 2, axis=1)))
+
+
+def independent_refit(path):
+    groups = labeled_group_data(path)
+    names = sorted(groups)
+    results = []
+    for held in names:
+        train_names = [g for g in names if g != held]
+        counts = Counter(r[2] for g in train_names for d in groups[g].values() for s in d.values() for r in s)
+        vocabulary = sorted(counts, key=lambda word: (-counts[word], word))[:9]
+        ids = {word: i for i, word in enumerate(vocabulary)}
+        to_category = lambda word: ids.get(word, 9)
+        train = [row for g in train_names for row in refit_events(groups[g], to_category)]
+        test = refit_events(groups[held], to_category)
+        losses = []
+        ty = np.asarray([r[0] for r in train], dtype=int)
+        ey = np.asarray([r[0] for r in test], dtype=int)
+        for mode in ("short", "long", "cue"):
+            tx, _ = refit_matrix(train, mode)
+            vx, _ = refit_matrix(test, mode)
+            losses.append(least_squares_ridge(tx, ty, vx, ey))
+        results.append((len(test), *losses))
+    return names, results
+
+
 def exact_signflip(values):
     observed = abs(sum(values) / len(values))
     hit = 0
@@ -114,6 +234,17 @@ def main():
         losses[0].append(float(raw["short_loss"]))
         losses[1].append(float(raw["long_loss"]))
         losses[2].append(float(raw["long_plus_cue_loss"]))
+    refit_names, refits = independent_refit(args.archive)
+    if refit_names != names:
+        raise SystemExit("independent ridge refit group order mismatch")
+    max_loss_diff = 0.0
+    for raw, (events, *fitlosses) in zip(rows, refits):
+        if events != int(raw["events"]):
+            raise SystemExit("independent ridge refit opportunity mismatch")
+        for key, value in zip(("short_loss", "long_loss", "long_plus_cue_loss"), fitlosses):
+            max_loss_diff = max(max_loss_diff, abs(value - float(raw[key])))
+    if max_loss_diff > 1e-10:
+        raise SystemExit("independent ridge refit differs from primary losses")
     gain_self = np.asarray(losses[0]) - np.asarray(losses[1])
     gain_cue = np.asarray(losses[1]) - np.asarray(losses[2])
     p = exact_signflip(gain_cue.tolist())
@@ -125,6 +256,7 @@ def main():
     print("short_loss=%.9f long_loss=%.9f plus_cue_loss=%.9f" % (np.mean(losses[0]), np.mean(losses[1]), np.mean(losses[2])))
     print("self_history_gain=%.9f cue_gain=%.9f exact_signflip_p=%.9f bootstrap95=[%.9f,%.9f]" % (gain_self.mean(), gain_cue.mean(), p, lo, hi))
     print("fold_cue_gains=" + ",".join("%.9f" % x for x in gain_cue))
+    print("independent_augmented_lstsq_max_fold_loss_difference=%.3g" % max_loss_diff)
 
 
 if __name__ == "__main__":
