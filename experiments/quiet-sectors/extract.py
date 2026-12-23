@@ -83,12 +83,16 @@ def sound(paths):
     return resample_poly(np.stack(channels), 2, 1, axis=1).astype("f4")
 
 
-def localize(x, cal, low, relaxed):
+def localize(x, cal, low, relaxed, trace=None):
     settings = dict(lander.LOW_KHZ) if low else {}
     if relaxed:
         settings["thr"] = 4.0
     d, noise = lander.detect(x, **settings)
+    if trace is not None:
+        trace.append(d[:, 0])
     d = lander.usable(d).astype("f4")
+    if trace is not None:
+        trace.append(d[:, 0])
     d, u = lander.directions(d, cal, 6.0 if relaxed else 11.8)
     az, el = lander.azel(u, cal["up"])
     # Match the parent float32 timestamps before widening to float64.

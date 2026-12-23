@@ -84,3 +84,47 @@ A case with fewer than four distinct templates abstains. These are
 selected waveforms placed in real backgrounds. They do not estimate
 the distribution of natural source levels. Keep this diagnostic
 separate from the decision above.
+
+**23 December, after the implants.** [Remeasurement](delays.txt)
+put the early arrivals and the first strong ones almost 10° apart.
+The [implant check](implants.txt) recovered 0/171 at 10 dB and 5/171
+at 16 dB. No complete 10 dB quartet even survived the initial
+`usable` test. We instrumented the existing detector to count arrivals
+within 4 ms of each plant after peak picking and after `usable`, and
+checked the added signal alone by subtraction at the known samples.
+No original vote or implant outcome was changed.
+
+**23 December, one post hoc localization check, before scoring it.**
+Individual pairwise delay maxima can be inconsistent at low levels.
+Instead of choosing six maxima separately, steer all six pairs
+together, giving every ray the same chance. Test this alternative on
+the same implants and 86 unmodified cuts, including all eligible
+rotations. The original rule and decision stand even if this succeeds.
+No independent encounters remain in this comparison.
+
+* On each 70 s cut retain the same bandpass, 8-sample power, per-second
+  reference, ratio >4, 8 ms separation and peak boundaries as for
+  relaxed detection. Estimate direction from 49 samples centered on
+  each peak with a symmetric Hann window (±1.5 ms) to emphasize the
+  peak itself. Normalize each channel to unit norm. Reject zero norms.
+* For each sensor pair i,j use the cross-correlation of j with i,
+  interpolated on a 1/16 sample grid by zero-padding its 128-point
+  cross spectrum to 2048 (split the Nyquist term). Positive means j
+  arrives later. For a unit ray u in the parent azimuth and elevation
+  frame, the predicted lag is −16000 (vertex_j − vertex_i) · T⁻¹u /
+  1500 in samples, rounded to this grid, nearest even on ties. Use
+  [lander](../adeon/lander.py)'s vertices and basis. Take the ray
+  with the greatest mean of the six correlations among all integer
+  azimuths −180 to 179 at each even elevation −90 through 90,
+  increasing elevation then azimuth, first on ties. Require mean
+  >0.4 in place of the per-pair, closure and length screens.
+* Use those peaks, with sample time and original energy ratio in dB,
+  in the same four-arrival search including the spans and veto. Keep
+  the original strong list for eligibility, rotated controls and
+  judging whether the implant breaks the quiet condition. Count
+  recovered implants at each level and in the still-quiet subset.
+  Show the unmodified forward and reverse counts, the matched
+  estimate and the same date resampling. Extra hits could be real
+  arrivals, reflections or false matches. The rotated sectors are
+  controls for accidental matches, without ground truth. Do not tune
+  another detector on these recordings.
