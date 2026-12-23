@@ -20,8 +20,8 @@ plain = tb.buzzes
 
 
 def buzzes(t, z):
-    """The rule of towards_buzz.py, for a list that may hold none."""
-    return plain(t, z) if (np.convolve(np.diff(t) < .1, np.ones(10), "valid") == 10).any() else np.zeros((0, 3))
+    """The rule of towards_buzz.py. A list that holds none gets one far in the future, which gives no case."""
+    return plain(t, z) if (np.convolve(np.diff(t) < .1, np.ones(10), "valid") == 10).any() else np.full((1, 3), 1e12)
 
 
 tb.buzzes = buzzes
@@ -98,6 +98,8 @@ def main():
                         ("30 to 150 m apart in depth", dict(near=(30, 150))), ("150 m or more apart", dict(near=(150, np.inf))),
                         ("listener not buzzing itself", dict(idle=True))):
             tb.say(name, tb.group(clicks, base, dates, **k), rng, 1999)
+        known, minutes = tb.read(Path(sys.argv[1]))
+        tb.say("all seven dates together", tb.group(known, minutes, tb.NEAR) + pairs, rng)
         for p in pairs:
             tb.say(p.date[:10] + " " + p.name, [p], rng, 999)
         return

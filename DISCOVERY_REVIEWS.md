@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2061](https://github.com/DenisSergeevitch/whales2human/pull/2061). No discovery changed and the progress bar is unchanged. [Toward a companion's buzz](theories/failed/towards-buzz.md): a hunting whale is not shown to move toward the depth where its companion has just buzzed, +1.26 m (−0.87 to +3.38), p .12, after 823 buzzes on four reused dates.*
+*Reviewed 2026-12-23 in [#2061](https://github.com/DenisSergeevitch/whales2human/pull/2061). No discovery changed and the progress bar is unchanged. [Toward a companion's buzz](theories/failed/towards-buzz.md): a hunting whale is not shown to move toward the depth where its companion has just buzzed, +1.26 m (−0.87 to +3.38), p .12, after 823 buzzes on four reused dates, and −1.74 m, p .92, after 484 on three others.*
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 

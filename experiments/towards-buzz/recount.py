@@ -1,6 +1,8 @@
 """Second count of the score, written from plan.md. It shares no code with towards_buzz.py.
 
-python -I recount.py D      D holds clall.txt, Manuscript_mtab_etab.Rd and Supplementary_data.Rdata
+python -I recount.py D           the four dates of plan.md
+python -I recount.py D --other   the three of other-dates-plan.md, with the clocks printed there
+D holds clall.txt, Manuscript_mtab_etab.Rd and Supplementary_data.Rdata
 """
 import bisect
 import random
@@ -15,6 +17,10 @@ import rdata
 warnings.filterwarnings("ignore")
 ADD = {"sw03_253a": 0, "sw03_253b": 582.55, "sw03_253c": 2363.91, "sw18_140a": 0, "sw18_140b": 2093.46,
        "sw19_241a": 1567067565.2, "sw19_241b": 1567071795.2, "sw21_215a": 0, "sw21_215b": 13570.05}
+
+OTHER = {"sw05_199a": 1121684746.4, "sw05_199b": 1121690594.4, "sw05_199c": 1121698627.9, "sw19_255b": 1568272302.4, "sw19_255c": 1568275394.4,
+         "sw19_259a": 1568625922.4, "sw19_259b": 1568629726.4}
+ADD = OTHER if "--other" in sys.argv else ADD
 
 
 class Tag:
@@ -92,6 +98,8 @@ def scores(a, b):
         r, x, y, there = b.row(e), b.depth(e), b.depth(e + 60), a.depth(e + 60)
         early = np.nan if r is None or None in (x, y, there) else np.sign(there - x) * (y - x - np.dot(r, b.w))
         out.append((when, s, early))
+    if not out:
+        return None
     out = np.array(out)
     at = []
     for _, end in a.buzz:
@@ -107,12 +115,18 @@ def main():
     tags = {k: Tag(d[d.tag == k].sort_values("s"), v) for k, v in ADD.items()}
     new = rdata.read_rda(folder / "Supplementary_data.Rdata")
     good, new = np.asarray(new["fitBool_baseline"], bool), new["mtab"]
-    for k in ("sw19_241a", "sw19_241b"):
+    for k in [k for k in ADD if k.startswith("sw19")]:
         i = (new["ind"].astype(str) == k).to_numpy()
         tags[k].minutes = new["datetime"].to_numpy(float)[i].tolist(), good[i].tolist()
+    if "--other" in sys.argv:
+        old = rdata.read_rda(folder / "Manuscript_mtab_etab.Rd")["mtab"]
+        for k in ("sw05_199a", "sw05_199b", "sw05_199c"):
+            r = old[old["Tag_ID"].astype(str) == k]
+            tags[k].minutes = r["Start_UTC"].tolist(), (r["Session"].astype(str) == "Baseline").tolist()
     for t in tags.values():
         t.fit()
-    sets = [scores(tags[a], tags[b]) for a in ADD for b in ADD if a != b and a[:8] == b[:8]]
+    sets = [scores(tags[a], tags[b]) for a in ADD for b in ADD if a != b and a[:8] == b[:8] and tags[a].buzz]
+    sets = [x for x in sets if x and len(x[0]) > 96 and len(x[2])]
     rng = random.Random(7)
 
     def mean(steps):

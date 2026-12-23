@@ -41704,6 +41704,17 @@ Python 3.13, numpy 2.5.5, pandas 3.1.2 (recount only), rdata 1.1.0. No manual st
 
 Each takes about a minute or less. Expect 823 buzzes, +1.26 m and p .1176. The recount gives +1.26 m and p .1240.
 
+The same score on [three other dates](towards-buzz/other-dates-plan.md), [expected output](towards-buzz/other-dates-output.txt):
+
+```sh
+"$P" -I experiments/towards-buzz/other_dates.py "$D" --plan
+"$P" -I experiments/towards-buzz/other_dates.py "$D"
+"$P" -I experiments/towards-buzz/other_dates.py "$D" --checks
+"$P" -I experiments/towards-buzz/recount.py "$D" --other
+```
+
+Expect 484 buzzes, −1.74 m and p .9190. The recount gives −1.69 m and p .9174.
+
 ## Feed and stay
 
 [Result](../theories/failed/feed-and-stay.md) · [Plan](feed-and-stay/plan.md) · [Expected output](feed-and-stay/output.txt).

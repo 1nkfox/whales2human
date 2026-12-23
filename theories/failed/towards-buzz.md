@@ -1,14 +1,14 @@
 # T-2061 · Does a hunting whale swim toward the depth where its companion has just buzzed?
 
-**Not supported.** A sperm whale closing in on prey makes a **buzz**, a burst of very fast clicks. We asked if another tagged whale,
+**Not supported, and a first lean toward the buzz did not repeat on other dates.** A sperm whale closing in on prey makes a **buzz**, a burst of very fast clicks. We asked if another tagged whale,
 hunting at a different depth, heads for that depth in the minute after the buzz.
 
-- After **823 buzzes** the listener moved **1.26 m** further toward the buzzer's depth than after falsely placed ones (95%: −0.87 to +3.38 m), **p = .12**.
-- In the minute before the buzz the figure was −0.63 m. After beats before with p = .099, short of the planned .05.
-- The test would have found a pull of 4 m in 78% of made-up worlds and one of 6 m in 98%. **A pull of one to three metres stays possible.** The numbers lean that way.
+- **First four dates.** After 823 buzzes the listener moved 1.26 m further toward the buzzer's depth than after falsely placed ones (95%: −0.87 to +3.38 m), **p = .12**. The numbers leaned toward the buzz.
+- **Three other dates, same rule, planned after that.** After 484 buzzes it moved **1.74 m the other way** (−4.19 to +0.75 m), **p = .92**.
+- **All seven together:** 1,307 buzzes, +0.15 m (−1.47 to +1.76 m), p = .43. A mean pull of two metres in the first minute is unlikely on these dates.
 
 @kateryna-che · [#2061](https://github.com/DenisSergeevitch/whales2human/pull/2061). Claude through Claude Code chose the question, wrote both programs and tried to break the result.
-[Plan, pushed before the score](../../experiments/towards-buzz/plan.md) (`e4edf59d7`) · [full output](../../experiments/towards-buzz/output.txt) · [replay](../../experiments/README.md#towards-a-buzz).
+[Plan](../../experiments/towards-buzz/plan.md) (`e4edf59d7`) and [second plan](../../experiments/towards-buzz/other-dates-plan.md) (`c890675e3`), each pushed before its score · [output](../../experiments/towards-buzz/output.txt), [second output](../../experiments/towards-buzz/other-dates-output.txt) · [replay](../../experiments/README.md#towards-a-buzz).
 Exploratory: every date was used in this project before. Parent: [T01](../current/dive-intention.md).
 
 ## Why ask again
@@ -17,13 +17,13 @@ Exploratory: every date was used in this project before. Parent: [T01](../curren
 forecast began at least 30 s after the buzz, mostly 66 to 114 s. A quick answer could have been missed. Click times ([S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales))
 let us start 5 s after the buzz and add the Mediterranean, Dominica and the Azores.
 
-## The score
+## The first four dates
 
 Each listener's own forecast from its last minute, its depth and the age of its hunt is taken off first. Chance comes from moving each sender's buzzes along the shared hunting time.
 
 | Dates | Buzzes | Toward the buzz, m | 95% | p | Minute before, m |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **All four, which decide** | 823 | **+1.26** | −0.87 to +3.38 | **.12** | −0.63 |
+| **All four, which decided** | 823 | **+1.26** | −0.87 to +3.38 | **.12** | −0.63 |
 | 2003-09-10 Mediterranean, three whales | 254 | +1.90 | −1.21 to +5.12 | .12 | −2.09 |
 | 2018-05-20 Dominica | 186 | +3.00 | −0.57 to +6.46 | .06 | +0.71 |
 | 2019-08-29 Norway | 366 | +0.20 | −3.54 to +3.80 | .46 | −0.72 |
@@ -35,7 +35,9 @@ Two of the three planned conditions failed: p, and beating the minute before. Th
 Planned variants: next 30 s +0.62 m (p .11), next 120 s +3.18 m (p .07), a start 15 s after the buzz +0.79 m (p .24), depths 150 m or more apart +2.84 m (p .07),
 30 to 150 m apart +0.53 m (p .33), a listener not buzzing itself +0.62 m (p .29).
 
-## What leans the other way
+The test would have found a pull of 4 m in 78% of made-up worlds and one of 6 m in 98%.
+
+## What leaned the other way
 
 - **Without the Norwegian date** the score is +2.15 m, p .040, and beats the minute before with p .044. One of four such rows, not corrected.
 - **Three of twelve directions** have p under .05: sw18_140b buzzes and 140a moves +7.58 m (p .010), sw03_253c and 253a +7.24 m (p .016), sw03_253b and 253a +5.97 m (p .047).
@@ -43,23 +45,45 @@ Planned variants: next 30 s +0.62 m (p .11), next 120 s +3.18 m (p .07), a start
 - **It hangs on one or two listeners.** Without 18_140a the whole score falls to +0.46 m (p .35), without 03_253a to +0.63 m (p .29).
 - **The far pair scores +1.98 m**, more than the near ones together, and those whales could not hear each other's buzzes. A lean of this size needs no hearing.
 
-## Trying to break the "no"
+- Norwegian whales of 2019 carried tags in a sonar experiment. Only their minutes without sonar are used. The other three dates had no sonar.
 
-Chosen after the score, in [after.py](../../experiments/towards-buzz/after.py).
+## The lean on other dates
+
+The [second plan](../../experiments/towards-buzz/other-dates-plan.md) names three more Norwegian dates and changes nothing else. It also corrects the first plan, which said no other clocks were known.
+They can be recovered: depths in the click table fit the UTC depths of the minute tables to 1 or 2 cm, except on sw05_199c, where they differ by 8 m.
+
+| Dates | Buzzes | Toward the buzz, m | 95% | p | Minute before, m |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Three other dates, which decide** | 484 | **−1.74** | −4.19 to +0.75 | **.92** | +0.56 |
+| 2005-07-18, sw05_199c buzzes, 199b moves | 34 | −2.20 | −12.32 to +6.11 | .65 | −0.67 |
+| 2019-09-12, sw19_255b and c | 239 | −0.39 | −3.74 to +3.06 | .60 | 0.00 |
+| 2019-09-16, sw19_259a and b | 211 | −3.10 | −6.77 to +0.43 | .96 | +1.38 |
+| All seven dates, does not decide | 1,307 | +0.15 | −1.47 to +1.76 | .43 | −0.20 |
+
+All three planned conditions failed. Every planned variant is below zero (−0.64 to −2.67 m), and so are four of five directions.
+A pull of 2.1 m, the size of the lean, would have been found here in half of all worlds, 3.1 m in 80%.
+
+**These pairs may have been too far apart to hear a buzz.** 255b and c were at least 5.3 km apart later that day, 259a and b were tagged 4.8 km apart, and for 199b and c nothing is known.
+So this set speaks against the lean as a general rule, less against a response between close whales. The one Norwegian pair known to have been close, sw19_241a/b, gave +0.20 m on 366 buzzes.
+The same minutes were scored by the minute in earlier work here, so they are not new recordings.
+
+## Trying to break the first "no"
+
+Chosen after the first score, in [after.py](../../experiments/towards-buzz/after.py).
 
 - **Forecast learned from the listener's other hunts only.** The planned one had seen the tested minutes. This gives +1.58 m, p .070.
 - **Other limits for a buzz.** Gaps under 0.05 s: +1.85 m, p .069. Under 0.2 s: +1.63 m, p .052, and .050 against the minute before. The closest any variant with all dates comes.
 - **Clocks.** Moving each later tag by −20 s changes little (+1.24 m). By +20 s leaves +0.16 m. The clocks rest on earlier work here, not on this test.
-- **Recount.** [recount.py](../../experiments/towards-buzz/recount.py), written from the plan before the score was seen, shares no code with the scorer. Same 823 buzzes, +1.26 m, p .124. The same agent wrote both.
+- **Recount.** [recount.py](../../experiments/towards-buzz/recount.py), written from the plan before the score was seen, shares no code with the scorer. Same 823 buzzes, +1.26 m, p .124. On the other dates the same 484 buzzes, −1.69 m, p .917. The same agent wrote both.
 
 ## What this does not say
 
 - **Nobody measured that a buzz reached the listener.** Buzzes are fainter than usual clicks. Whales may ignore the news or may not hear it.
 - Depth is one direction of three. A whale could swim toward a buzz without changing depth.
-- The buzzes are not independent trials: nine listeners, four dates, and three whales of 2003 share the same hours. The random steps keep the rhythm of each pair, but do not turn four dates into more.
+- The buzzes are not independent trials: 14 listeners on seven dates, and three whales of 2003 share the same hours. The random steps keep the rhythm of each pair, but do not turn seven dates into more.
 - A buzz is an attempt, not a catch.
 
 ## What would settle it
 
 The sound of a companion's buzz marked **as received** on the listener's tag. Then the same score for heard and unheard buzzes of one companion.
-On new dates, the pair of rules to test is this score with the 5 s start, against the minute before. To see a pull of 2 m with these spreads takes several times as many buzzes.
+More pairs at an unknown distance would not help.
