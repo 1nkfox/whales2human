@@ -72,3 +72,42 @@ appropriate. Find the first failed tolerance on an integer-ms grid from 0 to 100
 Compare to a separate finite enumeration with nonuniform probabilities including
 degenerate categories. This certificate is for table-timing robustness only, not
 a confidence interval. Preserve the initial bounds.
+
+## Replication of the order check after seeing the stereo cases
+
+The 12 strict pre-second cases are on one March 2015 recorder. The May primary
+screen excludes 33 of 53 B firsts for clipping. On sw140a clip 15 there are
+two marked cases (B lines 9 and 16). For 16 an earlier B1 than A2 is already
+known on this tag. This exploratory measurement check cannot make either day new.
+It asks whether [#749](../../theories/current/two-tag-labels.md)'s overlapping views
+could independently support the **order**, not its proposed caller identities.
+
+1. For the 53 May marked joins, require all of A1,A2,B1 (A3 instead of A2 for
+   the other contrast) to pass the original 8× criterion in both bands, no foreign
+   mark within 10 ms of these endpoints and B1 at least 20 ms before the chosen A
+   mark in both bands. Report separately the count allowing clipped peaks. Count
+   pulses and apparent roles only. For a negative control apply the same peak test
+   with all picks shifted by each of ±5,10,...,50 ms without moving the recording.
+   Exclude another indistinguishable cue, if present.
+2. Read 140b clips 19 and 21 against [the dual-view hashes](../third-pulse-views.sha256)
+   as additional sensors only. For each case in a15/b19 and a16/b21 search for
+   an X′ on the other tag matching X=A,B separately. Require equal count and
+   **all adjacent intervals** within 2 ms and a start difference within .1 s of
+   the published approximate clock in either sign (absolute lags 1.190 and 18.280 s).
+   Require a unique partner and mutual consistency of A and B offsets within 20 ms.
+   Report timing and signal peaks, and any change in the role assignment. The
+   correspondence depends on the same gaps and is not independent synchrony evidence.
+3. A different check with no timing from A1,A2,A3 or B1 used to select links.
+   Estimate a median common offset from all other unique full coda links, leaving
+   the two source rows out. Require at least three. Give B1 no vote in identifying
+   B′, give the first three A marks no vote in identifying A′, require at least two
+   remaining marks on each and residual range at most 4 ms, median within 20 ms of
+   that common offset. Require a unique match for each source. Check the held-out
+   order at the matched marks with 20 ms clearance in both bands, and report if
+   this is infeasible. Keep unavailable results separate from conflicting evidence.
+4. Quantify the March evidence using actual sample positions and both channel delays
+   at the **same first marks**. Check the stricter 12 cases with a second delay
+   estimator: time-domain normalized correlation at 8× interpolation, parabolic
+   peak, ±40 µs. Recount at the same 4 µs difference, stricter 8 µs and on the
+   second microphone only for the timing. Record disagreements and retain the first
+   estimate. Separate early timing from validation of individual identity.
