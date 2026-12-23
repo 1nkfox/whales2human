@@ -2889,3 +2889,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 
 *Reviewed 2026-12-22 in [#1930](https://github.com/DenisSergeevitch/whales2human/pull/1930). No discovery changed. [Strangers](theories/current/strangers.md) sets whales of different dates side by side: when their first hunts begin together, scattering hunts calls them partners in 52% of studies and sliding the record in 30%, shuffling hunts and pauses in 5%. T-1351, which used the slide, is more than cycles that begin together (+.39 against +.02 for strangers; T-1357 traces it to common starts after rests), and T-1546 holds too (6 of 37 joint departures against 1.4). No progress check moves.*
+
+*Reviewed 2026-12-24 in [#PR](PRURL). No discovery changed. [Floating tags](experiments/floating-audit/README.md): the published programs on S06 depth ran again with sixteen records cut where the tag had come off the whale. The counts behind [five clicks and a long dive](discoveries/dive.md) on the later dates stay 9 of 9 and 4 of 9. One open theory, [T-428](theories/current/dive-depth.md), reads refuted by its own rule. No progress check moves.*

@@ -41984,3 +41984,14 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 ```
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
+
+## Floating audit
+
+[Result](floating-audit/README.md) · [Plan](floating-audit/plan.md) · [Every command](floating-audit/commands.csv). Runs any program here with sixteen S06 records cut where the tag came off the whale. Python 3.12.16, numpy 2.2.6, scipy 1.18.1, pandas 3.1.2. No manual step for one program:
+
+```sh
+python3 experiments/floating-audit/floating.py raw experiments/dive_depth_check.py "$D"   # gain -74.220200
+python3 experiments/floating-audit/floating.py run experiments/dive_depth_check.py "$D"   # gain -338.441278
+```
+
+The whole audit needs the runner of [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032), see [Repeat it](floating-audit/README.md#repeat-it).
