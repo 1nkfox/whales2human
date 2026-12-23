@@ -1,4 +1,4 @@
-# T-PENDING · Could the retired reply tests have found an effect?
+# T-2103 · Could the retired reply tests have found an effect?
 
 **Strong links between a call and the reply are mostly settled, modest ones are not.** Twenty questions about replies were asked of the same seven dates off Dominica. Nineteen were set aside, and all twenty withdrew the claim about how much they could see. We planted effects of known size and applied each test's own corrected rule.
 
@@ -7,7 +7,7 @@
 
 No verdict of a page changes here. The size .3 can be a very strong effect, see [below](#how-strong-is-3).
 
-2026-12-23 · audit of tests on spent dates · @makifag with Claude Opus 5.6 · [#PENDING](https://github.com/DenisSergeevitch/whales2human/pull/PENDING) · [Plan before scoring](../../experiments/reply-power-plan.md) · [Replay](../../experiments/README.md#reply-power) · [S01](../../SOURCES.md#s01-dominica-dialogues) · Tests by @yesetsissenov
+2026-12-23 · audit of tests on spent dates · @makifag with Claude Opus 5.6 · [#2103](https://github.com/DenisSergeevitch/whales2human/pull/2103) · [Plan before scoring](../../experiments/reply-power-plan.md) · [Replay](../../experiments/README.md#reply-power) · [S01](../../SOURCES.md#s01-dominica-dialogues) · Tests by @yesetsissenov
 
 ## How it was done
 
