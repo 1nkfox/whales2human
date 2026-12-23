@@ -1,7 +1,7 @@
 """Is it the same whale heard again? Added after the score.    python3 again.py HOURS.csv PACE.csv COURSE.csv
 
-A whale that is behind an earlier one, on the side the earlier one came from, is another whale. Here only such earlier whales foretell. Then the others alone,
-among which the whale itself may be. 95% intervals."""
+A whale that swims on is later found ahead. So one that is behind an earlier one, on the side the earlier one came from, is another, unless the
+first turned back. Here only such earlier whales foretell. Then the others alone, among which the whale itself may be. 95% intervals."""
 import sys
 
 import numpy as np
@@ -21,7 +21,7 @@ def before(behind):
 
 H, D = f.read(sys.argv[1]), f.read(sys.argv[3])
 usual = f.before
-for name, behind in (("earlier whales that must be others", True), ("earlier whales that may be the same", False)):
+for name, behind in (("earlier whales, this one behind them", True), ("earlier whales, this one ahead of them", False)):
     parts = []
     for s in sorted(set(D["season"])):
         d = {k: v[D["season"] == s] for k, v in D.items()}
@@ -44,7 +44,7 @@ gap, a = D["hour"][:, None] - D["hour"], (D["bearing"][:, None] - D["bearing"] +
 site, one, n = D["season"][:, None] == D["season"], D["recording"][:, None] == D["recording"], np.arange(len(z))
 week, c = (D["hour"] // 168).astype(int) * 10 + np.unique(D["season"], return_inverse=True)[1], np.cos(np.radians(a))
 later = site & (gap >= f.LO) & (gap <= f.HI) & (abs(a) >= f.APART)
-for name, k in (("one recording, surely two", one & (n[:, None] > n) & (abs(a) >= f.APART)), ("later one behind, surely two", later & (a * D["z"] < 0)), ("later one ahead, may be one", later & (a * D["z"] > 0))):
+for name, k in (("one recording, surely two", one & (n[:, None] > n) & (abs(a) >= f.APART)), ("later one behind", later & (a * D["z"] < 0)), ("later one ahead", later & (a * D["z"] > 0))):
     i, j = np.nonzero(k)
     u, g = np.unique(week[i], return_inverse=True)
     w = 1 / np.sqrt(np.bincount(g))
