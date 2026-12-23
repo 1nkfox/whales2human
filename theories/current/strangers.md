@@ -1,4 +1,4 @@
-# T-NEW · Whales tagged on different dates pass a test for companions in up to half of all tries
+# T-1930 · Whales tagged on different dates pass a test for companions in up to half of all tries
 
 **Two whales tagged on different dates were not diving together. We set them side by side as if they were companions, and every test they passed was a false alarm.**
 **When their first hunts begin together, two usual ways to work out chance fail for hunting in the same minutes:** scattering one whale's hunts calls strangers partners in 52% of made-up studies, sliding its record round in 30%. It should be 5%.
@@ -8,7 +8,7 @@
 
 **Two of our own accepted results hold against strangers.** [T-1351](hunt-together.md): companions +.39, strangers with the same first hunts +.02 (95% up to +.10). [T-1546](after-tagging.md): 6 joint departures of 37, strangers begun in step 1.4.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/strangers/plan.md) · [output](../../experiments/strangers/output.txt) · [replay](../../experiments/README.md#strangers). It says nothing about communication.
+@Danikanik · [#1930](https://github.com/DenisSergeevitch/whales2human/pull/1930). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · [plan, pushed before the score](../../experiments/strangers/plan.md) · [output](../../experiments/strangers/output.txt) · [replay](../../experiments/README.md#strangers). It says nothing about communication.
 
 ## The score
 
