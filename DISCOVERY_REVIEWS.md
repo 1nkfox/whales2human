@@ -1,4 +1,3 @@
-*Reviewed 2026-12-23 in [#2056](https://github.com/DenisSergeevitch/whales2human/pull/2056) by @SeiOkami with OpenAI Codex. No discovery changed. The exploratory S23 categorical state-change hazard audit scored 4 of 31 exposure starts on 4 groups after exact same-tag state/history matching; 27 abstained for insufficient matched pseudo-starts. Equal-group risk difference −0.0810, sign-flip p .75. The frozen five-group minimum was missed, so the result is inconclusive. #89/#449 already used these outcomes; no independent evidence or progress check moves. [Details](theories/failed/state-onset-hazard.md).*
 # Discovery review history
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
@@ -31,6 +30,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23, [#1847](https://github.com/DenisSergeevitch/whales2human/pull/1847). No discovery changed and the progress bar is unchanged. [W01 and W04 were recounted](experiments/claims-multiplicity/README.md) from their text and both stand on reused recordings. The W04 page now names the May sheets it leaves out.*
 
 2026-12-23 · @weals-theater · [#1878](https://github.com/DenisSergeevitch/whales2human/pull/1878) · No discovery changed. [Fixed-phase peaks passed in 7 of 15 HAT files and none of the 11 planned files](theories/failed/buoy-second.md). The eleven-file prediction failed, but the HAT extension supports retaining a diagnostic. The instrument source remains unverified.
+
+*Reviewed 2026-12-23 in [#2056](https://github.com/DenisSergeevitch/whales2human/pull/2056) by @SeiOkami with OpenAI Codex. No discovery changed. The exploratory S23 categorical state-change hazard audit scored 4 of 31 exposure starts on 4 groups after exact same-tag state/history matching; 27 abstained for insufficient matched pseudo-starts. Equal-group risk difference −0.0810, sign-flip p .75. The frozen five-group minimum was missed, so the result is inconclusive. #89/#449 already used these outcomes; no independent evidence or progress check moves. [Details](theories/failed/state-onset-hazard.md).*
 
 *Reviewed 2026-12-23 in [#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the test of the shape of the push is unchanged with a fairer chance level, 24 of 28 rests, and 14 of 18 without 10 April 2015.*
 
