@@ -17,7 +17,7 @@ The 12-tag series contains 33 exposure episode starts: 31 transitions are observ
 | Depth | 15 / 6 | −0.2263 | 0.09375 | 0.1875 | −0.3713 to −0.0366 |
 | Vertical phase | 15 / 6 | −0.1179 | 0.09375 | 0.1875 | −0.2332 to −0.0271 |
 
-Tag-level exposure shifts (median onset percentile minus 0.5) were: sw08_152a, 2 starts, depth +0.181 / phase −0.134; sw09_141a, 3, −0.097 / −0.381; sw09_142a, 4, −0.347 / −0.122; sw09_160a, 4, −0.318 / +0.032; sw10_149a, 1, −0.328 / −0.013; sw10_150a, 1, −0.449 / −0.089. The four control-tag shifts were mixed: sw09_141a +0.335 / +0.233, sw09_142a −0.225 / +0.288, sw10_149a −0.327 / −0.002, and sw10_150a −0.487 / −0.078 (depth / phase).
+Tag-level exposure shifts (median onset percentile minus 0.5) were: sw08_152a, 2 starts, depth +0.181 / phase −0.134; sw09_141a, 3, −0.097 / −0.381; sw09_142a, 4, −0.347 / −0.122; sw09_160a, 4, −0.318 / +0.032; sw10_149a, 1, −0.328 / −0.013; sw10_150a, 1, −0.449 / −0.089. The four control-tag shifts were mixed: sw09_141a +0.335 / +0.233, sw09_142a −0.225 / +0.2875, sw10_149a −0.327 / −0.002, and sw10_150a −0.487 / −0.078 (depth / phase).
 
 Both point estimates are below the Baseline median, consistent with onsets occurring at shallower and less-deepening pre-onset states in the matched sample. Neither passes the adjusted .05 rule. The intervals are not contained in the prespecified ±0.10 equivalence band, so the strong-null rule also fails. Control tag ranks vary in direction and are descriptive only. Verdict: **inconclusive**. This small, selectively matchable subset suggests a pre-onset difference but does not establish a selection artifact or rule one out.
 
