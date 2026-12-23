@@ -26,6 +26,6 @@ Call this human control positive only if observed partner-minus-own advantage is
 
 After plan clearance, write a standard-library parser and a separately written aggregate checker. Exact planned command: `python -I experiments/spatial_word_role.py --archive <private-path-to-hcrcmaptask.nxtformatv2-2.zip>`. Verify the archive digest before reading; a digest mismatch stops. The source has no audio in this archive. No source rows, words, names, locations or local paths may enter the public tree.
 
-## Dated rule clarification — 2026-12-23, before scoring
+## Dated rule clarification — 2026-12-23, after an exploratory implementation check
 
-Include target role in each shuffle stratum so giver→follower and follower→giver candidate words cannot exchange. Shuffle only strata with at least five opportunities, matching the primary move-stratum inclusion rule; smaller strata remain fixed and do not contribute to the group statistic. This makes the permutation preserve the role condition specified above.
+The first exploratory script used shuffle cells without target role and included opportunities from cells smaller than five in the group means. It therefore did not implement the planned comparison and its provisional output is not a result. The script was corrected before the scored replay: include target role in each shuffle stratum so giver→follower and follower→giver candidate words cannot exchange; shuffle only strata with at least five opportunities and exclude smaller cells from group means. The corrected replay is the planned result. Both versions and the discrepancy will be reported in the result note.
