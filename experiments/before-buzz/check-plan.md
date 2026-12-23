@@ -9,3 +9,7 @@ Three post hoc diagnostics, no refitting of the rule.
 1. The baseline's Norwegian error exceeded 54 m. Check holding B at the last depth and repeating B's last minute instead, on the same 78 opportunities, with and without the 5 m adjustment.
 2. Rotations can move a cue between different dives. Repeat nonzero rotations within each direction and same B block (≥480 s gap as in the forecast). Drop blocks with only one scorable opportunity from both sides of this diagnostic. Compute the weighted mean across retained triggers. Also keep just the first trigger of each B block to check concentration.
 3. A few matching clicks might qualify many buzzes by accident. Repeat the pre-buzz support check with eight matching gaps at the six wrong clocks on the 187. Report the fixed forecast gain among its own nominal cases passing eight gaps, by encounter. No support threshold or new hypothesis for this subset.
+
+### After the independent recount
+
+The 5 m update made repeating B's last minute worse on both dates. To see how much the particular 5 m choice matters, bound the gain of **any** constant nonnegative away adjustment to that simple forecast. With absolute loss, use the nonnegative part of the median of (repeat forecast minus actual) times the sign of A's relative depth. Compute separately within each encounter, with the outcomes visible. This is an optimistic bound on the nominal scored examples, never a validation score.
