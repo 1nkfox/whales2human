@@ -1,8 +1,10 @@
 """Recompute the main contrasts from public aggregates, without audio or third-party packages."""
 
 from pathlib import Path
-from itertools import product
-from math import prod, isclose
+from collections import Counter
+from fractions import Fraction
+from itertools import product, combinations_with_replacement
+from math import prod, isclose, factorial, lcm
 import csv
 import json
 
@@ -29,6 +31,64 @@ def bounds(clips):
     n, m = [total(clips, k) for k in ("min_n", "max_n")]
     assert 0 < n <= m and low <= high
     return low / (n if low < 0 else m), high / (m if high < 0 else n)
+
+
+def clip_bootstrap(clips, field="sum_gain", within_tag=False):
+    """Exact distribution of the ratio on resampled clips, conditional on fixed predictions."""
+    blocks = {}
+    sizes = []
+    gains = []
+    for i, r in enumerate(clips):
+        tag = r["record"].split("_")[0] if within_tag else "day"
+        blocks.setdefault(tag, []).append(i)
+        sizes.append(int(r["n"]))
+        gains.append(Fraction(str(r[field])))
+    if not sizes or min(sizes) <= 0:
+        raise ValueError("Empty clip or day")
+    # Convert each published decimal sum once. No rounding in CDF comparisons.
+    unit = lcm(*(d.denominator for d in gains))
+    numerators = [int(x * unit) for x in gains]
+
+    def draws(block):
+        for ids in combinations_with_replacement(block, len(block)):
+            # Distinct ordered samples represented by this sorted draw.
+            mass = factorial(len(block)) // prod(
+                factorial(k) for k in Counter(ids).values()
+            )
+            yield sum(numerators[i] for i in ids), sum(sizes[i] for i in ids), mass
+
+    values = []
+    for pick in product(*(draws(group) for group in blocks.values())):
+        x, n, w = zip(*pick)
+        values.append((Fraction(sum(x), sum(n) * unit), prod(w)))
+    values.sort()
+    count = prod(len(g) ** len(g) for g in blocks.values())
+    assert sum(w for value, w in values) == count
+    tail = sum(w for value, w in values if value <= 0)
+
+    def endpoint(r):
+        cumulative = 0
+        for value, w in values:
+            cumulative += w
+            if 40 * cumulative >= r * count:
+                return float(value)
+        raise AssertionError("Incomplete mass")
+
+    return dict(
+        low=endpoint(1),
+        high=endpoint(39),
+        nonpositive=tail,
+        draws=count,
+        fraction=tail / count,
+        compositions=len(values),
+    )
+
+
+def bootstrap_panel(clips):
+    return {
+        label: clip_bootstrap(clips, field)
+        for label, field in [("brier", "sum_gain"), ("nats", "sum_log_gain")]
+    }
 
 
 def check(root=HERE):
@@ -61,6 +121,21 @@ def check(root=HERE):
             day["starts"]
         )
         compare(all_gain / all_n, float(day["brier_gain"]))
+        compare(total(clips, "sum_log_gain") / all_n, float(day["log_gain"]))
+        intervals = bootstrap_panel(clips)
+        for key, value in intervals.items():
+            print(
+                f"{date}  {key} clip percentiles [{value['low']:+.8f}, {value['high']:+.8f}], fraction <=0 {value['fraction']:.6f}"
+            )
+            if date.endswith("23"):
+                assert value["low"] < 0 < value["high"]
+            else:
+                assert value["low"] > 0
+        if len({r["record"].split("_")[0] for r in clips}) > 1:
+            strat = clip_bootstrap(clips, within_tag=True)
+            print(
+                f"{date}  Brier within tags [{strat['low']:+.8f}, {strat['high']:+.8f}]"
+            )
         lo, hi = bounds(clips)
         assert lo > 0 if date.endswith("20") else hi < 0
         cap = total(clips, "max_exposed_error") / total(clips, "min_n")

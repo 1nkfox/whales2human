@@ -345,6 +345,43 @@ def generate(rows, lo, hi, kind):
     return records
 
 
+def independent_resampling(names, truths, before, after):
+    """Check fitted probabilities by counting ordered extensions, without factorial weights."""
+    # Keep each clip's log and squared loss difference paired with its tick count.
+    brier = (before - truths) ** 2 - (after - truths) ** 2
+    log = np.log(
+        np.where(truths == 1, after, 1 - after)
+        / np.where(truths == 1, before, 1 - before)
+    )
+    clips = []
+    for name in np.unique(names):
+        use = names == name
+        clips.append((int(use.sum()), math.fsum(brier[use]), math.fsum(log[use])))
+    m = len(clips)
+    counts = {(0,) * m: 1}
+    for _ in range(m):
+        extended = {}
+        for draw, number in counts.items():
+            for i in range(m):
+                v = draw[:i] + (draw[i] + 1,) + draw[i + 1 :]
+                extended[v] = extended.get(v, 0) + number
+        counts = extended
+    assert sum(counts.values()) == m**m
+    sums = np.array(list(counts)) @ np.asarray(clips)
+    weight = np.array(list(counts.values()), dtype=np.int64)
+    result = {}
+    for j, key in [(1, "brier"), (2, "nats")]:
+        gains = sums[:, j] / sums[:, 0]
+        order = np.argsort(gains)
+        cdf = weight[order].cumsum()
+        idx = np.searchsorted(40 * cdf, np.array([1, 39]) * m**m)
+        lo, hi = gains[order[idx]]
+        result[key] = dict(
+            low=float(lo), high=float(hi), nonpositive=int(weight[gains <= 0].sum())
+        )
+    return result
+
+
 def check_clock(root, out):
     import soundfile as sf
 
@@ -387,7 +424,14 @@ def check_clock(root, out):
         assert set(keys) == set(val) and len(keys) == len(val)
         assert np.array_equal(raw[truth], [val[k][1] for k in keys])
         assert np.allclose(raw[mat], [val[k][0] for k in keys], rtol=0, atol=1e-12)
-    X, Y, Z, ym = (raw[k] for k in ("train", "y", "test", "ym"))
+
+    # Build both matrices again from this reader's features, preserving row order.
+    def matrix(data, names, ticks):
+        state = [data[k] for k in zip(raw[names], raw[ticks])]
+        return np.asarray([v for v, _ in state]), np.asarray([y for _, y in state])
+
+    X, Y = matrix(source, "prior_tags", "prior_ticks")
+    Z, ym = matrix(test, "record", "ticks")
     latent = {}
     for model in ["may_before", "may_after"]:
         end = -1 if model == "may_before" else None
@@ -409,12 +453,19 @@ def check_clock(root, out):
     gain = (latent["may_before"] - ym) ** 2 - (latent["may_after"] - ym) ** 2
     per = {d: float(gain[raw["dates"] == d].mean()) for d in np.unique(raw["dates"])}
     assert per["2018-05-20"] > 0 > per["2018-05-23"]
+    boot = {}
+    for day in per:
+        ix = raw["dates"] == day
+        boot[day] = independent_resampling(
+            raw["record"][ix], ym[ix], latent["may_before"][ix], latent["may_after"][ix]
+        )
     return dict(
         older=len(source),
         may=len(test),
         clips=clips,
         checked_cuts=len(source) + len(test),
         brier=per,
+        bootstrap=boot,
         error=float(err),
     )
 

@@ -15,7 +15,8 @@ from joint import choices, worst
 from evaluate import classification
 from stress import interval_sets
 from wavecheck import align
-from clock import marks, stream, raw_cue, histories
+from clock import marks, stream, raw_cue, histories, due_flag
+from check_summary import clip_bootstrap
 from budget import ordered, sweep, prices
 from omissions import extremes
 from calibration import shrink
@@ -26,6 +27,59 @@ from blind import slices
 
 
 class Controls(unittest.TestCase):
+    def test_exact_symmetric_due(self):
+        # Synthetic values. 1.1, 2.6 and 4.6 need not have exact float representations.
+        prev, last = 11 * U // 10, 26 * U // 10
+        due = 2 * last - prev
+        for t in (due - U // 2, due, due + U // 2):
+            self.assertTrue(due_flag(prev, last, t))
+        for t in (due - U // 2 - 1, due + U // 2 + 1):
+            self.assertFalse(due_flag(prev, last, t))
+        self.assertTrue(due_flag(0, 8 * U, 16 * U))
+        self.assertFalse(due_flag(0, 8 * U + 1, 16 * U))
+        self.assertFalse(due_flag(0, 3 * U // 2 - 1, 3 * U))
+        self.assertFalse(due_flag(prev, last, due - U // 2, True))
+        self.assertTrue(due_flag(prev, last, due - U // 2 + 1, True))
+        self.assertTrue(due_flag(prev, last, due, True))
+        self.assertFalse(due_flag(prev, last, due + 1, True))
+
+    def test_click_count_only_from_latest_before_tick(self):
+        b = ([U, 3 * U], [(U, U + 3, 2 * U), (3 * U, 4 * U, 5 * U)])
+        self.assertAlmostEqual(histories(b, 4 * U)[12], np.log1p(1))
+        self.assertAlmostEqual(histories(b, 5 * U)[12], np.log1p(2))
+        self.assertAlmostEqual(histories(b, 5 * U + 1)[12], np.log1p(3))
+
+    def test_bootstrap_ordering_weight_and_ties(self):
+        # Two ordered mixed draws tie. Resampling multisets uniformly gives 2/3 instead of 3/4.
+        sample = [
+            dict(record="a_1", n=2, sum_gain=-1),
+            dict(record="b_1", n=3, sum_gain=1),
+        ]
+        out = clip_bootstrap(sample)
+        self.assertEqual(
+            (out["compositions"], out["draws"], out["nonpositive"]), (3, 4, 3)
+        )
+        self.assertEqual((out["low"], out["high"]), (-0.5, 1 / 3))
+        strat = clip_bootstrap(sample, within_tag=True)
+        self.assertEqual((strat["low"], strat["high"], strat["draws"]), (0, 0, 1))
+
+    def test_bootstrap_ratio_against_all_ordered_draws(self):
+        sample = [(1, -1), (12, 4), (15, 4), (20, 4)]
+        clips = [
+            dict(record=str(i), n=n, sum_gain=x) for i, (n, x) in enumerate(sample)
+        ]
+        values = sorted(
+            sum(d for n, d in s) / sum(n for n, d in s)
+            for s in product(sample, repeat=4)
+        )
+        dist = clip_bootstrap(clips)
+        self.assertEqual(dist["nonpositive"], 1)
+        self.assertEqual((dist["low"], dist["high"]), (values[6], values[249]))
+        self.assertGreater(dist["low"], 0)
+        self.assertLess(sum(x / n for n, x in sample), 0)
+        with self.assertRaises(ValueError):
+            clip_bootstrap([dict(record="a", n=0, sum_gain=1)])
+
     def test_current_start_never_contributes_to_own_history(self):
         rows = [(U, U + U // 10), (4 * U, 4 * U + U // 10), (7 * U,)]
 

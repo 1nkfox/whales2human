@@ -6,6 +6,7 @@ import json
 
 import numpy as np
 from scipy.special import expit
+from check_summary import bootstrap_panel, clip_bootstrap
 
 
 def report_day(records, ref, day, combine):
@@ -64,21 +65,22 @@ def report_day(records, ref, day, combine):
     inspected = 0
     for size in range(1, len(records)):
         worst = 1e9
-        count = 0
+        reversing = []
         for ix in itertools.combinations(range(len(records)), size):
             value = (gain - sum(records[q][3] for q in ix)) / (
                 ticks - sum(records[q][1] for q in ix)
             )
             inspected += 1
             if value * direction <= 0:
-                count += 1
+                reversing.append([records[q][0] for q in ix])
                 if value * direction < worst:
                     worst = value * direction
                     witness = [records[q][0] for q in ix]
-        if count and best is None:
+        if reversing and best is None:
             best = dict(
                 min_dropped=size,
-                at_minimum=count,
+                at_minimum=len(reversing),
+                all_minimal=reversing,
                 example=witness,
                 remaining_gain=worst * direction,
             )
@@ -152,6 +154,8 @@ def deletions(dest, per_clip, ref, combine):
     assert raw["ym"].size == 4756
     y = raw["ym"]
     gain = (expit(raw["may_before"]) - y) ** 2 - (expit(raw["may_after"]) - y) ** 2
+    base, full = raw["may_before"], raw["may_after"]
+    log_gain = np.logaddexp(0, base) - np.logaddexp(0, full) - y * (base - full)
     records = {}
     for name, scored in per_clip.items():
         ix = raw["record"] == name
@@ -166,6 +170,21 @@ def deletions(dest, per_clip, ref, combine):
     for day, recs in sorted(records.items()):
         r, clip = report_day(sorted(recs), ref, day, combine)
         assert abs(grid["may"]["by_date"][day]["brier"] - r["day_score"]) < 1e-11
+        for row in clip:
+            row["sum_log_gain"] = float(log_gain[raw["record"] == row["record"]].sum())
+        assert (
+            abs(
+                sum(s["sum_log_gain"] for s in clip) / r["n"]
+                - grid["may"]["by_date"][day]["nats"]
+            )
+            < 1e-11
+        )
+        r["bootstrap"] = bootstrap_panel(clip)
+        if len({s["record"].split("_")[0] for s in clip}) > 1:
+            r["tag_stratified"] = {
+                k: clip_bootstrap(clip, field, True)
+                for k, field in (("brier", "sum_gain"), ("nats", "sum_log_gain"))
+            }
         print(day, r, flush=True)
         reports[day] = r
         table.extend(clip)

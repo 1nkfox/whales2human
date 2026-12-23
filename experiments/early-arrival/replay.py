@@ -160,6 +160,37 @@ def export_tables(r, tmp, out):
         shutil.copyfile(tmp / name, out / name)
 
 
+def review_checks(root, results):
+    """Cross-check the short route and the second fit on the same primary labels."""
+    from primary import scores
+
+    short = scores(root)
+
+    def check_pair(a, b):
+        for key in ("n", "events", "brier", "nats"):
+            compare(a[key], b[key])
+
+    for cue, panels in short.items():
+        for name, a in panels.items():
+            b = results["clock"][cue][name]
+            for v, w in ((a, b), (a["ready_vs_history"], b["ready_vs_history"])):
+                check_pair(v, w)
+                assert set(v["by_date"]) == set(w["by_date"])
+                for day, entry in v["by_date"].items():
+                    check_pair(entry, w["by_date"][day])
+    for day, d in results["independent"]["grid"]["bootstrap"].items():
+        for metric, other in d.items():
+            ref = results["influence"][day]["bootstrap"][metric]
+            assert ref["nonpositive"] == other["nonpositive"]
+            for bound in ("low", "high"):
+                assert abs(ref[bound] - other[bound]) < 1e-8
+    alt = scores(root, forward=True)["20"]
+    results["forward-only"] = {
+        day: {k: entry[k] for k in ("n", "events", "brier", "nats")}
+        for day, entry in alt["may"]["by_date"].items()
+    }
+
+
 def run(root, out, alt, lean):
     if not __debug__:
         raise RuntimeError("Enable assertions")
@@ -277,6 +308,8 @@ def run(root, out, alt, lean):
             assert b"sorryAx" not in ax
             (out / "axioms.txt").write_bytes(ax)
         r = {f.stem: json.loads(f.read_text()) for f in sorted(tmp.glob("*.json"))}
+        review_checks(root, r)
+        receipt["steps"].append("review-checks")
         receipt["fixed_fields"] = verify(r)
         export_tables(r, tmp, out)
         for k, v in safe_results(r).items():

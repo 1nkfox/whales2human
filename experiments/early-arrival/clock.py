@@ -20,7 +20,37 @@ STEP = U // 5
 CONDITIONS = ["0", "20", "100", "300", "shift"]
 
 
-def histories(b, t):
+# Last index j admitting the entire [j/5,(j+1)/5) target. This lets the
+# label-only replay omit audio. The full replay checks every index on the FLAC.
+LAST_TICK = {
+    "sw140a_Coda_15": 844,
+    "sw140a_Coda_16": 711,
+    "sw140a_Coda_2": 689,
+    "sw140a_Coda_3": 277,
+    "sw140b_Coda_11": 639,
+    "sw140b_Coda_12": 588,
+    "sw140b_Coda_13": 341,
+    "sw140b_Coda_14": 329,
+    "sw140b_Coda_25": 800,
+    "sw143a_Coda_1": 148,
+    "sw143a_Coda_2": 1004,
+    "sw143a_Coda_3": 605,
+    "sw143a_Coda_4": 219,
+    "sw143a_Coda_5": 352,
+    "sw143a_Coda_6": 552,
+    "sw143a_Coda_7": 1048,
+    "sw143a_Coda_9": 811,
+}
+
+
+def due_flag(previous, latest, t, forward=False):
+    period = latest - previous
+    delta = latest + period - t
+    inside = 0 <= delta < U // 2 if forward else abs(delta) <= U // 2
+    return 3 * U // 2 <= period <= 8 * U and inside
+
+
+def histories(b, t, forward=False):
     on, rows = b
     end = bisect_left(on, t)
     if not end or not U <= t - on[end - 1] <= 8 * U:
@@ -28,10 +58,7 @@ def histories(b, t):
     age = (t - on[end - 1]) / U
     ts = rows[end - 1]
     k = bisect_left(ts, t)
-    due = False
-    if end >= 2:
-        width = on[end - 1] - on[end - 2]
-        due = 3 * U // 2 <= width <= 8 * U and abs(t - on[end - 1] - width) <= U // 2
+    due = end >= 2 and due_flag(on[end - 2], on[end - 1], t, forward)
     return [
         1.0,
         math.log(age),
@@ -78,7 +105,7 @@ def raw_cue(raw, bt, t):
     return [math.log1p(len(active) - old), math.log1p(old), math.log(cutoff), alarm]
 
 
-def one_record(b, a, lo, hi, date, name, raw=None):
+def one_record(b, a, lo, hi, date, name, raw=None, *, forward=False):
     b = sorted(b, key=lambda x: x[0])
     a = sorted(a, key=lambda x: x[0])
     bon = [r[0] for r in b]
@@ -92,7 +119,7 @@ def one_record(b, a, lo, hi, date, name, raw=None):
     out = []
     for idx in sorted(times):
         t = idx * STEP
-        h = histories((bon, b), t)
+        h = histories((bon, b), t, forward)
         if h is None:
             continue
         cues = [marks((aon, a), t, d) for d in [0, 20, 100, 300]]
@@ -136,7 +163,7 @@ def tag_state(root, tag, times):
     return np.column_stack(vals)
 
 
-def table(root, period):
+def table(root, period, *, labels_only=False, forward=False):
     data = []
     state = []
     if period == "s19":
@@ -167,10 +194,11 @@ def table(root, period):
                 for k in [1, 0]
             ]
             lo, hi = wear[tag]
-            found = one_record(b, a, lo * U, hi * U, dates[tag], tag)
+            found = one_record(b, a, lo * U, hi * U, dates[tag], tag, forward=forward)
             if found:
                 data.extend(found)
-                state.extend(tag_state(root, tag, [r[0] for r in found]))
+                if not labels_only:
+                    state.extend(tag_state(root, tag, [r[0] for r in found]))
     else:
         meta = manifest("may-audio.sha256")
         for sheet in sorted(sheets(root), key=lambda s: s["stem"]):
@@ -179,9 +207,17 @@ def table(root, period):
                 r["focal"] not in (0, 1) for r in sheet["rows"]
             ):
                 continue
-            fs, x = decode(
-                checked(root / "S04" / (stem + ".flac"), meta["S04/" + stem + ".flac"])
-            )
+            sound = None
+            stop = LAST_TICK[stem] * STEP
+            if not labels_only:
+                fs, x = decode(
+                    checked(
+                        root / "S04" / (stem + ".flac"), meta["S04/" + stem + ".flac"]
+                    )
+                )
+                assert fs == 60000 and len(x) // 12000 - 1 == LAST_TICK[stem]
+                stop = len(x) * U // fs - STEP
+                sound = stream(x, fs)
             b, a = [
                 [
                     prefix(sorted(r["times"]))
@@ -195,13 +231,16 @@ def table(root, period):
                     b,
                     a,
                     3 * U,
-                    len(x) * U // fs - STEP,
+                    stop,
                     sheet["date"],
                     stem,
-                    stream(x, fs),
+                    sound,
+                    forward=forward,
                 )
             )
     idx, day, name, h, c, y, r = map(np.asarray, zip(*data))
+    if period != "s19":
+        assert set(name) == set(LAST_TICK)
     return dict(idx=idx, day=day, name=name, h=h, c=c, y=y, r=r, m=np.asarray(state))
 
 
@@ -249,7 +288,7 @@ def predict(x, y, folds):
     return lp
 
 
-def paired(y, days, base, full, signal):
+def paired(y, days, base, full, signal, label="E"):
     risk = expit(base)
     updated = expit(full)
     db = (risk - y) ** 2 - (updated - y) ** 2
@@ -260,8 +299,7 @@ def paired(y, days, base, full, signal):
         report[d] = dict(
             n=int(m.sum()),
             events=int(sum(y[m])),
-            E=int(sum(signal[m])),
-            E_hits=int(sum(y[m] * signal[m])),
+            **{label: int(sum(signal[m])), label + "_hits": int(sum(y[m] * signal[m]))},
             brier=db[m].mean(),
             nats=dl[m].mean(),
         )
@@ -278,6 +316,14 @@ def paired(y, days, base, full, signal):
         equal_brier=np.mean([v["brier"] for v in report.values()]),
         equal_nats=np.mean([v["nats"] for v in report.values()]),
     )
+
+
+def contrasts(y, days, logits, cues):
+    history, ready, full = logits
+    result = paired(y, days, ready, full, cues[:, 1])
+    result["all_vs_history"] = paired(y, days, history, full, cues[:, 1])
+    result["ready_vs_history"] = paired(y, days, history, ready, cues[:, 0], "G")
+    return result
 
 
 def run(root, out):
@@ -302,16 +348,11 @@ def run(root, out):
         ]:
             z = np.column_stack([x, a])[use]
             preds = [predict(z[:, :j], y[use], flags[use]) for j in [-2, -1, None]]
-            sub = paired(y[use], d[use], preds[1], preds[2], a[use, 1])
-            sub["all_vs_history"] = paired(
-                y[use], d[use], preds[0], preds[2], a[use, 1]
-            )
-            section[name] = sub
+            section[name] = contrasts(y[use], d[use], preds, a[use])
         z1 = np.column_stack([large["h"], a])
         z2 = np.column_stack([may["h"], ma])
         held = [z2[:, :j] @ fit(z1[:, :j], y) for j in [-2, -1, None]]
-        section["may"] = paired(ym, days, held[1], held[2], ma[:, 1])
-        section["may"]["all_vs_history"] = paired(ym, days, held[0], held[2], ma[:, 1])
+        section["may"] = contrasts(ym, days, held, ma)
         if k == "20":
             np.savez(
                 out / "clock-private.npz",
