@@ -63,15 +63,15 @@ def union_length(intervals):
     return total + b - a
 
 
-def overlap_fraction(original, shifted, ctx):
+def overlap_fraction(shifted, ctx, flagged):
     total_overlap = total_shifted = 0
     for tag in sorted(ctx):
         for lo, hi, members in ctx[tag]["clusters"]:
             a = [(max(lo, r["start"]), min(hi, r["start"] + JC.CUE))
-                 for r in members if r["focal"] == 1]
+                 for r in members if r["focal"] == 1 and r["line"] not in flagged]
             b = [(max(lo, r["start"] + shifted[tag][r["line"]]),
                   min(hi, r["start"] + shifted[tag][r["line"]] + JC.CUE))
-                 for r in members if r["focal"] == 1]
+                 for r in members if r["focal"] == 1 and r["line"] not in flagged]
             la, lb = union_length(a), union_length(b)
             both = union_length(a + b)
             # Inclusion-exclusion: |A ∩ B| = |A| + |B| - |A ∪ B|.
@@ -93,6 +93,7 @@ def analyze(root, R=JC.ROTATIONS, private_edges=None):
     obs = matching_size(obs_edges)
     z_obs = sum(bool(es) for es in obs_edges.values())
     degree = Counter(len(es) for es in obs_edges.values())
+    cue_use = Counter(cue for es in obs_edges.values() for cue in es)
     shifts = JC.rotation_shifts(ctx, R)
     rotated, contaminated, overlap, rotation_edges = [], [], [], []
     for shift in shifts:
@@ -103,7 +104,7 @@ def analyze(root, R=JC.ROTATIONS, private_edges=None):
         rotated.append(matching_size(edges))
         pos = {eid for eid, es in edges.items() if es}
         contaminated.append(sum(bool(obs_edges[eid]) for eid in pos) / len(pos) if pos else 0.0)
-        overlap.append(overlap_fraction(original_cues, shift, ctx))
+        overlap.append(overlap_fraction(shift, ctx, flagged))
 
     mean = statistics.fmean(rotated)
     p = (1 + sum(x >= obs for x in rotated)) / (R + 1)
@@ -118,6 +119,7 @@ def analyze(root, R=JC.ROTATIONS, private_edges=None):
         binary_rot.append(n)
     print(f"candidates={sum(r['focal'] == 0 for r in rows)} intervals={len(ivs)} events={len(events)}")
     print(f"observed_binary={z_obs} observed_one_to_one={obs} edges_degree={dict(sorted(degree.items()))}")
+    print(f"positive_cue_row_use={dict(sorted(Counter(cue_use.values()).items()))}")
     print(f"rotation_one_to_one_mean={mean:.6f} p_upper={p:.6f} q95={sorted(rotated)[int(.95*(R-1))]}")
     print(f"rotation_binary_mean={statistics.fmean(binary_rot):.6f} q95={sorted(binary_rot)[int(.95*(R-1))]}")
     print(f"control_endpoint_contamination_mean={statistics.fmean(contaminated):.6f} max={max(contaminated):.6f}")

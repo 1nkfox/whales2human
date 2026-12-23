@@ -36789,15 +36789,20 @@ python3 -I experiments/join_cycle_opportunity_cap.py "$D" --private-edges "$D/ca
 python3 -I experiments/join_cycle_opportunity_cap_check.py "$D/cap-edges.json"
 ```
 
-Expect 275 binary cue-positive events, 270 one-to-one cue/event matches,
-rotation mean 147.905812 and add-one upper-tail `p = 0.002000` across 499
-original seeded within-cluster rotations. The checker uses a separate Hopcroft–Karp
-implementation and must reproduce all three values. Rotated positive event
-endpoints overlap actual cue windows on average 25.9%; report that limitation
-without filtering rotations. Public code and results contain aggregate counts
-only, per coordinator instruction; no source row, tag or date identifiers are
-printed. The frozen plan's requested date/tag breakdown was withheld without
-changing eligibility or scoring.
+Expect 275 cue-positive events: 265 cue rows link once and 5 link twice, so
+the one-to-one cap is exactly `275 − 5 = 270` and barely binds. The rotation
+mean is 147.905812. The nominal add-one `p = 0.002000` is descriptive only:
+25.9% of rotation-positive endpoints also fall in actual cue windows on
+average, crossing the frozen 10% contamination trigger. The corrected cue
+union overlap is computed per rotation as pooled intersection duration divided
+by pooled shifted-union duration across clusters; cue windows are unflagged
+and clipped to each cluster's support. Mean across rotations is 14.0243%,
+maximum 18.3357%. The checker uses a separate Hopcroft–Karp implementation
+and reproduces the observed cap and every one of the 499 rotation counts.
+Public code and results contain aggregate counts only, per coordinator
+instruction; no source row, tag or date identifiers are printed. The frozen
+plan's requested date/tag breakdown was withheld without changing eligibility
+or scoring.
 
 ## In step through the last round
 
