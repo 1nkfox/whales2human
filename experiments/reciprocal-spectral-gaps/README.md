@@ -29,9 +29,9 @@ This is exploratory reuse of Gašper Beguš's [S03](../../SOURCES.md#s03-galapag
 
 Download the pinned CSV from the [S03 source record](../../SOURCES.md#s03-galapagos-codas) and put it in the repository root under its original filename, outside any commit. Python 3.11+ standard library is sufficient. Both programs check the input digest.
 
-\`\`\`sh
+```sh
 python -I -X utf8 experiments/reciprocal-spectral-gaps/score.py codasp.galapagos.20260423.csv
 python -I -X utf8 experiments/reciprocal-spectral-gaps/check.py codasp.galapagos.20260423.csv
-\`\`\`
+```
 
-Expect \`decision: unsupported\`, \`C = +0.089973109\` and a sign tail of \`439292/4194304\`. The independent program rereads the CSV, uses Decimal logarithms and weights mirrored slots directly, and counts the date sign assignments by a separate bounded enumeration. It agrees on coda membership, nonpositive cases, ties, date means and date-omission extremes. Add \`--details\` to the scorer for local CSV line locators, including every excluded or nonpositive row. No rule changed after scoring.
+Expect `decision: unsupported`, `C = +0.089973109` and a sign tail of `439292/4194304`. The independent program rereads the CSV, uses Decimal logarithms and weights mirrored slots directly, and counts the date sign assignments by a separate bounded enumeration. It agrees on coda membership, nonpositive cases, ties, date means and date-omission extremes. Add `--details` to the scorer for local CSV line locators, including every excluded or nonpositive row. No rule changed after scoring.
