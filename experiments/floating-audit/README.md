@@ -47,6 +47,10 @@ The 806 published commands that read S06 at `4ba6d7d26`, each as it is and with 
 | `pressure-tempo`, own calls | slope +.025, p .60 | −.002, p .98 |
 | `dive-in-step` | +.410 and −.050 | +.416 and −.026 |
 
+## Are the moments right?
+
+The click table [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) gives a check that does not use depth or posture. Its teams marked the wearer's own clicks by ear and eye. On nine of the sixteen tags the marks stop between 4 and 64 s after the moment, each time out of a hunt with 830 to 1,100 clicks in ten minutes. On a tenth they stop 70 s before it. No tag has marks later than 64 s after it ([last_clicks.py](last_clicks.py), [output](last-clicks.txt), added after the audit). So the moments hold to about a minute, and the click table does not go on after the tag had come off. **One thing to mind there:** the last hunt of such a record ends with the tag and not with the whale.
+
 ## Against the plan
 
 - **Forecast:** at least a quarter of the programs differ (31%), at most five verdicts change (one). Both held.
