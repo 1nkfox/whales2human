@@ -39889,7 +39889,7 @@ margin. None keeps A on stretch 33. With A there expect 20.008312 →
 
 ## T-1376 · Pressure-defined adjacent-dive depth
 
-[T-1376 pressure comparison](../theories/failed/s06-depth-carryover.md) · [Frozen plan](s06-depth-carryover-plan.md). The exploratory S06 v2 comparison uses only `p` and `fs` from the 22 files named and pinned in [inputs.sha256](inputs.sha256). Put those exact files in `$D/S06`. Python 3.11+, NumPy and SciPy are required.
+[T-1376 pressure comparison](../theories/current/s06-depth-carryover.md) · [Frozen plan](s06-depth-carryover-plan.md). The exploratory S06 v2 comparison uses only `p` and `fs` from the 22 files named and pinned in [inputs.sha256](inputs.sha256). Put those exact files in `$D/S06`. Python 3.11+, NumPy and SciPy are required.
 
 ```sh
 python3 -I experiments/s06_depth_carryover.py "$D/S06" --details

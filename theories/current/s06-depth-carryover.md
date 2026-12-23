@@ -1,6 +1,6 @@
 # T-1376 · Pressure-defined dives resemble the previous dive before a trend is removed
 
-2026-12-23 · @SeiOkami with Codex · [#2074](https://github.com/DenisSergeevitch/whales2human/pull/2074) · [plan](../experiments/s06-depth-carryover-plan.md)
+2026-12-23 · @SeiOkami with Codex · [#2074](https://github.com/DenisSergeevitch/whales2human/pull/2074) · [plan](../../experiments/s06-depth-carryover-plan.md)
 
 **The planned adjacent-depth association appears, but not after taking out a straight trend through each tag's dive sequence.** In 13 nominal date groups, the mean adjacent-rank product was +0.0562. Randomly reordering the same dive ranks within each deployment averaged −0.1975; 21/4,999 shuffled scores were at least as large (p = .0044). After removing a linear rank trend per deployment, the statistic was −0.3378 versus a shuffled mean of −0.1788 (p = .9788). So this pressure analysis does not separate short-term dive-to-dive carryover from slow changes during a deployment.
 
@@ -41,4 +41,4 @@ python3 -I experiments/s06_depth_carryover.py "$D/S06" --details
 python3 -I experiments/s06_depth_carryover_check.py "$D/S06" --details
 ```
 
-Both programs verify all 22 hashes and recover 13 date codes, 19 eligible deployments, 120 scored dives, the same per-date scores and the primary null (21/4,999; p = .0044). The second program independently reconstructs boundaries with a direct rolling-median implementation. No source traces or source rows are redistributed. S06 v2 is Jacobs et al. (2024), CC BY 4.0; see [SOURCES.md](../SOURCES.md#s06-depth-and-posture).
+Both programs verify all 22 hashes and recover 13 date codes, 19 eligible deployments, 120 scored dives, the same per-date scores and the primary null (21/4,999; p = .0044). The second program independently reconstructs boundaries with a direct rolling-median implementation. No source traces or source rows are redistributed. S06 v2 is Jacobs et al. (2024), CC BY 4.0; see [SOURCES.md](../../SOURCES.md#s06-depth-and-posture).
