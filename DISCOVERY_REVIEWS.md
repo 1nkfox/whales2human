@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#1913](https://github.com/DenisSergeevitch/whales2human/pull/1913) by @SeiOkami. No translation discovery changed. The [T-1090 one-to-one audit](theories/failed/distant-groups.md#one-to-one-event-audit-1913) qualifies the prior all-pairs negative: the selected 12 C-after-D pairs remain distinct and occur in five components; the scan-aware matching p is 0.0266. They are one encounter and do not identify a listener or establish hearing or response. The README discovery table and progress bar are unchanged.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -171,6 +169,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1607](https://github.com/DenisSergeevitch/whales2human/pull/1607). No discovery changed and the progress bar is unchanged. [The last call of an exchange](theories/failed/last-word.md) is not slower and not of another type than other late calls.*
 
 *Reviewed 2026-12-22 in [#1609](https://github.com/DenisSergeevitch/whales2human/pull/1609). No discovery changed and the progress bar is unchanged. [Wind](theories/failed/wind.md) showed no link with clicks, length or repeats of calls on 379 dates.*
+
+*Reviewed 2026-12-23 in [#1913](https://github.com/DenisSergeevitch/whales2human/pull/1913) by @SeiOkami. No translation discovery changed. The [T-1090 one-to-one audit](theories/failed/distant-groups.md#one-to-one-event-audit-1913) qualifies the prior all-pairs negative: the selected 12 C-after-D pairs remain distinct and occur in five components; the scan-aware matching p is 0.0266. They are one encounter and do not identify a listener or establish hearing or response. The README discovery table and progress bar are unchanged.*
 
 2026-12-23 · @weals-theater · [#1891](https://github.com/DenisSergeevitch/whales2human/pull/1891) · No discovery changed. [A shortening opening raised error for the next four seconds of movement on every date](theories/failed/motion-axis.md). The prediction failed on reused data.
 
