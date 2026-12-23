@@ -178,6 +178,23 @@ def summarize(rows):
     return [*groups,float(np.mean(groups))]
 
 
+def direct(z):
+    # Independent order, direct centroid residuals, no labels.
+    v = spectrum(z)
+    residual = []
+    for g in splits:
+        def loss(u):
+            return ((u-u.mean(axis=0))**2).sum()
+        residual.append(loss(v[g])+loss(v[~g]))
+    result = {}
+    for equal in (True,False):
+        best = min(r for r,k in zip(residual,sizes) if not equal or k==4)
+        result[equal] = [g for g,r,k in zip(splits,residual,sizes)
+                         if (not equal or k==4) and r<=best+1e-10]
+    return result
+
+
+check_rng = np.random.default_rng(1472)
 rng = np.random.default_rng(2161)
 records = []
 for panel in ("Remote","S04"):
@@ -186,6 +203,12 @@ for panel in ("Remote","S04"):
         out = evaluate([z[p] for z in cuts],t[p],(p%4)<2)
         rev = evaluate([z[p[::-1]] for z in cuts],t[p[::-1]],(p[::-1]%4)<2)
         assert out==rev
+        q = check_rng.permutation(8)
+        picked = direct(cuts[0][q])
+        for equal,masks in picked.items():
+            truth = (q%4)<2
+            accuracy = [max(np.mean(g==truth),np.mean(g!=truth)) for g in masks]
+            assert out["spectrum",equal][:3]==(np.mean(np.array(accuracy)==1),np.mean(accuracy),len(masks))
         for (method,equal),values in out.items():
             records.append(dict(**info,method=method,equal=int(equal),
                                 **dict(zip(("exact","marks","ties","one","two","three","four"),values))))
@@ -212,3 +235,16 @@ for panel in ("Remote","S04"):
                     for name in sorted(set(r[attr] for r in rows)):
                         subset = [r for r in rows if r[attr]!=name]
                         print("drop",attr,name,*np.round(summarize(subset),6))
+
+print("paired primary and first per file diagnostic")
+for panel in ("Remote","S04"):
+    for equal in (1,0):
+        pool = [r for r in records if r["panel"]==panel and not r["clipped"] and r["equal"]==equal]
+        a,b = [[r for r in pool if r["method"]==m] for m in ("spectrum","level")]
+        first = {}
+        for r in a:
+            first.setdefault(r["stem"],r)
+        for rev in (1,0):
+            delta = [r["exact"]-s["exact"] for r,s in zip(a,b) if r["reversed"]==rev]
+            print(panel,equal,rev,"wins losses",sum(v>0 for v in delta),sum(v<0 for v in delta))
+        print("first",len(first),*np.round(summarize(list(first.values())),5))
