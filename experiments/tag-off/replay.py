@@ -2,8 +2,8 @@
 
 Usage: python3 -I experiments/tag-off/replay.py [--uncut] PROGRAM.py ARGUMENTS OF THE PROGRAM
 
-Six tags of S06 came off in the middle of a dive and floated up from 140 to 600 m over 10 to 40 minutes. The depth looks
-like a whale on its way up. The moments (s) are those of T-298. Tag records and rows of S19A after them are left out.
+Sixteen tags of S06 came off in the middle of a dive and floated up from 140 to 610 m over 6 to 45 minutes. The depth looks
+like a whale on its way up. Tag records and rows of S19A after these moments (s) are left out.
 The program itself is not changed.
 """
 import pathlib
@@ -14,7 +14,8 @@ import sys
 import pandas as pd
 import scipy.io
 
-OFF = {"106a": 30625, "114b": 23360, "119a": 33440, "061b": 26800, "078a": 35570, "085a": 34230}
+OFF = {"106a": 30625, "114b": 23360, "119a": 33440, "061b": 26800, "078a": 35570, "085a": 34230,  # T-298
+       "106b": 32120, "119b": 31580, "090b": 32480, "090c": 30140, "091a": 31520, "091b": 29540, "097a": 23060, "100b": 33920, "133a": 22280, "061c": 21860}  # find.py, 100 s before the first still minute
 loadmat, read_csv = scipy.io.loadmat, pd.read_csv
 
 

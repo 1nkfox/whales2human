@@ -1,23 +1,37 @@
-# Six tags that came off at depth look like whales on their way up
+# Sixteen tags that came off at depth look like whales on their way up
 
 [Correction in T-1493](../../theories/current/woken.md) · [#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953) · made after all scores
 
-Six tag records of [S06](../../SOURCES.md#s06-depth-and-posture) run on after the tag had left the whale 140 to 610 m deep. The tag then floated up for 6 to 45 minutes at 0.23 to 0.28 m/s with a fixed posture. In the depth alone this passes for a slow ascent. The moments below were used first in [T-298](../../theories/failed/other-count.md). I looked at each: from there on the axes stand still and the jitter falls, up to ninefold. [Saved output](results/cut.txt)
+Sixteen of the 27 tag records of [S06](../../SOURCES.md#s06-depth-and-posture) run on after the tag had left the whale 130 to 610 m deep. The tag then floated up for 7 to 45 minutes at 0.22 to 0.29 m/s with a fixed posture. In the depth alone this passes for a slow ascent. Six of the moments were used before, in [T-298](../../theories/failed/other-count.md). `find.py` finds these six and ten more. It looks for at least four minutes in a row, below 10 m, in which the posture stands still while the tag rises ([output](results/find.txt)).
 
-| Tag | Came off, s | Own calls in S19A after it |
-| --- | ---: | ---: |
-| sw14_106a | 30,625 | **25 of 50** |
-| sw14_114b | 23,360 | 0 of 28 |
-| sw14_119a | 33,440 | 0 of 59 |
-| sw15_061b | 26,800 | 0 of 407 |
-| sw15_078a | 35,570 | 0 of 70 |
-| sw15_085a | 34,230 | 0 of 199 |
+For the ten the time is 100 s before the first still minute, since the six of T-298 lie 30 to 100 s before it.
 
-So for calls only sw14_106a matters. For depth, posture and quiet moments all six do.
+| Tag | Off the whale from, s | Known from | Own calls in S19A after it |
+| --- | ---: | --- | ---: |
+| sw14_106a | 30,625 | T-298 | **25 of 50** |
+| sw14_114b | 23,360 | T-298 | 0 of 28 |
+| sw14_119a | 33,440 | T-298 | 0 of 59 |
+| sw15_061b | 26,800 | T-298 | 0 of 407 |
+| sw15_078a | 35,570 | T-298 | 0 of 70 |
+| sw15_085a | 34,230 | T-298 | 0 of 199 |
+| sw14_106b | 32,120 | find.py | 0 of 35 |
+| sw14_119b | 31,580 | find.py | 0 of 54 |
+| sw15_090b | 32,480 | find.py | 0 of 40 |
+| sw15_090c | 30,140 | find.py | not in S19A |
+| sw15_091a | 31,520 | find.py | 0 of 56 |
+| sw15_091b | 29,540 | find.py | 0 of 54 |
+| sw15_097a | 23,060 | find.py | 0 of 15 |
+| sw15_100b | 33,920 | find.py | 0 of 55 |
+| sw16_133a | 22,280 | find.py | 0 of 31 |
+| sw15_061c | 21,860 | find.py | not in S19A |
+
+`find.py` also marks sw16_133b from 16,380 to 16,740 s. That record goes down to 291 m again afterwards, so it is not cut. No sign was found on the other ten records, which can mean that the tag came off near the surface.
+
+So for calls only sw14_106a matters. For depth, posture and quiet moments all sixteen do.
 
 ## Does it change my earlier results?
 
-`replay.py` cuts the six records and the call table at these moments and runs a program unchanged.
+`replay.py` cuts the sixteen records and the call table at these moments and runs a program unchanged.
 
 | Result | As published | Cut |
 | --- | --- | --- |
@@ -25,17 +39,19 @@ So for calls only sw14_106a matters. For depth, posture and quiet moments all si
 | Silent listener ([T-1493](../../theories/current/woken.md)) | +6.3, p .20, 34 starts | +8.0, p .11, 33 starts |
 | Depth change before the call of another, surface included ([T-1487](../../theories/current/deaf-surface.md), first plan) | +17.6, p .0001 | +18.1, p .0001 |
 | Calls lost at the surface ([T-1487](../../theories/current/deaf-surface.md), second plan) | +40 points, p .0002 | +39 points, p .0002 |
-| Rolling onto the back by the left ([T-1838](../../theories/current/left-roll.md)) | 62.3%, 16 of 18, 1,769 rolls | the same, no roll falls after the tag came off |
+| Rolling onto the back by the left ([T-1838](../../theories/current/left-roll.md)) | 62.3%, 16 of 18, 1,769 rolls | 62.3%, 16 of 18, 1,768 rolls. By dates 13 of 14, as before |
 | Beat of resting whales ([T-1773](../../theories/current/sleeping-heart.md)), planned tests | 28 of 28 | the same output, line for line |
-| Side and swing of the nose ([#1993](https://github.com/DenisSergeevitch/whales2human/pull/1993), open) | up and down ×0.84, one-sided p .0496 | ×0.85, p .0499 |
-| Turning and speed ([#1990](https://github.com/DenisSergeevitch/whales2human/pull/1990), open) | on the gap −0.43 | −0.44 |
-| Clicks of rolled whales ([#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908), open) | gap when rolled −2.70%, p by dates .0067 | −2.71%, p .0065 |
+| Side and swing of the nose ([#1993](https://github.com/DenisSergeevitch/whales2human/pull/1993), open) | sideways ×1.29, p .0001. Up and down ×0.84, one-sided p .0496 | ×1.28, p .0001. **×0.85, p .056** |
+| Turning and speed ([#1990](https://github.com/DenisSergeevitch/whales2human/pull/1990), open) | on the gap −0.43 | −0.43 |
+| Clicks of rolled whales ([#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908), open) | gap when rolled −2.70%, p by dates .0067 | −2.74%, p .0068 |
 
-**No verdict changes.** The third row was already explained by the surface on its page. The seventh stands close to its limit with and without the cut.
+**No main verdict changes.** One side result does: that a whale on its side swings the nose less up and down no longer passes 5% in the first program. In the second program of #1993 nothing changes (p .014), since it never used these stretches. The third row was already explained by the surface on its page.
+
+*A first version of this page knew six tags and said that no roll falls after them. With sixteen, one of 1,769 does.*
 
 ```sh
 python3 -I experiments/tag-off/replay.py PROGRAM.py ARGUMENTS          # with the cut
 python3 -I experiments/tag-off/replay.py --uncut PROGRAM.py ARGUMENTS  # for comparison
 ```
 
-It works for programs that read tags with `scipy.io.loadmat` and S19A with `pandas.read_csv`. A program that reads S19A with `csv` needs its own cut. It knows six tags. I have not searched the other records for the same thing, and I have not checked the pages of others.
+It works for programs that read tags with `scipy.io.loadmat` and S19A with `pandas.read_csv`. A program that reads S19A with `csv` needs its own cut. I have not checked the pages of others.
