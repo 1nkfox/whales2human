@@ -2,7 +2,7 @@
 
 **No common side is shown.** Sperm whales rest upright and turn slowly, 7 degrees a minute in the median. The mean turn over eight tags is −0.7 degrees a minute, four tags go one way and four the other (p = .80). Counted by tags, a steady turn of 10 degrees a minute would have been found in 89% of made-up sets, one of 5 in 21%. The eight tags are only five whales, and five cannot reach p < .05 in this exact test at all.
 
-2026-12-23 · exploratory, no side found · @boris-timofeenko · [#1900](https://github.com/DenisSergeevitch/whales2human/pull/1900) · follows [T-1784](sleepers-face.md) · [Plan](../../experiments/sleep-spin/plan.md) in [e4bccb0](https://github.com/boris-timofeenko/whales2human/commit/e4bccb04811a9ea7dde846a0aac4f2027b874a93), but the signs had been listed before, see Limits · [Output](../../experiments/sleep-spin/results/)
+2026-12-23 · exploratory, no common side shown · @boris-timofeenko · [#1900](https://github.com/DenisSergeevitch/whales2human/pull/1900) · follows [T-1784](sleepers-face.md) · [Plan](../../experiments/sleep-spin/plan.md) in [e4bccb0](https://github.com/boris-timofeenko/whales2human/commit/e4bccb04811a9ea7dde846a0aac4f2027b874a93), but the signs had been listed before, see Limits · [Output](../../experiments/sleep-spin/results/)
 
 ## Why ask
 
@@ -41,4 +41,4 @@ The turn does not go with the speed of sinking or rising (r = .18) nor with the 
 
 ## Credit
 
-Tag records: [S06](../../SOURCES.md#s06-depth-and-posture), with the Dominica Sperm Whale Project. An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
+Tag records: [S06](../../SOURCES.md#s06-depth-and-posture), with the Dominica Sperm Whale Project. Names of the whales: [S19A](../../SOURCES.md#s19a-retagged-deployment). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
