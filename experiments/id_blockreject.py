@@ -58,7 +58,7 @@ def equal_count(score,count):
     return (score>cut)+(score==cut)*((count-sum(score>cut))/sum(score==cut))
 
 
-def trials(features,x,panel):
+def trials(features,x,panel,winner=False):
     day = np.array([r['day'] for r in features])
     y = np.array([r['label'] for r in features])
     use = np.array([panel=='all' or r['clean']=='1' for r in features])
@@ -76,7 +76,7 @@ def trials(features,x,panel):
                 keep = train & (day!=r)
                 assert set(y[keep])==set(y[train])
                 opt,prob = classify(x,y,keep,test)
-                for j in np.flatnonzero((score>=.9)&((pred!=opt)|(prob<.9))):
+                for j in np.flatnonzero((score>=.9)&((pred!=opt)|((prob<.9) & (not winner)))):
                     changes[j].append(r)
             valid = (score>=.9)&np.array([not v for v in changes])
             control = equal_count(score,sum(valid))
@@ -126,12 +126,14 @@ def summarize(group):
 
 if __name__=='__main__':
     features,x = inputs(Path(sys.argv[1]))
+    winner = '--winner' in sys.argv
     rows = []
     for panel in ('all','clean'):
-        group = list(trials(features,x,panel))
+        group = list(trials(features,x,panel,winner))
         summarize(group)
         rows.extend(group)
-    with (here/'id-blockreject-decisions.csv').open('w') as f:
+    output = 'id-blockreject-winner.csv' if winner else 'id-blockreject-decisions.csv'
+    with (here/output).open('w') as f:
         out = csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n')
         out.writeheader()
         out.writerows(rows)
