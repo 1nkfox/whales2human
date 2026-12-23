@@ -1,7 +1,7 @@
 # Next buzz · T-590's click-rate cue and the wait to the caller's next buzz
 
 @aklto with Claude Code (Opus 5.5) · 22 December 2026, revised 23 December
-2026 after independent review · PR pending ·
+2026 after independent review · [#1939](https://github.com/DenisSergeevitch/whales2human/pull/1939) ·
 [Plan](../../experiments/next-buzz-plan.md) · [Development choice](../../experiments/next-buzz-dev.md)
 · [Held-out output and checks](../../experiments/next-buzz-results.md)
 · [Replay](../../experiments/README.md#a-buzz-and-the-callers-next-buzz)
