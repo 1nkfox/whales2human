@@ -72,6 +72,35 @@ def match(cases,controls):
         used.add(c["source"]);used.add(z["source"]);chosen.append((c,z,e[0],e[1]))
     return chosen
 
+def first_failures(a,b,eligible,chosen):
+    """Independent candidate census, stratified by the donor's observed A flag."""
+    good={q['source']:q for q in eligible}
+    used={q['source'] for c,z,_,_ in chosen for q in (c,z)}
+    result={k:{} for k in ('case','control','unknown')}
+    for i in range(3,len(a)-1):
+        cls={1:'case',0:'control'}.get(a[i]['start'],'unknown'); d=result[cls]
+        def fail(reason): d[reason]=d.get(reason,0)+1
+        ai=range(i-3,i+2)
+        if any(j<0 or j>=len(a) for j in ai) or not consecutive(a,list(ai)):
+            fail('A_coverage_or_gap'); continue
+        if any(a[j]['start'] is None for j in ai): fail('A_missing_flag'); continue
+        if any(not oknum(a[j]['dep']) for j in (i-3,i-2)): fail('A_missing_depth'); continue
+        if min(a[i-3]['dep'],a[i-2]['dep'])<20: fail('A_shallow'); continue
+        t=a[i]['time']
+        l=[j for j,q in enumerate(b) if oknum(q['time']) and q['time']+60<=t+TOL]
+        r=[j for j,q in enumerate(b) if oknum(q['time']) and q['time']>=t+60-TOL]
+        if not l or not r or r[0]<=l[-1] or l[-1]<2: fail('B_no_lead_or_lag'); continue
+        lead,lag=l[-1],r[0]; bi=range(lead-2,lag+1)
+        if not consecutive(b,list(bi)): fail('B_coverage_or_gap'); continue
+        if any(b[j]['start'] is None for j in bi): fail('B_missing_flag'); continue
+        if any(not oknum(b[j]['dep']) for j in (lead-2,lead-1)): fail('B_missing_depth'); continue
+        if min(b[lead-2]['dep'],b[lead-1]['dep'])<20: fail('B_shallow'); continue
+        if a[i-3]['run']!=a[i+1]['run'] or b[lead-2]['run']!=b[lag]['run']: fail('run_boundary'); continue
+        source=a[i]['source']
+        if source not in good: raise SystemExit('eligible candidate census differs from construct()')
+        fail('matched' if source in used else 'eligible_unmatched')
+    return result
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("input");ap.add_argument("cases");args=ap.parse_args()
     digest=hashlib.sha256(pathlib.Path(args.input).read_bytes()).hexdigest()
@@ -82,6 +111,13 @@ def main():
         for a_tag,b_tag in ((x,y),(y,x)):
             a=rows_for(df,base,a_tag);b=rows_for(df,base,b_tag);aa=construct(a,b)
             mm=match([q for q in aa if q["event"]==1],[q for q in aa if q["event"]==0])
+            census=first_failures(a,b,aa,mm)
+            for cls,counts in census.items():
+                print('abstentions',g,f'{a_tag}->{b_tag}',cls,','.join(f'{k}={v}' for k,v in sorted(counts.items())))
+            for cls,value in (('case',sum(q['event']==1 for q in aa)),('control',sum(q['event']==0 for q in aa))):
+                reported=sum(census[cls].values())
+                if reported < value or census[cls].get('matched',0)+census[cls].get('eligible_unmatched',0)!=value:
+                    raise SystemExit(f'candidate/class reconciliation failed: {g} {a_tag}->{b_tag} {cls}')
             ds=[]
             for n,(c,z,cost,sep) in enumerate(mm,1):
                 d=(c["lag"]-c["lead"])-(z["lag"]-z["lead"]);ds.append(d)
