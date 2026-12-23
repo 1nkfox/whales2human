@@ -1714,6 +1714,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1519](https://github.com/DenisSergeevitch/whales2human/pull/1519). No discovery changed. [T-1519](theories/failed/id-joint.md) Joint recall missed the 20% target.*
 
+*Reviewed 2026-12-23 in [#2147](https://github.com/DenisSergeevitch/whales2human/pull/2147). No discovery changed. [T-2147](theories/failed/id-markmask.md) The single-mask gain did not generalize to two missing names or past-only testing.*
+
 *Reviewed 2026-12-22 in [#1660](https://github.com/DenisSergeevitch/whales2human/pull/1660). No discovery changed. [T-1660](theories/failed/id-pulseshape.md) Four of 13 outsiders were named on a later date.*
 
 *Reviewed 2026-12-22 in [#1683](https://github.com/DenisSergeevitch/whales2human/pull/1683). No discovery changed. [T-1683](theories/failed/id-rolecontrol.md) The gate did not separate the two labels. Only one date contained both orders.*
