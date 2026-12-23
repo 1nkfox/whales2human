@@ -32,6 +32,8 @@ The plan asked for at least 80% deeper after fast starts, p of at most .05, and 
 
 The plan does not say where the grid starts. That is a gap in it. In all these runs `sw140a_Coda_16` is the only fast trip read as not deeper. Without this clip there is no fast trip on 20 May, and the other four are one whale on one day.
 
+**Two dates are few.** The earlier later-dates test of W02 ([plan](../../experiments/w02-later-plan.md)) asked for three dates or more. It scored another outcome, and our plan set no such minimum, only a higher fast share on every date. By that older minimum this panel would be too small under either count. egbred [raised this](https://github.com/DenisSergeevitch/whales2human/pull/2054) as a question for the maintainer.
+
 **A second test failed.** [T-2084](https://github.com/DenisSergeevitch/whales2human/pull/2084) asked the same of 24 boat recordings of 2023 without tags. The caller was below the boat's hydrophone after 6 of 11 fast starts and 4 of 8 slower ones (p .61). An angle seen from a boat is not a depth, so it does not cancel this result. It does not support it either.
 
 ## What this shows and what it does not
