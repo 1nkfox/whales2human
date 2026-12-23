@@ -1510,6 +1510,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#833](https://github.com/DenisSergeevitch/whales2human/pull/833). No discovery changed. [T-833](theories/current/blind-view.md) recovered the W01 score under both recorder filters on the same dates.*
 
+*Reviewed 2026-12-21 in [#834](https://github.com/DenisSergeevitch/whales2human/pull/834). No discovery changed. [Pulse shape](theories/current/path-profile.md) tied level on pooled pairs. Only one date met the size rule, and a displaced peak can mimic a change of pace. Caller identity remains open.*
+
 *Reviewed 2026-12-21 in [#835](https://github.com/DenisSergeevitch/whales2human/pull/835). No discovery changed. [T-835](theories/current/previous-cue.md) found that in the two published tempo-cue listener tests, the incoming tempo almost never differed from the one just before. Only 9 of 207 (#13) and 10 of 249 (#18) forecasts with a previous incoming opening within 10 s had a different tempo, against 51.32 and 26.55 under their shifts. With so few disagreements, the comparison with the preceding tempo is limited. The original forecast failures stand. Exploratory reuse of the development dates. No progress check moves.*
 
 *Reviewed 2026-12-21 in [#836](https://github.com/DenisSergeevitch/whales2human/pull/836). No discovery changed. The [third-click comparison](theories/failed/third-across.md) lost in one of two paired windows across tags. Scores were sensitive to timing and did not identify the source.*

@@ -951,6 +951,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-21 | @weals-theater · [#830](https://github.com/DenisSergeevitch/whales2human/pull/830) | [T-830](theories/failed/year-decay.md) | Reuse [S01](#s01-dominica-dialogues) DominicaCodas.csv across all years. Match three opening intervals by Unit and earlier date, compare age weights for reaching six. No source rows bundled. |
 | 2026-12-21 | @weals-theater · [#831](https://github.com/DenisSergeevitch/whales2human/pull/831) | [T-831](theories/failed/duration-cycle.md) | Reused [S01](#s01-dominica-dialogues) dialogue CSV by Sharma et al., seven development dates. Summed four gaps for role 1 duration triples, screened other tags for matches and reversed whole dates. No data redistributed. |
 | 2026-12-21 | @weals-theater · [#833](https://github.com/DenisSergeevitch/whales2human/pull/833) | [T-833](theories/current/blind-view.md) | Reuse [S01](#s01-dominica-dialogues) Sharma et al. dialogue REC, TsTo, nClicks and intervals on seven W01 development dates. Compare first-eight and whole-call view selection and rebuild peers. Only line references and aggregates. |
+| 2026-12-21 | @Waland2 · [#834](https://github.com/DenisSergeevitch/whales2human/pull/834) | [T-834](theories/current/path-profile.md) | [S04](#s04-may-recordings) opposite-credit tag pairs from #202 and 21 worksheets for timing, [S06](#s06-depth-and-posture) array inventory only, [S87M](#s87m-norway-annotations) marked WAV and both CSVs from #87, [S09](#s09-whalesonic) three development files from #70 and [19 reserved files](experiments/path-profile.sha256). [Checksums for the derived marks and excerpt index](experiments/path-profile-review.sha256). Match later clicks by pulse profile versus level, test the next gap and audit competing arrivals with C and B1–B3. [S164F](#s164f-double-deployments) and [S160W](#s160w-norway-2019-paired-tags) deployment and file listings for a future check only. |
 | 2026-12-21 | @felixjkee · [#835](https://github.com/DenisSergeevitch/whales2human/pull/835) | [T-835 Current or previous cue](theories/current/previous-cue.md) | Reuse [S01](#s01-dominica-dialogues) dialogue rows (REC, nClicks, ICIs, Whale, TsTo) on the seven primary development tags to find the incoming opening before each published #13 and #18 forecast. Reuse [S06](#s06-depth-and-posture) v2 `prh10.mat` for 106a, 114b, 119a, 061b, 078a, 085a and 090a through the unchanged #13 and #18 readers (pressure, pitch, heading, acceleration), checked against `experiments/inputs.sha256`. No new data or external material. No source rows or sensor traces distributed; aggregate counts and S01 row numbers only. |
 | 2026-12-21 | @weals-theater · [#836](https://github.com/DenisSergeevitch/whales2human/pull/836) | [T-803](theories/failed/third-across.md) | Reuse seven [S04](#s04-may-recordings) pairs from T-202 for first-three spectral order across tags. Stitch 47 [S07](#s07-wham-clips) files by #2 placement groups and use [S19A](#s19a-retagged-deployment) sw061b timestamps for stereo. Placements used [S2B](#s2b-click-spectra), also [S182C](#s182c-click-spectra), indirectly. No recordings, rows or spectra distributed. |
 | 2026-12-21 | @weals-theater · [#839](https://github.com/DenisSergeevitch/whales2human/pull/839) | [T-839](theories/failed/pulse-trim.md) | Reuse [Mevorach et al. S120](#s120-dominica-pulse-intervals) workbook dates, recording keys, arrivals and three pulse estimates from seven sheets. Compare trimmed variation with typical values. Use [Assayag et al. S19A](#s19a-retagged-deployment) wearer credits, full gaps, dates, first ten pulse estimates and cross-tag checks in longer codas. No raw inputs included. |
@@ -2232,6 +2233,38 @@ overlap #241 and #311 respectively. No source audio included.
 ## S09 WhaleSonic
 
 **Jörg Rychen, Arvid Berg, Jerome Cohen, Isabel Driscoll, Alexander Eckerle, Valeria Falletta, Olga Filatova, Lena Gies, Pascale Hatt, Adrian Hiss, Franziska Krimmer, Corinna Lorenz, Joseph Mine, Charlotte Mommsen, Florian Schmidt, Rik Ubaghs, Kaja Wierucka and Richard Hahnloser**. [WhaleSonic, hydrophone array recordings of cetaceans in northern Norway, 2023–2024](https://doi.org/10.3929/ethz-b-000722140), ETH Zurich (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). F01 compares relative arrivals measured from the 2 January 2024 18:18:30 UTC excerpt. The time differences and interpretation are ours.
+
+[T-834](theories/current/path-profile.md) reuses the overview, [timing guide](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/WhaleSonic_Data_README.md)
+(SHA-256 `89091c83de1c879d71f7f0b4526c9e43da6f840508d0c6c620d91b113b8bd526`)
+and [development files](experiments/bottom-pressure.sha256) from
+T02, 19 December 2023 at 22:00 and 22:10 UTC and 21 December at
+22:00. Start at seconds 300, 0 and 0 respectively. Also use
+[19 full ten-minute files](experiments/path-profile.sha256).
+The [peak times](experiments/path-profile-marks.jsonl) and
+[HTTP byte ranges with SHA-256](experiments/path-profile-ranges.csv)
+are our measurements and locators for the 105 pairs in ten of those
+22 recordings. [Review commands](experiments/README.md#replay-the-105-pairs-by-http-range)
+read the unmodified audio from ETH.
+Use A1–A3 for delays, profiles, level and returns, C and B1–B3 for
+separate timing and travel checks. The [channel layout](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones/channels.yaml)
+has SHA-256 `3b9e4a5b7bb103950e2899683c5d6cd2cb69a518d9dfeb36ef705570c1d82744`.
+Take 1,469 m/s as the nominal A triangle calibration from
+[bottom metadata](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/BottomHydrophones/bottom_hydrophones.yaml),
+SHA-256 `7bb04fd3759ca1def67baaa49d4bcc43a0a41756ec34e595145c6fff6bf43e4a`.
+On [S87M](#s87m-norway-annotations) use [#87's original WAV and
+CSVs](experiments/close-lead.sha256) for the overlapping species
+check. The tag comparison reuses [S04](#s04-may-recordings) and
+[#202's fourteen files](experiments/sensor-shape.sha256).
+Recheck rival links with all 21 sw140 worksheets, the union with
+[the original inventory](experiments/inputs.sha256), following [#787's audit](https://github.com/Waland2/whales2human/blob/95a0c44073962e3de1c99c950e38ee2174cb9426/theories/failed/focal-band.md#can-the-same-coda-vote-twice).
+Check only the [S06](#s06-depth-and-posture)
+[v2 filenames](https://data.mendeley.com/public-api/datasets/msvscjgtfp/files?folder_id=root&version=2)
+for simultaneous coverage. SHA-256 of the 57 sorted UTF-8 filenames,
+one LF after each, is `c73b9451ca47f12f71630897ba7f9a03e5ee72cecbf69081ca17787dd44e522a`.
+Check [S164F](#s164f-double-deployments) Tables 3.4, 3.5, 3.8,
+3.12 and [S160W](#s160w-norway-2019-paired-tags) repository
+inventory for an unscored field lead. No raw audio, annotations
+or positions distributed.
 
 [T-85](experiments/pulse-path.md) uses the same archive and overview
 as T02. We used the [archive guide](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/WhaleSonic_Data_README.md),
