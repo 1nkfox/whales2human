@@ -103,7 +103,8 @@ def select(view, depth, flow, shift=0, drop=.2, cap=60, spaced=False):
              span, abs(q), q)
         # Eligibility and deduplication are fixed before checking any future sample.
         end, y = "cap", float(cap)
-        for h in range(j+1, j+cap+1):
+        until = j+cap if np.isfinite(cap) else len(depth)-1
+        for h in range(j+1, until+1):
             if h >= len(depth) or not np.isfinite(depth[h]):
                 end = "missing"
                 break
@@ -230,6 +231,42 @@ def copies(events, tags):
             print("copy", e.day, e.line, matches)
 
 
+def date_folds(rows, cap):
+    """Secondary analysis only. Each contributing date has its own training fit."""
+    losses = []
+    for day in sorted({e.day for e in rows}):
+        fit_rows = [e for e in rows if e.day != day]
+        held = [e for e in rows if e.day == day]
+        predict, _, beta, _ = fit(fit_rows, cap)
+        err = abs(predict(held)[:, 2:]-np.array([e.y for e in held])[:, None])
+        losses.append(err.mean(axis=0))
+        print("fold", cap, day, len(held), "beta", round(beta, 5), *np.round(losses[-1], 6))
+    print("fold average", cap, *np.mean(losses, axis=0))
+
+
+def follow(rows, tags):
+    train = [e for e in rows if e.day in fixed.TRAIN]
+    test = [e for e in rows if e.day not in fixed.TRAIN]
+    predict, raw, beta, slope = fit(train, np.inf)
+    pred = predict(test)
+    loss = abs(pred-np.array([e.y for e in test])[:, None])
+    print("full fit", len(train), "slope", beta)
+    summary("full", test, loss)
+    reverse = np.maximum(0, raw(test)-2*slope*np.array([e.x[-1] for e in test]))
+    robust = []
+    for i, e in enumerate(test):
+        t = next(times for times, line, _, _ in tags[e.day[-4:]] if line == e.line)
+        certain = abs(2*t[1]-t[0]-t[2]) > S//250
+        robust.append(certain)
+        print("full case", e.day, e.line, "age", round(e.issue/S-e.start, 4), e.end,
+              "stable", certain, *(f"{v:.8f}" for v in (e.y, *pred[i, 2:], *loss[i, 2:])))
+    keep = [e for e, ok in zip(test, robust) if ok]
+    summary("stable observed", keep, loss[robust])
+    swapped = loss.copy()
+    swapped[:, 3] = abs(reverse-np.array([e.y for e in test]))
+    summary("stable reversed", keep, swapped[robust])
+
+
 def main(s01, folder, s19):
     tags = fixed.annotations(s01)
     tags["103a"] = fixed.annotations(s19, extra=True)["103a"]
@@ -264,6 +301,11 @@ def main(s01, folder, s19):
     evaluate("strong", collect(drop=.4))
     evaluate("long", collect(cap=120), cap=120)
     evaluate("spaced", collect(spaced=True))
+    print("Post-score follow-up without the time cap")
+    uncapped = collect(detail=True, cap=np.inf)
+    follow(uncapped, tags)
+    date_folds(data, 60)
+    date_folds(uncapped, np.inf)
 
 
 if __name__ == "__main__":

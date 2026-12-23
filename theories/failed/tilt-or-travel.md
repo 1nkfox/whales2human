@@ -297,4 +297,7 @@ unique in both directions. This tests the information in the opening,
 without a clock model. The nine full matches require later clicks.
 Neither matching procedure establishes who emitted the series. These
 are correlated samples from one date. A separate recount from the
-original tables and native ticks agreed. No new forecasts were added.
+original tables and native ticks agreed. This audit added no forecasts.
+
+The [remaining rise time test](rise-duration.md) excludes this entire date.
+It asks how much longer an ascent lasts when we already know it is underway.

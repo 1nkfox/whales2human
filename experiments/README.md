@@ -215,6 +215,27 @@ matches, four unique openings in both directions and zero conflicts
 at each clock offset. The motion rows use signed depth changes in metres
 (negative for a rise). See [paired results](../theories/failed/tilt-or-travel.md#did-the-nine-paired-series-fail-because-of-competing-marks).
 
+### Remaining rise time
+
+[Result](../theories/failed/rise-duration.md) · [Plan](tilt-or-travel/rise-plan.md).
+Use the same Python environment, S01, S19A and S06 files as for
+[click three](#at-click-three). This test excludes both tags from 12 May
+2016. Only the original 12 S06 sensor files and sw16_103aprh10.mat are
+needed. The two programs check the CSV and MAT hashes. No manual joins.
+
+```bash
+python3 -I experiments/tilt-or-travel/rise.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+python3 -I experiments/tilt-or-travel/rise_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv"
+python3 -I experiments/tilt-or-travel/rise_check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S06" "$D/S19A.csv" --full
+```
+
+Expect 53 training and eight later rises. Equal-date MAE rises from
+7.9562 to 8.3965 s within the minute, and 40.2421 to 40.4019 s without
+the cap. Primary case rows give tag, CSV line (S19A for 103a, otherwise
+S01, header 1), run start, issue, signed contrast, end class, observed
+time and four estimates in seconds (projection, median, base, added).
+The independent check prints tag, line, observed, base and added.
+
 ## Opening mismatch and count change
 
 [T-1741](../theories/current/count-surprise.md) · [Plan](count-surprise/plan.md)

@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import EARLY, LATE, T, read_calls, refit, verify
 
 
-def episodes(day, data, folder):
+def episodes(day, data, folder, cap):
     name = f"sw{day}prh{13 if day == '16_134a' else 10}.mat"
     mat = loadmat(verify(folder/name, "S06/"+name), squeeze_me=True, variable_names=["p", "pitch", "fs"])
     step = 800000 if day == "16_134a" else 1000000
@@ -59,26 +59,34 @@ def episodes(day, data, folder):
         q = (a-b)/(a+b)
         prior = [r for _, seg, r, seq in calls if seg == rec and start-10*T <= seq[0] < start]
         x = [log(depth[0]), v, (depth[5]-depth[0])/5, pitch, pitch-earlier, log1p((t-(k+1)*T)/T),
-             min(60, (depth[0]-1)/v), np.abs(np.diff(depth)).sum(), prior.count(1),
+             min(cap, (depth[0]-1)/v), np.abs(np.diff(depth)).sum(), prior.count(1),
              sum(r > 1 for r in prior), log((a+b)/T), abs(q), q]
         used.add(k+1)  # Keep the first decision even if the outcome is censored.
         end = (t//T+1)*T
-        while end <= t+60*T and rising(end):
+        while end <= t+cap*T and rising(end):
             end += T
-        if end > t+60*T:
-            if t+60*T <= stop and np.isfinite(read(t+60*T)):
-                yield i, x, 60.
+        if end > t+cap*T:
+            if t+cap*T <= stop and np.isfinite(read(t+cap*T)):
+                yield i, x, float(cap)
         elif rising(end) is False:
+            if cap == np.inf:
+                print("endpoint", day, i, end//T, "elapsed", (t-(k+1)*T)/T,
+                      "gap order stable", abs(a-b) > 40000)
             yield i, x, (end-t)/T
+        elif cap == np.inf:
+            print("missing endpoint", day, i)
 
 
 if __name__ == "__main__":
-    s01, folder, s19 = map(Path, sys.argv[1:])
+    if len(sys.argv) not in (4, 5) or sys.argv[4:] not in ([], ["--full"]):
+        sys.exit("rise_check.py S01.csv S06_FOLDER S19A.csv [--full]")
+    cap = np.inf if sys.argv[4:] else 60
+    s01, folder, s19 = map(Path, sys.argv[1:4])
     calls = list(read_calls(s01, False))
     calls.extend(c for c in read_calls(s19, True) if c[1][2:6] == "103a")
     rows = []
     for day in [*EARLY, *sorted(LATE+["16_103a"])]:
-        group = list(episodes(day, calls, folder))
+        group = list(episodes(day, calls, folder, cap))
         print("date", day, len(group))
         rows.extend((day, *r) for r in group)
     days, ids, x, y = zip(*rows)
@@ -87,12 +95,14 @@ if __name__ == "__main__":
     base, _ = refit(x[:, :-1], y, train)
     aug, slope = refit(x, y, train)
     print("train", train.sum(), "test", (~train).sum(), "slope", slope)
-    pred = np.clip(np.column_stack([base, aug]), 0, 60)
+    pred = np.clip(np.column_stack([base, aug]), 0, cap)
     errors = []
     for day in sorted(set(days)-EARLY.keys()):
         sel = np.array(days) == day
         for j in np.flatnonzero(sel):
             print("case", day, ids[j], *(f"{v:.8f}" for v in (y[j], *pred[j])))
+            if cap == np.inf:
+                print("absolute errors", day, ids[j], *abs(y[j]-pred[j]))
         mae = np.abs(y[sel, None]-pred[sel]).mean(axis=0)
         print("MAE", day, *mae)
         errors.append(mae)
