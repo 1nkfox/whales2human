@@ -2,6 +2,10 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [#201](https://github.com/DenisSergeevitch/whales2human/pull/201). No discovery changed. The [Galápagos length summaries](discoveries/galapagos-cross-era.md) report 5,008/10,959 S02 GAL and 480/687 S03 codas with ≤5 clicks, plus W01 ≤11-click pools 122/164 and 13/18. 306 S02 GAL codas have no clan label. Gate 1 is a screen fixed after those summaries were seen. The exploratory comparison stays out of the discovery list.*
+
+*Reviewed 2026-12-23 in [#224](https://github.com/DenisSergeevitch/whales2human/pull/224). No discovery changed. The [W02 recount](discoveries/dive-redundancy.md) adds the joint table of the already published 40/45 agreement and the same two-date disagreements. The script label was chosen after those outcomes were seen, so it tests nothing.*
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -3215,6 +3219,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1806](https://github.com/DenisSergeevitch/whales2human/pull/1806), author @venglov. No discovery changed and the progress bar is unchanged. After a companion joins a coda it calls next [less often than two independent clocks predict](theories/current/after-overlap.md), on reused recordings. A turn rule is not shown and a prediction for May 2018 is undecided. Revised the same day after review: three [corrections](theories/current/after-overlap.md#corrections), no reading changed.*
 
+*Reviewed 2026-12-23 in [#2401](https://github.com/DenisSergeevitch/whales2human/pull/2401). No discovery changed. The [trio order audit](theories/current/feasible-trio.md) uses one date for all common changes and leaves progress unchanged.*
+
 *Reviewed 2026-12-20 in [#315](https://github.com/DenisSergeevitch/whales2human/pull/315). No discovery changed. The [full-turn test](theories/current/tempo-loop.md) had three strict hits in one overlapping passage.*
 
 *Reviewed 2026-12-20 in [#335](https://github.com/DenisSergeevitch/whales2human/pull/335). No discovery changed. [A caller's acceleration across solo codas](theories/failed/caller-acceleration.md) did not improve held-out forecasts of another voice starting within 10 s (gain −0.00856, 3/7 dates).*
@@ -3271,4 +3277,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 for the identity near PR [#1334](https://github.com/DenisSergeevitch/whales2human/pull/1334). No discovery changed and the progress bar is unchanged. Whether clans [avoid a neighbour's identity codas where they meet](theories/current/identity-near.md) is unresolved.*
 2026-12-22 · [#1589](https://github.com/DenisSergeevitch/whales2human/pull/1589) · No discovery changed. [T02 · Cross-call pace change](theories/failed/third-pull.md) failed the date omission check on reused recordings.
-*Reviewed 2026-12-23 in [#2401](https://github.com/DenisSergeevitch/whales2human/pull/2401). No discovery changed. The [trio order audit](theories/current/feasible-trio.md) uses one date for all common changes and leaves progress unchanged.*
+

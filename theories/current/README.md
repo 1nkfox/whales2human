@@ -6,7 +6,6 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
-| [T02 · Feasible trio orders](feasible-trio.md) | Check common pace changes with several possible orders on independent localized trios. |
 | [T-1894 · An even step from click to click](scan-step.md) | Sideways, a searching sperm whale turns by about 0.4 degrees from click to click, however fast it clicks. Fails if the tie goes once the distance of the echoes is taken out, or if whales elsewhere show a slope above −0.5. |
 | [T-1850 · The side of rolling killer whales](orca-side.md) | No common side shown, vote undecided. Tags differ more than chance. Fails as a trait of the whale if two tags of one whale differ as much as tags of two whales. |
 | [T-1905 · Can an intervening direction help predict the rhythm of a returning direction off Hawaii?](island-returns.md) | Only six returns on three dates qualified against 30 required on four. One survived both delay shifts, while leaving echoes in gave seven returns. Seek verified click-by-click directions on independently localized recordings before testing the rhythm forecast. |
@@ -164,6 +163,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T02 · Interleaved pairs](interleaved.md) | Distinguish shared order from two conversations after a skipped turn. |
 | [T02 · Skipped turns](skipped-turn.md) | Test all returns on four localized tracks regardless of order. |
 | [T02 · Joint acceleration](conductor.md) | Test a prespecified leader on independent localized trios. |
+| [T02 · Feasible trio orders](feasible-trio.md) | Check common pace changes with several possible orders on independent localized trios. |
 | [T02 · Full turns](tempo-loop.md) | Test intervals beginning after the cue on localized trios. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
