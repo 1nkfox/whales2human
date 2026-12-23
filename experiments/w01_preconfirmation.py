@@ -261,6 +261,10 @@ def main():
                 "all_other_role_start_in_gap", "warning_with_any_start_in_gap",
                 "warning_with_any_other_role_start_within_10"):
         print(f"  {key}: {full_summary[key]}")
+    full_lines = {c["line"] for c in full_cases}
+    excluded = [c for c in cases if c["line"] not in full_lines]
+    print("rows excluded only by whole-coda guard: "+
+          (", ".join(f'{c["date"]} line {c["line"]} ({c["kind"]})' for c in excluded) if excluded else "none"))
     print("prefix-only rows that global guard would remove:")
     for key in ("whole_coda_short_gap_excluded", "postwarning_short_tail_excluded",
                 "prewarning_short_gap_excluded", "no_warning_short_gap_excluded"):

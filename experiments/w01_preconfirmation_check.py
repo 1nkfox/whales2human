@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent recount of T-1915 classifications; does not import scorer."""
+"""Independent recount of the T-463 pre-confirmation audit; no scorer import."""
 import argparse
 import csv
 import hashlib
@@ -42,7 +42,7 @@ def eligible(g):
     a=1 if h[1]>h[0] else 0
     vals=sorted(h[a+1:a+7] if h[a]>=.100-1e-10 else h[:6])
     m=(vals[2]+vals[3])/2
-    return .030<=m<=.060 and min(g)>=.015-1e-8
+    return .030<=m<=.060
 
 
 def clone(c, allrows):
