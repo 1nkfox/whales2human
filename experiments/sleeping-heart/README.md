@@ -31,7 +31,9 @@ Expect 2 beats in 89 windows off the whale (2 of 68 in the second program) and 2
 
 `python3 -I experiments/sleeping-heart/rivals.py "$D/S06" "$D/clall.txt"` was written after an independent check: random phases as chance level (28 of 28 rests, 22 of 27 glides) and the stroke rate of each tag against its beat.
 
-`python3 -I experiments/sleeping-heart/gusts.py "$D/S06"` repeats test 3 against copies that keep the gusts of the real record (24 of 28 rests, about four minutes, or give single tags to run them side by side).
+`python3 -I experiments/sleeping-heart/gusts.py "$D/S06"` is **withdrawn as a test**: it passes on every tag without a whale. It is kept for the record. `results/gusts.txt` was made in three runs, with the tags 114a 078b 085a, then 090a 090b, then 100a 100b, each with its own start of the random numbers.
+
+In its place, both after the score: `shape_off.py "$D/S06"` compares three kinds of copies on tags off the whale and at rest (6 of 89 windows against 69 of 89), and `shape_rests.py "$D/S06"` takes the 28 long rests (25). Give single tags after the folder to run them side by side, about five minutes in all.
 
 [results/beat_times.csv](results/beat_times.csv) lists the pushes of the clearest two minutes of a rest on five tags, in seconds since tag on, for anyone who has the original sound. They come from the envelope of `score.py` (peaks at least 60% of the period apart). Single times can be off by some tenths of a second.
 
