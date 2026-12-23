@@ -89,3 +89,45 @@ file. This makes a continuous check possible. We know the discrete extrema alrea
   of real-arithmetic inequalities, not interval-certified machine arithmetic.
   The extension is about omissions at these locations only. It cannot repair
   misidentified listed codas, other omissions or dependence within a day.
+
+## Can four hidden trains defeat the May bound? What can an E-only forecast save?
+
+Written after dd25aa183. The first coverage bound gives 4–5 hidden trains in May
+and 8–14 in S19A to lose the half-margin. We have seen that all 16 detector finds
+together leave the Brier signs intact under continuous offsets. The questions below
+are post hoc. Keep the old checks in place.
+
+**Tightening the coverage charge.** Use the independent synthetic derivation
+(FRONTIER3). In each set let q be the winner probability, s=e+o, u the total
+covered O mass excluding the winner. Put α=1/s−t for s>0 and zero otherwise.
+Whenever the winner is E or O and s>q, set δ=q/[s(s−q)], otherwise zero.
+At fixed coverage the sharp loss in the independent relaxation is
+
+    αu + I(winner covered) [W + δu]
+
+where W=t(1−q)+eδ for O, 1−oδ for E with s>q and zero otherwise. To see this,
+send the covered winner to G and every covered nonwinner O to E. The former
+minimizes the winner contribution including the cap for fixed competitors,
+the latter keeps the non-G denominator and adds the most possible to the cap.
+For an upper charge to the winner replace u in the bracket by the greatest O
+mass that can be covered with it in the same budget. Compute that by giving
+the winner weight one and the other O their actual probability, then subtract
+one. Re-run the global coverage bound for each k up to the first explicit
+counterexample or uncertified k. Evaluate t=0 and 1/2. Keep zero-denominator
+sets explicit, avoid subtraction of nearly equal masses. Also bound capacity
+conditional on any physically ordered third mark by relaxing the duration and
+using the fact that no winner can be ready before a missed start. Use the most
+favorable ordering to the adversary. A constructive attack is valid only if its
+clock, marks and updated labels can be recomputed. A gap between the lower bound
+and the best witness must remain a gap.
+
+**Selective repair ceiling.** The .005 absolute reduction used on a different
+target in [#1301](../../theories/failed/risk-availability.md) is a design reference,
+not a preregistered success criterion here. Suppose H+G is fixed and a new predictor
+can alter any tick carrying E but no other forecasts. Even seeing all the outcomes
+cannot save more than the total original squared error on E, divided by *all*
+eligible ticks. Check this on the two actual forward days and upper bound it over
+the same 16-find continuous assignment set. Allow p on E to become exactly y.
+Also report the analogous cap if forecasts on E can only increase. These are
+ceilings on this particular deployment rule, not on a retrained regression which
+may change probabilities on O and G. Do not select a replacement model by May loss.
