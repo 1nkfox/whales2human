@@ -1,6 +1,6 @@
 """After the score of 2017-2018: what else could have given it? Nothing here votes.
 
-    python3 far_first_after.py ghosts far-first-test.csv far-first-ghosts.csv WORK [WORK ...]     needs the click tables of scan.py
+    python3 far_first_after.py ghosts far-first-test.csv.gz far-first-ghosts.csv WORK [WORK ...]     needs the click tables of scan.py
     python3 far_first_after.py tables                                                             all other numbers of the page, from the tables, a minute
     python3 far_first_after.py figure far-first.png
 
@@ -67,11 +67,11 @@ def ghosts(table, out, works):
 
 
 def first():
-    return far_first.until(far.read(far_first.HERE / "far-first-test.csv")[0], far_first.LAST_FIRST)
+    return far_first.until(far.read(far_first.HERE / "far-first-test.csv.gz")[0], far_first.LAST_FIRST)
 
 
 def seasons():
-    return {"2017-2018": first(), "2018-2019": far_first.until(far.read(far_first.HERE / "far-test.csv")[0], far_first.LAST_TEST), "2019-2020": far.read(far_first.HERE / "far-development.csv")[0]}
+    return {"2017-2018": first(), "2018-2019": far_first.until(far.read(far_first.HERE / "far-test.csv.gz")[0], far_first.LAST_TEST), "2019-2020": far.read(far_first.HERE / "far-development.csv.gz")[0]}
 
 
 def tables():

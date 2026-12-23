@@ -36,10 +36,10 @@ def hours(files, station):
 
 def main():
     read = lambda f: far.read(f)[0]
-    first = {k: v for k, v in read("far-first-test.csv").items() if k[1][3:] <= LAST[k[1][:3]]}
+    first = {k: v for k, v in read("far-first-test.csv.gz").items() if k[1][3:] <= LAST[k[1][:3]]}
     spent = set(open("far-spent.csv").read().split())
     print("side of the recorder")
-    seasons = dict(first=first, second=read("far-test.csv"), third=read("far-development.csv"))
+    seasons = dict(first=first, second=read("far-test.csv.gz"), third=read("far-development.csv.gz"))
     for name, f in seasons.items():
         day, x = far.pairs(f)
         c, a, b = x.T[:3]

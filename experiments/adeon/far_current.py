@@ -1,7 +1,7 @@
 """Could a current alone make far.py see a common course? far-current-plan.md
 
     python3 far_current.py fetch                                currents at HAT, JAX and VAC from the HYCOM reanalysis into far-current.csv, cm/s
-    python3 far_current.py score far-first-test.csv hat         real pairs, whales that swim at random and are carried by one current per day"""
+    python3 far_current.py score far-first-test.csv.gz hat         real pairs, whales that swim at random and are carried by one current per day"""
 import sys
 
 import numpy as np
@@ -80,7 +80,7 @@ def score(table, site):
     real = (r[:, 0] * r[:, 3] * r[:, 6]).sum() / abs(r[:, 0] * r[:, 3] * r[:, 6]).sum()
     sea = current.snapshots("nearest")[site]
     speed = np.hypot(sea[1][..., 0], sea[1][..., 1])
-    print(f"{table}, {site}: {len(day)} pairs on {len(np.unique(day))} station-days, whales {real:+.2f}")
+    print(f"{table.removesuffix(".gz")}, {site}: {len(day)} pairs on {len(np.unique(day))} station-days, whales {real:+.2f}")
     print("  current in the model, m/s, median and 95%: " + ", ".join(f"{z} m {np.median(speed[:, k]):.2f} {np.percentile(speed[:, k], 95):.2f}" for k, z in enumerate(current.LEVELS) if z in (0, 50, 150, 250)))
     half, full = (0.28, 0.56) if "first" in table else (real / 2, real)      # the plan names the score of all sites together
     strange = far.strangers(files).mean()

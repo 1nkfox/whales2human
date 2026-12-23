@@ -15345,16 +15345,16 @@ The self-tests run first. They cover the selection path: a click after t0 or a r
 
 ```sh
 cd experiments/adeon
-python3 far.py score far-first-test.csv --until vac=20181112 hat=20181111 jax=20181107 chb=20181030
-python3 far_first.py far-first-test.csv
+python3 far.py score far-first-test.csv.gz --until vac=20181112 hat=20181111 jax=20181107 chb=20181030
+python3 far_first.py far-first-test.csv.gz
 python3 far_first_after.py tables
-python3 far_current.py score far-first-test.csv hat
+python3 far_current.py score far-first-test.csv.gz hat
 python3 far_first_review.py
 ```
 
 Expect **+0.56 (0.22 to 0.88), p .0005** from 77 pairs on 15 station-days ([output](adeon/far-first-test.txt)). The second command prints what the plan reports without a vote ([output](adeon/far-first-side.txt)), the third the checks made after the score ([output](adeon/far-first-after.txt)). The fourth compares with currents: 4.2% of draws reach +0.56 at 50 m ([output](adeon/far-current.txt)). The last was added after review: sides of the recorder, and whales by hours apart ([output](adeon/far-first-review.txt)).
 
-Tables: [every direction](adeon/far-first-test.csv), [rhythm of every whale](adeon/far-first-whales.csv), [click lags of every pair](adeon/far-first-ghosts.csv), [pairs at BLE in the same season](adeon/far-first-control.csv), [currents](adeon/far-current.csv) in cm/s, [files read](adeon/far-first-files.csv), [SHA-256 of the 36 recordings with a pair](adeon/far-first-sha256.csv).
+Tables: [every direction](adeon/far-first-test.csv.gz), [rhythm of every whale](adeon/far-first-whales.csv), [click lags of every pair](adeon/far-first-ghosts.csv), [pairs at BLE in the same season](adeon/far-first-control.csv), [currents](adeon/far-current.csv) in cm/s, [files read](adeon/far-first-files.csv), [SHA-256 of the 36 recordings with a pair](adeon/far-first-sha256.csv).
 
 **From the audio**, for each of the eight recorders. This streams about 225 GB in five hours on four cores:
 
@@ -15365,8 +15365,8 @@ python3 scan.py screen "$D/hat381"
 python3 far.py pick "$D/hat381"
 python3 scan.py detect "$D/hat381"
 python3 far.py track "$D/hat381"                               # prints the share of loud clicks on the ellipsoid. vac375 has 33% and stays out
-python3 far.py write far-first-test.csv "$D/vac506" "$D/hat381" "$D/hat509" "$D/jax494" "$D/jax504" "$D/chb493" "$D/chb507"
-python3 far_first_after.py ghosts far-first-test.csv far-first-ghosts.csv "$D/hat381" "$D/hat509" "$D/jax494" "$D/jax504"
+python3 far.py write far-first-test.csv.gz "$D/vac506" "$D/hat381" "$D/hat509" "$D/jax494" "$D/jax504" "$D/chb493" "$D/chb507"
+python3 far_first_after.py ghosts far-first-test.csv.gz far-first-ghosts.csv "$D/hat381" "$D/hat509" "$D/jax494" "$D/jax504"
 ```
 
 `python3 far_current.py fetch` makes the table of currents again in about 25 minutes. No step needs a manual decision.

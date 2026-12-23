@@ -1,6 +1,6 @@
 """What the plan for 2017-2018 reports next to the score, without a vote. Written before the directions of that season were scored.
 
-    python3 far_first.py far-first-test.csv          from the tables, a minute
+    python3 far_first.py far-first-test.csv.gz          from the tables, a minute
     python3 far_first.py files far-first-files.csv WORK [WORK ...]     every recording read: bytes and MD5 of its four files, from the archive (written after the score)"""
 import csv
 import json
@@ -92,8 +92,8 @@ def main():
         return files(sys.argv[2], sys.argv[3:])
     rng = np.random.default_rng(0)
     spent = {r["station_day"] for r in csv.DictReader(open(HERE / "far-spent.csv"))}
-    second = until(far.read(HERE / "far-test.csv")[0], LAST_TEST)
-    third = far.read(HERE / "far-development.csv")[0]
+    second = until(far.read(HERE / "far-test.csv.gz")[0], LAST_TEST)
+    third = far.read(HERE / "far-development.csv.gz")[0]
     unread = {k: v for k, v in second.items() if k[1] not in spent}
     first = until(far.read(sys.argv[1])[0], LAST_FIRST) if len(sys.argv) > 1 else {}
     if first:
