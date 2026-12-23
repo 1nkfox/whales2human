@@ -1,0 +1,12 @@
+the chain finds shots and clicks, and no shots where there are none
+nothing happens: delay says yes in 2% of 400 studies of 1000 recordings (mean z +0.1), pause in 2% (+0.1)
+nothing, but the whales swing by themselves: delay says yes in 1% of 400 studies of 1000 recordings (mean z +0.1), pause in 2% (-0.1)
+next click 20 ms later: delay says yes in 88% of 400 studies of 1000 recordings (mean z +3.5), pause in 1% (+0.0)
+next click 50 ms later: delay says yes in 100% of 400 studies of 1000 recordings (mean z +16.0), pause in 1% (-0.0)
+a pause after one shot in ten: delay says yes in 1% of 400 studies of 1000 recordings (mean z +0.0), pause in 48% (+2.3)
+the chain finds shots and clicks, and no shots where there are none
+nothing happens: delay says yes in 0% of 100 studies of 3000 recordings (mean z -0.2), pause in 1% (-0.1)
+nothing, but the whales swing by themselves: delay says yes in 0% of 100 studies of 3000 recordings (mean z -0.0), pause in 1% (+0.2)
+next click 20 ms later: delay says yes in 100% of 100 studies of 3000 recordings (mean z +6.0), pause in 1% (-0.1)
+next click 50 ms later: delay says yes in 100% of 100 studies of 3000 recordings (mean z +27.4), pause in 2% (+0.0)
+a pause after one shot in ten: delay says yes in 0% of 100 studies of 3000 recordings (mean z -0.1), pause in 93% (+3.8)
