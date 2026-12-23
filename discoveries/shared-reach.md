@@ -35,7 +35,7 @@ A seafloor lander tells the direction and the distance of every whale. We took t
 - **Wrong distances?** If both ranges were a third too long, pairs that are still 3 km apart give +0.48 (+0.09 to +1.18) for pace. For course only 49 pairs are left, +0.81 (-0.33 to +2.20), too few.
 - **One day?** Without any single station-day the far whales stay at +0.75 to +1.15 for course and +0.30 to +0.48 for pace.
 - **Only whales in one direction?** No. Far pairs 60 degrees apart or more give +0.99 (+0.35 to +1.67) and +0.32 (+0.13 to +0.66).
-- **The last point disagrees with our [test at Hatteras and Virginia Canyons](https://github.com/abarsegov/whales2human/blob/claude/whales-or-instruments/discoveries/whales-or-instruments.md).** There whales 60 degrees away, up to 45 minutes earlier, added nothing to a forecast. Those landers give no distances and stand in shallow water, where whales pass on one side.
+- **The last point disagrees with our [test at Hatteras and Virginia Canyons](https://github.com/DenisSergeevitch/whales2human/pull/2135).** There whales 60 degrees away, up to 45 minutes earlier, added nothing to a forecast. Those landers give no distances and stand in shallow water, where whales pass on one side.
 
 ## Depth, for the record
 
