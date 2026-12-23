@@ -11,4 +11,4 @@ python3 -I $E/check.py clall.txt ListOfTagsUsed.txt sizefromIPIs.xlsx           
 python3 -I $E/usual.py clall.txt ListOfTagsUsed.txt sizefromIPIs.xlsx             # after the score: usual clicks alone
 ```
 
-Expect "neither" from the vote, and "same time" with usual clicks alone.
+Expect "neither" from the vote. `score.py --planted --first-rule` gives the power with the limit of 0.5 that was dropped before the score.

@@ -1,6 +1,6 @@
 # T-1971 · Does every sperm whale, small or large, click the same number of times in a hunt?
 
-**No sign of it. If anything is the same, it is the time.** In mammals a small heart beats fast and a large one slowly, and a life holds about as many beats. We asked if hunts of sperm whales are like that: large whales click more slowly, so they might hunt longer and reach the same number. **They do not hunt longer.** Over lengths of 8 to 16 m a hunt takes 28 to 45 minutes by place, with no growth. The planned vote says "neither", because the number of clicks was measured badly. With the clicks of the search alone, which we counted only after the score, a whale twice as long clicks 59% fewer times in a hunt of about the same length.
+**No sign of it.** In mammals a small heart beats fast and a large one slowly, and a life holds about as many beats. We asked if hunts of sperm whales are like that: large whales click more slowly, so they might hunt longer and reach the same number. **Large whales do not hunt longer here, but that is a comparison of seas:** males off Norway against groups in warm water. A hunt takes 28 to 45 minutes by place. Within a sea the data cannot tell. The planned vote says "neither", because the number of clicks was measured badly. With the clicks of the search alone, which we counted only after the score, a whale twice as long clicks 59% fewer times in a hunt, and this too rests on Norway.
 
 2026-12-23 · planned vote undecided, idea not supported · @boris-timofeenko · [#1971](https://github.com/DenisSergeevitch/whales2human/pull/1971) · [Plan and power](../../experiments/equal-clicks/plan.md) in [e7b7153](https://github.com/boris-timofeenko/whales2human/commit/e7b71538d4bcb623cdf4b96e67dbe148bc8e5d8c), rule changed before the score and marked there · [Output](../../experiments/equal-clicks/results/)
 
@@ -15,14 +15,16 @@
 | The same, place taken out | +0.48 (−0.68 to +0.99) | +0.21 (−1.02 to +1.03) | −0.58 (−1.46 to +0.53) |
 | The same, without Norway, 35 tags | +0.38 (−0.28 to +0.85) | +0.51 (−0.28 to +0.82) | −0.48 (−1.06 to −0.09) |
 
-**The three did not add up,** and that gave the fault away. Off Norway 4,396 clicks at 0.75 s would fill 55 minutes, and the hunt lasts 28. The lists of some tags hold the fast clicks of the chase and others do not: a median of 66% of the clicks off Norway, 44% off Dominica, 4% off the Azores. So the number of listed clicks cannot be compared between tags. `usual.py` counts only clicks with 0.25 to 4 s after them.
+**The three did not add up,** and that gave the fault away. Off Norway 4,396 clicks at 0.75 s would fill 55 minutes, and the hunt lasts 28. The lists of some tags hold the fast clicks of the chase and others do not: counted hunt by hunt, 65% of the clicks in the median tag off Norway, 45% off Dominica, 1% off the Azores. It is a matter of the tag and not of the sea: off the Azores it goes from 0 to 53%, off Norway from 2 to 82%. (A first version gave 66, 44 and 4%, from a difference of two medians that overstates single tags, as @siriusfreak found.) So the number of listed clicks cannot be compared between tags. `usual.py` counts only clicks with 0.25 to 4 s after them.
 
 **The second program** uses another formula for the length, other limits for a hunt and ranks: time r = −0.09 (p = .56), number of listed clicks +0.16 (p = .30). It counts the fast clicks as well, so it speaks for the time only.
 
+**It is mostly Norway.** @siriusfreak recounted everything and took the contrast apart. The time less the gap is the number of usual clicks however the lists were made: −0.83 (−1.48 to −0.12) in all, but +0.13 (−0.66 to +0.74) without Norway. All whales off Norway, Kaikoura and Delaware are males and the others are not, or are of unknown sex. With these three places taken out as a group the time goes with the length to the power +0.03. Whales off Norway also click at lesser depth.
+
 ## What it means
 
-- **Hunts do not grow with the whale.** In divers of different kinds the larger one stays down longer. Between sperm whales a growth in proportion to the length is outside the interval. This is between whales of several seas.
-- **Size cannot be told from the sea.** The large whales are males off Norway and Kaikoura, and most small ones live in warm seas. Within places the data say nothing.
+- **Males off Norway hunt no longer than the smaller whales of warm seas,** though they click more slowly. In divers of different kinds the larger one stays down longer. A growth in proportion to the length is outside the pooled interval.
+- **Whether size is the reason cannot be told.** Sea, sex and depth go with it. Within places the lengths differ too little against their own error: with an error of 5% a length is trusted to 0.76 within a sea and not at all off the Azores (count by @siriusfreak).
 - That large whales click more slowly was found before by the authors of the table.
 
 ## What to preserve
@@ -35,7 +37,9 @@
 - Lengths come from the pulses inside the clicks, by a formula. Half the listed tags have none.
 - Kaikoura has 3 such tags and Delaware 2.
 - The table has served many questions here.
-- The count of usual clicks was made after the score. It is a lead and no test.
+- The count of usual clicks was made after the score. It is a lead and no test. The program calls it "same time" only because the limit had been widened from 0.5 to 1. By the first limit it would be "neither".
+- The program with the first limit was never in a commit, only its output. `score.py --first-rule` now gives it again, number for number.
+- The second program uses Growcott's formula where the plan names Gordon's. The two agree (rank r above .999).
 
 ## Credit
 

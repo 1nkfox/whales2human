@@ -51,7 +51,7 @@ def table():
 
 
 NAMES = ("gap", "time", "number")
-LIMIT = 1
+LIMIT = .5 if "--first-rule" in sys.argv else 1  # the limit was .5 before the power showed that "same number" could never pass
 
 
 def slopes(x, Y, C):
