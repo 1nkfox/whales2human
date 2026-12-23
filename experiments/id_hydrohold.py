@@ -117,3 +117,20 @@ from collections import Counter
 for stamp in windows:
     c = Counter(r["best"] for r in rows if r["stamp"]==stamp and r["issued"])
     print(stamp,"issued distinct largest",sum(c.values()),len(c),max(c.values(),default=0))
+
+for stamp in windows:
+    group = [r for r in rows if r["stamp"]==stamp and r["issued"]]
+    c = Counter(r["best"] for r in group)
+    n = sum(v==1 for v in c.values())
+    top = {r["query"] for r in sorted(group,key=lambda r:(-r["gap"],r["query"]))[:n]}
+    for r in group:
+        r["unique"] = int(c[r["best"]]==1)
+        r["top"] = int(r["query"] in top)
+print("post-score retained (agreement unlinked) unique vs top-gap")
+for tag in list(windows)+["20240512","20240613"]:
+    for key in ["fixed0","local0"]:
+        def compare(policy):
+            retained = [r for r in rows if r["stamp"].startswith(tag) and r.get(policy)]
+            return (len(retained),int(sum(r[key]==r["best"] for r in retained)),
+                    int(sum(r[key]=="" for r in retained)))
+        print(tag,key,compare("unique"),compare("top"))
