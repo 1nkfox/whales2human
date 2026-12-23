@@ -29,7 +29,7 @@ So for calls only sw14_106a matters. For depth, posture and quiet moments all si
 | Beat of resting whales ([T-1773](../../theories/current/sleeping-heart.md)), planned tests | 28 of 28 | the same output, line for line |
 | Side and swing of the nose ([#1993](https://github.com/DenisSergeevitch/whales2human/pull/1993), open) | up and down ×0.84, one-sided p .0496 | ×0.85, p .0499 |
 | Turning and speed ([#1990](https://github.com/DenisSergeevitch/whales2human/pull/1990), open) | on the gap −0.43 | −0.44 |
-| Clicks of rolled whales ([#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908), open) | 14 lines | the same output |
+| Clicks of rolled whales ([#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908), open) | gap when rolled −2.70%, p by dates .0067 | −2.71%, p .0065 |
 
 **No verdict changes.** The third row was already explained by the surface on its page. The seventh stands close to its limit with and without the cut.
 

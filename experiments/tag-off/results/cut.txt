@@ -80,18 +80,10 @@ THE VOTE, error of the speed allowed for: -0.23 (95% over dates -0.41 to -0.07) 
    14_106a -0.05 (41), 14_114a +0.07 (32), 14_119a -0.34 (72), 15_061b -0.12 (33), 15_078a -0.96 (63), 15_078b -0.41 (36), 15_078c -0.51 (29), 15_085a -0.16 (27), 15_090a +0.21 (52), 15_090c -0.78 (28), 15_091a -0.04 (47), 15_091b -0.17 (35), 15_097a -0.48 (63), 15_100b -0.13 (40), 16_103a -0.47 (27), 16_133a +0.12 (33), 16_134a -0.24 (30), 15_061c +0.31 (51)
 
 == belly-up/rolled.py, #1908
-Traceback (most recent call last):
-  File "/private/tmp/claude-501/s/047649814472/scratchpad/wt/unlisted-tags/experiments/tag-off/replay.py", line 44, in <module>
-    runpy.run_path(sys.argv[0], run_name="__main__")
-    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen runpy>", line 294, in run_path
-  File "<frozen runpy>", line 98, in _run_module_code
-  File "<frozen runpy>", line 88, in _run_code
-  File "experiments/belly-up/rolled.py", line 17, in <module>
-    D, fit, moved = g["load"](), g["fit"], g["moved"]
-                    ~~~~~~~~~^^
-  File "score.py", line 21, in load
-    out = {}
-    
-KeyError: 'sw16_134ad'
+vote 1, back up against belly up, clicks of sw16_134ad: +6.41% (95% by date +3.8 to +9.7), above zero on 17 of 22, two-sided p 0.002
+vote 2, right side up against left side up, clicks of sw16_134ad: -0.11% (95% by date -2.8 to +2.1), above zero on 11 of 22, two-sided p 0.836
+on a side against back up: gap -2.46% (95% by date -3.5 to -1.3), above zero on 4 of 22, mean of dates -2.20%, below zero on 12 of 14, exact sign flips over dates two-sided p 0.0106
+belly up against back up: gap -2.96% (95% by date -4.9 to -1.3), above zero on 6 of 22, mean of dates -3.21%, below zero on 9 of 14, exact sign flips over dates two-sided p 0.0126
+belly up against on a side: gap -0.50% (95% by date -2.1 to +0.9), above zero on 9 of 22, mean of dates -1.01%, below zero on 9 of 14, exact sign flips over dates two-sided p 0.3049
+rolled, side or belly, against back up: gap -2.71% (95% by date -3.9 to -1.5), above zero on 6 of 22, mean of dates -2.70%, below zero on 11 of 14, exact sign flips over dates two-sided p 0.0065
 
