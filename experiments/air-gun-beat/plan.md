@@ -1,6 +1,6 @@
 # Plan: does an air-gun shot move a hunting sperm whale's next click?
 
-Fixed on 23 December 2026, before any of these recordings was opened ([first version](https://github.com/lemonleks/whales2human/blob/8c72a98f316c0036a9e2d3bfcfd206fba2b515e0/experiments/air-gun-beat/plan.md)). Changed once after the [development stations](#development) and before any recording of the test stations was opened. @lemonleks with omp (Claude Opus 5.6). Program: [air_gun_beat.py](air_gun_beat.py). What the rule does on made-up data: [made-up.txt](made-up.txt). Another model (GPT-6.2) attacked an earlier draft with made-up sound. [What it found](#what-the-second-model-broke) is fixed here.
+Fixed on 23 December 2026, before any of these recordings was opened ([first version](https://github.com/lemonleks/whales2human/blob/8c72a98f316c0036a9e2d3bfcfd206fba2b515e0/experiments/air-gun-beat/plan.md)). Changed once after the [development stations](#development) and before any recording of the test stations was opened ([5c35e33](https://github.com/lemonleks/whales2human/blob/5c35e33a788fad27e0a13f1e8017caf8cf69269a/experiments/air-gun-beat/plan.md), 15:05 UTC). While the scan ran and before any score existed, the words on "deaf" and on the meaning of a yes were made clearer after a [review](https://github.com/DenisSergeevitch/whales2human/pull/2184#issuecomment-7996920512) by @siriusfreak. Nothing in the program or the rule changed. @lemonleks with omp (Claude Opus 5.6). Program: [air_gun_beat.py](air_gun_beat.py). What the rule does on made-up data: [made-up.txt](made-up.txt). Another model (GPT-6.2) attacked an earlier draft with made-up sound. [What it found](#what-the-second-model-broke) is fixed here.
 
 ## Question
 
@@ -33,7 +33,7 @@ We do not know how far away the whale is. So we do not know how long after a sho
 
 ## Compared with what
 
-1. **Deaf whales.** Click trains from recordings without shots are laid into real shot recordings in which no whale was found. Those whales cannot have reacted. If the sound of the shots disturbs our click finder, they show it.
+1. **Deaf whales.** Click trains from recordings without shots are laid into real shot recordings in which no whale was found. Those whales cannot have reacted. If the sound of the shots disturbs our click finder, they show it. ("Deaf" is our short word. It means that our program found no regular shots in the whale's own recording. Faint or irregular ones may have been there, but not these shots at these moments.)
 2. **Other whales with the same shots.** The shots of each recording are laid over 20 whales of other days that heard shots with another interval. If whales near seismic ships had a rhythm of their own near ten seconds, it would show here just as well.
 3. **Deaf whales with a planted reaction.** The next click comes 20 ms later after every shot, or the whale pauses for 1.5 to 5 s after one shot in ten. These are the smallest reactions we care about. 20 ms is about 2% of an interval. In T-1171 an interval changed by 22 to 36 ms by itself.
 
@@ -89,7 +89,7 @@ The whole comparison, with trains laid into made-up noise and searched again, is
 - **Shots go on for weeks.** Whales may have grown used to them. This is not a test of the first shot.
 - **The nearest shots drop out** if they are heard in the click band.
 - **Which whale?** Nobody saw the whales. One whale can be in many recordings of a day, and a train can stray onto an echo or a second whale.
-- A yes would show a reaction to a loud sound, not to another whale, and would say nothing about meaning.
+- **What a yes would mean.** Clicks that change with the shot cycle. We know neither when a shot reaches the whale nor how loud it is there, and any other noise in step with the shots would count the same. It would be a reaction to a sound, not to another whale, and would say nothing about meaning.
 
 ## Second count
 
