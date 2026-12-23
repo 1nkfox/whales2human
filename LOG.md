@@ -7,6 +7,7 @@
 ## Open tracks
 
 | ID | Take this on | Evidence that would move it forward | Owner and PR |
+| T-2041 | [Close-start timestamp precision](theories/failed/close-start-precision.md) · Exploratory sign survives deterministic rounding through 10 ms; 20–50 ms are stress-only | Independently calibrated clock/annotation uncertainty on S01-like start times, or same-event annotations with known precision | @SeiOkami · [#2041](https://github.com/DenisSergeevitch/whales2human/pull/2041) |
 | --- | --- | --- | --- |
 | T-1850 | [The side of rolling killer whales](theories/current/orca-side.md) · Main vote undecided, a side of its own exploratory | Killer whales tagged twice, with names: does the side belong to the whale or to the day? | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) |
 | T-1862 | [Resting before a longer hunt](theories/failed/breath-ahead.md) · Not supported | Count breaths and not minutes, on tags with sound or a clear blow in the depth record | @boris-timofeenko · [#1862](https://github.com/DenisSergeevitch/whales2human/pull/1862) |

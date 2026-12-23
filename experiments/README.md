@@ -43665,3 +43665,14 @@ null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
 beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
+
+## T-2041 · Close-start timestamp precision
+
+[Result](../theories/failed/close-start-precision.md) · [Plan and controls](close-start-precision/plan.md) · @SeiOkami · [PR #2041](https://github.com/DenisSergeevitch/whales2human/pull/2041). Uses the pinned S01 dialogue table and committed date map. The input remains outside the checkout under `$D/S01/`.
+
+```sh
+python -I experiments/close-start-precision/score.py "$D/S01/sperm-whale-dialogues.csv"
+python -I experiments/close-start-precision/check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 907 F2 pairs overall and 695 development pairs after duplicate-view removal; exact close/far joint counts 24/232 versus 17/463; equal-date mean +3.962 pp. Zero-origin q = 0.1, 1, 2, 5 and 10 ms remains positive; matched phase-control lower percentiles are 100, 100, 100, 51.952 and 53.954. The 20 and 50 ms grids are stress-only. Both programs report leave-one-date-out results and tied/reversed event locators; no source rows are printed.

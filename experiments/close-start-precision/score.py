@@ -70,14 +70,29 @@ def main(path):
         if d<'2015-04-01':
             from collections import Counter
             print(d,dict(sorted(Counter(digits[d]).items())))
-    def show(label,res):
+    def show(label,res,q=None,phase_by=None):
         m,per,ties,rev=res; print(label,'equal_date_mean_pp',round(m*100,5),'ties',ties,'order_reversals',rev)
         for d in sorted(per):
             cj,cn,fj,fn=per[d]; print(' ',d,f'{cj}/{cn}',f'{fj}/{fn}')
+        leave=[]
+        for omitted in sorted(per):
+            ds=[(x/j-y/k) for d,(x,j,y,k) in per.items() if d!=omitted and j and k]
+            if ds: leave.append((omitted,round(sum(ds)/len(ds)*100,5)))
+        print(' leave_one_date_out_pp',leave)
+        tied=[]; reversed_=[]
+        for o in kept:
+            x,y=o['a']['_t'],o['b']['_t']
+            if q is not None:
+                ph=(phase_by or {}).get(o['rec'],Decimal(0)); xr=qtime(x,q,ph); yr=qtime(y,q,ph)
+                if xr==yr and x!=y:tied.append((o['a']['REC'],o['a']['_i'],o['b']['_i']))
+                if (x-y)*(xr-yr)<0:reversed_.append((o['a']['REC'],o['a']['_i'],o['b']['_i']))
+        print(' newly_tied_locators',tied)
+        print(' reversed_order_locators',reversed_)
     show('exact',base)
     for ms in ('.1','1','2','5','10','20','50'):
         q=Decimal(ms)/1000
-        z=val(defaultdict(Decimal),q); show(ms+'ms-zero',z)
+        phases=defaultdict(Decimal)
+        z=val(phases,q); show(ms+'ms-zero',z,q,phases)
         ctr=[]
         for j in range(999):
             phases={r: q*Decimal(j)/Decimal(999) for r in recs}

@@ -56,3 +56,8 @@ for ms in (0,.1,1,2,5,10,20,50):
   else:z[2]+=int(j);z[3]+=1
  ds=[(v[0]/v[1]-v[2]/v[3]) for v in g.values() if v[1] and v[3]]
  print('q_ms',ms,'mean_pp',round(sum(ds)/len(ds)*100,5),'ties',ties,'reversals',rev,'date_counts',dict((d,tuple(v)) for d,v in sorted(g.items())))
+ loo=[]
+ for omitted in sorted(g):
+  left=[x/j-y/k for d,(x,j,y,k) in g.items() if d!=omitted and j and k]
+  if left:loo.append((omitted,round(sum(left)/len(left)*100,5)))
+ print('leave_one_date_out_pp',loo)
