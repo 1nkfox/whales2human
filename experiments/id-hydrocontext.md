@@ -80,3 +80,8 @@ within 3 ms for all 28 unlinked May offers. In the [wrong-minute
 control](id-hydrodecoy.md), a single unrelated peak attracted 59 raw
 June offers. Earlier peak normalization reduced the count to one.
 The three earlier windows showed no reduction under replacement.
+
+[Reciprocal matching](id-hydromutual.md) removed five of six
+wrong-minute offers after prior-peak normalization, losing one
+intact timing agreement. Against a forward ranking at equal
+volume, only one June event separated the two rules.
