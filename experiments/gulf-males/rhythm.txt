@@ -20,9 +20,19 @@ MC: 309 files, 50834929 clicks to 16 May 2017, 209292 slots
 3. The first hours. A slow whale is one called middle or large
    as labelled: 1011 episodes, only after 195, only before 119, p 0.0001
       without GC from July 2016: 890 episodes, only after 162, only before 108, p 0.0011
+      from August 2015: 312 episodes, only after 66, only before 39, p 0.0201
    visits of groups, 2073: called slow in 16.0% of the first three slots and 10.4% of the last three
       after a pause of 10 to 55 min inside a visit less before it: -0.001 +- 0.002 (25059)
       after a pause of 60 to 120 min inside a visit less before it: -0.003 +- 0.009 (1629)
       after a pause of 125 to 240 min inside a visit less before it: +0.036 +- 0.013 (931)
    slow labels at both ends of group visits taken away: 955 episodes, only after 125, only before 71, p 0.0002
       without GC from July 2016: 839 episodes, only after 100, only before 62, p 0.0049
+      from August 2015: 297 episodes, only after 43, only before 26, p 0.0900
+
+4. Whose slow clicks are they? The same episodes, parted
+   slow clicks inside a visit of a group: 686 episodes, only after 75, only before 41, p 0.0021
+   slow clicks that touch no visit: 269 episodes, only after 50, only before 30, p 0.0452
+      from August 2015: 109 episodes, only after 17, only before 13, p 0.6404
+   a group is six small slots or more within the 4 h: 955 episodes, only after 149, only before 126, p 0.1760
+      without GC from July 2016: 839 episodes, only after 128, only before 112, p 0.3237
+      from August 2015: 297 episodes, only after 49, only before 41, p 0.4669

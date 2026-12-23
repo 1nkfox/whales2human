@@ -2,7 +2,7 @@
 
   rhythm.py GULF.zip CLICKS.zip
 CLICKS.zip is GOM_2010-2021.zip of Frasier et al. 2025 (doi 10.5061/dryad.9zw3r22n4, CC0): the time of every click at the same recorders. Needs NumPy and h5py, a minute on eight cores.
-Only deployments up to May 2017 are read. GC11 to 13, MC13 and 14 and DT12 and 13 are kept unseen for a later test. Please do not open them for this question.
+Only deployments up to May 2017 are read. GC11 to 13, MC13 and 14 and DT12 and 13 have not been read.
 """
 import hashlib, importlib.util, io, os, re, sys, zipfile
 from concurrent.futures import ProcessPoolExecutor
@@ -86,16 +86,21 @@ def chance(W, X):
     return q / q.sum(1, keepdims=True)
 
 
-def one_sided(sites, name, late=True):
-    """Is the small class heard within 4 h after a slow whale and not before, or before and not after?"""
+def one_sided(sites, name, least=1, own=None):
+    """Is the small class heard within 4 h after a slow whale and not before, or before and not after? least: small slots that make a group.
+    own: slots of group visits by site. Then the episodes are parted by whether their slow clicks touch such a visit."""
     T = []
     for k, q in enumerate(sites):
         e = q.episodes(s.MIDDLE | s.LARGE)
         e = e[q.windows(e[:, 0], e[:, 1], s.SPAN)[0]]
         i = np.arange(48)
-        T.append(np.c_[np.full(len(e), k), e[:, 0], q.heard[e[:, :1] - 1 - i].any(1), q.heard[e[:, 1:2] + 1 + i].any(1)])
+        touch = np.array([own is not None and np.any(own[k][a:b + 1] & (q.code[a:b + 1] > s.SMALL)) for a, b, _ in e], bool)
+        T.append(np.c_[np.full(len(e), k), e[:, 0], q.heard[e[:, :1] - 1 - i].sum(1) >= least, q.heard[e[:, 1:2] + 1 + i].sum(1) >= least, touch])
     T = np.vstack(T)
-    for text, m in ((name, np.ones(len(T), bool)), ("      without GC from July 2016", (T[:, 0] != 1) | (T[:, 1] < GC10))):
+    parts = [(name, np.ones(len(T), bool)), ("      without GC from July 2016", (T[:, 0] != 1) | (T[:, 1] < GC10)), ("      from August 2015", T[:, 1] >= slot("2015-08-01"))]
+    if own is not None:
+        parts = [("   slow clicks inside a visit of a group", T[:, 4] > 0), ("   slow clicks that touch no visit", T[:, 4] == 0), ("      from August 2015", (T[:, 4] == 0) & (T[:, 1] >= slot("2015-08-01")))]
+    for text, m in parts:
         before, after = T[m, 2] > 0, T[m, 3] > 0
         w = np.unique(T[m, 0] * 10000 + T[m, 1] // s.WEEK, return_inverse=True)[1]
         d = np.bincount(w, after * 1.0 - before)
@@ -178,11 +183,16 @@ def main(gulf, path):
     print(f"   visits of groups, {len(F)}: called slow in {np.mean(F):.1%} of the first three slots and {np.mean(E):.1%} of the last three")
     for (lo, hi), d in pause.items():
         print(f"      after a pause of {5 * lo} to {5 * hi - 5} min inside a visit less before it: {np.mean(d):+.3f} +- {np.std(d) / len(d) ** .5:.3f} ({len(d)})")
-    for q in sites:
+    own = [np.zeros(q.n, bool) for q in sites]
+    for q, o in zip(sites, own):
         for g in visits(q):
+            o[g] = True
             i = np.r_[g[:3], g[-3:]]
             q.code[i[q.code[i] != s.SMALL]] = 0
     one_sided(sites, "   slow labels at both ends of group visits taken away")
+    print("\n4. Whose slow clicks are they? The same episodes, parted")
+    one_sided(sites, "", own=own)
+    one_sided(sites, "   a group is six small slots or more within the 4 h", least=6)
 
 
 if __name__ == "__main__":

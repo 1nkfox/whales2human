@@ -6,7 +6,7 @@
 
 So on average groups do not clear out for a day when a male comes by, and he does not leave more of them behind. For the three places together, a fall by more than 11% and a rise by more than 27% lie outside the interval, as far as chance goes. **Three quarters of the hours come from one place,** Mississippi Canyon.
 
-**The first hours are another matter and stay open.** At one recorder, in one deployment, groups were heard much more in the three hours after a large whale than in the three hours before. We found that after the score. With labels made another way it is weaker, but it does not go away, and we cannot explain it.
+**The first hours are another matter and stay open.** At one recorder, in one deployment, groups were heard much more in the three hours after a large whale than in the three hours before. We found that after the score. With labels made another way it is weaker, and most of it turns out to be about how a group's own visit begins, not about two whales.
 
 ## Why ask
 
@@ -72,7 +72,20 @@ The second agent found the same without knowing our numbers. The clicks run on e
 - **It leans on Green Canyon from July 2016.** Without it our count is 162 and 108 (p = .001), and 100 and 62 without the labels at the ends of visits (p = .005). The second agent filled the gaps of the click record with hand labels and is left with 93 and 73 there (p = .13).
 - **With the group at least 30 or 60 minutes away it is undecided.** The second agent has 67 and 40, and 45 and 26, but another way to label turns both round.
 
-Whales that arrive ahead of the others, louder whales heard first, or slower clicks on the way in would all look like this.
+
+**Most of this is not about two whales.** *Added later the same day.* A third agent attacked our plan for a test on later years and showed what the count really counts. We checked it with our own program (part 4 of the [output](../../experiments/gulf-males/rhythm.txt)):
+
+| Slow labels at the ends of group visits taken away | Only after | Only before | p |
+| --- | ---: | ---: | ---: |
+| All | 125 | 71 | .0002 |
+| The slow clicks lie inside a visit of a group | 75 | 41 | .002 |
+| They touch no visit | 50 | 30 | .045 |
+| They touch no visit, from August 2015 | 17 | 13 | .64 |
+| All, a group is six small slots or more | 149 | 126 | .18 |
+
+A break in a visit may last 4 h, and we look 4 h ahead. So a group that we find "after" belongs nearly always to the same run of clicks. Much of the order is that a visit begins with slower labels than it ends. A visit that fades out can add to that. For a slow whale by itself, with a clear group after it, too little is left.
+
+**So the lead for a second whale is withdrawn.** What stays is a small fact about visits: they begin slower than they end, 16.0% against 10.4%, and we do not know why.
 
 ## What it does not show
 
@@ -83,7 +96,7 @@ Whales that arrive ahead of the others, louder whales heard first, or slower cli
 
 ## What next
 
-**One test on years that nobody here has opened.** The click record goes on after May 2017: GC11 to 13, MC13 and 14, DT12 and 13. We keep them unseen and ask others to leave them closed for this question. The plan has to be public first, and it has to take out the slow start of a group's own visit. New days at the same places can confirm the order. They cannot say whether it holds elsewhere.
+We had written a plan for one test on the clicks after May 2017 and **did not run it**. It would have asked how a visit begins and would have looked like an answer about two whales. GC11 to 13, MC13 and 14 and DT12 and 13 are still unopened by us, some 2,700 days. They are worth a better question, one with whales that can be told apart.
 
 ## Sources
 

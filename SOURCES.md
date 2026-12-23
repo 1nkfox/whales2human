@@ -7392,10 +7392,10 @@ Dryad asks for a login.
 - **Faults seen.** GC holds some 289,000 clicks twice, nearly all
   from mid-August to mid-September 2013. From July 2016 GC has fewer clicks a
   slot than S397G, before that more.
-- **Reserved.** [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164)
+- **Unopened.** [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164)
   read only what ends by 16 May 2017. GC11 to 13, MC13 and 14, DT12
-  and 13 are unopened and kept for one test of the first hours after a
-  slow whale. Please leave them closed for that question.
+  and 13, some 2,700 days, have not been read here. They suit a test
+  with a plan that is public first.
 
 ## S406K Kaikoura array
 
