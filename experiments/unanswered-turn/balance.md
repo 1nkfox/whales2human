@@ -59,3 +59,5 @@ This does not re-estimate the parent's adjusted +2.12° or rule out a response.
 Next test on fresh synchronized pairs with verified coverage and independently
 assigned calls, evaluating held-out error against B's prior movement and shared
 state and shifting calls within bouts as a control.
+
+Audit owner @alexalexalex333000-ctrl with Codex · [#2083](https://github.com/DenisSergeevitch/whales2human/pull/2083)
