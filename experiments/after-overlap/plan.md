@@ -361,3 +361,49 @@ of the replay guide.
 ratio for the wearer: 1.05, 1.00 and 0.89 in the three worlds without a reaction, 0.69
 with a joiner held back. The interval lay wrongly above 1 in 5, 0 and 0 of 50. So it
 is a little too narrow, and a lower limit just above 1 would mean little.
+
+**What Note 5 said** ([output](note5-output.txt)): β stays below 0 with an intercept per
+date (−0.51 and −0.49, both intervals below 0). The wearer's early return on S19A falls
+from × 1.72 to × 1.30 (1.02 to 2.09).
+
+## Note 6, 23 December, corrections after review of #1806
+
+Written before rescoring. The first point comes from the maintainer's
+[review](https://github.com/DenisSergeevitch/whales2human/pull/1806#pullrequestreview-6471187635),
+which reproduced the main counts, the other two from
+[automated](https://github.com/DenisSergeevitch/whales2human/pull/1806#discussion_r5025920856)
+[comments](https://github.com/DenisSergeevitch/whales2human/pull/1806#discussion_r5025920861).
+Each was checked against the data first. All three are right.
+
+1. **Joiner against opener (test B): a coding error.** Note 2 follows every pair of
+   test 2 until someone calls, 15 s pass or the recording ends. The program was given
+   only the pairs with a next start. That left out 15 of 498 (8 companion joins, 7
+   wearer joins) because of what happened later. Now all 498 are followed. Old values:
+   × 0.78 (0.61 to 1.01) for both, × 0.97 (0.64 to 1.32) for wearers, × 0.59 (0.28 to
+   1.24) for others. The invented whales went through the same line and are rerun.
+2. **Newcomers and the end of a recording: a flaw in the frozen rule**, which the
+   program followed. A case without a next start counts as 15 s of waiting. But 30 of
+   the 32 such cases with nobody joining lie less than 15 s before the last mark of
+   their recording. What follows is unknown, not silent. Own intervals are cut there,
+   this one should be too. Exposure falls from 2,060 to 1,610 s and the newcomer rate
+   rises from .0083 to .0106 per second (17 newcomers). `--censor` applies the cut to
+   every number of `score.py` and `rivals.py`. The frozen rule stays the default,
+   because it was fixed in advance, and both are published. **If a verdict or reading
+   differs, the one with the cut counts.**
+3. **Disputed wearer codas in May 2018: a gap in the screen.** Three sheets left out as
+   second views (sw140b 19, 21, 26) were never read, so the screen of this plan could
+   not work. Nine wearer codas (3 in sw140a 15, 6 in sw140a 16) are credited to the
+   wearer of the other tag as well, as
+   [T-493](../../theories/current/may-join.md#corrections-after-review-493) found. The
+   sheets are now read for the screen only. Reading them is not enough: each S04 clip
+   has a clock of its own (offsets +1.19 and −18.28 s), and one commonest offset per
+   pair of *tags* would miss the three in clip 15. For S04 the offset is taken per pair
+   of *clips*. S19A is unchanged. The plan excluded disputed codas from the start, so
+   the corrected May numbers replace the old ones, by the reading of Note 4. Old
+   values: wearer × 1.67 (0.82 to 3.13), undecided.
+
+Also counted, because a screened coda can still be somebody's *next* start: how many
+early returns are disputed codas themselves.
+
+[check_notes.py](check_notes.py), new and without shared code, recomputes the point
+estimates of all three corrections.
