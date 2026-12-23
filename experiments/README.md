@@ -13686,6 +13686,18 @@ python -I experiments/paired-descent-pace/path_check.py "$D/clall.txt"
 
 Expect 61/61 and 33/35 outcomes. Adding movement to recent depth changes error from 71.647216 to 69.649401 m and 72.681752 to 76.113521 m respectively. The second program checks the substitutions and 148 and 100 truncated decisions. The third gives 54 and 19 comparable smooth paths and one candidate history match in the extra group. The fourth finds minimum clock adjustments of 100 and 283 ms on a 1 ms grid, zero changed assignments. Keep case output local.
 
+**[Checking the six possible acoustic links](paired-descent-pace/arrival-result.md)** · [Plans and challenges](paired-descent-pace/arrival-plan.md) · [Run on your own timing data](paired-descent-pace/arrival-result.md#run-on-other-paired-recordings)
+
+The first command below needs only NumPy. The second can run on `clall.txt` alone with SciPy. For the audio checks add SoundFile 0.14.0 and xlrd 2.0.2. In `$D/S04` put the 30 original [S04](../SOURCES.md#s04-may-recordings) FLACs and corresponding XLS files from [the audio manifest](may-audio.sha256), [worksheets](inputs.sha256) and [three extra views](sensor-shape.sha256), using just the sw140 and sw143 names. For `--stereo` put [S07](../SOURCES.md#s07-wham-clips) 1204–1422 under `$D/S07` and the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV under `$D/S19A` as in [this manifest](stereo-caller-label.sha256). All inputs checked against their hashes. The one-body comparison uses the [3S report](../SOURCES.md#s164f-double-deployments) as metadata. No manual scoring.
+
+```sh
+python -I experiments/paired-descent-pace/test_arrival.py
+python -I experiments/paired-descent-pace/arrival_check.py "$D/clall.txt" "$D/S04" --stereo "$D"
+python -I experiments/paired-descent-pace/clip_check.py "$D/S04"
+```
+
+Expect six tests, zero robust A leads in six matched issues, 783/783 runs with b first under the one-body point clock and one mark in clip 1357. With an earlier sequence, expect 36/47 correctly timed onset answers on 20 May and 2/5 on the 23rd. The conservative veto leaves 21/23 and 0/0. Keep per-case output local.
+
 ## A companion's last hunt
 
 [T-1369](../theories/failed/companion-depth.md) · [plan and definitions](companion-depth/plan.md) · expected output:

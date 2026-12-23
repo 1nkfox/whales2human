@@ -68,6 +68,8 @@ On 18 extra dives where A's movement and hunting depth pointed opposite ways, mo
 
 **Could B have heard A?** The [one candidate train in A's depth windows](../../experiments/paired-descent-pace/movement-result.md#can-the-two-tags-establish-which-whale-clicked) was eight marks long. All five direct b/c clock matches touched the same marks. The forecast used a third tag for alignment. One reference came later than the decision. Allowing subsecond clock changes, either tag could have led while satisfying all three timing constraints. Neither order changed a single depth forecast.
 
+A [second audit](../../experiments/paired-descent-pace/arrival-result.md) hid the contributing episode when looking for earlier clock references. Across the one depth match and five opening matches excluded from the main score, **no direction was verified**. Five cases allowed either recorder first across all their matched clicks. One had a competing mark. In the May audio an earlier sequence helped identify the right file, yet three of five returned times on the second day were late by 6–9 ms. Use the [timing tool](../../experiments/paired-descent-pace/arrival-result.md#run-on-other-paired-recordings) to flag ambiguous cases. It cannot identify a listener.
+
 ## Where interpretation stops
 
 The same five-click sequence on two tags can mean one source. The copy screen also catches chance matches and depends on clocks, especially the nominal 2010 starts. Neither two pressure paths nor an offset recovered from shared sounds identifies who produced each click. Arrival time, echoes, distance and hearing remain unresolved. No absent listing is interpreted as silence.
