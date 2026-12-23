@@ -2983,6 +2983,10 @@ Tested with Python 3.12.3. Without `--audio`, only xlrd is required. The inputs 
 
 With `--cases`, the final table gives the recording, row numbers, timings in microseconds and displaced cue where available. For May, rows refer to sheet one. The last 20 cases (`sw140a`) are the separate alternate view. They never enter the primary score or its rotation. `within` is the weakest within-call waveform correlation and `margin` is P–B similarity minus the larger of P–A and A–B. Blank cells mean no comparison. No manual reassignment of marks is required.
 
+## T02 · Three calls before an ending
+
+[Plan](sequence-cue/plan.md) · [Replay and results](../theories/failed/sequence-cue.md#replay). Expect 481 and 96 role forecasts plus 3,058 pooled. Compare ordered .14952 against repeating B .12095 on S19A.
+
 ## Historical coda pace
 
 The [historical archive benchmark](../discoveries/watkins-pace.md) fits one coefficient and a calibration median on the seven S01 development dates. It evaluates both on IDcall's 1981–1995 Caribbean subset. The [protocol and lock record](watkins/LOCK.md) describe what was saved before scoring.

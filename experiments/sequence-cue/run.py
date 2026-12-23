@@ -275,7 +275,7 @@ def pooled_data(folder):
             x = [*c,*(t-r.t for r in prior),j-bisect_left(events,(t-10,)),t-prior[-1].end]
             mean = (a+b)/2
             features = np.r_[x,mean,abs(b-a),b-a,(b-a)*(c-mean)]
-            data.append((d,tag,item.row,kind,features,item.summary[2]))
+            data.append((d,tag,item.row,kind,features,item.summary[2],(a[2],b[2],c[2])))
             counts[kind,'kept'] += 1
     print('pooled-support',counts)
     return data
@@ -305,6 +305,16 @@ def transfer(rows):
             print('pooled',d if d!=date.max else 'undated',*rows[i][1:3],y[i],*pred[i])
     for kind in ['dev','may','remote','unknown']:
         mask = np.array([r[3]==kind for r in rows])
+        ys = np.array([r[6] for r in rows])
+        audit = np.column_stack([pred[:,1:3],ys.mean(1),np.median(ys,1)])
+        evaluate('smooth-'+kind,rows,audit,mask)
+        errors = abs(audit-y[:,None])
+        print('equal-row',kind,*errors[mask].mean(0))
+        if kind=='remote':
+            for tag in sorted({r[1] for r in rows if r[3]==kind}):
+                keep = mask & np.array([r[1]!=tag for r in rows])
+                print('delete-file',tag,*errors[keep].mean(0))
+                evaluate('omit-'+tag,rows,audit,keep)
         evaluate('pooled-'+kind,rows,pred,mask)
         means = np.array([abs(pred[ids]-y[ids,None]).mean(0) for d in sorted(set(days))
                           if (ids:=[j for j,r in enumerate(rows) if r[3]==kind and r[0]==d])])
