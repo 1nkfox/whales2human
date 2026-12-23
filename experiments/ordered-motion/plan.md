@@ -235,3 +235,39 @@ preserving the failed primary decision.
    original sample too and refit. It is a conservative contamination
    diagnostic, since the other tag's wearer can indeed be the source.
    No assignment to a named sender or listener.
+
+## Post-review resolution · outcomes already known
+
+[Denis's review](https://github.com/DenisSergeevitch/whales2human/pull/1846#pullrequestreview-6471966090)
+requested a support floor, effect sensitivity and [#1217](../../theories/failed/opening-vertical-speed.md).
+The main scores were already known when this arrived (2acaa0a46).
+The 42-second count was also inspected before this amendment. Do not
+reclassify the original gates as prospective or change their outcome.
+
+For a stronger design require at least five disjoint windows per
+date (so one window has at most one fifth of that date's weight on
+a disjoint check), at least four such dates per panel, and at least
+twice as many disjoint training windows as O slopes in every fold.
+These are minimum safeguards, not evidence of adequate power. Only
+three dates in each panel pass the first floor. Therefore show a
+descriptive refit on these dates only and mark the design unresolved
+for modest effects. Also refit on just disjoint windows on all dates.
+
+Quantify sensitivity of the **original** O rule conditionally on
+these archived features. Use U's out-of-fold forecasts m, residual
+r = observed y − m, one random sign per tag and 42 s cell of issue
+time (floor t/42), sign − if uniform <.5. Simulate y as the larger
+of −abs(v5) and m + sign*r + b*(z(b)−z(a))/ln(2). Here b denotes
+an injected change in m/s per doubling of span. Try 0,.025,.05,.10,
+.20,.40 m/s, no interpolation. Use 2000 draws with NumPy default_rng
+2305 (rows draws, columns sorted cells), same signs at each magnitude.
+Repeat with one sign per date using seed 2306, same ordering. Keep
+observed covariates fixed and refit on simulated outcomes, including
+deletion fits. Evaluate the complete original O criterion with the
+same 999 orientation draws and report the fraction passing, alongside
+the fraction beating U on mean and majority of dates in both panels.
+Use 80% as an illustrative sensitivity level. Verify the fast refits
+against direct ridge computations. Clipping, few dates, shared models,
+adjacent windows across block boundaries and inconsistent simulated
+trajectories preclude population power or a confidence bound. Do not
+select a new prediction from these simulations.

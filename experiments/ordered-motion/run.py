@@ -268,7 +268,7 @@ if __name__=='__main__':
     rows = samples[D(0)]
     for name in ['main','id','unit']:
         evaluate(rows,name)
-    for tag in (sorted(set(labels)-set(dev+later)) if alternate else dev+later):
+    for tag in dev+later:
         evaluate([r for r in rows if r.group[0]!=tag],'omit-'+tag)
     evaluate([r for r in rows if r.group[0] not in ('061b','106a','091a')],'clock')
     for offset in map(D,('-.5','.5')):

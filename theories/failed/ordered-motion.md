@@ -124,8 +124,8 @@ Earlier U lost after removing 061b (.08298 vs .08113).
 - When a different, strictly earlier pair was available, immediate vs
   distant summaries scored .07682 vs .07654 on 444 early and .08125
   vs .08309 on 127 later cases. For pairs of similar windows 12–60 s
-  apart, exchanging the unordered features **helped** on four of five
-  early dates (.07439 exchanged vs .07629 local, 152 pairs). Local
+  apart, exchanging the unordered features **helped** on three of five
+  early dates (one tie, .07439 exchanged vs .07629 local, 152 pairs). Local
   won on four of six later dates (.08332 vs .08388, 52 pairs).
 - On the 579 and 179 windows eligible under all clock shifts, the
   gain of U over C was .00086 and .00110. Moving the motion windows
