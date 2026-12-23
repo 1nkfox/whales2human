@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-2026-12-23 · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126) · No discovery changed. [A companion's search intervals](theories/failed/paired-descent-pace.md) raised depth forecast error on reused recordings. Hearing is unresolved. No progress check changed.
+2026-12-23 · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126) · No discovery changed. [Recent depth helped](experiments/paired-descent-pace/movement-result.md) but the descent adjustment failed on additional dates, either click order fits and a shared trend remains plausible. Separate encounters from the one-site depth finding. No progress check changed.
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 

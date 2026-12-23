@@ -1,6 +1,6 @@
 # T-2126 · Can one whale's early search clicks tell how deep the other will hunt?
 
-**Retire this forecast.** Three minutes into the second whale's search, allowing for both descents and earlier hunting depths gave an average error of **69.65 m**. Adjusting for the first whale's change in click spacing raised it to **70.51 m**. The change helped 25 times and hurt 36 times. Even choosing the best proportional adjustment in the predicted direction *after seeing all 61 answers* could save only **0.34 m**, below the planned 1 m.
+**Recent hunting depth helped on two sets of dates. The extra movement correction failed on the second set.** On 33 additional dives, adjusting for the companion's latest available depth cut mean error from **82.48 to 72.68 m**. Adding its change in early descent raised error to **76.11 m**. A smooth trend through two other hunts, including a future one, did at least as well where we could compare them. Shared conditions remain a plausible explanation.
 
 @Waland2 with OpenAI Codex · [#2126](https://github.com/DenisSergeevitch/whales2human/pull/2126) · 23 December 2026 · Exploratory on reused encounters · [Plan before scoring](https://github.com/Waland2/whales2human/blob/49b5827f74881598135a14b424a85ca3433229d0/experiments/paired-descent-pace/plan.md) · [Conventions](../../experiments/paired-descent-pace/conventions.md) · [Replay](../../experiments/README.md#paired-descent-pace)
 
@@ -10,14 +10,9 @@ Two whales may search the same moving layer of prey. [T-1369](companion-depth.md
 
 Take the latest qualifying descent on tag A that started 2–60 minutes before B's. Measure each tag's median regular click interval in its third minute and compare with its own preceding opening. A 100 ms increase on A moves the forecast **5 m deeper**. A decrease moves it shallower. B is already descending. The target is the median of minute-average depths at listed clicks 10–20 minutes after B's episode began. These are search clicks, distinct from social codas.
 
-| Information used | Mean absolute error, equal weight per date |
-| --- | ---: |
-| Repeat B's previous hunting depth | 80.72 m |
-| Also use B's early depth, speed and beat changes | 75.50 m |
-| Also use A's available hunting depth and change in early descent, the main comparison | **69.65 m** |
-| Also adjust for A's change in beat | 70.51 m |
+Compare absolute errors in metres, averaging dives within each date and weighting the dates equally. On the original dives simply repeating B's preceding depth gave 80.72 m. B's own descent and beat changes lowered that to 75.50 m. Adding A's recent hunting depth and change in early descent together gave 69.65 m.
 
-The gain from adding A's movement could reflect a shared environment. It gives no evidence that B heard a signal. With a longer interval on A, 5 of 24 deeper adjustments helped. In 16 the baseline was already too deep and in three the adjustment overshot. With a shorter interval, 20 of 37 helped. This breakdown was made after scoring.
+**Retire the original beat forecast.** Adding A's beat raised error from 69.65 to 70.51 m. The adjustment helped 25 times and hurt 36 times. Even the best proportional adjustment in the predicted direction after seeing all 61 answers saved only 0.34 m against a planned 1 m. With a longer interval on A, 5 of 24 deeper adjustments helped. In 16 the baseline was already too deep and in three the adjustment overshot. With a shorter interval, 20 of 37 helped. This breakdown was made after scoring.
 
 **One miss.** On 16 August 2010, A's seventh opening (228a) suggested moving B's fifth forecast (228b) 30.50 m shallower. B's recorded depth was 32.20 m deeper than forecast before that adjustment. **One success counted twice as a cue.** On 29 April 2014, the same fourth opening on 119b saved 12.66 m in each of openings eight and nine on 119a. The 61 targets used 54 distinct A openings. The replay lists every miss locally.
 
@@ -56,12 +51,29 @@ These [additional checks](../../experiments/paired-descent-pace/challenge.md) fo
 - **A more flexible adjustment.** A nondecreasing curve through zero could cut error to 62.98 m in hindsight. Learning it on other dates, withholding linked wearers together, gave **82.18 m**. Training across regions gave 74.93 m. A single nonnegative slope gave 69.92 and 69.67 m respectively. Even the best in-sample slope (12.57 m/s) gave 69.31 m. The proportional bound applies only to this baseline and sample.
 - **Continuous pressure.** The planned check retained 10 cases on three of four dates. Using all pressure samples for the target gave 98.33 → 94.74 m, the same 3.59 m improvement as sampling at clicks. Adding 078a/b left 1.34 m on 14 cases. Including possible copies too gave a 0.31 m loss on 35 cases. The pressures can come from the same sensors.
 
+## Which part worked on other dates?
+
+The original 7.7% gain combined two changes. We [separated them before scoring six more dates](https://github.com/Waland2/whales2human/blob/53ada5732e0a68a19d5bfe9b8c3ae4d8a6b13166/experiments/paired-descent-pace/movement-plan.md). Five dates contributed 33 usable dives from 35 forecasts. Their recordings had other project uses. The [full comparison](../../experiments/paired-descent-pace/movement-result.md) gives every date, score and control.
+
+| Adjustment | Original, 61 dives | Extra, 33 dives |
+| --- | ---: | ---: |
+| B's early descent, beat and prior depth | 75.50 m | 82.48 m |
+| Add A's latest available hunting depth | 71.65 m | **72.68 m** |
+| Also add A's change in early descent | **69.65 m** | 76.11 m |
+| Also add A's change in beat | 70.51 m | 74.10 m |
+
+On 18 extra dives where A's movement and hunting depth pointed opposite ways, movement raised error from 82.95 to 88.92 m. It helped five times and hurt 13. Its overall loss survived every single-date deletion and both clock stresses. **Retire the movement addition.** The beat adjustment recovered part of that loss, reversing its original direction. A simpler depth adjustment still did better. [Planted effects](../../experiments/paired-descent-pace/movement-result.md#can-this-detect-a-small-effect) following [@sergey-nechaev's recount](https://github.com/DenisSergeevitch/whales2human/pull/2126#issuecomment-7994347557) show how often small effects could be missed.
+
+**Could both whales be following a shifting layer?** After the score, we withheld the hunt supplying A's depth and drew a straight line through an earlier and a later one. This uses hindsight. On the same 54 original dives, the line gave 55.19 m error against 60.36 m for the latest depth. On 19 extra dives it gave 56.15 against 57.84 m. We found no independent prey measurement synchronized to these pairs.
+
+**Could B have heard A?** The [one candidate train in A's depth windows](../../experiments/paired-descent-pace/movement-result.md#can-the-two-tags-establish-which-whale-clicked) was eight marks long. All five direct b/c clock matches touched the same marks. The forecast used a third tag for alignment. One reference came later than the decision. Allowing subsecond clock changes, either tag could have led while satisfying all three timing constraints. Neither order changed a single depth forecast.
+
 ## Where interpretation stops
 
 The same five-click sequence on two tags can mean one source. The copy screen also catches chance matches and depends on clocks, especially the nominal 2010 starts. Neither two pressure paths nor an offset recovered from shared sounds identifies who produced each click. Arrival time, echoes, distance and hearing remain unresolved. No absent listing is interpreted as silence.
 
 [Estimated tag releases](https://github.com/boris-timofeenko/whales2human/blob/2b90d12f63c618b9533e124f4f0fb28057d05e9e/experiments/tag-off/README.md) cover both tags in 10 cases and one in four more. All checked windows ended at least 158 s before the estimates. The seventh 061b window ran 111 s past the estimate in the broader checks. The primary copy screen excluded it. Removing it left losses of 1.07 m admitting copies, 0.36 m with pressure on that subset and 0.74 m with the later clocks. Attachment on the other records remains uncertain.
 
-**Next test.** On new synchronized tags with confirmed arrivals and an independently mapped prey layer, test early descents where A's recent beat and the measured layer predict opposite changes in B's depth. Reserve whole encounters before scoring.
+**Next test.** Seek independent clock calibration, direct arrivals with source attribution and simultaneous prey profiles on new pairs. Freeze the expected layer before B's decision. Compare a verified early cue with that layer on all dives and on disagreements, preserving B's own descent history. Reserve whole encounters before scoring.
 
 **Credit and verification.** Tiago A. Marques and the original Azores and Dominica field and annotation teams, including the Dominica Sperm Whale Project, supplied [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). Ellen Jacobs and colleagues supplied [S06 v2](../../SOURCES.md#s06-depth-and-posture). Codex designed and ran the test and a separate [reconstruction](../../experiments/paired-descent-pace/verify.py) from the pinned click file. Both agreed on the 61 cases, errors, deletion range and best possible errors. Replacing later marks left all 148 decisions unchanged. Same analyst and recordings throughout.

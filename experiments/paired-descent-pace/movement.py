@@ -363,16 +363,32 @@ def overview(tracks, group, cases=False):
         ),
     )
     if cases:
-        print("local B and A openings, D M H F Y gain")
-        for r in rows:
+        print("local B and A openings, D M H F Y gain F+beat")
+        for r in all_rows:
             p, y, _ = r
+            if y is None:
+                print(
+                    "missing",
+                    p.b,
+                    p.j + 1,
+                    "contributors",
+                    len(p.legs),
+                    "M and beat",
+                    round(p.move, 6),
+                    round(p.beat, 6),
+                )
+                continue
             print(
                 "case",
                 p.b,
                 p.j + 1,
                 ",".join(f"{f.a}/{f.i + 1}" for f in p.legs),
-                *(round(x, 6) for x in (p.depth, p.move, p.h, p.full, y, gain(r))),
+                *(round(x, 6) for x in (p.depth, p.move, p.h, p.full, y, gain(r), p.full + p.beat)),
             )
+    print(
+        "beat wins ties losses",
+        dict(Counter(signs(abs(y - p.full) - abs(y - p.full - p.beat)) for p, y, _ in rows)),
+    )
     print("label n dates wins ties losses prior O usual O+M H F F+beat opposite gain")
     show("all", rows)
     summarize(rows)
