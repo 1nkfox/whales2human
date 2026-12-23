@@ -70,3 +70,14 @@ done
 python3 -IB experiments/id_nameceiling.py ../inputs "$tmp/anchors.csv" "$tmp"
 git diff --exit-code -- experiments/id-nameceiling-*.csv
 ```
+
+## Why did five earlier successes disappear?
+
+A [separate trace](id-nameattrition.md) held the four original
+annotations fixed instead of searching for another quartet. All six
+previously correct joint assignments survived local recentering.
+Only one of those six had all four marks represented in the detected
+list. Of 25 missing marks across the 20 original examples, 24 lost
+their nearby peaks during the 10 ms exclusion step. Extending the
+list alone restored no complete quartet. The annotations guided
+recentering and unmatched signals may still be real clicks.
