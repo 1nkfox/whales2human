@@ -30,6 +30,8 @@ Dives begun 3 to 15 minutes after a companion's. Ends of the listener's dive aga
 
 p is one-sided, from 9,999 shuffles of each listener's own dive lengths over its true dive starts.
 
+The 24 later starts are 24 pairs of listener and companion from 23 distinct dives, because one dive in 2002 has two companions ([review](https://github.com/DenisSergeevitch/whales2human/pull/1328)). No dive end is counted twice in the 13.
+
 **The reused row is not a confirmation.** The 3 to 15 minute band was picked on those dates because it looked strong.
 It adds one thing: the early quitting T-1229 saw really does sit after the stop and not before it.
 
@@ -79,6 +81,13 @@ Also chosen after the score, in [checks.py](../../experiments/silence-or-schedul
 - Shared prey stays open. Two whales may leave a spent patch a few minutes apart.
 - Nothing shows that a listener heard a particular stop. On the new date the two tags share 2,319 clicks, so sound passed between the whales that day.
 - The new date is from Norway, six of the eight reused ones from Dominica. A difference in habit could hide a real effect.
+
+## How many ends could still be predicted?
+
+[The warning-time audit](../failed/known-stop.md) reuses these nine dates.
+Twelve of the 13 endings had already happened by the time the full eight-minute
+gap could be identified. In the remaining pair both last clicks were shallower
+than 100 m. A response to an earlier interruption stays open.
 
 ## What would settle it
 
