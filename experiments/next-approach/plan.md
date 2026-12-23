@@ -1,6 +1,6 @@
 # Plan: does a whale set off towards another one sooner just after a coda than a little later?
 
-Fixed on 22 December 2026, before anyone in this project had opened a film log. The check of a yes was changed on 23 December, also before that. @lemonleks with omp (Claude Opus 5.6). Program: [next_approach.py](next_approach.py). Parent tracks: [T01](../../theories/current/dive-intention.md) and [T-1080](../../theories/current/adult-coda-approach.md).
+Fixed on 22 December 2026, before anyone in this project had opened a film log. On 23 December, also before that, the check of a yes was changed, and the table of codes and the rule for several logs were added. @lemonleks with omp (Claude Opus 5.6). Program: [next_approach.py](next_approach.py). Parent tracks: [T01](../../theories/current/dive-intention.md) and [T-1080](../../theories/current/adult-coda-approach.md).
 
 ## Question
 
@@ -24,6 +24,18 @@ Films with their own sound, on which approaches, touches and codas are noted wit
 ## What is counted
 
 Time runs in whole seconds from the start of the film, rounded down.
+
+**Which of their codes count** is fixed here from the published lists, so that nobody chooses after seeing a log:
+
+| Here | Thesis, Table 4 | 2020 paper |
+| --- | --- | --- |
+| Approach | *Approche* | Approach |
+| Touch | the 13 codes of the class *Contact* | Haptic |
+| Coda | *Coda* | coda |
+| Unclear stretch | sounds noted as *non identifiable* or *cacophonie* | the same, if noted |
+| Not used | *Nage accompagnée*, *Exploration*, *Rotation*, *Sexe sorti*, other sounds | Moving away, Active swimming, Rest, Others |
+
+A combined code such as *Approche.Vrille* counts for each of its parts. For any other log, such a table is written from its code list before any times are read.
 
 - **Move.** An approach or a touch, from its start up to, but not including, its stop, and at least one second. Without a stop it lasts one second. A move that begins while another is under way is not a new one, but time counts as under way until the last of them stops. If both kinds begin in the same second, that is an approach, and it lasts until the later stop.
 - **Start.** What is a new approach is decided from the noted times. The count is then made twice. In the main count, every start is placed 3 seconds earlier, because a log may note it late, but not before the last move stopped. Those seconds then count as under way. In the second count, starts stay as noted. Touches always stay as noted.
@@ -100,6 +112,12 @@ Another model (GPT-6.2 in omp) wrote [recount.py](recount.py) from this plan up 
 
 Holders can run the program themselves. It prints counts per day, two results with their ranges, and the verdict. The day can be any label, so it need not be a date. It prints no times and no film names.
 
+## Several logs
+
+Each log is scored once on its own. When another one arrives, it is scored alone and then once together with all earlier ones, whatever they said. Films and days of different logs are kept apart by their names. The joint run is then the answer, and the single runs stand beside it. A yes from it needs the same check.
+
+This makes small logs useful. Three made-up logs of thesis size arrive one after another ([program](pooled.py), [output](pooled.txt)). The first alone finds a tripling in 38%, all three together in 83%. In the ordinary cases, a yes at any of the three steps is wrong in at most 5%.
+
 ## Limits and stop rule
 
 - **Something that draws both a coda and an approach fakes a yes**, for example a whale coming into view. The coda then still forecasts the approach, but it changes nothing.
@@ -107,4 +125,4 @@ Holders can run the program themselves. It prints counts per day, two results wi
 - A no does not rule out approaches that the log records only as touches.
 - Divers were in the water, and cameras follow the action.
 - Without start times of approaches there is no test. A log with touches alone gives "cannot tell".
-- Each log is scored once. After a no or a "cannot tell" the same films are not cut again.
+- After a no or a "cannot tell", no other rule is tried on the same films.

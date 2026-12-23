@@ -29,13 +29,15 @@ The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it
 
 **Two things can still fake a yes.** One is approaches that were noted too late, so that a call made during the turn seems to come before it. The look at 30 approaches is there for that. In our worst case it cuts such wrong yeses from 98% to at most 3%, or 7% if the viewer is up to a second off. The other is anything that draws both a coda and an approach, such as a whale coming into view. These films cannot rule that out.
 
-**Small logs cannot settle it.** Chance of a yes if a coda really
+**One small log cannot settle it.** Chance of a yes if a coda really
 
 | Log | doubles new approaches | triples them |
 | --- | ---: | ---: |
 | Thesis, 464 codas | 1–13% | 16–41% |
 | 2020 paper, 1,324 codas, if all film was coded | 17–27% | 75–92% |
 | The same codas, if about 8 hours were coded | 9–12% | 38–52% |
+
+**Several small logs together can.** Of three made-up logs of thesis size, the first alone finds a tripling in 38%, all three together in 83%. So every further log counts, even a short one. The [plan](../../experiments/next-approach/plan.md#several-logs) fixes how they are put together.
 
 With five times the film of the 2020 paper, a doubling was found in 69 to 81% of made-up logs if all of it was coded. If only about 8 of every 25 hours were, it was found in 33 to 47%.
 

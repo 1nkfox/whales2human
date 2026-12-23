@@ -42101,9 +42101,10 @@ python3 -I $E/next_approach.py --log "$D/example/films.csv" "$D/example/moves.cs
 python3 -I $E/recount.py "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
 python3 -I $E/next_approach.py --simulate
 python3 -I $E/late_check.py
+python3 -I $E/pooled.py
 ```
 
-Expect `self-test passed: 600 films counted twice`. For the example, expect 2,981 seconds with 111 starts after a fresh coda, 2,974 seconds with 63 starts after an older one, the results 1.82 and 3.02, and `verdict: yes`. The example has a tripling built in. The recount gives the same counts, 1.8183 and 3.0192. The last two commands take about 15 and 6 minutes. The second of them compares ways to check a yes against the films ([output](next-approach/late_check.txt)). Add `--runs 50` to either for a quick look, or `--scale 5` to `--simulate` for the [larger logs](next-approach/simulation-5x.txt). With a real log, `--log` is run once.
+Expect `self-test passed: 600 films counted twice`. For the example, expect 2,981 seconds with 111 starts after a fresh coda, 2,974 seconds with 63 starts after an older one, the results 1.82 and 3.02, and `verdict: yes`. The example has a tripling built in. The recount gives the same counts, 1.8183 and 3.0192. The last three commands take about 15, 6 and 3 minutes. `late_check.py` compares ways to check a yes against the films ([output](next-approach/late_check.txt)). `pooled.py` puts small logs together ([output](next-approach/pooled.txt)). Add `--runs 50` to any of the three for a quick look, or `--scale 5` to `--simulate` for the [larger logs](next-approach/simulation-5x.txt). With a real log, `--log` is run once.
 
 ## Received dive
 
