@@ -196,9 +196,9 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1404](https://github.com/DenisSergeevitch/whales2human/pull/1404). No discovery changed and the progress bar is unchanged. [Endings of calls](theories/failed/ending-change.md) did not change with another whale's call, and a link with the caller's own descent was not established after a control for its earlier movement. Endings of others did not forecast the listener.*
 
-*Reviewed 2026-12-23 in [#2182](https://github.com/DenisSergeevitch/whales2human/pull/2182). No discovery changed and the progress bar is unchanged. The second program of [the null bench](tools/null-bench.md) now checks its input file and gives the same five numbers on every run. No reading changes.*
+*Reviewed 2026-12-23 in [#2182](https://github.com/DenisSergeevitch/whales2human/pull/2182). No discovery changed and the progress bar is unchanged. The second program of [the null bench](tools/null-bench.md) now checks its input file, states its rule for voices with equal counts of codas and gives the same numbers on every run. No reading changes.*
 
-*Reviewed 2026-12-22 in [#1674](https://github.com/DenisSergeevitch/whales2human/pull/1674). No discovery changed and the progress bar is unchanged. [The null bench](tools/null-bench.md) measures how often usual chance comparisons find something in studies without an effect. No published result was rescored.*
+*Reviewed 2026-12-22 in [#1674](https://github.com/DenisSergeevitch/whales2human/pull/1674). No discovery changed and the progress bar is unchanged. [The null bench](tools/null-bench.md) measures how often usual chance comparisons find something in studies without an effect. No published result was rescored. Its second program was corrected in [#2182](https://github.com/DenisSergeevitch/whales2human/pull/2182).*
 
 *Reviewed 2026-12-22 in [#1653](https://github.com/DenisSergeevitch/whales2human/pull/1653). No discovery changed. The [share of calls that a tag table lists](experiments/listing-share/README.md) is a correction for later comparisons across depths. It uses spent dates, and no progress check moves.*
 
