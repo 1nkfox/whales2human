@@ -45,6 +45,7 @@ def collect():
            tuple(int(r[c]) for c in cols)
            for r in csv.DictReader(source("rows.tsv"), delimiter="\t")}
     rows = defaultdict(list)
+    mature = defaultdict(list)
     replay = {}
     total = active = 0
     tracks = {}
@@ -69,13 +70,17 @@ def collect():
             if keep:
                 replay[name, pair, t] = ae, al, be, bl, post
             key = p["date"], name, pair.split("->")[1], t
-            rows[key].append((ae, al, be, bl, post, ne, nl, keep))
+            row = (ae, al, be, bl, post, ne, nl, keep)
+            rows[key].append(row)
+            histories = (v[:bisect_left(v, t)] for v in (a, b))
+            if all(len(v) >= 15 and v[-1]-v[0] >= 30 for v in histories):
+                mature[key].append(row)
     print("files, paired files, tracks, ordered pairs, grid, active, noise retained",
           len(files), len({p["file"] for p in pairs}), len(tracks), len(pairs),
           total, active, len(replay))
     print("published, missing, extra, changed counts", len(ref), len(ref.keys()-replay.keys()),
           len(replay.keys()-ref.keys()), sum(ref[k] != replay[k] for k in ref.keys() & replay.keys()))
-    return rows
+    return rows, mature
 
 
 def design(rows):
@@ -136,9 +141,12 @@ def score(rows, verbose):
 
 
 if __name__ == "__main__":
-    data = collect()
+    data, mature = collect()
     kept = {k: v for k, v in data.items() if v[0][-1]}
     print("recipient times, retained", len(data), len(kept))
     score(data, True)
     print("retrospective noise filter")
     score(kept, False)
+    print("supplement: minimum prior track support, pairs and recipient times",
+          sum(map(len, mature.values())), len(mature))
+    score(mature, False)

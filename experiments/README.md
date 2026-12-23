@@ -44534,3 +44534,23 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+
+## T-2086 · Size of a rate change
+
+[Finding](../theories/failed/pace-instability.md) · [Plan](pace-instability/plan.md) · [Output](pace-instability/output.txt)
+
+Python 3.10+ and NumPy (tested with 2.3.5). No downloads or manual steps.
+Run from the root with the three T-1429 tables already in experiments.
+The first command verifies their SHA-256 after LF normalization, then
+rebuilds histories, scores both surveys and repeats with prior track
+support. The second uses the published TSV counts, the JSONL noise bins
+and date-averaged normal equations in a separate implementation.
+
+```sh
+python -I experiments/pace-instability/score.py
+python -I experiments/pace-instability/check.py
+```
+
+Expect 4,008 active windows, 1,895 recipient times and mean squared
+error 0.63796732 to 0.64667970. Prior track support leaves 2,006
+windows at 1,012 recipient times.

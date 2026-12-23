@@ -61,3 +61,15 @@ scores = np.mean(results, axis=0)
 print("MSEs, gain contributions zero / nonzero", *[f"{v:.8f}" for v in scores[:4]])
 print("zero outcomes", int(sum(row[-1] for row in results)))
 np.testing.assert_allclose(scores[:2], [0.63796732, 0.64667970], atol=1e-8, rtol=0)
+
+# Supplement: cross-reference each published key against track birth times.
+ready = {}
+for line in (root / "california-rate-coupling-pairs.jsonl").read_text().splitlines():
+    p = json.loads(line)
+    ready[p["file"], p["pair_id"]] = max(
+        next((x for x in p[k][14:] if x-p[k][0] >= 30), float("inf"))
+        for k in ("tA", "tB"))
+mature = [sum(t > ready[file, r["pair_id"]] for r in group)
+          for (_, file, _, t), group in cells.items()]
+print("prior support: windows and recipient times", sum(mature), sum(map(bool, mature)))
+assert (sum(mature), sum(map(bool, mature))) == (2006, 1012)
