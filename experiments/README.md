@@ -92,6 +92,17 @@ python3 -I experiments/island-returns/run.py experiments/near-join-calls.csv
 python3 -I experiments/island-returns/check.py experiments/near-join-calls.csv
 ```
 
+## T-1905 follow-up · Signed return versus mirror-band decoy (#2278)
+
+[Result and input versions](../theories/current/island-returns.md#signed-return-versus-mirror-band-decoy) · [Frozen plan](return-mirror/plan.md) · [Scorer](return-mirror/run.py) · [Independent integer-clock check](return-mirror/check.py)
+
+On the same four already-exposed dates, 6 of 20 eligible prefixes returned to the observed signed-delay band and none to its opposite-sign mirror. The date-equal contrast was +0.312, positive on three dates and zero on one; without the echo screen, 7 of 21 returned to the observed band and none to the mirror. Exploratory array-side specificity only; no source identity or biological listener is established.
+
+```sh
+python3 -I experiments/return-mirror/run.py experiments/near-join-calls.csv
+python3 -I experiments/return-mirror/check.py experiments/near-join-calls.csv
+```
+
 ## Dive floor
 
 [T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).

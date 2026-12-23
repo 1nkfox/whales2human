@@ -40,6 +40,31 @@ These are the same four array encounters as [#1437](../../theories/current/near-
 
 The next step is independently localized calls with click-by-click delays and calibrated error bounds. Verify assignments from the first three clicks against other receivers and establish enough returns before using the prediction rule.
 
+## Signed return versus mirror-band decoy (#2278)
+
+The frozen follow-up [plan](../../experiments/return-mirror/plan.md) asked whether valid first returns to the B0/B1 signed-delay band outnumber first returns to its equal-width opposite-sign mirror, using the same A3 clock and five-second window. This is a geometry-motivated alias control, not an estimate of reflection probability. It reuses the same four previously examined S08 encounter groups and the same derived table as [#1437](near-join.md) and [#1905](https://github.com/DenisSergeevitch/whales2human/pull/1905); the comparison is exploratory.
+
+| Encounter in 2017 | Prefixes / mirror eligible | Observed valid / ambiguous / absent | Mirror valid / ambiguous / absent | Observed-only / mirror-only | Rate difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 16 July | 3 / 3 | 2 / 0 / 1 | 0 / 0 / 3 | 2 / 0 | +0.667 |
+| 31 July | 1 / 1 | 0 / 0 / 1 | 0 / 0 / 1 | 0 / 0 | 0.000 |
+| 18 September | 11 / 11 | 2 / 2 / 7 | 0 / 0 / 11 | 2 / 0 | +0.182 |
+| 28 October | 5 / 5 | 2 / 1 / 2 | 0 / 0 / 5 | 2 / 0 | +0.400 |
+| Total | 20 / 20 | 6 / 3 / 11 | 0 / 0 / 20 | 6 / 0 | — |
+
+No opportunity was excluded for overlapping mirror bands. Across dates, the equal-date mean observed-minus-mirror return rate was **+0.312**, with leave-one-date-out values +0.194 to +0.416; three dates were positive and one tied. The largest date supplied one third of the six-case observed-only excess. With no echo screen, 21 prefixes on four dates produced 7 observed returns and zero mirror returns; the equal-date contrast was +0.437 (leave-one-date-out +0.361 to +0.522), and the largest date supplied 2/7 of the excess. Both independent scripts agree exactly. The frozen descriptive specificity gates were met on these reused dates.
+
+This supports only a same-corpus exploratory difference in the catalogue's signed delay assignments. Mirror-band absences are absences of qualifying table rows, not evidence of silence. The array-side delay cannot identify direct versus reflected sound, a whale, or a listener, and four previously exposed encounters do not provide independent confirmation. The original rhythm-transfer question remains insufficiently supported. Next: independently localize direct arrivals and calibrate click-by-click TDOA error on new encounters before revisiting a returning-train assignment.
+
+Replay from the repository root:
+
+```sh
+python3 -I experiments/return-mirror/run.py experiments/near-join-calls.csv
+python3 -I experiments/return-mirror/check.py experiments/near-join-calls.csv
+```
+
+The first program uses exact decimals; the second rebuilds the calculation in integer microseconds. Both verify the pinned input SHA-256. No source rows or audio are redistributed.
+
 ## Replay
 
 Use the [S08](../../SOURCES.md#s08-hawaiian-array) derived [call table](../../experiments/near-join-calls.csv), NOAA Pacific Islands Fisheries Science Center, HICEAS 2017, DCLDE release. Credit @lemonleks for [the click tables](../../theories/current/side-by-side.md), [#1090](../../theories/failed/distant-groups.md) for the run detector and @ponikarovskii for the #1437 detections. Follow the archive terms. No audio or source rows redistributed. Both scripts check the SHA-256 listed in the plan. Run under Python 3.11 or newer, standard library only, from the repository root.
