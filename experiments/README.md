@@ -507,6 +507,10 @@ python3 -I experiments/wearer_physics_check.py --tsv experiments/wearer-physics-
 python3 -I experiments/wearer_physics_stereo_diag.py --tsv experiments/wearer-physics-rows.tsv --s19a "$D/dswp-2014-2016-retagged-maor-2025.csv" --work-dir "$D"
 ```
 
+## T02 · Shared activity
+
+[Plan](shared-activity/plan.md) · [Replay](../theories/failed/shared-activity.md#replay). Expect 755 screened forecasts and 410 cues. Shared 1.30925 vs separate 1.26772, May 1.35196 vs 1.25014. [Review decomposition](shared-activity/review.py) tests hidden histories.
+
 ## T-1429 · Vertical-stereo click-rate coupling (PASCAL 2016 + CCES 2018)
 
 [Failed theory](../theories/failed/california-rate-coupling.md) · [Frozen plan](california-rate-coupling-plan.md) · [Manifest](california-rate-coupling-manifest.tsv) · [Derived pairs](california-rate-coupling-pairs.jsonl) · [Derived table](california-rate-coupling-rows.tsv) · [File counts](california-rate-coupling-files.tsv) · [Archive SHA-256](california-rate-coupling-archives.sha256)
