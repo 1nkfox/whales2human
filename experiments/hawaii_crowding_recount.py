@@ -37,6 +37,8 @@ for name, values in by_metric.items():
     print(f"{name} mean={mean:+.6f}")
     loo = {omit: sum(v for date, v in values.items() if date != omit) / (len(values) - 1) for omit in values}
     print("  leave-one-encounter-out", " ".join(f"omit {date} {value:+.6f}" for date, value in loo.items()))
+    se = ((len(loo) - 1) / len(loo) * sum((x - mean) ** 2 for x in loo.values())) ** 0.5
+    print(f"  {name} encounter jackknife SE={se:.6f}")
 
 # Post-score diagnostics: pooled ceiling and the July 19 crowded cell denominators.
 primary = [r for r in rows if int(r["level_db_from"]) in levels]

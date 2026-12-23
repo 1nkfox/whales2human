@@ -12,14 +12,17 @@ The fixed comparison uses the five development encounters and four 3-dB bins `[1
 
 The interaction in coda-run recovery averaged `+0.0648`; exact whole-coda recovery averaged `+0.1281`. Under the frozen plan this is inconclusive, not a consistent negative result: the all-five-sign criterion failed and the outcome definitions disagree. The lower-level 9-dB sensitivity had means `+0.0070` any-run, `+0.1006` coda-run and `+0.1073` exact whole; the 6-dB bin lacked the four-way common support required by the plan. The small negative any-run mean does not hold across encounters or outcome definitions.
 
-**Post-score diagnostics added after owner review.** At the four crowded July 19 cells, `hidden` denominators by lower-edge level label are:
+**Post-score diagnostics added after owner review.** Each cell below gives the number of hidden codas at 12, 15, 18 and 21 dB, in that order. The four real-path crowded cells on July 19 contain only 7, 2, 3 and 5 observations.
 
-| Level label (dB) | Real-path hidden | Made hidden |
-| ---: | ---: | ---: |
-| 12 | 7 | 11 |
-| 15 | 2 | 4 |
-| 18 | 3 | 4 |
-| 21 | 5 | 3 |
+| Encounter | Real quiet | Real crowded | Made quiet | Made crowded |
+|---|---|---|---|---|
+| 2017-07-16 | 5, 3, 3, 5 | 31, 25, 16, 22 | 4, 8, 3, 1 | 39, 25, 38, 6 |
+| 2017-07-19 | 141, 129, 143, 139 | 7, 2, 3, 5 | 198, 186, 209, 61 | 11, 4, 4, 3 |
+| 2017-07-31 | 67, 48, 55, 55 | 16, 17, 12, 13 | 82, 81, 71, 30 | 23, 20, 20, 4 |
+| 2017-09-18 | 39, 36, 34, 42 | 46, 27, 50, 36 | 52, 51, 55, 16 | 53, 62, 62, 18 |
+| 2017-10-28 | 18, 22, 19, 17 | 51, 42, 34, 46 | 28, 28, 27, 8 | 63, 53, 69, 12 |
+
+The delete-one-encounter jackknife standard errors are 0.042494 for any run, 0.079814 for a coda run and 0.098417 for exact whole recovery. Each equals the sample standard deviation of the five encounter contrasts divided by √5. With only five selected encounters these describe sensitivity to encounter composition.
 
 Across all primary cells pooled by denominator, quiet `made` calls had 1,195/1,199 any-run detections (99.7%), a ceiling that limits a fair low-crowd comparison. Leave-one-encounter-out means are:
 
