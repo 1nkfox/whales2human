@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-24 · @kviz781 · [#2463](https://github.com/DenisSergeevitch/whales2human/pull/2463) · No discovery changed and the progress bar is unchanged. [Depth-matched ascent vs. descent click pace across seven ocean basins (`S429C`, 117 clean tags)](theories/current/ascent-descent-click-pace.md): primary all-band contrast (`−2.39%`, `p = .0129`, 4/7 oceans) missed the frozen gate (`>= 3%`, `p <= .01`, `>= 5/7` oceans) because bottom-layer excursions (`z > 0.75 z_max`) average `+0.7%` (`p = .584`), whereas the pre-specified strict transit-column guard (`z <= 0.75 z_max`) showed **−9.51%** faster clicking on ascent (`p = .0001`, 86/107 tags; speed-matched **−9.73%**, 81/101 tags) in **7/7 ocean basins**. Independent stdlib checker agreed to `2.776e-17`. Echolocation kinematics only; no social call involved.
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*

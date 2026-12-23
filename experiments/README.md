@@ -14,6 +14,19 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## T-2463 · Depth-matched ascent vs. descent click pace across seven ocean basins (S429C)
+
+[Result](../theories/current/ascent-descent-click-pace.md) · [Plan](ascent-descent-click-pace/plan.md) · [Primary scorer](ascent-descent-click-pace/score.py) · [Independent stdlib checker](ascent-descent-click-pace/check.py). Place the pinned [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) `clall.txt` and `ListOfTagsUsed.txt` files in `$DATA` outside the checkout. Both scripts verify SHA-256 digests before scoring.
+
+```sh
+python3 -I experiments/ascent-descent-click-pace/score.py --self-test
+python3 -I experiments/ascent-descent-click-pace/score.py --data-dir "$DATA" --out results.json
+python3 -I experiments/ascent-descent-click-pace/check.py --data-dir "$DATA" --primary-json results.json
+```
+
+Expect primary all-band `mean_delta = −0.0242` (`p = .0129`, 117 tags), strict transit (`z <= 0.75 z_max`) `−0.1000` (`−9.51%`, `p = .0001`, 107 tags), speed-matched + strict transit `−0.1024` (`−9.73%`, `p = .0001`, 101 tags), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
