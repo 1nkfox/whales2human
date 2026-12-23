@@ -1,5 +1,6 @@
 """Independent source recount, crossed predictions and personal weights."""
 import csv
+import hashlib
 from collections import defaultdict, Counter
 from datetime import datetime
 from decimal import Decimal as D
@@ -11,6 +12,20 @@ import numpy as np
 
 root,out = map(Path,sys.argv[1:])
 base = Path(__file__).resolve().parents[1]
+
+# Verify independently before parsing any input or reading predictions.
+for path, expected in (
+    (root/'roles.csv', '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856'),
+    (root/'dialogues.csv', '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2'),
+    (base/'galapagos-ocean/extensions/dominica/retag_context.csv',
+     'dbd6385981db117d575a95a392780383fd48b57b8f88bed53fe865ec57a45eda'),
+):
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != expected:
+        raise ValueError(f"SHA-256 mismatch for {path.name}: {digest}")
+    print("verified SHA-256", path.name, digest)
+
+
 def read(path):
     with path.open(encoding='utf-8-sig') as stream:
         return list(csv.DictReader(stream))

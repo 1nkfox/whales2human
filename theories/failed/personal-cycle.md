@@ -156,3 +156,5 @@ checked source pairs, primary depth predictions and refitted individual,
 pooled and rotated weights by least squares. Normal equations verified
 the conditional gain. Secondary and longer-history checks are single-path
 diagnostics. Expected counts are 26, 209, 23 and 133 forward longer returns.
+
+The independent checker now verifies and prints all three SHA-256 digests before parsing. Missing or changed inputs stop the check.
