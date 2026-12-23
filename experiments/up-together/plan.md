@@ -79,3 +79,12 @@ From hour 6, 9 and 12, since T-1669 found the clustering strongest in the first 
 - **One group, two days.** The p-values speak about these hours.
 - **No sound.** "They meet" would not show that a whale heard its companion. Something outside, such as a boat, could bring both up at once.
 - The clocks may be off by up to a minute or two (T-1669). That blurs joint cases in both columns alike.
+
+## Notes added after the score, 23 December 2026
+
+Nothing above was changed. A review found two faults in it.
+
+- "A meeting after dives begun at different times cannot [be agreed at the surface]" is wrong. The whales rest about 8 minutes between deep dives, so one that leaves 6 minutes later may have been with its companion.
+- The table of made-up whales left out whales with no link that keep the real starts and never dive past their own next start. They pass in about 11% of tries, not in 1 to 4% ([output](after-review.txt)).
+
+The [result page](../../theories/current/up-together.md) gives the counts under the stricter chance.

@@ -1,22 +1,29 @@
-# T-2405 · Four companions came up together even when they had gone down minutes apart (30 times, 19 by chance)
+# T-2405 · Do companions get into step during a dive? Unclear: 30 joint returns, 19 to 24 by chance
 
-**The planned test says yes, and one stricter check does not confirm it. Read it as a strong lead from one group of whales.**
+**Unclear. A lead from one group of whales, and no finding.**
 
-Four sperm whales that hunted close together often came back to the surface within two minutes of each other. That could simply be left over from the start: they leave together, dive for about as long, and return together. **That is not the whole story.** In 30 of the 51 cases the two dives had begun more than five minutes apart, and there chance gives 19 (p = .010).
+Four sperm whales that hunted close together often came back to the surface within two minutes of each other. That was [known](gulf-clocks.md). It could be left over from the start: they leave together, dive for about as long, and return together. So we counted the returns after dives begun **more than five minutes apart**. There were 30.
 
-So something seems to bring these whales into step **during** the dive, hundreds of metres down, where they can hardly see each other. There is no sound in these records. **This does not show that they listen to each other.**
+- By the chance we fixed beforehand 19 are expected (p = .010, limit .025). By that rule the whales "meet".
+- That chance turned out to be too easy to beat. It contains dives that no whale could have made. Without them **24 are expected and p is .06 to .07**, which misses the limit.
 
-@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2405](https://github.com/DenisSergeevitch/whales2human/pull/2405) · 23 December 2026 · follows [T-1565](../failed/together-again.md), [T-1669](gulf-clocks.md) and [T-1434](../failed/end-together.md) · [plan, public before the score](../../experiments/up-together/plan.md) · [output](../../experiments/up-together/output.txt)
+**We do not claim that something brings these whales into step below.** What we can say is smaller: their joint returns are not only those of dives begun together. There is no sound in these records, so nothing here shows that they listen to each other.
+
+@NikitaZhidkov with Claude (Opus 5.6) through Claude Code · [#2405](https://github.com/DenisSergeevitch/whales2human/pull/2405) · 23 December 2026 · follows [T-1565](../failed/together-again.md), [T-1669](gulf-clocks.md) and [T-1434](../failed/end-together.md) · [plan, public before the score](../../experiments/up-together/plan.md) · [output](../../experiments/up-together/output.txt) · [replay](../../experiments/README.md#up-together)
+
+One agent did the study. A second agent of the same model reviewed it, and [its objections](#what-the-review-changed) turned the verdict from "a strong lead" into "unclear". No person has checked it.
 
 ## Why this question
 
-T-1565 and T-1669 found that these whales come up together more than by chance, and could not say why. At the surface whales can see and touch. Below, sound is what is left. So the place where they get into step matters.
+At the surface whales can see and touch. Hundreds of metres down, sound is what is left. So it matters where they get into step.
 
 | Explanation | Dives begun within 5 min | Dives begun further apart |
 | --- | --- | --- |
 | Carried over: leave together, dive for the usual time | as chance | as chance |
 | Joint dive: agreed at the surface, same length | more than chance | **as chance** |
 | Meeting: the return is timed by the companion | more than chance | **more than chance** |
+
+**The people who tagged these whales saw little of this.** Three of the four moved over the surface together, but "the timing and depth of their dives were mostly not" in step, and they "generally dived at staggered intervals" ([Irvine et al. 2017](https://doi.org/10.1002/ece3.3322)). Our counts agree with that. Of 291 comparisons made while both tags were recording, 51 were joint returns. The other 240 were not. The question here is only whether 51 is more than luck, and where the extra ones come from.
 
 ## Result
 
@@ -25,68 +32,95 @@ Depth once a second on four whales in the Gulf of California, 27 to 30 March 200
 | Came up within 2 min of a companion | Cases | By chance | p |
 | --- | ---: | ---: | ---: |
 | **Dives begun more than 5 min apart (decides)** | **30** | **19.4** (12 to 28) | **.010** |
+| **The same, no dive may outlast the whale's next start** (after the score) | **30** | **23.5** (16 to 31) | **.07** |
 | Dives begun within 5 min | 21 | 13.1 | .017 |
+| The same, no dive may outlast the next start (after the score) | 21 | 15.5 | .07 |
 | All | 51 | 32.5 | .0006 |
 
-By the rule fixed before the score this reads **"they meet"**. The total of about 50 was known from T-1669. How it divides was not.
+**The p-values are not fresh evidence that the whales are in step.** The total of about 50 was published before our plan, and a total that high nearly always brings a high count in the first row too. What is new is the split: 30 of the 51 is about the share that chance gives, so the extra cases are not only among dives begun together.
 
-**Made-up whales** show what the rule can do. Whales that ignore each other below pass in 1 to 4% of tries, also if they wait for each other at the surface or find the same food. Whales that dive as a pair and do nothing else pass in 4 to 6%. Whales that meet as often as these pass in 62%.
+## Why the planned chance is too easy to beat
 
-**The lead of T-1434 is on the line.** Dives begun within five minutes ended 7.7 min apart, 9.2 by chance (102 pairs). The planned p is .0498, just inside its limit of .05. Five other runs of the same shuffling give .038 to .058. That is no clear repeat.
+When dive lengths change places, 14% of the dives last past the moment when the whale really went down again. The plan said so. We tested what it does only after the score.
 
-## Attempts to break it
+**Whales with no link at all can pass.** We made up whales that ignore each other below:
 
-The rows above the middle line were planned, those below it were chosen after the score ([after.txt](../../experiments/up-together/after.txt)).
+| Made-up whales, 200 groups each | Pass the planned rule | Pass with the stricter chance |
+| --- | ---: | ---: |
+| No link, whole records slid | 1.5% | 0% |
+| No link below, wait for each other at the surface | 0.5% | 1% |
+| **No link, the real starts, no impossible dives** | **11%** | **1%** |
+| Meet as often as published | 69% | 64% |
+
+The rule should let about 2.5% pass. The third row lets through four times as many ([output](../../experiments/up-together/after-review.txt); the reviewer's own program gives 10.5% and 3%). The unlinked groups in the plan either moved the starts or contained impossible dives themselves, so they passed in only 1 to 4% of tries.
+
+**Is the stricter chance too strict?** Perhaps a little. A whale that comes up early to meet also goes down early afterwards, so the real starts carry a trace of a real meeting, and the stricter chance hides part of it. In made-up whales that meet as often as published, this lifts chance by 1.7 on average. In the real records it rises by 4.1. A rise that large came up in 10% of those groups, and in 14% of the groups with no link. So it does not tell the two apart, and it is not a reason to keep the planned chance.
+
+Three programs give p = .070, .066 and .059 for the stricter chance. The differences are the luck of the shuffling. A first version of ours mixed the dives too little and gave .060. It was replaced before the page was written.
+
+## "More than five minutes apart" does not mean "apart"
+
+The plan said that a meeting after dives begun at different times cannot be agreed at the surface. **That is wrong.** The whales rest for about 8 minutes between deep dives. One that leaves 6 minutes after its companion may have been beside it when the companion left. So we split the 30 cases, after the score:
+
+| When the first whale left, the later one was | Cases | By chance, planned | By chance, stricter |
+| --- | ---: | ---: | ---: |
+| between two deep dives, so perhaps with it | 9 | 4.6 (p = .02) | 4.6 (p = .02) |
+| **still below on its dive before** | **21** | **14.7 (p = .05)** | **19.0 (p = .32)** |
+
+The second row is the one that would point to the time below. Under the stricter chance it shows nothing. For dives begun more than 10 minutes apart it is 22 against 18.5 (p = .19).
+
+## Other attempts to break it
+
+Planned checks, all with the planned chance, so they lean towards "yes":
 
 | Dives begun apart | Cases | By chance | p |
 | --- | ---: | ---: | ---: |
 | More than 3 min apart / more than 10 min | 37 / 22 | 23.4 / 15.0 | .004 / .040 |
 | Up within 1 / 3 / 5 min | 14 / 38 / 57 | 9.2 / 28.1 / 46.1 | .07 / .02 / .02 |
-| From hour 6 / 9 / 12 after the last tagging | 25 / 23 / 19 | 17.2 / 16.0 / 13.9 | .04 / .04 / .09 |
-| **Without the pair 4405841 and 4405963** | 20 | 15.3 | **.10** |
-| *Chosen after the score* | | | |
-| Chance from whole records slid by up to 40 min | 30 | 20.0 | .010 |
-| **Chance in which no dive may outlast the next start** | 30 | **23.5** | **.07** |
-| Occasions instead of cases | 25 | 17.5 | .02 |
-| Without 4405963 | 10 | 8.0 | .27 |
-| Hours 3 to 9 / 9 to 27 / 27 to 53 | 7 / 15 / 8 | 3.5 / 8.0 / 7.7 | .05 / .01 / .51 |
+| From hour 6 / 9 / 12 | 25 / 23 / 19 | 17.2 / 16.0 / 13.9 | .04 / .04 / .09 |
+| Without the pair 4405841 and 4405963 | 20 | 15.3 | .10 |
+| Another four whales, mostly kilometres apart | 13 | 18.2 | .93 |
 
-**The weakest spot is the second kind of chance.** Our planned shuffling lets 14% of the dives last past the moment when the whale really went down again. Without such dives chance rises to 23.5 and the result misses .05. This stricter version also uses the whale's *next* start, and a whale that comes up early to meet goes down early too, so it hides part of a real meeting: on made-up whales that meet, it finds [55% where the planned one finds 67%](../../experiments/up-together/after-chance.txt). Both raise false alarms in 1% of tries. Sliding whole records makes no impossible dives and gives .010, but it does not keep the common starts. We cannot call the objection answered.
+**Three of the six pairs show nothing.**
 
-**It is mostly one whale and one day.** Ten of the 30 cases are the pair 4405841 and 4405963, another ten 4400837 and 4405963. After hour 27 nothing is left.
+| Pair | Cases | By chance | p |
+| --- | ---: | ---: | ---: |
+| 4405841 and 4405963 | 10 | 4.1 | .004 |
+| 4400837 and 4405963 | 10 | 5.8 | .05 |
+| 4400837 and 4405843 | 4 | 1.3 | .03 |
+| 4400837 and 4405841 | 4 | 4.8 | .75 |
+| 4405841 and 4405843 | 2 | 1.8 | .58 |
+| 4405843 and 4405963 | 0 | 1.5 | 1.0 |
 
-**Who changes its dive?** Not shown. The first whale down stayed 3.2 min longer than in its dives around, by chance 2.2. The later one 2.2 min shorter, by chance 3.6.
+The strongest pair is the one whose clocks or habit [T-1669](gulf-clocks.md) doubts.
 
-**Clocks.** T-1669 could not rule out errors of a minute or two. With made-up errors of up to one minute the count falls to 28 in the middle case, with two minutes to 24 ([output](../../experiments/up-together/after-clocks.txt)). An error blurs joint cases and does not make them.
+Chosen after the score:
 
-**A control.** Four whales tagged a week later, mostly kilometres apart, show nothing: 13 cases begun apart, 18.2 by chance.
+- **It is mostly one whale and one day.** Without 4405963 there are 10 cases against 8.0 (p = .27). After hour 27 it is 8 against 7.7.
+- **Two other kinds of chance speak for the lead.** Whole records slid by up to 40 minutes give 20.0 (p = .010), and dives dealt together with the rest after them give 21.0 (p = .025). Neither makes impossible dives. Neither keeps the common starts.
+- Counted as 25 separate occasions: 17.5 by chance, p = .02, with the planned chance.
+- **Who changes its dive** is not shown. The first whale down stayed 3.2 min longer than usual, by chance 2.2. The later one 2.2 min shorter, by chance 3.6.
+- **Clocks.** Made-up errors of up to two minutes lower the count to 24 in the middle case ([output](../../experiments/up-together/after-clocks.txt)). An error blurs joint cases and does not make them.
 
-A [second program](../../experiments/up-together/recount.py) by the same agent, written from the plan with nothing shared, gives 21 and 30 cases, 13.1 and 19.2 by chance.
+**The lead of T-1434 is on the line.** Dives begun within five minutes ended 7.7 min apart, 9.2 by chance (102 pairs). The planned p is .0498, just inside its limit of .05. Five other runs of the same shuffling give .038 to .058. That is no clear repeat.
+
+**Recounts.** The reviewer made the dives again from the archive and counted from the text of the plan: the same 21 and 30 cases, 13.1 and 19.4 by chance, p = .008 ([check.txt](../../experiments/up-together/check.txt)). A second program by the first agent gives 13.1 and 19.2. Its p of .003 rests on only 999 shuffles.
+
+## What the review changed
+
+*Correction, 23 December 2026.* The first version of this page, in the public draft (`c08c62d92`), said "a strong lead" and "something seems to bring these whales into step during the dive, hundreds of metres down". Both are withdrawn. It also said that whales with no link pass in 1 to 4% of tries, which left out the kind of whales that pass in 11%. No count changed. The earlier outputs are kept.
 
 ## Limits
 
 - **One group on one occasion**, used here before for other questions. The p-values speak about these two days.
-- **Something outside can bring two whales up at once:** a boat, or prey that leaves. The test cannot tell this from a meeting.
+- **Something outside can bring two whales up at once:** a boat, or prey that leaves.
 - No sound. At one or two kilometres the whales could probably hear each other's clicks, but nothing here measures it.
-- Whales that ended a dive early for each other should show a shorter or longer dive. We see no sign, and 30 cases are too few to expect one.
+- A real meeting is not excluded either. If the whales met as often as the published total suggests, the stricter test would miss it in about one of three tries.
 
 ## What would settle it
 
-Another close group with depth on every whale for a day or more. Freeze this rule with the stricter chance, no dive past the next start. With sound on the tags the next question is whether the companion's clicks stop first ([T-1229](companion-stop.md)).
+Another close group with depth on every whale for a day or more. Freeze two things before looking: no dealt dive past the next start, and only cases in which **the later whale was still below when the first one left**. With sound on the tags, the next question is whether the companion's clicks stop first ([T-1229](companion-stop.md)).
 
-The pressure tags off Dominica cannot do it: T-1434 had 73 dives in all, so only a few cases begun apart can be expected.
+The pressure tags off Dominica cannot do it: T-1434 had 73 dives in all, so only a few such cases can be expected.
 
-## Replay
-
-Needs Python 3.11 or later and numpy. `dives.csv` is included, so the archive is needed only for the first line.
-
-```sh
-python3 -I experiments/up-together/dives.py accessory.csv.zip > dives.csv   # SHA-256 9a72544b…
-python3 -I experiments/up-together/up_together.py score
-python3 -I experiments/up-together/recount.py
-python3 -I experiments/up-together/after.py
-python3 -I experiments/up-together/after_chance.py
-python3 -I experiments/up-together/after_clocks.py
-```
-
-Data: Ladd M. Irvine, Bruce R. Mate, Daniel M. Palacios and Tomas M. Follett (2019), Movebank Data Repository, CC0 ([S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags)). Paper: [Irvine et al. 2017](https://doi.org/10.1002/ece3.3322).
+Data: Ladd M. Irvine, Bruce R. Mate, Daniel M. Palacios and Tomas M. Follett (2019), Movebank Data Repository, CC0 ([S-GOC](../../SOURCES.md#s-goc-gulf-of-california-depth-tags)). Paper: Ladd Irvine, Daniel M. Palacios, Jorge Urbán and Bruce Mate (2017), [Ecology and Evolution 7, 7822–7837](https://doi.org/10.1002/ece3.3322).

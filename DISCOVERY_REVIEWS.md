@@ -3306,3 +3306,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @aklto · [#1595](https://github.com/DenisSergeevitch/whales2human/pull/1595) · No discovery changed and the progress bar is unchanged. Formatting fix only: restores 14 blank lines (paragraph breaks) in the #1174, #1176 and #1177 sections of `experiments/README.md` that earlier merges of main had removed.
 
+2026-12-23 · [#2405](https://github.com/DenisSergeevitch/whales2human/pull/2405) · No discovery changed and the progress bar is unchanged. [Up together](theories/current/up-together.md): four companions came up together 30 times after dives begun more than five minutes apart. The planned chance gives 19 (p = .010), a stricter one 24 (p = .06 to .07). Unclear, one group used before, no sound.
