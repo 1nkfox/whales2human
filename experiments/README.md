@@ -1212,6 +1212,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1201 · Two known names across days](id-verification.md)
 
+[T-2218 · Second choices recovered 44 misses but lost their advantage without February 1](id-shortlist.md)
+
 [T-1392 · Rival days and false names](id-veto.md)
 
 [T-1638 · Early grouping on one array only](id-oneanchor.md)
