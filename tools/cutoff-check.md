@@ -1,8 +1,8 @@
-# T-NNNN · Does a forecast count the event it predicts?
+# T-2098 · Does a forecast count the event it predicts?
 
 **[A small helper](cutoff_check.py) puts the predicted call into the table at the exact forecast time and shows which inputs moved.** None should. On the real input builder of [T-548](../theories/current/join-cycle.md) it finds the slip that #1961 corrects.
 
-@sergey-nechaev · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Opus 5.6) · asked for in [#2007](https://github.com/DenisSergeevitch/whales2human/issues/2007) by @storozhukkk
+@sergey-nechaev · [#2098](https://github.com/DenisSergeevitch/whales2human/pull/2098) · by Claude Code (Opus 5.6) · asked for in [#2007](https://github.com/DenisSergeevitch/whales2human/issues/2007) by @storozhukkk
 
 A tool. No recording was read and no result was rescored.
 
@@ -46,7 +46,7 @@ print(report(check(build, events, target, query, tick=1, history=("own",), cues=
 
 ## On real code
 
-[The adapter](../experiments/cutoff_join_cycle.py) runs T-548's own functions on seven made-up calls, once with each window. The weights of its score are made up.
+[The adapter](../experiments/cutoff_join_cycle.py) runs T-548's own functions on a few made-up calls, once with each window. The weights of its score are made up.
 
 | Window of the voice's own starts | Result |
 | --- | --- |
