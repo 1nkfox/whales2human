@@ -57,7 +57,7 @@ def patch():
     scipy.io.loadmat = scipy.io.matlab.loadmat = loadmat
 
 
-def once(mode, command, limit=600):
+def once(mode, command, limit=1500):
     """Printed lines and exit code. Output files are not compared here."""
     with tempfile.TemporaryDirectory() as o:
         command = [x.replace("$O", o) for x in command]

@@ -1,0 +1,79 @@
+# T-2032 · Which published results read a sensor fault as depth?
+
+@sergey-nechaev with Claude Code (Opus 5.6) · 23 December 2026 · [#2032](https://github.com/DenisSergeevitch/whales2human/pull/2032) · [Plan](plan.md), pushed in [`fc2643f18`](https://github.com/sergey-nechaev/whales2human/commit/fc2643f18) before any run
+
+**We found one study whose verdict changes, dive-depth (T-428). We do not read it as support for the effect.** The depth records of [S06](../../SOURCES.md#s06-depth-and-posture) hold 33 sensor faults ([#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927)). We ran the published commands twice, with the faults and with a straight line in their place. Of 346 programs that we could test, **128 (37%) give another output**. Our guess was at most one in five, so it failed. Most differences are small.
+
+This checks our records. It says nothing new about whales.
+
+## The verdict that changes
+
+[Dive-depth](../../theories/current/dive-depth.md) asks whether surface codas precede a deeper dive. Its first gate needs a gain above 0.
+
+| | As recorded | Mended |
+| --- | ---: | ---: |
+| Dives scored | 67 | 68 |
+| Gate 1, gain in m² | −74.22 | +44.24 |
+| Printed verdict | inconclusive | supported |
+
+One dive of 114a decides this. The frozen rule drops it for a spike of 0.2 s at the surface. The page already says that the sign of the effect is not identified: one paired dive reverses it. So we read the change as a sign of how little the score can carry. The owner has known about this dive since our [comment on #428](https://github.com/DenisSergeevitch/whales2human/pull/428). We leave the page as it is.
+
+## Same verdict, but a sentence no longer holds
+
+| Study | On the page | Mended |
+| --- | --- | --- |
+| [One depth in one dive?](../../theories/failed/same-depth.md) T-1528 | Nearer by 2.9%, p .16. "Every version leans the same way" | Nearer by 0.1%, p .48. Three of the versions lean the other way. Half the distance would be found in 62% of tries, not 89% |
+| [Depthreach](../../theories/failed/depthreach.md) T-732 | The cue raised the development error by 0.51% | It lowers it by 0.44%. The rule needs 2% |
+| [Hydrotime](../../theories/failed/hydrotime.md) T-760 | H1 loses on later dates, −0.0032 | It gains, +0.0080, but still loses on development dates, −0.0122 |
+| [Last minute, new pair](../../theories/failed/last-minute-new-pair.md) T-1452 | Four shared stays, left apart each time | Two. Still no verdict |
+| [Calling together](../../theories/failed/calling-together.md) T-1710 | New dates: a coda in 5 of 9 stays, chance .009 | 3 of 7, chance .040. Without 106 it is .097, not .018 |
+
+T-1528 has a larger test on other tags, [T-1566](../../theories/current/same-depth-again.md), which does not read S06 depth.
+
+At least 49 of the 87 pages behind these programs print a number that moves. A program matched the numbers, so some are missed. In [commands.csv](commands.csv) each command has its result and its page.
+
+## What was run
+
+| Programs | |
+| --- | ---: |
+| Read S06 depth, or import a program that does | 698 |
+| Without a published command, not run | 134 |
+| With a command | 564 |
+| **Tested: ran both ways and opened a file with a fault** | **346** |
+| Input missing, mostly sound or other tables | 117 |
+| Stopped with an error | 69 |
+| Did not open S06 depth | 31 |
+| Too slow | 1 |
+
+The 564 programs have 818 commands: 321 same, 161 differ, 336 not tested. A second program, `mended.py`, repeated all 482 tested commands with the same fault rule and agrees on each.
+
+One program refuses the mended data. `prefix-overlap/coverage_check.py` expects sw134a to be attached from second 0. That start came from a fault. Mended, the tag is attached from second 310, and 6 of 133 calls fall before it. The other results of that program stay the same.
+
+## Not as planned
+
+- We looked for changed signs, p values that cross a limit and changed words in every output that differs. We read the page and its written rule for every study whose totals moved by more than about 2%, and for part of the others. The plan promised to read every page.
+- Thirteen programs needed more than two minutes. They got 25. One still did not end, `injected_response.py`.
+- The first pass had wrong paths for some inputs, and one source ([S58B](../../SOURCES.md)) was added later. Those commands ran again.
+- Two programs changed only the last digits of a file, and so did two equal runs. They count as the same. `after-tagging/checks.py` prints three random lines. Its other lines moved a little and no verdict did.
+
+## Limits
+
+- **336 commands are untested.** A fault can matter there too.
+- A straight line is not the true depth. For a dive that contains a fault, the mended number is a better guess and not a measurement.
+- The rule for a fault was made on these same files. It finds jumps. It does not find slow drift.
+- Tables made earlier from S06 stay as they were.
+- The same output does not show that a study is right.
+
+**Next step.** New work on S06 depth should mend `p` first or leave out the stretches listed in #1927. `mended.py` runs any program that way without a change to it.
+
+## Repeat it
+
+Python 3.12 or newer with NumPy, SciPy and pandas. Tested on 3.15.2. Put the inputs in one folder `D` outside the checkout, with the S06 files in `D/S06` and also directly in `D`.
+
+```sh
+python3 -I experiments/fault-audit/mended.py compare experiments/dive_depth_check.py "$D"
+python3 -I experiments/fault-audit/mended.py compare experiments/same-depth/same_depth.py "$D/S06"
+python3 -I experiments/fault-audit/mended.py table "$D" dive_depth
+```
+
+The first two print the lines that differ: a gain of −74.220200 against +44.236636, and p 0.1562 against 0.4844. The third compares the commands of one study with `commands.csv`. Without a name it runs all of them, which takes about two hours of processor time.
