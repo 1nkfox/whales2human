@@ -4,7 +4,7 @@
 
 **No reaction found. By the rule fixed in advance the test is still undecided.** We looked at 3,217 recordings of about a minute in which a sperm whale off eastern Canada hunted while a ship fired air guns about every ten seconds. The test rules out that the next click comes 20 ms later after every shot. Whether whales pause after one shot in ten stayed open.
 
-**After the verdict we looked at 8,865 more recordings, and they say no to both, in two programs.** Our own check had left them out, mostly because of the whales' clicks and not because of the shots. This look was not planned, so it is a strong hint and not the result.
+**After the verdict we looked at 8,865 more recordings, and they say no to both, in two programs.** Our own check for shots among the clicks had left them out. It turned out to fire on loud clicks also where no regular shots are heard. This look was not planned, so it is a strong hint and not the result.
 
 ![Time between clicks during one minute. The dots stay near 0.7 seconds for 35 seconds, step down to 0.4 seconds and rise again. Six lines mark the air-gun shots, and the dots do not move with them.](../../experiments/air-gun-beat/beat.svg)
 
@@ -32,7 +32,7 @@ Many tests here ask whether one whale's sound changes another's next move, and n
 | Deaf whales with the planted reaction, over whales that heard shots | +0.123 ± 0.028 | +0.142 ± 0.036 |
 | **The rule says** | **no** | **undecided** |
 
-± is one standard error. With enough data, a yes needs the first two rows above 2.24 errors and the first one positive at most stations. A no needs the last two rows above 2.24 errors. The pause score misses one of them (1.7 errors). The whole test says no only if both scores do ([full rule](../../experiments/air-gun-beat/plan.md#rule)).
+± is one standard error. With enough data, a yes needs the first two rows above 2.24 errors and the first one positive at most stations. A no needs the last two rows above 2.24 errors. The pause score misses one of them (1.7 errors). One yes makes the whole test a yes. It says no only if both scores do ([full rule](../../experiments/air-gun-beat/plan.md#rule)).
 
 - **How small?** By the first condition of the no alone, a delay of 15 ms is ruled out too, one of 10 ms is not. Pauses after one shot in five are ruled out, after one in ten not ([all sizes](../../experiments/air-gun-beat/limits.txt)).
 - **No part stands out.** At all four stations the delay score is below that of the deaf whales. Sorted by the loudness of the shots or by the time between them, no third of the recordings reaches 2.24 errors.
@@ -53,7 +53,7 @@ The two programs agree about shots in 98% of the recordings. Where both looked f
 
 ## After the verdict
 
-**Our check left out too much.** It should drop recordings in which the shots themselves are heard among the clicks. It dropped 8,865 of 12,082: 45% of those with the faintest whales, 96% of those with the loudest. But it also fires in 60% of whale recordings without regular shots ([numbers](../../experiments/air-gun-beat/check_trips.txt)). So mostly the clicks tripped it.
+**Our check left out too much.** It should drop recordings in which the shots themselves are heard among the clicks. It dropped 8,865 of 12,082: 45% of those with the faintest whales, 96% of those with the loudest. Louder clicks trip it more often even without regular shots: there it fires in 60% of the 12,775 whale recordings in which it could be computed ([numbers](../../experiments/air-gun-beat/check_trips.txt)).
 
 [Before looking at them](https://github.com/lemonleks/whales2human/commit/0a0a549b74d4175d2a7435f794f558de9d98f872) we wrote down the same comparison without that check. If shots hide clicks in these recordings, that could look like a reaction.
 
@@ -66,11 +66,11 @@ The second program scored the shots and clicks that ours found, without knowing 
 
 ## A false start
 
-The scan first began with an earlier rule. An audit with made-up whales then showed that this rule could give a false yes and a false no. We stopped before any score existed. The 4,218 recordings opened by then do not count ([what was broken](../../experiments/air-gun-beat/plan.md#what-other-models-broke)). As the plan promised, we also applied the earlier rule to the 3,217 recordings: it says [no to both](../../experiments/air-gun-beat/second-version.txt).
+The scan first began with an earlier rule. An audit with made-up whales then showed that this rule could give a false yes and a false no. We stopped before any score existed. The 4,218 recordings that were or may have been opened by then do not count ([what was broken](../../experiments/air-gun-beat/plan.md#what-other-models-broke)). As the plan promised, we also applied the earlier rule to the 3,217 recordings: it says [no to both](../../experiments/air-gun-beat/second-version.txt).
 
 ## What it means
 
-- **For whale and whale:** the beat of hunting clicks is steady. A neighbour's click moves the next one by less than about 4 ms ([T-1171](side-by-side.md)), a loud shot by less than 15 ms on average. It is a poor place to look for answers. Look at what whales do besides keeping the beat.
+- **For whale and whale:** the beat of hunting clicks looks like a poor place to search for answers. [T-1171](side-by-side.md) puts the push of a neighbour's click below about 4 ms, and here a steady delay of 20 ms after a loud shot is ruled out.
 - **It does not show that air guns are harmless.** A whale that falls silent or leaves is not in these recordings.
 - **We cannot prove that a whale heard a shot.** Far shots are mostly below 200 Hz, and nobody has measured how well a grown sperm whale hears there.
 - **An average.** If the whales came 20 ms later at only two of the four stations, the rule would say yes in 55 and no in 18 of 100 made-up studies.
