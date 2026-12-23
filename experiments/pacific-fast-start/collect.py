@@ -2,7 +2,7 @@
 """Tables from the JSON files of scan.py. Prints how much there is to score, never which way a
 caller went.
 
-    python3 -I collect.py SCAN_DIRECTORY LEFT_OUT_LIST OUTPUT_DIRECTORY
+    python3 -I collect.py SCAN_DIRECTORY LEFT_OUT_LIST BEAT_TABLE OUTPUT_DIRECTORY
 """
 import csv, glob, json, os, sys
 
@@ -14,7 +14,8 @@ def write(path, rows):
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
 
 
-def main(scan, left_out, out):
+def main(scan, left_out, beats, out):
+    beat = {(r["file"], r["at_s"]): r["beat"] for r in csv.DictReader(open(beats))}
     seen = {q.split()[0] for q in open(left_out) if q.strip() and q[0] != "#"}
     calls, minutes, effort = [], [], []
     for dep in sorted(os.listdir(scan)):
@@ -44,7 +45,7 @@ def main(scan, left_out, out):
             if max(w[k] or 0 for k in w if k.endswith("_z")) >= 5:
                 kept += 1
                 calls.append(dict(recorder=dep, file=name, at_s=c["at"], utc=c["utc"], clicks=len(g) + 1, opening_ms=round(sum(g[:4]), 1),
-                                  gap_ms=sorted(g)[len(g) // 2], snr_db=c["snr"], near=near, own_z=c["echo"].get("z0", ""), **w))
+                                  gap_ms=sorted(g)[len(g) // 2], snr_db=c["snr"], near=near, own_z=c["echo"].get("z0", ""), beat=beat.get((name, f"{c['at']:.2f}"), ""), **w))
         effort.append(dict(recorder=dep, files=files, left_out=left, hours=round(hours, 1), recorder_m=" ".join(str(d) for d in sorted({d for d in depth if d})),
                            calls=len(A), in_bouts=bouts, listed=kept, minutes=ordinary))
     write(os.path.join(out, "calls.csv"), calls); write(os.path.join(out, "effort.csv"), effort); write(os.path.join(out, "minutes.csv"), minutes)
@@ -52,4 +53,4 @@ def main(scan, left_out, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

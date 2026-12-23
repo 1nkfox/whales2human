@@ -62,6 +62,8 @@ With 15 fast and 30 slower encounters, a tie as strong as on the tags (.9 agains
 
 *Note of 23:20 UTC, 23 December, while the recordings were being read and before any direction was counted:* the second program is [recount.py](recount.py). It reads all calls in bouts that the first program lists (any line of score 5 or more), chooses the first of each kind for itself and makes its own count.
 
+*Note of 23:40 UTC, 23 December, after four deployments, again before any direction was counted:* **a machine must not count as a whale.** The first recording at Saipan holds knocks in groups of five that come back every 2.25 s for days. They look like fast calls, and since they return at fixed times they also make lines, backwards (101 calls) as often as forwards (55). The rule on backward lines removes most of them but not all: five of the six encounters counted by then were this machine. So one more rule: **a call is not scored if the clicks around it keep a beat.** Take the clicks of 14 dB or more within 75 s of the call. If 15% of them or more have another click a fixed time later, for any one time between 1.2 and 12 s, to 2.5 ms, it is a machine ([beat.py](beat.py)). The limit lies in a wide gap: all 55 calls saved at Ladd have 5 to 12%, the 63 at the Saipan machine 23 to 53%. Both programs apply it. We found this in the counts and did not look at which way any line went.
+
 ## What could fool it
 
 | Rival | Guard |

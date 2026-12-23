@@ -52,6 +52,15 @@ def clicks(x, fs):
     return y, top / fs, 10 * np.log10(e[top] / noise[top])
 
 
+def on_a_beat(T):
+    """Largest share of clicks followed by another one a fixed time later, 1.2 to 12 s, to 2.5 ms."""
+    best = 0.0
+    for lag in np.arange(1.2, 12.0005, .001):
+        goal = T[T <= T[-1] - lag] + lag; k = np.searchsorted(T, goal)
+        if len(goal): best = max(best, (np.minimum(abs(T[np.minimum(k, len(T) - 1)] - goal), abs(T[np.maximum(k - 1, 0)] - goal)) <= .0025).mean())
+    return best
+
+
 def call_at(t, s, when):
     """The call of the plan that begins at this second, or None."""
     loud = s >= 16; T, S = t[loud], s[loud]; start = int(np.argmin(abs(T - when)))
@@ -121,7 +130,7 @@ def read(job):
     typical = [np.median(power[k * 1000:(k + 1) * 1000 if k < mids[-1] else n]) for k in mids]
     level = 10 * np.log10(power / np.interp(np.arange(n), mids * 1000 + 500, typical) + 1e-3)
     near = np.array([v >= 14 and v >= s[abs(t - u) < .03].max() for u, v in zip(t, s)]); ft, fs_ = t[near], s[near]
-    wall = clock(ft) - clock(mid); out.update(found="yes", opening_ms=round(1e3 * (c[4] - c[0]), 1), utc=round(float(clock(c[0])), 3))
+    wall = clock(ft) - clock(mid); out.update(found="yes", beat=round(on_a_beat(t[s >= 14]), 3), opening_ms=round(1e3 * (c[4] - c[0]), 1), utc=round(float(clock(c[0])), 3))
     for label, back in (("line", False), ("backwards", True)):
         own = scores(echo_table(level, c, cs, t, s, back), c - mid, [0.0], .4)[0]
         beside = np.fmax(own, np.fmax(np.r_[np.nan, own[:-1]], np.r_[own[1:], np.nan]))
@@ -139,7 +148,7 @@ def count(R):
     """Encounters, the first readable call of each kind in them, and how many of those callers went down."""
     group = {"saipan": "marianas", "tinian": "marianas", "pagan": "marianas", "laddsm": "ladd"}
     for r in R: r["place"] = r["recorder"].split("_")[0]; r["place"] = group.get(r["place"], r["place"])
-    good = sorted((r for r in R if r["found"] == "yes" and r.get("line_z", 0) >= 6 > r.get("backwards_z", 0) and r["clicks"] >= 20 and r["until_s"] >= 20), key=lambda r: (r["place"], r["utc"]))
+    good = sorted((r for r in R if r["found"] == "yes" and r.get("line_z", 0) >= 6 > r.get("backwards_z", 0) and r["clicks"] >= 20 and r["until_s"] >= 20 and r["beat"] < .15), key=lambda r: (r["place"], r["utc"]))
     tally = {"fast": [0, 0], "slower": [0, 0]}; number = 0; before = None
     for r in good:
         if before is None or before["place"] != r["place"] or r["utc"] - before["utc"] >= 6 * 3600: number += 1; had = set()
@@ -152,7 +161,7 @@ if __name__ == "__main__":
     rows = [r for r in csv.DictReader(open(sys.argv[1])) if int(r["near"]) >= 1]; sound = sys.argv[3] if len(sys.argv) > 3 else None
     with ProcessPoolExecutor(int(os.environ.get("PROCESSES", 2))) as pool: R = list(pool.map(read, [(r, sound) for r in rows]))
     good, number, tally = count(R)
-    names = ["recorder", "file", "at_s", "found", "utc", "opening_ms", "clicks", "until_s", "line_z", "line_v", "line_delay_ms", "backwards_z", "encounter", "votes"]
+    names = ["recorder", "file", "at_s", "found", "utc", "opening_ms", "clicks", "until_s", "line_z", "line_v", "line_delay_ms", "backwards_z", "beat", "encounter", "votes"]
     with open(sys.argv[2], "w", newline="") as f:
         w = csv.DictWriter(f, names, extrasaction="ignore", lineterminator="\n"); w.writeheader(); w.writerows(R)
     print(f"{len(rows)} calls in company, {sum(r['found'] == 'yes' for r in R)} found again, {good} readable, {number} encounters")

@@ -8,6 +8,7 @@ import csv, math, os, random, sys
 
 FAST, DEEPER = 500.0, 0.3             # ms for the first five clicks; ms of echo delay per s
 Z, CLICKS, REACH, BOUT = 6.0, 20, 20.0, 1
+BEAT = .15                            # share of clicks that come back after one fixed time: a machine
 APART = 6 * 3600.0                    # s between encounters
 BAR_FAST, BAR_SLOW, P = 2 / 3, 1 / 3, .05
 MISSED = 1.4                          # level callers are read this much more often than sinking ones (planted.py)
@@ -23,7 +24,7 @@ def num(x): return float(x) if x != "" else 0.0
 
 def readable(r, side="after", z=Z):
     return (num(r[side + "_z"]) >= z and num(r[side + "_null_z"]) < Z and num(r[side + "_n"]) >= CLICKS
-            and max(abs(num(r[side + "_from_s"])), abs(num(r[side + "_to_s"]))) >= REACH)
+            and max(abs(num(r[side + "_from_s"])), abs(num(r[side + "_to_s"]))) >= REACH and float(r["beat"]) < BEAT)
 
 
 def encounters(R):
@@ -138,8 +139,8 @@ def main(d, count):
     line("single calls too", [r for r in C if readable(r)])
     line("echo later than 60 ms", [r for r in S if float(r["after_delay_ms"]) >= 60])
     for s in sorted({site(r["recorder"]) for r in S}): line("only " + s, [r for r in S if site(r["recorder"]) == s])
-    n0 = sum(num(r["after_null_z"]) >= Z and num(r["after_n"]) >= CLICKS and num(r["after_to_s"]) >= REACH and int(r["near"]) >= BOUT for r in C)
-    n1 = sum(num(r["after_z"]) >= Z and num(r["after_n"]) >= CLICKS and num(r["after_to_s"]) >= REACH and int(r["near"]) >= BOUT for r in C)
+    enough = [r for r in C if num(r["after_n"]) >= CLICKS and num(r["after_to_s"]) >= REACH and int(r["near"]) >= BOUT and num(r["beat"]) < BEAT]
+    n0, n1 = (sum(num(r[k]) >= Z for r in enough) for k in ("after_null_z", "after_z"))
     print(f"\nFalse lines: looking before the clicks, where no echo can be, gives {n0} lines against {n1} real ones.")
 
 
