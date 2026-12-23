@@ -1,10 +1,10 @@
-"""Post-hoc falsification checks for experiments/tempo-agreement-scale (stdlib only).
+"""Post-hoc falsification check for experiments/tempo-agreement-scale (stdlib only).
 
-Tests two confounds not in the frozen plan:
-1. Time-direction symmetry: compares past 5 s (0 < t_i - t_j <= 5 s) vs future 5 s
-   (0 < t_j - t_i <= 5 s) against > 15 s episode baseline.
-2. Within-episode circular-shift null (199 draws, seed 2026) shifting each caller's
-   timestamps independently modulo episode span to preserve within-caller autocorrelation.
+Runs a within-episode circular-shift null (199 draws, seed 2026) shifting each
+caller's timestamps independently modulo episode span to preserve within-caller
+autocorrelation. (A pooled past-vs-future |z_i - z_j| contrast was removed after
+review because |z_i - z_j| is symmetric across pair endpoints and cannot
+distinguish one-way copying from shared state.)
 
 Usage:
     python3 -I experiments/tempo-agreement-scale/posthoc_falsify.py \
@@ -34,25 +34,8 @@ def run_falsify(rows: list[dict], label: str) -> None:
     for i, r in enumerate(rows):
         by_ep[r["ep"]].append(i)
 
-    # 1. Past 5 s vs Future 5 s symmetry
-    by_day: dict[str, list[tuple[float, float, float]]] = defaultdict(list)
-    for ep, idxs in by_ep.items():
-        day = rows[idxs[0]]["day"]
-        for i in idxs:
-            ri = rows[i]
-            past = [abs(vals[i] - vals[j]) for j in idxs if j != i and rows[j]["whale"] != ri["whale"] and 0.0 < ri["t"] - rows[j]["t"] <= 5.0]
-            fut = [abs(vals[i] - vals[j]) for j in idxs if j != i and rows[j]["whale"] != ri["whale"] and 0.0 < rows[j]["t"] - ri["t"] <= 5.0]
-            far = [abs(vals[i] - vals[j]) for j in idxs if j != i and rows[j]["whale"] != ri["whale"] and abs(ri["t"] - rows[j]["t"]) > 15.0]
-            if past and fut and far:
-                by_day[day].append((sum(past) / len(past), sum(fut) / len(fut), sum(far) / len(far)))
-    days = sorted(by_day)
-    dp = sum(sum(x[0] for x in by_day[d]) / len(by_day[d]) for d in days) / len(days)
-    df = sum(sum(x[1] for x in by_day[d]) / len(by_day[d]) for d in days) / len(days)
-    de = sum(sum(x[2] for x in by_day[d]) / len(by_day[d]) for d in days) / len(days)
-    print(f"{label} Past vs Future 5 s ({len(days)} days, {sum(len(v) for v in by_day.values())} calls):")
-    print(f"  past_5s={dp:.5f}, future_5s={df:.5f}, ep_>15s={de:.5f} | fut-past={df - dp:+.5f} (ep-past={de - dp:+.5f}, ep-fut={de - df:+.5f})")
-
-    # 2. Within-episode circular-shift null
+    # Within-episode circular-shift null
+    print(f"{label} ({len(rows)} calls):")
     def step_mom_for_times(t_arr: list[float]) -> float:
         day_s: dict[str, list[float]] = defaultdict(list)
         for ep, idxs in by_ep.items():

@@ -1,9 +1,9 @@
 """Independent verifier for experiments/tempo-agreement-scale (stdlib only).
 
 Recomputes S01 and S19A kept call counts, four-scale kind-centered and
-same-kind-only tempo distances, step_moment, step_episode, leave-one-day-out
-bounds, within-episode permutation p-values, and post-hoc past-vs-future 5 s
-symmetry without importing score.py.
+same-kind-only tempo distances, step_moment, step_episode, moment_share,
+leave-one-day-out bounds, and within-episode permutation p-values without
+importing score.py.
 
 Usage:
     python3 -I experiments/tempo-agreement-scale/check.py \
@@ -64,6 +64,41 @@ def load_s01(path: Path) -> list[tuple[str, str, str, float, tuple, float]]:
                 continue
             seen[(rec, nc)].append(gvals)
             out.append((md.group(1).lower(), rec, w, t, kind_of(nc, gvals), math.log(sum(gvals) / len(gvals))))
+    return out
+
+
+TAG_RE = re.compile(r"^(sw\d+[a-z])", re.IGNORECASE)
+
+
+def load_s01_cross_tag_dedup(path: Path) -> list[tuple[str, str, str, float, tuple, float]]:
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == S01_SHA
+    seen_rec: dict[tuple[str, int], list[list[float]]] = defaultdict(list)
+    seen_day: dict[tuple[str, int], list[tuple[str, list[float]]]] = defaultdict(list)
+    out = []
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            rec = (r.get("REC") or "").strip()
+            w = (r.get("Whale") or "").strip()
+            t = pfloat(r.get("TsTo"))
+            md = DAY_RE.match(rec)
+            nc_f = pfloat(r.get("nClicks"))
+            if not rec or not w or w.lower() in {"na", "#n/a"} or t is None or not md or nc_f is None or int(nc_f) != nc_f or int(nc_f) < 3:
+                continue
+            nc = int(nc_f)
+            gaps = [pfloat(r.get(f"ICI{k}")) for k in range(1, nc)]
+            if any(g is None or g < 0.015 for g in gaps):
+                continue
+            gvals = [float(g) for g in gaps]
+            if any(max(abs(a - b) for a, b in zip(gvals, prev)) <= 0.002 for prev in seen_rec[(rec, nc)]):
+                continue
+            seen_rec[(rec, nc)].append(gvals)
+            day = md.group(1).lower()
+            mt = TAG_RE.match(rec)
+            tag = mt.group(1).lower() if mt else rec.lower()
+            if any(pt != tag and max(abs(a - b) for a, b in zip(gvals, pg)) <= 0.002 for pt, pg in seen_day[(day, nc)]):
+                continue
+            seen_day[(day, nc)].append((tag, gvals))
+            out.append((day, rec, w, t, kind_of(nc, gvals), math.log(sum(gvals) / len(gvals))))
     return out
 
 
@@ -185,8 +220,10 @@ def main() -> None:
     if len(sys.argv) != 3:
         raise SystemExit("Usage: check.py <sperm-whale-dialogues.csv> <dswp-2014-2016-retagged-maor-2025.csv>")
     s01 = load_s01(Path(sys.argv[1]))
+    s01_ct = load_s01_cross_tag_dedup(Path(sys.argv[1]))
     s19a = load_s19a(Path(sys.argv[2]))
     assert len(s01) == 3774, len(s01)
+    assert len(s01_ct) == 3428, len(s01_ct)
     assert len(s19a) == 3189, len(s19a)
 
     n1, sm1, se1, do1, sh1, lodo1, p1 = check_corpus(s01, same_kind=False)
@@ -195,6 +232,12 @@ def main() -> None:
     n1s, sm1s, _, do1s, sh1s, lodo1s, p1s = check_corpus(s01, same_kind=True)
     assert n1s == 1125 and abs(sm1s - 0.06285) < 1e-4 and abs(do1s - 0.59910) < 1e-4 and abs(sh1s - 0.167) < 2e-3 and lodo1s > 0.045 and p1s <= 0.01
 
+    n1c, sm1c, se1c, do1c, sh1c, lodo1c, p1c = check_corpus(s01_ct, same_kind=False)
+    assert n1c == 1963 and abs(sm1c - 0.05228) < 1e-4 and abs(se1c - 0.13534) < 1e-4
+    assert abs(do1c - 0.52032) < 1e-4 and abs(sh1c - 0.235) < 2e-3 and lodo1c > 0.035 and p1c <= 0.01
+    n1cs, sm1cs, _, do1cs, sh1cs, lodo1cs, p1cs = check_corpus(s01_ct, same_kind=True)
+    assert n1cs == 1014 and abs(sm1cs - 0.06536) < 1e-4 and abs(do1cs - 0.58408) < 1e-4 and abs(sh1cs - 0.181) < 2e-3 and lodo1cs > 0.045 and p1cs <= 0.01
+
     n2, sm2, se2, do2, sh2, lodo2, p2 = check_corpus(s19a, same_kind=False)
     assert n2 == 1799 and abs(sm2 - 0.06869) < 1e-4 and abs(se2 - 0.12017) < 1e-4
     assert abs(do2 - 0.49907) < 1e-4 and abs(sh2 - 0.311) < 2e-3 and lodo2 > 0.030 and p2 <= 0.01
@@ -202,8 +245,8 @@ def main() -> None:
     assert n2s == 860 and abs(sm2s - 0.07364) < 1e-4 and abs(do2s - 0.55180) < 1e-4 and abs(sh2s - 0.215) < 2e-3 and lodo2s > 0.035 and p2s <= 0.01
 
     print(
-        f"CHECK PASS: S01 kind_centered step_moment={sm1:+.5f} (other_day={do1:.5f}, share={sh1:.3f}, p_indep={p1:.3f}, LODO_min={lodo1:+.5f}), "
-        f"same_kind={sm1s:+.5f}; S19A kind_centered={sm2:+.5f} (other_day={do2:.5f}, share={sh2:.3f}, p_indep={p2:.3f}), same_kind={sm2s:+.5f}."
+        f"CHECK PASS: S01 kind_centered={sm1:+.5f} (cross-tag dedup={sm1c:+.5f}, share={sh1c:.3f}, p_indep={p1c:.3f}), "
+        f"same_kind={sm1s:+.5f} (dedup={sm1cs:+.5f}); S19A kind_centered={sm2:+.5f} (share={sh2:.3f}, p_indep={p2:.3f}), same_kind={sm2s:+.5f}."
     )
 
 

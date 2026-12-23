@@ -92,6 +92,60 @@ def load_s01(path: Path) -> list[dict]:
     return rows
 
 
+TAG_RE = re.compile(r"^(sw\d+[a-z])", re.IGNORECASE)
+
+
+def load_s01_cross_tag_dedup(path: Path) -> tuple[list[dict], int]:
+    """Same as load_s01, plus drop cross-tag copies (<= 2 ms on same day & nClicks, different tag)."""
+    verify_sha(path, S01_SHA, "S01")
+    seen_rec: dict[tuple[str, int], list[list[float]]] = defaultdict(list)
+    seen_day: dict[tuple[str, int], list[tuple[str, list[float]]]] = defaultdict(list)
+    rows: list[dict] = []
+    dropped_cross_tag = 0
+    with path.open(newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            rec = (r.get("REC") or "").strip()
+            whale = (r.get("Whale") or "").strip()
+            tsto = parse_float(r.get("TsTo"))
+            m_day = DAY_RE.match(rec)
+            if not rec or not whale or whale.lower() in {"na", "#n/a"} or tsto is None or not m_day:
+                continue
+            nc_f = parse_float(r.get("nClicks"))
+            if nc_f is None or int(nc_f) != nc_f or int(nc_f) < 3:
+                continue
+            nc = int(nc_f)
+            gaps: list[float] = []
+            ok = True
+            for k in range(1, nc):
+                v = parse_float(r.get(f"ICI{k}"))
+                if v is None or v < MIN_GAP_S:
+                    ok = False
+                    break
+                gaps.append(v)
+            if not ok:
+                continue
+            dkey = (rec, nc)
+            if any(max(abs(a - b) for a, b in zip(gaps, prev)) <= DUP_TOL_S for prev in seen_rec[dkey]):
+                continue
+            seen_rec[dkey].append(gaps)
+            day = m_day.group(1).lower()
+            m_tag = TAG_RE.match(rec)
+            tag = m_tag.group(1).lower() if m_tag else rec.lower()
+            if any(pt != tag and max(abs(a - b) for a, b in zip(gaps, pg)) <= DUP_TOL_S for pt, pg in seen_day[(day, nc)]):
+                dropped_cross_tag += 1
+                continue
+            seen_day[(day, nc)].append((tag, gaps))
+            rows.append({
+                "day": day,
+                "ep": rec,
+                "whale": whale,
+                "t": tsto,
+                "kind": make_kind(nc, gaps),
+                "raw_tempo": math.log(sum(gaps) / len(gaps)),
+            })
+    return rows, dropped_cross_tag
+
+
 def load_s19a(path: Path) -> list[dict]:
     verify_sha(path, S19A_SHA, "S19A")
     raw: list[dict] = []
@@ -401,10 +455,14 @@ def main() -> None:
     args = ap.parse_args()
 
     s01 = load_s01(args.s01_csv)
+    s01_ct, dropped_ct = load_s01_cross_tag_dedup(args.s01_csv)
     s19a = load_s19a(args.s19a_csv)
-    print(f"Loaded S01 kept calls={len(s01)}, S19A kept calls={len(s19a)}\n")
+    print(
+        f"Loaded S01 kept calls={len(s01)} (cross-tag dedup={len(s01_ct)}, dropped={dropped_ct}), "
+        f"S19A kept calls={len(s19a)}\n"
+    )
 
-    for cname, data in [("S01", s01), ("S19A", s19a)]:
+    for cname, data in [("S01", s01), ("S01_cross_tag_dedup", s01_ct), ("S19A", s19a)]:
         for mode in ("kind_centered", "same_kind_only", "raw"):
             show(f"{cname}:{mode}", evaluate(data, mode))
 
