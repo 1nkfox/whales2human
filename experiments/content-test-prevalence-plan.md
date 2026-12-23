@@ -27,8 +27,10 @@ If the prevalence-only speaking share reaches 80%, prevalence alone can pass the
 From this worktree, with the already existing project environment/dependencies and paths set explicitly:
 
 ```powershell
+python -s -E experiments\extract_content_test_inputs.py "../private/hcrcmaptask.nxtformatv2-2.zip" "../private/maptaskv2-2/Data"
 python -s -E experiments\content_test_prevalence.py baseline --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --out "../private/baseline.csv"
 python -s -E experiments\content_test_prevalence.py prevalence --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --out "../private/prevalence.csv"
+python -s -E experiments\content_test_prevalence_check.py "../private/baseline.csv" "../private/prevalence.csv"
 ```
 
 The baseline command must pass the frozen stop gate before the prevalence command is run. NumPy randomness is fixed inside the script; dependencies are NumPy 2.5.5 and the bundled `content_data.py` / `content_test.py` routines at the plan commit. Source checksums and this plan are the prescore pins. The detailed replay output is aggregate only.
@@ -40,6 +42,10 @@ The first command attempt used `python -I`, which excluded the script directory 
 The second command attempt showed that the frozen reader opens matching `Data/moves/*.xml` files while reconstructing runs, although the test uses first-word labels. The staged extraction was incomplete and stopped before scoring. Extract only the matching `Data/moves/*.xml` annotations from the same verified archive; this supplies a read dependency of the frozen parser and does not add move labels to the test.
 
 Added an independent standard-library recount (`content_test_prevalence_check.py`) for the aggregate hit denominators, rates, stop gate and 80% decision. It does not share sampling, label permutation or score code, so it checks reporting arithmetic rather than independently validating each pseudo-sample's score.
+
+## Replay packaging note (23 December 2026)
+
+Added a hash-pinned extractor that writes only `Data/timed-units/*.xml` and `Data/moves/*.xml` into an external destination. It validates the Map Task archive checksum and rejects unsafe archive paths. It publishes no archive contents.
 
 ## Revision before scoring (23 December 2026)
 
