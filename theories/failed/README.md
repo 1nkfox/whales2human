@@ -1017,3 +1017,5 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 | [T-1663 · Unit-held versus date-held coda type recovery](unit-date-transfer.md) | **Inconclusive:** no same-unit advantage was demonstrated; this is not evidence of equivalence. Date-balanced macro accuracy was 98.7825% date-held vs 98.8372% unit-held, difference −0.0547 percentage points (95% date interval −0.8496 to +0.5137). The ceiling and 26 changed predictions leave little power; the same-unit share has a 5% median, and one eight-coda date materially affects the estimate. | Test additional encounters with independently assigned units and types; repeated S01 dates are not independent whales. |
 
 [Live questions](../current/) · [Experiment log](../../LOG.md) · [Source credits](../../SOURCES.md)
+
+[T02 · Cross-call pace change](third-pull.md) lost to shifted cues without the busiest date.
