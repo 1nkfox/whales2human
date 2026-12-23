@@ -10,7 +10,7 @@
 
 *Later check, 2026-12-22:* the same test [finds people talking](../current/human-control.md) in 99 of 100 samples of this size. It also reports a response where there is none if a quarter of the calls are credited to the wrong voice.
 
-*Later check, 2026-12-23:* with [each date weighted by what it can tell](../current/date-weights.md) everything together gains +0.044 bits on these gaps (95% −0.057 to +0.145) and +0.072 on all 14 dates without codas credited to two whales (+0.021 to +0.123). It is all timing, and the clearest part is that whales start together. Click count and duration still add nothing.
+*Later check, 2026-12-23:* with [each date weighted by what it can tell](../current/date-weights.md) everything together gains +0.044 bits on these gaps (95% −0.057 to +0.145) and +0.072 on all 14 dates without codas credited to two whales (+0.021 to +0.123). It is all timing, and the clearest part is that whales start together. Click count and duration still add nothing. The verdict here stays: the weights were chosen after these gains were public.
 
 ## What was asked, for someone new to whales
 

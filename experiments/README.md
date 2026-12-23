@@ -13736,10 +13736,12 @@ P=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3
 "${P[@]}" $E/moves.py "$D" --score labelled     # also all and compass
 "${P[@]}" $E/check.py "$D"
 "${P[@]}" $E/after.py "$D"
+"${P[@]}" $E/sensitivity.py "$D" lead           # also time, once, page and all
 ```
 
 Expect +0.0561 bits for everything on 915 gaps with weighted dates and p = 0.0020 for the largest of five on 1,936 codas.
-`replies.py` takes 3 to 5 minutes for each set, `moves.py` about one, the last two programs a few seconds. [pool.py](date-weights/pool.py)
+`sensitivity.py`, added after the [reviews](date-weights/plan.md#notes-after-the-reviews-2026-12-24), prints [this](date-weights/sensitivity-output.txt).
+`replies.py` takes 3 to 5 minutes for each set, `moves.py` about one, `sensitivity.py` up to two, the other two a few seconds. [pool.py](date-weights/pool.py)
 can weight any other table: give it a CSV with the columns date, estimate and se. Only `check.py` needs pandas.
 
 ## Alike codas, alike moves

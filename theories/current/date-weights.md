@@ -1,14 +1,15 @@
 # T-2251 · Two broad listener tests, with each date weighted by what it can tell
 
-**In the 2014–2016 recordings, knowing what the other whales just did helps to forecast *when* a tagged whale calls next. The clearest part is that whales
-start together. *Which* coda it heard does not measurably help, and we can now say how large an effect could still hide.** The first "no" came from a date
-with 23 gaps that had as much say as one with 376. For movement a sharper question leaves one faint lead: after a 1+1+3 coda the listener may lie slightly
-more belly down, by about 2% of gravity. Our rule calls that **inconclusive**.
+**In the 2014–2016 recordings, knowing what the other whales just did helps to forecast *when* a tagged whale calls next: +0.07 bits per gap on all 14 dates
+(95% +0.02 to +0.12). On the seven dates of T-866 alone the interval includes zero. The clearest part is that whales start together. *Which* coda it heard does
+not measurably help, and we can now say how large an effect could still hide.** For movement a sharper question leads back to a faint lead that T-1079 had already
+found in these codas: after 1+1+3 the listener may lie slightly more belly down, by about 2% of gravity. That is **inconclusive**. No verdict changes.
 
-@sergey-nechaev with Claude Code (Claude Opus 5.6) · [#2251](https://github.com/DenisSergeevitch/whales2human/pull/2251) · 23 December 2026
+@sergey-nechaev with Claude Code (Claude Opus 5.6) · [#2251](https://github.com/DenisSergeevitch/whales2human/pull/2251) · 23 December 2026,
+corrected on 24 December after reviews by @siriusfreak and @crimeacs
 · Exploratory, every date was used before · Follows [T-866](../failed/omnibus-voices.md) and [T-1079](../failed/same-call.md)
-· [Plan, public before the score](../../experiments/date-weights/plan.md) · [Output](../../experiments/date-weights/output.txt)
-· [Replay](../../experiments/README.md#date-weights)
+· [Plan](../../experiments/date-weights/plan.md), [pushed 16 minutes before the results](https://github.com/sergey-nechaev/whales2human/activity?ref=research/date-weights)
+· [Output](../../experiments/date-weights/output.txt) · [Replay](../../experiments/README.md#date-weights)
 
 ## Why
 
@@ -35,17 +36,33 @@ Same gaps, same forecasts, same gains by date as in T-866. Only the votes differ
 | 2015-03-31 | 157 | +0.165 | 14% | 17% |
 | **Mean** | 991 | | **−0.0002** | **+0.044** |
 
-The rule of T-866 asks for 0.02 bits, 5 of 7 dates above zero, more than 95% of 200 broken pairings, and a gain without the largest date.
+The rule of T-866 has four steps: 0.02 bits, 5 of 7 dates above zero, more than 95% of 200 broken pairings, and a gain without the largest date.
 
-| Recordings | Gaps | Equal votes | Weighted (95% interval) | Rule of T-866, equal → weighted |
+| Recordings | Gaps | Equal votes | Weighted (95% interval) | Steps passed, equal → weighted |
 | --- | ---: | ---: | --- | --- |
-| Seven dates, as on the page | 991 | −0.000 | +0.044 (−0.057 to +0.145) | fails → inconclusive |
-| **The same without codas credited to two tagged whales** (planned as primary) | 915 | +0.013 | **+0.056** (−0.035 to +0.148) | **fails → supported** |
-| One tag per date | 857 | −0.007 | +0.045 (−0.045 to +0.134) | fails → inconclusive |
-| All 14 dates without such codas | 1,154 | +0.065 | **+0.072 (+0.021 to +0.123)** | supported → supported |
+| Seven dates, as on the page | 991 | −0.000 | +0.044 (−0.057 to +0.145) | 0 → 3 |
+| **The same without codas credited to two tagged whales** (planned as primary) | 915 | +0.013 | **+0.056** (−0.035 to +0.148) | 3 → 4 |
+| One tag per date | 857 | −0.007 | +0.045 (−0.045 to +0.134) | 0 → 3 |
+| All 14 dates without such codas | 1,154 | +0.065 | **+0.072 (+0.021 to +0.123)** | 4 → 4 |
 
-None of the 200 broken pairings did as well in any weighted row. The two "inconclusive" rows have only 4 of 7 dates above zero. On seven dates the size stays
-uncertain. On all 14 the interval leaves out zero.
+**T-866 still fails by its own rule.** That rule was frozen with one vote per date. We chose the weights and the set of 915 gaps when its gains by date
+were public, and we knew that the first step would pass. The third step is easy: a broken pairing makes the forecast worse, and on 915 gaps 95% of them lie
+below −0.003 bits. A gain of zero would pass it.
+
+**How much depends on the way of weighting?** Everything heard, bits per gap, with 95% intervals ([all rows](../../experiments/date-weights/sensitivity-output.txt)):
+
+| | 915 gaps, seven dates | 1,154 gaps, 14 dates |
+| --- | --- | --- |
+| One vote per date | +0.013 (−0.140 to +0.165) | +0.065 (−0.009 to +0.139) |
+| **Weighted as planned** | +0.056 (−0.035 to +0.148) | **+0.072 (+0.021 to +0.123)** |
+| Two other estimates of the spread between dates | +0.052 (−0.051 to +0.156), +0.047 (−0.066 to +0.160) | the same |
+| Each date with an error of its own | +0.091 (+0.025 to +0.157) | one date has a single recording |
+| Without 2014-04-24 | +0.068 (−0.006 to +0.141) | +0.080 (+0.028 to +0.132) |
+| Only the other seven dates, 239 gaps | | +0.083 (−0.044 to +0.210) |
+
+On seven dates the jump comes from 2014-04-24 with its 23 gaps. Without it equal votes give +0.070 as well. On 14 dates the size hardly changes, but only with weights
+does the interval leave out zero. One part holds in every row we can fill on 14 dates, **another voice just started**: +0.063 with equal votes (+0.032 to +0.095), +0.043 weighted
+(+0.007 to +0.079) and +0.102 on the other seven dates (+0.012 to +0.192). Each date is forecast from the rest, so the two halves are not independent.
 
 **It is all timing.** On the 14 dates the time of the other calls gives +0.078 bits (+0.029 to +0.127). Click count and duration of the last coda give
 −0.001 (−0.015 to +0.013). The same as odds, with 95% intervals:
@@ -84,15 +101,22 @@ are ordinary (p from .07 to .49).
 After 1+1+3 the listener is more belly down by 0.024 of gravity (95% +0.003 to +0.044), on 7 of 9 dates. For a whale lying 45° off level that is about two
 degrees. After 4R2 it is less (−0.032, −0.083 to +0.019) and after 5R2 too (−0.045, −0.117 to +0.027).
 
-For the lead, all without sw133b:
-- No single date carries it. With any date left out belly-down share alone has p ≤ .006, and the largest of five p ≤ .028.
-- None of 110 wrong clocks (the movement moved by 6 to 60 minutes) gives a p as small.
-- It is not the listener's own call. When the wearer stays silent in those five seconds, the size is the same (+0.028),
-  though with fewer codas p rises to .02, and to .08 for the largest of five.
+**This lead is not new.** T-1079 named it after seeing the same codas: upright after 1+1+3, sideways after 4R2 and 5R2. It then
+[froze a test](../failed/same-call.md#trying-to-break-the-answer) on 362 codas heard by six other whales, and they did not follow it (z = −0.23, p = .58). That test
+sees a push of 0.2 of gravity in about 70% of tries, and this one is eight times smaller. So T-1079 called the lead unsupported, not refuted. We add a sharper look at the same codas and no new whale.
 
-Against it:
+The reaction to 1+1+3 taken alone is weak. Without sw133b:
+- It is one of 7 kinds × 5 measures. Allowing for the 7 kinds its interval is −0.008 to +0.055, for all 35 cells −0.019 to +0.066.
+- Its own p is .029 by the interval and .007 against turned exchanges. Without any one of 2014-04-29, 2015-03-02, 2015-03-19 and 2015-04-01 it is
+  .054 to .061 and .009 to .025. Seven or more of nine dates go up by luck in 9% of tries.
+- Without the two tags with a wrong compass it is +0.019 (−0.002 to +0.039).
+
+The score over all kinds is steadier, but it has weak spots too:
+- With any date left out belly-down share has p ≤ .006, and the largest of five p ≤ .028. Without the two compass tags it is .004.
+- None of 110 wrong clocks (the movement moved by 6 to 60 minutes) gives a p as small. They are shifts of one record and overlap, so they are not 110 separate tries.
+- It does not come only from the listener's own calls. When the wearer stays silent in those five seconds, the reaction to 1+1+3 has the same size (+0.028),
+  but with fewer codas the score has p = .02, and .08 for the largest of five.
 - With sw133b as the listener of its date p is .022, and 4% of the wrong clocks do as well.
-- T-1079 had seen it in the same codas. This is a sharper look, not new evidence.
 - In windows of ten seconds the listener lies differently *before* the coda too (p .014 before, .003 after). Something else in the exchange may drive both.
 - With all 21 labelled tags the largest of five has p = .15. The six second listeners alone cannot tell (−0.04, −0.19 to +0.11 after 1+1+3).
 
@@ -128,17 +152,24 @@ smaller. We suggest printing the size and its interval next to every verdict.
 fit in another way. It finds the same 915 gaps, 1,936 and 2,071 codas. All sizes and limits agree within 0.004, and the odds to two decimals. It borrows the
 history of calls from the program of T-866, as ours does. A slip there would be in both counts.
 
+@siriusfreak then rebuilt both parts from the source files with programs of their own, and @crimeacs the weighted means from our gains by date. Both got these numbers.
+[sensitivity.py](../../experiments/date-weights/sensitivity.py) holds the checks they asked for.
+
 ## Limits
 
-- All dates were used before, many times. Fork wore the tag on three of the 14. T-1079 asked not to search them for another movement cue. We took its five
-  measures and added none, and we stop here. The lead needs new whales.
+- All dates were used before, many times. Fork wore the tag on three of the 14.
+- T-1079 asked not to search these dates for another movement cue tied to one kind of coda. Asking by kind is such a search, although the planned score is
+  one number over all kinds. We should have asked its owner, @gulldan, first. We stop here. The lead needs new whales.
+- The rule for codas credited to two whales has no limit on time. Of the 58 pairs that it matches, 45 start within 10 s, 8 exactly an hour apart on 2015-03-31, where
+  one clock is an hour off, and 5 on 2015-04-01 hours apart, by chance. With a limit the 14 dates give +0.071 in place of +0.072.
 - Asking by kind gives a slightly small p: on wrong clocks p ≤ .05 comes up in 9 to 11% and p ≤ .01 in at most 2%.
 - Who called rests on the labels of the table.
 - Two of the 14 tags have a [wrong compass axis](../../discoveries/compass-repair.md) (the plan says three, [by mistake](../../experiments/date-weights/plan.md#notes-after-the-score-2026-12-23)).
-  Only turn could suffer, and it is never the largest measure in a planned score. Without the two tags the lead stays: p = .004.
+  Only turn could suffer, and it is never the largest measure in a planned score.
 
 ## What would settle the lead
 
 New tags with labelled callers. The prediction: in the five seconds after a 1+1+3 coda the listener's belly-down share is higher than after the other codas of the
-same exchange, dates weighted, one-sided p ≤ .05. With as many codas as here (about 1,900) a reaction of this size would show in about four of five tries. Half
-the size needs four times as many. The lead is dropped if the whole 95% interval lies below +0.012, half of what we see here.
+same exchange, dates weighted. The rule is equally strict both ways, on the 90% interval. **Supported** if its lower end is above zero. **Dropped** if its upper end is below
++0.024, the size seen here. Anything else stays open. With as many codas as here (about 1,900) a true reaction of this size is supported in about four of five tries,
+and no reaction at all is dropped in about four of five. Half the size needs four times as many codas.

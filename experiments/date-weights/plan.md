@@ -184,3 +184,22 @@ Q=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3
 "${Q[@]}" $E/check.py "$D"
 "${P[@]}" $E/after.py "$D"
 ```
+
+## Notes after the reviews, 2026-12-24
+
+@siriusfreak and @crimeacs recounted the results [in #2251](https://github.com/DenisSergeevitch/whales2human/pull/2251). The numbers hold. These points of the plan do not:
+
+- **"The verdict of a page changes only if its own rule gives another word with weighted dates."** Withdrawn. We chose the weights when the gains of T-866 by date were public,
+  and this plan already says that the first step would pass. T-866 keeps its verdict.
+- **Step 3 of T-866 is easy.** Broken pairings make the forecast worse. With weights 95% of them lie below −0.003 bits on 915 gaps, so even a gain of zero passes.
+- **"Credited to both tagged whales"** says more than the rule checks. It has no limit on time. Of 58 pairs 45 start within 10 s, 8 an hour apart (2015-03-31, one clock is an
+  hour off) and 5 hours apart (2015-04-01, all 5R1). With a limit 1,161 gaps in place of 1,154 give +0.0712 in place of +0.0717.
+- **Tags.** The output counts sw114a, which has no gap. 12 of the 13 tags and 21 of the 22 have one.
+- **Wrong clocks** are shifts of one record and overlap. With 500 turns their smallest possible p is .001996, just under the .0020 of the primary score.
+- **When.** GitHub [logged](https://github.com/sergey-nechaev/whales2human/activity?ref=research/date-weights) the push of this plan at 16:33:12 UTC and that of the results at 16:49:08. The scores
+  ran side by side and ended at 16:41. The pull request was opened after that, at 16:44.
+- **Added:** [sensitivity.py](sensitivity.py) with its [output](sensitivity-output.txt), the checks asked for in the reviews. It decides nothing.
+
+```sh
+for k in lead time once page all; do "${P[@]}" $E/sensitivity.py "$D" $k; done
+```
