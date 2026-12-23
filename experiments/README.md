@@ -1251,11 +1251,15 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1842 · Weber's law in hunting clicks](hunt-weber/README.md)
 
+[T-1869 · The right side of killer whales at depth](orca-right/README.md)
+
 [T-1862 · Resting before a longer hunt](breath-ahead/README.md)
 
 [T-1856 · A heartbeat in the tags of killer whales](orca-heart/README.md)
 
 [T-1894 · An even step from click to click](scan-step/README.md)
+
+[T-1900 · The turn of sleeping sperm whales](sleep-spin/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
@@ -41292,6 +41296,30 @@ python -IB experiments/slow-ending-caller/check_support.py PATH_TO_DOMINICA_CODA
 
 Expect 4,546 calls, 471 stratum-dates and three slow-ending cells among 130 evaluable cells. Every retained call in the three qualifying cells has `IDN=0`. The script reports sample sizes after and before geometry trimming, the last-gap ratio and the retained IDN counts for each qualifying cell.
 
+## T-1852 Deterministic call order and time direction
+
+[Report](../theories/current/coda-order-reversibility.md) ·
+[Plan](coda-order-reversibility-plan.md) ·
+[Checks](coda-order-reversibility-checks.md) ·
+[Manifest](coda-order-reversibility.sha256)
+
+Stage the 31 external files outside the repository under `$D/` matching the relative paths in [coda-order-reversibility.sha256](coda-order-reversibility.sha256):
+[S782M](../SOURCES.md#s782m-mediterranean-dialects) (`S782M/mediterranean_codas.csv`),
+[S28V](../SOURCES.md#s28v-caribbean-repertoires) (`S28V/rsos211737_si_002.xlsx`),
+[S03](../SOURCES.md#s03-galapagos-codas) (`S03/codasp.galapagos.20260423.csv`),
+[S19A](../SOURCES.md#s19a-retagged-deployment) (`S19A/dswp-2014-2016-retagged-maor-2025.csv`), and
+the 27 launch [S04](../SOURCES.md#s04-may-recordings) `.xls` worksheets under `S04/`.
+Tested on Python 3.14 with `numpy` 2.5.5 and `xlrd` 2.0.2; all three scripts verify all 31 SHA-256 digests before reading data. No raw rows are printed or written to the checkout.
+
+```sh
+python3 -I experiments/coda_order_reversibility.py --test
+python3 -I experiments/coda_order_reversibility.py "$D" --all
+python3 -I experiments/coda_order_reversibility_check.py "$D" --workers 8
+python3 -I experiments/coda_order_reversibility_diagnostics.py "$D"
+```
+
+Expect `5/5` synthetic self-tests to pass (`--test`), `31/31` SHA-256 matches, valid counts `4,878` (`S782M`), `7,395` (`S28V 2018–2020`), `685` (`S03`), `3,068` (`S19A`, 14 dates), and `399` (`S04`, 17 sheets). Primary Test 1 (`COUNT strict_no_pm1`, `BLOCK=10`): `S782M` `ABA +0.0020 (p=0.4695)`, `S28V` `ABA +0.0336 (p=0.0010)` / `LZ +0.0379 (p=0.0250)`, `S03` `ABA +0.0500 (p=0.0180)` / `LZ -0.0326 (p=0.8402)`, pooled `ABA +0.0285 (p=0.0030)` / `LZ +0.0112 (p=0.2058)` (`Inconclusive`). Primary Test 2a (`S19A` single callers, exploratory): `p_dir = 0.4074` (`by-Whale COUNT`) and `0.3230` (`RHYTHM_DET`) (`No direction detected`; power 20% at 10% rhythm, 18% at 30% focal counts). Primary Test 2b: `S782M` `0.9810`/`0.9003`/`0.0060` (`Inconclusive under the frozen rule`; note `coda_order_reversibility.py` lines 1319–1324 omit `strict_no_pm1` in its printed label), `S03` `0.7245`/`0.1788` (`No direction detected`), `S28V` `0.1553`/`0.0225` (L1O `0.0998`, `Inconclusive`). Post-hoc diagnostics (`D1`–`D6`): unbiased raw-reversal `S782M strict_no_pm1` `p_rawrev = 0.1904` (`16/200` vs `3/200` FP at `0.025` on symmetric Markov-1 chains); `S19A` pooled `strict_no_pm1` `A-B-A` split `155/233 (66.5%)` `W1-W2-W1` vs `16/233 (6.9%)` `W-W-W`; restoring 12 unsorted days dropped by `down/shuf < 0.50` leaves Test 1 `Inconclusive` (`ABA +0.0303 p=0.0010`, `LZ +0.0115 p=0.1918`).
+
 ## Cross-ocean buzz-tempo transfer and online causal detector
 
 [T-1400](../theories/current/buzz-tempo-transfer.md) · [Frozen plan](buzz-tempo-transfer-plan.md) · [Verification log](buzz-tempo-transfer-checks.md) · [Checksums](buzz-tempo-transfer.sha256) · [Primary scorer](buzz_tempo_transfer.py) · [Blind independent verifier](buzz_tempo_transfer_check.py) · [Post-hoc diagnostics](buzz_tempo_transfer_diagnostics.py).
@@ -43782,6 +43810,14 @@ P="$D/env/bin/python"; E=experiments/who-bends-first
 About a minute each at most. Expect a median of 4.3 s from `corrected.py` and `the second may follow the departure`. `who_bends_first.py` is the planned scorer, kept unchanged. It gives 7.9 s because of a slipped tag. `corrected.py` and `after.py` were written after the score.
 
 
+## ADEON click trains
+
+[#1857](https://github.com/DenisSergeevitch/whales2human/pull/1857) · [Data card](adeon-trains/README.md) · [Trains](adeon-trains/trains.csv) · [Recordings](adeon-trains/files.csv). A table for others to use, not a test. Rebuild three random recordings from the public sound and compare with `python3 -s -E experiments/adeon_trains.py`. Versions and the full check are in the [data card](adeon-trains/README.md#rebuild-and-compare).
+
+## ADEON pulse spacing
+
+[#1857](https://github.com/DenisSergeevitch/whales2human/pull/1857) · [Data card](adeon-spacing/README.md) · [Spacings](adeon-spacing/spacing.csv). One more measure for the click trains above, joined by `file` and `train`. Print all numbers and measure three random recordings again with `python3 -s -E experiments/adeon_spacing.py`, in the environment of the click trains. `python3 -s -E experiments/adeon_spacing_planted.py` lays the made-up whales into three random [hosts](adeon-spacing/planted-hosts.csv) again and measures them. Expect `3 of 3 hosts give the same rows of planted.csv`.
+
 ## Same depth
 
 [Result](../theories/failed/same-depth.md) · [Plan](same-depth/plan.md) · [Expected output](same-depth/output.txt).
@@ -45430,6 +45466,26 @@ python3 -I experiments/caller_dive_review.py "$D/S01/retag.csv" "$D/S06" experim
 The inventory reads no outcome. `--dev` prints 574 development codas in 46 excursions and leave-one-date-out gains with mean +0.04127 (6 of 7 positive). `--held` prints 947 eligible, 173 excluded, 200 held-out codas in 20 excursions on 6 dates, log loss 0.07427 against 0.10011, gain **−0.02584**, 18 clusters, interval −0.07717 to +0.01431, `VERDICT: FAILED`, then the non-deciding readouts, counterexamples and a post hoc movement split (62/62 and 0/32). Added post hoc after review: a per-tag funnel, leave-one-date-out gains (−0.06207, −0.02887, −0.01385, −0.01275, −0.03442, −0.01149) and the ceiling 0.07427. Adding `--no-exclusions` (post hoc) gives 241 held-out codas, gain −0.03076, interval −0.08094 to +0.00831, still `FAILED`. The recount checks every input hash and prints the same counts (947 eligible, 173 of them excluded; 238 excluded rows of any kind), gain and date gains, 18 clusters, its own bootstrap (seed 12345, 4,000 draws: −0.07476 to +0.01538), development leave-one-date-out +0.04127 (6/7) and `RECOUNT VERDICT: FAILED`. These are reused dates whose outcomes #876 had largely fixed, so this is an exploratory check, not an unseen test.
 
 `caller_dive_review.py` was added post hoc after independent review; its full output is in [caller-dive-review-output.txt](caller-dive-review-output.txt). It compares each same-date pair's `TagOnTime` offset with the offset from codas listed on both tags: 090a/b −2,150 against +1,449.7 s (189 shared codas), 078a/c +6,066 against +2,466.8 s (9); 119a/b, 091a/b and 078b/c agree within 60 s; 106a/b and 100a/b cannot be checked. On the planned clock it reproduces the `--held` run (rule (b) flags 119a 37, 119b 37, 091a 6, 091b 7 rows; 173 excluded; gain −0.02584). With the [T-1229](../theories/current/companion-stop.md) offsets for 078a/b/c and 090a/b, rule (b) also flags 090a 8 and 090b 8: 179 excluded, development 568 codas in 45 excursions, fast weight +0.992, log loss 0.07527 against 0.10052, gain −0.02526, interval −0.07542 to +0.01435, dates +0.04136, +0.03195, −0.07017, −0.07853, +0.02252, −0.29939, verdict rule `FAILED`. Resampling whole held-out dates (2,000 draws, seed 0) gives −0.10075 to +0.02298 on the planned clock and −0.09946 to +0.02332 on the corrected one. On the held-out codas the lowest vertical speed of the 168 away codas is +0.77 m/s, the highest of the 32 returns −1.00 m/s, and the lowest of the 106 fast codas +0.80 m/s. Movement puts 0 of 200 held-out codas on the wrong side of 0.5 (lowest probability of the observed outcome 0.759; with the opening 0 of 200, 0.535); in sample on development 3 of 574 (0.405) and 1 of 574 (0.210). The recount uses the planned `TagOnTime` clock, so it does not check the corrected run.
+
+## Kaikōura reversals
+
+[T-1875](../theories/current/level-switch.md) · [Plan](level-switch-plan.md).
+Follow [paired records](paired-records/README.md) to obtain S429C outside
+the repository. Run from the root with Python 3 and D set to its directory.
+
+```sh
+python3 -I experiments/level_switch.py "$D/clall.txt"
+python3 -I experiments/level_switch_check.py "$D/clall.txt"
+```
+
+First verifies SHA-256 and prints nominal errors and grid rows (offset,
+complete, mixed runs a/b, membership changes, cue flips, baseline loss,
+fresh/stale/braking gains, exclusions and counts). Expect final counts
+55 14 9 3. Independent nominal check prints 35 12 [32125, 30700, 33700]
+in squared percentage points for baseline, fresh and stale.
+Post hoc checks report 16 offsets retaining the successful extra warning
+and bounds of −0.00128 to +0.01787. See the
+[archive queries and coverage](level-switch-archives.md).
 
 ## Delaware braking
 
