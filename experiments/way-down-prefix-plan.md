@@ -29,5 +29,3 @@ Support for the retrospective-label rival: the matched-depth contrast disappears
 ## Rights and replay
 
 Use only credited S19A retagged annotations and S06 v2 pressure/posture. Keep raw inputs outside Git. S19A terms are unclear; cite/link and publish only allowed derived counts and locators. Exact replay command after clearance: `python -I experiments/way_down_prefix.py "$D/S19A/retag.csv" "$D/S06"`, Python 3.11+, NumPy and SciPy. A separate checker will recount hashes, source-row selection, centered and prefix labels, transitions and denominators. Stop on wrong versions, missing sensor coverage, unclear row/duplicate/wear handling, unparseable dates, or centered reproduction mismatch. All dates are spent; no blind groups exist. No scoring before Draft clearance.
-
-
