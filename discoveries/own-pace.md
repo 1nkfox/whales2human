@@ -1,4 +1,4 @@
-# NEW · A whale's own earlier clicks foretell its pace, and another whale's add nothing
+# T-2310 · A whale's own earlier clicks foretell its pace, and another whale's add nothing
 
 This project asks what the sound of one sperm whale tells about another **beyond that whale's own past**. For the pace of clicks at one place there is now an answer: **nothing that we could find.**
 
