@@ -44510,6 +44510,25 @@ Each takes under a minute. Expect agreement +0.699, p .0001, `they change togeth
 - Plan (`3cc6d386d`): [plan.md](tempo-agreement-scale/plan.md) · Score: [score.py](tempo-agreement-scale/score.py) · Independent check: [check.py](tempo-agreement-scale/check.py) · Post-hoc falsification: [posthoc_falsify.py](tempo-agreement-scale/posthoc_falsify.py) · Report: [tempo-agreement-scale.md](../theories/current/tempo-agreement-scale.md)
 - Run: `python3 -I experiments/tempo-agreement-scale/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"` and `python3 -I experiments/tempo-agreement-scale/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"`
 
+## W02 agreement
+
+[Plan](w02-redundancy-plan.md) · [analysis](w02_redundancy.py) · [independent check](w02_redundancy_check.py) · [result](../discoveries/dive-redundancy.md).
+[T-224](https://github.com/DenisSergeevitch/whales2human/pull/224) compares the
+published [W02](../discoveries/dive.md) decisions in
+[dive-events.csv](dive-events.csv). Standard library only.
+
+```sh
+python3 -I experiments/w02_redundancy.py --csv experiments/w02-redundancy-joint.csv
+python3 -I experiments/w02_redundancy_check.py
+```
+
+Expect sound 42, movement 43, agreement 40/45, fast-only 2, descending-only 3.
+Discordant rows: 232, 514, 1197 on 2015-03-02 and 2472, 2552 on 2015-03-31.
+The event-level McNemar p=1.0 assumes independent pairs. The script label
+`largely redundant` was chosen after the outcomes were seen, so it tests
+nothing. The check prints `OK: independent recount agrees on every decisive
+count.`
+
 ## Galapagos cross-era
 
 [Plan](galapagos-cross-era-plan.md) · [analysis](galapagos_cross_era.py) · [independent check](galapagos_cross_era_check.py) · [result](../discoveries/galapagos-cross-era.md).
