@@ -69,7 +69,7 @@ class Test:
         return out
 
     def squash(self, v):
-        return 1 / (1 + np.exp(-v)) if self.m.KIND == "binary" else v
+        return 1 / (1 + np.exp(-np.clip(v, -500, 500))) if self.m.KIND == "binary" else v
 
     def fit(self, Z, F, y, w0):
         """Ridge fit of Z plus one extra column for each row of F. Returns weights [row, column]."""
@@ -221,6 +221,7 @@ def main():
     a.add_argument("--test", choices=TESTS, required=True)
     a.add_argument("--reproduce", action="store_true")
     a.add_argument("--link", type=float, default=.3)
+    a.add_argument("--effect", type=float, help="post hoc: fixed change in log odds per standard deviation of the cue instead of --link")
     a.add_argument("--shared", type=int, choices=(0, 1), default=1)
     a.add_argument("--worlds", type=int, default=60)
     a = a.parse_args()
@@ -234,8 +235,8 @@ def main():
         print(f"{a.test}: {t.m.KIND}, {len(t.y)} cases, {t.cluster.max() + 1} next starts, gain {real.mean():+.5f}, {(real > 0).sum()}/{len(real)} dates, "
               f"link {t.link(t.y):+.3f}, largest difference from the original program {np.abs(t.gains(t.y, orders, begun) - old).max():.1e}")
         return
-    w = t.strength(a.link, a.shared)
-    name = f"{a.test}: link {a.link}, next start {'shared' if a.shared else 'ignored'}"
+    w = t.strength(a.link, a.shared) if a.effect is None else a.effect
+    name = f"{a.test}: {f'link {a.link}' if a.effect is None else 'fixed effect'}, next start {'shared' if a.shared else 'ignored'}"
     out, low, links = Counter(), 0, []
     for k in range(a.worlds):
         rng = np.random.default_rng([k, int(100 * a.link), a.shared])
