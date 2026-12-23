@@ -41,7 +41,7 @@ The 29 are in `ending-2005-2012` (7), `balearic-pace` (9), `fourth-click-new-enc
 
 ## Other random starts
 
-[starts.py](starts.py) runs the 22 commands that draw at random with five other starts each. No line changes its words, so every printed verdict stays. The ends of intervals move a little. The largest shifts outside my pages are in the [Galápagos mixture](../../discoveries/galapagos-clan-mixture.md), which uses 300 draws: its lower end is .083 on the page and .071 to .083 over the six starts. In the [first part of the W03 history check](../../discoveries/paired-starts.md) a rotation test gives .009 to .021.
+[starts.py](starts.py) runs the 22 commands that draw at random with five other starts each. No line changes its words, so every printed verdict stays. Five starts catch a verdict that sits on the edge, not one that flips rarely: with one start in ten they would miss it in 59% of cases. The ends of intervals move a little. The largest shifts outside my pages are in the [Galápagos mixture](../../discoveries/galapagos-clan-mixture.md), which uses 300 draws: its lower end is .083 on the page and .071 to .083 over the six starts. In the [first part of the W03 history check](../../discoveries/paired-starts.md) a rotation test gives .009 to .021.
 
 All commands except the one that needs S28M (below) were run twice. Only my script named above printed something else the second time. The post hoc check of the [clan mixture gate](../clan-mixture-gate.md) repeats itself here, but five rows differ by up to .04 from its [saved output](../clan-mixture-gate-posthoc-output.txt), probably because of other library versions. No discovery page states those rates.
 
