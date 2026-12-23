@@ -20,7 +20,7 @@ Exploratory. Every recording was used before.
 `off_whale_s` of the T-1632 table, in seconds from the start of the record. 061a and 078b end on the whale and are not cut. Before this plan I checked the other 25 in two ways.
 
 1. **A second rule.** Go back from the last arrival at the surface, 10 s at a time, as long as the depth falls at 0.08 to 0.45 m/s, the direction of gravity in the tag stays within 25 degrees of its mean over the last minute of the rise, and nine tenths of the samples of each 10 s lie within 12 degrees of their median. An arrival is the last 10 s with a median depth over 5 m. The faults of 133b at 20,461 s and of 134a at 25,077 s are passed over. For 17 tags that came off below the surface this start of the still rise lies 47 to 117 s after the time in the table, which has a margin of 30 s. Six tags came off at the surface, and there the rule says nothing.
-2. **Clicks.** [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) lists the clicks of the wearer for 23 of the 25. None has one more than 100 s after the time in the table, and 17 have their last one within 100 s of it or in the 11 minutes before. sw16_134a cannot be checked, since its list follows another record.
+2. **Clicks.** [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) lists the clicks of the wearer for 23 of the 25. Our sw16_134a is called `sw16_134ad` there. None has a click more than 100 s after the time in the table, and 18 have their last one within 100 s of it or in the 11 minutes before.
 
 **Two times are changed.** On sw16_115b and sw16_134a the still rise starts 342 and 346 s after the time in the table. In between the depth falls at 1.0 to 1.4 m/s, which is a whale swimming up. I use **3,220 s** for 115b and **13,510 s** for 134a, the start of the still rise less 30 s.
 
@@ -37,7 +37,7 @@ All at `main` commit `9973cf3e2`.
 Each block runs in its own order in a copy of the repository, without network and without write access outside its own folder, with at most two minutes for a command. It runs twice.
 
 - **Whole.** The inputs as published.
-- **Cut.** Every array of a `prh` file that is as long as `p` ends at the off time. In the tables of S01 and S19A and in the click list of S429C the rows of that tag from that time on are left out. These are 61 calls of sw14_106a, 27 of them given to the wearer, 6 calls of sw16_133b, and 6,511 clicks. The clock of S01 on sw16_133a runs 7,446.3 s ahead (#79), so there the limit is later by that much. Nothing else changes. A program that checks an input by its SHA-256 gets the sum of the original file.
+- **Cut.** Every array of a `prh` file that is as long as `p` ends at the off time. In the tables of S01 and S19A and in the click list of S429C the rows of that tag from that time on are left out. These are 61 calls of sw14_106a, 27 of them given to the wearer, 6 calls of sw16_133b, and 965 clicks. The clock of S01 on sw16_133a runs 7,446.3 s ahead (#79), so there the limit is later by that much. Nothing else changes. A program that checks an input by its SHA-256 gets the sum of the original file.
 
 A command counts as **tested** if both runs end and open at least one of the 25 records. A command that ends both times with the error code its program uses for a failed test counts too. If only the cut run stops with an error, I name the program.
 
