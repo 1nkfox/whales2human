@@ -80,6 +80,33 @@ def anchors(a, b):
                     "arow":a[i]["row"],"a":a,"b":b,"dir":""})
     return out
 
+def abstentions(a, b, eligible, pairs):
+    """Exhaustive first-failure counts by A event class; eligible means passed anchors()."""
+    accepted={x['arow']:x for x in eligible}
+    matched={x['arow'] for c,z,_,_ in pairs for x in (c,z)}
+    counts={k:{} for k in ('case','control','unknown')}
+    bt=np.array([r['time'] for r in b],dtype=float)
+    for i in range(3,len(a)-1):
+        cls={1:'case',0:'control'}.get(a[i]['flag'],'unknown'); d=counts[cls]
+        def add(reason): d[reason]=d.get(reason,0)+1
+        ai=list(range(i-3,i+2))
+        if not adjacent(a,ai): add('A_coverage_or_gap'); continue
+        if any(a[j]['flag'] is None for j in ai): add('A_missing_flag'); continue
+        if any(not finite(a[j]['depth']) for j in (i-3,i-2)): add('A_missing_depth'); continue
+        if min(a[i-3]['depth'],a[i-2]['depth'])<20: add('A_shallow'); continue
+        at=a[i]['time']; lead=int(np.searchsorted(bt,at-60+EPS,side='right')-1); lag=int(np.searchsorted(bt,at+60-EPS,side='left'))
+        if lead<2 or lag>=len(b) or lag<=lead: add('B_no_lead_or_lag'); continue
+        bi=list(range(lead-2,lag+1))
+        if not adjacent(b,bi): add('B_coverage_or_gap'); continue
+        if any(b[j]['flag'] is None for j in bi): add('B_missing_flag'); continue
+        if any(not finite(b[j]['depth']) for j in (lead-2,lead-1)): add('B_missing_depth'); continue
+        if min(b[lead-2]['depth'],b[lead-1]['depth'])<20: add('B_shallow'); continue
+        if a[i-3]['run']!=a[i+1]['run'] or b[lead-2]['run']!=b[lag]['run']: add('run_boundary'); continue
+        row=a[i]['row']
+        if row not in accepted: raise AssertionError('eligible anchor absent from anchor builder')
+        add('matched' if row in matched else 'eligible_unmatched')
+    return counts
+
 def match(cases, controls, direction):
     edges=[]
     for c in cases:
@@ -113,6 +140,8 @@ def main():
             aa=anchors(a,b); cases=[x for x in aa if x["flag"]==1]; controls=[x for x in aa if x["flag"]==0]
             direction=f"{donor}->{recv}"
             pairs=match(cases,controls,direction)
+            diag=abstentions(a,b,aa,pairs)
+            print('abstentions',group,direction,','.join(f'{cl}:{reason}={n}' for cl in diag for reason,n in sorted(diag[cl].items())))
             vals=[]
             for k,(c,z,dist,gap) in enumerate(pairs,1):
                 d=(c["lag"]-c["lead"])-(z["lag"]-z["lead"]); vals.append(d)

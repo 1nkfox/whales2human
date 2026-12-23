@@ -30,3 +30,20 @@ Each difference is `(B lag start − B lead start) at the A-start anchor − the
 The four pair grids differ by seconds, so B lead is the last complete B interval ending by A's minute start, and B lag is the first complete B interval starting after A's minute ends. Minute labels do not bound arrival or within-minute order. `BUZZ_pres` records start presence, not buzz duration, an ongoing buzz, or whether B heard A. As frozen, eligibility also requires the donor's following minute to be covered, so availability after the cue may select which anchors enter; no sensitivity is claimed. The very small matched sample also makes the estimate underpowered even before considering repeated individuals and shared prey or dive phase.
 
 No discovery or progress-bar check changes. The result is **hold** because the narrow test is unresolved by insufficient matched support. A next test needs more distinct paired deployments with full start annotations and synchronized, bounded arrival times; do not treat minutes or opposite directions as independent animals.
+
+## Owner-review abstention audit (post-score diagnostic)
+
+The scorer now assigns each candidate donor minute its first failing eligibility rule, grouped by A start (case), A no-start (control), or unknown flag. It uses unchanged frozen filters; “eligible unmatched” means an otherwise eligible anchor not selected by greedy matching. Counts below sum across both directions within each deployment. Independent check rebuilds all eligible anchors and matched assignments; the reason audit is an explanatory partition, not a changed estimand.
+
+| Group | Class | A coverage/gap | A shallow | B no window | B coverage/gap | B shallow | Eligible unmatched | Matched | Total candidates |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 241 | Case | 140 | 4 | 28 | 2 | 86 | 441 | 3 | 704 |
+| 241 | Control | 467 | 712 | 33 | 4 | 206 | 518 | 3 | 1943 |
+| 244 | Case | 78 | 0 | 331 | 54 | 28 | 91 | 0 | 582 |
+| 244 | Control | 272 | 726 | 653 | 89 | 88 | 260 | 0 | 2088 |
+| 255 | Case | 24 | 0 | 32 | 0 | 113 | 202 | 0 | 371 |
+| 255 | Control | 212 | 380 | 183 | 0 | 113 | 284 | 0 | 1172 |
+| 259 | Case | 62 | 5 | 236 | 0 | 5 | 192 | 6 | 506 |
+| 259 | Control | 290 | 338 | 377 | 4 | 27 | 140 | 6 | 1182 |
+
+Unknown donor-start candidates (A coverage/gap failure) were 5, 0, 0, 0 by direction for 241a→b, 241b→a, 244a→245a, 245a→244a, 255b→c, 255c→b, 259a→b, and 259b→a, respectively, (in group totals: 241=5, 244=170, 255=0, 259=19). (These counts are reported separately because no case/control class is observable.)
