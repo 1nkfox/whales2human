@@ -17,4 +17,15 @@ The zero-slope map passed 0/1,049 in every arm. Re-running the older veto within
 
 [The plan](../../experiments/moving-search-copy/plan.md) was committed at `349ff046`, and the shared coverage and rotation conventions were fixed at `c8ead71c` before scoring. From the repo root run `python -I experiments/moving-search-copy/score.py` with NumPy (checked with 1.26.4). Add `--cases` to print all 6,827 pair-minute rows, including fit and test misses, coverage failures, and the original veto. A separate calculation rechecked the counts from table locators and used direct grid evaluation on 1,404 model fits. Replacing second-half marks on one example per date preserved the fitted maps.
 
+## Post hoc checks from review
+
+[@abarsegov](https://github.com/abarsegov) found that all 207 misses for the 0.006 plant tied the true map on first-half match count. The tied true map would pass in every missed window (107/107 distinct source-track/minutes, including 58 in October). Minimizing absolute timing residuals among tied first-half winners recovered all 1,049 planted copies in that replay. The ties account for the October shortfall at the planted slope.
+
+The slope grid is spaced by 0.001. With its 15 s pivot, half a grid step contributes about 21 ms of timing error toward the 58 s end of the test interval at the true offset, against a 10 ms matching tolerance. Fitting the offset on first-half marks can shift the error but cannot remove the error in slope. We replayed the frozen fit on the same 1,049 common-coverage pair-minutes with slope 0.0065 at the same 350 ms pivot offset, jitter and every-seventh deletion. All 1,049 off-grid plants still met moving-model coverage, including all 602 in October. Recovery fell from 842/1,049 at 0.006 to 0/1,049 at 0.0065 (October 481/602 to 0/602).
+
+    python -I experiments/moving-search-copy/score.py --cases > cases.csv
+    python -B experiments/moving-search-copy/off_grid.py cases.csv
+
+Use UTF-8 for the CSV. The [post hoc script](../../experiments/moving-search-copy/off_grid.py) takes the original eligible rows from that CSV, regenerates the plant from the same input table, and reuses the frozen grid fit and held-half criterion. In the reviewer's separate trials with random planted offsets and slopes, 408/1,030 covered plants passed. The reviewer also found 0/1,356 separately covered real matches with refitting. Recovery at an on-grid slope therefore gives limited evidence about copies at other slopes. The frozen comparison remains inconclusive.
+
 The fixed screen missed the inserted copies, and the expanded screen found no surviving real pairs compatible with its particular map. The calibration miss and extensive coverage exclusions leave the general copy question open. The input is the direction tracker output from NOAA PIFSC [S08](../../SOURCES.md#s08-hawaiian-array), as processed and published by @lemonleks for #1171. A new test needs continuous recordings with independently marked direct and reflected paths, allowing changing delays and missing detections to be measured before testing the screen. No animal identities or responses follow from this audit.
