@@ -10,6 +10,7 @@ python3 -I experiments/heart-turn/check.py S06               # about two minutes
 python3 -I experiments/heart-turn/course.py S06
 python3 -I experiments/heart-turn/swing.py S06
 python3 -I experiments/heart-turn/false_turns.py S06
+python3 -I experiments/heart-turn/units.py S06              # after review: whales as units
 # an independent check with its own programs: referee/README.md
 python3 -I experiments/heart-turn/figure.py S06 turn.png
 ```

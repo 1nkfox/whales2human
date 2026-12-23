@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#1829](https://github.com/DenisSergeevitch/whales2human/pull/1829). No discovery changed and the progress bar is unchanged. [The beat of a sleeping whale after it turns head up](theories/current/heart-turn.md): planned test passed on two whales. Physiology, no call involved.*
+*Reviewed 2026-12-23 in [#1829](https://github.com/DenisSergeevitch/whales2human/pull/1829). No discovery changed and the progress bar is unchanged. [The beat of resting whales after they turn head up](theories/current/heart-turn.md): planned test passed on two whales. Physiology, no call involved.*
 
 *Reviewed 2026-12-23 in [#1790](https://github.com/DenisSergeevitch/whales2human/pull/1790). No discovery changed. The [midpoint forecast](theories/failed/sparring-midpoint.md) lost to own rhythm on one reused day. No listener check passed.*
 

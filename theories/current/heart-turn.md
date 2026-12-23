@@ -1,6 +1,6 @@
-# T-1829 · The beat of a sleeping sperm whale is faster after it turns head up
+# T-1829 · The beat of resting sperm whales is higher after they turn head up than before
 
-**Two sperm whales fell asleep head down and turned head up in the middle of every rest. After that turn their beat is 9% faster than just before it, and it stays up for minutes.** So it was in 11 of 12 turns. In whales that never turn the beat sinks by 2% in the same minutes (p < .0001). This was planned before any rate next to a turn was read. A second program finds it (+13%, p = .0003), and so does an independent check from the raw data (+8%). **How much of it the turn itself brings is less sure:** in some rests the beat climbs already while the whale hangs head down. We found no earlier look at the heart and the pose of any whale.
+**Two sperm whales began every rest head down and turned head up in the middle of it. After the turn their beat was 9% faster than in the minutes before, in 11 of 12 turns, and it stayed up.** In three whales that never turned it sank by 2 to 3% in the same minutes. The test was planned before any rate next to a turn was read. A second program finds the rise in 10 of 12 (+13%), an independent check from the raw data gives +8%. **That the turn makes the rise is not shown:** in part of the rests the beat climbs already while the whale hangs head down.
 
 ![Change of the beat around the turn](../../experiments/heart-turn/results/turn.png)
 
@@ -19,8 +19,10 @@ When a person stands up, blood sinks to the legs and the heart speeds up within 
 | | Change of the beat | p |
 | --- | ---: | ---: |
 | **At the turn** | **+8.7%** | |
-| Whales without a turn, same minutes | −2.4% | |
-| Difference | +11.4% (chance stays within ±2.7) | < .0001 |
+| Whales without a turn, all 209 places | −2.4% | |
+| The same, matched to the minutes of the turns | −2.7% | |
+| Difference to the matched ones | +11.4% (chance stays within ±2.7) | < .0001, over turns |
+| **The same over whales, two against three** | +11.2% | **.10, the least five whales can give** |
 | Against later places in the same rests, 10 rests | +7.9% | .006 |
 | Second program, no filter, no autocorrelation | +12.7% (median) | .0003 |
 
@@ -40,7 +42,7 @@ Seen after the score, in windows of 60 s, 0 is the mean from 150 to 60 s before 
 | 12 turns, % | −5.6 | −2.6 | +1.0 | −1.8 | +1.0 | **+8.6** | **+10.3** | +9.0 | +6.1 | +4.0 | +7.8 |
 | No turn, % | +5.2 | +1.2 | +0.5 | −0.5 | +0.1 | −1.0 | −1.4 | −4.8 | −4.7 | −9.3 | −5.5 |
 
-- **It looks like a step.** In the last two and a half minutes before the turn the beat is level. The turn takes 23 to 39 s, and the beat is up at its end.
+- **On average it changes within the half minute of the turn.** In the last two and a half minutes before it the mean is level. The turn takes 23 to 39 s, and the beat is up at its end. Whether that is a step is a judgment, see the false turns below.
 - **But earlier it had climbed.** Three to five minutes before the turn it was 3 to 9% lower, in the 4 to 9 rests that began early enough to tell. That may be the same rise, begun before the turn.
 - **It lasts.** A heart that speeds up from the effort of turning should calm down within minutes. PINCHY's stays 9 to 12% up for seven minutes. In FORK on 19 March it fades after two.
 
@@ -56,7 +58,7 @@ A second AI agent got the raw files and the times of the rests, but not our prog
 
 - **It finds the rise:** 12.7 beats a minute in the two minutes before the turn, 13.8 in the two after, +1.07 (standard error 0.21). The beat peaks in the first 40 s head up, above the last 40 s head down in 12 of 12 rests, and settles 7 to 11% up. In rests without a turn it falls by 0.4 in the same minutes.
 - **The catch it found:** steps set at false times while the whale is still head down give +5% on average. Against those alone the true step is not clear (p = .06 and .57 with two window lengths). Against all false times p < .001. With a smooth trend fitted, a step of 10.6% (error 2.3) is left, but one set two minutes too early fits almost as well.
-- **We repeated this with our own program** (`false_turns.py`). Pieces of 60 s: +13.1% at the turn, +3.6% at false turns head down (p = .02, 10 rests), −1.0% at false ones head up (p = .0005). Pieces of 90 s: +10.2%, +5.1% (p = .40, 9 rests) and −0.7% (p = .001). So the turn beats all later moments clearly and the earlier ones only in short pieces.
+- **We repeated this with our own program** (`false_turns.py`). Pieces of 60 s: +13.1% at the turn, +3.6% at false turns head down (p = .02, 10 rests), −1.0% at false ones head up (p = .0005). Pieces of 90 s: +10.2%, +5.1% (p = .40, 9 rests) and −0.7% (p = .001). So the turn beats all later moments clearly and the earlier ones only in short pieces. With the windows of the plan (120 s) false turns head down fit in only 5 of 12 rests, and there the true turn is no larger (+1.6% on average, 3 of 5). On 078a the false ones are even larger (+14 and +12 against −1 and +4). **So a rise that began head down is not separated from one made by the turn.** @siriusfreak worked this out in an independent recount.
 - **Swinging and waves:** no line at the beat in any slow motion. A sway at half the beat exists, but it does not keep step with the beat. One axis is an awkward exception: its sway changes together with the beat over the 12 rests (rank r = .79). So this cause is unlikely and not dead.
 - **The push** is weaker before the turn and only partly of the same shape (.49 across the turn, .91 within the time after it, .25 to .58 by chance).
 - **Its odds:** the beat is faster after than before, 95%. The turn itself adds to it, 80%. The beat is a heart, 85%. These are judgments.
@@ -89,7 +91,9 @@ In 19 rests of five whales the beat is +1.6% above false wakings in the same res
 - **Two whales turn, three do not.** Whale and turn are entangled. Only the comparison with later places in the same rests is free of that.
 - Three tags, one place, one spring. The tags were used in #1773, though never for this. **All dates are spent in this project** for other questions, 10 April 2015 (100a, among the rests without a turn) as an already scored one. Without 100a the four rests left drift by −2.5%, and the difference is +11.3% (p < .0001).
 - The thirds of each rest had been printed for #1773, and in them FORK and PINCHY speed up. So the direction of the change was half known, its place at the turn was not.
-- p-values count turns, and turns of one whale are not independent. With two whales no test over whales is possible.
+- p-values count turns, and turns of one whale are not independent. FORK has +9.3%, PINCHY +7.9%, the three others −2.1 to −3.1%. An exact test over these five whales cannot fall below .10, and it is there. Six of the ten rests without a turn are LAIUS.
+- **The push itself changes.** Before the turn it is 3 to 4 times as strong as after it in 3 of 12 cases. That does not make a faster beat, but the beat is not measured in the same way in both poses.
+- "Beat" and "rest" are what the tag shows. A heart and sleep are readings of it.
 - FORK on 19 March shows little.
 
 ## Credit
