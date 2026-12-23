@@ -46,4 +46,4 @@ The scorer now assigns each candidate donor minute its first failing eligibility
 | 259 | Case | 62 | 5 | 236 | 0 | 5 | 192 | 6 | 506 |
 | 259 | Control | 290 | 338 | 377 | 4 | 27 | 140 | 6 | 1182 |
 
-Unknown donor-start candidates (A coverage/gap failure) were 5, 0, 0, 0 by direction for 241a→b, 241b→a, 244a→245a, 245a→244a, 255b→c, 255c→b, 259a→b, and 259b→a, respectively, (in group totals: 241=5, 244=170, 255=0, 259=19). (These counts are reported separately because no case/control class is observable.)
+The donor start could not be classified for 5 candidates in group 241, 170 in 244, none in 255 and 19 in 259. These coverage or gap failures are outside the case and control totals. The independent checker reproduces the counts by direction, class and reason.
