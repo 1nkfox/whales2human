@@ -762,6 +762,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1742 · A clan's calls near strangers](near-strangers/README.md)
 
+[T-1813 · Same company in different clans](same-company/README.md)
+
 [T-1756 · Occasions of calls](topic-words/README.md)
 
 [T-1767 · A late click before a pause](late-click/README.md)
