@@ -78,9 +78,9 @@ def recount(path):
     stats=Counter(); byk=defaultdict(Counter); cases=[]
     for c in rows:
         if c["tag"] not in DATE: continue
-        if c["n"]<9 or not eligible(c["gaps"]): stats["ineligible"]+=1; continue
         same=[x for x in rows if x["date"]==c["date"] and x["tag"] in PEERS[c["date"]]]
         if clone(c,same): stats["disputed"]+=1; continue
+        if c["n"]<9 or not eligible(c["gaps"]): stats["ineligible"]+=1; continue
         stats["eligible"]+=1; g=c["gaps"]; t=c["times"]
         hits=[i+2 for i in range(7,len(g)) if g[i]>=.100]
         k0=hits[0] if hits else None
