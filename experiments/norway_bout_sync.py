@@ -213,7 +213,7 @@ def main():
               "lag_control_means": {"minus_60_s": float(np.mean(control_minus)),
                                     "plus_60_s": float(np.mean(control_plus))},
               "null_draws": len(null), "seed": 35}
-    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in result.items() if k != "groups"}, indent=2))
     for group in group_rows:
         print(group["date"], group["score"], group["delta_from_null_mean"], group["pairs"])
