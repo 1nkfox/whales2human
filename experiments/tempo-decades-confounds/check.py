@@ -13,6 +13,7 @@ import csv
 import datetime
 import hashlib
 import math
+import random
 import re
 import sys
 from collections import defaultdict
@@ -30,7 +31,7 @@ def bad_type(s: str | None) -> bool:
     return c in UNCLASS or c.endswith("-noise")
 
 
-def fe_pct(panel_pts: dict[object, list[tuple[int, float]]]) -> float:
+def fe_beta(panel_pts: dict[object, list[tuple[int, float]]]) -> float:
     num = den = 0.0
     for pts in panel_pts.values():
         xs = [yr / 10.0 for yr, _ in pts]
@@ -41,7 +42,28 @@ def fe_pct(panel_pts: dict[object, list[tuple[int, float]]]) -> float:
             dx = x - mx
             num += dx * (y - my)
             den += dx * dx
-    return 100.0 * (math.exp(num / den) - 1.0)
+    return num / den
+
+
+def fe_pct(panel_pts: dict[object, list[tuple[int, float]]]) -> float:
+    return 100.0 * (math.exp(fe_beta(panel_pts)) - 1.0)
+
+
+def perm_p(panel_pts: dict[object, list[tuple[int, float]]], seed: int, draws: int = 999) -> float:
+    obs = abs(fe_beta(panel_pts))
+    rng = random.Random(seed)
+    ge = 0
+    ordered = sorted(panel_pts.items())
+    for _ in range(draws):
+        perm = {}
+        for pk, pts in ordered:
+            yrs = [yr for yr, _ in pts]
+            ys = [y for _, y in pts]
+            rng.shuffle(yrs)
+            perm[pk] = list(zip(yrs, ys))
+        if abs(fe_beta(perm)) >= obs - 1e-12:
+            ge += 1
+    return (ge + 1) / (draws + 1)
 
 
 def build_panels(rows: list[tuple[object, int, str, float]], min_yrs: int, min_span: int) -> dict[object, list[tuple[int, float]]]:
@@ -119,6 +141,10 @@ def main() -> None:
     assert abs(clt_pct - 1.28) < 0.02, clt_pct
     for drop_c in sorted({pk[0] for pk in p_clt}):
         assert fe_pct({pk: v for pk, v in p_clt.items() if pk[0] != drop_c}) > 0.0
+    p_clt_2026 = perm_p(p_clt, seed=2026)
+    p_clt_indep = perm_p(p_clt, seed=99)
+    assert abs(p_clt_2026 - 0.295) < 0.005, p_clt_2026
+    assert p_clt_indep > 0.20, p_clt_indep
 
     # Load S01 DominicaCodas
     s01 = []
@@ -170,13 +196,18 @@ def main() -> None:
     assert len(p_u113) == 5 and sum(len(v) for v in p_u113.values()) == 19
     u113_pct = fe_pct(p_u113)
     assert abs(u113_pct - 12.31) < 0.02, u113_pct
+    p_u113_2026 = perm_p(p_u113, seed=2026)
+    p_u113_indep = perm_p(p_u113, seed=99)
+    assert abs(p_u113_2026 - 0.237) < 0.005, p_u113_2026
+    assert p_u113_indep > 0.15, p_u113_indep
     assert len(p_uct) == 33 and sum(len(v) for v in p_uct.values()) == 114
     uct_pct = fe_pct(p_uct)
     assert abs(uct_pct - 21.09) < 0.02, uct_pct
 
     print(
-        f"CHECK PASS: S02 (clan,loc,type)={clt_pct:+.2f}%/dec (106 panels, all LOGO > 0); "
-        f"S01 (Unit) 1+1+3={u113_pct:+.2f}%/dec (5 units), (Unit,CodaType)={uct_pct:+.2f}%/dec (33 panels)."
+        f"CHECK PASS: S02 (clan,loc,type)={clt_pct:+.2f}%/dec (p={p_clt_2026:.3f}, indep={p_clt_indep:.3f}, 106 panels, all LOGO > 0); "
+        f"S01 (Unit) 1+1+3={u113_pct:+.2f}%/dec (p={p_u113_2026:.3f}, indep={p_u113_indep:.3f}, 5 units), "
+        f"(Unit,CodaType)={uct_pct:+.2f}%/dec (33 panels)."
     )
 
 
