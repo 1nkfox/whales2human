@@ -1981,6 +1981,9 @@ python3 -I experiments/source_replay.py "$D/S01/sperm-whale-dialogues.csv"
 
 ## Paired starts
 
+The [prior-history audit](w03-history-audit/README.md) replays W03 under S01
+and S19A boundaries, using the same 13 tagged anchors and a native replay.
+
 For the [250 ms comparison](../discoveries/paired-starts.md#what-does-the-second-start-add-at-250-ms),
 run `python3 -I experiments/w03_landmark.py` from the root. Expect 3, 1, 1 and 0
 errors for always no, A waiting, B started and both. No date has both B
@@ -36476,6 +36479,8 @@ recorder order and propagation on the same cue, using two candidate groups.
 
 [Plan](far-groups-plan.md) · [instrument](array_codas.py) · [analysis](far_groups.py) · [independent recount](far_groups_check.py) · [post hoc checks](far_groups_posthoc.py) · [recorded outputs](far-groups-checks.md) · [result](../theories/failed/distant-groups.md).
 
+The [opening comparison](far-groups-opening.md) asks whether first gaps already resemble each other before a response could arrive. Run `python -IB experiments/far_groups_opening.py` with the [planned settings](far-groups-opening-plan.md). The apparent cue beat its predecessor in 12 of 24 comparisons. Its mean advantage reversed without the largest leg.
+
 The two small tables here, [codas with directions](far-groups-codas.csv) and [the ship's minutes](far-groups-ship.csv), are enough for every number except the gate's audio checks. The [S19A](../SOURCES.md#s19a-retagged-deployment) table gives the comparison. From the repository root, with `D` an absolute path outside it:
 
 ```sh
@@ -37749,6 +37754,8 @@ Expect 219 primary turns (185 overlapped, 34 clean replies) across 7 S01 develop
 ## Side by side
 
 [Plan](beat-pace-plan.md) · [scorer](beat_pace.py) · [followed tracks as text](beat-pace-trains.txt) and their [reader](beat_trains.py) · [independent recount](beat_pace_check.py) · [control and post hoc checks](beat_pace_posthoc.py) · [click tables](beat_clicks.py) · [recorded outputs](beat-pace-checks.md) · [result](../theories/current/side-by-side.md).
+
+The [changing-delay audit](../theories/failed/moving-search-copy.md) uses those followed tracks to test a delayed-copy explanation. Run `python -I experiments/moving-search-copy/score.py` from the repository root. No real pair passed the [planned screen](moving-search-copy/plan.md) in 1,049 covered minutes. The October control fell one recovery short, so the test is inconclusive.
 
 **The scored run, from this repository alone.** The text holds the click times and directions of every track that the scorer follows. With `D` an absolute path outside the repository:
 
@@ -42561,6 +42568,16 @@ Expected outputs:
 - Post-hoc `4.0°` split (`Distinct-Combined`, `0.05–1.00 s`): `<4.0°` `10/117`, raw `J = 0.6298`, `J_corr = 0.6714 (0.393–1.146)`; `≥4.0°` `23/124`, raw `J = 1.3667`, `J_corr = 1.4571 (1.139–1.864)` (`0.15–1.00 s`: `8/117`, `0.6003` vs `20/124`, `1.4161`).
 - Own-cycle Cox lead-placebo (`0.20–1.00 s`, `455` intervals, `375` events): `Lag O = 14, E_own = 17.38, HR = 0.741`; `Lead O = 20, E_own = 22.10, HR = 0.850`; `HR_lag / HR_lead = 0.871 (LOLO CI 0.135–5.621; uninformative)`. IPI-ordered: `5 vs 5` (`p = 1.0000`); loudness-ordered: `14 vs 8` (`p = 0.2863`).
 - Frozen verdict (corrected after review of [#1475](https://github.com/DenisSergeevitch/whales2human/pull/1475) to enforce the plan's LOLO sign-reversal clause): **`INCONCLUSIVE`**. Exact agreement between primary scorer and independent verifier.
+
+## W02 before crossing
+
+[Result](../theories/current/w02-before-crossing.md) · [Plan](w02-before-crossing/plan.md). Use Python 3.11+, NumPy and SciPy. Put the pinned S19A CSV in DATA as retag.csv next to the eleven named S06 v2 MAT files. The script limits BLAS and OpenMP to one thread. Optional case output stays outside Git.
+
+```sh
+python3 -I experiments/w02-before-crossing/score.py DATA --cases CASES
+```
+
+Expect 15 cases, four exits, four fast openings and four dates, only two of which have both cues and outcomes. Date-mean Brier is 0.154642134 for motion, 0.175763470 for cycle and 0.225023565 for cycle plus fast. Excluding possible double credits gives 14 cases and a gain of −0.044626140. The support rule leaves the result inconclusive.
 
 ## Surface opening and the wearer's departure
 
