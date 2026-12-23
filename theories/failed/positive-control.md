@@ -83,8 +83,38 @@ The exposure ratio, tail, interval and every leave-one-tag-out result
 this is **not a passed positive control**. Controls do not show the
 same significant reduction, but four tags cannot exclude confounding
 reliably. sw09_141a is a counterexample to uniform reduction: 2 observed
-against 1.647059 expected, ratio 1.214286. LFAS-DS and killer-whale
-playback also exceeded expectation in this selected subset.
+against 1.647059 expected, ratio 1.214286.
+
+The per-type results do not show excess buzzing during killer-whale
+playback: its five episodes sum to 5 observed against 5.708358 expected,
+O/E 0.875909. Only LFAS-DS exceeds expectation by exposure type (8
+against 7.446038, O/E 1.074397).
+
+| Exposure type | Episodes | O | E | O/E |
+| --- | ---: | ---: | ---: | ---: |
+| SON 05 | 0 | 0 | 0.000000 | — |
+| MFAS | 3 | 23 | 42.014807 | 0.547426 |
+| LFAS | 4 | 1 | 14.544671 | 0.068754 |
+| LFAS-DS | 2 | 8 | 7.446038 | 1.074397 |
+| Killer-whale playback | 5 | 5 | 5.708358 | 0.875909 |
+
+| Tag | Episodes | O | E | O/E |
+| --- | ---: | ---: | ---: | ---: |
+| sw08_152a | 2 | 9 | 19.101358 | 0.471171 |
+| sw09_141a | 2 | 2 | 1.647059 | 1.214286 |
+| sw09_142a | 4 | 7 | 9.813084 | 0.713333 |
+| sw09_160a | 4 | 19 | 36.697452 | 0.517747 |
+| sw10_149a | 1 | 0 | 1.157623 | 0.000000 |
+| sw10_150a | 1 | 0 | 1.297297 | 0.000000 |
+
+One limitation is the horizon: a rate learned for the minute after a
+five-minute history is held fixed for every minute of an episode, for up
+to 96 minutes. In a **labelled post-score omission check**, removing the
+sw09_160a MFAS episode at source row 6659 removes 28.204301 of the
+69.713873 expected buzz minutes. The remaining 13 episodes have 30
+observed against 41.509572 expected, O/E 0.722725, above the frozen 2/3
+threshold. This post-score check has no vote and does not change the
+frozen **inconclusive-for-coverage** verdict.
 
 The two prespecified sensitivities had no vote. A 120-minute reference
 scored five exposures (O/E 0.402555, p = 0.062500). Adding the prior
@@ -94,7 +124,7 @@ Both missed the same coverage floor. They cannot rescue the primary.
 [Two standard-library implementations](../../experiments/README.md#positive-rate-control)
 agree on all **37/37** episode keys, strata, baseline counts, outcomes,
 exclusions and scored expectations, including all totals and decisions.
-Sixteen primary boundary assertions and the independent self-tests pass.
+Seventeen primary boundary assertions and the independent self-tests pass.
 The [episode aggregates](../../experiments/positive-rate-episodes.tsv)
 contain no source minute series.
 
