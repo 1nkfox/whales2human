@@ -45,7 +45,7 @@ def load_legs():
 def hist_count(x, y, low, high):
     """Count all signed edges in each half-open bin, using ordered insertion."""
     out = []
-    for lo, hi in zip(low[:-1], high[1:]):
+    for lo, hi in zip(low, high):
         total = 0
         for at in x:
             left = np.searchsorted(y, at + lo, side="left")
