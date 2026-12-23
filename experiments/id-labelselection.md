@@ -81,3 +81,12 @@ NumPy 2.3.5 and openpyxl 3.1.5.
 OPENBLAS_NUM_THREADS=1 python3 -IB experiments/id_labelselection.py ../inputs | cmp - experiments/id-labelselection-results.txt
 git diff --exit-code -- experiments/id-labelselection-days.csv
 ~~~
+
+[Separate aggregation](id-labelselection-check.txt) uses the daily loss
+table to recompute the primary and unambiguous panels, the counts of
+movable controls and the sensitivities to omitting each year. It does
+not independently fit the models.
+
+~~~sh
+python3 -IB experiments/id_labelselection_check.py | cmp - experiments/id-labelselection-check.txt
+~~~
