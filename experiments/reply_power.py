@@ -4,7 +4,7 @@ python3 -I experiments/reply_power.py --dialogues CSV --test rare_invites [--rep
 
 Imports each test's own program for its cases, baseline, cues, shuffles and rotations. The cues stay as recorded. Replies are drawn from
 the fitted baseline plus a link to the cue of chosen strength, and the corrected rule of the series is applied to each drawn data set
-with its own 1,000 shuffles and 1,000 rotations. The model is refitted by a faster routine that --reproduce compares with the original.
+with its own 419 shuffles and 419 rotations. The model is refitted by a faster routine that --reproduce compares with the original.
 """
 import argparse
 import importlib
@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 TESTS = """regular_invites fast_invites rare_invites quick_answer_quick_return speedup_invites opener_invites opening_pause_invites
 floor_holding stereotyped_run interrupted_yields switch_contagion matched_repeats long_coda_long_pause rare_answers_rare count_direction
 cross_transition tempo_following regularity_following ending_following change_following""".split()
-DRAWS, TOP = 1000, 12.
+TOP = 12
 
 
 class Test:
@@ -86,8 +86,9 @@ class Test:
             v = p * (1 - p) if self.m.KIND == "binary" else np.ones_like(p)
             e = y - p
             H = np.empty((b, q, q))
-            ZZ = (Z[:, :, None] * Z[:, None, :]).reshape(len(Z), -1) if F is None or self.ZZ is None else self.ZZ
-            H[:, :k, :k] = (v @ ZZ).reshape(b, k, k)
+            i, j = np.triu_indices(k)
+            ZZ = Z[:, i] * Z[:, j] if F is None or self.ZZ is None else self.ZZ
+            H[:, i, j] = H[:, j, i] = v @ ZZ
             g = np.empty((b, q))
             g[:, :k] = e @ Z
             if F is not None:
@@ -96,7 +97,7 @@ class Test:
                 g[:, k] = (e * F).sum(1)
             step = np.linalg.solve(H + np.diag(pen), (g - pen * w)[..., None])[..., 0]
             w += step
-            if np.abs(step).max() < 1e-7:
+            if np.abs(step).max() < 1e-4:            # the error left after such a step is near 1e-8
                 break
         return w
 
@@ -127,7 +128,8 @@ class Test:
             sd[sd == 0] = 1
             F = (F - mu) / sd
             Zt = Z[tr]
-            self.ZZ = (Zt[:, :, None] * Zt[:, None, :]).reshape(len(Zt), -1)
+            i, j = np.triu_indices(Zt.shape[1])
+            self.ZZ = Zt[:, i] * Zt[:, j]
             w = self.fit(Zt, F[:, tr], y[tr], w0)
             p = self.squash(w[:, :-1] @ Z[te].T + w[:, -1:] * F[:, te])
             out.append(loss - ((p - y[te]) ** 2).mean(1))
@@ -179,24 +181,27 @@ class Test:
         return self.base + w * self.rest.std() * z + self.rest[(u * n).astype(int)]
 
     def strength(self, link, shared):
-        """Cue effect at which the median link of drawn replies equals the wanted one."""
+        """Cue effect at which the median link of drawn replies equals the wanted one, or gives the strongest link if none does."""
         if link == 0:
             return 0.
         reach = lambda w: np.median([self.link(self.draw(w, shared, np.random.default_rng([9, k]))) for k in range(21)])
-        a, b = 0., TOP
-        if reach(b) < link:
-            return None
+        grid = np.append(np.arange(.25, 3, .25), np.arange(3, TOP + 1))      # the link can fall again when the effect is huge
+        a = 0.
+        for b in grid:
+            if reach(b) >= link:
+                break
+            a = b
+        else:
+            return grid[int(np.argmax([reach(b) for b in grid]))]
         for _ in range(12):
             c = (a + b) / 2
             a, b = (c, b) if reach(c) < link else (a, c)
         return (a + b) / 2
 
     def beats(self, y, begun, gain, how, rng):
-        """At most 1 of 1,000 random orders does as well, so that p <= .05/21. Stops at the second."""
-        worse = 0
-        for size in (20, 80, *[100] * 9):
-            worse += (self.gains(y, [how(self.cs, rng) for _ in range(size)], begun).mean(1) >= gain).sum()
-            if worse > 1:
+        """None of 419 random orders does as well, so that p = 1/420 = .05/21. Stops at the first."""
+        for size in (19, 40, *[60] * 6):
+            if (self.gains(y, [how(self.cs, rng) for _ in range(size)], begun).mean(1) >= gain).any():
                 return False
         return True
 
@@ -231,9 +236,6 @@ def main():
         return
     w = t.strength(a.link, a.shared)
     name = f"{a.test}: link {a.link}, next start {'shared' if a.shared else 'ignored'}"
-    if w is None:
-        print(f"{name}: cannot be reached")
-        return
     out, low, links = Counter(), 0, []
     for k in range(a.worlds):
         rng = np.random.default_rng([k, int(100 * a.link), a.shared])

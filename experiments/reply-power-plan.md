@@ -60,4 +60,6 @@ A separate script without shared code rebuilds three tests from their plans (`ra
 3. **No fair chance:** neither holds in either extreme. Everything else is *borderline*.
 4. For the series the limits above stay: *mostly fair* if 15 or more of 20 satisfy 1 or 2, *mostly not* if 5 or fewer do, otherwise *mixed*.
 
+**Changed after starting the run and before any rate was printed**, except that one job of the stopped run had reported "cannot be reached": 419 shuffles and 419 rotations with none as good, which is the same limit (1/420 = .05/21) at less cost. The search for w now takes the first crossing, because the link can fall again when the effect is huge. Where .3 cannot be reached, the strongest reachable link is used and named.
+
 A test is set aside if at size 0 it gives SUPPORT in more than 2 of 60 worlds.
