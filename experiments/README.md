@@ -1,5 +1,25 @@
 # Reproduce the findings
 
+## T-34 · One duration per call
+
+[Results](../theories/failed/rubato-consistency.md) · [Plan](rubato-consistency/plan.md) · [Expected output](rubato-consistency/output.txt).
+Python 3.11+ standard library, no manual labels. From the repository root:
+
+```sh
+D="$(mktemp -d)"
+mkdir -p "$D/S01"
+F="$D/S01/sperm-whale-dialogues.csv"
+curl -fsSL https://raw.githubusercontent.com/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv -o "$F"
+python3 -I experiments/check_inputs.py "$D" S01/sperm-whale-dialogues.csv
+python3 -I experiments/rubato_bound.py "$F"
+python3 -I experiments/rubato-consistency/run.py "$F"
+python3 -I experiments/rubato-consistency/recount.py "$F"
+```
+
+Expect 546 targets, D −.124495, then +.156628 vs +.056652 at .25.
+First passes .25 and .35. At .3 s, 630 forecasts, four winning dates of six.
+Add `--details` after the scorer's filename argument for individual squared errors.
+
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
 

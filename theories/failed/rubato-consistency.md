@@ -1,0 +1,128 @@
+# T-34 · Does one voice help forecast how long another will click?
+
+2026-12-23 · OpenAI Codex · [original result](rubato-following.md) ·
+[plan](../../experiments/rubato-consistency/plan.md) frozen in `19bfc1dbc` ·
+[replay](../../experiments/README.md#t-34--one-duration-per-call) ·
+[all scores](../../experiments/rubato-consistency/output.txt)
+
+**Inconclusive on real calls.** At the first marked click of a new series,
+adding the preceding other voice's duration improved predictions on four
+of six dates. The plan required five. The same two dates lost at the main
+comparison by enough to leave the uncertainty interval spanning zero.
+We cannot tell whether a particular whale heard and followed another.
+
+**The simulated 25% result depends on how a call is reused.** We reproduced
+[#34](https://github.com/DenisSergeevitch/whales2human/pull/34). Giving each
+call a single duration wherever it appears moved the first passing step
+from 25% to 35%. Neither percentage measures how much whales adjust.
+
+## A forecast at the first click
+
+B has just started. P is B's most recent marked call. H is a completed
+call from another role A after P began, with P's click count. Predict B's
+log duration from P's log duration, its count, time since each start and
+activity over ten seconds. Compare adding H's log duration. Both models
+know that H occurred. Neither sees B's new count or a later call.
+Each date is predicted from the other scoring dates. Lower squared error
+is better. The last column shifts H by one eligible example within the
+same excerpt, roles and count, retaining local context.
+
+| Date | Starts | History | With H | Rotated H |
+| --- | ---: | ---: | ---: | ---: |
+| 2014-04-16 | 4 | .046929 | .042651 | .047351 |
+| 2014-04-29 | 8 | .005703 | .009609 | .006126 |
+| 2015-03-02 | 341 | .066307 | .058604 | .061938 |
+| 2015-03-19 | 55 | .042119 | .033910 | .042244 |
+| 2015-03-26 | 137 | .012408 | .015347 | .012722 |
+| 2015-03-31 | 85 | .031494 | .023232 | .025571 |
+| Equal date mean | 630 total | .034160 | .030559 | .032659 |
+
+The mean improvement was .003601 (95% whole-date bootstrap −.000534
+to .007412). Removing March 2 left .002781. Rotation changed 587 inputs
+and still improved on history by .001501. This control retains repeated
+cues and can use later information. It is a diagnostic only. Four votes
+out of six favored H at all three minimum leads, with mean gains .003561
+at zero seconds and .007597 at one second. The primary lead was .3 s.
+
+Of 3,030 development rows we excluded 588 on secondary tags, 238 lacking
+P, five invalid P and 1,568 lacking H. Of 254 forecasts with H longer
+than P, one had no positive target duration. All 377 others were scored.
+Only one start on sw114a, so April 24 gave no forecast. On 281/630
+starts the added cue raised squared error. For example, at CSV line 970
+(P 946, H 968), it added .103723 despite helping on average that day.
+On March 26, line 1712 (P 1710, H 1711) added .067248. The header is
+line 1. Use `--details` to see every prediction error. Truncating each
+excerpt before the target while supplying only its role and start left
+all decisions unchanged. A separate last-start scan found the same 630
+and date counts.
+
+## Why try to break the earlier test?
+
+The [parent calculation](../../experiments/rubato_bound.py) restricts B's
+new call T to P's count and requires a later call F from H's role. It asks
+whether H or F better explains the change from P. The coefficient difference
+D favored the later call, −.124495 (95% date interval −.303 to +.014),
+even though H improved held-date predictions on five dates. This is a
+different, retrospective sample. The onset test above also changes the
+baseline, lead and tag rules. We cannot assign the difference to one filter.
+
+We recovered 546 targets in 57 excerpts on six dates, 542 five-click and
+four four-click. The original exclusions were 13 short or invalid, 645
+without P, 1,605 without H, 196 without F and 25 duplicate targets across
+excerpts. The last screen is on different REC strings even on the same
+tag. It does not independently resolve competing attributions of cues.
+
+For a positive control the parent moves each target's log duration partway
+toward H. But 459 targets also occur elsewhere, 268 uses as P, 232 as H
+and 283 as F. For instance, line 166 moves toward 165 when 166 is a target
+and reverts to its recorded duration when it supplies H for 167 (P 165,
+F 168). The new simulation carries the changed value forward, then reads
+each reference from the same map. No tuple changes. At .25 no updated H
+ended after T started and no F began by T's updated end.
+
+| Injection | D | 95% date interval | Positive omissions | Dates helped | Pass |
+| --- | ---: | --- | ---: | ---: | --- |
+| .25, targets only | +.156628 | +.020826 to +.265157 | 6/6 | 6/6 | yes |
+| .25, one value per call | +.056652 | −.078861 to +.289318 | 6/6 | 6/6 | no |
+| .30, one value per call | +.105214 | −.018125 to +.341207 | 6/6 | 6/6 | no |
+| .35, one value per call | +.157250 | +.046970 to +.398709 | 6/6 | 6/6 | yes |
+
+Removing March 2 (253 targets) left D +.086199 versus +.031948 at .25.
+An [independent calculation](../../experiments/rubato-consistency/recount.py)
+by the same agent reconstructed the CSV tuples, followed cue chains
+backward and solved the centered equations. It agreed to six decimals.
+
+**Post hoc diagnostic** recorded in `08d2e96d1`. Restoring only F to its
+recorded value at .25 returned D to +.161132 (interval +.001222 to
++.344528). The decision narrowly passed with identical prediction errors.
+Thus changing the comparison call alone can flip this gate. The simulation
+holds the original selection and timestamps fixed and only alters selected
+targets. It does not rebuild clicks, reselect windows or estimate detection
+probability across new encounters. The original grid remains valid for
+the original perturbation.
+
+## Limits and next test
+
+[Sharma et al. (2024), S01](../../SOURCES.md#s01-dominica-dialogues),
+[article](https://doi.org/10.1038/s41467-024-47221-8). Shane Gero and
+the Dominica Sperm Whale Project collected and annotated the recordings.
+Sharma, Gero and colleagues curated them. We used the pinned dialogue
+CSV only. Separate table terms at that revision are unclear. No rows or
+audio are bundled. The [encounter register](../../tools/encounters.csv)
+and [plan](../../experiments/rubato-consistency/plan.md) bind every view
+of each date together. These are previously studied dates, some whales
+may recur, and two scoring dates have fewer than ten starts.
+
+Each comparison uses one recorder's annotated seconds. No clock alignment
+or offset is applied. The source team's photo and acoustic evidence supports
+retrospective local roles. The table cannot validate role at the first
+click, tag attachment, sample clock drift, filter delay, first arrivals,
+echoes, masking or clipping. Even a one-second margin cannot establish
+arrival at B. The outcome is the duration of an already marked start,
+never an inference of silence or a decision to begin. Movement and shared
+conditions can still explain the association.
+
+On new encounters, localize both callers independently on synchronized
+tags and an array, bound arrival before B starts, measure both animals'
+preceding movement and evaluate both directions. Keep a single value per
+call in simulated exchanges and measure false alarms under shared drift.
