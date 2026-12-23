@@ -477,6 +477,17 @@ windows and selected passes at 2 ms, then 122/76/7/1 at 1 ms.
 
 [Plan](pace-triangles/plan.md) · [Replay and report](../theories/failed/pace-triangles.md#limits-and-replay). Expect 2/11 three-date wins and 133 primary context windows.
 
+## T-1882 · Does the faster recording stay faster across coda types?
+
+[Result and input versions](../theories/current/file-tempo.md) · [Plan](file-tempo/plan.md) · [Analysis](file-tempo/run.py) · [Check](file-tempo/check.py)
+
+File order by speed agreed across types on 64.35% of comparisons after balancing 57 dates, versus 50% under independent signs. It was 59.17% across click counts, and 53.51% when pooling all primary comparisons. Use the external paths in the report.
+
+```sh
+python3 -I experiments/file-tempo/run.py "$D/S782M/med.csv"
+python3 -I experiments/file-tempo/check.py "$D/S782M/med.csv"
+```
+
 ## Turns and motion
 
 The [T01 report](../theories/failed/turns-motion.md) compares one and two
