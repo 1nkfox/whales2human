@@ -48,3 +48,13 @@ Also compare clean anchors on the matched subset. No tuning.
 No inference of biological identity or interaction. Shifts of
 selected crops and fixed blockers are descriptive counterfactuals,
 not a generative model for acoustics, clipping or search.
+
+## Before evaluating patterns
+
+The [#2307 plan](https://github.com/maxim-k/whales2human/blob/7a3cff1d02d0a6a7676b1e37178a08625d9962fd/experiments/two-animals-tempo/plan.md)
+by @maxim-k asks about between-coda tempo distance on 2014–2016
+tags with additional evidence for distinct animals. Here no
+between-coda tempo similarity or distinct-animal premise is used.
+The outcome is adjacent quartet order on 2005 catalogue clips.
+Support passes in all three views on four dates. Component 226
+has five clips and is excluded before evaluation.
