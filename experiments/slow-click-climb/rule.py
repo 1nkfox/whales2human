@@ -92,6 +92,7 @@ def report(pages, draws=200000):
     runs = {"THE RULE": {}, "also as long into the dive and after a buzz": dict(more=True), "also clicking or not in the last 30 s": dict(clicking=True),
             "depth within 10%, speed within 0.2 m/s": dict(near=.1, alike=.2), "dives outside sound sessions": "drop", "no slow click on another tag within 10 s": "skip"}
     print(f"{'':<48}{'dives':>6}{'whales':>7}{'seen':>7}{'others':>8}{'chance':>9}")
+    first = None
     for name, how in runs.items():
         C = []
         for w, p in pages.items():
@@ -107,6 +108,8 @@ def report(pages, draws=200000):
                 print(f"{name if not j else '   ' + what:<48}{s['cases']:>6}{s['whales']:>7}{s['seen']:>7.2f}{s['others']:>8.2f}{s['p']:>9.5f}")
             if s and name == "THE RULE" and not j:
                 first = C, s
+    if first is None:
+        return [], None
     C, s = first
     U = [c for c in C if len(c.others) >= 2]
     print(f"\n{len(C)} climbs with a slow click, {len(U)} with two other dives to compare")

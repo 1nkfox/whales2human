@@ -12,6 +12,6 @@ PAGES = dict(zip("sw19_241a sw19_241b sw19_243a sw19_244a sw19_245a sw19_248ab s
 
 if __name__ == "__main__":
     C, s = report({w: read(f"{sys.argv[2]}/{n}.svg") for w, n in PAGES.items()})
-    enough = s["cases"] >= 10 and s["whales"] >= 3
-    held = s["seen"] > s["others"] and s["p"] < .05 and s["without"] > 0
+    enough = s and s["cases"] >= 10 and s["whales"] >= 3
+    held = enough and s["seen"] > s["others"] and s["p"] < .05 and s["without"] > 0
     print("\n" + ("HELD" if held else "NOT HELD") if enough else "\nNO DECISION: too few climbs")
