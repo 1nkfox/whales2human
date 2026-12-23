@@ -29,12 +29,13 @@ lag = np.array([float(r['x39']) for r in rows])
 cost = np.log1p(abs(lag[:,None]-lag))+distance('x',9)+distance('c',0)
 
 
-def decisions(refs,queries):
+def decisions(refs,queries,full=None,mode="joint"):
     labels = np.array(sorted(refs))
     scores,limits = [],[]
     for k in labels:
-        g = refs[k]
-        scores.append(np.median(cost[np.ix_(queries,g)],axis=1))
+        score_group = full[k] if mode=="radius" else refs[k]
+        scores.append(np.median(cost[np.ix_(queries,score_group)],axis=1))
+        g = full[k] if mode=="scores" else refs[k]
         within = cost[np.ix_(g,g)]
         np.fill_diagonal(within,np.nan)
         limits.append(np.quantile(np.nanmedian(within,axis=1),.90,method='inverted_cdf'))
@@ -45,7 +46,7 @@ def decisions(refs,queries):
     return np.where(slack>=0,labels[i],''),slack
 
 
-def panel(clean,omit):
+def panel(clean,omit,mode="joint"):
     selected = [i for i,r in enumerate(rows) if not clean or r.get('clean','1')=='1']
     refs = {k:[i for i in selected if rows[i].get('day')=='2005-01-23'
                and rows[i]['label']==k] for k in names if k!=omit}
@@ -56,7 +57,7 @@ def panel(clean,omit):
         for j in group:
             variant = dict(refs)
             variant[k] = [i for i in group if i!=j]
-            other,_ = decisions(variant,queries)
+            other,_ = decisions(variant,queries,refs,mode)
             missed += (assigned!='') & (assigned!=other)
     groups = defaultdict(list)
     for ix,i in enumerate(queries):
