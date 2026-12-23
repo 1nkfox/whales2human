@@ -2,6 +2,34 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Paired smooth
+
+[T-2079 result](../theories/current/paired-smooth.md) · [Plan](paired-smooth-plan.md) · [Figshare inventory](paired-smooth-archive.md)
+
+Follow the [paired swing download](#paired-swing) into external D.
+Only the S19A CSV and six S06 v2 MAT files named
+`sw15_<tag>prh10.mat` for 078a, 078c, 090a, 090b, 091a and 091b
+are needed. The scorer checks hashes. In order, ticks start at zero
+and stop before 355700, 438062, 397958, 324550, 403041 and 356556.
+Tested with Python 3.12.15, NumPy 2.5.5 and SciPy 1.18.1.
+No manual matching.
+
+```sh
+python3 -I experiments/test_paired_smooth.py
+python3 -I experiments/paired_smooth.py "$D" > "$D/smooth.txt"
+grep -E '^(overall|verdict)' "$D/smooth.txt"
+python3 -I experiments/paired_smooth_check.py "$D" "$D/smooth.txt"
+```
+
+Expect ten tests and a first summary beginning
+`overall 68 44 25 24 19 0.084480761 0.077447698`, five controls
+and `verdict inconclusive`. Cases give current and previous lines, ticks,
+flags, run start, earlier and current scores, outcome and errors.
+The post hoc breakdown prints day, quick flag, whether the previous
+final mark falls within B's 50 history ticks, count and mean gain.
+Expect one, three and one quick cases with that mark in history.
+
+
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 
