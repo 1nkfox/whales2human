@@ -110,3 +110,23 @@ reapplied as above. Compare first possible B C D in stream (positions
 1–3) with later opportunities. Audit last position only descriptively,
 since annotation ends do not give silence. Independently reconstruct
 the key counts. Document any changes before the affected scores.
+
+### 2026-12-23 · Before role scores
+
+Primary support fails in both panels. Early 121 and 211 give 73 and
+46 choices (54 and 46 disjoint, need 34 and 30 wins, power .680 and
+.555). Later 25 and 19 (20 and 19 disjoint, need 15 and 14, power
+.245 and .297). March 2 supplies 37/73 and 30/46 early. May 21 and
+5 (16 and 5 disjoint, need 12 and 5, power .289 and .116). These
+counts use only previous disagreement and role slots. No strong test.
+
+Clarifications for replay. The reader maps raw S04 B=0 to 2. Use
+only streams with any eligible triple for draws. For each role
+apply a positive roll or permutation of its original indices.
+For whole-stream permutations include all those streams, even those
+with no quartet. Process sorted keys from the reader and segments in
+chronological order. Day and D ID deletions remove outcomes, leaving
+histories fixed. Also delete *all* triples that contain an omitted
+wearer ID in any slot. Position diagnostics use first j=3 and last
+j=stream length (can coincide), separately. No online interpretation
+of retrospective role, length, disputed-mark or end screens.
