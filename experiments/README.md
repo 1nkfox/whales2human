@@ -393,6 +393,17 @@ The three inputs are described in the program. `--check` joins 62 and 63 and fin
 development and held-out files. `--frozen` gives the split that was used. To mark anew, use the sheets before
 opening any of these files.
 
+## T-1880 · Does a longer interval replenish received click energy?
+
+[Result and input versions](../theories/current/gap-budget.md) · [Plan](gap-budget/plan.md) · [Analysis](gap-budget/run.py) · [Check](gap-budget/check.py)
+
+Energy change after longer versus shorter gaps differed by −0.21 dB across 131 series on 20 May and +0.05 dB across 7 on 23 May, below the planned +0.75 dB. Each day lacked enough reversed orders. Use the external paths in the report.
+
+```sh
+python3 -I experiments/gap-budget/run.py "$S04"
+python3 -I experiments/gap-budget/check.py "$S04"
+```
+
 ## T02 · Onset cycle
 
 [Plan](cycle-surprise/plan.md) · [Replay](../theories/failed/cycle-surprise.md#replay). Expect 637 type cases, 22 matched cells and 630 returns.
