@@ -63,9 +63,11 @@ A second AI agent got the raw files and the times of the rests, but not our prog
 
 It is the same kind of AI as ours and not a human referee.
 
+Its programs and output are in [`referee/`](../../experiments/heart-turn/referee/), as it left them apart from the paths. They are terse. We ran three of them again from there (rates, false turns, sway) and got the same output.
+
 ## Does the beat foretell waking? Undecided
 
-A [second plan](../../experiments/heart-wake/plan.md), frozen in [c0d793a](https://github.com/boris-timofeenko/whales2human/commit/c0d793a903f0e527bd0421c126837f073f6d58f0), asked if the beat rises while the whale still hangs motionless, from 75 to 5 s before its first movement. Seals and porpoises speed up their heart on the way to a breath, but they are awake.
+A [second plan](../../experiments/heart-wake/plan.md), frozen in [204aaef](https://github.com/boris-timofeenko/whales2human/commit/204aaef59e6fd99cd1f0035814ba367340c0b7e6), asked if the beat rises while the whale still hangs motionless, from 75 to 5 s before its first movement. Seals and porpoises speed up their heart on the way to a breath, but they are awake.
 
 In 19 rests of five whales the beat is +1.6% above false wakings in the same rests (95% from −0.5 to +3.7, p = .075), up in 13. The second program gives +2.6% (p = .20). By the plan that is **undecided**: a rise of 5% would have been found in 99% of made-up sets and is excluded, one of 2 or 3% is not. So if the body gets ready before the whale stirs, it does so by little.
 
@@ -75,7 +77,7 @@ In 19 rests of five whales the beat is +1.6% above false wakings in the same res
 - **Or a change of the state of sleep** that brings both the turn and the faster beat. The whales jolt less after the turn ([#1817](https://github.com/DenisSergeevitch/whales2human/pull/1817)), which speaks for a real change of state too. Our data cannot part the two, for no whale turned back.
 - **For the beat itself:** it goes on through a turn of 160 degrees and shifts by a tenth. Waves and the electronics of the tag have no reason to do that.
 
-**Next decisive test.** Other whales that turn in their sleep, by the program as it stands. Frozen: the beat is higher after the turn in at least 8 of 10. And one record of a turn back to head down: there it should fall if it is the pose.
+**Next decisive test.** Other whales that turn in their sleep, by `false_turns.py` as it stands, pieces of 60 s, 20 s away from the turn. For each rest: the change at the true turn less the mean change at false turns before it, all while the whale is still head down, at least three of them. One number for each whale, the mean of its rests. **Frozen: it is above zero in at least 8 of 10 whales. With fewer it fails.** A beat that only climbs before the turn would not pass. Pieces of 90 s are reported beside, without a vote. And one record of a turn back to head down: there the beat should fall if it is the pose.
 
 ## What to preserve
 
