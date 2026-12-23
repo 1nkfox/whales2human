@@ -97,3 +97,33 @@ only with assigned keys is a false lead. Neither date can be
 responding to the other. Independently reconstruct counts and
 losses. If assignment fails, do not use it to score interactions
 within these recordings.
+
+## Interleaving after the empty comparison · 24 December 2026
+
+At 4701e4ad5 all 159 complete blocks had at least four retained
+peaks by 8 s, but only four had any consecutive four passing even
+the 0.25–1.5 s range and three had regular histories. All three
+came from file two. No cross-date pair. An independent filter
+calculation found 87–98% of gaps shorter than 0.25 s.
+
+Try one different model of the scene, frozen here before rescoring.
+Previously any intervening impulse ended the run. A louder train
+could continue through softer clutter or another train. Permit
+weaker intervening detections in both history and follow-up.
+Keep the detector, thresholds, time limits, timing regularity,
+profile, comparisons and stopping criteria above. This is now an
+exploratory **return at the history's level**, no inference of
+biological continuity or use as a rescue of the original test.
+
+In increasing fourth-peak order consider every interval of the
+kept list from a possible first through that fourth peak. Retain
+the four largest absolute filtered amplitudes inside the interval
+(earlier wins an exact tie). Require that they include both
+endpoints and that every omitted peak between is strictly weaker
+than all four. Check the same gaps. At the first eligible ending,
+choose the earliest eligible start. Take the first subsequent kept
+peak at least as strong as the weakest of those four, under the
+original timing and quality rules. No backfilling. Recheck by
+deleting all samples after release. Both file contrasts must
+pass independently of each other to keep the assignment rule as
+a lead. They share February. No more selection variants.
