@@ -1,5 +1,8 @@
 # Reproduce the findings
 
+Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
+
+
 ## T-1479 · G4 missing-type bound
 
 [#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050) · [Result and limits](greeting/g4-label-bound/README.md) · [Frozen plan](greeting/g4-label-bound/plan.md). With the pinned S02 v2 CSV outside the checkout at `$D/S02/pacific_coda_data.csv`, run:
@@ -12,9 +15,6 @@ python -I experiments/greeting/g4-label-bound/check.py "$D/S02/pacific_coda_data
 ```
 
 The frozen primary gives 196 dates and G4 bounds `0.062429829` to `0.079151108`. The exact-expected order-screen sensitivity gives 197 dates and bounds `0.063998350` to `0.080634750`; it retains `NRU2001-02-09` at 6 observed versus 12 expected descending steps because the exclusion uses strict `<`. Both independent tiny-partition checks pass. Input SHA-256 is `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`. Publish no source rows or coordinates.
-
-Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
-
 
 See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 

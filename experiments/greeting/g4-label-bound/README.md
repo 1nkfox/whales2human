@@ -1,6 +1,6 @@
 # T-1479 G4 missing-type bound
 
-Follow-up to [T-1479 / #1479](https://github.com/DenisSergeevitch/whales2human/pull/1479), cleared in [#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050). The [plan](plan.md) was frozen at `832273b3e3909895bdc9e66c5f3040eaa323ea3c` before this score. This is a descriptive robustness audit on previously examined S02 v2 dates, not a replication.
+Follow-up to [T-1479 / #1479](https://github.com/DenisSergeevitch/whales2human/pull/1479), examined in [#2050](https://github.com/DenisSergeevitch/whales2human/pull/2050). The [plan](plan.md) was frozen at `832273b3e3909895bdc9e66c5f3040eaa323ea3c` before this score. This is a descriptive robustness audit on previously examined S02 v2 dates, not a replication.
 
 ## Result
 
