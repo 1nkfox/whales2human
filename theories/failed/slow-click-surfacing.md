@@ -20,6 +20,8 @@ The first column counts cases, the difference weighs each date once, so the two 
 
 **The same caller?** Not settled. Only two cases, both on 3 March 2018, had echoes in both sounds. One fits its own stop, but also 29 of the 40 other stops of that date. The other does not fit.
 
+The forecast for that group alone, asked for in review and deciding nothing: no hunting for ten minutes in 1 of the 2, against 18% after matched silent stops. For all nine runs that began within 90 s of the stop it is 2 of 9 (22%) against 14%. So the test says nothing about a caller known to be the same whale.
+
 ## Were they slow clicks at all?
 
 Mostly yes. A reader who did not know the outcomes saw the 17 runs mixed with ten false strips. All ten false ones were rejected and [15 of the 17 runs](../../experiments/slow-click-surfacing/test-read.csv) were called slow clicks. Without the other two (13 November 2019, 5 March 2021) the count is 4 of 15, difference +0.14, p .20.
