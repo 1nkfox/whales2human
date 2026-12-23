@@ -1,0 +1,54 @@
+# T-NNNN · Is anybody heard while a sperm whale rests?
+
+**Nobody, in 8.6 hours.** On eight tags of five whales we have 31 rests in the upright posture that is taken for sleep. No call was marked in any of them, neither of the resting whale nor of another. The same tags carry some 1,000 calls from the same depths while the whale is awake. If talks fell anywhere in the shallow time of a tag, about 530 calls would lie in the rests. **This is exploratory: we saw the zero first and worked out its odds afterwards.** It rests on four dates off one island. It says that talk and rest exclude each other. It does not say that whales keep quiet *for* a sleeper.
+
+2026-12-24 · exploratory · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · uses the rests of [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Programs and output](../../experiments/silent-sleep/)
+
+## Why look
+
+Most tests here ask what a listener does after a call. Sleep is a state in which a whale should not answer, and in which a call might wake it. That sperm whales rest upright near the surface is known since [Miller and colleagues (2008)](https://doi.org/10.1016/j.cub.2007.11.003). We could not open the full text, so it may already say that they are silent then. News reports on it that we read do not mention sound. We found no report on the calls of *other* whales round a resting one.
+
+## Result
+
+Only time on the whale and from 2 to 40 m deep counts, since a tag at the surface [hears badly](deaf-surface.md). For the odds, all calls of a tag are moved round together against its shallow time. Talks stay whole that way, which matters, as calls come in bursts.
+
+| Date | Tag | Rest, min | Shallow time, min | Calls in shallow time | In rests | By chance | No call at all in |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 19 March 2015 | 078a | 49 | 93 | 173 | **0** | 91 | 1.0% of moves |
+| | 078b | 46 | 80 | 5 | **0** | 3 | 40% |
+| 26 March 2015 | 085a | 46 | 132 | 393 | **0** | 136 | 4.2% |
+| 31 March 2015 | 090a | 84 | 126 | 213 | **0** | 141 | 0.1% |
+| | 090b | 81 | 104 | 120 | **0** | 93 | 0.6% |
+| 10 April 2015 | 100a | 113 | 137 | 5 | **0** | 4 | 17% |
+| | 100b | 81 | 117 | 85 | **0** | 59 | 9.1% |
+| 24 April 2014 | 114a | 17 | 50 | 0 | 0 | 0 | |
+
+One value for each of the four dates with 20 calls or more, the weaker tag of a pair, gives p = .0002 together (Fisher's method). A second program without shared code finds the rests from the raw axes and deals whole talks anew. It also has no call in any rest, p = .00001.
+
+**A margin of silence.** Rests come in runs with short breaks for breath. Before eight runs a call is on record: 5, 5, 9, 12, 42, 50, 53 and 77 minutes earlier. After the runs the next call came 7 to 63 minutes later, once 279. So nobody drops off in the middle of a talk.
+
+**Between rests a talk can go on.** On 31 March PINCHY and FORK came up to breathe between two rests, and 8 and 11 calls were marked in these minutes on their two tags. So the marking was not simply stopped for the night.
+
+## Trying to break it
+
+- **Missing marks are not silence.** This is the weakest point. The table does not say which hours were listened to. On 10 April the tag of SOPH carries 48 calls in a talk that is not marked on the tag of LAIUS, whose clock is known only from written times. Rests are long quiet stretches, and a person who marks calls may skim them. Against that stand the calls between the rests on 31 March. Only the sound can settle it.
+- **Others asleep too, or far away.** The pairs of 31 March and 10 April rested at the same time. If the whole unit sleeps, there is nobody to talk. Nothing here tells that from whales that hold their tongue.
+- **The other way round:** a whale may fall asleep only when it is quiet. The margins of 5 minutes and more fit that as well.
+- **Hearing.** The rests lie 7 to 19 m deep, where the same tags record calls when the whale is awake.
+
+## What it means
+
+- For tests of a listener: a whale that has just heard a call is not about to rest. In these data no rest began within 5 minutes of a call. A forecast of what a listener does next should know this state, since long quiet and long stillness go together for a reason that has nothing to do with what the last call said.
+- For the [beat of resting whales](sleeping-heart.md): it is not a response to sound of other whales.
+
+**Next decisive test.** New tags with sound, all of it listened to, rests found from movement alone and hidden from the person who marks calls. Frozen: on at least four of five dates with 20 calls or more in shallow time, calls in rests are fewer than a tenth of what moving round gives. To tell quiet for a sleeper from a sleeping unit, usual clicks of others must be marked too: a whale that hunts within earshot is awake.
+
+## Limits
+
+- Five whales, three of the eight tags on one of them (FORK).
+- "Rest" is a posture and a stillness. Nobody has measured the brain of a sperm whale.
+- Calls means codas. Whether clicks of hunting whales are heard in the rests is not in the table.
+
+## Credit
+
+Calls: [S19A](../../SOURCES.md#s19a-retagged-deployment). Movement: [S06](../../SOURCES.md#s06-depth-and-posture). Times on the whale: [T-1632](../../experiments/behaviour-labels/deployments.csv). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.
