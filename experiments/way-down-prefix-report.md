@@ -6,12 +6,13 @@
 
 The 5R1 association remains when direction is assigned only from the 10 seconds before call onset. At 60–250 m, the centered #1947 labels have 5R1 on **183/333 down calls (54.95%)** and **0/91 up calls (0%)**. With prefix-only movement, the corresponding rates are **184/333 (55.26%)** and **0/90 (0%)**. The down-minus-up difference changes from 54.95 to 55.26 percentage points (+0.30 points). The up denominator loses one event to “other”; no event changes directly between up and down. The centered phase definition does not account for the reported contrast in this event set.
 
-All 1,296 retained calls across 22 tags were scored after removing 102 duplicated cross-tag views; no further events failed the centered-window bounds check. The 60–250 m subset contains 511 calls across 13 of the 14 calendar groups in the S19A file. One date (2014-04-29) supplied no matched-depth calls. These are all spent recordings. In the centered-to-prefix transition table for the 511 calls: down→down 332, down→other 1; up→up 90, up→other 1; other→down 1, other→other 86; all other cells 0. Event composition is descriptive, not an additional pass gate.
+All 1,296 retained calls across 22 tags were scored after excluding both views of 51 duplicated cross-tag calls (102 views); no further events failed the centered-window bounds check. The 60–250 m subset contains 511 calls across 13 of the 14 calendar groups in the S19A file. Under this primary both-view exclusion, 2014-04-29 supplied no matched-depth calls: it accounts for 74 of the duplicate views (37 pairs), and its remaining band calls were removed with those pairs. These are all spent recordings. In the centered-to-prefix transition table for the 511 calls: down→down 332, down→other 1; up→up 90, up→other 1; other→down 1, other→other 86; all other cells 0. Event composition is descriptive, not an additional pass gate.
 
 | Calendar date | Calls in band | Centered down 5R1 / calls | Centered up 5R1 / calls | Prefix down 5R1 / calls | Prefix up 5R1 / calls |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 2014-04-16 | 30 | 11/24 | 0/0 | 12/24 | 0/0 |
 | 2014-04-24 | 10 | 7/7 | 0/0 | 7/7 | 0/0 |
+| 2014-04-29 | 0 | 0/0 | 0/0 | 0/0 | 0/0 |
 | 2015-03-02 | 184 | 38/61 | 0/58 | 38/61 | 0/58 |
 | 2015-03-19 | 22 | 7/18 | 0/4 | 7/18 | 0/4 |
 | 2015-03-26 | 20 | 0/20 | 0/0 | 0/20 | 0/0 |
@@ -25,6 +26,24 @@ All 1,296 retained calls across 22 tags were scored after removing 102 duplicate
 | 2016-05-13 | 1 | 0/1 | 0/0 | 0/1 | 0/0 |
 
 The centered reproduction gate recovered **196 5R1 calls** overall, with 193/378 (51.1%) centered down, 0/143 up and 3/775 other. The independent checker matched all headline denominators, numerators, and transition counts. The largest concentration is sw061b on 2015-03-02 (184/511 matched-depth calls); date and tag concentration limit transfer.
+
+## Post-hoc review sensitivities · 2026-12-23
+
+The prefix interval `[t−10,t]` shares exactly half of the centered interval `[t−10,t+10]`. Of the 333 centered-down calls, 332 remain prefix-down and one becomes other. To use one view per duplicated call, a post-hoc sensitivity keeps the lexicographically earlier normalized tag from each of the 51 pairs. This restores 23 matched-depth calls, for **534** total: centered **204/356 down** and **0/91 up**; prefix-only **205/356 down** and **0/90 up**. The 2014-04-29 group reappears with 14 band calls (12/14 centered-down 5R1, 0 up); 2015-03-02 supplies 58 of the 91 up calls. The one-view choice is a deterministic sensitivity, not a newly independent sample.
+
+A second post-hoc test labels movement from the non-overlapping preceding interval `[t−20,t−10]`, using the same 10-second median/speed rules and cutoffs. All 511 primary matched-depth calls have that interval available. It gives **185/336 down (55.1%) versus 0/87 up**, with 88 other. Seven calendar dates contain both directions: six have a higher 5R1 rate down and 2016-04-12 ties at zero.
+
+| Date with both non-overlap directions | Down 5R1 / calls | Up 5R1 / calls |
+| --- | ---: | ---: |
+| 2014-04-24 | 7/7 | 0/1 |
+| 2015-03-02 | 38/61 | 0/58 |
+| 2015-03-19 | 7/18 | 0/4 |
+| 2015-04-01 | 68/70 | 0/1 |
+| 2015-04-10 | 9/37 | 0/10 |
+| 2016-04-12 | 0/29 | 0/6 |
+| 2016-05-12 | 15/16 | 0/7 |
+
+For comparison, the centered and overlapping-prefix labels on 2016-04-12 are both 0/29 down versus 0/8 up; the non-overlap subset has six up calls because it requires 20 seconds of prior coverage. Both post-hoc sensitivities passed the independent recount. They do not establish transfer or create inferential tests.
 
 ## Method and replay
 

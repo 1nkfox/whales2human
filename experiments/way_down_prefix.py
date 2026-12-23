@@ -94,6 +94,7 @@ def read_calls(path: Path):
 
 def duplicate_keys(calls):
     double = set()
+    pairs_kept = set()
     tags = sorted(calls)
     for a in tags:
         for b in tags:
@@ -113,22 +114,29 @@ def duplicate_keys(calls):
                     if abs(offset - best) < 3:
                         double.add((a, i))
                         double.add((b, j))
-    return double
+                        pairs_kept.add(((a, i), (b, j)))
+    return double, sorted(pairs_kept)
 
 
 def classify(pitch, p, j, w):
+    def label(q, v):
+        return "down" if q < -45 and v > .5 else "up" if q > 45 and v < -.5 else "other"
     centered_pitch = np.degrees(np.median(pitch[j - w:j + w]))
     centered_speed = (p[j + w] - p[j - w]) / 20
     prefix_pitch = np.degrees(np.median(pitch[j - w:j]))
     prefix_speed = (p[j] - p[j - w]) / 10
-    def label(q, v):
-        return "down" if q < -45 and v > .5 else "up" if q > 45 and v < -.5 else "other"
-    return label(centered_pitch, centered_speed), label(prefix_pitch, prefix_speed)
+    if j >= 2 * w:
+        old_pitch = np.degrees(np.median(pitch[j - 2*w:j - w]))
+        old_speed = (p[j - w] - p[j - 2*w]) / 10
+        old = label(old_pitch, old_speed)
+    else:
+        old = None
+    return label(centered_pitch, centered_speed), label(prefix_pitch, prefix_speed), old
 
 
 def main(retag: Path, s06: Path):
     calls = read_calls(retag)
-    double = duplicate_keys(calls)
+    double, dup_pairs = duplicate_keys(calls)
     sensor_files = {}
     for f in s06.glob("sw*prh*.mat"):
         m = re.fullmatch(r"sw\d\d_(\d+[a-z])prh(10|13)\.mat", f.name)
@@ -143,7 +151,7 @@ def main(retag: Path, s06: Path):
     if set(sensor_files) != expected_tags:
         raise ValueError("unexpected S06 sensor file set")
 
-    events = []
+    eligible = []
     exclusions = Counter()
     for tag, group in calls.items():
         if tag not in sensor_files:
@@ -153,15 +161,22 @@ def main(retag: Path, s06: Path):
         fs = float(np.asarray(mat["fs"]).squeeze())
         pitch, p = (np.nan_to_num(np.asarray(mat[k]).ravel()) for k in ("pitch", "p"))
         for i, call in enumerate(group):
-            if (tag, i) in double:
-                exclusions["duplicate"] += 1
-                continue
             j, w = int(call["t"] * fs), int(10 * fs)
             if j < w or j + w >= len(p):
                 exclusions["centered_window_bounds"] += 1
                 continue
-            c, q = classify(pitch, p, j, w)
-            events.append({**call, "depth": float(p[j]), "centered": c, "prefix": q})
+            c, q, old = classify(pitch, p, j, w)
+            eligible.append({**call, "key": (tag, i), "depth": float(p[j]),
+                             "centered": c, "prefix": q, "nonoverlap": old})
+
+    exclusions["duplicate_views"] = len(double)
+    events = [r for r in eligible if r["key"] not in double]
+    keep = {pair[0] for pair in dup_pairs}  # lexicographically earlier normalized tag
+    one_view = [r for r in eligible if r["key"] not in double or r["key"] in keep]
+    if len(dup_pairs) != 51 or len(double) != 102:
+        raise ValueError(f"duplicate pair gate: {len(dup_pairs)} pairs / {len(double)} views")
+    dup_by_date = Counter(calls[tag][i]["date"] for tag, i in double)
+    print(f"duplicate views={len(double)} both views removed from {len(dup_pairs)} pairs; by date={dict(sorted(dup_by_date.items()))}")
 
     all_5r1 = [r for r in events if r["type"] == "5R1"]
     inband = [r for r in events if 60 < r["depth"] < 250]
@@ -173,6 +188,20 @@ def main(retag: Path, s06: Path):
             rows = [r for r in events if r[label] == direction]
             n5 = sum(r["type"] == "5R1" for r in rows)
             print(f"  {direction}: {n5}/{len(rows)} ({100*n5/len(rows) if rows else float('nan'):.1f}%)")
+    oneband = [r for r in one_view if 60 < r["depth"] < 250]
+    print("one-view-per-call (keep lexicographically earlier tag) matched-depth")
+    for label in ("centered", "prefix"):
+        for direction in ("down", "up", "other"):
+            rows = [r for r in oneband if r[label] == direction]
+            n5 = sum(r["type"] == "5R1" for r in rows)
+            print(f"  {label} {direction}: {n5}/{len(rows)} ({100*n5/len(rows) if rows else float('nan'):.1f}%)")
+    print("one-view per date, centered 5R1 down/up")
+    for date in sorted({r["date"] for r in oneband}):
+        rows = [r for r in oneband if r["date"] == date]
+        def cell(direction):
+            v = [r for r in rows if r["centered"] == direction]
+            return f"{sum(r['type']=='5R1' for r in v)}/{len(v)}"
+        print(f"  {date}: down={cell('down')} up={cell('up')} total={len(rows)}")
     for label in ("centered", "prefix"):
         print(f"{label} matched-depth")
         for direction in ("down", "up", "other"):
@@ -184,6 +213,26 @@ def main(retag: Path, s06: Path):
         for q in ("down", "up", "other"):
             n = sum(r["centered"] == c and r["prefix"] == q for r in inband)
             print(f"  {c}->{q}: {n}")
+    oldband = [r for r in inband if r["nonoverlap"] is not None]
+    print("non-overlap prior interval [t-20,t-10] matched-depth")
+    for direction in ("down", "up", "other"):
+        rows = [r for r in oldband if r["nonoverlap"] == direction]
+        n5 = sum(r["type"] == "5R1" for r in rows)
+        print(f"  {direction}: {n5}/{len(rows)} ({100*n5/len(rows) if rows else float('nan'):.1f}%)")
+    both_dates = []
+    for date in sorted({r["date"] for r in oldband}):
+        rows = [r for r in oldband if r["date"] == date]
+        down = [r for r in rows if r["nonoverlap"] == "down"]
+        up = [r for r in rows if r["nonoverlap"] == "up"]
+        if down and up:
+            rd = sum(r["type"] == "5R1" for r in down) / len(down)
+            ru = sum(r["type"] == "5R1" for r in up) / len(up)
+            both_dates.append((date, len(down), len(up), rd, ru))
+    print("non-overlap dates with both directions: " + "; ".join(
+        f"{date} down={sum(r['type']=='5R1' for r in oldband if r['date']==date and r['nonoverlap']=='down')}/{nd} "
+        f"up={sum(r['type']=='5R1' for r in oldband if r['date']==date and r['nonoverlap']=='up')}/{nu}"
+        for date, nd, nu, rd, ru in both_dates))
+    print(f"non-overlap dates: {len(both_dates)} with both directions, {sum(rd > ru for _, _, _, rd, ru in both_dates)} favour down, {sum(rd == ru for _, _, _, rd, ru in both_dates)} tied")
     print("matched-depth by tag: tag, date, calls, centered down/up 5R1, prefix down/up 5R1")
     for tag in sorted({r["tag"] for r in inband}):
         rows = [r for r in inband if r["tag"] == tag]

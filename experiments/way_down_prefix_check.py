@@ -87,17 +87,23 @@ def get_sensor_files(path):
 
 def classify(q, depth, j, width):
     # Deliberately coded separately from the primary scorer.
-    c_pitch = float(np.degrees(np.median(q[j - width:j + width])))
-    c_speed = float((depth[j + width] - depth[j - width]) / 20.0)
-    p_pitch = float(np.degrees(np.median(q[j - width:j])))
-    p_speed = float((depth[j] - depth[j - width]) / 10.0)
     def f(angle, speed):
         if angle < -45 and speed > .5:
             return "down"
         if angle > 45 and speed < -.5:
             return "up"
         return "other"
-    return f(c_pitch, c_speed), f(p_pitch, p_speed)
+    c_pitch = float(np.degrees(np.median(q[j - width:j + width])))
+    c_speed = float((depth[j + width] - depth[j - width]) / 20.0)
+    p_pitch = float(np.degrees(np.median(q[j - width:j])))
+    p_speed = float((depth[j] - depth[j - width]) / 10.0)
+    if j >= 2 * width:
+        x_pitch = float(np.degrees(np.median(q[j - 2*width:j - width])))
+        x_speed = float((depth[j - width] - depth[j - 2*width]) / 10.0)
+        old = f(x_pitch, x_speed)
+    else:
+        old = None
+    return f(c_pitch, c_speed), f(p_pitch, p_speed), old
 
 
 def main(retag, sensors):
@@ -106,6 +112,8 @@ def main(retag, sensors):
     # Independent all-pairs construction; record every near-identical pair,
     # then use each paired clock offset's 3-second neighborhood.
     pair_flags = set()
+    pair_keep_left = set()
+    pair_links = set()
     tags = sorted({r[1] for r in rows})
     for left_pos, a in enumerate(tags):
         for b in tags[left_pos + 1:]:
@@ -128,13 +136,12 @@ def main(retag, sensors):
                     if abs(off-center) < 3:
                         pair_flags.add(ia)
                         pair_flags.add(ib)
+                        pair_keep_left.add(ia)
+                        pair_links.add((ia, ib))
 
-    out = []
+    all_rows = []
     excluded = Counter()
     for ri, row in enumerate(rows):
-        if ri in pair_flags:
-            excluded["duplicate"] += 1
-            continue
         _, tag, raw_t, t, date, form, _, _ = row
         if tag not in files:
             excluded["no_sensor"] += 1
@@ -147,23 +154,59 @@ def main(retag, sensors):
         if j < width or j + width >= len(z):
             excluded["bounds"] += 1
             continue
-        centered, prefix = classify(q, z, j, width)
-        out.append((tag, date, form, float(z[j]), centered, prefix, raw_t))
+        centered, prefix, nonoverlap = classify(q, z, j, width)
+        all_rows.append((ri, tag, date, form, float(z[j]), centered, prefix, raw_t, nonoverlap))
 
-    center_d = [x for x in out if 60 < x[3] < 250 and x[4] == "down"]
-    center_u = [x for x in out if 60 < x[3] < 250 and x[4] == "up"]
-    prefix_d = [x for x in out if 60 < x[3] < 250 and x[5] == "down"]
-    prefix_u = [x for x in out if 60 < x[3] < 250 and x[5] == "up"]
-    assert sum(x[2] == "5R1" for x in out) == 196
+    if len(pair_links) != 51 or len(pair_flags) != 102:
+        raise AssertionError(f"duplicate pair inventory differs: {len(pair_links)} pairs / {len(pair_flags)} views")
+    out = [x for x in all_rows if x[0] not in pair_flags]
+    one_view = [x for x in all_rows if x[0] not in pair_flags or x[0] in pair_keep_left]
+    excluded["duplicate_views"] = len(pair_flags)
+    dupdates = Counter(rows[i][4] for i in pair_flags)
+    print(f"duplicate views={len(pair_flags)} both views removed from {len(pair_links)} pairs; by date={dict(sorted(dupdates.items()))}")
+
+    center_d = [x for x in out if 60 < x[4] < 250 and x[5] == "down"]
+    center_u = [x for x in out if 60 < x[4] < 250 and x[5] == "up"]
+    prefix_d = [x for x in out if 60 < x[4] < 250 and x[6] == "down"]
+    prefix_u = [x for x in out if 60 < x[4] < 250 and x[6] == "up"]
+    assert sum(x[3] == "5R1" for x in out) == 196
     assert (len(center_d), len(center_u)) == (333, 91)
-    assert round(100 * sum(x[2] == "5R1" for x in center_d) / len(center_d)) == 55
-    assert sum(x[2] == "5R1" for x in center_u) == 0
+    assert round(100 * sum(x[3] == "5R1" for x in center_d) / len(center_d)) == 55
+    assert sum(x[3] == "5R1" for x in center_u) == 0
     print(f"independent gate PASS; rows={len(out)} exclusions={dict(excluded)}")
     for name, group in (("center-down", center_d), ("center-up", center_u),
                         ("prefix-down", prefix_d), ("prefix-up", prefix_u)):
-        n = sum(x[2] == "5R1" for x in group)
+        n = sum(x[3] == "5R1" for x in group)
         print(f"{name} {n}/{len(group)} {100*n/len(group):.3f}%")
-    table = Counter((x[4], x[5]) for x in out if 60 < x[3] < 250)
+    oneband = [x for x in one_view if 60 < x[4] < 250]
+    for name, idx in (("centered", 5), ("prefix", 6)):
+        for direction in ("down", "up", "other"):
+            g = [x for x in oneband if x[idx] == direction]
+            print(f"oneview {name} {direction}: {sum(x[3]=='5R1' for x in g)}/{len(g)}")
+    print("oneview per date, centered 5R1 down/up")
+    for date in sorted({x[2] for x in oneband}):
+        g = [x for x in oneband if x[2] == date]
+        cells = []
+        for direction in ("down", "up"):
+            v = [x for x in g if x[5] == direction]
+            cells.append(f"{direction}={sum(x[3]=='5R1' for x in v)}/{len(v)}")
+        print(f"  {date}: {' '.join(cells)} total={len(g)}")
+    oldband = [x for x in out if 60 < x[4] < 250 and x[8] is not None]
+    for direction in ("down", "up", "other"):
+        g = [x for x in oldband if x[8] == direction]
+        print(f"nonoverlap {direction}: {sum(x[3]=='5R1' for x in g)}/{len(g)}")
+    both = []
+    for date in sorted({x[2] for x in oldband}):
+        down = [x for x in oldband if x[2] == date and x[8] == "down"]
+        up = [x for x in oldband if x[2] == date and x[8] == "up"]
+        if down and up:
+            rd = sum(x[3] == "5R1" for x in down)/len(down)
+            ru = sum(x[3] == "5R1" for x in up)/len(up)
+            both.append((date, down, up, rd, ru))
+    print(f"nonoverlap dates both directions: {len(both)}; favour down={sum(x[3]>x[4] for x in both)}; tie={sum(x[3]==x[4] for x in both)}")
+    for date, down, up, _, _ in both:
+        print(f"  {date} down={sum(x[3]=='5R1' for x in down)}/{len(down)} up={sum(x[3]=='5R1' for x in up)}/{len(up)}")
+    table = Counter((x[5], x[6]) for x in out if 60 < x[4] < 250)
     for a in ("down", "up", "other"):
         print(" ".join(f"{a}->{b}:{table[a,b]}" for b in ("down", "up", "other")))
 
