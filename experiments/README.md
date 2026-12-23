@@ -4130,6 +4130,31 @@ best monotone correction on the observed turns saves 0.2916484°.
 by [S01](../SOURCES.md#s01-dominica-dialogues) A/B row, header 1.
 Negative gain means a worse forecast. No raw measurements are written.
 
+## Sparring midpoint
+
+[T02 · #1790](../theories/failed/sparring-midpoint.md) · [Plan](sparring-midpoint-plan.md).
+Save the [S130](../SOURCES.md#s130-mauritius-sparring)
+[v1 PDF](https://arxiv.org/pdf/2609.12593v1) as paper.pdf in an
+external directory D. From the repository root with Python 3.12
+(tested 3.12.13), both readers check the PDF digest.
+
+```sh
+python3.12 -m venv "$D/env"
+"$D/env/bin/python" -m pip install numpy==2.5.5 scipy==1.18.1 pypdf==7.4.2
+"$D/env/bin/python" -I experiments/sparring_midpoint.py "$D/paper.pdf" --rows > "$D/scores.txt"
+"$D/env/bin/python" -I experiments/sparring_midpoint_check.py "$D/paper.pdf" "$D/scores.txt"
+```
+
+No manual point selection. Expect 165, 90, 54 and 81 verified
+cases in scenes 3, 4, 8 and 9. In scores.txt each case gives scene,
+recipient and partner stem ordinals (one-based before tick clipping),
+own gap, full midpoint offset, false-clock offset, actual gap in
+columns and the prior-direction flag. Add a quarter of the offset
+to the own gap. Summary errors are in ms, ordered own, midpoint,
+reverse, false clock, rotated. The primary pair averages 20.65327
+vs 25.67404 ms. The pooled decomposition (omit None) gives 147.61068
+vs 167.21064 ms and components 2.16487, 10.92566, 6.50943 ms.
+
 ## Sparring tempo
 
 [T-137](../theories/failed/sparring-tempo.md) · [Plan and calibration](sparring-tempo-plan.md).
@@ -11716,6 +11741,18 @@ before the real score, when one onset exactly 0.5 s off its beat was still on th
 edge, so a rerun can differ in the last digit and prints one more column.
 [frozen-score.txt](off-beat/results/frozen-score.txt) is the first real output, with that edge
 error. No manual steps.
+
+## Off-beat audit
+
+[T02 result](../theories/failed/off-beat-audit.md) · [Plan](off-beat-audit/plan.md) · [#1797](https://github.com/DenisSergeevitch/whales2human/pull/1797).
+Use the two [off-beat starts](#off-beat-starts) downloads above, checked against [wearer-join.sha256](wearer-join.sha256). Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1 for the independent check. Keep output outside the repository.
+
+```sh
+python3 -I experiments/off-beat-audit/audit.py "$D" --detail > "$D/off-beat-audit.txt"
+python3 -I experiments/off-beat-audit/check.py "$D" "$D/off-beat-audit.txt"
+```
+
+Expect 959 starts, 91/73 exposed, no overlap with the masking probes, 73 travel pairs and −0.00064466 nats per start beyond recent activity. The detailed output lists CSV lines, probes, travel estimates and each event's log probabilities in model order (reduced, activity, activity plus surprise, activity plus displaced label, reduced plus surprise). The checker rebuilds events from source and compares all five columns within 0.00001. No manual matching.
 
 ## T-865 lead placebo for wearer joining
 
@@ -38749,6 +38786,26 @@ P="$D/env/bin/python"; E=experiments/left-before-click
 
 `checks.py`, `together.py`, `codas.py`, `tag_errors.py` and the last two lines of `recount.py` were written after the score. No click times, depths or single delays are printed.
 
+## Known stop
+
+[T-1799](../theories/failed/known-stop.md) · [Plan and tag list](known-stop/plan.md) · [Both outputs](known-stop/output.txt).
+In an external directory D put Marques et al.'s [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales)
+`clall.txt` ([download instructions](#depth-at-click-times)) and Wensveen et al.'s
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) `Supplementary_data.Rdata`.
+In D/S06 put the 11 [Jacobs et al. v2](../SOURCES.md#s06-depth-and-posture)
+`prh10.mat` files for 119a/b, 061b/c, 078a/b/c, 090a/b and 091a/b.
+Both programs verify SHA-256 before scoring. The recount needs only the first two files.
+Tested under Python 3.12.13. Set D to the directory above and use a Python 3.12 environment.
+
+```sh
+python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3 rdata==0.11.2 xarray==2026.9.0
+python -I experiments/known-stop/audit.py "$D"
+python -I experiments/known-stop/recount.py "$D"
+```
+
+Expect 24 links, 12 early vs 5527/693 and 1 late vs 16319/19320.
+Deep late ends give 0 vs 43/28 with A's other durations. No manual classification.
+
 ## Silence or schedule
 
 [Result](../theories/current/silence-or-schedule.md) · [Plan](silence-or-schedule/plan.md) · [Expected output](silence-or-schedule/output.txt).
@@ -40956,6 +41013,31 @@ on four dates and increased it by 0.108% on a separate date.
 equal-date error went from .196688 to .194972. Excluding seven
 decisions on a possibly detached tag reversed the gain.
 
+## Pace before tilt
+
+[T-509 audit](../theories/current/pace-before-tilt.md) · [Plan](pace-before-tilt/plan.md).
+Use the [original ten S06 files and S429C](shallow-search/#replay-from-the-repository-root)
+in an external directory D. Add the [S1639B](../SOURCES.md#s1639b-wear-intervals-for-surface-crossings)
+wear table there. Both readers check all twelve hashes. Tested on Python
+3.12.13 with NumPy 2.4.6 and SciPy 1.17.1. No manual selections.
+
+```sh
+python3 -I experiments/shallow-search/fetch.py "$D"
+curl -fsSL https://raw.githubusercontent.com/yesetsissenov/whales2human/e33605985a5ebffab84a531f1ef7bdd573ea38a1/experiments/behaviour-labels/deployments.csv -o "$D/deployments.csv"
+python3 -I experiments/pace-before-tilt/test_audit.py
+python3 -I experiments/pace-before-tilt/audit.py "$D"
+python3 -I experiments/pace-before-tilt/recount.py "$D"
+```
+
+Expect 25 original decisions with later motion, five with later clicks
+(64 marks at 11.23 s), 136 decisions after repair, 108 after wear limits,
+39 after the motion and uncertain clock screens, 15 first decisions.
+Compare the two programs' decision rows (B, second, fast flag, crossing
+tick or zero, history and updated probability). Both give development
+Brier .288243 → .281800 and April .074380 → .050930 at first decisions.
+The recount prints development then April errors in each four-number list.
+The two tests of seams and future inputs use synthetic traces only.
+
 ## Search clicks and turn reversal
 
 [T-527 result](../theories/failed/search-reversal.md) · [Plan](search-reversal/plan.md)
@@ -41784,6 +41866,27 @@ $P -B $E/recount.py $A
 ```
 
 Expect p .0390 for the planned map, .5330 after trimming and .384 in the recount. **Corrected:** `$P -B $E/gap.py listener_map $A` (also `checks`, `own_forecasts`, `trimmed`) gives .0360 and .5510. With `--plan` it rewrites `seen.json`, so run that on a copy. `own.json` is the frozen Gulf of California forecast of T-1577.
+
+## One descent after a restart
+
+[T-1791](../theories/current/restart-dose.md) · [Plan](restart-dose/plan.md).
+Use the same [15 files](listener-map/inputs.sha256) as the listener map above.
+Set `D` outside the checkout with the named pressure files from
+[S06 v2](../SOURCES.md#s06-depth-and-posture) under `S06/`,
+[S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `clall.txt`
+and [S19A](../SOURCES.md#s19a-retagged-deployment) as `retag.csv`.
+The loader verifies all hashes. Tested with Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1.
+Use a fresh output filename for the trial log.
+
+```sh
+python3 -I experiments/restart-dose/audit.py "$D" --trials > "$D/restart-trials.txt"
+python3 -I experiments/restart-dose/check.py "$D" "$D/restart-trials.txt"
+```
+
+Expect 16,167 pair times and 1,103 five-minute flags. The trial log gives
+standardized scores by seed, with misses at absolute values ≤1.96.
+The checker compares 600 scores and prints 8, 200, 10, 17, 31, 10 for zero,
+repeated, single, post-only, slower and common-recipient additions.
 
 ## Null bench
 
