@@ -42656,6 +42656,23 @@ python3 -I experiments/independent-recording-leads/bleik_inventory.py "$D"
 
 Expect [bleik-output.txt](independent-recording-leads/bleik-output.txt): all four have zero folders, one audio file, no video; only v3's title mentions video. Fail rather than report success if a folder exists, list is unexhausted or advertised media hash changes. The script compares the *advertised* checksum to S382B, not a fresh hash of the audio bytes. Read the article's 2011 narrative, methods and Fig. 6 separately for the documented 2008 video and absent individual identities; no behavior scored.
 
+### Blue Panda audit
+
+23 December exploratory metadata-only check at the original T-1575 gate. [S1575B](../SOURCES.md#s1575b-blue-panda-hellenic-trench) supplies reports and the map. Python 3 standard library, Poppler `pdftotext -layout`, curl; all original materials outside the public tree.
+
+```sh
+D=$(mktemp -d)
+curl -fLsS 'https://wwfeu.awsassets.panda.org/downloads/blue_panda_2024_expedition_report.pdf' -o "$D/blue2024.pdf"
+curl -fLsS 'https://wwfeu.awsassets.panda.org/downloads/strengthening-_cetacean_research_2025_survey_report.pdf' -o "$D/blue2025.pdf"
+curl -fLsS 'https://journal.iwc.int/index.php/jcrm/article/download/1119/794/5778' -o "$D/blue2026-paper.pdf"
+curl -fLsS 'https://ninopierantonio.github.io/Panigada_etal_JCRM_InteractiveMap/' -o "$D/map.html"
+curl -fLsS 'https://api.github.com/repos/NinoPierantonio/Panigada_etal_JCRM_InteractiveMap/git/trees/e36d131f900a4bc74c54ac8b079b8b2ab58e66da?recursive=1' -o "$D/tree.json"
+python3 -I experiments/independent-recording-leads/blue_panda_audit.py "$D"
+```
+
+Expect [blue-output.txt](independent-recording-leads/blue-output.txt): four exact-date matches of report Table 2 sperm-whale sighting and Table 3 acoustic row, group size agrees. Sum listed durations, not inferred continuous coverage: two group dates, 29 audio files, 05:45:07; all four dates 69, 12:06:38. Select group size >1 for group, =1 solitary; CD label presence only, not call detection or silence. Read report §§4.1, 4.3 and 4.6 separately for occlusion and acoustic source assignment. 2025 one acoustic detection without visual sperm-whale encounter; 2026 paper explicitly describes the July 27 solitary male, not another recording. Hash each PDF and map; check exact Git tree SHA, nontruncation, index.html blob matches both Git and downloaded bytes, count common audio/video suffix list in code and four filename suffix literals plus HTML media element markers in map. No externally linked media can be ruled out by suffix counts. The map is visualisation-only; do not recover track coordinates or individual records. Manual addition independently matches the parser, replay matches byte-for-byte, modified truncated tree rejected. No biological outcome scored.
+
+
 ## T-792 Depth peer
 
 [Plan](depth-peer-plan.md) · [After scoring](depth-peer-check.md) · [Report](../theories/failed/depth-peer.md)
