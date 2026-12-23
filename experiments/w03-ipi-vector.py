@@ -149,15 +149,18 @@ def main() -> None:
     offset, cluster_n = chosen_offset(candidates)
     matches, ambiguous_a, ambiguous_b = unique_matches(candidates, offset)
     decoys = make_decoys(matches)
-    actual_ties = decoy_ties = paired = actual_complete = decoy_complete = 0
+    actual_ties_all = decoy_ties_all = paired_actual_ties = paired_decoy_ties = paired = actual_complete = decoy_complete = 0
     discordant: list[int] = []
     for idx, (a, b) in enumerate(matches, start=1):
         av, bv = ticks(a), ticks(b)
         if av is not None and bv is not None:
             actual_complete += 1
+            actual_ties_all += int(av == bv)
     for a, b in decoys:
-        if ticks(a) is not None and ticks(b) is not None:
+        av, bv = ticks(a), ticks(b)
+        if av is not None and bv is not None:
             decoy_complete += 1
+            decoy_ties_all += int(av == bv)
     decoy_by_a = {a.line: b for a, b in decoys}
     for idx, (a, b) in enumerate(matches, start=1):
         d = decoy_by_a.get(a.line)
@@ -167,8 +170,8 @@ def main() -> None:
         paired += 1
         actual_tie = av == bv
         decoy_tie = ticks(a) == ticks(d)
-        actual_ties += int(actual_tie)
-        decoy_ties += int(decoy_tie)
+        paired_actual_ties += int(actual_tie)
+        paired_decoy_ties += int(decoy_tie)
         if actual_tie != decoy_tie:
             discordant.append(idx)
 
@@ -177,7 +180,14 @@ def main() -> None:
     print(f"ici_candidate_edges={len(candidates)};offset_cluster_edges={cluster_n};reciprocal_unique_matches={len(matches)}")
     print(f"ambiguous_rows_A={ambiguous_a};ambiguous_rows_B={ambiguous_b};decoys={len(decoys)}")
     print(f"complete_same_call_vectors={actual_complete};complete_decoy_vectors={decoy_complete};paired_complete_comparisons={paired}")
-    print(f"same_call_vector_ties={actual_ties}/{paired};decoy_vector_ties={decoy_ties}/{paired};paired_rate_difference={(actual_ties-decoy_ties)/paired if paired else 'NA'}")
+    match_counts: dict[int, int] = defaultdict(int)
+    for a, _ in matches:
+        match_counts[a.n] += 1
+    singleton_counts = sorted(n for n, count in match_counts.items() if count == 1)
+    print("matches_by_nClicks=" + ",".join(f"{n}:{match_counts[n]}" for n in sorted(match_counts)))
+    print("no_decoy_singleton_nClicks=" + ",".join(map(str, singleton_counts)))
+    print(f"all_same_call_vector_ties={actual_ties_all}/{actual_complete};all_decoy_vector_ties={decoy_ties_all}/{decoy_complete}")
+    print(f"paired_same_call_vector_ties={paired_actual_ties}/{paired};paired_decoy_vector_ties={paired_decoy_ties}/{paired};paired_rate_difference={(paired_actual_ties-paired_decoy_ties)/paired if paired else 'NA'}")
     print("discordant_derived_pair_indices=" + ",".join(map(str, discordant)))
 
 

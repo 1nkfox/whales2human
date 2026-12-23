@@ -104,7 +104,7 @@ def integer_vector(row: dict) -> tuple[int, ...] | None:
     return tuple(vector)
 
 
-def evaluate(matches: list[tuple[dict, dict]]) -> tuple[int, int, int, int, int, int, list[int]]:
+def evaluate(matches: list[tuple[dict, dict]]) -> tuple[int, int, int, int, int, int, int, int, list[int], list[int]]:
     groups: dict[int, list[tuple[dict, dict]]] = defaultdict(list)
     for edge in matches:
         groups[edge[0]["n"]].append(edge)
@@ -122,7 +122,15 @@ def evaluate(matches: list[tuple[dict, dict]]) -> tuple[int, int, int, int, int,
     full_same = sum(integer_vector(a) is not None and integer_vector(b) is not None for a, b in matches)
     full_decoy = sum(integer_vector(a) is not None and integer_vector(b) is not None for a, b in decoy_edges)
     decoys = {a["line"]: b for a, b in decoy_edges}
-    same_ties = decoy_ties = eligible = 0
+    same_ties_all = decoy_ties_all = same_ties_paired = decoy_ties_paired = eligible = 0
+    for a, b in matches:
+        x, y = integer_vector(a), integer_vector(b)
+        if x is not None and y is not None:
+            same_ties_all += x == y
+    for a, b in decoy_edges:
+        x, y = integer_vector(a), integer_vector(b)
+        if x is not None and y is not None:
+            decoy_ties_all += x == y
     discordant = []
     for index, (a, b) in enumerate(matches, 1):
         d = decoys.get(a["line"])
@@ -133,11 +141,12 @@ def evaluate(matches: list[tuple[dict, dict]]) -> tuple[int, int, int, int, int,
         eligible += 1
         same = (x == y)
         decoy = (x == z)
-        same_ties += same
-        decoy_ties += decoy
+        same_ties_paired += same
+        decoy_ties_paired += decoy
         if same != decoy:
             discordant.append(index)
-    return len(decoy_edges), full_same, full_decoy, eligible, same_ties, decoy_ties, discordant
+    singletons = sorted(n for n, values in groups.items() if len(values) == 1)
+    return len(decoy_edges), full_same, full_decoy, eligible, same_ties_all, decoy_ties_all, same_ties_paired, decoy_ties_paired, singletons, discordant
 
 
 def main() -> None:
@@ -146,13 +155,17 @@ def main() -> None:
     args = ap.parse_args()
     rows, counts = load(args.retag)
     matches, candidates, cluster_size, ambiguous = pair_views(rows)
-    n_decoy, full_same, full_decoy, eligible, same_ties, decoy_ties, discordant = evaluate(matches)
+    n_decoy, full_same, full_decoy, eligible, same_all, decoy_all, same_paired, decoy_paired, singletons, discordant = evaluate(matches)
     print(f"input_sha256={SHA}")
     print(f"scope=2015-04-01 (source Date=01-04-2015);tags={TAGS[0]},{TAGS[1]};valid_ici_rows={counts[TAGS[0]]},{counts[TAGS[1]]}")
     print(f"ici_candidate_edges={candidates};offset_cluster_edges={cluster_size};reciprocal_unique_matches={len(matches)}")
     print(f"ambiguous_rows_total={ambiguous};decoys={n_decoy}")
     print(f"complete_same_call_vectors={full_same};complete_decoy_vectors={full_decoy};paired_complete_comparisons={eligible}")
-    print(f"same_call_vector_ties={same_ties}/{eligible};decoy_vector_ties={decoy_ties}/{eligible};paired_rate_difference={(same_ties-decoy_ties)/eligible if eligible else 'NA'}")
+    n_click_counts = Counter(a["n"] for a, _ in matches)
+    print("matches_by_nClicks=" + ",".join(f"{n}:{n_click_counts[n]}" for n in sorted(n_click_counts)))
+    print("no_decoy_singleton_nClicks=" + ",".join(map(str, singletons)))
+    print(f"all_same_call_vector_ties={same_all}/{full_same};all_decoy_vector_ties={decoy_all}/{full_decoy}")
+    print(f"paired_same_call_vector_ties={same_paired}/{eligible};paired_decoy_vector_ties={decoy_paired}/{eligible};paired_rate_difference={(same_paired-decoy_paired)/eligible if eligible else 'NA'}")
     print("discordant_derived_pair_indices=" + ",".join(map(str, discordant)))
 
 
