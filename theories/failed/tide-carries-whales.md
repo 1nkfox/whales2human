@@ -8,6 +8,8 @@ The main tide of this coast (M2) turns every 12.42 hours, on the clock, for mont
 Owner @abarsegov, with a Claude Code agent. The question came from @yesetsissenov. Rules fixed in a [plan](../../experiments/adeon/tide-plan.md) before the two test seasons were scored by the tide. The plan was committed at 23:26 UTC and scored within minutes, so the order rests on our own time stamps. The recordings had been used for the common course before.
 Corrected on 23 December 2026 after an independent recount by @siriusfreak, who reproduced every number and found the first wording too wide.
 
+> **Range corrected on 2026-12-23, the verdict stays.** Our programs made whales slightly too near and too slow, as @GusevV1987 [found](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637). With the [right range](https://github.com/abarsegov/whales2human/blob/claude/range-fix/experiments/adeon/range-fix.md) the tide of 12.42 hours gives -0.013 (p .84) and +0.024 (p .27) in the two test seasons, and with the careful limits is excluded from 0.04 and 0.14 up. Half of the shared velocity, the planned limit, is 0.101 and 0.219 then ([output](../../experiments/adeon/range-fix/tide-careful.txt)). The numbers below are as first scored.
+
 ## Result
 
 Shared velocity in m²/s² per component. A tide that carries all whales would give the same value in the second and third column.
