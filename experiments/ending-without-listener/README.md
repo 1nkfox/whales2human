@@ -1,4 +1,4 @@
-# T-PRNUM · Does the ending rule need a listener?
+# T-2436 · Does the ending rule need a listener?
 
 [Result](../../theories/current/ending-without-listener.md) · [Plan](plan.md) · [Saved output](results/) · [Next test](next.md)
 

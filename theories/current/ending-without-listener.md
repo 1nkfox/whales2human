@@ -1,4 +1,4 @@
-# T-PRNUM · A gap of 100 ms also forecasts the end of hunting buzzes off Dominica (main form and Norway did not pass)
+# T-2436 · A gap of 100 ms also forecasts the end of hunting buzzes off Dominica (main form and Norway did not pass)
 
 **Is the slowdown at the end of a call meant for listeners?** Sperm whales call to each other in short series of clicks. [W01](../../discoveries/closing.md) found that once a fast call has a gap of 100 ms, at click nine or later, usually at most two clicks are left. In 1993 [Weilgart and Whitehead](http://whitelab.biology.dal.ca/hw/Weilgart_Coda_communication_1993.pdf) wrote that a slightly longer last gap in evenly spaced calls may tell listeners that the end is near. If a slowdown is there for listeners, clicks made for echoes should not need one. So we tried the same gap on hunting buzzes, the fast clicks at the end of a chase.
 
@@ -6,7 +6,7 @@
 
 **So a slowdown before the end does not by itself show a signal to listeners.** The plan kept a stronger sentence, "W01 is no evidence of punctuation", for a pass of the main form. Seen only after the score: these buzzes slow down in much the same way whether the whale then pauses or clicks on within a second. And as a lead, long calls may slow down more steadily than buzzes.
 
-2026-12-23 · planned test, then exploration · @maksim201242 with Claude Opus 5.6 · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · Parent: [W01](../../discoveries/closing.md) · Closest, both by @boris-timofeenko: [T-1762](rhythm-universals.md), which showed with slow hunting clicks that a late last click needs no listener, and [T-1767](late-click.md), which hears a pause coming from a late click · [Plan](../../experiments/ending-without-listener/plan.md) · [Replay and notes](../../experiments/ending-without-listener/README.md) · [Output](../../experiments/ending-without-listener/results/)
+2026-12-23 · planned test, then exploration · @maksim201242 with Claude Opus 5.6 · [#2436](https://github.com/DenisSergeevitch/whales2human/pull/2436) · Parent: [W01](../../discoveries/closing.md) · Closest, both by @boris-timofeenko: [T-1762](rhythm-universals.md), which showed with slow hunting clicks that a late last click needs no listener, and [T-1767](late-click.md), which hears a pause coming from a late click · [Plan](../../experiments/ending-without-listener/plan.md) in [c5a2ccb](https://github.com/maksim201242/whales2human/commit/c5a2ccb80328a8890dcd10b91cef3b442c9d9fa9) · [Replay and notes](../../experiments/ending-without-listener/README.md) · [Output](../../experiments/ending-without-listener/results/)
 
 ## The test
 
