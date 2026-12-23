@@ -1,4 +1,4 @@
-# [NEW] · Whales that hunt off Cape Hatteras share a course too
+# T-1976 · Whales that hunt off Cape Hatteras share a course too
 
 At Blake Escarpment (BLE), a site east of Florida, whales that hunt at the same time [tend to swim the same way](shared-course.md). A first [planned test at four other sites](../theories/failed/shared-course-elsewhere.md) did not confirm it.
 We repeated that test, not one line of its measure changed, on an earlier season that nobody had searched for whales. **This time it held: a score of +0.56** (0.22 to 0.88), where +1 means always the same way, 0 no relation and -1 opposite ways.
