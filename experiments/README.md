@@ -40993,6 +40993,31 @@ on four dates and increased it by 0.108% on a separate date.
 equal-date error went from .196688 to .194972. Excluding seven
 decisions on a possibly detached tag reversed the gain.
 
+## Pace before tilt
+
+[T-509 audit](../theories/current/pace-before-tilt.md) · [Plan](pace-before-tilt/plan.md).
+Use the [original ten S06 files and S429C](shallow-search/#replay-from-the-repository-root)
+in an external directory D. Add the [S1639B](../SOURCES.md#s1639b-wear-intervals-for-surface-crossings)
+wear table there. Both readers check all twelve hashes. Tested on Python
+3.12.13 with NumPy 2.4.6 and SciPy 1.17.1. No manual selections.
+
+```sh
+python3 -I experiments/shallow-search/fetch.py "$D"
+curl -fsSL https://raw.githubusercontent.com/yesetsissenov/whales2human/e33605985a5ebffab84a531f1ef7bdd573ea38a1/experiments/behaviour-labels/deployments.csv -o "$D/deployments.csv"
+python3 -I experiments/pace-before-tilt/test_audit.py
+python3 -I experiments/pace-before-tilt/audit.py "$D"
+python3 -I experiments/pace-before-tilt/recount.py "$D"
+```
+
+Expect 25 original decisions with later motion, five with later clicks
+(64 marks at 11.23 s), 136 decisions after repair, 108 after wear limits,
+39 after the motion and uncertain clock screens, 15 first decisions.
+Compare the two programs' decision rows (B, second, fast flag, crossing
+tick or zero, history and updated probability). Both give development
+Brier .288243 → .281800 and April .074380 → .050930 at first decisions.
+The recount prints development then April errors in each four-number list.
+The two tests of seams and future inputs use synthetic traces only.
+
 ## Search clicks and turn reversal
 
 [T-527 result](../theories/failed/search-reversal.md) · [Plan](search-reversal/plan.md)
