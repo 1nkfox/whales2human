@@ -14,8 +14,11 @@ def load(path,canonical=False):
     g=defaultdict(list)
     with open(path,newline='',encoding='utf-8-sig') as f:
         for line,r in enumerate(csv.DictReader(f),2):
-            rec=r['REC'].strip(); date=next((v for k,v in DATES.items() if k in rec),None)
-            if not date:continue
+            rec = r['REC'].strip()
+            tag = next((tag for tag in DATES if rec.startswith(tag)), None)
+            if tag is None or (canonical and tag not in CANONICAL):
+                continue
+            date = DATES[tag]
             t,d,n,w=map(dec,(r['TsTo'],r['Duration'],r['nClicks'],r['Whale']))
             if None in (t,d,n,w):continue
             g[rec].append(dict(t=t,end=t+d,n=n,w=w,date=date,line=line))

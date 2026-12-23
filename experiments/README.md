@@ -2344,7 +2344,7 @@ python3 -I experiments/w03_onset_grid.py --s01 "$S01" --canonical
 python3 -I experiments/w03_onset_grid_check.py "$S01" --canonical
 ```
 
-Default (literal all-view dates): 492/888 eligible, 32.0464% observed vs 25.3446% pseudo, equal-date difference +6.7018 points (null 95th 27.5032%). `--canonical`: 436/768, 32.0260% vs 21.6341% (+10.3919 points). Canonical strict-between adjacency sensitivity: 428, 31.8175% vs 21.9978% (+9.8197 points). No rows are republished; roles remain local annotation labels.
+Default (all mapped tag views): 492/888 eligible, 32.0464% observed vs 25.3446% pseudo, equal-date difference +6.7018 points (null 95th 27.5032%). Strict-between adjacency sensitivity: 484, 31.8378% vs 25.7082%. `--canonical` selects one tag per date: 436/768, 32.0260% vs 21.6341%, and strict-between adjacency 428, 31.8175% vs 21.9978%. The checker also reports 1,204/1,253 all-view pool entries with no intervening start and cross-view first-coda matches for 090a/b and 119a/b. See the [report](../theories/current/pre-pair-onset-grid.md) for the repeated views and interpretation.
 
 The [lag check](w03-lag-plan.md) reads the same table without a cutoff:
 
