@@ -5,7 +5,7 @@ speed alone gave **6.43 m²** error. A history model gave 11.11 and adding
 the change in calling pace raised it to 11.55. We retire this forecast.
 An effect smaller than these comparisons can resolve remains possible.
 
-@ormeilu with OpenAI Codex · exploratory follow-up to [T-474](../current/chorus-dive.md)
+[#2402](https://github.com/DenisSergeevitch/whales2human/pull/2402) · @ormeilu with OpenAI Codex · exploratory follow-up to [T-474](../current/chorus-dive.md)
 and [T-352](../current/descent-reinforcement.md). [Plan before scoring](../../experiments/eight-onsets/plan.md)
 at 996716c92 · [decisions](../../experiments/eight-onsets/notes.md).
 
