@@ -66,3 +66,5 @@ the same site and instruments. Both panels have been studied before.
 All center rank, near and top-one credits agreed with the pinned input.
 A second calculation sorting squared distances reproduced all 14,016
 ranks and top-one decisions. Summary replay from CSV was byte-identical.
+
+[Post hoc cross-window comparison](id-pulsebackground-cross.md) found no consistent preference for a trailing over a preceding cut.
