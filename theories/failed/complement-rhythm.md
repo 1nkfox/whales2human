@@ -1,6 +1,6 @@
 # T-1779 · Did a listener exchange long and short gaps?
 
-**No. The frozen complement-rhythm forecast lost to the listener's own previous coda, an unchanged copy, a time reversal and matched decoys.** This was an exploratory reanalysis of 177 strict role-2 S01 exchanges on seven dates.
+**No. The frozen complement-rhythm forecast lost to the listener's own previous coda, an unchanged copy and matched decoys.** This was an exploratory reanalysis of 177 strict role-2 S01 exchanges on seven dates.
 
 2026-12-23 · @siriusfreak · [PR #1779](https://github.com/DenisSergeevitch/whales2human/pull/1779) · [plan before outcomes](../../experiments/complement-rhythm-plan.md) (`3a089e0b98`) · [scores and commands](../../experiments/complement-rhythm-results.md) · [scorer](../../experiments/complement_rhythm.py) · parent control [T-1775](https://github.com/DenisSergeevitch/whales2human/pull/1775).
 
@@ -36,7 +36,7 @@ Across both files and 7,338 valid codas, the independent implementation found ex
 
 ## What survives
 
-The strongest quantity remains **B's own rhythm history**. A forward copy is closer than either strange transformation. Rank inversion is slightly worse than time reversal and worse than matched decoy inversions. Complement is not a compact explanation of these replies.
+The strongest quantity remains **B's own rhythm history**. A forward copy is closer than either strange transformation. Rank inversion has slightly lower equal-date error than time reversal (E_C 0.058223 < E_R 0.059072; lower is better): complement is lower on five dates, tied on one and higher only on 2015-03-26. It is worse than matched decoy inversions. Complement is not a compact explanation of these replies.
 
 This rules out only the specified rank-inversion rule on these annotations. Other kinds of rhythmic contrast remain possible. Retesting alternative permutations chosen after these outcomes would be a new exploratory hypothesis, not confirmation.
 

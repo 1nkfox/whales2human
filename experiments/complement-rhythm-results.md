@@ -46,7 +46,7 @@ Errors are mean squared differences of normalized cumulative click positions; lo
 | 2015-03-31 | 29 | 0.053481 | 0.001879 | 0.056582 | 0.000302 | 0.052640 | −0.035207 |
 | **Equal date** | **177** | **0.058223** | **0.003134** | **0.059072** | **0.001041** | **0.054552** | **−0.038647** |
 
-The component contrasts are forward − complement **−0.055089**, history − complement **−0.057182**, and decoys − complement **−0.003671**. Complement also loses to reverse. Six of seven dates have negative combined contrast. The only positive date has five exchanges and still favors history and decoys over complement. The two-sided exact sign-flip p-value over the seven date values is **0.03125** (4/128 assignments), against the complement.
+The component contrasts are forward − complement **−0.055089**, history − complement **−0.057182**, and decoys − complement **−0.003671**. Complement has slightly lower equal-date error than reverse (E_C **0.058223** < E_R **0.059072**; lower is better): it is lower on five dates, tied on one and higher only on 2015-03-26. Six of seven dates have negative combined contrast. The only positive date has five exchanges and still favors history and decoys over complement. The two-sided exact sign-flip p-value over the seven date values is **0.03125** (4/128 assignments), against the complement.
 
 Role 1 also called during A in **117 of 177** exchanges, including the exchange whose A is source row 16. Thus B's selected previous coda was often not role 1's latest coda at A's end. In the other **60** exchanges, with no role-1 coda overlapping A, the combined contrast was **−0.038491**, still negative on **six of seven dates**. This is a disclosed sensitivity subset; the original 177-exchange primary contrast and leave-one-date-out analysis are unchanged.
 
@@ -60,7 +60,7 @@ Selecting only synchronized S19A tag `sw103a` on 2016-04-12 supplied 134 parsed 
 
 ## Interpretation and limits
 
-The selected history predictor has the lowest error, but in 117 exchanges another role-1 call overlaps A, so it is not always the latest role-1 coda by response time. Forward A is second. Rank inversion is slightly worse than time reversal and worse than matched decoy inversions. The result rejects this exact longest-to-shortest contrast rule; it does not reject every possible complementary rhythm or prove that whales cannot use contrast.
+The selected history predictor has the lowest error, but in 117 exchanges another role-1 call overlaps A, so it is not always the latest role-1 coda by response time. Forward A is second. Rank inversion is slightly better than time reversal on equal-date error and worse than matched decoy inversions. The result rejects this exact longest-to-shortest contrast rule; it does not reject every possible complementary rhythm or prove that whales cannot use contrast.
 
 Roles, callers, reception, echoes and annotation completeness are not independently verified. Repeated exchanges on one recording are correlated. S01 and S19A have been extensively examined, so even a positive result would have required untouched encounters. No hearing, intention, grammar or translation is inferred.
 
