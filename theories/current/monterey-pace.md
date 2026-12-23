@@ -32,6 +32,7 @@ All conditions of the plan's second row hold: gain 0.05 or more with p < .01, th
 - **"Fades" means weaker, not gone.** A day later the gain is still 0.103, twice the development value, and two days later 0.083.
 - **The decay is uneven.** It is larger at 2 to 6 h in only 39 of 68 visits. After the score we saw that the median is 0.045 against a mean of 0.102, a plain count of visits gives p = .14, and without the ten largest visits p = .11. On the development visits the same count was 46 of 67. So the fading rests on a minority of visits.
 - **Most of the effect is fast against slow clickers.** Only among fast trains (0.45 to 0.75 s) the gain is 0.060, only among slow ones (0.75 to 1.15 s) 0.022.
+- **With a factor of two ignored, little gain is left.** The gain at 2 to 6 h falls from 0.197 to 0.039 (88 of 114 visits, p = .00005). This does not prove doubled gaps, because folding shrinks large differences anyway. But if every second click is lost, the gap doubles, and the table cannot reveal it.
 - **Visits close in time may be the same animals.** After the score we took calendar months as the unit: main p = .00005, decay p = .0006 (46 and 40 months).
 
 Everything marked "after the score" is [post hoc](../../experiments/monterey-pace-after.txt) and decides nothing.
