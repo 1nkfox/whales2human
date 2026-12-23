@@ -4175,6 +4175,10 @@ vectors `(cos(p) cos(h), cos(p) sin(h), sin(p))` ending at that sample
 and again at 44337, with `p` = pitch and `h` = heading in radians
 (`pitch` and `head` fields). The angle between sums is 9.7751°.
 
+## T02 · Which role supplies the ending?
+
+[Plan](intervening-call/plan.md) · [Replay and results](../theories/current/intervening-call.md#replay). Expect 73/46 and 25/19 conflicts by order. Exact rescue counts 10 and 7 vs 9.04 and 5.75. Separate implementation checks all role counts.
+
 ## Pitch delay
 
 [T-132 result](../theories/failed/pitch-delay.md) · [Plan and checks](pitch-delay-plan.md)
