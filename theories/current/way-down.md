@@ -34,11 +34,23 @@ If a type of call belongs to one thing that a whale does, a listener learns from
 
 **Whale by whale.** The share of calls made on the way down is higher for 5R1 than for 1+1+3 by 58 to 100 points in each of ATWOOD, FRUIT, JOCASTA, PINCHY, SAM, SOPH, SOURSOP, TBB and TWEAK. With the types of five-minute stretches dealt anew within each tag, p = .00005.
 
-**Not every whale does it in the same way.** On the way down FORK makes 5R2, 9i and 8R. One whale without a name makes 5R3. LAIUS makes 1+1+3 there as everywhere, on 20 calls. So even clicks go with the way down in most whales, but not in all, and the way down does not force them.
+**Not every whale does it with the same type.** On the way down FORK makes 5R2, 9i and 8R. One whale without a name makes 5R3. LAIUS makes 1+1+3 there as everywhere, on 20 calls. So even clicks go with the way down in most whales, but not in all, and the way down does not force them.
 
 **When.** In dives deeper than 300 m the first 5R1 comes 65 s after the whale leaves the top 10 m and the last one after 151 s, in the median, 8 calls in a dive. Only 24 of 149 deep dives have any. So most dives begin without it.
 
 **A second program** uses depth alone and cuts each dive at 70% of its greatest depth: 241 of 247 calls of 5R1 fall on the way down, none at the surface or at the bottom. The other six are of FRUIT and SOURSOP near 35 m.
+
+## It is the fast start, and that is W02
+
+[W02](../../discoveries/dive.md) is the project's rule that a call whose first five clicks take less than 0.5 s comes from a whale that will stay down long. **5R1 always begins that fast, and 1+1+3 never does** (201 of 201 and 0 of 489 calls below 10 m, `fast_opening.py`). So the two findings are one. The fast start is the wider sign of the two, for it takes in other types as well:
+
+| Calls below 10 m | On the way down |
+| --- | ---: |
+| **Fast start, all types** | **96% of 287** |
+| Fast start without 5R1 (6i, 9i, 8R, 5R2, 10i) | 95% of 86 |
+| Slower start | 16% of 585 |
+
+Between 60 and 250 m 76% of the calls going down start fast, and 0 of 84 going up. FORK, who does not use 5R1, fits as well: FORK's fast calls all come on the way down (33 of 33), the slower ones in 6%. This also says why W02 forecast long stays, and why the caller's own descent did as well as the call: a fast call is made by a whale that is already going down. It adds nothing beyond that movement, as the page of W02 says.
 
 ## A call of those who dive together
 

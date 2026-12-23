@@ -9,6 +9,7 @@ E=experiments/way-down
 python3 -I $E/score.py S19A.csv S06 S06_NEW           # types by the way of the caller, whale by whale, at one depth
 python3 -I $E/check.py S19A.csv S06 S06_NEW           # second program, depth alone
 python3 -I $E/company.py S19A.csv S06 S06_NEW         # calls of others, dives alone and in company
+python3 -I $E/fast_opening.py S19A.csv S06 S06_NEW    # the fast start of W02 and the types
 python3 -I $E/figure.py S19A.csv S06 S06_NEW calls.png
 ```
 
