@@ -81,3 +81,17 @@ python -IB experiments/id_namesupport.py INPUT "$a"
 python -IB experiments/id_namesupport_check.py INPUT "$a"
 git diff --exit-code -- experiments/id-namesupport-*.csv
 ```
+
+## Transfer and review volume
+
+[Remote and S04](id-rowquartets.md) used the same rule with lags
+measured on each recording's native clock. The lag rule recovered
+26/45 balanced partitions on Remote versus 20 for level. On S04,
+the corresponding counts were 8/15 and 13. Lag more often split
+four matches to a single row in both panels.
+
+[Agreement at equal volume](id-splitagreement.md) required both
+rules to propose the same partition. Only 11/130 Remote, 7/109 S04
+and 1/16 S07 offers had a verified exact split. Most of the remaining
+offers lacked four clean matched marks. Run both individual analyses
+before replaying the agreement calculation.

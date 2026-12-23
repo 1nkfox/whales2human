@@ -38,7 +38,7 @@ or identity. Date groups include filename proxies on Remote.
 ## Reproduce
 
 Use Python 3.11 standard library with the #2302 decision tables.
-Local snapshots are e2a5ffe3a (S07) and fe7b898a8 (other panels).
+Both tables are included in this checkout.
 Set A and B to the respective paths below. Both contents are SHA256
 checked. The second script independently recomputes probabilities
 of inclusion by counting strictly higher and tied stored scores in
