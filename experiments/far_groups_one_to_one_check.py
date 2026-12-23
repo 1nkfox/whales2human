@@ -44,15 +44,9 @@ def load_legs():
 
 def hist_count(x, y, low, high):
     """Count all signed edges in each half-open bin, using ordered insertion."""
-    out = []
-    for lo, hi in zip(low, high):
-        total = 0
-        for at in x:
-            left = np.searchsorted(y, at + lo, side="left")
-            right = np.searchsorted(y, at + hi, side="left")
-            total += int(right - left)
-        out.append(total)
-    return out
+    edges = np.concatenate((low[:1], high))
+    cumulative = [int(np.searchsorted(y, x + edge, side="left").sum()) for edge in edges]
+    return np.diff(cumulative)
 
 
 def pair_tables(legs):
