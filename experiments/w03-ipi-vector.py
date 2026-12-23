@@ -19,6 +19,8 @@ DATE = "01-04-2015"
 ICI_TOL_MS = Decimal("2.000")
 OFFSET_HALF_WIDTH_MS = Decimal("2.000")
 NATIVE_TICKS_PER_MS = Decimal(120)
+LATE_LINES = range(2659, 2700)
+LATE_WIDE_MS = Decimal("4.000")
 
 
 @dataclass(frozen=True)
@@ -97,8 +99,9 @@ def chosen_offset(candidates: list[tuple[Row, Row, Decimal]]) -> tuple[Decimal, 
     return offset, len(cluster)
 
 
-def unique_matches(candidates: list[tuple[Row, Row, Decimal]], offset: Decimal) -> tuple[list[tuple[Row, Row]], int, int]:
-    edges = [(a, b) for a, b, d in candidates if abs(d - offset) <= OFFSET_HALF_WIDTH_MS]
+def unique_matches(candidates: list[tuple[Row, Row, Decimal]], offset: Decimal,
+                   width: Decimal = OFFSET_HALF_WIDTH_MS) -> tuple[list[tuple[Row, Row]], int, int]:
+    edges = [(a, b) for a, b, d in candidates if abs(d - offset) <= width]
     deg_a: dict[int, int] = defaultdict(int)
     deg_b: dict[int, int] = defaultdict(int)
     for a, b in edges:
@@ -110,11 +113,11 @@ def unique_matches(candidates: list[tuple[Row, Row, Decimal]], offset: Decimal) 
     return unique, amb_a, amb_b
 
 
-def ticks(row: Row) -> tuple[int, ...] | None:
+def ticks(row: Row, *, sentinel_missing: bool = False) -> tuple[int, ...] | None:
     values: list[int] = []
     for k in range(1, row.n + 1):
         value = dec(row.fields.get(f"IPI{k}", ""))
-        if value is None:
+        if value is None or (sentinel_missing and value == 65535):
             return None
         values.append(int((value * NATIVE_TICKS_PER_MS).to_integral_value(rounding=ROUND_HALF_UP)))
     return tuple(values)
@@ -138,47 +141,22 @@ def make_decoys(matches: list[tuple[Row, Row]]) -> list[tuple[Row, Row]]:
     return decoys
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--retag", required=True, type=Path)
-    args = parser.parse_args()
-    rows, tag_counts = read_rows(args.retag)
-    candidates = candidate_edges(rows)
-    if not candidates:
-        raise SystemExit("no ICI/time candidate edges")
-    offset, cluster_n = chosen_offset(candidates)
-    matches, ambiguous_a, ambiguous_b = unique_matches(candidates, offset)
-    decoys = make_decoys(matches)
-    actual_ties_all = decoy_ties_all = paired_actual_ties = paired_decoy_ties = paired = actual_complete = decoy_complete = 0
-    discordant: list[int] = []
-    for idx, (a, b) in enumerate(matches, start=1):
-        av, bv = ticks(a), ticks(b)
-        if av is not None and bv is not None:
-            actual_complete += 1
-            actual_ties_all += int(av == bv)
-    for a, b in decoys:
-        av, bv = ticks(a), ticks(b)
-        if av is not None and bv is not None:
-            decoy_complete += 1
-            decoy_ties_all += int(av == bv)
-    decoy_by_a = {a.line: b for a, b in decoys}
-    for idx, (a, b) in enumerate(matches, start=1):
-        d = decoy_by_a.get(a.line)
-        av, bv = ticks(a), ticks(b)
-        if d is None or av is None or bv is None or ticks(d) is None:
-            continue
-        paired += 1
-        actual_tie = av == bv
-        decoy_tie = ticks(a) == ticks(d)
-        paired_actual_ties += int(actual_tie)
-        paired_decoy_ties += int(decoy_tie)
-        if actual_tie != decoy_tie:
-            discordant.append(idx)
-
-    print(f"input_sha256={EXPECTED_SHA256}")
-    print(f"scope=2015-04-01 (source Date=01-04-2015);tags={TAGS[0]},{TAGS[1]};valid_ici_rows={tag_counts[TAGS[0]]},{tag_counts[TAGS[1]]}")
-    print(f"ici_candidate_edges={len(candidates)};offset_cluster_edges={cluster_n};reciprocal_unique_matches={len(matches)}")
-    print(f"ambiguous_rows_A={ambiguous_a};ambiguous_rows_B={ambiguous_b};decoys={len(decoys)}")
+def show_scores(matches: list[tuple[Row, Row]], decoys: list[tuple[Row, Row]], *,
+                sentinel_missing: bool = False) -> None:
+    vectors = {row.line: ticks(row, sentinel_missing=sentinel_missing)
+               for pair in matches for row in pair}
+    actual = {a.line: vectors[a.line] == vectors[b.line] for a, b in matches
+              if vectors[a.line] is not None and vectors[b.line] is not None}
+    control = {a.line: vectors[a.line] == vectors[b.line] for a, b in decoys
+               if vectors[a.line] is not None and vectors[b.line] is not None}
+    keys = actual.keys() & control.keys()
+    paired = len(keys)
+    actual_complete, decoy_complete = len(actual), len(control)
+    actual_ties_all, decoy_ties_all = sum(actual.values()), sum(control.values())
+    paired_actual_ties = sum(actual[key] for key in keys)
+    paired_decoy_ties = sum(control[key] for key in keys)
+    discordant = [idx for idx, (a, _) in enumerate(matches, 1)
+                  if a.line in keys and actual[a.line] != control[a.line]]
     print(f"complete_same_call_vectors={actual_complete};complete_decoy_vectors={decoy_complete};paired_complete_comparisons={paired}")
     match_counts: dict[int, int] = defaultdict(int)
     for a, _ in matches:
@@ -189,6 +167,50 @@ def main() -> None:
     print(f"all_same_call_vector_ties={actual_ties_all}/{actual_complete};all_decoy_vector_ties={decoy_ties_all}/{decoy_complete}")
     print(f"paired_same_call_vector_ties={paired_actual_ties}/{paired};paired_decoy_vector_ties={paired_decoy_ties}/{paired};paired_rate_difference={(paired_actual_ties-paired_decoy_ties)/paired if paired else 'NA'}")
     print("discordant_derived_pair_indices=" + ",".join(map(str, discordant)))
+
+
+def show_review(candidates: list[tuple[Row, Row, Decimal]], matches: list[tuple[Row, Row]],
+                decoys: list[tuple[Row, Row]], offset: Decimal) -> None:
+    first_lines = [a.line for a, _ in matches]
+    print(f"review_frozen_sw091a_lines={min(first_lines)}..{max(first_lines)};offset_b_minus_a_ms={offset:.4f}")
+    sentinel_lines = sorted({r.line for pair in matches for r in pair
+                             if any(dec(r.fields.get(f"IPI{k}", "")) == 65535
+                                    for k in range(1, r.n + 1))})
+    print("review_sentinel_filtered_frozen_bout;source_lines=" + ",".join(map(str, sentinel_lines)))
+    show_scores(matches, decoys, sentinel_missing=True)
+
+    late = [edge for edge in candidates if edge[0].line in LATE_LINES]
+    late_offset, cluster = chosen_offset(late)
+    print(f"review_late_candidate_edges={len(late)};offset_cluster_edges={cluster};"
+          f"offset_b_minus_a_ms={late_offset:.4f}")
+    for width in (OFFSET_HALF_WIDTH_MS, LATE_WIDE_MS):
+        included, amb_a, amb_b = unique_matches(late, late_offset, width)
+        controls = make_decoys(included)
+        shifts = [b.start_ms - a.start_ms - offset for a, b in included]
+        print(f"review_late_width_ms={width};matches={len(included)};decoys={len(controls)};"
+              f"ambiguous={amb_a + amb_b};shift_from_frozen_ms={min(shifts):.4f}..{max(shifts):.4f}")
+        show_scores(included, controls, sentinel_missing=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--retag", required=True, type=Path)
+    parser.add_argument("--review", action="store_true", help="add the two post-score bout checks")
+    args = parser.parse_args()
+    rows, tag_counts = read_rows(args.retag)
+    candidates = candidate_edges(rows)
+    if not candidates:
+        raise SystemExit("no ICI/time candidate edges")
+    offset, cluster_n = chosen_offset(candidates)
+    matches, ambiguous_a, ambiguous_b = unique_matches(candidates, offset)
+    decoys = make_decoys(matches)
+    print(f"input_sha256={EXPECTED_SHA256}")
+    print(f"scope=2015-04-01 (source Date=01-04-2015);tags={TAGS[0]},{TAGS[1]};valid_ici_rows={tag_counts[TAGS[0]]},{tag_counts[TAGS[1]]}")
+    print(f"ici_candidate_edges={len(candidates)};offset_cluster_edges={cluster_n};reciprocal_unique_matches={len(matches)}")
+    print(f"ambiguous_rows_A={ambiguous_a};ambiguous_rows_B={ambiguous_b};decoys={len(decoys)}")
+    show_scores(matches, decoys)
+    if args.review:
+        show_review(candidates, matches, decoys, offset)
 
 
 if __name__ == "__main__":

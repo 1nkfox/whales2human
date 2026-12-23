@@ -72,7 +72,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1790](https://github.com/DenisSergeevitch/whales2human/pull/1790). No discovery changed. The [midpoint forecast](theories/failed/sparring-midpoint.md) lost to own rhythm on one reused day. No listener check passed.*
 
-*Reviewed 2026-12-23 in [#1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) by @SeiOkami with OpenAI Codex. No discovery changed; the progress bar is unchanged. The [exact IPI-vector audit](theories/failed/ipi-vector-ties.md) found 0/26 same-coda full-vector ties and 0/25 decoy ties; the paired 25 comparison is 0/25 vs 0/25. The sole 7-click match has no decoy. It does not establish copying, a caller, or biological independence.*
+*Reviewed 2026-12-23 in [#1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) by @SeiOkami with OpenAI Codex. No discovery changed; the progress bar is unchanged. The [exact IPI-vector audit](theories/failed/ipi-vector-ties.md) found 0/26 literal same-coda full-vector ties in the first bout and 0/25 vs 0/25 paired. Excluding missing code 65535 gives 0/25 same-coda and 0/24 vs 0/24 paired. The later-bout clock sensitivity gives 0/19 vs 0/19 paired at ±2 ms and 0/34 vs 0/34 at ±4 ms. It does not establish copying, a caller, or biological independence.*
 
 2026-12-23 · [#1808](https://github.com/DenisSergeevitch/whales2human/pull/1808) · No discovery changed. [Second-pulse confirmation](theories/failed/pulse-confirmation.md) failed the forecast test on both reused dates. [Correcting 49 to 50](experiments/pulse-confirmation/review.md) leaves the verdict unchanged.
 
