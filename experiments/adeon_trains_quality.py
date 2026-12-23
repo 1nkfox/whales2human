@@ -13,6 +13,7 @@ shifted: channels 2 to 4 are delayed by about 1, 2 and 3 s, so that no real soun
 import argparse
 import csv
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 import adeon_trains as at
@@ -160,7 +161,30 @@ def interval(rows, f, by="donor"):
     return "{:.2f} ({:.2f} to {:.2f})".format(f(rows), *np.nanquantile(draw, (0.025, 0.975)))
 
 
+def table():
+    """The counts of the data card, from the table itself."""
+    files, rows, days = at.read("files.csv"), at.read("trains.csv"), at.read("dates.csv")
+    hours, size = sum(float(r["seconds"]) for r in files) / 3600, sum(int(r["bytes"]) for r in files) / 1e9
+    print(f"{len(rows)} trains, {len(files)} recordings, {hours:.1f} h, {size:.1f} GB, {sum(r['trains'] == '0' for r in files)} without a train, "
+          f"{sum(r['recorder'][:3] == 'BLE' for r in files)} from BLE")  # fmt: skip
+    met = {s: encounters({r["date"] for r in days if r["site"] == s}) for s in ("BLE", "SAV")}
+    place = lambda r: (r["recorder"][:3], met[r["recorder"][:3]][date(r["file"])])  # noqa: E731
+    for kind in ("no", "yes", "untested"):
+        some = [r for r in rows if r["echo"] == kind]
+        where = [place(r) for r in some]
+        most = max(set(where), key=where.count)
+        print(f"echo {kind}: {len(some)}, median {np.median([int(r['clicks']) for r in some]):.0f} clicks and {np.median([float(r['level_db']) for r in some]):.0f} dB, "
+              f"{len(set(where))} encounters, {where.count(most) / len(some):.0%} in that of {most[0]} {most[1]}")  # fmt: skip
+    print(f"{sum(int(r['clicks']) < at.bp.LEAST for r in rows)} rows under {at.bp.LEAST} clicks, {np.mean([r['near_15'] == '1' for r in rows]):.0%} within 15 deg of another train")
+    own = {(r["recorder"][:3], date(r["file"])) for r in rows} | {(r["recorder"][:3], date(Path(r["path"]).stem)) for r in files}
+    shut = [(r["site"], r["date"]) for r in days if r["part"] == "held"]
+    apart = min(abs((datetime.fromisoformat(d) - datetime.fromisoformat(e)).days) for s, d in own for t, e in shut if s == t)
+    print(f"{len(own)} dates and sites in {len({(s, met[s][d]) for s, d in own})} encounters; {len(shut)} reserved ones, the nearest {apart} days away, "
+          f"in an encounter with a reserved one: {len({(s, met[s][d]) for s, d in own} & {(s, met[s][d]) for s, d in shut})}\n")  # fmt: skip
+
+
 def report():
+    table()
     rows = at.read("planted.csv")
     number = lambda k: lambda rs: np.median([float(r[k]) for r in rs if r[k] not in ("", "nan")] or [np.nan])  # noqa: E731
     print(f"planted: {len(rows) // len(LEVELS)} plantings of {len({(r['donor'], r['donor_train']) for r in rows})} different trains")

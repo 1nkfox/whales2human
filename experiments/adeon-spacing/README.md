@@ -1,11 +1,11 @@
 # Pulse spacing of sperm whale clicks, for the ADEON click trains
 
-@yesetsissenov with Claude Code (Opus 5.6) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 22 December 2026 · adds one measure to [the click trains](../adeon-trains/README.md), a by-product of [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545)
+@yesetsissenov with Claude Code (Opus 5.6) · [#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR) · 23 December 2026 · more columns for [the click trains](../adeon-trains/README.md), a by-product of [#1545](https://github.com/DenisSergeevitch/whales2human/pull/1545)
 
 **942 click trains now have a pulse spacing in milliseconds, on which two programs agree.** A sperm whale click is a row of pulses, and the gap between them grows with the whale's head. So the spacing sorts whales by size. **It is given in ms, not in metres:** we found no stated prediction error for any equation that turns it into a length.
 
 - [spacing.csv](spacing.csv): one row for each of the 3,640 trains tried, 942 with a value.
-- [pairs.csv](pairs.csv), [planted.csv](planted.csv): the checks. [minutes.csv](minutes.csv): pace per train and minute.
+- [pairs.csv](pairs.csv), [planted.csv](planted.csv): the checks. [second-files.csv](second-files.csv): the 158 recordings of the second recorder.
 - [adeon_spacing.py](../adeon_spacing.py) prints every number below and measures trains again from the public sound.
 
 ## How to join it
@@ -37,7 +37,8 @@ Twelve clicks in a row give one curve (a cepstrum), and the curves of a train ar
 | of these, pulses leave the head near its axis | 95 | 100% | 100% |
 | of these, pulses leave far from the axis | 29 | 52% | **69%** |
 
-- **Expect about 7% of the values to be wrong by more than 0.3 ms.** Of 90 planted trains with one pulse and echoes, one got a value on which both agree.
+- **The error against a known spacing is measured only on planted whales:** made-up pulses laid into real recordings. No real whale here has a known size.
+- **Expect about 7% of the values to be wrong by more than 0.3 ms** (9 of 124, 95% range 4 to 13%). Of 90 planted trains with one pulse and echoes, one got a value on which both agree.
 - **Whales heard far off their axis are the weak point,** and agreement of two programs does not cure it. Such values also lean low, by about 0.11 ms. We do not know how many real whales are like this.
 - **The two recorders stand 89 m apart,** so they hear a whale from nearly the same side. Their agreement tests noise, not angle. All 448 pairs are from one encounter (28 October to 4 November 2019), and none of the 64 best pairs is over 3.5 ms. **It is a check of small whales in one encounter.**
 - **22 trains got two values more than 0.3 ms apart** although both programs accepted them. They have no `spacing_ms`. The way of averaging and the start of the time window account for 12 of them. Six stayed with the second program, and four are not explained.
@@ -52,20 +53,9 @@ Twelve clicks in a row give one curve (a cepstrum), and the curves of a train ar
 - **How common each size is.** 74% of the trains tried have no value, and loud, near whales get one more often. No value does not mean a small whale. Calves under 1.9 ms were not searched.
 - **Sex or age.**
 
-## Do whales click faster in company?
+## Is anything reserved in here?
 
-**Not shown.** In encounters where fewer whales are heard at once, they click more slowly. That could be an effect of company, or of which whales travel alone.
-
-- **Inside encounters** whales of one size class (under 3.5, 3.5 to 5.5, over 5.5 ms) were 1.5% slower in minutes when they were heard alone (95% range -3.1 to +6.2%, 15 encounters, p = .49). The gap between encounters is about 25%.
-- **Between 23 encounters** pace and the number of whales heard go together (r = -0.89), and with spacing held fixed too (r = -0.72). So spacing, as measured here, does not explain the link. We do not know what does.
-- This is exploratory, on dates looked at many times. "Alone" means that no other whale was heard. When we added sound of one group to another, 43% of whale-minutes were lost, more beside slow whales, and that pushes the link the same way.
-- **Controls were simpler than planned.** Company taken from other encounters used the 25 possible shifts, not 200 (range -4.9 to +4.8%, the real value inside). Error in the size was handled by a formula, not by simulation. Moving company by whole recordings was not run. These three are not in the program.
-
-## Is anything of a future test in here?
-
-No. All recordings are development files of #1545. None that it holds out or has set aside was opened. No single click times are included, and no click of one whale was timed against another's. Our register of used dates, asked for each site, says:
-
-> RESULT: clear by the register; lists it does not hold are named in report.md
+No. All recordings are development files of #1545, on the dates of the click trains. The second recorder's files are checked in the same way: [no encounter is shared with a reserved date](../adeon-trains/README.md#is-anything-reserved-in-here). No single click times are included.
 
 ## Rebuild and compare
 
@@ -76,7 +66,7 @@ Set up the environment of the [click trains](../adeon-trains/README.md#rebuild-a
 "$D/env/bin/python" -s -E experiments/adeon_spacing.py --check all --procs 4    # all 593 recordings
 ```
 
-Expect `3 recordings give the same two values and grades`. We ran the full check: 3,640 of 3,640 trains in all 593 recordings give the same two values and grades. The tests for bottom echo, ringing and the causes of the 22 differences are not in the program. The planted whales are given as results, not as sound.
+Expect `3 recordings give the same two values and grades`. We ran the full check twice, on two different processors: 3,640 of 3,640 trains in all 593 recordings give the same two values and grades. The tests for bottom echo, ringing and the causes of the 22 differences are not in the program. The planted whales are given as results, not as sound.
 
 ## Source, terms and credit
 

@@ -21,7 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import beat_pace as bp
-from adeon_clicks import BUCKET, FS, angle, clicks, get
+from adeon_clicks import BUCKET, FS, angle, clicks, get, mixed
 
 HERE = Path(__file__).resolve().parent / "adeon-trains"
 GATE, KEEP = 6.5, 0.85  # degrees to a train's running direction, and the weight of its past
@@ -190,6 +190,20 @@ def check(some, procs):
     raise SystemExit(same < len(pick))
 
 
+def none_reserved(names):
+    """No recording (site, file name) is on a date that #1545 keeps closed, or in one encounter with such a date."""
+    days = {}
+    for r in read("dates.csv"):
+        days.setdefault(r["site"], {})[r["date"]] = r["part"]
+    for site, name in names:
+        d = name.split(".")[1]
+        assert days[site][f"{d[:4]}-{d[4:6]}-{d[6:8]}"] == "dev", name
+    for site, split in days.items():
+        assert "held" in split.values() and not mixed(split), site
+        last = max(d for d, p in split.items() if p == "dev")
+        assert mixed({**split, last + "T12": "held"})  # a reserved recording half a day later would be caught
+
+
 def self_test():
     rng = np.random.default_rng(0)
     a = np.cumsum(0.8 * np.exp(0.03 * rng.normal(size=300)))
@@ -215,7 +229,8 @@ def self_test():
     for line in (HERE / "SHA256SUMS").read_text().splitlines():
         want, name = line.split()
         assert hashlib.sha256((HERE / name).read_bytes()).hexdigest() == want, name
-    print(f"self-tests passed: {len(files)} recordings, {len(table)} trains")
+    none_reserved([(r["recorder"][:3], Path(r["path"]).stem) for r in files])
+    print(f"self-tests passed: {len(files)} recordings, {len(table)} trains, none in an encounter with a reserved date")
 
 
 def main():

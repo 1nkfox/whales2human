@@ -252,47 +252,6 @@ def planted():
     print("  false finds:", {"first": sum(bool(r["first_ms"]) for r in bare), "second": sum(bool(r["second_ms"]) for r in bare), "agree": sum(map(ok, bare))})
 
 
-def company(t):
-    """Pace alone and with others. The encounter is the unit; no click of one whale is timed against another's."""
-    from datetime import date
-
-    ms = {(r["file"], r["train"]): num(r, "spacing_ms") for r in t if r["train"]}
-    m = [(r["file"], int(r["minute"]), np.log(float(r["pace_s"])), ms.get((r["file"], r["train"]), np.nan), r["train"]) for r in read("minutes.csv")]
-    heard, met = {}, {}
-    for f, k, *_ in m:
-        heard[f, k] = heard.get((f, k), 0) + 1
-    where = {Path(f["path"]).stem: f["recorder"][:3] for f in at.read("files.csv")}
-    day = lambda f: date.fromisoformat(f.split(".")[1][:8])  # noqa: E731
-    for s in ("BLE", "SAV"):
-        last = None
-        for d in sorted({day(f) for f, *_ in m if where[f] == s}):
-            start = d if last is None or (d - last).days > 2 else start  # noqa: F821
-            met[s, d], last = (s, start), d
-    groups = {}
-    for f, k, p, v, n in m:
-        groups.setdefault(met[where[f], day(f)], []).append((f, k, p, v, n, heard[f, k] > 1))
-    diff = []
-    for g in groups.values():
-        cell = []
-        for lo, hi in ((0, 3.5), (3.5, 5.5), (5.5, 99)):
-            a, b = ([p for _, _, p, v, _, w in g if lo < v <= hi and w == other] for other in (False, True))
-            if min(len(a), len(b)) >= 3:
-                cell.append(np.mean(a) - np.mean(b))
-        if cell:
-            diff.append(np.mean(cell))
-    n, x = len(diff), np.array(diff)
-    signs = 1 - 2 * ((np.arange(2**n)[:, None] >> np.arange(n)) & 1)
-    half = {15: 2.1448}[n] * x.std(ddof=1) / n**0.5  # 97.5% point of Student's t, 14 degrees of freedom
-    print(f"\nInside encounters, same size class: {100 * x.mean():+.1f}% slower alone ({100 * (x.mean() - half):+.1f} to {100 * (x.mean() + half):+.1f}), {n} encounters, p {np.mean(np.abs(signs @ x) >= abs(x.sum()) - 1e-12):.2f}")
-    e = []
-    for g in groups.values():
-        minutes, v = len({q[:2] for q in g}), {(q[0], q[4]): q[3] for q in g if q[3] == q[3]}
-        if minutes >= 5 and v:
-            e.append((np.log(len(g) / minutes), np.median([q[2] for q in g]), np.median(list(v.values()))))
-    r = np.corrcoef(np.array(e).T)
-    print(f"Between {len(e)} encounters: whales per minute with interval r {r[0, 1]:+.2f}, with spacing held fixed {(r[0, 1] - r[0, 2] * r[1, 2]) / ((1 - r[0, 2] ** 2) * (1 - r[1, 2] ** 2)) ** 0.5:+.2f}")
-
-
 def self_test():
     rng = np.random.default_rng(0)
     n, u = 144, np.array([[0.6, 0.0, 0.8]])
@@ -315,7 +274,8 @@ def self_test():
         if r["train"]:
             k = known[r["file"], r["train"]]
             assert k["echo"] == "no" and k["recorder"] == r["recorder"] and float(k["start_s"]) <= float(r["start_s"]) + 0.1 and float(r["end_s"]) <= float(k["end_s"]) + 0.1
-    print("self-tests passed: both programs find a made-up spacing; every train number leads to its row in adeon-trains/trains.csv\n")
+    at.none_reserved([(r["recorder"][:3], Path(r["path"]).stem) for r in read("second-files.csv")])
+    print("self-tests passed: both programs find a made-up spacing; no recording shares an encounter with a reserved date; every train number leads to its row in adeon-trains/trains.csv\n")
     return t
 
 
@@ -329,7 +289,6 @@ def main():
         agreement(t)
         recorders(t)
         planted()
-        company(t)
         print()
     check(a.check or 3, a.procs)
 
