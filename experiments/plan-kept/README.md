@@ -72,6 +72,21 @@ I did not rerun T-397 (680 MB), #1531 (audio) and T-835 (movement files).
 
 At least four pages changed a control or a rule after the outcome was known (T-477, T-251, T-565, T-1272). Each says so and keeps the first numbers. That is the practice the others can copy.
 
+## My own pages
+
+The draw left out my own work. So I went through the ten plans of my merged pages in the same way, after the count above. **Four of the ten had lost a promise too**, and each of them is now on its page:
+
+| Page | Missing until 24 December | Outcome changed? |
+| --- | --- | --- |
+| [T-1530 Call memory](../../theories/failed/call-memory.md) | The four predictions without the best date and in two halves | No |
+| [T-1750 Short types](../../theories/failed/zipf-brevity.md) | Each click count alone | No |
+| [T-1752 Two voices](../../theories/current/joint-switch.md) | Each date apart | No |
+| [W04 fifth click](../../discoveries/fourth-click-fifth.md) | How many calls go past five at all | No |
+
+All four are breakdowns that my programs had printed, the same kind of gap as in the 20. Two more plans promised a list of every case ([#1319](../../discoveries/fourth-click-tail-transfer.md), [#1323](../../discoveries/fourth-click-tail-opening.md)). Such lists were not counted above. They are now in [found.txt](found.txt).
+
+These ten are not part of the 273 promises or of any prediction. I read my own plans here, which is the weakest kind of check.
+
 ## How it was read
 
 [promises.txt](promises.txt) has one line per promise: the words of the plan as first committed, the mark, and the words that answer it. [count.py](count.py) looks up both quotes in the files at c22340f67 and stops with an error if one is not there, so no mark rests on my memory. It does not judge whether the answer fits the promise. That is my reading, and anybody can go through it line by line.

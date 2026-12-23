@@ -76,3 +76,83 @@ Per tag: tag, transitions, cue, change rate cue | no cue
   sw119a 16 0 0/0 | 4/16 (0.2500)
   sw133a 88 8 1/8 (0.1250) | 5/80 (0.0625)
   sw134a 72 14 1/14 (0.0714) | 7/58 (0.1207)
+
+
+Added on 24 December 2026: promised numbers that were missing from pages by the author of this check.
+
+== T-1530, python3 -I experiments/call_memory.py --turns 20, the four predictions by date
+by date: targets, bits with T, gains P1 P2 P3 P4
+  sw061 1226 1.710 +0.273 +0.119 +0.019 +0.017
+  sw078  204 1.750 +0.079 -0.027 +0.008 -0.002
+  sw085  385 0.970 +0.185 +0.090 -0.006 +0.017
+  sw090  387 1.003 +0.144 +0.089 -0.005 +0.013
+  sw091  150 1.420 +0.144 +0.162 -0.003 +0.022
+  sw097   38 1.570 +0.047 +0.176 +0.023 +0.007
+  sw100  196 1.145 +0.003 +0.186 +0.000 +0.007
+  sw106  148 2.455 +0.084 +0.050 +0.000 +0.004
+  sw114   42 0.649 -0.009 +0.140 +0.001 +0.005
+  sw115   40 2.119 +0.278 +0.328 -0.001 -0.013
+  sw119   95 0.900 +0.126 +0.067 +0.005 +0.037
+  sw133  170 1.341 +0.055 +0.045 +0.008 +0.005
+  sw134   34 1.709 +0.201 -0.165 +0.021 -0.000
+
+== T-1319, python3 -I experiments/w04_tail_transfer.py, "Report every call": the ten of the birth
+  2023-07-08 360 n=8 gaps4-6 116 144 166 nearest 0.041
+  2023-07-08 947 n=7 gaps4-6 116 134 183 nearest 0.044
+  2023-07-08 1535 n=7 gaps4-6 100 167 36 nearest 0.867
+  2023-07-08 1853 n=8 gaps4-6 96 152 71 nearest 0.442
+  2023-07-08 2240 n=7 gaps4-6 128 146 167 nearest 0.052
+  2023-07-08 2694 n=10 gaps4-6 81 97 101 nearest 0.056
+  2023-07-08 3570 n=7 gaps4-6 100 51 85 nearest 0.365
+  2023-07-08 3649 n=7 gaps4-6 53 289 102 nearest 0.751
+  2023-07-08 5182 n=7 gaps4-6 123 139 166 nearest 0.057
+  2023-07-08 5639 n=7 gaps4-6 125 150 157 nearest 0.035
+
+== T-1323, python3 -I experiments/w04_tail_opening.py, "Report every case": 18 Pacific and 29 Caribbean calls
+    875 SH GAL 2014-01-19 mild clicks 7 nearest 0.265
+    3057 FP GAL 2014-01-18 sharp clicks 7 nearest 0.344
+    3517 PALI GAL 2013-02-18 sharp clicks 8 nearest 0.935
+    3518 PALI GAL 2013-02-18 mild clicks 8 nearest 0.999
+    3519 PALI GAL 2013-02-18 sharp clicks 7 nearest 0.456
+    4978 REG GAL 1995-05-28 mild clicks 9 nearest 0.319
+    6870 PALI GAL 2013-02-13 sharp clicks 10 nearest 0.447
+    8299 PO GAL 1987-04-18 sharp clicks 7 nearest 0.709
+    8430 PO GAL 1987-04-18 mild clicks 8 nearest 0.077
+    8593 PALI GAL 2013-02-11 sharp clicks 7 nearest 0.515
+    9158 PALI GAL 2013-02-15 mild clicks 8 nearest 0.394
+    15499 REG CHL_N 2000-11-07 mild clicks 7 nearest 0.239
+    21980 #N/A NZL_S 2000-06-09 sharp clicks 8 nearest 0.492
+    21983 #N/A NZL_S 2000-06-09 sharp clicks 8 nearest 0.602
+    21984 #N/A NZL_S 2000-06-09 mild clicks 8 nearest 0.595
+    21987 #N/A NZL_S 2000-06-09 sharp clicks 8 nearest 0.560
+    21988 #N/A NZL_S 2000-06-09 mild clicks 8 nearest 0.484
+    23257 SH TON 2003-09-03 mild clicks 7 nearest 0.132
+    19810255 S28V CAN 1981-11-20 mild clicks 7 nearest 0.214
+    19810302 S28V CAN 1981-11-20 mild clicks 8 nearest 0.057
+    19810307 S28V CAN 1981-11-20 mild clicks 8 nearest 0.055
+    19810347 S28V CAN 1981-11-20 sharp clicks 7 nearest 0.156
+    19810349 S28V CAN 1981-11-20 mild clicks 9 nearest 0.117
+    19900339 S28V DOM 1990-04-02 sharp clicks 7 nearest 0.082
+    19900379 S28V DOM 1990-04-02 mild clicks 8 nearest 0.063
+    19900103 S28V DOM 1990-10-14 mild clicks 7 nearest 0.091
+    19900105 S28V DOM 1990-10-14 mild clicks 7 nearest 0.048
+    19900158 S28V DOM 1990-10-14 mild clicks 8 nearest 0.051
+    19900668 S28V DOM 1990-10-14 sharp clicks 7 nearest 0.075
+    19900686 S28V DOM 1990-10-14 sharp clicks 10 nearest 0.078
+    20180873 S28V  2018-03-21 sharp clicks 9 nearest 0.106
+    20180921 S28V  2018-03-21 sharp clicks 7 nearest 0.062
+    20181060 S28V  2018-05-16 sharp clicks 8 nearest 0.045
+    20181071 S28V  2018-05-16 sharp clicks 7 nearest 0.153
+    20180523 S28V DOM 2018-05-25 mild clicks 7 nearest 0.169
+    20190864 S28V GRN 2019-02-10 mild clicks 7 nearest 0.082
+    20191814 S28V ANT 2019-03-06 mild clicks 8 nearest 0.084
+    30 older DOM 2008-03-25 mild clicks 7 nearest 0.088
+    1242 older DOM 2010-02-12 mild clicks 8 nearest 0.068
+    1314 older DOM 2010-02-12 sharp clicks 7 nearest 0.170
+    1391 older DOM 2010-02-12 mild clicks 7 nearest 0.278
+    1607 older DOM 2010-03-04 mild clicks 7 nearest 0.318
+    1609 older DOM 2010-03-04 sharp clicks 8 nearest 0.057
+    1610 older DOM 2010-03-04 sharp clicks 8 nearest 0.036
+    2891 older DOM 2008-04-19 mild clicks 7 nearest 0.106
+    2895 older DOM 2008-04-19 mild clicks 7 nearest 0.097
+    3841 older DOM 2010-02-03 sharp clicks 7 nearest 0.215
