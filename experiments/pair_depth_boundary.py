@@ -97,8 +97,8 @@ def main():
     summary = defaultdict(list)
     grid_signs = defaultdict(lambda: [set(), set(), set()])
     offsets = range(-2, 3)
-    for pair, overlap, agreed in kept:
-        a, b = pair
+    for a, b, overlap, agreed in kept:
+        pair = (a, b)
         day = c["DAY"][a.tag[:3]]
         v0 = score_pair(pair, traces)
         unc = metrics(v0, False)
