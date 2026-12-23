@@ -1,6 +1,7 @@
 # Discovery review history
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
+
 *Reviewed 2026-12-20 in [#72](https://github.com/DenisSergeevitch/whales2human/pull/72). No discovery changed. The [IDcall fourth-click reanalysis](discoveries/fourth-click-idcall.md) is underpowered and likely reuses observations shared with PR #28; the complete crosswalk is retained.*
 
 *Reviewed 2026-12-20 in [#306](https://github.com/DenisSergeevitch/whales2human/pull/306). No discovery changed. The [order-preserving check](discoveries/closing-gap-order.md) uses existing annotations and does not resolve the boundary explanation.*

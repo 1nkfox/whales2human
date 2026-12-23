@@ -56,15 +56,15 @@ Expected line: `Same-grpvar sensitivity: 3/9 vs 0.3333 expected; O-E=+2.6667; ve
 
 ## Crosswalk to the PR #28 historical sample
 
-The [S14 workbook](../SOURCES.md#s14-eastern-caribbean-codas) behind PR #28 was compared with every sharp IDcall row. A match requires the same annotated click count and every inter-click interval within **0.1 ms**. All **10/10 IDcall sharp rows have exactly one S14 candidate**; there are no ambiguous or unmatched rows. At source precision every matched interval difference is zero.
+The [S28V workbook](../SOURCES.md#s28v-caribbean-repertoires) behind PR #28 was compared with every sharp IDcall row. A match requires the same annotated click count and every inter-click interval within **0.1 ms**. All **10/10 IDcall sharp rows have exactly one S28V candidate**; there are no ambiguous or unmatched rows. At source precision every matched interval difference is zero.
 
-| IDcall sharp row | IDcall coda | S14 coda | S14 sheet row | Outcome |
+| IDcall sharp row | IDcall coda | S28V coda | S28V sheet row | Outcome |
 | --- | --- | ---: | ---: | ---: |
 | 18729 | WAT0358 | 19810347 | 354 | 7 clicks |
 | 19464 | WAT1176 | 19900339 | 894 | 7 clicks |
 | 19793 | WAT1505 | 19900668 | 1300 | 7 clicks |
 
-The [forward manifest](../experiments/idcall-w04-s14-crosswalk.csv) lists all ten matches, candidate counts and maximum differences. The [reverse manifest](../experiments/idcall-w04-s14-missing.csv) records the S14 sharp coda absent from the IDcall sharp set: **19900686**, 1990-10-14, ten clicks, S14 sheet row 1318. No raw Caribbean IDcall row through 1995 matches its complete interval vector within 0.1 ms.
+The [forward manifest](../experiments/idcall-w04-s14-crosswalk.csv) lists all ten matches, candidate counts and maximum differences. The [reverse manifest](../experiments/idcall-w04-s14-missing.csv) records the S28V sharp coda absent from the IDcall sharp set: **19900686**, 1990-10-14, ten clicks, S28V sheet row 1318. No raw Caribbean IDcall row through 1995 matches its complete interval vector within 0.1 ms.
 
 Consequently PR #28's historical comparison was **4/10 versus 1/3**, whereas this cross-release reanalysis gives **3/9 versus 1/3**. One earlier seven-click sharp case is absent here and each release has one unmatched sharp case. All ten present sharp cases are likely shared observations, not independent biological encounters. This explains the changed numerator and denominator; it does not turn the underpowered result into a successful transfer.
 

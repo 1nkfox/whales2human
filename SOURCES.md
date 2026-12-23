@@ -17,7 +17,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @DenisSergeevitch · launch | [F01](theories/failed/rapid-invitation.md) | [S08](#s08-hawaiian-array), [S09](#s09-whalesonic), [S10](#s10-crow-study) · Field audio and methodological inspiration |
 | 2026-12-20 | @DenisSergeevitch · launch | [Current theories](theories/current/) and [README](README.md) | S01–S10 as linked above, [S11](#s11-cover) for artwork |
 | 2026-12-20 | @DenisSergeevitch · direct maintainer update | [Agent instructions and cover](LOG.md#contributions) | [S11](#s11-cover) · Restored the illustration for high-density displays. [S12](#s12-autoresearch) · Adapted the research loop for agents. No new whale data. |
-| 2026-12-20 | @siriusfreak · [PR #72](https://github.com/DenisSergeevitch/whales2human/pull/72) | [T-72](discoveries/fourth-click-idcall.md) | [S19](#s19-idcall-watkins-and-balearic-codas) · Caribbean rows through 1995 for W04 openings, outcomes, peers and same-`grpvar` sensitivity. [S14](#s14-eastern-caribbean-codas) · `FULL` sheet for the 0.1 ms complete-interval crosswalk; all ten sharp rows unique, one previous sharp hit absent. Forward/reverse manifests and aggregate scores only. |
+| 2026-12-20 | @siriusfreak · [PR #72](https://github.com/DenisSergeevitch/whales2human/pull/72) | [T-72](discoveries/fourth-click-idcall.md) | [S19](#s19-idcall-watkins-and-balearic-codas) · Caribbean rows through 1995 for W04 openings, outcomes, peers and same-`grpvar` sensitivity. [S28V](#s28v-caribbean-repertoires) · `FULL` sheet for the 0.1 ms complete-interval crosswalk; all ten sharp rows unique, one previous sharp hit absent. Forward/reverse manifests and aggregate scores only. |
 | 2026-12-20 | @zom-2018 · [PR #167](https://github.com/DenisSergeevitch/whales2human/pull/167) · T03 | Reused the seven S01 development encounters and the single S05 birth encounter for primary and independent moved-boundary sensitivity replays; S05 SegmentWhale was used only as an overlap index; no new data or external material. | [S01](#s01-dominica-dialogues), [S05](#s05-birth-encounter) · Timing, local labels/overlap indices and click intervals only; pinned SHA-256 checked. |
 | 2026-12-20 | @vezmenov · [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1) | [T01 / F05](theories/failed/fast-listener.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles, starts and click gaps with [S06](#s06-depth-and-posture) v2 pressure and pitch from the [W02 inputs](experiments/README.md#dive-forecasts). [Listener replay](experiments/README.md#listener-depth) selects one tag per development date, forecasts 20 s depth changes and checks alternate tags, movement and interleaving. No new data. |
 | 2026-12-20 | @vezmenov · [PR #11](https://github.com/DenisSergeevitch/whales2human/pull/11) | [T-11](theories/failed/overlap.md) | Reuse [S01](#s01-dominica-dialogues) dialogues and [S04](#s04-may-recordings) worksheets from [W03](discoveries/paired-starts.md) sources for within-call timing and role assignments. Use [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md) for a separate segment-local overlap comparison. No new data. |
@@ -210,14 +210,6 @@ The maintainer supplied the original 2688 × 1376 illustration. We used OpenAI i
 ## S12 Autoresearch
 
 Udit Goenka, [Autoresearch v2.2.2](https://github.com/uditgoenka/autoresearch/tree/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch) (2026), [MIT license and copyright notice](.agents/skills/autoresearch/LICENSE). The [bundled skill](.agents/skills/autoresearch/SKILL.md) adapts the [Classic loop](https://github.com/uditgoenka/autoresearch/blob/050e30dc4ba0974b03f2873111b9901ec3211390/.agents/skills/autoresearch/autoresearch.md) for whale communication research. It derives the study design from the repository, records failed predictions, checks independent encounters and prepares a single contribution. Only the research workflow is included. This is a method credit.
-
-## S14 Eastern Caribbean codas
-
-**Felicia Vachon, Taylor A. Hersh, Luke Rendell, Shane Gero and Hal Whitehead**. [Ocean nomads or island specialists? Culturally driven habitat partitioning contrasts in scale between geographically isolated sperm whale populations](https://doi.org/10.1098/rsos.211737), *Royal Society Open Science* 9: 211737 (2022), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Supplement on figshare, [doi:10.6084/m9.figshare.19732274](https://doi.org/10.6084/m9.figshare.19732274).
-
-Collection credit: 1981–1995 recordings from the Watkins Marine Mammal Sound Database (Woods Hole Oceanographic Institution); 2005–2018 recordings from the Dominica Sperm Whale Project; 2019–2020 recordings from the authors' Eastern Caribbean sailing surveys. The table does not say who marked the clicks in each recording.
-
-PR #72 uses `rsos211737_si_002.xlsx`, sheet `FULL`, SHA-256 `0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8`, only for the IDcall crosswalk. Complete click-count and ICI vectors identify likely shared codas at 0.1 ms tolerance. Derived forward/reverse manifests carry CC BY 4.0 credit to Vachon et al.; the spreadsheet is not included.
 
 ## S19 IDcall Watkins and Balearic codas
 
@@ -797,6 +789,9 @@ ID used by @vsem-azamat in [#28](https://github.com/DenisSergeevitch/whales2huma
   opening similarities by unit. On 12 April 2016 only, compare
   sw103a REC, count and gaps with S19A and read SGUnit, FVUnit and
   FVgrp for context after transfer. No new encounter from this link.
+  T-72 uses `FULL` to crosswalk IDcall sharp codas by complete click-count
+  and ICI vectors at 0.1 ms tolerance. The derived forward/reverse manifests
+  carry CC BY 4.0 credit to Vachon et al.; the spreadsheet is not included.
 - [Figure 1, page 5](https://pmc-oa-opendata.s3.amazonaws.com/PMC9114939.1/PMC9114939.1.pdf#page=5),
   PDF SHA-256 `7302aa2850af703984137b7011a943380df90266a4a942ea883cebcfb7d6b9be`.
   Read the colour above EE in the repertoire dendrogram. Article

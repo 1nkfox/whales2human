@@ -1,4 +1,4 @@
-idcall_row,idcall_date,idcall_coda,nclicks,hit,status,candidate_count,s14_source_rows,s14_recording_coda,max_difference_ms
+idcall_row,idcall_date,idcall_coda,nclicks,hit,status,candidate_count,s28v_source_rows,s28v_recording_coda,max_difference_ms
 18642,11/20/1981,WAT0271,6,0,unique,1,267,81031:19810260,0.000000
 18717,11/20/1981,WAT0346,6,0,unique,1,342,81032:19810335,0.000000
 18725,11/20/1981,WAT0354,6,0,unique,1,350,81032:19810343,0.000000

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crosswalk sharp IDcall cases to S14 by complete interval vectors."""
+"""Crosswalk sharp IDcall cases to S28V by complete interval vectors."""
 import argparse
 import csv
 from decimal import Decimal
@@ -13,10 +13,10 @@ from idcall_w04 import load
 
 TOLERANCE = Decimal("0.0001")
 IDCALL_HASH = "9386f61bfe74cee4165578c5e8eac72eacee59613f7d54581c1a7d4395e5e7c4"
-S14_HASH = "0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8"
+S28V_HASH = "0fbb7f496d866284b99a27c052cfd535a8c3b37e035f9a6851c63679c4ff63c8"
 
 
-def load_s14(path):
+def load_s28v(path):
     workbook = openpyxl.load_workbook(path, read_only=True, data_only=True)
     sheet = workbook["FULL"]
     rows = sheet.iter_rows(values_only=True)
@@ -47,22 +47,22 @@ def is_sharp(gaps):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("idcall", type=Path)
-    parser.add_argument("s14", type=Path)
+    parser.add_argument("s28v", type=Path)
     parser.add_argument("--csv", type=Path, required=True)
     parser.add_argument("--reverse-csv", type=Path, required=True)
     args = parser.parse_args()
     import hashlib
-    for path, expected, label in ((args.idcall, IDCALL_HASH, "IDcall"), (args.s14, S14_HASH, "S14")):
+    for path, expected, label in ((args.idcall, IDCALL_HASH, "IDcall"), (args.s28v, S28V_HASH, "S28V")):
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != expected:
             raise SystemExit(f"{label} hash mismatch: {digest}")
     codas, _ = load(args.idcall)
     idcall = [row for row in codas if row.sharp]
-    s14 = load_s14(args.s14)
+    s28v = load_s28v(args.s28v)
     results = []
     for row in idcall:
         candidates = []
-        for other in s14:
+        for other in s28v:
             if other["nclicks"] != row.nclicks:
                 continue
             differences = [abs(a - b) for a, b in zip(row.gaps, other["gaps"])]
@@ -73,27 +73,27 @@ def main():
                         "nclicks": row.nclicks, "hit": int(row.nclicks >= 7),
                         "status": status, "candidate_count": len(candidates), "candidates": candidates})
     fields = ["idcall_row", "idcall_date", "idcall_coda", "nclicks", "hit",
-              "status", "candidate_count", "s14_source_rows", "s14_recording_coda", "max_difference_ms"]
+              "status", "candidate_count", "s28v_source_rows", "s28v_recording_coda", "max_difference_ms"]
     with args.csv.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for result in results:
             candidates = result["candidates"]
             writer.writerow({key: result[key] for key in fields if key in result} | {
-                "s14_source_rows": ";".join(str(c["source_row"]) for c in candidates),
-                "s14_recording_coda": ";".join(f"{c['recording']}:{c['coda']}" for c in candidates),
+                "s28v_source_rows": ";".join(str(c["source_row"]) for c in candidates),
+                "s28v_recording_coda": ";".join(f"{c['recording']}:{c['coda']}" for c in candidates),
                 "max_difference_ms": ";".join(f"{c['max_difference_ms']:.6f}" for c in candidates)})
     for result in results:
         candidate_text = ",".join(str(c["source_row"]) for c in result["candidates"]) or "-"
         print(f"IDcall row {result['idcall_row']} coda {result['idcall_coda']} hit={result['hit']}: "
-              f"{result['status']} S14 rows={candidate_text}")
+              f"{result['status']} S28V rows={candidate_text}")
     print(f"Sharp crosswalk: {len(results)} IDcall rows; "
           f"unique={sum(r['status']=='unique' for r in results)}, "
           f"ambiguous={sum(r['status']=='ambiguous' for r in results)}, "
           f"unmatched={sum(r['status']=='unmatched' for r in results)}; tolerance=0.1 ms on every ICI")
     print(f"Matched seven-click IDcall rows: {[r['idcall_row'] for r in results if r['hit'] and r['candidates']]}")
     represented = {c["coda"] for result in results for c in result["candidates"]}
-    historical_sharp = [row for row in s14 if int(row["date"][:4]) <= 1995 and is_sharp(row["gaps"])]
+    historical_sharp = [row for row in s28v if int(row["date"][:4]) <= 1995 and is_sharp(row["gaps"])]
     missing = []
     for other in historical_sharp:
         if other["coda"] in represented:
@@ -107,21 +107,21 @@ def main():
                 candidates.append((row, max(differences) * 1000))
         missing.append((other, candidates))
     with args.reverse_csv.open("w", newline="") as stream:
-        fields = ["s14_source_row", "s14_coda", "s14_date", "nclicks", "hit",
+        fields = ["s28v_source_row", "s28v_coda", "s28v_date", "nclicks", "hit",
                   "idcall_matches", "idcall_openings", "max_difference_ms"]
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for other, candidates in missing:
-            writer.writerow({"s14_source_row": other["source_row"], "s14_coda": other["coda"],
-                             "s14_date": other["date"], "nclicks": other["nclicks"],
+            writer.writerow({"s28v_source_row": other["source_row"], "s28v_coda": other["coda"],
+                             "s28v_date": other["date"], "nclicks": other["nclicks"],
                              "hit": int(other["nclicks"] >= 7),
                              "idcall_matches": ";".join(row.codanum for row, _ in candidates),
                              "idcall_openings": ";".join("sharp" if row.sharp else "mild" for row, _ in candidates),
                              "max_difference_ms": ";".join(f"{difference:.6f}" for _, difference in candidates)})
     for other, candidates in missing:
-        print(f"S14 sharp {other['coda']} absent from IDcall sharp set; "
+        print(f"S28V sharp {other['coda']} absent from IDcall sharp set; "
               f"IDcall matches={[(row.codanum, 'sharp' if row.sharp else 'mild') for row, _ in candidates]}")
-    print(f"Reverse crosswalk: {len(historical_sharp)} historical S14 sharp rows; "
+    print(f"Reverse crosswalk: {len(historical_sharp)} historical S28V sharp rows; "
           f"missing_from_IDcall_sharp={len(missing)}")
 
 

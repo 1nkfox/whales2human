@@ -485,7 +485,7 @@ python3.11 -I experiments/idcall_w04.py \
 
 Expect **3/9 versus 0.3333 expected**, verdict **underpowered**. The manifest contains every sharp case, outcome, ordered peers and exact expectation, including the one abstention. The [plan](idcall-w04-plan.md) was committed before eligible length outcomes were read.
 
-Download the [S14 workbook](../SOURCES.md#s14-eastern-caribbean-codas) into `$D/vachon`. With `openpyxl==3.1.5`, reproduce the forward and reverse crosswalk:
+Download the [S28V workbook](../SOURCES.md#s28v-caribbean-repertoires) into `$D/vachon`. With `openpyxl==3.1.5`, reproduce the forward and reverse crosswalk:
 
 ```sh
 python3.11 -I experiments/idcall_w04_crosswalk.py \
@@ -495,7 +495,7 @@ python3.11 -I experiments/idcall_w04_crosswalk.py \
   --reverse-csv experiments/idcall-w04-s14-missing.csv
 ```
 
-Expect **10 unique, 0 ambiguous, 0 unmatched** forward matches at 0.1 ms on every ICI, and one previous S14 sharp hit absent from IDcall. The manifests identify the earlier **4/10** versus current **3/9** comparison.
+Expect **10 unique, 0 ambiguous, 0 unmatched** forward matches at 0.1 ms on every ICI, and one previous S28V sharp hit absent from IDcall. The manifests identify the earlier **4/10** versus current **3/9** comparison.
 ## Sixth click
 
 [T-38](../theories/failed/sixth-click.md) tests whether the preceding voice's sixth mark improves a probability forecast for the next voice. See the [plan and later checks](sixth-plan.md). From a clone, set `D` to an external input directory as [above](#start-with-one-file). Acquire the original files manually. [sixth.py](sixth.py) checks their [SHA-256 hashes](inputs.sha256).
