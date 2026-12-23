@@ -10,6 +10,14 @@ going down against coming up                 open  98% (p 0.0005, n 64) | held o
 going down against staying shallow           open 100% (p 0.0005, n 64) | held out  96% (p 0.0100, n 30)
 coming up against staying shallow            open  86% (p 0.0035, n 64) | held out  71% (p 0.2000, n 30)
 
+open, by encounter: 061 99%, 078 100%, 090+091 91%, 103 92%, 106 100%, 133+134 100%; equal weights 97.0%; 6 of 6 above one half, least possible p 0.0156
+  naming one of the three outright: 79.7% right, always the commonest 46.9%; going down or not: 90.6%
+  going down: said going down 25, coming up 1, staying shallow 4; coming up: said going down 1, coming up 16, staying shallow 1; staying shallow: said going down 0, coming up 6, staying shallow 10
+
+held out, by encounter: 085 91%, 097+100 100%, 114 75%, 119 90%; equal weights 89.1%; 4 of 4 above one half, least possible p 0.0625
+  naming one of the three outright: 63.3% right, always the commonest 46.7%; going down or not: 86.7%
+  going down: said going down 10, coming up 2, staying shallow 2; coming up: said going down 0, coming up 3, staying shallow 1; staying shallow: said going down 0, coming up 6, staying shallow 6
+
 Duration of 1+1+3, s, mean over exchanges with two or more of them (codas / exchanges), one tag a day
   061       going down 0.87 (414/5)  coming up 1.10 (112/5)  staying shallow 0.96 (203/6)
   078       going down 0.69 (3/1)  coming up 0.86 (10/2)  staying shallow 0.86 (15/1)

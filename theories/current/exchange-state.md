@@ -10,6 +10,8 @@
 
 **The fast form does not mean a dive.** At the birth of 2023 a group at the surface used it for hours. Whales that keep their depth are fast at the surface and slow while they hang 8 to 25 m below it.
 
+**These numbers are about pairs, and about the present.** The rule is told that two exchanges differ and says which is which. Asked to name one of the three outright, it is right in 80% and only **63%** on the held-out encounters, where the commonest answer alone gives 47%. Asked only whether the whale goes down, it is right in 91% and 87% (53% for always saying no). It hears the whole exchange and says what the whale does during it. It forecasts nothing.
+
 **Not shown:** that a listener uses this, that a coda announces a dive, or that it is about the tagged whale rather than its whole group.
 
 ## Why ask it this way round
@@ -42,6 +44,12 @@ Our own simulation had said that a medium link would be found only 72% of the ti
 | Without all `5R` codas | 93% | 95% |
 | Codas of other whales only | 84% | 98% |
 | First three codas only | 88% | 84% |
+
+**How much the encounters weigh**, after a [recount by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/1895#issuecomment-7981818584), who rebuilt all scores without our programs:
+
+- **The pairs are not independent.** 298 open pairs come from 64 exchanges, 70 held-out pairs from 30. 061 and 090+091 carry 75% of the open score, 085 half of the held-out one.
+- **Every encounter lies above one half**, 6 of 6 open (91 to 100%) and 4 of 4 held out (75 to 100%). With encounters weighted alike the scores are 97% and 89%. But four encounters alone cannot give a p below .06. Do not read p = .004 as four strong confirmations.
+- **Returning whales do not explain it.** Trained without the encounters that share a unit or a named whale, the held-out score stays at 90.5%.
 
 **One sign does most of the work.** The other twelve add little to the duration. **Coming up and staying shallow are not told apart reliably:** only 4 held-out exchanges were on the way up.
 
@@ -113,6 +121,7 @@ With all calls and not one a minute, the duration makes the forecast slightly wo
 ## Limits
 
 - **The preprint may use some of the same tags.** Both draw on the Dominica Sperm Whale Project, so this is no independent confirmation of it.
+- **Nobody can check the order of our work.** The plan and its checksums were kept on our own computer, and the first public commit holds plan and results together.
 - **New days, not new whales.** Some whales wore tags in both sets. All 14 dates have been used before, and [F04](../failed/dive-state.md) had seen a link of coda kind with dive state on them.
 - **It is mostly about deep dives.** A coda lasts 0.50 s on average in the 38 exchanges on the way down below 50 m, and 0.90 s in the 6 above.
 - **Group or wearer?** Codas of the others say as much as its own. In 29 exchanges on the way down a second tag could be lined up, and in 25 that whale was going down too. Too few disagree to separate the two.

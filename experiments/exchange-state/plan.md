@@ -56,6 +56,7 @@ All dates are spent: F04 saw a link of coda kind with dive state on the same dat
 
 ## Added after the score
 
+- "Its wearer is never named" was imprecise. The table names a whale for sw133b, but leaves `Focal` blank in all 157 rows, so no coda is credited to the wearer. The tag stays out. Pointed out by @siriusfreak in review.
 - The programs were rewritten for this folder. The first ones scaled the signs while overwriting them, so that a side row came out as 90.6% instead of 89.8%. The two planned scores are the same in both, and in the recount.
 - The first movement program chose at random when two labels filled 5 s each of a window. The table it made, [situations.csv](situations.csv), was frozen before the score and is the one used. The tie rule is now fixed, and [states-output.txt](states-output.txt) shows the score with 5 to 10 states.
 - The first note reports 73.4% and 61.5% for a medium link. With the corrected scaling it is 72% and 57% ([power.txt](power.txt)), so the third condition was missed as well.

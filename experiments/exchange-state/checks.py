@@ -51,6 +51,16 @@ def main():
     with ProcessPoolExecutor(12) as pool:
         print("\n".join(pool.map(pair, jobs)), flush=True)
 
+    (e, t, y, X), (e2, t2, y2, X2) = P["all codas"]
+    Z = scaled(X, e)
+    for name, V, y, e in (("open", left_out(Z, y, e), y, e), ("held out", scaled(X2, e2) @ rule(Z, y).T, y2, e2)):
+        by = {str(q): ranked(V[e == q], y[e == q], e[e == q]) for q in np.unique(e)}
+        by = {q: s for q, s in by.items() if np.isfinite(s)}
+        said = V.argmax(1)
+        print(f"\n{name}, by encounter: " + ", ".join(f"{q} {s:.0%}" for q, s in by.items()) + f"; equal weights {np.mean(list(by.values())):.1%}; {sum(s > 0.5 for s in by.values())} of {len(by)} above one half, least possible p {0.5 ** len(by):.4f}")
+        print(f"  naming one of the three outright: {np.mean(said == y):.1%} right, always the commonest {np.bincount(y).max() / len(y):.1%}; going down or not: {np.mean((said == 0) == (y == 0)):.1%}")
+        print("  " + "; ".join(f"{NAMES[a]}: said " + ", ".join(f"{NAMES[b]} {np.sum((y == a) & (said == b))}" for b in range(3)) for a in range(3)))
+
     rows = A + B
     print("\nDuration of 1+1+3, s, mean over exchanges with two or more of them (codas / exchanges), one tag a day")
     M = []

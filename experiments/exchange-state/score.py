@@ -63,7 +63,7 @@ def table(folder, encounters, single=True, other=None):
     where = other or where
     rows = []
     for tag in sorted(codas):
-        if tag[2:5] not in encounters or tag == "sw133b":              # the wearer of 133b is never named
+        if tag[2:5] not in encounters or tag == "sw133b":              # no coda of 133b is credited to its wearer (Focal is blank in all 157 rows)
             continue
         for run in exchanges(codas[tag]):
             if run[0][0] >= on[tag][0] + 20 and run[-1][0] <= on[tag][1] - 60:
