@@ -673,7 +673,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#103](https://github.com/DenisSergeevitch/whales2human/pull/103). No discovery changed. The [turn-reversal rule](theories/failed/turn-reversal.md) saved 0.76% against a 2% target. The separate recording had no reversals in three trials.*
 
-*Reviewed 2026-12-23 in [#1918](https://github.com/DenisSergeevitch/whales2human/pull/1918). No discovery changed. The [T-103 state-matched pseudo-issue audit](theories/failed/turn-reversal-placebo.md) matched 77 events but had only seven real reversals, below its frozen support requirement; the real-minus-pseudo cue contrast is descriptive and inconclusive. The progress bar is unchanged.*
+*Reviewed 2026-12-23 by @SeiOkami in [#1918](https://github.com/DenisSergeevitch/whales2human/pull/1918). No discovery changed. The [T-103 state-matched pseudo-issue audit](theories/failed/turn-reversal-placebo.md) matched 77 events but had only seven real reversals, below its frozen support requirement; the real-minus-pseudo cue contrast is descriptive and inconclusive. The progress bar is unchanged.*
 
 *Reviewed 2026-12-20 in [#105](https://github.com/DenisSergeevitch/whales2human/pull/105). No discovery changed. The [entry timing forecast](theories/current/entry-phase.md) lost to a shorter period on development data and to the baseline on all four transfer dates. Both samples fell short of 60 returns.*
 
