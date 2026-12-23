@@ -111,12 +111,20 @@ def pieces(block,mode,audit):
         yield out
 
 
-def hit(a,b,c,d):
+def hit(a,b,c,d,event='cycle'):
+    if event=='end':
+        return a==d
+    if event=='flat':
+        return a==b==c==d
+    if event=='pair':
+        return a==d and b==c and a!=b
+    assert event=='cycle'
+
     return a==d and a!=b and a!=c and b!=c
 
 
-def score(s):
-    return sum(map(hit,s,s[1:],s[2:],s[3:]))
+def score(s,event="cycle"):
+    return sum(hit(*w,event) for w in zip(s,s[1:],s[2:],s[3:]))
 
 
 def key(s):
@@ -124,7 +132,7 @@ def key(s):
 
 
 @lru_cache(maxsize=20000)
-def histogram(start,finish,counts):
+def histogram(start,finish,counts,event="cycle"):
     edges,initial = zip(*counts)
     choices = defaultdict(list)
     for j,(a,b,c) in enumerate(edges):
@@ -138,7 +146,7 @@ def histogram(start,finish,counts):
         for d,j in choices[b,c]:
             if left[j]:
                 after = left[:j]+(left[j]-1,)+left[j+1:]
-                add = int(a>=0 and hit(a,b,c,d))
+                add = int(a>=0 and hit(a,b,c,d,event))
                 for k,n in paths(b,c,d,after):
                     out[k+add] += n
         return tuple(sorted(out.items()))
@@ -157,7 +165,7 @@ def selftest():
     print('exhaustive through length 9 passed')
 
 
-def analyze(blocks,mode,panel,rng=None,drop=None):
+def analyze(blocks,mode,panel,rng=None,drop=None,event="cycle",detail=False):
     audit = Counter()
     # Each piece contributes a probability polynomial in the hit count.
     dist = np.ones(1)
@@ -167,6 +175,7 @@ def analyze(blocks,mode,panel,rng=None,drop=None):
     for k,v in sorted(blocks.items()):
         if drop and any(x[4]==drop for x in v):
             continue
+        details[k[0]]
         audit['blocks'] += 1
         for series in pieces(v,mode,audit):
             audit['strings'] += 1
@@ -176,8 +185,8 @@ def analyze(blocks,mode,panel,rng=None,drop=None):
                     audit['tail'] += len(chunk)
                     continue
                 s,indices = zip(*chunk)
-                h = histogram(*key(s))
-                obs = score(s)
+                h = histogram(*key(s),event)
+                obs = score(s,event)
                 assert obs in h
                 prob = np.array([h.get(i,0)/sum(h.values()) for i in range(max(h)+1)])
                 mu = prob @ np.arange(len(prob))
@@ -196,13 +205,14 @@ def analyze(blocks,mode,panel,rng=None,drop=None):
     tilt = dist * np.exp2(np.arange(len(dist))-float(high))
     power = tilt[tail<=.05].sum()/tilt.sum()
     movable = [r[6]-r[5] for r in details.values() if r[2]>0]
-    if rng is not None:
+    if rng is not None or detail:
         print('audit',panel,audit)
         for d,row in details.items():
             print('date',panel,d,*row,actual-mean-(row[6]-row[5]))
+    if rng is not None:
         print('simulated',panel,(1+sum(draws>=actual))/10000,draws.mean())
     print('score',panel,drop or mode,*totals,actual-mean,len(movable),
-          sum(x>1e-10 for x in movable),tail[int(actual)],dist[-1],power)
+          sum(x>1e-10 for x in movable),tail[int(actual)],dist[-1],power,dist[:int(actual)+1].sum(),min((sum(movable)-m for m in movable),default=0),max((sum(movable)-m for m in movable),default=0))
 
 
 if __name__=='__main__':

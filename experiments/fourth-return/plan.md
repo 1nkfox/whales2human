@@ -146,3 +146,44 @@ repeat omitting file 22 too. Repeat on groups already increasing in
 input row order. Keep the two catalogues separate. Report deletion
 by date, also omit each S02 clan including unclassified (drop whole
 groups containing that clan). No cross-population inference.
+
+## After seeing XYYX · Is the excess just run length?
+
+The secondary XYYX comparison gave 78 vs 65.36 in S19A, 18 vs
+17.77 in May, 10 vs 7.57 on dated remote, 317 vs 290.30 in S05
+and 623 vs 582.83 in S02. XXXX also rose on several panels.
+[Rapid doublets](../../theories/current/doublets.md) concern buzzes,
+[#1741](../../theories/current/count-repeat-transfer.md) count mismatch
+and [#1805](../../theories/current/call-entropy.md) shorter patterns.
+
+A mechanical explanation is available. For each symbol, let D be
+the number of its runs of exactly two, **including edge runs**, P
+the number of identical adjacent pairs, T identical triples and Q
+identical quadruples. Then D = P − 2T + Q by summing over runs.
+P and T are fixed. Every extra Q implies one extra D. An internal
+D yields XYYX whenever the neighbors match by chance.
+
+Within the same pieces compare XYYX to strings with identical first
+and last pairs, identical ordered triple counts, **the same lengths
+of the two edge runs**, and the same number of identical quadruples
+per symbol. This fixes internal doublet counts per symbol. A single
+run piece stays fixed. Count only excess returns still possible under
+these constraints. Use the same exact upper tail, power, movable
+support and date checks on all five timed panels and both catalogues.
+No revised success rule. Check this by independently conditioning on
+the actual multiset of run lengths per symbol. These tests should
+give identical relative weights because allocating lengths >=3
+within each symbol among its internal long runs has constant
+multiplicity given the constraints.
+
+Report separately the direction of the original and conditioned
+XYYX deviation on each panel for 12-call pieces, excluding overlap,
+counts, trimming and S19A roles/ID deletions as in primary (no
+overlap screen or role checks for catalogues). Count role patterns
+of observed S19A XYYX windows by ordered roles, no inference of
+identity. Show deletion of each S05 recording and each undated file.
+Report sensitivity to keeping already increasing ID groups, omitting
+file 22 and each clan. These are descriptive explanations. Several
+outcomes and data cuts are already known. Improve numerical stability
+of the optional power diagnostic by tilting before convolution because
+final tilting underflowed for S02 end matches. No change of primary rule.
