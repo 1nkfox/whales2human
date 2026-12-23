@@ -16,6 +16,12 @@ lost .00062 on later dates and beat just 460/999 rotations. The
 constant did better overall. The [local audit](../../experiments/pause-coverage/audit-notes.md)
 followed those scores.
 
+[Giving every window equal weight](../../experiments/pause-coverage/README.md#how-much-do-small-dates-matter)
+raises the overlap gain to .00392 nat, below the planned .01.
+The six smallest dates supply 15 windows. Without those dates in
+both training and testing, the pooled gain reverses to −.00126.
+The pressure advantage for any listing persists on the main tags.
+
 ## A missing entry need not be the end of the exchange
 
 On 31 March 2015 the 090a table has a 20 s blank after the pause.

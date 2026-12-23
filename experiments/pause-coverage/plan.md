@@ -74,3 +74,10 @@ of test cases, hold the original predictions fixed and score just the
 same seven larger dates. Compare this to the restricted refit. Rebuild
 the 14 date counts from the independent sweep because the main run
 gave 15 rather than 16 cases on the seven small dates. No tuning.
+
+### Count correction after both reconstructions
+
+The above references to seven small dates carried over the reviewer's
+count in error. The rule of at most three windows selects **six**
+dates with 15 windows, leaving **eight** dates with 168 windows.
+Both implementations used the numerical rule throughout.

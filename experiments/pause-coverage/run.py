@@ -1,14 +1,14 @@
 """Archived forecasts, with no scores from the additional transfer test."""
 
-from pathlib import Path
-from collections import Counter
 import sys
+from collections import Counter
+from pathlib import Path
 
 import numpy as np
 from scipy.special import expit, logit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from windows import read, panel, MAIN, EARLY, LATE, S
+from windows import EARLY, LATE, MAIN, S, panel, read
 
 
 def weights(rows):

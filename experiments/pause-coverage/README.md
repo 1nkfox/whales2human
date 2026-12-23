@@ -48,6 +48,50 @@ An apparently useful signal is mostly immediate. A simple warning flags 32 windo
 
 Depth, its recent changes and the shallow indicator (M) beat K on 14/14 held dates and all 999 rotations. The advantage shrank from 0.16937 nat to 0.03691 when trained on earlier dates only (6/7 dates better, resampled range −0.027 to +0.104). It shrank to 0.00921 nat among windows that stayed at least 2 m deep (range −0.134 to +0.148). That last restriction uses future pressure and serves only as a diagnostic. Pressure may reflect both a change in behavior and a change in coverage. No sound cue is established. A decisive follow-up needs continuous matched sound, with the surface intervals annotated independently.
 
+### How much do small dates matter?
+
+[@YevgeniyMovsesov's recount](https://github.com/DenisSergeevitch/whales2human/pull/2044#pullrequestreview-6477992535)
+prompted this [exploratory check](plan.md#2026-12-23--review-check-on-date-weights).
+The **six** dates with at most three windows carry 6/14 of the
+test weight in the original average. They contribute **15/183**
+windows. In date order they are 2014-04-16, 2014-04-24, 2014-04-29,
+2015-04-07,
+2016-04-24 and 2016-05-13, with 3, 3, 1, 2, 3 and 3 windows
+respectively. The largest date, 2015-03-02, supplies 55.
+The first two rows use identical held-out predictions. Only their
+test weights differ. Training always gives equal mass to each
+eligible date. K and M predict any listing. H and J predict both
+roles returning. Positive differences mean lower natural log loss.
+
+| Evaluation | Windows | K | M | K − M | H | J | H − J |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Equal dates | 183 | .627318 | .457952 | +.169367 | .769964 | .769577 | +.000387 |
+| Equal windows | 183 | .594064 | .454462 | +.139603 | .748847 | .744930 | +.003917 |
+| Equal windows, remove largest date and refit | 128 | .604071 | .460738 | +.143333 | .748559 | .742652 | +.005907 |
+| Equal windows, omit small dates at scoring only | 168 | .587115 | .452903 | +.134212 | .755705 | .750035 | +.005670 |
+| Equal windows, remove small dates and refit | 168 | .591665 | .451891 | +.139773 | .632607 | .633865 | −.001258 |
+
+The last two rows test the same 168 windows. Removing small dates
+from training reverses the pooled overlap gain. Giving each of the
+eight remaining dates equal test weight after that refit gives
++.002510. Both training composition and the reporting unit matter.
+Omitting just one test date with fits fixed gives pooled H − J
+from +.002753 to +.005275 and K − M from +.123076 to +.152743.
+
+On all 183 windows J beats 849/999 rotations when pooled, versus
+460/999 by date. Both miss the planned 976 and .01 nat gates.
+The pooled constant for both roles (.670553) still beats J.
+M beats 999/999 rotations either way. The pressure comparison
+holds here but failed on alternate tags. A listing depends on
+coverage and windows from one day can overlap.
+
+The [second calculation](review.py) reconstructs the eligible windows
+by the separate sweep in check.py, checks motion, outcomes and
+overlap, and shares the history columns with run.py. BFGS fits and
+a bracketed root for the overlap coefficient recover all four
+losses under both weightings to eight decimal places on the full
+panel. This checks arithmetic on reused encounters.
+
 ### Can a startup fault mimic an earlier dive?
 
 Yes. The [S06 pressure audit](https://github.com/DenisSergeevitch/whales2human/pull/1927)
@@ -74,7 +118,7 @@ python3 -B -I "$P/startup.py" . "$D" "$D/clall.txt"
 
 ## Replay
 
-The analysis was checked with Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. The code reads only external inputs and the pinned [pressure manifest](../frame-qc/files.tsv). Run from the repository root. Set P to the directory containing this README. The example assumes `experiments/pause-coverage`.
+The analysis was checked with Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. The replay copies the [wear table](../behaviour-labels/deployments.csv) from the main repository checkout with its original S1639B checksum. Pressure files are pinned in the [manifest](../frame-qc/files.tsv). Run from the repository root. Set P to the directory containing this README. The example assumes `experiments/pause-coverage`.
 
 ```bash
 set -eu
@@ -92,6 +136,7 @@ Save `clall.txt` from the Related Files link in the [Marques supplement](https:/
 
 ```bash
 python3 -B -I "$P/run.py" . "$D" "$D/clall.txt"
+python3 -B -I "$P/review.py" . "$D" "$D/clall.txt"
 python3 -B -I "$P/views.py" . "$D" "$D/clall.txt"
 python3 -B -I "$P/check.py" . "$D" "$D/clall.txt"
 python3 -B -I "$P/next.py" . "$D" "$D/clall.txt"
