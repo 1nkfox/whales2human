@@ -42,6 +42,12 @@ def split(name, T):
     print(f"{name:<16}{n[3]:>5} of {n[2]:<4}{n[1]:>6} of {n[0]:<6}{n[7]:>5} of {n[6]:<4}{n[5]:>6} of {n[4]}")
 
 
+def page22(path):
+    """sw16_131a. The page has two hour labels, "0?:00" and 12:00, and the reader took the unclear digit for a 6. It is a 9: half the time scale."""
+    p, half = read(path), lambda q: (q + [12 * 3600, 0]) / [2, 1]
+    return dict(p, trace=[half(q) for q in p["trace"]], marks={k: half(v) for k, v in p["marks"].items()})
+
+
 if __name__ == "__main__":
     svg, depths, pages = sys.argv[2:5]
     T, A = test.tables(svg, depths)[0], s148m(depths)
@@ -53,6 +59,8 @@ if __name__ == "__main__":
     for name, S in ("test", T), ("2016 and 2017", D):
         for move in -120, -60, 0, 60:
             line(f"{name}, slow clicks moved by {move} s", scored(S, move))
+    off, t = tag(page22(f"{pages}/22.svg"), A["sw16_131a"])
+    line(f"2016 and 2017 with page 22 read from 09:00, misfit {off:.1f} m", scored(D | {"sw16_131a": t}))
     print("\nhunt again       regular clicking in the minute    no regular clicking (6 s or less)\n                slow click   none             slow click   none")
     split("test", T)
     split("2016 and 2017", D)

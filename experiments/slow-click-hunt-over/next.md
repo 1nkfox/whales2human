@@ -12,7 +12,7 @@ On the 34 tags already used it did so in 3 of 49 dives, 17.5 expected. Where the
 
 All of [plan.md](plan.md), with these changes.
 
-1. **Whales.** Males with depth, buzzes and seconds of regular clicking for every minute and the times of their own slow clicks. None of the 34 tags used here. Two tags on one known male count as one whale.
+1. **Whales.** Males with depth, buzzes and seconds of regular clicking for every minute and the times of their own slow clicks. None of the 34 tags used here, and not sw16_131a either (left out by our misreading of its page, since looked at). Two tags on one known male count as one whale.
 2. **Alike.** Two moments are alike only if the whale clicks regularly for more than 6 s in the minute of both, or of neither.
 3. **Case.** The first marked moment of a dive in which it clicks for more than 6 s.
 4. **Score.** Every whale counts once: its mean expected outcome minus its mean outcome. The score is the mean over whales.
@@ -38,5 +38,7 @@ More than half of the tags (18 of 34) give no case at all, so males are used up 
 **Six more males are not enough.** sw08_152a, sw09_141a, 142a, 153a, 160a and sw10_150a have depths, buzzes and clicking in [S148M](../../SOURCES.md#s148m-norwegian-minute-records), but no public times of slow clicks. They have between 30 and 164 minutes each on a climb while still clicking. We will not score them alone.
 
 **Six others lack two columns.** pm13_050a, 051a, 056a, 057a, 061a and 061b are males tagged at Kaikōura, New Zealand, in 2013 ([Guerra and others 2017](https://doi.org/10.1016/j.dsr.2017.08.012)). The times and depths of their regular clicks are public in [S429C](../../SOURCES.md#s429c-click-times-of-tagged-sperm-whales). The times of buzzes and slow clicks are not. With both groups there would be twelve males.
+
+**Eight of these twelve are not untouched.** [T-1420](../../theories/failed/caller-ascent.md) has read when the six Kaikōura males, sw09_153a and sw10_150a ascend, though not their slow clicks, buzzes or returns to hunting ([its owner's check](https://github.com/DenisSergeevitch/whales2human/issues/1062#issuecomment-8007609596)). A score on them has to say so.
 
 **Who can help.** Anyone with a tagged male and the times of its own slow clicks. Depth, click and buzz times are enough for the rest, no sound is needed. Please write here before you ask a holder, so that nobody is asked twice.
