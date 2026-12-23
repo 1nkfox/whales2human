@@ -43113,6 +43113,7 @@ by over 100 m in depth, supporting separate tracks. File coverage
 can include time off the animal. Median absolute pressure differences
 at clicks between the two archives range from 0.044 to 0.827 m.
 
+
 ## Buoy pulses
 
 [Plan](buoy-pulses-plan.md) · [T-1619 · Two Gulf buoys](../theories/failed/buoy-pulses.md) · Python 3.14.8 and openpyxl 3.1.5.
@@ -43124,6 +43125,8 @@ python -I experiments/buoy_pulses_check.py ../gulf20.zip
 ```
 
 Across eight later days, mean absolute error was 0.17254 ms from buoy 3, 0.16718 from buoy 4 history and 0.22514 after rotating buoy 3. The second reader uses fractional days and sample counts, starting from adjacent B marks. It recovers 64 targets and both errors to six decimals.
+
+
 
 ## T-735 Restart wait
 
@@ -43145,6 +43148,7 @@ order is cycle, reset, onset and own ending. Strict mean errors round
 to .701, 2.216, 1.993 and .696 s. Direction rows name B's tag.
 Recording pair rows name the omitted pair. Each prints retained cue
 rows, reset wins against cycle and the four mean errors.
+
 
 ## Missing codas
 
@@ -43176,6 +43180,8 @@ Expect 153 finds after the screens and 101 accepted, and without a judge 9.8% fo
 - [judge-3-rule.txt](missed-codas/judge-3-rule.txt) and [judge-3-instructions.txt](missed-codas/judge-3-instructions.txt): rule and instructions, unchanged since before the pictures. Hashes in [judge-3.sha256](missed-codas/judge-3.sha256).
 
 Not repeatable from here: the training of the weights, the planted codas, the pictures the judges saw, and the third judge's checks of loudness against the wearer, long echoes and the authors' detector.
+
+
 ## T-746 Buzz recency
 
 [Plan](buzz-recency-746-plan.md) · [Matching checks](buzz-recency-check.md) · [Report](../theories/failed/buzz-recency-746.md)
@@ -43386,6 +43392,7 @@ P="$D/env/bin/python"; E=experiments/last-minute
 
 About a minute each at most. Expect 0 of 10, 1.5 by luck, `a coda is not the usual last step`. `after.py` was written after the score, `review.py` after @abarsegov's comment.
 
+
 ## Who bends first
 
 [Shared clock bounds](who-bends-first/clock-bounds.md) replay the ten corrected pairs using the printed summary and independent interval checks. Run `python -I experiments/who-bends-first/clock_bounds.py` and `python -I experiments/who-bends-first/clock_bounds_check.py` from the repository root.
@@ -43407,6 +43414,7 @@ P="$D/env/bin/python"; E=experiments/who-bends-first
 ```
 
 About a minute each at most. Expect a median of 4.3 s from `corrected.py` and `the second may follow the departure`. `who_bends_first.py` is the planned scorer, kept unchanged. It gives 7.9 s because of a slipped tag. `corrected.py` and `after.py` were written after the score.
+
 
 ## Same depth
 
@@ -45111,6 +45119,19 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
 [T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
+
+## Sonar wait
+
+[Result](../theories/failed/sonar-wait.md) · [Plan](sonar-wait/plan.md) · [Expected output](sonar-wait/output.txt) · [Planned checks](sonar-wait/checks-output.txt) · [Recount](sonar-wait/recount-output.txt) · [Own coda](sonar-wait/own-call-output.txt) · [Start of sonar](sonar-wait/onset-output.txt) · [After review](sonar-wait/after-review-output.txt) · [Second review](sonar-wait/second-review-output.txt).
+Needs the 22 files named in [inputs.sha256](sonar-wait/inputs.sha256) from the [S06 v2 release](https://data.mendeley.com/datasets/msvscjgtfp/2) in `$D/S06`, with nothing else there, `dswp-2014-2016-retagged-maor-2025.csv` of S19A as `$D/retag.csv` and `clall.txt` of S429C (417 MB) in `$D`. All but the recount check the hashes. Python 3.13, numpy 2.5.5, scipy 1.18.1. About two minutes in all.
+
+```sh
+P="$D/env/bin/python"; E=experiments/sonar-wait
+"$P" $E/sonar_wait.py "$D" --plan
+for f in sonar_wait checks recount own_call onset after_review second_review; do "$P" $E/$f.py "$D"; done
+```
+
+Expect −8 s, p .61, and +3 s, p .44, both `not shown`. `own_call.py` and `onset.py` were written after the score, `after_review.py` after the maintainer's review. It finds 12 of 114 starts on two tags and gives +15 s, p .24, without the 11 that begin on both. `second_review.py` answers a later review: without the shift on 091a or without 106b the answers stay. No step is manual.
 
 ## Neighbour style
 [Finding](../theories/current/neighbour-style.md) · [plan](neighbour-style-plan.md). Needs Python 3.10 or later with NumPy and SciPy, `pacific_coda_data.csv` from
