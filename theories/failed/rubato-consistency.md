@@ -126,3 +126,25 @@ On new encounters, localize both callers independently on synchronized
 tags and an array, bound arrival before B starts, measure both animals'
 preceding movement and evaluate both directions. Keep a single value per
 call in simulated exchanges and measure false alarms under shared drift.
+
+## Related work checked after scoring
+
+On 23 December we checked upstream at `150314c7c` and the open PRs.
+These checks did not change any inclusion, score or decision.
+
+- [T-1816](heard-codas-next-move.md) tested actual tag movement over
+  10 and 60 seconds. The recorded stream ranked 618th among 1,000
+  alignments. Our forecast concerns the length of a call already starting.
+- [#2263](https://github.com/DenisSergeevitch/whales2human/pull/2263)
+  tested a fixed adjustment to the first gap at onset. We predict whole
+  duration with coefficients learned on other dates. One gap can repeat
+  even as total duration changes.
+- [#2307](https://github.com/DenisSergeevitch/whales2human/pull/2307)
+  tests whether two labels might represent one caller.
+  [#2332](https://github.com/DenisSergeevitch/whales2human/pull/2332)
+  finds tempo agreement even in a control where the later series starts
+  before the first interval is available. Its result is sensitive to
+  date weighting. Neither check identifies a listener in our sample.
+
+These analyses reuse Dominica recordings. None independently tests the
+effect of assigning a single simulated duration to each T-34 source line.
