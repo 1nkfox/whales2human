@@ -32,7 +32,7 @@ If a type of call belongs to one thing that a whale does, a listener learns from
 | Going up | 91, 7 tags | **0%** | 75% |
 | Neither | 87, 8 tags | 2% | 76% |
 
-**Whale by whale.** The share of calls made on the way down is higher for 5R1 than for 1+1+3 by 62 to 100 points in each of ATWOOD, JOCASTA, PINCHY, SAM, SOPH, SOURSOP, TBB and TWEAK. With the types of five-minute stretches dealt anew within each tag, p = .00005. FRUIT made 5R1 only on the way down as well (7 calls), but no 1+1+3 while the tag was on.
+**Whale by whale.** Two pairs of these whales wore tags on one day (106a and 106b, 091a and 091b) and may have dived together, as @crimeacs remarked. By dates the difference is above zero on 8 of 8 (exact p = .008). The share of calls made on the way down is higher for 5R1 than for 1+1+3 by 62 to 100 points in each of ATWOOD, JOCASTA, PINCHY, SAM, SOPH, SOURSOP, TBB and TWEAK. With the types of five-minute stretches dealt anew within each tag, p = .00005. FRUIT made 5R1 only on the way down as well (7 calls), but no 1+1+3 while the tag was on.
 
 **It takes a steep dive, and sinking alone is not enough** (`steep.py`). Whales that sink with the nose less than 45 degrees down make 5R1 in 2 of 80 calls. Steeper than 60 degrees it is 190 of 273. Most of the gentle ones are of ATWOOD, who does both: 1+1+3 in 72 of 75 calls while sinking gently, and 5R1 in 42 of 70 on the plunge, in three and in six dives. We looked at this after the count.
 
@@ -75,7 +75,9 @@ In 146 dives deeper than 300 m the wearer makes 5R1 in the first five minutes in
 
 ## Next decisive test
 
-Frozen now, for any new tags of the same clan with types and depth: **at 60 to 250 m the share of 5R1 is higher going down than going up in more whales than not, one-sided p < .05 by sign flips over whales, with at least 6 whales.** It fails if whales going up make 5R1 in more than 10% of their calls. For other clans: some type, not named beforehand, has 80% of its calls on the way down in most whales.
+Frozen for any new tags of the same clan with types and depth. **The share of calls made on the steep way down is higher for 5R1 than for 1+1+3, one-sided p < .05 by sign flips over dates, on at least 6 dates with a whale that has three calls of each.** Beside it, without a vote, the comparison at 60 to 250 m. It fails if whales going up at that depth make 5R1 in more than 10% of their calls, all whales together.
+
+The first version put the vote on the comparison at 60 to 250 m, whale by whale. That was changed on 2026-12-23, before any new tag, when @crimeacs asked how many whales could take part. Here it is 7 of 15 with any call both ways, and 5 with three each way. Such a test would hardly ever reach 6 whales. For other clans: some type, not named beforehand, has 80% of its calls on the way down in most whales.
 
 ## Limits
 
