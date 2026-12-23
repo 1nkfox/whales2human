@@ -28,6 +28,8 @@ python3 -I experiments/rank-spacing/check.py --root .
 python3 -I experiments/rank-spacing/recount.py
 python3 -I experiments/rank-spacing/power.py       # power-output.txt, two minutes on twelve cores
 python3 -I experiments/rank-spacing/power.py --by-season   # second part of power-output.txt, one minute
+python3 -I experiments/rank-spacing/range_fix.py experiments/adeon/corrected            # the right distances, needs the tables of #2272
+python3 -I experiments/rank-spacing/range_fix.py experiments/adeon/corrected --power    # both in range-fix-output.txt, one and two minutes
 python3 -I experiments/rank-spacing/plot.py --root . --out experiments/rank-spacing/spacing.png
 ```
 

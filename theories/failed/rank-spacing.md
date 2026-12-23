@@ -1,6 +1,8 @@
 # T-1954 · Hunting sperm whales are not shown to steer away from close neighbours in a rank
 
-**Active horizontal spacing is not supported on the frozen 1-minute test (`FAIL`).** When a foraging sperm whale had a separated clicking neighbour within `900 m`, its next 1-minute sideways velocity residual — after removing its own prior sideways velocity and the group's pooled past course — shifted by **`−0.036 m/s`** (`95%` station-day bootstrap CI **`−0.133` to `+0.036 m/s`**, two-sided sign-flip **`p = 0.362`**, `n = 377` forecasts across `23` station-days: `11` positive, `12` negative). Pairing the same focal whales with different-day strangers at the same `< 900 m` geometry gave **`+0.010 m/s`** (`SD 0.053`, difference `−0.046 m/s`, `p = 0.383`). Adding neighbour proximity to the forecast slightly *worsened* out-of-sample error (`LODO` precision-weighted MSE `0.61413 → 0.61623`, `−0.34%`, improving only `16/34` days), and the pre-cue sideways velocity already carried the same tiny tilt (`−0.049 m/s` before vs `−0.045 m/s` after relative to group course). **What this excludes is limited.** A sudden push of `0.25 m/s` for a minute, or a steady one of `0.5 m/s`, would lie outside the interval. A sudden push of `0.20` or a steady one of `0.40 m/s` would not ([power.py](../../experiments/rank-spacing/power.py)). These limits hold with one baseline fitted to both seasons. With a baseline for each season the steady push of `0.5 m/s` is not excluded either ([below](#which-baseline-each-number-uses)). Weaker nudges and moves of less than a minute stay open.
+**Not shown, and now with no hint of it.** When a hunting sperm whale had a clicking neighbour within 900 m, it moved sideways away from it by **0.002 m/s in the next minute (`−0.103` to `+0.078`, p = .97)**, on 360 one-minute forecasts of 24 station-days. Its own earlier movement and the course of the group are taken out first. The frozen verdict is `FAIL`: a sudden push of 0.15 m/s or a steady one of 0.30 m/s would lie outside the interval.
+
+**These numbers replace −0.036 m/s (p = .36), published first.** The distances were wrong, partly by our own mistake. [What was wrong](#the-distances-were-wrong). The sections after that one keep the first numbers for the record.
 
 2026-12-23 · planned prediction failed (`FAIL`) · Stage 4 (`LISTENER`) · `@AndreyBobrov` · [#1954](https://github.com/DenisSergeevitch/whales2human/pull/1954) · Parent: [Side by side](../../discoveries/side-by-side.md) (`#1256`), [Group keeps course](../../discoveries/group-keeps-course.md) (`#1522`) · Frozen plan & scorer: [`plan.md`](../../experiments/rank-spacing/plan.md) & [`score.py`](../../experiments/rank-spacing/score.py) committed at [`fb475780d`](https://github.com/AndreyBobrov/whales2human/commit/fb475780d9db38935c14f99c6fd827b2d7f2eb5e) before reading any evaluation speed · Second program by the same agent: [`check.py`](../../experiments/rank-spacing/check.py)
 
@@ -8,7 +10,40 @@
 
 *The author address of the first two commits was corrected on 23 December. Their files and dates are unchanged. The plan names `#1254` for Side by side. It is [#1256](https://github.com/DenisSergeevitch/whales2human/pull/1256).*
 
+## The distances were wrong
+
+*Added on 23 December 2026.* @GusevV1987 [found](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637) and @abarsegov corrected ([#2272](https://github.com/DenisSergeevitch/whales2human/pull/2272)) a fault in the tables we use: the horizontal range of a whale was taken for the straight path and turned into a horizontal range a second time. **We did it once more.** Section 3.1 of our plan reads the column `range` as the straight path. It is the horizontal range. So whales stood too near and moved too slowly here, most of all those high above the lander.
+
+[range_fix.py](../../experiments/rank-spacing/range_fix.py) runs the frozen scorer on the corrected tables with the range as it stands ([output](../../experiments/rank-spacing/range-fix-output.txt)):
+
+| `s_near`, m/s | As published | Our mistake taken out | **Right: theirs too** |
+| --- | ---: | ---: | ---: |
+| **Both seasons** | −0.036 (−0.133 to +0.036), p .36 | −0.024 (−0.121 to +0.051), p .56 | **−0.002 (−0.103 to +0.078), p .97** |
+| 2019–2020 | −0.070, p .08 | −0.052, p .23 | −0.020, p .69 |
+| 2017–2018 | +0.007, p .97 | +0.018, p .90 | +0.030, p .85 |
+| A baseline for each season | −0.049, p .20 | −0.031, p .43 | −0.005, p .90 |
+| Neighbours 15° apart or more | −0.100, p .31 | −0.080, p .38 | −0.067, p .47 |
+| Two minutes ahead | −0.101, p .043 | −0.097, p .069 | −0.073, p .16 |
+| Wide neighbours, 900 to 2,200 m | +0.025, p .68 | +0.054, p .46 | +0.027, p .70 |
+| Forecasts, near ones, days with one | 795, 377, 23 | 769, 365, 24 | 762, 360, 24 |
+
+The verdict is `FAIL` in all three. The one line that had come near .05, two minutes ahead, moves away from it.
+
+**What the interval leaves out now** (200 tries each, station-days drawn anew):
+
+| Planted push away | Shows as | Found | Outside the interval (below −0.103)? |
+| --- | ---: | ---: | --- |
+| Sudden, 0.15 m/s | −0.126 | 52% | Yes |
+| Sudden, 0.20 m/s | −0.162 | 70% | Yes |
+| Sudden, 0.25 m/s | −0.198 | 82% | Yes |
+| Steady, 0.30 m/s | −0.131 | 61% | Yes |
+| Steady, 0.40 m/s | −0.159 | 74% | Yes |
+
+**Two recounts could not see this,** ours and the one by @YevgeniyMovsesov. Both were made from the plan, and the fault is in the plan. With the range as it stands [recount.py](../../experiments/rank-spacing/recount.py) gives −0.0017 too. The numbers of the development season 2018–2019 below come from the same faulty program and are not corrected. No table of it was published.
+
 ## Plain-language summary
+
+*From here on: the first version, with the wrong distances.*
 
 Off the southeastern US continental slope (Blake Escarpment), hunting sperm whales often sweep forward side by side in a wide line, like combine harvesters crossing a field ([Side by side](../../discoveries/side-by-side.md)). The authors of that discovery left one key listener question open: *"A whale can keep its place by ear, but the rank alone does not show that it does... The next test is what happens when a gap between neighbours grows or shrinks."*
 
@@ -90,7 +125,7 @@ All five frozen `PASS` gates failed on the pooled evaluation, while both support
 | `ADEON4` | `−0.0655` (`−0.186` to `+0.003`, `p = 0.10`) | **`−0.0698`** (`−0.192` to `−0.003`, `p = 0.077`) |
 | `ADEON2` | `+0.0398` (`−0.200` to `+0.325`, `p = 0.76`) | **`+0.0066`** (`−0.201` to `+0.285`, `p = 0.97`) |
 
-Bold marks the numbers used elsewhere on this page. The frozen verdict is `FAIL` either way: the pooled interval stays inside `±0.15` and the seasons disagree in sign. With a baseline for each season it is a narrow one. The plan also asks that a planted sudden push of `−0.25 m/s` show as `−0.15` or stronger. The scorer's 12 tries then give `−0.154`, but 200 tries give `−0.149 ± 0.003`, right at that floor. The 2-minute sensitivity moves from `p = 0.043` to `p = 0.030`, still above the frozen `0.025`.
+Bold marks the numbers used elsewhere on this page. *With the right distances this is no longer close: the planted push shows as −0.198.* The frozen verdict is `FAIL` either way: the pooled interval stays inside `±0.15` and the seasons disagree in sign. With a baseline for each season it is a narrow one. The plan also asks that a planted sudden push of `−0.25 m/s` show as `−0.15` or stronger. The scorer's 12 tries then give `−0.154`, but 200 tries give `−0.149 ± 0.003`, right at that floor. The 2-minute sensitivity moves from `p = 0.043` to `p = 0.030`, still above the frozen `0.025`.
 
 ### Distance profile (`M0` residuals)
 
