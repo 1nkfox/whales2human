@@ -35,3 +35,5 @@ The first exploratory output used the wrong shuffle rule and incomplete span joi
 The shuffle starts from opportunities where the partner and own-history candidate words differ, then permutes partner words without preserving that inequality. A shuffled partner word can therefore become equal to the own-history candidate. The shuffle tail is a decoy-alignment comparison, not proof of transfer or evidence that a real partner cue changed the next choice. Physical route progress is also not encoded as timed direction steps. Interpret the positive primary as a qualified annotation-level human control only.
 
 After Draft [#2073](https://github.com/DenisSergeevitch/whales2human/pull/2073), the provisional `[NEW]` title became `[T-2073]`; scientific rules and inputs did not change.
+
+See the [review recount](../theories/failed/spatial-word-transfer.md#timing-and-shuffle-recount-in-review) for the exact replay boundaries and shuffle-cell counts.

@@ -14,6 +14,14 @@ Post hoc sensitivities are disclosed separately: adding target role to shuffle c
 
 The first exploratory script used the wrong shuffle rule and incomplete span joins (2,533 opportunities, +0.06844, 15/16 positive groups); it is invalid. The next, strict alternative gave −0.29199 on 2,533 opportunities (845 scored), but the scorer had incorrectly required move-span endpoints to be word tokens. Some move references begin or end on silence/noise items. After indexing every timed-unit element for span boundaries, the scorer found 3,260 opportunities. A separately written `minidom` recount independently matched the historical primary: 3,260 opportunities, 2,927 scored, 574 shuffle cells, +0.109590, `p=.001`, and all 16 group means. It also matched the post hoc strict sensitivity. Only the corrected historical primary is treated as the planned test.
 
+## Timing and shuffle recount in review
+
+For the historical replay, choose the target's most recent own-history word `b` with `b.start ≥ t.start − 30 s` and `b.end < t.start`. Then choose the partner word `a` with the latest end time satisfying `b.end < a.end < t.start`. The partner word's start can precede `b.end`. In either selection, equal end times favor the later start, then later source order. Test whether the two selected candidate words differ after both have been selected.
+
+First keep the opportunities in group × target role × target move strata with at least five events. Of 3,260 opportunities, 2,927 pass. Bucket only those 2,927 by dialogue × partner-cue move × target move. There are 1,503 occupied buckets, including 574 with at least two events. Shuffle partner words in those 574 buckets and keep the other 929 events fixed in the score. Counting non-singleton buckets before the scoring filter gives 613.
+
+Using `b.end ≥ t.start − 30 s` for the lower 30-second bound reproduces the review recount of 3,265 eligible, 2,936 scored and an equal-group difference of +0.107665. That reading gives 615 non-singleton buckets before the scoring filter and 577 after it. These timing and counting checks were run in review.
+
 ## Limits and next evidence
 
 This reuses HCRC Map Task v2.2, already used by T-1533 and structurally audited in T-2045. It is not an independent human sample or whale replication. Move labels and recent words are controlled, but the corpus does not encode timed physical route direction; shared route progress and instruction content remain plausible explanations. The result is a qualified positive control for this annotation-level statistic, not evidence of lexical accommodation or whale meaning. A stronger human control would need independent dialogues with timed route-step direction, and a shuffle preserving candidate inequality. No discovery changed and the translation progress bar is unchanged.
@@ -29,7 +37,7 @@ python -I experiments/spatial_word_role.py --archive "$MAPTASK_ZIP"
 The first command checks the digest before parsing. The independent standard-library checker used `minidom`, separate from the scorer’s ElementTree reader:
 
 ```sh
-python -I private/check.py "$MAPTASK_ZIP"
+python -I experiments/spatial_word_role_check.py "$MAPTASK_ZIP"
 ```
 
 Expected primary values: 3,260 opportunities, 2,927 scored, 574 shuffle cells, +0.109590, 14/16 positive groups, one-sided shuffle `p = .001`. The checker reports the same values and 16 group means, plus the post hoc sensitivities.
