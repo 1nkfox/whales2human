@@ -1,4 +1,4 @@
-# T-1917 · The previous dive did not beat the five-click forecast
+# W02 / #1917 · Previous-dive memory and the five-click forecast
 
 **The last completed dive was a weaker forecast of the caller’s next long stay than the first five clicks or its earlier descent.** The sound and movement models did not separate here: they got 38 and 39 of 41 cases right. An equal-date comparison favored the sound by 23.3 percentage points over the previous-dive rule, but its exact two-sided sign-flip p was .125. This is inconclusive, exploratory evidence from the same recordings as W02.
 

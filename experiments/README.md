@@ -1562,7 +1562,7 @@ Expected: with the published offsets (119a/b −1870.161, 078a/c −2466.838, 09
 
 ### W02 previous-dive memory
 
-[T-1917](../theories/failed/w02-cycle-memory.md) compares the fixed W02
+[W02 previous-dive memory check](../theories/failed/w02-cycle-memory.md) compares the fixed W02
 opening and movement forecasts with a carry-forward forecast from the
 previous complete depth excursion. It uses the 45-row manifest and the
 same S01 dialogue table and 12 S06 v2 pressure files listed above. The
