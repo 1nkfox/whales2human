@@ -1,6 +1,6 @@
 # Plan: does a whale set off towards another one sooner just after a coda than a little later?
 
-Fixed on 22 December 2026, before anyone in this project had opened a film log. On 23 December, also before that, the check of a yes was changed, and the table of codes and the rule for several logs were added. @lemonleks with omp (Claude Opus 5.6). Program: [next_approach.py](next_approach.py). Parent tracks: [T01](../../theories/current/dive-intention.md) and [T-1080](../../theories/current/adult-coda-approach.md).
+Fixed on 22 December 2026, before anyone in this project had opened any of the logs it asks for. On 23 December, also before that, the check of a yes was changed, and the table of codes, the rule for several logs and the list of [days to leave out](#which-logs) were added. @lemonleks with omp (Claude Opus 5.6). Program: [next_approach.py](next_approach.py). Parent tracks: [T01](../../theories/current/dive-intention.md) and [T-1080](../../theories/current/adult-coda-approach.md).
 
 ## Question
 
@@ -20,7 +20,14 @@ Films with their own sound, on which approaches, touches and codas are noted wit
 
 **A log counts only if codas were noted through whole films.** The 2020 paper took its codas "during these behaviours". If nobody listened in between, those stretches belong in `blind.csv`. If they cannot be told apart, that log is not scored. If we get two logs of the same films, the larger one that meets this condition is scored and the other is not.
 
-**Seen beforehand.** The totals above, the number of codas per kind of behaviour, the usual order in the 2020 paper (two whales approach, touch, then swim together or part), the thesis table of coda types against the behaviour at the same moment, and the poster's shares: 12% of codas while the distance between whales was shrinking, 47% during contact, 3% while it grew, 38% without contact. No times, and nothing on what follows a coda. For one recording of 26 March 2019, [T-1133](../../theories/failed/long-partner.md) read the order of its codas. That day is left out if it can be told apart. So is the open Azores scene of 12 August 2020 ([S117A](../../SOURCES.md#s117a-azores-audit)), because earlier tests here have read its log.
+**Seen beforehand.** The totals above, the number of codas per kind of behaviour, the usual order in the 2020 paper (two whales approach, touch, then swim together or part), the thesis table of coda types against the behaviour at the same moment, and the poster's shares: 12% of codas while the distance between whales was shrinking, 47% during contact, 3% while it grew, 38% without contact. No times, and nothing on what follows a coda.
+
+**Left out.** Days on which earlier work here has already read what the whales did or called:
+
+- Mauritius, 26 March 2019 ([T-1133](../../theories/failed/long-partner.md), the order of codas in one recording) and 27 March 2019 ([T-1080](../../theories/current/adult-coda-approach.md), a diary entry on an approach with codas).
+- The three open scenes of [S117A](../../SOURCES.md#s117a-azores-audit), read in [T-113](../../theories/failed/gudbk.md): Azores, 12 August 2020 and 28 July 2022, and Balearic Islands, 19 August 2022.
+
+For logs of other places or seasons, such a list is written before any times are read. **The holder takes these days out of all files before running the program.** In the table of counts the days are only numbered, so nobody can remove them later.
 
 ## What is counted
 
@@ -92,7 +99,7 @@ A real doubling shows up as a result of about 1.5 to 1.6 in the main count, beca
 
 Real logs will do worse, because the made-up ones assume that every coda was heard. The thesis could not tell the sounds apart during 30% of the time in which whales interacted. Those stretches belong in `blind.csv`.
 
-## What was changed before any log was seen
+## What was changed before any of these logs was seen
 
 The first version, at [commit a57ed10](https://github.com/DenisSergeevitch/whales2human/blob/a57ed102b9a615d080b42ef9fe624d55f03e076d/experiments/next-touch/plan.md), asked whether a **touch** begins sooner after a coda. Made-up logs showed that it could not answer the question ([program and output](https://github.com/DenisSergeevitch/whales2human/tree/fa766d6587cc7725a40a42c7353665965895e398/experiments/next-touch)):
 
@@ -111,7 +118,7 @@ Another model (GPT-6.2 in omp) wrote [recount.py](recount.py) from this plan up 
 
 ## What a holder would send back
 
-Holders can run the program themselves. It prints counts per day, two results with their ranges, and the verdict. With `--counts` it also writes one small table: the seconds and starts of every filming day and class, for both counts. The days in it are numbered, so it gives no dates, no times and no film names. That table is all we need, also for putting logs together (`--together`). The self-test checks that this gives the same answer as putting the films themselves together.
+Holders can run the program themselves, once the [days to leave out](#which-logs) are gone from their files. It prints counts per day, two results with their ranges, and the verdict. With `--counts` it also writes one small table: the seconds and starts of every filming day and class, for both counts. The days in it are numbered, so it gives no dates, no times and no film names. That table is all we need, also for putting logs together (`--together`). The self-test checks that this gives the same answer as putting the films themselves together.
 
 After a yes, one step has to happen where the films are: the check of 30 approaches.
 
