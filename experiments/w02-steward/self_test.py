@@ -28,7 +28,8 @@
    copies of the depth files in WORK_DIR. Also pinned: blind spots (a 10 m/s ramp, deleted lines), a fresh synthetic
    run that only the new condition blocks, and sets of one trip.
 
-Checks marked "regression pin" pin the runner's own new numbers; all others are published.
+Checks marked "regression pin" pin the runner's own new numbers on public data; checks on synthetic data test
+behaviour with numbers of their own; all others reproduce published counts or the reviews' counts.
 
 WORK_DIR must be outside the checkout. Prints PASS or FAIL per check and exits 1 on any FAIL.
 Public data only: the source row numbers it prints are locators into public files.
@@ -472,8 +473,9 @@ def amendment5(work, folders, syn):
     res = R.run(in_files("a1-planted-blank"), allow_spent=True)
     check("a1, the same faults written into a copy of the depth files with 1 s of blank lines on each side, read by the "
           "runner's parser: at 10 Hz the smoothed depth still shows each jump (regression pin); trips with a jump, with "
-          "a gap, flagged; with flagged trips counted against the rule", table(res)[1:2] + table(res)[4:],
-          ((4, 4, 4), ("9/9", "4/9", "WEAKENED")))
+          "a gap, flagged; frozen rule; with flagged trips counted against the rule",
+          table(res)[1:2] + table(res)[:1] + table(res)[4:],
+          ((4, 4, 4), ("9/9", "0/9", "HELD"), ("9/9", "4/9", "WEAKENED")))
     res = R.run(in_files("a1-planted-deleted", delete=True), allow_spent=True)
     check("a1, the same faults with the 1 s of lines on each side deleted instead: the format cannot show a deleted "
           "line (no gap), and the deep and false readings become neighbours, so each jump is counted (regression pin); "
@@ -544,7 +546,7 @@ def amendment5(work, folders, syn):
            [k for k, v in c.items() if not v], counts(R.against(res["events"], res["undetermined"]))["fast"],
            counts(R.against(res["events"], res["undetermined"]))["slower"],
            counts(R.against(res["events"], res["undetermined"]))["verdict"],
-           "not all met: no proposal" in outs["--score"], flag[0] == flag[1] and "6 of 27 trips" in flag[0][0]),
+           "not all met: no proposal" in outs["--score"], len(flag[0]) == len(flag[1]) == 1 and flag[0] == flag[1] and "6 of 27 trips" in flag[0][0]),
           (1, "14/14", "0/12", "HELD", ["HELD with flagged trips counted against the rule"], "12/15", "3/12", "WEAKENED",
            True, True))
 
