@@ -57,6 +57,8 @@ dates = {'sw'+v[5:]: r['date'] for r in read(exp.parent/'tools/encounters.csv')
 parts = [(D(r['TsTo']), r['REC'][6:9]) for r in read(root/'dialogues.csv')
          if r['REC'].startswith('sw061b')]
 blocks = defaultdict(list)
+slots = {}
+valid = defaultdict(list)
 for i, r in enumerate(read(root/'roles.csv'), 2):
     if int(r['Whale']) not in (1, 2):
         continue
@@ -66,7 +68,11 @@ for i, r in enumerate(read(root/'roles.csv'), 2):
         rec += '_'+part
     n = int(r['nClicks'])
     gaps = [D(r['ICI'+str(j)]) for j in range(1, n)] if 3 <= n <= 41 else []
-    blocks['S19A', dates[tag], tag+'_'+rec].append((t, i, symbol(gaps)))
+    s = symbol(gaps)
+    slots[tag, i] = int(r['Whale'])
+    if s is not None:
+        valid[dates[tag], n].append((tag, i, gaps))
+    blocks['S19A', dates[tag], tag+'_'+rec].append((t, i, s))
 
 days = {'CETI22-027': '2022-07-09'}
 for number, day in [(70, 1), (86, 2), (104, 3), (109, 4), (116, 4), (157, 7),
@@ -91,6 +97,8 @@ for name in [*may, *remote]:
         s = symbol([b-a for a,b in zip(clicks,clicks[1:])])
         if name in may and sh.cell_value(j, 0) != len(clicks):
             s = None
+        if name in may:
+            slots[tag, j+1] = int(sh.cell_value(j, 1))
         blocks[key].append((clicks[0], j+1, s))
 
 for i, r in enumerate(read(root/'birth.csv'), 2):
@@ -241,3 +249,76 @@ for k, kind in enumerate(('XYZX', 'XYYX', 'XYYX-matched')):
         total = summary(panel, [r[k] for rows in dates.values() for r in rows])
         if len(delta)>1:
             print('date deletion range', float(total-max(delta)), float(total-min(delta)))
+
+
+# Corrected views. Index by date and count first, then compare all gaps.
+disputed, matches = set(), Counter()
+for same in valid.values():
+    for pos, (tag, i, gaps) in enumerate(same):
+        for other, j, ref in same[:pos]:
+            if tag != other and all(abs(x-y) < D('.002') for x,y in zip(gaps,ref)):
+                pair = tuple(sorted((slots[tag,i], slots[other,j])))
+                matches[pair] += 1
+                if pair == (1,1):
+                    disputed.update([(tag,i), (other,j)])
+print('cross-tag pairs', sorted(matches.items()), 'disputed rows', len(disputed))
+
+
+def frequencies(symbols, length):
+    # Each role contributes a consecutive circular substring to a window.
+    n = len(symbols)
+    counts = Counter((symbols*2)[j:j+length] for j in range(n))
+    return {key: Fraction(count,n) for key,count in counts.items()}
+
+
+def schedule(seq):
+    shapes, roles = zip(*seq)
+    by_role = {r: tuple(x for x,t in seq if t == r) for r in set(roles)}
+    double = hits(shapes)[1]
+    abba = both = 0
+    expected = subset = Fraction()
+    for i in range(len(seq)-3):
+        window = roles[i:i+4]
+        prob = Fraction()
+        factors = {r: frequencies(by_role[r], window.count(r)) for r in set(window)}
+        for x,y in product(range(3), repeat=2):
+            if x == y:
+                continue
+            mass = Fraction(1)
+            for r, table in factors.items():
+                part = tuple(s for s,t in zip((x,y,y,x),window) if t == r)
+                mass *= table.get(part, 0)
+            prob += mass
+        expected += prob
+        if hits(window)[1]:
+            abba += 1
+            both += hits(shapes[i:i+4])[1]
+            subset += prob
+    return len(seq)-3, hits(shapes)[0], double, expected, abba, both, subset
+
+
+for panel in ('S19A', 'S04'):
+    tags = defaultdict(set)
+    for p, day, name in blocks:
+        if p == panel:
+            tags[day].add(name.split('_')[0])
+    for view in (min,max):
+        totals = []
+        breaks = 0
+        for (p, day, name), events in blocks.items():
+            if p != panel or name.split('_')[0] != view(tags[day]):
+                continue
+            if name in ('sw140b_Coda_27','sw143a_Coda_8'):
+                continue
+            tag = name.split('_')[0] if p == 'S19A' else name
+            marked = []
+            for t,i,s in events:
+                if (tag,i) in disputed:
+                    s = None
+                    breaks += 1
+                marked.append((t,i,None if s is None else (s,slots[tag,i])))
+            totals.extend(schedule(seq) for seq in pieces(marked,False))
+        n, cycle, double, mean, abba, both, subset = map(sum,zip(*totals))
+        print('corrected',panel,view.__name__,'breaks',breaks,'pieces',len(totals),
+              'windows',n,'XYZX',cycle,'XYYX',double,'rotation mean',float(mean),
+              'ABBA windows',abba,'hits',both,'rotation mean',float(subset))

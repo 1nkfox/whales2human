@@ -38,9 +38,9 @@ def inputs(root):
         animal = r['IDN'] if role==1 and r['IDN'] not in ('0000','9999') else ''
         by['S19A'][k].append((D(r['TsTo']),i,g,role,animal))
 
-    def add(name,key,i,times,size):
+    def add(name,key,i,times,size,role=0):
         g = [b-a for a,b in zip(times,times[1:])] if len(times)==size else []
-        by[name][key].append((times[0],i,g,0,''))
+        by[name][key].append((times[0],i,g,role,''))
 
     for sh in run_path(str(exp/'may_wearer_join.py'))['load_s04'](root):
         if any(r['focal'] not in (0,1) for r in sh['rows']):
@@ -48,7 +48,7 @@ def inputs(root):
         for r in sh['rows']:
             t = sorted(D(str(float(x))) for x in r['times'])
             if t:
-                add('S04',(sh['date'],sh['stem']),r['line'],t,r['size'])
+                add('S04',(sh['date'],sh['stem']),r['line'],t,r['size'],2-int(r['focal']))
     remote = {'CETI22-027':'2022-07-09'}
     for i,d in zip([70,86,104,109,116,157,184,192,205,221,225,232],[1,2,3,4,4,7,10,10,13,13,13,15]):
         remote[f'CETI23-{i:03d}'] = f'2023-03-{d:02d}'
