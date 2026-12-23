@@ -1736,6 +1736,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1622](https://github.com/DenisSergeevitch/whales2human/pull/1622). No discovery changed. [T-1622](theories/failed/id-peakquality.md) Both directions missed 90% mark precision. Matched counts tied on recovered series.*
 
+*Reviewed 2026-12-23 in [#2299](https://github.com/DenisSergeevitch/whales2human/pull/2299). No discovery changed. [T-2299](theories/failed/id-namejoint.md) Only three peak sets had the required two matches per name and earlier references. Of 69 issued pairs, 68 lacked support and one split the marks incorrectly.*
+
 *Reviewed 2026-12-22 in [#1729](https://github.com/DenisSergeevitch/whales2human/pull/1729). No discovery changed. [T-1729](theories/failed/id-coloration.md) Earlier-only recovery fell to 28/132, below 25%.*
 
 *Reviewed 2026-12-23 in [#1802](https://github.com/DenisSergeevitch/whales2human/pull/1802). No discovery changed. [T-1802](theories/failed/id-tailgate.md) Rejection changed with the calibration animals and failed on later absences.*

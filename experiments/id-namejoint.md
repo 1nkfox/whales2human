@@ -68,3 +68,19 @@ done
 python3 -IB experiments/id_namejoint.py ../inputs "$tmp"
 git diff --exit-code -- experiments/id-namejoint-*.csv
 ```
+
+## Removing the remaining hints
+
+The [two-by-two comparison](id-namefree.md) retained the four true
+mark positions but varied whether names and memberships were given.
+Joint search returned six exact quartets, three errors and eleven
+refusals when neither was given. Grouping by RMS before naming
+returned the same six successes with seven errors.
+
+On [all 257 full seconds](id-namepipeline.md) the four highest peaks
+replaced the supplied positions. Only six quartets had two clean
+matches per name and only three also had both earlier references.
+Joint search issued 69 assignments. Of these, 68 lacked the required
+support and one split the marks incorrectly. Neither method produced
+an exact quartet. These are selected catalogue crops. Unmatched peaks
+may still be genuine clicks.
