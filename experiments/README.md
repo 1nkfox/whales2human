@@ -1282,6 +1282,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1042 · Partner switches and spectrum](voice-context.md)
 
+[T-2239 · Only six files per panel let both train and depth flags vary](id-trackoverlap.md)
+
 [T-1612 · Recovering an earlier timing link from later clicks](id-relink.md)
 
 [T-1195 · Personal rhythms across years](individual-repeat.md)
