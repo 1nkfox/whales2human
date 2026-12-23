@@ -43665,3 +43665,14 @@ null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
 beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
 null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
 `mixed_SG` beats. No manual labeling needed.
+
+## T-2063 · Dive-phase and depth selection at exposure onset
+
+[Report](../theories/failed/onset-selection.md) · [Frozen plan](onset-selection-plan.md). Reuse the staged, hash-checked CC0 S23 CSV. Set `S23` to the pinned source path. The scorer prints counts, tag ranks, tests and intervals; the independent checker reconstructs them in a separate implementation and compares them with the saved scorer JSON.
+
+```sh
+python -I experiments/onset_selection.py --input "$S23" --details > score.json
+python -I experiments/onset_selection_check.py --input "$S23" --score score.json
+```
+
+Expect 31 observable exposure transitions, 2 additional record-start exposures with unobservable transitions, 29 eligible prior windows, 15 same-tag Baseline-matched starts on six tags, 14 unmatched starts, and four matched controls. Depth mean rank shift −0.226270 (exact p .09375, Holm .1875, bootstrap 95% −.371322 to −.036635); phase shift −.117895 (p .09375, Holm .1875, −.233196 to −.027065). Verdict is inconclusive. The checker prints `independent_check: PASS`. No post-onset outcomes are scored and no source rows are published.
