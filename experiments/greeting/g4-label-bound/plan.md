@@ -18,9 +18,9 @@ The score is linear in adjacent-equality indicators. For each adjacent pair of m
 
 Report the finite deterministic lower/upper bound and compare it with zero. If the lower bound is positive, these allowed omissions cannot erase the descriptive G4 excess. If the interval includes or crosses zero, some allowed completion can erase or reverse it; that is possibility, not evidence that such labels are true. No significance claim, biological replication, caller identity, or behavioral interpretation follows. Adjacent transitions are dependent; date is the equal-weight unit, and dates are not established independent whales. All choices are frozen; no threshold search or new held-out sample is planned.
 
-Replay after implementation, from this worktree:
+Replay after implementation, from the project root with `$D` pointing to the external input directory:
 
 ```sh
-python -I experiments/greeting/g4-label-bound/score.py ../private/pacific_coda_data.csv
-python -I experiments/greeting/g4-label-bound/check.py ../private/pacific_coda_data.csv
+python -I experiments/greeting/g4-label-bound/score.py "$D/S02/pacific_coda_data.csv"
+python -I experiments/greeting/g4-label-bound/check.py "$D/S02/pacific_coda_data.csv"
 ```
