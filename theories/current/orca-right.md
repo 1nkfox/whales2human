@@ -1,0 +1,65 @@
+# T-NNNN · Killer whales lie on their right side when they hunt deep
+
+**Salmon-eating killer whales often swim on their side at depth. They do it on the right side.** On 18 tags of 2009 to 2014 the right side holds 71% of the time on a side below 30 m, on 16 of 18 tags. We found this by looking, wrote the prediction down, and opened a table of eleven killer whales tagged in 2020 by another team with other instruments. **There it is 72%, on 6 of 7 whales** (exact one-sided p = .023, limit .025). The deeper, the stronger: below 100 m it is 83 and 84%. We found no report of it.
+
+![Share of the time on the right side by depth, two sets of tags](../../experiments/orca-right/results/side.png)
+
+2026-12-23 · planned prediction held on new recordings, narrowly · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/orca-right/plan.md) in [7e8e7cc](https://github.com/boris-timofeenko/whales2human/commit/7e8e7cceb6c55dda38b34f29c128de25791c32d2), before the roll of 2020 was looked at · [Output](../../experiments/orca-right/results/)
+
+## Why ask
+
+Killer whales that hunt salmon keep a roll of about 90 degrees for long stretches of some deep dives ([Wright and colleagues 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5319153/)). The papers we read give the size of the roll and not its side. Seen from the surface, resident killer whales lunged to the right in 75% of cases when foraging ([Karenina and colleagues 2016](https://doi.org/10.1007/s10071-015-0899-4), abstract only read). Hunting sperm whales go onto their back by the left ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). We came to the question while we checked the rolls of killer whales in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850).
+
+## The prediction and the score
+
+On a side means rolled 45 to 135 degrees either way, read once in 2 s at the peak of jerk, in dives deeper than 30 m. One whale, one voice.
+
+| On the right side, below 30 m | 2009 to 2014, found here | 2020, the vote |
+| --- | ---: | ---: |
+| **Share of the time on a side** | 71% | **72%** |
+| Over half | 16 of 18 tags | **6 of 7 whales** |
+| Exact p | .001, two-sided | **.023, one-sided** |
+| Rolled 60 to 120 degrees | 77%, 14 of 15 | 77%, 6 of 7 |
+
+The seven whales are A113, D21, D26, I107, I129 and I145 of the Northern Residents and L87 of the Southern. The other four were hardly ever on a side. The outlier, I129, has 17 readings.
+
+**By depth.** This was not in the vote and was looked at in both sets afterwards.
+
+| Depth | 2009 to 2014 | 2020 |
+| --- | ---: | ---: |
+| 5 to 30 m | 42%, 6 of 15 | 39%, 2 of 5 |
+| 30 to 60 m | 51%, 8 of 17 | 71%, 4 of 6 |
+| 60 to 100 m | 67%, 14 of 16 | 78%, 5 of 5 |
+| **Below 100 m** | **83%, 15 of 15** | **84%, 6 of 7** |
+
+## Trying to break it
+
+- **A crooked zero of the roll** would lean the same way at every depth. It does not. With the zero set by the upright whale above 30 m, the shares are 75% and 73%. Moved by 10 degrees against us, they are 65% and 65% (p = .004 and .08). Moved by 20 degrees, 58% and 49%. But the upright roll is within 10 degrees of zero on all tags, and within 4 in 2020.
+- **The place of the tag.** The lean of the tag says nothing about the side (18 tags, r = .19, p = .49).
+- **The second program does not confirm the vote.** It gives each dive one voice and takes every whale with a single dive or more: 57% over 8 whales, p = .26. L88 enters there with one dive, I129 with two. With three dives or more a whale it is 72%, 6 of 6 (p = .016), a rule made after the fact. In I107, I145, A113 and D21 most dives go right, in D26 and L87 they are mixed.
+- **One whale left out:** the largest p is .001 for the older tags and .047 for 2020.
+- **Is right really right?** In the older files plus means right side up (`a2pr.m`), so the whale lies on its left. The files of 2020 come from the tools of Cade and colleagues, where plus means right side down (`calcprh.m`). We fixed the sign from that code before the score. If the authors turned it once more, 2020 would say left, and the two sets would contradict each other. That both give 71 to 72% and the same climb with depth speaks for the reading.
+
+## What it may mean
+
+- **It goes with deep hunting.** The bottom is below, the light above. On its right side a whale has the left eye up and the right one down, and turns its jaw and its sound beam by a quarter. Which of these matters, the records cannot tell.
+- **Not all toothed whales do it.** Sperm whales off Dominica are on a side for 45% of the time below 400 m, and as often on the left as on the right (49%, 23 tags).
+- The difference between Southern and Northern Residents of #1850 is about how they roll over, not about how they lie. Here both go right.
+
+**Next decisive test.** Killer whales that eat seals or herring, or live elsewhere. Frozen: the same measure below 30 m, at least 8 whales, one-sided p < .05 for the right. If it fails there, it belongs to salmon hunting in this sea and not to the species. And the authors can settle the sign with one look at a video.
+
+## Limits
+
+- The p of the vote is just under its limit, over seven whales.
+- The older files name no whales. Some of the whales of 2020 may have worn a tag before. The recordings are new, the animals perhaps not all.
+- Both sets are fish-eating residents off British Columbia and Washington.
+- Records of a side in shallow water are few, and there single whales lie far to one side or the other.
+
+## What to preserve
+
+- A bias that grows with depth in two sets rules out most faults of a tag.
+- `case_study_1_data.csv` gives the names of the whales that `case_study_2_data.csv` lacks, by the start of each dive.
+
+## Credit
+
+Tags of 2009 to 2014: **Jennifer B. Tennessen, Marla M. Holt, Brianna M. Wright and colleagues**, [S1850K](../../SOURCES.md#s1850k-killer-whale-tags). Tags of 2020: **Evan Sidrow and colleagues**, [SNNNNP](../../SOURCES.md#snnnnp-killer-whales-of-2020). An AI coding agent wrote the programs and the page under the direction of @boris-timofeenko.

@@ -1,0 +1,19 @@
+# T-NNNN · Which side do killer whales lie on at depth?
+
+[Result](../../theories/current/orca-right.md) · [Plan](plan.md) · [Saved output](results/)
+
+Python 3.11 or newer with NumPy and SciPy, Matplotlib for the figure. Inputs, with checksums in [inputs.sha256](inputs.sha256): the 25 files `oo*prh50.mat` of [S1850K](../../SOURCES.md#s1850k-killer-whale-tags), and `case_study_1_data.csv` and `case_study_2_data.csv` of [SNNNNP](../../SOURCES.md#snnnnp-killer-whales-of-2020). The first two commands run once for each `.mat` file and fill a folder `DIR`. The vote itself needs only the two tables. All others take a minute or less.
+
+```sh
+E=experiments/orca-right
+python3 -I $E/reduce.py oo09_234aprh50.mat DIR/oo09_234aprh50.npz
+python3 -I $E/lean.py oo09_234aprh50.mat DIR/oo09_234aprh50.lean.json
+python3 -I $E/first.py DIR                                                        # where it was found
+python3 -I $E/score.py case_study_2_data.csv case_study_1_data.csv --real         # the vote
+python3 -I $E/check.py case_study_2_data.csv                                      # second program, by dive
+python3 -I $E/attack.py DIR case_study_2_data.csv case_study_1_data.csv           # zero, depth, lean, single whales
+python3 -I $E/sperm.py S06 S06_NEW                                                # sperm whales
+python3 -I $E/figure.py DIR case_study_2_data.csv case_study_1_data.csv side.png
+```
+
+Expect 72% on the right side, 6 of 7 whales, exact one-sided p .0234.
