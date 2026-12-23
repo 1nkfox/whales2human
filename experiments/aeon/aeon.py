@@ -1,7 +1,7 @@
 """Do two findings from the ADEON recorders hold at the recorders of AEON, 2020 to 2024? plan.md
 
     python3 aeon.py index wil/aeon_wil_amar371 WORK      list of files. Then scan.py screen, far.py pick, scan.py detect and far.py track of ../adeon as before
-    python3 aeon.py score tracks.csv pace.csv            tracks.csv from far.py write, pace.csv from pace.py table
+    python3 aeon.py score tracks.csv.gz pace.csv            tracks.csv.gz from far.py write, pace.csv from pace.py table
 
 Whales, bearings, drifts and paces come from the programs of ../adeon without a change. New here: a station-day counts by its number of pairs up to five in the
 score of pace, as in the test off California, and whole weeks are drawn for every interval, because whales may stay for days."""
