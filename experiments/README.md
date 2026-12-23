@@ -889,6 +889,7 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1842 · Weber's law in hunting clicks](hunt-weber/README.md)
 
 [T-1869 · The right side of killer whales at depth](orca-right/README.md)
+
 [T-1862 · Resting before a longer hunt](breath-ahead/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
