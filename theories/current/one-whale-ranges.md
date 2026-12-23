@@ -74,7 +74,7 @@ How much dates and wearers differ was not assumed. The spread whose planted erro
 - **The starting whales in T-548 are anonymous.** Only the wearer and everything on its tags can be left out. One companion may appear under several wearers.
 - **Dates and wearers overlap.** Leaving out all starts linked by a shared date or wearer gives 0.95–3.91 (eight groups) and 0.58–1.05 (nine groups).
 - **T-929 is not tested.** Its range of the same kind, 0.64–0.99, also needs the 2018 worksheets.
-- **Two repairs to the first program.** Its shortcut for leaving out a group, and once its fit, stopped with an error in planted worlds with a wide spread. Both now take safer steps. The shortcut was replaced before any planted world was scored. The other repair changed no line of the main outputs.
+- **Two repairs to the first program.** Its shortcut for leaving out a group, and once its fit, stopped with an error in planted worlds with a wide spread. Both now take safer steps. The shortcut was replaced after a timing run with 40 studies per world and before the 2,000. The other repair changed no line of the main outputs.
 - Nothing here can show whether a whale reacts to another.
 
 ## Next test
