@@ -17,7 +17,7 @@ real = io.open
 
 
 class Lines:
-    """a text file without the lines of exposed tags"""
+    """the table read line by line, as text or bytes, without the lines of exposed tags; read in blocks, as for a hash, it is whole"""
 
     dropped = set()
 
@@ -30,13 +30,15 @@ class Lines:
     def __next__(self):
         while True:
             line = next(self.f)
-            tag = line.split()[-2].strip('"')
+            part = line.split()
+            tag = part[-2].strip(b'"' if isinstance(line, bytes) else '"') if len(part) == 4 else ""
+            tag = tag.decode() if isinstance(tag, bytes) else tag
             if tag not in EXPOSED:
                 return line
             self.dropped.add(tag)
 
     def readline(self):
-        return next(self, "")
+        return next(self, b"" if "b" in self.f.mode else "")
 
     def __enter__(self):
         return self
@@ -45,12 +47,12 @@ class Lines:
         self.f.close()
 
     def __getattr__(self, name):
-        raise AttributeError(f"this program reads clall.txt by .{name}(), which without.py does not cover")
+        return getattr(self.f, name)
 
 
 def open_(file, mode="r", *a, **k):
     f = real(file, mode, *a, **k)
-    return Lines(f) if "b" not in mode and str(file).endswith("clall.txt") else f
+    return Lines(f) if str(file).endswith("clall.txt") else f
 
 
 if __name__ == "__main__":

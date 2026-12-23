@@ -41996,7 +41996,9 @@ for k in good memory strangers; do python $E/recheck.py "$F" $k --plan; done
 for k in good memory "strangers 10" "strangers 180"; do python $E/recheck.py "$F" ${=k}; done   # zsh; in bash write $k
 python $E/without.py --new "$F"
 python $E/without.py experiments/good-hunt/opposite.py "$F"
+python $E/without.py experiments/good-hunt/review.py "$F"
 python $E/without.py experiments/good-hunt/recount.py "$F"
+python $E/subsets.py "$F"   # after the review, a minute
 python $E/without.py experiments/dive-memory/recount.py "$F"
 ```
 

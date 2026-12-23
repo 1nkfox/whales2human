@@ -101,3 +101,28 @@ $ without.py ../dive-memory/recount.py clall.txt
 length  -0.108, random order -0.165, as high in 362 of 2000
 pause   +0.069, random order -0.166, as high in 0 of 2000
 depth   +0.211, random order -0.163, as high in 0 of 2000
+
+After the review by @siriusfreak
+
+$ good-hunt/review.py clall.txt   (as it is)
+  neighbours also cut short    depth of usual clicks  -0.176, one-sided p 0.9968, two-sided 0.006
+  neighbours also cut short    depth of all clicks    -0.114, one-sided p 0.9558, two-sided 0.088
+  neighbours whole hunts only  depth of usual clicks  -0.130, one-sided p 0.9702, two-sided 0.060
+  neighbours whole hunts only  depth of all clicks    -0.065, one-sided p 0.8180, two-sided 0.364
+
+$ without.py good-hunt/review.py clall.txt
+[without.py left out 32 of 32 exposed tags]
+  neighbours also cut short    depth of usual clicks  -0.108, one-sided p 0.8660, two-sided 0.268
+  neighbours also cut short    depth of all clicks    +0.019, one-sided p 0.4136, two-sided 0.827
+  neighbours whole hunts only  depth of usual clicks  -0.148, one-sided p 0.9114, two-sided 0.177
+  neighbours whole hunts only  depth of all clicks    +0.025, one-sided p 0.4098, two-sided 0.820
+
+$ subsets.py clall.txt
+T-1387, opposite sign: 14 of 29 dates are left without the exposed
+  14 dates at random, 1,000 times: two-sided p above .05 in 52%, median p 0.054; as large as .27 in 8%
+  the 16 dates of exposed tags alone -0.215, two-sided p 0.0146
+  exposed minus others, by date -0.087, marks dealt out again p 0.402
+T-1376: 32 of 43 tags are left
+  length  32 tags at random, 500 times: p above .05 in 67%, as large as without the exposed in 8%; exposed minus others +0.189, p 0.170
+  pause   32 tags at random, 500 times: p above .05 in 0%, as large as without the exposed in 100%; exposed minus others -0.040, p 0.779
+  depth   32 tags at random, 500 times: p above .05 in 0%, as large as without the exposed in 100%; exposed minus others -0.332, p 0.030

@@ -64,7 +64,7 @@ That is the larger danger, and this page shows that single whales do drift.
 | Median depth of the hunt | .0002 | +.22 vs -.16 | **.0002** |
 | Length of the hunt | .052 | -.12 vs -.16 | **.27** |
 
-**The near miss for the length is gone.** With the exposed whales it looked like a weak likeness that a larger set might show. Nothing of that is left here. A second program agrees (34 tags, because it also takes two whose only companion was exposed: silence and depth as high in 0 of 2,000, length in 362).
+**The length stays not shown.** Its p of .052 was no near miss either, since the plan asked for .017. A smaller set says little: of random sets of 32 tags 67% give p above .05, 8% as much as here. **Exploratory:** the exposed whales, all from Norway, are less alike in depth from dive to dive than the others (p = .03), in length and silence they are not shown to differ. The review of [#2373](https://github.com/DenisSergeevitch/whales2human/pull/2373) by @siriusfreak pointed to all of this. A second program agrees (34 tags, because it also takes two whose only companion was exposed: silence and depth as high in 0 of 2,000, length in 362).
 
 ## What to do with it
 
