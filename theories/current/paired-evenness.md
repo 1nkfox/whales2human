@@ -69,6 +69,16 @@ counting repeated arrangements, with the original date weights and
 These are dependent rearrangements across potentially different activities.
 Their fraction is descriptive and cannot establish a response.
 
+After scoring, we repeated the [wider timing check suggested in review](https://github.com/DenisSergeevitch/whales2human/pull/2033#issuecomment-7987568960).
+In the [scorer](../../experiments/paired_evenness.py), we kept the 0.5 s
+matching tolerance and shifted both sensor windows from −20 to +20 ticks
+in steps of five (−2 to +2 s). The same 81 cases qualified at all nine
+offsets. The planned timing gave the largest gain over history (0.0328
+effective seconds), still below 0.05. At +2 s the cue increased error
+by 0.0045. It beat the one-step rotation only at −2, 0 and +1 s.
+These overlapping windows show how much the result depends on timing.
+They cannot tell us why the gain peaked at zero.
+
 Of 81 cases, 50 fell in ten depth excursions, 27 slow in eight excursions.
 On those 50 alone the cue beat history (.4737 vs .5081) but lost to
 always adjusting (.4626) and rotating (.4675). Dropping the largest
