@@ -12,7 +12,8 @@ python3 -I $E/new.py SW17 clall.txt S06 S06_NEW --real
 python3 -I $E/new_check.py SW17
 python3 -I $E/attack.py clall.txt S06 bands          # and parts
 python3 -I $E/aim.py SW17 clall.txt S06 S06_NEW
+python3 -I $E/review.py SW17 clall.txt S06 S06_NEW # clocks, after review
 python3 -I $E/slow.py norway SW17                    # and: dominica clall.txt S06
 ```
 
-Expect waves of 1.31% and 0.79% off Dominica and 6.98% off Norway. `bands` is blind to slow turns, see the result page.
+Expect waves of 1.31% and 0.79% off Dominica and 6.98% off the Azores (labelled Norway in the scripts, by mistake). `bands` is blind to slow turns, see the result page.

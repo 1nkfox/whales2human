@@ -559,7 +559,7 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1605 · Wear in common calls](worn-words/README.md)
 
-[T-1793 · Clicks in time with the nodding head](click-stroke/README.md)
+[T-1793 · Hunting click gaps and the phase of the stroke](click-stroke/README.md)
 
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
