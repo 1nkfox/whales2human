@@ -18,9 +18,9 @@ arrival or caller identity; the test concerns table alignment only.
 
 ## Sources, rights, and groups
 
-Use the local, unmodified S148M `opening-inputs/mtab.Rd` (SHA-256
+Use the supplied, unmodified S148M `mtab.Rd` (SHA-256
 `966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb`) and
-S160W `opening-inputs/Supplementary_data.Rdata` (SHA-256
+S160W `Supplementary_data.Rdata` (SHA-256
 `aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8`). Read
 only S148M tag, `Start_UTC`, `nBUZZ`, `Session` and minute depth fields, and
 S160W `ind`, `datetime`, `BUZZ_pres`, `depth_first`, `fitBool_baseline`.
@@ -81,12 +81,13 @@ phase, prey and movement; within-bout controls reduce local nonstationarity
 but cannot remove these common causes. Minute marks do not establish actual
 buzz onset, hearing, response, prey capture, proximity, or causation.
 
-After real Draft clearance, run from the worktree with the supplied Python:
+After real Draft clearance, set `D` to the directory holding the two pinned
+source files outside this checkout. Run from the worktree root with Python
+3.11.9, `rdata==1.0.0`, `numpy==1.26.4`, and `pandas==2.2.3`:
 
-```powershell
-$root = (Resolve-Path ..\..\..\..\..).Path
-& "$root\opening-inputs\env\Scripts\python.exe" -I experiments/paired-feeding-start-alignment/score.py "$root\opening-inputs\mtab.Rd" "$root\opening-inputs\Supplementary_data.Rdata"
-& "$root\opening-inputs\env\Scripts\python.exe" -I experiments/paired-feeding-start-alignment/check.py "$root\opening-inputs\mtab.Rd" "$root\opening-inputs\Supplementary_data.Rdata"
+```sh
+python -I experiments/paired-feeding-start-alignment/score.py "$D/mtab.Rd" "$D/Supplementary_data.Rdata"
+python -I experiments/paired-feeding-start-alignment/check.py "$D/mtab.Rd" "$D/Supplementary_data.Rdata"
 ```
 
 The independent checker will reconstruct eligible rows, bout starts,
