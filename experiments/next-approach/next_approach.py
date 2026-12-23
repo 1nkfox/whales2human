@@ -289,6 +289,15 @@ def self_test():
     made = example()
     assert (length == made[0]).all() and (moving[:, :-1] == (made[2] | made[3])).all()
     assert (approach[:, :-1] == begins(made[2])).all() and (coda[:, :-1] == made[4]).all()
+    # Rows that a decimal comma has split, times that are no numbers, and moves that stop before they start.
+    with tempfile.TemporaryDirectory() as folder:
+        for row in ("f,approach,40,5,55", 'f,approach,"40,5",55', "f,approach,,55", "f,approach,55,40"):
+            pathlib.Path(f"{folder}/moves.csv").write_text(f"film,kind,start_s,stop_s\n{row}\n", encoding="utf-8")
+            try:
+                taken = rows(f"{folder}/moves.csv", "film", "start_s")
+            except SystemExit:
+                continue
+            raise AssertionError(f"taken as {taken}")
     # Logs put together from their counts give the same answer as logs put together film by film.
     logs = []
     with tempfile.TemporaryDirectory() as folder:
@@ -313,7 +322,19 @@ def rows(path, *columns):
         table = csv.DictReader(f)
         if set(columns) - set(table.fieldnames or ()):
             raise SystemExit(f"{path} needs the columns {', '.join(columns)}, separated by commas")
-        return list(table)
+        listed = list(table)
+    for r in listed:
+        try:
+            # Columns in _s are times. A decimal comma, as in 40,5, splits one into two fields and shifts the others.
+            times = {k: float(v or "") for k, v in r.items() if k is None or k.endswith("_s") and (v or k != "stop_s")}
+            fits = all(0 <= x < np.inf for x in times.values())
+        except (TypeError, ValueError):
+            fits = False
+        if not fits:
+            raise SystemExit(f"{path}: times must be numbers such as 95 or 95.4, with a point: {r}")
+        if times.get("stop_s", np.inf) < times.get("start_s", 0):
+            raise SystemExit(f"{path}: this stops before it starts: {r}")
+    return listed
 
 
 def read_log(paths):
