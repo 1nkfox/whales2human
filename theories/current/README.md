@@ -333,6 +333,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-805 · Holding out recording files](file-split.md) | Test whole sessions with animal IDs and type labels fitted on other dates. |
 | [T-828 · Ten reference codas](type-budget.md) | Compare pooling and splitting on new dates at equal recording effort. |
 | [T-833 · Recorder choice](blind-view.md) | Pair simultaneous views without comparing rhythms and annotate endings blind. |
+| [T-834 · Pulse shape across receivers](path-profile.md) | Only one reserved date had ten pairs. Verify missed returns and compare with local loudness on independently tracked whales. |
 | [T-1614 · Do tagged whales share a course?](tagged-course.md) | Inconclusive. Pairs point +0.19 the same way on four dates, +0.28 needed. One tag has a broken compass, and its two possible repairs give +0.25 and +0.49. Settle which sensor is wrong or add three dates with two good compasses. |
 | [T-835 · Current or previous cue](previous-cue.md) | Recordings where the other whale's tempo switches between consecutive calls at least 20 times on several dates, with the wearer's movement and verified callers. |
 | [T-841 · Five-click reference distances](five-distances.md) | Test duration-normalized matching on equally sampled days with known callers. |
