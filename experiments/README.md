@@ -40994,6 +40994,19 @@ Expect 9 and 13 links. Joint phase gives 2 and 5 exact orders. Grid method 0 com
 
 [Result](../theories/failed/content-test.md) · [Plan](content-test-plan.md) · Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment), [S04](../SOURCES.md#s04-may-recordings), [Map Task](../SOURCES.md#s1533m-map-task-dialogues), [ICSI](../SOURCES.md#s1533i-icsi-meetings), [AMI](../SOURCES.md#s1533a-ami-meetings).
 
+### T-1533 longer self-history rival · #2064
+
+[Frozen plan](task-self-history-plan.md) · [group-fold scores](task-self-history-fold-scores.csv) · [analysis](task_self_history.py) · [independent recount](task_self_history_check.py).
+
+With `$MAPTASK_ZIP` set to the pinned private HCRC archive, run:
+
+```sh
+python -I experiments/task_self_history.py --archive "$MAPTASK_ZIP" --folds 16 --bootstrap 100000 --seed 1533084
+python -I experiments/task_self_history_check.py --scores experiments/task-self-history-fold-scores.csv --archive "$MAPTASK_ZIP" --bootstrap 100000 --seed 1533084
+```
+
+Expect 16 participant-group folds and 14,003 directed opportunities. Equal-group squared prediction loss is 0.076132 with B's last two labels, 0.075842 with B's last eight, and 0.075397 with B's last eight plus A's latest heard label. Cue gain is 0.000445 (14/16 groups positive; exact sign-flip *p* = 0.000519; group-bootstrap 95% interval 0.000262 to 0.000628). The checker independently recounts group and event eligibility from the archive without displaying or saving words, then recalculates the aggregate summaries. All Map Task groups are spent, so this remains an exploratory qualification of the human positive control only.
+
 Needs numpy and xlrd. `$D` holds `S19A/s19a.csv`, all 30 May sheets as `S04/*.xls` (both programs stop if any is missing) and the unpacked AMI annotations as `SAMI/ami`. `$P` holds the unpacked `maptask/maptaskv2-2` and `icsi/ICSI`. The program writes a cache, `people.pkl`, and its tables to `$P`. Open only a cache you made yourself.
 
 ```sh
