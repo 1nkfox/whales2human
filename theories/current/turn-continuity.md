@@ -21,7 +21,7 @@ We paired 286 annotated outside coda starts with earlier moments in the same exc
 
 The unscreened fraction was 25/286 at marked starts and 28/286 at earlier anchors. The speed-only rule would suppress 14 of each. Seven of eight flagged call alerts kept the same direction in the aggregate heading step across the guard, one left timing ambiguous. All nominal anchors were distinct. The nominal selection funnel is below. Each excluded row is counted at the first failed screen. Scheduled rows then enter one of the three follow-up exclusions or the paired sample.
 
-| Tag | Focal or disputed | Prefix | Duplicate credit | Competing marks | Excerpt | Sensor history | Spacing | Scheduled | Call follow-up | No anchor | Anchor follow-up | Pairs |
+| Tag | Focal or disputed | Prefix | Duplicate credit | Competing marks | Excerpt | Release / pitch | Spacing | Scheduled | Call follow-up | No anchor | Anchor follow-up | Pairs |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 106a | 50 | 2 | 0 | 27 | 1 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 061b | 407 | 9 | 0 | 432 | 16 | 80 | 141 | 185 | 3 | 17 | 0 | 165 |
@@ -33,7 +33,7 @@ The unscreened fraction was 25/286 at marked starts and 28/286 at earlier anchor
 | 103a | 47 | 11 | 0 | 27 | 10 | 37 | 0 | 2 | 0 | 1 | 0 | 1 |
 | 115b | 7 | 1 | 0 | 11 | 4 | 0 | 8 | 14 | 0 | 2 | 0 | 12 |
 
-On 106a all 55 rows remaining after the focal/disputed screen were excluded: 27 for competing marks, 25 for missing sensor history, two for the click prefix and one for excerpt bounds. On 097a all 29 remaining rows were excluded: 15 for missing sensor history, nine for competing marks, three for excerpt bounds and two for the click prefix. On tags with pairs, zero alerts mean no qualifying ≥10° movement at the corresponding moments.
+All 193 rows in the release / pitch column had finite depth, heading and pitch over the preceding three seconds. On 106a, 15 starts were at or after the 30,625 s cutoff and 10 exceeded 60° in absolute pitch. All 15 exclusions in that column on 097a were due to pitch, as were 80 on 061b, one on 085a, 21 on 090b, 14 on 100b and 37 on 103a. The result does not cover pitch beyond 60°. The column counts the initial screen only. On tags with pairs, zero alerts mean no qualifying ≥10° movement at the corresponding moments.
 
 Plants were added only at earlier anchors below the conventional alert threshold. Across all tags, direction suppressed 25 of 230 detectable same-direction plants. Opposite-direction plants cannot be suppressed by this rule (0 of 223 suppressed), which raises the equal-date retention for the mixed set to 83.3%. The directional suppressions are a subset of the speed suppressions, so the informative comparison is the size of the retention gain (19.9 percentage points at the nominal guard). Continued pre-arrival motion therefore cannot exclude a superposed movement in the same direction. Leaving out one informative date put anchor suppression between 18.6% and 38.6%, and planted retention between 78.0% and 93.6%. Dropping 061b, the largest date, left 30.0% suppression and 78.0% retention.
 
