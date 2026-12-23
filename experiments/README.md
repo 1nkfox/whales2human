@@ -24793,6 +24793,26 @@ Expect 3,413 training and 82 test pairs, corrected losses .105938
 and .105510, and mean DSWP gain −.0000812. Local TSV fields are dive,
 order, target, history, added cue and rotation. Keep a fresh path.
 
+## Opening gap
+
+[T02 · #2178](../theories/failed/opening-gap.md) · [Plan and file list](opening-gap-plan.md).
+OLD holds the [S19A](../SOURCES.md#s19a-retagged-deployment) CSV under its
+[manifest path](wearer-join.sha256). MAY holds the 17 [S04](../SOURCES.md#s04-may-recordings)
+[XLS](inputs.sha256) and [FLAC](may-audio.sha256) pairs under S04. Both
+roots may be the same. Tested with Python 3.14.6, xlrd 2.0.2 and soundfile 0.14.0.
+Keep the log outside the checkout. The first command checks 35 digests.
+
+```sh
+python3 -IB experiments/opening_gap.py "$OLD" "$MAY" --detail > "$MAY/gap.log"
+python3 -IB experiments/opening_gap_check.py "$OLD" "$MAY" "$MAY/gap.log"
+```
+
+Expect 931, 782 and 508 eligible ticks. Target 5 is the outside opening,
+2 is B's next mark. The checker enumerates 4,429, 3,801 and 3,954 matched
+opening pairs and 725, 1,025 and 1,504 B pairs on the primary grid.
+It checks both confusion matrices and scores. The offset and omission
+checks and the post hoc first and no-B rows are in the primary script only.
+
 ## Fixed clock for wearer marks
 
 [T02 / #794](../theories/failed/marked-grid.md) · [plan and follow-ups](marked-grid-plan.md)

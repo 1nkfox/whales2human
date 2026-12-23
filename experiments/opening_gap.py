@@ -168,6 +168,23 @@ def main(old, may):
                 if "--detail" in sys.argv:
                     for r in rows:
                         print("case", *r)
+            if not offset:
+                # After scoring: how much do overlapping windows and the last
+                # wearer coda contribute? Never use these screens for prediction.
+                own = {
+                    s: sorted({x for b, seq, _ in data[s] if b for x in seq})
+                    for s in names
+                }
+                unique = {}
+                outside = []
+                for r in rows:
+                    s, t, _, _, u, *_ = r
+                    unique.setdefault((s, u), r)
+                    if bisect_right(own[s], t - T) == bisect_right(own[s], t - 4 * T):
+                        outside.append(r)
+                for idx in (5, 2):
+                    describe("first " + panel, list(unique.values()), idx)
+                    describe("no-B " + panel, outside, idx)
             for idx in (5, 2):
                 if offset:
                     describe("offset " + panel, rows, idx)
