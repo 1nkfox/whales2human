@@ -38,7 +38,7 @@ All 12 primary calls have a library call within a factor of 1.25. The same holds
 
 Added after scoring, at the maintainer's request in review. The frozen verdict above stays as scored.
 
-In the library, gaps 4–6 total 244–542 ms. Of the 70 intact calls with other openings, 44 are shorter than that, 5 are longer and 21 lie inside. Those 21 have a median distance of .093. **About 24% of random sets of 12 from them are as close as the primary group** (.080). Some of the 21 may be the same call on two tags. With copies matched within 10 ms removed, 18 calls remain, with a median of .100 and 12% of sets.
+In the library, gaps 4–6 total 244–542 ms. Of the 70 intact calls with other openings, 44 are shorter than that, 5 are longer and 21 lie inside. Those 21 have a median distance of .093. **About a quarter of random sets of 12 from them (.247) are as close as the primary group** (.080). Some of the 21 may be the same call on two tags. With copies matched within 10 ms removed, 18 calls remain, with a median of .100 and 12% of sets.
 
 So the primary group is unlike ordinary merges and not clearly separated from intact calls of similar tempo. None of 20,000 sets of ten reached the birth group's .057, but that is one encounter, and four of its ten calls do not fit.
 
@@ -54,7 +54,7 @@ This check was added after scoring. The 24 mild sevens in the three groups have 
 
 ## What this cannot exclude
 
-- **Selective merging.** Random merges chosen to slow smoothly also lie near the library: 157 of 2,000 sets were as close as the primary group, and 7 of 2,000 as close as the birth group. The plan set this comparison aside because intact calls would rarely clear it. An annotator who merged only pairs that sound like one call remains possible.
+- **Selective merging.** Random merges chosen to slow smoothly also lie near the library: 157 of 2,000 sets were as close as the primary group, and 7 of 2,000 as close as the birth group. With five other random starts it is 45 to 139 sets and 1 to 5 ([check](../experiments/discovery-numbers/README.md)). The plan set this comparison aside because intact calls would rarely clear it. An annotator who merged only pairs that sound like one call remains possible.
 - **A rhythm that follows any quick third gap.** This page has no control for it. [#1323](https://github.com/DenisSergeevitch/whales2human/pull/1323) adds one. There the Caribbean difference becomes much weaker once the third gap is matched, and Pacific calls with the same opening do not share the rhythm.
 - **A minority of merges.** With a quarter of rows merged the test would still pass about every second time.
 - **The same whales.** All recordings are Caribbean. Units and individuals may repeat, and one laboratory's conventions may run through the manual tables. This is transfer across dates, not across populations.
