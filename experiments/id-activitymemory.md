@@ -114,3 +114,16 @@ Use the same shell after the primary replay.
 python3 -IB experiments/id_activitymemory_direction.py "$tmp/seconds.csv"
 git diff --exit-code -- experiments/id-activitymemory-direction-*.csv
 ```
+
+## Post hoc accounting by worksheet row
+
+[Row audit](id-rowbridge.md) · [Plan](id-rowbridge-plan.md) originally
+committed as `af821b450` before scoring in the local audit branch.
+
+Only 35/3636 Remote and 104/3658 S04 observations contained marks
+on the same worksheet row at both t−2 and t. The lag increased error
+in this subset. The net benefit came from cases marked at only one
+of the two times. Both comparisons stayed favorable after removing
+shared rows and omitting each date group. These outcome-defined
+contributions provide no evidence for directionality or alternating
+sources. The linked report includes the exact replay command.
