@@ -2,6 +2,35 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+## Mirror-rhythm reply
+
+[T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
+[plan frozen before scoring](mirror-rhythm-plan.md). Save the pinned
+[S01](../SOURCES.md#s01-dominica-dialogues) dialogue CSV and
+[S19A](../SOURCES.md#s19a-retagged-deployment) retagged CSV outside the
+checkout. No packages or manual selections are needed.
+
+```sh
+python3 -I experiments/mirror_rhythm.py --self-test
+python3 -I experiments/mirror_rhythm.py \
+  --dominica "$D/S01/sperm-whale-dialogues.csv" \
+  --retagged "$D/S19A/retag.csv" --details
+python3 -I experiments/mirror_rhythm.py \
+  --dominica "$D/S01/sperm-whale-dialogues.csv" \
+  --retagged "$D/S19A/retag.csv" --strict-history
+```
+
+Expect 201 S01 exchanges and equal-date history/forward/reversed/decoy errors
+`.00100931 / .00308400 / .05965055 / .05598093`, combined mirror contrast
+`−.03962580`. S19A has two eligible exchanges under that lookup, one slightly
+positive and one negative, with mean `−.00134411`, below the frozen transfer
+floor. The published lookup skipped an overlapping immediate predecessor in
+132/201 S01 cases. Literal plan rule 3 leaves 71, with H/F/R/D
+`.00080428 / .00376792 / .05924258 / .05686951`, combined `−.03876200`, and no
+S19A cases. `--gate` prints eligibility without scoring outcomes. `--details`
+prints every source row and decoy set.
+
+
 ## Dive floor
 
 [T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).
