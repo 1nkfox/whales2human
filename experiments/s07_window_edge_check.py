@@ -27,8 +27,11 @@ def fnum(value):
 
 
 def exact_source(root):
-    manifest = Path(__file__).with_name("stereo-caller-label.sha256")
-    for item in manifest.read_text(encoding="utf-8").splitlines():
+    manifest = Path(__file__).with_name("stereo-caller-label.sha256").read_bytes()
+    if hashlib.sha256(manifest).hexdigest() != \
+            "1511145cda657fe198c5b96239d6ff5cba6b3770441ed182686dc362dab8f383":
+        raise ValueError("S07 manifest hash mismatch")
+    for item in manifest.decode("utf-8").splitlines():
         digest, name = item.split(maxsplit=1)
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"changed S07 input: {name}")
@@ -130,11 +133,12 @@ def build_pairs(root, component):
     filt = butter(4, [2000, 45000], fs=RATE, btype="bandpass", output="sos")
     found = []
     for clip, row in mapping:
-        raw = load_audio(root / "S07" / f"{clip}.wav")
+        raw = load_audio(root / "S07" / f"{clip}.wav").astype(np.int32)
         filtered = sosfiltfilt(filt, raw.astype(float), axis=0)
         if abs(len(raw) / RATE - row[4] - 1) > 2 / RATE:
             raise ValueError(f"duration differs for {clip}")
         envelope = np.abs(filtered[:, 0]) + np.abs(filtered[:, 1])
+        magnitude = np.abs(raw)
         kept_marks = []
         for mark in row[3]:
             anchor = round((mark - row[3][0] + 0.5) * RATE)
@@ -145,7 +149,7 @@ def build_pairs(root, component):
             center = lo + int(np.argmax(envelope[lo:hi]))
             if center < WINDOW // 2 or center + WINDOW // 2 > len(filtered):
                 continue
-            if np.max(np.abs(raw[max(0, center - 60):center + 61])) >= 0.999 * 32767:
+            if np.max(magnitude[center - 60:center + 61]) >= 0.999 * 32767:
                 continue
             kept_marks.append((center, float(envelope[center]), mark))
         peaks, _ = find_peaks(envelope, distance=240)
@@ -153,7 +157,7 @@ def build_pairs(root, component):
         for center in peaks:
             if center < 60 or center + 60 > len(filtered):
                 continue
-            if np.max(np.abs(raw[center - 60:center + 61])) >= 0.999 * 32767:
+            if np.max(magnitude[center - 60:center + 61]) >= 0.999 * 32767:
                 continue
             marked_nearby = False
             for other_clip, other_row in mapping:

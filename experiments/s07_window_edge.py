@@ -19,6 +19,7 @@ K_VALUES = (2, 15, 30, 45, 60)
 PADS = ("zero", "reflect")
 SIDES = ("left", "right")
 MANIFEST = Path(__file__).with_name("stereo-caller-label.sha256")
+MANIFEST_SHA256 = "1511145cda657fe198c5b96239d6ff5cba6b3770441ed182686dc362dab8f383"
 
 
 def number(value):
@@ -29,7 +30,10 @@ def number(value):
 
 
 def verify(root):
-    for line in MANIFEST.read_text(encoding="utf-8").splitlines():
+    manifest = MANIFEST.read_bytes()
+    if hashlib.sha256(manifest).hexdigest() != MANIFEST_SHA256:
+        raise ValueError("S07 manifest hash mismatch")
+    for line in manifest.decode("utf-8").splitlines():
         digest, relative = line.split(maxsplit=1)
         path = root / relative
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
@@ -146,6 +150,7 @@ def rebuild_pairs(root, components):
             raise ValueError(f"duration mismatch in clip {clip}")
         filtered = sosfiltfilt(sos, raw.astype(float), axis=0)
         joint = np.abs(filtered[:, 0]) + np.abs(filtered[:, 1])
+        magnitude = np.abs(raw.astype(np.int32))
         marks = []
         for time in row["times"]:
             counts["marked"] += 1
@@ -162,7 +167,7 @@ def rebuild_pairs(root, components):
             if center < 60 or center + 60 > len(filtered):
                 counts["edge"] += 1
                 continue
-            if np.max(np.abs(raw[max(0, center - 60):center + 61])) >= 0.999 * 32767:
+            if np.max(magnitude[center - 60:center + 61]) >= 0.999 * 32767:
                 counts["clipped"] += 1
                 continue
             marks.append((center, float(joint[center]), time))
@@ -171,7 +176,7 @@ def rebuild_pairs(root, components):
         for center in peaks:
             if center < 60 or center + 60 > len(filtered):
                 continue
-            if np.max(np.abs(raw[center - 60:center + 61])) >= 0.999 * 32767:
+            if np.max(magnitude[center - 60:center + 61]) >= 0.999 * 32767:
                 continue
             near_mark = any(
                 abs(center - round((time - other_row["times"][0] + 0.5) * FS)) < 360
