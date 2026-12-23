@@ -29,6 +29,8 @@ T-128's rules were carried over one by one. "At the surface" became "on the patc
 | the same, 30 m | 204 | 5 | 1.7 | 3.00 (0.82 to 7.17) | 0.81, p .010 |
 | Two or more, any kind, 15 m | 389 | | | 0.77 | |
 
+At 30 m the link shows only with three or more callers, against strangers, and its range still includes 1.
+
 "Any kind" is a random sample of all calls, as many as there were move calls. The middle of 100 samples is shown. T-128 took no such sample, it counted every coda. Counting every meerkat call leaves only 7 usable cases, because two others are nearly always calling.
 
 A further 195 cases had fewer than 20 comparison moments and were left out, as in T-128. Keeping most of them gives 1.40 to 1.55.
