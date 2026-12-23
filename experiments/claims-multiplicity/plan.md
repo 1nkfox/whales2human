@@ -94,3 +94,9 @@ Groups of recordings: the seven S01 development dates; the six later dates score
 W01: if R1 already gives E ≈ O in both oceans, the forecast is counting. If dates carry O − E in both, the claim stands as worded. W04: if same-caller peers remove the excess, it is a caller or repertoire marker. Part B: if POS far exceeds every version of E and spreads over independent recordings, multiplicity is not the project's problem.
 
 No whale recording is newly opened. No individual contributor is ranked.
+
+## Notes added after outcomes were seen (2026-12-23)
+
+- **Year of a tag.** This plan reads `REC` as holding a year. It does not. The tag gives the day of the year only, so `readers.py` carries the year of each tag, taken from the date list in `experiments/README.md`.
+- **May 2018 in W04.** The page does not say which sheets were left out. All sheets gave 7/16. Dropping calls with a blank `Focal` gives the published 7/11 and 3/47. [#1449](../from-words/README.md) had reported this before us. Both versions are given.
+- **Added comparisons.** Merging Pacific dates less than four days apart, and ranking by gap three alone, were added after the first run. They are labelled as such.
