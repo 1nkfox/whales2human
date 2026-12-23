@@ -6,7 +6,7 @@ T-2198 · @alitsvin with Codex · [Plan d8c3006df](id-priorcut-plan.md) · [Supp
 prevented errors involved hidden 5561. On those folds the rule stopped
 issuing names entirely, also losing all eight correct assignments to
 enrolled labels. A ninth correct assignment was lost with 5727 hidden.
-The two wrong names on enrolled queries persisted. On unmasked data
+The two wrong names on enrolled queries persisted. On unmasked 2005 data
 all twelve natural absences occurred before calibration was possible.
 
 ## Chronological test
@@ -49,7 +49,11 @@ gates falsely name eight of its twelve clips. No calibration examples
 exist then. Later no new names arrive. Known hits fall from 32 to 31
 of 132 with three wrong under both gates. Total issues fall from 43
 to 42. The ability to reduce errors on natural newcomers remains
-untested after calibration starts.
+untested after calibration starts in 2005.
+
+## Later natural absences
+
+In the [2007 follow-up](id-prioroutside.md), historical calibration retained .80 and all three errors among 13 clips on each channel. Both channels cover the same clips. A fixed .90 abstained throughout. This date has no returning labels to measure the cost in lost correct answers.
 
 ## Method and controls
 
