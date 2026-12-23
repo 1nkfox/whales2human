@@ -29,3 +29,9 @@ hits per cell, each day alone, all clips, clean=1, type 1+1+3 and both
 filters on training and test. Require five points gain over #1802
 overall, positive on both days and in clean and same-type means, and
 improvement over integer distributions overall. No threshold tuning.
+
+2026-12-23 before scoring. Include [#1399](id_pulse.py)'s early
+window starting 1411 samples before each click instead of 88 for
+the refined lag distributions only. Keep both aligned cosine terms
+fixed. Earlier sound can include other clicks. This diagnostic
+cannot separate channel effects such as [#1510](id-response.md).
