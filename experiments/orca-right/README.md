@@ -15,6 +15,7 @@ python3 -I $E/attack.py DIR case_study_2_data.csv case_study_1_data.csv         
 python3 -I $E/start.py DIR                                                        # without the first minutes
 python3 -I $E/when.py DIR foraging_data.csv                                       # catches, and the length of spells
 python3 -I $E/turns.py DIR                                                        # which way the path bends
+python3 -I $E/turn_attack.py DIR                                                  # tilted axes, edges of spells
 python3 -I $E/sperm_turns.py S06 S06_NEW                                          # the same for sperm whales
 python3 -I $E/sperm.py S06 S06_NEW                                                # sperm whales
 python3 -I $E/figure.py DIR case_study_2_data.csv case_study_1_data.csv side.png

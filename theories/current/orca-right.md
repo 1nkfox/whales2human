@@ -50,7 +50,7 @@ Looked at after the score, on the older tags only (`when.py`). The table of the 
 
 So it looks more like the way they search than the way they strike.
 
-## They bend toward the belly
+## On the right side they bend to the left, toward the belly
 
 Looked at after the score, on the older tags only (`turns.py`). While a killer whale lies on its right side, its path bends to the left, seen from above. That is toward its belly.
 
@@ -60,7 +60,7 @@ Looked at after the score, on the older tags only (`turns.py`). While a killer w
 | **On the left side,** belly to the right | +3.5, right on 13 of 16 (p = .0002) | +0.1, right on 14 of 23 |
 | Upright | −0.1, right on 9 of 22 | −0.1, right on 10 of 23 |
 
-From the heading in the files, over single spells of 10 s or more, the right side gives −4.3 on 15 of 15 tags. The left side gives only +0.5 there (7 of 10 tags, p = .20), so that half is less sure. At 4 degrees a second a full circle takes a minute and a half. **So deep hunting killer whales tend to curve to the left, belly inward.** Sperm whales show nothing of the kind, so the program does not make it.
+From the heading in the files, over single spells of 10 s or more, the right side gives −4.3 on 15 of 15 tags. The left side gives only +0.5 there (7 of 10 tags, p = .20). With the axes of the whale tilted by 15 degrees in pitch or roll the right side still gives −3.0 to −5.1. Three seconds and more from the edges of a spell it is −2.7 on 14 of 14 tags, but +0.2 on the left side (`turn_attack.py`). **So the bend is sure on the right side only.** On the left it comes with the rolling itself. At 4 degrees a second a full circle takes a minute and a half. **So deep hunting killer whales tend to curve to the left, belly inward.** Sperm whales show nothing of the kind, so the program does not make it.
 
 ## What it may mean
 
