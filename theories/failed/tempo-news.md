@@ -1,10 +1,10 @@
-# Does a whale take up a change of tempo it has just heard?
+# T-2332 · Does a whale take up a change of tempo it has just heard?
 
 **Not shown.** When one whale's coda is a little faster or slower than expected, the next coda of another whale leans the same way by about a tenth. It leans as much when it began **before the first whale's second click**, when there was no tempo to hear yet. So this agreement does not need listening. The planned rule was met, but narrowly: leaving out any one of four dates makes it inconclusive. Weak following is not excluded.
 
 As a forecast the other whale's coda is worth little here. It lowers the error by 0.8% beyond what both whales did before.
 
-2026-12-23 · exploratory, on reused dates · owner and PR number to be assigned on submission · Claude Code chose the question, wrote both programs and tried to break the result · [Plan before scoring](../../experiments/tempo-news/plan.md) · [Output](../../experiments/tempo-news/output.txt) · [Replay](../../experiments/README.md#tempo-news)
+2026-12-23 · exploratory, on reused dates · @tot1342 · [#2332](https://github.com/DenisSergeevitch/whales2human/pull/2332) · Claude Code chose the question, wrote both programs and tried to break the result · [Plan](../../experiments/tempo-news/plan.md), [committed before scoring](https://github.com/tot1342/whales2human/commit/770df2a37) · [Output](../../experiments/tempo-news/output.txt) · [Replay](../../experiments/README.md#tempo-news)
 
 ## Why this question
 
