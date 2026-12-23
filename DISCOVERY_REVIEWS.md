@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-24 · @kviz781 · [#2465](https://github.com/DenisSergeevitch/whales2human/pull/2465) · No discovery changed and the progress bar is unchanged. [Out-of-sample replication of `T-2463` transit-column faster clicking on ascent (`S299R` + `S744A`)](theories/failed/transit-click-pace-replication.md): **failed** on both zero-overlap, manually audited archives and flipped sign to slower clicking on ascent (`S299R` 12 unseen Norway `BP` tags strict transit `+3.42%`, `p = .763`, all-band `+20.14%`, `p = .015`; `S744A` Azores 2017 `sw17_196a` 20 dives strict transit `+9.17%`, `p = .109`, all-band `+16.59%`, `p = .0001`, 23/25 dives pos). Independent checker agreed to `1.388e-17`. Echolocation kinematics only; no social call involved.
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*

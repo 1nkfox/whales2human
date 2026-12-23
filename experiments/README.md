@@ -14,6 +14,19 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## T-2465 · Out-of-sample replication of transit-column click pace (`S299R` + `S744A`)
+
+[Failed replication](../theories/failed/transit-click-pace-replication.md) · [Plan](transit-click-pace-replication/plan.md) · [Primary scorer](transit-click-pace-replication/score.py) · [Independent checker](transit-click-pace-replication/check.py). Place the pinned [S299R](../SOURCES.md#s299r-regular-search-trains) (`Supplement_data.csv` or `s299r_supplement.csv`) and [S744A](../SOURCES.md#s744a-azores-click-trains) (`sw17_196a_data.mat`) files in `$DATA` outside the checkout. Both scripts verify SHA-256 digests before scoring.
+
+```sh
+python3 -I experiments/transit-click-pace-replication/score.py --self-test
+python3 -I experiments/transit-click-pace-replication/score.py --data-dir "$DATA" --out results.json
+python3 -I experiments/transit-click-pace-replication/check.py --data-dir "$DATA" --primary-json results.json
+```
+
+Expect `S299R` strict transit `+0.0337` (`p = .763`, 12 tags; all-band `+0.1835`, `p = .015`), `S744A` strict transit `+0.0878` (`p = .109`, 20 dives; all-band `+0.1535`, `p = .0001`), and `INDEPENDENT_CHECK PASS` (`max_abs_diff < 1e-9`).
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
