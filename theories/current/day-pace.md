@@ -35,7 +35,7 @@ All of this was looked at after the score.
 - **Not tied to the same hunt.** For the same couples of hunts, the shared one gives +0.45 and +0.28 on the new pairs, the partner's next or last one +0.36 and +0.16.
 - **Few days.** The link is above zero on all four new days. But without any one of three of them p is .051 to .078. If one stranger stands in for a whale in all of its pairs, p is .079 on the new pairs and .028 on the first set.
 - **The Mediterranean day** of 2003 had three tags and sonar trials that week. Without it, +0.46, p = .037.
-- **Clocks.** Two of the new days are timed to the minute, and no shared sound confirms the clock of a third. That can only weaken a link.
+- **Clocks.** Two of the new days are timed to the minute, and no shared sound confirms the clock of a third (24 April 2014). *Added on 23 December:* photographs of both wearers as they dive agree with that clock within 2 s, one dive each ([#2023](https://github.com/DenisSergeevitch/whales2human/pull/2023)). A wrong clock could only weaken a link.
 - **Some clicks stand on the lists of both tags,** mostly in the first minutes of a hunt, which the measure skips. Without the minutes that hold many of them, p is .030 on the new pairs and .059 on the first set.
 - **Inside a shared hunt** the two paces hardly go together from minute to minute, +0.07.
 
