@@ -11,6 +11,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#184](https://github.com/DenisSergeevitch/whales2human/pull/184). The [length split](discoveries/closing-ceiling.md) of the W01 matched rows uses the final annotated length, which is unknown at forecast time: Pacific ≤11-click forecasts give 105/105 vs 89.83 and ≥12-click forecasts 18/24 vs 15.33. Grouped by trigger click, which is known at forecast time, Pacific forecasts at clicks 9–11 give 109/112 vs 95.83 and at click 12 or later 14/17 vs 9.33. The restricted Pacific long-coda estimate is inconclusive. Dominica development rows give 3/3 vs 2.67 at clicks 9–11 and 49/51 vs 30.00 at click 12 or later. Birth rows give 1/2 vs 0.00 and 71/74 vs 42.17. Annotation effects and a regional difference remain open. Launch counts unchanged.*
 
+2026-12-23 · @weals-theater · [#1969](https://github.com/DenisSergeevitch/whales2human/pull/1969) · No discovery changed. [Cross-role agreement was 75% by date and 50% by comparison](theories/current/role-ranks.md). The estimate depends on weighting and 11 of 19 dates have one pair. The matched advantage spans zero.
+
 2026-12-23 · @weals-theater · [#1903](https://github.com/DenisSergeevitch/whales2human/pull/1903) · No discovery changed. [Recorded alignment gave steadier dip on seven of eight Pacific dates](theories/current/northeast-dip.md). The shallow test concerns sensor alignment on killer whales. Only one date qualified at depth.
 
 *Reviewed 2026-12-23 in [#239](https://github.com/DenisSergeevitch/whales2human/pull/239). No discovery changed. The [60 s crossing check](discoveries/t01-deeper-endpoint.md) finds 0 of 37 windows reach 30 m within 60 s (max 27.2 m). Four later reaches are one shared sw061b crossing at +135.0, +114.6, +87.3 and +66.0 s after click five. 32 of the 37 windows are among the screened openings of [#2](theories/current/one-minute-departure.md). The original T01 onset question stays open; [#14](theories/current/paired-descent.md) already scored an onset rule.*
@@ -71,8 +73,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-22 · @Nafarion · [#1828](https://github.com/DenisSergeevitch/whales2human/pull/1828). No discovery changed. [Personal cycle](theories/failed/personal-cycle.md) found no consistent individual advantage. The review audit found no robust gain for updating the period.*
 
 *Reviewed 2026-12-23 in [#1813](https://github.com/DenisSergeevitch/whales2human/pull/1813). No discovery changed and the progress bar is unchanged. [Same company in different clans](theories/failed/same-company.md): the planned vote passed and the claim was withdrawn after checks.*
-
-2026-12-23 · @weals-theater · [#1969](https://github.com/DenisSergeevitch/whales2human/pull/1969) · No discovery changed. [Cross-role agreement was 75% by date and 50% by comparison](theories/current/role-ranks.md). The estimate depends on weighting and 11 of 19 dates have one pair. The matched advantage spans zero.
 
 *Reviewed 2026-12-23 in [#1817](https://github.com/DenisSergeevitch/whales2human/pull/1817). No discovery changed and the progress bar is unchanged. [Jolts of sleeping whales](theories/failed/dreams.md): the planned prediction failed, the reverse is exploratory.*
 
