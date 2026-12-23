@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "bad_date_or_count": 36,
+    "collapsed_repeat": 725,
+    "missing_context": 1408,
+    "rows": 24237,
+    "target_cells": 3706,
+    "valid_vectors": 22068
+  },
+  "score": {
+    "dates": 195,
+    "eligible_cells": 3304,
+    "gain_ci95_year_bootstrap": {
+      "count_only_minus_exact": [
+        0.08383660505829778,
+        0.11372193048201358
+      ],
+      "zero_minus_exact": [
+        0.08565691573942366,
+        0.12027402922645138
+      ]
+    },
+    "gain_over_exact_form": {
+      "count_only_minus_exact": 0.0956929409535856,
+      "zero_minus_exact": 0.08878019068308224
+    },
+    "loss_mae": {
+      "count_only": 0.20543979390394468,
+      "exact_form": 0.10974685295035908,
+      "zero": 0.1985270436334413
+    },
+    "meets_floor": true,
+    "omission": {
+      "clan": {
+        "min_exact_minus_count_gain": 0.09189512952814144,
+        "min_exact_minus_zero_gain": 0.07297760544847354,
+        "n": 7
+      },
+      "date": {
+        "min_exact_minus_count_gain": 0.09404798526920038,
+        "min_exact_minus_zero_gain": 0.08710645974757569,
+        "n": 195
+      },
+      "year": {
+        "min_exact_minus_count_gain": 0.09301424563442366,
+        "min_exact_minus_zero_gain": 0.0844361526288299,
+        "n": 21
+      }
+    },
+    "sign_agreement": {
+      "count_only": 0.7551452784503632,
+      "exact_form": 0.8126513317191283
+    },
+    "target_clans": 7,
+    "years": 21
+  }
+}
