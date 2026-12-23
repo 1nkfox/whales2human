@@ -103,3 +103,44 @@ checks keep equal weight per remaining date. [#1111](../../theories/failed/coda-
 used type prediction. Repeated contexts and unknown assignments can
 also explain a shape forecast. All clocks are annotation times, no
 raw signal calibration. No biological inference from recorder order.
+
+## 2026-12-23 · Challenge after seeing the role result
+
+O beat U and 195/199 swaps on S19A, yet lost to X, last B and most
+swaps in May. Does order help a **single stream** without role assignment?
+This is a different estimand. We have already examined the type and
+timing data in S19A/S04, and know worksheet support in S62R. No use
+of remote outcomes before this amendment. Same primary rule remains.
+
+1. Is the reversal effect carried by repeated use of an input pair?
+   On the fixed primary predictions retain first appearance of each
+   (block, a, b) row pair in onset order. Compare O vs U, X and reversed O.
+   Also report the number of predictions changing by >1e-8 vs reversal.
+   Split original predictions by whether a and b have equal click counts.
+   No retraining or new success rule.
+2. Merge the two retained roles, keeping the same data and screens
+   for each mark, still ignoring third roles. At *every* marked onset
+   forecast that train's y. Require three latest strictly earlier
+   marks, a,b,c within 30 s, valid, all finished strictly before t,
+   c finished >=.1 s before t. Exclude invalid targets only after
+   history selection. X now contains h(c), three onset ages, number
+   of earlier onsets in [t−10,t), t minus c end. U,O,I and reversal
+   add the same terms as above. Compare last observed y(c) too.
+   Precompute S19A-only date-balanced models with the same penalty,
+   no tuning. Report leave-date-and-neighbors-out S19A and unchanged
+   transfer to both S04 and S62R. These are annotation streams, not
+   known dialogues. The role-specific result stands regardless.
+3. S62R: use all 33 Remote/*.xls pinned by paired-opening.sha256,
+   worksheet one all rows, nonblank times in column order, at least
+   two as in [remote shortage](../remote_shortage.py). Use first as
+   onset. Train-validity rule 3–41 clicks and positive gaps applies.
+   Never bridge files. Dates from the [date audit](../remote-shortage-checks.md#L860):
+   CETI22-027 July 9 2022, CETI23-070,086,104,109,116,157,184,192,205,
+   221,225,232 on March 1,2,3,4,4,7,10,10,13,13,13,15 2023 respectively.
+   All other files together are one undated sensitivity group outside
+   training and excluded from date scores. No identity or independence
+   inference. Verify all remote checksums before scoring. Require
+   gains over X,U,wrong order and persistence on average in S19A,
+   both May dates and >=5 documented remote dates with majority and
+   leave-one-date-out gains there. Otherwise retire order transfer or
+   mark inadequate data. No model selection on remote cases.
