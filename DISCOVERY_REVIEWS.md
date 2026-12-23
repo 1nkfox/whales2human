@@ -1,8 +1,9 @@
 # Discovery review history
 
-*Reviewed 2026-12-23 in [#2317](https://github.com/DenisSergeevitch/whales2human/pull/2317) by @SeiOkami. No discovery changed. The [T-1886 endpoint-order follow-up](theories/current/switch-keys.md#onset-versus-completion-order) found 84/641 linked overlap records (18.09% equal-date) whose apparent later participant changes between onset and completion sorting; every reversal is interval containment. This qualifies annotation order only and provides no evidence of a listener response. The progress bar is unchanged.*
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
+
+*Reviewed 2026-12-23 in [#2317](https://github.com/DenisSergeevitch/whales2human/pull/2317) by @SeiOkami. No discovery changed. The [T-1886 endpoint-order follow-up](experiments/onset-completion-overlap.md) is post hoc and finds annotation order sensitivity; every endpoint reversal is, by definition, strict containment. This identity provides no evidence of a listener response. The progress bar is unchanged.*
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 

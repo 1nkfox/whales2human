@@ -1,6 +1,6 @@
 # Do overlapping codas change apparent exchange order when sorted by completion?
 
-Owner: `@SeiOkami`. Researcher: slot 20. Exploratory annotation-order audit; no biological response claim.
+Owner: `@SeiOkami`. Exploratory annotation-order audit; no biological response claim.
 
 ## Question and contrast
 
@@ -14,7 +14,7 @@ The strongest rival is interval geometry: a longer coda that starts first can co
 
 Use only `../private/retag.csv`, the staged S19A Assayag, Gero, Paradise and Diamant / Dominica Sperm Whale Project retagged table. SHA-256: `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856` (2,258,170 bytes); source revision `aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93`. The repository LICENSE is Apache-2.0, while its README names MIT; SOURCES.md identifies no separate dataset license and instructs “Link only.” Do not treat either repository term as a grant for the table, and do not redistribute source rows. The table and its fields have been examined in prior work; encounters are reused and this is not independent replication. No source rows will be published. The distinct S01 dialogue extract is not used.
 
-Relevant prior work: T-1886 (#1886); #2049, #2089, #1909, #2088 and #2087 as listed in the run brief. No external files or new observations are requested. The staged schema has 340 `overlap_pair` links and 316 `reverse_overlap_pair` links across 17 and 16 raw date strings respectively (before validation); Hebrew and English spellings of dates occur. These are structure/coverage counts only, not outcome results.
+Relevant prior work: T-1886 (#1886), #2049, #2089, #1909, #2088 and #2087. No external files or new observations are requested. The staged schema has 340 `overlap_pair` links and 316 `reverse_overlap_pair` links across 17 and 16 raw date strings respectively (before validation); Hebrew and English spellings of dates occur. These are structure/coverage counts only, not outcome results.
 
 ## Eligibility and clocks
 
