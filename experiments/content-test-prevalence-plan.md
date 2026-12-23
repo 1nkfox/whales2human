@@ -27,8 +27,12 @@ If the prevalence-only speaking share reaches 80%, prevalence alone can pass the
 From this worktree, with the already existing project environment/dependencies and paths set explicitly:
 
 ```powershell
-python -I experiments\content_test_prevalence.py baseline --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --draws 200 --seed 20261222 --turns 99 --block 8 --labels 10 --penalty 1
-python -I experiments\content_test_prevalence.py prevalence --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --draws 200 --permutations 99 --seed 20261222 --prevalence-seed 20261223 --turns 99 --block 8 --labels 10 --penalty 1
+python -I experiments\content_test_prevalence.py baseline --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --out "../private/baseline.csv"
+python -I experiments\content_test_prevalence.py prevalence --map-root "$P\maptaskv2-2\Data\timed-units" --s19a "$D\retag.csv" --out "../private/prevalence.csv"
 ```
 
-The planned implementation is not yet written. No new outcomes have been scored; the first post-Draft step is only the stop-gate baseline reconstruction. Source checksums and this plan are the prescore pins.
+The baseline command must pass the frozen stop gate before the prevalence command is run. NumPy randomness is fixed inside the script; dependencies are NumPy 2.5.5 and the bundled `content_data.py` / `content_test.py` routines at the plan commit. Source checksums and this plan are the prescore pins. The detailed replay output is aggregate only.
+
+## Revision before scoring (23 December 2026)
+
+Added `experiments/content_test_prevalence.py`, a wrapper around the frozen T-1533 sampling and test functions. The implementation verifies that the 8 confirmation group IDs and the 14-date/897-pair S19A sample shape match before scoring. It writes only aggregate CSVs outside the public tree. Prevalence permutations use the exact same sample on both sides of the comparison, preserve each side's word-label histogram per recording, and refit the frozen score after permutation. This is a prescore clarification/implementation record; no result was inspected.
