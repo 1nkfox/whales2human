@@ -4,7 +4,7 @@
 · [Plan](../../experiments/paired-speed-change-plan.md) · [Replay](../../experiments/README.md#paired-speed-change)
 
 **Retire this forecast.** On 102 calls, holding B's downward speed
-steady gave the lowest mean absolute error, **.058320 m/s**. Copying
+steady gave the lowest planned mean absolute error, **.058320 m/s**. Copying
 a quarter of A's change only after a shorter call cost **.060584**.
 Copying an eighth every time cost **.060183**. The rule failed both
 [precommitted comparisons](https://github.com/loglapa/whales2human/commit/6d68e32a0e74313d13c3b033dc20476886290d48).
@@ -44,12 +44,20 @@ apart per B chain together. Errors below are in m/s.
 | Apr 1 · 091a/b | 39 / 13 | 15 | 18 / 21 | .073448 | .073141 | .078066 |
 | Equal dates | 102 / 49 | 39 | 49 / 53 | .060183 | .060584 | .058320 |
 
-Four calls carry a third of the weight. Omitting March 19 lets the cue
-beat B alone, but history still wins. Gains vs history after dropping
+Four calls carry a third of the weight. Without March 19, B alone
+loses (.07802 vs .07512 history and .07557 cue). Always copying
+a quarter does best of these four forecasts (.07331). Gains vs history after dropping
 each date in order were −.000453, +.000004 and −.000755. Six of eight
-date sign patterns reached or exceeded the observed gain. Dates may
-share animals. Always copying a quarter cost .062767, matching speed
+date sign patterns reached or exceeded the observed gain. Three of eight were at least as negative. Always copying a quarter cost .062767, matching speed
 on shorter calls .068344 and rotating labels .063666.
+
+FORK appears in 63 calls, eight as A and 55 as B, including 53
+with PINCHY as A. Excluding FORK leaves only TBB and SAM on April 1.
+The cue then beats history and B alone but loses to always copying
+a quarter (.06960). One date fails the support rule. Pooling all 102
+calls gives .07083 for the cue and .06956 for history. This is another
+outcome on the same 123 links used in #2027, #2033, #2072, #2079
+and #2091. The outcomes share observations.
 
 ## Could the dive explain it?
 
@@ -58,8 +66,13 @@ on shorter calls .068344 and rotating labels .063666.
   five seconds. The cue lost .065908 vs .065727 history on these two
   dates. Always copying a quarter won there (.064371). Phase overlap
   does not balance class sizes. Pressure faults can split dives.
-  Dropping the largest run (091a tick 150373) left .065953 vs .065245.
-* B's mean speed just before its first mark was .450 m/s. Predicting
+  Dropping the largest run (091a tick 150373) from all 102 calls
+  left 86 calls with errors .065953 vs .065245. Restricting that
+  omission to the 63 assigned calls leaves 47 (.072901 vs .072397).
+* The [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2096#pullrequestreview-6479344708)
+  found pre-mark B speeds of .005, .177 and 1.168 m/s in date order.
+  Averaging bursts within date and then dates gives .450 m/s, compared
+  with .594 across individual calls. Predicting
   one window earlier saved .000278 vs history, but its target includes
   the call. Hiding later pressure samples preserved forecasts.
 * Equal calls within date lost .060154 vs .058089. Keeping just the
@@ -71,6 +84,12 @@ on shorter calls .068344 and rotating labels .063666.
   and cost .060542. Tightening clocks to .1 s changed no scores.
   Membership and bursts held throughout.
 
+The recount also found that extending B’s own recent change by a
+quarter gave .0520 m/s mean absolute error. This post hoc comparison
+points to ongoing motion or a shared dive phase as plausible explanations
+for the apparent value of A’s change. The test cannot establish whether
+B heard or responded to A.
+
 ## Coverage and verification
 
 The [release screen](../../experiments/paired-speed-change-archive.md)
@@ -79,15 +98,25 @@ via Assayag et al. [S19A](../../SOURCES.md#s19a-retagged-deployment)
 and Jacobs et al. [S06 v2](../../SOURCES.md#s06-depth-and-posture).
 All views including S01 grouped by date. Prior pressure directions and
 classes from [#2091](https://github.com/DenisSergeevitch/whales2human/pull/2091)
-known. No training or holdout. Of 245 clock-compatible links, 107 failed
+known. No training or holdout. We checked ambiguity first, then roles, competing wearer matches
+and click counts, in that order. Of 245 clock-compatible links, 107 failed
 roles, four had competing wearer matches and 11 had other click counts.
 Of 123 left, 21 lacked a qualifying predecessor. No missing histories
 or outcomes. Two dates had at least five per class.
 
-The first implementation inherited a .01 candidate threshold and
+**Implementation note, 2026-12-23.** The first implementation inherited a .01 candidate threshold and
 repeated the B comparison in place of always copying. Both were beyond
 the retirement check. Restoring the frozen .005 and always-copy test,
 adding boundary checks and rerunning gave byte-identical output.
+The following reconstructs the two changes from this account. The first
+committed scorer already includes them. Git history cannot verify the
+earlier local version or the timing of the first score.
+
+```diff
+- gain >= .01 and cue < min(b, level, rotation)
++ gain >= .005 and cue < min(always, level, rotation)
+```
+
 No change to the plan. Separate CSV matching, sorted medians and
 standard-library regression reproduced all current and previous links,
 flags, bursts, speeds a, b, y and six errors per case within 1e−13 for

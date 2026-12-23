@@ -1834,7 +1834,7 @@ For a new entry use the date, owner, linked PR number, experiment ID, linked sou
 
 ## S2096A Paired sound and pressure screen
 
-DataCite metadata and Zaffina et al. [S600Z](#s600z-dominica-movement) public release notes, 23 December 2026. [Credits, links and replay](experiments/paired-speed-change-archive.md). Availability only. No recordings copied.
+DataCite metadata and Zaffina et al. [S600Z](#s600z-dominica-movement) public release notes, 23 December 2026. [Credits, links and replay](experiments/paired-speed-change-archive.md). Availability only. No recordings copied. [DataCite releases its metadata file under CC0](https://datacite.org/blog/building-communities/). Credit the Dominica Sperm Whale Project, Project CETI and the analysis team listed in S600Z. The metadata terms do not cover the recordings.
 
 ## Which recordings overlap
 
