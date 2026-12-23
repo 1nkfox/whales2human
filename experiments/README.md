@@ -101,6 +101,18 @@ earlier). The final attribution check retains 18 dives (142.58, 140.99,
 141.25 m). The second script prints comparisons, dives and differing classes
 by group (15 13 2, 1 1 0, 5 5 0). No manual event selection.
 
+## T-1904 · Is there a pitch peak at an empty beat in Azores sonar?
+
+[Result and input versions](../theories/current/azores-beat.md) · [Plan](azores-beat/plan.md) · [Analysis](azores-beat/run.py) · [Check](azores-beat/check.py)
+
+Pitch peaked in 1 of 4 Azores double intervals versus 3 controls, opposite to 18 versus 14 in 54 Dominica pairs. One independent encounter falls short of the six required and lacks three-axis acceleration. See the report for inputs and expected counts.
+
+```sh
+python3 -IB experiments/azores-beat/run.py "$D" "$D/S-AZORES-ECHO"
+python3 -IB experiments/azores-beat/check.py "$D" "$D/S-AZORES-ECHO"
+python3 -IB experiments/azores-beat/extra.py "$D/S-AZORES-ECHO"
+```
+
 ## T-1712 Vertical course
 
 [Report](../theories/current/course-error.md) · [Plan](course-error/plan.md).
