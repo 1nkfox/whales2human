@@ -12495,6 +12495,12 @@ python3 -IB experiments/opening-credit/check.py "$D" "$D/credit.log"
 Expect 860 returns in 98,058 places, 14 matches and 9 with the higher
 opening count at the return. G, P, J and K give +.045874, +.037110,
 +.003900 and −.001875 nats. The refit drops March 2 (482 returns).
+For that refit, look for `post unmute` (+.024113, eight dates) and the two
+`post actual C` totals (+42.90 and −31.28). For the additional review
+comparison only, in `window` replace `cut - clicks[idx[-1] - 1]` with
+`t - clicks[idx[-1] - 1]` in a scratch copy. Rerun the first command
+with a separate log. Only the shortened window changes. Expect earlyJ
++.005553 and earlyK −.005737 in the 860-return row.
 The independent reader checks the matched lines and all nine log
 probabilities per return in both runs within .00001. Lines beginning
 with `post` are separate diagnostics outside that solver check.

@@ -50,8 +50,16 @@ Without March 2 it was 14.9%.
 Of 860 returns, 229 had an outside opening in the previous second,
 167 had a second click and 62 had an opening with three clicks already
 marked. The last condition reduced coverage and changed which calls qualified.
-The lead check holds state and eligibility fixed. It cuts recent cues
-early without testing a live detector.
+The lead check holds state and eligibility fixed. At comparison time t,
+the last usable click must precede t−0.2 s. We measure recency from
+that cutoff to the last click, capped at one second (one if absent).
+Presence covers [t−1 s, t−0.2 s). The check still uses the original
+state and cannot establish how a live detector would perform.
+
+In a [review check](https://github.com/DenisSergeevitch/whales2human/pull/2170#pullrequestreview-6485595077)
+on all 860 returns, measuring recency from t instead gave +.005553 for
+openings and −.005737 for second clicks. Only the recency feature changed.
+We kept the same cutoff for available clicks and refit each fold.
 
 ## How many direct contrasts?
 
@@ -100,14 +108,19 @@ cannot establish independent replication.
 [Recorded after the primary score](../../experiments/opening-credit/challenge.md).
 Keeping only nonwearer clicks in the added stream gave +.031243 over state
 and a further +.004005 from the opening. The wearer's own earlier clicks
-alone cannot explain the small increment.
+alone cannot explain the small increment. Excluding March 2 from training
+and scoring gave +.018691 and +.003815 respectively.
 
 With the fitted coefficients fixed, restoring the opening term after
 muting it helped on seven dates. It raised the total by 82.71 nats across
 229 returns with an opening and lowered it by 60.20 across 631 without.
-The mean gain against this muted model was +.026180. The muted model
-cannot adapt its other weights. The 12 positive dates above compare
-two separately trained models.
+The mean gain against this muted model was +.026180.
+
+After refitting without March 2, restoring the term helped on eight of
+12 dates. The gain was +42.90 nats across 95 returns with an opening and
+−31.28 across 387 without, averaging +.024113 per return. The muted
+model cannot adapt its other weights. The 12 positive dates in the
+primary comparison come from two separately trained models.
 
 ## Scope and next test
 
