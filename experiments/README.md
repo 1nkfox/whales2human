@@ -1220,6 +1220,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1043 · First-click receiver calibration](sensor-bias.md)
 
+[T-2138 · Withholding two similar names from the verifier](id-missingfamily.md)
+
 [T-1535 · Absent names on a different recorder](id-outsiders.md)
 
 [T-1410 · Similarity on two dates](id-distance.md)
