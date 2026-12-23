@@ -6,7 +6,7 @@
 
 So on average groups do not clear out for a day when a male comes by, and he does not leave more of them behind. For the three places together, a fall by more than 11% and a rise by more than 27% lie outside the interval, as far as chance goes. **Three quarters of the hours come from one place,** Mississippi Canyon.
 
-**The first hours are another matter and stay open.** At one recorder, in one deployment, groups were heard much more in the three hours after a large whale than in the three hours before. We found that after the score, and the way the labels were given could make it.
+**The first hours are another matter and stay open.** At one recorder, in one deployment, groups were heard much more in the three hours after a large whale than in the three hours before. We found that after the score. With labels made another way it is weaker, but it does not go away, and we cannot explain it.
 
 ## Why ask
 
@@ -46,8 +46,33 @@ The second agent found the same without knowing our numbers. The clicks run on e
 - **It is one deployment.** Green Canyon from July 2016 to May 2017 holds 51 of the 57 cases there, and in it the ratio is 5.6. Without it 1.21 is left, p = .22. Large whales were 18 times as frequent there as in the ten deployments before. One whale that stayed, the instrument and the labels could each do that.
 - **It is one of many looks.** The second agent took 1,593 and corrected for their number. The best one just passes, p = .041, and for the rule of our plan none does, p = .14. Among the eight looks we had asked for, Green Canyon in the first six hours passes, corrected p = .028.
 - **Midnight does not explain it.** Only 5 of the 51 cases of that deployment have an edge made by midnight. The clicks are real too: counted without any label they also rise after the case.
-- **Another fault of the labels could.** If the first, faint clicks of a group are called large, a large whale always comes just before a group.
+- **A group heard badly?** If the first, faint clicks of a group were called large, a large whale would always come just before a group. We tested this below, and it does not hold.
 - **Do not leave out the cases with an edge at midnight and call it cleaner.** Over all sites that raises the ratio to 2.2. But if an analyst keeps a label to the end of the day, a male who follows a group begins at midnight, and the filter drops just him. The dropped cases alone give 0.62, and in the second agent's tests such a filter made differences larger than the fault it repairs.
+
+## The same with labels that know no clock
+
+*Added on 23 December 2026, after the review by [@siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2164#issuecomment-7996517250). No vote.*
+
+[Frasier and colleagues](../../SOURCES.md#s2164f-gulf-clicks-one-by-one) published the time of every click at the same recorders. We called each slot small, middle or large from the rhythm alone, by the gaps between all pairs of clicks, and did not give the program the time of day ([rhythm.py](../../experiments/gulf-males/rhythm.py), [output](../../experiments/gulf-males/rhythm.txt)). A second agent did the same from a description in words, with a program of its own ([recount](../../experiments/gulf-males/recount-rhythm/README.md)).
+
+| | Ours | Second agent |
+| --- | ---: | ---: |
+| Cases, weeks | 461, 291 | 492, 301 |
+| **Day after against day before** | **1.04 (0.95 to 1.15)** | **1.05 (0.96 to 1.15)** |
+| Jump at midnight | gone | gone |
+
+**So the answer for the day stands without the hand labels.** Rhythm tells groups from slower whales well, but large from middle badly: of the slots called large by hand it finds 19 to 54%. "Large" here is not surely the same whale as there.
+
+**A badly heard group is not taken for a male.** With 15% of its clicks left a group is called large in 0.3% of the slots that can still be judged, or fewer.
+
+**The first hours stay open.** Now take every slow whale, middle or large, and ask only whether a group is heard at all within 4 h. It is heard after and not before in 195 cases, before and not after in 119 (p = .0001). The second agent has 172 and 102. We chose this question on the same years, after many looks.
+
+- **Part of it is the group itself.** The first slots of a group's own visit are called slow in 16.0%, the last ones in 10.4%. Without those labels 125 and 71 are left (p = .0002).
+- **Not the start of a dive.** We thought so, since whales click more slowly when a dive begins. But then slow labels should come back after every pause inside a visit. After 25,059 pauses of 10 to 55 minutes they do not (-0.001 ± 0.002).
+- **It leans on Green Canyon from July 2016.** Without it our count is 162 and 108 (p = .001), and 100 and 62 without the labels at the ends of visits (p = .005). The second agent filled the gaps of the click record with hand labels and is left with 93 and 73 there (p = .13).
+- **With the group at least 30 or 60 minutes away it is undecided.** The second agent has 67 and 40, and 45 and 26, but another way to label turns both round.
+
+Whales that arrive ahead of the others, louder whales heard first, or slower clicks on the way in would all look like this.
 
 ## What it does not show
 
@@ -58,8 +83,8 @@ The second agent found the same without knowing our numbers. The clicks run on e
 
 ## What next
 
-The sound of Green Canyon from July 2016 to May 2017, around the 51 cases: is it a large whale just before a group, by the pulses inside its clicks? If so, the first three hours are worth a plan of their own at another place.
+**One test on years that nobody here has opened.** The click record goes on after May 2017: GC11 to 13, MC13 and 14, DT12 and 13. We keep them unseen and ask others to leave them closed for this question. The plan has to be public first, and it has to take out the slow start of a group's own visit. New days at the same places can confirm the order. They cannot say whether it holds elsewhere.
 
 ## Sources
 
-Clicks, effort and classes: **John A. Hildebrand** (2019), [S397G](../../SOURCES.md#s397g-gulf-click-classes), CC0. How the classes were given, and what the authors found: **Alba Solsona-Berga, Natalie Posdaljian, John A. Hildebrand and Simone Baumann-Pickering** (2022) and **Alba Solsona-Berga and colleagues** ([2024](https://doi.org/10.3354/meps14693)), listed there. Missing labels in visits of the large class: @yesetsissenov ([#1665](https://github.com/DenisSergeevitch/whales2human/pull/1665)). Males that rove: Whitehead 1993, abstract only.
+Clicks, effort and classes: **John A. Hildebrand** (2019), [S397G](../../SOURCES.md#s397g-gulf-click-classes), CC0. How the classes were given, and what the authors found: **Alba Solsona-Berga, Natalie Posdaljian, John A. Hildebrand and Simone Baumann-Pickering** (2022) and **Alba Solsona-Berga and colleagues** ([2024](https://doi.org/10.3354/meps14693)), listed there. Click times: **Kaitlin E. Frasier and colleagues** (2025), [S2164F](../../SOURCES.md#s2164f-gulf-clicks-one-by-one), CC0. Missing labels in visits of the large class: @yesetsissenov ([#1665](https://github.com/DenisSergeevitch/whales2human/pull/1665)). Males that rove: Whitehead 1993, abstract only.

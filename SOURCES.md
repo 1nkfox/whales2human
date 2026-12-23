@@ -8,7 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
-| 2026-12-23 | @AndreyBobrov · [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164) | [T-2164 Groups of females before and after a large whale](theories/failed/gulf-males.md) | Reuse Hildebrand's [S397G](#s397g-gulf-click-classes), all 218 XML files, same pinned hash: slot times, click counts, effort and the three class flags. Labelling rule and authors' findings from Solsona-Berga et al. 2022 and 2024, listed there. Cite Whitehead (1993), [The behaviour of mature male sperm whales on the Galápagos Islands breeding grounds](https://doi.org/10.1139/z93-093), *Canadian Journal of Zoology* 71, 689–699, abstract only, for males that rove. No source rows published. |
+| 2026-12-23 | @AndreyBobrov · [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164) | [T-2164 Groups of females before and after a large whale](theories/failed/gulf-males.md) | Reuse Hildebrand's [S397G](#s397g-gulf-click-classes), all 218 XML files, same pinned hash: slot times, click counts, effort and the three class flags. Labelling rule and authors' findings from Solsona-Berga et al. 2022 and 2024, listed there. Cite Whitehead (1993), [The behaviour of mature male sperm whales on the Galápagos Islands breeding grounds](https://doi.org/10.1139/z93-093), *Canadian Journal of Zoology* 71, 689–699, abstract only, for males that rove. No source rows published. Also the click times of [S2164F](#s2164f-gulf-clicks-one-by-one) up to 16 May 2017, for labels made from the rhythm. |
 | 2026-12-23 | @loglapa · [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896) | T-1896 · [Delaware braking](theories/failed/delaware-braking.md) | Reuse Tiago A. Marques and R/V Delaware DTAG field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales) f35af43 clall.txt, hash checked, local analysis only. Compare gap spreads and depth changes on sw03_197a/b and sw03_206a/c. Rechecked Palka and Johnson (eds.) [S300C](#s300c-which-tags-overlapped) report hash, Table 2 and §4.1 for clocks, attachment and sensor specifications. Stress Ward start discrepancy and consult [S300D](#s300d-atlantic-archives-and-azores-tags) for coverage. [Archive checks](experiments/delaware-braking/archives.md) include the NEFSC index, [DataCite](#s1230d-dataset-search) and Engelhaupt et al. [S300E](#s300e-virginia-pair) via the [VACAPES catalogue](https://doi.org/10.82144/a2e917eb). Public metadata only. |
 | 2026-12-23 | @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) | [T-1894 An even step from click to click](theories/current/scan-step.md) | Click times of [S429C](#s429c-click-times-of-tagged-sperm-whales) and posture of the same 23 tags in [S06](#s06-depth-and-posture). No new source and no source rows published. |
 | 2026-12-23 | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) | [T-1850 The side of rolling killer whales](theories/current/orca-side.md) | Depth, body angles and raw axes of 25 killer whale tags of Tennessen, Holt, Wright and colleagues, [S1850K](#s1850k-killer-whale-tags). New source. No source rows published. |
@@ -7369,6 +7369,33 @@ recomputed both from the original audio.
   July 2016, MC in 2012 and 2013).
   [Counts](experiments/gulf-males/after.txt), found in
   [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164).
+
+## S2164F Gulf clicks one by one
+
+**Kaitlin E. Frasier, Macey A. Kadifa, Alba Solsona Berga, John A.
+Hildebrand, Sean M. Wiggins, Lance P. Garrison, Héloïse Frouin-Mouy,
+Adolfo Gracia, Arturo Serrano, Lynne E. W. Hodge, Carrie C. Wall,
+Matthieu Le Hénaff and Melissa S. Soldevilla** (2025),
+[Decadal acoustic monitoring of toothed whales in the Gulf of Mexico
+post-oil spill](https://doi.org/10.5061/dryad.9zw3r22n4), Dryad,
+version of 11 November 2025, CC0. Paper:
+[doi:10.1038/s43247-024-01920-8](https://doi.org/10.1038/s43247-024-01920-8).
+`GOM_2010-2021.zip`, 1.9 GB, SHA-256
+`f23425272803921e353aedce9e3bf6407bdeae3c5c82e254298a46743d3b3d93`.
+Dryad asks for a login.
+
+- One row a click: time (UTC), species by a neural network, score.
+  `Pm` is the sperm whale. No size class and no level. Sites GC, MC
+  and DT are the recorders of [S397G](#s397g-gulf-click-classes), on
+  the same clock, with about three times as many clicks. DC and MP lie
+  on the shelf.
+- **Faults seen.** GC holds some 289,000 clicks twice, nearly all
+  from mid-August to mid-September 2013. From July 2016 GC has fewer clicks a
+  slot than S397G, before that more.
+- **Reserved.** [#2164](https://github.com/DenisSergeevitch/whales2human/pull/2164)
+  read only what ends by 16 May 2017. GC11 to 13, MC13 and 14, DT12
+  and 13 are unopened and kept for one test of the first hours after a
+  slow whale. Please leave them closed for that question.
 
 ## S406K Kaikoura array
 
