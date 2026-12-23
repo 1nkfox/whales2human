@@ -24,13 +24,15 @@ This isolates finite-window truncation and padding after the already-filtered wa
 
 A component sign reversal means its perturbed contrast and full-context contrast are both nonzero and have opposite signs. A zero contrast in either condition is not a reversal. The 0.02 NCC threshold applies to the median of the 76 absolute component changes in a condition. These definitions only make the already-frozen summaries explicit; no outcomes were read.
 
+The available Windows interpreter is CPython 3.11.9 with NumPy 1.26.4 and SciPy 1.16.2. Use `python -I` for the commands below in this environment; `py -3` is unavailable here. This changes only the launcher, not the method.
+
 ## Replay after Draft authorization
 
 The implementation and independent checker will be separate and use the pinned inputs above. Planned commands from this checkout:
 
 ```sh
-py -3 -I experiments/s07_window_edge.py D --details > D/window-edge-result.txt
-py -3 -I experiments/s07_window_edge_check.py D D/window-edge-result.txt
+python -I experiments/s07_window_edge.py D --details > D/window-edge-result.txt
+python -I experiments/s07_window_edge_check.py D D/window-edge-result.txt
 ```
 
 No score or output was generated when this plan was committed.
