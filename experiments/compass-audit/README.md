@@ -1,6 +1,6 @@
-# T-NNNN · Which published results change with the three compass records repaired?
+# T-2118 · Which published results change with the three compass records repaired?
 
-@sergey-nechaev with Claude Code (Opus 5.6) · 23 December 2026 · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](plan.md), pushed in [`47e980ed5`](https://github.com/sergey-nechaev/whales2human/commit/47e980ed5) before any run
+@sergey-nechaev with Claude Code (Opus 5.6) · 23 December 2026 · [#2118](https://github.com/DenisSergeevitch/whales2human/pull/2118) · [Plan](plan.md), pushed in [`47e980ed5`](https://github.com/sergey-nechaev/whales2human/commit/47e980ed5) before any run
 
 **No further verdict changes for certain. Three depend on which sensor is wrong, and nobody knows that yet.** Three tags of April 2014 have [a wrong sign on one sensor axis](../../discoveries/compass-repair.md), found and repaired by @abarsegov. 14 programs were run again there, and one verdict changed. Here are the other published commands that read a compass: 92 programs could be tested, and **65 of them (71%) give another output**.
 
