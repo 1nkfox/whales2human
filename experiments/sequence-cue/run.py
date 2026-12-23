@@ -101,7 +101,7 @@ def build(margin):
             if accept:
                 used.update(ids)
             counts[k[0].year==2018,'scored'] += 1
-            rows.append((k[0],k[1],target.row,target.animal,feats,target.summary[2],accept))
+            rows.append((k[0],k[1],target.row,target.animal,feats,target.summary[2],accept,prior))
             if margin==.1:
                 print('locator',k[0],k[1],target.row,*prior,accept,target.animal)
     print('support',margin,counts)
@@ -201,6 +201,9 @@ def forecast(rows,mode):
             print('case',*rows[i][:3],y[i],*pred[i])
 
 
+    return pred
+
+
 def evaluate_null(rows,pred,mask):
     per = defaultdict(list)
     for i in np.flatnonzero(mask):
@@ -208,7 +211,114 @@ def evaluate_null(rows,pred,mask):
     return np.mean([np.mean(v,axis=0) for v in per.values()],axis=0)
 
 
+
+# Dated post-score diagnostics. Only run with an external worksheet folder.
+def reuse(rows,pred):
+    seen = set()
+    for flag,mask in [('first-pair',[]),('same-count',[]),('different-count',[])]:
+        for r in rows:
+            if flag=='first-pair':
+                pair = (r[1],*r[7][2:4])
+                mask.append(pair not in seen)
+                seen.add(pair)
+            else:
+                mask.append((r[4][20]==0)==(flag=='same-count'))
+        for may in (False,True):
+            ok = np.array(mask)&np.array([(r[0].year==2018)==may for r in rows])
+            evaluate(flag+'-'+str(may),rows,pred,ok)
+    for may in (False,True):
+        test = np.array([(r[0].year==2018)==may for r in rows])
+        print('changed',may,sum(abs(pred[test,2]-pred[test,4])>1e-8),sum(test))
+
+
+def pooled_data(folder):
+    import hashlib
+    import xlrd
+    remote_days = {'CETI22-027':date(2022,7,9)}
+    for n,d in [(70,1),(86,2),(104,3),(109,4),(116,4),(157,7),(184,10),
+                (192,10),(205,13),(221,13),(225,13),(232,15)]:
+        remote_days[f'CETI23-{n:03d}'] = date(2023,3,d)
+    merged = {key:sorted(s[1]+s[2]) for key,s in blocks.items()}
+    files = []
+    for line in (exp/'paired-opening.sha256').read_text().splitlines():
+        if line.endswith('.xls'):
+            sha,name = line.split()
+            path = folder/name
+            if hashlib.sha256(path.read_bytes()).hexdigest()!=sha:
+                raise ValueError(f'Changed worksheet: {name}')
+            files.append(path)
+    if len(files)!=33:
+        raise ValueError('Incomplete remote manifest')
+    for path in files:
+        sheet = xlrd.open_workbook(str(path)).sheet_by_index(0)
+        items = []
+        for i in range(sheet.nrows):
+            v = [float(t) for t in sheet.row_values(i) if t!='']
+            if len(v)>=2:
+                items.append(call(v[0],i+1,list(np.diff(v))))
+        merged[remote_days.get(path.stem,date.max),path.stem,'',''] = sorted(items)
+    counts = Counter()
+    data = []
+    for (d,tag,rec,part),events in sorted(merged.items()):
+        kind = 'dev' if d.year<2018 else 'may' if d.year==2018 else 'unknown' if d==date.max else 'remote'
+        for item in events:
+            t = item.t
+            j = bisect_left(events,(t,))
+            prior = events[j-3:j]
+            if j<3 or t-prior[0].t>30 or t-prior[-1].end<.1 or any(not r.summary or r.end>=t for r in prior):
+                counts[kind,'history'] += 1
+                continue
+            if not item.summary:
+                counts[kind,'target'] += 1
+                continue
+            a,b,c = [np.array(r.summary) for r in prior]
+            x = [*c,*(t-r.t for r in prior),j-bisect_left(events,(t-10,)),t-prior[-1].end]
+            mean = (a+b)/2
+            features = np.r_[x,mean,abs(b-a),b-a,(b-a)*(c-mean)]
+            data.append((d,tag,item.row,kind,features,item.summary[2]))
+            counts[kind,'kept'] += 1
+    print('pooled-support',counts)
+    return data
+
+
+def transfer(rows):
+    x = np.array([r[4] for r in rows])
+    y = np.array([r[5] for r in rows])
+    pred = np.empty((len(y),6))
+    days = [r[0] for r in rows]
+    for d in sorted(set(days)):
+        tr = np.flatnonzero([s.year<2018 and abs((d-s).days)>1 for s in days])
+        te = np.flatnonzero([s==d for s in days])
+        freq = Counter(days[i] for i in tr)
+        wt = np.array([1/freq[days[i]] for i in tr])
+        for j,width in enumerate([8,14,17,20]):
+            Z = x[:,:width]
+            pred[te,j] = fit(Z[tr],y[tr],wt,Z[te])
+            if j==2:
+                rev = Z[te].copy()
+                rev[:,14:] *= -1
+                pred[te,4] = fit(Z[tr],y[tr],wt,rev)
+        pred[te,5] = x[te,2]
+        vals = abs(pred[te]-y[te,None])
+        print('pooled-date',d,len(te),*vals.mean(0))
+        for i in te:
+            print('pooled',d if d!=date.max else 'undated',*rows[i][1:3],y[i],*pred[i])
+    for kind in ['dev','may','remote','unknown']:
+        mask = np.array([r[3]==kind for r in rows])
+        evaluate('pooled-'+kind,rows,pred,mask)
+        means = np.array([abs(pred[ids]-y[ids,None]).mean(0) for d in sorted(set(days))
+                          if (ids:=[j for j,r in enumerate(rows) if r[3]==kind and r[0]==d])])
+        if len(means)>1:
+            for h in (0,1,4,5):
+                gain = means[:,h]-means[:,2]
+                print('pool-gain',kind,h,sum(gain>0),np.min((sum(gain)-gain)/(len(gain)-1)))
+
+
 main = build(.1)
-forecast(main,'main')
+predictions = forecast(main,'main')
 forecast(main,'ids')
 forecast(build(1.),'margin')
+
+if len(sys.argv)>2:
+    reuse(main,predictions)
+    transfer(pooled_data(Path(sys.argv[2])))

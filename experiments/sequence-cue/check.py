@@ -1,4 +1,4 @@
-"""Reconstruct six-train windows with decimal clocks and refit via augmented least squares."""
+"""Reconstruct six-train and optional pooled windows with decimal clocks and refit via augmented least squares."""
 from collections import Counter, defaultdict
 from datetime import date
 from decimal import Decimal as D
@@ -10,7 +10,10 @@ import sys
 import numpy as np
 import xlrd
 
-root, output = map(Path, sys.argv[1:])
+if len(sys.argv) not in (3, 4):
+    raise SystemExit('usage: check.py DATA OUTPUT [REMOTE_ROOT]')
+root, output = map(Path, sys.argv[1:3])
+remote = Path(sys.argv[3]) if len(sys.argv) == 4 else None
 exp = Path(__file__).resolve().parents[1]
 sheets = {name: digest for digest, name in
           (s.split() for s in (exp/'inputs.sha256').read_text().splitlines() if s.strip())
@@ -19,11 +22,24 @@ if len(sheets) != 27:
     raise ValueError('Expected the 27 launch worksheets')
 pins = {'roles.csv': '17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856',
         'dialogues.csv': '1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2'}
-for name, expected in {**pins, **sheets}.items():
-    digest = hashlib.sha256((root/name).read_bytes()).hexdigest()
-    if digest != expected:
-        raise ValueError(f'SHA-256 mismatch for {name}: {digest}')
-    print('verified SHA-256', name, digest)
+
+
+def verify_inputs(folder, hashes):
+    for name, expected in hashes.items():
+        digest = hashlib.sha256((folder/name).read_bytes()).hexdigest()
+        if digest != expected:
+            raise ValueError(f'SHA-256 mismatch for {name}: {digest}')
+        print('verified SHA-256', name, digest)
+
+
+verify_inputs(root, {**pins, **sheets})
+if remote:
+    files = {name: digest for digest, name in
+             (s.split() for s in (exp/'paired-opening.sha256').read_text().splitlines() if s.strip())
+             if name.startswith('Remote/') and name.endswith('.xls')}
+    if len(files) != 33:
+        raise ValueError('Expected 33 remote sheets')
+    verify_inputs(remote, files)
 
 
 def read(path):
@@ -98,32 +114,74 @@ def predict(x, y, weights, test):
     return beta[0] + ((test-mu)/sd)@beta[1:]
 
 
-found = {}
-for line in output.read_text().splitlines():
-    if line.startswith('case '):
-        _, d, label, num, *vals = line.split()
-        key = date.fromisoformat(d), label, int(num)
-        if key in found:
-            raise ValueError(f'Duplicate {key}')
-        found[key] = np.array(vals, dtype=float)
-expected = {r[:3] for r in cases}
-if not expected or expected != found.keys():
-    raise ValueError(f'Expected {len(expected)}, got {len(found)}. Examples: {sorted(expected ^ found.keys())[:6]}')
+def verify_cases(rows, pooled=False):
+    token = 'pooled' if pooled else 'case'
+    found = {}
+    for line in output.read_text().splitlines():
+        if line.startswith(token+' '):
+            _, d, label, num, *vals = line.split()
+            key = date.max if d == 'undated' else date.fromisoformat(d), label, int(num)
+            if key in found:
+                raise ValueError(f'Duplicate {key}')
+            found[key] = np.array(vals, dtype=float)
+    expected = {r[:3] for r in rows}
+    if not expected or expected != found.keys():
+        raise ValueError(f'Expected {len(expected)}, got {len(found)}. Examples: {sorted(expected ^ found.keys())[:6]}')
 
-for d in sorted({r[0] for r in cases}):
-    train = [r for r in cases if r[0].year != 2018 and abs((d-r[0]).days) > 1]
-    test = [r for r in cases if r[0] == d]
-    counts = Counter(r[0] for r in train)
-    w = np.array([1/counts[r[0]] for r in train])
-    x, y = np.stack([r[4] for r in train]), np.array([r[3] for r in train])
-    u, v = np.stack([r[4] for r in test]), np.array([r[3] for r in test])
-    reverse = u.copy()
-    reverse[:, 23:] *= -1
-    preds = [predict(x[:, :m], y, w, a[:, :m]) for a, m in
-             [(u, 17), (u, 23), (u, 26), (u, 29), (reverse, 26), (reverse, 29)]]
-    reduced = [0, 1, 2, 3, 4, 5] + list(range(9, 17))
-    preds.extend([u[:, 5], np.full(len(v), np.average(y, weights=w)),
-                  predict(x[:, reduced], y, w, u[:, reduced])])
-    np.testing.assert_allclose(np.stack([found[r[:3]] for r in test]), np.column_stack([v, *preds]),
-                               atol=1e-8, rtol=0, err_msg=str(d))
-    print('verified', d, len(v), 'MAE', *np.mean(abs(np.column_stack(preds)-v[:, None]), axis=0))
+    for d in sorted({r[0] for r in rows}):
+        train = [r for r in rows if r[0].year < 2018 and abs((d-r[0]).days) > 1]
+        test = [r for r in rows if r[0] == d]
+        counts = Counter(r[0] for r in train)
+        w = np.array([1/counts[r[0]] for r in train])
+        x, y = np.stack([r[4] for r in train]), np.array([r[3] for r in train])
+        u, v = np.stack([r[4] for r in test]), np.array([r[3] for r in test])
+        size = 8 if pooled else 17
+        reverse = u.copy()
+        reverse[:, size+6:] *= -1
+        preds = [predict(x[:, :size+m], y, w, a[:, :size+m]) for a, m in
+                 [(u, 0), (u, 6), (u, 9), (u, 12), (reverse, 9)]]
+        if pooled:
+            preds.append(u[:, 2])
+        else:
+            reduced = [0, 1, 2, 3, 4, 5] + list(range(9, 17))
+            preds.extend([predict(x, y, w, reverse), u[:, 5], np.full(len(v), np.average(y, weights=w)),
+                          predict(x[:, reduced], y, w, u[:, reduced])])
+        np.testing.assert_allclose(np.stack([found[r[:3]] for r in test]), np.column_stack([v, *preds]),
+                                   atol=1e-8, rtol=0, err_msg=str(d))
+        print('verified', token, d if d != date.max else 'undated', len(v), 'MAE',
+              *np.mean(abs(np.column_stack(preds)-v[:, None]), axis=0))
+
+
+verify_cases(cases)
+if remote:
+    # Date assignment from remote-shortage-checks.md. date.max is an undated sentinel.
+    days = {'CETI22-027': date(2022, 7, 9)}
+    for number, day in [(70, 1), (86, 2), (104, 3), (109, 4), (116, 4), (157, 7),
+                        (184, 10), (192, 10), (205, 13), (221, 13), (225, 13), (232, 15)]:
+        days[f'CETI23-{number:03d}'] = date(2023, 3, day)
+    for name in files:
+        path = remote/name
+        sh = xlrd.open_workbook(str(path)).sheet_by_index(0)
+        for j in range(sh.nrows):
+            train = [D(str(t)) for t in sh.row_values(j) if t != '']
+            if len(train) < 2:
+                continue
+            h = shape(len(train), [b-a for a, b in zip(train, train[1:])])
+            key = days.get(path.stem, date.max), path.stem, ''
+            blocks[key].append((train[0], j+1, None, train[-1], h))
+    pooled = []
+    for (dt, tag, rec), records in blocks.items():
+        events = sorted(records)
+        for t, i, _, _, target in events:
+            recent = [r for r in events if t-30 <= r[0] < t]
+            prior = recent[-3:]
+            if len(prior) < 3 or any(r[4] is None or r[3] >= t for r in prior):
+                continue
+            lag = t-prior[-1][3]
+            if lag < D('.1') or target is None:
+                continue
+            a, b, c = [r[4] for r in prior]
+            pair, diff = (a+b)/2, b-a
+            x = np.r_[c, [float(t-r[0]) for r in prior], sum(r[0] >= t-10 for r in recent), float(lag)]
+            pooled.append((dt, tag, i, target[2], np.r_[x, pair, abs(diff), diff, diff*(c-pair)]))
+    verify_cases(pooled, pooled=True)

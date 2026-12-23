@@ -144,3 +144,12 @@ of remote outcomes before this amendment. Same primary rule remains.
    both May dates and >=5 documented remote dates with majority and
    leave-one-date-out gains there. Otherwise retire order transfer or
    mark inadequate data. No model selection on remote cases.
+
+### After pooled scores · weighting audit
+
+The independent check already saw a change of sign on the documented
+remote sample for O vs U under row weighting. Explain this sensitivity
+by reporting each date and removing one file at a time with fixed
+predictions. Also compare plain mean and median of the last three y,
+with no reference to order, against U and O across each pooled panel.
+These are explanations only. Do not change the decision.
