@@ -2264,7 +2264,14 @@ The script rotates outcomes cyclically within each recording, preserving their o
 
 ### Pre-pair recurrence grid ([#1946](https://github.com/DenisSergeevitch/whales2human/pull/1946))
 
-The [plan](w03-onset-grid-plan.md) and replay use the pinned S01 dialogue CSV outside the checkout (SHA-256 1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2). Run python3 -I experiments/w03_onset_grid.py --s01 PATH_TO_SHA256_MATCHED_S01_CSV and python3 -I experiments/w03_onset_grid_check.py PATH_TO_SHA256_MATCHED_S01_CSV. Expect 436 eligible pairs on seven dates, 32.0260% observed near starts vs 21.6341% pseudo (difference +10.3919 points; null 95th 23.3114%). Adjacency-matched sensitivity: 427 pairs, 31.8359% vs 22.0156% (+9.8203 points; null 95th 23.8172%). No rows are republished; roles remain local annotation labels.
+The [plan](w03-onset-grid-plan.md) and replay use the pinned S01 dialogue CSV outside the checkout (SHA-256 1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2). Set S01 to the path of that CSV.
+
+```sh
+python3 -I experiments/w03_onset_grid.py --s01 "$S01"
+python3 -I experiments/w03_onset_grid_check.py "$S01"
+```
+
+Expect 436 eligible pairs on seven dates, 32.0260% observed near starts vs 21.6341% pseudo (difference +10.3919 points; null 95th 23.3114%). Adjacency-matched sensitivity: 427 pairs, 31.8359% vs 22.0156% (+9.8203 points; null 95th 23.8172%). No rows are republished; roles remain local annotation labels.
 
 The [lag check](w03-lag-plan.md) reads the same table without a cutoff:
 
