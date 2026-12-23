@@ -1,5 +1,7 @@
 # Discovery review history
 
+*Reviewed 2026-12-23 in [#2073](https://github.com/DenisSergeevitch/whales2human/pull/2073) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. [T-2073](theories/failed/spatial-word-transfer.md) passes the frozen numerical human-control gate on reused Map Task: 3,260 opportunities, 2,927 scored, partner-minus-own +0.10959, 14/16 positive groups, `p=.001`, with leave-one-group-out +0.09762 to +0.11925. A separate parser and recount agree. The p-value is only against a shuffle that can change whether partner and own-history candidate words differ, so it does not demonstrate transfer; target move labels omit timed route direction. Post hoc role-preserving and small-cell-exclusion sensitivities are listed separately. No whale-language inference follows.*
+
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*

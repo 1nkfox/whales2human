@@ -45,9 +45,10 @@ def parse(z):
         group = talk[:4]
         raw, ids = [], {}
         for ix, e in enumerate(root):
+            if e.get("id"):
+                ids[e.get("id")] = ix
             if e.tag.split("}")[-1] != "tu":
                 continue
-            ids[e.get("id", "")] = ix
             text = (e.text or "").casefold()
             if not re.fullmatch(r"[a-z']+", text):
                 continue
@@ -111,14 +112,26 @@ def group_scores(events, partner_override=None, included=None):
     return means
 
 
-def score(events):
+def evaluate(events, preserve_role=False, drop_small=False):
+    scoring = defaultdict(list)
+    for i, e in enumerate(events):
+        scoring[(e["group"], e["role"], e["move"])].append(i)
+    included = {i for ids in scoring.values() if len(ids) >= 5 for i in ids}
     cells = defaultdict(list)
     for i, e in enumerate(events):
-        cells[(e["dialogue"], e["role"], e["cue_move"], e["move"])].append(i)
-    cells = {k: v for k, v in cells.items() if len(v) >= 5}
-    included = {i for ixes in cells.values() for i in ixes}
+        if i in included:
+            key = (e["dialogue"], e["cue_move"], e["move"])
+            if preserve_role:
+                key = (e["dialogue"], e["role"], e["cue_move"], e["move"])
+            cells[key].append(i)
+    if drop_small:
+        cells = {k: v for k, v in cells.items() if len(v) >= 5}
+        included.intersection_update(i for ids in cells.values() for i in ids)
+    else:
+        cells = {k: v for k, v in cells.items() if len(v) >= 2}
     means = group_scores(events, included=included)
     used = [v for v in means.values() if v is not None]
+    observed = sum(used) / len(used) if used else None
     rng = random.Random(20261223)
     exceed = 0
     for _ in range(999):
@@ -128,9 +141,9 @@ def score(events):
             rng.shuffle(vals)
             override.update(zip(ixes, vals))
         vals = [v for v in group_scores(events, override, included).values() if v is not None]
-        if vals and sum(vals) / len(vals) >= sum(used) / len(used) - 1e-12:
+        if vals and sum(vals) / len(vals) >= observed - 1e-12:
             exceed += 1
-    return means, (sum(used) / len(used) if used else None), (1 + exceed) / 1000, len(used), len(cells), included
+    return means, observed, (1 + exceed) / 1000, len(used), len(cells), included
 
 
 def main():
@@ -144,16 +157,23 @@ def main():
     import io
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         events = opportunities(parse(z))
-    means, estimate, p, n_groups, n_cells, included = score(events)
+    means, estimate, p, n_groups, n_cells, included = evaluate(events)
+    _, role_estimate, role_p, _, role_cells, role_included = evaluate(events, preserve_role=True)
+    _, small_estimate, small_p, _, small_cells, small_included = evaluate(events, drop_small=True)
+    _, strict_estimate, strict_p, _, strict_cells, strict_included = evaluate(events, preserve_role=True, drop_small=True)
     group_counts = {g: sum(e["group"] == g for e in events) for g in {e["group"] for e in events}}
     print("archive", digest)
     print("dialogue_groups", len(group_counts), "opportunities", len(events), "groups_with_20", sum(n >= 20 for n in group_counts.values()), "scored_opportunities", len(included), "eligible_groups", n_groups, "shuffle_cells", n_cells)
     print("partner_minus_own", "NA" if estimate is None else f"{estimate:.6f}", "shuffle_p", f"{p:.3f}")
-    print("group,opportunities,mean_delta")
-    for g in sorted(means):
+    print("posthoc_role_preserving_shuffle", f"delta={role_estimate:.6f}", f"p={role_p:.3f}", f"scored={len(role_included)}", f"cells={role_cells}")
+    print("posthoc_smallcell_exclusion", f"delta={small_estimate:.6f}", f"p={small_p:.3f}", f"scored={len(small_included)}", f"cells={small_cells}")
+    print("posthoc_both", f"delta={strict_estimate:.6f}", f"p={strict_p:.3f}", f"scored={len(strict_included)}", f"cells={strict_cells}")
+    print("group,opportunities,scored,mean_delta")
+    for j, g in enumerate(sorted(means), 1):
         n = sum(e["group"] == g for e in events)
         sn = sum(e["group"] == g for i, e in enumerate(events) if i in included)
-        print(g, n, sn, "NA" if means[g] is None else f"{means[g]:.6f}", sep=",")
+        print(f"g{j:02d}", n, sn, "NA" if means[g] is None else f"{means[g]:.6f}", sep=",")
+    print("positive_group_means", sum(v is not None and v > 0 for v in means.values()))
     for role in ("f", "g"):
         subset = [e for i, e in enumerate(events) if i in included and e["role"] == role]
         a = sum(int(e["target"] == e["partner"]) for e in subset) / len(subset) if subset else float("nan")

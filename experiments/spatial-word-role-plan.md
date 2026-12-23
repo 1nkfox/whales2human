@@ -1,4 +1,4 @@
-# [NEW] Does a partner’s spatial word predict the next route term?
+# [T-2073] Does a partner’s spatial word predict the next route term?
 
 Owner: @SeiOkami with Codex. Pre-score reanalysis of the already-used HCRC Map Task annotations. No whale outcomes are in scope.
 
@@ -24,8 +24,14 @@ Call this human control positive only if observed partner-minus-own advantage is
 
 ## Replay and provenance
 
-After plan clearance, write a standard-library parser and a separately written aggregate checker. Exact planned command: `python -I experiments/spatial_word_role.py --archive <private-path-to-hcrcmaptask.nxtformatv2-2.zip>`. Verify the archive digest before reading; a digest mismatch stops. The source has no audio in this archive. No source rows, words, names, locations or local paths may enter the public tree.
+After plan clearance, use a standard-library parser and a separately written aggregate checker. Exact replay commands are `python -I experiments/spatial_word_role.py --archive "$MAPTASK_ZIP"` and `python -I experiments/spatial_word_role_check.py "$MAPTASK_ZIP"`, where the caller supplies the archive path outside the checkout. Verify the archive digest before reading; a digest mismatch stops. The source has no audio in this archive. No source rows, words, names, locations or local paths may enter the public tree.
 
-## Dated rule clarification — 2026-12-23, after an exploratory implementation check
+## Dated implementation notes — 2026-12-23
 
-The first exploratory script used shuffle cells without target role and included opportunities from cells smaller than five in the group means. It therefore did not implement the planned comparison and its provisional output is not a result. The script was corrected before the scored replay: include target role in each shuffle stratum so giver→follower and follower→giver candidate words cannot exchange; shuffle only strata with at least five opportunities and exclude smaller cells from group means. The corrected replay is the planned result. Both versions and the discrepancy will be reported in the result note.
+The initial plan commit `b48eac6a542e39a52680237ef34981aad8a7a7df` defines the historical primary: score all group×target-role×target-move strata with at least five opportunities, shuffle partner labels within dialogue×partner-cue-move×target-move cells, and leave singleton cells fixed. A later clarification commit `cd382c3d7a03a647bc3f5da45030ef5f9d2bbe14` added target role to shuffle cells and dropped small cells from group means. This was post hoc and is a sensitivity only; it does not replace the original primary. The scorer also initially missed words when a move-span endpoint referenced silence/noise rather than a word. The final reader indexes all timed-unit elements for span boundaries; the separately written checker agrees.
+
+The first exploratory output used the wrong shuffle rule and incomplete span joins (2,533 opportunities, +0.068438, 15/16 positive groups) and is invalid. A subsequent strict alternative before the span-join fix gave −0.291989 on 2,533 opportunities (845 scored). The corrected historical primary is 3,260 opportunities, 2,927 scored, +0.109590 and 14/16 positive; the post hoc role-preserving + small-cell exclusion sensitivity is 845 scored and −0.072359. These distinctions are reported on the result page.
+
+The shuffle starts from opportunities where the partner and own-history candidate words differ, then permutes partner words without preserving that inequality. A shuffled partner word can therefore become equal to the own-history candidate. The shuffle tail is a decoy-alignment comparison, not proof of transfer or evidence that a real partner cue changed the next choice. Physical route progress is also not encoded as timed direction steps. Interpret the positive primary as a qualified annotation-level human control only.
+
+After Draft [#2073](https://github.com/DenisSergeevitch/whales2human/pull/2073), the provisional `[NEW]` title became `[T-2073]`; scientific rules and inputs did not change.
