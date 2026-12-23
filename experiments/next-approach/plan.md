@@ -1,6 +1,6 @@
 # Plan: does a whale set off towards another one sooner just after a coda than a little later?
 
-Fixed on 22 December 2026, before anyone in this project had opened any of the logs it asks for. On 23 December, also before that, the check of a yes was changed, and the table of codes, the rule for several logs and the list of [days to leave out](#which-logs) were added. @lemonleks with omp (Claude Opus 5.6). Program: [next_approach.py](next_approach.py). Parent tracks: [T01](../../theories/current/dive-intention.md) and [T-1080](../../theories/current/adult-coda-approach.md).
+Fixed on 22 December 2026, before anyone in this project had opened any of the logs it asks for. On 23 December, also before that, the check of a yes was changed twice and got its program, and the table of codes, the rule for several logs and the list of [days to leave out](#which-logs) were added. @lemonleks with omp (Claude Opus 5.6). Program: [next_approach.py](next_approach.py). Parent tracks: [T01](../../theories/current/dive-intention.md) and [T-1080](../../theories/current/adult-coda-approach.md).
 
 ## Question
 
@@ -70,7 +70,9 @@ A film listed twice, an unknown film, or a time outside its film stops the progr
 - **No:** otherwise, if in both counts there is enough to compare and the whole range is below 1.5. A response within 3 seconds shows mainly in the second count, so it is hardly ever called no by mistake.
 - **Cannot tell:** anything else.
 
-**Check of a yes.** Someone who does not hear the sound looks at 30 approaches, drawn at random from the compared ones, and notes the second in which the change of course began. Only then are the codas laid beside it. An approach is doubtful if it counted as following a fresh coda, but all its fresh codas came in that second or later. If more than 3 of the 30 are doubtful, the yes becomes "cannot tell". Three in 30 would lift a result of 1 only to about 1.2. We publish how far the 30 noted starts were off, for fresh and older codas apart.
+**Check of a yes.** Someone who does not hear the sound looks at 30 approaches, drawn at random from the compared ones, and notes the second in which the change of course began. Only then are the codas laid beside it. An approach is doubtful if it counted as following a fresh coda, but none of its fresh codas came at least 2 seconds before that one. It is also doubtful if it counted with a fresh coda and cannot be seen to begin, for example because the whale comes into view already on its way. If more than 3 of the 30 are doubtful, the yes becomes "cannot tell". Three in 30 would lift a result of 1 only to about 1.2. That holds if there are about as many seconds after a fresh coda as after an older one, as in all our made-up logs (0.8 to 1.0 times as many). We publish how far the 30 noted starts were off, for fresh and older codas apart.
+
+[check_yes.py](check_yes.py) does this where the films are. It draws the 30 and shows film and place, but neither the noted start nor the kind of coda. The verdict comes after the last answer. If the yes came from several logs together, the 30 are shared out among them at random.
 
 ## What the rule says on made-up logs
 
@@ -94,7 +96,13 @@ A film listed twice, an unknown film, or a time outside its film stops the progr
 | Triples it | 16–41% | 75–92% | 38–52% |
 | Triples it, but only for 3 s | 0% | 0% | 0–1% |
 
-**Two cases fake a yes.** An outside prompt cannot be told apart from an effect on these films. It is the first limit below. Late notes are what the check of a yes is for ([program](late_check.py), [output](late_check.txt)). In the worst case we tried, one approach in six begins in the same second as a coda and is noted 4 seconds late. Up to 98% of such logs give a yes although no coda does anything. After the check at most 3% do, or 7% if the viewer is up to a second off. The case with notes up to 10 s late drops to 0%, or 1%. Real effects lose at most 1 or 4 points.
+**Two cases fake a yes.** An outside prompt cannot be told apart from an effect on these films. It is the first limit below. Late notes are what the check of a yes is for ([program](late_check.py), [output](late_check.txt)). In the worst case we tried, one approach in six begins in the same second as a coda and is noted 4 seconds late. Up to 98% of such logs give a yes although no coda does anything. After the check at most 3% do. That holds for a viewer who is right, up to a second off, or always a second late. The case with notes up to 10 s late drops to 0%.
+
+**The check has a price and three weak spots.** If starts are noted 0 to 4 s late, real effects lose at most 4 points with a viewer who is right, and at most 6 with one who is up to a second off. If every start is noted 4 s late, they lose up to 36.
+
+- A viewer who always sees a turn begin 2 seconds late lets all of those false yeses through.
+- Beginnings that cannot be seen cost real yeses. With starts noted 0 to 4 s late, a tripling keeps 52 to 65% of its yeses if one beginning in ten cannot be seen, and 18 to 27% if one in five cannot.
+- The check trusts the viewer. The stretch of film shown begins after the last noted move, so that the first approach in it is the one meant. Its length says a little about the kind of coda: in made-up logs with a strong effect, a guess from it was right in 58%, averaged over both kinds, against 50% by chance. The draw is fixed, so that nobody can draw again until a yes passes. Whoever wants to cheat could work out the noted starts from it.
 
 **Small logs stay open.** The thesis log alone will most likely end in "cannot tell". The 2020 log can settle a tripling if all its film was coded.
 
@@ -117,23 +125,27 @@ So the event is now the start of the approach. Shorter trial runs on made-up log
 
 Another model (GPT-6.2 in omp) then tried to break the new rule. A log without any older coda had come out as "no", and so had responses within 3 seconds. That led to the second count and to the present form of "enough to compare". It also showed that late notes and an outside prompt can fake a yes. That led to the check of a yes and to the first limit below.
 
-The check of a yes first asked for starts noted over 4 seconds late. @abarsegov [showed](https://github.com/abarsegov/whales2human/blob/2598826dca99c4fddfd2b67c77d5e8ace6873152/experiments/approach-audit.md) that a delay of exactly 4 seconds passes it, and is enough to turn a coda in the same second into a fresh one. In his replay no coda did anything, one approach in six began together with a coda, and all were noted 4 seconds late. The rule then said yes in 199 of 200 logs. Asking for 4 seconds or more stops that too, but throws out most real yeses: with a tripling and notes up to 4 s late, 5% are left of 99%. So the check now asks whether the coda came first. He had suggested counting that.
+The check of a yes first asked for starts noted over 4 seconds late. @abarsegov [showed](https://github.com/abarsegov/whales2human/blob/2598826dca99c4fddfd2b67c77d5e8ace6873152/experiments/approach-audit.md) that a delay of exactly 4 seconds passes it, and is enough to turn a coda in the same second into a fresh one. In his replay no coda did anything, one approach in six began together with a coda, and all were noted 4 seconds late. The rule then said yes in 199 of 200 logs. Asking for 4 seconds or more stops that too, but throws out most real yeses: with a tripling and notes up to 4 s late, 5% are left of 99%. So the check then asked whether the coda came before the second of the turn. He had suggested counting that.
+
+That wording, merged in [#1711](https://github.com/DenisSergeevitch/whales2human/pull/1711), had a gap too. We tried the program for the check with viewers who are a second off. One who always sees a turn begin a second late let all of those false yeses through, up to 98%. Nobody can see a turn before it begins, so late is the likely side. That is why a coda in the second before the turn no longer counts as before it. In trial runs, not kept here, we also took the doubtful approaches out and asked if the yes still holds, instead of allowing three. That was better when many beginnings cannot be seen, worse for a doubling, and it let up to 6% of the false yeses through. So the three stay.
 
 ## Independent recount
 
 Another model (GPT-6.2 in omp) wrote [recount.py](recount.py) from this plan up to the verdict, without opening the program. Both counted three made-up logs. The answer is yes in one and no in another. The third has decimals, missing stops, overlapping and touching moves, unclear stretches, very short films and moves that end with the film. All counts and verdicts agree, and both results agree to four decimals.
 
+It also rebuilt the check of a yes from the text above alone ([program and logs](https://github.com/lemonleks/whales2human/tree/8dc77315ad0c750c55c29d48aa151b33d48d164b)). In three made-up logs, all 90 approaches got the same kind of coda and the same seconds, and the verdicts agree. One yes stands, two fall. Then it tried three times to break the program. Most of what it found is fixed, such as results laid to the wrong log, and times with a decimal comma. The rest stands above, among the weak spots.
+
 ## What a holder would send back
 
 Holders can run the program themselves, once the [days to leave out](#which-logs) are gone from their files. It prints counts per day, two results with their ranges, and the verdict. With `--counts` it also writes one small table: the seconds and starts of every filming day and class, for both counts. The days in it are numbered, so it gives no dates, no times and no film names. That table is all we need, also for putting logs together (`--together`). The self-test checks that this gives the same answer as putting the films themselves together.
 
-After a yes, one step has to happen where the films are: the check of 30 approaches.
+After a yes, one step has to happen where the films are: the check of 30 approaches, with [check_yes.py](check_yes.py). Its result table has one row per approach: the kind of coda, how late the start was noted, and how long before the turn the first fresh coda came. A mark ties it to the counts of the same log. It holds no film names, dates or times.
 
 ## Several logs
 
 Each log is scored once on its own. When another one arrives, it is scored alone and then once together with all earlier ones, whatever they said. Films and days of different logs are kept apart by their names. The joint run is then the answer, and the single runs stand beside it. A yes from it needs the same check.
 
-This makes small logs useful. Three made-up logs of thesis size arrive one after another ([program](pooled.py), [output](pooled.txt)). The first alone finds a tripling in 38%, all three together in 83%. In the ordinary cases, a yes at any of the three steps is wrong in at most 5%.
+This makes small logs useful. Three made-up logs of thesis size arrive one after another ([program](pooled.py), [output](pooled.txt)). The first alone finds a tripling in 38%, all three together in 83%. In the ordinary cases, a yes at any of the three steps is wrong in at most 5%. The maintainer's own simulator gave up to 6% in 1,000 runs per case ([review](https://github.com/DenisSergeevitch/whales2human/pull/1855#pullrequestreview-6472864932)).
 
 ## Limits and stop rule
 
