@@ -20,7 +20,19 @@ A roll over is a passage from upright (within 45 degrees) to upside down (more t
 | 2. The whale. Spread between tags | 9.5 points | 6.8 | .001 |
 | Second program, from the raw axes, 1,538 rolls | 62.0%, 16 of 17 | 50% | .0001 |
 
-**Test 2 passed as well, but we do not read it as "each whale has a side of its own".** The nine pairs of tags worn by the same whale differ by 12 points, any two tags by 10.5. JOCASTA has 40% in 2014 and 67% in 2016. So tags differ, and the whale is not the reason we can show.
+**Test 2 passed as filed, and we withdraw it.** Three of the tags have an axis of the wrong sign, see the next section. Without them the tags differ no more than chance allows (7.4 points against 6.4, p = .12). Nor are two tags of one whale more alike than any two. So no side of its own is shown for a whale.
+
+### Three tags with a turned axis
+
+Checked after the score, on the advice of @DenisSergeevitch. In sw14_106b, sw14_114b and sw14_119b one axis of the acceleration or of the compass has the wrong sign ([compass repair](../../discoveries/compass-repair.md)). Nobody can tell which. If it is the acceleration, left and right of the roll change places on these tags. They are our three lowest, with 49, 40 and 46%.
+
+| The three tags | Rolls | By the left side | Whales over half | Exact p | Test 2, p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| As filed | 1,769 | 62.3% | 16 of 18 | .00003 | .0007 |
+| **Left out** | 1,532 | **64.2%** | **16 of 17** | .00003 | .12 |
+| Their side turned round | 1,769 | 63.2% | 17 of 18 | .00002 | .08 |
+
+The side of the kind stands in all three, and is a little clearer without the faulty tags.
 
 **An independent recount.** @siriusfreak wrote a program from the plan and ran none of ours: 1,769 rolls, 62.34%, 16 of 18 whales, all 25 tags the same, exact p = .00003. The recount also gives the second program, the full turns, the shifted zero and the place of the tag as they stand below, and supports that the side is the left. It uses the same recordings, so it is no new evidence about whales.
 
@@ -44,7 +56,7 @@ A sign is easy to confuse, so we worked it out from the raw vectors (`side.py`).
 
 A boat with a bent keel turns to one side all the time. If whales rolled left for such a reason, they would also turn one way while they swim upright. A [second plan](../../experiments/right-handed/plan-2.md), frozen in [f4d6af5](https://github.com/boris-timofeenko/whales2human/commit/f4d6af5cf49b143b9e176b6b70889b3a3b155334), asked for that in 26 hours of upright swimming below 100 m.
 
-**They do not.** The mean turn is −0.9 degrees a minute (95% from −3.6 to +1.8), to the right in 8 of 18 whales, p = .55. That is less than a full circle in an hour and a half. A second program from the raw axes gives −0.7 (error 1.6). Tags that turn more to one side do not roll over more by one side (rank r = .15, p = .46). Upright whales hold a mean roll of −1 degree. So by the plan it is **not a crooked body.** The side belongs to the act of rolling over.
+**They do not.** The mean turn is −0.9 degrees a minute (95% from −3.6 to +1.8), to the right in 8 of 18 whales, p = .55. With the compass of the three faulty tags repaired it is −0.3 (−3.2 to +2.5), without them −1.0 (−4.0 to +1.9). That is less than a full circle in an hour and a half. A second program from the raw axes gives −0.7 (error 1.6). Tags that turn more to one side do not roll over more by one side (rank r = .15, p = .46). Upright whales hold a mean roll of −1 degree. So by the plan it is **not a crooked body.** The side belongs to the act of rolling over.
 
 ## At the catch, or whenever it rolls?
 
@@ -79,7 +91,7 @@ Turns pile up to the left through a dive, about one more in every 19 minutes tha
 
 ## Limits
 
-- Females and young off one island, spring of 2014 to 2016, some from one family. All dates are spent in this project for other questions, 1 and 10 April 2015 as already scored ones.
+- Females and young off one island, spring of 2014 to 2016, some from one family. All dates are spent in this project for other questions, 1, 7 and 10 April 2015 and the dates of 2016 as already scored ones.
 - 18 "whales" are 14 names of [S19A](../../SOURCES.md#s19a-retagged-deployment) and 4 tags without a name there. If one of these is a named whale, there are fewer.
 - One kind of tag and one way to turn its axes into those of the whale.
 - Nothing here is about calls or listeners.
