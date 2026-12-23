@@ -31,6 +31,10 @@ No independent source or direct arrival has been established.
 This challenges an inference of silence from a single table. It
 cannot show that the same animals kept talking, or which animal left.
 
+A [startup fault check](../../experiments/pause-coverage/README.md#can-a-startup-fault-mimic-an-earlier-dive)
+removed one of 163 windows in the stricter single-recorder subset.
+It left all 183 primary cases and the paired counterexample unchanged.
+
 ## Does the pressure forecast generalise to other recorders?
 
 When predicting **any** new listing the pressure model lowered

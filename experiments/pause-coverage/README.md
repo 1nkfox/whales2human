@@ -48,6 +48,30 @@ An apparently useful signal is mostly immediate. A simple warning flags 32 windo
 
 Depth, its recent changes and the shallow indicator (M) beat K on 14/14 held dates and all 999 rotations. The advantage shrank from 0.16937 nat to 0.03691 when trained on earlier dates only (6/7 dates better, resampled range −0.027 to +0.104). It shrank to 0.00921 nat among windows that stayed at least 2 m deep (range −0.134 to +0.148). That last restriction uses future pressure and serves only as a diagnostic. Pressure may reflect both a change in behavior and a change in coverage. No sound cue is established. A decisive follow-up needs continuous matched sound, with the surface intervals annotated independently.
 
+### Can a startup fault mimic an earlier dive?
+
+Yes. The [S06 pressure audit](https://github.com/DenisSergeevitch/whales2human/pull/1927)
+and [replay](https://github.com/DenisSergeevitch/whales2human/pull/2032)
+prompted a [post-score check](startup-plan.md). We kept the original
+pressure values and excluded the first five seconds only when finding
+the first and last readings deeper than 20 m. On 134a the first such
+reading moved from 0 to 309.12 s. This changed the bracket for S19A
+line 3909 alone. The 183 main cases and all paired comparisons stayed
+the same, including the one counterexample among ten empty intervals
+with stricter bounds.
+
+The stricter subset now has 162 windows, still 119 with any return
+and 58 with both. For any return, losses K, T, R and M were .60873,
+.61068, .56031 and .44708. For both roles, K, C, H and J were .65932,
+.67673, .79938 and .79731. The main conclusions stand. A first deep
+reading cannot establish when a tag was attached.
+
+Using the inputs and variables from [Replay](#replay), run
+
+```bash
+python3 -B -I "$P/startup.py" . "$D" "$D/clall.txt"
+```
+
 ## Replay
 
 The analysis was checked with Python 3.12.14, NumPy 2.3.5 and SciPy 1.17.0. The code reads only external inputs and the pinned [pressure manifest](../frame-qc/files.tsv). Run from the repository root. Set P to the directory containing this README. The example assumes `experiments/pause-coverage`.
