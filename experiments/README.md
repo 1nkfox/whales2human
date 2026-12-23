@@ -15369,6 +15369,35 @@ python3 strangers.py "$D"/ble705.pkl "$D"/sav679.pkl "$D"/wil532.pkl "$D"/chb706
 
 Expect strangers at -0.124 and +0.117, and differences of -0.371 and -0.549.
 
+## Stroke replay
+
+[T-426 · Result](../theories/failed/stroke-replay.md) · [Plan](stroke-replay-plan.md).
+Use the same directory and all 24 [pinned inputs](stroke-pause.sha256)
+as [Stroke pause](#stroke-pause-after-a-coda), outside the checkout.
+Tested with Python 3.12.13, NumPy 2.5.5 and SciPy 1.18.1.
+Choose a new output name. Keep the case file private.
+
+```sh
+python -I experiments/stroke_replay.py "$D" --cases "$D/replay.csv"
+python -I experiments/stroke_replay_check.py "$D" "$D/replay.csv"
+python -I experiments/stroke_replay_review.py "$D"
+```
+
+The scorer verifies the hashes, runs synthetic checks and reconstructs
+the parent cohort. Expect 15/95 early and 4/49 later pitch delays.
+Both losses occur in 4/8 stable early misses. Matched joint
+counts are 4 vs 0 in 55 early pairs and 0 vs 1 in 26 later pairs.
+The checker reconstructs all 21,247 cases via the separate #426
+reader, fits the waves by direct least squares, steps the filter
+recurrence and selects the primary pairs again. It checks fitting,
+replay and loss labels, including time shifts on late cues. It does
+not redo the interpolation or the secondary matching.
+The [review script](stroke_replay_review.py) reruns the original cohort
+for the [post hoc checks](../theories/failed/stroke-replay.md#what-changes-the-interpretation).
+Expect 4/7 without overdue line 741, 9/15 ignoring stability, 53/446
+on the stable late grid and at least five recent endings at 36/55
+eligible cues vs 5/8,997 grid moments.
+
 ## Stroke pause after a coda
 
 [T-426](../theories/current/stroke-pause.md) · [plan](stroke-pause-plan.md). Inputs: [S19A](../SOURCES.md#s19a-retagged-deployment) `dswp-2014-2016-retagged-maor-2025.csv`, [S01](../SOURCES.md#s01-dominica-dialogues) `DominicaCodas.csv` (only `Date`) and 22 [S06](../SOURCES.md#s06-depth-and-posture) v2 `prh` files (21 are read; `sw16_133bprh13.mat` is pinned but skipped because `sw133b` has no wearer label), saved as `$D/S19A/`, `$D/S01/` and `$D/S06/`. [stroke-pause.sha256](stroke-pause.sha256) lists every file. Both scripts verify the hashes. `sw16_103aprh10.mat` was added after review (it matches [inputs.sha256](inputs.sha256)). It only enters the later-date secondary. Tested with Python 3.12, NumPy 2 and SciPy 1.15+. SciPy reads the MAT files and supplies the Butterworth coefficients. The checker uses no NumPy code of its own.
