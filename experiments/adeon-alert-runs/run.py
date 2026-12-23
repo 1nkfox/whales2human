@@ -37,8 +37,8 @@ def load_inputs(directory):
             for row in reader:
                 raw = row["Time(UTC)"]
                 clock = datetime.strptime(raw, "%Y-%m-%d %H:%M")
-                if clock.strftime("%Y-%m-%d %H:%M") != raw or clock in rows:
-                    raise ValueError(f"Invalid or duplicate time in {name}")
+                if clock in rows:
+                    raise ValueError(f"Duplicate time in {name}")
                 rows[clock] = (row[auto], row["ValidatedSpermWhale"])
         yield name, rows
 

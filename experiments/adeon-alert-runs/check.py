@@ -30,7 +30,8 @@ def source(path):
         validated = fields.index("ValidatedSpermWhale")
         automatic, = [i for i, h in enumerate(fields) if h.split("(")[0] == "AutomatedSpermWhale"]
         for row in table:
-            clock = datetime.fromisoformat(row[time])
+            day, hour_minute = row[time].split(" ")
+            clock = datetime.fromisoformat(f"{day} {hour_minute.zfill(5)}")
             hour_index = clock.date().toordinal() * 24 + clock.hour
             yield hour_index, clock.minute, row[validated], row[automatic]
 
