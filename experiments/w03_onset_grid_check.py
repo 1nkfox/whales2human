@@ -1,13 +1,14 @@
 import csv,sys
 from collections import defaultdict
 from decimal import Decimal
-p=sys.argv[1]
-datecodes={'106a':'2014-04-16','114b':'2014-04-24','119b':'2014-04-29','061b':'2015-03-02','078a':'2015-03-19','085a':'2015-03-26','090a':'2015-03-31'}
+p=sys.argv[1];canonical='--canonical' in sys.argv[2:]
+datecodes={'sw106a':'2014-04-16','sw106b':'2014-04-16','sw114a':'2014-04-24','sw114b':'2014-04-24','sw119a':'2014-04-29','sw119b':'2014-04-29','sw061b':'2015-03-02','sw078a':'2015-03-19','sw078b':'2015-03-19','sw078c':'2015-03-19','sw085a':'2015-03-26','sw090a':'2015-03-31','sw090b':'2015-03-31'}
+canon={'sw106a','sw114b','sw119b','sw061b','sw078a','sw085a','sw090a'}
 records=defaultdict(list)
 with open(p,newline='',encoding='utf-8-sig') as f:
     for line,row in enumerate(csv.DictReader(f),2):
-        rec=row['REC']; day=next((v for k,v in datecodes.items() if k in rec),None)
-        if day is None: continue
+        rec=row['REC']; tag=next((k for k in datecodes if rec.startswith(k)),None); day=datecodes.get(tag)
+        if day is None or (canonical and tag not in canon): continue
         try: t=Decimal(row['TsTo']); end=t+Decimal(row['Duration']); n=int(row['nClicks']); role=int(row['Whale'])
         except: continue
         records[rec].append((t,line,role,n,end,day))
@@ -29,7 +30,7 @@ for adjacency in (False,True):
             pool=[]
             for x in ah:
                 for y in bh:
-                    if abs(x[0]-y[0])<=Decimal('1.5') and (not adjacency or abs(rows.index(x)-rows.index(y))==1):pool.append(abs(x[0]-y[0])<=Decimal('.25'))
+                    if abs(x[0]-y[0])<=Decimal('1.5') and (not adjacency or not any(min(x[0],y[0]) < z[0] < max(x[0],y[0]) for z in rows)):pool.append(abs(x[0]-y[0])<=Decimal('.25'))
             if pool:dates[day].append((lag<=Decimal('.25'),pool))
     ov=[];pv=[]
     for d in sorted(dates):

@@ -2,14 +2,15 @@ import argparse,csv,random
 from collections import defaultdict
 from decimal import Decimal
 
-DATES={'106a':'2014-04-16','114b':'2014-04-24','119b':'2014-04-29','061b':'2015-03-02','078a':'2015-03-19','085a':'2015-03-26','090a':'2015-03-31'}
+DATES={'sw106a':'2014-04-16','sw106b':'2014-04-16','sw114a':'2014-04-24','sw114b':'2014-04-24','sw119a':'2014-04-29','sw119b':'2014-04-29','sw061b':'2015-03-02','sw078a':'2015-03-19','sw078b':'2015-03-19','sw078c':'2015-03-19','sw085a':'2015-03-26','sw090a':'2015-03-31','sw090b':'2015-03-31'}
+CANONICAL={'sw106a','sw114b','sw119b','sw061b','sw078a','sw085a','sw090a'}
 MAX=Decimal('1.500'); NEAR=Decimal('0.250'); WINDOW=Decimal('16')
 
 def dec(s):
     try:return Decimal(s)
     except:return None
 
-def load(path):
+def load(path,canonical=False):
     g=defaultdict(list)
     with open(path,newline='',encoding='utf-8-sig') as f:
         for line,r in enumerate(csv.DictReader(f),2):
@@ -38,7 +39,7 @@ def evaluate(g,adj=False):
             for x in ha:
                 for y in hb:
                     if abs(x['t']-y['t'])>MAX:continue
-                    if adj and abs(rows.index(x)-rows.index(y))!=1:continue
+                    if adj and any(min(x['t'],y['t']) < z['t'] < max(x['t'],y['t']) for z in rows):continue
                     pool.append(abs(x['t']-y['t'])<=NEAR)
             if not pool:counts[d]['pool']+=1;continue
             by[d].append((abs(a['t']-b['t'])<=NEAR,pool))
@@ -51,7 +52,7 @@ def evaluate(g,adj=False):
     return len(dates),sum(map(len,by.values())),dict(totals),{d:dict(v) for d,v in counts.items()},obs,pseudo,stat,exp,null[9499],loo
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--s01',required=True);a=p.parse_args();g=load(a.s01)
+    p=argparse.ArgumentParser();p.add_argument('--s01',required=True);p.add_argument('--canonical',action='store_true');a=p.parse_args();g=load(a.s01,a.canonical)
     for adj in (False,True):
         ndate,n,tot,exc,obs,pseudo,s,e,q,loo=evaluate(g,adj)
         print('adjacency' if adj else 'primary', 'dates',ndate,'eligible',n,'candidates',tot,'excluded',exc)

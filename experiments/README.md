@@ -2340,9 +2340,11 @@ The [plan](w03-onset-grid-plan.md) and replay use the pinned S01 dialogue CSV ou
 ```sh
 python3 -I experiments/w03_onset_grid.py --s01 "$S01"
 python3 -I experiments/w03_onset_grid_check.py "$S01"
+python3 -I experiments/w03_onset_grid.py --s01 "$S01" --canonical
+python3 -I experiments/w03_onset_grid_check.py "$S01" --canonical
 ```
 
-Expect 436 eligible pairs on seven dates, 32.0260% observed near starts vs 21.6341% pseudo (difference +10.3919 points; null 95th 23.3114%). Adjacency-matched sensitivity: 427 pairs, 31.8359% vs 22.0156% (+9.8203 points; null 95th 23.8172%). No rows are republished; roles remain local annotation labels.
+Default (literal all-view dates): 492/888 eligible, 32.0464% observed vs 25.3446% pseudo, equal-date difference +6.7018 points (null 95th 27.5032%). `--canonical`: 436/768, 32.0260% vs 21.6341% (+10.3919 points). Canonical strict-between adjacency sensitivity: 428, 31.8175% vs 21.9978% (+9.8197 points). No rows are republished; roles remain local annotation labels.
 
 The [lag check](w03-lag-plan.md) reads the same table without a cutoff:
 
@@ -44437,4 +44439,3 @@ P="$D/env/bin/python"; E=experiments/shared-turn; G="$D/GOC/gps.csv"
 ```
 
 Each takes under a minute. Expect agreement +0.699, p .0001, `they change together`, and +0.057 for the same place on another day. `attack_turn.py` was written after the score.
-
