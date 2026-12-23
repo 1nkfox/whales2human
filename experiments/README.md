@@ -14804,7 +14804,7 @@ The self-tests run first. They check that a depth sample after t0 cannot change 
 
 ## T-1947 · Direction before a call
 
-[T-1947 prefix-only audit](way-down-prefix-report.md) · [Plan](way-down-prefix-plan.md) · @SeiOkami · [Draft PR #1974](https://github.com/DenisSergeevitch/whales2human/pull/1974) · original [#1947](https://github.com/DenisSergeevitch/whales2human/pull/1947)
+[T-1947 prefix-only audit](way-down-prefix-report.md) · [Plan](way-down-prefix-plan.md) · @SeiOkami · [#1974](https://github.com/DenisSergeevitch/whales2human/pull/1974) · original [#1947](https://github.com/DenisSergeevitch/whales2human/pull/1947)
 
 With the external directory `$D`, use the pinned S19A table at `$D/S19A/retag.csv` and all 22 S06 v2 files at `$D/S06`. Both programs verify the S19A digest and every S06 checksum. Requires Python 3.11+, NumPy and SciPy. The primary scorer reproduces the centered #1947 rule and compares it on the same calls to a direction label using only the ten seconds before call onset. The separate checker independently recalculates row selection, labels, transitions and denominators. All observations are previously examined; no blind dates or new recordings.
 

@@ -1,6 +1,6 @@
 # T-1947 audit · Direction before the call
 
-@SeiOkami · 2026-12-23 · [Draft PR #1974](https://github.com/DenisSergeevitch/whales2human/pull/1974). This is an exploratory reanalysis of the exact previously examined [T-1947](https://github.com/DenisSergeevitch/whales2human/pull/1947) observations, not a replication. The [frozen plan](way-down-prefix-plan.md) asked whether T-1947's 5R1 direction association could be created by its centered phase label, which uses movement 10 seconds before and 10 seconds after a call.
+@SeiOkami · 2026-12-23 · [#1974](https://github.com/DenisSergeevitch/whales2human/pull/1974). This is an exploratory reanalysis of the exact previously examined [T-1947](https://github.com/DenisSergeevitch/whales2human/pull/1947) observations, not a replication. The [frozen plan](way-down-prefix-plan.md) asked whether T-1947's 5R1 direction association could be created by its centered phase label, which uses movement 10 seconds before and 10 seconds after a call.
 
 ## Result
 
