@@ -17,7 +17,7 @@ See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay
 
 ## T-1954 · Rank spacing in hunting sperm whales
 
-[T-1954 failed prediction](../theories/failed/rank-spacing.md) · [Frozen plan](rank-spacing/plan.md) (`da0b38271`) · [Scorer](rank-spacing/score.py) · [Zero-shared-code verifier](rank-spacing/check.py) · [Plot script](rank-spacing/plot.py) · [Figure](rank-spacing/spacing.png) · [ADEON3 dev file hashes](rank-spacing/dev-files.csv).
+[T-1954 failed prediction](../theories/failed/rank-spacing.md) · [Frozen plan](rank-spacing/plan.md) (`fb475780d`) · [Scorer](rank-spacing/score.py) · [Second program by the same agent](rank-spacing/check.py) · [Recount by another agent](rank-spacing/recount.py) · [What the interval excludes](rank-spacing/power.py) · [Plot script](rank-spacing/plot.py) · [Figure](rank-spacing/spacing.png) · [ADEON3 dev file hashes](rank-spacing/dev-files.csv).
 
 **Offline replay needs no audio download:** `check.py` uses only Python 3.11+ standard library; `score.py` needs NumPy (`plot.py` adds Matplotlib). All five pinned input SHA-256 digests (`experiments/adeon/{heading,season}-{windows,pairs}.csv` and `experiments/adeon-listener.sha256`) are checked automatically before scoring.
 
@@ -25,6 +25,8 @@ See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay
 python3 -I experiments/rank-spacing/score.py --self-test
 python3 -I experiments/rank-spacing/score.py --root . --inject
 python3 -I experiments/rank-spacing/check.py --root .
+python3 -I experiments/rank-spacing/recount.py
+python3 -I experiments/rank-spacing/power.py       # power-output.txt, two minutes on twelve cores
 python3 -I experiments/rank-spacing/plot.py --root . --out experiments/rank-spacing/spacing.png
 ```
 
