@@ -20,7 +20,7 @@ def read(path, digest):
         return list(csv.DictReader(f))
 
 
-def mono(root, anchors, support):
+def mono(root, anchors, support, details=False):
     rows = read(anchors, '5d5260d9849c10fb7fd247e520aace1c392cdefeb2f82a7e7b26da4d55105d69')
     cnt = Counter(r['window'] for r in rows)
     comp = defaultdict(list)
@@ -46,7 +46,11 @@ def mono(root, anchors, support):
                 cut = x[j-88:j+353]
                 assert fs==44100 and len(cut)==441
                 status = 'clip' if np.max(abs(cut.astype(float)))>=.999*32768 else 'ok'
-        yield status,int(ref['rows']),ref['day']
+        if details:
+            if status == "ok":
+                yield ref, trial
+        else:
+            yield status,int(ref["rows"]),ref["day"]
 
 
 def pairs(root, risk, panel):
