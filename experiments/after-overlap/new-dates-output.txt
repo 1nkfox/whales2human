@@ -7,10 +7,13 @@ S19A, where the lead was found
 Whose are the early returns? Pulse interval within 0.15 ms of the tag's median
    early returns: 150/157 = 0.955, no pulse interval 0
    other wearer codas: 931/991 = 0.939, no pulse interval 0
+   early returns that are disputed codas: 0 of 157
 
 May 2018 (S04), 76 joint starts
-   wearer: joint 26/11.7, clean 29/21.8, RR 1.67 (95% 0.82 to 3.13)
-      by date: 140 26/9.8 x1.81 143 0/1.9
+   wearer codas disputed: 9
+   early returns that are disputed codas: 0 of 26
+   wearer: joint 26/11.7, clean 28/20.3, RR 1.61 (95% 0.77 to 3.03)
+      by date: 140 26/9.8 x1.66 143 0/1.9
 READING: undecided
    non-wearer: joint 30/30.0, clean 17/30.6, RR 1.80 (95% 1.15 to 5.06)
       by date: 140 26/24.7 x1.48 143 4/5.3 x3.57

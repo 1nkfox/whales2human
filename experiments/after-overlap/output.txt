@@ -69,7 +69,7 @@ Named checks
  non-wearers on one clock: -0.275  95% -0.764 to +0.035  (recordings -0.764 to +0.035, dates -0.663 to +0.113, one-sided low -0.701)
 
 May 2018 (S04), clocks from S19A, non-wearers on one clock
-  399 valid codas, dropped {'no other voice in 15 s': 84}, 139 anchors with a next start
+  399 valid codas, dropped {'disputed': 9, 'no other voice in 15 s': 75}, 139 anchors with a next start
   companion joined: other next 14/33 = 0.424, clocks expect 18.1 = 0.548
   nobody joined: other next 68/106 = 0.642, clocks expect 71.0 = 0.669
   companion joined the wearer: other next 12/30 = 0.400, clocks expect 16.0 = 0.533

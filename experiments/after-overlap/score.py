@@ -6,6 +6,7 @@ May 2018 worksheets need xlrd 2.0.2.
   python3 -I score.py --synthetic          invented whales, no input files
   python3 -I score.py DIR                  DIR/retagged.csv and DIR/S04/*.xls
   python3 -I score.py DIR --cases OUT.csv  also write one line per anchor
+  add --censor to cut the newcomers' waiting time at the end of a recording (Note 6)
 """
 import argparse
 import csv
@@ -28,6 +29,9 @@ SECOND = ["sw106b", "sw114b", "sw119b", "sw061b", "sw078c", "sw085a", "sw090b",
 BIN, NBIN, FOLLOW, HORIZON = 0.25, 120, 30.0, 15.0
 MS2, MS10, ONE = D("0.002"), D("0.010"), D(1)
 HALF_T36 = -0.52
+CENSOR = False  # Note 6: the frozen rule counts 15 s without a next start
+# second views of 20 May 2018, read for the screen on disputed codas only
+SCREEN_ONLY = {"sw140b_Coda_19", "sw140b_Coda_21", "sw140b_Coda_26"}
 # two-sided 95% and one-sided 95% Student t by degrees of freedom
 T975 = {1: 12.7062, 11: 2.200985, 12: 2.178813, 13: 2.160369}
 T95 = {1: 6.3138, 11: 1.795885, 12: 1.782288, 13: 1.770933}
@@ -91,6 +95,7 @@ def read_s19a(root):
 
 
 def read_s04(root):
+    """The 17 scored sheets, disputed codas marked with the help of three more."""
     import xlrd
     out = []
     for row in (HERE / "inputs.sha256").read_text().splitlines():
@@ -111,18 +116,23 @@ def read_s04(root):
             out.append(Coda(i + 1, tag[2:5], tag, clip, focal,
                             "W" if focal == 1 else "0", clicks[0], clicks,
                             v[3] if isinstance(v[3], float) else None))
-    return out
+    mark_disputed(out, view=lambda c: c.rec)  # every clip has its own clock
+    return [c for c in out if c.rec not in SCREEN_ONLY]
 
 
-def mark_disputed(codas):
-    """Wearer codas credited to both wearers on two tags of one date."""
+def mark_disputed(codas, view=lambda c: c.tag):
+    """Wearer codas credited to both wearers on two tags of one date.
+
+    view: codas that share one clock."""
     by = defaultdict(lambda: defaultdict(list))
     for c in codas:
-        by[c.date][c.tag].append(c)
+        by[c.date][view(c)].append(c)
     for tags in by.values():
         names = sorted(tags)
         for i, x in enumerate(names):
             for y in names[i + 1:]:
+                if tags[x][0].tag == tags[y][0].tag:
+                    continue
                 index = defaultdict(list)
                 for b in tags[y]:
                     index[len(b.clicks)].append(b)
@@ -212,6 +222,8 @@ def make_case(rec, opener, cue, ipi_gap=None, joiner=None, after=1):
     k.cue, k.ipi_gap, k.nested = cue, ipi_gap, {}
     k.y = None if nxt is None or nxt.focal is None else 1 - nxt.focal
     k.wait = float(nxt.t - now) if nxt else HORIZON
+    if CENSOR and not nxt:
+        k.wait = max(0.0, min(HORIZON, float(rec.t[-1] - now)))
     k.pair, k.next, k.home = (opener, joiner), nxt, rec
     k.run = rec.runners(now)
     k.newcomer = False
@@ -615,8 +627,13 @@ def one_world(job):
         beta["lo"] <= 0 <= beta["hi"], rho["hi"] < 0
 
 
+def censor(on):
+    global CENSOR
+    CENSOR = on
+
+
 def synthetic(sets, draws):
-    with multiprocessing.Pool() as pool:
+    with multiprocessing.Pool(initializer=censor, initargs=(CENSOR,)) as pool:
         for name, held, joining in (
                 ("independent clocks", 1.0, 0), ("joiner held back, rate x 0.35", .35, 0),
                 ("joiner held back, rate x 0.59", .59, 0),
@@ -738,7 +755,6 @@ def free_slope(cases):
 def may(root, pooled, draws):
     print("\nMay 2018 (S04), clocks from S19A, non-wearers on one clock")
     codas = read_s04(root)
-    mark_disputed(codas)
     groups = defaultdict(list)
     for c in codas:
         groups[c.rec].append(c)
@@ -779,7 +795,9 @@ if __name__ == "__main__":
     ap.add_argument("--sets", type=int, default=200)
     ap.add_argument("--draws", type=int)
     ap.add_argument("--cases", type=Path)
+    ap.add_argument("--censor", action="store_true", help="Note 6")
     a = ap.parse_args()
+    censor(a.censor)
     if a.synthetic:
         synthetic(a.sets, a.draws or 200)
     elif a.root:

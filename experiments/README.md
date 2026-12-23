@@ -42399,8 +42399,8 @@ A second implementation written only from the [plan](dive-anchored-plan.md) gave
 [T-1806 result](../theories/current/after-overlap.md) · [Plan and dated notes](after-overlap/plan.md) · [Input hashes](after-overlap/inputs.sha256)
 
 Python 3.12 with `xlrd==2.0.2`. The retagged [S19A](../SOURCES.md#s19a-retagged-deployment)
-table and 17 [S04](../SOURCES.md#s04-may-recordings) worksheets go outside the
-checkout. The scorer checks every hash. No manual step.
+table and 20 [S04](../SOURCES.md#s04-may-recordings) worksheets (three only for the
+screen on disputed codas) go outside the checkout. Every hash is checked. No manual step.
 
 ```bash
 set -e
@@ -42420,13 +42420,19 @@ python3 -I experiments/after-overlap/rivals.py "$D"
 python3 -I experiments/after-overlap/rivals.py "$D" --last-look
 python3 -I experiments/after-overlap/rivals.py "$D" --new-dates
 python3 -I experiments/after-overlap/rivals.py "$D" --note5
+python3 -I experiments/after-overlap/check_notes.py "$D"
 ```
 
 Expect, in this order and each in under a minute, [output.txt](after-overlap/output.txt),
 [check-output.txt](after-overlap/check-output.txt), [rivals-output.txt](after-overlap/rivals-output.txt),
-[last-look-output.txt](after-overlap/last-look-output.txt), [new-dates-output.txt](after-overlap/new-dates-output.txt)
-and [note5-output.txt](after-overlap/note5-output.txt). Main numbers: 98/262 against
-138.5 expected, β −0.520, ρ −0.548, and the same 1,289 cases from the second program.
+[last-look-output.txt](after-overlap/last-look-output.txt), [new-dates-output.txt](after-overlap/new-dates-output.txt),
+[note5-output.txt](after-overlap/note5-output.txt) and [check-notes-output.txt](after-overlap/check-notes-output.txt).
+Main numbers: 98/262 against 138.5 expected, β −0.520, ρ −0.548, joiner/opener × 0.78
+(wearers × 1.02), May 2018 × 1.61, and the same 1,289 cases from the second program.
+
+Add `--censor` to any call of `score.py` or `rivals.py` to end the newcomers' waiting
+time with the recording ([Note 6](after-overlap/plan.md)). Those outputs are in
+[with-cut](after-overlap/with-cut/output.txt) under the same names. β becomes −0.521.
 
 The invented whales need no input. On eight cores they take about seven, six and one minutes:
 

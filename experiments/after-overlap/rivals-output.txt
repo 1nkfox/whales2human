@@ -7,12 +7,12 @@ A. Held-out log likelihood per clean interval: planned -4.1114, 0.05 -4.1044, 0.
   wearer joined the companion: other next 150/237 = 0.633, clocks expect 161.7 = 0.682
    rho : -0.524  95% -1.083 to +0.034  (recordings -0.954 to -0.140, dates -1.083 to +0.034, one-sided low -0.981)
 
-B. Starts of one's own before anyone else calls, observed / expected
-   wearer: opener 160/130.2 = 1.23, joiner 87/72.7 = 1.20
-   non-wearer: opener 129/121.4 = 1.06, joiner 64/102.7 = 0.62
+B. Starts of one's own before anyone else calls, observed / expected, 498 pairs
+   wearer: opener 160/136.1 = 1.18, joiner 87/72.7 = 1.20
+   non-wearer: opener 129/121.4 = 1.06, joiner 64/108.5 = 0.59
    joiner/opener, both classes: x 0.78 (95% 0.61 to 1.01)
-   joiner/opener, wearer: x 0.97 (95% 0.64 to 1.32)
-   joiner/opener, non-wearer: x 0.59 (95% 0.28 to 1.24)
+   joiner/opener, wearer: x 1.02 (95% 0.70 to 1.49)
+   joiner/opener, non-wearer: x 0.55 (95% 0.23 to 1.32)
 
 C. Second whale 1 to 2 s after the first
   companion second: other next 12/54 = 0.222, clocks expect 20.5 = 0.381

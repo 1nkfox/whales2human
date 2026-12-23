@@ -7,7 +7,7 @@ Early returns, up to 4 s
   S19A wearer, clean codas in company: joint 157/72.2, clean 68/43.9, within dates x1.30 (95% 1.02 to 2.09)
   S19A non-wearer, clean codas all: joint 133/123.0, clean 260/207.4, within dates x0.91 (95% 0.76 to 1.39)
   S19A non-wearer, clean codas in company: joint 133/123.0, clean 91/75.1, within dates x0.99 (95% 0.85 to 1.40)
-  May 2018 wearer, clean codas all: joint 26/11.7, clean 29/21.8, within dates x1.41 (95% 0.72 to 3.85)
+  May 2018 wearer, clean codas all: joint 26/11.7, clean 28/20.3, within dates x1.29 (95% 0.62 to 3.68)
   May 2018 wearer, clean codas in company: joint 26/11.7, clean 18/9.4, within dates x0.91 (95% 0.41 to 2.06)
   May 2018 non-wearer, clean codas all: joint 30/30.0, clean 17/30.6, within dates x1.65 (95% 1.15 to 5.31)
   May 2018 non-wearer, clean codas in company: joint 30/30.0, clean 15/26.0, within dates x1.56 (95% 1.08 to 10.14)

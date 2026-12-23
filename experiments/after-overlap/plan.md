@@ -407,3 +407,16 @@ early returns are disputed codas themselves.
 
 [check_notes.py](check_notes.py), new and without shared code, recomputes the point
 estimates of all three corrections.
+
+**What came out** (same day; default rule [here](rivals-output.txt), with the cut
+[here](with-cut/output.txt)). No verdict or reading changed under either rule.
+
+1. × 0.78 (0.61 to 1.01) for both, × 1.02 (0.70 to 1.49) for wearers, × 0.55 (0.23 to
+   1.32) for others. The review had found the same. "A joining wearer does not wait"
+   was too firm. The test shows no sign of waiting and cannot exclude it.
+2. With the cut: β −0.521 (−0.913 to −0.241), ρ −0.550 (−1.018 to −0.082), and with
+   width 0.2 −0.501 (−0.846 to −0.156) and −0.527 (−1.080 to +0.026).
+3. All nine disputed codas of May had no other voice in the 15 s before them, so no
+   next-caller count changes. Wearer × 1.61 (0.77 to 3.03), still undecided. Within
+   dates × 1.29 (was 1.41), in company × 0.91 (unchanged). No early return, in S19A
+   (157) or in May (26), is a disputed coda.

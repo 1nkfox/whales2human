@@ -5,6 +5,7 @@
   python3 -I rivals.py DIR --last-look    Note 3
   python3 -I rivals.py DIR --new-dates    Note 4
   python3 -I rivals.py DIR --note5        Note 5 (--synthetic --note5: invented whales)
+  add --censor to cut the newcomers' waiting time at the end of a recording (Note 6)
 """
 import argparse
 import importlib.util
@@ -20,6 +21,11 @@ _spec = importlib.util.spec_from_file_location("score", HERE / "score.py")
 S = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(S)
 WIDTHS = (0.05, 0.1, 0.2, 0.4)
+
+
+def censor(on):
+    """Note 6, also for the worker processes."""
+    S.censor(on)
 
 
 class SharpClocks(S.Clocks):
@@ -205,7 +211,7 @@ def analyse(codas, draws):
     later = [k for k in later if k.y is not None]
     return {"study": s, "scores": scores, "best": best, "later": later,
             "beta": s.beta(draws), "rho": s.rho(draws),
-            "time": timing_test(s, s.pairs, draws),
+            "time": timing_test(s, s.pairs_all, draws),
             "rho_later": S.estimate(later, s.offset, draws)}
 
 
@@ -388,7 +394,7 @@ def note5_world(job):
 
 
 def note5_synthetic(sets):
-    with multiprocessing.Pool() as pool:
+    with multiprocessing.Pool(initializer=censor, initargs=(S.CENSOR,)) as pool:
         for name, *world in (("independent clocks", 1.0, 0, False),
                              ("clocks plus joint starts", 1.0, .15, False),
                              ("own steady paces plus joint starts", 1.0, .15, True),
@@ -414,7 +420,6 @@ def note5(root, draws):
                   f"{b:+.3f}  95% {lo:+.3f} to {hi:+.3f}")
             kept += [hi < 0] if name == "beta" else []
     may = S.read_s04(root)
-    S.mark_disputed(may)
     groups = defaultdict(list)
     for c in may:
         groups[c.rec].append(c)
@@ -443,6 +448,13 @@ def note5(root, draws):
           "early return stays a lead" if lead else "early return not robust")
 
 
+def own_next(k, c):
+    """The coda with which a voice of the pair returns within 4 s, if it does."""
+    if c.event and c.span <= 4 and c.t + S.D(c.span) > k.pair[0].t + 1:
+        own = k.home.voices[c.voice]
+        return own[own.index(c) + 1]
+
+
 def new_dates(root, draws):
     codas, _ = S.read_s19a(root)
     S.mark_disputed(codas)
@@ -468,17 +480,22 @@ def new_dates(root, draws):
         near = sum(abs(c.ipi - middle[c.tag]) <= .15 for c in known)
         print(f"   {name}: {near}/{len(known)} = {near / len(known):.3f}, no pulse interval {len(group) - len(known)}")
 
+    back = [n for n in (own_next(k, c) for k in s.pairs_all for c in k.pair if c.focal == 1) if n]
+    print(f"   early returns that are disputed codas: {sum(n.disputed for n in back)} of {len(back)}")
+
     pooled = SharpStudy(codas, one_clock=True)
     pooled.use(0.2)
     clocks = pooled.clocks()
     may = S.read_s04(root)
-    S.mark_disputed(may)
     groups = defaultdict(list)
     for c in may:
         groups[c.rec].append(c)
     recs = [S.Recording(v) for _, v in sorted(groups.items())]
     pairs = [k for r in recs for k in S.who_joined(r, Counter())]
     print(f"\nMay 2018 (S04), {len(pairs)} joint starts")
+    print(f"   wearer codas disputed: {sum(c.disputed for c in may)}")
+    back = [n for n in (own_next(k, c) for k in pairs for c in k.pair if c.focal == 1) if n]
+    print(f"   early returns that are disputed codas: {sum(n.disputed for n in back)} of {len(back)}")
     rr, lo = early_ratio("wearer", early(lambda d: clocks, recs, pairs, 1), draws)
     print("READING:", "held" if lo > 1 else "failed" if rr <= 1 else "undecided")
     early_ratio("non-wearer", early(lambda d: clocks, recs, pairs, 0), draws)
@@ -505,7 +522,7 @@ def one_world(job):
 
 
 def synthetic(sets):
-    with multiprocessing.Pool() as pool:
+    with multiprocessing.Pool(initializer=censor, initargs=(S.CENSOR,)) as pool:
         for name, held, joining, steady in (
                 ("independent clocks", 1.0, 0, False),
                 ("joiner held back, rate x 0.35", .35, 0, False),
@@ -536,7 +553,7 @@ def report(root, draws):
     S.show("   beta", r["beta"])
     S.table(s.pairs, S.SIDES)
     S.show("   rho ", r["rho"])
-    print("\nB. Starts of one's own before anyone else calls, observed / expected")
+    print(f"\nB. Starts of one's own before anyone else calls, observed / expected, {len(s.pairs_all)} pairs")
     spans, o, e = r["time"]
     for f, name in ((1, "wearer"), (0, "non-wearer")):
         print(f"   {name}: opener {o[f, 0]}/{e[f, 0]:.1f} = {o[f, 0] / e[f, 0]:.2f}, "
@@ -568,7 +585,9 @@ if __name__ == "__main__":
     ap.add_argument("--note5", action="store_true", help="Note 5, with or without --synthetic")
     ap.add_argument("--sets", type=int, default=50)
     ap.add_argument("--draws", type=int, default=2000)
+    ap.add_argument("--censor", action="store_true", help="Note 6")
     a = ap.parse_args()
+    censor(a.censor)
     if a.synthetic and a.note5:
         note5_synthetic(a.sets)
     elif a.synthetic:
