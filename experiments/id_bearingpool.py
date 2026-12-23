@@ -20,20 +20,23 @@ fs = st.FS
 sos = butter(4,[2000,45000],fs=fs,btype='bandpass',output='sos')
 
 
-def extract(c, x):
+def extract(c, x, mode="main"):
+    pad = 240 if mode=="wide" else 0
     if not c['complete'] or len(c['t']) < 4:
         return 'short'
     profiles, levels, lags = [], [], []
-    for t in c['t'][[0,1,-2,-1]]:
+    for t in (c['t'][:2] if mode=='prefix' else c['t'][[0,1,-2,-1]]):
         if np.count_nonzero(abs(times-t) < .012) != 1:
             return 'collision'
         k = round((t-c['start']+.5)*fs)
         # 6 ms before and 12 ms after annotation, with local filtering.
-        cut = x[k-720:k+1440]
-        if len(cut)!=2160:
+        cut = x[k-720-pad:k+1440+pad]
+        if len(cut)!=2160+2*pad:
             return 'edge'
         z = sosfiltfilt(sos,cut,axis=0)
-        p = 480+np.argmax(abs(z[480:961]).sum(axis=1))
+        p = 480+pad+np.argmax(abs(z[480+pad:961+pad]).sum(axis=1))
+        if mode=='peak' and np.count_nonzero(abs(times-(t+(p-720-pad)/fs))<.012)!=1:
+            return 'collision'
         if abs(cut[p-240:p+960]).max() >= .999:
             return 'clip'
         lag, corr, edge = st.delay_m1(z[p-60:p+60])
@@ -50,18 +53,18 @@ def extract(c, x):
         levels.append(np.log(abs(z[p]).max()))
         lags.append(lag)
     return dict(c, lag=np.mean(lags[:2]),level=np.mean(levels[:2]),
-                opening=np.mean(profiles[:2],axis=0),target=np.mean(profiles[2:],axis=0))
+                opening=np.mean(profiles[:2],axis=0),target=None if mode=="prefix" else np.mean(profiles[2:],axis=0))
 
 
 def distance(x,y):
     return float(np.sum((x-y)**2))
 
 
-def trial(q, group):
+def trial(q, group, weight=.5):
     def rank(r):
         return -r['end'],r['line']
     def cost(r):
-        return distance((q['opening']+r['opening'])/2,q['target'])
+        return distance((1-weight)*q['opening']+weight*r['opening'],q['target'])
     chosen = dict(lag=min(group,key=lambda r:(abs(r['lag']-q['lag']),rank(r))),
                   recent=min(group,key=rank),
                   level=min(group,key=lambda r:(abs(r['level']-q['level']),rank(r))),
@@ -101,6 +104,42 @@ def report(records):
     for k in ['lag','level','recent','profile']:
         print(k,'role',dict(Counter(r[k+'_agree'] for r in records)))
 
+
+def sensitivity():
+    for ch in (0,1):
+        bank = {m:[] for m in ['main','prefix','wide','peak']}
+        for clip,c in st.join_clips(rows):
+            x,_ = sf.read(root/'S07'/f'{clip}.wav',always_2d=True)
+            for m,items in bank.items():
+                a = extract(c,x if ch==0 else x[:,::-1],m)
+                if isinstance(a,dict):
+                    items.append(a)
+        print('channel',ch+1,'mode n clusters single lag level profile zero')
+        for mode in ('main','prefix','quarter','wide','peak'):
+            weight = .25 if mode=='quarter' else .5
+            base = bank.get(mode,bank['main']) if mode!='prefix' else bank['main']
+            scores = []
+            for q in base:
+                def eligible(r):
+                    return r['rec']==q['rec'] and .02<=q['start']-r['end']<=10
+                group = list(filter(eligible,base))
+                if len(group)<2:
+                    continue
+                if mode=='prefix':
+                    group = list(filter(eligible,bank['prefix']))
+                result = trial(q,group,weight)
+                result['zero']=distance((1-weight)*q['opening'],q['target'])
+                scores.append(result)
+            clusters = sorted({r['cluster'] for r in scores})
+            values = [np.mean([np.mean([r[key] for r in scores if r['cluster']==g])
+                               for g in clusters])
+                      for key in ('single','lag','level','profile','zero')]
+            print(mode,len(scores),len(clusters),*np.round(values,6))
+
+
+if '--controls' in sys.argv:
+    sensitivity()
+    sys.exit()
 
 for ch in (0,1):
     good = []
