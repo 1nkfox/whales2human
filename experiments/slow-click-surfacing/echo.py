@@ -54,7 +54,10 @@ def case(row):
     p = tables["w"][(tables["w"][:, 0] > second - 150) & (tables["w"][:, 0] < second + 1.01)]
     last = p[max(chains(p), key=lambda c: p[c[-1], 0])]
     t, a = slow(tables["l"])
-    run = t[first_run(t, a, last[-1, 0], second + 301)]
+    found = first_run(t, a, last[-1, 0], second + 301)
+    if found is None:  # added after scoring: the first slow click lies between the stop and the end of the chain found here
+        found = first_run(t, a, second, second + 301)
+    run = t[found]
     begin, end = second - 64, int(run[-1]) + 3
     x = fetch(date, begin, end)
     hunting = stack(x, WIDE, last[last[:, 0] >= second - 60, 0] - begin)
@@ -71,6 +74,8 @@ if __name__ == "__main__":
         for r, c in zip(rows, found):
             w.writerow([r["stop_utc"]] + (["", ""] if c is None else [" ".join(f"{v:.3f}" for v in e) for e in c[1:]]))
     use = [c for c in found if c and c[1] and c[2]]
+    if len({c[0] for c in use}) < 2:  # added after scoring: chance needs a second date
+        sys.exit(f"{len(rows)} cases within 90 s, {len(use)} with echoes in both sounds on {len({c[0] for c in use})} date: too few to test")
     match = np.array([[any(abs(h - s[0]) <= TOLERANCE for h in hunt) for _, hunt, _ in use] for _, _, s in use])
     date = np.array([c[0] for c in use])
     days = np.unique(date)
