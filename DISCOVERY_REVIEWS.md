@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+*Reviewed 2026-12-23 in [T-1427 Weber OpenWhale audit](theories/current/weber-openwhale-audit.md) by @crimeacs. No discovery changed and the progress bar is unchanged. Shows that the exploratory `beta ≈ +0.95` Weber slope in [#2176](https://github.com/DenisSergeevitch/whales2human/pull/2176) (`H07`) is a proportional truncation artifact of applying `max/min <= 1.45` to noisy unannotated passive arrays (`39.15 ms` SD); human-verified `S07` (`n = 68`) gives `beta = +0.603 [+0.235, +1.032]` (`11.56 ms` SD), leaving [T-1427](theories/current/weber.md) open.*
+
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*

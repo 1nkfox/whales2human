@@ -44534,3 +44534,13 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## T-1427 · OpenWhale Weber truncation audit
+
+[Page](../theories/current/weber-openwhale-audit.md) · [426 public candidates](weber-openwhale/openwhale_5_10_even_candidates.csv) · [23 group rows](weber-openwhale/group_level_t1427.csv) · [Offline verifier](weber-openwhale/score.py)
+
+```sh
+python3 -I experiments/weber-openwhale/score.py
+```
+
+Expect `WEBER AUDIT PASS`: all `426` candidates `beta = +0.992 [+0.883, +1.095]` (`med_sd = 29.08 ms`), `WhAM_DSWP_S07` (`n = 68`) `beta = +0.603 [+0.235, +1.032]` (`11.56 ms`), `beta_true = 0` (`sigma = 80 ms`) + `max/min <= 1.45` manufactures `beta = +0.756`, and `T-1427` group-level (`14` groups) gives `beta = -0.165` (`95.7 ms` RMS).
+
