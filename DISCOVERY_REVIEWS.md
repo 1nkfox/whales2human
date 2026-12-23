@@ -666,8 +666,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#46](https://github.com/DenisSergeevitch/whales2human/pull/46). No discovery changed. Scored inside each [vocal clan](theories/failed/clan-shared-ending.md) of the same Pacific rows (exploratory reanalysis), the [slowdown](discoveries/closing.md) beat its same-clan peers in Palindrome (84/84 vs 74.00) and Short (13/17 vs 5.83), and all of that advantage came from two field efforts. The frozen label is “dialect-specific” only because Rapid-Increasing tied its peers at 17/18 vs 17.00, a comparator near its ceiling (0.94 expected per forecast), so it does not establish a difference between clans.*
 
-*2026-12-23 · @Nafarion · [#2034](https://github.com/DenisSergeevitch/whales2human/pull/2034). No discovery changed. [One more minute together in depth?](theories/failed/vertical-persistence.md) finds no separation in either side of the motion matches. No independent response, new recording or stage change.*
-
 *Reviewed 2026-12-21 in [#68](https://github.com/DenisSergeevitch/whales2human/pull/68). No discovery changed. Added a conditional four-buoy Norway [arrival-order timing constraint](theories/failed/s09-arrival-order.md) linked to [F01](theories/failed/rapid-invitation.md): all 16 elements agree on sign reversal across buoys A–D, while alternative arrival, cross-buoy association, and surface-echo checks remain open and D was seen before selecting the example.*
 
 *Reviewed 2026-12-20 in [#76](https://github.com/DenisSergeevitch/whales2human/pull/76), author @siriusfreak. No discovery changed. The [partner-stroke test](theories/current/partner-fluke.md) was inconclusive, with 5 of the 15 required calls.*
@@ -3270,3 +3268,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
+*2026-12-23 · @Nafarion · [#2034](https://github.com/DenisSergeevitch/whales2human/pull/2034). No discovery changed. [One more minute together in depth?](theories/failed/vertical-persistence.md) finds no separation in either side of the motion matches. No independent response, new recording or stage change.*
