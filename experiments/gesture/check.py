@@ -12,7 +12,7 @@ import scipy.io
 
 rng = np.random.default_rng(6)
 d = pd.read_csv(sys.argv[1], usecols=[0, 1, 2, 3, 4], names=["tag", "t", "d", "k", "own"], header=0, index_col=False)
-d = d[d.own == 1].sort_values(["tag", "t"])
+d = d[(d.own == 1) & ~((d.tag == "sw106a") & (d.t > 30625))].sort_values(["tag", "t"])
 files = {f[2:4] + f[5:8].lstrip("0") + f[8]: os.path.join(p, f) for p in sys.argv[2:4] for f in os.listdir(p) if f.endswith(".mat")}
 key = {k[2:]: v for k, v in files.items()}
 out = []

@@ -11,4 +11,4 @@ python3 -I $E/check.py S19A.csv S06 S06_NEW             # second program
 python3 -I $E/first_measure.py S19A.csv S06 S06_NEW     # after review: the measure frozen first, double credits, types over all calls
 ```
 
-Expect +3%, one-sided p .32, and +14%, p .16.
+Expect +2%, one-sided p .38, and +12%, p .20. Calls of 106a after its tag came off are left out since 2026-12-23. With them +3%, p .32, and +14%, p .16.

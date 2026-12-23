@@ -22,7 +22,7 @@ def load():
         r = csv.reader(f)
         next(r)
         for x in r:
-            if x[4] == "1.0":
+            if x[4] == "1.0" and not (x[0][2:] == "106a" and float(x[1]) > 30625):  # the tag of 106a came off there, T-298
                 calls.setdefault(x[0][2:].lstrip("0"), []).append((float(x[1]), float(x[2]), x[3]))
     bouts = []
     for path in sorted(glob.glob(sys.argv[2] + "/sw*prh*.mat") + glob.glob(sys.argv[3] + "/sw*prh*.mat")):

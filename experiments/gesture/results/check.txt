@@ -1,1 +1,1 @@
-859 triples, 50 with an odd one in the middle; 28 bouts with both kinds; median off by 3.9 and 4.0 degrees; odd one off by +14%, one-sided p 0.1592
+848 triples, 48 with an odd one in the middle; 27 bouts with both kinds; median off by 4.0 and 4.0 degrees; odd one off by +12%, one-sided p 0.2036
