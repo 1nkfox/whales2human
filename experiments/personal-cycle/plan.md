@@ -135,3 +135,29 @@ Compare adding z vs adding the preceding eligible z in the same tag and
 restored REC, wrapping within block, removing singleton blocks before
 fitting. Both date splits, weighted least squares as above. Report all
 sizes. This is the last diagnostic on these recordings, regardless of sign.
+
+## 2026-12-23 · Requested audit before new scores
+
+Follow [@lwroo's comment](https://github.com/DenisSergeevitch/whales2human/pull/1828)
+on the previously scored 133 forward returns. This is a post-review
+diagnostic of the rotation, not another attempt to pass the original
+gates. The review already disclosed 31 identical rotated pairs and
+32 cases with no new start. Recreate the final forward folds and weights
+unchanged. Track exact ordered role-2 row pairs for the actual and rotated
+feature and report contributions to total error gains with original
+weights. Split by how many actual starts strictly follow the prior
+wearer onset (0, 1 or 2). Report exact onset ties separately if present.
+
+On the one- and two-new-start cases require the last two raw role-2
+marks strictly before the preceding wearer onset within the same restored
+block, last age <=10 s and period in (0,15] at that earlier cutoff,
+just as at the current cutoff. Freeze each original forward fit with
+the actual cue. Replace only the period feature by the previous log
+period at prediction time, preserving current age and all other inputs.
+Compare squared log error on identical rows, averaging within date and ID,
+then dates within ID, then IDs. Show both forecasts, history only,
+date and ID breakdowns, fixed-fit ID and date deletion gains, and
+exclusion of 5151. Seek lower error with the update, majority ID wins,
+positive gains after all deletions and at least three IDs and five dates.
+A failure or insufficient support leaves the update unestablished.
+Verify from raw starts independently. No new data or confirmation.
