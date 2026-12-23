@@ -28,9 +28,12 @@ def hit(history,last):
 def category(n): return min(n,2)
 
 events=[]
+all_active_starts=0
+low_match=0
 for tag,table in rows.items():
     for minute,(_,phase) in table.items():
         if phase not in active or minute-1 not in table or table[minute-1][1]==phase: continue
+        all_active_starts+=1
         hist=labels_at(table,minute)
         if hist is None: continue
         old_changes=category(changed(hist,5))
@@ -41,7 +44,9 @@ for tag,table in rows.items():
             h=labels_at(table,candidate)
             if h is None or h[5]!=hist[5] or category(changed(h,5))!=old_changes: continue
             matched.append(h)
-        if len(matched)<5: continue
+        if len(matched)<5:
+            low_match+=1
+            continue
         group='sw05_199_shared' if tag in ('sw05_199a','sw05_199b','sw05_199c') else tag
         y=hit(hist,10); base=sum(hit(h,10) for h in matched)/len(matched)
         base9=sum(hit(h,9) for h in matched)/len(matched)
@@ -65,4 +70,4 @@ assert len(saved)==len(events)
 for r in saved:
     key=(r['group'],r['tag'],int(r['k']))
     assert any(key==(g,t,k) and int(r['y'])==y and abs(float(r['ref'])-b)<1e-12 and int(r['n'])==n for g,t,k,y,b,n,_,_ in events)
-print(json.dumps({'n_scored':len(events),'group_mean_differences':means,'mean_rd':obs,'p':pval,'boundary_mean_rd':sum(sum(v)/len(v) for v in groups9.values())/len(groups9) if groups9 else None,'controls_scored':len(actual_control),'control_y':sum(actual_control)},sort_keys=True))
+print(json.dumps({'n_starts':all_active_starts,'n_scored':len(events),'abstentions_low_match':low_match,'group_mean_differences':means,'mean_rd':obs,'p':pval,'boundary_mean_rd':sum(sum(v)/len(v) for v in groups9.values())/len(groups9) if groups9 else None,'controls_scored':len(actual_control),'control_y':sum(actual_control)},sort_keys=True))

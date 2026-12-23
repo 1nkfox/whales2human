@@ -71,7 +71,7 @@ def process(tags):
     gd9=defaultdict(list)
     for r in out: gd9[r['group']].append(r['d9'])
     sens=sum(sum(v)/len(v) for v in gd9.values())/len(gd9) if gd9 else None
-    result={'n_exposure_starts':sum(1 for evs in starts.values() for _,lab in evs if lab in EXPOSURE),'n_scored':len(out),'groups':gd,'mean_rd':obs,'exact_one_sided_signflip_p':p,'leave_one_group_out':loo,'boundary_sensitivity_mean_rd':sens,'actual_controls':len(actual_controls),'control_y':sum(x[4] for x in actual_controls),'control_rate':sum(x[4] for x in actual_controls)/len(actual_controls) if actual_controls else None,'abstentions':dict(reasons)}
+    result={'n_exposure_starts':sum(1 for evs in starts.values() for _,lab in evs if lab in EXPOSURE),'n_scored':len(out),'n_abstained':sum(reasons.values()),'groups':gd,'mean_rd':obs,'exact_one_sided_signflip_p':p,'leave_one_group_out':loo,'boundary_sensitivity_mean_rd':sens,'actual_controls':len(actual_controls),'control_y':sum(x[4] for x in actual_controls),'control_rate':sum(x[4] for x in actual_controls)/len(actual_controls) if actual_controls else None,'abstentions':dict(reasons)}
     return out,actual_controls,result
 
 def main():
@@ -79,7 +79,7 @@ def main():
     out=Path('experiments/norway-state-hazard-rows.csv')
     cols=['group','tag','k','label','state','changes','y','ref','n','d','y9','ref9','d9']
     with out.open('w',newline='',encoding='utf-8') as f:
-        w=csv.DictWriter(f,fieldnames=cols);w.writeheader();w.writerows(rows)
+        w=csv.DictWriter(f,fieldnames=cols,lineterminator=chr(10));w.writeheader();w.writerows(rows)
     print(json.dumps(res,sort_keys=True))
     print('rows_file',out,'controls',controls)
 if __name__=='__main__': main()
