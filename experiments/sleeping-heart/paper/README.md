@@ -23,6 +23,10 @@ python3 -I $P/masking.py S06                            # would a beat as at res
 
 **`consistency.py`.** The windows are those of `after.py`: a grid of 240 s from the start of the record, only windows that lie wholly in a rest.
 
+**The rests** are fixed lists in [score.py](../score.py) (`SEEN` and `HELD`, start and length in seconds). They were made by [asleep/rest.py](../../asleep/rest.py) of T-1621: depth and pitch once a second, pitch as a running median over 60 s centred on each second, steeper than 50 degrees up or down, 2 to 40 m deep. Pieces shorter than 180 s are dropped **first**, the rest are joined over gaps of up to 120 s, and those of 500 s or more are kept. A rebuild from the text by @YevgeniyMovsesov matches on four tags and starts 80 to 150 s earlier on the other four. Use the lists to repeat the counts.
+
+**The filter** is a Butterworth band of third order from 1 to 4.6 Hz, run both ways. The smoothing of the logarithm is one of second order at 0.8 Hz, both ways.
+
 ## Why the counts differ from the earlier files
 
 @YevgeniyMovsesov noticed in review that the windows at rest give 77 of 99 here and 84 of 99 in `after.txt`. **The rule is the cause.** `after.py` asks for more than the quantile .99 of 100 copies, which in NumPy is next to the second highest. Here it is the highest. `rule.py` draws both from the same 2,000 copies for each window ([output](results/rule.txt)):
