@@ -44534,3 +44534,16 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+
+## Early arrivals and missing calls
+
+[T-2015](../theories/failed/early-arrival.md) · [Plans, code and full offline replay](early-arrival/README.md).
+Check the aggregate arithmetic with the Python 3.12 standard library from the repository root.
+
+```sh
+python3 -IB experiments/early-arrival/check_summary.py
+```
+
+Expect +.0009209 and −.0002592 Brier gain on the two May days and +.0000299
+with the combined change on the second day. The source replay needs 301
+[pinned inputs](early-arrival/README.md#inputs) outside Git.

@@ -1,6 +1,6 @@
 # Early arrivals and the cost of a missing train
 
-[Study and verdict](../../theories/failed/early-arrival.md) · @astandrik with OpenAI Codex · 23 December 2026
+T-2015 · [#2015](https://github.com/DenisSergeevitch/whales2human/pull/2015) · [Study and verdict](../../theories/failed/early-arrival.md) · @astandrik with OpenAI Codex · 23 December 2026
 
 ## Fast check without the recordings
 
@@ -51,7 +51,7 @@ the source recordings, reconstructed pulse tables, or blind-review files. No fie
 | `S04/*.flac` | 29 | Same [audio folder](https://drive.google.com/drive/folders/1Q6jTnLI9OhtLmjRDMKodFG4sNUi2bCUE), [27 ordinary files](../may-audio.sha256), [links](../voice-id/may.tsv), plus sw140b_Coda_19 and _21 for the second view, [pins](../third-pulse-views.sha256). The extra audio for _26 is unused. |
 | `S07/*.wav` | 219 | [S07, Paradise et al.](../../SOURCES.md#s07-wham-clips), [release](https://huggingface.co/datasets/orrp/DSWP/tree/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be), 1204–1422, including unmapped 1390. [Pins](../stereo-caller-label.sha256). |
 | `deployments.csv` | 1 | Copy [wear estimates](../behaviour-labels/deployments.csv) by @yesetsissenov ([S1821W](../../SOURCES.md#s1821w-wear-estimates)) from this revision. |
-| `faults.csv` | 1 | [T-1927](https://github.com/DenisSergeevitch/whales2human/pull/1927), @sergey-nechaev, use [the pinned file](https://raw.githubusercontent.com/sergey-nechaev/whales2human/00810642d5bcdf85d277e093ab5491ce17a52649/experiments/pressure-faults/faults.csv). |
+| `faults.csv` | 1 | [S2015P](../../SOURCES.md#s2015p-pressure-fault-intervals) · [T-1927](https://github.com/DenisSergeevitch/whales2human/pull/1927), @sergey-nechaev, use [the pinned file](https://raw.githubusercontent.com/sergey-nechaev/whales2human/00810642d5bcdf85d277e093ab5491ce17a52649/experiments/pressure-faults/faults.csv). |
 
 `replay.inputs` checks every digest before processing and again at exit. It intentionally
 rejects changes to a file even where our three columns are identical. Total input

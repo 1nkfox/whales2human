@@ -1,6 +1,6 @@
 # Can missed calls explain a warning that helps on one day and hurts on another?
 
-Exploratory reanalysis · 23 December 2026 · @astandrik with OpenAI Codex · [T02](../current/shared-rhythm.md) · [Plans and replay](../../experiments/early-arrival/README.md) · [Date scores](../../experiments/early-arrival/results/dates.csv)
+T-2015 · [#2015](https://github.com/DenisSergeevitch/whales2human/pull/2015) · Exploratory reanalysis · 23 December 2026 · @astandrik with OpenAI Codex · [T02](../current/shared-rhythm.md) · [Plans and replay](../../experiments/early-arrival/README.md) · [Date scores](../../experiments/early-arrival/results/dates.csv)
 
 **The warning fails its two-day test.** Before another whale has finished its
 first two click intervals, does the start of that series help predict a new call
@@ -360,7 +360,7 @@ and Assayag et al. [S19A](../../SOURCES.md#s19a-retagged-deployment) for dates,
 calls and the reference rhythms. Jacobs et al. [S06](../../SOURCES.md#s06-depth-and-posture)
 and [S1821W](../../SOURCES.md#s1821w-wear-estimates) supply sensor histories and
 estimated wear bounds. Sensor coverage does not continuously verify attachment.
-The pressure exclusion uses [the list in #1927](https://github.com/DenisSergeevitch/whales2human/pull/1927).
+The pressure exclusion uses [S2015P](../../SOURCES.md#s2015p-pressure-fault-intervals), the pinned list from [#1927](https://github.com/DenisSergeevitch/whales2human/pull/1927).
 Gubnitsky et al. [S04](../../SOURCES.md#s04-may-recordings) provide May sheets and
 sound. Paradise et al. [S07](../../SOURCES.md#s07-wham-clips) supply stereo excerpts
 of an old encounter. Source attribution, earlier work and uncertainty travel
@@ -382,7 +382,7 @@ as part of this study.
   with the **arrival of the particular later click** and with the mass assigned
   to options lacking that prefix. [#917](pre-entry-cues.md) also studies
   information available before entry.
-* [Kang et al. (2026)](https://arxiv.org/abs/2603.05938v1) allow excitation and
+* [Kang et al. (2026), S2015K](../../SOURCES.md#s2015k-excitation-and-inhibition) allow excitation and
   inhibition in models of animal calls. We allow both in the audit without
   fitting a Hawkes process. The coarse-cell comparison is motivated by
   [conditional jitter](../../SOURCES.md#s1028j-timing-resolution). It is a
