@@ -716,6 +716,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1493 · A silent listener after a silence is broken](woken/README.md)
 
+[T-1493 · Pressure before a marked reply](before-answer/README.md)
+
 [T-1487 · Whole exchanges missing from the tag tables at the surface](moved-first/README.md)
 
 [T-1479 · First and last calls of a day](greeting/README.md)
@@ -774,7 +776,7 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
 
-[T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md)
+[T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it)
 
 [T-1541 · Do our pages say what the cited papers say? 64 statements read against their papers](source-quotes/README.md)
 
@@ -25339,6 +25341,29 @@ Expect [T-912](../theories/current/arrival-bank.md) to give 17 vs
 sample 12011 on 085a and zero of 20 shifted triples beating or
 matching each of the five audio triples on either channel.
 
+## Two starts before the wearer joins
+
+[T02 report](../theories/failed/two-before.md) · [Plan and subsequent checks](two-before/plan.md).
+Use Python 3.13, NumPy 2.5.5 and SciPy 1.18.1. In an external directory D
+stage [S19A and S07](#stereo-caller-label) as below, using the full CSV filename.
+Add [Jacobs et al. S06 v2](../SOURCES.md#s06-depth-and-posture)
+[sw15_061bprh10.mat](https://data.mendeley.com/public-files/datasets/msvscjgtfp/files/85d44da1-2cd0-4687-88bf-d35bede7abf4/file_downloaded)
+under S06/. Run from the repository root. No manual matching.
+
+```sh
+python3 -I experiments/two-before/audit.py "$D"
+python3 -I experiments/two-before/surface.py "$D"
+python3 -I experiments/two-before/check.py "$D"
+```
+
+All inputs are checked against the [stereo manifest](stereo-caller-label.sha256)
+or [sensor hash](inputs.sha256). Expect 0/10 windows covered, 1166 alone
+passing the decimal proxy, role 3 tied with B, 125/529 outside splits
+above 0.10 ms, 35/42 vs 2/124 primary stereo separations and 4/10 triples
+excluding all surface pairs. The independent script reports a 14.000004
+to 14 sample change, minimum surface margins 40.768 and 13.615 m and
+a fifth-mark distance of 19.921875 vs 0 µs.
+
 ## Stereo caller label
 
 [Page](../theories/current/stereo-caller-label.md) · [plan](stereo-caller-label-plan.md) ·
@@ -30084,6 +30109,24 @@ python -B experiments/coda_806_check.py /path/to/Results.xlsx
 ```
 
 Expect 1,282, 774, 485 and 38 targets respectively, with H4 product .02886 vs −.00751 delayed. Every one-date omission keeps positive gains. The first script also prints primary date scores and 95% paired date intervals. Expect H2 gains of .0858 to .5111 over pooled peers and −.0129 to .2766 over combined history. Removing 7 February 2005 leaves H4 gains of .00157 over zero and .00418 over delayed, both below .01. A separate script refilters each earlier history directly, uses a count identity for multiclass Brier and reconstructs per-row weights. It caught an initial H4 coding error that restricted the calculation to 1+1+3 (10 pairs, both means zero). Applying the planned all-length rule gives matching means to eight decimals on all four tests. No thresholds changed.
+
+## Acceleration at the first click
+
+[T02 · #1820](../theories/failed/click-edge.md) · [Plan and subsequent checks](click-edge/plan.md).
+Use Python 3.11+ (tested with 3.12.13, NumPy 2.5.5 and SciPy 1.18.1).
+Point D to an external directory and OUT to a writable file outside Git.
+Use these original inputs with paths relative to D.
+
+* [S01](../SOURCES.md#s01-dominica-dialogues) and [S19A](../SOURCES.md#s19a-retagged-deployment) as named in [wearer-join.sha256](wearer-join.sha256).
+* [S06](../SOURCES.md#s06-depth-and-posture) v2 under S06/ with the [sensor manifest](translator/sensors.sha256) files for 106a/b, 114b, 119a, 061b, 078a/b, 085a, 090a/b, 091b, 097a, 100a/b, 103a, 115b and 134a.
+* [S1639B](../SOURCES.md#s1639b-wear-intervals-for-surface-crossings) deployments.csv directly in D. No behavior labels needed.
+
+```sh
+python3 -IB experiments/click-edge/score.py "$D" --detail > "$OUT"
+python3 -IB experiments/click-edge/check.py "$D" "$OUT"
+```
+
+The [scorer](click-edge/score.py) checks SHA-256 before use. Omit --detail and redirection for summaries. Expect 860 main, 591 clear, 482 drop and 428 full returns. X0 and X30 are gains from acceleration immediately before the mark and .3 s earlier (+.10663 and +.07086 in main). Event lines give panel, S19A line, set size, baseline log probability and gains in printed column order. Click lines list line, click number, tag, role/position, clear and near flags and the six log steps. Pair lines list B and A lines and their rises at .3 s then zero. Keep this output local. The [second calculation](click-edge/check.py) reads the same verified inputs and checks 16,401 clicks, 192 pairs and both gains per return within 1e−5.
 
 ## Coda 807
 
@@ -42537,6 +42580,29 @@ done
 ```
 
 The first pair of commands needs only the standard library. The screen prints deletion count, fields, disjoint pairs, fields with at least three, all pairs, episodes and seconds. Expect primary 3, 1, 3, 1, 4, 3, .7634. Each audio replay reads the last 23 seconds in six-channel sample order and checks both original and decoded hashes. The no-argument runs test synthetic inputs or arithmetic only. Expect one pair at all widths, opposite hearing orders across the sound-speed interval, two of six target windows and minimum missing counts of six, six and four. The additional [phone 2 check](prefix-checks.md#phone-2-search-center) prints own and unique decisions for both centers. Row 421 loses uniqueness on click two only at the widest lookup when centered on the prediction. An audio or catalogue change requires a new analysis.
+
+## T-1822
+
+[Five-click shape and duration in May](../theories/current/may-five.md)
+· [Plan and file list](may-five/plan.md). Put the 17 original XLS and
+17 matching mono FLAC files from [S04](../SOURCES.md#s04-may-recordings)
+in `$D/S04` with their original names, e.g. `sw140b_Coda_25.xls`.
+Both scripts verify the [worksheet](inputs.sha256) and [audio](may-audio.sha256)
+hashes. Tested with Python 3.14.6, xlrd 2.0.2, NumPy 2.5.5 and
+soundfile 0.14.0. No manual mark selection.
+
+```sh
+python3 -I experiments/may-five/audit.py "$D/S04"
+python3 -I experiments/may-five/check.py "$D/S04"
+```
+
+Expect 3 and 7 primary issues, 128 and 0 within-clip C/O pairs
+before eligibility, zero after it and zero comparison sets. The
+separate 140a check gives 9 issues and two pairs, neither matched.
+The backward check prints the same prior rows at zero and relaxed
+timing, all 20 inversions using 140b clip 25 row 49, 52 and 65 primary
+peaks against 5 and 0 shifted, and a synthetic tie on 140a clip 3.
+No B returns scored.
 
 ## Voice quorum
 

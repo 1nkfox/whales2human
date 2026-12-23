@@ -48,6 +48,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 34 starts.*
 
+*Reviewed 2026-12-23 in [#1821](https://github.com/DenisSergeevitch/whales2human/pull/1821). No discovery changed. [Pressure before a marked reply](theories/current/before-answer.md) gave 11 crossings against 13 controls on five reused dates. No listener check passed.*
+
 *Reviewed 2026-12-22 in [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599). No discovery changed and the progress bar is unchanged. 3,077 Pacific calls on 55 days were restored to [the last-gap test](theories/current/last-gap.md). Its answers are the same.*
 
 *Reviewed 2026-12-22 in [#1605](https://github.com/DenisSergeevitch/whales2human/pull/1605). No discovery changed and the progress bar is unchanged. [Common calls](theories/failed/worn-words.md) are not shown to be shorter than rare ones of the same type.*
@@ -1269,6 +1271,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-21 in [#759](https://github.com/DenisSergeevitch/whales2human/pull/759). No discovery changed. [T-759](theories/current/braided-paths.md) limits one smooth delay model in three selected overlaps without proving separate animals or a response. No stage check changes.*
 
 *Reviewed 2026-12-21 in [#760](https://github.com/DenisSergeevitch/whales2human/pull/760). No discovery changed. [T-760](theories/failed/hydrotime.md) · All four directional timing predictions failed on a different, return-conditioned comparison from #737. The date refits and H4 decomposition qualify the development loss without rescuing the prediction. No progress change.*
+
+*Reviewed 2026-12-23 in [#1820](https://github.com/DenisSergeevitch/whales2human/pull/1820). No discovery changed. [Acceleration at the first click](theories/failed/click-edge.md) missed the planned retention threshold without 2 March. The same recordings cannot establish a listener response or settle the sensor clock. No progress check changed.*
 
 *Reviewed 2026-12-21 in [#761](https://github.com/DenisSergeevitch/whales2human/pull/761). No discovery changed. [Recover a masked length class](theories/failed/date-transfer.md) failed its own T02 test. These day aggregates cannot identify a response by another animal or alter W03.*
 
@@ -2940,12 +2944,15 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1603](https://github.com/DenisSergeevitch/whales2human/pull/1603). No discovery changed. [One depth at a distance?](theories/failed/far-depth.md) tests the main rival of T-1566. Whales 3 to 20 km apart do not hunt nearer in depth in the same dive (166 cases, +.014 log units, p .91), nor over 20 km (143 cases, p .55). So no wide shared movement was found in April. That weakens a wide food layer as the reason for the close companions of March (T-1566), without excluding it then. Local food, sea floor and attention to each other remain. No progress check moves.*
 
 
+2026-12-23 · [#1822](https://github.com/DenisSergeevitch/whales2human/pull/1822) · No discovery changed. [May five-click shapes](theories/current/may-five.md) gave no within-clip comparison at prediction time. The audit evaluates neither a listener outcome nor W03 timing. Progress unchanged.
+
 2026-12-23 · [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) · No discovery changed. [T01 · Earlier feeding clicks](theories/failed/buzz-advance.md) failed against both whales’ histories on reused Norwegian recordings.
 *Reviewed 2026-12-20 in [#128](https://github.com/DenisSergeevitch/whales2human/pull/128), author @siriusfreak. No discovery changed. A [voice-quorum test](theories/failed/voice-quorum.md) found no dives after several voices, with low sensitivity.*
 
 *Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
 
 2026-12-22 · [#1705](https://github.com/DenisSergeevitch/whales2human/pull/1705) · No discovery changed and the progress bar is unchanged. The lead of the heard coda in [T-865](theories/current/lead-placebo.md), an exploratory result outside the discovery table, is [fragile](theories/current/lead-placebo-interval.md): its range widens from 1.12–2.19 to a sensitivity range of 1.02–2.39, which is not calibrated to 95%. The frozen verdict is kept as scored.
+2026-12-23 · [#1824](https://github.com/DenisSergeevitch/whales2human/pull/1824) · No discovery changed. [Two starts before the wearer joins](theories/failed/two-before.md) excludes a simple surface return under stated budgets, but two outside callers remain unassigned on one reused date.
 
 *Reviewed 2026-12-23 in [#1797](https://github.com/DenisSergeevitch/whales2human/pull/1797). No discovery changed. The [Off-beat audit](theories/failed/off-beat-audit.md) found no extra timing gain beyond recent activity. Its masking comparison covered none of the exposed events. The reused dates leave listener direction open and the progress bar unchanged.*
 
@@ -2956,5 +2963,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · [#1792](https://github.com/DenisSergeevitch/whales2human/pull/1792) · **No discovery changed.** [T-1792](theories/current/click-avoidance.md#may-2018-transfer-of-the-attraction-lead) corrects its novelty claim at review: @vezmenov's [#452](https://github.com/DenisSergeevitch/whales2human/pull/452) had already published the same strict S19A fit (4,053 cases, slope −6.6118) and May outcome (strict M0/M1 388.290/388.536 on 819 clicks). Excluding sw140a leaves 678 cases; this PR adds equal-date scoring and exact coda sign flips. Only 14 near cases qualified; fixed M1 lost to M0 (394.915 versus 394.420), exact p = .641, and the post-hoc clipped local-pace check also lost (440.418 versus 439.899). The result remains inconclusive by the coverage gate and supplies no evidence of hearing or synchronisation. No progress check moves.
 
 2026-12-23 · [#1804](https://github.com/DenisSergeevitch/whales2human/pull/1804) · **No discovery changed.** [T-1804](theories/failed/social-brake.md) tested whether a companion's late click specifically predicts abrupt pauses. After independent review corrected an off-plan state mask, the frozen-plan sample had 337 abrupt and 1,100 announced pause-tag rows, representing 315 and 1,008 distinct pauses by B. Abrupt gain was −0.004673/1000 with 0/8 positive A slopes; announced gain was −0.020303, the type contrast was only +0.015631 against +1 required, and shifted-A control failed. Both implementation versions fail; no hearing or social braking is established and no progress check moves.
+
+2026-12-23 · [#1826](https://github.com/DenisSergeevitch/whales2human/pull/1826) · No discovery changed and the progress bar is unchanged. [Three blind readers](experiments/plan-gaps/readers.md) recounted #1354, #1369 and #1445 from their plans. In two of the three they followed the text and not the program. Every verdict came out as published. No finding in the discovery table rests on these three.
 
 *Reviewed 2026-12-23 in [#1832](https://github.com/DenisSergeevitch/whales2human/pull/1832). No discovery changed. [T-1832 · Type-change turn point](theories/failed/type-change-turn.md) finds that an unexpected change of call type by another voice does not help forecast the tag wearer as the next to call (−0.011% and −14.97% against a 2% rule). A failed prediction on reused dates leaves the progress bar and the listener stage where they are.*
