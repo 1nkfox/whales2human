@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1793 · Hunting click gaps and the phase of the stroke](click-stroke.md) | A whale tagged with floor echoes in the sound: the tie stays in midwater, or the gap does not follow the echo within a stroke. Then aim is not the cause. |
 | [T-1789 · How recent do the neighbours’ clicks have to be?](depth-refresh.md) · @ormeilu [#1789](https://github.com/DenisSergeevitch/whales2human/pull/1789) | Compare updated and projected depths with the same identified neighbour and an independent measure of the feeding layer. |
 | [T-1801 · Keeping five clicks](keep-five.md) · @ormeilu [#1801](https://github.com/DenisSergeevitch/whales2human/pull/1801) | Inconclusive. Seek compressed and other five-click calls of equal duration in one caller and bout, with independent recipient tracks. |
 | [T-1805 · Order of calls beyond repeats, no direction in the Pacific](call-entropy.md) | In single callers of another clan the true order is no easier to guess than shuffles once repeats are out. Or a record that differs from itself read backward, which would point to a rule. |
@@ -121,6 +122,11 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-1028 · Which half-second?](half-second.md) | Test whether B follows the arrival time at B more closely than emission at A. Require continuous coverage and within-recording contrasts at the same elapsed time. |
 | [T-1036 · Can the absolute waits rule out a planned power target?](sign-ceiling.md) | Test support before revealing pilot signs. No population or field inference. |
 | [T02 · Shorter-wait calibration](wait-count-power.md) | No sample size recommended: 4/24 null scenarios exceeded the stop. Calibrate the complete test on simulated encounters with shared conditions and missing follow-up. |
+| [T02 · Brief replies](backchannel.md) | Verify short endings on paired tags and compare within prior rhythms. |
+| [T02 · Interleaved pairs](interleaved.md) | Distinguish shared order from two conversations after a skipped turn. |
+| [T02 · Skipped turns](skipped-turn.md) | Test all returns on four localized tracks regardless of order. |
+| [T02 · Joint acceleration](conductor.md) | Test a prespecified leader on independent localized trios. |
+| [T02 · Full turns](tempo-loop.md) | Test intervals beginning after the cue on localized trios. |
 | [T-49 · Drawing level](convergence.md) | Synchronized tag pairs with both tempos and evidence separating the caller’s movement from the recipient’s. |
 | [W03 / T02 · Overdue click](overdue.md) | Test the timing bounds on a new localized pair with verified direct paths. |
 | [W03 · First short gap](w03-short-gap.md) | The earlier fourth mark precedes the later fourth mark in all three selected switches, with source and path uncertainty. Seek separately localized and independently marked clicks. |
@@ -510,6 +516,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | [T-509 · Search pace and departure](shallow-search.md) | [Timing audit](pace-before-tilt.md) found two departures on one date at first decisions. Verify arrivals and attachment on new paired dates. |
 | [T-610 · Turns after shared search clicks](shared-search.md) | Determine whether callers switch within a train. With one caller per bout, the five-second forecast always lost on average to keeping direction. |
 | [W01 · Slowdown beyond the rhythm so far](w01-rhythm-template.md) | A pool with more years, then blind 13+ click annotations from new years, scored by the frozen template scorer. On reused S02 years the slowdown beat other-year rhythm-matched peers by +7.2 points (263/279 against 242.90), but the year interval ran from −0.95 to +11.7, so the result is inconclusive. Post hoc, most of the excess sits in forecasts without close rhythm neighbours (+3.4 points in the closest third, where 92 of 93 codas cannot miss). |
+| [T-1711 · After a coda, does a whale set off towards another one?](next-approach.md) | A test fixed before the data. It compares the first 10 seconds after a coda with the next 10, on films that show the next move. Bring a log with start times of approaches, touches and codas. |
 | [T-116 · Terminal ornament](terminal-ornament.md) | A passive ornament test on continuously covered exchanges with two independently identified callers, contrasting ornamented codas with matched unornamented controls. Owned by @crimeacs · [#116](https://github.com/DenisSergeevitch/whales2human/pull/116). |
 | [Would our listener tests notice a language?](human-control.md) | T-866 finds people talking in 99 of 100 samples, T-896 in none. A test of what comes next that first works on people. |
 
