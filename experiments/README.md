@@ -40508,7 +40508,7 @@ python3 -I experiments/s06_depth_carryover.py "$D/S06" --details
 python3 -I experiments/s06_depth_carryover_check.py "$D/S06" --details
 ```
 
-Expect 13 date codes, 19 eligible deployments and 120 scored dives. Date-equal lag-one score +0.05623365 against a shuffled mean −0.19751940 (21/4,999, p .0044); linear detrending reverses it (−0.33778134, p .9788). The second program independently reconstructs episode boundaries. No raw pressure rows or traces are included.
+Expect 13 date codes, 19 eligible deployments and 120 scored dives. Date-equal lag-one score +0.05623365 against a shuffled mean −0.19751940 (21/4,999, p .0044); restandardized linear residuals −0.33778134 (p .9788); plain residuals −0.17739506 vs −0.31530094 shuffled (92/4,999, p .0186). The second program independently reconstructs episode boundaries and the plain-residual check. No raw pressure rows or traces are included.
 
 ## Dive memory
 

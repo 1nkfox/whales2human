@@ -58,6 +58,25 @@ def date_scores(data):
     for name,z in data.items(): by.setdefault(name[:8],[]).append(tag_score(z))
     return {d:sum(x)/len(x) for d,x in by.items()}
 
+def residual(z):
+    x=[i-(len(z)-1)/2 for i in range(len(z))]
+    slope=sum(a*b for a,b in zip(z,x))/sum(a*a for a in x)
+    q=[a-slope*b for a,b in zip(z,x)]
+    sd=math.sqrt(sum(a*a for a in q)/len(q))
+    return [0.0]*len(q) if sd==0 else [a/sd for a in q]
+
+def plain_residual(z):
+    x=[i-(len(z)-1)/2 for i in range(len(z))]
+    slope=sum(a*b for a,b in zip(z,x))/sum(a*a for a in x)
+    return [a-slope*b for a,b in zip(z,x)]
+
+def residual_date_scores(data,standardize):
+    by={}
+    for name,z in data.items():
+        q=residual(z) if standardize else plain_residual(z)
+        by.setdefault(name[:8],[]).append(sum(a*b for a,b in zip(q[:-1],q[1:]))/(len(q)-1))
+    return {d:sum(x)/len(x) for d,x in by.items()}
+
 def run(folder):
     series,counts,fsmap=verify_and_load(folder)
     dates=sorted({name[:8] for name in series})
@@ -73,5 +92,15 @@ def run(folder):
         ge+=s>=observed; means+=s; total+=1
     print(f'INDEPENDENT primary={observed:.8f}; nullmean={means/total:.8f}; ge={ge}/4999; p={(1+ge)/5000:.4f}')
     for d in sorted(obs):print(f'date {d}: {obs[d]:.8f}')
+    # Plain-amplitude OLS residual sensitivity, independently coded with loops.
+    plain=residual_date_scores(series,False); op=sum(plain.values())/len(plain)
+    rng2=np.random.default_rng(20261223); nge=0; nsum=0.0
+    for _ in range(4999):
+        sh={n:rng2.permutation(z) for n,z in series.items()}
+        ds=residual_date_scores(sh,False); value=sum(ds.values())/len(ds)
+        nsum+=value; nge+=value>=op
+    print(f'INDEPENDENT plain residual={op:.8f}; nullmean={nsum/4999:.8f}; ge={nge}/4999; p={(1+nge)/5000:.4f}')
+    z103=series['sw16_103aprh10.mat']; q103=plain_residual(z103)
+    print(f'INDEPENDENT sw16_103aprh10 scored n={len(z103)}; strictly_descending={all(a>b for a,b in zip(z103,z103[1:]))}; residual_sd={math.sqrt(sum(a*a for a in q103)/len(q103)):.1e}; zero_convention_score={tag_score([0.0]*len(q103)):.1f}')
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('directory',type=Path);ap.add_argument('--details',action='store_true');run(ap.parse_args().directory)
