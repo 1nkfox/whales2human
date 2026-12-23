@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import math
+import random
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -153,8 +154,35 @@ def main():
             raise SystemExit(f"date mismatch {day}: {numerical} != {expected}")
     diff = [v[4] for v in daily.values()]
     observed = sum(diff) / len(diff)
+    date_acc = sum(v[2] for v in daily.values()) / len(daily)
+    unit_acc = sum(v[3] for v in daily.values()) / len(daily)
     if abs(observed - summary["difference"]) > 2e-11:
         raise SystemExit("overall paired difference differs")
+    if abs(date_acc - summary["date_accuracy"]) > 2e-11 or abs(unit_acc - summary["unit_accuracy"]) > 2e-11:
+        raise SystemExit("overall accuracies differ")
+    rng = random.Random(16)
+    differences = [v[4] for _, v in sorted(daily.items())]
+    replicates = sorted(sum(differences[rng.randrange(len(differences))]
+                            for _ in differences) / len(differences) for _ in range(10_000))
+    interval = (replicates[int(0.025 * 9_999)], replicates[int(0.975 * 9_999)])
+    if any(abs(x-y) > 2e-11 for x, y in zip(interval, summary["bootstrap_95"])):
+        raise SystemExit("date bootstrap interval differs")
+    by_unit = defaultdict(list)
+    for unit, day, da, ua, n in cell:
+        by_unit[unit].append((da, ua, n))
+    unit_file = {}
+    with (a.out / "unit_scores.csv").open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f): unit_file[r["unit"]] = r
+    if set(unit_file) != set(by_unit): raise SystemExit("per-unit rows differ")
+    for unit, cells in by_unit.items():
+        got = unit_file[unit]
+        means = (sum(z[0] for z in cells) / len(cells),
+                 sum(z[1] for z in cells) / len(cells),
+                 sum(z[0] - z[1] for z in cells) / len(cells))
+        if int(got["cells"]) != len(cells) or int(got["n_scored"]) != sum(z[2] for z in cells):
+            raise SystemExit(f"per-unit counts differ for {unit}")
+        if any(abs(float(got[k]) - v) > 2e-11 for k, v in zip(("date_accuracy", "unit_accuracy", "difference"), means)):
+            raise SystemExit(f"per-unit metrics differ for {unit}")
     if dict(sorted(candidate_hist.items())) != {int(k): v for k, v in summary["candidate_count_histogram"].items()}:
         raise SystemExit("training-defined class counts differ")
     if dict(sorted(excluded.items())) != summary["unsupported_test_labels_by_type"]:
