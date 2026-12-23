@@ -42662,7 +42662,7 @@ A second implementation written only from the [plan](dive-anchored-plan.md) gave
 
 [Result](../theories/current/two-kinds.md) · [First plan](two-kinds-plan.md) · [Follow-up plan](two-kinds-follow-plan.md) · [Expected output](two-kinds-output.txt)
 
-Keep the inputs outside the checkout in `D`: `S182C/clickspec.csv` ([S182C](../SOURCES.md#s182c-click-spectra)), `S19A/retag.csv` ([S19A](../SOURCES.md#s19a-retagged-deployment)), `S58B/codamd.csv` and `S58B/codasp.csv` ([S58B](../SOURCES.md#s58b-spectral-labels)) and the 16 [S06](../SOURCES.md#s06-depth-and-posture) `prh` files listed in [two-kinds.sha256](two-kinds.sha256) in `S06/`. Every program checks the files it reads. Python 3.12 with NumPy, SciPy and, for the second program, pandas. The programs import `two_kinds.py` from their own folder, so leave out `-I`. No manual steps.
+Keep the inputs outside the checkout in `D`: `S182C/clickspec.csv` ([S182C](../SOURCES.md#s182c-click-spectra)), `S19A/retag.csv` ([S19A](../SOURCES.md#s19a-retagged-deployment)), `S58B/codamd.csv` and `S58B/codasp.csv` ([S58B](../SOURCES.md#s58b-spectral-labels)) and the 19 [S06](../SOURCES.md#s06-depth-and-posture) `prh` files listed in [two-kinds.sha256](two-kinds.sha256) in `S06/`. Every program checks the files it reads. Python 3.12 with NumPy, SciPy and, for the second program, pandas. The programs import `two_kinds.py` from their own folder, so leave out `-I`. No manual steps.
 
 ```sh
 python experiments/two_kinds.py "$D" counts           # depth only
@@ -42674,7 +42674,8 @@ python experiments/two_kinds_checks.py "$D"           # its checks
 python experiments/two_kinds_follow.py "$D" control   # 1 min; also counts and known
 python experiments/two_kinds_follow.py "$D" score     # the follow-up
 python experiments/two_kinds_follow_checks.py "$D"    # its checks, 30 s
+python experiments/two_kinds_follow_all.py "$D"       # with the three whales left out by mistake, added after the score, 30 s
 python experiments/two_kinds_second.py "$D"           # second program
 ```
 
-Expect K = +0.938 [+0.541, +1.227] and `undetermined`, then T = +0.0528 [+0.0165, +0.0892] and `repeats`.
+Expect K = +0.938 [+0.541, +1.227] and `undetermined`, then T = +0.0528 [+0.0165, +0.0892] and `repeats`. With the three added whales T = +0.0547 [+0.0249, +0.0845] and `repeats`.
