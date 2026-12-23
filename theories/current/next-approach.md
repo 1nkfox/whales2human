@@ -2,7 +2,7 @@
 
 @lemonleks with omp (Claude Opus 5.6) · [#1711](https://github.com/DenisSergeevitch/whales2human/pull/1711) · 22 December 2026 · [Plan](../../experiments/next-approach/plan.md) · A test fixed before the data. No result yet
 
-**This page answers nothing yet.** It fixes the question and the rule before anyone in this project has seen the data, and shows how the rule did on made-up logs. The data are film logs that other teams hold.
+**This page answers nothing yet.** It fixes the question and the rule before anyone in this project has seen the logs it asks for, and shows how the rule did on made-up logs. Other teams hold these logs. On a few days, earlier work here had already read what the whales did. The plan [leaves them out](../../experiments/next-approach/plan.md#which-logs).
 
 A **coda** is a short pattern of clicks. An **approach** is a change of course by which a whale closes in on another.
 
@@ -19,7 +19,7 @@ Take the moments when no whale in view is approaching or touching another. After
 - If a call leads to a move, the first 10 seconds have more.
 - If the whales are just in a lively mood, both have about the same.
 
-The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it is clearly below 1.5, and otherwise **cannot tell**. If both hold, it is yes. A yes counts only after someone has looked at 30 of the approaches without hearing the sound, to make sure that the call really came before the turn.
+The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it is clearly below 1.5, and otherwise **cannot tell**. If both hold, it is yes. A yes counts only after someone has looked at 30 of the approaches without hearing the sound, to see whether the calls really came before the turns.
 
 ## What made-up logs taught us
 
@@ -27,9 +27,9 @@ The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it
 
 **The new version stays quiet in such logs.** At the sizes of the published logs, it says yes wrongly in at most 6% of logs in the ordinary cases we tried. With five times the film this rises to at most 11%.
 
-**Two things can still fake a yes.** One is approaches that were noted too late, so that a call made during the turn seems to come before it. The look at 30 approaches is there for that. In our worst case it cuts such wrong yeses from 98% to at most 3%, or 7% if the viewer is up to a second off. The other is anything that draws both a coda and an approach, such as a whale coming into view. These films cannot rule that out.
+**Two things can still fake a yes.** One is approaches that were noted too late, so that a call made during the turn seems to come before it. The look at 30 approaches is there for that, and [a small program](../../experiments/next-approach/check_yes.py) runs it where the films are. In our worst case it cuts such wrong yeses from 98% to at most 3%, even if the viewer always sees a turn begin a second late. With a viewer two seconds late it fails. The other is anything that draws both a coda and an approach, such as a whale coming into view. These films cannot rule that out.
 
-**Small logs cannot settle it.** Chance of a yes if a coda really
+**One small log cannot settle it.** Chance of a yes if a coda really
 
 | Log | doubles new approaches | triples them |
 | --- | ---: | ---: |
@@ -37,13 +37,17 @@ The answer is **yes** if the ratio of the two is clearly above 1.3, **no** if it
 | 2020 paper, 1,324 codas, if all film was coded | 17–27% | 75–92% |
 | The same codas, if about 8 hours were coded | 9–12% | 38–52% |
 
+**Several small logs together can.** Of three made-up logs of thesis size, the first alone finds a tripling in 38%, all three together in 83%. So every further log counts, even a short one. The [plan](../../experiments/next-approach/plan.md#several-logs) fixes how they are put together.
+
 With five times the film of the 2020 paper, a doubling was found in 69 to 81% of made-up logs if all of it was coded. If only about 8 of every 25 hours were, it was found in 33 to 47%.
 
 ## What would move this forward
 
-1. **A log with start times** of approaches, touches and codas, with codas noted through whole films. We wrote to the authors of the Mauritius log on 22 December ([#26](https://github.com/DenisSergeevitch/whales2human/pull/26#issuecomment-7963319074)), and on the same day to the Dalhousie team that filmed off the Galápagos in 2023. Delivery is not confirmed, and there is no reply yet.
+1. **A log with start times** of approaches, touches and codas, with codas noted through whole films. We wrote to the authors of the Mauritius log on 22 December ([#26](https://github.com/DenisSergeevitch/whales2human/pull/26#issuecomment-7963319074)), and on the same day to the Dalhousie team that filmed off the Galápagos in 2023. On 23 December we asked the team that flew drones over [tagged whales](https://doi.org/10.1002/ece3.72472) off the Azores. Delivery is not confirmed, and there is no reply yet.
 2. **If the answer is yes, films that show who called.** Three hydrophones and a camera can match clicks to whales ([S130](../../SOURCES.md#s130-mauritius-sparring)). Only that can show that one whale's call goes before *another* whale's move.
 3. **Then an experiment:** play a call and watch. Only that can show that the call itself matters. It needs a team with permits.
+
+On 23 December we looked for films with sound that anyone can download. We found none beyond the two already known here: one scene off the Azores ([S117A](../../SOURCES.md#s117a-azores-audit)), and the birth film of 2023, whose sound has no clock ([T-64](birth-listeners.md)).
 
 ## Limits
 

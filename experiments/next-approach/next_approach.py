@@ -1,10 +1,12 @@
 """Does a whale set off towards another one sooner just after a coda than a little later?
 
-The rule was fixed before anyone here had opened a film log. See plan.md. Needs Python 3.11 or newer and numpy.
+The rule was fixed before anyone here had seen the logs it asks for. Take out the days listed in plan.md under "Left out"
+before you run it. Needs Python 3.11 or newer and numpy.
 
   python3 -I next_approach.py --self-test               check the counting against a plain second version
   python3 -I next_approach.py --example DIR             write a made-up log, to show the format
-  python3 -I next_approach.py --log films.csv moves.csv codas.csv [blind.csv]
+  python3 -I next_approach.py --log films.csv moves.csv codas.csv [blind.csv] [--counts counts.csv]
+  python3 -I next_approach.py --together counts.csv ... put logs together from their counts, in order of arrival
   python3 -I next_approach.py --simulate [--runs 500]   what the rule says on made-up logs
 
 films.csv  film,day,length_s          one row per film; the day may be any label
@@ -12,7 +14,9 @@ moves.csv  film,kind,start_s,stop_s   kind is approach or touch; stop_s may be e
 codas.csv  film,start_s               every coda heard, whoever made it
 blind.csv  film,start_s,stop_s        sound that could not be judged, or whales out of view
 
-Only counts per day and the verdict are printed, no times and no film names.
+Only counts per day and the verdict are printed, no times and no film names. counts.csv holds the seconds and starts of
+each filming day and class, for both counts. Its days are numbered, so it gives no dates. Nothing else is needed to put
+logs together.
 """
 
 import argparse
@@ -285,8 +289,31 @@ def self_test():
     made = example()
     assert (length == made[0]).all() and (moving[:, :-1] == (made[2] | made[3])).all()
     assert (approach[:, :-1] == begins(made[2])).all() and (coda[:, :-1] == made[4]).all()
+    # Rows that a decimal comma has split, times that are no numbers, and moves that stop before they start.
+    with tempfile.TemporaryDirectory() as folder:
+        for row in ("f,approach,40,5,55", 'f,approach,"40,5",55', "f,approach,,55", "f,approach,55,40"):
+            pathlib.Path(f"{folder}/moves.csv").write_text(f"film,kind,start_s,stop_s\n{row}\n", encoding="utf-8")
+            try:
+                taken = rows(f"{folder}/moves.csv", "film", "start_s")
+            except SystemExit:
+                continue
+            raise AssertionError(f"taken as {taken}")
+    # Logs put together from their counts give the same answer as logs put together film by film.
+    logs = []
+    with tempfile.TemporaryDirectory() as folder:
+        paths = [f"{folder}/{log}.csv" for log in range(3)]
+        for log, path in enumerate(paths):
+            length, day, nearing, touching, coda = simulate(rng, 150, 20, 90, 0.05, 0.01 * 2**log, effect=2.0)
+            placed, noted = both(length, nearing | touching, begins(nearing), coda, np.zeros_like(coda))
+            write_counts(path, day, placed, noted)
+            logs.append((1000 * log + day, placed, noted))
+        from_counts = read_counts(paths)
+    film_by_film = [np.concatenate(x) for x in zip(*logs, strict=True)]
+    first, second = (judge(*x, np.random.default_rng(1), 200) for x in (from_counts, film_by_film))
+    assert first == second and first[1]["enough"]
     print(
-        f"self-test passed: {checked} films counted twice, one planted case, {len(empty)} logs with nothing to compare"
+        f"self-test passed: {checked} films counted twice, one planted case, {len(empty)} logs with nothing to compare, "
+        f"{len(logs)} logs put together from their counts"
     )
 
 
@@ -295,7 +322,19 @@ def rows(path, *columns):
         table = csv.DictReader(f)
         if set(columns) - set(table.fieldnames or ()):
             raise SystemExit(f"{path} needs the columns {', '.join(columns)}, separated by commas")
-        return list(table)
+        listed = list(table)
+    for r in listed:
+        try:
+            # Columns in _s are times. A decimal comma, as in 40,5, splits one into two fields and shifts the others.
+            times = {k: float(v or "") for k, v in r.items() if k is None or k.endswith("_s") and (v or k != "stop_s")}
+            fits = all(0 <= x < np.inf for x in times.values())
+        except (TypeError, ValueError):
+            fits = False
+        if not fits:
+            raise SystemExit(f"{path}: times must be numbers such as 95 or 95.4, with a point: {r}")
+        if times.get("stop_s", np.inf) < times.get("start_s", 0):
+            raise SystemExit(f"{path}: this stops before it starts: {r}")
+    return listed
 
 
 def read_log(paths):
@@ -360,13 +399,38 @@ def write_example(folder):
     return ", ".join(f"{n}.csv ({len(x) - 1} rows)" for n, x in files.items())
 
 
-def score(paths):
-    length, day, moving, approach, touch, coda, blind = read_log(paths)
-    placed, noted = both(length, moving, approach, coda, blind)
-    print("day  films  codas  approaches  touches without one | fresh: seconds, starts | older: seconds, starts")
-    for name, m in [*((d, day == d) for d in np.unique(day)), ("all days", np.full(day.size, True))]:
-        t1, a, t0, b = placed[m].sum((0, 1))
-        print(f"{name}  {m.sum()}  {coda[m].sum()}  {approach[m].sum()}  {touch[m].sum()} | {t1}, {a} | {t0}, {b}")
+COUNTS = ("day", "starts", "class", "fresh_s", "fresh_starts", "older_s", "older_starts")
+
+
+def write_counts(path, day, placed, noted):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        out = csv.writer(f)
+        out.writerow(COUNTS)
+        for i, d in enumerate(np.unique(day), 1):
+            for starts, table in (("placed", placed), ("noted", noted)):
+                out.writerows((i, starts, j, *row) for j, row in enumerate(table[day == d].sum(0)))
+
+
+def read_counts(paths):
+    """The tables of one or more logs, with one row per filming day. Days of different logs are kept apart."""
+    day, tables = [], []
+    for log, path in enumerate(paths):
+        listed = rows(path, *COUNTS)
+        cells = {(int(r["day"]), r["starts"], int(r["class"])): [int(r[c]) for c in COUNTS[3:]] for r in listed}
+        kinds, classes = ("placed", "noted"), range(len(EDGES) + 2)
+        days = range(1, len(listed) // (len(kinds) * len(classes)) + 1)
+        if (
+            len(listed) != len(cells)
+            or set(cells) != {(d, k, j) for d in days for k in kinds for j in classes}
+            or not days
+        ):
+            raise SystemExit(f"{path} is not a complete table of counts")
+        day.append(10**6 * log + np.array(days))
+        tables.append(np.array([[[cells[d, k, j] for j in classes] for d in days] for k in kinds]))
+    return np.concatenate(day), *np.concatenate(tables, 1)
+
+
+def report(day, placed, noted):
     say, first, second = judge(day, placed, noted, np.random.default_rng(20261222), 2000)
     print(f"starts expected in the rarer kind of seconds: {first['expected']:.1f} (at least {MIN_EXPECTED} are needed)")
     print(f"days with starts: {first['days']} (at least {MIN_DAYS} are needed)")
@@ -376,11 +440,33 @@ def score(paths):
     print(f"verdict: {say}")
 
 
+def score(paths, counts):
+    length, day, moving, approach, touch, coda, blind = read_log(paths)
+    placed, noted = both(length, moving, approach, coda, blind)
+    print("day  films  codas  approaches  touches without one | fresh: seconds, starts | older: seconds, starts")
+    for name, m in [*((d, day == d) for d in np.unique(day)), ("all days", np.full(day.size, True))]:
+        t1, a, t0, b = placed[m].sum((0, 1))
+        print(f"{name}  {m.sum()}  {coda[m].sum()}  {approach[m].sum()}  {touch[m].sum()} | {t1}, {a} | {t0}, {b}")
+    if counts:
+        write_counts(counts, day, placed, noted)
+    report(day, placed, noted)
+
+
+def together(paths):
+    day, placed, noted = read_counts(paths)
+    print(f"logs: {len(paths)}, filming days: {day.size}")
+    report(day, placed, noted)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--example", metavar="DIR")
     ap.add_argument("--log", nargs="+", metavar="CSV")
+    ap.add_argument(
+        "--counts", metavar="CSV", help="with --log: also write the table that is needed to put logs together"
+    )
+    ap.add_argument("--together", nargs="+", metavar="CSV")
     ap.add_argument("--simulate", action="store_true")
     ap.add_argument("--runs", type=int, default=500)
     ap.add_argument("--scale", type=int, default=1, help="multiply films, days and codas of the made-up logs")
@@ -393,7 +479,9 @@ def main():
     if a.log:
         if len(a.log) not in (3, 4):
             ap.error("--log needs films.csv, moves.csv, codas.csv and, if there is one, blind.csv")
-        score(a.log)
+        score(a.log, a.counts)
+    if a.together:
+        together(a.together)
     if a.simulate:
         run_simulation(a.runs, a.scale, a.procs)
 
