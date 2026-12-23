@@ -21,7 +21,14 @@ def run(cmd: list[str]) -> subprocess.CompletedProcess[str]:
 def main() -> None:
     # 1. --list prints curated checks
     ls = run([sys.executable, "-I", str(TOOL), "--list"])
-    assert ls.returncode == 0 and "tools/test_ledger_pilot.py" in ls.stdout
+    assert ls.returncode == 0
+    for expected in (
+        "tools/test_ledger_pilot.py",
+        "tools/test_pr_hygiene.py",
+        "tools/test_corpus_hygiene.py",
+        "tools/test_replays.py",
+    ):
+        assert expected in ls.stdout, f"missing {expected} in {ls.stdout}"
 
     # 2. --only filters cleanly and returns 2 on no match
     filt = run([sys.executable, "-I", str(TOOL), "--root", str(REPO_ROOT), "--only", "check_whale_guides"])
