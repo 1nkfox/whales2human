@@ -1,6 +1,6 @@
 # T-2056 · An exposure start adds little beyond the whale's own state history
 
-[Plan](../../experiments/norway-state-hazard-plan.md) · [Replay and second program](../../experiments/README.md#norway-state-change-hazard) · [#2056](https://github.com/DenisSergeevitch/whales2human/pull/2056) · @SeiOkami with OpenAI Codex · 2026-12-23 · **inconclusive; exploratory, reused source**
+[Plan](../../experiments/norway-state-hazard-plan.md) · [Replay and second program](../../experiments/README.md#t-2056--norway-state-change-hazard) · [#2056](https://github.com/DenisSergeevitch/whales2human/pull/2056) · @SeiOkami with OpenAI Codex · 2026-12-23 · **inconclusive; exploratory, reused source**
 
 The frozen question was whether a tagged whale's categorical state label changes more often in the ten minutes after an externally documented exposure starts than at nearby same-tag Baseline moments with the same label and recent five-minute transition count. We excluded the exposure boundary minute because the files only resolve states to one-minute bins.
 
