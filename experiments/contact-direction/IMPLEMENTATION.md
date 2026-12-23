@@ -27,3 +27,18 @@ For the geometry control, use the nearest A among tracks present at both
 t and t−10, judged by distance at t. At an exact tie use smaller track ID.
 Compute changes as wrapped angles. The simulated change is applied only
 on trials meeting the stated gate, leaving the rest intact.
+
+### After the first scoring command
+
+The synthetic rotation test initially swapped its sign and target input.
+The fixture was corrected before real scoring. The first full run then
+wrote the acoustic and Bahamas outputs and halted in simulation. All
+29 incoming starts on sw097a fail the fixed pitch limit, so its test
+fold is empty. Confirmed from inputs before reading any model scores.
+Keep its exclusion in the inventory. Skip the empty fold in simulation
+and compare over nine nonempty dates. Keep the original requirement of
+at least nine date wins, so every eligible date would have to win.
+Report the weaker mean-win diagnostic separately. Do not substitute a
+date or loosen pitch. Add the number of pre-turns of magnitude at least
+three degrees for each held-out date. Recheck the three completed files
+against the original run byte for byte.

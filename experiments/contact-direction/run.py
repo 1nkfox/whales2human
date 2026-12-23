@@ -149,13 +149,13 @@ def simulate(training, out):
     sets, rows = [], []
     for tag, trials in training.items():
         if not trials:
-            raise ValueError("empty training date")
+            continue  # keep in exclusion ledger, no score possible
         predict = m.fit([a for k,v in training.items() if k != tag for a in v])
         h = predict(trials)
         y = np.array([v.y for v in trials])
         p = np.array([v.x[1] for v in trials])
         sets.append((p,y,h))
-        rows.append(dict(tag=tag, n=len(p), straight=m.loss(y,0).mean(),
+        rows.append(dict(tag=tag, n=len(p), can_correct=int((abs(p)>=3).sum()), straight=m.loss(y,0).mean(),
                          momentum=m.loss(y,p).mean(), history=m.loss(y,h).mean()))
     write(out,"movement.csv",rows)
     rng = np.random.default_rng(610)
