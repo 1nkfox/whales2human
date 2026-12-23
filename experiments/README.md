@@ -43527,7 +43527,6 @@ Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_au
 
 - Plan (`6b6cab0b7`): [plan.md](tempo-decades-confounds/plan.md) · Score: [score.py](tempo-decades-confounds/score.py) · Independent check: [check.py](tempo-decades-confounds/check.py) · Report: [tempo-decades-confounds.md](../theories/failed/tempo-decades-confounds.md)
 - Run: `python3 -I experiments/tempo-decades-confounds/score.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"` and `python3 -I experiments/tempo-decades-confounds/check.py "$D/S02/pacific_coda_data.csv" "$D/S01/DominicaCodas.csv"`
-
 ## W01 long codas
 
 [Plan](w01-long-plan.md) · [analysis](w01_long.py) · [independent check](w01_long_check.py) · [robustness](w01_long_robust.py) · [result](../discoveries/closing-ceiling.md).
@@ -43621,4 +43620,56 @@ The checker reprints the same counts, date MAEs, matched sign and
 Brier scores.
 A post-score case audit is in the [failed-theory page](../theories/failed/w01-listener-start.md#case-audit-after-the-score).
 It does not change the frozen verdict.
+## T-1377 · Raw final-gap scaling within Pacific coda types
 
+[Plan](raw-final-gap-within-type/plan.md) · [Results](../theories/failed/raw-final-gap-within-type.md) · [#1377](https://github.com/DenisSergeevitch/whales2human/pull/1377). Standard library only (Python 3.11+). Keep [S02](../SOURCES.md#s02-pacific-codas) outside the checkout.
+
+```sh
+python3 -I experiments/raw-final-gap-within-type/score.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/raw-final-gap-within-type/check.py "$D/S02/pacific_coda_data.csv"
+```
+
+Expect 15,413 deduplicated codas (121 dropped), 59 supported panels (12,098 codas), equal-panel MAE M0=0.196515, M0.5=0.187252, M1=0.217461, Mfit=0.164284 (499-shuffle p95 +0.013958, tail 0.0020). `check.py` must print `Independent check passed`.
+
+## S01/S06 audit and NTP rangefinder
+
+[T-295](../theories/current/ntp-rangefinder-controls.md) (plan:
+[ntp-rangefinder-boyle-plan.md](ntp-rangefinder-boyle-plan.md)) uses the
+unmodified [S01 dialogue CSV](../SOURCES.md#s01-dominica-dialogues),
+all 27 [S06 v2](../SOURCES.md#s06-depth-and-posture) `.mat` files, and the
+[S81A workbook](../SOURCES.md#s81a-april-annotations)
+(`Shane_Annotations.xlsx`) stored outside the checkout. Run from the
+repository root with Python 3.11+, `numpy`, and `scipy` (no Excel package
+required; the workbook is parsed via stdlib `zipfile` and `xml.etree`).
+
+```sh
+python3 -I experiments/ntp_rangefinder_controls.py \
+  --shane "$D/S04/Shane_Annotations.xlsx" \
+  --s01 "$D/S01/sperm-whale-dialogues.csv" \
+  --s06 "$D/S06" \
+  --null-reps 500
+```
+
+The script verifies the SHA-256 digests of `Shane_Annotations.xlsx` and
+`sperm-whale-dialogues.csv` before reading. Expect confirmation of the
+`52/52` `sw133a` `+7,446.3355 s` offset (`45/52` past final dive `23,709.3 s`)
+and two `12.5 Hz` S06 files (`sw16_133bprh13.mat`, `sw16_134aprh13.mat`)
+recorded in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79),
+[#94](https://github.com/DenisSergeevitch/whales2human/pull/94), and
+[#6](https://github.com/DenisSergeevitch/whales2human/pull/6); on `n = 375` clean
+finite shared codas, median IPI Pearson `r = +0.3229` and Spearman
+`rho = +0.8785`, coda-to-coda finite IPI drift agreement `r = +0.00298`
+(`p = 0.9542`, `rho = +0.07095`), and shared average shift on both tags
+(Tag A med `-0.0083 ms`, `p = 0.0120`; Tag B med `-0.0083 ms`,
+`p = 2.96e-05`); `26` four-timestamp
+NTP beats (median `0.88 m`, `13/26` `d < |dDepth|`, `0/26` eligible for the
+causal test, post-hoc barometer `r = +0.8044`, `+0.4019` without `sw091` bout
+13); on 1-tag-per-date pooled runs (`79` runs, `410` beats; `13` mixed-partner
+runs, `81` beats) Role 1 lead `49.0%`, Boyle/phase `R^2 = 4.03%` (`n = 331`),
+tempo `r = +0.9102` vs `500` selection-preserving shift nulls (`med +0.8443`,
+`p = 0.006`); excluding the `13` mixed-partner runs (`66` pure runs, `329`
+beats) Role 1 lead `47.4%`, `R^2 = 6.98%` (`n = 263`), tempo `r = +0.9225` vs
+null `med +0.8334` (`p = 0.010`); per-partner extraction (`84` runs, `413`
+beats) Role 1 lead `47.9%`, `R^2 = 5.90%` (`n = 329`), tempo `r = +0.9286` vs
+null `med +0.8435` (`p = 0.002`); and `4` mutually two-tag-confirmed
+`mixed_SG` beats. No manual labeling needed.
