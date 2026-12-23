@@ -166,3 +166,21 @@ for k in clocks replaced lasting; do "${P[@]}" $E/moves.py "$D" --calibrate $k; 
 for k in once page "one tag" all; do "${P[@]}" $E/replies.py "$T" --score "$k"; done
 for k in labelled all; do "${P[@]}" $E/moves.py "$D" --score $k; done
 ```
+
+## Notes after the score, 2026-12-23
+
+The plan above, both programs and the calibration stay as they were [before the score](https://github.com/sergey-nechaev/whales2human/commit/02d94a26fe8bf2b162305a9be40a74204e2f143a).
+
+- **A mistake in the plan.** Two of the three 2014 tags of part 2 have the wrong compass axis (sw114b and sw119b), not all three. For
+  2014-04-16 the rule takes sw106a, which is sound. Our dry runs used a clock moved by 30 minutes, and there it took sw106b. Only "turn" could
+  suffer, and it was never the largest measure in a planned score.
+- **Something the plan should have said.** T-1079 had already found that belly-down share leads once sw133b is left out (p .042 by its
+  own score). We had read that before we made this set primary. The rule that a result must hold in both sets covers it.
+- **Added after the score:** [check.py](check.py), a second count with other code and other solvers, and [after.py](after.py), attempts to
+  break the one lead. Neither decides anything.
+
+```sh
+Q=(uv run --no-project --with numpy==2.5.5 --with scipy==1.18.1 --with pandas==3.1.2 python -I)
+"${Q[@]}" $E/check.py "$D"
+"${P[@]}" $E/after.py "$D"
+```
