@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) by @SeiOkami with OpenAI Codex. No discovery changed; the progress bar is unchanged. The [exact IPI-vector audit](theories/failed/ipi-vector-ties.md) found 0/25 complete full-vector ties for same-coda S19A views and 0/25 matched decoys on one encounter. It does not establish copying, a caller, or biological independence.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -65,6 +63,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @weals-theater · [#1876](https://github.com/DenisSergeevitch/whales2human/pull/1876) · No discovery changed. [Louder May pulses showed no 50 μs lead against either waveform landmark](theories/failed/mark-walk.md). The prediction failed on reused data.
 
 *Reviewed 2026-12-23 in [#1790](https://github.com/DenisSergeevitch/whales2human/pull/1790). No discovery changed. The [midpoint forecast](theories/failed/sparring-midpoint.md) lost to own rhythm on one reused day. No listener check passed.*
+
+*Reviewed 2026-12-23 in [#1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) by @SeiOkami with OpenAI Codex. No discovery changed; the progress bar is unchanged. The [exact IPI-vector audit](theories/failed/ipi-vector-ties.md) found 0/25 complete full-vector ties for same-coda S19A views and 0/25 matched decoys on one encounter. It does not establish copying, a caller, or biological independence.*
 
 2026-12-23 · @weals-theater · [#1921](https://github.com/DenisSergeevitch/whales2human/pull/1921) · No discovery changed. [Recording ranks agreed in 62–70% of comparisons across four weightings on later tags](theories/current/tempo-weights.md). The same-day recording comparison lacks independent caller and timing controls. It predicts no listener response.
 
