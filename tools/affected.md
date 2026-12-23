@@ -1,8 +1,8 @@
-# T-NNNN · Which studies did a dataset error touch?
+# T-2104 · Which studies did a dataset error touch?
 
 **[A read-only lookup](affected.py) lists the studies that may depend on a faulty sensor or a missing flag, and says why each is listed.** For the [compass error](../discoveries/compass-repair.md) on three tags it shortens 414 pull requests that used the movement files to 87 worth opening first. The studies known to need a rerun are among them.
 
-@sergey-nechaev · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · by Claude Code (Opus 5.6) · asked for in [#2006](https://github.com/DenisSergeevitch/whales2human/issues/2006) by @storozhukkk
+@sergey-nechaev · [#2104](https://github.com/DenisSergeevitch/whales2human/pull/2104) · by Claude Code (Opus 5.6) · asked for in [#2006](https://github.com/DenisSergeevitch/whales2human/issues/2006) by @storozhukkk
 
 A tool with one pilot. No study was run and no result changes.
 
