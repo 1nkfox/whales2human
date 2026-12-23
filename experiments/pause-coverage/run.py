@@ -163,12 +163,36 @@ def score(rows, target, label, forward=False, n=0):
     ref = 2 if both else 0
     describe(kept, loss[:, ref] - loss[:, 3])
     if n:
-        errors = w @ np.logaddexp(0, shuffled[ok] * (1 - 2 * y))
+        null = np.logaddexp(0, shuffled[ok] * (1 - 2 * y))
+        errors = w @ null
         print("  rotations beaten", sum(errors > w @ loss[:, 3] + 1e-10), "of", n)
+        print(
+            "  pooled rotations beaten", sum(null.mean(0) > loss[:, 3].mean() + 1e-10), "of", n
+        )
     if label == "all":
         for day in sorted({a["day"] for a in kept}):
             at = [i for i, a in enumerate(kept) if a["day"] == day]
             print(day, len(at), sum(y[at, 0]), loss[at].mean(0).round(7))
+    return loss
+
+
+def pooled(rows, target, label, loss):
+    # Same predictions. Only how much each test window counts changes.
+    ref = 2 if target == "both" else 0
+    delta = loss[:, ref] - loss[:, 3]
+    days = np.array([r["day"] for r in rows])
+    print(
+        label,
+        target,
+        "pooled",
+        len(rows),
+        loss.mean(0).round(8),
+        "gain",
+        round(delta.mean(), 8),
+    )
+    if label == "all":
+        deleted = [delta[days != d].mean() for d in sorted(set(days))]
+        print("  pooled omit test date, fixed fits", np.round([min(deleted), max(deleted)], 8))
 
 
 def run(rows):
@@ -191,11 +215,16 @@ def run(rows):
         if r["t"] >= last.get(r["tag"], -(10**14)) + 55 * S:
             greedy.append(r)
             last[r["tag"]] = r["t"]
+    counts = Counter(a["day"] for a in rows)
+    print("windows per day", sorted((str(day), n) for day, n in counts.items()))
+    large = [a for a in rows if counts[a["day"]] > 3]
+    without = [a for a in rows if a["day"] != largest]
     for target in ("both", "any"):
-        score(rows, target, "all", n=999)
+        pooled(rows, target, "all", score(rows, target, "all", n=999))
         score(rows, target, "later", forward=True)
         score(greedy, target, "disjoint")
-        score([a for a in rows if a["day"] != largest], target, "omit largest")
+        for name, sample in [("omit largest", without), ("omit small dates", large)]:
+            pooled(sample, target, name, score(sample, target, name))
         score([a for a in rows if a["deep"]], target, "whole span >=2m")
         score([a for a in rows if a["strict"]], target, "strict attachment")
 
