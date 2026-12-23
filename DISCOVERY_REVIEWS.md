@@ -1,7 +1,5 @@
 # Discovery review history
 
-*Reviewed 2026-12-23 in [#2073](https://github.com/DenisSergeevitch/whales2human/pull/2073) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. [T-2073](theories/failed/spatial-word-transfer.md) passes the frozen numerical human-control gate on reused Map Task: 3,260 opportunities, 2,927 scored, partner-minus-own +0.10959, 14/16 positive groups, `p=.001`, with leave-one-group-out +0.09762 to +0.11925. A separate parser and recount agree. The p-value is only against a shuffle that can change whether partner and own-history candidate words differ, so it does not demonstrate transfer; target move labels omit timed route direction. Post hoc role-preserving and small-cell-exclusion sensitivities are listed separately. No whale-language inference follows.*
-
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
@@ -40,6 +38,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1856](https://github.com/DenisSergeevitch/whales2human/pull/1856). No discovery changed and the progress bar is unchanged. [A heartbeat in the tags of killer whales](theories/failed/orca-heart.md): no claim. The planned chance level was invalid, and tags off the whale show the rhythm too. No call between whales involved.*
 
 2026-12-23 · @weals-theater · [#1898](https://github.com/DenisSergeevitch/whales2human/pull/1898) · No discovery changed. [On later dates the other opening failed to beat a recent-history forecast](theories/failed/later-returns.md). The forecast missed its predeclared margin against recent history on later dates.
+
+*Reviewed 2026-12-23 in [#2073](https://github.com/DenisSergeevitch/whales2human/pull/2073) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. [T-2073](theories/failed/spatial-word-transfer.md) passes the frozen numerical human-control gate on reused Map Task: 3,260 opportunities, 2,927 scored, partner-minus-own +0.10959, 14/16 positive groups, `p=.001`, with leave-one-group-out +0.09762 to +0.11925. A separate parser and recount agree. The p-value is only against a shuffle that can change whether partner and own-history candidate words differ, so it does not demonstrate transfer; target move labels omit timed route direction. Post hoc role-preserving and small-cell-exclusion sensitivities are listed separately. No whale-language inference follows.*
 
 *Reviewed 2026-12-23 in [#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838). No discovery changed and the progress bar is unchanged. [Hunting whales roll over by the left side](theories/current/left-roll.md): planned test passed on 18 whales of one island. Movement, no call involved.*
 
