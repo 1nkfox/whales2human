@@ -120,10 +120,10 @@ def envelope(rows, t, theta):
     """Min/max count and outer bounds on total contribution at one tick."""
     prior = sorted((x[0], x, h) for b, x, h in rows if b and x[0] + h < t)
     if not prior:
-        return (0, 0, 0.0, 0.0)
+        return (0, 0, 0.0, 0.0, 0.0, 0.0)
     u, x, h = prior[-1]
     if t - u + h < S or t - u - h > 8 * S:
-        return (0, 0, 0.0, 0.0)
+        return (0, 0, 0.0, 0.0, 0.0, 0.0)
     # A straddling B would exclude the tick if moved to its past.
     cross = any(u0[0] - j < t <= u0[0] + j for b, u0, j in rows if b)
     optional = cross or t - u - h < S or t - u + h > 8 * S
@@ -187,11 +187,20 @@ def envelope(rows, t, theta):
             ready |= certain and len(x) >= 3 and x[2] + h < t - S // 50
     box = history + [(ready, possible), (known and not possible, cue and not ready)]
     a, b = loss_change(box, theta, int(low), int(high))
+    # On E the baseline's G indicator must be zero. No repair can save more
+    # than the baseline error. An upward-only repair cannot help a zero label.
+    any_error = increase = 0.0
+    if cue and not ready:
+        left, right = logits(history + [(0, 0), (1, 1)], theta)
+        increase = expit(-left[0]) ** 2 if high else 0.0
+        any_error = max(increase, expit(right[0]) ** 2 if not low else 0.0)
     return (
         int(not optional),
         1,
         min(a, 0) if optional else a,
         max(b, 0) if optional else b,
+        any_error,
+        increase,
     )
 
 
@@ -225,7 +234,7 @@ def file_bounds(duration, base, pool, theta):
                     for t in ticks
                 ]
             )
-            .reshape(-1, 4)
+            .reshape(-1, 6)
             .sum(axis=0)
         )
 
@@ -241,7 +250,8 @@ def file_bounds(duration, base, pool, theta):
             moves = [
                 (b, tuple(v + d for v in x), 0) for (b, x, _), d in zip(extra, shifts)
             ]
-            lo, hi, small, large = total(moves)
+            lo, hi, small, large, any_error, increase = total(moves)
+            assert any_error <= outer[4] + 1e-10 and increase <= outer[5] + 1e-10
             assert lo == hi and abs(small - large) < 1e-10
             assert (
                 outer[0] <= lo <= outer[1]
@@ -253,7 +263,19 @@ def file_bounds(duration, base, pool, theta):
     assert checks == 7 ** len(pool)
     a = np.array(bounds)
     return (
-        np.array([a[:, 0].min(), a[:, 1].max(), a[:, 2].min(), a[:, 3].max()]),
+        np.array(
+            [
+                a[:, 0].min(),
+                a[:, 1].max(),
+                a[:, 2].min(),
+                a[:, 3].max(),
+                a[:, 4].max(),
+                a[:, 5].max(),
+                a[0, 4],
+                a[0, 5],
+                a[0, 0],
+            ]
+        ),
         exact,
         checks,
     )
@@ -269,7 +291,7 @@ def combine(items):
                 result[k + j] = min(r, x + a), max(s, y + b)
         states = result
     limits = np.sum([v[0] for v in items], axis=0)
-    n, m, x, y = limits
+    n, m, x, y, any_cap, increase, orig_cap, orig_up, orig_n = limits
     assert n > 0
     return dict(
         clips=len(items),
@@ -283,6 +305,10 @@ def combine(items):
         sum_upper=y,
         continuous_lower=x / (n if x < 0 else m),
         continuous_upper=y / (m if y < 0 else n),
+        selective_upper=any_cap / n,
+        upward_upper=increase / n,
+        selective=orig_cap / orig_n,
+        upward=orig_up / orig_n,
     )
 
 
@@ -297,10 +323,15 @@ def main(root, out):
         print(name, len(pool), f[2], flush=True)
     results = {k: combine(v) for k, v in by.items()}
     results["combined"] = combine([f for rows in by.values() for f in rows])
+    raw = np.load(out / "clock-private.npz")
     for k, h in results.items():
         old = ref[k]["brier"]
         h["fit_error"] = max(abs(h["discrete_" + t] - old[t]) for t in ("min", "max"))
         assert h["fit_error"] < 1e-7
+        used = raw["dates"] == k if k != "combined" else np.ones(len(raw["ym"]), bool)
+        original_err = (raw["ym"] - expit(raw["may_before"])) ** 2 * raw["test"][:, -1]
+        assert abs(h["selective"] - original_err[used].mean()) < 1e-7
+        assert abs(h["upward"] - (original_err * raw["ym"])[used].mean()) < 1e-7
         print(k, h, flush=True)
     (out / "continuous.json").write_text(
         json.dumps(results, indent=2, sort_keys=True, allow_nan=False) + "\n"
