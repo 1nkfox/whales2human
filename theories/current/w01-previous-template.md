@@ -1,6 +1,6 @@
 # [NEW] · Does the call before tell when a rapid call ends, beyond counting?
 
-@aklto with Claude Code (Claude Opus 5.5) · 22 December 2026 · exploratory reanalysis of reused recordings · PR pending
+@aklto with Claude Code (Claude Opus 5.5) · 22 December 2026 · exploratory reanalysis of reused recordings · [#1942](https://github.com/DenisSergeevitch/whales2human/pull/1942)
 
 [Plan](../../experiments/w01-previous-template-plan.md) (committed before any fit) · [Replay](../../experiments/README.md#w01-previous-coda-template-against-the-counting-rival) · [Scorer](../../experiments/w01_previous_template.py) · [Independent recount](../../experiments/w01_previous_template_check.py) · [Post hoc diagnostics](../../experiments/w01_previous_template_diag.py) · [Post hoc checks after independent review](../../experiments/w01_previous_template_review.py) ([output](../../experiments/w01-previous-template-review-output.txt))
 
