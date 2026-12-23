@@ -491,6 +491,17 @@ Keep detailed output private. Expect 33 controls out of 104 four-mark
 windows outside the case REC, 4 of 11 non-overlapping paired triplets
 and 30 of 68 single-tag triplets. At 1 ms expect 29 of 98 and 4 of 11.
 
+## T-1881 · Can reusing the last stereo delay make a natural pulse quieter?
+
+[Result and input versions](../theories/failed/stale-delay.md) · [Plan](stale-delay/plan.md) · [Analysis](stale-delay/run.py) · [Check](stale-delay/check.py)
+
+No measured delay improved or reduced summed energy by 1 dB in 128 distinct target cuts. The reversed delay also scored zero, short of the required ten net gains per 100. Use the external paths in the report.
+
+```sh
+python3 -I experiments/stale-delay/run.py "$S07"
+python3 -I experiments/stale-delay/check.py "$S07"
+```
+
 ## T02 · Pace stability
 
 [Plan](pace-stability/plan.md) · [Replay and report](../theories/current/pace-stability.md#replay). Expect 22 triple partitions, 277 matched time comparisons and 1,735 ID predictions.
