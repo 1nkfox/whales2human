@@ -103,3 +103,11 @@ Python 3.12 with NumPy 2.5. The table is not in this repository.
 
 - The plan says 191 days. The table holds 194 days with a name. Three of them have no number of clicks with three calls, so they are never scored. Nothing in the program changed.
 - [after.py](after.py) holds the checks chosen after the score: `python3 -I experiments/clan-name-leak/after.py "$D/S02/pacific_coda_data.csv"`, about six minutes. [Output](after-output.txt).
+
+## Added after the review, 24 December 2026
+
+- **Left out of method step 2, found after the score.** [run.py](run.py) starts k-means from random calls, keeps the best of 4 starts, and stops after 30 steps. The run on the real table uses seed 1. With seeds 1 to 40 the planned r of +.41 becomes +.15 to +.51, median +.37. With the best of 60 starts, each run until nothing moves, it is about +.24. The verdict is "undecided" in all but one of these runs. [starts.py](starts.py), [output](starts.txt).
+- "With the very r that was reported" (under *Tried on made-up calls first*) says too much. The row with days that differ by 10% gives +.72, the row with 20% gives +.89. On the stricter measure these whales give +.94 and +.97, the real table +.73.
+- "One repertoire of each recording day": 3 of the 190 repertoires among our calls hold several days, 7 days in all.
+- Missing under *Closest results*: [Rendell and Whitehead 2003](https://doi.org/10.1098/rspb.2002.2239) first found Pacific clans with speed taken out, in families known from photographs. This weakens the rival. It does not remove it, since the names in the table come from the analysis of 2022.
+- [review.py](review.py) is the reviewer's own program, written from this text, with [its output](check.txt). The last two entries of that output came from a script that was not kept. starts.py repeats them.

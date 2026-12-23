@@ -45821,3 +45821,19 @@ python3 -I experiments/descent-beat/recount.py clall.txt ListOfTagsUsed.txt
 
 Two files of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) are needed and stay outside this repository. Expect a forecast error of 182.0 → 189.6 m on set A and 112.1 → 120.7 m on set B.
 
+## Names of clans and their accent
+
+[T-2419](../theories/current/clan-name-leak.md) · [plan](clan-name-leak/plan.md) · [program](clan-name-leak/run.py), [output](clan-name-leak/output.txt), [made-up whales](clan-name-leak/planted.txt) · [second program](clan-name-leak/check.py), [output](clan-name-leak/check-output.txt), [made-up whales](clan-name-leak/check-planted.txt) · [after the score](clan-name-leak/after.py), [output](clan-name-leak/after-output.txt) · [random starts](clan-name-leak/starts.py), [output](clan-name-leak/starts.txt) · [reviewer's program](clan-name-leak/review.py), [output](clan-name-leak/check.txt). Python 3.12 with NumPy 2.5. Input: the Pacific table of [S02](../SOURCES.md#s02-pacific-codas).
+
+```sh
+T="$D/S02/pacific_coda_data.csv"
+python3 -I experiments/clan-name-leak/run.py "$T" --real
+python3 -I experiments/clan-name-leak/run.py "$T" --planted 100      # about 5 minutes
+python3 -I experiments/clan-name-leak/check.py "$T" --real
+python3 -I experiments/clan-name-leak/check.py "$T" --planted
+python3 -I experiments/clan-name-leak/after.py "$T"                  # about 6 minutes
+for part in seeds settled worlds distinct; do python3 -I experiments/clan-name-leak/starts.py "$T" $part; done   # about 6 minutes, together starts.txt
+python3 -I experiments/clan-name-leak/review.py "$T" 40
+```
+
+The first program verifies the checksum. Expect `T-1709 as it was, halves by day: r +0.75`, `names from rhythm | r +0.41` and `VERDICT: undecided`. Then `kinds  5, 12 seeds | published r +0.74 | from rhythm r median +0.24` from the random starts. Fixed seeds, no manual step. The last two entries of the reviewer's output are repeated by `starts.py`, not by `review.py`.
