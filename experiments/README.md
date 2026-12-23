@@ -43279,3 +43279,22 @@ The coarse check gives +4, −26 and −34 ms.
 
 - Plan (`0484b25b4`): [plan.md](weber-all-clans/plan.md) · Score: [score.py](weber-all-clans/score.py) · Independent check: [check.py](weber-all-clans/check.py) · Report: [weber-all-clans.md](../theories/failed/weber-all-clans.md)
 - Run: `python3 -I experiments/weber-all-clans/score.py "$D/S02/pacific_coda_data.csv"` and `python3 -I experiments/weber-all-clans/check.py "$D/S02/pacific_coda_data.csv"`
+
+## ADEON single-hydrophone click attribution timescale decay
+
+[Report](../theories/current/adeon-timescale-decay.md) · [Method specification](adeon-timescale-decay-plan.md) · [Primary scorer](adeon_timescale_decay.py) · [Independent companion verifier](adeon_timescale_decay_check.py) · [Primary output](adeon-timescale-decay.json) · [Checker output](adeon-timescale-decay-check.json) · [Checksums](adeon-listener.sha256).
+
+Reuses the exact `26` pinned external [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive) deep-lander evaluation FLACs (`734.86 MB`, `13 BLE + 13 SAV`) from [#1060](https://github.com/DenisSergeevitch/whales2human/pull/1060) and [T-1435](#adeon-single-hydrophone-click-attribution) (`0` new downloads, `0` new dates opened), kept outside the checkout under `$D` and SHA-256 verified internally before decoding. Tested offline with Python 3.12, NumPy, SciPy, SoundFile, and system `flac` CLI (`uv run --offline --with numpy --with scipy --with soundfile`; zero `sklearn`). About 3 min for the primary run and 7 min for the companion verifier + `checker1060` cross-tracker + post-hoc sensitivities.
+
+```sh
+python3 -I experiments/adeon_timescale_decay.py --selftest
+python3 -I experiments/adeon_timescale_decay.py \
+  --adeon-dir "$D" --sha256 experiments/adeon-listener.sha256 \
+  --out-json experiments/adeon-timescale-decay.json
+python3 -I experiments/adeon_timescale_decay_check.py \
+  --adeon-dir "$D" --sha256 experiments/adeon-listener.sha256 \
+  --primary-json experiments/adeon-timescale-decay.json \
+  --out-json experiments/adeon-timescale-decay-check.json
+```
+
+Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_auc = 0.000031`, `dt_sanity_auc = 0.4995 / 0.500001`): `M_AMP` `0.7987 → 0.6590` (`+0.1397`), `M_SPEC_16K` `0.8204 → 0.6248` (`+0.1955`), `M_ACOUST_16K` `0.8605 → 0.6882` (`+0.1723`); companion verifier `648` strict `M_AMP`/`M_SPEC`/`dt`/count/verdict checks (`1.98e-7` agg / `7.50e-7` per-date) + `16` `IPI`-mean checks (`5.13e-3` `< 1e-2` tol) + `238` `IPI` secondary diagnostics (`0.1367` lev / `0.1087` per-date on `2020-04-12 SHORT` cepstrum), `checker1060` cross-tracker `15/15` (`p = 0.000061`: `M_AMP +0.1422`, `M_SPEC_16K +0.1732`, `M_ACOUST_16K +0.1651`), strict both-endpoints overlap (`0 / 47,727` `SHORT` & `0 / 56,062` `LONG` outside-span neg pairs: `14/15` `M_AMP`, `15/15` `M_SPEC`), track-pair composition balancing (`15/16` `M_AMP`, `16/16` `M_SPEC`), and deployment-cluster sign-flip (`4/4` deployments, equal-deployment drops `+0.1368 / +0.1987 / +0.1687`, `p_deploy = 0.125`).
