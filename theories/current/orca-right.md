@@ -1,6 +1,6 @@
 # T-1869 · Resident killer whales on a side below 30 m lie mostly on the right, held narrowly
 
-**Tagged, fish-eating resident killer whales often swim on their side at depth, and then mostly on the right one.** On 18 tags of 2009 to 2014 the right side holds 71% of the time on a side below 30 m, on 16 of 18 tags. We found this by looking, wrote the prediction down, and opened a table of eleven killer whales tagged in 2020 by another team with other instruments. **There it is 72%, on 6 of 7 whales with enough readings. The prediction held narrowly** (exact one-sided p = .023, limit .025). **The planned second program did not confirm it:** with one voice for each dive it gives 57% over 8 whales, p = .26. Below 100 m the share is 83 and 84%, looked at afterwards. We found no report of the side for killer whales at depth.
+**Tagged, fish-eating resident killer whales often swim on their side at depth, and then mostly on the right one.** On 18 tags of 2009 to 2014 the right side holds 71% of the time on a side below 30 m, on 16 of 18 tags. We found this by looking, wrote the prediction down, and opened a table of eleven killer whales tagged in 2020 by another team with other instruments. **There it is 72%, on 6 of 7 whales with enough readings. The prediction held narrowly** (exact one-sided p = .023, limit .025). **The planned second program did not confirm it:** with one voice for each dive it gives 57% over 8 whales, p = .26. Below 100 m the share is 83 and 84%, looked at afterwards. None of the whales of 2020 is among those of the older tags, by a match of @siriusfreak from the publications. We found no report of the side for killer whales at depth.
 
 ![Share of the time on the right side by depth, two sets of tags](../../experiments/orca-right/results/side.png)
 
@@ -55,7 +55,7 @@ At the bottom the whales are on a side for 40 and 35% of the time. Single dives 
 
 On the older tags the table of the authors also marks dives with a catch (`when.py`).
 
-- **It is not the catch.** In deep dives with a catch 78% of the time on a side is on the right, in the others 69%. Within tags the difference is 5 points (12 tags, p = .59). The time spent on either side does not differ within tags (p = .69).
+- **It is not the catch.** In deep dives with a catch 78% of the time on a side is on the right, in the others 69% (81 and 66% by @siriusfreak, who placed all 198 deep dives where we found 164). Within tags the difference is 5 points (12 tags, p = .59). The time spent on either side does not differ within tags (p = .69).
 - **It is a posture and not a turn.** Spells of 10 s or more hold 84% right (7,576 s against 1,453), spells under 5 s 68%. The longest on the right lasted 224 s.
 
 So it looks more like the way they search than the way they strike.
@@ -70,7 +70,7 @@ Looked at after the score, on the older tags only (`turns.py`). While a killer w
 | **On the left side,** belly to the right | +3.5, right on 13 of 16 (p = .0002) | +0.1, right on 14 of 23 |
 | Upright | −0.1, right on 9 of 22 | −0.1, right on 10 of 23 |
 
-From the heading in the files, over single spells of 10 s or more, the right side gives −4.3 on 15 of 15 tags. The left side gives only +0.5 there (7 of 10 tags, p = .20). With the axes of the whale tilted by 15 degrees in pitch or roll the right side still gives −3.0 to −5.1. Three seconds and more from the edges of a spell it is −2.7 on 14 of 14 tags, but +0.2 on the left side (`turn_attack.py`). **So the bend is sure on the right side only.** On the left it comes with the rolling itself. At 4 degrees a second a full circle takes a minute and a half. **So deep hunting killer whales tend to curve to the left, belly inward.** Sperm whales show nothing of the kind, so the program does not make it.
+From the heading in the files, over single spells of 10 s or more, the right side gives −4.3 on 15 of 15 tags. The left side gives only +0.5 there (7 of 10 tags, p = .20). With the axes of the whale tilted by 15 degrees in pitch or roll the right side still gives −3.0 to −5.1. Three seconds and more from the edges of a spell it is −2.7 on 14 of 14 tags, but +0.2 on the left side (`turn_attack.py`). **So the bend is sure on the right side only.** On the left it comes with the rolling itself. How many tags show it hangs on the heading that is used (`turn_ways.py`). With the heading of the file as it is, tail strokes included, it is −2.3 to −4.9 degrees a second on 12 or 13 of 16 tags (p from .0005 to .004), and @siriusfreak gets 12 of 17 in that way. Smoothed below 0.2 Hz it is 16 of 16 under every other choice we tried. At 4 degrees a second a full circle takes a minute and a half. **So deep hunting killer whales tend to curve to the left, belly inward.** Sperm whales show nothing of the kind, so the program does not make it.
 
 ## What it may mean
 
@@ -85,9 +85,11 @@ From the heading in the files, over single spells of 10 s or more, the right sid
 ## Limits
 
 - The p of the vote is just under its limit, over seven whales.
-- The older files name no whales. Some of the whales of 2020 may have worn a tag before. The recordings are new, the animals perhaps not all.
+- The older files name no whales. @siriusfreak recovered the names from the publications and found none of the 25 older wearers among the eleven of 2020. We have not repeated that match. The animals are new, but they come from the same two populations and waters, and kin may be among them.
 - Both sets are fish-eating residents off British Columbia and Washington.
 - Records of a side in shallow water are few, and there single whales lie far to one side or the other.
+
+- **Recount.** @siriusfreak reproduced the vote and the depth table of 2020, the bottom phase and the long spells from the files with a program of their own. For the older tags they count 8,155 windows where we have 8,172, and at 5 to 30 m 43% on 7 of 15 tags where we have 42% on 6. @DenisSergeevitch gets our 8,172.
 
 ## What to preserve
 

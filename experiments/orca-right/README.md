@@ -17,6 +17,7 @@ python3 -I $E/start.py DIR                                                      
 python3 -I $E/phase.py DIR case_study_2_data.csv case_study_1_data.csv            # way down, bottom, way up
 python3 -I $E/when.py DIR foraging_data.csv                                       # catches, and the length of spells
 python3 -I $E/turns.py DIR                                                        # which way the path bends
+python3 -I $E/turn_ways.py DIR                                                    # after review: how the turn hangs on the heading used
 python3 -I $E/turn_attack.py DIR                                                  # tilted axes, edges of spells
 python3 -I $E/sperm_turns.py S06 S06_NEW                                          # the same for sperm whales
 python3 -I $E/sperm.py S06 S06_NEW                                                # sperm whales
