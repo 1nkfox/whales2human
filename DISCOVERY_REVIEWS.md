@@ -2986,3 +2986,5 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#78](https://github.com/DenisSergeevitch/whales2human/pull/78). No launch finding changed. The [retagged W01 reproduction](discoveries/closing-retagged.md) scored 49/51 matched forecasts versus 31.17 expected on the same seven development encounters; this cross-annotation reproduction is not independent replication.*
 
+*Reviewed 2026-12-20 in [#275](https://github.com/DenisSergeevitch/whales2human/pull/275). No discovery changed. The [brief reply test](theories/current/backchannel.md) could not separate short calls from slow openings at 600 ms.*
+
