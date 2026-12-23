@@ -114,7 +114,7 @@ def sensitivity():
                 a = extract(c,x if ch==0 else x[:,::-1],m)
                 if isinstance(a,dict):
                     items.append(a)
-        print('channel',ch+1,'mode n clusters single lag level profile zero')
+        print('channel',ch+1,'mode n clusters single lag level profile zero recent random')
         for mode in ('main','prefix','quarter','wide','peak'):
             weight = .25 if mode=='quarter' else .5
             base = bank.get(mode,bank['main']) if mode!='prefix' else bank['main']
@@ -133,7 +133,7 @@ def sensitivity():
             clusters = sorted({r['cluster'] for r in scores})
             values = [np.mean([np.mean([r[key] for r in scores if r['cluster']==g])
                                for g in clusters])
-                      for key in ('single','lag','level','profile','zero')]
+                      for key in ('single','lag','level','profile','zero','recent','random')]
             print(mode,len(scores),len(clusters),*np.round(values,6))
 
 
