@@ -7,8 +7,33 @@ Among 173 components, 97 have one full second, 69 have two, six
 have three and only one has four. Component 59 has one suitable
 second (index 3, seven marks of 5703 and two of 5727) on January
 23, the first date. Even allocating every slot to this second
-would provide no past reference. No peak search, quartet ranking
-or name prediction was run.
+would provide no past reference. No peak search or name prediction was run at this quota.
+
+## Follow-ups with different inputs
+
+The initial budget test ended at coverage. The following diagnostics
+were planned separately after that result. Run this page first,
+then the linked replays in order.
+
+1. [Expanded search](id-namedaypool.md) allowed four or thirteen
+   peaks **per second**. Of 21 seconds with both earlier labels,
+   three and thirteen respectively retained two marks per label.
+2. [Supplied groups](id-nameref.md) removed the search step entirely.
+   With both names and memberships supplied, the pulse lag put 14
+   pairs in the correct order and tied six. One second was excluded
+   because one group crossed clips.
+3. [Mark choice](id-namecomb.md) left these 20 outcomes unchanged
+   over 167 combinations. The combinations reuse the same recordings.
+4. [Detected centers](id-namechain.md) required the same four marks
+   as step 2 among the thirteen peaks from step 1. Only 10 seconds
+   qualified. Moving to peak centers yielded six correct orders,
+   three ties and one reversal. This still supplies group memberships
+   and the candidate names.
+
+These checks test correspondence to existing annotations. They do
+not estimate identification accuracy on new animals. Acoustic
+measurements contributed to catalogue attribution, limiting the
+independence of the reference labels.
 
 ## Opportunity before the quota
 
