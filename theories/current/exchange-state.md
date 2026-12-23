@@ -139,4 +139,4 @@ After that: does the tempo change *before* the whale moves, and does a second wh
 
 ## Sources
 
-Codas: Assayag et al. and the Dominica Sperm Whale Project ([S19A](../../SOURCES.md#s19a-retagged-deployment)). Movement: Jacobs et al. ([S06](../../SOURCES.md#s06-depth-and-posture)), with the labels of @yesetsissenov ([#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632)).
+Codas: Assayag et al. and the Dominica Sperm Whale Project ([S19A](../../SOURCES.md#s19a-retagged-deployment)). Movement: Jacobs et al. ([S06](../../SOURCES.md#s06-depth-and-posture)), with the labels of @yesetsissenov ([#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632)). The birth of 2023: Aluma et al., Project CETI and the Dominica Sperm Whale Project ([S05](../../SOURCES.md#s05-birth-encounter)). Published figures on context and dives, cited from the abstract and this project's notes, no data used: Sharma et al., WhaleLM ([S-WLM](../../SOURCES.md#s-wlm-whalelm-preprint)).
