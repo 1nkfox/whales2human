@@ -14964,6 +14964,21 @@ control enumeration and rational scores. It recovered all 28 nominal
 matches and control lists, both rates at each of 401 alignments
 per date for all and fixed pairs and the joint shift count.
 
+## Unseen turns
+
+[T-2229](../theories/current/unseen-turns.md) · [Plan](unseen-turns/plan.md) · [score](unseen-turns/score.py), [second program](unseen-turns/check.py), [later looks](unseen-turns/later.py) · [Outputs](unseen-turns/results/). No audio and no downloads: it reads four tables in [adeon](adeon/). We used Python 3.13 with NumPy 2.5.3. The second program needs no packages.
+
+```sh
+python3 -I experiments/unseen-turns/check.py                 # a second
+python3 -I experiments/unseen-turns/score.py turns           # a second
+python3 -I experiments/unseen-turns/score.py share           # two minutes
+python3 -I experiments/unseen-turns/score.py calibrate 200   # two minutes
+python3 -I experiments/unseen-turns/score.py plant 400       # half an hour
+python3 -B experiments/unseen-turns/later.py                 # three minutes
+```
+
+Expect the published test again at +0.0007 (−0.0073 to +0.0133) on 18,575 rows, 80% copied turns noticed in 11% of runs, and a ratio of 0.74 (0.51 to 1.00) on 22,194 rows. `check.py` draws other random samples, so its ranges differ in the last digit.
+
 ## Neighbours and the course of the group
 
 **Without the audio**, half a minute. [`season_tables.py`](adeon/season_tables.py) reads [every whale and minute](adeon/season-windows.csv), the [pairs](adeon/season-pairs.csv), the [depths](adeon/season-minutes.csv) and the forecasts ([course](adeon/season-forecasts.csv), [depth](adeon/season-dives.csv), [course in 2018-2020](adeon/later-forecasts.csv)).

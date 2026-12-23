@@ -70,6 +70,7 @@ The model cannot see eddies smaller than about 9 km. We also withdraw one [earli
 - A test of a response in movement must beat the group's own past, not only the listener's. In our data that leaves room for an extra correlation of at most about 0.06 on average.
 - We cannot say whose past it is. A whale heard an hour ago may be the same one again, so part of "the group's course" can be the whale's own.
 - A single reaction, a rare one, or one to a certain sound is not excluded. We used where the clicks came from, not what they were.
+- Added in [#2229](https://github.com/DenisSergeevitch/whales2human/pull/2229): [a follow-up](../theories/current/unseen-turns.md) sets a scale for these gains. Less than half of the variance of a two-minute mean belongs to the course that lasts, so no forecast of that course could reach a correlation above about 0.67. Turns that one whale takes over from another within minutes could not have been seen in these tables.
 
 ## Tried to break it
 
