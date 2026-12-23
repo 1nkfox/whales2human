@@ -22,14 +22,22 @@ def stages(row):
             yield "nominal"
 
 
-def locked(target):
-    for line in (HERE / "array-lock.sha256").read_text().splitlines():
+def locked(target, previous):
+    prefix = "previous-" if previous else ""
+    for line in (HERE / (prefix + "array-lock.sha256")).read_text().splitlines():
         expected, filename = line.split()
         if hashlib.sha256((target / filename).read_bytes()).hexdigest() != expected:
             raise ValueError(f"Reproduce locked {filename} before scoring")
-    if (target / "array-screens.csv").read_bytes() != (HERE / "array-screens.csv").read_bytes():
+    if (target / "array-screens.csv").read_bytes() != (HERE / (prefix + "array-screens.csv")).read_bytes():
         raise ValueError("Screen counts differ")
-    return read_csv(target / "arrivals.csv"), read_csv(target / "array-screens.csv")
+    decisions = read_csv(target / "arrivals.csv")
+    if previous:
+        old = read_csv(HERE / "references.csv")
+        for row, original in zip(decisions, old, strict=True):
+            if (any(row[k] != original[k] for k in ("date", "sample", "top", "side"))
+                    or row["a"] != original["delay"]):
+                raise ValueError("Earlier Top/A reference changed")
+    return decisions, read_csv(target / "array-screens.csv")
 
 
 def summarize(target, screens, totals):
@@ -63,13 +71,13 @@ def summarize(target, screens, totals):
                 print(date, f"{delta*100:+.4f} pp, omitting {leave*100:+.4f} pp")
 
 
-def evaluate(directory, target, direct):
-    decisions, screens = locked(target)
+def evaluate(directory, target, direct, previous):
+    decisions, screens = locked(target, previous)
     totals = defaultdict(Counter)
     with (target / "array-bands.csv").open("w", newline="") as output:
         writer = csv.writer(output, lineterminator="\n")
         writer.writerow(("date", "sample", "stage", "top", "lag11", "lag7", "hit11", "hit7"))
-        for date, base, raw in pieces(directory):
+        for date, base, raw in pieces(directory, previous):
             views = [score.band(raw[1], RATE, high) for high in (11_000, 7_000)]
             for row in decisions:
                 sample = int(row["sample"])
@@ -91,5 +99,6 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("target", type=Path)
     parser.add_argument("--direct", action="store_true")
+    parser.add_argument("--previous", action="store_true")
     args = parser.parse_args()
-    evaluate(args.directory, args.target, args.direct)
+    evaluate(args.directory, args.target, args.direct, args.previous)

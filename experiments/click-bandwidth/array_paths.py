@@ -10,7 +10,7 @@ from numpy.lib.stride_tricks import sliding_window_view
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from array_inputs import FILES, RATE, SECONDS, names, verify
+from array_inputs import FILES, PREVIOUS, RATE, SECONDS, names, verify
 from pair import HALF, PIECE, RADIUS, SHIFT, delay, match, snippet
 import score
 
@@ -22,8 +22,8 @@ FIELDS = ("date", "sample", "top", "side", "a", "b", "c", "repeat", "a2", "b2", 
           "stage", "echo", "score", "common", "nominal")
 
 
-def pieces(directory):
-    for filename, start in FILES.items():
+def pieces(directory, previous=False):
+    for filename, start in (PREVIOUS if previous else FILES).items():
         sensors = [np.memmap(verify(directory / k), dtype="<f4", mode="r") for k in names(filename)]
         for offset in range(0, RATE * SECONDS, PIECE):
             part = [np.array(y[offset:offset + PIECE], dtype=float) for y in sensors]
@@ -171,7 +171,7 @@ def process(raw, base, date, counts, direct, matches, singles):
     counts.update({f"shift_{k}": decoys[k] for k in STAGES})
 
 
-def lock(directory, target, direct):
+def lock(directory, target, direct, previous):
     target.mkdir(parents=True, exist_ok=True)
     totals = {}
     with (target / "arrivals.csv").open("w", newline="") as m, (target / "singles.csv").open("w", newline="") as s:
@@ -179,7 +179,7 @@ def lock(directory, target, direct):
         matches.writeheader()
         singles = csv.writer(s, lineterminator="\n")
         singles.writerow(["date", "sample", "a", "b", "c", "echo", "score", "common"])
-        for date, base, raw in pieces(directory):
+        for date, base, raw in pieces(directory, previous):
             counts = totals.setdefault(date, Counter())
             process(raw, base, date, counts, direct, matches, singles)
     exclusions = ("other_sensor", "faint", "second", "earlier_or_edge", "geometry", "reflection")
@@ -220,6 +220,7 @@ def planted():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--direct", action="store_true")
+    parser.add_argument("--previous", action="store_true")
     parser.add_argument("--planted", action="store_true")
     parser.add_argument("directory", type=Path, nargs="?")
     parser.add_argument("target", type=Path, nargs="?")
@@ -227,6 +228,6 @@ if __name__ == "__main__":
     if args.planted:
         planted()
     elif args.directory is not None and args.target is not None:
-        lock(args.directory, args.target, args.direct)
+        lock(args.directory, args.target, args.direct, args.previous)
     else:
         parser.error("specify input and output directories")

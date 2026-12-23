@@ -11,7 +11,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from pair_inputs import Archive, RATE, SECONDS, check_metadata, slice_name
+from pair_inputs import Archive, FILES as PREVIOUS, RATE, SECONDS, check_metadata, hashes, slice_name
 
 FILES = {
     "2023-12-07--08-22-00--01-15-10.hdf5": 3240,
@@ -32,7 +32,10 @@ def names(filename):
 
 
 def verify(path):
-    digests = dict(line.split()[::-1] for line in (HERE / "array.sha256").read_text().splitlines())
+    digests = hashes()
+    for line in (HERE / "array.sha256").read_text().splitlines():
+        digest, name = line.split()
+        digests[name] = digest
     size = (21 if path.name.startswith("cal-") else SECONDS) * RATE * 4
     if path.name == "cal-geometry.f64":
         size = 3 * 21 * 8
@@ -64,7 +67,7 @@ def control_data(recording, archive, start):
 
 def fetch(directory, filename):
     control = filename == CONTROL
-    start, seconds = (1423, 21) if control else (FILES[filename], SECONDS)
+    start, seconds = (1423, 21) if control else ((FILES | PREVIOUS)[filename], SECONDS)
     paths = [directory / name for name in names(filename)]
     for path in paths:
         if path.exists():
@@ -101,7 +104,8 @@ def fetch(directory, filename):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--previous", action="store_true", help="Add B and C to the earlier Top/A dates")
     args = parser.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
-    for filename in (CONTROL, *FILES):
+    for filename in (PREVIOUS if args.previous else (CONTROL, *FILES)):
         fetch(args.directory, filename)
