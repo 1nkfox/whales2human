@@ -36,7 +36,7 @@ By the letter of the plan that is "same company".
 
 ## What stands
 
-**In every clan near-equal calls stand side by side, and they are the same pairs in different clans** (z = 5.4 to 8.4 with one, two or three groups of rhythm). This explains a part of the order found in [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805), and why that order has no direction.
+**In six of seven clans near-equal calls stand side by side.** Neighbors at most one click apart are more common than in shuffles with z = 3.0 to 5.7. In PO they are not (586 against 577, z = 0.6). With one or three groups of rhythm it is the same six (2.1 to 5.8, PO 0.2). *Corrected after review by @DenisSergeevitch: the first version said every clan, and gave the agreement between clans over all pairs of kinds (z = 5.4 to 8.4) as if it were this test.* This explains a part of the order found in [#1805](https://github.com/DenisSergeevitch/whales2human/pull/1805), and why that order has no direction.
 
 It need not be a habit of whales. A click missed by the annotator turns a six into a five beside other sixes, in every clan alike. Length alone does not carry it: neighbours of different click count are closer in duration than in shuffles in three clans of seven.
 

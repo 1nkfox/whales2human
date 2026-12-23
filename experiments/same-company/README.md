@@ -9,6 +9,7 @@ python3 -I experiments/same-company/score.py S02.csv --real      # also --count 
 python3 -I experiments/same-company/check.py S02.csv
 python3 -I experiments/same-company/attack.py S02.csv --per=2    # what the agreement is made of
 python3 -I experiments/same-company/like.py S02.csv
+python3 -I experiments/same-company/per_clan.py S02.csv --per=2  # after review
 ```
 
 Expect +0.231 as heard and +0.077 with likeness out (p 0.0100), and −0.028 for kinds two or more clicks apart.
