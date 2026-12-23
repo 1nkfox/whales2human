@@ -282,8 +282,9 @@ from that output. The verdict does not change.
      (1+1+3 1,512, 5R1 1,007). Each workbook unit equals one unit column on
      codas, recording days and years (9 of 9). The workbook's dates come to
      78 calendar days and 87 unit days, as in the figure.
-   - Six years: the abstract, the field methods (section 2.1) and sections
-     3.1 and 3.2 describe a six-year study, 2005–2010. The recordings come
+   - Six years: the abstract, the introduction, the field methods (section
+     2.1), sections 3.1 and 3.2 and the discussion describe a six-year study,
+     2005–2010. The recordings come
      from five of those years, as the Results, Figure 1 and the workbook
      agree.
    - One small difference: the Results text gives 243 (5.9%) codas excluded
@@ -299,9 +300,13 @@ from that output. The verdict does not change.
    - The paper's per-individual figures (Figure 3, page 8, for F;
      supplementary Figures S4 and S5 for J and U) show 988, 371 and 243
      typed codas, 1,602 in all. Each of the 17 workbook labels equals the
-     coda total of one figure column in its unit (17 of 17). The IDs that
-     the supplement gives for three females (Tables S3–S5) agree with this
-     pairing.
+     coda total of one figure column in its unit (17 of 17). The script
+     pairs labels with columns by equal coda total and stops if the pairing
+     is not one to one, so these totals agree by construction: the evidence
+     is that such a pairing exists. The IDs that the supplement gives for
+     three females (Tables S3–S5) agree with it. Per-individual days and
+     years were not compared; read from Figures 3 and S5 they differ for 3
+     of the 17 columns (Quasi, Canopener and Spoon).
    - 18 against 17: the Figure 3 column "calves merged" pairs with
      `6070/6068`. Section 3.2 says the codas of the two living calves in
      unit F were pooled, because codas are hard to assign to one calf when
