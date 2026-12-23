@@ -22,6 +22,10 @@ A roll over is a passage from upright (within 45 degrees) to upside down (more t
 
 **Test 2 passed as well, but we do not read it as "each whale has a side of its own".** The nine pairs of tags worn by the same whale differ by 12 points, any two tags by 10.5. JOCASTA has 40% in 2014 and 67% in 2016. So tags differ, and the whale is not the reason we can show.
 
+**An independent recount.** @siriusfreak wrote a program from the plan and ran none of ours: 1,769 rolls, 62.34%, 16 of 18 whales, all 25 tags the same, exact p = .00003. The recount also gives the second program, the full turns, the shifted zero and the place of the tag as they stand below, and supports that the side is the left. It uses the same recordings, so it is no new evidence about whales.
+
+**What the plan did not say** (added 23 December 2026, after the score, on the advice of that recount). These choices stood in the program frozen with the plan, but not in its text: the roll is smoothed with a second-order Butterworth filter at 0.5 Hz run both ways, then taken twice a second. The way from upright to upside down must stay on one side. Tags with fewer than 10 rolls are left out, which removes 115b (none) and 133b (2). A program from the text alone gives 1,776 rolls, 62.8%, and again 16 of 18.
+
 ## Trying to break it
 
 - **A tag that sits crooked** shifts the zero of the roll. We moved the zero by hand by up to 30 degrees each way: 59 to 63%, 15 to 17 whales. With the zero set by the surface it is 61.5%.
