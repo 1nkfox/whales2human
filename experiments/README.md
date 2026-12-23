@@ -41988,7 +41988,7 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 
 ## Reader for S06
 
-[T-NEW](../tools/s06.md) needs NumPy and SciPy (run with Python 3.12.16, numpy 2.2.6, scipy 1.18.1). `check` needs the S06 files in `$D/S06`.
+[T-2428](../tools/s06.md) needs NumPy and SciPy (run with Python 3.12.16, numpy 2.2.6, scipy 1.18.1). `check` needs the S06 files in `$D/S06`.
 
 ```sh
 python tools/test_s06.py            # nine tests, no recordings
