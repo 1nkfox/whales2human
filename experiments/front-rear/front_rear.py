@@ -2,6 +2,7 @@
 
     python3 -I experiments/front-rear/front_rear.py design   counts and power, with random front labels only
     python3 -I experiments/front-rear/front_rear.py score    the planned score, once
+    python3 -I experiments/front-rear/front_rear.py after    checks added after the score, they decide nothing
 
 Reads six committed tables of experiments/adeon. Needs NumPy. Rules and constants are in plan.md."""
 import csv
@@ -71,7 +72,7 @@ def evidence(rows):
     return m / len(rows), b / len(rows)
 
 
-def cases(files):
+def cases(files, steps=(-3, -1, 0, 2)):
     """One row per unordered pair and minute: past and next rates of both, and how far the second is ahead of the first."""
     whole = [[evidence(v) for v in f["v"].values() if len(v) >= 2] for f in files]
     out = []
@@ -87,11 +88,11 @@ def cases(files):
             speed = np.hypot(*u)
             for i, j in f["pairs"]:
                 zi, zj = f["z"].get(i, {}), f["z"].get(j, {})
-                if not all(x in z for z in (zi, zj) for x in (k - 3, k - 1, k, k + 2)) or not seen.get(i) or not seen.get(j):
+                if not all(x in z for z in (zi, zj) for x in (k + s for s in steps)) or not seen.get(i) or not seen.get(j):
                     continue
                 place = [seen[w][-1][4] * np.array([np.cos(seen[w][-1][3]), np.sin(seen[w][-1][3])]) for w in (i, j)]
                 d = place[1] - place[0]
-                rate = [(z[b] - z[a]) / 120 for z in (zi, zj) for a, b in ((k - 3, k - 1), (k, k + 2))]
+                rate = [(z[k + b] - z[k + a]) / (60 * (b - a)) for z in (zi, zj) for a, b in (steps[:2], steps[2:])]
                 out.append((n, i, j, k, *rate, d @ u / max(speed, 1e-9), np.hypot(*d), speed))
     return np.array(out, float)
 
@@ -200,8 +201,59 @@ def score(files, c, day):
     print(f"  index of a rear whale that copies half: {ref:+.3f}\nverdict: {verdict}")
 
 
+def sideways(files, c):
+    """The same rows with the mean sideways speed of the two minutes before and after, and the cosine between the two bearings."""
+    out = []
+    for r in c:
+        f, k = files[int(r[0])], r[3]
+        got = []
+        for w in (int(r[1]), int(r[2])):
+            for a, b in ((k - 2, k), (k, k + 2)):
+                x = [v[1] for v in f["v"][w] if 60 * a < v[0] <= 60 * b]
+                got.append(np.mean(x) if len(x) >= (4 if f["season"] == "2019-2020" else 2) / 2 else np.nan)
+        last = [[v[3] for v in f["v"][int(w)] if v[0] <= 60 * k - QUIET][-1] for w in r[1:3]]
+        out.append(np.r_[r[:4], got, r[8:], np.cos(last[0] - last[1])])
+    out = np.array(out)
+    return out, np.isfinite(out[:, 4:8]).all(1)
+
+
+def after(files, c, day):
+    m, far, along, speed = usable(c), c[:, 9], abs(c[:, 8]), c[:, 10]
+    show("planned", c, day, m)
+    show("beside each other, not in the plan's cone", c, day, (speed >= COURSE) & (along < CONE * far))
+    show("within 1,500 m", c, day, m & (far <= 1500))
+    show("beyond 1,500 m", c, day, m & (far > 1500))
+    show("nearly in line, within 45 degrees", c, day, m & (along >= .707 * far))
+    show("any pair at least 200 m ahead", c, day, (speed >= COURSE) & (along >= 200))
+    show("at least 400 m ahead", c, day, m & (along >= 400))
+    show("course at least 0.2 m/s", c, day, (speed >= .2) & (along >= ALONG) & (along >= CONE * far))
+    show("course at least 0.5 m/s", c, day, m & (speed >= .5))
+    for label, steps in (("no gap between last and next", (-3, -1, -1, 1)), ("one minute later", (-3, -1, 1, 3)), ("two minutes later", (-3, -1, 2, 4)), ("one-minute rates", (-2, -1, 0, 1))):
+        x = cases(files, steps)
+        show(label, x, np.array([files[int(n)]["day"] for n in x[:, 0]]), usable(x))
+    x, ok = sideways(files, c)
+    k = ok & m
+    s = np.sign(x[k, 8])
+    pi, fi, pj, fj = x[k, 4:8].T
+    t, p, lo, hi = judge(day[k], s * x[k, 11] * (fi * pj - fj * pi), x[k, 11] ** 2 * (pi ** 2 + pj ** 2) / 2)
+    print(f"  {'sideways movement instead of depth':38s} {t:+.3f} ({lo:+.2f} to {hi:+.2f}), p {p:.3f}  {k.sum()} pair-minutes, {len(set(day[k]))} station-days")
+    u, n, d = days(day[m], *terms(c[m], np.sign(c[m, 8])))
+    left = [n.sum() - a for a in n] / (d.sum() - d)
+    print(f"  each station-day left out: {left.min():+.3f} to {left.max():+.3f}. Days above 0: {(n > 0).sum()} of {len(n)}. "
+          f"Equal days: {np.mean(n / d):+.3f}. Days that would weigh as much if equal: {d.sum() ** 2 / (d ** 2).sum():.1f}")
+    print("more station-days like these, front label at random: copied share seen")
+    base, names = c[m], day[m]
+    for times in (1, 2, 3):
+        x, y = np.tile(base, (times, 1)), np.concatenate([np.char.add(names, f"-{r}") for r in range(times)])
+        x[:, 0] += np.repeat(np.arange(times), len(base)) * 10000
+        for share in (.2, .3, .5):
+            rng = np.random.default_rng(7)
+            seen = [judge(y, *terms(plant(x, s, share), s))[2] > 0 for _ in range(100) for s in [pair_signs(x, rng)]]
+            print(f"  {times * len(set(names))} station-days, {share:.1f}: {np.mean(seen):.0%}")
+
+
 if __name__ == "__main__":
     FILES = load()
     C = cases(FILES)
     DAY = np.array([FILES[int(x)]["day"] for x in C[:, 0]])
-    dict(design=design, score=score)[sys.argv[1]](FILES, C, DAY)
+    dict(design=design, score=score, after=after)[sys.argv[1]](FILES, C, DAY)
