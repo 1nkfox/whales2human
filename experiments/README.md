@@ -33928,6 +33928,10 @@ then [cross intact stretches](prey_overlap/SWAP.md). Expect 31 eligible
 2019 overlaps, scores .12726 versus .10223, and insufficient matched
 support for targeting. The separate reader checks all 241 and 171 approaches.
 
+## T-1803 · Pair 241: depth versus timing
+
+[Replay and inputs](pair241/README.md) · [retired forecast](../theories/failed/pair241-timing.md). Rebuild 18 deep overlaps, compare marked minutes within depth bands and check 641 next-minute forecasts in both directions.
+
 ## T-1636 Near or short
 
 [Three outcomes on the T-629 approaches](../theories/failed/layer-landing.md) ·
