@@ -75,3 +75,14 @@ fixed after early offset corrections. On 83 ungrouped cases with
 a comparable shifted peak, channels 1, 3 and 4 averaged 0.355
 versus 0.134 for controls. Only 43 of 83 aligned within 1 ms of
 a peak. This limits attribution to the nearby detection.
+
+## Selection and overlapping events
+
+[Count and level matching](id-weaklevel.md) kept 23 of 83 cases.
+On the same subset, excess held-channel similarity changed from
+0.156 to 0.151. A [competing lag](id-weakrival.md) supplied a
+different test on 23 cases from three dates. The chosen lag won
+18 times, but the rival belonged to another first-array track.
+[Excluding overlapping windows](id-weakambiguity.md) left 71 of
+83 cases and an excess of 0.224. Repeated tracks and files still
+limit independence.
