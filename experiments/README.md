@@ -1210,6 +1210,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
 
+[T-2219 · Early spectral matching did not resolve ambiguous inter-array timing](id-lagrescue.md)
+
 [T-1201 · Two known names across days](id-verification.md)
 
 [T-1392 · Rival days and false names](id-veto.md)
