@@ -18,10 +18,14 @@ An opportunity is a target spatial token t for which (a) the target has a prior 
 
 ## Comparison, shuffle, and decision
 
-Primary statistic is the equal-weight mean of the 16 group means. Report each group and both role directions. As the move/context control, make 999 shuffles of partner candidate words without replacement within each dialogue × partner-cue move label × target move label stratum, using `random.Random(20261223)`. Keep target words, own-history candidate, times, roles, move labels and opportunity counts fixed. Singleton shuffle cells stay fixed. The shuffled statistic is the equal-weight mean of group means; the one-sided tail is `(1 + shuffles ≥ observed)/1000`.
+Primary statistic is the equal-weight mean of the 16 group means. Report each group and both role directions. As the move/context control, make 999 shuffles of partner candidate words without replacement within each dialogue × target role × partner-cue move label × target move label stratum with at least five opportunities, using `random.Random(20261223)`. Keep target words, own-history candidate, times, roles, move labels and opportunity counts fixed. Smaller-than-five shuffle cells stay fixed and do not enter group means. The shuffled statistic is the equal-weight mean of group means; the one-sided tail is `(1 + shuffles ≥ observed)/1000`.
 
 Call this human control positive only if observed partner-minus-own advantage is >0, at least 12/16 group means are positive, and the shuffle tail is ≤0.05. Otherwise it fails to demonstrate this transfer at this corpus/lexicon/annotation resolution. The role-direction difference is descriptive, not a second success criterion. This comparison conditions on dialogue move and recent own spatial word but cannot rule out finer physical route progress, which the released annotation schema does not encode as timed direction steps. It therefore does not reproduce or supersede #2045’s route-disjoint audit.
 
 ## Replay and provenance
 
 After plan clearance, write a standard-library parser and a separately written aggregate checker. Exact planned command: `python -I experiments/spatial_word_role.py --archive <private-path-to-hcrcmaptask.nxtformatv2-2.zip>`. Verify the archive digest before reading; a digest mismatch stops. The source has no audio in this archive. No source rows, words, names, locations or local paths may enter the public tree.
+
+## Dated rule clarification — 2026-12-23, before scoring
+
+Include target role in each shuffle stratum so giver→follower and follower→giver candidate words cannot exchange. Shuffle only strata with at least five opportunities, matching the primary move-stratum inclusion rule; smaller strata remain fixed and do not contribute to the group statistic. This makes the permutation preserve the role condition specified above.
