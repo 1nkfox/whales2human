@@ -37784,5 +37784,5 @@ python3 -I experiments/caller_truth_screen.py "$D/caller-truth-screen"   # netwo
 python3 -I experiments/gero2016_identity_load.py "$D"
 ```
 
-The loader prints 21 types once `NOISE` is excluded, 0.650 for 1+1+3 + 5R1 among typed codas, and 4056/4116 rows matched to S01 (1,506 same ID, 0 different). Its post hoc last line reports 52 named codas among the unmatched rows and 195 of 1,701 labels not in S01. Runs in seconds. No manual decisions. The screen's listings depend on the live endpoints.
+The loader prints 21 types once `NOISE` is excluded, 0.650 for 1+1+3 + 5R1 among typed codas, and 4116/4116 rows matched to S01 (1,555 same ID, 0 different), with 146 of 1,701 labels not in S01, all `6070/6068`. Keys are rounded to 4 decimals since a post hoc fix after the second review; the first version's 3-decimal keys gave 4056/4116 and 195. Runs in seconds. No manual decisions. The screen's listings depend on the live endpoints.
 
