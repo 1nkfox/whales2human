@@ -43,6 +43,8 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [Signed gain screening](id-pcmgain.md) recovers all 109 long exact overlaps and adds no new pairs. Searches can miss transformed copies without a matching sign pattern.
 
+[All tied placements](id-pcmoffset.md) still leave [13 disjoint cross-label conflicts](id-pcmexclusive.md) requiring at least one clip withdrawal each. The 8,192 minimum withdrawal sets preserve [all 20 occupied label-date cells](id-pcmroster.md) and the historical coverage status of every original query. This does not resolve source identity.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.

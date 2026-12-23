@@ -46,11 +46,11 @@ made the sound.
 
 Python 3.11 and NumPy 2.3.5. Use the original S07 PCM16 WAVs in
 ../inputs/S07, id-pooledlag-features.csv in this checkout, #2144
-anchors (5147a3601) and markambiguity sets (b5058e110).
+anchors (5147a3601) and markambiguity sets (4db5d7aeb).
 
 ```sh
 python -IB experiments/id_pcmoffset.py ../inputs \
-  ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv \
+  ../inputs/id-sharedmarks-anchors.csv \
   ../research-id-markambiguity/experiments/id-markambiguity-sets.csv \
   | cmp - experiments/id-pcmoffset-results.txt
 git diff --exit-code -- 'experiments/id-pcmoffset-*.csv'

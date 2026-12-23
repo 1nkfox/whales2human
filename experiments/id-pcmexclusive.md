@@ -39,7 +39,7 @@ to collisions.
 
 ## Verification and limits
 
-The [earlier audit](../../research-id-pcmoffset/experiments/id-pcmoffset.md)
+The [earlier audit](id-pcmoffset.md)
 computed joint minimum and maximum pair counts. This check enumerates
 all assignments again and adds abstention as an explicit whole-clip
 state. A retained clip must take one complete solution. All detections
@@ -55,11 +55,11 @@ shared contexts, common recording conditions and unresolved sources.
 ## Replay
 
 Python 3.11 standard library with #2144 anchors at 5147a3601, tied
-sets from markambiguity at b5058e110 and local id-pooledlag-features.csv.
+sets from markambiguity at 4db5d7aeb and local id-pooledlag-features.csv.
 
 ```sh
 python -IB experiments/id_pcmexclusive.py \
-  ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv \
+  ../inputs/id-sharedmarks-anchors.csv \
   ../research-id-markambiguity/experiments/id-markambiguity-sets.csv \
   | cmp - experiments/id-pcmexclusive-results.txt
 git diff --exit-code -- 'experiments/id-pcmexclusive-*.csv'

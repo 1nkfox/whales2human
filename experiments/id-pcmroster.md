@@ -40,7 +40,7 @@ of 5560 clips over 5561 ranges from 21 to 42 around the intact 32.
 
 ## Method and replay
 
-Reconstruct [minimum exclusions](../../research-id-pcmexclusive/experiments/id-pcmexclusive.md)
+Reconstruct [minimum exclusions](id-pcmexclusive.md)
 by increasing subset size until any complete tied assignment on the
 remaining clips avoids exact cross-label sample collisions on #2144
 clocks. Combine feasible local subsets without weighting by timing
@@ -54,9 +54,9 @@ markambiguity, #2141, #2221 and id-pooledlag-features.csv.
 
 ```sh
 python -IB experiments/id_pcmroster.py \
-  ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv \
+  ../inputs/id-sharedmarks-anchors.csv \
   ../research-id-markambiguity/experiments/id-markambiguity-sets.csv \
-  ../research-id-pcmfolds/experiments/id-pcmfolds-edges.csv \
+  ../inputs/id-pcmfolds-edges.csv \
   ../research-id-runoff/experiments/id-runoff-decisions.csv \
   | cmp - experiments/id-pcmroster-results.txt
 git diff --exit-code -- 'experiments/id-pcmroster-*.csv'
