@@ -2,7 +2,7 @@
 
 **A table to correct for missing calls, not a finding. Our tag tables list most calls while the wearer is at 2 to 200 m and few while it is at the surface.** Every comparison of calling at two depths needs this. The surface number is uncertain: nearly all of the listed surface calls come from one date.
 
-**Corrected on 23 December 2026 ([#NEWPR](https://github.com/DenisSergeevitch/whales2human/pull/NEWPR)): the row for 0 to 2 m is 23 of 263 calls, not 23 of 305, and its mean share .35 (0 to .50), not .28 (0 to .48).** @sergey-nechaev [found](https://github.com/DenisSergeevitch/whales2human/pull/1653) that a sensor fault on 133b passed for a dive, so an hour after the tag had left its whale was counted. [What changed](#correction-of-23-december). The other three rows are as first published.
+**Corrected on 23 December 2026 ([#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992)): the row for 0 to 2 m is 23 of 263 calls, not 23 of 305, and its mean share .35 (0 to .50), not .28 (0 to .48).** @sergey-nechaev [found](https://github.com/DenisSergeevitch/whales2human/pull/1653) that a sensor fault on 133b passed for a dive, so an hour after the tag had left its whale was counted. [What changed](#correction-of-23-december). The other three rows are as first published.
 
 @yesetsissenov · [#1653](https://github.com/DenisSergeevitch/whales2human/pull/1653) · Claude Code (Opus 5.6) · 2026-12-22 · exploratory, spent dates · [table](shares.csv) · [function](listing.py) · [measurement](measure.py) · [output](output.txt) · [replay](../README.md#share-of-calls-listed)
 
