@@ -8,6 +8,7 @@ Python 3.11 or newer with NumPy and SciPy. Inputs: the files `sw*prh*.mat` of [S
 E=experiments/roll-to-look
 python3 -I $E/score.py S06 S06_NEW --real                 # the votes, --fast with fast rolling too, --tilt 10 0 with axes tilted
 python3 -I $E/bands.py S06 S06_NEW                        # after review: vote 1 by roll
+python3 -I $E/orca_bands.py ORCA_DIR                      # after review: the same split for killer whales
 python3 -I $E/check.py S06 S06_NEW                        # second program
 python3 -I $E/attack.py S06 S06_NEW ORCA_DIR              # killer whales
 python3 -I $E/attack.py --rock S06 S06_NEW                # swing of the nose and side

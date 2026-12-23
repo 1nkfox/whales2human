@@ -1,12 +1,12 @@
 # T-1993 · Do sperm whales lie on a side to look sideways?
 
-**Only when it is rolled over does a sperm whale bend more toward back and belly than toward its flanks. Upright it does not.** On a side 64% of the turning of its nose goes toward back or belly, on 22 of 22 tags, and upright 49%, on 10 of 22. Over all postures it is 59%. The nose swings 1.29 times as fast from left to right on a side as upright (18 of 22 tags, p = .0001). Both votes of the plan passed. But the plan supposed a back that bends more easily up and down in any posture, and **that reason is not borne out**. The split by posture was made after the score, by @sergey-nechaev in review. So whether whales lie down *in order to* look sideways stays open. Killer whales, from which the prediction came, do not show the same parts.
+**Only when it is rolled over does a sperm whale bend more toward back and belly than toward its flanks. Upright it does not.** On a side 64% of the turning of its nose goes toward back or belly, on 22 of 22 tags, and upright 49%, on 10 of 22. Over all postures it is 59%. The nose swings 1.29 times as fast from left to right on a side as upright (18 of 22 tags, p = .0001). Both votes of the plan passed. But the plan supposed a back that bends more easily up and down in any posture, and **that reason is not borne out**. The split by posture was made after the score, by @sergey-nechaev in review. So whether whales lie down *in order to* look sideways stays open. Killer whales, from which the prediction came, show the same contrast between upright and side, and more strongly (41% against 62%). But belly up they turn mostly toward their flanks (30%) where sperm whales do not (61%).
 
 2026-12-23 · planned test, both votes passed, below the mark for a strong claim · @boris-timofeenko · [#1993](https://github.com/DenisSergeevitch/whales2human/pull/1993) · [Plan](../../experiments/roll-to-look/plan.md) in [653a94a](https://github.com/boris-timofeenko/whales2human/commit/653a94af5d28a68cdb3ef125b6f0ab1e6d3baddb), before any turning was split along the axes of the body · [Output](../../experiments/roll-to-look/results/)
 
 ## Why ask
 
-Sperm whales off Dominica are on a side for 45% of the time below 400 m, left and right in turn ([T-1869](https://github.com/DenisSergeevitch/whales2human/pull/1869)). Why is not known. The beam of the clicks leaves along the nose. If the back bends easily up and down and badly to the sides, a whale must lie down to sweep the beam from left to right.
+Sperm whales off Dominica are on a side, rolled by 45 to 135 degrees, for 45% of the time below 400 m, left and right in turn ([T-1869](https://github.com/DenisSergeevitch/whales2human/pull/1869)). Why is not known. The beam of the clicks leaves along the nose. If the back bends easily up and down and badly to the sides, a whale must lie down to sweep the beam from left to right.
 
 ## Result
 
@@ -43,7 +43,7 @@ If the back simply bent more easily up and down, upright whales should show it. 
 - **Fast rolling** left in: 57% and × 1.32.
 - **A mistake of ours.** The second program at first gave a share of 49%. Its formula had the sign of the roll the wrong way round. We checked the sign by geometry alone, on five tags, without looking at any turning: the back leans to the left when the right side is up. With the right sign it gives 60%. The first output is kept in `check-wrong-sign.txt`.
 - **Tags that had come off** ([#1953](https://github.com/DenisSergeevitch/whales2human/pull/1953)). Sixteen records hold up to 45 minutes of a tag that floats up alone. Without them vote 1 is 59% on 22 of 22, vote 2 × 1.28 on 18 of 22, p .0001. Up and down it is × 0.85, p .056, so in the first program this half is not shown. The second program gives the same as before (× 0.85, p .014).
-- **Killer whales** (`orca.txt`). Below 30 m they turn 2.6 times as fast on a side as upright, on 15 of 15 tags. But up and down they turn 1.9 times as fast as well, and only 48% goes toward back or belly. So in them it looks like the chase and not like the build of the body. The prediction was drawn from them, and in them its reason fails.
+- **Killer whales** (`orca.txt`). Below 30 m they turn 2.6 times as fast on a side as upright, on 15 of 15 tags. But up and down they turn 1.9 times as fast as well, and over all postures 48% goes toward back or belly. **Split by roll** (`orca_bands.py`, after review by @DenisSergeevitch, who found the gap in our comparison) it is 41, 47, 62, 45 and 30% from upright to belly up, higher on a side than upright on 15 of 15 tags. Upright and belly up the flanks lead, on a side back and belly do. That is what an animal does that turns mostly level with the horizon, whatever its body allows. Sperm whales differ in the last band: belly up they keep to back and belly, 61%.
 
 ## What was known
 
@@ -59,7 +59,7 @@ If the back simply bent more easily up and down, upright whales should show it. 
 - A whale on its side does sweep its nose faster from left to right. That this is why it lies down is not shown: the supple back that would explain it is not seen upright, and a gain of 30% is small for a whale that lies down half of the time.
 - For [T-1894](scan-step.md), the even step sideways: the sweep it measures is made partly by bending on a side. Models of the turning need the posture.
 
-**Next decisive test.** Tags from other seas with acceleration and compass. Frozen: on a side a share above 57% and upright one that is lower by 8 points or more, each with one-sided p < .025, on at least 8 tags. And a tag on the head, which would show whether the head turns on the neck.
+**Next decisive test.** Tags from other seas with acceleration and compass. Frozen: on a side a share above 57%, upright one that is lower by 8 points or more, **and belly up (150 to 180 degrees) a share above 55%**, each with one-sided p < .025, on at least 8 tags. Without the last mark an animal that only turns level with the horizon, as the killer whales seem to, would pass. And a tag on the head, which would show whether the head turns on the neck.
 
 ## Limits
 
