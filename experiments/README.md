@@ -395,6 +395,17 @@ on primary shared edges and 424 usable pressure landmarks.
 
 [Plan](run-boundaries/plan.md) · [Replay and report](../theories/failed/run-boundaries.md#replay). Expect 1,108 gaps, 49 complete runs and 343 forecasts.
 
+## T-1876 · Do brighter pulses move their worksheet times earlier relative to the peak?
+
+[Result and input versions](../theories/failed/mark-walk.md) · [Plan](mark-walk/plan.md) · [Analysis](mark-walk/run.py) · [Check](mark-walk/check.py)
+
+The loud-minus-quiet median annotation lead against the peak was −8.33 μs in 320 pairs and 0 in 30 pairs. Against the rising half-height crossing it was −16.67 and −8.33 μs, below the 50 μs target on both dates. Use the external paths in the report.
+
+```sh
+python3 -I experiments/mark-walk/run.py "$S04"
+python3 -I experiments/mark-walk/check.py "$S04"
+```
+
 ## Long marks and three fives
 
 [Results](../theories/current/turns-long.md) · [Plan and amendments](turns-long-plan.md).
