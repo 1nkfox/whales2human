@@ -14,6 +14,30 @@ See the [skipped turn replay](../theories/current/skipped-turn.md#coverage-and-r
 See the [joint acceleration replay](../theories/current/conductor.md#coverage-and-replay) for S01 trio forecasts.
 
 See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay) for S01 acceleration sequences.
+
+## T-1954 · Rank spacing in hunting sperm whales
+
+[T-1954 failed prediction](../theories/failed/rank-spacing.md) · [Frozen plan](rank-spacing/plan.md) (`da0b38271`) · [Scorer](rank-spacing/score.py) · [Zero-shared-code verifier](rank-spacing/check.py) · [Plot script](rank-spacing/plot.py) · [Figure](rank-spacing/spacing.png) · [ADEON3 dev file hashes](rank-spacing/dev-files.csv).
+
+**Offline replay needs no audio download:** `check.py` uses only Python 3.11+ standard library; `score.py` needs NumPy (`plot.py` adds Matplotlib). All five pinned input SHA-256 digests (`experiments/adeon/{heading,season}-{windows,pairs}.csv` and `experiments/adeon-listener.sha256`) are checked automatically before scoring.
+
+```sh
+python3 -I experiments/rank-spacing/score.py --self-test
+python3 -I experiments/rank-spacing/score.py --root . --inject
+python3 -I experiments/rank-spacing/check.py --root .
+python3 -I experiments/rank-spacing/plot.py --root . --out experiments/rank-spacing/spacing.png
+```
+
+Expect `795` pooled 1-min forecasts across `132` recordings and `34` station-days (`377` at `d_0 < 900 m` on `23` days), primary `s_near = −0.0363 m/s` (`95%` CI `[−0.1332, +0.0364]`, `p_flip = 0.3620`), stranger `+0.0097` (`Δ = −0.0459`, `p = 0.3826`), LODO MSE `0.61413 → 0.61623` (`−0.34%`), `ADEON4 = −0.0698`, `ADEON2 = +0.0066`, planted reactive `±0.25 → −0.1572 / +0.2144 m/s` (`83%` detection), persistent `−0.30 → −0.0904 m/s`, and verdict `FAIL`. `check.py` verifies all `16/16` deterministic endpoints to `< 1e-8` with independent pure-Python Gaussian elimination and RNG.
+
+**Optional raw-audio verification** (streams `6` stratified `ADEON4` 4-channel 16 kHz FLACs, `134.2 MB`, into RAM from public NOAA GCS [SADEON](../SOURCES.md#sadeon-adeon-4-channel-bottom-lander-acoustic-archive); needs `numpy`, `scipy`, `soundfile`, zero files written):
+
+```sh
+python3 -I experiments/rank-spacing/check.py --root . --raw-audio
+```
+
+Expect `6/6` exact byte-size and SHA-256 matches against `experiments/adeon/test-files.csv`, `29,776` coherent 4-channel clicks vs `135` under `+1.037 s` decoy (`99.55%` collapse), and multi-direction TDOA spread in `83/83` multi-whale 30-s windows. No manual steps.
+
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
