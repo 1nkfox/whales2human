@@ -1,10 +1,11 @@
 """One whale falls silent, another starts: the lead of start_stop.py tested on recorders it did not come from
 
-    python3 others.py events NAME WORK [NAME WORK ...]     from the clicks of every recorder to others.csv
+    python3 others.py events NAME WORK [NAME WORK ...]     from the clicks of every recorder to others.csv.gz
     python3 others.py supply                               how many starts and stops there are, no times between them
     python3 others.py score                                the rules of others-plan.md
     python3 others.py plant                                the same score with added starts that follow a stop"""
 import csv
+import gzip
 import json
 import re
 import sys
@@ -32,7 +33,7 @@ def recording(a):
 
 def events(args):
     arrays = json.loads((T.HERE / "others-array.json").read_text())
-    with open(T.HERE / "others.csv", "w") as f, Pool(4) as p:
+    with gzip.open(T.HERE / "others.csv.gz", "wt") as f, Pool(4) as p:
         f.write("recorder,recording,steps_of_5s,whales,events\n")
         for name, work in zip(args[::2], args[1::2]):
             cal = {k: np.array(v) for k, v in arrays[name].items()}
@@ -44,7 +45,7 @@ def events(args):
 def read():
     """Clusters are weeks at one place. Chance is worked out among recordings of one recorder and one length"""
     R = {}
-    for r in csv.DictReader(open(T.HERE / "others.csv")):
+    for r in csv.DictReader(gzip.open(T.HERE / "others.csv.gz", "rt")):
         d = re.search(r"(\d{4})(\d\d)(\d\d)T", r["recording"]).groups()
         week = r["recorder"][:3] + str(int(np.datetime64("-".join(d)).astype(int)) // 7)
         e = [(int(i), k, int(s), float(c)) for i, c, k, s, h in (x.split(":") for x in r["events"].split()) if float(h) < STEEP]
