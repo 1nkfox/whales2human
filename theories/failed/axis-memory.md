@@ -10,6 +10,16 @@ call per receiving tag did better still (.109208). This fails the
 [rule recorded before scoring](https://github.com/loglapa/whales2human/commit/2fdde3bad0965255a8abd52369dbbf9ccf63161e)
 even before considering the small size of the gain (.002579 against .01).
 
+A constant increase matched the small gain over history. On all 78
+quick calls the two forecasts were identical. On the 24 slow calls
+the cue won 12 times and lost 12 times. The
+[independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2088#pullrequestreview-6478619727)
+identified FORK as B in 55 calls, including 53 with PINCHY as A.
+The cue beat a constant increase on April 1 (TBB and SAM, .06375 vs
+.07017) and narrowly on March 19 (.14888 vs .14989, four calls).
+On March 31 it lost (.11717 vs .10926). These repeated encounters
+give little evidence that the interval distinguishes the outcomes.
+
 ## What could the next five seconds tell us?
 
 Think of a tag moving mostly along one axis, then along a perpendicular
@@ -44,23 +54,33 @@ changed only 32 labels, none on March 19, so it is a weak timing control.
 ## What survived the checks?
 
 * Repeating B alone cost .116155 and a constant .5 cost .309407.
-  B's persistence just before the first mark averaged .84952. Predicting
+  B's persistence just before the first mark averaged .84952
+  with equal weights for bursts within dates and for dates (.83806
+  with equal weights for calls). Predicting
   one window earlier saved .00122 but includes the call in the target.
   Hiding future sensor samples preserved predictions.
 * Giving each call equal weight within date saved .00404. Using only
   first cases saved .00669. Always raising beat the cue in both.
   Omitting each date in order saved .00193, .00439 and .00141.
   Two of eight date sign patterns equaled or exceeded the observed gain.
-  Four calls carry a third of the weight and whales may recur.
+  Four calls carry a third of the weight and the same whales recur.
 * The strongest counterpoint is the 63 calls in eight pressure runs
   (49 quick across all eight). The cue won there, .09694 vs .10480
-  history, .09912 always and .10023 rotation. Only two dates contributed.
+  history, .09912 always and .10023 rotation. The recount
+  found that raising every time won on March 31 (.1281 vs .1301 on
+  24 calls). All 39 April 1 calls entered this comparison. Across both
+  dates, raising every time also won half a second earlier (.09267 vs
+  .09284) and with centered blocks (.1236 vs .1265).
   Removing the largest run (091a tick 150373, 16 calls) from the full
   sample left .10713 vs .10573 always. Pressure faults can split dives.
 * Using centered acceleration instead of changes reversed the gain
   to −.00337 (32 individual sign changes). Shifting endpoints half a
   second earlier saved .00114 and later lost .00199 (23 and 14 sign
   changes). Neither tighter clocks nor B gap labels changed scores.
+  The earlier-window gain reversed to −.00025 at −5 ticks. The sign tail changed to 3/8 earlier, 7/8 later and 8/8 with centered blocks.
+  The scorer reads MAT variable `A` and shifts both endpoints together.
+  The tighter clock retained all 245 links and both tags gave the same
+  flags, so neither check tested a different set of predictions.
   Membership held throughout. No threshold changed.
 
 ## What the records support

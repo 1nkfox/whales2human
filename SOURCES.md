@@ -1834,7 +1834,7 @@ For a new entry use the date, owner, linked PR number, experiment ID, linked sou
 
 ## S2088A DataCite and Dryad tag screen
 
-Public catalogue metadata, 23 December 2026. [Researchers, original deposits and replay](experiments/axis-memory-archive.md). Availability only. No recordings copied.
+Public catalogue metadata, 23 December 2026. [Researchers, original deposits and replay](experiments/axis-memory-archive.md). Availability only. No recordings copied. [DataCite releases its metadata file under CC0](https://datacite.org/blog/building-communities/). We used Dryad catalogue entries for discovery only and did not verify separate reuse terms for those entries.
 
 ## Which recordings overlap
 
