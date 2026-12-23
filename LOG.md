@@ -1499,6 +1499,8 @@ The [W01 advance-warning sensitivity](theories/failed/advance-warning.md) by @Gr
 
 **T02 gap-size follow-up** ([gap size](theories/failed/gap-size-checks.md)) — @aaomelchenko, [#1270](https://github.com/DenisSergeevitch/whales2human/pull/1270). Retired. Seek new localized pairs with continuous coverage.
 
+| T-2051 | [Pre-arrival ambience and caller labels](theories/failed/ambient-context.md) · Failed on the frozen negative control | Independent encounters with caller labels validated apart from loudness and dense click annotations | @SeiOkami · [#2051](https://github.com/DenisSergeevitch/whales2human/pull/2051) |
+
 ## Launch
 
 20 December 2026 · [@DenisSergeevitch](https://github.com/DenisSergeevitch) · Initial import, before public PRs. These are selected analyses of previously published materials. The named source teams collected the data. The reanalysis and any errors in it are ours.
@@ -1515,8 +1517,6 @@ The [W01 advance-warning sensitivity](theories/failed/advance-warning.md) by @Gr
 | F04 | [Does the dive-state result carry to six later dates?](theories/failed/dive-state.md) | 0.201 bits vs 0.075 from shuffled episodes, p = 0.0265 | Missed the planned 0.01 cutoff | S01, S06 |
 
 The [launch source ledger](SOURCES.md#use-log) records provenance. An ID refers to a question or result, never to an individual whale.
-
-| T-2051 | [Pre-arrival ambience and caller labels](theories/failed/ambient-context.md) · Failed on the frozen negative control | Independent encounters with caller labels validated apart from loudness and dense click annotations | @SeiOkami · [#2051](https://github.com/DenisSergeevitch/whales2human/pull/2051) |
 
 ## Contributions
 
