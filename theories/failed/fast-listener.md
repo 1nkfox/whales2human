@@ -6,6 +6,10 @@ later in **0 of 9** fast cases and **2 of 28** slower ones. Both movements
 came from one tag on one day. The prediction failed on these recordings.
 There is too little independent evidence to tell how often it works elsewhere.
 
+The [annotation audit](listener-clock.md) found an apparent fifth click
+only 0.3 µs after the fourth in a second release. Counting near-coincident
+marks once recovered the same 37 opportunities and both movements.
+
 This tests a short movement within [T01](../current/dive-intention.md).
 [W02](../../discoveries/dive.md) concerned the caller staying submerged.
 Its 42/45 score cannot be transferred to a listener. The
@@ -128,3 +132,5 @@ before interpreting any improvement.
 
 [Replay and checks](../../experiments/README.md#listener-depth) ·
 [Log](../../LOG.md#contributions) · [PR #1](https://github.com/DenisSergeevitch/whales2human/pull/1)
+
+[Calibrate a rare-event decision rule](../../experiments/listener-sensitivity.md) · [#140](https://github.com/DenisSergeevitch/whales2human/pull/140). Zero forecast Brier .03846 vs history .05165, missing both events. A separate four-day synthetic sign rule cannot pass. Diagnostic only. Simulate the intended analysis before reserving days.
