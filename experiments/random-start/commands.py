@@ -1,6 +1,7 @@
 """List the guide's commands whose program draws at random and has a verdict word in a printed text. Plan: plan.md.
 
 python3 -I experiments/random-start/commands.py > experiments/random-start/commands.tsv
+Some paths that the guide builds from shell variables were then mapped by hand in commands.tsv.
 Each line: section of experiments/README.md, program, arguments with {D} for the folder of inputs.
 """
 import pathlib
