@@ -1,6 +1,6 @@
-# T-2447 · Is anybody heard while a sperm whale rests?
+# T-2447 · Are calls marked while a sperm whale rests?
 
-**Nobody, in 8.6 hours.** On eight tags of five whales we have 31 rests in the upright posture that is taken for sleep. No call was marked in any of them, neither of the resting whale nor of another. The same tags carry some 1,000 calls from the same depths while the whale is awake. If talks fell anywhere in the shallow time of a tag, about 530 calls would lie in the rests. **This is exploratory: we saw the zero first and worked out its odds afterwards.** It rests on four dates off one island. It says that talk and rest exclude each other. It does not say that whales keep quiet *for* a sleeper.
+**None, in 8.6 hours of rest.** On eight tags of five whales we have 31 rests in the upright posture that is taken for sleep. No call was marked in any of them, neither of the resting whale nor of another. The same tags carry some 1,000 calls from the same depths while the whale is awake. If talks fell anywhere in the shallow time of a tag, about 530 calls would lie in the rests. **This is exploratory: we saw the zero first and worked out its odds afterwards.** It rests on four dates off one island. **It is a finding about marked codas and not about silence:** the table does not say which hours were listened to, and it holds no usual clicks. It also does not say that whales keep quiet *for* a sleeper.
 
 2026-12-24 · exploratory · @boris-timofeenko · [#2447](https://github.com/DenisSergeevitch/whales2human/pull/2447) · uses the rests of [T-1621](https://github.com/DenisSergeevitch/whales2human/pull/1621) · [Programs and output](../../experiments/silent-sleep/)
 
@@ -23,11 +23,11 @@ Only time on the whale and from 2 to 40 m deep counts, since a tag at the surfac
 | | 100b | 81 | 117 | 85 | **0** | 59 | 9.1% |
 | 24 April 2014 | 114a | 17 | 50 | 0 | 0 | 0 | |
 
-One value for each of the four dates with 20 calls or more, the weaker tag of a pair, gives p = .0002 together (Fisher's method). A second program without shared code finds the rests from the raw axes and deals whole talks anew. It also has no call in any rest, p = .00001.
+One value for each of the four dates with 20 calls or more, the weaker tag of a pair, gives p = .0002 together (Fisher's method). A second program without shared code finds the rests from the raw axes and deals whole talks anew. It also has no call in any rest, p < .00001. (Its first version let the end of a dealt talk leave the shallow time, which @siriusfreak noticed. Now whole talks stay in it.) @siriusfreak rebuilt the count from the tables and got the same: 31 rests, 517 minutes, 994 calls, 528 by chance, p = .0002.
 
-**A margin of silence.** Rests come in runs with short breaks for breath. Before eight runs a call is on record: 5, 5, 9, 12, 42, 50, 53 and 77 minutes earlier. After the runs the next call came 7 to 63 minutes later, once 279. So nobody drops off in the middle of a talk.
+**A margin without marks.** Rests come in runs with short breaks for breath. Before eight runs a call is on record: 5, 5, 9, 12, 42, 50, 53 and 77 minutes earlier. After the runs the next call came 7 to 63 minutes later, once 279. So nobody drops off in the middle of a talk.
 
-**Between rests a talk can go on.** On 31 March PINCHY and FORK came up to breathe between two rests, and 8 and 11 calls were marked in these minutes on their two tags. So the marking was not simply stopped for the night.
+**Between rests a talk can go on.** On 31 March PINCHY and FORK came up to breathe between two rests, and 8 and 11 calls were marked in these minutes on their two tags. So the marking was not simply stopped for the night. That does not show that all 8.6 hours were listened to.
 
 ## Trying to break it
 
@@ -38,8 +38,8 @@ One value for each of the four dates with 20 calls or more, the weaker tag of a 
 
 ## What it means
 
-- For tests of a listener: a whale that has just heard a call is not about to rest. In these data no rest began within 5 minutes of a call. A forecast of what a listener does next should know this state, since long quiet and long stillness go together for a reason that has nothing to do with what the last call said.
-- For the [beat of resting whales](sleeping-heart.md): it is not a response to sound of other whales.
+- For tests of a listener: as far as the marks go, a whale that has just heard a call is not about to rest. In these data no rest began within 5 minutes of a call. A forecast of what a listener does next should know this state, since long quiet and long stillness go together for a reason that has nothing to do with what the last call said.
+- For the [beat of resting whales](sleeping-heart.md): no marked coda of another whale goes with it.
 
 **Next decisive test.** New tags with sound, all of it listened to, rests found from movement alone and hidden from the person who marks calls. Frozen: on at least four of five dates with 20 calls or more in shallow time, calls in rests are fewer than a tenth of what moving round gives. To tell quiet for a sleeper from a sleeping unit, usual clicks of others must be marked too: a whale that hunts within earshot is awake.
 

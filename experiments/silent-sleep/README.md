@@ -1,4 +1,4 @@
-# T-2447 · Is anybody heard while a sperm whale rests?
+# T-2447 · Are calls marked while a sperm whale rests?
 
 [Result](../../theories/current/silent-sleep.md) · [Saved output](results/)
 
@@ -9,4 +9,4 @@ python3 -I experiments/silent-sleep/score.py S19A.csv S06
 python3 -I experiments/silent-sleep/check.py S19A.csv S06      # second program
 ```
 
-Expect no call in 517 minutes of rest and p = 1.7e-04 and 1.1e-05. Each takes a few seconds.
+Expect no call in 517 minutes of rest and p = 1.7e-04 and 9.3e-07. Each takes a few seconds.

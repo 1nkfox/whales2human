@@ -2,7 +2,7 @@
 
 Rest: for each minute the nose axis steeper than 45 degrees in the mean, the depth between 2 and 40 m all along, and little stroking (spread of
 the back axis between .08 and .6 Hz under 40 thousandths of g). Runs of 5 minutes or more. A talk is a run of calls without a silence of 60 s.
-Each talk is put at a random minute of the shallow time of its tag, with its own length, 5,000 times.
+Each talk is put at a random minute of the shallow time of its tag, with its own length and all of it in shallow time, 5,000 times.
 """
 import collections
 import csv
@@ -45,9 +45,12 @@ for f in sorted(glob.glob(sys.argv[2] + "/sw*prh*.mat")):
     hit = sum(rest[min(n - 1, int(y // 60))] for x in talk for y in x)
     where = np.flatnonzero(wet)
     null = []
+    # minutes in which the whole talk stays in shallow water, for each talk by its own length
+    fit = [np.array([g for g in where if g + int((x[-1] - x[0]) // 60) < n and wet[g:g + int((x[-1] - x[0]) // 60) + 1].all()]) for x in talk]
+    if not all(map(len, fit)):
+        continue
     for _ in range(5000):
-        s = rng.choice(where, len(talk))
-        null.append(sum(rest[min(n - 1, int(g + (y - x[0]) // 60))] for g, x in zip(s, talk) for y in (x[0], x[-1])))
+        null.append(sum(rest[int(g + (y - x[0]) // 60)] for h, x in zip(fit, talk) for g in [rng.choice(h)] for y in x))
     p = np.mean(np.array(null) == 0)
     logs.append((k[:3], p))
     print(f"{k}: rest {rest.sum()} of {wet.sum()} shallow minutes, talks {len(talk)} with {sum(map(len, talk))} calls, calls in rest {hit}, no talk touches a rest in {100 * p:.2f}% of 5,000 deals")
