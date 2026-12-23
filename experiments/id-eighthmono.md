@@ -63,3 +63,31 @@ curl -fsSL "$base/328f4cdddf73783b54e8e0f1deb13e8124233375/experiments/id-eighth
 python3 -IB experiments/id_eighthmono.py ../inputs "$tmp/anchors.csv" "$tmp/search.csv" "$tmp/models.txt"
 git diff --exit-code -- experiments/id-eighthmono-decisions.csv experiments/id-eighthmono-summary.csv
 ```
+
+## Post hoc check using only the gap
+
+[Separate plan 0c9109b62](id-eighthmono-gap-plan.md) · [Code](id_eighthmono_gap.py) · [Per window](id-eighthmono-gap-decisions.csv) · [All comparisons](id-eighthmono-gap-summary.csv)
+
+The [#2255 gap-only control](https://github.com/alitsvin/whales2human/blob/e27c5ebb8f8d894d0cd27815c696104ea2f4a4f7/experiments/id-eighthpeak-controls.md)
+outperformed the two-feature model in its original transfers. Here
+both gap-only models scored worse than the two-feature models on
+all S07 windows pooled and after every date omission. Omitting
+January 23 again reversed both improvements over height alone.
+The primary failure stands.
+
+| Training | Gap alone | Both | Gap alone without January 23 | Both without January 23 | Gap alone singles / doubles |
+|---|---:|---:|---:|---:|---:|
+| Remote |.1678|.1621|.2488|.2429|.1776 / .1630|
+| S04 |.1524|.1384|.2295|.2059|.1684 / .1420|
+
+Equal-date gap-only errors were .2007 and .1836, respectively.
+Reconstruction by BFGS on the original source tables reproduced
+the held-corpus probabilities within 5e-13. No fitting on S07.
+After the primary replay run these commands in the same shell.
+
+```bash
+curl -fsSL "$base/328f4cdddf73783b54e8e0f1deb13e8124233375/experiments/id-eighthpeak-decisions.csv" -o "$tmp/original.csv"
+curl -fsSL "$base/e27c5ebb8f8d894d0cd27815c696104ea2f4a4f7/experiments/id-eighthpeak-controls-decisions.csv" -o "$tmp/controls.csv"
+python3 -IB experiments/id_eighthmono_gap.py "$tmp/original.csv" "$tmp/controls.csv"
+git diff --exit-code -- experiments/id-eighthmono-gap-decisions.csv experiments/id-eighthmono-gap-summary.csv
+```
