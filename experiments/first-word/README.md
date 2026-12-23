@@ -10,3 +10,5 @@ python3 -I experiments/first-word/check.py S19A.csv                         # se
 ```
 
 Expect +1.7% for each click, two-sided p .81.
+
+Inputs: S19A, SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`. The files of S06 are those with `Aw` and `p` for the 22 tags of S19A that have calls, version 2 of the archive, pinned in the repository under `experiments/*.sha256`.

@@ -17,3 +17,7 @@ Written on 2026-12-23 by an AI coding agent under the direction of @boris-timofe
 **Power, before the score:** 129 exchanges, 21 calls in the median, 40% open with 6 clicks or more. A change of 22% for each click is found in 77% of made-up sets, 16% in 50%, 11% in 24%. So only a strong signal would be seen.
 
 **Second program.** No shared code, no depth: exchanges that open with 6 clicks or more against the others of the same tag, by ranks.
+
+---
+
+**Note of 2026-12-23, after the score,** asked for by @YevgeniyMovsesov. The plan did not say how some words were meant in the program frozen with it. The place of the wearer is taken at the start of the first call: *near the surface* is a depth under 30 m, *going down* a rise of the depth by more than 10 m from 10 s before to 10 s after, *up or level* all the rest. The tag of sw14_106a came off at 30,625 s. The length of an exchange in the second program runs from the start of the first call to the start of the last.

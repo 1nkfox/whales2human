@@ -16,6 +16,8 @@ An exchange is a run of listed calls of any whale without a silence of 60 s: 129
 
 **The second program** ranks the exchanges within each tag and knows no depth. After a long opening there are, if anything, fewer calls (p = .25) and less time (p = .06). The place explains the turn of the sign: exchanges on the way down open long more often and are shorter.
 
+**The small number hangs on the limit of the surface, the answer does not.** @YevgeniyMovsesov wrote a program from the plan alone and found the same 129 exchanges and +1.7%. With the surface ending at 10, 20, 50 or 100 m in place of 30 it is −1.2, +2.6, −2.3 and −7.1% for each click, none with p below .20.
+
 ## What it means
 
 - A long opening may still say who calls, or that a talk begins. It does not say how long it will last.
