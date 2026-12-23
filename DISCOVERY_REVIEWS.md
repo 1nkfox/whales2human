@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2436](https://github.com/DenisSergeevitch/whales2human/pull/2436). No discovery changed and the progress bar is unchanged. [A gap of 100 ms also forecasts the end of hunting buzzes off Dominica (main form and Norway did not pass)](theories/current/ending-without-listener.md): the verdict is in between. A slowdown before the end does not by itself show a signal to listeners. W01 stands as a forecast and its page has a note.*
+*Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
 
 *Reviewed 2026-12-23 in [#1900](https://github.com/DenisSergeevitch/whales2human/pull/1900). No discovery changed and the progress bar is unchanged. [The turn of sleeping sperm whales](theories/failed/sleep-spin.md): no common side shown, exploratory. No call between whales involved.*
 
@@ -62,6 +62,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845). No discovery changed and the progress bar is unchanged. [The corkscrew of diving sperm whales](theories/failed/corkscrew.md): the planned prediction failed.*
 
 *Reviewed 2026-12-23 in [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833). No discovery changed and the progress bar is unchanged. [The beat of hunting clicks through a silence](theories/failed/silent-beat.md): no kept beat found, and only one kept nearly always is excluded.*
+
+*Reviewed 2026-12-23 in [#1910](https://github.com/DenisSergeevitch/whales2human/pull/1910) · @SeiOkami. No discovery changed or progress check moved. The [W04 stepwise continuation contrast](theories/failed/w04-seventh-spike.md) has equal-date RDs +.001, +.574, +.117, +.244 for 4→5 through 7→8; equal-date L=−.156 (leave-one-date-out range −.302 to −.025), but pooled L=+.035 and March 2 alone L=+.151 (41/56 sharp calls). Apr29 has one sharp five-click call and no sharp 6→7 risk set. A post-score per-date breakdown makes that sparse support explicit; S01 boundaries remain unresolved. The competitor-screen correction changed 352 rows to 362, with the same primary contrast.*
 
 2026-12-23 · @weals-theater · [#1924](https://github.com/DenisSergeevitch/whales2human/pull/1924) · No discovery changed. [First and last gaps ranked recordings alike in 57.14% of Mediterranean comparisons and 50.36% in Dominica](theories/failed/tempo-edges.md). Neither a shared endpoint change nor the one-boundary explanation passed in both original cohorts.
 
@@ -179,6 +181,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 34 starts.*
 
 *Reviewed 2026-12-23 in [#1821](https://github.com/DenisSergeevitch/whales2human/pull/1821). No discovery changed. [Pressure before a marked reply](theories/current/before-answer.md) gave 11 crossings against 13 controls on five reused dates. No listener check passed.*
+
+*Reviewed 2026-12-23 in [#2436](https://github.com/DenisSergeevitch/whales2human/pull/2436). No discovery changed and the progress bar is unchanged. [A gap of 100 ms also forecasts the end of hunting buzzes off Dominica (main form and Norway did not pass)](theories/current/ending-without-listener.md): the verdict is in between. A slowdown before the end does not by itself show a signal to listeners. W01 stands as a forecast and its page has a note.*
 
 *Reviewed 2026-12-22 in [#1599](https://github.com/DenisSergeevitch/whales2human/pull/1599). No discovery changed and the progress bar is unchanged. 3,077 Pacific calls on 55 days were restored to [the last-gap test](theories/current/last-gap.md). Its answers are the same.*
 

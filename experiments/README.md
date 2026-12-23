@@ -1263,6 +1263,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1900 · The turn of sleeping sperm whales](sleep-spin/README.md)
 
+[T-1908 · Searching clicks belly up](belly-up/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
@@ -19736,6 +19738,19 @@ python3 -I experiments/w04_recent_lengths_posthoc.py "$D/S01/sperm-whale-dialogu
 Expect 337 primary cases, 54 sharp and 37 sevens across six scored dates. Equal-date Brier loss 0.076358203 for history and opening pace versus 0.068835488 with the sharp flag. Gain +0.007522715, date interval −0.002454218 to +0.018222127, gain without the largest date after refitting +0.007147995, **unresolved**. The second command reproduces all case and date lines. The case output gives REC and CSV line (header is line 1), sharpness, fifth-click flag where applicable, outcome, the two probabilities and both error labels.
 
 The third command reuses the frozen cohort and scorer for the post hoc review checks. Expect 51/337 calls with a prior same-role proxy with seven or more visible marks, 31 on 2 March, and 18/37 sevens without one. Equal-date Brier loss is .068978305 with log gap 3 added to the frozen baseline and .067555160 with log gap 3 and sharpness, a gain of +.001423144 beyond log gap 3. The frozen contrast gains +.002877102 after deleting 31 March and refitting.
+
+## W04 stepwise continuation contrast
+
+[Plan](w04-step-hazard-plan.md) · [Result](../theories/failed/w04-seventh-spike.md) · [S01](../SOURCES.md#s01-dominica-dialogues).
+
+Use the pinned S01 dialogue CSV from the [Zenodo mirror](https://doi.org/10.5281/zenodo.10817697), whose listing carries CC BY 4.0, and verify SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`. The pinned GitHub table has no separate dataset license identified. Do not redistribute source rows or audio. Python 3 standard library; the two implementations use independent Decimal/index and Fraction/all-pairs reconstructions.
+
+```sh
+python -I experiments/w04_step_hazard.py "$D/S01/sperm-whale-dialogues.csv"
+python -I experiments/w04_step_hazard_check.py "$D/S01/sperm-whale-dialogues.csv"
+```
+
+Expect 2,490 source rows, 362 eligible prefixes after the as-of-click-four competitor screen, 56 sharp and 306 mild calls. Five dates have both classes at risk through every transition. Equal-date sharp-minus-mild differences for 4→5, 5→6, 6→7 and 7→8 are +0.000980392, +0.574285425, +0.117130435 and +0.244047619; date-equal `L=−0.155974044` (leave-one-date-out range −0.302110 to −0.025144). The pooled transition differences are +0.003268, +0.531382, +0.251634 and +0.115385, giving pooled `L=+0.034955880`. A post-score owner-review diagnostic prints all per-date differences and denominators; March 2 has 41/56 sharp calls and `L=+0.150675842`, while Apr29 has one sharp five-click call and no 6→7 sharp risk set. The independent recount must match screening, transition counts, dates and contrasts to nine decimals. A first implementation screened with marks after click four; it had 55 competitors and 352 eligible rows. That implementation error is disclosed in the result page; the corrected frozen rule retains only competitor marks through the fourth click.
 
 ## W04 equal alarm counts
 
