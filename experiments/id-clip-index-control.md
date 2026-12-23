@@ -1,4 +1,4 @@
-# Clip index alone does not reproduce T-1754
+# A chronological limit of the T-1754 clip-index control
 
 T-2025 · [#2025](https://github.com/DenisSergeevitch/whales2human/pull/2025) · @SeiOkami with Codex
 
@@ -6,9 +6,9 @@ T-2025 · [#2025](https://github.com/DenisSergeevitch/whales2human/pull/2025) ·
 
 ## Result
 
-The index-only model did not reproduce either of the two T-1754 outcomes. It had **50.00% weighted forced-choice accuracy**, against **92.24%** for T-1754's pooled acoustic model; **0.00% false acceptance**, against **14.81%**; and **0.00% unique true acceptance**, against **19.49%**. It was outside the plan's five-point similarity band on both primary comparisons. Across the nine supported pair/date folds, weighted accepted-true and accepted-wrong rates were both zero and weighted forced choice was 0.50. One fold was unsupported because its earlier-only training data had fewer than two label classes: 5703/5727, 23 January–26 January 2005.
+The predeclared index-gap model had **50.00% weighted forced-choice accuracy**, against **92.24%** for T-1754's pooled acoustic model; **0.00% false acceptance**, against **14.81%**; and **0.00% unique true acceptance**, against **19.49%**. It was outside the plan's five-point similarity band on both primary comparisons. Across the nine supported pair/date folds, weighted accepted-true and accepted-wrong rates were both zero and weighted forced choice was 0.50. One fold was unsupported because its earlier-only training data had fewer than two label classes: 5703/5727, 23 January–26 January 2005.
 
-**How 50% arose.** In each fold, all queries of both labels ranked the same candidate first, with no ties. Giving the two labels equal weight averages a perfect score for one and zero for the other. The first label won in eight folds. The second won only for 5560/5561 from 3 to 17 February 2005. No score reached the 0.80 acceptance threshold. The independent checker now prints both forced-choice rates per fold. [Review](https://github.com/DenisSergeevitch/whales2human/pull/2025#pullrequestreview-6479064749).
+The independent checker prints forced-choice rates of 1 and 0 for the two labels in each fold. The only fold where the second label won was 5560/5561 from 3 to 17 February 2005. Every score fell below the 0.80 acceptance threshold. [Review](https://github.com/DenisSergeevitch/whales2human/pull/2025#pullrequestreview-6479064749).
 
 | Summary, equal label-pair then fold weights | Clip-index only | T-1754 pooled acoustic |
 | --- | ---: | ---: |
@@ -16,7 +16,13 @@ The index-only model did not reproduce either of the two T-1754 outcomes. It had
 | False candidate accepted | 0.00% | 14.81% |
 | True candidate accepted alone | 0.00% | 19.49% |
 
-The catalogue index alone is not a sufficient explanation for the reported discrimination on these folds. This does not rule out recording-batch confounding: the table has no file/recorder identity, within-file position, or burden fields, and index order cannot distinguish those mechanisms. The source labels remain catalogue-linked rather than independently localized whale identities. There is no biological replication or inference about real callers.
+## Why the control is uninformative about position or batch
+
+**Post-score review, 2026-12-24.** Clip numbers increase strictly across dates in the pinned table. In every supported fold, all query indices `q` exceed every enrolled index `g`. The mean absolute index gap to a candidate is therefore `q − mean(g)`, so minimizing that gap selects the candidate with the larger mean enrolled index for every query. Equal weighting of the two true labels then gives 50%. Averaging nonlinear logistic probabilities can change the mean-gap ranking in principle. Here it picked the same candidate as mean gap in all nine folds and gave a single winner per fold, with the second candidate winning in only one fold.
+
+Within query dates, the labels occupy disjoint index ranges in **6 of 9** supported folds. On 17 February 2005, label 5561 occupies 304–307 and 5560 occupies 308–320. On 7 February 2005, label 5727 occupies 276–278 and 5560 occupies 281–292. This positional structure is present in the table even though the chronological gap scores give both query labels the same ranking.
+
+The 50% score is thus uninformative about position or recording-batch confounding in T-1754. A test of that explanation requires file, recorder or within-file position metadata, or independently identified repeat callers recorded across batches. The existing labels are catalogue assignments. [Review](https://github.com/DenisSergeevitch/whales2human/pull/2025#pullrequestreview-6488418286).
 
 ## Replay and independent check
 
