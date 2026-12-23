@@ -3227,6 +3227,96 @@ and [pulse spacing and turns](#pulse-spacing-and-turns). Compare the
 outputs with `c549e468` using the same files, interpreter and flags.
 The repair changes file selection only.
 
+## T-776 Rhythm and sex
+
+[Results](../theories/failed/rhythm-sex.md) · [Plan and changes](rhythm-sex-plan.md)
+· [Scorer](rhythm_sex.py) · [Recount](rhythm_sex_check.py)
+· [Credits and terms](../SOURCES.md#s535l-clip-links)
+
+Run from the checkout. Python 3.11+ with no packages suffices for
+the primary score. Keep the downloads and detailed reports outside
+the repository. These commands are for a POSIX shell.
+
+```sh
+set -e
+D="$HOME/whales2human-inputs/T776"
+mkdir -p "$D/S01" "$D/S07" "$D/S06"
+u=https://raw.githubusercontent.com
+s="$u/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data"
+curl -fsSL --retry 3 "$s/DominicaCodas.csv" -o "$D/S01/DominicaCodas.csv"
+curl -fsSL --retry 3 "$s/sperm-whale-dialogues.csv" -o "$D/S01/sperm-whale-dialogues.csv"
+curl -fsSL --retry 3 "$u/yes-i-like-pina-coladas/whales2human/db6f6ccd6aca41b9cab3af1b58c680afaa74e66e/experiments/borrow-links.csv" -o "$D/borrow-links.csv"
+curl -fsSL --retry 3 "$u/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv" -o "$D/retag.csv"
+python3 -I experiments/rhythm_sex.py "$D" --historical --tags --details > "$D/primary.txt"
+grep -E '^(balanced|total |oracle|pulse )' "$D/primary.txt"
+```
+
+Expect family U balanced accuracy .392384 vs .354637 for span.
+Use the 143 tag turns for the timing verdict. The 40 historical turns
+are sensitivity only after the [clip audit](s07-join-audit/README.md).
+The marker calculation uses only table intervals.
+The `total` lines start with turns, predicted matches, then mean
+absolute error in milliseconds for history, repeat, follow all and
+follow on rhythm match. The last columns cover the opposite choice,
+span and (historical only) field sex and life stage.
+
+```text
+total 40 21 12.732143 54.901429 16.221262 16.064143 12.889262 16.053724 13.871014 14.080210
+total 143 100 13.228665 151.594798 19.333047 16.812438 15.749273 17.914674
+```
+
+Each `mark` lists panel, source key, date, ID and two male indicators
+(rhythm, span). Each `case` lists date, group or REC, A and B keys,
+IDs (negative for local nonwearer roles), earlier B key or zero,
+competition at B4, B1 minus A4 in ms, predicted match, actual third
+gap, forecasts and absolute errors in the same order as above.
+Use codaNUM2018 for historical keys and dialogue line numbers counting
+the header for tags. The field roster and tag selection were entered
+by hand in the plan. No manual alignment or threshold fitting.
+
+### Check with workbook and audio
+
+Tested with Python 3.12.16. Keep assertions on. The checker rebuilds
+templates from [S82R](../SOURCES.md#s82r-recording-identifiers),
+measures overlap in [S07](../SOURCES.md#s07-wham-clips) and reconstructs
+the two sets of decisions. It shares the clip membership and field
+roster with the scorer. Use the primary file above without `--context`.
+
+```sh
+python3.12 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.4.6 openpyxl==3.1.5 scipy==1.15.3
+curl -fsSL --retry 3 "$u/Project-CETI/Database-for-ship-noise/3c0fe9dc49c08c315995ae92e4de9045e07f2b82/Results.xlsx" -o "$D/Results.xlsx"
+"$P" -I experiments/rhythm_sex_check.py "$D" --list > "$D/clips.txt"
+audio=https://huggingface.co/datasets/orrp/DSWP/resolve/a2e5d6dd02fc60343e1288c33314e14e8b7aa5be
+while read -r i; do
+  test -s "$D/S07/$i.wav" || curl -fsSL --retry 3 "$audio/$i.wav" -o "$D/S07/$i.wav"
+done < "$D/clips.txt"
+"$P" -I experiments/rhythm_sex_check.py "$D" < "$D/primary.txt"
+```
+
+Expect 281 WAVs, `verified clocks 147 279`, 252 U votes,
+807 wearer votes, 40 and 143 forecasts and best possible errors
+10.972000 and 12.382545 ms when choosing between history and following
+with the answers in hand. All seven input peaks pass on zero historical
+turns in either channel.
+
+### Movement comparison
+
+Download the five [S06 v2](../SOURCES.md#s06-depth-and-posture)
+files `sw14_119bprh10.mat`, `sw15_061bprh10.mat`, `sw15_078cprh10.mat`,
+`sw15_085aprh10.mat` and `sw15_090aprh10.mat` into `$D/S06` as in
+[W02](#dive-forecasts). The scorer checks [SHA-256](inputs.sha256).
+
+```sh
+"$P" -I experiments/rhythm_sex.py "$D" --context --details > "$D/context.txt"
+grep -E '^(context |matched original|total )' "$D/context.txt"
+```
+
+After the full tag score, expect 100 abstentions for insufficient
+history and 43 forecasts. Check 23.853998 vs 21.321309 ms with movement
+and 9.801199 vs 11.146620 ms with ordinary history on those turns.
+
 ## Recipient turns
 
 [T-13](../theories/failed/recipient-turn.md) uses the [frozen plan](turn-plan.md)
