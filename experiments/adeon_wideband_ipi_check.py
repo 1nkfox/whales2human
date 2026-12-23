@@ -33,15 +33,24 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ADEON_DIR = REPO_ROOT / "experiments" / "adeon"
 DEFAULT_CSV = REPO_ROOT / "experiments" / "adeon-wideband-ipi-days.csv"
+DEFAULT_SHA = REPO_ROOT / "experiments" / "adeon-wideband-ipi.sha256"
 
 CHECK_SEED = 987654321
 N_PERM = 10000
 N_BOOT = 2000
 
 DET_FLOAT_TOL = 1e-4
-MC_P_TOL = 0.025
+MC_P_TOL = 0.004  # Floor for binomial-SE-scaled MC p tolerance
 MC_CI_TOL = 0.12
 MC_NULL_TOL = 0.05
+
+PRIOR_PEEK_S3_DAYS = frozenset({
+    "ble20200113", "ble20200626", "ble20200706",
+    "sav20200402", "sav20200412", "sav20200817",
+    "wil20191026", "wil20191110", "wil20191122", "wil20191125",
+    "wil20191127", "wil20191201", "wil20200511",
+    "chb20200224", "chb20200513", "chb20200531", "chb20200603", "chb20200808",
+})
 
 
 def _parse_float(val: str | None) -> float | None:
@@ -335,13 +344,81 @@ def _load_data(csv_path: Path) -> list[dict]:
             for k in (
                 "med_depth_m", "med_range_m", "single_dz_m", "day_ipi_ms", "day_z_joint_h",
                 "day_med_snr_db", "pair_dipi_ms", "day_cep_ipi_ms",
-                "bef_ipi_ms", "bef_z_joint_h", "aft_ipi_ms", "aft_z_joint_h",
+                "bef_ipi_ms", "bef_z_joint_h", "bef_cep_ipi_ms", "bef_z_cep_h",
+                "aft_ipi_ms", "aft_z_joint_h", "aft_cep_ipi_ms", "aft_z_cep_h",
                 "bef_lg_nonharm_z", "aft_lg_nonharm_z", "bef_quiet_z_joint_h", "aft_quiet_z_joint_h",
             ):
                 d[k] = _parse_float(r.get(k))
             d["coord"] = coord.get(r["station_day"], {})
             out.append(d)
     return out
+
+
+def _verify_csv_and_sha_integrity(all_rows: list[dict], sha_path: Path) -> None:
+    """Independently verify split labels, per-file -> day aggregation, and SHA-256 manifest coverage."""
+    if len(all_rows) != 249:
+        raise AssertionError(f"Expected 249 station-days, got {len(all_rows)}")
+    expected_objs: set[str] = set()
+    for r in all_rows:
+        sd = r["station_day"]
+        is_dev = r["season"] == "2018-2019" and r["site"] == "ble" and "2018-11-01" <= r["date"] <= "2019-01-31"
+        expected_split = "DEV" if is_dev else ("BLIND_PEEKED" if sd in PRIOR_PEEK_S3_DAYS else "BLIND_UNTOUCHED")
+        if r["split"] != expected_split:
+            raise AssertionError(f"Split mismatch on {sd}: {r['split']} != {expected_split}")
+        expected_objs.add(r["bef_obj"])
+        expected_objs.add(r["aft_obj"])
+
+        bq = r["bef_z_joint_h"] is not None and r["bef_z_joint_h"] >= 4.5
+        aq = r["aft_z_joint_h"] is not None and r["aft_z_joint_h"] >= 4.5
+        exp_pq = 1 if (bq and aq) else 0
+        if r["pair_both_qual"] != exp_pq:
+            raise AssertionError(f"pair_both_qual mismatch on {sd}: {r['pair_both_qual']} != {exp_pq}")
+        if exp_pq:
+            exp_dp = round(r["aft_ipi_ms"] - r["bef_ipi_ms"], 4)
+            if r["pair_dipi_ms"] is None or abs(r["pair_dipi_ms"] - exp_dp) > 2e-4:
+                raise AssertionError(f"pair_dipi_ms mismatch on {sd}: {r['pair_dipi_ms']} vs {exp_dp}")
+        if bq and aq and abs(r["aft_ipi_ms"] - r["bef_ipi_ms"]) <= 0.50:
+            exp_ipi = round(0.5 * (r["bef_ipi_ms"] + r["aft_ipi_ms"]), 4)
+            exp_z = max(r["bef_z_joint_h"], r["aft_z_joint_h"])
+        elif bq and (not aq or r["bef_z_joint_h"] >= r["aft_z_joint_h"]):
+            exp_ipi = r["bef_ipi_ms"]
+            exp_z = r["bef_z_joint_h"]
+        elif aq:
+            exp_ipi = r["aft_ipi_ms"]
+            exp_z = r["aft_z_joint_h"]
+        else:
+            exp_ipi = None
+            exp_z = None
+        if (exp_ipi is None) != (r["day_ipi_ms"] is None) or (exp_ipi is not None and abs(r["day_ipi_ms"] - exp_ipi) > 2e-4):
+            raise AssertionError(f"day_ipi_ms mismatch on {sd}: {r['day_ipi_ms']} vs {exp_ipi}")
+        if (exp_z is None) != (r["day_z_joint_h"] is None) or (exp_z is not None and abs(r["day_z_joint_h"] - exp_z) > 2e-3):
+            raise AssertionError(f"day_z_joint_h mismatch on {sd}: {r['day_z_joint_h']} vs {exp_z}")
+
+        bcq = r["bef_z_cep_h"] is not None and r["bef_z_cep_h"] >= 4.5
+        acq = r["aft_z_cep_h"] is not None and r["aft_z_cep_h"] >= 4.5
+        if bcq and acq and abs(r["aft_cep_ipi_ms"] - r["bef_cep_ipi_ms"]) <= 0.50:
+            exp_cep = round(0.5 * (r["bef_cep_ipi_ms"] + r["aft_cep_ipi_ms"]), 4)
+        elif bcq and (not acq or r["bef_z_cep_h"] >= r["aft_z_cep_h"]):
+            exp_cep = r["bef_cep_ipi_ms"]
+        elif acq:
+            exp_cep = r["aft_cep_ipi_ms"]
+        else:
+            exp_cep = None
+        if (exp_cep is None) != (r["day_cep_ipi_ms"] is None) or (exp_cep is not None and abs(r["day_cep_ipi_ms"] - exp_cep) > 2e-4):
+            raise AssertionError(f"day_cep_ipi_ms mismatch on {sd}: {r['day_cep_ipi_ms']} vs {exp_cep}")
+
+    if sha_path.exists():
+        sha_objs: set[str] = set()
+        for lineno, raw in enumerate(sha_path.read_text().splitlines(), 1):
+            ln = raw.strip()
+            if not ln or ln.startswith("#"):
+                continue
+            parts = ln.split()
+            if len(parts) < 2 or len(parts[0]) != 64 or any(c not in "0123456789abcdefABCDEF" for c in parts[0]):
+                raise AssertionError(f"Malformed SHA line {lineno}: {ln}")
+            sha_objs.add(parts[1])
+        if sha_objs != expected_objs:
+            raise AssertionError(f"SHA manifest mismatch: {len(sha_objs)} manifest objs vs {len(expected_objs)} CSV objs")
 
 
 def _cluster_encounters(rows: list[dict], max_gap: int = 2) -> list[dict]:
@@ -622,14 +699,10 @@ def _run_s7(rows: list[dict]) -> dict:
     }
 
 
-def compute_companion(csv_path: Path, seed: int = CHECK_SEED) -> dict:
+def compute_companion(csv_path: Path, seed: int = CHECK_SEED, sha_path: Path = DEFAULT_SHA) -> dict:
     rng = random.Random(seed)
     all_rows = _load_data(csv_path)
-    # Fail-closed guard: verify DEV split matches exact plan dates (BLE 2018-11-01..2019-01-31)
-    for r in all_rows:
-        is_dev = r["season"] == "2018-2019" and r["site"] == "ble" and "2018-11-01" <= r["date"] <= "2019-01-31"
-        if is_dev != (r["split"] == "DEV"):
-            raise AssertionError(f"DEV split mismatch on {r['station_day']}: split={r['split']}")
+    _verify_csv_and_sha_integrity(all_rows, sha_path)
 
     dev_rows = [r for r in all_rows if r["split"] == "DEV"]
     blind_rows = [r for r in all_rows if r["split"] != "DEV"]
@@ -766,24 +839,30 @@ def recursive_parity_check(primary, companion, path: str = "$") -> dict:
             else:
                 counts["exact"] += 1
             return
-        if isinstance(a, int) and isinstance(b, int):
-            if a != b:
-                errors.append(f"{p}: int mismatch {a} != {b}")
+        if isinstance(a, int) or isinstance(b, int):
+            if type(a) is not type(b) or a != b:
+                errors.append(f"{p}: int/type mismatch {a!r} ({type(a).__name__}) vs {b!r} ({type(b).__name__})")
             else:
                 counts["exact"] += 1
             return
-        if isinstance(a, (int, float)) and isinstance(b, (int, float)):
-            fa, fb = float(a), float(b)
+        if isinstance(a, float) and isinstance(b, float):
+            fa, fb = a, b
             if not (math.isfinite(fa) and math.isfinite(fb)):
                 errors.append(f"{p}: non-finite float {fa} vs {fb}")
                 return
             tol, bucket = _field_tol(p)
+            if bucket == "mc_p":
+                if not (0.0 <= fa <= 1.0 and 0.0 <= fb <= 1.0):
+                    errors.append(f"{p}: p-value outside [0, 1] ({fa} vs {fb})")
+                    return
+                p_ref = min(max(0.5 * (fa + fb), 0.0), 1.0)
+                tol = max(MC_P_TOL, 5.0 * math.sqrt(p_ref * (1.0 - p_ref) / N_PERM))
             diff = abs(fa - fb)
             counts[bucket] += 1
             if diff > max_diffs[bucket]:
                 max_diffs[bucket] = diff
             if diff > tol:
-                errors.append(f"{p}: {bucket} diff {diff:.6g} > tol {tol} ({fa} vs {fb})")
+                errors.append(f"{p}: {bucket} diff {diff:.6g} > tol {tol:.4g} ({fa} vs {fb})")
             return
         errors.append(f"{p}: type mismatch {type(a).__name__} vs {type(b).__name__}")
 
@@ -828,6 +907,12 @@ def run_selftest() -> int:
     m = copy.deepcopy(base); m["H1_primary_blind"]["power_gate_met"] = 1; mutations.append(("bool_int_type", m))
     # 11. Bootstrap CI drift beyond max(0.12, 0.10 * width)
     m = copy.deepcopy(base); m["H1_primary_blind"]["H1a_group_rate"]["diff_ci95"][1] = 0.65; mutations.append(("mc_ci_drift", m))
+    # 12. Int vs float type confusion (229 vs 229.00001)
+    m = copy.deepcopy(base); m["accounting"]["blind_total"] = 229.00001; mutations.append(("int_float_type", m))
+    # 13. Negative p-value injection
+    m = copy.deepcopy(base); m["H1_primary_blind"]["H1b_spearman_ipi_nw"]["p_perm"] = -0.005; mutations.append(("negative_p", m))
+    # 14. Small MC p-value drift beyond binomial-SE bound (0.0021 -> 0.0200)
+    m = copy.deepcopy(base); m["H1_primary_blind"]["H1b_spearman_ipi_nw"]["p_perm"] = 0.0200; mutations.append(("small_mc_p_drift", m))
 
     caught = 0
     for name, mut in mutations:
@@ -837,10 +922,19 @@ def run_selftest() -> int:
         else:
             print(f"SELFTEST FAIL: mutation {name} was NOT caught!", file=sys.stderr)
             return 1
-    # Also verify exact math checks: MGS QR partial corr & lgamma Fisher vs known analytic values
+    # Verify exact analytical math checks: MGS-QR partial correlation, lgamma Fisher, and binomial
     assert abs(_fisher_lgamma(0, 10, 10, 0) - 2.0 / math.comb(20, 10)) < 1e-12
     assert abs(_binom_lgamma(10, 10) - 2.0 / 1024.0) < 1e-12
-    print(f"SELFTEST PASS: {caught}/{len(mutations)} negative mutations caught + exact math checks OK.")
+    z_vec = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    e1 = [1.0, -2.0, 1.0, 0.0, 0.0, 0.0]
+    e2 = [0.0, 0.0, 0.0, 1.0, -2.0, 1.0]
+    Q_test = _orthonormal_basis_mgs([[1.0] * 6, z_vec])
+    rx_orth = _project_orth([2.0 * z + a for z, a in zip(z_vec, e1)], Q_test)
+    ry_orth = _project_orth([3.0 * z + b for z, b in zip(z_vec, e2)], Q_test)
+    assert abs(_corr(rx_orth, ry_orth)) < 1e-12
+    ry_anti = _project_orth([3.0 * z - 2.0 * a for z, a in zip(z_vec, e1)], Q_test)
+    assert abs(_corr(rx_orth, ry_anti) + 1.0) < 1e-12
+    print(f"SELFTEST PASS: {caught}/{len(mutations)} negative mutations caught + exact QR/Fisher/binomial checks OK.")
     return 0
 
 
