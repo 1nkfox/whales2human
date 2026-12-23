@@ -122,3 +122,19 @@ reduced-band scoring, also inspect the two full-band traces for the
 first ten early-path candidates per date (all if fewer). This visual
 check is descriptive only. Retain every matched event regardless of
 the inspection. A side-by-side trace cannot prove an unobstructed path.
+
+### Full-band observations before scoring · 23 December
+
+[Screens](screens.csv) gave 1,707 matches and six shifted matches. Full-band
+lags agreed within ten samples in 883 pairs. A had no unambiguous reference
+in 562 and a different lag in 262. Keep all 1,707 [rows](references.csv).
+
+I inspected the first ten `early` rows per date (40 pairs) at 3–15 kHz.
+To repeat, align each channel at its matched center. Plot both traces
+divided by their own peak magnitude from 1 ms before the earlier subpulse
+through 1 ms after the later one. Mark ±0.15 ms around zero and the
+signed Top repeat time. On 29 December at Top sample 195822251 the
+two bursts are distinct on both receivers. On 15 December at 74638224
+there is a third burst between them. On 1 January at 75518331 there are
+oscillations throughout the interval. On 11 January at 182160399 two
+bursts are visible but A has no unique accepted lag. None were removed.
