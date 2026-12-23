@@ -1,0 +1,91 @@
+# T-PRNUM · Can an exchange of codas tell what the whale is doing?
+
+@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 23 December 2026 · exploratory, on spent dates · [Plan, not public before the score](../../experiments/exchange-state/plan.md) · [Replay](../../experiments/exchange-state/README.md)
+
+**Going down can be told from the rest. Codas are short on the way down.** We gave a simple rule whole exchanges of codas and asked whether the tagged whale was going down, coming up or staying shallow. Of two exchanges from one encounter in different situations it ranked **95.6%** right on seven encounters (chance 50%, p = .0002). Unchanged, it ranked **90.5%** right on four encounters we had set aside (chance 51%, p = .004).
+
+**Part of this was known, and it is more than the known part.** Fast five-click codas before a dive are the subject of [W02](../../discoveries/dive.md). With all `5R` codas taken out, the rule is still right in 93% and 95%.
+
+**A lead, found after the score: one call at two speeds.** The commonest coda, `1+1+3`, comes in a fast form of about 0.8 to 1.0 s and a slow form of about 1.1 to 1.6 s. One whale uses both. The fast form goes with sinking and the slow one with rising, also at equal depth.
+
+**Not shown:** that a listener uses this, that a coda announces a dive, or that it is about the tagged whale rather than its whole group.
+
+## Why ask it this way round
+
+Most tests here ask what a whale does *after* one call. On these tags that question runs out of cases, because codas come in bouts and few of them follow a silence.
+
+So we turned it round. The unit is a whole exchange, and exchanges are compared with each other and not with silence. Missing calls in the tables ([T-1487](deaf-surface.md)) then matter less.
+
+## What was done
+
+- **Situations** come from depth and posture alone: the deep dives of [#1632](../../experiments/behaviour-labels/README.md), and eight states found by a hidden-state model in the time between them. They were joined to *going down*, *coming up* and *staying shallow*. Only 1 of 131 exchanges on all tags fell mostly into hunting or upright rest.
+- **An exchange** is three codas or more with less than 30 s from one start to the next, whoever made them. Of tags on one day only one is used, because they hear the same exchanges.
+- **The rule** sees 13 signs, such as number, timing, overlap, duration, clicks and kinds of codas. It is trained on other encounters. Who made the codas is not a sign.
+- **Chance** comes from rotating the situations against the exchanges inside each tag.
+- **Set aside by a seeded draw** before any state was computed: 085, 097+100, 119 and 114. They were opened once, after the open encounters had passed.
+
+Our own simulation had said that a medium link would be found only 72% of the time, less than the 80% we had asked for. We ran it anyway and say so in the plan.
+
+## Result
+
+| Pairs of exchanges ranked right | Seven open encounters, 64 exchanges | Four held-out, 30 exchanges |
+| --- | ---: | ---: |
+| **All 13 signs, planned** | **95.6%**, p .0002 | **90.5%**, p .004 |
+| Going down against coming up | 98% | 90% |
+| Going down against staying shallow | 100% | 96% |
+| **Coming up against staying shallow** | 86% | **71%, p .20** |
+| *Looked at afterwards* | | |
+| Mean duration of a coda, nothing else | 90% | 93% |
+| Share of `5R`, nothing else | 83% | 74% |
+| Without all `5R` codas | 93% | 95% |
+| Codas of other whales only | 84% | 98% |
+| First three codas only | 88% | 84% |
+
+**One sign does most of the work.** The other twelve add little to the duration. **Coming up and staying shallow are not told apart reliably:** only 4 held-out exchanges were on the way up.
+
+## One call at two speeds
+
+| `1+1+3` by the vertical speed of the tagged whale | Sinking | Rising |
+| --- | ---: | ---: |
+| 10 to 30 m deep | 0.97 s (22) | 1.31 s (11) |
+| 30 to 100 m | 0.97 s (123) | 1.22 s (145) |
+| 100 to 500 m | 0.77 s (81) | 1.27 s (221) |
+
+- **Encounter by encounter** it is longer in exchanges coming up than going down in 6 of 6, by 0.32 s on average. Three of the six means for going down rest on one exchange each.
+- **Two forms, not one stretched call.** In all eight encounters with 40 or more of these codas, two humps fit the durations much better than one. The same holds inside five single whales, by their own codas. On sw100a all 13 of its own while sinking were fast and all 11 while rising were slow.
+- **Not every whale is so clear.** On sw061b half of its own codas while sinking were slow.
+- **[T-1339](pressure-tempo.md) found no effect of depth on the length of a call.** It did not separate the way down from the way up. That may be why its groups went both ways.
+
+[Sharma et al. 2024](https://doi.org/10.1038/s41467-024-47221-8) describe tempo as one of the features that make up a coda. If the lead holds, tempo goes with what the whales are doing.
+
+## Trying to break it
+
+**A second agent recounted everything** from [a page of method in words](../../experiments/exchange-state/recount/METHOD.md), without our programs or results. It gets 95.6% and 90.5%, and it tried to break them ([output](../../experiments/exchange-state/recount/output.txt)).
+
+| Objection | What was found |
+| --- | --- |
+| The situations come from our own model | From depth alone, with limits of its own, the second agent gets 93% and 100% |
+| Eight states is a fragile choice (a fixed tie rule can make it ten) | With 5 to 10 states 88 to 96% on the open encounters, and 86 to 95% on the held-out in 11 of 12 versions. **One version gives 58%**: it takes hovering for slow sinking and renames 11 of the 12 shallow exchanges, 8 of them as going down |
+| Thirty seconds and three codas are our limits | With 15 to 120 s, or at least 4 to 10 codas, 90 to 96% and 87 to 96% |
+| Several exchanges of one dive are one event | Joined when under ten minutes apart: 96% and 93% |
+| Long situations hold long exchanges | A small effect. Number, timing and overlap alone give 66% and 67% |
+| One encounter carries it | Without any one, 93% or more on the open encounters |
+| Another tag of the day would do worse | 119a in place of 119b gives 87% on the held-out |
+| Drift over the hours of a tag | With a straight drift removed, 90% and 89% |
+
+## Limits
+
+- **New days, not new whales.** Some whales wore tags in both sets. All 14 dates have been used before, and [F04](../failed/dive-state.md) had seen a link of coda kind with dive state on them.
+- **It is mostly about deep dives.** A coda lasts 0.50 s on average in the 38 exchanges on the way down below 50 m, and 0.90 s in the 6 above.
+- **Group or wearer?** Codas of the others say as much as its own. In 29 exchanges on the way down a second tag could be lined up, and in 25 that whale was going down too. Too few disagree to separate the two.
+- **By-product or signal?** Effort, air or posture may set the tempo without anyone meaning anything by it. Speed inside sinking or rising showed no steady link with duration.
+- **The lead was found after the score,** on all encounters at once, among many looks.
+- The kinds of codas and their makers are those of the table. We did not listen to the sound.
+
+## Next decisive test
+
+Tags with depth and codas credited to callers, from days or whales outside this collection. **Prediction: on one tag, `1+1+3` codas last longer while the whale rises than while it sinks, at equal depth.** It fails if that is not so on most tags that have both. Then ask of a second whale: does it go down more often after fast ones, given that it had not yet begun?
+
+## Sources
+
+Codas: Assayag et al. and the Dominica Sperm Whale Project ([S19A](../../SOURCES.md#s19a-retagged-deployment)). Movement: Jacobs et al. ([S06](../../SOURCES.md#s06-depth-and-posture)), with the labels of @yesetsissenov ([#1632](https://github.com/DenisSergeevitch/whales2human/pull/1632)).
