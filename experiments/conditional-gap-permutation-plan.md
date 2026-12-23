@@ -46,3 +46,9 @@ The Windows `python3.exe` app execution alias in this workspace cannot start. Bo
 ## Rounded-reference clarification after scoring · 2026-12-23
 
 The original T-1843 page prints the observed position coefficient rounded to `+0.528`; its independent check accepts a rounded `+0.527` within `0.002`. Therefore the pre-score `1e-8` phrase cannot be checked against an unrounded T-1843 reference value. The present scorer and independent checker independently return `+0.528186444083549` and `+0.5281864440835484` (difference below `1e-15`), respectively, both rounding to the published `+0.528`; both reproduce the published counts and rounded bootstrap interval. This corrects the comparison precision in the record and changes no sample rule, null rule, decision gate, or result.
+
+## Implementation details recorded after review · 2026-12-23
+
+The scorer reads the CSV in file order. Within a date, clan and click count, it drops a call if the largest absolute gap difference from any earlier **retained** call is at most `0.002` seconds. The comparison uses unrounded Python floats without an extra tolerance. The type enters only at the later grouping step. Rounding to a millisecond grid before this comparison can change the cohort.
+
+For each of 999 bootstrap replicates, the scorer draws 82 dates with replacement by calling `rng.randrange(82)` once per draw on the sorted list of dates. It uses one `random.Random(2026)` stream across replicates and carries all selected groups from each drawn date. In the sorted finite results the endpoints use zero-based indices `int(0.025*n)` and `int(0.975*n)`. The null 95th percentile likewise uses `int(0.95*n)` without interpolation. These details document the [existing computation](conditional_gap_permutation.py) following [the recount](https://github.com/DenisSergeevitch/whales2human/pull/2060#pullrequestreview-6479038192). No selection or scoring rule changed.
