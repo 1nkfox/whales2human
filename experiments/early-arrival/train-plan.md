@@ -46,3 +46,27 @@ check. For each direction:
    and compute the best convex step between the two fixed columns by day and
    pooled. Use a weight selected on S19A out-of-fold forecasts only for a
    secondary May transfer. Do not fit on May to rescue the primary failure.
+## Exact gap-order and clock sensitivity audit after the queue
+
+The initial search returned a15 rows 8, 9 and 16, with 5/7, 5/5 and 9/9 held marks
+in the top 10%. No eligible unlisted template remained under the 5 s edge rule in
+a16/b21. #1647's independent dual-channel screen included row 8, along with 15,
+a16.7 and b21.3. Its b19 candidate list had no click within 5 ms of the nominal
+mapped marks of a15.9 or a15.16. Keep both well-localized examples exploratory.
+
+* Without moving the start or the last mark, permute all interval positions of
+  a15 rows 8, 9 and 16 (including identity and duplicate values). Use integer
+  nanosecond representations of the relative times. Use the same overlap clock,
+  10 ms mask, two bands and maximum trimmed score. Count ties against. Short
+  patterns have few permutations. Recompute excluding both endpoint scores and
+  compare to a reversed ordering. A comparison over permutations is a specificity
+  test; the intervals need not be exchangeable.
+* For candidate rows 9 and 16, rerun the primary leave-one-out hits with frame
+  origins 0, .25, .50 and .75 ms. Alter the search radius to 5 and 15 ms separately.
+  Repeat with a second acoustic statistic: square root mean band power in 1 ms,
+  ranked against 200 ms, require both bands as before. Report every failure.
+* Count passes of the original #1647 peak rule for the same rows, and the number
+  of recovered pulses in each copy with no listed time within 10 ms. Retain
+  omitted or saturated pulses as such. Never claim first-click identity from
+  knowing later clicks. Prepare a blinded inspection queue locally with pilot and
+  control windows but no audio copied into the repository.
