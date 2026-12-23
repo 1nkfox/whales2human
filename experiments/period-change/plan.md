@@ -95,3 +95,20 @@ shifts including identity in each block (product of sign frequencies).
 For direction compare the observed date contrast with a ratio of
 date-mean losses and with an unweighted mean of paired block gains
 in absolute loss. No new fits, data or hypothesis gates.
+
+2026-12-23 · Review diagnostics after reading [@siriusfreak's
+recount](https://github.com/DenisSergeevitch/whales2human/pull/1830#pullrequestreview-6471640522).
+The reviewer supplied the expected scale, data limitations and March 2
+result before this check. Use all 12 development dates with fixed
+step-one forecasts. Compute sample standard error across dates and
+a paired percentile bootstrap, resampling 12 dates with replacement.
+Enumerate multiplicities with multinomial probabilities. Report gains
+as a fraction of the original mean baseline loss and separately of
+each resampled baseline. Repeat combining dates with identical training
+sets into equal-weight groups. Neither analysis captures refitting
+uncertainty. Separately refit all forecasts excluding each development
+date from the sample, retaining calendar exclusions. For each refit
+report the remaining-date deletion gate and both May outcomes.
+Count distinct cue triples by source rows and block, extra labels in
+the block and all gaps under 1 s between consecutive starts by role
+inside the input blocks, before any history screens. No new gates.
