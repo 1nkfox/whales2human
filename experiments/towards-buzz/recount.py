@@ -2,6 +2,7 @@
 
 python -I recount.py D           the four dates of plan.md
 python -I recount.py D --other   the three of other-dates-plan.md, with the clocks printed there
+python -I recount.py D --heard   sw19_241 and sw18_140 in the heard minutes of heard-plan.md
 D holds clall.txt, Manuscript_mtab_etab.Rd and Supplementary_data.Rdata
 """
 import bisect
@@ -106,7 +107,45 @@ def scores(a, b):
         i = np.searchsorted(out[:, 0], end + 5)
         if i < len(out) and out[i, 0] - end - 5 < 5:
             at.append(i)
-    return out[:, 1], out[:, 2], np.array(at)
+    return out[:, 1], out[:, 2], np.array(at), out[:, 0]
+
+
+def usual(tag):
+    t = tag.t
+    return np.array([x for i, x in enumerate(t) if (i == 0 or x - t[i - 1] > .2) and (i == len(t) - 1 or t[i + 1] - x > .2)])
+
+
+def on_both(a, b):
+    """Times of usual clicks of a in five in a row whose gaps b repeats to 2 ms within 2.5 s."""
+    x, y, hit = usual(a), usual(b), set()
+    gx, gy = np.diff(x), np.diff(y)
+    for i in range(len(x) - 4):
+        for j in range(np.searchsorted(y, x[i] - 2.5), min(np.searchsorted(y, x[i] + 2.5), len(y) - 4)):
+            if abs(gx[i] - gy[j]) < .002 and (abs(gx[i:i + 4] - gy[j:j + 4]) < .002).all():
+                hit.update(x[i:i + 5])
+    return hit
+
+
+def heard(tags):
+    parts = [], []
+    for a, b in (("sw19_241a", "sw19_241b"), ("sw18_140a", "sw18_140b")):
+        clicks = np.array(sorted(on_both(tags[a], tags[b]) | on_both(tags[b], tags[a])))
+        for x, y in ((a, b), (b, a)):
+            s, _, at, when = scores(tags[x], tags[y])
+            close = np.array([len(clicks) > 0 and np.min(abs(clicks - t)) <= 300 for t in when])
+            for part, keep in zip(parts, (close, ~close)):
+                place = {i: n for n, i in enumerate(np.flatnonzero(keep))}
+                part.append((s[keep], np.array([place[i] for i in at if i in place])))
+    rng, out = random.Random(11), []
+    for part in parts:
+        seen = np.concatenate([s[at] for s, at in part]).mean()
+        luck = []
+        for _ in range(4999):
+            luck.append(np.concatenate([s[(at + rng.randrange(24, len(s) - 24)) % len(s)] for s, at in part]).mean())
+        out.append((seen, np.array(luck)))
+        print(f"{sum(len(at) for _, at in part)} buzzes {seen - np.mean(luck):+.2f} m, p {(1 + (np.array(luck) >= seen).sum()) / 5000:.4f}")
+    d, luck = out[0][0] - out[1][0], out[0][1] - out[1][1]
+    print(f"heard less the rest {d - luck.mean():+.2f} m, p {(1 + (luck >= d).sum()) / 5000:.4f}")
 
 
 def main():
@@ -125,19 +164,21 @@ def main():
             tags[k].minutes = r["Start_UTC"].tolist(), (r["Session"].astype(str) == "Baseline").tolist()
     for t in tags.values():
         t.fit()
+    if "--heard" in sys.argv:
+        return heard(tags)
     sets = [scores(tags[a], tags[b]) for a in ADD for b in ADD if a != b and a[:8] == b[:8] and tags[a].buzz]
     sets = [x for x in sets if x and len(x[0]) > 96 and len(x[2])]
     rng = random.Random(7)
 
     def mean(steps):
-        s = np.concatenate([x[(at + k) % len(x)] for (x, _, at), k in zip(sets, steps)])
-        e = np.concatenate([y[(at + k) % len(y)] for (_, y, at), k in zip(sets, steps)])
+        s = np.concatenate([x[(at + k) % len(x)] for (x, _, at, *_), k in zip(sets, steps)])
+        e = np.concatenate([y[(at + k) % len(y)] for (_, y, at, *_), k in zip(sets, steps)])
         return s.mean(), np.nanmean(e)
 
     seen = np.array(mean([0] * len(sets)))
-    luck = np.array([mean([rng.randrange(24, len(x) - 24) for x, _, _ in sets]) for _ in range(4999)])
+    luck = np.array([mean([rng.randrange(24, len(x) - 24) for x, *_ in sets]) for _ in range(4999)])
     gap = seen[0] - seen[1], luck[:, 0] - luck[:, 1]
-    print(f"{sum(len(x) for x, _, _ in sets)} moments, {sum(len(at) for _, _, at in sets)} buzzes")
+    print(f"{sum(len(x) for x, *_ in sets)} moments, {sum(len(at) for _, _, at, *_ in sets)} buzzes")
     print(f"raw score {seen[0]:+.4f} m, by chance {luck[:, 0].mean():+.4f}, difference {seen[0] - luck[:, 0].mean():+.2f}, p {(1 + (luck[:, 0] >= seen[0]).sum()) / 5000:.4f}")
     print(f"minute before {seen[1] - luck[:, 1].mean():+.2f} m, p {(1 + (luck[:, 1] >= seen[1]).sum()) / 5000:.4f}; after beyond before p {(1 + (gap[1] >= gap[0]).sum()) / 5000:.4f}")
 

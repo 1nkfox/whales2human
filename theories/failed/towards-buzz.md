@@ -1,14 +1,15 @@
 # T-2061 · Does a hunting whale swim toward the depth where its companion has just buzzed?
 
-**Not supported, and a first lean toward the buzz did not repeat on other dates.** A sperm whale closing in on prey makes a **buzz**, a burst of very fast clicks. We asked if another tagged whale,
+**Not supported, not even in minutes when sound is known to have passed between the whales.** A sperm whale closing in on prey makes a **buzz**, a burst of very fast clicks. We asked if another tagged whale,
 hunting at a different depth, heads for that depth in the minute after the buzz.
 
 - **First four dates.** After 823 buzzes the listener moved 1.26 m further toward the buzzer's depth than after falsely placed ones (95%: −0.87 to +3.38 m), **p = .12**. The numbers leaned toward the buzz.
 - **Three other dates, same rule, planned after that.** After 484 buzzes it moved **1.74 m the other way** (−4.19 to +0.75 m), **p = .92**.
 - **All seven together:** 1,307 buzzes, +0.15 m (−1.47 to +1.76 m), p = .43. A mean pull of two metres in the first minute is unlikely on these dates.
+- **In earshot.** For two pairs both tags hold the same clicks in some minutes, so one whale's sound reached the other. After 187 buzzes in those minutes the listener moved 2.54 m the other way (−7.50 to +2.40 m), **p = .83**. The first lean came from the rest of the time.
 
 @kateryna-che · [#2061](https://github.com/DenisSergeevitch/whales2human/pull/2061). Claude through Claude Code chose the question, wrote both programs and tried to break the result.
-[Plan](../../experiments/towards-buzz/plan.md) (`e4edf59d7`) and [second plan](../../experiments/towards-buzz/other-dates-plan.md) (`c890675e3`), each pushed before its score · [output](../../experiments/towards-buzz/output.txt), [second output](../../experiments/towards-buzz/other-dates-output.txt) · [replay](../../experiments/README.md#towards-a-buzz).
+Plans, each pushed before its score: [first](../../experiments/towards-buzz/plan.md) (`e4edf59d7`), [second](../../experiments/towards-buzz/other-dates-plan.md) (`c890675e3`), [third](../../experiments/towards-buzz/heard-plan.md) (`616383d40`) · output: [first](../../experiments/towards-buzz/output.txt), [second](../../experiments/towards-buzz/other-dates-output.txt), [third](../../experiments/towards-buzz/heard-output.txt) · [replay](../../experiments/README.md#towards-a-buzz).
 Exploratory: every date was used in this project before. Parent: [T01](../current/dive-intention.md).
 
 ## Why ask again
@@ -69,6 +70,27 @@ The same minutes were scored by the minute in earlier work here, so they are not
 
 After the score, one side check stopped on a listener whose list holds no buzz. That was repaired in `other_dates.py` and the total over seven dates added. The score and the plan output came out the same to the last digit.
 
+## Minutes when sound passed
+
+The [third plan](../../experiments/towards-buzz/heard-plan.md) asks the same within 5 min of a run of usual clicks that both lists hold. sw19_241a/b share 4,638 such clicks, at most 10 at a wrong clock.
+sw18_140a/b share 404 against 40 and only just qualify. No other pair does.
+
+| Minutes | Buzzes | Toward the buzz, m | 95% | p |
+| --- | ---: | ---: | ---: | ---: |
+| **Sound known to pass, decides** | 187 | **−2.54** | −7.50 to +2.40 | **.83** |
+| 2019-08-29 Norway, 241a/b | 164 | −3.79 | −9.13 to +1.48 | .91 |
+| 2018-05-20 Dominica, 140a/b | 23 | +6.24 | −3.35 to +16.12 | .11 |
+| The rest of the time, same pairs | 365 | +2.85 | | .035 |
+| **First less the rest, decides** | | **−5.39** | −11.31 to +0.35 | **.97** |
+
+A listener that goes toward what it hears should do so more in those minutes. The numbers lean the opposite way. With 2 or 10 min in place of 5 the difference is −2.21 and −2.53 m, over 30 and 120 s −2.90 and −4.95 m.
+
+- **This is mostly one pair on one day,** and a pull below about 4 m would be missed in half of all worlds.
+- **One direction carries the difference.** After 241b's buzzes in those minutes 241a moved 9.92 m *away* from their depth. We looked at four directions and had not predicted this, so it is no finding.
+- **140a/b lean toward the buzz in both kinds of minutes,** and just as much in the minute before (+8.44 m).
+- A second count from the plan gives −2.47 m and p .836, and −5.31 m and p .962 for the difference.
+- Usual clicks are louder than buzzes. A minute in which they passed does not prove that a buzz did.
+
 ## Trying to break the first "no"
 
 Chosen after the first score, in [after.py](../../experiments/towards-buzz/after.py).
@@ -80,7 +102,7 @@ Chosen after the first score, in [after.py](../../experiments/towards-buzz/after
 
 ## What this does not say
 
-- **Nobody measured that a buzz reached the listener.** Buzzes are fainter than usual clicks. Whales may ignore the news or may not hear it.
+- **Nobody measured that a buzz itself reached the listener.** Buzzes are fainter than usual clicks. Whales may ignore the news or may not hear it.
 - Depth is one direction of three. A whale could swim toward a buzz without changing depth.
 - The buzzes are not independent trials: 14 listeners on seven dates, and three whales of 2003 share the same hours. The random steps keep the rhythm of each pair, but do not turn seven dates into more.
 - A buzz is an attempt, not a catch.

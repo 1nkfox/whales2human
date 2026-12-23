@@ -41715,6 +41715,16 @@ The same score on [three other dates](towards-buzz/other-dates-plan.md), [expect
 
 Expect 484 buzzes, −1.74 m and p .9190. The recount gives −1.69 m and p .9174.
 
+Only [minutes when sound passed](towards-buzz/heard-plan.md), [expected output](towards-buzz/heard-output.txt):
+
+```sh
+"$P" -I experiments/towards-buzz/heard.py "$D" --plan
+"$P" -I experiments/towards-buzz/heard.py "$D"
+"$P" -I experiments/towards-buzz/recount.py "$D" --heard
+```
+
+Up to a minute and a half each. Expect 187 buzzes, −2.54 m and p .8338. The recount gives −2.47 m and p .8362.
+
 ## Feed and stay
 
 [Result](../theories/failed/feed-and-stay.md) · [Plan](feed-and-stay/plan.md) · [Expected output](feed-and-stay/output.txt).
