@@ -7,9 +7,11 @@ The tag wearer's median interpulse interval (IPI) was closer to its
 other deployment than to a different wearer's tag from the same
 reference date in **11 of 11 comparisons**. A distance cutoff learned
 without either test date and either test name accepted all 11 repeated
-names and rejected all 11 alternatives. These comparisons cover just
-three returning names. Six reuse FORK. Field identification still
-requires independently established callers and more similar alternatives.
+names and rejected all 11 alternatives in those triples. In a post hoc
+check of every eligible cross-date pair, the same calibration protocol
+accepted **7/8 same-name and 11/174 different-name pairs**. The cutoff
+does not verify wearers. The matched ranking remains exploratory and
+covers three returning names. Six of the matched comparisons reuse FORK.
 
 The [#1050 retrieval diagnostic](../failed/caller-transfer.md) ranked
 references across dates and used additional spectral and metadata
@@ -49,19 +51,46 @@ matched ranking ties. The subject unit is a deployment comparison,
 so these counts should not be treated as independent trials.
 
 All retained comparisons still ranked correctly when each date or name
-was omitted and the analysis rebuilt. Removing FORK left 5/5, two
-returning names and four date pairs. Absolute verification ranged
-from 97.22% to 100% under individual name and date omissions, for
-both calibration rules. Removing JOCASTA, whose tags occur only in
-calibration, removed an influential positive pair. Both rules then
-rejected the same FORK positive (sw085a versus sw078a) against each
-of the two different-name alternatives. The weighted verification
-loss was 2.78 points. The frozen numerical gates passed on these
-reused records. The leave-one-out results describe dependence on the
-few available comparisons. Removing sw106a, whose attribution is
+was omitted and the analysis rebuilt. Six omissions reduced both
+matched and calibrated support below three returning names. Omitting
+FORK left 5/5 and four date pairs, and omitting TBB left 7/7 and four
+date pairs. Omitting LAIUS, SOPH, 2015-04-10 or 2016-05-13 left 10/10
+and six date pairs in each case. The other reductions in support were:
+
+| Omission | Retained matched and calibrated comparisons | Returning names | Date pairs |
+| --- | ---: | ---: | ---: |
+| NALGENE, TWEAK (each) | 9 | 3 | 7 |
+| PINCHY, SALLY, SAM (each) | 9 | 3 | 6 |
+| 2014-04-29, 2015-03-26, 2015-04-01 (each) | 8 | 3 | 5 |
+| 2015-03-19 | 6 | 3 | 5 |
+| 2015-03-31 | 7 | 3 | 5 |
+| 2015-04-07 | 9 | 3 | 5 |
+
+The remaining deletions preserved support of 11 comparisons, three
+returning names and seven date pairs. Both calibrations' matched
+balanced accuracy ranged from 97.22% to 100% across omissions.
+Omitting JOCASTA, 2014-04-24 or 2016-05-12 removed an influential
+training pair. Both rules then rejected the same FORK positive
+(sw085a versus sw078a) in two triples, a weighted loss of 2.78 points.
+The full-sample scores met the frozen screening thresholds on these
+reused records. The deletion results show how much the comparison
+depends on the available names and dates. Removing sw106a, whose attribution is
 disputed in [#1671](https://github.com/DenisSergeevitch/whales2human/pull/1671),
 kept 11/11 in both matched checks and gave 95.81% over 140 unmatched
 comparisons.
+
+## Post hoc check across all eligible pairs
+
+For each of the 182 unordered eligible tag pairs on different dates,
+we fit the same balanced-accuracy cutoff on cross-date training pairs,
+excluding every tag from either test date or either test name. Every
+fit had both classes. The only rejected same-name pair was JOCASTA
+(sw114b and sw133a), which had no matched triple. Among the 11
+different-name accepts, ATWOOD (sw061b) and SAM (sw091b) had identical
+medians of **3.0916667 ms**. FORK (sw078a) also fell within the cutoff
+for SOPH (sw100b), as did LAIUS (sw100a and sw134a) for LADYO (sw115b)
+and SALLY (sw119a). These overlaps limit what the threshold can establish
+about catalogue name agreement and wearer identity.
 
 ## Coverage and replay
 
@@ -83,10 +112,12 @@ release and share code, aggregate scores and deployment locators.
 
 ```sh
 python -I experiments/ipi-reference-date/score.py PATH_TO_RETAGGED_CSV
+python -I experiments/ipi-reference-date/all_pairs.py PATH_TO_RETAGGED_CSV
 ```
 
-The script verifies the input hash and reproduces the counts, all
+The first script verifies the input hash and reproduces the counts, all
 matched comparisons, unmatched nonwins and date and name deletions.
+The second reuses the same eligibility and lists the post hoc cutoff errors.
 A separate rational-arithmetic implementation rebuilt the duplicate
 screen, medians, all 11 matches, both verification results, the
 sw106a and FORK omissions and the two JOCASTA-omission errors from
