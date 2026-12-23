@@ -1,5 +1,7 @@
 # Replay one 1972 sperm-whale encounter
 
+**Status: proposal for independent remeasurement.** The maintainer reproduced the arithmetic from our numerical table, not the delays from WHOI master material. The third-party archive links below are retained only as provenance for the analyzed version, not recommended as authorized review downloads. Do not upload audio.
+
 [Per-series numerical arrival/delay summaries for review](ARRIVAL-SUMMARIES.md). No archive recordings are redistributed.
 
 **Question:** did the original paper's late matched click counts precede the start of its reported approach? This is a retrospective time-order check, not an independent test that a whale understood a signal. See [the result](../../theories/current/watkins-reunion.md) and [the staged plan](PLAN.md).
