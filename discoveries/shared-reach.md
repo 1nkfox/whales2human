@@ -36,7 +36,7 @@ A seafloor lander tells the direction and the distance of every whale. We took t
 
 ## The range was slightly wrong
 
-@GusevV1987 [saw](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637) that our programs turned the horizontal range into a horizontal range a second time. It makes near whales nearer, half of them by less than 2%. It is [corrected in all our work](https://github.com/abarsegov/whales2human/blob/claude/range-fix/experiments/adeon/range-fix.md). The table above keeps the numbers as first scored. With the right range:
+@GusevV1987 [saw](https://github.com/DenisSergeevitch/whales2human/pull/2150#issuecomment-7996838637) that our programs turned the horizontal range into a horizontal range a second time. It makes near whales nearer, half of them by less than 2%. It is [corrected in all our work](https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/adeon/range-fix.md). The table above keeps the numbers as first scored. With the right range:
 
 | 97.5% intervals | Closer than 1.5 km | 3 km apart or more | Near less far |
 | --- | --- | --- | --- |
