@@ -43244,3 +43244,7 @@ the sole strict pair. Expect current-click upper bounds near
 −254, −315 and −360 ms, with both signs possible for the return.
 The coarse check gives +4, −26 and −34 ms.
 
+### Pacific click-timing tolerance beyond Regular (`experiments/weber-all-clans/`)
+
+- Plan (`0484b25b4`): [plan.md](weber-all-clans/plan.md) · Score: [score.py](weber-all-clans/score.py) · Independent check: [check.py](weber-all-clans/check.py) · Report: [weber-all-clans.md](../theories/failed/weber-all-clans.md)
+- Run: `python3 -I experiments/weber-all-clans/score.py "$D/S02/pacific_coda_data.csv"` and `python3 -I experiments/weber-all-clans/check.py "$D/S02/pacific_coda_data.csv"`
