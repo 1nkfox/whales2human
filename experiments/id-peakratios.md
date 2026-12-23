@@ -49,3 +49,14 @@ of 102 clips check the peak on the mean curve against x39.
 OPENBLAS_NUM_THREADS=1 python3 -IB -W ignore::FutureWarning experiments/id_peakratios_raw.py ../inputs
 git diff --exit-code -- experiments/id-peakratios-lags.csv
 ~~~
+
+## Independent check
+
+A second implementation uses NumPy 2.3.5 and SciPy 1.17.1 to recompute
+the [four paired comparisons](id-peakratios-check.txt) from the same
+measurements. Separate regeneration from the original WAVs reproduced
+the derived table byte for byte. The comparisons share recordings.
+
+~~~sh
+python3 -IB experiments/id_peakratios_check.py | cmp - experiments/id-peakratios-check.txt
+~~~
