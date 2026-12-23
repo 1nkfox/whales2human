@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import math
 import wave
+from collections import Counter
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -155,14 +156,15 @@ def main():
     all_clicks = [t for row in rows for t in row["clicks"]]
     X = features(root, rows)
     eligible = []
-    excluded_nonbinary = excluded_annotated = 0
+    excluded_nonbinary = 0
+    excluded_annotated = Counter()
     for row in rows:
         if row["focal"] not in (0.0, 1.0):
             excluded_nonbinary += 1
             continue
         if any(row["ts"] - WINDOW_END <= click <= row["ts"] - WINDOW_START
                for click in all_clicks):
-            excluded_annotated += 1
+            excluded_annotated[int(row["focal"])] += 1
             continue
         eligible.append((row["clip"], groups[row["clip"]], int(row["focal"]), X[row["clip"]]))
     component_ids = sorted({r[1] for r in eligible})
@@ -201,9 +203,21 @@ def main():
     gain = float(np.mean([r[4] for r in per_component]))
     positive = sum(r[4] > 0 for r in per_component)
     print(f"mapped_rows={len(rows)} eligible_rows={len(eligible)} components_total={len(set(groups.values()))} eligible_components={len(per_component)}")
-    print(f"excluded_nonbinary={excluded_nonbinary} excluded_annotated_click={excluded_annotated}")
+    print(f"excluded_nonbinary={excluded_nonbinary} excluded_annotated_click={excluded_annotated.total()}")
     print(f"equal_component_brier_gain={gain:.12f} positive_components={positive}/{len(per_component)}")
     print(f"verdict={'positive' if gain >= .02 and positive >= 100 else 'failed' if gain <= 0 else 'inconclusive'}")
+    size_histogram = Counter(Counter(groups.values()).values())
+    eligible_size_histogram = Counter(row[1] for row in per_component)
+    print("post_review_full_component_sizes=" +
+          ",".join(f"{size}:{count}" for size, count in sorted(size_histogram.items())))
+    print("post_review_eligible_component_sizes=" +
+          ",".join(f"{size}:{count}" for size, count in sorted(eligible_size_histogram.items())))
+    print(f"post_review_excluded_annotated_focal_0={excluded_annotated[0]} "
+          f"excluded_annotated_focal_1={excluded_annotated[1]}")
+    row_base_loss = float(np.mean((baseline - y) ** 2))
+    row_model_loss = float(np.mean((predictions - y) ** 2))
+    print(f"post_review_row_weighted_brier_baseline={row_base_loss:.12f} "
+          f"ambient={row_model_loss:.12f} gain={row_base_loss-row_model_loss:.12f}")
 
 
 if __name__ == "__main__":
