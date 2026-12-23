@@ -286,3 +286,71 @@ rotation. For unrestricted shifts the comparator is 24/30. The
 denominator changes, so the absolute hit count answers a different
 question. A train's 'past' alternatives include any other-role onset
 in the same segment within 30 s whose end is at least .1 s before D.
+
+## Recount notes after review, 2026-12-23
+
+These details describe the code already run. The original write-up
+left multiple readings open. The cutoffs of 975, >983 and .05 bits
+in the two local studies are post hoc. The local 03:26 ablation
+and repeat check first appeared publicly in ca07f8e42, after the
+initial plan d8d3630e0. Only the additional refitted displacement
+test was specified on this branch before its calculation.
+
+* In both studies on a training fold with N starts and K dates,
+  each start on day d gets w = N/(K times the number of training
+  starts that day). Center and scale with the weighted population
+  mean and SD, replacing SD below 1e-8 with one. Minimize the **sum**
+  of w times negative natural log probability of the observed class
+  plus 2 times the sum of squared parameters, including intercepts.
+  Fit four logits with no reference column suppressed.
+* Immediately before D at t, use starts at t−30 through strictly
+  before t since the latest reset. Count all surviving earlier
+  starts by role in this window, even unfinished ones. Count the
+  trailing own run backward only inside that list, stopping at the
+  first other start. Separately, per role, take at most three most
+  recent calls, stopping if one ended after t−.1. This completion
+  rule governs shape availability, including P and A.
+* Use the loader order S19A (Early then Later), then S04. Sort keys
+  lexicographically by (ISO date, Tag, REC, section) or (ISO date,
+  worksheet file stem). Sort rows within key by onset, then input
+  line. After all exclusions and resets above, visit segments in
+  that order, adding an other-role sequence on its first valid
+  other start. Include all such sequences even without an eligible
+  D or any reference to their labels. The main pass has 133, 57,
+  12 sequences, including 16, 9, 0 singletons.
+* In study 1 start one NumPy default_rng(1853) for the whole run,
+  continuing through all three panels. For each nonempty sequence
+  of n other starts in order, call rng.integers(n, size=999) once,
+  including n=1. In replicate b read slot j from (j + draw[b]) mod n
+  everywhere that slot occurs. Zero shift is allowed. For the
+  duration variant restart at 1853 and within each segment do this
+  first for durations ≥.5 s, then for those below .5 s, skipping
+  empty subsets. Count a win only when shifted date-balanced gain
+  is less than observed gain minus 1e-12. Ties do not win.
+* In study 2 fixed-fit shifts restart at 1853 for each clock and
+  each target role. As above, visit the nonempty sequences of the
+  selected role by first start, moving whole descriptors with a
+  vector of 999 offsets per sequence. Use the same strict tolerance.
+  The separate refitted test uses one default_rng(2021), replicate
+  outermost, then a scalar rng.integers(n) for each nonempty other
+  sequence in the same order after restoring barriers. Share the
+  mapping across all clocks and folds. Compare observed > shifted
+  directly in that test.
+* The future diagnostic needs A and the first valid other onset
+  strictly after t through t+30 inclusive before the next reset.
+  Recompute the conflict under each candidate. Leave both forecasts
+  at baseline without the required candidates or on a non-conflict.
+  Score all D, including zeros of the gain. The matched past version
+  also needs both candidates. For the extra restricted comparison
+  keep only starts with both, recomputing equal-date weights among
+  retained starts before scoring. Future marks are diagnostic only.
+
+Run review.py for the post-review sensitivity checks. For mean
+loss divide training weights by N before fitting, leaving the
+penalty unchanged. Separately replace only the two counts and
+trailing run by counts back to the segment reset. For concentration
+remove a test date from the aggregation with predictions held fixed.
+For the extra tag check use the same full same-day #1853 match set,
+including any valid role on another tag of the same click count
+with each gap differing by strictly less than .002 s. These
+matches alone do not identify the sender or verify arrival.

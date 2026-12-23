@@ -42,14 +42,28 @@ of the alternatives differs. Without a conflict both use baseline.
 
 Log loss in nats per start, lower is better, dates equally weighted.
 Early training only, excluding test day, adjacent days and known test
-wearers. The directional gain over generic misses the required 975
-shifts in each panel and reverses in May. Removing individual test
-dates or named tag wearers preserves a small positive gain in the
-first two panels. In May the single-date gains range from −.002196
-to +.001604. No identity exclusion is possible on anonymous marks.
-On the later dates, **future** other endings within 30 s do about
-as well as past endings (+.001959 vs +.001947). This is a diagnostic
-of persistence and cannot be used in a forecast.
+wearers. The 975-shift cutoff was chosen **after seeing results**.
+All panels miss it. Ties within 1e−12 (0, 46, 3) do not count.
+The gain reverses in May. Removing individual test dates or named
+wearers preserves a positive gain in the first two panels, but
+12 starts on 2015-04-07 supply .001559 of Later's .001947. Without
+that date it falls to .000453. In May the single-date gains range
+from −.002196 to +.001604. Anonymous marks preclude identity checks.
+
+**Could this be persistence?** Replace A by the next other start
+within 30 s on rows with both. Give ineligible starts the baseline.
+The first three gains use all D. The last two reweight dates after
+restricting to rows with both candidates. Each gain compares directed
+with generic using the indicated candidate, in nats per start.
+
+| Panel | Past | Past if both | Future if both | Both, n | Restricted past | Restricted future |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Early | +.000676 | +.000568 | −.000563 | 351 | +.001283 | −.001200 |
+| Later | +.001947 | +.001947 | +.001959 | 86 | +.003850 | +.003872 |
+| May | −.000296 | −.000697 | −.000804 | 60 | −.005327 | −.000734 |
+
+Later alone looks almost identical backward and forward. The future
+comparison cannot be used for prediction.
 
 ### Why so few examples distinguish the rules?
 
@@ -57,15 +71,21 @@ Of 205 conflicts, 174 keep M and one stops. The corrections assign
 identical probabilities to those 175 outcomes. Only 15, 6 and 9
 starts distinguish direction, with 13, 6 and 8 remaining if their
 P/A through D spans cannot overlap. No panel has ten disjoint
-cases on each of five dates.
+cases on each of five dates. The post hoc ceiling of 40% on one
+date is just met in Early (6/15 on 2015-03-02) and broken in Later
+(3/6 on 2015-04-01) and May (5/9 on 2018-05-20). Only 2/21 informative
+S19A other marks have a same-date gap match on another tag under
+the #1853 screen (0/15 Early, 2/6 Later). All nine May marks are
+anonymous. A pooled role need not represent one animal.
 
 * **Post hoc, conditional on seeing a change**, copy A versus pick
   the more likely of the two alternatives under baseline. Copying
   gets 24/30, baseline 26/30. They agree in 24 cases, both right
   in 22. Copying wins two of the remaining six. These are hard
   choices after removing M and stop, **not** prospective accuracies.
-  The actual probability adjustments change the four-class winner
-  only once in 205 conflicts.
+  Directed and generic pick different four-class winners only
+  once in 205 conflicts. Relative to baseline they change the
+  winner eight and seven times respectively.
 * Rotate other labels within their own segment. In only 8/15, 0/6
   and 6/9 informative cases can A become the third class. Keeping
   the entire conflict mask reduces that to 3/15, 0/6 and 0/9.
@@ -83,31 +103,36 @@ cases on each of five dates.
 Fit new models at D's start, click two and click three, with history
 frozen at the start. The outcome, eligible D and folds stay fixed.
 G uses timing, history availability and the opening heard so far.
-H adds up to three own shapes. L adds up to three other shapes.
+H adds up to three own shapes. A adds the latest other shape to H.
+L also adds the average of up to two earlier other shapes.
 Here units are **bits of log loss per start**, with positive H−L
 favouring the other history. No information capacity is inferred.
 
-| Panel and click | G | H | L | H−L | Other shifts beaten |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Early 1 | 1.192 | .755 | .822 | −.067 | 81/999 |
-| Later 1 | 2.026 | 1.409 | 1.370 | +.038 | 872/999 |
-| May 1 | .851 | .700 | .684 | +.015 | 979/999 |
-| Early 2 | .926 | .626 | .695 | −.069 | 90/999 |
-| Later 2 | 1.913 | 1.191 | 1.198 | −.007 | 879/999 |
-| May 2 | .744 | .594 | .587 | +.007 | 994/999 |
-| Early 3 | .916 | .618 | .686 | −.068 | 117/999 |
-| Later 3 | 1.840 | .965 | .975 | −.010 | 859/999 |
-| May 3 | 1.510 | .738 | .759 | −.021 | 777/999 |
+| Panel and click | G | H | A | L | H−A | H−L | L vs H shifts beaten |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Early 1 | 1.192 | .755 | .782 | .822 | −.027 | −.067 | 81/999 |
+| Later 1 | 2.026 | 1.409 | 1.347 | 1.370 | +.062 | +.038 | 872/999 |
+| May 1 | .851 | .700 | .680 | .684 | +.020 | +.015 | 979/999 |
+| Early 2 | .926 | .626 | .661 | .695 | −.035 | −.069 | 90/999 |
+| Later 2 | 1.913 | 1.191 | 1.162 | 1.198 | +.028 | −.007 | 879/999 |
+| May 2 | .744 | .594 | .588 | .587 | +.006 | +.007 | 994/999 |
+| Early 3 | .916 | .618 | .656 | .686 | −.038 | −.068 | 117/999 |
+| Later 3 | 1.840 | .965 | .957 | .975 | +.008 | −.010 | 859/999 |
+| May 3 | 1.510 | .738 | .756 | .759 | −.017 | −.021 | 777/999 |
 
 The first own example already lowers onset loss from G to .791,
 1.396 and .676. More own examples help consistently only on early
 dates. In May even hearing a second interval can **worsen** fitted
 forecasts. Small panels and overconfident extrapolations matter.
-No clock clears +.05 bits and >983 shifts in all panels. With three
+The latest other shape alone helps at Later onset (+.062), but
+costs .027 in Early. The longer history loses to A at onset in all
+three panels. No clock clears the post hoc yardsticks of ≥.05 bits
+and >983 shifts for H−L in all panels. With three
 other examples available there are 331, 74 and 65 starts (114, 31,
 21 greedily disjoint spans). The early lead still favours H.
 
-One tempting interaction of own persistence and agreement with the
+In a post hoc component check first documented publicly in ca07f8e42,
+one tempting interaction of own persistence and agreement with the
 other history lowers later onset loss from 1.370 to 1.203. Adding
 the agreement fraction alone gets 1.229. The full model loses in
 May (.692 vs .684). On those same later dates a plain 75% repeat
@@ -121,7 +146,18 @@ unrelated windows. Restoring them as breaks following
 [#1909](https://github.com/DenisSergeevitch/whales2human/pull/1909)
 removes 107 early and later starts and alters history on 87 more.
 May uses unchanged starts, yet its gain over generic flips from
-−.000296 to +.000333 through training alone. Screening near-identical
+−.000296 to +.000333 through training alone. The May baseline itself
+worsens from .542946 to .648800 nats, dwarfing the contrast.
+
+Two other readings of the original text matter. Keeping the penalty
+but averaging instead of summing the weighted training loss gives
+118/33/26 conflicts and +.002220 in May, at much worse baseline
+loss (1.273634). Counting starts and runs since the last reset
+instead of within 30 s gives 136/41/32 and −.000171 in May. The
+original fit uses summed loss and 30 s counts. Neither reading
+establishes direction.
+
+Screening near-identical
 click times (≤1 ms) among roles 1 and 2 gives −.000506 in May.
 An independent implementation screened collisions **before** dropping
 extra roles. Keeping that variant gives +.000079. The two readings
@@ -159,7 +195,7 @@ cases where the two candidate alternatives actually differ.
 
 ## Replay
 
-From repository root with Bash, Python 3.12, NumPy 2.3.5, SciPy
+From repository root with Bash. Tested with Python 3.12, NumPy 2.3.5, SciPy
 1.17.0 and xlrd 2.0.2. Keep original sources outside the checkout.
 
 ```bash
@@ -183,7 +219,7 @@ done
 export OPENBLAS_NUM_THREADS=1
 curl -fsSL --retry 2 'https://drive.usercontent.google.com/download?id=15y5Yt0IKtH9wzFNWkyzNdDUnhp-a62Kn&export=download&confirm=t' -o "$D/birth.csv"
 E=experiments/choice-of-ending
-for name in cases score choices history ablate refit
+for name in cases score choices history ablate review refit
 do
   python3 -I "$E/$name.py" "$D" "$PWD"
 done
@@ -200,7 +236,9 @@ command for observed scores alone. The second Codex reconstruction
 used a separate CSV and worksheet reader, Newton solver and integer
 enumeration. It reproduced the main counts, choices, all nine
 directional log losses within .000001 and the nine history comparisons.
-No manual selection after scoring.
+The [independent review by @siriusfreak](https://github.com/DenisSergeevitch/whales2human/pull/2028#pullrequestreview-6476789807)
+reproduced the main comparisons and prompted the sensitivity
+checks and explicit replay rules above.
 
 Gero and DSWP field and annotation work, Assayag et al.
 [S19A](../../SOURCES.md#s19a-retagged-deployment), Sharma et al.
