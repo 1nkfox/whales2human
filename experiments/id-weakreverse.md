@@ -90,3 +90,8 @@ git diff --exit-code -- experiments/id-weakreverse-hashes.txt experiments/id-wea
 python3 -IB experiments/id_weakreverse_score.py ../inputs | cmp - experiments/id-weakreverse-results.txt
 git diff --exit-code -- experiments/id-weakreverse-decisions.csv
 ```
+
+[Historical cutoffs](id-reversehistory.md) admitted the same five
+outsiders and one masked case with either calibration direction.
+Only three dates supported both histories. These earlier-date scores
+give a different operating point from reviewing half of each file.

@@ -1,6 +1,6 @@
 # Reverse score history retains more calls with the same five outsider errors
 
-[Plan 18bc275a2](id-reversehistory-plan.md) · [Frozen cuts 6b11bd278](id-reversehistory-cuts.csv) · [Counts and calibration omissions](id-reversehistory-results.txt)
+[Plan ff0110862](id-reversehistory-plan.md) · [Frozen cuts c78497ecd](id-reversehistory-cuts.csv) · [Counts and calibration omissions](id-reversehistory-results.txt)
 
 **Descriptive only.** Three dates have both a previous calibration
 date and reverse timing calls. Calibration on earlier AMAR705 queries
@@ -56,15 +56,15 @@ accuracy is supported.
 
 ## Replay
 
-Python 3.11 standard library with [forward scores](https://github.com/alitsvin/whales2human/tree/ba311ad24b4b39bcfc14afe88f5be673c10ecb44/experiments)
-and [reverse scores](id-weakreverse-decisions.csv) in experiments.
+Python 3.11 standard library with [forward scores](https://github.com/alitsvin/whales2human/tree/537886ee910fc738dd843eb84191b1713b7e6a40/experiments)
+and [reverse scores](id-weakreverse-decisions.csv) in experiments. Place the forward tree at ../review2327.
 All three input hashes and the prior cutoff table are checked.
 Credit UNH and JASCO via [NOAA ADEON](https://doi.org/10.25921/0ysj-0c90)
 and [the reconstruction](id-weakreverse.md).
 
 ```bash
 set -eo pipefail
-set -- experiments experiments/id-weakreverse-decisions.csv
+set -- ../review2327/experiments experiments/id-weakreverse-decisions.csv
 python3 -IB experiments/id_reversehistory.py "$@"
 git diff --exit-code -- experiments/id-reversehistory-cuts.csv
 python3 -IB experiments/id_reversehistory_score.py "$@" | cmp - experiments/id-reversehistory-results.txt
