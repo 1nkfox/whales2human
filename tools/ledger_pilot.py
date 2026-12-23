@@ -420,19 +420,24 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
         log_txt = log_path.read_text(encoding="utf-8")
         contrib_idx = log_txt.find("## Contributions")
         contrib_txt = log_txt[contrib_idx:] if contrib_idx != -1 else log_txt
+        contrib_lines = contrib_txt.splitlines()
         log_rows = []
-        for ln in contrib_txt.splitlines():
+        for idx, ln in enumerate(contrib_lines):
             if not ln.strip().startswith("|"):
                 continue
             cols = split_markdown_row(ln)
             if len(cols) >= 4 and pr_pat.search(cols[3]):
-                log_rows.append(cols)
+                log_rows.append((idx, cols))
         if len(log_rows) != 1:
             errors.append(f"LOG.md: expected 1 Contributions row with PR #{pr_num} in the PR column, found {len(log_rows)}")
-        elif len(log_rows[0]) != 8:
-            errors.append(f"LOG.md: PR #{pr_num} row has {len(log_rows[0])} columns (expected 8)")
+        else:
+            row_idx, row_cols = log_rows[0]
+            if len(row_cols) != 8:
+                errors.append(f"LOG.md: PR #{pr_num} row has {len(row_cols)} columns (expected 8)")
+            if row_idx == 0 or not contrib_lines[row_idx - 1].strip().startswith("|"):
+                errors.append(f"LOG.md: PR #{pr_num} row is detached from the table (preceded by a blank or non-table line)")
 
-    # 3. SOURCES.md (match Owner and PR column 2 only inside ## Use log, require 4 columns)
+    # 3. SOURCES.md (match Owner and PR column 2 only inside ## Use log, require 4 columns & table continuity)
     src_path = root / "SOURCES.md"
     if not src_path.exists():
         errors.append("SOURCES.md missing")
@@ -440,20 +445,25 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
         src_txt = src_path.read_text(encoding="utf-8")
         ov_idx = src_txt.find("## Which recordings overlap")
         use_log_txt = src_txt[:ov_idx] if ov_idx != -1 else src_txt
+        use_log_lines = use_log_txt.splitlines()
         src_rows = []
-        for ln in use_log_txt.splitlines():
+        for idx, ln in enumerate(use_log_lines):
             if not ln.strip().startswith("|"):
                 continue
             cols = split_markdown_row(ln)
             if len(cols) >= 2 and pr_pat.search(cols[1]):
-                src_rows.append(cols)
+                src_rows.append((idx, cols))
         if len(src_rows) != 1:
             errors.append(f"SOURCES.md: expected 1 Use log row with PR #{pr_num} in Owner and PR column before '## Which recordings overlap', found {len(src_rows)}")
-        elif len(src_rows[0]) != 4:
-            errors.append(f"SOURCES.md: PR #{pr_num} row has {len(src_rows[0])} columns (expected 4)")
+        else:
+            row_idx, row_cols = src_rows[0]
+            if len(row_cols) != 4:
+                errors.append(f"SOURCES.md: PR #{pr_num} row has {len(row_cols)} columns (expected 4)")
+            if row_idx == 0 or not use_log_lines[row_idx - 1].strip().startswith("|"):
+                errors.append(f"SOURCES.md: PR #{pr_num} row is detached from the table (preceded by a blank or non-table line)")
 
     # 4. If base is supplied, check branch-changed non-ledger Markdown files for broken local links
-    #    and check theories/failed/README.md row column count if modified
+    #    and check theories/failed/README.md row column count & table continuity if modified
     if base:
         mb = run_git(root, ["merge-base", base, "HEAD"])
         if mb.returncode != 0:
@@ -466,13 +476,16 @@ def cmd_audit(root: Path, pr_num: int, base: str | None) -> int:
                 changed_files = [ln.strip() for ln in diff.stdout.splitlines() if ln.strip()]
                 for rel in changed_files:
                     if rel == "theories/failed/README.md":
-                        ftxt = (root / rel).read_text(encoding="utf-8")
+                        flines = (root / rel).read_text(encoding="utf-8").splitlines()
                         t_pat = re.compile(rf"\bT-{pr_num}\b")
-                        frows = [ln for ln in ftxt.splitlines() if ln.strip().startswith("|") and (t_pat.search(ln) or pr_url in ln)]
-                        for row in frows:
+                        for fidx, row in enumerate(flines):
+                            if not row.strip().startswith("|") or not (t_pat.search(row) or pr_url in row):
+                                continue
                             cols = split_markdown_row(row)
                             if len(cols) != 3:
                                 errors.append(f"theories/failed/README.md: row for PR #{pr_num} has {len(cols)} columns (expected 3)")
+                            if fidx == 0 or not flines[fidx - 1].strip().startswith("|"):
+                                errors.append(f"theories/failed/README.md: PR #{pr_num} row is detached from the table (preceded by a blank or non-table line)")
                     if rel in SHARED_LEDGERS or not rel.endswith(".md"):
                         continue
                     md_path = root / rel
