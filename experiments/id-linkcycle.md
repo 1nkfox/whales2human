@@ -1,6 +1,6 @@
 # Inverse early links reject none of the exact returns
 
-[Plan b7b2e49cf](id-linkcycle-plan.md) · [Blind comparison e31e71363](id-linkcycle-blind.csv) · [Counts and support](id-linkcycle-results.txt)
+[Plan eb9cdf0ce](id-linkcycle-plan.md) · [Blind comparison 49a0e81a9](id-linkcycle-blind.csv) · [Counts and support](id-linkcycle-results.txt)
 
 **All 194 return scenarios already have inverse early links.** The
 additional check loses zero hits and removes zero errors. It has no
@@ -62,13 +62,13 @@ verified.
 
 Mask bits are ordered forward then reverse. Wave 1 requires both
 waveform reviews. Python 3.11 standard library with [#1631](id-lagtag.md),
-[forward](id-weakangle.md), [reverse](id-weakreverse.md) and
-[reciprocal](id-mutualerrors.md) tables together. Credit UNH and
+[forward](https://github.com/alitsvin/whales2human/tree/90d937f5c0cad61b739bbf8301a2ec6cb6f1144c/experiments), [reverse](id-weakreverse.md) and
+[reciprocal](id-mutualerrors.md) tables. Place the linked forward tree at ../review2327. Credit UNH and
 JASCO via [NOAA ADEON](https://doi.org/10.25921/0ysj-0c90).
 
 ```bash
 set -eo pipefail
-python3 -IB experiments/id_linkcycle.py experiments experiments experiments
+python3 -IB experiments/id_linkcycle.py ../review2327/experiments experiments experiments
 git diff --exit-code -- experiments/id-linkcycle-blind.csv
 python3 -IB experiments/id_linkcycle_score.py experiments | cmp - experiments/id-linkcycle-results.txt
 ```

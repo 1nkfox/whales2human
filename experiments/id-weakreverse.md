@@ -95,3 +95,19 @@ git diff --exit-code -- experiments/id-weakreverse-decisions.csv
 outsiders and one masked case with either calibration direction.
 Only three dates supported both histories. These earlier-date scores
 give a different operating point from reviewing half of each file.
+
+## Do reciprocal calls confirm a track?
+
+[Exact event returns](id-mutualerrors.md) retained 75 natural waveform
+pairs on transfer and 20 on interior. On interior, one of the 20 had an
+outsider call in reverse. [Checking the inverse early link](id-linkcycle.md)
+removed none of the 194 return scenarios, including timing and mask trials.
+
+[Whole-file removal](id-maskpolicy.md) clarifies the difference between
+the published stress test and the prototype. The stress test allows one
+remaining link at a fixed cutoff. All four masked acceptances across
+both directions had one link left. The prototype requires at least two,
+so 649/808 masked queries were automatically ineligible. Of the 159
+remaining, 23 received timing offers and none passed review. Recomputing
+the quota changed decisions in other blocks and admitted two distinct
+outsiders there. The four original natural outsider errors remain.

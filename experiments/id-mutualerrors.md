@@ -1,6 +1,6 @@
 # A masked error and an outsider call point exactly back to one another
 
-[Plan 52574a6b3](id-mutualerrors-plan.md) · [Event pairs](id-mutualerrors-pairs.csv) · [Mask scenarios](id-mutualerrors-scenarios.csv) · [All calls](id-mutualerrors-calls.csv) · [Counts by date](id-mutualerrors-results.txt)
+[Plan d0179a945](id-mutualerrors-plan.md) · [Event pairs](id-mutualerrors-pairs.csv) · [Mask scenarios](id-mutualerrors-scenarios.csv) · [All calls](id-mutualerrors-calls.csv) · [Counts by date](id-mutualerrors-results.txt)
 
 **Strict reciprocity cannot guarantee correct track assignment.**
 In the Nov 1 interior recordings AMAR384.20191101T210618Z.flac
@@ -11,7 +11,7 @@ pass both frozen waveform reviews.
   on 705 and the reverse selection returns to 544525. The first
   track call agrees with its automatic label. The reverse query's
   track is absent from its early links.
-- With the correct forward timing seed hidden, **552032** selects
+- In the published single-link stress test with the correct forward seed hidden, **552032** selects
   **5847435**, whose natural reverse outsider call selects 552032.
   Both decisions are wrong by construction or by absence. This
   candidate was noticed before the audit. The original unmasked
@@ -65,13 +65,17 @@ the natural opposite query. Filter 1 requires waveform acceptance
 on both sides. A return refusal is separate from unavailable support.
 
 Use Python 3.11 standard library with the [#1631 windows](id-lagtag-windows.jsonl),
-[weakangle](id-weakangle.md) decisions and [weakreverse](id-weakreverse.md)
+[weakangle](https://github.com/alitsvin/whales2human/tree/90d937f5c0cad61b739bbf8301a2ec6cb6f1144c/experiments) decisions and [weakreverse](id-weakreverse.md)
 windows and decisions. All input hashes are checked. Credit UNH
 and JASCO via [NOAA ADEON](https://doi.org/10.25921/0ysj-0c90).
-With all tables in experiments run from the project root.
+Place the linked forward tree at ../review2327 and run from this project root.
 
 ```bash
 set -eo pipefail
-python3 -IB experiments/id_mutualerrors.py experiments experiments | cmp - experiments/id-mutualerrors-results.txt
+python3 -IB experiments/id_mutualerrors.py ../review2327/experiments experiments | cmp - experiments/id-mutualerrors-results.txt
 git diff --exit-code -- experiments/id-mutualerrors-*.csv
 ```
+
+The [two-link prototype](id-maskpolicy.md) refuses the masked example
+because only one link survives. The natural example does not rely
+on masking and survives the additional [inverse test](id-linkcycle.md).
