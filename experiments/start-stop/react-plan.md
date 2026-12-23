@@ -1,6 +1,6 @@
 # Third plan: does a whale change its clicks when another starts or stops?
 
-Written 2026-12-23, 13:05 UTC, before any pace or loudness around a start or stop was read in the 31 test deployments. Owner @abarsegov, with a Claude Code agent.
+Written 2026-12-23, 13:02 UTC, before any pace or loudness around a start or stop was read in the 31 test deployments. Owner @abarsegov, with a Claude Code agent.
 
 **Question.** A hunting whale clicks on. Another one, 30 degrees away or more, starts or falls silent. Does the first change its click pace or its loudness in the next minute?
 
@@ -24,6 +24,6 @@ Written 2026-12-23, 13:05 UTC, before any pace or loudness around a start or sto
 
 **A reaction would still need:** both kinds of event pointing in opposite directions, the same sign at most sites, and no effect of a whale planted in the sound of another recording.
 
-**Known before.** The times of the starts and stops in all deployments, and that they are independent. In four of the test deployments (Blake Escarpment, Savannah and Wilmington 2019-2020, Cape Hatteras deep station 2019-2020) we had asked whether the next gap changes after single clicks of a neighbour ([T-1255](../../theories/failed/neighbour-clicks.md)), with no clear change. 55 starts at Blake Escarpment 2018-2019 were looked at early on.
+**Known before.** The times of the starts and stops in all deployments, and that they are independent. In four of the test deployments (Blake Escarpment, Savannah and Wilmington 2019-2020, Charleston Bump 2019-2020) we had asked whether the next gap changes after single clicks of a neighbour ([T-1255](../../theories/failed/neighbour-clicks.md)), with no clear change. 55 starts at Blake Escarpment 2018-2019 were looked at early on.
 
 **Limits known now.** Most starts are whales that turn towards the recorder and not whales that begin to click. That dilutes a reaction. Nobody knows whether the listener heard the other whale. A reaction shorter than about 30 seconds is diluted too.
