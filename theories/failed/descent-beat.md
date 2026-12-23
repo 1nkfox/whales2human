@@ -28,7 +28,7 @@ They had no vote and were [written before the score](../../experiments/descent-b
 - **One date left out** at a time: 144 to 211 m in A (largest p .018), 73 to 116 m in B (largest p .061).
 - **One minute earlier** in the dive the slope is +83 m (p .093) and +74 m (p .033).
 - **Fitted anew in the same sea**, date by date, the beat changed the squared error by −0.5% in A and +2.1% in B, both with intervals across zero. So a better size would not rescue the forecast.
-- **By sea** inside A: Gulf of Mexico +65 m, Mediterranean +91 m, Delaware +264 m, Kaikoura +65 m, Norway +241 m. All five are positive. Only Norway has a small p (.029).
+- **By sea** inside A: Gulf of Mexico +65 m, Mediterranean +91 m, Kaikoura +65 m, Norway +241 m. All four are positive. Only Norway has a small p (.029). Delaware has too few dives for a slope: seven on three tags, which the five known quantities fit exactly. Until 23 December 2026 this page gave +264 m for it, which was rounding error. The maintainer found that.
 
 ## What can be said
 

@@ -1,7 +1,7 @@
 """The beat of a sperm whale's clicks early in a descent, and how deep that dive goes.
 
 python3 -I score.py CLALL TAGS count          eligible dives per place, no outcome is printed
-python3 -I score.py CLALL TAGS dev            development tags: leave-one-date-out, writes model.json
+python3 -I score.py CLALL TAGS dev            development tags: leave-one-date-out, prints the refit beside the frozen model.json
 python3 -I score.py CLALL TAGS score          A, B, the spent Dominica dates and each sea, with the frozen model.json
 """
 import csv, hashlib, json, os, re, sys
@@ -96,6 +96,7 @@ def within(R, x='beat', cols=INNER, seed=1):
     t, d = col(R, 'tag'), col(R, 'date'); A = np.column_stack([col(R, c) for c in cols + [x, 'y']]).astype(float)
     for q in set(t): A[t == q] -= A[t == q].mean(0)
     B = A[:, :-2]; rx, ry = (A[:, j] - B @ np.linalg.lstsq(B, A[:, j], rcond=None)[0] for j in (-2, -1))
+    if len(R) - len(set(t)) <= B.shape[1]: return dict(dives=len(R), dates=len(set(d)), slope=np.nan)       # too few dives: the known values fit them exactly
     D = sorted(set(d)); s = np.array([(rx * ry)[d == q].sum() for q in D]); n = len(D)
     if n <= 16: F = 1 - 2 * ((np.arange(2 ** n)[:, None] >> np.arange(n)) & 1)
     else: F = np.random.default_rng(seed).choice([-1, 1], (100000, n))
@@ -120,7 +121,9 @@ if __name__ == '__main__':
             print(n, 'dives', len(R), 'dates', len({r['date'] for r in R}), 'tags', len(T), ' '.join(T))
     if mode == 'dev':
         R = rows(place, S, 'dev'); show('leave one date out', gain(R, lodo(R, BASE), lodo(R, BASE + ['d_beat']))); show('within whale', within(R))
-        json.dump({'base': fit(R, BASE).tolist(), 'beat': fit(R, BASE + ['d_beat']).tolist()}, open(os.path.join(HERE, 'model.json'), 'w'), indent=1)
+        M = json.load(open(os.path.join(HERE, 'model.json')))
+        for k, c in (('base', BASE), ('beat', BASE + ['d_beat'])):
+            b = fit(R, c); print(k, 'refit', b.tolist(), 'largest difference from model.json %.1g' % np.abs(b - np.array(M[k])).max())
     if mode == 'score':
         M = json.load(open(os.path.join(HERE, 'model.json'))); b0, b1 = np.array(M['base']), np.array(M['beat'])
         for n in SIDES[1:] + SEAS:
