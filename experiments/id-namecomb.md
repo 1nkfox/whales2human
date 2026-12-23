@@ -51,5 +51,9 @@ Run [nameref](id-nameref.md) first with the same S07 audio and #2144
 anchors. The third argument is the checked original decisions table.
 
 ```bash
-python3 -IB experiments/id_namecomb.py ../inputs ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv experiments/id-nameref-decisions.csv
+set -eo pipefail
+tmp=$(mktemp -d)
+curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv" -o "$tmp/anchors.csv"
+python3 -IB experiments/id_namecomb.py ../inputs "$tmp/anchors.csv" experiments/id-nameref-decisions.csv
+git diff --exit-code -- experiments/id-namecomb-*.csv
 ```
