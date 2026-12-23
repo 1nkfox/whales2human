@@ -24,3 +24,14 @@ for exact equality or absolute zero-lag Pearson correlation >=.99.
 Report maximum absolute correlation. Such flags could arise from
 shared input or electronics. Their absence cannot establish independent
 sources. This local review only tests signal consistency.
+
+## Diagnostic after raw flags only
+
+Two dates have raw correlation >=.99 among channels 2, 3 and 4.
+Check all dates and all channel pairs after the same 2–7.5 kHz filter
+and separately below 1 kHz using a fourth-order zero-phase Butterworth
+low-pass. Report zero-lag correlations and maximum absolute Pearson
+correlation over +/-8 samples in the working band using common-trimmed
+overlaps. A raw-only flag can reflect low-frequency common sound.
+Keep all dates and scores unchanged. These correlations cannot
+distinguish electronics from acoustic coupling.
