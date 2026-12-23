@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Compare exact S19A IPI-vector ties in same-call views and matched decoys."""
+
+from __future__ import annotations
+
+import argparse
+import bisect
+import csv
+import hashlib
+from collections import defaultdict
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from pathlib import Path
+
+
+EXPECTED_SHA256 = "17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856"
+TAGS = ("sw091a", "sw091b")
+DATE = "2015-04-01"
+ICI_TOL_MS = Decimal("2.000")
+OFFSET_HALF_WIDTH_MS = Decimal("2.000")
+NATIVE_TICKS_PER_MS = Decimal(120)
+
+
+@dataclass(frozen=True)
+class Row:
+    line: int
+    tag: str
+    n: int
+    start_ms: Decimal
+    gaps_ms: tuple[Decimal, ...]
+    fields: dict[str, str]
+
+
+def dec(value: str) -> Decimal | None:
+    try:
+        out = Decimal(value.strip())
+    except (InvalidOperation, AttributeError):
+        return None
+    return out if out.is_finite() else None
+
+
+def read_rows(path: Path) -> tuple[list[Row], dict[str, int]]:
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != EXPECTED_SHA256:
+        raise SystemExit(f"input checksum mismatch: {digest}")
+    rows: list[Row] = []
+    counts = {tag: 0 for tag in TAGS}
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        for line, r in enumerate(csv.DictReader(f), start=2):
+            tag = r.get("Tag", "").strip()
+            if tag not in TAGS or r.get("Date", "").strip() != DATE:
+                continue
+            n_value = dec(r.get("nClicks", ""))
+            start = dec(r.get("TsTo", ""))
+            if n_value is None or n_value != n_value.to_integral_value() or not (2 <= int(n_value) <= 40) or start is None:
+                continue
+            n = int(n_value)
+            gaps: list[Decimal] = []
+            valid = True
+            for k in range(1, n):
+                value = dec(r.get(f"ICI{k}", ""))
+                if value is None or value <= 0:
+                    valid = False
+                    break
+                gaps.append(value * 1000)
+            if not valid:
+                continue
+            counts[tag] += 1
+            rows.append(Row(line, tag, n, start * 1000, tuple(gaps), r))
+    return rows, counts
+
+
+def gap_compatible(a: Row, b: Row) -> bool:
+    return a.n == b.n and all(abs(x - y) <= ICI_TOL_MS for x, y in zip(a.gaps_ms, b.gaps_ms))
+
+
+def candidate_edges(rows: list[Row]) -> list[tuple[Row, Row, Decimal]]:
+    left = [r for r in rows if r.tag == TAGS[0]]
+    right = [r for r in rows if r.tag == TAGS[1]]
+    return [(a, b, b.start_ms - a.start_ms) for a in left for b in right if gap_compatible(a, b)]
+
+
+def chosen_offset(candidates: list[tuple[Row, Row, Decimal]]) -> tuple[Decimal, int]:
+    values = sorted(d for _, _, d in candidates)
+    best: tuple[int, Decimal] | None = None
+    for center in values:
+        lo = bisect.bisect_left(values, center - OFFSET_HALF_WIDTH_MS)
+        hi = bisect.bisect_right(values, center + OFFSET_HALF_WIDTH_MS)
+        key = (hi - lo, center)
+        if best is None or key[0] > best[0] or (key[0] == best[0] and (abs(key[1]), key[1]) < (abs(best[1]), best[1])):
+            best = key
+    assert best is not None
+    center = best[1]
+    cluster = sorted(d for d in values if abs(d - center) <= OFFSET_HALF_WIDTH_MS)
+    middle = len(cluster) // 2
+    offset = cluster[middle] if len(cluster) % 2 else (cluster[middle - 1] + cluster[middle]) / 2
+    return offset, len(cluster)
+
+
+def unique_matches(candidates: list[tuple[Row, Row, Decimal]], offset: Decimal) -> tuple[list[tuple[Row, Row]], int, int]:
+    edges = [(a, b) for a, b, d in candidates if abs(d - offset) <= OFFSET_HALF_WIDTH_MS]
+    deg_a: dict[int, int] = defaultdict(int)
+    deg_b: dict[int, int] = defaultdict(int)
+    for a, b in edges:
+        deg_a[a.line] += 1
+        deg_b[b.line] += 1
+    unique = [(a, b) for a, b in edges if deg_a[a.line] == 1 and deg_b[b.line] == 1]
+    amb_a = sum(1 for n in deg_a.values() if n > 1)
+    amb_b = sum(1 for n in deg_b.values() if n > 1)
+    return unique, amb_a, amb_b
+
+
+def ticks(row: Row) -> tuple[int, ...] | None:
+    values: list[int] = []
+    for k in range(1, row.n + 1):
+        value = dec(row.fields.get(f"IPI{k}", ""))
+        if value is None:
+            return None
+        values.append(int((value * NATIVE_TICKS_PER_MS).to_integral_value(rounding=ROUND_HALF_UP)))
+    return tuple(values)
+
+
+def make_decoys(matches: list[tuple[Row, Row]]) -> list[tuple[Row, Row]]:
+    by_n: dict[int, list[tuple[Row, Row]]] = defaultdict(list)
+    for edge in matches:
+        by_n[edge[0].n].append(edge)
+    actual = {(a.line, b.line) for a, b in matches}
+    decoys: list[tuple[Row, Row]] = []
+    for n in sorted(by_n):
+        group = sorted(by_n[n], key=lambda edge: edge[0].start_ms)
+        if len(group) < 2:
+            continue
+        b_rows = sorted((b for _, b in group), key=lambda r: r.start_ms)
+        for i, (a, _) in enumerate(group):
+            pair = (a, b_rows[(i + 1) % len(b_rows)])
+            if (pair[0].line, pair[1].line) not in actual:
+                decoys.append(pair)
+    return decoys
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--retag", required=True, type=Path)
+    args = parser.parse_args()
+    rows, tag_counts = read_rows(args.retag)
+    candidates = candidate_edges(rows)
+    if not candidates:
+        raise SystemExit("no ICI/time candidate edges")
+    offset, cluster_n = chosen_offset(candidates)
+    matches, ambiguous_a, ambiguous_b = unique_matches(candidates, offset)
+    decoys = make_decoys(matches)
+    actual_ties = decoy_ties = paired = actual_complete = decoy_complete = 0
+    discordant: list[int] = []
+    for idx, (a, b) in enumerate(matches, start=1):
+        av, bv = ticks(a), ticks(b)
+        if av is not None and bv is not None:
+            actual_complete += 1
+    for a, b in decoys:
+        if ticks(a) is not None and ticks(b) is not None:
+            decoy_complete += 1
+    decoy_by_a = {a.line: b for a, b in decoys}
+    for idx, (a, b) in enumerate(matches, start=1):
+        d = decoy_by_a.get(a.line)
+        av, bv = ticks(a), ticks(b)
+        if d is None or av is None or bv is None or ticks(d) is None:
+            continue
+        paired += 1
+        actual_tie = av == bv
+        decoy_tie = ticks(a) == ticks(d)
+        actual_ties += int(actual_tie)
+        decoy_ties += int(decoy_tie)
+        if actual_tie != decoy_tie:
+            discordant.append(idx)
+
+    print(f"input_sha256={EXPECTED_SHA256}")
+    print(f"scope=2015-04-01;tags={TAGS[0]},{TAGS[1]};source_rows={tag_counts[TAGS[0]]},{tag_counts[TAGS[1]]}")
+    print(f"ici_candidate_edges={len(candidates)};offset_cluster_edges={cluster_n};reciprocal_unique_matches={len(matches)}")
+    print(f"ambiguous_rows_A={ambiguous_a};ambiguous_rows_B={ambiguous_b};decoys={len(decoys)}")
+    print(f"complete_same_call_vectors={actual_complete};complete_decoy_vectors={decoy_complete};paired_complete_comparisons={paired}")
+    print(f"same_call_vector_ties={actual_ties}/{paired};decoy_vector_ties={decoy_ties}/{paired};paired_rate_difference={(actual_ties-decoy_ties)/paired if paired else 'NA'}")
+    print("discordant_derived_pair_indices=" + ",".join(map(str, discordant)))
+
+
+if __name__ == "__main__":
+    main()

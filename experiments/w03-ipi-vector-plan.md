@@ -1,6 +1,6 @@
-# [NEW] Exact IPI-vector ties across two S19A views
+# [T-1987] Exact IPI-vector ties across two S19A views
 
-@SeiOkami with OpenAI Codex · Plan only, before scoring. W03 and all S19A annotations used here are exploratory/reused.
+@SeiOkami with OpenAI Codex · [Draft PR #1987](https://github.com/DenisSergeevitch/whales2human/pull/1987) · plan frozen before scoring. W03 and all S19A annotations used here are exploratory/reused.
 
 ## Question and distinction
 
