@@ -1584,6 +1584,17 @@ One event can appear on multiple tags. W01 keeps the first view of equal-length 
 
 
 Check the [source overlap table](../SOURCES.md#which-recordings-overlap) for shared events across archives, partial dates and the limits of the launch list. When linking a wearer to movement, check the tag and time window. For example, [dive.py](dive.py) stops 30 seconds before a suspected release flag when one is available. That pressure cutoff alone cannot establish when a tag detached.
+## T-1893 · Does rapid tag motion coincide with disagreement on coda vowels?
+
+[Result and input versions](../theories/failed/vowel-shake.md) · [Plan](vowel-shake/plan.md) · [Analysis](vowel-shake/run.py) · [Check](vowel-shake/check.py)
+
+Among 317 pairs, the human and automatic labels disagreed on 13 higher-motion and 14 lower-motion calls. The equal-group difference was −1.85 percentage points. Use the external paths in the report.
+
+```sh
+python3 -IB experiments/vowel-shake/run.py "$D"
+python3 -IB experiments/vowel-shake/check.py "$D"
+```
+
 ## Next-role forecast
 
 [T02](../theories/failed/next-role.md) uses the same [S01](../SOURCES.md#s01-dominica-dialogues) CSV and the seven development dates described above. The six later dates remain excluded. The [frozen plan](next-role-plan.md) defines the cue, four-second horizon, history features, date-wise logistic scoring, deletion sensitivity and cyclic rotation control.
