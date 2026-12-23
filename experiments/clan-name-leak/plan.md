@@ -98,3 +98,8 @@ python3 -I experiments/clan-name-leak/check.py "$D/S02/pacific_coda_data.csv" --
 ```
 
 Python 3.12 with NumPy 2.5. The table is not in this repository.
+
+## Added after the score, 23 December 2026
+
+- The plan says 191 days. The table holds 194 days with a name. Three of them have no number of clicks with three calls, so they are never scored. Nothing in the program changed.
+- [after.py](after.py) holds the checks chosen after the score: `python3 -I experiments/clan-name-leak/after.py "$D/S02/pacific_coda_data.csv"`, about six minutes. [Output](after-output.txt).
