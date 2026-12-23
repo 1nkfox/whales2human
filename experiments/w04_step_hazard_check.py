@@ -24,14 +24,23 @@ def load(p):
                 continue
             try:
                 n = int(r["nClicks"])
-                gaps = [Fraction(r[f"ICI{i}"]) for i in range(1, n)]
                 t0 = Fraction(r["TsTo"])
             except (ValueError, KeyError, ZeroDivisionError):
                 continue
-            if n < 1 or len(gaps) != n-1 or any(x <= 0 for x in gaps):
+            if n < 1:
                 continue
             times = [t0]
-            for gap in gaps:
+            gaps = []
+            for i in range(1, n):
+                try:
+                    gap = Fraction(r[f"ICI{i}"])
+                except (ValueError, KeyError, ZeroDivisionError):
+                    gaps.append(None)
+                    break
+                if gap <= 0:
+                    gaps.append(None)
+                    break
+                gaps.append(gap)
                 times.append(times[-1] + gap)
             by_rec[rec].append((line, n, gaps, times))
     return by_rec
@@ -47,6 +56,9 @@ def tally(groups):
             f[0] += 1
             if n < 4:
                 f[1] += 1
+                continue
+            if len(gaps) < 3 or any(x is None for x in gaps[:3]):
+                f[2] += 1
                 continue
             a, b, c = gaps[:3]
             if a < Fraction(220, 1000) or b < Fraction(220, 1000) or c < Fraction(15, 1000) or c >= Fraction(160, 1000):

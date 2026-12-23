@@ -24,13 +24,22 @@ def load(path):
             try:
                 n = int(r["nClicks"])
                 onset = Decimal(r["TsTo"])
-                gaps = [Decimal(r[f"ICI{i}"]) for i in range(1, n)]
             except (ValueError, InvalidOperation, KeyError):
                 continue
-            if n < 1 or len(gaps) != n-1 or any(x <= 0 for x in gaps):
+            if n < 1 or not onset.is_finite():
                 continue
             marks = [onset]
-            for gap in gaps:
+            gaps = []
+            for i in range(1, n):
+                try:
+                    gap = Decimal(r[f"ICI{i}"])
+                except (InvalidOperation, KeyError):
+                    gaps.append(None)
+                    break
+                if not gap.is_finite() or gap <= 0:
+                    gaps.append(None)
+                    break
+                gaps.append(gap)
                 marks.append(marks[-1] + gap)
             rows.append({"line":line,"rec":rec,"day":TAGS[rec[:6]],"n":n,"gaps":gaps,"marks":marks})
     return rows
@@ -48,6 +57,9 @@ def screen(rows):
         f[0] += 1
         if n < 4:
             f[1] += 1
+            continue
+        if len(r["gaps"]) < 3 or any(x is None for x in r["gaps"][:3]):
+            f[2] += 1
             continue
         a, b, c = r["gaps"][:3]
         if a < Decimal("0.220") or b < Decimal("0.220") or not Decimal("0.015") <= c < Decimal("0.160"):
