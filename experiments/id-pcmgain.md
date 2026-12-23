@@ -29,11 +29,11 @@ or compressed copies. No inference about individual animals follows.
 
 ## Local replay
 
-Use S07 WAVs 1–362 in ../inputs/S07, [reference runs](../../research-id-pcmchallenge/experiments/id-pcmchallenge-runs.csv)
-from 557c2bbce and id-pooledlag-features.csv in this checkout.
+Use S07 WAVs 1–362 in ../inputs/S07, [reference runs](id-pcmleak-runs.csv)
+from the included extraction and id-pooledlag-features.csv in this checkout.
 Python 3.11 with NumPy 2.3.5.
 
 ```sh
-python -IB experiments/id_pcmgain.py ../inputs ../research-id-pcmchallenge/experiments/id-pcmchallenge-runs.csv | cmp - experiments/id-pcmgain-results.txt
+python -IB experiments/id_pcmgain.py ../inputs experiments/id-pcmleak-runs.csv | cmp - experiments/id-pcmgain-results.txt
 git diff --exit-code -- 'experiments/id-pcmgain-*.csv'
 ```

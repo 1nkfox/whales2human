@@ -41,6 +41,8 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [Lowering the threshold to 64 samples](id-pcmshort.md) finds no further nonconstant exact copies. This does not exclude processed copies.
 
+[Signed gain screening](id-pcmgain.md) recovers all 109 long exact overlaps and adds no new pairs. Searches can miss transformed copies without a matching sign pattern.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.
