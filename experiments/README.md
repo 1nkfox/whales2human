@@ -42554,6 +42554,11 @@ instead of indexing by clock offset and testing the gap.
 ## T-737 wearer-onset boundary and assignment audit
 
 [Results and exact replay](wearer-onset-direction/README.md) · [Plan](wearer-onset-direction/plan.md) · [#1715](https://github.com/DenisSergeevitch/whales2human/pull/1715). Uses the two pinned T-737 tables. Run the standard-library scorer with Python 3.11+. Expect 930 eligible starts, lag hazard multiplier 3.03880865, lead 1.95293173 and ratio 1.55602400.
+
+### Opening speedup before the last gap
+
+Replay the [T02 final-gap timing audit](final-gap-bend/results.md) on the pinned [S19A table](../SOURCES.md#s19a-retagged-deployment). Run `python -I experiments/final-gap-bend/audit.py "$S19A"` and `python -I experiments/final-gap-bend/check.py "$S19A"`. Expect 175 retained pairs and `leads 0.010 False 5 3 4` for the unstretched comparison. [#1738](https://github.com/DenisSergeevitch/whales2human/pull/1738).
+
 ## Last minute new pair
 
 [Result](../theories/failed/last-minute-new-pair.md) · [Plan](last-minute-new-pair/plan.md) · [Expected output](last-minute-new-pair/output.txt).
