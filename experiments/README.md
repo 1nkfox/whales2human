@@ -42997,3 +42997,40 @@ python3 -I experiments/spread_challenge.py "$D" "$D/main"
 Expect slope +0.716 ms and positive grid examples for all four
 targets at 1450 m/s. The search stops at the first positive row.
 
+## Four buoy rebound
+
+[T02 #608](../theories/current/arrival-rebound.md) · [plan](arrival-rebound-plan.md)
+· [geometry](arrival-rebound-geometry.md) · [post hoc checks](arrival-rebound-audit.md).
+Use [S09](../SOURCES.md#s09-whalesonic), Python 3.14.0 and curl.
+Run from the project root. The [fetcher](arrival_fetch.py) reads
+ranges from ETH or uses the four full HDF5 files if already placed
+in D. Allow at least 1 GB of temporary space for the range method.
+The [manifest](arrival-rebound.sha256) covers decoded little-endian
+float32 audio and float64 relative tracks in C order without NPY headers.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 h5py==3.16.0 soundfile==0.14.0
+"$P" -I experiments/arrival_fetch.py "$D"
+"$P" -I experiments/arrival_rebound.py "$D"
+"$P" -I experiments/arrival_recount.py "$D"
+"$P" -I experiments/arrival_slack.py "$D"
+"$P" -I experiments/arrival_bounds.py "$D"
+"$P" -I experiments/arrival_bounds.py "$D" --coarse
+```
+
+No manual pulse selection. Expect six forecasts, four returns, no
+adjustments. The independent recount shares the detector and gives
+28/29, 0/1 and 1/1 fourth-channel hits on the three contributing
+dates. Trial lines list date, Rec-B sample, previous and final leads,
+median, target and adjustment in 10 µs ticks, then four absolute
+errors in ms and strict and separation flags. Verification lines
+give sample, fourth offset, projected sample, hit, early hit, best
+RMS delay residual in ms and numbers of accepted solver starts at
+the observed and displaced delays. The last two scripts replay
+the sole strict pair. Expect current-click upper bounds near
+−254, −315 and −360 ms, with both signs possible for the return.
+The coarse check gives +4, −26 and −34 ms.
+
