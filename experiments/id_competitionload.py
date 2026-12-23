@@ -37,7 +37,7 @@ n,component = connected_components(adj,directed=False)
 block = np.array([clip[component==c].min() for c in component])
 assert all(len(set(day[block==b]))==1 for b in set(block))
 # #2141 weighted verifier with raw maxima exposed for historical calibration.
-def predict(train,q,gallery):
+def predict(train,q,gallery,*,moments_only=False,moments=None,total=None):
     z,t,a,b = x[train],day[train],y[train],block[train]
     i,j = np.triu_indices(len(z),1)
     keep = t[i]!=t[j]
@@ -59,6 +59,13 @@ def predict(train,q,gallery):
     mu = np.average(d,axis=0,weights=w)
     sd = np.sqrt(np.average((d-mu)**2,axis=0,weights=w))
     sd[np.ptp(d,axis=0)==0] = 1
+    if moments_only:
+        return mu,sd
+    if moments is not None:
+        mu,sd = moments
+    if total is not None:
+        w *= total/len(z)
+        assert np.isclose(w.sum(),total)
     model = LogisticRegression(solver='lbfgs',C=1,max_iter=2000,tol=1e-9)
     model.fit((d-mu)/sd,same,sample_weight=w)
     z,t,a,b = x[gallery],day[gallery],y[gallery],block[gallery]

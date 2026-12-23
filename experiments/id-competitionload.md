@@ -94,3 +94,5 @@ python3 -IB experiments/id_competitionload.py ../inputs | cmp - experiments/id-c
 python3 -IB experiments/id_competitionload_check.py ../inputs | cmp - experiments/id-competitionload-check.txt
 git diff --exit-code -- 'experiments/id-competitionload-*.csv'
 ```
+
+See the [post hoc scale and training mass diagnostic](id-competitionload-scale.md).
