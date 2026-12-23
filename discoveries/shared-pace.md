@@ -40,7 +40,7 @@ All of this came after the scores. [Output](../experiments/adeon/pace-after.txt)
 
 - **Similar size.** [Tested](#is-it-size) under a plan of its own. Measured length does not explain all of it. Errors in that measure leave some room.
 - **The same food.** At Blake Escarpment whales within 75 m of depth of each other are most alike, +0.58 in 2018-2020 and +0.57 in 2017-2018. More than 200 m apart in depth it is +0.34 and +0.28. The usual pace at each depth is taken out. Size alone would not do this, unless whales of one size also keep to one depth.
-- **Listening.** Neighbours of the same moment tell a little more than whales heard 1 to 24 hours before (weight 0.37 and 0.31, both above 0). But whales did [not follow a neighbour's change of pace](../theories/failed/neighbour-clicks.md) when we tested it, though that test was blunt.
+- **Listening.** Neighbours of the same moment tell a little more than whales heard 1 to 24 hours before (weight 0.37 and 0.31, both above 0). But within a recording their slow changes of pace [do not go together](../theories/failed/neighbour-clicks.md), r +0.002 (-0.015 to 0.018), and a weak coupling would have shown there. So they share a level and do not follow each other from minute to minute.
 
 Food and listening are not separated yet.
 
