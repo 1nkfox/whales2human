@@ -2,6 +2,8 @@
 
 Run from the root of a clone with **Python 3.11 or newer**. We used Python 3.12.4. Keep source material outside the checkout. The commands below use the original researchers' files or small summaries of our own decisions. The [source ledger](../SOURCES.md) identifies which is which.
 
+
+See the [brief reply replay](../theories/current/backchannel.md#coverage-and-replay) for S01 prefix and complete-series checks.
 ## Mirror-rhythm reply
 
 [T-1775 failed prediction](../theories/failed/mirror-rhythm.md) ·
@@ -757,6 +759,8 @@ interpretation audit, not a held-out test or biological replication. See the
 [T-1609 · Calls and wind](wind/README.md)
 
 [T-1607 · The last call of an exchange](last-word/README.md)
+
+[T-1832 · Type-change turn point](coda-boundary/README.md)
 
 [T-1605 · Wear in common calls](worn-words/README.md)
 
@@ -2857,6 +2861,18 @@ All 21 test labels were slow, so all 20 shifts tied. This 2016 date has
 now been scored. A separate calculation used pairwise chord lengths
 to check all 157 paths and augmented least squares to check all three
 additional forecast tables. The values agreed to six decimal places.
+
+## Retagged Dominica ending reproduction
+
+[T-78](../discoveries/closing-retagged.md) applies the original W01 rule to the [Assayag et al. retagged table](../SOURCES.md#s19a-retagged-deployment). The replay imports the launch opening rule, checks the pinned CSV hash and otherwise uses only the Python standard library.
+
+```sh
+python3.11 -I experiments/retagged_closing.py \
+  "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" \
+  --csv experiments/retagged-closing-cases.csv --details
+```
+
+Expect **65/70 raw forecasts** and **49/51 matched versus 31.1667 expected**, verdict **reproduces**. The manifest contains every outcome, ordered control and exact expectation. The [plan](retagged-closing-plan.md) predates suffix scoring; this is same-encounter annotation reproduction, not a new population.
 
 ## Sixth click
 
