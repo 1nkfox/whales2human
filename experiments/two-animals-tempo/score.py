@@ -114,6 +114,7 @@ def read(path: str, src: str) -> list[dict]:
                 "t": t,
                 "gaps": gaps,
                 "focal": focal,
+                "type": (r.get("guy_coda_type") or "").strip(),
                 "kind": (n, tuple(g > 1.5 * med for g in gaps)),
                 "tempo": math.log(sum(gaps) / len(gaps)),
                 "ipi": statistics.median(ipi) if len(ipi) >= 3 else math.nan,
@@ -497,7 +498,7 @@ def report(
         out = [(v.sum() - x) / (len(v) - 1) for x in v] if len(v) > 1 else [math.nan]
         equal = (d * a.codas).sum() / max(a.codas.sum(), 1)
         print(
-            f"   {a.name:9s} {len(v):3d} {int(a.codas[a.counts].sum()):6d} {a.npairs:8d}   {o['value']:+.4f}  "
+            f"   {a.name:9s} {len(v):3d} {int(a.codas[a.counts].sum()):6d} {int(((a.C < 0) & a.counts[a.pair_day]).sum()):8d}   {o['value']:+.4f}  "
             f"[{o['lo']:+.4f}, {o['hi']:+.4f}]  {o['p']:.4f}  {o['null']:+.4f}  {int((v > 0).sum()):2d}/{len(v):<2d}   "
             f"[{min(out):+.4f}, {max(out):+.4f}]  {equal:+.4f}     "
             f"{d[a.codas > 0].mean():+.4f} ({int((a.codas > 0).sum())})"

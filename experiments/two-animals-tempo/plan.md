@@ -138,3 +138,14 @@ Rules the text above left open, settled while writing the program. No arm had be
 13. **A control added.** In worlds with no link, 10% of codas are credited to another voice of their exchange. 10% is about the ceiling that
     [T-1232](../../theories/current/wrong-labels.md) derives from overlaps. This gives `ALL` +.012 and `OVERLAP` +.007 on average, and `SIZE` −.002.
 14. **Printed beside each step:** its mean under the rotation, as the review of #1866 asked.
+
+## Found after the score, 23 December 2026
+
+15. **Ties.** Pulse intervals lie on a grid of 1/120 ms, so a range of exactly 0.15 ms (30 codas) and a difference of exactly 0.3 ms (76 pairs) occur.
+    The text says "≤" and "≥" and does not say how a program should treat such a tie. The scorer compares binary numbers, where a tie can fall either way:
+    `SIZE` +0.0657 on 236 codas. With every tie passing it is +0.0625 on 241 codas, with every tie failing +0.0657 on 224. The recount found this.
+16. **Median of an even number of gaps.** The kind uses "the coda's median gap". Scorer and recount both take the mean of the two middle gaps, as T-1866 does.
+    The text does not say so, and the choice matters: see the [result page](../../theories/current/two-animals-tempo.md#trying-to-break-it).
+17. **Near pairs in the output.** The first output counted near pairs on all dates beside codas of the dates that count. The column now counts the dates that count.
+    The earlier figures for `SIZE` in note 11 (532 near pairs) are of all nine dates. No step, range or p changed.
+18. **Echo pairs.** The output prints 6, pairs under two labels. With pairs under one label there are 7.

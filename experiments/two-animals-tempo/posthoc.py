@@ -3,9 +3,15 @@
 python3 -I posthoc.py S19A.csv
 """
 
+import statistics
 import sys
+from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
+
+# -I leaves the script folder off the path
+sys.path.insert(0, str(Path(__file__).parent))
 import score
 
 MIN_OVERLAPS = (2, 3, 5, 10)
@@ -67,7 +73,46 @@ def main(s19a: str) -> None:
     )
 
 
+def centre(rows: list[dict], kind) -> score.Corpus:
+    """The same codas with tempo centred within another grouping."""
+    groups = defaultdict(list)
+    for r in rows:
+        groups[kind(r)].append(r["tempo"])
+    return score.Corpus(
+        [dict(r, z=r["tempo"] - statistics.fmean(groups[kind(r)])) for r in rows]
+    )
+
+
+def long_gaps(middle) -> object:
+    """Kind as in the plan, with another middle value for an even number of gaps."""
+    return lambda r: (
+        len(r["gaps"]),
+        tuple(g > 1.5 * middle(r["gaps"]) for g in r["gaps"]),
+    )
+
+
+def groupings(s19a: str) -> None:
+    rows = score.read(s19a, "S19A")
+    rng = np.random.default_rng(score.SEED)
+    print("\n4. The step when tempo is centred within another grouping of codas.")
+    for title, kind in (
+        (
+            "long gaps by the median, mean of the two middle gaps (the plan)",
+            long_gaps(statistics.median),
+        ),
+        ("long gaps by the lower middle gap", long_gaps(statistics.median_low)),
+        ("long gaps by the upper middle gap", long_gaps(statistics.median_high)),
+        ("coda type given in the table, guy_coda_type", lambda r: r["type"]),
+        ("number of clicks", lambda r: len(r["gaps"])),
+        ("none, raw tempo", lambda r: 0),
+    ):
+        corpus = centre(rows, kind)
+        print(f"\n   {title}: {len({kind(r) for r in rows})} groups")
+        score.report(corpus, score.DECIDING, rng, 15.0, 0.0)
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     main(sys.argv[1])
+    groupings(sys.argv[1])
