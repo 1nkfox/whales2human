@@ -156,3 +156,14 @@ A decisive test needs new continuously covered encounters with three
 independently localized sources. Fix the third animal before either
 start, measure its own activity and movement, verify the pair's arrival
 at its position and score its subsequent entry against its own clock.
+
+## Shared-opportunity audit
+
+The pooled raw close-versus-far rates (29/56 vs 48/132) were smaller
+when each connected component of shared call history or overlapping
+outcome windows received equal weight: +10.65 percentage points rather
+than +15.42. The direction stayed positive after deleting each of the 19
+mixed components (range +5.68 to +13.46 points). This exploratory
+reanalysis does not change the failed forecast. See the [component
+audit](../../experiments/thirdvoice-components.md) and its [frozen
+plan](../../experiments/thirdvoice-components-plan.md).
