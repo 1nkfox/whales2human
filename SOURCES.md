@@ -1828,6 +1828,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-22 | @aklto · [#1939](https://github.com/DenisSergeevitch/whales2human/pull/1939) | [Next buzz](theories/current/next-buzz.md) | Reuse [S590Z](#s590z-dominica-feeding-buzzes) (Zaffina et al., DSWP and Project CETI) `dswp/buzz_events.csv` and `ceti2024/buzz_features.csv` at release `8ae26d8`, same digests as the S590Z entry. Use within-release whale, tag, dive and order keys, buzz start and end, duration, ramp-up, median and peak click rate, depth, vertical speeds, `time_to_next_buzz_s` (read as start-to-start; not defined in the files read, and the result also holds if it is end-to-start) and, post hoc only, post-buzz pause and 3-D speed. Derive waits to the next buzz, previous waits and elapsed time. Fit on DSWP, score on CETI 2024. Consulted the release's CETI column mapping and pipeline notes. No rows redistributed; per-tag error summaries only. |
 | 2026-12-23 | @lebedevilya · [#1866](https://github.com/DenisSergeevitch/whales2human/pull/1866) | [T-1866 · Episode vs moment tempo agreement](theories/current/tempo-agreement-scale.md) | Reuse [S01](#s01-dominica-dialogues) (`sperm-whale-dialogues.csv`, SHA-256 `1856c8bf...`, 3,774 kept calls; 3,428 kept calls after cross-tag deduplication) and [S19A](#s19a-retagged-deployment) (`dswp-2014-2016-retagged-maor-2025.csv`, SHA-256 `17b37605...`, 3,189 kept calls) for four-scale tempo agreement and within-episode circular-shift checks. No external data redistributed. |
 | 2026-12-22 | @Danikanik · [#1930](https://github.com/DenisSergeevitch/whales2human/pull/1930) | [Strangers](theories/current/strangers.md) | Reuse Marques et al. [S429C](#s429c-click-times-of-tagged-sperm-whales) (link only): 50 tags alone on their date, and the pairs of T-1351 once more. Pressure of 13 tags of [S06](#s06-depth-and-posture) for T-1546. Only shares and means are published. |
+| 2026-12-23 | @loglapa · [#2014](https://github.com/DenisSergeevitch/whales2human/pull/2014) | [T-2014 · Pitch after a turn](theories/failed/paired-response.md) | Reused [#436](theories/failed/paired-swing.md) inputs, [S19A](#s19a-retagged-deployment) for five pairs’ links and preceding credits and [S06 v2](#s06-depth-and-posture) for eight depth and pitch series. [S2014A](#s2014a-repository-inventory) for the [public audio search](experiments/paired-response-archive.md). |
 
 For a new entry use the date, owner, linked PR number, experiment ID, linked source IDs and exact use. Record new inputs, reuse and corrected credit explicitly. For a change that uses no research source, state what changed and write “No new data or external material.” A proposal distinguishes planned sources from those already used.
 
@@ -7887,6 +7888,10 @@ channel prevents assigning each sequence to a caller.
 [T-506](theories/current/rhythm-return.md) checked coverage only on
 21 December 2026. No separate reuse terms identified. No transcripts
 or other content redistributed.
+
+## S2014A Repository inventory
+
+[Project CETI](https://github.com/Project-CETI) and [giacomobellezza/DeepEcho](https://github.com/giacomobellezza/DeepEcho), public GitHub trees checked 23 December 2026. [Pinned commits](experiments/paired-response-trees.txt) for the [paired response screen](experiments/paired-response-archive.md). Metadata counts only. No code or sounds redistributed. Repository terms vary and no additional audio permissions are assumed. See [S506E](#s506e-public-audio-examples) for Guy Gubnitsky and Project CETI’s audio examples and [S147C](#s147c-logger) for Vogt et al. on the logger.
 
 ## S506E Public audio examples
 
