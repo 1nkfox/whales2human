@@ -4,6 +4,7 @@ python -I experiments/dive_phase_session.py mtab.Rd Supplementary_data.Rdata
 """
 from __future__ import annotations
 import hashlib
+import importlib.util
 import sys
 import warnings
 from collections import Counter, defaultdict
@@ -11,7 +12,10 @@ from pathlib import Path
 
 import numpy as np
 import rdata
-import dive_phase as dp
+
+_spec = importlib.util.spec_from_file_location("dive_phase", Path(__file__).with_name("dive_phase.py"))
+dp = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(dp)
 
 PINS = ["966fe64865e55ed970cfd2e1cc54f271b9daa00dc8ae6b5764fcb9c5e06860bb",
         "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8"]
