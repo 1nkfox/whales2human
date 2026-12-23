@@ -58,9 +58,9 @@ accuracy or the real waiting time in unrecorded periods.
 ## Verification
 
 Starting with #2221 gallery membership, rebuild #2141 components
-from edges and read ties from [markambiguity](../../research-id-markambiguity/experiments/id-markambiguity.md).
-The reconstruction was frozen at 8194f327e before comparison with
-[markpotential](../../research-id-markpotential/experiments/id-markpotential.md).
+from edges and read ties from [markambiguity](https://github.com/alitsvin/whales2human/blob/4db5d7aeb0440b69c4128848975459fa7e67697f/experiments/id-markambiguity.md).
+The reconstruction was frozen at 70e7ba92d before comparison with
+[markpotential](id-markpotential.md).
 The 90 comparable states agree in dates, block counts, query counts,
 ordinary and robust support, and minimum historical additions.
 This is a forward replay on shared data. It supplies no independent
@@ -72,10 +72,10 @@ that the starting day supplies the missing support at close.
 Landmarks overlap and their missed counts must not be summed.
 
 Use Python 3.11 with sibling pcmfolds at cfe16459a, markambiguity
-at b5058e110 and markpotential at 281a7954e.
+at 4db5d7aeb and the included markpotential tables.
 
 ```sh
 PYTHON=python3 sh experiments/id-markfuture-run.sh | cmp - experiments/id-markfuture-results.txt
 git diff --exit-code -- 'experiments/id-markfuture-*.csv'
-python3 -IB experiments/id_markfuture_check.py ../research-id-markpotential/experiments/id-markpotential-cells.csv
+python3 -IB experiments/id_markfuture_check.py experiments/id-markpotential-cells.csv
 ```

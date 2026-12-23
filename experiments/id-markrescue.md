@@ -22,9 +22,9 @@ The original transitions involve 5560 and 5561, with 1+1+3 on
 Jan 23 or Feb 17 and 5R2 on Feb 3. Shortened series retain the
 catalogue type only for this diagnostic. There was no reclassification.
 
-[Window masking](../../research-id-markmask/experiments/id-markmask.md)
+[Window masking](https://github.com/DenisSergeevitch/whales2human/pull/2147)
 removed repeated cuts from pooled features. Here propagate excisions
-through the [#2144 clock](../../research-id-sharedmarks/experiments/id-sharedmarks.md)
+through the [#2144 clock](https://github.com/DenisSergeevitch/whales2human/pull/2144)
 and test all retained raw contexts before any scoring. Of 1,275 marks,
 38 share a cut. Among 1,237 remaining contexts, 409 intersect another
 labelled crop on that clock. Exact variable 16-sample blocks matched
@@ -36,19 +36,19 @@ The scan compares aligned 16-sample blocks in each context against
 every offset in all other mono files 1–362. It can miss overlaps under
 31 samples or constant runs, resampling and non-identical recordings
 of the same event. No match cannot establish independence. Strict
-eligibility also retains the [markatlas](../../research-id-markatlas/experiments/id-markatlas.md)
+eligibility also retains the [markatlas](id-markatlas.md)
 original singleton requirements on both PCM graphs, unshared marked
 windows, nonzero IDN and a unique optimum set. Neither an isolated
 crop nor the catalogue establishes a physical caller. This
-[marktypes](../../research-id-marktypes/experiments/id-marktypes.md)
+[marktypes](id-marktypes.md)
 follow-up is a support check only.
 
 ## Replay
 
 Python 3.11 and NumPy 2.3.5. Use ../inputs/S07 with original mono WAVs,
 ../inputs/id-pcmfolds-edges.csv from #2141 and
-../inputs/id-sharedmarks-anchors.csv from #2144. Sibling markambiguity
-and markatlas are at b5058e110 and e8ea30244. The program checks input
+../inputs/id-sharedmarks-anchors.csv from #2144. Use ../research-id-markambiguity
+at 4db5d7aeb and the included markatlas tables. The program checks input
 digests and the original 93-clip strict inventory.
 
 ```sh

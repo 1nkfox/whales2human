@@ -15,9 +15,9 @@ After all screens 5560/5561 share two dates and a common type on only one. 5560/
 
 ## Replay
 
-Python standard library with markatlas e8ea30244 and the #2144 anchors.
+Python standard library with [markatlas](id-markatlas.md) and the #2144 anchors.
 
 ```
-python3 -IB experiments/id_marktypes.py ../research-id-markatlas/experiments/id-markatlas-inventory.csv ../inputs/id-sharedmarks-anchors.csv | cmp - experiments/id-marktypes-results.txt
+python3 -IB experiments/id_marktypes.py experiments/id-markatlas-inventory.csv ../inputs/id-sharedmarks-anchors.csv | cmp - experiments/id-marktypes-results.txt
 git diff --exit-code -- experiments/id-marktypes-pairs.csv
 ```

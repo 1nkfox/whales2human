@@ -33,6 +33,10 @@ Deleting only the nonfinalist's own clips while refitting and keeping co-recorde
 
 [All ten label pairs](id-markatlas.md) lack a repeated shared type across dates after the full crop screens. [Taking one representative per unmixed block](id-markblocks.md) does not restore any pair. [Historical coverage bounds](id-markpotential.md) count the missing sessions under separate support requirements. They cannot establish future accuracy.
 
+[Allowing a type change between dates](id-marktypes.md) leaves no eligible comparisons after shared windows are removed. [Observed waiting times](id-markfuture.md) show that only three labels had queries after their reference history became robust to any one block loss. All three first usable returns occurred on February 3.
+
+[Removing the common pulse](id-markrescue.md) still leaves 61,331 shared waveform samples between clips 227 and 251. Each remaining pulse context appears in the other clip.
+
 ## Replay
 
 Place #2221 at commit 72e6cb5dc in ../research-id-runoff and its input tables in ../inputs. Use Python 3.11, NumPy 2.4.6, SciPy 1.17.1 and scikit-learn 1.7.2.
