@@ -2,6 +2,8 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
+2026-12-24 · @kviz781 · [#2466](https://github.com/DenisSergeevitch/whales2human/pull/2466) · No discovery changed and the progress bar is unchanged. [Spectral peak frequency and stability vs. coda tempo in 2023 Galápagos codas (`S03`)](theories/failed/s03-spectral-tempo-coupling.md): bounded null across 685 codas (19–22 dates) — `mean_pk1` vs `tempo` `−0.0851` (`p = .290`), `mismatchpct` vs `tempo` `+0.0347` (`p = .575`), `mean_pk2` vs `tempo` `−0.0077` (`p = .926`), `mean_pk1` vs `nClicks` `+0.0149` (`p = .784`, 11/11 dates). Independent pure-Python checker agreed to `2.776e-17`. Stage 2 coda structure only; no listener claim.
+
 *Reviewed 2026-12-23 in [#1926](https://github.com/DenisSergeevitch/whales2human/pull/1926). No discovery changed and the progress bar is unchanged. [Time or number of clicks in a hunt](theories/failed/click-budget.md): a strict budget of clicks is excluded, time alone not settled. No call between whales involved.*
 
 *Reviewed 2026-12-23 in [#1908](https://github.com/DenisSergeevitch/whales2human/pull/1908). No discovery changed and the progress bar is unchanged. [Searching clicks belly up](theories/failed/belly-up.md): a planned vote passed, but the effect belongs to being rolled over and not to belly up. Echolocation, no call between whales.*
