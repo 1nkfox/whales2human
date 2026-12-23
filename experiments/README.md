@@ -321,6 +321,10 @@ The three inputs are described in the program. `--check` joins 62 and 63 and fin
 development and held-out files. `--frozen` gives the split that was used. To mark anew, use the sheets before
 opening any of these files.
 
+## T02 · Onset cycle
+
+[Plan](cycle-surprise/plan.md) · [Replay](../theories/failed/cycle-surprise.md#replay). Expect 637 type cases, 22 matched cells and 630 returns.
+
 ## Click boundaries
 
 [Results](../theories/current/turns-boundaries.md) · [Plan and amendments](turns-boundaries-plan.md).
