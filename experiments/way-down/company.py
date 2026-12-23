@@ -18,6 +18,8 @@ with open(sys.argv[1]) as f:
     for x in r:
         if x[0][2:] == "106a" and float(x[1]) > 30625:  # the tag came off there
             continue
+        if x[4] not in ("1.0", "0.0"):  # sw133b has no roles
+            continue
         (own if x[4] == "1.0" else other)[x[0][2:].lstrip("0")].append((float(x[1]), x[3]))
 where, dives = collections.defaultdict(collections.Counter), []
 stretch = collections.defaultdict(set)

@@ -10,6 +10,7 @@ python3 -I $E/score.py S19A.csv S06 S06_NEW           # types by the way of the 
 python3 -I $E/check.py S19A.csv S06 S06_NEW           # second program, depth alone
 python3 -I $E/company.py S19A.csv S06 S06_NEW         # calls of others, dives alone and in company
 python3 -I $E/fast_opening.py S19A.csv S06 S06_NEW    # the fast start of W02 and the types
+python3 -I $E/opener.py S19A.csv S06 S06_NEW          # does 5R1 open exchanges
 python3 -I $E/steep.py S19A.csv S06 S06_NEW           # steep or gentle sinking
 python3 -I $E/figure.py S19A.csv S06 S06_NEW calls.png
 ```
