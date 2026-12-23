@@ -2,7 +2,7 @@
 
 Exploratory · @lwroo · [Replay plan](../../experiments/opening-contrast/plan.md)
 
-Knowing which of the first two gaps was longer helped reconstruct the last gap of a five-click coda across years. But the table got **worse at distinguishing calls within the same recording** on average. Its improvement on recording means more than paid for that loss. A recording can contain a distinctive mix of calls. This result identifies where the error fell, not why.
+For five-click codas, we estimated the log of the last gap. Splitting the table by which of the first two gaps was longer **reduced squared error on recording means but increased it on deviations from those means**. Overall error fell in both years. A recording can contain a distinctive mix of calls. This comparison scores the size of the errors, not how often the table ranks two calls correctly.
 
 ## Same calls, two scores
 
@@ -22,7 +22,7 @@ Dates have equal weight, then recordings within dates, then calls within recordi
 
 ## How much could a shuffle remove?
 
-The original test failed. The gains of **27.05% and 14.66%** fell below the 95th percentiles of 199 shuffles with refitting (29.06% and 16.47%). We did not pursue confirmation in a new archive. A secondary weighted linear model with log sum and absolute log ratio, adding order and its interactions with both, gave −4.64% and +7.29%. The table's gain is not a property of order alone.
+The original test failed. The gains of **27.05% and 14.66%** fell below the 95th percentiles of 199 shuffles with refitting (29.06% and 16.47%). We did not pursue confirmation in a new archive. With the same splits and weights, we also fitted least squares with an intercept, log sum and absolute log ratio. Adding the order sign and its interactions with both predictors gave gains of −4.64% and +7.29% against that linear baseline. The table's gain is not a property of order alone.
 
 Only the shorter-first versus longer-first label moves, within recording and cell. In 2019, 813 test calls could change label; in 2020, 1,202 could. A random shuffle changes only 14.03% and 19.10% of test weight in expectation. Many groups have just one label. Even where labels move, the group can retain its average prediction.
 
