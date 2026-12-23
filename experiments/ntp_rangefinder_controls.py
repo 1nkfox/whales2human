@@ -21,7 +21,7 @@ from statistics import mean, median
 import numpy as np
 from scipy.io import loadmat
 from scipy.signal import butter, hilbert, sosfiltfilt
-from scipy.stats import pearsonr, wilcoxon
+from scipy.stats import pearsonr, spearmanr, wilcoxon
 
 SHANE_SHA256 = "88f7651e170b5d067a11f1508b5aa2054669d64722a937ded53b099998f5918d"
 S01_SHA256 = "1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2"
@@ -588,9 +588,17 @@ def main():
                 da, db = ia[-1] - ia[0], ib[-1] - ib[0]
                 if 1.5 <= ma <= 8.0 and 1.5 <= mb <= 8.0 and abs(da) < 1.5 and abs(db) < 1.5:
                     xt_a.append(da); xt_b.append(db); xt_ma.append(ma); xt_mb.append(mb)
+    pr_med = pearsonr(xt_ma, xt_mb)
+    sr_med = spearmanr(xt_ma, xt_mb)
+    pr_dr = pearsonr(xt_a, xt_b)
+    sr_dr = spearmanr(xt_a, xt_b)
+    wa_dr = wilcoxon(xt_a)
+    wb_dr = wilcoxon(xt_b)
     print(f"\n=== 1C-2. FINITE IPI DRIFT & PR #85 CROSS-TAG CONTROL ===")
     print(f"  Single-tag finite Role-1 codas (n={len(w1_dr)}): med(IPI_last-IPI_first)={median(w1_dr):+.4f} ms (Wilcoxon p={wilcoxon(w1_dr).pvalue:.3g})")
-    print(f"  Cross-tag clean finite shared codas (n={len(xt_a)}): med IPI r={pearsonr(xt_ma, xt_mb)[0]:+.4f} (p={pearsonr(xt_ma, xt_mb)[1]:.2e}) | drift r={pearsonr(xt_a, xt_b)[0]:+.5f} (p={pearsonr(xt_a, xt_b)[1]:.4f})")
+    print(f"  Cross-tag clean finite shared codas (n={len(xt_a)}): med IPI Pearson r={pr_med.statistic:+.4f} (p={pr_med.pvalue:.2e}), Spearman rho={sr_med.statistic:+.4f} (p={sr_med.pvalue:.2e})")
+    print(f"  Coda-to-coda drift agreement (n={len(xt_a)}): Pearson r={pr_dr.statistic:+.5f} (p={pr_dr.pvalue:.4f}), Spearman rho={sr_dr.statistic:+.5f} (p={sr_dr.pvalue:.4f})")
+    print(f"  Shared average shift on same {len(xt_a)} codas: Tag A med={median(xt_a):+.4f} ms (mean {mean(xt_a):+.4f}, Wilcoxon p={wa_dr.pvalue:.4g}) | Tag B med={median(xt_b):+.4f} ms (mean {mean(xt_b):+.4f}, Wilcoxon p={wb_dr.pvalue:.4g})")
 
     # 1D. EXPLORATORY GLIDE-VS-STROKE CHECK (WITH DEDUP, SINGLE-PARTNER & MUTUAL CONFIRMATION AUDIT)
     print("\n=== 1D. EXPLORATORY GLIDE-VS-STROKE SENSITIVITY CHECK (1-TAG-PER-DATE & MUTUAL CONFIRMATION) ===")

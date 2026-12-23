@@ -36338,8 +36338,12 @@ The script verifies the SHA-256 digests of `Shane_Annotations.xlsx` and
 and two `12.5 Hz` S06 files (`sw16_133bprh13.mat`, `sw16_134aprh13.mat`)
 recorded in [#79](https://github.com/DenisSergeevitch/whales2human/pull/79),
 [#94](https://github.com/DenisSergeevitch/whales2human/pull/94), and
-[#6](https://github.com/DenisSergeevitch/whales2human/pull/6); cross-tag
-finite IPI drift `r = +0.00298` (`p = 0.9542`, `n = 375`); `26` four-timestamp
+[#6](https://github.com/DenisSergeevitch/whales2human/pull/6); on `n = 375` clean
+finite shared codas, median IPI Pearson `r = +0.3229` and Spearman
+`rho = +0.8785`, coda-to-coda finite IPI drift agreement `r = +0.00298`
+(`p = 0.9542`, `rho = +0.07095`), and shared average shift on both tags
+(Tag A med `-0.0083 ms`, `p = 0.0120`; Tag B med `-0.0083 ms`,
+`p = 2.96e-05`); `26` four-timestamp
 NTP beats (median `0.88 m`, `13/26` `d < |dDepth|`, `0/26` eligible for the
 causal test, post-hoc barometer `r = +0.8044`, `+0.4019` without `sw091` bout
 13); on 1-tag-per-date pooled runs (`79` runs, `410` beats; `13` mixed-partner
