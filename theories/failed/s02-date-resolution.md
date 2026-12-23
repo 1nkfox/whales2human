@@ -15,4 +15,3 @@ As an influence scale, three exact-date early SH day blocks with 8–18 otherwis
 This resolves the narrow date-key sensitivity on one already-used catalogue. The only ambiguous block belongs to one clan and one `grpvar`; assigning it to an early era is clear, but its calendar day and within-session dependence are not. The test cannot establish a general effect of date imputation, demonstrate independent transfer, or show that whales use the accent. S02 reuse and unclear standalone reuse terms are recorded in [SOURCES.md](../../SOURCES.md#s02-pacific-codas). The independent calculation matched the primary statistics and matched-day changes; the source rows and coordinates are not redistributed.
 
 Replay: `python3 -I experiments/accent/date-resolution.py PATH_TO_PINNED_S02_V2.csv`.
-
