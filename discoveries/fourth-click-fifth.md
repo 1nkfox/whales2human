@@ -75,6 +75,7 @@ Half. Gap 4 of the 12 primary sharp sevens and of the 10 birth sharp sevens was 
 - **Other cuts.** The odds ratio on the other Caribbean dates runs from 73.9 at 110 ms to 3.5 at 150 ms. With 10 ms bins for the third gap it is 10.6.
 - **Not only faster calls.** Calls that go on also have a somewhat shorter third gap (upper median 116 ms against 126 ms after sharp openings, 130 against 150 after mild ones), which is why the planned ratio holds it similar. Also holding gaps 1 + 2 similar (100 ms bins) gives 36.6, and comparing only within a date gives 17.7. These strata are thin, so read the direction and not the size.
 - **Merged voices.** A second voice in the row would add clicks and shorten gaps. But only 27 of 66 merges of neighboring calls that pass as sharp sevens have a quick fifth click, against 10 of 12 real ones on the other Caribbean dates and 23 of 30 in the development set. Merging alone does not give this pattern. A selective annotator still could.
+- **No doubled fifth clicks.** After the [10 ms gap on S62R](#another-teams-sheets) we looked for the same fault here. No call in the first table, in any of its rows, has a fourth gap below 30 ms, and leaving out calls with any gap below 15 ms does not change the result on the other Caribbean dates.
 
 ## What this does not say
 
