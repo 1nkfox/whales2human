@@ -1,5 +1,6 @@
 """T-2126. Recheck all six decisions with disjoint clock references. See arrival-plan.md."""
 
+import argparse
 import sys
 from bisect import bisect_left, bisect_right
 from collections import Counter
@@ -188,9 +189,8 @@ def inspect(a, b, f, start, starts, history):
     return passed
 
 
-def cases(tracks, days, history):
+def cases(tracks, days, history, may, march):
     counts, passed = Counter(), Counter()
-    may = set()
     for f in m.screen(tracks, days, admit=not history).values():
         if isinstance(f, str) or (history and f.history is None):
             continue
@@ -222,18 +222,30 @@ def cases(tracks, days, history):
             for i, j in hits:
                 query_pair = {tag.tag[-1]: tuple(t / U for t in tag.t[k : k + 6]) for tag, k in [(a, i), (b, j)]}
                 may.add((query_pair["a"], query_pair["b"]))
+        if f.day == "2015-03-02":
+            march[f.a[-1]] = [
+                tuple(t / U for t in (a.t[i : i + 6] if a.tag.endswith("b") else b.t[j : j + 6])) for i, j in hits
+            ]
     print("history" if history else "opening", dict(counts), "passed", dict(passed))
-    return may
 
 
 if __name__ == "__main__":
-    tracks = s.read(Path(sys.argv[1]), chain(CONTROL, *(d.keys() for d in m.NEW.values())))
-    may = set()
+    args = argparse.ArgumentParser(description=__doc__)
+    args.add_argument("clall", type=Path)
+    args.add_argument("may_audio", type=Path, nargs="?", help="S04 folder for 20 May audio and annotations")
+    args.add_argument("--stereo", type=Path, help="root with S07 and S19A for the March coverage check")
+    opts = args.parse_args()
+    tracks = s.read(opts.clall, chain(CONTROL, *(d.keys() for d in m.NEW.values())))
+    may, march = set(), {}
     for days in [m.OLD, m.NEW]:
         for history in [False, True]:
-            may.update(cases(tracks, days, history))
+            cases(tracks, days, history, may, march)
     control(tracks)
-    if len(sys.argv) > 2:
+    if opts.stereo:
+        from clip_check import check_stereo
+
+        check_stereo(opts.stereo, march)
+    if opts.may_audio:
         from clip_check import check_audio
 
-        check_audio(Path(sys.argv[2]), sorted(may))
+        check_audio(opts.may_audio, sorted(may))

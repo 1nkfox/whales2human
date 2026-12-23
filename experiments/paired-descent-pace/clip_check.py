@@ -1,5 +1,6 @@
-"""T-2126. Query the 21 May 20 S04 clips, with the T-749 detector unchanged."""
+"""T-2126. Search S04 and check S07 coverage, with the T-749 detector unchanged."""
 
+import csv
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -214,6 +215,74 @@ def check_audio(folder, may):
         withhold(clips, queries, key)
         for k, side in enumerate("ab"):
             withhold(clips, sorted((side, x[k]) for x in may), key, known=False)
+
+
+def check_stereo(root, march):
+    """One stereo recorder on 061b. Count coverage, preserving all views."""
+    from audio_ipi import sequence_map
+
+    for line in (HERE.parent / "stereo-caller-label.sha256").read_text(encoding="utf-8").splitlines():
+        digest, rel = line.split()
+        s.verify(root / rel, digest)
+        if rel.startswith("S19A/"):
+            with (root / rel).open(encoding="utf-8-sig") as handle:
+                rows = [r for r in csv.DictReader(handle) if r["Tag"] == "sw061b"]
+    assert len(rows) == 218
+
+    def times(row):
+        return 0.5 + np.cumsum([0.0] + [float(row[f"ICI{k}"]) for k in range(1, int(row["nClicks"]))])
+
+    all_clicks = np.concatenate([float(r["TsTo"]) - 0.5 + times(r) for r in rows])
+    for num, line in sequence_map(root / "S07", rows):
+        if line is None:
+            print("unplaced", num)
+            continue
+        row = rows[line - 2]
+        lo = float(row["TsTo"]) - 0.5
+        hi = lo + float(row["Duration"]) + 1
+        for side, patterns in march.items():
+            covered = {u for p in patterns for u in p if lo <= u < hi}
+            if not covered:
+                continue
+            x, fs = detector.sf.read(root / "S07" / f"{num}.wav", always_2d=True)
+            assert x.shape[1] == 2 and fs == 120000
+            marks = times(row)
+            print(
+                "clip",
+                num,
+                "A",
+                side,
+                "distinct marks",
+                len(covered),
+                "starts",
+                sum(bool(covered.intersection(p)) for p in patterns),
+                "full",
+                sum(covered.issuperset(p) for p in patterns),
+            )
+            for u in sorted(covered):
+                t = u - lo
+                print(
+                    "nearest in clip / table ms",
+                    round(1000 * min(abs(t - marks)), 3),
+                    round(1000 * min(abs(u - all_clicks)), 3),
+                )
+                for wave in x.T:
+                    detected = detector.detect(wave, fs)
+                    on = detected["onset"]
+
+                    def near(v, detections=on):
+                        return abs(detections - v) <= 0.002 + ROUNDING
+
+                    print(
+                        "  counts at 0,-100,+100 ms",
+                        *[near(t + d).sum() for d in [0, -0.1, 0.1]],
+                        "clipped",
+                        (near(t) & detected["clip"]).sum(),
+                        "coda hits",
+                        sum(near(v).any() for v in marks),
+                        "nearest also coda",
+                        bool(len(on) and min(abs(on[abs(on - t).argmin()] - marks)) <= 0.002 + ROUNDING),
+                    )
 
 
 def transfer(folder):
