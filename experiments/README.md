@@ -42672,3 +42672,19 @@ Expect:
 
 A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
 
+## Claims and multiplicity
+
+[W01 and W04 recounted, and the tests counted](claims-multiplicity/README.md). Needs Python 3.12 with `numpy`, `scipy` and `xlrd`, and a folder `$D` with the launch inputs of S01 to S05. The first three commands read source data and take about four minutes in all. The rest read only this repository.
+
+```sh
+P=experiments/claims-multiplicity
+.venv/bin/python -I $P/w01.py "$D"
+.venv/bin/python -I $P/w04.py "$D"
+.venv/bin/python -I $P/check.py "$D"
+git worktree add /tmp/log-base 15e5f526d
+.venv/bin/python -I $P/extract.py /tmp/log-base /tmp/log-rows.csv
+.venv/bin/python -I $P/multiplicity.py /tmp/log-base /tmp/log-rows.csv
+.venv/bin/python -I $P/reuse.py /tmp/log-base /tmp/log-rows.csv show
+```
+
+Expect W01 154/162 and 268/285, W04 47/98 vs 12.00, and an estimate of 104 held rows (87 to 156). The hand labels use row numbers of the log at `15e5f526d`, so the last three read that version.

@@ -100,3 +100,6 @@ No whale recording is newly opened. No individual contributor is ranked.
 - **Year of a tag.** This plan reads `REC` as holding a year. It does not. The tag gives the day of the year only, so `readers.py` carries the year of each tag, taken from the date list in `experiments/README.md`.
 - **May 2018 in W04.** The page does not say which sheets were left out. All sheets gave 7/16. Dropping calls with a blank `Focal` gives the published 7/11 and 3/47. [#1449](../from-words/README.md) had reported this before us. Both versions are given.
 - **Added comparisons.** Merging Pacific dates less than four days apart, and ranking by gap three alone, were added after the first run. They are labelled as such.
+- **Extra labels.** The frozen rules passed the check but found only 6 of 11 held rows. I then labelled 100 more rows outside `theories/failed/` (seed 3) to estimate how many were missed.
+- **p-values.** The reader was repaired after the check sample. Both versions are in the code, and the result page says what changed.
+- **Reuse wording.** The plan gave no exact word rules. The first version matched almost every page and was replaced once.
