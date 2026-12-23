@@ -35,7 +35,7 @@ for d in sys.argv[1:3]:
             null = 60 * (rng.choice([-1, 1], (4000, len(sums))) @ sums) / ok.sum()
             out += [rate, np.mean(np.abs(null) >= abs(rate)), ok.sum() / 3600]
         up = (np.abs(np.degrees(r)) < 45) & (z > 100) & (np.abs(np.degrees(q)) < 45)
-        rows.append((tag, *out, np.degrees(r[up]).mean(), e[:, 1].mean()))
+        rows.append((tag, *out, np.degrees(r[up]).mean(), np.mean([x[1] for x in e])))
 name = [s.WHALE.get(r[0], r[0]) for r in rows]
 v = np.array([r[1:] for r in rows], float)
 
