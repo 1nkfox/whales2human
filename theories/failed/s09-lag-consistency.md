@@ -27,3 +27,8 @@ With all four buoys, the best shifts are +7.713 ms and about −669.491 ms for t
 This is one exploratory encounter, 29 December 2023 at 17:20:53–17:22:53 UTC, reused from [S09 WhaleSonic](../../SOURCES.md#s09-whalesonic) by Jörg Rychen and colleagues, ETH Zurich, CC BY 4.0. All four buoys recorded the same episode. Relative path changes, clock-rate errors, reflected or misplaced peaks and a wrong reference pairing can invalidate the stability premise. Source identity, direct arrivals and the recipient's behavior remain unresolved. Resolving the ordinal needs an independent locator such as a waveform or click sequence spanning the repeated pulses across synchronized receivers. This contributes no new observation of a reply.
 
 The [scorer](../../experiments/s09_lag_consistency.py) verifies the original report's blob and prints all assignments, including every incompatible case and deletion. An independent transcription of the report and a separate interval-intersection calculation agreed on all 48 fits and their compatibility calls. Omitting the only encounter leaves no test data.
+
+
+## Scope of the rejection
+
+This rejects only a switch in one reversal. Assuming the earlier repeat took 676 ms, all 14 shared switches imply 0.379-0.871 ms, below the 20 ms tolerance. A D-only choice across both reversals therefore remains open and could still meet the #1462 floor of 146.465 ms. The 676.72-677.65 ms lag change beside the headline corresponds to about 338 ms after fitting a common shift. #68 selected recurrent low-drift delays, including D, within 10 ms; that selection leaves the repeated-switch possibility unresolved.
