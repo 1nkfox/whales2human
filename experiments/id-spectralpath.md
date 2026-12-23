@@ -51,3 +51,14 @@ scripts run unrelated classifiers. All 102 median spectra must match
 OPENBLAS_NUM_THREADS=1 python3 -IB -W ignore::FutureWarning experiments/id_spectralpath_raw.py ../inputs
 git diff --exit-code -- experiments/id-spectralpath-features.csv
 ~~~
+
+## Independent check
+
+A second implementation uses NumPy 2.3.5 and SciPy 1.17.1 to recompute
+the [four paired comparisons](id-spectralpath-check.txt) from the same
+measurements. Separate regeneration from the original WAVs reproduced
+the derived table byte for byte. The comparisons share recordings.
+
+~~~sh
+python3 -IB experiments/id_spectralpath_check.py | cmp - experiments/id-spectralpath-check.txt
+~~~
