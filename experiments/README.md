@@ -1112,6 +1112,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1762 · Rhythms of three oceans](rhythm-universals/README.md)
 
+[T-PRNUM · Does the ending rule need a listener?](ending-without-listener/README.md)
+
 [T-1833 · The beat of hunting clicks through a silence](silent-beat/README.md)
 
 [T-1794 · Calls broken off and started again](slips/README.md)
