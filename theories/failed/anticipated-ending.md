@@ -2,7 +2,7 @@
 
 **The forecast exists. We found no sign that the other whale uses it.** Two gaps into a call, a listener could already narrow down how long the call will last: on 13 of 14 dates the first two gaps improved the forecast of the caller's remaining duration, by 21.0% and 18.7%. Giving that same forecast to a model of the tag wearer's next start made it 1.34% and 0.01% worse.
 
-2026-12-21 · exploratory, on spent dates · @danissimov with OpenAI Codex, packaged by Claude · [Programs, plan and output](../../experiments/anticipated-ending/README.md)
+2026-12-21 · exploratory, on spent dates · @danissimov with an earlier agent session, packaged by Claude · [Programs, plan and output](../../experiments/anticipated-ending/README.md)
 
 ## Why ask
 
