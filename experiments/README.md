@@ -3054,7 +3054,7 @@ With `--cases`, the final table gives the recording, row numbers, timings in mic
 
 ## T02 · Three calls before an ending
 
-[Plan](sequence-cue/plan.md) · [Replay and results](../theories/failed/sequence-cue.md#replay). Expect 481 and 96 role forecasts plus 3,058 pooled. Compare ordered .14952 against repeating B .12095 on S19A.
+[Plan](sequence-cue/plan.md) · [Replay and results](../theories/failed/sequence-cue.md#replay). Expect 481 and 96 role forecasts plus 3,058 pooled. [Credit screen](sequence-cue/credits.py) leaves 469 and 74. Ordered .14946 vs repeat B .12087 on screened S19A.
 
 ## Historical coda pace
 

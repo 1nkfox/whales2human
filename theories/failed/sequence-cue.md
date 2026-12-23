@@ -4,9 +4,9 @@
 
 At the start of a marked train B, predict the log of its last gap
 divided by the mean of its preceding gaps. The order of two earlier
-A summaries, with the latest A and timing fixed, helped against swaps
-in the retagged recordings. **Repeating B's last value beat it.** In
-May the order advantage over swaps reversed. These are recorder roles.
+A summaries, with the latest A and timing fixed, **failed the swap
+gate after removing disputed credits**. Repeating B's last value beat
+it on both panels. These are recorder roles.
 An A sequence can mix sources. The forecast conditions on annotated
 boundaries, earlier completed trains and a measurable ending. It says
 nothing about when B starts, hearing, attachment, echo rejection,
@@ -19,7 +19,37 @@ sections, eligibility, all features, controls and failure rules.
 and clarification 6b655d177 preceded scores. This extends
 [first gaps](sequence-heldout.md) and [type prediction](coda-context.md).
 
-## Role forecast
+[#152](dialogue-history.md) already compared three other-role openings
+with a swap on overlapping recordings, predicting the count in B’s first
+second. Here the target is B’s final gap relative to its earlier pace.
+We hold the latest A fixed and separate earlier unordered summaries,
+their signed differences and products.
+
+## Disputed credits · corrected comparison
+
+2026-12-23, post-score. [Denis's independent review](https://github.com/DenisSergeevitch/whales2human/pull/1839#pullrequestreview-6471746785)
+identified a missing [attribution screen](../../experiments/README.md#which-recordings-count)
+and supplied the corrected scores first. I reproduced them by removing
+all windows touching either of 109 disputed B marks on different tags
+that day (equal counts and all gaps within 2 ms) and both disputed May
+sheets sw140b_Coda_27 and sw143a_Coda_8. No replacement of earlier calls.
+Strict and inclusive comparisons produced the same exclusion set.
+Screening even the ten-second count features changed nothing further.
+
+| Refit | cases | X | U | O | I | repeat B | swaps beaten by O |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| S19A |469|.14763|.15134|.14946|.15419|.12087|189/199|
+| May |74|.17817|.19088|.20818|.21694|.20048|0/199|
+
+The original 195/199 was specific to the unscreened windows. The
+corrected 189 misses the required 190. Additionally choosing just
+the first or last tag alphabetically on each S19A date gave 389 or
+361 cases across 13 scoring dates each. O vs B .18555 vs .13273 or
+.16880 vs .12346. Neither passed (171 or 184 swaps beaten, then 8 or
+66 in May). Keep the initial figures for comparison only. No reliable
+order benefit survives. The pooled analysis makes no wearer claim.
+
+## Role forecast · original unscreened comparison
 
 Date-balanced mean absolute log error, lower is better. X uses two B,
 latest A and activity. U adds unordered summaries of two earlier A,
@@ -115,6 +145,7 @@ done
 export OPENBLAS_NUM_THREADS=1
 python3 -I experiments/sequence-cue/run.py "$D" "$D" > "$D/out"
 python3 -I experiments/sequence-cue/check.py "$D" "$D/out" "$D"
+python3 -I experiments/sequence-cue/credits.py "$D"
 ```
 
 Assayag et al. S19A and Sharma et al. S01 reuse Gero and DSWP
