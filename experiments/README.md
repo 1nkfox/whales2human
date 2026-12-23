@@ -36411,6 +36411,80 @@ held-date count policy and three scores. Exclusions name the direction
 that passed when only one did. Zero exclusions are omitted. Drops give
 the paired gain without each date or clan.
 
+## Four-buoy pace coupling
+
+[T-1030](../theories/current/array-pace-coupling.md) tests whether a 10 s log-ICI
+change on one 4-buoy-localized sperm whale predicts another's 10 s log-ICI
+change after a 4 s causal guard on [S09 WhaleSonic](../SOURCES.md#s09-whalesonic).
+The [plan](pace-coupling-plan.md) freezes both Cycle 1
+([`pace_coupling.py`](pace_coupling.py), global-argmax seeder, 12 reserved
+dates + `2023-12-15` dev) and Cycle 2 ([`pace_coupling_v2.py`](pace_coupling_v2.py),
+Top-K 3D-closure seeder calibrated on `2024-01-01`, 9 previously unscored dates).
+Full 64-character official archive HDF5 SHA-256 checksums for all 15 recordings,
+`Recordings/recording_overview.xlsx`, `BottomHydrophones/bottom_hydrophones.yaml`,
+and the derived 36-window table [`pace-coupling-windows.tsv`](pace-coupling-windows.tsv)
+are pinned in [`pace-coupling-archives.sha256`](pace-coupling-archives.sha256);
+all 120 extracted `Tetra-Top` 100 kHz audio and 1 Hz GPS slice hashes are pinned
+in [`pace-coupling.sha256`](pace-coupling.sha256).
+
+Tested with Python 3.13.12, NumPy 2.5.5, SciPy 1.18.1, and h5py 3.16.0 in an
+isolated virtual environment outside the checkout (`$D/s09-env`).
+
+### Offline forecast verification (< 1 second, no audio download)
+
+Replays every Cycle 1 and Cycle 2 LODO ridge, persistence, permutation, future-A
+placebo, well-constrained causal, and post-hoc combined number directly from
+[`pace-coupling-windows.tsv`](pace-coupling-windows.tsv) using the untouched
+frozen scoring functions (requires NumPy and SciPy; also imports the primary
+scripts when `h5py` is installed):
+
+~~~sh
+"$D/s09-env/bin/python" -I experiments/pace_coupling_replay_table.py
+~~~
+
+### Full audio tracking replay (requires ETH WebDAV HTTP Range access)
+
+Keep raw slices outside the checkout (`$D/S09/pace-coupling`). Rather than
+downloading multi-gigabyte whole HDF5 files, `pace_coupling_v2.py --stream-clean`
+uses persistent HTTP/1.1 keep-alive range requests to fetch only the 480 s
+excerpt chunks (~768 MB per date), verifies hashes against
+`pace-coupling.sha256`, and deletes raw `*_top.npy` after each date (< 1 GB
+peak disk). No faster official S09 mirror exists beyond the ETH Research
+Collection record (`10.3929/ethz-b-000722140`).
+
+~~~sh
+# Cycle 2 primary test (9 previously unscored S09 dates, < 1 GB peak disk)
+"$D/s09-env/bin/python" -I experiments/pace_coupling_v2.py "$D/S09/pace-coupling" \
+  --stream-clean --decoy --manifest experiments/pace-coupling.sha256 \
+  --json-out "$D/S09/pace-coupling/c2_out.json"
+
+# Cycle 2 independent second implementation (score from saved rows or local slices)
+"$D/s09-env/bin/python" -I experiments/pace_coupling_v2_check.py "$D/S09/pace-coupling" \
+  --from-rows-json "$D/S09/pace-coupling/c2_out.json"
+
+# Cycle 1 frozen protocol (12 reserved dates; ~9.5 GB if kept simultaneously)
+"$D/s09-env/bin/python" -I experiments/pace_coupling.py "$D/S09/pace-coupling" \
+  --download --decoy --manifest experiments/pace-coupling.sha256 \
+  --json-out "$D/S09/pace-coupling/c1_out.json"
+
+# Cycle 1 independent second implementation
+"$D/s09-env/bin/python" -I experiments/pace_coupling_check.py "$D/S09/pace-coupling" \
+  --from-rows-json "$D/S09/pace-coupling/c1_out.json"
+~~~
+
+Expected Cycle 1 output (12 reserved dates): 30,998 sperm-whale peaks, 43
+verified tracks, 26 scored windows across 5 dates (18 no-outcome abstentions, 0
+shared-click exclusions, 0 decoy tracks / 0 decoy windows), equal-date LODO
+ridge MSE 0.211011 -> 0.235223 (saving −0.024212, 2/5 dates, shift p = 0.904,
+persistence 0.135187, future-A placebo +0.042583 vs −0.000328). Expected Cycle
+2 output (9 unscored dates): 20,544 sperm-whale peaks, 51 verified tracks
+(50 on independent L-BFGS-B checker), 10 scored windows across 3 dates (20
+no-outcome abstentions, 0 shared-click exclusions, 0 decoy scored windows on
+both; 0 vs 1 decoy track on `2023-12-19`), capped-weight LODO ridge MSE
+0.056497 -> 0.059248 (saving −0.002751, lost on all 3 dates, shift p = 0.768,
+persistence 0.051570). Both checkers match every scored window (`max |dy| = 0`,
+`max |dda| = 0`) and every LODO metric to 15 decimal places. No manual steps.
+
 ## Ongoing click rhythm
 
 [T02 report](../theories/current/ongoing-rhythm.md) · [Plan](ongoing-rhythm-plan.md)
@@ -42942,4 +43016,99 @@ main adds the flag to the fit and both adds the update to main.
 Each case line gives donor tag, one-based A cue and B target rows,
 buzz flag, A and B changes and the signed context and cue errors
 (observed minus forecast). Keep this output outside the checkout.
+
+## T-736 · Changes in spacing across buoy tracks
+
+[Plan](spread-plan.md) and [receiver checks](spread-location.md).
+Use a new external directory. Tested with Python 3.14, NumPy 2.5.5,
+SciPy 1.18.1, h5py 3.16.0, soundfile 0.14.0 and curl. From repo root
+
+```sh
+D=$(mktemp -d)
+python3 -I experiments/spread_fetch.py "$D"
+python3 -I experiments/spread.py "$D" > "$D/main"
+python3 -I experiments/spread_check.py "$D" > "$D/check"
+grep '^trial ' "$D/main" | cut -d' ' -f1-13 > "$D/expected"
+grep '^trial ' "$D/check" > "$D/actual"
+diff -u "$D/expected" "$D/actual"
+cat "$D/main" "$D/check"
+```
+
+The [reader](spread_fetch.py) requests byte ranges from
+[S09](../SOURCES.md#s09-whalesonic). Alternatively put the four
+original HDF5 files in D before fetching. Allow about 770 MB for
+decoded excerpts, more for originals. Reuse D after interrupted
+downloads. Both scripts check [hashes](spread.sha256) of array
+contents (little endian float32 pressure and float64 relative
+geometry in BCDA order). Seconds 1800 through 1919, Tetra-Top on
+four drifting buoys per file. No manual picks.
+
+Each trial prints date, three A and four B history indices and B
+return on Rec-B (100,000 samples/s from excerpt start), then baseline
+and updated absolute error in ms. The main script adds fourth-buoy,
+shifted fourth-buoy, disjoint and prior trend flags. An abstention
+ends with observed gap in samples or zero if missing. Summary errors
+are baseline, transfer, reversed transfer. Support lines identify
+disjoint histories and fourth offsets. Geometry margins in seconds
+are positive when travel fits. Compare the independent recount's
+supported totals to the first number in each history check pair.
+
+Run the separate [known control](spread-replay.sha256) in its own
+directory. Expect 32 supported histories and four scored returns,
+18.83375 vs 32.738125 ms. Do not combine directories.
+
+```sh
+R=$(mktemp -d)
+python3 -I experiments/spread_fetch.py "$R" --replay
+python3 -I experiments/spread.py "$R" --replay
+python3 -I experiments/spread_check.py "$R" --replay
+```
+
+Expect 0, 33, 0 and 0 scored returns and 0, 75, 0 and 14 supported
+histories. [Results and counterexamples](../theories/current/spacing-transfer.md).
+For the post-score challenge run
+
+```sh
+python3 -I experiments/spread_challenge.py "$D" "$D/main"
+```
+
+Expect slope +0.716 ms and positive grid examples for all four
+targets at 1450 m/s. The search stops at the first positive row.
+
+## Four buoy rebound
+
+[T02 #608](../theories/current/arrival-rebound.md) · [plan](arrival-rebound-plan.md)
+· [geometry](arrival-rebound-geometry.md) · [post hoc checks](arrival-rebound-audit.md).
+Use [S09](../SOURCES.md#s09-whalesonic), Python 3.14.0 and curl.
+Run from the project root. The [fetcher](arrival_fetch.py) reads
+ranges from ETH or uses the four full HDF5 files if already placed
+in D. Allow at least 1 GB of temporary space for the range method.
+The [manifest](arrival-rebound.sha256) covers decoded little-endian
+float32 audio and float64 relative tracks in C order without NPY headers.
+
+```sh
+D=$(mktemp -d)
+python3 -m venv "$D/env"
+P="$D/env/bin/python"
+"$P" -m pip install numpy==2.5.5 scipy==1.18.1 h5py==3.16.0 soundfile==0.14.0
+"$P" -I experiments/arrival_fetch.py "$D"
+"$P" -I experiments/arrival_rebound.py "$D"
+"$P" -I experiments/arrival_recount.py "$D"
+"$P" -I experiments/arrival_slack.py "$D"
+"$P" -I experiments/arrival_bounds.py "$D"
+"$P" -I experiments/arrival_bounds.py "$D" --coarse
+```
+
+No manual pulse selection. Expect six forecasts, four returns, no
+adjustments. The independent recount shares the detector and gives
+28/29, 0/1 and 1/1 fourth-channel hits on the three contributing
+dates. Trial lines list date, Rec-B sample, previous and final leads,
+median, target and adjustment in 10 µs ticks, then four absolute
+errors in ms and strict and separation flags. Verification lines
+give sample, fourth offset, projected sample, hit, early hit, best
+RMS delay residual in ms and numbers of accepted solver starts at
+the observed and displaced delays. The last two scripts replay
+the sole strict pair. Expect current-click upper bounds near
+−254, −315 and −360 ms, with both signs possible for the return.
+The coarse check gives +4, −26 and −34 ms.
 
