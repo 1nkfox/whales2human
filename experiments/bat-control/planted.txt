@@ -1,0 +1,14 @@
+A planted reaction to the rate of the call: odds of leaving x1.65 for one standard deviation. Found over what was known before the call by
+  alike in all situations, odds x1.65,   100 cases: the average model   1%, the model with situations   0%
+  alike in all situations, odds x1.65,   300 cases: the average model   5%, the model with situations   5%
+  alike in all situations, odds x1.65,  1000 cases: the average model  36%, the model with situations  12%
+  alike in all situations, odds x1.65,  3000 cases: the average model  77%, the model with situations  36%
+  alike in all situations, odds x1.65,  9000 cases: the average model 100%, the model with situations  95%
+  opposite in half of them, odds x1.65,   100 cases: the average model   8%, the model with situations   4%
+  opposite in half of them, odds x1.65,   300 cases: the average model   2%, the model with situations   3%
+  opposite in half of them, odds x1.65,  1000 cases: the average model   2%, the model with situations  10%
+  opposite in half of them, odds x1.65,  3000 cases: the average model  13%, the model with situations  38%
+  opposite in half of them, odds x1.65,  9000 cases: the average model  55%, the model with situations  98%
+  opposite in half of them, odds x1.35,  9000 cases: the average model  16%, the model with situations  27%
+  no reaction, odds x1.00,  3000 cases: the average model   0%, the model with situations   0%
+  no reaction, odds x1.00,  9000 cases: the average model   0%, the model with situations   0%
