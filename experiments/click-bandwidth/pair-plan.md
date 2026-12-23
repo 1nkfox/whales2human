@@ -110,3 +110,15 @@ common-early-path subset and for references that agree at full bandwidth
 as diagnostics only. Independently recalculate autocorrelations by direct
 products, compare row by row and recount paired wins and losses. Check an
 artificial delayed pair and off-path decoy before scoring real audio.
+
+### Implementation details recorded before scoring · 23 December
+
+Center the A-window at the best matched delay, including for flat-top
+and noise checks. Apply the shift to the filtered and raw A arrays
+after filtering the piece. In the early-path screen align the second
+subpulse by its own best offset. Require positive signal even for
+zero background. Record all real and shifted matches by date. Before
+reduced-band scoring, also inspect the two full-band traces for the
+first ten early-path candidates per date (all if fewer). This visual
+check is descriptive only. Retain every matched event regardless of
+the inspection. A side-by-side trace cannot prove an unobstructed path.
