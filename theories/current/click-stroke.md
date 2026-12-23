@@ -54,6 +54,8 @@ This is exploration on records already scored, and the reading by echo is not te
 
 **Next decisive test.** A whale with echoes of the floor in the sound. If the gap follows the echo, it is longer in strokes in which the floor lies farther along the nose, and the tie disappears in midwater far from any target. If it stays there, the tail is back in play.
 
+[#2384](https://github.com/DenisSergeevitch/whales2human/pull/2384) tested the geometry with two native bottom returns per track. [The follow-up](../failed/bottom-beam-path.md) finds 0.50 m mean error for a vertical path versus 49.85 m along the nose axis across 127 selected tracks. Which competing paths could affect the gaps remains open.
+
 ## What to preserve
 
 - A running median of 21 gaps wipes out slow change. Our first look at slow turns ([bands](../../experiments/click-stroke/results/bands.txt)) found almost nothing for that reason. Use `slow.py`.
