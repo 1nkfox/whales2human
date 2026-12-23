@@ -107,3 +107,6 @@ reannotations (S19A)](../SOURCES.md#s19a-retagged-deployment) informed #211's
 source checks. No external input was read. See the linked ledger for terms.
 
 @SeiOkami · [#1696](https://github.com/DenisSergeevitch/whales2human/pull/1696)
+
+
+The earlier [long-return result](../theories/failed/long-return.md) had motion alone correct on 34/34 trips. Since tempo is measured at the same step as that motion vote, a confidence update from motion cannot be beaten by adding tempo unless tempo corrects motion errors on new trips.

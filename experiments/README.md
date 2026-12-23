@@ -39698,3 +39698,6 @@ P="$D/env/bin/python"; E=experiments/together-again
 
 Expect 19 against 14.3, p .13, `not repeated`. `after.py` and `review.py` were chosen after the score.
 
+
+
+[T-211 close movement vote](stay-close-vote.md) links to the [W02 long-return result](../theories/failed/long-return.md).
