@@ -6,7 +6,7 @@
 
 T-51's raw rates were 29/56 close versus 48/132 farther (risk difference +15.42 percentage points). Does that contrast depend on the same physical calls or response opportunities being counted in overlapping cases? Nodes are the 188 unchanged scored T-51 opportunities. Two nodes were joined when they shared a call row among A, B, C or the pre-A 30-second feature history, or when their closed `[B+1 s, B+5 s]` outcome windows overlapped. Transitive components were formed within each exact REC.
 
-The seven planned date prefixes map to 98 actual REC segments: 8, 1, 8, 23, 8, 27 and 23, in date order from 2014-04-16 through 2015-03-31. The graph had 26 components; 19 were mixed (at least one close and one farther node), containing 54 close and 124 farther opportunities. The equal-component mean of close-minus-farther outcome rates was **+10.65 percentage points**, below the pooled +15.42 points. Across the 19 leave-one-mixed-component-out values, the range was **+5.68 to +13.46 points**; every value stayed positive. The prespecified support floor passed, so the result is **directionally retained under this component audit**. Shared calls/history and overlapping outcome windows reduce the estimated contrast under equal component weights but do not reverse its direction in this analysis.
+The seven planned date prefixes map to 98 actual REC segments: 8, 1, 8, 23, 8, 27 and 23, in date order from 2014-04-16 through 2015-03-31. The graph had 26 components; 19 were mixed (at least one close and one farther node), containing 54 close and 124 farther opportunities. The equal-component mean of close-minus-farther outcome rates was **+10.65 percentage points**, below the pooled +15.42 points. Across the 19 leave-one-mixed-component-out values, the range was **+5.68 to +13.46 points**; every value stayed positive. The prespecified support floor passed, so the frozen rule says **directionally retained under this component audit**. The post-score sensitivities below materially limit that reading: equal weighting changes the target population weighting and the positive component mean is concentrated by date. The +10.65 pp is therefore not evidence that shared calls alone attenuated the contrast.
 
 | Component | Close outside / n | Farther outside / n | Difference (pp) |
 | ---: | ---: | ---: | ---: |
@@ -32,9 +32,17 @@ The seven planned date prefixes map to 98 actual REC segments: 8, 1, 8, 23, 8, 2
 
 The component numbers follow deterministic sorting by REC then source line locator; non-mixed components 2, 11, 13, 20, 24, 25 and 26 do not contribute to within-component differences. Each mixed component contributes once, regardless of its number of cases. No p-value is assigned. This is a sensitivity summary over reused annotations, not independent biological evidence.
 
+## Post-score sensitivities requested in review
+
+These checks were added after scoring and do not change the frozen rule or verdict. Thirteen of the 19 mixed components are from 2015-03-02 and average **+17.10 pp**; the other six average **−3.33 pp**. The positive equal-component mean across all 19 is therefore concentrated in one date. Pooling only mixed-component cases gives **29/54 vs 48/124 (+14.99 pp)**. A within-component Mantel–Haenszel size-weighted risk difference is **+16.16 pp**.
+
+The median of the 19 component differences is **0**. Components 8 and 12 each contain one close and one farther opportunity and each contributes **+100 pp**. Removing both leaves an equal-component mean of **+0.1346 pp**. Across all 26 components, **22 have more than one outcome node**.
+
+The 19 prespecified leave-one-mixed-component-out differences, in component order, are **+12.35, +11.05, +9.64, +8.59, +13.46, +11.24, +5.68, +11.24, +9.72, +5.68, +12.63, +11.24, +11.24, +10.54, +11.24, +11.93, +11.24, +11.24, +12.35 pp**. These delete one component at a time from the all-date equal-component mean; they do not test the date concentration. The Mar 2 concentration and the sensitivity to two +100 pp singleton contrasts mean the planned positive sign should be read with that limitation.
+
 ## Independent check and replay
 
-The primary script reconstructs T-51 eligibility via the frozen `thirdvoice.py` and builds components. A separate standard-library checker independently parses S01, reconstructs T-51 eligibility and call-row sets, and independently partitions components. Both agree on all 188 node counts, 26 components, all 19 component differences, support denominators, equal-component mean and every leave-one-out value.
+The primary script reconstructs T-51 eligibility via the frozen `thirdvoice.py` and builds components. A separate standard-library checker independently parses S01, reconstructs T-51 eligibility and call-row sets, and independently partitions components. Both agree on all 188 node counts, 26 components, all 19 component differences, support denominators, date-specific means, median, size-weighted estimate, singleton exclusion, and every leave-one-out value.
 
 From the repository root, with the pinned table at `$D/S01/sperm-whale-dialogues.csv`:
 

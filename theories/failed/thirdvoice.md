@@ -159,11 +159,14 @@ at its position and score its subsequent entry against its own clock.
 
 ## Shared-opportunity audit
 
-The pooled raw close-versus-far rates (29/56 vs 48/132) were smaller
-when each connected component of shared call history or overlapping
-outcome windows received equal weight: +10.65 percentage points rather
-than +15.42. The direction stayed positive after deleting each of the 19
-mixed components (range +5.68 to +13.46 points). This exploratory
-reanalysis does not change the failed forecast. See the [component
+The pooled raw close-versus-far rates (29/56 vs 48/132) yielded an
+equal-component mean of +10.65 percentage points. The direction stayed
+positive after deleting each mixed component (range +5.68 to +13.46
+points), but this is limited by date concentration: 13 components from
+2 March 2015 averaged +17.10 points and the other six averaged −3.33.
+Post-score checks also found a median component difference of zero; two
+1-vs-1 components each add +100 points, and removing both leaves +0.13
+points. This does not show that shared calls alone reduced the contrast
+or change the failed forecast. See the [component
 audit](../../experiments/thirdvoice-components.md) and its [frozen
 plan](../../experiments/thirdvoice-components-plan.md).

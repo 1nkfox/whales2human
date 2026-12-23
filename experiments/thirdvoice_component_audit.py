@@ -130,6 +130,32 @@ def main():
     print(f"pooled close {sum(x.outside for x in close)}/{len(close)}; "
           f"farther {sum(x.outside for x in far)}/{len(far)}; risk difference {pooled:+.9f}")
     print(f"equal-component mean {mean:+.9f}")
+    deltas = [rate(g, 1) - rate(g, 0) for g in mixed]
+    ordered = sorted(deltas)
+    print(f"median component difference {ordered[len(ordered)//2]:+.9f}")
+    print("components with multiple outcomes", sum(len(g) > 1 for g in groups))
+    one_each = [g for g, d in zip(mixed, deltas) if d == 1.0 and
+                sum(x.close for x in g) == 1 and sum(not x.close for x in g) == 1]
+    rest = [d for g, d in zip(mixed, deltas) if g not in one_each]
+    print(f"remove two +100 pp 1-vs-1 components ({len(one_each)}): equal mean "
+          f"{sum(rest)/len(rest):+.9f}")
+    by_date = defaultdict(list)
+    for g, d in zip(mixed, deltas):
+        by_date[dates[g[0].rec]].append(d)
+    print("component mean by date", "; ".join(
+        f"{d}: {len(v)} components, {sum(v)/len(v):+.9f}"
+        for d, v in sorted(by_date.items())))
+    other = [v for d, v in by_date.items() if d != "2015-03-02"]
+    other_flat = [x for v in other for x in v]
+    print(f"other six components: {len(other_flat)}, mean {sum(other_flat)/len(other_flat):+.9f}")
+    wdiff = 0.0
+    wsum = 0.0
+    for g, d in zip(mixed, deltas):
+        nc, nf = sum(x.close for x in g), sum(not x.close for x in g)
+        w = nc * nf / (nc + nf)
+        wdiff += w * d
+        wsum += w
+    print(f"Mantel-Haenszel size-weighted within-component RD {wdiff/wsum:+.9f}")
     print("leave-one-component-out", ",".join(f"{x:+.9f}" for x in loo))
     print("support floor", "PASS" if len(mixed) >= 4 and len(mc) >= 30 and len(mf) >= 30 else "FAIL")
     if len(mixed) < 4 or len(mc) < 30 or len(mf) < 30:
