@@ -65,6 +65,8 @@ It is the same kind of AI as ours and not a human referee.
 
 At the end of most records the tag has come off and floats up for 13 to 43 minutes, upright and nearly still. That is the same electronics in the same sea with no whale. A second plan asked for a beat in at most 15% of such windows of 4 minutes, and found 2 of 89.
 
+The tags include those of the spent dates 1 and 10 April 2015.
+
 **That planned test was nearly blind, and we first read too much into it.** Between 1 and 2 Hz a floating tag shakes twice as much as a sleeping whale. When the movement of a sleeping whale is added to these records, the planned band finds its beat in only 2 of 89 windows. So it could not have seen a heart. This came up while the result was written out as a paper. In a narrower band, chosen afterwards, the control works:
 
 | Band | Asleep, windows of 4 minutes, usual rate found | Off the whale, any beat | Sleep added to the record off the whale |
@@ -79,10 +81,10 @@ About half of the hearts would have been seen and none was. That speaks against 
 
 Whales sometimes rise for minutes without a stroke and without a click. We found 27 such glides on seven tags, at 1.2 to 1.6 m/s.
 
-- **A rhythm is there in 22 of 27** (the plan asked for half). That is weak evidence by itself: some rhythm is also found in 49 to 74% of all waking windows below 200 m, where whales stroke and click. Glides were chosen to be without either.
+- **A rhythm is there in 22 of 27** (the plan asked for half). Three of these glides are from 091a and 091b, 1 April 2015, a date already scored here for other questions. Without them it is 19 of 24. That is weak evidence by itself: some rhythm is also found in 49 to 74% of all waking windows below 200 m, where whales stroke and click. Glides were chosen to be without either.
 - **Is it the same push?** On FORK's three tags the push in glides is more like that of the same tag asleep (r .48) than like those of other tags (.35), but p = .066 misses the limit of .05. Not shown.
 
-Looked at afterwards, in pieces of a minute: **the heart is slower at depth.**
+Looked at afterwards, in pieces of a minute, the beat is slower at depth in most tags:
 
 | Depth | Beats a minute, mean of tags | Tags |
 | --- | ---: | ---: |
@@ -92,7 +94,7 @@ Looked at afterwards, in pieces of a minute: **the heart is slower at depth.**
 | 100 to 200 m | 13.7 | 5 |
 | above 100 m | 15.4 | 3 |
 
-These 14 glides come from three whales, nine of them from FORK. In all that are long enough, the upper third is faster than the lower, 13.8 against 10.9 on average. The rate falls by 7% for each 100 m deeper, in 6 of 7 tags (p = .047 by sign flips over tags). Many divers speed up their heart before they reach the surface. That a sperm whale does so was to be expected and is one more sign that this is a heart. It is an exploration on the same glides.
+These 14 glides come from three whales, nine of them from FORK. In all that are long enough, the upper third is faster than the lower, 13.8 against 10.9 on average. The rate falls by 7% for each 100 m deeper, in 6 of 7 tags (p = .047 by sign flips over tags). Without the two tags of the spent date 1 April 2015 it is 4 of 5 (p = .125), so this trend is a hint and not shown. Many divers speed up their heart before they reach the surface. That a sperm whale does so was to be expected and is one more sign that this is a heart. It is an exploration on the same glides.
 
 Seven tags are four whales here: FORK, TBB, SALLY and SAM. With the sleepers that makes eight.
 
@@ -108,7 +110,7 @@ The sixth is SOURSOP, a ninth whale, with 15.1. A caution: this tag, 106b, is al
 
 ## Does the beat quicken after a jolt? Undecided
 
-When a sleeping mammal stirs, its heart speeds up for some seconds. A faint fanning of the tail has no reason to. A [fifth plan](../../experiments/sleeping-heart/plan-5.md), committed in [9d19762](https://github.com/boris-timofeenko/whales2human/commit/9d1976220c321414a35993d96c23b1b6c53a5fcd) before any rate next to a jolt was measured, compared the beat 4 to 42 s after a jolt with the time before it. Of 17 jolts that stand alone on the six accepted tags 10 could be read.
+When a sleeping mammal stirs, its heart speeds up for some seconds. A faint fanning of the tail has no reason to. A [fifth plan](../../experiments/sleeping-heart/plan-5.md), committed in [9d19762](https://github.com/boris-timofeenko/whales2human/commit/9d1976220c321414a35993d96c23b1b6c53a5fcd) before any rate next to a jolt was measured, compared the beat 4 to 42 s after a jolt with the time before it. Of 17 jolts that stand alone on the six accepted tags 10 could be read. Four of the 10 are from 100a, 10 April 2015, a spent date.
 
 - **Planned: +2.6% (−3.2 to +8.7), p = .18.** Neither shown nor excluded.
 - In the first 20 s alone, reported without a vote, it is +9.4% (+1.8 to +17.5, p = .006, 13 jolts). That is where a heart would show it. But we named the longer window, and we do not claim it.
