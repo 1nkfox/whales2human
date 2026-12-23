@@ -3,11 +3,18 @@
   python3 -I late_check.py [--runs 500]
 
 Every approach has a true start and a noted one. If the rule says yes, 30 compared approaches are drawn, and a viewer
-who hears nothing gives their true starts. A yes is kept if at most 3 of the 30 are doubtful. An approach is doubtful if
-  over 4    it was noted over 4 seconds late (the first wording)
+who hears nothing says when each began. A yes is kept if at most 3 of the 30 are doubtful.
+
+Three wordings were given up. An approach is doubtful if
+  over 4    it was noted over 4 seconds late
   4 or up   it was noted 4 seconds late or more
-  order     it counted as following a fresh coda, but all its fresh codas came in the second of the true start or later
+  order     it counted as following a fresh coda, but all its fresh codas came in the second of the turn or later
   off by 1  the same, with a viewer who is up to 1 second off either way
+  1 late    the same, with a viewer who always sees the turn begin 1 second too late
+Now, as check_yes.py does it, those codas must also not come in the second before the turn. The viewer
+  right     is right about every start
+  off by 1, 1 late, 2 late, 1 early   as above
+  10%, 20%  is right, but cannot see one in ten or one in five begin. These are doubtful too
 """
 
 import argparse
@@ -18,9 +25,9 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from next_approach import BACK, LOGS, RATES, REST, WIN, begins, both, earlier, fitted, judge, simulate
+from check_yes import ALLOWED, LOOKED_AT, Place, beside, compared, doubtful
+from next_approach import LOGS, RATES, begins, both, fitted, judge, simulate
 
-DRAWN, ALLOWED = 30, 3
 ON_APPROACH = {"closing": 4.0, "broken": 0.25}
 CASES = [  # settings of the made-up log, share of approaches that begin in the second of a coda, delays of the notes
     ("no effect, 1 in 6 starts with a coda, noted 3 s late", {}, 0.16, "all 3"),
@@ -34,11 +41,13 @@ CASES = [  # settings of the made-up log, share of approaches that begin in the 
     ("a coda triples new approaches, 0-4 s late", {"effect": 3.0}, 0, "upto 4"),
     ("a coda triples new approaches, noted 4 s late", {"effect": 3.0}, 0, "all 4"),
 ]
+GIVEN_UP = ("over 4", "4 or up", "order", "off by 1", "1 late")
+NOW = ("right", "off by 1", "1 late", "2 late", "1 early", "10%", "20%")
 
 
 def job(task):
     seed, size, case, rate, share, delay = task
-    rng = np.random.default_rng(seed)
+    rng, unseen = np.random.default_rng(seed), np.random.default_rng([seed, 1])
     length, day, nearing, touching, coda = simulate(rng, rate=rate, **size, **case)
     films, starts = np.nonzero(begins(nearing))
     with_coda = rng.random(films.size) < share
@@ -56,25 +65,17 @@ def job(task):
         if n < end and nearing[f, n]:
             true[f, n] = r
 
-    moving = nearing | touching
-    placed, noted = both(length, moving, begins(nearing), coda, np.zeros_like(coda))
-    if judge(day, placed, noted, rng, 400)[0] != "yes":
-        return [False] * 5
-    under_way, _ = earlier(moving, begins(nearing))
-    doubtful = []
-    for (f, n), r in true.items():
-        p = n
-        while p > max(n - BACK, 0) and not moving[f, p - 1]:
-            p -= 1
-        before = np.flatnonzero(under_way[f, :p])
-        if p < 2 * WIN or (before.size and p - before[-1] - 1 < REST):
-            continue
-        fresh = np.flatnonzero(coda[f, p - WIN : p]) + p - WIN
-        if (fresh.size > 0) != coda[f, p - 2 * WIN : p - WIN].any():
-            seen = r + rng.integers(-1, 2)
-            doubtful.append((n - r > 4, n - r >= 4, *(fresh.size > 0 and fresh[0] >= x for x in (r, seen))))
-    assert len(doubtful) == placed[:, :, [1, 3]].sum()  # the same approaches as the program compares
-    return [True, *(rng.permutation(doubtful)[:DRAWN].sum(0) <= ALLOWED)]
+    log = length, nearing | touching, begins(nearing), coda, np.zeros_like(coda)
+    if judge(day, *both(*log), rng, 400)[0] != "yes":
+        return [False] * (1 + len(GIVEN_UP) + len(NOW))
+    looked = []
+    for f, n, _, first in compared(*log):
+        r, blur = true[f, n], unseen.random()
+        about = r + rng.integers(-1, 2)
+        before = n - r > 4, n - r >= 4, *(first is not None and first >= x for x in (r, about, r + 1))
+        viewers = r, about, r + 1, r + 2, r - 1, None if blur < 0.1 else r, None if blur < 0.2 else r
+        looked.append((*before, *(doubtful(beside(Place("", 0, 0, "", n, first), x)) for x in viewers)))
+    return [True, *(rng.permutation(looked)[:LOOKED_AT].sum(0) <= ALLOWED)]
 
 
 def main():
@@ -82,19 +83,20 @@ def main():
     ap.add_argument("--runs", type=int, default=500)
     ap.add_argument("--procs", type=int, default=4)
     a = ap.parse_args()
+    split = len(GIVEN_UP)
     with mp.get_context("fork").Pool(a.procs) as pool:
         for log_name, log in LOGS:
             for rate, per_second in RATES.items():
                 print(f"\n{log_name}; approaches begin in {rate}% of 10-second windows")
-                print(f"{'truth':58s} yes | yes kept by the check: over 4  4 or up  order  off by 1")
+                heads = ["".join(f"{c:>9s}" for c in part) for part in (GIVEN_UP, NOW)]
+                print(f"{'':58s}yes | yes kept, wordings given up{'':18s}| yes kept by the check now")
+                print(f"{'truth':58s}    |{heads[0]} |{heads[1]}")
                 for name, case, share, delay in CASES:
                     size = fitted(log, case, per_second, 1)
                     tasks = [(7919 * i + 29, size, case, per_second, share, delay) for i in range(a.runs)]
                     yes, *kept = np.mean(pool.map(job, tasks, chunksize=4), 0)
-                    print(
-                        f"{name:58s}{yes:4.0%} | {kept[0]:30.0%} {kept[1]:8.0%} {kept[2]:6.0%} {kept[3]:9.0%}",
-                        flush=True,
-                    )
+                    cells = ["".join(f"{k:9.0%}" for k in part) for part in (kept[:split], kept[split:])]
+                    print(f"{name:58s}{yes:3.0%} |{cells[0]} |{cells[1]}", flush=True)
 
 
 if __name__ == "__main__":
