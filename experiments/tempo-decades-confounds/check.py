@@ -22,7 +22,7 @@ from pathlib import Path
 S02_SHA = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
 S01_SHA = "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"
 ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-DMY_RE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4})$")
+DMY_RE = re.compile(r"^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$")
 UNCLASS = frozenset({"noise", "-noise", "i", "na", "#n/a", ""})
 
 
@@ -130,15 +130,23 @@ def main() -> None:
 
     p_clan = build_panels([(c, yr, ds, y) for c, _, _, yr, ds, y in s02], 3, 5)
     p_ct = build_panels([((c, ct), yr, ds, y) for c, _, ct, yr, ds, y in s02], 3, 5)
+    p_cl = build_panels([((c, loc), yr, ds, y) for c, loc, _, yr, ds, y in s02 if loc], 3, 5)
     p_clt = build_panels([((c, loc, ct), yr, ds, y) for c, loc, ct, yr, ds, y in s02 if loc], 3, 5)
+    p_gal_ct = build_panels([((c, ct), yr, ds, y) for c, loc, ct, yr, ds, y in s02 if loc == "GAL"], 3, 5)
+    p_post2k_ct = build_panels([((c, ct), yr, ds, y) for c, _, ct, yr, ds, y in s02 if yr >= 2000], 3, 5)
+    p_post2k_clt = build_panels([((c, loc, ct), yr, ds, y) for c, loc, ct, yr, ds, y in s02 if loc and yr >= 2000], 3, 5)
 
     assert len(p_clan) == 7 and sum(len(v) for v in p_clan.values()) == 60
     assert abs(fe_pct(p_clan) - (-4.51)) < 0.02, fe_pct(p_clan)
     assert len(p_ct) == 277 and sum(len(v) for v in p_ct.values()) == 1530
     assert abs(fe_pct(p_ct) - (-3.04)) < 0.02, fe_pct(p_ct)
+    assert len(p_cl) == 5 and sum(len(v) for v in p_cl.values()) == 22
+    assert sorted({pk[1] for pk in p_cl}) == ["GAL"]
     assert len(p_clt) == 106 and sum(len(v) for v in p_clt.values()) == 400
+    assert sorted({pk[1] for pk in p_clt}) == ["GAL"]
     clt_pct = fe_pct(p_clt)
     assert abs(clt_pct - 1.28) < 0.02, clt_pct
+    assert abs(fe_pct(p_gal_ct) - clt_pct) < 1e-9  # exact same rows without loc
     for drop_c in sorted({pk[0] for pk in p_clt}):
         assert fe_pct({pk: v for pk, v in p_clt.items() if pk[0] != drop_c}) > 0.0
     p_clt_2026 = perm_p(p_clt, seed=2026)
@@ -146,7 +154,13 @@ def main() -> None:
     assert abs(p_clt_2026 - 0.295) < 0.005, p_clt_2026
     assert p_clt_indep > 0.20, p_clt_indep
 
-    # Load S01 DominicaCodas
+    # Post-2000 checks promised in plan.md
+    assert len(p_post2k_ct) == 145 and sum(len(v) for v in p_post2k_ct.values()) == 683
+    assert abs(fe_pct(p_post2k_ct) - (-4.02)) < 0.02, fe_pct(p_post2k_ct)
+    assert len(p_post2k_clt) == 13 and sum(len(v) for v in p_post2k_clt.values()) == 39
+    assert abs(fe_pct(p_post2k_clt) - (-6.99)) < 0.02, fe_pct(p_post2k_clt)
+
+    # Load S01 DominicaCodas (both dd/mm/yyyy and dd-mm-yyyy)
     s01 = []
     with p1.open(newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
@@ -189,25 +203,26 @@ def main() -> None:
             if len(gaps) != nc - 1:
                 continue
             s01.append((u, ct, d.year, d.isoformat(), math.log(sum(gaps))))
-    assert len(s01) == 6312, len(s01)
+    assert len(s01) == 8106, len(s01)
 
     p_u113 = build_panels([(u, yr, ds, y) for u, ct, yr, ds, y in s01 if ct == "1+1+3"], 3, 4)
     p_uct = build_panels([((u, ct), yr, ds, y) for u, ct, yr, ds, y in s01], 3, 4)
-    assert len(p_u113) == 5 and sum(len(v) for v in p_u113.values()) == 19
+    assert len(p_u113) == 5 and sum(len(v) for v in p_u113.values()) == 22
     u113_pct = fe_pct(p_u113)
-    assert abs(u113_pct - 12.31) < 0.02, u113_pct
+    assert abs(u113_pct - 13.28) < 0.02, u113_pct
     p_u113_2026 = perm_p(p_u113, seed=2026)
     p_u113_indep = perm_p(p_u113, seed=99)
-    assert abs(p_u113_2026 - 0.237) < 0.005, p_u113_2026
-    assert p_u113_indep > 0.15, p_u113_indep
-    assert len(p_uct) == 33 and sum(len(v) for v in p_uct.values()) == 114
+    assert abs(p_u113_2026 - 0.184) < 0.005, p_u113_2026
+    assert p_u113_indep > 0.10, p_u113_indep
+    assert len(p_uct) == 43 and sum(len(v) for v in p_uct.values()) == 165
     uct_pct = fe_pct(p_uct)
-    assert abs(uct_pct - 21.09) < 0.02, uct_pct
+    assert abs(uct_pct - 13.27) < 0.02, uct_pct
 
     print(
-        f"CHECK PASS: S02 (clan,loc,type)={clt_pct:+.2f}%/dec (p={p_clt_2026:.3f}, indep={p_clt_indep:.3f}, 106 panels, all LOGO > 0); "
-        f"S01 (Unit) 1+1+3={u113_pct:+.2f}%/dec (p={p_u113_2026:.3f}, indep={p_u113_indep:.3f}, 5 units), "
-        f"(Unit,CodaType)={uct_pct:+.2f}%/dec (33 panels)."
+        f"CHECK PASS: S02 (clan,loc,type) [GAL only]={clt_pct:+.2f}%/dec (p={p_clt_2026:.3f}, indep={p_clt_indep:.3f}, 106 panels); "
+        f"post-2000={fe_pct(p_post2k_ct):+.2f}%/{fe_pct(p_post2k_clt):+.2f}%; "
+        f"S01 (8,106 rows) (Unit) 1+1+3={u113_pct:+.2f}%/dec (p={p_u113_2026:.3f}, 22 unit-yrs), "
+        f"(Unit,CodaType)={uct_pct:+.2f}%/dec (43 panels, 165 py)."
     )
 
 

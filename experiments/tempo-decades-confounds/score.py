@@ -21,7 +21,7 @@ from pathlib import Path
 S02_SHA = "96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf"
 S01_CODAS_SHA = "53dd44fbfb0040da93656aa44883954f3abe18dd6539e90c625af86a96db6b45"
 ISO_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-DMY_RE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4})$")
+DMY_RE = re.compile(r"^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$")
 MIN_GAP_S = 0.015
 DUP_TOL_S = 0.002
 PERMS = 999
@@ -169,6 +169,31 @@ def fe_decade_slope(panel_series: dict[object, list[tuple[int, float]]]) -> floa
     return num / den if den > 1e-12 else float("nan")
 
 
+def fe_decade_ci(panel_series: dict[object, list[tuple[int, float]]]) -> tuple[float, float]:
+    """Approximate OLS 95% CI for % change per decade (normal z=1.96, within-panel df)."""
+    beta = fe_decade_slope(panel_series)
+    sxx = rss = 0.0
+    n_obs = 0
+    for pts in panel_series.values():
+        xs = [yr / 10.0 for yr, _ in pts]
+        ys = [y for _, y in pts]
+        mx = sum(xs) / len(xs)
+        my = sum(ys) / len(ys)
+        for x, y in zip(xs, ys):
+            dx = x - mx
+            dy = y - my
+            sxx += dx * dx
+            rss += (dy - beta * dx) ** 2
+            n_obs += 1
+    df = n_obs - len(panel_series) - 1
+    if df <= 0 or sxx <= 1e-12:
+        return (float("nan"), float("nan"))
+    se = math.sqrt((rss / df) / sxx)
+    lo = 100.0 * (math.exp(beta - 1.96 * se) - 1.0)
+    hi = 100.0 * (math.exp(beta + 1.96 * se) - 1.0)
+    return (lo, hi)
+
+
 def analyze_panels(
     rows: list[dict],
     panel_fn,
@@ -177,7 +202,6 @@ def analyze_panels(
     min_span: int,
     use_median: bool = False,
 ) -> dict | None:
-    # Step 1: date-level summary within (panel, year, date)
     by_pyd: dict[tuple[object, int, str], list[float]] = defaultdict(list)
     panel_group: dict[object, str] = {}
     for r in rows:
@@ -187,7 +211,6 @@ def analyze_panels(
         by_pyd[(pk, r["year"], r["date"])].append(r["ln_dur"])
         panel_group[pk] = group_fn(r)
 
-    # Step 2: equal-date mean (or median) per (panel, year)
     by_py: dict[tuple[object, int], list[float]] = defaultdict(list)
     for (pk, yr, _d), vals in by_pyd.items():
         agg = statistics.median(vals) if use_median else (sum(vals) / len(vals))
@@ -208,8 +231,8 @@ def analyze_panels(
 
     obs_beta = fe_decade_slope(panels)
     pct_dec = 100.0 * (math.exp(obs_beta) - 1.0)
+    ci_lo, ci_hi = fe_decade_ci(panels)
 
-    # Within-panel year permutation test (two-sided)
     rng = random.Random(SEED)
     ge_count = 0
     for _ in range(PERMS):
@@ -224,7 +247,6 @@ def analyze_panels(
             ge_count += 1
     p_val = (ge_count + 1) / (PERMS + 1)
 
-    # Leave-one-group-out (clan or unit)
     groups = sorted({panel_group[pk] for pk in panels})
     logo: dict[str, float] = {}
     for g in groups:
@@ -236,10 +258,12 @@ def analyze_panels(
     all_yrs = [yr for pts in panels.values() for yr, _ in pts]
     return {
         "panels": len(panels),
+        "panel_keys": list(panels.keys()),
         "panel_years": sum(len(pts) for pts in panels.values()),
         "year_min": min(all_yrs),
         "year_max": max(all_yrs),
         "pct_per_decade": pct_dec,
+        "ci_95": (ci_lo, ci_hi),
         "p_perm": p_val,
         "logo": logo,
     }
@@ -251,10 +275,11 @@ def fmt(name: str, r_mean: dict | None, r_med: dict | None) -> str:
     logo_vals = list(r_mean["logo"].values())
     logo_str = f"[{min(logo_vals):+.2f}%, {max(logo_vals):+.2f}%]" if logo_vals else "n/a"
     med_str = f"{r_med['pct_per_decade']:+.2f}% (p={r_med['p_perm']:.3f})" if r_med else "n/a"
+    lo, hi = r_mean["ci_95"]
     return (
         f"{name:28s} | pan={r_mean['panels']:3d} py={r_mean['panel_years']:3d} "
         f"({r_mean['year_min']}-{r_mean['year_max']}) | "
-        f"mean={r_mean['pct_per_decade']:+.2f}%/dec (p={r_mean['p_perm']:.3f}) | "
+        f"mean={r_mean['pct_per_decade']:+.2f}%/dec [{lo:+.2f}%, {hi:+.2f}%] (p={r_mean['p_perm']:.3f}) | "
         f"med={med_str} | LOGO={logo_str}"
     )
 
@@ -274,6 +299,7 @@ def main() -> None:
         ("S02: (clan, type)", lambda r: (r["clan"], r["ctype"]), lambda r: r["clan"], s02),
         ("S02: (clan, loc)", lambda r: (r["clan"], r["loc"]) if r["loc"] else None, lambda r: r["clan"], s02),
         ("S02: (clan, loc, type)", lambda r: (r["clan"], r["loc"], r["ctype"]) if r["loc"] else None, lambda r: r["clan"], s02),
+        ("S02 GAL-only: (clan, type)", lambda r: (r["clan"], r["ctype"]) if r["loc"] == "GAL" else None, lambda r: r["clan"], s02),
         ("S02>=2000: (clan, type)", lambda r: (r["clan"], r["ctype"]), lambda r: r["clan"], [r for r in s02 if r["year"] >= 2000]),
         ("S02>=2000: (clan, loc, type)", lambda r: (r["clan"], r["loc"], r["ctype"]) if r["loc"] else None, lambda r: r["clan"], [r for r in s02 if r["year"] >= 2000]),
     ]
@@ -282,6 +308,9 @@ def main() -> None:
         rm = analyze_panels(subset, pfn, gfn, min_years=3, min_span=5, use_median=False)
         rd = analyze_panels(subset, pfn, gfn, min_years=3, min_span=5, use_median=True)
         print(fmt(name, rm, rd))
+        if rm and name in {"S02: (clan, loc)", "S02: (clan, loc, type)"}:
+            locs = sorted({pk[1] for pk in rm["panel_keys"]})
+            print(f"  distinct loc in {name}: {locs}")
         if rm and name == "S02: (clan, loc, type)":
             print("  LOGO by clan:", {k: f"{v:+.2f}%" for k, v in rm["logo"].items()})
 
