@@ -5,6 +5,11 @@
 · [plan](../../experiments/missed-click-plan.md)
 · [replay](../../experiments/README.md#missed-clicks-on-the-bottom-array)
 
+**The 86-file test is pending.** The results below are from
+development. Five test files had already been processed, with
+their results recorded as unread, before the [full manifest](../../experiments/missed-click.sha256)
+was pinned. [Run history and planned checks](../../experiments/missed-click-plan.md#input-audit-before-inspecting-the-new-outcomes).
+
 ## How can a real peak disappear?
 
 In [#834](https://github.com/DenisSergeevitch/whales2human/pull/834),

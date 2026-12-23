@@ -15,11 +15,10 @@ import soundfile as sf
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import bottom_pressure as bp
-from missed_peaks import BAND, DEC19, DEC21, MS, RATE, digest, extract, strong
+from missed_inputs import DEC19, inputs
+from missed_peaks import BAND, MS, RATE, extract, strong
 from missed_geometry import check
 
-DEV = [DEC19, "2023-12-19--22-10-00.flac", DEC21]
-OLD = ["2023-12-01--01-30-00.flac", "2023-12-07--08-30-00.flac"]
 SHIFT = (-40, -20, 20, 40)
 DECOYS = [sign*d for d in range(60, 151, 10) for sign in (-1, 1)]
 LABELS = ("A1", "A2", "A3", "C", "B1", "B2", "B3")
@@ -321,24 +320,11 @@ def main():
     parser.add_argument("root", type=Path, help="folder containing the original FLACs")
     parser.add_argument("--file", action="append", help="restrict run to a listed name")
     args = parser.parse_args()
-    names = DEV + OLD + (HERE/"missed-click-sample.txt").read_text().split()
-    hashes = {}
-    for fn in ("bottom-pressure.sha256", "missed-click.sha256"):
-        if (HERE/fn).exists():
-            for row in (HERE/fn).read_text().splitlines():
-                sha, name = row.split()
-                hashes[name] = sha
+    hashes = inputs(args.root, args.file)
     work = args.root/"checks"
     work.mkdir(exist_ok=True)
-    if digest(args.root/"channels.yaml") != "3b9e4a5b7bb103950e2899683c5d6cd2cb69a518d9dfeb36ef705570c1d82744":
-        raise ValueError("Wrong channel layout")
-    for name in args.file or names:
-        if name not in names:
-            raise ValueError(name)
+    for name, sha in hashes.items():
         path = args.root/name
-        sha = digest(path)
-        if name in hashes and sha != hashes[name]:
-            raise ValueError("Wrong version of "+name)
         start = 300 if name == DEC19 else 0
         save(path, sha, start, extract(path, start), work)
 

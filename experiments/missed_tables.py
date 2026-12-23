@@ -2,13 +2,13 @@
 from collections import Counter
 import csv
 import hashlib
-import json
 from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from missed_scores import forecast
+from missed_inputs import DEV, OLD, manifest, report
+from missed_scores import forecast, read
 
 PARENT = "66dc8c3d290f0980b163528942b17bbab0702723dfb10e6cafa7f5e75417f1d3"
 
@@ -66,9 +66,11 @@ def tables(result, sample, files, trials, controls, witnesses):
                                   cc=" ".join(f"{v:.4f}" for v in h[0]["cc"]),
                                   nextA=" ".join(map(str, nxt or [])), mic=name,
                                   alignments=w["n"], expected=w.get("expected", ""),
+                                  anchors=" ".join(map(str, w.get("anchors", []))),
                                   near=" ".join(map(str, w.get("near", []))),
                                   veto=" ".join(map(str, w.get("veto", []))),
                                   hit=w.get("hit") or "", false=len(w.get("false", [])),
+                                  false_ms=" ".join(map(str, w.get("false", []))),
                                   corr=round(w["cc"], 4) if "cc" in w else "",
                                   margin=round(w["margin"], 4) if "margin" in w else "",
                                   fits=w.get("nominal", ""), grid=w.get("settings", ""),
@@ -102,7 +104,7 @@ def parent(root, trials):
                           stable=int(v["ordered"] == "1" and v["uneven"] == "0"))
             original_test.append(issued | (r or {}))
         if r is None:
-            assert v["split"] == "reserve" and 5*gap < 8*m
+            assert v["file"] not in DEV+OLD and v["split"] == "reserve" and 5*gap < 8*m
             continue
         for old, new in [("a1_a", "cue"), ("path_a", "a"), ("path_b", "b"),
                          ("flag", "flag"), ("own", "own"), ("loud", "loud")]:
@@ -119,17 +121,17 @@ def parent(root, trials):
 
 def main(root):
     files, trials, controls, witnesses = [], [], [], []
-    names = (HERE/"missed-click-sample.txt").read_text().split()
-    hashes = {}
-    for path in sorted((root/"checks").glob("*.flac.[AB].json")):
-        result = json.loads(path.read_text())
-        name = result["file"]
-        sample = ("new" if name in names else "dev" if name[8:10] in ("19", "21") else "old")
-        assert hashes.setdefault(name, result["sha256"]) == result["sha256"]
-        tables(result, sample, files, trials, controls, witnesses)
-    assert len(files) == 2*len(hashes) and len(set(hashes.values())) == len(hashes)
-    assert len(names) == len(set(names)) == 86 and len(hashes) == len(names)+5
-    assert len({n[:10] for n in names}) == 35 and set(names) <= hashes.keys()
+    if not __debug__:
+        raise RuntimeError("Run without -O to enable all checks")
+    hashes = manifest()
+    expected = {f"{name}.{side}.json" for name in hashes for side in "AB"}
+    actual = {p.name for p in (root/"checks").glob("*.flac.[AB].json")}
+    if expected != actual:
+        raise ValueError("Check missing or unexpected reports "+str(expected ^ actual))
+    for name, digest in sorted(hashes.items()):
+        sample = "dev" if name in DEV else "old" if name in OLD else "new"
+        for side in "AB":
+            tables(report(root, name, digest, side), sample, files, trials, controls, witnesses)
     parent(root, trials)
     out = root/"summary"
     out.mkdir(exist_ok=True)
@@ -140,9 +142,12 @@ def main(root):
             writer.writeheader()
             writer.writerows(items)
         print(stem, len(items))
-    (out/"missed-click.sha256").write_text(
-        "".join(f"{v}  {k}\n" for k, v in sorted(hashes.items())), newline="\n")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if sys.argv[2:] == ["--parent-only"]:
+        if not __debug__:
+            raise RuntimeError("Run without -O to enable all checks")
+        parent(Path(sys.argv[1]), list(read(HERE, "trials")))
+    else:
+        main(Path(sys.argv[1]))

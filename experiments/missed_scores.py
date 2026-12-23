@@ -157,16 +157,75 @@ def read(root, kind):
             yield {k: int(v) if v.isdecimal() else v for k, v in r.items()} | {"date": r["file"][:10]}
 
 
+def audit(root, files, trials, controls):
+    """Validate the denominators and reconstruct corroborations from individual probes."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from missed_inputs import DEV, OLD, manifest
+
+    expected = {("dev" if n in DEV else "old" if n in OLD else "new", n[:-5], side)
+                for n in manifest() for side in "AB"}
+
+    def key(r):
+        return r["sample"], r["file"], r["view"]
+
+    assert len(files) == len(expected) and {key(f) for f in files} == expected
+    for table in (trials, controls):
+        assert all(key(r) in expected for r in table)
+        assert len({(key(r), r["t"]) for r in table}) == len(table)
+    paired = Counter(key(r) for r in trials if r["a"] != "")
+    pauses = Counter(key(r) for r in trials if r["repair"])
+    for f in files:
+        assert f["extensions"] == f["short"]+f["edge"]+f["regular"]
+        assert f["regular"] == f["missing"]+f["early"]+f["order"]+f["ok"]
+        assert f["regular"] == paired[key(f)]+f["noA"]+f["reuse"]+f["overlap"]
+        assert f["pauses"] == pauses[key(f)] <= f["ok"]
+    probes = defaultdict(list)
+    with (root/"missed-witnesses.csv").open(newline="") as f:
+        for w in csv.DictReader(f):
+            offsets = set(map(int, w["false_ms"].split()))
+            assert len(offsets) == int(w["false"])
+            assert all(60 <= abs(d) <= 150 and d % 10 == 0 for d in offsets)
+            probes[key(w), int(w["t"])].append(w)
+    for r in trials:
+        assert bool(r["repair"]) == (r["status"] == "ok" and 5*r["gap"] >= 8*r["m"])
+        if not r["triples"]:
+            assert r["repair"] != "restored"
+            continue
+        ws = probes.pop((key(r), r["t"]))
+        labels = ("C", "B1", "B2", "B3") if r["view"] == "A" else ("C", "A1", "A2", "A3")
+        assert len(ws) == 4 and {w["mic"] for w in ws} == set(labels)
+        assert all(int(w["tri"].split()[0]) == r["t"]+r["first"] for w in ws)
+        if r["repair"] == "restored":
+            assert r["triples"] == 1 and r["mic"] in (1, 2, 3)
+            confirmed = [w for w in ws if w["hit"]]
+            assert all(w["hit"] == w["near"] and not w["veto"] for w in confirmed)
+            assert r["confirm"] == len(confirmed)
+            assert r["align"] == sum(w["alignments"] == "1" for w in ws)
+            assert r["false"] == len({d for w in ws for d in w["false_ms"].split()})
+            assert r["physical"] == any(w["fits"] == "111111" for w in confirmed)
+    assert not probes
+
+
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run without -O to enable all checks")
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent
     tables = [list(read(root, k)) for k in ("files", "trials", "controls")]
+    audit(root, *tables)
     for sample, view in [("dev", "A"), ("old", "A"), ("new", "A"), ("new", "B")]:
         print("\n", sample, view)
         summary(*([r for r in table if r["sample"] == sample and r["view"] == view]
                   for table in tables))
-    for whole_dates in (False, True):
-        print("\nExclude #411", "dates" if whole_dates else "files")
+    first = {n[:-5] for n in Path(__file__).with_name("missed-click-sample.txt").read_text().split()[:5]}
+    shared = {r["file"] for r in tables[0] if r["sample"] == "new" and
+              r["date"] >= "2023-12" and r["file"].endswith("--22-00-00")}
+    other = {"2023-11-30--04-10-00", "2023-12-03--02-20-00", "2023-12-10--08-30-00",
+             "2023-12-14--01-10-00", "2023-12-28--17-10-00", "2024-01-08--17-00-00"}
+    assert len(shared) == 25 and len(shared | other) == 31
+    for label, omit, by_date in [("#411", shared, False), ("#411", shared, True),
+                                 ("early run", first, False), ("early run", first, True),
+                                 ("#411 and #1064", shared | other, False)]:
+        print("\nExclude", label, "dates" if by_date else "files")
+        dates = {n[:10] for n in omit} if by_date else set()
         summary(*([r for r in table if r["sample"] == "new" and r["view"] == "A"
-                   and (r["date"] < "2023-12" or
-                        (not whole_dates and not r["file"].endswith("--22-00-00")))]
-                  for table in tables))
+                   and r["file"] not in omit and r["date"] not in dates] for table in tables))

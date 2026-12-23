@@ -1,13 +1,15 @@
 """Independent remeasurement at the exported decision ticks, without importing the tracker."""
 from collections import Counter
 from itertools import combinations
-import json
 from pathlib import Path
 import sys
 
 import numpy as np
 from scipy.signal import butter, lfilter
 import soundfile as sf
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from missed_inputs import inputs, report
 
 RATE = 50000
 B, A = butter(4, [0.04, 0.20], btype="bandpass")
@@ -129,11 +131,11 @@ def verify(f, trial, totals):
 if __name__ == "__main__":
     root = Path(sys.argv[1])
     totals = Counter()
-    for p in sorted((root/"checks").glob("*.flac.[AB].json")):
-        trial = json.loads(p.read_text())
-        if len(sys.argv) > 2 and trial["file"] not in sys.argv[2:]:
-            continue
-        with sf.SoundFile(root/trial["file"]) as f:
-            verify(f, trial, totals)
-        totals["views"] += 1
+    if not __debug__:
+        raise RuntimeError("Run without -O to enable all checks")
+    for name, digest in inputs(root, sys.argv[2:]).items():
+        with sf.SoundFile(root/name) as f:
+            for side in "AB":
+                verify(f, report(root, name, digest, side), totals)
+                totals["views"] += 1
     print(dict(totals))

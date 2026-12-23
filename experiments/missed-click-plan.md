@@ -181,3 +181,103 @@ files from December and January. Report sensitivity omitting those
 files and omitting their whole dates (leaving November). The primary
 comparison is on different dates from #834. No guarantee of novelty
 relative to the whole repository, including earlier work on buoys.
+
+## Input audit before inspecting the new outcomes
+
+2026-12-23 UTC. The [86 names](missed-click-sample.txt) are unchanged from 8054276
+apart from line endings. **The hashes were late for five files.**
+The paused December 21 run had written results for both views of
+the first five names in that list (UTC November 26 at 11:30 and
+14:50, November 27 at 21:40, November 30 at 04:10 and December 3
+at 02:20). The handoff recorded the new outcomes as unread.
+I checked which reports existed and left their contents unopened.
+The development results above were known. No new test outcomes
+were read when preparing the [manifest](missed-click.sha256).
+For those five files the manifest documents provenance after the
+first computation.
+
+Require the complete manifest, check the layout and all requested
+bytes before running the detector, then replay into an empty directory.
+Compare the five previous pairs of reports after the replay. Keep all
+86 in the primary test. Also show the result excluding those five
+recordings and, separately, their four UTC dates. Preserve the planned
+#411 exclusions. No replacement, refit or change to the scoring rules.
+[#1064](https://github.com/dreamdes7/whales2human/blob/6bfaa98d83a5cf3476b9bb2c5f8e09b0417eaa44/experiments/bmh-3d-pace.sha256)
+uses six of these files and shares 25 dates. Report an additional
+check excluding those six files together with #411's 25. All such
+checks are sensitivities to reuse. Only the full primary test
+determines the verdict.
+
+### Details from the frozen implementation
+
+These are transcribed from [dfab897](https://github.com/Waland2/whales2human/tree/dfab89768b83797c40af6dfa96d51feea09706a3/experiments)
+to allow a separate recount. Times are inclusive unless specified.
+A tick is 20 µs. Use all 600 s except on 19 December 22:00, where
+the run starts at 300 s. No alignment adjustment before detection.
+
+1. As in [#70](bottom_pressure.py), apply a causal fourth-order
+   Butterworth 4–20 kHz bandpass at 200 kHz, initialized to zero.
+   Keep every fourth sample from the first. Use RMS over 25 ticks
+   centered on each tick. Search from 1.1 s into the excerpt to
+   0.1 s before file end (exclusive). For a tick `t` the background
+   is the median of 50,000 RMS values starting at `t−50013` rounded
+   down to a multiple of 5,000. Require positive background. Primary
+   peaks are maxima over ±1,250 ticks at ≥2.8 times background,
+   relaxed over ±150 ticks at ≥2.3. Ties for the maximum qualify.
+2. Process reference peaks in time order. Try all unused second
+   and third peaks within 221 and 200 ms respectively, separated
+   from each other by ≤207 ms. Expire a path after 2 s. For each
+   triple match both delays to the last delays within 150 ticks.
+   Extend the unique longest match, retiring the other matches.
+   On a tie retire all matches. Without a winner seed one path per
+   triple, in ascending second then third tick order. On extension
+   occupy the last two triples' second and third peaks. Retire
+   singletons using occupied peaks or the winner's initial reference
+   tick. Test a path when extended, with `t < 597.5` seconds.
+3. For a pair, no A and B history clicks may share a tick on any
+   sensor. For every cross-history combination at least one delay
+   must differ by ≥600 ticks. Reject if any three of the 16 reference
+   time differences span ≤400 ticks. Among regular distinct A paths
+   ending strictly between B3 and B4 on the reference sensor, take
+   the latest, breaking ties by higher path ID. Then reject either
+   query reused on this file and view, or any two of the eight
+   ticks less than 1,200 ticks apart on any detector channel.
+4. For each reference click filter 56 ms starting 44 ms before its
+   peak. In the final 24 ms take 240 successive mean powers over
+   20 samples each. Level is 10 log10 of the greatest five-bin
+   moving mean. Subtract the mean from the square roots of the 240
+   powers, form the autocorrelation sums at lags 10 through 100
+   bins and normalize this vector to unit length. Compare Euclidean
+   distances as above. Weak means any B4 ratio <5. Busy means ≥6
+   primary reference peaks in `[t−2 s,t)`. Uneven means a B gap
+   deviated by >5% of the median. Apply the same test and tracker
+   to both views separately.
+5. For a candidate take each B4 template from 120 samples before to
+   120 samples after its tick, right endpoint excluded, and maximize
+   absolute normalized correlation over offsets −80 through +80 raw
+   samples at 200 kHz. Use the first qualifying triple in time order
+   for the loose comparison even if several qualify. For a one-peak
+   restoration both the suppressed tick and the earlier reference
+   return must be strictly after the 250 ms decision. If paired,
+   require the restored triple after A's query on every detector.
+   Insert only that peak. Preserve the path IDs and all history ticks
+   and require the first later A extension to agree, including absence.
+6. A fourth-sensor alignment must have coverage of the full search
+   span plus 4 ms at both ends of the five-peak history and return.
+   Try each strong peak near B4 as the offset anchor. Require exactly
+   one strong peak within 4 ms at each of the five predicted times,
+   and a unique such offset. The withheld waveform comparison uses
+   the same template and lag rule on that sensor. For the geometry
+   check subtract squared propagation distances, solve the resulting
+   quadratic, and require nonnegative ranges agreeing to <0.0001 m
+   on all four receivers. Only the clock-grid diagnostic varies timing.
+   Use each fixed offset triple for all six pulses but allow separate
+   positions. No depth or range prior. A nominal fit requires all
+   six pulses on the same four sensors.
+7. A break uses strict >10%. Average squared probability errors
+   within date, then across dates having scored returns. For missing
+   bounds include every issued pair, assigning all unscored outcomes
+   first to no break then to break. Dates with pauses enter the
+   recovery comparison even if no witness aligns. Use the 250th and
+   9,750th ordered bootstrap draws. Use seed 1045 independently per
+   comparison and count ties in rotation tails.
