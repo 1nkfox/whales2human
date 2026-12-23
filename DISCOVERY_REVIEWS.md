@@ -262,6 +262,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#74](https://github.com/DenisSergeevitch/whales2human/pull/74). No discovery changed. See [Hawaii pace](theories/current/hawaii-pace.md). October error rose and July had no eligible paths. Both encounters were reused.*
 
+*2026-12-23 · @Nafarion · [#1851](https://github.com/DenisSergeevitch/whales2human/pull/1851). No discovery changed. [Which ending sounds closer?](theories/failed/audible-returns.md) failed the day and baseline checks. Matching level can recover a tag role without a reliable forecast of rhythm.*
+
 *Reviewed 2026-12-20 in [PR #281](https://github.com/DenisSergeevitch/whales2human/pull/281). No discovery changed. The [continuation forecast](theories/failed/partner-bits.md) lost 0.120 bits per turn on seven development dates. Before screening, a shifted opening beat the actual one on 11 matched turns from an extra date. [After screening for suspected tag release](theories/failed/partner-bits.md#suspected-tag-release), the loss was 0.1085 bits per turn. Only the extra date’s matched comparison reversed in favor of the actual opening.*
 
 *Reviewed 2026-12-22 in [#1215](https://github.com/DenisSergeevitch/whales2human/pull/1215). No discovery changed. The [H4 comparison](theories/failed/partner-step.md) reuses previously examined dates. Common activity and retrospective role assignments prevent a listener claim.*
