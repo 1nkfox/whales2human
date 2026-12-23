@@ -161,7 +161,7 @@ def gain(means):
     return 100 * (1 - means[1] / means[0])
 
 
-def compare(labels, rows, simultaneous=False, forward=False, replay=False):
+def compare(labels, rows, simultaneous=False, forward=False, replay=False, fixed=False):
     units = labels[:, 0]
     held = np.unique(units)
     print(
@@ -171,14 +171,19 @@ def compare(labels, rows, simultaneous=False, forward=False, replay=False):
         dict(zip(held.tolist(), [int(np.sum(units == u)) for u in held])),
     )
     estimates = []
-    for i, mode in enumerate(
-        ("bridge",) if replay else MODES + (("bridge-to-intact",) if forward else ())
-    ):
-        hist = i if i < 3 else 0
+    # Each comparison specifies the columns for B's history, A's cue and B's target.
+    variants = [(name, i, i, i) for i, name in enumerate(MODES)]
+    if replay:
+        variants = variants[:1]
+    if forward:
+        variants.append(("bridge-to-intact", 0, 0, 2))
+    if fixed:
+        variants.extend([("A-adjacent", 0, 1, 0), ("A-intact", 0, 2, 0)])
+    for mode, hist, cue, target in variants:
         x = np.column_stack(
-            (rows[:, 0, hist], rows[:, 3 if simultaneous else 1, hist, 0])
+            (rows[:, 0, hist], rows[:, 3 if simultaneous else 1, cue, 0])
         )
-        y = rows[:, 4 if forward else 2, min(2, i), 0]
+        y = rows[:, 4 if forward else 2, target, 0]
 
         def fit(use, x=x, y=y):
             g = units[use]
@@ -187,6 +192,10 @@ def compare(labels, rows, simultaneous=False, forward=False, replay=False):
             return means, err
 
         by, err = fit(slice(None))
+        if mode == "bridge":
+            original = err[:, 0]
+        elif mode.startswith("A-"):
+            assert np.array_equal(original, err[:, 0])
         losses = by.mean(0)
         point = gain(losses)
         leave = [gain(fit(units != u)[0].mean(0)) for u in held]
@@ -237,8 +246,8 @@ def audit(labels, r, replay=False, stress=0):
         )
     if not stress:
         compare(labels[matched], r[matched])
-        compare(labels[matched], r[matched], simultaneous=True)
-    compare(labels[forward], r[forward], forward=True)
+        compare(labels[matched], r[matched], simultaneous=True, fixed=True)
+    compare(labels[forward], r[forward], forward=True, fixed=not stress)
 
 
 if __name__ == "__main__":
