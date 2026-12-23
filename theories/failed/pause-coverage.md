@@ -62,7 +62,10 @@ five dates but the loss on April 16 outweighs all four improvements.
 The mean gain is −.03821 nat. Dropping one date or known wearer
 gives −.11113 to +.15475. Only 571/999 rotations lose to the
 observed pressure alignment. Excluding tags already shallower than
-2 m leaves 17 windows and +.01559 nat. This cannot separate real
+2 m leaves 17 windows and +.01559 nat. Looking at 106b after scoring, all
+five shallow windows have a further mark (pressure loss 1.537,
+constant .391). In the remaining four, two have a mark and
+pressure still loses (1.150 vs .760). This cannot separate real
 behavior near the surface from annotation loss. No change to
 [the existing coverage warning](../current/deaf-surface.md).
 

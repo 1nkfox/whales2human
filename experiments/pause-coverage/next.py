@@ -59,6 +59,12 @@ def transfer(train, test):
         describe(kept, gain)
     null = w @ np.logaddexp(0, shifted[ok] * (1 - 2 * y))
     print("rotations beaten", sum(null > w @ loss[:, 3] + 1e-10), len(null))
+    # Inspect the largest reversal after scoring, preserving the original forecasts.
+    for shallow in [True, False]:
+        ix = [
+            i for i, r in enumerate(kept) if r["tag"] == "106b" and bool(r["M"][-1]) == shallow
+        ]
+        print("106b shallow", shallow, len(ix), int(y[ix].sum()), loss[ix].mean(axis=0))
     # Post hoc check. Convolve the finite lists of weighted tag losses.
     exact = np.zeros(1)
     for tag in sorted({a["tag"] for a in kept}):
