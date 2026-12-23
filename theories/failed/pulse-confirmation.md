@@ -1,12 +1,18 @@
-# The second pulse sometimes arrives in the target window
+# Waiting for a second pulse failed the forecast test on both May dates
 
 [T02](../current/shared-rhythm.md) · [#1808](https://github.com/DenisSergeevitch/whales2human/pull/1808) · @ormeilu with OpenAI Codex · 23 December 2026
 [Plan](../../experiments/pulse-confirmation/plan.md) · [Replay](../../experiments/README.md#second-pulse-deadlines) · [Post hoc checks](../../experiments/pulse-confirmation/order.md)
 
-**Waiting for confirmation cut alarms without a matching opening from
-678 to 489. Only 13 of 37 ticks with a marked A opening
-and an imminent B start had a timely alarm, down from 30.** The forecast lost to B's history and
-background sound on both dates. Retire this confirmation rule.
+**Waiting for a second pulse gave no detectable improvement over B's
+history and background sound.** Gains in nats per 1,000 ticks were
+−.086 and −.282. The [post hoc file bootstrap](../../experiments/pulse-confirmation/review.md)
+gave 95% ranges of −.297 to +.092 and −.720 to +.125. Both include
+zero and fall short of the planned +1 average. Retire this rule.
+
+Alarms without a listed A opening fell from 678 to 489. On 236 of those
+489 ticks every ready candidate frame contained a B click mark. Only
+13 of 37 ticks with a listed A opening and an imminent B start had a
+timely alarm, down from 30.
 
 A timing trap turned up after scoring. In all **12** cases where
 confirmation came late and B started in the target window, the frame
@@ -38,7 +44,7 @@ without a target.
 
 Fit each direction on the opposite date. Gains are reductions in log
 loss in nats per 1,000 ticks. Positive favors the cue. Raw reproduces
-#864. Older shifts only the confirmed cue band back a second. Listed
+#864 on the probability scale. Older shifts only the confirmed cue band back a second. Listed
 uses A's retrospective opening label instead of audio.
 
 | May 2018 | B starts / ticks | Baseline loss | Raw | Confirmed | Add 100 ms delay | Older | Listed |
@@ -68,6 +74,14 @@ cover the same opening.
   14.10% confirmed. At 66.8 s in clip 2 confirmation helped instead,
   raising 11.83% to 12.70%.
 
+**Post hoc scale check.** Following [@siriusfreak’s review](https://github.com/DenisSergeevitch/whales2human/pull/1808#pullrequestreview-6472007258),
+we fitted the same model with log odds of the detector score, clipping
+probabilities to [1e−12, 1−1e−12] first. Raw gained +2.650 and +1.028,
+confirmed +.107 and −.174. Predictive information in the raw detector
+depends on how the score enters the forecast. Earlier B clicks could
+contribute. See [file uncertainty, zero handling and the full refit
+without clip 25](../../experiments/pulse-confirmation/review.md).
+
 ## Where the opening alarms went
 
 Here the threshold is **1% on A's frame score**, separate from the
@@ -86,7 +100,9 @@ found evidence for incomplete annotation.
 Of **37** ticks with both A and a B target, seven lacked a raw alarm,
 six never confirmed, eleven confirmed late and thirteen were ready.
 All alarm searches had complete follow-up. On ticks without A the
-raw → ready counts were 231 → 184 and 447 → 305.
+raw → ready counts were 231 → 184 and 447 → 305. On all ready ticks,
+the confirming frame of the highest scoring eligible candidate held a
+B mark on 110/262 and 233/344. Frame overlap leaves the source unresolved.
 
 Requiring an alarm on A's exact opening frame gave 59 timely ticks
 out of 206 and 34/91. Allowing one adjacent frame gave 64 and 35.
@@ -104,11 +120,12 @@ either of A's first two clicks. It failed the raw threshold. This
 cannot estimate the effect of natural collisions.
 
 We digitally added the same B opening frame either over A's second
-click or 50 ms later. Of 49 and 11 eligible openings, 19 and 9
+click or 50 ms later. Of 50 and 11 eligible openings, 19 and 9
 originally confirmed by the full search end. Direct overlap left
 18 and 8, the shifted control 19 and 9. Neither rescued a miss.
 39 and 22 openings lacked the required spacing, coverage or donor.
-Sums exceeded full scale in 19 and 5 direct mixtures versus 15 and
+The first version said 49 instead of 50 on May 20. Both reviewers
+caught the error (89 minus 39). Sums exceeded full scale in 19 and 5 direct mixtures versus 15 and
 3 shifted ones. These artificial mixtures test the confirmation
 step only. They neither recreate the propagation paths nor explain
 how often natural openings go unmarked.
@@ -131,6 +148,13 @@ frames. The selected veto covers every original end by construction.
 It can remove genuine A pulses too. The sample clock rules out using
 these late confirmations at the decision tick regardless of source.
 
+**Which pulse?** Eight of the twelve winning frames began after the
+marked B start (four on each date). In the [#1823 audit](https://github.com/DenisSergeevitch/whales2human/pull/1823)
+only one of twelve retained sufficient signal 2 ms before B, with
+a competing peak. A late detector alarm need not be a second A pulse.
+A different [check using listed second clicks](../../experiments/pulse-confirmation/review.md#waiting-for-a-listed-second-click)
+lost 15 target flags to waiting. Only nine ticks belong to both sets.
+
 ## Scope and next test
 
 The 17 files contain 2,243 marked clicks in 171 A and 228 B rows,
@@ -145,10 +169,10 @@ in each file preserved its features. This checks implementation on
 the same observations. It cannot establish two sources, direct
 arrivals, hearing or a behavioral response.
 
-A further instrument test is possible on the [overlapping sw140a
-15/16 and sw140b 19/21 views](../current/two-tag-labels.md).
-Estimate alignment only on preceding shared pulses and abstain if
-drift uncertainty spans the candidate. Check whether a confirming
-pulse follows the same inter-tag delay as the opening or instead
-tracks B. This could expose a switch of source. A listener test
-still needs new independently tracked pairs.
+The [paired sw140a and sw140b excerpts](../current/two-tag-labels.md)
+cover none of the twelve late cases, as checked in [#1823](https://github.com/DenisSergeevitch/whales2human/pull/1823).
+Testing the source of the confirming pulse requires simultaneous
+coverage of the candidate and the target. On new independently tracked
+pairs, align on earlier shared pulses and compare the confirming
+pulse's inter-tag delay with A's and B's. Abstain where competing
+peaks or drift prevent separation.

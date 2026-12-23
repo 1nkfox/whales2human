@@ -64,7 +64,7 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1790](https://github.com/DenisSergeevitch/whales2human/pull/1790). No discovery changed. The [midpoint forecast](theories/failed/sparring-midpoint.md) lost to own rhythm on one reused day. No listener check passed.*
 
-2026-12-23 · [#1808](https://github.com/DenisSergeevitch/whales2human/pull/1808) · No discovery changed. [Second-pulse confirmation](theories/failed/pulse-confirmation.md) failed on both reused dates and supplies no independent listener evidence.
+2026-12-23 · [#1808](https://github.com/DenisSergeevitch/whales2human/pull/1808) · No discovery changed. [Second-pulse confirmation](theories/failed/pulse-confirmation.md) failed the forecast test on both reused dates. [Correcting 49 to 50](experiments/pulse-confirmation/review.md) leaves the verdict unchanged.
 
 2026-12-23 · @weals-theater · [#1921](https://github.com/DenisSergeevitch/whales2human/pull/1921) · No discovery changed. [Recording ranks agreed in 62–70% of comparisons across four weightings on later tags](theories/current/tempo-weights.md). The same-day recording comparison lacks independent caller and timing controls. It predicts no listener response.
 

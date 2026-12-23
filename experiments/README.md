@@ -25420,6 +25420,7 @@ Keep the detailed output private. No manual matching.
 python3 -m pip install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 xlrd==2.0.2
 python3 -I experiments/pulse-confirmation/run.py "$D" --details > "$D/confirmation.txt"
 python3 -I experiments/pulse-confirmation/check.py "$D" "$D/confirmation.txt"
+python3 -I experiments/pulse-confirmation/review.py "$D"
 ```
 
 Expect 2,648 and 2,108 ticks, confirmed gains −0.08559 and −0.28163
@@ -25427,6 +25428,9 @@ nats per 1,000. The checker rebuilds ticks and alarm deadlines from
 integer samples, marks and exported opening alarms. It reports 8 and
 4 late confirmations with B targets and checks losses from logits.
 Ticks and frame ends in the detail file are centiseconds from file zero.
+The [post hoc review](pulse-confirmation/review.md) checks 50 and 11
+eligible mixtures, B marks in 110 and 233 confirming frames, raw logit
+gains +2.650 and +1.028 and confirmed logit gains +.107 and −.174.
 
 ## Pacific five of six
 
