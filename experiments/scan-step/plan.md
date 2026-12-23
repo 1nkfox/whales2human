@@ -22,3 +22,5 @@ Frozen before any turning was set beside any gap. Owner @boris-timofeenko.
 **Power** is reported before the score. **Check:** a second program that works from click to click and uses ranks.
 
 **Power, before the score:** 20 tags, 13 dates, 2,674 windows. A slope of −0.2 would be found in 64% of made-up sets, −0.3 in 94%, −0.5 and −1 always, with 4% false alarms.
+
+**Notes for a rebuild, added on 23 December 2026 after the score, on the advice of @siriusfreak.** Rules that the program follows and the plan does not name: a dive is a stretch below 200 m. Its bottom part, from the first to the last second deeper than 70% of the greatest depth, must have 300 s. A window needs 8 clicks, a tag 40 windows. Windows start at the first second of the bottom part and follow without gaps. Of 12,278 windows 2,674 were kept, 8,948 fell only to a buzz or pause nearby, 548 only to too few clicks and 108 to both, by the recount. The score drew 500 shuffles and not 1000.

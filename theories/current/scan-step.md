@@ -1,6 +1,6 @@
 # T-1894 · A hunting sperm whale turns its beam sideways by an even step from click to click
 
-**When a searching sperm whale clicks less often, it turns its nose more slowly, and sideways the two cancel out.** With gaps 10% longer the turning sideways is about 9% slower: slope −0.94 (95% from −1.17 to −0.70), where −1 is an even step. That is seen on 18 of 20 tags. Up and down nothing of the kind is seen (+0.06). The step is much the same from whale to whale, 0.35 to 0.49 degrees a click on 19 of 20 tags. **The planned test, on turning in any direction, found a tie but no even step** (−0.45, p = .002). The sideways part was seen afterwards. Foretold for three whales left out before, it held by the rule (−0.57, p = .003), but one whale of the three carries it.
+**When a searching sperm whale clicks less often, it turns its nose more slowly, and sideways the two cancel out.** With gaps 10% longer the turning sideways is about 9% slower: slope −0.94 (95% from −1.17 to −0.70), where −1 is an even step. That is seen on 18 of 20 tags. Up and down nothing of the kind is seen (+0.06). The step is much the same from whale to whale, 0.35 to 0.49 degrees a click on 19 of 20 tags (for each window the turning sideways a second times the median gap, then the median over windows). **The planned test, on turning in any direction, found a tie but no even step** (−0.45, p = .002). The sideways part was seen afterwards. Foretold for three whales left out before, it held by the rule (−0.57, p = .003), but one whale of the three carries it. Without that whale the mean is −0.04.
 
 ![Turning of the nose against the gap between clicks, sideways and up and down](../../experiments/scan-step/results/step.png)
 
@@ -24,7 +24,7 @@ Search phase only: deeper than 70% of the greatest depth of the dive, no buzz or
 
 A slope of −0.3 would have been found by the first test in 94% of made-up sets. Both tests moved the turning of each dive round against its clicks for the level of chance.
 
-**The three whales of the second plan** give −0.13, −1.63 and +0.06. The rule was passed, but this is thin. They swam on the same days as three whales of the first set.
+**The three whales of the second plan** give −0.13, −1.63 and +0.06. A recount by @siriusfreak with other random draws puts the p at .004 to .007. The rule was passed, but this is thin. They swam on the same days as three whales of the first set.
 
 ## Trying to break it
 
@@ -52,6 +52,8 @@ Either way the turning and the clicking of a searching whale are one act.
 - The nose is smoothed below 0.08 Hz, so turning within a stroke is not seen. The step of 0.4 degrees is that of the smoothed path. The tag sits on the body, and a sperm whale can hardly turn its head without it.
 - The gap varies by only 10% within a dive once depth is taken out.
 - The first program drew 500 and not 1000 shuffles for the score, to save time.
+
+- **Recount.** @siriusfreak rebuilt both plans, the matching, the second program and the diagnostics from the raw files with a program of their own, and gets the same slopes. With 1000 shuffles as frozen, the first test has p = .001.
 
 ## What to preserve
 
