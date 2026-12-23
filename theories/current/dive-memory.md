@@ -3,7 +3,7 @@
 **On 43 dates with one tagged whale each, neighbouring dives were alike in depth and in the silence before them, more than the same dives in random order** (p = .0002 for both).
 For the length of the hunt this was not shown (p = .052).
 
-A pressure-based exploratory comparison from 13 reused S06 date codes also found adjacent depth similarity against shuffled dive order (+.056 vs −.198, p .0044), but the score reversed after removing a linear trend (−.338, p .979). This does not separate short-term carryover from slow within-deployment change ([T-1376 pressure audit](s06-depth-carryover.md), [#2074](https://github.com/DenisSergeevitch/whales2human/pull/2074)).
+A pressure-based exploratory comparison on reused S06 records gave a raw adjacent-rank product of −.021 after repairing depth and truncating at release, above the shuffled mean of −.229 (p .021) on 12 dates. Date omissions span both signs and the detrended score shows no excess over its shuffle. The result does not identify short-term carryover or distinguish it from slower change ([T-1376 pressure audit](s06-depth-carryover.md), [#2074](https://github.com/DenisSergeevitch/whales2human/pull/2074)).
 
 **Why it matters here.** A listener test asks what a whale would have done without the other whale. Several take the answer from the whale's own other dives in any order.
 [T-1229](companion-stop.md) and [T-1328](silence-or-schedule.md) shuffle the **lengths** of hunts, where we found no clear problem. Our [T-1357](https://github.com/DenisSergeevitch/whales2human/pull/1357) also shuffles **pauses**, which are not quite free. A test on depth would be affected most.
