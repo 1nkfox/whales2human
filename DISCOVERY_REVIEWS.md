@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2066](https://github.com/DenisSergeevitch/whales2human/pull/2066). No discovery changed and the progress bar is unchanged. [Buzz after buzz](theories/failed/buzz-after-buzz.md): the near miss of check A1 in T-429 did not repeat on three other dates, 773 buzzes, p .73.*
+*Reviewed 2026-12-23 in [#2066](https://github.com/DenisSergeevitch/whales2human/pull/2066). No discovery changed and the progress bar is unchanged. [Buzz after buzz](theories/failed/buzz-after-buzz.md): the near miss of check A1 in T-429 did not repeat on three other dates, 773 buzzes, p .73. After review: without "buzzes" listed at the surface p .58, same reading.*
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 

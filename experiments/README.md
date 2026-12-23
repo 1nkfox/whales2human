@@ -41701,6 +41701,8 @@ Python 3.13, numpy 2.5.5, pandas 3.1.2 (recount only), rdata 1.1.0. No manual st
 "$P" -I experiments/buzz-after-buzz/more_dates.py "$D" --checks
 "$P" -I experiments/buzz-after-buzz/recount.py "$D"
 "$P" -I experiments/buzz-after-buzz/after.py "$D"
+"$P" -I experiments/buzz-after-buzz/surface.py "$D"
+"$P" -I experiments/buzz-after-buzz/surface.py "$D" --power
 ```
 
 Each takes under a minute. Expect 773 events, +0.0201 and p .7346. The recount gives +0.0201 and p .7310 with every fifth wrong clock.

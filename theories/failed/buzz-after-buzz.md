@@ -35,6 +35,20 @@ Whales feed in spells, so on 16 September even wrong clocks often give +7.8.
 - **One buzz on two lists?** sw03_253a and b start 17 buzzes within 3 s of each other, against 8 at wrong clocks. Some may be one buzz listed twice. The test starts at 3 s, so they do not count.
 - **Recount.** [recount.py](../../experiments/buzz-after-buzz/recount.py), written from the plan before the score was seen, shares no code. Same 773 buzzes, same three differences to four decimals, p .73. The same agent wrote both programs, and both take the clocks as given.
 
+## Buzzes that are not buzzes
+
+*Added 23 December 2026, after the score. Found by @sergey-nechaev in [review](https://github.com/DenisSergeevitch/whales2human/pull/2066).*
+On sw19_255c **640 of 942 listed "buzzes" begin above 10 m**, at the surface. They last 0.7 s at the median, against 6.2 s for the deep ones, and are hardly feeding. On sw19_259b it is 80 of 661. Nobody knows what they are. Our rule looked at click times alone and let them in.
+
+| Buzzes that count, for both whales | Events | Above expected | At wrong clocks | p | Less the later window, p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All, as planned | 773 | +2.0 | +3.1 | .73 | .77 |
+| **Begin at 100 m or deeper** | **659** | **+2.0** | **+2.4** | **.58** | **.83** |
+
+12 September falls from 284 to 170 events, the other dates stay. The answer is the same, and one in ten would still be found in 92% of tries ([surface.py](../../experiments/buzz-after-buzz/surface.py)). His program gives the same numbers.
+
+**A rule the plan states too briefly.** "Usual clicks that both lists hold" means clicks in a run of four gaps that the other list repeats to 2 ms, less than 2.5 s away (`shared` in [next_click.py](../../experiments/next_click.py)). Matching single clicks gives 232 events, he reports. @YevgeniyMovsesov left the rule out and got 787 events and p .71 from the plan's text alone.
+
 ## What this does not say
 
 - **Nobody measured that a buzz reached the other whale.** 255b and c were tagged 6.4 km apart, 259a and b 4.8 km, the 2003 distances are unknown. Out of earshot no answer is possible.

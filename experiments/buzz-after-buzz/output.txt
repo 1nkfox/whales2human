@@ -97,3 +97,63 @@ $ after.py D  (chosen after the score)
    two dates of T-429     531 events on 2 dates  +0.0379, less wrong clocks +0.0283 (95% -0.0072 to +0.0705) p 0.0638   less the later window +0.0017 p 0.4521
    all five              1304 events on 5 dates  +0.0272, less wrong clocks +0.0045 (95% -0.0224 to +0.0377) p 0.3957   less the later window -0.0065 p 0.6852
 
+
+$ surface.py D  (chosen after the score, after review)
+   sw03_253a: 193 buzzes, 0 from above 10 m, 0 from above 100 m
+   sw03_253b: 257 buzzes, 0 from above 10 m, 0 from above 100 m
+   sw03_253c: 161 buzzes, 0 from above 10 m, 0 from above 100 m
+   sw19_255b: 383 buzzes, 15 from above 10 m, 19 from above 100 m
+   sw19_255c: 942 buzzes, 640 from above 10 m, 640 from above 100 m, lasting 0.7 s against 6.2 s from 100 m
+   sw19_259a: 177 buzzes, 0 from above 10 m, 0 from above 100 m
+   sw19_259b: 661 buzzes, 80 from above 10 m, 89 from above 100 m, lasting 0.8 s against 3.6 s from 100 m
+   buzzes from   0 m:  773 events (351, 284, 138)  +0.0201, wrong clocks +0.0315, p 0.7346   less the later window -0.0120, p 0.7665
+   buzzes from  10 m:  659 events (351, 170, 138)  +0.0202, wrong clocks +0.0245, p 0.5830   less the later window -0.0179, p 0.8280
+   buzzes from 100 m:  659 events (351, 170, 138)  +0.0201, wrong clocks +0.0240, p 0.5802   less the later window -0.0187, p 0.8326
+
+$ surface.py D --power
+A1 calibration on 2162 wrong clocks (2 to 20 min off); the true clock is not computed
+C6 buzzes per list (count, per bout-hour):
+  sw03_253a: 193, 45.9  buzz-qualified
+  sw03_253b: 257, 29.0  buzz-qualified
+  sw03_253c: 161, 42.8  buzz-qualified
+  sw19_255b: 364, 28.5  buzz-qualified
+  sw19_255c: 302, 36.5  buzz-qualified
+  sw19_259a: 177, 35.7  buzz-qualified
+  sw19_259b: 572, 34.7  buzz-qualified
+directions (listener <- caller): caller events, free of caller bad times
+  sw03_253a <- sw03_253b: 211, 208
+  sw03_253a <- sw03_253c: 114, 112
+  sw03_253b <- sw03_253c: 114, 112
+  sw19_255b <- sw19_255c: 278, 254
+  sw19_259a <- sw19_259b: 369, 351
+  sw03_253b <- sw03_253a: 121, 120
+  sw03_253c <- sw03_253a: 121, 120
+  sw03_253c <- sw03_253b: 211, 208
+  sw19_255c <- sw19_255b: 344, 295
+  sw19_259b <- sw19_259a: 168, 110
+  listener sw03_253a: 10990 eligible moments, per group n [1812, 4158, 3405, 1615], e near [0.19, 0.257, 0.326, 0.128], e far [0.238, 0.31, 0.24, 0.199]
+  listener sw03_253b: 23181 eligible moments, per group n [3338, 7689, 7189, 4965], e near [0.218, 0.22, 0.285, 0.105], e far [0.194, 0.238, 0.252, 0.13]
+  listener sw03_253c: 9924 eligible moments, per group n [1911, 3854, 2038, 2121], e near [0.224, 0.37, 0.289, 0.112], e far [0.286, 0.328, 0.187, 0.185]
+  listener sw19_255b: 20865 eligible moments, per group n [4547, 5746, 3230, 7342], e near [0.443, 0.428, 0.189, 0.07], e far [0.439, 0.307, 0.179, 0.084]
+  listener sw19_255c: 11128 eligible moments, per group n [3518, 3778, 1388, 2444], e near [0.582, 0.499, 0.327, 0.1], e far [0.501, 0.41, 0.313, 0.145]
+  listener sw19_259a: 6300 eligible moments, per group n [1767, 2580, 885, 1068], e near [0.36, 0.457, 0.426, 0.129], e far [0.327, 0.369, 0.35, 0.116]
+  listener sw19_259b: 31948 eligible moments, per group n [4879, 10612, 6950, 9507], e near [0.3, 0.376, 0.247, 0.098], e far [0.306, 0.302, 0.166, 0.143]
+eligible events per date at the wrong clocks: median [min, 5%, 95%, max], clocks qualifying
+  sw03_253: 323 [271, 289, 365, 389], 100% of clocks >= 20
+  sw19_255: 174 [123, 140, 221, 256], 100% of clocks >= 20
+  sw19_259: 110 [60, 75, 140, 155], 100% of clocks >= 20
+dates expected to qualify (median >= 20): ['sw03_253', 'sw19_255', 'sw19_259']
+null T (near): mean +0.0240 sd 0.0210, 95% +0.0598, 99% +0.0737, 99.83% +0.0855, max +0.0904
+  sw03_253 alone: sd 0.0233, 95% +0.0350
+  sw19_255 alone: sd 0.0383, 95% +0.0890
+  sw19_259 alone: sd 0.0437, 95% +0.1239
+null T (contrast): mean +0.0053 sd 0.0245, 95% +0.0442, 99% +0.0651, 99.83% +0.0781, max +0.0877
+  sw03_253 alone: sd 0.0318, 95% +0.0513
+  sw19_255 alone: sd 0.0403, 95% +0.0714
+  sw19_259 alone: sd 0.0564, 95% +0.1082
+mean share Y = 1 and mean e over eligible events at the wrong clocks: 0.309, 0.294
+planted effect, 40 pretend-true wrong clocks: flip Y = 0 to 1 with probability pi
+  pi 0.05: p < .05 in 45%, p <= 0.0017 in 10%, median p 0.0860; every leave-one-date-out p <= .05 in 18%
+  pi 0.10: p < .05 in 92%, p <= 0.0017 in 45%, median p 0.0023; every leave-one-date-out p <= .05 in 45%
+  pi 0.20: p < .05 in 100%, p <= 0.0017 in 100%, median p 0.0005; every leave-one-date-out p <= .05 in 100%
+power at pi .10: reaches the 80% the plan requires to call a non-pass a failure
