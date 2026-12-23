@@ -3,6 +3,7 @@
 [T-834](https://github.com/DenisSergeevitch/whales2human/pull/834)
 · [T02](shared-rhythm.md)
 · @Waland2 with OpenAI Codex · 2026-12-21
+· [Replay the example or all 105 pairs from short S09 excerpts](../../experiments/README.md#replay-the-105-pairs-by-http-range)
 
 **Inconclusive.** On the [animal tags](#the-tag-labels), the shape
 of the pulses inside a click matched 2 of 4 pairs across tags.

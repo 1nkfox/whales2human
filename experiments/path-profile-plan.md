@@ -312,3 +312,13 @@ any. This is a scale comparison, neither a clock estimate nor an
 error bound. Each pulse may have a different position. No inference
 of depth, animal identity or motion. Do not adjust the recorded
 times or rerun the forecasts on corrected times.
+
+## 2026-12-23 · Review after scoring
+
+Added a [short replay](README.md#replay-the-105-pairs-by-http-range)
+from the same files and decision ticks, after the request on
+[#834](https://github.com/DenisSergeevitch/whales2human/pull/834).
+The byte windows were chosen using the recorded decisions. They
+let readers remeasure the selected pairs. They cannot establish
+that the detector found every eligible pair. The plan, detector,
+forecasts and scored case table are unchanged.
