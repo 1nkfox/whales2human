@@ -55,6 +55,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1794](https://github.com/DenisSergeevitch/whales2human/pull/1794). No discovery changed and the progress bar is unchanged. [Calls broken off and started again](theories/failed/slips.md): not shown.*
 
+2026-12-23 · @weals-theater · [#1922](https://github.com/DenisSergeevitch/whales2human/pull/1922) · No discovery changed. [Caribbean click patterns ranked recordings alike on 55.41% of date-balanced comparisons](theories/current/caribbean-orders.md). The survey transfer uses relative gap patterns as a proxy for assigned types and cannot identify a recipient.
+
 *Reviewed 2026-12-23 in [#1793](https://github.com/DenisSergeevitch/whales2human/pull/1793). No discovery changed and the progress bar is unchanged. [Hunting click gaps and the phase of the stroke](theories/current/click-stroke.md): the tie exists, its cause is open. No calls between whales are involved.*
 2026-12-23 · @weals-theater · [#1876](https://github.com/DenisSergeevitch/whales2human/pull/1876) · No discovery changed. [Louder May pulses showed no 50 μs lead against either waveform landmark](theories/failed/mark-walk.md). The prediction failed on reused data.
 

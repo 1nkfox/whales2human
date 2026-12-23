@@ -557,6 +557,17 @@ python3 -I experiments/turns_long_check.py "$D" "$D/long.txt"
 Keep detailed output outside Git. Expect 120 long marks, 1,996 primary
 histories, S19A exact starts 892, 2174, 2461 and S01 starts 2208, 2496.
 
+## T-1922 · Does one Caribbean recording run faster across different click patterns?
+
+[Result and input versions](../theories/current/caribbean-orders.md) · [Plan](caribbean-orders/plan.md) · [Analysis](caribbean-orders/run.py) · [Check](caribbean-orders/check.py)
+
+On 44 Eastern Caribbean dates the date-balanced median score reached 55.41% versus a 55% target and 57.86% across click counts on 35 dates. Equal recording pairs gave 58.54%, equal comparisons 61.18% and the shuffle tail fraction was 0.081. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/caribbean-orders/run.py "$D/S28V/S28V.xlsx"
+python3 -I experiments/caribbean-orders/check.py "$D/S28V/S28V.xlsx"
+```
+
 ## T02 · Pace after pauses
 
 [Plan](pace-reset/plan.md) · [Replay and report](../theories/current/pace-reset.md#replay). Expect 298 reset, 222 memory and 279 jump cases.
