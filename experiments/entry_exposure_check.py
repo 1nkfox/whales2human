@@ -173,6 +173,7 @@ def main():
     panel_null = {name: [] for name in panels}
     panel_missing = {name: 0 for name in panels}
     missing_dates = 0
+    incomplete_draws = 0
     rng = random.Random(args.seed)
     null = []
     for _ in range(args.shifts):
@@ -184,6 +185,8 @@ def main():
         val, shifted_by, _ = score(cases, shifted)
         null.append(val)
         missing_dates += len(eligible) - len(shifted_by)
+        if set(eligible).difference(shifted_by):
+            incomplete_draws += 1
         for name, subset in panels.items():
             panel_value, panel_by, _ = score(subset, shifted)
             panel_null[name].append(panel_value)
@@ -202,7 +205,7 @@ def main():
     print("null_median_ms", f"{float(q[i50] / 1_000_000):.6f}",
           "null_p95_ms", f"{float(q[i95] / 1_000_000):.6f}",
           "upper_p", f"{(1 + exceed) / (1 + args.shifts):.6f}", "ge", exceed,
-          "missing_date_draws", missing_dates)
+          "missing_date_draws", missing_dates, "affected_shifts", incomplete_draws)
     print("excess_over_null_median_ms", f"{float((observed-q[i50])/1_000_000):.6f}",
           "null_p95_excess_ms", f"{float((q[i95]-q[i50])/1_000_000):.6f}",
           "raw_positive_gate_excess_required_ms", f"{float(-q[i50]/1_000_000):.6f}")

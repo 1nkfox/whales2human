@@ -216,6 +216,7 @@ def run(path: Path, shifts: int, seed: int, details: bool):
     panel_null = {name: [] for name in panel_cases}
     panel_missing_dates = {name: 0 for name in panel_cases}
     null_missing_dates = 0
+    affected_shifts = 0
     for _ in range(shifts):
         offsets = {}
         for key in sorted(strata):
@@ -229,6 +230,7 @@ def run(path: Path, shifts: int, seed: int, details: bool):
         value, shifted_dates, _ = contrast(cases, state)
         null.append(value)
         null_missing_dates += len(eligible_dates) - len(shifted_dates)
+        affected_shifts += int(len(shifted_dates) < len(eligible_dates))
         for name, subset in panel_cases.items():
             pvalue, pdates, _ = contrast(subset, state)
             panel_null[name].append(pvalue)
@@ -255,7 +257,7 @@ def run(path: Path, shifts: int, seed: int, details: bool):
     print("observed_equal_date_difference_ms", fmt_ms(observed))
     print("null_replicates", shifts, "median_ms", fmt_ms(q50), "p95_ms", fmt_ms(q95),
           "upper_p", f"{float(p):.6f}", "ge", ge,
-          "missing_date_draws", null_missing_dates)
+          "missing_date_draws", null_missing_dates, "affected_shifts", affected_shifts)
     print("excess_over_null_median_ms", fmt_ms(observed - q50),
           "null_p95_excess_ms", fmt_ms(q95 - q50),
           "raw_positive_gate_excess_required_ms", fmt_ms(-q50))
