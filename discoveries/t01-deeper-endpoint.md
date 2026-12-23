@@ -11,9 +11,12 @@ primary tags, SHA-256 verified against inputs.sha256.
 The stricter endpoint used here — depth crosses 30 m within 60 s of click five —
 has **zero outcomes** among the 37 shallow-listener windows. The maximum depth at
 60 s is 27.2 m. Four windows later share **one** sw061b crossing at file second
-17404.6, at +135.0, +114.6, +87.3 and +66.0 s after click five. The original T01
-question about descent onset followed by an eventual 30 m crossing is not scored
-here.
+17404.6, at +135.0, +114.6, +87.3 and +66.0 s after click five. This is not an
+independent zero from [#2](../theories/current/one-minute-departure.md): 32 of
+the 37 windows are among that page's screened openings. The other five come from
+078a, where #2 used 078c. T-239 adds the F05 sample, the 078a view, and the 120 s
+and 300 s depths. The original T01 question about descent onset is left open;
+[#14](../theories/current/paired-descent.md) already scored an onset rule.
 
 ## Why this matters
 
@@ -68,7 +71,8 @@ itself within 60 s.
 With zero outcomes the stricter 60 s crossing endpoint cannot be fit or scored on
 these dates. [T01](../theories/current/dive-intention.md) asks about the onset of
 a sustained descent within 60 seconds that ultimately crosses 30 m. That onset
-question is left open, because this page does not score a specified onset rule.
+question is left open here. [#14](../theories/current/paired-descent.md) already
+scored an onset rule on paired tags.
 
 ## What this changes, and what it does not
 
