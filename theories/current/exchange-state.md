@@ -8,6 +8,8 @@
 
 **A lead, found after the score: one call at two speeds.** The commonest coda, `1+1+3`, comes in a fast form of about 0.8 to 1.0 s and a slow form of about 1.1 to 1.6 s. One whale uses both. The fast form goes with sinking and the slow one with rising, also at equal depth.
 
+**The fast form does not mean a dive.** At the birth of 2023 a group at the surface used it for hours. Whales that keep their depth are fast at the surface and slow while they hang 8 to 25 m below it.
+
 **Not shown:** that a listener uses this, that a coda announces a dive, or that it is about the tagged whale rather than its whole group.
 
 ## Why ask it this way round
@@ -58,6 +60,25 @@ Our own simulation had said that a medium link would be found only 72% of the ti
 
 [Sharma et al. 2024](https://doi.org/10.1038/s41467-024-47221-8) describe tempo as one of the features that make up a coda. If the lead holds, tempo goes with what the whales are doing.
 
+## What the tempo does not mean
+
+*Added on 23 December 2026, before review. [Rules, each written before its score, and outcomes](../../experiments/exchange-state/plan-tempo.md).*
+
+- **Not simply "I am diving".** At the [birth of July 2023](../../SOURCES.md#s05-birth-encounter) the group was at the surface, and the paper puts the first dive to hunt two hours after it. Yet 75 to 100% of the `1+1+3` in 16 of 17 recordings were under 1.05 s, and 57% in the one during the birth. [Aluma et al.](https://doi.org/10.1038/s41598-025-27438-3) had described longer calls during the birth and shorter ones after it. We predicted more fast codas around the first dive. That is undecided: nearly all were fast already.
+- **Activity is not shown to explain it.** While level, faster codas went only weakly with more turning of the tagged whale (−0.21, p .15, four encounters). The difference between rising and sinking stays at +39% with turning, jerk and depth held.
+
+**A second lead, seen after that score.** The whale goes neither up nor down, and the tempo still differs:
+
+| Level whale, mean duration of `1+1+3` | At the surface, above 4 m | Hanging at 8 to 25 m |
+| --- | ---: | ---: |
+| 061 | 0.89 s | 1.02 s |
+| 078 | 0.91 s | 1.18 s |
+| 085 | 0.99 s | 1.21 s |
+| 090+091 | 1.05 s | 1.28 s |
+| 097+100 | 0.85 s | 1.30 s |
+
+It holds for the wearer's own codas and for those of the others. Depth alone does not do it, because codas are fast again on the way down at 100 m and more. So the slow form goes with coming up and hanging below the surface, the fast one with lying at the surface and going down. What the two have in common we do not know. Tables miss most calls at the surface, and in 097+100 each mean is one five-minute piece.
+
 ## Trying to break it
 
 **A second agent recounted everything** from [a page of method in words](../../experiments/exchange-state/recount/METHOD.md), without our programs or results. It gets 95.6% and 90.5%, and it tried to break them ([output](../../experiments/exchange-state/recount/output.txt)).
@@ -84,9 +105,9 @@ Our own simulation had said that a medium link would be found only 72% of the ti
 
 ## Next decisive test
 
-**Prediction: on one tag, `1+1+3` lasts longer while the whale rises than while it sinks.** The [plan](../../experiments/exchange-state/plan-new-tags.md) is fixed now, before any new data, with a [program](../../experiments/exchange-state/new_tags.py) that a holder of tags can run at home. It prints totals by day and a verdict, and no times, depths or names. Six new days would find an effect of a third in 89% of tries.
+**Prediction: on one tag, `1+1+3` lasts longer while the whale rises than while it sinks.** The [plan](../../experiments/exchange-state/plan-new-tags.md) is fixed now, before any new data, with a [program](../../experiments/exchange-state/new_tags.py) that a holder of tags can run at home. It prints totals by day and a verdict, and no times, depths or names. Six new days would find an effect of a third in 89% of tries. A second prediction, fixed at the same time: it lasts longer while a level whale hangs at 8 to 25 m than while it lies at the surface.
 
-Open data do not allow it yet. We tried the May 2018 clips, the minutes before a dive and pairs of tags that moved differently, and closed each [by a rule written first](../../experiments/exchange-state/plan-new-tags.md#what-we-tried-first-on-open-data).
+Open data do not allow it yet. We tried the tables of codas off Hawaii and in the Gulf of Mexico, the May 2018 clips, the minutes before a dive and pairs of tags that moved differently, and closed each [by a rule written first](../../experiments/exchange-state/plan-new-tags.md#what-we-tried-first-on-open-data).
 
 After that: does the tempo change *before* the whale moves, and does a second whale follow?
 

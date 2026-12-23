@@ -28,6 +28,13 @@ python3 -I experiments/exchange-state/new_tags.py --selftest
 python3 -I experiments/exchange-state/new_tags.py CODAS.csv DEPTH.csv   # prints totals by day and a verdict
 ```
 
+**What the tempo goes with** ([rules and outcomes](plan-tempo.md)). `BIRTH.csv` is the annotation table of [S05](../../SOURCES.md#s05-birth-encounter), checked by SHA-256:
+
+```sh
+python3 -I experiments/exchange-state/activity.py "$D"        # activity-output.txt
+python3 -I experiments/exchange-state/birth.py BIRTH.csv      # birth-output.txt
+```
+
 The recount reads its inputs from a folder `in/` beside the programs:
 
 ```sh

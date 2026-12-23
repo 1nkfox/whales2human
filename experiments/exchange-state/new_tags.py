@@ -1,4 +1,5 @@
-"""The next test, fixed before any new data: does the coda 1+1+3 last longer while a whale rises than while it sinks? See plan-new-tags.md.
+"""The next test, fixed before any new data: does the coda 1+1+3 last longer while a whale rises than while it sinks,
+and while it hangs still below the surface than while it lies at it? See plan-new-tags.md.
 
   new_tags.py CODAS.csv DEPTH.csv     prints totals by day and a verdict, no times, no depths, no names
   new_tags.py --selftest
@@ -15,7 +16,11 @@ import numpy as np
 KIND, SPEED, HALF, SHALLOW, LEAST, DAYS, FOUND = "1+1+3", 0.4, 15, 10.0, 5, 5, np.log(1.33)
 
 
-def days(codas, depth):
+MOVING = lambda z, v: None if z < SHALLOW or abs(v) <= SPEED else int(v < 0)                            # 0 sinking, 1 rising
+STILL = lambda z, v: None if abs(v) >= 0.2 else 0 if z < 4 else 1 if 8 <= z <= 25 else None                 # 0 at the surface, 1 hanging below it
+
+
+def days(codas, depth, side=MOVING):
     """{day: (ln duration rising minus sinking, codas sinking, codas rising)}. codas: (day, tag, start, duration), depth: {tag: (seconds, metres)}"""
     by = defaultdict(lambda: defaultdict(lambda: ([], [])))
     for day, tag, s, d in codas:
@@ -24,8 +29,8 @@ def days(codas, depth):
             continue
         a, now, b = np.interp((s - HALF, s, s + HALF), t, z)
         v = (b - a) / (2 * HALF)
-        if now >= SHALLOW and abs(v) > SPEED:
-            by[day][tag][int(v < 0)].append((int(s // 300), np.log(d)))
+        if side(now, v) is not None:
+            by[day][tag][side(now, v)].append((int(s // 300), np.log(d)))
     out = {}
     for day, tags in by.items():
         sink, rise = max(tags.values(), key=lambda q: (min(len(q[0]), len(q[1])), len(q[0]) + len(q[1])))   # one tag a day
@@ -46,9 +51,10 @@ def verdict(x):
     return ("HOLDS" if p <= 0.05 else "FAILS" if x.mean() <= 0 or top < FOUND / 2 else "UNDECIDED"), p
 
 
-def show(found):
+def show(found, words=("sinking", "rising")):
+    print(f"{words[1]} against {words[0]}")
     for i, (d, a, b) in enumerate(found.values(), 1):
-        print(f"day {i}: rising {np.exp(d) - 1:+.0%} against sinking ({a} codas sinking, {b} rising)")
+        print(f"day {i}: {np.exp(d) - 1:+.0%} ({a} codas {words[0]}, {b} {words[1]})")
     word, p = verdict([v[0] for v in found.values()])
     if found:
         print(f"mean over {len(found)} days {np.exp(np.mean([v[0] for v in found.values()])) - 1:+.0%}, longer on {sum(v[0] > 0 for v in found.values())}, p = {p:.3f}")
@@ -87,6 +93,7 @@ def ours(folder):
             D[tag] = s[on[tag][0]:on[tag][1]], p[(s * fs).astype(int)][on[tag][0]:on[tag][1]]
             C += [(name[tag[2:5]], tag, c[0], c[1]) for c in codas[tag] if c[3] == KIND]
     show(days(C, D))
+    show(days(C, D, STILL), ("at the surface", "hanging"))
 
 
 def main():
@@ -98,7 +105,9 @@ def main():
     depth = defaultdict(list)
     for r in csv.DictReader(open(sys.argv[2])):
         depth[r["tag"]].append((float(r["second"]), float(r["depth_m"])))
-    show(days([c for c in codas if c[1] in depth], {k: tuple(np.array(sorted(v)).T) for k, v in depth.items()}))
+    codas, depth = [c for c in codas if c[1] in depth], {k: tuple(np.array(sorted(v)).T) for k, v in depth.items()}
+    show(days(codas, depth))
+    show(days(codas, depth, STILL), ("at the surface", "hanging"))
 
 
 if __name__ == "__main__":
