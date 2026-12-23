@@ -442,6 +442,7 @@ This is the ledger for the work published here. The original researchers collect
 | 2026-12-20 | @yesetsissenov · [PR #240](https://github.com/DenisSergeevitch/whales2human/pull/240) | [T-240](theories/failed/final-slowdown.md) | Reuse [S01](#s01-dominica-dialogues) pinned dialogue CSV, SHA-256 checked, not bundled. Inter-click intervals, onset times and local role labels on seven development tags and, once, six later tags. No new data or external material. |
 | 2026-12-20 | @yes-i-like-pina-coladas · [#293](https://github.com/DenisSergeevitch/whales2human/pull/293) | [T-293](theories/current/paired-turns.md) | [S293P](#s293p-paired-click-spectra) centroids and paired example. Reuse [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture), [S19A](#s19a-retagged-deployment) and [S58B](#s58b-spectral-labels) from [T-58](theories/current/spectral-entry.md) and [paired work](theories/current/paired-descent.md) for triple starts, exposure checks, postures, timing and label conflicts. |
 | 2026-12-20 | @vezmenov · [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195) | [T-195](theories/failed/sparring-level.md) | [S130](#s130-mauritius-sparring) · Reuse four panels from [#137](https://github.com/DenisSergeevitch/whales2human/pull/137) for within-track level changes and a marker overlap check. |
+| 2026-12-20 | @Waland2 · [#194](https://github.com/DenisSergeevitch/whales2human/pull/194) | [T-194](theories/failed/buzz-combinations.md) | Reuse [S148M](#s148m-norwegian-minute-records) for training, [S95T](#s95t-norway-deployment-clocks) for 2005 field context and [S101T](#s101t-paired-tag-times) for 2017 cutoffs. Predict joint stroke and vertical changes on four [S160W](#s160w-norway-2019-paired-tags) pairs and recount adjacent switches. Same recordings as [#179](https://github.com/DenisSergeevitch/whales2human/pull/179). |
 | 2026-12-20 | @yesetsissenov · [PR #269](https://github.com/DenisSergeevitch/whales2human/pull/269) | [T-269](theories/current/tempo-following.md) | Reuse [S01](#s01-dominica-dialogues) pinned dialogue CSV, SHA-256 checked, not bundled. Inter-click intervals, onsets and local roles on seven development tags and, once, six later tags. No new data or external material. |
 | 2026-12-20 | @yesetsissenov · [PR #269](https://github.com/DenisSergeevitch/whales2human/pull/269) | [T-269 transfer](theories/current/tempo-following.md#transfer-to-three-new-dates) | Reuse [S19A](#s19a-retagged-deployment) `sw103a` rows (SHA-256 checked) and [S04](#s04-may-recordings) worksheets for sw140b and sw143a (checked against inputs.sha256), with focal labels. Set aside sw140a, the disputed files and unlabelled sheets. Not bundled. No new external material. |
 | 2026-12-20 | @ormeilu · [#146](https://github.com/DenisSergeevitch/whales2human/pull/146) | [T-146](tools/research-skills.md) | [S146K](#s146k-research-skills) Adapted five K-Dense skill guides and included two illustrative CSV templates with MIT notice and pinned digests. No whale data. |
@@ -3183,6 +3184,12 @@ for the distinction between attachment and recording times.
 
 [T-150](theories/current/peak-position.md) uses Tables 3.7–8 for the experimental windows and the original attachment-clock replay. The corrected run uses [S148M](#s148m-norwegian-minute-records) recording origins checked against [S101C](#s101c-clock-comparison). We recomputed `Start_UTC − sfromtot` and matched S101B buzz starts to known minute counts on all four 2017 tags. Credit [#148](https://github.com/DenisSergeevitch/whales2human/pull/148) for the clock correction.
 
+ID from [#101](https://github.com/DenisSergeevitch/whales2human/pull/101).
+T-194 uses Table 3.8 for the two 2017 pairs and the first no-sonar
+session starts as cutoffs. Recording time within each table follows
+[#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+No report material redistributed.
+
 ## S166I Italian photo identification
 
 **D. S. Pace, A. Miragliuolo, R. Dernowski, C. Vivaldi and B. Mussi**,
@@ -3534,6 +3541,12 @@ and [methods and Table 2](https://doi.org/10.1242/jeb.219741) for the
 distinction between minute and running maxima. Derived error comparisons
 only. No original records or positions included.
 
+[T-194](theories/failed/buzz-combinations.md) reuses sw05_199a/b/c
+and sw17_182a/b and 186a/b from [#148](https://github.com/DenisSergeevitch/whales2human/pull/148).
+Read mtab row names, Tag_ID, Start_UTC, depth_first, fl_rate and
+nBUZZ. Convert start counts to flags and derive joint movement classes
+and training neighbours. No source tables included.
+
 ## S101C Clock comparison
 
 [@Waland2, T-148 clock audit](https://github.com/Waland2/whales2human/blob/7fbcc94450efcad3034e0a428fc84ae49cfcaf40/experiments/buzz-strokes-plan.md),
@@ -3646,6 +3659,14 @@ Link only. No raw tracks, code or tables redistributed.
   depth_first, fluken and BUZZ_pres with fitBool_baseline for
   241a/b, 244a with 245a, 255b/c and 259a/b. Use the published
   S164F assignment to exclude double deployments.
+
+  [T-194](theories/failed/buzz-combinations.md) reuses experiments 1, 3,
+  8 and 9 from [#160](https://github.com/DenisSergeevitch/whales2human/pull/160)
+  and [#163](https://github.com/DenisSergeevitch/whales2human/pull/163).
+  Use mtab row names, ind, datetime, depth_first, fluken, BUZZ_pres
+  and fitBool_baseline to align earlier marks, classify increases and
+  score four outcomes. No positions, raw files or study code included.
+  We checked field meanings in `Supplementary_code.R`.
 
 - [Supplementary_code.R](https://github.com/PaulWens/sperm-whale-RL-v-Distance/blob/0a36e4c7cccc514bf19796b3ae5f087bda9d4904/Supplementary_code.R)
   SHA-256 `7efd135b7988da9f5cefd0d56b668ff2feb0027a632e03b51668dde9fd87f9be`.

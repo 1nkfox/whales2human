@@ -522,6 +522,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [PR #195](https://github.com/DenisSergeevitch/whales2human/pull/195). No discovery changed. [Following the partner’s recorded level](theories/failed/sparring-level.md) increased error on both primary plots.
 
+*Reviewed 2026-12-20 in [#194](https://github.com/DenisSergeevitch/whales2human/pull/194). No discovery changed. A feeding buzz worsened the [joint forecast of strokes and vertical travel](theories/failed/buzz-combinations.md) on all four pairs.*
+
 *Reviewed 2026-12-20 in [#146](https://github.com/DenisSergeevitch/whales2human/pull/146). No discovery changed. The optional research guides add no whale observations. [Evidence](tools/research-skills.md).*
 *Reviewed 2026-12-20 in [#302](https://github.com/DenisSergeevitch/whales2human/pull/302). No discovery changed. The [slower restatement test](theories/failed/slower-restatement.md) found one hit per group and no advantage after removing 2 March.*
 
