@@ -94,12 +94,20 @@ def errors(y, shared, own):
     return np.column_stack([(y-v)**2 for v in (.95*p+.05, p, own/26)])
 
 
-def run(api, data, extract, vote, shuffle, score):
+def run(api, data, extract, vote, shuffle, score, *, screen=None):
     settings = [(0, 1, -1, 0), (0, 2, -1, 0), (0, 1, 1, 0), (0, 1, -1, 45),
                 (-1, 1, -1, 0), (1, 1, -1, 0)]
-    for setting in settings:
+    for setting in settings[:1] if screen else settings:
         bank = {b: extract(api, data, d, b, *setting) for d, (l, r, _) in api['PAIRS'].items()
                 for b in (d+l, d+r)}
+        if screen:
+            # Post-score review check. Remove outcomes before building any fold.
+            del bank['sw14_119b']
+            for b in ('sw15_078b', 'sw15_078c'):
+                m, x = bank[b]
+                # Last eligible decision on the first clock, in whole seconds.
+                before = m[:, 0] <= screen
+                bank[b] = m[before], x[before]
         results = []
         for d in api['PAIRS']:
             training = []

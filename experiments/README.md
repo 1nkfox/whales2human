@@ -29408,6 +29408,15 @@ Expect an empty diff over 29,742 case lines and date summaries. The check reuses
 * Case gives B, q, trigger, sign of five-step depth change, switch, previous and next flags, shared and B votes out of 26 and updated, shared and B losses. Use updated losses on each flag's own cases. Direction lists B, triggers and switches on them.
 * Day lists date, windows, triggers, switches on triggers and others, trigger overlap with previous flags, three trigger losses and both rotated gains. Mean averages dates equally. Expect .20072320 vs .19820337 shared and .19557095 B alone.
 
+Added after scoring, run the [sensor audit](axial_audit.py) with the same inputs.
+
+```sh
+python3 -IB experiments/axial_audit.py "$CLICKS" "$ROLES" "$MOTION" > "$D/audit.log"
+grep -E '^(geometry|screen|mean) ' "$D/audit.log"
+```
+
+Geometry gives valid and omitted samples, then median angles to vertical in degrees with negative and positive pitch in Ry. Each screen sets the last allowed decision in seconds on 19 March and removes B = 119b throughout. Flow is before screening. Compare case, direction, day and mean lines after each screen with their repeat after `alternate`. Expect 4,745 rows at 17,580 and 4,743 at 17,575. Both give 264 switches on 1,204 triggers. Updated Brier .20568431 and .20567742 respectively.
+
 List the 1,166 nominal triggers without a switch using
 
 ```sh
