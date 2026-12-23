@@ -44298,6 +44298,25 @@ python3 -I experiments/form_profile_transfer_check.py --input "$F" > "$D/form-pr
 
 Expected: 22,793 retained rows; 76 target cells/dates in 9 areas; delta `+1.378443` nats/coda (date-bootstrap 95% `1.196097` to `1.567013`); 72/76 dates favor same-clan cross-area profiles. The independent output should match these values and independently reconstruct the delta from weighted per-form contributions.
 
+## W01 against a missed click
+
+[Plan](w01-missed-click-plan.md) · [scorer](w01_missed_click.py) · [separate recount](w01_missed_click_recount.py) · [checks after the second review](w01_missed_click_review.py) · [result](w01-missed-click-results.md).
+
+Uses the unchanged [S02](../SOURCES.md#s02-pacific-codas) CSV (checksum checked by every script), and optionally [S03](../SOURCES.md#s03-galapagos-codas) and [S01](../SOURCES.md#s01-dominica-dialogues) for description. The scorer and the review checks import `closing.py` and use the standard library; the recount uses pandas and NumPy and shares no code with them.
+
+```sh
+python3 -I experiments/w01_missed_click.py --pacific "$D/S02/pacific_coda_data.csv" --galapagos "$D/S03/codasp.galapagos.20260423.csv" --dominica "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/w01_missed_click.py --pacific "$D/S02/pacific_coda_data.csv" --sensitivity --posthoc
+python3 -I experiments/w01_missed_click_review.py --pacific "$D/S02/pacific_coda_data.csv" > experiments/w01-missed-click-review-output.txt
+python3 -I experiments/w01_missed_click_recount.py "$D/S02/pacific_coda_data.csv" > experiments/w01-missed-click-recount-output.txt
+```
+
+`--sensitivity` and `--posthoc` were added after the frozen verdict (the second after a blind review); `w01_missed_click_review.py` after a second independent review. Post hoc expected output: planted control 95 triggers from 176 omissions, flag 38/61 with a click after and 11/34 at the last gap; lattice means −0.164 and +0.148; leave-one-date-out lowest 0.0858 without 2013-02-11 (printed as 0.62 of the all-dates full; like for like it is 1.02); forecasts ending on the trigger 82/129 matched, 8.17 of 17.83.
+
+The [review checks](w01-missed-click-review-output.txt) print: 12 of 73 forecasts with one or two clicks left snap back, none also sums; real `T/(B+N)` median 0.49 (2 of 90 within 0.8 to 1.2); omissions planted ahead of a real trigger 121, flag 36, looser 57, `T/B` ≥ 1.6 121, median `N/B` 1.60 and `T/(B+N)` 0.95; at a last-gap trigger 50, flag 1, cut 50; the flag removes none of the 53 matched forecasts in PALI GAL 2013 and SH JPN_Og 2007–08 (17.17 of 17.83), and its ten removed forecasts carry 0.67; leave-one-date-out like for like lowest 1.02 without 2013-02-11. The [recount](w01-missed-click-recount-output.txt) prints the same counts with its own intervals and the full three-way verdict.
+
+Expect, for S02, 285 forecasts with 56 missed-click consistent (54 of the 195 ending at the trigger click, 0 of 73 with one or two clicks left), full matched 123/129 vs 105.17, kept 113/119 vs 95.83, advantage per case 0.1382 then 0.1443, date bootstrap of kept `sum(O-E)` [4.00, 36.33] on 25 dates, and `RIVAL DOES NOT ACCOUNT FOR THE ADVANTAGE`. The recount prints the same counts with its own bootstrap, [3.33, 37.67].
+
 ## Turning after one's own coda
 
 [Turning after one's own coda](../theories/current/caller-own-turn.md) asks
