@@ -23,6 +23,11 @@ Verified offline from committed files:
      on bins.tsv (stdlib random.Random(20261222), independent of NumPy PCG64),
      confirming shiftable observed dMSE within 1e-8 and non-significant p_shift
      consistent with the NumPy replay (p = 0.7381).
+  8. Post-hoc DCPP-C hf_dev line 32 corrected-interval checks:
+     (a) masking committed bins.tsv to [0, 1264]/[1972, 2250] s (11 Dec) and [605, 2250] s
+         (12 Dec): 3 dates, 183 rows, dMSE = -0.004706 (-9.57%);
+     (b) unmodified v2 rerun on corrected segments (dclde15-pace-coupling-posthoc-l32-rows.tsv):
+         3 dates, 178 rows, dMSE = -0.005000 (-9.74%).
 
 NOT verified by this offline checker (requires streaming raw .x.flac audio from GCS):
   - Recomputing archive SHA-256 digests from raw .x.flac bytes.
@@ -220,6 +225,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", default="experiments/dclde15-pace-coupling-rows.tsv")
     ap.add_argument("--bins", default="experiments/dclde15-pace-coupling-bins.tsv")
+    ap.add_argument("--posthoc-l32-rows", default="experiments/dclde15-pace-coupling-posthoc-l32-rows.tsv")
     ap.add_argument("--files", default="experiments/dclde15-pace-coupling-files.tsv")
     ap.add_argument("--sha", default="experiments/dclde15-pace-coupling-archives.sha256")
     ap.add_argument("--summary", default="experiments/dclde15-pace-coupling-eval-summary.json")
@@ -383,6 +389,45 @@ def main() -> int:
         print(f"[CHECK {sp}] Concurrency >= 0.60 (v1): {got_c60['dates']}d / {got_c60.get('raw_rows', got_c60['rows'])} raw rows / {got_c60['rows']} LODO-scorable rows")
         print(f"[CHECK {sp}] Bootstrap 95% CI (exact 27-enum + 2000 stdlib): [{boot_lo:.6f}, {boot_hi:.6f}]")
         print(f"[CHECK {sp}] Independent stdlib shift null ({len(sh_nulls)}/{N_SHIFTS} valid): obs={sh_obs_dmse:.6f} med={med_py:.6f} p95={p95_py:.6f} p={p_shift_py:.4f} (primary NumPy PCG64 p={rec['p_shift']:.4f})")
+
+        # 8. Post-hoc DCPP-C hf_dev line 32 corrected-interval checks
+        if sp == "EVAL":
+            ivs_l32 = {
+                "2012-12-11": [(0.0, 1264.0), (1972.0, 2250.0)],
+                "2012-12-12": [(605.0, 2250.0)],
+            }
+            masked_rows = []
+            for m, ra, rb in segs:
+                if m["split"] != "EVAL" or m["echo_veto_6"] != 0:
+                    continue
+                d = m["date_utc"]
+                ra2, rb2 = ra[:], rb[:]
+                if d in ivs_l32:
+                    for k in range(len(ra2)):
+                        t0 = m["seg_start_s"] + k * 10.0
+                        t1 = t0 + 10.0
+                        if not any(t0 >= a and t1 <= b for a, b in ivs_l32[d]):
+                            ra2[k] = float("nan")
+                            rb2[k] = float("nan")
+                masked_rows.extend(rebuild_rows_from_series(m, ra2, rb2, "A_to_B"))
+            got_mask = check_lodo(masked_rows, "dlog_ici_A_prev")
+            if got_mask["dates"] != 3 or got_mask["rows"] != 183:
+                errs.append(f"POSTHOC_L32_MASK COUNT MISMATCH: {got_mask['dates']}d/{got_mask['rows']}r")
+            print(f"[CHECK {sp}] Post-hoc DCPP-C L32 (committed bins masked): {got_mask['dates']}d/{got_mask['rows']}r MSE_base={got_mask['mse_base']:.6f} MSE_full={got_mask['mse_full']:.6f} dMSE={got_mask['dmse']:.6f} ({got_mask['rel']*100:+.2f}%)")
+
+            ph_path = Path(args.posthoc_l32_rows)
+            if ph_path.exists():
+                with open(ph_path, newline="") as f:
+                    ph_rows = [
+                        r for r in csv.DictReader(f, delimiter="\t")
+                        if r["split"] == "EVAL" and r["direction"] == "A_to_B" and int(r["echo_veto_6"]) == 0
+                    ]
+                got_ph = check_lodo(ph_rows, "dlog_ici_A_prev")
+                if got_ph["dates"] != 3 or got_ph["rows"] != 178:
+                    errs.append(f"POSTHOC_L32_RERUN COUNT MISMATCH: {got_ph['dates']}d/{got_ph['rows']}r")
+                got_ph_nd = check_lodo([r for r in ph_rows if r["date_utc"] != "2012-12-12"], "dlog_ici_A_prev")
+                got_ph_c40 = check_lodo([r for r in ph_rows if float(r["conc_frac"]) >= 0.40], "dlog_ici_A_prev")
+                print(f"[CHECK {sp}] Post-hoc DCPP-C L32 (unmodified v2 rerun): {got_ph['dates']}d/{got_ph['rows']}r MSE_base={got_ph['mse_base']:.6f} MSE_full={got_ph['mse_full']:.6f} dMSE={got_ph['dmse']:.6f} ({got_ph['rel']*100:+.2f}%) pos_beta={got_ph['pos_beta_dates']}/{got_ph['dates']} | dom_refit={got_ph_nd['dmse']:+.6f} ({got_ph_nd['rows']}r) | conc>=0.40={got_ph_c40['dmse']:.6f} ({got_ph_c40['rows']}r)")
 
     if errs:
         print("FAILED CHECKS:")

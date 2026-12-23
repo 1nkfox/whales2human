@@ -183,6 +183,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", default="experiments/dclde15-pace-coupling-rows.tsv")
     ap.add_argument("--bins", default="experiments/dclde15-pace-coupling-bins.tsv")
+    ap.add_argument("--posthoc-l32-rows", default="experiments/dclde15-pace-coupling-posthoc-l32-rows.tsv")
     ap.add_argument("--json-out", default="")
     args = ap.parse_args()
 
@@ -233,6 +234,52 @@ def main() -> int:
 
         shift_res = replay_shift_null(bins_by_split.get(split, []))
 
+        # Post-hoc DCPP-C line 32 corrected-interval checks (EVAL only)
+        posthoc_l32 = {}
+        if split == "EVAL":
+            # (a) Committed-bins offline mask: drop bins outside [0,1264]/[1972,2250] (Dec 11) and [605,2250] (Dec 12)
+            ivs_l32 = {
+                "2012-12-11": [(0.0, 1264.0), (1972.0, 2250.0)],
+                "2012-12-12": [(605.0, 2250.0)],
+            }
+            masked_rows = []
+            for m, ra, rb in bins_by_split.get("EVAL", []):
+                if m["echo_veto_6"] != 0:
+                    continue
+                d = m["date_utc"]
+                ra2, rb2 = ra.copy(), rb.copy()
+                if d in ivs_l32:
+                    for k in range(len(ra2)):
+                        t0 = m["seg_start_s"] + k * 10.0
+                        t1 = t0 + 10.0
+                        if not any(t0 >= a and t1 <= b for a, b in ivs_l32[d]):
+                            ra2[k] = np.nan
+                            rb2[k] = np.nan
+                masked_rows.extend(extract_rows_from_series(m, ra2, rb2))
+            s_mask = lodo_score(masked_rows, "dlog_ici_A_prev")
+            posthoc_l32["committed_bins_masked"] = {k: v for k, v in s_mask.items() if k != "by_date"}
+
+            # (b) Direct unmodified v2 rerun on corrected segments (committed derived rows TSV)
+            if args.posthoc_l32_rows and Path(args.posthoc_l32_rows).exists():
+                with open(args.posthoc_l32_rows, newline="") as f:
+                    ph_rows = [
+                        r for r in csv.DictReader(f, delimiter="\t")
+                        if r["split"] == "EVAL" and r["direction"] == "A_to_B" and int(r["echo_veto_6"]) == 0
+                    ]
+                s_ph = lodo_score(ph_rows, "dlog_ici_A_prev")
+                ph_m = [r for r in ph_rows if int(r["has_future_cue"]) == 1]
+                s_ph_fwd = lodo_score(ph_m, "dlog_ici_A_prev")
+                s_ph_fut = lodo_score(ph_m, "dlog_ici_A_future")
+                s_ph_nd = lodo_score([r for r in ph_rows if r["date_utc"] != "2012-12-12"], "dlog_ici_A_prev")
+                s_ph_c40 = lodo_score([r for r in ph_rows if float(r["conc_frac"]) >= 0.40], "dlog_ici_A_prev")
+                posthoc_l32["v2_rerun_corrected_segs"] = {
+                    "primary": s_ph,
+                    "matched_fwd": {k: v for k, v in s_ph_fwd.items() if k != "by_date"},
+                    "matched_future": {k: v for k, v in s_ph_fut.items() if k != "by_date"},
+                    "dom_drop_refit": {k: v for k, v in s_ph_nd.items() if k != "by_date"},
+                    "conc_040": {k: v for k, v in s_ph_c40.items() if k != "by_date"},
+                }
+
         report[split] = {
             "primary": s_prim,
             "matched_fwd": {k: v for k, v in s_fwd.items() if k != "by_date"},
@@ -248,6 +295,7 @@ def main() -> int:
             "strict_veto_4": {k: v for k, v in s_strict.items() if k != "by_date"},
             "ipi_sep_03ms": {k: v for k, v in s_ipi.items() if k != "by_date"},
             "reverse_B_to_A": {k: v for k, v in s_ba.items() if k != "by_date"},
+            "posthoc_dcpp_line32": posthoc_l32,
         }
         print(f"=== {split} OFFLINE REPLAY ===")
         print(f"  Primary (A->B, echo_veto_6=0): dates={s_prim['dates']} rows={s_prim['rows']} MSE_base={s_prim['mse_base']:.6f} MSE_full={s_prim['mse_full']:.6f} dMSE={s_prim['dmse']:.6f} rel={s_prim['rel']:.4f} pos_beta={s_prim['pos_beta']}/{s_prim['dates']}")
@@ -258,6 +306,17 @@ def main() -> int:
         print(f"  Concurrency >= 0.40 sensitivity: dates={s_conc40['dates']} rows={s_conc40['rows']} MSE_base={s_conc40['mse_base']:.6f} MSE_full={s_conc40['mse_full']:.6f} dMSE={s_conc40['dmse']:.6f} rel={s_conc40['rel']:.4f} pos_beta={s_conc40['pos_beta']}/{s_conc40['dates']}")
         print(f"  Concurrency >= 0.60 (v1 gate): dates={s_conc60['dates']} raw_rows={s_conc60.get('raw_rows', s_conc60['rows'])} scored_rows={s_conc60['rows']}")
         print(f"  Other sensitivities: no_veto={s_noveto['dmse']:.6f} ({s_noveto['dates']}d/{s_noveto['rows']}r) | strict4={s_strict['dmse']:.6f} ({s_strict['dates']}d/{s_strict['rows']}r) | ipi>=0.3={s_ipi['dmse']:.6f} ({s_ipi['dates']}d/{s_ipi['rows']}r) | B->A={s_ba['dmse']:.6f} ({s_ba['dates']}d/{s_ba['rows']}r)")
+        if posthoc_l32:
+            sm = posthoc_l32["committed_bins_masked"]
+            print(f"  Post-hoc DCPP-C L32 (committed bins masked): dates={sm['dates']} rows={sm['rows']} MSE_base={sm['mse_base']:.6f} MSE_full={sm['mse_full']:.6f} dMSE={sm['dmse']:.6f} rel={sm['rel']:.4f}")
+            if "v2_rerun_corrected_segs" in posthoc_l32:
+                sp = posthoc_l32["v2_rerun_corrected_segs"]["primary"]
+                sf = posthoc_l32["v2_rerun_corrected_segs"]["matched_fwd"]
+                su = posthoc_l32["v2_rerun_corrected_segs"]["matched_future"]
+                sd = posthoc_l32["v2_rerun_corrected_segs"]["dom_drop_refit"]
+                sc = posthoc_l32["v2_rerun_corrected_segs"]["conc_040"]
+                print(f"  Post-hoc DCPP-C L32 (unmodified v2 rerun on corrected segs): dates={sp['dates']} rows={sp['rows']} MSE_base={sp['mse_base']:.6f} MSE_full={sp['mse_full']:.6f} dMSE={sp['dmse']:.6f} rel={sp['rel']:.4f} pos_beta={sp['pos_beta']}/{sp['dates']}")
+                print(f"    placebo ({sf['dates']}d/{sf['rows']}r): fwd={sf['dmse']:.6f} vs fut={su['dmse']:.6f} | dom_refit ({sd['dates']}d/{sd['rows']}r): {sd['dmse']:+.6f} ({sd['rel']:+.4f}, pos_beta={sd['pos_beta']}/{sd['dates']}) | conc>=0.40 ({sc['dates']}d/{sc['rows']}r): {sc['dmse']:.6f} ({sc['rel']:.4f})")
         for d, v in sorted(s_prim["by_date"].items()):
             print(f"    [primary] {d} ({v['site']}): n={v['n']} base={v['mse_base']:.6f} full={v['mse_full']:.6f} dMSE={v['dmse']:+.6f} beta={v['beta_cue']:+.6f}")
         for d, v in sorted(s_dom_refit["by_date"].items()):
