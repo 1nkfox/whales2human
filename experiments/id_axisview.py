@@ -144,3 +144,16 @@ for mode in ('main','reverse','wide'):
     for cluster in sorted({r['cluster'] for r in sample}):
         print('omit',cluster,end=' ')
         assess([r for r in sample if r['cluster']!=cluster])
+
+print('post-score by role')
+for role in ('W','O'):
+    sample = [r for r in data if r['mode']=='main' and r['role']==role]
+    print(role)
+    assess(sample,True)
+    biggest = max(sample,key=lambda r:float(r['lag']))
+    print('largest lag pair',biggest['prior'],biggest['line'],round(float(biggest['lag']),6),
+          'change',round(float(biggest['change']),6),
+          'median',round(np.median([float(r['change']) for r in sample]),6))
+    for cluster in sorted({r['cluster'] for r in sample}):
+        print('omit',cluster,end=' ')
+        assess([r for r in sample if r['cluster']!=cluster])
