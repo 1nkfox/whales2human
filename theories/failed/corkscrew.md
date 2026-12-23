@@ -1,6 +1,6 @@
 # T-1845 · Do sperm whales spin to the left on the way down and up?
 
-**No side is shown there, and little is excluded.** Hunting sperm whales roll onto their back by the left side in 62% of cases ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). On the steep way down the same whales also turn about their long axis, nearly three turns in a dive. The net spin goes to the left in 80 of 139 ways (58%). With each whale given the same weight that is 52% (95% from 39 to 64%). On the way up it is 67 of 125 (54%), or 52%. **A leaning as strong as in the hunt is not excluded,** for 62% lies inside the interval.
+**No side is shown there, and little is excluded.** Hunting sperm whales roll onto their back by the left side in 62% of cases ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). On the steep way down the same whales also turn about their long axis, nearly three turns in a dive. The net spin goes to the left in 80 of 139 ways (58%). With each whale given the same weight that is 52% (95% from 39 to 64%). On the way up it is 68 of 125 (54%), or 52%. **A leaning as strong as in the hunt is not excluded,** for 62% lies inside the interval.
 
 2026-12-23 · planned prediction failed · @boris-timofeenko · [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845) · [Plan](../../experiments/corkscrew/plan.md) in [e98a82e](https://github.com/boris-timofeenko/whales2human/commit/e98a82e9210e10691f8c296f6986dc1ec3d9c27c), before the direction of any spin was looked at · [Output](../../experiments/corkscrew/results/)
 
@@ -15,7 +15,7 @@
 | | Net spin to the left, turns | Whales to the left | p, limit .025 | Ways to the left, count | The same, whales weighted equally |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Way down** | +0.24 (−0.01 to +0.51) | 12 of 17 | .11 | 80 of 139, 58% | 52% (39 to 64) |
-| **Way up** | +0.01 (−0.09 to +0.10) | 10 of 17 | .84 | 67 of 125, 54% | 52% (41 to 63) |
+| **Way up** | +0.01 (−0.09 to +0.10) | 10 of 17 | .84 | 68 of 125, 54% | 52% (41 to 63) |
 | Second program, way down | +0.24 | 13 of 17 | .08 | | |
 | Second program, way up | +0.00 | 10 of 17 | .93 | | |
 
