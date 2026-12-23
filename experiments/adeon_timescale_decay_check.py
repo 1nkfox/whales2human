@@ -102,7 +102,7 @@ def ci95(vals: list[float]) -> list[float]:
     x = np.asarray(vals, dtype=np.float64)
     n = len(x)
     if n < 2:
-        return [float(x[0]), float(x[0])]
+        raise ValueError(f"ci95 requires at least 2 observations, got {n}")
     m = float(np.mean(x))
     half = float(student_t.ppf(0.975, n - 1)) * float(np.std(x, ddof=1) / math.sqrt(n))
     return [m - half, m + half]
@@ -336,6 +336,8 @@ def lodo_eval(
 
 
 def summarize_decay(sh_per: dict, lg_per: dict, dates: list[str]) -> dict:
+    if len(dates) < 2:
+        raise ValueError(f"summarize_decay requires at least 2 dates, got {len(dates)}")
     drops = [sh_per[d][1] - lg_per[d][1] for d in dates]
     rises = [lg_per[d][0] - sh_per[d][0] for d in dates]
     return dict(
@@ -348,6 +350,7 @@ def summarize_decay(sh_per: dict, lg_per: dict, dates: list[str]) -> dict:
         ber_short=float(np.mean([sh_per[d][0] for d in dates])),
         ber_long=float(np.mean([lg_per[d][0] for d in dates])),
         mean_ber_rise=float(np.mean(rises)),
+        ci95_ber_rise=ci95(rises),
         p_ber=sign_flip_exact(rises),
         n_decayed=int(sum(v > 0 for v in drops)),
     )
@@ -381,11 +384,14 @@ def main() -> None:
 
     max_diff_amp_spec_agg = 0.0
     max_diff_amp_spec_per_date = 0.0
-    max_diff_ipi_agg = 0.0
+    max_diff_ipi_means = 0.0
+    max_diff_ipi_secondary_diag = 0.0
     max_diff_ipi_per_date = 0.0
     max_ipi_per_date_where = ""
     per_model_diffs = {}
-    n_checks = 0
+    n_checks_strict = 0
+    n_checks_ipi_means = 0
+    n_diag_ipi_secondary = 0
     lodo_p = {}
     lodo_probs_s = {}
     lodo_probs_l = {}
@@ -410,7 +416,7 @@ def main() -> None:
                 pd_ref = prim["regimes"][rn]["lodo"][mn]["per_date"][d]
                 if n1_chk != pd_ref["n1"] or n0_chk != pd_ref["n0"]:
                     raise RuntimeError(f"{rn}.{mn}@{d} pair count mismatch: ({n1_chk},{n0_chk}) vs ({pd_ref['n1']},{pd_ref['n0']})")
-                n_checks += 2
+                n_checks_strict += 2
             bers_d = [per[d][0] for d in dates]
             aucs_d = [per[d][1] for d in dates]
             m_ber = float(np.mean(bers_d))
@@ -440,21 +446,24 @@ def main() -> None:
             if mn in ("M_AMP", "M_SPEC_16K"):
                 max_diff_amp_spec_agg = max(max_diff_amp_spec_agg, d_ber, d_auc, d_ci)
                 max_diff_amp_spec_per_date = max(max_diff_amp_spec_per_date, pd_ber, pd_auc)
+                n_checks_strict += 6 + 2 * len(dates)
             else:
-                max_diff_ipi_agg = max(max_diff_ipi_agg, d_ber, d_auc)
+                max_diff_ipi_means = max(max_diff_ipi_means, d_ber, d_auc)
+                max_diff_ipi_secondary_diag = max(max_diff_ipi_secondary_diag, d_ci)
+                n_checks_ipi_means += 2
+                n_diag_ipi_secondary += 4 + 2 * len(dates)
                 if pd_ber > max_diff_ipi_per_date:
                     max_diff_ipi_per_date = pd_ber
                     max_ipi_per_date_where = f"{rn}.{mn}.ber@{pd_ber_d}"
                 if pd_auc > max_diff_ipi_per_date:
                     max_diff_ipi_per_date = pd_auc
                     max_ipi_per_date_where = f"{rn}.{mn}.auc@{pd_auc_d}"
-            n_checks += 6 + 2 * len(dates)
             lodo_p[rn][mn] = per
         if rn in ("MEDIUM", "LONG"):
             d_dt = abs(dt_aucs_primary[rn] - prim["regimes"][rn]["dt_sanity_auc_mean"])
             max_diff_amp_spec_agg = max(max_diff_amp_spec_agg, d_dt)
             per_model_diffs[f"{rn}.dt_sanity_auc"] = d_dt
-            n_checks += 1
+            n_checks_strict += 1
 
     dt_ok_chk = bool(0.48 <= dt_aucs_primary["MEDIUM"] <= 0.52 and 0.48 <= dt_aucs_primary["LONG"] <= 0.52)
     for mn in m_cols:
@@ -470,33 +479,49 @@ def main() -> None:
             raise RuntimeError(f"DECAY.{mn} verdict mismatch: {exp_verdict} vs {ref_dec['verdict']}")
         if s["n_decayed"] != ref_dec["n_decayed"]:
             raise RuntimeError(f"DECAY.{mn} n_decayed mismatch: {s['n_decayed']} vs {ref_dec['n_decayed']}")
+        n_checks_strict += 2
         d_drop = abs(s["mean_auc_drop"] - ref_dec["mean_auc_drop"])
         d_rise = abs(s["mean_ber_rise"] - ref_dec["mean_ber_rise"])
         d_p = max(abs(s["p_auc"] - ref_dec["p_auc"]), abs(s["p_ber"] - ref_dec["p_ber"]))
         d_ci_d = max(abs(s["ci95_auc_drop"][0] - ref_dec["ci95_auc_drop"][0]), abs(s["ci95_auc_drop"][1] - ref_dec["ci95_auc_drop"][1]))
+        d_ci_b = max(abs(s["ci95_ber_rise"][0] - ref_dec["ci95_ber_rise"][0]), abs(s["ci95_ber_rise"][1] - ref_dec["ci95_ber_rise"][1]))
         d_site = max(abs(ble_drop - ref_dec["ble_mean_drop"]), abs(sav_drop - ref_dec["sav_mean_drop"]))
         d_lev = max(
             abs(min(del_m) - ref_dec["posthoc_date_deletion_range"][0]),
             abs(max(del_m) - ref_dec["posthoc_date_deletion_range"][1]),
             abs(max_lev - ref_dec["max_leverage"]),
         )
-        per_model_diffs[f"DECAY.{mn}"] = dict(d_drop=d_drop, d_rise=d_rise, d_p=d_p, d_ci_drop=d_ci_d, d_site=d_site, d_lev=d_lev, verdict_match=True)
+        per_model_diffs[f"DECAY.{mn}"] = dict(
+            d_drop=d_drop,
+            d_rise=d_rise,
+            d_p=d_p,
+            d_ci_drop=d_ci_d,
+            d_ci_ber=d_ci_b,
+            d_site=d_site,
+            d_lev=d_lev,
+            verdict_match=True,
+        )
         if mn in ("M_AMP", "M_SPEC_16K"):
-            max_diff_amp_spec_agg = max(max_diff_amp_spec_agg, d_drop, d_rise, d_p, d_ci_d, d_site, d_lev)
+            max_diff_amp_spec_agg = max(max_diff_amp_spec_agg, d_drop, d_rise, d_p, d_ci_d, d_ci_b, d_site, d_lev)
+            n_checks_strict += 13
         else:
-            max_diff_ipi_agg = max(max_diff_ipi_agg, d_drop, d_rise)
-        n_checks += 11
+            max_diff_ipi_means = max(max_diff_ipi_means, d_drop, d_rise)
+            max_diff_ipi_secondary_diag = max(max_diff_ipi_secondary_diag, d_p, d_ci_d, d_ci_b, d_site, d_lev)
+            n_checks_ipi_means += 2
+            n_diag_ipi_secondary += 11
 
     tol_amp_spec = 1e-4
-    tol_ipi_agg = 1e-2
+    tol_ipi_means = 1e-2  # covers documented T-1435 Hanning vs untapered cepstrum diff (incl. opposite-sign BER rise 5.13e-3)
     if max_diff_amp_spec_agg >= tol_amp_spec or max_diff_amp_spec_per_date >= tol_amp_spec:
         raise RuntimeError(f"M_AMP/M_SPEC/dt discrepancy too large: agg={max_diff_amp_spec_agg}, per_date={max_diff_amp_spec_per_date}")
-    if max_diff_ipi_agg >= tol_ipi_agg:
-        raise RuntimeError(f"M_IPI/M_ACOUST aggregate discrepancy too large: {max_diff_ipi_agg} >= {tol_ipi_agg}")
+    if max_diff_ipi_means >= tol_ipi_means:
+        raise RuntimeError(f"M_IPI/M_ACOUST mean discrepancy too large: {max_diff_ipi_means} >= {tol_ipi_means}")
     print(
-        f"[OK] primary1060 parity ({decoder_p}, {n_checks} agg+per-date checks: "
+        f"[OK] primary1060 parity ({decoder_p}, {n_checks_strict} strict M_AMP/M_SPEC/dt/count/verdict checks + "
+        f"{n_checks_ipi_means} IPI-mean checks + {n_diag_ipi_secondary} IPI secondary diagnostics: "
         f"M_AMP/M_SPEC/dt agg={max_diff_amp_spec_agg:.2e} per_date={max_diff_amp_spec_per_date:.2e}, "
-        f"IPI-inc agg={max_diff_ipi_agg:.2e} per_date={max_diff_ipi_per_date:.4f} at {max_ipi_per_date_where})",
+        f"IPI-inc means={max_diff_ipi_means:.2e} secondary_diag={max_diff_ipi_secondary_diag:.4f} "
+        f"per_date={max_diff_ipi_per_date:.4f} at {max_ipi_per_date_where})",
         flush=True,
     )
 
@@ -615,6 +640,8 @@ def main() -> None:
             per_sh_b[d] = (bs, auc_mw(ys_b, ps_b))
             per_lg_b[d] = (bl, auc_mw(yl_b, pl_b))
             bal_dates.append(d)
+        if len(bal_dates) < 2:
+            raise RuntimeError(f"track_pair_composition_balanced retained < 2 valid dates for {mn}: {len(bal_dates)}")
         summ = summarize_decay(per_sh_b, per_lg_b, bal_dates)
         summ["per_date_auc_drop"] = {d: per_sh_b[d][1] - per_lg_b[d][1] for d in bal_dates}
         bal_out[mn] = summ
@@ -656,6 +683,7 @@ def main() -> None:
         dv = [dep_drops[dep] for dep in dep_names]
         dep_cluster[mn] = dict(
             n_deployments=len(dep_names),
+            mean_deployment_drop=float(np.mean(dv)),
             per_deployment_drop=dep_drops,
             n_decayed=int(sum(v > 0 for v in dv)),
             p_deploy_exact=sign_flip_exact(dv),
@@ -711,14 +739,17 @@ def main() -> None:
     report = dict(
         primary_parity=dict(
             decoder=decoder_p,
-            n_checks=n_checks,
+            n_checks_strict_amp_spec_dt_counts_verdicts=n_checks_strict,
+            n_checks_ipi_means=n_checks_ipi_means,
+            n_diag_ipi_secondary_unchecked=n_diag_ipi_secondary,
             max_diff_amp_spec_dt_agg=max_diff_amp_spec_agg,
             max_diff_amp_spec_per_date=max_diff_amp_spec_per_date,
             tol_amp_spec_dt=tol_amp_spec,
-            max_diff_ipi_including_agg=max_diff_ipi_agg,
-            max_diff_ipi_including_per_date=max_diff_ipi_per_date,
+            max_diff_ipi_means_checked=max_diff_ipi_means,
+            tol_ipi_means=tol_ipi_means,
+            max_diff_ipi_secondary_diag_unchecked=max_diff_ipi_secondary_diag,
+            max_diff_ipi_per_date_diag_unchecked=max_diff_ipi_per_date,
             max_ipi_per_date_where=max_ipi_per_date_where,
-            tol_ipi_including_agg=tol_ipi_agg,
             per_model_diffs=per_model_diffs,
             passed=True,
         ),
