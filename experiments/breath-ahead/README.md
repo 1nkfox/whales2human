@@ -1,4 +1,4 @@
-# T-NNNN · Does a sperm whale rest longer before a longer hunt?
+# T-1862 · Does a sperm whale rest longer before a longer hunt?
 
 [Result](../../theories/failed/breath-ahead.md) · [Plan](plan.md) · [Saved output](results/)
 

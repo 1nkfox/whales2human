@@ -1,8 +1,8 @@
-# T-NNNN · Does a sperm whale rest longer before a longer hunt?
+# T-1862 · Does a sperm whale rest longer before a longer hunt?
 
 **No. And it does not rest longer after a longer one either.** A rest 10% longer is followed by a hunt 0.7% shorter (95% from 2.8% shorter to 1.7% longer, p = .75). A hunt twice as long is followed by a rest 4% shorter (1 to 6%), so by no payment at all. Between two hunts a whale is silent for some 14 minutes, whatever it did and whatever it is going to do. **So a companion cannot read the length of the next hunt from the rest.**
 
-2026-12-23 · planned prediction failed · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/breath-ahead/plan.md) in [4f299a3](https://github.com/boris-timofeenko/whales2human/commit/4f299a36de2a7c47e603a1ef7f7f00dd911417b5), before any rest was set beside a hunt · [Output](../../experiments/breath-ahead/results/)
+2026-12-23 · planned prediction failed · @boris-timofeenko · [#1862](https://github.com/DenisSergeevitch/whales2human/pull/1862) · [Plan](../../experiments/breath-ahead/plan.md) in [4f299a3](https://github.com/boris-timofeenko/whales2human/commit/4f299a36de2a7c47e603a1ef7f7f00dd911417b5), before any rest was set beside a hunt · [Output](../../experiments/breath-ahead/results/)
 
 ## Why ask
 
