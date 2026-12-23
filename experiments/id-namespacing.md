@@ -52,9 +52,17 @@ No assignment of an echo, source or physical mechanism follows.
 Python 3.11+, NumPy 2.3.5, SciPy 1.17.1 and S07 mono WAV 1–362.
 Input hashes are checked. Iterative maximum removal reproduced both
 tables and direct all-pairs date averages checked the null means.
-Run nameattrition first.
+Use the [#2144 anchors](https://github.com/DenisSergeevitch/whales2human/pull/2144),
+[#2296 grid](https://github.com/DenisSergeevitch/whales2human/pull/2296)
+and [#2301 mark trace](https://github.com/DenisSergeevitch/whales2human/pull/2301).
 
 ```bash
-python3 -IB experiments/id_namespacing.py ../inputs ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv ../research-id-namefour/experiments ../research-id-nameattrition/experiments/id-nameattrition-marks.csv
+set -eo pipefail
+tmp=$(mktemp -d)
+base=https://raw.githubusercontent.com/alitsvin/whales2human
+curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv" -o "$tmp/anchors.csv"
+curl -fsSL "$base/7eec8b9a7271ecbbabbf53e8c1600e4131c33bc6/experiments/id-namedaypool-peaks.csv" -o "$tmp/id-namedaypool-peaks.csv"
+curl -fsSL "$base/f2ca077273316398d77b6bdc8ea0d627ca8a263d/experiments/id-nameattrition-marks.csv" -o "$tmp/marks.csv"
+python3 -IB experiments/id_namespacing.py ../inputs "$tmp/anchors.csv" "$tmp" "$tmp/marks.csv"
 git diff --exit-code -- experiments/id-namespacing-*.csv
 ```
