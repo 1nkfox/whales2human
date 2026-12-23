@@ -8686,6 +8686,22 @@ The script checks the earlier 144-window digest, 75 full matches and
 27 distinct disagreements only after scoring. A pulse difference alone
 cannot justify changing a caller label.
 
+## Within-coda octave-like recurrence (T-1958)
+
+[Result](../theories/failed/ipi-octave-recurrence.md) · [Frozen plan](ipi-octave-recurrence-plan.md) · [Scorer](ipi_octave_recurrence.py) · [Independent exact-rational check](ipi_octave_recurrence_check.py).
+
+On the pinned S19A table, 34 of 142 qualifying consecutive three-click windows returned to their earlier octave-like IPI level and 108 persisted as an adjacent boundary. Equal-Date return share was 15.64%, below the 33.33% value-preserving order expectation and 50% persistent-boundary rival. The data cover 11 dates and 89 scored codas. This is about table-column order, not physical pulse identity or source switching. The inputs are reused and the IPI field order is undocumented.
+
+With the authorized retagged table at `$D/retag.csv`, run:
+
+```sh
+python -I experiments/ipi_octave_recurrence.py "$D/retag.csv"
+python -I experiments/ipi_octave_recurrence_check.py "$D/retag.csv"
+python -I experiments/ipi_octave_recurrence.py "$D/retag.csv" --details
+```
+
+The input hash is verified. `--details` lists window locators and classifications without raw IPIs.
+
 ## Remote voice test
 
 [T-166](../theories/failed/remote-voice.md) · [Plan](remote-voice-plan.md) ·
