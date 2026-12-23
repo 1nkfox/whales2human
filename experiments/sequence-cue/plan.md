@@ -153,3 +153,21 @@ by reporting each date and removing one file at a time with fixed
 predictions. Also compare plain mean and median of the last three y,
 with no reference to order, against U and O across each pooled panel.
 These are explanations only. Do not change the decision.
+
+## 2026-12-23 · Post-score attribution correction
+
+[Denis's review](https://github.com/DenisSergeevitch/whales2human/pull/1839#pullrequestreview-6471746785)
+already supplied the expected counts, errors and swap ranks. Follow
+[Which recordings count](../README.md#which-recordings-count). Mark both
+S19A Whale 1 credits disputed for same date, different tags, equal count,
+3–41 clicks, positive used gaps and absolute difference strictly below
+.002 seconds on every gap (Decimal readings). No onset condition.
+Repeat with inclusive tolerance. Drop any existing six-mark case touching
+a disputed row. No bridging or replacement. Omit the entire S04 sheets
+sw140b_Coda_27 and sw143a_Coda_8 as in [#1418](../../theories/failed/wearer-physics.md).
+Rebuild disjoint selection on survivors. Refit and regenerate swaps
+in original surviving order. Additionally exclude cases whose earlier
+B counts within ten seconds include any disputed start. On the latter
+repeat keeping only the lexicographically first tag per S19A date,
+chosen before case selection, then the last. These restrictions check
+the role-specific comparison. Pooled rows have no wearer attribution.
