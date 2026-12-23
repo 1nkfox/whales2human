@@ -29,6 +29,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23, [#1847](https://github.com/DenisSergeevitch/whales2human/pull/1847). No discovery changed and the progress bar is unchanged. [W01 and W04 were recounted](experiments/claims-multiplicity/README.md) from their text and both stand on reused recordings. The W04 page now names the May sheets it leaves out.*
 
+*Reviewed 2026-12-23 by @SeiOkami in [#1918](https://github.com/DenisSergeevitch/whales2human/pull/1918). No discovery changed. The [T-103 state-matched pseudo-issue audit](theories/failed/turn-reversal-placebo.md) matched 77 events but had only seven real reversals, below its frozen support requirement. Post-score date omissions change the real-minus-pseudo contrast's sign, and recent annotated call activity differs between the real and pseudo windows. The audit remains inconclusive; the progress bar is unchanged.*
+
 2026-12-23 · @weals-theater · [#1878](https://github.com/DenisSergeevitch/whales2human/pull/1878) · No discovery changed. [Fixed-phase peaks passed in 7 of 15 HAT files and none of the 11 planned files](theories/failed/buoy-second.md). The eleven-file prediction failed, but the HAT extension supports retaining a diagnostic. The instrument source remains unverified.
 
 *Reviewed 2026-12-23 in [#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the test of the shape of the push is unchanged with a fairer chance level, 24 of 28 rests, and 14 of 18 without 10 April 2015.*
@@ -734,8 +736,6 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-20 for [PR #91](https://github.com/DenisSergeevitch/whales2human/pull/91). No discovery changed. The [midpoint forecast](theories/failed/midpoint.md) increased error on six of seven dates. The [audio check](theories/failed/midpoint.md#searching-for-the-48-continuations) left all 48 missing continuations unresolved.*
 
 *Reviewed 2026-12-21 in [#103](https://github.com/DenisSergeevitch/whales2human/pull/103). No discovery changed. The [turn-reversal rule](theories/failed/turn-reversal.md) saved 0.76% against a 2% target. The separate recording had no reversals in three trials.*
-
-*Reviewed 2026-12-23 by @SeiOkami in [#1918](https://github.com/DenisSergeevitch/whales2human/pull/1918). No discovery changed. The [T-103 state-matched pseudo-issue audit](theories/failed/turn-reversal-placebo.md) matched 77 events but had only seven real reversals, below its frozen support requirement. Post-score date omissions change the real-minus-pseudo contrast's sign, and recent annotated call activity differs between the real and pseudo windows. The audit remains inconclusive; the progress bar is unchanged.*
 
 *Reviewed 2026-12-20 in [#105](https://github.com/DenisSergeevitch/whales2human/pull/105). No discovery changed. The [entry timing forecast](theories/current/entry-phase.md) lost to a shorter period on development data and to the baseline on all four transfer dates. Both samples fell short of 60 returns.*
 
