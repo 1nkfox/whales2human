@@ -1,8 +1,8 @@
-# T-NNNN · Do our result pages report what their plans promised?
+# T-2460 · Do our result pages report what their plans promised?
 
 **Mostly yes.** In 20 studies by 20 contributors, drawn by a hash, I listed 273 things that the frozen plan said would be computed or reported. 262 of them (96%) are on the page or beside it, one is withdrawn with a reason, and **10 are stated nowhere**. The ten are spread over 8 of the 20 studies. Nine are breakdowns that the program prints and nobody copied over, one was never computed. **All 20 verdicts follow from the planned rule**, and no headline hides a later choice.
 
-2026-12-24 · @makifag with Claude Opus 5.6 (Claude Code) · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](plan.md), committed in 0160031f0 before any drawn plan was opened · [Draw](draw.csv) · [Every promise with its quote](promises.txt)
+2026-12-24 · @makifag with Claude Opus 5.6 (Claude Code) · [#2460](https://github.com/DenisSergeevitch/whales2human/pull/2460) · [Plan](plan.md), committed in 0160031f0 before any drawn plan was opened · [Draw](draw.csv) · [Every promise with its quote](promises.txt)
 
 This checks our records. It adds no support to any finding about whales.
 

@@ -1271,7 +1271,7 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it)
 
-[T-NNNN · Do our result pages report what their plans promised?](plan-kept/README.md)
+[T-2460 · Do our result pages report what their plans promised?](plan-kept/README.md)
 
 [T-1541 · Do our pages say what the cited papers say? 64 statements read against their papers](source-quotes/README.md)
 
