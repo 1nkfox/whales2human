@@ -82,3 +82,5 @@ within 1.2 × 10⁻⁸. In results, day and donor refer to donor date and
 file. Hostday rows weight plantings equally on the indicated date.
 Omission rows retain primary weighting. The table contains dependent
 observations, with no rowwise significance test.
+
+[Post hoc weighting diagnostic](id-newdonor-weights.md) traces much of the reversal to repeated inserts from June 7, 2020.
