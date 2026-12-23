@@ -41725,6 +41725,12 @@ Only [minutes when sound passed](towards-buzz/heard-plan.md), [expected output](
 
 Up to a minute and a half each. Expect 187 buzzes, −2.54 m and p .8338. The recount gives −2.47 m and p .8362.
 
+Whether two lists hold the same buzz, [expected output](towards-buzz/both-lists-output.txt):
+
+```sh
+"$P" -I experiments/towards-buzz/both_lists.py "$D"
+```
+
 ## Feed and stay
 
 [Result](../theories/failed/feed-and-stay.md) · [Plan](feed-and-stay/plan.md) · [Expected output](feed-and-stay/output.txt).

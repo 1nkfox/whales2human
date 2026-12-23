@@ -109,5 +109,7 @@ Chosen after the first score, in [after.py](../../experiments/towards-buzz/after
 
 ## What would settle it
 
-The sound of a companion's buzz marked **as received** on the listener's tag. Then the same score for heard and unheard buzzes of one companion.
+**The click lists cannot tell us if a buzz was heard.** After the scores we looked for the same ten fast gaps on both lists of a pair ([both_lists.py](../../experiments/towards-buzz/both_lists.py), [output](../../experiments/towards-buzz/both-lists-output.txt)). 241a/b, who share thousands of usual clicks, have 5 such stretches at the true clock and 8 to 12 at wrong ones. No pair stands clearly above its wrong clocks. The lists may simply leave out another whale's buzzes.
+
+So it takes the sound itself, with a companion's buzz marked **as received** on the listener's tag. Then the same score for heard and unheard buzzes of one companion.
 More pairs at an unknown distance would not help.
