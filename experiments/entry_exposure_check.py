@@ -3,7 +3,7 @@ import argparse
 import csv
 import hashlib
 import random
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from decimal import Decimal
 from fractions import Fraction
@@ -96,12 +96,32 @@ def flags(strata, other, windows, offsets=None):
     for key in sorted(strata):
         rec, role = key
         start, span = windows[rec]
-        d = 0 if offsets is None else offsets[key]
-        seq = sorted(start + ((t - start + d) % span) for t in other[key]) if span else []
+        if offsets is None:
+            seq = sorted(other[key])
+            for row in strata[key]:
+                _, _, _, line, gapno, left, right, *_ = row
+                at = bisect_right(seq, left)
+                if at < len(seq) and seq[at] < right:
+                    yes[key].add((line, gapno))
+            continue
+        d = offsets[key]
+        base = sorted((t - start) % span for t in other[key]) if span else []
+        split = bisect_right(base, span - d - 1) if span else 0
         for row in strata[key]:
             _, _, _, line, gapno, left, right, *_ = row
-            i = bisect_right(seq, left)
-            if i != len(seq) and seq[i] < right:
+            lo, hi = left - start, right - start
+            no_lo = lo - d
+            no_hi = min(span - d, hi - d)
+            begin = bisect_right(base, no_lo) if no_lo >= 0 else bisect_left(base, 0)
+            end = min(split, bisect_left(base, no_hi))
+            found = begin < end
+            if not found and split < len(base):
+                wrap_lo = max(span - d, lo - d + span)
+                wrap_hi = min(span, hi - d + span)
+                begin = max(split, bisect_right(base, wrap_lo))
+                end = bisect_left(base, wrap_hi)
+                found = begin < end
+            if found:
                 yes[key].add((line, gapno))
     return yes
 
