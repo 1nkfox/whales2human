@@ -44,6 +44,8 @@ Read by the executor (Claude Opus 5.6) in the full text and supplement of the PM
 5. **The baselines seem to be scored on other pairs than the headline.** With 358 sequences an 80/20 split is 286 and 72. Rounded to three places, 0.304 and 0.273 are 87/286 and 78/286. No count out of 72 gives either, and no count out of 358 gives 0.273. This is an inference from rounding; the paper does not say.
 6. **Part of the answer is already in the paper.** Removing pairs where tomorrow equals today or is empty left 164 of 358, so 194 of 358 (0.542) are such pairs. LAST_k is right on every one of them by construction. So p0 should be at least about 0.54, before we open the table. This makes T1's outcome partly known in advance; EXPLAINED or EXPLAINED WITH SELECTION is likely.
 
+*Note after the score: point 6 did not hold.* In our table 164 of 377 block pairs have tomorrow equal to today or empty, and 213 do not. p0 came out at 0.496. The paper's 164 fits better with pairs where both days have whales and the sets differ (158 of 377). The text above is left as it was written.
+
 Added to T1 because of notes 4 and 5, with no verdict attached: p0 beside the network's training accuracy (0.521) and beside its accuracy on all 358 pairs, (0.521·286 + 49)/358 = 0.553. Unit of T2 recency: days from the last record to day t.
 
 ## Definitions

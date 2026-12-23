@@ -44534,3 +44534,17 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+
+## Who comes next
+
+[T-NNNN](../theories/failed/who-comes-next.md) · [Plan](who-comes-next/plan.md) · NumPy, with pandas and SciPy for the second program. Input: `Unit_presence_absence.csv` of [S120](../SOURCES.md#s120-dominica-pulse-intervals), SHA-256 checked by the program.
+
+```sh
+E=experiments/who-comes-next
+for w in IND IND-BOAT WINDOW PAIR3 PAIR5 PAIR10; do python3 -I $E/gate.py Unit_presence_absence.csv $w 200 2312; done
+python3 -I $E/score.py Unit_presence_absence.csv
+python3 -I $E/posthoc.py Unit_presence_absence.csv
+python3 -I $E/check.py Unit_presence_absence.csv
+```
+
+Expect 187/377 for MARKOV_k from both programs and 30 SUPPORTED of 200 for WINDOW. Each world takes about a minute, the rest a few seconds. `posthoc.py` was written after the score.
