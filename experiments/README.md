@@ -752,6 +752,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1607 · The last call of an exchange](last-word/README.md)
 
+[T-1832 · Type-change turn point](coda-boundary/README.md)
+
 [T-1605 · Wear in common calls](worn-words/README.md)
 
 [T-1742 · A clan's calls near strangers](near-strangers/README.md)
