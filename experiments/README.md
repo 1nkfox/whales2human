@@ -5098,6 +5098,8 @@ track totals. No manual mark changes or figures written.
 
 Run `python3 -I experiments/five-click-scaling.py` from the root for the date arithmetic. The evidence page gives the source replay for S82R, S01. Only 1/41 large opening changes satisfied the scaling rule. Six of 38 rankable pairs kept their gap order.
 
+[#1737 · Suffix-shape audit](suffix-scaling/README.md) uses the pinned S19A CSV and a scale-factor control. The arm comparison is inconclusive at the planned support floor.
+
 ## Regional rhythm
 
 [T-204 result](../theories/failed/regional-rhythm.md) · [Plan and audit decisions](regional-rhythm-plan.md) · [Code](regional_rhythm.py)
