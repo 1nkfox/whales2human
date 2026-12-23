@@ -24,7 +24,7 @@ The audit is a concrete artifact check, not a forecast comparison or causal test
 
 ## Inputs, rights, and replay
 
-Use only the already staged S01 dialogue CSV (SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`), S19A `retag.csv` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) for T-49's role cross-check, and the six matching S06 v2 sensor files listed in `experiments/inputs.sha256`: `sw14_119aprh10.mat` (`1b7cfcc18195c63bcd6e800f76269859ed84606be88e7f3a7a2a66c3b5648f48`), `sw14_119bprh10.mat` (`782295a97a144402a26f8b107704b21247c3b68ade1e96912a7e33f5c5942c4e`), `sw15_078aprh10.mat` (`d5ddb1935a153bfd8e9d95d2ba59e22f3a9465989e3c7f15a3b68f5ace7a011c`), `sw15_078cprh10.mat` (`88f7fb43f9a8c70a68f669f66cdd297755e5af86631bfeb2da7005da54e9704`), `sw15_090aprh10.mat` (`3ea8e4faaeaba078b3497b354ee3f0212bd42bd0a2aebe7246127c0dbfcf769d5`), and `sw15_090bprh10.mat` (`277e832d6a0729c7db7a0fae3a1127c0dbfcf769d5`). Sources are S01, S06 and S19A in `SOURCES.md`; publish only aggregate or derived permitted results, no source records. Inputs are checksummed by the replay.
+Use only the already staged S01 dialogue CSV (SHA-256 `1856c8bf915cc5ae6f928aaa2036cbbc6ad8840bb6e4f6a96aaeb96953215da2`), S19A `retag.csv` (SHA-256 `17b37605e56a21fb96bff301a2d43c4139693f7def23d4e3801d046026069856`) for T-49's role cross-check, and the six matching S06 v2 sensor files listed in `experiments/inputs.sha256`: `sw14_119aprh10.mat` (`1b7cfcc18195c63bcd6e800f76269859ed84606be88e7f3a7a2a66c3b5648f48`), `sw14_119bprh10.mat` (`782295a97a144402a26f8b107704b21247c3b68ade1e96912a7e33f5c5942c4e`), `sw15_078aprh10.mat` (`d5ddb1935a153bfd8e9d95d2ba59e22f3a9465989e3c7f15a3b68f5ace7a011c`), `sw15_078cprh10.mat` (`88f7fb43f9a8c70a68f669f66cdd297755e5af86631bfeb2da7005da54e9704`), `sw15_090aprh10.mat` (`3ea8e4faaeaba078b3497b354ee3f0212bd42bd3a08940d435ce816a0d1ec371`), and `sw15_090bprh10.mat` (`277e832d6a0729ed0b7a0fae3a1127c0dbfc4d0a2aebe724612671b1613c7ff8`). Sources are S01, S06 and S19A in `SOURCES.md`; publish only aggregate or derived permitted results, no source records. Inputs are checksummed by the replay.
 
 After authorization to score, implement and independently verify the transformations, then replay from the worktree root with:
 
@@ -33,3 +33,8 @@ python3 -I experiments/pair_depth_boundary.py "$D"
 ```
 
 The script must emit one row per retained pair, a date summary, all 25 bracketing configurations per pair, and a check that the two participant contributions sum to total gap change within `1e-10` m. Existing published outcomes are exploratory context; no new source outcomes are inspected before this plan is committed and the coordinator authorizes the Draft stage.
+
+
+## Dated input checksum correction (2026-12-23, before scoring)
+
+A pre-score reread of `experiments/inputs.sha256` found transcription errors in the two 090 sensor hashes in the plan. This correction does not change the selected files or method: `sw15_090aprh10.mat` is `3ea8e4faaeaba078b3497b354ee3f0212bd42bd3a08940d435ce816a0d1ec371` and `sw15_090bprh10.mat` is `277e832d6a0729ed0b7a0fae3a1127c0dbfc4d0a2aebe724612671b1613c7ff8`, matching the pinned manifest. No outcomes were inspected during this correction.
