@@ -104,6 +104,53 @@ def inspect(tracks, issued):
         )
 
 
+def release_check(tracks, batch):
+    # T-1953 tag-off audit, seconds on S06 pressure. Convert 091a to click time.
+    ends = {
+        "sw14_119a": 33440,
+        "sw14_119b": 31580,
+        "sw15_061b": 26800,
+        "sw15_061c": 21860,
+        "sw15_078a": 35570,
+        "sw15_090b": 32480,
+        "sw15_091a": 31520 + 11.23,
+        "sw15_091b": 29540,
+    }
+    support = Counter()
+    margins = []
+    kept = batch.copy()
+    for f in batch.values():
+        if isinstance(f, str):
+            continue
+        a, b = tracks[f.a].opens, tracks[f.b].opens
+        last_a = a[f.i].start / s.SEC + 180
+        if f.history is not None:
+            last_a = max(last_a, a[f.history].start / s.SEC + 1200)
+        limits = {f.a: last_a, f.b: b[f.j].start / s.SEC + 1200}
+        known = [ends[tag] - t for tag, t in limits.items() if tag in ends]
+        support[len(known)] += 1
+        if known:
+            margins.append(min(known))
+            if min(known) <= 30:
+                print(
+                    "release concern",
+                    f.b,
+                    f.j + 1,
+                    [tag for tag in limits if tag in ends and ends[tag] - limits[tag] <= 30],
+                )
+                del kept[f.b, f.j]
+    print(
+        "release estimates per case",
+        dict(support),
+        "minimum margin s",
+        round(min(margins), 2),
+        "at cut / within 30 s",
+        sum(x <= 0 for x in margins),
+        sum(x <= 30 for x in margins),
+    )
+    return kept
+
+
 def main():
     tracks = s.read(Path(sys.argv[1]))
     primary = s.forecasts(tracks)
@@ -150,8 +197,14 @@ def main():
         )
     ]
     s.summary("stable clocks", stable)
+    for stress, batch in zip((-1, 1), alt):
+        s.score(tracks, release_check(tracks, batch), f"clock {stress:+d} minus release concerns")
     for batch in (primary, full):
+        kept = release_check(tracks, batch)
         s.pressure(Path(sys.argv[2]), tracks, batch, extend=True)
+        if len(kept) < len(batch):
+            s.score(tracks, kept, "allow copies minus release concerns")
+            s.pressure(Path(sys.argv[2]), tracks, kept, extend=True)
 
 
 if __name__ == "__main__":

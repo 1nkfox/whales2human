@@ -13659,6 +13659,22 @@ Its `--stays` lists single stays from an unlicensed table: keep that output loca
 The plan overlooked a depth record of the same archive, `sw15_061cprh10.mat` (SHA-256 `be609b63d2a8ba9a4d7e23b41a7eacd070009fd6d3e4eaf0a24536f62df9caa2`).
 Linked into the same folder it makes `surface_time.py --score` give 59 stays, 0.35 and p = .053 and .166.
 
+## Paired descent pace
+
+[T-2126 · Result and counterexample](../theories/failed/paired-descent-pace.md) · [Plan](paired-descent-pace/plan.md) · [Implementation notes](paired-descent-pace/conventions.md) · [Post-score challenges](paired-descent-pace/challenge.md)
+
+Set `D` to a folder outside the checkout. Save Tiago A. Marques and the tag teams' [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) as `$D/clall.txt` from “Related Files” in the [f35af43 supplement](https://github.com/TiagoAMarques/SpermWhaleCueRates/blob/f35af43d1978877a95bf832dc5c2b2725512b377/SpermWhaleCueRatesSuppPub1.Rmd). No need to run the R code. In `$D/S06` put the ten Jacobs et al. [S06 v2](../SOURCES.md#s06-depth-and-posture) MAT files for sw14_119a/b, sw15_061b/c, 078a/b, 090a/b and 091a/b from [this manifest](same-depth/inputs.sha256). Keep the original names. All files checked by SHA-256. No manual caller decisions.
+
+Run from the repository root with Python 3.12.16 or 3.14.6, NumPy 2.5.5 and SciPy 1.18.1. The first command needs only the standard library and click table if you omit `--pressure "$D/S06"`. Use `--cases` for local one-based opening locators, predictions, targets and every miss. Keep this output private.
+
+```sh
+python -I experiments/paired-descent-pace/score.py "$D/clall.txt" --pressure "$D/S06" --cases
+python -I experiments/paired-descent-pace/verify.py "$D/clall.txt"
+python -I experiments/paired-descent-pace/challenge.py "$D/clall.txt" "$D/S06"
+```
+
+Expect `overall 61 8 25 0 36 80.716405 75.499658 69.649401 70.513610 -0.864210` (cases, dates, wins, ties, misses, four errors and gain in metres). The independent reconstruction should match all 61 cases, both hindsight minima (69.31067 and 62.98442 m) and 148 decisions after changing later marks. The final command gives 82.177915 m for the curve trained outside linked dates and 56 stable cases under both clock shifts.
+
 ## A companion's last hunt
 
 [T-1369](../theories/failed/companion-depth.md) · [plan and definitions](companion-depth/plan.md) · expected output:
