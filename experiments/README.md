@@ -44534,3 +44534,32 @@ python $E/replay_1546.py "$D/S06"   # numpy and scipy, 13 files of S06, SHA-256 
 
 About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for the same minutes.
 
+## Air guns and the next click
+
+[Plan](air-gun-beat/plan.md) · [result](../theories/current/air-gun-beat.md) · [score](air-gun-beat/score.txt) · [second program](air-gun-beat/second/second.py) with [its result](air-gun-beat/second/output.txt) · [#2184](https://github.com/DenisSergeevitch/whales2human/pull/2184). Python 3.13, numpy 2.5.5, scipy 1.18.1, soundfile 0.14.0.
+
+**From this repository alone.** Two tables hold when shots and clicks came in the 3,217 recordings, and the scores of the deaf whales.
+
+```sh
+cd experiments/air-gun-beat
+python3 replay.py                    # under a minute: every group, the four differences, the verdict
+python3 limits.py                    # a few minutes: which smaller reactions are ruled out (limits.txt)
+python3 figure.py                    # draws beat.svg
+python3 air_gun_beat.py --self-test  # half a minute: finds made-up shots and clicks
+```
+
+Expect `delay: no`, `pause: undecided`, `verdict: undecided`.
+
+**What the rule does on made-up data.** `python3 rule.py 100 3000 7` and `python3 rule.py worth 12000 7` write [rule.txt](air-gun-beat/rule.txt), half an hour with seven processes. `attacks.py` names its command and writes [attacks.txt](air-gun-beat/attacks.txt).
+
+**From the recordings.** `python3 air_gun_beat.py --scan test OUT` streams 700 GB from NOAA and keeps none of it. `python3 air_gun_beat.py --score OUT` gives the verdict, `python3 posthoc.py OUT 4` the [look after the verdict](air-gun-beat/posthoc.txt). We ran all of it on GitHub's runners with public logs: [scan](https://github.com/lemonleks/whales2human/actions/runs/51390416315), [score](https://github.com/lemonleks/whales2human/actions/runs/51397648615), [after the verdict](https://github.com/lemonleks/whales2human/actions/runs/51401715882), [second program](https://github.com/lemonleks/whales2human/actions/runs/51391314436). The logs expire after 90 days. 372 recordings were also scanned on a Mac, with the same shots and clicks to the last digit.
+
+**The second program**, in `second/`. The first command makes its list of recordings, the second is run for every K from 0 to 9:
+
+```sh
+cp ../opened-before.txt.gz . && python3 -c "import second; second.manifest('test')"
+python3 run_slice.py K 10 part-K
+python3 merge_slices.py . part-* && python3 second.py score
+```
+
+`cross_score.py` scores the shots and clicks that our program found, `after_verdict.py` those that our check had left out. Both need the records of a full scan by our program.
