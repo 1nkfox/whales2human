@@ -38,3 +38,10 @@ Require >=10 targets per held-out window, profile top one higher
 than each comparator per window, >=90% precision and >=25% correct
 per query with <=10% masked issues on each held-out date. Separate
 replays from held-out tests. No tuning. Two dates share hardware.
+
+## Diagnostic after observing perfect June spectral ranking
+
+Keep all next-window candidate lists, clock links and thresholds fixed.
+Move both feature windows 30 ms earlier than the detected marks to
+test whether the local background can retrieve the same links.
+This comparison does not select a replacement metric.
