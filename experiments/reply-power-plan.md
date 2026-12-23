@@ -1,0 +1,39 @@
+# Plan: could the twenty retired reply tests have found an effect?
+
+2026-12-23 · @makifag with Claude Opus 5.6 (Claude Code) · Committed before any detection rate was computed.
+
+## Why
+
+Twenty questions about replies between whales were frozen together and scored on seven dates of [S01](../SOURCES.md#s01-dominica-dialogues) by @yesetsissenov. Nineteen are filed as failed, one as open. After review every page **withdrew its power claim**, because the planted replies had been treated as independent. Each page says that a failure does not exclude a modest effect. How large an effect it does exclude is not known. [T-1467](../theories/current/fair-chance.md) asked this of a random draw of failed pages and does not name these.
+
+## What is already known
+
+All twenty published gains, case counts and p-values. We ran `--reproduce`, which repeats the published gain of each test, and timed the code. No planted effect has been scored.
+
+## Method
+
+- **Tests.** The list in [reply_power.py](reply_power.py). Each program is imported unchanged: cases, baseline, model, one date left out at a time, equal weight for dates. [T-240](../theories/failed/final-slowdown.md), the first of the series, has another program and is left out.
+- **What stays real.** Every reply, every baseline value and every date stay as recorded. So replies that share one later onset stay linked, which was the error of the withdrawn check.
+- **What is planted.** The cues of a test are handed out again among the cases of one date and stratum, the same strata the test shuffles. An order is drawn with probability proportional to exp(sum of w × reply × cue), by 300 rounds of random swaps. For yes/no replies this is the exact law of the cues under a logistic link. For measured replies the part of the reply that the baseline does not explain takes its place. For the class test (`cross_transition`) the sum counts equal classes.
+- **Size.** Given as a correlation r beyond the baseline: 0, .1, .2, .3, .4 and .5. For yes/no replies w = (π/√3) r/√(1 − r²) per standard deviation of the cue, so r = .3 is an odds ratio of 1.77 for each standard deviation. The size that is reached is printed.
+- **Worlds.** 200 for each test and size.
+- **Rule.** The frozen rule of the series: gain above 0, better on 5 dates or more, positive coefficient, shuffle p ≤ .05/21. The shuffle distribution (1,000) is the same for every world, because a shuffled planted cue is a shuffled cue. Also counted: p ≤ .05 for a single test, and how often the verdict would be FAIL (gain or coefficient not above 0).
+
+**These rates are upper limits.** Handing out cues at random removes their own rhythm in time and their link with the baseline, and the later rule also asks for a rotation test, which we leave out. Both can only make real tests weaker. So "could not have found it" is safe and "could have found it" is not.
+
+## Readings, fixed now
+
+Plausible size: r = .3, the value T-1467 fixed for correlations.
+
+1. **Fair chance:** the frozen rule finds r = .3 in at least 80% of worlds.
+2. **Size ruled out:** at r = .3 the planted gain is no better than the real one in at most 5% of worlds.
+3. **Retired without a fair chance:** neither 1 nor 2.
+4. For the series: *mostly fair* if 15 or more of 20 satisfy 1 or 2, *mostly not* if 5 or fewer do, otherwise *mixed*.
+
+The method is withdrawn if at r = 0 the single test passes in more than 10% of worlds for more than two tests, or if the size reached differs from the planted one by more than a third at r = .3 for more than five tests.
+
+No verdict of a page changes here. No reply is scored again.
+
+## Second planting and recount
+
+A separate script without shared code rebuilds three tests from their plans (`rare_invites`, `regular_invites`, `tempo_following`), checks the SHA-256 of the input, and plants the other way round: cues stay and **replies are drawn** from the fitted baseline plus the effect. This ignores shared onsets, so it can look better than the main count.
