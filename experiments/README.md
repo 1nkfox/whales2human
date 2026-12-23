@@ -715,6 +715,17 @@ No manual selection. An independent standard-library replay from source
 during development agreed on enrollment, primary gains and the bound.
 Both used the same recordings.
 
+## T-1885 · Does reversing a coda create a plausible different form more often than scrambling it?
+
+[Result and input versions](../theories/failed/reversed-forms.md) · [Plan](reversed-forms/plan.md) · [Analysis](reversed-forms/run.py) · [Check](reversed-forms/check.py)
+
+The date-balanced hit rate was 1.01% on reversal versus 0.82% across four other gap permutations, a 0.19-point gain against five required. Use the external paths in the report.
+
+```sh
+python3 -I experiments/reversed-forms/run.py "$D/S782M/med.csv"
+python3 -I experiments/reversed-forms/check.py "$D/S782M/med.csv"
+```
+
 ## Three waits after a marked opening
 
 [T02 report](../theories/failed/continuation-time.md) · [Plan](continuation-time-plan.md) · [Confidence bound](continuation-time-bound.md) · [Class controls](continuation-class-plan.md) · [Independent check](continuation-clearance.md)
