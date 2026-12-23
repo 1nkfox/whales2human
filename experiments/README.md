@@ -192,6 +192,21 @@ with waveform support. Inputs are checked against [launch](inputs.sha256),
 [later](recipient-pace.sha256), [extra sheets](sensor-shape.sha256)
 and [audio](may-audio.sha256) hashes.
 
+## T-1903 · Does a tenth of a second still matter to dip on other tags?
+
+[Result and input versions](../theories/current/northeast-dip.md) · [Plan](northeast-dip/plan.md) · [Analysis](northeast-dip/run.py) · [Check](northeast-dip/check.py)
+
+On eight Pacific killer whale dates at ≥5 m, recorded dip beat both ±0.1 s shifts on 7/8 and both ±0.5 s shifts on 8/8. Only one date met the original ≥100 m rule. See the report for inputs and expected counts.
+
+```sh
+for tag in 09_237c 09_245b 10_261a 10_265a 11_224b 11_244b 11_248a 14_264m
+do
+  f="oo${tag}prh50.mat"
+  python3 -IB experiments/northeast-dip/run.py "$f" "$D/S1850K/$f"
+done | python3 -IB experiments/northeast-dip/extra.py
+python3 -IB experiments/northeast-dip/run.py sw16_134aprh13.mat "$D/S06/sw16_134aprh13.mat"
+```
+
 ## T-1809
 
 [Within-rhythm compression](../theories/failed/five-brackets.md) · [Plan and tag list](five-brackets/plan.md)
