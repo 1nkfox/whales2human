@@ -1,10 +1,10 @@
-# T-NEW · A whale was not shown to leave its companion's course when the companion fell silent, on three other dates
+# T-2420 · A whale was not shown to leave its companion's course when the companion fell silent, on three other dates
 
 **Not repeated.** In the minute after a companion had fallen silent the listener's course moved 3.7 degrees away from the companion's (−14.2 to +6.9, one-sided p = .24). On the five dates that suggested it, it was 12.
 **The second sign points the other way.** While a companion clicks, the listener came no nearer to its course (−3.3, foretold above zero, p = .83).
 **A smaller effect stays possible.** With 24 silences the test finds 12 degrees in 70% of tries and 8 degrees in 41%.
 
-@Danikanik · [#PR](PRURL). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · 24 December 2026 · [plan, public before the score](../../experiments/silence-course/plan.md) · [output](../../experiments/silence-course/output.txt) · [replay](../../experiments/README.md#silence-course)
+@Danikanik · [#2420](https://github.com/DenisSergeevitch/whales2human/pull/2420). Question, plan and scoring by Claude (Opus 5.6) through Claude Code · 24 December 2026 · [plan, public before the score](../../experiments/silence-course/plan.md) · [output](../../experiments/silence-course/output.txt) · [replay](../../experiments/README.md#silence-course)
 
 ## Why
 
