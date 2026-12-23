@@ -71,6 +71,20 @@ def summarize(target, screens, totals):
                 print(date, f"{delta*100:+.4f} pp, omitting {leave*100:+.4f} pp")
 
 
+def audit(target):
+    """Join the two separately screened samples after scoring, for inspection only."""
+    scores = {(r["date"], r["sample"]): r for r in read_csv(target / "array-bands.csv")}
+    with (target / "array-audit.csv").open("w", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        fields = ("date", "sample", "a", "b", "c", "echo", "score", "common")
+        estimates = ("stage", "top", "lag11", "lag7")
+        writer.writerow((*fields, *estimates, "within10"))
+        for row in read_csv(target / "singles.csv"):
+            result = scores.get((row["date"], row["sample"]), {})
+            near = int(abs(int(result["top"]) - int(row["echo"])) <= 10) if result else ""
+            writer.writerow([*(row[k] for k in fields), *(result.get(k, "") for k in estimates), near])
+
+
 def evaluate(directory, target, direct, previous):
     decisions, screens = locked(target, previous)
     totals = defaultdict(Counter)
@@ -85,6 +99,13 @@ def evaluate(directory, target, direct, previous):
                     continue
                 center = sample - base + int(row["a"])
                 ref = int(row["top"])
+                if row["stage"] == "path":
+                    # Post hoc ambiguity check. The Top reference and eligibility stay fixed.
+                    offsets = (0, int(row["a"]), int(row["b"]), int(row["c"]))
+                    refs = [score.lag(snippet(score.band(y, RATE, 15_000), sample - base + dt, RADIUS),
+                                      RATE, reference=True, direct=direct)
+                            for y, dt in zip(raw, offsets)]
+                    print(date, sample, "full-band lags in Top/A/B/C order", refs)
                 lags = [score.lag(snippet(y, center, RADIUS), RATE, direct=direct) for y in views]
                 wide, narrow = [int(score.hit(ref, lag, RATE)) for lag in lags]
                 writer.writerow((date, sample, row["stage"], ref, *lags, wide, narrow))
@@ -92,6 +113,7 @@ def evaluate(directory, target, direct, previous):
                     totals[stage, date].update(n=1, hit11=wide, hit7=narrow, both=wide * narrow,
                                                missing11=int(lags[0] is None), missing7=int(lags[1] is None))
     summarize(target, screens, totals)
+    audit(target)
 
 
 if __name__ == "__main__":

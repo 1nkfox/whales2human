@@ -5,7 +5,8 @@
 **Update from two synchronized hydrophones.** The [Norway follow-up](../failed/click-bandwidth-pair.md)
 had enough matches on all four dates. The wider band gained 5.64
 percentage points and missed both targets. The single-channel results
-below remain inconclusive. A direct-path reference is still missing.
+below remain inconclusive. The [four-channel follow-up](click-bandwidth-array.md)
+checked the original matches and four new dates for direct-path evidence.
 
 On each impulsive arrival compare the lag estimated at 3–11 kHz and
 3–7 kHz against the lag estimated at 3–15 kHz on the same native
@@ -87,10 +88,10 @@ spent for this question.
 The [two-receiver test](../failed/click-bandwidth-pair.md) logged
 full-band disagreements before scoring. Only 883 of 1,707 matches
 agreed at full bandwidth. A common reflection can reach both sensors.
-The next test needs independent labels for direct pulses on four new
-dates. Use additional array channels to locate each arrival, blind the
-labeler to both band estimates and require at least ten verified
-intervals on each of three dates. Keep the band limits and tolerance.
+The [four-channel test](click-bandwidth-array.md) checked the direction
+of both pulses and looked for a later reflection before reading either
+band score on the new dates. Resolving the physical interval still
+requires independent labels. Keep the band limits and tolerance.
 
 [Replay](../../experiments/click-bandwidth/README.md) ·
 [California sources](../../SOURCES.md#s2107c-california-click-bandwidth) ·

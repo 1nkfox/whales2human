@@ -99,6 +99,11 @@ across sensors. Whether bandwidth helps recover a physical pulse interval
 remains open. On new dates, use additional hydrophones to localize
 arrivals and label direct pulses independently of the band estimates.
 
+**Follow-up.** The [four-sensor audit](../current/click-bandwidth-array.md)
+added the missing B and C channels to these same 1,707 opportunities
+and tested four other dates separately. It also checked a known speaker
+transmission and examined the timing of reflected arrivals.
+
 [Replay and checks](../../experiments/click-bandwidth/README.md#two-synchronized-hydrophones) ·
 [Exclusions](../../experiments/click-bandwidth/screens.csv) ·
 [Counts by date and subset](../../experiments/click-bandwidth/paired-results.csv)

@@ -2,7 +2,8 @@
 
 [T-2107](https://github.com/DenisSergeevitch/whales2human/pull/2107) ·
 [Frozen plan](plan.md) · [Input versions and clarification](implementation.md) ·
-[Synchronized Norway test](#two-synchronized-hydrophones)
+[Two hydrophones](#two-synchronized-hydrophones) ·
+[Four hydrophones](#four-synchronized-hydrophones)
 
 ## California and Svalbard
 
@@ -105,3 +106,104 @@ autocorrelation arithmetic. It reproduced all matches and scores.
   `both` in [paired-results.csv](paired-results.csv). Subtract `both`
   from each hit count for the two kinds of unshared hits. The last six
   columns give subset sizes and hits in each band.
+
+## Four synchronized hydrophones
+
+[Plan and independent dates](array-plan.md) · [Rychen et al., S09](../../SOURCES.md#s09-whalesonic)
+
+From the repository root, allow about 4.5 GB free for a separate
+working directory. The four-channel run uses 16 ten-minute extracts.
+The January control adds the speaker voltage, four pressure channels
+and derived range and depths. The downloader uses curl for byte ranges
+and verifies [the decoded inputs](array.sha256) before analysis.
+It can resume from complete files.
+
+```sh
+d=$(mktemp -d)
+python3.12 -m venv "$d/env"
+"$d/env/bin/pip" install numpy==2.5.5 scipy==1.18.1 soundfile==0.14.0 h5py==3.16.0
+p=experiments/click-bandwidth
+py="$d/env/bin/python"
+"$py" -I "$p/array_paths.py" --planted
+"$py" -I "$p/array_inputs.py" "$d/data"
+"$py" -I "$p/array_control.py" "$d/data" "$d/array-control.csv"
+diff -u "$p/array-control.csv" "$d/array-control.csv"
+"$py" -I "$p/array_paths.py" "$d/data" "$d/fft"
+"$py" -I "$p/array_paths.py" "$d/data" "$d/direct" --direct
+diff -u "$d/fft/arrivals.csv" "$d/direct/arrivals.csv"
+diff -u "$d/fft/singles.csv" "$d/direct/singles.csv"
+diff -u "$d/fft/array-screens.csv" "$d/direct/array-screens.csv"
+diff -u "$p/array-screens.csv" "$d/fft/array-screens.csv"
+"$py" -I "$p/array_score.py" "$d/data" "$d/fft"
+"$py" -I "$p/array_score.py" "$d/data" "$d/direct" --direct
+diff -u "$p/array-results.csv" "$d/fft/array-results.csv"
+diff -u "$d/fft/array-results.csv" "$d/direct/array-results.csv"
+diff -u "$d/fft/array-bands.csv" "$d/direct/array-bands.csv"
+diff -u "$p/array-audit.csv" "$d/fft/array-audit.csv"
+diff -u "$d/fft/array-audit.csv" "$d/direct/array-audit.csv"
+```
+
+The planted 4 ms pair with a 12.5 ms reflection passes. An equal-delay
+copy fails. The [control](array-control.csv) gives 15/16 windows matching
+both predicted arrival times on all four channels, with zero shifted
+peaks. All diffs should be empty. Direct mode replaces FFT
+autocorrelation and convolution-based echo normalization with explicit
+products and norms. Filtering and decision rules are shared.
+
+The local `arrivals.csv` has one row per Top/A opportunity. Sample
+numbers start at zero in the original file. Lags, repeat locations,
+offsets to the side sensors and echo gaps are in 10 µs samples. A blank
+means unavailable. The stage is the first failed check, or `path` on
+success. The reported echo gap starts at the earlier pulse. The local
+`singles.csv` lists first arrivals with separate reflection evidence,
+whether or not a reference lag exists. Both files must match the
+[pre-score digests](array-lock.sha256) to unlock scoring. The visual
+review described in the plan changes no decisions. The local
+`array-bands.csv` gives every reduced-band estimate and miss.
+
+Expect 788 Top/A matches and 11 single arrivals with reflection
+evidence. Zero pairs pass all screens. The two-hydrophone replay prints
+`all failed +1.8866 pp`. The primary test prints
+`path inconclusive coverage, 0 eligible dates`. The
+[audit](array-audit.csv) joins every passing single to its Top/A
+opportunity when present. The last field indicates whether the Top
+lag is within ten samples of the inverted copy. A blank indicates
+no such opportunity. The audit has no effect on eligibility.
+
+### Audit the earlier Norway recordings
+
+Use the same environment. This step needs another 3.84 GB if no
+Top/A files are cached. Set `old` to a directory with the earlier
+eight pressure files to reuse them. The additional channels are
+hashed in [array.sha256](array.sha256). Top and A keep their
+[original digests](pair.sha256).
+
+```sh
+old="$d/old"
+"$py" -I "$p/array_inputs.py" "$old" --previous
+"$py" -I "$p/array_paths.py" "$old" "$d/original" --previous
+"$py" -I "$p/array_paths.py" "$old" "$d/recount" --previous --direct
+diff -u "$d/original/arrivals.csv" "$d/recount/arrivals.csv"
+diff -u "$d/original/singles.csv" "$d/recount/singles.csv"
+diff -u "$d/original/array-screens.csv" "$d/recount/array-screens.csv"
+diff -u "$p/previous-array-screens.csv" "$d/original/array-screens.csv"
+"$py" -I "$p/array_score.py" "$old" "$d/original" --previous
+"$py" -I "$p/array_score.py" "$old" "$d/recount" --previous --direct
+diff -u "$p/previous-array-results.csv" "$d/original/array-results.csv"
+diff -u "$d/original/array-results.csv" "$d/recount/array-results.csv"
+diff -u "$d/original/array-bands.csv" "$d/recount/array-bands.csv"
+diff -u "$p/previous-array-audit.csv" "$d/original/array-audit.csv"
+diff -u "$d/original/array-audit.csv" "$d/recount/array-audit.csv"
+"$py" -I "$p/pair.py" lock "$old" "$d/pair"
+"$py" -I "$p/pair.py" score "$old" "$d/pair"
+cut -d, -f1,2,4-8 "$d/original/array-bands.csv" > "$d/compare.csv"
+diff -u "$d/pair/bands.csv" "$d/compare.csv"
+```
+
+The scorer checks each Top and A reference and offset against the
+original table. Expect all diffs empty, including the last comparison
+of every estimated lag and decision on the 1,707 original matches.
+Expect 640 passing singles, 23 pairs with consistent direction and
+one pair passing all checks. The full-band lags on that pair are
+`[208, 503, 503, None]` in Top/A/B/C order. The path result is again
+inconclusive. [Report and first misses](../../theories/current/click-bandwidth-array.md).

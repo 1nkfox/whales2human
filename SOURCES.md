@@ -8,7 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
-| 2026-12-23 | @AlexandrYZ · [#2107](https://github.com/DenisSergeevitch/whales2human/pull/2107) | [T-2107 · Click bandwidth](theories/current/click-bandwidth.md) and [synchronized comparison](theories/failed/click-bandwidth-pair.md) | [S2107C](#s2107c-california-click-bandwidth) Scripps DCLDE eight FLACs and HF labels. [S2107A](#s2107a-svalbard-click-examples) Pöyhönen et al. five WAVs. [S09](#s09-whalesonic) Rychen et al. four Rec-C windows on Tetra-Top and Tetra-A. Compare filtered lags, publish derived matches and counts. |
+| 2026-12-23 | @AlexandrYZ · [#2107](https://github.com/DenisSergeevitch/whales2human/pull/2107) | [T-2107 · Click bandwidth](theories/current/click-bandwidth.md), [two receivers](theories/failed/click-bandwidth-pair.md) and [four receivers](theories/current/click-bandwidth-array.md) | [S2107C](#s2107c-california-click-bandwidth) Scripps DCLDE eight FLACs and HF labels. [S2107A](#s2107a-svalbard-click-examples) Pöyhönen et al. five WAVs. [S09](#s09-whalesonic) Rychen et al. eight Rec-C windows on all four hydrophones and one speaker calibration. Compare filtered lags and reflection timing. |
 | 2026-12-23 | @loglapa · [#1896](https://github.com/DenisSergeevitch/whales2human/pull/1896) | T-1896 · [Delaware braking](theories/failed/delaware-braking.md) | Reuse Tiago A. Marques and R/V Delaware DTAG field and annotation teams [S429C](#s429c-click-times-of-tagged-sperm-whales) f35af43 clall.txt, hash checked, local analysis only. Compare gap spreads and depth changes on sw03_197a/b and sw03_206a/c. Rechecked Palka and Johnson (eds.) [S300C](#s300c-which-tags-overlapped) report hash, Table 2 and §4.1 for clocks, attachment and sensor specifications. Stress Ward start discrepancy and consult [S300D](#s300d-atlantic-archives-and-azores-tags) for coverage. [Archive checks](experiments/delaware-braking/archives.md) include the NEFSC index, [DataCite](#s1230d-dataset-search) and Engelhaupt et al. [S300E](#s300e-virginia-pair) via the [VACAPES catalogue](https://doi.org/10.82144/a2e917eb). Public metadata only. |
 | 2026-12-23 | @boris-timofeenko · [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894) | [T-1894 An even step from click to click](theories/current/scan-step.md) | Click times of [S429C](#s429c-click-times-of-tagged-sperm-whales) and posture of the same 23 tags in [S06](#s06-depth-and-posture). No new source and no source rows published. |
 | 2026-12-23 | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) | [T-1850 The side of rolling killer whales](theories/current/orca-side.md) | Depth, body angles and raw axes of 25 killer whale tags of Tennessen, Holt, Wright and colleagues, [S1850K](#s1850k-killer-whale-tags). New source. No source rows published. |
@@ -2233,10 +2233,18 @@ for timing, the recording overview below for selection and the 180
 emission keys for a date check. The sorted keys joined by LF without
 a final newline have SHA-256
 `ef8579d600f74fa234f0504b9b9d067567afca6634959907f2fd9df9398ab422`.
-We compared the four [HDF5 file digests](experiments/pace-coupling-archives.sha256)
+We compared the nine [HDF5 file digests](experiments/pace-coupling-archives.sha256)
 to the [archive list](https://libdrive.ethz.ch/public.php/dav/files/teraP2NGnZWWSAi/SHA256SUMS.txt).
 We retrieved byte ranges and hashed [eight decoded pressure extracts](experiments/click-bandwidth/pair.sha256)
-locally. We matched arrivals, measured lags and counted recoveries.
+locally. The [array follow-up](experiments/click-bandwidth/array-plan.md)
+added B and C to these windows and four hydrophones on each of four
+other dates. On 12 January 2024 we used the 10:04:12 UTC emission's
+21 s speaker voltage, simultaneous pressure on the same array, depth and
+horizontal separation computed from the two 1 Hz tracks. [Decoded
+hashes](experiments/click-bandwidth/array.sha256) cover pressure and
+voltage in little-endian float32 and a little-endian float64 array
+of range, receiver depth and source depth in metres, 21 values per row.
+We matched arrivals, checked later copies and measured lag recovery.
 Derived tables credit Rychen et al. under CC BY 4.0. No recordings,
 tracks or coordinates included.
 
