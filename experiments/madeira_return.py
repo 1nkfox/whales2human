@@ -93,6 +93,13 @@ def panel(path, digest, interleaved):
             raw = np.frombuffer(f.readframes(10 * FS), "<i2") / 32768.0
             y = sosfilt(SOS, raw)
             marks = peaks(y)
+            if not interleaved:
+                gaps = np.diff([j for j in marks if j <= 8 * FS])
+                counts["four by 8s"] += int(len(gaps) >= 3)
+                ok = (gaps >= FS // 4) & (gaps <= 1.5 * FS)
+                counts["three gaps in range"] += int(
+                    np.any(ok[:-2] & ok[1:-1] & ok[2:])
+                )
             pick = history(raw, y, marks, interleaved)
             if pick is None:
                 counts["no history"] += 1
@@ -173,17 +180,26 @@ def summarize(left, right):
             gains.round(6),
             round(gains[1] - gains[0], 6),
         )
+    # Post hoc, also check the gains and locate a sign reversal.
+    known = data[:, 6] - data[:, 7]
+    assigned = data[:, 8] - data[:, 9]
+    stats = np.column_stack([data[:, 3], known, assigned, assigned - known])
     omitted = [
-        data[data[:, i] != j, 3].mean()
+        stats[data[:, i] != j].mean(axis=0)
         for i in (0, 1)
         if len(set(data[:, i])) > 1
         for j in sorted(set(data[:, i]))
     ]
     if omitted:
-        print("leave one history out", round(min(omitted), 6), round(max(omitted), 6))
+        print("omit one, accuracy and gains and difference")
+        print("min", np.min(omitted, axis=0).round(6))
+        print("max", np.max(omitted, axis=0).round(6))
     misses = data[data[:, 3] == 0]
     if len(misses):
         print("first error, zero-based blocks and scores", misses[0].round(6))
+    flips = data[(known < -1e-9) & (assigned > 1e-9)]
+    if len(flips):
+        print("first reversal, zero-based blocks and scores", flips[0].round(6))
 
 
 if __name__ == "__main__":
