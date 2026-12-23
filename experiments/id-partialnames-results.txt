@@ -42,3 +42,30 @@ omit 2005-03-02 0 0.370094 0.370094
 absent0 16 0 0 0 0 0 0
 absent1 13 0 5 0 0 5 0
 absent2 13 0 5 0 0 5 0
+post-score checks
+full name 5560 incorrect known and absent 0/1/2 0 0 0 0
+full name 5561 incorrect known and absent 0/1/2 2 0 0 0
+full name 5703 incorrect known and absent 0/1/2 9 0 4 4
+full name 5727 incorrect known and absent 0/1/2 0 0 1 1
+minimum 5703 16 0.058824
+minimum 5727 21 0.045455
+adjusted paired targets control saved 0 0.371945 0.371945
+retained 5703 28 right wrong 0 0
+missing pair issued as 5703 0
+retained 5727 14 right wrong 7 0
+missing pair issued as 5727 0
+minimum paired targets control saved 0.079668 0.704057 0.624389
+retained 5703 28 right wrong 28 0
+missing pair issued as 5703 9
+retained 5727 14 right wrong 7 0
+missing pair issued as 5727 0
+unadjusted paired targets control saved 0.079668 0.704057 0.624389
+retained 5703 28 right wrong 28 0
+missing pair issued as 5703 9
+retained 5727 14 right wrong 13 0
+missing pair issued as 5727 0
+member paired targets control saved 0.079668 0.704057 0.624389
+retained 5703 28 right wrong 28 0
+missing pair issued as 5703 9
+retained 5727 14 right wrong 13 0
+missing pair issued as 5727 0

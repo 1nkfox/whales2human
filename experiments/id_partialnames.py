@@ -29,13 +29,20 @@ known = [r for r in tests if r['label'] in names]
 assert (len(refs),len(tests),len(known))==(78,179,137)
 
 
+gate = "adjusted"
+
+
 def predict(q,omit=()):
     pool = [k for k in names if k not in omit]
     (a,n),(b,_) = sorted((float(q[k]),k) for k in pool)[:2]
     if a==b or float(membership[q['clip'],q['channel']][n])<=.10:
         return ''
     scores = [float(r[n]) for r in refs if r['label'] in pool and r['label']!=n]
-    if (1+sum(x<=a for x in scores))*10*len(pool)<=1+len(scores):
+    numerator = 1+sum(v<=a for v in scores)
+    if gate=='member' or (gate=='minimum' and numerator==1):
+        return n
+    multiplier = 1 if gate=='unadjusted' else len(pool)
+    if numerator*10*multiplier<=1+len(scores):
         return n
     return ''
 
@@ -110,3 +117,22 @@ with (here/'id-partialnames-decisions.csv').open('w') as f:
         y = r['label']
         out.writerow([r['date'],r['clip'],r['channel'],y,r['full'],
                       predict(r,(y,)) if y in names else '',*[predict(r,p) for p in pairs]])
+
+print('post-score checks')
+for n in names:
+    print('full name',n,'incorrect known and absent 0/1/2',
+          sum(r['full']==n and r['label']!=n for r in known),
+          *[sum(r['full']==n and r['label'] not in names and r['channel']==ch for r in tests)
+            for ch in ('0','1','2')])
+for n in names[2:]:
+    negatives = sum(r['label'] not in target and r['label']!=n for r in refs)
+    print('minimum',n,negatives,round(1/(1+negatives),6))
+for gate in ('adjusted','minimum','unadjusted','member'):
+    print(gate,'paired targets control saved',*deletion(known,target))
+    for n in names[2:]:
+        sub = [r for r in known if r['label']==n]
+        guesses = [predict(r,target) for r in sub]
+        print('retained',n,len(sub),'right wrong',guesses.count(n),
+              sum(bool(g) and g!=n for g in guesses))
+        print('missing pair issued as',n,sum(predict(r,target)==n for r in known
+                                               if r['label'] in target))
