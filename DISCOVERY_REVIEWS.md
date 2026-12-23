@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2051](https://github.com/DenisSergeevitch/whales2human/pull/2051) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. The [S07 ambient-only negative control](theories/failed/ambient-context.md) failed to reproduce `Focal` labels from a fixed pre-click window: equal-component Brier gain `−0.0058445` on 164 eligible rows, with 89/149 overlap components improved. One reused date; no identity or listener claim.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -115,6 +113,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *2026-12-22 · @Nafarion · [#1727](https://github.com/DenisSergeevitch/whales2human/pull/1727). No discovery changed. [Pace stability](theories/current/pace-stability.md) distinguishes short-term prediction from enduring ID.*
 
 *Reviewed 2026-12-22 in [#1762](https://github.com/DenisSergeevitch/whales2human/pull/1762). No discovery changed and the progress bar is unchanged. [Rhythms of three oceans](theories/current/rhythm-universals.md) often end with a long last gap in the Pacific and the Mediterranean, not in the usual calls of the Caribbean clan EC1 (corrected after review). Separate shared rhythms are not shown, though the frozen rule passed. Hunting clicks also end with a late last click, by about 6%.*
+
+*Reviewed 2026-12-23 in [#2051](https://github.com/DenisSergeevitch/whales2human/pull/2051) by @SeiOkami with Codex. No discovery changed and the progress bar is unchanged. The [S07 ambient-only negative control](theories/failed/ambient-context.md) failed to reproduce `Focal` labels from a fixed pre-click window: equal-component Brier gain `−0.0058445` on 164 eligible rows, with 89/149 overlap components improved. One reused date; no identity or listener claim.*
 
 2026-12-23 · @weals-theater · [#1885](https://github.com/DenisSergeevitch/whales2human/pull/1885) · No discovery changed. [Only five of 2,381 reversed calls fit another type as closely as the original](theories/failed/reversed-forms.md). The prediction failed on reused data.
 
