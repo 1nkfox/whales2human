@@ -756,6 +756,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1605 · Wear in common calls](worn-words/README.md)
 
+[T-1805 · Order of calls beyond repeats, no direction in the Pacific](call-entropy/README.md)
+
 [T-1742 · A clan's calls near strangers](near-strangers/README.md)
 
 [T-1756 · Occasions of calls](topic-words/README.md)
@@ -10883,6 +10885,14 @@ There are 65 and 7 distinct SP1 recording labels. Labels can be truncated and se
 - Separately compare the median spacing of pulses **within** the first three clicks with earlier wearer calls. More than 0.10 ms difference flagged 230/322 and 16/22 checkable incoming calls, including all seven pairs. It also flagged 55/885 and 4/37 wearer calls, including 20/40 on 106a. Pulse spacing and role annotation may be related. See the [audit](three-click-pitch-plan.md#after-transfer-a-challenge-to-the-source-labels) for the abstentions and limits.
 
 A separate calculation on these same files used integer nanoseconds, sine and cosine projections, and least squares with penalty rows in original units. It recovered all 368 decisions, the seven pairings, both rotation counts and the forecast errors to eight decimal places. This checks arithmetic on the same recordings.
+
+## T-1819 Following a change in hunting depth
+
+[Question and verdict](../theories/current/layer-follow.md) · [Protocols and results](layer_follow/README.md) · [Inputs and exact replay](layer_follow/INPUTS.md).
+At a new descent, use two completed marked excursions of the other whale.
+Run `follow.py` on S160W, `earlier.py` on the two-archive directory and
+`verify.py` for the separate UTC join. Three scored forecasts in 2019 and
+seven on earlier tags. Neither panel met its coverage rule.
 
 ## T-331 Dive depth after feeding clicks
 
@@ -42469,6 +42479,10 @@ python3 -I -B experiments/third_contour_trade.py
 ```
 
 Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
+
+## Social brake
+
+[T-1804](../theories/failed/social-brake.md) · [Frozen plan](social-brake-plan.md) · [Scores](social-brake-results.md) · [Scorer](social_brake.py). Python 3.13, NumPy and SciPy; pinned S429C stays outside Git. Run `--gate`, then the full command. Expected: 337 abrupt and 1,100 announced pause-tag rows (315 and 1,008 distinct pauses by B), primary gains −0.004673 and −0.020303 per 1,000, all gates failed.
 
 ## Click attraction transfer
 
