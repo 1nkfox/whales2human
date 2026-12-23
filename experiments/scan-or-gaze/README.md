@@ -12,6 +12,7 @@ E=experiments/scan-or-gaze
 python3 -I $E/score.py clall_dominica.txt S06 S06_NEW --real      # the vote, also --planted
 python3 -I $E/check.py clall_dominica.txt S06 S06_NEW             # second program, pairs of like stretches
 python3 -I $E/attack.py clall_dominica.txt S06 S06_NEW            # steeper windows, halves, size of the step
+python3 -I $E/lag.py clall_dominica.txt S06 S06_NEW               # how quick the tie is, second by second
 ```
 
 Expect −0.23 (−0.41 to −0.07) in the vote and −0.20 in the second program.

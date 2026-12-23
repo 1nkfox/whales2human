@@ -27,6 +27,14 @@ In made-up sets a true slope of 0 was called right in 90%, a true slope of 1 in 
 - **A brake in the turn.** The speed of the first half of a window gives −0.17 and that of the second −0.22, so there is no sign that turning slows the whale much.
 - **The step is less even in these windows.** The slope of the turning on the gap is −0.43 (−0.87 to −0.10), and in all windows −0.99. So the test was made where the even step is weaker than elsewhere. It speaks about the turning of searching whales with the nose tilted, and only by extension about the level ones.
 
+## How quick, and how strong
+
+Looked at after the score (`lag.py`), second by second on 22 tags, with everything slower than two minutes taken away.
+
+- **It is quick.** The tie of gap and turning is strongest at the same moment and gone after 15 to 20 s. So it is not made by slow changes, such as a whale that is excited for minutes or a richer depth.
+- **Neither leads.** Turning 5 to 15 s earlier and later go with the gap alike (difference −0.005, −0.033 to +0.026).
+- **It is weak from moment to moment:** r = −.063 (−.085 to −.042), below zero on 20 of 22 tags. The turning of a second and the gap of that second tell almost nothing about each other. The even step shows in means over many windows. It is a leaning of the whale and no clockwork.
+
 ## A thing that moves
 
 A gaze on prey that crosses the sight does not depend on the speed of the whale. But the size of the step tells what it would take. The median step here is 0.38 degrees. If the echo came from the thing looked at and the next click left as soon as it was back, the thing would have to cross the sight at **5 m/s**, all through the search. If it is three times nearer than the clicks could reach, 1.7 m/s. That is much for squid far off, and possible for near ones. The distance of the echoes would settle it.
