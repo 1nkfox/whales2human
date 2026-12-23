@@ -44546,9 +44546,10 @@ python3 -I experiments/day-talk/day_talk.py "$D/codas.csv" "$D/states.csv" --pla
 python3 -I experiments/day-talk/day_talk.py "$D/codas.csv" "$D/states.csv"
 python3 -B experiments/day-talk/checks.py "$D/codas.csv" "$D/states.csv"
 python3 -I experiments/day-talk/recount.py "$D/codas.csv" "$D/states.csv"
+python3 -B experiments/day-talk/review.py "$D/codas.csv" "$D/states.csv"
 ```
 
-Expect p .6335 on 21 days and .1269 on 15. The recount deals its own chance and gives .637 and .114.
+Expect p .6335 on 21 days and .1269 on 15. The recount deals its own chance and gives .637 and .114. `review.py` was added after review. Both programs stop on another version of a file. `states.csv` is 134,689 bytes, Git blob `e1cb06a25d624eb1197e605155e36d66a608eb46` in the authors' repository.
 
 ## Buzz next move
 
@@ -44561,6 +44562,7 @@ python3 -I experiments/buzz-next-move/next_move.py "$D/Supplementary_data.Rdata"
 python3 -I experiments/buzz-next-move/next_move.py "$D/Supplementary_data.Rdata"
 python3 -B experiments/buzz-next-move/checks.py "$D/Supplementary_data.Rdata"
 python3 -I experiments/buzz-next-move/recount.py "$D/Supplementary_data.Rdata"
+python3 -B experiments/buzz-next-move/full_fit.py "$D/Supplementary_data.Rdata"
 ```
 
-Expect p .2248 over all four moves. The recount deals its own chance and gives .195.
+Expect p .2248 over all four moves. The recount deals its own chance and gives .195. `full_fit.py` was added after review. It takes some minutes, or give it a part from 1 to 4 as a last argument.

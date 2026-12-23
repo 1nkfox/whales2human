@@ -45,5 +45,26 @@ all-social less no-social day, same day, with the range that fits (95%):
    share of i among a and i   -0.146 (-0.405 to +0.129)
 
 $ recount.py CODAS STATES
+input checked 7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d
+input checked 1c17b2209f71e93c7dde938efbfdc4c54fa8c6fc98ccc492d0d3bcfc3c398a18
 21 days, r +0.27 -0.18 -0.23 p 0.637
 15 days, r +0.32 +0.38 -0.55 p 0.114
+
+$ review.py CODAS STATES   (added after review)
+codas with a vowel a or i: 374 of 687, on the 21 scored days 346 of 640, 5 to 25 a day
+   0215:24/53 0216:13/30 0217:11/32 0220:13/32 0221:17/30 0222:14/30 0223:12/30 0322:13/30 0323:5/8 0324:16/33 0408:24/30 0409:19/31 0410:15/30 0411:16/30 0412:14/30 0429:19/30 0430:16/30 0501:24/30 0502:16/30 0503:25/31 0504:20/30
+the days of the forecast, day > next day
+   0215>0216 alone in its block, drops out
+   0217>0218 0220>0221 0221>0222 0222>0223
+   0322>0323 0323>0324
+   0408>0409 0409>0410 0410>0411 0411>0412
+   0429>0430 0430>0501 0501>0502 0502>0503 0503>0504
+next day, beyond the day itself
+   as planned                                         15 days in 4 blocks, r +0.32 +0.38 -0.55, p 0.118, alone 0.267 0.196 0.059
+   without 17 > 18 February                           14 days in 4 blocks, r +0.36 +0.41 -0.62, p 0.077, alone 0.231 0.179 0.038
+without the vowel
+   same day                                           21 days in 5 blocks, r +0.27 -0.18, p 0.526, alone 0.299 0.530
+   next day                                           15 days in 4 blocks, r +0.32 +0.38, p 0.296, alone 0.267 0.201
+days with at least 10 codas of a known vowel
+   same day                                           20 days in 5 blocks, r +0.29 -0.18 -0.24, p 0.672, alone 0.312 0.550 0.376
+   next day                                           13 days in 3 blocks, r +0.46 +0.42 -0.59, p 0.095, alone 0.128 0.164 0.044

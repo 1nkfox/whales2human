@@ -1,5 +1,6 @@
 """Second count, standard library only, shares no code with day_talk.py. recount.py CODAS.csv STATES.csv"""
 import csv
+import hashlib
 import math
 import random
 import statistics as st
@@ -9,6 +10,14 @@ GROUPS = {"0215": 1, "0216": 1, "0217": 2, "0220": 2, "0221": 2, "0222": 2, "022
           "0410": 4, "0411": 4, "0412": 4, "0429": 5, "0430": 5, "0501": 5, "0502": 5, "0503": 5, "0504": 5}
 FOLLOW = {"0217": "0218", "0220": "0221", "0221": "0222", "0222": "0223", "0322": "0323", "0323": "0324", "0408": "0409", "0409": "0410",
           "0410": "0411", "0411": "0412", "0429": "0430", "0430": "0501", "0501": "0502", "0502": "0503", "0503": "0504"}
+
+PINNED = ("7836c5e6c051927f2f4ead31414ad3250603664ceaadcb43edde3c5aa34c638d",
+          "1c17b2209f71e93c7dde938efbfdc4c54fa8c6fc98ccc492d0d3bcfc3c398a18")
+for path, want in zip(sys.argv[1:3], PINNED):
+    have = hashlib.sha256(open(path, "rb").read()).hexdigest()
+    if have != want:
+        sys.exit(f"another version of {path}: {have}")
+    print("input checked", have)
 
 codas, seen = {}, {}
 for r in csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")):

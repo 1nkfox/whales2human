@@ -28,6 +28,10 @@ Codas from [S03](../../SOURCES.md#s03-galapagos-codas), behaviour from [S1645E](
 | Share of the vowel *i* | −.23 | −.55 |
 | **p for the largest of the three** | **.63** | **.13** |
 
+**The vowel rests on far fewer codas than the other two.** The source gives no vowel for 313 of the 687 codas. On the 21 scored days 346 of 640 have one, 5 to 25 a day, against 8 to 53 codas for clicks and gaps. Without the vowel the joint p is .53 for the same day and .30 for the next. With only days of ten or more known vowels it is .67 (20 days) and .10 (13 days). [Checks](../../experiments/day-talk/review.py) added after review.
+
+**The 15 days of the forecast** lie in four blocks: 17 and 20 to 22 February, 22 and 23 March, 8 to 11 April, 29 April to 3 May, each with the day after it. 15 February has only itself in its block and drops out. **17 February is followed by the 18th, which has behaviour notes but no codas,** so the plan's blocks do not list it. The scorer lets it in by a special case, set before the score but not written in the plan. It falls between 17 and 20 February, with no change of group known between them. Without it, after the score: 14 days, p = .08, vowel r −.62. Still above the planned .025.
+
 The plan asked for .025 on the smaller p. On a day of nothing but socialising a coda had 10% more clicks than on a day without any, and −8% to +29% fits.
 
 ## Attempts to turn it round

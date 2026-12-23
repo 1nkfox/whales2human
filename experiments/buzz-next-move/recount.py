@@ -1,5 +1,6 @@
 """Second count in plain loops, sharing no code with next_move.py. Full logistic fits instead of one step.
 python -I recount.py Supplementary_data.Rdata"""
+import hashlib
 import math
 import random
 import sys
@@ -8,6 +9,10 @@ import warnings
 import rdata
 
 warnings.filterwarnings("ignore")
+have = hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest()
+if have != "aba021b76f73f759ac98bc435e85faaca4320812a3526502917365b6cbdbd7b8":
+    sys.exit(f"another version of {sys.argv[1]}: {have}")
+print("input checked", have)
 d = rdata.read_rda(sys.argv[1])
 m = d["mtab"]
 rec = {}
