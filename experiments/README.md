@@ -41370,8 +41370,8 @@ $P/adeon_coupling_lag.py --gate "$D/real.npz" "$D/never41.npz,$D/never42.npz,$D/
 
 The scan streams 14.7 GB and the control another 16.7 GB. Only click tables and numbers stay on disk. A failed download stops the run. Start again and finished files are skipped.
 
-Expect 624 files, 1,896,685 clicks and SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93`. Compare this sum, not the `.npz` files, whose bytes differ between machines. The supply ends with `all: 624, 4769; 9209, 2284; 11767, 11738; 58.323, 58.238`. The score has 11,738 pair-minutes and a beat of −0.230 ms². The control has 7,239 pair-minutes of added files. Everything else is in the development output. Sums can differ in the last digits, because they are added in the order in which processes finish.
 Expect 624 files, 1,896,685 clicks and SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93`. Compare this sum, not the `.npz` files, whose bytes differ between machines. The supply ends with `all: 624, 4769; 9176, 2282; 11680, 11633; 58.100, 58.007`. The score has 11,633 pair-minutes and a beat of −0.318 ms². The control has 7,239 pair-minutes of added files. Everything else is in the development output. Sums can differ in the last digits, because they are added in the order in which processes finish.
+
 ## Codas on ADEON
 
 [#1524](https://github.com/DenisSergeevitch/whales2human/pull/1524) · [Page](../theories/current/adeon-codas.md) · [Plan](adeon-codas-plan.md) · [Script](adeon_codas.py) · [Second program](adeon_codas_check.py) · Outputs: [development](adeon-codas-dev.txt), [held out](adeon-codas-held.txt)

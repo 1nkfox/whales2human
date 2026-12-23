@@ -386,15 +386,24 @@ def filled(A):
     return bp.Train(A.name, np.array(out), np.zeros(len(out)))
 
 
+def settled(start, push):
+    """Clicks e whose interval after click k is that of start plus push(e)[k]. Each click depends on earlier ones only, so as many
+    rounds as clicks are always enough. A fixed number is not when two whales keep nearly the same pace."""
+    e = start
+    for _ in start:
+        old, e = e, start + np.append(0, np.cumsum(push(e)[:-1]))
+        if np.abs(e - old).max() < 1e-7:
+            break
+    return e
+
+
 def heard(B, others, size, n, km, speed, seconds):
     """B, answering every whale it hears: each interval grows by size ms times the cosine of A's phase at B. And, by whale, how
     much earlier (s) than B's click the recorder sees the click of A that B hears."""
     b, S = swim(n, B, km, speed, seconds), [swim(n, A, km, speed, seconds) for A in others]
     full = [filled(A) for A in others]
-    start = e = b.left(B.t)
-    for _ in range(6):
-        by = sum(np.nan_to_num(np.cos(A.phase(seen(a, b, e)))) for A, a in zip(full, S, strict=True))
-        e = start + np.append(0, np.cumsum(by[:-1])) * size / 1000
+    start = b.left(B.t)
+    e = settled(start, lambda e: size / 1000 * sum(np.nan_to_num(np.cos(A.phase(seen(a, b, e)))) for A, a in zip(full, S, strict=True)))
     new = bp.Train.__new__(bp.Train)
     new.name, new.way = B.name, B.way
     new.set(e + b.far(e) / SPEED)
@@ -646,6 +655,11 @@ def test(folder):
     loud = np.ones(len(A.t)), np.ones(len(B.t))
     s = search([(A, loud[0], -1e9)], B, loud[1], mem, {0: np.full(len(B.t), 3.0)})
     assert s[6] > s[3] > s[2] + 2, s
+    start, push = np.cumsum(0.8 * np.exp(0.01 * rng.normal(size=670))), lambda e: 0.002064 * np.cos(2 * np.pi * e / 0.8)
+    e = [start[0]]  # like pace, click by click
+    for x in np.diff(start):
+        e.append(e[-1] + x + push(e[-1]))
+    assert np.allclose(settled(start, push), e, rtol=0, atol=1e-6)
     print(f"self-tests passed: {hits} echoes in 600 cases, {n} pair-minutes as in the slow programs")
 
 

@@ -54,7 +54,7 @@ ADEON raw recordings of the sites BLE and SAV, 2018 to 2020 ([SADEON](../SOURCES
 | **Held out** | **549** | **54** | **30 (15)** | 5,677 | 1,545 | **5,599** | **27.9** |
 | First plan, held out | 1,029 | 119 | | 10,551 | 2,854 | 9,534 | 48.0 |
 
-[Every date](adeon-coupling-supply.csv). T-1171 had 2,189 pair-minutes. The counts were made with the first echo rule. The wider rule should take off about 0.2%, and the held-out files were not counted again. **Few encounters carry the result.** The one from 3 July 2020 holds 28% of the information and the largest five hold 86%. For held-out files we computed only these counts and, for the first plan, pairs that are minutes apart. `--digest` gives SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93` for the development clicks and `85386441049f557e82e48651598b097996aa43c39fef874563e0211a06623d65` for the 1,029 files of the first held-out set (`--split held shared near`).
+[Every date](adeon-coupling-supply.csv). T-1171 had 2,189 pair-minutes. The counts were made with the first echo rule. With the wider rule development has 11,633 pair-minutes, 0.9% fewer (corrected 23 December: we had expected about 0.2%). The held-out files were not counted again. **Few encounters carry the result.** The one from 3 July 2020 holds 28% of the information and the largest five hold 86%. For held-out files we computed only these counts and, for the first plan, pairs that are minutes apart. `--digest` gives SHA-256 `2de63a37d5c5dfe8645fca09f68025705b539d76377c58bef95e0b1638801a93` for the development clicks and `85386441049f557e82e48651598b097996aa43c39fef874563e0211a06623d65` for the 1,029 files of the first held-out set (`--split held shared near`).
 
 ## Method
 
@@ -182,7 +182,7 @@ The second BLE recorder drops out: all dates that both recorders heard are now `
 - One site gives nearly all pairs, and a few encounters most of the information.
 - Pair-minutes of one encounter share whales. The check without any one encounter is there for that. It does not cover two odd encounters.
 - Limits and controls were chosen on development, by one kind of agent.
-- A second site exists. AEON's four-channel recorder in the Northeast Channel (Gulf of Maine, 2022 to 2025, [doi:10.25921/3xxc-dy12](https://doi.org/10.25921/3xxc-dy12)) gave 78 pair-minutes in 848 evenly sampled minutes. A repeat there needs its own public plan, which must first settle the species.
+- A second site exists: AEON's four-channel recorder in the Northeast Channel (Gulf of Maine, 2022 to 2025, [doi:10.25921/3xxc-dy12](https://doi.org/10.25921/3xxc-dy12)). A repeat there needs its own public plan, which must first settle the species. (23 December: a count of pair-minutes from that site stood here. It is taken out, because its files are not listed in this repository.)
 
 ## Commands
 
