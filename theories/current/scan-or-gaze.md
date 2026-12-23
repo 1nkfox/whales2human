@@ -22,7 +22,7 @@ Speed is the change of depth over the sine of the tilt, so it is known only wher
 | Second program, 2,493 pairs of like stretches | −0.20 | −0.34 to −0.07 (over tags) | 7 of 22 |
 | *What a gaze on a thing at rest, or a curved path, would give* | *+1* | | |
 
-**A program from the plan alone,** by @YevgeniyMovsesov, had to guess how near a buzz or pause may lie. With one guess it finds −0.17 (−0.48 to +0.17) on 889 windows, with the other +0.31 (−0.22 to +0.84) on 280. Both leave out +1 and hold 0. So the verdict of the plan stands, and the sign does not. The rule is written down in a note to the plan now.
+**A program from the plan alone,** by @YevgeniyMovsesov, had to guess how near a buzz or pause may lie. With one guess it finds −0.17 (−0.48 to +0.17) on 889 windows, with the other +0.31 (−0.22 to +0.84) on 280. Both leave out +1 and hold 0. So the verdict of the plan stands, and the sign does not. The rule is written down in a note to the plan now. **With all rules of that note** the recount keeps 614 windows on 13 tags and gives +0.03 (−0.35 to +0.46). So "not +1" has now held in every recount, and **"below 0" has not been reproduced by anyone**. The two programs still differ in the windows that get a speed (25 against 63 on sw15_078a). The sign of speed and tilt was not in the text. It is now, with counts tag by tag (`signs.py`).
 
 In made-up sets a true slope of 0 was called right in 90%, a true slope of 1 in 90%, and neither was ever taken for the other.
 

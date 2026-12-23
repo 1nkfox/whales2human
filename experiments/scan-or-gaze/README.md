@@ -10,6 +10,7 @@ In `clall.txt` the name `sw16_134a` is a male off Norway. The whale of Dominica 
 grep -v '"sw16_134a"' clall.txt | sed 's/"sw16_134ad"/"sw16_134a"/' > clall_dominica.txt
 E=experiments/scan-or-gaze
 python3 -I $E/score.py clall_dominica.txt S06 S06_NEW --real      # the vote, also --planted
+python3 -I $E/signs.py clall_dominica.txt S06 S06_NEW             # after review: windows with a speed, tag by tag
 python3 -I $E/check.py clall_dominica.txt S06 S06_NEW             # second program, pairs of like stretches
 python3 -I $E/attack.py clall_dominica.txt S06 S06_NEW            # steeper windows, halves, size of the step
 python3 -I $E/lag.py clall_dominica.txt S06 S06_NEW               # how quick the tie is, second by second
