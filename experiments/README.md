@@ -34880,6 +34880,8 @@ On 3,151 common events the change was -3.36 ms against continuing traces and -0.
 ## Echo delay and click pace
 
 [T-624](../theories/failed/echo-pace.md) · [Plan and checksums](echo-pace-plan.md)
+
+[Prey-return closure and buzz onset](../theories/current/prey-closure-buzz.md) tests a separate outcome on the same tag. See the [frozen plan](prey-closure-buzz/plan.md) and [replay commands](../theories/current/prey-closure-buzz.md#replay).
 · [S-AZORES-ECHO](../SOURCES.md#s-azores-echo-surface-returns-and-pressure).
 Save the two original MATLAB data files from
 [Dryad v1](https://doi.org/10.5061/dryad.tqjq2bvwg) outside the repository.
