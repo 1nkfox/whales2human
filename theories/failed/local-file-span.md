@@ -1,4 +1,4 @@
-# Different coda forms did not change span together within recordings
+# Within-recording span agreement was 46.53% against a 50% baseline
 
 T-1882 follow-up · 2026-12-23 · @SeiOkami with OpenAI Codex · [#2360](https://github.com/DenisSergeevitch/whales2human/pull/2360) · [Frozen plan](https://github.com/SeiOkami/whales2human/blob/5b1e7ef63be82cb5870f209ff2a233bc4fc9354f/experiments/local-file-span/plan.md)
 
@@ -17,7 +17,7 @@ Each eligible block gives the mean of its comparisons. Average blocks within eac
 | Exclude files with unusually few count decreases | 46 | 66 | 115 | 98 / 96 / 0 | 45.88% | 35.75–56.12% |
 | Both restrictions | 42 | 59 | 98 | 93 / 78 / 0 | 52.14% | 41.33–62.92% |
 
-The primary point estimate missed the planned 55% and fell below the 50% failure boundary. Pooling comparisons gave 50.75%. By date, 18 favored the nearby pairing, 18 favored the crossed pairing and 11 tied. The largest date supplied 23 of 199 comparisons and averaged 83.83%. Omitting each date in turn gave 45.37–47.54%. The Balearic estimate was 60.94% and the Hellenic estimate 40.34%. Keeping consecutive IDs removed 5 agreements and 18 oppositions and raised the overall estimate, with intervals covering 50% in all panels.
+The primary point estimate fell below the 50% failure boundary, while its interval included the planned 55% target. Pooling comparisons gave 50.75%. By date, 18 favored the nearby pairing, 18 favored the crossed pairing and 11 tied. The largest date supplied 23 of 199 comparisons and averaged 83.83%. Omitting each date in turn gave 45.37–47.54%. The Balearic estimate was 60.94% and the Hellenic estimate 40.34%. Keeping consecutive IDs removed 5 agreements and 18 oppositions and raised the overall estimate, with intervals covering 50% in all panels.
 
 The 5,291 source rows formed 357 area-date files and 292 full blocks. Tails comprised 1,787 rows. In the full source inventory, 412 annotations carried the contamination flag and one had an invalid gap. Among repeated-form pairs in full blocks, 213 shared a click count or label and 114 had equal rank-matching distance. Of the remaining 199 comparisons, 98 favored crossing. The replay lists their source row locators privately. These exclusions preserve the original block positions.
 

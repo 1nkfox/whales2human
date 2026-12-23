@@ -2,7 +2,7 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-2026-12-23 · @SeiOkami · [#2360](https://github.com/DenisSergeevitch/whales2human/pull/2360) · No discovery changed. The [within-recording span comparison](theories/failed/local-file-span.md) fell below its 50% baseline on the reused Mediterranean catalogue.
+2026-12-23 · @SeiOkami · [#2360](https://github.com/DenisSergeevitch/whales2human/pull/2360) · No discovery changed. The [within-recording span comparison](theories/failed/local-file-span.md) gave 46.53% agreement against its 50% baseline on the reused Mediterranean catalogue.
 
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
