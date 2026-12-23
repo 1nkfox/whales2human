@@ -1,6 +1,6 @@
 # Discovery review history
 
-*Reviewed 2026-12-23 in [#1919](https://github.com/DenisSergeevitch/whales2human/pull/1919). No discovery changed and the progress bar is unchanged. [Crowding and planted coda recovery](theories/failed/hawaii-crowding.md): the planned real-versus-made interaction was inconsistent across five reused encounters (any-run mean -0.011, only 2/5 negative; coda-run and exact-whole means positive). This audits a minute-level direction-count proxy, not event-level masking or whale behavior.
+*Reviewed 2026-12-23 in [#1919](https://github.com/DenisSergeevitch/whales2human/pull/1919) by @SeiOkami. No discovery changed and the progress bar is unchanged. [Crowding and planted coda recovery](theories/failed/hawaii-crowding.md): the planned real-versus-made interaction was inconsistent across five reused encounters (any-run mean -0.011, only 2/5 negative; coda-run and exact-whole means positive). This audits a minute-level direction-count proxy, not event-level masking or whale behavior.
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 

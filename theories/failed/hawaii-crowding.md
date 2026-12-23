@@ -8,7 +8,7 @@ The Hawaii detector's published planted-coda control has a minute-level measure 
 
 ## Result
 
-The fixed comparison uses the five development encounters and four 3-dB bins from 12 to 24 dB, with equal weight per eligible level cell and then per encounter. Every encounter had all four common level cells. The primary interaction in any-run recovery, `[real(6+)−real(0–2)] − [made(6+)−made(0–2)]`, was `+0.0612, −0.1710, +0.0596, +0.0068, −0.0134` by encounter, mean `−0.0114`. Only two of five encounter contrasts were negative, so the frozen requirement of five negative contrasts failed.
+The fixed comparison uses the five development encounters and four 3-dB bins `[12,15)`, `[15,18)`, `[18,21)` and `[21,24)` dB (lower-edge labels 12, 15, 18 and 21 dB), with equal weight per eligible level cell and then per encounter. Every encounter had all four common level cells. The primary interaction in any-run recovery, `[real(6+)−real(0–2)] − [made(6+)−made(0–2)]`, was `+0.0612, −0.1710, +0.0596, +0.0068, −0.0134` by encounter, mean `−0.0114`. Only two of five encounter contrasts were negative, so the frozen requirement of five negative contrasts failed.
 
 The interaction in coda-run recovery averaged `+0.0648`; exact whole-coda recovery averaged `+0.1281`. Those opposite directions make an overall masking or selection interpretation unresolved. The lower-level 9-dB sensitivity had means `+0.0070` any-run, `+0.1006` coda-run and `+0.1073` exact whole; the 6-dB bin lacked the four-way common support required by the plan. No material extra crowding penalty for real-path transplants was demonstrated by the planned contrast. The small negative any-run mean does not hold across encounters or outcome definitions.
 
