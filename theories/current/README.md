@@ -7,6 +7,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 | Track | What a new contributor could bring |
 | --- | --- |
 | [T-1869 · The right side of killer whales at depth](orca-right.md) | Killer whales that hunt deep lie on their right side, 71% on older tags and 72% on new ones. Fails if whales elsewhere show no side below 30 m, or if the authors read the sign the other way. |
+| [T-1850 · The side of rolling killer whales](orca-side.md) | No common side shown, vote undecided. Tags differ more than chance. Fails as a trait of the whale if two tags of one whale differ as much as tags of two whales. |
 | [T-1842 · Weber's law in hunting clicks](hunt-weber.md) | Hunting clicks miss by about 2% of the gap at all lengths from 0.35 to 1.65 s. Fails as a law of time if slow clicks, which follow no target, miss by less than a third of that share. |
 | [T-1793 · Hunting click gaps and the phase of the stroke](click-stroke.md) | A whale tagged with floor echoes in the sound: the tie stays in midwater, or the gap does not follow the echo within a stroke. Then aim is not the cause. |
 | [T-1829 · The beat of resting whales after they turn head up](heart-turn.md) | In two resting whales the beat is 9% faster after the turn from head down to head up (11 of 12 turns), and sinks in whales that never turn. Fails if in fewer than 8 of 10 new whales the change at the true turn is above that at false turns before it (pieces of 60 s). |
