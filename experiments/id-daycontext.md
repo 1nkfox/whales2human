@@ -77,3 +77,11 @@ table. Python 3.11 with openpyxl 3.1.5.
 ~~~sh
 python3 -IB experiments/id_daycontext.py ../inputs | cmp - experiments/id-daycontext-results.txt
 ~~~
+
+A [separate recount](id-daycontext-check.txt) reads both original files
+and the locator map to recompute the primary and expanded date means
+and identify the only changed date.
+
+~~~sh
+python3 -IB experiments/id_daycontext_check.py ../inputs | cmp - experiments/id-daycontext-check.txt
+~~~
