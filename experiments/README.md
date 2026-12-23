@@ -1263,6 +1263,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1908 · Searching clicks belly up](belly-up/README.md)
 
+[T-1926 · Time or number of clicks in a hunt](click-budget/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
@@ -37549,6 +37551,20 @@ they exist, and `--posthoc-split`. All frozen and earlier post hoc lines are
 unchanged, including `VERDICT: supported`. The two case tables still agree on
 all 1,774 intervals, apart from the 47 `target_line` blanks.
 
+## Joining when others are calling
+
+[Result](../theories/current/joining-when-busy.md) · [plan](joining-when-busy-plan.md) · [first program](joining_when_busy.py), [output](joining-when-busy.txt) · [second program](joining_when_busy_check.py), [output](joining-when-busy-check.txt). Inputs in `$D` as for [joining beyond the own cycle](#joining-beyond-the-own-cycle). Python 3.12 and numpy 2.3.5.
+
+```sh
+python3 -s -E experiments/joining_when_busy.py "$D" power      # what the data could show, 30 s on 10 cores
+python3 -s -E experiments/joining_when_busy.py "$D" score      # the 13 days that decide
+python3 -s -E experiments/joining_when_busy.py "$D" checks
+python3 -s -E experiments/joining_when_busy.py "$D" pooled --studies 300    # all 14 days, not planned
+python3 -s -E experiments/joining_when_busy_check.py "$D" --studies 2000
+```
+
+The first program stops unless it finds T-548's published 1.9233. Expect `13 days: slope -0.1327, widest range -0.765 to +0.500 (wearer jackknife, t)`, `NOT SHOWN` and `NOT EXCLUDED`.
+
 ## In step through the last round
 
 [Plan](in-step-plan.md) · [scorer](in_step.py) · [independent recount](in_step_check.py) · [post hoc checks](in_step_posthoc.py) · [recorded outputs](in-step-checks.md) · [result](../theories/failed/last-round.md).
@@ -45701,6 +45717,33 @@ About five minutes for each line of the loop. Expect 52.3%, 30.4% and 4.9% for t
 
 [T02 · Cross-call pace change](../theories/failed/third-pull.md) lost to shifted cues without the busiest date.
 
+### Cross-view callers
+
+[T-1940 page](../theories/current/cross-view-callers.md) · [plan](hear-who-cross-view-plan.md). Uses [S19A](../SOURCES.md#s19a-retagged-deployment) `retag.csv` (SHA-256 `17b37605…069856`, printed by the matcher). `$D` is a local copy of the source files listed in SOURCES.md. pandas and NumPy for the matcher, scorer and the first two post hoc scripts, standard library for the check and the R1 arrival script. Keep `OUT` outside the checkout.
+
+```sh
+python3 -I experiments/hear_who_match.py "$D/retag.csv" "$OUT"
+python3 -I experiments/hear_who_score.py "$D/retag.csv" "$OUT/matches.csv" experiments/hear-who-clocks.tsv
+python3 -I experiments/hear_who_posthoc.py "$D/retag.csv" "$OUT/matches.csv"
+python3 -I experiments/hear_who_review.py "$D/retag.csv" "$OUT/matches.csv" experiments/hear-who-clocks.tsv > "$OUT/review.txt"
+python3 -I experiments/hear_who_check.py "$D/retag.csv"
+python3 -I experiments/hear_who_r1_arrival.py "$D/retag.csv" "$OUT/matches.csv" > "$OUT/r1-arrival.txt"
+```
+
+Expect 176, 75, 60, 9, 4, 9 and 1 one-to-one matches (090a/b, 119a/b, 091a/b, 078a/c, 078b/c, 133a/b, 100a/b). The scorer prints R1 dev 86 decided and 8 contradictions (excerpt bootstrap 0–.253), held-out 127 and 43 (Wilson .262–.425, excerpt bootstrap .105–.638; 119a/b 61 and 37, bootstrap .189–.976). The δ grid on 090a/b ends `FROZEN delta = 0.025 ms`. R2 held-out gives 57 decided and 0 contradictions (Wilson upper .063), arrival 73 concordant and 4 discordant over 4 excerpts, and `verdict: PASS`. It rewrites the 50-row clock table byte for byte. The first post hoc script (not a gate) prints the signature gaps, the δ sensitivity, the leave-one-date-out counts (without 01-04-2015: 7 decided on 1 date), per-excerpt offset gaps, shuffle p .0005 (held-out) and .2054 (dev), and R2 against R1 48 of 49. The review script (post hoc, after independent review, not a gate) must match [hear-who-review-output.txt](hear-who-review-output.txt) line for line: the swap test gives held-out 57 decided, 0 contradictions and arrival 4 concordant to 73 discordant (`FAIL`), random signatures on 091a/b 4 contradictions in 21,021 decisions, the arrival gate 38 codas in 4 excerpts and 2 bouts with 1 of 73 concordant comparisons beyond the motion allowance of #81 (71 to 6 after a per-excerpt trend), and 10 of 39 excerpt pairs spanning more than 2 ms. The check recomputes the δ grid (`chosen delta 0.025`) and prints the same matches, the same R1 and R2 counts, and `recount verdict: PASS`. The R1 arrival script (post hoc, after the maintainer's review, not a gate) must match [hear-who-r1-arrival-output.txt](hear-who-r1-arrival-output.txt) line for line: single `Focal` credits give 149 concordant, 4 discordant and 2 tied relative-order comparisons from 62 matched codas (46 on 091a/b, 16 on 119a/b), and 1 of the 149 clears the motion allowance of #81 (rows 2684/2754 against 2685/2755). No manual steps.
+
+## Caller ground-truth screen
+
+[Report](caller-truth-screen.md) · [Plan](caller-truth-screen-plan.md). Metadata screen for open coda collections whose callers are labelled independently of the coda's clicks (Stage 1 Hear, `settled`), plus a loader for the [S24G](../SOURCES.md#s24g-identity-cues) workbook. Put `gero2016_identity_cues_ici.xlsx` from [Zenodo 4963528](https://zenodo.org/records/4963528) in `$D/S24G/` and S01 `DominicaCodas.csv` in `$D/S01/` (both hashes in [inputs.sha256](inputs.sha256)). Needs pandas with openpyxl.
+
+```sh
+python3 -I experiments/caller_truth_screen.py "$D/caller-truth-screen"   # network; prints HTTP status and listings
+python3 -I experiments/gero2016_identity_load.py "$D"
+python3 -I experiments/gero2016_paper_check.py "$D"   # post hoc, after the maintainer's review
+```
+
+The loader prints 21 types once `NOISE` is excluded, 0.650 for 1+1+3 + 5R1 among typed codas, and 4116/4116 rows matched to S01 (1,555 same ID, 0 different), with 146 of 1,701 labels not in S01, all `6070/6068`. Keys are rounded to 4 decimals since a post hoc fix after the second review; the first version's 3-decimal keys gave 4056/4116 and 195. Runs in seconds. No manual decisions. The screen's listings depend on the live endpoints. The paper check needs only the workbook and must print [this output](gero2016-paper-check-output.txt): 4,116 codas, 3,876 typed and 0.650 as in the paper's Results, 21 of 21 types and 9 of 9 units equal to Figure 1, and 1,602 typed labelled codas equal to the paper's per-individual figures, against 1,502 in its text (gap of 100, unexplained). Its paper counts are typed in from the article and supplement.
+
 ## Day talk
 
 [Result](../theories/failed/day-talk.md) · [Plan](day-talk/plan.md) · [Expected output](day-talk/output.txt) · [Hashes](day-talk/inputs.sha256).
@@ -45805,4 +45848,18 @@ python3 -I experiments/descent-beat/recount.py clall.txt ListOfTagsUsed.txt
 ```
 
 Two files of [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) are needed and stay outside this repository. Expect a forecast error of 182.0 → 189.6 m on set A and 112.1 → 120.7 m on set B.
+
+## Gulf layer
+
+[T-1951](../theories/current/gulf-layer.md) uses the external [S429C](../SOURCES.md#s429c-click-times-of-tagged-sperm-whales) clall.txt. Run in order. The first verifies SHA-256. No manual scoring.
+
+```sh
+python3 -I experiments/gulf_layer.py "$DATA/clall.txt" --pairs
+python3 -I experiments/gulf_layer_check.py "$DATA/clall.txt"
+python3 -I experiments/gulf_capacity.py "$DATA/clall.txt"
+```
+
+The [post hoc coverage audit](gulf-coverage.md) in the third command should give at most ten joint histories. Use Python 3.10 or later.
+
+Expect zero strict matches, then 53 sparse matches in ten run pairs averaging −1.240189 m. Pair rows show sender (0 a, 1 b), fast and control local seconds since June 14 midnight, a and b run numbers, contrast and prior contrast in metres. The independent elapsed-time range search returns sole history 78330 then 475 joint histories, 53, 10 and −1.240189.
 
