@@ -90,3 +90,13 @@ python3 -I experiments/coda-boundary/check.py "$D/S19A/dswp-2014-2016-retagged-m
 ```
 
 `check.py` shares no code with `score.py`. It recounts the cases and the raw table and compares flagged with unflagged cases inside each date.
+
+## Notes added before the first score
+
+**2026-12-23, after coding, no outcome read.**
+
+- The counts under "already seen" came from a first count that applied rule 1 as "all gaps listed, at least one" and left out rules 8 and 9. With the rules as written above the program keeps **163 development and 37 later cases**. Removed in order, development then later: rule 1 77 and 13, rule 2 265 and 74, rule 4 399 and 94, rule 5 113 and 14, rule 6 454 and 140, no target 22 and 5, early 9 and 2, tie 1 and 0, disputed 1 and 2, release 3 and 0, of 1,507 and 381 non-wearer calls.
+- With the table learned on all development dates, 18 of the 163 development cases are flagged.
+- **Planted effects, invented outcomes, 200 tries each:** no effect reaches the 2% gain with a positive slope in 5 tries; a lift of 0.2 in 40; a lift of 0.4 in 105. So the test finds a large effect about half the time and a moderate one rarely. A null result here will not exclude a lift of 0.2.
+- Rule 2 takes the latest earlier start of the same role. Two such starts at the same instant are resolved by the later source line.
+- When the largest development date is removed for the refit, it is removed from training and from scoring.
