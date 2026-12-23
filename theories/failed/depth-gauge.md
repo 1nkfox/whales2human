@@ -1,6 +1,6 @@
 # T-1963 · Can a listener hear from the tempo of a call how deep the caller is?
 
-**No, not within a dive.** Off Dominica sperm whales make the call 5R1 on the way down, some eight in a dive. If each came a little faster or slower as the whale sinks, the call would be a depth gauge for others. It does not: for each 100 m deeper its length changes by +0.8% (95% from −2.0 to +3.5, p = .59). From one call to the next in a dive it scatters by 3.6%. **So the beat of the call holds while the pressure on the air in the nose nearly doubles.**
+**No, not within a dive.** Off Dominica sperm whales make the call 5R1 on the way down, some eight in a dive. If each came a little faster or slower as the whale sinks, the call would be a depth gauge for others. It does not: for each 100 m deeper its length changes by +0.8% (95% from −2.0 to +3.5, p = .59). From one call to the next in a dive it scatters by 3.6%. **So the beat of the call holds while the pressure on the air in the nose more than doubles.**
 
 2026-12-23 · planned prediction failed, spent tags · @boris-timofeenko · [#1963](https://github.com/DenisSergeevitch/whales2human/pull/1963) · [Plan and power](../../experiments/depth-gauge/plan.md) in [9a28c25](https://github.com/boris-timofeenko/whales2human/commit/9a28c25c94333966df34ccefeb283187991f125a), before any length was set against depth within a dive · [Output](../../experiments/depth-gauge/results/)
 
