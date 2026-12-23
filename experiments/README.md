@@ -2344,7 +2344,7 @@ python3 -I experiments/w03-ipi-vector.py --retag "$D/retag.csv"
 python3 -I experiments/w03-ipi-vector-check.py --retag "$D/retag.csv"
 ```
 
-The source `Date` field is `dd-mm-yyyy`; 1 April 2015 is stored as `01-04-2015`. An initial ISO-date filter returned zero candidate edges and no score. After correcting the date parser, the frozen run found 26 reciprocal-unique same-coda matches and 25 same-count cyclic decoys. Exact full-vector ties were **0/25** in both groups; the independent checker agrees. Only one paired deployment was examined.
+The source `Date` field is `dd-mm-yyyy`; 1 April 2015 is stored as `01-04-2015`. An initial ISO-date filter returned zero candidate edges and no score. After correcting the date parser, the frozen run found 26 reciprocal-unique same-coda matches and 25 same-count cyclic decoys. The all-match same-coda tie count is **0/26**, and all decoys have **0/25** ties. The paired subset is **0/25 vs 0/25** because the sole 7-click match is in a singleton click-count stratum and has no decoy. The independent checker agrees. Only one paired deployment was examined.
 
 The [lag check](w03-lag-plan.md) reads the same table without a cutoff:
 
