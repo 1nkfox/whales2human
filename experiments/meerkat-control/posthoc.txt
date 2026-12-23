@@ -21,7 +21,7 @@ D. How many callers? 15 m, against moments with at most one
    4 or more                                       101 cues,  11 left,   8.0 expected, 1.38 (0.63 to 2.81)
 E. Calls moved in time within the same day, 15 m (0 = real; minus = listeners' moments set against later calls)
    -20 min 0.60, -15 min 0.98, -10 min 0.71, -6 min 0.91, -4 min 1.18, -2 min 1.30, -1 min 1.51, +0 min 1.49, +1 min 1.66, +2 min 1.30, +4 min 0.70, +6 min 0.91, +10 min 0.84, +15 min 1.02, +20 min 0.80
-   two callers in the NEXT 120 s, at most one before  452 cues,  44 left,  33.9 expected, 1.30 (0.94 to 1.81)
+   two callers in the NEXT 120 s, whatever came before  452 cues,  44 left,  33.9 expected, 1.30 (0.94 to 1.81)
    placebo of T-128, 2 to 4 min ago                369 cues,  39 left,  30.0 expected, 1.30 (0.93 to 1.80), strangers 0.79
 F. Is it the kind of call or that move calls come in bunches? 15 m, 100 draws
    other calls bunched like move calls: 514 cues, median ratio 0.76; move calls over these 1.96 (1.36 to 2.85)
@@ -29,3 +29,17 @@ F. Is it the kind of call or that move calls come in bunches? 15 m, 100 draws
 G. T-128 told a chorus of 21 from different dates cannot do better: departures needed for p < .05 with the mean expected share
    15 m: 0.076 per cue, 5 of 21 needed, ratio 3.1
    30 m: 0.010 per cue, 2 of 21 needed, ratio 9.7
+H. Added after the review, 15 m unless said otherwise
+   callers only BEFORE: 2+ in the last 120 s, 0-1 next  304 cues,  36 left,  19.4 expected, 1.85 (1.20 to 3.11)
+   callers only AFTER: 2+ in the next 120 s, 0-1 last  332 cues,  38 left,  20.4 expected, 1.87 (1.26 to 2.78)
+   calls of other kinds at the same moments        516 cues,  43 left,  41.3 expected, 1.04 (0.74 to 1.52)
+      middle distance to the move call 0.4 s, nine in ten within 2.4 s; move calls over these 1.43 (1.08 to 1.88)
+   2 or more callers, studies of 21 with p < .05: 11.0% at 15 m, 4.0% at 30 m
+   3 or more callers, studies of 21 with p < .05: 29.3% at 15 m, 18.1% at 30 m
+   every call counted, no thinning: 7 cues, 1598 left out
+   at least 10 comparison moments: 523 cues, 114 left out, ratio 1.55
+   at least 5 comparison moments: 572 cues, 65 left out, ratio 1.52
+   at least 1 comparison moments: 612 cues, 25 left out, ratio 1.40
+   Cases needed if they were independent, for p < .05 in 80% of studies
+      0.032 expected per case: 990 for a ratio of 1.5, 290 for a ratio of 2, 100 for a ratio of 3
+      0.076 expected per case: 390 for a ratio of 1.5, 110 for a ratio of 2, 40 for a ratio of 3

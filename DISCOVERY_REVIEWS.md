@@ -3300,3 +3300,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · @aklto · [#1595](https://github.com/DenisSergeevitch/whales2human/pull/1595) · No discovery changed and the progress bar is unchanged. Formatting fix only: restores 14 blank lines (paragraph breaks) in the #1174, #1176 and #1177 sections of `experiments/README.md` that earlier merges of main had removed.
 
+2026-12-23 · [#2406](https://github.com/DenisSergeevitch/whales2human/pull/2406) · No discovery changed and the progress bar is unchanged. [Meerkat control](theories/current/meerkat-control.md): with 21 cases, the test of T-128 would usually miss a link as strong as the one between move calls and leaving in meerkats (noticed in 11.5% of studies at 15 m, 4.2% at 30 m). A check of our own method on another species.

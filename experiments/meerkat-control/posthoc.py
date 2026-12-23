@@ -1,5 +1,8 @@
 """Checks chosen after the score of score.py was known. No vote.
 
+Section H and the label of the "next 120 s" row in E date from the review of 23 December 2026. That row had been
+labelled "at most one before", which the program never asked. The numbers of A to G are unchanged.
+
     python3 -I experiments/meerkat-control/posthoc.py DIR
 """
 import collections
@@ -89,7 +92,7 @@ def main(folder):
         line(f"exactly {k}" if k < 4 else "4 or more", variant(days, cue=lambda v, w, k=k: v == k if k < 4 else v >= 4, ref=(lambda v: v == 0) if k == 1 else (lambda v: v <= 1)), days, rng)
     print("E. Calls moved in time within the same day, 15 m (0 = real; minus = listeners' moments set against later calls)")
     print("   " + ", ".join(f"{m:+d} min {s.ratio(variant(days, shift=m * 6), 0)[2]:.2f}" for m in (-20, -15, -10, -6, -4, -2, -1, 0, 1, 2, 4, 6, 10, 15, 20)))
-    line("two callers in the NEXT 120 s, at most one before", variant(days, ahead=True, cue=lambda v, w: v >= 2), days, rng)
+    line("two callers in the NEXT 120 s, whatever came before", variant(days, ahead=True, cue=lambda v, w: v >= 2), days, rng)
     line("placebo of T-128, 2 to 4 min ago", s.study(days, s.move, placebo=True)[0], days, rng, null=strangers(days, rng, placebo=True))
     print("F. Is it the kind of call or that move calls come in bunches? 15 m, 100 draws")
 
@@ -117,6 +120,70 @@ def main(folder):
         e = s.ratio(base, q)[1] / len(base)
         need = next(k for k in range(22) if s.tail(k, [e] * 21) < .05)
         print(f"   {s.FAR[q]:.0f} m: {e:.3f} per cue, {need} of 21 needed, ratio {need / 21 / e:.1f}")
+    after_review(days, base)
+
+
+def after_review(days, base):
+    rng = random.Random(8)
+    print("H. Added after the review, 15 m unless said otherwise")
+    past = {id(d): s.masks(s.move(d), d["m"])[0] for d in days}
+    coming = {id(d): s.masks(s.move(d), d["m"], -12)[0] for d in days}
+
+    def few(side):
+        return lambda d, x, new: (side[id(d)][x[1]] & ~(1 << x[0])).bit_count() <= 1
+    line("callers only BEFORE: 2+ in the last 120 s, 0-1 next", variant(days, keep=few(coming)), days, rng)
+    line("callers only AFTER: 2+ in the next 120 s, 0-1 last", variant(days, ahead=True, keep=few(past)), days, rng)
+
+    def swapped(day):
+        """For every move call the nearest call of another kind that is not used yet."""
+        other, out = [c for c in day["C"] if "mo" not in c[2]], []
+        for c in s.move(day):
+            j = min(range(len(other)), key=lambda j: abs(other[j][0] - c[0]))
+            gaps.append(abs(other[j][0] - c[0]))
+            out.append(other.pop(j))
+        return out
+    gaps = []
+    memo = {id(d): swapped(d) for d in days}
+    same = s.study(days, lambda d: memo[id(d)])[0]
+    line("calls of other kinds at the same moments", same, days, rng)
+    gaps.sort()
+    print(f"      middle distance to the move call {statistics.median(gaps):.1f} s, nine in ten within {gaps[int(.9 * len(gaps))]:.1f} s; "
+          "move calls over these %.2f (%.2f to %.2f)" % s.matters(base, [same], len(days), 0, rng))
+    for need in (2, 3):
+        c, p = s.study(days, s.move, need)[0], s.study(days, s.move, need, placebo=True)[0]
+        print(f"   {need} or more callers, studies of 21 with p < .05: "
+              + ", ".join(f"{100 * s.small(c, p, 21, q, rng, 2000)[1]:.1f}% at {s.FAR[q]:.0f} m" for q in (0, 1)))
+    c, left = s.study(days, lambda d: d["C"])
+    print(f"   every call counted, no thinning: {len(c)} cues, {left} left out")
+    keep = s.MINREF
+    for s.MINREF in (10, 5, 1):
+        c, left = s.study(days, s.move)
+        print(f"   at least {s.MINREF} comparison moments: {len(c)} cues, {left} left out, ratio {s.ratio(c, 0)[2]:.2f}")
+    s.MINREF = keep
+    print("   Cases needed if they were independent, for p < .05 in 80% of studies")
+    for e in (.032, .076):
+        print(f"      {e} expected per case: " + ", ".join(f"{enough(e, r)} for a ratio of {r}" for r in (1.5, 2, 3)))
+
+
+def enough(e, r):
+    """Smallest n (in steps of 10) from which on at least 80% of studies of n independent cases reach p < .05."""
+    def share(n):
+        def over(p):
+            pmf, out = (1 - p) ** n, []
+            for k in range(n + 1):
+                out.append(pmf)
+                pmf *= (n - k) / (k + 1) * p / (1 - p)
+            return out
+        a, b = over(e), over(min(1, e * r))
+        t, k = 1.0, 0
+        while t >= .05:
+            t -= a[k]
+            k += 1
+        return 1 - sum(b[:k])
+    n = 2000
+    while n > 10 and share(n - 10) >= .8:
+        n -= 10
+    return n
 
 
 def first_of(days):
