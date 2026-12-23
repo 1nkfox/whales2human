@@ -510,6 +510,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#236](https://github.com/DenisSergeevitch/whales2human/pull/236). No discovery changed. [Reducing the two-second forecast](theories/failed/mid-buzz.md) after a rise on another tag increased error on both adequately covered dates. July 1 had only eight cases.*
 
+*2026-12-23 · @Nafarion · [#2021](https://github.com/DenisSergeevitch/whales2human/pull/2021). No discovery changed. [Whose listings go missing?](theories/failed/who-is-missing.md) finds that even the diver’s own labels thin out. Reused dates without coverage evidence cannot identify a listener response or move a stage.*
+
 *Reviewed 2026-12-20 in [#234](https://github.com/DenisSergeevitch/whales2human/pull/234). No discovery changed. A [recount of feeding clicks](theories/failed/buzz-recount.md) found two reported peaks in a falling click rate. Recounting still failed to predict greater tilt variation in another whale.*
 
 *Reviewed 2026-12-20 in [PR #237](https://github.com/DenisSergeevitch/whales2human/pull/237). No discovery changed. The [group contact forecast](theories/failed/newborn-contact.md) broke even with recent history on one filmed birth. W02 concerned the caller’s dive.*

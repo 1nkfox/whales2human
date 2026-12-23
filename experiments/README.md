@@ -6153,6 +6153,10 @@ grid minute from LATTE second 2450, three cue flags, future minus
 current depth, Own, Shared and measured future depth. Check 60/54
 horizontal cues and later bounds −1.47370 to +.70821 m.
 
+## T01 · Whose listings go missing?
+
+[Plan](who-is-missing/plan.md) · [Replay and results](../theories/failed/who-is-missing.md#replay). Compare wearer and other labels on a diving recorder when another tag descends or stays shallow. The contrast reaches both labels on four reused days.
+
 ## Gulf turn
 
 [Plan](gulf-turn-plan.md) · [Results and clock conflict](../theories/failed/gulf-turn.md)
