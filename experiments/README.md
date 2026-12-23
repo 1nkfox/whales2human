@@ -15191,14 +15191,17 @@ python3 pace.py score pace-test-third.csv
 python3 pace_after.py report pace-twins.csv pace-test-ble.csv pace-test-other.csv pace-test-third.csv
 python3 pace_after.py last pace-test-ble.csv pace-test-other.csv pace-test-third.csv
 python3 pace_after.py depth pace-ranged-2017-2018.csv
+python3 pace_review.py day pace-test-ble.csv pace-test-other.csv pace-test-third.csv
+python3 pace.py score pace-wording-ble.csv
 python3 length.py score length-development.csv pace-development.csv
 python3 length.py score length-test.csv pace-development.csv pace-test-third.csv pace-late.csv
 ```
 
 Expect +0.49, **+0.24 (-0.17 to 0.60)**, **+0.63 (0.21 to 0.88)** and **+0.59 (0.36 to 0.76)** in the line "whales that hunt at the same time". Outputs: [development](adeon/pace-development.txt), [tests 1 and 2](adeon/pace-test.txt), [test 3](adeon/pace-test-3.txt), [checks made after the scores](adeon/pace-after.txt).
+`pace_review.py` compares with whales of the same day, expect **-0.04 (-0.13 to 0.06)**. The next line scores test 1 with steady intervals as the plan words them, expect +0.40 (0.04 to 0.66). Both were asked for in [review](https://github.com/DenisSergeevitch/whales2human/pull/1978) and came after the scores ([output](adeon/pace-review.txt)).
 The last two commands are the test of body length, [plan](adeon/length-plan.md). Expect **+0.37 (0.11 to 0.60)** in the last score at "pace, length taken out" ([output](adeon/length-test.txt), [development](adeon/length-development.txt), [checks](adeon/length-after.txt)).
 
-Tables: one row per whale and recording, with [2018 to 2020](adeon/pace-development.csv), [test 1](adeon/pace-test-ble.csv), [test 2](adeon/pace-test-other.csv), [test 3](adeon/pace-test-third.csv). [Checks for echoes and split trains](adeon/pace-twins.csv), one row per pair. The same whales with depth: [2017-2018](adeon/pace-ranged-2017-2018.csv), [2018 to 2020](adeon/pace-ranged-2018-2020.csv).
+Tables: one row per whale and recording, with [2018 to 2020](adeon/pace-development.csv), [test 1](adeon/pace-test-ble.csv), [test 2](adeon/pace-test-other.csv), [test 3](adeon/pace-test-third.csv). [Checks for echoes and split trains](adeon/pace-twins.csv), one row per pair, and [in the first set](adeon/pace-twins-development.csv). Tables with the plan's wording: [test 1](adeon/pace-wording-ble.csv), [test 2](adeon/pace-wording-other.csv), [test 3](adeon/pace-wording-third.csv). [SHA-256 of the 429 test recordings with a pair](adeon/pace-sha256.csv). The same whales with depth: [2017-2018](adeon/pace-ranged-2017-2018.csv), [2018 to 2020](adeon/pace-ranged-2018-2020.csv).
 
 **From the audio.** Make the folders of clicks with `scan.py` and `far.py track` as in [shared course at other sites](#shared-course-at-other-sites), then `python3 pace.py table pace-test-ble.csv "$D/ble501" "$D/ble508"` and the same for the other tables. The recorders of each table are named in the plan. For body length, `python3 length.py pull "$D/len-sav509" "$D/sav509" pace-development.csv pace-test-third.csv pace-late.csv` streams the recordings with company of one recorder, and `python3 length.py table length-test.csv "$D"/len-*` reads the spacing. No step needs a manual decision.
 
