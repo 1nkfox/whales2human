@@ -37291,9 +37291,10 @@ Context and Risk on phone 4. Smaller is better.
 ## Codas in Monterey samples
 
 [Results](../theories/failed/monterey-codas.md) · [search](monterey-codas/search.py) ·
-[first search, which was blind](monterey-codas/first_search.py). No plan was
+[first search, which was blind](monterey-codas/first_search.py) ·
+[84 sample MBARI keys & offsets](monterey-codas/sample_windows.csv). No plan was
 committed before the score, so this is exploratory. Set D to an external
-directory. Python 3.11, numpy, pandas and pyarrow.
+directory. Python 3.11+, numpy, pandas and pyarrow.
 
 ```sh
 curl -fL https://huggingface.co/datasets/crimeacs/OpenWhale/resolve/37ca122bfae96a414c25229bef9e19ac26b6cd61/extra/monterey-codas/monterey_clicks.parquet -o "$D/monterey_clicks.parquet"
@@ -37302,11 +37303,8 @@ python3 experiments/monterey-codas/search.py "$D/monterey_clicks.parquet" "$D/S0
 python3 experiments/monterey-codas/first_search.py "$D/monterey_clicks.parquet" "$D/S01.csv"
 ```
 
-Expect 131 real against 149 shuffled in 1,326 minutes with 4 to 49 clicks,
-and 64 against 103 in 272 minutes with 50 to 399. Three planted codas are
-found in 92% and 51% of them. The first search flags 0 real minutes and 1%
-of quiet minutes with ten planted codas. This repeats the search from saved
-click times. Picking the clicks from the archive is not included.
+Expect `4–49` clicks (`1,326` windows): real share `123` vs `145.4 [130–162]` (50 shuffles), real rhythm `20` vs `26.3 [16–39]`; `+3` codas planted gives rhythm `81.0%` vs `4.3% [2.0–6.7%]` shuffled (`+6`: `97.7%` vs `6.1%`). Expect `50–399` clicks (`272` busy windows): real share `53` vs `85.5 [69–97]`, real rhythm `25` vs `45.6 [34–59]`; `+3` codas planted gives share `23.9%` vs `35.4% [31.6–41.2%]` shuffled (untested/blind on share) and rhythm `45.6%` vs `12.4% [9.9–14.7%]` shuffled. The first search flags `0` real minutes and `1%` of quiet minutes with ten planted codas. `sample_windows.csv` pins exact MBARI `pacific-sound-256khz-{year}` S3 object keys and sample offsets for all 64 busy and 20 medium candidates; the upstream `2–20 kHz` click-picking script (`mars_scan.py`) is not yet included.
+
 ## Buzz start versus carryover
 
 [T01 · Buzz start versus carryover](../theories/current/buzz-start-or-carry.md) ·

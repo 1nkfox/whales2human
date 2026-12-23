@@ -6,7 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
-| [T-1568 · Monterey samples hold codas](monterey-codas.md) | 195 coda-like minutes against 252 with gaps shuffled, in 22,753 samples. | Plant known codas before reporting none. Ours missed half in busy minutes, so check those by ear. |
+| [T-1568 · Monterey samples hold codas](monterey-codas.md) | No excess in `4–49` click minutes (rhythm `20` vs `26.3 [16–39]` across 50 shuffles); busy (`50–399`) minutes are untested by the share rule and remain open. | Plant known codas and shuffle the planted controls before reporting none; check the `64` flagged busy minutes in `sample_windows.csv` by ear. |
 | [T02 · Uneven openings and count repetition](irregular-count-repeat.md) | Error rose from .374125 to .378872 on 38 reused turns. | Inconclusive at this sample size. Verify callers, coverage and enough count changes across dates. |
 | [T-1406 · A listener favors one ear](which-ear.md) | Roll changed by −0.3 degrees (p .67) and heading by −1.5 (p .23) after calls of others. | Only a lean of 15 or a turn of 10 degrees after every call is excluded. Use single calls from callers of known direction. |
 | [T-1443 · The type a wearer just heard](wearer-heard-type.md) | Holding out whole wearer-date groups, adding the heard type to the wearer's own last type lost 0.0286 bits on 155 opportunities (shuffle p .62). | Test many more opportunities on new encounters; this one reliably detects only a copy rate near 30% or more. |
