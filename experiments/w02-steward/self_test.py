@@ -22,6 +22,9 @@
    a nan appended as the last interval no longer hides click conflicts while one earlier still hides
    those of the later clicks (pinned), inf is refused, the proposal needs HELD without trips with a
    depth jump, and tags on adjacent dates that share codas are warned about.
+7. Plan amendment 5 (after the second review from that account): a proposal needs HELD with every flagged trip (a
+   depth jump or a missing sample in the window, or added time) counted against the rule. The review's planted faults
+   on the later dates with sw103a, with and without missing samples beside them, are reproduced in memory.
 
 Checks marked "regression pin" pin the runner's own new numbers; all others are published.
 
@@ -365,6 +368,96 @@ def amendment4(work, folders, syn):
            "WARNING: tags that share codas probably recorded" in out), (1, 1, 28, True, True))
 
 
+def amendment5(folders, syn):
+    print("\n== plan amendment 5 (the second review posted in #1576 from sergey-nechaev's account)")
+    base = R.run(folders["a1"], allow_spent=True)
+    meta = {m["tag"]: m for m in base["meta"]}
+    fs_of = {str(m["path"]): m["fs"] for m in base["meta"]}
+    slow = [e for e in base["events"] if e["away"] and not e["fast"]]  # slower openings followed by a long stay
+    at = defaultdict(list)
+    for e in slow:  # halfway through the 1,205 s window, as the review planted them
+        m = meta[e["tag"]]
+        at[str(m["path"])].append(math.floor(m["fs"] * (e["t5"] - m["t0"])) + round(600 * m["fs"]))
+
+    def planted(blank, smoothed=True):
+        """6 s at 0 m at each planted index, with `blank` seconds of missing samples on each side. smoothed: written
+        into the smoothed depth the rule uses, as the review did; otherwise into the depth file as read. In memory."""
+        last = {}
+
+        def write(x, fs, path):
+            n, k = round(6 * fs), math.ceil(blank * fs)
+            for i in at.get(path, []):
+                x[i - k:i + n + k] = math.nan
+                x[i:i + n] = 0.0
+
+        def rd(old):
+            def read(path, where):
+                last["path"] = str(path)
+                z = old(path, where)
+                if not smoothed:
+                    write(z, fs_of[str(path)], str(path))
+                return z
+            return read
+
+        def ld(old):
+            def load(raw, fs, release):
+                d = old(raw, fs, release)
+                if smoothed:
+                    write(d["depth"], fs, last["path"])
+                return d
+            return load
+        stack = contextlib.ExitStack()
+        stack.enter_context(patched("read_depth", rd))
+        stack.enter_context(patched("load_depth", ld))
+        return stack
+
+    def table(res):
+        ev, und, tr = res["events"], res["undetermined"], res["trips"]
+        v = lambda x: (counts(x)["fast"], counts(x)["slower"], counts(x)["verdict"])
+        return (v(ev), (sum(e["jump"] for e in tr), sum(e["gap"] for e in tr), res["faults"]["flagged"]),
+                v([e for e in ev if not e["jump"]]), v([e for e in ev if not e["gap"]]), v(R.against(ev, und)))
+
+    cond = ("verdict HELD", "HELD without trips with a depth jump", "HELD with flagged trips counted against the rule")
+    what = ("frozen rule (fast, slower, verdict); trips with a jump, with a gap, flagged; without jump trips; "
+            "without gap trips; with flagged trips counted against the rule")
+    check(f"a1 as published (the review's first row): {what}", table(base),
+          (("9/9", "4/9", "WEAKENED"), (0, 0, 0), ("9/9", "4/9", "WEAKENED"), ("9/9", "4/9", "WEAKENED"),
+           ("9/9", "4/9", "WEAKENED")))
+    for blank, row, want in (
+            (0, "second", (("9/9", "0/9", "HELD"), (4, 0, 4), ("9/9", "0/5", "HELD"), ("9/9", "0/9", "HELD"),
+                           ("9/9", "4/9", "WEAKENED"))),
+            (1, "third", (("9/9", "0/9", "HELD"), (0, 4, 4), ("9/9", "0/9", "HELD"), ("9/9", "0/5", "HELD"),
+                          ("9/9", "4/9", "WEAKENED")))):
+        with planted(blank):
+            res = R.run(folders["a1"], allow_spent=True)
+            out = score_text(res)
+        label = (f"a1, 6 s at 0 m written into the smoothed depth halfway through the window of each of the {len(slow)} "
+                 f"slower trips scored away, {blank} s missing on each side (the review's {row} row)")
+        check(f"{label}: {what}", table(res), want)
+        c = dict(R.proposal(res))
+        mark = next((x for x in out.splitlines() if x.startswith("  with every flagged trip counted against")), "")
+        check(f"{label}: proposal conditions (verdict HELD, HELD without jump trips, HELD with flagged trips counted "
+              "against the rule); flagged line, warning and readout printed",
+              (tuple(c[k] for k in cond), "flagged trips (plan amendment 5): 4 of 18 trips" in out,
+               "WARNING: a fault with missing samples at its edges" in out, "fast 9/9 away, slower 4/9 away" in mark,
+               "not all met: no proposal" in out), ((True, True, False), True, True, True, True))
+    with planted(1, smoothed=False):
+        res = R.run(folders["a1"], allow_spent=True)
+    check("a1, the same faults written into the depth files with 1 s missing on each side: the smoothed depth still "
+          "shows the jump (regression pin); against the rule WEAKENED", table(res)[1:2] + table(res)[4:],
+          ((4, 4, 4), ("9/9", "4/9", "WEAKENED")))
+
+    res = R.run(syn)
+    six = {id(e) for e in [e for e in res["events"] if e["fast"]][:6]}
+    alt = dict(res, events=[dict(e, gap=1) if id(e) in six else e for e in res["events"]])
+    c = dict(R.proposal(alt))
+    check("synthetic, 6 of 16 fast trips marked with a gap but scored away: verdict HELD, without them HELD, with them "
+          "counted against the rule 10/16 against 0/12 WEAKENED, so the condition fails",
+          (c["verdict HELD"], R.verdict([e for e in alt["events"] if not e["gap"]]),
+           counts(R.against(alt["events"], []))["fast"], counts(R.against(alt["events"], []))["verdict"],
+           c["HELD with flagged trips counted against the rule"]), (True, "HELD", "10/16", "WEAKENED", False))
+
+
 def main():
     ap = argparse.ArgumentParser()
     for k in ("--dialogues", "--retag", "--tags", "--work"):
@@ -408,6 +501,12 @@ def main():
               "dates (not printed), of them sharing codas",
               (f["zero"], f["jump"], f["jump tags"], f["nan rows"], f["adjacent"], f["adjacent sharing"]),
               {"dev": (0, 0, 7, 0, 0, 0), "later": (0, 0, 4, 0, 2, 0), "a1": (0, 0, 5, 0, 2, 0)}[which])
+        conds = dict(R.proposal(res))
+        check(f"{which} amendment 5: flagged trips, verdict with them counted against the rule (as the frozen verdict), "
+              "proposal condition",
+              (f["flagged"], R.verdict(R.against(ev, res["undetermined"])),
+               conds["HELD with flagged trips counted against the rule"]),
+              {"dev": (0, "HELD", True), "later": (0, "HELD", True), "a1": (0, "WEAKENED", False)}[which])
         if which == "later":
             m = next(m for m in R.read_inputs(folders[which])[0] if m["tag"] == "sw134a")
             d = R.load_depth(R.read_depth(m["path"], "sw134a"), m["fs"], None)
@@ -636,6 +735,7 @@ def main():
     check("a tag named like an S06 v2 deployment is refused", (code != 0, "refused" in out), (True, True))
 
     amendment4(work, folders, syn)
+    amendment5(folders, syn)
 
     print(f"\n{f'ALL PASS ({CHECKS[0]} checks)' if not FAILS else f'{len(FAILS)} FAIL: ' + '; '.join(FAILS)}")
     sys.exit(1 if FAILS else 0)

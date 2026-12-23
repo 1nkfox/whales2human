@@ -1,6 +1,6 @@
 """W02 held test for data holders: the frozen W02 rule, run privately on unreleased tags.
 
-Plan: experiments/w02-steward/plan.md, with amendments 1 to 4. The rule is
+Plan: experiments/w02-steward/plan.md, with amendments 1 to 5. The rule is
 experiments/w02-later-plan.md as implemented by experiments/w02_later.py at the #876 merge
 (26405685). The selection and scoring functions below are copied from that file; the plan
 lists every difference (amendments 2 to 4).
@@ -52,12 +52,16 @@ LOOSE = "trips on tags lacking a common clock with another tag of their date tha
 # under 60 s and the reading deeper than 10 m before them is 20 min or more earlier.
 ISOLATED_SPAN_S, ISOLATED_QUIET_S = 60.0, 1200.0
 # Plan amendment 4, warnings only (outcome-blind): a tag whose shallowest 1% of smoothed readings in its record
-# lies more than ZERO_ABOVE_M above or ZERO_BELOW_M below 0 m (a shifted zero), and a trip whose 1,205 s window
-# holds a change of smoothed depth faster than JUMP_MPS over round(fs) samples, about 1 s (a pressure fault inside
-# a dive; at 2 Hz or below the median window is one sample, so "smoothed" is the raw depth there). The hash of
-# tags.csv is salted.
-ZERO_ABOVE_M, ZERO_BELOW_M, JUMP_MPS = 1.0, 3.0, 10.0
+# reads deeper than ZERO_DEEPER_M or shallower than -ZERO_SHALLOWER_M (a shifted zero; depth is positive downwards,
+# and amendment 5 changed this wording, not the bounds), and a trip whose 1,205 s window holds a change of smoothed
+# depth faster than JUMP_MPS over round(fs) samples, about 1 s (a pressure fault inside a dive; at 2 Hz or below the
+# median window is one sample, so "smoothed" is the raw depth there). The hash of tags.csv is salted.
+ZERO_DEEPER_M, ZERO_SHALLOWER_M, JUMP_MPS = 1.0, 3.0, 10.0
 SALT_TAGS = b"W02 tags.csv salt\n"
+# Plan amendment 5: a trip is flagged if its 1,205 s window holds a depth jump or a missing sample, or reaches into time
+# added by isolated deep readings. A proposal needs HELD with every flagged trip counted against the rule (fast as back,
+# slower as away): leaving a faulty trip out also leaves out a counterexample, and a fault whose edges are missing
+# escapes the jump count.
 
 
 # ------------------------------------------------------------------ input reading (new)
@@ -540,11 +544,12 @@ def run(folder, allow_spent=False, outcomes=True):
                                                         Path(files["tags.csv"]).read_bytes()).hexdigest()})
     day = {t: datetime.date.fromisoformat(dates[t]) for t in tags}
     adjacent = [(x, y) for x in sorted(tags) for y in sorted(tags) if x < y and abs((day[x] - day[y]).days) == 1]
-    faults = {"zero": sum(d["q01"] > ZERO_ABOVE_M or d["q01"] < -ZERO_BELOW_M for d in deps.values()),
+    faults = {"zero": sum(d["q01"] > ZERO_DEEPER_M or d["q01"] < -ZERO_SHALLOWER_M for d in deps.values()),
               "tags": len(deps), "jump": sum(e["jump"] for e in trips), "jump tags": sum(d["jumps"] for d in deps.values()),
               "nan rows": sum(any(math.isnan(x) for x in c["ici"]) for v in calls.values() for c in v),
               "adjacent": len(adjacent),  # not printed: it would show that some dates are consecutive
-              "adjacent sharing": sum(bool(pair_offsets(calls, [x, y], {x: "", y: ""})) for x, y in adjacent)}
+              "adjacent sharing": sum(bool(pair_offsets(calls, [x, y], {x: "", y: ""})) for x, y in adjacent),
+              "flagged": sum(flagged(e) for e in trips)}  # plan amendment 5
     ev = [e for e in trips if not outcomes or e["away"] is not None]
     und = [e for e in trips if outcomes and e["away"] is None]
     return {"meta": meta, "trips": trips, "events": ev, "undetermined": und, "once": once, "links": links,
@@ -578,8 +583,19 @@ def request(res):
     return ok, text
 
 
+def flagged(e):
+    """Plan amendment 5: a trip whose 1,205 s window holds a depth jump or a missing sample, or reaches into added time."""
+    return bool(e["jump"] or e["gap"] or e["added"])
+
+
+def against(ev, und):
+    """Plan amendment 5: every flagged trip counted as a wrong forecast, fast as back and slower as away. Undetermined
+    trips all have a missing sample in their window, so they are flagged and counted in the same way."""
+    return [dict(e, away=1 - e["fast"]) if flagged(e) else e for e in ev] + [dict(e, away=1 - e["fast"]) for e in und]
+
+
 def proposal(res):
-    """Plan amendments 3 and 4: the conditions for proposing found -> held that the score printout can show.
+    """Plan amendments 3 to 5: the conditions for proposing found -> held that the score printout can show.
     The posted inventory and the second analyst are checked outside the script."""
     ev, und = res["events"], res["undetermined"]
 
@@ -592,6 +608,7 @@ def proposal(res):
              held(ev + [dict(e, away=1) for e in und]) and held(ev + [dict(e, away=0) for e in und])),
             ("HELD without trips in time added by isolated deep readings", held([e for e in ev if not e["added"]])),
             ("HELD without trips with a depth jump", held([e for e in ev if not e["jump"]])),  # plan amendment 4
+            ("HELD with flagged trips counted against the rule", held(against(ev, und))),  # plan amendment 5
             ("shared descents counted once HELD", held(res["once_scored"])),
             ("request met", request(res)[0])]
 
@@ -644,8 +661,8 @@ def header(res, mode):
     if s["tags"]:
         print("  WARNING: such readings are usually pressure spikes after the tag came off. The frozen rule keeps the "
               "window they set. Check these tags' records and give release_s where the tag came off before them.")
-    print(f"depth zero (plan amendment 4): {f['zero']} of {f['tags']} tags have their shallowest 1% of depth readings "
-          f"more than {ZERO_ABOVE_M:g} m above or {ZERO_BELOW_M:g} m below 0 m")
+    print(f"depth zero (plan amendment 4): {f['zero']} of {f['tags']} tags have the shallowest 1% of their depth readings "
+          f"deeper than {ZERO_DEEPER_M:g} m or shallower than -{ZERO_SHALLOWER_M:g} m (depth is positive downwards)")
     if f["zero"]:
         print("  WARNING: a shifted zero moves every surfacing against the 10 m threshold. Check these tags' pressure "
               "calibration; a correction goes in before the inventory, which is then posted again. The frozen rule "
@@ -655,8 +672,15 @@ def header(res, mode):
           "anywhere in their attachment window (informative)")
     if f["jump"]:
         print("  WARNING: no sperm whale changes depth that fast; such a change is usually a pressure fault, and 5 s of "
-              "false shallow readings inside a dive score the trip as an early return. Do not edit depth inside trip "
-              "windows: the score prints the frozen rule without these trips, and a proposal needs HELD without them.")
+              "false shallow readings inside a dive score the trip as an early return. Do not edit or delete depth inside "
+              "trip windows. The score prints the frozen rule without these trips, and a proposal needs HELD with them "
+              "counted against the rule (plan amendment 5).")
+    print(f"flagged trips (plan amendment 5): {f['flagged']} of {len(tr)} trips have a depth jump or a missing sample in "
+          "their 1,205 s window, or a window that reaches into time added by isolated deep readings")
+    if f["flagged"]:
+        print("  WARNING: a fault with missing samples at its edges escapes the depth-jump count, and leaving a faulty trip "
+              "out also leaves out a counterexample. A proposal needs HELD with every flagged trip counted against the rule "
+              "(fast as back, slower as away). Leave a sample blank only where it is missing.")
     print(f"tags on adjacent dates (plan amendment 4): {f['adjacent sharing']} pairs on dates one day apart share 5 or "
           "more codas at one clock offset (the duplicate screen's test)")
     if f["adjacent sharing"]:
@@ -726,8 +750,11 @@ def score(res):
               f"{line([e for e in ev if not e['added']])}")
     if res["faults"]["jump"]:
         print(f"  without every trip with a depth jump in its window (outcome-blind): {line([e for e in ev if not e['jump']])}")
+    if res["faults"]["flagged"]:
+        print("  with every flagged trip counted against the rule, fast as back and slower as away (plan amendment 5): "
+              f"{line(against(ev, und))}")
     conds = proposal(res)
-    print("proposal conditions shown here (plan amendments 3 and 4): " + "; ".join(f"{k} {'yes' if v else 'no'}" for k, v in conds)
+    print("proposal conditions shown here (plan amendments 3 to 5): " + "; ".join(f"{k} {'yes' if v else 'no'}" for k, v in conds)
           + ("; all met (the posted inventory and a second analyst are checked outside the script)"
              if all(v for _, v in conds) else "; not all met: no proposal to move CALLER to held"))
     print("\nreported beside the verdict, not deciding it:")
