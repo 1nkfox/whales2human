@@ -15,6 +15,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-23 in [#1867](https://github.com/DenisSergeevitch/whales2human/pull/1867). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the chance level of [#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860) is withdrawn, since tags without a whale pass it. A better one was tried on such tags first, and the shape of the push stands above it in 25 of 28 rests.*
 
+2026-12-23 · @weals-theater · [#1901](https://github.com/DenisSergeevitch/whales2human/pull/1901) · No discovery changed. [Row order lost 4.25 percentage points of label changes in May and none at the birth](theories/failed/export-runs.md). The test concerns export order. The original catalogue key is absent.
+
 *Reviewed 2026-12-23, [#1847](https://github.com/DenisSergeevitch/whales2human/pull/1847). No discovery changed and the progress bar is unchanged. [W01 and W04 were recounted](experiments/claims-multiplicity/README.md) from their text and both stand on reused recordings. The W04 page now names the May sheets it leaves out.*
 
 *Reviewed 2026-12-23 in [#1860](https://github.com/DenisSergeevitch/whales2human/pull/1860). No discovery changed and the progress bar is unchanged. [The heart of a sleeping sperm whale](theories/current/sleeping-heart.md): the test of the shape of the push is unchanged with a fairer chance level, 24 of 28 rests, and 14 of 18 without 10 April 2015.*

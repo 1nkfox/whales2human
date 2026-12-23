@@ -315,6 +315,17 @@ dates, affected rows and both controls. Add `--cases` for all S19A
 rows B, B0, A1 and A0 (header 1) and both errors. Omit `--dialogues`
 and its argument to run the original comparison alone.
 
+## T-1901 · Does worksheet order also suppress changes of label outside the retagged catalogue?
+
+[Result and input versions](../theories/failed/export-runs.md) · [Plan](export-runs/plan.md) · [Analysis](export-runs/run.py) · [Check](export-runs/check.py)
+
+In May 2018 start order gave 272 changes in 389 steps against 260 in worksheet order. Across qualifying birth segments in July 2023 both orders gave 72 changes in 239 steps. Both losses were under ten percentage points. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/export-runs/run.py "$S04" "$BIRTH"
+python3 -I experiments/export-runs/check.py "$S04" "$BIRTH"
+```
+
 ## T02 · Period changes
 
 [Plan](period-change/plan.md) · [Replay](../theories/failed/period-change.md#replay). Expect 378 matched histories and 65 May histories. [Review checks](period-change/review.py) enumerate the paired date bootstrap.
