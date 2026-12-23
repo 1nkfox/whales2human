@@ -42,10 +42,14 @@ Omitting each date in order left gains −.01183, −.00920 and −.00748.
 
 ## What could change the conclusion?
 
-* B alone cost .16730, always increasing .20443, shifting labels to the
+* History barely improved on B alone (.16603 vs .16730). Always
+  increasing cost .20443, shifting labels to the
   next eligible call per B .20581 and constant .5 cost .20861. The cue
   beat those last three but failed against history. The earlier window
   also lost (.16030 vs .15746) and its target includes the call.
+  An [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2091#pullrequestreview-6478916415)
+  also found higher error for the cue in that earlier window with
+  half-second bins (.14616 vs .08729). This was a post hoc comparison.
   B's score just before the first mark averaged .28101.
 * Of 63 calls in eight pressure runs, 61 in 26 bursts had both classes
   represented in their run and recent depth direction. The cue lost
