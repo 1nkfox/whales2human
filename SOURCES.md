@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-23 | @boris-timofeenko · [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850) | [T-1850 The side of rolling killer whales](theories/current/orca-side.md) | Depth, body angles and raw axes of 25 killer whale tags of Tennessen, Holt, Wright and colleagues, [S1850K](#s1850k-killer-whale-tags). New source. No source rows published. |
 | 2026-12-23 | @Serouce · [#184](https://github.com/DenisSergeevitch/whales2human/pull/184) | [T-184](discoveries/closing-ceiling.md) | Reuse [S02](#s02-pacific-codas) Pacific v2 intervals, [S01](#s01-dominica-dialogues) dialogue development dates and [S05](#s05-birth-encounter) Haifa annotations from [W01](discoveries/closing.md). Split each launch matched advantage by final length and by trigger click, and score a ≥12-click restricted pool with the unchanged W01 rule and launch matching. SHA-256 checked; no new data, no source rows republished. |
 | 2026-12-23 | @Serouce · [PR #239](https://github.com/DenisSergeevitch/whales2human/pull/239) | [T-239](discoveries/t01-deeper-endpoint.md) | Reuse [S01](#s01-dominica-dialogues) dialogue roles and starts with [S06](#s06-depth-and-posture) v2 pressure on the seven F05 primary tags. Reuse F05 processing unchanged and score a 30 m crossing within 60 s. SHA-256 checked; no new data, no sensor traces redistributed. |
 | 2026-12-23 | @Serouce · [#463](https://github.com/DenisSergeevitch/whales2human/pull/463) | [T-463](theories/failed/w01-listener-start.md) | Reuse the pinned [S01](#s01-dominica-dialogues) dialogue CSV on the seven development dates. SHA-256 checked; no new data, no source rows republished. |
@@ -8089,4 +8090,4 @@ Abstracts read, results cited, no data used.
 25 calibrated files `oo*prh50.mat` of tags on fish-eating killer whales of the northeast Pacific, 2009 to 2014, 99 hours, and `foraging_data.csv` with sex, population and catches but no names of whales. Another species, so nothing here overlaps with the sperm whale recordings. No source rows are published. The entry is the same as in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850).
 
 - [T-1856](theories/failed/orca-heart.md) uses acceleration, depth and pitch of 12 files, checksums in [inputs.sha256](experiments/orca-heart/inputs.sha256) and [inputs.md5](experiments/orca-heart/inputs.md5).
-
+- [T-1850](theories/current/orca-side.md) uses depth, pitch, roll and the raw axes of all 25 files, cut to 5 samples a second, checksums in [inputs.sha256](experiments/orca-side/inputs.sha256) and [inputs.md5](experiments/orca-side/inputs.md5).
