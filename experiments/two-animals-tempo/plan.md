@@ -149,3 +149,80 @@ Rules the text above left open, settled while writing the program. No arm had be
 17. **Near pairs in the output.** The first output counted near pairs on all dates beside codas of the dates that count. The column now counts the dates that count.
     The earlier figures for `SIZE` in note 11 (532 near pairs) are of all nine dates. No step, range or p changed.
 18. **Echo pairs.** The output prints 6, pairs under two labels. With pairs under one label there are 7.
+
+## Second question, after the review · Does the closeness end near 15 s, or does it go on across the exchange?
+
+Written on 23 December 2026 after the [review of #2307](https://github.com/DenisSergeevitch/whales2human/pull/2307#pullrequestreview-PRR_kwDOWam1Nc8AAAABgovKYQ)
+by @siriusfreak, and before any tempo distance was computed beyond 15 s. **Exploratory**, on the same 14 dates.
+
+**The rival.** The review points out that the step compares "within 15 s" with "over 15 s away" and so cannot tell two readings apart:
+
+- **Drift.** The tempo of both voices drifts over the whole exchange. Codas far apart then differ more, at any distance.
+- **Short range.** The two voices share what changes over about 10 s. Beyond that distance the closeness is gone.
+
+The reviewer removed one straight line per exchange and found that this cannot settle it: the same step removes 80 to 87% of a planted short-range link.
+
+**Closest results and shared encounters.** [#2068](https://github.com/DenisSergeevitch/whales2human/pull/2068) scored three windows inside 0 to 15 s against
+"over 15 s" and found them alike. [T-1866](../../theories/current/tempo-agreement-scale.md) compared one exchange with the same day and with other days.
+[T-269](../../theories/current/tempo-following.md) found that the mean tempo of the last 30 s predicts a coda as well as the other caller's last coda.
+[#2332](https://github.com/DenisSergeevitch/whales2human/pull/2332) found the agreement also where the second whale could not yet have heard the tempo.
+None of them measured the distance at more than one lag beyond 15 s inside an exchange. We share **all** encounters with all four.
+**The observation that separates the readings:** whether two voices are still further apart in tempo beyond 45 s than at 15 to 45 s.
+Drift says yes. Short range says no.
+
+**What we had seen before writing this.** Every number on the [result page](../../theories/current/two-animals-tempo.md) and in the review,
+all with one cut at 15 s (and 5 s). For the bands below, counts only: how many codas have a partner coda in every band, for the
+edges 15/30, 15/45, 15/60 and 20/60. We chose 15/45 from those counts: it keeps the 15 s of the first question, a middle band three times
+as wide, and 11 dates with at least 10 scored codas (1,501 codas under `OVERLAP`). 15/60 keeps 8 dates.
+
+### Measure
+
+Rows, tempo `z`, exchange, copies, echoes and the arms `ALL` and `OVERLAP` are those of the first part, unchanged.
+
+- **Lag** of two codas = |difference of their start times|. Unlike the first part, a partner coda may lie before or after: a curve over lag needs
+  one rule for every band.
+- **Bands:** near = lag ≤ 15 s; middle = 15 s < lag ≤ 45 s; far = lag > 45 s.
+- **Unit:** a coda `i` and another label `w` of its exchange, if `w` has at least one coda of the arm in **each** of the three bands.
+  `D(band)` = mean |z(i) − z(j)| over the codas `j` of `w` in that band.
+- **Short step** = `D(middle) − D(near)`. **Long step** = `D(far) − D(middle)`. Both use the same units, so the same codas and partners enter both.
+- Averages, the rule of 10 scored codas per date, the interval (1,999 draws of whole dates), p (each label's `z` rotated along its own codas, 1,999 times, one-sided)
+  and seed 1866 are those of the first part. A step **passes** if its interval lies above zero and p ≤ .05.
+
+`OVERLAP` decides, because the result under test is the step between voices that are two whales. `ALL` and S01 are printed.
+
+### Made worlds, run before the real steps
+
+200 worlds for each row. Every label's `z` is rotated as above, so no link is left. Then one shared series per exchange is added to all its labels.
+Its size is set on 30 worlds so that the **first part's** `ALL` step rises by .04 on average, as in note 7.
+
+| World | Shared series over the coda times of an exchange |
+| --- | --- |
+| `SHORT` | Gaussian, correlation exp(−lag / 10 s). The power world of the first part |
+| `SLOW` | Gaussian, correlation exp(−lag / 60 s) |
+| `LINE` | A straight line through the middle of the exchange, slope per second drawn from a normal distribution |
+| `NONE` | Nothing added |
+
+Each world uses 199 rotations and 199 bootstrap draws. For each world we print the mean of both steps and how often each passes.
+
+**The test can be read only if** the long step passes in at least 80% of `LINE` worlds and in at most 10% of `SHORT` worlds.
+If not, we report that this table cannot separate the two readings and score nothing.
+
+### Decision, S19A, `OVERLAP`
+
+- **Drift across the exchange:** the long step passes. If the short step passes too, we say **both scales**.
+- **Short range:** the short step passes, the long step does not pass, and the long step is at most one third of its mean in the `LINE` worlds,
+  with the upper end of its interval below that mean.
+- **Undecided:** anything else. We then say which part failed.
+
+### Reported, not deciding
+
+- The same two steps with tempo counted within the coda type of the table (`guy_coda_type`), and with only pairs of codas of the same listed type.
+  The review showed that the class of the first part puts 1+1+3 codas with regular five-click codas. If these rows and the deciding row
+  disagree on which step passes, the page will say that the answer depends on the sorting.
+- The same without pairs under 1 s apart, as in note 6.
+- `D(near)`, `D(middle)` and `D(far)` themselves, and their means under rotation.
+
+### What this cannot show
+
+Whichever scale wins, a shared cause is as good a reading as one whale following the other. The far band exists only in exchanges longer than 45 s,
+so the answer describes long exchanges. Seven of ten scored codas are expected to come from four dates.
