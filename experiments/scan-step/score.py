@@ -84,7 +84,7 @@ def shifted(w):
     return y
 
 
-def test(data, n=1000):
+def test(data, n=500):
     b = np.array([slope(w) for w in data.values()])
     null = np.array([np.mean([slope(w, shifted(w)) for w in data.values()]) for _ in range(n)])
     dates = {}
