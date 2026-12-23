@@ -1,10 +1,10 @@
-# T-NNNN · The beat of a sleeping sperm whale is faster after it turns head up
+# T-1829 · The beat of a sleeping sperm whale is faster after it turns head up
 
 **Two sperm whales fell asleep head down and turned head up in the middle of every rest. After that turn their beat is 9% faster than just before it, and it stays up for minutes.** So it was in 11 of 12 turns. In whales that never turn the beat sinks by 2% in the same minutes (p < .0001). This was planned before any rate next to a turn was read. A second program finds it (+13%, p = .0003), and so does an independent check from the raw data (+8%). **How much of it the turn itself brings is less sure:** in some rests the beat climbs already while the whale hangs head down. We found no earlier look at the heart and the pose of any whale.
 
 ![Change of the beat around the turn](../../experiments/heart-turn/results/turn.png)
 
-2026-12-23 · planned, on tags used before · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773) and [#1817](https://github.com/DenisSergeevitch/whales2human/pull/1817) · [Plan](../../experiments/heart-turn/plan.md) in [ddbcfd5](https://github.com/boris-timofeenko/whales2human/commit/ddbcfd51098ff857ea3e3e7bebd420d21dc13b4c) · [Output](../../experiments/heart-turn/results/)
+2026-12-23 · planned, on tags used before · @boris-timofeenko · [#1829](https://github.com/DenisSergeevitch/whales2human/pull/1829) · follows [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773) and [#1817](https://github.com/DenisSergeevitch/whales2human/pull/1817) · [Plan](../../experiments/heart-turn/plan.md) in [ddbcfd5](https://github.com/boris-timofeenko/whales2human/commit/ddbcfd51098ff857ea3e3e7bebd420d21dc13b4c) · [Output](../../experiments/heart-turn/results/)
 
 **That the beat is the heart is itself not proved.** [#1773](https://github.com/DenisSergeevitch/whales2human/pull/1773) gives the case for it, from the accelerometer alone. Read "beat" where a physiologist would want an electrode.
 
