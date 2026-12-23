@@ -26274,6 +26274,28 @@ first tag's offset d in tenths, nominal and selected flags x0 and x,
 the outcome y, M and F probabilities p and updated, and signed log
 saving clock (negative means worse). No manual alignment.
 
+## One adjacent exchange
+
+[T-1962](../theories/failed/restart-exchange.md) · [Plan](buzz-boundary-plan.md).
+Run the [T-810 setup and replay](#repeat-after-a-restart) first.
+Use the same shell and original S148M and S160W files, from the checkout root.
+
+```sh
+"$P" -IB experiments/restart_exchange.py "$D" --cases > "$D/exchanges.txt"
+"$P" -IB experiments/check_restart_exchange.py "$D" "$D/exchanges.txt"
+```
+
+Expect 531 training and 1,163 test anchors. On 173 original restarts,
+74 log scores worsen. Of 1,447 exchanges, 11 cue-only, 14 donor and
+28 full exchanges clear both thresholds. The checker independently
+recomputes all 4,341 comparisons. No manual matching.
+
+The first CSV uses T-810's case columns (R=1 for the primary score).
+The second gives tag, original R row names row and next_row, zero-based
+within-tag index k, mode, support, restart count n, pooled repeat rate
+difference gap, equal-pair losses M and F, relative saving as a fraction,
+pair wins and joint decision clears. Keep this output outside the checkout.
+
 ## Ten reference codas
 
 [T-828](../theories/current/type-budget.md) · [Plan](type-budget-plan.md).
