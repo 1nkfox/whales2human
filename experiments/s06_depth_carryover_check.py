@@ -93,11 +93,16 @@ def run(folder):
     print(f'INDEPENDENT primary={observed:.8f}; nullmean={means/total:.8f}; ge={ge}/4999; p={(1+ge)/5000:.4f}')
     for d in sorted(obs):print(f'date {d}: {obs[d]:.8f}')
     # Plain-amplitude OLS residual sensitivity, independently coded with loops.
-    plain=residual_date_scores(series,False); op=sum(plain.values())/len(plain)
+    fixed={n:plain_residual(z) for n,z in series.items()}
+    def fixed_scores(data):
+        by={}
+        for name,z in data.items(): by.setdefault(name[:8],[]).append(sum(a*b for a,b in zip(z[:-1],z[1:]))/(len(z)-1))
+        return {d:sum(v)/len(v) for d,v in by.items()}
+    plain=fixed_scores(fixed); op=sum(plain.values())/len(plain)
     rng2=np.random.default_rng(20261223); nge=0; nsum=0.0
     for _ in range(4999):
-        sh={n:rng2.permutation(z) for n,z in series.items()}
-        ds=residual_date_scores(sh,False); value=sum(ds.values())/len(ds)
+        sh={n:rng2.permutation(z) for n,z in fixed.items()}
+        ds=fixed_scores(sh); value=sum(ds.values())/len(ds)
         nsum+=value; nge+=value>=op
     print(f'INDEPENDENT plain residual={op:.8f}; nullmean={nsum/4999:.8f}; ge={nge}/4999; p={(1+nge)/5000:.4f}')
     z103=series['sw16_103aprh10.mat']; q103=plain_residual(z103)

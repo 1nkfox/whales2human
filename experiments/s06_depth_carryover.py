@@ -98,15 +98,13 @@ def main():
         null_tr[b]=np.mean(list(aggregate(shuffled).values()))
     ge_tr=int(np.count_nonzero(null_tr>=obs_tr))
     print(f'detrended lag1={obs_tr:.8f}; null_mean={null_tr.mean():.8f}; null_ge={ge_tr}/4999; p={(1+ge_tr)/5000:.4f}')
-    def aggregate_plain_resid(data):
-        bydate={}
-        for key,z in data.items(): bydate.setdefault(key[:8],[]).append(score(residualize(z),1))
-        return {d:float(np.mean(v)) for d,v in bydate.items()}
-    plain=aggregate_plain_resid(rawseries); obs_plain=float(np.mean(list(plain.values())))
+    plain_series={k:residualize(v) for k,v in rawseries.items()}
+    plain=aggregate(plain_series); obs_plain=float(np.mean(list(plain.values())))
     rng_plain=np.random.default_rng(20261223); null_plain=np.empty(4999)
     for b in range(4999):
-        shuffled={k:rng_plain.permutation(v) for k,v in rawseries.items()}
-        null_plain[b]=np.mean(list(aggregate_plain_resid(shuffled).values()))
+        # Permute the fixed observed residuals; do not refit the trend in the null.
+        shuffled={k:rng_plain.permutation(v) for k,v in plain_series.items()}
+        null_plain[b]=np.mean(list(aggregate(shuffled).values()))
     ge_plain=int(np.count_nonzero(null_plain>=obs_plain))
     print(f'plain residual lag1={obs_plain:.8f}; null_mean={null_plain.mean():.8f}; null_ge={ge_plain}/4999; p={(1+ge_plain)/5000:.4f}')
     no134={k:v for k,v in rawseries.items() if k[:8]!='sw16_134'}
