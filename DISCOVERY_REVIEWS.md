@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 in [#2029](https://github.com/DenisSergeevitch/whales2human/pull/2029) by @SeiOkami. No discovery changed and the progress bar is unchanged. [T-2029 paired feeding-start alignment](theories/failed/feeding-start-alignment.md): the planned onset-specific excess was absent across 1, 3 and 5 empty-minute gap rules in four reused 2019 pairs and stayed nonpositive under the registered ±30 s shifts. The within-bout control does not identify hearing or response.*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -85,6 +83,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 *Reviewed 2026-12-23 in [#1813](https://github.com/DenisSergeevitch/whales2human/pull/1813). No discovery changed and the progress bar is unchanged. [Same company in different clans](theories/failed/same-company.md): the planned vote passed and the claim was withdrawn after checks.*
 
 2026-12-23 · @weals-theater · [#1882](https://github.com/DenisSergeevitch/whales2human/pull/1882) · No discovery changed. [Different coda types ranked files by speed alike 64% of the time after balancing dates](theories/current/file-tempo.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
+
+*Reviewed 2026-12-23 in [#2029](https://github.com/DenisSergeevitch/whales2human/pull/2029) by @SeiOkami. No discovery changed and the progress bar is unchanged. [T-2029 paired feeding-start alignment](theories/failed/feeding-start-alignment.md): the planned onset-specific excess was absent across 1, 3 and 5 empty-minute gap rules in four reused 2019 pairs and stayed nonpositive under the registered ±30 s shifts. The within-bout control does not identify hearing or response.*
 
 *Reviewed 2026-12-23 in [#1817](https://github.com/DenisSergeevitch/whales2human/pull/1817). No discovery changed and the progress bar is unchanged. [Jolts of sleeping whales](theories/failed/dreams.md): the planned prediction failed, the reverse is exploratory.*
 
