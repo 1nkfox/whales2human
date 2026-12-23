@@ -66,10 +66,13 @@ The number of clicks of the first call less the mean of the others, in each unit
 | | Unit | Units, dates | First call | One-sided p |
 | --- | --- | ---: | ---: | ---: |
 | **The vote: Mediterranean** | file | 230, 83 | **−0.14 (−0.28 to +0.01)** | **.96** |
-| Pacific, no vote | day of a group | 189 | −0.24 (−0.58 to +0.15) | .93 |
+| Pacific, no vote | day of a group | 189 of 235 | −0.24 (−0.58 to +0.15) | .93 |
+| Pacific, every numbered call, after review | day of a group | 235 | −0.24 (−0.53 to +0.08) | .96 |
 | Dominica 2018, no vote | worksheet | 26, 2 | +1.33, both dates above zero | .036 |
 
 A quarter of a click would have been found in 82% of made-up sets of the Mediterranean. A second program without shared code gives the same for both seas (z −1.3 in each).
+
+The first Pacific line read the numbers of the calls as plain numbers and so lost 3,088 calls with a letter in front, 46 days of groups. @YevgeniyMovsesov noticed it and recounted both seas from the plan: the Mediterranean vote matches exactly, and with all rows the Pacific says the same (`pacific_all.py`).
 
 **The failure has two readings,** and the plan said so before. Either it is a habit of Dominica, or files do not begin where conversations begin. The tables of the other seas hold no times, so the start of an exchange cannot be seen there. For a day of the Pacific this is nearly sure to thin out any effect.
 
