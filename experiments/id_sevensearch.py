@@ -29,7 +29,8 @@ def replay():
         tmp = Path(tmp)
         for name,digest in pins.items():
             raw = (upstream/name).read_bytes()
-            assert sha256(raw).hexdigest()==digest
+            if sha256(raw).hexdigest()!=digest:
+                raise ValueError(f"Unexpected SHA-256 for {name}")
             if name!='id-riskmono-decisions.csv':
                 (tmp/name).write_bytes(raw)
         (tmp/'id-pooledlag-features.csv').write_bytes((here/'id-pooledlag-features.csv').read_bytes())
