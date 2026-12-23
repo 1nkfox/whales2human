@@ -145,3 +145,27 @@ winner. Check all starts and ends against the file length. Rebuild membership on
 every affected alternative from the exact clocks. Show the minimum distance from an
 existing mark as a caution, regardless of value. Existence of an artificial attack
 does not mean any of these signals was present. No field times in the delivery.
+
+## Does shrinking the update solve the forecast problem?
+
+Post hoc after 77753d8a9. The full update helped 20 May and hurt 23 May across
+all considered assignments. We know the two retrospective optimal step sizes
+(1 and about 0.107 on the original labels). This is a calibration diagnostic,
+not a second attempt to pass the original forecast test.
+
+For the two frozen H+G and H+G+E columns p,q, write d=q−p. For each scenario compute
+A=2Σd(y−p), B=Σd² on its own eligible ticks. The summed Brier gain at any common
+step λ in (0,1] equals λ(A−λB). If a single assignment has A≤0 and B>0 no positive
+step is robust on that day. Otherwise bound the largest protected step by the
+minimum A/B. Test the listed rows, accepted finds only and all screened-in finds
+under absence, A or B, with and without the three-point independent shifts.
+No selection of step from May as a deployable model. For a failure identify
+the minimum number of new rows and the source labels needed for a witness.
+Keep the continuous-offset test of the *full* update separate.
+
+On the unchanged forecast table, split the effect among E ticks into two parts.
+The mean term is n_E times [2 mean(d) mean(y−p)−mean(d)²]. The centered remainder
+is 2Σ(d−mean d)((y−p)−mean(y−p))−Σ(d−mean d)². Divide each by *all* ticks.
+Report unexposed change from the regression refit separately. Check the signs
+using a second calculation for the four candidates of 23 May. Keep all negative
+and inconclusive results.
