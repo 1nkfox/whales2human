@@ -1244,6 +1244,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1069 · Which end has the unusual gap?](late-surprise.md)
 
+[T-2144 · Identical click windows under different names](id-sharedmarks.md)
+
 [T-1465 · Overlapping endings on May recordings](id-overlap.md)
 
 [T-1071 · Repeat speed after a gap](slower-retries.md)
