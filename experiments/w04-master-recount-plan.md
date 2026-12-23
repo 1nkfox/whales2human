@@ -109,6 +109,20 @@ All three are reported as such.
 - On 2026-12-23, a timing test of the detector on 81032 CH1 and 90009 ch1 printed only the sample rate, duration and number of peaks: 5,900 and 10,545. No fit was run.
 - Everything listed in #63's *Data already examined*.
 
+### Dated note, 2026-12-23, after downloading and before any coda was located
+
+- **More tapes found.** The catalogue's keyword and date search did not show tapes 90033, 90036, 90039 and 90040. They were found by reading only the file names and sizes (HTTP HEAD) of the catalogue's media identifiers that follow those of 90012, from 130410 to 130760. All 11 tapes in the table above therefore have masters. This adds hits 19900686 (90033) and 19900668 (90040). **At most 4 of the 7 hits can now be located**, still below #63's guard of 5, so there is still no verdict on #28. 81031, 84015, 90007, 90008 and 90011 were downloaded as planned.
+- **One digitisation per tape.** Some tapes have more than one digitisation of each channel. 90007 and 90008 have `chN 44kHz`, `CHN` and `hiN` files. 90033 has ch1–ch3 at 192 kHz but channel 4 only as `CH4` at 60.6 kHz. Different digitisations may be offset in time. A coda found in two of them would then count as two events and become "ambiguous". **Rule:** per tape, use only the mono per-channel files of one digitisation, namely the set with the highest sample rate, and within it every channel present. The rule was decided from file names and header rates alone. This gives:
+  - `hiN` (192 kHz) for 84015, 90007 and 90008;
+  - ch1–ch4 (192 kHz) for 90009 and 90011;
+  - ch1–ch3 (192 kHz) for 90033, with `CH4` set aside;
+  - CH1–CH4 (60.6 kHz) for 90036, 90039 and 90040;
+  - CH1–CH2 (60.6 kHz) for 81031 and 81032.
+  
+  The mixed `C12`/`C34` stereo files and the whole-tape `<tape>.wav` mixes are not used.
+- **Header facts.** The 60.6 kHz files are 28.0 min (1990) or 29.0 min (1981) long, and their WAV headers give a data length of 0. The 192 kHz files run 25.5 to 30.5 min. Whether a file covers its whole tape is not known. A coda in an uncovered part cannot be located, and is reported as NOT LOCATED (no fit).
+- **Hashes.** [`w04-master-recount.sha256`](w04-master-recount.sha256) lists the 39 files used.
+
 ## Inputs
 
 Museum master files, downloaded by hand through a browser from the [New Bedford Whaling Museum catalogue](https://newbedford.emuseum.com/) (William A. Watkins Collection of Marine Mammal Sound Recordings and Data, gift of WHOI). Non-commercial use only. They are kept outside the repository. SHA-256 values are in [`w04-master-recount.sha256`](w04-master-recount.sha256).
