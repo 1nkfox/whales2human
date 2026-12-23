@@ -81,6 +81,8 @@ for name, cs in (("sharp only", [c for c in calls if sharp(c)]), ("mild only", [
                  ("no gap under 15 ms", [c for c in calls if min(c[2]) >= 15]),
                  ("no overlap", [c for c in calls if alone(c)])):
     print(f"{name}: {len(cs)} calls, {len({key(c) for c in cs})} recordings; odds ratio {odds(cs):.1f} {interval(cs)}; {table(cs)}")
+low = [float(interval(calls, k)[1:].split(",")[0]) for k in range(1, 21)]
+print("lower end of the interval above 1 with", sum(x > 1 for x in low), "of 20 starts")
 print("gap 4 under 15 ms:", [f"{c[0]}:{c[1]}" for c in calls if c[2][3] < 15])
 v = [c for c in calls if min(c[2]) >= 15]
 print("no gap under 15 ms, without one recording at least",
@@ -95,10 +97,10 @@ for cut in (110, 120, 130, 140, 150):
     print(cut, "ms: sharp quick", sum(long(c) for c in s if c[2][3] < cut), "/", sum(c[2][3] < cut for c in s))
 
 if len(sys.argv) > 2:
-    # The same team's May 2018 sheets (S04): the 19 behind W04's launch row, without sw143a_Coda_8.
+    # The same team's May 2018 sheets (S04): those behind W04's launch row, without sw143a_Coda_8.
     pins = {pathlib.PurePosixPath(n).name: d for d, n in
             (x.split() for x in (here / "inputs.sha256").read_text().splitlines() if x.strip())}
-    may = []
+    may, rest = [], []
     for path in sorted(pathlib.Path(sys.argv[2]).glob("sw14*.xls")):
         if path.stem == "sw143a_Coda_8" or path.name not in pins:
             continue
@@ -106,11 +108,11 @@ if len(sys.argv) > 2:
         if hashlib.sha256(data).hexdigest() != pins[path.name]:
             sys.exit(f"{path.name} is not the listed file")
         sheet = xlrd.open_workbook(file_contents=data).sheet_by_index(0)
-        if not any(sheet.cell_value(i, 1) != "" for i in range(1, sheet.nrows)):
-            continue  # no caller roles, left out at launch
+        roles = any(sheet.cell_value(i, 1) != "" for i in range(1, sheet.nrows))  # sheets without were left out at launch
         for i in range(1, sheet.nrows):
             t = [c for c in sheet.row_values(i)[4:] if isinstance(c, float)]
             g = tuple(round(1000 * (b - a)) for a, b in zip(t, t[1:]))
             if len(g) > 3 and min(g[:2]) >= 220 and 15 <= g[2] < 160 and min(g) > 0:
-                may.append((path.stem, i, g))
+                (may if roles else rest).append((path.stem, i, g))
     print("\nMay 2018, same team:", len(may), "calls on", len({c[0][:5] for c in may}), "dates;", table(may))
+    print("with the sheets without caller roles:", len(may + rest), "calls;", table(may + rest))

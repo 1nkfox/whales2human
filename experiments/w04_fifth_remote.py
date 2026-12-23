@@ -3,6 +3,7 @@ See w04-fifth-remote-plan.md.
 
   python -I experiments/w04_fifth_remote.py REMOTE_DIR --power   # never reads gap 4
   python -I experiments/w04_fifth_remote.py REMOTE_DIR           # planned score
+  python -I experiments/w04_fifth_remote.py REMOTE_DIR --starts  # how much hangs on the random start (added in review)
 
 REMOTE_DIR holds the 33 Haifa .xls sheets. Needs xlrd. The reader, the duplicate rule
 and the opening come from w04_remote.py, the cut and the odds ratio from w04_fifth_click.py.
@@ -60,6 +61,13 @@ def main():
             v = [g for _, g in rows if fifth.sharp(g) == keep and (g[3] < fifth.CUT) == quick]
             print("sharp" if keep else "mild", "then", "quick" if quick else "slow", "fifth:",
                   f"{sum(len(g) >= 6 for g in v)}/{len(v)} reach seven")
+    if "--starts" in sys.argv:
+        low = [fifth.interval(rows, fifth.adjusted, random.Random(k), 2000)[0] for k in range(1, 201)]
+        print(f"lower end above 1 with {sum(x > 1 for x in low)} of 200 starts, 0 with {sum(x == 0 for x in low)}")
+        by = {k: [r for r in rows if r[0] == k] for k in sorted({k for k, _ in rows})}
+        many = [fifth.adjusted([r for k in rng.choices(list(by), k=len(by)) for r in by[k]]) for _ in range(200000)]
+        print(f"200,000 resamples: {sum(x <= 1 for x in many) / len(many):.2%} at or below 1, {sum(x == 0 for x in many) / len(many):.2%} at 0")
+        return
     name, ratio, lo, hi, worst = verdict(rows, rng, 2000)
     print(f"adjusted odds ratio {ratio:.1f} [{lo:.1f}, {hi:.1f}], without {worst[1]} {worst[0]:.1f}: {name}")
 
