@@ -43833,7 +43833,7 @@ python experiments/whalers_second.py "$D"            # second program
 
 Expect b = +0.5739 [+0.2772, +0.8026] and `the decline holds`.
 
-## T-NNNN Mediterranean one-way sharing
+## T-2168 Mediterranean one-way sharing
 
 [Result](../theories/current/med-asymmetry.md) · [Plan](med-asymmetry/plan.md) · [Expected output](med-asymmetry/output.txt)
 

@@ -1,8 +1,8 @@
-# T-NNNN · Do eastern Mediterranean sperm whales use the western dialect's codas more than the reverse?
+# T-2168 · Do eastern Mediterranean sperm whales use the western dialect's codas more than the reverse?
 
 **The published one-way sharing is borderline once a group of whales counts once, and most of it rests on single codas with an uncertain label.** A 2026 paper found the western dialect's identity codas on 15 of 42 eastern group-days and the eastern ones on 2 of 26 western group-days. Counted that way the difference has p = 0.019 (every split with a difference in shares at least as large; Fisher's exact test gives 0.010). With linked social units counted once it is p = 0.084, between our two limits; linking units by shared recordings only gives p = 0.035, also borderline. **Ten of the fifteen eastern cases are one or two codas of a single intermediate type, none of them labelled with confidence by a rule fixed in advance.** Without that type, or with confident labels only, the count is 5 of 42 against 2 of 26 and the difference between groups is zero. The test is weak: on made-up data a difference of the published size reached "holds" in 33% to 53% of data sets. So this does not show that the regions are alike, and it says nothing about which dialect is older.
 
-2026-12-23 · check of a published count on its own data · @solucas1 with Claude Code · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · [Plan](../../experiments/med-asymmetry/plan.md) committed before the score (ef57a0c38), after controls on made-up data · [Output](../../experiments/med-asymmetry/output.txt) · [Replay](../../experiments/med-asymmetry/REPLAY.md)
+2026-12-23 · check of a published count on its own data · @solucas1 with Claude Code · [#2168](https://github.com/DenisSergeevitch/whales2human/pull/2168) · [Plan](../../experiments/med-asymmetry/plan.md) committed before the score (ef57a0c38), after controls on made-up data · [Output](../../experiments/med-asymmetry/output.txt) · [Replay](../../experiments/med-asymmetry/REPLAY.md)
 
 ## The question
 
