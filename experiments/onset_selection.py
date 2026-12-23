@@ -18,7 +18,7 @@ def valid_depth(x):
 
 
 def feature(rows, i, expected_label=None):
-    if i < 5:
+    if i < 5 or abs(float(rows[i]["sfromtot"]) - float(rows[i-1]["sfromtot"]) - 60.0) > .001:
         return None
     w = rows[i-5:i]
     if len(w) != 5 or any(abs(float(w[k]["sfromtot"]) - float(w[k-1]["sfromtot"]) - 60.0) > .001 for k in range(1, 5)):
@@ -89,7 +89,8 @@ def summarize(path):
         labels = [r["experiment"].strip() for r in rows]
         for i, lab in enumerate(labels):
             if lab in ACTIVE | CONTROL:
-                if i == 0 or labels[i-1] != lab:
+                adjacent = i > 0 and abs(float(rows[i]["sfromtot"]) - float(rows[i-1]["sfromtot"]) - 60.0) <= .001
+                if i == 0 or labels[i-1] != lab or not adjacent:
                     kind = "exposure" if lab in ACTIVE else "control"
                     starts[(kind, lab, tag)] += 1
                     if i == 0:
@@ -118,7 +119,7 @@ def summarize(path):
         tag_protocol_counts[f"{tag}/{kind}/{lab}"] = {
             "observable_starts": n,
             "eligible_pre_onset_windows": len(onsets[(kind, lab, tag)]),
-            "record_start_unobservable": missing_start[(kind, lab, tag)],
+            "unobservable_transition": missing_start[(kind, lab, tag)],
             "has_same_tag_baseline_pseudo_starts": bool(pools[tag]),
         }
         if kind == "exposure":
@@ -165,8 +166,8 @@ def summarize(path):
         "observable_starts": {
             "exposure": sum(v["starts"] - v["no_prior"] for (k, _), v in protocol_counts.items() if k == "exposure"),
             "control": sum(v["starts"] - v["no_prior"] for (k, _), v in protocol_counts.items() if k == "control"),
-            "record_start_unobservable_exposure": sum(v["no_prior"] for (k, _), v in protocol_counts.items() if k == "exposure"),
-            "record_start_unobservable_control": sum(v["no_prior"] for (k, _), v in protocol_counts.items() if k == "control"),
+            "unobservable_transition_exposure": sum(v["no_prior"] for (k, _), v in protocol_counts.items() if k == "exposure"),
+            "unobservable_transition_control": sum(v["no_prior"] for (k, _), v in protocol_counts.items() if k == "control"),
         },
         "protocol_counts": {f"{k}/{lab}": v for (k, lab), v in sorted(protocol_counts.items())},
         "tag_protocol_counts": tag_protocol_counts,

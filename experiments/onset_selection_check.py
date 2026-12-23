@@ -25,7 +25,7 @@ def load(path):
 
 
 def preceding(rows, i, expected):
-    if i < 5:
+    if i < 5 or abs(float(rows[i]["sfromtot"]) - float(rows[i-1]["sfromtot"]) - 60) > .001:
         return None
     part = rows[i-5:i]
     if any(abs(float(part[j]["sfromtot"]) - float(part[j-1]["sfromtot"]) - 60) > .001 for j in range(1, 5)):
@@ -70,10 +70,11 @@ def derived(source):
             if labels[i] == BASE:
                 z = preceding(rows, i, BASE)
                 if z is not None: base.append(z)
-            if labels[i] in ACTIVE | CONTROL and (i == 0 or labels[i-1] != labels[i]):
+            adjacent = i > 0 and abs(float(rows[i]["sfromtot"]) - float(rows[i-1]["sfromtot"]) - 60) <= .001
+            if labels[i] in ACTIVE | CONTROL and (i == 0 or labels[i-1] != labels[i] or not adjacent):
                 mode = "exposure" if labels[i] in ACTIVE else "control"
                 totals[(mode, labels[i])]+=1
-                if i == 0: unobservable[(mode, labels[i])]+=1; continue
+                if not adjacent: unobservable[(mode, labels[i])]+=1; continue
                 z = preceding(rows, i, labels[i-1])
                 if z is not None: events[(mode, labels[i], tag)].append(z)
         pools[tag] = [[], []]
@@ -114,8 +115,8 @@ def derived(source):
     eligible = sum(v["eligible"] for (k,_),v in protocol.items() if k=="exposure")
     unmatched = sum(v["no_baseline_pool"] for (k,_),v in protocol.items() if k=="exposure")
     return {"tags":len(d),"exposure_observable":exposed,"control_observable":control,
-            "exposure_record_start":sum(v["no_prior"] for (k,_),v in protocol.items() if k=="exposure"),
-            "control_record_start":sum(v["no_prior"] for (k,_),v in protocol.items() if k=="control"),
+            "exposure_unobservable_transition":sum(v["no_prior"] for (k,_),v in protocol.items() if k=="exposure"),
+            "control_unobservable_transition":sum(v["no_prior"] for (k,_),v in protocol.items() if k=="control"),
             "eligible_exposure":eligible,"matched_exposure":eligible-unmatched,"unmatched_exposure":unmatched,
             "protocol":{f"{k}/{l}":v for (k,l),v in sorted(protocol.items())},"endpoints":result}
 
@@ -127,8 +128,8 @@ def main():
     assert independent["tags"]==scored["input"]["tags"]
     assert independent["exposure_observable"]==scored["observable_starts"]["exposure"]
     assert independent["control_observable"]==scored["observable_starts"]["control"]
-    assert independent["exposure_record_start"]==scored["observable_starts"]["record_start_unobservable_exposure"]
-    assert independent["control_record_start"]==scored["observable_starts"]["record_start_unobservable_control"]
+    assert independent["exposure_unobservable_transition"]==scored["observable_starts"]["unobservable_transition_exposure"]
+    assert independent["control_unobservable_transition"]==scored["observable_starts"]["unobservable_transition_control"]
     assert independent["eligible_exposure"]==scored["eligible_pre_onset_exposure_starts"]
     assert independent["matched_exposure"]==scored["matched_exposure_starts"]
     assert independent["unmatched_exposure"]==scored["unmatched_observable_exposures"]
