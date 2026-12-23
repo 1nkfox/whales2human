@@ -21,3 +21,7 @@ Written on 2026-12-23 by an AI coding agent under the direction of @boris-timofe
 **Second program.** No shared code: pairs of calls in a run that follow each other, the change of length against the change of depth, ranks.
 
 **Power, worked out before the score** (`results/planted.txt`). 5R1 going down: 19 runs, 190 calls, 9 dates. A change of 5% for each 100 m is found in 82% of made-up sets, 3% in 46%, 2% in 32%. So the test finds a coarse gauge and not a fine one. 1+1+3 has 4 runs on 2 dates going down and 8 runs on 5 dates going up. With so few dates it can show a direction and cannot pass a limit of .05. So "depth" can at best become likely here and cannot be claimed.
+
+---
+
+**Note of 2026-12-23, after the score,** asked for by @YevgeniyMovsesov. The plan left open how the program frozen with it pools and what it calls spread. Within a date the runs give one slope: the products of depth and log length, each less the mean of its run, are added up and divided by the added squares of depth. A date then weighs as the square root of those added squares. The interval draws dates anew 4,000 times and keeps their weights. The *spread of the length in a run* is the plain standard deviation of the logarithm in a run (n − 1), before any slope is taken out, and the median over runs is given.

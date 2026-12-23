@@ -22,6 +22,8 @@ The median run of 5R1 goes from 81 to 199 m. Single runs go both ways, 11 up and
 
 **The second program** takes two calls in a row. The deeper one is the longer one in 51% of 149 pairs of 5R1 (p = .95), and in 52% of 86 pairs of 1+1+3 going up.
 
+**The small number hangs on the weights, the answer does not.** @YevgeniyMovsesov wrote a program from the plan alone. All 31 runs come out the same, in slope and number of calls. With dates weighing alike the vote is +0.1% (−3.3 to +3.5), with other weights +0.4 and +0.5%, none with p below .7.
+
 ## What it means
 
 - **The tempo of one type is no depth gauge.** Use the type, or the sound of the clicks ([T-1572](../current/caller-depth.md)).

@@ -100,4 +100,6 @@ if __name__ == "__main__":
             if len({r[2][:-1] for r in v}) >= 2:
                 m, lo, hi, p, s = vote(v)
                 print(f"{key[0]} going {key[1]}: length changes by {m:+.1f}% for each 100 m deeper (95% over dates {lo:+.1f} to {hi:+.1f}), dates {len(s)}, above zero {(s > 0).sum()}, two-sided p {p:.4f}")
+                a, b = pooled(v)
+                print("      by date, slope and weight (root of the sum of squared depth differences, km): " + ", ".join(f"{k} {a[k]:+.1f} ({np.sqrt(b[k]) / 1000:.2f})" for k in a))
                 print("      " + ", ".join(f"{r[2]} {1e4 * ((r[4] - r[4].mean()) @ r[5]) / ((r[4] - r[4].mean()) ** 2).sum():+.1f} ({len(r[3])})" for r in v))
