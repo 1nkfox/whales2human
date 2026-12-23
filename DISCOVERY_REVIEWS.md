@@ -3268,3 +3268,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1935](https://github.com/DenisSergeevitch/whales2human/pull/1935) · No discovery changed and the progress bar is unchanged. [Two ranges close to 1](theories/current/one-whale-ranges.md): by a stricter rule the ranges of [T-548](theories/current/join-cycle.md) and [T-465](theories/current/own-cycle.md) include 1. T-548's does so because of one day. Both are open questions and not in the discovery table.
 
+*Reviewed 2026-12-23 in [#2139](https://github.com/DenisSergeevitch/whales2human/pull/2139). No discovery changed. [A whale that has just called at the surface stays up](theories/failed/coda-then-stays.md) was planned as a test for the caller stage, check "held", on a published drawing of seven Azores tags. It missed: 1 departure after a coda against 4 expected, p .08. No progress check moves.*

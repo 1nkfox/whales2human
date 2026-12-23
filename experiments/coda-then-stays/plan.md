@@ -2,6 +2,8 @@
 
 23 December 2026, [@ponikarovskii](https://github.com/ponikarovskii). Pushed before any Azores departure was compared with a coda. The question, the rules and the programs are by Claude Code (Opus 5.6).
 
+> **Result, added after scoring.** Not held: 1 departure after a coda, 3.95 expected, p .081. A second program from this text gives 1 and 4.00, p .077. "Point" in rule 3 was not defined, and another reading would have passed. See the [result page](../../theories/failed/coda-then-stays.md). The text below is unchanged.
+
 ## Question
 
 On the Dominica tags a whale seldom started a deep dive right after a coda ([T-1577](../../theories/current/next-move.md)). Nine more tags held too few codas to repeat it ([T-1593](../../theories/failed/next-move-again.md)). What was missing, that page says, is recordings with depth and many codas at the surface. **A thesis from the Azores has a drawing of exactly that:** the dives of seven whales in August 2010, with every coda of the wearer marked on the line.

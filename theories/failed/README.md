@@ -6,6 +6,7 @@ Looking for a question to test? The [map of the failed theories](../failure-map.
 
 | Claim we set aside | What defeated it | What to preserve |
 | --- | --- | --- |
+| [T-2139 · A whale that has just called at the surface stays up](coda-then-stays.md) | On seven Azores tags of 2010 one departure came within four minutes of a surface coda, 4 were expected, p .08. The plan asked for .05, and one ambiguous word decides. | Same direction as on Dominica, too few codas. Needs the coda table behind the figure and depth at 1 m. |
 | [T-1896 · Delaware braking](delaware-braking.md) | Reducing vertical travel after more irregular spacing on the other tag raised error on both dates. | Even best-case missing outcomes cannot erase the losses. Verify arrivals and continuous pressure. |
 | [T-1862 · A sperm whale rests longer before a longer hunt](breath-ahead.md) | Not supported as planned: slope −0.07 (−0.28 to +0.17) over 875 rests on 87 tags, p .75. With a shorter silence as the end of a hunt +0.15 to +0.17. | The rest grows with the depth of the last hunt, not with its length at a given depth. Try several limits for the end of a hunt. |
 | [T-1856 · Tags of gliding killer whales show a heartbeat of 11 to 29 a minute](orca-heart.md) | The planned chance level was invalid, noise without a beat passes it. With a better one little is left (by tag p .12), and tags that had come off show more. | Try the test on noise and on a tag without a whale first. Copies with random phases find rhythm in gusty noise. |
