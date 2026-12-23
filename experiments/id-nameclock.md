@@ -67,3 +67,14 @@ python3 -IB experiments/id_nameclock.py "$tmp/anchors.csv" "$tmp"
 python3 -IB experiments/id_nameclock_check.py "$tmp/anchors.csv" "$tmp"
 git diff --exit-code -- experiments/id-nameclock-*.csv
 ```
+
+## Sensitivity to how clips were cut
+
+[Exact counts](id-clockexact.md) confirm the simulation. For matched
+peaks with other peaks held fixed, the tail fraction changes from
+0.04857 to 0.07979 under the original WAV boundaries. Both models
+allow much more variation in margins than observed. The
+[crop audit](id-cropaudit.md) finds only one date and label pair
+with exchangeable observed offsets under the stated constraints.
+This fails the two-date requirement, so the empirical-offset test
+stops at feasibility. These patterns cannot verify a second caller.
