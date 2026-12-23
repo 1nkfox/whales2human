@@ -11742,6 +11742,18 @@ edge, so a rerun can differ in the last digit and prints one more column.
 [frozen-score.txt](off-beat/results/frozen-score.txt) is the first real output, with that edge
 error. No manual steps.
 
+## Off-beat audit
+
+[T02 result](../theories/failed/off-beat-audit.md) · [Plan](off-beat-audit/plan.md) · [#1797](https://github.com/DenisSergeevitch/whales2human/pull/1797).
+Use the two [off-beat starts](#off-beat-starts) downloads above, checked against [wearer-join.sha256](wearer-join.sha256). Python 3.14.6, NumPy 2.5.5 and SciPy 1.18.1 for the independent check. Keep output outside the repository.
+
+```sh
+python3 -I experiments/off-beat-audit/audit.py "$D" --detail > "$D/off-beat-audit.txt"
+python3 -I experiments/off-beat-audit/check.py "$D" "$D/off-beat-audit.txt"
+```
+
+Expect 959 starts, 91/73 exposed, no overlap with the masking probes, 73 travel pairs and −0.00064466 nats per start beyond recent activity. The detailed output lists CSV lines, probes, travel estimates and each event's log probabilities in model order (reduced, activity, activity plus surprise, activity plus displaced label, reduced plus surprise). The checker rebuilds events from source and compares all five columns within 0.00001. No manual matching.
+
 ## T-865 lead placebo for wearer joining
 
 [T-865](../theories/current/lead-placebo.md) · [plan](lead-placebo-plan.md) · [#865](https://github.com/DenisSergeevitch/whales2human/pull/865).
