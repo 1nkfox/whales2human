@@ -36816,6 +36816,7 @@ test prediction, outcome and last history row on both tags.
 
 
 ## W01 threshold against a continuous gap
+
 [Result](../theories/failed/w01-count-clock.md) (T-1177) · [Plan](w01-count-hazard-plan.md).
 The plan and the frozen scorer call the rival R2 a counting and duration
 clock. Post hoc, after independent review: R2 holds log elapsed time to
@@ -36830,6 +36831,7 @@ by the scripts. The coverage note also uses [S782M](../SOURCES.md#s782m-mediterr
 (SHA-256 `0fbb7f49…3c8`). Python 3.10+ with NumPy. The checker also needs
 SciPy. The coverage note and the optional S28V count in the second review
 script need pandas. No manual steps.
+
 ```sh
 python3 -I experiments/w01_count_hazard.py --dominica "$S01" --pacific "$S02" --galapagos "$S03" --dates
 python3 -I experiments/w01_count_hazard_check.py "$S01" "$S02" "$S03"
@@ -36838,10 +36840,12 @@ python3 -I experiments/w01_count_hazard_coverage.py "$S782M" "$S28V"
 python3 -I experiments/w01_count_hazard_review.py "$S01" "$S02"        # post hoc, after review
 python3 -I experiments/w01_count_hazard_review2.py "$S01" "$S02" "$S28V"   # post hoc, after second review
 ```
+
 The review script builds only on the checker. It reprints every safeguard
 and diagnostic, along with `71/74` Dominica training hits. Whole-year 95%
 intervals are −0.17779 to +0.07021 (A) and −0.04259 to +0.09272 (B).
 Coda-weighted gains are −0.04519 and +0.00773.
+
 The second review script also builds only on the checker. It splits each
 gain into trigger clicks and other opportunities: A −0.04386 and −0.00581,
 B −0.00941 and +0.03556. On the 17 trigger misses W loses 102.71 bits and R2
@@ -36853,6 +36857,7 @@ R2's gap term separates trigger clicks only partly: 80 of 359 (S01 and S02
 pooled) lie above every other opportunity. With the optional S28V workbook it prints eligible codas by length
 `{9: 113, 10: 39, 11: 4, 12: 5}`: only the five 12-click codas could miss,
 and none triggered.
+
 Expect 115 Dominica and 354 Pacific eligible codas and 970 Pacific
 opportunities. Gains R2−W are −0.04967 for S01→S02 and +0.02615 for
 Pacific leave-one-year-out, with 95% date intervals −0.20568 to
@@ -36862,7 +36867,9 @@ line reads `VERDICT: FAIL`. The checker prints the same losses and
 for S782M and 161 eligible with 12 triggered and 0 misses for S28V.
 
 ## Last buzz of the dive
+
 [Result](../theories/failed/last-buzz.md) · [Frozen plan](last-buzz-plan.md). Place `buzz_events.csv` (from `data/dswp/`) and `buzz_features.csv` (from `data/ceti2024/`) of the [Zaffina et al. release 8ae26d8](../SOURCES.md#s590z-dominica-feeding-buzzes) in an external directory `D`. Both scripts check the SHA-256 digests before reading. Tested with Python 3.14, NumPy, SciPy and pandas.
+
 ```sh
 python3 -I experiments/last_buzz.py "$D" dev            # DSWP only, leave-one-whale-out
 python3 -I experiments/last_buzz.py "$D" test           # frozen verdict on CETI 2024
@@ -36870,7 +36877,9 @@ python3 -I experiments/last_buzz.py "$D" test posthoc   # adds the post hoc sens
 python3 -I experiments/last_buzz_recount.py "$D"        # separately written recount
 python3 -I experiments/last_buzz_review.py "$D"         # post hoc checks after the second review
 ```
+
 Expect `dev`: 3,685 complete buzzes, 243 last, gain +0.002831, 16 of 20 whales. Expect `test`: 231 complete of 336 rows, 19 dives, 10 tags, 19 last buzzes, log loss 0.741226 vs 0.779567, gain −0.038341, bootstrap −0.147312 to +0.022953, 6 of 10 tags, `VERDICT: failed`. The recount uses Newton steps instead of BFGS. It prints a gain of −0.038381 with the same tag signs and the same verdict. The small difference comes from optimizer tolerance. After review, the recount also prints the post hoc results. Without U006 it gives +0.014333 (+0.003277 to +0.026858, 6/9). The event-weighted gain is +0.004028. It then lists the excluded tags U002 (63 buzzes), U003 (19) and U007 (23).
+
 Post hoc, after the second review, `last_buzz_review.py` reuses the frozen reader and models. Expect: DSWP last buzz longer, faster or deeper than the median of the dive's other buzzes in 160, 77 and 28 of 243 dives (159 longer on the complete rows); 177 of 243 last buzzes with direction code −1 (rising), and 30 of 243 with a code above the others' median, the source of the plan's mistaken "88 %"; 27 of 243 DSWP dives with missing buzz orders (32 missing, 3 not starting at 1) and none in CETI 2024; U006|V009 and U011|V022 as the tested dives without `depth_max_dive_m`, with pauses of 2.23 s and 8.09 s after their last buzz; without those two dives a gain of +0.014671 (+0.003827 to +0.027025, 6/9); and, at the exact optimum of the frozen objective, 0.741159 vs 0.779541, gain −0.038381. The frozen scorer's BFGS stops slightly short of that optimum, so its printed six decimals are not all exact.
 
 ## A buzz and the caller's next buzz
@@ -36929,7 +36938,9 @@ the real, preceding and following indicators gain .007332, .011735 and
 every scored probability. Keep it outside the public tree.
 
 ## Heard coda and surfacing
+
 [Result](../theories/failed/heard-coda-surfacing.md) · [Frozen plan](heard-coda-surfacing-plan.md). Inputs are the [S19A](../SOURCES.md#s19a-retagged-deployment) retagged table at `$D/S19A/dswp-2014-2016-retagged-maor-2025.csv` (fetched below from GitHub at `aab40e2`) and 21 [S06](../SOURCES.md#s06-depth-and-posture) v2 prh files in `$D/S06`. All are listed in [heard-coda-surfacing.sha256](heard-coda-surfacing.sha256), with paths relative to `$D`. The prh hashes match the Mendeley API listing. The S19A table is not on Mendeley; its hash matches [inputs.sha256](inputs.sha256) and the S19A ledger entry. Python 3.13, NumPy, SciPy, pandas.
+
 ~~~sh
 R="$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
 mkdir -p "$D/S19A"
@@ -36940,8 +36951,11 @@ python3 -I experiments/heard_coda_surfacing.py --retag "$R" --tags "$D/S06" --po
 python3 -I experiments/heard_coda_surfacing_check.py "$R" "$D/S06" 199
 python3 -I experiments/heard_coda_surfacing_review2.py --retag "$R" --tags "$D/S06"
 ~~~
+
 Expect **997** points (796 with a heard coda, 130 surfacing) on 10 dates. Eight dates are scored. The equal-date Brier gain is **−0.001233**, positive on 1/8. Rotation (499 draws, seed 20261222): null mean −0.000621, p = **0.712**. Placebo +0.005353 against −0.000396 for the cue on the same points. Date deletion ranges from −0.002462 to +0.000049. Interleaving gives −0.001684 (1/7). Verdict `NOT SUPPORTED`. `--posthoc` adds sections P1–P3 after the frozen output and leaves it unchanged. P1 shows a negative placebo coefficient on every date: the placebo requires the bout to continue, and bouts end when the wearer surfaces. P2, the past placebo, gives −0.003454 against −0.001161. The separate recount prints the same counts, a gain of −0.001232 (1/8), p = 0.720 from 199 rotations and `NOT SUPPORTED`. No manual steps.
+
 Post hoc after review, `--posthoc` also prints P4–P6. P4 (causal coverage) gives 1,240 points (835 heard, 172 surfacing), gain +0.000270 (4/9), and a 199-draw rotation p = 0.255, which is NOT SUPPORTED under the plan rule. P5 (rotation that also moves heard codas inside the activity count) gives null mean −0.000459 and p = 0.670. P6 (one tag per date) gives −0.001653 (2/6). The recount now also prints date deletion, which matches except that removing 0326 gives 2/7 rather than 1/7 (a near-zero sign difference), and interleaving −0.001683 (1/7).
+
 Post hoc after a second review: the recount was written by the same agent as the scorer, in separate code, and its rotation trains only on the eight scored dates (the 87 points of 2014-04-24 and 2014-04-29 are left out), whereas the scorer's rotation trains on all ten. `heard_coda_surfacing_review2.py` imports the scorer unchanged and prints a guard line (997 / 796 / 130, −0.001233, 1/8), then R1 and R2. R1: three scored dates have two or fewer cue-negative points (2014-04-16, 2015-04-10, 2016-04-12; 4 of 201 such points, 3/8 of the weight); the other seven dates in the primary folds average −0.000025 (1/7); the five dates with ≥5 cue-negative points average −0.000005 (1/5); 2014-04-16 gives +0.003198 under P4. R2 plants a cue drawn per point from the outcome only, at the observed 79.8% prevalence (1,000 runs per odds ratio, seed 20261230): odds ratio 1 gives mean −0.000267 and ≥ +0.002 in 35/1000 runs (21/1000 also positive on ≥2/3 of dates); odds ratio 2 gives +0.000662, 228/1000 (120/1000); odds ratio 4 gives +0.002591, 591/1000 (310/1000). Runs in about 25 s.
 
 ## Small caller and the wearer rising
