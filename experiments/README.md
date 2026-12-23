@@ -1206,6 +1206,8 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 
 [T-1802 · Calibrating rejection with known nonmembers](id-tailgate.md)
 
+[T-2269 · File centering improved peak contrast transfer but lost to gap alone on Remote](id-filecontrast.md)
+
 [T-1814 · Pooling calls in reconstructed recording order](id-sequence.md)
 
 [T-1446 · Selecting by competing pulse peaks](id-margin.md)
