@@ -95,5 +95,8 @@ as sensitivity, never the fraction of edits as an error probability.
 Keep the parent's within-direction/hour rotation as context. Check
 extremes and any decisive example by a separate reconstruction.
 Replay with the [parent setup](README.md#repeat-after-a-restart) then
-`"$P" -IB experiments/buzz_boundary.py "$D" --cases`. Stop after this
+`"$P" -IB experiments/restart_exchange.py "$D" --cases`. Stop after this
 audit. To adjudicate an exchange needs independently timed onsets.
+
+23 December, before scoring. Corrected the replay filename to avoid
+a collision with T-300. No method change.
