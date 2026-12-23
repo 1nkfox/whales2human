@@ -114,3 +114,7 @@ as well as the upper tail at the maximum. For simulation take the
 smallest count whose cumulative probability strictly exceeds the
 uniform. Report (1 + draws >= observed) / 10000. Check whether all
 admissible strings have the same score before rating a negative result.
+
+All 27 launch sheets include four sw140a as well as sw140b on May 20.
+Both tags on that date are included per the 27-sheet rule. Trailing
+NaN fields count as missing. Internal missing values break the string.
