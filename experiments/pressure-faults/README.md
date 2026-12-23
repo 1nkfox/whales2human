@@ -20,11 +20,15 @@ A dive here is a run deeper than 10 m that somewhere passes 200 m.
 
 "On the whale" follows [our behavior labels](../behaviour-labels/deployments.csv).
 
-**The start has one shape.** In all 20 files the first sample is far off, up to 852 m in size and of either sign. In most the next two samples fall to about a fifth and a tenth of it, and from the fourth on the depth is near the surface, except in 133b. That looks like a filter starting up and not like a sensor that broke. The authors could say. Seven files start clean: 061c, 078c, 085a, 090a, 091a, 097a and 100a.
+**The start has one shape.** In 20 files the first sample is false, by 27 to 852 m and of either sign. In 19 of them the next samples fall fast, in most to about a fifth and a tenth of the first, and only these first three (0.3 s) are far off. Errors of a few metres can last up to a second, so the list gives 1.0 to 1.3 s for these faults.
+
+**133b is the exception. Its start is false for 4.6 s**, reaches −4,024 m and shows a false dive to 299 m at 3.3 s. Leaving out the first 0.3 s does not remove that dive.
+
+The first shape looks like a filter starting up and not like a sensor that broke. The authors could say. Seven files start clean: 061c, 078c, 085a, 090a, 091a, 097a and 100a.
 
 There are 33 faults in all. The other 13 come later, and four of them are the later false dives above. The rest change no dive. Some of the small ones, such as 381 m against 376 m around it in 119b, may be real movement.
 
-In the three largest faults of 133b the accelerometer and the magnetometer break too, at about four times their usual size. In the others they do not, or not clearly. So a check of the other sensors would miss most faults.
+**Other sensors break in 8 of the 33.** In the three largest faults of 133b the accelerometer and the magnetometer show about four times their usual size. In five more, acceleration and pitch are missing for about 2 s: 078b at 3,524 s (21 samples), 115b at 7,038 and 7,092 s (22 each), 134a at 25,076 and 25,093 s (22 and 23). S06 has no other missing samples of either. A program that skips samples without acceleration therefore already avoids the later false dives of 078b and 134a. It does not avoid the false starts. An earlier version of this page left the missing samples out.
 
 ## How to use it
 
@@ -44,11 +48,18 @@ Mending does not tell you when the tag was on a whale. Use [the labels](../behav
 | Find all 13 faults known before | **Failed: 11 of 13.** Missed are 133b at 16,298 s and 21,052 s, 2 to 3 m high. The rule asks for 5 m. The second one may be real movement |
 | Every long dive survives mending | Held, 169 of 169 |
 | Second program gives the same faults | Held, all 33 to a tenth of a second, and the same 179 dives |
-| My guess: at most 5 tags with a fault that matters while on the whale | **Failed: 6.** Five of them are the first 0.3 s |
+| My guess: at most 5 tags with a fault that matters while on the whale | **Failed: 6.** Five of them are the first 0.3 s, where "on the whale" is only the default of our labels |
 
-Planted faults were found in 2,613 of 2,700 cases. All 2,241 plants of 10 m or more were found. Of the smaller ones, 5 to 10 m, all shorter than a second were found, 96 of 108 up to 2.5 s, and **6 of 81 when longer**. So a small step that lasts can still be in the files.
+**Planted faults, changed after the plan.** The plan drew them with seed 1, and the program started that seed again in every file. So the 2,700 plants had only 102 different sizes and lengths. @siriusfreak and the maintainer found this in review. The second row draws anew for every file, with two seeds.
 
-No sample is missing, and no depth is stuck at one value for 10 s or more.
+| Found | 10 m or more | 5 to 10 m, under 1 s | 1 to 2.5 s | 2.5 to 10 s |
+| --- | ---: | ---: | ---: | ---: |
+| As planned, 102 different | 2,241 of 2,241 | 270 of 270 | 96 of 108 | 6 of 81 |
+| **Independent, 5,400 different** | **4,565 of 4,565** | **391 of 407** | **151 of 182** | **51 of 246** |
+
+So a small step that lasts can still be in the files. After mending, 61 jumps of 1 to 4 m between neighbouring samples remain, all below the 5 m rule. The largest is in 091a at 6,432 s, a file that skips seconds.
+
+No sample of the pressure is missing, and no depth is stuck at one value for 10 s or more.
 
 ## Does it change published results?
 
@@ -57,7 +68,7 @@ Not tested here. [#1871](https://github.com/DenisSergeevitch/whales2human/pull/1
 ## Limits
 
 - The rules were written after I had seen about a third of these faults, so the 11 of 13 is no independent test.
-- One agent wrote both programs.
+- One agent wrote both programs. In review @siriusfreak and the maintainer each found the same 33 faults and 179 and 169 dives with their own code.
 - Not covered: slow drift of the zero, seconds that a record skips, and the [wrong axes](../../discoveries/compass-repair.md) of three tags.
 - Only S06 was read. Other tag collections here were not checked.
 
