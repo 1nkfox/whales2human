@@ -1,4 +1,4 @@
-# T-NNNN · Which printed verdicts depend on the random start?
+# T-2442 · Which printed verdicts depend on the random start?
 
 **Very few.** 193 commands of the guide ran here with the published random start. 95 of them, from 76 programs, print a verdict and depend on random draws. With up to 20 other starts, 91 keep every verdict word. The other four belong to three pages. **One verdict that a page states is luck, and its author had already said so:** [W01 prefix order](../../theories/current/w01-prefix-rise.md) by @SeiOkami. No page has to change.
 
