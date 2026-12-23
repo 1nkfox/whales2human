@@ -496,19 +496,12 @@ Needs numpy 2.3.5, scipy 1.16.3 and numba 0.68.1. `DEV` and `HELD` are folders o
 tables of the list into `DEV/raw` and the other 1,443 into `HELD/raw`, from `data/BLED` of
 [S470O](../SOURCES.md#s470o-monterey-catalogue) at commit `3b83f194`. The program stops if one is missing or differs.
 
-The [SHA-256, bytes and path](monterey-tables.sha256) of all 2,640 tables are in one list: the 1,443 later ones first (2.8 GB), then
-the 1,197 of development (3.2 GB). These lines download the later ones and check every file. They print 1443 only if all are there and
-unchanged. For development use `later=0` and `DEV/raw`.
+To download and check the tables against their [SHA-256](monterey-tables.sha256) (later ones 2.8 GB, development 3.2 GB):
 
 ```sh
-L=$PWD/experiments/monterey-tables.sha256; mkdir -p "HELD/raw"; cd "HELD/raw"
-U=https://raw.githubusercontent.com/woestreich/cachalot_seasonal/3b83f194c4cbd3851865e5a922436273975a0b54
-awk -v later=1 -v u="$U" '!/^#/ {n = $3; sub(".*/", "", n); if ((substr(n, 6, 8) > 20181210) == later) {
-  print $1 "  " n > "want"; print "url = " u "/" $3 "\noutput = " n}}' "$L" > get
-curl -sS --fail --fail-early --retry 4 --parallel --parallel-max 6 -K get && sha256sum -c --quiet want && wc -l < want
+bash experiments/monterey_tables.sh development DEV/raw
+bash experiments/monterey_tables.sh later HELD/raw
 ```
-
-Then, from the repository root:
 
 ```sh
 python3 -s experiments/monterey_pace.py test DEV
