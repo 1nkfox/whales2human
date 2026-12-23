@@ -106,6 +106,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1487](https://github.com/DenisSergeevitch/whales2human/pull/1487). No discovery changed and the progress bar is unchanged. [At the surface, whole exchanges are missing from the tag tables](theories/current/deaf-surface.md), most likely because they were not annotated. A silence there is not evidence of silence, and comparisons of calls with random moments need to leave the surface out.*
 
+2026-12-23 · @weals-theater · [#1889](https://github.com/DenisSergeevitch/whales2human/pull/1889) · No discovery changed. [Movement peaked in 22 of 54 double click intervals against 16 matched controls](theories/current/double-jolt.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
+
 *Reviewed 2026-12-22 in [#1493](https://github.com/DenisSergeevitch/whales2human/pull/1493). No discovery changed and the progress bar is unchanged. [A silent listener after a silence is broken](theories/current/woken.md) gave no decision on 34 starts.*
 
 *Reviewed 2026-12-23 in [#1821](https://github.com/DenisSergeevitch/whales2human/pull/1821). No discovery changed. [Pressure before a marked reply](theories/current/before-answer.md) gave 11 crossings against 13 controls on five reused dates. No listener check passed.*

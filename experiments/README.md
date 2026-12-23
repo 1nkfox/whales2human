@@ -1255,6 +1255,18 @@ mark, and a difference of -0.254594612 in equal-date absolute log error
 (halfway return minus immediate return). The independent check agrees
 on all 24,237 row decisions and 90 errors per model.
 
+## T-1889 · Is movement unusually rough at the missing beat in a search train?
+
+[Result and input versions](../theories/current/double-jolt.md) · [Plan](double-jolt/plan.md) · [Analysis](double-jolt/run.py) · [Check](double-jolt/check.py)
+
+Movement peaked in 22 of 54 doubles versus 16 controls. The excess was 26.1 points with equal groups and 11.1 points with equal pairs, but the largest date went the other way. Use the external paths in the report.
+
+```sh
+python3 -IB experiments/double-jolt/run.py "$D"
+python3 -IB experiments/double-jolt/check.py "$D"
+python3 -IB experiments/double-jolt/extra.py "$D"
+```
+
 ## W01 ninth-click prefix order
 
 [Plan](w01-prefix-rise-plan.md) · [Result](../theories/current/w01-prefix-rise.md).
