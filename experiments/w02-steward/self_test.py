@@ -822,19 +822,31 @@ def main():
           (len(res["events"]), info["pairs with trips and no common clock"], info[R.LOOSE], res["links"]["linked trip pairs"],
            len(res["once"])), (35, 0, 0, 14, 21))
 
-    sh = rewrite(syn, work / "synthetic-shallow")  # plan amendment 7: a tag that never goes deeper than 10 m (E = 0)
+    # plan amendment 7: a tag that never goes deeper than 10 m (E = 0), on the date of t1 and t2, with one wearer coda
+    sh = rewrite(syn, work / "synthetic-shallow")
     with open(sh / "tags.csv", "a", newline="") as fh:
-        csv.writer(fh).writerow(["t7", "2019-06-20", "depth/t7.csv", "5.0", "0", "", ""])
+        csv.writer(fh).writerow(["t7", "2019-06-01", "depth/t7.csv", "5.0", "0", "", ""])
     (sh / "depth" / "t7.csv").write_text("depth_m\n" + "2.0\n" * 3000)
     with open(sh / "codas.csv", "a", newline="") as fh:
         csv.writer(fh).writerow(["t7", "c-shallow", "1", "100.0", "0.1 0.1 0.1 0.1", "5"])
     outs = [run_cli(mode, str(sh)) for mode in ("--inventory", "--score")]
-    key = lambda r: sorted((e["tag"], e["row"], e["fast"], e["descending"], e["away"]) for e in r["events"])
-    res = R.run(sh)
-    check("a tag never deeper than 10 m beside the synthetic tags: both runs exit 0 without a traceback, it gives no "
-          "trip, the other tags' trips are unchanged (amendment 7, regression pin)",
+    base, res = R.run(syn), R.run(sh)
+    every = lambda r: sorted((e["tag"], e["row"], e["fast"], e["descending"], e["away"]) for e in r["trips"])
+    bi, si = base["clock"]["info"], res["clock"]["info"]
+    check("a tag never deeper than 10 m on the date of t1 and t2: both runs exit 0 without a traceback; it gives no trip; "
+          "every trip with its outcome, the excluded rows and the counts with shared descents counted once are unchanged; "
+          "the clock counts differ only by its 2 more same-date tag pairs (amendment 7, regression pin)",
           (all(cd == 0 and "Traceback" not in o for cd, o in outs), sum(e["tag"] == "t7" for e in res["trips"]),
-           key(res) == key(R.run(syn))), (True, 0, True))
+           every(res) == every(base), res["excluded"] == base["excluded"],
+           (len(res["once"]), len(res["once_scored"])) == (len(base["once"]), len(base["once_scored"])),
+           {k: si[k] - bi[k] for k in set(si) | set(bi) if si[k] != bi[k]}),
+          (True, 0, True, True, True, {"same-date tag pairs": 2}))
+    ok = rewrite(syn, work / "synthetic-fs011", lambda r: dict(r, fs_hz="0.11") if r["tag"] == "t3" else r)
+    outs = [run_cli(mode, str(ok)) for mode in ("--inventory", "--score")]
+    check("fs_hz 0.11, just above the 0.1 Hz bound: read as 0.11, and both runs exit 0 without a traceback "
+          "(amendment 7, regression pin)",
+          ([m["fs"] for m in R.read_inputs(ok)[0] if m["tag"] == "t3"], [cd == 0 and "Traceback" not in o for cd, o in outs]),
+          ([0.11], [True, True]))
 
     print("\n== bad inputs: a message, no traceback, no path")
     bad = rewrite(syn, work / "synthetic-bad", lambda r: dict(r, depth_file="depth/none.csv") if r["tag"] == "t3" else r)
@@ -852,7 +864,19 @@ def main():
              "depth file of tags.csv line 4: a depth record has no finite sample after its first"),
             ("fs_hz 0.05, where a 5 s visit holds no sample (amendment 7, regression pin)",
              rewrite(syn, work / "synthetic-slow", lambda r: dict(r, fs_hz="0.05") if r["tag"] == "t3" else r),
-             "tags.csv line 4: fs_hz must be above 0.1")):
+             "tags.csv line 4: fs_hz must be above 0.1"),
+            ("fs_hz exactly 0.1, where round(5 * 0.1) = 0 (amendment 7, regression pin)",
+             rewrite(syn, work / "synthetic-slow01", lambda r: dict(r, fs_hz="0.1") if r["tag"] == "t3" else r),
+             "tags.csv line 4: fs_hz must be above 0.1"),
+            ("release_s inf (amendment 7, regression pin)",
+             rewrite(syn, work / "synthetic-rel-inf", lambda r: dict(r, release_s="inf") if r["tag"] == "t3" else r),
+             "tags.csv line 4: release_s must be finite"),
+            ("t0_s inf (amendment 7, regression pin)",
+             rewrite(syn, work / "synthetic-t0-inf", lambda r: dict(r, t0_s="inf") if r["tag"] == "t3" else r),
+             "tags.csv line 4: t0_s must be finite"),
+            ("clock_offset_s -inf (amendment 7, regression pin)",
+             rewrite(syn, work / "synthetic-off-inf", lambda r: dict(r, clock_offset_s="-inf") if r["tag"] == "t1" else r),
+             "tags.csv line 2: clock_offset_s must be finite")):
         code, out = run_cli("--inventory", str(folder))
         check(f"{label}: refused with a message", (code != 0, want in out, "Traceback" in out, str(work) in out),
               (True, True, False, False))

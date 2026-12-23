@@ -1,9 +1,10 @@
 """W02 held test for data holders: the frozen W02 rule, run privately on unreleased tags.
 
-Plan: experiments/w02-steward/plan.md, with amendments 1 to 5. The rule is
+Plan: experiments/w02-steward/plan.md, with amendments 1 to 7. The rule is
 experiments/w02-later-plan.md as implemented by experiments/w02_later.py at the #876 merge
-(26405685). The selection and scoring functions below are copied from that file; the plan
-lists every difference (amendments 2 to 4).
+(26405685). The selection and scoring functions below are copied from that file. The plan
+lists where they differ from it: "Which rule is frozen", amendment 2 (items 3, 4 and 9),
+amendment 4 (item 4) and amendment 7.
 
     python3 -I w02_steward.py --inventory INPUT_DIR   # outcome-blind trip counts, run as often as needed
     python3 -I w02_steward.py --score INPUT_DIR       # once: aggregate counts and the verdict
@@ -123,6 +124,9 @@ def read_inputs(folder):
         t0 = 0.0 if math.isnan(t0) else t0
         rel = num(r.get("release_s") or "", f"tags.csv line {k} release_s")
         off = num(r.get("clock_offset_s") or "", f"tags.csv line {k} clock_offset_s")
+        for name, x in (("t0_s", t0), ("release_s", rel), ("clock_offset_s", off)):  # plan amendment 7
+            if math.isinf(x):
+                raise SystemExit(f"tags.csv line {k}: {name} must be finite")
         if not math.isnan(rel) and rel - t0 < 60:
             raise SystemExit(f"tags.csv line {k}: release_s must be at least 60 s after t0_s")
         if not r["depth_file"].strip():
