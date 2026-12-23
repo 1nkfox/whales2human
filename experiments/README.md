@@ -3588,6 +3588,10 @@ Expect **23,728/93,980** birth credits (.25248), **1,610/2,050** (.78537) with b
 
 Replay [the F01 local-delay audit](../theories/failed/s09-travel-bound.md) with `python3 -I experiments/s09_travel_bound.py`. The only input is [#68's committed derived report](../theories/failed/s09-arrival-order.md), verified by Git blob. The all-buoy travel floors at 10 ms per local lag are 358.335 ms for selected pooled marks, 358.505 ms for their element intervals, 357.919 ms for the earlier reversal and 357.900 ms when pairing the selected N with the next E. A travel floor for a pair requires the same two pulses at each buoy. The 16 post hoc choices of original or next E at each buoy give numerical half-spreads of 146.465–696.695 ms at 10 ms error.
 
+## Four-buoy lag consistency
+
+Run [the F01 ordinal audit](../theories/failed/s09-lag-consistency.md) with `python3 -I experiments/s09_lag_consistency.py`. It reads only [the committed #68 report](../theories/failed/s09-arrival-order.md), checks the Git blob through the #1462 reader, and prints all 16 assignments plus the leave-one-buoy checks. Expect 0/14 mixed fits and two uniform fits with 0.492 and 0.046 ms residuals.
+
 ## Four-buoy arrival order
 
 [F01 · December 29](../theories/failed/s09-arrival-order.md) asks whether two particular marks could represent a cue and an acoustic response. Read the [selection history](s09-order-reversal-plan.md) before interpreting the checks. The [replay](s09_order_reversal.py) uses Python 3.11+ with NumPy and SciPy. We tested Python 3.12.10, NumPy 2.5.5 and SciPy 1.18.1. Run the synthetic test without recordings.
@@ -3894,6 +3898,22 @@ and −1.069429°, and prints `young rotation tail 13 / 20`.
 ## T02 · Which ending sounds closer?
 
 [Plan](audible-returns/plan.md) · [Replay and results](../theories/failed/audible-returns.md#replay). Expect 32/66 and 29/52 vs recency 30 and 24. Two alternative segmentations, level and role controls, separate reconstruction.
+
+## Recipient depth trend
+
+[T-49 follow-up](../theories/failed/recipient-depth-trend.md) ·
+[frozen plan](recipient-depth-trend-plan.md) · [script](recipient-depth-trend.py).
+Use the pinned dialogue, S19A and six S06 files listed in the plan. With
+NumPy and SciPy, run from the repository root.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -I experiments/recipient-depth-trend.py DATA --details
+```
+
+Expect 53 openings and equal-date errors .322412049 m using only the
+recipient's prior depth trend and .332287538 m after blending in the
+other tag's prior trend. The detail lines list the source row IDs,
+signed changes and predictions, including every loss.
 
 ## Vertical gap
 
@@ -17021,6 +17041,25 @@ Expect RETIRE. Of 1,121 paired windows, 510 had one marked tag.
 Side loss was .443092 with the update vs .434510 for own history.
 The checker compares all 8,968 probabilities. The audit finds 263
 transitions shared by the before and after comparisons.
+
+## T01 Recipient-state gate
+
+[Result](../theories/failed/buzz-recipient-gate.md) · [Frozen plan](buzz-recipient-gate/plan.md)
+
+Use Python with NumPy, SciPy, pandas and rdata. Put the pinned
+[S148M](../SOURCES.md#s148m-norwegian-minute-records) and
+[S160W](../SOURCES.md#s160w-norway-2019-paired-tags) files in one private directory.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 -IB experiments/buzz-recipient-gate/score.py "$DATA" --rows "$DATA/gate-rows.csv"
+```
+
+The reader checks both digests. Expect 2,871 common targets and the
+equal-deployment log losses .474250 (B-only), .480751 (joint), .479170
+(uniform), .479543 (active only), and .480378 (quiet only). The row
+file includes decision locators and all errors. An independent scalar
+recount checked archive row times, start flags, states and losses.
+The first plan's edit corrected only the grammar of the #1208 reference.
 
 ## T-1230 Running feeding history
 
