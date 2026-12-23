@@ -50,13 +50,25 @@ Looked at after the score, on the older tags only (`when.py`). The table of the 
 
 So it looks more like the way they search than the way they strike.
 
+## They bend toward the belly
+
+Looked at after the score, on the older tags only (`turns.py`). While a killer whale lies on its right side, its path bends to the left, seen from above. That is toward its belly.
+
+| Mean turn below 30 m, plus is to the right | Killer whales | Sperm whales, the same program, below 100 m |
+| --- | ---: | ---: |
+| **On the right side,** belly to the left | **−4.1 degrees a second, left on 16 of 16 tags** | −0.0, left on 12 of 23 |
+| **On the left side,** belly to the right | +3.5, right on 13 of 16 (p = .0002) | +0.1, right on 14 of 23 |
+| Upright | −0.1, right on 9 of 22 | −0.1, right on 10 of 23 |
+
+From the heading in the files, over single spells of 10 s or more, the right side gives −4.3 on 15 of 15 tags. The left side gives only +0.5 there (7 of 10 tags, p = .20), so that half is less sure. At 4 degrees a second a full circle takes a minute and a half. **So deep hunting killer whales tend to curve to the left, belly inward.** Sperm whales show nothing of the kind, so the program does not make it.
+
 ## What it may mean
 
 - **It goes with deep hunting.** The bottom is below, the light above. On its right side a whale has the left eye up and the right one down, and turns its jaw and its sound beam by a quarter. Which of these matters, the records cannot tell.
 - **Not all toothed whales do it.** Sperm whales off Dominica are on a side for 45% of the time below 400 m, and as often on the left as on the right (49%, 23 tags).
 - The difference between Southern and Northern Residents of #1850 is about how they roll over, not about how they lie. Here both go right.
 
-**Next decisive test.** Killer whales that eat seals or herring, or live elsewhere. Frozen: the same measure below 30 m, at least 8 whales, one-sided p < .05 for the right. If it fails there, it belongs to salmon hunting in this sea and not to the species. And the authors can settle the sign with one look at a video.
+**Next decisive tests.** The turn toward the belly on tags that were not used here: left on the right side, one-sided p < .05 over whales. And killer whales that eat seals or herring, or live elsewhere. Frozen: the same measure below 30 m, at least 8 whales, one-sided p < .05 for the right. If it fails there, it belongs to salmon hunting in this sea and not to the species. And the authors can settle the sign with one look at a video.
 
 ## Limits
 
