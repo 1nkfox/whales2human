@@ -78,7 +78,18 @@ The imbalance starts before linkage. Of 334 positive-gap wearer rows only 14 wer
 The remaining cases have no qualifying depth run. One excursion cannot
 establish coverage across dives. Omitting either scored date leaves the
 other's row. All 4/4 date sign flips met or exceeded the observed gain.
-Repeated whales may link dates. One call carries half the weight.
+The [independent recount](https://github.com/DenisSergeevitch/whales2human/pull/2017#pullrequestreview-6477723113)
+traces all 30 cases to FORK in the S19A wearer records. On March 31,
+PINCHY wore A and FORK wore B in all 29 cases. On March 19, FORK wore
+A and TWEAK wore B. That single call carries half the weight. All 30
+calls were 1+1+3, so neither the dates nor the call types provide an
+independent check. The recount also found lower error after removing
+A's turn from the baseline (6.975°). That comparison is exploratory.
+
+The frozen plan records counts by click number. It does not establish
+when the split by ending was first seen. The scorer requires the
+−10 s heading block on both tags. The recount found the same cases
+when omitting that requirement for A.
 
 Always doubling A and rotating the flags both reproduce the cue exactly.
 Predicting B's preceding change gave −0.645° gain. In S19A lines
@@ -88,7 +99,9 @@ Extra copying worsened error by 0.54°. On 2030 → 2315 both were already
 turning negative before the marks and copying helped by 1.77°.
 
 Moving sensor endpoints −5 or +5 ticks retained identical cases but
-reversed 8 and 2 individual gain signs, respectively. Gains were −0.629°
+reversed 8 and 2 individual gain signs, respectively. At −5 ticks the
+baseline error reached 14.597°. At +5 ticks the cue won 14 times and
+lost 16 times. Gains were −0.629°
 and −0.401°. Tightening both clock residuals to 0.1 s changed no cases or
 errors. The replay lists all errors, reversals and pre-call turns.
 Truncating each sensor stream at its forecast endpoint preserved every
@@ -102,5 +115,8 @@ paths, missed peaks, echoes, masking, clock drift and sensor delays remain
 unverified. Neither hearing nor causal order can be assigned. For a new
 test, first count both endings by direction on independent encounters
 with continuous paired audio, verified callers, bounded local arrivals
-and synchronized heading and depth across multiple dives. Require both
-classes and usable prior motion before interpreting any score.
+and synchronized heading and depth across multiple dives. Apply the frozen support rule again.
+Require at least 20 scored cases, five of each class on each of two
+dates and quick calls in at least two assigned runs. With less support,
+the comparison remains open. With support, retire the rule if gain is
+nonpositive or it fails to beat always doubling.

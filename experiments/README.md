@@ -20,6 +20,8 @@ See the [full-turn replay](../theories/current/tempo-loop.md#coverage-and-replay
 · [Archive inventory](paired-bearing-archive.md). Use the [paired swing](#paired-swing)
 instructions for the S19A CSV and only the six S06 v2 files
 `sw15_<tag>prh10.mat` for 078a/c, 090a/b and 091a/b flat in external D.
+Use one CSV directly in D. The S19A/ prefix in `inputs.sha256` and
+S14/ in `recipient-pace.sha256` refer to the same filename and digest.
 The scorer verifies both manifests. Tested with Python 3.12.15,
 NumPy 2.5.5 and SciPy 1.18.1. No manual matching.
 

@@ -6448,6 +6448,8 @@ extracted time series are redistributed.
 
 ## S2017A Dominica inventory
 
+DataCite releases its [metadata under CC0](https://support.datacite.org/docs/harvesting-datacite-doi-metadata). The underlying datasets retain their own terms.
+
 [Paired bearing archive screen](experiments/paired-bearing-archive.md), 23 December 2026. DataCite search and public file metadata only. Checked Elsevier's [S06](#s06-depth-and-posture) v2 catalogue, [S19A](#s19a-retagged-deployment) at aab40e2 and [S590Z](#s590z-dominica-feeding-buzzes) at 8ae26d8. See [S987A](#s987a-dominica-bearings-and-fluke-positions), [S1645B](#s1645b-dominica-sighting-records), [S300V](#s300v-what-can-be-verified) and [S07](#s07-wham-clips) for study credits and terms. No new audio or source rows redistributed.
 
 ## S987A Dominica bearings and fluke positions
