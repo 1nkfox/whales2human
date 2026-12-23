@@ -361,6 +361,10 @@ python3 -I experiments/turns_long_check.py "$D" "$D/long.txt"
 Keep detailed output outside Git. Expect 120 long marks, 1,996 primary
 histories, S19A exact starts 892, 2174, 2461 and S01 starts 2208, 2496.
 
+## T02 · Pace after pauses
+
+[Plan](pace-reset/plan.md) · [Replay and report](../theories/current/pace-reset.md#replay). Expect 298 reset, 222 memory and 279 jump cases.
+
 ## Turns and rhythm
 
 [Episode 5 report](../theories/current/turns-rhythm.md) ·
