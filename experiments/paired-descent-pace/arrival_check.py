@@ -13,7 +13,7 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import movement as m
 import score as s
-from arrival import assess
+from arrival import assess, event_order
 
 U = s.SEC
 CONTROL = ("sw19_248a", "sw19_248b")
@@ -104,7 +104,7 @@ def query(a, b, f, history, delta):
 
 
 def relative(dt):
-    return "before" if dt < -20000 else "after" if dt > 20000 else "touch"
+    return event_order((dt - 20000, dt + 20000), (0, 0))
 
 
 def inspect(a, b, f, start, starts, history):

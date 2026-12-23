@@ -6,11 +6,17 @@ neither assign a caller nor infer a direct path from arrival order.
 
 from collections import Counter
 from dataclasses import dataclass
-from math import inf, isfinite
+from math import inf, isfinite, ulp
 
 import numpy as np
 
-ROUNDING = 1e-10  # seconds, for inclusive waveform comparisons. See arrival-plan.md.
+ROUNDING = 1e-10  # seconds, for inclusive comparisons. See arrival-plan.md.
+
+
+def allowance(error, ppm, a, b, origin):
+    # Treat a last-bit disagreement at a closed endpoint as uncertainty.
+    padding = max(ROUNDING, 4 * ulp(a), 4 * ulp(b), 4 * ulp(origin))
+    return error + ppm * 1e-6 * abs(b - origin) + padding
 
 
 @dataclass(frozen=True)
@@ -40,7 +46,7 @@ def assess(run, earlier=(), *, clock=(-inf, inf), cap=1.0, error=0.020, ppm=50.0
     for a, b in earlier:
         if not (isfinite(a) and isfinite(b) and a < a0 and b < b0):
             raise ValueError("Calibration must precede the train on both clocks")
-        slack = cap + error + ppm * 1e-6 * (b0 - b)
+        slack = cap + allowance(error, ppm, a, b, b0)
         lo, hi = max(lo, a - b - slack), min(hi, a - b + slack)
 
     # Intersect offsets, not independently chosen delays for different pulses.
@@ -52,7 +58,7 @@ def assess(run, earlier=(), *, clock=(-inf, inf), cap=1.0, error=0.020, ppm=50.0
             raise ValueError("Need ordered finite times and nonnegative path minima")
         prev_a, prev_b = a, b
         d = b - a
-        r = error + ppm * 1e-6 * (b - b0)
+        r = allowance(error, ppm, a, b, b0)
         low, high = min(low, d + lo - r), max(high, d + hi + r)
         for name, start, end in (("A", minimum, cap), ("B", -cap, -minimum)):
             left, right = bounds[name]
@@ -113,3 +119,48 @@ def corroborate(hits, prior, spacing, *, tolerance=0.002, veto=True):
         for name, t, flag in hits
         if any(c == name and not bad and abs(t - p - spacing) <= 2 * tolerance + ROUNDING for c, p, bad in prior)
     ]
+
+
+def event_order(cue, action):
+    """Compare inclusive intervals on the receiver clock, after timing allowances."""
+    a, b = cue
+    c, d = action
+    if not all(map(isfinite, (a, b, c, d))) or a > b or c > d:
+        raise ValueError("Supply ordered finite arrival and action intervals")
+    return "before" if b < c else "after" if a > d else "touch"
+
+
+def main():
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "file", type=Path, help="JSON with run, optional clock, earlier, cap, error, ppm and event bounds"
+    )
+    args = parser.parse_args()
+    try:
+        inputs = json.loads(args.file.read_text(encoding="utf-8-sig"))
+        if not isinstance(inputs, dict):
+            raise TypeError("Expected a JSON object")
+        if "arrival_at_B" in inputs or "action_at_B" in inputs:
+            relation = event_order(inputs.pop("arrival_at_B"), inputs.pop("action_at_B"))
+        else:
+            relation = None
+        fit = assess(**inputs)
+    except (OSError, TypeError, ValueError, KeyError, OverflowError) as exc:
+        parser.error(str(exc))
+    print("First recorder", {"?": "unresolved", "conflict": "inconsistent calibration"}.get(fit.first, fit.first))
+    if fit.first != "conflict":
+        print("B minus A delay bounds (s)", tuple(round(x, 9) for x in fit.delay))
+        print("Possible direct paths from", ", ".join(fit.offsets) or "neither")
+        for tag, bounds in fit.offsets.items():
+            print(f"Offsets to add to B if {tag} emitted (s)", tuple(round(x, 9) for x in bounds))
+    if relation is not None:
+        print("Supplied arrival interval relative to action", "uncertain" if relation == "touch" else relation)
+    print("Conditional timing only. Source and hearing unverified.")
+
+
+if __name__ == "__main__":
+    main()
