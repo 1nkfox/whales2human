@@ -1,6 +1,6 @@
 # T02 · Did an opening speedup come before the final gap?
 
-**Inconclusive for a stretched ending.** Among 175 retained overlaps, five callers had a stretched final gap and five wearers shortened their second gap. No overlap met both conditions. A reviewer-only post hoc length check found that the five stretched callers (rows 52, 129, 2298, 3310 and 3906) had 18–24 clicks, while all 170 unstretched callers had 4–9; the maximum length ratio was 1.48. This length confound means the next test needs comparable call lengths. Five speedups among 170 unstretched cases implies about 0.15 expected among five, or roughly 680 cases for 20 expected speedups. All five speedups followed five-click callers, with a shortened final-gap ratio of .43–.74. Among the five shortened openings after unstretched callers, four finished more than 10 ms before the caller's last mark. Only three finished before the penultimate mark. The difference matters because the fourth could already have followed time spent waiting inside the final gap.
+**Inconclusive for a stretched ending.** Among 175 retained overlaps, five callers had a stretched final gap and five wearers shortened their second gap. No overlap met both conditions. Among the five shortened openings after unstretched callers, four finished more than 10 ms before the caller's last mark. Only three finished before the penultimate mark. The difference matters because the fourth could already have followed time spent waiting inside the final gap.
 
 @SeiOkami with OpenAI Codex · [#1738](https://github.com/DenisSergeevitch/whales2human/pull/1738) · [Frozen plan](plan.md) · [Shared rhythm](../../theories/current/shared-rhythm.md)
 
@@ -12,6 +12,18 @@ A is the earlier nonfocal coda and B is the focal coda that starts during it. Th
 | --- | ---: | ---: | ---: | ---: |
 | Stretched | 5 | 0 | 0 | 0 |
 | Unstretched | 170 | 5 | 4 | 3 |
+
+**Post hoc length check from review.** The five stretched callers
+(rows 52, 129, 2298, 3310 and 3906) had 18–24 clicks. All 170
+unstretched callers had 4–9 clicks and a final-gap ratio at most
+1.48. All five speedups followed five-click calls whose last gap
+was only 0.43–0.74 times their earlier median. These data confound
+a stretched ending with a long call.
+
+At the unstretched rate of 5/170, five stretched overlaps would yield
+about 0.15 speedups in expectation. Reaching 20 in expectation would
+take about 680 stretched overlaps at that rate. The next test needs
+both stretched and unstretched endings among calls of similar length.
 
 The lead counts were identical with 5 and 25 ms margins. The stretched case denominator for the timing comparison was **0**, below the planned minimum of 20 shortenings on three dates. The five stretched overlaps span four dates. The five shortening cases span four dates. The three strict leads span three dates. Dropping March 2, 2015, which contributes 92 of 175 retained overlaps, leaves two of three unstretched shortenings ahead of both boundaries. Dropping any date leaves zero stretched and shortening overlaps.
 
