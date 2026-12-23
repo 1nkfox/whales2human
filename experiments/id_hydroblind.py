@@ -59,11 +59,12 @@ def panel(name,n,blocks):
     print(name,n,"anchors targets candidates",len(ia),len(pairs),len(ib))
     if len(ib)<3:
         return []
-    bank = [features(b,j) for j in ib]
+    shift = 1440 if name=="background" else 0
+    bank = [features(b,j-shift) for j in ib]
     rows = []
     for i,j in pairs:
         truth = list(ib).index(j)
-        for key,d in zip(methods,distances(features(a,i),bank)):
+        for key,d in zip(methods,distances(features(a,i-shift),bank)):
             winner,gap = rank(d)
             masked,masked_gap = rank(np.delete(d,truth))
             rows.append(dict(panel=name,device=n,query=i+delta,reference=j+delta,
@@ -87,14 +88,14 @@ def metrics(rows):
 
 
 all_rows = []
-for name in ("calibration","replay","next"):
+for name in ("calibration","replay","next","background"):
     if name=="next":
         blocks = {}
         for line in (here/"id-hydroblind-hashes.txt").read_text().splitlines():
             filename,digest = line.split()
             assert sha256((root/filename).read_bytes()).hexdigest()==digest
             blocks[int(filename[3:5])] = base["read"](root/filename)
-    else:
+    elif name!="background":
         blocks = base["audio"]
     records = [r for n in offsets for r in panel(name,n,blocks)]
     if name=="calibration":
