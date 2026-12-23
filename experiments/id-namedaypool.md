@@ -68,11 +68,14 @@ are hash checked. Python 3.11.6, NumPy 2.3.5, SciPy 1.17.1 and
 SoundFile 0.13.1. Independent replay uses SoundFile, repeated
 maxima and scalar nearest-anchor checking on all 3341 peaks.
 
-```sh
-a=../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv
-s=../research-id-namefour/experiments/id-namefour-seconds.csv
-python -IB experiments/id_namedaypool_freeze.py ../inputs "$a"
-python -IB experiments/id_namedaypool.py "$a" "$s"
-python -IB experiments/id_namedaypool_check.py ../inputs "$a"
+```bash
+set -eo pipefail
+tmp=$(mktemp -d)
+curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv" -o "$tmp/anchors.csv"
+a="$tmp/anchors.csv"
+s=experiments/id-namefour-seconds.csv
+python3 -IB experiments/id_namedaypool_freeze.py ../inputs "$a"
+python3 -IB experiments/id_namedaypool.py "$a" "$s"
+python3 -IB experiments/id_namedaypool_check.py ../inputs "$a"
 git diff --exit-code -- experiments/id-namedaypool-*.csv
 ```

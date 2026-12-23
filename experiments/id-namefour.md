@@ -59,7 +59,7 @@ future test. Changing the budget or pooling across clips would
 change the question. Acoustic matching informed the anchors, and
 labels do not independently verify physical sources.
 
-## Local replay
+## Replay
 
 Sharma et al. [S01](../SOURCES.md#s01-dominica-dialogues) catalogue
 data and Paradise et al. and DSWP [S07](../SOURCES.md#s07-wham-clips)
@@ -70,9 +70,12 @@ and the S07 1–362 audio digest from [#1519](id_joint.py).
 Python 3.11.6 with NumPy 2.3.5. The check independently reconstructs
 interval unions, immediate-neighbor isolation and first reference days.
 
-```sh
-a=../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv
-python -IB experiments/id_namefour.py ../inputs "$a" | cmp - experiments/id-namefour-results.txt
-python -IB experiments/id_namefour_check.py ../inputs "$a"
+```bash
+set -eo pipefail
+tmp=$(mktemp -d)
+curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv" -o "$tmp/anchors.csv"
+a="$tmp/anchors.csv"
+python3 -IB experiments/id_namefour.py ../inputs "$a" | cmp - experiments/id-namefour-results.txt
+python3 -IB experiments/id_namefour_check.py ../inputs "$a"
 git diff --exit-code -- experiments/id-namefour-*.csv
 ```

@@ -60,5 +60,9 @@ Use Python 3.11+, NumPy 2.3.5, S07 audio 1–362, #2144 anchors and
 the local namefour table (5f9bc8a39). The script checks their SHA-256.
 
 ```bash
-python3 -IB experiments/id_nameref.py ../inputs ../research-id-sharedmarks/experiments/id-sharedmarks-anchors.csv ../research-id-namefour/experiments/id-namefour-seconds.csv
+set -eo pipefail
+tmp=$(mktemp -d)
+curl -fsSL "https://raw.githubusercontent.com/alitsvin/whales2human/5147a3601437b1c708afe6a9a44d919919b4a486/experiments/id-sharedmarks-anchors.csv" -o "$tmp/anchors.csv"
+python3 -IB experiments/id_nameref.py ../inputs "$tmp/anchors.csv" experiments/id-namefour-seconds.csv | cmp - experiments/id-nameref-results.txt
+git diff --exit-code -- experiments/id-nameref-*.csv
 ```
