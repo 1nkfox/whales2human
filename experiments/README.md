@@ -40242,6 +40242,17 @@ python3 -I experiments/check_prefix_opportunity_calibration.py "$D" "$D/coalesce
 
 Expect 83/5 issued/positives strict (inconclusive support, .053484→.053587), 645/87 coalesced (failure of positive direction/gain, .103395→.102955 vs .005 floor). Independent checker matches both gate/feature sets and probabilities within 3e-6. No source or detail files in Git.
 
+## T02 · Directed Kogia burst history
+
+[Report and pinned inputs](../theories/failed/kogia-directed-history.md#replay). Python 3.11+ with NumPy and SciPy.
+
+```sh
+python -I -X utf8 experiments/kogia-directed-history/score.py "$D"
+python -I -X utf8 experiments/kogia-directed-history/check.py "$D"
+```
+
+Expect 140 scored choices, 21 files and eight numbered blocks. Equal-file log losses are 0.75335, 0.79386 and 0.73331 for the baseline, directed and fixed sign-reversed predictions.
+
 ## T-1348 Stereo swing
 
 [Plan](stereo-swing-plan.md) · [Report](../theories/failed/stereo-swing.md) ·
