@@ -53,3 +53,12 @@ strata. Report all-date and per-date counts. Repeat chronologically
 on earlier dates only with all available names, no artificial masks,
 skipping days without two training names. Treat small or single-day
 support descriptively. No tuned thresholds or extrapolation.
+
+## Collision control before scoring
+
+Also resolve a same-name conflict between two original proposals by
+keeping only the closer track (discard both if tied), then take the
+same date-roster count as the veto by absolute distance. This removes
+an automatic advantage over an independent rule that can name both
+tracks identically. Use uniform boundary tie subsets as above. Treat
+any gain erased here as consistent with simple conflict resolution.
