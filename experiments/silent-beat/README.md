@@ -8,6 +8,9 @@ Python 3.11 or newer with NumPy, pandas and SciPy. Inputs: `clall.txt` and `List
 python3 -I experiments/silent-beat/score.py clall.txt SW17 --real     # also --planted
 python3 -I experiments/silent-beat/check.py clall.txt
 python3 -I experiments/silent-beat/grid.py clall.txt ListOfTagsUsed.txt
+python3 -I experiments/silent-beat/power.py clall.txt                 # after review: the power under the vote's own conditions
 ```
+
+`results/planted.txt` (23 December 2026) is kept as a record. It overstates the power, `results/power.txt` replaces it.
 
 Expect a mean cosine of +0.001 (error 0.012) over 3,553 pauses, and 50.2% against 50.1% in the second program.

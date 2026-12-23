@@ -1,8 +1,8 @@
 # T-1833 · Does a hunting whale keep the beat through a silence?
 
-**No. Silence stops the clock.** A sperm whale that hunts clicks like a metronome, stops for some seconds and starts again. If the clock ran on, the first click after the pause would fall on the old beat. Over 3,553 pauses of 147 tags it falls anywhere: the mean cosine of its place on the beat is +0.001 (error 0.012), where 0 is chance and about 0.27 would be a beat kept as well as in unbroken clicking.
+**No kept beat is found, and only a beat that is kept nearly always is excluded.** A sperm whale that hunts clicks like a metronome, stops for some seconds and starts again. If the clock ran on, the first click after the pause would fall on the old beat. Over 3,553 pauses of 147 tags the mean cosine of its place on the beat is +0.001 (error 0.012), where 0 is chance. But the beat wanders so much that even a clock kept in every pause would give only +0.04.
 
-2026-12-23 · planned test, negative · @boris-timofeenko · [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833) · follows [T-1767](../current/late-click.md) · [Plan](../../experiments/silent-beat/plan.md) in [795f795](https://github.com/boris-timofeenko/whales2human/commit/795f7957d2d35c85dd5a86888f20a350b399bd48), before the phase of any click after a pause was looked at · [Output](../../experiments/silent-beat/results/)
+2026-12-23 · planned test, no kept beat found, little excluded · @boris-timofeenko · [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833) · follows [T-1767](../current/late-click.md) · [Plan](../../experiments/silent-beat/plan.md) in [795f795](https://github.com/boris-timofeenko/whales2human/commit/795f7957d2d35c85dd5a86888f20a350b399bd48), before the phase of any click after a pause was looked at · [Output](../../experiments/silent-beat/results/)
 
 ## Why ask
 
@@ -37,21 +37,28 @@ A second program with a line through seven clicks finds 50.2% of the first click
   All of it sits in the shortest pauses, where two missed clicks are enough. A whale that skips two clicks on purpose would look the same, and we cannot tell. From 3.5 gaps on nothing is left.
 - **Any fixed place on the beat,** say always half a beat off. The mean has a length of 0.009, whales turned at random give 0.015 (p = .78).
 
-## What this excludes
+## What this excludes, corrected after review
 
-If the whale kept its beat in one pause of five, the test would have found it in 99% of made-up sets, in one of ten in 47%. By the plan the answer is "does not": the upper end of the interval, +0.025, stands for about a tenth of the pauses.
+The first version said that silence stops the clock, and that a beat kept in more than a tenth of the pauses was excluded. **That was far too strong.** Our made-up sets and the benchmark of 0.27 drew the kept beat from all unbroken clicking. The vote uses only pauses after a late click. When the clicking goes on after such a click, the old beat foretells much less (`power.py`): a mean cosine of .21 three gaps on, .09 five gaps on, .01 ten gaps on. @DenisSergeevitch found this.
 
-The beat itself wanders. Three gaps on, without any pause, the next click still has a mean cosine of .48, ten gaps on .08. So a clock that runs on in silence but wanders more than in sound could hide.
+| Beat kept in | Found in made-up sets, first version | Drawn under the vote's own conditions |
+| --- | ---: | ---: |
+| 20% of pauses | 99% | 6% |
+| 50% | 100% | 38% |
+| every pause | | 91% |
+
+The upper end of the interval, +0.025, is 66% of what a beat kept always would give. So a clock that runs on through half of the pauses could be there unseen. By the letter of the plan the answer was "does not". With the right benchmark it is **not shown, and little is excluded.**
 
 ## What it may mean
 
-Each run of hunting clicks sets a beat of its own. That fits a whale that times each click by what it hears back and not by an inner drum. It does not prove it.
+Little beyond the method. Clicks after a silence of more than five gaps cannot tell about an inner clock in this way, for the beat has lost itself by then even in sound. Only short pauses could, and there missed clicks stand in the way.
 
 **Next decisive test.** The same for calls of a single caller: is the start of the next call a whole number of its usual intervals after a skipped one? Frozen: mean cosine above 0.05 in at least 8 of 10 callers.
 
 ## What to preserve
 
-- Hunting clicks give no beat across a silence. Do not project one there.
+- Do not project a beat of hunting clicks across a silence. Even in sound it is lost after five to ten gaps.
+- Draw the made-up sets under the same conditions as the vote. Ours came from steadier clicking.
 - Pauses after a late last click are mostly true stops. Use them where missed clicks could fool a test, and leave out those shorter than 3.5 gaps.
 - Compare two ways to count on the same pauses. Ours moved the shortest ones in and out.
 
