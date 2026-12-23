@@ -1,0 +1,130 @@
+"""T-1616 pooled stereo level sensitivity; writes aggregate JSON only."""
+import csv, json, pathlib, sys
+import numpy as np
+import pandas as pd
+import scipy.io.wavfile
+import scipy.ndimage
+import scipy.signal
+
+table, clips, outdir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
+outdir.mkdir(parents=True, exist_ok=True)
+d = pd.read_csv(table).iloc[:218].copy()
+order = d.assign(line=np.arange(218), part=d.REC.map({r:i for i,r in enumerate(d.REC.unique())})).sort_values(["part","Whale","line"]).line.to_numpy()
+nums = dict(zip(order, [c for c in range(1204,1423) if c != 1390]))
+trains = [t + np.r_[0, np.cumsum(g[g>0])] for t,g in zip(d.TsTo.to_numpy(), d[[f"ICI{k}" for k in range(1,41)]].fillna(0).to_numpy())]
+all_clicks=np.concatenate(trains)
+
+def filt(x, fs):
+    return scipy.signal.sosfiltfilt(scipy.signal.butter(4,(2000,20000),"bandpass",fs=fs,output="sos"), x, axis=0)
+def anchor(y, train, fs, pooled):
+    env=np.log10(np.abs(y).max(1)+1e-6)
+    loud=scipy.ndimage.maximum_filter1d(env,int(.002*fs))
+    at=np.round((train-train[0])*fs).astype(int)
+    tries=np.arange(int(.490*fs),int(.510*fs))
+    fit=np.mean([loud[np.minimum(k+tries,len(y)-1)] for k in at],0)
+    return train[0]-int(tries[np.argmax(fit)])/fs
+def lev(raw,y,fs,clicks,others):
+    v=[]; tail=[]; sat=[]; rail=[]; tsat=[]; trail=[]; kept=0
+    for t in clicks:
+        if len(others) and np.abs(others-t).min()<.020: continue
+        i=int(t*fs); a=max(i-int(.003*fs),0); b=min(i+int(.003*fs),len(y))
+        if b-a<int(.004*fs): continue
+        top=a+int(np.argmax(np.abs(y[a:b]).max(1)))
+        s=max(top-int(.001*fs),0); e=min(top+int(.004*fs),len(y))
+        rawseg=raw[s:e]; v.append(10*np.log10((y[s:e]**2).mean()+1e-12))
+        sat.append(bool((np.abs(rawseg)>=.999).any())); rail.append(bool(((np.rint(rawseg*32768)==32767)|(np.rint(rawseg*32768)==-32768)).any()))
+        s2=top+int(.005*fs); e2=min(top+int(.014*fs),len(y))
+        if e2>s2 and e2-s2>int(.005*fs):
+            rawseg=raw[s2:e2]; tail.append(10*np.log10((y[s2:e2]**2).mean()+1e-12)); tsat.append(bool((np.abs(rawseg)>=.999).any())); trail.append(bool(((np.rint(rawseg*32768)==32767)|(np.rint(rawseg*32768)==-32768)).any()))
+        else: tail.append(np.nan); tsat.append(False); trail.append(False)
+        kept+=1
+    if kept<2:return (np.nan,np.nan,np.nan,np.nan,0,0,0,0)
+    pv=np.asarray(v); tv=np.asarray(tail); pv[np.asarray(sat)]=np.inf; tv[np.asarray(tsat)]=np.inf
+    return (float(np.median(pv)),float(np.nanmedian(tv)),int(sum(sat)),int(sum(rail)),int(sum(tsat)),int(sum(trail)),kept,int(sum(np.isfinite(tail))))
+
+def lev_shift(raw,y,fs,clicks,others):
+    v=[]
+    for t in clicks:
+        if len(others) and np.abs(others-t).min()<.020:continue
+        i=int(t*fs); a=max(i-int(.003*fs),0); b=min(i+int(.003*fs),len(y))
+        if b-a<int(.004*fs) or not np.isfinite(y[a:b]).all():continue
+        top=a+int(np.argmax(np.abs(y[a:b]).max(1))); s=max(top-int(.001*fs),0); e=min(top+int(.004*fs),len(y))
+        if not np.isfinite(y[s:e]).all():continue
+        s2=top+int(.005*fs); e2=min(top+int(.014*fs),len(y))
+        if e2<=s2 or e2-s2<=int(.005*fs) or not np.isfinite(y[s2:e2]).all():continue
+        v.append(10*np.log10((y[s2:e2]**2).mean()+1e-12))
+    return float(np.median(v)) if len(v)>=2 else np.nan
+
+records=[]
+for idx,tr in enumerate(trains):
+    clip=clips/f"{nums[idx]}.wav"; fs,x=scipy.io.wavfile.read(clip)
+    if fs!=120000 or x.ndim!=2 or x.shape[1]!=2 or x.dtype!=np.int16: raise ValueError(f"bad WAV header {clip.name}")
+    raw=x.astype(float)/32768; y=filt(raw,fs)
+    zero=anchor(y,tr,fs,True)
+    others=np.concatenate([q for j,q in enumerate(trains) if j!=idx])-zero
+    others=others[(others>-1)&(others<len(y)/fs+1)]
+    clicks=tr-zero
+    pooled=lev(raw,y,fs,clicks,others)
+    channels=[]
+    for ch in range(2):
+        yc=y[:,ch:ch+1]; rc=raw[:,ch:ch+1]
+        zc=anchor(yc,tr,fs,False)
+        oc=np.concatenate([q for j,q in enumerate(trains) if j!=idx])-zc
+        oc=oc[(oc>-1)&(oc<len(yc)/fs+1)]
+        channels.append(lev(rc,yc,fs,tr-zc,oc))
+    # Offset surface: shift channel 2's data on the annotation clock, without wrapping.
+    offset_rows=[]
+    for delta in range(-1200,1201,30):
+        ys=y.copy(); rs=raw.copy()
+        if delta>0: ys[:-delta,1]=y[delta:,1]; rs[:-delta,1]=raw[delta:,1]; ys[-delta:,1]=np.nan; rs[-delta:,1]=np.nan
+        elif delta<0: k=-delta; ys[k:,1]=y[:-k,1]; rs[k:,1]=raw[:-k,1]; ys[:k,1]=np.nan; rs[:k,1]=np.nan
+        # Joint windows touching the invalid edge are naturally excluded by finite-window check below.
+        # The offset arm is scored with no padding/wrap and same coda/click timestamps.
+        q=lev_shift(rs,ys,fs,clicks,others)
+        offset_rows.append((delta/120000*1000,q))
+    records.append(dict(idx=idx,focal=bool(d.Focal.iloc[idx]==1),on=float(tr[0]),off=float(tr[-1]),pooled=pooled,ch1=channels[0],ch2=channels[1],offsets=offset_rows))
+
+def contrast(levels):
+    r=pd.DataFrame({"on":[q['on'] for q in records],"off":[q['off'] for q in records],"wearer":[q['focal'] for q in records],"y":levels}).sort_values(["on"]).reset_index(drop=True)
+    on,off,own,y=(r[k].to_numpy() for k in ("on","off","wearer","y")); gap=np.r_[False,on[1:]-np.maximum.accumulate(off)[:-1]>60]
+    got=[]; markall=[]
+    for part in np.unique(np.cumsum(gap)):
+        m=np.cumsum(gap)==part; a,e,w,v=on[m],off[m],own[m],y[m]; ii=np.flatnonzero(w)
+        if len(ii)<2:continue
+        overlap=np.array([np.any((a[~w]<e[k])&(e[~w]>a[k])) for k in ii]); after=np.array([np.any((e[~w]<=a[k])&(a[k]-e[~w]<5)) for k in ii]); mark=overlap|after
+        for j,k in enumerate(ii):
+            near=(~w)&(~np.isin(np.arange(len(w)),ii[mark]))&np.isfinite(v)&(np.abs(a-a[k])<60); near[k]=False
+            if mark[j] and np.isfinite(v[k]) and near.any():got.append(v[k]-v[near].mean())
+        markall.append((mark,np.zeros(len(mark),bool)))
+    return float(np.mean(got)) if len(got)>=5 else np.nan, len(got)
+
+base=[q[1] for q in [r['pooled'] for r in records]]
+# Use exact T-1616 score form for per-variant contrast and seeded circular rotations.
+def score(v):
+    # score.py's one-run sw061b call-level condition; nearby baseline is all unmarked finite focal calls within 60 s.
+    vals=[]
+    for i,r in enumerate(records):
+        if not r['focal'] or not np.isfinite(v[i]):continue
+        cond=any((o['on']<r['off'] and o['off']>r['on']) or (0<=r['on']-o['off']<5) for o in records if not o['focal'])
+        if cond:
+            near=[v[j] for j,o in enumerate(records) if o['focal'] and j!=i and np.isfinite(v[j]) and abs(o['on']-r['on'])<60 and not any((z['on']<o['off'] and z['off']>o['on']) or (0<=o['on']-z['off']<5) for z in records if not z['focal'])]
+            if near:vals.append(v[i]-np.mean(near))
+    return (float(np.mean(vals)) if len(vals)>=5 else None,len(vals))
+
+def sat_summary(field,totalfield,ch):
+    a=[r[ch][field] for r in records if r['focal']]
+    n=[r[ch][totalfield] for r in records if r['focal']]
+    return {"hits":sum(a),"windows":sum(n),"fraction":sum(a)/sum(n) if sum(n) else None}
+
+result={"n_rows":len(records),"n_focal":sum(r['focal'] for r in records),"channels":{},"offsets":[]}
+for name,key in [('pooled','pooled'),('ch1','ch1'),('ch2','ch2')]:
+    vals=[r[key][1] for r in records]; c,n=score(vals); result['channels'][name]={"company_contrast_db":c,"marked_n":n,"focal_n":sum(r['focal'] for r in records),"threshold_tail_sat":sat_summary(4,7,key),"rail_tail":sat_summary(5,7,key),"threshold_peak_sat":sat_summary(2,6,key),"rail_peak":sat_summary(3,6,key)}
+for oi in range(81):
+    vals=[r['offsets'][oi][1] for r in records]; c,n=score(vals); result['offsets'].append({"offset_ms":round(-10+oi*.25,2),"contrast_db":c,"marked_n":n})
+diff=[abs(r['ch1'][1]-r['ch2'][1]) for r in records if r['focal'] and np.isfinite(r['ch1'][1]) and np.isfinite(r['ch2'][1])]
+result['paired']={"n":len(diff),"median_abs_db":float(np.median(diff)) if diff else None,"p90_abs_db":float(np.quantile(diff,.9)) if diff else None,"share_ge_1db":float(np.mean(np.array(diff)>=1)) if diff else None}
+path=outdir/'stereo_level_sensitivity.json'; path.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+with (outdir/'stereo_level_sensitivity_private.tsv').open('w',newline='',encoding='utf-8') as f:
+    w=csv.writer(f,delimiter='\t'); w.writerow(['idx','focal','on','off','pooled_tail','ch1_tail','ch2_tail']+[f'offset_{i}' for i in range(81)])
+    for r in records: w.writerow([r['idx'],int(r['focal']),format(r['on'],'.12g'),format(r['off'],'.12g'),r['pooled'][1],r['ch1'][1],r['ch2'][1]]+[q[1] for q in r['offsets']])
+print(json.dumps({"n_rows":result['n_rows'],"n_focal":result['n_focal'],"channels":result['channels'],"paired":result['paired'],"offset_range":[min(x['contrast_db'] for x in result['offsets'] if x['contrast_db'] is not None),max(x['contrast_db'] for x in result['offsets'] if x['contrast_db'] is not None)]},indent=2))

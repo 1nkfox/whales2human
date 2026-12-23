@@ -2,6 +2,15 @@
 
 [Result](../../theories/current/louder.md) · [Plan](plan.md) · [Second plan](plan-2.md) · [Third plan](plan-3.md) · [Saved output](results/)
 
+The [stereo sensitivity audit](stereo-sensitivity-plan.md) reuses the 218 mapped sw061b stereo codas from S07/S19A. It reports channel-only levels and an imposed ±10 ms channel-2 timing sensitivity; the [aggregate JSON](results/stereo-sensitivity.json) contains no source rows or audio. Reproduce after the PR plan clearance with:
+
+```sh
+python3 -I experiments/louder/stereo_level_sensitivity.py "$S19A_CSV" "$S07_DIR" "$PRIVATE_OUT_DIR"
+python3 -I experiments/louder/stereo_level_sensitivity_check.py "$PRIVATE_OUT_DIR"
+```
+
+The primary command requires NumPy, SciPy and pandas. The second uses only the Python standard library and checks the private derived coda table against all three channel contrasts and all 81 offsets. S19A terms remain unclear; share only aggregate output.
+
 Python 3.11 or newer with NumPy, SciPy, pandas, xlrd and soundfile. `check.py` needs only the standard library. Inputs, all outside the checkout:
 
 - the table of [S19A](../../SOURCES.md#s19a-retagged-deployment) and a folder with clips 1204 to 1422 of [S07](../../SOURCES.md#s07-wham-clips),
