@@ -43,6 +43,44 @@ S19A cases. `--gate` prints eligibility without scoring outcomes. `--details`
 prints every source row and decoy set.
 
 
+## Codas in the Gulf of Mexico
+
+[#1765](https://github.com/DenisSergeevitch/whales2human/pull/1765) · [Page](../theories/current/gulf-codas.md) · [Plan](gulf-codas-plan.md) · [Second look](gulf-codas-second.md) · Programs: [detector, tests and scorer](gulf_codas.py), [cards](gulf_codas_cards.py), [W01 rule](gulf_codas_closing.py), [second look](gulf_codas_second.py), [second analyst](gulf_codas_recount.py)
+
+**The scores need no sound**, only the tables here and Python 3.13 with NumPy 2.4.6 (Matplotlib 3.11.2 for the figure).
+
+```sh
+python3 -I experiments/gulf_codas.py --test
+python3 -I experiments/gulf_codas.py
+python3 -I experiments/gulf_codas_closing.py
+python3 -I experiments/gulf_codas_second.py
+python3 -I experiments/gulf_codas_recount.py experiments
+python3 -I experiments/gulf_codas_second.py --figure out.png
+```
+
+Expect [the score](gulf-codas-score.txt) from the second and third command, 1.16 (0.93 to 1.45), 0.536 (0.455 to 0.618) and 0.258 (0.017 to 0.499), then [the second look](gulf-codas-second.txt) and [the recount](gulf-codas-recount.txt), and [the figure](gulf-codas.png). The program prints "DOES NOT TRANSFER" and "HOLDS". The blind check withholds the first, and [the page](../theories/current/gulf-codas.md) says why we do not claim the second.
+
+**From the sound.** Needs SciPy 1.15.3, the `flac` program 1.5.0 and the public files of recorder S06_RH401, first deployment, from [NOAA's archive](../SOURCES.md#srhgom-gulf-rockhopper-recordings). [gulf-codas-sources.csv](gulf-codas-sources.csv) has names, sizes, MD5 and SHA-256 sums of the 42 files read whole (53 GB): 40 hours in `$D` and the two of 7 July in `$J`. The season count reads the first 20 MB of each of the 3,064 files, about 61 GB in all, in `$M`.
+
+```sh
+python3 -I experiments/gulf_codas.py --minutes "$M" minutes.csv
+python3 -I experiments/gulf_codas.py --hours hours.csv
+python3 -I experiments/gulf_codas.py --table "$D" calls.csv
+python3 -I experiments/gulf_codas.py --plant "$D" "$J"
+python3 -I experiments/gulf_codas_cards.py --draw "$D" "$J" cards key.csv
+python3 -I experiments/gulf_codas_second.py --draw "$D" "$J" sheets key2.csv
+```
+
+Expect [the season counts](gulf-codas-minutes.csv), [the hours](gulf-codas-hours.csv), [the table](gulf-codas.csv), and [the known codas found again](gulf-codas-plant.txt): 18%, 53% and 71% whole at 16, 20 and 24 dB.
+
+**Manual step.** The judging of the pictures. Two language models saw the [first cards](gulf-codas-cards.csv) and three others the [second sheets](gulf-codas-second.csv). Their answers are left as written, also on cards 0241, 0573 and 0583, which a judge later called slips. The files list each card with its truth, so new judges need new cards.
+
+| File | Rows | Columns |
+| --- | --- | --- |
+| [gulf-codas.csv](gulf-codas.csv) | every group of clicks in the 40 hours, trains included | hour (UTC), start in seconds, clicks, kind, level over the median of the minute, likeness of the clicks, pulse spacing in ms, its lead over the next best, gaps in ms |
+| [gulf-codas-second.csv](gulf-codas-second.csv) | the 740 cards of the second look | what it shows, call, and how many of its two judges said yes |
+| [gulf-codas-7july.csv](gulf-codas-7july.csv) | the development day | as the table |
+
 ## Dive floor
 
 [T-1659](../theories/current/dive-floor.md) · [Plan](dive-floor-plan.md).
