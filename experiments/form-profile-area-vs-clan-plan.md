@@ -20,4 +20,4 @@ Use 10,000 paired date-bootstrap resamples with replacement, `random.Random(2026
 
 Fewer than 10 paired dates or 3 areas means unresolved support. Positive interval wholly above zero favors clan-profile transfer; wholly below zero favors geographic locality. An interval including zero or a sign reversal on omitting any one date is inconclusive. No post-score threshold or type restriction.
 
-Replay: `python -I experiments/form_profile_transfer.py --input ../private/pacific_coda_data.csv` from the worktree with a local copy matching the SHA. The input is private and is not committed. Independently verify date support and the primary difference before claiming a result.
+Replay from the worktree after placing a local, uncommitted copy matching the SHA at its root: `python -I experiments/form_profile_transfer.py --input pacific_coda_data.csv`. Independently verify date support and the primary difference before claiming a result.
