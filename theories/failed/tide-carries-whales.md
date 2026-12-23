@@ -1,4 +1,4 @@
-# [NEW] · A regular tide carries hunting whales on their common course
+# T-1977 · A regular tide carries hunting whales on their common course
 
 **Ruled out as the main cause.** At Blake Escarpment (BLE) whales that hunt at the same time [tend to swim the same way](../../discoveries/shared-course.md). A current could do that without any whale minding another.
 The main tide of this coast turns every 12.42 hours, on the clock, for months. If it carried the whales, whales of different days would swim alike at the same phase of the tide. They do not.
