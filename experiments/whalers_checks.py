@@ -1,4 +1,4 @@
-"""Second quantity and planned checks of whalers-plan.md. python experiments/whalers_checks.py INPUTS artefact | models | models-all | rest | after"""
+"""Second quantity and planned checks of whalers-plan.md. python experiments/whalers_checks.py INPUTS artefact | models | models-all | fits | rest | after"""
 import collections
 import datetime
 import itertools
@@ -44,27 +44,49 @@ def yearly(dd):
 G, U = 21.75, 10.5
 
 
-def curves(n, s, quick=False):
-    """The paper's models. Returns name -> (parameters, AIC)."""
+SCALES = np.geomspace(.05, 1000, 400)
+
+
+def rate(n):
+    """Sightings of one whale per day, as in the paper's code: mean days a year, all logbooks held to be 1 in 10, 170,000 whales."""
+    return n[n > 0].mean() * 10 * G / (365 * 170000)
+
+
+def linear(y, w, a, b):
+    """Weighted least squares of y on two columns: coefficients and weighted sum of squares."""
+    X, r = np.column_stack([a, b]), np.sqrt(w)
+    q = np.linalg.lstsq(X * r[:, None], y * r, rcond=None)[0]
+    return q, (w * (y - X @ q) ** 2).sum()
+
+
+def curves(n, s, sr=None, quick=False):
+    """The paper's models. Returns name -> (parameters, AIC). All but H2 are linear once the scale is given, so no starting values."""
     k = np.flatnonzero(n > 0)
-    x, y, w = k.astype(float), s[k] / n[k], np.sqrt(n[k])
-    sr = n[k].mean() * 10 * G / (365 * 170000)
-    f = {
-        "exponential": (lambda b: b[1] * ((1 - b[0]) / b[0] + np.exp(-x / b[2])), [[.6, .6, 3], [.4, .4, .5], [.5, .3, 10]]),
-        "H3 within a unit": (lambda b: G * (b[0] * np.exp(-sr * 365 * x) + b[1] * (1 - np.exp(-sr * 365 * x))), [[.03, .01]]),
-        "HX between units": (lambda b: G * (b[0] * np.exp(-sr * 365 * x * G / U) + b[1] * (1 - np.exp(-sr * 365 * x * G / U))), [[.03, .01]]),
-    }
+    x, y, w, m = k.astype(float), s[k] / n[k], np.sqrt(n[k]), len(k)
+    sr = rate(n) if sr is None else sr
+    fits = {}
+    E = np.exp(-x[:, None] / SCALES)
+    r = np.sqrt(w)
+    u, v, z = r / np.linalg.norm(r), (r[:, None] * E), r * y
+    v, z = v - np.outer(u, u @ v), z - u * (u @ z)
+    size = (v * v).sum(0)
+    gain = np.where(size > 1e-10, (z @ v) ** 2 / np.maximum(size, 1e-10), 0)
+    c = SCALES[gain.argmax()]
+    (base, top), cost = linear(y, w, np.ones(m), np.exp(-x / c))
+    if not quick:
+        best = least_squares(lambda q: r * (y - q[0] - q[1] * np.exp(-x / q[2])), [base, top, c], x_scale=[1, 1, c])
+        (base, top, c), cost = best.x, 2 * best.cost
+    fits["exponential"] = np.array([top / (base + top), top, c]), cost
+    for name, speed in (("H3 within a unit", 1), ("HX between units", G / U)):
+        e = np.exp(-sr * 365 * x * speed)
+        fits[name] = linear(y, w, G * e, G * (1 - e))
     if not quick:
         def vulnerable(b):
             a, c = b[1] * (1 - sr) ** (365 * x), (1 - b[1]) * (1 - sr * b[0]) ** (365 * x)
             return G * (a + b[0] * c) / (a + c)
-        f["H2 vulnerable, f1 = 1"] = vulnerable, [[.02, .02], [.016, .005]]
-    out = {}
-    for name, (g, starts) in f.items():
-        best = min((least_squares(lambda b: np.sqrt(w) * (y - g(b)), st, x_scale=np.abs(st), max_nfev=60 if quick else 1000) for st in (starts[:1] if quick else starts)), key=lambda r: r.cost)
-        m = len(x)
-        out[name] = best.x, m * np.log(2 * np.pi) + m + m * np.log(2 * best.cost / m) - np.log(w).sum() + 2 * len(best.x)
-    return out
+        best = min((least_squares(lambda b: r * (y - vulnerable(b)), st, x_scale=np.abs(st)) for st in ([.02, .02], [.016, .005], [.02, .2], [.005, .05])), key=lambda f: f.cost)
+        fits["H2 vulnerable, f1 = 1"] = best.x, 2 * best.cost
+    return {name: (q, m * np.log(2 * np.pi) + m + m * np.log(cost / m) - np.log(w).sum() + 2 * len(q)) for name, (q, cost) in fits.items()}
 
 
 if part == "artefact":
@@ -92,19 +114,65 @@ if part == "artefact":
     print(f"   raw log ratio: all {np.log(y[e].mean() / y[~e].mean()):+.3f}, without {np.log(y[e & keep].mean() / y[~e & keep].mean()):+.3f}")
 
 if part.startswith("models"):
-    use = clean if part == "models" else days
+    paired = part == "models-all"
+    use = days if paired else clean
     names = sorted({d["v"] for d in use})
-    table = {v: yearly([d for d in use if d["v"] == v]) for v in names}
-    a, b = np.array([table[v][0] for v in names]), np.array([table[v][1] for v in names])
-    keep = []
+    group = collections.defaultdict(list)
+    for d in use:
+        group[d["v"]].append(d)
+    table = [yearly(group[v]) for v in names]
+    a, b = np.array([t[0] for t in table]), np.array([t[1] for t in table])
+    whole = np.array([not group[v][0]["only"] for v in names])
+    runs = {"without sightings-only voyages": []}
+    if paired:
+        runs = {"all voyages": [], "without, sighting rate from what is left": [], "without, sighting rate from all voyages": []}
     for _ in range(2000):
         w = np.bincount(rng.integers(len(names), size=len(names)), minlength=len(names))
-        q = curves(w @ a, w @ b, quick=True)
-        keep.append((q["exponential"][0][0], q["exponential"][0][2], q["H3 within a unit"][1] - q["HX between units"][1], q["HX between units"][0][0] > q["HX between units"][0][1]))
-    keep = np.minimum(np.array(keep), 999)
-    print("9 without sightings-only voyages, voyages drawn 2,000 times" if use is clean else "added after the score: the same with all voyages, as in the paper")
-    print("   fall %.0f%% [%.0f, %.0f]" % tuple(np.minimum(100 * np.quantile(keep[:, 0], [.5, .025, .975]), 999)), "| scale in years, median and 95%%: %.2f [%.2f, %.2f] (999: no limit)" % tuple(np.quantile(keep[:, 1], [.5, .025, .975])))
-    print(f"   HX beats H3 by more than 2 AIC in {100 * (keep[:, 2] > 2).mean():.1f}%, by more than 4 in {100 * (keep[:, 2] > 4).mean():.1f}%, H3 beats HX by more than 2 in {100 * (keep[:, 2] < -2).mean():.1f}%")
+        for name, got in runs.items():
+            v = w if name == "all voyages" else w * whole
+            q = curves(v @ a, v @ b, rate(w @ a) if name.endswith("from all voyages") else None, quick=True)
+            got.append((q["exponential"][0][0], q["exponential"][0][2], q["H3 within a unit"][1] - q["HX between units"][1]))
+    print("9 voyages drawn 2,000 times" if not paired else "added after the score: the same with all voyages, as in the paper, and without on the same draws")
+    for name, got in runs.items():
+        f, c, d = np.array(got).T
+        c = np.where(f > 0, c, np.nan)
+        mid, lo, hi = np.nanquantile(c, [.5, .025, .975])
+        print(f"   {name}: no fall in {100 * np.isnan(c).mean():.1f}%, else scale in years, median and 95%: {mid:.2f} [{lo:.2f}, {hi:.2f}] (0.05 and 1000: no limit)")
+        print(f"      HX beats H3 by more than 2 AIC in {100 * (d > 2).mean():.1f}%, by more than 4 in {100 * (d > 4).mean():.1f}%, H3 beats HX by more than 2 in {100 * (d < -2).mean():.1f}%")
+    if paired:
+        c, e = np.array(runs["all voyages"]), np.array(runs["without, sighting rate from what is left"])
+        ok = (c[:, 0] > 0) & (e[:, 0] > 0)
+        print(f"   scale longer without them in {100 * (e[ok, 1] > c[ok, 1]).mean():.0f}% of the draws with a fall in both")
+
+if part == "fits":
+    every = W.load(root)[0]
+    print("added after the score: other choices for the models, AIC")
+    say = lambda name, f: print(f"   {name}: exponential {f['exponential'][1]:.2f} (scale {f['exponential'][0][2]:.2f} years), H3 {f['H3 within a unit'][1]:.2f}, HX {f['HX between units'][1]:.2f}, H2 {f['H2 vulnerable, f1 = 1'][1]:.2f}")
+    n, s = yearly(clean)
+    say("without, sighting rate from what is left", curves(n, s))
+    say("without, sighting rate from all voyages", curves(n, s, rate(yearly(days)[0])))
+    for km in (500, 2000):
+        for name, only in (("all", True), ("without", False)):
+            say(f"grounds of {km} km, {name}", curves(*yearly([d for d in W.lags(every, km) if only or not d["only"]])))
+    group = collections.defaultdict(list)
+    for r in W.rows(root):
+        if r["Species"] == "Sperm":
+            group[r["VIDYearSSeq"], float(r["Jul"])].append(W.num(r["NStruck"]))
+    third = collections.defaultdict(float)
+    for (key, t), v in group.items():
+        if len(v) > 2:
+            third[key.split(":")[0], t] += sum(v[2:])
+    theirs = [dict(d, struck=d["struck"] - third.get((d["v"], d["t"]), 0)) for d in days]
+    print(f"   struck in all: {sum(d['struck'] for d in days):.0f}, without the third row of a day {sum(d['struck'] for d in theirs):.0f} ({sum(d['struck'] != e['struck'] for d, e in zip(days, theirs))} days)")
+    n, s = yearly(theirs)
+    f = curves(n, s)
+    print("   all voyages without those rows, AIC and AIC less the number of parameters (paper: -17.55, -12.14, -16.71, -9.95):")
+    print("     ", "; ".join(f"{k} {a:.2f}, {a - len(q):.2f}" for k, (q, a) in f.items()))
+    x = np.flatnonzero(n > 0)
+    y, w, sr = s[x] / n[x], np.sqrt(n[x]), rate(n)
+    fitted = {"exponential": lambda q: q[1] * ((1 - q[0]) / q[0] + np.exp(-x / q[2])), "H3 within a unit": lambda q: G * (q[0] * np.exp(-sr * 365 * x) + q[1] * (1 - np.exp(-sr * 365 * x))), "HX between units": lambda q: G * (q[0] * np.exp(-sr * 365 * x * G / U) + q[1] * (1 - np.exp(-sr * 365 * x * G / U)))}
+    total = (w * (y - np.average(y, weights=w)) ** 2).sum() / (len(x) - 1)
+    print("   adjusted R2 (paper: .42, .28, .40):", ", ".join(f"{k} {1 - (w * (y - g(f[k][0])) ** 2).sum() / (len(x) - len(f[k][0])) / total:.2f}" for k, g in fitted.items()))
 
 if part == "rest":
     p = W.arms(clean)

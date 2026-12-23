@@ -41935,17 +41935,19 @@ The first pair of commands needs only the standard library. The screen prints de
 
 [Result](../theories/current/whalers.md) · [Plan](whalers-plan.md) · [Expected output](whalers-output.txt)
 
-Keep the input outside the checkout in `D`: the workbook of [SNNNNW](../SOURCES.md#snnnnw-whaling-logbooks) as `W21/si_002.xlsx`. Every program checks it against [whalers.sha256](whalers.sha256). Python 3.12 with NumPy, SciPy for the checks and pandas for the second program. The checks import `whalers.py` from their own folder, so leave out `-I`. No manual steps.
+Keep the input outside the checkout in `D`: the workbook of [SNNNNW](../SOURCES.md#snnnnw-whaling-logbooks) as `W21/si_002.xlsx` and the voyage list as `W21/voyages_20260619.txt` (for the oil check only). Every program checks its files against [whalers.sha256](whalers.sha256). Python 3.12 with NumPy, SciPy for the checks and pandas for the second program. The checks import `whalers.py` from their own folder, so leave out `-I`. No manual steps.
 
 ```sh
 python experiments/whalers.py "$D" counts            # days and voyages, no strikes, 10 s
 python experiments/whalers.py "$D" control none      # also published half place artefact artefact-rule7 lost, 1 min each
 python experiments/whalers.py "$D" score             # the planned test, 40 s
 python experiments/whalers_checks.py "$D" artefact   # the paper's curve, with and without the 70 voyages
-python experiments/whalers_checks.py "$D" models     # models with voyages drawn, 1 min
+python experiments/whalers_checks.py "$D" models     # models with voyages drawn
 python experiments/whalers_checks.py "$D" models-all # the same with all voyages, added after the score
+python experiments/whalers_checks.py "$D" fits       # other choices for the models, the paper's AIC, added after the score
 python experiments/whalers_checks.py "$D" rest       # other planned checks
 python experiments/whalers_checks.py "$D" after      # added after the score
+python experiments/whalers_oil.py "$D"               # oil landed and home ports, added after the score
 python experiments/whalers_second.py "$D"            # second program
 ```
 

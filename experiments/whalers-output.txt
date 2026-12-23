@@ -83,14 +83,32 @@ second quantity: b with all voyages minus b without the sightings-only ones
    raw log ratio: all +0.805, without +0.482
 
 # checks: models
-9 without sightings-only voyages, voyages drawn 2,000 times
-   fall 55% [36, 999] | scale in years, median and 95%: 8.69 [1.20, 999.00] (999: no limit)
-   HX beats H3 by more than 2 AIC in 2.9%, by more than 4 in 0.1%, H3 beats HX by more than 2 in 12.8%
+9 voyages drawn 2,000 times
+   without sightings-only voyages: no fall in 0.1%, else scale in years, median and 95%: 8.73 [0.49, 1000.00] (0.05 and 1000: no limit)
+      HX beats H3 by more than 2 AIC in 2.9%, by more than 4 in 0.1%, H3 beats HX by more than 2 in 12.8%
 
 # checks: models-all
-added after the score: the same with all voyages, as in the paper
-   fall 59% [41, 70] | scale in years, median and 95%: 2.40 [0.07, 6.38] (999: no limit)
-   HX beats H3 by more than 2 AIC in 62.7%, by more than 4 in 13.6%, H3 beats HX by more than 2 in 0.5%
+added after the score: the same with all voyages, as in the paper, and without on the same draws
+   all voyages: no fall in 0.3%, else scale in years, median and 95%: 2.40 [0.49, 6.48] (0.05 and 1000: no limit)
+      HX beats H3 by more than 2 AIC in 62.7%, by more than 4 in 13.6%, H3 beats HX by more than 2 in 0.5%
+   without, sighting rate from what is left: no fall in 0.1%, else scale in years, median and 95%: 8.73 [0.44, 1000.00] (0.05 and 1000: no limit)
+      HX beats H3 by more than 2 AIC in 2.5%, by more than 4 in 0.1%, H3 beats HX by more than 2 in 12.8%
+   without, sighting rate from all voyages: no fall in 0.1%, else scale in years, median and 95%: 8.73 [0.44, 1000.00] (0.05 and 1000: no limit)
+      HX beats H3 by more than 2 AIC in 0.7%, by more than 4 in 0.0%, H3 beats HX by more than 2 in 32.0%
+   scale longer without them in 96% of the draws with a fall in both
+
+# checks: fits
+added after the score: other choices for the models, AIC
+   without, sighting rate from what is left: exponential -23.43 (scale 8.94 years), H3 -25.16, HX -24.48, H2 -25.08
+   without, sighting rate from all voyages: exponential -23.43 (scale 8.94 years), H3 -25.43, HX -22.50, H2 -25.43
+   grounds of 500 km, all: exponential -15.62 (scale 2.05 years), H3 -12.36, HX -15.64, H2 -12.24
+   grounds of 500 km, without: exponential -7.10 (scale 13.17 years), H3 -9.09, HX -7.85, H2 -9.10
+   grounds of 2000 km, all: exponential -7.40 (scale 2.68 years), H3 -2.34, HX -7.53, H2 -2.12
+   grounds of 2000 km, without: exponential -24.69 (scale 6.02 years), H3 -25.03, HX -26.69, H2 -24.85
+   struck in all: 1182, without the third row of a day 1179 (3 days)
+   all voyages without those rows, AIC and AIC less the number of parameters (paper: -17.55, -12.14, -16.71, -9.95):
+      exponential -14.55, -17.55; H3 within a unit -10.14, -12.14; HX between units -14.71, -16.71; H2 vulnerable, f1 = 1 -9.95, -11.95
+   adjusted R2 (paper: .42, .28, .40): exponential 0.42, H3 within a unit 0.28, HX between units 0.40
 
 # checks: rest
 2 days with a strike: early 0.584, late 0.456, log odds ratio +0.791 [+0.086, +1.331]
@@ -142,12 +160,26 @@ added: encounters by species and compilation, share with a strike
 added: the calendar years of the sightings-only days, share of the paper's days
    1815: 0/11, 1820: 0/184, 1825: 210/361, 1830: 189/791, 1835: 138/402, 1840: 54/363, 1845: 59/258, 1850: 8/23, 1855: 0/4, 1860: 0/2, 1865: 0/3, 1885: 0/3
 
+# oil
+no strike recorded: 70 voyages, 69 in the voyage list, landed oil or bone 69, landed sperm oil 62, median 308 barrels of sperm oil
+other Maury voyages: 124 voyages, 124 in the voyage list, landed oil or bone 124, landed sperm oil 122, median 592 barrels of sperm oil
+home port: no strike recorded, all Maury voyages
+   New Bedford, MA: 28 of 113
+   Nantucket, MA: 5 of 21
+   Fairhaven, MA: 3 of 11
+   New London, CT: 9 of 10
+   Edgartown, MA: 1 of 8
+   Sag Harbor, NY: 6 of 6
+   Warren, RI: 4 of 5
+   Mystic, CT: 4 of 4
+   Cold Spring Harbor, NY: 4 of 4
+
 # second program
 verified a7b23351d555c43bb43b784a42fae5785cdd9696beffc4633408d1cd891a2d70 W21/si_002.xlsx
 240 voyages, 77749 voyage-days, 70 sightings-only
 2405 sperm days
        size  nunique
-early               
+early
 0.0    1446       71
 1.0     178       14
 b +0.5739 [+0.269, +0.800], 1,500 draws
