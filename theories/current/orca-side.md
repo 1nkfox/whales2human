@@ -1,6 +1,6 @@
 # T-1850 · Do killer whales roll over by one side? No common side shown, vote undecided
 
-**Sperm whales roll onto their back by the left side ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). For killer whales as a kind no common side is shown, and the vote is undecided:** 46% of the rolls go by the left (95% from 36 to 57%, 16 tags, 298 rolls, p = .52). **The tags differ more than chance allows** (p = .005), **and a good part of that may be the population.** The four tags on Southern Residents go left in 71%, the twelve on Northern Residents in 38% (exact p = .009). This split was seen after the score, thanks to a remark by @DenisSergeevitch, and rests on four tags. It is a lead and no finding.
+**Sperm whales roll onto their back by the left side ([#1838](https://github.com/DenisSergeevitch/whales2human/pull/1838)). For killer whales as a kind no common side is shown, and the vote is undecided:** 46% of the rolls go by the left (95% from 36 to 57%, 16 tags, 298 rolls, p = .52). **The tags differ more than chance allows** (18.3 points against 12.8, p = .005), and neither the place of the tag nor the zero of its roll makes the difference. That was named in the plan without a vote. **A difference between Southern and Northern Residents, seen after the score, has not lasted.** It rested in good part on one bout of spinning in the first minute of one tag, and without the first ten minutes of each record it is 60 against 38% (3 and 12 tags, p = .09).
 
 ![Share of rolls by the left side for each tag](../../experiments/orca-side/results/side.png)
 
@@ -10,7 +10,7 @@
 
 Is a side a matter of all whales, or does each kind have its own? Blue whales roll left in full turns ([Friedlaender and colleagues 2017](https://doi.org/10.1016/j.cub.2017.10.023)), Risso's dolphins spin right ([Visser and colleagues 2021](https://doi.org/10.1098/rsos.202320)). For killer whales we found no report from tags. At the surface, residents were seen to lunge to the right in 75% of cases when foraging, and showed no side when breaching ([Karenina and colleagues 2016](https://doi.org/10.1007/s10071-015-0899-4), of which we read the abstract only). The Northern Residents here lean the same way.
 
-The data are new to this project: 25 tags on killer whales that eat salmon, northeast Pacific, 2009 to 2014, 99 hours, made and shared by Tennessen, Holt, Wright and colleagues.
+The data are new to this project: 25 tags on killer whales that eat salmon, northeast Pacific, 2009 to 2014, 99 hours of record of which some 82 on the whale, made and shared by Tennessen, Holt, Wright and colleagues.
 
 ## The planned vote
 
@@ -49,21 +49,23 @@ So a side of its own for each tag is weakened. It holds within one population fo
 
 In sperm whales the same test shows no side of their own once three faulty tags are left out (7.4 points against 6.4, p = .12).
 
-## Two populations, two sides?
+## Two populations, two sides? Not shown
 
-Looked at after the score and after the review (`population.py`). The two populations live side by side off British Columbia and Washington, both eat salmon, and do not mix. The chance is exact, over all ways to call four of the tags southern.
+Looked at after the score and after the first review (`population.py`), and cut down after the second (`onwhale.py`, on the advice of @siriusfreak). The chance is exact, over all ways to call as many of the tags southern.
 
-| By the left side | Southern | Northern | Exact p |
+| By the left side, beyond 135 degrees | Southern | Northern | Exact p |
 | --- | ---: | ---: | ---: |
-| **Beyond 135 degrees** | **71%**, 4 tags, 85 rolls | **38%**, 12 tags, 213 rolls | **.009** |
-| The same without 10_264m | 64%, 3 tags | 38% | .04 |
-| Beyond 90 degrees | 67%, 4 tags | 37%, 15 tags | .01 |
-| The same without 10_264m | 60%, 3 tags | 37% | .07 |
-| Full turns | 86%, 3 tags | 58%, 8 tags | .13 |
-| Second program, beyond 135 degrees | 70%, 4 tags | 41%, 11 tags | .02 |
+| As scored | 71%, 4 tags | 38%, 12 tags | .009 |
+| Without 10_264m | 64%, 3 tags | 38% | .04 |
+| Rolls one way within 10 s count once | 64%, 3 tags | 38% | .04 |
+| **First 10 minutes of each record left out** | **60%, 3 tags** | **38%** | **.09** |
+| That, the bouts and a better zero together | 58%, 3 tags | 38% | .11 |
+| Second program | 70%, 4 tags | 41%, 11 tags | .02 |
 | The same without 10_264m | 64%, 3 tags | 41% | .10 |
 
-By themselves the northern whales go by the right: 38% by the left, exact p = .048, and .02 beyond 90 degrees. The second program does not confirm this: 41% on 11 tags, p = .14.
+All ten rolls of 10_264m fall into the first minute of its record. They are one bout of turning to the left, some eight turns, and our rule counted each turn. The four southern tags may be as few as two whales. Both tags of 2014 are southern, so population goes with the year, and with the place: the two were tagged at opposite ends of Vancouver Island ([Tennessen and colleagues 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10183210/)). **What is left is a hint on three or four tags.**
+
+By themselves the northern tags go by the left in 38%, exact p = .048. The second program does not confirm it: 41% on 11 tags, p = .14.
 
 **A shore or a current on one hand** would tie the side to the heading. In the southern whales it is not tied (p = .71). In the northern ones it is a little (p = .04), but the most one-sided of them, 09_237d and 10_256a, go right on every heading (`shore.py`).
 
@@ -72,7 +74,9 @@ By themselves the northern whales go by the right: 38% by the left, exact p = .0
 ## Trying to break it
 
 - **The place of the tag.** A killer whale is far smaller than a sperm whale, and a tag on one flank might turn it. It does not: 5 tags sat on the left flank and 11 on the right, and the lean says nothing about the side (r = .10, p = .72, and −.05 beyond 90 degrees). With the lean taken out the tags still differ (p = .03 and .0003).
-- **A crooked zero of the roll.** Moved by 20 degrees either way the spread stays (p = .005 and .0007), and with the zero set by the surface too (p = .001). On five tags the roll at the surface is more than 30 degrees off level (09_234a, 10_261m, 10_264m, 10_265m, 11_224a). Without them 12 tags are left with 41% by the left, and they still differ (18.1 points against 12.0, p = .005).
+- **A crooked zero of the roll.** Taken on the whale, from 0.5 to 5 m and near upright, the zero is within 7 degrees on all tags. With it the spread stays (17.9 against 12.6 points, p = .004). Moved by 20 degrees either way it stays too (p = .005 and .0007). @siriusfreak worked out that random offsets of up to 40 degrees make a spread like ours in less than 0.2% of cases. *(An earlier version called five tags odd, since their roll near the surface was far off. That was the tag floating after it had come off. The five are sound, and `drop.py` left them out for no good reason.)*
+- **The start of the record.** Without the first 10 minutes the spread is 16.7 against 11.9 points (p = .009). With bouts counted once and the better zero as well, 16.1 against 11.8 (p = .015).
+- **It leans on a few tags.** Without 09_237d and 10_264m the p is about .05, and without 14_263m as well about .25 (recount by @siriusfreak).
 - **Faulty axes.** The field of the earth dips by 68 to 72 degrees in all 25 files, right for that sea, also when the whale lies on its back. Only 10_264m is off by 10 degrees there. No file is mirrored between tag and whale. That is now checked on all 25 (10_261m, 11_244b, 11_248a and 11_248b were missing in the first version).
 - **Full turns** of 300 degrees need no zero. Alone they are too few to tell the tags apart, 81 on 11 tags (p = .14). They go the same way as the rolls of the same tag (r = .64, p = .016), but in part they are the same rolls counted again, so this says little.
 - **One tag.** With each tag left out in turn the largest p is .03, without 14_263m, and .0007 beyond 90 degrees.
@@ -82,9 +86,7 @@ By themselves the northern whales go by the right: 38% by the left, exact p = .0
 - **A side of the kind and a side of the animal may be two things.** Sperm whales off Dominica have the first and not the second. In killer whales neither is shown for sure.
 - Killer whales share prey and hunt in company. A whale that always works on one side of the others, or along one shore, would look one-sided for a day without being so by nature.
 
-**If the populations do differ,** it could be a habit handed down, as their calls are. It could also be the place. The two were tagged at opposite ends of Vancouver Island ([Tennessen and colleagues 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10183210/)), so population and place cannot be told apart here.
-
-**Next decisive tests.** Southern Residents tagged by others, frozen now: more than half of the rolls by the left in most tags, one-sided p < .05 by sign flips over whales. And killer whales tagged twice on different days, with names. Frozen: two tags of one whale differ less than tags of two whales, one-sided p < .05 by shuffling names, with at least 8 whales. If not, the side belongs to the day.
+**Next decisive test.** Killer whales tagged twice on different days, with names. Frozen: two tags of one whale differ less than tags of two whales, one-sided p < .05 by shuffling names, with at least 8 whales. If not, the side belongs to the day.
 
 ## Limits
 
@@ -95,7 +97,7 @@ By themselves the northern whales go by the right: 38% by the left, exact p = .0
 
 ## What to preserve
 
-- Zenodo 13308835 holds 25 calibrated records of killer whales at 50 samples a second, with a table of catches. It can serve other questions here, but the roll of five tags needs a new zero.
+- Zenodo 13308835 holds 25 calibrated records of killer whales at 50 samples a second, with a table of catches. It can serve other questions here. After release the tags float for hours, so cut the record there. 11_224b seems to be turned front to back: its pitch rises when it goes down.
 - `reduce.py` cuts it from 2.1 GB to about 60 MB.
 
 ## Credit

@@ -19,7 +19,7 @@ D = pathlib.Path(sys.argv[1])
 lean = {}
 for f in sorted(D.glob("oo*.lean.json")):
     r = np.array(json.load(open(f)))
-    lean[f.name[2:].split(".")[0].rstrip()] = np.median(r[:, 0]), np.ptp(r[:, 0]), r[:, 2].min()
+    lean[f.name[2:9]] = np.median(r[:, 0]), np.ptp(r[:, 0]), r[:, 2].min()
 print("lean of the tag, degrees, plus to the right flank (how far it moved): " + ", ".join(f"{t} {a:+.0f} ({b:.0f})" for t, (a, b, _) in lean.items()))
 print(f"frames that are not mirrored between tag and whale: {sum(d > 0 for *_, d in lean.values())} of {len(lean)}")
 for high in (135, 90):

@@ -7,7 +7,7 @@ Python 3.11 or newer with NumPy and SciPy, Matplotlib for the figure. Inputs: th
 ```sh
 E=experiments/orca-side
 python3 -I $E/reduce.py oo09_234aprh50.mat DIR/oo09_234aprh50.npz
-python3 -I $E/lean.py oo09_234aprh50.mat DIR/oo09_234aprh50.lean.json     # where the tag sat
+python3 -I $E/lean.py oo09_234aprh50.mat DIR/oo09_234a.lean.json     # where the tag sat, mind the short name
 python3 -I $E/score.py DIR --real        # also --count --planted
 python3 -I $E/check.py DIR --real        # second program for the vote, counts repeated crossings too
 python3 -I $E/own.py DIR                 # do tags differ, does a tag keep its side
@@ -20,6 +20,7 @@ python3 -I $E/groups.py DIR              # after review: without the files in m
 python3 -I $E/population.py DIR          # after review: Southern and Northern Residents
 python3 -I $E/headings.py DIR            # after review: is a file mirrored?
 python3 -I $E/shore.py DIR               # after review: does the side hang on the heading?
+python3 -I $E/onwhale.py DIR             # after review: zero on the whale, bouts, start of the record
 python3 -I $E/figure.py DIR side.png
 ```
 
