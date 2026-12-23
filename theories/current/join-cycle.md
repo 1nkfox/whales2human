@@ -323,7 +323,7 @@ silences at equal elapsed time. 77 of the 1,617 starts are alone in their voice'
 and carry no information. The covariate r = log(1 + the voice's own unflagged onsets in
 (t − 60, t)) is a history-derived calling rate, available just before t.
 
-**Corrected 23 December 2026 (this PR).** Until then r also counted a start at t itself. That is
+**Corrected 23 December 2026 ([#1961](https://github.com/DenisSergeevitch/whales2human/pull/1961)).** Until then r also counted a start at t itself. That is
 the start the model predicts: it was counted in 1,617 of 1,617 real starts and in none of the 102,099
 silences compared with them. This made the four rows with r look better than they are. Both scripts
 had the same slip, so their agreement did not show it. The rows without r, the frozen model and the

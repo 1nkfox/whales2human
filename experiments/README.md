@@ -36614,7 +36614,7 @@ the two per-voice fits on the frozen cohort. With 3 processes it took about
 - `voice strata + own-rate covariate r, IPI-near rows removed: ... beta
   0.334500, HR 1.3972, ... CI 0.8696 to 2.2449`; gain 0.000540, 9 of 12
 
-*Corrected 23 December 2026 (this PR):* r counted a start at t itself until then. The four lines
+*Corrected 23 December 2026 ([#1961](https://github.com/DenisSergeevitch/whales2human/pull/1961)):* r counted a start at t itself until then. The four lines
 with r are new, the others are unchanged. Before, they read HR 2.2295, 2.0488, 1.6675 and 1.5657.
 
 The checker takes about 5 minutes and prints the same six fits, for example
