@@ -53,13 +53,15 @@ def slices(audio, rate):
     return items
 
 
-def prepare(root, dest):
+def prepare(root, dest, recording):
     if dest.is_relative_to(P.parent) or dest.is_relative_to(root):
         raise ValueError(
             "Use a fresh private directory outside the repository and input collection"
         )
-    name = "S04/sw140b_Coda_19.flac"
-    original = checked(root / name, manifest("third-pulse-views.sha256")[name])
+    name = "S04/" + recording + ".flac"
+    hashes = manifest("may-audio.sha256")
+    hashes.update(manifest("third-pulse-views.sha256"))
+    original = checked(root / name, hashes[name])
     fs, x = decode(original)
     assert fs == 60000
     pcm = np.rint(x * 32768).astype("<i2")
@@ -104,5 +106,10 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("root", type=Path)
     cli.add_argument("dest", type=Path)
+    cli.add_argument(
+        "--recording",
+        choices=["sw140b_Coda_19", "sw143a_Coda_2"],
+        default="sw140b_Coda_19",
+    )
     args = cli.parse_args()
-    prepare(args.root.resolve(), args.dest.resolve())
+    prepare(args.root.resolve(), args.dest.resolve(), args.recording)

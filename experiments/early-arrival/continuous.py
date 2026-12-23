@@ -94,7 +94,7 @@ def logits(box, theta):
     )
 
 
-def loss_change(box, theta, ylo, yhi):
+def loss_change(box, theta, ylo, yhi, derivative=False):
     # Bound q-p on a rectangle in (logit p, logit q - logit p).
     # For fixed difference the only interior extremum is at the symmetric logits.
     (l0, l1, dl), (r0, r1, dr) = logits(box, theta)
@@ -105,6 +105,11 @@ def loss_change(box, theta, ylo, yhi):
     p, r = expit(l0), expit(r0)
     q, s = expit(l1), expit(r1)
     delta = (min(values(dl)), max(values(dr)))
+    if derivative:
+        slopes = [
+            2 * (y - z) * d for y in range(ylo, yhi + 1) for z in (p, r) for d in delta
+        ]
+        return min(slopes), max(slopes)
     results = []
     for y in range(ylo, yhi + 1):
         a, b = (2 * y - r - s, 2 * y - p - q)
@@ -116,7 +121,7 @@ def loss_change(box, theta, ylo, yhi):
     return min(results), max(results)
 
 
-def envelope(rows, t, theta):
+def envelope(rows, t, theta, derivative=False):
     """Min/max count and outer bounds on total contribution at one tick."""
     prior = sorted((x[0], x, h) for b, x, h in rows if b and x[0] + h < t)
     if not prior:
@@ -186,7 +191,7 @@ def envelope(rows, t, theta):
             possible |= active and len(x) >= 3 and x[2] - h < t - S // 50
             ready |= certain and len(x) >= 3 and x[2] + h < t - S // 50
     box = history + [(ready, possible), (known and not possible, cue and not ready)]
-    a, b = loss_change(box, theta, int(low), int(high))
+    a, b = loss_change(box, theta, int(low), int(high), derivative)
     # On E the baseline's G indicator must be zero. No repair can save more
     # than the baseline error. An upward-only repair cannot help a zero label.
     any_error = increase = 0.0

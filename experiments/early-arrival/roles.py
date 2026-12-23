@@ -15,6 +15,7 @@ from scipy.special import expit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from continuous import S, source, weights
 from independent import generate, readmod
+from triage import inspect_roles
 
 
 def sound(root, key, base, pool):
@@ -74,6 +75,11 @@ def local(root, key, duration, base, pool, labels, theta):
         rec.append(
             dict(
                 n=len(y),
+                code="".join(
+                    "-" if c is None else "AB"[c[0]]
+                    for c, label in zip(choices, labels)
+                    if label in "yp"
+                ),
                 slope=L,
                 square=Q,
                 fixed=all(c is None or c[1] == 0 for c in choices),
@@ -137,6 +143,7 @@ def main(root, out):
                 for k in ("fixed", "clean", "loud", "accepted", "complete")
             }
         )
+        rows["code"] = "".join(r["code"] for r in c)
         allrows.append(rows)
     assert len(allrows) == 2401
     outdata = {
@@ -172,6 +179,9 @@ def main(root, out):
                     answer["witness"][k] for k in ("A", "B")
                 )
         outdata[mode] = branch
+    outdata["triage"] = inspect_roles(
+        root, out, beta, [r for r in allrows if r["accepted"]]
+    )
     print(outdata, flush=True)
     (out / "roles.json").write_text(
         json.dumps(outdata, sort_keys=True, indent=2, allow_nan=False) + "\n"
