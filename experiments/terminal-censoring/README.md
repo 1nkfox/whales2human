@@ -13,4 +13,4 @@ python3 -I experiments/terminal-censoring/check.py DATA/S06
 
 Expected: all 22 pinned file hashes verify, 21 profiles enter the audit, 0 exclusions, and the scorer and checker agree. Across cuts of 0, 1, 2, 5, 10, 30, 60, 120 and 300 seconds, each margin has 21/21 exact end boundaries and 0 unresolved. At zero cut the last-sample-as-end difference is median +5,427.9 s (range +1,209.7 to +22,728.7); at 300 s it is median +5,127.9 s (range +909.7 to +22,428.7). The difference is the long file tail after the last confirmed dive, not a moved dive boundary.
 
-The input files remain external. The manifest and checksums are in [`translator/sensors.sha256`](../translator/sensors.sha256). S06 v2 terms and credits are recorded in [SOURCES.md](../SOURCES.md#s06-depth-and-posture). Only date-level derived aggregates are published.
+The input files remain external. The manifest and checksums are in [`translator/sensors.sha256`](../translator/sensors.sha256). S06 v2 terms and credits are recorded in [SOURCES.md](../../SOURCES.md#s06-depth-and-posture). Only date-level derived aggregates are published.
