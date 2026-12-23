@@ -21,12 +21,14 @@ The narrow robustness check fails if either decisive March 26 pair changes from 
 Verify hashes and run the analysis plus a separate standard-library checker:
 
 ```sh
-python -I experiments/w03_ipi_ordinal.py ../private/sperm-whale-dialogues.csv "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
-python -I experiments/w03_ipi_ordinal_check.py ../private/sperm-whale-dialogues.csv "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"
+python -I experiments/w03_ipi_ordinal.py ../private/sperm-whale-dialogues.csv "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" ../private/w03-ipi-ordinal-primary.json
+python -I experiments/w03_ipi_ordinal_check.py ../private/sperm-whale-dialogues.csv "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv" ../private/w03-ipi-ordinal-primary.json
 ```
 
-The checker independently parses both explicitly supplied pinned inputs, enumerates deletions, and agrees on all 19 statuses, baseline classes, eligible and untestable removals, transitions and breakpoints. No outcomes were viewed to choose these rules; previously published voice, timing and source-attribution outcomes are exploratory.
+The primary writes a derived report without IPI values. The checker independently parses both explicitly supplied pinned inputs, enumerates deletions, and agrees on all 19 statuses, baseline classes, eligible and untestable removals, transitions and breakpoints in the primary report. No outcomes were viewed to choose these rules; previously published voice, timing and source-attribution outcomes are exploratory.
 
 ## Dated execution clarification — 2026-12-23, before scoring
 
 After verified Draft PR [#1912](https://github.com/DenisSergeevitch/whales2human/pull/1912), the one-deletion test is untestable for a coda with fewer than four valid IPI entries: no eligible deletion leaves the required three values, and that absence is not stability. Both replay programs take the S01 and S19A file paths as explicit positional arguments so the checker does not assume a checkout-local data directory. Roster, thresholds, join, exclusions and adverse verdict are unchanged.
+
+The primary also takes an explicit third path for its compact derived report; the independent checker takes both source paths and that report path. This report contains only opportunity row locators, classes, counts, deletion ordinals/statuses and abstention reasons, never source IPI values or source rows. It is written under the assigned private directory for the check.
