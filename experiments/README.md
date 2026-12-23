@@ -754,6 +754,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1607 · The last call of an exchange](last-word/README.md)
 
+[T02 · Second-gap surprise](second-gap-surprise/README.md)
+
 [T-1605 · Wear in common calls](worn-words/README.md)
 
 [T-1773 · The heart of a sleeping sperm whale](sleeping-heart/README.md)
