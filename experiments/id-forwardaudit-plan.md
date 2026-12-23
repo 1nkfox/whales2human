@@ -33,3 +33,9 @@ using only the extra clips of previously enrolled IDs, then add 5130.
 Compare on the same hidden cases and common retained controls. Report
 when one step adds no clips after deletion. Do not infer general
 effects of new enrollment from this single historical event.
+
+## Diagnostic after observing a +25 and −6 split on Feb 1
+
+Reverse the order on this single update. Add the previously unseen ID
+before updating returning IDs and refit each time. Count pooled
+paired changes, by hidden label, under both orders to reveal interactions.
