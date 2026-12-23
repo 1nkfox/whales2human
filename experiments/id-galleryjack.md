@@ -79,3 +79,11 @@ Keeping only one clip per label and day changed both errors and
 issuance. Across 2,000 [random orderings](id-galleryrange.md), errors
 after the veto exceeded the full gallery in 1,751 natural and 1,878
 masked draws. These are sensitivity counts on the same recordings.
+
+## Could the gap quota be set in advance?
+
+The [past-only support audit](id-galleryfuture.md) replays each
+mask on earlier days. After requiring a usable history, only one
+day in each schedule retained some but not all original calls.
+No future quota was fitted. The matched-volume comparison remains
+a retrospective benchmark.
