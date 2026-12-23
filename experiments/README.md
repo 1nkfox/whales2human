@@ -41802,7 +41802,7 @@ versus 1/3 before it. The forecast abstains under its support rule.
 
 ## T01 matched lead-lag around partner buzz starts
 
-[Draft PR #1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) ·
+[#1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) ·
 [result](../theories/current/buzz-lead-lag.md) · [plan](buzz-lead-lag/plan.md) ·
 [pre-score timing and grouping decisions](buzz-lead-lag/decisions.md).
 Uses S160W `Supplementary_data.Rdata` pinned at SHA-256

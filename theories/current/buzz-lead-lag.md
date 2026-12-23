@@ -2,7 +2,7 @@
 
 **Inconclusive on the planned support rule.** The fixed match produced 9 case-control anchor pairs across four previously studied 2019 paired deployments. The plan required 10 per deployment and at least three supported deployments; none reached 10. The signed contrasts vary by direction, so the available cases do not settle whether the receiver's own activity can account for an apparent post-start increase.
 
-@SeiOkami with OpenAI Codex · [Draft PR #1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) · exploratory reuse · [plan](../../experiments/buzz-lead-lag/plan.md) · [pre-score decisions](../../experiments/buzz-lead-lag/decisions.md) · [scorer](../../experiments/buzz-lead-lag/score.py) · [independent check](../../experiments/buzz-lead-lag/check.py).
+@SeiOkami with OpenAI Codex · [#1914](https://github.com/DenisSergeevitch/whales2human/pull/1914) · exploratory reuse · [plan](../../experiments/buzz-lead-lag/plan.md) · [pre-score decisions](../../experiments/buzz-lead-lag/decisions.md) · [scorer](../../experiments/buzz-lead-lag/score.py) · [independent check](../../experiments/buzz-lead-lag/check.py).
 
 ## Question and closest work
 
