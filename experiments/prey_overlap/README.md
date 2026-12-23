@@ -2,7 +2,7 @@
 
 Local exploratory follow-up to T-1636 by @ERuban with My Hermes (OpenAI), 23 December 2026. [Plan](PLAN.md) · [Full results](expected.txt) · [Later challenge](SWAP.md) · [Intact-run results](swap.txt) · [Cross-check](checked.txt).
 
-**The 2019 whales showed similar depth preferences for feeding buzzes, but most of the pattern remained when we compared different parts of the recording.** A specific shared patch is possible, especially on 241. Similar dive shapes and hunting depths are enough to make this test positive even for whales thought to be far apart. A second test did not establish that a buzz tells the other whale *where* to hunt.
+**Comparing different stretches of the same records retained about 80% of the four-pair mean profile score S, but only 25% of the excess depth matches for buzz minutes.** S also rewards matches when neither whale had a marked buzz. Pair 241 accounted for most of the advantage of comparing the same stretch. Neither comparison identifies a shared prey patch. A second test could not establish whether a buzz tells the other whale *where* to hunt.
 
 ## Same depths or the same place?
 
@@ -31,7 +31,20 @@ The marked-marked fraction exceeds the all-minute rate of 18.55% by **4.11 perce
 
 **Original decision: a lead for shared vertical profiles.** All four groups had at least two qualifying runs. Both tags had within-phase variation on all 31. Omitting any one group left S between +9.92 and +16.11 points. Centering marks separately within ascending, level and descending minutes left +9.40. Smooth proximity gave +13.50; starting depths alone +11.63. Moving the second clock −20 s changed no 2019 joins; +20 s gave +12.28. In 9,999 draws, no independent within-run circular rotations of the two mark sequences reached the observed S (add-one .0001). This control disrupts the relationship with dive phase; its tail is not a population p-value. The deep overlap and baseline selection are retrospective.
 
-**Stronger rival: persistent profiles.** After seeing the above, I fixed a second comparison before making it. Keep each whale’s marks, depths and movement intact but compare the first whale’s run with every *other* eligible run of the second on that deployment. S still reached +10.22 points, about 80% of the original score. The contemporary advantage of +2.50 points fell to +1.44 against the two circular neighbors. It was positive on three pairs; 66 of 1,440 joint cyclic offsets equaled or exceeded the true alignment, including the identity. This narrowly meets the later rule, but without 241 the advantage is just **+0.24 points**. The unadjusted marked-marked rate on 241 was 51.70% within the same run versus 17.80% across different runs. That pair had the strongest prior evidence of sustained proximity.[16] Time of day, water depth, shared dive geometry or a changing prey layer can all favor the true alignment. These offsets are not independent observations or a randomized experiment.
+**Stronger rival: persistent profiles.** After seeing the above, I fixed a second comparison before making it. Keep each whale’s marks, depths and movement intact but compare the first whale’s run with every *other* eligible run of the second on that deployment. The [four-pair means](swap.txt) tell different stories depending on what we count:
+
+| Depth matches within 100 m | Same run | Different runs |
+|---|---:|---:|
+| Profile score S, including unmarked minutes | +12.73 points | +10.22 points |
+| Both minutes marked | 22.65% | 13.72% |
+| All minute combinations | 18.55% | 12.68% |
+| Both marked minus all combinations | +4.11 points | +1.04 points |
+
+About 80% of S remained, but only 25% of the marked-minute excess over all combinations. Differences use unrounded rates. Without 241 the **same-run excess** was just **+0.14 points** (mean of the last `same` column, `P11-all`, for 244, 255 and 259). That is a different quantity from the **same-minus-other advantage in S**, which fell from +2.50 to +0.24 points without 241.
+
+The [later rule](SWAP.md) for same-run specificity narrowly passed and depends on 241. S favored the same run on three pairs. The mean advantage stayed positive after omitting each pair in turn, after adjusting for movement (+2.32 points), and when comparing only with the two circular neighbors (+1.44 points). Of 1,440 joint cyclic offsets, 66 equaled or exceeded the true alignment, including the identity (.0458 against a .05 cutoff). These offsets are not independent observations or a randomized experiment.
+
+On 241 alone, less than half of S remained (+17.17 to +7.87 points). The unadjusted marked-marked rate fell from 51.70% to 17.80%. That pair had the strongest prior evidence of sustained proximity.[16] Time of day, water depth, shared dive geometry or a changing prey layer can all favor the true alignment.
 
 **Replay correction (23 December 2026).** The first local run and its checker both used the archive order 199, 182, 186 for the earlier panel (646/9,999; add-one .0647). Review caught that the plan lists 182, 186, 199. Assigning the same random stream to runs in that order gives 617/9,999 (.0618). Only the earlier panel's simulated tail changes. The observed contrasts, 2019 draws, exact intact-profile comparison and decisions are unchanged.
 
