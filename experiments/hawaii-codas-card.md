@@ -41,7 +41,7 @@ A long last gap can also leave a row with its last clicks cut off. Not measured 
 
 *Added 22 December 2026.* The rule is: take rows with `likely` of 0.5 or more and without `endfire`. **Use it only where NOAA marked a sperm whale. Elsewhere in the same survey 4% of the rows it takes are codas.**
 
-**Far from sperm whales it fails.** We ran the unchanged program on 10,570 other minutes of this survey, each 6 hours or more from any sperm whale detection of the same ship. It listed 6,750 rows. The rule takes 616 of them, from 17 places. Two agents judged a sample by the same [written rule](hawaii-codas-judge-rule.md):
+**Far from sperm whales it fails.** We ran the unchanged program on 10,570 other minutes of this survey, each 6 hours or more from any sperm whale detection of the same ship. It listed 6,750 rows. The rule takes 616 of them, from 16 places (minutes of one ship less than 6 hours apart). Two agents judged a sample by the same [written rule](hawaii-codas-judge-rule.md):
 
 | Shown | Both say coda |
 | --- | --- |
@@ -50,11 +50,11 @@ A long last gap can also leave a row with its last clicks cut off. Not measured 
 | hidden codas over 12 dB | 16 of 16 |
 | empty places | 0 of 20 |
 
-- The question, the sample and the bar (80%, lower limit above 65%) were written and hashed before any of this sound was opened. The rule fails it.
-- Seen only afterwards: 594 of the 616 rows fall inside NOAA's detections of other species, 408 of them false killer whales alone. `likely` was fitted only where sperm whales were present and does not know dolphins.
+- The [plan](hawaii-codas-false-alarms-plan.md) set the question, the sample and the bar (80%, lower limit above 65%). We wrote and hashed it before opening any of this sound, but only on our side: it became public after the results, so nobody else can check that order. The rule fails the bar.
+- Seen only afterwards: 594 of the 616 rows fall inside NOAA's detections of other species, 492 of them with false killer whales, 370 with no other species but those. `likely` was fitted only where sperm whales were present and does not know dolphins.
 - The two judges are agents of one model. Both noticed that the hidden codas repeat a few rhythms and one click, so that control is easy and not fully blind. One of them changed two verdicts after later pictures. In 15 of the 80 at least one judge saw a coda.
 - The order of the hydrophones was taken from other detections and not checked there. So this does not show that no sperm whale was near.
-- We do not publish those 616 rows: nearly all are false alarms.
+- **To check it, no audio:** the [140 judged pictures with both verdicts](hawaii-codas-false-alarms-judged.csv), the [10,570 minutes with their row counts](hawaii-codas-false-alarms-minutes.csv), and [the script](hawaii_codas_false_alarms.py), which also prints the counts by place. These rows are evidence of false alarms and not codas. Do not add them to the table. The other 536 of the 616 rows are not published, because nearly all would be false.
 
 **Other species during a sperm whale detection: no loss shown.** In the five development encounters the rule takes 663 rows. 171 of them (26%) start while NOAA had also marked another species: rough-toothed dolphin 107, pygmy killer whale 37, Blainville's beaked whale 17, unidentified dolphin 16 (some rows fall in two). 121 of the 150 that also lie inside a sperm whale detection are from one day, 19 July. Two new judges saw 20 of these 150 and 20 rows with a sperm whale alone, the same number from each encounter:
 
@@ -63,7 +63,7 @@ A long last gap can also leave a row with its last clicks cut off. Not measured 
 | another species marked too | 16 of 20, 80% (58–92) | 19 of 24, 79% (60–91) |
 | sperm whale only | 16 of 20, 80% (58–92) | 85 of 106, 80% (72–87) |
 
-- The [plan](hawaii-codas-other-species-plan.md) was hashed before the draw. By it the table gets no new flag and loses no row.
+- The [plan](hawaii-codas-other-species-plan.md) was hashed before the draw on our side only. It was first committed together with its results, so the public history does not show that order. By it the table gets no new flag and loses no row.
 - **This is not proof that dolphins do no harm.** The difference could still be 25 points either way. The last column is a second look and not a blind test, and on 19 July alone it has 17 of 20 against 28 of 29.
 - The judges accepted 5 of 5 hidden codas and none of 5 empty places, and agreed on 47 of 50 pictures (kappa 0.83).
 
