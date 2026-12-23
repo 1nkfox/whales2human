@@ -42460,6 +42460,10 @@ python3 -I -B experiments/third_contour_trade.py
 
 Expect 664 reserved triples and a failed gate (.009499 training RMS, .64153 earlier concentration). The [continuous check](third-contour-bounds.md) uses the first script after verifying its hash. It encloses the best pair-only slope between .790770172 and .790770173, using the proposed heights and flows from the numerical solver. Low digits or link choices may vary by platform. The [rounded check](third-contour-grid.md) independently rebuilds 170 later triples. The largest fraction in either grid is .004022194. The [synthetic check](third-contour-design.md) verifies that eight combinations can isolate the last opening on an equal-duration grid. The last three checks were added after seeing the acoustic support. No movement was scored.
 
+## Click attraction transfer
+
+[T-1792](../theories/current/click-avoidance.md#may-2018-transfer-of-the-attraction-lead) · [Frozen plan](click-attraction-plan.md) · [Scores and inputs](click-attraction-results.md) · [Scorer](click_attraction.py). Python 3.11+ and xlrd; pinned S01, S19A and S04 sources stay outside Git. Run `--gate`, then `--details`. Expected: 14 May near opportunities, fixed M0/M1 squared error 394.420208/394.914899, exact coda-sign-flip attraction p .64136, and post-hoc clipped local-pace M0/M1 439.899347/440.418473; inconclusive.
+
 ## Evidence for a split opening
 
 [T02 · Can a response to an emerging split be detected?](../theories/current/rhythm-evidence.md) · [Plan](rhythm-evidence-plan.md) · @ZabelinK with OpenAI Codex. CPython 3.13, NumPy 2.5.5 for the optional power check. Run with assertions enabled in an isolated environment. No movement or wearer responses used. Under `$D` provide [S01](../SOURCES.md#s01-dominica-dialogues) `S01/DominicaCodas.csv`, `S01/sperm-whale-dialogues.csv` (Sharma et al.) and [S19A](../SOURCES.md#s19a-retagged-deployment) `S19A/retagged.csv` (Assayag et al.). Reuse #1371 end limits. The two archives share recordings.
