@@ -18479,6 +18479,25 @@ lines after `REVIEW` after the reviews. Everything before `REVIEW` is
 byte-identical to the revision reviewed. Add `--fast` for a quick pass
 with fewer draws and different tails.
 
+### T-373 session-boundary sensitivity
+
+[Plan](dive-phase-session-plan.md) · [Result](../discoveries/dive-phase-session.md) ·
+[Scorer](dive_phase_session.py) · [Independent recount](dive_phase_session_check.py) ·
+[#1957](https://github.com/DenisSergeevitch/whales2human/pull/1957).
+Using the same seven dates and pinned S148M/S160W files, the original
+137 ordered-pair cases (106 recipient cycles) reduce to 106 cases (78
+cycles) wholly inside one baseline episode per tag. Equal-date skill is
+−0.109988; 2/4 dates with at least eight cycles are positive. Of 199
+rotations within A's baseline episodes, 33 match or exceed the observed
+skill (p = .165; p95 = −0.067533). The independent check matches all counts,
+date scores and rotations. This is exploratory and does not update T-373's
+original inconclusive result.
+
+```sh
+python3 -I experiments/dive_phase_session.py "$D/mtab.Rd" "$D/Supplementary_data.Rdata"
+python3 -I experiments/dive_phase_session_check.py "$D/mtab.Rd" "$D/Supplementary_data.Rdata"
+```
+
 ## Sea range
 
 [T-492 results](../theories/failed/sea-range.md) · [Plan](sea-range-plan.md)
