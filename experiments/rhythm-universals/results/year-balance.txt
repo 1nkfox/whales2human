@@ -98,6 +98,9 @@ PRIMARY: complete dates, strict unique terminal maximum
  2014 +0.140653 3 10 41
  2017 +0.857143 1 1 2
 
+Clarification · 2026-12-23 · independent minimum-pair check
+The lowest mean over any two retained years is +0.024659 above chance for 5 clicks (1995: 144 codas; 2010: 5), +0.322780 for 6 clicks (2003: 445; 2014: 121), and +0.055467 for 7 clicks (2014: 119; 2017: 3). For 8 clicks it is −0.001102 (−0.1102 percentage points), from 1978 (1 coda, annual contrast −0.142857) and 2014 (41 codas, +0.140653). Thus only the eight-click contrast can reach chance with any two years retained. The 18/20 deletion count reflects this one-coda/41-coda remainder and is not a biological threshold. Sparse negative annual cells include 2010 five-click codas (5) and 2017 seven-click codas (3). The 2000 five-click year has 3,176 codas, but receives the same weight as each year in the fixed equal-year estimate.
+
 TIE SENSITIVITY: complete dates, fractional credit for tied maxima
 5 clicks chance=0.250000 reference=0.669741 year_delta=+0.400379 clans=7 years=21 adversarial_drop=not overturned with >=2 years loo=[+0.385884,+0.424564]
  year delta clans dates codas

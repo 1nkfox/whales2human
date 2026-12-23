@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+import itertools
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -91,9 +92,11 @@ def load(path):
 
 def calculate(groups, clan_size, n, mode):
     by_clan_year_date = {}
+    annual_counts = Counter()
     for (size, clan, year, date), (hits, count) in groups[mode].items():
         if size == n and clan_size[(size, clan)] >= 20:
             by_clan_year_date[(clan, year, date)] = Fraction(hits, count) if mode == "strict" else hits / count
+            annual_counts[year] += count
     reference_clans = defaultdict(list)
     annual_clans = defaultdict(lambda: defaultdict(list))
     for (clan, year, date), rate in by_clan_year_date.items():
@@ -106,6 +109,8 @@ def calculate(groups, clan_size, n, mode):
         rates = [sum(days) / len(days) for days in clans.values()]
         annual[year] = sum(rates) / len(rates) - chance
     balanced = sum(annual.values()) / len(annual)
+    low_pair = min((annual[y1] + annual[y2], y1, y2)
+                   for y1, y2 in itertools.combinations(sorted(annual), 2))
 
     # For each retained size, the ascending prefix is the exact minimum sum
     # over all subsets of that size, independently of the scorer's deletion loop.
@@ -117,7 +122,7 @@ def calculate(groups, clan_size, n, mode):
             break
     loo = [(sum(v for y, v in annual.items() if y != removed) / (len(annual) - 1))
            for removed in annual if len(annual) > 1]
-    return reference, balanced, annual, min_drops, (min(loo), max(loo))
+    return reference, balanced, annual, min_drops, (min(loo), max(loo)), low_pair, annual_counts
 
 
 def main(path):
@@ -126,11 +131,13 @@ def main(path):
     for n in LENGTHS:
         primary = calculate(groups, clan_size, n, "strict")
         fractional = calculate(groups, clan_size, n, "fractional")
-        ref, balanced, annual, drop, loo = primary
+        ref, balanced, annual, drop, loo, low_pair, annual_counts = primary
         ties = tied[n]
         print(f"{n}: unique={float(ref):.6f}, year={float(balanced):+.6f}, years={len(annual)}, "
               f"drop={drop}, leave-one-out=[{float(loo[0]):+.6f},{float(loo[1]):+.6f}], "
-              f"ties={ties}, fractional-year={float(fractional[1]):+.6f}")
+              f"ties={ties}, fractional-year={float(fractional[1]):+.6f}, "
+              f"lowest-pair={low_pair[1]}+{low_pair[2]}:{float(low_pair[0]/2):+.6f} "
+              f"n={annual_counts[low_pair[1]]}+{annual_counts[low_pair[2]]}")
         want_ref, want_balanced, want_years, want_drop = EXPECTED[n]
         assert abs(float(ref) - want_ref) < 0.0000005
         assert abs(float(balanced) - want_balanced) < 0.0000005
