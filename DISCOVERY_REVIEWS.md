@@ -3116,4 +3116,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 2026-12-23 · [#1864](https://github.com/DenisSergeevitch/whales2human/pull/1864) · No discovery changed. [T-1711](theories/current/next-approach.md) gets the program for its check of a yes, and a stricter wording of that check. None of the requested logs has been seen. It still has no result about whales.
 
-2026-12-23 · [NEW] · No discovery changed. Tooling only: extends `tools/check_corpus_hygiene.py` (`--corpus s01-codas`) to validate calendar dates and flag mixed `dd/mm/yyyy` (6,797) and `dd-mm-yyyy` (1,922) date formats in `DominicaCodas.csv` (catching the date-format trap from #1854).
+2026-12-23 · [T-1868] · No discovery changed. Tooling only: extends `tools/check_corpus_hygiene.py` (`--corpus s01-codas`) to validate calendar dates and flag mixed `dd/mm/yyyy` (6,797) and `dd-mm-yyyy` (1,922) date formats in `DominicaCodas.csv` (catching the date-format trap from #1854).
