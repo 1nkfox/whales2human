@@ -68,7 +68,7 @@ The two trips the sound won against the 0.9 m/s movement rule had descent speeds
 
 The [record-end check](dive-right-edge.md) found no additional annotated wearer forecasts after dropping the fixed 1,205-second follow-up gate on the development tags.
 
-[At every deep coda](../theories/failed/w02-every-coda.md), not just the first per excursion, the opening fitted on the development dates gave no gain over a movement model on the later dates (200 codas, 20 excursions, −0.026 nats, interval −0.077 to +0.014). Every slower opening followed by a long stay there was made while sinking (counted post hoc).
+An exploratory check [at every deep coda](../theories/failed/w02-every-coda.md), not just the first per excursion, found no gain from the opening, fitted on the development dates, over a movement model on the later dates (200 codas, 20 excursions, −0.026 nats, interval −0.077 to +0.014). It is exploratory because #876's return times had already fixed most of those outcomes. The sign of earlier vertical speed separated all of them: every away coda was made while sinking and every return while rising (counted post hoc).
 
 ## How we read the tag
 
