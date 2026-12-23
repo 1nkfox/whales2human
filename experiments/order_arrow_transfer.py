@@ -1,6 +1,6 @@
 """The test of order_arrow.py on two more tables. Plan: order-arrow-plan.md, section Two more tables.
 
-python3 -I experiments/order_arrow_transfer.py mediterranean|caribbean FILE [--even N]
+python3 -I experiments/order_arrow_transfer.py mediterranean|caribbean FILE [--even N | --looks]
 """
 import csv
 import hashlib
@@ -39,8 +39,9 @@ def full(raw):
                 head = got
 
 
-def blocks(name, path):
-    """A block is one recording file in catalogue order. Files of 10 calls or more that look sorted by click count are left out."""
+def blocks(name, path, years=None, plain=False):
+    """A block is one recording file in catalogue order. Files of 10 calls or more that look sorted by click count are left out.
+    After the result: only some years, or calls told apart by their number of clicks alone."""
     raw = pathlib.Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA[name]:
         raise SystemExit("Expected the pinned table from SOURCES.md")
@@ -51,11 +52,11 @@ def blocks(name, path):
     else:
         for r in full(raw):
             n = int(r["NumClicks"])
-            if 1996 <= int(r["Year"]) <= 2017 or n < 3:
+            if 1996 <= int(r["Year"]) <= 2017 or n < 3 or years and int(r["Year"]) not in years:
                 continue
             g = [float(r.get(f"ICI{k}") or 0) for k in range(1, n)]
             if min(g) > 0:
-                files["all", f"{r['Year']}-{r['Month']}-{r['Day']}", r["REC"]].append((int(r["coda#"]), n, form(g)))
+                files["all", f"{r['Year']}-{r['Month']}-{r['Day']}", r["REC"]].append((int(r["coda#"]), n, str(n) if plain else form(g)))
     rng, out, left = np.random.default_rng(0), [], 0
     for key, v in sorted(files.items()):
         v.sort()
@@ -67,7 +68,17 @@ def blocks(name, path):
     return out, left
 
 
+def looks(path):
+    """After the result: where does the Caribbean lean sit?"""
+    for name, more in (("1981 to 1995", dict(years=range(1981, 1996))), ("2018 to 2020", dict(years=range(2018, 2021))), ("number of clicks only", dict(plain=True))):
+        a = Arrow(blocks("caribbean", path, **more)[0])
+        x, p, _, _ = a.test(10000, np.random.default_rng(1))
+        print(f"{name}: {sum(q[4].sum() for q in a.parts):.0f} neighbors, {50 + 50 * x:.1f}% right, p {p:.4f}")
+
+
 def main():
+    if "--looks" in sys.argv:
+        return looks(sys.argv[2])
     b, left = blocks(*sys.argv[1:3])
     a = Arrow(b)
     print(f"{sys.argv[1]}: {len(b)} files, {left} sorted files left out, {len({x[1] for x in b})} dates, "

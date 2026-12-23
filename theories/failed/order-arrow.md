@@ -55,7 +55,7 @@ A second script without shared code gives 49.5% and p .74. It left out 4 sorted 
 
 Neither passes, as predicted. An even order of 60 in 100 in all groups at once was found in 100 of 100 planted worlds in both tables, one of 56 in 100 in only about half.
 
-**The Caribbean lean, looked at after the result.** The recordings of 2018–2020 alone give 53.3% (p .017), those of 1981–1995 52.3% (p .20, 352 neighbors). By number of clicks only, without the rhythm, 50.4% (p .37). The Dominica set above leans too (54.2%, p .066). These are several looks at one lead, not a finding. The order of calls inside a file is taken from the catalogue and was not checked against time.
+**The Caribbean lean, looked at after the result.** The recordings of 2018–2020 alone give 53.4% (p .012), those of 1981–1995 52.3% (p .21, 352 neighbors). By number of clicks only, without the rhythm, 50.1% (p .45). An earlier version gave 53.3% and 50.4% from a script that was not in the repository and put all calls of 10 clicks or more in one group. `--looks` now repeats the numbers here. The Dominica set above leans too (54.2%, p .066). These are several looks at one lead, not a finding. The order of calls inside a file is taken from the catalogue and was not checked against time.
 
 A separate program gives 49.9% (p .48) and 52.3% (p .055). It leaves out 25 sorted Caribbean files and not 26, because a random shuffle decides the edge.
 
