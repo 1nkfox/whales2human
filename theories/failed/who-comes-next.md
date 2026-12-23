@@ -1,10 +1,10 @@
-# T-NNNN · A known head-count does not fully explain the published forecast of the next whale family
+# T-2467 · A known head-count does not fully explain the published forecast of the next whale family
 
 **Our objection failed under its planned rule.** A 2025 paper forecast which sperm whale families would be seen off Dominica the next day and was exactly right in **49 of 72** test cases (68%). "Same as today" was right in 30%. The network was told how many families would come. The simple rules were not. We gave two simple rules the same number. They reached **187 of 377 (49.6%)**: well above 30%, and still short of 68%.
 
 **The gap is not evidence that families follow each other.** The network was right on only 52% of the pairs it was trained on, close to our simple rules. Its lead exists only in one test set of 72 pairs, which was not published. In our reconstruction, knowing which other families are present did not improve the forecast.
 
-[PR #NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · @solucas1 with Claude Code · 23 December 2026 · **Exploratory**, a check of a published claim on its own table · No sound is used · [Plan, public before the score](../../experiments/who-comes-next/plan.md) · [Replay](../../experiments/README.md#who-comes-next)
+[PR #2467](https://github.com/DenisSergeevitch/whales2human/pull/2467) · @solucas1 with Claude Code · 23 December 2026 · **Exploratory**, a check of a published claim on its own table · No sound is used · [Plan, public before the score](../../experiments/who-comes-next/plan.md) · [Replay](../../experiments/README.md#who-comes-next)
 
 ## Why we asked
 
