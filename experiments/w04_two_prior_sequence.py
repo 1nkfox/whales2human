@@ -138,19 +138,20 @@ def solve(matrix, rhs):
     return out
 
 
-def prediction(training, testing, model):
+def prediction(training, testing, model, *, include_sharp=True):
     def features(case):
-        if model == "A0":
-            return case.pace
-        if model == "A":
-            return case.pace + (case.sharp,)
-        if model == "B":
-            return case.pace + (case.latest, case.sharp)
-        if model == "C":
-            return case.pace + (case.older, case.latest, case.sharp)
-        if model == "D":
-            return case.pace + (case.unordered_mean, case.unordered_difference, case.sharp)
-        raise ValueError(model)
+        if model in ("A0", "A"):
+            history = ()
+        elif model == "B":
+            history = (case.latest,)
+        elif model == "C":
+            history = (case.older, case.latest)
+        elif model == "D":
+            history = (case.unordered_mean, case.unordered_difference)
+        else:
+            raise ValueError(model)
+        sharp = (case.sharp,) if include_sharp and model != "A0" else ()
+        return case.pace + history + sharp
 
     raw = [features(case) for case in training]
     centers = [avg(col) for col in zip(*raw)]

@@ -88,21 +88,23 @@ def extract(grouped, wait=Fraction(1, 2)):
     return cases, flow
 
 
-def features(case, model):
+def features(case, model, include_sharp):
     pace, sharp = case[3], case[4]
-    if model == "A0":
-        return pace
-    if model == "A":
-        return pace + (sharp,)
-    if model == "B":
-        return pace + (case[5], sharp)
-    if model == "C":
-        return pace + (case[6], case[5], sharp)
-    return pace + (case[7], case[8], sharp)
+    if model in ("A0", "A"):
+        row = pace
+    elif model == "B":
+        row = pace + (case[5],)
+    elif model == "C":
+        row = pace + (case[6], case[5])
+    elif model == "D":
+        row = pace + (case[7], case[8])
+    else:
+        raise ValueError(model)
+    return row + (sharp,) if include_sharp and model != "A0" else row
 
 
-def train(train_cases, model):
-    x = [features(row, model) for row in train_cases]
+def train(train_cases, model, *, include_sharp=True):
+    x = [features(row, model, include_sharp) for row in train_cases]
     y = [float(row[-1]) for row in train_cases]
     centers = [mean(col) for col in zip(*x)]
     centered = [[value - center for value, center in zip(row, centers)] for row in x]
@@ -128,7 +130,7 @@ def train(train_cases, model):
         raise RuntimeError("independent coordinate descent did not converge")
 
     def predict(case):
-        row = features(case, model)
+        row = features(case, model, include_sharp)
         result = intercept + sum(coef * ((value - center) / scale)
                                  for coef, value, center, scale
                                  in zip(coefs, row, centers, scales))
