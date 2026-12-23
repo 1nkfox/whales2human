@@ -39879,8 +39879,8 @@ python -s -E experiments/rare_types.py "$D/pacific_coda_data.csv" --score 3
 python -I experiments/rare_types_check.py "$D/pacific_coda_data.csv"
 ```
 
-Expect **29 rare types, 3674 of 18976 codas**, then **325 (8.8%)** at 5.0% errors, then **matched by any 15.3%** and **32.3%**. `--score 3` takes about 25 minutes on three processes, `--control` about 12, the others seconds. The last line needs no packages and gives the same matches (562 and 1,185 rows). In the output a parent beside a match of 0.00 is only the first in the list.
 Expect **29 rare types, 3674 of 18976 codas**, then **325 (8.8%)** at 5.0% errors with equal click odds and **at most 1211 (33.0%)** with nothing assumed, then **matched by any 15.3%** and **32.3%**. `--score 3` takes about 25 minutes on three processes, `--control` about 12, the others seconds. The last line needs no packages, stops unless the table has the expected SHA-256, and gives the same matches (562 and 1,185 rows) and the same 1211. In the output a parent beside a match of 0.00 is only the first in the list.
+
 <a id="count-rhythm"></a>
 
 ## T-1650 · Click count and rhythm
