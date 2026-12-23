@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 import csv
 from hashlib import sha256
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from pathlib import Path
 import sys
 import wave
@@ -82,19 +82,25 @@ def spectrum(z):
     return unit(abs(np.fft.rfft(z*np.hanning(441),axis=-1))[...,30:201])
 
 
+contrasts = []
+
+
 def assignment(signal,times):
     def block(offset):
         v = signal[times[...,None]+np.arange(-88,353)-offset]
         return v-v.mean(axis=-1,keepdims=True)
+    vectors = []
     def contrast(x):
         means = x.mean(axis=2)
         d = means[:,0]-means[:,1]
+        vectors.append(d*np.sign(times[:,1,0]-times[:,0,0])[:,None])
         return float(d[0]@d[1])
     z = block(0)
     chunks = z.reshape(*times.shape,21,21)
     env = np.sqrt((chunks**2).mean(axis=-1))
     level = np.log(np.sqrt((z**2).mean(axis=-1,keepdims=True)))
     assert np.isfinite(level).all()
+    contrasts.append(vectors)
     return dict(spectrum=contrast(spectrum(z)),level=contrast(level),envelope=contrast(unit(env)),
                 flattened=contrast(spectrum(unit(chunks).reshape(z.shape))),
                 background=contrast(spectrum(block(1323))),
@@ -151,3 +157,20 @@ for mode in ["component","date"]:
         diff = scores[:,0]-scores[:,j] if j else scores[:,0]
         count = int((diff>=diff[-1]-1e-12).sum())
         print(key,count,count/len(diff))
+
+print("diagnostic: order-preserving permutations across components")
+for key in ["spectrum","flattened","level","background"]:
+    choices,baseline = [],[]
+    for d in dates:
+        vectors = np.array([c[keys.index(key)] for c,date in zip(contrasts,day) if date==d])
+        count = len(vectors)
+        matrix = (np.sign(vectors[:,0]@vectors[:,1].T)+1)/2
+        assert np.array_equal(np.diag(matrix),(1+signs[day==d,keys.index(key)])/2)
+        others = matrix[~np.eye(count,dtype=bool)]
+        baseline.append(float(others.mean()))
+        choices.append([matrix[np.arange(count),idx].mean() for idx in permutations(range(count))])
+        print(key,d,"off-diagonal hits pairs",float(others.sum()),len(others))
+    scores = np.mean(np.array(list(product(*choices))),axis=1)
+    assert len(scores)==172800
+    count = int((scores>=scores[0]-1e-12).sum())
+    print(key,"observed off-diagonal tail fraction",float(scores[0]),float(np.mean(baseline)),count,count/len(scores))

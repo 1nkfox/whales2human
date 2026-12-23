@@ -38,3 +38,24 @@ flattened 8 0.5
 background 2 0.125
 order 16 1.0
 interval 4 0.25
+diagnostic: order-preserving permutations across components
+spectrum 2005-01-23 off-diagonal hits pairs 14.0 20
+spectrum 2005-02-01 off-diagonal hits pairs 6.0 6
+spectrum 2005-02-03 off-diagonal hits pairs 11.0 20
+spectrum 2005-02-07 off-diagonal hits pairs 2.0 2
+spectrum observed off-diagonal tail fraction 1.0 0.8125 4032 0.023333333333333334
+flattened 2005-01-23 off-diagonal hits pairs 14.0 20
+flattened 2005-02-01 off-diagonal hits pairs 6.0 6
+flattened 2005-02-03 off-diagonal hits pairs 12.0 20
+flattened 2005-02-07 off-diagonal hits pairs 2.0 2
+flattened observed off-diagonal tail fraction 0.95 0.825 21888 0.12666666666666668
+level 2005-01-23 off-diagonal hits pairs 16.0 20
+level 2005-02-01 off-diagonal hits pairs 2.0 6
+level 2005-02-03 off-diagonal hits pairs 8.0 20
+level 2005-02-07 off-diagonal hits pairs 1.0 2
+level observed off-diagonal tail fraction 0.6083333333333334 0.5083333333333333 51840 0.3
+background 2005-01-23 off-diagonal hits pairs 14.0 20
+background 2005-02-01 off-diagonal hits pairs 3.0 6
+background 2005-02-03 off-diagonal hits pairs 9.0 20
+background 2005-02-07 off-diagonal hits pairs 1.0 2
+background observed off-diagonal tail fraction 0.45 0.5375 135920 0.7865740740740741
