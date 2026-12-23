@@ -179,9 +179,9 @@ def main(root,outdir):
                     'part':z['key'][3],'rowB':z['loc'][4],'rowC':z['loc'][5],'rowD':z['loc'][6],
                     'role_order':z['order'],'B':b,'C':c,'D':d,'hit':'B' if d==b else 'C' if d==c else 'neither'})
         panelout['changed_vs_drop_join']={}
-        base={z['loc']:(z[1],z[2],z[3],z[0]['order']) for z in mode_records['drop_join']}
+        base={z[0]['loc']:(z[1],z[2],z[3],z[0]['order']) for z in mode_records['drop_join']}
         for mode in MODES[1:]:
-            cur={z['loc']:(z[1],z[2],z[3],z[0]['order']) for z in mode_records[mode]}
+            cur={z[0]['loc']:(z[1],z[2],z[3],z[0]['order']) for z in mode_records[mode]}
             changed=[]
             for loc in sorted(set(base)|set(cur)):
                 if base.get(loc)!=cur.get(loc): changed.append({'loc':loc,'baseline':base.get(loc),'treatment':cur.get(loc)})

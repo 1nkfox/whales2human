@@ -36,3 +36,6 @@ The staged S01 file's independently recomputed SHA-256 is `1856c8bf915cc5ae6f928
 ### 2026-12-23 · Encounter-key normalization before scoring
 
 The encounter ledger stores S19A view IDs without the `sw` prefix while the CSV `Tag` field includes it. Both implementations now apply the ledger's established `sw` prefix when joining dates. This fixes a pre-score input-join error; no scores were produced before the correction.
+### 2026-12-23 · Replay implementation correction
+
+The first full replay attempt read and transiently scored the data, then failed when building the cross-treatment locator map because conflict rows are stored as `(record, B, C, D)` tuples. No result files were written from that attempt. Corrected locator access before accepting or independently checking any result; subsequent output remains exploratory on these already-known encounters.
