@@ -38,6 +38,7 @@ These lines were in the plan, decide nothing, and come from our program alone.
 - **Trains of clicks, not whales.** [#1670](https://github.com/DenisSergeevitch/whales2human/pull/1670) could not establish what share of the listed clicks are sperm whales, and no person who knows the sound has checked a sample. No size or sex was measured.
 - **One hydrophone** cannot tell a whale that is absent or silent from one that is harder to hear.
 - One place, and visits close in time may be the same animals.
+- **The p value and range count on two assumptions.** The visits are independent, though they are only runs of detection dates, not 59 known encounters. And without a night effect a visit's difference is as likely to be up as down, which uneven numbers of day hours do not guarantee. Turning the sun's phase within visits, which assumes something else, gives p = .354 (1,000 turns).
 
 ## Two scorers
 
