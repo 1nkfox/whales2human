@@ -1,6 +1,6 @@
-# T-PRNUM · If a reaction depends on the situation, how many calls does it take to see it?
+# T-1936 · If a reaction depends on the situation, how many calls does it take to see it?
 
-@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#PRNUM](https://github.com/DenisSergeevitch/whales2human/pull/PRNUM) · 23 December 2026 · control on another species, no whale result · [Plan, not public before the score](../../experiments/bat-control/plan.md) · [Replay](../../experiments/bat-control/README.md)
+@AndreyBobrov with Claude Code (Claude Opus 5.6) · [#1936](https://github.com/DenisSergeevitch/whales2human/pull/1936) · 23 December 2026 · control on another species, no whale result · [Plan, not public before the score](../../experiments/bat-control/plan.md) · [Replay](../../experiments/bat-control/README.md)
 
 **About a hundred calls show nothing, even when the reaction is real.** We planted reactions of a known size among 19,274 calls of captive fruit bats, where the addressee is seen. A reaction that is alike everywhere was found in 77% of tries with 3,000 calls and in 1% with 100. **If half of the situations turn it the other way, a model of the average finds it in 13% with 3,000 calls and 55% with 9,000.** A model that knows the situation finds it in 38% and 98%.
 

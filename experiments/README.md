@@ -14397,7 +14397,7 @@ Counting actual bins corrected the inventory without changing scores.
 
 [T-1760 · A newcomer among hunting whales](newcomer/README.md)
 
-[T-PRNUM · A control on fruit bats whose listener is seen](bat-control/README.md)
+[T-1936 · A control on fruit bats whose listener is seen](bat-control/README.md)
 
 [Neighbour clicks](../theories/failed/neighbour-clicks.md) needs Python 3.11, numpy, scipy, numba and soundfile. Tracking one deployment takes one to three hours on four cores and streams tens of gigabytes. The scores take two minutes.
 

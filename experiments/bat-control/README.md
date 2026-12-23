@@ -1,4 +1,4 @@
-# T-PRNUM · A control on fruit bats whose listener is seen
+# T-1936 · A control on fruit bats whose listener is seen
 
 [Result](../../theories/current/bat-control.md) · [Plan](plan.md) · [Score](output.txt) · [Planted reactions](planted.txt) · [Recount](recount/output.txt)
 
