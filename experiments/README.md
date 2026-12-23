@@ -42477,17 +42477,20 @@ No data are needed for these commands. They use made-up logs. Python 3.11 or new
 
 ```sh
 E=experiments/next-approach
+D=$(mktemp -d)
 python3 -I $E/next_approach.py --self-test
 python3 -I $E/next_approach.py --example "$D/example"
 python3 -I $E/next_approach.py --log "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv" --counts "$D/counts.csv"
 python3 -I $E/next_approach.py --together "$D/counts.csv"
 python3 -I $E/recount.py "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv"
+python3 -I $E/check_yes.py --self-test
+python3 -I $E/check_yes.py --look "$D/example/films.csv" "$D/example/moves.csv" "$D/example/codas.csv" "$D/example/blind.csv" --answers "$D/answers.csv"
 python3 -I $E/next_approach.py --simulate
 python3 -I $E/late_check.py
 python3 -I $E/pooled.py
 ```
 
-Expect `self-test passed: 600 films counted twice`. For the example, expect 2,981 seconds with 111 starts after a fresh coda, 2,974 seconds with 63 starts after an older one, the results 1.82 and 3.02, and `verdict: yes`. The example has a tripling built in. The recount gives the same counts, 1.8183 and 3.0192. The last three commands take about 15, 6 and 3 minutes. `late_check.py` compares ways to check a yes against the films ([output](next-approach/late_check.txt)). `pooled.py` puts small logs together ([output](next-approach/pooled.txt)). Add `--runs 50` to any of the three for a quick look, or `--scale 5` to `--simulate` for the [larger logs](next-approach/simulation-5x.txt). With a real log, `--log` is run once.
+Expect `self-test passed: 600 films counted twice`. For the example, expect 2,981 seconds with 111 starts after a fresh coda, 2,974 seconds with 63 starts after an older one, the results 1.82 and 3.02, and `verdict: yes`. The example has a tripling built in. The recount gives the same counts, 1.8183 and 3.0192. `check_yes.py` is the check of a yes, to be run where the films are. Its self-test ends with `three logs together`. The example has no films, so type any times to see how it works, or stop with Ctrl-C. It first names film `f220`, from 1:28 to 1:45. The last three commands take about 15, 7 and 3 minutes. `late_check.py` compares wordings of that check, and viewers who are a second off ([output](next-approach/late_check.txt)). `pooled.py` puts small logs together ([output](next-approach/pooled.txt)). Add `--runs 50` to any of the three for a quick look, or `--scale 5` to `--simulate` for the [larger logs](next-approach/simulation-5x.txt). With a real log, `--log` is run once.
 
 ## Received dive
 
