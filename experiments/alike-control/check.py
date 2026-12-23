@@ -118,7 +118,7 @@ for how in ("kind", "form"):
         marks, score.whale.SCALE = np.log(np.column_stack([np.maximum(t["call"][:, 1] - t["call"][:, 0], .05), t["call"][:, 2]])), .25
     c = score.whale.Codas(t["date"], t["who"], t["ex"], marks, t["call"][:, 0], None)
     e = [score.whale.steady(score.whale.surprise(t[v + "y"], t[v + "x"], c.whale), c) for v in ("after", "before")]
-    theirs = [score.whale.align(score.whale.pairs(c), v, np.arange(len(v))[:, None])[0] for v in e]
+    theirs = [score.SLOW[1](score.SLOW[0](c), v, np.arange(len(v))[:, None])[0] for v in e]
     print(f"sample {s}, {how}, {len(rows)} calls: sum over pairs for the five measures")
     for name, a, b in zip(("after", "before"), mine, theirs):
         print(f"  {name:7} check", *(f"{v:8.3f}" for v in a), "  score", *(f"{v:8.3f}" for v in b))

@@ -107,3 +107,15 @@ people's would have shown. "Blind" means the failure of T-1079 says little about
 - `off_camera` in the movement layer also makes a call unusable.
 - 170 people in the 46 meetings have both layers, from 15 groups. Dialogue acts exist for all. A sample reaches 83% of the 2,071 calls on average
   (55 to 100%), above the limit of half.
+
+## Changed after the first score
+
+2026-12-23. Named so that the first numbers stay visible.
+
+- **A mistake.** In some samples a rare movement never occurs, or occurs only on the largest date. Its spread is zero and its score was
+  rounding noise. Such a measure is now replaced by a copy of measure (3), so that four are tried. We found it when a variant with empty measures said yes
+  in 100 of 100. The gate and the score were run again. First run, yes: gate 1, 40, 2 and 38 of 40; people 3 and 3 of 100, strangers 2 and 3 of 100
+  (commits `Gate passed before scoring` and `Score: blind to people`). Second run: `output.txt`. No verdict changed.
+- The sum over pairs is computed from a factor of the likeness and not from the table of all pairs. `--self-check` compares the two.
+- Not run: the pairing broken for half and three quarters of the calls. It was meant to find how weak an answer the test still sees, and it saw none.
+- Added: strangers beside each variant, and [posthoc.py](posthoc.py), all of it chosen after the score.

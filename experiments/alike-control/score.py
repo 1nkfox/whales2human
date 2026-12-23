@@ -237,7 +237,7 @@ def table(sample, merge=False, quiet=False, start=False):
     for d in sample:
         if merge:
             a = d["q"]["layers"]
-            d = {**d, "q": {**d["q"], "layers": [a[0] + a[1] + a[2], [], [], a[3], a[4]]}}
+            d = {**d, "q": {**d["q"], "layers": [a[0] + a[1] + a[2]] * 3 + a[3:]}}
         for r in d["rows"]:
             v = d["heard"][r]
             m = silent(d["q"], v) if quiet else np.ones(len(r), bool)
@@ -256,7 +256,39 @@ def table(sample, merge=False, quiet=False, start=False):
     return {k: np.concatenate(v) for k, v in part.items()}
 
 
-def judge(t, how, rng, scale=.25, broken=0.0):
+def roots(c):
+    """same_call.pairs without building the table of all pairs: likeness = F F', by pivoted Cholesky to 1e-10,
+    centred by exchange and weighted by listener."""
+    x = c.gaps
+    left, cols = np.ones(len(x)), []
+    while left.max() > 1e-10:
+        i = int(left.argmax())
+        k = np.exp(-((x - x[i]) ** 2).sum(1) / (2 * whale.SCALE ** 2))
+        for f in cols:
+            k = k - f * f[i]
+        cols.append(k / np.sqrt(left[i]))
+        left = np.maximum(left - cols[-1] ** 2, 0)
+    group = np.unique(c.whale, return_inverse=True)[1]
+    return whale.centred(np.column_stack(cols), c.exchange) / np.sqrt(np.bincount(group)[group])[:, None], group
+
+
+def products(k, e, idx):
+    """same_call.align for such roots: all pairs minus the pairs inside one listener."""
+    f, group = k
+    out = np.zeros((idx.shape[1], e.shape[1]))
+    whole = 0
+    for g in range(group.max() + 1):
+        m = group == g
+        v = np.tensordot(f[m].T, e[idx[m]], 1)
+        whole, out = whole + v, out - (v ** 2).sum(0)
+    return out + (whole ** 2).sum(0)
+
+
+SLOW = whale.pairs, whale.align
+whale.pairs, whale.align = roots, products
+
+
+def judge(t, how, rng, scale=.25):
     call = t["call"]
     if how == "kind":
         marks, whale.SCALE = 100 * np.eye(6)[call[:, 3].astype(int)], .1
@@ -264,14 +296,12 @@ def judge(t, how, rng, scale=.25, broken=0.0):
         marks, whale.SCALE = np.log(np.column_stack([np.maximum(call[:, 1] - call[:, 0], .05), call[:, 2]])), scale
     c = whale.Codas(t["date"], t["who"], t["ex"], marks, call[:, 0], call[:, 3])
     e = [whale.surprise(t[v + "y"], t[v + "x"], c.whale) for v in ("after", "before")]
-    if broken:
-        for q in range(c.exchange.max() + 1):
-            k = np.flatnonzero(c.exchange == q)
-            k = k[rng.random(len(k)) < broken]
-            to = rng.permutation(k)
-            e[0][k], e[1][k] = e[0][to], e[1][to]
-    with np.errstate(invalid="ignore", divide="ignore"):
-        r = whale.rule(*e, c, DRAWS, rng)
+    rest = t["date"] != whale.LARGEST
+    flat = [min(np.ptp(t[v + "y"][m, i]) for v in ("after", "before") for m in (rest, slice(None))) == 0 for i in range(5)]
+    for v in e:                                      # a measure that never occurs cannot score: four are tried
+        v[:, flat] = v[:, [2]]
+    r = whale.rule(*e, c, DRAWS, rng)
+    assert np.isfinite(np.concatenate([r["z"], r["z before"], r["rest"]["z"], r["rest"]["z before"]])).all(), "a measure never occurs"
     return r
 
 
@@ -282,7 +312,7 @@ def one(job):
     sample = draw(rng, what != "people")
     if what == "planted":
         plant(sample, how, rng)
-    judged = {k: options[k] for k in ("scale", "broken") if k in options}
+    judged = {k: options[k] for k in ("scale",) if k in options}
     t = table(sample, **{k: v for k, v in options.items() if k not in judged})
     r = judge(t, how, np.random.default_rng([SEED, s, use, 9]), **judged)
     top = int(np.argmax(r["z"]))
@@ -331,6 +361,13 @@ def self_check():
                 v = np.column_stack([a, a + rng.uniform(.3, 3, 260), rng.integers(1, 9, 260), rng.integers(0, 6, 260)])
                 layers = [[(x, x + 1) for x in np.sort(rng.uniform(0, 2500, 120))] for _ in range(5)]
                 P[f"G{g:02}{m}", w] = {"calls": v, "acts": True, "complete": True, "layers": layers, "blind": [(300, 310)], "lo": 0, "hi": 2500}
+    t = table(draw(np.random.default_rng(1)))
+    for how in ("kind", "form"):
+        new = judge(t, how, np.random.default_rng(2))
+        whale.pairs, whale.align = SLOW
+        old = judge(t, how, np.random.default_rng(2))
+        whale.pairs, whale.align = roots, products
+        assert np.allclose(new["z"], old["z"], atol=1e-5) and new["p"] == old["p"] and new["holds"] == old["holds"]
     print("self-check", one((0, "planted", "kind", {})), one((0, "unplanted", "kind", {})))
 
 
@@ -357,6 +394,8 @@ if __name__ == "__main__":
                 sweep(pool, 100, "people", how)
                 sweep(pool, 100, "strangers", how)
             if a.more:
-                for o in ({"broken": .5}, {"broken": .75}, {"merge": True}, {"quiet": True}, {"start": True},
-                          *([{"scale": .1}, {"scale": .5}] if how == "form" else [])):
+                for o in ({"merge": True}, {"quiet": True}, {"start": True}):
+                    sweep(pool, 100, "people", how, **o)
+                    sweep(pool, 100, "strangers", how, **o)
+                for o in ({"scale": .1}, {"scale": .5}) if how == "form" else ():
                     sweep(pool, 100, "people", how, **o)
