@@ -67,7 +67,7 @@ Hashes are checked before scoring. The six held dates are listed in the
 plan. The 41 other labelled rows outside the 190 held clips can enter
 training. Tested with Python 3.11, NumPy 2.4.6 and scikit-learn 1.7.2.
 The [separate recount](id-blockreject-check.txt) uses the standard
-library on the primary decision log.
+library on both decision logs.
 
 ~~~sh
 python3 -IB experiments/id_blockreject.py ../inputs | cmp - experiments/id-blockreject-results.txt
