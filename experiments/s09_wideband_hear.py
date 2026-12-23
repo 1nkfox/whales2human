@@ -649,14 +649,17 @@ def main() -> None:
         raise SystemExit("Provide --s09-dir, --sha256, and --out-json (or --selftest).")
 
     t0 = time.time()
-    verify_sha256_manifest(args.s09_dir, args.sha256)
+    expected_hashes = verify_sha256_manifest(args.s09_dir, args.sha256)
+    pinned_dates = sorted({pathlib.Path(rel).parts[0] for rel in expected_hashes})
     sos_det = butter(4, [2000.0, 20000.0], btype="bandpass", fs=FS, output="sos")
     sos_16 = butter(4, [2000.0, 7500.0], btype="bandpass", fs=FS, output="sos")
     sos_wb = butter(4, [2000.0, 45000.0], btype="bandpass", fs=FS, output="sos")
 
-    date_dirs = sorted(p for p in args.s09_dir.iterdir() if p.is_dir() and (p / "meta.json").exists())
-    # Enforce strict exclusion of development date 2023-12-15
-    date_dirs = [p for p in date_dirs if p.name != "2023-12-15"]
+    # Restrict strictly to directories pinned in the verified SHA-256 manifest and exclude 2023-12-15
+    date_dirs = [args.s09_dir / dt for dt in pinned_dates if dt != "2023-12-15"]
+    for d_dir in date_dirs:
+        if not (d_dir / "meta.json").exists():
+            raise FileNotFoundError(f"Missing meta.json for pinned date directory: {d_dir}")
     print(f"Processing {len(date_dirs)} blind S09 dates (2023-12-15 strictly excluded)...", flush=True)
 
     records: dict[str, dict] = {}
@@ -664,6 +667,10 @@ def main() -> None:
     for d_dir in date_dirs:
         rec = process_date(d_dir, sos_det, sos_16, sos_wb)
         dt = rec["date"]
+        if dt == "2023-12-15":
+            raise RuntimeError(f"Development date 2023-12-15 found inside {d_dir}/meta.json")
+        if dt != d_dir.name or dt in records:
+            raise RuntimeError(f"Invalid or duplicate date {dt!r} in directory {d_dir.name!r}")
         records[dt] = rec
         date_summary[dt] = dict(
             ref_buoy=rec["ref_buoy"],

@@ -39,9 +39,11 @@ PRECAP = 6000
 MAX_PAIRS = 4000
 REG = 1.0
 PARITY_TOL = 1e-4
+IPI_TIE_TOL = 5e-4  # Documented per-date discrete 0.01 ms IPI tie-break tolerance in H3c
 
 NON_T1030_DATES = {"2023-12-01", "2023-12-03", "2023-12-14", "2023-12-22", "2024-01-05"}
 ADJACENT_DROP_DATES = {"2023-12-19", "2024-01-05"}
+ALL_LT24H_DROP_DATES = {"2023-12-01", "2023-12-19", "2024-01-05"}  # 2023-12-01 is 21h44m22s after 2023-11-30
 
 NFFT = 1024
 FREQS = np.fft.rfftfreq(NFFT, d=1.0 / FS)
@@ -82,21 +84,24 @@ def digest_file(p: pathlib.Path) -> str:
     return h.hexdigest()
 
 
-def verify_manifest(root: pathlib.Path, sha_path: pathlib.Path) -> int:
+def verify_manifest(root: pathlib.Path, sha_path: pathlib.Path) -> tuple[int, list[str]]:
     cnt = 0
+    dates: set[str] = set()
     for raw in sha_path.read_text().splitlines():
         raw = raw.strip()
         if not raw:
             continue
         eh, rel = raw.split(None, 1)
-        fp = root / rel.strip()
+        rel_s = rel.strip()
+        fp = root / rel_s
         if not fp.exists():
             raise FileNotFoundError(f"Missing pinned slice: {fp}")
         got = digest_file(fp)
         if got != eh.strip():
-            raise RuntimeError(f"SHA-256 mismatch on {rel}: {got} != {eh}")
+            raise RuntimeError(f"SHA-256 mismatch on {rel_s}: {got} != {eh}")
+        dates.add(pathlib.Path(rel_s).parts[0])
         cnt += 1
-    return cnt
+    return cnt, sorted(dates)
 
 
 def auc_rankdata(y: np.ndarray, s: np.ndarray) -> float:
@@ -356,7 +361,9 @@ def match_partners_and_3d(
     other_clicks: dict[str, list[dict]],
     bpos_fn,
     shift_s: float = 0.0,
-) -> tuple[dict[str, list[tuple[int, dict]]], dict[int, float]]:
+    use_mode_strict: bool = False,
+    unique_partner_clicks: bool = False,
+) -> tuple[dict[str, list[tuple[int, dict]]], dict[int, float], int, dict[str, dict[str, int]]]:
     partner_matches: dict[str, list[tuple[int, dict]]] = {ob: [] for ob in others}
     track_tdoas: dict[int, dict[str, float]] = defaultdict(dict)
     sw_by_w: dict[int, list[int]] = defaultdict(list)
@@ -375,6 +382,7 @@ def match_partners_and_3d(
             clist = [z[1] for z in shifted]
         other_ts_sorted[ob] = (ts_o, clist)
 
+    raw_assign: dict[str, list[tuple[int, int, int, float]]] = {ob: [] for ob in others}
     for w_id, idxs in sw_by_w.items():
         t_mid = track_meta[w_id]["t_mid"]
         p_ref = bpos_fn(ref_b, t_mid)
@@ -402,17 +410,42 @@ def match_partners_and_3d(
             inliers = [d for d in diffs if abs(d - mode_dt) <= 0.008]
             if len(inliers) < 8:
                 continue
-            med_dt = float(np.median(inliers))
-            track_tdoas[w_id][ob] = med_dt
+            center_dt = mode_dt if use_mode_strict else float(np.median(inliers))
+            track_tdoas[w_id][ob] = center_dt
             for idx_s in idxs:
                 tr = sw_clicks[idx_s]["t"]
-                lo = int(np.searchsorted(t_o, tr + med_dt - 0.008))
-                hi = int(np.searchsorted(t_o, tr + med_dt + 0.008))
+                lo_t = max(tr - max_d, tr + center_dt - 0.008) if use_mode_strict else (tr + center_dt - 0.008)
+                hi_t = min(tr + max_d, tr + center_dt + 0.008) if use_mode_strict else (tr + center_dt + 0.008)
+                lo = int(np.searchsorted(t_o, lo_t))
+                hi = int(np.searchsorted(t_o, hi_t))
                 if hi > lo:
-                    best_j = min(range(lo, hi), key=lambda j: abs((float(t_o[j]) - tr) - med_dt))
-                    partner_matches[ob].append((idx_s, clist[best_j]))
+                    best_j = min(range(lo, hi), key=lambda j: abs((float(t_o[j]) - tr) - center_dt))
+                    err = abs((float(t_o[best_j]) - tr) - center_dt)
+                    raw_assign[ob].append((idx_s, best_j, w_id, err))
+
+    conflict_stats: dict[str, dict[str, int]] = {}
+    for ob in others:
+        _, clist = other_ts_sorted[ob]
+        by_j: dict[int, list[tuple[int, int, int, float]]] = defaultdict(list)
+        for item in raw_assign[ob]:
+            by_j[item[1]].append(item)
+        multi_track_assigns = sum(len(v) for v in by_j.values() if len({x[2] for x in v}) > 1)
+        conflict_stats[ob] = dict(
+            n_assignments=len(raw_assign[ob]),
+            n_multi_track_conflicts=multi_track_assigns,
+        )
+        if unique_partner_clicks:
+            kept = []
+            for j, items in by_j.items():
+                best_item = min(items, key=lambda x: (x[3], x[0]))
+                kept.append(best_item)
+            kept.sort(key=lambda x: x[0])
+            partner_matches[ob] = [(x[0], clist[x[1]]) for x in kept]
+        else:
+            partner_matches[ob] = [(x[0], clist[x[1]]) for x in raw_assign[ob]]
 
     track_range: dict[int, float] = {}
+    z_bound_hits = 0
     if len(others) == 3:
         for w_id, tdoas in track_tdoas.items():
             if len(tdoas) != 3:
@@ -426,7 +459,9 @@ def match_partners_and_3d(
             r_ref = float(np.linalg.norm(x_sol - p_ref))
             if rms_ms <= 3.0 and r_ref <= 6000.0:
                 track_range[w_id] = r_ref
-    return partner_matches, track_range
+                if float(x_sol[2]) >= -5.01:
+                    z_bound_hits += 1
+    return partner_matches, track_range, z_bound_hits, conflict_stats
 
 
 def process_date_indep(d_dir: pathlib.Path, sos_det, sos_16, sos_wb) -> dict:
@@ -538,21 +573,46 @@ def process_date_indep(d_dir: pathlib.Path, sos_det, sos_16, sos_wb) -> dict:
         xo = np.load(d_dir / f"Rec-{ob}_top.npy", mmap_mode="r")
         other_clicks[ob] = detect_single_ch(np.array(xo, dtype=np.float32), sos_det, sos_16, sos_wb)
 
-    partner_matches, track_range = match_partners_and_3d(sw_clicks, track_meta, ref_b, others, other_clicks, bpos, shift_s=0.0)
-    _, decoy_range = match_partners_and_3d(sw_clicks, track_meta, ref_b, others, other_clicks, bpos, shift_s=5.0)
+    partner_matches, track_range, z_bound_hits, conflict_stats = match_partners_and_3d(
+        sw_clicks, track_meta, ref_b, others, other_clicks, bpos, shift_s=0.0
+    )
+    strict_matches, strict_range, strict_z_hits, _ = match_partners_and_3d(
+        sw_clicks, track_meta, ref_b, others, other_clicks, bpos,
+        shift_s=0.0, use_mode_strict=True, unique_partner_clicks=True
+    )
+    _, decoy_range, _, _ = match_partners_and_3d(
+        sw_clicks, track_meta, ref_b, others, other_clicks, bpos, shift_s=5.0
+    )
+    # Median inter-buoy baselines (m) from tracks.npz
+    baselines_m: dict[str, float] = {}
+    if f"Rec-{ref_b}_x" in trk_npz:
+        p0 = np.array([float(np.nanmedian(trk_npz[f"Rec-{ref_b}_{ax}"])) for ax in ("x", "y", "z")])
+        for ob in others:
+            if f"Rec-{ob}_x" in trk_npz:
+                po = np.array([float(np.nanmedian(trk_npz[f"Rec-{ob}_{ax}"])) for ax in ("x", "y", "z")])
+                if np.isfinite(p0).all() and np.isfinite(po).all():
+                    baselines_m[ob] = float(np.linalg.norm(po - p0))
 
     return dict(
         date=dt,
         ref_buoy=ref_b,
         other_buoys=others,
         buoys=meta["buoys"],
+        n_coh=len(coh),
         n_sw_tracks=wid,
+        n_sw_clicks=len(sw_clicks),
         sw_clicks=sw_clicks,
         spans=spans,
         track_meta=track_meta,
         track_range_m=track_range,
+        z_bound_hits=z_bound_hits,
+        conflict_stats=conflict_stats,
+        strict_matches=strict_matches,
+        strict_range_m=strict_range,
+        strict_z_hits=strict_z_hits,
         decoy_range_m=decoy_range,
         partner_matches=partner_matches,
+        baselines_m=baselines_m,
     )
 
 
@@ -683,7 +743,7 @@ def run_selftest() -> None:
     a = auc_rankdata(y, pred_newton(X, mod))
     if a < 0.85:
         raise RuntimeError(f"Newton-IRLS AUC unexpectedly low: {a}")
-    print(f"  [PASS 1/4] Damped Newton-IRLS converged cleanly (AUC={a:.4f})")
+    print(f"  [PASS 1/5] Damped Newton-IRLS converged cleanly (AUC={a:.4f})")
 
     # 2) Meet-in-the-middle exact sign-flip vs brute-force itertools.product
     v10 = [0.14, 0.21, -0.03, 0.09, 0.18, 0.05, 0.11, -0.02, 0.16, 0.08]
@@ -692,7 +752,7 @@ def run_selftest() -> None:
     p_brute = sum(1 for sg in itertools.product((-1.0, 1.0), repeat=10) if abs(sum(a * b for a, b in zip(sg, v10))) >= obs - 1e-11) / 1024.0
     if abs(p_mitm - p_brute) > 1e-12 or m_mitm != "exact_2^10":
         raise RuntimeError(f"MITM mismatch: {p_mitm} vs {p_brute}")
-    print(f"  [PASS 2/4] Meet-in-the-middle exact sign-flip matches brute force ({p_mitm:.6f})")
+    print(f"  [PASS 2/5] Meet-in-the-middle exact sign-flip matches brute force ({p_mitm:.6f})")
 
     # 3) QR absorption projection annihilates quadratic absorption exactly
     quad = 1.5 - 0.35 * FC_KHZ - 0.012 * (FC_KHZ ** 2)
@@ -700,7 +760,7 @@ def run_selftest() -> None:
     resid = quad - Q_ABS @ (Q_ABS.T @ quad)
     if float(np.linalg.norm(resid)) > 1e-12:
         raise RuntimeError(f"QR failed to annihilate quadratic absorption: {np.linalg.norm(resid)}")
-    print("  [PASS 3/4] QR orthogonal [1, f, f^2] projection verified")
+    print("  [PASS 3/5] QR orthogonal [1, f, f^2] projection verified")
 
     # 4) Analytic-gradient 3D hyperbolic solver recovers exact synthetic source
     p_ref = np.array([0.0, 0.0, -19.0])
@@ -712,15 +772,127 @@ def run_selftest() -> None:
     err_m = float(np.linalg.norm(sol_x - true_x))
     if err_m > 1e-2 or rms_ms > 1e-3:
         raise RuntimeError(f"3D hyperbolic solver error too large: {err_m} m, rms={rms_ms} ms")
-    print(f"  [PASS 4/4] Analytic-gradient 3D hyperbolic solver exact (err={err_m:.2e} m, rms={rms_ms:.2e} ms)")
-    print("ALL 4 VERIFIER SELFTESTS PASSED.")
+    print(f"  [PASS 4/5] Analytic-gradient 3D hyperbolic solver exact (err={err_m:.2e} m, rms={rms_ms:.2e} ms)")
+
+    # 5) Negative mutation tests against recursive full-field parity validator (6 mutations)
+    import copy
+    base_indep = {
+        "date_summary": {"2024-01-01": {"ref_buoy": "B", "other_buoys": ["C"], "n_coh": 100, "n_sw_tracks": 4, "n_sw_clicks": 80, "n_4buoy_localized_tracks": 2}},
+        "regimes": {"SHORT": {"n_dates": 1, "dates": ["2024-01-01"], "dt_sanity_auc_mean": 0.5, "dt_sanity_per_date": {"2024-01-01": 0.5}, "lodo": {}}},
+        "H1_transfer": {"verdict": "PASS_H1_TRANSFER", "models": {"M_AMP16": {"auc_short": 0.71, "mean_auc_drop": 0.16, "ci95_auc_drop": [0.11, 0.21], "passed_model_gate": True}}},
+        "H2_wideband_gain": {"verdict": "FAIL_OR_UNDERPOWERED", "wb_minus_spec16_LONG": {"mean": -0.005, "ci95": [-0.09, 0.08], "p_date": 0.96, "per_date": {"2024-01-01": -0.005}}},
+        "H3_absorption_vs_voice": {
+            "H3a_range_vs_hf_tilt": {"n_dates": 2, "verdict": "FAIL_OR_UNDERPOWERED", "tracks_per_date": {"2024-01-01": 4}},
+            "H3b_range_matched_LONG": {"M_SLOPE_WB": {"near_le_400m": {"n_dates": 2, "mean_auc": 0.59, "dt_sanity_mean": 0.50, "per_date": {"2024-01-01": 0.59}}}},
+            "H3c_cross_buoy_attribution": {"same_depth": {"LONG": {"dt_sanity_auc_mean": 0.50, "models": {"M_SPEC_WB": {"same_buoy_mean_auc": 0.62, "cross_buoy_mean_auc": 0.60, "per_date_same_buoy": {"2024-01-01": 0.62}, "per_date_cross_buoy": {"2024-01-01": 0.60}}}}}},
+        },
+        "H4_ipi_depth_trap": {"verdict": "FAIL_OR_UNDERPOWERED", "same_minus_cross_depth_ipi_corr": {"mean": -0.09, "ci95": [-0.29, 0.11], "p_date": 0.39}},
+    }
+    e0, _ = validate_primary_json(copy.deepcopy(base_indep), base_indep)
+    if e0:
+        raise RuntimeError(f"Clean base failed parity validator: {e0}")
+    mutations = [
+        ("delete_H2", lambda d: d.__setitem__("H2_wideband_gain", {})),
+        ("date_summary_tracks", lambda d: d["date_summary"]["2024-01-01"].__setitem__("n_sw_tracks", 999)),
+        ("H1_auc_short", lambda d: d["H1_transfer"]["models"]["M_AMP16"].__setitem__("auc_short", 0.01)),
+        ("H4_ci95", lambda d: d["H4_ipi_depth_trap"]["same_minus_cross_depth_ipi_corr"].__setitem__("ci95", [3.0, 4.0])),
+        ("H3c_per_date_zero", lambda d: d["H3_absorption_vs_voice"]["H3c_cross_buoy_attribution"]["same_depth"]["LONG"]["models"]["M_SPEC_WB"]["per_date_cross_buoy"].__setitem__("2024-01-01", 0.0)),
+        ("H3b_shift_0p004", lambda d: d["H3_absorption_vs_voice"]["H3b_range_matched_LONG"]["M_SLOPE_WB"]["near_le_400m"].__setitem__("mean_auc", 0.594)),
+    ]
+    for mname, fn in mutations:
+        mut = copy.deepcopy(base_indep)
+        fn(mut)
+        em, _ = validate_primary_json(mut, base_indep)
+        if not em:
+            raise RuntimeError(f"Negative mutation test failed to catch {mname}")
+    print("  [PASS 5/5] Full-field recursive parity validator caught 6/6 negative mutations")
+    print("ALL 5 VERIFIER SELFTESTS PASSED.")
 
 
-def check_parity(name: str, got: float | None, exp: float | None, errs: list[str], tol: float = PARITY_TOL) -> None:
-    if got is None and exp is None:
-        return
-    if got is None or exp is None or abs(got - exp) > tol:
-        errs.append(f"{name}: indep={got} vs primary={exp} (tol={tol})")
+def validate_primary_json(primary: dict, indep: dict) -> tuple[list[str], dict]:
+    """Fail-closed recursive validator comparing every key/value of indep against primary."""
+    errs: list[str] = []
+    stats = dict(
+        n_strict_1e4_checks=0,
+        max_strict_1e4_diff=0.0,
+        max_strict_1e4_path="",
+        n_ipi_tie_checks=0,
+        max_ipi_tie_diff=0.0,
+        ipi_tie_gt_1e4=[],
+        n_exact_checks=0,
+    )
+
+    def is_ipi_per_date_path(path: str) -> bool:
+        return (
+            "H3c_cross_buoy_attribution." in path
+            and ".M_IPI_WB." in path
+            and (".per_date_same_buoy." in path or ".per_date_cross_buoy." in path)
+        )
+
+    def walk(path: str, p_val, i_val) -> None:
+        if isinstance(i_val, dict):
+            if not isinstance(p_val, dict):
+                errs.append(f"{path}: expected dict, got {type(p_val).__name__}")
+                return
+            if set(p_val.keys()) != set(i_val.keys()):
+                missing = sorted(set(i_val.keys()) - set(p_val.keys()))
+                extra = sorted(set(p_val.keys()) - set(i_val.keys()))
+                errs.append(f"{path}: key mismatch missing={missing} extra={extra}")
+            for k in sorted(set(i_val.keys()) & set(p_val.keys())):
+                walk(f"{path}.{k}" if path else str(k), p_val[k], i_val[k])
+        elif isinstance(i_val, list):
+            if not isinstance(p_val, list) or len(p_val) != len(i_val):
+                errs.append(f"{path}: list length/type mismatch primary={p_val} indep={i_val}")
+                return
+            for idx, (pv, iv) in enumerate(zip(p_val, i_val)):
+                walk(f"{path}[{idx}]", pv, iv)
+        elif isinstance(i_val, bool) or isinstance(i_val, int) or isinstance(i_val, str) or i_val is None:
+            stats["n_exact_checks"] += 1
+            if type(p_val) is not type(i_val) or p_val != i_val:
+                errs.append(f"{path}: exact mismatch primary={p_val!r} indep={i_val!r}")
+        elif isinstance(i_val, float):
+            if not isinstance(p_val, (int, float)) or isinstance(p_val, bool):
+                errs.append(f"{path}: expected float, got {p_val!r}")
+                return
+            diff = abs(float(p_val) - float(i_val))
+            if is_ipi_per_date_path(path):
+                stats["n_ipi_tie_checks"] += 1
+                if diff > stats["max_ipi_tie_diff"]:
+                    stats["max_ipi_tie_diff"] = diff
+                if diff > PARITY_TOL:
+                    stats["ipi_tie_gt_1e4"].append(dict(path=path, primary=float(p_val), indep=float(i_val), abs_diff=diff))
+                if diff > IPI_TIE_TOL:
+                    errs.append(f"{path}: diff={diff:.6g} > IPI_TIE_TOL={IPI_TIE_TOL} (primary={p_val} indep={i_val})")
+            else:
+                stats["n_strict_1e4_checks"] += 1
+                if diff > stats["max_strict_1e4_diff"]:
+                    stats["max_strict_1e4_diff"] = diff
+                    stats["max_strict_1e4_path"] = path
+                if diff > PARITY_TOL:
+                    errs.append(f"{path}: diff={diff:.6g} > tol={PARITY_TOL} (primary={p_val} indep={i_val})")
+        else:
+            errs.append(f"{path}: unsupported type {type(i_val).__name__}")
+
+    for top_k in sorted(indep.keys()):
+        if top_k not in primary:
+            errs.append(f"{top_k}: missing top-level key in primary JSON")
+        else:
+            walk(top_k, primary[top_k], indep[top_k])
+    return errs, stats
+
+
+def summarize_paired_indep(vals: list[float], per_date_map: dict[str, float]) -> dict:
+    pv, pm = exact_signflip_mitm(vals)
+    return dict(
+        n_dates=len(vals),
+        mean=float(np.mean(vals)),
+        ci95=t_ci95(vals) if len(vals) >= 2 else None,
+        p_date=pv,
+        p_method=pm,
+        n_pos=int(sum(v > 0 for v in vals)),
+        n_neg=int(sum(v < 0 for v in vals)),
+        per_date=per_date_map,
+    )
 
 
 def summarize_sensitivity_lodo(dd_s: dict[str, dict], dd_l: dict[str, dict], subset_dates: list[str] | None = None) -> dict:
@@ -765,180 +937,19 @@ def summarize_sensitivity_lodo(dd_s: dict[str, dict], dd_l: dict[str, dict], sub
     return out
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--selftest", action="store_true")
-    ap.add_argument("--s09-dir", type=pathlib.Path)
-    ap.add_argument("--sha256", type=pathlib.Path)
-    ap.add_argument("--primary-json", type=pathlib.Path)
-    ap.add_argument("--out-json", type=pathlib.Path)
-    args = ap.parse_args()
-
-    if args.selftest:
-        run_selftest()
-        return
-    if not (args.s09_dir and args.sha256 and args.primary_json and args.out_json):
-        raise SystemExit("Provide --s09-dir, --sha256, --primary-json, --out-json (or --selftest).")
-
-    t0 = time.time()
-    n_pinned = verify_manifest(args.s09_dir, args.sha256)
-    primary = json.loads(args.primary_json.read_text())
-
-    sos_det = iirfilter(4, [2000.0 / (0.5 * FS), 20000.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
-    sos_16 = iirfilter(4, [2000.0 / (0.5 * FS), 7500.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
-    sos_wb = iirfilter(4, [2000.0 / (0.5 * FS), 45000.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
-
-    date_dirs = sorted(p for p in args.s09_dir.iterdir() if p.is_dir() and (p / "meta.json").exists() and p.name != "2023-12-15")
-    records = {}
-    for d_dir in date_dirs:
-        rec = process_date_indep(d_dir, sos_det, sos_16, sos_wb)
-        records[rec["date"]] = rec
-
-    dd_s = build_regime_indep(records, 0.05, 2.50, 0.25)
-    dd_m = build_regime_indep(records, 5.0, 20.0, 2.0)
-    dd_l = build_regime_indep(records, 20.0, 60.0, 2.0)
-
-    # 1. Zero-shared-code parity verification against primary JSON
-    parity_errors: list[str] = []
-    lodo_res = {}
-    lodo_mods = {}
-    lodo_probs = {}
-    for rname, dd in (("SHORT", dd_s), ("MEDIUM", dd_m), ("LONG", dd_l)):
-        dates = sorted(dd.keys())
-        p_reg = primary["regimes"][rname]
-        if dates != p_reg["dates"]:
-            parity_errors.append(f"{rname}.dates mismatch: {dates} vs {p_reg['dates']}")
-        dt_pd = {d: auc_rankdata(dd[d]["y"], dd[d]["dt"]) for d in dates}
-        dt_m = float(np.mean(list(dt_pd.values()))) if dates else None
-        check_parity(f"{rname}.dt_sanity_auc_mean", dt_m, p_reg["dt_sanity_auc_mean"], parity_errors)
-        for d in dates:
-            check_parity(f"{rname}.dt_sanity.{d}", dt_pd[d], p_reg["dt_sanity_per_date"].get(d), parity_errors)
-        lodo_res[rname], lodo_mods[rname], lodo_probs[rname] = {}, {}, {}
-        if len(dates) >= 2:
-            for mn, cols in COLS.items():
-                pd, mods, probs = run_lodo_irls(dd, cols, dates)
-                lodo_res[rname][mn] = pd
-                lodo_mods[rname][mn] = mods
-                lodo_probs[rname][mn] = probs
-                p_m = p_reg["lodo"][mn]
-                check_parity(f"{rname}.{mn}.mean_auc", float(np.mean([pd[d]["auc"] for d in dates])), p_m["mean_auc"], parity_errors)
-                check_parity(f"{rname}.{mn}.mean_ber", float(np.mean([pd[d]["ber"] for d in dates])), p_m["mean_ber"], parity_errors)
-                ci_a = t_ci95([pd[d]["auc"] for d in dates])
-                ci_b = t_ci95([pd[d]["ber"] for d in dates])
-                check_parity(f"{rname}.{mn}.ci95_auc[0]", ci_a[0], p_m["ci95_auc"][0], parity_errors)
-                check_parity(f"{rname}.{mn}.ci95_auc[1]", ci_a[1], p_m["ci95_auc"][1], parity_errors)
-                check_parity(f"{rname}.{mn}.ci95_ber[0]", ci_b[0], p_m["ci95_ber"][0], parity_errors)
-                check_parity(f"{rname}.{mn}.ci95_ber[1]", ci_b[1], p_m["ci95_ber"][1], parity_errors)
-                for d in dates:
-                    check_parity(f"{rname}.{mn}.{d}.auc", pd[d]["auc"], p_m["per_date"][d]["auc"], parity_errors)
-                    check_parity(f"{rname}.{mn}.{d}.ber", pd[d]["ber"], p_m["per_date"][d]["ber"], parity_errors)
-                    if pd[d]["n1"] != p_m["per_date"][d]["n1"] or pd[d]["n0"] != p_m["per_date"][d]["n0"]:
-                        parity_errors.append(f"{rname}.{mn}.{d}.n mismatch")
-
-    # Verify H1, H2, H3a, H3b, H3c, H4 full parity
-    both_sl = sorted(set(dd_s) & set(dd_l))
-    dt_s_ok = primary["regimes"]["SHORT"]["dt_sanity_auc_mean"] is not None and 0.48 <= primary["regimes"]["SHORT"]["dt_sanity_auc_mean"] <= 0.52
-    dt_l_ok = primary["regimes"]["LONG"]["dt_sanity_auc_mean"] is not None and 0.48 <= primary["regimes"]["LONG"]["dt_sanity_auc_mean"] <= 0.52
-    h1_gates = {}
-    if len(both_sl) >= 2:
-        for mn in COLS:
-            drops = [lodo_res["SHORT"][mn][d]["auc"] - lodo_res["LONG"][mn][d]["auc"] for d in both_sl]
-            rises = [lodo_res["LONG"][mn][d]["ber"] - lodo_res["SHORT"][mn][d]["ber"] for d in both_sl]
-            p_a, _ = exact_signflip_mitm(drops)
-            p_b, _ = exact_signflip_mitm(rises)
-            ci_d = t_ci95(drops)
-            pm_h1 = primary["H1_transfer"]["models"][mn]
-            check_parity(f"H1.{mn}.mean_auc_drop", float(np.mean(drops)), pm_h1["mean_auc_drop"], parity_errors)
-            check_parity(f"H1.{mn}.ci95_auc_drop[0]", ci_d[0], pm_h1["ci95_auc_drop"][0], parity_errors)
-            check_parity(f"H1.{mn}.ci95_auc_drop[1]", ci_d[1], pm_h1["ci95_auc_drop"][1], parity_errors)
-            check_parity(f"H1.{mn}.p_auc", p_a, pm_h1["p_auc"], parity_errors)
-            check_parity(f"H1.{mn}.mean_ber_rise", float(np.mean(rises)), pm_h1["mean_ber_rise"], parity_errors)
-            check_parity(f"H1.{mn}.p_ber", p_b, pm_h1["p_ber"], parity_errors)
-            g_ok = bool(len(both_sl) >= 8 and dt_s_ok and dt_l_ok and float(np.mean(drops)) >= 0.08 and p_a < 0.05)
-            h1_gates[mn] = g_ok
-            if g_ok != pm_h1["passed_model_gate"]:
-                parity_errors.append(f"H1.{mn}.passed_model_gate mismatch")
-    h1_v = "PASS_H1_TRANSFER" if (h1_gates.get("M_AMP16") and h1_gates.get("M_SPEC16")) else "FAIL_OR_UNDERPOWERED"
-    if h1_v != primary["H1_transfer"]["verdict"]:
-        parity_errors.append(f"H1.verdict mismatch: {h1_v} vs {primary['H1_transfer']['verdict']}")
-
-    lg_dates = sorted(dd_l.keys())
-    if len(lg_dates) >= 2 and primary.get("H2_wideband_gain"):
-        wb_16 = [lodo_res["LONG"]["M_SPEC_WB"][d]["auc"] - lodo_res["LONG"]["M_SPEC16"][d]["auc"] for d in lg_dates]
-        wb_sl = [lodo_res["LONG"]["M_SPEC_WB"][d]["auc"] - lodo_res["LONG"]["M_SLOPE_WB"][d]["auc"] for d in lg_dates]
-        sl_rs = [lodo_res["LONG"]["M_SLOPE_WB"][d]["auc"] - lodo_res["LONG"]["M_RESID_WB"][d]["auc"] for d in lg_dates]
-        for nm, vals in (("wb_minus_spec16_LONG", wb_16), ("wb_minus_slope_LONG", wb_sl), ("slope_minus_resid_LONG", sl_rs)):
-            pv, _ = exact_signflip_mitm(vals)
-            civ = t_ci95(vals)
-            p_sub = primary["H2_wideband_gain"][nm]
-            check_parity(f"H2.{nm}.mean", float(np.mean(vals)), p_sub["mean"], parity_errors)
-            check_parity(f"H2.{nm}.ci95[0]", civ[0], p_sub["ci95"][0], parity_errors)
-            check_parity(f"H2.{nm}.ci95[1]", civ[1], p_sub["ci95"][1], parity_errors)
-            check_parity(f"H2.{nm}.p_date", pv, p_sub["p_date"], parity_errors)
-        p_w16, _ = exact_signflip_mitm(wb_16)
-        h2_v = "PASS_H2_WIDEBAND_GAIN" if (len(lg_dates) >= 8 and float(np.mean(wb_16)) >= 0.05 and p_w16 < 0.05) else "FAIL_OR_UNDERPOWERED"
-        if h2_v != primary["H2_wideband_gain"]["verdict"]:
-            parity_errors.append(f"H2.verdict mismatch: {h2_v} vs {primary['H2_wideband_gain']['verdict']}")
-
-    # H3a parity (range vs HF_tilt & pk16)
-    h3a_tilt, h3a_pk = {}, {}
-    for dt, rec in sorted(records.items()):
-        rmap = rec["track_range_m"]
-        if len(rmap) >= 4:
-            wids = sorted(rmap.keys())
-            rt = float(spearmanr([rmap[w] for w in wids], [rec["track_meta"][w]["med_hf_tilt"] for w in wids]).statistic)
-            rp = float(spearmanr([rmap[w] for w in wids], [rec["track_meta"][w]["med_pk16"] for w in wids]).statistic)
-            if math.isfinite(rt) and math.isfinite(rp):
-                h3a_tilt[dt] = rt
-                h3a_pk[dt] = rp
-    p_h3a_all = primary["H3_absorption_vs_voice"]["H3a_range_vs_hf_tilt"]
-    if len(h3a_tilt) >= 2 and "mean" in p_h3a_all["spearman_r_vs_hf_tilt"]:
-        p_rt, _ = exact_signflip_mitm(list(h3a_tilt.values()))
-        p_rp, _ = exact_signflip_mitm(list(h3a_pk.values()))
-        check_parity("H3a.tilt.mean", float(np.mean(list(h3a_tilt.values()))), p_h3a_all["spearman_r_vs_hf_tilt"]["mean"], parity_errors, tol=5e-3)
-        check_parity("H3a.tilt.p_date", p_rt, p_h3a_all["spearman_r_vs_hf_tilt"]["p_date"], parity_errors, tol=5e-3)
-        check_parity("H3a.pk.mean", float(np.mean(list(h3a_pk.values()))), p_h3a_all["spearman_r_vs_pk16"]["mean"], parity_errors, tol=5e-3)
-        check_parity("H3a.pk.p_date", p_rp, p_h3a_all["spearman_r_vs_pk16"]["p_date"], parity_errors, tol=5e-3)
-    h3a_v = "PASS_H3a_RANGE_SLOPE_LINK" if (len(h3a_tilt) >= 2 and float(np.mean(list(h3a_tilt.values()))) < 0.0 and exact_signflip_mitm(list(h3a_tilt.values()))[0] < 0.05) else "FAIL_OR_UNDERPOWERED"
-    if h3a_v != p_h3a_all.get("verdict"):
-        parity_errors.append(f"H3a.verdict mismatch: {h3a_v} vs {p_h3a_all.get('verdict')}")
-
-    # H3b parity (range-matched vs range-separated LONG)
-    p_h3b = primary["H3_absorption_vs_voice"]["H3b_range_matched_LONG"]
-    for mn in COLS:
-        na, fa = {}, {}
-        for dt in lg_dates:
-            rmap = records[dt]["track_range_m"]
-            if len(rmap) < 2:
-                continue
-            y_d = dd_l[dt]["y"]
-            p_d = lodo_probs["LONG"][mn][dt]
-            wp = dd_l[dt]["wh_pairs"]
-            pos_idx = [k for k in range(len(y_d)) if y_d[k] == 1 and wp[k][0] in rmap]
-            near_neg = [k for k in range(len(y_d)) if y_d[k] == 0 and wp[k][0] in rmap and wp[k][1] in rmap and abs(rmap[wp[k][0]] - rmap[wp[k][1]]) <= 400.0]
-            far_neg = [k for k in range(len(y_d)) if y_d[k] == 0 and wp[k][0] in rmap and wp[k][1] in rmap and abs(rmap[wp[k][0]] - rmap[wp[k][1]]) >= 800.0]
-            if len(pos_idx) >= 20 and len(near_neg) >= 20:
-                sel = pos_idx + near_neg
-                na[dt] = auc_rankdata(y_d[sel], p_d[sel])
-            if len(pos_idx) >= 20 and len(far_neg) >= 20:
-                sel = pos_idx + far_neg
-                fa[dt] = auc_rankdata(y_d[sel], p_d[sel])
-        check_parity(f"H3b.{mn}.near", float(np.mean(list(na.values()))) if na else None, p_h3b[mn]["near_le_400m"]["mean_auc"], parity_errors, tol=5e-3)
-        check_parity(f"H3b.{mn}.far", float(np.mean(list(fa.values()))) if fa else None, p_h3b[mn]["far_ge_800m"]["mean_auc"], parity_errors, tol=5e-3)
-        sh_nf = sorted(set(na) & set(fa))
-        if len(sh_nf) >= 2 and "mean" in p_h3b[mn]["far_minus_near_paired"]:
-            fn_vals = [fa[d] - na[d] for d in sh_nf]
-            p_fn, _ = exact_signflip_mitm(fn_vals)
-            check_parity(f"H3b.{mn}.far_minus_near.mean", float(np.mean(fn_vals)), p_h3b[mn]["far_minus_near_paired"]["mean"], parity_errors, tol=5e-3)
-            check_parity(f"H3b.{mn}.far_minus_near.p", p_fn, p_h3b[mn]["far_minus_near_paired"]["p_date"], parity_errors, tol=5e-3)
-
-    # H3c & H4 parity + S7 alternative partner buoy single-channel evaluation
+def eval_cross_buoy_suite(
+    records: dict[str, dict],
+    lodo_mods: dict[str, dict],
+    match_key: str = "partner_matches",
+) -> tuple[dict, dict, dict, dict, dict, dict]:
     sd_ipi, cd_ipi, sd_bull, cd_bull, sd_tilt, cd_tilt = {}, {}, {}, {}, {}, {}
+    cb_partner_info = {"same_depth": {}, "cross_depth": {}}
+    cb_dt_chk = {"same_depth": {"SHORT": {}, "LONG": {}}, "cross_depth": {"SHORT": {}, "LONG": {}}}
     cb_sb_chk = {"same_depth": {"SHORT": defaultdict(dict), "LONG": defaultdict(dict)}, "cross_depth": {"SHORT": defaultdict(dict), "LONG": defaultdict(dict)}}
     cb_cb_chk = {"same_depth": {"SHORT": defaultdict(dict), "LONG": defaultdict(dict)}, "cross_depth": {"SHORT": defaultdict(dict), "LONG": defaultdict(dict)}}
-    cb_dt_chk = {"same_depth": {"SHORT": {}, "LONG": {}}, "cross_depth": {"SHORT": {}, "LONG": {}}}
-    s7_partner_sb = {"same_depth": {"SHORT": defaultdict(dict), "LONG": defaultdict(dict)}, "cross_depth": {"SHORT": defaultdict(dict), "LONG": defaultdict(dict)}}
+    partner_sb = {"same_depth": {"SHORT": defaultdict(dict), "LONG": defaultdict(dict)}, "cross_depth": {"SHORT": defaultdict(dict), "LONG": defaultdict(dict)}}
     rng_cb = np.random.default_rng(SEED)
+
     for dt in sorted(records.keys()):
         rec = records[dt]
         ref_b = rec["ref_buoy"]
@@ -963,18 +974,26 @@ def main() -> None:
         best_sd, best_cd = None, None
         for ob in rec["other_buoys"]:
             d_ob = rec["buoys"][ob]["array_depth_m"]
-            pm = rec["partner_matches"][ob]
+            pm = rec[match_key][ob]
             if d_ob is None or len(pm) < 30:
                 continue
             delta_d = abs(d_ob - d_ref)
-            if delta_d <= 3.0 and (best_sd is None or len(pm) > len(rec["partner_matches"][best_sd])):
+            if delta_d <= 3.0 and (best_sd is None or len(pm) > len(rec[match_key][best_sd])):
                 best_sd = ob
-            if delta_d >= 5.0 and (best_cd is None or len(pm) > len(rec["partner_matches"][best_cd])):
+            if delta_d >= 5.0 and (best_cd is None or len(pm) > len(rec[match_key][best_cd])):
                 best_cd = ob
+
         for tag, ob in (("same_depth", best_sd), ("cross_depth", best_cd)):
             if ob is None:
                 continue
-            pm = rec["partner_matches"][ob]
+            pm = rec[match_key][ob]
+            cb_partner_info[tag][dt] = dict(
+                ref_buoy=ref_b,
+                ref_depth_m=d_ref,
+                partner_buoy=ob,
+                partner_depth_m=rec["buoys"][ob]["array_depth_m"],
+                n_matched_clicks=len(pm),
+            )
             r_i = float(spearmanr([cs[i]["ipi_2_9"] for i, _ in pm], [po["ipi_2_9"] for _, po in pm]).statistic)
             r_b = float(spearmanr([cs[i]["ipi_bull"] for i, _ in pm], [po["ipi_bull"] for _, po in pm]).statistic)
             r_t = float(spearmanr([cs[i]["hf_tilt"] for i, _ in pm], [po["hf_tilt"] for _, po in pm]).statistic)
@@ -1038,50 +1057,257 @@ def main() -> None:
                     mod = lodo_mods[rname][mn][dt]
                     cb_sb_chk[tag][rname][mn][dt] = auc_rankdata(y_m, pred_newton(X_sb[:, cols], mod))
                     cb_cb_chk[tag][rname][mn][dt] = auc_rankdata(y_m, pred_newton(X_cb[:, cols], mod))
-                    s7_partner_sb[tag][rname][mn][dt] = auc_rankdata(y_m, pred_newton(X_pt[:, cols], mod))
+                    partner_sb[tag][rname][mn][dt] = auc_rankdata(y_m, pred_newton(X_pt[:, cols], mod))
 
-    p_h3c = primary["H3_absorption_vs_voice"]["H3c_cross_buoy_attribution"]
+    cb_summary = {}
     for tag in ("same_depth", "cross_depth"):
+        cb_summary[tag] = {"partner_info": cb_partner_info[tag]}
         for rname in ("SHORT", "LONG"):
             dts_r = cb_dt_chk[tag][rname]
-            check_parity(f"H3c.{tag}.{rname}.dt_sanity", float(np.mean(list(dts_r.values()))) if dts_r else None, p_h3c[tag][rname]["dt_sanity_auc_mean"], parity_errors)
+            cb_summary[tag][rname] = {
+                "dt_sanity_auc_mean": float(np.mean(list(dts_r.values()))) if dts_r else None,
+                "models": {},
+            }
             for mn in COLS:
-                dsb = cb_sb_chk[tag][rname][mn]
-                dcb = cb_cb_chk[tag][rname][mn]
-                pm_c = p_h3c[tag][rname]["models"][mn]
-                check_parity(f"H3c.{tag}.{rname}.{mn}.same", float(np.mean(list(dsb.values()))) if dsb else None, pm_c["same_buoy_mean_auc"], parity_errors)
-                check_parity(f"H3c.{tag}.{rname}.{mn}.cross", float(np.mean(list(dcb.values()))) if dcb else None, pm_c["cross_buoy_mean_auc"], parity_errors)
+                dsb = dict(cb_sb_chk[tag][rname][mn])
+                dcb = dict(cb_cb_chk[tag][rname][mn])
+                ds = sorted(dcb.keys())
+                cb_summary[tag][rname]["models"][mn] = dict(
+                    n_dates=len(ds),
+                    same_buoy_mean_auc=float(np.mean([dsb[d] for d in ds])) if ds else None,
+                    cross_buoy_mean_auc=float(np.mean([dcb[d] for d in ds])) if ds else None,
+                    per_date_same_buoy=dsb,
+                    per_date_cross_buoy=dcb,
+                )
 
-    p_h4 = primary["H4_ipi_depth_trap"]
-    check_parity("H4.same_depth_ipi_corr", float(np.mean(list(sd_ipi.values()))) if sd_ipi else None, p_h4["same_depth_ipi_corr"]["mean"], parity_errors)
-    check_parity("H4.cross_depth_ipi_corr", float(np.mean(list(cd_ipi.values()))) if cd_ipi else None, p_h4["cross_depth_ipi_corr"]["mean"], parity_errors)
-    check_parity("H4.same_depth_bull_corr", float(np.mean(list(sd_bull.values()))) if sd_bull else None, p_h4["same_depth_bull_corr"]["mean"], parity_errors)
-    check_parity("H4.cross_depth_bull_corr", float(np.mean(list(cd_bull.values()))) if cd_bull else None, p_h4["cross_depth_bull_corr"]["mean"], parity_errors)
-    check_parity("H4.same_depth_tilt_corr", float(np.mean(list(sd_tilt.values()))) if sd_tilt else None, p_h4["same_depth_tilt_corr"]["mean"], parity_errors)
-    check_parity("H4.cross_depth_tilt_corr", float(np.mean(list(cd_tilt.values()))) if cd_tilt else None, p_h4["cross_depth_tilt_corr"]["mean"], parity_errors)
     sh_ipi = sorted(set(sd_ipi) & set(cd_ipi))
-    h4_corr_ok = False
-    if len(sh_ipi) >= 2:
-        diff_ic = [sd_ipi[d] - cd_ipi[d] for d in sh_ipi]
-        p_ic, _ = exact_signflip_mitm(diff_ic)
-        check_parity("H4.corr_diff.mean", float(np.mean(diff_ic)), p_h4["same_minus_cross_depth_ipi_corr"]["mean"], parity_errors)
-        check_parity("H4.corr_diff.p", p_ic, p_h4["same_minus_cross_depth_ipi_corr"]["p_date"], parity_errors)
-        h4_corr_ok = bool(float(np.mean(diff_ic)) > 0.0 and p_ic < 0.05)
-    h4_cd_drop_ok = False
+    h4_corr_diff = (
+        summarize_paired_indep([sd_ipi[d] - cd_ipi[d] for d in sh_ipi], {d: sd_ipi[d] - cd_ipi[d] for d in sh_ipi})
+        if len(sh_ipi) >= 2
+        else dict(n_dates=len(sh_ipi))
+    )
+    h4_drops = {}
     for tag in ("same_depth", "cross_depth"):
         sbs = cb_sb_chk[tag]["SHORT"]["M_IPI_WB"]
         cbl = cb_cb_chk[tag]["LONG"]["M_IPI_WB"]
         ds_h = sorted(set(sbs) & set(cbl))
-        if len(ds_h) >= 2:
-            dv = [sbs[d] - cbl[d] for d in ds_h]
-            pv, _ = exact_signflip_mitm(dv)
-            check_parity(f"H4.drop.{tag}.mean", float(np.mean(dv)), p_h4["ipi_same_short_minus_cross_long"][tag]["mean"], parity_errors)
-            check_parity(f"H4.drop.{tag}.p", pv, p_h4["ipi_same_short_minus_cross_long"][tag]["p_date"], parity_errors)
-            if tag == "cross_depth":
-                h4_cd_drop_ok = bool(float(np.mean(dv)) >= 0.08 and pv < 0.05)
-    h4_v = "PASS_H4_IPI_DEPTH_TRAP" if (h4_corr_ok and h4_cd_drop_ok) else "FAIL_OR_UNDERPOWERED"
-    if h4_v != p_h4.get("verdict"):
-        parity_errors.append(f"H4.verdict mismatch: {h4_v} vs {p_h4.get('verdict')}")
+        h4_drops[tag] = (
+            summarize_paired_indep([sbs[d] - cbl[d] for d in ds_h], {d: sbs[d] - cbl[d] for d in ds_h})
+            if len(ds_h) >= 2
+            else dict(n_dates=len(ds_h))
+        )
+    h4_pass = bool(
+        h4_corr_diff.get("n_dates", 0) >= 2
+        and h4_corr_diff.get("mean", -1.0) > 0.0
+        and h4_corr_diff.get("p_date", 1.0) < 0.05
+        and h4_drops["cross_depth"].get("n_dates", 0) >= 2
+        and h4_drops["cross_depth"].get("mean", -1.0) >= 0.08
+        and h4_drops["cross_depth"].get("p_date", 1.0) < 0.05
+    )
+    h4_out = dict(
+        same_depth_ipi_corr=dict(n_dates=len(sd_ipi), mean=float(np.mean(list(sd_ipi.values()))) if sd_ipi else None, per_date=sd_ipi),
+        cross_depth_ipi_corr=dict(n_dates=len(cd_ipi), mean=float(np.mean(list(cd_ipi.values()))) if cd_ipi else None, per_date=cd_ipi),
+        same_minus_cross_depth_ipi_corr=h4_corr_diff,
+        same_depth_bull_corr=dict(n_dates=len(sd_bull), mean=float(np.mean(list(sd_bull.values()))) if sd_bull else None, per_date=sd_bull),
+        cross_depth_bull_corr=dict(n_dates=len(cd_bull), mean=float(np.mean(list(cd_bull.values()))) if cd_bull else None, per_date=cd_bull),
+        same_depth_tilt_corr=dict(n_dates=len(sd_tilt), mean=float(np.mean(list(sd_tilt.values()))) if sd_tilt else None, per_date=sd_tilt),
+        cross_depth_tilt_corr=dict(n_dates=len(cd_tilt), mean=float(np.mean(list(cd_tilt.values()))) if cd_tilt else None, per_date=cd_tilt),
+        ipi_same_short_minus_cross_long=h4_drops,
+        verdict="PASS_H4_IPI_DEPTH_TRAP" if h4_pass else "FAIL_OR_UNDERPOWERED",
+    )
+    return cb_summary, h4_out, cb_sb_chk, cb_cb_chk, partner_sb, cb_partner_info
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--s09-dir", type=pathlib.Path)
+    ap.add_argument("--sha256", type=pathlib.Path)
+    ap.add_argument("--primary-json", type=pathlib.Path)
+    ap.add_argument("--out-json", type=pathlib.Path)
+    args = ap.parse_args()
+
+    if args.selftest:
+        run_selftest()
+        return
+    if not (args.s09_dir and args.sha256 and args.primary_json and args.out_json):
+        raise SystemExit("Provide --s09-dir, --sha256, --primary-json, --out-json (or --selftest).")
+
+    t0 = time.time()
+    n_pinned, pinned_dates = verify_manifest(args.s09_dir, args.sha256)
+    primary = json.loads(args.primary_json.read_text())
+
+    sos_det = iirfilter(4, [2000.0 / (0.5 * FS), 20000.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
+    sos_16 = iirfilter(4, [2000.0 / (0.5 * FS), 7500.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
+    sos_wb = iirfilter(4, [2000.0 / (0.5 * FS), 45000.0 / (0.5 * FS)], btype="bandpass", ftype="butter", output="sos")
+
+    # Strict manifest-date pinning and dev-date exclusion
+    date_dirs = [args.s09_dir / dt for dt in pinned_dates if dt != "2023-12-15"]
+    records = {}
+    date_summary_indep = {}
+    for d_dir in date_dirs:
+        if not (d_dir / "meta.json").exists():
+            raise FileNotFoundError(f"Missing meta.json for pinned date: {d_dir}")
+        rec = process_date_indep(d_dir, sos_det, sos_16, sos_wb)
+        dt = rec["date"]
+        if dt == "2023-12-15":
+            raise RuntimeError(f"Development date 2023-12-15 found in {d_dir}/meta.json")
+        if dt != d_dir.name or dt in records:
+            raise RuntimeError(f"Invalid or duplicate date {dt!r} in {d_dir.name!r}")
+        records[dt] = rec
+        date_summary_indep[dt] = dict(
+            ref_buoy=rec["ref_buoy"],
+            other_buoys=rec["other_buoys"],
+            ref_depth_m=rec["buoys"][rec["ref_buoy"]]["array_depth_m"],
+            other_depths_m={b: rec["buoys"][b]["array_depth_m"] for b in rec["other_buoys"]},
+            n_coh=rec["n_coh"],
+            n_sw_tracks=rec["n_sw_tracks"],
+            n_sw_clicks=rec["n_sw_clicks"],
+            n_4buoy_localized_tracks=len(rec["track_range_m"]),
+        )
+
+    dd_s = build_regime_indep(records, 0.05, 2.50, 0.25)
+    dd_m = build_regime_indep(records, 5.0, 20.0, 2.0)
+    dd_l = build_regime_indep(records, 20.0, 60.0, 2.0)
+
+    # 1. Build completely independent full primary schema (zero reads of primary JSON)
+    regimes_indep = {}
+    lodo_res, lodo_mods, lodo_probs = {}, {}, {}
+    for rname, dd in (("SHORT", dd_s), ("MEDIUM", dd_m), ("LONG", dd_l)):
+        dates = sorted(dd.keys())
+        dt_pd = {d: auc_rankdata(dd[d]["y"], dd[d]["dt"]) for d in dates}
+        dt_m = float(np.mean(list(dt_pd.values()))) if dates else None
+        r_blk = dict(n_dates=len(dates), dates=dates, dt_sanity_auc_mean=dt_m, dt_sanity_per_date=dt_pd, lodo={})
+        lodo_res[rname], lodo_mods[rname], lodo_probs[rname] = {}, {}, {}
+        if len(dates) >= 2:
+            for mn, cols in COLS.items():
+                pd, mods, probs = run_lodo_irls(dd, cols, dates)
+                lodo_res[rname][mn] = pd
+                lodo_mods[rname][mn] = mods
+                lodo_probs[rname][mn] = probs
+                bers = [pd[d]["ber"] for d in dates]
+                aucs = [pd[d]["auc"] for d in dates]
+                r_blk["lodo"][mn] = dict(
+                    mean_ber=float(np.mean(bers)),
+                    ci95_ber=t_ci95(bers),
+                    mean_auc=float(np.mean(aucs)),
+                    ci95_auc=t_ci95(aucs),
+                    per_date=pd,
+                )
+        regimes_indep[rname] = r_blk
+
+    both_sl = sorted(set(dd_s) & set(dd_l))
+    dt_s_ok = regimes_indep["SHORT"]["dt_sanity_auc_mean"] is not None and 0.48 <= regimes_indep["SHORT"]["dt_sanity_auc_mean"] <= 0.52
+    dt_l_ok = regimes_indep["LONG"]["dt_sanity_auc_mean"] is not None and 0.48 <= regimes_indep["LONG"]["dt_sanity_auc_mean"] <= 0.52
+    h1_models = {}
+    if len(both_sl) >= 2:
+        for mn in COLS:
+            sh_pd = lodo_res["SHORT"][mn]
+            lg_pd = lodo_res["LONG"][mn]
+            drops_map = {d: sh_pd[d]["auc"] - lg_pd[d]["auc"] for d in both_sl}
+            rises_map = {d: lg_pd[d]["ber"] - sh_pd[d]["ber"] for d in both_sl}
+            drops = [drops_map[d] for d in both_sl]
+            rises = [rises_map[d] for d in both_sl]
+            p_a, pm = exact_signflip_mitm(drops)
+            p_b, _ = exact_signflip_mitm(rises)
+            m_drop = float(np.mean(drops))
+            passed_mod = bool(len(both_sl) >= 8 and dt_s_ok and dt_l_ok and m_drop >= 0.08 and p_a < 0.05)
+            h1_models[mn] = dict(
+                n_dates=len(both_sl),
+                auc_short=float(np.mean([sh_pd[d]["auc"] for d in both_sl])),
+                auc_long=float(np.mean([lg_pd[d]["auc"] for d in both_sl])),
+                mean_auc_drop=m_drop,
+                ci95_auc_drop=t_ci95(drops),
+                p_auc=p_a,
+                p_method=pm,
+                n_decayed=int(sum(v > 0 for v in drops)),
+                ber_short=float(np.mean([sh_pd[d]["ber"] for d in both_sl])),
+                ber_long=float(np.mean([lg_pd[d]["ber"] for d in both_sl])),
+                mean_ber_rise=float(np.mean(rises)),
+                p_ber=p_b,
+                per_date_auc_drop=drops_map,
+                passed_model_gate=passed_mod,
+            )
+    h1_v = "PASS_H1_TRANSFER" if (h1_models.get("M_AMP16", {}).get("passed_model_gate") and h1_models.get("M_SPEC16", {}).get("passed_model_gate")) else "FAIL_OR_UNDERPOWERED"
+
+    lg_dates = sorted(dd_l.keys())
+    h2_indep = {}
+    if len(lg_dates) >= 2:
+        wb_pd, s16_pd = lodo_res["LONG"]["M_SPEC_WB"], lodo_res["LONG"]["M_SPEC16"]
+        sl_pd, rs_pd = lodo_res["LONG"]["M_SLOPE_WB"], lodo_res["LONG"]["M_RESID_WB"]
+        d_wb16 = {d: wb_pd[d]["auc"] - s16_pd[d]["auc"] for d in lg_dates}
+        d_wbsl = {d: wb_pd[d]["auc"] - sl_pd[d]["auc"] for d in lg_dates}
+        d_slrs = {d: sl_pd[d]["auc"] - rs_pd[d]["auc"] for d in lg_dates}
+        s_wb16 = summarize_paired_indep([d_wb16[d] for d in lg_dates], d_wb16)
+        s_wbsl = summarize_paired_indep([d_wbsl[d] for d in lg_dates], d_wbsl)
+        s_slrs = summarize_paired_indep([d_slrs[d] for d in lg_dates], d_slrs)
+        h2_pass = bool(len(lg_dates) >= 8 and s_wb16["mean"] >= 0.05 and s_wb16["p_date"] < 0.05)
+        h2_indep = dict(
+            wb_minus_spec16_LONG=s_wb16,
+            wb_minus_slope_LONG=s_wbsl,
+            slope_minus_resid_LONG=s_slrs,
+            verdict="PASS_H2_WIDEBAND_GAIN" if h2_pass else "FAIL_OR_UNDERPOWERED",
+        )
+
+    h3a_tilt, h3a_pk, h3a_counts = {}, {}, {}
+    for dt, rec in sorted(records.items()):
+        rmap = rec["track_range_m"]
+        if len(rmap) >= 4:
+            wids = sorted(rmap.keys())
+            rt = float(spearmanr([rmap[w] for w in wids], [rec["track_meta"][w]["med_hf_tilt"] for w in wids]).statistic)
+            rp = float(spearmanr([rmap[w] for w in wids], [rec["track_meta"][w]["med_pk16"] for w in wids]).statistic)
+            if math.isfinite(rt) and math.isfinite(rp):
+                h3a_tilt[dt], h3a_pk[dt], h3a_counts[dt] = rt, rp, len(wids)
+    h3a_tilt_sum = summarize_paired_indep(list(h3a_tilt.values()), h3a_tilt) if len(h3a_tilt) >= 2 else dict(n_dates=len(h3a_tilt), per_date=h3a_tilt)
+    h3a_pk_sum = summarize_paired_indep(list(h3a_pk.values()), h3a_pk) if len(h3a_pk) >= 2 else dict(n_dates=len(h3a_pk), per_date=h3a_pk)
+    h3a_pass = bool(h3a_tilt_sum.get("n_dates", 0) >= 2 and h3a_tilt_sum.get("mean", 1.0) < 0.0 and h3a_tilt_sum.get("p_date", 1.0) < 0.05)
+    h3a_indep = dict(
+        n_dates=len(h3a_tilt),
+        tracks_per_date=h3a_counts,
+        spearman_r_vs_hf_tilt=h3a_tilt_sum,
+        spearman_r_vs_pk16=h3a_pk_sum,
+        verdict="PASS_H3a_RANGE_SLOPE_LINK" if h3a_pass else "FAIL_OR_UNDERPOWERED",
+    )
+
+    h3b_indep = {}
+    for mn in COLS:
+        na, fa, ndt, fdt = {}, {}, {}, {}
+        for dt in lg_dates:
+            rmap = records[dt]["track_range_m"]
+            if len(rmap) < 2:
+                continue
+            y_d, dt_d, p_d, wp = dd_l[dt]["y"], dd_l[dt]["dt"], lodo_probs["LONG"][mn][dt], dd_l[dt]["wh_pairs"]
+            pos_idx = [k for k in range(len(y_d)) if y_d[k] == 1 and wp[k][0] in rmap]
+            near_neg = [k for k in range(len(y_d)) if y_d[k] == 0 and wp[k][0] in rmap and wp[k][1] in rmap and abs(rmap[wp[k][0]] - rmap[wp[k][1]]) <= 400.0]
+            far_neg = [k for k in range(len(y_d)) if y_d[k] == 0 and wp[k][0] in rmap and wp[k][1] in rmap and abs(rmap[wp[k][0]] - rmap[wp[k][1]]) >= 800.0]
+            if len(pos_idx) >= 20 and len(near_neg) >= 20:
+                sel = pos_idx + near_neg
+                na[dt], ndt[dt] = auc_rankdata(y_d[sel], p_d[sel]), auc_rankdata(y_d[sel], dt_d[sel])
+            if len(pos_idx) >= 20 and len(far_neg) >= 20:
+                sel = pos_idx + far_neg
+                fa[dt], fdt[dt] = auc_rankdata(y_d[sel], p_d[sel]), auc_rankdata(y_d[sel], dt_d[sel])
+        sh_nf = sorted(set(na) & set(fa))
+        h3b_indep[mn] = dict(
+            near_le_400m=dict(n_dates=len(na), mean_auc=float(np.mean(list(na.values()))) if na else None, dt_sanity_mean=float(np.mean(list(ndt.values()))) if ndt else None, per_date=na),
+            far_ge_800m=dict(n_dates=len(fa), mean_auc=float(np.mean(list(fa.values()))) if fa else None, dt_sanity_mean=float(np.mean(list(fdt.values()))) if fdt else None, per_date=fa),
+            far_minus_near_paired=summarize_paired_indep([fa[d] - na[d] for d in sh_nf], {d: fa[d] - na[d] for d in sh_nf}) if len(sh_nf) >= 2 else dict(n_dates=len(sh_nf)),
+        )
+
+    h3c_indep, h4_indep, cb_sb_chk, cb_cb_chk, s7_partner_sb, cb_partner_info = eval_cross_buoy_suite(records, lodo_mods, "partner_matches")
+
+    indep_full = dict(
+        date_summary=date_summary_indep,
+        regimes=regimes_indep,
+        H1_transfer=dict(models=h1_models, verdict=h1_v),
+        H2_wideband_gain=h2_indep,
+        H3_absorption_vs_voice=dict(
+            H3a_range_vs_hf_tilt=h3a_indep,
+            H3b_range_matched_LONG=h3b_indep,
+            H3c_cross_buoy_attribution=h3c_indep,
+        ),
+        H4_ipi_depth_trap=h4_indep,
+    )
+    parity_errors, parity_stats = validate_primary_json(primary, indep_full)
 
     # 2. True leave-one-date-out refit deletion ranges (primary S->L decay + H2 LONG wideband gain)
     lodo_del_ranges: dict[str, dict] = {}
@@ -1146,9 +1372,13 @@ def main() -> None:
     dd_l_pd = build_regime_indep(records, 20.0, 60.0, 2.0, per_date_seed=True)
     s4_per_date_rng = summarize_sensitivity_lodo(dd_s_pd, dd_l_pd)
 
-    # S5: Drop < 24 h adjacent dates (2023-12-19, 2024-01-05)
+    # S5: Drop < 24 h adjacent dates as listed in frozen plan (2023-12-19, 2024-01-05)
     keep_non_adj = [d for d in sorted(records.keys()) if d not in ADJACENT_DROP_DATES]
     s5_drop_adj = summarize_sensitivity_lodo(dd_s, dd_l, subset_dates=keep_non_adj)
+
+    # S5b: Drop ALL < 24 h adjacent later dates (also 2023-12-01, which is 21h44m22s after 2023-11-30)
+    keep_all_ge24 = [d for d in sorted(records.keys()) if d not in ALL_LT24H_DROP_DATES]
+    s5b_drop_all_lt24h = summarize_sensitivity_lodo(dd_s, dd_l, subset_dates=keep_all_ge24)
 
     # S6: Non-T-1030 fresh date subset (held-out full-LODO scores + standalone LODO)
     non_t1030_sl = [d for d in both_sl if d in NON_T1030_DATES]
@@ -1183,22 +1413,56 @@ def main() -> None:
 
     # S8: Shifted-buoy +5.0 s decoy negative control for 4-buoy 3D multilateration
     real_3d_total = sum(len(rec["track_range_m"]) for rec in records.values())
+    z_bound_total = sum(rec["z_bound_hits"] for rec in records.values())
     decoy_3d_total = sum(len(rec["decoy_range_m"]) for rec in records.values())
     s8_decoy = dict(
         shift_s=5.0,
         real_4buoy_localized_tracks_total=real_3d_total,
+        real_z_bound_hits_ge_minus5p01m=z_bound_total,
         decoy_4buoy_localized_tracks_total=decoy_3d_total,
-        per_date={dt: dict(real=len(rec["track_range_m"]), decoy=len(rec["decoy_range_m"])) for dt, rec in sorted(records.items())},
+        per_date={
+            dt: dict(real=len(rec["track_range_m"]), z_bound_hits=rec["z_bound_hits"], decoy=len(rec["decoy_range_m"]))
+            for dt, rec in sorted(records.items())
+        },
+    )
+
+    # S9: Strict literal-plan mode +/-8 ms matching (clipped to baseline/c + 5 ms) + unique 1-to-1 partner clicks
+    s9_h3c, s9_h4, _, _, _, _ = eval_cross_buoy_suite(records, lodo_mods, "strict_matches")
+    prim_assign_total = sum(v["n_assignments"] for rec in records.values() for v in rec["conflict_stats"].values())
+    prim_conflict_total = sum(v["n_multi_track_conflicts"] for rec in records.values() for v in rec["conflict_stats"].values())
+    strict_assign_total = sum(len(v) for rec in records.values() for v in rec["strict_matches"].values())
+    strict_3d_total = sum(len(rec["strict_range_m"]) for rec in records.values())
+    s9_h3a_tilt = {}
+    for dt, rec in sorted(records.items()):
+        rm = rec["strict_range_m"]
+        if len(rm) >= 4:
+            wids = sorted(rm.keys())
+            rt = float(spearmanr([rm[w] for w in wids], [rec["track_meta"][w]["med_hf_tilt"] for w in wids]).statistic)
+            if math.isfinite(rt):
+                s9_h3a_tilt[dt] = rt
+    s9_strict_mode = dict(
+        primary_assignments_total=prim_assign_total,
+        primary_multi_track_conflicts_total=prim_conflict_total,
+        primary_conflicts_by_date_buoy={
+            dt: {ob: cs_v for ob, cs_v in rec["conflict_stats"].items() if cs_v["n_multi_track_conflicts"] > 0}
+            for dt, rec in sorted(records.items())
+            if any(cs_v["n_multi_track_conflicts"] > 0 for cs_v in rec["conflict_stats"].values())
+        },
+        strict_mode_1to1_assignments_total=strict_assign_total,
+        strict_mode_4buoy_3d_tracks_total=strict_3d_total,
+        strict_mode_H3a_tilt=summarize_paired_indep(list(s9_h3a_tilt.values()), s9_h3a_tilt) if len(s9_h3a_tilt) >= 2 else dict(n_dates=len(s9_h3a_tilt), per_date=s9_h3a_tilt),
+        strict_mode_H4_corr_diff=s9_h4["same_minus_cross_depth_ipi_corr"],
+        strict_mode_H4_drop_cross_depth=s9_h4["ipi_same_short_minus_cross_long"]["cross_depth"],
+        strict_mode_H3c_LONG_cross_buoy={
+            tag: {mn: s9_h3c[tag]["LONG"]["models"][mn]["cross_buoy_mean_auc"] for mn in COLS}
+            for tag in ("same_depth", "cross_depth")
+        },
     )
 
     # Post-hoc diagnostics (explicitly labeled post-hoc; zero effect on frozen primary verdicts)
-    # P1: Univariate -L2(2-42 kHz) and LODO weights on 2023-12-03 (explaining M_SPEC_WB collinearity sign flip)
-    p1_univar_wb_l2_long = {
-        dt: auc_rankdata(dd_l[dt]["y"], -dd_l[dt]["X"][:, COLS["M_SPEC_WB"][0]]) for dt in lg_dates
-    }
-    p1_univar_wb_l2_short = {
-        dt: auc_rankdata(dd_s[dt]["y"], -dd_s[dt]["X"][:, COLS["M_SPEC_WB"][0]]) for dt in both_sl
-    }
+    # P1: Univariate -L2(2-42 kHz) and LODO weights on 2023-12-03
+    p1_univar_wb_l2_long = {dt: auc_rankdata(dd_l[dt]["y"], -dd_l[dt]["X"][:, COLS["M_SPEC_WB"][0]]) for dt in lg_dates}
+    p1_univar_wb_l2_short = {dt: auc_rankdata(dd_s[dt]["y"], -dd_s[dt]["X"][:, COLS["M_SPEC_WB"][0]]) for dt in both_sl}
     p1_l2_drops = [p1_univar_wb_l2_short[d] - p1_univar_wb_l2_long[d] for d in both_sl]
     p1_l2_p, _ = exact_signflip_mitm(p1_l2_drops)
     p1_l2_vs_spec16 = [p1_univar_wb_l2_long[d] - lodo_res["LONG"]["M_SPEC16"][d]["auc"] for d in lg_dates]
@@ -1222,8 +1486,9 @@ def main() -> None:
             ],
         )
 
-    # P2: Paired deep-ref (~19 m) vs shallow-partner (~10 m) M_IPI_WB on exact matched clicks (from H3c / S7)
+    # P2: Paired deep-ref vs shallow-partner M_IPI_WB + 6-date diff-in-diff (shallow loss - deep loss) + actual baselines
     p2_deep_vs_shallow_ipi = {}
+    p2_diff_in_diff = {}
     for rname in ("SHORT", "LONG"):
         ref_d = cb_sb_chk["cross_depth"][rname]["M_IPI_WB"]
         sh_d = s7_partner_sb["cross_depth"][rname]["M_IPI_WB"]
@@ -1243,11 +1508,72 @@ def main() -> None:
                 p_date=p_ds,
                 p_method=pm_ds,
             )
+        # Diff-in-diff on shared dates having BOTH a deep (same_depth) and shallow (cross_depth) partner
+        sd_ref = cb_sb_chk["same_depth"][rname]["M_IPI_WB"]
+        sd_pt = s7_partner_sb["same_depth"][rname]["M_IPI_WB"]
+        shared_dd = sorted(set(sd_ref) & set(sd_pt) & set(ref_d) & set(sh_d))
+        if len(shared_dd) >= 2:
+            loss_deep = [sd_ref[d] - sd_pt[d] for d in shared_dd]
+            loss_shallow = [ref_d[d] - sh_d[d] for d in shared_dd]
+            extra_loss = [ls - ld for ls, ld in zip(loss_shallow, loss_deep)]
+            p_ex, pm_ex = exact_signflip_mitm(extra_loss)
+            p2_diff_in_diff[rname] = dict(
+                n_dates=len(shared_dd),
+                dates=shared_dd,
+                deep_partner_loss_mean=float(np.mean(loss_deep)),
+                shallow_partner_loss_mean=float(np.mean(loss_shallow)),
+                extra_shallow_loss_mean=float(np.mean(extra_loss)),
+                ci95=t_ci95(extra_loss),
+                p_date=p_ex,
+                p_method=pm_ex,
+            )
+    used_baselines = []
+    for tag in ("same_depth", "cross_depth"):
+        for dt, info in cb_partner_info[tag].items():
+            ob = info["partner_buoy"]
+            if ob in records[dt]["baselines_m"]:
+                used_baselines.append(records[dt]["baselines_m"][ob])
+    p2_baselines = dict(
+        min_m=round(min(used_baselines), 1) if used_baselines else None,
+        max_m=round(max(used_baselines), 1) if used_baselines else None,
+        n_pairs=len(used_baselines),
+    )
+
+    # P3: Paired decay difference (drop_M_SPEC_WB - drop_M_SPEC16)
+    p3_decay_diff = {}
+    if len(both_sl) >= 2:
+        d_wb_16_drop = {
+            d: (lodo_res["SHORT"]["M_SPEC_WB"][d]["auc"] - lodo_res["LONG"]["M_SPEC_WB"][d]["auc"])
+            - (lodo_res["SHORT"]["M_SPEC16"][d]["auc"] - lodo_res["LONG"]["M_SPEC16"][d]["auc"])
+            for d in both_sl
+        }
+        p3_decay_diff = summarize_paired_indep([d_wb_16_drop[d] for d in both_sl], d_wb_16_drop)
+
+    # P4: Pure orthogonal ||Delta sp_smooth||_2 only (col 8, strictly orthogonal to sp_resid without HF_tilt)
+    p4_pure_smooth = {}
+    if len(both_sl) >= 2:
+        pd_sm_s, _, _ = run_lodo_irls(dd_s, [8], sorted(dd_s))
+        pd_sm_l, _, _ = run_lodo_irls(dd_l, [8], sorted(dd_l))
+        sm_drops = [pd_sm_s[d]["auc"] - pd_sm_l[d]["auc"] for d in both_sl]
+        sm_vs_res = [pd_sm_l[d]["auc"] - lodo_res["LONG"]["M_RESID_WB"][d]["auc"] for d in lg_dates]
+        p_sm_d, _ = exact_signflip_mitm(sm_drops)
+        p_sm_r, _ = exact_signflip_mitm(sm_vs_res)
+        p4_pure_smooth = dict(
+            short_mean_auc=float(np.mean([pd_sm_s[d]["auc"] for d in both_sl])),
+            long_mean_auc=float(np.mean([pd_sm_l[d]["auc"] for d in lg_dates])),
+            mean_drop=float(np.mean(sm_drops)),
+            n_decayed=int(sum(x > 0 for x in sm_drops)),
+            p_drop=p_sm_d,
+            long_minus_resid_mean=float(np.mean(sm_vs_res)),
+            long_minus_resid_p=p_sm_r,
+        )
 
     out = dict(
         pinned_slices_verified=n_pinned,
         parity_tol=PARITY_TOL,
+        ipi_tie_tol=IPI_TIE_TOL,
         parity_status="PASS" if not parity_errors else "FAIL",
+        parity_stats=parity_stats,
         parity_errors=parity_errors,
         lodo_refit_deletion_ranges=lodo_del_ranges,
         sensitivities=dict(
@@ -1256,9 +1582,11 @@ def main() -> None:
             S3_frozen_SHORT_model=s3_frozen,
             S4_per_date_rng=s4_per_date_rng,
             S5_drop_adjacent_24h=s5_drop_adj,
+            S5b_drop_all_lt24h=s5b_drop_all_lt24h,
             S6_non_T1030_subset=s6_non_t1030,
             S7_partner_buoy_single_channel=s7_summary,
             S8_shifted_buoy_5s_decoy=s8_decoy,
+            S9_strict_mode_1to1_matching=s9_strict_mode,
         ),
         post_hoc_diagnostics=dict(
             P1_univar_wb_l2=dict(
@@ -1273,12 +1601,21 @@ def main() -> None:
                 date_2023_12_03_collinearity=p1_1203_weights,
             ),
             P2_deep_vs_shallow_matched_ipi=p2_deep_vs_shallow_ipi,
+            P2_diff_in_diff_6dates=p2_diff_in_diff,
+            P2_used_interbuoy_baselines_m=p2_baselines,
+            P3_wb_minus_spec16_decay_diff=p3_decay_diff,
+            P4_pure_orthogonal_smooth_only=p4_pure_smooth,
         ),
         elapsed_s=round(time.time() - t0, 1),
     )
     args.out_json.write_text(json.dumps(out, indent=2) + "\n")
-    print(f"VERIFIER COMPLETE in {out['elapsed_s']}s | PARITY: {out['parity_status']} ({len(parity_errors)} errors)")
-    print(f"S8 Shifted-buoy +5.0 s decoy: real={real_3d_total} vs decoy={decoy_3d_total} 4-buoy 3D tracks")
+    print(
+        f"VERIFIER COMPLETE in {out['elapsed_s']}s | PARITY: {out['parity_status']} "
+        f"({len(parity_errors)} errors; {parity_stats['n_strict_1e4_checks']} strict<=1e-4 max={parity_stats['max_strict_1e4_diff']:.2e}; "
+        f"{parity_stats['n_ipi_tie_checks']} H3c-IPI max={parity_stats['max_ipi_tie_diff']:.2e}; {parity_stats['n_exact_checks']} exact)"
+    )
+    print(f"S8 Shifted-buoy +5.0 s decoy: real={real_3d_total} (z_bound={z_bound_total}) vs decoy={decoy_3d_total} 4-buoy 3D tracks")
+    print(f"S9 Strict mode 1-to-1: primary={prim_assign_total} ({prim_conflict_total} conflicts) vs strict={strict_assign_total} ({strict_3d_total} 3D tracks)")
     if parity_errors:
         for e in parity_errors[:20]:
             print("  PARITY ERR:", e)
