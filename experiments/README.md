@@ -1138,7 +1138,7 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
 
-[T-XXXX · Can a reader get every number of our discovery pages?](discovery-numbers/README.md)
+[T-2244 · Can a reader get every number of our discovery pages?](discovery-numbers/README.md)
 
 [T-1509 · Recounts from the text: which rules were missing?](plan-gaps/README.md) · [Three blind readers](plan-gaps/readers.md#repeat-it)
 
