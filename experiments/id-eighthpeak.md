@@ -65,3 +65,5 @@ python3 -IB experiments/id_eighthpeak.py ../inputs ../inputs/id-detecttransfer-d
 python3 -IB experiments/id_eighthpeak_check.py ../inputs
 git diff --exit-code -- 'experiments/id-eighthpeak-*.csv'
 ```
+
+See [post hoc controls](id-eighthpeak-controls.md) for gap alone, duration and extra worksheet marks.
