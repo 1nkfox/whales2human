@@ -72,7 +72,7 @@ An exchange is a run of calls of any whale without a silence of 60 s, 6 calls or
 
 ## What it may mean
 
-A listener could tell from a long call that a conversation begins. A long call may carry farther in the sense that some of its clicks get through, or say more of who calls. Nothing here shows that. The one test of listeners below found nothing.
+A listener could tell from a long call that a conversation begins. A long call may carry farther in the sense that some of its clicks get through, or say more of who calls. Nothing here shows that. The one test of listeners above found nothing.
 
 **Next decisive test.** Recordings of the same clan that run for minutes before the talk begins. Frozen: after a silence of a minute the first call has more clicks than the others, one-sided p < .025, at least 30 exchanges on 5 dates. And one clan elsewhere with times of all calls, for the rule.
 
