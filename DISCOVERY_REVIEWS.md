@@ -2476,6 +2476,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-22 in [#1641](https://github.com/DenisSergeevitch/whales2human/pull/1641). No discovery changed. [T-1641](theories/failed/id-longgap.md) Masked calls exceeded 5% on both additional sets.*
 
+*Reviewed 2026-12-23 in [#2141](https://github.com/DenisSergeevitch/whales2human/pull/2141). No discovery changed. [T-2141](theories/failed/id-pcmfolds.md) The joint exclusion was sensitive to a single reference choice.*
+
 *Reviewed 2026-12-22 in [#1480](https://github.com/DenisSergeevitch/whales2human/pull/1480). No discovery changed. [T-1480](theories/failed/id-clutter.md) Exact precision of 30.75% fell below 50%.*
 
 *Reviewed 2026-12-22 in [#1186](https://github.com/DenisSergeevitch/whales2human/pull/1186). No discovery changed. [T-1186](theories/failed/repair-turn.md) The prediction failed. Forward minus reverse was only +.060 points.*
