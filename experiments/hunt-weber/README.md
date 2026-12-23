@@ -1,4 +1,4 @@
-# T-NNNN · Does the timer of a hunting whale follow Weber's law?
+# T-1842 · Does the timer of a hunting whale follow Weber's law?
 
 [Result](../../theories/current/hunt-weber.md) · [Plan](plan.md) · [Saved output](results/)
 

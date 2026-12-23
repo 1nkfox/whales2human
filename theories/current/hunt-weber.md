@@ -1,8 +1,8 @@
-# T-NNNN · Does the timer of a hunting whale follow Weber's law?
+# T-1842 · Does the timer of a hunting whale follow Weber's law?
 
 **Nearly, and not cleanly.** People who tap a steady pace miss by a fixed share of the interval, 3 to 5%, short or long. Hunting sperm whales miss by about 2% of the gap between clicks, and that share stays between 1.9 and 2.4% from 0.35 to 1.65 s. The slope of the law is 0.86 (95% from 0.76 to 0.96), where 1 is Weber's law and 0.5 a timer that counts random pulses. The frozen limit for Weber was 0.8, so by the plan the answer is **between the two, nearer to Weber.** How near depends on the way to measure, from 0.6 to 1.2.
 
-2026-12-23 · planned, on tables used before · @boris-timofeenko · [#NNNN](https://github.com/DenisSergeevitch/whales2human/pull/NNNN) · follows [T-1427](weber.md) and [T-1374](inner-clock.md) · [Plan](../../experiments/hunt-weber/plan.md) in [ec53c90](https://github.com/boris-timofeenko/whales2human/commit/ec53c90f056af1b435b36163d3c6855d559fcd5e), before any error was set against a gap · [Output](../../experiments/hunt-weber/results/)
+2026-12-23 · planned, on tables used before · @boris-timofeenko · [#1842](https://github.com/DenisSergeevitch/whales2human/pull/1842) · follows [T-1427](weber.md) and [T-1374](inner-clock.md) · [Plan](../../experiments/hunt-weber/plan.md) in [ec53c90](https://github.com/boris-timofeenko/whales2human/commit/ec53c90f056af1b435b36163d3c6855d559fcd5e), before any error was set against a gap · [Output](../../experiments/hunt-weber/results/)
 
 ## Why ask
 

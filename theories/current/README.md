@@ -6,6 +6,7 @@ For T01, check the [blinded inventory proposal](paired-data.md) before requestin
 
 | Track | What a new contributor could bring |
 | --- | --- |
+| [T-1842 · Weber's law in hunting clicks](hunt-weber.md) | Hunting clicks miss by about 2% of the gap at all lengths from 0.35 to 1.65 s. Fails as a law of time if slow clicks, which follow no target, miss by less than a third of that share. |
 | [T-1793 · Hunting click gaps and the phase of the stroke](click-stroke.md) | A whale tagged with floor echoes in the sound: the tie stays in midwater, or the gap does not follow the echo within a stroke. Then aim is not the cause. |
 | [T-1789 · How recent do the neighbours’ clicks have to be?](depth-refresh.md) · @ormeilu [#1789](https://github.com/DenisSergeevitch/whales2human/pull/1789) | Compare updated and projected depths with the same identified neighbour and an independent measure of the feeding layer. |
 | [T-1801 · Keeping five clicks](keep-five.md) · @ormeilu [#1801](https://github.com/DenisSergeevitch/whales2human/pull/1801) | Inconclusive. Seek compressed and other five-click calls of equal duration in one caller and bout, with independent recipient tracks. |
