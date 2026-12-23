@@ -87,3 +87,5 @@ The script verifies the input SHA-256. A separate direct grouping by
 gain and date reproduced the four forecasts for all 405 rows. In
 the results, day and donor rows omit the indicated value from scoring,
 while recorder rows keep only that device.
+
+[Post hoc count control](id-donortransfer-close.md) supported 73 queries within 10% of the target count. Only three had exact matches, all from one template.
