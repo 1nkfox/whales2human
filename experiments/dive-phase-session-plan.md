@@ -40,5 +40,3 @@ python3 -I experiments/dive_phase_session_check.py "$D/mtab.Rd" "$D/Supplementar
 ```
 
 The scorer checks both hashes, prints T-373 reproduction counts before the new filters, episode inventory and all case exclusions, then the two model scores and 199 rotations. The independent checker reads the same pinned inputs and implements case construction, episode assignment, weights, fits and rotations separately; it must reproduce row/cycle/episode counts exactly and all scores within `1e-6`. No raw input, outcome-specific subgroup or threshold may be added after scoring. The result is exploratory because the same recordings and outcomes informed T-373 and this question; a new plan and untouched encounters would be required for confirmation.
-
-
