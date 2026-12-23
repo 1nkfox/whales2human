@@ -77,3 +77,5 @@ python3 -I experiments/pace-reset/check.py "$D" "$D/out"
 ```
 
 Case and uncapped rows give test, date, target and prior CSV lines counting the header, gap, observed value and predictions in score-header order. Triple rows list three lines, order and both errors. Codex wrote both paths. Decimal clock enumeration and independent least-squares fits reproduced all main and uncapped cases and predictions, plus the matched first contrast and triples. Additional variant summaries use the primary code.
+
+The independent checker now verifies and prints all three SHA-256 digests before parsing. Missing or changed inputs stop the check.
