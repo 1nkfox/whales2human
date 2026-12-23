@@ -6,10 +6,12 @@ The planned score reads vertical-minutes.csv, which has a row only when a depth 
 shows the same whales, under the same numbers, in 30 s windows with at least 12 clicks. Here a whale counts as heard in
 a minute if either table has it. The plan and score.py are unchanged.
 """
-import csv, math
+import csv, math, sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np
 
 import score
