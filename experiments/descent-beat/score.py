@@ -96,7 +96,7 @@ def within(R, x='beat', cols=INNER, seed=1):
     t, d = col(R, 'tag'), col(R, 'date'); A = np.column_stack([col(R, c) for c in cols + [x, 'y']]).astype(float)
     for q in set(t): A[t == q] -= A[t == q].mean(0)
     B = A[:, :-2]; rx, ry = (A[:, j] - B @ np.linalg.lstsq(B, A[:, j], rcond=None)[0] for j in (-2, -1))
-    if len(R) - len(set(t)) <= B.shape[1]: return dict(dives=len(R), dates=len(set(d)), slope=np.nan)       # too few dives: the known values fit them exactly
+    if len(R) - len(set(t)) <= B.shape[1]: return dict(dives=len(R), dates=len(set(d)), slope=np.nan, p=np.nan)  # too few dives: the known values fit them exactly
     D = sorted(set(d)); s = np.array([(rx * ry)[d == q].sum() for q in D]); n = len(D)
     if n <= 16: F = 1 - 2 * ((np.arange(2 ** n)[:, None] >> np.arange(n)) & 1)
     else: F = np.random.default_rng(seed).choice([-1, 1], (100000, n))
