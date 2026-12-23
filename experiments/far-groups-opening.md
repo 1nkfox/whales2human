@@ -4,6 +4,12 @@
 
 **No stable excess.** In 24 matched triples on five legs, first-gap error averaged 66.667 ms against 67.750 ms for the same source group's earlier coda. The apparent cue was closer in 12 cases and farther in 12. The median gain was −0.450 ms. Leaving out the largest leg reversed the mean gain from +1.083 to −7.893 ms.
 
+Individual gains ranged from −128.5 to +148.8 ms (sample SD 75.0 ms).
+Treating the 24 triples as independent would give a standard error
+of 15.3 ms. Shared calls and legs within the same encounter limit
+that calculation to a scale for comparison. This sample could miss
+a mean advantage of 10–20 ms.
+
 The [parent study](../theories/failed/distant-groups.md) measured when groups start codas. Here each later coda's second click precedes the parent model's response limit. Its first gap is compared with the earlier cross-group coda's first gap and with the first gap of the predecessor from the same sending direction. No new encounter was scored. NOAA/PIFSC HICEAS 2017 [S08](../SOURCES.md#s08-hawaiian-array) and COAPS/NCEI [S1090S](../SOURCES.md#s1090s-samos-ship-track) supplied the recorded encounter and ship data. The replay uses the two committed tables derived and documented in [#1090](https://github.com/DenisSergeevitch/whales2human/pull/1090).
 
 | Leg | Triples | Wins | Mean gain, ms | Mean without leg, ms |
