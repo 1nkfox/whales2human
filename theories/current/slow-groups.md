@@ -11,7 +11,7 @@ Male sperm whales make *slow clicks*, one every 4 to 7 s. On one day in 2023 the
 - Gaps pile up at one beat and are rarest near 1.15 to 1.2 beats. That is where a group ends.
 - Of 240 groups of two or more clicks, 114 have three. The score uses 221 of them, 107 of three, because a train needs two such groups that are not all pairs.
 - Groups in one train are equal more often than by chance, D +9.1. Using only pauses that a lost click cannot make, D +6.2 (+6.4 before the [sure test](../../experiments/slow-groups-plan.md#changes-before-scoring) was changed on 23 December).
-- It fades as the break grows: D +12.1 at 1.1 beats, +3.7 at 1.5.
+- It fades as the break grows: D +12.1 at 1.1 beats, +3.6 at 1.5. (The page said +3.7 until 23 December 2026: the new sure test shifted the shared random draws of that line, and the program now prints +3.6. Development figure, no verdict rests on it.)
 - Several trains may be the same whale.
 
 In a development week off Norway (16 to 22 December 2023, 29 usable trains) the pattern was **not** seen: D +0.33, p .19. It was +0.13, p .35, with 28 trains before a [rounding error](../../experiments/slow-groups-plan.md#changes-before-scoring) was repaired. The pace inside a file shows no drift beyond the noise of the measure there, but single gaps vary by about 7% of a beat.
