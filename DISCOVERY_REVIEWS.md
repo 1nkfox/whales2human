@@ -2,8 +2,6 @@
 
 Each entry records how a pull request affected the [published discoveries](README.md#discoveries-so-far). See the [experiment log](LOG.md) for the comparisons, contributors and next steps.
 
-*Reviewed 2026-12-23 by @SeiOkami in [#2057](https://github.com/DenisSergeevitch/whales2human/pull/2057). No discovery changed and no progress check moves. The T-548 joining excess remains after matching each wearer-onset row to at most one recipient event (270 matches vs 147.91 under 499 rotations, p = .002), so repeated use of a cue does not account for it. Rotation-positive endpoints still overlap real cue windows on average 25.9%; this limits interpretation of the control tail. [Audit](theories/current/join-cycle-opportunity-cap.md).*
-
 *Reviewed 2026-12-23 in [#1894](https://github.com/DenisSergeevitch/whales2human/pull/1894). No discovery changed and the progress bar is unchanged. [An even step from click to click](theories/current/scan-step.md): turning and clicking of searching whales are tied, sideways by an even step as a lead. Echolocation and no call between whales, so the discovery table is left as it is.*
 
 *Reviewed 2026-12-23 in [#1850](https://github.com/DenisSergeevitch/whales2human/pull/1850). No discovery changed and the progress bar is unchanged. [The side of rolling killer whales](theories/current/orca-side.md): no common side shown, vote undecided. Tags differ more than chance, an exploratory lead. A difference between two populations did not last. No call between whales involved.*
@@ -46,6 +44,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 2026-12-23 · @weals-theater · [#1879](https://github.com/DenisSergeevitch/whales2human/pull/1879) · No discovery changed. [The background rose after louder clicks, with only five pairs on 23 May](theories/current/floor-dip.md). This comparison reuses previously examined recordings and does not establish a new encounter or an identified response.
 
 *Reviewed 2026-12-23 in [#1845](https://github.com/DenisSergeevitch/whales2human/pull/1845). No discovery changed and the progress bar is unchanged. [The corkscrew of diving sperm whales](theories/failed/corkscrew.md): the planned prediction failed.*
+
+*Reviewed 2026-12-23 by @SeiOkami in [#2057](https://github.com/DenisSergeevitch/whales2human/pull/2057). No discovery changed and no progress check moves. The T-548 joining excess remains after matching each wearer-onset row to at most one recipient event (270 matches vs 147.91 under 499 rotations, p = .002), so repeated use of a cue does not account for it. Rotation-positive endpoints still overlap real cue windows on average 25.9%; this limits interpretation of the control tail. [Audit](theories/current/join-cycle-opportunity-cap.md).*
 
 *Reviewed 2026-12-23 in [#1833](https://github.com/DenisSergeevitch/whales2human/pull/1833). No discovery changed and the progress bar is unchanged. [The beat of hunting clicks through a silence](theories/failed/silent-beat.md): no kept beat found, and only one kept nearly always is excluded.*
 
