@@ -32,3 +32,9 @@ python3 -I experiments/conditional_gap_permutation_check.py "$D/S02/pacific_coda
 ```
 
 No new encounters are reserved. No claim about a biological clock, individual caller, communication or causation follows from catalogue interval order.
+
+## Dated clarification before scoring · 2026-12-23
+
+Coordinator confirmation: retain the permutation re-selection rule above to avoid conditioning on the observed uneven-group selection. First, on the unpermuted rows only, the identity-order path must reproduce T-1843's **221 groups, 4,227 calls, 82 dates and `pos_beta=+0.528`** (within `1e-8` for beta); this is the fixed reference denominator and reproduction check. It is not a new score.
+
+The selected null denominator may vary because every draw repeats the `max(group mean gap) / min(group mean gap) >= 1.3` uneven rule. For all 4,999 draws, report retained uneven groups and calls (minimum, median, maximum), valid-statistic draws and abstentions. A draw abstains only if fewer than 5 dates remain or the specified weighted fixed-effect slope is undefined (zero within-group x variance or no positive position RMS). Compute the one-sided empirical value as `(1 + number of valid null betas >= observed beta) / (1 + number of valid null betas)`; abstentions are not exceedances and do not enter the denominator. If fewer than 4,000 of 4,999 draws yield a finite beta, classify the conditional test as unresolved and report the observed beta and denominator diagnostics without a pass. This rule was fixed before any permutation output.
