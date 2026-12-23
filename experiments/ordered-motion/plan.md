@@ -134,3 +134,20 @@ other labels in context and shallow vs deeper at u. Verify feature
 invariance when future sensor samples and marks from t onward are
 removed. Independently reconstruct main events and scores. Do not
 declare replication from two readings of the same tags.
+
+### Before extraction · timing and diagnostics
+
+S1639B flags skipped seconds on 091a ([clock audit](../../theories/current/coda-clock.md)).
+Report that deletion explicitly and also omit 091a, 061b and 106a
+together. Recompute primary with the decision and both sensor windows
+translated relative to sound by −.5 s, then +.5 s (sound features
+unchanged). These are alignment diagnostics, not alternative forecasts.
+Use A in archive units. M,C,U,O,I widths 17,23,25,26,29. Reverse
+all signed columns including products for I. For circular diagnostics
+order within group by time then row and shift only the contrast,
+rebuilding products with the current modifiers. The count includes
+all roles. Do not include 1 or nonpositive labels among distinct other
+roles. Matures at sample floor((t+11)fs). Verification of prefixes
+uses only archived samples through u and marks with onset < t,
+accessing ICI1 and ICI2 only at the three selected starts. Equal-date
+averages on subsets include dates with surviving cases only.
