@@ -198,4 +198,4 @@ own dive), #1577 and #1593 (a coda and staying at the surface).
 [Replay](../../experiments/README.md#fast-opening-at-every-deep-coda) ·
 [S19A](../../SOURCES.md#s19a-retagged-deployment) (Assayag et al.,
 DSWP) · [S06](../../SOURCES.md#s06-depth-and-posture) (Jacobs et al.) ·
-@aklto with Claude Code · PR pending.
+@aklto with Claude Code · [#1937](https://github.com/DenisSergeevitch/whales2human/pull/1937).
