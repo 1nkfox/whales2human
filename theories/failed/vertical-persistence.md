@@ -228,12 +228,12 @@ D=$(mktemp -d)
 G=https://raw.githubusercontent.com
 curl -fsSL "$G/Project-CETI/sw-combinatoriality/7228c8eed2cc27ddd23b74c51aeccec9d762389e/data/sperm-whale-dialogues.csv" -o "$D/dialogues.csv"
 curl -fsSL "$G/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv" -o "$D/roles.csv"
-curl -fsSL "$G/yesetsissenov/whales2human/e33605985a5ebffab84a531f1ef7bdd573ea38a1/experiments/behaviour-labels/deployments.csv" -o "$D/deployments.csv"
+cp experiments/behaviour-labels/deployments.csv "$D/deployments.csv"
 mkdir -p "$D/S06"
 python -I experiments/frame-qc/get_inputs.py "$D/S06"
 cp "$CLALL" "$D/clall.txt"
 E=experiments/vertical-persistence
-for name in clocks landmarks score reverse crossing
+for name in clocks landmarks score reverse crossing review
 do
   python -I "$E/$name.py" "$D" "$PWD"
 done
