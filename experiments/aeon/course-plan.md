@@ -20,3 +20,14 @@ Committed on 2026-12-23 while the clicks of these recorders were being searched 
 **How sharp.** If these whales are like those of the first five recorders, ten weeks (some 87 pairs) meet the rule in 88% of draws and eight weeks in 82%.
 
 **Prediction.** Held.
+
+## Outcome
+
+Frozen in 97e29d12b, scored once on 23 December 2026 after all three recorders were tracked. **No verdict.** The three recorders heard 219 whales, but whales at the same time on two days only.
+
+- Course +0.16, 22 pairs on two station-days of one week, all in Jordan Basin in August 2021. Whales of other days reach it in 24% of draws. Eight weeks were needed.
+- Pace +0.36 from 18 pairs on the same two days, no verdict either.
+- AMAR679 fitted the usual shape of the array (82%), AMAR509 too (95%). AMAR501 did not (68%), so `flat.py` was used as planned. It had no recording with two whales.
+- Read together with the first five recorders, without a vote: course +0.36 (0.23 to 0.53), pace +0.25 (-0.05 to 0.45).
+
+Output: [score](course.txt), [checks of the three and of all eight](course-after.txt), [the score of all eight](course-all.txt), [SHA-256 of the 32 recordings with two whales or more](course-sha256.csv).

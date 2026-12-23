@@ -33,3 +33,12 @@ Committed on 2026-12-23 while the files of the model were being downloaded, befo
 - **Left and right.** The arrays do not tell clockwise from anticlockwise: the vertical of each is known up to its sign, and the fitted shape may be a mirror image. The three recorders stood the same way on the sea floor, so their fits give the sense of each relative to the others: 2023 and 2024 to 2025 alike, 2022 mirrored. One choice between two stays open, the same for all three deployments. Both are tried and the better one is kept. So the sense of rotation in step 1 is not a test, and the best time is searched over twice as many shapes.
 - **Program first.** Before the score, the program is run on shuffled drifts with the model current planted in them, on time and two hours late, as strong as the swing we have seen. That shows whether an interval below 3 hours can be expected.
 - **Second rule, exactly.** Turn and scale come from M2 alone at the model's own time. The gain is the fall in the squared error when the other four tides are added with them. For the comparison these four are moved together by a random 0 to 300 days, 2,000 times, each deployment by its own amount.
+
+## Outcome
+
+Plan 7bb136be3, addition 11cb4c3d6, program and planted data a41d9f3d8, all before the score. Scored once on 23 December 2026 ([output](score.txt)).
+
+- **Main, not met by three minutes.** Whales run 0.8 hours before the model (0.1 to 1.4). Needed: less than 45 minutes and an interval that includes 0. The rule against is not met either, since the interval comes within 0.1 hours of the model. So the plan gives neither.
+- **Second, held.** The four other tides explain 64 more units of squared error. After random shifts in time they make it worse by 30, and none of 2,000 does as well.
+- Each deployment alone: 0.6, 1.1 and 0.4 hours early. [What the plan reads without a vote](reads.txt).
+- Added after the score: [the hour of the tide at every depth](depths.txt), a [second model](second-model.txt) and the score against its [middle water](score-necofs.txt) and [water near the floor](score-necofs-bottom.txt), [pairs days apart by phase](phases.txt), [each recorder](inside.txt).
