@@ -108,12 +108,25 @@ def main():
                             n[sp]+=1; err[sp]+=int(v!=a0)
             rates.append([err[sp]/n[sp] for sp in SPECIES])
         bs.append(corr(*rates))
+    lodo=[]
+    for drop_dep in ("ADEON3","ADEON4"):
+        for drop_day in sorted(groups[drop_dep]):
+            rates=[]
+            for dep in ("ADEON3","ADEON4"):
+                err=Counter(); n=Counter()
+                for site,h,d,day,vals in rows:
+                    if site!="BLE" or d!=dep or (d==drop_dep and day==drop_day): continue
+                    for sp in SPECIES:
+                        v,a0=vals[sp]
+                        if v and a0: n[sp]+=1; err[sp]+=int(v!=a0)
+                rates.append([err[sp]/n[sp] for sp in SPECIES])
+            lodo.append({"omitted_deployment":drop_dep,"omitted_date":drop_day,"rho":corr(*rates)})
     defined=[x for x in bs if x is not None]; undefined=len(bs)-len(defined)
     interval=[quantile(defined,.025),quantile(defined,.975)] if defined else [None,None]
     if undefined/DRAWS>.05: verdict="INCONCLUSIVE_UNDEFINED_BOOTSTRAPS"
     elif obs>=.8 and interval[0] is not None and interval[0]>0: verdict="TRANSFER"
     elif obs<=0: verdict="FAIL_TRANSFER"
     else: verdict="INCONCLUSIVE"
-    result={"plan_commits":["306f278013655a9647381ce431939499b9e27b91","376f2b552c41d45b3e3bb765091c5c5b9e2ae4f5","6c675305b8f05fdcbb820d6018978a7697a064c0"],"inventory":{"eligible_rows_before_duplicate_removal":len(raw),"duplicate_keys_removed":sum(1 for n in keys.values() if n>1),"unique_hours":len(rows),"date_clusters":len({x[3] for x in rows})},"primary_ble":{"ADEON3":prim["ADEON3"],"ADEON4":prim["ADEON4"],"species_order":list(SPECIES),"rho":obs},"descriptive_sav":{"ADEON3":sav["ADEON3"],"ADEON4":sav["ADEON4"],"rho":corr([sav["ADEON3"][s]["rate"] for s in SPECIES],[sav["ADEON4"][s]["rate"] for s in SPECIES])},"bootstrap":{"draws":DRAWS,"seed":SEED,"undefined":undefined,"defined":len(defined),"undefined_fraction":undefined/DRAWS,"percentile_95":[round(x,12) if x is not None else None for x in interval]},"verdict":verdict}
+    result={"plan_commits":["306f278013655a9647381ce431939499b9e27b91","376f2b552c41d45b3e3bb765091c5c5b9e2ae4f5","6c675305b8f05fdcbb820d6018978a7697a064c0"],"inventory":{"eligible_rows_before_duplicate_removal":len(raw),"duplicate_keys_removed":sum(1 for n in keys.values() if n>1),"unique_hours":len(rows),"date_clusters":len({x[3] for x in rows})},"primary_ble":{"ADEON3":prim["ADEON3"],"ADEON4":prim["ADEON4"],"species_order":list(SPECIES),"rho":obs},"descriptive_sav":{"ADEON3":sav["ADEON3"],"ADEON4":sav["ADEON4"],"rho":corr([sav["ADEON3"][s]["rate"] for s in SPECIES],[sav["ADEON4"][s]["rate"] for s in SPECIES])},"bootstrap":{"draws":DRAWS,"seed":SEED,"undefined":undefined,"defined":len(defined),"undefined_fraction":undefined/DRAWS,"percentile_95":[round(x,12) if x is not None else None for x in interval]},"leave_one_date_cluster_out":{"n":len(lodo),"min_rho":min(x["rho"] for x in lodo),"max_rho":max(x["rho"] for x in lodo),"nonpositive":sum(x["rho"] is None or x["rho"]<=0 for x in lodo),"values":lodo},"verdict":verdict}
     print(json.dumps(result,indent=2,sort_keys=True))
 if __name__=="__main__": main()

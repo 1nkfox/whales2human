@@ -96,6 +96,19 @@ def main():
   if z is None:undefined+=1
   else:vals.append(z)
  lo,hi=(pct(vals,.025),pct(vals,.975)) if vals else (None,None)
+ lodo=[]
+ for drop_dep in ("ADEON3","ADEON4"):
+  for drop_day in sorted(bydate[drop_dep]):
+   rates=[]
+   for d in ("ADEON3","ADEON4"):
+    bad=Counter();den=Counter()
+    for x in rows:
+     if x["site"]!="BLE" or x["dep"]!=d or (d==drop_dep and x["day"]==drop_day):continue
+     for s in SP:
+      v,w=x["v"][s]
+      if v and w:den[s]+=1;bad[s]+=v!=w
+    rates.append([bad[s]/den[s] for s in SP])
+   lodo.append((drop_dep,drop_day,rho(*rates)))
  primary=json.load(open(a.primary,encoding="utf-8"));checks=0
  def close(x,y,tol=1e-12):return (x is None and y is None) or (x is not None and y is not None and abs(x-y)<=tol)
  for dep,site,ours,theirs in [(d,"BLE",p[d],primary["primary_ble"][d]) for d in p]+[(d,"SAV",sav[d],primary["descriptive_sav"][d]) for d in sav]:
@@ -112,5 +125,7 @@ def main():
   checks+=1
  if undefined!=primary["bootstrap"]["undefined"] or not close(lo,primary["bootstrap"]["percentile_95"][0]) or not close(hi,primary["bootstrap"]["percentile_95"][1]):raise SystemExit("FAIL bootstrap")
  checks+=3
- print(json.dumps({"independent_check":"PASS","checks":checks,"inventory":[len(allrows),sum(v>1 for v in counts.values()),len(rows)],"ble_date_clusters":{d:len(bydate[d]) for d in bydate},"rho":observed,"bootstrap_undefined":undefined,"bootstrap_interval":[lo,hi]},indent=2))
+ if len(lodo)!=primary["leave_one_date_cluster_out"]["n"] or not close(min(x[2] for x in lodo),primary["leave_one_date_cluster_out"]["min_rho"]) or not close(max(x[2] for x in lodo),primary["leave_one_date_cluster_out"]["max_rho"]) or any(x[2] is None or x[2]<=0 for x in lodo):raise SystemExit("FAIL date deletion diagnostic")
+ checks+=1
+ print(json.dumps({"independent_check":"PASS","checks":checks,"date_deletions":len(lodo),"date_deletion_min":min(x[2] for x in lodo),"date_deletion_max":max(x[2] for x in lodo),"inventory":[len(allrows),sum(v>1 for v in counts.values()),len(rows)],"ble_date_clusters":{d:len(bydate[d]) for d in bydate},"rho":observed,"bootstrap_undefined":undefined,"bootstrap_interval":[lo,hi]},indent=2))
 if __name__=="__main__":main()
