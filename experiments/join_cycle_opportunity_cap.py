@@ -80,7 +80,28 @@ def overlap_fraction(shifted, ctx, flagged):
     return total_overlap / total_shifted if total_shifted else 0.0
 
 
-def analyze(root, R=JC.ROTATIONS, private_edges=None):
+def event_groups(events, tag_dates):
+    groups = {
+        "date": {date: [] for date in sorted(set(tag_dates.values()))},
+        "tag": {tag: [] for tag in sorted(tag_dates)},
+    }
+    for eid, tag, _ in events:
+        groups["date"][tag_dates[tag]].append(eid)
+        groups["tag"][tag].append(eid)
+    return groups
+
+
+def print_groups(groups, observed, rotations):
+    for unit, strata in groups.items():
+        for name, ids in strata.items():
+            count = matching_size({eid: observed[eid] for eid in ids})
+            mean = statistics.fmean(
+                matching_size({eid: edges[eid] for eid in ids}) for edges in rotations
+            )
+            print(f"{unit} {name} events={len(ids)} observed={count} rotation_mean={mean:.6f}")
+
+
+def analyze(root, R=JC.ROTATIONS, private_edges=None, details=False):
     rows = JC.load(Path(root), JC.manifest())
     tdate = JC.tag_dates(rows)
     flagged = JC.flag_duplicates(rows, tdate)
@@ -124,11 +145,15 @@ def analyze(root, R=JC.ROTATIONS, private_edges=None):
     print(f"rotation_binary_mean={statistics.fmean(binary_rot):.6f} q95={sorted(binary_rot)[int(.95*(R-1))]}")
     print(f"control_endpoint_contamination_mean={statistics.fmean(contaminated):.6f} max={max(contaminated):.6f}")
     print(f"cue_union_overlap_fraction_mean={statistics.fmean(overlap):.6f} max={max(overlap):.6f}")
+    groups = event_groups(events, tdate)
+    if details:
+        print_groups(groups, obs_edges, rotation_edges)
     if private_edges:
         # Private reproducibility aid only; event/cue row locators are not public output.
         payload = {"observed": {str(k): list(v) for k, v in obs_edges.items()},
                    "rotations": [{str(k): list(v) for k, v in es.items()}
-                                 for es in rotation_edges]}
+                                 for es in rotation_edges],
+                   "groups": groups}
         Path(private_edges).write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
     return obs, rotated, events, obs_edges
 
@@ -138,8 +163,9 @@ def main():
     ap.add_argument("root", help="directory containing S01 and S19A")
     ap.add_argument("--rotations", type=int, default=JC.ROTATIONS)
     ap.add_argument("--private-edges", help="write source-row edge graph privately for independent check")
+    ap.add_argument("--details", action="store_true", help="print aggregate counts by date and tag")
     a = ap.parse_args()
-    analyze(a.root, a.rotations, a.private_edges)
+    analyze(a.root, a.rotations, a.private_edges, details=a.details)
 
 
 if __name__ == "__main__":

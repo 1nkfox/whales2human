@@ -52,6 +52,25 @@ def max_matching(edge_map):
                 flow += 1
 
 
+def verify_groups(data, observed_count, rotation_counts):
+    all_events = set(data["observed"])
+    graphs = [data["observed"], *data["rotations"]]
+    for unit, groups in data.get("groups", {}).items():
+        covered = [str(eid) for ids in groups.values() for eid in ids]
+        if len(covered) != len(all_events) or set(covered) != all_events:
+            raise ValueError(f"{unit} groups do not partition the eligible events")
+        totals = [0] * len(graphs)
+        for name, ids in sorted(groups.items()):
+            keys = [str(eid) for eid in ids]
+            scores = [max_matching({key: graph[key] for key in keys}) for graph in graphs]
+            for i, count in enumerate(scores):
+                totals[i] += count
+            mean = sum(scores[1:]) / len(rotation_counts)
+            print(f"{unit} {name} events={len(ids)} observed={scores[0]} rotation_mean={mean:.6f}")
+        if totals != [observed_count, *rotation_counts]:
+            raise ValueError(f"{unit} group counts do not sum to the full matching counts")
+
+
 def main(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     obs = max_matching(data["observed"])
@@ -60,6 +79,7 @@ def main(path):
     print(f"independent Hopcroft-Karp: observed={obs}; rotations={len(vals)}; "
           f"mean={sum(vals)/len(vals):.6f}; p_upper={p:.6f}; "
           f"matches={sum(x == obs for x in vals)}")
+    verify_groups(data, obs, vals)
 
 
 if __name__ == "__main__":

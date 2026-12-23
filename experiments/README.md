@@ -36785,7 +36785,7 @@ Hopcroft–Karp checker use only the standard library. Keep the private edge gra
 outside the checkout because it contains source row locators.
 
 ```sh
-python3 -I experiments/join_cycle_opportunity_cap.py "$D" --private-edges "$D/cap-edges.json"
+python3 -I experiments/join_cycle_opportunity_cap.py "$D" --details --private-edges "$D/cap-edges.json"
 python3 -I experiments/join_cycle_opportunity_cap_check.py "$D/cap-edges.json"
 ```
 
@@ -36799,10 +36799,15 @@ by pooled shifted-union duration across clusters; cue windows are unflagged
 and clipped to each cluster's support. Mean across rotations is 14.0243%,
 maximum 18.3357%. The checker uses a separate Hopcroft–Karp implementation
 and reproduces the observed cap and every one of the 499 rotation counts.
-Public code and results contain aggregate counts only, per coordinator
-instruction; no source row, tag or date identifiers are printed. The frozen
-plan's requested date/tag breakdown was withheld without changing eligibility
-or scoring.
+The 2026-12-24 review correction restores the frozen plan's requested
+[date and tag aggregates](../theories/current/join-cycle-opportunity-cap.md#counts-by-date-and-tag).
+With `--details` the scorer prints eligible endpoints, observed matches and the
+mean across 499 rotations for each of 14 dates and 23 archive tags. Expect
+107 observed matches vs 73.3 on 2 March 2015, 6 vs 6.7 on 19 March, and 4 vs
+4.4 on 1 April. The independent checker prints the same rows and verifies that
+both sets of strata sum to the full count for each draw. The earlier omission
+was in reporting. The public output contains aggregate counts. Source rows and
+event locators stay in the private graph.
 
 ## In step through the last round
 
