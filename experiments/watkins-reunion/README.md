@@ -1,5 +1,7 @@
 # Replay one 1972 sperm-whale encounter
 
+[Per-series numerical arrival/delay summaries for review](ARRIVAL-SUMMARIES.md). No archive recordings are redistributed.
+
 **Question:** did the original paper's late matched click counts precede the start of its reported approach? This is a retrospective time-order check, not an independent test that a whale understood a signal. See [the result](../../theories/current/watkins-reunion.md) and [the staged plan](PLAN.md).
 
 ## Inputs
