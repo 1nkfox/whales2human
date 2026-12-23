@@ -43306,3 +43306,8 @@ python3 -I experiments/adeon_timescale_decay_check.py \
 ```
 
 Expect `--selftest` `3/3 PASS`; primary `PASS_DECAY` across `16/16` dates (`p_auc = 0.000031`, `dt_sanity_auc = 0.4995 / 0.500001`): `M_AMP` `0.7987 → 0.6590` (`+0.1397`), `M_SPEC_16K` `0.8204 → 0.6248` (`+0.1955`), `M_ACOUST_16K` `0.8605 → 0.6882` (`+0.1723`); companion verifier `648` strict `M_AMP`/`M_SPEC`/`dt`/count/verdict checks (`1.98e-7` agg / `7.50e-7` per-date) + `16` `IPI`-mean checks (`5.13e-3` `< 1e-2` tol) + `238` `IPI` secondary diagnostics (`0.1367` lev / `0.1087` per-date on `2020-04-12 SHORT` cepstrum), `checker1060` cross-tracker `15/15` (`p = 0.000061`: `M_AMP +0.1422`, `M_SPEC_16K +0.1732`, `M_ACOUST_16K +0.1651`), strict both-endpoints overlap (`0 / 47,727` `SHORT` & `0 / 56,062` `LONG` outside-span neg pairs: `14/15` `M_AMP`, `15/15` `M_SPEC`), track-pair composition balancing (`15/16` `M_AMP`, `16/16` `M_SPEC`), and deployment-cluster sign-flip (`4/4` deployments, equal-deployment drops `+0.1368 / +0.1987 / +0.1687`, `p_deploy = 0.125`).
+
+### Episode vs moment tempo agreement (`experiments/tempo-agreement-scale/`)
+
+- Plan (`3cc6d386d`): [plan.md](tempo-agreement-scale/plan.md) · Score: [score.py](tempo-agreement-scale/score.py) · Independent check: [check.py](tempo-agreement-scale/check.py) · Post-hoc falsification: [posthoc_falsify.py](tempo-agreement-scale/posthoc_falsify.py) · Report: [tempo-agreement-scale.md](../theories/current/tempo-agreement-scale.md)
+- Run: `python3 -I experiments/tempo-agreement-scale/score.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"` and `python3 -I experiments/tempo-agreement-scale/check.py "$D/S01/sperm-whale-dialogues.csv" "$D/S19A/dswp-2014-2016-retagged-maor-2025.csv"`
