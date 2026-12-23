@@ -157,7 +157,7 @@ cannot exclude larger offsets or filtering in the source traces.
 | Missing history / follow-up | 0 / 0 | 0 / 0 |
 | Scored | 632 | 37 |
 
-The [separate recount](../../experiments/pulse_recount.py) initially
+The [separate recount](../../experiments/short_pulse_recount.py) initially
 counted same-row collisions too. Three fourth marks nearly coincided
 with click three. With spacing reapplied it got 630 early decisions.
 Both implementations now agree on both interpretations.
