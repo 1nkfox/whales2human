@@ -17,6 +17,8 @@ Each program ran unchanged, once on the pressure as recorded and once with a 1 s
 - **T-1710.** Two of the four rests of 133a and 133b end in the false dive. Its verdict rests on the known dates and stays. The contradiction on the new dates gets weaker.
 - **T-1653.** The study keeps the time between the first and last moment below 20 m. Two separate faults of 133b stretch that time at both ends. The burst at 20,461 s moves the last moment from 16,748 to 20,462 s and lets in **38 calls** at 0 to 2 m, at 19,431 to 20,266 s. Spikes in the first 73 s move the first moment from 2,444 s, the first real descent, to 2 s and let in **4 calls**, at 178 to 192 s. None of the 42 is listed. [Our own labels](https://github.com/DenisSergeevitch/whales2human/blob/main/experiments/behaviour-labels/deployments.csv) have the tag on the whale from 2,343 to 16,260 s and floating by 18,000 s. So these calls say nothing about a whale at the surface. Without the late burst alone the row is 23 of 267 calls, 6 of 15 exchanges, mean share .32 (0 to .48) and still 4 encounters. The numbers in the table need both faults removed, which the median does. An earlier version of this page put all 42 calls in the last hour and gave 16,786 s. The maintainer corrected both. The other three depth bands stay as they are. In its example the share expected before leaving moves from .28 to .35, and its reading holds.
 
+[#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992) corrects the program and the table of T-1653 itself, with the same numbers. After it, the program gives 23 of 263 with or without the median, and the first column here describes the version before it.
+
 ## Where it changes little
 
 | Study | As published | Fault removed |
@@ -27,6 +29,7 @@ Each program ran unchanged, once on the pressure as recorded and once with a 1 s
 | [who-waits](../../theories/failed/who-waits.md) | first .49, second .44, not shown | .52 and .45, not shown |
 | [listener-map](../../theories/current/listener-map.md) | whole map p .039 | p .038 |
 | [next-move](../../theories/current/next-move.md) | sound p .023, movement p .0875 | same verdicts, small changes |
+| [T-1630](../../theories/failed/calls-after-leaving.md), `cover.py`, found by @yesetsissenov in [#1992](https://github.com/DenisSergeevitch/whales2human/pull/1992) and run here afterwards | above 5 m, 6 of 20 windows | 6 of 15. A side check, not among the eight |
 | [dive-depth](../../theories/current/dive-depth.md) | 165 candidate dives, 10 of 133b | 161 and 6. None of the 10 was used |
 
 **Same result:** companion-wait (`surface_time.py`), leaving-or-hearing, calls-after-leaving (`supply.py count`), called-off dives, first-down on Dominica, asleep, pressure-tempo, woken, cold-head, swim-rhythm, which-ear, W02 on later dates, and same-call, where a few p move in the third or fourth decimal.
