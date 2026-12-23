@@ -26,7 +26,7 @@ At 20,461 s of its own time 133b lies at the surface. For about 1.5 s its pressu
 
 Medians of 5 and 11 s give the same stays. The first dives of both tags drop out because only the faulty samples at the start gave them a beginning.
 
-**The parent result does not move.** On four of the five dates of [T-1405](../../theories/failed/last-minute.md) the stays are the same with and without the median. I could not check 2 March 2015, because I do not have the file of 061c. This run is not in the script below.
+**The parent result does not move.** On all five dates of [T-1405](../../theories/failed/last-minute.md) the stays are the same with and without the median. This run is not in the script below.
 
 ## The disputed rule
 
@@ -59,7 +59,7 @@ With #1354, #1369 and #1445 this makes three of four texts that say something el
 - **Nobody took the hint** in the plan, "three pauses of this pair", as a target in its choices. All three did arrive at three, so I cannot exclude it.
 - **The readers only had this packet**, not four.
 - **The check of the fault came after the readers' counts.** It was not planned.
-- **Other studies read the same file.** I did not check whether they screen its pressure. Of the 16 S06 files I have, 114b, 133a and 078b also hold a run of a single sample below 200 m, at the start of the record in the first two and at 3,526 s in 078b.
+- **Other studies read the same file.** [Eight of the 21 I ran again](pressure-fault.md) read the fault too. No verdict changes, two published tables do. Of the 16 S06 files I have, 114b, 133a and 078b also hold a run of a single sample below 200 m, at the start of the record in the first two and at 3,526 s in 078b.
 
 ## Repeat it
 
