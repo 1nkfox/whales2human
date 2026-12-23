@@ -4,7 +4,7 @@
 
 There are **zero** maximal variable equal runs of 64–1,101 samples
 across the 362 mono clips. All 116 longer copies in
-[pcmchallenge](../../research-id-pcmchallenge/experiments/id-pcmchallenge.md)
+[the long-run extraction](id-pcmleak.md)
 reappear with identical positions. This holds before any short-run
 signal screening. Silence, clipping, repetitive tones and common
 technical material therefore cannot affect selection of *new*
@@ -36,8 +36,8 @@ The [post hoc controls](id-pcmshort-check-plan.md) exercise all
 32 phases on dense, constant and single-change signals at each
 of four lengths. All 512 finder tests passed.
 
-This extends [#2144](../../research-id-sharedmarks/experiments/id-sharedmarks.md)
-and [markrescue](../../research-id-markrescue/experiments/id-markrescue.md)
+This extends [#2144](https://github.com/DenisSergeevitch/whales2human/pull/2144)
+and [markrescue](id-markrescue.md)
 beyond marked contexts. Copies with gain changes, shorter runs,
 unobserved common encounters or equivalent signals on different
 devices are outside this bound. A negative result cannot establish
@@ -46,11 +46,11 @@ independent animals.
 ## Replay
 
 Python 3.11 and NumPy 2.3.5. Use ../inputs/S07 mono files and
-#2141 edges, with sibling pcmchallenge at 557c2bbce and runoff
+#2141 edges, with the included long runs and sibling runoff
 at 72e6cb5dc.
 
 ```sh
-python3 -IB experiments/id_pcmshort.py ../inputs ../research-id-pcmchallenge/experiments/id-pcmchallenge-runs.csv | cmp - experiments/id-pcmshort-results.txt
+python3 -IB experiments/id_pcmshort.py ../inputs experiments/id-pcmleak-runs.csv | cmp - experiments/id-pcmshort-results.txt
 python3 -IB experiments/id_pcmshort_check.py ../inputs/id-pcmfolds-edges.csv ../research-id-runoff/experiments/id-runoffmask-decisions.csv | cmp - experiments/id-pcmshort-check.txt
 git diff --exit-code -- 'experiments/id-pcmshort-*.csv'
 ```
