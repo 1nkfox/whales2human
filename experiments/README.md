@@ -330,6 +330,17 @@ seven and none matching. The intact result with four-click rows restored is
 
 [Plan](personal-cycle/plan.md) · [Replay](../theories/failed/personal-cycle.md#replay). Expect 26 autonomy cells, 209 returns, 23 memory cells and 84 eligible fixed-fit updates.
 
+## T-1898 · Does the uneven opening forecast survive six later dates?
+
+[Result and input versions](../theories/failed/later-returns.md) · [Plan](later-returns/plan.md) · [Analysis](later-returns/run.py) · [Check](later-returns/check.py)
+
+Across 30 returns on five later dates the update reduced absolute error by 9.34% versus two-opening history but increased it by 0.15% versus emphasizing the latest opening. The rule required a 5% reduction against both. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/later-returns/run.py "$D"
+python3 -I experiments/later-returns/check.py "$D"
+```
+
 ## Second Gulf receiver
 
 [Replay and inputs](gulf-receiver/) · [T02 result](../theories/failed/gulf-receiver.md). Check the station fields and four channels against 12 S6 rhythms on 9 July 2018.
