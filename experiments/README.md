@@ -341,6 +341,18 @@ coded missing pulse values occur in three other rows. Check wearer IDs
 against [Table 1](../SOURCES.md#s-t18-tag-wearers) manually. All data
 files are hash-checked. No audio files or new annotation required.
 
+## T-1878 · Do impulses repeat at a fixed fraction of a recorder second?
+
+[Result and input versions](../theories/failed/buoy-second.md) · [Plan](buoy-second/plan.md) · [Analysis](buoy-second/run.py) · [Check](buoy-second/check.py)
+
+No JAX, VAC, BLE or WIL file passed in the original eleven. In a separate post-score extension the same screen passed on 7 of 15 HAT dates. The source is unidentified. The first two commands use the original files. The [post-score extension](buoy-second/extra.py) uses all 15 HAT files in the same external directory. Retain the screen as a diagnostic. Check HAT instrument logs against individual peak times before attributing or excluding any signal.
+
+```sh
+python3 -I experiments/buoy-second/run.py "$FLAC"
+python3 -I experiments/buoy-second/check.py "$FLAC"
+python3 -I experiments/buoy-second/extra.py "$FLAC"
+```
+
 ## T02 Opening changes
 
 [Report](../theories/failed/role-delta.md) · [Plan and audit](role_delta/PLAN.md) · [#1771](https://github.com/DenisSergeevitch/whales2human/pull/1771)
@@ -490,6 +502,17 @@ python3 -I experiments/gap-budget/check.py "$S04"
 
 [Plan](cycle-surprise/plan.md) · [Replay](../theories/failed/cycle-surprise.md#replay). Expect 637 type cases, 22 matched cells and 630 returns.
 
+## T-1924 · If one coda type starts faster, does another finish faster?
+
+[Result and input versions](../theories/failed/tempo-edges.md) · [Plan](tempo-edges/plan.md) · [Analysis](tempo-edges/run.py) · [Check](tempo-edges/check.py)
+
+First-to-last agreement across forms reached 57.14% in the Mediterranean and 50.36% in Dominica against a 55% target. Removing both end gaps still gave 59.72% and 57.98%, failing the single-boundary alternative too. See the report for inputs and expected counts.
+
+```sh
+python3 -IB experiments/tempo-edges/run.py "$D/S782M/med.csv" "$D/S82R/Results.xlsx" --dates
+python3 -IB experiments/tempo-edges/check.py "$D/S782M/med.csv" "$D/S82R/Results.xlsx"
+```
+
 ## Click boundaries
 
 [Results](../theories/current/turns-boundaries.md) · [Plan and amendments](turns-boundaries-plan.md).
@@ -545,9 +568,32 @@ python3 -I experiments/turns_long_check.py "$D" "$D/long.txt"
 Keep detailed output outside Git. Expect 120 long marks, 1,996 primary
 histories, S19A exact starts 892, 2174, 2461 and S01 starts 2208, 2496.
 
+## T-1922 · Does one Caribbean recording run faster across different click patterns?
+
+[Result and input versions](../theories/current/caribbean-orders.md) · [Plan](caribbean-orders/plan.md) · [Analysis](caribbean-orders/run.py) · [Check](caribbean-orders/check.py)
+
+On 44 Eastern Caribbean dates the date-balanced median score reached 55.41% versus a 55% target and 57.86% across click counts on 35 dates. Equal recording pairs gave 58.54%, equal comparisons 61.18% and the shuffle tail fraction was 0.081. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/caribbean-orders/run.py "$D/S28V/S28V.xlsx"
+python3 -I experiments/caribbean-orders/check.py "$D/S28V/S28V.xlsx"
+```
+
 ## T02 · Pace after pauses
 
 [Plan](pace-reset/plan.md) · [Replay and report](../theories/current/pace-reset.md#replay). Expect 298 reset, 222 memory and 279 jump cases.
+
+## T-1921 · Does the recording tempo result survive different weights on later dates?
+
+[Result and input versions](../theories/current/tempo-weights.md) · [Plan](tempo-weights/plan.md) · [Analysis](tempo-weights/run.py) · [Check](tempo-weights/check.py)
+
+In 2014–16 off Dominica, 13 dates contributed 173 excerpt pairs. Agreement was 64.62% by date, 65.42% by recording, 69.98% by pair and 62.22% by comparison. Two dates supplied 321 of 442 comparisons. See the report for inputs and expected counts.
+
+```sh
+python3 -I experiments/tempo-weights/run.py "$D"
+python3 -I experiments/tempo-weights/check.py "$D"
+python3 -I experiments/tempo-weights/extra.py "$D"
+```
 
 ## Turns and rhythm
 
@@ -613,6 +659,17 @@ windows and selected passes at 2 ms, then 122/76/7/1 at 1 ms.
 ## T02 · Pace triangles
 
 [Plan](pace-triangles/plan.md) · [Replay and report](../theories/failed/pace-triangles.md#limits-and-replay). Expect 2/11 three-date wins and 133 primary context windows.
+
+## T-1882 · Does the faster recording stay faster across coda types?
+
+[Result and input versions](../theories/current/file-tempo.md) · [Plan](file-tempo/plan.md) · [Analysis](file-tempo/run.py) · [Check](file-tempo/check.py)
+
+File order by speed agreed across types on 64.35% of comparisons after balancing 57 dates, versus 50% under independent signs. It was 59.17% across click counts, and 53.51% when pooling all primary comparisons. Use the external paths in the report.
+
+```sh
+python3 -I experiments/file-tempo/run.py "$D/S782M/med.csv"
+python3 -I experiments/file-tempo/check.py "$D/S782M/med.csv"
+```
 
 ## Turns and motion
 
@@ -1077,6 +1134,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1856 · A heartbeat in the tags of killer whales](orca-heart/README.md)
 
+[T-1894 · An even step from click to click](scan-step/README.md)
+
 [T-1017 · Replay the two-tag spectral comparison](spectral-imitation.md#replay) · Inconclusive across dates.
 
 [T-1359 · Do our plans determine our results? Twelve recalculated without their code](plan-only/README.md)
@@ -1256,6 +1315,18 @@ The [three-role order replay](three-order/README.md) measures sensitivity to mis
 [T-1511 · Ordering supplied names on simultaneous calls](id-coincident.md)
 
 [T-1185 · Pulse patterns across receivers](caller-anchor.md)
+
+## T-1887 · After a different role starts, does its uneven rhythm forecast the returning role’s spacing?
+
+[Result and input versions](../theories/current/uneven-return.md) · [Plan](uneven-return/plan.md) · [Analysis](uneven-return/run.py) · [Check](uneven-return/check.py)
+
+On 90 returns the date-balanced absolute error was 0.02558 with the intervening opening, 0.02723 with own history and 0.02810 with recent emphasis. One date supplied 51 returns. A post hoc control favored earlier A on 75 matched returns by date (.02082 versus .02579), reversing without three singleton dates. Use the external paths in the report.
+
+```sh
+python3 -I experiments/uneven-return/run.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/uneven-return/check.py "$D/S01/sperm-whale-dialogues.csv"
+python3 -I experiments/uneven-return/extra.py "$D/S01/sperm-whale-dialogues.csv"
+```
 
 ## Onset order at click four
 
