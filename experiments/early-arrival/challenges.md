@@ -56,3 +56,19 @@ This cannot promote a missed primary criterion. Other results consulted include
   primary threshold unchanged. Compare the absolute peak strength at each mark
   against shifts ±5,10,...,50 ms including clipped peaks, within each file and band.
   This checks alignment, not the source or direct path. No reassignment.
+
+## Joint uncertainty after the separate bounds
+
+The first separate worst-case numerator and denominator bounds dipped below one
+half at ±10 ms on S19A. Record a sharper check *after* seeing them. Hold all
+probabilities, origins, risk sets and winner indices fixed. Within each set and
+for each alternative separately, allow every category admitted by the preceding
+interval relaxation. Earlier, later and impossible marks may thus move differently
+across repeated uses. For a fraction t, minimize early count minus its maximum
+possible expected mass minus t times the total joining excess **under exactly the
+same assignment**. Include assignments where only the winner changes category.
+Test t=1/2, verify denominator positivity separately and bisect on t only when
+appropriate. Find the first failed tolerance on an integer-ms grid from 0 to 100.
+Compare to a separate finite enumeration with nonuniform probabilities including
+degenerate categories. This certificate is for table-timing robustness only, not
+a confidence interval. Preserve the initial bounds.
