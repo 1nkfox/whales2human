@@ -8,14 +8,14 @@
 
 At an A-tagged donor start minute, compare the receiver B's marked-start outcome in its last complete minute before A's minute with B's outcome in the first complete minute after A's minute. Subtract the same lead-to-lag change around a matched A minute with no marked start. The matching uses pair and B/A activity and movement history only before either B outcome. It does not select only receiver-quiet moments. The leads are negative-control outcomes; the metric is a minute-level association and cannot show reception or causation.
 
-Closest is [T-368](../failed/buzz-direction.md), which forecasts B's next-minute start after an additional A start and requires a recent B-start gap. [#339](../failed/buzz-copy.md) used a role-swapped reversal over mostly the same minute pairs. [T-1457](buzz-start-or-carry.md) compared a new A start with an ongoing-buzz minute, but had only one fully matched contrast in each of three old groups. The present test instead measures within-recipient lead-lag asymmetry against matched no-start anchors. All S160W dates were already used in those and other analyses; this is not replication or an independent holdout.
+Closest is [T-368](../failed/buzz-direction.md), which forecasts B's next-minute start after an additional A start and requires a recent B-start gap. [#339](../failed/buzz-copy.md) used a role-swapped reversal over mostly the same minute pairs. [T-1457](buzz-start-or-carry.md) compared a new A start with an ongoing-buzz minute, but had only one fully matched contrast in each of three old groups. Earlier unmatched lead/lag comparisons in [#1230](https://github.com/DenisSergeevitch/whales2human/pull/1230) and [#1746](https://github.com/DenisSergeevitch/whales2human/pull/1746) were 49.3% vs 35.9% before and 49.0% vs 36.8% predicted. This analysis adds matching on pre-outcome receiver activity and movement history to address that persistence confound. The present test measures within-recipient lead-lag asymmetry against matched no-start anchors. All S160W dates were already used in those and other analyses; this is not replication or an independent holdout.
 
 ## Results by direction
 
 | Deployment group | Direction | Eligible A anchors (start / no start) | Matched pairs | Mean difference-in-differences |
 | --- | --- | ---: | ---: | ---: |
 | 241 | 241a → 241b | 230 / 253 | 2 | 0.000 |
-| 241 | 241b → 241a | 213 / 268 | 1 | −2.000 |
+| 241 | 241b → 241a | 214 / 268 | 1 | −2.000 |
 | 244 | 244a → 245a | 47 / 129 | 0 | — |
 | 244 | 245a → 244a | 44 / 131 | 0 | — |
 | 255 | 255b → 255c | 95 / 148 | 0 | — |

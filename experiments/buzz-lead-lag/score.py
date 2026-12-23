@@ -56,7 +56,8 @@ def adjacent(rows, inds):
 
 def anchors(a, b):
     out=[]; bt=np.array([r["time"] for r in b], dtype=float)
-    for i in range(3, len(a)-2):
+    # i+1 must exist; include the final anchor whose following minute exists.
+    for i in range(3, len(a)-1):
         ai=list(range(i-3,i+2))
         if not adjacent(a,ai): continue
         if any(a[j]["flag"] is None for j in ai): continue

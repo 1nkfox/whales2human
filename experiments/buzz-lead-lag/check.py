@@ -34,7 +34,8 @@ def consecutive(r,ids):
     return all(r[i]["base"] for i in ids) and all(oknum(r[i]["time"]) for i in ids) and all(abs(r[b]["time"]-r[a]["time"]-60)<=TOL for a,b in zip(ids,ids[1:]))
 def construct(a,b):
     out=[]
-    for i in range(3,len(a)-2):
+    # i+1 must exist; include the final anchor whose following minute exists.
+    for i in range(3,len(a)-1):
         if not consecutive(a,list(range(i-3,i+2))): continue
         if any(a[j]["start"] is None for j in range(i-3,i+2)): continue
         if any(not oknum(a[j]["dep"]) for j in (i-3,i-2)) or min(a[i-3]["dep"],a[i-2]["dep"])<20: continue
