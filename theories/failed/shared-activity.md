@@ -67,6 +67,31 @@ slightly improved on both May dates (1.24977). This leaves more
 complex coupling unresolved. Model performance cannot establish
 biological independence.
 
+### Where does the small May gain come from?
+
+[@abarsegov’s independent decomposition](https://github.com/DenisSergeevitch/whales2human/pull/1837#issuecomment-7974846405)
+predicted that the May gain would survive hiding earlier partner
+flags. The [external analysis](https://github.com/abarsegov/whales2human/blob/f053f4e1db9a37442b4745099d830f7d3d428411/experiments/activity-geometry.md)
+came first. We reproduced its main comparison and then separated
+the lags. This is post-score, with the same segments and fitted
+parameters. For each target, filter the four states with its own past,
+integrating out the other emissions. Reveal the other history backwards
+from the last bin. These are changes in loss summed across both roles,
+in nats per bin, equal dates, positive for improvement.
+
+| Panel | Change fit, own only | Reveal last 8 s | Add preceding 8 s | Add older flags | Score jointly | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| S19A |−.004665|−.002814|−.001959|−.002980|+.003962|−.008456|
+| May |+.009249|−.007345|−.001918|+.002684|+.000386|+.003055|
+
+For the wearer alone the entire partner history gave −.000314 on
+S19A and −.006156 in May (+.004400 and −.016712). The largest May
+loss in the summed comparison came from revealing the latest bin.
+Earlier flags added after the last two helped on both May days but
+only 4/14 S19A days. No transferable lag inference. Decomposition
+depends on revelation order. Both histories still inform selection
+of ongoing segments.
+
 ## 2 · Some transitions are predictable
 
 464/822 and 87/155 patterns changed. Entries into both-high numbered
@@ -172,6 +197,7 @@ done
 export OPENBLAS_NUM_THREADS=1
 python3 -I experiments/shared-activity/run.py "$D" > "$D/out"
 python3 -I experiments/shared-activity/check.py "$D" "$D/out"
+python3 -I experiments/shared-activity/review.py "$D"
 ```
 
 Expected 977 cases and 504 eligible cues with 88 flips. Case lines
@@ -183,3 +209,8 @@ wrote both paths. Independent decimal clocks, backward smoothing from
 filtered probabilities and augmented least squares reproduced the
 shared and separate forecasts and primary cue comparisons within 1e-8.
 Rotations, sensitivities and exploratory models use the primary path.
+
+The review script reuses the original fits. Columns after date and
+count give separate and four-state joint losses, five increments in
+the table order, then full-history marginal gains for wearer and other.
+The average rows omit counts.
