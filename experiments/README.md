@@ -1144,6 +1144,8 @@ interpretation audit, not a held-out test or biological replication. See the
 
 [T-1065 · Depth and spectral category](spectrum-depth.md) · [Movement and history controls](depth-context/README.md) · [Day decomposition](depth-context/residuals.md)
 
+[T-2142 · Withholding names with short histories](id-historyveto.md)
+
 [T-1641 · Single-receiver verification after a gap](id-longgap.md)
 
 [T-1480 · Filtering peaks before track recovery](id-clutter.md)
