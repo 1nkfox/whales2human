@@ -1,0 +1,34 @@
+# T-1843 · Does within-coda gap-position scaling survive a fixed-composition null?
+
+**Exploratory reanalysis, frozen before this conditional score.** This reuses the S02 Pacific v2 catalogue and all eligible uneven groups from T-1843 / PR #1843. It is not an independent replication.
+
+## Question and closest result
+
+T-1843 reports a positive within-uneven-coda position-scaling coefficient: longer group-mean gaps have larger position-specific RMS timing residuals (`pos_beta = +0.528`, date-bootstrap 95% interval `[+0.451, +0.613]`) across 221 groups, 4,227 calls and 82 dates. Does that statistic exceed what the exact observed gap composition alone can produce when each coda's gaps are reassigned among its positions?
+
+The strongest rival is a compositional result: every coda has a fixed sum of its inter-click intervals, and each observed gap multiset has its own scale and spread. Position association may follow from these constraints, the uneven-group selection rule, and catalogue composition without position-specific timing structure. T-1291's `ICI_last` shuffle already identifies denominator scaling in a different closing-gap statistic. PRs #2018 (log-gap slope across clans/years), #2048 (S01 unit effort/rarefaction), and #2050 (end-of-day G4 missing-type bound) do not test this within-coda positional statistic.
+
+## Data and exact sample
+
+Use [S02](../SOURCES.md#s02-pacific-codas), original Pacific v2 `pacific_coda_data.csv`, pinned SHA-256 `96bbf264286eadc94c3d2d68229b133fa135733f759c0bad915c66ccd7a84acf`. The table stays outside Git; no separate dataset licence is identified in the source notes. Preserve the T-1843 loader exactly: valid ISO date, nonempty clan and type, 5–10 clicks, all `nclicks - 1` finite gaps at least 15 ms; remove later rows whose maximum gap difference is at most 2 ms within `(date, clan, nclicks)`; make groups `(date, clan, coda_type, nclicks)` and retain groups with at least 8 calls. For the observed statistic and each null draw, classify groups as uneven when the largest divided by the smallest group-mean gap is at least 1.3, then use only uneven groups. These rules reproduce the published denominator and include the selection step in every permutation.
+
+## Statistic, null and uncertainty
+
+Reproduce T-1843's primary position statistic: within each retained group, make a leave-one-call-out mean gap template by position; scale each call's template to that call's exact total duration; compute position-wise RMS residuals with the original `m/(m-1)` factor; regress log position-wise RMS on log position-wise group-mean gap with a group fixed effect and group call-count weights. The full-data coefficient is the sole primary statistic.
+
+For each of exactly **4,999** draws, seed `random.Random(8201843)` once and, in sorted date/group order and original row order, independently permute the `m` observed gaps within every eligible call without replacement. Rebuild templates, group-mean gaps, uneven selection and the statistic from the permuted data. This preserves every call's exact duration, click count and complete gap multiset, as well as date, clan, type, group size and the original rows. It breaks the allocation of gap values to sequence positions. The positive-tail randomization value is `(1 + count(null_beta >= observed_beta)) / 5,000`; report the null median and 95th percentile as well.
+
+For date uncertainty, reproduce the original 999 date-cluster bootstrap with seed `2026` and percentile indices `int(.025 * n)` and `int(.975 * n)`. Report the interval, all date-level contributions, leave-one-date-out coefficient range, and the largest date's share of the weighted within-group covariance numerator. Do not treat calls or gap positions as independent dates. The randomization value is a conditional test on this reused catalogue, not a population replication.
+
+## Decision and verification
+
+The reported position association survives this null only if the observed coefficient is positive, its date-bootstrap 95% lower endpoint is above zero, and the conditional positive-tail value is at most 0.05. Otherwise the narrow result does not survive or remains unresolved; no altered cutoff or alternative statistic can rescue it. Report all null draws, invalid-statistic draws and date diagnostics.
+
+An identity-order self-check must reproduce the T-1843 point estimate and sample counts before permutations; every permuted call must retain its total and gap multiset. A separate stdlib-only checker will independently reparse the CSV, recompute the coefficient and the frozen seeded null tail, and compare counts and beta values within `1e-8`. Exact commands from the worktree:
+
+```sh
+python3 -I experiments/conditional_gap_permutation.py "$D/S02/pacific_coda_data.csv"
+python3 -I experiments/conditional_gap_permutation_check.py "$D/S02/pacific_coda_data.csv"
+```
+
+No new encounters are reserved. No claim about a biological clock, individual caller, communication or causation follows from catalogue interval order.
