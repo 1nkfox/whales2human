@@ -1463,6 +1463,8 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-21 in [#777](https://github.com/DenisSergeevitch/whales2human/pull/777). No discovery changed. [Signed pitch lead](theories/failed/sweep-lag.md) used overlapping data. On ten dates signed error rose from .036663 to .036783. Zero gave .021192.*
 
+*Reviewed 2026-12-21 in [#776](https://github.com/DenisSergeevitch/whales2human/pull/776). No discovery changed. The [four-click sex marker](theories/failed/rhythm-sex.md) failed across families and raised timing error on all five tag dates. Historical timing is sensitivity only after [#1011](https://github.com/DenisSergeevitch/whales2human/pull/1011). The listener stage remains open.*
+
 *Reviewed 2026-12-21 in [#779](https://github.com/DenisSergeevitch/whales2human/pull/779). No discovery changed. [Depth neighbour retention](theories/failed/triad-rank.md) improved more with a blanket adjustment on both reused dates. There is no verified listener.*
 
 *Reviewed 2026-12-21 in [#780](https://github.com/DenisSergeevitch/whales2human/pull/780). No discovery changed. [Locating a missing click](theories/failed/splice-slot.md) failed the low-rate stress test after excluding shared material. No listener claim.*
