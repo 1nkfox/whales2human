@@ -164,7 +164,7 @@ class Test:
         z = (self.cue - self.cue.mean()) / self.cue.std()
         if self.m.KIND == "multiclass":
             b = self.X[:, 0].astype(int)
-            t = np.ones((5, 5)) * .2
+            t = np.ones((5, 5))
             np.add.at(t, (b, self.y.astype(int)), 1)
             p = t[b] * np.exp(w * (np.arange(5) == self.cue[:, None]))
             return np.minimum((u[:, None] > np.cumsum(p / p.sum(1, keepdims=True), 1)).sum(1), 4).astype(float)

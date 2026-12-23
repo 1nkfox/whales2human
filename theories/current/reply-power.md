@@ -2,7 +2,7 @@
 
 **Strong links between a call and the reply are mostly settled, modest ones are not.** Twenty questions about replies were asked of the same seven dates off Dominica. Nineteen were set aside, and all twenty withdrew the claim about how much they could see. We planted effects of known size and applied each test's own corrected rule.
 
-- **A link of .3** (9% of the error left by the baseline): 16 of 20 tests would have found it or rule it out. Two of the 16 sit exactly on the limit.
+- **A link of .3** (partial correlation of cue and reply beyond the baseline): 16 of 20 tests would have found it or rule it out. Two of the 16 sit exactly on the limit.
 - **A doubling of the odds of yes** for each standard deviation of the cue, checked after the planned result: 8 of 14 yes/no tests rule it out. **The other six could have missed it.**
 
 No verdict of a page changes here. The size .3 can be a very strong effect, see [below](#how-strong-is-3).
@@ -13,7 +13,7 @@ No verdict of a page changes here. The size .3 can be a very strong effect, see 
 
 Each program was imported unchanged for its cases, baseline, cues, shuffles and rotations. Cues stayed as recorded, with their order and dates. Replies were drawn from the fitted baseline plus an effect of the cue. Then the frozen rule was applied in full: a positive gain, better on 5 dates or more, a positive coefficient, and p ≤ .05/21 against both shuffles and rotations.
 
-Several calls can share one next start of another whale. This was the fault of the withdrawn checks. We ran two extremes: such cases **share** their chance, or each has **its own**. The truth lies between. Numbers are worlds out of 60, shared / own.
+Several calls can share one next start of another whale. This was the fault of the withdrawn checks. We ran two scenarios: such cases **share** their chance, or each has **its own**. They show how much this matters. They are not proven bounds for real replies. Numbers are worlds out of 60, shared / own.
 
 ## Result at the planned size
 
@@ -32,7 +32,7 @@ Several calls can share one next start of another whale. This was the fault of t
 | [T-250](../failed/change-following.md) · When a whale lengthens its coda, does the reply lengthen too? | 43 / 39 | 0 / 0 | Rules it out | 20 / 17 |
 | [T-274](../failed/long-coda-long-pause.md) · Is a longer coda followed by a longer pause before the reply? | 40 / 40 | 0 / 0 | Rules it out | 13 / 18 |
 | [T-257](../failed/matched-repeats.md) · When a whale copies the other's coda type, does the other repeat it? | 36 / 32 | 3 / 2 | Rules it out | 14 / 8 |
-| [T-252](../failed/cross-transition.md) · Does the caller's coda type help predict the type of the reply? | 31 / 33 | 1 / 2 | Rules it out | 3 / 9 |
+| [T-252](../failed/cross-transition.md) · Does the caller's coda type help predict the type of the reply? | 28 / 30 | 1 / 1 | Rules it out | 3 / 9 |
 | [T-264](../failed/regularity-following.md) · Is a regular coda answered with a regular coda? | 29 / 29 | 2 / 3 | Rules it out | 5 / 5 |
 | [T-251](../failed/count-direction.md) · When the recipient changes its coda length, does it move toward the caller's? | 23 / 27 | 0 / 0 | Rules it out | 2 / 2 |
 | [T-261](../failed/rare-answers-rare.md) · Is an uncommon coda answered with an uncommon coda? | 29 / 34 | 7 / 2 | Borderline | 13 / 15 |
@@ -40,16 +40,16 @@ Several calls can share one next start of another whale. This was the fault of t
 | [T-253](../failed/ending-following.md) · Does the reply copy the caller's final slowdown? | 12 / 18 | 3 / 6 | Borderline | 2 / 2 |
 | [T-269](tempo-following.md) · Does the reply follow the caller's tempo across coda types? | 34 / 33 | 14 / 25 | Neither | 18 / 17 |
 
-*As poor as the real gain* counts worlds whose gain is no better than the published one. Three or fewer in both extremes means that the recordings speak against a link of this size.
+*As poor as the real gain* counts worlds whose gain is no better than the published one. Three or fewer in both scenarios means that the recordings speak against a link of this size.
 
-**Planned reading: mostly fair** (16 of 20, limit 15). This is close: T-257 and T-264 have exactly 3 worlds, the most allowed. If both had one more, the reading would be *mixed*. With no effect the rule gave SUPPORT in 0 of 2,400 worlds. At .2 only T-259, T-263 and T-265 find the effect in 48 or more worlds in both extremes.
+**Planned reading: mostly fair** (16 of 20, limit 15). This is close: T-257 and T-264 have exactly 3 worlds, the most allowed. If both had one more, the reading would be *mixed*. With no effect the rule gave SUPPORT in 0 of 2,400 worlds. At .2 only T-259, T-263 and T-265 find the effect in 48 or more worlds in both scenarios.
 
 - **Borderline:** T-253, T-261 and T-268. They could have missed a link of .3, and the real gain does not speak clearly against it.
 - **Neither:** T-269, the one page that stayed open. Its real gain is what a link of .2 to .3 would give, but its page shows that shared tempo gives it too.
 
 ## How strong is .3?
 
-The size is the partial correlation of cue and reply. For yes/no replies the same .3 needs very different effects: odds of a reply 2 to 4 times higher for each standard deviation of the cue in eight tests, **5 to 7 times in three**, and more than 50 times in T-251, T-259 and T-260. There the cue is uneven or follows the baseline, so much of its effect does not count as a link beyond it. In T-260 the link does not get above about .28.
+The size is the partial correlation of cue and reply. Its square, 9%, is the share of squared error removed in one linear fit of all cases. It is not the gain to expect on held-out dates, least of all for yes/no replies and types. For yes/no replies the same .3 needs very different effects: odds of a reply 2 to 4 times higher for each standard deviation of the cue in eight tests, **5 to 7 times in three**, and more than 50 times in T-251, T-259 and T-260. There the cue is uneven or follows the baseline, so much of its effect does not count as a link beyond it. In T-260 the link does not get above about .28.
 
 So after the planned result we planted the same moderate effect in all 14 yes/no tests, twice the odds for each standard deviation:
 
@@ -84,6 +84,10 @@ So after the planned result we planted the same moderate effect in all 14 yes/no
 - In T-261 the published test defines replies anew for each held-out date. Our drawn replies use one definition, and the compared real gain is +.00062, not +.00088.
 - S01 is a partial annotation with local caller numbers. All pages say so, and it stays true.
 - [T-240](../failed/final-slowdown.md), the first test of the series, has another program and is not included.
+
+## Corrected after review
+
+@siriusfreak reran much of this and found that the replies of T-252 were drawn from a type table smoothed with .2 for each cell, while the test itself uses 1. With 1 in both places T-252 finds .3 in 28 / 30 worlds and not 31 / 33, and 1 / 1 worlds are as poor as the real gain and not 1 / 2. Its reading, the 16 of 20 and the zero false support stay. The same review asked for the plainer wording of the two scenarios and of the 9%.
 
 ## Independent check
 

@@ -62,6 +62,8 @@ A separate script without shared code rebuilds three tests from their plans (`ra
 
 **Changed after starting the run and before any rate was printed**, except that one job of the stopped run had reported "cannot be reached": 419 shuffles and 419 rotations with none as good, which is the same limit (1/420 = .05/21) at less cost. The search for w now takes the first crossing, because the link can fall again when the effect is huge. Where .3 cannot be reached, the strongest reachable link is used and named.
 
+**After review, 2026-12-23.** Replies of T-252 are now drawn with the smoothing that the test uses (1 for each cell, before .2). The two ways of sharing chance are scenarios, not proven bounds, and 9% holds for one linear fit of all cases only.
+
 **Two corrections after scoring.** T-1467 does code two tests of this set, T-251 and T-265, although not under these numbers. The faster routine, with the cheaper stop, differs from the original programs by up to 2e-9 and not 2e-15.
 
 A test is set aside if at size 0 it gives SUPPORT in more than 2 of 60 worlds.
