@@ -134,6 +134,7 @@ def phase(streams,records,observed,panel,mode):
             b,c,d=seg[j-2:j+1]
             if max(b['t']+sum(b['g']),c['t']+sum(c['g']))<=d['t']-D('.1'):
                 active.add(id(seg)); break
+    triples=records
     sims=[]
     for _ in range(999):
         ys={}

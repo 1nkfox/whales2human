@@ -60,3 +60,6 @@ A second checker assertion still addressed the comparison summary on the treatme
 ### 2026-12-23 · Phase-null stream eligibility correction
 
 The all-tag replay's observed data were correct, but its phase-null generator included valid streams with no timing-eligible triple. The original #1853 scorer uses only streams with at least one candidate passing the common B/C/D clock guard before constructing cyclic shifts (regardless of the role order). The plan and both implementations now freeze that same null population. Observed contrast denominators do not change; prior phase summaries are superseded and will be recomputed.
+### 2026-12-23 · Primary null candidate reference correction
+
+The independent implementation completed the corrected null and recovered 876/999 shifts below the observed baseline (matching #1853's 876); the primary implementation stopped before writing output because the active-stream edit retained an obsolete local name for the fixed candidate list. Added the explicit candidate-list binding. No corrected primary result was accepted from the failed attempt; rerun the primary and then the independent equality check.
