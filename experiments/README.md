@@ -42122,3 +42122,47 @@ Expect:
 
 A second implementation written only from the [plan](dive-anchored-plan.md) gave the same S. It scored 72 dives, because it dropped tags without a signature.
 
+## Who calls after a joint start
+
+[T-1806 result](../theories/current/after-overlap.md) · [Plan and dated notes](after-overlap/plan.md) · [Input hashes](after-overlap/inputs.sha256)
+
+Python 3.12 with `xlrd==2.0.2`. The retagged [S19A](../SOURCES.md#s19a-retagged-deployment)
+table and 17 [S04](../SOURCES.md#s04-may-recordings) worksheets go outside the
+checkout. The scorer checks every hash. No manual step.
+
+```bash
+set -e
+D="$HOME/whales2human-inputs/after-overlap"
+mkdir -p "$D/S04"
+python3 -m pip install xlrd==2.0.2
+curl -fLsS https://raw.githubusercontent.com/MaorAssayag/coda-sequences-relations-and-prediction/aab40e2bac7bf2dae2c3b9b2b752ba262b66fc93/dataset/dswp-2014-2016-retagged-maor-2025.csv -o "$D/retagged.csv"
+tr -d '\r' < experiments/audio-caller-check-files.tsv |
+while IFS=$'\t' read -r name id; do
+  if grep -qF "  $name" experiments/after-overlap/inputs.sha256; then
+    curl -fLsS --retry 2 "https://drive.usercontent.google.com/download?id=$id&export=download&confirm=t" -o "$D/$name"
+  fi
+done
+python3 -I experiments/after-overlap/score.py "$D" --cases "$D/cases.csv"
+python3 -I experiments/after-overlap/check.py "$D" "$D/cases.csv"
+python3 -I experiments/after-overlap/rivals.py "$D"
+python3 -I experiments/after-overlap/rivals.py "$D" --last-look
+python3 -I experiments/after-overlap/rivals.py "$D" --new-dates
+python3 -I experiments/after-overlap/rivals.py "$D" --note5
+```
+
+Expect, in this order and each in under a minute, [output.txt](after-overlap/output.txt),
+[check-output.txt](after-overlap/check-output.txt), [rivals-output.txt](after-overlap/rivals-output.txt),
+[last-look-output.txt](after-overlap/last-look-output.txt), [new-dates-output.txt](after-overlap/new-dates-output.txt)
+and [note5-output.txt](after-overlap/note5-output.txt). Main numbers: 98/262 against
+138.5 expected, β −0.520, ρ −0.548, and the same 1,289 cases from the second program.
+
+The invented whales need no input. On eight cores they take about seven, six and one minutes:
+
+```sh
+python3 -I experiments/after-overlap/score.py --synthetic
+python3 -I experiments/after-overlap/rivals.py --synthetic
+python3 -I experiments/after-overlap/rivals.py --synthetic --note5
+```
+
+They print [synthetic.txt](after-overlap/synthetic.txt), [rivals-synthetic.txt](after-overlap/rivals-synthetic.txt)
+and [note5-synthetic.txt](after-overlap/note5-synthetic.txt).

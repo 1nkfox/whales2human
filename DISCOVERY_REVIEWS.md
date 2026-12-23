@@ -2899,3 +2899,4 @@ Each entry records how a pull request affected the [published discoveries](READM
 
 *Reviewed 2026-12-20 in [#155](https://github.com/DenisSergeevitch/whales2human/pull/155), author @siriusfreak. No discovery changed. A [dive-anchored count](theories/failed/dive-anchored.md) found no more voices before dives than at matched surface time.*
 
+*Reviewed 2026-12-23 in [#1806](https://github.com/DenisSergeevitch/whales2human/pull/1806), author @venglov. No discovery changed and the progress bar is unchanged. After a companion joins a coda it calls next [less often than two independent clocks predict](theories/current/after-overlap.md), on reused recordings. A turn rule is not shown and a prediction for May 2018 is undecided.*
