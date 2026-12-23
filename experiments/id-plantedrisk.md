@@ -4,7 +4,9 @@ T-2231 · @alitsvin with Codex · [Plan 3092cc987](id-plantedrisk-plan.md) · [C
 
 **Retaining the 100 closest program agreements left five large sound
 errors, versus seven with most clicks and 6.4 expected at random.**
-The difference survived each date omission. Only eight large errors
+The difference survived each date omission with a global budget.
+[Equalizing recorder and background composition](id-plantedrisk-strata.md)
+erased it on two date omissions and reversed it within busy hosts. Only eight large errors
 were available. All three removed errors came from quiet hosts.
 Both programs use the same train and can agree on the wrong interval.
 One estimate missed by 2.7052 ms despite a gap of only 0.0282 ms.

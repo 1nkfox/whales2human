@@ -62,3 +62,19 @@ for r in summary:
     assert abs(float(expected)-float(r['sound30']))<1e-10
     checked += 1
 print(len(rows),'decisions and',checked,'weighted or deletion rankings verified')
+
+strata = read(here/'id-plantedrisk-strata-summary.csv')
+checked = 0
+for r in strata:
+    if r['rule'] not in ('gap','clicks') or r['cell']!='pooled':
+        continue
+    batch = rows
+    if r['split']!='all':
+        key,value = r['split'][5:].split('=')
+        batch = [x for x in rows if x[key]!=value]
+    cells = {(x['recorder'],x['kind']) for x in batch}
+    expected = sum(verify([x for x in batch if (x['recorder'],x['kind'])==c],r['rule'],'train')
+                   for c in cells)
+    assert abs(float(expected)-float(r['sound30']))<1e-10
+    checked += 1
+print(checked,'stratified rankings verified')
